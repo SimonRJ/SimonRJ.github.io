@@ -70,7 +70,7 @@
     $('#body .cite').onclick=()=>cite(project,work);
   }
   const doi = w => /^10\.\d{4,9}\/[-._;()/:A-Z0-9]+$/i.test(w.doi||'') ? w.doi : '';
-  const titles = {video:'Silent video',paper:'Research manuscript',lean:'Formal proof, Lean 4',slides:'Presentation slides'};
+  const titles = {video:'Silent video',paper:'Preprint',lean:'Formal proof, Lean 4',slides:'Presentation slides'};
   const citeType = {video:'VIDEO',paper:'UNPB',lean:'COMP',slides:'SLIDE'};
   function cite(p,w) {
     const title=w.title||p.title, year=p.date.slice(0,4), d=doi(w);
@@ -83,7 +83,7 @@
     const bibtex='@misc{Watts'+year+p.id.replace('-','').toUpperCase()+w.kind+',\n'+Object.entries(fields).map(([k,v])=>'  '+k+' = {'+v+'}').join(',\n')+'\n}';
     const ris=['TY  - '+citeType[w.kind],'AU  - Watts, Simon','TI  - '+title,'PY  - '+year,d?'DO  - '+d:'',citeURL?'UR  - '+citeURL:'','ER  - '].filter(Boolean).join('\n');
     const values=[citation,bibtex,ris];
-    const status=d?link(url,'DOI '+esc(d)):'No DOI is listed for this version.';
+    const status=d?link(url,'DOI '+esc(d)):(p.id==='opac-038' ? link('https://doi.org/10.5281/zenodo.25224583','Archived with the preprint · DOI 10.5281/zenodo.25224583') : 'No DOI is listed for this version.');
     show('Cite this '+({paper:'paper',lean:'proof',video:'video',slides:'slide deck'}[w.kind]),
       '<p>'+esc(p.id.toUpperCase())+' · '+esc(date(p.date))+'<br>'+status+'</p><div class="tabs" role="group" aria-label="Citation format">'+
       ['Text','BibTeX','RIS'].map((t,i)=>'<button aria-pressed="'+(i===0)+'">'+t+'</button>').join('')+
