@@ -9,7 +9,7 @@ Edit [catalogue.js](catalogue.js) on GitHub, preview the diff and commit to `mai
 1. Put each new problem in its own public repository with `paper/`, `lean/`, `explainer/`, rights notices and a root `CITATION.cff`. Keep each Lean manifest and toolchain in that problem’s `lean/`.
 2. Copy the intended public files to a new problem directory here. Duplicate the project object in the catalogue and change its ID, title, date, summary, illustration, description and works. Each featured project needs a paper. Omit absent resources. Leave `guide` empty until a matching section exists in `index.html`. The worked example is specific to OPAC-038. Update the static fallback in the HTML if changing the featured project.
 3. To embed an existing public or unlisted YouTube video, enter its eleven-character ID in the corresponding `youtube` field. Retain the local MP4 for downloads. Leave the ID blank for local playback.
-4. After publication on Zenodo, paste each **version DOI** into the matching `doi` field without a URL prefix. A blank value leaves the identifier off citations. The site never infers a DOI from a file name, a reservation or a GitHub tag. Check the links and cite dialog after Pages finishes deploying.
+4. After publication on Zenodo, paste each **version DOI** into the matching `doi` field without a URL prefix. A blank value leaves the identifier off citations. The site never infers a DOI from a file name, a reservation or a GitHub tag. Change the version query on the style and script URLs in the homepage whenever those files change. Check the links and cite dialog after Pages finishes deploying.
 
 ## Archiving and credits
 
