@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPAC-038 in motion · Simon Watts</title>
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.watch{max-width:1024px;margin:auto;padding:0 5vw 40px;box-sizing:content-box}
+.top,.media-links{display:flex;flex-wrap:wrap;align-items:center;column-gap:20px}
+.top{justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+.top a,.media-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;font-weight:bold;color:var(--cobalt)}
+.top .brand{font-size:23px;color:var(--ink);font-weight:400}
+.top img{height:28px;width:auto}
+.kicker{margin:30px 0 10px}
+h1{font-size:clamp(33px,4vw,54px);margin-bottom:12px}
+.desc{color:var(--mute);margin-bottom:20px}
+video{display:block;width:100%;height:auto;max-height:70vh;aspect-ratio:16/9;background:#17263b;border-radius:12px}
+.media-links{padding:10px 0;border-bottom:1px solid var(--border);margin-bottom:32px}
+h2{font-size:32px}
+h3{font-family:DM,Arial,sans-serif;font-size:19px;font-weight:bold;letter-spacing:-.02em;line-height:1.35;margin:20px 0 8px}
+h3 span{font-variant-numeric:tabular-nums;margin-right:10px;color:var(--cobalt)}
+p{max-width:72ch;overflow-wrap:anywhere}
+@media(max-width:410px){.top{column-gap:8px}.top .brand{font-size:21px;gap:8px}.media-links{column-gap:14px}}
+</style>
+</head>
+<body>
+<div class="watch">
+<div class="top"><a href="../index.html" class="brand"><img src="../assets/mark.svg" alt="">Simon Watts</a><a href="../index.html#library">Research library</a></div>
+<main>
+<p class="kicker">OPAC-038 · Video explainer</p>
+<h1>Counting negative entries</h1>
+<p class="desc">76 seconds · Silent animation with on-screen text</p>
+<video id="film" controls playsinline webkit-playsinline preload="metadata" width="1280" height="720" poster="poster.jpg" aria-label="Counting negative entries in character tables">
+<source src="explainer.mp4" type="video/mp4">
+<a href="explainer.mp4">Open video</a>
+</video>
+<div class="media-links"><a href="explainer.mp4">Open MP4</a><a href="#transcript">Read transcript</a><a href="slides.html">View slides</a><a href="paper.html">Read paper</a></div>
+<h2 id="transcript">Transcript</h2>
+<section><h3><span>00:00</span> In motion</h3><p>Can any row beat sign? Counting negative entries. Simon Watts.</p></section>
+<section><h3><span>00:05</span> Shuffles</h3><p>Three objects, six shuffles. Stay put (1 way), swap two (3 ways), or cycle all three (2 ways). Each kind of shuffle gets one column in a table.</p></section>
+<section><h3><span>00:14</span> Counting</h3><p>The character table for three objects. Read the columns in order, stay put, swap two, cycle all three. The trivial row reads 1, 1, 1. The standard row reads 2, 0, −1. The sign row reads 1, −1, 1. Count each entry below zero once. The sign row ties for first with one negative.</p></section>
+<section><h3><span>00:23</span> The question</h3><p>Samuel F. Hopkins asked whether the sign row always wins or ties after some size. The size is the number of objects.</p></section>
+<section><h3><span>00:30</span> The benchmark</h3><p>The sign row has a ceiling. An odd number of swaps gives −1. An even number gives +1. Odd shuffle types never outnumber even ones. At most 50% of the sign row is negative.</p></section>
+<section><h3><span>00:38</span> The construction</h3><p>A rival row, built in blocks. Each way to split the total into parts labels a row. Picture three rows of 7 squares, two rows of 4 and one last square. This is an example shape only. The proof uses much larger sizes.</p></section>
+<section><h3><span>00:47</span> Inside the proof</h3><p>What makes an entry negative? Start by counting fixed points, the objects that stay put. Swapping two objects out of five leaves three in place. For the columns selected in the proof, the fixed point count is less than B divided by A. A and B come from the row and the shuffle type. This inequality forces the entry below zero.</p></section>
+<section><h3><span>00:59</span> The comparison</h3><p>How many columns turn negative? For the sizes in Theorem A the sign row is at most 50% negative, and the block row is at least 53.4% negative. A lead of at least 3.4 percentage points.</p></section>
+<section><h3><span>01:07</span> The disproof</h3><p>No cutoff works. Pick any size. At that size or beyond, there is a table where the block row beats sign. It needn’t win at every size to disprove the claim. Theorem A, Lean 4, Simon Watts.</p></section>
+<section><h3>Mathematical note</h3><p>A column corresponds to a conjugacy class of permutations. Each class counts once. In the proof, Dχ = f₁A − B, where D and A are positive for the selected columns and f₁ is the fixed point count. See Theorem A on page 1 and equation (2) on page 3 of A disproof of OPAC-038 by blocks of equal parts. The film makes no claim about the stronger all-degree argument.</p></section>
+<section><h3>Provenance</h3><p>Simon Watts directed and verified the research. He used OpenAI’s ChatGPT to generate the construction, arguments, Lean source, manuscript and this visual explanation.
+Film, poster and transcript © 2026 Simon Watts. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/</p></section>
+<div class="media-links"><a href="#film">Back to video</a><a href="transcript.txt" download>Save transcript</a><a href="../index.html#library">Research library</a></div>
+</main></div></body></html>
