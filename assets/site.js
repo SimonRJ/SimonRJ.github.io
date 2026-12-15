@@ -76,14 +76,15 @@
     const title=w.title||p.title, year=p.date.slice(0,4), d=doi(w);
     const url=d?'https://doi.org/'+d:'https://simonrj.github.io/'+w.file;
     const citeURL=d||(!window.localResource && location.hostname==='simonrj.github.io') ? url : '';
-    const citation='Watts, Simon ('+year+'). '+title+'. '+titles[w.kind]+'.'+(d?' Zenodo.':'')+(citeURL?' '+citeURL:'');
-    const fields = {author:'Watts, Simon',title:'{'+title+'}',year,howpublished:titles[w.kind]};
+    const typeName = w.kind==='paper' && w.label==='Illustrated note' ? w.label : titles[w.kind];
+    const citation='Watts, Simon ('+year+'). '+title+'. '+typeName+'.'+(d?' Zenodo.':'')+(citeURL?' '+citeURL:'');
+    const fields = {author:'Watts, Simon',title:'{'+title+'}',year,howpublished:typeName};
     if(d) Object.assign(fields,{publisher:'Zenodo',doi:d});
     if(citeURL) fields.url=citeURL;
     const bibtex='@misc{Watts'+year+p.id.replace('-','').toUpperCase()+w.kind+',\n'+Object.entries(fields).map(([k,v])=>'  '+k+' = {'+v+'}').join(',\n')+'\n}';
     const ris=['TY  - '+citeType[w.kind],'AU  - Watts, Simon','TI  - '+title,'PY  - '+year,d?'DO  - '+d:'',citeURL?'UR  - '+citeURL:'','ER  - '].filter(Boolean).join('\n');
     const values=[citation,bibtex,ris];
-    const status=d?link(url,'DOI '+esc(d)):(p.id==='opac-038' ? link('https://doi.org/10.5281/zenodo.25224583','Archived with the preprint · DOI 10.5281/zenodo.25224583') : 'No DOI is listed for this version.');
+    const status=d?link(url,'DOI '+esc(d)):(p.id==='opac-038' ? link('https://doi.org/10.5281/zenodo.25224583','Archived with the preprint · DOI 10.5281/zenodo.25224583') : (p.id==='stanley-22'?'For the original counterexamples, cite '+link('https://arxiv.org/abs/2607.26364','Prajapati')+' and '+link('https://arxiv.org/abs/2607.21508','Matherne and Morales')+'.':'No DOI is listed for this version.'));
     show('Cite this '+({paper:'paper',lean:'proof',video:'video',slides:'slide deck'}[w.kind]),
       '<p>'+esc(p.id.toUpperCase())+' · '+esc(date(p.date))+'<br>'+status+'</p><div class="tabs" role="group" aria-label="Citation format">'+
       ['Text','BibTeX','RIS'].map((t,i)=>'<button aria-pressed="'+(i===0)+'">'+t+'</button>').join('')+
@@ -123,7 +124,7 @@
       const row=document.createElement('article'), title=w.title||p.title;
       row.id=p.id+'-'+w.kind;row.className='resource';
       const meta=[];
-      if(p.guide)meta.push(link('#'+p.guide,esc(p.id.toUpperCase()),' class="chip"'));
+      if(p.guide)meta.push(link(p.guide.includes('/')?p.guide:'#'+p.guide,esc(p.id.toUpperCase()),' class="chip"'));
       else meta.push('<span class="chip">'+esc(p.id.toUpperCase())+'</span>');
       meta.push('<span>'+esc(w.info)+'</span>');
       if(w.reader)meta.push(link(w.file,w.kind==='video'?'MP4':'PDF',' class="extra"'));

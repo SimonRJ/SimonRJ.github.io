@@ -1,0 +1,63 @@
+.media-links,.switches,.steps,.lab-title,.two,.material{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.media-links a,.lab button,.material a{display:inline-flex;justify-content:center;align-items:center;min-height:46px;border:1px solid #c4ccdb;border-radius:10px;padding:9px 15px;background:#fff;font:700 15px/1.36 DM,Arial,sans-serif;text-decoration:none;color:var(--blue)}
+.media-links{margin:8px 0 0}
+.media-links a:first-child,.material .strong,.switches button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.media-links a:hover,.material a:hover,.lab button:not(:disabled):hover{box-shadow:0 0 0 2px var(--blue)}
+.two,.lab-title{justify-content:space-between;gap:12px}
+.lab,.math{border-top:1px solid var(--rule);margin-top:44px;padding-top:34px}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;margin-top:25px}
+.panel{background:#ebeff9;border-radius:18px;padding:20px}
+.two{color:#415371;font-weight:700;font-size:14px}
+#board{width:100%;max-width:380px;aspect-ratio:360/396;position:relative;margin:20px auto 14px}
+#board svg{display:block;width:100%;height:100%}
+#board svg line{stroke:#758cb4;stroke-width:4;stroke-linecap:round}
+#board svg circle{fill:#172a4d}
+#board svg text{fill:white;text-anchor:middle;font:700 14px DM,Arial,sans-serif}
+.lab #board .node{width:46px;height:46px;border-radius:50%;display:flex;padding:0;position:absolute;transform:translate(-50%,-50%);font-size:19px;border:2px solid #95a8c9;box-shadow:0 2px 4px #16243c18}
+.lab #board .node.conflict{outline:3px solid #b41421;outline-offset:2px}
+.lab #board .node:focus-visible{outline:3px solid #151733;outline-offset:4px}
+.lab [data-c="1"]{--paint:#204bb4}.lab [data-c="2"]{--paint:#b4381f}.lab [data-c="3"]{--paint:#007064}.lab [data-c="4"]{--paint:#76389c}
+.lab #board .node:not([data-c="0"]),#colours button{background:var(--paint);border-color:var(--paint);color:white}
+#colours{gap:12px;display:flex;margin:17px 0 23px}
+#colours button{width:50px;height:50px;border-radius:50%;padding:0;font-size:18px}
+#colours button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
+.lab button:disabled{cursor:default;background:#f1f1ef;color:#6e7480;border-color:#d5d9df}
+#view{display:flex;margin:0 auto;min-height:44px}
+.lab h3,.math h3,.methods h3{font:400 26px/1.2 var(--serif);letter-spacing:-.035em;margin:0 0 12px}
+.lab p,.math p{font-size:17px;max-width:65ch}
+#total{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin:0 0 8px}
+#left{font:400 52px/1.25 var(--serif);letter-spacing:-.06em;color:var(--blue)}
+#feedback{min-height:3.2em;color:#47546b}
+.steps{margin:18px 0 4px}
+.math>p{margin:16px 0 22px}
+.sums{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sums section{padding:22px;background:#f1eee6;border-radius:14px}
+.sums p{font-size:16px}
+.sums strong{display:block;font-weight:700;font-size:clamp(17px,1.7vw,21px);margin-top:10px;font-variant-numeric:tabular-nums;color:#193975}
+.material{margin-top:14px}
+.notes .links a{min-height:44px}
+.methods{margin:22px 0}
+.methods summary{font-weight:700;color:var(--blue);cursor:pointer;padding:13px 0}
+.methods pre{white-space:pre-wrap;font-size:15px;overflow-wrap:anywhere;line-height:1.65;background:#e7edf9;padding:18px;border-radius:12px}
+@media(max-width:850px){
+ .lab-grid,.sums{grid-template-columns:minmax(0,1fr);gap:16px}
+ .lab-grid{display:flex;flex-direction:column;align-items:stretch}
+ .controls{display:contents}.control-top{order:-1}.panel{padding:16px}.lab #board .node{width:44px;height:44px;min-height:44px}
+ .control-top h3{display:none}
+ .lab-grid{margin-top:14px;gap:10px}
+ #colours{margin:12px 0 5px}
+ #feedback{min-height:0}
+ #board{max-width:333px;margin:14px auto}
+ #total{margin:0}
+ #left{font-size:42px}
+}
+@media(max-width:420px){
+ .panel{padding:10px 7px}
+ .lab p,.math p{font-size:16px}
+ .media-links a,.lab button,.material a{font-size:14px;padding:9px 12px}
+ .sums section{padding:17px}
+ .lab,.math{padding-top:24px;margin-top:32px}
+ #board{width:98%}
+ .two{padding:3px 5px;font-size:13px}
+}
+@media print{.lab,.media-links,.material,video{display:none}}

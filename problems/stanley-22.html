@@ -5,33 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f5">
 <title>Stanley-22 · Are claw-free graphs Schur-positive? · Simon Watts</title>
-<meta name="description" content="When we record all proper colourings of a claw-free graph as a symmetric function, must every coefficient in its Schur expansion be nonnegative?">
+<meta name="description" content="Watch two counterexamples to Stanley’s problem, colour a graph and verify the negative Schur coefficients in Lean 4.">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="guide.css">
 
+<link rel="stylesheet" href="stanley22/lab.css">
+<script defer src="stanley22/lab.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap"><header><a class="brand" href="../index.html"><img alt="" width="32" height="32" src="../assets/mark.svg">Simon Watts</a><nav aria-label="Main"><a href="index.html">All problems</a><a href="../index.html#library">Library</a></nav></header>
 <main id="main">
 <div class="heading">
-<div class="kicker"><b>Stanley-22</b><span>Real zeros &amp; total positivity</span></div>
-<h1>What does banning claws buy us?</h1>
-<p class="subtitle">Are claw-free graphs Schur-positive?</p></div>
+<div class="kicker"><b>Stanley-22</b><span>Graph theory · Lean 4 proof available</span></div>
+<h1>How can counting give −64?</h1>
+<p class="subtitle">Two negative Schur coefficients for claw-free graphs</p></div>
 <div class="feature">
-<figure><video controls playsinline webkit-playsinline preload="none" width="1280" height="720" poster="posters/stanley-22.jpg" aria-label="Stanley-22 silent visual introduction" src="films/stanley-22.mp4"><a href="films/stanley-22.mp4">Open film</a></video>
-<figcaption><span>Silent film · 33 sec</span><a href="films/stanley-22.mp4">Open MP4 ↗</a></figcaption>
-
+<figure id="film">
+<video controls playsinline preload="none" width="1280" height="720" poster="stanley22/poster.jpg" aria-label="How can counting give negative sixty-four? Silent illustrated film" src="stanley22/explainer.mp4"><a href="stanley22/explainer.mp4">Open the film</a></video>
+<figcaption><span>Silent film · 1 min 38 sec</span><a href="stanley22/explainer.mp4">Open MP4 ↗</a></figcaption>
+<div class="media-links"><a href="stanley22/note.pdf">Read the note</a><a href="stanley22/transcript.txt">Transcript</a><a href="#proof">Check the proof</a></div>
 </figure>
-<div class="text"><section><h2>The idea</h2><p>A claw consists of a centre joined to three neighbours with no edges between them. A claw-free graph has no such four vertices.</p></section>
-<section><h2>The question</h2><p>When we record all proper colourings of a claw-free graph as a symmetric function, must every coefficient in its Schur expansion be nonnegative?</p></section>
-<section class="example"><h2>Try an example</h2><p>Try a triangle. Any three distinct colours fit in six orders. Its colouring sum is six times the Schur function for a column of three boxes.</p></section></div>
-</div>
+<div class="text">
+<section><h2>The question</h2><p>A claw has a centre and three neighbours that have no edges between them. Stanley asked whether a graph with no claw always has nonnegative coefficients when we write its colouring sum in the Schur basis.</p></section>
+<section class="example"><h2>Two graphs say no</h2><p>Assign a colour to every vertex so that neighbours differ. Each legal colouring adds one positive term. When we change to the Schur basis, the same counts enter with different signs. In one graph the negative terms win by 64. In the other they win by 40.</p></section>
+</div></div>
+<section class="lab" id="experiment" hidden>
+<div class="lab-title"><h2>Colour the twelve edges</h2>
+<div id="graphs" class="switches" role="group" aria-label="Select a graph and start over"><button aria-pressed="true">Graph 1</button><button aria-pressed="false">Graph 2</button></div></div>
+<div class="lab-grid">
+<div class="panel"><div class="two"><span id="viewname">Starting graph</span><span id="moves"></span></div>
+<div id="board" role="group" aria-label="Colour each of the twelve dots"></div>
+<button id="view">Show line graph</button></div>
+<div class="controls"><div class="control-top"><h3>Try a move</h3>
+<p id="rule"></p>
+<div id="colours" role="group" aria-label="Choose a colour">
+<button data-c="1" aria-label="Blue, colour 1" aria-pressed="true">1</button>
+<button data-c="2" aria-label="Red, colour 2" aria-pressed="false">2</button>
+<button data-c="3" aria-label="Teal, colour 3" aria-pressed="false">3</button>
+<button data-c="4" aria-label="Violet, colour 4" aria-pressed="false">4</button>
+</div></div>
+<div aria-live="polite" aria-atomic="true"><p id="total"><strong id="left"></strong><span id="count-caption"></span></p><p id="feedback"></p></div>
+<div class="steps"><button id="finish">Complete for me</button><button id="reset">Clear colours</button></div>
+</div></div>
+</section>
+<section class="math">
+<h2>Where the minus sign enters</h2>
+<p>Turn each edge into a dot. Join two dots when their edges meet. This is the <strong>line graph</strong>. It cannot contain a claw. Three edges meeting one central edge have just two endpoints to choose from, so at least two of the three meet each other.</p>
+<p>To find the Schur coefficient for the partition (3, 3, 3, 3), multiply the four-colour polynomial by the Vandermonde determinant. Look for exponents (6, 5, 4, 3). The determinant supplies 24 signed terms. Only five contribute for the first graph and seven for the second.</p>
+<div class="sums"><section><h3>Graph 1</h3><p>The four colours occur three times each in 768 colourings. Three other patterns subtract 320 each. A final pattern adds 128.</p>
+<strong>768 − 3 × 320 + 128 = −64</strong></section>
+<section><h3>Graph 2</h3><p>Move one end of the edge from vertex 8 to vertex 1, keeping vertex 9 fixed. This introduces two extra positive terms worth 24 each.</p>
+<strong>1,056 − 3 × 440 + 176 + 48 = −40</strong></section></div>
+<div class="links"><a href="stanley22/terms.csv">All 48 signed terms (CSV)</a><a href="https://github.com/SimonRJ/stanley-22/blob/main/checks/verify.py">Reproduce the count in Python</a></div>
+</section>
 <div class="notes">
-<section><h2>Lean proof planned</h2><p>This project has an introductory film and an example. No Lean proof has been published here yet.</p></section>
-<section><h2>Source and context</h2><p>The October 2026 field guide lists this question on page 67 as “Resolved negatively”. That assessment refers to the literature at the time.</p><div class="links"><a href="https://math.mit.edu/~rstan/papers/problems.pdf">Stanley’s 1999 survey · Problem 22</a><a href="https://math.mit.edu/~rstan/papers/problems_update.html">Author’s updates</a></div></section>
+<section id="proof"><h2>Check the proof in Lean 4</h2>
+<p>The formalisation verifies both graphs, the 5,376 and 7,680 proper colourings, and the two negative coefficients. It proves that any nonnegative Schur expansion valid on all finite alphabets would give a nonnegative answer on four colours.</p>
+<div class="material"><a class="strong" href="stanley22/lean.zip">Lean project (ZIP)</a><a href="https://github.com/SimonRJ/stanley-22">GitHub ↗</a><a href="stanley22/replay.txt">Replay log</a></div>
+<details class="methods" id="verify"><summary>Verification instructions</summary><p>Install Lean with <a href="https://lean-lang.org/install/">elan</a>. In the extracted project, open the folder containing the toolchain file and run these commands. The calculation can take several minutes.</p>
+<pre>lake build
+lake env lean -s131072 Build.lean
+lake env lean -s131072 --run Replay.lean modules.txt</pre>
+<p>The project uses Lean 4.19.0 and its standard library. The kernel checks the finite computations directly. Its bialternant definition of Schur positivity is in <a href="https://github.com/SimonRJ/stanley-22/blob/main/lean/Stable.lean">Stable.lean</a>.</p></details></section>
+<section><h2>Who found these graphs?</h2><p><a href="https://arxiv.org/abs/2607.26364">Jitendra Prajapati</a> and, independently, <a href="https://arxiv.org/abs/2607.21508">Jacob P. Matherne and Alejandro H. Morales</a> found the counterexamples. The formalisation follows their examples. It makes no claim about minimality.</p>
+<div class="links"><a href="https://math.mit.edu/~rstan/papers/problems.pdf">Stanley’s survey · Problem 22</a><a href="stanley22/note.tex">LaTeX source</a><a href="films/stanley-22.mp4">33-second introduction</a><a href="stanley22/complete.zip">Complete supplement (ZIP)</a></div></section>
 </div>
-<p class="credit">The film uses a diagram adapted from the October 2026 field guide, page 67. Simon Watts used ChatGPT to prepare the explanation and film. Original explanatory material is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="credit">Part of Simon Watts’s research programme. ChatGPT generated the Lean formalisation, verification code, illustrated note, film and interactive example. The original explanatory material is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the verification code under <a href="https://github.com/SimonRJ/stanley-22/blob/main/lean/LICENSE">MIT</a>. The October 2026 field guide discusses this problem on page 67.</p>
 <nav class="turn" aria-label="Browse problems"><a href="stanley-21.html" rel="prev">← Stanley-21</a><a href="stanley-23.html" rel="next">Stanley-23 →</a></nav>
 </main><footer><span>© 2026 Simon Watts</span><a href="#top">Back to top ↑</a></footer></div>
 </body></html>
