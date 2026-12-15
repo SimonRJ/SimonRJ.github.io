@@ -258,3 +258,17 @@ body:has(dialog[open]){overflow-y:hidden}
  .format{height:40px;width:37px}
  #filters{display:grid;grid-template-columns:auto auto}
 }
+nav a{display:inline-flex;align-items:center}
+.chapter .extra{padding-inline:2px}
+@media (pointer:coarse),(max-width:730px){
+ .chapter a{min-height:44px}
+ .chapter .extra{min-width:44px;justify-content:center}
+}
+@media(max-height:500px) and (min-width:731px){
+ header{height:60px}
+ .intro{margin:20px 0;flex-direction:row;align-items:center;gap:26px}
+ .intro p{max-width:340px}
+ .intro h1{font-size:43px}
+ .hero{min-height:0;padding:26px 3.5%}
+ .story h2{margin-top:14px}
+}
