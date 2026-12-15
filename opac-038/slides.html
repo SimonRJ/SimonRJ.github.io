@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f5">
-<meta name="description" content="See how to count negative entries and why the answer to Sam Hopkins’s question depends on arbitrarily large tables.">
+<meta name="description" content="See why the sign row loses by at least 5.9 percentage points for every sufficiently large symmetric group.">
 <meta name="author" content="Simon Watts">
 <title>Can another row beat the sign row? · Simon Watts</title>
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -23,7 +23,7 @@
 <div class="tag">OPAC-038 · Illustrated guide</div>
 <h1>Can another row beat the sign row?</h1>
 <p class="tagline">Simon Watts · 8 slides · 15 December 2026</p>
-<p>See how to count negative entries and why the answer to Sam Hopkins’s question depends on arbitrarily large tables.</p>
+<p>See why the sign row loses by at least 5.9 percentage points for every sufficiently large symmetric group.</p>
 <p class="hint">Scroll to read. Pinch to zoom or tap <strong>Enlarge</strong> and swipe sideways.</p>
 <details id="contents"><summary>Contents</summary><nav class="toc" aria-label="Contents"><a href="#page-1"><strong>1</strong>Can another row beat the sign row?</a>
 <a href="#page-2"><strong>2</strong>Six shuffles form three groups</a>
@@ -31,7 +31,7 @@
 <a href="#page-4"><strong>4</strong>Why sign cannot exceed 50%</a>
 <a href="#page-5"><strong>5</strong>Building a row out of blocks</a>
 <a href="#page-6"><strong>6</strong>Using fixed points</a>
-<a href="#page-7"><strong>7</strong>Comparing 50% and 53.4%</a>
+<a href="#page-7"><strong>7</strong>Comparing 50% and 55.9%</a>
 <a href="#page-8"><strong>8</strong>What the disproof settles</a>
 </nav></details>
 </div>
@@ -64,17 +64,17 @@
 <input class="toggle" type="checkbox" id="zoom-6" aria-label="Enlarge slide 6">
 <div class="pagebar"><b>Slide 6 of 8</b><label class="zoom" for="zoom-6"><span>Enlarge</span><span>Fit to screen</span></label></div>
 <div class="sheet" tabindex="0" role="region" aria-label="Slide 6"><img src="pages/slides-06.png" width="1440" height="810" loading="lazy" decoding="async" alt="Using fixed points"></div>
-<figcaption>A fixed point is an object that stays in place. On the selected columns the fixed point count divided by M is at most 0.60. The scaled cutoff B/(M × A) is at least 0.62. Falling below that cutoff forces a negative entry.</figcaption></figure>
+<figcaption>A fixed point is an object that stays in place. Divide the number of fixed points by the square root of the number of objects. For almost all columns, the cutoff for this scaled count approaches 0.64. Entries are negative below the cutoff and positive above it.</figcaption></figure>
 <figure id="page-7" aria-label="Slide 7 of 8">
 <input class="toggle" type="checkbox" id="zoom-7" aria-label="Enlarge slide 7">
 <div class="pagebar"><b>Slide 7 of 8</b><label class="zoom" for="zoom-7"><span>Enlarge</span><span>Fit to screen</span></label></div>
-<div class="sheet" tabindex="0" role="region" aria-label="Slide 7"><img src="pages/slides-07.png" width="1440" height="810" loading="lazy" decoding="async" alt="Comparing 50% and 53.4%"></div>
-<figcaption>The sign row has at most 50% negative entries. The competing row has at least 53.4% for arbitrarily large degrees. The gap is at least 3.4 percentage points.</figcaption></figure>
+<div class="sheet" tabindex="0" role="region" aria-label="Slide 7"><img src="pages/slides-07.png" width="1440" height="810" loading="lazy" decoding="async" alt="Comparing 50% and 55.9%"></div>
+<figcaption>For every sufficiently large number of objects, one row has at least 55.9% negative entries. The sign row has at most 50%. The gap is at least 5.9 percentage points. The new row’s share approaches about 55.993458%.</figcaption></figure>
 <figure id="page-8" aria-label="Slide 8 of 8">
 <input class="toggle" type="checkbox" id="zoom-8" aria-label="Enlarge slide 8">
 <div class="pagebar"><b>Slide 8 of 8</b><label class="zoom" for="zoom-8"><span>Enlarge</span><span>Fit to screen</span></label></div>
 <div class="sheet" tabindex="0" role="region" aria-label="Slide 8"><img src="pages/slides-08.png" width="1440" height="810" loading="lazy" decoding="async" alt="What the disproof settles"></div>
-<figcaption>Theorem A rules out any cutoff beyond which the sign row always wins or ties. Removing zeros preserves the strict advantage. The stronger claim about all sufficiently large degrees falls outside the formal proof.</figcaption></figure>
+<figcaption>Theorem A gives no specific starting size. The manuscript reports Lean 4.19.0 verification across 726 modules. The zero fraction tends to zero, so excluding zeros leaves the same limiting negative share. A proposed lower bound of roughly 63.2% for the lower limit of the best share still requires Proposition 2 for all parameters.</figcaption></figure>
 </main>
 <footer><a href="#top">Back to top</a><a href="slides.tex" download>LaTeX source</a><a href="../index.html#library">Library</a></footer>
 </body>

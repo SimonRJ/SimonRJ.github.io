@@ -37,7 +37,7 @@
   <div class="story">
     <div class="tagline"><span class="tag" id="hero-id">OPAC-038</span><time id="date" datetime="2026-12-15">15 December 2026</time></div>
     <h2 id="hero-title">A disproof of OPAC-038 by blocks of equal parts</h2>
-    <p id="summary">Can another row beat the sign row? For arbitrarily large symmetric groups, a new construction gives at least 53.4% negative entries.</p>
+    <p id="summary">Can another row beat the sign row? In every sufficiently large symmetric group, a new construction gives at least 55.9% negative entries.</p>
     <div class="cta">
       <a class="button light" id="read" href="opac-038/paper.html"><i data-icon="paper"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7z M14 2v6h5 M9 12h6M9 16h5"/></svg></i>Read paper</a>
       <a class="button ghost" id="watch" href="opac-038/watch.html"><i data-icon="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.8v16.4q0 1 1 .45l14-8q1-.65 0-1.3L6 3.35q-1-.55-1 .45" stroke="none" fill="currentColor"/></svg></i>Watch explainer</a>
@@ -63,7 +63,7 @@
     <article class="resource" id="papers">
       <span class="format paper"><i data-icon="paper"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7z M14 2v6h5 M9 12h6M9 16h5"/></svg></i></span>
       <div class="work"><a class="item-title" href="opac-038/paper.html">A disproof of OPAC-038 by blocks of equal parts</a>
-        <div class="chapter"><a class="chip" href="#guide-038">OPAC-038</a><span>33 pages</span>
+        <div class="chapter"><a class="chip" href="#guide-038">OPAC-038</a><span>35 pages</span>
         <a class="extra" href="opac-038/paper.pdf">PDF</a><a class="extra" href="opac-038/latex.zip">LaTeX</a></div>
       </div>
       <div class="actions"><a class="open" href="opac-038/paper.html">Read</a></div>
@@ -87,7 +87,7 @@
     <article class="resource" id="proofs">
       <span class="format lean"><i data-icon="lean"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg></i></span>
       <div class="work"><a class="item-title" href="opac-038/lean.zip">OPAC-038: A disproof by blocks of equal parts in Lean 4</a>
-        <div class="chapter"><a class="chip" href="#guide-038">OPAC-038</a><span>545 modules</span>
+        <div class="chapter"><a class="chip" href="#guide-038">OPAC-038</a><span>726 modules</span>
         <a class="extra" href="opac-038/replay.txt">Log</a><a class="extra" href="#verification">Verification</a></div>
       </div>
       <div class="actions"><a class="open" href="opac-038/lean.zip">Get ZIP</a></div>
@@ -128,23 +128,23 @@
       <p>The key is to choose a single row that works across many columns at once. A partition labels that row. It repeats several lengths in blocks, then ends with a part of size one. The diagram above shows the pattern with lengths 8, 8, 8, 5, 5, 3, 3, 1. The numbers are illustrative.</p>
       <div class="comparison" aria-label="Bounds on the proportion of negative entries">
         <label>Sign row <b>at most 50%</b></label><div class="bar"><span style="width:50%"></span></div>
-        <label>Constructed row <b>at least 53.4%</b></label><div class="bar"><span style="width:53.4%"></span></div>
+        <label>Constructed row <b>at least 55.9%</b></label><div class="bar"><span style="width:55.9%"></span></div>
       </div>
-      <p>Theorem A gives a gap of at least 3.4 percentage points for arbitrarily large sizes. Pick any proposed cutoff and the construction beats sign somewhere beyond it. That is enough to disprove eventual maximality.</p>
-      <p>The comparison among nonzero entries and a parity inequality follow on page 2. The stronger claims covering every sufficiently large degree depend on Proposition 2 and lie outside the formal proof.</p>
+      <p>Theorem A gives a gap of more than 5.9 percentage points for every sufficiently large size. As the number of objects grows, the share of negative entries in the constructed row approaches 55.99346% and the share of zeros tends to zero.</p>
+      <p>The same rows beat sign when we leave out zeros. The paper also considers a larger family of rows. Raising the lower bound for the lower limits of both maxima to 1 − 1/e (about 63.2%) still depends on the full comparison in Proposition 2.</p>
       <a class="text-link" href="opac-038/paper.html">Read Theorem A </a>
     </div>
   </details>
   <details id="verification">
     <summary>What did Lean verify?<i data-icon="plus"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></i></summary>
     <div class="answer">
-      <p>The archived Lean 4.19.0 run covers Theorem A. <code>OPAC038.disproof</code> refutes eventual maximality. <code>OPAC038.unbounded_irreducible</code> and <code>OPAC038.unbounded_margin</code> state the strict comparison and quantitative bound using only standard Lean and Mathlib symbols in their types.</p>
-      <p>The <a href="opac-038/replay.txt">kernel replay log</a> records 10,772 safe declarations across 545 modules, including 8,290 theorem entries. The checker skipped 1,738 partial or unsafe declarations. The reported axioms are <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+      <p>The archived Lean 4.19.0 run covers Theorem A. <code>OPAC038.Limit.every_degree_limits</code> gives the row length and the limits of both negative fractions and the zero fraction. <code>OPAC038.eventual_raw_and_miller</code> states the two strict comparisons in terms of traces. <code>OPAC038.eventual_nonlinear_parity</code> gives the parity imbalance.</p>
+      <p>The <a href="opac-038/replay.txt">kernel replay log</a> records 17,574 safe declarations across 726 modules, including 13,664 theorem entries. The checker skipped 2,226 partial or unsafe declarations. The <a href="opac-038/audit.txt">full audit</a> includes the statements and dependency reports. The reported axioms are <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
       <p>Install Git and <a href="https://lean-lang.org/install/">Lean via elan</a>. Extract the <a href="opac-038/lean.zip" download>Lean archive</a> and run these commands alongside its <code>lean-toolchain</code> file.</p>
       <pre id="commands">lake exe cache get
 lake build
-lake env lean CheckDecay.lean
-lake env lean ScanDecay.lean
+lake env lean CheckAll.lean
+lake env lean ScanAll.lean
 lake env lean --run CheckReplay.lean modules.txt</pre>
       <button hidden class="text-link" data-copy="commands"><i data-icon="copy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></i>Copy commands</button>
     </div>
