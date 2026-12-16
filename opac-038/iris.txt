@@ -1,0 +1,443 @@
+How to beat the sign row
+OPAC-038  /  Simon Watts
+English transcript  |  Iris narration  |  26 min 48 s
+
+Chapter guide
+
+00:00   01   The question
+02:10   02   One last box
+05:10   03   The partition ratio
+07:45   04   Calibrating the blocks
+10:26   05   Moving the contour
+14:15   06   Proving dominance
+17:37   07   The disproof
+21:05   08   Further results
+24:04   09   Research directions
+
+Times indicate the start of each passage, rounded down to the second.
+
+CHAPTER 01  /  THE QUESTION
+
+How to beat the sign row
+
+[00:00] Imagine a table of integers so large that you will never see it. You want a row in which most entries are negative.
+
+[00:07] In his paper, Simon Watts turns that search into a design problem. Can the shape of a row make its signs predictable?
+
+[00:15] For the right shape, almost every column gives up its sign when you count just one thing. How many points stay fixed?
+
+What does a column represent?
+
+[00:22] Follow the arrows. Three letters move in a loop. Two exchange places. Six and seven stay put.
+
+[00:28] Relabel the letters. The loops still have the same lengths. Those lengths, sorted into a partition of seven, determine the entire conjugacy class.
+
+[00:37] Let f sub k count the loops of length k. So this column has two fixed points. We give every partition exactly one vote.
+
+Reading the character table
+
+[00:45] On four letters there are five cycle types. There are also five irreducible representations. Each entry is the trace of a representing matrix for that column.
+
+[00:55] These traces are integers. A score of minus three counts exactly as much as minus one. A zero contributes nothing to the count.
+
+[01:03] Sign gives minus one on odd permutations. Here it scores two out of five. Sam Hopkins asked if it always ties or wins once the degree is large enough.
+
+Why half is the line to beat
+
+[01:13] Each even length reverses the sign. To count even classes minus odd classes, attach a minus sign to every even part.
+
+[01:21] Once we cancel the factors, the generating function simplifies to the product on screen. Its coefficient counts partitions into distinct odd parts. Call that number q of n.
+
+[01:33] The sum of the two counts is p of n. Subtract the difference, then divide by two. Sign can never exceed half. A persistent majority would settle the question.
+
+Why a big finite win was too small
+
+[01:43] An earlier search tried hooks. A hook has one long horizontal arm and one long vertical leg. Look at the example on a hundred and twelve letters.
+
+[01:52] This row beats sign by more than three hundred and seventy thousand entries. That sounds decisive until you remember the word eventually.
+
+[02:00] Three degrees later the lead reverses. We need wins at unbounded degrees. The block construction goes further. It works in every sufficiently large degree.
+
+
+CHAPTER 02  /  ONE LAST BOX
+
+Build one row before looking at the columns
+
+[02:10] Replace the hook by a staircase of rectangular blocks. In this miniature, the first three rows each have twelve boxes. The next two each have eight.
+
+[02:20] Count the rows inside these blocks. Call their total r. In the actual proof, both the number of blocks and their sizes grow with the degree.
+
+[02:28] Now add a single box underneath. This makes sixty eight boxes. The example illustrates the shape. That last box is what changes the algebra.
+
+A coefficient builds a character
+
+[02:37] Here is a calculation small enough to do by hand. Take the partition two, one. Add the staircase one, zero to get the target exponents three, one.
+
+[02:46] Frobenius tells us to multiply the Vandermonde by one power sum per cycle. At the identity, all three cycles have length one.
+
+[02:54] The x term contributes three ways to pick a single y. The minus y term contributes minus one. The coefficient is two, the dimension of the standard representation.
+
+Why the final cell matters
+
+[03:05] Now give the last row its own variable, w. Divide the Vandermonde by its leading monomial. The single box asks for exactly one power of w.
+
+[03:15] A cycle of length two would already give too many powers. Only a fixed point can supply one. There are f one choices, and we remove one factor of S one.
+
+[03:25] Or take the linear term from a Vandermonde factor. That gives minus the sum of reciprocals. Factoring out the same cycle product leaves an extra S one. Call this product of sums Q.
+
+Equal rows create a square
+
+[03:37] Inside an equal block, all the other factors are symmetric. We may average the forward Vandermonde over every order of the variables without changing the constant term.
+
+[03:47] For two variables, expand these two factors. Their product equals the sum over both orders. On a common circle this is the squared distance between the unit directions.
+
+[03:58] The determinant expansion gives the same identity for a whole block. Each pair within it now has both orientations. Pairs between different blocks keep just one.
+
+Two constant terms determine the sign
+
+[04:08] Call the remaining Laurent polynomial F. It includes the inverse height powers, cycle factors with one fixed point removed, and the pair factors. C T picks the constant term.
+
+[04:19] Putting the two ways to supply w back together gives this exact identity. The factorials clear the averaging denominators. Their product is positive.
+
+[04:29] If A is positive, the sign is a threshold test. Here is the catch. A and B still depend on the entire column. We need nearly the same threshold for almost every column.
+
+Can the test be checked by hand?
+
+[04:40] Take two equal rows of length two, then one box. Use a transposition and three fixed points. With two variables the leftover product is small.
+
+[04:49] Write u for the sum of the two ratios. Only odd powers occur, so the constant term A vanishes. This illustrates why we have to prove positivity.
+
+[04:58] Multiplying by Q gives a constant term of eight minus six. Even though the quotient is undefined, the exact identity survives. Divide minus two by two to get minus one.
+
+
+CHAPTER 03  /  THE PARTITION RATIO
+
+The probability half of the proof
+
+[05:10] Set the hard analysis aside for a moment. If we knew the threshold, how many columns would lie below it? Consider a partition of nine with at least two ones.
+
+[05:20] Delete two ones. Every result is a partition of seven. A third one may remain, and that causes no ambiguity.
+
+[05:27] Adding the two ones back is the inverse. For any j, the exact survival probability is a single partition ratio. No independence assumption has entered.
+
+Where π enters the answer
+
+[05:38] Write P for the partition numbers. Count all the boxes. Each part of size d contributes d times its multiplicity. Count that multiplicity by asking if there are at least one, two, or more copies.
+
+[05:51] Deleting k copies of d removes j boxes. All possible divisors of j contribute, giving the sum of divisors in the recurrence.
+
+[05:59] Sum the divisor weights up to m. Each k gives a triangle up to the integer part of m over k. After scaling, these triangles give the sum of reciprocal squares.
+
+The discrete slope that replaces a full asymptotic
+
+[06:10] Abel summation transfers the average divisor estimate to the decreasing weights P of n minus j. This identifies the scale of the weighted sum S.
+
+[06:19] The useful trick is to square two cumulative quantities before taking differences. The leading terms are twice S times C, and twice n times C times P. The remaining ratios vanish.
+
+[06:31] The horizontal increments are positive. Bounds on the late slopes therefore bound the slope of the whole chord. Take square roots and use the first limit. This gives a local estimate for P.
+
+Turn a short product into a probability
+
+[06:43] Since successive cumulative counts differ by P, the change in their logarithms is asymptotic to alpha divided by the square root of n.
+
+[06:52] Add these changes over about x times s steps. Each term is almost the same. The sum tends to x, giving the exponential ratio in the reverse direction.
+
+[07:02] The local factors for P over C cancel asymptotically. So the number of fixed points, divided by s, approaches a unit exponential law. In particular, columns with no ones become negligible.
+
+Design the row around the median
+
+[07:15] The median of this distribution is the natural logarithm of two. If the scaled threshold lies to its right, the negative region will capture a majority.
+
+[07:24] The analysis will put the threshold near r squared. To aim at gamma times s, we should choose roughly the square root of gamma times s many rows before the singleton.
+
+[07:35] This explains the fourth root. The fixed point count lives on a square root scale, while the threshold is quadratic in the number of rows. The shape follows from matching them.
+
+
+CHAPTER 04  /  CALIBRATING THE BLOCKS
+
+Many small blocks, one prescribed size
+
+[07:45] Here is the actual recipe for large n. The number of rows in the top block is a power of two. Its size is small compared with the total we want.
+
+[07:54] Each subsequent block adds a small fraction v of the running total. Round the first addition to an odd integer, and the rest upwards. Stop at the first crossing of the target.
+
+[08:05] Since v tends to zero, the overshoot becomes negligible. A second feature matters later. The number of stages times v squared tends to zero. That is the scale at which variances add.
+
+Why the heights come in different scales
+
+[08:17] Assign the top block depth zero. Each later block gets its own depth. All these depths shrink, yet successive ones are far apart in relative terms.
+
+[08:26] The height formula balances the pull from the cycle factors against the interaction with earlier rows. Multiply through by the depth and the earlier row count to see the available margin.
+
+[08:37] The logarithmic ratio approaches one. The earlier count squared stays below gamma times s. This is where fixing gamma strictly below one leaves room for the error estimates.
+
+Fit the last few boxes exactly
+
+[08:48] Approximations alone could miss infinitely many degrees. Suppose the top block has eight rows and the next has three. We need the remaining area to be divisible by eight.
+
+[08:59] Increase the second length by seven. This uses twenty one boxes, exactly five modulo eight. Every residue can be reached since the two block sizes are coprime.
+
+[09:09] The general recipe changes the second length by less than the top block size, then solves for the first length. The scale gaps preserve the strict ordering for all sufficiently large degrees.
+
+How to control almost every column
+
+[09:21] To estimate the other cycle counts, first forget the size constraint. Give each length its own independent geometric count. The chance of seeing m copies or more decays exponentially.
+
+[09:33] Multiplying the point probabilities gives a common factor times an exponential depending only on total size. Condition on size n and every partition has exactly the same probability.
+
+[09:45] The manuscript makes failures of its concentration estimates rare enough to survive that conditioning. The separate demand for at least one fixed point follows from the ratio argument.
+
+One column must work at every angle
+
+[09:56] Split the powers at K. Below it, cumulative sums of k times b sub k stay close to their predictable trend over the ranges we need.
+
+[10:05] Above the cut, the second moment fixes the scale of the top cluster. A fourth moment bound controls the error in the quadratic approximation.
+
+[10:14] One frequency can miss a large separation if the angles wrap around. Many frequencies together detect it. Here D is chord length. A fine grid and derivative bounds extend the estimates to every angle.
+
+
+CHAPTER 05  /  MOVING THE CONTOUR
+
+A constant term is a circle average
+
+[10:26] As a point travels around a circle, every nonconstant integer power averages to zero. The constant survives. Repeat this in all variables and we have an integral for A.
+
+[10:38] If all nodes lie close to one common direction with radii near one, the first sum is nearly r times that direction. The second sum reverses it.
+
+[10:47] Their product is nearly r squared. But F is complex. Even a region with enormous absolute mass could contribute almost nothing after cancellation. We must control the phase.
+
+How a contour shift stops cancellation
+
+[10:59] Watch this simpler integral first. The positive and negative lobes nearly cancel. The imaginary part is odd, so its integral is zero.
+
+[11:08] Complete the square and slide the path two units upwards. The integrand is entire. The vertical ends of a large rectangle disappear because of Gaussian decay.
+
+[11:18] On the new line, every contribution is positive. We can now read off the tiny answer. Our character integral needs a different curved displacement for every block.
+
+A Gaussian reference that keeps the repulsion
+
+[11:29] First build a positive reference measure. A Gaussian draws the coordinates towards the origin. The picture shows its density for two coordinates.
+
+[11:38] Now multiply by the squared differences from the equal rows. Equal coordinates have zero density. That is why treating the nodes as independent Gaussians would give the wrong integral.
+
+[11:49] On a fixed box this ensemble controls fluctuations of sums of smooth observables. Crucially, the variance bound for a Lipschitz function need not grow with the number of points.
+
+One holomorphic map for each block
+
+[12:00] Write each point using a common rotation P, a block depth and a local width. After factoring out the reference density, study the logarithm of the remaining complex factor.
+
+[12:11] The correction changes both the radius and the angle. Its purpose is to cancel the first variation of that logarithm at the reference distribution, including interactions between blocks.
+
+[12:23] Moving the points changes their gaps. The divided difference accounts for that change, and its diagonal limit supplies the derivative for the volume element. Leaving it out would change the answer.
+
+Solve for the curve, including its own distortion
+
+[12:34] To cancel the linear variation, a constant in the gradient is harmless. Subtract the value at zero and divide by x. Holomorphicity makes the apparent singularity removable.
+
+[12:46] The unknown appears again inside the gradient and the logarithmic gap correction. The projection removes the top block's mean displacement. The reference law is denoted by nu.
+
+[12:56] Uniform bounds keep this update inside a small ball and make it a contraction. Iteration gives a solution for all blocks simultaneously. Solving just the separate quadratic approximations would miss the coupling.
+
+First rotate the top cluster
+
+[13:10] A common rotation changes neither Laurent polynomial. We must keep that degree of freedom exactly once. Start with the top circle, whose points usually occupy a short arc in the central region.
+
+[13:22] Balance the angular offsets, limiting the influence of distant points. When nine tenths of the points are tightly grouped, the balance has a unique local root. It moves with the cluster.
+
+[13:33] Only now do we centre the later circles. At these fixed top angles each later variable has its own one-dimensional contour. This order is crucial.
+
+What if the cluster breaks apart?
+
+[13:43] When the top points are too dispersed, the short arc rule need not work. The proof marks every top label as exceptional. The later circles still need a direction.
+
+[13:53] Choose a top angle with the smallest sum of capped squared distances to the other top points. Resolve ties by index. The selected direction can jump.
+
+[14:02] This is why the order mattered. Each later integral picks out a constant term before the top integral is evaluated. No derivative of that jumping choice with respect to a top angle is required.
+
+
+CHAPTER 06  /  PROVING DOMINANCE
+
+Why the remaining phase stays small
+
+[14:15] On the central region the transported logarithm splits into single block errors and a smaller interaction remainder. Symmetry makes the later block means real. Absorb them into one positive mass.
+
+[14:28] After centring, independence under the product reference law lets us add variances. Adding absolute errors instead would cost roughly L times v, which need not vanish.
+
+[14:39] Exponential moment estimates control rare large errors. The top block is handled on its own trace slice. The complex integral and its absolute version now have the same positive leading term.
+
+How to compare a point outside the box
+
+[14:51] In the narrow case, mark each coordinate outside its box. The cost of losing one coordinate depends on the size of its block. The wide case also marks the entire top.
+
+[15:01] For comparison only, move the outliers to their block centres. This preserves a reference configuration in the controlled region. There is a trap if two replacements coincide.
+
+[15:12] Their squared gap would vanish. Replace each affected within block pair factor by the squared local scale instead. This modified reference is the quantity against which decay can be measured.
+
+Why points away from the centre lose mass
+
+[15:24] High powers damp the inner circles. On the top block, misalignment reduces the squared magnitude of a sum of rotating vectors.
+
+[15:32] Expand the squared modulus. Each separated pair contributes a cosine deficit. Sum over many frequencies so that accidental alignment at a single frequency cannot hide the loss.
+
+[15:44] Lower frequencies reach the deeper circles. A band near the reciprocal of each depth tests the corresponding block against earlier points. The scale separation makes those tests effective.
+
+Pay for each outlier only once
+
+[15:56] Spreading points can increase the Vandermonde factors. So even a genuine loss in the power sums is insufficient until the gain on the other side is accounted for.
+
+[16:06] The proof keeps signed differences against the reference, assigns pair deficits without reuse, and bounds the radial changes. Together they leave a saving proportional to the block size for each exception.
+
+[16:18] The resulting exponential suppression beats the cost of deleting pairs, changing variables and integrating missing coordinates. The comparison uses the modified reference with all its retained pair factors.
+
+There are many ways to be outside
+
+[16:31] For each nonempty choice of discarded labels, measure the absolute integral in units of the central mass. Fix a large box first. For sufficiently large degree the cost is at most exponential in minus U.
+
+[16:44] Now sum over all subsets. Each label contributes one if kept and a tiny factor if discarded. Subtract the empty choice. There are two cases for the top angles.
+
+[16:54] Even the smallest block grows much faster than the logarithm of the total number of rows. The entire exterior is negligible. That includes the number of ways to choose the exceptions.
+
+Put both estimates on the same scale
+
+[17:06] Now combine the estimates. The central region contributes one positive unit to leading order, and even its absolute integral has that same scale.
+
+[17:15] The entire exterior, even in absolute value, is smaller by a factor tending to zero. So it cannot cancel the centre. This establishes positivity of A.
+
+[17:25] At the centre Q differs from r squared by a vanishing relative error. Outside, that difference is at most a constant times r squared. The two bounds together give the required comparison.
+
+
+CHAPTER 07  /  THE DISPROOF
+
+How the uncertainty shrinks to zero
+
+[17:37] Return to the sign test. First divide by the positive central term. Then divide by s. Almost every column now has a threshold close to the same number, gamma.
+
+[17:48] To the left of gamma minus epsilon, the character must be negative. To the right of gamma plus epsilon, it must be positive. Only the thin band and the exceptional columns are undecided.
+
+[18:00] The exponential law puts no atom at gamma. The band loses all its probability as it shrinks. Zeros disappear in proportion, and the entire area on the left becomes the negative share.
+
+The number that disproves OPAC-038
+
+[18:12] For a concrete witness, take a length constant of four fifths. Squaring gives point six four. That threshold is in units of the square root of n.
+
+[18:21] The exponential law uses a different unit. Multiply by pi over the square root of six. Now the threshold sits comfortably beyond the median.
+
+[18:30] One minus the surviving tail gives just under fifty six percent. Eventually at least fifty five point nine percent are negative. Sign never exceeds half. That disproves the conjecture.
+
+Where the extra negatives come from
+
+[18:42] On odd columns, sign already scores every possible point. To beat it, the negatives gained on even columns must outnumber the positive and zero entries lost on odd columns.
+
+[18:54] The fitted construction wins by more than five point nine percentage points in all sufficiently large degrees. The proof supplies no numerical starting degree.
+
+[19:04] Alex Miller asked what happens when zeros are removed. This can only increase our fraction, while sign has no zeros to remove. Sign loses again. Finding the best row remains open.
+
+Why the stronger result took another comparison
+
+[19:15] The paper also gives a prescribed family for every fixed gamma between zero and one. It is tempting to substitute a larger gamma in the fitted proof. One numerical inequality blocks that shortcut.
+
+[19:28] For gamma equal to point nine, the ratio on the square root scale exceeds the old cap. The two constructions can share a limiting scale without having identical integer rows.
+
+[19:38] The later comparison keeps a reserve depending on one minus gamma. It controls the cross block losses and uses a common reference for both integrals. The estimates are for each fixed parameter.
+
+What 63.21 percent means
+
+[19:51] Let m be the largest raw negative fraction in each degree. For any fixed gamma below one, the corresponding rows give a floor for the lower limit of those maxima.
+
+[20:01] Now move gamma towards one from below. This gives sixty three point two one percent as a lower bound for both lower limits. We never need a contour at gamma equal to one.
+
+[20:12] There is no matching upper bound here. A different staircase, or several final cells, could change the threshold. A longer tail would also demand new coefficient estimates.
+
+What the formal proof actually checks
+
+[20:23] The December manuscript left the full range of gamma conditional. The later Lean development proves the missing comparison. The character identification matters because a coefficient formula alone could describe the wrong object.
+
+[20:37] The final statement quantifies over actual irreducible representations of the symmetric group. Eventually in every degree, both fractions can be made arbitrarily close to the endpoint, with a vanishing proportion of zeros.
+
+[20:51] The checked declarations depend on the three standard axioms shown here. Formal checking verifies the stated mathematical implications. Human readers can still scrutinise the interpretation and the exposition.
+
+
+CHAPTER 08  /  FURTHER RESULTS
+
+A second use for the deletion trick
+
+[21:05] Which ingredients travel to other problems? Start with the simplest. Require two ones and two twos at the same time. An exact deletion argument still works.
+
+[21:16] Take out six boxes. Every partition of the remaining size occurs once. This works for any fixed collection of part sizes, even though their multiplicities are dependent at finite n.
+
+[21:27] Scale each multiplicity by its part size and divide by s. The limiting joint tail factors. This recovers independent exponential limits for finitely many sizes, one part of the theory of random partitions.
+
+From fixed points to the largest part
+
+[21:41] The total number of parts is a different statistic. Transposing a Young diagram exchanges it with the largest part. The relevant scale is now s times log s, beyond the fixed point limit.
+
+[21:52] Keep the rounding errors in the divisor sum. They cost order m log m up to m. Carry this error through the discrete slope and the estimate now holds across the longer range.
+
+[22:03] Consider the part sizes above this moving threshold. Only a few should be occupied. Count each occupied size once, regardless of how many copies occur.
+
+The chance of no large part
+
+[22:12] The sum of these tiny occupation probabilities is a geometric series tending to e to the minus x. Larger parts are negligible by the same ratio estimate and a union bound.
+
+[22:24] To count ordered sets of k distinct occupied sizes, delete one copy of each. The uniform estimate turns each joint probability into a product. Repeated indices contribute vanishing weight.
+
+[22:37] These are the factorial moments of a Poisson variable. Inclusion and exclusion give its probability of zero. That is the Gumbel distribution. The accompanying notes give this extra argument separately from the formal proof.
+
+What survives in the alternating group?
+
+[22:51] The alternating group keeps only even permutations. Some classes split in two. On four letters the 3-cycles form a single symmetric group class, but two alternating group classes.
+
+[23:02] For our large rows, length squared is smaller than the area, so transposition changes the diagram. The standard restriction theorem then keeps the representation irreducible on the alternating group.
+
+[23:15] Deleting ones preserves parity. The correction from q is negligible. Splitting is also negligible, since swapping two fixed points prevents a split. So the same limiting negative share carries over.
+
+How a negative majority can have a positive sum
+
+[23:27] Return to the symmetric group. Counting signs forgets size. Can a majority of entries be negative while the identity alone supplies almost the entire row sum? For these shapes, yes.
+
+[23:38] Both the longest row and longest column are sublinear. Roichman's bound gives exponential decay in the support size. The partition count grows too slowly to defeat that decay.
+
+[23:49] For fixed support, the bound of Feray and Shniady makes every nonidentity ratio vanish. Dominated convergence now gives the two asymptotics. Stanley's request for a positive combinatorial interpretation is a different question.
+
+
+CHAPTER 09  /  RESEARCH DIRECTIONS
+
+Where the transfer can fail
+
+[24:04] For signed permutations there are two colours of cycle. Suppose we pull back a character from the ordinary symmetric group. Its value forgets the colours. The uniform class law remembers them.
+
+[24:16] If there are three cycles of one length, there are four ways to choose how many carry each sign. These factors multiply. The projected distribution gives unequal weights to ordinary columns.
+
+[24:28] A negligible set for the old distribution might now have significant weight. A real extension would need typical profiles for this new measure, and a fresh comparison for genuinely paired shapes.
+
+A selected row and a random diagram
+
+[24:40] Our zero estimate describes a chosen sequence of rows. The divisibility theorem of Peluse and Soundararajan concerns the whole table. Being divisible by a fixed integer does not mean being zero.
+
+[24:52] The limit shapes of Vershik and Kerov, and Logan and Shepp, use dimension squared weights. Our short diagrams are extremely rare there. A tableau is determined by the row of each number.
+
+[25:03] This elementary bound already tends to zero. A Gaussian density inside a proof about selected rows cannot, by itself, recover the limit shape of a different distribution.
+
+What would a new universality theorem need?
+
+[25:15] The transport controls a ratio of integrals. The concentration estimate controls smooth sums. Both are powerful precisely because they average over many points.
+
+[25:25] Deift and Zhou developed a method for oscillatory problems. Baik, Deift and Johansson used that approach to study fluctuations in longest increasing subsequences. Matching a leading integral alone leaves local statistics undetermined.
+
+[25:40] One concrete challenge is to add a local probe to the transported density and show that the error stays small at its scale. Likewise, exterior decay alone cannot replace a global character bound.
+
+The Watts construction in one picture
+
+[25:52] The distinctive step in the Watts construction is how the pieces fit together. Equal rows build the squared differences. One last box turns a character into a threshold test.
+
+[26:03] A separate holomorphic map for each scale controls the phase. The two stage contour handles the common rotation. Paying for the outliers proves that the centre really determines the answer.
+
+[26:15] The partition ratio turns that threshold into a count. That is how an enormous character table yields to a question about its simplest cycles. How many points stay fixed?
+
+A disproof by blocks of equal parts
+
+[26:26] Simon Watts selected the problem and directed the investigation.
+
+[26:30] The manuscript credits ChatGPT with generating the construction, mathematical arguments, formal code and text.
+
+[26:38] The accompanying notes separate the formal results, the further deductions in this lecture, and the questions still open.

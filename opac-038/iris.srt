@@ -1,0 +1,1352 @@
+1
+00:00:00,000 --> 00:00:04,600
+Imagine a table of integers so large that you will never see it.
+
+2
+00:00:04,600 --> 00:00:07,600
+You want a row in which most entries are negative.
+
+3
+00:00:07,600 --> 00:00:12,200
+In his paper, Simon Watts turns that search into a design problem.
+
+4
+00:00:12,200 --> 00:00:15,200
+Can the shape of a row make its signs predictable?
+
+5
+00:00:15,200 --> 00:00:20,467
+For the right shape, almost every column gives up its sign when you count just one thing.
+
+6
+00:00:20,467 --> 00:00:22,733
+How many points stay fixed?
+
+7
+00:00:22,733 --> 00:00:28,600
+Follow the arrows. Three letters move in a loop. Two exchange places. Six and seven stay put.
+
+8
+00:00:28,600 --> 00:00:32,067
+Relabel the letters. The loops still have the same lengths.
+
+9
+00:00:32,067 --> 00:00:37,400
+Those lengths, sorted into a partition of seven, determine the entire conjugacy class.
+
+10
+00:00:37,400 --> 00:00:42,200
+Let f sub k count the loops of length k. So this column has two fixed points.
+
+11
+00:00:42,200 --> 00:00:45,267
+We give every partition exactly one vote.
+
+12
+00:00:45,267 --> 00:00:51,400
+On four letters there are five cycle types. There are also five irreducible representations.
+
+13
+00:00:51,400 --> 00:00:55,333
+Each entry is the trace of a representing matrix for that column.
+
+14
+00:00:55,333 --> 00:01:01,000
+These traces are integers. A score of minus three counts exactly as much as minus one.
+
+15
+00:01:01,000 --> 00:01:03,600
+A zero contributes nothing to the count.
+
+16
+00:01:03,600 --> 00:01:08,733
+Sign gives minus one on odd permutations. Here it scores two out of five.
+
+17
+00:01:08,733 --> 00:01:13,667
+Sam Hopkins asked if it always ties or wins once the degree is large enough.
+
+18
+00:01:13,667 --> 00:01:16,400
+Each even length reverses the sign.
+
+19
+00:01:16,400 --> 00:01:21,733
+To count even classes minus odd classes, attach a minus sign to every even part.
+
+20
+00:01:21,733 --> 00:01:27,333
+Once we cancel the factors, the generating function simplifies to the product on screen.
+
+21
+00:01:27,333 --> 00:01:33,067
+Its coefficient counts partitions into distinct odd parts. Call that number q of n.
+
+22
+00:01:33,067 --> 00:01:38,067
+The sum of the two counts is p of n. Subtract the difference, then divide by two.
+
+23
+00:01:38,067 --> 00:01:43,067
+Sign can never exceed half. A persistent majority would settle the question.
+
+24
+00:01:43,067 --> 00:01:49,533
+An earlier search tried hooks. A hook has one long horizontal arm and one long vertical leg.
+
+25
+00:01:49,533 --> 00:01:52,533
+Look at the example on a hundred and twelve letters.
+
+26
+00:01:52,533 --> 00:01:57,067
+This row beats sign by more than three hundred and seventy thousand entries.
+
+27
+00:01:57,067 --> 00:02:00,667
+That sounds decisive until you remember the word eventually.
+
+28
+00:02:00,667 --> 00:02:05,600
+Three degrees later the lead reverses. We need wins at unbounded degrees.
+
+29
+00:02:05,600 --> 00:02:10,733
+The block construction goes further. It works in every sufficiently large degree.
+
+30
+00:02:10,733 --> 00:02:14,733
+Replace the hook by a staircase of rectangular blocks.
+
+31
+00:02:14,733 --> 00:02:20,000
+In this miniature, the first three rows each have twelve boxes. The next two each have eight.
+
+32
+00:02:20,000 --> 00:02:23,667
+Count the rows inside these blocks. Call their total r.
+
+33
+00:02:23,667 --> 00:02:28,133
+In the actual proof, both the number of blocks and their sizes grow with the degree.
+
+34
+00:02:28,133 --> 00:02:32,000
+Now add a single box underneath. This makes sixty eight boxes.
+
+35
+00:02:32,000 --> 00:02:37,200
+The example illustrates the shape. That last box is what changes the algebra.
+
+36
+00:02:37,200 --> 00:02:42,267
+Here is a calculation small enough to do by hand. Take the partition two, one.
+
+37
+00:02:42,267 --> 00:02:46,400
+Add the staircase one, zero to get the target exponents three, one.
+
+38
+00:02:46,400 --> 00:02:51,467
+Frobenius tells us to multiply the Vandermonde by one power sum per cycle.
+
+39
+00:02:51,467 --> 00:02:54,800
+At the identity, all three cycles have length one.
+
+40
+00:02:54,800 --> 00:03:01,267
+The x term contributes three ways to pick a single y. The minus y term contributes minus one.
+
+41
+00:03:01,267 --> 00:03:05,667
+The coefficient is two, the dimension of the standard representation.
+
+42
+00:03:05,667 --> 00:03:11,733
+Now give the last row its own variable, w. Divide the Vandermonde by its leading monomial.
+
+43
+00:03:11,733 --> 00:03:15,467
+The single box asks for exactly one power of w.
+
+44
+00:03:15,467 --> 00:03:21,200
+A cycle of length two would already give too many powers. Only a fixed point can supply one.
+
+45
+00:03:21,200 --> 00:03:25,200
+There are f one choices, and we remove one factor of S one.
+
+46
+00:03:25,200 --> 00:03:31,067
+Or take the linear term from a Vandermonde factor. That gives minus the sum of reciprocals.
+
+47
+00:03:31,067 --> 00:03:37,200
+Factoring out the same cycle product leaves an extra S one. Call this product of sums Q.
+
+48
+00:03:37,200 --> 00:03:41,467
+Inside an equal block, all the other factors are symmetric.
+
+49
+00:03:41,467 --> 00:03:47,733
+We may average the forward Vandermonde over every
+order of the variables without changing the constant term.
+
+50
+00:03:47,733 --> 00:03:53,867
+For two variables, expand these two factors. Their product equals the sum over both orders.
+
+51
+00:03:53,867 --> 00:03:58,200
+On a common circle this is the squared distance between the unit directions.
+
+52
+00:03:58,200 --> 00:04:02,667
+The determinant expansion gives the same identity for a whole block.
+
+53
+00:04:02,667 --> 00:04:08,800
+Each pair within it now has both orientations. Pairs between different blocks keep just one.
+
+54
+00:04:08,800 --> 00:04:13,667
+Call the remaining Laurent polynomial F. It includes the inverse height powers,
+
+55
+00:04:13,667 --> 00:04:19,867
+cycle factors with one fixed point removed, and the pair factors. C T picks the constant term.
+
+56
+00:04:19,867 --> 00:04:24,867
+Putting the two ways to supply w back together gives this exact identity.
+
+57
+00:04:24,867 --> 00:04:29,667
+The factorials clear the averaging denominators. Their product is positive.
+
+58
+00:04:29,667 --> 00:04:34,200
+If A is positive, the sign is a threshold test. Here is the catch.
+
+59
+00:04:34,200 --> 00:04:40,467
+A and B still depend on the entire column. We need
+nearly the same threshold for almost every column.
+
+60
+00:04:40,467 --> 00:04:43,800
+Take two equal rows of length two, then one box.
+
+61
+00:04:43,800 --> 00:04:49,333
+Use a transposition and three fixed points. With two variables the leftover product is small.
+
+62
+00:04:49,333 --> 00:04:55,467
+Write u for the sum of the two ratios. Only odd powers occur, so the constant term A vanishes.
+
+63
+00:04:55,467 --> 00:04:58,600
+This illustrates why we have to prove positivity.
+
+64
+00:04:58,600 --> 00:05:02,933
+Multiplying by Q gives a constant term of eight minus six.
+
+65
+00:05:02,933 --> 00:05:07,000
+Even though the quotient is undefined, the exact identity survives.
+
+66
+00:05:07,000 --> 00:05:10,267
+Divide minus two by two to get minus one.
+
+67
+00:05:10,267 --> 00:05:15,133
+Set the hard analysis aside for a moment. If we knew the threshold,
+
+68
+00:05:15,133 --> 00:05:20,600
+how many columns would lie below it? Consider a partition of nine with at least two ones.
+
+69
+00:05:20,600 --> 00:05:24,400
+Delete two ones. Every result is a partition of seven.
+
+70
+00:05:24,400 --> 00:05:27,867
+A third one may remain, and that causes no ambiguity.
+
+71
+00:05:27,867 --> 00:05:30,600
+Adding the two ones back is the inverse.
+
+72
+00:05:30,600 --> 00:05:35,600
+For any j, the exact survival probability is a single partition ratio.
+
+73
+00:05:35,600 --> 00:05:38,467
+No independence assumption has entered.
+
+74
+00:05:38,467 --> 00:05:42,333
+Write P for the partition numbers. Count all the boxes.
+
+75
+00:05:42,333 --> 00:05:46,000
+Each part of size d contributes d times its multiplicity.
+
+76
+00:05:46,000 --> 00:05:51,067
+Count that multiplicity by asking if there are at least one, two, or more copies.
+
+77
+00:05:51,067 --> 00:05:54,733
+Deleting k copies of d removes j boxes.
+
+78
+00:05:54,733 --> 00:05:59,733
+All possible divisors of j contribute, giving the sum of divisors in the recurrence.
+
+79
+00:05:59,733 --> 00:06:06,133
+Sum the divisor weights up to m. Each k gives a triangle up to the integer part of m over k.
+
+80
+00:06:06,133 --> 00:06:10,600
+After scaling, these triangles give the sum of reciprocal squares.
+
+81
+00:06:10,600 --> 00:06:16,867
+Abel summation transfers the average divisor estimate to the decreasing weights P of n minus j.
+
+82
+00:06:16,867 --> 00:06:19,867
+This identifies the scale of the weighted sum S.
+
+83
+00:06:19,867 --> 00:06:24,933
+The useful trick is to square two cumulative quantities before taking differences.
+
+84
+00:06:24,933 --> 00:06:31,867
+The leading terms are twice S times C, and twice n times C times P. The remaining ratios vanish.
+
+85
+00:06:31,867 --> 00:06:38,133
+The horizontal increments are positive. Bounds on the
+late slopes therefore bound the slope of the whole chord.
+
+86
+00:06:38,133 --> 00:06:43,333
+Take square roots and use the first limit. This gives a local estimate for P.
+
+87
+00:06:43,333 --> 00:06:46,600
+Since successive cumulative counts differ by P,
+
+88
+00:06:46,600 --> 00:06:52,000
+the change in their logarithms is asymptotic to alpha divided by the square root of n.
+
+89
+00:06:52,000 --> 00:06:57,467
+Add these changes over about x times s steps. Each term is almost the same.
+
+90
+00:06:57,467 --> 00:07:02,267
+The sum tends to x, giving the exponential ratio in the reverse direction.
+
+91
+00:07:02,267 --> 00:07:06,467
+The local factors for P over C cancel asymptotically.
+
+92
+00:07:06,467 --> 00:07:11,267
+So the number of fixed points, divided by s, approaches a unit exponential law.
+
+93
+00:07:11,267 --> 00:07:15,067
+In particular, columns with no ones become negligible.
+
+94
+00:07:15,067 --> 00:07:19,333
+The median of this distribution is the natural logarithm of two.
+
+95
+00:07:19,333 --> 00:07:24,533
+If the scaled threshold lies to its right, the negative region will capture a majority.
+
+96
+00:07:24,533 --> 00:07:29,800
+The analysis will put the threshold near r squared. To aim at gamma times s,
+
+97
+00:07:29,800 --> 00:07:35,000
+we should choose roughly the square root of gamma times s many rows before the singleton.
+
+98
+00:07:35,000 --> 00:07:39,667
+This explains the fourth root. The fixed point count lives on a square root scale,
+
+99
+00:07:39,667 --> 00:07:45,267
+while the threshold is quadratic in the number of rows. The shape follows from matching them.
+
+100
+00:07:45,267 --> 00:07:48,667
+Here is the actual recipe for large n.
+
+101
+00:07:48,667 --> 00:07:54,533
+The number of rows in the top block is a power of two.
+Its size is small compared with the total we want.
+
+102
+00:07:54,533 --> 00:07:58,933
+Each subsequent block adds a small fraction v of the running total.
+
+103
+00:07:58,933 --> 00:08:05,267
+Round the first addition to an odd integer, and the
+rest upwards. Stop at the first crossing of the target.
+
+104
+00:08:05,267 --> 00:08:11,200
+Since v tends to zero, the overshoot becomes negligible. A second feature matters later.
+
+105
+00:08:11,200 --> 00:08:17,267
+The number of stages times v squared tends to zero. That is the scale at which variances add.
+
+106
+00:08:17,267 --> 00:08:21,733
+Assign the top block depth zero. Each later block gets its own depth.
+
+107
+00:08:21,733 --> 00:08:26,133
+All these depths shrink, yet successive ones are far apart in relative terms.
+
+108
+00:08:26,133 --> 00:08:32,333
+The height formula balances the pull from the cycle
+factors against the interaction with earlier rows.
+
+109
+00:08:32,333 --> 00:08:37,400
+Multiply through by the depth and the earlier row count to see the available margin.
+
+110
+00:08:37,400 --> 00:08:43,467
+The logarithmic ratio approaches one. The earlier count squared stays below gamma times s.
+
+111
+00:08:43,467 --> 00:08:48,333
+This is where fixing gamma strictly below one leaves room for the error estimates.
+
+112
+00:08:48,333 --> 00:08:52,400
+Approximations alone could miss infinitely many degrees.
+
+113
+00:08:52,400 --> 00:08:59,067
+Suppose the top block has eight rows and the next has three.
+We need the remaining area to be divisible by eight.
+
+114
+00:08:59,067 --> 00:09:05,733
+Increase the second length by seven. This uses twenty one boxes, exactly five modulo eight.
+
+115
+00:09:05,733 --> 00:09:09,800
+Every residue can be reached since the two block sizes are coprime.
+
+116
+00:09:09,800 --> 00:09:16,667
+The general recipe changes the second length by less
+than the top block size, then solves for the first length.
+
+117
+00:09:16,667 --> 00:09:21,667
+The scale gaps preserve the strict ordering for all sufficiently large degrees.
+
+118
+00:09:21,667 --> 00:09:25,933
+To estimate the other cycle counts, first forget the size constraint.
+
+119
+00:09:25,933 --> 00:09:29,133
+Give each length its own independent geometric count.
+
+120
+00:09:29,133 --> 00:09:33,200
+The chance of seeing m copies or more decays exponentially.
+
+121
+00:09:33,200 --> 00:09:40,333
+Multiplying the point probabilities gives a common
+factor times an exponential depending only on total size.
+
+122
+00:09:40,333 --> 00:09:45,533
+Condition on size n and every partition has exactly the same probability.
+
+123
+00:09:45,533 --> 00:09:51,600
+The manuscript makes failures of its concentration
+estimates rare enough to survive that conditioning.
+
+124
+00:09:51,600 --> 00:09:56,867
+The separate demand for at least one fixed point follows from the ratio argument.
+
+125
+00:09:56,867 --> 00:09:59,267
+Split the powers at K. Below it,
+
+126
+00:09:59,267 --> 00:10:05,333
+cumulative sums of k times b sub k stay close to their predictable trend over the ranges we need.
+
+127
+00:10:05,333 --> 00:10:09,667
+Above the cut, the second moment fixes the scale of the top cluster.
+
+128
+00:10:09,667 --> 00:10:14,067
+A fourth moment bound controls the error in the quadratic approximation.
+
+129
+00:10:14,067 --> 00:10:18,667
+One frequency can miss a large separation if the angles wrap around.
+
+130
+00:10:18,667 --> 00:10:22,400
+Many frequencies together detect it. Here D is chord length.
+
+131
+00:10:22,400 --> 00:10:26,933
+A fine grid and derivative bounds extend the estimates to every angle.
+
+132
+00:10:26,933 --> 00:10:33,333
+As a point travels around a circle, every nonconstant integer power averages to zero.
+
+133
+00:10:33,333 --> 00:10:38,600
+The constant survives. Repeat this in all variables and we have an integral for A.
+
+134
+00:10:38,600 --> 00:10:42,933
+If all nodes lie close to one common direction with radii near one,
+
+135
+00:10:42,933 --> 00:10:47,933
+the first sum is nearly r times that direction. The second sum reverses it.
+
+136
+00:10:47,933 --> 00:10:52,067
+Their product is nearly r squared. But F is complex.
+
+137
+00:10:52,067 --> 00:10:57,400
+Even a region with enormous absolute mass could contribute almost nothing after cancellation.
+
+138
+00:10:57,400 --> 00:10:59,667
+We must control the phase.
+
+139
+00:10:59,667 --> 00:11:04,733
+Watch this simpler integral first. The positive and negative lobes nearly cancel.
+
+140
+00:11:04,733 --> 00:11:08,467
+The imaginary part is odd, so its integral is zero.
+
+141
+00:11:08,467 --> 00:11:13,800
+Complete the square and slide the path two units upwards. The integrand is entire.
+
+142
+00:11:13,800 --> 00:11:18,600
+The vertical ends of a large rectangle disappear because of Gaussian decay.
+
+143
+00:11:18,600 --> 00:11:24,533
+On the new line, every contribution is positive. We can now read off the tiny answer.
+
+144
+00:11:24,533 --> 00:11:29,200
+Our character integral needs a different curved displacement for every block.
+
+145
+00:11:29,200 --> 00:11:34,800
+First build a positive reference measure. A Gaussian draws the coordinates towards the origin.
+
+146
+00:11:34,800 --> 00:11:38,000
+The picture shows its density for two coordinates.
+
+147
+00:11:38,000 --> 00:11:44,467
+Now multiply by the squared differences from the
+equal rows. Equal coordinates have zero density.
+
+148
+00:11:44,467 --> 00:11:49,133
+That is why treating the nodes as independent Gaussians would give the wrong integral.
+
+149
+00:11:49,133 --> 00:11:54,933
+On a fixed box this ensemble controls fluctuations of sums of smooth observables.
+
+150
+00:11:54,933 --> 00:12:00,600
+Crucially, the variance bound for a Lipschitz function need not grow with the number of points.
+
+151
+00:12:00,600 --> 00:12:06,000
+Write each point using a common rotation P, a block depth and a local width.
+
+152
+00:12:06,000 --> 00:12:11,267
+After factoring out the reference density, study the logarithm of the remaining complex factor.
+
+153
+00:12:11,267 --> 00:12:15,000
+The correction changes both the radius and the angle.
+
+154
+00:12:15,000 --> 00:12:20,200
+Its purpose is to cancel the first variation of that logarithm at the reference distribution,
+
+155
+00:12:20,200 --> 00:12:23,000
+including interactions between blocks.
+
+156
+00:12:23,000 --> 00:12:27,933
+Moving the points changes their gaps. The divided difference accounts for that change,
+
+157
+00:12:27,933 --> 00:12:34,533
+and its diagonal limit supplies the derivative for the
+volume element. Leaving it out would change the answer.
+
+158
+00:12:34,533 --> 00:12:39,467
+To cancel the linear variation, a constant in the gradient is harmless.
+
+159
+00:12:39,467 --> 00:12:46,000
+Subtract the value at zero and divide by x.
+Holomorphicity makes the apparent singularity removable.
+
+160
+00:12:46,000 --> 00:12:50,933
+The unknown appears again inside the gradient and the logarithmic gap correction.
+
+161
+00:12:50,933 --> 00:12:56,867
+The projection removes the top block's mean displacement. The reference law is denoted by nu.
+
+162
+00:12:56,867 --> 00:13:01,867
+Uniform bounds keep this update inside a small ball and make it a contraction.
+
+163
+00:13:01,867 --> 00:13:05,667
+Iteration gives a solution for all blocks simultaneously.
+
+164
+00:13:05,667 --> 00:13:10,400
+Solving just the separate quadratic approximations would miss the coupling.
+
+165
+00:13:10,400 --> 00:13:17,133
+A common rotation changes neither Laurent polynomial.
+We must keep that degree of freedom exactly once.
+
+166
+00:13:17,133 --> 00:13:22,600
+Start with the top circle, whose points usually occupy a short arc in the central region.
+
+167
+00:13:22,600 --> 00:13:27,400
+Balance the angular offsets, limiting the influence of distant points.
+
+168
+00:13:27,400 --> 00:13:33,733
+When nine tenths of the points are tightly grouped,
+the balance has a unique local root. It moves with the cluster.
+
+169
+00:13:33,733 --> 00:13:36,467
+Only now do we centre the later circles.
+
+170
+00:13:36,467 --> 00:13:43,333
+At these fixed top angles each later variable has its
+own one-dimensional contour. This order is crucial.
+
+171
+00:13:43,333 --> 00:13:47,867
+When the top points are too dispersed, the short arc rule need not work.
+
+172
+00:13:47,867 --> 00:13:53,600
+The proof marks every top label as exceptional. The later circles still need a direction.
+
+173
+00:13:53,600 --> 00:13:58,933
+Choose a top angle with the smallest sum of capped squared distances to the other top points.
+
+174
+00:13:58,933 --> 00:14:02,867
+Resolve ties by index. The selected direction can jump.
+
+175
+00:14:02,867 --> 00:14:05,200
+This is why the order mattered.
+
+176
+00:14:05,200 --> 00:14:10,133
+Each later integral picks out a constant term before the top integral is evaluated.
+
+177
+00:14:10,133 --> 00:14:15,133
+No derivative of that jumping choice with respect to a top angle is required.
+
+178
+00:14:15,133 --> 00:14:22,800
+On the central region the transported logarithm splits into
+single block errors and a smaller interaction remainder.
+
+179
+00:14:22,800 --> 00:14:28,067
+Symmetry makes the later block means real. Absorb them into one positive mass.
+
+180
+00:14:28,067 --> 00:14:33,467
+After centring, independence under the product reference law lets us add variances.
+
+181
+00:14:33,467 --> 00:14:39,000
+Adding absolute errors instead would cost roughly L times v, which need not vanish.
+
+182
+00:14:39,000 --> 00:14:45,800
+Exponential moment estimates control rare large errors.
+The top block is handled on its own trace slice.
+
+183
+00:14:45,800 --> 00:14:51,133
+The complex integral and its absolute version now have the same positive leading term.
+
+184
+00:14:51,133 --> 00:14:54,933
+In the narrow case, mark each coordinate outside its box.
+
+185
+00:14:54,933 --> 00:15:01,600
+The cost of losing one coordinate depends on the size
+of its block. The wide case also marks the entire top.
+
+186
+00:15:01,600 --> 00:15:05,667
+For comparison only, move the outliers to their block centres.
+
+187
+00:15:05,667 --> 00:15:12,533
+This preserves a reference configuration in the controlled
+region. There is a trap if two replacements coincide.
+
+188
+00:15:12,533 --> 00:15:14,867
+Their squared gap would vanish.
+
+189
+00:15:14,867 --> 00:15:19,800
+Replace each affected within block pair factor by the squared local scale instead.
+
+190
+00:15:19,800 --> 00:15:24,600
+This modified reference is the quantity against which decay can be measured.
+
+191
+00:15:24,600 --> 00:15:27,267
+High powers damp the inner circles.
+
+192
+00:15:27,267 --> 00:15:32,733
+On the top block, misalignment reduces the squared magnitude of a sum of rotating vectors.
+
+193
+00:15:32,733 --> 00:15:38,267
+Expand the squared modulus. Each separated pair contributes a cosine deficit.
+
+194
+00:15:38,267 --> 00:15:44,333
+Sum over many frequencies so that accidental
+alignment at a single frequency cannot hide the loss.
+
+195
+00:15:44,333 --> 00:15:47,533
+Lower frequencies reach the deeper circles.
+
+196
+00:15:47,533 --> 00:15:52,800
+A band near the reciprocal of each depth tests the corresponding block against earlier points.
+
+197
+00:15:52,800 --> 00:15:56,200
+The scale separation makes those tests effective.
+
+198
+00:15:56,200 --> 00:15:59,733
+Spreading points can increase the Vandermonde factors.
+
+199
+00:15:59,733 --> 00:16:06,333
+So even a genuine loss in the power sums is insufficient
+until the gain on the other side is accounted for.
+
+200
+00:16:06,333 --> 00:16:11,733
+The proof keeps signed differences against the reference, assigns pair deficits without reuse,
+
+201
+00:16:11,733 --> 00:16:18,267
+and bounds the radial changes. Together they leave a
+saving proportional to the block size for each exception.
+
+202
+00:16:18,267 --> 00:16:22,933
+The resulting exponential suppression beats the cost of deleting pairs,
+
+203
+00:16:22,933 --> 00:16:26,133
+changing variables and integrating missing coordinates.
+
+204
+00:16:26,133 --> 00:16:31,400
+The comparison uses the modified reference with all its retained pair factors.
+
+205
+00:16:31,400 --> 00:16:37,867
+For each nonempty choice of discarded labels,
+measure the absolute integral in units of the central mass.
+
+206
+00:16:37,867 --> 00:16:44,400
+Fix a large box first. For sufficiently large degree the cost is at most exponential in minus U.
+
+207
+00:16:44,400 --> 00:16:50,733
+Now sum over all subsets. Each label contributes one if kept and a tiny factor if discarded.
+
+208
+00:16:50,733 --> 00:16:54,800
+Subtract the empty choice. There are two cases for the top angles.
+
+209
+00:16:54,800 --> 00:17:00,267
+Even the smallest block grows much faster than the logarithm of the total number of rows.
+
+210
+00:17:00,267 --> 00:17:06,267
+The entire exterior is negligible. That includes the number of ways to choose the exceptions.
+
+211
+00:17:06,267 --> 00:17:12,067
+Now combine the estimates. The central region contributes one positive unit to leading order,
+
+212
+00:17:12,067 --> 00:17:15,467
+and even its absolute integral has that same scale.
+
+213
+00:17:15,467 --> 00:17:21,133
+The entire exterior, even in absolute value, is smaller by a factor tending to zero.
+
+214
+00:17:21,133 --> 00:17:25,800
+So it cannot cancel the centre. This establishes positivity of A.
+
+215
+00:17:25,800 --> 00:17:30,467
+At the centre Q differs from r squared by a vanishing relative error.
+
+216
+00:17:30,467 --> 00:17:34,333
+Outside, that difference is at most a constant times r squared.
+
+217
+00:17:34,333 --> 00:17:37,867
+The two bounds together give the required comparison.
+
+218
+00:17:37,867 --> 00:17:43,000
+Return to the sign test. First divide by the positive central term.
+
+219
+00:17:43,000 --> 00:17:48,933
+Then divide by s. Almost every column now has a threshold close to the same number, gamma.
+
+220
+00:17:48,933 --> 00:17:53,467
+To the left of gamma minus epsilon, the character must be negative.
+
+221
+00:17:53,467 --> 00:17:56,933
+To the right of gamma plus epsilon, it must be positive.
+
+222
+00:17:56,933 --> 00:18:00,867
+Only the thin band and the exceptional columns are undecided.
+
+223
+00:18:00,867 --> 00:18:07,200
+The exponential law puts no atom at gamma. The band loses all its probability as it shrinks.
+
+224
+00:18:07,200 --> 00:18:12,800
+Zeros disappear in proportion, and the entire area on the left becomes the negative share.
+
+225
+00:18:12,800 --> 00:18:16,667
+For a concrete witness, take a length constant of four fifths.
+
+226
+00:18:16,667 --> 00:18:21,733
+Squaring gives point six four. That threshold is in units of the square root of n.
+
+227
+00:18:21,733 --> 00:18:27,600
+The exponential law uses a different unit. Multiply by pi over the square root of six.
+
+228
+00:18:27,600 --> 00:18:30,733
+Now the threshold sits comfortably beyond the median.
+
+229
+00:18:30,733 --> 00:18:35,133
+One minus the surviving tail gives just under fifty six percent.
+
+230
+00:18:35,133 --> 00:18:38,867
+Eventually at least fifty five point nine percent are negative.
+
+231
+00:18:38,867 --> 00:18:42,933
+Sign never exceeds half. That disproves the conjecture.
+
+232
+00:18:42,933 --> 00:18:47,133
+On odd columns, sign already scores every possible point.
+
+233
+00:18:47,133 --> 00:18:54,067
+To beat it, the negatives gained on even columns must
+outnumber the positive and zero entries lost on odd columns.
+
+234
+00:18:54,067 --> 00:19:00,733
+The fitted construction wins by more than five point
+nine percentage points in all sufficiently large degrees.
+
+235
+00:19:00,733 --> 00:19:04,000
+The proof supplies no numerical starting degree.
+
+236
+00:19:04,000 --> 00:19:07,533
+Alex Miller asked what happens when zeros are removed.
+
+237
+00:19:07,533 --> 00:19:11,733
+This can only increase our fraction, while sign has no zeros to remove.
+
+238
+00:19:11,733 --> 00:19:15,667
+Sign loses again. Finding the best row remains open.
+
+239
+00:19:15,667 --> 00:19:21,133
+The paper also gives a prescribed family for every fixed gamma between zero and one.
+
+240
+00:19:21,133 --> 00:19:28,067
+It is tempting to substitute a larger gamma in the fitted
+proof. One numerical inequality blocks that shortcut.
+
+241
+00:19:28,067 --> 00:19:33,867
+For gamma equal to point nine, the ratio on the square root scale exceeds the old cap.
+
+242
+00:19:33,867 --> 00:19:38,867
+The two constructions can share a limiting scale without having identical integer rows.
+
+243
+00:19:38,867 --> 00:19:43,467
+The later comparison keeps a reserve depending on one minus gamma.
+
+244
+00:19:43,467 --> 00:19:48,267
+It controls the cross block losses and uses a common reference for both integrals.
+
+245
+00:19:48,267 --> 00:19:51,267
+The estimates are for each fixed parameter.
+
+246
+00:19:51,267 --> 00:19:55,467
+Let m be the largest raw negative fraction in each degree.
+
+247
+00:19:55,467 --> 00:20:01,800
+For any fixed gamma below one, the corresponding
+rows give a floor for the lower limit of those maxima.
+
+248
+00:20:01,800 --> 00:20:04,867
+Now move gamma towards one from below.
+
+249
+00:20:04,867 --> 00:20:09,733
+This gives sixty three point two one percent as a lower bound for both lower limits.
+
+250
+00:20:09,733 --> 00:20:12,933
+We never need a contour at gamma equal to one.
+
+251
+00:20:12,933 --> 00:20:18,067
+There is no matching upper bound here. A different staircase, or several final cells,
+
+252
+00:20:18,067 --> 00:20:23,733
+could change the threshold. A longer tail would also demand new coefficient estimates.
+
+253
+00:20:23,733 --> 00:20:28,200
+The December manuscript left the full range of gamma conditional.
+
+254
+00:20:28,200 --> 00:20:31,467
+The later Lean development proves the missing comparison.
+
+255
+00:20:31,467 --> 00:20:37,733
+The character identification matters because a coefficient
+formula alone could describe the wrong object.
+
+256
+00:20:37,733 --> 00:20:43,867
+The final statement quantifies over actual irreducible representations of the symmetric group.
+
+257
+00:20:43,867 --> 00:20:49,200
+Eventually in every degree, both fractions can be made arbitrarily close to the endpoint,
+
+258
+00:20:49,200 --> 00:20:51,933
+with a vanishing proportion of zeros.
+
+259
+00:20:51,933 --> 00:20:56,600
+The checked declarations depend on the three standard axioms shown here.
+
+260
+00:20:56,600 --> 00:21:00,400
+Formal checking verifies the stated mathematical implications.
+
+261
+00:21:00,400 --> 00:21:05,200
+Human readers can still scrutinise the interpretation and the exposition.
+
+262
+00:21:05,200 --> 00:21:10,267
+Which ingredients travel to other problems? Start with the simplest.
+
+263
+00:21:10,267 --> 00:21:16,133
+Require two ones and two twos at the same time. An exact deletion argument still works.
+
+264
+00:21:16,133 --> 00:21:21,267
+Take out six boxes. Every partition of the remaining size occurs once.
+
+265
+00:21:21,267 --> 00:21:27,667
+This works for any fixed collection of part sizes,
+even though their multiplicities are dependent at finite n.
+
+266
+00:21:27,667 --> 00:21:33,800
+Scale each multiplicity by its part size and divide by s. The limiting joint tail factors.
+
+267
+00:21:33,800 --> 00:21:41,067
+This recovers independent exponential limits for finitely
+many sizes, one part of the theory of random partitions.
+
+268
+00:21:41,067 --> 00:21:48,000
+The total number of parts is a different statistic.
+Transposing a Young diagram exchanges it with the largest part.
+
+269
+00:21:48,000 --> 00:21:52,400
+The relevant scale is now s times log s, beyond the fixed point limit.
+
+270
+00:21:52,400 --> 00:21:57,733
+Keep the rounding errors in the divisor sum. They cost order m log m up to m.
+
+271
+00:21:57,733 --> 00:22:03,000
+Carry this error through the discrete slope and the estimate now holds across the longer range.
+
+272
+00:22:03,000 --> 00:22:08,333
+Consider the part sizes above this moving threshold. Only a few should be occupied.
+
+273
+00:22:08,333 --> 00:22:12,933
+Count each occupied size once, regardless of how many copies occur.
+
+274
+00:22:12,933 --> 00:22:19,867
+The sum of these tiny occupation probabilities is a geometric series tending to e to the minus x.
+
+275
+00:22:19,867 --> 00:22:24,800
+Larger parts are negligible by the same ratio estimate and a union bound.
+
+276
+00:22:24,800 --> 00:22:30,333
+To count ordered sets of k distinct occupied sizes, delete one copy of each.
+
+277
+00:22:30,333 --> 00:22:37,333
+The uniform estimate turns each joint probability into a
+product. Repeated indices contribute vanishing weight.
+
+278
+00:22:37,333 --> 00:22:41,133
+These are the factorial moments of a Poisson variable.
+
+279
+00:22:41,133 --> 00:22:46,467
+Inclusion and exclusion give its probability of zero. That is the Gumbel distribution.
+
+280
+00:22:46,467 --> 00:22:51,333
+The accompanying notes give this extra argument separately from the formal proof.
+
+281
+00:22:51,333 --> 00:22:56,800
+The alternating group keeps only even permutations. Some classes split in two.
+
+282
+00:22:56,800 --> 00:23:02,867
+On four letters the 3-cycles form a single symmetric
+group class, but two alternating group classes.
+
+283
+00:23:02,867 --> 00:23:09,400
+For our large rows, length squared is smaller than the area, so transposition changes the diagram.
+
+284
+00:23:09,400 --> 00:23:15,133
+The standard restriction theorem then keeps the
+representation irreducible on the alternating group.
+
+285
+00:23:15,133 --> 00:23:19,800
+Deleting ones preserves parity. The correction from q is negligible.
+
+286
+00:23:19,800 --> 00:23:24,200
+Splitting is also negligible, since swapping two fixed points prevents a split.
+
+287
+00:23:24,200 --> 00:23:27,667
+So the same limiting negative share carries over.
+
+288
+00:23:27,667 --> 00:23:31,600
+Return to the symmetric group. Counting signs forgets size.
+
+289
+00:23:31,600 --> 00:23:38,800
+Can a majority of entries be negative while the identity alone
+supplies almost the entire row sum? For these shapes, yes.
+
+290
+00:23:38,800 --> 00:23:42,533
+Both the longest row and longest column are sublinear.
+
+291
+00:23:42,533 --> 00:23:49,467
+Roichman's bound gives exponential decay in the support size.
+The partition count grows too slowly to defeat that decay.
+
+292
+00:23:49,467 --> 00:23:55,400
+For fixed support, the bound of Feray and Shniady makes every nonidentity ratio vanish.
+
+293
+00:23:55,400 --> 00:23:58,733
+Dominated convergence now gives the two asymptotics.
+
+294
+00:23:58,733 --> 00:24:04,200
+Stanley's request for a positive combinatorial interpretation is a different question.
+
+295
+00:24:04,200 --> 00:24:08,400
+For signed permutations there are two colours of cycle.
+
+296
+00:24:08,400 --> 00:24:11,867
+Suppose we pull back a character from the ordinary symmetric group.
+
+297
+00:24:11,867 --> 00:24:16,467
+Its value forgets the colours. The uniform class law remembers them.
+
+298
+00:24:16,467 --> 00:24:22,133
+If there are three cycles of one length, there are four ways to choose how many carry each sign.
+
+299
+00:24:22,133 --> 00:24:28,000
+These factors multiply. The projected distribution gives unequal weights to ordinary columns.
+
+300
+00:24:28,000 --> 00:24:32,933
+A negligible set for the old distribution might now have significant weight.
+
+301
+00:24:32,933 --> 00:24:40,000
+A real extension would need typical profiles for this new measure,
+and a fresh comparison for genuinely paired shapes.
+
+302
+00:24:40,000 --> 00:24:44,133
+Our zero estimate describes a chosen sequence of rows.
+
+303
+00:24:44,133 --> 00:24:48,667
+The divisibility theorem of Peluse and Soundararajan concerns the whole table.
+
+304
+00:24:48,667 --> 00:24:52,733
+Being divisible by a fixed integer does not mean being zero.
+
+305
+00:24:52,733 --> 00:24:58,067
+The limit shapes of Vershik and Kerov, and Logan and Shepp, use dimension squared weights.
+
+306
+00:24:58,067 --> 00:25:03,600
+Our short diagrams are extremely rare there. A tableau is determined by the row of each number.
+
+307
+00:25:03,600 --> 00:25:07,067
+This elementary bound already tends to zero.
+
+308
+00:25:07,067 --> 00:25:10,667
+A Gaussian density inside a proof about selected rows cannot,
+
+309
+00:25:10,667 --> 00:25:15,000
+by itself, recover the limit shape of a different distribution.
+
+310
+00:25:15,000 --> 00:25:21,467
+The transport controls a ratio of integrals. The concentration estimate controls smooth sums.
+
+311
+00:25:21,467 --> 00:25:25,733
+Both are powerful precisely because they average over many points.
+
+312
+00:25:25,733 --> 00:25:29,733
+Deift and Zhou developed a method for oscillatory problems.
+
+313
+00:25:29,733 --> 00:25:36,067
+Baik, Deift and Johansson used that approach to
+study fluctuations in longest increasing subsequences.
+
+314
+00:25:36,067 --> 00:25:40,467
+Matching a leading integral alone leaves local statistics undetermined.
+
+315
+00:25:40,467 --> 00:25:47,733
+One concrete challenge is to add a local probe to the transported
+density and show that the error stays small at its scale.
+
+316
+00:25:47,733 --> 00:25:52,800
+Likewise, exterior decay alone cannot replace a global character bound.
+
+317
+00:25:52,800 --> 00:25:57,533
+The distinctive step in the Watts construction is how the pieces fit together.
+
+318
+00:25:57,533 --> 00:26:03,867
+Equal rows build the squared differences. One last box turns a character into a threshold test.
+
+319
+00:26:03,867 --> 00:26:07,733
+A separate holomorphic map for each scale controls the phase.
+
+320
+00:26:07,733 --> 00:26:10,933
+The two stage contour handles the common rotation.
+
+321
+00:26:10,933 --> 00:26:15,333
+Paying for the outliers proves that the centre really determines the answer.
+
+322
+00:26:15,333 --> 00:26:19,000
+The partition ratio turns that threshold into a count.
+
+323
+00:26:19,000 --> 00:26:26,067
+That is how an enormous character table yields to a question
+about its simplest cycles. How many points stay fixed?
+
+324
+00:26:26,067 --> 00:26:30,800
+Simon Watts selected the problem and directed the investigation.
+
+325
+00:26:30,800 --> 00:26:35,067
+The manuscript credits ChatGPT with generating the construction,
+
+326
+00:26:35,067 --> 00:26:38,333
+mathematical arguments, formal code and text.
+
+327
+00:26:38,333 --> 00:26:43,800
+The accompanying notes separate the formal results, the further deductions in this lecture,
+
+328
+00:26:43,800 --> 00:26:47,800
+and the questions still open.
