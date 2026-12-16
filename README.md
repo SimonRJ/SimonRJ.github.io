@@ -6,16 +6,21 @@ GitHub Pages serves the root of main. There is no build step. To test the media 
 
 ## Research programme
 
-There are 38 OPAC problems and 25 questions from Richard Stanley’s list. Each page links to its original question, film and worked example. A Lean badge indicates the availability of formal proof files in this project. Historical field guide assessments describe the literature at that earlier date.
+There are 38 OPAC problems and 25 questions from Richard Stanley’s list. Each page links to its original question, film and worked example. The With Lean filter includes local proof files and linked external proofs. The directory identifies external work separately. Historical field guide assessments describe the literature at that earlier date.
 
 * [OPAC-038](problems/opac-038.html) includes the [archived paper](https://doi.org/10.5281/zenodo.25224583), slides, a character table, a silent film and Theorem A in Lean 4. The later narrated lecture has its own URL and discusses subsequent work beyond the 15 December archive.
 * [Stanley-22](problems/stanley-22.html) includes a colouring experiment, signed terms, a note, films and a Lean formalisation of the examples discovered by Prajapati and independently by Matherne and Morales.
 
+## External results from David Anderson’s project
+
+* [OPAC-009](problems/opac-009.html#status) counts the [written argument](https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf) for White’s two-row conjecture as a solution. The page distinguishes this assessment from journal review and formal verification. To reproduce the finite check, run `python3 problems/check-opac-009.py` with Python 3.10 or later and SciPy. The verifier checks all 2,982 products in total degrees 1 through 13.
+* [OPAC-012](problems/opac-012.html#proof) links the [Hexagon preprint](https://hexagonmath.org/2609.00140v1), external Lean sources and the build that compiled those sources. The proof covers the polynomial assertion. The general matrix problem in OPAC-011 is separate.
+
 ## Reading the status labels
 
-The [register](problems/register.csv) records the mathematical assessment, evidence links and review date alongside the separate Lean 4 project status. The older guide assessment remains in its own column. Mathematical judgments cover the question as phrased on each page. Solved counts include disproofs and full solutions reported in the cited literature, including preprints. An open problem can have partial results. A proposed proof or an announced result is shown separately if the evidence for a resolution is inconclusive.
+The [register](problems/register.csv) records the mathematical assessment, evidence links and review date alongside the separate Lean 4 project status. The older guide assessment remains in its own column. Mathematical judgments cover the question as phrased on each page. Solved counts include disproofs and full solutions reported in the cited literature, including manuscripts and preprints. An open problem can have partial results. A proposed proof or an announced result is shown separately if the evidence for a resolution is inconclusive.
 
-Select any status in either directory to open the sources. The [open list](https://simonrj.github.io/problems/?status=open) and [solved list](https://simonrj.github.io/problems/?status=resolved) include all topics. Filters, query and page are encoded in the URL. The two project repositories that include Lean proof files are linked independently of external formalisations.
+Select any status in either directory to open the sources. The [open list](https://simonrj.github.io/problems/?status=open) and [solved list](https://simonrj.github.io/problems/?status=resolved) include all topics. Filters, query and page are encoded in the URL. The register keeps the local Lean plan separate from external work. External proof links belong in the status sources column. In both directories, use `data-proof="1" data-proof-source="external"` for a directly linked external formalisation.
 
 ## Maintenance
 
