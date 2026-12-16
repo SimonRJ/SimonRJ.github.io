@@ -28,54 +28,80 @@
     all('.mast nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(hash==='about'?'about':hash==='library'||Object.hasOwn(parts,hash)?'library':'directory')));
   }
   if(directory){
-    const toolbar=$('.toolbar');
-    const condense=()=>toolbar.classList.toggle('docked',directory.getBoundingClientRect().top < -12);
-    window.addEventListener('scroll',condense,{passive:true});
-    condense();
-    const input=$('#search'), select=$('#topic'), choices=all('[data-filter]');
-    const strip=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9α-ω]+/g,' ').trim();
+    const input=$('#search'), select=$('#topic'), status=$('#status-filter'), choices=all('[data-filter]');
+    const strip=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
     const items=all('.list li').map(row=>({row,words:strip(row.dataset.index)}));
+    const rowsPerPage=10, paging=$('.pager'), previous=$('#prev-page'), next=$('#next-page'), toggle=$('#display-all');
     let type=url.searchParams.get('collection')||'all';
+    let page=Math.max(1,parseInt(url.searchParams.get('page'),10)||1);
+    let showAll=url.searchParams.get('page')==='all';
     if(!choices.some(b=>b.dataset.filter===type)) type='all';
-    select.value=url.searchParams.get('topic')||'';
-    if(select.selectedIndex<0)select.value='';
+    for(const [el,key] of [[select,'topic'],[status,'status']]){
+      el.value=url.searchParams.get(key)||'';
+      if(el.selectedIndex<0) el.value='';
+    }
     input.value=url.searchParams.get('q')||'';
-    function filter(change){
+    const matchMath=value=>!status.value||value===status.value||
+      (status.value==='open'&&['Open','Partial'].includes(value))||
+      (status.value==='resolved'&&['Solved','Disproved'].includes(value));
+    function show(update=false,reset=true){
+      if(update&&reset)page=1;
       const tokens=strip(input.value).replace(/\b(opac|stanley)\s*(\d+)\b/g,'$1 $2').split(' ').filter(Boolean);
-      let count=0;
-      for(const {row,words} of items){
+      const matches=items.filter(({row,words})=>{
         const d=row.dataset;
-        const match=(type==='all'||type===d.series||(type==='lean'&&d.proof==='1'))&&(!select.value||select.value===d.topic)
-          &&tokens.every(q=>['opac','stanley'].includes(q)?d.series===q:/^\d+$/.test(q)&&Number(q)<=38 ? Number(d.number)===Number(q) : words.includes(q));
-        row.hidden=!match;
-        if(match)count++;
-      }
+        return (type==='all'||type===d.series||(type==='lean'&&d.proof==='1'))&&(!select.value||select.value===d.topic)&&matchMath(d.status)
+          && tokens.every(q=>['opac','stanley'].includes(q)?d.series===q:/^\d+$/.test(q)&&Number(q)<=38 ? Number(d.number)===Number(q) : words.includes(q));
+      });
+      const n=matches.length,last=Math.max(1,Math.ceil(n/rowsPerPage));
+      page=Math.min(page,last);
+      const start=showAll?0:(page-1)*rowsPerPage,stop=showAll?n:Math.min(start+rowsPerPage,n);
+      const display=new Set(matches.slice(start,stop));
+      for(const item of items)item.row.hidden=!display.has(item);
       choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===type)));
-      $('#none').hidden=count!==0;
-      $('.list').hidden=count===0;
-      $('#found').textContent=count+(count===1?' problem':' problems');
-      $('.matches').hidden=!(input.value||select.value||type!=='all');
-      if(change){
-        if(directory.getBoundingClientRect().top<0)directory.scrollIntoView();
-        const p=new URL(location.href);
-        if(['#stanley','#opac'].includes(p.hash))p.hash='directory';
-        for(const [k,v] of Object.entries({collection:type==='all'?'':type,q:input.value,topic:select.value})){
-          if(v)p.searchParams.set(k,v);else p.searchParams.delete(k);
+      $('#none').hidden=n!==0;
+      $('.results').hidden=n===0;
+      $('#found').textContent=n+(n===1?' problem':' problems');
+      $('.matches').hidden=!(input.value||select.value||status.value||type!=='all');
+      paging.hidden=n<=rowsPerPage;
+      previous.disabled=page<=1;next.disabled=page>=last;
+      $('.steps-nav').hidden=showAll;
+      $('#range').textContent=showAll?'All '+n+' problems':(start+1)+'–'+stop+' of '+n;
+      $('#page-label').textContent='Page '+page+' of '+last;
+      toggle.textContent=showAll?'Show 10 per page':'Show all '+n;
+      const currentURL=new URL(location.href);
+      if(update){
+        if(directory.getBoundingClientRect().top<0)directory.scrollIntoView({block:'start'});
+        if(['#stanley','#opac','#library','#about','#papers','#proofs','#slides','#explainers'].includes(currentURL.hash)||!reset)currentURL.hash='directory';
+        for(const [k,v] of Object.entries({collection:type==='all'?'':type,q:input.value,topic:select.value,status:status.value,page:showAll?'all':page>1?page:''})){
+          if(v)currentURL.searchParams.set(k,v);else currentURL.searchParams.delete(k);
         }
-        history.replaceState(null,'',p);
+        history.replaceState(null,'',currentURL);
+        all('.mast nav a').forEach(a=>a.classList.toggle('on',a.hash==='#directory'));
       }
       try{sessionStorage.setItem('math-directory',location.pathname+location.search+'#directory')}catch{}
     }
-    input.addEventListener('input',()=>filter(true));
-    select.onchange=()=>filter(true);
-    choices.forEach(b=>b.onclick=()=>{type=b.dataset.filter;filter(true)});
-    $('#clear').onclick=()=>{input.value=select.value='';type='all';filter(true);input.focus()};
+    function turn(delta){
+      page+=delta;
+      show(true,false);
+      const link=$('.list li:not([hidden]) .problem');
+      if(link)link.focus({preventScroll:true});
+      directory.scrollIntoView({block:'start'});
+    }
+    previous.onclick=()=>turn(-1);
+    next.onclick=()=>turn(1);
+    toggle.onclick=()=>{showAll=!showAll;page=1;turn(0)};
+    input.addEventListener('input',()=>show(true));
+    select.onchange=status.onchange=()=>show(true);
+    choices.forEach(b=>b.onclick=()=>{type=b.dataset.filter;show(true)});
+    $('#clear').onclick=()=>{input.value=select.value=status.value='';type='all';page=1;show(true);input.focus()};
     document.addEventListener('keydown',e=>{
       if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('dialog[open]')&&!e.target.matches('input,textarea,select')){
         e.preventDefault();input.focus();input.select();
       }
     });
-    filter(false);
+    show();
+
+
   }else if($('.return')){
     try{
       const prev=sessionStorage.getItem('math-directory');
@@ -87,7 +113,13 @@
   }
   all('.library button[data-kind]').forEach(b=>b.onclick=()=>{
     all('.library button[data-kind]').forEach(c=>c.setAttribute('aria-pressed',String(b===c)));
-    all('.library .resource').forEach(c=>c.hidden=b.dataset.kind!=='all'&&b.dataset.kind!==c.dataset.kind);
+    const shelf=$('.library .shelf');
+    const list=all('.library .resource');
+    list.forEach(c=>{c.hidden=b.dataset.kind!=='all'&&b.dataset.kind!==c.dataset.kind;c.classList.remove('last-visible')});
+    const shown=list.filter(c=>!c.hidden);
+    shelf.classList.toggle('one-left',shown.length%2===1);
+    if(shown.length)shown.at(-1).classList.add('last-visible');
+
   });
   function copy(btn,value,box){
     const label=btn.textContent;

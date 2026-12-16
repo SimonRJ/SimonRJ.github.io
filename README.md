@@ -11,6 +11,12 @@ There are 38 OPAC problems and 25 questions from Richard Stanley’s list. Each 
 * [OPAC-038](problems/opac-038.html) includes the [archived paper](https://doi.org/10.5281/zenodo.25224583), slides, a character table, a silent film and Theorem A in Lean 4. The later narrated lecture has its own URL and discusses subsequent work beyond the 15 December archive.
 * [Stanley-22](problems/stanley-22.html) includes a colouring experiment, signed terms, a note, films and a Lean formalisation of the examples discovered by Prajapati and independently by Matherne and Morales.
 
+## Reading the status labels
+
+The [register](problems/register.csv) records the mathematical assessment, evidence links and review date alongside the separate Lean 4 project status. The older guide assessment remains in its own column. Mathematical judgments cover the question as phrased on each page. Solved counts include disproofs and full solutions reported in the cited literature, including preprints. An open problem can have partial results. A proposed proof or an announced result is shown separately if the evidence for a resolution is inconclusive.
+
+Select any status in either directory to open the sources. The [open list](https://simonrj.github.io/problems/?status=open) and [solved list](https://simonrj.github.io/problems/?status=resolved) include all topics. Filters, query and page are encoded in the URL. The two project repositories that include Lean proof files are linked independently of external formalisations.
+
 ## Maintenance
 
 Update the individual page, the two lists in index.html and problems/index.html, and [register.csv](problems/register.csv) together. Keep previous links stable. The main list shows the two projects with proof files first. Search and topic filters are handled by assets/site.js. Citation metadata lives in catalogue.js. Use a DOI only for the exact work and version it identifies.

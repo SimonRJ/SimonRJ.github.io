@@ -107,3 +107,64 @@
  .lecture .lc-scene{break-inside:avoid}
 }
 
+
+/* Switch between the four OPAC-038 resources. */
+.rd.rd,.lecture.lecture{padding:0 0 4px}
+nav.resource-nav{display:flex;gap:5px;align-items:center;padding:10px 0;margin:0 0 21px;border-block:1px solid var(--line);font:700 14px/1.24 var(--sans)}
+nav.resource-nav a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:5px 13px;border-radius:9px;white-space:nowrap}
+nav.resource-nav a:first-child{gap:7px;margin-right:15px;padding-left:0;color:var(--teal)}
+nav.resource-nav a:first-child::after{content:"";height:18px;width:1px;background:var(--line);margin-left:16px}
+nav.resource-nav a:first-child:hover{text-decoration:underline}
+nav.resource-nav a:not(:first-child):hover{background:#ebf2ef;text-decoration:none}
+nav.resource-nav a[aria-current=page]{background:var(--pale,#e2f1ed);color:var(--teal)}
+nav.resource-nav svg{display:block;width:16px;height:16px}
+.rd .rd-head,.lecture .lc-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px}
+.rd .rd-head h1,.lecture .lc-heading h1{margin:0 0 8px;font-size:clamp(34px,3.52vw,48px);line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+.rd .rd-by,.lecture .lc-sub{display:block;font-size:15px;line-height:1.45;color:var(--muted);text-wrap:pretty}
+.lecture #download-iris{margin:0;min-height:44px;padding:10px 16px;border-radius:11px}
+.rd .rd-stage{margin-top:0}
+@media(max-width:900px){
+ nav.resource-nav{margin-bottom:16px;gap:6px;padding:6px 0}
+ nav.resource-nav a{padding-inline:10px}
+ nav.resource-nav a:first-child{margin-right:auto}
+ nav.resource-nav a:first-child::after{display:none}
+ .rd .rd-head,.lecture .lc-heading{flex-wrap:wrap;gap:12px;margin-bottom:13px}
+ .lecture .lc-heading>div{flex:1 1 400px}
+ .rd .rd-head>div:first-child{flex-basis:420px}
+}
+@media(max-width:705px){
+ .rd .rd-head h1,.lecture .lc-heading h1{font-size:clamp(27px,7.8vw,36px)}
+ .rd .rd-by,.lecture .lc-sub{font-size:14px}
+ .lecture .lc-heading>div{flex:auto}
+ .lecture #download-iris,.rd .rd-head .btn{font-size:14px;min-height:42px;padding:9px 13px}
+ .lecture .lc-heading{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:540px){
+ nav.resource-nav{padding:3px 0;justify-content:space-between;gap:0;font-size:13px}
+ nav.resource-nav a{padding:6px 7px}
+ nav.resource-nav a:first-child{margin-right:0;gap:4px}
+ nav.resource-nav a:first-child::after{display:none}
+}
+@media(max-width:370px){
+ nav.resource-nav{font-size:12px}
+ nav.resource-nav a{padding:5px 4px}
+ nav.resource-nav svg{width:14px;height:14px}
+}
+@media print{nav.resource-nav{display:none}}
+
+.lecture .lc-end{margin-top:24px;padding-top:24px}
+.lecture .lc-files a,.lecture .lc-copy{min-height:42px}
+.lecture .lc-files a{white-space:nowrap}
+.lecture .lc-back{display:none}
+.lecture .lc-credit{max-width:74ch}
+.lecture .lc-panel{box-shadow:0 3px 10px #102d3404}
+@media(max-width:420px){
+ .lecture .lc-tools{font-size:13px;font-weight:700;gap:1px 5px}
+ .lecture .lc-files{gap:10px}
+ .lecture .lc-copy{gap:4px}
+ .lecture .lc-copy svg{width:16px}
+}
+@media(max-width:370px){
+ .lecture .lc-tools{font-size:12px}
+ .lecture .lc-copy svg{display:none}
+}
