@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: A proposed proof for all partitions}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\emergencystretch}{1em}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\coeff}[2]{[ #1 ]\,#2}
+\begin{document}
+\titleline{What the argument aims to prove}
+\textit{Private research for Simon Watts. Part XVI, 17 December 2026. AI-assisted derivation.}
+
+For a partition $\lambda$ of $n\ge1$, let $M_k(\lambda)$ count permutations of cycle type $\lambda$ whose descent set is exactly $\{1,\ldots,k\}$. The empty set is allowed. The same numbers are the multiplicities of $(n-k,1^k)$ in the higher Lie character of type $\lambda$.
+
+\sect{Candidate theorem}
+For every $\lambda$ there exists $0\le p<n$ such that
+\[
+ M_0(\lambda)\le\cdots\le M_p(\lambda)\ge\cdots\ge M_{n-1}(\lambda).
+\]
+This is the all-partitions answer to OPAC-016. Ties are allowed. The argument presented here depends on earlier written proofs and computer calculations. It is a candidate for review. The Lean proof is partial.
+
+\sect{The coefficient model}
+Write $s_r$ for the number of cycles of length $r$, $M_\lambda(x)=\sum_k M_k(\lambda)x^k$ and $E_\lambda(x)=(1+x)M_\lambda(x)$. Call these the hook and raw rows. For each $r$ define the label counts $f_{r,j}$ by
+\[
+ F_r(x)=\sum_j f_{r,j}x^j=\frac1r\sum_{d\mid r}\mu_{\rm ar}(d)
+                       (1-(-x)^d)^{r/d}
+\]
+with $\mu_{\rm ar}$ the arithmetic M\"obius function. The product identity is
+\[
+ E_\lambda=\prod_{r:s_r>0} E_{r,s_r},\qquad
+ E_{r,s}=[y^s]\frac{\prod_{j\ {\rm odd}}(1+yx^j)^{f_{r,j}}}
+                         {\prod_{j\ {\rm even}}(1-yx^j)^{f_{r,j}}}.
+\]
+The final note gives the combinatorial derivation checked in Lean. In particular, the hook row of a union of two nonempty types with disjoint lengths is the convolution of one hook row with the other raw row. All rows are extended by zero outside their stated degrees.
+
+\sect{Original sources}
+R. M. Adin and Y. Roichman, \href{https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/}{Descents and cyclic descents}, OPAC-016 (2019).
+R. M. Adin, P. Heged\H{u}s and Y. Roichman, \href{https://arxiv.org/abs/1909.04460}{Higher Lie characters and cyclic descents on conjugacy classes}, especially Sections 5--6 and Conjecture 8.1. The formal target uses the descent-set formulation.
+\newpage
+\titleline{How the proof fits together}
+For the proof, keep every block $(r^s)$ with $r\ge17$, $s\ge41$ and $rs>6144$. Call their collection the core. The earlier reduction alone covered everything when this collection was empty. A core may have any number of different lengths, and their multiplicities may differ arbitrarily.
+
+\sect{1. Prove the middle comparisons for every core}
+The note on central estimates and its three Fourier companions bound the raw coefficients and the first two differences of the hook coefficients on a common scale. Near the mean this gives negative second differences. Further out, up to $2.6$ standard deviations, it gives the required signs of the slopes. A third estimate compares two raw heights. All three inequalities apply equally to a single block and to any nonempty subcollection.
+
+\sect{2. Exclude a second rise beyond the middle}
+Induct on the number of lengths. The single-length case uses Part XIV. For two or more lengths, split the convolution at an exterior index. Unimodality of the two smaller rows reduces the slope test to two comparisons of heights. Very far from the mean, an absolute error bound from a normal approximation would be too large relative to the heights being compared.
+
+Instead, a failure of a height comparison forces too much mass in a restricted part of the tail. The midpoint estimate bounds a second tail probability. A polynomial of degree at most eight makes the two constraints incompatible with the moment bounds. There are 56 ranges of the standardised near index, including one covering the entire unbounded remainder. The test only uses unimodality of a smaller row. The midpoint and moment estimates are independent of the induction.
+
+\sect{3. Restore the other blocks}
+The core has a concave neighbourhood at its peak. This controls the exceptional factor for repeated fives. The product of the other exceptional odd blocks satisfies the comparisons in the note on odd products. Each remaining raw factor is log-concave on an interval, so convolution preserves unimodality.
+
+\sect{Why a finite search is unnecessary}
+The earlier upper bound for the weight of a minimal counterexample is not used. The new proof works on products directly. It makes no claim of log-concavity for every hook row. In particular, the last three positive hook entries for $(13^2)$ are $32,5,1$, which fail the last log-concavity test.
+\newpage
+\titleline{Which earlier results are needed?}
+The archive includes a bookmarked volume of earlier working notes and the original source archives. Roman numerals below refer to those earlier parts. Page numbers within each note are the printed ones. Each earlier status statement describes the stage at which that note was written.
+
+\sect{What condition R means}
+For $(r^s)$, $r\ge13$, $s\ge2$, remove the initial and terminal zeros of the hook row and write the remaining entries $m_0,\ldots,m_D$. Condition R of III, page 1, requires
+\[
+  m_j^2\ge m_{j-1}m_{j+1}\quad
+  (1\le j\le D-1-(r\bmod 2)).
+\]
+The missing last comparison at an odd length is intentional.
+
+\sect{Base cases and the empty core}
+I, Sections 1--4, gives the identities, preservation and singleton bounds. For sizes through 12 use I, Sections 5--8, II, Sections 8--10, and III, Sections 1--2. For R at 13 and 14 use V, Sections 1--7. For 15 use XII with IV and VIII--XI. For 16 use XV, main note pages 1--7, its length-16 companion and XIV.
+
+For larger noncore repeated sizes use IV, Sections 1--6, XIV, pages 17--19, and XV, Section 22. Together they cover $s\le40$ or $rs\le6144$. III, Sections 3--7, combines the odd hooks, Section 8 treats fives using II, Section 11, and Section 9 restores the rest.
+
+\sect{When the core is nonempty}
+For one core length use XIV, pages 16--17 and the table on its first page. The odd case uses XIII, Sections 9--10. Multiples of four use II, Sections 1--3. Lengths congruent to two modulo four use the even companion of XIV and XIV, page 17. The midpoint argument also uses the marked expansion and exterior bounds of XIV, pages 10--15.
+
+With a core present, use the companion on fives in XV, pages 1--2, for its local comparison. The odd product argument here uses the endpoint comparisons of III, Section 5, and of that same XV companion, page 7. The separate endpoint supplements in this archive are unnecessary for this argument.
+\end{document}

@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: A midpoint inequality for raw products}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\Prb}{\mathbb P}
+\begin{document}
+\titleline{A midpoint inequality for raw products}
+\textit{Private research for Simon Watts. Companion to Part XVI. AI-assisted derivation.}
+
+\sect{Statement}
+Let $Y$ have the degree distribution proportional to the coefficients of any nonempty finite product of raw blocks $E_{r,s_r}$ of distinct lengths $r\ge13$, each $s_r\ge2$. Write $\mu=\mathbb E Y$, $\sigma^2=\operatorname{Var}Y$. In either direction let
+\[
+ T(t)=\Prb\{\epsilon(Y-\mu)\ge t\},\qquad \epsilon\in\{1,-1\}.
+\]
+For all real $a,b$ we obtain the proposed inequality
+\[
+ \boxed{\qquad T((a+b)/2-\sigma/3)^2\ge
+              (T(a)-1/2000)\,T(b).\qquad} \tag{1}
+\]
+In particular $T(x/2)^2\ge (T(w+2\sigma/3)-1/2000)\,T(x-w)$. The same bound holds if all three tail events use $>$ in place of $\ge$. The proof of (1) requires no unimodality of the product.
+
+\sect{An event formulation}
+We use a finite probability space of selections or degree values in each block. The degree is an affine function of the resulting integer coordinates. There is a fixed bad event $B$ of probability below $1/2000$. Given any two events $A,C$ in this space, form two rounded midpoints of every pair in $(A\setminus B)\times C$. Both degrees differ from the arithmetic mean of the input degrees by at most $\sigma/3$. If $D$ contains all these outputs then
+\[
+                  \Prb(D)^2\ge \Prb(A\setminus B)\Prb(C).
+\]
+This implies (1). The midpoint argument also works after a common exponential tilt by degree, keeping the same events and error measured with the original $\sigma$. The numerical bound on $\Prb(B)$ below is for the original law only.
+
+The inputs include the single-cycle counts of Part I, the exterior and finite results through Part XV, the raw ratio criterion in the companion on fives, and the exact calculations here. Neither (1) nor all these inputs have been formalised in Lean.
+\newpage
+\titleline{1. A discrete midpoint lemma}
+On $\mathbb Z^d$ take finitely supported nonnegative functions $f,g,h,k$. Process the coordinates in a fixed order. In each coordinate send the floor and ceiling of the arithmetic mean to the two output vectors $U,V$ in either order. The order may depend on both input prefixes strictly before this coordinate. If
+\[
+       f(x)g(y)\le h(U(x,y))k(V(x,y))\qquad(x,y\in\mathbb Z^d),
+\]
+then $(\sum f)(\sum g)\le(\sum h)(\sum k)$. Indeed, given the one-coordinate assertion, fix the first input coordinates and apply induction on the remaining coordinates. The result compares the four sums on the corresponding slices. The one-coordinate assertion applied to those sums finishes the proof.
+
+\sect{Proof in one coordinate}
+Assume the two input sums are positive. Couple $X,Y$ with their respective normalised input laws by taking the same uniform quantile. Their distinct pairs in order have positive masses $p_1,\ldots,p_n$, both coordinates nondecreasing. Their sums $S=X+Y$ are strictly increasing along this list. Write $H$ for entropy, using natural logarithms.
+
+For each of $Z=X,Y,\lfloor S/2\rfloor,\lceil S/2\rceil$, the loss $H(S)-H(Z)$ is the sum of losses from merging consecutive runs of equal values. A merge of two masses $u,v$ costs
+\[
+ (u+v)\log(u+v)-u\log u-v\log v,
+\]
+increasing in both variables. A whole run therefore costs at least the sum of the pairwise costs at every adjacent tie, by successively merging from the left. For the rounded outputs every run has at most two terms. A tie there occurs only at a unit increase of $S$ and in just one output. At every such increase exactly one of $X,Y$ is tied. Hence
+\[
+                H(U)+H(V)\ge H(X)+H(Y).
+\]
+Take expected logarithms in the pointwise inequality. For example $\mathbb E\log f(X)+H(X)=\log\sum f$ and $\mathbb E\log h(U)+H(U)\le\log\sum h$ by Jensen's inequality. This proves the assertion.
+
+In our application the functions are point probabilities times the four event indicators, with $h=k$. It suffices to prove the desired product inequality for the point probabilities on each allowed pair of inputs.
+\newpage
+\titleline{2. The error budget}
+Let $m=F_r(1)/2$ be the number of labels in each parity. The internal colour counts $f_j$ of Part I (Section 3 there for $r\ge40$, and \texttt{crosscheck.py} for $13\le r<40$) differ from $\binom rj/r$ by a relative error of at most $1/(r-1)$. Thus $m\ge 2^{r-2}/r$. The population variance of either parity is at least
+\[
+ \frac{r-2}r\left(\frac r4-4r^2 2^{-r}\right).
+\]
+Indeed a fair binomial law conditioned on parity has variance $r/4$. Centre at the actual population mean, remove the endpoints at a cost bounded by $4r^2 2^{-r}$, and use the lower relative factor in the numerator and the upper in the denominator.
+
+Condition on the number $\ell$ of odd labels used, and put $t=s-\ell$. The independent subset and multiset variance multipliers of Part III sum to
+\[
+            s+\frac{t(t-1)}{m+1}-\frac{\ell(\ell-1)}{m-1}.
+\]
+The law has weights $\binom m\ell\binom{m+t-1}t$. For $t\ge\ell$ the weight is at least the swapped one by the product formula. Thus $\mathbb E t(t-1)\ge\mathbb E\ell(\ell-1)$. Using $\ell\le m$ and $\ell\le s$, the expected multiplier is at least $s(1-2/m)$. Consequently
+\[
+ \sigma^2\ge\operatorname{Var}(E_{r,s})\ge\frac{rs}4(1-2/r)^2,
+\]
+since $16r2^{-r}+2/m\le2/r$ for $r\ge13$. In particular $\sigma/3>1/2$.
+
+\sect{The shorter lengths}
+If $r-2\le2\sigma/3$, use the $r-2$ coordinates $c_j=\sum_{i=j}^{r-1} n_i$ for $2\le j\le r-1$, with $c_1=s,c_r=0$. Here $n_i$ counts selected labels at degree $i$, and the degree is $s+\sum_{j=2}^{r-1}c_j$. The weight is a product over $i$ of $\binom{f_i}{n_i}$ at odd $i$ and $\binom{f_i+n_i-1}{n_i}$ at even $i$. Round every coordinate in a block in the same direction. Consecutive differences are then the two roundings of the mean of the two input differences. Both displayed weight sequences are log-concave with interval support, so their products improve. The error in either degree is at most $(r-2)/2$.
+\newpage
+\titleline{3. Using a single degree coordinate}
+If $r-2>2\sigma/3$ then $s<9r$ by Section 2. For each such block we use its entire raw degree as one coordinate. Each rounding gives error at most $1/2$. At the start of \emph{every} block, short or long, direct the lower rounding to the output whose degree so far is at least its target mean, breaking ties in favour of the first. The two errors always sum to zero. The new absolute error is at most the larger of its old value and the absolute error in the current block. This is an admissible choice in Section 1 and gives total error at most $\sigma/3$.
+
+\sect{Lengths with the earlier comparisons}
+Use condition R for the cases $s\le40$ or $rs\le6144$ by Part XV. The calculation of Section 7 also gives R for $r\le38$, $s\le9r$ in the remaining range. At even lengths the raw row is log-concave by multiplication of the hook row by $1+x$. At odd lengths use page 7 of the Part XV companion on fives. In reverse order from the high raw endpoint write the first entries $1,A,B',C'$ with
+\[
+ A=(r-1)/2,\qquad B'\le 7 A^2/6,\qquad C'\le AB'.
+\]
+The row from distance one onwards is log-concave. For distances $0$ and $j\ge3$, the first inward move improves the product since the ratio at $j$ is at most $C'/B'\le A$. All later moves lie in the log-concave portion. The only potentially bad input pair is therefore $\{0,2\}$. Exclude distances $0$ and $2$ from the first input.
+
+The raw mass at multiplicity two is $2m^2$, by counting odd subsets and even multisets. It cannot decrease on increasing the multiplicity since an unrestricted label may be appended. At odd lengths $m\ge0.94\cdot 2^{r-1}/r$ by the divisor formula, as $r2^{-2r/3}<0.06$. Hence the total excluded probability from these lengths is at most
+\[
+ \sum_{\substack{r\ge13\\ r\ {\rm odd}}}
+      \frac{2r^2(1+r^2/3)}{0.94^2\,4^r}<0.0004 ,
+\]
+using successive ratios at most $(15/13)^4/16$.
+\newpage
+\titleline{4. Uniform binomial estimates}
+It remains to treat $r\ge39$, $41\le s\le9r$, $N=rs>6144$. Put $K=r^s s!$ and $H_i=K[x^i]E_{r,s}(x)$, allowing reversal relative to degree $N$. For $0.232\le p\le1/2$, write $q=1-p$ and consider
+\[
+                 G(x)=\sum_i H_i p^i q^{N-i} x^i .
+\]
+Use the marked-slot expansion of Part XIV, pages 10--11. The unmarked term is $(q+px)^N$. The terms with $b\ge1$ marks have form $(q+px)^{N-rb}P(x)$. The sum of their absolute coefficient norms $\|P\|_1$, called $W_b$, satisfies
+\[
+ \sum_{b\ge1} W_b t^b\le \exp U(st)-1,\qquad
+ U(v)=v\delta+\frac{v^2 A}{2(1-v\rho)} \quad(v\rho<1).
+\]
+With $D_j=(p^j+q^j)^{r/j}$, use
+\[
+ \delta=D_2+D_3+2\sqrt r D_5,\quad
+ A=1.1rD_2^2,\qquad \rho=rpq^{r-1}.
+\]
+Indeed the fixed-point remainder uses fewer than $2\sqrt r$ divisors besides $2,3$, and the divisor four vanishes. The two-cycle norm is at most $\sum_{j=1}^{r-1} f_j(rp^jq^{r-j})^2\le A$ by Part I. Each further factor for a longer cycle is at most $\rho$ since there are no endpoint labels. The same bounds hold in reverse order.
+
+\sect{Numerical bounds}
+At $t_0=2r/39$ we have
+\[
+ st_0\rho<1,\qquad U(s)<0.34,\qquad U(st_0)<0.98.
+\]
+For $p\ge0.465$ also $U(s)<0.001$. Substitute $s=9r$. All terms decrease in $p$ on the indicated ranges, including $pq^{r-1}$. Each numerator and $st_0\rho$ decrease with $r$ since the largest polynomial power is five and the largest exponential base is below $0.82$. The two endpoint calculations at $r=39$ appear in \texttt{verify.py}.
+\newpage
+\titleline{5. Comparing to the binomial entries}
+For $0.232N\le i\le0.768N$ we claim
+\[
+                0.1\binom Ni\le H_i\le 2\binom Ni .                 \tag{2}
+\]
+After orienting take $p=i/N\le1/2$. The reference mass at $i$ is at least $1/\sqrt{2(N+1)}$ by Part XIV. For $b\le s/2$ put $n=N-rb\ge N/2$. The largest mass of $(q+px)^n$ is bounded by
+\[
+ \frac{1}{\pi}\int_0^\pi \exp(-2npq\sin^2(\theta/2))\,d\theta
+ \le \frac{\sqrt\pi}{4\sqrt{npq}}+\tfrac12 e^{-npq}
+ < \frac{0.444}{\sqrt{npq}} .
+\]
+Use $\sin(\theta/2)\ge\sqrt2\,\theta/\pi$ on the first half and $npq>500$. The error from $1\le b\le s/2$ relative to the reference mass is therefore at most
+\[
+  0.444\sqrt{4.001/0.178}\,(\exp(0.34)-1)<0.86.
+\]
+For $b>s/2$ use the norm bound $3t_0^{-s/2}$. Its relative cost is at most $3(2r/39)^{-20}\sqrt{2(9r^2+1)}<0.001$. This proves (2).
+
+\sect{The excluded event at these lengths}
+Restrict the degree of the first input to $[0.465N,0.535N]$. The total weight $\sum H_i$ is at least $0.998\cdot2^N$ by Section 4 at $p=1/2$. In either orientation, $G(1)\le e^{0.001}$ at $p=0.465$. For $i\le pN$, $p^i q^{N-i}\ge e^{-Nh(p)}$, where $h(p)=-p\log p-q\log q$. Thus the total excluded probability is bounded by
+\[
+  \sum_{r\ge39} 2.1\,\exp(-0.00245\max(6144,41r))<0.00008.
+\]
+Here $\log 2-h(p)\ge2(p-1/2)^2$ by $h''(p)\le-4$. Sum the geometric series starting at $r=150$. Together with Section 3 this proves the proposed bound on the bad event.
+\newpage
+\titleline{6. A central input and any second input}
+Write $a$ for an allowed first degree and $b$ for an arbitrary second degree in support, reversing both if necessary so that $b\le N/2$. Put $u=\lfloor(a+b)/2\rfloor$, $v=\lceil(a+b)/2\rceil$. Both lie in the range of (2).
+
+If $b\ge0.43N$, use Part XIV. In fact
+\[
+             10+2\log(9r/13)+2/41 < 0.43r
+\]
+at $39$ and thereafter by differentiation. Thus all hook minors needed on the interval from $\min(a,b)-1$ to $\max(a,b)$ hold in either orientation. Multiplication by $1+x$ gives log-concavity on the raw interval and $H_aH_b\le H_uH_v$.
+
+If $0.232N\le b<0.43N$, the binomial entries alone gain a factor exceeding $400$. Their consecutive log ratios decrease by at least $4/(N+2)$ at each step since $\log(1+1/j)\ge1/(j+1)$. Summing over inward moves, the gain in the logarithm is at least
+\[
+ \frac{4\lfloor(a-b)^2/4\rfloor}{N+2}
+ \ge\frac{0.035^2 N^2-1}{N+2}>\log 400 .
+\]
+This pays both factors of 20 in (2).
+
+For $b<0.232N$ put $p_0=0.232$ and let $l$ be the tangent to $h$ at $p_0$. Section 4 gives $H_b\le e^{0.34+N l(b/N)}$. Put $z=a/N$. For $0\le y\le p_0$ the function $2h((z+y)/2)-h(z)-l(y)$ decreases since $(z+y)/2\ge p_0$. Its value at $p_0$ is at least $(z-p_0)^2>0.05$ by $h''\le-4$. Replacing the exact midpoint by $u/N,v/N$ costs at most $2/N^2$ in the sum of entropies since $|h''|<6$ there. Use $H_a\le 2 e^{N h(z)}$ and
+\[
+        H_i\ge \frac{0.1 e^{N h(i/N)}}{\sqrt{2(N+1)}}\quad(i=u,v).
+\]
+The gain $\exp(0.05N-2/N)$ exceeds $400 e^{0.34}(N+1)$ for $N>6144$. This proves the product comparison in all cases. Section 1 now gives (1).
+\newpage
+\titleline{7. Checking the additional rectangles}
+At $r\le38,\ s\le9r$ the additional full rows beyond the Part XV coverage are exactly
+\[
+      27\le r\le38,\qquad \lfloor6144/r\rfloor<s\le9r .
+\]
+We use the full-row recurrence of Part XV in \texttt{mid.cpp}. For each length the program constructs every intermediate raw row from multiplicity zero upwards. If $e_s$ is that row and $g_{j,s}$ is its polynomial weighted by the occupancy of one particular degree-$j$ label, then
+\[
+ g_{j,s}=x^j(e_{s-1}+(-1)^j g_{j,s-1}),\qquad
+ se_s=\sum_j f_j g_{j,s}.
+\]
+These follow by marking a label in the raw product. Each polynomial is evaluated by packing its coefficients in base $2^{64W}$ where $W$ is the number of 64-bit limbs of $9r F_r(1)^{9r}$. Ordered words bound the selections at all intermediate degrees, and the largest occupancy is $9r$. This prevents carries. Subtraction for an odd label is coefficientwise nonnegative by the single-use rule.
+
+Starting at degree $2s-1$, the hook coefficients are recovered recursively by subtracting the preceding hook coefficient from the current raw coefficient. The program checks positivity up to the top degree and zero at the following degree. It tests the comparisons in condition R with arbitrary precision integer multiplication. The comparison count for one rectangle is $(r-3)s-2$ for odd lengths and $(r-4)s$ for even lengths.
+
+\sect{Results and reproduction}
+All 9,195,848 comparisons passed across 1,221 rectangles. Run \texttt{bash replay.sh} with GMP, a C++17 compiler, OpenMP and Python 3 available. The final column of \texttt{mid.log} is the OpenMP clock. The separate script \texttt{verify.py} checks the counts and the scalar bounds of Sections 3--6. Its exponential lower bounds are truncated positive Taylor sums and its upper bounds on $[0,1]$ add twice the first omitted term. Roots are rounded upwards to a grid of spacing $10^{-24}$. These computations and the written estimates still require formal verification.
+\end{document}

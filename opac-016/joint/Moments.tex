@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: Eight moments of products of raw rows}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\coeff}[2]{[ #1 ]\,#2}
+\begin{document}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\titleline{Eight moments of products of raw rows}
+\textit{Private research for Simon Watts. Appendix to Part XVI. AI-assisted derivation.}
+
+\sect{Proposed bounds}
+Let $D$ have probabilities proportional to the coefficients of a nonempty product of raw rows $E_{r,s}$ with
+\[
+ r\ge17,\qquad s\ge41,\qquad rs>6144
+\]
+for each factor. Put $\mu=\mathbb E D$ and $\sigma^2=\operatorname{Var}(D)$. Then $\sigma\ge38$. Let $W$ be independent uniform on $[-1/2,1/2]$. The table bounds the moments of
+\[
+ Z=(D-\mu)/\sigma,\qquad Z_*=(D+W-\mu)/\sigma .
+\]
+Both use the original discrete standard deviation. The first moments vanish. The odd rows give upper bounds on absolute values of the signed moments.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Order & $Z$ & $Z_*$\\\midrule
+2 & $1$ & $[1,1.000058]$\\
+3 & $0.001$ & $0.001$\\
+4 & $[2.999,3.003]$ & $[2.999,3.0034]$\\
+5 & $0.015$ & $0.01501$\\
+6 & $[14.98,15.05]$ & $[14.98,15.053]$\\
+7 & $0.15$ & $0.1501$\\
+8 & $[104,106]$ & $[104,106.025]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proof first computes moments in terms of only two scalar quantities in addition to the length and multiplicity. A polynomial sign check handles all multiplicities simultaneously at lengths below 140. For larger lengths, binomial approximation and bounds on generating series replace this computation. The last step combines the moments of independent variables.
+
+These results concern raw factors. Additional transfers to hook rows require separate arguments. The numerical checks are reproducible with exact arithmetic and have not been formalised in Lean.
+\newpage
+\titleline{1. Extracting a moment from the raw series}
+For a single block let $f_j=[x^j]F_r(x)$ as in Part II. Set $h=\sum f_j=2m$ since $F_r(-1)=0$. Put $x_j=(2j-r)/\sqrt r$, and define
+\[
+ b_i=\sum_j f_j x_j^i,\qquad c_i=\sum_j(-1)^j f_j x_j^i.
+\]
+The degree variable for this block, centred at the nominal midpoint and scaled, is $X=(2D-rs)/\sqrt r$. At zero tilt the series tracking the total counts is
+\[
+ A(y)=\left(\frac{1+y}{1-y}\right)^m,\qquad
+ \mathcal E(F)=\frac{[y^s](AF)}{[y^s]A}.
+\]
+Let $D_y=y\,d/dy$, $U=y/(1-y^2)$, $V=(1+y^2)/(1-y^2)$ and
+\[
+ U_i=D_y^{i-1}U,\qquad V_i=D_y^{i-1}((V-1)/2),\qquad
+ S_i=b_i U_i+c_i V_i .
+\]
+The $i$th logarithmic derivative at zero of the raw series with each label marked by $e^{t x_j}$ is $S_i$. Indeed an odd multiplicity $l$ in the logarithm contributes $l^{i-1}y^l x_j^i$ and an even one multiplies that expression by $(-1)^j$. Hence
+\[
+ T_0=1,\qquad T_n=\sum_{i=1}^n\binom{n-1}{i-1}S_i T_{n-i},\qquad
+ \mathbb E X^n=\mathcal E(T_n).
+\]
+Equivalently $T_n$ sums products of the $S_i$ over set partitions of $n$ points, using one factor per block of size $i$.
+
+\sect{A property of coefficient extraction}
+For series $F,G$ with nonnegative coefficients,
+$\mathcal E(FG)\le\mathcal E(F)\mathcal E(G)$.
+It suffices to take monomials. The coefficients of $A$ are log-concave because they are the convolution of $m$ copies of $(1,2,2,\ldots)$. This closure follows by the two-by-two minor formula for the product of lower triangular Toeplitz matrices. Thus $A_{s-i-j}A_s\le A_{s-i}A_{s-j}$ with negative indices set to zero.
+\newpage
+\titleline{2. A two-parameter recurrence}
+We have $D_yA=hUA$, $D_yU=UV$, $D_yV=4U^2$ and $V^2=1+4U^2$. Write $u=\mathcal E(U)=s/h$, $v=\mathcal E(V)$. Then
+\[
+ \sqrt{1+4u^2}-2u/h\le v\le \sqrt{1+4u^2}.
+\]
+For the upper bound write $A_m(s)=[y^s]A$. We have $v\pm2u=A_{m\pm1}(s)/A_m(s)$. Also $A_m(s)=(m/s) A_s(m)$ by the expansion
+\[
+ A_m(s)=s^{-1}\sum_{j=1}^{s}j\,2^j\binom mj\binom sj .
+\]
+The right side of the symmetry formula is log-concave in $m$ by Section 1 and log-concavity of $m$. Thus $v^2-4u^2\le1$, and $v\ge2u$ separately. For the lower bound use
+\[
+ v^2\ge\mathcal E(V^2)=1+4\mathcal E(U^2)
+ =1+4u^2-(4/h)\mathcal E(UV)\ge1+4u^2-(4/h)uv.
+\]
+
+Let $P_i=\mathcal E(U^i)$, $Q_i=\mathcal E(U^i V)$. Starting at $P_0=1,Q_0=v$, use
+\begin{align*}
+ P_{i+1}&=uP_i-iQ_i/h,\\
+ Q_{i+1}&=\frac{uQ_i-iP_i/h-4(i+1)uP_{i+1}/h}
+                    {1-4(i+1)^2/h^2}.
+\end{align*}
+These follow by applying $\mathcal E(UF)=u\mathcal E(F)-\mathcal E(D_yF)/h$ to $U^i$ and $U^iV$ and eliminating $P_{i+2}$. The denominators are positive in our ranges. The relation on $V^2$ reduces all terms of $T_n$ to this basis.
+
+\sect{Eliminating radicals}
+Use $u=x/(1-x^2)$, $v=(1+x^2-2\delta x/h)/(1-x^2)$ with $0<x<1$, $0\le\delta\le1$. If $s_0=\max(41,\lfloor6144/r\rfloor+1)$, then $x\ge x_0=s_0/(h+s_0)$ because $x_0/(1-x_0^2)\le s_0/h$.
+\newpage
+\titleline{3. The finite lengths and the colour bounds}
+For $17\le r\le139$, \texttt{exact.py} and \texttt{check.py} compute the moments above with $x_j=2j-r$ so all coefficients are rational. This multiplies the variance of $D$ by four and leaves all standardised moments unchanged. The code centres using the exact first moment. For clarity, if $L$ clears the denominators after multiplication of the $i$th raw moment by $(1-x^2)^i$, the stored centred polynomial is
+\[
+ J_i=L^{i+1}(1-x^2)^i\mathbb E(2D-2\mu)^i .
+\]
+For an even upper bound $a/b$ check $aJ_2^{i/2}-b L^{i/2-1}J_i\ge0$ and reverse the sign for a lower bound. For an odd bound check $a^2 J_2^i-b^2 L^{i-2}J_i^2\ge0$. The variance check uses $J_2\ge4\cdot38^2 L^3(1-x^2)^2$.
+
+Substitute $x=(x_0+z)/(1+z)$ and $\delta=w/(1+w)$ and clear positive denominators separately in each variable. Every coefficient is nonnegative in all 1,230 tests. The endpoints follow by continuity. No upper bound on $s$ is imposed.
+
+\sect{Large lengths}
+For $r\ge140$ restore $x_j=(2j-r)/\sqrt r$. Write $\beta_i$ for the $i$th moment of a sum of $r$ independent fair signs divided by $\sqrt r$. The colour bounds are
+\[
+ h\ge2^{r-1}/r\ge4\cdot10^{39},\qquad
+ |b_i/h-\beta_i|\le10^{-9},\qquad
+ |c_i|,\ |b_j|\le10^{-10}\sqrt h
+\]
+for $1\le i,j\le8$ with $j$ odd. Indeed the leading divisor gives the binomial moments. All others have total absolute coefficient mass at most $2^{r/2}$, giving relative moment error at most $3r^5 2^{-r/2}$ including normalisation. At $-1$ only divisors $d$ with $r/d\le8$ survive the derivatives. For odd moments at $1$, odd divisors give symmetric rows and even divisors again require $r/d\le8$. Thus the unnormalised bound is $8\cdot2^8 r^3$ from at most eight summands of the divisor formula. The scalar checks start at 140 and improve by the power ratios.
+\newpage
+\titleline{4. Multiplicity below 50,000 at large lengths}
+Put $Y=X/\sqrt s$. For $s<50,000$ compare with the corresponding quantity for $s$ independent label choices with replacement. The exact correction uses the permutation expansion from Part XIV. After multiplying the series coefficient by $s!/h^s$, each permutation with $b$ cycles has weight $h^{b-s}$. Each cycle of length $l$ uses one independent uniform label of value $x_j$, contributes $l x_j/\sqrt s$ to $Y$ and has sign $(-1)^{j(l-1)}$. The identity gives the independent law. The other absolute weights sum to at most
+\[
+ \prod_{a=0}^{s-1}(1+a/h)-1\le s^2/h .
+\]
+Any absolute moment of order at most 8 of a cycle sum is at most $106s^4$ by convexity applied to the weighted label average and the eighth colour moment. Here $\beta_8\le105$ by the pairing argument below. Thus dividing by the corrected mass changes each independent moment by less than $10^{-8}$, using $2\cdot106s^6/(h-s^2)$ as a bound.
+
+\sect{Independent moments}
+Replace the $s$ labels by independent copies of the binomial variable defining $\beta_i$. For an order $n\le8$, expand by the partition into coinciding labels of the $n$ factors, meaning equal draw indices. With $b$ blocks of sizes $j_1,\ldots,j_b$, the coefficient is $(s)_{\underline b}/s^{n/2}$. For even blocks, the product changes by a relative factor at most $(1+10^{-9})^4-1$ since every positive even $\beta_i$ is at least one. Their original sum for the binomial law is at most 105. For a term with odd blocks there is at most one factor $\sqrt s$ per odd block from the coefficient, absorbed by $|b_j|/h$ to give a factor below $10^{-25}$. The even factors in such a term have product at most 106 by the pairing bounds. There are at most 4,140 set partitions.
+
+The resulting binomial sum is a standardised sum of $rs$ fair signs. Its odd moments vanish. At order $2p$ only even occurrences survive. Pairing equal indices gives upper bound $G_{2p}=(2p-1)!!$. Keeping just distinct assignments to the $p$ pairs gives lower bound $G_{2p}(1-\binom p2/(rs))$. Thus the raw moments of $Y$ are within $10^{-6}$ of these binomial moments, and the mean has magnitude below $10^{-8}$ by the order-one argument.
+\newpage
+\titleline{5. Larger multiplicities at large lengths}
+Take $s\ge50,000$, $Z_0=\sqrt{huv}$ and $Y=X/Z_0$. We use the series of Sections 1--2 with their original scaling. The lower moment estimates needed for the main term are, for $p=2,3,4$,
+\[
+ \mathcal E((UV)^p)\ge(uv)^p\left(1-\binom{2p}2(1/s+2/h)\right).
+\]
+To see this, apply the recurrence for $P_i$ using $Q_i\le u^i v$ to obtain $P_i\ge u^i(1-\binom i2 v/s)$. Similarly
+\[
+ Q_{i+1}=uQ_i-\frac{i}{h}\mathcal E(U^i V^2)
+       -\frac4h\mathcal E(U^{i+2})\ge uQ_i-\frac{i+1}h u^i v^2
+\]
+by $2u\le v$. Thus $Q_i\ge u^i v(1-\binom{i+1}2 v/s)$. Expand $V^2=1+4U^2$ and use $v^2\le1+4u^2$ and $v/s\le1/s+2/h$. At $p=1$ the last recurrence gives the sharper $Q_1\ge uv(1-2/h)$.
+
+\sect{Controlling all other terms}
+Replace $b_i,c_i$ by their absolute values in $S_i$ to obtain a series $S_i^+$ with nonnegative coefficients. The following upper bounds $a_i$ on $\mathcal E(S_i^+)/Z_0^i$ are checked in \texttt{large.py}:
+\[
+ (10^{-9},\ 1+10^{-8},\ 10^{-8},\ 0.00007,\ 10^{-8},\
+ 10^{-8},\ 10^{-8},\ 2\cdot10^{-12}).
+\]
+At order one use $\mathcal E((V-1)/2)\le u$ by $v\le1+2u$. For $n\ge2$ the reduced series $U_n,V_n$ are polynomials in $U,V$ with nonnegative coefficients. In them replace $U,V$ by $u,v$ using submultiplicativity. For a monomial $U^i V^l$ with $l=0,1$, put $p=\lfloor n/2\rfloor$ and $a=(i+l)/2-1$ for even $n$, $a=(i+l-1)/2$ for odd $n$.
+\newpage
+\titleline{6. The large-length arithmetic}
+In the even case $h u^i v^l/Z_0^n\le h^{-a} s^{-(p-1-a)}$. In the odd case $\sqrt h\,u^i v^l/Z_0^n\le h^{-a}s^{-(p-a)}$. Both follow from $v\ge2u$, $Z_0^2\ge s$ and $uv/Z_0^2=1/h$. In the odd case $i\ge1+l$, and all appearing exponents $a$ are nonnegative. These bounds and Section 3 produce the displayed list.
+
+Use the recurrence for $T_n$ with $S_i$ replaced by $a_i$ to obtain an upper bound on the absolute value of the moment, by submultiplicativity. At even order $2p$ keep the $G_{2p}$ pair partitions separate to obtain a lower bound. The sum over non-pair partitions costs at most the same recurrence value minus $G_{2p}a_2^p$. In the pair term retain $b_2^p\mathcal E((UV)^p)/Z_0^{2p}$. The error from the other terms in $S_2^p$ is below $10^{-10}$ even after multiplying by $G_{2p}$, by $|c_2|/h\le10^{-29}$ and $\mathcal E(V_2)\le 2u^2\le uv$. At order two use the sharper $Q_1$ comparison.
+
+Combining Sections 4 and 5, and using the respective $Y$ in each, gives the following bounds for moments about zero.
+\begin{center}
+\begin{tabular}{rl}
+\toprule Order & Bound\\\midrule
+1 & Absolute value at most $10^{-8}$\\
+2 & $[1-2\cdot10^{-6},1+2\cdot10^{-6}]$\\
+3,5,7 & Absolute value at most $10^{-5}$\\
+4 & $[2.9993,3.001]$\\
+6 & $[14.99,15.01]$\\
+8 & $[104.7,105.1]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Centring the order-$n$ moment costs at most $106((1+10^{-8})^n-1)$ by the binomial expansion. Dividing by the appropriate power of the resulting variance proves the table on page one for each block. In the original degree units $\operatorname{Var}(D)\ge(rs/4)(1-2\cdot10^{-6}-10^{-16})>38^2$ as both scales used for $X$ are at least $\sqrt{s}$.
+\newpage
+\titleline{7. Closure under arbitrary products}
+The product of two normalised rows describes a sum of independent degrees. Its standardised variable is $\sqrt{x}Z_1+\sqrt{y}Z_2$ with $x+y=1$, $x,y>0$. Write $C_n$ for the upper bounds on the first page before jitter, using the absolute value for signed odd moments, and $D_n$ for the lower bounds at even orders.
+
+At order three use $x^{3/2}+y^{3/2}\le1$. At order four, the mixed contribution is $6xy$ and $D_4\le3\le C_4$. At order five the mixed terms have magnitude at most $10C_3xy(\sqrt x+\sqrt y)\le 2 C_5xy$. Use $1-x^{5/2}-y^{5/2}\ge2xy$. At order six the mixed contribution divided by $xy$ lies in
+\[
+ [15D_4-10 C_3^2,\ 15C_4+10 C_3^2]\subseteq[3D_6,3C_6].
+\]
+At order seven, using $x^{3/2}+y^{3/2}\le1$ and $\sqrt{xy}(\sqrt x+\sqrt y)\le3/4$, the mixed terms have magnitude at most
+\[
+ xy\,(21 C_5+35 C_3 C_4\cdot3/4)\le 3C_7xy .
+\]
+At order eight the even mixed terms are bounded above by
+\[
+ 28 C_6xy(x^2+y^2)+70C_4^2x^2y^2
+\]
+and below by the version with $D$ in place of $C$. The odd mixed terms cost at most $56C_3 C_5xy(x^2+y^2)$ since $2\sqrt{xy}\le1$. Use the identity $1-x^4-y^4=4xy(x^2+y^2)+6x^2y^2$ and the scalar checks in \texttt{large.py}. These verifications complete induction over any finite number of blocks.
+
+Finally $\sigma\ge38$ persists by independence. Adding $W/\sigma$ contributes zero odd moments of its own and even moments at most $76^{-j}/(j+1)$. Use the binomial expansion to get the upper bounds after jitter. The even lower bounds persist because all new contributions to even orders are nonnegative.
+\end{document}

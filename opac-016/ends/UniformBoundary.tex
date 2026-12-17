@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: A uniform boundary estimate from length 100}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\coeff}[2]{[ #1 ]\,#2}
+\begin{document}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\titleline{A uniform boundary estimate}
+\textit{Private research for Simon Watts. Companion to Part XVI. AI-assisted derivation.}
+
+\sect{Proposed theorem}
+Use either orientation of the hook row of a rectangle $(r^s)$, indexing from the first nonzero entry. With $i$ in these shifted coordinates, the argument gives
+\[
+ \boxed{\qquad H_i^2>H_{i-1}H_{i+1}
+ \qquad (r\ge100,\quad r^4\le i\le3s).\qquad}
+\]
+In particular the starting distance is independent of $s$. This statement concerns both ends, without a bound on the ratio $s/r$. It leaves smaller distances and the inner region unresolved here. The proof is a mathematical proposal and has not been formalised in Lean.
+
+\sect{A single pole and a remainder}
+Use the notation of \textit{Boundary sectors at lengths 17 and 18}, called BE below. Set $d=1$ at odd reversal and $2$ otherwise, $e=d-1$, $m=f_d-1$, $g_j=f_{d+j}$ with the raw colours in the chosen orientation. Let $h_j=g_j$ for positive costs, decreasing $h_1$ by one at odd reversal. Write $c_j=(-1)^{j+1}$ and
+\[
+ F(x)=\prod_{j\ge1}(1+c_j x^j)^{c_j h_j},\qquad
+ A(x,y)=\prod_{j\ge1}(1+c_j yx^j)^{c_j h_j}.
+\]
+The desired entry is the coefficient of $x^i y^s$ in
+\[
+ \frac{R(x,y)}{1+x}(1-y)^{-m-1} A(x,y),\quad
+ R(x,y)=\begin{cases}x+y&d=2,\\1+yx&d=1.\end{cases}
+\]
+For fixed $|x|=z<1$ enlarge the $y$ circle to radius $1+\eta$, $\eta=(1-z)/2$. Only $y=1$ is crossed. Its contribution is exactly the first polynomial of BE Section 1, since at odd reversal $m=0$. We use the new circle for the rest, without separating the other poles. This avoids making $s$ large compared with the degree shifts of all later knots.
+\newpage
+\titleline{1. Basic scales}
+Choose $z$ by $i=\sum jh_j\mu_j$, with $\mu_j=z^j/(1+c_jz^j)$, $w_j=z^j/(1+c_jz^j)^2$. The mean increases from zero to infinity. Define
+\[
+ \delta=1-z,\quad T^2=\sum j^2 h_jw_j,\quad n=\sum h_j\mu_j,\quad
+ \lambda_j=h_jz^j,\quad L=\sum\lambda_j,\quad A_0=\sum_{j\ {\rm even}}\lambda_j .
+\]
+Using $p=z/(1+z)$, $N=(1+z)^r/(rz^d)$ and a binomial random variable $J$ with parameters $r,p$, we have
+\[
+ 0.8N\Pr(J=j+d)\le \lambda_j\le1.1N\Pr(J=j+d)
+ \qquad(1\le j\le r-1-d).
+\]
+This follows from Part I's relative error bound $1/(r-1)$, including the subtraction of one from a count of at least $(r-2)/2$ when $d=1$, $j=1$. In particular $m\le r$.
+
+\sect{When $z\le1/2$}
+We have $i\le(4/3)rL$ and $(2/3)i\le T^2\le2ri$ by the individual moment formulas. Hence $L\ge3r^3/4$, so $rz\ge10$. Otherwise
+\[
+ L\le1.1r\sum_{j\ge1}10^j/(j+1)!<2500r .
+\]
+To prove $n\le0.205i$, first use
+\[
+ \sum_{j=1}^3 h_j\mu_j\le (4/3)\cdot1.1\sum_{j=1}^3 r^{j+1}2^{-j}/(j+2)!.
+\]
+For $z\le r^{-1/4}$ we may add the cost-four contribution bounded by $(4/3)\cdot1.1 r^4/720$. Together these are below $0.005r^4$. For larger $z$, use $h_6\mu_6\ge h_4\mu_4$, since their ratio is at least $(8/11)(r-7)^2z^2(15/16)/56$. Thus the cost-four contribution to $5n-i$ is cancelled by cost six. The stated estimates use $d=2$ for the upper bounds, which also dominates $d=1$.
+\newpage
+\titleline{2. Larger activities and angular scales}
+When $z>1/2$, $p\in(1/3,1/2)$. Each parity has binomial probability at least $(1-e^{-50})/2$. Omitting $J=0,1,2,r$ costs less than $4r^2(2/3)^r<0.01$, since the first three terms are bounded by $(1+r+r^2/2)(1+z)^{-r}$.  Thus
+\[
+ L\le1.1N,\qquad A_0\ge0.3N,\qquad
+ \min(\delta i,\delta^2T^2)\ge A_0\ge\max(r^6,L/4).
+\]
+Indeed $1-z^j\le j\delta$ and $0.3(3/2)^r/r>r^6$. Also $T\delta\le r\sqrt L$. The costs through four contribute at most $1.1\sum_{j=1}^4 r^{j+1}/(j+2)!<0.001r^6$ to $\delta n$. Thus again $n\le0.205i$.
+
+\sect{Two large neighbours}
+There is an even cost $b$ with $\lambda_j\ge U=L/(20r)$ for $j=b,b+1,b+2$. Indeed let $k=\lfloor(r+1)p\rfloor$ be a binomial mode, and choose $b+d$ to be $k$ or $k-1$ according to parity. The mass at $k$ is at least $1/(r+1)$. The probabilities at $k-1,k+1,k+2$ are each at least a tenth of this. Use $33\le k\le r/2$ and $1/2<z<1$ in the consecutive ratios.
+
+We will also use $\sum_{j\ {\rm even}}j^2 h_j w_j\ge T^2/5$. For binomial weights the two even neighbours of an odd cost $j\ge3$ together carry at least $3/4$ of its mass after weighting by squared cost. Indeed the product of the two neighbouring probability ratios is at least $1/4$. Use AM--GM and $j^2-1\ge3j^2/4$. At $j=1$ use just the next cost, and at the last cost just its predecessor if necessary. Summing and using the colour bounds gives a ratio of odd to even below $2(1.1)/(0.75\cdot0.8)<4$. Replacing powers $z^j$ by $w_j$ only helps.
+\newpage
+\titleline{3. First-pole integral}
+As in BE Sections 3--5 put $\Xi=s-n$, $R_1=T|\theta|$, $x=ze^{\mathrm i\theta}$ and $G=F(x)e^{-\mathrm i i\theta}/F(z)$, using $\mathrm i$ for the imaginary unit. Let $P$ be the first-pole $t^m$ coefficient before $x$ extraction divided by $F(x)\Xi^m/m!$. We have $\Xi\ge i/8$, $\Xi\ge0.38s$.
+
+The BE estimates on $R_1\le12$ apply. Here are details checking their hypotheses and extending the modulus estimates to $R_1\le R_0=8\sqrt r$. We have $rR_0/T\le1$ and $12r/T<0.47$. On the smaller arc,
+\[
+ |\arg G|\le 0.012R_1^3,\quad
+ e^{-0.54R_1^2}\le|G|\le e^{-0.46R_1^2}.
+\]
+For the phase use the sum of individual cubic bounds from BE, bounded after scaling by $r/(3\delta T)\le\sqrt6/(3r)$. For the modulus take $a_j=4w_j\sin^2(j\theta/2)$. At even costs $j^2w_j/T^2\le1/59^2$ since $w_j\le4/9$ at smaller $z$ and $\delta^2T^2\ge r^6$ at larger $z$. Odd costs use $w_j\le1/4$.
+
+On the extended arc $|G|\le e^{-0.30R_1^2}$. Now $a_j\le4/9$ for even costs by the same estimates, and $\sinc^2(j\theta/2)\ge(23/24)^2$. For $P$ the argument in BE gives $|P-1|\le e^{0.21R_1+0.07}-1$ on this whole arc. Indeed the complex variance inflation is at most $\sec^2(1/2)<1.4$, and $W_0=\sum h_jw_j\le n/\delta$. Cauchy--Schwarz gives
+\[
+ m\sum jh_jw_j/(T\Xi)\le m\sqrt{W_0}/\Xi\le 8r\sqrt{0.205/(i\delta)}<0.06.
+\]
+Also $m/(\delta\Xi)\le16/r^3$. The higher logarithm terms sum to at most $m^2(s+2+2W_0)/(2\Xi^2(1-m/(\delta\Xi)))\le128/r^2$ by setting $s=i/3$.
+\newpage
+\titleline{4. Outside the central arc}
+Measure integrals of $(2-2\cos\theta)\Re(GP)$ on $[0,\pi]$ in units of $T^{-3}$. By BE Section 5 the part $R_1\le12$ exceeds $0.16$. For $12<R_1\le R_0$ the absolute loss is at most $\int_{12}^\infty R^2 e^{-0.28 R^2}\,dR<0.001$ by $R^2\le R^3/12$.
+
+For the remaining arcs take $|t|=\tau=m/(s+1)$ in the coefficient bound if $m>0$, and $\tau=0$ otherwise. As in BE we may use an overall factor $e^{4r}$ while retaining every even modulus. In fact we can also retain the odd attenuation $\exp(-w_j(1-\cos j\theta))$ per odd label, since its exponent has magnitude at most $1/2$, so the added $\tau\mu_j$ costs at most $e^{2\tau\mu_j}$. The hook factor costs at most 2. The other factors together cost at most $3^m\exp(1.01m+2\tau n)$ since $\tau/\delta\le6/r^3$ and $(s+1)/\Xi\le3$.
+
+\sect{When $z\le1/2$}
+The retained attenuation is at most $\exp(-(4/9)\sum_j\lambda_j(1-\cos j\theta))$ for both parities. This follows from $\log(1+x)\ge x/(1+x)$ for even labels. Up to $\theta=1/r$ it is at most $e^{-0.1R_1^2}$ by $1-\cos(j\theta)\ge0.45j^2\theta^2$ and $w_j\le16z^j/9$. Beyond $R_0$ the cost on this range is at most $200e^{-1.12r}<0.001$ by integrating the Gaussian with exponent $-0.02R_1^2$.
+
+For $\theta\ge1/r$ write $\omega=1-\cos\theta$ and $v=rp(1-p)\ge4$. The binomial estimate gives
+\[
+ \sum_j\lambda_j(1-\cos j\theta)
+ \ge0.8N\left(1-e^{-v\omega}-0.02\omega\right).
+\]
+The binomial modulus is at most $e^{-v\omega}$. Omitted terms cost at most $\omega$ times $4(1+rz)e^{-0.8rz}+r^2/3^r<0.02$, using $rz\ge10$.
+\newpage
+\titleline{5. Distant angles}
+For $0.49/r^2\le\omega\le2$ the quantity $v\omega/(1+v\omega)-0.02\omega$ is at least $0.45v/r^2$ by concavity and the endpoint values. Also $i\le1.1(4/3)Nrp\le2.2Nv$. Thus at $z\le1/2$ the entire distant cost is at most
+\[
+ 4\pi(2ri)^{3/2}e^{4r-0.07i/r^2}<0.001
+\]
+since $i\ge r^4$.
+
+\sect{When $z>1/2$}
+For $R_1>R_0$ and $\theta\le1/r$ the even product is bounded by $(1+R_1^2/r^4)^{-0.09r^4}$. Indeed $a_j\le R_1^2/r^4$ and the even labels contribute at least $(23/24)^2 R_1^2/5$ to the sum of $a_j$. Use the decreasing function $\log(1+t)/t$. This range costs less than $10r^4e^{-1.7r}<0.001$, by integrating against $R_1^3$ and using $\log(1+t)\ge t/(1+t)$ at $R_0$.
+
+For $1/r\le\theta\le\pi-1/r$, one of $b\theta,(b+2)\theta$ has distance from $2\pi\mathbb Z$ at least $1/r$. At that cost the even product is at most
+\[
+ \left(1+\frac{0.4}{r^2}\max\left(1,\frac1{r^2\delta^2}\right)\right)^{-U/2}
+ \le 7r^8\delta^4 e^{-0.1U/r^2}.
+\]
+Use $w_j\ge z^j\max(1,1/(r^2\delta^2))$ and Bernoulli's inequality to absorb $z^j$ into the exponent. The cost here is at most $100r^{11}L^{3/2}e^{4r-L/(200r^3)}<0.001$.
+
+For $\theta'=\pi-\theta\le1/r$, retain three odd labels at $b+1$ with individual bound $2r(\delta+\theta')$. The remaining copies there give attenuation at most $e^{-0.3U}$. The even group at $b$ contributes at most $(1+\theta'^2/(2\delta^2))^{-U/2}$, absorbing the factor $(1+\theta'/\delta)^3$ at cost at most 8. The loss is at most $1000r^6L^{3/2}e^{4r-0.3U}<0.001$.
+\newpage
+\titleline{6. All other poles in one estimate}
+The first-pole integral on $[0,\pi]$ is now larger than $0.15 T^{-3}$. It remains to bound the contribution of $y=(1+\eta)e^{\mathrm i\psi}$. Use the same normalisation, dividing by $F(z)\Xi^m/m!$ and including $(1+\eta)^{-s}$ in the integral.
+
+Increasing the positive argument of $A(z,y)$ from $1$ to $1+\eta$ costs at most $e^{1.2\eta n}$. Indeed at even costs $\eta\mu_j\le1/4$ and $-\log(1-t)\le1.2t$ on $[0,1/4]$. The odd factors use $\log(1+t)\le t$. Since $\log(1+\eta)\ge0.8\eta$,
+\[
+ (1+\eta)^{-s} e^{1.2\eta n}\le e^{-0.01\delta i}.
+\]
+The factor $(1-y)^{-m-1}m!/\Xi^m$ has modulus at most $2/\delta$, since $\eta\Xi\ge m$. Also $|R(x,y)|\le3$. Thus before including the angular attenuation and $(2-2\cos\theta)/|1+x|$ the upper bound is $6e^{-0.01\delta i}/\delta$.
+
+For $z\le1/2$ simply use $|1+x|\ge1/2$. The cost, multiplied by $T^3$ and averaged over both angles, is below $1000(ri)^{3/2}e^{-0.005 i}<0.001$.
+
+\sect{A change of angles for $z>1/2$}
+The relevant pair of angles is
+\[
+ \alpha=b\theta+\psi,\qquad\beta=(b+2)\theta+\psi
+ \pmod{2\pi}.
+\]
+Use representatives in $[-\pi,\pi]$. This linear map has determinant $-2$. The uniform average in the original angles is the uniform average over $\alpha,\beta$ and the two branches, with $\theta=(\beta-\alpha)/2+\epsilon\pi$ modulo $2\pi$. Put $u=\alpha/(2r\delta)$, $v=\beta/(2r\delta)$ and $q=1+|u|+|v|$.
+\newpage
+\titleline{7. The two branches}
+On either branch the two even groups contribute angular attenuation at most
+\[
+ (1+u^2)^{-3}(1+v^2)^{-3}.
+\]
+Indeed the even activity $(1+\eta)z^j$ has variance at least $z^j/(r\delta)^2$. Use $4\sin^2(\alpha/2)\ge\alpha^2/4$ and $(1+a t)^k\ge(1+t)^{ak}$ for $0\le a\le1$, together with $\lambda_j\ge U\ge6$.
+
+For $\epsilon=0$, put $\theta_0=(\beta-\alpha)/2$. We have $|\theta_0|\le r\delta q$. When $|\theta_0|\le\pi/2$, the ratio $(2-2\cos\theta)/|1+x|$ is at most $\theta_0^2$. Otherwise use $4/\delta$ and $r\delta q>1$. Either way the ratio is at most $4r^3\delta^2 q^3$.
+
+For $\epsilon=1$ use three odd labels at $b+1$. Their angle is $(\alpha+\beta)/2+\pi$. Each normalised modulus is at most
+\[
+ 1-(1+\eta)z^{b+1}+\tfrac12|\alpha+\beta|\le r\delta q,
+\]
+since $(1+\eta)z^{b+1}<1$. Together with the crude hook and weight bound $4/\delta$ this gives the same $4r^3\delta^2 q^3$ on the second branch.
+
+Integrating over $u,v$ contributes the area factor $(2r\delta)^2$. The integral of $q^3/((1+u^2)(1+v^2))^3$ over the entire plane is below 1000, by $1+|u|\le\sqrt{2(1+u^2)}$ and the analogous bound in $v$. Hence the total cost after scaling by $T^3$ is at most
+\[
+ 10^5 r^8 L^{3/2}e^{-L/400}<0.001 .
+\]
+This is smaller than the first-pole contribution even after dividing that half-circle integral by $\pi$. Thus the tilted second difference is positive. Nonnegativity and AM--GM give the proposed strict inequality.
+
+All final power bounds decrease in $i$ or $L$ from their indicated lower endpoints and then in $r$ from 100, by logarithmic differentiation. Starting constants are checked in \texttt{uniform.py}. The analytic argument and checks have not been formalised in Lean.
+\end{document}

@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: Closing the three central estimates}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\emergencystretch}{1em}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\coeff}[2]{[ #1 ]\,#2}
+\begin{document}
+\newcommand{\sinc}{\operatorname{sinc}}
+\titleline{Closing the three central estimates}
+\textit{Private research for Simon Watts. Part XVI, 17 December 2026. AI-assisted derivation.}
+
+\sect{Proposed result}
+We prove the three inputs (A)--(C) of \textit{From central comparisons to all cycle types}. This supplies a proposed affirmative answer to OPAC-016, subject to checking all the cited results and computational certificates. The proof is computer-assisted. It has not been verified end to end in Lean.
+
+For an arbitrary nonempty collection of distinct lengths $r_i\ge17$ with $s_i\ge41$ and $r_i s_i>6144$, let $U$ and $H$ be the normalised raw and hook rows. Put $h_i=F_{r_i}(1)$ and
+\[
+ A_i=s_i\sqrt{1+(2s_i/h_i)^2},\qquad
+ \tau_i^2=r_i A_i/4,\qquad \tau^2=\sum_i\tau_i^2 .
+\]
+Then $\tau>39$. Let $\mu,\sigma^2$ be the actual mean and variance of $U$, and $\nu=\mu-1/2$ the hook mean. Write $G(x)=e^{-x^2/2}/\sqrt{2\pi}$ for the standard normal density. With $x=(j-\mu)/\tau$, $v=(j-1/2-\nu)/\tau$, $z=(j-\nu)/\tau$, we establish the following absolute errors at every integer $j$,
+\begin{align*}
+ |\tau U_j-G(x)|&<0.0077,\\
+ |\tau^2(H_j-H_{j-1})-G'(v)|&<0.018,\\
+ |\tau^3(H_{j-1}-2H_j+H_{j+1})-G''(z)|&<0.05 .
+\end{align*}
+The use of $\tau$ here is deliberate. It is the frequency scale from the count integrals. The difference between the actual variance and this approximation will be accounted for at the end.
+
+\sect{Dependencies}
+The three frequency estimates used below appear in the companions on normal approximation, sparse blocks and frequencies away from the origin. The calculations use the signed selection formula from the earlier work. At no point in the central argument do we use unimodality of the product.
+\newpage
+\titleline{1. Combining the individual estimates}
+Use frequency $\theta\in[-\pi,\pi]$, $y=\tau\theta$ and $y_i=\tau_i\theta$. Let $\phi_i(\theta)$ denote the characteristic function of block $i$ after subtraction of its actual mean. Its argument in the dense companion is $y_i$. The product $\Phi=\prod_i\phi_i$ is the centred characteristic function of $U$.
+
+Use the sparse estimates if $s_i\le157$ or $r_i\ge s_i$ and the dense estimates otherwise. The defining equations $s_i=h_i u_i/(1-u_i^2)$ and $A_i=s_i(1+u_i^2)/(1-u_i^2)$ in the dense case give exactly the scale on page one. In either case
+\[
+ \big|\phi_i(\theta)-e^{-y_i^2/2}\big|
+ \le e^{-0.40 y_i^2}(0.005 y_i^2+0.002 y_i^4)
+             \qquad (|y_i|\le8).
+\]
+Taking the limit at zero and summing the variances gives
+$0.99\le\sigma^2/\tau^2\le1.01$, so $0.994\le\sigma/\tau\le1.006$ and $\sigma\ge38$.
+
+\sect{Small frequencies}
+Both individual moduli are bounded by $e^{-0.40y_i^2}$ for $|y_i|\le4$, as shown in the two companions. Telescoping the product, using $\sum_i y_i^2=y^2$ and $\sum_i y_i^4\le y^4$, yields
+\[
+ |\Phi-e^{-y^2/2}|\le e^{-0.40y^2}(0.005y^2+0.002y^4)
+                      \qquad (|y|\le4).
+\]
+Through $|y|\le8$ the second modulus estimate of each block gives $|\Phi|\le e^{-0.34y^2}$. All estimates apply also after reflection, which conjugates the characteristic function.
+
+\sect{Remaining frequencies}
+By Section 6 of the frequency companion, for $p=0,1,2$,
+\[
+ \frac1{2\pi}\int_{8\le|y|\le\pi\tau}
+     |y|^p\frac{|\Phi(y/\tau)|}{|\cos(y/(2\tau))|}\,dy <0.000011 .
+\]
+The singularities at the endpoints are removable because $U$ is $H$ convolved with the fair two-point distribution.
+\newpage
+\titleline{2. Inverting the three integrals}
+Fourier inversion with phases $e^{-\mathrm ixy}$, $e^{-\mathrm ivy}$ and $e^{-\mathrm izy}$ expresses the three scaled entries on page one as integrals with measure $dy/(2\pi)$. The integrands before the phases are
+\[
+ \Phi,\qquad (-\mathrm iy)\Phi\frac{\sinc b}{\cos b},\qquad
+                  -y^2\Phi\frac{\sinc^2 b}{\cos b},\qquad b=y/(2\tau),
+\]
+where $\sinc b=\sin b/b$ with value one at zero. Indeed division by $\cos b$ gives the centred hook characteristic function. The two finite differences give the factors $-2\mathrm i\tau\sin b$ and $-4\tau^2\sin^2 b$. The Gaussian comparisons integrate $(-\mathrm iy)^p e^{-y^2/2}$ with the same phases over the whole real line.
+
+Through $|y|\le8$ the correction factors $\sinc^p b/\cos b$ for $p=1,2$ differ from one by at most $0.13 y^2/\tau^2$. Use $1-b^2/6\le\sinc b\le1$ and $\cos b\ge1-b^2/2$. For larger frequencies use $|\sinc b|\le1$ with the last estimate on page two.
+
+\sect{An explicit error budget}
+Set
+\[
+ I_j(c)=\frac1\pi\int_0^\infty y^je^{-cy^2}dy,
+ \qquad B_j(c)=\frac{4^je^{-16c}}{\pi(8c-j/4)} .
+\]
+Here $B_j(c)$ bounds the same integral from 4 onwards by the tangent-line bound for the logarithm of the integrand. The total absolute error at order $p$ is at most
+\begin{align*}
+ &0.005I_{p+2}(0.4)+0.002 I_{p+4}(0.4)
+       +B_p(0.34)+B_p(0.5)\\
+ &\hspace{15mm}+0.000011+0.13 I_{p+2}(0.34)/38^2 .
+\end{align*}
+The last term is harmless also at order zero. The script \texttt{finish.py} evaluates upper bounds by the Gaussian recurrence $2cI_j=(j-1)I_{j-2}$ for $j\ge2$, using $I_0=1/(2\sqrt{\pi c})$, $I_1=1/(2\pi c)$. This proves the three error bounds.
+\newpage
+\titleline{3. Signs, heights and the conclusion}
+For (A) the variable $v$ is between $0.06\cdot0.994$ and $2.6\cdot1.006$. On this interval $vG(v)>0.023$ by checking the endpoints and using unimodality of $vG(v)$ for positive $v$. The order-one error is below $0.018$. Since $G'(v)=-vG(v)$ the first difference is strictly negative.
+
+For (B) we have $|z|\le0.2\cdot1.006$. Thus $-G''(z)=(1-z^2)G(z)>0.37$, which dominates the order-two error of $0.05$.
+
+For (C), let $x_1$ and $x_2$ be the standardised displacements using $\tau$ of the near and far indices respectively. We have
+\[
+ 0<x_1\le1.92\cdot1.006+1/38,\qquad x_2\ge2.58\cdot0.994-1/38 .
+\]
+Consequently $G(x_1)-2G(x_2)>0.026$. The combined error is at most $3\cdot0.0077=0.0231$, proving (C). The scalar margins are checked with rational upper and lower bounds in \texttt{finish.py}. These arguments apply equally in the reversed orientation.
+
+\sect{What follows}
+This supplies all three hypotheses in the central reduction. In particular, the product induction uses these statements also for every proper nonempty subcollection. The midpoint and moment estimates require neither the induction conclusion nor the central slope estimates. Thus the route does not use the desired unimodality to infer any of its own inputs.
+
+Applying the central reduction and the odd-block and small-size removal results gives the proposed unimodality for the original problem. This conclusion is conditional on the correctness of the written proofs and the computer-assisted calculations in this and earlier checkpoints. In particular the mathematical proof and the Lean proof have different scopes. The archive describes the remaining formalisation tasks.
+\end{document}

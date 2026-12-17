@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: Frequency bounds away from the origin}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\coeff}[2]{[ #1 ]\,#2}
+\begin{document}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\titleline{Frequency bounds away from the origin}
+\textit{Private research for Simon Watts. Appendix to Part XVI. AI-assisted derivation.}
+
+\sect{Scope}
+Take a single raw block $E_{r,s}$ with $r\ge17$, $s\ge41$, $rs>6144$. Write $f_j=[x^j]F_r$, $h=2m=\sum f_j$, $\phi(\theta)=E_{r,s}(e^{\ii\theta})/E_{r,s}(1)$ and
+\[
+ A=s\sqrt{1+(s/m)^2},\qquad \tau=\sqrt{rA}/2,\qquad y=\tau\theta .
+\]
+For every such block with $s\ge158$ and $r<s$, we prove
+\[
+ |\phi(\theta)|\le
+ \begin{cases}
+ e^{-15.36}(8/|y|)^{12}&|\theta|\le\pi/2,\quad |y|\ge8,\\
+ \tau^{-8}&\pi/2\le|\theta|\le\pi .
+ \end{cases}
+\]
+Section 6 combines these with the corresponding estimates on the other blocks and the small-angle bound. It bounds all three required integrals of a product, including the effect of division by the hook factor. The argument and its numerical checks require formalisation.
+
+\sect{Bounds on each parity class}
+Let $\xi_j=(2j-r)/\sqrt r$. Uniform choice of a label in \emph{either} parity class satisfies
+\begin{align*}
+ |\mathbb E \xi|&\le0.001,\quad
+ 0.998\le \mathbb E\xi^2\le1.002,\\
+ |\mathbb E\xi^3|&\le0.002,\quad
+ \mathbb E\xi^4\le3.01.
+\end{align*}
+Also $7680\le h\le1.007\cdot 2^r/r$ and $rf_j\ge0.935\binom rj$ at $1\le j<r$. These follow by direct evaluation below 140 in \texttt{far.py}, and thereafter by Part I and the colour estimates of the companion \textit{Eight moments of products of raw rows}. In this note the latter is called Moments. In particular the leading binomial fourth moment is at most three.
+\newpage
+\titleline{1. The count distribution and the Fourier scale}
+Choose $0<u<1$ with $s=hu/(1-u^2)$. At each label use a geometric count at even degree and a Bernoulli count at odd degree, both with activity $u$. The variance per label is $w_j=u/(1-(-1)^j u)^2$. The total count $N$ has mean $s$ and variance $\sum f_jw_j=A$, and
+\[
+ w_j\le 2A/h .
+\]
+Its probability $p_s=\Pr(N=s)$ satisfies $1/p_s\le5\sqrt A$. Indeed the probabilities are log-concave by Moments, Section 1. Jensen applied to the linear interpolation of their logarithms gives $\log p_s\ge\mathbb E\log p_N$. Another application of Jensen to $\exp(-(N-s)^2/(2A))/p_N$ gives
+\[
+ -\mathbb E\log p_N\le1/2+\log(1+\sqrt{2\pi A}).
+\]
+Bound the Gaussian sum by its central value and the integral. This proves the comparison for $A\ge158$.
+
+\sect{Relation to the variance of the degree}
+For all blocks in the scope above, even without $s\ge158$ and $r<s$, the actual degree variance $\sigma^2$ satisfies
+\[
+ 0.99\tau^2\le\sigma^2\le1.01\tau^2 .
+\]
+To check it, use $U,V,\mathcal E,b_i,c_i,S_i$ from Moments, writing $w=s/h$, $v=\mathcal E(V)$, $R_0=\sqrt{1+4w^2}$. Then $A=hwR_0$,
+\[
+ w R_0(1-3/h)\le \mathcal E(UV)\le w R_0 .
+\]
+This follows from $\mathcal E(UV)\ge wv(1-2/h)$ and $v\ge R_0-2w/h$. Also $\mathcal E(2U^2)\le\mathcal E(UV)$ directly by $UV-2U^2=y/(1+y)^2$ in the formal count variable $y$ and the count series. Thus the bounds on $b_2\pm c_2$ from page one squeeze $\mathcal E(S_2)$ between $0.998$ and $1.002$ times $h\mathcal E(UV)$. Since $|b_1|,|c_1|\le2/\sqrt r$ by the divisor formula, $|\mathcal E(S_1^2)|$ and $(\mathcal E S_1)^2$ are each at most $16w^2/r$. Apply the order-two formula from Moments.
+\newpage
+\titleline{2. Quadratic damping on the two sheets}
+From here through Section 5 assume $s\ge158$, $r<s$. Conditional on $N=s$, the degree has characteristic function $\phi$. To extract this count, reduce $\theta$ to $\theta_0\in[-\pi/2,\pi/2]$ modulo $\pi$. If $\psi$ is the original count angle, set $x=\sqrt A(\psi+r\theta_0/2)$ with the angle inside parentheses reduced modulo $2\pi$, and $y_0=\tau\theta_0$. Put
+\[
+ R^2=x^2+y_0^2,\qquad l_j=(x+\xi_j y_0)/\sqrt A,\qquad
+ Q_j=4w_j\sin^2(l_j/2).
+\]
+On the first sheet use $l_j$ as the label angle. On the second add $\pi$ at odd $j$. If $P$ denotes the joint characteristic function, then
+\[
+ |\phi(\theta)|\le\frac1{2\pi p_s\sqrt A}
+          \int_{-\pi\sqrt A}^{\pi\sqrt A}|P|\,dx.
+\]
+For even labels the individual modulus is $(1+Q_j)^{-1/2}$. On the first sheet odd moduli are $(1-Q_j)^{1/2}\le(1+Q_j)^{-1/2}$.
+
+\sect{A bound through $R^2\le0.8A$}
+Take either all labels on the first sheet or only even labels on either sheet. Write $W$ for the fraction of total count variance included, so $W=1$ or $1/2\le W\le1$. The page-one moment estimates imply, on either parity,
+\[
+ \mathbb E (x+\xi y_0)^2\ge0.99 R^2,\qquad
+ \mathbb E (x+\xi y_0)^4\le3.02 R^4.
+\]
+For instance the terms with odd powers of $\xi$ in the fourth moment cost at most $0.008 |x y_0| R^2$. Thus by $\sinc^2(v/2)\ge1-v^2/12$,
+\[
+ \sum f_jQ_j\ge W R^2(0.99-0.26R^2/A)\ge0.782 W R^2,\qquad
+ \sum f_j Q_j^2\le 0.001 W R^4 ,
+\]
+where sums use the selected labels. The second estimate uses $2\cdot3.02/h<0.001$.
+\newpage
+\titleline{3. Bounds in the outer part of the torus}
+Let $S=\sum f_j Q_j$ and $B=\sum f_j Q_j^2$. Jensen's inequality for $\log(1+t)/t$ with weights proportional to $f_j Q_j$ gives log loss at least $S^2\log(1+B/S)/(2B)$. This increases with $S$ and decreases with $B$. Using Section 2, the joint modulus for $R^2\le0.8 A$ is at most
+\[
+ (1+R^2/800)^{-300W}.
+\]
+Indeed $0.782^2/(2\cdot0.001)>300$. The origin follows by continuity.
+
+\sect{When $R^2>0.8 A$}
+Under the binomial law with equal success and failure probabilities, conditioned on either parity, the mean of $e^{\ii l_j}$ is a unit complex number times
+\[
+ \cos^r(\theta_0/2)\ \pm\ (-\ii\sin(\theta_0/2))^r ,
+\]
+where the common phase has argument $x/\sqrt A$. The real part of the cosine term with its phase is at most $e^{-R^2/(2A)}$, by the Gaussian upper bound for cosine where positive. The other term costs at most $2^{-r/2}$. Removing $j=0,r$ from the loss $1-\cos l_j$ costs at most $8\cdot2^{-r}$. Together these errors are below $0.004$. Since $0.935/1.007>0.925$, the true colour probabilities within each parity dominate the internal binomial probabilities by a factor at least $0.925$. It follows that
+\[
+ S\ge1.85 W A\left(1-0.004-e^{-R^2/(2A)}\right).
+\]
+This gives $S\ge0.60 W A$, strengthened to $1.56 W A$ when $R^2\ge4 A$.
+
+Every $Q_j\le8 A/h$. By the chord bound on $\log(1+Q_j)$, the loss is at least $h S\log(1+8A/h)/(16 A)$. Using $h\ge7680$ and monotonicity in $h$, the resulting modulus is at most
+\[
+ \begin{cases}
+ (1+A/960)^{-288 W}& R^2>0.8 A,\\
+ (1+A/960)^{-748 W}& R^2\ge4 A .
+ \end{cases}
+\]
+\newpage
+\titleline{4. First sheet}
+Suppose $|\theta|\le\pi/2$ and $|y|=|y_0|\ge8$. On the part of the integral with $R^2\le0.8A$ use all labels in Section 3. Integrating over the entire real line gives
+\[
+ \frac{5}{2\pi}\int_\mathbb R(1+(x^2+y^2)/800)^{-300}\,dx
+ \le 5(1+y^2/800)^{-299}.
+\]
+Factor out $1+y^2/800$ and rescale $x$. The constant integral is bounded by $\int_\mathbb R(1+300 x^2/800)^{-1}\,dx<2\pi$. This part contributes at most $\tfrac12 e^{-15.36}(8/|y|)^{12}$ by checking $1.08^{299}>10 e^{16}$ and taking the logarithmic derivative thereafter.
+
+On the remaining part $R^2>0.8A$ multiply the uniform estimate of Section 3 by $5\sqrt A$. When $y^2\le4A$ use exponent 288, otherwise exponent 748 and $|y|\le \pi\tau/2\le A$ since $r<s\le A$. In both cases the remaining contribution is at most $\tfrac12 e^{-15.36}(8/|y|)^{12}$. It suffices to check
+\[
+ (1+A/960)^d>10\sqrt A\,e^{16} K^6,\qquad
+ (d,K)=(288,A/16),\ (748,A^2/64).
+\]
+These hold at $A=158$ and continue by $dA/(960+A)>13$.
+
+\sect{Second sheet at moderate scale}
+For $|\theta|\ge\pi/2$ use the original count angle $\psi$ and the single-label lower bound on log loss
+\[
+ \frac{u}{(1+u)^2}(1-\cos(\psi+j\theta)).
+\]
+For odd labels this follows from $-\log(1-t)\ge t$, and for even labels use $\log(1+t)\ge t/(1+t)$. The full binomial transform has modulus at most $2^{-r/2}$. Hence the loss is at least $0.91 h u/(1+u)^2$, using the same colour lower bound and the endpoint correction as on page four.
+\newpage
+\titleline{5. Suppression near $\pi$ at all scales}
+If $u\le1/4$, the loss is at least $0.48 A$, since $hu/(1+u)^2=A(1-u)^2/(1+u^2)$. Thus $|\phi|\le5\sqrt A e^{-0.48 A}<A^{-8}$ by checking at 158. If $u>1/4$ and $A\le h^2$, use loss at least $0.14 h$, so $5\sqrt A e^{-0.14 h}<A^{-8}$ by $e^{0.14 h}>5h^{18}$ for $h\ge7680$.
+
+\sect{Arbitrarily large scale}
+Suppose $A>h^2$. When $R^2\ge\sqrt{Ah}$ use only the even labels in Section 3. For $R^2\le0.8 A$ use $(1+R^2/800)^{-150}$ and otherwise $(1+A/960)^{-144}$. Both bases exceed $A^{1/3}$ in the respective ranges by $h\ge7680$, so multiplying by $5\sqrt A$ still gives less than $A^{-8}$.
+
+Finally suppose $R^2<\sqrt{Ah}$. The squared modulus per odd label is
+\[
+ \frac{|1-u e^{\ii l_j}|^2}{(1+u)^2}
+ \le \frac hA+\frac{l_j^2}4 .
+\]
+Indeed $(1-u)^2/(1+u)^2=(h/A)u(1+u^2)/(1+u)^4$. Averaging over the $h/2$ odd labels, the quadratic moment estimate gives $\mathbb E l_j^2\le1.004 R^2/A$. The average squared modulus is therefore at most
+\[
+ h/A+0.251\sqrt{h/A}<\sqrt{h/A}.
+\]
+The arithmetic-geometric mean inequality bounds the product modulus by $(h/A)^{h/8}<A^{-h/16}$. This completes the proof of $|\phi|\le A^{-8}\le\tau^{-8}$ on the second sheet.
+
+The local and global bounds are independent of the target degree. All scalar checks in \texttt{far.py} use rational arithmetic. Positive exponential sums give lower bounds. At 16 a factor of 1.01 on the partial sum of order 140 also gives an upper bound by the geometric remainder estimate.
+\newpage
+\titleline{6. An arbitrary product and hook division}
+Take any nonempty product of the raw factors on page one. For each factor use the bounds on that page, with the complementary ranges of $r,s$ supplied separately. Suppose also each factor has $|\phi_i|\le\exp(-0.24y_i^2)$ through $|y_i|\le8$, $y_i=\tau_i\theta$. Set
+\[
+ \Phi=\prod_i\phi_i,\qquad \tau^2=\sum_i\tau_i^2,\qquad y=\tau\theta .
+\]
+Here $\tau_i>39$ since $r_i s_i>6144$. We obtain the following consequence for $p=0,1,2$,
+\[
+ \boxed{\qquad
+ \frac{1}{2\pi}\int_{\substack{|\theta|\le\pi\\|y|\ge8}}
+ |y|^p\frac{|\Phi(\theta)|}{|\cos(\theta/2)|}\,\tau\,d\theta
+ <0.000011 .\qquad}
+\]
+The quotient is the modulus of the normalised hook characteristic function, hence is also bounded by one by nonnegativity.
+
+\sect{First sheet}
+The function $\chi(x)$ equal to $0.24x$ on $[0,64]$ and $15.36+6\log(x/64)$ thereafter is concave and nonnegative, with $\chi(0)=0$. Hence $\sum_i\chi(y_i^2)\ge\chi(y^2)$. Thus $|\Phi|\le e^{-15.36}(8/|y|)^{12}$ on the required part of the first sheet. The integral there costs at most $\sqrt2\,8^3 e^{-15.36}/(9\pi)<0.000007$.
+
+\sect{Second sheet}
+Since $\prod_i \tau_i^2\ge \sum_i \tau_i^2$, we have $|\Phi|\le\tau^{-8}$. Use $\cos(\theta/2)\ge(\pi-|\theta|)/\pi$ and the bound by one where this denominator is too small. The contribution to the normalised integral is at most
+\[
+ \pi^2\tau^{-5}(1+8\log\tau)<0.000004
+\]
+by the elementary integral of $\min(1,\pi\tau^{-8}/v)$ on $[0,\pi/2]$. This also handles the removable singularity at $\pi$ without an estimate on derivatives there.
+\end{document}

@@ -1,0 +1,48 @@
+name: OPAC-016 Lean check
+
+on:
+  push:
+    paths:
+      - "opac-016/**"
+      - ".github/workflows/opac-016-lean.yml"
+  pull_request:
+    paths:
+      - "opac-016/**"
+      - ".github/workflows/opac-016-lean.yml"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: opac-016
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Lean toolchain manager
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download prebuilt mathlib
+        run: lake exe cache get
+
+      - name: Build every module and check the axiom report
+        run: python3 scripts/check_axioms.py
+
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python packages
+        run: pip install sympy numpy
+      - name: Rerun the fast numerical certificates
+        run: python3 scripts/replay_fast.py

@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: Products of odd blocks}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\coeff}[2]{[ #1 ]\,#2}
+\begin{document}
+\titleline{Products of odd blocks}
+\textit{Private research for Simon Watts. Companion to Part XVI, 17 December 2026. AI-assisted derivation.}
+
+\sect{Proposed result}
+In the notation of Part III, a hook row is unimodal if among all repeated lengths $r\ge13$ there is at most one block $(r^s)$ for which condition R fails. In particular, any counterexample to OPAC-016 must contain at least two distinct lengths $r\ge17$, each occurring at least 41 times and each contributing more than 6,144 to the weight, subject to the earlier results through Part XV. This includes mixtures with an unrestricted number of fives.
+
+The new ingredient is a product theorem. A raw odd block with R may fail log-concavity at the last interior index. After passage to a product of arbitrarily many such blocks, we show that the only possible failure is still at this same end. Moreover it is controlled by the next comparison. The proof uses the actual colour multiplicities. A shape assumption on arbitrary sequences would require additional justification.
+
+\sect{Orientation and notation}
+Shift each raw odd row to remove initial zeros and then reverse it. In this note the index $n$ of the reversed row is called the cost. Products of these rows are also in reversed orientation until the final application. All finite rows are extended by zero. For a row $U$ write
+\[
+ Q_n(U)=U_n^2-U_{n-1}U_{n+1}.
+\]
+If $U_0=1$ put $a=U_1$ and define
+\[
+ \delta_U=U_2-a^2,\quad \lambda_U=aU_2-U_3,\quad \rho_U=aU_3-U_4 .
+\]
+The core of the proof is to absorb the lone negative minor $-\delta_U$ in the minor expansion of a convolution. The algebra is given first. Sections 4--6 supply a coefficient comparison needed for factors of very different lengths. Sections 7--8 transfer the result to the hook row.
+
+\newpage
+\titleline{1. Bounds retained under multiplication}
+Consider the following properties of a row $U$ with positive interval support $[0,d]$, $U_0=1$, $a=U_1\ge6$.
+\begin{align*}
+ &Q_i(U)\ge0\quad(i\ge2),\tag{1}\\
+ &a^2/2\le U_2,\qquad \delta_U\le a(a-5)/6,\qquad
+ \lambda_U\ge a(a-1)/2,\qquad \rho_U\ge a^4/10.\tag{2}
+\end{align*}
+For a single reversed raw odd block of length $2a+1\ge13$ and multiplicity $s\ge2$ satisfying R, condition (1) follows from Part XV's five-cycle companion, page 7. That proof gives log-concavity after removing the final entry in the original orientation. To check (2) write
+\[
+ b=\frac{a(2a-1)-\mathbf1_{3\mid2a+1}}3,\quad
+ c=\frac{a(a-1)(2a-1)}6,\quad
+ z=\frac{a(a-1)(2a-1)(2a-3)}{30}-\frac{\mathbf1_{5\mid2a+1}}5 .
+\]
+Counting positive-cost labels as in Part III, Section 5, gives
+\begin{align*}
+ U_2&=b+\binom a2,\qquad U_3=c+ab+\mathbf1_{s\ge3}\binom a3,\\
+ U_4&=z+ac+\binom{b+1}2+\mathbf1_{s\ge3}\binom a2 b+\mathbf1_{s\ge4}\binom a4 .
+\end{align*}
+The program \texttt{check.py} verifies (2), $\delta_U\ge0$, and $3U_{j+1}\ge aU_j$ for $0\le j\le3$ by expansion in $a-6$.
+
+\sect{The first four entries of a product}
+Let $V$ have the same properties, with $b=V_1$ locally. For $P=UV$ the new parameter is $a+b$ and
+\begin{align*}
+ \delta_P &=\delta_U+\delta_V-ab,\\
+ \lambda_P&=\lambda_U+\lambda_V+ab(a+b),\\
+ \rho_P&=\rho_U+\rho_V+(a+b)(aV_2+bU_2)-U_2V_2.
+\end{align*}
+Thus (2) is preserved. For the last bound, put $u=U_2/a^2$ and $v=V_2/b^2$. In the extra term the coefficients at $a^3b,a^2b^2,ab^3$ are $u,u+v-uv,v$, at least $0.4,0.6,0.4$ by checking the four corners of $[1/2,7/6]^2$.
+
+\newpage
+\titleline{2. Where a negative contribution can occur}
+For $i<j$ let $C_{ij}(U)=U_iU_{j-1}-U_{i-1}U_j$. With (1)--(2) the only possible negative value is $C_{12}(U)=-\delta_U$. Indeed the ratios $U_t/U_{t-1}$ decrease weakly starting at $t=2$ and the ratio at $t=3$ is at most $U_1/U_0=a$. The support and zero extension handle all boundary terms.
+
+Cauchy--Binet applied to the matrices $(U_{j-i})$ and $(V_{j-i})$ gives
+\[
+ Q_m(UV)=\sum_{0\le i<j\le m+1} C_{ij}(U)\,C_{m+1-j,m+1-i}(V).
+\]
+Thus at most two pairs of indices can cost a negative term. We first cover the contribution $-\delta_U Q_{m-1}(V)$ when it is negative. Write $n=m-1$, $Q=Q_n(V)$. Here $Q>0$ implies $V_n>0$. For $n\ge2$ the positive pairs $(0,2)$ and $(1,4)$ contribute together at least
+\[
+ \frac{Q}{V_n}\left(a V_{n+1}+\rho_U V_{n-2}\right).\tag{3}
+\]
+Indeed, multiplying the partner determinants by $V_n$ and subtracting $Q V_{n+1}$ and $Q V_{n-2}$ respectively gives
+\[
+ V_{n-1}Q_{n+1}(V),\qquad
+ V_{n+1}(V_{n-1}V_{n-2}-V_n V_{n-3}).
+\]
+Both are nonnegative by (1) and the ratio observation above. The first comparison also works for $n=1$. For $n\ge3$ the pair $(1,3)$ can be used as well. It contributes at least $\lambda_U Q V_{n-1}/V_n$, with the analogous remainder $V_{n+1}Q_{n-1}(V)$.
+
+Use the same argument with $U,V$ exchanged for the other loss. For $m\ge3$ the two lists of compensating pairs are disjoint except that $(1,4)$ coincides with its partner when $m=4$, and $(1,3)$ would do so at $m=3$ where we do not use it. These coincidences determine the short cases on the next page.
+
+\newpage
+\titleline{3. The descending-length induction}
+Process the reversed raw odd blocks in decreasing length. Write $V$ for the previous nonempty product, $b=V_1$, and $U$ for the new block with $a=U_1\le b$. Any single factor of $V$ has parameter at least $a$. By the last single-factor comparison on page 2, multiplying such a factor by the others gives
+\[
+                 3V_{n+1}\ge a V_n\qquad(0\le n\le3).
+\]
+This uses only nonnegativity of the other factors.
+
+\sect{The first comparisons}
+For $m=2$ the potentially negative pairs coincide at $(1,2)$. Since $\delta_U\ge0$, a loss can only be $\delta_U Q_1(V)$ with $Q_1(V)>0$. It is covered by $(0,2)$ since $aV_2\ge\delta_U V_1$. At $m=3,4$ the same pair covers the $U$ loss by the displayed bound. For the $V$ loss, if $b\le2a$, use $bU_{n+1}\ge ba U_n/3\ge\delta_V U_n$. Otherwise $\rho_V U_{n-2}\ge\delta_V U_n$ since $U_n/U_{n-2}\le7a^2/6$ and $b>2a$. Thus the shared pair at $m=4$ is used at most once.
+
+\sect{All larger comparisons}
+Let $m\ge5$. To cover the $U$ loss when $a\le11$, use $\delta_U\le a\le\lambda_U$ and $V_{n+1}+V_{n-1}\ge V_n$. The latter follows because $V$ has a factor $1+x$ with nonnegative quotient. When $a\ge12$, Sections 4--6 give $aV_{n+1}+\rho_U V_{n-2}\ge\delta_U V_n$. This linear coefficient comparison is proved for one factor of $V$ and passes to the product by nonnegative convolution.
+
+For the $V$ loss, if $b\ge7a/5$ use $\rho_V U_{n-2}\ge\delta_V U_n$ directly. Indeed $U_n\le(7a^2/6)U_{n-2}$ since the two-step ratios are nonincreasing. Otherwise $V$ consists of a single factor, since each factor has parameter at least $a$. Apply the previous comparison with the roles exchanged. The proof below permits the multiplier parameter to be up to $7/5$ times that of the other factor. This completes the induction subject to the promised comparison.
+\newpage
+\titleline{4. A coefficient comparison across lengths}
+Let $Y$ be the reversed raw row for length $2b+1$ satisfying R, and $U$ the single row in (3) with parameter $a$. Suppose $12\le a\le7b/5$, so $b\ge9$. We claim for every integer $n$ that
+\[
+            aY_{n+1}+\rho_UY_{n-2}\ge\delta_UY_n.\tag{4}
+\]
+The cases $n\le3$ follow from Section 1. Assume $n\ge4$, $Y_n>0$. If the second term alone does not suffice then
+\[
+ T^2:=Y_n/Y_{n-2}>\tfrac35a^2,\qquad T>3a/4\ge9 .
+\]
+The ratios $r_i=Y_i/Y_{i-1}$ within the support satisfy $r_1=b$, $r_2\le7b/6$, $r_3\le b$, and (1). Consequently
+\[
+ \frac{Y_{n-1}}{Y_n}\le \frac{35b}{18a^2},\qquad
+ \frac{Y_{n-h}}{Y_n}\le\frac76 T^{-h}\qquad(h\ge2).
+\]
+For the first bound use $r_{n-1}\le7b/6$. For the second group consecutive ratios in pairs. Each pair from an earlier index has product at least $T^2$. If one ratio remains it is at least $T$ except possibly at index one, where it is at least $6T/7$. The bounds include terms before the support by zero extension.
+
+\sect{Positive-cost labels}
+With $r=2b+1$, write $F_j=[x^{j+1}]F_r(x)$ for the number of labels at cost $j$, $0\le j\le 2b-1$, using the symmetry of $F_r$. A selection has the prescribed multiplicity and cost $n$. Odd costs admit at most one copy per label, and even ones allow repetition. There is exactly one unrestricted label at cost zero. Write $N_j$ for the occupancy of the whole group at cost $j$. For $j\ge1$,
+\[
+ \sum_{\text{cost }m} N_j
+      \le F_j\sum_{l\ge1}Y_{m-lj}.\tag{5}
+\]
+For a fixed label, count selections containing at least $l$ copies by replacing $l$ of them with zero-cost labels. This is injective at fixed $l$. For odd $j$ only $l=1$ is needed.
+
+\newpage
+\titleline{5. Moving one selected label}
+Put $J=\max(3,\lfloor4b/a\rfloor)$. We have
+\[
+ \frac{F_j}{F_{j+1}}\le\frac{4.7}{a}\quad(1\le j\le J),
+ \qquad
+ \frac{F_j}{F_{j-2}}\le0.28a^2\quad(j>J).
+\]
+Only valid source costs are considered. Use the relative binomial error $1/(r-1)$ from Part I for $r\ge40$, checked directly for smaller odd lengths from 19. The cost of replacing a ratio by the corresponding binomial ratio is at most a factor $19/17$. For the first ratio the binomial expression is $(j+2)/(2b-j)$. For $J=3$ use $a\le1.4b$, $b\ge9$ and otherwise $J\le b/3$, $a\le b$. For the second use $(2b-j+2)(2b-j+1)/(j(j+1))$ and $j>4b/a$.
+
+From each selection of cost $n$ send one unit of mass as follows. Choose uniformly one of its $t$ positive-cost copies, counting repetitions. If its cost $j$ is at most $J$, change it to $j'=j+1$, otherwise to $j'=j-2$. Choose a label uniformly among the $F_{j'}$ labels of the destination cost. Discard the transfer if the destination is an already occupied odd-cost label. Every successful move preserves $t$ and the total number of copies. Its new cost is either $n+1$ or $n-2$.
+
+\sect{Incoming mass at a fixed selection}
+Use $N_j$ now for the occupancies at the destination selection. The incoming mass for one fixed source cost $j$ is at most
+\[
+ \frac{N_{j'}}{t}\frac{F_j}{F_{j'}}
+  +\mathbf1_{j\ {\rm even}}\frac{N_j}{F_{j'}}.\tag{6}
+\]
+Indeed the reverse move must pick an occupied destination label, giving at most $N_{j'}$ choices. For an odd source cost each possible reinstated label has weight one. For an even source cost sum the original occupancies over all choices of that label, giving $F_j+N_j$. Divide by $tF_{j'}$ and use $N_{j'}\le t$. A selection with $t=0$ receives no mass. For each of the two directions the map $j\mapsto j'$ is injective, so $\sum_j N_{j'}/t\le1$ within that direction.
+
+\newpage
+\titleline{6. Accounting for every transfer}
+Measure all errors in units of $Y_n$. Failed transfers from a given source cost have probability at most $N_{j'}/F_{j'}$ using the source occupancies. Every affected odd destination cost is at least three, and occurs at most twice as $j$ varies. By (5) the total loss is at most
+\[
+             2\cdot\frac76\sum_{h\ge3}9^{-h}<0.005 .
+\]
+The first terms of (6) summed in each direction are at most $(4.7/a)Y_{n+1}$ and $0.28a^2Y_{n-2}$, respectively, in unnormalised units.
+
+For the second terms of (6) use (5) with $m=n+1$ for upward moves. The exceptional term $j=2,l=1$ costs at most
+\[
+ \frac{F_2}{F_3}\frac{Y_{n-1}}{Y_n}
+ \le\frac{2}{b-1}\cdot\frac{35b}{18a^2}
+ \le\frac{9}{4}\cdot\frac{35}{18a^2}.
+\]
+All other terms have $h=lj\ge4$. Bounding the number of representations by $h$, the total upward error including the exception is at most
+\[
+ \frac{9}{4}\frac{35}{18a^2}
+   +\frac{4.7}a\cdot\frac76\sum_{h\ge4} h\,9^{1-h}<0.04 .
+\]
+For downward moves use $m=n-2$. Since $j\ge4$ their corresponding error is at most
+\[
+ 0.28a^2\cdot\frac76\sum_{h\ge4} h\,T^{-2-h}<0.005 ,
+\]
+using $a^2/T^2\le16/9$. Thus
+\[
+ 0.95Y_n\le\frac{4.7}aY_{n+1}+0.28a^2Y_{n-2}.
+\]
+This gives (4) even with $\delta_U$ replaced by $a^2/6$ and $\rho_U$ replaced by $a^4/10$, since $4.7/6<0.95$ and $0.28\cdot5/3<0.95$. All error constants are checked in \texttt{check.py} using rational arithmetic.
+
+\newpage
+\titleline{7. Only a peak comparison remains}
+Let $Y$ be the product of all the reversed raw odd blocks under R, each of odd length at least 13 and multiplicity at least two. If nonempty it has (1)--(2) by induction. Let $h$ be the unreversed product after shifts, of degree $d$. We show that convolution with $h$ preserves the unimodality of any finitely supported nonnegative unimodal $g$ satisfying the following test at a unique peak $p$:
+\[
+            3(g_{p+1}-g_{p+2})\ge g_p-g_{p+1}.\tag{7}
+\]
+If there is no unique peak the test is vacuous.
+
+The only possible inversion in the forward ratios of $h$ is the last adjacent pair. Indeed in reversed orientation $Y_3/Y_2\le Y_1/Y_0$ by (2). A fall followed by a rise in $g*h$ would force a strictly reversed minor of $h$ between opposite signs of $\Delta g$, by Part III. As in Part XV's five-cycle companion, comparing products of successive ratios in both directions forces both steps of the minor to have size one. Thus $g$ has a unique peak $p$ with
+\[
+ A=\Delta(g*h)_{p+d-1}<0,\qquad B=\Delta(g*h)_{p+d}>0.
+\]
+For $a=Y_1$ the terms from differences at and before $p$ contribute nonnegatively to $A-aB$. Those after $p+2$ also contribute nonnegatively because $Y_{j+1}\le aY_j$ for $j\ge2$. Hence
+\[
+ A-aB\ge-\delta_Y(g_p-g_{p+1})+\lambda_Y(g_{p+1}-g_{p+2})\ge0
+\]
+by (2) and (7), since $\lambda_Y\ge3\delta_Y$. This is impossible.
+
+\sect{The unrestricted block}
+Let $f$ be the hook of the one repeated size whose R comparisons are unknown. By the earlier results we may assume $r\ge17$, $s\ge41$, $rs>6144$. The Part XIV rectangle argument gives unimodality. Let $p$ be its first peak. The Part XV five-cycle companion, pages 5--6, gives the rightward drop bounds
+\[
+ H_j=f_{p+j-1}-f_{p+j}\ge0,\qquad 2H_{j+1}\ge H_j\quad(j=1,2,3).
+\]
+In particular $f$ meets (7). The last page treats a further block of fives.
+
+\newpage
+\titleline{8. Keeping the peak test after adding fives}
+For $t\ge2$ let $u$ be the shifted raw five-cycle row of degree $D=2t+1$ in the forward orientation. Its last four entries are $5,3,2,1$. Its consecutive ratios decrease weakly except for the pair $3/5,2/3$. Let $g=f*u$, unimodal by Part XV's five-cycle companion. If it has a unique peak $q$, then $p\le q\le p+D$ by the signs of $\Delta f$. Write $z=q+1-p$.
+
+We show $\Delta g_{q+2}\le c\,\Delta g_{q+1}$ for some $c\ge1/3$, which proves (7). Expand the difference on the left after subtraction,
+\[
+ \sum_j \Delta f_{p+j}(u_{z+1-j}-c u_{z-j}).
+\]
+For $1\le z\le D$ except $z=D-2$, choose $c\ge1/2$ separating the ratios with starting index at least $z$ from those with starting index below $z$. The former are at most $c$ and the latter at least $c$. Both sets of differences then contribute nonpositively, including the zero-extended endpoints.
+
+At $z=D-2$ use $c=3/5$. The terms with $j>0$ still contribute nonpositively. The sum for $j\le0$ equals
+\[
+ (\Delta f_p-\Delta f_{p-1}-3\Delta f_{p-2})/5\le0 .
+\]
+This last inequality is the peak bound of the Part XV companion, page 2. Its inputs at $p$ also hold for a tied first peak. The variance and binomial smoothing arguments apply unchanged. In the exterior case the first peak lies at least at $u_0-1$, where $u_0$ denotes the lower interval bound on page 6 there. The same exterior estimate holds down to $u_0-3$, with the displacement allowance $4/33$.
+
+At $z=D+1$ use $c=1/3$. The terms with $j\le0$ vanish and those with $j\ge4$ are nonpositive. Three times the remaining sum is $H_1-H_2-3H_3\le0$ by page 7.
+
+Thus $g$ may be used in (7). A single five-cycle and every other removable block have log-concave raw rows and may be added last. When no R comparison fails, Part III applies directly. The Lean files verify Cauchy--Binet, the descending induction and the final slope implications under explicit hypotheses. In particular \texttt{CauchyProduct.Atom} still assumes the individual row and transfer estimates, and \texttt{MixedSlope.Inputs} requires the peak data. The numerical checks and selection argument remain outside Lean.
+\end{document}

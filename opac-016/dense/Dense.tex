@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: Normal approximation for a raw block}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\ii}{\mathrm i}
+\begin{document}
+\titleline{Normal approximation for a raw block}
+\textit{Private research for Simon Watts. Companion to Part XVI. AI-assisted derivation.}
+
+\sect{Result}
+Suppose $r\ge17$, $s\ge158$, $rs>6144$. Let $Y$ have degree probabilities proportional to the coefficients of the raw selection polynomial $E_{r,s}(x)$ of Parts I--II. Write $M=F_r(1)=2m$ for the total label count and choose $0<u<1$ by
+\[
+ s=\frac{Mu}{1-u^2},\qquad A=s\frac{1+u^2}{1-u^2},\qquad
+ \tau=\frac{\sqrt{rA}}2.
+\]
+For the characteristic function $\phi(y)=\mathbb E\exp(\ii y(Y-\mathbb EY)/\tau)$, we obtain the proposed estimate
+\[
+ \boxed{\ \left|\phi(y)-e^{-y^2/2}\right|
+       \le e^{-0.40y^2}(0.005y^2+0.002y^4),\qquad |y|\le8.\ } \tag{1}
+\]
+In particular
+\[
+  |\phi(y)|\le e^{-0.40y^2}\quad(|y|\le4),\qquad
+  |\phi(y)|\le e^{-0.34y^2}\quad(|y|\le8).
+\]
+For the first claim use convexity of $e^{-0.10t}+0.005t+0.002t^2$ on $0\le t\le16$ and the two endpoint values. For the second use $e^{0.06t}\ge1+0.06t+0.0018t^2$ up to $t=64$. Also
+\[
+             \left|\operatorname{Var}(Y)/\tau^2-1\right|\le0.01
+\]
+by taking the limit at zero.
+
+\sect{Method}
+A count angle $x$ is integrated out to impose exactly $s$ selected labels. The error term proportional to $xy^2$ is purely imaginary. Its oddness in $x$ allows another small factor from the imaginary part of the count characteristic function. A separate linear term is removed using the exact conditional mean. The argument uses the single-cycle formula and raw product identity from Parts I--II. It has not been verified in Lean.
+\newpage
+\titleline{1. Population and count bounds}
+Put $\xi_j=(2j-r)/\sqrt r$. In each parity class of the $f_j$ labels the averages of $\xi,\xi^2,\xi^3,\xi^4$ satisfy
+\[
+ |\overline\xi|\le \alpha=\frac{2}{m\sqrt r}\le0.000126,\quad
+ |\overline{\xi^2}-1|\le0.0005,\quad
+ |\overline{\xi^3}|\le0.0011,\quad
+ \overline{\xi^4}\le3 .
+\]
+We also use $M\ge7700$ and $M\le1.007\cdot2^r/r$. The first moment follows by differentiating at $1,-1$ as in the companion on insertion bounds. The sum of displacements from $r/2$ in each parity is at most one in magnitude. The size bounds follow by the divisor formula since only odd divisors contribute at one and $r2^{-2r/3}<0.007$, checking $r=17$ separately.
+
+The script \texttt{dense.py} checks the moments through length 79. From 80 onward compare with the parity-conditioned binomial distribution. Its first four moments are $0,1,0,3-2/r$ by differentiation at $1,-1$. Before normalisation the relative total absolute error, in units $2^{r-1}/r$, is at most $2r2^{-r/2}$ by bounding the other divisor terms in absolute coefficient norm. Since $|\xi|\le\sqrt r$, normalising changes the four moments from their binomial values by at most $5r^3 2^{-r/2}$, smaller than $0.0001$ and $2/r$.
+
+\sect{Absolute sums for logarithmic expansions}
+For $k=2,3,4$ put
+\[
+ d_k=\frac{M}{A^{k/2}}\sum_{n\ge1} n^{k-1}u^n .
+\]
+Then $d_2=(1+u)^2/(1+u^2)\le2$ and
+\[
+      d_4\le d_3^2=\frac{(1+u)^8}{Mu(1+u^2)^3}\le0.0064.
+\]
+Indeed $d_4/d_3^2=(1+4u+u^2)(1+u^2)/(1+u)^4\le1$. For $u\le0.1$ use $(1+u)^8\le1+12u$, giving $d_3^2\le1/s+13/M$. For $r\ge24$ we have $M\ge 690000$. In the range $17\le r<24$ the hypothesis $rs>6144$ gives $s\ge268$. For $u\ge0.1$ the maximum of $Md_3^2$ is at one of $0.1,1$ by differentiation, and does not exceed 32.
+\newpage
+\titleline{2. Conditioning on the count}
+At each even label take an independent geometric count with probability $(1-u)u^v$ at $v\ge0$. At each odd label take an independent Bernoulli count with success probability $u/(1+u)$. Let $S$ be the total count and $Z$ the sum of $\xi$ over the selected copies. Then $\mathbb E S=s$, $\operatorname{Var}S=A$, and conditional on $S=s$ every legal selection has equal probability. Define the centred characteristic functions
+\[
+ P(x,y)=\mathbb E\exp\big(\ii(x(S-s)+y(Z-\mathbb E Z))/\sqrt A\big),
+ \qquad C(x)=P(x,0),\qquad Q(x,y)=C(x)e^{-y^2/2}.
+\]
+The interval for $x$ is $I=[-\pi\sqrt A,\pi\sqrt A]$. Write $D=\int_I C(x)\,dx$ and $\langle f\rangle=D^{-1}\int_I f(x)\,dx$. Thus
+\[
+ \langle P\rangle=e^{\ii\gamma y}\phi(y),\qquad
+ \gamma=\frac{\mathbb E[Z\mid S=s]-\mathbb E Z}{\sqrt A}.
+\]
+This follows by count extraction since $Z=(2Y-rs)/\sqrt r$ under the conditioning.
+
+\sect{The joint logarithm}
+For $a_{jn}=f_j(-1)^{j(n-1)}u^n/n$ the logarithmic series gives
+\[
+ \log P=\sum_{j,n\ge1}a_{jn}
+  \left(e^{\ii n(x+\xi_j y)/\sqrt A}-1-\ii n(x+\xi_j y)/\sqrt A\right).
+\]
+In particular $|\Im\log C|\le d_3|x|^3/6$. The quadratic term in $\Re\log P$ is minus one half the average of $(x+\xi y)^2$ with variance weights $w_j=u/(1-(-1)^j u)^2$ per label. The total weight is $A$. These weights are constant within a parity, so the moments on page 2 apply to this average. For the absolute quartic remainder use the unweighted population average and $d_4/24$. Since the parity bounds give the first and third moments in signed form, the remainder is at most
+\[
+ \frac{0.0064}{24}
+   \big(1.002x^4+6.01x^2y^2+3.004y^4\big).
+\]
+For example split $2|xy|\le x^2+y^2$ in both odd cross terms.
+\newpage
+\titleline{3. Absolute decay in the count direction}
+Throughout the remaining argument $|y|\le8$. For $|x|\le10$ the quadratic and quartic bounds give
+\[
+ |P(x,y)|\le e^{-0.39x^2-0.40y^2},\qquad
+ |C(x)|\le e^{-0.47x^2}.
+\]
+Indeed the quadratic loss for $P$ is at least $0.499(x^2+y^2)$. For the mixed quartic term use $x^2y^2\le48x^2+25y^2$ by splitting in proportions $3/4,1/4$.
+
+Write $R^2=x^2+y^2$, $q_j=4w_j\sin^2((x+\xi_j y)/(2\sqrt A))$. At an even label the modulus is $(1+q_j)^{-1/2}$, and at an odd one it is $(1-q_j)^{1/2}\le (1+q_j)^{-1/2}$. When $R^2\le0.8A$,
+\[
+ \sum f_j q_j\ge0.78R^2,\qquad \sum f_j q_j^2\le0.001R^4 .
+\]
+Use $4\sin^2(t/2)\ge t^2-t^4/12$ and the variance-weighted fourth moment at most $3.1R^4$ by page 2. For the second bound use $w_j/A\le2/M$ and the same fourth moment. Jensen's inequality with weights proportional to $f_j q_j$ applied to $\log(1+z)/z$ gives
+\[
+ |P|\le(1+R^2/780)^{-304}.
+\]
+Indeed, if $B_1,B_2$ are the two sums, the log loss is at least $\tfrac12(B_1^2/B_2)\log(1+B_2/B_1)$. This increases in $B_1$ and decreases in $B_2$.
+
+\sect{Integrating this portion of the tail}
+For $|x|\ge10$ the last bound is at most
+\[
+        e^{-36-0.32 y^2}(|x|/10)^{-60}.
+\]
+At 10 use $304\log(1+100/780)>36$ and differentiate in $y^2$ up to 64. For $|x|\ge10$ the log loss has derivative at least $60800/944>60$ with respect to $\log|x|$. Thus the integral on this part of the tail with weight $|x|^j$, $0\le j\le4$, is below $10^{-8}e^{-0.40y^2}$, by integrating the power explicitly.
+\newpage
+\titleline{4. The remaining count angles}
+For $R^2>0.8A$, put $\psi=x/\sqrt A$, $\theta=2y/\sqrt{rA}$. In the fair binomial distribution conditioned on either parity of $j$, the average of $1-\cos(\psi+(j-r/2)\theta)$ is at least
+\[
+               1-e^{-R^2/(2A)}-|\sin(\theta/2)|^r .
+\]
+Indeed the unconditioned cosine average is $\cos\psi\,\cos^r(\theta/2)$ and the alternating correction has magnitude at most $|\sin(\theta/2)|^r$. Use $|\psi|\le\pi$, $|\theta/2|<0.16$ and $\cos z\le e^{-z^2/2}$ for $|z|\le\pi/2$.
+
+Dropping $j=0,r$ costs at most $8/2^r$. For the remaining degrees the actual parity probabilities are at least $0.92$ times the binomial ones by Part I, $M\le1.007\cdot2^r/r$ and $1-1/(r-1)\ge15/16$. The same relative bounds through length 79 are checked directly in \texttt{dense.py}. Applying the estimate to each parity gives
+\[
+ \sum f_j q_j\ge1.84 A(1-e^{-0.4}-0.003)>0.59A.
+\]
+Since $q_j\le8A/M$, concavity of $\log(1+z)$ between zero and this upper bound yields
+\[
+                   |P(x,y)|\le(1+8A/M)^{-0.59 M/16}.
+\]
+For $j=0,1,2,4$ the integral on this region with weight $|x|^j$ is at most
+\[
+       \frac{2(\pi\sqrt A)^{j+1}}{j+1}(1+8A/M)^{-0.59 M/16}.
+\]
+It is bounded by substituting $M=7700$ then $A=158$ since each increase of $M$ decreases the expression, and at that $M$ the derivative with respect to $\log A$ is negative throughout. For $j=0,1,2$ the result is below $0.0011e^{-0.40 y^2}$. At $y=0$ the result is below $10^{-8}$ also for $j=4$.
+
+The last two pages cover all $|x|>10$. For $C$ they give integral below $10^{-7}$ there with any of the weights $1,|x|,x^2,x^4$.
+\newpage
+\titleline{5. Normalisation and integrated bounds}
+On $|x|\le10$ the count-only expansion gives
+\[
+ \left|\Re C(x)-e^{-x^2/2}\right|
+ \le e^{-0.47x^2}\left(\frac{0.0064 x^4}{24}
+                       +\frac{0.0064 x^6}{72}\right).
+\]
+Indeed the real part of the log differs from $-x^2/2$ by at most the first term inside the parentheses. The second term bounds the phase loss by $1-\cos t\le t^2/2$. Integrating the right side on the line gives less than $0.003\sqrt{2\pi}$, using the fourth and sixth Gaussian moments. The omitted count and Gaussian tails together have magnitude below $10^{-6}$. Consequently
+\[
+                D\ge0.995\sqrt{2\pi}.
+\]
+In particular the following integrated bounds hold, with $\langle\cdot\rangle$ dividing by the real number $D$,
+\[
+  \langle |C|\rangle\le1.04,\quad
+  \langle |x C|\rangle\le1.07,\quad
+  \langle x^2|C|\rangle\le1.11,\quad
+  \langle x^4|C|\rangle\le3.53 .                                  \tag{2}
+\]
+Use the count bound $e^{-0.47x^2}$ on $|x|\le10$ and the tails just proved.
+
+We need the same argument for the larger of two moduli. Write
+\[
+        V(x,y)=\max\{|P(x,y)|,1.03 |C(x)|e^{-0.49 y^2}\}.
+\]
+On $|x|\le10$ this is bounded by $1.03 e^{-0.39x^2-0.40y^2}$. Outside, sum the two tail bounds. Thus
+\[
+ \langle V\rangle\le1.18 e^{-0.40y^2},\qquad
+ \langle x^2 V\rangle\le1.51 e^{-0.40y^2}.                         \tag{3}
+\]
+For instance the latter constant is bounded by
+$1.03/(0.995\cdot0.78^{3/2})+0.0012/(0.995\sqrt{2\pi})<1.51$.
+\newpage
+\titleline{6. Removing the first two phases}
+Subtract the logarithms of $P$ and $Q$ using the series on page 3. The result has the form
+\[
+            \log P-\log Q=L(x)y+\ii B(x,y)+W(x,y)
+\]
+where
+\begin{align*}
+ L(x)&=\frac{\ii}{\sqrt A}\sum_{j,n}a_{jn}n\xi_j
+                       (e^{\ii n x/\sqrt A}-1),\\
+ B(x,y)&=-\frac{xy^2}{2A^{3/2}}\sum_{j,n}a_{jn}n^3\xi_j^2 .
+\end{align*}
+The first term is linear in $y$. The second is purely imaginary after multiplication by $\ii$ and odd in $x$. The parity estimates and $d_2\le2$ give
+\[
+ |L(x)|\le\min(2\alpha|x|,2\alpha\sqrt{2M})\le0.032,\qquad
+ |B(x,y)|\le0.04002 |x|y^2 .
+\]
+For $L$ use both $|e^{\ii t}-1|\le |t|$ and $|e^{\ii t}-1|\le2$, with $Mu/((1-u)\sqrt A)\le\sqrt{2M}$. Here $2\alpha\sqrt{2M}=8\sqrt2/\sqrt{Mr}$ is largest at the smallest allowed $M,r$. The second bound uses $1.0005d_3/2$.
+
+\sect{The remaining logarithmic error}
+Taylor expansion through third order in $y$ gives
+\[
+ |W|\le
+ 0.00025 y^2+0.001601 x^2y^2+0.000015 |y|^3+0.0008 y^4 .            \tag{4}
+\]
+For the quadratic term at $x=0$, use the variance-weighted second moment within $0.0005$ of one. Its first-order variation in $x$ has already been removed in $B$. The remaining error is at most $1.0005d_4 x^2y^2/4$. The cubic coefficient is bounded by $0.0011d_3/6$, since for each fixed $n$ the phase depends only on $x$ and the coefficient sign is constant in each parity. The fourth-order remainder is bounded by $3d_4/24$.
+
+Differentiating the conditional identity at $y=0$ gives $\ii\gamma=\langle C L\rangle$, so $|\gamma|\le 2.2\alpha$ by (2). This will remove the entire linear term, including the difference between the two means.
+\newpage
+\titleline{7. Combining the estimates}
+Let $H=L(x)y+\ii B(x,y)$. We have $|Qe^H|\le1.03|C| e^{-0.49y^2}$ by $0.032|y|\le 0.0256+0.01 y^2$. Integrating the exponential derivative along a segment in the complex plane yields
+\[
+ \left|P-Q(1+H)\right|\le V|W|+
+               \frac{1.03}2|C| e^{-0.49 y^2}|H|^2 .
+\]
+The first term bounds $P-Qe^H$. The second uses the integral remainder of the exponential through first order. We can bound
+\[
+ |H|^2\le 1.02(0.04002)^2 x^2 y^4 +51(2\alpha)^2 x^2 y^2 .
+\]
+The integral of $\ii BQ$ uses only $\Im C$ since $\Re C$ is even. Thus
+\[
+ \left|\langle\ii BQ\rangle\right|
+ \le e^{-y^2/2} y^2\,0.04002\frac{0.08}{6}\langle x^4|C|\rangle .
+\]
+The integral of $Q(1+Ly)$ is precisely $e^{-y^2/2}(1+\ii\gamma y)$. Replacing $1+\ii\gamma y$ by $e^{\ii\gamma y}$ costs at most $\gamma^2 y^2/2$.
+
+Use (2)--(4) and remove a common factor $e^{-0.40y^2}$ from the resulting bound on $|\phi(y)-e^{-y^2/2}|$. The coefficient of $y^2$ is at most
+\begin{align*}
+ &1.18\cdot0.00025+1.51\cdot0.001601+
+       \tfrac{1.03}2\cdot51(2\alpha)^2\cdot1.11\\
+ &\hspace{7mm}+0.04002\cdot(0.08/6)\cdot3.53+(2.2\alpha)^2/2
+ <0.0047 .
+\end{align*}
+The coefficient of $|y|^3$ is below $0.00002$ and that of $y^4$ is at most
+\[
+              1.18\cdot0.0008+
+              \tfrac{1.03}2\cdot1.02(0.04002)^2\cdot1.11<0.0019 .
+\]
+Apply $2|y|^3\le y^2+y^4$ to finish (1). The numerical checks in \texttt{dense.py} use exact integer and rational arithmetic. The argument is a written proof proposal with no claim of Lean verification.
+\end{document}

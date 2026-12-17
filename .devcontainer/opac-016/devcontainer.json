@@ -1,0 +1,12 @@
+{
+  "name": "OPAC-016 Lean",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/opac-016",
+  "postCreateCommand": "bash scripts/codespace-setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["leanprover.lean4", "ms-python.python"]
+    }
+  },
+  "hostRequirements": { "cpus": 4, "memory": "16gb" }
+}
