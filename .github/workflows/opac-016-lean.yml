@@ -3,17 +3,17 @@ name: OPAC-016 Lean check
 on:
   push:
     paths:
-      - "opac-016/**"
+      - "research/opac/opac-016/project/**"
       - ".github/workflows/opac-016-lean.yml"
   pull_request:
     paths:
-      - "opac-016/**"
+      - "research/opac/opac-016/project/**"
       - ".github/workflows/opac-016-lean.yml"
   workflow_dispatch:
 
 defaults:
   run:
-    working-directory: opac-016
+    working-directory: research/opac/opac-016/project
 
 jobs:
   lean:
