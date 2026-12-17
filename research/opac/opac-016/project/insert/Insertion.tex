@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: Insertion bounds for mixed types}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\emergencystretch}{1em}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\coeff}[2]{[ #1 ]\,#2}
+\begin{document}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\titleline{Insertion bounds for mixed types}
+\textit{Private working note for Simon Watts. AI-assisted derivation.}
+
+\sect{Main result}
+Assume the written results in Parts I--XV. For $s\ge41$ set
+\[
+ T(s)=\lceil 10+2\log(s/13)\rceil .
+\]
+We prove that in a minimal failure a non-five block of largest hook width cannot have length $r\ge10000T(s)$ and multiplicity $s\ge41$. Here a failure is minimal under deletion of whole blocks of equal parts. Indeed, if the largest width is at least $10^5$, every block of that width must fail condition R, and each satisfies
+\[
+ \boxed{\quad s\ge41,\qquad r<10000T(s).\quad}
+\]
+The logarithm is natural. There is no upper bound on $s$ in the insertion argument. No comparison outside the band from page 13 of Part XIV is assumed for the chosen long block.
+
+If $S\ge41$ is an upper bound on multiplicities of blocks failing R in such a minimal failure, this gives the weight bound
+\[
+ \boxed{\qquad |\lambda| < (10000\,S\,T(S))^2.\qquad}
+\]
+The other multiplicities are unrestricted. Taking $S$ from Part XV still leaves a very large bound. This is a mathematical argument. The underlying character identities, reductions and all analytic estimates have not been verified end to end in Lean.
+
+\sect{Why it works}
+Far from a peak, the coefficient sequence can have local ratio inversions without violating the comparison against a much more central ratio. We establish that comparison by counting label replacements. A second ingredient is a sharper bound on the variance of all remaining sizes, using the integrality of each multiplicity. Together they exclude a valley after convolution.
+\newpage
+\titleline{1. The selection counts}
+Fix $s\ge41$, $T=T(s)$ and $r\ge10000T$. Write $K=sT$, $L=80K$, $C=81K$ and $J=4T$. We have $T\ge13$, $T\le s/2$ and $\log s\le T/2$. The middle inequality holds at 41 and thereafter by differentiation, allowing one for rounding.
+
+In either orientation let $f_j$ be the number of raw colours of degree $j$, using $f_{r-j}$ from the original orientation after reversal. Their support is $1,\ldots,r-1$. The colour estimate of Part I implies
+\[
+ .999\binom rj/r\le f_j\le1.001\binom rj/r .
+\]
+In particular $f_1=f_{r-1}=1$ by the divisor formula, $f_j\ge r/3$ for $2\le j\le r-2$, and
+\[
+ f_j\ge e^{8T}\qquad(T\le j\le r-T).
+\]
+For the last estimate use $\binom rT\ge(r/T)^T$ and the minimum at $r=10000T$. The inequality $.999\,(10000)^T/(10000T)> e^{8T}$ holds at $T=13$ and improves thereafter.
+
+Put $d=1$ after reversal at an odd length, and $d=2$ otherwise. A degree $j$ label may repeat precisely when $j-d$ is even. Write $m_j$ for the number of copies at degree $j$, with total $s$. The weight of a feasible vector $m$ is
+\[
+ W(m)=\prod_{j\equiv d\ (2)}\binom{f_j+m_j-1}{m_j}
+       \prod_{j\not\equiv d\ (2)}\binom{f_j}{m_j}.
+\]
+In degree $n=ds-(d-1)+k$ the raw coefficient $e_k$ is the sum of these weights at total degree $n$. Let $h_k$ be the hook coefficient in this orientation at the same degree. Part II gives $e_k=h_k+h_{k-1}$ with $h_{-1}=0$ and nonnegative $h_k$. Let $D$ be the width of the nonzero hook support. Then $D=(r-3)s$ at odd lengths and $D=(r-4)s+1$ at even lengths.
+\newpage
+\titleline{2. Overcrowding costs very little mass}
+Work at fixed $0\le k<2C$ and use expectation over $m$ proportional to $W(m)$. The support conclusions of Part XIV ensure $e_k>0$. A copy of degree $d$ has cost zero, one of degree $d+h$ has cost $h$. Write
+\[
+ v=m_d,\quad q=\sum_{j>d}m_j,\quad Q=q+\mathbf1_{v>0}.
+\]
+Thus $1\le Q\le s$, and
+\[
+ k=\sum_{j>d}(j-d)m_j+\delta,\qquad
+ \delta=\begin{cases}1-m_1&d=2,\\0&d=1.\end{cases}
+\]
+The single-use label when $d=2$ guarantees $\delta\in\{0,1\}$.
+
+Call a vector good if $m_j\le f_j/20$ for every $d<j\le r-T$. We claim
+\[
+ \mathbb E[Q\,\mathbf1_{\rm bad}]<1/100.
+\]
+Only $j=d+h$ with $1\le h<T$ can offend by the large central colour counts. Fix such $h$ and set $p=2\lceil T/(2h)\rceil$. Then $2\le p\le T+1$ and $T\le ph<3T$. Replace $p$ copies at degree $d+h$ by $p-1$ copies of degree $d$ and one of degree $d+ph$. This preserves both totals and adds only unrestricted labels. The transformation is injective on vectors for fixed $h$.
+
+At each deletion at least $f_j/20-p\ge f_j/25$ copies remain, since $f_j\ge r/3$. The ratio of new to old weight for a deletion from multiplicity $m$ is $m/(f_j+\epsilon_j(m-1))$, where $\epsilon_j=1$ for unrestricted degrees and $-1$ otherwise. Thus a deletion costs at most a factor 100. Each zero-cost addition increases weight weakly, and the last addition gains at least $e^{8T}/s$. The total bad expectation is at most
+\[
+ T\,100^{T+1}s^2 e^{-8T}<1/100
+\]
+using $s\le e^{T/2}$. The right side before comparison decreases from $T=13$.
+\newpage
+\titleline{3. Splitting an expensive copy}
+We next bound
+\[
+ Z=\mathbf1_{v>0}\sum_{j\ge d+J}(j-d)m_j .
+\]
+When $v>0$ and $m_j>0$, replace one degree-$d$ copy and one degree-$j$ copy by two copies at degrees
+\[
+ l=\lfloor(j+d)/2\rfloor,\qquad p=j+d-l .
+\]
+Both are in $[T,r-T]$, both are strictly between $d$ and $j$, and the new vector $m'$ is feasible. Again the two totals are preserved. For fixed $j$ the map is injective. The binomial ratios of Section 2 give
+\[
+ W(m)m_j \le W(m')\,
+  \frac{2s f_d f_j}{f_l f_p}\, m'_l(m'_p-\mathbf1_{l=p}).
+\]
+Indeed removal at degree $d$ costs at most $f_d$, while at $j$ the factor after multiplying by $m_j$ is at most $f_j+s$. Each denominator for adding at $l,p$ is at least $f_l-s$ or $f_p-s$. Since $f_l,f_p\ge e^{8T}$ and $s\ge41$, the stated constant suffices even when $l=p$.
+
+Use $f_d\le r^{d-1}$. The binomial identity
+\[
+ \frac{\binom rl\binom rp}{\binom rj}
+ =\binom jl\frac{\binom rp}{\binom{r-l}{p-d}}
+ \ge\binom jl (r/p)^d
+\]
+follows by increasing $r-l$ to $r-d$. Since $\binom jl\ge2^{j-1}/(j+1)$, the colour estimate gives $f_d f_j/(f_l f_p)\le3(j+1)^3/2^j$.
+
+For each target vector the ordered pairs of slots counted by $m'_l(m'_p-\mathbf1_{l=p})$ are disjoint for distinct $j$. There are at most $s^2$ such pairs. Hence
+\[
+ \mathbb E Z\le6s^3(J+1)^4 2^{-J}<1 .
+\]
+Use $s\le 13e^{(T-10)/2}< e^{T/2}/10$ and $J=4T$. The resulting upper bound is less than 1 at 13 and decreases by consecutive ratios.
+\newpage
+\titleline{4. A lower bound on inward growth}
+If $v=0$ then $q\ge s-1$, while for $v>0$ we can bound each smaller positive cost by $J-1$. Consequently
+\[
+ \min(k+1,(J-1)(s-1))\le (J-1)q+Z+2 .
+\]
+Also $JQ-(J-1)q\ge\min(J,s-1)$, and $J\le2s$. Taking expectations and subtracting the bad contribution shows
+\[
+ \mathbb E[Q\,\mathbf1_{\rm good}]\ge
+ \frac{\min(k+1,(J-1)(s-1))}{J}
+ \ge .95\,\frac{s(k+1)}{B},\qquad B=\max(4K,k+1).
+\]
+Here $\min(J,s-1)>3+J/100$, and $(1-1/J)(1-1/s)\ge.95$.
+
+At a good vector, increase one degree $j$ to $j+1$ for each possible $d\le j<r-T$ with $m_j>0$. Give this move weight $W(m)(r-j)m_j$ for $j>d$, and $W(m)(r-d)$ at $j=d$. The latter move counts the zero-cost group only once. The total weight divided by $W(m)$ is at least
+\[
+ (r-d)Q-3k .
+\]
+Indeed positive costs subtract at most $k$, and the omitted high degrees have total count at most $k/(r-T-d)\le 2k/r$.
+
+For any output $m'$ the incoming weight at this $j$ is at most $1.12(j+1)m'_{j+1}W(m')$. This follows from
+\[
+ (r-j)\frac{1.05 f_j}{.95 f_{j+1}}\le1.12(j+1),
+\]
+by the colour estimate and the good-vector caps. At $j=d$, use $(f_d+m_d-1)/m_d\le f_d$. There is at most one predecessor per $j$. Since $\sum_{j>d}j m'_j\le3(k+1)$, summing gives
+\[
+ 3.36(k+1)e_{k+1}\ge\left(.95(r-d)\frac{s(k+1)}B-3k\right)e_k
+ \ge .90\,\frac{rs(k+1)}B e_k .
+\]
+We used $B\le162K$ and $r\ge10000 T$.
+\newpage
+\titleline{5. Comparison with an interior ratio}
+Because $h_k\le e_k$ and $h_{k+1}\ge e_{k+1}-e_k$ we have proved
+\[
+ \boxed{\quad \frac{h_{k+1}}{h_k}\ge\frac{rs}{4\max(4K,k+1)}
+       \qquad (0\le k<2C).\quad}
+\]
+Indeed $.90/3.36-162/10000>1/4$. In particular the ratios are above 10. To compare with a deeper ratio, count all ordered lists of $s$ labels, which dominate selections. In degree $n=ds-(d-1)+L$ this gives
+\[
+ h_L\le (2/r)^s\binom{rs}n\le (2/r)^s(3rs/L)^{L+ds-(d-1)} .
+\]
+For $d=1$ we have $h_0=1$. For $d=2$ use $h_0=\binom{f_2+s-2}{s-1}\ge(r/(3s))^{s-1}$. In both cases
+\[
+ \frac{h_L}{h_0}\le (3rs/L)^L s^s\le (3rs/L)^L e^{K/2}.
+\]
+In detail, the extra factors are $(6s/L)^s$ and, when $d=2$, $(9s^2/L)^{s-1}$.
+
+By page 13 of Part XIV, all adjacent minors at shifted indices $K,\ldots,D-K$ are strictly positive. The original index is at least $K$ from both ends there. In particular
+\[
+ \left(\frac{h_{L+1}}{h_L}\right)^{L-K}
+ \le \frac{h_L}{h_K}
+ \le (3rs/L)^{L-K}\left(\frac{48\sqrt e}{80}\right)^K .
+\]
+We used $h_K/h_0\ge(r/(16T))^K$. Since $48\sqrt e<80$, the ratio $h_{L+1}/h_L$ is less than $3rs/L$, below every inward ratio through index $K$.
+\newpage
+\titleline{6. Both tails of the hook row}
+Writing $P=rs/C\ge10000/81$, the growth estimate on the first and second stretches of $C$ steps gives in either orientation
+\[
+ h_{2C}\ge(P^2/32)^C .
+\]
+In the other orientation the ordered-list bound, even omitting $(2/r)^s$, gives $h_{D-C}\le(3P)^{C+2s}$. Thus
+\[
+ h_{2C}>5h_{D-C}.
+\]
+For example $2s/C\le1/500$, and $(P^2/32)/(3P)^{501/500}>1.2$ at $P=10000/81$ and increases thereafter.
+
+\sect{Localising the failure of a two-by-two minor}
+Set $R_j=h_j/h_{j-1}$ for $1\le j\le D$. The estimates in the two orientations imply
+\[
+ R_j\ge R_{L+1}\quad(1\le j\le K),\qquad
+ R_j\le R_{D-L}\quad(D-K<j\le D),
+\]
+and $R_{K}\ge R_{K+1}\ge\cdots\ge R_{D-K+1}$. Suppose $a<b$, $i<j$ and
+\[
+ h_{i-a}h_{j-b}<h_{i-b}h_{j-a}.
+\]
+We claim that $x=i-b\ge D-C$ or $y=j-a\le C$. Indeed $0\le x<y\le D$ by positivity. Assume $x<D-C$ and $y>C$. Move the two outer indices inward one step at a time until the pair on the left is reached, in either order.
+
+At each move with lower ratio index at most $K$, the upper index is at least $L+1$, because fewer than $K$ steps have occurred and $y>C=L+K$. Hence the lower ratio is at least the upper one. When the upper ratio index exceeds $D-K$, the lower index is at most $D-L$ since $x<D-C$, giving the same conclusion. All other moves use the interior ratio ordering. The product cannot decrease, a contradiction.
+\newpage
+\titleline{7. A variance obstruction with two tails}
+Let $g$ be any nonzero nonnegative finite unimodal row and suppose $h*g$ has a strict fall at $i$ followed by a strict rise at $j$. The cross-product argument of Part III gives a pair $a<b$ as above with $\Delta g(a)>0>\Delta g(b)$. If $y\le C$, reverse both rows in their support widths. For $g$ of width $E$, the new $i,j$ are $D+E-j+1,D+E-i+1$ and the new $a,b$ are $E-b+1,E-a+1$, respectively. Thus we can take $x\ge D-C$.
+
+Choose a peak $p$ of $g$ between $a$ and $b-1$. Then $D-C\le t=j-p\le D$. Put $w=h_t$. For the positive differences $\Delta g(k)$ with $k\le p$ we have $h_{j-k}\le w$ by the growth estimate in the other orientation. At $p<k\le p+D-3C$ we have $h_{j-k}\ge5w$. Indeed the interval of indices lies in $[2C,t-1]$, both endpoints there have height at least $5w$ by Sections 5--6, and $h$ is unimodal by Part XIV.
+
+Consequently, for $p\le q\le p+D-3C$, telescoping gives
+\[
+ 0<\Delta(h*g)(j)\le wg_p+5w(g_q-g_p),\qquad 5g_q>4g_p .
+\]
+By Part III, Section 4, we obtain
+\[
+ \boxed{\quad 12\,\mathrm{Var}(g)
+       \ge\tfrac45\big((D-3C+1)^2-1\big)>.75 D^2.\quad}
+\]
+Here $D\ge(r-4)s$, so $3C<.025D$, and $D>10^5$. For odd blocks satisfying R with $D\ge10^5$, Part III supplies the same strict lower bound using interval length $D-2$, regardless of $r\ge13$. In this latter case no large-length assumption is needed.
+\newpage
+\titleline{8. A smaller upper bound on variance}
+Take a minimal failure as defined on the first page. By the reductions in Part XV, the non-five blocks have lengths at least 13, multiplicities at least two, and every even block fails R. Thus every even block has $r\ge18$, $s_r\ge41$. At least two non-five blocks remain by the rectangle and five-cycle results. Let $D\ge10^5$ be an upper bound for every non-five hook width. All of the following estimates hold also for a subset of these blocks.
+
+For odd lengths put $w=r-3$, so $s_r\le\lfloor D/w\rfloor$. Bounding the odd weight using the integrality of the multiplicities gives
+\[
+ \sum_{\rm odd} r s_r
+ \le \sum_{\substack{2\le w\le D/2\\w\ {\rm even}}}
+ (w+3)\lfloor D/w\rfloor
+ \le .225D^2 + 2D(1+\log D).
+\]
+Indeed the sum of $w+3$ over positive even $w\le u$ is at most $u^2/4+2u$. Sum first over the levels of $\lfloor D/w\rfloor$, using $u=D/2$ at levels one and two and $u=D/k$ thereafter. The quadratic coefficient is at most $1/8+(1/4)\sum_{k\ge3}1/k^2\le .225$ by integrating $x^{-2}$ from $5/2$ using convexity. The linear part follows by the harmonic sum bound.
+
+The variance bound in Part III, Sections 6--7, gives
+\[
+ 12\sum_{\rm odd}\mathrm{Var}(E_{r,s_r})
+ \le 3\sum_{\rm odd} r s_r + D^2/256 .
+\]
+For even lengths $r$ there are at most $D/82$ possibilities since $(r-4)s_r+1\le D$. Hence the even weight satisfies
+\[
+ \sum_{\rm even}r s_r\le (D/82)(18/14)D .
+\]
+Here and below the sums exclude the five-cycle block.
+\newpage
+\titleline{9. The even population estimates}
+For even $r\ge18$, write $m=F_r(1)/2$ for the number of labels of each parity. Then $m\ge2^{r-2}/r$. The sum of displacements from $r/2$ in each parity has magnitude at most 1. This follows by differentiating at $1,-1$, since in $F'_r(1)-(r/2)F_r(1)$ and $F'_r(-1)$ only divisor $r$ can contribute and its contribution has magnitude at most 1.
+
+Within each parity the second moment about $r/2$ is at most $r/3$. For $r\ge40$ use the relative binomial error $1/(r-1)$ of Part I at all non-endpoint degrees. The full binomial has mass $2^{r-1}$ and second moment sum $(r/4)2^{r-1}$ in each parity. Thus
+\[
+ m\ge(1-1/(r-1))(2^{r-1}-2)/r,\qquad
+ \frac{1}{m}\sum_{j\ {\rm of\ given\ parity}}f_j(j-r/2)^2
+ \le \frac r4\frac{r}{r-2}\frac{2^{r-1}}{2^{r-1}-2}.
+\]
+The finite checks for $18\le r<40$ are in \texttt{insertion.py}.
+
+Conditioning on parity counts as in Part III bounds the raw variance by
+\[
+ \mathrm{Var}(E_{r,s})\le(r/3)(s+s^2/m)+s^2/m^2.
+\]
+Thus twelve times the even variances sum to at most
+\[
+ 4\sum_{\rm even}rs_r + 8D^2\sum_{\substack{r\ge18\\r\ {\rm even}}}2^{2-r}
+ =4\sum_{\rm even}rs_r +D^2/6144.
+\]
+Here $r(r+1)/(r-4)^2\le2$. Combining with Section 8 gives
+\[
+ 12\sum_{r\ne5}\mathrm{Var}(E_{r,s_r})
+ \le D^2\left(.675+\frac{6(1+\log D)}D+
+ \frac1{256}+\frac{4\cdot18}{82\cdot14}+\frac1{6144}\right)<.75D^2 .
+\]
+\newpage
+\titleline{10. The resulting finite reduction}
+Suppose the maximum non-five width $D$ in a minimal failure is at least $10^5$. Take any block of this width, its hook row $h$, and the hook row $g$ for the other non-five blocks. Then $g$ is unimodal by minimality. The convolution $h*g$ must fail unimodality, because the only remaining factors are $1+x$ and possibly the raw five-cycle block. Their product preserves unimodality by Part III, Section 8. On the other hand, removing a factor $1+x$ from the product of the other raw blocks cannot increase variance. Sections 8--9 imply $12\,\mathrm{Var}(g)<.75D^2$.
+
+Section 7 now excludes any block of the maximal width satisfying R. For the even blocks this already follows by removal. Thus we have $s\ge41$ by Part XV and $r<10000T(s)$ by the insertion bound of Section 7. This holds for every maximal-width block.
+
+\sect{Quantitative consequence}
+Let $S\ge41$ bound the multiplicities of blocks failing R. Every non-five width is below
+\[
+ D_0=10000\,S\,T(S).
+\]
+This includes the case $D<10^5$. Applying Section 8 with $D_0$ shows the total non-five weight $N$ is less than $D_0^2/4$. If there are $t$ fives, the earlier five-cycle reduction in Part II and minimality force $2t\le N+1$. Consequently
+\[
+ |\lambda|=N+5t\le(7N+5)/2<D_0^2.
+\]
+
+This conclusion is conditional on the earlier reductions and the written estimates. It bounds the weight of a minimal failure, not the weight of an arbitrary partition whose hook row might fail unimodality. It gives no claim that any such failure exists. The multiplicity threshold from Part XV is still too large for direct enumeration.
+\newpage
+\titleline{11. Ratios beyond the outer fifteen percent}
+Under the hypotheses of the insertion argument, the following bound holds throughout a fixed fraction of each row in either orientation,
+\[
+ \boxed{\qquad 4h_k\le h_{k+1}\qquad(0\le k<\lfloor 3rs/20\rfloor).\qquad}
+\]
+This describes all original comparisons lying within the first or last fifteen percent of the original degree interval, when both coefficients are positive. The distance $k$ here starts at the first nonzero entry in the chosen orientation.
+
+For $k+1\le4K$ this follows at once from Section 5. Otherwise repeat Sections 2--4 with $k+1\le0.15rs$ and replace the good-vector caps $f_j/20$ by $f_j/100$. For an offending group each of the $p\le T+1$ deletions leaves at least $f_j/200$ copies. Each deletion costs at most a factor 300. Thus the lost expectation of $Q$ is at most
+\[
+ T\,300^{T+1}s^2 e^{-8T}\le T\,300^{T+1}e^{-7T}<1/100 .
+\]
+This upper bound holds at $T=13$ and decreases thereafter. The splitting estimate is unchanged. In particular $\mathbb E[Q\,\mathbf1_{\rm good}]\ge .95s$.
+
+Keep the same candidate moves. Relative to $(r-d)Q$ the cost of an included positive-cost copy is $j-d$, and the cost of an omitted one with $j\ge r-T$ is $r-d\le1.001(j-d)$. Hence the offered mass in units of $e_k$ is at least $.95(r-d)s-1.001k\ge.799rs$.
+
+At the destination the factor 1.12 can now be replaced by $1.03$, since $(1.01/.99)(1.001/.999)<1.03$. The sum of the destination degrees over positive-cost copies is at most $k+1+2s\le.1501rs$. It follows that
+\[
+ 1.03\cdot .1501\,rs\, e_{k+1}\ge .799\,rs\,e_k .
+\]
+Thus $e_{k+1}\ge5e_k$, and subtracting $h_k\le e_k$ proves the hook inequality. This bound requires the stated relation between length and multiplicity. For a fixed length at large multiplicities a uniform factor four cannot generally hold.
+
+\end{document}

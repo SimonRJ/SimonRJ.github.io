@@ -8,6 +8,8 @@ GitHub Pages serves the root of main. There is no build step. To test the media 
 
 There are 38 OPAC problems and 25 questions from Richard Stanley’s list. Each page links to its original question, film and worked example. The With Lean filter includes local proof files and linked external proofs. The directory identifies external work separately. Historical field guide assessments describe the literature at that earlier date.
 
+The [research folders](research/README.md) give every problem its own working folder: `research/opac/opac-001/` to `opac-038/` and `research/stanley/stanley-01/` to `stanley-25/`. Each folder has a status card generated from the register, plus a `project/` folder once work exists. Run `python3 research/tools/build.py` after editing the register.
+
 * [OPAC-038](problems/opac-038.html) includes the [archived paper](https://doi.org/10.5281/zenodo.25224583), slides, a character table, a silent film and Theorem A in Lean 4. The later narrated lecture has its own URL and discusses subsequent work beyond the 15 December archive.
 * [Stanley-22](problems/stanley-22.html) includes a colouring experiment, signed terms, a note, films and a Lean formalisation of the examples discovered by Prajapati and independently by Matherne and Morales.
 
@@ -24,7 +26,7 @@ Select any status in either directory to open the sources. The [open list](https
 
 ## Maintenance
 
-Update the individual page, the two lists in index.html and problems/index.html, and [register.csv](problems/register.csv) together. Keep previous links stable. The main list shows the two projects with proof files first. Search and topic filters are handled by assets/site.js. Citation metadata lives in catalogue.js. Use a DOI only for the exact work and version it identifies.
+Update the individual page, the two lists in index.html and problems/index.html, and [register.csv](problems/register.csv) together. Then run `python3 research/tools/build.py` to refresh the research cards. Keep previous links stable. The main list shows the two projects with proof files first. Search and topic filters are handled by assets/site.js. Citation metadata lives in catalogue.js. Use a DOI only for the exact work and version it identifies.
 
 The lecture uses a local HLS playlist and 42 fragmented MP4 segments. The Download MP4 button in opac-038/lecture.html assembles the original 79,039,015 bytes on demand from eleven sequential parts. Its SHA-256 is 2475e929f16b62765f09db1c795b97818c064a9e5ba9a49c15439e614e25a4de. For a new film, update the media folder and metadata in stream.js together, including the codec, checksum and byte counts. Also update the poster, timed transcript, chapter file and subtitles.
 

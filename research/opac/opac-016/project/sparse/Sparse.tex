@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: The sparse Fourier estimates}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\emergencystretch}{1em}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\coeff}[2]{[ #1 ]\,#2}
+\begin{document}
+\titleline{Fourier estimates for sparse blocks}
+\textit{Private research for Simon Watts. Companion to Part XVI. AI-assisted derivation.}
+
+\sect{Setting and target}
+Consider a single block of length $r\ge17$, multiplicity $s\ge41$ and weight $N=rs>6144$. Call it sparse when $s\le157$ or $r\ge s$. Thus $r\ge40$. Write
+\[
+ H_0=2^r/r,\qquad h=F_r(1)=2m,\qquad A=s\sqrt{1+(s/m)^2},
+ \qquad \tau^2=rA/4.
+\]
+Let $\phi(\theta)$ be the characteristic function of the normalised raw row centred at its actual mean. Write $y=\tau|\theta|$. We show, for $y\le8$,
+\[
+ \boxed{\quad |\phi(\theta)-e^{-y^2/2}|\le0.005y^2 e^{-0.4y^2}.\quad}\tag{1}
+\]
+Consequently $|\phi|\le e^{-0.4y^2}$ there since $1-e^{-0.1y^2}\ge0.005y^2$ by concavity and the value at 64. For $y\ge8$, $|\theta|\le\pi/2$ we show
+\[
+ |\phi(\theta)|\le e^{-15.36}(8/y)^{12}.
+\]
+For $\pi/2\le|\theta|\le\pi$ we show $|\phi(\theta)|\le\tau^{-8}$.
+
+\sect{Main idea}
+Use a binomial contribution at each singleton of the cycle index for $s$. The remaining terms can be signed. Each of these terms leaves undisturbed binomial factors, giving decay even in the error estimate. Subtracting the first moment exactly avoids an error linear in $y$. This is essential when combining an arbitrary number of distinct lengths.
+
+The constants below can be checked by \texttt{verify.py}. The only inputs from the character calculation are the divisor formula for $F_r$, nonnegativity of its coefficients, and the signed selection product of Part II.
+\newpage
+\titleline{1. A weighted expansion}
+From the logarithm of the product, the raw row $E_{r,s}$ satisfies
+\[
+ \frac{s!}{H_0^s}E_{r,s}(x)=
+ \frac1{H_0^s}\sum_{\pi\in S_s}\prod_{C\in\pi} F_r((-1)^{|C|-1}x^{|C|}),
+\]
+where $C$ runs over cycles. This follows by the cycle index or by expanding the exponential. The single-cycle formula gives
+\[
+ \|F_r/H_0-((1+x)/2)^r\|_1\le\delta=1.5\cdot 2^{-r/2}.
+\]
+Indeed the divisor two costs at most $2^{-r/2}$ and all remaining nonidentity divisors together at most $r2^{-2r/3}$. Moreover $h\le H_0$. At $x=1$ the surviving odd divisors have sum $\sum_{d\mid r,\ d\text{ odd}}\mu(d)2^{r/d}$ in $rF_r(1)$. This counts binary strings with no period $r/p$ for any odd prime $p$ dividing $r$, by inclusion-exclusion.
+
+Write $\rho=s/\sqrt{H_0}$. With $k$ moved points, a permutation has at most $k/2$ nontrivial cycles. There are at most $s^k$ such permutations, and the product of their nontrivial factors including $H_0^{-k}$ has coefficient norm at most $H_0^{-k/2}$. Expand all singleton factors by the binomial comparison. The total absolute weights of terms with $j$ singleton errors and $k$ moved points are bounded by
+\[
+ W_{jk}=\binom{s}{j}\delta^j\rho^k,
+ \qquad j+k\le s,\quad k=0\text{ or }k\ge2 .
+\]
+The unmarked term $j=k=0$ is exactly the binomial of order $N$. Denote by $A_0$ the mass of the whole expansion. We have $|A_0-1|<0.001$ by $s\delta<0.000225$, $\rho<0.00096$ and summing the two series. Throughout, bounds increasing with a fixed power of $s$ can use $s\le157r/40$. Thus these last two inequalities follow at $r=40$ and by monotonicity.
+
+For $l=j+k>0$, $l^2\le2^{l+1}$ and $e<3$. Consequently
+\[
+ \frac rs\sum_{j,k} W_{jk}l^2 e^l
+ \le 2.02r(6\delta+36\rho^2/s)<0.0008.
+\]
+Use $(1+6\delta)^s-1\le6s\delta/(1-6s\delta)$ and sum the geometric tail from $k=2$.
+\newpage
+\titleline{2. The central comparison}
+Use $c=\cos^r(\theta/2)$ and centre first at $N/2$. In a term with $l$ marked slots, split off $c^{s-l}$. The remainder $T(\theta)$ is the transform of a signed measure of norm at most its assigned weight $W$ and supported in $[-rl/2,rl/2]$. Let $b$ be its first moment. We claim
+\[
+ |T(\theta)-c^l(T(0)+\mathrm i\theta b)|
+ \le W\theta^2\big((rl/2)^2+rl/4\big).
+\]
+Taylor's bound costs $W\theta^2(rl/2)^2/2$ for $T$. The centred binomial has variance $rl/4$, giving $1-c^l\le\theta^2rl/8$ and $|1-c^l|\le|\theta|\sqrt{rl/4}$. Use these on the two subtracted terms and apply the arithmetic-geometric mean inequality to the cross term.
+
+At $y\le8$, $c\ge e^{-1}$ since $|\theta|/2\le4/38$ and $-\log\cos v\le1.02v^2/2$ there. The latter follows by integrating $\sec^2 v$ twice using $\cos v\ge1-(4/38)^2/2$. Summing the displayed errors with the weights of page 2 and dividing by $A_0$ gives at most
+\[
+ c^s y^2 (1+1/r)\,0.0008/A_0 .
+\]
+If $b_0$ is the actual mean minus $N/2$, this compares the normalised transform with $c^s(1+\mathrm i\theta b_0)$. To replace the last factor by the exponential costs at most $c^s\theta^2 b_0^2/2$. By Cauchy--Schwarz, $b_0^2\le0.001\sum W_{jk}(rl/2)^2/A_0^2$. Together the errors are at most $0.002 c^s y^2$.
+
+Finally $1\le A/s<1+10^{-11}$ by $h\ge(1-\delta)H_0$. For $v=|\theta|/2\le4/38$, integrate $\tan^2 v\le v^2/.99^2$ twice to get
+\[
+ 0\le-\log\cos v-v^2/2\le v^4/(12\cdot.99^2).
+\]
+Thus $|N\log\cos v+y^2/2|<0.002y^2$ when $y>0$, using $Nv^2\le y^2\le64$. Both exponentials are bounded by $e^{-0.4y^2}$. This proves (1), including zero by equality.
+\newpage
+\titleline{3. Bounds on the rest of the circle}
+Use the same expansion, now taking absolute values. With $v=y^2/(2A)=r\theta^2/8$ we get
+\[
+ |\phi(\theta)|\le A_0^{-1}(c+\delta+\rho)^s
+              \le A_0^{-1}(e^{-v}+0.001)^s.
+\]
+For the first comparison the coefficients in the multinomial expansion dominate the bounds $\binom{s}j$ of Section 1. The cosine inequality follows by $\tan t\ge t$ on the positive half of the interval.
+
+If $v\le3$, this gives
+\[
+ \log |\phi|\le 0.01-sv+(\delta+\rho) e^v s
+            \le 0.01-0.499y^2+(\delta+\rho) e^3 s.
+\]
+Here we bound $s(\delta+\rho)$ jointly. This product is less than $0.157$ by $s\le157r/40$ and monotonicity from $r=40$. We obtain $0.01-0.499y^2+3.2$. At $y=8$ this is below $-15.36$, and differentiation extends the desired comparison to all $y\ge8$.
+
+For $v>3$ we have $\delta+\rho\le2^{-r/5}$ by the same length bound. Thus
+\[
+ |\phi|\le A_0^{-1}\exp(-0.75s\min(v,r\log(2)/5)).
+\]
+The factor two from taking the maximum is absorbed since both arguments are at least three. If the minimum is $v$, use $0.01-0.37y^2$ for the logarithm and differentiate again. Otherwise $|\phi|\le A_0^{-1} e^{-0.1N}\le N^{-8}$. This implies the desired primary bound since $y\le\pi\tau/2<\sqrt{N}$ and $N^2>e^{15.36}$. It also gives the secondary bound because $|\theta|\ge\pi/2$ forces $v\ge r\pi^2/32>r\log(2)/5$, and $\tau\le\sqrt N$.
+
+All these calculations concern the true discrete distribution and are independent of normalisation of the count Fourier integral in the dense case.
+\end{document}

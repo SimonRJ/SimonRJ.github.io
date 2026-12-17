@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: What Lean has checked}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\emergencystretch}{1em}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\coeff}[2]{[ #1 ]\,#2}
+\begin{document}
+\titleline{The permutation question in Lean}
+For permutations on $n+1$ entries the Lean files label both positions and values by $0,\ldots,n$. Thus $0$ represents the original entry $1$. The predicate \texttt{Initial} says $0\le k\le n$ and, for every $i<n$,
+\[
+ \sigma(i+1)<\sigma(i)\quad\Longleftrightarrow\quad i<k.
+\]
+The module \texttt{ValleyCycles} defines the length of the cycle through $x$ as its least positive return time under iteration. It proves that an orbit with return time $d$ contains exactly $d$ points. Removing one orbit at a time proves that the number of points with return time $d$ is divisible by $d$. The quotients $m_d$ count the cycles, including fixed points, and satisfy $\sum d m_d=n+1$.
+
+\sect{A bijection with subsets}
+Given a subset $S$, list its members in decreasing order and its complement in increasing order. Equivalently $x$ comes before $y$ precisely when
+\[
+ (y<x\text{ and }x\in S)\qquad\text{or}\qquad
+ (x<y\text{ and }y\notin S).
+\]
+Taking the rank of each entry in this order and inverting the rank permutation defines \texttt{encode}. The smallest value's membership in $S$ never enters the comparison. Its position is $|S\setminus\{0\}|$. The files \texttt{Valley} and \texttt{ValleyCount} prove that the permutations with this initial descent segment of length $k$ correspond bijectively to $k$-element subsets avoiding $0$. The inverse map selects the values in positions strictly before $k$.
+
+This equivalence respects an arbitrary filter on permutations. In particular, if $M_k$ counts permutations of type $m$ with the prescribed descent set, and $E_k$ counts all size-$k$ masks whose rank permutation has type $m$, then
+\[
+ E_0=M_0,\qquad E_{k+1}=M_{k+1}+M_k .
+\]
+Indeed inversion preserves the return times and the two terms correspond to excluding or including $0$.
+
+The module \texttt{OPAC016} states the all-types question as \texttt{Valley.Problem}. The module \texttt{OriginalCut} now instantiates the abstract finite reduction with these permutation counts and proves the locality needed for that reduction. The analytical estimates, removal hypotheses and bounded tests remain separate inputs. These equivalences alone do not prove the conjecture.
+\newpage
+\titleline{From permutations to primitive binary necklaces}
+
+Let $S$ be an unrestricted subset of the $n+1$ entries, and let $\sigma$ list its members in decreasing order followed by its complement in increasing order. Starting at each $x$, form the infinite binary word
+\[
+ w_x(i)={\bf 1}_{S}(\sigma^{i+1}(x)),\qquad i\ge0.
+\]
+Write $T$ for deletion of the first bit. Then $Tw_x=w_{\sigma(x)}$, so the multiset of all $w_x$ is invariant under $T$. Its number of initial ones, counted with multiplicity, is $|S|$.
+
+\sect{Recovering the subset}
+The theorem \texttt{inventoryEquiv} proves that every invariant multiset of $n+1$ words arises from a unique $S$. The order on the words compares initial bits with $1$ first. Within a common initial bit, the comparison of tails reverses for $1$ and is preserved for $0$. More explicitly, the key of depth zero is zero. The key of depth $t+1$ is
+\[
+ K_{t+1}(w)=
+ \begin{cases}
+ 2^t-1-K_t(Tw)&w(0)=1,\\
+ 2^t+K_t(Tw)&w(0)=0 .
+ \end{cases}
+\]
+Strict comparisons persist at every greater depth. A finite collection has a common finite depth distinguishing all its distinct words. The proof sorts the rows at that depth. Shift invariance gives a permutation matching the tails to the original rows. Marking the matched positions of the initial ones reconstructs $S$. The sorting rule ensures that the permutation encoded by these marks produces exactly the prescribed words, including repeated rows.
+
+\sect{The first return on equal words}
+A primitive necklace here is the orbit of a periodic binary word under rotation. If its period is $q$ and its primitive word contains $j$ ones, the necklace contains $q$ distinct words, of which $j$ start with a one. Every word in the same necklace occurs with the same multiplicity $b$.
+
+On a fiber of identical words, $\sigma^q$ preserves order when $j$ is even and reverses order when $j$ is odd. A preserving permutation of a finite chain is the identity. A reversing permutation pairs opposite positions and leaves one fixed point exactly when $b$ is odd. No earlier return is possible because $q$ is minimal. Thus the necklace contributes
+\[
+\begin{array}{c|cc}
+ &\text{cycles of length }q&\text{cycles of length }2q\\ \hline
+ j\text{ even}& b&0\\
+ j\text{ odd}& b\bmod 2&\lfloor b/2\rfloor .
+\end{array}
+\]
+The modules \texttt{Fibers}, \texttt{NecklaceBag} and \texttt{NecklaceCount} prove this classification and the resulting bijection \texttt{necklaceEquiv} at fixed size, weight and cycle type.
+
+\newpage
+\titleline{The coefficient identity and multiplication rule}
+
+Let $N_{r,j}$ count primitive necklaces of period $r$ and weight $j$. Grouping length-$r$ words by the number $d$ of repetitions of their primitive word gives, for $r>0$,
+\[
+ \binom rj=\sum_{d\mid\gcd(r,j)}\frac rd N_{r/d,j/d}.
+\]
+The term $d=1$ determines $N_{r,j}$ recursively. A necklace of odd weight gives an additional unrestricted label of twice the period and twice the weight. Thus the number of labels at length $r$ and degree $j$ is
+\[
+ f_{r,j}=N_{r,j}+
+ \begin{cases}
+ N_{r/2,j/2}& r\equiv0\pmod2,\quad j\equiv2\pmod4,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+
+\sect{The finite product proved in Lean}
+Let $E_k(m)$ be the signed mask count at weight $k$ for a partition $m$ of $n+1$. Put $B_j=1$ for odd $j$ and $B_j=n+1$ for even $j$. The theorem \texttt{signed\_grouped} proves
+\[
+ E_k(m)=
+ \left[x^k\prod_r y_r^{m_r}\right]
+ \prod_{r=1}^{n+1}\prod_{j=0}^{r}
+ \left(\sum_{b=0}^{B_j} x^{bj}y_r^b\right)^{f_{r,j}} .
+\]
+The Lean product also includes $r=0$ with exponent zero. All terms of the desired mass fit within the displayed bounds. The proof expands the product in a monoid algebra and identifies each contribution with an assignment of label occupancies. The theorem \texttt{groupedHook\_correct} proves the corresponding executable algorithm computes $M_k(m)$, by extracting grouped coefficients and using $E_k=M_k+M_{k-1}$ with $M_{-1}=0$. In degree $j$, choosing $b$ copies from $f$ labels has multiplicity $\binom fb$ for odd $j$ and $\binom{f+b-1}b$ for even $j$, with one empty choice.
+
+\sect{Disjoint cycle lengths}
+When $m$ and $u$ are nonempty partitions with no common cycle length, the assignments split uniquely by length. The theorems \texttt{signed\_multiplicative} and \texttt{hook\_multiplicative} give
+\[
+ E_k(m+u)=\sum_{i=0}^k E_i(m) E_{k-i}(u),\qquad
+ M_k(m+u)=\sum_{i=0}^k M_i(m) E_{k-i}(u).
+\]
+These statements require no analytic input. They justify the coefficient model and the convolution step. The remaining inequalities for all partitions still require formal verification.
+\newpage
+\titleline{What the tail calculation verifies}
+\sect{Two ways of checking the same 56 polynomials}
+The standalone rational script uses Bernstein coefficients. The formal proof uses an independent integer calculation. \texttt{TailTable} stores the coefficients as integers. The external check \texttt{crosscheck.py} compares every entry with \texttt{cert.json}. Only the Lean table is used in the formal proof.
+
+The module \texttt{Horner} proves the sign tests for polynomials on intervals and rays. The module \texttt{Grid} clears denominators by writing $Y=196608000y$. The modules \texttt{Grid0} through \texttt{Grid7} check all 56 records by kernel reduction. The proofs of the piecewise comparisons are in \texttt{GridValid} and \texttt{GridCases}. The moment margins use both endpoints of $[-0.11,0.11]$, making 112 tests. The theorem \texttt{Grid.verifiedDrop} deduces the comparison for arbitrary admissible finite mixtures, including the range $t\ge3$. There is no hypothesis demanding a successful external computation.
+
+\sect{Connecting the polynomial test to integer rows}
+\texttt{CellMixture} represents a two-sided monotone step function using intervals with a common endpoint. The moment modules prove closure of the bounds under convolution, the effect of a uniform displacement over one cell, and the passage to the moment constraints used by the test. They take the original single-block bounds as input.
+
+\texttt{MidPL} proves the integer-weight midpoint inequality with adaptive rounding. \texttt{MidLift} applies it to counts with the required representation, exclusion and weight bounds. \texttt{TailData.farDrop} in \texttt{RowDrop} and \texttt{ScaleBridge.Shape.ofMoments} in \texttt{DropBridge} transfer the result to the discrete row. This last implication takes the midpoint inequality and moment bounds as premises.
+
+\sect{Individual cycle types}
+The packed recurrence and its streaming variant are proved correct for the hook counts. Kernel calculations verify unimodality, the required local minors and the central comparisons for $16\le r\le24$, $2\le s\le8$, and for $r=16,17,18$ at $s=16$. The 35 even-length cases of the first grid also have all raw log-concavity inequalities checked. The much larger external computations have a different verification status.
+\newpage
+\titleline{Where the formal proof stops}
+The theorem \texttt{CoreStep.allTypesBlocks} in \texttt{BlockMoments.lean} refines \texttt{CoreStep.allTypes16}. Its conclusion is \texttt{Valley.Problem}, on the original cycle-type counts. It is an implication. To use it one must supply an ordered field with integer rounding and the following four inputs.
+
+\sect{1. Estimates for each nonempty core}
+\texttt{BlockConditions} requires additive means and variances, the slope signs (A) and the concavity (B). It also requires (C) and a midpoint estimate on the normalised raw law in both orientations. Only single blocks require input moment bounds and a scale of at least 38. Lean proves their transfer to the actual raw products. The written proof supplies arguments for these. The analytic comparisons and their arithmetic checks still need to become proofs about the actual coefficients in Lean. \texttt{RawTransfer} verifies several of the intermediate algebraic implications.
+
+\sect{2. Single-length base case}
+\texttt{Singles16} requires unimodality in the form of a sign condition on first differences for each single eligible block. The proof on paper draws on Part XIV. A finite rectangle sample does not discharge this universal quantifier.
+
+\sect{3. Types with no core}
+The premise \texttt{small} is the case handled by the earlier reduction and the small-size results. Its scope includes unbounded weights. The noncore conditions restrict each repeated size separately.
+
+\sect{4. Classification of the remaining factors}
+\texttt{Factors} requires the log-concavity comparisons on the ordinary raw factors, the translated kernel for fives, and the ordered product bounds on the group of repeated odd lengths outside the core. The partial transfer and occupancy proofs do not yet give all these facts on the actual rows.
+
+\sect{What the implication already does}
+Given these inputs, Lean chooses the integer bands, splits each core, reflects the rows, proves both tails, performs the induction, reattaches the other factors and obtains unimodality. The hypothesis list is essential. A clean build only verifies the stated theorems with their listed premises.
+\end{document}

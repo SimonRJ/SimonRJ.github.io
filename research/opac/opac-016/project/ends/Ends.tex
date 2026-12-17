@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: Two boundary sectors at lengths 17 and 18}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\coeff}[2]{[ #1 ]\,#2}
+\begin{document}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\titleline{Boundary sectors at lengths 17 and 18}
+\textit{Private research for Simon Watts. Companion to Part XVI. AI-assisted derivation.}
+
+\sect{Proposed inequalities}
+Use either orientation of a single rectangular row, indexing by distance $i$ from its first nonzero hook entry. For length $r=17$ or $18$, the following argument proposes strict positivity of $H_i^2-H_{i-1}H_{i+1}$ for every $s\ge1$ in the indicated ranges.
+\begin{center}
+\begin{tabular}{lllr}
+\toprule
+Length & Orientation & Distance $i$ & $(e,m)$\\\midrule
+17 & original & $1\le i\le3s$ & $(1,7)$\\
+17 & reversed & $2\le i\le4s$ & $(0,0)$\\
+18 & original & $1\le i\le3s$ & $(1,8)$\\
+18 & reversed & $1\le i\le3s$ & $(1,7)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $s\le1024$ we also check all other comparisons required by condition R. The two whole-row runs cover 7,345,152 and 7,347,200 strict comparisons respectively. The check uses the packed recurrence from Part XIV with a digit bound $1024\cdot2^M\binom{1024+M-1}{M-1}$, where $M$ counts the colours of one parity. All remaining arguments assume $s\ge1025$.
+
+\sect{Method}
+Part XV handled length 16 by separating the poles of a rational function at all the relevant roots of unity. Here we combine all of those poles by integrating at a single positive tilt. Only the first few poles in the multiplicity variable are needed. The main one is handled by extracting a small correction polynomial and comparing the resulting one-dimensional integral with a Gaussian. This avoids a long asymptotic expansion. The argument is computer-assisted, and its analytic and arithmetic steps remain outside Lean.
+
+The supplied programs require Python 3, GCC, GMP and OpenMP. Run \texttt{bash replay.sh}. The last column of \texttt{finite.log} is a clock reading.
+\newpage
+\titleline{1. Poles in the multiplicity variable}
+Take the raw counts $f_j$ from Part II, reflecting them about $r/2$ if reversing. For $d=e+1$ put $g_j=f_{j+d}$ for $1-d\le j\le r-1-d$. In particular $g_0=m+1$. Removing the initial $x^{ds-e}$ gives the generating series
+\[
+ \frac{x^e}{1+x}\prod_j(1-(-1)^j yx^j)^{-(-1)^j g_j}.
+\]
+The principal parts in $y$ yield contributions at even knots $b=0,2,\ldots$. As in Part XV, each starts no earlier than $bs+L_b$ with
+\[
+ L_b=e+\sum_{j<b}(-1)^j(b-j)g_j .
+\]
+The first shifts after zero are $-26,-6,-29,-31$ in the order of the table. Only the first two knots can contribute at the three required entries, except for reversed 17 where knot four may also contribute. The file \texttt{constants.py} checks this directly. A knot $b$ can be ignored whenever $bs+L_b>i+1$.
+
+\sect{The zero knot}
+Write $c_j=(-1)^{j+1}$. The first contribution $P_s(q)$ equals
+\[
+ [x^q t^m](1-t)^{-s-1}
+ \left(1-\frac{t}{1+x}\right)^e
+ \prod_{j\ge1}(1+c_j(1-t)x^j)^{c_j h_j}.
+\]
+Here $h_j=g_j$, except for reversed 17 where $m=e=0$ and we use $h_1=g_1-1$ to absorb $1+x$ in the denominator. This follows by substituting $y=1-t$ and extracting the principal part. Denote the product at $t=0$ by $F(x)$.
+
+We treat $i\le40000$ by streaming the entries of these series. The larger indices are handled by the tilted integral. For convenience there is overlap at 40000.
+\newpage
+\titleline{2. Finite coefficient calculation}
+The measurements on a triple $(l,x,r')$ are
+\[
+ X=x,\quad Y=i(x-l),\quad Z=i(r'-x),\quad W=i(Z-Y).
+\]
+Their determinant $YZ-XW$ is $i^2(x^2-lr')$. Let $B=i^m[x^i]F$ and $C=3^m m!$. For $m>0$ substitute $s=(\max(3075,i)+v)/3$. The admissible values have $v\ge0$. For reversed 17 the first contribution is constant in $s$, so this substitution is unnecessary.
+
+The program \texttt{edge.cpp} uses the recurrence on page 2 of the length-16 companion in Part XV, now with $h_j$ and $m$ in place of the previous counts and degree. At reversed 17 only $F$ is needed. The denominator used in the logarithmic derivative has degree at most 120. Its coefficients are bounded by $2^{15}$ and those of the derivative numerator by $15\cdot16000\cdot2^{15}$. The multipliers in the recurrence therefore fit in signed 64-bit arithmetic. The series use arbitrary precision. The program checks that the coefficients of $F$ are nondecreasing through 40001.
+
+For $CP_s$ at all indices through 40000 the determinant has strictly positive polynomial coefficients in $v$. At $i\ge2000$ its constant coefficient is at least $2^{-58}B^2$, and each measurement coefficient of $v^j$ has magnitude at most $2^{54}B/i^j$. Whenever a later knot may contribute we have $i\ge2000$, and $0\le v\le i$ if $m>0$, since $2s\le i+32$. The measurements are then bounded by $2^{58}B$.
+
+\sect{Short products}
+To evaluate the determinant the program divides the integer coefficients and $B$ by a common power of two and rounds down. For each product of rounded coefficients $a,b$ the error is at most $|a|+|b|+1$. At any fixed output power each input coefficient appears at most once, so their absolute sum plus $2(m+1)$ is an error bound. Compare the lower bound against the rounded-up scale squared. If no bits are discarded, no error is needed. The shifts in $s$ are carried out before any rounding.
+\newpage
+\titleline{3. The tilt for unbounded indices}
+For $i\ge40000$ solve $\sum_j jh_j\mu_j=i$ with
+\[
+ \mu_j=\frac{z^j}{1+c_j z^j},\quad
+ w_j=\frac{z^j}{(1+c_j z^j)^2},\quad
+ T^2=\sum j^2 h_j w_j,\quad \delta=1-z,\quad n=\sum h_j\mu_j.
+\]
+The mean is continuous, strictly increasing from zero to infinity, and its value at $0.85$ is below 40000. Put $\Xi=s-n$. For $m>0$, $\Xi\ge i/3-n\ge i/8$. For $m=0$ all expressions raised to the zeroth power are taken as one.
+
+The rational checks in \texttt{angle.py} give, on $0.85\le z<1$,
+\[
+ 59\le\delta T\le87,\qquad \delta i\ge2600,\qquad n\le i/5,
+ \qquad \sum_{j\ {\rm even}}j^2 h_j w_j\ge0.7T^2.
+\]
+In particular $T\ge390$ and $T<i$. We also have
+\[
+ \sum_j j^3 h_j w_j
+ \begin{cases}(1+z^j)/(1-z^j),&j\ {\rm even},\\1.07,&j\ {\rm odd}\end{cases}
+ \le 6\cdot0.012 T^3.
+\]
+For $m>0$ use $J=\sum j h_j w_j$, $W_0=\sum h_j w_j$. The checks give
+\[
+ \frac m\Xi\le0.005,\quad \frac m{\delta\Xi}\le0.03,\quad
+ \frac{1.07mJ}{T\Xi}\le0.21,\quad
+ \frac{m^2(s+2+1.15W_0)}{2\Xi^2(1-m/(\delta\Xi))}\le0.065 .
+\]
+The last quantity decreases for $s\ge i/3$, so use the left endpoint. The 1,500 intervals per orientation have width $10^{-4}$. Scale means by $\delta$ and variances by $\delta^2$, using $(1-z^j)/\delta=\sum_{a<j} z^a$ for even $j$. Bound positive factors independently at their two endpoints. This avoids division by zero at $z=1$.
+\newpage
+\titleline{4. Comparing with the unweighted product}
+Write $x=ze^{\mathrm i\theta}$, $R=T|\theta|$, and $G=F(x)e^{-\mathrm i i\theta}/F(z)$, with $\mathrm i$ the imaginary unit and $i$ the integer index. Let $P(\theta)$ be the coefficient of $t^m$ in Section 1 at this $x$, divided by $F(x)\Xi^m/m!$. At $m=0$ it equals one. On $R\le12$ the individual angles are below $0.47$. As in Part XI, the centred phase bound from the preceding page gives $|\arg G|\le0.012 R^3$ in the continuous branch. For odd factors use $\sec^2(0.47/2)<1.07$. We have
+\[
+ e^{-0.54R^2}\le |G|\le e^{-0.46R^2}.
+\]
+Indeed each modulus is $(1+a_j)^{-1/2}$ or $(1-a_j)^{1/2}$ for even or odd $j$, with $a_j=4w_j\sin^2(j\theta/2)$. For even $j$, $j^2w_j\le\delta^{-2}$ by AM--GM. Thus $a_j\le(12/59)^2$ in this case and $a_j\le(0.47/2)^2$ for odd $j$. The sum over all copies lies between $\sinc^2(0.47/2)R^2$ and $R^2$, giving the stated bounds by the logarithm inequalities.
+
+\sect{Occupancy correction}
+For $m>0$ take the logarithm of the series before $t^m$ extraction divided by $F(x)$, writing it as $\sum_{\ell\ge1}b_\ell t^\ell/\ell$. Then
+\[
+ |b_1-\Xi|\le1+1.07J|\theta|,\qquad
+ |b_\ell|\le(s+2+1.15W_0)\delta^{2-\ell}\quad(\ell\ge2).
+\]
+For the first bound differentiate each complex mean with respect to angle. For the others expand the individual logarithms. The complex means have modulus at most $1.07\mu_j$ and at most $1/\delta$. The hook term uses $|1/(1+x)|\le1$ here. Factor out $\exp(\Xi t)$ and bound the remaining series coefficientwise in absolute value. The ratio of factorials is at most $m^\ell$, so evaluate the majorant at $m/\Xi$. Section 3 yields
+\[
+ |P(\theta)-1|\le\exp(0.21R+0.07)-1.
+\]
+\newpage
+\titleline{5. The integral and the outer arcs}
+Consider the integral on $0\le\theta\le\pi$ of $(2-2\cos\theta)\Re(GP)$. On the arc $R\le12$ the contribution multiplied by $T^3$ is at least
+\[
+ \int_0^{12} R^2\left[0.99e^{-0.54R^2}-
+ e^{-0.46R^2}\left(\tfrac12(0.012R^3)^2+e^{0.21R+0.07}-1\right)\right]dR>0.16 .
+\]
+Use $\cos v\ge1-v^2/2$ and $\sinc^2(\theta/2)\ge0.99$. To check the integral extend to infinity, adding only negative terms, and use $e^{0.21R+0.07}\le1.34 e^{0.05R^2}$. The integral of $R^2e^{-aR^2}$ is $\sqrt\pi/(4a^{3/2})$ and replacing $R^2$ by $R^8$ multiplies that result by $105/(8a^3)$.
+
+\sect{A uniform upper bound}
+At all angles $|GP|$ is bounded by $10^8$ times the product of the even moduli alone. For $m>0$ take $|t|=\tau=m/(s+1)$ in Cauchy's coefficient bound. We have $\tau\le0.001$ and $\tau/\delta<0.01$. Each even denominator adds a factor at most $(1-\tau\mu_j)^{-1}$ relative to its value at $t=0$. Each odd factor costs at most $1+\tau\mu_j$ compared with its value at $z,0$. Including the powers of $1-t$ and the hook gives total factor at most
+\[
+ 2e^{1.63m}m!\left(\frac{2.51}{m}\right)^m<10^8,
+\]
+using $n\le0.6s$ and $(s+1)/\Xi\le2.51$. The case $m=0$ is immediate.
+
+For $0\le\theta\le0.1$, the even bound is $(1+R^2/3400)^{-1000}$. This follows by combining $\sum_{\rm even} h_j a_j\ge0.7\sinc^2(0.35)R^2$, $a_j\le R^2/3400$ and the decreasing function $\log(1+v)/v$. Beyond $R=12$ this costs less than $0.001$ after integration and scaling, since $R^2\le R^3/12$ there.
+\newpage
+\titleline{6. Distant angles and the tilted comparison}
+For $0.1\le\theta\le\pi-0.1$ one of $6\theta,8\theta$ has distance from $2\pi\mathbb Z$ at least $0.5$. Otherwise subtraction puts $\theta$ within $0.5$ of an endpoint, contradicting the condition on $6\theta$. For $j=6,8$ we have $h_j\ge1144$ and $\delta^2w_j\ge0.011$ by testing $z=0.85$. The latter function is increasing since $z^{-j/2}\sum_{a<j}z^a$ decreases by pairing terms. Thus the cost after scaling is at most
+\[
+ 4\pi\cdot10^8(87/\delta)^3
+ (1+0.24\cdot0.011/\delta^2)^{-572}<0.001 .
+\]
+The maximum occurs at $\delta=0.15$ by logarithmic differentiation.
+
+For $\theta'=\pi-\theta\le0.1$ put $R'=T\theta'$. The even bound in Section 5 is unchanged. Retain 704 of the odd factors at $j=5$ instead of discarding them. At $|t|=\tau$, each is bounded by
+\[
+ \frac{1-z^5}{1+z^5}+\frac52\theta'+\tau
+ \le \min(0.7,\delta(6+R')) .
+\]
+For $m=0$ set $\tau=0$. Use the second bound four times, the first 700 times. Since $(6+R')^4\le10^8(1+R'^2/3400)^2$, the cost after scaling is at most $4\pi\cdot10^{16}(0.7)^{700}87^3<0.001$.
+
+\sect{Conclusion at the zero knot}
+By Fourier extraction the preceding estimates imply
+\[
+ 2P_s(i)-z^{-1}P_s(i-1)-zP_s(i+1)>
+ 0.04\, F(z) z^{-i}\frac{\Xi^m}{m!\,T^3}.
+\]
+All numerical comparisons in these estimates are included in \texttt{constants.py}. To complete the proof we control the other knots in precisely this tilted comparison.
+\newpage
+\titleline{7. Later knots}
+Consider a knot $b=2$ or $4$ that can contribute, with $k=g_b-1$ and $d'=1-L_b$. Set $V_j=x^{|j-b|}$ and $U_j=1$ for $j<b$ or $V_j$ for $j>b$. For $0<x,t<1$ making the denominators positive put
+\[
+ Q_b=\frac{\prod_{j\ {\rm odd}}(1+V_j+tU_j)^{g_j}}
+ {\prod_{j\ {\rm even},\ j\ne b}(1-V_j-tU_j)^{g_j}} .
+\]
+Write $E$ for its contribution. Each of the four measurements on the triple of $E$, of order $p=0,1,1,2$ respectively, has modulus at most
+\[
+ i^p (1-x)^{p+1} x^{-(i-bs+d')} t^{-k}(1-t)^{-s-1}Q_b . \tag{1}
+\]
+This is the cancellation argument in Part IX, Sections 3--4. Substituting $y=(1-t)x^{-b}$ and pulling out the negative powers gives lower shift $bs+L_b$. Expand through $t^k$ at this knot after cancelling its pole. At least $g_{b+1}-k\ge4$ factors $1+x$ remain. Cancel the hook, pair $p+1$ with denominators $1-x^2$ at cost $b+2$, and apply $p$ differences. One geometric series remains. It sums earlier nonnegative coefficients and permits an upper bound by evaluation, producing $(1-x)^{p+1}$ as indicated.
+
+\sect{Verifying the finite region}
+For $2000\le i\le40000$, \texttt{knots.py} verifies that (1) times $C$ is at most $2^{-130}B$. It takes blocks starting at $l=2000$ ending at $H=l+\lfloor l/256\rfloor$ before advancing to $H+1$. Use $x=\exp(-a/l)$, $t=c/l$ with the piecewise constants in \texttt{params}. Put $q=4$ at reversed 17 and $3$ otherwise. Use $s=\max(1025,\lfloor l/q\rfloor)$ because $x^b<1-t$. Use $H$ for $i$ in the numerator, drop $(1-x)^{p+1}$ and use $B\ge l^m 2^{\lfloor\log_2[x^l]F\rfloor}$ from the streamed computation. At most two knots are added. Their total error changes the normalised determinant by at most $4\cdot2^{59-129}<2^{-58}$. No further knots occur below index 2000.
+\newpage
+\titleline{8. Completing the comparison}
+For $i\ge40000$ let $D=\sum_{\rm even}h_j$, $J_0=\sum_{\rm odd}h_j$ and $K=2^{J_0}/\prod_{\rm even}j^{h_j}$. We have
+\[
+ F(z)z^{-i}\ge \frac K2 (e_{\rm nat} i/D)^D ,
+ \qquad e_{\rm nat}=\exp(1).
+\]
+Indeed $a'=-\log z\le0.17$. Extract $e^{-ja'/2}$ from each base, whose combined exponential is at least $e^{-a'/2}$. Put $u=ja'/2$. The remaining normalised factors have logarithms $\log\cosh u\ge u^2/4$ and $-\log(\sinh u/u)\ge-u^2/6$. Use $\cosh u\ge1+u^2/2$, $u^2<2$ and the series bound $\sinh u/u\le e^{u^2/6}$. The squared cost sums checked in \texttt{constants.py} make their total nonnegative. Minimise $e^{ia'}(a')^{-D}$ over $a'>0$.
+
+For the later knots take $v=1/i,\ x=e^{-av},\ t=cv$. The pairs $(a,c)$ are $(11000,320)$ at original 17, $(20000,400)$ at either 18, and $(8200,110)$ and $(12000,700)$ respectively at reversed 17. Use $s=i/q$ since $ba>c/(1-cv)$. In (1) replace the factor involving $s$ and $x^{-(i-bs+d')}$ by
+\[
+ \exp\big(a(1-b/q+d'v)+c(1/q+v)/(1-cv)\big).
+\]
+Use $i^p(1-x)^{p+1}\le a^3 v$, divide the even denominators by $v$, and cancel powers of $i$. There are $D+m-k$ such denominators. On 100 equal intervals in $0\le v\le1/40000$ use that $(1-e^{-pv})/v$ decreases for $p>0$. The verifier bounds (1) by
+\[
+ 10^{-18} K(2.718\,i/D)^D\,i^{m-1}/(8^m m!).
+\]
+The exponent $m-1$ here retains the scaling of the four measurements. The tilted comparison uses those differences as follows.
+\newpage
+\titleline{9. Scaling the tilted comparison}
+Let $M$ denote the displayed bound on each of $|X|,|Y|,|Z|,|W|$ for one later knot. Direct expansion gives
+\[
+ \begin{split}
+ 2E_i-z^{-1}E_{i-1}-zE_{i+1}
+ &=-(z^{-1}+z-2)X+(z^{-1}Y-zZ)/i\\
+ &=-\frac{\delta^2}{z}X+\frac{\delta}{zi}Y+
+       \frac{\delta}{i}Z-\frac1{i^2}W .
+ \end{split}
+\]
+We have $i\delta\le15\sum h_j<240000$ since $\delta\mu_j\le1$. Thus this tilted difference costs less than $10^{11}M/i^2$. Combined with the lower bound for $F(z)z^{-i}$, $T<i$ and $\Xi\ge i/8$ when $m>0$, even two later knots cost less than
+\[
+ 4\cdot10^{-7}\, F(z) z^{-i}\Xi^m/(m!\,T^3).
+\]
+The strict tilted inequality of Section 6 therefore persists. Since the hook entries are nonnegative, AM--GM proves the desired strict minor.
+
+\sect{Arithmetic and scope}
+All interval arithmetic in \texttt{knots.py} uses integers scaled by $2^{160}$ and outward divisions. For exponentials the verifier uses $e^x\le(1-x/2^{64})^{-2^{64}}$ with positive base and upward repeated squaring. Very small products use an additional 180,000 binary positions. Before raising a small factor to a power the program scales it by a power of two and reverses the scaling afterwards. The error comparisons in the logs are ratios to the indicated upper bounds.
+
+Together these computations and estimates give both stated boundary sectors for all multiplicities. For $s\ge1025$ the interior comparisons beyond these sectors still require other arguments. The proof uses generating-function identities and the external computations, with no claim of complete Lean verification.
+\end{document}

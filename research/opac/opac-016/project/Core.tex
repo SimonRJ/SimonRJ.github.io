@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: From the central comparisons to all types}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\emergencystretch}{1em}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\coeff}[2]{[ #1 ]\,#2}
+\begin{document}
+\titleline{From central comparisons to all cycle types}
+\textit{Private research for Simon Watts. Part XVI, 17 December 2026. AI-assisted derivation.}
+
+\sect{A route around the individual endpoint inequalities}
+Call a collection of distinct cycle sizes with specified multiplicities a core if it is nonempty and each of its blocks $(r^s)$ satisfies
+\[
+                    r\ge17,\qquad s\ge41,\qquad rs>6144 .
+\]
+For each core write $U$ for its raw row normalised to total mass one, and $H$ for the corresponding normalised hook row. Thus $U_j=(H_j+H_{j-1})/2$. Write $\mu,\sigma^2$ for the mean and variance of $U$ and $\nu=\mu-1/2$ for the mean of $H$. We work in either orientation, reversing both polynomials in their original degrees, the raw degree being one greater than the hook degree. Put $\Delta H_j=H_j-H_{j-1}$.
+
+We give a reduction to the following three comparisons for all cores. The notation is chosen so that the first two concern only a few standard deviations around the mean. All thresholds use the raw standard deviation.
+\begin{align*}
+ \Delta H_j&<0 &&\text{if }0.06\le(j-1/2-\nu)/\sigma\le2.6,\tag{A}\\
+ 2H_j&> H_{j-1}+H_{j+1} &&\text{if }|j-\nu|\le0.2\sigma,\tag{B}\\
+ 2 U_{\lfloor\mu+2.58\sigma\rfloor}&\le U_{\lceil\mu+1.92\sigma\rceil}.&&\tag{C}
+\end{align*}
+
+\textbf{Conditional conclusion.} If (A)--(C) hold in both orientations, then the hook row is unimodal for every cycle type. This uses earlier results through Part XV, the new odd-block product theorem and the two companions on the midpoint inequality and moments. The argument includes a new rational certificate. The full implication has not been formalised in Lean.
+
+\sect{Why this helps}
+The region outside (A) is unbounded in standardised units. The proof derives the sign there by combining two shorter products. It only needs a factor-of-two drop over a long interval. The endpoint comparisons of condition R are no longer required on any core block.
+\newpage
+\titleline{1. Splitting the first difference}
+Let $f,g$ be nonnegative finitely supported unimodal sequences with respective peaks $p,q$. Take integers $a\ge p$, $b\ge q$, $x=a+b+1$. Splitting the two convolution sums gives
+\[
+ \Delta(f*g)_x=f_a g_b+
+ \sum_{i\le a}f_i\Delta g_{x-i}+\sum_{j\le b}g_j\Delta f_{x-j}.
+\]
+The positive correction accounts for the repeated term in the lower convolution. Every displayed difference is nonpositive. Retain $p\le i\le a$, $q\le j\le b$, where the factors are at least $f_a,g_b$ respectively. Telescoping gives
+\[
+ \Delta(f*g)_x\le f_a g_{x-p}+f_{x-q}g_b-f_a g_b .
+\]
+In particular it suffices to have
+\[
+            2f_{x-q}\le f_a,\qquad 2g_{x-p}\le g_b.\tag{1}
+\]
+
+\sect{The two factors in the induction}
+Split a core with at least two sizes into two nonempty cores. Its normalised hook distribution is the convolution of one hook distribution and one raw distribution by multiplicativity of raw rows. Assume inductively that the two smaller hook distributions are unimodal. Their raw rows are then unimodal too. For a single block the induction starts with the result of Part XIV.
+
+In each smaller hook row a peak can be chosen within $0.06\sigma+1/2$ of its mean. Indeed (A) in both directions gives a strict rise on the left and a strict fall on the right at the closest differences just outside the inner band. Unimodality forces every peak between them. Here and below $\sigma\ge38$ by the moment companion.
+
+Choose such a hook peak in each factor. When using the raw row instead, choose a peak at this integer or one position later. These are the only candidates needed by averaging adjacent entries. In either case if $p$ is the chosen peak, $\nu_f$ the mean of the factor actually used and $\sigma_f$ its raw scale, then
+\[
+   |p-\nu_f|\le0.09\sigma_f,\qquad
+   |p+1/2-\mu_f|\le0.11\sigma_f ,
+\]
+where $\mu_f$ is the corresponding raw mean. We use the same notation for $g$.
+\newpage
+\titleline{2. From one factor to a tail comparison}
+Consider $x-1/2-\nu\ge 2.6\sigma$ for the combined row, with $\nu=\nu_f+\nu_g$ and $\sigma^2=\sigma_f^2+\sigma_g^2$. Put $D=x-1-p-q\ge0$, $c=\lceil D/2\rceil$. Split $D$ as evenly as possible between $a-p$ and $b-q$. To prove (1) it suffices to check, for each factor,
+\[
+                      2 f_{p+D+1}\le f_{p+c}.
+\]
+Return to the notation $U,\mu,\sigma$ for the raw distribution of this factor alone. It suffices to show
+\[
+            2U_{p+D+1}\le U_{p+c+1}.\tag{2}
+\]
+Indeed in the hook case the average of the far entry and its predecessor bounds the far entry above. The near average bounds the near entry below. For a raw factor use monotonicity.
+
+Define
+\[
+ m=\frac{p+1/2-\mu}{\sigma},\quad
+ t=\frac{p+c+1/2-\mu}{\sigma},\quad
+ z=\frac{p+D+3/2-\mu}{\sigma}.
+\]
+Then $|m|\le0.11$ and $2t-0.11\le z\le2t+0.137$ by $2c-D\in\{0,1\}$. The far index $p+D+1=x-q$ exceeds $\mu$ by at least $2.58\sigma$. Indeed its displacement is at least
+\[
+            2.6\sqrt{\sigma^2+\sigma_g^2}-0.09\sigma_g
+              \ge \sqrt{2.6^2-0.09^2}\,\sigma
+\]
+by Cauchy--Schwarz, since $\nu_f+1/2\ge\mu$.
+
+\sect{When the near index is still central}
+For $t\le1.9$, the near index is at most $\mu+1.92\sigma$ since $1/(2\sigma)<0.014$. The raw row is nonincreasing from index $p+1$ onwards. Thus (C) proves (2). The next three pages prove (2) when $t\ge1.9$ using only the moment and midpoint estimates.
+\newpage
+\titleline{3. An event forced by a slow decrease}
+Let $Y$ have distribution $U$, and $W$ be an independent uniform variable on $[-1/2,1/2]$. Write $X=(Y+W-\mu)/\sigma$ and $T(v)=\Pr(X\ge v)$. At a cell boundary $v=(n-1/2-\mu)/\sigma$ this is precisely $\Pr(Y\ge n)$.
+
+Set $w=0.6$, $w'=\lceil w\sigma\rceil/\sigma$ and
+\[
+ d=0.137,\qquad L=w+0.11+2/3+0.054.
+\]
+Suppose $t\ge1.9$ and (2) fails. Put $R=T(z-w')$. The last $w'\sigma$ cells ending at $z$ each have mass at least $U_{p+D+1}$. All the preceding cells starting at $t$ have mass at most $U_{p+c+1}<2U_{p+D+1}$. Their total standardised length is $z-w'-t>0$. Consequently
+\[
+ 0<R,\qquad T(t)\le(2(z-t)/w'-1) R\le(2(t+d)/w-1)R .\tag{3}
+\]
+
+\sect{Using the midpoint estimate on the discrete law}
+Take one tail event starting at the cell boundary $z-w'$ and the other starting at the first cell boundary $y\ge2t-z+w'+2/3$. Then $y\le L$, since $1/\sigma<0.027$. On the discrete scale both boundary coordinates must be increased by $1/(2\sigma)$ to refer to the first included integer. These two half-cell corrections give the same correction at the output midpoint. Hence the midpoint companion gives
+\[
+ T(t)^2\ge (T(y)-1/2000) R\ge(T(L)-1/2000)R.
+\]
+Using (3) and $R>0$ yields
+\[
+           T(L)-(2(t+d)/w-1)T(t)\le 1/2000.\tag{4}
+\]
+We will contradict this inequality together with the pointwise failure of (2). The two pieces of information are used simultaneously in a polynomial bound.
+\newpage
+\titleline{4. A one-variable moment test}
+The density of $X$ is nondecreasing up to $m$ and nonincreasing thereafter. For the hook choice of $p$ the raw row rises through $p$ and falls from $p+1$ onwards. The jump at their common boundary can go either way. For the raw choice of $p$, $m$ is the right endpoint of the peak cell, so the assertion still holds.
+
+Decompose the density into a mixture of uniforms on intervals with one endpoint at $m$. To see this, write the step function by its finitely many superlevel sets and split each interval at $m$, weighting each nonempty piece by its mass. Let $Z$ be the other endpoint. If $M_j=\mathbb E X^j$, integration of powers gives
+\[
+              \mathbb E Z^j=(j+1)M_j-jmM_{j-1}\quad(0\le j\le8),
+\]
+dropping the last term at zero. Also $T(v)=\mathbb E[(Z-v)_+/(Z-m)]$ for $v>m$.
+
+\sect{Combining the two failures}
+Use 55 closed intervals $[l,h]$ of length $0.02$ from $1.9$ through $3$, and $[3,\infty)$. For such a range containing $t$ put
+\[
+ B(y)=\max_{l\le u\le h}(2(u+d)/w-1)(y-u)_+,
+ \qquad F(y)=\frac{(y-L)_+-B(y)}{y-m}.
+\]
+Put $F(m)=0$. Then $\mathbb E F(Z)\le1/2000$ by (4). For finite $h$, put
+\[
+ G(y)=\frac{\mathbf1_{y>h+0.027}-2\mathbf1_{y\ge2l-d}}{y-m},
+ \quad G(m)=0 .
+\]
+On the last range take $G=0$. We have $\mathbb E G(Z)\le0$. Indeed the first indicator divided by the interval length contributes at most the density on the cell starting at $t$. The second contributes at least the density on the cell ending at $z$, because that cell starts at $z-1/\sigma\ge 2l-d$. Those densities are $\sigma U_{p+c+1}$ and $\sigma U_{p+D+1}$. The claimed sign follows from failure of (2).
+\newpage
+\titleline{5. The rational certificate}
+For each of the 56 ranges, \texttt{tail/cert.json} gives a polynomial $P$ of degree at most eight and two nonnegative multipliers $g,e$ for which
+\[
+ P(y)\le gG(y)+eF(y)\quad(y\in\mathbb R),\qquad
+                     \mathbb E P(Z)>e/2000 .
+\]
+This contradicts the previous page. It proves (2) and the desired nonpositive difference everywhere beyond the band. Reflection gives the opposite direction.
+
+\sect{Pointwise verification}
+Each record starts with the two endpoints in hundredths, with 10000 denoting the unbounded right endpoint. The remaining integers, divided by $10^{12}$, specify the coefficients in ascending powers of $y/4$, followed by $g,e$. To reproduce the exact checks use \texttt{python3 verify.py} inside the \texttt{tail} directory. The optimiser that found the data plays no role in the verification.
+
+For $y\le L$ test $-P\ge0$. Otherwise clear the positive denominator $y-m$. The maximum in $B$ is obtained by clamping $(y+w/2-d)/2$ to $[l,h]$ when $y\ge l$, and is zero below $l$. This gives piecewise polynomials. At jumps check both limiting expressions. On unbounded intervals first substitute $y=y_0\pm v/(1-v)$ and multiply by the corresponding power of $1-v$. Subdivide bounded intervals and check nonnegative Bernstein coefficients. Both the cleared inequality and the moment expectations are affine in $m$ at fixed moments, so the endpoints $m=\pm0.11$ suffice.
+
+\sect{Moment verification}
+Use the bounds for $X$ in the companion on moments, rounded outwards. Against the reference moments $1,0,1,0,3,0,15,0,105$, the absolute errors are at most
+\[
+              0,0,0.00006,0.001,0.004,0.016,0.054,0.16,1.03 .
+\]
+Use the triangle inequality in the formula on page 5. The run checks 3,080 Bernstein tests and gives a minimum lower bound on $\mathbb E P(Z)-e/2000$ of at least $776/10^6$.
+\newpage
+\titleline{6. Finishing the conditional argument}
+Induct on the number of blocks of the core. The single-block case follows from Part XIV. In the induction step the previous pages give the required signs outside the interval in (A). Inside that interval use (A) in both orientations. All differences not assigned a sign lie at distances less than $0.06\sigma$ from the centre. At consecutive such indices they strictly decrease by (B). This proves unimodality, allowing equality at a peak. It also places every peak $p$ within $0.06\sigma+1/2$ of the hook mean as used in the induction.
+
+\sect{Adding back the other sizes}
+The complement consists only of sizes covered by condition R in Part XV or by the earlier small-size arguments. For clarity, remove the sizes with log-concave raw rows and defer them to the end. The remaining factors outside the core are a possible block of fives and repeated odd sizes at least 13 satisfying R. With an empty core, apply the result of Part III.
+
+For a nonempty core let $f$ be its hook row and $p$ its first peak. Every index from $p-2$ through $p+3$ is within $0.2\sigma$ of the mean by $\sigma\ge38$. Thus (B) implies
+\[
+ 2f_{p-1}\ge f_p,\quad f_{p-1}^2\ge f_p f_{p-2},\quad
+ f_{p-2}^2\ge f_{p-1}f_{p-3}
+\]
+by nonnegativity and the arithmetic-geometric mean inequality. It also implies that $f_{p+j-1}-f_{p+j}$ are nonnegative and increasing over $1\le j\le4$.
+
+In particular $\Delta f_p\le\Delta f_{p-1}$ and $\Delta f_{p-2}\ge0$, including a tied first peak. These are exactly the local hypotheses on the unrestricted factor in Sections 7--8 of the companion on products of odd blocks and in the five-cycle lemma of Part XV. Apply those arguments with this $f$. They allow all the remaining odd blocks together with fives. Finally convolve with the deferred log-concave raw rows. This proves the conditional conclusion on page 1.
+
+\sect{Scope}
+The preceding reduction replaces all the missing exterior comparisons by the central estimates (A)--(C) on products. A computational certificate for the one-variable moment test alone gives no assertion that these central estimates hold. The proof also depends on the input results listed on page 1.
+\end{document}

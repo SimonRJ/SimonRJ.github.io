@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,hyperref}
+\geometry{margin=24mm,headheight=15pt}
+\definecolor{deep}{HTML}{164753}
+\definecolor{green}{HTML}{086B5F}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=deep,pdftitle={OPAC-016: Discrete midpoints with integer weights}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\color{deep}OPAC-016 \quad Hook multiplicities}\rhead{\sffamily 17 December 2026}
+\lfoot{\small\sffamily Research in progress \quad / \quad Partial results}\rfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{deep}#1}\par}
+\newcommand{\Prb}{\mathbb P}
+\begin{document}
+\titleline{Discrete midpoints with integer weights}
+\textit{Private research for Simon Watts. Companion to Part XVI. AI-assisted derivation.}
+
+\sect{A finite proof verified in Lean 4}
+For finite integer sets $I,J$ and nonnegative integer weights $f,g,h,k$, suppose
+\[
+ f(x)g(y)\le h(\lfloor(x+y)/2\rfloor)\,k(\lceil(x+y)/2\rceil)
+                 \qquad(x\in I,\ y\in J).
+\]
+Write $F,G,H,K$ for the four sums, taking the first two over $I,J$ and the last two over finite sets containing all respective midpoint images. Then $FG\le HK$. This is \texttt{MidPL.discrete}. It gives an integer proof for the count application of the midpoint companion, using only finite algebra and order.
+
+\sect{Sorted lists of equal size}
+Suppose $n=FG>0$. Make a sorted list $X$ containing $G f(x)$ copies of each $x$ and another $Y$ containing $F g(y)$ copies of each $y$. Both have length $n$. Pair them in order. Let $U,V$ be the lists of lower and upper midpoints. For any list $Z$ write $c_Z(z)$ for its multiplicity of $z$ and put
+\[
+ W(Z)=\prod_i c_Z(Z_i)=\prod_{z:\ c_Z(z)>0}c_Z(z)^{c_Z(z)}.
+\]
+We claim $W(U)W(V)\le W(X)W(Y)$. Append the pairs successively. At an append the factor gained by $W(Z)$ is
+\[
+ R(c)=(c+1)^{c+1}/c^c,
+\]
+where $c$ is the previous count of the appended value and $0^0=1$. This factor increases with $c$. For $c>0$ use $R(c)=(c+1)(1+1/c)^c$ and apply arithmetic--geometric mean to $c$ copies of $1+1/c$ and one copy of one. The case $c=0$ is immediate.
+
+A previous tie with a newly appended rounded value requires that the previous pair sum equal the current sum or be one less. Equal sums give identical pairs by monotonicity. All pairs with sum one less are likewise identical to each other. They agree with the current pair in one input coordinate and in one rounded coordinate. Thus after a possible swap the two previous output counts are bounded by the two previous input counts. Multiplying the comparisons proves the claim.
+\newpage
+\titleline{Finishing the comparison}
+The arithmetic--geometric mean inequality applied to the $n$ numbers $h(U_i)/c_U(U_i)$ gives
+\[
+ \prod_i h(U_i)\le W(U)(H/n)^n
+\]
+because each value used in $U$ contributes exactly its weight to their sum. Apply the analogous estimate to $V$. Then
+\[
+ W(X)W(Y)=n^n\prod_i f(X_i)g(Y_i)
+ \le n^n\prod_i h(U_i)k(V_i)
+ \le W(U)W(V)(HK/n)^n .
+\]
+The weight comparison from page one gives $n\le HK$, as required.
+
+\sect{The arithmetic used in the Lean proof}
+The file \texttt{MidPL.lean} proves the needed arithmetic--geometric mean estimate by induction from
+\[
+ b^j((j+1)a-jb)\le a^{j+1}\qquad(a,b\ge0).
+\]
+For the induction step multiply the old difference by $a$ and add $(j+1)b^j(a-b)^2$. To adjoin the last of $j+1$ values, use $a$ as an upper bound on their average and $b$ as the average of the first $j$. The same polynomial estimate proves monotonicity of $R$ after clearing denominators.
+
+\sect{Adaptive coordinates and the tail statement}
+The theorem \texttt{MidPL.adaptive} iterates the integer comparison over any finite dimension. All coordinates may be embedded in one sufficiently large integer interval by assigning zero weights outside the support. At each coordinate the two outputs may exchange the rounding order as a function of both preceding input prefixes.
+
+The file \texttt{MidSigns.lean} implements the greedy block order. At the start of a block the first output receives upper roundings if its accumulated error is negative and lower roundings otherwise. For block widths at most $E$, the errors in twice the degrees stay within $E$ in magnitude. This permits translation or reflection of the sum of the coordinates. With $T(a)$ denoting the integer mass at degrees at least $a$ and $B$ the mass of the discarded first inputs, \texttt{MidPL.greedy\_tail} gives
+\[
+                T(a)T(b)\le T(c)^2+B T(b)
+                     \qquad\text{when } 2c+E\le a+b .
+\]
+Its hypotheses include the pointwise product comparison on allowed pairs. Applying this result to OPAC still requires the block-specific estimates and the bound on the discarded mass from the midpoint companion.
+\end{document}
