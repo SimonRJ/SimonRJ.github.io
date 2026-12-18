@@ -8,21 +8,27 @@
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
-| Lean 4 in this project | Planned |
+| Mathematical status | Solved (reviewed 18 December 2026) |
+| Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-034.html) · [Film](https://simonrj.github.io/problems/films/opac-034.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/) |
 | Field guide | October 2026, page 40 (assessment: Solved) |
+| Proof repository | [github.com/SimonRJ/opac-034](https://github.com/SimonRJ/opac-034) |
 
 ## Status
 
 Ervin and Jackson proved that source and sink arrows suffice at each step of the Banff test, allowing quiver mutations.
 
-Sources: [doi:10.5802/alco.352](https://doi.org/10.5802/alco.352) · [arXiv 2305.17194](https://arxiv.org/abs/2305.17194)
+Sources: [doi:10.5802/alco.352](https://doi.org/10.5802/alco.352) · [arXiv 2305.17194](https://arxiv.org/abs/2305.17194) · [github.com/SimonRJ/opac-034](https://github.com/SimonRJ/opac-034)
 
 ## Work in this folder
 
-Planned Lean 4 formalisation of Ervin and Jackson’s theorem that source and sink cuts suffice for Banff quivers.
+Lean 4 formalisation of Ervin and Jackson’s theorem that source and sink cuts suffice for Banff quivers (B = B′). This repository holds the shared Banff development proving both OPAC-034 and OPAC-035.
 
-- **Contents:** No files yet. The separate repository holds only a placeholder README.
-- **Separate repository:** [github.com/SimonRJ/opac-034](https://github.com/SimonRJ/opac-034)
+- **Start here:** [project/README.md](project/README.md)
+- **Contents:** Lean 4 project (7 modules, Mathlib v4.37.0), README, axiom check
+- **Source:** Written by Muse (Meta), 18 December 2026
+- **Separate repository:** [github.com/SimonRJ/opac-034](https://github.com/SimonRJ/opac-034) (mirrored here at commit `4e6b4ace809f`)
+- **Automatic check:** Clean `lake build` and axiom check verified locally 18 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
+
+The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit; update it to the merged commit after the repository PR merges.

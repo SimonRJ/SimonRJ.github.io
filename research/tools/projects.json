@@ -7,16 +7,24 @@
     "check": "GitHub Actions workflow `OPAC-016 Lean check` builds the project and checks its axiom report on every push."
   },
   "OPAC-034": {
-    "summary": "Planned Lean 4 formalisation of Ervin and Jackson’s theorem that source and sink cuts suffice for Banff quivers.",
-    "contents": "No files yet. The separate repository holds only a placeholder README.",
+    "summary": "Lean 4 formalisation of Ervin and Jackson’s theorem that source and sink cuts suffice for Banff quivers (B = B′). This repository holds the shared Banff development proving both OPAC-034 and OPAC-035.",
+    "contents": "Lean 4 project (7 modules, Mathlib v4.37.0), README, axiom check",
+    "source": "Written by Muse (Meta), 18 December 2026",
     "repository": "https://github.com/SimonRJ/opac-034",
-    "repositoryCommit": "74de097efceb966fa563fb0aa824cdc11b237331"
+    "check": "Clean `lake build` and axiom check verified locally 18 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
+    "entry": "project/README.md",
+    "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit; update it to the merged commit after the repository PR merges.",
+    "repositoryCommit": "4e6b4ace809fa4f3fe1c8453877f1e1a093c662e"
   },
   "OPAC-035": {
-    "summary": "Planned Lean 4 formalisation of Ervin and Jackson’s result that every nonempty Banff quiver belongs to class P.",
-    "contents": "No files yet. The separate repository holds only a placeholder README.",
+    "summary": "Lean 4 formalisation of Ervin and Jackson’s result that every nonempty Banff quiver belongs to class P. Thin repository depending on SimonRJ/opac-034, where the shared proof lives, and re-exporting the OPAC-035 theorem.",
+    "contents": "Lean 4 project (one module re-exporting the theorem, Mathlib v4.37.0), README, axiom check",
+    "source": "Written by Muse (Meta), 18 December 2026",
     "repository": "https://github.com/SimonRJ/opac-035",
-    "repositoryCommit": "c5b02a7b642dd01ec4d9ffcf72c4832e8d2365cc"
+    "check": "Clean `lake build` and axiom check verified locally 18 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
+    "entry": "project/README.md",
+    "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit; update it to the merged commit after the repository PR merges.",
+    "repositoryCommit": "99855db54aae3d01a84254f38df87a3a52269a74"
   },
   "OPAC-038": {
     "summary": "A disproof by blocks of equal parts (Theorem A), with paper, slides, film and a Lean 4 verification.",

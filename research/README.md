@@ -6,7 +6,7 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 
 **Mathematical status:** 26 solved · 5 disproved · 1 announced · 1 proof proposed · 7 open with partial results · 23 open (from [`problems/register.csv`](../problems/register.csv)).
 
-**Folders with project files:** [OPAC-016](opac/opac-016/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/).
+**Folders with project files:** [OPAC-016](opac/opac-016/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/).
 
 ## OPAC problems
 
@@ -45,8 +45,8 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 | [OPAC-031](opac/opac-031/) | Variables that change sign | Geometry & algebra | Open · partial | Planned |  |
 | [OPAC-032](opac/opac-032/) | How much of a network survives? | Geometry & algebra | Open | Planned |  |
 | [OPAC-033](opac/opac-033/) | Does an extra deletion matter? | Cluster algebras | Open · partial | Planned |  |
-| [OPAC-034](opac/opac-034/) | Can we always cut at the ends? | Cluster algebras | Solved | Planned | Repository placeholder |
-| [OPAC-035](opac/opac-035/) | Building arrow networks from scratch | Cluster algebras | Solved | Planned | Repository placeholder |
+| [OPAC-034](opac/opac-034/) | Can we always cut at the ends? | Cluster algebras | Solved | Published Lean formalisation | Project files |
+| [OPAC-035](opac/opac-035/) | Building arrow networks from scratch | Cluster algebras | Solved | Published Lean formalisation | Project files |
 | [OPAC-036](opac/opac-036/) | Filling gaps in an ordering | Matrices & orders | Announced | Planned |  |
 | [OPAC-037](opac/opac-037/) | How many extra steps are there? | Matrices & orders | Open | Planned |  |
 | [OPAC-038](opac/opac-038/) | Which row has the most minus signs? | Characters of Sₙ | Disproved | Proof published with replay log | Project files |
