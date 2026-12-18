@@ -1,0 +1,38 @@
+name: Stanley-20 Lean check
+
+on:
+  push:
+    paths:
+      - "research/stanley/stanley-20/project/**"
+      - ".github/workflows/stanley-20-lean.yml"
+  pull_request:
+    paths:
+      - "research/stanley/stanley-20/project/**"
+      - ".github/workflows/stanley-20-lean.yml"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: research/stanley/stanley-20/project
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Lean toolchain manager
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download prebuilt mathlib
+        run: lake exe cache get
+
+      - name: Build and check the axiom report
+        run: |
+          lake build 2>&1 | tee build.log
+          grep -q "'Stanley20.disproof' depends on axioms: \[propext, Classical.choice, Quot.sound\]" build.log
+          ! grep -E "sorryAx|declaration uses 'sorry'" build.log
