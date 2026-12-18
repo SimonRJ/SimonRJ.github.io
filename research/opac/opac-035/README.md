@@ -28,7 +28,7 @@ Lean 4 formalisation of Ervin and Jackson’s result that every nonempty Banff q
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Lean 4 project (one module re-exporting the theorem, Mathlib v4.37.0), README, axiom check
 - **Source:** Written by Muse (Meta), 18 December 2026
-- **Separate repository:** [github.com/SimonRJ/opac-035](https://github.com/SimonRJ/opac-035) (mirrored here at commit `99855db54aae`)
+- **Separate repository:** [github.com/SimonRJ/opac-035](https://github.com/SimonRJ/opac-035) (mirrored here at commit `edc01ddcc089`)
 - **Automatic check:** Clean `lake build` and axiom check verified locally 18 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
 
-The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit; update it to the merged commit after the repository PR merges.
+The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the merged main commit of the separate repository.
