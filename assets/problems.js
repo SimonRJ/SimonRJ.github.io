@@ -21,40 +21,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": "Builds on Dyson’s 1944 work on ranks. The OPAC post is titled “The rank and cranks”"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-001.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-001.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -65,30 +32,12 @@ window.PROBLEMS = [
 "statement": "Problem. For every $n\\ge0$, construct an explicit bijection $\\phi$ of order $5$ on the set of partitions of $5n+4$ such that $\\operatorname{rank}(\\phi(\\lambda))\\equiv\\operatorname{rank}(\\lambda)+1\\pmod 5$ for all $\\lambda\\vdash 5n+4$, so that $\\phi$ permutes the partitions in $5$-cycles through the five rank classes. Likewise, construct an explicit bijection of order $7$ on the partitions of $7n+5$ that raises the rank by $1$ modulo $7$.",
 "source": "OPAC post (D. Stanton), 2 Sep 2019, OPAC-001",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Breaking a number apart",
-"text": "A partition writes a number as a sum, ignoring order. The number $4$ has five: $4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$."
-},
-{
-"title": "Give each a score",
-"text": "The rank is the largest piece minus how many pieces there are. For $3+1$ that is $3-2=1$."
-},
-{
-"title": "Look at remainders",
-"text": "The five ranks are $3, 1, 0, -1, -3$. Divided by $5$ they leave remainders $3, 1, 0, 4, 2$: every remainder exactly once."
-},
-{
-"title": "It always balances",
-"text": "For $9, 14, 19, \\dots$ (numbers of the form $5n+4$) the partitions always split evenly among the five remainders. The same happens with $7$ for $5, 12, 19, \\dots$"
 }
-],
-"question": "Is there a simple rule that moves each partition to another one whose rank is one higher (counting in a circle of five), explaining why the groups are always the same size?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"24\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">The five partitions of 4</text><rect x=\"20\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"38\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"56\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"74\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"121\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"139\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"157\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"121\" y=\"60\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"222\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"240\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"222\" y=\"60\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"240\" y=\"60\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"314\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"332\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"314\" y=\"60\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"314\" y=\"78\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"415\" y=\"42\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"415\" y=\"60\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"415\" y=\"78\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"415\" y=\"96\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"56\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">rank 3</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"56\" cy=\"180\" r=\"15\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"56\" y=\"185\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">3</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"148\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">rank 1</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"148\" cy=\"180\" r=\"15\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"148\" y=\"185\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">1</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"240\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">rank 0</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"240\" cy=\"180\" r=\"15\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"240\" y=\"185\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">0</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"332\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">rank −1</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"332\" cy=\"180\" r=\"15\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"332\" y=\"185\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">4</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"424\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">rank −3</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"424\" cy=\"180\" r=\"15\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"424\" y=\"185\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">2</text><text x=\"240\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">orange = remainder after dividing the rank by 5</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><text x=\"240\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">0, 1, 2, 3, 4 each appear exactly once</text></g></svg>",
-"svg_alt": "The five Young diagrams of 4 with their ranks 3, 1, 0, −1, −3 and remainders mod 5 of 3, 1, 0, 4, 2.",
-"takeaway": "Equal-sized groups are known by algebra, but a direct rule would explain the pattern instead of just confirming it."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-001-problem.mp4",
+"poster": "problems/videos/opac-001-problem.jpg"
 }
 },
 "cite": {
@@ -125,30 +74,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-002.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-002.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Bringmann, Man and Rolen",
 "meta": "arXiv preprint · 2022",
 "href": "https://arxiv.org/abs/2209.12239",
@@ -167,30 +92,6 @@ window.PROBLEMS = [
 "source": "OPAC post (D. Stanton), 2 Sep 2019, OPAC-002",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Ranks as a list",
-"text": "Each partition of $4$ has a rank (largest piece minus number of pieces). The five ranks are $-3, -1, 0, 1, 3$."
-},
-{
-"title": "Nudge the two ends",
-"text": "Move the most extreme ranks one step toward zero: $3$ becomes $2$ and $-3$ becomes $-2$. Now the ranks are $-2, -1, 0, 1, 2$."
-},
-{
-"title": "Five in a row",
-"text": "Write each rank as a power of $z$ and add. Five consecutive powers are exactly $z^{-2}$ times $1+z+z^2+z^3+z^4$, so the division leaves just $z^{-2}$."
-},
-{
-"title": "The general test",
-"text": "For $5n+4$, do the same nudge and divide by $1+z+z^2+z^3+z^4$. For $7n+5$, divide by $1+z+\\dots+z^6$. The question is whether no negative numbers ever appear."
-}
-],
-"question": "After nudging the two extreme ranks inward, do the rank counts always split into neat runs of five (or seven) consecutive values, with nothing left over negative?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"24\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Ranks of the partitions of 4</text><line x1=\"60\" y1=\"95\" x2=\"420\" y2=\"95\" stroke=\"#9ca3af\"/><text x=\"75\" y=\"79\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−3</text><text x=\"130\" y=\"79\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−2</text><text x=\"185\" y=\"79\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−1</text><text x=\"240\" y=\"79\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">0</text><text x=\"295\" y=\"79\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">1</text><text x=\"350\" y=\"79\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">2</text><text x=\"405\" y=\"79\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">3</text><text x=\"22\" y=\"100\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">before</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><line x1=\"60\" y1=\"195\" x2=\"420\" y2=\"195\" stroke=\"#9ca3af\"/><text x=\"75\" y=\"219\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−3</text><text x=\"130\" y=\"219\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−2</text><text x=\"185\" y=\"219\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−1</text><text x=\"240\" y=\"219\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">0</text><text x=\"295\" y=\"219\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">1</text><text x=\"350\" y=\"219\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">2</text><text x=\"405\" y=\"219\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">3</text><text x=\"22\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">after</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><circle cx=\"75\" cy=\"95\" r=\"9\" fill=\"#ea580c\" stroke=\"#ea580c\"/><circle cx=\"185\" cy=\"95\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"240\" cy=\"95\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"295\" cy=\"95\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"405\" cy=\"95\" r=\"9\" fill=\"#ea580c\" stroke=\"#ea580c\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><circle cx=\"130\" cy=\"195\" r=\"9\" fill=\"#ea580c\" stroke=\"#ea580c\"/><circle cx=\"185\" cy=\"195\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"240\" cy=\"195\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"295\" cy=\"195\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"350\" cy=\"195\" r=\"9\" fill=\"#ea580c\" stroke=\"#ea580c\"/><line x1=\"75\" y1=\"106\" x2=\"122.1\" y2=\"177.2\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><polygon points=\"126,183 119.2,179.1 125.1,175.2\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><line x1=\"405\" y1=\"106\" x2=\"357.9\" y2=\"177.2\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><polygon points=\"354,183 354.9,175.2 360.8,179.1\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><line x1=\"185\" y1=\"108\" x2=\"185\" y2=\"182\" stroke=\"#9ca3af\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"240\" y1=\"108\" x2=\"240\" y2=\"182\" stroke=\"#9ca3af\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"295\" y1=\"108\" x2=\"295\" y2=\"182\" stroke=\"#9ca3af\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"240\" y=\"248\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">five ranks in a row: sum ÷ (1+z+z²+z³+z⁴) = z⁻²</text></g></svg>",
-"svg_alt": "Two number lines: ranks −3, −1, 0, 1, 3 before, and −2, −1, 0, 1, 2 after the two extreme ranks are moved one step inward.",
-"takeaway": "Nonnegative coefficients would mean the partitions can be grouped into blocks of consecutive ranks, hinting at a hidden combinatorial structure."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -200,30 +101,17 @@ window.PROBLEMS = [
 "source": "arXiv:2209.12239, Theorem 1.6 (Conjecture 1.4, and hence Conjecture 1.1, is true)",
 "checked": true,
 "caveat": "Unrefereed preprint; no journal version found."
-},
-"illustrated": {
-"steps": [
-{
-"title": "Count by rank",
-"text": "Sort the $30$ partitions of $9$ by rank, after nudging the two extreme ranks $\\pm8$ to $\\pm7$. From rank $-7$ to $7$ the counts are $1,1,1,2,2,3,3,4,3,3,2,2,1,1,1$."
-},
-{
-"title": "A single hill",
-"text": "From the middle outwards the counts never go up: $4,3,3,2,2,1,1,1$. Without the nudge the end would read $1,0,1$ and break the pattern."
-},
-{
-"title": "Hills split into runs",
-"text": "A symmetric hill whose total is already shared evenly among the five remainders can always be cut into runs of five consecutive ranks. For $9$ the six runs start at $-7,-4,-2,-2,0$ and $3$."
-},
-{
-"title": "Proving the hill",
-"text": "Bringmann, Man and Rolen proved the hill shape for every $n\\ge39$ with the circle method and sharp estimates for partition numbers, checking the remaining cases by computer. Together with the known even split, this settles both the $5$ and the $7$ case."
 }
-],
-"answer": "Yes: after the nudge, the ranks for $5n+4$ (and $7n+5$) always split into complete runs of five (seven) consecutive values, with nothing negative left over.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">Partitions of 9 counted by rank, after the nudge</text><line x1=\"30\" y1=\"170\" x2=\"450\" y2=\"170\" stroke=\"#9ca3af\"/><rect x=\"48.0\" y=\"146\" width=\"20\" height=\"24\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"74.0\" y=\"146\" width=\"20\" height=\"24\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"100.0\" y=\"146\" width=\"20\" height=\"24\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"126.0\" y=\"122\" width=\"20\" height=\"48\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"152.0\" y=\"122\" width=\"20\" height=\"48\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"178.0\" y=\"98\" width=\"20\" height=\"72\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"204.0\" y=\"98\" width=\"20\" height=\"72\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"230.0\" y=\"74\" width=\"20\" height=\"96\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"256.0\" y=\"98\" width=\"20\" height=\"72\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"282.0\" y=\"98\" width=\"20\" height=\"72\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"308.0\" y=\"122\" width=\"20\" height=\"48\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"334.0\" y=\"122\" width=\"20\" height=\"48\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"360.0\" y=\"146\" width=\"20\" height=\"24\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"386.0\" y=\"146\" width=\"20\" height=\"24\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"412.0\" y=\"146\" width=\"20\" height=\"24\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"58\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−7</text><text x=\"240\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">0</text><text x=\"422\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">7</text></g><g data-step=\"2\"><text x=\"240\" y=\"46\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">from the middle out: 4, 3, 3, 2, 2, 1, 1, 1, never going up</text><text x=\"240\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">orange: the two nudged ends at ±7</text></g><g data-step=\"3\"><text x=\"240\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">÷ (1+z+z²+z³+z⁴) = z⁻⁷ + z⁻⁴ + 2z⁻² + 1 + z³</text></g><g data-step=\"4\"><text x=\"240\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">proved for every 5n+4 and 7n+5: no negative coefficients</text></g></svg>",
-"svg_alt": "Bar chart of the nudged rank counts of the 30 partitions of 9, rising to 4 at rank 0 and falling symmetrically, with the quotient z⁻⁷ + z⁻⁴ + 2z⁻² + 1 + z³."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-002-problem.mp4",
+"poster": "problems/videos/opac-002-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-002-solution.mp4",
+"poster": "problems/videos/opac-002-solution.jpg"
 }
 },
 "cite": {
@@ -268,30 +156,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-003.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-003.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Bringmann, Gomez, Rolen and Tripp",
 "meta": "arXiv preprint · 2021",
 "href": "https://arxiv.org/abs/2108.12979",
@@ -310,30 +174,6 @@ window.PROBLEMS = [
 "source": "OPAC post (D. Stanton), 2 Sep 2019, OPAC-003",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Count the ones",
-"text": "For a partition, count its $1$s. If there are none, the crank is the largest piece."
-},
-{
-"title": "Otherwise compare",
-"text": "If there are some $1$s, count the pieces bigger than the number of $1$s, then subtract the number of $1$s. For $2+1+1$: two ones, no piece bigger than $2$, so the crank is $0-2=-2$."
-},
-{
-"title": "The cranks of 4",
-"text": "The five partitions of $4$ get cranks $-4, -2, 0, 2, 4$. They are evenly spaced, two apart."
-},
-{
-"title": "The pattern to test",
-"text": "Evenly spaced runs of five like this are what the factor $1+z^2+z^4+z^6+z^8$ captures. The question is whether the cranks for $9, 14, 19, \\dots$ always break into such runs."
-}
-],
-"question": "For every number of the form $5n+4$, can the crank values always be grouped into runs of five values spaced two apart, with no negative leftovers?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"24\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Cranks of the partitions of 4</text><line x1=\"50\" y1=\"150\" x2=\"430\" y2=\"150\" stroke=\"#9ca3af\"/><line x1=\"60\" y1=\"145\" x2=\"60\" y2=\"155\" stroke=\"#9ca3af\"/><text x=\"60\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−4</text><line x1=\"105\" y1=\"145\" x2=\"105\" y2=\"155\" stroke=\"#9ca3af\"/><text x=\"105\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−3</text><line x1=\"150\" y1=\"145\" x2=\"150\" y2=\"155\" stroke=\"#9ca3af\"/><text x=\"150\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−2</text><line x1=\"195\" y1=\"145\" x2=\"195\" y2=\"155\" stroke=\"#9ca3af\"/><text x=\"195\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−1</text><line x1=\"240\" y1=\"145\" x2=\"240\" y2=\"155\" stroke=\"#9ca3af\"/><text x=\"240\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">0</text><line x1=\"285\" y1=\"145\" x2=\"285\" y2=\"155\" stroke=\"#9ca3af\"/><text x=\"285\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">1</text><line x1=\"330\" y1=\"145\" x2=\"330\" y2=\"155\" stroke=\"#9ca3af\"/><text x=\"330\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">2</text><line x1=\"375\" y1=\"145\" x2=\"375\" y2=\"155\" stroke=\"#9ca3af\"/><text x=\"375\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">3</text><line x1=\"420\" y1=\"145\" x2=\"420\" y2=\"155\" stroke=\"#9ca3af\"/><text x=\"420\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">4</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"60\" cy=\"150\" r=\"10\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"60\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1+1+1+1</text><line x1=\"60\" y1=\"124\" x2=\"60\" y2=\"138\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><circle cx=\"150\" cy=\"150\" r=\"10\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"150\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">2+1+1</text><line x1=\"150\" y1=\"98\" x2=\"150\" y2=\"138\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"240\" cy=\"150\" r=\"10\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"240\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">3+1</text><line x1=\"240\" y1=\"124\" x2=\"240\" y2=\"138\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><circle cx=\"330\" cy=\"150\" r=\"10\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"330\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">2+2</text><line x1=\"330\" y1=\"98\" x2=\"330\" y2=\"138\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><circle cx=\"420\" cy=\"150\" r=\"10\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"420\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">4</text><line x1=\"420\" y1=\"124\" x2=\"420\" y2=\"138\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><line x1=\"72\" y1=\"200\" x2=\"132\" y2=\"200\" stroke=\"#16a34a\"/><polygon points=\"138,200 132,203 132,197\" fill=\"#16a34a\" stroke=\"#16a34a\" stroke-width=\"1\"/><line x1=\"162\" y1=\"200\" x2=\"222\" y2=\"200\" stroke=\"#16a34a\"/><polygon points=\"228,200 222,203 222,197\" fill=\"#16a34a\" stroke=\"#16a34a\" stroke-width=\"1\"/><line x1=\"252\" y1=\"200\" x2=\"312\" y2=\"200\" stroke=\"#16a34a\"/><polygon points=\"318,200 312,203 312,197\" fill=\"#16a34a\" stroke=\"#16a34a\" stroke-width=\"1\"/><line x1=\"342\" y1=\"200\" x2=\"402\" y2=\"200\" stroke=\"#16a34a\"/><polygon points=\"408,200 402,203 402,197\" fill=\"#16a34a\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"240\" y=\"222\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">every step is +2</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><text x=\"240\" y=\"248\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">z⁻⁴ + z⁻² + 1 + z² + z⁴ = z⁻⁴(1+z²+z⁴+z⁶+z⁸)</text></g></svg>",
-"svg_alt": "A number line from −4 to 4 with the five partitions of 4 placed at their cranks −4, −2, 0, 2 and 4, two apart.",
-"takeaway": "The crank explains Ramanujan's divisibility patterns for partitions; this would reveal an extra, finer structure inside it."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -341,30 +181,17 @@ window.PROBLEMS = [
 "source": "arXiv:2108.12979, Theorem 1.3 (parts (2) and (3) of Conjecture 1.2 are true)",
 "checked": true,
 "caveat": "Unrefereed preprint (v2, March 2022); no journal version found."
-},
-"illustrated": {
-"steps": [
-{
-"title": "Cranks of 9",
-"text": "The $30$ partitions of $9$ have cranks between $-9$ and $9$. Split them into even and odd crank values."
-},
-{
-"title": "Two hills",
-"text": "Moving out from the centre, even cranks $0,2,4,6,8$ occur $2,2,1,1,0$ times and odd cranks $1,3,5,7,9$ occur $3,3,2,1,1$ times. Neither list ever goes up."
-},
-{
-"title": "Cut into runs",
-"text": "Garvan's crank relations make the counts balanced, and then each hill breaks into runs of five values spaced two apart. For $9$ the runs start at $-9,-6,-5,-3,-2$ and $1$."
-},
-{
-"title": "Why the hills hold",
-"text": "Ji and Zang proved that, for every $n\\ge44$, crank counts do not increase as you move away from $0$, until just before the end of the range. Bringmann, Gomez, Rolen and Tripp turned this into positivity and checked the small cases directly."
 }
-],
-"answer": "Yes: for every number $5n+4$, the crank values always break into runs of five values spaced two apart, with no negative leftovers.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">Cranks of the 30 partitions of 9</text><line x1=\"20\" y1=\"160\" x2=\"460\" y2=\"160\" stroke=\"#9ca3af\"/><rect x=\"25\" y=\"134\" width=\"16\" height=\"26\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"71\" y=\"134\" width=\"16\" height=\"26\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"94\" y=\"134\" width=\"16\" height=\"26\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"117\" y=\"108\" width=\"16\" height=\"52\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"140\" y=\"134\" width=\"16\" height=\"26\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"163\" y=\"82\" width=\"16\" height=\"78\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"186\" y=\"108\" width=\"16\" height=\"52\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"209\" y=\"82\" width=\"16\" height=\"78\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"232\" y=\"108\" width=\"16\" height=\"52\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"255\" y=\"82\" width=\"16\" height=\"78\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"278\" y=\"108\" width=\"16\" height=\"52\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"301\" y=\"82\" width=\"16\" height=\"78\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"324\" y=\"134\" width=\"16\" height=\"26\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"347\" y=\"108\" width=\"16\" height=\"52\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"370\" y=\"134\" width=\"16\" height=\"26\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"393\" y=\"134\" width=\"16\" height=\"26\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"439\" y=\"134\" width=\"16\" height=\"26\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"33\" y=\"180\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−9</text><text x=\"240\" y=\"180\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">0</text><text x=\"447\" y=\"180\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">9</text></g><g data-step=\"2\"><text x=\"130\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">even (blue): 2, 2, 1, 1, 0</text><text x=\"350\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">odd (orange): 3, 3, 2, 1, 1</text><text x=\"240\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">counts from the centre outwards never go up</text></g><g data-step=\"3\"><text x=\"240\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">= (1+z²+z⁴+z⁶+z⁸)(z⁻⁹+z⁻⁶+z⁻⁵+z⁻³+z⁻²+z)</text></g><g data-step=\"4\"><text x=\"240\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">proved for every 5n+4: runs spaced two apart, nothing negative</text></g></svg>",
-"svg_alt": "Bar chart of the crank counts of the partitions of 9, even cranks in blue and odd in orange, with the factorisation into 1+z²+z⁴+z⁶+z⁸ times a positive polynomial."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-003-problem.mp4",
+"poster": "problems/videos/opac-003-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-003-solution.mp4",
+"poster": "problems/videos/opac-003-solution.jpg"
 }
 },
 "cite": {
@@ -409,30 +236,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-004.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-004.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Bringmann, Gomez, Rolen and Tripp",
 "meta": "arXiv preprint · 2021",
 "href": "https://arxiv.org/abs/2108.12979",
@@ -451,30 +254,6 @@ window.PROBLEMS = [
 "source": "OPAC post (D. Stanton), 2 Sep 2019, OPAC-004",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Start with cranks",
-"text": "The crank is a score for each partition. For the five partitions of $4$ the cranks are $-4, -2, 0, 2, 4$."
-},
-{
-"title": "Move the outermost two",
-"text": "Take $t=5$. Replace the biggest crank $4$ by $4-5=-1$ and the smallest $-4$ by $-4+5=1$. Remainders after dividing by $5$ stay the same."
-},
-{
-"title": "A perfect run",
-"text": "Now the cranks are $-2, -1, 0, 1, 2$: five consecutive values. Dividing their sum of powers by $1+z+z^2+z^3+z^4$ leaves just $z^{-2}$."
-},
-{
-"title": "Three families",
-"text": "The same recipe is tested for $5n+4$ with $t=5$, for $7n+5$ with $t=7$, and for $11n+6$ with $t=11$."
-}
-],
-"question": "After moving the two outermost cranks inward by $t$, do the cranks always split into runs of $t$ consecutive values, with nothing negative left over?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"24\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Cranks of 4, before and after (t = 5)</text><line x1=\"50\" y1=\"80\" x2=\"430\" y2=\"80\" stroke=\"#9ca3af\"/><text x=\"14\" y=\"42\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">before</text><text x=\"60\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−4</text><text x=\"105\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−3</text><text x=\"150\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−2</text><text x=\"195\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−1</text><text x=\"240\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">0</text><text x=\"285\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">1</text><text x=\"330\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">2</text><text x=\"375\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">3</text><text x=\"420\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">4</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><line x1=\"50\" y1=\"190\" x2=\"430\" y2=\"190\" stroke=\"#9ca3af\"/><text x=\"14\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">after</text><text x=\"60\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−4</text><text x=\"105\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−3</text><text x=\"150\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−2</text><text x=\"195\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−1</text><text x=\"240\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">0</text><text x=\"285\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">1</text><text x=\"330\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">2</text><text x=\"375\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">3</text><text x=\"420\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">4</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><circle cx=\"60\" cy=\"80\" r=\"9\" fill=\"#ea580c\" stroke=\"#ea580c\"/><circle cx=\"150\" cy=\"80\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"240\" cy=\"80\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"330\" cy=\"80\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"420\" cy=\"80\" r=\"9\" fill=\"#ea580c\" stroke=\"#ea580c\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"150\" cy=\"190\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><circle cx=\"195\" cy=\"190\" r=\"9\" fill=\"#ea580c\" stroke=\"#ea580c\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"240\" cy=\"190\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><circle cx=\"285\" cy=\"190\" r=\"9\" fill=\"#ea580c\" stroke=\"#ea580c\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"330\" cy=\"190\" r=\"9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><line x1=\"420\" y1=\"92\" x2=\"207.5\" y2=\"175.4\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><polygon points=\"201,178 206.2,172.2 208.8,178.7\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><line x1=\"60\" y1=\"92\" x2=\"272.5\" y2=\"175.4\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><polygon points=\"279,178 271.2,178.7 273.8,172.2\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"240\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">4 − 5 = −1 and −4 + 5 = 1: now five in a row, −2 to 2</text></g></svg>",
-"svg_alt": "Two number lines: cranks −4, −2, 0, 2, 4 before, and −2, −1, 0, 1, 2 after the outer cranks 4 and −4 move to −1 and 1.",
-"takeaway": "It covers Ramanujan's three famous moduli 5, 7 and 11 at once, which the rank alone cannot do."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -482,30 +261,17 @@ window.PROBLEMS = [
 "source": "arXiv:2108.12979, Theorem 1.3 (parts (2) and (3) of Conjecture 1.2 are true)",
 "checked": true,
 "caveat": "Unrefereed preprint (v2, March 2022); no journal version found."
-},
-"illustrated": {
-"steps": [
-{
-"title": "Cranks of 9",
-"text": "Count the $30$ partitions of $9$ by crank. The extremes $\\pm9$ come from $9$ and $1+1+\\dots+1$ alone, and no partition has crank $\\pm8$."
-},
-{
-"title": "Close the gap",
-"text": "With $t=5$, move $9$ to $9-5=4$ and $-9$ to $-4$. This removes the jump at the ends that would otherwise spoil the pattern."
-},
-{
-"title": "Runs of five",
-"text": "For $9$ the modified cranks split into six runs of five consecutive values, starting at $-7,-5,-3,-1,1$ and $3$. Nothing negative is left over."
-},
-{
-"title": "Every case",
-"text": "For large $n$, Ji and Zang's theorem says crank counts fall steadily away from $0$; with the even split by remainders, that forces runs. Small cases are checked directly, and the argument covers $t=5$, $7$ and $11$."
 }
-],
-"answer": "Yes: after moving the two outermost cranks inward by $t$, the cranks always split into runs of $t$ consecutive values, for $t=5$, $7$ and $11$.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">Cranks of 9, with t = 5</text><line x1=\"20\" y1=\"170\" x2=\"460\" y2=\"170\" stroke=\"#9ca3af\"/><rect x=\"77\" y=\"148\" width=\"18\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"99\" y=\"148\" width=\"18\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"121\" y=\"126\" width=\"18\" height=\"44\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"143\" y=\"148\" width=\"18\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"165\" y=\"104\" width=\"18\" height=\"66\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"187\" y=\"126\" width=\"18\" height=\"44\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"209\" y=\"104\" width=\"18\" height=\"66\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"231\" y=\"126\" width=\"18\" height=\"44\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"253\" y=\"104\" width=\"18\" height=\"66\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"275\" y=\"126\" width=\"18\" height=\"44\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"297\" y=\"104\" width=\"18\" height=\"66\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"319\" y=\"148\" width=\"18\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"341\" y=\"126\" width=\"18\" height=\"44\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"363\" y=\"148\" width=\"18\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"385\" y=\"148\" width=\"18\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"33\" y=\"148\" width=\"18\" height=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"429\" y=\"148\" width=\"18\" height=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"42\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−9</text><text x=\"240\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">0</text><text x=\"438\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">9</text></g><g data-step=\"2\"><path d=\"M438 142 Q385 70 330 118\" fill=\"none\" stroke=\"#ea580c\"/><polygon points=\"330,119 334,109 339,116\" fill=\"#ea580c\" stroke=\"none\"/><path d=\"M42 142 Q95 70 150 118\" fill=\"none\" stroke=\"#ea580c\"/><polygon points=\"150,119 146,109 141,116\" fill=\"#ea580c\" stroke=\"none\"/><rect x=\"319\" y=\"126\" width=\"18\" height=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><rect x=\"143\" y=\"126\" width=\"18\" height=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"240\" y=\"60\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">9 → 9 − 5 = 4 and −9 → −4</text></g><g data-step=\"3\"><text x=\"240\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">÷ (1+z+z²+z³+z⁴) = z⁻⁷+z⁻⁵+z⁻³+z⁻¹+z+z³</text></g><g data-step=\"4\"><text x=\"240\" y=\"244\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">proved for t = 5, 7 and 11 (5n+4, 7n+5, 11n+6)</text></g></svg>",
-"svg_alt": "Bar chart of the crank counts of the partitions of 9, with the two extreme partitions at ±9 moved to ±4, and the quotient by 1+z+z²+z³+z⁴."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-004-problem.mp4",
+"poster": "problems/videos/opac-004-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-004-solution.mp4",
+"poster": "problems/videos/opac-004-solution.jpg"
 }
 },
 "cite": {
@@ -550,22 +316,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-005.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-005.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Xiong’s 5-core crank theorem in Lean 4",
 "meta": "Lean 4 project · 10 modules",
 "href": "https://github.com/SimonRJ/opac-005",
@@ -593,30 +343,6 @@ window.PROBLEMS = [
 "source": "OPAC post (D. Stanton), 2 Sep 2019, OPAC-005",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Colour the boxes",
-"text": "Draw a partition as rows of boxes, like $3+1$ as three boxes over one. Colour them like a chessboard, starting with black in the corner."
-},
-{
-"title": "Black minus white",
-"text": "The BG-rank is the number of black boxes minus white boxes. For $3+1$ that is $2-2=0$; in fact all five partitions of $4$ score $0$."
-},
-{
-"title": "A second score",
-"text": "The 5-core crank is another score, found by peeling strips of five boxes off the edge. For the partitions of $4$ it takes the values $0, 1, 2, 3, 4$, once each."
-},
-{
-"title": "The test",
-"text": "For $9, 14, 19, \\dots$, sort partitions by BG-rank. Within each group, do the 5-core cranks still split into full runs of five consecutive values?"
-}
-],
-"question": "Do the 5-core crank values always come in complete runs of five, not just overall but separately within each chessboard-colour group?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"24\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Chessboard colouring, corner square black</text><rect x=\"16\" y=\"44\" width=\"20\" height=\"20\" fill=\"#111216\" stroke=\"#111216\"/><rect x=\"36\" y=\"44\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#111216\"/><rect x=\"56\" y=\"44\" width=\"20\" height=\"20\" fill=\"#111216\" stroke=\"#111216\"/><rect x=\"76\" y=\"44\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#111216\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"56\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">BG-rank 0</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><rect x=\"118\" y=\"44\" width=\"20\" height=\"20\" fill=\"#111216\" stroke=\"#111216\"/><rect x=\"138\" y=\"44\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#111216\"/><rect x=\"158\" y=\"44\" width=\"20\" height=\"20\" fill=\"#111216\" stroke=\"#111216\"/><rect x=\"118\" y=\"64\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#111216\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"148\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">BG-rank 0</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><rect x=\"220\" y=\"44\" width=\"20\" height=\"20\" fill=\"#111216\" stroke=\"#111216\"/><rect x=\"240\" y=\"44\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#111216\"/><rect x=\"220\" y=\"64\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#111216\"/><rect x=\"240\" y=\"64\" width=\"20\" height=\"20\" fill=\"#111216\" stroke=\"#111216\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"240\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">BG-rank 0</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><rect x=\"312\" y=\"44\" width=\"20\" height=\"20\" fill=\"#111216\" stroke=\"#111216\"/><rect x=\"332\" y=\"44\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#111216\"/><rect x=\"312\" y=\"64\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#111216\"/><rect x=\"312\" y=\"84\" width=\"20\" height=\"20\" fill=\"#111216\" stroke=\"#111216\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"332\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">BG-rank 0</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><rect x=\"414\" y=\"44\" width=\"20\" height=\"20\" fill=\"#111216\" stroke=\"#111216\"/><rect x=\"414\" y=\"64\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#111216\"/><rect x=\"414\" y=\"84\" width=\"20\" height=\"20\" fill=\"#111216\" stroke=\"#111216\"/><rect x=\"414\" y=\"104\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#111216\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"424\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">BG-rank 0</text><text x=\"240\" y=\"186\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">(3,1): black 2, white 2, so 2 − 2 = 0</text><text x=\"240\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">All five partitions of 4 have BG-rank 0.</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"240\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">Their 5-core cranks are 0, 1, 2, 3, 4: one full run of five.</text></g></svg>",
-"svg_alt": "The five partitions of 4 drawn as chessboard-coloured Young diagrams, each with as many black as white squares, so BG-rank 0.",
-"takeaway": "It tests whether a crank built from cores is compatible with a second, independent statistic, a sign of deeper structure."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -626,30 +352,17 @@ window.PROBLEMS = [
 "source": "arXiv:2610.28186, Theorems 1.1 and 1.2",
 "checked": true,
 "caveat": "Unrefereed preprint (October 2026); the long proof relies on many finite identities and coefficient bounds."
-},
-"illustrated": {
-"steps": [
-{
-"title": "Two colour groups",
-"text": "Colour each partition of $9$ like a chessboard and score black minus white. The $30$ partitions split into $10$ with BG-rank $-1$ and $20$ with BG-rank $1$."
-},
-{
-"title": "The first group",
-"text": "In the BG-rank $-1$ group, each 5-core crank $0,1,2,3,4$ occurs exactly twice. That is two full runs of five."
-},
-{
-"title": "The second group",
-"text": "In the BG-rank $1$ group, the cranks $-2$ to $6$ occur $1,1,3,3,4,3,3,1,1$ times. That is exactly four runs of five, starting at $-2$, $0$, $0$ and $2$."
-},
-{
-"title": "How it was proved",
-"text": "Xiong rewrites the generating function through $10$-cores, pairs up its terms by a symmetry, and uses theta-function identities with careful coefficient bounds. The result is sharp: up to nine of the ten extra product factors can be removed and positivity survives, but not all ten."
 }
-],
-"answer": "Yes: within every chessboard-colour group, the 5-core cranks of the partitions of $5n+4$ always come in complete runs of five consecutive values.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">Partitions of 9, split by BG-rank (chessboard score)</text><text x=\"85\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">BG-rank −1: 10 partitions</text><text x=\"335\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">BG-rank 1: 20 partitions</text><line x1=\"20\" y1=\"170\" x2=\"160\" y2=\"170\" stroke=\"#9ca3af\"/><line x1=\"200\" y1=\"170\" x2=\"470\" y2=\"170\" stroke=\"#9ca3af\"/></g><g data-step=\"2\"><rect x=\"25\" y=\"126\" width=\"22\" height=\"44\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"36.0\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">0</text><rect x=\"51\" y=\"126\" width=\"22\" height=\"44\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"62.0\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">1</text><rect x=\"77\" y=\"126\" width=\"22\" height=\"44\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"88.0\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">2</text><rect x=\"103\" y=\"126\" width=\"22\" height=\"44\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"114.0\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">3</text><rect x=\"129\" y=\"126\" width=\"22\" height=\"44\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"140.0\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">4</text><text x=\"85\" y=\"74\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">each crank 0–4 twice</text></g><g data-step=\"3\"><rect x=\"208\" y=\"148\" width=\"25\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"220.5\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−2</text><rect x=\"237\" y=\"148\" width=\"25\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"249.5\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−1</text><rect x=\"266\" y=\"104\" width=\"25\" height=\"66\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"278.5\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">0</text><rect x=\"295\" y=\"104\" width=\"25\" height=\"66\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"307.5\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">1</text><rect x=\"324\" y=\"82\" width=\"25\" height=\"88\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"336.5\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">2</text><rect x=\"353\" y=\"104\" width=\"25\" height=\"66\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"365.5\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">3</text><rect x=\"382\" y=\"104\" width=\"25\" height=\"66\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"394.5\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">4</text><rect x=\"411\" y=\"148\" width=\"25\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"423.5\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">5</text><rect x=\"440\" y=\"148\" width=\"25\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"452.5\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">6</text><text x=\"335\" y=\"74\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">counts 1, 1, 3, 3, 4, 3, 3, 1, 1</text></g><g data-step=\"4\"><text x=\"85\" y=\"212\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">= 2 runs of five</text><text x=\"335\" y=\"212\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">= 4 runs, from −2, 0, 0, 2</text><text x=\"240\" y=\"244\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">proved for every 5n+4 and every BG-rank</text></g></svg>",
-"svg_alt": "Two bar charts of the 5-core cranks of the partitions of 9: the BG-rank −1 group has each value 0 to 4 twice, and the BG-rank 1 group has counts 1, 1, 3, 3, 4, 3, 3, 1, 1 for values −2 to 6."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-005-problem.mp4",
+"poster": "problems/videos/opac-005-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-005-solution.mp4",
+"poster": "problems/videos/opac-005-solution.jpg"
 }
 },
 "cite": {
@@ -694,22 +407,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-006.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-006.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Klivans–Liscio confluence, three-chip moves",
 "meta": "Lean 4 project · 10 modules",
 "href": "https://github.com/SimonRJ/opac-006",
@@ -737,30 +434,6 @@ window.PROBLEMS = [
 "source": "OPAC post, 8 Sep 2019, OPAC-006",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Chips on a line",
-"text": "Put numbered chips $1$ to $7$ in one pile at the spot $0$ of a number line."
-},
-{
-"title": "The move",
-"text": "Pick any three chips sitting on the same spot. The smallest steps one place left, the largest one place right, the middle one stays."
-},
-{
-"title": "Play until stuck",
-"text": "Keep going, in any order you like, until no spot has three chips. With $7$ chips you always finish with $1$ at $-2$, $2,3$ at $-1$, $4$ at $0$, $5,6$ at $1$, and $7$ at $2$."
-},
-{
-"title": "The claim",
-"text": "With $3, 7, 11, 15, \\dots$ chips (four times a number, plus three), the final picture should never depend on your choices, and smaller labels never end to the right of larger ones."
-}
-],
-"question": "With 4k + 3 chips, does every way of playing the three-chip game end in the same, sorted arrangement?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">One move: three chips on the same spot</text><circle cx=\"190\" cy=\"52\" r=\"13\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"190\" y=\"57\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">2</text><circle cx=\"240\" cy=\"52\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"240\" y=\"57\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">4</text><circle cx=\"290\" cy=\"52\" r=\"13\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"290\" y=\"57\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">6</text><line x1=\"176\" y1=\"52\" x2=\"135\" y2=\"52\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><polygon points=\"128,52 135,48.5 135,55.5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><line x1=\"304\" y1=\"52\" x2=\"345\" y2=\"52\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><polygon points=\"352,52 345,55.5 345,48.5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><text x=\"100\" y=\"57\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">left</text><text x=\"380\" y=\"57\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">right</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"240\" y=\"88\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Where 7 chips always end up:</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><line x1=\"60\" y1=\"205\" x2=\"420\" y2=\"205\" stroke=\"#9ca3af\"/><text x=\"80\" y=\"227\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−2</text><text x=\"160\" y=\"227\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−1</text><text x=\"240\" y=\"227\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">0</text><text x=\"320\" y=\"227\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">1</text><text x=\"400\" y=\"227\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">2</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"80\" cy=\"187\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"80\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><circle cx=\"160\" cy=\"187\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"160\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">2</text><circle cx=\"160\" cy=\"157\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"160\" y=\"162\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">3</text><circle cx=\"240\" cy=\"187\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"240\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">4</text><circle cx=\"320\" cy=\"187\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"320\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">5</text><circle cx=\"320\" cy=\"157\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"320\" y=\"162\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">6</text><circle cx=\"400\" cy=\"187\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"400\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">7</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><text x=\"240\" y=\"252\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">chip 4 alone in the middle; smaller labels never to the right</text></g></svg>",
-"svg_alt": "Top: chips 2, 4, 6 on one spot, with 2 moving left and 6 moving right. Bottom: the final positions of seven chips on spots −2 to 2.",
-"takeaway": "Chip games that sort themselves connect to root systems and show how order can emerge from purely local rules."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -768,30 +441,17 @@ window.PROBLEMS = [
 "source": "arXiv:2006.12324, Theorem 3.13 with Lemma 3.8; published in J. Combin. Theory Ser. A 186 (2022), 105542",
 "checked": true,
 "caveat": ""
-},
-"illustrated": {
-"steps": [
-{
-"title": "Five chips can fail",
-"text": "With $5$ chips, fire $\\{1,2,3\\}$ and then $\\{2,4,5\\}$. The game stops with $1,2$ at $-1$, $4$ at $0$ and $3,5$ at $1$, so chip $3$ ends to the right of chip $4$."
-},
-{
-"title": "Seven chips never fail",
-"text": "Klivans and Liscio proved that with $4m-1$ chips every game ends sorted. For $7$ chips the ending is always $1\\mid2,3\\mid4\\mid5,6\\mid7$ on the spots $-2$ to $2$."
-},
-{
-"title": "Count the firings",
-"text": "Their first step counts how many times each spot fires. Those numbers are the same in every game, so the shape of the ending is fixed."
-},
-{
-"title": "Trap each chip",
-"text": "They then show that after the last firing at each spot, exactly the right number of smaller chips have been pushed past it. That leaves each chip only one possible final spot."
 }
-],
-"answer": "Yes: with $4k+3$ chips, every way of playing the three-chip game ends in the same arrangement, sorted from left to right.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">Three-chip game: 5 chips can go wrong</text><line x1=\"135\" y1=\"110\" x2=\"345\" y2=\"110\" stroke=\"#9ca3af\"/><text x=\"160\" y=\"128\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−1</text><text x=\"240\" y=\"128\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">0</text><text x=\"320\" y=\"128\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">1</text><circle cx=\"160\" cy=\"92\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"160\" y=\"97\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">1</text><circle cx=\"160\" cy=\"66\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"160\" y=\"71\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">2</text><circle cx=\"240\" cy=\"92\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"240\" y=\"97\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">4</text><circle cx=\"320\" cy=\"92\" r=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"320\" y=\"97\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">3</text><circle cx=\"320\" cy=\"66\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"320\" y=\"71\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">5</text><text x=\"240\" y=\"48\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">chip 3 ends right of chip 4</text></g><g data-step=\"2\"><text x=\"240\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">7 chips: every game ends sorted</text><line x1=\"55\" y1=\"210\" x2=\"425\" y2=\"210\" stroke=\"#9ca3af\"/><text x=\"80\" y=\"228\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−2</text><text x=\"160\" y=\"228\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−1</text><text x=\"240\" y=\"228\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">0</text><text x=\"320\" y=\"228\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">1</text><text x=\"400\" y=\"228\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">2</text><circle cx=\"80\" cy=\"192\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"80\" y=\"197\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">1</text><circle cx=\"160\" cy=\"192\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"160\" y=\"197\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">2</text><circle cx=\"160\" cy=\"166\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"160\" y=\"171\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">3</text><circle cx=\"240\" cy=\"192\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"240\" y=\"197\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">4</text><circle cx=\"320\" cy=\"192\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"320\" y=\"197\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">5</text><circle cx=\"320\" cy=\"166\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"320\" y=\"171\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">6</text><circle cx=\"400\" cy=\"192\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"400\" y=\"197\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">7</text></g><g data-step=\"3\"><text x=\"420\" y=\"60\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">firings per spot</text><text x=\"420\" y=\"78\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">are the same</text><text x=\"420\" y=\"96\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">in every game</text></g><g data-step=\"4\"><text x=\"240\" y=\"252\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">4m − 1 chips: one way to end, smaller labels never to the right</text></g></svg>",
-"svg_alt": "Top: a five-chip game ending with chip 3 to the right of chip 4. Bottom: the unique sorted ending of the seven-chip game, 1 at −2, 2 and 3 at −1, 4 at 0, 5 and 6 at 1, 7 at 2."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-006-problem.mp4",
+"poster": "problems/videos/opac-006-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-006-solution.mp4",
+"poster": "problems/videos/opac-006-solution.jpg"
 }
 },
 "cite": {
@@ -836,22 +496,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-007.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-007.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Klivans–Liscio confluence, four-chip moves",
 "meta": "Lean 4 project · 5 modules",
 "href": "https://github.com/SimonRJ/opac-007",
@@ -879,30 +523,6 @@ window.PROBLEMS = [
 "source": "OPAC post, 8 Sep 2019, OPAC-007",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "A pile of chips",
-"text": "Put numbered chips $1$ to $8$ together at spot $0$ of a number line."
-},
-{
-"title": "The move",
-"text": "Pick any four chips on the same spot. The two smallest step one place left; the two largest step one place right."
-},
-{
-"title": "Play until stuck",
-"text": "Continue until no spot has four chips. With $8$ chips the end is always: $1,2$ at $-2$; $3,4$ at $-1$; $5,6$ at $1$; $7,8$ at $2$."
-},
-{
-"title": "The claim",
-"text": "Whenever the number of chips is a multiple of $4$, the ending should be the same however you play, with smaller labels never to the right of larger ones."
-}
-],
-"question": "When the number of chips is a multiple of four, does every order of four-chip moves lead to the same sorted ending?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">One move: four chips on the same spot</text><circle cx=\"165\" cy=\"52\" r=\"13\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"165\" y=\"57\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><circle cx=\"215\" cy=\"52\" r=\"13\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"215\" y=\"57\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">2</text><circle cx=\"265\" cy=\"52\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"265\" y=\"57\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">3</text><circle cx=\"315\" cy=\"52\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"315\" y=\"57\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">4</text><line x1=\"150\" y1=\"52\" x2=\"115\" y2=\"52\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><polygon points=\"108,52 115,48.5 115,55.5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><line x1=\"330\" y1=\"52\" x2=\"365\" y2=\"52\" stroke=\"#2f3bff\" stroke-width=\"1.8\"/><polygon points=\"372,52 365,55.5 365,48.5\" fill=\"#2f3bff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><text x=\"80\" y=\"57\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">left</text><text x=\"400\" y=\"57\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">right</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"240\" y=\"88\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Where 8 chips always end up:</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><line x1=\"60\" y1=\"205\" x2=\"420\" y2=\"205\" stroke=\"#9ca3af\"/><text x=\"80\" y=\"227\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−2</text><text x=\"160\" y=\"227\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−1</text><text x=\"240\" y=\"227\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">0</text><text x=\"320\" y=\"227\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">1</text><text x=\"400\" y=\"227\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">2</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"80\" cy=\"187\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"80\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><circle cx=\"80\" cy=\"157\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"80\" y=\"162\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">2</text><circle cx=\"160\" cy=\"187\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"160\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">3</text><circle cx=\"160\" cy=\"157\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"160\" y=\"162\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">4</text><circle cx=\"320\" cy=\"187\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"320\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">5</text><circle cx=\"320\" cy=\"157\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"320\" y=\"162\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">6</text><circle cx=\"400\" cy=\"187\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"400\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">7</text><circle cx=\"400\" cy=\"157\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"400\" y=\"162\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">8</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><text x=\"240\" y=\"252\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">spot 0 ends empty; the labels are sorted from left to right</text></g></svg>",
-"svg_alt": "Top: chips 1 and 2 moving left and chips 3 and 4 moving right. Bottom: eight chips finishing in pairs at spots −2, −1, 1 and 2.",
-"takeaway": "It asks when a random-looking local process is guaranteed to have a single predictable outcome."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -910,30 +530,17 @@ window.PROBLEMS = [
 "source": "arXiv:2006.12324, Theorem 3.2 (Section 3.2, multiple edges); published in J. Combin. Theory Ser. A 186 (2022), 105542",
 "checked": true,
 "caveat": "The paper presents this case as Conjecture 24 of Hopkins–McConville–Propp, and the two-chips-per-site description follows from its scaling argument."
-},
-"illustrated": {
-"steps": [
-{
-"title": "Six chips fail",
-"text": "With $6$ chips the four-chip game can end in $15$ different ways. Firing $\\{1,2,3,4\\}$ first leaves $5,6$ in the middle; firing $\\{1,2,5,6\\}$ first leaves $3,4$ there."
-},
-{
-"title": "Multiples of four work",
-"text": "Klivans and Liscio proved that with $4m$ chips every game ends sorted, two chips per spot. For $8$ chips: $1,2$ at $-2$; $3,4$ at $-1$; $5,6$ at $1$; $7,8$ at $2$."
-},
-{
-"title": "Doubled game",
-"text": "Their proof reuses the argument for the basic game, where two chips meet and one steps each way. The four-chip game behaves like that game with every count doubled."
-},
-{
-"title": "Only one ending",
-"text": "Every game ends with two chips on each spot and smaller labels never to the right of larger ones. Only one arrangement fits, whatever order you play in."
 }
-],
-"answer": "Yes: when the number of chips is a multiple of four, every order of four-chip moves ends in the same sorted arrangement.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">Four-chip game with 6 chips: 15 possible endings</text><text x=\"240\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">fire {1,2,3,4} first:   1, 2  |  5, 6  |  3, 4</text><text x=\"240\" y=\"76\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">fire {1,2,5,6} first:   1, 2  |  3, 4  |  5, 6</text><text x=\"240\" y=\"96\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">(spots −1, 0, 1)</text></g><g data-step=\"2\"><text x=\"240\" y=\"130\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">8 chips: every game ends like this</text><line x1=\"55\" y1=\"200\" x2=\"425\" y2=\"200\" stroke=\"#9ca3af\"/><text x=\"80\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−2</text><text x=\"160\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−1</text><text x=\"240\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">0</text><text x=\"320\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">1</text><text x=\"400\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">2</text><circle cx=\"80\" cy=\"182\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"80\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">1</text><circle cx=\"80\" cy=\"156\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"80\" y=\"161\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">2</text><circle cx=\"160\" cy=\"182\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"160\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">3</text><circle cx=\"160\" cy=\"156\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"160\" y=\"161\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">4</text><circle cx=\"320\" cy=\"182\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"320\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">5</text><circle cx=\"320\" cy=\"156\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"320\" y=\"161\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">6</text><circle cx=\"400\" cy=\"182\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"400\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">7</text><circle cx=\"400\" cy=\"156\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"400\" y=\"161\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">8</text></g><g data-step=\"3\"><text x=\"240\" y=\"232\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">same proof as the two-chip game, every count doubled</text></g><g data-step=\"4\"><text x=\"240\" y=\"254\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">4m chips: two per spot, sorted, so only one ending</text></g></svg>",
-"svg_alt": "Top: two different endings of the four-chip game with 6 chips. Bottom: the unique sorted ending for 8 chips, with 1 and 2 at −2, 3 and 4 at −1, 5 and 6 at 1, 7 and 8 at 2."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-007-problem.mp4",
+"poster": "problems/videos/opac-007-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-007-solution.mp4",
+"poster": "problems/videos/opac-007-solution.jpg"
 }
 },
 "cite": {
@@ -978,30 +585,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-008.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-008.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Xiong",
 "meta": "arXiv preprint · 2026",
 "href": "https://arxiv.org/abs/2610.28780",
@@ -1021,30 +604,6 @@ window.PROBLEMS = [
 "source": "OPAC post (V. Reiner), 15 Sep 2019, OPAC-008",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Shapes in a box",
-"text": "Draw every staircase shape of squares that fits in a $2\\times2$ box, including the empty one. There are six, with $0, 1, 2, 2, 3, 4$ squares."
-},
-{
-"title": "Count by size",
-"text": "Grouping by number of squares (the degree) gives $1, 1, 2, 1, 1$. These six shapes label the basic building blocks of the Grassmannian's cohomology ring."
-},
-{
-"title": "Build in layers",
-"text": "Layer 1 is everything you can make from the one-square block alone: one new element in each degree $1, 2, 3, 4$. Layer 2 allows two-square blocks too and adds the one missing element in degree $2$."
-},
-{
-"title": "The prediction",
-"text": "Reiner and Tudose wrote down a formula for how many new elements each layer adds in each degree, for any box size. For the $2\\times2$ box it gives $q+q^2+q^3+q^4$ and then $q^2$, matching the count."
-}
-],
-"question": "Does the Reiner–Tudose formula always correctly predict how many new pieces each layer contributes, in every degree and for every box?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Shapes inside a 2 × 2 box</text><rect x=\"156\" y=\"34\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.2\"/><rect x=\"221\" y=\"34\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.2\"/><rect x=\"221\" y=\"34\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"278\" y=\"34\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.2\"/><rect x=\"278\" y=\"34\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"292\" y=\"34\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"314\" y=\"34\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.2\"/><rect x=\"314\" y=\"34\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"314\" y=\"48\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"371\" y=\"34\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.2\"/><rect x=\"371\" y=\"34\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"385\" y=\"34\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"371\" y=\"48\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"431\" y=\"34\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.2\"/><rect x=\"431\" y=\"34\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"445\" y=\"34\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"431\" y=\"48\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"445\" y=\"48\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"12\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">degree</text><text x=\"170\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\">0</text><text x=\"235\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\">1</text><text x=\"310\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\">2</text><text x=\"385\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\">3</text><text x=\"445\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\">4</text><text x=\"12\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">number of shapes</text><text x=\"170\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">1</text><text x=\"235\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">1</text><text x=\"310\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">2</text><text x=\"385\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">1</text><text x=\"445\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">1</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"12\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">layer 1 adds</text><text x=\"235\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"310\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"385\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"445\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"12\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">layer 2 adds</text><text x=\"310\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><line x1=\"12\" y1=\"128\" x2=\"465\" y2=\"128\" stroke=\"#9ca3af\" stroke-width=\"1\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><text x=\"240\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">layer 1 = q + q² + q³ + q⁴, layer 2 = q², as the formula predicts</text></g></svg>",
-"svg_alt": "The six shapes fitting in a 2 by 2 box grouped by size 0 to 4, with a table showing how layers 0, 1 and 2 add 1, then 1,1,1,1, then one more in degree 2.",
-"takeaway": "The formula would give a short new proof of Hoffman's theorem on maps of Grassmannian cohomology and reveal how the ring is generated."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -1052,30 +611,17 @@ window.PROBLEMS = [
 "source": "arXiv:2610.28780, Theorem 1.1",
 "checked": true,
 "caveat": "Unrefereed preprint (October 2026)."
-},
-"illustrated": {
-"steps": [
-{
-"title": "A 2 × 3 box",
-"text": "The shapes that fit in a $2\\times3$ box label a basis of the cohomology of $\\operatorname{Gr}(2,5)$. There are $10$, and by size they number $1,1,2,2,2,1,1$ in degrees $0$ to $6$."
-},
-{
-"title": "Layer 1",
-"text": "The one-square class alone produces one new element in each degree $1$ to $6$: six elements, matching $q[3]_q[2]_{q^3}=q+q^2+\\cdots+q^6$."
-},
-{
-"title": "Layer 2",
-"text": "Allowing two-square classes brings in the remaining three, in degrees $2$, $3$ and $4$, exactly as the formula $q^2\\left[\\begin{smallmatrix}3\\\\2\\end{smallmatrix}\\right]_q=q^2+q^3+q^4$ predicts."
-},
-{
-"title": "Every box",
-"text": "Xiong proved the formula for every box and every layer. He bounds each layer above and below using smaller rings cut out by determinants, and a differentiation argument shows the counts cannot fall short."
 }
-],
-"answer": "Yes: the Reiner–Tudose formula correctly predicts how many new pieces each layer adds, in every degree and for every box.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">Shapes in a 2 × 3 box (10 in all), by degree</text><text x=\"14\" y=\"54\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">degree</text><text x=\"150\" y=\"54\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">0</text><text x=\"195\" y=\"54\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">1</text><text x=\"240\" y=\"54\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">2</text><text x=\"285\" y=\"54\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">3</text><text x=\"330\" y=\"54\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">4</text><text x=\"375\" y=\"54\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">5</text><text x=\"420\" y=\"54\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">6</text><text x=\"14\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">all shapes</text><text x=\"150\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">1</text><text x=\"195\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">1</text><text x=\"240\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">2</text><text x=\"285\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">2</text><text x=\"330\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">2</text><text x=\"375\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">1</text><text x=\"420\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">1</text><line x1=\"14\" y1=\"96\" x2=\"466\" y2=\"96\" stroke=\"#9ca3af\"/></g><g data-step=\"2\"><text x=\"14\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">layer 1 adds</text><text x=\"195\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"240\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"285\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"330\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"375\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"420\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"240\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">q(1+q+q²)(1+q³) = q + q² + q³ + q⁴ + q⁵ + q⁶</text></g><g data-step=\"3\"><text x=\"14\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">layer 2 adds</text><text x=\"240\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"285\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"330\" y=\"176\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"240\" y=\"198\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">q²(1+q+q²) = q² + q³ + q⁴</text></g><g data-step=\"4\"><text x=\"240\" y=\"226\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">empty shape + 6 + 3 = 10: every shape accounted for</text><text x=\"240\" y=\"250\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">proved for every box and every layer</text></g></svg>",
-"svg_alt": "Table for the 2 × 3 box: 1, 1, 2, 2, 2, 1, 1 shapes in degrees 0 to 6; layer 1 adds one in each degree 1 to 6 and layer 2 adds one in degrees 2, 3 and 4, totalling 10."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-008-problem.mp4",
+"poster": "problems/videos/opac-008-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-008-solution.mp4",
+"poster": "problems/videos/opac-008-solution.jpg"
 }
 },
 "cite": {
@@ -1120,22 +666,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-009.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-009.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "White’s two-row conjecture in Lean 4",
 "meta": "Lean 4 project · 10 modules",
 "href": "https://github.com/SimonRJ/opac-009",
@@ -1163,30 +693,6 @@ window.PROBLEMS = [
 "source": "OPAC post (D. White), 22 Sep 2019, OPAC-009",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Shapes with two rows",
-"text": "Take shapes made of at most two rows of boxes, like $(3,1)$: three boxes on top, one below. Each shape has a Schur function, a polynomial built from it."
-},
-{
-"title": "Mixing products",
-"text": "Multiply several of these and add the results with positive weights. A product is indispensable (extreme) if no positive mix of other products can replace it."
-},
-{
-"title": "Bars that cross",
-"text": "Draw shape $(a,b)$ as a bar from $b$ to $a$. If two bars overlap and each sticks out on a different side, like $(4,2)$ and $(3,1)$, the product can be replaced, so it is not extreme."
-},
-{
-"title": "Repeated sizes",
-"text": "White showed that when no bars cross and all row lengths are different, the product is extreme. The open case allows repeats, like two copies of $(2,1)$, whose bars coincide."
-}
-],
-"question": "If no two bars cross, is the product always indispensable, even when some row lengths repeat?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Draw a two-row shape (a, b) as a bar from b to a</text><line x1=\"40\" y1=\"220\" x2=\"280\" y2=\"220\" stroke=\"#9ca3af\"/><line x1=\"50\" y1=\"215\" x2=\"50\" y2=\"225\" stroke=\"#9ca3af\"/><text x=\"50\" y=\"242\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">0</text><line x1=\"105\" y1=\"215\" x2=\"105\" y2=\"225\" stroke=\"#9ca3af\"/><text x=\"105\" y=\"242\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">1</text><line x1=\"160\" y1=\"215\" x2=\"160\" y2=\"225\" stroke=\"#9ca3af\"/><text x=\"160\" y=\"242\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">2</text><line x1=\"215\" y1=\"215\" x2=\"215\" y2=\"225\" stroke=\"#9ca3af\"/><text x=\"215\" y=\"242\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">3</text><line x1=\"270\" y1=\"215\" x2=\"270\" y2=\"225\" stroke=\"#9ca3af\"/><text x=\"270\" y=\"242\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">4</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><line x1=\"160\" y1=\"50\" x2=\"270\" y2=\"50\" stroke=\"#2f3bff\" stroke-width=\"6\"/><circle cx=\"160\" cy=\"50\" r=\"4\" fill=\"#2f3bff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><circle cx=\"270\" cy=\"50\" r=\"4\" fill=\"#2f3bff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><line x1=\"105\" y1=\"66\" x2=\"215\" y2=\"66\" stroke=\"#ea580c\" stroke-width=\"6\"/><circle cx=\"105\" cy=\"66\" r=\"4\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><circle cx=\"215\" cy=\"66\" r=\"4\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><text x=\"300\" y=\"54\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">(4,2) and (3,1)</text><text x=\"300\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">cross: interlaced</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><line x1=\"105\" y1=\"115\" x2=\"215\" y2=\"115\" stroke=\"#ea580c\" stroke-width=\"6\"/><circle cx=\"105\" cy=\"115\" r=\"4\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><circle cx=\"215\" cy=\"115\" r=\"4\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><circle cx=\"160\" cy=\"131\" r=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text x=\"300\" y=\"119\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">(3,1) and (2,2)</text><text x=\"300\" y=\"137\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">one inside: nested</text><line x1=\"105\" y1=\"178\" x2=\"160\" y2=\"178\" stroke=\"#2f3bff\" stroke-width=\"6\"/><circle cx=\"105\" cy=\"178\" r=\"4\" fill=\"#2f3bff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><circle cx=\"160\" cy=\"178\" r=\"4\" fill=\"#2f3bff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><line x1=\"105\" y1=\"194\" x2=\"160\" y2=\"194\" stroke=\"#ea580c\" stroke-width=\"6\"/><circle cx=\"105\" cy=\"194\" r=\"4\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><circle cx=\"160\" cy=\"194\" r=\"4\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><text x=\"300\" y=\"182\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">(2,1) and (2,1)</text><text x=\"300\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">same bar: nested</text></g></svg>",
-"svg_alt": "Three pairs of bars over a number line: (4,2) and (3,1) cross; (3,1) contains (2,2); two copies of (2,1) coincide.",
-"takeaway": "Knowing the extreme products describes exactly which inequalities between products of Schur functions can hold, linking to log-concavity."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -1194,30 +700,17 @@ window.PROBLEMS = [
 "source": "Manuscript 'Extreme rays of the cone of log-concavity' (9 September 2026), GitHub pseudoeffective/opac009 at commit 025e6b2, Theorem 1.1",
 "checked": true,
 "caveat": "Unrefereed manuscript whose listed authors are AI systems, directed by D. E. Anderson; it has not been peer reviewed."
-},
-"illustrated": {
-"steps": [
-{
-"title": "The answer",
-"text": "Nested products are always indispensable, repeated row lengths included. Together with White's earlier result, a product is extreme exactly when no two of its bars cross."
-},
-{
-"title": "Turn shapes into numbers",
-"text": "A two-row Schur function can be written with simpler pieces $h_0,h_1,h_2,\\dots$; for instance $s_{(2,1)}=h_2h_1-h_3h_0$. Replacing each $h_k$ by a number turns every product into a number."
-},
-{
-"title": "Make a factor vanish",
-"text": "Take $h_0,h_1,h_2,h_3=1,2,4,8$, which grow by a constant factor. Then $s_{(2,1)}=4\\cdot2-8\\cdot1=0$. In general, a factor becomes $0$ exactly when its bar lies inside the window where the growth factor is constant."
-},
-{
-"title": "Count bars in windows",
-"text": "Nudging those numbers slightly shows that any positive mix that replaces $s_A$ must have at least as many bars inside every window as $A$. These counts, plus one well-chosen coefficient, force the mix to be $s_A$ itself."
 }
-],
-"answer": "Yes: if no two bars cross, the product can never be replaced by a positive mix of others, even when some row lengths repeat.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">Two copies of (2,1): the same bar, so nested</text><line x1=\"40\" y1=\"210\" x2=\"440\" y2=\"210\" stroke=\"#9ca3af\"/><line x1=\"60\" y1=\"205\" x2=\"60\" y2=\"215\" stroke=\"#9ca3af\"/><text x=\"60\" y=\"232\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">0</text><line x1=\"150\" y1=\"205\" x2=\"150\" y2=\"215\" stroke=\"#9ca3af\"/><text x=\"150\" y=\"232\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">1</text><line x1=\"240\" y1=\"205\" x2=\"240\" y2=\"215\" stroke=\"#9ca3af\"/><text x=\"240\" y=\"232\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">2</text><line x1=\"330\" y1=\"205\" x2=\"330\" y2=\"215\" stroke=\"#9ca3af\"/><text x=\"330\" y=\"232\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">3</text><line x1=\"420\" y1=\"205\" x2=\"420\" y2=\"215\" stroke=\"#9ca3af\"/><text x=\"420\" y=\"232\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">4</text><line x1=\"150\" y1=\"120\" x2=\"240\" y2=\"120\" stroke=\"#2f3bff\" stroke-width=\"4\"/><circle cx=\"150\" cy=\"120\" r=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"240\" cy=\"120\" r=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><line x1=\"150\" y1=\"144\" x2=\"240\" y2=\"144\" stroke=\"#2f3bff\" stroke-width=\"4\"/><circle cx=\"150\" cy=\"144\" r=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"240\" cy=\"144\" r=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/></g><g data-step=\"2\"><text x=\"240\" y=\"50\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">s(2,1) = h₂·h₁ − h₃·h₀</text></g><g data-step=\"3\"><rect x=\"128\" y=\"96\" width=\"134\" height=\"100\" fill=\"none\" stroke=\"#ea580c\" stroke-dasharray=\"6 4\" stroke-width=\"2\"/><text x=\"240\" y=\"74\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">plug in h₀, h₁, h₂, h₃ = 1, 2, 4, 8:  s(2,1) = 4·2 − 8·1 = 0</text><text x=\"380\" y=\"126\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">window [1, 2]:</text><text x=\"380\" y=\"144\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">both bars inside</text></g><g data-step=\"4\"><text x=\"240\" y=\"254\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">a replacement needs at least 2 bars in this window; only s(2,1)² fits</text></g></svg>",
-"svg_alt": "Two identical bars from 1 to 2 for the shape (2,1), with a highlighted window [1, 2] in which s(2,1) evaluates to 4·2 − 8·1 = 0 when h₀ to h₃ are 1, 2, 4, 8."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-009-problem.mp4",
+"poster": "problems/videos/opac-009-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-009-solution.mp4",
+"poster": "problems/videos/opac-009-solution.jpg"
 }
 },
 "cite": {
@@ -1260,40 +753,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": "First recorded in the OPAC post"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-010.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-010.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -1304,30 +764,12 @@ window.PROBLEMS = [
 "statement": "Problem. Describe the extreme rays of the three-row Schur cone $C_N^3$.",
 "source": "OPAC post (D. White), 22 Sep 2019, OPAC-010",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Shapes up to three rows",
-"text": "Use shapes of boxes with at most three rows. Each shape gives a polynomial called a Schur function, written $s$ with the shape attached."
-},
-{
-"title": "Positive mixtures",
-"text": "Multiply such polynomials and add the products with positive weights. All the results in one degree fill a cone, like a wedge of directions."
-},
-{
-"title": "Corners and insides",
-"text": "In degree $2$, $s_1^2 = s_2 + s_{11}$. So $s_1^2$ points into the middle of the wedge, while $s_2$ and $s_{11}$ are its edges."
-},
-{
-"title": "The hunt",
-"text": "For one or two rows the edges are known. With three rows, which products form the edges (extreme rays) and which point inside?"
 }
-],
-"question": "With shapes of up to three rows, which products are corners of the cone that cannot be built from the others?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Degree 2: the cone of all positive mixtures</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><polygon points=\"90,215 440,215 440,40 90,40\" fill=\"#e0e7ff\" stroke=\"#e0e7ff\" stroke-width=\"1\"/><line x1=\"90\" y1=\"215\" x2=\"430\" y2=\"215\" stroke=\"#2f3bff\" stroke-width=\"3\"/><polygon points=\"440,215 430,220 430,210\" fill=\"#2f3bff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><line x1=\"90\" y1=\"215\" x2=\"90\" y2=\"50\" stroke=\"#2f3bff\" stroke-width=\"3\"/><polygon points=\"90,40 95,50 85,50\" fill=\"#2f3bff\" stroke=\"#2f3bff\" stroke-width=\"1\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><line x1=\"90\" y1=\"215\" x2=\"233.6\" y2=\"71.4\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"240,65 236.8,74.5 230.5,68.2\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><rect x=\"380\" y=\"226\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"394\" y=\"226\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><text x=\"370\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"end\">s₂</text><rect x=\"52\" y=\"42\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"52\" y=\"56\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><text x=\"46\" y=\"62\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"end\">s₁₁</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"248\" y=\"59\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">s₁² = s₂ + s₁₁</text><text x=\"248\" y=\"79\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">inside the cone: not a corner</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><text x=\"300\" y=\"150\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">edges s₂ and s₁₁ are the</text><text x=\"300\" y=\"168\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">extreme rays</text></g></svg>",
-"svg_alt": "A shaded quarter-plane with edges s2 and s11 and the diagonal arrow s1 squared = s2 + s11 pointing inside it.",
-"takeaway": "The edges of the cone encode every positive inequality among products of Schur functions with few rows."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-010-problem.mp4",
+"poster": "problems/videos/opac-010-problem.jpg"
 }
 },
 "cite": {
@@ -1362,40 +804,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-011.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-011.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -1406,30 +815,12 @@ window.PROBLEMS = [
 "statement": "Conjecture (Lewis–Morales). If $w\\in\\mathfrak S_n$ is 321-avoiding, then for every $r$ the reduced count $M_r(I_w;q)$ is a polynomial in $q$ with nonnegative integer coefficients. (Checked for all 321-avoiding $w$ with $n\\le14$.)",
 "source": "OPAC post, 30 Sep 2019, OPAC-011 (Lewis–Morales Conj. 6.9)",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Out-of-order pairs",
-"text": "A permutation lists $1, \\dots, n$ in some order. Each pair that appears in the wrong order marks one square of an $n\\times n$ grid that must hold a $0$."
-},
-{
-"title": "A tiny case",
-"text": "The permutation $21$ has one such pair, so the top-left entry of a $2\\times2$ matrix must be $0$."
-},
-{
-"title": "Count matrices",
-"text": "Use a number system with $q$ symbols. For rank $2$ the other two corner entries must be nonzero, giving $q(q-1)^2$ matrices; for $q=2$ that is $2$."
-},
-{
-"title": "Tidy the count",
-"text": "Divide by $(q-1)$ once for each unit of rank. Rank $2$ gives $q$ and rank $1$ gives $2q+1$: polynomials with only positive coefficients."
 }
-],
-"question": "For permutations with no three numbers in decreasing order, do these tidied matrix counts always come out as polynomials with no negative coefficients?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Permutation 21 forces a zero in the top-left corner</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><rect x=\"30\" y=\"45\" width=\"40\" height=\"40\" fill=\"#ffedd5\" stroke=\"#ea580c\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"50\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">0</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><rect x=\"70\" y=\"45\" width=\"40\" height=\"40\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"90\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">b</text><rect x=\"30\" y=\"85\" width=\"40\" height=\"40\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"50\" y=\"110\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">c</text><rect x=\"70\" y=\"85\" width=\"40\" height=\"40\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"90\" y=\"110\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">d</text><text x=\"70\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">template</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"330\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">rank 2 over the field {0, 1} (q = 2):</text><rect x=\"250\" y=\"64\" width=\"34\" height=\"34\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"267\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">0</text><rect x=\"284\" y=\"64\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"301\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"250\" y=\"98\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"267\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"284\" y=\"98\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"301\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">0</text><rect x=\"340\" y=\"64\" width=\"34\" height=\"34\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"357\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">0</text><rect x=\"374\" y=\"64\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"391\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"340\" y=\"98\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"357\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"374\" y=\"98\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"391\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><text x=\"330\" y=\"158\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">2 matrices = q(q − 1)²</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><text x=\"240\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">rank 1: 5 matrices = (2q + 1)(q − 1)</text><text x=\"240\" y=\"222\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">divide by (q − 1)ʳ:  rank 2 → q,  rank 1 → 2q + 1</text><text x=\"240\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">only plus signs: the pattern the conjecture predicts</text></g></svg>",
-"svg_alt": "A 2 by 2 matrix template with a forced zero top-left, the two rank-2 binary matrices of that form, and the counts q and 2q + 1 after dividing by powers of q − 1.",
-"takeaway": "Positive coefficients would suggest the counts secretly count something, linking matrix counting over finite fields to rook placements."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-011-problem.mp4",
+"poster": "problems/videos/opac-011-problem.jpg"
 }
 },
 "cite": {
@@ -1466,22 +857,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-012.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-012.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "External Lean proof of the polynomial claim",
 "meta": "Lean 4 · David Anderson’s project",
 "href": "https://github.com/pseudoeffective/opac012",
@@ -1508,30 +883,6 @@ window.PROBLEMS = [
 "source": "OPAC post, 30 Sep 2019, OPAC-012 (Lewis–Morales Conj. 6.8)",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Number-polynomials",
-"text": "Replace each whole number $k$ by the polynomial $1+q+\\dots+q^{k-1}$. Setting $q=1$ gives back $k$."
-},
-{
-"title": "Factorials too",
-"text": "Multiply them: $[4]! = (1)(1+q)(1+q+q^2)(1+q+q^2+q^3) = 1+3q+5q^2+6q^3+5q^4+3q^5+q^6$."
-},
-{
-"title": "Alternate the signs",
-"text": "For $n=2$ form $[4]! - 2[3]! + [2]!$. The subtraction could create negative coefficients."
-},
-{
-"title": "Everything survives",
-"text": "Here the constant and $q$ terms cancel to $0$ and the rest is $q^2+4q^3+5q^4+3q^5+q^6$: all nonnegative."
-}
-],
-"question": "For every $n$, does this alternating sum of polynomial factorials end up with no negative coefficients?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">n = 2:  [4]! − 2·[3]! + [2]!</text><text x=\"14\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">power of q</text><text x=\"150\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">0</text><text x=\"195\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">1</text><text x=\"240\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">2</text><text x=\"285\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">3</text><text x=\"330\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">4</text><text x=\"375\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">5</text><text x=\"420\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">6</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"14\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">[4]!</text><text x=\"150\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">1</text><text x=\"195\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">3</text><text x=\"240\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">5</text><text x=\"285\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">6</text><text x=\"330\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">5</text><text x=\"375\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">3</text><text x=\"420\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">1</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"14\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">−2·[3]!</text><text x=\"150\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">−2</text><text x=\"195\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">−4</text><text x=\"240\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">−4</text><text x=\"285\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">−2</text><text x=\"14\" y=\"150\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">+[2]!</text><text x=\"150\" y=\"150\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">1</text><text x=\"195\" y=\"150\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">1</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><line x1=\"14\" y1=\"168\" x2=\"470\" y2=\"168\" stroke=\"#111216\"/><text x=\"14\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">sum</text><rect x=\"126\" y=\"180\" width=\"318\" height=\"30\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" rx=\"6\"/><text x=\"150\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#5f6670\" font-weight=\"600\">0</text><text x=\"195\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#5f6670\" font-weight=\"600\">0</text><text x=\"240\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"285\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">4</text><text x=\"330\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">5</text><text x=\"375\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">3</text><text x=\"420\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"240\" y=\"244\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">q² + 4q³ + 5q⁴ + 3q⁵ + q⁶: no negative left</text></g></svg>",
-"svg_alt": "A table of the coefficients of [4]!, −2·[3]! and [2]! by power of q, summing to 0, 0, 1, 4, 5, 3, 1.",
-"takeaway": "Cancellation that always leaves positive numbers usually hides a counting interpretation, here for matrices over finite fields."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -1539,30 +890,17 @@ window.PROBLEMS = [
 "source": "Hexagon preprint hexagon:2609.00140v1 (30 September 2026), abstract",
 "checked": true,
 "caveat": "Unrefereed preprint, stated to be primarily AI-generated and human-checked, with a Lean 4 formalisation."
-},
-"illustrated": {
-"steps": [
-{
-"title": "The answer",
-"text": "Yes. For $n=3$, the sum $[6]!-3[5]!+3[4]!-[3]!$ begins $q^3+4q^4+14q^5+33q^6+\\cdots$ and has no negative coefficient; the same holds for every $n$."
-},
-{
-"title": "A wider family",
-"text": "The proof treats $[m]!-k[m-1]!+\\binom{k}{2}[m-2]!-\\cdots$ with any $m$ and $k$. It shows positivity whenever $m\\ge2k-1$; the conjecture is the case $m=2k$."
-},
-{
-"title": "Exactly where it breaks",
-"text": "With $k=3$, the case $m=5$ gives $5q^4+13q^5+17q^6+15q^7+9q^8+4q^9+q^{10}$, all positive. One step lower, $m=4$ gives $-q^2+3q^3+5q^4+3q^5+q^6$, so the bound cannot be improved."
-},
-{
-"title": "Why it works",
-"text": "Pull out the common factor $[m-k]!$ and rewrite what remains using $q$-binomial coefficients. The coefficients in that form do not depend on $m$, and convexity of ordinary binomial coefficients shows the positive terms always win."
 }
-],
-"answer": "Yes: for every $n$ the alternating sum has only nonnegative coefficients, and more generally the same holds whenever $m\\ge2k-1$.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">k = 3 terms subtracted from [m]!</text><text x=\"240\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">m = 6 (the conjecture, n = 3):  q³ + 4q⁴ + 14q⁵ + 33q⁶ + ...</text><text x=\"240\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">all coefficients ≥ 0</text></g><g data-step=\"2\"><line x1=\"80\" y1=\"140\" x2=\"400\" y2=\"140\" stroke=\"#9ca3af\"/><circle cx=\"120\" cy=\"140\" r=\"15\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"120\" y=\"145\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">3</text><circle cx=\"200\" cy=\"140\" r=\"15\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"200\" y=\"145\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">4</text><circle cx=\"280\" cy=\"140\" r=\"15\" fill=\"#ffffff\" stroke=\"#16a34a\"/><text x=\"280\" y=\"145\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">5</text><circle cx=\"360\" cy=\"140\" r=\"15\" fill=\"#ffffff\" stroke=\"#16a34a\"/><text x=\"360\" y=\"145\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">6</text><text x=\"240\" y=\"112\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">theorem: no negative coefficient whenever m ≥ 2k − 1 = 5</text><text x=\"440\" y=\"145\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">m</text></g><g data-step=\"3\"><text x=\"240\" y=\"184\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">m = 5:  5q⁴ + 13q⁵ + 17q⁶ + 15q⁷ + 9q⁸ + 4q⁹ + q¹⁰</text><text x=\"240\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">m = 4:  −q² + 3q³ + 5q⁴ + 3q⁵ + q⁶   (fails)</text></g><g data-step=\"4\"><text x=\"240\" y=\"244\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">proof: pull out [m − k]!, rewrite with q-binomials, use convexity</text></g></svg>",
-"svg_alt": "For k = 3, the values m = 5 and 6 give only nonnegative coefficients while m = 3 and 4 do not, with the polynomials for m = 4, 5 and 6 written out."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-012-problem.mp4",
+"poster": "problems/videos/opac-012-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-012-solution.mp4",
+"poster": "problems/videos/opac-012-solution.jpg"
 }
 },
 "cite": {
@@ -1605,40 +943,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": "First recorded in the OPAC post"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-013.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-013.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -1649,30 +954,12 @@ window.PROBLEMS = [
 "statement": "Problem. Find a cyclic analogue of the Robinson–Schensted identity (*), that is, an identity describing the joint distribution of $\\operatorname{cDes}(\\pi)$ and $\\operatorname{cDes}(\\pi^{-1})$ over $\\pi\\in\\mathfrak S_n$ in terms of standard Young tableaux.",
 "source": "OPAC post (R. M. Adin, Y. Roichman), 6 Oct 2019, OPAC-013",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Shuffles and drops",
-"text": "A shuffle of $1,2,3,4$ such as $2413$ has a drop wherever a number is bigger than the next one."
-},
-{
-"title": "Around a circle",
-"text": "Write the shuffle in a circle so the last number also compares with the first. In $2413$ the drops are $4\\to1$ (position 2) and $3\\to2$ (position 4)."
-},
-{
-"title": "The undo shuffle",
-"text": "Every shuffle has an inverse that puts things back. For $2413$ it is $3142$, whose circular drops are at positions 1 and 3."
-},
-{
-"title": "Two lists at once",
-"text": "For straight lines, a famous rule (Robinson–Schensted) counts shuffles by the drops of both the shuffle and its inverse using pairs of tableaux. The circular version is missing."
 }
-],
-"question": "Is there a circular version of the Robinson–Schensted formula that keeps track of the circular drops of a shuffle and of its inverse together?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Orange edge = drop (the next number is smaller)</text><line x1=\"125\" y1=\"66\" x2=\"183\" y2=\"124\" stroke=\"#9ca3af\"/><line x1=\"183\" y1=\"124\" x2=\"125\" y2=\"182\" stroke=\"#ea580c\" stroke-width=\"4\"/><line x1=\"125\" y1=\"182\" x2=\"67\" y2=\"124\" stroke=\"#9ca3af\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><line x1=\"67\" y1=\"124\" x2=\"125\" y2=\"66\" stroke=\"#ea580c\" stroke-width=\"4\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><circle cx=\"125\" cy=\"66\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"125\" y=\"71\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">2</text><text x=\"125\" y=\"44\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 1</text><circle cx=\"183\" cy=\"124\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"183\" y=\"129\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">4</text><text x=\"215\" y=\"129\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 2</text><circle cx=\"125\" cy=\"182\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"125\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"125\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 3</text><circle cx=\"67\" cy=\"124\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"67\" y=\"129\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">3</text><text x=\"35\" y=\"129\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 4</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><line x1=\"355\" y1=\"66\" x2=\"413\" y2=\"124\" stroke=\"#ea580c\" stroke-width=\"4\"/><line x1=\"413\" y1=\"124\" x2=\"355\" y2=\"182\" stroke=\"#9ca3af\"/><line x1=\"355\" y1=\"182\" x2=\"297\" y2=\"124\" stroke=\"#ea580c\" stroke-width=\"4\"/><line x1=\"297\" y1=\"124\" x2=\"355\" y2=\"66\" stroke=\"#9ca3af\"/><circle cx=\"355\" cy=\"66\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"355\" y=\"71\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">3</text><text x=\"355\" y=\"44\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 1</text><circle cx=\"413\" cy=\"124\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"413\" y=\"129\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"445\" y=\"129\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 2</text><circle cx=\"355\" cy=\"182\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"355\" y=\"187\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">4</text><text x=\"355\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 3</text><circle cx=\"297\" cy=\"124\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"297\" y=\"129\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">2</text><text x=\"265\" y=\"129\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 4</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"125\" y=\"236\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">2413: drops at 2 and 4</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"355\" y=\"236\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">inverse 3142: drops at 1 and 3</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"240\" y=\"256\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">read clockwise; the last number also looks at the first</text></g></svg>",
-"svg_alt": "Two circles: 2413 with orange drop edges at positions 2 and 4, and its inverse 3142 with drop edges at positions 1 and 3.",
-"takeaway": "It would extend one of the central tools of combinatorics, Robinson–Schensted, from lines to circles."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-013-problem.mp4",
+"poster": "problems/videos/opac-013-problem.jpg"
 }
 },
 "cite": {
@@ -1707,40 +994,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": "Problem 7.12 in their paper on cyclic descents, first posted in 2017"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-014.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-014.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -1751,30 +1005,12 @@ window.PROBLEMS = [
 "statement": "Problem. Find a Robinson–Schensted-style bijective proof of (***): $$\\sum_{\\pi\\in\\mathfrak S_n}\\mathbf x^{\\operatorname{cDes}(\\pi)}=\\sum_{\\substack{\\lambda\\vdash n\\\\ \\lambda\\text{ non-hook}}}\\#\\operatorname{SYT}(\\lambda)\\sum_{T\\in\\operatorname{SYT}(\\lambda)}\\mathbf x^{\\operatorname{cDes}(T)}+\\sum_{k=1}^{n-1}\\binom{n-2}{k-1}\\sum_{T\\in\\operatorname{SYT}((1^k)\\oplus(n-k))}\\mathbf x^{\\operatorname{cDes}(T)}$$",
 "source": "OPAC post (R. M. Adin, Y. Roichman), 6 Oct 2019, OPAC-014",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Circular marks",
-"text": "Write a shuffle like $2413$ around a circle and mark each place where the next number is smaller. Here the marks are at positions 2 and 4."
-},
-{
-"title": "Tableaux",
-"text": "A tableau is a shape of boxes filled with $1, 2, \\dots, n$ increasing along rows and down columns. Tableaux can carry circular marks too."
-},
-{
-"title": "An exact count",
-"text": "A known formula matches the $24$ shuffles of $1,2,3,4$ with marked tableaux: $4$ from two copies of the two square-shaped tableaux, and $20$ from extra pieces counted $4+12+4$."
-},
-{
-"title": "Missing matching",
-"text": "The numbers agree, mark pattern by mark pattern, but nobody has a one-to-one rule pairing each shuffle with its tableau."
 }
-],
-"question": "Can we pair each shuffle with a marked tableau, one-to-one, so that the circular marks match and the extra copies of some shapes are explained?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Circular marks of 2413, and the count for n = 4</text><line x1=\"116\" y1=\"69\" x2=\"172\" y2=\"125\" stroke=\"#9ca3af\"/><line x1=\"172\" y1=\"125\" x2=\"116\" y2=\"181\" stroke=\"#ea580c\" stroke-width=\"4\"/><line x1=\"116\" y1=\"181\" x2=\"60\" y2=\"125\" stroke=\"#9ca3af\"/><line x1=\"60\" y1=\"125\" x2=\"116\" y2=\"69\" stroke=\"#ea580c\" stroke-width=\"4\"/><circle cx=\"116\" cy=\"69\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"116\" y=\"74\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">2</text><text x=\"116\" y=\"47\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 1</text><circle cx=\"172\" cy=\"125\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"172\" y=\"130\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">4</text><text x=\"204\" y=\"130\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 2</text><circle cx=\"116\" cy=\"181\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"116\" y=\"186\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"116\" y=\"213\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 3</text><circle cx=\"60\" cy=\"125\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"60\" y=\"130\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">3</text><text x=\"28\" y=\"130\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">pos 4</text><text x=\"116\" y=\"236\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">marks at 2 and 4</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"236\" y=\"62\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">24 shuffles of 1, 2, 3, 4 split as</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><rect x=\"238\" y=\"80\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"252\" y=\"80\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"238\" y=\"94\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"252\" y=\"94\" width=\"14\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#111216\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"274\" y=\"98\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">2 copies × 2 tableaux = 4</text><text x=\"236\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">+ extra shapes, k = 1, 2, 3:</text><text x=\"236\" y=\"162\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">4 + 12 + 4 = 20</text><text x=\"236\" y=\"198\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">4 + 20 = 24</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><text x=\"236\" y=\"232\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">wanted: a mark-keeping matching</text></g></svg>",
-"svg_alt": "A circle showing 2413 with circular drops at positions 2 and 4, beside the split 24 = 4 + 20 of the shuffles of four numbers in the cyclic descent identity.",
-"takeaway": "A bijection would explain why the identity holds, not just that it does, and could lead to circular versions of other tableau results."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-014-problem.mp4",
+"poster": "problems/videos/opac-014-problem.jpg"
 }
 },
 "cite": {
@@ -1809,40 +1045,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": "First recorded in the OPAC post"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-015.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-015.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -1853,30 +1056,12 @@ window.PROBLEMS = [
 "statement": "Problem. Find a bijective proof of the Gessel–Reutenauer identity (†) $$\\sum_{\\pi\\in C_\\mu}\\mathbf x^{\\operatorname{Des}(\\pi)}=\\sum_{\\lambda\\vdash n}m_{\\lambda,\\mu}\\sum_{T\\in\\operatorname{SYT}(\\lambda)}\\mathbf x^{\\operatorname{Des}(T)},$$ and, ideally, an analogue for cyclic descent extensions on conjugacy classes.",
 "source": "OPAC post (R. M. Adin, Y. Roichman), 6 Oct 2019, OPAC-015",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Follow the loops",
-"text": "In a shuffle, follow each number to the place it is sent until you come back. For $231$: $1\\to2\\to3\\to1$, one loop of length $3$."
-},
-{
-"title": "Families",
-"text": "Shuffles with the same loop lengths form a family. The loop-of-three family in $S_3$ is $231$ and $312$."
-},
-{
-"title": "Drops",
-"text": "$231$ drops at position 2 ($3>1$); $312$ drops at position 1 ($3>1$)."
-},
-{
-"title": "Tableaux with the same drops",
-"text": "The two tableaux of shape $(2,1)$ have marks at 2 and at 1. A formula of Gessel and Reutenauer says such counts always match, family by family."
 }
-],
-"question": "Can we find an explicit one-to-one matching between each family of shuffles and copies of tableaux that keeps the drops the same, in a line and around a circle?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">The two 3-cycles and the two tableaux of shape (2,1)</text><circle cx=\"50\" cy=\"80\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"50\" y=\"85\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">2</text><circle cx=\"86\" cy=\"80\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"86\" y=\"85\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">3</text><circle cx=\"122\" cy=\"80\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"122\" y=\"85\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">1</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><line x1=\"100\" y1=\"104\" x2=\"104\" y2=\"104\" stroke=\"#ea580c\" stroke-width=\"2\"/><polygon points=\"110,104 104,107 104,101\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><text x=\"86\" y=\"128\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">drop at 2</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><circle cx=\"50\" cy=\"180\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"50\" y=\"185\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">3</text><circle cx=\"86\" cy=\"180\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"86\" y=\"185\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">1</text><circle cx=\"122\" cy=\"180\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"122\" y=\"185\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">2</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><line x1=\"64\" y1=\"204\" x2=\"68\" y2=\"204\" stroke=\"#ea580c\" stroke-width=\"2\"/><polygon points=\"74,204 68,207 68,201\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><text x=\"86\" y=\"228\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">drop at 1</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><rect x=\"330\" y=\"58\" width=\"30\" height=\"30\" fill=\"#e0e7ff\" stroke=\"#111216\"/><text x=\"345\" y=\"78\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">1</text><rect x=\"360\" y=\"58\" width=\"30\" height=\"30\" fill=\"#e0e7ff\" stroke=\"#111216\"/><text x=\"375\" y=\"78\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">2</text><rect x=\"330\" y=\"88\" width=\"30\" height=\"30\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"345\" y=\"108\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">3</text><text x=\"430\" y=\"93\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">mark at 2</text><line x1=\"170\" y1=\"80\" x2=\"318\" y2=\"80\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><rect x=\"330\" y=\"158\" width=\"30\" height=\"30\" fill=\"#e0e7ff\" stroke=\"#111216\"/><text x=\"345\" y=\"178\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">1</text><rect x=\"360\" y=\"158\" width=\"30\" height=\"30\" fill=\"#e0e7ff\" stroke=\"#111216\"/><text x=\"375\" y=\"178\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">3</text><rect x=\"330\" y=\"188\" width=\"30\" height=\"30\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"345\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">2</text><text x=\"430\" y=\"193\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">mark at 1</text><line x1=\"170\" y1=\"180\" x2=\"318\" y2=\"180\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><text x=\"240\" y=\"248\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">same marks, matched one-to-one</text></g></svg>",
-"svg_alt": "The 3-cycles 231 and 312, with drops at positions 2 and 1, linked to the tableaux 12/3 and 13/2 with marks at 2 and 1.",
-"takeaway": "The multiplicities involved are tied to Thrall's long-standing problem on higher Lie characters, so a bijection would shed light on it."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-015-problem.mp4",
+"poster": "problems/videos/opac-015-problem.jpg"
 }
 },
 "cite": {
@@ -1913,35 +1098,11 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-016.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-016.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Conditional Lean checkpoint",
 "meta": "135 modules · four hypotheses still unproved",
 "href": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/opac/opac-016",
 "state": "progress",
 "kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
 "also": []
 }
 ],
@@ -1955,30 +1116,12 @@ window.PROBLEMS = [
 "statement": "Question. For which partitions $\\mu\\vdash n$ is the sequence $\\{m_{(n-k,1^k),\\mu}\\}_{k=0}^{n-1}$ unimodal? It is known for $\\mu=(n)$, and Hegedüs and Roichman conjectured unimodality for every rectangular $\\mu=(r^s)$ (verified for $r\\le40$, $s\\le5$).",
 "source": "OPAC post, 6 Oct 2019, OPAC-016; Hegedüs–Roichman arXiv:1909.04460v1, Conj. 6.11",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Valley shuffles",
-"text": "A valley shuffle goes down to $1$ and then goes up, like $4123$ or $4312$. Either side may be empty, so $1234$ counts too."
-},
-{
-"title": "Pick a family",
-"text": "Fix the loop lengths, for example all shuffles of $1,2,3,4$ that form a single loop of length $4$. There are six of them."
-},
-{
-"title": "Count by position",
-"text": "Only $4123$ and $4312$ are valleys. Sorted by where $1$ sits (positions 1 to 4), the counts are $0, 1, 1, 0$."
-},
-{
-"title": "Hill-shaped?",
-"text": "For the $S_5$ family with loops of lengths 4 and 1, the counts are $0, 1, 2, 1, 0$. They rise and then fall, like a single hill."
 }
-],
-"question": "For every choice of loop lengths, do the valley counts always rise and then fall, forming a single hill (ties allowed)?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Valley shuffles, sorted by where 1 sits</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><line x1=\"30\" y1=\"190\" x2=\"200\" y2=\"190\" stroke=\"#111216\"/><text x=\"54\" y=\"182\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">0</text><text x=\"54\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">1</text><rect x=\"80\" y=\"145\" width=\"28\" height=\"45\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"94\" y=\"137\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"94\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">2</text><rect x=\"120\" y=\"145\" width=\"28\" height=\"45\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"134\" y=\"137\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"134\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">3</text><text x=\"174\" y=\"182\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">0</text><text x=\"174\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">4</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"114\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">one 4-cycle</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"114\" y=\"238\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">valleys: 4123, 4312</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><line x1=\"260\" y1=\"190\" x2=\"470\" y2=\"190\" stroke=\"#111216\"/><text x=\"284\" y=\"182\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">0</text><text x=\"284\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">1</text><rect x=\"310\" y=\"145\" width=\"28\" height=\"45\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"324\" y=\"137\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"324\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">2</text><rect x=\"350\" y=\"100\" width=\"28\" height=\"90\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"364\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">2</text><text x=\"364\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">3</text><rect x=\"390\" y=\"145\" width=\"28\" height=\"45\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"404\" y=\"137\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"404\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">4</text><text x=\"444\" y=\"182\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">0</text><text x=\"444\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">5</text><text x=\"364\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">S₅, loops 4 and 1</text><text x=\"364\" y=\"238\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">rises, then falls</text><text x=\"240\" y=\"256\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">position of 1 (bottom axis)</text></g></svg>",
-"svg_alt": "Two bar charts of valley-shuffle counts by the position of 1: 0, 1, 1, 0 for 4-cycles and 0, 1, 2, 1, 0 for cycle type (4,1) in S5.",
-"takeaway": "These counts are hook multiplicities in higher Lie characters, and a single-peaked shape would hint at an underlying algebraic structure."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-016-problem.mp4",
+"poster": "problems/videos/opac-016-problem.jpg"
 }
 },
 "cite": {
@@ -2013,40 +1156,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": "First recorded in the OPAC post"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-017.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-017.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -2057,30 +1167,12 @@ window.PROBLEMS = [
 "statement": "Problem. Find an explicit combinatorial description of the cyclic extension of $\\operatorname{Des}$ on a conjugacy class $C_\\mu$ of $\\mathfrak S_n$, whenever such an extension exists.",
 "source": "OPAC post (R. M. Adin, Y. Roichman), 6 Oct 2019, OPAC-017",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Marks for drops",
-"text": "Mark each position where a shuffle drops: $321$ drops at 1 and 2, $132$ at 2, and $213$ at 1."
-},
-{
-"title": "One extra mark",
-"text": "Position $3$ is the wrap-around from the end. We may add it as a mark, but must not mark everything or nothing."
-},
-{
-"title": "Make it rotate",
-"text": "For the three swaps, add mark $3$ to $132$ and $213$. The sets become $\\{1,2\\}, \\{2,3\\}, \\{1,3\\}$, and adding $1$ to every mark (with $3$ wrapping to $1$) cycles through them."
-},
-{
-"title": "Which families?",
-"text": "It is known exactly which families of shuffles (same loop lengths) allow such a rotation. What is missing is a clear general recipe for where the extra marks go."
 }
-],
-"question": "For every family of shuffles that admits it, is there an explicit recipe for the extra wrap-around marks that makes the patterns rotate?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Swaps in S₃: add one mark so the patterns rotate</text><rect x=\"185\" y=\"42\" width=\"110\" height=\"56\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" rx=\"10\"/><text x=\"240\" y=\"66\" font-family=\"Inter, sans-serif\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">321</text><text x=\"240\" y=\"88\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">{1, 2}</text><rect x=\"325\" y=\"162\" width=\"110\" height=\"56\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" rx=\"10\"/><text x=\"380\" y=\"186\" font-family=\"Inter, sans-serif\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">132</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"380\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">{2, 3}</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><rect x=\"45\" y=\"162\" width=\"110\" height=\"56\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" rx=\"10\"/><text x=\"100\" y=\"186\" font-family=\"Inter, sans-serif\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">213</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"100\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">{1, 3}</text><line x1=\"298\" y1=\"90\" x2=\"345.7\" y2=\"150.5\" stroke=\"#16a34a\" stroke-width=\"2\"/><polygon points=\"350,156 342.9,152.7 348.4,148.3\" fill=\"#16a34a\" stroke=\"#16a34a\" stroke-width=\"1\"/><line x1=\"320\" y1=\"212\" x2=\"167\" y2=\"212\" stroke=\"#16a34a\" stroke-width=\"2\"/><polygon points=\"160,212 167,208.5 167,215.5\" fill=\"#16a34a\" stroke=\"#16a34a\" stroke-width=\"1\"/><line x1=\"118\" y1=\"156\" x2=\"178.9\" y2=\"98.8\" stroke=\"#16a34a\" stroke-width=\"2\"/><polygon points=\"184,94 181.3,101.3 176.5,96.2\" fill=\"#16a34a\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"345\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">+1</text><text x=\"240\" y=\"232\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">+1</text><text x=\"128\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">+1</text><text x=\"240\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">mark 3 added</text><text x=\"240\" y=\"158\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">for 132 and 213</text><text x=\"240\" y=\"254\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">each set shifted by 1 (3 wraps to 1) gives the next</text></g></svg>",
-"svg_alt": "Three boxes, 321 with marks {1,2}, 132 with {2,3} and 213 with {1,3}, joined by +1 arrows in a cycle.",
-"takeaway": "Existence is proved abstractly; an explicit rule would make the circular symmetry concrete and usable."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-017-problem.mp4",
+"poster": "problems/videos/opac-017-problem.jpg"
 }
 },
 "cite": {
@@ -2117,30 +1209,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-018.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-018.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Li",
 "meta": "SSRN preprint · 2026",
 "href": "https://doi.org/10.2139/ssrn.7413938",
@@ -2160,30 +1228,6 @@ window.PROBLEMS = [
 "source": "OPAC post (S. Hopkins), 13 Oct 2019, OPAC-018",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Arrows called roots",
-"text": "A root system is a very symmetric set of arrows. The simplest interesting one has six equal arrows, $60^\\circ$ apart, whose tips form a hexagon."
-},
-{
-"title": "Cast a shadow",
-"text": "Shine light straight down onto a line through one of the arrows. The hexagon's shadow runs from the tip $-\\alpha$ to the tip $\\alpha$; the other tips land at $\\pm\\alpha/2$."
-},
-{
-"title": "Compare with the line's own roots",
-"text": "Only two arrows lie on that line, $\\pm\\alpha$, and they already cover the shadow. The stretch factor needed is $1$."
-},
-{
-"title": "The general bound",
-"text": "In bigger systems you may need to stretch; one example in $D_4$ needs $3/2$. It is known the factor is always below $2$, but only by checking every type separately."
-}
-],
-"question": "Is there a single, type-free reason why the shadow of a root system never needs a stretch of 2 or more to be covered?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Six roots of A₂ and their shadow on one root&#x27;s line</text><polygon points=\"210,112 170,42.7 90,42.7 50,112 90,181.3 170,181.3\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><line x1=\"210\" y1=\"112\" x2=\"210\" y2=\"222\" stroke=\"#9ca3af\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"170\" y1=\"42.7\" x2=\"170\" y2=\"222\" stroke=\"#9ca3af\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"90\" y1=\"42.7\" x2=\"90\" y2=\"222\" stroke=\"#9ca3af\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"50\" y1=\"112\" x2=\"50\" y2=\"222\" stroke=\"#9ca3af\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"90\" y1=\"181.3\" x2=\"90\" y2=\"222\" stroke=\"#9ca3af\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"170\" y1=\"181.3\" x2=\"170\" y2=\"222\" stroke=\"#9ca3af\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><line x1=\"130\" y1=\"112\" x2=\"203\" y2=\"112\" stroke=\"#111216\" stroke-width=\"1.6\"/><polygon points=\"210,112 203,115.5 203,108.5\" fill=\"#111216\" stroke=\"#111216\" stroke-width=\"1\"/><line x1=\"130\" y1=\"112\" x2=\"166.5\" y2=\"48.8\" stroke=\"#111216\" stroke-width=\"1.6\"/><polygon points=\"170,42.7 169.5,50.5 163.5,47\" fill=\"#111216\" stroke=\"#111216\" stroke-width=\"1\"/><line x1=\"130\" y1=\"112\" x2=\"93.5\" y2=\"48.8\" stroke=\"#111216\" stroke-width=\"1.6\"/><polygon points=\"90,42.7 96.5,47 90.5,50.5\" fill=\"#111216\" stroke=\"#111216\" stroke-width=\"1\"/><line x1=\"130\" y1=\"112\" x2=\"57\" y2=\"112\" stroke=\"#111216\" stroke-width=\"1.6\"/><polygon points=\"50,112 57,108.5 57,115.5\" fill=\"#111216\" stroke=\"#111216\" stroke-width=\"1\"/><line x1=\"130\" y1=\"112\" x2=\"93.5\" y2=\"175.2\" stroke=\"#111216\" stroke-width=\"1.6\"/><polygon points=\"90,181.3 90.5,173.5 96.5,177\" fill=\"#111216\" stroke=\"#111216\" stroke-width=\"1\"/><line x1=\"130\" y1=\"112\" x2=\"166.5\" y2=\"175.2\" stroke=\"#111216\" stroke-width=\"1.6\"/><polygon points=\"170,181.3 163.5,177 169.5,173.5\" fill=\"#111216\" stroke=\"#111216\" stroke-width=\"1\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><line x1=\"30\" y1=\"222\" x2=\"240\" y2=\"222\" stroke=\"#9ca3af\"/><line x1=\"50\" y1=\"222\" x2=\"210\" y2=\"222\" stroke=\"#ea580c\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"222\" r=\"6\" fill=\"#2f3bff\" stroke=\"#2f3bff\"/><circle cx=\"210\" cy=\"222\" r=\"6\" fill=\"#2f3bff\" stroke=\"#2f3bff\"/><text x=\"50\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">−α</text><text x=\"210\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">α</text><text x=\"90\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">−α/2</text><text x=\"170\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">α/2</text><text x=\"262\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">shadow (orange): from −α to α</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"262\" y=\"100\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">roots on the line: −α and α</text><text x=\"262\" y=\"130\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">stretch needed: 1</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><text x=\"262\" y=\"160\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">an example in D₄ needs 3/2</text><text x=\"262\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">theorem: always below 2</text></g></svg>",
-"svg_alt": "A hexagon of six root arrows projected straight down onto a horizontal line, where the shadow runs exactly from −α to α.",
-"takeaway": "The bound is used in chip-firing on root systems, and a uniform proof would explain it rather than just verify it."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -2191,30 +1235,17 @@ window.PROBLEMS = [
 "source": "SSRN preprint 7413938 (doi:10.2139/ssrn.7413938), abstract page",
 "checked": true,
 "caveat": "Unrefereed preprint; the author reports a Lean 4 formalisation."
-},
-"illustrated": {
-"steps": [
-{
-"title": "One argument for all",
-"text": "Alex Chengyu Li proved the bound below $2$ with a single argument that works for every root system, instead of checking the types one by one."
-},
-{
-"title": "A rule per arrow",
-"text": "Take each arrow $\\beta$ that does not lie in the smaller space and look at its shadow. Li shows the stretch that shadow needs is at most $2\\times(\\text{shadow length}/\\text{arrow length})^2$."
-},
-{
-"title": "The hexagon check",
-"text": "In the hexagon, the arrow $\\beta$ at $60^\\circ$ to the line casts a shadow half as long as itself. The rule gives $2\\times(1/2)^2=1/2$, and indeed the shadow $\\alpha/2$ needs a stretch of exactly $1/2$."
-},
-{
-"title": "Why it stays below 2",
-"text": "An arrow outside the space always loses length when projected, so the ratio is below $1$ and the bound is below $2$. With finitely many arrows the largest stretch is below $2$ too; Weyl-group symmetry and integrality make the estimate work in every type."
 }
-],
-"answer": "Yes: one type-free argument shows that the shadow of a root system never needs a stretch of $2$ or more to be covered.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">One arrow at a time: the hexagon A₂</text><line x1=\"30\" y1=\"130\" x2=\"240\" y2=\"130\" stroke=\"#9ca3af\" stroke-dasharray=\"5 4\"/><text x=\"236\" y=\"150\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">line U</text><line x1=\"130\" y1=\"130\" x2=\"210.0\" y2=\"130.0\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle cx=\"210.0\" cy=\"130.0\" r=\"4\" fill=\"#ffffff\" stroke=\"#2f3bff\"/><line x1=\"130\" y1=\"130\" x2=\"170.0\" y2=\"60.7\" stroke=\"#111216\" stroke-width=\"2\"/><circle cx=\"170.0\" cy=\"60.7\" r=\"4\" fill=\"#ffffff\" stroke=\"#111216\"/><line x1=\"130\" y1=\"130\" x2=\"90.0\" y2=\"60.7\" stroke=\"#111216\" stroke-width=\"2\"/><circle cx=\"90.0\" cy=\"60.7\" r=\"4\" fill=\"#ffffff\" stroke=\"#111216\"/><line x1=\"130\" y1=\"130\" x2=\"50.0\" y2=\"130.0\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle cx=\"50.0\" cy=\"130.0\" r=\"4\" fill=\"#ffffff\" stroke=\"#2f3bff\"/><line x1=\"130\" y1=\"130\" x2=\"90.0\" y2=\"199.3\" stroke=\"#111216\" stroke-width=\"2\"/><circle cx=\"90.0\" cy=\"199.3\" r=\"4\" fill=\"#ffffff\" stroke=\"#111216\"/><line x1=\"130\" y1=\"130\" x2=\"170.0\" y2=\"199.3\" stroke=\"#111216\" stroke-width=\"2\"/><circle cx=\"170.0\" cy=\"199.3\" r=\"4\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"214.0\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">α</text><text x=\"184.0\" y=\"58.7\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">β</text></g><g data-step=\"2\"><text x=\"355\" y=\"60\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">stretch needed for β</text><text x=\"355\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">≤ 2 × (shadow ÷ length)²</text></g><g data-step=\"3\"><line x1=\"170.0\" y1=\"60.7\" x2=\"170.0\" y2=\"130\" stroke=\"#9ca3af\" stroke-dasharray=\"4 3\"/><line x1=\"130\" y1=\"130\" x2=\"170.0\" y2=\"130\" stroke=\"#ea580c\" stroke-width=\"5\"/><text x=\"170.0\" y=\"150\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">α/2</text><text x=\"355\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">shadow of β is half as long:</text><text x=\"355\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">2 × (1/2)² = 1/2, and α/2</text><text x=\"355\" y=\"160\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">needs a stretch of exactly 1/2</text></g><g data-step=\"4\"><text x=\"355\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">off-line arrows always shrink,</text><text x=\"355\" y=\"220\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">so every bound is below 2</text><text x=\"240\" y=\"252\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">finitely many arrows, so κ(Φ, U) stays below 2, with no list of types</text></g></svg>",
-"svg_alt": "The six roots of A₂ with a horizontal line through α; the root β at 60 degrees casts a shadow α/2, matching the bound 2 × (1/2)² = 1/2."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-018-problem.mp4",
+"poster": "problems/videos/opac-018-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-018-solution.mp4",
+"poster": "problems/videos/opac-018-solution.jpg"
 }
 },
 "cite": {
@@ -2257,40 +1288,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": "First recorded in the OPAC post"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-019.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-019.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -2301,30 +1299,12 @@ window.PROBLEMS = [
 "statement": "Problem. Give a root-system-theoretic interpretation of $\\kappa(\\Phi,U)$ or of $\\kappa(\\Phi)$, for example in terms of standard invariants such as the rank, the Coxeter number, the degrees or the index of connection of $\\Phi$.",
 "source": "OPAC post (S. Hopkins), 13 Oct 2019, OPAC-019",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Shadows of root shapes",
-"text": "Take the shape spanned by the tips of a root system and project it onto a smaller space spanned by some of its roots."
-},
-{
-"title": "Measure the stretch",
-"text": "Ask how much the smaller space's own root shape must be enlarged to cover that shadow. The answer is always between $1$ and $2$; one $D_4$ example gives $3/2$."
-},
-{
-"title": "Keep the biggest",
-"text": "The largest stretch over all such spaces is called $\\kappa$. For the exceptional system $E_8$ it is $59/30$."
-},
-{
-"title": "A suspicious number",
-"text": "For $E_8$, $2-59/30=1/30$, and $30$ is $E_8$'s Coxeter number, a classic measure of its symmetry."
 }
-],
-"question": "Can the largest stretch factor, or the stretch for each projection, be predicted from the standard numbers that describe a root system's symmetry?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Stretch factors live between 1 and 2</text><line x1=\"60\" y1=\"150\" x2=\"420\" y2=\"150\" stroke=\"#111216\" stroke-width=\"2\"/><line x1=\"60\" y1=\"142\" x2=\"60\" y2=\"158\" stroke=\"#111216\" stroke-width=\"2\"/><text x=\"60\" y=\"178\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">1</text><line x1=\"240\" y1=\"142\" x2=\"240\" y2=\"158\" stroke=\"#111216\" stroke-width=\"2\"/><text x=\"240\" y=\"178\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">3/2</text><line x1=\"420\" y1=\"142\" x2=\"420\" y2=\"158\" stroke=\"#111216\" stroke-width=\"2\"/><text x=\"420\" y=\"178\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">2</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><circle cx=\"240\" cy=\"150\" r=\"7\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"240\" y=\"110\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">D₄, one projection</text><line x1=\"240\" y1=\"116\" x2=\"240\" y2=\"140\" stroke=\"#2f3bff\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><circle cx=\"408\" cy=\"150\" r=\"7\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"402\" y=\"88\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">E₈ largest: 59/30</text><line x1=\"408\" y1=\"94\" x2=\"408\" y2=\"140\" stroke=\"#ea580c\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><line x1=\"408\" y1=\"194\" x2=\"420\" y2=\"194\" stroke=\"#16a34a\" stroke-width=\"3\"/><text x=\"420\" y=\"216\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">gap 1/30</text><text x=\"240\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">E₈&#x27;s Coxeter number is 30. Coincidence?</text></g></svg>",
-"svg_alt": "A ruler from 1 to 2 marking 3/2 for a D4 projection and 59/30 for E8, with the gap 1/30 to 2.",
-"takeaway": "A conceptual formula would turn a table of computed values into a structural fact about root systems."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-019-problem.mp4",
+"poster": "problems/videos/opac-019-problem.jpg"
 }
 },
 "cite": {
@@ -2359,40 +1339,7 @@ window.PROBLEMS = [
 "checked": false,
 "note": "An older question; the OPAC post traces it to Aitken and Littlewood"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-020.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-020.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -2403,30 +1350,12 @@ window.PROBLEMS = [
 "statement": "Problem (the restriction problem). Find a combinatorial description of the decomposition of $W^\\lambda$ into irreducible $\\mathfrak S_n$-modules, i.e. a set of combinatorial objects, depending on $\\lambda$ and $\\mu$, counted by the restriction coefficient $A_{\\lambda,\\mu}$ (a manifestly nonnegative formula, for all $\\lambda$ and $\\mu\\vdash n$).",
 "source": "OPAC post (M. Zabrocki), 17 Nov 2019, OPAC-020",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Symmetry pieces",
-"text": "Some spaces can be changed by any reversible change of coordinates and still form one unbreakable piece. The plane with coordinates $x$ and $y$ is the simplest example."
-},
-{
-"title": "Allow only shuffles",
-"text": "Now only allow shuffling the coordinates, here just swapping $x$ and $y$. With fewer moves, the space may break into smaller pieces."
-},
-{
-"title": "The plane splits",
-"text": "Under the swap, the direction $x+y$ stays fixed and $x-y$ flips sign. So the plane is one 'do nothing' piece plus one 'flip sign' piece."
-},
-{
-"title": "The general question",
-"text": "For every bigger space of this kind, we can compute how many copies of each shuffle-piece appear, but only by formulas with subtractions."
 }
-],
-"question": "Can we count how many copies of each basic shuffle-piece appear by listing concrete objects, without any subtraction?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Swapping x and y on the plane</text><line x1=\"40\" y1=\"135\" x2=\"260\" y2=\"135\" stroke=\"#9ca3af\" stroke-width=\"1.2\"/><line x1=\"150\" y1=\"240\" x2=\"150\" y2=\"30\" stroke=\"#9ca3af\" stroke-width=\"1.2\"/><text x=\"266\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">x</text><text x=\"156\" y=\"39\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">y</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><line x1=\"55\" y1=\"230\" x2=\"245\" y2=\"40\" stroke=\"#9ca3af\" stroke-dasharray=\"4 4\"/><text x=\"230\" y=\"35\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">mirror</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><line x1=\"150\" y1=\"135\" x2=\"198.9\" y2=\"86.1\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"206,79 202.5,89.6 195.4,82.5\" fill=\"#16a34a\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"212\" y=\"95\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">x + y</text><line x1=\"150\" y1=\"135\" x2=\"198.9\" y2=\"183.9\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"206,191 195.4,187.5 202.5,180.4\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><text x=\"212\" y=\"195\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">x − y</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><line x1=\"150\" y1=\"135\" x2=\"100.4\" y2=\"85.4\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><polygon points=\"94,79 103.5,82.2 97.2,88.5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"1\"/><text x=\"88\" y=\"73\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"end\">after swap</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"290\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">x + y stays put</text><text x=\"290\" y=\"100\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">→ 1 copy of &#x27;do nothing&#x27;</text><text x=\"290\" y=\"128\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">x − y flips sign</text><text x=\"290\" y=\"156\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">→ 1 copy of &#x27;flip sign&#x27;</text><text x=\"290\" y=\"184\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">so the plane splits</text><text x=\"290\" y=\"212\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">into these two pieces</text></g></svg>",
-"svg_alt": "A plane with the mirror line y = x; the arrow x + y stays fixed and the arrow x − y flips to the opposite direction under the swap.",
-"takeaway": "The restriction problem is a famous open question linking the two most important families of representations in algebraic combinatorics."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-020-problem.mp4",
+"poster": "problems/videos/opac-020-problem.jpg"
 }
 },
 "cite": {
@@ -2463,22 +1392,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-021.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-021.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Localized Greene theorem in Lean 4",
 "meta": "Lean 4 project · builds on OPAC-022",
 "href": "https://github.com/SimonRJ/opac-021",
@@ -2507,30 +1420,6 @@ window.PROBLEMS = [
 "source": "OPAC post (J. B. Lewis), 24 Nov 2019, OPAC-021",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Score by rises",
-"text": "Pick some numbers of a shuffle, keeping their order. Score $1$ for the first and $1$ for every step up. In $2413$, taking all four gives $1+2=3$; splitting into $24$ and $13$ gives $2+2=4$."
-},
-{
-"title": "Score by blocks",
-"text": "Cut the shuffle into consecutive blocks and add up the longest downhill run in each. For $2413$: no cut gives $2$, $241|3$ gives $3$, $2|41|3$ gives $4$."
-},
-{
-"title": "Record the gains",
-"text": "Allowing one more subsequence gains $3$, then $1$. Allowing one more block gains $2$, $1$, $1$."
-},
-{
-"title": "Mirror pictures",
-"text": "Draw the gains as rows of boxes: $(3,1)$ and $(2,1,1)$. One is the other flipped across its diagonal. A known proof uses ball-and-box models; a direct one is wanted."
-}
-],
-"question": "Can we prove directly, just by reasoning about shuffles, that the rise gains and the block gains always form mirror-image box diagrams?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Two ways to score the shuffle 2 4 1 3</text><text x=\"120\" y=\"50\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" font-weight=\"600\">rises (k subsequences)</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"360\" y=\"50\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" font-weight=\"600\">blocks (k pieces)</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><text x=\"30\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">k=1: 2 4 1 3</text><text x=\"225\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"end\">1 + 2 ups = 3</text><text x=\"30\" y=\"104\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">k=2: 24 and 13</text><text x=\"225\" y=\"104\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"end\">2 + 2 = 4</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"258\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">k=1: 2413</text><text x=\"465\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"end\">2</text><text x=\"258\" y=\"104\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">k=2: 241 | 3</text><text x=\"465\" y=\"104\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"end\">2 + 1 = 3</text><text x=\"258\" y=\"128\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">k=3: 2 | 41 | 3</text><text x=\"465\" y=\"128\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"end\">1 + 2 + 1 = 4</text><line x1=\"240\" y1=\"40\" x2=\"240\" y2=\"150\" stroke=\"#9ca3af\" stroke-width=\"1\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"120\" y=\"168\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">gains 3, 1</text><text x=\"360\" y=\"168\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">gains 2, 1, 1</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><rect x=\"84\" y=\"180\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"102\" y=\"180\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"120\" y=\"180\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"84\" y=\"198\" width=\"18\" height=\"18\" fill=\"#e0e7ff\" stroke=\"#111216\"/><rect x=\"342\" y=\"180\" width=\"18\" height=\"18\" fill=\"#ffedd5\" stroke=\"#111216\"/><rect x=\"360\" y=\"180\" width=\"18\" height=\"18\" fill=\"#ffedd5\" stroke=\"#111216\"/><rect x=\"342\" y=\"198\" width=\"18\" height=\"18\" fill=\"#ffedd5\" stroke=\"#111216\"/><rect x=\"342\" y=\"216\" width=\"18\" height=\"18\" fill=\"#ffedd5\" stroke=\"#111216\"/><text x=\"240\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">flip rows</text><text x=\"240\" y=\"222\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">↔ columns</text></g></svg>",
-"svg_alt": "Scores of 2413 by rises (3, then 4) and by blocks (2, 3, 4), with the gains drawn as Young diagrams (3,1) and (2,1,1), mirror images of each other.",
-"takeaway": "A direct proof would show this local version of Greene's classical theorem is a genuine part of permutation combinatorics."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -2540,30 +1429,17 @@ window.PROBLEMS = [
 "source": "arXiv:2101.11078, Theorem 2.1 and Corollary 7.1",
 "checked": true,
 "caveat": "Unrefereed preprint; no journal version is listed on arXiv."
-},
-"illustrated": {
-"steps": [
-{
-"title": "The answer",
-"text": "Yes. Frank Lu proved a broader duality theorem for ordered sets, and the localized Greene theorem follows as a special case, with no balls or boxes."
-},
-{
-"title": "Turn it into pipes",
-"text": "Each entry of the shuffle becomes part of a network from a start $s$ to an end $t$. Sending $v$ units of flow as cheaply as possible traces $v$ subsequences; for $2413$, two units trace $24$ and $13$, scoring $A'_2=4$."
-},
-{
-"title": "Prices on the nodes",
-"text": "The flow algorithm also keeps prices on the nodes, and these describe ways to cut the shuffle into blocks. They show that $A'_v+D'_p\\le n+vp$ always, with equality at each stage of the algorithm."
-},
-{
-"title": "Mirror images",
-"text": "For $2413$, $A'_1+D'_1=3+2=5=4+1\\cdot1$. Those equalities line up the rise gains $(3,1)$ with the block gains $(2,1,1)$, so one diagram is the other flipped."
 }
-],
-"answer": "Yes: a direct network-flow proof shows that the rise gains and the block gains always form mirror-image box diagrams.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">Lu’s proof: a network of pipes</text><rect x=\"30\" y=\"44\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"46\" y=\"44\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"62\" y=\"44\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"30\" y=\"60\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"103\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"16\" fill=\"#111216\" text-anchor=\"middle\">↔</text><rect x=\"130\" y=\"44\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"146\" y=\"44\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"130\" y=\"60\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><rect x=\"130\" y=\"76\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><text x=\"100\" y=\"116\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">gains (3,1) and (2,1,1)</text></g><g data-step=\"2\"><circle cx=\"60\" cy=\"170\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\"/><circle cx=\"140\" cy=\"170\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"220\" cy=\"170\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"300\" cy=\"170\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"380\" cy=\"170\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\"/><circle cx=\"440\" cy=\"170\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"60\" y=\"175\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">s</text><text x=\"140\" y=\"175\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">2</text><text x=\"220\" y=\"175\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">4</text><text x=\"300\" y=\"175\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"380\" y=\"175\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">3</text><text x=\"440\" y=\"175\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">t</text><path d=\"M72 165 Q100 150 128 165\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M152 165 Q180 140 208 165\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M232 164 Q336 96 430 163\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M72 176 Q186 232 288 177\" fill=\"none\" stroke=\"#2f3bff\" stroke-width=\"2\"/><path d=\"M312 176 Q340 200 368 176\" fill=\"none\" stroke=\"#2f3bff\" stroke-width=\"2\"/><path d=\"M392 176 Q414 192 430 177\" fill=\"none\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text x=\"240\" y=\"230\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">2 units of flow trace 24 and 13:  A′₂ = 2 + 2 = 4</text></g><g data-step=\"3\"><text x=\"340\" y=\"56\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">always  A′ᵥ + D′ₚ ≤ n + v·p</text><text x=\"340\" y=\"76\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">node prices record block cuts</text></g><g data-step=\"4\"><text x=\"340\" y=\"104\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"middle\">2413:  3 + 2 = 5 = 4 + 1·1</text><text x=\"240\" y=\"254\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">equality at each stage makes the two diagrams mirror images</text></g></svg>",
-"svg_alt": "The diagrams (3,1) and (2,1,1) side by side, and a network from s to t through the entries 2, 4, 1, 3 with two flow paths tracing 24 and 13."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-021-problem.mp4",
+"poster": "problems/videos/opac-021-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-021-solution.mp4",
+"poster": "problems/videos/opac-021-solution.jpg"
 }
 },
 "cite": {
@@ -2608,22 +1484,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-022.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-022.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Localized Greene–Kleitman invariants in Lean 4",
 "meta": "Lean 4 project · 14 modules",
 "href": "https://github.com/SimonRJ/opac-022",
@@ -2652,30 +1512,6 @@ window.PROBLEMS = [
 "source": "OPAC post, 24 Nov 2019 (OPAC-022)",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "A shuffle as dots",
-"text": "Take the shuffle 2413 and plot each number at its position, with height equal to its value. You get four dots on a grid."
-},
-{
-"title": "Chains climb up-right",
-"text": "A chain is a run of dots, each above and to the right of the one before. Here the longest chain has just $2$ dots, for example 2 then 4."
-},
-{
-"title": "A local rise score",
-"text": "Now read the numbers in order and count the steps that go up: 2 to 4 up, 4 to 1 down, 1 to 3 up. Two rises plus one gives a score of $3$, which beats the chain."
-},
-{
-"title": "Two rules, one wish",
-"text": "The chain count works for any partial order, where some pairs of things simply cannot be compared. The rise score was only known for shuffles."
-}
-],
-"question": "Is there one way of counting chains and antichains in any partial order that gives back both the classic chain scores and the new rise scores of shuffles?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"1\" x=\"130\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Shuffle 2413 as dots</text><line data-step=\"1\" x1=\"60\" y1=\"220\" x2=\"220\" y2=\"220\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"60\" y1=\"220\" x2=\"60\" y2=\"40\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"80\" y=\"240\" font-size=\"13\" fill=\"#5f6670\">1</text><text data-step=\"1\" x=\"48\" y=\"184\" font-size=\"13\" fill=\"#5f6670\">1</text><text data-step=\"1\" x=\"120\" y=\"240\" font-size=\"13\" fill=\"#5f6670\">2</text><text data-step=\"1\" x=\"48\" y=\"144\" font-size=\"13\" fill=\"#5f6670\">2</text><text data-step=\"1\" x=\"160\" y=\"240\" font-size=\"13\" fill=\"#5f6670\">3</text><text data-step=\"1\" x=\"48\" y=\"104\" font-size=\"13\" fill=\"#5f6670\">3</text><text data-step=\"1\" x=\"200\" y=\"240\" font-size=\"13\" fill=\"#5f6670\">4</text><text data-step=\"1\" x=\"48\" y=\"64\" font-size=\"13\" fill=\"#5f6670\">4</text><text data-step=\"1\" x=\"140\" y=\"256\" font-size=\"13\" fill=\"#5f6670\">position</text><line data-step=\"2\" x1=\"80\" y1=\"140\" x2=\"120\" y2=\"60\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"80\" cy=\"140\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"1\" x=\"80\" y=\"145\" font-size=\"14\" fill=\"#111216\">2</text><circle data-step=\"1\" cx=\"120\" cy=\"60\" r=\"13\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"1\" x=\"120\" y=\"65\" font-size=\"14\" fill=\"#111216\">4</text><circle data-step=\"1\" cx=\"160\" cy=\"180\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"160\" y=\"185\" font-size=\"14\" fill=\"#111216\">1</text><circle data-step=\"1\" cx=\"200\" cy=\"100\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"200\" y=\"105\" font-size=\"14\" fill=\"#111216\">3</text><text data-step=\"2\" x=\"365\" y=\"40\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Classic: longest chain</text><text data-step=\"2\" x=\"365\" y=\"62\" font-size=\"13\" fill=\"#5f6670\">(each dot up and right of the last)</text><text data-step=\"2\" x=\"365\" y=\"86\" font-size=\"14\" fill=\"#2f3bff\">2 then 4: length 2</text><text data-step=\"3\" x=\"365\" y=\"132\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Local: count the rises</text><text data-step=\"3\" x=\"290\" y=\"180\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">2</text><text data-step=\"3\" x=\"340\" y=\"180\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">4</text><text data-step=\"3\" x=\"390\" y=\"180\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">1</text><text data-step=\"3\" x=\"440\" y=\"180\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">3</text><text data-step=\"3\" x=\"315\" y=\"158\" font-size=\"13\" fill=\"#16a34a\">up</text><text data-step=\"3\" x=\"365\" y=\"158\" font-size=\"13\" fill=\"#9ca3af\">down</text><text data-step=\"3\" x=\"415\" y=\"158\" font-size=\"13\" fill=\"#16a34a\">up</text><line data-step=\"3\" x1=\"302.0\" y1=\"172.0\" x2=\"328.0\" y2=\"172.0\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"3\" points=\"328.0,172.0 322.0,175.0 322.0,169.0\" fill=\"#16a34a\"/><line data-step=\"3\" x1=\"352.0\" y1=\"172.0\" x2=\"378.0\" y2=\"172.0\" stroke=\"#9ca3af\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"3\" points=\"378.0,172.0 372.0,175.0 372.0,169.0\" fill=\"#9ca3af\"/><line data-step=\"3\" x1=\"402.0\" y1=\"172.0\" x2=\"428.0\" y2=\"172.0\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"3\" points=\"428.0,172.0 422.0,175.0 422.0,169.0\" fill=\"#16a34a\"/><text data-step=\"3\" x=\"365\" y=\"214\" font-size=\"14\" fill=\"#ea580c\">2 rises + 1 = rise score 3</text><text data-step=\"4\" x=\"365\" y=\"238\" font-size=\"13\" fill=\"#5f6670\">Same shuffle, two different scores</text></g></svg>",
-"svg_alt": "The shuffle 2413 drawn as four dots on a grid, with the chain 2 to 4 highlighted, next to the same sequence showing two rises and a rise score of 3.",
-"takeaway": "A shared generalization would show that two duality theorems, one classical and one from box-ball dynamics, are really the same phenomenon."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -2687,30 +1523,17 @@ window.PROBLEMS = [
 "source": "arXiv:2101.11078, Theorem 2.1 and Corollaries 7.1–7.2",
 "checked": true,
 "caveat": "Unrefereed preprint (arXiv v1, January 2021); no journal version is listed."
-},
-"illustrated": {
-"steps": [
-{
-"title": "A second order",
-"text": "Frank Lu adds to a partial order a list saying which pairs may stand next to each other in a run. A run scores its rises plus one."
-},
-{
-"title": "Shuffles are one case",
-"text": "Let every pair link in left-to-right order. For 2413 the best single run is the whole shuffle: $2$ rises plus $1$ gives $3$, and two runs can cover all $4$ dots."
-},
-{
-"title": "The classic case too",
-"text": "Let only comparable pairs link. Then every step of a run is a rise along a chain, so a run's score is its length, and the classic chain counts come back."
-},
-{
-"title": "Flip the diagram",
-"text": "Best scores $3$ then $4$ give rows $3$ and $1$. Flipping gives rows $2,1,1$, the counts from cutting 2413 into pieces and taking falling runs. Lu proves this flip works in every case."
 }
-],
-"answer": "Yes: one framework, a partial order plus a list of which pairs may sit side by side, has a duality theorem that contains both the classic chain scores and the new rise scores.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\" text-anchor=\"middle\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Lu's recipe: an order plus a list of who may stand side by side</text></g><g data-step=\"2\" text-anchor=\"middle\"><rect x=\"20\" y=\"34\" width=\"210\" height=\"136\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text x=\"125\" y=\"56\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Shuffle 2413</text><text x=\"125\" y=\"74\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">all pairs in order may link</text><text x=\"60\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">2</text><text x=\"100\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">4</text><text x=\"140\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">1</text><text x=\"180\" y=\"118\" font-family=\"Inter, sans-serif\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">3</text><line x1=\"67\" y1=\"112\" x2=\"85\" y2=\"112\" stroke=\"#16a34a\" stroke-width=\"2\"/><polygon points=\"93.0,112.0 85.0,116.0 85.0,108.0\" fill=\"#16a34a\"/><line x1=\"107\" y1=\"112\" x2=\"125\" y2=\"112\" stroke=\"#9ca3af\" stroke-width=\"2\"/><polygon points=\"133.0,112.0 125.0,116.0 125.0,108.0\" fill=\"#9ca3af\"/><line x1=\"147\" y1=\"112\" x2=\"165\" y2=\"112\" stroke=\"#16a34a\" stroke-width=\"2\"/><polygon points=\"173.0,112.0 165.0,116.0 165.0,108.0\" fill=\"#16a34a\"/><text x=\"80\" y=\"98\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">up</text><text x=\"120\" y=\"98\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">down</text><text x=\"160\" y=\"98\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">up</text><text x=\"125\" y=\"152\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">best run: 2 rises + 1 = 3</text></g><g data-step=\"3\" text-anchor=\"middle\"><rect x=\"250\" y=\"34\" width=\"210\" height=\"136\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text x=\"355\" y=\"56\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Classic case</text><text x=\"355\" y=\"74\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">only comparable pairs link</text><line x1=\"290\" y1=\"150\" x2=\"290\" y2=\"90\" stroke=\"#2f3bff\" stroke-width=\"3\"/><circle cx=\"290\" cy=\"150\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle cx=\"290\" cy=\"120\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle cx=\"290\" cy=\"90\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"120\" r=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"2\"/><text x=\"400\" y=\"108\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">run = chain</text><text x=\"400\" y=\"128\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">score = length</text><text x=\"400\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">chain of 3: 3</text></g><g data-step=\"4\" text-anchor=\"middle\"><rect x=\"86\" y=\"184\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><rect x=\"102\" y=\"184\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><rect x=\"118\" y=\"184\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><rect x=\"86\" y=\"200\" width=\"16\" height=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><text x=\"110\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">best scores 3, 4: rows 3, 1</text><line x1=\"180\" y1=\"200\" x2=\"282\" y2=\"200\" stroke=\"#111216\" stroke-width=\"2\"/><polygon points=\"290.0,200.0 282.0,204.0 282.0,196.0\" fill=\"#111216\"/><text x=\"235\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">flip</text><rect x=\"354\" y=\"176\" width=\"16\" height=\"16\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1\"/><rect x=\"370\" y=\"176\" width=\"16\" height=\"16\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1\"/><rect x=\"354\" y=\"192\" width=\"16\" height=\"16\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1\"/><rect x=\"354\" y=\"208\" width=\"16\" height=\"16\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1\"/><text x=\"370\" y=\"244\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">dual counts 2, 1, 1</text></g></svg>",
-"svg_alt": "The shuffle 2413 with rises marked and a classic chain both feed the same duality, where the diagram with rows 3 and 1 flips to rows 2, 1, 1."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-022-problem.mp4",
+"poster": "problems/videos/opac-022-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-022-solution.mp4",
+"poster": "problems/videos/opac-022-solution.jpg"
 }
 },
 "cite": {
@@ -2753,40 +1576,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-023.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-023.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -2798,30 +1588,12 @@ window.PROBLEMS = [
 "statement": "Problem. For various representations $V$ (beyond the vector representations of $\\mathrm{GL}$, $\\mathrm{Sp}$ and $\\mathrm{SO}$, where such rules are known), give an explicit construction of a descent function $\\operatorname{Des}:W(n,\\lambda)\\to 2^{[n-1]}$, i.e. one with $\\operatorname{ch}(n,\\lambda)=\\sum_{w\\in W(n,\\lambda)}F_{\\operatorname{Des}(w)}$ for all $n$ and $\\lambda$.",
 "source": "OPAC post, 1 Dec 2019 (OPAC-023)",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Fill a shape",
-"text": "Take a shape with three boxes on top and one below. Fill it with 1 to 4 so numbers increase along rows and down the column. There are exactly three ways."
-},
-{
-"title": "Mark the drops",
-"text": "Mark a number when the next number sits in a lower row. In the filling 1 2 4 over 3, only 2 is marked, because 3 sits below."
-},
-{
-"title": "Marks describe shuffles",
-"text": "The three mark sets $\\{3\\}$, $\\{2\\}$ and $\\{1\\}$ together record exactly how shuffling the copies in a product of $4$ identical pieces acts on that shape's part."
-},
-{
-"title": "Other symmetry groups",
-"text": "For other kinds of symmetry, tableaux are replaced by special words. Good marking rules are known for a few basic cases, but not in general."
 }
-],
-"question": "For any symmetry group and any building block, is there a clear rule for marking positions in the special words so the marks describe how shuffles act?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"1\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">All standard fillings of the shape 3 + 1</text><rect data-step=\"1\" x=\"40\" y=\"50\" width=\"32\" height=\"32\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"56.0\" y=\"71.0\" font-size=\"15\" fill=\"#111216\">1</text><rect data-step=\"1\" x=\"72\" y=\"50\" width=\"32\" height=\"32\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"88.0\" y=\"71.0\" font-size=\"15\" fill=\"#111216\">2</text><rect data-step=\"1\" x=\"104\" y=\"50\" width=\"32\" height=\"32\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"120.0\" y=\"71.0\" font-size=\"15\" fill=\"#111216\">3</text><rect data-step=\"1\" x=\"40\" y=\"82\" width=\"32\" height=\"32\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"56.0\" y=\"103.0\" font-size=\"15\" fill=\"#111216\">4</text><text data-step=\"2\" x=\"88\" y=\"150\" font-size=\"15\" fill=\"#ea580c\" font-weight=\"600\">marks: {3}</text><text data-step=\"2\" x=\"88\" y=\"172\" font-size=\"13\" fill=\"#5f6670\">3 is marked</text><rect data-step=\"1\" x=\"190\" y=\"50\" width=\"32\" height=\"32\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"206.0\" y=\"71.0\" font-size=\"15\" fill=\"#111216\">1</text><rect data-step=\"1\" x=\"222\" y=\"50\" width=\"32\" height=\"32\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"238.0\" y=\"71.0\" font-size=\"15\" fill=\"#111216\">2</text><rect data-step=\"1\" x=\"254\" y=\"50\" width=\"32\" height=\"32\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"270.0\" y=\"71.0\" font-size=\"15\" fill=\"#111216\">4</text><rect data-step=\"1\" x=\"190\" y=\"82\" width=\"32\" height=\"32\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"206.0\" y=\"103.0\" font-size=\"15\" fill=\"#111216\">3</text><text data-step=\"2\" x=\"238\" y=\"150\" font-size=\"15\" fill=\"#ea580c\" font-weight=\"600\">marks: {2}</text><text data-step=\"2\" x=\"238\" y=\"172\" font-size=\"13\" fill=\"#5f6670\">2 is marked</text><rect data-step=\"1\" x=\"340\" y=\"50\" width=\"32\" height=\"32\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"356.0\" y=\"71.0\" font-size=\"15\" fill=\"#111216\">1</text><rect data-step=\"1\" x=\"372\" y=\"50\" width=\"32\" height=\"32\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"388.0\" y=\"71.0\" font-size=\"15\" fill=\"#111216\">3</text><rect data-step=\"1\" x=\"404\" y=\"50\" width=\"32\" height=\"32\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"420.0\" y=\"71.0\" font-size=\"15\" fill=\"#111216\">4</text><rect data-step=\"1\" x=\"340\" y=\"82\" width=\"32\" height=\"32\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"356.0\" y=\"103.0\" font-size=\"15\" fill=\"#111216\">2</text><text data-step=\"2\" x=\"388\" y=\"150\" font-size=\"15\" fill=\"#ea580c\" font-weight=\"600\">marks: {1}</text><text data-step=\"2\" x=\"388\" y=\"172\" font-size=\"13\" fill=\"#5f6670\">1 is marked</text><line data-step=\"2\" x1=\"40\" y1=\"196\" x2=\"440\" y2=\"196\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><text data-step=\"2\" x=\"240\" y=\"222\" font-size=\"14\" fill=\"#111216\">Marked cell: the next number sits in a lower row</text><text data-step=\"3\" x=\"240\" y=\"246\" font-size=\"13\" fill=\"#5f6670\">The three mark sets {3}, {2}, {1} describe how shuffles act</text></g></svg>",
-"svg_alt": "The three standard fillings of a shape with three boxes on top and one below, with the marked cell in each shaded and its mark set {3}, {2} or {1} written underneath.",
-"takeaway": "Such rules turn hard representation-theoretic data into simple counting, as tableau descents already do for the general linear group."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-023-problem.mp4",
+"poster": "problems/videos/opac-023-problem.jpg"
 }
 },
 "cite": {
@@ -2856,40 +1628,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": "From unpublished notes of Reiner and White"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-024.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-024.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -2900,30 +1639,12 @@ window.PROBLEMS = [
 "statement": "Problem. Interpret $K_{\\lambda,G}$ as the size of a (natural) subset of $\\operatorname{SYT}(\\lambda)$, for every permutation group $G\\le\\mathfrak S_n$. (For a Young subgroup $\\mathfrak S_\\nu$ one may take standardizations of SSYT of content $\\nu$; for the cyclic group $\\mathbb Z_n$ one may take the $T$ with $\\operatorname{maj}(T)\\equiv 0 \\pmod n$.)",
 "source": "OPAC post, 15 Dec 2019 (OPAC-024)",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Two square fillings",
-"text": "Fill a 2 by 2 square with 1 to 4, increasing along rows and down columns. There are just two ways: rows 1 2 / 3 4, and rows 1 3 / 2 4."
-},
-{
-"title": "Mark and add",
-"text": "Mark a number when the next number sits lower. In 1 2 / 3 4 only 2 is marked, so the sum is $2$. In 1 3 / 2 4 the marks are 1 and 3, so the sum is $4$."
-},
-{
-"title": "The turning test",
-"text": "Now use the symmetry of turning $4$ places around a circle. Keep a filling when its sum divides evenly by $4$. Only 1 3 / 2 4 survives."
-},
-{
-"title": "Counts that match",
-"text": "The number kept, $1$, equals the number of independent directions in this shape's space that stay fixed under every turn."
 }
-],
-"question": "For any group of symmetries, not just turning, is there a natural rule that picks out exactly the right number of fillings of each shape?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"1\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Two fillings of a 2 by 2 square</text><rect data-step=\"1\" x=\"60\" y=\"50\" width=\"36\" height=\"36\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"78.0\" y=\"73.0\" font-size=\"15\" fill=\"#111216\">1</text><rect data-step=\"1\" x=\"96\" y=\"50\" width=\"36\" height=\"36\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"114.0\" y=\"73.0\" font-size=\"15\" fill=\"#111216\">2</text><rect data-step=\"1\" x=\"60\" y=\"86\" width=\"36\" height=\"36\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"78.0\" y=\"109.0\" font-size=\"15\" fill=\"#111216\">3</text><rect data-step=\"1\" x=\"96\" y=\"86\" width=\"36\" height=\"36\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"114.0\" y=\"109.0\" font-size=\"15\" fill=\"#111216\">4</text><text data-step=\"2\" x=\"96\" y=\"152\" font-size=\"14\" fill=\"#ea580c\">marked: 2</text><text data-step=\"2\" x=\"96\" y=\"174\" font-size=\"14\" fill=\"#111216\">sum = 2</text><text data-step=\"3\" x=\"96\" y=\"198\" font-size=\"13\" fill=\"#5f6670\">2 is not divisible by 4</text><text data-step=\"3\" x=\"96\" y=\"224\" font-size=\"15\" fill=\"#9ca3af\" font-weight=\"600\">rejected</text><rect data-step=\"1\" x=\"210\" y=\"50\" width=\"36\" height=\"36\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"228.0\" y=\"73.0\" font-size=\"15\" fill=\"#111216\">1</text><rect data-step=\"1\" x=\"246\" y=\"50\" width=\"36\" height=\"36\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"264.0\" y=\"73.0\" font-size=\"15\" fill=\"#111216\">3</text><rect data-step=\"1\" x=\"210\" y=\"86\" width=\"36\" height=\"36\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"228.0\" y=\"109.0\" font-size=\"15\" fill=\"#111216\">2</text><rect data-step=\"1\" x=\"246\" y=\"86\" width=\"36\" height=\"36\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"264.0\" y=\"109.0\" font-size=\"15\" fill=\"#111216\">4</text><text data-step=\"2\" x=\"246\" y=\"152\" font-size=\"14\" fill=\"#ea580c\">marked: 1 and 3</text><text data-step=\"2\" x=\"246\" y=\"174\" font-size=\"14\" fill=\"#111216\">sum = 4</text><text data-step=\"3\" x=\"246\" y=\"198\" font-size=\"13\" fill=\"#5f6670\">4 is divisible by 4</text><text data-step=\"3\" x=\"246\" y=\"224\" font-size=\"15\" fill=\"#16a34a\" font-weight=\"600\">kept</text><circle data-step=\"3\" cx=\"400\" cy=\"100\" r=\"42\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><circle data-step=\"3\" cx=\"400\" cy=\"58\" r=\"11\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"3\" x=\"400\" y=\"63\" font-size=\"13\" fill=\"#111216\">1</text><circle data-step=\"3\" cx=\"442\" cy=\"100\" r=\"11\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"3\" x=\"442\" y=\"105\" font-size=\"13\" fill=\"#111216\">2</text><circle data-step=\"3\" cx=\"400\" cy=\"142\" r=\"11\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"3\" x=\"400\" y=\"147\" font-size=\"13\" fill=\"#111216\">3</text><circle data-step=\"3\" cx=\"358\" cy=\"100\" r=\"11\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"3\" x=\"358\" y=\"105\" font-size=\"13\" fill=\"#111216\">4</text><text data-step=\"3\" x=\"400\" y=\"172\" font-size=\"13\" fill=\"#5f6670\">symmetry: turn the</text><text data-step=\"3\" x=\"400\" y=\"190\" font-size=\"13\" fill=\"#5f6670\">4 places around</text><text data-step=\"3\" x=\"400\" y=\"224\" font-size=\"14\" fill=\"#2f3bff\" font-weight=\"600\">1 tableau survives</text><text data-step=\"4\" x=\"240\" y=\"252\" font-size=\"13\" fill=\"#5f6670\">Count kept = 1 = number of turn-proof directions for this shape</text></g></svg>",
-"svg_alt": "Two fillings of a 2 by 2 square with their marked numbers summing to 2 (rejected) and 4 (kept), beside four positions on a circle that are turned around.",
-"takeaway": "A uniform rule would give a combinatorial meaning to fixed-point dimensions for every permutation group, linking Pólya counting with tableau combinatorics."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-024-problem.mp4",
+"poster": "problems/videos/opac-024-problem.jpg"
 }
 },
 "cite": {
@@ -2958,40 +1679,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": "From unpublished notes of Reiner and White"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-025.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-025.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -3002,30 +1690,12 @@ window.PROBLEMS = [
 "statement": "Problem. Give a Schensted-like proof of $(*)$: a bijection between the orbits $\\Delta_\\mu$ and pairs $(P,Q)$ of tableaux of a common shape $\\lambda$, with $P$ semistandard of content $\\mu$ and $Q$ ranging over a set of $K_{\\lambda,G}$ standard tableaux of shape $\\lambda$ (as RSK does when $G$ is a Young subgroup). Already for $G=\\mathbb Z_n$, with $Q$ the SYT of major index divisible by $n$, this is open.",
 "source": "OPAC post, 15 Dec 2019 (OPAC-025)",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Strings of beads",
-"text": "Line up two orange and two blue beads. There are $6$ different strings, such as orange-orange-blue-blue or orange-blue-orange-blue."
-},
-{
-"title": "Close the loop",
-"text": "Join each string into a necklace that can turn. Strings that turn into each other count once. The $6$ strings collapse to $2$ necklaces: oranges touching, or oranges opposite."
-},
-{
-"title": "Count with tableaux",
-"text": "A formula predicts the $2$: for each shape, multiply the number of colour fillings by the number of fillings that pass the turning test. That gives $1\\times1+1\\times0+1\\times1=2$."
-},
-{
-"title": "Wanted: a matching",
-"text": "For plain strings, a famous step-by-step procedure (RSK) turns each one into such a pair of fillings. Nobody knows one for necklaces."
 }
-],
-"question": "Is there a step-by-step, reversible way to turn each necklace into a pair of fillings, one recording the colours and one passing the symmetry test?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"1\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">2 orange + 2 blue beads: 6 strings, 2 necklaces</text><circle data-step=\"1\" cx=\"90\" cy=\"100\" r=\"40\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"90\" cy=\"60\" r=\"12\" fill=\"#ea580c\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"130\" cy=\"100\" r=\"12\" fill=\"#ea580c\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"90\" cy=\"140\" r=\"12\" fill=\"#2f3bff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"50\" cy=\"100\" r=\"12\" fill=\"#2f3bff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"90\" y=\"170\" font-size=\"14\" fill=\"#111216\">beads touching</text><text data-step=\"2\" x=\"90\" y=\"190\" font-size=\"13\" fill=\"#5f6670\">4 strings</text><circle data-step=\"1\" cx=\"240\" cy=\"100\" r=\"40\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"240\" cy=\"60\" r=\"12\" fill=\"#ea580c\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"280\" cy=\"100\" r=\"12\" fill=\"#2f3bff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"240\" cy=\"140\" r=\"12\" fill=\"#ea580c\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"200\" cy=\"100\" r=\"12\" fill=\"#2f3bff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"240\" y=\"170\" font-size=\"14\" fill=\"#111216\">beads opposite</text><text data-step=\"2\" x=\"240\" y=\"190\" font-size=\"13\" fill=\"#5f6670\">2 strings</text><text data-step=\"3\" x=\"390\" y=\"62\" font-size=\"13\" fill=\"#5f6670\">colour × kept</text><text data-step=\"3\" x=\"390\" y=\"96\" font-size=\"13\" fill=\"#111216\">one row of 4:  1 × 1</text><text data-step=\"3\" x=\"390\" y=\"118\" font-size=\"13\" fill=\"#111216\">3 + 1 shape:  1 × 0</text><text data-step=\"3\" x=\"390\" y=\"140\" font-size=\"13\" fill=\"#111216\">2 × 2 square:  1 × 1</text><line data-step=\"3\" x1=\"320\" y1=\"152\" x2=\"460\" y2=\"152\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><text data-step=\"3\" x=\"390\" y=\"174\" font-size=\"15\" fill=\"#16a34a\" font-weight=\"600\">total = 2</text><text data-step=\"4\" x=\"240\" y=\"236\" font-size=\"13\" fill=\"#5f6670\">Wanted: a step-by-step rule turning each necklace into its tableau pair</text></g></svg>",
-"svg_alt": "Two necklaces of four beads, one with the orange beads touching and one with them opposite, beside a tally 1×1 + 1×0 + 1×1 = 2.",
-"takeaway": "It would give Pólya's classical orbit count a bijective explanation, just as RSK explains the Young subgroup case."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-025-problem.mp4",
+"poster": "problems/videos/opac-025-problem.jpg"
 }
 },
 "cite": {
@@ -3060,40 +1730,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-026.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-026.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -3104,30 +1741,12 @@ window.PROBLEMS = [
 "statement": "Conjecture (Stanley 1989, Conj. 8.3). For all partitions $\\lambda,\\mu,\\nu$ with $|\\lambda|=|\\mu|+|\\nu|$, the rescaled structure constant $$\\widetilde c^{\\,\\lambda}_{\\mu\\nu}(\\alpha):=H'_\\lambda H_\\mu H_\\nu\\,c^\\lambda_{\\mu\\nu}(\\alpha)=\\langle J_\\mu J_\\nu,J_\\lambda\\rangle_\\alpha$$ is a polynomial in $\\alpha$ with nonnegative integer coefficients. (Polynomiality and integrality are known; nonnegativity is open.)",
 "source": "OPAC post, 29 Dec 2019 (OPAC-026)",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Symmetric expressions",
-"text": "Some expressions stay the same when you swap $x$ and $y$, like $x^2+xy+y^2$. Mathematicians build them from standard building blocks."
-},
-{
-"title": "Blocks with a dial",
-"text": "Jack polynomials are such blocks, labelled by box shapes, with a dial $\\alpha$. At $\\alpha=1$ they are Schur polynomials: one box is $x+y$, a row of two is $x^2+xy+y^2$, a column of two is $xy$."
-},
-{
-"title": "Multiply and split",
-"text": "Square the one-box block: $(x+y)^2=(x^2+xy+y^2)+xy$. Each block appears with weight $1$."
-},
-{
-"title": "Turn the dial",
-"text": "For other $\\alpha$ the weights become fractions. After Stanley's scaling by hook products, both weights here become $2\\alpha^2$."
 }
-],
-"question": "When any two Jack building blocks are multiplied and the weights are scaled Stanley's way, do the weights always come out as polynomials in α with no negative coefficients?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"1\" x=\"240\" y=\"26\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">At α = 1: multiply two blocks, split the result</text><text data-step=\"1\" x=\"95\" y=\"70\" font-size=\"16\" fill=\"#111216\">(x + y)²</text><text data-step=\"3\" x=\"175\" y=\"70\" font-size=\"16\" fill=\"#111216\">=</text><text data-step=\"3\" x=\"265\" y=\"70\" font-size=\"16\" fill=\"#111216\">x² + xy + y²</text><text data-step=\"3\" x=\"345\" y=\"70\" font-size=\"16\" fill=\"#111216\">+</text><text data-step=\"3\" x=\"400\" y=\"70\" font-size=\"16\" fill=\"#111216\">xy</text><rect data-step=\"2\" x=\"71\" y=\"88\" width=\"22\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"107\" y=\"104\" font-size=\"15\" fill=\"#111216\">×</text><rect data-step=\"2\" x=\"115\" y=\"88\" width=\"22\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.5\"/><rect data-step=\"2\" x=\"243\" y=\"88\" width=\"22\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.5\"/><rect data-step=\"2\" x=\"265\" y=\"88\" width=\"22\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.5\"/><rect data-step=\"2\" x=\"389\" y=\"84\" width=\"22\" height=\"22\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><rect data-step=\"2\" x=\"389\" y=\"106\" width=\"22\" height=\"22\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"265\" y=\"140\" font-size=\"13\" fill=\"#5f6670\">weight 1</text><text data-step=\"3\" x=\"400\" y=\"140\" font-size=\"13\" fill=\"#5f6670\">weight 1</text><line data-step=\"4\" x1=\"40\" y1=\"160\" x2=\"440\" y2=\"160\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><text data-step=\"4\" x=\"240\" y=\"188\" font-size=\"14\" fill=\"#111216\">For general α, after Stanley's hook scaling,</text><text data-step=\"4\" x=\"240\" y=\"212\" font-size=\"16\" fill=\"#16a34a\" font-weight=\"600\">both weights become 2α²</text><text data-step=\"4\" x=\"240\" y=\"238\" font-size=\"13\" fill=\"#5f6670\">Conjecture: such weights never have negative coefficients</text></g></svg>",
-"svg_alt": "The identity (x + y)² = (x² + xy + y²) + xy with box shapes under each block, and a note that both scaled weights become 2α² for general α.",
-"takeaway": "Nonnegative coefficients usually mean something is being counted, so a proof would hint at hidden combinatorics behind Jack polynomials."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-026-problem.mp4",
+"poster": "problems/videos/opac-026-problem.jpg"
 }
 },
 "cite": {
@@ -3162,40 +1781,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": "Strengthens a 2011 conjecture of Sahi"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-027.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-027.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -3206,30 +1792,12 @@ window.PROBLEMS = [
 "statement": "Conjecture (Alexandersson–Féray). For all partitions $\\lambda,\\mu,\\nu$ with $|\\lambda|\\le|\\mu|+|\\nu|$, $$\\alpha^{|\\mu|+|\\nu|-|\\lambda|-2}\\;\\widetilde d^{\\,\\lambda}_{\\mu\\nu}(\\alpha)$$ is a polynomial in $\\alpha$ with nonnegative coefficients. (Polynomiality is known; the conjecture strengthens a conjecture of Sahi and implies Stanley's conjecture OPAC-026.)",
 "source": "OPAC post, 29 Dec 2019 (OPAC-027); arXiv:1912.05203",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Shapes of boxes",
-"text": "Draw a shape as rows of boxes, longest row on top. A row of two boxes and a column of three boxes are both shapes."
-},
-{
-"title": "A function that tests fit",
-"text": "Each shape has a shifted Jack function. Feed it another shape and it gives $0$ whenever its own shape does not fit inside."
-},
-{
-"title": "Try a fit",
-"text": "A row of two does not fit in a column of three, so the answer is $0$ even though the column has more boxes. It does fit in a row of two with one box below, giving a nonzero value."
-},
-{
-"title": "Smaller shapes appear",
-"text": "Multiply two of these functions and rewrite the result using the same functions. Smaller shapes show up too: the one-box function times itself already contains a one-box term."
 }
-],
-"question": "When these fit-testing functions multiply, are all the scaled weights, even for the smaller shapes, polynomials in α with no negative coefficients?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"2\" x=\"240\" y=\"26\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Shifted Jack function of a two-box row</text><rect data-step=\"1\" x=\"70\" y=\"60\" width=\"30\" height=\"30\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"100\" y=\"60\" width=\"30\" height=\"30\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"100\" y=\"116\" font-size=\"13\" fill=\"#5f6670\">the shape</text><rect data-step=\"1\" x=\"220\" y=\"50\" width=\"30\" height=\"30\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"220\" y=\"80\" width=\"30\" height=\"30\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"220\" y=\"110\" width=\"30\" height=\"30\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><rect data-step=\"3\" x=\"220\" y=\"50\" width=\"30\" height=\"30\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><rect data-step=\"3\" x=\"250\" y=\"50\" width=\"30\" height=\"30\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text data-step=\"3\" x=\"250\" y=\"160\" font-size=\"14\" fill=\"#ea580c\" font-weight=\"600\">does not fit</text><text data-step=\"3\" x=\"250\" y=\"182\" font-size=\"14\" fill=\"#111216\">value 0</text><rect data-step=\"3\" x=\"370\" y=\"50\" width=\"30\" height=\"30\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><rect data-step=\"3\" x=\"400\" y=\"50\" width=\"30\" height=\"30\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><rect data-step=\"3\" x=\"370\" y=\"80\" width=\"30\" height=\"30\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><rect data-step=\"3\" x=\"370\" y=\"50\" width=\"30\" height=\"30\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><rect data-step=\"3\" x=\"400\" y=\"50\" width=\"30\" height=\"30\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"3\" x=\"400\" y=\"160\" font-size=\"14\" fill=\"#16a34a\" font-weight=\"600\">fits</text><text data-step=\"3\" x=\"400\" y=\"182\" font-size=\"14\" fill=\"#111216\">nonzero value</text><line data-step=\"4\" x1=\"40\" y1=\"200\" x2=\"440\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><text data-step=\"4\" x=\"240\" y=\"224\" font-size=\"13\" fill=\"#5f6670\">Products of these functions also contain smaller shapes;</text><text data-step=\"4\" x=\"240\" y=\"244\" font-size=\"13\" fill=\"#5f6670\">are their scaled weights positive too?</text></g></svg>",
-"svg_alt": "A row of two boxes that does not fit inside a column of three boxes (value 0) but does fit inside a shape with two boxes on top and one below (nonzero value).",
-"takeaway": "It would extend Stanley's Jack positivity conjecture to a larger family, where the extra structure might make a proof easier to find."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-027-problem.mp4",
+"poster": "problems/videos/opac-027-problem.jpg"
 }
 },
 "cite": {
@@ -3264,40 +1832,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-028.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-028.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -3308,30 +1843,12 @@ window.PROBLEMS = [
 "statement": "Problem. Find a manifestly positive expression in $\\alpha$ for $d^\\lambda_{\\mu\\nu}$ (suitably normalized), for example a weighted count of a family of tableaux depending on $\\lambda,\\mu,\\nu$, that satisfies the initial conditions and Sahi's recursion. (This works at $\\alpha=1$ via factorial Schur functions, by Molev–Sagan and Molev; a solution for general $\\alpha$ would prove Stanley's conjecture OPAC-026.)",
 "source": "OPAC post, 29 Dec 2019 (OPAC-028)",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Fillings with weights",
-"text": "A tableau is a shape filled with numbers. Give each filling a weight, such as $1$ or $\\alpha$ or $\\alpha^2$."
-},
-{
-"title": "Why counting helps",
-"text": "If a quantity equals a sum of such weights, it can never have a negative coefficient. Positivity comes for free."
-},
-{
-"title": "A tiny example",
-"text": "Two fillings have weights $1$ and $\\alpha$. Choose one twice, in order: the four choices weigh $1$, $\\alpha$, $\\alpha$ and $\\alpha^2$, adding to $1+2\\alpha+\\alpha^2$."
-},
-{
-"title": "The real goal",
-"text": "The multiplication numbers of shifted Jack functions obey a known step-by-step rule. The task is to find tableaux whose weighted count obeys the same rule."
 }
-],
-"question": "Can the multiplication numbers of shifted Jack functions be computed by adding up positive weights of suitable decorated fillings?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"1\" x=\"240\" y=\"26\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Choose a filling twice, in order</text><rect data-step=\"1\" x=\"40\" y=\"60\" width=\"90\" height=\"44\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\" rx=\"2\"/><text data-step=\"1\" x=\"85\" y=\"88\" font-size=\"14\" fill=\"#111216\">A: weight 1</text><rect data-step=\"1\" x=\"40\" y=\"124\" width=\"90\" height=\"44\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\" rx=\"2\"/><text data-step=\"1\" x=\"85\" y=\"152\" font-size=\"14\" fill=\"#111216\">B: weight α</text><rect data-step=\"3\" x=\"200\" y=\"50\" width=\"120\" height=\"58\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\" rx=\"2\"/><text data-step=\"3\" x=\"260\" y=\"74\" font-size=\"13\" fill=\"#5f6670\">A then A</text><text data-step=\"3\" x=\"260\" y=\"96\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">1</text><rect data-step=\"3\" x=\"330\" y=\"50\" width=\"120\" height=\"58\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\" rx=\"2\"/><text data-step=\"3\" x=\"390\" y=\"74\" font-size=\"13\" fill=\"#5f6670\">A then B</text><text data-step=\"3\" x=\"390\" y=\"96\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">α</text><rect data-step=\"3\" x=\"200\" y=\"120\" width=\"120\" height=\"58\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\" rx=\"2\"/><text data-step=\"3\" x=\"260\" y=\"144\" font-size=\"13\" fill=\"#5f6670\">B then A</text><text data-step=\"3\" x=\"260\" y=\"166\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">α</text><rect data-step=\"3\" x=\"330\" y=\"120\" width=\"120\" height=\"58\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\" rx=\"2\"/><text data-step=\"3\" x=\"390\" y=\"144\" font-size=\"13\" fill=\"#5f6670\">B then B</text><text data-step=\"3\" x=\"390\" y=\"166\" font-size=\"16\" fill=\"#111216\" font-weight=\"600\">α²</text><text data-step=\"3\" x=\"330\" y=\"214\" font-size=\"16\" fill=\"#16a34a\" font-weight=\"600\">total: 1 + 2α + α²</text><text data-step=\"2\" x=\"240\" y=\"246\" font-size=\"13\" fill=\"#5f6670\">A sum of positive weights can only have nonnegative coefficients</text></g></svg>",
-"svg_alt": "Two fillings A with weight 1 and B with weight α, and a 2 by 2 grid of ordered choices with weights 1, α, α and α², totalling 1 + 2α + α².",
-"takeaway": "A positive counting formula would settle Stanley's 1989 Jack positivity conjecture and explain why the coefficients are positive."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-028-problem.mp4",
+"poster": "problems/videos/opac-028-problem.jpg"
 }
 },
 "cite": {
@@ -3366,40 +1883,7 @@ window.PROBLEMS = [
 "checked": false,
 "note": "First recorded in the OPAC post"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-029.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-029.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -3411,30 +1895,12 @@ window.PROBLEMS = [
 "statement": "Problem. Find a bijection $\\Phi:\\mathcal{WP}_n\\to\\mathcal{WP}_n$ with $$\\operatorname{area}(\\Phi(\\sigma))=\\operatorname{dinv}(\\sigma),\\qquad \\operatorname{dinv}(\\Phi(\\sigma))=\\operatorname{area}(\\sigma)$$ (and $Z^{\\Phi(\\sigma)}=Z^\\sigma$, so that it explains the $q,t$-symmetry of the right-hand side monomial by monomial). Even the case of ordinary parking functions, which gives the symmetry of $C_n(q,t)$ for labels $1,\\dots,n$, is open.",
 "source": "OPAC post, 12 Jan 2020 (OPAC-029)",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Staircase paths",
-"text": "Walk from the bottom-left to the top-right corner of a grid using up and right steps, never dipping below the diagonal. Write a label beside each up step."
-},
-{
-"title": "Score one: area",
-"text": "Area counts the whole squares between the path and the diagonal. Up, up, right, right on a 2 by 2 grid has area $1$."
-},
-{
-"title": "Score two: dinv",
-"text": "Dinv counts certain pairs of labels near the same diagonal. On the zigzag path, label 1 sits below label 2 on one diagonal, so dinv is $1$; with labels 2 then 1 it is $0$."
-},
-{
-"title": "A hidden symmetry",
-"text": "With labels 1 and 2 the three paths score $(1,0)$, $(0,1)$ and $(0,0)$. Swapping the first two exchanges the scores. A deep theorem says the totals are always symmetric, but no explicit swap is known in general."
 }
-],
-"question": "Is there an explicit, reversible way to rearrange labelled staircase paths so that area and dinv trade places, while keeping the same labels?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"1\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Paths labelled 1 and 2: (area, dinv)</text><rect data-step=\"2\" x=\"40\" y=\"70\" width=\"50\" height=\"50\" fill=\"#ffedd5\" stroke=\"none\" stroke-width=\"0\"/><line data-step=\"1\" x1=\"40\" y1=\"170\" x2=\"140\" y2=\"170\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"40\" y1=\"170\" x2=\"40\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"40\" y1=\"120\" x2=\"140\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"90\" y1=\"170\" x2=\"90\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"40\" y1=\"70\" x2=\"140\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"140\" y1=\"170\" x2=\"140\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"40\" y1=\"170\" x2=\"140\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><polyline data-step=\"1\" points=\"40,170 40,120 40,70 90,70 140,70\" fill=\"none\" stroke=\"#111216\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"55.0\" y=\"145.0\" font-size=\"16\" fill=\"#2f3bff\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"55.0\" y=\"95.0\" font-size=\"16\" fill=\"#2f3bff\" font-weight=\"600\">2</text><text data-step=\"3\" x=\"90\" y=\"204\" font-size=\"16\" fill=\"#ea580c\" font-weight=\"600\">(1, 0)</text><line data-step=\"1\" x1=\"190\" y1=\"170\" x2=\"290\" y2=\"170\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"190\" y1=\"170\" x2=\"190\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"190\" y1=\"120\" x2=\"290\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"240\" y1=\"170\" x2=\"240\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"190\" y1=\"70\" x2=\"290\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"290\" y1=\"170\" x2=\"290\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"190\" y1=\"170\" x2=\"290\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><polyline data-step=\"1\" points=\"190,170 190,120 240,120 240,70 290,70\" fill=\"none\" stroke=\"#111216\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"205.0\" y=\"145.0\" font-size=\"16\" fill=\"#2f3bff\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"255.0\" y=\"95.0\" font-size=\"16\" fill=\"#2f3bff\" font-weight=\"600\">2</text><text data-step=\"3\" x=\"240\" y=\"204\" font-size=\"16\" fill=\"#ea580c\" font-weight=\"600\">(0, 1)</text><line data-step=\"1\" x1=\"340\" y1=\"170\" x2=\"440\" y2=\"170\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"340\" y1=\"170\" x2=\"340\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"340\" y1=\"120\" x2=\"440\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"390\" y1=\"170\" x2=\"390\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"340\" y1=\"70\" x2=\"440\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"440\" y1=\"170\" x2=\"440\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"340\" y1=\"170\" x2=\"440\" y2=\"70\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><polyline data-step=\"1\" points=\"340,170 340,120 390,120 390,70 440,70\" fill=\"none\" stroke=\"#111216\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"355.0\" y=\"145.0\" font-size=\"16\" fill=\"#2f3bff\" font-weight=\"600\">2</text><text data-step=\"1\" x=\"405.0\" y=\"95.0\" font-size=\"16\" fill=\"#2f3bff\" font-weight=\"600\">1</text><text data-step=\"3\" x=\"390\" y=\"204\" font-size=\"16\" fill=\"#5f6670\" font-weight=\"600\">(0, 0)</text><text data-step=\"3\" x=\"240\" y=\"230\" font-size=\"13\" fill=\"#5f6670\">Shaded square: area 1. Zigzag: 1 below 2 on one diagonal: dinv 1.</text><text data-step=\"4\" x=\"240\" y=\"250\" font-size=\"13\" fill=\"#5f6670\">Swapping the first two paths exchanges the two scores</text></g></svg>",
-"svg_alt": "Three labelled staircase paths on 2 by 2 grids with scores (area, dinv) equal to (1, 0), (0, 1) and (0, 0); the shaded square shows the area of the first path.",
-"takeaway": "The symmetry is known only through deep algebra and geometry, so a direct matching would finally explain it with combinatorics."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-029-problem.mp4",
+"poster": "problems/videos/opac-029-problem.jpg"
 }
 },
 "cite": {
@@ -3471,30 +1937,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-030.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-030.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Hawkes and Loehr",
 "meta": "Two arXiv preprints · 2026",
 "href": "https://arxiv.org/abs/2612.15646",
@@ -3520,30 +1962,6 @@ window.PROBLEMS = [
 "source": "OPAC post, 12 Jan 2020 (OPAC-030)",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Number a shape",
-"text": "Fill the boxes of a shape with whole numbers, with no rules at all. Here the shape is a row of two boxes, or its flip, a column of two."
-},
-{
-"title": "Score one: inv",
-"text": "In a row, count a pair when the left number is bigger than the right one. Writing 2 then 1 gives inv $1$."
-},
-{
-"title": "Score two: maj",
-"text": "In a column, count a drop when a number sits above a smaller one, weighted by its height. Putting 2 above 1 gives maj $1$."
-},
-{
-"title": "Flip and swap",
-"text": "Turning rows into columns should swap the two scores. Matching 2 1 with 2 over 1, and 1 2 with 1 over 2, does this here."
-}
-],
-"question": "For every shape, is there a one-to-one matching between fillings of the shape and fillings of its flip that swaps the two scores and keeps the same numbers?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"1\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Rows become columns: (inv, maj)</text><text data-step=\"1\" x=\"120\" y=\"52\" font-size=\"14\" fill=\"#5f6670\">row of two</text><text data-step=\"1\" x=\"360\" y=\"52\" font-size=\"14\" fill=\"#5f6670\">column of two</text><rect data-step=\"1\" x=\"80\" y=\"70\" width=\"40\" height=\"40\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"100.0\" y=\"95.0\" font-size=\"15\" fill=\"#111216\">2</text><rect data-step=\"1\" x=\"120\" y=\"70\" width=\"40\" height=\"40\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"140.0\" y=\"95.0\" font-size=\"15\" fill=\"#111216\">1</text><text data-step=\"2\" x=\"120\" y=\"134\" font-size=\"15\" fill=\"#ea580c\" font-weight=\"600\">(1, 0)</text><rect data-step=\"1\" x=\"80\" y=\"160\" width=\"40\" height=\"40\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"100.0\" y=\"185.0\" font-size=\"15\" fill=\"#111216\">1</text><rect data-step=\"1\" x=\"120\" y=\"160\" width=\"40\" height=\"40\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"140.0\" y=\"185.0\" font-size=\"15\" fill=\"#111216\">2</text><text data-step=\"2\" x=\"120\" y=\"224\" font-size=\"15\" fill=\"#5f6670\" font-weight=\"600\">(0, 0)</text><rect data-step=\"1\" x=\"340\" y=\"62\" width=\"34\" height=\"34\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"357.0\" y=\"84.0\" font-size=\"15\" fill=\"#111216\">2</text><rect data-step=\"1\" x=\"340\" y=\"96\" width=\"34\" height=\"34\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"357.0\" y=\"118.0\" font-size=\"15\" fill=\"#111216\">1</text><text data-step=\"3\" x=\"400\" y=\"100\" font-size=\"15\" fill=\"#2f3bff\" font-weight=\"600\">(0, 1)</text><rect data-step=\"1\" x=\"340\" y=\"152\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"357.0\" y=\"174.0\" font-size=\"15\" fill=\"#111216\">1</text><rect data-step=\"1\" x=\"340\" y=\"186\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"357.0\" y=\"208.0\" font-size=\"15\" fill=\"#111216\">2</text><text data-step=\"3\" x=\"400\" y=\"190\" font-size=\"15\" fill=\"#5f6670\" font-weight=\"600\">(0, 0)</text><line data-step=\"4\" x1=\"174.0\" y1=\"90.0\" x2=\"326.0\" y2=\"90.0\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"4\" points=\"326.0,90.0 318.0,94.0 318.0,86.0\" fill=\"#111216\"/><line data-step=\"4\" x1=\"174.0\" y1=\"180.0\" x2=\"326.0\" y2=\"180.0\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"4\" points=\"326.0,180.0 318.0,184.0 318.0,176.0\" fill=\"#111216\"/><text data-step=\"4\" x=\"250\" y=\"80\" font-size=\"13\" fill=\"#5f6670\">inversion ↔ descent</text><text data-step=\"4\" x=\"240\" y=\"252\" font-size=\"13\" fill=\"#5f6670\">Wanted: such a matching for every shape and every filling</text></g></svg>",
-"svg_alt": "A row filled 2 1 with scores (1, 0) matched to a column with 2 above 1 scoring (0, 1), and a row 1 2 matched to a column 1 above 2, both scoring (0, 0).",
-"takeaway": "Macdonald polynomials are central to modern algebraic combinatorics, and this symmetry is one of their basic facts still lacking a combinatorial proof."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -3551,30 +1969,17 @@ window.PROBLEMS = [
 "source": "arXiv:2612.15646 (Hawkes), Theorem 1; arXiv:2612.15693 (Loehr), abstract and §5.6",
 "checked": true,
 "caveat": "Both are unrefereed preprints posted on 11 December 2026."
-},
-"illustrated": {
-"steps": [
-{
-"title": "Two independent proofs",
-"text": "In December 2026 Graham Hawkes and Nicholas Loehr each posted a bijection: a perfect matching between the fillings of a shape and the fillings of its flipped shape."
-},
-{
-"title": "Same numbers, flipped shape",
-"text": "Each filling is matched with a filling of the flip that uses exactly the same numbers. Here the row 2 1 goes to the column 2 over 1."
-},
-{
-"title": "The scores swap",
-"text": "A filling's inv becomes its partner's maj, and its maj becomes the partner's inv. The row 2 1 scores $(1,0)$ and its partner scores $(0,1)$; the other pair both score $(0,0)$."
-},
-{
-"title": "Why it settles the problem",
-"text": "Adding up $q^{\\text{inv}}t^{\\text{maj}}$ gives $1+q$ for the row and $1+t$ for the column, the same with $q$ and $t$ swapped. The bijections do this for every shape, proving Macdonald's symmetry by counting."
 }
-],
-"answer": "Yes: there is an explicit one-to-one matching, found independently by Hawkes and by Loehr, that flips the shape, keeps the numbers and swaps the two scores.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\" text-anchor=\"middle\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Fillings of a shape matched with fillings of its flip</text><text x=\"120\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">row of two</text><text x=\"357\" y=\"48\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">column of two</text><rect x=\"80\" y=\"64\" width=\"40\" height=\"40\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><text x=\"100\" y=\"89\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">2</text><rect x=\"120\" y=\"64\" width=\"40\" height=\"40\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.5\"/><text x=\"140\" y=\"89\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"80\" y=\"148\" width=\"40\" height=\"40\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text x=\"100\" y=\"173\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"120\" y=\"148\" width=\"40\" height=\"40\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text x=\"140\" y=\"173\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">2</text><rect x=\"340\" y=\"58\" width=\"34\" height=\"34\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text x=\"357\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">2</text><rect x=\"340\" y=\"92\" width=\"34\" height=\"34\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text x=\"357\" y=\"114\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"340\" y=\"150\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text x=\"357\" y=\"172\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"340\" y=\"184\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text x=\"357\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">2</text></g><g data-step=\"2\" text-anchor=\"middle\"><line x1=\"170\" y1=\"84\" x2=\"322.01\" y2=\"91.6005\" stroke=\"#ea580c\" stroke-width=\"2\"/><polygon points=\"330.0,92.0 321.8,95.6 322.2,87.6\" fill=\"#ea580c\"/><line x1=\"170\" y1=\"168\" x2=\"322.04\" y2=\"183.204\" stroke=\"#ea580c\" stroke-width=\"2\"/><polygon points=\"330.0,184.0 321.6,187.2 322.4,179.2\" fill=\"#ea580c\"/><text x=\"250\" y=\"76\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">same numbers</text></g><g data-step=\"3\" text-anchor=\"middle\"><text x=\"120\" y=\"128\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">(inv, maj) = (1, 0)</text><text x=\"120\" y=\"210\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">(0, 0)</text><text x=\"425\" y=\"97\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">(0, 1)</text><text x=\"425\" y=\"189\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">(0, 0)</text></g><g data-step=\"4\" text-anchor=\"middle\"><text x=\"240\" y=\"244\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">row total 1 + q, column total 1 + t: q and t swap</text></g></svg>",
-"svg_alt": "The row fillings 2 1 and 1 2 are matched with the column fillings 2 over 1 and 1 over 2, turning scores (1, 0) into (0, 1) and totals 1 + q into 1 + t."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-030-problem.mp4",
+"poster": "problems/videos/opac-030-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-030-solution.mp4",
+"poster": "problems/videos/opac-030-solution.jpg"
 }
 },
 "cite": {
@@ -3624,40 +2029,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-031.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-031.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -3668,30 +2040,12 @@ window.PROBLEMS = [
 "statement": "Problem. Describe the structure of $C^W_{k,\\ell}$ as completely as possible: its dimension, graded Hilbert series and graded character, ring structure, decomposition into $W$-irreducibles, a Gröbner basis of $I^+_W$, resolutions and geometric interpretations, with the main focus on $W=\\mathfrak S_n$ as $k$ and $\\ell$ vary. (Known or conjectured dimensions for $\\mathfrak S_n$ include $n!$ for $(k,\\ell)=(1,0)$, $(n+1)^{n-1}$ for $(2,0)$ and the ordered set partition numbers for $(1,1)$.)",
 "source": "OPAC post, 26 Jan 2020 (OPAC-031)",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Two kinds of variables",
-"text": "Ordinary variables like $x_1,x_2$ multiply in either order. Odd variables like $\\theta_1,\\theta_2$ flip sign when swapped, so $\\theta_1\\theta_1=-\\theta_1\\theta_1$, which forces $\\theta_1^2=0$."
-},
-{
-"title": "A swap symmetry",
-"text": "With two labels, swap 1 and 2 everywhere. Expressions like $x_1+x_2$, $x_1x_2$, $\\theta_1+\\theta_2$ and $x_1\\theta_1+x_2\\theta_2$ do not change."
-},
-{
-"title": "Set them to zero",
-"text": "Declare every such unchanged expression (without a constant) equal to zero. With only $x$'s, the pieces $1$ and $x_1$ survive: $2$ pieces."
-},
-{
-"title": "Add odd variables",
-"text": "With one set of each kind, $1$, $x_1$ and $\\theta_1$ survive: $3$ pieces. For more labels and more sets of variables, the leftovers are mostly a mystery."
 }
-],
-"question": "When all symmetric expressions are set to zero, what is left over, how big is it, and how do the symmetries act on it?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"2\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Two labels, swap symmetry: what survives?</text><rect data-step=\"2\" x=\"30\" y=\"44\" width=\"200\" height=\"170\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\" rx=\"2\"/><text data-step=\"3\" x=\"130\" y=\"70\" font-size=\"14\" fill=\"#ea580c\" font-weight=\"600\">set to zero</text><text data-step=\"2\" x=\"130\" y=\"100\" font-size=\"15\" fill=\"#111216\">x₁ + x₂</text><text data-step=\"2\" x=\"130\" y=\"128\" font-size=\"15\" fill=\"#111216\">x₁x₂</text><text data-step=\"2\" x=\"130\" y=\"156\" font-size=\"15\" fill=\"#111216\">θ₁ + θ₂</text><text data-step=\"2\" x=\"130\" y=\"184\" font-size=\"15\" fill=\"#111216\">x₁θ₁ + x₂θ₂</text><rect data-step=\"3\" x=\"250\" y=\"44\" width=\"200\" height=\"170\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\" rx=\"2\"/><text data-step=\"3\" x=\"350\" y=\"70\" font-size=\"14\" fill=\"#2f3bff\" font-weight=\"600\">what survives</text><text data-step=\"4\" x=\"350\" y=\"108\" font-size=\"16\" fill=\"#111216\">1,   x₁,   θ₁</text><text data-step=\"4\" x=\"350\" y=\"146\" font-size=\"15\" fill=\"#16a34a\" font-weight=\"600\">3 pieces</text><text data-step=\"3\" x=\"350\" y=\"178\" font-size=\"13\" fill=\"#5f6670\">only x's: 1, x₁ → 2 pieces</text><text data-step=\"1\" x=\"240\" y=\"240\" font-size=\"14\" fill=\"#111216\">Rule for θ's: θ₁θ₂ = −θ₂θ₁, so θ₁² = 0</text></g></svg>",
-"svg_alt": "A panel listing the symmetric expressions x₁ + x₂, x₁x₂, θ₁ + θ₂ and x₁θ₁ + x₂θ₂ that are set to zero, beside a panel showing the three surviving pieces 1, x₁ and θ₁.",
-"takeaway": "These rings connect representation theory, geometry and famous counting sequences, and the mixed case is a new frontier after the shuffle theorem."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-031-problem.mp4",
+"poster": "problems/videos/opac-031-problem.jpg"
 }
 },
 "cite": {
@@ -3726,40 +2080,7 @@ window.PROBLEMS = [
 "checked": false,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-032.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-032.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -3771,30 +2092,12 @@ window.PROBLEMS = [
 "statement": "Problem. Classify the central ($k=0$) and internal ($k=-1$) zonotopal algebras $\\mathcal C^{(k)}_G$ up to isomorphism (graded or non-graded). Conjecture (Nenashev): for connected $G_1,G_2$, $\\mathcal C^{(0)}_{G_1}\\cong\\mathcal C^{(0)}_{G_2}$ if and only if their bridge-free matroids (the graphic matroids with all bridges removed) are isomorphic.",
 "source": "OPAC post, 8 Mar 2020 (OPAC-032)",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Networks become algebra",
-"text": "From a network of dots and links, build a rule for when a polynomial counts as zero. The result is an algebra whose size reflects the network."
-},
-{
-"title": "Size counts trees",
-"text": "For the central algebra, the size equals the number of spanning trees: ways to keep just enough links to connect every dot without a loop."
-},
-{
-"title": "A triangle",
-"text": "A triangle has $3$ spanning trees, one for each link you leave out."
-},
-{
-"title": "Add a leaf",
-"text": "Hang an extra dot off the triangle. Its link must always be kept, so there are still $3$ spanning trees. Do the two networks give the same algebra?"
 }
-],
-"question": "Exactly when do two different networks produce the same central algebra, or the same internal algebra?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"2\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Central algebra size = number of spanning trees</text><line data-step=\"1\" x1=\"90\" y1=\"60\" x2=\"60\" y2=\"112\" stroke=\"#111216\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"60\" y1=\"112\" x2=\"120\" y2=\"112\" stroke=\"#111216\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"120\" y1=\"112\" x2=\"90\" y2=\"60\" stroke=\"#111216\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"90\" cy=\"60\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"60\" cy=\"112\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"120\" cy=\"112\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"90\" y=\"140\" font-size=\"14\" fill=\"#111216\">triangle</text><line data-step=\"3\" x1=\"40\" y1=\"172\" x2=\"22\" y2=\"203\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><line data-step=\"3\" x1=\"22\" y1=\"203\" x2=\"58\" y2=\"203\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"3\" x1=\"58\" y1=\"203\" x2=\"40\" y2=\"172\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"3\" cx=\"40\" cy=\"172\" r=\"3\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"3\" cx=\"22\" cy=\"203\" r=\"3\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"3\" cx=\"58\" cy=\"203\" r=\"3\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><line data-step=\"3\" x1=\"90\" y1=\"172\" x2=\"72\" y2=\"203\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"3\" x1=\"72\" y1=\"203\" x2=\"108\" y2=\"203\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><line data-step=\"3\" x1=\"108\" y1=\"203\" x2=\"90\" y2=\"172\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"3\" cx=\"90\" cy=\"172\" r=\"3\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"3\" cx=\"72\" cy=\"203\" r=\"3\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"3\" cx=\"108\" cy=\"203\" r=\"3\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><line data-step=\"3\" x1=\"140\" y1=\"172\" x2=\"122\" y2=\"203\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"3\" x1=\"122\" y1=\"203\" x2=\"158\" y2=\"203\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"3\" x1=\"158\" y1=\"203\" x2=\"140\" y2=\"172\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><circle data-step=\"3\" cx=\"140\" cy=\"172\" r=\"3\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"3\" cx=\"122\" cy=\"203\" r=\"3\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"3\" cx=\"158\" cy=\"203\" r=\"3\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"3\" x=\"90\" y=\"232\" font-size=\"14\" fill=\"#2f3bff\" font-weight=\"600\">3 spanning trees</text><line data-step=\"4\" x1=\"240\" y1=\"50\" x2=\"240\" y2=\"240\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><line data-step=\"4\" x1=\"330\" y1=\"60\" x2=\"300\" y2=\"112\" stroke=\"#111216\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"4\" x1=\"300\" y1=\"112\" x2=\"360\" y2=\"112\" stroke=\"#111216\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"4\" x1=\"360\" y1=\"112\" x2=\"330\" y2=\"60\" stroke=\"#111216\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"4\" cx=\"330\" cy=\"60\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"4\" cx=\"300\" cy=\"112\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"4\" cx=\"360\" cy=\"112\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><line data-step=\"4\" x1=\"360\" y1=\"112\" x2=\"430\" y2=\"112\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"4\" cx=\"430\" cy=\"112\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"4\" cx=\"360\" cy=\"112\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"4\" x=\"380\" y=\"140\" font-size=\"14\" fill=\"#111216\">triangle + a leaf</text><text data-step=\"4\" x=\"395\" y=\"102\" font-size=\"13\" fill=\"#ea580c\">must keep</text><text data-step=\"4\" x=\"360\" y=\"180\" font-size=\"13\" fill=\"#5f6670\">leaf edge is compulsory,</text><text data-step=\"4\" x=\"360\" y=\"198\" font-size=\"13\" fill=\"#5f6670\">then drop 1 of 3 edges</text><text data-step=\"4\" x=\"360\" y=\"232\" font-size=\"14\" fill=\"#2f3bff\" font-weight=\"600\">3 spanning trees</text></g></svg>",
-"svg_alt": "A triangle with its three spanning trees drawn small underneath, beside a triangle with an extra leaf whose edge must always be kept, also giving three spanning trees.",
-"takeaway": "It asks how much of a network's structure is remembered by its algebra, linking graph theory, matroids and commutative algebra."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-032-problem.mp4",
+"poster": "problems/videos/opac-032-problem.jpg"
 }
 },
 "cite": {
@@ -3829,40 +2132,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-033.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-033.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -3874,30 +2144,12 @@ window.PROBLEMS = [
 "statement": "Problem. Find a Banff quiver that is not Louise, or prove that none exists, i.e. decide whether $\\mathcal B\\setminus\\mathcal L=\\varnothing$.",
 "source": "OPAC post, 10 Jan 2021 (OPAC-033)",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Dots and arrows",
-"text": "A quiver is a network of dots joined by arrows, with no arrow from a dot to itself and no pair of opposite arrows."
-},
-{
-"title": "Choose an arrow",
-"text": "Pick an arrow that does not lie on an endless round trip. In $A\\to B\\to C$ every arrow qualifies, so take $A\\to B$."
-},
-{
-"title": "The Banff check",
-"text": "Delete one end at a time. Deleting $A$ leaves $B\\to C$; deleting $B$ leaves $A$ and $C$ with no arrows. Both smaller networks must pass the test too."
-},
-{
-"title": "Louise checks more",
-"text": "Louise also deletes both ends together, leaving just $C$. Local rewiring of arrows is allowed in both tests."
 }
-],
-"question": "Is there a network of arrows that passes the Banff test but fails the stricter Louise test?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"2\" x=\"240\" y=\"22\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Cut the arrow A → B and check the pieces</text><line data-step=\"1\" x1=\"206.0\" y1=\"62.0\" x2=\"230.0\" y2=\"62.0\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"1\" points=\"230.0,62.0 222.0,66.0 222.0,58.0\" fill=\"#111216\"/><line data-step=\"1\" x1=\"262.0\" y1=\"62.0\" x2=\"286.0\" y2=\"62.0\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"1\" points=\"286.0,62.0 278.0,66.0 278.0,58.0\" fill=\"#111216\"/><circle data-step=\"1\" cx=\"190\" cy=\"62\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"190\" y=\"67\" font-size=\"14\" fill=\"#111216\">A</text><circle data-step=\"1\" cx=\"246\" cy=\"62\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"246\" y=\"67\" font-size=\"14\" fill=\"#111216\">B</text><circle data-step=\"1\" cx=\"302\" cy=\"62\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"302\" y=\"67\" font-size=\"14\" fill=\"#111216\">C</text><line data-step=\"3\" x1=\"40\" y1=\"92\" x2=\"440\" y2=\"92\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><line data-step=\"3\" x1=\"88.0\" y1=\"140.0\" x2=\"104.0\" y2=\"140.0\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"3\" points=\"104.0,140.0 96.0,144.0 96.0,136.0\" fill=\"#111216\"/><circle data-step=\"3\" cx=\"24\" cy=\"140\" r=\"15\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><circle data-step=\"3\" cx=\"72\" cy=\"140\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"3\" x=\"72\" y=\"145\" font-size=\"14\" fill=\"#111216\">B</text><circle data-step=\"3\" cx=\"120\" cy=\"140\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"3\" x=\"120\" y=\"145\" font-size=\"14\" fill=\"#111216\">C</text><text data-step=\"3\" x=\"72\" y=\"186\" font-size=\"13\" fill=\"#2f3bff\">delete A</text><text data-step=\"3\" x=\"72\" y=\"204\" font-size=\"13\" fill=\"#5f6670\">B → C</text><circle data-step=\"3\" cx=\"184\" cy=\"140\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"3\" x=\"184\" y=\"145\" font-size=\"14\" fill=\"#111216\">A</text><circle data-step=\"3\" cx=\"232\" cy=\"140\" r=\"15\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><circle data-step=\"3\" cx=\"280\" cy=\"140\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"3\" x=\"280\" y=\"145\" font-size=\"14\" fill=\"#111216\">C</text><text data-step=\"3\" x=\"232\" y=\"186\" font-size=\"13\" fill=\"#2f3bff\">delete B</text><text data-step=\"3\" x=\"232\" y=\"204\" font-size=\"13\" fill=\"#5f6670\">A and C, no arrows</text><circle data-step=\"4\" cx=\"344\" cy=\"140\" r=\"15\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><circle data-step=\"4\" cx=\"392\" cy=\"140\" r=\"15\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><circle data-step=\"4\" cx=\"440\" cy=\"140\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"4\" x=\"440\" y=\"145\" font-size=\"14\" fill=\"#111216\">C</text><text data-step=\"4\" x=\"392\" y=\"186\" font-size=\"13\" fill=\"#ea580c\">delete A and B</text><text data-step=\"4\" x=\"392\" y=\"204\" font-size=\"13\" fill=\"#5f6670\">just C</text><text data-step=\"3\" x=\"150\" y=\"240\" font-size=\"13\" fill=\"#2f3bff\" font-weight=\"600\">Banff checks these two</text><text data-step=\"4\" x=\"392\" y=\"240\" font-size=\"13\" fill=\"#ea580c\" font-weight=\"600\">Louise also checks this</text></g></svg>",
-"svg_alt": "The quiver A → B → C with the arrow A → B chosen, and below it the three smaller quivers left after deleting A, deleting B, and deleting both A and B.",
-"takeaway": "Both tests are ways of certifying that a cluster algebra is well behaved, so knowing whether they agree tells us how strong each tool is."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-033-problem.mp4",
+"poster": "problems/videos/opac-033-problem.jpg"
 }
 },
 "cite": {
@@ -3934,22 +2186,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-034.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-034.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Source and sink cuts suffice for Banff quivers",
 "meta": "Lean 4 project · 7 modules",
 "href": "https://github.com/SimonRJ/opac-034",
@@ -3977,30 +2213,6 @@ window.PROBLEMS = [
 "source": "OPAC post, 10 Jan 2021 (OPAC-034)",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Sources and sinks",
-"text": "In a network of arrows, a source is a dot where every arrow points out, and a sink is a dot where every arrow points in."
-},
-{
-"title": "A chain of four",
-"text": "Draw $A\\to B\\to C\\to D$. Here $A$ is a source and $D$ is a sink."
-},
-{
-"title": "Easy places to cut",
-"text": "The outer arrows $A\\to B$ and $C\\to D$ touch a source or a sink. The middle arrow $B\\to C$ touches neither."
-},
-{
-"title": "The Banff test",
-"text": "The Banff test repeatedly cuts at a chosen arrow and checks the smaller pieces, with local rewiring allowed. The question is whether cutting only at source or sink arrows is always enough."
-}
-],
-"question": "Can every network that passes the Banff test pass it using only arrows that touch a source or a sink?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"3\" x=\"240\" y=\"26\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Which arrows touch a source or a sink?</text><line data-step=\"1\" x1=\"96.0\" y1=\"110.0\" x2=\"174.0\" y2=\"110.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon data-step=\"1\" points=\"174.0,110.0 165.0,114.5 165.0,105.5\" fill=\"#16a34a\"/><line data-step=\"1\" x1=\"206.0\" y1=\"110.0\" x2=\"284.0\" y2=\"110.0\" stroke=\"#9ca3af\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon data-step=\"1\" points=\"284.0,110.0 275.0,114.5 275.0,105.5\" fill=\"#9ca3af\"/><line data-step=\"1\" x1=\"316.0\" y1=\"110.0\" x2=\"394.0\" y2=\"110.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon data-step=\"1\" points=\"394.0,110.0 385.0,114.5 385.0,105.5\" fill=\"#16a34a\"/><circle data-step=\"1\" cx=\"80\" cy=\"110\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"1\" x=\"80\" y=\"115\" font-size=\"14\" fill=\"#111216\">A</text><circle data-step=\"1\" cx=\"190\" cy=\"110\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"190\" y=\"115\" font-size=\"14\" fill=\"#111216\">B</text><circle data-step=\"1\" cx=\"300\" cy=\"110\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"300\" y=\"115\" font-size=\"14\" fill=\"#111216\">C</text><circle data-step=\"1\" cx=\"410\" cy=\"110\" r=\"15\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text data-step=\"1\" x=\"410\" y=\"115\" font-size=\"14\" fill=\"#111216\">D</text><text data-step=\"2\" x=\"80\" y=\"150\" font-size=\"14\" fill=\"#2f3bff\" font-weight=\"600\">source</text><text data-step=\"2\" x=\"80\" y=\"168\" font-size=\"13\" fill=\"#5f6670\">arrows only leave</text><text data-step=\"2\" x=\"410\" y=\"150\" font-size=\"14\" fill=\"#ea580c\" font-weight=\"600\">sink</text><text data-step=\"2\" x=\"410\" y=\"168\" font-size=\"13\" fill=\"#5f6670\">arrows only arrive</text><text data-step=\"3\" x=\"135\" y=\"96\" font-size=\"13\" fill=\"#16a34a\">yes</text><text data-step=\"3\" x=\"245\" y=\"96\" font-size=\"13\" fill=\"#5f6670\">no</text><text data-step=\"3\" x=\"355\" y=\"96\" font-size=\"13\" fill=\"#16a34a\">yes</text><text data-step=\"4\" x=\"240\" y=\"214\" font-size=\"14\" fill=\"#111216\">Question: can the Banff test always cut at a green arrow?</text><text data-step=\"4\" x=\"240\" y=\"238\" font-size=\"13\" fill=\"#5f6670\">(after rewiring the network if needed)</text></g></svg>",
-"svg_alt": "The chain A → B → C → D with A marked as a source, D as a sink, the two outer arrows marked yes and the middle arrow marked no.",
-"takeaway": "A positive answer makes the Banff test much easier to run, and it was the key step in showing that Banff quivers lie in class P."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -4010,30 +2222,17 @@ window.PROBLEMS = [
 "source": "arXiv:2305.17194, Theorem 3.3 (published in Algebr. Comb. 7 (2024))",
 "checked": true,
 "caveat": ""
-},
-"illustrated": {
-"steps": [
-{
-"title": "Yes, always",
-"text": "Tucker Ervin and Blake Jackson proved that sources and sinks suffice: every network that passes the Banff test passes it, after rewiring, using only arrows that touch a source or a sink."
-},
-{
-"title": "The stuck arrow",
-"text": "In $A\\to B\\to C\\to D$ the middle arrow $B\\to C$ touches neither the source $A$ nor the sink $D$."
-},
-{
-"title": "Flip at a source",
-"text": "Rewiring at a source just reverses its arrows. Flip at $A$: now $B\\to A$, so every arrow at $B$ points out and $B$ has become a source."
-},
-{
-"title": "Nothing is lost",
-"text": "Such flips away from the chosen arrow do not change whether the smaller pieces pass, so the check can continue at $B\\to C$. Repeating this argument proves the theorem."
 }
-],
-"answer": "Yes: cutting only at arrows that touch a source or a sink is always enough for the Banff test.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\" text-anchor=\"middle\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Sources and sinks always suffice (Ervin and Jackson)</text></g><g data-step=\"2\" text-anchor=\"middle\"><line x1=\"95\" y1=\"66\" x2=\"167\" y2=\"66\" stroke=\"#111216\" stroke-width=\"3\"/><polygon points=\"175.0,66.0 167.0,70.0 167.0,62.0\" fill=\"#111216\"/><line x1=\"205\" y1=\"66\" x2=\"277\" y2=\"66\" stroke=\"#9ca3af\" stroke-width=\"3\"/><polygon points=\"285.0,66.0 277.0,70.0 277.0,62.0\" fill=\"#9ca3af\"/><line x1=\"315\" y1=\"66\" x2=\"387\" y2=\"66\" stroke=\"#111216\" stroke-width=\"3\"/><polygon points=\"395.0,66.0 387.0,70.0 387.0,62.0\" fill=\"#111216\"/><circle cx=\"80\" cy=\"66\" r=\"14\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text x=\"80\" y=\"71\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">A</text><circle cx=\"190\" cy=\"66\" r=\"14\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text x=\"190\" y=\"71\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">B</text><circle cx=\"300\" cy=\"66\" r=\"14\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text x=\"300\" y=\"71\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">C</text><circle cx=\"410\" cy=\"66\" r=\"14\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"410\" y=\"71\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">D</text><text x=\"80\" y=\"102\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">source</text><text x=\"410\" y=\"102\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">sink</text><text x=\"245\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">neither</text></g><g data-step=\"3\" text-anchor=\"middle\"><text x=\"240\" y=\"132\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">flip at the source A: its arrow reverses</text><line x1=\"175\" y1=\"170\" x2=\"103\" y2=\"170\" stroke=\"#111216\" stroke-width=\"3\"/><polygon points=\"95.0,170.0 103.0,166.0 103.0,174.0\" fill=\"#111216\"/><line x1=\"205\" y1=\"170\" x2=\"277\" y2=\"170\" stroke=\"#9ca3af\" stroke-width=\"3\"/><polygon points=\"285.0,170.0 277.0,174.0 277.0,166.0\" fill=\"#9ca3af\"/><line x1=\"315\" y1=\"170\" x2=\"387\" y2=\"170\" stroke=\"#111216\" stroke-width=\"3\"/><polygon points=\"395.0,170.0 387.0,174.0 387.0,166.0\" fill=\"#111216\"/><circle cx=\"80\" cy=\"170\" r=\"14\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"80\" y=\"175\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">A</text><circle cx=\"190\" cy=\"170\" r=\"14\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text x=\"190\" y=\"175\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">B</text><circle cx=\"300\" cy=\"170\" r=\"14\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text x=\"300\" y=\"175\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">C</text><circle cx=\"410\" cy=\"170\" r=\"14\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"410\" y=\"175\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">D</text><text x=\"80\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">sink</text><text x=\"190\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">new source</text><text x=\"410\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">sink</text></g><g data-step=\"4\" text-anchor=\"middle\"><line x1=\"205\" y1=\"170\" x2=\"277\" y2=\"170\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"285.0,170.0 277.0,174.0 277.0,166.0\" fill=\"#16a34a\"/><text x=\"240\" y=\"236\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Now B → C touches a source: cut there</text><text x=\"240\" y=\"254\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">Such flips never change whether the smaller pieces pass</text></g></svg>",
-"svg_alt": "In the chain A to B to C to D the middle arrow touches no source or sink, but after flipping at the source A, B becomes a source and the arrow B to C can be cut."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-034-problem.mp4",
+"poster": "problems/videos/opac-034-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-034-solution.mp4",
+"poster": "problems/videos/opac-034-solution.jpg"
 }
 },
 "cite": {
@@ -4078,22 +2277,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-035.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-035.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Every nonempty Banff quiver is in class P",
 "meta": "Lean 4 project · builds on OPAC-034",
 "href": "https://github.com/SimonRJ/opac-035",
@@ -4121,30 +2304,6 @@ window.PROBLEMS = [
 "source": "OPAC post, 10 Jan 2021 (OPAC-035); definition of class P from Kontsevich–Soibelman, not given in the post",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Start from dots",
-"text": "Class P starts with a single dot and no arrows."
-},
-{
-"title": "Glue in one direction",
-"text": "Put two networks side by side and add arrows between them, all pointing from the first group to the second."
-},
-{
-"title": "Rewire freely",
-"text": "You may also rewire a network locally by mutation, a standard move that flips the arrows at one dot and adds shortcuts."
-},
-{
-"title": "An example",
-"text": "Start with $A\\to B$ as group 1 and a single dot $C$ as group 2. Add arrows $A\\to C$ and $B\\to C$. All three dots are now joined in pairs."
-}
-],
-"question": "Can every network that passes the Banff test be built from single dots by one-way gluing and rewiring?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"2\" x=\"240\" y=\"26\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Glue two networks: all new arrows go one way</text><rect data-step=\"2\" x=\"40\" y=\"60\" width=\"190\" height=\"100\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\" rx=\"2\"/><text data-step=\"2\" x=\"135\" y=\"80\" font-size=\"13\" fill=\"#2f3bff\">group 1</text><rect data-step=\"2\" x=\"330\" y=\"60\" width=\"110\" height=\"100\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\" rx=\"2\"/><text data-step=\"2\" x=\"385\" y=\"80\" font-size=\"13\" fill=\"#ea580c\">group 2</text><line data-step=\"2\" x1=\"101.0\" y1=\"120.0\" x2=\"169.0\" y2=\"120.0\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"2\" points=\"169.0,120.0 161.0,124.0 161.0,116.0\" fill=\"#111216\"/><path data-step=\"2\" d=\"M 99 112 Q 240 40 370 114\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon data-step=\"2\" points=\"370,114 360.0,113.4 364.4,105.6\" fill=\"#ea580c\"/><line data-step=\"2\" x1=\"201.0\" y1=\"120.0\" x2=\"369.0\" y2=\"120.0\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon data-step=\"2\" points=\"369.0,120.0 360.0,124.5 360.0,115.5\" fill=\"#ea580c\"/><circle data-step=\"1\" cx=\"85\" cy=\"120\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"85\" y=\"125\" font-size=\"14\" fill=\"#111216\">A</text><circle data-step=\"1\" cx=\"185\" cy=\"120\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"185\" y=\"125\" font-size=\"14\" fill=\"#111216\">B</text><circle data-step=\"1\" cx=\"385\" cy=\"120\" r=\"15\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"385\" y=\"125\" font-size=\"14\" fill=\"#111216\">C</text><text data-step=\"4\" x=\"240\" y=\"196\" font-size=\"14\" fill=\"#111216\">A → B glued to C, with arrows A → C and B → C</text><text data-step=\"3\" x=\"240\" y=\"222\" font-size=\"13\" fill=\"#5f6670\">Class P: start from single dots, glue like this, rewire</text><text data-step=\"4\" x=\"240\" y=\"242\" font-size=\"13\" fill=\"#5f6670\">Is every Banff network buildable this way?</text></g></svg>",
-"svg_alt": "Group 1 containing A → B and group 2 containing C, joined by new arrows A → C and B → C that all point from group 1 to group 2.",
-"takeaway": "Quivers in class P are known to have reddening sequences, a sign of well-behaved Donaldson–Thomas theory, so this links the Banff test to deep structure in cluster algebras."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -4152,30 +2311,17 @@ window.PROBLEMS = [
 "source": "arXiv:2305.17194, Corollary 3.4 (from Theorem 3.3 and Proposition 2.21; published in Algebr. Comb. 7 (2024))",
 "checked": true,
 "caveat": ""
-},
-"illustrated": {
-"steps": [
-{
-"title": "Yes, all of them",
-"text": "Tucker Ervin and Blake Jackson proved that every Banff network lies in class P, as a consequence of their sources-and-sinks theorem."
-},
-{
-"title": "A source peels off",
-"text": "If dot $A$ is a source, all its arrows point out. So the network is $A$ alone glued one way to the rest. A sink works the same way, with the arrows pointing in."
-},
-{
-"title": "A small example",
-"text": "In $A\\to B\\to C$, glue $A$ to $B\\to C$, and $B\\to C$ is just $B$ glued one way to $C$. Three single dots and two one-way gluings build it."
-},
-{
-"title": "Why this always works",
-"text": "The Banff test can always cut at an arrow touching a source or sink, after rewiring. Each such cut matches a one-way gluing, and rewiring is allowed in class P too."
 }
-],
-"answer": "Yes: every network that passes the Banff test can be built from single dots by one-way gluing and rewiring.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\" text-anchor=\"middle\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Every Banff quiver lies in class P</text></g><g data-step=\"2\" text-anchor=\"middle\"><rect x=\"40\" y=\"46\" width=\"90\" height=\"80\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect x=\"190\" y=\"46\" width=\"250\" height=\"80\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"86\" x2=\"227\" y2=\"86\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"235.0,86.0 227.0,90.0 227.0,82.0\" fill=\"#ea580c\"/><circle cx=\"85\" cy=\"86\" r=\"14\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text x=\"85\" y=\"91\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">A</text><text x=\"85\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">source A</text><text x=\"315\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">the rest</text><text x=\"240\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">every new arrow leaves A: a one-way gluing</text></g><g data-step=\"3\" text-anchor=\"middle\"><line x1=\"265\" y1=\"86\" x2=\"357\" y2=\"86\" stroke=\"#111216\" stroke-width=\"2\"/><polygon points=\"365.0,86.0 357.0,90.0 357.0,82.0\" fill=\"#111216\"/><circle cx=\"250\" cy=\"86\" r=\"14\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text x=\"250\" y=\"91\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">B</text><circle cx=\"380\" cy=\"86\" r=\"14\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text x=\"380\" y=\"91\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">C</text><text x=\"240\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">B → C is dot B glued one way to dot C</text><text x=\"240\" y=\"220\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">3 single dots, 2 one-way gluings</text></g><g data-step=\"4\" text-anchor=\"middle\"><text x=\"240\" y=\"250\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" font-weight=\"600\">Banff: cut at a source or sink, so glue one way: class P</text></g></svg>",
-"svg_alt": "The chain A to B to C is split as the source A glued one way to B to C, which in turn is B glued one way to C."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-035-problem.mp4",
+"poster": "problems/videos/opac-035-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-035-solution.mp4",
+"poster": "problems/videos/opac-035-solution.jpg"
 }
 },
 "cite": {
@@ -4220,30 +2366,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-036.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-036.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Announced by Zinn-Justin",
 "meta": "Talk abstract · no written proof yet",
 "href": "https://www.ipam.ucla.edu/abstract/?pcode=GSIWS2&tid=19598",
@@ -4264,30 +2386,6 @@ window.PROBLEMS = [
 "source": "OPAC post, 2 Aug 2022 (OPAC-036)",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Arrangements as grids",
-"text": "An arrangement of objects can be drawn as a grid of 0s and 1s with a single 1 in each row and column."
-},
-{
-"title": "Signed arrangements",
-"text": "Signed arrangements become grids twice as large that look the same after a half turn. For one object both 2 by 2 grids qualify."
-},
-{
-"title": "Filling the gaps",
-"text": "In the usual order on arrangements, some pairs have two competing smallest grids above them. Filling such gaps needs new grids with $-1$ entries."
-},
-{
-"title": "Which grids?",
-"text": "For three signed objects there are $140$ half-turn symmetric sign grids, but filling the gaps uses only $132$ of them."
-}
-],
-"question": "Exactly which grids with 1s and −1s are needed to fill all the gaps in the order on signed arrangements?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"1\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Signed arrangements as grids</text><rect data-step=\"1\" x=\"40\" y=\"50\" width=\"28\" height=\"28\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"1\" x=\"54.0\" y=\"69.0\" font-size=\"14\" fill=\"#111216\">1</text><rect data-step=\"1\" x=\"68\" y=\"50\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"1\" x=\"82.0\" y=\"69.0\" font-size=\"14\" fill=\"#9ca3af\">0</text><rect data-step=\"1\" x=\"40\" y=\"78\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"1\" x=\"54.0\" y=\"97.0\" font-size=\"14\" fill=\"#9ca3af\">0</text><rect data-step=\"1\" x=\"68\" y=\"78\" width=\"28\" height=\"28\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"1\" x=\"82.0\" y=\"97.0\" font-size=\"14\" fill=\"#111216\">1</text><rect data-step=\"2\" x=\"130\" y=\"50\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"2\" x=\"144.0\" y=\"69.0\" font-size=\"14\" fill=\"#9ca3af\">0</text><rect data-step=\"2\" x=\"158\" y=\"50\" width=\"28\" height=\"28\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"2\" x=\"172.0\" y=\"69.0\" font-size=\"14\" fill=\"#111216\">1</text><rect data-step=\"2\" x=\"130\" y=\"78\" width=\"28\" height=\"28\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"2\" x=\"144.0\" y=\"97.0\" font-size=\"14\" fill=\"#111216\">1</text><rect data-step=\"2\" x=\"158\" y=\"78\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"2\" x=\"172.0\" y=\"97.0\" font-size=\"14\" fill=\"#9ca3af\">0</text><text data-step=\"2\" x=\"124\" y=\"134\" font-size=\"13\" fill=\"#5f6670\">both look the same after</text><text data-step=\"2\" x=\"124\" y=\"152\" font-size=\"13\" fill=\"#5f6670\">a half turn (n = 1)</text><line data-step=\"3\" x1=\"240\" y1=\"44\" x2=\"240\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><rect data-step=\"3\" x=\"318\" y=\"50\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"3\" x=\"332.0\" y=\"69.0\" font-size=\"14\" fill=\"#9ca3af\">0</text><rect data-step=\"3\" x=\"346\" y=\"50\" width=\"28\" height=\"28\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"3\" x=\"360.0\" y=\"69.0\" font-size=\"14\" fill=\"#111216\">1</text><rect data-step=\"3\" x=\"374\" y=\"50\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"3\" x=\"388.0\" y=\"69.0\" font-size=\"14\" fill=\"#9ca3af\">0</text><rect data-step=\"3\" x=\"318\" y=\"78\" width=\"28\" height=\"28\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"3\" x=\"332.0\" y=\"97.0\" font-size=\"14\" fill=\"#111216\">1</text><rect data-step=\"3\" x=\"346\" y=\"78\" width=\"28\" height=\"28\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"3\" x=\"360.0\" y=\"97.0\" font-size=\"13\" fill=\"#ea580c\">−1</text><rect data-step=\"3\" x=\"374\" y=\"78\" width=\"28\" height=\"28\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"3\" x=\"388.0\" y=\"97.0\" font-size=\"14\" fill=\"#111216\">1</text><rect data-step=\"3\" x=\"318\" y=\"106\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"3\" x=\"332.0\" y=\"125.0\" font-size=\"14\" fill=\"#9ca3af\">0</text><rect data-step=\"3\" x=\"346\" y=\"106\" width=\"28\" height=\"28\" fill=\"#e0e7ff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"3\" x=\"360.0\" y=\"125.0\" font-size=\"14\" fill=\"#111216\">1</text><rect data-step=\"3\" x=\"374\" y=\"106\" width=\"28\" height=\"28\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.2\"/><text data-step=\"3\" x=\"388.0\" y=\"125.0\" font-size=\"14\" fill=\"#9ca3af\">0</text><text data-step=\"3\" x=\"360\" y=\"154\" font-size=\"13\" fill=\"#ea580c\" font-weight=\"600\">a gap-filler with a −1</text><text data-step=\"3\" x=\"360\" y=\"172\" font-size=\"13\" fill=\"#5f6670\">(ordinary arrangements, n = 3)</text><text data-step=\"4\" x=\"240\" y=\"222\" font-size=\"13\" fill=\"#111216\">Half-turn symmetric 6 × 6 sign grids: 140 for n = 3,</text><text data-step=\"4\" x=\"240\" y=\"242\" font-size=\"13\" fill=\"#111216\">but the completed order has only 132 of them. Which ones?</text></g></svg>",
-"svg_alt": "The two 2 by 2 permutation grids that are unchanged by a half turn, and a 3 by 3 grid with a −1 in the centre that fills a gap in the ordinary order.",
-"takeaway": "In the unsigned case the answer is the famous alternating sign matrices, so the signed case should reveal a new family with similar structure."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -4295,30 +2393,13 @@ window.PROBLEMS = [
 "source": "IPAM talk abstract, Workshop II: Integrability and Algebraic Combinatorics, April 2024; rank-matrix form as reported in the OPAC record",
 "checked": false,
 "caveat": "Announced in a talk only; no written statement or proof has appeared (unpublished as of February 2025)."
-},
-"illustrated": {
-"steps": [
-{
-"title": "A talk, not a paper",
-"text": "In April 2024 Paul Zinn-Justin gave a talk at IPAM announcing an explicit description of the completed type B order."
-},
-{
-"title": "Where to look",
-"text": "The answer lies among sign grids that look the same after a half turn. For three signed objects there are $140$ such grids, and the completion uses $132$ of them."
-},
-{
-"title": "A test on running sums",
-"text": "The announced rule is reported to test each grid's rank table: the running sums of its entries counted from the top-right corner. The small grid shown has rank table rows $1\\,1\\,0$, $2\\,1\\,1$, $3\\,2\\,1$."
-},
-{
-"title": "Still unwritten",
-"text": "As of February 2025 the proof was unpublished, so the problem counts as announced rather than solved."
 }
-],
-"answer": "An answer has been announced, a test on each grid's running sums that keeps exactly the right grids, but no written proof has appeared.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\" text-anchor=\"middle\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Announced in a 2024 talk: a test that keeps the right grids</text></g><g data-step=\"2\" text-anchor=\"middle\"><rect x=\"30\" y=\"40\" width=\"170\" height=\"60\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text x=\"115\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">140 symmetric</text><text x=\"115\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">sign grids (n = 3)</text><line x1=\"205\" y1=\"70\" x2=\"267\" y2=\"70\" stroke=\"#111216\" stroke-width=\"2\"/><polygon points=\"275.0,70.0 267.0,74.0 267.0,66.0\" fill=\"#111216\"/><text x=\"240\" y=\"62\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">test</text><rect x=\"280\" y=\"40\" width=\"170\" height=\"60\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text x=\"365\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">132 of them in</text><text x=\"365\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">the completion</text></g><g data-step=\"3\" text-anchor=\"middle\"><rect x=\"80\" y=\"120\" width=\"84\" height=\"84\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.2\"/><rect x=\"108\" y=\"148\" width=\"28\" height=\"28\" fill=\"#ffedd5\" stroke=\"#111216\" stroke-width=\"1.2\"/><line x1=\"108\" y1=\"120\" x2=\"108\" y2=\"204\" stroke=\"#111216\" stroke-width=\"1\"/><line x1=\"136\" y1=\"120\" x2=\"136\" y2=\"204\" stroke=\"#111216\" stroke-width=\"1\"/><line x1=\"80\" y1=\"148\" x2=\"164\" y2=\"148\" stroke=\"#111216\" stroke-width=\"1\"/><line x1=\"80\" y1=\"176\" x2=\"164\" y2=\"176\" stroke=\"#111216\" stroke-width=\"1\"/><text x=\"94\" y=\"139\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">0</text><text x=\"122\" y=\"139\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"150\" y=\"139\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">0</text><text x=\"94\" y=\"167\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"122\" y=\"167\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">−1</text><text x=\"150\" y=\"167\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"94\" y=\"195\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">0</text><text x=\"122\" y=\"195\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"150\" y=\"195\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">0</text><line x1=\"190\" y1=\"162\" x2=\"282\" y2=\"162\" stroke=\"#111216\" stroke-width=\"2\"/><polygon points=\"290.0,162.0 282.0,166.0 282.0,158.0\" fill=\"#111216\"/><text x=\"240\" y=\"154\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">running sums</text><rect x=\"310\" y=\"120\" width=\"84\" height=\"84\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.2\"/><line x1=\"338\" y1=\"120\" x2=\"338\" y2=\"204\" stroke=\"#111216\" stroke-width=\"1\"/><line x1=\"366\" y1=\"120\" x2=\"366\" y2=\"204\" stroke=\"#111216\" stroke-width=\"1\"/><line x1=\"310\" y1=\"148\" x2=\"394\" y2=\"148\" stroke=\"#111216\" stroke-width=\"1\"/><line x1=\"310\" y1=\"176\" x2=\"394\" y2=\"176\" stroke=\"#111216\" stroke-width=\"1\"/><text x=\"324\" y=\"139\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"352\" y=\"139\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"380\" y=\"139\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">0</text><text x=\"324\" y=\"167\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">2</text><text x=\"352\" y=\"167\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"380\" y=\"167\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"324\" y=\"195\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">3</text><text x=\"352\" y=\"195\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">2</text><text x=\"380\" y=\"195\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"122\" y=\"224\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">a sign grid</text><text x=\"352\" y=\"224\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">its rank table</text></g><g data-step=\"4\" text-anchor=\"middle\"><text x=\"240\" y=\"252\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">The rule is announced; a written proof has not appeared</text></g></svg>",
-"svg_alt": "A test sends 140 symmetric sign grids down to the 132 in the completion, and a 3 by 3 sign grid with a −1 is turned into its table of running sums."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-036-problem.mp4",
+"poster": "problems/videos/opac-036-problem.jpg"
 }
 },
 "cite": {
@@ -4361,40 +2442,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/opac-037.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/opac-037.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -4405,30 +2453,12 @@ window.PROBLEMS = [
 "statement": "Problem. Give a formula for $\\#\\widehat{B_n}$, the number of elements of the Dedekind–MacNeille completion of type B Bruhat order.",
 "source": "OPAC post, 2 Aug 2022 (OPAC-037)",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Signed arrangements",
-"text": "Arrange $n$ objects in order and give each a plus or minus sign. With $2$ objects there are $2$ orders and $4$ sign choices: $8$ signed arrangements."
-},
-{
-"title": "Gaps in the order",
-"text": "These arrangements have a natural ordering, but some pairs have no single best arrangement just above them."
-},
-{
-"title": "Fill the gaps",
-"text": "Add the fewest new entries so every pair has one best entry above and one below. For $2$ objects the result has $10$ entries, so $2$ were added."
-},
-{
-"title": "Growing fast",
-"text": "The counts are $2$, $10$, $132$ and $4824$ for $1$ to $4$ objects. The prime $67$ hiding in $4824$ suggests no simple product formula."
 }
-],
-"question": "Is there a formula for the number of entries in the completed order for any number of signed objects?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"1\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">How many entries after filling the gaps?</text><text data-step=\"1\" x=\"70\" y=\"58\" font-size=\"14\" fill=\"#5f6670\">objects n</text><text data-step=\"1\" x=\"200\" y=\"58\" font-size=\"14\" fill=\"#5f6670\">signed arrangements</text><text data-step=\"2\" x=\"350\" y=\"58\" font-size=\"14\" fill=\"#5f6670\">completed order</text><line data-step=\"1\" x1=\"30\" y1=\"68\" x2=\"450\" y2=\"68\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"70\" y=\"94\" font-size=\"15\" fill=\"#111216\">1</text><text data-step=\"1\" x=\"200\" y=\"94\" font-size=\"15\" fill=\"#111216\">2</text><text data-step=\"3\" x=\"350\" y=\"94\" font-size=\"15\" fill=\"#2f3bff\" font-weight=\"600\">2</text><text data-step=\"1\" x=\"70\" y=\"124\" font-size=\"15\" fill=\"#111216\">2</text><text data-step=\"1\" x=\"200\" y=\"124\" font-size=\"15\" fill=\"#111216\">8</text><text data-step=\"3\" x=\"350\" y=\"124\" font-size=\"15\" fill=\"#2f3bff\" font-weight=\"600\">10</text><text data-step=\"4\" x=\"70\" y=\"154\" font-size=\"15\" fill=\"#111216\">3</text><text data-step=\"4\" x=\"200\" y=\"154\" font-size=\"15\" fill=\"#111216\">48</text><text data-step=\"4\" x=\"350\" y=\"154\" font-size=\"15\" fill=\"#2f3bff\" font-weight=\"600\">132</text><text data-step=\"4\" x=\"70\" y=\"184\" font-size=\"15\" fill=\"#111216\">4</text><text data-step=\"4\" x=\"200\" y=\"184\" font-size=\"15\" fill=\"#111216\">384</text><text data-step=\"4\" x=\"350\" y=\"184\" font-size=\"15\" fill=\"#2f3bff\" font-weight=\"600\">4824</text><text data-step=\"4\" x=\"200\" y=\"224\" font-size=\"14\" fill=\"#5f6670\">2ⁿ × n!</text><text data-step=\"4\" x=\"350\" y=\"224\" font-size=\"14\" fill=\"#ea580c\" font-weight=\"600\">formula unknown</text><text data-step=\"3\" x=\"240\" y=\"250\" font-size=\"13\" fill=\"#5f6670\">n = 2: 2 orders × 4 sign choices = 8; 2 new entries make 10</text></g></svg>",
-"svg_alt": "A table listing, for n = 1 to 4, the number of signed arrangements 2, 8, 48, 384 and the size of the completed order 2, 10, 132, 4824.",
-"takeaway": "Counting formulas often reveal hidden structure, as the alternating sign matrix formula did for the unsigned case."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-037-problem.mp4",
+"poster": "problems/videos/opac-037-problem.jpg"
 }
 },
 "cite": {
@@ -4465,32 +2495,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Counting negative entries",
-"meta": "Silent film · 1 min 16 sec",
-"href": "opac-038/watch.html",
-"also": [
-{
-"title": "Narrated lecture · 26:48",
-"href": "opac-038/lecture.html"
-}
-],
-"kind": "video",
-"state": "available"
-},
-{
-"title": "Explore the character table",
-"meta": "Three interactive cards",
-"href": "problems/opac-038.html#guide-038",
-"also": [
-{
-"title": "Slides · 8 pages",
-"href": "opac-038/slides.html"
-}
-],
-"kind": "interactive",
-"state": "available"
-},
-{
 "title": "Theorem A in Lean 4",
 "meta": "726 modules · replay log and audit",
 "href": "https://github.com/SimonRJ/opac-038",
@@ -4503,8 +2507,17 @@ window.PROBLEMS = [
 "meta": "Simon Watts · preprint · 35 pages",
 "href": "opac-038/paper.html",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Narrated lecture · 26:48",
+"href": "opac-038/lecture.html"
+},
+{
+"title": "Slides · 8 pages",
+"href": "opac-038/slides.html"
+}
+],
+"kind": "paper"
 }
 ],
 "statement": {
@@ -4518,30 +2531,6 @@ window.PROBLEMS = [
 "source": "OPAC post, 2 May 2025 (OPAC-038); MathOverflow question 420865",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Kinds of shuffles",
-"text": "Shuffles of $4$ cards come in $5$ kinds: leave them, swap two, swap two pairs, cycle three, or cycle all four. Each kind gets one column."
-},
-{
-"title": "Rows of numbers",
-"text": "Each way the shuffles can act gives a row of whole numbers, one per column. The sign row puts $-1$ on odd shuffles and $1$ on even ones."
-},
-{
-"title": "Count the negatives",
-"text": "For $4$ cards the rows have $0$, $2$, $1$, $2$ and $2$ negative entries. The sign row ties for the most."
-},
-{
-"title": "The big question",
-"text": "For large $n$, about half of the sign row is negative. Could any other row ever have more?"
-}
-],
-"question": "Once there are enough cards, does the sign row always have at least as many negative entries as every other row?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"1\" x=\"240\" y=\"22\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Character table of shuffles of 4 cards</text><text data-step=\"1\" x=\"149.0\" y=\"48\" font-size=\"13\" fill=\"#5f6670\">stay</text><text data-step=\"1\" x=\"207.0\" y=\"48\" font-size=\"13\" fill=\"#5f6670\">swap 2</text><text data-step=\"1\" x=\"265.0\" y=\"48\" font-size=\"13\" fill=\"#5f6670\">2 swaps</text><text data-step=\"1\" x=\"323.0\" y=\"48\" font-size=\"13\" fill=\"#5f6670\">3-cycle</text><text data-step=\"1\" x=\"381.0\" y=\"48\" font-size=\"13\" fill=\"#5f6670\">4-cycle</text><text data-step=\"1\" x=\"450\" y=\"48\" font-size=\"13\" fill=\"#5f6670\">neg.</text><rect data-step=\"2\" x=\"20\" y=\"58\" width=\"440\" height=\"30\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1\" rx=\"3\"/><text data-step=\"2\" x=\"26\" y=\"78\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">trivial</text><text data-step=\"2\" x=\"149.0\" y=\"78\" font-size=\"14\" fill=\"#111216\">1</text><text data-step=\"2\" x=\"207.0\" y=\"78\" font-size=\"14\" fill=\"#111216\">1</text><text data-step=\"2\" x=\"265.0\" y=\"78\" font-size=\"14\" fill=\"#111216\">1</text><text data-step=\"2\" x=\"323.0\" y=\"78\" font-size=\"14\" fill=\"#111216\">1</text><text data-step=\"2\" x=\"381.0\" y=\"78\" font-size=\"14\" fill=\"#111216\">1</text><text data-step=\"3\" x=\"450\" y=\"78\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">0</text><rect data-step=\"2\" x=\"20\" y=\"90\" width=\"440\" height=\"30\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1\" rx=\"3\"/><text data-step=\"2\" x=\"26\" y=\"110\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">3 + 1</text><text data-step=\"2\" x=\"149.0\" y=\"110\" font-size=\"14\" fill=\"#111216\">3</text><text data-step=\"2\" x=\"207.0\" y=\"110\" font-size=\"14\" fill=\"#111216\">1</text><text data-step=\"2\" x=\"265.0\" y=\"110\" font-size=\"14\" fill=\"#ea580c\">−1</text><text data-step=\"2\" x=\"323.0\" y=\"110\" font-size=\"14\" fill=\"#111216\">0</text><text data-step=\"2\" x=\"381.0\" y=\"110\" font-size=\"14\" fill=\"#ea580c\">−1</text><text data-step=\"3\" x=\"450\" y=\"110\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">2</text><rect data-step=\"2\" x=\"20\" y=\"122\" width=\"440\" height=\"30\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1\" rx=\"3\"/><text data-step=\"2\" x=\"26\" y=\"142\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">2 + 2</text><text data-step=\"2\" x=\"149.0\" y=\"142\" font-size=\"14\" fill=\"#111216\">2</text><text data-step=\"2\" x=\"207.0\" y=\"142\" font-size=\"14\" fill=\"#111216\">0</text><text data-step=\"2\" x=\"265.0\" y=\"142\" font-size=\"14\" fill=\"#111216\">2</text><text data-step=\"2\" x=\"323.0\" y=\"142\" font-size=\"14\" fill=\"#ea580c\">−1</text><text data-step=\"2\" x=\"381.0\" y=\"142\" font-size=\"14\" fill=\"#111216\">0</text><text data-step=\"3\" x=\"450\" y=\"142\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">1</text><rect data-step=\"2\" x=\"20\" y=\"154\" width=\"440\" height=\"30\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1\" rx=\"3\"/><text data-step=\"2\" x=\"26\" y=\"174\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">2 + 1 + 1</text><text data-step=\"2\" x=\"149.0\" y=\"174\" font-size=\"14\" fill=\"#111216\">3</text><text data-step=\"2\" x=\"207.0\" y=\"174\" font-size=\"14\" fill=\"#ea580c\">−1</text><text data-step=\"2\" x=\"265.0\" y=\"174\" font-size=\"14\" fill=\"#ea580c\">−1</text><text data-step=\"2\" x=\"323.0\" y=\"174\" font-size=\"14\" fill=\"#111216\">0</text><text data-step=\"2\" x=\"381.0\" y=\"174\" font-size=\"14\" fill=\"#111216\">1</text><text data-step=\"3\" x=\"450\" y=\"174\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">2</text><rect data-step=\"2\" x=\"20\" y=\"186\" width=\"440\" height=\"30\" fill=\"#e0e7ff\" stroke=\"#9ca3af\" stroke-width=\"1\" rx=\"3\"/><text data-step=\"2\" x=\"26\" y=\"206\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">sign</text><text data-step=\"2\" x=\"149.0\" y=\"206\" font-size=\"14\" fill=\"#111216\">1</text><text data-step=\"2\" x=\"207.0\" y=\"206\" font-size=\"14\" fill=\"#ea580c\">−1</text><text data-step=\"2\" x=\"265.0\" y=\"206\" font-size=\"14\" fill=\"#111216\">1</text><text data-step=\"2\" x=\"323.0\" y=\"206\" font-size=\"14\" fill=\"#111216\">1</text><text data-step=\"2\" x=\"381.0\" y=\"206\" font-size=\"14\" fill=\"#ea580c\">−1</text><text data-step=\"3\" x=\"450\" y=\"206\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">2</text><text data-step=\"4\" x=\"240\" y=\"240\" font-size=\"13\" fill=\"#5f6670\">Sign ties for most negatives here. For large n, is it always on top?</text></g></svg>",
-"svg_alt": "The character table of shuffles of 4 cards with negative entries in orange and a count column showing 0, 2, 1, 2 and 2 negatives, with the sign row highlighted.",
-"takeaway": "It probes how the signs of symmetric group characters are distributed, a basic and surprisingly hard question about the most studied finite groups."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -4551,34 +2540,17 @@ window.PROBLEMS = [
 "source": "Watts, Zenodo doi:10.5281/zenodo.25224583 (v1.0.0), Theorem A, read in the archived LaTeX source",
 "checked": true,
 "caveat": "Unrefereed preprint; Theorem A is formally verified in Lean 4."
-},
-"illustrated": {
-"steps": [
-{
-"title": "No: sign can be beaten",
-"text": "Simon Watts's December 2026 preprint builds, for every large enough $n$, a row that is negative on at least $55.9\\%$ of the columns. The sign row is negative on at most half."
-},
-{
-"title": "Rows made of blocks",
-"text": "The winning rows repeat a few lengths in blocks and end with a single box, like 8, 8, 8, 5, 5, 3, 3, 1 (the numbers are only illustrative). They have about $\\tfrac45 n^{1/4}$ rows."
-},
-{
-"title": "Fixed points decide",
-"text": "For almost every column, the sign of the entry depends on how many cards the shuffle leaves in place: below about $\\tfrac{16}{25}\\sqrt n$ fixed points it is negative, above it positive."
-},
-{
-"title": "Counting the columns",
-"text": "The share of shuffle types below that cut tends to $1-e^{-16\\pi/(25\\sqrt6)}\\approx 55.99\\%$, and zeros become rare. So more than half the entries are negative."
-},
-{
-"title": "Checked by computer",
-"text": "The main theorem is verified in the Lean proof assistant. Which row has the most negative entries is still open."
 }
-],
-"answer": "No: for every large enough number of cards, some row has at least 55.9% negative entries, more than the sign row's at most 50%.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\" text-anchor=\"middle\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">A row with more minus signs than the sign row</text><rect x=\"140\" y=\"38\" width=\"150\" height=\"22\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text x=\"130\" y=\"54\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"end\">sign row</text><text x=\"298\" y=\"54\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">at most 50%</text><rect x=\"140\" y=\"68\" width=\"167.7\" height=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text x=\"130\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"end\">new row</text><text x=\"316\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">at least 55.9%</text></g><g data-step=\"2\" text-anchor=\"middle\"><rect x=\"40\" y=\"118\" width=\"56\" height=\"7\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><rect x=\"40\" y=\"125\" width=\"56\" height=\"7\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><rect x=\"40\" y=\"132\" width=\"56\" height=\"7\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><rect x=\"40\" y=\"139\" width=\"35\" height=\"7\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><rect x=\"40\" y=\"146\" width=\"35\" height=\"7\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><rect x=\"40\" y=\"153\" width=\"21\" height=\"7\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><rect x=\"40\" y=\"160\" width=\"21\" height=\"7\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><rect x=\"40\" y=\"167\" width=\"7\" height=\"7\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1\"/><text x=\"75\" y=\"196\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">8,8,8,5,5,3,3,1</text><text x=\"75\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">blocks of equal parts</text></g><g data-step=\"3\" text-anchor=\"middle\"><line x1=\"200\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"#ea580c\" stroke-width=\"5\"/><line x1=\"300\" y1=\"150\" x2=\"450\" y2=\"150\" stroke=\"#2f3bff\" stroke-width=\"5\"/><line x1=\"300\" y1=\"138\" x2=\"300\" y2=\"162\" stroke=\"#111216\" stroke-width=\"2\"/><text x=\"250\" y=\"136\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">negative</text><text x=\"375\" y=\"136\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">positive</text><text x=\"300\" y=\"180\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">cut ≈ (16/25)√n</text><text x=\"325\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">fixed points of the shuffle</text></g><g data-step=\"4\" text-anchor=\"middle\"><text x=\"240\" y=\"234\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Share of columns below the cut tends to 55.99%</text></g><g data-step=\"5\" text-anchor=\"middle\"><text x=\"240\" y=\"254\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">Theorem A is checked in Lean; the exact maximum is open</text></g></svg>",
-"svg_alt": "Bars compare the sign row at most 50% negative with a constructed row at least 55.9%, beside a block-shaped partition and a fixed-point line split at about (16/25)√n."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/opac-038-problem.mp4",
+"poster": "problems/videos/opac-038-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-038-solution.mp4",
+"poster": "problems/videos/opac-038-solution.jpg"
 }
 },
 "cite": {
@@ -4623,30 +2595,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-01.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-01.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Adiprasito",
 "meta": "arXiv preprint · 2018",
 "href": "https://arxiv.org/abs/1812.10454",
@@ -4667,30 +2615,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 1",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "A mesh around a ball",
-"text": "Wrap a ball in triangles. An octahedron does this with $6$ corners, $12$ edges and $8$ triangles."
-},
-{
-"title": "Turn counts into h",
-"text": "A standard formula turns these counts into the h-vector. It starts $1$, then $6-3=3$, and by mirror symmetry the octahedron gives $(1,3,3,1)$."
-},
-{
-"title": "Rules for polytopes",
-"text": "For every convex shape made of triangles, the h-vector never goes down before the middle, and its jumps ($1$, then $2$ here) obey a precise growth rule."
-},
-{
-"title": "From shapes to spheres",
-"text": "The question is whether the same rules hold for every triangulated sphere, even ones that cannot be built as convex shapes, and for their homological look-alikes."
-}
-],
-"question": "Do the face counts of every triangulated sphere obey the same rules as those of convex shapes built from triangles?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><polygon data-step=\"1\" points=\"130,30 50,130 100,158\" fill=\"#e0e7ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><polygon data-step=\"1\" points=\"130,30 100,158 210,130\" fill=\"#e0e7ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><polygon data-step=\"1\" points=\"130,230 50,130 100,158\" fill=\"#e0e7ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><polygon data-step=\"1\" points=\"130,230 100,158 210,130\" fill=\"#e0e7ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><line data-step=\"1\" x1=\"130\" y1=\"30\" x2=\"160\" y2=\"104\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line data-step=\"1\" x1=\"130\" y1=\"230\" x2=\"160\" y2=\"104\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line data-step=\"1\" x1=\"50\" y1=\"130\" x2=\"160\" y2=\"104\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line data-step=\"1\" x1=\"160\" y1=\"104\" x2=\"210\" y2=\"130\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line data-step=\"1\" x1=\"130\" y1=\"30\" x2=\"50\" y2=\"130\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"130\" y1=\"30\" x2=\"210\" y2=\"130\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"130\" y1=\"30\" x2=\"100\" y2=\"158\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"130\" y1=\"230\" x2=\"50\" y2=\"130\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"130\" y1=\"230\" x2=\"210\" y2=\"130\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"130\" y1=\"230\" x2=\"100\" y2=\"158\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"50\" y1=\"130\" x2=\"100\" y2=\"158\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"100\" y1=\"158\" x2=\"210\" y2=\"130\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"130\" cy=\"30\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"130\" cy=\"230\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"50\" cy=\"130\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"210\" cy=\"130\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"100\" cy=\"158\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"160\" cy=\"104\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"345\" y=\"36\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Octahedron</text><text data-step=\"1\" x=\"345\" y=\"66\" font-size=\"14\" fill=\"#111216\">6 corners · 12 edges · 8 triangles</text><text data-step=\"2\" x=\"345\" y=\"98\" font-size=\"13\" fill=\"#5f6670\">h₁ = 6 − 3 = 3, and mirror symmetry gives</text><text data-step=\"2\" x=\"345\" y=\"132\" font-size=\"16\" fill=\"#2f3bff\" font-weight=\"600\">h-vector (1, 3, 3, 1)</text><text data-step=\"3\" x=\"345\" y=\"166\" font-size=\"14\" fill=\"#16a34a\">rises to the middle: 1 ≤ 3</text><text data-step=\"3\" x=\"345\" y=\"190\" font-size=\"14\" fill=\"#16a34a\">growth steps 1, 2 obey the size rule</text><text data-step=\"4\" x=\"345\" y=\"230\" font-size=\"13\" fill=\"#5f6670\">Do all triangulated spheres follow this?</text></g></svg>",
-"svg_alt": "An octahedron with 6 corners, 12 edges and 8 triangles, and its h-vector (1, 3, 3, 1) that rises up to the middle.",
-"takeaway": "It was called the main open problem on face numbers, and its solution needed powerful new algebraic tools."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -4698,30 +2622,17 @@ window.PROBLEMS = [
 "source": "arXiv:1812.10454 (v4), abstract and Theorem I",
 "checked": true,
 "caveat": "Preprint with no journal version listed; a later proof is by Adiprasito, Papadakis and Petrotou (arXiv:2101.07245)."
-},
-"illustrated": {
-"steps": [
-{
-"title": "Yes, for all spheres",
-"text": "In 2018 Karim Adiprasito proved that every triangulated sphere, and even every rational homology sphere, obeys exactly the face-count rules of convex simplicial polytopes."
-},
-{
-"title": "What the rules say",
-"text": "The h-vector reads the same backwards. Its jumps $g_i=h_i-h_{i-1}$ up to the middle are never negative, and each jump is capped by a formula in the previous one."
-},
-{
-"title": "An example",
-"text": "A 3-dimensional sphere with $8$ corners has $h=(1,4,h_2,4,1)$. The jump $g_1=3$ caps the next jump at $6$, so $4\\le h_2\\le10$."
-},
-{
-"title": "The key tool",
-"text": "For polytopes the rules come from a hard Lefschetz property of an algebra built from the faces, proved using convexity. Adiprasito proved this property for generic choices, with no convexity at all."
 }
-],
-"answer": "Yes: every triangulated sphere has the same possible face counts as a convex simplicial polytope.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\" text-anchor=\"middle\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Every sphere obeys the polytope rules (Adiprasito)</text></g><g data-step=\"2\" text-anchor=\"middle\"><rect x=\"40\" y=\"201\" width=\"30\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect x=\"90\" y=\"159\" width=\"30\" height=\"56\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"159\" width=\"30\" height=\"56\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect x=\"190\" y=\"159\" width=\"30\" height=\"56\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect x=\"240\" y=\"201\" width=\"30\" height=\"14\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text x=\"55\" y=\"234\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">h₀</text><text x=\"105\" y=\"234\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">h₁</text><text x=\"155\" y=\"234\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">h₂</text><text x=\"205\" y=\"234\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">h₃</text><text x=\"255\" y=\"234\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">h₄</text><text x=\"55\" y=\"195\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"105\" y=\"153\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">4</text><text x=\"205\" y=\"153\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">4</text><text x=\"255\" y=\"195\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"300\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">3-sphere with 8 corners</text><text x=\"300\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">h = (1, 4, h₂, 4, 1)</text></g><g data-step=\"3\" text-anchor=\"middle\"><rect x=\"140\" y=\"75\" width=\"30\" height=\"84\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text x=\"155\" y=\"69\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">4 to 10</text><text x=\"300\" y=\"126\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">jump g₁ = 4 − 1 = 3</text><text x=\"300\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">caps g₂ at 6, so</text><text x=\"300\" y=\"168\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\" text-anchor=\"start\">4 ≤ h₂ ≤ 10</text></g><g data-step=\"4\" text-anchor=\"middle\"><text x=\"300\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">holds for every sphere,</text><text x=\"300\" y=\"220\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">no convexity needed</text></g></svg>",
-"svg_alt": "Bars for the h-vector (1, 4, h₂, 4, 1) of a 3-sphere with 8 corners, with the middle bar allowed anywhere from 4 to 10."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-01-problem.mp4",
+"poster": "problems/videos/stanley-01-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-01-solution.mp4",
+"poster": "problems/videos/stanley-01-solution.jpg"
 }
 },
 "cite": {
@@ -4766,30 +2677,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-02.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-02.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Karu",
 "meta": "arXiv preprint · 2001",
 "href": "https://arxiv.org/abs/math/0112087",
@@ -4809,30 +2696,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 2",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Faces that aren't triangles",
-"text": "A cube has square faces, so the simple h-vector formula for triangle meshes does not apply directly."
-},
-{
-"title": "The toric h-vector",
-"text": "The toric h-vector fixes this by combining the counts for each face with information about the smaller faces it contains."
-},
-{
-"title": "Polygons",
-"text": "For a polygon with $n$ sides it is $(1,n-2,1)$: a pentagon gives $(1,3,1)$ and a hexagon gives $(1,4,1)$. A cube gives $(1,5,5,1)$."
-},
-{
-"title": "Never dip?",
-"text": "For shapes with whole-number corner coordinates, geometry shows the list never decreases toward the middle. The question asks this for every convex shape."
-}
-],
-"question": "For every convex shape, even one that needs irrational coordinates, does the toric h-vector stay nonnegative and never decrease toward the middle?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"2\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Toric h-vectors handle non-triangle faces</text><polygon data-step=\"3\" points=\"80.0,55.0 122.8,86.1 106.5,136.4 53.5,136.4 37.2,86.1\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text data-step=\"3\" x=\"80\" y=\"172\" font-size=\"14\" fill=\"#111216\">pentagon</text><text data-step=\"3\" x=\"80\" y=\"196\" font-size=\"16\" fill=\"#2f3bff\" font-weight=\"600\">(1, 3, 1)</text><polygon data-step=\"3\" points=\"265.0,100.0 242.5,139.0 197.5,139.0 175.0,100.0 197.5,61.0 242.5,61.0\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text data-step=\"3\" x=\"220\" y=\"172\" font-size=\"14\" fill=\"#111216\">hexagon</text><text data-step=\"3\" x=\"220\" y=\"196\" font-size=\"16\" fill=\"#2f3bff\" font-weight=\"600\">(1, 4, 1)</text><polygon data-step=\"1\" points=\"330,80 390,80 390,140 330,140\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polygon data-step=\"1\" points=\"330,80 355,60 415,60 390,80\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polygon data-step=\"1\" points=\"390,80 415,60 415,120 390,140\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line data-step=\"1\" x1=\"355\" y1=\"60\" x2=\"355\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><line data-step=\"1\" x1=\"355\" y1=\"120\" x2=\"330\" y2=\"140\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><line data-step=\"1\" x1=\"355\" y1=\"120\" x2=\"415\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><text data-step=\"1\" x=\"372\" y=\"172\" font-size=\"14\" fill=\"#111216\">cube</text><text data-step=\"3\" x=\"372\" y=\"196\" font-size=\"16\" fill=\"#ea580c\" font-weight=\"600\">(1, 5, 5, 1)</text><text data-step=\"4\" x=\"240\" y=\"232\" font-size=\"13\" fill=\"#5f6670\">A polygon with n sides gives (1, n − 2, 1). Can a polytope dip?</text></g></svg>",
-"svg_alt": "A pentagon, a hexagon and a cube with their toric h-vectors (1, 3, 1), (1, 4, 1) and (1, 5, 5, 1).",
-"takeaway": "It asks whether deep geometry of toric varieties is really a fact of pure combinatorics, true for all polytopes."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -4840,30 +2703,17 @@ window.PROBLEMS = [
 "source": "arXiv:math/0112087, Theorem 0.1 (Invent. Math. 157 (2004), 419–447)",
 "checked": true,
 "caveat": "The polytope inequalities are the standard consequence of Theorem 0.1; the question for Gorenstein* lattices remains open."
-},
-"illustrated": {
-"steps": [
-{
-"title": "Yes, for every polytope",
-"text": "In 2001 Kalle Karu proved that the toric h-vector never decreases toward the middle, for every convex polytope, rational or not."
-},
-{
-"title": "The old route",
-"text": "With whole-number corners, the toric h-vector counts holes in a toric variety, and a geometric hard Lefschetz symmetry forces the rise. Some polytopes, such as one found by Perles, cannot be given whole-number corners."
-},
-{
-"title": "Algebra without a variety",
-"text": "Other mathematicians had built a stand-in for those holes, combinatorial intersection cohomology, straight from the polytope's faces. Karu proved hard Lefschetz for it."
-},
-{
-"title": "Layers that rise",
-"text": "Hard Lefschetz maps each lower layer into the next without loss, so the layer sizes cannot drop before the middle. The cube's layers are $1,5,5,1$."
 }
-],
-"answer": "Yes for every convex polytope: its toric h-vector is nonnegative and rises weakly to the middle, while Stanley's broader question for Gorenstein* lattices is still open.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g data-step=\"1\" text-anchor=\"middle\"><text x=\"240\" y=\"22\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Toric h never dips, for every polytope (Karu)</text></g><g data-step=\"2\" text-anchor=\"middle\"><rect x=\"20\" y=\"38\" width=\"210\" height=\"82\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text x=\"125\" y=\"60\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" font-weight=\"600\">whole-number corners</text><text x=\"125\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">a toric variety exists</text><text x=\"125\" y=\"100\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">its geometry gives the rise</text><rect x=\"250\" y=\"38\" width=\"210\" height=\"82\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text x=\"355\" y=\"60\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" font-weight=\"600\">any polytope</text><text x=\"355\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">maybe no such variety</text><text x=\"355\" y=\"100\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">use algebra built from faces</text></g><g data-step=\"3\" text-anchor=\"middle\"><text x=\"240\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Karu proves hard Lefschetz for that algebra</text></g><g data-step=\"4\" text-anchor=\"middle\"><rect x=\"130\" y=\"228\" width=\"28\" height=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text x=\"144\" y=\"222\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><rect x=\"170\" y=\"180\" width=\"28\" height=\"60\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text x=\"184\" y=\"174\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">5</text><rect x=\"210\" y=\"180\" width=\"28\" height=\"60\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text x=\"224\" y=\"174\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">5</text><rect x=\"250\" y=\"228\" width=\"28\" height=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text x=\"264\" y=\"222\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">1</text><text x=\"66\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">h₀ ≤ h₁ ≤ …</text><text x=\"370\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\">cube: (1, 5, 5, 1)</text><text x=\"370\" y=\"226\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">lower layers map into higher</text></g></svg>",
-"svg_alt": "Polytopes with whole-number corners get the rise from geometry, any polytope gets it from Karu's algebra, and the cube's toric h-vector 1, 5, 5, 1 rises to the middle."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-02-problem.mp4",
+"poster": "problems/videos/stanley-02-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-02-solution.mp4",
+"poster": "problems/videos/stanley-02-solution.jpg"
 }
 },
 "cite": {
@@ -4906,40 +2756,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-03.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-03.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -4949,30 +2766,12 @@ window.PROBLEMS = [
 "statement": "Problem 3 (Kalai's $3^d$ conjecture). Let $(f_0,f_1,\\dots,f_{d-1})$ be the $f$-vector of a centrally symmetric $d$-polytope. Is it true that $$1+f_0+f_1+\\cdots+f_{d-1}\\ \\ge\\ 3^d\\,?$$",
 "source": "Stanley survey, Problem 3",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Central symmetry",
-"text": "A shape is centrally symmetric when every point has a partner the same distance away on the opposite side of the centre, like a square or a cube."
-},
-{
-"title": "Count every face",
-"text": "Add up the corners, edges, flat faces and so on, plus $1$ for the whole shape. A square gives $4+4+1=9=3^2$."
-},
-{
-"title": "Cube and octahedron",
-"text": "A cube gives $8+12+6+1=27=3^3$. An octahedron swaps the $8$ and the $6$, so it also gives $27$. A hexagon gives $6+6+1=13$, more than $9$."
-},
-{
-"title": "Can anything beat the cube?",
-"text": "The conjecture says no centrally symmetric shape in $d$ dimensions has fewer than $3^d$ faces in total."
 }
-],
-"question": "Does every centrally symmetric convex shape in d dimensions have at least 3^d nonempty faces, counting the whole shape once?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"2\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Count every face, plus the whole shape once</text><polygon data-step=\"1\" points=\"40,60 120,60 120,140 40,140\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text data-step=\"1\" x=\"80\" y=\"170\" font-size=\"14\" fill=\"#111216\">square</text><text data-step=\"2\" x=\"80\" y=\"192\" font-size=\"14\" fill=\"#111216\">4 + 4 + 1 = 9</text><text data-step=\"2\" x=\"80\" y=\"214\" font-size=\"14\" fill=\"#16a34a\" font-weight=\"600\">3² = 9</text><polygon data-step=\"3\" points=\"264.0,100.0 242.0,138.1 198.0,138.1 176.0,100.0 198.0,61.9 242.0,61.9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text data-step=\"3\" x=\"220\" y=\"170\" font-size=\"14\" fill=\"#111216\">hexagon</text><text data-step=\"3\" x=\"220\" y=\"192\" font-size=\"14\" fill=\"#111216\">6 + 6 + 1 = 13</text><text data-step=\"3\" x=\"220\" y=\"214\" font-size=\"14\" fill=\"#16a34a\" font-weight=\"600\">13 ≥ 9</text><polygon data-step=\"1\" points=\"330,80 390,80 390,140 330,140\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polygon data-step=\"1\" points=\"330,80 355,60 415,60 390,80\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polygon data-step=\"1\" points=\"390,80 415,60 415,120 390,140\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line data-step=\"1\" x1=\"355\" y1=\"60\" x2=\"355\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><line data-step=\"1\" x1=\"355\" y1=\"120\" x2=\"330\" y2=\"140\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><line data-step=\"1\" x1=\"355\" y1=\"120\" x2=\"415\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><text data-step=\"1\" x=\"372\" y=\"170\" font-size=\"14\" fill=\"#111216\">cube</text><text data-step=\"3\" x=\"372\" y=\"192\" font-size=\"14\" fill=\"#111216\">8 + 12 + 6 + 1 = 27</text><text data-step=\"3\" x=\"372\" y=\"214\" font-size=\"14\" fill=\"#16a34a\" font-weight=\"600\">3³ = 27</text><text data-step=\"1\" x=\"240\" y=\"246\" font-size=\"13\" fill=\"#5f6670\">Each shape matches itself when flipped through its centre</text></g></svg>",
-"svg_alt": "A square, a hexagon and a cube with their total face counts 9, 13 and 27, compared with 3² = 9 and 3³ = 27.",
-"takeaway": "It is a simple-looking lower bound that has resisted proof beyond dimension four, showing how little we know about symmetric polytopes."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-03-problem.mp4",
+"poster": "problems/videos/stanley-03-problem.jpg"
 }
 },
 "cite": {
@@ -5007,40 +2806,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-04.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-04.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -5051,30 +2817,12 @@ window.PROBLEMS = [
 "statement": "Problem 4 (Charney–Davis). Let $\\Delta$ be a $(2e-1)$-dimensional Gorenstein* flag complex with $h$-vector $(h_0,\\dots,h_{2e})$. Is it true that $$(-1)^e\\,(h_0-h_1+h_2-\\cdots+h_{2e})\\ \\ge\\ 0\\,?$$",
 "source": "Stanley survey, Problem 4",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Flag meshes",
-"text": "A mesh is flag when any set of corners that are all joined by edges is filled in as a face. An empty triangle outline is not allowed."
-},
-{
-"title": "Loops of corners",
-"text": "The simplest examples are loops of corners joined in a cycle. A square loop and a pentagon loop are flag, but an empty triangle is not."
-},
-{
-"title": "An alternating sum",
-"text": "A pentagon loop has h-vector $(1,3,1)$. Then $1-3+1=-1$, and multiplying by $(-1)^1$ gives $1$, which is not negative. A square gives $0$."
-},
-{
-"title": "Why flag matters",
-"text": "The empty triangle has h-vector $(1,1,1)$ and gives $-1$, so the flag condition is really needed."
 }
-],
-"question": "For every flag sphere-like mesh of odd dimension, is this signed alternating sum of its h-vector always at least zero?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"3\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Cycles of corners: (−1) × (h₀ − h₁ + h₂)</text><polygon data-step=\"1\" points=\"80.0,51.0 118.1,117.0 41.9,117.0\" fill=\"none\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle data-step=\"1\" cx=\"80.0\" cy=\"51.0\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"118.1\" cy=\"117.0\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"41.9\" cy=\"117.0\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"80\" y=\"166\" font-size=\"14\" fill=\"#111216\">triangle: not flag</text><text data-step=\"4\" x=\"80\" y=\"190\" font-size=\"14\" fill=\"#5f6670\">h = (1, 1, 1)</text><text data-step=\"4\" x=\"80\" y=\"216\" font-size=\"16\" fill=\"#ea580c\" font-weight=\"600\">result −1</text><polygon data-step=\"2\" points=\"271.1,63.9 271.1,126.1 208.9,126.1 208.9,63.9\" fill=\"none\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle data-step=\"2\" cx=\"271.1\" cy=\"63.9\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"271.1\" cy=\"126.1\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"208.9\" cy=\"126.1\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"208.9\" cy=\"63.9\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"2\" x=\"240\" y=\"166\" font-size=\"14\" fill=\"#111216\">square: flag</text><text data-step=\"3\" x=\"240\" y=\"190\" font-size=\"14\" fill=\"#5f6670\">h = (1, 2, 1)</text><text data-step=\"3\" x=\"240\" y=\"216\" font-size=\"16\" fill=\"#16a34a\" font-weight=\"600\">result 0</text><polygon data-step=\"2\" points=\"400.0,51.0 441.8,81.4 425.9,130.6 374.1,130.6 358.2,81.4\" fill=\"none\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle data-step=\"2\" cx=\"400.0\" cy=\"51.0\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"441.8\" cy=\"81.4\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"425.9\" cy=\"130.6\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"374.1\" cy=\"130.6\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"358.2\" cy=\"81.4\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"2\" x=\"400\" y=\"166\" font-size=\"14\" fill=\"#111216\">pentagon: flag</text><text data-step=\"3\" x=\"400\" y=\"190\" font-size=\"14\" fill=\"#5f6670\">h = (1, 3, 1)</text><text data-step=\"3\" x=\"400\" y=\"216\" font-size=\"16\" fill=\"#16a34a\" font-weight=\"600\">result 1</text><text data-step=\"1\" x=\"240\" y=\"248\" font-size=\"13\" fill=\"#5f6670\">The triangle's 3 corners are pairwise joined but not filled in</text></g></svg>",
-"svg_alt": "Three cycles: a triangle (not flag, result −1), a square (flag, result 0) and a pentagon (flag, result 1), each with its h-vector.",
-"takeaway": "It comes from geometry of nonpositively curved spaces, tying a simple sign condition to deep questions about curvature and topology."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-04-problem.mp4",
+"poster": "problems/videos/stanley-04-problem.jpg"
 }
 },
 "cite": {
@@ -5111,22 +2859,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-05.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-05.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Doolittle and Goeckner’s Ω₃ in Lean 4",
 "meta": "8 modules · Mathlib",
 "href": "problems/stanley-05.html#proof",
@@ -5154,30 +2886,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 5",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Faces of a triangle",
-"text": "A filled triangle ABC has 8 faces: the empty face, 3 corners, 3 edges and the filled inside."
-},
-{
-"title": "No holes, even up close",
-"text": "The triangle has no holes. Zoom in on any corner and what can be attached there (the opposite edge) has no holes either. Mathematicians call this 2-fold acyclic."
-},
-{
-"title": "Groups with two optional corners",
-"text": "Start at the empty face and let A and B be optional: you get ∅, A, B, AB. Start at C with the same optional corners: C, AC, BC, ABC. Each group has $2^2=4$ faces and every face is used exactly once."
-},
-{
-"title": "Starts that fit together",
-"text": "The two starting faces, ∅ and C, themselves form a small valid shape, because every subset of a starting face is also a starting face."
-}
-],
-"question": "If a shape has no holes, even when you zoom in around each of its small faces, can its faces always be split into equal-sized groups like this, with starting faces that fit together?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><polygon data-step=\"1\" points=\"80,200 220,200 150,75\" fill=\"#ffedd5\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><line data-step=\"2\" x1=\"80\" y1=\"200\" x2=\"220\" y2=\"200\" stroke=\"#2f3bff\" stroke-width=\"5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"80\" y1=\"200\" x2=\"150\" y2=\"75\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"220\" y1=\"200\" x2=\"150\" y2=\"75\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"80\" cy=\"200\" r=\"8\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"220\" cy=\"200\" r=\"8\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"150\" cy=\"75\" r=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text data-step=\"1\" x=\"62\" y=\"222\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">A</text><text data-step=\"1\" x=\"238\" y=\"222\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">B</text><text data-step=\"1\" x=\"150\" y=\"60\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">C</text><text data-step=\"1\" x=\"150\" y=\"168\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">ABC</text><rect data-step=\"3\" x=\"270\" y=\"40\" width=\"195\" height=\"82\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"367\" y=\"65\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">Group 1 · start ∅</text><text data-step=\"3\" x=\"367\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">∅,  A,  B,  AB</text><text data-step=\"3\" x=\"367\" y=\"112\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">4 faces</text><rect data-step=\"3\" x=\"270\" y=\"138\" width=\"195\" height=\"82\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"367\" y=\"163\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">Group 2 · start C</text><text data-step=\"3\" x=\"367\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">C,  AC,  BC,  ABC</text><text data-step=\"3\" x=\"367\" y=\"210\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">4 faces</text><text data-step=\"4\" x=\"240\" y=\"250\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">8 faces = 4 + 4, and the starts {∅, C} form a subcomplex</text></svg>",
-"svg_alt": "A filled triangle ABC with edge AB and corners A, B in blue and corner C with edges AC, BC in orange, beside two boxes listing the four faces in each group.",
-"takeaway": "Such a split would explain the face counts of hole-free shapes by pure counting; the counterexample shows that topology and this kind of counting can come apart."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -5185,30 +2893,17 @@ window.PROBLEMS = [
 "source": "arXiv:1811.08518v3 (Combinatorial Theory 1 (2021), #13), Theorem 3.2, Remark 3.5, Theorem 4.5 and Corollary 5.6",
 "checked": true,
 "caveat": ""
-},
-"illustrated": {
-"steps": [
-{
-"title": "The groups that were wanted",
-"text": "For a 2-fold acyclic shape, Stanley's question asked for its faces to be cut into groups of four: a bottom face plus every way of adding two chosen corners."
-},
-{
-"title": "A carefully built shape",
-"text": "Doolittle and Goeckner built a 3-dimensional shape with 20 corners that has no holes, and none around any corner either, so it is 2-fold acyclic."
-},
-{
-"title": "The numbers look fine",
-"text": "It has 1 + 20 + 136 + 216 + 99 = 472 faces, and 472 = 4 × 118. Simple counting does not rule out groups of four."
-},
-{
-"title": "But no split exists",
-"text": "They prove that no way of cutting its faces into such groups of four works, even before asking the bottoms to fit together. A weaker split into branching groups (Boolean trees) always exists."
 }
-],
-"answer": "No: some shapes with no holes, even close up around each corner, cannot have their faces split into these groups of four.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect data-step=\"1\" x=\"20\" y=\"22\" width=\"200\" height=\"70\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"120\" y=\"46\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">one group of four</text><text data-step=\"1\" x=\"120\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">F,  F+a,  F+b,  F+a+b</text><text data-step=\"2\" x=\"250\" y=\"30\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">Faces of the shape, by size</text><text data-step=\"2\" x=\"250\" y=\"58\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">∅</text><text data-step=\"2\" x=\"450\" y=\"58\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">1</text><text data-step=\"2\" x=\"250\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">corners</text><text data-step=\"2\" x=\"450\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">20</text><text data-step=\"2\" x=\"250\" y=\"102\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">edges</text><text data-step=\"2\" x=\"450\" y=\"102\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">136</text><text data-step=\"2\" x=\"250\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">triangles</text><text data-step=\"2\" x=\"450\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">216</text><text data-step=\"2\" x=\"250\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">tetrahedra</text><text data-step=\"2\" x=\"450\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">99</text><line data-step=\"3\" x1=\"250\" y1=\"166\" x2=\"455\" y2=\"166\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text data-step=\"3\" x=\"250\" y=\"186\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">total</text><text data-step=\"3\" x=\"450\" y=\"186\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">472 = 4 × 118</text><rect data-step=\"4\" x=\"20\" y=\"112\" width=\"200\" height=\"90\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"120\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">No split into</text><text data-step=\"4\" x=\"120\" y=\"162\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">groups of four</text><text data-step=\"4\" x=\"120\" y=\"186\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">exists (Theorem 3.2)</text><text data-step=\"2\" x=\"240\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">20 corners, 3-dimensional, 2-fold acyclic</text></svg>",
-"svg_alt": "A box showing one group of four faces, a table counting 1, 20, 136, 216 and 99 faces of the counterexample (472 = 4 × 118 in total), and an orange box saying no split into groups of four exists."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-05-problem.mp4",
+"poster": "problems/videos/stanley-05-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-05-solution.mp4",
+"poster": "problems/videos/stanley-05-solution.jpg"
 }
 },
 "cite": {
@@ -5253,22 +2948,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-06.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-06.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Cohen–Macaulay partitionability in Lean 4",
 "meta": "Lean 4 project · 8 modules",
 "href": "https://github.com/SimonRJ/stanley-06",
@@ -5296,30 +2975,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 6",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "A small shape",
-"text": "Draw a path A–B–C. Its faces are the empty face, three dots and two edges: 6 faces in all. The two edges are the maximal faces."
-},
-{
-"title": "A well-behaved shape",
-"text": "Cohen–Macaulay is a condition on holes in the shape and around each of its faces. For a shape made of dots and edges like this one, it simply means connected with every dot on an edge."
-},
-{
-"title": "One group per edge",
-"text": "Give edge AB everything between ∅ and AB: ∅, A, B, AB. Give edge BC everything between C and BC: just C and BC."
-},
-{
-"title": "Nothing missed, nothing doubled",
-"text": "Every face lands in exactly one group, and each maximal face owns exactly one group. That is what partitionable means."
-}
-],
-"question": "Can every well-behaved (Cohen–Macaulay) shape share out all its faces so that each maximal face gets exactly one group of this kind?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><line data-step=\"1\" x1=\"70\" y1=\"80\" x2=\"240\" y2=\"80\" stroke=\"#2f3bff\" stroke-width=\"6\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"240\" y1=\"80\" x2=\"410\" y2=\"80\" stroke=\"#ea580c\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"70\" cy=\"80\" r=\"10\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"240\" cy=\"80\" r=\"10\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"410\" cy=\"80\" r=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text data-step=\"1\" x=\"70\" y=\"55\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">A</text><text data-step=\"1\" x=\"240\" y=\"55\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">B</text><text data-step=\"1\" x=\"410\" y=\"55\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">C</text><text data-step=\"2\" x=\"155\" y=\"108\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">edge AB</text><text data-step=\"2\" x=\"325\" y=\"108\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">edge BC</text><rect data-step=\"3\" x=\"30\" y=\"135\" width=\"200\" height=\"80\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"130\" y=\"160\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">Edge AB takes</text><text data-step=\"3\" x=\"130\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">∅,  A,  B,  AB</text><rect data-step=\"3\" x=\"250\" y=\"135\" width=\"200\" height=\"80\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"350\" y=\"160\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">Edge BC takes</text><text data-step=\"3\" x=\"350\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">C,  BC</text><text data-step=\"4\" x=\"240\" y=\"245\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">All 6 faces used exactly once: one group per edge</text></svg>",
-"svg_alt": "A path A–B–C with edge AB in blue and edge BC in orange, and two boxes showing that AB takes the faces ∅, A, B, AB and BC takes C, BC.",
-"takeaway": "A partition would explain why the h-numbers of Cohen–Macaulay complexes are nonnegative by simply counting groups; the counterexample shows this explanation cannot always work."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -5329,30 +2984,17 @@ window.PROBLEMS = [
 "source": "arXiv:1504.04279v3 (Adv. Math. 299 (2016)), Theorems 3.3 and 3.5, Remark 3.7",
 "checked": true,
 "caveat": ""
-},
-"illustrated": {
-"steps": [
-{
-"title": "A stubborn ball",
-"text": "Start from Ziegler's solid ball made of tetrahedra on 10 corners, famous for being impossible to assemble piece by piece in a nice order."
-},
-{
-"title": "A piece that will not share",
-"text": "Inside it sits a part Q: a ball X with a disc A removed. Its faces cannot be shared out into groups, one group per tetrahedron."
-},
-{
-"title": "Glue three copies",
-"text": "Glue three copies of X along the same disc A. Any attempted split can escape the trap in at most two of the copies, so one copy of Q always stays stuck."
-},
-{
-"title": "Well-behaved yet stuck",
-"text": "The result has 16 corners and 42 tetrahedra and is Cohen–Macaulay, but it is not partitionable."
 }
-],
-"answer": "No: there is a well-behaved (Cohen–Macaulay) shape whose faces cannot be shared out one group per maximal face.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><circle data-step=\"1\" cx=\"120\" cy=\"105\" r=\"62\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"1\" x=\"120\" y=\"60\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">ball X</text><polygon data-step=\"2\" points=\"98,90 142,90 150,128 90,128\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text data-step=\"2\" x=\"120\" y=\"115\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">A</text><text data-step=\"2\" x=\"120\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">Q = X minus A: stuck</text><circle data-step=\"3\" cx=\"270\" cy=\"90\" r=\"34\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"3\" x=\"270\" y=\"95\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">X</text><circle data-step=\"3\" cx=\"350\" cy=\"90\" r=\"34\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"3\" x=\"350\" y=\"95\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">X</text><circle data-step=\"3\" cx=\"430\" cy=\"90\" r=\"34\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"3\" x=\"430\" y=\"95\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">X</text><line data-step=\"3\" x1=\"270\" y1=\"124\" x2=\"430\" y2=\"124\" stroke=\"#ea580c\" stroke-width=\"5\" stroke-linecap=\"round\"/><text data-step=\"3\" x=\"350\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">three copies glued along A</text><rect data-step=\"4\" x=\"220\" y=\"166\" width=\"250\" height=\"78\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"345\" y=\"188\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">C₃: 16 corners, 42 tetrahedra</text><text data-step=\"4\" x=\"345\" y=\"210\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">f = (1, 16, 71, 98, 42)</text><text data-step=\"4\" x=\"345\" y=\"232\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">Cohen–Macaulay, not partitionable</text><text data-step=\"4\" x=\"120\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">h = (1, 12, 29), sum 42</text></svg>",
-"svg_alt": "A ball X with an orange disc A marked inside, then three copies of X glued along A, with a box giving the 16 corners, 42 tetrahedra and face counts of the non-partitionable complex."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-06-problem.mp4",
+"poster": "problems/videos/stanley-06-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-06-solution.mp4",
+"poster": "problems/videos/stanley-06-solution.jpg"
 }
 },
 "cite": {
@@ -5397,30 +3039,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-07.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-07.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Karu",
 "meta": "arXiv preprint · 2004",
 "href": "https://arxiv.org/abs/math/0410513",
@@ -5441,30 +3059,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 7",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Nested pieces",
-"text": "A square has 4 corners, 4 sides and the whole square. Each corner sits on 2 sides."
-},
-{
-"title": "Count chains",
-"text": "A flag is a corner together with a side it lies on; the square has 8. Counting chains that use no level, only corners, only sides, or both gives 1, 4, 4, 8."
-},
-{
-"title": "Tidy the counts",
-"text": "An inclusion–exclusion step turns 1, 4, 4, 8 into 1, 3, 3, 1, recorded as the word sum aa + 3ab + 3ba + bb."
-},
-{
-"title": "A two-letter code",
-"text": "Writing c for a+b and d for ab+ba, this becomes $c^2+2d$. A pentagon gives $c^2+3d$, and an n-sided polygon gives $c^2+(n-2)d$."
-}
-],
-"question": "For every sphere-like system of nested faces, does this c-and-d code only ever use nonnegative numbers?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><polygon data-step=\"1\" points=\"50,60 170,60 170,180 50,180\" fill=\"#e0e7ff\" stroke=\"#9ca3af\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line data-step=\"2\" x1=\"50\" y1=\"180\" x2=\"170\" y2=\"180\" stroke=\"#2f3bff\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle data-step=\"2\" cx=\"50\" cy=\"180\" r=\"9\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"50\" cy=\"60\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"170\" cy=\"60\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"170\" cy=\"180\" r=\"6\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"2\" x=\"110\" y=\"215\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">a flag: a corner on a side</text><text data-step=\"1\" x=\"110\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">square</text><text data-step=\"2\" x=\"200\" y=\"60\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">4 corners · 4 sides · 8 flags</text><text data-step=\"2\" x=\"200\" y=\"88\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">chain counts: 1, 4, 4, 8</text><text data-step=\"3\" x=\"200\" y=\"116\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">after inclusion–exclusion: 1, 3, 3, 1</text><text data-step=\"3\" x=\"200\" y=\"144\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">Φ = aa + 3ab + 3ba + bb</text><text data-step=\"4\" x=\"200\" y=\"172\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#2f3bff\" font-weight=\"600\">= c² + 2d   (c = a+b, d = ab+ba)</text><text data-step=\"4\" x=\"200\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">pentagon: c² + 3d</text><text data-step=\"4\" x=\"200\" y=\"232\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"start\" fill=\"#5f6670\">n-gon: c² + (n−2)d</text></svg>",
-"svg_alt": "A square with one corner in orange on a blue side, marking a flag, beside the counts 1, 4, 4, 8 and the resulting code c² + 2d.",
-"takeaway": "The cd-index packs all flag counts of a polytope or sphere into one compact code, so knowing its coefficients are nonnegative gives the strongest known linear inequalities on flag counts."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -5472,30 +3066,17 @@ window.PROBLEMS = [
 "source": "arXiv:math/0410513 (Compos. Math. 142 (2006)), abstract",
 "checked": true,
 "caveat": ""
-},
-"illustrated": {
-"steps": [
-{
-"title": "The pattern so far",
-"text": "A square gives $c^2+2d$ and an $n$-sided polygon gives $c^2+(n-2)d$: the numbers in front are never negative."
-},
-{
-"title": "A bigger example",
-"text": "A cube has 8 corners, 12 edges and 6 faces. Its code works out to $c^3+6dc+4cd$; the 6 is corners minus 2 and the 4 is faces minus 2."
-},
-{
-"title": "Karu's idea",
-"text": "Karu treated the shape like a fan of cones from geometry and built algebraic objects (sheaves of vector spaces) on its faces. Their properties force every coefficient to be at least zero."
-},
-{
-"title": "Every sphere-like shape",
-"text": "The proof covers all Gorenstein* posets, including the face structures of every convex polytope and every regular cell sphere."
 }
-],
-"answer": "Yes: the c-and-d code of every sphere-like system of faces uses only nonnegative numbers.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><polygon data-step=\"1\" points=\"40,70 120,70 120,150 40,150\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text data-step=\"1\" x=\"80\" y=\"180\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">square</text><text data-step=\"1\" x=\"80\" y=\"205\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">c² + 2d</text><polygon data-step=\"2\" points=\"200,90 260,90 260,150 200,150\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon data-step=\"2\" points=\"200,90 225,65 285,65 260,90\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon data-step=\"2\" points=\"260,90 285,65 285,125 260,150\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text data-step=\"2\" x=\"242\" y=\"180\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">cube</text><text data-step=\"2\" x=\"242\" y=\"205\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">c³ + 6dc + 4cd</text><text data-step=\"2\" x=\"330\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">8 corners − 2 = 6</text><text data-step=\"2\" x=\"330\" y=\"94\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"start\">6 faces − 2 = 4</text><rect data-step=\"3\" x=\"320\" y=\"118\" width=\"145\" height=\"56\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"392\" y=\"141\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">sheaves on</text><text data-step=\"3\" x=\"392\" y=\"161\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">the faces</text><rect data-step=\"4\" x=\"40\" y=\"222\" width=\"400\" height=\"30\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"240\" y=\"242\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">every coefficient ≥ 0 for all Gorenstein* posets</text></svg>",
-"svg_alt": "A square with cd-index c² + 2d and a cube with cd-index c³ + 6dc + 4cd, a box naming Karu's sheaves on faces, and a banner saying every coefficient is nonnegative."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-07-problem.mp4",
+"poster": "problems/videos/stanley-07-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-07-solution.mp4",
+"poster": "problems/videos/stanley-07-solution.jpg"
 }
 },
 "cite": {
@@ -5538,40 +3119,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-08.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-08.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -5583,30 +3131,12 @@ window.PROBLEMS = [
 "statement": "Problem. Let $L$ be a pure cubical complex of rank $d$. (a) If $L$ is Cohen–Macaulay, is $h_i(L)\\ge0$ for all $i$? (b) If $L$ is moreover Gorenstein*, is $h_0(L)\\le h_1(L)\\le\\cdots\\le h_{\\lfloor d/2\\rfloor}(L)$?",
 "source": "Stanley survey, Problem 8",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Build from squares",
-"text": "The surface of a cube is made of 6 squares glued along 12 edges, meeting at 8 corners."
-},
-{
-"title": "Look around each corner",
-"text": "At every corner three squares meet. Adin's recipe adds up information about these neighbourhoods, one corner at a time."
-},
-{
-"title": "The first entries",
-"text": "For a cube's surface the list starts with $2^{3-1}=4$. The next entry is the number of corners minus 4: $8-4=4$."
-},
-{
-"title": "The whole list",
-"text": "Finishing the recipe gives (4, 4, 4, 4). It reads the same backwards, has no negative entries and never dips before the middle."
 }
-],
-"question": "For any well-built surface made of cubes, is this list always free of negative numbers, and for sphere-like ones does it keep rising (or stay level) up to the middle?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><polygon data-step=\"1\" points=\"115,45 225,45 225,155 115,155\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><line data-step=\"1\" x1=\"60\" y1=\"100\" x2=\"115\" y2=\"45\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"170\" y1=\"100\" x2=\"225\" y2=\"45\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"170\" y1=\"210\" x2=\"225\" y2=\"155\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"60\" y1=\"210\" x2=\"115\" y2=\"155\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><polygon data-step=\"1\" points=\"60,100 170,100 170,210 60,210\" fill=\"none\" stroke=\"#111216\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle data-step=\"2\" cx=\"60\" cy=\"100\" r=\"5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"170\" cy=\"100\" r=\"5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"170\" cy=\"210\" r=\"5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"60\" cy=\"210\" r=\"5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"115\" cy=\"45\" r=\"5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"225\" cy=\"45\" r=\"5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"225\" cy=\"155\" r=\"5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"115\" cy=\"155\" r=\"5\" fill=\"#ea580c\" stroke=\"#ea580c\" stroke-width=\"2\"/><text data-step=\"1\" x=\"140\" y=\"245\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">8 corners · 12 edges · 6 squares</text><text data-step=\"3\" x=\"260\" y=\"60\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">Cube surface (d = 3)</text><text data-step=\"3\" x=\"260\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">first entry: 2^(d−1) = 4</text><text data-step=\"3\" x=\"260\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">second: 8 corners − 4 = 4</text><text data-step=\"4\" x=\"260\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">Adin’s list:</text><rect data-step=\"4\" x=\"260\" y=\"162\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><rect data-step=\"4\" x=\"310\" y=\"162\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><rect data-step=\"4\" x=\"360\" y=\"162\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect data-step=\"4\" x=\"410\" y=\"162\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"280\" y=\"188\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">4</text><text data-step=\"4\" x=\"330\" y=\"188\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">4</text><text data-step=\"4\" x=\"380\" y=\"188\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">4</text><text data-step=\"4\" x=\"430\" y=\"188\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">4</text><text data-step=\"4\" x=\"260\" y=\"230\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"start\" fill=\"#5f6670\">never negative, never dips</text></svg>",
-"svg_alt": "A cube drawn with orange corners and a pale blue front face, next to four boxes each containing the number 4, Adin's list for the cube's surface.",
-"takeaway": "Cubical complexes appear throughout geometry and topology, and these inequalities would be the cube-world version of the celebrated g-theorem for triangulated spheres."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-08-problem.mp4",
+"poster": "problems/videos/stanley-08-problem.jpg"
 }
 },
 "cite": {
@@ -5641,40 +3171,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": "Stanley stated it as a problem in his 1999 survey"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-09.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-09.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -5685,30 +3182,12 @@ window.PROBLEMS = [
 "statement": "Problem. Find a combinatorial interpretation of the plethysm coefficients $\\langle s_m[s_n],s_\\lambda\\rangle$, $\\lambda\\vdash mn$, thereby proving combinatorially that they are nonnegative. Conjecture (Foulkes). If $n\\ge m$, then $s_n[s_m]-s_m[s_n]$ is $s$-positive; that is, $\\langle s_n[s_m],s_\\lambda\\rangle\\ge\\langle s_m[s_n],s_\\lambda\\rangle$ for all $\\lambda\\vdash mn$.",
 "source": "Stanley survey, Problem 9 and the Foulkes conjecture",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Pairs",
-"text": "Split six people into three pairs. Person 1 has 5 possible partners, the next unpaired person 3, the last pair is forced: $5\\times3\\times1=15$ ways."
-},
-{
-"title": "Triples",
-"text": "Split the same six people into two teams of three. Choose person 1's two teammates: 10 ways."
-},
-{
-"title": "Symmetry types",
-"text": "Reshuffling the people moves these splittings around. That motion breaks into basic pieces called symmetry types, with sizes $15=1+9+5$ and $10=1+9$."
-},
-{
-"title": "Foulkes’ guess",
-"text": "Every piece found among the triples also appears among the pairs, at least as often. Here the pairs have everything the triples have, plus an extra piece of size 5."
 }
-],
-"question": "In general, does splitting into more, smaller groups always contain every symmetry type at least as often as splitting into fewer, larger groups, and what do these counts really count?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"1\" x=\"122\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">3 pairs</text><text data-step=\"2\" x=\"353\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">2 triples</text><rect data-step=\"1\" x=\"40\" y=\"62\" width=\"44\" height=\"96\" rx=\"20\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><rect data-step=\"1\" x=\"100\" y=\"62\" width=\"44\" height=\"96\" rx=\"20\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><rect data-step=\"1\" x=\"160\" y=\"62\" width=\"44\" height=\"96\" rx=\"20\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"62\" cy=\"88\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"62\" y=\"93\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">1</text><circle data-step=\"1\" cx=\"62\" cy=\"132\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"62\" y=\"137\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">2</text><circle data-step=\"1\" cx=\"122\" cy=\"88\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"122\" y=\"93\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">3</text><circle data-step=\"1\" cx=\"122\" cy=\"132\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"122\" y=\"137\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">4</text><circle data-step=\"1\" cx=\"182\" cy=\"88\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"182\" y=\"93\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">5</text><circle data-step=\"1\" cx=\"182\" cy=\"132\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"182\" y=\"137\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">6</text><rect data-step=\"2\" x=\"268\" y=\"62\" width=\"170\" height=\"44\" rx=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect data-step=\"2\" x=\"268\" y=\"114\" width=\"170\" height=\"44\" rx=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"300\" cy=\"84\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"2\" x=\"300\" y=\"89\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">1</text><circle data-step=\"2\" cx=\"300\" cy=\"136\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"2\" x=\"300\" y=\"141\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">4</text><circle data-step=\"2\" cx=\"353\" cy=\"84\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"2\" x=\"353\" y=\"89\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">2</text><circle data-step=\"2\" cx=\"353\" cy=\"136\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"2\" x=\"353\" y=\"141\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">5</text><circle data-step=\"2\" cx=\"406\" cy=\"84\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"2\" x=\"406\" y=\"89\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">3</text><circle data-step=\"2\" cx=\"406\" cy=\"136\" r=\"13\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"2\" x=\"406\" y=\"141\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">6</text><text data-step=\"3\" x=\"122\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">15 ways = 1 + 9 + 5</text><text data-step=\"3\" x=\"353\" y=\"190\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">10 ways = 1 + 9</text><text data-step=\"4\" x=\"240\" y=\"235\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">Every piece on the right also appears on the left</text></svg>",
-"svg_alt": "Six numbered dots grouped into three blue pairs (15 ways, 1 + 9 + 5) beside the same dots grouped into two orange triples (10 ways, 1 + 9).",
-"takeaway": "Plethysm coefficients are among the most basic unknown numbers in representation theory, and Foulkes’ inequality has resisted proof for over 70 years."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-09-problem.mp4",
+"poster": "problems/videos/stanley-09-problem.jpg"
 }
 },
 "cite": {
@@ -5743,40 +3222,7 @@ window.PROBLEMS = [
 "checked": false,
 "note": "Stanley asked for a positive rule in his 1999 survey"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-10.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-10.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -5787,30 +3233,12 @@ window.PROBLEMS = [
 "statement": "Problem. Find a combinatorial interpretation of the Kronecker coefficients $g_{\\lambda\\mu\\nu}$ (a set of combinatorial objects of cardinality $g_{\\lambda\\mu\\nu}$), thereby proving combinatorially that $g_{\\lambda\\mu\\nu}\\ge0$.",
 "source": "Stanley survey, Problem 10",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "A table for shuffling three things",
-"text": "Three things can be left alone, have two swapped, or be rotated. Each row of the character table gives one number for each kind of move: trivial (1, 1, 1), sign (1, −1, 1), standard (2, 0, −1)."
-},
-{
-"title": "Multiply two rows",
-"text": "Multiply two rows entry by entry. Sign times sign is (1, 1, 1), which is exactly one copy of the trivial row."
-},
-{
-"title": "Split back into rows",
-"text": "Standard times standard is (4, 0, 1), which equals trivial + sign + standard. Each row is used once, so these three Kronecker coefficients are all 1."
-},
-{
-"title": "Always whole numbers",
-"text": "These multiplicities are always 0, 1, 2, …, never negative or fractional. Nobody knows in general what they count."
 }
-],
-"question": "Is there a collection of objects you can simply count to get each Kronecker coefficient directly?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"1\" x=\"215\" y=\"38\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">do nothing</text><text data-step=\"1\" x=\"300\" y=\"38\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">swap two</text><text data-step=\"1\" x=\"385\" y=\"38\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">rotate three</text><text data-step=\"1\" x=\"30\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">trivial</text><text data-step=\"1\" x=\"215\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">1</text><text data-step=\"1\" x=\"300\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">1</text><text data-step=\"1\" x=\"385\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">1</text><text data-step=\"1\" x=\"30\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">sign</text><text data-step=\"1\" x=\"215\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">1</text><text data-step=\"1\" x=\"300\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">−1</text><text data-step=\"1\" x=\"385\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">1</text><text data-step=\"1\" x=\"30\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">standard</text><text data-step=\"1\" x=\"215\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">2</text><text data-step=\"1\" x=\"300\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">0</text><text data-step=\"1\" x=\"385\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">−1</text><line data-step=\"2\" x1=\"25\" y1=\"154\" x2=\"470\" y2=\"154\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text data-step=\"2\" x=\"30\" y=\"184\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#ea580c\" font-weight=\"600\">standard × standard</text><text data-step=\"2\" x=\"215\" y=\"184\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#ea580c\" font-weight=\"600\">4</text><text data-step=\"2\" x=\"300\" y=\"184\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#ea580c\" font-weight=\"600\">0</text><text data-step=\"2\" x=\"385\" y=\"184\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#ea580c\" font-weight=\"600\">1</text><rect data-step=\"3\" x=\"30\" y=\"204\" width=\"420\" height=\"36\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"240\" y=\"228\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">(4, 0, 1) = trivial + sign + standard</text></svg>",
-"svg_alt": "The character table of the symmetric group on three objects, with the entrywise product of the standard row with itself, (4, 0, 1), shown to equal trivial + sign + standard.",
-"takeaway": "Kronecker coefficients govern how symmetries combine and are central to quantum information and to geometric complexity theory, yet even deciding when they are zero is hard."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-10-problem.mp4",
+"poster": "problems/videos/stanley-10-problem.jpg"
 }
 },
 "cite": {
@@ -5847,30 +3275,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-11.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-11.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Lam; Spink and Tewari",
 "meta": "Two arXiv preprints · 2026",
 "href": "https://arxiv.org/abs/2612.22673",
@@ -5894,30 +3298,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 11",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Labels and polynomials",
-"text": "Each rearrangement of 1, 2, 3 is the label of a Schubert polynomial. Label 213 gives $x_1$ and label 132 gives $x_1+x_2$."
-},
-{
-"title": "Multiply",
-"text": "Multiply them: $x_1(x_1+x_2)=x_1^2+x_1x_2$."
-},
-{
-"title": "Rewrite in the family",
-"text": "Label 312 gives $x_1^2$ and label 231 gives $x_1x_2$, so the product is exactly one copy of each. Those 1s are the structure constants."
-},
-{
-"title": "The puzzle",
-"text": "Geometry guarantees these numbers are never negative, but in general there was no known list of objects whose size they count."
-}
-],
-"question": "When two Schubert polynomials are multiplied, is there something you can count to see how many times each third one appears?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect data-step=\"1\" x=\"30\" y=\"25\" width=\"190\" height=\"62\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"125.0\" y=\"49\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">label 213</text><text data-step=\"1\" x=\"125.0\" y=\"73\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">S = x₁</text><rect data-step=\"1\" x=\"260\" y=\"25\" width=\"190\" height=\"62\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"355.0\" y=\"49\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">label 132</text><text data-step=\"1\" x=\"355.0\" y=\"73\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">S = x₁ + x₂</text><text data-step=\"2\" x=\"240\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">x₁ · (x₁ + x₂) = x₁² + x₁x₂</text><rect data-step=\"3\" x=\"30\" y=\"145\" width=\"190\" height=\"62\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"125.0\" y=\"169\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">label 312</text><text data-step=\"3\" x=\"125.0\" y=\"193\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">S = x₁²</text><rect data-step=\"3\" x=\"260\" y=\"145\" width=\"190\" height=\"62\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"355.0\" y=\"169\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">label 231</text><text data-step=\"3\" x=\"355.0\" y=\"193\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">S = x₁x₂</text><text data-step=\"4\" x=\"240\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#5f6670\">product = S₃₁₂ + S₂₃₁: each appears once</text></svg>",
-"svg_alt": "Boxes for the permutation labels 213 and 132 with polynomials x₁ and x₁ + x₂, their product x₁² + x₁x₂, and boxes for labels 312 and 231 with polynomials x₁² and x₁x₂.",
-"takeaway": "These numbers count intersection points in the geometry of flags; a counting rule is the long-sought generalisation of the Littlewood–Richardson rule."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -5925,30 +3305,17 @@ window.PROBLEMS = [
 "source": "arXiv:2612.22673 and arXiv:2612.18835 (abstract pages not read); stated from the site's status summary",
 "checked": false,
 "caveat": "Both are unrefereed December 2026 preprints, and the theorems here were not read on the papers themselves."
-},
-"illustrated": {
-"steps": [
-{
-"title": "The missing rule",
-"text": "For Schur polynomials, the Littlewood–Richardson rule counts tableaux to give each multiplication number. For Schubert polynomials no such counting rule was known in general."
-},
-{
-"title": "Diagrams of permutations",
-"text": "Each permutation has an inversion diagram: one box for each pair it puts out of order. Label 312 gets two boxes in row 1, matching $x_1^2$; label 231 gets one box in rows 1 and 2, matching $x_1x_2$."
-},
-{
-"title": "Two new rules",
-"text": "Lam's preprint counts certain words, called odd source words, built from such diagrams. Spink and Tewari give an algorithm in which every number stays nonnegative."
-},
-{
-"title": "Back to the example",
-"text": "For 213 times 132, a correct rule must find exactly one object for 312 and one for 231, since $x_1(x_1+x_2)=x_1^2+x_1x_2$."
 }
-],
-"answer": "Yes, according to two new preprints: these numbers count explicit combinatorial objects, though the proofs still await refereeing.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"1\" x=\"240\" y=\"26\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">S₂₁₃ · S₁₃₂ = 1 · S₃₁₂ + 1 · S₂₃₁</text><rect data-step=\"2\" x=\"60\" y=\"50\" width=\"66\" height=\"66\" rx=\"2\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1\"/><line data-step=\"2\" x1=\"60\" y1=\"72\" x2=\"126\" y2=\"72\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"82\" y1=\"50\" x2=\"82\" y2=\"116\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"60\" y1=\"94\" x2=\"126\" y2=\"94\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"104\" y1=\"50\" x2=\"104\" y2=\"116\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><rect data-step=\"2\" x=\"63\" y=\"53\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><rect data-step=\"2\" x=\"85\" y=\"53\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"93\" y=\"136\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">312: x₁²</text><rect data-step=\"2\" x=\"180\" y=\"50\" width=\"66\" height=\"66\" rx=\"2\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1\"/><line data-step=\"2\" x1=\"180\" y1=\"72\" x2=\"246\" y2=\"72\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"202\" y1=\"50\" x2=\"202\" y2=\"116\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"180\" y1=\"94\" x2=\"246\" y2=\"94\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"224\" y1=\"50\" x2=\"224\" y2=\"116\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linecap=\"round\"/><rect data-step=\"2\" x=\"183\" y=\"53\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><rect data-step=\"2\" x=\"183\" y=\"75\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"213\" y=\"136\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">231: x₁x₂</text><rect data-step=\"3\" x=\"290\" y=\"50\" width=\"175\" height=\"40\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"377\" y=\"75\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">Lam: odd source words</text><rect data-step=\"3\" x=\"290\" y=\"100\" width=\"175\" height=\"40\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"377\" y=\"125\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">Spink–Tewari: algorithm</text><rect data-step=\"4\" x=\"40\" y=\"170\" width=\"400\" height=\"34\" rx=\"6\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"240\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">count 1 object for 312 and 1 for 231</text><text data-step=\"2\" x=\"240\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">inversion diagrams of 312 and 231 (shaded boxes)</text></svg>",
-"svg_alt": "The product of Schubert polynomials 213 and 132 written as one copy each of 312 and 231, the inversion diagrams of 312 and 231, and boxes naming the two new rules."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-11-problem.mp4",
+"poster": "problems/videos/stanley-11-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-11-solution.mp4",
+"poster": "problems/videos/stanley-11-solution.jpg"
 }
 },
 "cite": {
@@ -5998,40 +3365,7 @@ window.PROBLEMS = [
 "checked": false,
 "note": "First stated in Stanley’s 1999 survey"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-12.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-12.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -6042,30 +3376,12 @@ window.PROBLEMS = [
 "statement": "Problem. Give a combinatorial interpretation of the row sums $r_\\lambda=\\sum_{\\mu\\vdash n}\\chi^\\lambda(\\mu)$ of the character table of $S_n$, thereby proving combinatorially that $r_\\lambda\\ge0$.",
 "source": "Stanley survey, Problem 12",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "The table again",
-"text": "For three things the rows are trivial (1, 1, 1), sign (1, −1, 1) and standard (2, 0, −1), one column per kind of shuffle."
-},
-{
-"title": "Add across",
-"text": "Add each row once per column: trivial gives 3, sign gives 1, standard gives 2 + 0 − 1 = 1."
-},
-{
-"title": "Why never negative",
-"text": "Each total counts how often that row appears when the six shuffles are relabelled by conjugation: $6=3\\times1+1\\times1+1\\times2$."
-},
-{
-"title": "The open part",
-"text": "That explanation uses algebra. Nobody has found objects that can be counted directly to give the total for every row."
 }
-],
-"question": "Can we describe, for every row of the symmetric group's character table, a set of objects whose count equals that row's total?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"1\" x=\"200\" y=\"38\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">do nothing</text><text data-step=\"1\" x=\"280\" y=\"38\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">swap two</text><text data-step=\"1\" x=\"360\" y=\"38\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">rotate three</text><text data-step=\"2\" x=\"435\" y=\"38\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">total</text><text data-step=\"1\" x=\"30\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">trivial</text><text data-step=\"1\" x=\"200\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">1</text><text data-step=\"1\" x=\"280\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">1</text><text data-step=\"1\" x=\"360\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">1</text><rect data-step=\"2\" x=\"410\" y=\"52\" width=\"50\" height=\"28\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"435\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">3</text><text data-step=\"1\" x=\"30\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">sign</text><text data-step=\"1\" x=\"200\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">1</text><text data-step=\"1\" x=\"280\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">−1</text><text data-step=\"1\" x=\"360\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">1</text><rect data-step=\"2\" x=\"410\" y=\"86\" width=\"50\" height=\"28\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"435\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"30\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">standard</text><text data-step=\"1\" x=\"200\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">2</text><text data-step=\"1\" x=\"280\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">0</text><text data-step=\"1\" x=\"360\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\">−1</text><rect data-step=\"2\" x=\"410\" y=\"120\" width=\"50\" height=\"28\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"435\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1</text><line data-step=\"4\" x1=\"25\" y1=\"154\" x2=\"425\" y2=\"154\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text data-step=\"4\" x=\"30\" y=\"186\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">Row totals 3, 1, 1 are whole and never negative,</text><text data-step=\"4\" x=\"30\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">even though the table contains −1.</text><rect data-step=\"3\" x=\"30\" y=\"224\" width=\"420\" height=\"34\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"240\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">relabelling 6 shuffles: 6 = 3×1 + 1×1 + 1×2</text></svg>",
-"svg_alt": "The character table of the symmetric group on three objects with an extra column of row totals 3, 1 and 1.",
-"takeaway": "Row sums are a basic statistic of the most studied character table in mathematics, and a counting rule would reveal hidden structure in it."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-12-problem.mp4",
+"poster": "problems/videos/stanley-12-problem.jpg"
 }
 },
 "cite": {
@@ -6102,30 +3418,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-13.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-13.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Haiman",
 "meta": "arXiv preprint · 2000",
 "href": "https://arxiv.org/abs/math/0010246",
@@ -6145,30 +3437,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 13",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Building blocks",
-"text": "Schur functions are standard building blocks for symmetric polynomials, one for each shape made of rows of boxes."
-},
-{
-"title": "Macdonald’s polynomial",
-"text": "For the shape with rows of 2 and 1 boxes, the modified Macdonald polynomial is $s_3+(q+t)\\,s_{21}+qt\\,s_{111}$."
-},
-{
-"title": "Weights with two dials",
-"text": "Each block's weight is a polynomial in two variables q and t: here 1, $q+t$ and $qt$. None has a minus sign."
-},
-{
-"title": "Try numbers",
-"text": "With $q=2$ and $t=3$ the weights become 1, 5 and 6. Setting $q=t=1$ gives 1, 2, 1."
-}
-],
-"question": "For every shape, are all of these block weights polynomials in q and t with no negative coefficients?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"2\" x=\"240\" y=\"28\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">Modified Macdonald polynomial, shape (2,1):</text><text data-step=\"2\" x=\"240\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">s₃ + (q + t) s₂₁ + qt s₁₁₁</text><rect data-step=\"1\" x=\"52\" y=\"80\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"76\" y=\"80\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"100\" y=\"80\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"215\" y=\"80\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"239\" y=\"80\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"215\" y=\"104\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"386\" y=\"70\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"386\" y=\"94\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"386\" y=\"118\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"88\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">weight 1</text><text data-step=\"3\" x=\"240\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ea580c\" font-weight=\"600\">weight q + t</text><text data-step=\"3\" x=\"398\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">weight qt</text><text data-step=\"4\" x=\"240\" y=\"215\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#5f6670\">q = 2, t = 3:  weights 1, 5, 6</text><text data-step=\"4\" x=\"240\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">no minus signs anywhere</text></svg>",
-"svg_alt": "Three Young diagrams for the shapes 3, 2+1 and 1+1+1 with weights 1, q + t and qt, the Schur expansion of the modified Macdonald polynomial for the shape 2+1.",
-"takeaway": "Proving this needed Haiman's geometry of Hilbert schemes of points, and it tied symmetric functions to algebraic geometry and the n! theorem."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -6178,30 +3446,17 @@ window.PROBLEMS = [
 "source": "arXiv:math/0010246 (J. Amer. Math. Soc. 14 (2001)), abstract",
 "checked": true,
 "caveat": ""
-},
-"illustrated": {
-"steps": [
-{
-"title": "A space for each shape",
-"text": "Garsia and Haiman attached to each shape of boxes a space of polynomials, made from a determinant built out of the box positions."
-},
-{
-"title": "The n! theorem",
-"text": "Haiman proved that this space always has dimension exactly $n!$. For the shape with rows of 2 and 1 boxes, that is $3!=6$."
-},
-{
-"title": "Weights count pieces",
-"text": "Sorting the space by degree and symmetry type, the weight of each Schur block counts pieces. At $q=t=1$ the weights 1, 2, 1 times block sizes 1, 2, 1 give $1+4+1=6$."
-},
-{
-"title": "Geometry does the work",
-"text": "The dimension count came from the geometry of n points in the plane: a space called the isospectral Hilbert scheme turned out to be Cohen–Macaulay and Gorenstein."
 }
-],
-"answer": "Yes: every weight is a polynomial in q and t with nonnegative whole-number coefficients, because it counts pieces of a space.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"1\" x=\"240\" y=\"28\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">H̃ for shape (2,1) = s₃ + (q + t) s₂₁ + qt s₁₁₁</text><rect data-step=\"2\" x=\"30\" y=\"48\" width=\"420\" height=\"40\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"240\" y=\"73\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">space for shape (2,1): dimension 3! = 6</text><text data-step=\"3\" x=\"90\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">block s₃</text><text data-step=\"3\" x=\"240\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">block s₂₁</text><text data-step=\"3\" x=\"390\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">block s₁₁₁</text><text data-step=\"3\" x=\"90\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">weight 1 → 1</text><text data-step=\"3\" x=\"240\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">q + t → 2</text><text data-step=\"3\" x=\"390\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">qt → 1</text><text data-step=\"3\" x=\"90\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">size 1</text><text data-step=\"3\" x=\"240\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">size 2</text><text data-step=\"3\" x=\"390\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">size 1</text><text data-step=\"3\" x=\"240\" y=\"198\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">1×1 + 2×2 + 1×1 = 6   (q = t = 1)</text><rect data-step=\"4\" x=\"30\" y=\"214\" width=\"420\" height=\"34\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"240\" y=\"236\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">Hilbert scheme of points: Cohen–Macaulay, Gorenstein</text></svg>",
-"svg_alt": "The modified Macdonald polynomial of shape (2,1), the n! space of dimension 6, and a check that weights 1, 2, 1 times block sizes 1, 2, 1 add to 6."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-13-problem.mp4",
+"poster": "problems/videos/stanley-13-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-13-solution.mp4",
+"poster": "problems/videos/stanley-13-solution.jpg"
 }
 },
 "cite": {
@@ -6246,30 +3501,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-14.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-14.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Grojnowski and Haiman",
 "meta": "Preprint · 2007",
 "href": "https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf",
@@ -6289,30 +3520,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 14",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Dominoes on a square",
-"text": "A 2×2 square can be covered by two dominoes in 2 ways: both lying flat, or both standing up."
-},
-{
-"title": "Spin",
-"text": "Each standing domino adds $\\tfrac12$ to the spin and each flat one adds 0. So the flat tiling has spin 0 (weight $q^0$) and the standing one spin 1 (weight $q$)."
-},
-{
-"title": "Labels",
-"text": "Write 1 or 2 on each domino: labels must strictly increase going down and must not decrease going right. Flat: only 1 above 2, giving $x_1x_2$. Standing: 11, 12 or 22, giving $q(x_1^2+x_1x_2+x_2^2)$."
-},
-{
-"title": "A hidden symmetry",
-"text": "The total $x_1x_2+q(x_1^2+x_1x_2+x_2^2)$ is unchanged if you swap $x_1$ and $x_2$, even though the rules treat 1 and 2 differently."
-}
-],
-"question": "Is there a direct counting reason why these ribbon sums are always symmetric, and are their Schur weights always free of negative coefficients?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"2\" x=\"110\" y=\"38\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">both lying flat · spin 0</text><text data-step=\"2\" x=\"370\" y=\"38\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">both standing · spin 1</text><rect data-step=\"1\" x=\"70\" y=\"55\" width=\"80\" height=\"40\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><rect data-step=\"1\" x=\"70\" y=\"95\" width=\"80\" height=\"40\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"3\" x=\"110\" y=\"81\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1</text><text data-step=\"3\" x=\"110\" y=\"121\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">2</text><rect data-step=\"1\" x=\"330\" y=\"55\" width=\"40\" height=\"80\" rx=\"4\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect data-step=\"1\" x=\"370\" y=\"55\" width=\"40\" height=\"80\" rx=\"4\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text data-step=\"3\" x=\"350\" y=\"101\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">a</text><text data-step=\"3\" x=\"390\" y=\"101\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">b</text><text data-step=\"3\" x=\"110\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">top 1, bottom 2:  x₁x₂</text><text data-step=\"3\" x=\"370\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">a ≤ b:  q(x₁² + x₁x₂ + x₂²)</text><rect data-step=\"4\" x=\"40\" y=\"192\" width=\"400\" height=\"50\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"240\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">total = x₁x₂ + q(x₁² + x₁x₂ + x₂²)</text><text data-step=\"4\" x=\"240\" y=\"234\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">swap 1 and 2: unchanged</text></svg>",
-"svg_alt": "Two tilings of a 2×2 square: two flat blue dominoes labelled 1 and 2 with spin 0, and two standing orange dominoes labelled a ≤ b with spin 1, with the symmetric total below.",
-"takeaway": "LLT polynomials are building blocks for Macdonald polynomials and the shuffle theorem, so understanding their symmetry and positivity unlocks much of modern symmetric function theory."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -6322,30 +3529,17 @@ window.PROBLEMS = [
 "source": "Grojnowski–Haiman preprint (22 May 2007), Corollary 6.9",
 "checked": true,
 "caveat": "The Grojnowski–Haiman paper is an unpublished preprint; Assaf's symmetry proof was not read here."
-},
-"illustrated": {
-"steps": [
-{
-"title": "Symmetry by counting",
-"text": "Sami Assaf (2010) gave a direct combinatorial proof that these ribbon sums never change when the variables are swapped."
-},
-{
-"title": "Positivity from algebra",
-"text": "Grojnowski and Haiman showed that LLT polynomials arise from characters of affine Hecke algebras, where Kazhdan–Lusztig theory makes every weight nonnegative."
-},
-{
-"title": "The domino example",
-"text": "For the 2×2 square the sum is $x_1x_2+q(x_1^2+x_1x_2+x_2^2)$. In Schur functions this is $s_{11}+q\\,s_2$: weights 1 and $q$."
-},
-{
-"title": "Always like this",
-"text": "For every ribbon shape, after removing the lowest power of $q$, each Schur weight is a polynomial in $q$ with no negative coefficients."
 }
-],
-"answer": "Yes on both counts: the symmetry has a counting proof, and every Schur weight is a polynomial in q with nonnegative coefficients.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect data-step=\"1\" x=\"40\" y=\"40\" width=\"60\" height=\"30\" rx=\"3\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"40\" y=\"70\" width=\"60\" height=\"30\" rx=\"3\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"70\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">flat · q⁰</text><rect data-step=\"1\" x=\"150\" y=\"40\" width=\"30\" height=\"60\" rx=\"3\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><rect data-step=\"1\" x=\"180\" y=\"40\" width=\"30\" height=\"60\" rx=\"3\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"180\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">standing · q¹</text><text data-step=\"1\" x=\"355\" y=\"46\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"middle\">swap x₁ and x₂:</text><text data-step=\"1\" x=\"355\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">unchanged</text><rect data-step=\"2\" x=\"270\" y=\"86\" width=\"170\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"355\" y=\"111\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">affine Hecke algebras</text><text data-step=\"3\" x=\"240\" y=\"160\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\">x₁x₂ + q(x₁² + x₁x₂ + x₂²)</text><rect data-step=\"3\" x=\"90\" y=\"176\" width=\"300\" height=\"36\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"240\" y=\"200\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">= 1 · s₁₁ + q · s₂</text><text data-step=\"4\" x=\"240\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">every Schur weight: polynomial in q, coefficients ≥ 0</text></svg>",
-"svg_alt": "The two domino tilings of a 2×2 square with spins 0 and 1, the sum x₁x₂ + q(x₁² + x₁x₂ + x₂²) rewritten as s₁₁ + q·s₂, and a line saying every Schur weight has nonnegative coefficients."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-14-problem.mp4",
+"poster": "problems/videos/stanley-14-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-14-solution.mp4",
+"poster": "problems/videos/stanley-14-solution.jpg"
 }
 },
 "cite": {
@@ -6390,30 +3584,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-15.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-15.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Elias and Williamson",
 "meta": "arXiv preprint · 2012",
 "href": "https://arxiv.org/abs/1212.0791",
@@ -6432,30 +3602,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 15",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Swap moves",
-"text": "Rearrangements of 1234 can be reached by swapping neighbours. Getting from 1234 to 3412 takes 4 swaps."
-},
-{
-"title": "A polynomial for each pair",
-"text": "For each pair of rearrangements, one below the other in a natural order, there is a Kazhdan–Lusztig polynomial. For 1234 and 3412 it is $1+q$."
-},
-{
-"title": "Read the coefficients",
-"text": "The coefficients are 1 (constant), 1 (for $q$) and 0 (for $q^2$), all nonnegative."
-},
-{
-"title": "Other reflection worlds",
-"text": "The same recipe works for any group generated by reflections, such as the symmetries of a regular pentagon. Many such groups have no geometry behind them to explain positivity."
-}
-],
-"question": "For every group generated by reflections, are all the coefficients of every Kazhdan–Lusztig polynomial zero or positive?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect data-step=\"1\" x=\"40\" y=\"20\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"85\" y=\"41\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1234</text><line data-step=\"1\" x1=\"85\" y1=\"52\" x2=\"85\" y2=\"64\" stroke=\"#9ca3af\" stroke-width=\"2\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"165\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">swap</text><rect data-step=\"1\" x=\"40\" y=\"66\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"85\" y=\"87\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">1324</text><line data-step=\"1\" x1=\"85\" y1=\"98\" x2=\"85\" y2=\"110\" stroke=\"#9ca3af\" stroke-width=\"2\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"165\" y=\"116\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">swap</text><rect data-step=\"1\" x=\"40\" y=\"112\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"85\" y=\"133\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">3124</text><line data-step=\"1\" x1=\"85\" y1=\"144\" x2=\"85\" y2=\"156\" stroke=\"#9ca3af\" stroke-width=\"2\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"165\" y=\"162\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">swap</text><rect data-step=\"1\" x=\"40\" y=\"158\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"85\" y=\"179\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\">3142</text><line data-step=\"1\" x1=\"85\" y1=\"190\" x2=\"85\" y2=\"202\" stroke=\"#9ca3af\" stroke-width=\"2\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"165\" y=\"208\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">swap</text><rect data-step=\"1\" x=\"40\" y=\"204\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"85\" y=\"225\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">3412</text><rect data-step=\"3\" x=\"282\" y=\"140\" width=\"36\" height=\"60\" rx=\"2\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"300\" y=\"220\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">1</text><text data-step=\"3\" x=\"300\" y=\"132\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1</text><rect data-step=\"3\" x=\"342\" y=\"140\" width=\"36\" height=\"60\" rx=\"2\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"360\" y=\"220\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">q</text><text data-step=\"3\" x=\"360\" y=\"132\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1</text><text data-step=\"3\" x=\"420\" y=\"220\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">q²</text><text data-step=\"3\" x=\"420\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">0</text><line data-step=\"3\" x1=\"270\" y1=\"200\" x2=\"450\" y2=\"200\" stroke=\"#111216\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text data-step=\"2\" x=\"360\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">P(1234, 3412) = 1 + q</text><text data-step=\"2\" x=\"360\" y=\"78\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">4 neighbour swaps apart</text><text data-step=\"4\" x=\"360\" y=\"250\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">all coefficients ≥ 0</text></svg>",
-"svg_alt": "A chain of four neighbour swaps from 1234 to 3412 beside a bar chart of the coefficients 1, 1, 0 of the polynomial 1 + q.",
-"takeaway": "Positivity was known only where geometry applies; the proof built a new algebraic Hodge theory (Soergel bimodules) that has since transformed representation theory."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -6465,30 +3611,17 @@ window.PROBLEMS = [
 "source": "arXiv:1212.0791 (Ann. of Math. 180 (2014)), abstract",
 "checked": true,
 "caveat": ""
-},
-"illustrated": {
-"steps": [
-{
-"title": "Where geometry helps",
-"text": "For Weyl groups such as the shuffles of 1234, the coefficients measure the shape of Schubert varieties, so they cannot be negative."
-},
-{
-"title": "Where it does not",
-"text": "Many reflection groups, such as the symmetry group of a regular pentagon, have no such geometric space behind them."
-},
-{
-"title": "Algebraic stand-ins",
-"text": "Soergel built algebraic objects called Soergel bimodules, one for each group element, and conjectured that their sizes are read off from the Kazhdan–Lusztig polynomials."
-},
-{
-"title": "Hodge theory without a space",
-"text": "Elias and Williamson proved that these bimodules obey the Hodge-theory rules a geometric space would. That proves Soergel's conjecture, so each coefficient counts something and is at least zero."
 }
-],
-"answer": "Yes: for every group generated by reflections, every Kazhdan–Lusztig polynomial has only nonnegative coefficients.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect data-step=\"1\" x=\"30\" y=\"30\" width=\"190\" height=\"64\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"125\" y=\"56\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">Weyl groups</text><text data-step=\"1\" x=\"125\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">P(1234, 3412) = 1 + q</text><rect data-step=\"2\" x=\"260\" y=\"30\" width=\"190\" height=\"64\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"355\" y=\"56\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">other Coxeter groups</text><text data-step=\"2\" x=\"355\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">no geometric space</text><rect data-step=\"3\" x=\"30\" y=\"116\" width=\"420\" height=\"44\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"240\" y=\"143\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">Soergel bimodules B_w, one per element</text><rect data-step=\"4\" x=\"30\" y=\"176\" width=\"420\" height=\"44\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"240\" y=\"203\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">hard Lefschetz + Hodge–Riemann  ⇒  Soergel's conjecture</text><text data-step=\"4\" x=\"240\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">every coefficient of every P(u, v) ≥ 0</text></svg>",
-"svg_alt": "Boxes contrasting Weyl groups, where geometry applies, with other Coxeter groups, then Soergel bimodules and the Hodge-theoretic properties that prove every Kazhdan–Lusztig coefficient is nonnegative."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-15-problem.mp4",
+"poster": "problems/videos/stanley-15-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-15-solution.mp4",
+"poster": "problems/videos/stanley-15-solution.jpg"
 }
 },
 "cite": {
@@ -6531,40 +3664,7 @@ window.PROBLEMS = [
 "checked": false,
 "note": "First stated in Stanley’s 1999 survey"
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-16.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-16.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -6574,30 +3674,12 @@ window.PROBLEMS = [
 "statement": "Problem. Give a combinatorial interpretation of the coefficients of $P_{u,v}(q)$ when $W$ is a finite or affine Weyl group, especially $W=S_n$, thereby combinatorially reproving that they are nonnegative.",
 "source": "Stanley survey, Problem 16",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Arrange the shuffles",
-"text": "The six orders of 1, 2, 3 can be stacked by how many neighbour swaps they are from 123."
-},
-{
-"title": "An interval",
-"text": "Between 123 and 231 lie exactly two orders, 132 and 213, forming a diamond with two routes from bottom to top."
-},
-{
-"title": "Its polynomial",
-"text": "The Kazhdan–Lusztig polynomial for this pair is just 1. So counting routes (2) does not give the answer; for 1234 and 3412 the answer is $1+q$."
-},
-{
-"title": "The missing recipe",
-"text": "Geometry proves the coefficients are never negative, but nobody knows a simple set of objects they count."
 }
-],
-"question": "Can we find simple objects (paths, tableaux, patterns) whose numbers are exactly the Kazhdan–Lusztig coefficients?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><line data-step=\"1\" x1=\"240\" y1=\"225\" x2=\"160\" y2=\"160\" stroke=\"#2f3bff\" stroke-width=\"4\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"240\" y1=\"225\" x2=\"320\" y2=\"160\" stroke=\"#2f3bff\" stroke-width=\"4\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"160\" y1=\"160\" x2=\"160\" y2=\"95\" stroke=\"#2f3bff\" stroke-width=\"4\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"320\" y1=\"160\" x2=\"160\" y2=\"95\" stroke=\"#2f3bff\" stroke-width=\"4\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"160\" y1=\"160\" x2=\"320\" y2=\"95\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"320\" y1=\"160\" x2=\"320\" y2=\"95\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"160\" y1=\"95\" x2=\"240\" y2=\"30\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"320\" y1=\"95\" x2=\"240\" y2=\"30\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect data-step=\"1\" x=\"212\" y=\"210\" width=\"56\" height=\"30\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"240\" y=\"230\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">123</text><rect data-step=\"1\" x=\"132\" y=\"145\" width=\"56\" height=\"30\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"160\" y=\"165\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">213</text><rect data-step=\"1\" x=\"292\" y=\"145\" width=\"56\" height=\"30\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"320\" y=\"165\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">132</text><rect data-step=\"1\" x=\"132\" y=\"80\" width=\"56\" height=\"30\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"160\" y=\"100\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">231</text><rect data-step=\"1\" x=\"292\" y=\"80\" width=\"56\" height=\"30\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"320\" y=\"100\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">312</text><rect data-step=\"1\" x=\"212\" y=\"15\" width=\"56\" height=\"30\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"240\" y=\"35\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">321</text><text data-step=\"2\" x=\"20\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"start\" fill=\"#5f6670\">interval</text><text data-step=\"2\" x=\"20\" y=\"158\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">[123, 231]</text><text data-step=\"2\" x=\"20\" y=\"180\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"start\" fill=\"#5f6670\">2 routes</text><text data-step=\"3\" x=\"385\" y=\"150\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"start\" fill=\"#ea580c\" font-weight=\"600\">P = 1</text><text data-step=\"3\" x=\"385\" y=\"172\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"start\" fill=\"#5f6670\">not 2</text></svg>",
-"svg_alt": "The Bruhat order on the six permutations of 123, with the diamond from 123 through 132 and 213 up to 231 highlighted in blue and its polynomial P = 1.",
-"takeaway": "A counting rule would turn deep geometry into combinatorics and would help settle the combinatorial invariance conjecture."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-16-problem.mp4",
+"poster": "problems/videos/stanley-16-problem.jpg"
 }
 },
 "cite": {
@@ -6634,30 +3716,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-17.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-17.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Proposed proof by Qiyue Tang",
 "meta": "Proposed proof · Hexagon preprint · 2026",
 "href": "https://hexagonmath.org/2611.00219v3",
@@ -6677,30 +3735,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 17",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Products of entries",
-"text": "In the grid with rows (2, 1) and (1, 2), pick one entry from each row and each column: the diagonal gives $2\\times2=4$, the swap gives $1\\times1=1$."
-},
-{
-"title": "Weighted sums",
-"text": "The determinant weights these $+1$ and $-1$: $4-1=3$. The permanent weights both $+1$: $5$. The monomial immanant for the partition (2) weights them 0 and 2: $0+2=2$."
-},
-{
-"title": "Totally nonnegative",
-"text": "Every square sub-grid has a determinant of at least zero: the single entries 2, 1, 1, 2 and the whole grid's 3."
-},
-{
-"title": "Bigger grids",
-"text": "An $n\\times n$ grid has one monomial immanant for each way of writing $n$ as a sum of whole numbers, each with its own weights, some negative."
-}
-],
-"question": "If every square sub-grid of a square grid has a nonnegative determinant, must every monomial immanant of the grid be nonnegative too?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><line data-step=\"1\" x1=\"60\" y1=\"50\" x2=\"60\" y2=\"170\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"60\" y1=\"50\" x2=\"68\" y2=\"50\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"60\" y1=\"170\" x2=\"68\" y2=\"170\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"180\" y1=\"50\" x2=\"180\" y2=\"170\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"180\" y1=\"50\" x2=\"172\" y2=\"50\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"180\" y1=\"170\" x2=\"172\" y2=\"170\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"90\" cy=\"80\" r=\"20\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"150\" cy=\"140\" r=\"20\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"150\" cy=\"80\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"90\" cy=\"140\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text data-step=\"1\" x=\"90\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">2</text><text data-step=\"1\" x=\"150\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"90\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"150\" y=\"146\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">2</text><text data-step=\"3\" x=\"120\" y=\"215\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">all minors ≥ 0</text><text data-step=\"1\" x=\"230\" y=\"50\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#2f3bff\" font-weight=\"600\">diagonal: 2 × 2 = 4</text><text data-step=\"1\" x=\"230\" y=\"76\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#ea580c\" font-weight=\"600\">swap: 1 × 1 = 1</text><text data-step=\"2\" x=\"230\" y=\"112\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">determinant: 4 − 1 = 3</text><text data-step=\"2\" x=\"230\" y=\"138\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">permanent: 4 + 1 = 5</text><text data-step=\"2\" x=\"230\" y=\"164\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">monomial immanant (2):</text><text data-step=\"2\" x=\"250\" y=\"188\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">0 × 4 + 2 × 1 = 2</text></svg>",
-"svg_alt": "The 2 by 2 matrix with rows (2, 1) and (1, 2), diagonal entries circled in blue and off-diagonal entries in orange, beside its determinant 3, permanent 5 and monomial immanant 2.",
-"takeaway": "Monomial immanants are the extreme cases among all immanants, so their positivity would imply positivity for every character-weighted immanant of these matrices."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -6708,30 +3742,13 @@ window.PROBLEMS = [
 "source": "Hexagon preprint hexagon:2611.00219v3, abstract",
 "checked": true,
 "caveat": "Unrefereed preprint whose text the hosting page marks as partly AI-generated; the proof has not been independently verified."
-},
-"illustrated": {
-"steps": [
-{
-"title": "Weights can be negative",
-"text": "For 3×3 grids the monomial immanant for (2, 1) gives weight 2 to each single swap and −3 to each rotation of three columns."
-},
-{
-"title": "Still nonnegative here",
-"text": "On the totally nonnegative grid with rows (1,1,1), (1,2,3), (1,3,6), the swaps give 6 + 2 + 9 = 17 and the rotations 3 + 3 = 6, so the value is 2×17 − 3×6 = 16."
-},
-{
-"title": "The proposed proof",
-"text": "Tang's preprint links each monomial immanant to a single theta function from the theory of cluster algebras, which supplies the positivity."
-},
-{
-"title": "Status",
-"text": "The claim covers grids of every size and every partition, but it is an unrefereed, partly AI-generated preprint awaiting checking."
 }
-],
-"answer": "Possibly yes: a new preprint proposes a proof that every monomial immanant of a totally nonnegative matrix is nonnegative, but it has not yet been checked by referees.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"1\" x=\"60\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"100\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"140\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"60\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"100\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">2</text><text data-step=\"1\" x=\"140\" y=\"106\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">3</text><text data-step=\"1\" x=\"60\" y=\"142\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"100\" y=\"142\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">3</text><text data-step=\"1\" x=\"140\" y=\"142\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">6</text><line data-step=\"1\" x1=\"35\" y1=\"48\" x2=\"35\" y2=\"152\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"185\" y1=\"48\" x2=\"185\" y2=\"152\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"100\" y=\"180\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">all minors ≥ 0</text><text data-step=\"1\" x=\"220\" y=\"56\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">weights: swap +2, rotation −3</text><text data-step=\"2\" x=\"220\" y=\"90\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">swaps: 6 + 2 + 9 = 17</text><text data-step=\"2\" x=\"220\" y=\"116\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">rotations: 3 + 3 = 6</text><text data-step=\"2\" x=\"220\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">2 × 17 − 3 × 6 = 16 ≥ 0</text><rect data-step=\"3\" x=\"30\" y=\"196\" width=\"420\" height=\"26\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"240\" y=\"214\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">proposed proof: cluster theta functions</text><text data-step=\"4\" x=\"240\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">unrefereed preprint, partly AI-generated</text></svg>",
-"svg_alt": "A 3×3 totally nonnegative matrix with rows 1 1 1, 1 2 3, 1 3 6, whose (2,1) monomial immanant is 2×17 − 3×6 = 16, with a note on the proposed cluster-theta-function proof."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-17-problem.mp4",
+"poster": "problems/videos/stanley-17-problem.jpg"
 }
 },
 "cite": {
@@ -6774,40 +3791,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-18.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-18.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -6818,30 +3802,12 @@ window.PROBLEMS = [
 "statement": "Question (Stembridge). Let $\\mu\\subseteq\\lambda$ with $\\ell(\\lambda)\\le n$ and let $\\nu\\vdash n$. Is $\\operatorname{Imm}_\\nu(H_{\\lambda/\\mu})$ $s$-positive?",
 "source": "Stanley survey, Problem 18",
 "checked": true
-},
-"illustrated": {
-"steps": [
-{
-"title": "Shape to grid",
-"text": "Two stacked boxes give a 2×2 grid with rows $(h_1,h_2)$ and $(1,h_1)$, where $h_k$ stands for all ways to fill a row of $k$ boxes."
-},
-{
-"title": "The determinant",
-"text": "Diagonal minus swap gives $h_1^2-h_2$, which is exactly the Schur function $s_{11}$ of the two stacked boxes."
-},
-{
-"title": "Reweight",
-"text": "The monomial immanant for (2) gives weight 0 to the diagonal and 2 to the swap: $2h_2=2s_2$, twice the Schur function of two side-by-side boxes."
-},
-{
-"title": "Positive?",
-"text": "Both answers are made of Schur functions with nonnegative weights. The question is whether this always happens."
 }
-],
-"question": "For every shape, including skew shapes with a corner removed, is every reweighted determinant of its Jacobi–Trudi grid a nonnegative mixture of Schur functions?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect data-step=\"1\" x=\"50\" y=\"60\" width=\"36\" height=\"36\" rx=\"2\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><rect data-step=\"1\" x=\"50\" y=\"96\" width=\"36\" height=\"36\" rx=\"2\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"1\" x=\"68\" y=\"160\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">shape (1,1)</text><line data-step=\"1\" x1=\"140\" y1=\"60\" x2=\"140\" y2=\"140\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"140\" y1=\"60\" x2=\"148\" y2=\"60\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"140\" y1=\"140\" x2=\"148\" y2=\"140\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"260\" y1=\"60\" x2=\"260\" y2=\"140\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"260\" y1=\"60\" x2=\"252\" y2=\"60\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"260\" y1=\"140\" x2=\"252\" y2=\"140\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"175\" y=\"90\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#2f3bff\" font-weight=\"600\">h₁</text><text data-step=\"1\" x=\"225\" y=\"90\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#ea580c\" font-weight=\"600\">h₂</text><text data-step=\"1\" x=\"175\" y=\"128\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#ea580c\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"225\" y=\"128\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#2f3bff\" font-weight=\"600\">h₁</text><text data-step=\"1\" x=\"200\" y=\"165\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">Jacobi–Trudi matrix</text><text data-step=\"2\" x=\"290\" y=\"85\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#111216\">det = h₁² − h₂ = s₁₁</text><text data-step=\"3\" x=\"290\" y=\"125\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#ea580c\" font-weight=\"600\">Imm₍₂₎ = 2·h₂·1 = 2s₂</text><rect data-step=\"4\" x=\"40\" y=\"195\" width=\"400\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"240\" y=\"221\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">both are nonnegative mixtures of Schur functions</text></svg>",
-"svg_alt": "A shape of two stacked boxes, its 2 by 2 Jacobi–Trudi matrix with entries h₁, h₂, 1, h₁, and the results s₁₁ for the determinant and 2s₂ for the monomial immanant.",
-"takeaway": "It would explain at once many positivity results for symmetric functions, and it connects to the Stanley–Stembridge colouring conjecture."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-18-problem.mp4",
+"poster": "problems/videos/stanley-18-problem.jpg"
 }
 },
 "cite": {
@@ -6876,40 +3842,7 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [
-{
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-19.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-19.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
-"title": "No solution yet",
-"meta": "This slot fills in when someone solves it",
-"href": "",
-"state": "none",
-"kind": "paper",
-"also": []
-}
-],
+"slots": [],
 "statement": {
 "formal": {
 "definitions": [
@@ -6920,30 +3853,12 @@ window.PROBLEMS = [
 "statement": "Conjecture (Haiman). For every $\\lambda\\vdash n$ and every $w\\in S_n$, $q^{\\ell(w)/2}\\,\\phi^\\lambda_q(C'_w)$ is a polynomial in $q$ with nonnegative integer coefficients that is symmetric about $q^{\\ell(w)/2}$ and unimodal.",
 "source": "Stanley survey, Problem 19 (normalisation reconstructed from Haiman 1993)",
 "checked": false
-},
-"illustrated": {
-"steps": [
-{
-"title": "Shuffling with a dial",
-"text": "The Hecke algebra is a version of shuffling with an extra dial q; at $q=1$ it is ordinary shuffling."
-},
-{
-"title": "Special elements",
-"text": "Each shuffle $w$ has a special Kazhdan–Lusztig element $C'_w$."
-},
-{
-"title": "Feed it to a character",
-"text": "A monomial character turns each such element into a polynomial in q. For 2 items, the swap and the partition (2), the result is $1+q$."
-},
-{
-"title": "The predicted shape",
-"text": "The conjecture says the coefficients are never negative, read the same backwards and climb to a single peak, like 1, 3, 3, 1 from $(1+q)^3$."
 }
-],
-"question": "Do these Hecke-algebra numbers always give nonnegative coefficient lists that read the same in both directions and rise to a single peak?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect data-step=\"3\" x=\"50\" y=\"165\" width=\"32\" height=\"35\" rx=\"2\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"66\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">1</text><rect data-step=\"3\" x=\"95\" y=\"165\" width=\"32\" height=\"35\" rx=\"2\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"111\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">q</text><rect data-step=\"4\" x=\"230\" y=\"165\" width=\"40\" height=\"35\" rx=\"2\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"250\" y=\"157\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1</text><text data-step=\"4\" x=\"250\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">1</text><rect data-step=\"4\" x=\"285\" y=\"95\" width=\"40\" height=\"105\" rx=\"2\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"305\" y=\"87\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">3</text><text data-step=\"4\" x=\"305\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">q</text><rect data-step=\"4\" x=\"340\" y=\"95\" width=\"40\" height=\"105\" rx=\"2\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"360\" y=\"87\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">3</text><text data-step=\"4\" x=\"360\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">q²</text><rect data-step=\"4\" x=\"395\" y=\"165\" width=\"40\" height=\"35\" rx=\"2\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"415\" y=\"157\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1</text><text data-step=\"4\" x=\"415\" y=\"218\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">q³</text><line data-step=\"1\" x1=\"35\" y1=\"200\" x2=\"140\" y2=\"200\" stroke=\"#111216\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"215\" y1=\"200\" x2=\"460\" y2=\"200\" stroke=\"#111216\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line data-step=\"4\" x1=\"337\" y1=\"60\" x2=\"337\" y2=\"200\" stroke=\"#2f3bff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><text data-step=\"2\" x=\"87\" y=\"60\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">2 items, swap,</text><text data-step=\"3\" x=\"87\" y=\"78\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">λ = (2): 1 + q</text><text data-step=\"4\" x=\"337\" y=\"48\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">(1 + q)³: 1, 3, 3, 1</text><text data-step=\"4\" x=\"337\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">mirror line: symmetric, single peak</text></svg>",
-"svg_alt": "Two bar charts: coefficients 1 and 1 of 1 + q for two items, and coefficients 1, 3, 3, 1 of (1 + q)³ with a dashed mirror line through the middle.",
-"takeaway": "It would imply Stembridge's immanant conjectures and show that Kazhdan–Lusztig elements carry hidden positivity and symmetry."
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-19-problem.mp4",
+"poster": "problems/videos/stanley-19-problem.jpg"
 }
 },
 "cite": {
@@ -6980,22 +3895,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-20.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-20.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Stembridge’s counterexample in Lean 4",
 "meta": "1 module · Mathlib",
 "href": "problems/stanley-20.html#proof",
@@ -7023,30 +3922,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 20 (poset conjecture)",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Tasks with rules",
-"text": "Four tasks are numbered 1 to 4. Task 1 must come before task 2, and task 3 before task 4."
-},
-{
-"title": "All allowed orders",
-"text": "There are 6 allowed orders: 1234, 1324, 1342, 3124, 3142 and 3412."
-},
-{
-"title": "Count drops",
-"text": "A drop is a place where the next number is smaller. The orders have 0, 1, 1, 1, 2 and 1 drops, so the totals are one order with 0 drops, four with 1 and one with 2."
-},
-{
-"title": "Make a polynomial",
-"text": "Write these totals as $1+4x+x^2$. Its roots are $-2\\pm\\sqrt3$, which are real numbers."
-}
-],
-"question": "For any set of tasks with ordering rules, does this drop-counting polynomial always have only real roots?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><line data-step=\"1\" x1=\"40\" y1=\"150\" x2=\"40\" y2=\"80\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"40\" cy=\"150\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"40\" cy=\"80\" r=\"12\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"1\" x=\"40\" y=\"155\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">1</text><text data-step=\"1\" x=\"40\" y=\"85\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">2</text><line data-step=\"1\" x1=\"95\" y1=\"150\" x2=\"95\" y2=\"80\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"95\" cy=\"150\" r=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"95\" cy=\"80\" r=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text data-step=\"1\" x=\"95\" y=\"155\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">3</text><text data-step=\"1\" x=\"95\" y=\"85\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">4</text><text data-step=\"1\" x=\"67\" y=\"185\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">1 before 2</text><text data-step=\"1\" x=\"67\" y=\"201\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">3 before 4</text><text data-step=\"2\" x=\"160\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">1234</text><text data-step=\"3\" x=\"215\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">drops: 0</text><text data-step=\"2\" x=\"160\" y=\"68\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">1324</text><text data-step=\"3\" x=\"215\" y=\"68\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">drops: 1  (3 &gt; 2)</text><text data-step=\"2\" x=\"160\" y=\"96\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">1342</text><text data-step=\"3\" x=\"215\" y=\"96\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">drops: 1  (4 &gt; 2)</text><text data-step=\"2\" x=\"160\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">3124</text><text data-step=\"3\" x=\"215\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">drops: 1  (3 &gt; 1)</text><text data-step=\"2\" x=\"160\" y=\"152\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">3142</text><text data-step=\"3\" x=\"215\" y=\"152\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">drops: 2  (3 &gt; 1, 4 &gt; 2)</text><text data-step=\"2\" x=\"160\" y=\"180\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#111216\" font-weight=\"600\">3412</text><text data-step=\"3\" x=\"215\" y=\"180\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">drops: 1  (4 &gt; 1)</text><rect data-step=\"4\" x=\"150\" y=\"205\" width=\"310\" height=\"44\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"305\" y=\"226\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">W = 1 + 4x + x²</text><text data-step=\"4\" x=\"305\" y=\"243\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">roots −2 ± √3: both real</text></svg>",
-"svg_alt": "Two chains, 1 below 2 and 3 below 4, beside the six allowed orders with their numbers of drops and the polynomial 1 + 4x + x² with real roots −2 ± √3.",
-"takeaway": "Real roots would force the drop counts to rise and fall smoothly; the counterexamples showed this attractive pattern fails in general."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -7056,30 +3931,17 @@ window.PROBLEMS = [
 "source": "arXiv:math/0408312 (Electron. Res. Announc. AMS 10 (2004)), Theorem 1 and examples",
 "checked": true,
 "caveat": "Stembridge's naturally labelled counterexamples were not read here."
-},
-"illustrated": {
-"steps": [
-{
-"title": "Two chains of tasks",
-"text": "Tasks 1 to m must go in order, and so must tasks m+1 to m+n. The drop polynomial of all their interleavings has only real roots."
-},
-{
-"title": "One extra rule",
-"text": "Brändén added one rule: task m+1 must come before task m. This forbids exactly one order, 1 2 … (m+n), which has 0 drops, so the polynomial loses exactly 1."
-},
-{
-"title": "Small case is fine",
-"text": "With m = n = 2 the polynomial $1+4x+x^2$ becomes $4x+x^2=x(x+4)$, whose roots 0 and −4 are still real."
-},
-{
-"title": "Big chains break it",
-"text": "With m = n = 11, losing that 1 pushes two roots off the real line, to about $-0.109\\pm0.013i$. Stembridge later found counterexamples even without such backwards rules."
 }
-],
-"answer": "No: some sets of tasks with ordering rules give a drop-counting polynomial with roots that are not real.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"1\" x=\"30\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">m = n = 2:</text><text data-step=\"1\" x=\"130\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">1 + 4x + x²</text><text data-step=\"2\" x=\"30\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">rule 3 before 2:</text><text data-step=\"2\" x=\"168\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">remove 1234 (0 drops)</text><text data-step=\"3\" x=\"30\" y=\"104\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">result:</text><text data-step=\"3\" x=\"100\" y=\"104\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">4x + x² = x(x + 4): roots 0, −4</text><line data-step=\"4\" x1=\"60\" y1=\"190\" x2=\"440\" y2=\"190\" stroke=\"#111216\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line data-step=\"4\" x1=\"250\" y1=\"130\" x2=\"250\" y2=\"250\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text data-step=\"4\" x=\"452\" y=\"194\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">Re</text><text data-step=\"4\" x=\"258\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">Im</text><circle data-step=\"4\" cx=\"212\" cy=\"170\" r=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"4\" cx=\"212\" cy=\"210\" r=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text data-step=\"4\" x=\"200\" y=\"166\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">−0.109 + 0.013i</text><text data-step=\"4\" x=\"200\" y=\"226\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">−0.109 − 0.013i</text><text data-step=\"4\" x=\"350\" y=\"228\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">m = n = 11: two</text><text data-step=\"4\" x=\"350\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">non-real roots</text></svg>",
-"svg_alt": "The small case 1 + 4x + x² minus 1 giving x(x + 4) with real roots, and a complex plane showing the two non-real roots near −0.109 ± 0.013i of Brändén's 22-element example (spacing not to scale)."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-20-problem.mp4",
+"poster": "problems/videos/stanley-20-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-20-solution.mp4",
+"poster": "problems/videos/stanley-20-solution.jpg"
 }
 },
 "cite": {
@@ -7124,30 +3986,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-21.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-21.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Hikita",
 "meta": "arXiv preprint · 2024",
 "href": "https://arxiv.org/abs/2410.12758",
@@ -7167,30 +4005,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 21",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Items with a rule",
-"text": "Take three items a, b, c with one rule: a comes before c. Item b is not compared with anything."
-},
-{
-"title": "Join unrelated pairs",
-"text": "Draw a line between every pair that is not compared: a–b and b–c. The result is a path with b in the middle."
-},
-{
-"title": "Colour it",
-"text": "Colour the dots so joined dots differ. With 3 colours, b has 3 choices and a and c have 2 each: 12 colourings."
-},
-{
-"title": "Rewrite the sum",
-"text": "Recording how many dots get each colour and rewriting in the elementary basis gives $e_{21}+3e_3$. Both coefficients are nonnegative (and $9+3=12$ checks the count)."
-}
-],
-"question": "Whenever the rules contain no chain of three items plus a fourth item unrelated to all of them, are all the elementary coefficients of the colouring sum nonnegative?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><line data-step=\"1\" x1=\"50\" y1=\"170\" x2=\"50\" y2=\"90\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"50\" cy=\"170\" r=\"14\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"50\" cy=\"90\" r=\"14\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"110\" cy=\"130\" r=\"14\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"50\" y=\"175\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">a</text><text data-step=\"1\" x=\"50\" y=\"95\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">c</text><text data-step=\"1\" x=\"110\" y=\"135\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">b</text><text data-step=\"1\" x=\"80\" y=\"210\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">a before c;</text><text data-step=\"1\" x=\"80\" y=\"226\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">b unrelated</text><line data-step=\"2\" x1=\"150\" y1=\"130\" x2=\"185\" y2=\"130\" stroke=\"#9ca3af\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"2\" points=\"185,124 195,130 185,136\" fill=\"#9ca3af\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linejoin=\"round\"/><line data-step=\"2\" x1=\"230\" y1=\"130\" x2=\"310\" y2=\"130\" stroke=\"#111216\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"310\" y1=\"130\" x2=\"390\" y2=\"130\" stroke=\"#111216\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"2\" cx=\"230\" cy=\"130\" r=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"310\" cy=\"130\" r=\"16\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"2\" cx=\"390\" cy=\"130\" r=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"2\" x=\"230\" y=\"135\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">a</text><text data-step=\"2\" x=\"310\" y=\"135\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">b</text><text data-step=\"2\" x=\"390\" y=\"135\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">c</text><text data-step=\"2\" x=\"310\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">join pairs that are not compared</text><text data-step=\"3\" x=\"310\" y=\"180\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">3 colours: b has 3 choices, a and c 2 each</text><text data-step=\"3\" x=\"310\" y=\"202\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">3 × 2 × 2 = 12 colourings</text><rect data-step=\"4\" x=\"215\" y=\"215\" width=\"190\" height=\"34\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"310\" y=\"237\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">X = e₂₁ + 3e₃</text></svg>",
-"svg_alt": "A poset with a below c and b separate turns into the path a–b–c, coloured blue, orange, blue, with 12 colourings and X = e₂₁ + 3e₃.",
-"takeaway": "The conjecture links graph colouring to Hessenberg varieties and Hecke algebra characters, and its proof settled a 30-year-old question in algebraic combinatorics."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -7198,30 +4012,17 @@ window.PROBLEMS = [
 "source": "arXiv:2410.12758v2, abstract",
 "checked": true,
 "caveat": "Unrefereed preprint (no journal reference listed); the reduction step is Guay-Paquet's earlier result."
-},
-"illustrated": {
-"steps": [
-{
-"title": "The small example",
-"text": "For a before c with b unrelated, the colouring sum is $e_{21}+3e_3$: both weights are nonnegative."
-},
-{
-"title": "Narrow it down",
-"text": "Guay-Paquet had shown it is enough to handle posets that also avoid two separate pairs (2 + 2). Their graphs are unit interval graphs: overlaps of equal-length intervals on a line."
-},
-{
-"title": "Weights as probabilities",
-"text": "Hikita designed a random process for these graphs and expressed each elementary weight through its probabilities. Probabilities are never negative, so neither are the weights."
-},
-{
-"title": "Every case",
-"text": "Combining the two steps proves the conjecture for every (3 + 1)-free poset."
 }
-],
-"answer": "Yes: the colouring sum of every such graph has only nonnegative elementary coefficients.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><line data-step=\"1\" x1=\"60\" y1=\"70\" x2=\"140\" y2=\"70\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"140\" y1=\"70\" x2=\"220\" y2=\"70\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"60\" cy=\"70\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"140\" cy=\"70\" r=\"15\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"220\" cy=\"70\" r=\"15\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"1\" x=\"60\" y=\"75\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">a</text><text data-step=\"1\" x=\"140\" y=\"75\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">b</text><text data-step=\"1\" x=\"220\" y=\"75\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">c</text><text data-step=\"1\" x=\"140\" y=\"114\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">X = e₂₁ + 3e₃</text><text data-step=\"1\" x=\"140\" y=\"138\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">3 colours: 9 + 3 = 12</text><line data-step=\"2\" x1=\"280\" y1=\"60\" x2=\"380\" y2=\"60\" stroke=\"#2f3bff\" stroke-width=\"6\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"330\" y1=\"80\" x2=\"430\" y2=\"80\" stroke=\"#ea580c\" stroke-width=\"6\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"300\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#2f3bff\" stroke-width=\"6\" stroke-linecap=\"round\"/><text data-step=\"2\" x=\"355\" y=\"130\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">unit intervals overlapping</text><rect data-step=\"3\" x=\"30\" y=\"160\" width=\"420\" height=\"40\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"240\" y=\"185\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">each e-weight from probabilities ≥ 0</text><text data-step=\"4\" x=\"240\" y=\"236\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">all (3 + 1)-free posets: e-positive</text></svg>",
-"svg_alt": "The path a–b–c with colouring sum e₂₁ + 3e₃, three overlapping unit intervals, and a box saying each elementary weight comes from nonnegative probabilities."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-21-problem.mp4",
+"poster": "problems/videos/stanley-21-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-21-solution.mp4",
+"poster": "problems/videos/stanley-21-solution.jpg"
 }
 },
 "cite": {
@@ -7266,22 +4067,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "How can counting give −64?",
-"meta": "Silent film · 1 min 38 sec",
-"href": "problems/stanley-22.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Colour the twelve edges",
-"meta": "Interactive experiment · two graphs",
-"href": "problems/stanley-22.html#experiment",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Two claw-free counterexamples in Lean 4",
 "meta": "9 modules · kernel replay",
 "href": "https://github.com/SimonRJ/stanley-22",
@@ -7318,30 +4103,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 22",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "What a claw is",
-"text": "A claw is a centre joined to three dots, with no lines among those three. A graph is claw-free if this pattern never appears among any four of its dots."
-},
-{
-"title": "The colouring sum",
-"text": "Colour the dots so that joined dots differ. Each colouring adds one term recording how many dots get each colour, so every term is positive."
-},
-{
-"title": "Change the building blocks",
-"text": "Rewriting that sum in Schur functions mixes the counts with plus and minus signs. Stanley asked whether, for claw-free graphs, the final weights are never negative."
-},
-{
-"title": "A negative answer",
-"text": "For a 12-dot claw-free graph and the shape (3, 3, 3, 3), the weight is $768-3\\times320+128=-64$. A second graph gives $-40$."
-}
-],
-"question": "Does a graph with no claw always have nonnegative weights when its colouring sum is written in Schur functions? (The answer turned out to be no.)",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"1\" x=\"95\" y=\"35\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">claw (forbidden)</text><line data-step=\"1\" x1=\"95\" y1=\"120\" x2=\"95\" y2=\"65\" stroke=\"#9ca3af\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"95\" y1=\"120\" x2=\"45\" y2=\"160\" stroke=\"#9ca3af\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"95\" y1=\"120\" x2=\"145\" y2=\"160\" stroke=\"#9ca3af\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"95\" cy=\"120\" r=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"95\" cy=\"65\" r=\"10\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"45\" cy=\"160\" r=\"10\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"145\" cy=\"160\" r=\"10\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><line data-step=\"1\" x1=\"55\" y1=\"60\" x2=\"135\" y2=\"170\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"135\" y1=\"60\" x2=\"55\" y2=\"170\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"255\" y=\"35\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">claw-free example</text><line data-step=\"1\" x1=\"255\" y1=\"120\" x2=\"255\" y2=\"65\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"255\" y1=\"120\" x2=\"205\" y2=\"160\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"255\" y1=\"120\" x2=\"305\" y2=\"160\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"205\" y1=\"160\" x2=\"305\" y2=\"160\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"255\" cy=\"120\" r=\"10\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"255\" cy=\"65\" r=\"10\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"205\" cy=\"160\" r=\"10\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"305\" cy=\"160\" r=\"10\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"3\" x=\"400\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">Stanley asked:</text><text data-step=\"3\" x=\"400\" y=\"92\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">Schur weights</text><text data-step=\"3\" x=\"400\" y=\"112\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">all ≥ 0?</text><rect data-step=\"4\" x=\"30\" y=\"195\" width=\"420\" height=\"52\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"240\" y=\"217\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">12-vertex claw-free graph, shape (3,3,3,3):</text><text data-step=\"4\" x=\"240\" y=\"238\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">768 − 3 × 320 + 128 = −64</text></svg>",
-"svg_alt": "A crossed-out claw beside a claw-free graph in which the three neighbours of the centre include an edge, above the calculation 768 − 3 × 320 + 128 = −64.",
-"takeaway": "It marks where the claw-free condition stops guaranteeing positivity, sharpening what the solved Stanley–Stembridge conjecture can and cannot be extended to."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -7349,30 +4110,17 @@ window.PROBLEMS = [
 "source": "arXiv:2607.26364, abstract",
 "checked": true,
 "caveat": "Unrefereed preprint; the independent counterexample of Matherne and Morales (arXiv:2607.21508) was not read here."
-},
-"illustrated": {
-"steps": [
-{
-"title": "A small starting graph",
-"text": "Take a square, attach a triangle at two opposite corners and a single extra edge at the other two corners. This graph has 10 dots and 12 edges."
-},
-{
-"title": "Turn edges into dots",
-"text": "Make one dot per edge and join two dots when their edges meet. The resulting 12-dot graph (the line graph) can never contain a claw."
-},
-{
-"title": "A negative weight",
-"text": "Its colouring sum has Schur weight $768-3\\times320+128=-64$ for the shape (3, 3, 3, 3). One negative weight is enough to answer no."
-},
-{
-"title": "The smallest possible",
-"text": "Every claw-free graph with at most 11 dots passes, and exactly two connected 12-dot graphs fail, with weights −64 and −40. Matherne and Morales found a counterexample independently."
 }
-],
-"answer": "No: there are claw-free graphs whose colouring sum has a negative Schur weight, and the smallest have 12 dots.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><line data-step=\"1\" x1=\"150\" y1=\"80\" x2=\"240\" y2=\"80\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"240\" y1=\"80\" x2=\"240\" y2=\"170\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"240\" y1=\"170\" x2=\"150\" y2=\"170\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"150\" y1=\"170\" x2=\"150\" y2=\"80\" stroke=\"#2f3bff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"150\" y1=\"80\" x2=\"100\" y2=\"40\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"150\" y1=\"80\" x2=\"85\" y2=\"100\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"100\" y1=\"40\" x2=\"85\" y2=\"100\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"240\" y1=\"170\" x2=\"290\" y2=\"210\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"240\" y1=\"170\" x2=\"305\" y2=\"150\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"290\" y1=\"210\" x2=\"305\" y2=\"150\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"240\" y1=\"80\" x2=\"290\" y2=\"40\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"150\" y1=\"170\" x2=\"100\" y2=\"210\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"150\" cy=\"80\" r=\"7\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"240\" cy=\"80\" r=\"7\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"240\" cy=\"170\" r=\"7\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"150\" cy=\"170\" r=\"7\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"100\" cy=\"40\" r=\"7\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"85\" cy=\"100\" r=\"7\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"290\" cy=\"210\" r=\"7\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"305\" cy=\"150\" r=\"7\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"290\" cy=\"40\" r=\"7\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"1\" cx=\"100\" cy=\"210\" r=\"7\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"330\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"start\">10 dots, 12 edges</text><text data-step=\"2\" x=\"320\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">line graph:</text><text data-step=\"2\" x=\"320\" y=\"62\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">12 dots, claw-free</text><rect data-step=\"3\" x=\"30\" y=\"228\" width=\"420\" height=\"26\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"240\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">[s₃₃₃₃] = 768 − 3 × 320 + 128 = −64</text><text data-step=\"4\" x=\"320\" y=\"100\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\">second graph: −40</text><text data-step=\"4\" x=\"320\" y=\"124\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#5f6670\" text-anchor=\"start\">≤ 11 dots: none fail</text></svg>",
-"svg_alt": "A square with triangles attached at two opposite corners and single edges at the other two, whose 12-dot line graph is claw-free and has Schur coefficient 768 − 3 × 320 + 128 = −64."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-22-problem.mp4",
+"poster": "problems/videos/stanley-22-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-22-solution.mp4",
+"poster": "problems/videos/stanley-22-solution.jpg"
 }
 },
 "cite": {
@@ -7424,30 +4172,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-23.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-23.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Chudnovsky and Seymour",
 "meta": "Paper · 2004",
 "href": "https://web.math.princeton.edu/~mchudnov/roots.pdf",
@@ -7467,30 +4191,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 23",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Choosing apart",
-"text": "Pick dots in a graph so that no two chosen dots are joined by a line."
-},
-{
-"title": "A small example",
-"text": "On the path 1–2–3 you can choose nothing (1 way), one dot (3 ways) or both ends (1 way)."
-},
-{
-"title": "A polynomial",
-"text": "Record these counts as $1+3x+x^2$."
-},
-{
-"title": "Its roots",
-"text": "Its roots are $(-3\\pm\\sqrt5)/2$, about $-0.38$ and $-2.62$: both real numbers."
-}
-],
-"question": "If no dot has three neighbours that are all unjoined to each other, does the polynomial counting these non-touching choices always have only real roots?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><line data-step=\"1\" x1=\"90\" y1=\"70\" x2=\"200\" y2=\"70\" stroke=\"#111216\" stroke-width=\"3\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"200\" y1=\"70\" x2=\"310\" y2=\"70\" stroke=\"#111216\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"90\" cy=\"70\" r=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"200\" cy=\"70\" r=\"16\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"310\" cy=\"70\" r=\"16\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><text data-step=\"1\" x=\"90\" y=\"75\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">1</text><text data-step=\"1\" x=\"200\" y=\"75\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">2</text><text data-step=\"1\" x=\"310\" y=\"75\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">3</text><text data-step=\"2\" x=\"200\" y=\"112\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">blue: an allowed pair (the two ends)</text><text data-step=\"2\" x=\"60\" y=\"145\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">size 0: { }  → 1</text><text data-step=\"2\" x=\"60\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">size 1: {1}, {2}, {3}  → 3</text><text data-step=\"2\" x=\"60\" y=\"195\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#111216\">size 2: {1, 3}  → 1</text><rect data-step=\"3\" x=\"290\" y=\"140\" width=\"170\" height=\"60\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"375\" y=\"165\" font-family=\"Inter, sans-serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1 + 3x + x²</text><text data-step=\"4\" x=\"375\" y=\"188\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111216\">roots ≈ −0.38, −2.62</text><text data-step=\"4\" x=\"240\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">roots (−3 ± √5)/2: both real</text></svg>",
-"svg_alt": "A path of three dots with the two end dots in blue, a list of non-touching choices of sizes 0, 1, 2 with counts 1, 3, 1, and the polynomial 1 + 3x + x².",
-"takeaway": "Real roots force the counts to rise and fall smoothly (log-concavity); the theorem covers matching polynomials, since line graphs are claw-free."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -7498,30 +4198,17 @@ window.PROBLEMS = [
 "source": "Chudnovsky–Seymour, authors' PDF (J. Combin. Theory Ser. B 97 (2007)), Theorem 1.1",
 "checked": true,
 "caveat": ""
-},
-"illustrated": {
-"steps": [
-{
-"title": "Remove one dot",
-"text": "A choice either skips dot v or uses it, and then skips its neighbours: $I(G)=I(G-v)+x\\,I(G-N[v])$."
-},
-{
-"title": "On the path",
-"text": "For 1–2–3 with v = 1: $(1+2x)+x(1+x)=1+3x+x^2$."
-},
-{
-"title": "Interleaving roots",
-"text": "Adding real-rooted polynomials can create non-real roots, so they prove more: the pieces are compatible, every nonnegative mix stays real-rooted, which comes down to their roots interleaving."
-},
-{
-"title": "Where claw-free helps",
-"text": "They peel off a simplicial clique, a group of mutually joined dots, and claw-freeness keeps the pieces compatible at every stage of the induction."
 }
-],
-"answer": "Yes: for every claw-free graph, the polynomial counting non-touching choices has only real roots.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><line data-step=\"1\" x1=\"60\" y1=\"50\" x2=\"140\" y2=\"50\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"140\" y1=\"50\" x2=\"220\" y2=\"50\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle data-step=\"1\" cx=\"60\" cy=\"50\" r=\"14\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"140\" cy=\"50\" r=\"14\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><circle data-step=\"1\" cx=\"220\" cy=\"50\" r=\"14\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"2\"/><text data-step=\"1\" x=\"60\" y=\"55\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">1</text><text data-step=\"1\" x=\"140\" y=\"55\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">2</text><text data-step=\"1\" x=\"220\" y=\"55\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">3</text><text data-step=\"1\" x=\"140\" y=\"88\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">remove dot 1</text><text data-step=\"2\" x=\"260\" y=\"44\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"start\">(1 + 2x) + x(1 + x)</text><text data-step=\"2\" x=\"260\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">= 1 + 3x + x²</text><line data-step=\"3\" x1=\"50\" y1=\"170\" x2=\"440\" y2=\"170\" stroke=\"#111216\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line data-step=\"3\" x1=\"60\" y1=\"164\" x2=\"60\" y2=\"176\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text data-step=\"3\" x=\"60\" y=\"196\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−3</text><line data-step=\"3\" x1=\"180\" y1=\"164\" x2=\"180\" y2=\"176\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text data-step=\"3\" x=\"180\" y=\"196\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−2</text><line data-step=\"3\" x1=\"300\" y1=\"164\" x2=\"300\" y2=\"176\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text data-step=\"3\" x=\"300\" y=\"196\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">−1</text><line data-step=\"3\" x1=\"420\" y1=\"164\" x2=\"420\" y2=\"176\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text data-step=\"3\" x=\"420\" y=\"196\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">0</text><circle data-step=\"3\" cx=\"300\" cy=\"170\" r=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"3\" cx=\"360.0\" cy=\"170\" r=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2\"/><circle data-step=\"3\" cx=\"105.8\" cy=\"170\" r=\"7\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle data-step=\"3\" cx=\"374.2\" cy=\"170\" r=\"7\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text data-step=\"3\" x=\"240\" y=\"130\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">blue: roots −1 and −0.5 of the pieces</text><text data-step=\"3\" x=\"240\" y=\"150\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">orange: roots −2.62 and −0.38</text><rect data-step=\"4\" x=\"40\" y=\"212\" width=\"400\" height=\"36\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"240\" y=\"235\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">simplicial clique + claw-free ⇒ compatible</text></svg>",
-"svg_alt": "The path 1–2–3 with independence polynomial (1 + 2x) + x(1 + x) = 1 + 3x + x², and a number line showing the pieces' roots −1, −0.5 interleaving with the roots −2.62, −0.38."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-23-problem.mp4",
+"poster": "problems/videos/stanley-23-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-23-solution.mp4",
+"poster": "problems/videos/stanley-23-solution.jpg"
 }
 },
 "cite": {
@@ -7566,22 +4253,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-24.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-24.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
 "title": "Stanley-24 in Lean 4",
 "meta": "Lean 4 project · 4 modules",
 "href": "https://github.com/SimonRJ/stanley-24",
@@ -7608,30 +4279,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 24",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "The permanent",
-"text": "For a 2×2 grid, multiply down the diagonal, multiply across the other diagonal, and add (unlike the determinant, which subtracts)."
-},
-{
-"title": "Columns that climb",
-"text": "Take rows (0, 1) and (2, 3). Each column increases going down: 0 then 2, and 1 then 3."
-},
-{
-"title": "Shift everything",
-"text": "Add the same unknown $x$ to every entry: rows $(x, x+1)$ and $(x+2, x+3)$. The permanent is $x(x+3)+(x+1)(x+2)=2x^2+6x+2$."
-},
-{
-"title": "Real roots",
-"text": "Its roots are $(-3\\pm\\sqrt5)/2$, both real numbers."
-}
-],
-"question": "If the numbers in each column of a square grid never decrease going down, does adding x to every entry always give a permanent whose roots are all real?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"1\" x=\"70\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">A</text><line data-step=\"1\" x1=\"40\" y1=\"55\" x2=\"40\" y2=\"127\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"40\" y1=\"55\" x2=\"48\" y2=\"55\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"40\" y1=\"127\" x2=\"48\" y2=\"127\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"120\" y1=\"55\" x2=\"120\" y2=\"127\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"120\" y1=\"55\" x2=\"112\" y2=\"55\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"120\" y1=\"127\" x2=\"112\" y2=\"127\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"60.0\" y=\"79.0\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">0</text><text data-step=\"1\" x=\"100.0\" y=\"79.0\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">1</text><text data-step=\"1\" x=\"60.0\" y=\"115.0\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">2</text><text data-step=\"1\" x=\"100.0\" y=\"115.0\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">3</text><line data-step=\"2\" x1=\"30\" y1=\"62\" x2=\"30\" y2=\"120\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"2\" points=\"25,114 30,124 35,114\" fill=\"#16a34a\" stroke=\"#16a34a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><text data-step=\"2\" x=\"70\" y=\"170\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">columns increase</text><text data-step=\"3\" x=\"150\" y=\"98\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">add x</text><line data-step=\"3\" x1=\"130\" y1=\"105\" x2=\"175\" y2=\"105\" stroke=\"#9ca3af\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon data-step=\"3\" points=\"175,99 185,105 175,111\" fill=\"#9ca3af\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-linejoin=\"round\"/><text data-step=\"3\" x=\"255\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">A + xJ</text><line data-step=\"3\" x1=\"195\" y1=\"55\" x2=\"195\" y2=\"127\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"3\" x1=\"195\" y1=\"55\" x2=\"203\" y2=\"55\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"3\" x1=\"195\" y1=\"127\" x2=\"203\" y2=\"127\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"3\" x1=\"315\" y1=\"55\" x2=\"315\" y2=\"127\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"3\" x1=\"315\" y1=\"55\" x2=\"307\" y2=\"55\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"3\" x1=\"315\" y1=\"127\" x2=\"307\" y2=\"127\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><text data-step=\"3\" x=\"225.0\" y=\"79.0\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">x</text><text data-step=\"3\" x=\"285.0\" y=\"79.0\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">x + 1</text><text data-step=\"3\" x=\"225.0\" y=\"115.0\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">x + 2</text><text data-step=\"3\" x=\"285.0\" y=\"115.0\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">x + 3</text><text data-step=\"3\" x=\"335\" y=\"80\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#2f3bff\" font-weight=\"600\">x(x + 3)</text><text data-step=\"3\" x=\"335\" y=\"104\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"start\" fill=\"#ea580c\" font-weight=\"600\">+ (x + 1)(x + 2)</text><rect data-step=\"3\" x=\"60\" y=\"200\" width=\"370\" height=\"48\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"245\" y=\"221\" font-family=\"Inter, sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">permanent = 2x² + 6x + 2</text><text data-step=\"4\" x=\"245\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">roots (−3 ± √5)/2: both real</text></svg>",
-"svg_alt": "The matrix with rows (0, 1) and (2, 3), whose columns increase downwards, shifted by x to rows (x, x + 1) and (x + 2, x + 3), with permanent 2x² + 6x + 2 and real roots.",
-"takeaway": "It unifies several real-rootedness results for rook polynomials and Eulerian-type polynomials, and its proof developed the theory of stable polynomials."
-},
 "solution": {
 "formal": {
 "definitions": [
@@ -7641,30 +4288,17 @@ window.PROBLEMS = [
 "source": "arXiv:1010.2565 (Trends Math., Birkhäuser, 2011), abstract",
 "checked": true,
 "caveat": ""
-},
-"illustrated": {
-"steps": [
-{
-"title": "Flip the rows",
-"text": "Turning rows (0, 1), (2, 3) upside down gives (2, 3), (0, 1): columns now decrease, and the permanent is unchanged."
-},
-{
-"title": "One dial per column",
-"text": "Add $z_1$ to column 1 and $z_2$ to column 2: the permanent is $(z_1+2)(z_2+1)+(z_2+3)z_1=2z_1z_2+4z_1+2z_2+2$."
-},
-{
-"title": "Stable",
-"text": "The authors prove such permanents are stable: they never vanish when every $z_j$ has positive imaginary part."
-},
-{
-"title": "Turn all dials together",
-"text": "Setting every $z_j=x$ keeps stability, which for one variable means real roots: $2x^2+6x+2$ has roots $(-3\\pm\\sqrt5)/2$."
 }
-],
-"answer": "Yes: adding x to every entry of a grid with monotone columns always gives a permanent with only real roots.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"1\" x=\"60\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">2</text><text data-step=\"1\" x=\"100\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">3</text><text data-step=\"1\" x=\"60\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">0</text><text data-step=\"1\" x=\"100\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">1</text><line data-step=\"1\" x1=\"40\" y1=\"22\" x2=\"40\" y2=\"82\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"1\" x1=\"120\" y1=\"22\" x2=\"120\" y2=\"82\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><text data-step=\"1\" x=\"80\" y=\"108\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\" text-anchor=\"middle\">columns decrease</text><text data-step=\"2\" x=\"180\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">z₁ + 2</text><text data-step=\"2\" x=\"260\" y=\"40\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">z₂ + 3</text><text data-step=\"2\" x=\"180\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">z₁</text><text data-step=\"2\" x=\"260\" y=\"72\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">z₂ + 1</text><line data-step=\"2\" x1=\"150\" y1=\"22\" x2=\"150\" y2=\"82\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"295\" y1=\"22\" x2=\"295\" y2=\"82\" stroke=\"#111216\" stroke-width=\"2\" stroke-linecap=\"round\"/><text data-step=\"2\" x=\"240\" y=\"130\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\">per = 2z₁z₂ + 4z₁ + 2z₂ + 2</text><rect data-step=\"3\" x=\"320\" y=\"26\" width=\"140\" height=\"56\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"390\" y=\"50\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">stable: no zero</text><text data-step=\"3\" x=\"390\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#111216\" text-anchor=\"middle\">with all Im z &gt; 0</text><rect data-step=\"4\" x=\"40\" y=\"160\" width=\"400\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"240\" y=\"185\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">z₁ = z₂ = x:  2x² + 6x + 2</text><text data-step=\"4\" x=\"240\" y=\"234\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\" font-weight=\"600\">roots (−3 ± √5)/2 ≈ −0.38, −2.62: real</text></svg>",
-"svg_alt": "The grid with rows 2 3 and 0 1, the same grid with z₁ and z₂ added to its columns giving permanent 2z₁z₂ + 4z₁ + 2z₂ + 2, and its one-variable version 2x² + 6x + 2 with real roots."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-24-problem.mp4",
+"poster": "problems/videos/stanley-24-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-24-solution.mp4",
+"poster": "problems/videos/stanley-24-solution.jpg"
 }
 },
 "cite": {
@@ -7709,30 +4343,6 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Short explainer film",
-"meta": "Silent film · about 30 sec",
-"href": "problems/stanley-25.html#film",
-"kind": "video",
-"also": [],
-"state": "available"
-},
-{
-"title": "Try an example",
-"meta": "Worked example on the problem page",
-"href": "problems/stanley-25.html#example",
-"kind": "interactive",
-"also": [],
-"state": "available"
-},
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
-{
 "title": "Solution by Adiprasito, Huh and Katz",
 "meta": "arXiv preprint · 2015, plus a 2026 follow-up",
 "href": "https://arxiv.org/abs/1511.02888",
@@ -7752,30 +4362,6 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 25",
 "checked": true
 },
-"illustrated": {
-"steps": [
-{
-"title": "Smooth rise and fall",
-"text": "A list is unimodal if it climbs to one peak (or plateau) and then falls. It is log-concave if each middle number squared is at least the product of its two neighbours."
-},
-{
-"title": "Forests in a triangle",
-"text": "Choose edges of a triangle without closing a loop: 1 way with no edges, 3 ways with one edge and 3 ways with two edges."
-},
-{
-"title": "Check the rule",
-"text": "For 1, 3, 3 the middle check is $3^2=9\\ge1\\times3=3$, so the list is log-concave."
-},
-{
-"title": "Three families",
-"text": "Stanley asked the same about colouring-polynomial coefficients (for the triangle 1, 3, 2), independent-set counts, and counts of flats by rank (for the triangle 1, 3, 1)."
-}
-],
-"question": "For every graph and matroid, do these three kinds of counts always rise and fall smoothly in this log-concave way?",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><text data-step=\"1\" x=\"240\" y=\"30\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">Edge choices of a triangle with no closed loop</text><line data-step=\"2\" x1=\"60\" y1=\"115\" x2=\"130\" y2=\"115\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line data-step=\"2\" x1=\"130\" y1=\"115\" x2=\"95\" y2=\"55\" stroke=\"#2f3bff\" stroke-width=\"4\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"60\" y1=\"115\" x2=\"95\" y2=\"55\" stroke=\"#2f3bff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle data-step=\"2\" cx=\"60\" cy=\"115\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"2\" cx=\"130\" cy=\"115\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"2\" cx=\"95\" cy=\"55\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><line data-step=\"2\" x1=\"205\" y1=\"115\" x2=\"275\" y2=\"115\" stroke=\"#2f3bff\" stroke-width=\"4\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"275\" y1=\"115\" x2=\"240\" y2=\"55\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line data-step=\"2\" x1=\"205\" y1=\"115\" x2=\"240\" y2=\"55\" stroke=\"#2f3bff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle data-step=\"2\" cx=\"205\" cy=\"115\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"2\" cx=\"275\" cy=\"115\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"2\" cx=\"240\" cy=\"55\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><line data-step=\"2\" x1=\"350\" y1=\"115\" x2=\"420\" y2=\"115\" stroke=\"#2f3bff\" stroke-width=\"4\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"420\" y1=\"115\" x2=\"385\" y2=\"55\" stroke=\"#2f3bff\" stroke-width=\"4\" stroke-linecap=\"round\"/><line data-step=\"2\" x1=\"350\" y1=\"115\" x2=\"385\" y2=\"55\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><circle data-step=\"2\" cx=\"350\" cy=\"115\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"2\" cx=\"420\" cy=\"115\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><circle data-step=\"2\" cx=\"385\" cy=\"55\" r=\"5\" fill=\"#ffffff\" stroke=\"#111216\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"240\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#5f6670\">3 choices of 2 edges (all 3 edges would close a loop)</text><rect data-step=\"2\" x=\"80\" y=\"165\" width=\"90\" height=\"36\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect data-step=\"2\" x=\"190\" y=\"165\" width=\"90\" height=\"36\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><rect data-step=\"2\" x=\"300\" y=\"165\" width=\"90\" height=\"36\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"125\" y=\"189\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">size 0: 1</text><text data-step=\"2\" x=\"235\" y=\"189\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">size 1: 3</text><text data-step=\"2\" x=\"345\" y=\"189\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\" font-weight=\"600\">size 2: 3</text><text data-step=\"3\" x=\"240\" y=\"240\" font-family=\"Inter, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111216\">log-concave check: 3² = 9 ≥ 1 × 3 = 3</text></svg>",
-"svg_alt": "Three copies of a triangle, each with two edges in blue forming a forest, above boxes giving 1, 3 and 3 edge choices of sizes 0, 1 and 2 and the check 3² ≥ 1 × 3.",
-"takeaway": "Parts (a) and (b) were settled by importing Hodge theory into combinatorics (Adiprasito–Huh–Katz and the theory of Lorentzian polynomials), a breakthrough recognised with a Fields Medal."
-},
 "solution": {
 "formal": {
 "definitions": [],
@@ -7783,30 +4369,17 @@ window.PROBLEMS = [
 "source": "arXiv:1511.02888 (Ann. of Math. 188 (2018)), abstract; arXiv:2607.22515, abstract",
 "checked": true,
 "caveat": "The flats counterexample (c) is an unrefereed 2026 preprint."
-},
-"illustrated": {
-"steps": [
-{
-"title": "(a) Colouring coefficients",
-"text": "The triangle's colouring polynomial $t^3-3t^2+2t$ gives 1, 3, 2, and $3^2=9\\ge1\\times2$. Adiprasito, Huh and Katz proved this log-concave pattern for every matroid."
-},
-{
-"title": "(b) Independent sets",
-"text": "The triangle's forests give 1, 3, 3, and $9\\ge3$. The same paper proves log-concavity of independent set counts for every matroid."
-},
-{
-"title": "Hodge theory for matroids",
-"text": "They built a ring for each matroid that behaves like the cohomology of a smooth geometric space. Its hard Lefschetz and Hodge–Riemann rules force the inequalities."
-},
-{
-"title": "(c) Flats can fail",
-"text": "The triangle's flats give 1, 3, 1, which is fine. But Divoux, Lowen and Wang (2026) found matroids whose flat counts dip and rise again, so they are not even unimodal."
 }
-],
-"answer": "Parts (a) and (b) are yes, always log-concave; part (c) is no, counts of flats can fail even to rise and then fall.",
-"svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect data-step=\"1\" x=\"30\" y=\"24\" width=\"420\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text data-step=\"1\" x=\"50\" y=\"49\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">(a) colouring: 1, 3, 2</text><text data-step=\"1\" x=\"430\" y=\"49\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">9 ≥ 2  log-concave</text><rect data-step=\"2\" x=\"30\" y=\"76\" width=\"420\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text data-step=\"2\" x=\"50\" y=\"101\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">(b) forests: 1, 3, 3</text><text data-step=\"2\" x=\"430\" y=\"101\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"end\" font-weight=\"600\">9 ≥ 3  log-concave</text><rect data-step=\"3\" x=\"30\" y=\"128\" width=\"420\" height=\"40\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"1.5\"/><text data-step=\"3\" x=\"240\" y=\"153\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"middle\">matroid ring: hard Lefschetz + Hodge–Riemann</text><rect data-step=\"4\" x=\"30\" y=\"180\" width=\"420\" height=\"58\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text data-step=\"4\" x=\"50\" y=\"204\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">(c) flats: 1, 3, 1 for the triangle</text><text data-step=\"4\" x=\"50\" y=\"226\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" text-anchor=\"start\" font-weight=\"600\">some matroids: not even unimodal (2026)</text></svg>",
-"svg_alt": "Three rows for the triangle: colouring coefficients 1, 3, 2 and forest counts 1, 3, 3 pass the log-concavity check, a box naming the Hodge theory used, and an orange row saying flat counts can fail to be unimodal."
 }
+},
+"videos": {
+"problem": {
+"src": "problems/videos/stanley-25-problem.mp4",
+"poster": "problems/videos/stanley-25-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/stanley-25-solution.mp4",
+"poster": "problems/videos/stanley-25-solution.jpg"
 }
 },
 "cite": {
