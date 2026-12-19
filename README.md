@@ -34,13 +34,13 @@ The [register](problems/register.csv) records the mathematical assessment, evide
 
 ## Maintenance
 
-The home page, titled OPAC and Stanley Problems, lists every problem in order: OPAC-001 to OPAC-038, then Stanley-01 to Stanley-25. On wide screens a sidebar repeats the list with a search box. Each problem opens at `#opac-038`, `#stanley-22` and so on, with tabs for Research and Cite (`#opac-038/cite`). The Research tab shows the Lean proof and the solution paper, only where they exist. Each problem also shows who first posed it and who solved it, with years.
+The home page, titled OPAC and Stanley Problems, lists every problem in order: OPAC-001 to OPAC-038, then Stanley-01 to Stanley-25. On wide screens a sidebar repeats the list with a search box. Each problem opens at `#opac-038`, `#stanley-22` and so on, with tabs for Research and Cite (`#opac-038/cite`). The Research tab shows the Lean proof and the solution paper, only where they exist, and for every solved problem an Explained paper tile: a link to its interactive reader in `read/`, or a greyed “Planned” tile until one is written. Each problem also shows who first posed it and who solved it, with years.
 
 The home page reads `assets/problems.js`, which `python3 research/tools/build_site.py` builds from five files:
 
 * [register.csv](problems/register.csv) for status, titles, topics and Lean status.
 * [history.json](problems/history.json) for who posed and solved each problem. Set `checked` to false when a name or year is not confirmed by a first source; the page then shows “Not yet confirmed”.
-* [materials.json](problems/materials.json) for the Lean proof and solution paper in the Research tab. A problem marked solved must have a `paper` entry, or the script stops.
+* [materials.json](problems/materials.json) for the Lean proof, solution paper and explained paper (`explained`, pointing to `read/<id>.html`) in the Research tab. A problem marked solved must have a `paper` entry, or the script stops.
 * [citations.json](problems/citations.json) for the Cite tab: a plain reference and a BibTeX entry for the original conjecture and for each solution paper. Set `checked` to false when the details were not read on an authoritative page; the page then shows “Not yet confirmed”. A problem marked solved must have a `solution` entry.
 
 * [statements.json](problems/statements.json) for the box at the top of each problem: the full mathematical statement (definitions and the conjecture in LaTeX, with where it was read), and for solved problems the statement of the solution in a second box. Set `checked` to false on a statement that could not be read on its source. Maths is drawn with the bundled [KaTeX](assets/katex/LICENSE) 0.16. The older `illustrated` entries are kept in the file but no longer shown.

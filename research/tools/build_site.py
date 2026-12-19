@@ -72,6 +72,12 @@ def main():
             raise SystemExit(pid + " is marked solved but has no paper in problems/materials.json")
         # The research area shows only what exists: a Lean proof and a solution paper.
         slots = [s for s in slots if s.get("href")]
+        # Every solved problem gets an explained-paper tile: an interactive reading of the
+        # solution paper (read/<id>.html). Until one is written the tile shows as planned.
+        if solved or m.get("explained"):
+            slots.append(slot("explained", m.get("explained"), {
+                "title": "Explained paper coming", "meta": "A click-along reading of the solution paper, with every step explained",
+                "href": "", "state": "planned"}))
         cite = citations[pid]
         if solved and not cite.get("solution"):
             raise SystemExit(pid + " is marked solved but has no solution citation in problems/citations.json")
