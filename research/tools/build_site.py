@@ -3,8 +3,9 @@
 
 Reads problems/register.csv (status, titles, topics), problems/history.json
 (who posed and who solved each problem), problems/materials.json (the four
-research slots) and problems/citations.json (how to cite the original
-conjecture and the solution). Run it after editing any of them:
+research slots), problems/citations.json (how to cite the original
+conjecture and the solution) and problems/statements.json (the full
+statement and the illustrated version of each problem). Run it after editing any of them:
 
     python3 research/tools/build_site.py
 """
@@ -17,6 +18,7 @@ REGISTER = ROOT / "problems" / "register.csv"
 HISTORY = ROOT / "problems" / "history.json"
 MATERIALS = ROOT / "problems" / "materials.json"
 CITATIONS = ROOT / "problems" / "citations.json"
+STATEMENTS = ROOT / "problems" / "statements.json"
 OUT = ROOT / "assets" / "problems.js"
 
 STATUS = {
@@ -43,6 +45,7 @@ def main():
     history = json.loads(HISTORY.read_text(encoding="utf-8"))
     materials = json.loads(MATERIALS.read_text(encoding="utf-8"))
     citations = json.loads(CITATIONS.read_text(encoding="utf-8"))
+    statements = json.loads(STATEMENTS.read_text(encoding="utf-8"))
     problems = []
     for row in rows:
         pid = row["Problem"]
@@ -83,6 +86,7 @@ def main():
             "original": row["Original question"],
             "history": h,
             "slots": slots,
+            "statement": statements[pid],
             "cite": {
                 "original": cite["original"],
                 "solutions": [cite[k] for k in ("solution", "solution2") if cite.get(k)],
