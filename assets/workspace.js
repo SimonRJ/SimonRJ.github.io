@@ -142,11 +142,83 @@
     }
     return node;
   }
-  function statementBlock(p) {
-    var st = p.statement;
-    var box = el('section', { class: 'problem-box', 'aria-label': 'The problem' });
-    var head = el('div', { class: 'pb-head' }, [el('h2', { text: 'The problem' })]);
-    var seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'How to show the problem' });
+  var timer = null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+  // A ~30 second explainer: the diagram builds up step by step while each step's caption plays.
+  function animation(il, finalLabel, finalText) {
+    var n = il.steps.length;
+    var per = 26 / n, total = 26 + 4;
+    var stage = el('div', { class: 'stage', role: 'img', 'aria-label': il.svg_alt, html: il.svg });
+    var parts = [].slice.call(stage.querySelectorAll('[data-step]'));
+    var cap = el('div', { class: 'cap', 'aria-live': 'polite' });
+    var end = el('div', { class: 'big-q' }, [el('span', { text: finalLabel }), finalText]);
+    var bar = el('div', { class: 'bar-fill' });
+    var playBtn = el('button', { type: 'button', class: 'play-btn' });
+    var clock = el('span', { class: 'clock mono' });
+    var dots = el('div', { class: 'dots', role: 'group', 'aria-label': 'Jump to a step' });
+    var steps = el('ol', { class: 'steps' });
+    var t = 0, playing = false;
+    il.steps.forEach(function (s, i) {
+      var d = el('button', { type: 'button', 'aria-label': 'Step ' + (i + 1) + ': ' + s.title, text: String(i + 1) });
+      d.addEventListener('click', function () { pause(); seek(i * per + 0.01); });
+      dots.appendChild(d);
+      steps.appendChild(el('li', null, [el('b', { text: s.title }), el('span', { text: s.text })]));
+    });
+    var fin = el('button', { type: 'button', 'aria-label': finalLabel, text: '?' });
+    fin.addEventListener('click', function () { pause(); seek(26.01); });
+    dots.appendChild(fin);
+    var lastScene = -2;
+    function scene(time) { return time >= 26 ? n : Math.min(n - 1, Math.floor(time / per)); }
+    function draw() {
+      var k = scene(t);
+      parts.forEach(function (e) {
+        var s = parseInt(e.getAttribute('data-step'), 10) || 1;
+        var on = s <= k + 1;
+        e.classList.toggle('hidden', !on);
+        e.classList.toggle('now', on && s === k + 1 && k < n);
+      });
+      if (k !== lastScene) {
+        lastScene = k;
+        cap.textContent = '';
+        if (k < n) {
+          cap.appendChild(el('span', { class: 'cap-n mono', text: 'Step ' + (k + 1) + ' of ' + n }));
+          cap.appendChild(el('b', { text: il.steps[k].title }));
+          cap.appendChild(el('p', { text: il.steps[k].text }));
+          math(cap);
+        }
+        end.hidden = k < n;
+        [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === k ? 'step' : 'false'); });
+        [].forEach.call(steps.children, function (li, i) { li.classList.toggle('on', i === k); });
+      }
+      bar.style.width = (100 * Math.min(t, total) / total).toFixed(1) + '%';
+      clock.textContent = Math.floor(t) + 's / ' + total + 's';
+      playBtn.textContent = playing ? 'Pause' : (t >= total ? 'Replay' : (t > 0 ? 'Play' : 'Play the ' + total + '-second explainer'));
+    }
+    function seek(x) { t = Math.max(0, Math.min(total, x)); draw(); }
+    function pause() { playing = false; stopTimer(); draw(); }
+    function play() {
+      if (t >= total) t = 0;
+      stopTimer(); playing = true;
+      timer = setInterval(function () { t += 0.1; if (t >= total) { t = total; pause(); } else draw(); }, 100);
+      draw();
+    }
+    playBtn.addEventListener('click', function () { if (playing) pause(); else play(); });
+    if (reduce) t = 0.01;
+    draw();
+    math(steps); math(end);
+    return el('div', { class: 'anim' }, [
+      el('div', { class: 'anim-grid' }, [
+        el('div', { class: 'screen' }, [stage, cap, end, el('div', { class: 'bar' }, [bar])]),
+        steps
+      ]),
+      el('div', { class: 'controls' }, [playBtn, dots, clock])
+    ]);
+  }
+  function twoWay(title, label, formalNode, illusFn) {
+    var box = el('section', { class: 'problem-box', 'aria-label': title });
+    var head = el('div', { class: 'pb-head' }, [el('h2', { text: title })]);
+    var seg = el('div', { class: 'seg', role: 'group', 'aria-label': label });
     var body = el('div', { class: 'pb-body' });
     var views = [['formal', 'Full statement'], ['illustrated', 'Illustrated']];
     var btns = views.map(function (v) {
@@ -157,31 +229,40 @@
     });
     head.appendChild(seg);
     function show(which) {
+      stopTimer();
       btns.forEach(function (b, i) { b.setAttribute('aria-pressed', String(views[i][0] === which)); });
       body.textContent = '';
-      if (which === 'illustrated') {
-        var il = st.illustrated;
-        var steps = el('ol', { class: 'steps' });
-        il.steps.forEach(function (s) { steps.appendChild(el('li', null, [el('b', { text: s.title }), el('span', { text: s.text })])); });
-        var fig = el('figure', { class: 'diagram' }, [el('div', { class: 'svg', role: 'img', 'aria-label': il.svg_alt, html: il.svg }), el('figcaption', { text: il.svg_alt })]);
-        body.appendChild(el('div', { class: 'illus panel' }, [
-          el('div', { class: 'illus-grid' }, [fig, steps]),
-          el('p', { class: 'big-q' }, [el('span', { text: 'The big question' }), il.question]),
-          el('p', { class: 'why', text: il.takeaway })
-        ]));
-      } else {
-        var f = st.formal;
-        var defs = el('div', { class: 'defs' }, f.definitions.map(function (d) { return el('p', { text: d }); }));
-        var src = el('p', { class: 'src' }, ['As stated in: ' + f.source + '. ', link(p.cite.original.url, null, ['Open the source'])]);
-        if (!f.checked) src.appendChild(el('span', { class: 'unsure', text: 'Not yet confirmed' }));
-        body.appendChild(el('div', { class: 'formal panel' }, [defs, el('div', { class: 'stmt', text: f.statement }), src]));
-      }
+      body.appendChild(which === 'illustrated' ? illusFn() : formalNode());
       math(body);
     }
     show(savedView());
     box.appendChild(head);
     box.appendChild(body);
     return box;
+  }
+  function formalView(f, url, kicker) {
+    var defs = el('div', { class: 'defs' }, (f.definitions || []).map(function (d) { return el('p', { text: d }); }));
+    var src = el('p', { class: 'src' }, ['As stated in: ' + f.source + '. ', link(url, null, ['Open the source'])]);
+    if (!f.checked) src.appendChild(el('span', { class: 'unsure', text: 'Not yet confirmed' }));
+    var kids = [defs, el('div', { class: 'stmt', text: f.statement })];
+    if (f.caveat) kids.push(el('p', { class: 'caveat', text: f.caveat }));
+    kids.push(src);
+    return el('div', { class: 'formal panel' }, kids);
+  }
+  function statementBlock(p) {
+    var st = p.statement;
+    return twoWay('The problem', 'How to show the problem',
+      function () { return formalView(st.formal, p.cite.original.url); },
+      function () { var il = st.illustrated; return el('div', { class: 'illus panel' }, [animation(il, 'The big question', il.question), el('p', { class: 'why', text: il.takeaway })]); });
+  }
+  function solutionBlock(p) {
+    var so = p.statement.solution;
+    if (!so) return null;
+    var title = p.status === 'disproved' ? 'The answer: disproved' : p.label === 'Announced' ? 'The announced answer' : p.label === 'Proposed' ? 'The proposed answer' : 'The solution';
+    var url = p.cite.solutions.length ? p.cite.solutions[0].url : p.page;
+    return twoWay(title, 'How to show the solution',
+      function () { return formalView(so.formal, url); },
+      function () { var il = so.illustrated; return el('div', { class: 'illus panel' }, [animation(il, 'In short', il.answer)]); });
   }
   function renderProblem(p, tab) {
     var idx = P.indexOf(p);
@@ -230,6 +311,7 @@
     panel.classList.add('panel');
     math(panel);
     var prev = P[(idx + P.length - 1) % P.length], next = P[(idx + 1) % P.length];
+    stopTimer();
     main.textContent = '';
     [
       el('div', { class: 'crumbs' }, [link('#', null, ['All problems']), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
@@ -242,16 +324,18 @@
         strip
       ]),
       statementBlock(p),
+      solutionBlock(p),
       tabs, panel,
       el('nav', { class: 'pager', 'aria-label': 'Next and previous problems' }, [
         link('#' + prev.id.toLowerCase(), null, [el('span', { text: '← Previous' }), prev.id]),
         link('#' + next.id.toLowerCase(), null, [el('span', { text: 'Next →' }), next.id])
       ])
-    ].forEach(function (n) { main.appendChild(n); });
+    ].filter(Boolean).forEach(function (n) { main.appendChild(n); });
     main.appendChild(siteFooter());
   }
   function renderHome() {
     document.title = 'OPAC and Stanley Problems';
+    stopTimer();
     main.textContent = '';
     main.appendChild(document.getElementById('home-tpl').content.cloneNode(true));
     ['opac', 'stanley'].forEach(function (s) {
