@@ -536,8 +536,8 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Huan Xiong’s October 2026 preprint proves nonnegativity for every fixed BG-rank. Summing over those ranks gives the unrestricted result.",
-"reviewed": "2026-12-16",
-"lean": false,
+"reviewed": "2026-12-19",
+"lean": true,
 "page": "problems/opac-005.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "history": {
@@ -566,10 +566,10 @@ window.PROBLEMS = [
 "state": "available"
 },
 {
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
+"title": "Xiong’s 5-core crank theorem in Lean 4",
+"meta": "Lean 4 project · 10 modules",
+"href": "https://github.com/SimonRJ/opac-005",
+"state": "available",
 "kind": "lean",
 "also": []
 },
