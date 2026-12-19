@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read a real paper: Counterexamples to the Neggers–Stanley conjecture</title>
+<meta name="claude:search" content="An interactive reader for a four-page research paper in combinatorics. Tap or hover any sentence, formula, theorem or whole proof and a side panel explains it in everyday language, with diagrams and animations that play when pressed. Like an annotated study edition of a maths paper.">
+<meta name="description" content="Click along through Petter Brändén's four-page paper that disproved the Neggers–Stanley conjecture, with every sentence, symbol and proof step explained in plain words.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css?v=20261219a">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<script src="../assets/papers/stanley-20.js?v=20261219a" defer></script>
+<script src="../assets/papers/stanley-20-data.js?v=20261219a" defer></script>
+<script src="../assets/reader.js?v=20261219a" defer></script>
+</head>
+<body>
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="top">
+ <a class="brand" href="../#stanley-20"><img src="../assets/mark.svg" alt="" width="22" height="22"><span>OPAC and Stanley Problems</span></a>
+ <span class="crumb">Stanley-20 · Solution paper, explained</span>
+</header>
+
+<section class="intro">
+ <p class="kicker">Read a real paper</p>
+ <h1>Counterexamples to the Neggers–Stanley conjecture</h1>
+ <p class="lede">Petter Brändén’s four-page paper from 2004 that settled Stanley’s problem 20. Tap or hover any sentence, formula or proof and the panel explains it in everyday words. Tap again to zoom out to the paragraph or section around it.</p>
+ <div class="tools">
+  <button type="button" class="btn primary" id="start">Walk me through it</button>
+  <button type="button" class="btn" id="labels" aria-pressed="false">Show the parts</button>
+  <button type="button" class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
+  <a class="btn ghost" href="https://arxiv.org/abs/math/0408312" rel="noopener">Original on arXiv</a>
+ </div>
+ <nav class="roadmap" aria-label="How the paper is built" id="roadmap"></nav>
+ <div class="progress" aria-live="polite"><span class="bar"><i id="pbar"></i></span><span id="ptext">0 of 0 parts explored</span></div>
+</section>
+
+<aside class="gloss" id="gloss" hidden aria-label="Symbols used in the paper"><div class="gloss-in" id="glossList"></div></aside>
+
+<div class="reader">
+ <article class="sheet" id="paper" tabindex="-1">
+  <p class="copynote">Reading copy. The sentences are restated in our own words so this page can be shared, but the structure, every formula, number, label and reference follow the paper, apart from three apparent misprints, corrected here and flagged in their notes. The original is free at <a href="https://arxiv.org/abs/math/0408312" rel="noopener">arXiv</a> and at the <a href="https://doi.org/10.1090/S1079-6762-04-00140-4" rel="noopener">AMS</a>.</p>
+
+  <header class="r front" data-r="front">
+   <p class="r journal" data-r="journal">ELECTRONIC RESEARCH ANNOUNCEMENTS<br>OF THE AMERICAN MATHEMATICAL SOCIETY<br>Volume 10, Pages 155–158 (December 24, 2004)</p>
+   <h2 class="r ptitle" data-r="title">COUNTEREXAMPLES TO THE NEGGERS–STANLEY CONJECTURE</h2>
+   <p class="r pauthor" data-r="author">PETTER BRÄNDÉN<br><span class="aff">Department of Mathematics, Chalmers University of Technology and Göteborg University, Göteborg, Sweden</span><br><span class="aff">(Communicated by Sergey Fomin)</span></p>
+   <p class="r abstract" data-r="abstract"><span class="sc">Abstract.</span> The Neggers–Stanley conjecture, sometimes called the poset conjecture, claims that the polynomial which counts the linear extensions of a partially ordered set on $\{1,\dots,p\}$ according to their number of descents has real zeros only. This note gives counterexamples to it.</p>
+  </header>
+
+  <section class="r sec" data-r="s1">
+   <h3>1. The Neggers–Stanley conjecture</h3>
+   <p class="r" data-r="p-setup"><span class="r" data-r="d-poset">Let $P$ be a partially ordered set (poset) on $[p]:=\{1,2,\dots,p\}$, and write $\prec$ for its order relation, keeping $<$ for the usual order of the integers.</span> <span class="r" data-r="d-ext">The <em>Jordan–Hölder set</em> $\mathcal{L}(P)$ is the set of permutations $\pi$ of $[p]$ which satisfy $\pi^{-1}(i)&lt;\pi^{-1}(j)$ whenever $i\prec j$; its elements are the <em>linear extensions</em> of $P$.</span> <span class="r" data-r="d-des">An index $i\in[p-1]$ is a <em>descent</em> of $\pi$ if $\pi(i)&gt;\pi(i+1)$, and $\operatorname{des}(\pi)$ denotes the number of descents of $\pi$.</span> <span class="r" data-r="d-W">The <em>$W$-polynomial</em> of $P$ is
+   <span class="r eq" data-r="d-W-eq">$$W(P,t)=\sum_{\pi\in\mathcal{L}(P)} t^{\operatorname{des}(\pi)}.$$</span></span></p>
+
+   <p class="r" data-r="context">Such polynomials turn up in several places in combinatorics [2, 7, 8]. For instance, they are tied to the Hilbert series of the Stanley–Reisner rings of certain simplicial complexes [10, Sec. III.7] and to algebras with straightening laws [9, Thm. 5.2].</p>
+
+   <div class="r thm" data-r="ex1"><span class="r" data-r="ex1-a"><b>Example 1.</b> Take $P_{2,2}$ to be the poset drawn in Figure 1. Its linear extensions are</span>
+    <span class="r eq" data-r="ex1-eq">$$\mathcal{L}(P_{2,2})=\{(1,3,2,4),(1,3,4,2),(3,1,2,4),(3,1,4,2),(3,4,1,2)\},$$</span>
+    <span class="r" data-r="ex1-c">so $W(P_{2,2},t)=4t+t^2$.</span></div>
+
+   <figure class="r fig" data-r="fig1">
+    <svg viewBox="0 0 420 210" role="img" aria-label="Hasse diagrams of the posets P sub 2,2 and P sub 3,4">
+     <g class="hl"><line x1="60" y1="150" x2="60" y2="80"/><line x1="140" y1="150" x2="140" y2="80"/><line x1="140" y1="150" x2="60" y2="80"/>
+      <line x1="260" y1="170" x2="260" y2="110"/><line x1="260" y1="110" x2="260" y2="50"/>
+      <line x1="350" y1="190" x2="350" y2="140"/><line x1="350" y1="140" x2="350" y2="90"/><line x1="350" y1="90" x2="350" y2="40"/><line x1="350" y1="190" x2="260" y2="50"/></g>
+     <g class="hn"><circle cx="60" cy="150" r="13"/><circle cx="60" cy="80" r="13"/><circle cx="140" cy="150" r="13"/><circle cx="140" cy="80" r="13"/>
+      <circle cx="260" cy="170" r="13"/><circle cx="260" cy="110" r="13"/><circle cx="260" cy="50" r="13"/>
+      <circle cx="350" cy="190" r="13"/><circle cx="350" cy="140" r="13"/><circle cx="350" cy="90" r="13"/><circle cx="350" cy="40" r="13"/></g>
+     <g class="ht"><text x="60" y="155">1</text><text x="60" y="85">2</text><text x="140" y="155">3</text><text x="140" y="85">4</text>
+      <text x="260" y="175">1</text><text x="260" y="115">2</text><text x="260" y="55">3</text>
+      <text x="350" y="195">4</text><text x="350" y="145">5</text><text x="350" y="95">6</text><text x="350" y="45">7</text></g>
+     <g class="hc"><text x="100" y="200">P₂,₂</text><text x="305" y="22">P₃,₄</text></g>
+    </svg>
+    <figcaption><span class="sc">Figure 1.</span> The posets $P_{2,2}$ and $P_{3,4}$. (Redrawn for this page.)</figcaption>
+   </figure>
+
+   <p class="r" data-r="antichain">When $P$ has no relations at all (an antichain), $W(P,t)$ is the $p$-th Eulerian polynomial, and Eulerian polynomials are known to have only real zeros [3].</p>
+
+   <div class="r thm" data-r="conj1"><b>Conjecture 1</b> (Neggers–Stanley). <em>For every poset $P$ on $[p]$, all zeros of $W(P,t)$ are real.</em></div>
+
+   <p class="r" data-r="p-hist"><span class="r" data-r="d-natural">A poset is <em>naturally labelled</em> if $i\prec j$ implies $i&lt;j$.</span> <span class="r" data-r="hist">Neggers stated the conjecture for naturally labelled posets in 1978 [4], and Stanley extended it to all posets on $[p]$ in 1986. Several special cases have been proved [2, 11].</span></p>
+
+   <p class="r" data-r="p-unimodal"><span class="r" data-r="unimodal">If a polynomial $a_0+a_1t+\cdots+a_nt^n$ with nonnegative coefficients has only real zeros, then its coefficients are <em>unimodal</em>, meaning $a_0\le a_1\le\cdots\le a_{d-1}\le a_d\ge a_{d+1}\ge\cdots\ge a_n$ for some $d$.</span> <span class="r" data-r="graded">This weaker property was recently proved for graded naturally labelled posets [6] (see also [1]), where a poset is <em>graded</em> if all of its maximal chains have the same length.</span></p>
+  </section>
+
+  <section class="r sec" data-r="s2">
+   <h3>2. Counterexamples to the Neggers–Stanley conjecture</h3>
+   <p class="r" data-r="p-chains"><span class="r" data-r="d-chains">Write $\mathbf{m}\sqcup\mathbf{n}$ for the disjoint union of the two chains $1\prec2\prec\cdots\prec m$ and $m+1\prec m+2\prec\cdots\prec m+n$.</span> <span class="r" data-r="simion">Simion [7] proved that $W(\mathbf{m}\sqcup\mathbf{n},t)$ has only real and simple zeros.</span> <span class="r" data-r="d-Pmn">Now let $P_{m,n}$ be the poset obtained from $\mathbf{m}\sqcup\mathbf{n}$ by adding the single relation $m+1\prec m$ (see Figure 1).</span> <span class="r" data-r="lost">The identity permutation $(1,2,\dots,m+n)$ is the only linear extension of $\mathbf{m}\sqcup\mathbf{n}$ that is not a linear extension of $P_{m,n}$, and therefore
+   <span class="r eq" data-r="lost-eq">$$W(\mathbf{m}\sqcup\mathbf{n},t)=1+W(P_{m,n},t).$$</span></span></p>
+
+   <p class="r" data-r="p-count"><span class="r" data-r="tops">When $i$ is a descent of $\pi$, call $\pi(i)$ a <em>descent top</em> and $\pi(i+1)$ a <em>descent bottom</em>. A linear extension of $\mathbf{m}\sqcup\mathbf{n}$ is completely determined by its set of descent tops, which is a subset of $[m+n]\setminus[m]$, together with its set of descent bottoms, which is a subset of $[m]$.</span> <span class="r" data-r="count">So exactly $\binom{m}{k}\binom{n}{k}$ linear extensions have $k$ descents, which gives
+   <span class="r eq" data-r="count-eq">$$W(\mathbf{m}\sqcup\mathbf{n},t)=\sum_{k=0}^{n}\binom{m}{k}\binom{n}{k}t^k.$$</span></span></p>
+
+   <div class="r thm" data-r="thm1"><b>Theorem 1.</b> <em>For every integer $M&gt;0$ there is an integer $N=N(M)$ such that $W(P_{m,n},t)$ has more than $M$ non-real zeros whenever $\min(m,n)&gt;N$.</em></div>
+
+   <div class="r proof" data-r="proof">
+    <p><span class="r" data-r="pf-bessel"><em>Proof.</em> Recall the Bessel function of order zero:
+     <span class="r eq" data-r="pf-bessel-eq">$$J_0(z)=\frac{2}{\pi}\int_0^1\frac{\cos(zt)}{\sqrt{1-t^2}}\,dt=\sum_{k=0}^{\infty}\frac{1}{k!\,k!}\left(\frac{-z^2}{4}\right)^{k}. \tag{1}$$</span></span>
+     <span class="r" data-r="pf-facts">$J_0$ has infinitely many zeros, all of them real and simple, and $|J_0(t)|\le1$ for real $t$, with equality only at $t=0$.</span>
+     <span class="r" data-r="pf-F">It follows that
+      <span class="r eq" data-r="pf-F-eq">$$F(z)=\sum_{k=0}^{\infty}\frac{1}{k!\,k!}z^k$$</span>
+      has infinitely many zeros, all negative and simple, and that $|F(t)|&lt;1$ for $t&lt;0$.</span></p>
+    <p><span class="r" data-r="pf-scale">Put $f_{m,n}(t)=W(P_{m,n},t/mn)$. Then
+     <span class="r eq" data-r="pf-scale-eq">$$f_{m,n}(t)=\sum_{k=1}^{\min(m,n)}\frac{\gamma_{m,k}\,\gamma_{n,k}}{k!\,k!}\,t^k,\qquad\text{where}\quad \gamma_{n,k}=\left(1-\frac1n\right)\left(1-\frac2n\right)\cdots\left(1-\frac{k-1}{n}\right).$$</span></span>
+     <span class="r" data-r="pf-limit">If $(m_j,n_j)_{j\ge1}$ is a sequence with $\lim_{j\to\infty}\min(m_j,n_j)=\infty$, then $\lim_{j\to\infty}f_{m_j,n_j}(z)=F(z)-1$, uniformly on compact subsets of $\mathbb{C}$.</span></p>
+    <p><span class="r" data-r="pf-hurwitz">Choose $a&gt;0$ so that the interval $(-a,0)$ contains more than $M$ zeros of $F$. By Hurwitz’s theorem [5, Thm. 1.3.8], $f_{m_j,n_j}(z)+1$ then has more than $M$ zeros in $(-a,0)$ once $j$ is large enough, and by continuity $|f_{m_j,n_j}(z)+1|&lt;1$ for $z\in(-a,0)$.</span> <span class="r" data-r="pf-end">Subtracting $1$ therefore loses at least $M$ real zeros, which proves the theorem. <span class="qed">∎</span></span></p>
+   </div>
+
+   <p class="r" data-r="p-examples"><span class="r" data-r="sturm">With Sturm’s theorem [5, Sec. 10.5] one can find explicit counterexamples. For example, $W(P_{11,11},t)$ has two non-real zeros, approximately $-0.10902\pm0.01308\,i$.</span> <span class="r" data-r="p36">A counterexample of lower degree is $P_{36,6}$:
+    <span class="r eq" data-r="p36-eq">$$W(P_{36,6},t)=216t+9450t^2+142800t^3+883575t^4+2261952t^5+1947792t^6$$</span>
+    has two non-real zeros.</span></p>
+
+   <div class="r thm" data-r="rem1"><b>Remark 1.</b> These counterexamples are not naturally labelled, because $m+1\prec m$. The conjecture is therefore still open for naturally labelled posets.</div>
+  </section>
+
+  <section class="r refs" data-r="refs">
+   <h3>References</h3>
+   <ol>
+    <li class="r" data-r="ref1">P. Brändén, Sign-graded posets, unimodality of $W$-polynomials and the Charney–Davis conjecture, arXiv:math.CO/0406019.</li>
+    <li class="r" data-r="ref2">F. Brenti, Unimodal, log-concave and Pólya frequency sequences in combinatorics, Mem. Amer. Math. Soc. 413 (1989).</li>
+    <li class="r" data-r="ref3">L. H. Harper, Stirling behavior is asymptotically normal, Ann. Math. Statist. 38 (1967), 410–414.</li>
+    <li class="r" data-r="ref4">J. Neggers, Representations of finite partially ordered sets, J. Combin. Inform. System Sci. 3 (1978), 113–133.</li>
+    <li class="r" data-r="ref5">Q. I. Rahman and G. Schmeisser, Analytic theory of polynomials, London Math. Soc. Monographs (N.S.) 26, Oxford University Press, 2002.</li>
+    <li class="r" data-r="ref6">V. Reiner and V. Welker, On the Charney–Davis and Neggers–Stanley conjectures, preprint.</li>
+    <li class="r" data-r="ref7">R. Simion, A multi-indexed Sturm sequence of polynomials and unimodality of certain combinatorial sequences, J. Combin. Theory Ser. A 36 (1984), 15–22.</li>
+    <li class="r" data-r="ref8">R. P. Stanley, Ordered structures and partitions, Mem. Amer. Math. Soc. 119 (1972).</li>
+    <li class="r" data-r="ref9">R. P. Stanley, Hilbert functions of graded algebras, Adv. Math. 28 (1978), 57–83.</li>
+    <li class="r" data-r="ref10">R. P. Stanley, Combinatorics and commutative algebra, 2nd ed., Progress in Mathematics 41, Birkhäuser, Boston, 1996.</li>
+    <li class="r" data-r="ref11">D. G. Wagner, Enumeration of functions from posets to chains, European J. Combin. 13 (1992), 313–324.</li>
+   </ol>
+  </section>
+ </article>
+
+ <aside class="panel" id="panel" aria-label="Explanation" aria-live="polite">
+  <div class="panel-in" id="panelIn"></div>
+ </aside>
+</div>
+
+<footer class="foot">
+ <p>Paper: Petter Brändén, <em>Counterexamples to the Neggers–Stanley conjecture</em>, Electron. Res. Announc. Amer. Math. Soc. 10 (2004), 155–158, <a href="https://doi.org/10.1090/S1079-6762-04-00140-4" rel="noopener">doi:10.1090/S1079-6762-04-00140-4</a>. Explanations, drawings, animations and the computer checks on this page are by this site, not by the author.</p>
+ <p><a href="../#stanley-20">Back to Stanley-20</a></p>
+</footer>
+</body></html>
