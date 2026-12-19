@@ -107,7 +107,7 @@ function stripTags(s) { return s.replace(/<[^>]+>/g, ''); }
 function kindClass(k) {
  k = (k || '').toLowerCase();
  if (/definition/.test(k)) return 'def';
- if (/theorem|conjecture/.test(k)) return 'thm';
+ if (/theorem|conjecture|lemma|proposition|criterion/.test(k)) return 'thm';
  if (/proof/.test(k)) return 'proof';
  if (/example|known/.test(k)) return 'ex';
  if (/formula/.test(k)) return 'eq';
@@ -116,6 +116,7 @@ function kindClass(k) {
  return 'ctx';
 }
 function intro() {
+ if (P.intro) { panel.innerHTML = P.intro; math(panel); return; }
  panel.innerHTML = '<h2 class="p-head">How to read this paper</h2>' +
   '<div class="p-say"><p><b>Hover or tap</b> any sentence, formula or block on the page. A box appears round it, and this panel explains it in plain words.</p>' +
   '<p><b>Tap the same part again</b> to zoom out to the paragraph, proof or section around it. Some boxes are one symbol-packed formula; others are a whole proof.</p>' +
@@ -565,6 +566,14 @@ VIZ.grid = function (el) {
  cap(el, 'Rows are $m$, columns are $n$, both from 1 to ' + n + '. The outlined square is $P_{11,11}$. $P_{36,6}$ sits just off the right edge: with a chain of 6, length 36 is the first that fails. Computed for this page.');
  show(11, 11);
 };
+
+/* ---------- pictures supplied by the paper's own files ----------
+   A paper can add pictures with window.READER_VIZ = [function (VIZ, H) { VIZ.name = function (el) {...}; }].
+   H holds the drawing helpers above, so each paper's pictures look the same. */
+var H = { h: h, s: s, esc: esc, math: math, tex: tex, svgBox: svgBox, line: line, text: text, playButton: playButton,
+ sleep: sleep, token: token, alive: alive, cap: cap, frame: frame, pathOf: pathOf, fmt: fmt, binom: binom,
+ reduce: reduce, P: P, VIZ: VIZ, select: function (id) { if (byId[id]) select(byId[id], true); } };
+(window.READER_VIZ || []).forEach(function (fn) { try { fn(VIZ, H); } catch (e) { if (window.console) console.error(e); } });
 
 /* ---------- start ---------- */
 progress();
