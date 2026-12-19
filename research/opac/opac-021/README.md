@@ -8,20 +8,29 @@
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 19 December 2026) |
 | Year posed (earliest) | 2019-11-24 |
 | Year solved/disproved | 2021-01-26 (preprint) |
-| Lean 4 in this project | Planned |
+| Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-021.html) · [Film](https://simonrj.github.io/problems/films/opac-021.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/) |
 | Field guide | October 2026, page 27 (assessment: Essentially resolved) |
+| Proof repository | [github.com/SimonRJ/opac-021](https://github.com/SimonRJ/opac-021) |
 
 ## Status
 
 Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system. The solution is currently preprint/manuscript only, not journal-published.
 
-Sources: [arXiv 2101.11078](https://arxiv.org/pdf/2101.11078#page=17) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/)
+Sources: [arXiv 2101.11078](https://arxiv.org/pdf/2101.11078#page=17) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/) · [github.com/SimonRJ/opac-021](https://github.com/SimonRJ/opac-021)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+Lean 4 formalisation of Lu's Corollary 7.1, the localized Greene theorem: for a permutation, the gains of A* (ascent scores of disjoint subsequences) and D* (longest descending subsequences in consecutive blocks) are conjugate partitions. Thin re-export of the shared development in SimonRJ/opac-022.
+
+- **Start here:** [project/README.md](project/README.md)
+- **Contents:** Thin Lean 4 project depending on SimonRJ/opac-022 (Mathlib v4.37.1), README, axiom check
+- **Source:** Written by Muse (Meta), 19 December 2026
+- **Separate repository:** [github.com/SimonRJ/opac-021](https://github.com/SimonRJ/opac-021) (mirrored here at commit `2ee8b6c099eb`)
+- **Automatic check:** Clean `lake build` (6,701 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
+
+Thin repository depending on SimonRJ/opac-022; the separate repository remains the citable release and the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit (update to the merged commit after that PR merges).
