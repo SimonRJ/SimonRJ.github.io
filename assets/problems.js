@@ -2648,10 +2648,10 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Watts’s paper, explained",
+"meta": "Every sentence, formula and proof step in plain words, with 35 interactive pictures and animations",
+"href": "read/opac-038.html",
+"state": "available",
 "kind": "explained",
 "also": []
 }
