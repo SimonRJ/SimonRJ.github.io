@@ -1,6 +1,6 @@
 # Algebraic combinatorics · Simon Watts
 
-[Browse 63 problems](https://simonrj.github.io/#directory) · [Research library](https://simonrj.github.io/#library) · [OPAC-038 lecture](https://simonrj.github.io/opac-038/lecture.html)
+[Browse 63 problems](https://simonrj.github.io/) · [OPAC-038 dossier](https://simonrj.github.io/#opac-038) · [OPAC-038 lecture](https://simonrj.github.io/opac-038/lecture.html)
 
 GitHub Pages serves the root of main. There is no build step. To test the media locally, serve the repository over HTTP. The site uses local fonts and media.
 
@@ -28,11 +28,19 @@ Select any status in either directory to open the sources. The [open list](https
 
 ## Maintenance
 
-Update the individual page, the two lists in index.html and problems/index.html, and [register.csv](problems/register.csv) together. Then run `python3 research/tools/build.py` to refresh the research cards. Keep previous links stable. The main list shows the projects with proof files first. Search and topic filters are handled by assets/site.js. Citation metadata lives in catalogue.js. Use a DOI only for the exact work and version it identifies.
+The home page, titled OPAC and Stanley Problems, lists every problem in order: OPAC-001 to OPAC-038, then Stanley-01 to Stanley-25. On wide screens a sidebar repeats the list with a search box. Each problem opens at `#opac-038`, `#stanley-22` and so on, with tabs for Research, Overview, Status and Cite (`#opac-038/status`). Every problem shows the same four research slots in the same order: explainer video, interactive explainer, Lean proof and solution paper. Missing slots stay in place and say Planned or Not solved yet. Each problem also shows who first posed it and who solved it, with years.
+
+The home page reads `assets/problems.js`, which `python3 research/tools/build_site.py` builds from three files:
+
+* [register.csv](problems/register.csv) for status, titles, topics and Lean status.
+* [history.json](problems/history.json) for who posed and solved each problem. Set `checked` to false when a name or year is not confirmed by a first source; the page then shows “Not yet confirmed”.
+* [materials.json](problems/materials.json) for the four research slots. A problem marked solved must have a `paper` entry, or the script stops.
+
+Update the individual page, the list in problems/index.html and the register together, then run `python3 research/tools/build.py` to refresh the research cards and `python3 research/tools/build_site.py` to refresh the home page. Keep previous links stable. The home page uses assets/workspace.css and assets/workspace.js; the individual problem pages still use assets/site.js. Citation metadata lives in catalogue.js. Use a DOI only for the exact work and version it identifies.
 
 The lecture uses a local HLS playlist and 42 fragmented MP4 segments. The Download MP4 button in opac-038/lecture.html assembles the original 79,039,015 bytes on demand from eleven sequential parts. Its SHA-256 is 2475e929f16b62765f09db1c795b97818c064a9e5ba9a49c15439e614e25a4de. For a new film, update the media folder and metadata in stream.js together, including the codec, checksum and byte counts. Also update the poster, timed transcript, chapter file and subtitles.
 
 ## Credits
 
-© 2026 Simon Watts. The paper, slides and original explanations are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean code uses the [MIT licence](opac-038/MIT.txt). The introductions include diagrams adapted from the October 2026 field guide. See [About](https://simonrj.github.io/#about) for authorship and AI assistance. The [DM Sans](assets/fonts/DMSans-OFL.txt) and [Fraunces](assets/fonts/Fraunces-OFL.txt) font licences are bundled.
+© 2026 Simon Watts. The paper, slides and original explanations are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean code uses the [MIT licence](opac-038/MIT.txt). The introductions include diagrams adapted from the October 2026 field guide. See [About](https://simonrj.github.io/#about) for authorship and AI assistance. The [DM Sans](assets/fonts/DMSans-OFL.txt), [Fraunces](assets/fonts/Fraunces-OFL.txt), [Bricolage Grotesque](assets/fonts/BricolageGrotesque-OFL.txt), [Inter](assets/fonts/Inter-OFL.txt) and [JetBrains Mono](assets/fonts/JetBrainsMono-OFL.txt) font licences are bundled.
 

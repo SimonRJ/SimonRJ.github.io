@@ -1,0 +1,204 @@
+// Home page: problem library with a dossier for each problem.
+// Data comes from assets/problems.js (built by research/tools/build_site.py).
+(function () {
+  'use strict';
+  var P = window.PROBLEMS || [];
+  var byId = {};
+  P.forEach(function (p) { byId[p.id.toLowerCase()] = p; });
+  var YEAR = 2026;
+  var TABS = [['research', 'Research'], ['overview', 'Overview'], ['status', 'Status and sources'], ['cite', 'Cite']];
+  var STATE_LABEL = { available: 'Available', planned: 'Planned', progress: 'In progress', none: 'Not solved yet', announced: 'Announced', proposed: 'Proposed' };
+  var SLOT_NAME = { video: 'Explainer video', interactive: 'Interactive explainer', lean: 'Lean proof', paper: 'Solution paper' };
+  var CTA = { video: 'Watch', interactive: 'Open the explainer', lean: 'View the proof', paper: 'Read the paper' };
+  var ICON = {
+    video: '<circle cx="32" cy="32" r="22"/><path d="M27 22v20l16-10z" fill="currentColor"/>',
+    interactive: '<rect x="10" y="12" width="44" height="32" rx="4"/><path d="M30 30l14 6-6 2-2 6z" fill="currentColor"/><path d="M24 52h16"/>',
+    lean: '<path d="M24 18 10 32l14 14M40 18l14 14-14 14"/><path d="M28 34l4 4 8-12"/>',
+    paper: '<rect x="14" y="8" width="36" height="48" rx="3"/><path d="M22 20h20M22 28h20M22 36h14"/>'
+  };
+  var SOLVED_LABEL = { solved: 'Solved by', disproved: 'Disproved by' };
+  var query = '';
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'html') n.innerHTML = attrs[k];
+      else if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== false) n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function ext(href) { return /^https?:/.test(href); }
+  function link(href, attrs, kids) {
+    attrs = attrs || {};
+    attrs.href = href;
+    if (ext(href)) { attrs.target = '_blank'; attrs.rel = 'noopener'; }
+    return el('a', attrs, kids);
+  }
+  function svg(kind) {
+    return el('span', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">' + ICON[kind] + '</svg>' });
+  }
+  function setName(p) { return p.set === 'opac' ? 'OPAC' : 'Stanley'; }
+
+  // ----- sidebar -----
+  var tree = document.getElementById('tree');
+  var searchBox = document.getElementById('q');
+  function renderTree(current) {
+    tree.textContent = '';
+    var q = query.trim().toLowerCase();
+    var shown = 0;
+    tree.appendChild(link('#', { class: 'navlink', 'aria-current': current ? null : 'page' }, [el('span', { class: 't', text: 'All problems' })]));
+    [['opac', 'OPAC'], ['stanley', 'Stanley']].forEach(function (c) {
+      var items = P.filter(function (p) {
+        return p.set === c[0] && (!q || (p.id + ' ' + p.title + ' ' + p.topic + ' ' + p.history.posed_by + ' ' + (p.history.solved_by || '')).toLowerCase().indexOf(q) >= 0);
+      });
+      if (!items.length) return;
+      shown += items.length;
+      var list = el('div', { class: 'items' });
+      items.forEach(function (p) {
+        list.appendChild(link('#' + p.id.toLowerCase(), { class: 'navlink', 'aria-current': current === p ? 'page' : null }, [
+          el('span', { class: 'dot s-' + p.status }), el('span', { class: 'mono', text: p.num }), el('span', { class: 't', text: p.title })
+        ]));
+      });
+      tree.appendChild(el('div', null, [el('div', { class: 'group-head' }, [el('span', { text: c[1] }), el('span', { class: 'mono', text: String(items.length) })]), list]));
+    });
+    if (q && !shown) tree.appendChild(el('p', { class: 'nomatch', text: 'No problems match that search.' }));
+  }
+  searchBox.addEventListener('input', function () { query = searchBox.value; renderTree(currentProblem()); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== searchBox && !/input|textarea/i.test(document.activeElement.tagName)) {
+      e.preventDefault(); searchBox.focus();
+    }
+  });
+
+  // ----- views -----
+  var main = document.getElementById('main');
+  function currentProblem() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
+    return byId[h[0]] || null;
+  }
+  function historyBlock(p) {
+    var h = p.history;
+    var openNow = !h.solved_by;
+    var span = (openNow ? YEAR : h.solved_year) - h.posed_year;
+    var label = SOLVED_LABEL[p.status] || (p.label === 'Announced' ? 'Announced by' : p.label === 'Proposed' ? 'Proof proposed by' : 'Status');
+    var yr = el('span', { class: 'yr' }, [String(h.posed_year)]);
+    if (!h.checked) yr.appendChild(el('span', { class: 'unsure', text: 'Not yet confirmed' }));
+    var box = el('section', { class: 'history', 'aria-label': 'History' }, [
+      el('div', { class: 'side' }, [el('span', { class: 'k', text: 'First posed' }), el('span', { class: 'who', text: h.posed_by }), yr]),
+      el('div', { class: 'gap' }, [el('b', { text: span <= 0 ? 'Same year' : span + (span === 1 ? ' year' : ' years') }), el('span', { text: openNow ? 'and counting' : 'to answer' })]),
+      el('div', { class: 'side' }, [
+        el('span', { class: 'k', text: label }),
+        el('span', { class: 'who ' + (openNow ? 't-open' : 't-' + p.status), text: openNow ? (p.status === 'partial' ? 'Still open, with partial results' : 'Still open') : h.solved_by }),
+        el('span', { class: 'yr', text: openNow ? 'Waiting for a solver' : String(h.solved_year) })
+      ])
+    ]);
+    if (h.note) box.appendChild(el('div', { class: 'note', text: h.note }));
+    return box;
+  }
+  function slotCard(s) {
+    var on = !!s.href;
+    var body = el('div', { class: 'body' }, [el('span', { class: 'k', text: SLOT_NAME[s.kind] }), el('h3', { text: s.title }), el('p', { text: s.meta })]);
+    (s.also || []).forEach(function (a) { body.appendChild(link(a.href, { class: 'also' }, ['Also: ' + a.title])); });
+    if (on) body.appendChild(link(s.href, { class: 'go' }, [CTA[s.kind]]));
+    return el('article', { class: 'slot ' + (on ? 'on' : 'off') }, [
+      el('div', { class: 'art k-' + s.kind }, [svg(s.kind), el('span', { class: 'state', text: STATE_LABEL[s.state] || 'Available' })]),
+      body
+    ]);
+  }
+  function renderProblem(p, tab) {
+    var idx = P.indexOf(p);
+    var same = P.filter(function (x) { return x.set === p.set; });
+    var ready = p.slots.filter(function (s) { return s.href; }).length;
+    var base = '#' + p.id.toLowerCase();
+    document.title = p.id + ' · ' + p.title + ' · OPAC and Stanley Problems';
+    var strip = el('div', { class: 'strip', role: 'list', 'aria-label': 'Problems in ' + setName(p) });
+    same.forEach(function (x) {
+      strip.appendChild(link('#' + x.id.toLowerCase(), { class: 'dot s-' + x.status, role: 'listitem', 'aria-label': x.id + ' · ' + x.label, title: x.id + ' · ' + x.title, 'aria-current': x === p ? 'page' : null }));
+    });
+    var badges = el('div', { class: 'badges' }, [el('span', { class: 'badge' }, [el('span', { class: 'dot s-' + p.status }), el('span', { class: 't-' + p.status, text: p.label })])]);
+    if (p.lean) badges.appendChild(el('span', { class: 'badge dark', text: 'Lean 4 proof' }));
+    var tabs = el('nav', { class: 'tabs', 'aria-label': 'Sections' });
+    TABS.forEach(function (t) {
+      var a = link(base + (t[0] === 'research' ? '' : '/' + t[0]), { class: 'tab', 'aria-current': tab === t[0] ? 'page' : null }, [t[1]]);
+      if (t[0] === 'research') a.appendChild(el('small', { text: ready + ' of 4' }));
+      tabs.appendChild(a);
+    });
+    var panel;
+    if (tab === 'overview') {
+      panel = el('div', { class: 'overview' }, [
+        el('p', { class: 'lead', text: p.explain }),
+        el('div', { class: 'links' }, [
+          link(p.slots[0].href, null, ['Short film', el('span', { 'aria-hidden': 'true', text: '→' })]),
+          link(p.slots[1].href, null, ['Worked example', el('span', { 'aria-hidden': 'true', text: '→' })]),
+          link(p.page, { class: 'primary' }, ['Full ' + p.id + ' page', el('span', { 'aria-hidden': 'true', text: '→' })])
+        ])
+      ]);
+    } else if (tab === 'status') {
+      panel = el('div', { class: 'statusbox' }, [
+        el('div', { class: 'big' }, [el('span', { class: 'dot s-' + p.status }), el('span', { class: 't-' + p.status, text: p.label })]),
+        el('p', { text: p.explain }),
+        el('p', { class: 'small' }, ['Checked against the progress register on ' + p.reviewed + '. ', link(p.original, null, ['Read the original question']), ' · ', link(p.page + '#status', null, ['All sources'])])
+      ]);
+    } else if (tab === 'cite') {
+      panel = el('div', { class: 'cite' }, [
+        el('p', { class: 'small', text: 'Reference for ' + p.id }),
+        el('pre', { text: 'Simon Watts. ' + p.id + ': ' + p.title + '. Algebraic combinatorics problem pages, ' + YEAR + '. https://simonrj.github.io/' + p.page })
+      ]);
+    } else {
+      panel = el('div', { class: 'slots' }, p.slots.map(slotCard));
+    }
+    panel.classList.add('panel');
+    var prev = P[(idx + P.length - 1) % P.length], next = P[(idx + 1) % P.length];
+    main.textContent = '';
+    [
+      el('div', { class: 'crumbs' }, [link('#', null, ['All problems']), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
+      el('section', { class: 'hero' }, [
+        el('span', { class: 'ghost', 'aria-hidden': 'true', text: p.num }),
+        badges,
+        el('h1', { text: p.title }),
+        historyBlock(p),
+        el('span', { class: 'strip-label', text: 'Where it sits among the ' + same.length + ' ' + setName(p) + ' problems' }),
+        strip
+      ]),
+      tabs, panel,
+      el('nav', { class: 'pager', 'aria-label': 'Next and previous problems' }, [
+        link('#' + prev.id.toLowerCase(), null, [el('span', { text: '← Previous' }), prev.id]),
+        link('#' + next.id.toLowerCase(), null, [el('span', { text: 'Next →' }), next.id])
+      ])
+    ].forEach(function (n) { main.appendChild(n); });
+  }
+  function renderHome() {
+    document.title = 'OPAC and Stanley Problems';
+    main.textContent = '';
+    main.appendChild(document.getElementById('home-tpl').content.cloneNode(true));
+    ['opac', 'stanley'].forEach(function (s) {
+      var box = document.getElementById('list-' + s);
+      P.filter(function (p) { return p.set === s; }).forEach(function (p) {
+        var h = p.history;
+        var ans = h.solved_by ? (SOLVED_LABEL[p.status] || p.label) + ' · ' + h.solved_by + ', ' + h.solved_year : 'Still open';
+        box.appendChild(link('#' + p.id.toLowerCase(), { class: 'prow' }, [
+          el('span', { class: 'mono id', text: p.id }),
+          el('span', { class: 'main' }, [el('b', { text: p.title }), el('span', { class: 'sub', text: 'Posed by ' + h.posed_by + ', ' + h.posed_year + ' · ' + ans })]),
+          el('span', { class: 'st' }, [el('span', { class: 'dot s-' + p.status }), el('span', { class: 't-' + p.status, text: p.label })])
+        ]));
+      });
+    });
+    window.scrollTo(0, 0);
+  }
+  function route() {
+    var parts = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
+    var p = byId[parts[0]];
+    if (p) {
+      var tab = TABS.some(function (t) { return t[0] === parts[1]; }) ? parts[1] : 'research';
+      renderProblem(p, tab);
+      window.scrollTo(0, 0);
+    } else {
+      renderHome();
+    }
+    renderTree(p || null);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
