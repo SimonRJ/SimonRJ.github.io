@@ -37,7 +37,7 @@ The home page reads `assets/problems.js`, which `python3 research/tools/build_si
 * [materials.json](problems/materials.json) for the four research slots. A problem marked solved must have a `paper` entry, or the script stops.
 * [citations.json](problems/citations.json) for the Cite tab: a plain reference and a BibTeX entry for the original conjecture and for each solution paper. Set `checked` to false when the details were not read on an authoritative page; the page then shows “Not yet confirmed”. A problem marked solved must have a `solution` entry.
 
-* [statements.json](problems/statements.json) for the box at the top of each problem, which switches between the full mathematical statement (definitions and the conjecture in LaTeX, with where it was read) and an illustrated version (a diagram, numbered steps and the question in everyday words). Set `checked` to false on a statement that could not be read on its source. Maths is drawn with the bundled [KaTeX](assets/katex/LICENSE) 0.16.
+* [statements.json](problems/statements.json) for the box at the top of each problem, which switches between the full mathematical statement (definitions and the conjecture in LaTeX, with where it was read) and an illustrated version: a 30-second explainer in which the diagram builds up step by step with play, pause and step buttons. Each diagram part carries `data-step="k"` to say at which step it appears. Solved problems also have a `solution` entry with the same two views, which the page shows as a second box. Set `checked` to false on a statement that could not be read on its source. Maths is drawn with the bundled [KaTeX](assets/katex/LICENSE) 0.16.
 
 The footer on every view explains how to cite the website itself and carries a short note on accuracy.
 
