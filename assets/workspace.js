@@ -17,7 +17,6 @@
     paper: '<rect x="14" y="8" width="36" height="48" rx="3"/><path d="M22 20h20M22 28h20M22 36h14"/>'
   };
   var SOLVED_LABEL = { solved: 'Solved by', disproved: 'Disproved by' };
-  var open = {};
   var query = '';
 
   function el(tag, attrs, kids) {
@@ -49,51 +48,29 @@
     tree.textContent = '';
     var q = query.trim().toLowerCase();
     var shown = 0;
-    tree.appendChild(link('#', { class: 'navlink', 'aria-current': current ? null : 'page' }, [el('span', { class: 't', text: 'Overview' })]));
+    tree.appendChild(link('#', { class: 'navlink', 'aria-current': current ? null : 'page' }, [el('span', { class: 't', text: 'All problems' })]));
     [['opac', 'OPAC'], ['stanley', 'Stanley']].forEach(function (c) {
-      var all = P.filter(function (p) { return p.set === c[0]; });
-      var topics = [];
-      all.forEach(function (p) { if (topics.indexOf(p.topic) < 0) topics.push(p.topic); });
-      var block = el('div', null, [el('div', { class: 'group-head' }, [el('span', { text: c[1] }), el('span', { class: 'mono', text: String(all.length) })])]);
-      var any = false;
-      topics.forEach(function (t) {
-        var key = c[0] + '|' + t;
-        var items = all.filter(function (p) {
-          return p.topic === t && (!q || (p.id + ' ' + p.title + ' ' + p.topic + ' ' + p.history.posed_by + ' ' + (p.history.solved_by || '')).toLowerCase().indexOf(q) >= 0);
-        });
-        if (!items.length) return;
-        any = true;
-        shown += items.length;
-        var isOpen = q ? true : !!open[key];
-        var btn = el('button', { class: 'topic', type: 'button', 'aria-expanded': String(isOpen) }, [el('span', { text: t }), el('span', { class: 'mono', text: items.length + ' ' + (isOpen ? '−' : '+') })]);
-        btn.addEventListener('click', function () { open[key] = !open[key]; renderTree(current); });
-        block.appendChild(btn);
-        if (isOpen) {
-          var list = el('div', { class: 'items' });
-          items.forEach(function (p) {
-            list.appendChild(link('#' + p.id.toLowerCase(), { class: 'navlink', 'aria-current': current === p ? 'page' : null }, [
-              el('span', { class: 'dot s-' + p.status }), el('span', { class: 'mono', text: p.num }), el('span', { class: 't', text: p.title })
-            ]));
-          });
-          block.appendChild(list);
-        }
+      var items = P.filter(function (p) {
+        return p.set === c[0] && (!q || (p.id + ' ' + p.title + ' ' + p.topic + ' ' + p.history.posed_by + ' ' + (p.history.solved_by || '')).toLowerCase().indexOf(q) >= 0);
       });
-      if (any) tree.appendChild(block);
+      if (!items.length) return;
+      shown += items.length;
+      var list = el('div', { class: 'items' });
+      items.forEach(function (p) {
+        list.appendChild(link('#' + p.id.toLowerCase(), { class: 'navlink', 'aria-current': current === p ? 'page' : null }, [
+          el('span', { class: 'dot s-' + p.status }), el('span', { class: 'mono', text: p.num }), el('span', { class: 't', text: p.title })
+        ]));
+      });
+      tree.appendChild(el('div', null, [el('div', { class: 'group-head' }, [el('span', { text: c[1] }), el('span', { class: 'mono', text: String(items.length) })]), list]));
     });
     if (q && !shown) tree.appendChild(el('p', { class: 'nomatch', text: 'No problems match that search.' }));
   }
   searchBox.addEventListener('input', function () { query = searchBox.value; renderTree(currentProblem()); });
   document.addEventListener('keydown', function (e) {
     if (e.key === '/' && document.activeElement !== searchBox && !/input|textarea/i.test(document.activeElement.tagName)) {
-      e.preventDefault(); openNav(true); searchBox.focus();
+      e.preventDefault(); searchBox.focus();
     }
   });
-
-  // ----- mobile drawer -----
-  var nav = document.getElementById('nav');
-  var browse = document.getElementById('browse');
-  function openNav(on) { nav.classList.toggle('open', on); browse.setAttribute('aria-expanded', String(on)); }
-  browse.addEventListener('click', function () { openNav(!nav.classList.contains('open')); });
 
   // ----- views -----
   var main = document.getElementById('main');
@@ -135,7 +112,7 @@
     var same = P.filter(function (x) { return x.set === p.set; });
     var ready = p.slots.filter(function (s) { return s.href; }).length;
     var base = '#' + p.id.toLowerCase();
-    document.title = p.id + ' · ' + p.title + ' · Simon Watts';
+    document.title = p.id + ' · ' + p.title + ' · OPAC and Stanley Problems';
     var strip = el('div', { class: 'strip', role: 'list', 'aria-label': 'Problems in ' + setName(p) });
     same.forEach(function (x) {
       strip.appendChild(link('#' + x.id.toLowerCase(), { class: 'dot s-' + x.status, role: 'listitem', 'aria-label': x.id + ' · ' + x.label, title: x.id + ' · ' + x.title, 'aria-current': x === p ? 'page' : null }));
@@ -176,7 +153,7 @@
     var prev = P[(idx + P.length - 1) % P.length], next = P[(idx + 1) % P.length];
     main.textContent = '';
     [
-      el('div', { class: 'crumbs' }, [el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
+      el('div', { class: 'crumbs' }, [link('#', null, ['All problems']), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
       el('section', { class: 'hero' }, [
         el('span', { class: 'ghost', 'aria-hidden': 'true', text: p.num }),
         badges,
@@ -192,48 +169,35 @@
       ])
     ].forEach(function (n) { main.appendChild(n); });
   }
-  function renderHome(scrollAbout) {
-    document.title = 'OPAC & Stanley · Algebraic combinatorics · Simon Watts';
-    var tpl = document.getElementById('home-tpl');
+  function renderHome() {
+    document.title = 'OPAC and Stanley Problems';
     main.textContent = '';
-    main.appendChild(tpl.content.cloneNode(true));
-    var count = function (f) { return P.filter(f).length; };
-    var c = {
-      solved: count(function (p) { return p.status === 'solved' || p.status === 'disproved'; }),
-      partial: count(function (p) { return p.status === 'partial'; }),
-      open: count(function (p) { return p.status === 'open'; }),
-      pending: count(function (p) { return p.status === 'pending'; })
-    };
-    var bar = main.querySelector('.bar');
-    [['solved', '#16a34a'], ['partial', '#ca8a04'], ['open', '#cfd2d8'], ['pending', '#7c3aed']].forEach(function (k) {
-      bar.appendChild(el('span', { style: 'width:' + (100 * c[k[0]] / P.length).toFixed(1) + '%;background:' + k[1] }));
+    main.appendChild(document.getElementById('home-tpl').content.cloneNode(true));
+    ['opac', 'stanley'].forEach(function (s) {
+      var box = document.getElementById('list-' + s);
+      P.filter(function (p) { return p.set === s; }).forEach(function (p) {
+        var h = p.history;
+        var ans = h.solved_by ? (SOLVED_LABEL[p.status] || p.label) + ' · ' + h.solved_by + ', ' + h.solved_year : 'Still open';
+        box.appendChild(link('#' + p.id.toLowerCase(), { class: 'prow' }, [
+          el('span', { class: 'mono id', text: p.id }),
+          el('span', { class: 'main' }, [el('b', { text: p.title }), el('span', { class: 'sub', text: 'Posed by ' + h.posed_by + ', ' + h.posed_year + ' · ' + ans })]),
+          el('span', { class: 'st' }, [el('span', { class: 'dot s-' + p.status }), el('span', { class: 't-' + p.status, text: p.label })])
+        ]));
+      });
     });
-    bar.setAttribute('aria-label', c.solved + ' solved or disproved, ' + c.partial + ' partial, ' + c.open + ' open, ' + c.pending + ' awaiting confirmation');
-    Object.keys(c).forEach(function (k) { var n = main.querySelector('[data-count=' + k + ']'); if (n) n.textContent = c[k]; });
-    var recent = P.filter(function (p) { return p.history.solved_year === YEAR; });
-    var cards = main.querySelector('#recent');
-    recent.forEach(function (p) {
-      cards.appendChild(link('#' + p.id.toLowerCase(), { class: 'card' }, [
-        el('span', { class: 'row' }, [el('span', { class: 'mono', text: p.id }), el('span', { class: 't-' + p.status, text: p.label })]),
-        el('h3', { text: p.title }),
-        el('p', { text: (SOLVED_LABEL[p.status] || 'By') + ' ' + p.history.solved_by })
-      ]));
-    });
-    if (scrollAbout) { var a = document.getElementById('about'); if (a) a.scrollIntoView(); } else window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }
   function route() {
     var parts = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
     var p = byId[parts[0]];
     if (p) {
-      open[p.set + '|' + p.topic] = true;
       var tab = TABS.some(function (t) { return t[0] === parts[1]; }) ? parts[1] : 'research';
       renderProblem(p, tab);
       window.scrollTo(0, 0);
     } else {
-      renderHome(parts[0] === 'about');
+      renderHome();
     }
     renderTree(p || null);
-    openNav(false);
   }
   window.addEventListener('hashchange', route);
   route();

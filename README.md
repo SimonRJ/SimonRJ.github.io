@@ -28,7 +28,7 @@ Select any status in either directory to open the sources. The [open list](https
 
 ## Maintenance
 
-The home page is a problem library. A sidebar lists every problem by collection and topic, and each problem opens at `#opac-038`, `#stanley-22` and so on, with tabs for Research, Overview, Status and Cite (`#opac-038/status`). Every problem shows the same four research slots in the same order: explainer video, interactive explainer, Lean proof and solution paper. Missing slots stay in place and say Planned or Not solved yet. Each problem also shows who first posed it and who solved it, with years.
+The home page, titled OPAC and Stanley Problems, lists every problem in order: OPAC-001 to OPAC-038, then Stanley-01 to Stanley-25. On wide screens a sidebar repeats the list with a search box. Each problem opens at `#opac-038`, `#stanley-22` and so on, with tabs for Research, Overview, Status and Cite (`#opac-038/status`). Every problem shows the same four research slots in the same order: explainer video, interactive explainer, Lean proof and solution paper. Missing slots stay in place and say Planned or Not solved yet. Each problem also shows who first posed it and who solved it, with years.
 
 The home page reads `assets/problems.js`, which `python3 research/tools/build_site.py` builds from three files:
 
