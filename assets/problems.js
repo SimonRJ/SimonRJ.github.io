@@ -2155,10 +2155,10 @@ window.PROBLEMS = [
 "state": "available"
 },
 {
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
+"title": "Localized Greene theorem in Lean 4",
+"meta": "Lean 4 project · builds on OPAC-022",
+"href": "https://github.com/SimonRJ/opac-021",
+"state": "available",
 "kind": "lean",
 "also": []
 },
@@ -2266,10 +2266,10 @@ window.PROBLEMS = [
 "state": "available"
 },
 {
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
+"title": "Localized Greene–Kleitman invariants in Lean 4",
+"meta": "Lean 4 project · 14 modules",
+"href": "https://github.com/SimonRJ/opac-022",
+"state": "available",
 "kind": "lean",
 "also": []
 },
@@ -6562,10 +6562,10 @@ window.PROBLEMS = [
 "state": "available"
 },
 {
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
+"title": "Stanley-24 in Lean 4",
+"meta": "Lean 4 project · 4 modules",
+"href": "https://github.com/SimonRJ/stanley-24",
+"state": "available",
 "kind": "lean",
 "also": []
 },
