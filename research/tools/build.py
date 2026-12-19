@@ -79,8 +79,14 @@ def card(row, project):
     if question:
         lines += [f"> {question}", ""]
 
+    solved_years = " · ".join(x for x in [
+        f"{row['Year solved/disproved (preprint)']} (preprint)" if row.get("Year solved/disproved (preprint)") else "",
+        f"{row['Year solved/disproved (journal)']} (journal)" if row.get("Year solved/disproved (journal)") else "",
+    ] if x)
     facts = [
         ("Mathematical status", f"{row['Mathematical status']} (reviewed {nice_date(row['Review date'])})"),
+        ("Year posed (earliest)", row.get("Year posed (earliest)", "")),
+        ("Year solved/disproved", solved_years),
         ("Lean 4 in this project", row["Lean 4 status in this project"]),
         ("Introduction", " · ".join(x for x in [link("Problem page", row["Introduction"]),
                                                   link("Film", row["Film"])] if x)),

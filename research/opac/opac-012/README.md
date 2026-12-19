@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 17 December 2026) |
+| Year posed (earliest) | 2017-07-25 |
+| Year solved/disproved | 2026-09 (preprint) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-012.html) · [Film](https://simonrj.github.io/problems/films/opac-012.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/) |
@@ -16,7 +18,7 @@
 
 ## Status
 
-Every coefficient is a nonnegative integer for every n. David Anderson’s project proves the Lewis–Morales conjecture for this sum and gives a sharp bound for a larger family. The polynomial proof is available in Lean 4.
+Every coefficient is a nonnegative integer for every n. David Anderson’s project proves the Lewis–Morales conjecture for this sum and gives a sharp bound for a larger family. The polynomial proof is available in Lean 4. The solution is currently preprint/manuscript only, not journal-published.
 
 Sources: [hexagonmath.org](https://hexagonmath.org/2609.00140v1) · [github.com/pseudoeffective/opac012](https://github.com/pseudoeffective/opac012) · [github.com/pseudoeffective/opac012](https://github.com/pseudoeffective/opac012/blob/689ba1e6371aab24fd280962a77f1b233d09f937/lean/OPAC012/Main.lean) · [github.com/pseudoeffective/opac012](https://github.com/pseudoeffective/opac012/blob/689ba1e6371aab24fd280962a77f1b233d09f937/lean/OPAC012/Sharpness.lean) · [github.com/pseudoeffective/opac012](https://github.com/pseudoeffective/opac012/actions/runs/36504317982/job/109202174310) · [arXiv 1707.08192](https://arxiv.org/abs/1707.08192) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/)
 

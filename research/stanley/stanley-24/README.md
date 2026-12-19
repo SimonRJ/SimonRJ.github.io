@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 16 December 2026) |
+| Year posed (earliest) | 1999 print; 1997 conf |
+| Year solved/disproved | 2010-10-13 (preprint) · 2011 (journal) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-24.html) · [Film](https://simonrj.github.io/problems/films/stanley-24.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=26) |

@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 16 December 2026) |
+| Year posed (earliest) | 2019-11-24 |
+| Year solved/disproved | 2021-01-26 (preprint) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-022.html) · [Film](https://simonrj.github.io/problems/films/opac-022.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/) |
@@ -16,7 +18,7 @@
 
 ## Status
 
-Frank Lu’s Theorem 2.1 defines a common generalisation for partially ordered sets with extra ordering data. It recovers both the permutation scores and classical Greene–Kleitman duality.
+Frank Lu’s Theorem 2.1 defines a common generalisation for partially ordered sets with extra ordering data. It recovers both the permutation scores and classical Greene–Kleitman duality. The solution is currently preprint/manuscript only, not journal-published.
 
 Sources: [arXiv 2101.11078](https://arxiv.org/abs/2101.11078) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/)
 

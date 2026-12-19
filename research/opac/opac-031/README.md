@@ -9,6 +9,7 @@
 | | |
 | --- | --- |
 | Mathematical status | Open · partial (reviewed 16 December 2026) |
+| Year posed (earliest) | 2020-01-26; Delta 2019 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-031.html) · [Film](https://simonrj.github.io/problems/films/opac-031.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/) |
