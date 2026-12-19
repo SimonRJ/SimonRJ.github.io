@@ -39,7 +39,7 @@ The home page reads `assets/problems.js`, which `python3 research/tools/build_si
 
 The footer on every view explains how to cite the website itself and carries a short note on accuracy.
 
-Update the individual page, the list in problems/index.html and the register together, then run `python3 research/tools/build.py` to refresh the research cards and `python3 research/tools/build_site.py` to refresh the home page. Keep previous links stable. The home page uses assets/workspace.css and assets/workspace.js; the individual problem pages still use assets/site.js. Citation metadata lives in catalogue.js. Use a DOI only for the exact work and version it identifies.
+Update the individual page, the list in problems/index.html and the register together, then run `python3 research/tools/build.py` to refresh the research cards and `python3 research/tools/build_site.py` to refresh the home page. Keep previous links stable. The home page uses assets/workspace.css and assets/workspace.js; the individual problem pages use assets/site.css with assets/theme.css on top, which gives them the same fonts, colours and footer as the home page. Citation metadata lives in catalogue.js. Use a DOI only for the exact work and version it identifies.
 
 The lecture uses a local HLS playlist and 42 fragmented MP4 segments. The Download MP4 button in opac-038/lecture.html assembles the original 79,039,015 bytes on demand from eleven sequential parts. Its SHA-256 is 2475e929f16b62765f09db1c795b97818c064a9e5ba9a49c15439e614e25a4de. For a new film, update the media folder and metadata in stream.js together, including the codec, checksum and byte counts. Also update the poster, timed transcript, chapter file and subtitles.
 
