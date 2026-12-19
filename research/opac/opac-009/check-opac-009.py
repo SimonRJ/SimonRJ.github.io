@@ -1,8 +1,8 @@
 """Check White's two-row classification for total degrees 1 through 13.
 
-Run with Python 3.10+ and SciPy installed: python check-opac-009.py
+Run with Python 3.10+ and SciPy installed: python research/opac/opac-009/check-opac-009.py
 This independent finite calculation accompanies the OPAC-009 page at
-https://simonrj.github.io/problems/opac-009.html. The general argument
+https://simonrj.github.io/#opac-009. The general argument
 is in https://github.com/pseudoeffective/opac009.
 
 Each partition is (a,b), with b=0 for a singleton. Products are sorted

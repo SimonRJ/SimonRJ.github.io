@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · OPAC and Stanley Problems</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>
+// Old addresses from the previous site go to the matching problem.
+(function () {
+  var p = location.pathname.toLowerCase(), m;
+  var to = null;
+  if ((m = p.match(/\/problems\/(opac-\d{3}|stanley-\d{2})(\.html)?\/?$/))) to = '/#' + m[1];
+  else if ((m = p.match(/\/problems\/(?:films|posters)\/(opac-\d{3}|stanley-\d{2})\./))) to = '/#' + m[1];
+  else if (/\/problems\/stanley22\//.test(p)) to = '/#stanley-22';
+  else if (/\/problems\/stanley05\//.test(p)) to = '/#stanley-05';
+  else if (/\/problems\/stanley20\//.test(p)) to = '/#stanley-20';
+  else if (/\/opac-038\//.test(p)) to = '/#opac-038';
+  else if (/\/problems\/?(index\.html)?$/.test(p) || /\/index\.html$/.test(p)) to = '/';
+  if (to) location.replace(to);
+})();
+</script>
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("/assets/fonts/bricolage-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f7f6f2; color: #14161a; font: 17px/1.55 Inter, system-ui, sans-serif; }
+  main { max-width: 32rem; padding: 2rem; text-align: center; }
+  h1 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 2.2rem; line-height: 1.1; margin: 0 0 .6rem; }
+  a { color: #14161a; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <p>This address isn’t part of the site. <a href="/">See all the OPAC and Stanley problems</a>.</p>
+</main>
+</body>
+</html>

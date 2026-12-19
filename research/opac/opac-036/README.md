@@ -12,7 +12,7 @@
 | Year posed (earliest) | 2022-08-02 |
 | Year solved/disproved | announced 2023-2024 (preprint) |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-036.html) · [Film](https://simonrj.github.io/problems/films/opac-036.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-036) · [Film](https://simonrj.github.io/problems/videos/opac-036-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2022/08/02/the-dedekind-macneille-completion-of-type-b-bruhat-order/) |
 | Field guide | October 2026, page 42 (assessment: Partial progress) |
 

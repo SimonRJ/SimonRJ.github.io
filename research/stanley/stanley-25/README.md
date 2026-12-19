@@ -12,7 +12,7 @@
 | Year posed (earliest) | 1968-1976 parts |
 | Year solved/disproved | 2015-11 AHK; 2026-07 disproofs c (preprint) · 2018 Annals a/b (journal) |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/stanley-25.html) · [Film](https://simonrj.github.io/problems/films/stanley-25.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#stanley-25) · [Film](https://simonrj.github.io/problems/videos/stanley-25-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=26) |
 | Field guide | October 2026, page 70 (assessment: Resolved (mostly yes)) |
 

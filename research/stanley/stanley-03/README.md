@@ -11,7 +11,7 @@
 | Mathematical status | Open (reviewed 16 December 2026) |
 | Year posed (earliest) | 1989 |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/stanley-03.html) · [Film](https://simonrj.github.io/problems/films/stanley-03.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#stanley-03) · [Film](https://simonrj.github.io/problems/videos/stanley-03-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=5) |
 | Field guide | October 2026, page 48 (assessment: Open) |
 

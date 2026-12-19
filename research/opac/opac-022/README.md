@@ -12,7 +12,7 @@
 | Year posed (earliest) | 2019-11-24 |
 | Year solved/disproved | 2021-01-26 (preprint) |
 | Lean 4 in this project | Published Lean formalisation |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-022.html) · [Film](https://simonrj.github.io/problems/films/opac-022.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-022) · [Film](https://simonrj.github.io/problems/videos/opac-022-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/) |
 | Field guide | October 2026, page 28 (assessment: Essentially resolved) |
 | Proof repository | [github.com/SimonRJ/opac-022](https://github.com/SimonRJ/opac-022) |

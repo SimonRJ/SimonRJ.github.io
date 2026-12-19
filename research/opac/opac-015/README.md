@@ -11,7 +11,7 @@
 | Mathematical status | Open (reviewed 16 December 2026) |
 | Year posed (earliest) | 2019 ask; identity 1993 |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-015.html) · [Film](https://simonrj.github.io/problems/films/opac-015.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-015) · [Film](https://simonrj.github.io/problems/videos/opac-015-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/) |
 | Field guide | October 2026, page 21 (assessment: Open) |
 

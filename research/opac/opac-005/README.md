@@ -13,7 +13,7 @@
 | Year solved/disproved | 2026-10-20 (preprint) |
 | Lean 4 in this project | Published Lean formalisation |
 | Proof repository | [github.com/SimonRJ/opac-005](https://github.com/SimonRJ/opac-005) |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-005.html) · [Film](https://simonrj.github.io/problems/films/opac-005.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-005) · [Film](https://simonrj.github.io/problems/videos/opac-005-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/02/rankcrank/) |
 | Field guide | October 2026, page 11 (assessment: Partial progress) |
 

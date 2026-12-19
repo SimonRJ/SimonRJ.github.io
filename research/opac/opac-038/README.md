@@ -12,7 +12,7 @@
 | Year posed (earliest) | 2022-04-22 Sam Hopkins MathOverflow Q420865; OPAC blog 2025-05-02 |
 | Year solved/disproved | 2026-12 Zenodo (preprint) |
 | Lean 4 in this project | Proof published with replay log |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-038.html) · [Film](https://simonrj.github.io/opac-038/explainer.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-038) · [Film](https://simonrj.github.io/problems/videos/opac-038-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/) |
 | Field guide | October 2026, page 44 (assessment: Partial progress) |
 | Preprint | [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) |
@@ -32,6 +32,6 @@ A disproof by blocks of equal parts (Theorem A), with paper, slides, film and a 
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Paper and LaTeX source, Lean 4 project, verification audit, slides and film
 - **Separate repository:** [github.com/SimonRJ/opac-038](https://github.com/SimonRJ/opac-038) (mirrored here at commit `50cb30a5f82f`)
-- **Website materials:** [opac-038/](../../../opac-038/)
+- **Website materials:** [OPAC-038 on the website](https://simonrj.github.io/#opac-038)
 
 The separate repository and the Zenodo record remain the citable release. The lecture site stays at /opac-038/ so its links do not change.

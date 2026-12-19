@@ -12,7 +12,7 @@
 | Year posed (earliest) | 2019-05-04 |
 | Year solved/disproved | 2021 (preprint) · 2022 (journal) |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-003.html) · [Film](https://simonrj.github.io/problems/films/opac-003.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-003) · [Film](https://simonrj.github.io/problems/videos/opac-003-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/02/rankcrank/) |
 | Field guide | October 2026, page 9 (assessment: Solved) |
 

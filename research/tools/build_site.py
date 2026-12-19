@@ -53,7 +53,7 @@ def main():
     for row in rows:
         pid = row["Problem"]
         key, label = STATUS[row["Mathematical status"]]
-        page = "problems/" + pid.lower() + ".html"
+        page = "#" + pid.lower()
         m = materials.get(pid, {})
         solved = key not in ("open", "partial")
         slots = [
@@ -67,7 +67,7 @@ def main():
         if row["Lean 4 status in this project"] != "Planned" and not m.get("lean"):
             # A Lean project recorded in the register but not yet in materials.json.
             slots[0] = slot("lean", {"title": "Lean 4 formalisation", "meta": row["Lean 4 status in this project"],
-                                     "href": row["Proof repository"] or page + "#proof", "state": "available"}, {})
+                                     "href": row["Proof repository"], "state": "available"}, {})
         if solved and not m.get("paper"):
             raise SystemExit(pid + " is marked solved but has no paper in problems/materials.json")
         # The research area shows only what exists: a Lean proof and a solution paper.

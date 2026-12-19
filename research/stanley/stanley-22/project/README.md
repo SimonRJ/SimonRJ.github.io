@@ -2,7 +2,7 @@
 
 Part of [Simon Watts’s programme in algebraic combinatorics](https://simonrj.github.io/problems/). This project formalises **two published counterexamples** to [Richard Stanley’s Problem 22](https://math.mit.edu/~rstan/papers/problems.pdf) in Lean 4.19.0.
 
-[Illustrated note](paper/main.pdf) · [Film and interactive example](https://simonrj.github.io/problems/stanley-22.html) · [Lean theorem](lean/Stable.lean) · [Verification log](lean/kernel-replay.txt) · [Independent Python check](checks/verify.py)
+[Illustrated note](paper/main.pdf) · [Film and interactive example](https://simonrj.github.io/#stanley-22) · [Lean theorem](lean/Stable.lean) · [Verification log](lean/kernel-replay.txt) · [Independent Python check](checks/verify.py)
 
 ## Why a count can give a negative number
 

@@ -12,7 +12,7 @@
 | Year posed (earliest) | 2017-07-25 |
 | Year solved/disproved | 2026-09 (preprint) |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-012.html) · [Film](https://simonrj.github.io/problems/films/opac-012.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-012) · [Film](https://simonrj.github.io/problems/videos/opac-012-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/) |
 | Field guide | October 2026, page 18 (assessment: Open) |
 

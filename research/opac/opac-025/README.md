@@ -11,7 +11,7 @@
 | Mathematical status | Open (reviewed 16 December 2026) |
 | Year posed (earliest) | <=2012-11-30 |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-025.html) · [Film](https://simonrj.github.io/problems/films/opac-025.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-025) · [Film](https://simonrj.github.io/problems/videos/opac-025-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/12/15/from-schensted-to-polya/) |
 | Field guide | October 2026, page 31 (assessment: Open) |
 

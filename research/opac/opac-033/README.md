@@ -11,7 +11,7 @@
 | Mathematical status | Open · partial (reviewed 16 December 2026) |
 | Year posed (earliest) | 2021-01-10; work 2018-2020 |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-033.html) · [Film](https://simonrj.github.io/problems/films/opac-033.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-033) · [Film](https://simonrj.github.io/problems/videos/opac-033-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/) |
 | Field guide | October 2026, page 39 (assessment: Partial progress) |
 
