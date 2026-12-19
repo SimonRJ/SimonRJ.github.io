@@ -8,10 +8,11 @@
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 19 December 2026) |
 | Year posed (earliest) | 2019-05-04 |
 | Year solved/disproved | 2026-10-20 (preprint) |
-| Lean 4 in this project | Planned |
+| Lean 4 in this project | Published Lean formalisation |
+| Proof repository | [github.com/SimonRJ/opac-005](https://github.com/SimonRJ/opac-005) |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-005.html) · [Film](https://simonrj.github.io/problems/films/opac-005.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/02/rankcrank/) |
 | Field guide | October 2026, page 11 (assessment: Partial progress) |
@@ -20,8 +21,16 @@
 
 Huan Xiong’s October 2026 preprint proves nonnegativity for every fixed BG-rank. Summing over those ranks gives the unrestricted result.
 
-Sources: [arXiv 2610.28186](https://arxiv.org/abs/2610.28186)
+Sources: [arXiv 2610.28186](https://arxiv.org/abs/2610.28186) · [github.com/SimonRJ/opac-005](https://github.com/SimonRJ/opac-005)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+Lean 4 formalisation of OPAC-005 following Xiong (arXiv:2610.28186, §§2–4): for partitions of 5n+4, the five-core crank polynomial divided by [5]_z = 1+z+z²+z³+z⁴ has coefficientwise nonnegative quotient, both at each fixed BG-rank and unrestricted. The exact integer crank lift cc = 1 + 2(R₀−R₄) + R₁−R₃ is used.
+
+- **Start here:** [project/README.md](project/README.md)
+- **Contents:** Lean 4 project (10 modules, ~6,550 lines, Mathlib v4.37.1), README, axiom check
+- **Source:** Written by Muse (Meta), 19 December 2026
+- **Separate repository:** [github.com/SimonRJ/opac-005](https://github.com/SimonRJ/opac-005) (mirrored here at commit `2fc91c22ba78`)
+- **Automatic check:** Clean `lake build` (6,697 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
+
+The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges). A claimed external formalisation (google-deepmind/formal-papers-2026) was audited statically but not built or copied; this development is de novo.
