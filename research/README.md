@@ -6,7 +6,7 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 
 **Mathematical status:** 26 solved · 5 disproved · 1 announced · 1 proof proposed · 7 open with partial results · 23 open (from [`problems/register.csv`](../problems/register.csv)).
 
-**Folders with project files:** [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-009](opac/opac-009/), [OPAC-016](opac/opac-016/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/).
+**Folders with project files:** [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-009](opac/opac-009/), [OPAC-016](opac/opac-016/), [OPAC-021](opac/opac-021/), [OPAC-022](opac/opac-022/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/).
 
 ## OPAC problems
 
@@ -32,8 +32,8 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 | [OPAC-018](opac/opac-018/) | How wide can a shadow get? | Geometry & algebra | Solved | Planned |  |
 | [OPAC-019](opac/opac-019/) | Predicting the biggest stretch | Geometry & algebra | Open | Planned |  |
 | [OPAC-020](opac/opac-020/) | What remains when only shuffles count? | Symmetric functions | Open · partial | Planned |  |
-| [OPAC-021](opac/opac-021/) | Two ways to score a shuffle | Discrete dynamics | Solved | Planned |  |
-| [OPAC-022](opac/opac-022/) | From shuffles to partial orders | Discrete dynamics | Solved | Planned |  |
+| [OPAC-021](opac/opac-021/) | Two ways to score a shuffle | Discrete dynamics | Solved | Published Lean formalisation | Project files |
+| [OPAC-022](opac/opac-022/) | From shuffles to partial orders | Discrete dynamics | Solved | Published Lean formalisation | Project files |
 | [OPAC-023](opac/opac-023/) | Where should a word have a descent? | Symmetric functions | Open | Planned |  |
 | [OPAC-024](opac/opac-024/) | Which tableaux survive a symmetry test? | Permutations & tableaux | Open | Planned |  |
 | [OPAC-025](opac/opac-025/) | Can two grids describe a necklace? | Permutations & tableaux | Open | Planned |  |
