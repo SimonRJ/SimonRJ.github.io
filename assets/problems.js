@@ -3907,8 +3907,13 @@ window.PROBLEMS = [
 "meta": "arXiv preprint · 2004",
 "href": "https://arxiv.org/abs/math/0408312",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Read the paper, explained",
+"href": "read/stanley-20.html"
+}
+],
+"kind": "paper"
 }
 ],
 "statement": {
