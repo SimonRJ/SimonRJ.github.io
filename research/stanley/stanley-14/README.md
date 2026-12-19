@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 16 December 2026) |
+| Year posed (earliest) | 1997/1999 |
+| Year solved/disproved | 2006-07 GH; Assaf 2010 (preprint) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-14.html) · [Film](https://simonrj.github.io/problems/films/stanley-14.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=18) |
@@ -16,7 +18,7 @@
 
 ## Status
 
-Haglund, Haiman and Loehr gave a combinatorial proof of LLT symmetry. Grojnowski and Haiman proved Schur positivity for all LLT polynomials.
+Assaf gave a combinatorial proof of LLT symmetry (2010); Haglund, Haiman and Loehr had earlier used the symmetry. Grojnowski and Haiman proved Schur positivity for all LLT polynomials (unpublished, 2006/07).
 
 Sources: [arxiv.org](https://arxiv.org/pdf/math/0409538#page=24) · [math.berkeley.edu](https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf)
 

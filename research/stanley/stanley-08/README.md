@@ -9,6 +9,7 @@
 | | |
 | --- | --- |
 | Mathematical status | Open (reviewed 16 December 2026) |
+| Year posed (earliest) | 1994/1996 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-08.html) · [Film](https://simonrj.github.io/problems/films/stanley-08.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=10) |

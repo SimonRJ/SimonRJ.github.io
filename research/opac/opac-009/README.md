@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 17 December 2026) |
+| Year posed (earliest) | 2009-03-16 |
+| Year solved/disproved | unknown (preprint) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-009.html) · [Film](https://simonrj.github.io/problems/films/opac-009.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/) |

@@ -9,6 +9,7 @@
 | | |
 | --- | --- |
 | Mathematical status | Open (reviewed 16 December 2026) |
+| Year posed (earliest) | 2019-12-29 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-028.html) · [Film](https://simonrj.github.io/problems/films/opac-028.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/) |

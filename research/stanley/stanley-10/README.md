@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Open (reviewed 16 December 2026) |
+| Year posed (earliest) | 1938; positive form 1979-1999 |
+| Year solved/disproved | 2026-12-16 claim (preprint) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-10.html) · [Film](https://simonrj.github.io/problems/films/stanley-10.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=14) |

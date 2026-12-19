@@ -9,6 +9,7 @@
 | | |
 | --- | --- |
 | Mathematical status | Open (reviewed 16 December 2026) |
+| Year posed (earliest) | 2020-01-12; antecedents 2005-2019 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-029.html) · [Film](https://simonrj.github.io/problems/films/opac-029.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/) |

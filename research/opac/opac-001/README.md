@@ -9,6 +9,7 @@
 | | |
 | --- | --- |
 | Mathematical status | Open (reviewed 16 December 2026) |
+| Year posed (earliest) | 1944 antecedent; explicit by 2002; 5/7-cycle 2019 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-001.html) · [Film](https://simonrj.github.io/problems/films/opac-001.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/02/rankcrank/) |

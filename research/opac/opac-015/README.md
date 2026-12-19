@@ -9,6 +9,7 @@
 | | |
 | --- | --- |
 | Mathematical status | Open (reviewed 16 December 2026) |
+| Year posed (earliest) | 2019 ask; identity 1993 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-015.html) · [Film](https://simonrj.github.io/problems/films/opac-015.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/) |
@@ -16,7 +17,7 @@
 
 ## Status
 
-Gessel and Reutenauer proved the counting identity. A bijection preserving descents for every cycle type and its cyclic analogue remain open.
+Gessel and Reutenauer proved the counting identity in 1993. A bijection preserving descents for every cycle type and its cyclic analogue remain open.
 
 Sources: [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/) · [arXiv 1909.04460](https://arxiv.org/abs/1909.04460)
 

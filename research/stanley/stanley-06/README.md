@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Disproved (reviewed 19 December 2026) |
+| Year posed (earliest) | 1979 |
+| Year solved/disproved | 2015-04-16 (preprint) · 2016 (journal) |
 | Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-06.html) · [Film](https://simonrj.github.io/problems/films/stanley-06.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=7) |

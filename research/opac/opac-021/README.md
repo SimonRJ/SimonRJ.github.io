@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 16 December 2026) |
+| Year posed (earliest) | 2019-11-24 |
+| Year solved/disproved | 2021-01-26 (preprint) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-021.html) · [Film](https://simonrj.github.io/problems/films/opac-021.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/) |
@@ -16,7 +18,7 @@
 
 ## Status
 
-Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system.
+Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system. The solution is currently preprint/manuscript only, not journal-published.
 
 Sources: [arXiv 2101.11078](https://arxiv.org/pdf/2101.11078#page=17) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/)
 

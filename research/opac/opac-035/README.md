@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 18 December 2026) |
+| Year posed (earliest) | 2021-01-10 |
+| Year solved/disproved | 2023-05-26 (preprint) · 2024 (journal) |
 | Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-035.html) · [Film](https://simonrj.github.io/problems/films/opac-035.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/) |
