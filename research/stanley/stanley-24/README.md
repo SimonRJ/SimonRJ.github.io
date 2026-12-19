@@ -8,20 +8,29 @@
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 19 December 2026) |
 | Year posed (earliest) | 1999 print; 1997 conf |
 | Year solved/disproved | 2010-10-13 (preprint) · 2011 (journal) |
-| Lean 4 in this project | Planned |
+| Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-24.html) · [Film](https://simonrj.github.io/problems/films/stanley-24.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=26) |
 | Field guide | October 2026, page 69 (assessment: Solved) |
+| Proof repository | [github.com/SimonRJ/stanley-24](https://github.com/SimonRJ/stanley-24) |
 
 ## Status
 
 Brändén, Haglund, Visontai and Wagner proved the real-rootedness claim for monotone columns. Reversing the rows interchanges increasing and decreasing columns without changing the permanent.
 
-Sources: [arXiv 1010.2565](https://arxiv.org/abs/1010.2565)
+Sources: [arXiv 1010.2565](https://arxiv.org/abs/1010.2565) · [github.com/SimonRJ/stanley-24](https://github.com/SimonRJ/stanley-24)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+Lean 4 formalisation of Stanley Problem 24 (Haglund–Ono–Wagner monotone column permanent conjecture) and the Brändén–Haglund–Visontai–Wagner multivariate real-stability strengthening: for a real matrix with weakly monotone columns, per(zⱼ + aᵢⱼ) is real stable, and per(xJ + A) splits over ℝ with leading coefficient n!. An independent formalisation exists in Per Alexandersson's RealRooted repository; this development does not reuse that code.
+
+- **Start here:** [project/README.md](project/README.md)
+- **Contents:** Lean 4 project (4 modules, ~2,100 lines, Mathlib v4.37.1), README, axiom check
+- **Source:** Written by Muse (Meta), 19 December 2026
+- **Separate repository:** [github.com/SimonRJ/stanley-24](https://github.com/SimonRJ/stanley-24) (mirrored here at commit `228609ac5c42`)
+- **Automatic check:** Clean `lake build` (7,373 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), no `sorry`/`admit`/`native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
+
+The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).
