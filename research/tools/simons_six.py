@@ -24,7 +24,7 @@ def save(url,title,summary,main,lab=False):
     if lab:script=f'''<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script defer src="/assets/katex/katex.min.js"></script><script defer src="/assets/katex/contrib/auto-render.min.js"></script>
 <script defer src="{ref('simons-six/lab.js')}"></script>'''
-    meta=json.dumps({'@context':'https://schema.org','@type':'WebPage' if lab else 'CollectionPage','name':title,'url':base+url,'description':summary,'isPartOf':{'@type':'WebSite','name':'Combinatorics Library','url':base+'/'},'dateModified':'2026-12-21'},ensure_ascii=False)
+    meta=json.dumps({'@context':'https://schema.org','@type':'WebPage' if lab else 'CollectionPage','name':title,'url':base+url,'description':summary,'isPartOf':{'@type':'WebSite','name':'Combinatorics Library','url':base+'/'},'dateModified':'2026-12-23'},ensure_ascii=False)
     out=root/url[1:]/'index.html'
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(f'''<!doctype html>
@@ -38,12 +38,45 @@ def save(url,title,summary,main,lab=False):
 <script type="application/ld+json">{meta}</script>
 <link rel="icon" href="/assets/mark.svg"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Research updates">
 <link rel="stylesheet" href="{ref('assets/library-nav.css')}"><link rel="stylesheet" href="{ref('simons-six/six.css')}">
-<script defer src="{ref('assets/library-nav.js')}"></script>{script}
+<script defer src="{ref('assets/library-nav.js')}"></script><script defer src="{ref('simons-six/cite.js')}"></script>{script}
 </head><body data-view="six"><a class="skip" href="#main">Skip to content</a>
 <header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="{home}">Simon’s Six</a></div></header>
 <main id="main" tabindex="-1">{main}</main>
 <footer>{link(home,'Simon’s Six')}{link(review,'Literature review')}{link('/simon-watts/','Simon Watts')}{link('/problems/','Problem catalogue')}</footer>
 </body></html>''')
+# Citations. The commit holds the statements as posted, so later edits cannot change what was cited.
+FIXED='https://github.com/SimonRJ/SimonRJ.github.io/blob/8251596a8919c7560f7caa7a9df137c5369c5242/simons-six/'
+SET='Simon’s Six: Six conjectures in combinatorics'
+def key(i):return f'Watts2026SS{i+1:02d}'
+def cite_text(i,r):
+    return f"S. Watts, “{r['title']},” Problem SS-{i+1:02d} in {SET}, Combinatorics Library, 21 December 2026. {base}{path(r)}"
+def cite_bib(i,r):
+    return f"""@misc{{{key(i)},
+  author       = {{Watts, Simon}},
+  title        = {{{r['title'].replace('Latin','{Latin}').replace('The Price of Repetition','{The Price of Repetition}')}}},
+  howpublished = {{Problem SS-{i+1:02d} in \\emph{{Simon's Six: Six conjectures in combinatorics}}, Combinatorics Library, \\url{{{base}{path(r)}}}}},
+  year         = {{2026}},
+  note         = {{Conjecture posted 21 December 2026}}
+}}"""
+SET_TEXT=f'S. Watts, {SET}, Combinatorics Library, 21 December 2026. {base}{home}'
+SET_BIB=f"""@misc{{Watts2026SimonsSix,
+  author       = {{Watts, Simon}},
+  title        = {{{{Simon's Six: Six conjectures in combinatorics}}}},
+  howpublished = {{Combinatorics Library, \\url{{{base}{home}}}}},
+  year         = {{2026}},
+  note         = {{Posted 21 December 2026}}
+}}"""
+def copy(target,label):
+    return f'<button hidden type="button" data-copy="{target}">{label}</button>'
+def cite_section(i,r):
+    sid=f'SS-{i+1:02d}'
+    return f'''<section id="cite"><div class="id">Cite {sid}</div><h2>Solved it, or using it?</h2>
+<p>Copy one of these so readers can find the exact problem.</p>
+<h3>Reference</h3><pre id="cite-text">{e(cite_text(i,r))}</pre>{copy('cite-text','Copy reference')}
+<h3>BibTeX</h3><pre id="cite-bib">{e(cite_bib(i,r))}</pre>{copy('cite-bib','Copy BibTeX')}
+<h3>A sentence for your paper</h3><pre id="cite-line">We prove the conjecture ``{r['title']}'' posed by Watts (Problem {sid} of Simon's Six)~\\cite{{{key(i)}}}.</pre>{copy('cite-line','Copy sentence')}
+<p>Change “prove” to “disprove” if you found a counterexample. Give the title as well as the number. Please also cite the {link('#references','earlier work')} that the problem builds on.</p>
+<p>The {link(FIXED+r['slug']+'/index.html','fixed copy of this page')} keeps the wording as it stood on 23 December 2026.</p></section>'''
 def tab(rows):
     return '<table>'+''.join('<tr>'+''.join(f'<th scope="col">{v}</th>' if not i else f'<td>{v}</td>' for v in row)+'</tr>' for i,row in enumerate(rows))+'</table>'
 def build():
@@ -80,7 +113,7 @@ def build():
         body=f'''<nav class="crumbs" aria-label="Section">{link(home,'← Simon’s Six')}<span>Problem {i+1} of 6</span></nav>
 <div class="feature"><article><div class="id">{sid} · {r['topic']}</div><h1>{title}</h1>
 <p class="lead">{r['question']}</p><p>{r['intro']}</p><p>{r['tryit']}</p>
-<div class="links"><a class="primary" href="#statement">Read the conjecture ↓</a>{link('#evidence','Evidence')}{link('#references','Prior work')}</div></article>
+<div class="links"><a class="primary" href="#statement">Read the conjecture ↓</a>{link('#evidence','Evidence')}{link('#references','Prior work')}{link('#cite','Cite')}</div></article>
 <figure id="lab" data-index="{i}" aria-labelledby="example"><figcaption><span id="example" class="kicker">{r['label']}</span><span id="counter"></span></figcaption>
 <div id="scene">{art}</div><div id="feedback" aria-live="polite" aria-atomic="true"><strong id="result">{answer}</strong><span id="caption">{caption}</span></div>
 <div id="controls" hidden>{toggles}<select id="variant" aria-label="Choose example">{opt}</select>
@@ -93,19 +126,24 @@ def build():
 <button hidden id="copy">Copy LaTeX</button>
 <section id="evidence"><h2>{r['evidence']}</h2><p>{r['introdata']}</p>{tab(r['table'])}
 <p class="links">{logs}{link(archive,'Code and research notes ↓')}</p></section>
-{explanation}<section><h2>Where to start</h2><p>{r['attack']}</p><p>Have a proof, a counterexample or an earlier reference? Include {sid} and enough detail to check your argument in a {link('https://github.com/SimonRJ/SimonRJ.github.io/issues','GitHub issue')}.</p></section></div>
+{explanation}<section><h2>Where to start</h2><p>{r['attack']}</p><p>Have a proof, a counterexample or an earlier reference? Include {sid} and enough detail to check your argument in a {link('https://github.com/SimonRJ/SimonRJ.github.io/issues','GitHub issue')}.</p></section>{cite_section(i,r)}</div>
 <aside><div id="references"><div class="id">Literature · 21 December 2026</div><h3>What is already known?</h3><p>{r['scope']}</p>{references(r)}
 {link(review+'#'+r['slug'],'Review the search and its limits →')}</div>
 <div><h3>Research status</h3><p>Part of Simon Watts’s AI-assisted collection. No matching proof or counterexample was found in this review. Priority is unconfirmed. The experiments have no formal verification.</p>{link(*r['related'])}</div></aside></div>
 <nav class="crumbs" aria-label="Next problem">{link(home,'All six')}{link(path(nextone),nextone['title']+' →')}</nav>'''
         save(path(r),title+' · Simon’s Six',r['question']+' Explore an animated example, the mathematical statement and its antecedents.',body,True)
+    citelist=''.join(f'''<div class="citeone"><h3>SS-{i+1:02d} · {link(path(r),r['title'])}</h3><pre id="cite-{i+1}">{e(cite_text(i,r))}</pre><div class="copies">{copy(f'cite-{i+1}','Copy reference')}{copy(f'bib-{i+1}','Copy BibTeX')}</div><pre id="bib-{i+1}" hidden>{e(cite_bib(i,r))}</pre></div>''' for i,r in enumerate(records))
+    (site/'simons-six.bib').write_text('\n\n'.join([*(cite_bib(i,r) for i,r in enumerate(records)),SET_BIB])+'\n')
     save(home,'Simon’s Six · Six conjectures in combinatorics','Six proposed combinatorics conjectures with animated examples, formal statements, reproducible experiments and a review of prior work.',f'''
 <section class="intro"><div><div class="id">Six conjectures in combinatorics</div><h1>Simon’s <em>Six</em></h1>
 <p class="by">{link('/simon-watts/','Simon Watts')} · 21 December 2026 · AI-assisted research</p></div>
 <div><p>How many gaps does it take to make impossible wallpaper repeat? Can the pieces of a tree tell you how it grew? Try a small example, then take on the general question.</p>
-<div class="links">{link(review,'Literature review →')}{link(archive,'Download experiments ↓')}</div></div></section>
+<div class="links">{link(review,'Literature review →')}{link(archive,'Download experiments ↓')}{link('#cite','Cite the problems')}</div></div></section>
 <div class="grid">{deck}</div>
-<section class="note"><h2>About the six</h2><p>These are proposed conjectures. Several extend earlier questions. Each page identifies the closest work found and separates finite checks from predictions. The review found no exact match for the six full statements, but cannot establish priority or rule out a proof elsewhere.</p><p>{link(review,'Read the source notes and search limits →')}</p></section>''')
+<section class="note"><h2>About the six</h2><p>These are proposed conjectures. Several extend earlier questions. Each page identifies the closest work found and separates finite checks from predictions. The review found no exact match for the six full statements, but cannot establish priority or rule out a proof elsewhere.</p><p>{link(review,'Read the source notes and search limits →')}</p></section>
+<section class="note" id="cite"><h2>Cite the problems</h2><p>If you solve or use one problem, cite that problem rather than the whole set.</p>{citelist}
+<h3>All six together</h3><pre id="cite-set">{e(SET_TEXT)}</pre><div class="copies">{copy('cite-set','Copy reference')}{copy('bib-set','Copy BibTeX')}</div><pre id="bib-set" hidden>{e(SET_BIB)}</pre>
+<p>{link(home+'simons-six.bib','Download every BibTeX entry ↓')}</p></section>''')
     save(review,'Literature review · Simon’s Six','Earlier results, search terms and remaining questions for six candidate conjectures in combinatorics.',f'''
 <article class="review"><nav class="crumbs">{link(home,'← Simon’s Six')}<span>21 December 2026</span></nav>
 <h1>Literature review</h1><p class="lead">What each conjecture adds to earlier work</p>

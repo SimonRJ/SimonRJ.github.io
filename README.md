@@ -98,6 +98,8 @@ python3 research/tools/build_site.py
 
 The second command renders static examples and rebuilds the experiment archive from simons-six/experiments. The third refreshes the sitemap and versioned links to shared navigation assets. Keep the priority notes and experiment limitations alongside the claims.
 
+Each problem page has a Cite section, built by the same script along with simons-six/simons-six.bib. Do not reuse a problem number for a different problem, because published papers may cite it. If a statement changes, add a dated note and keep the earlier wording available.
+
 ## Pictures and activities in the readers
 
 Every page in `read/` shows its pictures beside the passage they explain.
