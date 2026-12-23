@@ -109,7 +109,7 @@
 .lp-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
 .lp-files{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
 /* The file list scrolls on its own, so every file can be reached while the title and filter stay in view. */
-.lp-filelist{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 4px}
+.lp-filelist{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 4px}
 .lp-files>h3,.lp-files>input,.lp-files>.lp-files-toggle{flex:0 0 auto}
 .lp-files h3{font:700 13px var(--sans);margin:2px 4px 8px}
 .lp-files input{width:100%;min-height:36px;border:1px solid var(--line2);border-radius:8px;padding:0 10px;font-size:13px;margin-bottom:8px}
@@ -117,7 +117,8 @@
 .lp-file{display:flex;justify-content:space-between;gap:8px;width:100%;padding:6px 8px;border:0;border-radius:7px;background:none;text-align:left;cursor:pointer;font:500 12.5px var(--mono);color:var(--ink2)}
 .lp-file:hover{background:var(--soft)}
 .lp-file[aria-current=true]{background:var(--ink);color:#fff}
-.lp-file small{font:500 11px var(--sans);opacity:.6;white-space:nowrap}
+.lp-file small{font:500 11px var(--sans);opacity:.6;white-space:nowrap;flex-shrink:0}
+.lp-file>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lp-file .star{color:#ca8a04}
 .lp-files-toggle{display:none}
 .lp-external{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}

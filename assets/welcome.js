@@ -318,8 +318,8 @@
   }
   function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   function loadViewer(host) {
-    if (!document.querySelector('link[href^="assets/lean/viewer.css"]')) document.head.appendChild(el('link', { rel: 'stylesheet', href: 'assets/lean/viewer.css?v=20261220c' }));
-    var v = '?v=20261220c';
+    if (!document.querySelector('link[href^="assets/lean/viewer.css"]')) document.head.appendChild(el('link', { rel: 'stylesheet', href: 'assets/lean/viewer.css?v=20261220d' }));
+    var v = '?v=20261220d';
     var chain = window.LeanViewer ? Promise.resolve() : loadScript('assets/lean/catalog.js' + v).then(function () { return loadScript('assets/lean/guide.js' + v); }).then(function () { return loadScript('assets/lean/viewer.js' + v); });
     chain.then(function () {
       var proj = (window.LEAN_CATALOG || []).filter(function (p) { return p.slug === 'stanley-22'; })[0];
