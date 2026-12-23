@@ -1,0 +1,201 @@
+@title Seats without neighbours
+@tile Real zeros for graphs without a claw
+@video stanley-23-solution
+@kicker Stanley Problem 23 · Explained with a proof by Bencs · Claw-free graphs
+@lede Choose guests for a dinner so that no two of them are enemies. Count the possible groups by size and put the numbers into a polynomial. If nobody has three enemies who get along with each other, then all zeros of this polynomial are real numbers. Maria Chudnovsky and Paul Seymour proved this first. Here is a short later proof by Ferenc Bencs: put two groups on top of each other and swap colours.
+@by Ferenc Bencs
+@paper Ferenc Bencs, “Christoffel–Darboux type identities for independence polynomial”, version 1, 8 September 2014
+@source https://arxiv.org/abs/1409.2527v1
+@pdf https://arxiv.org/pdf/1409.2527v1
+@scope **What this page proves.** We prove all new identities of the paper and the theorem on claw-free graphs, with every step written out. The paper leaves out the proof of one corollary; we give it. For two older identities on matchings we only give the statement of the main one. One formula in the introduction of the paper has the wrong sign; we explain this in Section 4. Our program tested all identities with exact numbers on all 1,099 graphs with at most five numbered points and on 250 random larger graphs.
+@sym I(G,x) | The polynomial of the graph $G$: the coefficient of $x^k$ counts the independent sets with $k$ points.
+@sym G-u | The graph $G$ without the point $u$ and its lines.
+@sym N[H] | The points of $H$ together with all their neighbours.
+@sym H | A connected piece whose points can be painted with two colours. All lines of $G$ between its points belong to it.
+@sym a(H) | The number of points of $H$ with the first colour (the colour of $u$).
+@sym b(H) | The number of points of $H$ with the second colour.
+@sym \xi | A zero of the polynomial. The question is whether it is real.
+@sym \bar\xi | The mirror image of $\xi$: the sign of the imaginary part is changed.
+
+# 1. Groups without conflict | The question
+? Who can sit together? | A line means a conflict.
+Draw a point for each guest and a line between two guests who do not get along. A set of points without any line between them is called **independent**. The empty set also counts.
+? No conflicts inside | Other examples: radio masts that do not disturb each other, or jobs that can run at the same time.
+!choose | Find independent sets.
+? Tap points | The program says whether your set is independent, and it shows the polynomial.
+Let $a_k$ be the number of independent sets with $k$ points. We put these numbers into a polynomial:
+? One number for each size | $a_0=1$ for the empty set, and $a_1$ is the number of points.
+$$I(G,x)=a_0+a_1x+a_2x^2+a_3x^3+\cdots$$
+? The independence polynomial | For a path with five points one gets $1+5x+6x^2+x^3$.
+Where are its zeros? A positive number cannot be a zero, because all coefficients are positive. But the zeros can be complex numbers, points beside the number line. The smallest graph for which this happens is the **claw**: one point joined to three others that are not joined to each other. Its polynomial is $(1+x)^3+x=1+4x+3x^2+x^3$. It has only one real zero.
+? Three free ends | Without the centre: any of the three ends, $(1+x)^3$. With the centre: nobody else, $x$.
+!zeros | Zeros in the plane.
+? Choose a graph | Teal points are real zeros. Gold points come in mirror pairs.
+:: Theorem 1 (Chudnovsky and Seymour) | paper: Theorem 1.8
+? No claw, no complex zeros | Yahya Ould Hamidoune and Richard Stanley had asked this question.
+If no four points of $G$ form a claw, then all zeros of $I(G,x)$ are real.
+? “Form a claw” | This means: with all the lines that $G$ has between these four points.
+::
+The condition is easy to say with guests: nobody has three enemies who all get along with each other.
+? A local condition | One only has to look at each point and its neighbours. The conclusion is about the whole graph.
+:: Corollary 2 (One hill) | status: full
+? Why real zeros are useful | They tell us how the numbers $a_k$ behave.
+If $G$ has no claw, then $a_k^2\geq a_{k-1}a_{k+1}$ for all $k\geq1$. So the numbers $a_0,a_1,a_2,\dots$ first rise and then fall, with one peak.
+? Isaac Newton’s inequality | $a_{k+1}/a_k$ gets smaller and smaller. When it drops below 1, the numbers start to fall.
+::
+:: Proof | status: full
+? Differentiate until only a quadratic is left | A quadratic with real zeros has a non-negative discriminant.
+If a polynomial has only real zeros, then so has its derivative, because between two zeros there is a zero of the derivative, and a multiple zero stays with multiplicity one less. The same is true if one reads the coefficients backwards (replace $x$ by $1/x$). Differentiate $k-1$ times, read backwards, and differentiate again until the degree is 2. If $n$ is the degree at the start, one gets a multiple of $\frac{a_{k-1}}{\tbinom n{k-1}}+2\frac{a_k}{\tbinom nk}\,x+\frac{a_{k+1}}{\tbinom n{k+1}}\,x^2$, read forwards or backwards. Real zeros mean $\left(\frac{a_k}{\tbinom nk}\right)^2\geq\frac{a_{k-1}}{\tbinom n{k-1}}\cdot\frac{a_{k+1}}{\tbinom n{k+1}}$. Since $\tbinom nk^2\geq\tbinom n{k-1}\tbinom n{k+1}$, the claim follows.
+? Even a little more than we need | The binomial numbers themselves are of this type.
+::
+
+# 2. Two sets on top of each other | The main idea
+? A film with two colours | All proofs on this page use this picture.
+Take two independent sets $A$ and $B$ of the same graph. Paint the points of $A$ green and the points of $B$ purple. A point in both sets gets both colours. Now look only at the painted points and the lines between them.
+? What can this picture look like? | It is much simpler than the whole graph.
+!overlay | Two sets and their pieces.
+? Swap the colours in one piece | You get two new independent sets with the same total number of points.
+:: Lemma 3 (Pieces with two colours) | paper: proof of Theorem 1.3 | status: full
+? Green and purple alternate along each line | Such graphs are called bipartite.
+(a) Each line between painted points joins a green and a purple point. A point with both colours has no line to a painted point. (b) If one exchanges the two colours in one connected piece, the result again consists of two independent sets, and the total number of painted points (doubly painted ones counted twice) stays the same.
+? Why (b) is powerful | One can change $A$ and $B$ without changing $x^{|A|+|B|}$.
+::
+:: Proof | status: full
+? Two points of the same colour have no line | Because $A$ and $B$ are independent.
+(a) Two green points are not joined, and two purple points are not joined. A point with both colours would have the same colour as its neighbour, so it has no painted neighbour. (b) Inside the piece the colours still alternate. Between the piece and the other painted points there are no lines. So no line joins two points of the same colour after the exchange.
+? Different pieces do not know each other | So each can be swapped alone.
+::
+A connected piece $H$ with at least one point, which can be painted with alternating colours, has exactly two such paintings. If $H$ is a piece of the picture, then the rest of $A$ and $B$ must avoid $H$ and all neighbours of $H$. These points together are called $N[H]$. So the rest consists of two independent sets of the smaller graph $G-N[H]$.
+? Split off one piece | A piece and two free choices in the rest. That is where the squares in the next section come from.
+For later we note two simple rules. For each point $u$,
+? With $u$ or without $u$ | If $u$ is chosen, its neighbours cannot be chosen.
+$$I(G,x)=I(G-u,x)+x\,I(G-N[u],x),\qquad I'(G,x)=\sum_uI(G-N[u],x).$$
+? The second rule | The derivative of $x^{|A|}$ is $|A|x^{|A|-1}$: once for each point $u$ of $A$.
+
+# 3. Two guests and the parity of their distance | First identity
+? A question from chemistry | It compares groups with $u$, with $v$, with both and with none.
+Let $u$ and $v$ be two different points. Is it easier to choose $u$ if $v$ is not there? One compares two products. Their difference has a beautiful formula.
+? A test for influence | If $u$ and $v$ had no influence on each other, the difference would be 0.
+:: Theorem 4 (Bencs) | paper: Theorem 1.3 | status: full
+? Only pieces that connect $u$ and $v$ count | Each gives a square with a sign.
+$I(G-u,x)\,I(G-v,x)-I(G,x)\,I(G-u-v,x)=\sum_H\pm x^{|H|}\,I(G-N[H],x)^2$. The sum is over all connected two-coloured pieces $H$ that contain $u$ and $v$. The sign is $+$ if $u$ and $v$ have different colours in $H$, and $-$ if they have the same colour.
+? Different colours = odd distance in $H$ | Along a path in $H$ the colours alternate.
+::
+:: Proof | status: full
+? Count pairs of sets | The products on the left count pairs $(A,B)$ with the weight $x^{|A|+|B|}$.
+The first product counts pairs with $u\notin A$ and $v\notin B$. The second one counts pairs with $u,v\notin B$. We look for partners with the same weight in both lists.
+? Partners cancel | What remains gives the right side.
+**Not both points are painted.** If $u\notin B$ in the first list, then the pair also belongs to the second list, because $v\notin B$ holds anyway. If $u\in B$ in the first list, then $v$ is not painted. Exchange $A$ and $B$ completely: now $u$ is in the first set only, so the new pair is in the second list. In this way the pairs of both lists in which $u$ and $v$ are not both painted correspond to each other exactly.
+? Check the second list | It consists of the pairs with neither painted, only $u\in A$, or only $v\in A$. Each occurs once.
+**Both are painted, in different pieces.** In the first list $v$ is green only and $u$ is purple only. In the second list both are green only. Exchange the colours in the piece of $u$. This leads from one list to the other and back. So these pairs cancel too.
+? A swap in one piece | The pieces of $u$ and $v$ are independent of each other.
+**Both are painted, in the same piece $H$.** In the first list they have different colours in $H$, in the second list the same colour. So for a given $H$ only one of the lists can occur, and the colouring of $H$ is then fixed. The rest is any pair of independent sets of $G-N[H]$. This gives $x^{|H|}I(G-N[H],x)^2$, with $+$ for the first list and $-$ for the second.
+? A square | Because the two sets in the rest can be chosen freely and separately.
+::
+!parity | Influence and distance.
+? Choose a graph and two points | The sign follows the distance in each graph without odd cycles. In the last graph it does not.
+:: Corollary 5 (Graphs without odd cycles) | paper: Corollary 1.5 | status: full
+? The sign shows whether the distance is odd or even | Near and far points act in turn.
+Let all points of $G$ be painted with two alternating colours, and let $x>0$. The difference in Theorem 4 is positive if the distance of $u$ and $v$ is odd, negative if it is even, and 0 if $u$ and $v$ are not connected.
+? If $v$ is the neighbour | Then leaving out $v$ helps $u$. One step further it is the other way round.
+::
+:: Proof | status: full
+? All terms have the same sign | So nothing can cancel.
+In every piece $H$ the colours are those of $G$ or exactly exchanged. So the sign is the same for all $H$: plus if the distance is odd, and minus if it is even. All polynomials are positive for $x>0$. A shortest path from $u$ to $v$ is one possible $H$, so the sum is not empty if they are connected.
+? Why is a shortest path allowed? | There are no other lines between its points. Otherwise there would be a shorter way.
+::
+Russell Merrifield and Howard Simmons, who studied molecules, had claimed this for all graphs with $x=1$. That is false. Our program looked at all small graphs: up to four points there is no exception. With five points the difference can be 0. The first exceptions with the wrong sign have six points. One of them is the last graph in the activity above: distance 2, but difference $+2$.
+? A conjecture that failed | Ivan Gutman pointed this out. Martin Trinks proved the claim for graphs without odd cycles before Bencs.
+
+# 4. One guest and two variables | Second identity
+? The same trick with two dials | $x$ for the first set and $y$ for the second.
+Now we give the two sets different variables. For a piece $H$ that contains $u$ let $a(H)$ be the number of points with the colour of $u$ and $b(H)$ the number of the others.
+? For a path with three points and $u$ at the end | $a(H)=2$ and $b(H)=1$.
+:: Theorem 6 (Bencs) | paper: Theorem 1.4 | status: full
+? If $x=y$, both sides are 0 | So it measures how the zeros for $G$ and $G-u$ lie to each other.
+$I(G,x)\,I(G-u,y)-I(G-u,x)\,I(G,y)=\sum_H\bigl(x^{a(H)}y^{b(H)}-x^{b(H)}y^{a(H)}\bigr)\,I(G-N[H],x)\,I(G-N[H],y)$. The sum is over all connected two-coloured pieces $H$ that contain $u$.
+? The smallest case | For one point: $(1+x)-(1+y)=x-y$, and $H$ is this point.
+::
+:: Proof | status: full
+? Pairs without $u$ cancel | Then look at the piece that contains $u$.
+The first product counts pairs $(A,B)$ with $u\notin B$ and weight $x^{|A|}y^{|B|}$. The second one counts pairs with $u\notin A$. Pairs in which $u$ is not painted occur in both and cancel. In the first product there remain the pairs with $u\in A$. Let $H$ be the piece of $u$. Its green points are those with the colour of $u$, and they give $x^{a(H)}$. Its purple points give $y^{b(H)}$. The rest gives $I(G-N[H],x)\,I(G-N[H],y)$. In the second product $u$ is purple, so $x$ and $y$ exchange their roles.
+? Shorter than the first proof | No swap is needed.
+::
+:: Theorem 7 (All guests together) | paper: Theorem 1.7, with the sign of its proof | status: full
+? Add over all points $u$ | Then no point is special any more.
+For a two-coloured piece $H$ let $p$ and $r$ be the numbers of points of its two colours, in any order. Then $x\,I'(G,x)\,I(G,y)-y\,I(G,x)\,I'(G,y)=\sum_H(p-r)\bigl(x^py^r-x^ry^p\bigr)\,I(G-N[H],x)\,I(G-N[H],y)$. The sum is over all connected two-coloured pieces $H$ of $G$.
+? The order of the colours does not matter | If $p$ and $r$ are exchanged, both brackets change their signs.
+::
+:: Proof | status: full
+? Use the two simple rules | They tell us the sum of all $I(G-u,x)$.
+From the two rules in Section 2 we get $\sum_uI(G-u,x)=n\,I(G,x)-x\,I'(G,x)$, where $n$ is the number of points. Add the identity of Theorem 6 over all $u$. On the left the terms with $n$ cancel, and $x\,I'(G,x)\,I(G,y)-y\,I(G,x)\,I'(G,y)$ remains. On the right each $H$ occurs once for each of its points: $p$ times with $x^py^r-x^ry^p$ and $r$ times with the opposite sign. Together this gives the factor $p-r$.
+? A sum in two ways | First by points, then by pieces.
+::
+**A slip in the paper.** In its introduction the left side of this formula is printed with the opposite sign. Test it with a single point: $I=1+x$, so the left side as we wrote it is $x(1+y)-y(1+x)=x-y$. On the right we have $H=G$ with $p=1$, $r=0$, which also gives $x-y$. The proof in the paper has the correct sign.
+? A small test finds it | Such tests are always worth it: the smallest example, all terms by hand.
+:: Corollary 8 (Let $y$ move to $x$) | paper: Corollary 1.6 | status: full
+? Identities with derivatives | The paper gives them without proof.
+(a) $x\,I'(G-u,x)\,I(G,x)-x\,I(G-u,x)\,I'(G,x)=\sum_{H\ni u}\bigl(b(H)-a(H)\bigr)\,x^{|H|}\,I(G-N[H],x)^2$. (b) $x^2I'(G,x)^2-x^2I''(G,x)\,I(G,x)-x\,I'(G,x)\,I(G,x)=-\sum_H(p-r)^2\,x^{|H|}\,I(G-N[H],x)^2$.
+? Squares again | In (b) all terms of the sum have the same sign for $x>0$.
+::
+:: Proof | status: full
+? Divide by $x-y$ and take the limit | This is how one computes a derivative.
+We have $\frac{x^ay^b-x^by^a}{x-y}\to(a-b)\,x^{a+b-1}$ for $y\to x$. Similarly, $\frac{f(x)g(y)-g(x)f(y)}{x-y}\to f'(x)g(x)-g'(x)f(x)$. Apply this to Theorem 6 with $f=I(G,x)$ and $g=I(G-u,x)$, and multiply by $-x$. That is (a). Apply it to Theorem 7 with $f=x\,I'(G,x)$ and $g=I(G,x)$, and multiply by $-x$. That is (b).
+? Both limits | Write the numerator as a difference that is 0 for $y=x$.
+::
+
+# 5. What a graph without claws allows | Paths and cycles only
+? The condition finally enters | Until now $G$ could be any graph.
+:: Lemma 9 (Simple pieces) | paper: Section 3 | status: full
+? Every point of $H$ has at most two neighbours in $H$ | That leaves few possibilities.
+If $G$ has no claw, then each connected two-coloured piece $H$ is a path or a cycle with an even number of points. So $p-r$ is 0, 1 or $-1$. It is not 0 exactly if $H$ is a path with an odd number of points.
+? Paths with 1, 3, 5, … points | Only these survive in Theorem 7.
+::
+:: Proof | status: full
+? Three neighbours would be a claw | Because they have the same colour.
+Suppose a point $w$ of $H$ has three neighbours in $H$. They all have the other colour, so there are no lines between them. Together with $w$ they form a claw. So each point has at most two neighbours in $H$. A connected graph of this kind is a path or a cycle. In a cycle the colours alternate, so its length is even and $p=r$. In a path with an even number of points also $p=r$. In a path with an odd number of points one colour occurs once more.
+? The colour does the work | Points of the same colour in $H$ are never joined.
+::
+!claw | From a piece to a path.
+? Why the third neighbour is impossible | Step by step.
+
+# 6. The proof of the theorem | A sum of positive numbers cannot be zero
+? Two lines are enough now | Put a zero and its mirror image into Theorem 7.
+:: Proof of Theorem 1 | paper: Section 3 | status: full
+? The smallest counterexample | We show that it cannot exist.
+Suppose there is a graph without a claw whose polynomial has a zero that is not real. Take one with the smallest number of points, and call the zero $\xi$. The mirror image $\bar\xi$ is a zero too, because the coefficients are real numbers.
+? Smaller graphs are fine | All smaller graphs without a claw have only real zeros.
+Put $x=\xi$ and $y=\bar\xi$ into Theorem 7. The left side is 0, since each term contains $I(G,\xi)$ or $I(G,\bar\xi)$. On the right only paths $H$ with an odd number of points remain. Choose $p=r+1$. Then $x^py^r-x^ry^p=(xy)^r(x-y)$. So we get
+? Divide by $\xi-\bar\xi$ | This is not 0, because $\xi$ is not real.
+$$0=\sum_{H\text{ odd path}}|\xi|^{2r}\,\bigl|I(G-N[H],\xi)\bigr|^2.$$
+? Use $\xi\cdot\bar\xi=|\xi|^2$ | A number times its mirror image is the square of its length.
+Every term on the right is at least 0. Moreover, $\xi\neq0$ because $I(G,0)=1$. And $G-N[H]$ is a smaller graph without a claw: leaving out points cannot create a claw. So all its zeros are real, and $I(G-N[H],\xi)\neq0$. Hence every term is positive. There is at least one term: each single point is a path with one point. So the sum is positive and not 0. This contradiction proves the theorem.
+? Positive = 0 is impossible | The same idea shows that the energy levels of many physical systems are real numbers.
+::
+!terms | The sum for a point in the plane.
+? Move $\xi$ | The bars show the terms. As long as $\xi$ is not real, their sum stays positive, so $\xi$ cannot be a zero.
+Which step fails for the claw? There $H$ can be the whole claw, with $p=3$ and $r=1$. Then $(p-r)\bigl(x^3y-xy^3\bigr)=2xy(x-y)(x+y)$. For $x=\xi$, $y=\bar\xi$ the factor $x+y=2\,\mathrm{Re}\,\xi$ can be negative. So this term can cancel the positive ones.
+? One bad term is enough | For a true claw the zeros are about $-0.32$ and $-1.34\pm1.16\,i$. The real part is negative.
+
+# 7. Matchings as a special case | Older and still useful
+? Pairs instead of single guests | Physicists asked this question first.
+A **matching** is a set of lines of a graph without common ends: people who dance in pairs. Let $m_k$ be the number of matchings with $k$ lines. Make a new graph: one point for each line, and two new points are joined if the old lines share an end. It is called the *line graph*.
+? Lines become points | A matching becomes an independent set.
+!lines | From lines to points.
+? A translation | The old graph is on the left, its line graph on the right.
+:: Theorem 10 (Heilmann and Lieb, 1972) | paper: Introduction | status: full
+? Dimers | Their model describes small molecules that cover two places of a crystal.
+For every graph all zeros of $m_0+m_1x+m_2x^2+\cdots$ are real.
+? No condition on the graph | That is because line graphs never contain a claw.
+::
+:: Proof | status: full
+? A line has only two ends | So three pairwise separate neighbours are impossible.
+The polynomial is $I(L,x)$ for the line graph $L$. Suppose $L$ had a claw. Then an old line would touch three other lines that do not touch each other. Each of them contains one of the two ends of the old line. So two of them share an end, which is a contradiction. Now use Theorem 1.
+? The pigeonhole principle | Three lines, two ends.
+::
+For matchings the identities are older. Ole Heilmann and Elliott Lieb proved, with the polynomial $\mu(G,x)=\sum_k(-1)^km_kx^{n-2k}$,
+? The model for Bencs’s Theorem 6 | Here paths take the place of two-coloured pieces.
+$$\mu(G,x)\,\mu(G-u,y)-\mu(G-u,x)\,\mu(G,y)=(x-y)\sum_P\mu(G-P,x)\,\mu(G-P,y).$$
+? Sum over all paths $P$ that start at $u$ | Two matchings on top of each other give paths and cycles. The name Christoffel–Darboux comes from a similar formula for polynomials in physics.
+**In your own words.** Put two objects on top of each other, look at the connected pieces and swap one of them. This “swap a piece” trick is one of the most useful ideas in counting. It is used in the study of phone networks, in the theory of magnets, and for allocating radio frequencies.
+? Try it | Take a path with three points and check Theorem 4 for the two ends. Left side: $(1+2x)^2-(1+3x+x^2)(1+x)=-x^3$. Which pieces $H$ occur on the right? Only the whole path, with a minus sign.

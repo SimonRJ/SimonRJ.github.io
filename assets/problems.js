@@ -5784,8 +5784,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "How can a graph control the roots?",
-"meta": "Alternative proof by Ferenc Bencs",
+"title": "Seats without neighbours",
+"meta": "Real zeros for graphs without a claw · Our own full explanation with 7 pictures and activities",
 "href": "read/stanley-23.html",
 "state": "available",
 "badge": "Interactive",
