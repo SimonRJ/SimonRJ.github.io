@@ -1,4 +1,4 @@
-name: Check paper layout
+name: Check original editions
 on:
   push:
     branches: [reader-source-layout]
@@ -18,12 +18,10 @@ jobs:
           sparse-checkout: |
             research/tools
             problems/guides
-      - name: Install PDF layout tools
-        run: sudo apt-get -qq update && sudo apt-get install -y poppler-utils
-      - name: Check source pagination and text coordinates
+      - name: Check PDF origins and collect the CC BY edition
         run: python3 research/tools/source_layout.py
       - uses: actions/upload-artifact@v4
         with:
           name: paper-layout
-          path: paper-layout/*.json
+          path: paper-layout/*
           retention-days: 1
