@@ -49,6 +49,20 @@
       const pack=await packs.get(project.slug);
       if(Object.hasOwn(pack,path))return pack[path];
     } catch (_) { packs.delete(project.slug); }
+    // Retrieve just the compressed ZIP entry for very large NOTT data modules.
+    const entry=project.entries?.get(path);
+    if(entry?.range){
+      const [start,end]=entry.range;
+      const res=await fetch(project.archive,{headers:{Range:'bytes='+start+'-'+end}});
+      if(!res.ok)throw Error(res.status);
+      const data=await res.blob();
+      const part=res.status===206 ? data : data.slice(start,end+1);
+      if(part.size!==end-start+1)throw Error('Incomplete archive entry');
+      const raw=await new Response(part.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+      const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',raw));
+      if(Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!==entry.sha256)throw Error('Source digest mismatch');
+      return new TextDecoder().decode(raw);
+    }
     if (project.archiveOnly) throw Error("Missing bundled source");
     return getText(url);
   }
@@ -353,7 +367,7 @@
     var isLean = /\.lean$/.test(this.path);
     // colour every line once
     var st = { depth: 0, doc: false };
-    this.toks = lines.map(function (l) { return isLean ? tokenize(l, st) : [{ c: '', t: l }]; });
+    this.toks = lines.map(function (l) { return isLean && l.length<16000 ? tokenize(l, st) : [{ c: '', t: l }]; });
     this.codeBox.textContent = '';
     var frag = document.createDocumentFragment();
     this.lineEls = lines.map(function (l, i) {

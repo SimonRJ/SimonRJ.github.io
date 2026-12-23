@@ -80,7 +80,7 @@ button,input{font:inherit;color:inherit}
 .refs ol{padding-left:28px;margin:0;font-size:15px;line-height:1.5}
 .refs li{margin:0 0 6px;padding-left:4px}
 .katex{font-size:1.02em}
-.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0}
+.katex-display{overflow:visible;padding:4px 0;margin:.4em 0}
 
 /* regions: the hover and selection boxes */
 .r{border-radius:6px;cursor:pointer;transition:background-color .15s,box-shadow .15s;outline:0;-webkit-tap-highlight-color:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -245,3 +245,43 @@ body.labels .sheet [data-kind=Example]::before,body.labels .sheet [data-kind=Exa
 .tbl tr.hi td{background:var(--orange-soft)}
 .vscroll{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px}
 .viz video{width:100%;border-radius:12px;background:#000}
+
+/* Keep mathematical atoms intact. KaTeX inserts safe breaks at relations
+   and binary operators. The reader measures indivisible groups separately. */
+#paper,#panelIn{overflow-wrap:anywhere;min-width:0}
+#paper :is(.ptab,.katex-display,.display-math,.inline-math,pre,.s22-mono),
+#paper span:not([class]):has(>.katex),#panelIn .katex-display{overflow:visible}
+#paper pre,#paper .s22-mono{white-space:pre-wrap;overflow-wrap:anywhere}
+#paper .inline-math,#paper span:not([class]):has(>.katex){display:inline;vertical-align:baseline}
+:is(#paper,#panelIn) .katex-html{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
+:is(#paper,#panelIn) .katex-display>.katex{white-space:normal}
+#paper .katex-display>.katex>.katex-html>.tag{position:static;display:block;text-align:right}
+#paper .eq-number{display:block;float:none;text-align:right;margin:0}
+#paper table{display:table;max-width:100%;width:auto;overflow:visible;overflow-wrap:normal;word-break:normal;hyphens:none;font-variant-numeric:tabular-nums}
+#paper table:not(.ltx_eqn_table,.chiptab){border-block:1px solid currentColor;border-collapse:collapse;margin:1em auto;font-size:.88em;line-height:1.4}
+#paper table:not(.ltx_eqn_table,.chiptab) :is(td,th){padding:.28em .42em}
+#paper thead{border-bottom:1px solid currentColor}
+#paper caption{padding:.6em 0;text-align:left}
+#paper .ltx_eqn_table{margin:.8em auto;text-align:center}
+#paper .ltx_eqn_table td{padding:.1em}
+#paper .ltx_eqn_table .display-math,#paper td .katex-display{margin:0}
+#paper .ltx_eqn_table .ltx_eqn_cell:empty{padding:0}
+#paper .ltx_eqn_table .ltx_tag{white-space:nowrap}
+#paper .ltx_picture{display:block;margin:auto;max-width:100%;height:auto}
+#paper .ltx_picture foreignObject{overflow:visible;font:13px/1 serif;text-align:center;white-space:nowrap}
+#paper .ltx_picture .inline-math{padding:0}
+@media(min-width:960px) and (max-width:1250px){
+ .reader{padding-inline:2vw;gap:2vw;grid-template-columns:minmax(0,1fr) 36vw}
+ #paper{padding-inline:3vw}
+}
+@media(max-width:600px){
+ .reader{padding-inline:6px}
+ #paper{padding-inline:14px}
+ #paper :is(ul,ol){padding-left:1.25em}
+ #paper table:not(.ltx_eqn_table,.chiptab) :is(td,th){padding-inline:.23em}
+ #paper :is(figure,blockquote){margin-inline:0}
+}
+#paper #transcript table{display:table;max-width:none;width:fit-content;overflow:visible}
+#paper #transcript .inline-math{display:inline;vertical-align:baseline;overflow:visible}
+#paper #transcript .display-math{overflow:visible}
+#paper #transcript .ltx_eqn_table{width:auto;max-width:100%}

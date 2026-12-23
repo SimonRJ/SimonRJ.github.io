@@ -1195,6 +1195,592 @@ window.LEAN_CATALOG = [
 "flagged": []
 },
 {
+"id": "Other-05",
+"title": "The 1/3–2/3 conjecture",
+"slug": "other-05",
+"status": "external",
+"repo": "sheilman77/one_third_two_thirds_formal",
+"commit": "2653622556af6971f11ee0e3304bd5c648eef38e",
+"problemStatus": "Proof proposed",
+"repoUrl": "https://github.com/sheilman77/one_third_two_thirds_formal",
+"toolchain": "leanprover/lean4:v4.19.0",
+"mathlib": "",
+"lead": "The NOTT project proves the balanced-pair conclusion assuming Kahn and Saks’s rank-difference log-concavity theorem. The finite certificate uses native_decide. This is a separate development from Aguilera’s proof.",
+"headline": "native/NativeTheorem.lean",
+"base": "",
+"browse": "https://github.com/sheilman77/one_third_two_thirds_formal/tree/2653622556af6971f11ee0e3304bd5c648eef38e",
+"archive": "https://raw.githubusercontent.com/sheilman77/one_third_two_thirds_formal/2653622556af6971f11ee0e3304bd5c648eef38e/NOTT-native-decide.zip",
+"archiveOnly": true,
+"archiveDigest": "f698397661362859bc7c239bc0814de949ccefdc83fa3a598e2a86d55cf66ce5",
+"bundle": true,
+"mains": [
+{
+"name": "conjecture",
+"line": 26,
+"file": "native/NativeTheorem.lean"
+},
+{
+"name": "classification",
+"line": 12,
+"file": "native/NativeTheorem.lean"
+},
+{
+"name": "gap",
+"line": 19,
+"file": "native/NativeTheorem.lean"
+},
+{
+"name": "width_three_or_more",
+"line": 32,
+"file": "native/NativeTheorem.lean"
+}
+],
+"flagged": [
+{
+"path": "native/NativeCertificate.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart000.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart001.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart002.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart003.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart004.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart005.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart006.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart007.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart008.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart009.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart010.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart011.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart012.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart013.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart014.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart015.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart016.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart017.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart018.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart019.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart020.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart021.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart022.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart023.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart024.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart025.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart026.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart027.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart028.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart029.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart030.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart031.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart032.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart033.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart034.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart035.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart036.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart037.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S00.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S01.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S02.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S03.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S04.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S05.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S06.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S07.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S08.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S09.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S10.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S11.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart038S12.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart039S00.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart039S01.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart039S02.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart039S03.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart039S04.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart039S05.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart039S06.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart039S07.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart039S08.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart039S09.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart039S10.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart040S00.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart040S01.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart040S02.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart040S03.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart040S04.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart040S05.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart040S06.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart040S07.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart041S00.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart041S01.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart041S02.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart041S03.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart041S04.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart041S05.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart041S06.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart042.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart043.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart044.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart045.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart046.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart047.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart048.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart049.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart050.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart051.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart052.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart053.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart054.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart055.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart056.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart057.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart058.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart059.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart060.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart061.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart062.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart063.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart064.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart065.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart066.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart067.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart068.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart069.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart070.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart071.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart072.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart073.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart074.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart075.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart076.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart077.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart078.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart079.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart080.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart081.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart082.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart083.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart084.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart085.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart086.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart087.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart088.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart089.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart090.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart091.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart092.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart093.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart094.lean",
+"native_decide": 1
+},
+{
+"path": "native/NativePart095.lean",
+"native_decide": 1
+},
+{
+"path": "NativeControls.lean",
+"native_decide": 7
+}
+],
+"scan": {
+"sorry": 0,
+"admit": 0,
+"axiom": 0,
+"native_decide": 139,
+"theorems": 26307,
+"defs": 5739
+},
+"fileCount": 646,
+"lineCount": 130123
+},
+{
 "id": "Other-06",
 "title": "The Dittert conjecture",
 "status": "external",

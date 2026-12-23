@@ -31,7 +31,7 @@ function s(tag, attrs, parent) {
 function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
 
 /* ---------- regions ---------- */
-math(doc.getElementById('paper'));
+if (!doc.getElementById('transcript')) math(doc.getElementById('paper'));
 var regions = $$('[data-r]');
 var byId = {};
 regions.forEach(function (el) {
@@ -631,4 +631,128 @@ progress();
 var start = location.hash.slice(1);
 if (start && byId[start]) select(byId[start], true); else intro();
 window.addEventListener('hashchange', function () { var id = location.hash.slice(1); if (byId[id] && byId[id] !== current) select(byId[id], true); });
+})();
+
+/* Measure once per batch of newly typeset expressions. A table is fitted
+   as a unit so column baselines and equation numbers stay aligned. */
+(function(){
+ 'use strict';
+ // Narrow editions of wide numerical tables. Move the actual cells, including
+ // their interactive targets. Repeat only a stub column when one is needed.
+ const paper=document.getElementById('paper');
+ const formats={
+  'other-02':{8:[3,1],7:[3,1],9:[3,1]},
+  'other-05':{8:[4,0]},
+  'other-10':{15:[7,1]},
+  'other-14':{12:[4,0]},
+  'other-17':{8:[3,1]},
+  'other-19':{9:[4,1]}
+ };
+ const config=formats[window.PAPER.id];
+ if(config){
+  const layouts=[];
+  for(const table of paper.querySelectorAll('table:not(.ltx_eqn_table)')){
+   const rows=Array.from(table.rows), n=rows[0]?.cells.length;
+   if(!config[n]||rows.some(r=>r.cells.length!==n))continue;
+   const [size,stub]=config[n];
+   const step=n===12 && rows.length===26?3:size;
+   const cells=rows.map(r=>Array.from(r.cells));
+   let parts=[];
+   layouts.push(narrow=>{
+    if(narrow===!!parts.length)return;
+    if(!narrow){
+     rows.forEach((row,i)=>row.append(...cells[i].slice(step+stub)));
+     parts.forEach(t=>t.remove());parts=[];
+     return;
+    }
+    for(let start=step+stub;start<n;start+=step){
+     const next=table.cloneNode(false);
+     next.removeAttribute('id');next.style.zoom='';
+     const head=next.createTHead(),body=next.createTBody();
+     rows.forEach((row,i)=>{
+      const tr=(row.parentElement===table.tHead?head:body).insertRow();
+      if(stub){
+       const label=cells[i][0].cloneNode(true);
+       for(const el of [label,...label.querySelectorAll('[data-r],[id],[tabindex]')]){
+        for(const attr of ['id','data-r','tabindex','data-tex'])el.removeAttribute(attr);
+        el.classList.remove('r');
+       }
+       tr.append(label);
+      }
+      tr.append(...cells[i].slice(start,start+step));
+     });
+     (parts.at(-1)||table).after(next);parts.push(next);
+    }
+   });
+  }
+  if(layouts.length){
+   const update=()=>layouts.forEach(layout=>layout(paper.clientWidth<560));
+   update();
+   if(window.ResizeObserver)new ResizeObserver(update).observe(paper);
+   else window.addEventListener('resize',update);
+  }
+ }
+ const selector='table,.katex-html>.base,math:not(.katex math)';
+ for(const root of document.querySelectorAll('#paper,#panelIn')){
+  let frame, width, full=false;
+  const pending=new Set();
+  function schedule(node){
+   if(node===root)full=true;
+   else if(node.nodeType===1)pending.add(node.closest('table')||node);
+   if(!frame)frame=requestAnimationFrame(fit);
+  }
+  function fit(){
+   frame=0;
+   const boxes=new Set();
+   for(const node of full?[root]:pending){
+    if(!node.isConnected)continue;
+    if(node.matches(selector))boxes.add(node);
+    else for(const box of node.querySelectorAll(selector))boxes.add(box);
+   }
+   pending.clear();full=false;
+   const rooms=new Map(), changes=[];
+   for(const box of boxes){
+    if(box.parentElement.closest('table,svg,.katex-html .base'))continue;
+    let parent=box.parentElement;
+    while(parent!==root && !parent.clientWidth)parent=parent.parentElement;
+    if(!rooms.has(parent)){
+     const style=getComputedStyle(parent);
+     rooms.set(parent,parent.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-4);
+    }
+    const room=rooms.get(parent);
+    if(room<=0)continue;
+    const natural=Math.max(box.scrollWidth,box.getBoundingClientRect().width/(parseFloat(box.style.zoom)||1));
+    const margin=box.matches('.ltx_eqn_table')?925:985;
+    const zoom=natural>room?String(Math.floor(margin*room/natural)/1000):'';
+    if(zoom!==box.style.zoom)changes.push([box,zoom]);
+   }
+   for(const [box,z] of changes)box.style.zoom=z;
+   // Fractional font sizes and table min-content widths can round up.
+   function refine(batch,remaining){
+    if(!batch.length||!remaining)return;
+    requestAnimationFrame(()=>{
+    const corrections=[];
+    for(const [box,z] of batch){
+     if(!z||!root.contains(box)||Number(box.style.zoom)!==Number(z))continue;
+     let p=box.parentElement;
+     while(p!==root&&!p.clientWidth)p=p.parentElement;
+     const room=rooms.get(p), actual=box.getBoundingClientRect().width;
+     if(actual>room)corrections.push([box,z*.98*room/actual]);
+    }
+    for(const [box,z] of corrections)box.style.zoom=z;
+    refine(corrections.map(([box])=>[box,box.style.zoom]),remaining-1);
+    });
+   }
+   refine(changes,4);
+  }
+  new MutationObserver(list=>{
+   for(const change of list)for(const node of change.addedNodes)schedule(node);
+  }).observe(root,{subtree:true,childList:true});
+  if(window.ResizeObserver)new ResizeObserver(([entry])=>{
+   if(entry.contentRect.width!==width){width=entry.contentRect.width;schedule(root)}
+  }).observe(root);
+  else window.addEventListener('resize',()=>schedule(root));
+  document.fonts?.addEventListener('loadingdone',()=>schedule(root));
+  schedule(root);
+ }
 })();

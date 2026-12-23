@@ -1,7 +1,16 @@
 // Render source text in the same document as the OPAC reader.
 (async function(){
 'use strict';
-const P=window.PAPER=JSON.parse(document.getElementById('paper-data').textContent);
+const edition=document.getElementById('edition');
+const P=window.PAPER=edition?window.PAPER:JSON.parse(document.getElementById('paper-data').textContent);
+function startReader(){
+ const reader=document.createElement('script');reader.src='../assets/reader.js?v=20261221r';document.head.append(reader);
+}
+if(edition && new URLSearchParams(location.search).get('edition')==='guide'){
+ edition.textContent='Original paper';edition.href=location.pathname;
+ document.getElementById('figures').remove();
+ return startReader();
+}
 const scenes=window.paperScenes;
   const palette={ink:'#192c43',teal:'#007769',purple:'#6947ae',gold:'#b95b0a',red:'#b53e4b',
     muted:'#506479',mist:'#e9eef3',mint:'#c6eae0',sand:'#fae7b9',line:'#aebec8',white:'#ffffff',none:'none'};
@@ -111,24 +120,67 @@ const scenes=window.paperScenes;
     draw(0);
   }
 
-  window.READER_VIZ=[(viz,H)=>{
+  if(!edition)window.READER_VIZ=[(viz,H)=>{
     viz.example=box=>{box.classList.add('demo');window.paperExample(box)};
     Object.entries(scenes).forEach(([name,scene])=>{viz[name]=box=>mount(box,scene)});
   }];
 
-const sheet=document.querySelector('#paper'), body=document.querySelector('#transcript');
+const sheet=document.querySelector('#paper');let body=document.querySelector('#transcript');
+if(edition){
+ P.source=edition.dataset.source;P.redirect={};P.figures={};
+ P.x.authors=P.x.author;
+ sheet.innerHTML='<p class="copynote">Original paper from <a rel="noopener">arXiv</a>. Select a passage or formula for the site’s commentary.</p><p id="loading" role="status">Preparing the paper…</p><div id="transcript"></div>';
+ sheet.querySelector('a').href=P.source;
+ body=sheet.querySelector('#transcript');
+}
 const loading=document.querySelector('#loading');
 try {
  if(P.source){
   const response=await fetch(P.source,{credentials:'omit',signal:AbortSignal.timeout(45000)});
   if(!response.ok)throw Error(response.status);
-  const safe=DOMPurify.sanitize(await response.text(),{
+  // LaTeXML places mathematical diagram labels inside SVG foreignObject.
+  // Extract text and TeX only. Never allow external foreignObject markup.
+  const input=document.createElement('template'), labels=[];
+  input.innerHTML=await response.text();
+  for(const node of input.content.querySelectorAll('svg foreignObject')){
+   const marker=document.createElementNS(ns,'g');
+   marker.setAttribute('id','diagram-label-'+labels.length);
+   const parts=[];
+   function collect(n){
+    if(n.nodeType===3)parts.push({text:n.textContent});
+    else if(n.localName==='math')parts.push({tex:n.getAttribute('alttext'),text:n.textContent});
+    else for(const child of n.childNodes)collect(child);
+   }
+   collect(node);
+   labels.push({parts,attrs:['width','height','x','y','transform'].map(k=>[k,node.getAttribute(k)])});
+   node.replaceWith(marker);
+  }
+  for(const path of input.content.querySelectorAll('svg [style]')){
+   for(const key of ['fill','stroke']){
+    const value=path.style.getPropertyValue(key);
+    if(/^(none|#[0-9a-f]{3,8})$/i.test(value))path.setAttribute(key,value);
+   }
+  }
+  const safe=DOMPurify.sanitize(input.innerHTML,{
+   ADD_URI_SAFE_ATTR:['alttext'],
    ADD_ATTR:['alttext'],RETURN_DOM_FRAGMENT:true,USE_PROFILES:{html:true,mathMl:true,svg:true},
    FORBID_TAGS:['style','form','button','input','textarea','select','audio','video','template'],
    FORBID_ATTR:['style','name','srcset'],ALLOW_DATA_ATTR:false
   });
   const article=safe.querySelector('article.ltx_document');
   if(!article||!article.querySelector('math'))throw Error('Missing article');
+  for(const marker of article.querySelectorAll('svg g[id^="diagram-label-"]')){
+   const label=labels[Number(marker.id.slice(14))];
+   if(!label)continue;
+   const box=document.createElementNS(ns,'foreignObject');
+   for(const [k,v] of label.attrs)if(v)box.setAttribute(k,v);
+   for(const {tex,text} of label.parts){
+    if(!tex){box.append(text);continue}
+    const math=document.createElementNS('http://www.w3.org/1998/Math/MathML','math');
+    math.setAttribute('alttext',tex);math.textContent=tex;box.append(math);
+   }
+   marker.replaceWith(box);
+  }
   for(const el of article.querySelectorAll('[id]'))el.id='src-'+el.id;
   for(const a of article.querySelectorAll('a[href]')){
    const href=a.getAttribute('href');
@@ -144,6 +196,49 @@ try {
  const notes=P.x, entries=Object.entries(notes), parts=entries.filter(([id])=>/^r\d+-/.test(id));
  const words=s=>new Set(s.toLowerCase().match(/[a-z]{4,}|\d{2,}/g)||[]);
  const overlap=(a,b)=>{let n=0;for(const w of a)if(b.has(w))n++;return n/Math.sqrt(Math.max(1,a.size*b.size))};
+ const alias={};
+ function mark(node,id){
+  if(!node||node.dataset.r)return;
+  node.classList.add('r');node.dataset.r=id;
+ }
+ if(edition){
+  // The two chip-firing readers share a paper but have separate annotations.
+  const mapped=new Set();
+  function bind(node,key){
+   if(!node||!notes[key]||node.dataset.r)return;
+   const id=mapped.has(key)?'passage'+mapped.size:key;
+   notes[id]=notes[key];mapped.add(id);mark(node,id);
+  }
+  bind(body,'front');bind(body.querySelector('h1'),'title');
+  bind(body.querySelector('.ltx_authors'),'author');
+  bind(body.querySelector('.ltx_abstract'),'abstract');
+  const stanley={'S1.p1':'p-setup','S1.p2':'antichain','S1.p3':'p-hist','S1.p4':'p-unimodal',
+   'S2.p1':'p-chains','S2.p2':'p-count','S2.p3':'proof','S2.p4':'proof','S2.p5':'p-examples',
+   Thmexample1:'ex1',Thmconjecture1:'conj1',Thmtheorem1:'thm1',Thmremark1:'rem1'};
+  let theorem='';
+  for(const el of body.querySelectorAll('section,.ltx_theorem,.ltx_proof,figure,.ltx_para,.ltx_bibitem')){
+   const id=el.id.slice(4), num=id.match(/^S(\d+)\.Thmtheorem(\d+)$/);
+   if(num){
+    const suffix=num[1]+num[2];
+    theorem=['ex','thm','lem','rem','conj'].map(k=>k+suffix).find(k=>notes[k])||'';
+    bind(el,theorem);
+   }else if(id==='bib')bind(el,'refs');
+   else if(el.matches('section'))bind(el,id.replace('.SS','').toLowerCase());
+   else if(el.matches('figure'))bind(el,'fig'+id.split('.F').pop());
+   else if(P.id==='stanley-20')bind(el,stanley[id]);
+   else if(el.matches('.ltx_proof'))bind(el,notes['pf-'+theorem]?'pf-'+theorem:'pf'+theorem.replace(/^\D+/,''));
+   else if(el.matches('.ltx_para'))bind(el,id.replace('.SS','').replace('.p','-p').toLowerCase());
+   else if(el.matches('.ltx_bibitem'))bind(el,'ref'+id.replace(/^\D+/,''));
+  }
+  for(const el of body.querySelectorAll('p,figure,table.ltx_eqn_table,li')){
+   if(!el.dataset.r)bind(el,el.closest('[data-r]').dataset.r);
+  }
+  for(const [id,x] of entries){
+   const section=id.match(/^s\d+/)?.[0];
+   if(!mapped.has(id))alias[id]=[id.split('.')[0],id.split('-')[0],section,'front'].find(k=>mapped.has(k));
+   if(x.viz&&!P.figures[x.viz])P.figures[x.viz]=id;
+  }
+ }else{
  const heads=Array.from(body.querySelectorAll('h1:not(.title,.ltx_title_document),h2,h3,h4,h5,.ltx_title_abstract,.abstract-title,.ltx_title_bibliography'));
  const units=Array.from(body.querySelectorAll('p,li:not(:has(p)),table.ltx_eqn_table,figure,.csl-entry,pre,.ltx_bibitem:not(:has(p))'));
  const all=Array.from(body.querySelectorAll('*'));
@@ -165,13 +260,9 @@ try {
  }
  anchors.push([units.length,parts.length]);
  const lex=parts.map(([,x])=>words(x.detail+' '+x.head+' '+x.say));
- function mark(node,id){
-  if(!node||node.dataset.r)return;
-  node.classList.add('r');node.dataset.r=id;
- }
  mark(body,'front');body.classList.add('front');mark(body.querySelector('h1'),'title');mark(body.querySelector('.ltx_authors,.author,.date'),'authors');
  body.querySelector('h1')?.classList.add('ptitle');
- const used=new Set(), alias={}, assigned=new Map();
+ const used=new Set(), assigned=new Map();
  // Align in reading order between matched headings. Nearby distinctive terms
  // separate neighbouring proof steps when paragraphs wrap differently.
  for(let j=1;j<anchors.length;j++){
@@ -189,7 +280,10 @@ try {
    mark(units[t],key);
   }
  }
+ }
  const targets=new Map([...body.querySelectorAll('[data-r]')].map(n=>[n.dataset.r,n]));
+ if(!edition){
+ const sections=entries.filter(([id])=>/^r\d+$/.test(id));
  for(const [i,[id,x]] of parts.entries()){
   if(targets.has(id))continue;
   const fallback=parts.slice(i+1).find(([k])=>targets.has(k))||parts.slice(0,i).reverse().find(([k])=>targets.has(k));
@@ -202,6 +296,7 @@ try {
  for(const [id,x] of sections){
   const h=targets.get(id),s=h?.closest('section,.ltx_abstract,.abstract');
   if(s&&!s.dataset.r){h.removeAttribute('data-r');h.classList.remove('r');mark(s,id)}
+ }
  }
  P.roadmap=P.roadmap.map(([id,...rest])=>[alias[id]||id,...rest]);
  P.glossary.forEach(g=>g[2]=alias[g[2]]||g[2]);
@@ -247,7 +342,7 @@ try {
       span.replaceChildren(copy);
      } catch (_) { /* Keep the authoritative MathML. */ }
     };
-    if(mathObserver){pending.set(span,render);mathObserver.observe(span)}else render();
+    if(mathObserver&&!span.closest("table:not(.ltx_eqn_table),foreignObject")){pending.set(span,render);mathObserver.observe(span)}else render();
    }
    continue;
   }
@@ -295,7 +390,7 @@ try {
  };
  loading.remove();
  document.querySelectorAll('.tools button,.tools select').forEach(n=>n.disabled=false);
- const reader=document.createElement('script');reader.src='../assets/reader.js?v=20261221b';document.head.append(reader);
+ startReader();
 } catch(error){
  loading.textContent='The full text could not be loaded. Retry or use the original source above.';
  const b=document.createElement('button');b.className='btn';b.textContent='Retry';b.onclick=()=>location.reload();loading.append(' ',b);

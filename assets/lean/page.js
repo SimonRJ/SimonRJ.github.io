@@ -11,7 +11,14 @@
   CAT.filter(p=>p.status==='external' && p.headline).forEach(p=>{
     const tour=TOURS[p.slug] ||= {};
     tour.lead ||= esc(p.lead || '');
-    if(p.archiveOnly) tour.notes={
+    if(p.slug==='other-05') tour.notes={
+      classification:{title:'Which posets clear the threshold?',text:'The equivalence separates the tight ordinal sums from the remaining posets. For every remaining poset, some incomparable pair appears in each order more than 3337 times per 10,000 extensions.'},
+      gap:{title:'Use the forward implication',text:'The assumption nott excludes the tight family. The .mp projection takes the forward direction of classification and returns a pair together with both strict inequalities.'},
+      width_three_or_more:{title:'Three incomparable elements',text:'The width hypothesis rules out the tight family. The theorem uses the same checked certificate to obtain a strict improvement over one third.'},
+      LogConcavity:{title:'The remaining mathematical assumption',text:'The counts of extensions with three consecutive positive rank differences must satisfy the log-concavity inequality. The final proof accepts this statement as the parameter ks.'},
+      checked:{title:'Verify the certificate',text:'The combined check requires both valid entries and complete coverage of the required keys. native_decide runs compiled code, which extends the trust assumptions beyond the Lean kernel.'}
+    };
+    if(p.slug==='stanley-11') tour.notes={
       admissible_count:{title:'From a count to a coefficient',text:'The rule counts passing words. The equality places that natural number in the integers and identifies it with the coefficient defined independently by divided differences.'},
       admissible_product:{title:'Working in one rank',text:'The hypotheses bound the support of each input. Once the common rank is large enough, the counting formula expands the product in that ring.'},
       incidence_rank:{title:'Why a binary matrix works',text:'Each row or column represents a placement choice. The proof uses the rank over the two-element field as an integer, retaining the whole coefficient, including even values.'}
@@ -242,6 +249,13 @@
   function checkSection(p) {
     var s = el('section', { class: 'lp-sec', id: 'check' });
     s.appendChild(el('h2', { text: 'Reproduce the checks' }));
+    if (p.slug==='other-05') {
+      s.appendChild(para('Download the NOTT native_decide release from the pinned GitHub revision. Compare the archive digest and follow its README using Lean 4.19.0. The viewer includes the proof files locally and retrieves large certificate files individually from this archive.'));
+      s.appendChild(ghLink(p.archive,'Download NOTT-native-decide.zip','lp-btn'));
+      s.appendChild(pre('SHA-256 '+p.archiveDigest));
+      s.appendChild(pre('lean --run Recheck.lean fresh-build 3'));
+      return s;
+    }
     if (p.archiveOnly) {
       s.appendChild(para('Thomas Lam’s archive includes the build instructions, Audit.lean and verification.txt. Compare the SHA-256 digest before reproducing the checks.'));
       s.appendChild(ghLink(p.archive,'Download the university archive','lp-btn'));
@@ -408,6 +422,7 @@
       return res.json();
     }).then(function (d) {
       if (instance !== viewer) return;
+      if (p.archiveDigest) p.entries = new Map(d.files.map(f=>[f.path,f]));
       files = p.status === 'external' ? d.files : [{ path: 'README.md', readme: true }].concat(d.files);
       body.replaceChild(fileList(p, files), body.firstChild);
       loadSelection(p);

@@ -110,7 +110,7 @@ def check_guide(p, urls):
     slots = p['slots']
     check([s['kind'] for s in slots] == ['lean','paper','explained'], pid + ': wrong research tiles')
     lean, source, reader = slots
-    check(lean['href'] == ('' if slug=='other-05' else 'lean/#'+slug) and p['leanSupplement'].startswith('https://'),
+    check(lean['href'] == 'lean/#'+slug and p['leanSupplement'].startswith('https://'),
           pid + ': missing external Lean source')
     check(lean['meta'] == p['publication']['leanScope'], pid + ': inconsistent scope')
     check(reader['href'] == 'read/'+slug+'.html', pid + ': wrong reading copy')
@@ -189,7 +189,9 @@ def static_checks(problems, projects):
         if project.get('bundle'):
             import gzip
             pack=json.loads(gzip.decompress((directory/(project['slug']+'.json.gz')).read_bytes()))
-            check(all(sha256(pack[f['path']].encode()).hexdigest()==f['sha256'] for f in files),
+            check(all((len(f['range'])==2 and 0<=f['range'][0]<f['range'][1] and project.get('archiveDigest'))
+                      if 'range' in f else sha256(pack[f['path']].encode()).hexdigest()==f['sha256']
+                      for f in files),
                   pid+': source differs from pinned revision')
     check(guides == {p['id'].lower() for p in problems.values() if any(s.get('guide') for s in p['slots'])},
           'Guide sources and research tiles differ')

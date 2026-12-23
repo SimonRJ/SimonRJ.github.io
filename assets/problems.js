@@ -1563,6 +1563,10 @@ window.PROBLEMS = [
 "state": "available",
 "also": [
 {
+"title": "Li’s project page and formalisation notes",
+"href": "https://crabresearch.com/research/uniform-root-polytope-projections?lang=en"
+},
+{
 "title": "Li’s Lean formalisation on Zenodo",
 "href": "https://doi.org/10.5281/zenodo.22313850"
 }
@@ -6223,12 +6227,12 @@ window.PROBLEMS = [
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
-"leanSupplement": "https://doi.org/10.5281/zenodo.25307968",
+"leanSupplement": "https://github.com/sheilman77/one_third_two_thirds_formal/tree/2653622556af6971f11ee0e3304bd5c648eef38e",
 "publication": {
 "label": "Preprint",
 "url": "https://arxiv.org/abs/2612.27594v1",
 "note": "The two proposed proofs are preprints. Aguilera includes a Lean formalisation with the second.",
-"leanScope": "Lean sources and finite certificates for the second proposed proof. Independent review is pending."
+"leanScope": "The NOTT project proves the balanced-pair conclusion assuming Kahn and Saks’s rank-difference log-concavity theorem. The finite certificate uses native_decide. This is a separate development from Aguilera’s proof."
 },
 "sources": [
 "https://doi.org/10.1007/BF01111312",
@@ -6249,15 +6253,23 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Aguilera’s gap theorem",
-"meta": "Lean sources and finite certificates for the second proposed proof. Independent review is pending.",
-"href": "",
+"title": "Balanced pairs in Lean",
+"meta": "The NOTT project proves the balanced-pair conclusion assuming Kahn and Saks’s rank-difference log-concavity theorem. The finite certificate uses native_decide. This is a separate development from Aguilera’s proof.",
+"href": "lean/#other-05",
 "state": "available",
-"badge": "External Lean",
+"badge": "Conditional",
 "also": [
+{
+"title": "Source archive on GitHub",
+"href": "https://github.com/sheilman77/one_third_two_thirds_formal/tree/2653622556af6971f11ee0e3304bd5c648eef38e"
+},
 {
 "title": "Aguilera’s paper",
 "href": "https://arxiv.org/abs/2612.27594v1"
+},
+{
+"title": "Separate Aguilera supplement",
+"href": "https://doi.org/10.5281/zenodo.25307968"
 }
 ],
 "kind": "lean"

@@ -122,7 +122,10 @@ def main():
         if project and coverage=="external" and project.get("headline"):
             lean["href"]="lean/#"+project["slug"]
         if pid=="Other-05":
-            lean["href"]=""
+            lean.update(title="Balanced pairs in Lean",meta=project["lead"],badge="Conditional")
+            lean["also"].insert(0,dict(title="Source archive on GitHub",href=project["browse"]))
+            lean["also"].append(dict(title="Separate Aguilera supplement",href=supplement))
+            supplement=project["browse"]
         if pid=="Other-18":
             slots=[s for s in slots if s["kind"]!="explained"]
         if shared:
