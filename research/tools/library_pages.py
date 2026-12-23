@@ -90,7 +90,10 @@ def build(problems):
             ensure_ascii=False).replace('<',r'\u003c')
         if schema:
             meta=json.dumps({'@context':'https://schema.org',**schema},ensure_ascii=False).replace('<',r'\u003c')
+        css=styles+('\n<link rel="stylesheet" href="'+ref('play.css')+'">' if view=='home' else '')
         js=scripts if view!='publications' else '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in ['library-nav.js','discovery.js'])
+        if view=='home':  # the activities are only on the overview page, and welcome.js needs them first
+            js=js.replace('<script src="/assets/welcome.js','<script src="'+ref('play.js')+'" defer></script>\n<script src="/assets/welcome.js')
         target = ROOT / path.lstrip('/')
         if path.endswith('/'):
             target /= 'index.html'
@@ -115,7 +118,7 @@ def build(problems):
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
 {math}
-{styles}
+{css}
 {js}
 </head>
 <body data-view="{view}">

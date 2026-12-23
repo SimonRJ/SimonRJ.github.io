@@ -109,6 +109,14 @@ The second command renders static examples and rebuilds the experiment archive f
 
 Each problem page has a Cite section, built by the same script along with simons-six/simons-six.bib. Do not reuse a problem number for a different problem, because published papers may cite it. If a statement changes, add a dated note and keep the earlier wording available.
 
+## Activities on the overview page
+
+The overview page has a section with five things to play with: Young’s lattice and one activity each from OPAC-001, OPAC-038, Other-01 and Other-13. Visitors move between them with arrows or dots. The page opens on a different one each day and never changes by itself.
+
+- `assets/play.js` and `assets/play.css` hold the section. `assets/lattice.js` draws Young’s lattice.
+- To open the page on one activity, add `?play=lattice`, `clock`, `signs`, `folds` or `sunflowers` to its address.
+- `python3 research/tools/check_play.py` works out the mathematics separately and compares it with the page’s own code.
+
 ## Pictures and activities in the readers
 
 Every page in `read/` shows its pictures beside the passage they explain.
