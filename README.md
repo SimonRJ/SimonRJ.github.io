@@ -1,12 +1,12 @@
 # OPAC and Stanley Problems
 
-[Browse 66 problems](https://simonrj.github.io/) · [OPAC-038](https://simonrj.github.io/#opac-038)
+[Browse 67 problems](https://simonrj.github.io/) · [OPAC-038](https://simonrj.github.io/#opac-038)
 
 GitHub Pages serves the root of main. There is no build step. To test the media locally, serve the repository over HTTP. The site uses local fonts and media.
 
 ## Research programme
 
-There are 38 OPAC problems, 25 questions from Richard Stanley’s list, and a growing set of other problems (Other-01 and Other-02 about Miura-ori flip graphs, each with a Lean 4 check, and Other-03, Sam Hopkins’s open question on how negative or how zero a row of the character table of Sₙ can be; every Lean project now lives in [SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs), one folder per problem). Each problem page shows its full statement, a one-minute video, who posed and solved it, the Lean proof and solution paper where they exist, and how to cite it. Every paper link goes to the paper’s own host: arXiv, Zenodo, a journal or the author’s page.
+There are 38 OPAC problems, 25 questions from Richard Stanley’s list, and a growing set of other problems (Other-01 and Other-02 about Miura-ori flip graphs, each with a Lean 4 check, and Other-03, Sam Hopkins’s open question on how negative or how zero a row of the character table of Sₙ can be, and Other-04, Proposition 2 of the OPAC-038 preprint stated as a conjecture, which would give rows about 63% negative; every Lean project now lives in [SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs), one folder per problem). Each problem page shows its full statement, a one-minute video, who posed and solved it, the Lean proof and solution paper where they exist, and how to cite it. Every paper link goes to the paper’s own host: arXiv, Zenodo, a journal or the author’s page.
 
 The [research folders](research/README.md) give every problem its own working folder: `research/opac/opac-001/` to `opac-038/` and `research/stanley/stanley-01/` to `stanley-25/`. Each folder has a status card, plus a `project/` folder once work exists.
 
