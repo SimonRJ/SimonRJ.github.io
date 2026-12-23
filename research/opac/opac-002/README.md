@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 16 December 2026) |
+| Year posed (earliest) | 2019-05-04 |
+| Year solved/disproved | 2022-09-25 (preprint) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-002.html) · [Film](https://simonrj.github.io/problems/films/opac-002.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/02/rankcrank/) |
@@ -16,7 +18,7 @@
 
 ## Status
 
-Bringmann, Man and Rolen proved nonnegativity of both modified rank quotients for all n.
+Bringmann, Man and Rolen proved nonnegativity of both modified rank quotients for all n. The solution is currently preprint/manuscript only, not journal-published.
 
 Sources: [arXiv 2209.12239](https://arxiv.org/abs/2209.12239)
 

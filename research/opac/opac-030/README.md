@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 16 December 2026) |
+| Year posed (earliest) | 2020-01-12; HHL 2005 |
+| Year solved/disproved | 2026-12-09 (preprint) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-030.html) · [Film](https://simonrj.github.io/problems/films/opac-030.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/) |

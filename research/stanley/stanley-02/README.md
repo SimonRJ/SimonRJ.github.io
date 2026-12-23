@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 16 December 2026) |
+| Year posed (earliest) | 1987 |
+| Year solved/disproved | 2001-12-09 (preprint) · 2004 (journal) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-02.html) · [Film](https://simonrj.github.io/problems/films/stanley-02.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=4) |
@@ -16,7 +18,7 @@
 
 ## Status
 
-Karu proved the required inequalities for all convex polytopes, including those with no rational realisation. Stanley also asked a broader question about Gorenstein* lattices.
+Karu proved the required inequalities for all convex polytopes, including those with no rational realisation. Stanley’s broader question for Gorenstein* lattices remains open, so “solved” here is for polytopes.
 
 Sources: [arxiv.org](https://arxiv.org/abs/math/0112087) · [math.mit.edu](https://math.mit.edu/~rstan/papers/problems_update.html)
 

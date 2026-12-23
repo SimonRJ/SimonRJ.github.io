@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Disproved (reviewed 16 December 2026) |
+| Year posed (earliest) | 2022-04-22 Sam Hopkins MathOverflow Q420865; OPAC blog 2025-05-02 |
+| Year solved/disproved | 2026-12 Zenodo (preprint) |
 | Lean 4 in this project | Proof published with replay log |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-038.html) · [Film](https://simonrj.github.io/opac-038/explainer.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/) |
@@ -21,7 +23,7 @@
 
 Simon Watts’s December 2026 preprint gives a row with more negative entries than the sign row in every sufficiently large degree. Theorem A concerns the comparison with sign. The exact maximum remains open.
 
-Sources: [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) · [github.com/SimonRJ/opac-038](https://github.com/SimonRJ/opac-038)
+Sources: [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) · [github.com/SimonRJ/opac-038](https://github.com/SimonRJ/opac-038) · [mathoverflow.net](https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries)
 
 ## Work in this folder
 

@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 16 December 2026) |
+| Year posed (earliest) | 1971 (cited 1970) |
+| Year solved/disproved | 2018-12-26 (preprint) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-01.html) · [Film](https://simonrj.github.io/problems/films/stanley-01.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=3) |
@@ -16,7 +18,7 @@
 
 ## Status
 
-The g-theorem extends to simplicial homology spheres. Their h-vectors increase weakly up to the middle and satisfy the same growth conditions as those of simplicial polytopes.
+The g-theorem extends to simplicial homology spheres. Their h-vectors increase weakly up to the middle and satisfy the same growth conditions as those of simplicial polytopes. The solution is currently preprint/manuscript only, not journal-published.
 
 Sources: [arXiv 2101.07245](https://arxiv.org/abs/2101.07245) · [arXiv 1812.10454](https://arxiv.org/abs/1812.10454)
 

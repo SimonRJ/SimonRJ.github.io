@@ -9,6 +9,7 @@
 | | |
 | --- | --- |
 | Mathematical status | Open (reviewed 17 December 2026) |
+| Year posed (earliest) | 2009 general; k=3 2019 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-010.html) · [Film](https://simonrj.github.io/problems/films/opac-010.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/) |

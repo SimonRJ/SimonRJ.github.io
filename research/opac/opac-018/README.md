@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 16 December 2026) |
+| Year posed (earliest) | 2018-03-22 |
+| Year solved/disproved | 2026-09-11 SSRN (preprint) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-018.html) · [Film](https://simonrj.github.io/problems/films/opac-018.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/) |
@@ -16,7 +18,7 @@
 
 ## Status
 
-Hopkins and Postnikov proved the bound by checking the root system types. Alex Chengyu Li’s September 2026 preprint gives a uniform proof and reports a Lean 4 formalisation.
+Hopkins and Postnikov proved the bound by checking the root system types (2018/19). Alex Chengyu Li’s September 2026 preprint gives a uniform proof and reports a Lean 4 formalisation; that preprint is unrefereed.
 
 Sources: [doi:10.2139/ssrn.7413938](https://doi.org/10.2139/ssrn.7413938) · [doi:10.5281/zenodo.22313850](https://doi.org/10.5281/zenodo.22313850)
 

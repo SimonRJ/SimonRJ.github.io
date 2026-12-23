@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 19 December 2026) |
+| Year posed (earliest) | 2016-12-20 |
+| Year solved/disproved | 2020 (preprint) · 2022 (journal) |
 | Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-006.html) · [Film](https://simonrj.github.io/problems/films/opac-006.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/08/sorting-via-chip-firing/) |

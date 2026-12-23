@@ -9,6 +9,7 @@
 | | |
 | --- | --- |
 | Mathematical status | Open (reviewed 16 December 2026) |
+| Year posed (earliest) | 2019; strengthened 2021 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-016.html) · [Film](https://simonrj.github.io/problems/films/opac-016.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/) |
@@ -16,7 +17,7 @@
 
 ## Status
 
-The counts rise and then fall for permutations with a single cycle. Whether this holds for every cycle type remains a conjecture.
+The counts rise and then fall for permutations with a single cycle. Whether this holds for every cycle type remains a conjecture. The statement here is the strengthened post-2021 form, not the original 2019 OPAC formulation.
 
 Sources: [arXiv 1909.04460](https://arxiv.org/pdf/1909.04460#page=39)
 
