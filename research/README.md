@@ -2,7 +2,7 @@
 
 # Research folders
 
-The site covers 82 distinct problems in 83 listings. These include 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 19 other problems. Other-20 and Stanley-10 share one question and offer different films. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
+The site covers 82 distinct problems in 82 listings. These include 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 19 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
 
 **Mathematical status:** 31 solved · 5 disproved · 1 announced · 2 proof proposed · 15 open with partial results · 28 open (from [`problems/register.csv`](../problems/register.csv)).
 
@@ -104,7 +104,6 @@ The site covers 82 distinct problems in 83 listings. These include 38 from [Open
 | [Other-17](other/other-17/) | Ramsey numbers and their growth | Graph theory & Ramsey theory | Open | No project listed | [Film](https://simonrj.github.io/problems/videos/other-17-problem.mp4) |
 | [Other-18](other/other-18/) | Van der Waerden numbers | Arithmetic progressions & Ramsey theory | Open | No project listed | [Film](https://simonrj.github.io/problems/videos/other-18-problem.mp4) |
 | [Other-19](other/other-19/) | Counting self-avoiding walks | Lattice paths & enumeration | Open | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-19-problem.mp4) |
-| [Other-20](other/other-20/) | Counting Kronecker coefficients | Representations & symmetric functions | Open | Planned | [Film](https://simonrj.github.io/problems/videos/other-20-problem.mp4) |
 
 ## Folder layout
 

@@ -211,7 +211,6 @@ def main():
              f"{sum(r['Problem'].startswith('Stanley') for r in rows)} from "
              "[Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus "
              f"{sum(r['Problem'].startswith('Other') for r in rows)} other problems. "
-             "Other-20 and Stanley-10 share one question and offer different films. "
              f"Each problem has its own page on the [website]({SITE}/). "
              "These folders hold the working material behind them.", "",
              f"**Mathematical status:** {summary} (from [`problems/register.csv`](../problems/register.csv)).", "",

@@ -4,8 +4,6 @@
 
 Stanley’s list · Representations & symmetric functions
 
-The same question has a different film at [Other-20](https://simonrj.github.io/problems/other-20.html#video).
-
 | | |
 | --- | --- |
 | Mathematical status | Open (reviewed 20 December 2026) |

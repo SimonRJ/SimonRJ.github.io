@@ -1,66 +1,7 @@
 <!doctype html>
-<!-- Generated with research/tools/build_site.py -->
-<html lang="en-AU"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Other-20 · Counting Kronecker coefficients · Combinatorics Library</title>
-<meta name="description" content="Open · Representations &amp; symmetric functions. A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. Finding a direct rule with efficiently checkable objects for every triple remains open.">
-<link rel="canonical" href="https://simonrj.github.io/problems/other-20.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
-<meta property="og:title" content="Other-20 · Counting Kronecker coefficients · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/other-20.html">
-<meta property="og:description" content="Open · Representations &amp; symmetric functions. A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. Finding a direct rule with efficiently checkable objects for every triple remains open.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-20 · Counting Kronecker coefficients · Combinatorics Library", "url": "https://simonrj.github.io/problems/other-20.html", "description": "Open · Representations & symmetric functions. A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. Finding a direct rule with efficiently checkable objects for every triple remains open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
-<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/katex/katex.min.css">
-<script src="/assets/katex/katex.min.js" defer></script>
-<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
-<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
-<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
-<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
-<script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
-<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=0c9279fb45bb" defer></script>
-<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
-<script src="/assets/welcome.js?v=d36ca6d3a809" defer></script>
-<script src="/assets/workspace.js?v=249703213c54" defer></script>
-</head>
-<body data-view="detail">
-<a class="skip" href="#main">Skip to content</a>
-<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
-<div class="shell">
-<nav class="nav" id="nav" hidden aria-label="Problem index">
-<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
-<div id="tree"></div></div>
-</nav>
-<main id="main" tabindex="-1"><article class="static-record">
-<a href="/problems/">All problems</a>
-<h1>Other-20 · Counting Kronecker coefficients</h1>
-<p>Open · Lean 4 — No project listed · Partial results</p>
-<p>Early work · Francis Murnaghan (1938)</p>
-<p>Same question, another film · <a href="/problems/stanley-10.html#video">Stanley-10 · Multiplying symmetries</a></p>
-<p>A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. Finding a direct rule with efficiently checkable objects for every triple remains open.</p>
-<p>Catalogue review · 2026-12-20</p>
-<h2 id="question">Question</h2>
-<p>For $\lambda\vdash n$ let $\chi^\lambda$ be the irreducible character of the symmetric group $S_n$ indexed by $\lambda$.</p>
-<p>The Kronecker coefficients $g_{\lambda\mu\nu}$ are defined by $\chi^\lambda\chi^\mu=\sum_{\nu\vdash n}g_{\lambda\mu\nu}\chi^\nu$ (pointwise product of characters); equivalently $g_{\lambda\mu\nu}=\frac{1}{n!}\sum_{w\in S_n}\chi^\lambda(w)\chi^\mu(w)\chi^\nu(w)\in\mathbb{N}$.</p>
-<p>In symmetric functions, $s_\lambda*s_\mu=\sum_{\nu}g_{\lambda\mu\nu}\,s_\nu$, where $*$ is the internal (Kronecker) product.</p>
-<p>For every triple of partitions $\lambda,\mu,\nu$ of the same integer, find a direct combinatorial rule that counts exactly $g_{\lambda\mu\nu}$ objects. Such a rule would explain why the coefficient is nonnegative.</p>
-<p>For $n\ge 3$, $g_{\lambda,(n-1,1),\lambda}$ is the number of removable corners of $\lambda$ minus one. For $(3,2,1)$ there are three such corners, so the coefficient is $2$. See Bessenrodt and van Willigenburg, Lemma 4.1.</p>
-<p>Lauda and Panova treat a partition with at most two rows. Pak and Slonim give a single counting function that agrees with the coefficient on a fraction $1-O(1/n)$ of all triples of partitions of $n$.</p>
-<p>Ganz describes a tiling interpretation in which finding a root may require a global search. The stronger algorithmic version asks for objects that can be recognised in polynomial time.</p>
-<p><a href="https://math.mit.edu/~rstan/papers/problems.pdf#page=14">Richard Stanley, Positivity problems and conjectures in algebraic combinatorics, Problem 10</a></p>
-<h2>References and resources</h2>
-<p><a href="https://doi.org/10.2307/2371610">F. D. Murnaghan, The analysis of the Kronecker product of irreducible representations of the symmetric group, Amer. J. Math. 60 (1938), 761–784.</a></p>
-<p><a href="https://arxiv.org/abs/2612.28645">Almost all Kronecker coefficients have a combinatorial interpretation</a> · Pak and Slonim · preprint, December 2026 · partial result</p>
-<p><a href="https://arxiv.org/abs/2612.11653">Lauda and Panova on two-row partitions</a></p>
-<p><a href="https://arxiv.org/pdf/1105.3170#page=10">Bessenrodt and van Willigenburg, Lemma 4.1 · the rule in the corners film</a></p>
-<p><a href="https://hexagonmath.org/2612.02507v1">Ganz’s approach via a global tiling</a></p>
-<p><a href="https://math.mit.edu/~rstan/papers/problems.pdf#page=14">Stanley’s list · Problem 10, page 14</a></p>
-<h2 id="video">Films</h2>
-<p><a href="/problems/videos/other-20-problem.mp4">Problem video</a></p>
-<details><summary>Read the captions</summary><p>0:00 · Build a staircase with six squares. The rows have lengths 3, 2 and 1.</p><p>0:06 · Each shape stands for a symmetry pattern. Combine the staircase with the purple shape.</p><p>0:11 · How many copies of the staircase occur in the product? That number is a Kronecker coefficient.</p><p>0:17 · Here we can count corners. Remove a square and keep the rows left aligned, longest first.</p><p>0:23 · The shapes on the right show every way to do it. There are three choices.</p><p>0:29 · For this product the rule skips the highest removable corner. Two choices remain.</p><p>0:35 · Put (5, 1) between copies of any six-box shape. Count its removable corners and take away one.</p><p>0:41 · The shape (4, 2) gives one copy. The rectangle has just one corner, so it gives zero.</p><p>0:48 · This trick works because the middle shape has only one square below the first row.</p><p>0:53 · Can we find objects to count directly, whatever three shapes of equal size we choose?</p></details>
-</article></main>
-</div>
-</body></html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kronecker coefficients · Stanley-10</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-10.html">
+<meta http-equiv="refresh" content="0; url=/problems/stanley-10.html">
+</head><body><a href="/problems/stanley-10.html">Stanley-10 · Kronecker coefficients</a></body></html>

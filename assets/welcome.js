@@ -108,7 +108,7 @@
     var sets = [
       ['opac', 'OPAC', 'Open Problems in Algebraic Combinatorics', 'A list of open problems posted on the OPAC blog, each proposed by a working mathematician. They cover partitions, symmetric functions, posets, chip-firing, quivers and more.', 'opac-006'],
       ['stanley', 'Stanley', 'From Richard Stanley’s list', 'Problems from Richard Stanley’s famous list of positivity problems and conjectures in algebraic combinatorics. Several have since been solved, and some turned out to be false.', 'stanley-22'],
-      ['other', 'Other problems', 'Across combinatorics', 'From folding maps to colouring graphs, explore extremal questions and counting problems. Other-20 revisits Stanley-10 with a different film. The library counts the question once.', 'other-17']
+      ['other', 'Other problems', 'Across combinatorics', 'From folding maps to colouring graphs, explore extremal questions and counting problems.', 'other-17']
     ];
     var g = el('div', { class: 'w-sets' });
     sets.forEach(function (s) {

@@ -242,12 +242,12 @@ def _render(n,script,t,scale=1):
     surface.flush()
     return surface
 def _load(n):
-    letter=next(letter for letter,lo,hi in [('a',5,8),('b',9,12),('c',13,15),('d',16,19),('e',20,20)] if lo<=n%100<=hi)
+    letter=next(letter for letter,lo,hi in [('a',5,8),('b',9,12),('c',13,15),('d',16,19)] if lo<=n%100<=hi)
     return importlib.import_module('group_'+letter).scripts[n]
 def captions():
     """Export the same lines drawn on the films for the accessible text view."""
     data={}
-    for letter in 'abcde':
+    for letter in 'abcd':
         for n, (_, cues, _) in importlib.import_module('group_'+letter).scripts.items():
             stem='other-%02d-'%(n%100)+('solution' if n>=100 else 'problem')
             times=[t for t,_ in cues]
