@@ -107,6 +107,31 @@
       body
     ]);
   }
+  function copyBtn(textFn, label) {
+    var b = el('button', { type: 'button', class: 'copy', text: label });
+    b.addEventListener('click', function () {
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(textFn()).then(done, function () { b.textContent = 'Select and copy'; });
+    });
+    return b;
+  }
+  function citeBlock(c) {
+    var head = el('div', { class: 'ref-head' }, [link(c.url, { class: 'ref-link' }, ['Open the source'])]);
+    if (!c.checked) head.appendChild(el('span', { class: 'unsure', text: 'Not yet confirmed' }));
+    return el('div', { class: 'ref' }, [
+      el('p', { class: 'ref-text', text: c.text }),
+      head,
+      el('div', { class: 'ref-tools' }, [copyBtn(function () { return c.text; }, 'Copy citation'), copyBtn(function () { return c.bibtex; }, 'Copy BibTeX')]),
+      el('pre', { text: c.bibtex })
+    ]);
+  }
+  function siteFooter() {
+    return el('footer', { class: 'sitefoot' }, [
+      el('p', null, [el('b', { text: 'Cite this website: ' }), 'Simon Watts, OPAC and Stanley Problems, https://simonrj.github.io/, ' + YEAR + '.']),
+      el('p', { text: 'This site is maintained by one person, with help from AI tools. Names, dates, statuses and references are checked where possible but may contain errors, so check the original papers before you rely on or cite them. Entries marked “Not yet confirmed” could not be traced to a first source.' }),
+      el('p', null, ['Spotted a mistake? ', link('https://github.com/SimonRJ/SimonRJ.github.io/issues', null, ['Report it on GitHub']), ' · ', link('problems/register.csv', null, ['Progress register (CSV)']), ' · © ' + YEAR + ' Simon Watts'])
+    ]);
+  }
   function renderProblem(p, tab) {
     var idx = P.indexOf(p);
     var same = P.filter(function (x) { return x.set === p.set; });
@@ -139,13 +164,15 @@
       panel = el('div', { class: 'statusbox' }, [
         el('div', { class: 'big' }, [el('span', { class: 'dot s-' + p.status }), el('span', { class: 't-' + p.status, text: p.label })]),
         el('p', { text: p.explain }),
+        el('p', { class: 'small' }, ['First posed in: ' + p.cite.original.text]),
         el('p', { class: 'small' }, ['Checked against the progress register on ' + p.reviewed + '. ', link(p.original, null, ['Read the original question']), ' · ', link(p.page + '#status', null, ['All sources'])])
       ]);
     } else if (tab === 'cite') {
       panel = el('div', { class: 'cite' }, [
-        el('p', { class: 'small', text: 'Reference for ' + p.id }),
-        el('pre', { text: 'Simon Watts. ' + p.id + ': ' + p.title + '. Algebraic combinatorics problem pages, ' + YEAR + '. https://simonrj.github.io/' + p.page })
-      ]);
+        el('h2', { text: 'Original conjecture' }),
+        citeBlock(p.cite.original),
+        el('h2', { text: p.cite.solutions.length > 1 ? 'Solution papers' : 'Solution paper' })
+      ].concat(p.cite.solutions.length ? p.cite.solutions.map(citeBlock) : [el('p', { class: 'small', text: 'No solution yet. This section fills in when someone solves ' + p.id + '.' })]));
     } else {
       panel = el('div', { class: 'slots' }, p.slots.map(slotCard));
     }
@@ -168,6 +195,7 @@
         link('#' + next.id.toLowerCase(), null, [el('span', { text: 'Next →' }), next.id])
       ])
     ].forEach(function (n) { main.appendChild(n); });
+    main.appendChild(siteFooter());
   }
   function renderHome() {
     document.title = 'OPAC and Stanley Problems';
@@ -185,6 +213,7 @@
         ]));
       });
     });
+    main.appendChild(siteFooter());
     window.scrollTo(0, 0);
   }
   function route() {
