@@ -213,8 +213,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Where does the factor hide?",
-"meta": "The crank and a hidden factor",
+"title": "Where the factor hides in the crank",
+"meta": "Why does the crank polynomial split so neatly for sizes 4, 9, 14 and so on? · Our own full explanation with 6 pictures and activities",
 "href": "read/opac-003.html",
 "state": "available",
 "badge": "Interactive",
@@ -319,8 +319,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Five, seven or eleven buckets?",
-"meta": "A modified crank for 5, 7 and 11",
+"title": "Five, seven or eleven equal buckets",
+"meta": "Does moving two scores make every crank quotient positive? · Our own full explanation with 6 pictures and activities",
 "href": "read/opac-004.html",
 "state": "available",
 "badge": "Interactive",

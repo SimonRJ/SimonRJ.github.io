@@ -1,0 +1,206 @@
+@title Five, seven or eleven equal buckets
+@tile Does moving two scores make every crank quotient positive?
+@skip logcon
+@kicker OPAC-004 · Solved · Partitions and the crank
+@lede A single score sorts partitions into five, seven or eleven equal buckets. In the algebra, two partitions at the far ends spoil the picture. Dennis Stanton moved just those two and guessed that everything would then be positive. Two steps of a staircase show that he was right.
+@by Kathrin Bringmann, Kevin Gomez, Larry Rolen and Zack Tripp
+@paper “Infinite families of crank functions, Stanton-type conjectures, and unimodality” by Kathrin Bringmann, Kevin Gomez, Larry Rolen and Zack Tripp (*Research in the Mathematical Sciences* 9, 2022, article 37; arXiv 2108.12979v2)
+@source https://arxiv.org/abs/2108.12979v2
+@pdf https://arxiv.org/pdf/2108.12979v2
+@scope **What this page proves.** The theorem is proved from three published facts, which we quote: the product formula for the crank, equal buckets for 11, and the staircase inequality of Ji and Zang. Equal buckets for 5 and 7 are proved here in full with a trick about squares. The last section, on the rank and on coloured partitions, only outlines the paper’s further results. We checked every case up to size 130 by computer.
+@video opac-004-solution
+@sym \ell | One of the primes 5, 7 or 11: the number of buckets.
+@sym N | The size being split. It is $\ell n+\beta$ with $\beta=4$, 5 or 6.
+@sym \zeta | A placeholder. The power of $\zeta$ records the crank and the number in front counts partitions.
+@sym M(m,N) | How many partitions of $N$ have crank $m$.
+@sym \operatorname{crank}^*_N(\zeta) | The crank polynomial after Stanton’s two moves.
+@sym \Phi_\ell(\zeta) | The bucket factor $1+\zeta+\zeta^2+\dots+\zeta^{\ell-1}$.
+@sym p(n) | The number of partitions of $n$.
+@sym T(z;q) | A product of three simple factors for each $k$. It has a surprisingly sparse expansion.
+
+# 1. One score, three kinds of bucket | Where the numbers 5, 7 and 11 come from
+? Three famous patterns | Ramanujan found that certain partition counts always divide by 5, by 7 or by 11. The crank explains all three.
+A partition of $n$ splits $n$ into whole-number parts, and $p(n)$ counts the ways to do it. Ramanujan discovered three patterns that never stop:
+? Counting ways to split | For example $p(4)=5$, because 4 can be split as $4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$.
+$$5\mid p(5n+4),\qquad 7\mid p(7n+5),\qquad 11\mid p(11n+6).$$
+? Three endless patterns | The bar means “divides”. So $p(4),p(9),p(14),\dots$ are multiples of 5, $p(5),p(12),p(19),\dots$ of 7, and $p(6),p(17),p(28),\dots$ of 11.
+To *see* why, we would like to drop the partitions into $\ell$ equal buckets, where $\ell$ is 5, 7 or 11. The **crank** of a partition does this for all three primes. If the partition has no ones, its crank is its largest part. If it has $w$ ones, its crank is the number of parts larger than $w$, minus $w$. The bucket is the remainder of the crank when you divide by $\ell$.
+? The scoring rule | For $4+2+1$ there is one 1, and two parts are bigger than 1. The crank is $2-1=1$, so it goes in bucket 1.
+~ The bucket is the remainder | How to choose a bucket | A crank of $-2$ with 5 buckets goes in bucket 3, because $-2=3-5$.
+!buckets | Choose a prime and one of its sizes. All the buckets fill to the same height.
+? Always level | Try a size outside the pattern as well and the level breaks.
+We store the counts in a polynomial. Let $M(m,N)$ be the number of partitions of $N$ with crank $m$, and set $\operatorname{crank}_N(\zeta)=\sum_m M(m,N)\zeta^m$. Then “equal buckets” turns into a statement about dividing.
+? Jars on a shelf | The power of $\zeta$ is the label on the jar. The number in front is how many partitions are inside.
+:: Lemma 1 (Equal buckets mean exact division) | paper: Lemma 2.1 | status: full
+? A bridge between sorting and algebra | The bucket factor divides exactly when the buckets are level. | From now on we can use whichever language is easier.
+Let $\Phi_\ell(\zeta)=1+\zeta+\dots+\zeta^{\ell-1}$. It divides $f(\zeta)=\sum_m c_m\zeta^m$ exactly when the $\ell$ sums of $c_m$, one for each remainder of $m$ mod $\ell$, are all equal.
+? What to add up | Add the counts of all jars that belong to the same bucket. Do this for every bucket and compare.
+::
+:: Proof | status: full
+? Wrap the shelf round a clock | Moving a jar by $\ell$ places does not change divisibility.
+Since $\zeta^\ell-1=(\zeta-1)\Phi_\ell(\zeta)$, the factor divides $\zeta^{m+\ell}-\zeta^m$. So we may move every power to the range $0,\dots,\ell-1$ without changing whether $\Phi_\ell$ divides. This leaves $t_0+t_1\zeta+\dots+t_{\ell-1}\zeta^{\ell-1}$, where $t_r$ is the total of bucket $r$. It has the same length as $\Phi_\ell$, so it is divisible only if it is a number times $\Phi_\ell$. That means that all the $t_r$ are equal.
+? Only a scaled copy will do | A polynomial with $\ell$ terms can be a multiple of $1+\zeta+\dots+\zeta^{\ell-1}$ only by scaling it.
+::
+
+# 2. Two partitions in the wrong place | Stanton’s small repair
+? A tiny change with a big effect | The buckets are level, so the division is exact. But the answer has negative numbers in it, until two scores are moved.
+Try the smallest case. The five partitions of 4 have cranks $-4,-2,0,2,4$. Divide by the bucket factor:
+? A disappointing answer | Exact division, but look at the signs.
+$$\frac{\zeta^{-4}+\zeta^{-2}+1+\zeta^2+\zeta^4}{1+\zeta+\zeta^2+\zeta^3+\zeta^4}=\zeta^{-4}-\zeta^{-3}+\zeta^{-2}-\zeta^{-1}+1.$$
+? Minus signs | Multiply back to check it. The minus signs mean that these numbers cannot be counting anything.
+Which partitions cause this? In every size $N$ one partition has crank $N$, namely $N$ itself, and no partition has crank $N-1$. At the other end, only $1+1+\dots+1$ has crank $-N$. These two sit alone, cut off from the rest. Stanton’s idea was to slide them inwards by $\ell$ places. They stay in the same buckets, so the division is still exact.
+? Lonely at the ends | The largest crank is a jar standing by itself with an empty jar beside it. That gap is what spoils the division. | We will see that the gap is the only problem.
+~ They stay in the same buckets | Moving by a full turn | A move by $\ell$ does not change the remainder mod $\ell$.
+:: Definition 2 (The modified crank) | paper: equation (1.2) | status: full
+? Move two scores | Take one partition away from each end and put it back $\ell$ places further in.
+Let $\ell$ be 5, 7 or 11, let $\beta$ be 4, 5 or 6 to match, and let $N=\ell n+\beta$. The modified crank polynomial is
+? The recipe | $\beta$ is the starting size in Ramanujan’s pattern. The paper writes it as $\ell-(\ell^2-1)/24$.
+$$\operatorname{crank}^*_N(\zeta)=\operatorname{crank}_N(\zeta)-\zeta^{N}+\zeta^{N-\ell}-\zeta^{-N}+\zeta^{\ell-N}.$$
+? Take away, put back | Minus terms remove the two outer partitions. Plus terms put them back closer to the middle.
+::
+For size 4 the outer cranks $4$ and $-4$ become $-1$ and $1$. The cranks are now $-2,-1,0,1,2$, and the quotient is simply $\zeta^{-2}$. No minus sign is left. The same thing happens at size 5 with $\ell=7$ and at size 6 with $\ell=11$.
+? The repair works | $\zeta^{-2}\,(1+\zeta+\zeta^2+\zeta^3+\zeta^4)$ is exactly those five cranks.
+:: Theorem 3 (The repair always works) | paper: Theorem 1.3, for part (3) of Conjecture 1.2 | status: full
+? The main result | Whatever prime you choose from 5, 7, 11, and whatever size in its list, no negative number survives. | This is OPAC-004.
+For $\ell=5,7,11$ and every $n\geq 0$, the quotient $\operatorname{crank}^*_N(\zeta)/\Phi_\ell(\zeta)$ is a polynomial in $\zeta$ and $\zeta^{-1}$ in which no coefficient is negative.
+? Three endless lists | There are infinitely many sizes for each prime, so a computer alone can never finish.
+::
+!repair | Switch Stanton’s two moves on and off and watch the red bars.
+? Before and after | Without the moves there are red bars, below the line, at every size we tried. With the moves they vanish.
+!video | Our short film of the idea.
+? Watch first, read second | The film shows the staircase idea. The page fills in every step.
+
+# 3. Why the buckets are level | A trick with squares
+? The first ingredient | We need exact division. For 5 and 7 it follows from a neat fact about square numbers.
+The number of partitions with each crank can be read off from one product, found by Andrews and Garvan.
+? The master product | Every size and every crank is packed into this one expression.
+$$\sum_{N\geq 0}\operatorname{crank}_N(\zeta)\,q^N=\prod_{k\geq 1}\frac{1-q^k}{(1-\zeta q^k)(1-\zeta^{-1}q^k)}.$$
+? A quoted fact | The number in front of $\zeta^mq^N$ is $M(m,N)$ for $N\geq2$. We compared it with a full list of partitions for sizes 2 to 18.
+We also need Jacobi’s expansion of a threefold product. Here $S_j(z)=z^{-j}+\dots+z^{j}$ has $2j+1$ terms.
+? A sparse product | Nearly everything cancels. Only the triangular numbers $0,1,3,6,10,\dots$ survive as powers of $q$.
+$$T(z;q)=\prod_{k\geq 1}(1-q^k)(1-zq^k)(1-z^{-1}q^k)=\sum_{j\geq 0}(-1)^jq^{j(j+1)/2}S_j(z).$$
+? Why the number of terms matters | If $z$ is an $\ell$-th root of 1, other than 1, then $\ell$ neighbouring powers add to 0. So $S_j(z)=0$ whenever $\ell$ divides $2j+1$.
+:: Theorem 4 (Level buckets) | paper: quoted there from Garvan and from Andrews and Garvan | status: full
+? Five, seven and eleven | The crank fills equal buckets at every size in Ramanujan’s three lists.
+For $\ell=5,7,11$ and $N=\ell n+\beta$, the factor $\Phi_\ell(\zeta)$ divides $\operatorname{crank}_N(\zeta)$. (We prove the cases 5 and 7 and quote the case 11.)
+? What we prove here | The proof for 11 needs a bigger product identity, due to Winquist. The idea is the same.
+::
+:: Proof for 7 | status: full
+? Two sparse series and two squares | Make the bottom harmless, then look at which powers of $q$ can appear on top.
+Let $\zeta$ be a seventh root of 1 other than 1. We must show that $\operatorname{crank}_{7n+5}(\zeta)=0$. Under the line of the crank product we see the roots $\zeta$ and $\zeta^{-1}$. Multiply top and bottom by the five missing factors, those with $1,\zeta^2,\zeta^{-2},\zeta^3,\zeta^{-3}$. The bottom becomes $\prod(1-q^{7k})$, and the top becomes
+? Complete the set of seven | The product of $1-\zeta^iq^k$ over all seven roots is $1-q^{7k}$. It only shifts powers of $q$ by multiples of 7.
+$$\prod_{k\geq1}(1-q^k)^2(1-\zeta^2q^k)(1-\zeta^{-2}q^k)(1-\zeta^3q^k)(1-\zeta^{-3}q^k)=T(\zeta^2;q)\,T(\zeta^3;q).$$
+? Perfect pairing | Each $T$ uses one factor $1-q^k$, and we have two of them.
+A typical power of $q$ on top is $\frac{i(i+1)}2+\frac{j(j+1)}2$. Suppose that it leaves remainder 5 mod 7. Multiply by 8 and add 2:
+? Complete the square | This is the trick from quadratic equations. Eight times a triangular number, plus 1, is an odd square.
+$$(2i+1)^2+(2j+1)^2\equiv 8\cdot5+2=42\equiv 0\pmod 7.$$
+? A sum of two squares | Now we need two squares that add to a multiple of 7.
+The squares mod 7 are $0,1,2,4$. Two of them add to 0 or 7 only if both are 0. So 7 divides $2i+1$ and $2j+1$, and then $S_i(\zeta^2)=0$ and $S_j(\zeta^3)=0$. Every such term vanishes. So no power $q^{7n+5}$ survives, and dividing by $\prod(1-q^{7k})$ cannot create one.
+? Forced to vanish | $1+6$, $2+5$ and $4+3$ would be the partners, but 6, 5 and 3 are not squares mod 7. | Being a square mod 7 is a small idea. Here it settles infinitely many sizes at once.
+::
+:: Proof for 5 | status: full
+? The same trick with one change | This time one of the two series is Euler’s.
+For a fifth root $\zeta\neq1$, multiply top and bottom by the factors for $1,\zeta^2,\zeta^{-2}$. The top becomes $\prod(1-q^k)\cdot T(\zeta^2;q)$. Euler showed that $\prod(1-q^k)$ only uses the powers $\frac{i(3i-1)}2$. If $\frac{i(3i-1)}2+\frac{j(j+1)}2$ leaves remainder 4 mod 5, multiply by 24 and add 4:
+? Complete two squares again | Check: $24\cdot\frac{i(3i-1)}2+1=(6i-1)^2$ and $24\cdot\frac{j(j+1)}2+3=3(2j+1)^2$.
+$$(6i-1)^2+3(2j+1)^2\equiv 24\cdot4+4=100\equiv0\pmod5.$$
+? Squares mod 5 | The squares are $0,1,4$ and three times the squares are $0,3,2$.
+Squares leave $0,1,4$ and tripled squares leave $0,3,2$. The only way to reach 0 is $0+0$. So 5 divides $2j+1$, and $S_j(\zeta^2)=0$. Again nothing survives.
+? The same ending | No pair other than $0+0$ works, since $1+4$ would need a tripled square that leaves 4.
+::
+!squares | Pick two squares mod 7 or mod 5 and try to make the total zero.
+? See the trap | Only one square in the grid reaches zero, and it is the one where the coefficient cancels.
+
+# 4. Staircases divide well | The key idea of the paper
+? The second ingredient | Level buckets give exact division. The shape of the counts decides the signs.
+Look at the counts from left to right. If they climb to the middle and then go down, the list is called **unimodal**. The authors’ insight was that this shape, together with left-right symmetry, forces a good quotient.
+? One peak | A list with one hill and no dips. Going up may include level steps.
+:: Lemma 5 (One hill gives no negatives) | paper: Lemma 3.1 | status: full
+? Shape decides sign | A symmetric list with one hill, divided by the bucket factor, leaves nothing negative.
+Let $f(\zeta)=\sum_m c_m\zeta^m$ be divisible by $\Phi_\ell(\zeta)$. Suppose that $c_{-m}=c_m$, and that $c_m\geq c_{m+1}$ for every $m\geq0$. Then no coefficient of $f(\zeta)/\Phi_\ell(\zeta)$ is negative.
+? What we need to check | Symmetry, and steps that never go up as you walk out from the middle.
+::
+:: Proof | status: full
+? Steps, then every $\ell$-th step | Turn the hard division into an easy addition.
+Call the quotient $g(\zeta)=\sum_m b_m\zeta^m$. Because $\Phi_\ell(\zeta)(1-\zeta)=1-\zeta^\ell$, we have $g(\zeta)(1-\zeta^\ell)=f(\zeta)(1-\zeta)$. Compare coefficients. With $a_m=c_m-c_{m-1}$ this says $b_m-b_{m-\ell}=a_m$, and so
+? A telescoping product | Multiplying $1+\zeta+\dots+\zeta^{\ell-1}$ by $1-\zeta$ cancels everything in the middle.
+$$b_m=a_m+a_{m-\ell}+a_{m-2\ell}+\cdots.$$
+? Add up steps | $a_m$ is the height of one step. To get $b_m$, add that step and every $\ell$-th step to its left.
+If $m\leq0$, all these steps lie on the left side of the hill, where the list climbs. So $b_m\geq0$.
+? Safe up to the middle | Only upward steps are used.
+For $m\gt0$ use symmetry. Swapping $\zeta$ and $\zeta^{-1}$ leaves $f$ alone and turns $\Phi_\ell(\zeta)$ into $\zeta^{1-\ell}\Phi_\ell(\zeta)$. So the quotient has a mirror too: $b_m=b_{-m-\ell+1}$. For $m\gt0$ the number $-m-\ell+1$ is negative, and that case is done.
+? Reflect | The right half of the quotient is a copy of the left half. | The paper adds up both sides separately. The mirror saves a page.
+::
+!hill | The proof as a film, for the 77 partitions of 12 and seven buckets.
+? Watch the steps add up | The size 12 list is not a perfect hill, since small sizes wobble a little. Even so, every sum comes out at 0 or more.
+
+# 5. The very end of the list | Why sliding by exactly one bucket turn is enough
+? The third ingredient | We must check that the two moved partitions land on a step with room to spare.
+So the crank counts should form one hill. Ji and Zang proved almost exactly that.
+? The big quoted theorem | It covers the whole list except the last jar.
+:: Theorem 6 (Ji and Zang) | paper: Theorem 2.4 | status: quoted
+? The staircase theorem | From size 44 on, the counts go down as you leave the middle, up to crank $N-1$.
+If $N\geq44$ and $1\leq m\leq N-1$, then $M(m-1,N)\geq M(m,N)$.
+? One blip | $M(N-1,N)=0$ and $M(N,N)=1$, so the final step goes up. That last jar is the one Stanton moves.
+::
+Now slide the last partition from crank $N$ to crank $N-\ell$. The blip is gone. But position $N-\ell$ has grown by 1, so we must be sure that its inner neighbour was already bigger. For this we need the exact counts near the end.
+? A new risk | Adding 1 to a step could make it stick out above the step before it.
+:: Lemma 7 (Counts near the end) | paper: compare Lemma 2.5 | status: full
+? An exact formula | Close to the end, the count does not depend on $N$ at all. It depends only on the distance $k$ from the end. | Our formula says a little more than we need, and it makes the last step a one-line check.
+If $k\geq1$ and $N\geq 2k$, then $M(N-k,N)=p(k)-p(k-1)$.
+? Distance from the end | $p(k)-p(k-1)$ is the number of partitions of $k$ without any ones.
+::
+:: Proof | status: full
+? Find all partitions with a very high crank | Such a partition has one huge part and a few small ones.
+Can a partition with $w\geq1$ ones have crank $N-k$? It would have $N-k+w$ parts of size at least $w+1$. Together with the ones, its size would be at least $(N-k+w)(w+1)+w$. For $w=1$ this is $2(N-k+1)+1$, and it only grows with $w$. But $2(N-k+1)+1\gt N$ because $N\geq2k$. So this is impossible.
+? Too many parts | A high crank with ones needs lots of parts bigger than 1. There is not enough room in $N$.
+So the partition has no ones, and its largest part is $N-k$. The other parts form a partition of $k$ without ones. Any such partition will do, because $k\leq N-k$ keeps the parts small enough. Finally, partitions of $k$ that do contain a 1 match partitions of $k-1$: just remove one 1. So $p(k)-p(k-1)$ partitions of $k$ have no ones.
+? A tidy count | Set the big part aside and count what remains. | This is direct counting: describe every object, then count the descriptions.
+::
+| $k$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 11 | 12 |
+| $p(k)-p(k-1)$ | 0 | 1 | 1 | 2 | 2 | 4 | 4 | 7 | 14 | 21 |
+? The steps near the end | Read from left to right to walk from the end towards the middle. The jumps after $k=5$, $k=7$ and $k=11$ are 2, 3 and 7.
+!ending | The last steps of the staircase, before and after the move.
+? Room to spare | The moved block lands on step $\ell$. The next step inwards is higher by at least 2, so one more block fits.
+
+# 6. The proof | Putting the pieces together
+? All ingredients are ready | Exact division, one hill, and a safe landing.
+:: Proof of Theorem 3 | status: full
+? Large sizes by argument, small sizes by computer | The quoted staircase starts at size 44. Below that there are only 18 sizes to test.
+**Exact division.** By Theorem 4, $\Phi_\ell(\zeta)$ divides $\operatorname{crank}_N(\zeta)$. It also divides $\zeta^{N-\ell}-\zeta^N$ and $\zeta^{\ell-N}-\zeta^{-N}$, since each is a power of $\zeta$ times $\pm(1-\zeta^\ell)$. So it divides $\operatorname{crank}^*_N(\zeta)$.
+? The moves do no harm | In bucket language, the two partitions never left their buckets.
+**One hill.** Let $N\geq44$, and let $c_m$ be the new counts. They are symmetric. For $0\leq m\leq N$ they agree with $M(m,N)$, except that $c_N=0$ and $c_{N-\ell}=M(N-\ell,N)+1$. By Theorem 6 every step outwards goes down or stays level, with one step still to check: the one from $N-\ell-1$ to $N-\ell$. We need
+? Only one doubtful step | The other steps next to the changes are fine. Making $c_{N-\ell}$ bigger helps the step after it, and $c_N=0$ removes the blip.
+$$M(N-\ell-1,N)-M(N-\ell,N)\geq 1.$$
+? The safe landing | The inner neighbour must be bigger by at least one block.
+By Lemma 7 with $k=\ell+1$ and $k=\ell$, the left side is $p(\ell+1)-2p(\ell)+p(\ell-1)$. This is $11-14+5=2$ for $\ell=5$, then $22-30+11=3$ for $\ell=7$, and $77-112+42=7$ for $\ell=11$. All are at least 1.
+? Three small sums | Lemma 7 needs $N\geq2(\ell+1)$, which is at most 24. We have $N\geq44$.
+So Lemma 5 applies, and no coefficient of the quotient is negative. For $N\leq43$ there are 8 sizes for $\ell=5$, 6 for $\ell=7$ and 4 for $\ell=11$. Our program divided each one exactly and found no negative number.
+? The end of the proof | A general argument for large sizes and a finite check for small ones. | Many modern proofs, in mathematics and in engineering safety, combine these two.
+::
+!sizes | The counts and the quotient for your choice of prime and size.
+? Explore | The gold bars never drop below the line.
+
+# 7. Further afield | The rank and coloured partitions (outline)
+? The rest of the paper | The same recipe, one shape and one factor, reaches other scores. The paper needs an unproved shape there.
+**The rank.** Dyson’s first score is the *rank*: the largest part minus the number of parts. It gives level buckets for 5 and 7. Stanton made the same guess for it, after moving the two end scores in by one place.
+? An older score | The rank works for 5 and 7 but not for 11. That failure is why Dyson hoped for a crank.
+:: Theorem 8 (The rank, if the staircase holds) | paper: Theorem 1.5 and Conjecture 1.4 | status: outline
+? A theorem with an “if” | The paper shows that the rank guess follows if the rank counts step down for all sizes from 39 on.
+Suppose that, for all $n\geq39$ and $0\leq m\leq n-2$, at least as many partitions of $n$ have rank $m$ as have rank $m+1$. Then the modified rank quotients for 5 and 7 also have no negative coefficient.
+? Why it follows | It is Lemma 5 again. The missing piece was the staircase for ranks. A later paper by Bringmann, Man and Rolen settled the rank guess, and the [OPAC-002 reader](../read/opac-002.html) shows that work.
+::
+**Coloured partitions.** Let each part be painted in one of $k$ colours, and let $p_k(n)$ count the painted partitions of $n$. Many patterns like Ramanujan’s are known. For example, 5 always divides $p_7(5n+3)$. The paper proposes two families of scores, called $A_k$ and $B_k$. Each is made by multiplying several copies of the crank product, in which $\zeta$ is replaced by powers such as $\zeta^2,\zeta^3,\zeta^4,\zeta^5$.
+? More colours, more patterns | With two colours the partitions of 2 are 2, 2 in the other colour, and three ways to paint 1+1. So $p_2(2)=5$.
+~ For example, 5 always divides | One pattern with seven colours | For size 18 there are 80,782,800 painted partitions, a multiple of 5.
+:: Conjecture 9 (One hill for coloured cranks) | paper: Conjecture 1.6 | status: open
+? The unproved shape | Computer tests strongly suggest one hill. The paper leaves the proof open.
+For every $k\geq7$, the coefficients of $A_k$ at each size $n\geq15$ form one hill, and so do those of $B_k$ at each size $n\geq24$.
+? Tested, not proved | We confirmed it for $A_7$, $B_7$ and $A_8$ up to size 30.
+::
+:: Theorem 10 (Coloured cranks, if the hill holds) | paper: Theorem 1.7 | status: outline
+? The recipe again | Level buckets plus one hill gives a quotient with no negatives, this time without moving anything.
+If Conjecture 9 is true, then for most of the known patterns the quotient of the $A_k$ or $B_k$ polynomial by $\Phi_\ell(\zeta)$ has no negative coefficient, once the size reaches 15 for $A_k$ or 24 for $B_k$.
+? What the proof uses | The level buckets come from larger relatives of Jacobi’s product, called Macdonald identities. The signs then follow from Lemma 5. The paper lists exactly which patterns are covered.
+::
+In our tests, $A_7$ at sizes 18, 23 and 28 divides exactly by $\Phi_5(\zeta)$, with 1 as the smallest nonzero number in each quotient. Nobody yet knows what any of these quotients count. A direct answer would let us match one bucket with the next, partition by partition.
+? A good open problem | Ramanujan’s patterns are more than a century old. A bucket-to-bucket matching for them is still missing.

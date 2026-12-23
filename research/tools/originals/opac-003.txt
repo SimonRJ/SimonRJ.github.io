@@ -1,0 +1,211 @@
+@title Where the factor hides in the crank
+@tile Why does the crank polynomial split so neatly for sizes 4, 9, 14 and so on?
+@skip logcon abacus
+@kicker OPAC-003 · Solved · Partitions and the crank
+@lede The ways to split 9 sweets into piles can be sorted by a score called the crank. The counts seem to hide a factor, and dividing by it seems to leave only positive numbers. Dennis Stanton guessed that this never fails. It never does, and a staircase explains why.
+@by Kathrin Bringmann, Kevin Gomez, Larry Rolen and Zack Tripp
+@paper “Infinite families of crank functions, Stanton-type conjectures, and unimodality” by Kathrin Bringmann, Kevin Gomez, Larry Rolen and Zack Tripp (*Research in the Mathematical Sciences* 9, 2022, article 37; arXiv 2108.12979v2)
+@source https://arxiv.org/abs/2108.12979v2
+@pdf https://arxiv.org/pdf/2108.12979v2
+@scope **What this page proves.** We prove the theorem from two published facts, which we quote: the product formula for the crank by Andrews and Garvan, and the staircase inequality of Ji and Zang. The divisibility, which the paper takes from Garvan, is proved here in full. We checked every size 4, 9, 14, … up to 129 by computer.
+@video opac-003-solution
+@sym \zeta | A placeholder. The power of $\zeta$ records the crank and the number in front counts partitions.
+@sym q | A second placeholder. The power of $q$ records the size being split.
+@sym M(m,n) | How many partitions of $n$ have crank $m$.
+@sym \operatorname{crank}_n(\zeta) | The crank polynomial: all the counts $M(m,n)$ for one $n$, packed together.
+@sym \Phi_5(\zeta^2) | The hidden factor $1+\zeta^2+\zeta^4+\zeta^6+\zeta^8$.
+@sym T(z;q) | A product of three simple factors for each $k$. It has a surprisingly sparse expansion.
+@sym S_j(z) | The sum $z^{-j}+\dots+z^{j}$ of $2j+1$ neighbouring powers.
+
+# 1. Five equal groups | The puzzle behind the crank
+? A pattern that begged for a reason | Ramanujan spotted that some counts always divide by 5. The crank was invented to show the five equal groups.
+A **partition** of $n$ is a way to write $n$ as a sum of whole numbers, where order does not matter. The number 4 has five partitions: $4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$. Write $p(n)$ for the number of partitions of $n$. In 1919 Ramanujan proved that $p(5n+4)$ is always a multiple of 5. So $p(4)=5$, $p(9)=30$, $p(14)=135$, and so on for ever.
+? Splitting a number into piles | Think of sharing out identical sweets into piles. Only the pile sizes matter.
+~ In 1919 Ramanujan | Always a multiple of five | Sizes 4, 9, 14, 19, … go up in fives. Their partition counts all divide by 5.
+A multiple of 5 can be put into five equal groups. Is there a natural rule that does it? In 1944 Freeman Dyson, then a student, wanted a score for each partition so that the remainder of the score on division by 5 would name its group. He even named one unknown score in advance: the *crank*. It was found by George Andrews and Frank Garvan in 1988.
+? A name before a thing | Dyson knew what the crank had to do, and named it, 44 years before anyone could say what it was. | Good questions can arrive long before their answers.
+:: Definition 1 (The crank) | paper: Section 1.1
+? How to score a partition | No ones? The score is the biggest part. Some ones? Count the parts that are bigger than the number of ones, then take away the number of ones.
+Let a partition have $w$ ones. If $w=0$, its crank is its largest part. If $w\gt 0$, its crank is the number of parts larger than $w$, minus $w$.
+? Work one out | For $5+3+1$ there is one 1. Two parts are bigger than 1. The crank is $2-1=1$.
+::
+!score | Tap through the partitions of 4 and 9 and watch their cranks being worked out.
+? Score a few yourself | For size 4 the cranks are $4,0,2,-2,-4$. Their remainders on division by 5 are $4,0,2,3,1$, which is one of each.
+!piles | The partitions of 9, dropped into five bins by crank.
+? Five bins of six | All 30 partitions land in five equal bins. The same works for every size $5n+4$.
+
+# 2. The claim | Dividing leaves nothing negative
+? From five bins to one factor | “Five equal groups” can be written as “a certain factor divides a certain polynomial”. Stanton looked at what is left after dividing.
+Let $M(m,n)$ be the number of partitions of $n$ with crank $m$. Pack these numbers into one expression, the *crank polynomial*:
+? A tidy way to store a list | The powers of $\zeta$ work like labels on a row of jars. The number in front says what is in the jar.
+$$\operatorname{crank}_n(\zeta)=\sum_{m}M(m,n)\,\zeta^m.$$
+? Labels and counts | For $n=4$ this is $\zeta^{-4}+\zeta^{-2}+1+\zeta^2+\zeta^4$, because each of those five cranks happens once.
+Negative powers are allowed, since a crank can be negative. Now look closely at size 4. The powers go up in twos, so
+? Look at the smallest case | The gap between neighbouring powers is 2, not 1. That is the clue for the shape of the hidden factor.
+$$\operatorname{crank}_4(\zeta)=\zeta^{-4}\left(1+\zeta^2+\zeta^4+\zeta^6+\zeta^8\right).$$
+? The factor appears | The bracket is what you get from $\Phi_5(x)=1+x+x^2+x^3+x^4$ when you put $x=\zeta^2$. We call it $\Phi_5(\zeta^2)$. | For size 4, the crank polynomial is the hidden factor and nothing else but a shift.
+:: Theorem 2 (The hidden factor) | paper: Theorem 1.3, for part (2) of Conjecture 1.2 | status: full
+? What Stanton guessed | Whatever size you take from the list 4, 9, 14, …, the factor divides exactly, and no negative number appears in the answer. | This is OPAC-003.
+For every $n\geq 0$, the quotient
+? The setting | “Every” is the hard word here. A computer can test a hundred cases but not all of them.
+$$\frac{\operatorname{crank}_{5n+4}(\zeta)}{\Phi_5(\zeta^2)}$$
+? The quotient | On top is the crank polynomial for size $5n+4$. Underneath is $1+\zeta^2+\zeta^4+\zeta^6+\zeta^8$.
+is a polynomial in $\zeta$ and $\zeta^{-1}$ in which no coefficient is negative.
+? Two claims in one | First, there is no remainder. Second, all the numbers in the answer are 0 or more. The two halves need quite different ideas.
+::
+:: Example 3 (Size 9) | status: check
+? A case you can check | The 30 partitions of 9 have 17 different cranks. Dividing leaves just six ones.
+For size 9 the counts, from crank $-9$ to crank 9, are $1,0,1,1,2,1,3,2,3,2,3,2,3,1,2,1,1,0,1$. Dividing gives
+? The list reads the same backwards | The crank counts are symmetric. As many partitions have crank $m$ as have crank $-m$.
+$$\zeta^{-9}+\zeta^{-6}+\zeta^{-5}+\zeta^{-3}+\zeta^{-2}+\zeta.$$
+? Six terms | Each term gives back five partitions when you multiply by the factor, and $6\times5=30$.
+::
+!quot | Choose a size. The top bars are crank counts. The bottom bars are what is left after dividing.
+? See it for many sizes | Bars that would go below the line would be red. You will not find one, and the theorem says nobody ever will.
+!video | Our short film of the idea.
+? Watch first, read second | The film shows the staircase idea. The page fills in every step.
+Why does it matter that nothing is negative? A list of numbers that are never negative often counts something. Stanton hoped that these numbers would lead to a direct matching between the five groups, with no formulas at all. That matching is still not known.
+? The dream | If somebody finds what the quotient counts, we may be able to see the five equal groups directly. | The theorem says the dream is possible. It does not yet make it come true.
+
+# 3. When does the factor divide? | A test with ten bins
+? Turning algebra into sorting | We need a way to tell if the factor divides without doing the division.
+Dividing by $\Phi_5(\zeta^2)$ sounds like algebra, but it is really about sorting into bins. Even and odd powers never mix, because the factor has only even powers.
+? Evens and odds | An even power times an even power is even. An odd power times an even power is odd. So the even and odd halves can be handled one at a time.
+:: Lemma 4 (The bin test) | paper: compare Lemmas 2.1 and 2.2 | status: full
+? The factor divides when bins are equal | Sort the powers into ten bins by their last digit. The factor divides exactly when the five even bins agree and the five odd bins agree.
+Let $f(\zeta)=\sum_m c_m\zeta^m$ have whole-number coefficients, and let $s_r$ be the sum of all $c_m$ with $m\equiv r\pmod{10}$. Then $\Phi_5(\zeta^2)$ divides $f(\zeta)$ exactly when
+? Notation | $m\equiv r\pmod{10}$ means that $m$ and $r$ leave the same remainder when divided by 10.
+$$s_0=s_2=s_4=s_6=s_8\qquad\text{and}\qquad s_1=s_3=s_5=s_7=s_9.$$
+? Five equal and five equal | For size 9 the even bins hold 2 each and the odd bins hold 4 each. Indeed $5\times2+5\times4=30$.
+::
+:: Proof | status: full
+? Fold the line into a circle | Powers that differ by 10 look the same to the factor, so we may fold everything onto ten positions.
+The even powers of $f$ form a polynomial in $x=\zeta^2$, and the odd powers form $\zeta$ times another one. So it is enough to show this: $\Phi_5(x)$ divides $g(x)=\sum_i b_ix^i$ exactly when the five sums $t_r$ of the $b_i$ with $i\equiv r\pmod 5$ are equal.
+? Simplify first | With $x=\zeta^2$, ten bins become two sets of five bins.
+Notice that $x^5-1=(x-1)\Phi_5(x)$. So $\Phi_5(x)$ divides $x^{i+5}-x^i$, and replacing $x^{i+5}$ by $x^i$ does not change whether $\Phi_5(x)$ divides $g$. After all replacements, $g$ has become $t_0+t_1x+t_2x^2+t_3x^3+t_4x^4$.
+? Fold | Each time a power passes 5 we wrap it round to the start, like the hand of a five-hour clock.
+~ Notice that | A handy product | Multiply $(x-1)(1+x+x^2+x^3+x^4)$ and everything in the middle cancels.
+This has degree at most 4, the same as $\Phi_5(x)$. So it is a multiple of $\Phi_5(x)$ only if it is a number times $1+x+x^2+x^3+x^4$, that is, only if all $t_r$ are equal.
+? Same length, so just a scaling | A polynomial no longer than the factor can only be a plain multiple of it.
+::
+There is a second way to say this. The polynomial $\Phi_5(\zeta^2)$ is zero at eight complex numbers: the fifth roots of 1 other than 1 itself, and the negatives of those. A polynomial is divisible by it exactly when it vanishes at all eight.
+? Eight places to check | A fifth root of 1 is a number whose fifth power is 1. Four of them are not equal to 1. With their negatives we get eight points on the unit circle. | We will test the crank polynomial at these points in the next section.
+!circle | The eight special points. The crank polynomial has to vanish at every one.
+? Points on a circle | Multiplying by a fifth root of 1 is a turn by one fifth of a circle. A full set of five turns balances out to zero.
+
+# 4. Why the factor divides | A short proof with products
+? The first half of the theorem | We show that the crank polynomial is zero at the eight points. All we need is a famous product and some remainders mod 5.
+The first tool is the generating function that Andrews and Garvan used to define the crank in its modern form.
+? All sizes at once | A generating function handles every $n$ at the same time by adding a second label $q$.
+:: Theorem 5 (The product for the crank) | paper: equation (2.2) | status: quoted
+? One product holds every crank count | Multiply out the product. The number in front of $\zeta^mq^n$ is $M(m,n)$, as long as $n\geq2$.
+$$\sum_{n\geq 0}\operatorname{crank}_n(\zeta)\,q^n=\prod_{k\geq 1}\frac{1-q^k}{(1-\zeta q^k)(1-\zeta^{-1}q^k)}.$$
+? Reading it | Each $k$ brings one factor on top and two below. We compared it with the definition for every size from 2 to 18 by listing all partitions. | For $n=1$ the product gives slightly different numbers. That does not matter here, because our sizes start at 4.
+::
+The second tool is a classical expansion. For each $k$ take three factors:
+? A product that almost all cancels | Long products usually have crowded expansions. This one is mostly gaps.
+$$T(z;q)=\prod_{k\geq 1}(1-q^k)(1-zq^k)(1-z^{-1}q^k)=\sum_{j\geq 0}(-1)^jq^{j(j+1)/2}S_j(z).$$
+? Jacobi’s triple product | Only the triangular numbers $0,1,3,6,10,\dots$ appear as powers of $q$. This is one form of Jacobi’s triple product, from 1829. | It turns a question about products into a question about remainders of triangular numbers.
+Here $S_j(z)=z^{-j}+z^{-j+1}+\dots+z^{j}$, which has $2j+1$ terms. If $z$ is a fifth root of 1 other than 1, then any five neighbouring powers of $z$ add to 0. So
+? Five in a row cancel | $1+z+z^2+z^3+z^4=0$ for such a $z$. If the number of terms is a multiple of 5, the whole sum breaks into groups that cancel.
+$$S_j(z)=0\quad\text{whenever } 2j+1 \text{ is a multiple of } 5,\text{ that is, } j\equiv 2\pmod 5.$$
+? When the sum vanishes | Test it: $j=2$ gives five terms, and $j=7$ gives fifteen.
+| $j$ mod 5 | 0 | 1 | 2 | 3 | 4 |
+| $j(j+1)/2$ mod 5 | 0 | 1 | 3 | 1 | 0 |
+| $j(j+1)$ mod 5 | 0 | 2 | 1 | 2 | 0 |
+? Remainders to remember | A triangular number leaves remainder 3 only when $j\equiv2$. Twice a triangular number leaves remainder 1 only when $j\equiv2$. And 4 never appears in the first row, nor 3 or 4 in the second.
+:: Theorem 6 (Garvan’s equal bins) | paper: Theorem 2.3 | status: full
+? The crank polynomial vanishes at all eight points | This is why the factor divides. The paper quotes it from Garvan’s work. The short proof below uses only the table above.
+If $\zeta$ is a fifth root of 1 other than 1, then $\operatorname{crank}_{5n+4}(\zeta)=0$ and $\operatorname{crank}_{5n+4}(-\zeta)=0$. So $\Phi_5(\zeta^2)$ divides the crank polynomial of size $5n+4$.
+? Two families of zeros | The first says that the cranks fill five equal bins. The second splits each parity evenly too.
+::
+:: Proof | status: full
+? Make the bottom harmless | Multiply top and bottom so that the bottom only contains powers of $q^5$. Then only the top matters.
+**The point $\zeta$.** Multiply top and bottom of the crank product by the factors $(1-q^k)(1-\zeta^2q^k)(1-\zeta^{-2}q^k)$. The bottom now contains one factor for each fifth root of 1, and these five multiply to $1-q^{5k}$. The top is
+? Complete the set | Underneath we had two of the five roots of 1. Adding the other three gives a perfect fifth power.
+$$\prod_{k\geq 1}(1-q^k)\cdot T(\zeta^2;q).$$
+? A product of two sparse series | One is $T$ from above. The other is Euler’s pentagonal series.
+Euler’s expansion of $\prod(1-q^k)$ uses only the powers $i(3i-1)/2$ for whole numbers $i$, and these leave remainder 0, 1 or 2 mod 5. The powers in $T$ leave remainder 0, 1 or 3. To reach a total with remainder 4 there is only one way: $1+3$. The 3 forces $j\equiv 2$, and then $S_j(\zeta^2)=0$. So the top has no term $q^{5n+4}$ at all.
+? Only one combination, and it is zero | $0+4$ fails because 4 is not available. $2+2$ fails because 2 is not available in $T$. That leaves $1+3$, and its coefficient cancels. | This beautiful trick is in the style of Ramanujan and Garvan.
+Dividing by $\prod(1-q^{5k})$ only shifts powers of $q$ by multiples of 5. So the coefficient of $q^{5n+4}$ stays 0, which says that $\operatorname{crank}_{5n+4}(\zeta)=0$.
+? The bottom cannot spoil it | Terms with remainder 4 can only come from terms with remainder 4, and there are none.
+**The point $-\zeta$.** Now the bottom has the factors $(1+\zeta q^k)(1+\zeta^{-1}q^k)$. Multiply top and bottom by the three missing ones to get $1+q^{5k}$ below. The new top is
+? Same plan with plus signs | The five numbers $-\zeta^i$ are the solutions of $x^5=-1$, so the five factors multiply to $1+q^{5k}$.
+$$\prod_{k\geq 1}(1-q^{2k})(1+\zeta^2q^k)(1+\zeta^{-2}q^k)=\frac{T(\zeta;q^2)\,T(\zeta;q)}{\prod_{k\geq 1}(1-q^{5k})}.$$
+? Two sparse series again | To see this, write $1+zq^k=(1-z^2q^{2k})/(1-zq^k)$ with $z=\zeta^{2}$ and with $z=\zeta^{-2}$. Then complete the bottom once more. Note that $\zeta^4=\zeta^{-1}$. | We confirmed this identity by computer up to $q^{120}$.
+The powers in $T(\zeta;q^2)$ are $j(j+1)$, with remainder 0, 1 or 2. Those in $T(\zeta;q)$ leave 0, 1 or 3. A total of 4 again needs $1+3$. By the table, both numbers $j$ are then $\equiv2$, and both sums $S_j$ vanish. So there is no term $q^{5n+4}$ here either.
+? The same luck twice | $2+2$ would need a remainder 2 from the second series, which never has one.
+::
+!remain | Pick a remainder from each series and see which pairs reach 4.
+? Try every pair | Nine pairs, and just one of them adds to 4. That pair always carries a factor that is zero.
+
+# 5. A staircase makes it positive | The key idea of the paper
+? The second half | Now we know the division is exact. Why is nothing negative? Because the crank counts step down from the middle.
+Exact division does not stop negative numbers from appearing. For instance, $1+\zeta^5=(1+\zeta)(1-\zeta+\zeta^2-\zeta^3+\zeta^4)$. The authors noticed that a simple shape rules this out.
+? Division can go negative | The left side has no negative number, but the quotient has two. So we need to know more about the crank counts.
+:: Lemma 7 (Staircases divide well) | paper: Lemma 3.2 | status: full
+? The shape that saves us | If the numbers go down in steps of two from the middle, and read the same both ways, the quotient has no negative number. | This is the heart of the paper.
+Let $f(\zeta)=\sum_m c_m\zeta^m$ be divisible by $\Phi_5(\zeta^2)$. Suppose that $c_{-m}=c_m$ for all $m$, and that $c_m\geq c_{m+2}$ for all $m\geq 0$. Then no coefficient of $f(\zeta)/\Phi_5(\zeta^2)$ is negative.
+? What is being asked | Symmetric means the same left and right. The second condition compares only numbers two apart, so evens with evens and odds with odds.
+::
+:: Proof | status: full
+? Differences first, then add every tenth | Multiply by $1-\zeta^2$ and the hard factor becomes an easy one.
+Since $\Phi_5(\zeta^2)(1-\zeta^2)=1-\zeta^{10}$, the quotient $g$ satisfies
+? The telescope | $(1+x+x^2+x^3+x^4)(1-x)=1-x^5$. Put $x=\zeta^2$.
+$$g(\zeta)\,(1-\zeta^{10})=f(\zeta)\,(1-\zeta^2)=\sum_m a_m\zeta^m,\qquad a_m=c_m-c_{m-2}.$$
+? What the $a$ numbers are | They are the heights of the steps. On the left side of the staircase, each step goes up, so it is not negative.
+Write $g(\zeta)=\sum_m b_m\zeta^m$. Comparing coefficients gives $b_m-b_{m-10}=a_m$. Far to the left everything is 0, so
+? Work from the left | Each $b$ is the one ten places earlier plus a new step.
+$$b_m=a_m+a_{m-10}+a_{m-20}+\cdots.$$
+? Add every tenth step | A sum of steps. If all of these steps go up, the total cannot be negative.
+For $m\leq 0$ the numbers $c$ climb: $c_{m-2}\leq c_m$, by symmetry. So all the $a$ numbers in this sum are at least 0, and $b_m\geq 0$.
+? The left half is safe | Going right towards the middle, the staircase only climbs.
+~ For $m\leq 0$ the numbers | Climbing towards the middle | On the right side $c_m\geq c_{m+2}$. Mirror it and you get $c_{-m}\geq c_{-m-2}$.
+For the right half we use a mirror instead of more adding. Replace $\zeta$ by $\zeta^{-1}$. The top $f$ does not change, and $\Phi_5(\zeta^{-2})=\zeta^{-8}\Phi_5(\zeta^2)$. So $g(\zeta^{-1})=\zeta^{8}g(\zeta)$, which says that $b_{m}=b_{-m-8}$. If $m\gt 0$ then $-m-8\lt 0$, and we already know that those numbers are not negative.
+? The mirror | The quotient is also symmetric, around $-4$. You can see it in the size 9 example, where the powers $-9,-6,-5,-3,-2,1$ balance around $-4$. | The paper finishes this step by adding up steps in groups. The mirror is our shortcut.
+::
+!stairs | Step heights, then every tenth step added up. Watch the quotient for size 14 appear.
+? The proof as a film | Grey bars are the crank counts. Green steps go up and red steps go down. In the left half there are no red steps at all.
+
+# 6. The crank counts are a staircase | The last ingredient
+? One fact left to find | We need the crank counts to step down in twos from the middle.
+Do crank counts have this shape? Neighbouring counts can wobble when $n$ is small. For size 9 they run $2,3,2,3,1,\dots$ from the middle. For large sizes the wobble disappears.
+? A wobble at small sizes | The even and odd counts are slightly out of step. Comparing in twos avoids the wobble.
+:: Theorem 8 (Ji and Zang) | paper: Theorem 2.4 | status: quoted
+? The deep input | From size 44 on, crank counts never go up as you walk away from the middle, except for a blip at the very end. | The authors saw that it was just what Stanton’s guess needed.
+If $n\geq 44$ and $1\leq m\leq n-1$, then $M(m-1,n)\geq M(m,n)$.
+? Why it stops before the end | The partition with a single part $n$ has crank $n$, and nothing has crank $n-1$. So the last two counts are 0 and 1, which is a step up.
+::
+We do not prove this theorem. Its proof takes a full paper of its own. We checked it by computer for sizes up to 130. The last size where it fails is 43, exactly as the theorem says.
+? Honest about what we borrow | This is the one hard fact on the page that we take on trust, together with the product for the crank.
+:: Lemma 9 (Steps of two) | paper: used in the proof of Theorem 1.3 | status: full
+? Now without exceptions | Comparing in twos, the counts step down for every size from 4 on.
+If $n\geq 4$, then $M(-m,n)=M(m,n)$, and $M(m,n)\geq M(m+2,n)$ for all $m\geq 0$.
+? Just what Lemma 7 needs | Symmetry and steps of two.
+::
+:: Proof | status: full
+? Theorem 8 twice, plus the last step | Two single steps make a double step. The end needs one extra look.
+The product in Theorem 5 does not change when $\zeta$ and $\zeta^{-1}$ trade places, which gives the symmetry. Let $n\geq 44$. If $m+2\leq n-1$, use Theorem 8 twice.
+? Two small steps down | $M(m,n)\geq M(m+1,n)\geq M(m+2,n)$.
+If $m+2=n$, we need $M(n-2,n)\geq M(n,n)$. Only the partition $n$ itself has crank $n$, so the right side is 1. The partition $(n-2)+2$ has crank $n-2$, so the left side is at least 1. If $m+2\gt n$, the right side is 0.
+? The blip at the end | One partition against one partition. The step is level, which is allowed.
+~ If $m+2\gt n$ | Beyond the end | No partition of $n$ has a crank bigger than $n$.
+For $4\leq n\leq 43$ there are finitely many numbers to compare. Our program checked them all.
+? Small sizes by computer | The check takes less than a second. Only sizes 2 and 3 fail, and they are not of the form $5n+4$.
+::
+
+# 7. Putting it together | The proof in four lines
+? The finish | Equal bins give exact division. The staircase gives positivity.
+:: Proof of Theorem 2 | status: full
+? Assemble the pieces | Each half of the theorem has one key fact behind it.
+Take a size $N=5n+4$. By Theorem 6 the factor $\Phi_5(\zeta^2)$ divides $\operatorname{crank}_N(\zeta)$, so the quotient has finitely many terms and whole-number coefficients. By Lemma 9 the coefficients of $\operatorname{crank}_N(\zeta)$ are symmetric and step down in twos. Then Lemma 7 says that no coefficient of the quotient is negative.
+? Done | Two tools, one from algebra and one from comparing sizes. Neither would be enough alone. | Engineers also split problems like this: first show that a design balances exactly, then show that nothing goes below a safe level.
+::
+- **What we used without proof:** the product for the crank, and the staircase theorem of Ji and Zang.
+? The borrowed facts | Both have been published and checked by other experts.
+- **What the authors added:** the link between a staircase shape and a positive quotient, and the use of it for this guess and for its companions.
+? The new idea | Once you see the staircase, the guess is no longer mysterious.
+- **What is still unknown:** what the quotient counts. For size 14 it has 17 terms and its numbers add up to 27, which is $135\div5$.
+? An open invitation | Find 27 objects of 17 kinds that explain size 14, in a way that works for every size, and you will have gone further than this theorem.
+The same paper settles a companion guess, where the crank is adjusted for the primes 5, 7 and 11. That is [OPAC-004](../read/opac-004.html). It also shows that the guess for Dyson’s first score, the rank, would follow from a staircase for the rank. That one was settled later, and it is [OPAC-002](../read/opac-002.html).
+? Family of problems | Three questions, one idea. | If you enjoyed the staircase, OPAC-004 uses it with a twist at both ends.

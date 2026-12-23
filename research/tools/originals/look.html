@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Look over an original reader</title>
 <style>body{margin:0;font:12px system-ui}#row{display:flex;gap:6px}iframe{border:0;outline:1px solid #999;flex:none}pre{margin:4px;white-space:pre-wrap}</style>
 <!-- ?r=stanley-06&w=390&at=0,3,6,9 shows the page at that width, scrolled to each picture (0 is the top; h2 means section 2; p12 opens part 12).
+     ?r=stanley-06&pics=1&frame=2 shows every picture at once.
      ?r=stanley-06&test=1 opens every part and reports faults. Serve from the repository root. -->
 <pre id="o">Working</pre><div id="row" aria-hidden="true"></div>
 <script>
@@ -39,6 +40,15 @@ if(q.get('test'))for(const slug of q.get('r').split(',')){
   f.remove();
  }
  said.push(...new Set(bad.map(b=>'  '+b)));
+}
+else if(q.get('pics')){
+ // Every picture on one screen. frame=k sets the film frames.
+ const {d}=await open(q.get('r').split(',')[0],1580,880),all=[...d.querySelectorAll('.oviz')];
+ for(const b of all){b.scrollIntoView({behavior:'instant'});for(let i=0;i<20&&!b.children.length;i++)await wait(50)}
+ const box=d.createElement('div');box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;padding:4px';
+ const from=+(q.get('from')||0);
+ for(const b of all.slice(from,from+10)){b.style.width='300px';b.style.minHeight=0;box.append(b);if(q.get('frame'))for(const s of b.querySelectorAll('input[aria-label="Animation frame"]')){s.value=Math.min(+q.get('frame'),+s.max);s.oninput()}}
+ d.body.replaceChildren(box);d.documentElement.scrollTop=0;
 }
 else for(const at of (q.get('at')||'0').split(',')){
  const {f,d,win}=await open(q.get('r'),w,h);
