@@ -1,4 +1,4 @@
-// Pictures for the OPAC-001 explanation. The circles and roads are output of the Lean functions
+// Pictures for the word for word edition of OPAC-001. They open beside the paper. The circles and roads are output of the Lean functions
 // OPAC.Port.Direct.turn5, turn7 and OPAC.Port.labelledMatch.
 (()=>{
 'use strict';
@@ -67,5 +67,74 @@ steps('compare','Three rules at a glance',['The ticket walk works for every size
  const R=[['ticket walk',1,1,0],['rim rule',1,0,1],['strip move',0,1,1]];['for all','no counts','quick'].forEach((s,j)=>g.text(146+66*j,16,s,'muted',11));
  R.forEach(([n,...v],r)=>{const y=34+r*32;g.rect(6,y,308,27,r===i?'sand':'none',r===i?'gold':'line');g.text(14,y+14,n,'ink',12.5,'start',r===i?700:400);v.forEach((q,j)=>g.text(146+66*j,y+14,q?'✓':'–',q?'teal':'red',15))});
 },136);
-lesson({scene:'mirror',frames:[0,1,1,2],steps:['Rank = biggest part minus number of parts. Put it on a clock with five hours. The partition 7 + 2 has rank 5, so it stands at hour 0.','The partner rules lead forward to hours 1 and 2.','Flipping the picture changes the sign of the rank. This gives hours 4 and 3.','One partition for each hour: a complete circle.'],title:'One circle, half of it in the mirror',question:'What does the mirror do to hour 2 on a five-hour clock?',options:['It becomes hour 3','It becomes hour 4','It stays hour 2'],correct:0,link:'The rank changes sign, and −2 is the same hour as 3.',next:['clock','wires','strip']});
+const flipped=q=>Array.from({length:q[0]||0},(_,i)=>q.filter(v=>v>i).length),join=q=>q.length?q.join(' + '):'nothing',rk=q=>q.length?q[0]-q.length:0,sum=q=>q.reduce((a,b)=>a+b,0);
+function young(g,x,y,q,s,paint){q.forEach((n,r)=>{for(let c=0;c<n;c++){const f=paint?.(r,c)||'mint';g.rect(x+c*s,y+r*s,s-1.4,s-1.4,f,f==='mint'?'teal':f==='sand'?'gold':f==='lilac'?'purple':'line',2)}})}
+const LIST=[[7,2],[5,3,1],[4,3,1,1],[3,3,3],[6,1,1,1],[5,1,1,1,1],[4,2,2,1]];
+widget('flip','Flip a partition',t=>{
+ const c=t.canvas(170);let q=LIST[2],say;
+ const go=()=>{const g=c.clear(),f=flipped(q),z=15,hue=(r,k)=>['sand','mint','lilac'][Math.min(r,k)%3];young(g,14,26,q,z,hue);young(g,184,26,f,z,hue);g.arrow(140,70,172,70,'ink',2);g.text(14,12,'rank '+neg(rk(q)),'ink',12.5,'start');g.text(184,12,'rank '+neg(rk(f)),'ink',12.5,'start');
+  const same=join(q)===join(f),h=[];for(let i=0;i<q.length&&q[i]>i;i++)h.push(q[i]-i+f[i]-i-1);
+  say(same?join(q)+' is its own mirror image, so its rank is 0. The coloured hooks have '+h.join(', ')+' boxes: different odd numbers.':join(q)+' becomes '+join(f)+'. The rank changes its sign. Each coloured hook keeps its size.')};
+ const s=t.pick('Partition',LIST.map((v,i)=>[i,join(v)]),v=>{q=LIST[v];go()});s.value=2;t.button('Flip it',()=>{q=flipped(q);go()});say=t.say();go();
+});
+const sx=v=>160+v*17.5;
+function scores(g,lo=-8,hi=8,y=172){g.line(sx(lo),y,sx(hi),y,'line',1.5);for(let v=lo;v<=hi;v++){g.line(sx(v),y-3,sx(v),y+3,'line',1.5);g.text(sx(v),y+14,neg(v),'muted',11)}}
+const brick=(g,y,list,c)=>{g.line(sx(Math.min(...list)),y,sx(Math.max(...list)),y,c==='teal'?'mint':'sand',5);list.forEach(v=>g.circle(sx(v),y,6,c))};
+const hop=(g,y,a,b,c)=>{const [u,v]=[sx(a),sx(b)],h=Math.min(62,14+Math.abs(v-u)*.55),up=b>a?-1:1;g.path('M'+u+' '+(y+7*up)+'Q'+(u+v)/2+' '+(y+up*(h+8))+' '+v+' '+(y+7*up),c,2)};
+const L=i=>[-2,-1,0,1,2].map(v=>v+i),E5=i=>[-3,-1,0,1,3].map(v=>v+i);
+steps('spread','Perfect and stretched circles',['A perfect circle with five hours: five neighbouring scores. Four small steps go up and one jump of 4 goes back down. In total the score moves by 8.','A stretched circle. The scores −2 and 2 are replaced by 3 and −3, which are the same hours. The way round is 0, 1, −3, 3, −1 and back to 0. The biggest jump is 6 and in total the score moves by 16.','Swap bricks: two perfect circles (above) use exactly the same scores as one perfect and one stretched circle (below).','The six best circles for the number 9. The ranks 7 and −7 do not occur, so the top and bottom circles must stretch. A third one stretches in the middle. In total the ranks move by 3 · 8 + 3 · 16 = 72.','Now give 9 the rank 7 instead of 8, and 1 + 1 + ⋯ + 1 the rank −7 instead of −8. With this modified rank all six circles are perfect.'],(i,g)=>{
+ if(i<2){scores(g,-4,4,150);const l=i?E5(0):L(0),w=i?[0,1,-3,3,-1,0]:[-2,-1,0,1,2,-2];brick(g,86,l,i?'gold':'teal');for(let k=0;k<5;k++)hop(g,86,w[k],w[k+1],Math.abs(w[k+1]-w[k])>1?'red':'blue');return}
+ if(i===2){scores(g,-4,4,150);brick(g,26,L(-1),'teal');brick(g,50,L(1),'teal');g.text(160,76,'same scores','muted',12);brick(g,102,L(0),'teal');brick(g,126,E5(0),'gold');return}
+ scores(g);const rowsOf=i===3?[[E5(-5),1],[L(-2),0],[L(0),0],[E5(0),1],[L(2),0],[E5(5),1]]:[-7,-4,-2,-2,0,3].map(s=>[L(s+2),0]);rowsOf.forEach(([l,e],r)=>brick(g,18+r*26,l,e?'gold':'teal'));
+},194);
+widget('cone','Points with the same energy',t=>{
+ const c=t.canvas(236);let k='Q',n=3,say;
+ const en=(a,b)=>k==='Q'?(a*a+4*a*b+b*b+a+b)/2:(3*a*a+3*b*b+a+b)/2,ok=(a,b)=>k==='D'||a>=0&&b>=0||a<0&&b<0;
+ const go=()=>{const g=c.clear(),X=a=>160+a*19,Y=b=>118-b*19,hit=[];if(k==='Q'){g.rect(X(0)-9,Y(5)-9,113,113,'mint','none',4);g.rect(X(-5)-9,Y(-1)-9,95,95,'mint','none',4)}
+  for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++){const f=ok(a,b)&&en(a,b)===n;if(f){hit.push([a,b]);const s=(mod(a+b,2)?-1:1)*(k==='Q'&&a<0?-1:1);g.node(X(a),Y(b),s>0?'+':'−',s>0?'gold':'purple',8.5)}else g.circle(X(a),Y(b),2.2,ok(a,b)?'ink':'line')}
+  g.text(X(0),Y(5)-15,'b','muted',11);g.text(X(5)+18,Y(0),'a','muted',11);
+  say(hit.length?'Energy '+n+': '+hit.map(q=>'('+q.map(neg).join(', ')+')').join(', ')+'. The colour shows the sign.':'No point has energy '+n+'.')};
+ t.pick('Energy',[['Q','Q (only in the shaded cone)'],['D','D (the whole grid)']],v=>{k=v;go()});t.slider('Value',0,12,3,v=>{n=v;go()});say=t.say();go();
+});
+steps('fork','Follow one partition through the forks',['On the left are 6 partitions: 5 begin with 0 and 1 begins with 1. On the right the numbers are the same. A fair share for the first box is 5 · 5 / 6, which is 25/6.','Round down on the diagonal and round up elsewhere. Now 4 + 1 = 5 and 1 + 0 = 1, so every row and every column has the right total.','Our partition 7 + 2 is the only one in the row with total 1. Its 1 is in the first column. So the partner begins with one more 0.','Go on like this. The numbers of possible partners fall from 6 to 5, 5, 5, 4, 2 and 1. The last one left is 2 + 2 + 2 + 1 + 1 + 1.'],(i,g)=>{
+ if(i<3){const v=i?[['4','1'],['1','0']]:[['25/6','5/6'],['5/6','1/6']];g.text(166,12,'partner’s next step','muted',11.5);['0','1'].forEach((s,j)=>{g.text(136+j*62,32,s,'ink',14);g.text(136+j*62,154,j?'1':'5','teal',14)});['0','1'].forEach((s,r)=>{g.text(92,64+r*52,s,'ink',14);g.text(236,64+r*52,r?'1':'5','teal',14);[0,1].forEach(j=>g.cell(107+j*62,40+r*52,58,48,v[r][j],i===2&&r===1&&j===0?'sand':i===2&&r===1?'mist':'mint','ink',17,i===2&&r===1&&j===0?'gold':'teal'))});g.text(42,54,'step of','muted',11.5);g.text(42,68,'7 + 2','muted',11.5);g.text(276,86,'totals','muted',11.5);return}
+ const B=[6,6,5,5,5,4,2,1];B.forEach((n,k)=>{const x=16+k*27;for(let j=0;j<n;j++)g.circle(x,120-j*14,5,k===7?'gold':'teal');g.text(x,138,k,'muted',11.5)});g.text(112,156,'zeros written so far','muted',11.5);young(g,254,46,[2,2,2,1,1,1],14,()=>'sand');
+},168);
+widget('dyson','Column out, row in',t=>{
+ const c=t.canvas(158),S=[[4,2,1],[3,3,1],[2,2,1,1],[5,1]];let q=S[0],k=1,sl,say;
+ const go=()=>{const lo=rk(q);if(k<lo)k=lo;const g=c.clear(),w=q.length+k-1,rest=q.map(v=>v-1).filter(v=>v),m=w?[w,...rest]:rest;young(g,16,26,q,17,(r,j)=>j?'mint':'sand');young(g,176,26,m,17,r=>w&&!r?'lilac':'mint');g.arrow(128,62,164,62,'ink',2);g.text(16,12,'rank '+neg(rk(q)),'ink',12.5,'start');g.text(176,12,'rank '+neg(rk(m)),'ink',12.5,'start');
+  say('Take away the first column ('+q.length+' boxes) and put a row of '+q.length+' + '+neg(k)+' − 1 = '+w+' on top. The old rank was at most '+neg(k)+'. The new rank is at least '+neg(k-2)+'. The size goes from '+sum(q)+' to '+sum(m)+'. Read from right to left, the row goes out and the column comes back.')};
+ const fit=()=>{sl.min=rk(q);sl.max=rk(q)+3;sl.set(k=rk(q)+1)};
+ t.pick('Partition',S.map((v,i)=>[i,join(v)]),v=>{q=S[v];fit();go()});sl=t.slider('Limit c for the rank',1,4,2,v=>{k=v;go()});say=t.say();fit();go();
+});
+widget('franklin','Franklin’s move',t=>{
+ const c=t.canvas(140),S=[[7,6,4,2],[6,5,4],[7,4,2],[5,4,3],[8,1],[4,3]];let q=S[0],b,sel,say;
+ const look=()=>{const h=q.length,s=q[h-1];let v=1;while(v<h&&q[v]===q[v-1]-1)v++;return {h,s,v,down:s<=v&&s<h,up:s>v&&(v<h||s>v+1)}};
+ const go=()=>{const g=c.clear(),{h,s,v,down,up}=look();young(g,60,16,q,19,(r,j)=>r===h-1&&down?'sand':r<v&&j===q[r]-1&&up?'lilac':'mint');b.disabled=!(down||up);
+  say(down?'The last row has '+s+(s>1?' boxes':' box')+' and the slanted edge has '+v+'. Move the row onto the edge.':up?'The slanted edge has '+v+(v>1?' boxes':' box')+' and the last row has '+s+'. Move the edge under the picture.':join(q)+' cannot move. Its size '+sum(q)+' is a pentagonal number.')};
+ sel=t.pick('Different parts',S.map((v,i)=>[i,join(v)]),v=>{q=S[v];go()});
+ b=t.button('Move',()=>{const {h,s,v,down}=look();q=down?q.slice(0,-1).map((n,i)=>i<s?n+1:n):[...q.map((n,i)=>i<v?n-1:n),v];go()});say=t.say();go();
+});
+steps('telescope','Only the ends stay',['Each step of the interval gives one plus and one minus.','A minus and the next plus belong to the same power, so they cancel.','Only the first and the last object are left, just like (b − a) + (c − b) + (d − c) = d − a.'],(i,g)=>{
+ for(let k=0;k<5;k++){const x=30+k*65,inner=k>0&&k<4;if(k<4)g.line(x,60,x+65,60,'line',2);const out=i===2&&inner;if(k>0)g.node(x-(inner?11:0),60,'+',out?'mist':'gold',11,out?'line':'white');if(k<4)g.node(x+(inner?11:0),60,'−',out?'mist':'purple',11,out?'line':'white');if(i===1&&inner)g.path('M'+(x-11)+' 44Q'+x+' 22 '+(x+11)+' 44','red',2.5)}
+},100);
+widget('rim','Read the outline as zeros and ones',t=>{
+ const c=t.canvas(214),S=[[7,2],[2,2,2,1,1,1],[4,3,1,1],[3,3,3],[9]];let q=S[0],k=0,sl,say;
+ const word=()=>{let w='',b=9;for(const v of q){while(b>v){w+='0';b--}w+='1'}return w};
+ const go=()=>{const g=c.clear(),w=word();let b=9,r=0;const pts=[[9,0]];[...w.slice(0,k)].forEach(d=>{if(d==='0')b--;else r++;pts.push([b,r])});
+  const x=70,y=50,z=22;q.forEach((n,i)=>{for(let j=0;j<n;j++)g.rect(x+j*z,y+i*z,z-1.4,z-1.4,i<r?'mint':'white',i<r?'teal':'line',2)});
+  if(pts.length>1)g.path('M'+pts.map(([a,d])=>(x+a*z)+' '+(y+d*z-1)).join('L'),'gold',4);g.circle(x+b*z,y+r*z-1,5,'gold');
+  const s=Math.min(20,300/w.length);[...w].forEach((d,i)=>g.cell(10+i*s,8,s-2,22,d,i<k?d==='1'?'sand':'mist':'white',i<k?'ink':'line',12.5,'line'));
+  say(k?(w[k-1]==='0'?'A 0: the width goes down to '+b+'.':'A 1: take a row of '+b+'.')+(k===w.length?' Finished: '+join(q)+', rank '+neg(rk(q))+'. The paper then fills up with zeros.':''):'Start at the top right with width 9.')};
+ const fit=()=>{sl.max=word().length;sl.set(k=0)};
+ t.pick('Partition',S.map((v,i)=>[i,join(v)]),v=>{q=S[v];fit();go()});sl=t.slider('Letters read',0,9,0,v=>{k=v;go()});say=t.say();fit();sl.set(k=4);go();
+});
+const WORD=['01110','01101','11100','00111','10110'];
+steps('words','The stretched circle of words',['Five places, numbered −2 to 2, and three ones. The ones stand at −1, 0 and 1, so the score is 0.','The ones stand at −1, 0 and 2. The score is 1.','Now −2 − 1 + 0 = −3. This is hour 2 on the clock, but the score has jumped down by 4.','0 + 1 + 2 = 3. A jump of 6 up.','−2 + 0 + 1 = −1. The next step leads back to the first word. In total the score has moved by 1 + 4 + 6 + 4 + 1 = 16.'],(i,g)=>{
+ [-2,-1,0,1,2].forEach((v,j)=>g.text(70+j*30,12,neg(v),'muted',11.5));
+ WORD.forEach((w,r)=>{const y=24+r*31;[...w].forEach((d,j)=>g.cell(56+j*30,y,28,26,d,r>i?'white':d==='1'?r===i?'sand':'mint':'mist',r>i?'line':'ink',14,r===i&&d==='1'?'gold':'line'));if(r<=i)g.text(254,y+13,'score '+neg([...w].reduce((a,d,j)=>a+(d==='1'?j-2:0),0)),r===i?'gold':'muted',13)});
+},184);
+// Activities from the shared set open in the side panel too, so nothing stands between the lines of the paper.
+[['rankLab','Work out a rank by hand','partition',{view:'rank'}],['fiveLab','Five equal piles','sorting',{stat:'rank',m:5,n:14}],['sevenLab','Seven equal piles','sorting',{stat:'rank',m:7,n:12}],['crankLab','Work out a crank by hand','partition',{view:'crank'}]].forEach(([n,title,key,o])=>widget(n,title,t=>{const b=document.createElement('div');t.box.append(b);window.mountLab(b,key,{...o,bare:true})}));
+lesson({scene:'mirror',frames:[0,1,1,2],steps:['Rank = biggest part minus number of parts. Put it on a clock with five hours. The partition 7 + 2 has rank 5, so it stands at hour 0.','The partner rules lead forward to hours 1 and 2.','Flipping the picture changes the sign of the rank. This gives hours 4 and 3.','One partition for each hour: a complete circle.'],title:'One circle, half of it in the mirror',question:'What does the mirror do to hour 2 on a five-hour clock?',options:['It becomes hour 3','It becomes hour 4','It stays hour 2'],correct:0,link:'The rank changes sign, and −2 is the same hour as 3.',next:['clock','wires','strip','spread']});
 })();

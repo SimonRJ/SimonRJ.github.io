@@ -1,0 +1,629 @@
+# Notes for the verbatim edition of OPAC-001. Keys are printed by research/tools/opac001_text.py.
+# keys | heading | explanation | why it is here | picture
+front | Moving every partition round the clock | This paper takes the partitions of a number, sorts them by a simple score called the rank, and gives an exact rule that moves each one to a partner in the next group. After 5 or 7 moves you are home again. | It answers OPAC-001, a question asked by Dennis Stanton in 2019. | clock
+title | The title, word by word | <b>Bijections</b> are perfect pairings. <b>Ramanujan’s congruences</b> say that certain partition numbers divide by 5 or 7. <b>Formal verification</b> means that a computer program, Lean, has checked proofs line by line. | |
+author | The author | Simon Watts wrote the paper and also runs this library. Section 21 describes the AI assistance. | |
+date | Preprint | A preprint is a paper that has been made public but has not been reviewed by a journal. | |
+contents | Contents | The paper has seven parts. Part II answers OPAC-001. Parts III to V ask for the best possible circles. Part VI turns the rules into programs and says what Lean has checked. The page numbers belong to the PDF. | |
+abstract | The whole paper in two paragraphs | The first paragraph is about finding circles. The second is about finding the calmest circles. | |
+abs.1 | Three ways to make the circles | <b>Signed walks</b> work without knowing that the groups are equally big. The <b>boundary rule</b> is quick but uses that fact. The <b>strip rule</b> just slides a few boxes and covers almost every partition. | | compare
+abs.2 | The best circles, and what was checked | Many different rules make valid circles. This part finds rules whose ranks jump as little as possible, for ranks, for cranks and for strings of zeros and ones. | |
+0.1 | Subject codes | These codes are like shelf numbers in a library. 05A17 stands for partitions and 11P83 for congruences of partitions. | |
+0.2 | Keywords | Search terms that help other researchers find the paper. | |
+0.3 | The two questions | First: how can one partition work out its own partner, without looking at a list of all the others? Second: once we have circles, how small can the jumps in rank be? | |
+§guide | A map of the results | The main theorems at a glance, with a code that says how much of each one Lean has checked. | |
+guide.1 | How to read the letters | <b>D</b> means that Lean proves the statement directly. <b>P</b> means that Lean proves parts of it or a slightly different form. <b>H</b> means there is an extra assumption. <b>C</b> is a finite computer check and <b>W</b> is a written proof only. | It keeps the paper honest about what a computer has checked and what it has not. |
+guide.2 | The fourteen main results | The first row is the answer to OPAC-001. Its code is D, so Lean proves it for every size. | |
+guide.3 | What depends on what | Every arrow means “this is used there”. | |
+guide.4 | The road to the first circles | Signs and matches come first, then walks with labels, then the labels are removed. The counts go to the boundary rule and the finished circles help the strip rule. | |
+guide.5 | The road to the best circles | This part needs none of the signed walks. It starts from a table of how often each score occurs. | |
+P1.1 | Part I: the words we need | This part fixes the meaning of rank, circle and mirror. | |
+P1.2 | Two independent stories | You can read the search for the best circles (Part III) without the construction in Part II. | |
+§1 | The problem and the answer | The definition of the rank, Stanton’s question and the main theorem are all in this section. | | clock
+1.1 | Partitions | A <b>partition</b> of 9 is a way to write 9 as a sum, such as 5 + 2 + 1 + 1. The order does not matter, so we write the biggest part first. $\mathcal Y(n)$ is the set of all partitions of $n$. | |
+1.2 | The rank | Take the biggest part and subtract the number of parts. For 5 + 2 + 1 + 1 this is $5-4=1$. The empty partition gets rank 0. | Freeman Dyson introduced this score in 1944. | rankLab
+1.3 | The mirror and the groups | $J$ flips the picture so that rows become columns. The biggest part and the number of parts swap, so the rank changes its sign. $A_r$ is the group of partitions whose rank leaves remainder $r$ after dividing by $p$. | Think of a clock with $p$ hours. $A_r$ is everyone standing at hour $r$. | flip
+1.4 | Dyson’s guess and Stanton’s question | Dyson noticed that the five groups for 4, 9, 14, … are equally big, and so are the seven groups for 5, 12, 19, … . This was proved in 1954 by comparing formulas. Stanton asks for a rule that says who goes to whom. | Equal numbers alone do not tell you which partner to choose. | fiveLab
+Theorem 1.1 | The answer to OPAC-001 | For every size in the two lists there is a definite rule $f$. It moves the rank on by one hour, comes home after exactly $p$ steps, and runs backwards when seen in the mirror. | This is the main result of the paper. Lean has checked it for every size. | clock
+1.5 | Which sizes | Five hours go with $n=4,9,14,\ldots$ and seven hours go with $n=5,12,19,\ldots$ . The sign $\equiv$ means “leaves the same remainder”. | | sevenLab
+1.6 | The three promises | First: the rank goes up by 1 on the clock. Second: $f^p=\mathrm{id}$ says that $p$ steps bring every partition home. Third: $JfJ=f^{-1}$ says that flipping, stepping and flipping back is one step backwards. | |
+1.7 | No shortcuts | The hour changes with every step, so you cannot be home before $p$ steps have passed. | |
+1.8 | A first example | $(7,2)$ has rank 5 and goes to $(8,1)$ with rank 6. The notation $1^4$ is short for four ones, so $(5,1^4)$ is 5 + 1 + 1 + 1 + 1. | The second example uses the strip rule, which may give a different partner. | strip
+Figure 1 | Slide two boxes round the corner | Two boxes leave the top row and join the first column. The number of boxes stays 9. The rank drops from 0 to −4, and −4 is the same hour as 1 on a five-hour clock. | | strip
+1.9 | Two routes | The first route proves along the way that the groups are equal. The second route uses this as a known fact. They give different partners for the same partition, and both are correct. | | compare
+1.10 | Add a label | It is easier to pair up <i>copies</i> of partitions than the partitions themselves. $[d]$ is the list of labels $0,1,\ldots,d-1$. | |
+Theorem 1.2 | A pairing with labels | Give every partition 5 labels when $p=5$, or 14 labels when $p=7$. Then there is a perfect pairing between all labelled partitions at hour $r$ and all those at hour $r+1$. | The next step, in Section 6, is to get rid of the labels. | wires
+1.11 | For every hour | The same kind of pairing works between any two neighbouring hours. | |
+1.12 | How to read the arrow | The input is a partition from $A_r$ together with a label. The output is a partition from $A_{r+1}$ with a label. $\Phi$ is the Greek letter Phi. | | wires
+1.13 | No list needed | You can work out one answer, or go back from it, without writing down the whole group. | That is what makes the rule <i>explicit</i>. |
+§1.1 | The recipe in three steps | This section is the complete recipe: walk along a labelled wire, remove the labels, then close the circle. | | rounds
+1.14; 1.15 | Ramanujan’s congruences come for free | Every circle takes one partition from each hour. So the total number of partitions $P(n)$ is a multiple of 5 or of 7. For example $P(4)=5$, $P(9)=30$ and $P(5)=7$. | Ramanujan found these two facts in 1919. Here you can see the groups of five and seven. |
+1.16 | Why not just sort two lists? | You could write both groups in order and pair first with first. But that only works if you already know that the lists are equally long. The walk does not need to know. | It avoids going round in a logical circle. |
+1.17 | Before you start | Work out the size and the hour of your partition. A label is called a <b>port</b>, like a numbered socket. The number $h$ is 2 or 3, which is half the clock. | |
+1.18 | Step 1: follow the wire | Two kinds of steps alternate, like left foot and right foot. You stop when you reach a labelled partition of the right size. Sometimes the walk visits smaller partitions first. | Section 5 gives the details. | walk
+1.19 | Step 2: remove the labels | Everyone on the left makes an offer through port 0. Someone on the right may receive several offers and accepts the one at the lowest port. Those who were refused try again in the next round. | Section 6 proves that this always ends with perfect pairs. | rounds
+1.20 | Step 3: close the circle | Walk from hour 0 to hour $j$ with the pairings $g$. For the other half of the clock, flip, walk, and flip back. To take one step, first find the starting partition $s$ at hour 0 and then go to the next hour. | Using the mirror guarantees that the circle closes. | mirror
+1.21 | Try it with 7 + 2 | The offer from $(7,2)$ arrives at port 2 of $(8,1)$. Ports 0 and 1 there received no offer, so port 2 wins. The next stop after $(8,1)$ is $(6,1,1,1)$. | | clock
+1.22 | Some freedom, and an open question | If you number the ports in another order you may get other circles. They would be just as valid. Nobody knows one simple move on the picture that works for every partition. | This last sentence tells other researchers what is left to do. |
+§1.2 | The second question | The clock only looks at remainders. The real ranks can still jump a lot. How calm can the circles be? | | spread
+1.23 | A preview of Part III | On some circle the ranks must stretch over at least $p+1$. A small change to two special partitions allows circles with $p$ neighbouring ranks. The number $D$, the <b>defect</b>, tells how many circles have to be stretched. | | spread
+§2 | Words used in the whole paper | This section explains ranks, cranks, mirrors and three ways to measure how much a circle moves. | | flip
+2.1 | Pictures and the crank | We draw each part as a row of boxes. The <b>crank</b> is another score. If there are no ones it is the biggest part. If there are $u$ ones, count the parts bigger than $u$ and subtract $u$. | The rank does not explain Ramanujan’s third congruence, for 11. The crank explains all three. | crankLab
+2.2 | Two mirrors and three costs | The first rule says that the mirror changes the sign of the score. The second says that it reverses the arrows. On a circle, $W$ is the largest score minus the smallest, $\Delta$ is the biggest single jump, and $V$ is the total of all jumps. | These three costs are made as small as possible in Part III. | spread
+2.3 | What the quick rule needs | The boundary rule only needs to know that the groups are equally big. This follows from Theorem 1.2: count the labelled copies and divide by $d$. | |
+§2.1 | Where the question comes from | Some history, and which ideas here might help with other problems. | |
+2.4 | An earlier question | James Propp asked in 2013 for a map that raises the rank modulo 5. | |
+2.5 | A hundred years of partitions | 1919: Ramanujan finds the congruences. 1944: Dyson guesses why. 1954: Atkin and Swinnerton-Dyer prove it. 2019: Stanton asks for the circles. | |
+2.6 | Two different symmetries | Flipping can turn one circle into another one, or turn a circle onto itself. A <b>dihedral group</b> is the set of all turns and flips of a regular polygon, such as a pentagon. | | mirror
+2.7 | The label trick works elsewhere | Removing labels needs only a two-way pairing between labelled copies. It does not matter that the objects are partitions. | |
+2.8 | The counting trick works elsewhere too | Picture a tree that forks at every step. If you can count the good leaves on each branch, you can pair the leaves of two trees without listing them. | | fork
+2.9 | Earlier formulas | Garvan and Bradley-Thrush studied related formulas. A formula says that two totals agree. Here every single term gets a partner, which is much more information. | |
+2.10 | Where to go next | The best circles are in Parts III to V. Extra details on the formulas are in Appendices C to E. | |
+P2.1 | Part II: building the circles | Sections 3 to 6 build the circles with walks. Sections 7 and 8 give two quicker rules. | | compare
+P2.2 | How the three rules fit together | The walk proves that the groups are equal, which the boundary rule needs. It also handles the few partitions that the strip rule cannot. | |
+§3 | Plus, minus and a walk | Each object gets a plus or a minus sign. A walk that switches between two pairings produces a third pairing. | | walk
+3.1 | What a match is | A <b>match</b> pairs all objects so that each pair has one plus and one minus. So the total of all signs is 0. The sign $\sqcup$ means: put two collections side by side and keep all copies. | |
+Lemma 3.1 | Splicing | Suppose we can match everything, and also match only the helpers. Then there is a definite match for the objects that are not helpers. | The whole construction uses this little fact again and again. | walk
+3.2 | What is given | $S$ is the whole collection. $E$ is the part we care about. Everything outside $E$ is a helper. | |
+pf Lemma 3.1 | Walk until you are back in $E$ | You never have a choice, so the walk gives one definite answer. | | walk
+3.3 | Why the walk must stop | Colour the two pairings red and blue and step red, blue, red, … . Each step can be undone, so you never visit a place twice. You start and end with red. That is an odd number of steps, and every step flips the sign. So plus ends at minus. | | walk
+3.4 | An old idea and a tie-breaker | Garsia and Milne invented this kind of walk in 1981. For short lists there is a simple rule: the first plus goes with the first minus, the second with the second, and so on. | |
+3.5; 3.6 | Triangular numbers, signs and a cone | $T(m)$ gives $0,1,3,6,10,\ldots$ for $m=1,2,3,4,5$. $\sigma(m)$ is $+1$ for even $m$ and $-1$ for odd $m$. $\mathcal C$ is the set of grid points where both coordinates are at least 0, or both are negative. | | cone
+3.7; 3.8 | The energy of a grid point | $Q$ and $D$ turn a pair of whole numbers into one whole number, called its energy. For example $Q(1,0)=\frac{1+1}{2}=1$ and $D(1,0)=\frac{3+1}{2}=2$. | Two objects can only be matched if their energies agree. | cone
+3.9 | Always whole numbers | The top of each fraction is always even. | |
+§4 | Matching the terms of an identity | A formula says that a long sum of plus and minus terms is zero. This section does more. It gives every plus term its own minus term. | This is the hardest part of the paper. |
+4.1 | Three families | There are three families of signed objects, for $k=1,2,3$. Each one is sorted by a power $i$ and an energy $N$. | |
+§4.1 | The objects | Each family has partition terms and grid terms with opposite roles. | |
+4.2; 4.3 | A partition term | A partition term is a partition $\lambda$ and a whole number $m$. The energy is the size of $\lambda$ plus a triangular number. The condition (4.1) says that $i$ lies in a certain interval that depends on the rank. | |
+4.4 | Shrinking the interval | The numbers $m$ and $1-m$ have equal triangular numbers and opposite signs. When both are allowed they cancel. | For example $T(-1)=T(2)=1$. |
+4.5; 4.6 | A grid term | A grid term is a point $(a,b)$ with a tag that says how to read off its power. $Y_k$ is the partition terms together with the grid terms, and the grid terms get the opposite sign. | |
+4.7 | Only finitely many | For each energy only a few points and partitions are possible, because the energy grows like a square. | A walk can only be sure to stop in a finite set. | cone
+Table 1 | The list of tags | For each tag, the table gives the energy formula, the power, and where the point goes when we move to the neighbouring coefficient. | |
+4.8; 4.9 | The same thing as a formula | If you add up all signs you get back a known kind of identity. The letters $z$ and $q$ are placeholders that keep track of rank and size. | This paragraph links the new matches to older work. |
+4.10 | The Jacobi triple product | A famous formula that turns a sum with triangular numbers into an endless product. | |
+4.11 | Matching the older formulas | A change of letters shows that the first two families are the ones studied by Garvan. | |
+Proposition 4.1 | A bridge between neighbours | If we can match one coefficient, then we can match its neighbour. | It lets us climb down to small cases. |
+4.12; 4.13 | Where the neighbour is | The neighbour has power $i'$ and energy $N'$. We match the two sets when they are placed side by side. | |
+4.14 | Use it in both directions | A match on one side removes that side and leaves a match on the other. | |
+pf Proposition 4.1 | Build a bigger match, then remove the extras | First add more objects so that matching becomes easy. Then splice the extras out again. | |
+4.15 | The plan | Two sides, 0 and 1, and two matches. | |
+4.16; 4.17 | Three kinds of helpers | $L$ comes from side 0 and $U$ from side 1. The middle kind $M$ has the opposite sign and meets both of them. | |
+4.18 | Why the signs fit | This checks that the objects have been translated correctly from side 1. | |
+4.19; 4.20; 4.21; 4.22 | Swap a column for a row | Remove the first column of the picture and add a new top row of length $w$. The rank changes by a known amount, so the condition is satisfied. | Dyson used a very similar move. It is now called Dyson’s map. | dyson
+4.23 | The energy balances | The boxes that were added or removed make up exactly for the change in the triangular number. | |
+4.24; 4.25 | Going back, and the exceptions | Remove the top row and put a column back. Only two very small cases have no partner. They are called $Z_m$ and $W_m$. | They will meet some grid points in a moment. |
+4.26; 4.27; 4.28 | Move the grid points | Each grid point moves by one step. The energy changes by exactly the amount that we need. | |
+4.29 | Points at the edge | A point that would step over the edge of the cone cannot move. These points are the partners for the exceptions $Z_m$ and $W_m$. | | cone
+Table 2 | Who meets whom at the edge | Each exceptional partition term gets exactly one point at the edge. | |
+4.30; 4.31; 4.32 | Checking the table | Put the edge points into the energy formula. Power, energy and sign all agree with the exceptions. | |
+4.33 | Remove the extras | Swap $m$ with $1-m$ to match the extra objects with each other. Then splicing gives the bridge. | | walk
+Lemma 4.2 | The first family is done | Every coefficient of the first family can be matched. | |
+4.34 | For every power and energy | “For every” means that there are no exceptions, not even for negative numbers. | |
+pf Lemma 4.2 | Climb down a staircase | Each bridge leads to a smaller energy. | |
+4.35 | Until nothing is left | Below energy 0 there are no objects at all. So the staircase has a last step. This kind of argument is called <b>induction</b>. | |
+§4.2 | From partitions to grid points | We forget the power for a moment and pair partition terms directly with points of the whole grid. | |
+4.36; 4.37; 4.38 | Three pieces of data | Each object is now a triple: two whole numbers $m,j$ and a partition. Nothing has been lost, because the power can be worked out again. | |
+Lemma 4.3 | Triples against grid points | The triples and the points $(a,b)$ with energy $D(a,b)=N$ can be matched. | |
+4.39 | What is matched | Everything of weight $N$ is put together and paired, plus with minus. | |
+pf Lemma 4.3 | Two rounds of cancelling | First cancel using a zero that can be switched on and off. Then cancel using a famous trick by Franklin. | | franklin
+4.40 | The plan | What survives both rounds is a grid point in disguise. | |
+4.41; 4.42; 4.43 | A new number, the charge | The charge $t$ replaces $m$. It is easier to work with because the condition on $j$ becomes a simple interval. | |
+4.44; 4.45; 4.46 | Cut the partition into two | Cut the partition along a slanted line. Each half becomes a partition into <i>different</i> parts, $A$ and $B$. | This is a version of a classical bijection. |
+4.47; 4.48 | Glue it back | From $A$, $B$ and one switch $z$ you can rebuild the partition. The weights add up correctly. | |
+4.49; 4.50 | Flip the switch | For the same $A$ and $B$ the switch $z$ can be 0 or 1. These two states have opposite signs, so they cancel. One state is left for each pair $A,B$. | |
+4.51; 4.52 | Franklin’s trick | Look at the smallest part and at the slanted edge on the right. Move the smaller one onto the other. The number of parts changes by one, so the sign flips. | Fabian Franklin found this in 1881 to explain a formula by Euler. | franklin
+4.53; 4.54 | Those that cannot move | A few shapes have no move. Their sizes are 0, 1, 2, 5, 7, 12, 15, … . These are the pentagonal numbers. | | franklin
+4.55 | They become grid points | Two stuck shapes $E_a$ and $E_b$ stand for the point $(a,b)$. So everything has a partner. | |
+§4.3 | The other two families | For $k=2$ and $k=3$ we collect several powers in one group. | |
+4.56 | Why grouping helps | It is easier to match a whole group first and then sort out the single members. | |
+4.57; 4.58; 4.59 | Two kinds of groups | In $W$ the energy drops while the power rises. In $V$ the energy stays the same. | |
+4.60; 4.61; 4.62 | The groups are finite | Both the partition terms and the grid terms run out when the energy gets too big for the group. | |
+4.63 | From a group to one member | Walk through the group. Whenever you land outside the member you want, use its own match and go on. | This is splicing again. | walk
+§4.4 | Groups with a slope | These groups mix different energies. | |
+Lemma 4.4 | The sloped groups match | There is a match for each group $W_2$, and for $W_3$ unless $i$ is a multiple of 3. | |
+4.64 | Which cases | The missing case for $k=3$ is handled later with the mirror. | |
+pf Lemma 4.4 | Pair neighbours | Every object is paired with one whose number $m$ or coordinate differs by one step. | |
+4.65; 4.66; 4.67 | Neighbouring intervals | The two cases undo each other. The number $m$ changes by one, so the sign flips. | |
+4.68; 4.69; 4.70; 4.71 | New coordinates for $k=2$ | The letters $u$ and $j$ describe the same grid points in a more convenient way. | |
+4.72; 4.73; 4.74 | Plus with minus | Each plus entry meets the minus entry one step further. One entry is left for each $j$, and it is paired with the one for $1-j$. | |
+4.75 | Three reflections for $k=3$ | Replace $a$ by $-1-a$, and sometimes also $b$ by $-1-b$. Doing this twice brings you back. | |
+§4.5 | Groups at one energy | This time all members have the same energy. | |
+Lemma 4.5 | The flat groups match | For $v=1$ and $v=2$ the group can be matched. | |
+4.76 | What is claimed | One definite match for each energy $N$. | |
+pf Lemma 4.5 | Reuse Lemma 4.3 | After a change of names these groups are copies of sets that we have already matched. | |
+4.77; 4.78; 4.79 | Translate the partition terms | Powers with the same remainder modulo 3 are numbered by $j$. This gives the triples from Section 4.2. | |
+4.80 | Translate the grid terms | Each copy is sent to a set that has already been matched. Then translate back. | |
+§4.6 | Putting it together | Combine the groups and the bridges to match every single coefficient. | |
+Theorem 4.6 | Every coefficient can be matched | For all three families, all powers and all energies there is a definite match. | This is the engine of the whole construction. |
+4.81 | No exceptions | The statement covers all whole numbers $i$ and $N$, also negative ones. | |
+pf Theorem 4.6 | A careful staircase | To match one coefficient we use others with smaller energy, which have been matched before. | |
+4.82 | What is done already | The first family is finished. For the others we may walk along bridges. | |
+4.83; 4.84; 4.85 | The second family | Every other member of the group has an energy that is smaller by $2t^2$. So it has been done earlier. | |
+4.86; 4.87; 4.88 | The third family: two starting powers | Every power that is not a multiple of 3 can be reached from one of two starting powers in steps of 6. | |
+4.89; 4.90 | How far the energy moves | $C_b(u)$ adds up all changes of energy along $u$ bridges. | |
+4.91; 4.92; 4.93 | The first starting power | The table shows how much smaller the energies of the other members are. All of them are smaller, so we may use them. | |
+4.94; 4.95; 4.96 | The second starting power | Sometimes the energy is the same and not smaller. Then we need the first starting power, which has just been done. | The order of the two steps matters. |
+4.97 | The multiples of 3 | Here the mirror helps. Flipping changes the power $i$ into $2-i$, and this case has been done. | | flip
+§5 | From signs to labelled partitions | Now add together the three families so that almost everything cancels. What stays are the partitions of size $n$ at two neighbouring hours, each with $d$ labels. | |
+5.1; 5.2 | Choose the right energy | The energy $E$ is chosen so that the partitions of size $n$ appear first. | |
+5.3 | Work on the clock | From here on, powers only count modulo $p$. A list of $p$ numbers stands for a polynomial on the clock. | |
+§5.1 | Mixing the families | Take several copies of each family, some with plus and some with minus. | |
+5.4 | Coefficients become copies | A coefficient 3 means three copies. A minus sign means that all signs are reversed. | |
+5.5 | The recipe | These combinations were found so that nearly everything cancels. There is one recipe for 5 and one for 7. | Section 5.3 shows why they work. |
+5.6 | Keep one hour | Only the terms of one chosen power are needed. | |
+5.7; 5.8 | An address for every copy | Each copy gets a label with its place in the recipe. The formula gives its final power and sign. | A computer needs such exact names. |
+5.9 | Match everything | Use Theorem 4.6 inside each copy. | |
+5.10; 5.11 | A telescope | Neighbours along the interval cancel. Only the two ends stay. | It is like $(b-a)+(c-b)=c-a$. | telescope
+5.12 | What is left | The ends of the intervals, called <b>endpoints</b>, and the grid terms. | |
+§5.2 | The grid terms cancel | On the clock the grid terms cancel among themselves. | |
+5.13; 5.14; 5.15 | Take both orders | The points $(a,b)$ and $(b,a)$ have the same energy. We look at them together. | | cone
+5.16; 5.17; 5.18 | Five hours | At this energy only four kinds of pairs are possible. In each of them the two orders cancel exactly. | |
+5.19; 5.20; 5.21 | Seven hours | There are more cases, but only finitely many remainders. So one table settles them all. | |
+Table 3 | All cases modulo seven | Each row is a pair of remainders. The last column is what both orders add up to. | |
+5.22; 5.23; 5.24 | Add some helpers | For seven hours a small rest remains. One extra object at each order makes it balance. | |
+5.25 | A fixed order | When a list has several plus and minus objects, this order decides who meets whom. | |
+5.26 | Remove the helpers | The helpers are grid points. Lemmas 4.2 and 4.3 together give a match for them, and splicing removes them. | | walk
+§5.3 | What finally survives | Only certain values of $m$ leave something behind. The first of them belongs to the size $n$ that we want. | |
+5.27; 5.28 | The endpoints of one partition | For a fixed partition, add up the ends from all copies. This gives a small polynomial $U_p$. | |
+5.29; 5.30; 5.31 | Include every copy | The rank of the partition moves the whole polynomial round the clock. | |
+5.32; 5.33 | Almost everything is zero | The result is zero except at two places. There it is exactly $d$ copies of $1-z$: a plus at one hour and a minus at the next. | This is where the 5 and the 14 come from. |
+5.34; 5.35 | The check | One line of arithmetic for 5 and one for 7. | |
+5.36; 5.37; 5.38 | Why the recipe works | Taking differences twice removes the constant part and leaves a single spike. | |
+5.39; 5.40; 5.41 | Give out the labels | Each spike is replaced by $d$ numbered marks. The marks take over the signs of the endpoints. | |
+pf Theorem 1.2 | The labelled pairing exists | This finishes the proof of Theorem 1.2. | |
+5.42; 5.43; 5.44 | Smaller sizes appear too | The other surviving values of $m$ belong to smaller partitions in the same list 4, 9, 14, … or 5, 12, 19, … . For these the pairing is known already. | Induction again. |
+5.45 | Only the wanted marks are left | Splice out the smaller sizes. What remains has plus at one hour and minus at the next, so every pair joins the two groups. | Nobody had to count the groups. | wires
+Example 5.1 | A walk with the number four | Partition 2 + 2 with label 0 walks to 3 + 1 with label 3. | |
+5.46 | The names in this example | $M$ is a labelled mark and $X_1$, $X_2$ are endpoints from the first and second family. | |
+5.47; 5.48 | Four steps on the way | $L$ is a local step and $H$ is a step through the endpoints. They take turns. | |
+5.49 | The answer | Here the walk never has to visit a smaller size. | |
+§6 | Remove the labels, close the circle | First every partition finds one single partner. Then the mirror closes the circle. | | rounds
+6.1 | Wires and ports | Think of each partition as a box with numbered sockets. Every socket is joined by one wire to a socket on the other side. | | wires
+6.2 | One round of offers | Left boxes send an offer through socket 0. A right box accepts the offer at its lowest socket. | | rounds
+Lemma 6.1 | Every round makes progress | At least one pair is formed in each round, and nobody is in two pairs. | |
+6.3 | Three claims | Both partners agree, no one is used twice, and something always happens. | |
+pf Lemma 6.1 | Everybody makes one offer | If someone is left there is an offer, and whoever receives an offer accepts one. | |
+6.4 | Why there are no ties | Two wires never end at the same socket. So the lowest socket is always clear. | |
+6.5 | Tunnels | Pairs that have been accepted leave the game, but their sockets stay as tunnels: socket $i$ of one leads to socket $i$ of the other. | | rounds
+Proposition 6.2 | One partner for everyone | Repeat the rounds with the tunnels. In the end each partition has exactly one partner, and the rule works in both directions. | | rounds
+6.6 | The new wires | A wire may now go forward, back through a tunnel and forward again. | |
+pf Proposition 6.2 | Nothing gets lost | The path cannot repeat, and the number of remaining partitions drops each time. | |
+6.7 | The path must end | Every socket has at most one way in. So a path can never bite its own tail. | | walk
+6.8 | The rounds must end | Each round removes at least one pair. | |
+6.9 | Ask only what you need | To find one partner you only follow the wires that matter. You do not need the whole table. | |
+Figure 2 | Through a tunnel | The offer reaches a box that has been taken. It returns through the tunnel at the same socket and goes on to a free box. | | rounds
+6.10; 6.11 | How many rounds? | After each round at most the share $\frac{d-1}{d}$ is left. With 5 sockets that is four fifths. | |
+6.12; 6.13; 6.14 | Count the offers | One right box can receive at most $d$ offers. So at least one in $d$ offers succeeds. | |
+6.15 | The bound can be reached | In this made-up example everyone asks the same box, and only one offer succeeds. | |
+6.16 | Slow growth | If you double the number of partitions you need only a few more rounds. This is called logarithmic growth. | |
+6.17 | The labels matter | With other socket numbers you may get other pairs. All of them are valid. | |
+Example 6.3 | The number nine in detail | Six partitions at hour 0 look for partners among six at hour 1. | | wires
+6.18; 6.19; 6.20; 6.21 | Count the wires | The entry in a row and column says how many wires join these two partitions. Every row and every column adds up to 5. | | wires
+6.22 | Many possible pairings | There are $6!=720$ ways to pair six with six. Only 16 of them use existing wires. | |
+6.23 | The first offers | These are the six places where the offers through socket 0 arrive. Partition $c$ gets two offers and so does $f$. | | rounds
+6.24; 6.25 | The second round | Partition 5 walks through one tunnel. Partition 6 needs four tunnels. | | rounds
+6.26 | Everyone has a partner | The last two reach different partitions, so all six pairs are complete. | | rounds
+6.27 | How big were the tests? | At size 24 there are 315 partitions at each hour. After six rounds everyone had a partner: 231, 55, 19, 7, 2 and 1 pairs were formed. | $231+55+19+7+2+1=315$. |
+6.28 | How much do you have to look at? | To find one partner, how many partitions does the program touch on the way? The table gives the middle value (the median) as a percentage of the group. | |
+6.29 | Usually very little | At size 24 a typical question touches less than one percent of the group. In the worst case it touches all of it. | |
+6.30 | Read the table with care | The table counts partitions, not seconds. For some sizes Lean proved these counts, and for others a program compared them. | |
+pf Theorem 1.1 | OPAC-001 is solved here | Given the pairings $g$, the final proof is short. Every partition gets an address, and the rule changes only one part of it. | This proves the main theorem. | mirror
+6.31; 6.32 | From hour 0 to every hour | $B_j$ walks from hour 0 to hour $j$. For negative hours: flip, walk, flip. | | mirror
+6.33; 6.34 | The rule | Go back to hour 0 to find your seed. Then walk to the next hour. | |
+6.35; 6.36 | Hour and seed | Each partition has an address: its hour $r$ and its seed $s$. The rule $f$ keeps the seed and adds 1 to the hour. The mirror changes the sign of the hour. | It is like a street with $p$ houses. You stay in your street. | mirror
+6.37 | All three promises at once | Adding 1 to the hour $p$ times brings you back. In the mirror, adding becomes subtracting. | |
+6.38; 6.39 | One circle for the number nine | Every arrow goes one hour on. After five arrows you are back at $(7,2)$. | | clock
+6.40; 6.41 | Checked arrow by arrow | The ranks are $5,6,2,-2,-1$, which are the hours $0,1,2,3,4$. For the number five there is just one circle, and it contains all seven partitions. | | clock
+6.42 | Why the mirror is needed | You could also use a separate pairing for each of the five steps. But then you might not come home. | |
+Figure 3 | A circle and its mirror image | Read the top row to the right and the bottom row to the left. Each picture in the bottom row is the flipped picture above it. | | flip
+§6.1 | Circles that are their own mirror image | Some circles stay the same when they are flipped. How many are there? | |
+6.43 | Symmetric partitions | $s(N)$ counts the partitions that look the same after flipping, such as 3 + 1 + 1. | | flip
+Proposition 6.4 | Count the symmetric circles | There is exactly one symmetric circle for each symmetric partition. All other circles come in mirror pairs. | |
+6.44 | What the formula says | $f$ and $J$ together sort all partitions into families. A family has $p$ members if its circle is symmetric and $2p$ if it is not. | |
+pf Proposition 6.4 | Use the addresses | With addresses $(r,x)$ the question becomes simple arithmetic on the clock. | |
+6.45 | Solve for the hour | $f^tJ$ sends hour $r$ to $t-r$. This is the same hour only if $2r=t$ on the clock, and that has exactly one solution. | |
+6.46 | How many rules are there? | If each group has $w$ members there are $w!$ ways for each of the first $h$ steps. The mirror fixes the rest. For the number 9 this gives $(6!)^2=518400$ rules. | |
+§7 | The boundary rule | A second solution that needs no labels. Read the outline of the picture as a word of zeros and ones, and find the partner with the help of counts. | | rim
+7.1 | What the rule stores | The table holds only counts, never a list of partitions. | |
+Theorem 7.1 | A second answer | This rule $g$ keeps the same three promises for all sizes. | | rim
+7.2; 7.3 | The same three promises | The rank goes up by 1 on the clock, you are home after $p$ steps, and the mirror reverses the arrows. | |
+7.4 | Between any two hours | The same calculation also gives a pairing between any two groups. | |
+7.5 | Not the same circles | The rules $f$ and $g$ can send the same partition to different partners. | | compare
+§7.1 | Count the ways to finish | How many partitions begin with a given piece of the outline? | |
+7.6; 7.7 | The outline as a word | Start with the largest possible width. A 0 means: make the width one smaller. A 1 means: take a row of this width. For $(7,2)$ you write 00 to get from 9 down to 7, then 1, then five zeros, then 1. | | rim
+7.8 | Always the same length | Extra zeros at the end make all words equally long. | |
+7.9; 7.10; 7.11 | What must be remembered | While you read the word you only need four numbers: the area that is left, the current width, the rank that is still needed, and whether a row has been taken. | |
+7.12; 7.13; 7.14 | A table of counts | To count all ways to finish, add the ways after a 0 and the ways after a 1. Start with small cases and build up. | This method is called dynamic programming. Route planners use it too. |
+7.15; 7.16 | Here equality is used | The rule needs to know that the groups are equally big. This is a known theorem, and it also follows from Section 6. | |
+§7.2 | Two trees side by side | Pair the leaves of two trees by looking only at how many leaves each branch has. | | fork
+7.17; 7.18; 7.19 | Shared counts | $M(u,v)$ says how many pairs begin with $u$ on the left and with $v$ on the right. | |
+7.20 | The rounding rule | A fair share is $\frac{X_iY_j}{m}$. This need not be a whole number. Round down if both steps are equal and round up if they are different. | | fork
+7.21; 7.22; 7.23 | Why rounding adds up | In each row one entry is rounded down and the other up. The two errors cancel, so the row has the right total. | | fork
+7.24 | Exactly one partner | At the end of the tree the counts are 0 or 1. Only one branch has a 1, and you follow it. | |
+7.25 | The counts are real | $M(u,v)$ is the true number of pairs with these beginnings. | |
+7.26 | One column is enough | To find one partner you compute one column of the table at a time. | |
+§7.3 | From pairings to circles | The trick with the mirror from Section 6 works here as well. | | mirror
+7.27; 7.28 | Only half the clock | Compute the pairings from hour 0 to the first $h$ hours. The mirror gives the others. | | mirror
+7.29; 7.30; 7.31 | Take $k$ steps at once | Go to the seed, then go to the hour you want. Two pairings are enough for any number of steps. | |
+7.32; 7.33; 7.34; 7.35 | The promises hold | Taking $k$ steps and then $h$ steps is the same as $k+h$ steps. The mirror turns the arrows round. | |
+Proposition 7.2 | The rule does not keep the order | If you list the partitions in order, their partners are not always in order. | So the rule is different from pairing two sorted lists. |
+7.36 | When this happens | For every size from 9 on you can find two partitions whose partners are swapped. | |
+pf Proposition 7.2 | Rounding up forces a swap | Both mixed entries of the first real fork are rounded up. So they are not zero, and a pair crosses over. | | fork
+7.37; 7.38; 7.39 | Two shapes that show it | These two partitions have rank 0. So the first fork really has two branches. | |
+7.40; 7.41; 7.42 | A shortcut that fails | Could every pairing come from one fixed numbering of each group? The table gives examples where this is impossible. | |
+§7.4 | Two circles in full | One circle for the number 9 and one for the number 12. | | rim
+Figure 4 | Five and seven | The dark boxes are the top row. Compare its length with the number of rows to check each rank. | |
+Figure 5 | The first real choice | The row and column totals are given. The rule fills in the four boxes and tells us which way to go. | | fork
+Example 7.3 | The partner of 7 + 2 | The complete calculation for one partition. | | fork
+7.43; 7.44 | Counts for the target | The table shows how many target partitions start with a given number of zeros. | |
+7.45; 7.46 | Fill in the four boxes | $\frac{25}{6}$ is a bit more than 4 and is rounded down to 4. $\frac{5}{6}$ is rounded up to 1. The rows add up to 5 and 1, as they should. | | fork
+7.47; 7.48 | Follow the 1 | Our partition is in the row with total 1. The only entry that is not zero sends us to the left. In the end one partition remains: 2 + 2 + 2 + 1 + 1 + 1. | | rim
+7.49; 7.50 | Check the ranks | The partner has biggest part 2 and six parts, so its rank is $2-6=-4$. This is hour 1 on a five-hour clock. | |
+§7.5 | How much work is it? | The work grows like a power of $n$ and not like the number of partitions. | The number of partitions of 100 is already 190,569,292. |
+7.51; 7.52 | The size of the table | Each row gives an upper limit. For $n=9$ and $p=5$ the table has $2\cdot5\cdot10\cdot11=1100$ numbers. | |
+7.53 | What is not counted | These numbers count mathematical steps. The time on a real computer also depends on how it stores and multiplies large numbers. | |
+7.54 | Not a local change | The rule is quick, but it can change the whole picture at once. | |
+§8 | The strip rule | A third solution. Slide a few equal strips from the right side of the picture to the bottom, or back. | | strip
+8.1 | Measure the movement | $d(\lambda,\mu)$ counts how many boxes have to move to turn one picture into the other. | |
+Theorem 8.1 | A third answer | This rule $T$ keeps the same promises and needs no counts. When a suitable block exists, only a few strips move. | | strip
+8.2 | How many boxes move | With five hours, 2 or 3 strips move. With seven hours, 3 or 4 strips move. Each strip has $i$ boxes. | |
+pf Theorem 8.1 | A small clock inside the picture | Choose one strip length. The number of strips on the right moves round a small clock of its own. | | strip
+8.3; 8.4 | Cut out the largest square | The <b>Durfee square</b> is the largest square that fits in the corner. $a_i$ counts the columns of height $i$ on its right. $b_i$ counts the rows of length $i$ below it. | | strip
+8.5 | Choose blocks in a fair way | Mark blocks of $p$ neighbouring numbers from both ends and perhaps one in the middle. Seen in the mirror, the marked blocks look the same. | |
+8.6; 8.7; 8.8 | Move $h+1$ places on | Moving one strip changes the rank by 2. On a five-hour clock, 3 strips change it by 6, which is the same as 1. | $2\cdot3=6\equiv1\pmod5$ and $2\cdot4=8\equiv1\pmod7$. | strip
+8.9 | The rest | Partitions without a suitable block use the walk from Section 6. If a walk lands on a partition that has a block, step back and go on. | | walk
+Figure 6 | All five partitions of 4 | Here no block fits, so the strip rule cannot be used. The walk takes care of the whole circle. | | clock
+Corollary 8.2 | Almost every partition is easy | For large $n$ almost all partitions move by a few strips. The exceptions become very rare. | |
+8.10; 8.11; 8.12 | Average movement | The average number of boxes that move gets close to $\frac{12}5=2.4$ with five hours and to $\frac{24}7\approx3.43$ with seven. | The symbol $\mathbb E$ means the average over all partitions. |
+pf Corollary 8.2 | How to show that something is rare | Hide extra information inside each exception. If you can hide a lot and still get different partitions, then there cannot have been many exceptions. | |
+8.13; 8.14 | The claim | If all differences $a_i-b_i$ are small for many $i$, the partition is one of very few. | |
+8.15; 8.16 | Pack four positions together | Each position is written as one digit. A 0 means that the position is empty. | |
+8.17; 8.18; 8.19 | Four become three | Four pairs of numbers are squeezed into three. The space that is saved holds the hidden information, and everything can be unpacked again. | It works like a zip file. |
+8.20; 8.21; 8.22 | Is there enough room? | An estimate shows that the packed partition is not larger than $n$. This holds once $n$ is big enough. | |
+8.23 | Few partitions without a block | If no block fits, every difference $a_i-b_i$ is below 14. So the claim applies. | |
+8.24 | Even large movements do not matter | The exceptions are so rare that they do not change the average. | |
+8.25; 8.26; 8.27 | The first strip length | Nearly always the block is already found at strip length 1. This needs one more hiding trick. | |
+8.28; 8.29; 8.30 | Compute the average | On one circle, $h$ steps move $h+1$ boxes and $h+1$ steps move $h$ boxes. This gives $\frac{2h(h+1)}p$. | For $h=2$: $\frac{2\cdot2\cdot3}{5}=\frac{12}5$. |
+8.31; 8.32; 8.33; 8.34; 8.35 | A version for Lean | Lean works here with fractions and whole numbers only. So the powers are trapped between two whole numbers. | |
+8.36 | Why one small patch is not enough | If the picture is a full rectangle, any change must take away the corner box and add one at a far edge. So the two places are far apart. | It shows what a perfect “simple move” cannot look like. |
+8.37 | More numbers | Appendix F counts for small sizes how many partitions the strip rule covers. | |
+P3.1 | Part III: the best circles | From here on the objects can be anything with a score and a mirror. We look for circles with the smallest jumps. | | spread
+§9 | Set up the general problem | Given: objects, a score for each, and a mirror that changes the sign of the score. Wanted: the calmest circles. | | spread
+9.1 | The new question | Many choices make valid circles. Which choice keeps the scores on each circle close together? | |
+9.2; 9.3; 9.4 | The rules of the game | $s$ is the number of objects that are their own mirror image. A permutation is <b>admissible</b> if it keeps the three promises. $W$, $\Delta$ and $V$ measure the spread, the biggest jump and the total movement. | |
+9.5; 9.6 | Write the scores as a polynomial | $P$ has one term $z^w$ for every object with score $w$. $H$ is what one perfect circle with neighbouring scores looks like. Then $B=P/H$ tells how many such circles you need, and where. | | spread
+9.7; 9.8 | The defect | A negative number in $B$ means that perfect circles alone cannot work there. $d_i$ counts how many stretched circles are needed at place $i$, and $D$ is the total. | | spread
+§10 | The main theorem about best circles | A short test tells whether good circles exist, and what they cost. | |
+10.1 | One detail | Only the count of stretched circles assumes that the spread is at most $p+1$. The other minimum values hold among all rules. | |
+Theorem 10.1 | One rule that is best in every way | If the test is passed, a single rule has the smallest spread, the smallest biggest jump and the smallest total movement. | You might expect to have to choose between these three goals. Here you get all of them. | spread
+10.2; 10.3 | The test | You only need the numbers $c_i$ and $d_i$. No circles have to be tried. | |
+10.4; 10.5 | The best values | If $D=0$, the scores on each circle are $p$ neighbours. If not, some circles must have spread $p+1$. Each unit of defect costs $2(p-1)$ extra movement. | |
+10.6 | How strong is the statement? | No rule at all can do better, not even one with a larger spread. | |
+10.7 | A first example with trouble in the middle | Two copies of the scores $-3,-1,0,1,3$. The biggest jump is 6 and the total movement is 32. | $1+4+6+4+1=16$ for each copy. | spread
+Figure 7 | Two circles that are mirror images | Follow the top row to the right and the bottom row to the left. The mirror swaps the rows. | |
+10.8 | A second example | Here the test fails even though the first condition is fine. So both conditions are needed. | |
+§10.1 | Why the test is necessary | Look at how many scores lie above a line, and let the line move. | |
+10.9; 10.10 | A yes-or-no question | $u_O(t)$ is 1 if the score at hour $t$ is at least $t$, and 0 if it is not. | |
+10.11; 10.12 | Add up the circles | Adding a small number $q_O(i)$ over all circles gives exactly the coefficient $B_i$. | |
+10.13; 10.14; 10.15 | Look at single arrows | Every arrow adds its own share. Only one arrow of a circle can matter at each place. | |
+10.16; 10.17 | What a small spread forces | If no circle is wider than $p+1$, then sums of two or three neighbouring coefficients cannot be negative. | |
+10.18 | The test follows | Go through the cases. Each one gives one of the conditions of the test. | |
+§10.2 | Why the test is enough | Build the circles from two kinds of bricks. | | spread
+10.19; 10.20 | Two kinds of bricks | $L_i$ is a perfect brick with $p$ neighbouring scores. $E(i)$ is a stretched brick: its two ends are pushed out by one. | | spread
+10.21 | Put the right number at each place | The numbers $c_i$ and $d_i$ say how many bricks of each kind you need. Bricks on the left are mirror images of bricks on the right. | |
+Figure 8 | A perfect brick and a stretched brick | Replace $-2$ and $2$ by $3$ and $-3$. On a five-hour clock they are the same hours. | $-2\equiv3$ and $2\equiv-3\pmod5$. | spread
+10.22 | Fill the bricks with objects | Put each object into a place with its score. Then go round inside each brick. | |
+10.23 | You cannot use fewer stretched bricks | Every negative coefficient needs at least this many. | |
+10.24 | You cannot move less | On each circle the ups and downs cancel. Counting the big jumps gives the lower limit for the total. | |
+10.25; 10.26; 10.27; 10.28; 10.29 | A second proof | The same test can be found by simple algebra with the numbers of bricks. | Two different proofs make a mistake less likely. |
+10.30; 10.31; 10.32 | Change the mirror | Keep the scores but let more or fewer zeros be their own mirror image. What changes? | |
+Corollary 10.2 | A limit for symmetric objects | At most $S$ objects can be their own mirror image if the spread is to stay small. | |
+10.33; 10.34; 10.35; 10.36 | The limit and the price | Up to the limit good circles exist. Beyond $\lvert B_0\rvert$ each extra symmetric object costs $p-1$ more movement. | |
+pf Corollary 10.2 | Only the middle changes | Only the defect at the centre depends on $s$. | |
+10.37; 10.38; 10.39 | Work through two cases | One case has no trouble next to the centre and the other has. In both the test becomes $s\le S$. | |
+10.40 | A small example | Two zeros can swap with each other or stay where they are. The best total is 16 in the first case and 24 in the second. | |
+10.41 | One step too far | Here the limit is $S=0$. If you fix both zeros, good circles become impossible. | |
+Proposition 10.3 | Every allowed number occurs | All numbers from 0 to $S$ with the right parity are possible. | Parity means even or odd. |
+10.42 | What is claimed | Zeros either pair up or stay alone. So the number that stay alone is always even, or always odd. | |
+pf Proposition 10.3 | Count the zeros in the bricks | Every brick near the centre holds exactly one zero. There are $S$ of these. | |
+10.43; 10.44; 10.45 | Enough zeros | You can choose any suitable number of them to stay fixed. | |
+10.46; 10.47; 10.48 | Swap two bricks | Two perfect bricks at $-1$ and $1$ hold the same scores as one perfect and one stretched brick at 0. | This is how room is made for two more symmetric objects. | spread
+Proposition 10.4 | When is the minimum reached? | An exact formula for how far a rule is from the best total. | |
+10.49; 10.50; 10.51 | Two reasons for extra cost | Either there are too many stretched places, or some jump goes down too far. | |
+pf Proposition 10.4 | Count the ups and downs | On one circle all ups together equal all downs together. | |
+10.52 | The sum | Add over all circles and compare with the best possible value. | |
+§10.3 | What was known before | A fair look at earlier work by others. | |
+10.53 | Related questions | Others studied circles, mirrors and movement separately. | |
+10.54 | Armstrong’s construction | Drew Armstrong already built circles with neighbouring scores without asking for a mirror. | |
+10.55; 10.56; 10.57 | A link to moving goods | To move goods along a line at the lowest cost, send first to first, second to second and so on. Swapping two partners never helps. | Logistics companies solve problems like this one every day. |
+10.58 | What is claimed as new | The tools are known. New are the combined test and the rule that is best in three ways at once. | |
+§11 | Circles without gaps | When can every circle have perfectly even steps, and in how many ways? | |
+11.1 | Steps of any size | The scores may now go up by $b$ at a time. | |
+§11.1 | A test for perfect circles | Again, dividing two polynomials gives the answer. | |
+11.2; 11.3; 11.4 | Interval circles | The scores on a circle are $j$, $j+b$, $j+2b$ and so on. | |
+11.5; 11.6; 11.7 | Divide | $c_j$ tells how many circles start at $j$. | |
+Theorem 11.1 | The test and the exact number | Perfect circles exist exactly when no $c_j$ is negative and there is room in the middle for all symmetric objects. | |
+11.8; 11.9 | Two conditions | The second one is needed because a symmetric object must lie on the circle in the middle. | |
+11.10; 11.11 | How many ways? | The sign ! is a factorial: $4!=4\cdot3\cdot2\cdot1=24$. The formula counts all ways to fill the places and divides by the ways that give the same result. | |
+11.12 | Without the mirror | Then only the first condition matters. | |
+pf Theorem 11.1 | Fill the places | Make the right number of circles and put the objects in. | |
+11.13; 11.14; 11.15 | The numbers fit | An even-or-odd argument shows that the leftover circles in the middle can be paired. | |
+11.16 | Count without repeats | Different fillings can give the same rule. Divide by the number of repeats. | |
+11.17 | A more general count | Now stretched circles are allowed too. | |
+Proposition 11.2 | Count the best rules | The exact number of rules that reach the lowest total movement. | |
+11.18; 11.19; 11.20; 11.21 | What goes into the formula | All letters come from the scores and the number $s$ of symmetric objects. | |
+pf Proposition 11.2 | The bricks are forced | A best rule must use exactly $c_i$ perfect and $d_i$ stretched bricks. | |
+11.22; 11.23; 11.24 | Fill and divide | Count all ways to fill the bricks. Then divide by the ways to swap equal bricks. | |
+11.25 | Tested by brute force | A program listed 284,826 candidates for small cases and compared them with the formula. Everything agreed. | A test on small cases is not a proof, but it finds mistakes. |
+§11.2 | Look at one arrow | What can be said when you only see single jumps? | |
+11.26; 11.27; 11.28 | Drops are fixed | If only two kinds of jumps are allowed, the scores alone decide how many drops start at each value. | |
+11.29; 11.30; 11.31 | Test without closing the circle | Count the drops on the first half and in the mirror. Together there may be at most one. | |
+11.32 | Notation | $P(N)$ counts all partitions of $N$ and $s(N)$ counts the symmetric ones. | |
+§12 | An example with zeros and ones | Take words like 0100110 with exactly three ones. | | words
+12.1 | Why this example is useful | All trouble here comes from the mirror and not from negative coefficients. | |
+Theorem 12.1 | The best circles for words | The score of a word is the sum of the positions of its ones. The best spread is $p+1$, and exactly $m$ circles have to be stretched. | | words
+12.2; 12.3; 12.4 | The numbers | For $p=5$ we have $m=1$. The smallest total movement is $2\cdot4\cdot(\frac{4\cdot3}{6}+1)=24$. | | words
+pf Theorem 12.1 | Use the test | Work out $B$, $s$ and the defects, and put them into Theorem 10.1. | |
+12.5 | Turning is a valid rule | Shift all ones round the circle by a suitable number of places. The sum then goes up by 1 on the clock. | It is valid but not calm. |
+12.6; 12.7; 12.8 | A formula for all words | A Gaussian binomial counts the words and keeps track of their scores. | |
+12.9; 12.10; 12.11; 12.12; 12.13 | Count small solutions | $B_i$ counts the ways to write a number as $2a+3b$. It is never negative. But there are $h$ symmetric words, and that is more than fit in the middle. | |
+12.14 | Turning jumps too far | If all three ones wrap round at once the sum changes by $1-2p$. That is almost twice the best value. | |
+12.15; 12.16; 12.17 | Compute one partner | You can find the place of a word in the list by counting, without making the list. | |
+Figure 9 | The one stretched circle for $p=5$ | Add the positions of the filled places to get the score. | | words
+12.18 | Two ones | With only two ones every circle is its own mirror image. See Appendix G. | |
+P4.1 | Part IV: ranks and cranks | Now the general test is used for real partition scores. | |
+P4.2 | Two things to check | For each score you need the coefficients of the quotient and the number of symmetric partitions. | |
+§13 | A small change makes perfect circles | Change the rank of only two partitions, and all circles can have neighbouring ranks. | | spread
+13.1 | Stanton’s modified rank | The partition $N$ has rank $N-1$, and rank $N-2$ never occurs. Stanton closes this gap: he gives it rank $N-2$, and does the same on the other side. | |
+Theorem 13.1 | Perfect circles for the modified rank | At every size in our two lists all partitions can be put on circles with $p$ neighbouring modified ranks, and the mirror reverses the arrows. | | spread
+13.2; 13.3; 13.4 | Exact fit for six sizes | At 4, 9, 14 and 5, 12, 19 there is exactly enough room in the middle for the symmetric partitions. At all other sizes at least two places are free. | |
+13.5 | Swap two partitions | Swap the partition $N$ with $1+1+\cdots+1$ and leave all others alone. Then the circles from Theorem 1.1 become circles for the modified rank. | |
+13.6 | What is still missing | This gives the right hours. To get neighbouring values as well, we use the test from Section 11. | |
+§13.1 | An estimate that helps twice | One inequality is used for ranks and again for cranks. | |
+13.7 | A convention | There is one partition of 0, the empty one, and none of negative numbers. | |
+Lemma 13.2 | There is plenty of room | For large $N$, a certain count is bigger than the number of symmetric partitions. | |
+13.8; 13.9 | The inequality | The number $g(t)$ is a difference of differences of partition numbers. It counts partitions without ones in which the biggest part appears at least twice. | |
+pf Lemma 13.2 | Turn one kind into the other | Change each symmetric partition into a partition of the second kind, so that you can always undo it. Then the second kind must be at least as many. | |
+13.10 | What $g(t)$ counts | Adding 1 to the biggest part takes care of all partitions whose biggest part is alone. | |
+13.11; 13.12 | Read a symmetric partition by its hooks | A symmetric picture is made of L-shaped hooks round the corner. Each hook has an odd number of boxes. | For example 3 + 1 + 1 is one hook with 5 boxes. | flip
+13.13 | Filler | Boxes that are left over are packed into parts of a certain size. When you undo the change you can recognise them and throw them away. | |
+13.14 | Many hooks | If there are 13 or more hooks, the biggest part tells how many there were. | |
+13.15; 13.16; 13.17 | Few hooks | With at most 12 hooks the numbers are packed in pairs. The calculation shows that there is enough room when $N\ge16000$. | |
+13.18 | Really more, not just equal | At least one partition is never reached. So the second kind is strictly more. | |
+§13.2 | The proof for all sizes | Large sizes use the estimate. Small sizes are computed. | |
+pf Lemma 13.2+ | Two ranges | First $N\ge16000$ with the estimate, then all smaller $N$ with exact whole numbers. | |
+13.19; 13.20 | The middle coefficient | It is a sum of differences between neighbouring counts. None of these differences is negative. | |
+13.21; 13.22; 13.23 | One term is enough | A single term of the sum is already bigger than the number of symmetric partitions. | |
+13.24; 13.25 | Euler’s recurrence | A quick way to compute partition numbers from smaller ones. The steps 1, 2, 5, 7, 12, 15, … are the pentagonal numbers. | $P(5)=P(4)+P(3)-P(0)=5+3-1=7$. | franklin
+13.26 | Count symmetric partitions | Count the ways to write $N$ with different odd numbers. For 9 these are 9 and 5 + 3 + 1, so $s(9)=2$. | | flip
+13.27; 13.28; 13.29 | Dyson’s map | Take away the top row and add a new column. This turns a count with large ranks into a smaller count. | | dyson
+13.30; 13.31; 13.32 | A formula for each rank | Use the map again and again. The result is a sum with changing signs that ends after a few steps. | |
+13.33; 13.34 | The computed cases | Each triple gives the size, the number of symmetric partitions and the room in the middle. The room is always big enough. | |
+13.35 | Now for every size | Lean later proved the inequality for all sizes from 39 on. So the computer check is no longer the only evidence. | |
+§13.3 | Why the first walk cannot do this | A small example shows that the original wires do not always lead to neighbouring ranks. | |
+13.36; 13.37; 13.38 | Five wires, all wrong | From 3 + 1 + 1 + 1 + 1 + 1 + 1 the five wires lead to ranks 2 and 7. A circle with neighbouring ranks would need −3 or −8. | |
+13.39; 13.40; 13.41 | One new wire is enough | Join two ones to make a 2. The rank rises by just 1. With this one extra wire all six circles work. | |
+13.42; 13.43 | Six perfect circles for 9 | In each row the ranks are five neighbouring numbers. The bold pair is the new wire. | | spread
+13.44 | Checked, and an idea for later | Lean checked the example. It suggests how one might repair the walks in general. | |
+§14 | The best circles for the ordinary rank | Because the rank $N-2$ is missing, some circles have to stretch. How little stretching is possible? | | spread
+14.1; 14.2; 14.3 | Two measures | $W$ is the biggest spread on any circle. $\Delta$ is the biggest single jump. A circle is called exceptional if its ranks have a gap. | |
+Theorem 14.1 | Spread $p+1$ is the best | Both measures can be $p+1$ at the same time, and nothing smaller is possible. | | spread
+14.4; 14.5; 14.6 | How many circles must stretch | One for the smallest size, three for four special sizes, and two for all others. | |
+pf Theorem 14.1 | The gap forces a jump | The partition $1+1+\cdots+1$ has the lowest rank, and the next rank is missing. Its circle must still visit that hour. | |
+14.7 | The lower limit | The next rank at the missing hour is $p$ further up. So the spread is at least $p+1$. | For $N=4$ and $p=5$ the ranks are $-3,-1,0,1,3$, with spread 6. | spread
+14.8; 14.9; 14.10 | The stretched circle | $E_j$ leaves out one value near each end and pushes the ends out. It still visits every hour once. | | spread
+14.11; 14.12; 14.13; 14.14 | Take out the two end circles | The top and the bottom circle must have this shape. Remove them and look at what is left. | |
+14.15; 14.16; 14.17 | Nothing becomes negative | Check that the rest still has enough partitions of every rank. | |
+14.18; 14.19 | The small sizes | The table gives the smallest number that is available. It is always at least 2, and that is all we need. | |
+14.20 | The usual case | If the middle has enough room, two stretched circles are enough. | |
+14.21 | The four special sizes | Here the middle has too little room for the symmetric partitions. A third stretched circle in the middle solves this. | |
+Corollary 14.2 | Only one gap, but a huge one | If you allow large spreads, one exceptional circle is enough. It must contain both the highest and the lowest rank. | |
+14.22 | Its spread | From $1-N$ to $N-1$ the distance is $2N-2$. | |
+pf Corollary 14.2 | Join both ends | Put the two extreme partitions on the same circle. | |
+14.23; 14.24; 14.25 | The ranks on this circle | Two extreme ranks and a few in the middle. One symmetric partition sits at rank 0. | |
+14.26; 14.27; 14.28 | The rest still fits | Subtract this circle and check that no coefficient is negative. | |
+Corollary 14.3 | The smallest total movement | The best total for the ordinary rank. | |
+14.29; 14.30; 14.31 | The formula | With no gaps the total would be $2(p-1)\frac{P(N)}p$. Every stretched circle adds $2(p-1)$. | For $N=4$: $2\cdot4\cdot(1+1)=16$. |
+pf Corollary 14.3 | Add up the ups | On a circle the ups and the downs are equal. So count only the ups. | |
+14.32; 14.33; 14.34 | One circle | A circle without gaps costs $2(p-1)$. Any gap makes it at least twice as expensive. | |
+14.35; 14.36; 14.37 | One circle with both ends | Such a circle has to travel so far that it pays more than enough. | |
+14.38; 14.39; 14.40 | The last case | Only one situation is left. The room in the middle shows that it also costs enough. | |
+§15 | The same for the crank | The crank has its own mirror, called pseudo-conjugation. | |
+15.1; 15.2 | Which crank | The ordinary crank or Stanton’s version, in which two extreme values are moved. | |
+15.3; 15.4 | A mirror for the crank | Cut a partition into its ones, its middle parts and its big parts. Then exchange two pieces. This changes the sign of the crank. | |
+15.5; 15.6; 15.7 | As many symmetric ones as before | The number of partitions that this mirror leaves alone is the same as for ordinary flipping. | |
+Theorem 15.1 | When perfect crank circles exist | They exist for every size except the second one in each list: 9, 12 and 17. | |
+15.8; 15.9 | The table of special sizes | In the left column two places are missing in the middle. In the right column there is exactly enough room. | |
+pf Theorem 15.1 | Compare the middle with $s(N)$ | It is known that no coefficient is negative. So only the room in the middle has to be checked. | |
+15.10; 15.11; 15.12 | The middle coefficient | Again it is a sum of differences of neighbouring counts. | |
+15.13; 15.14; 15.15 | Large cranks are easy to count | For a large crank there is one big part, and the rest is a partition without ones. | |
+15.16; 15.17; 15.18 | The two changed values do no harm | Check the two places where Stanton’s version is different. | |
+15.19; 15.20; 15.21 | Large sizes | One term is again bigger than $s(N)$, by Lemma 13.2. | |
+15.22; 15.23; 15.24 | The other sizes | A program with exact whole numbers checks all sizes below 16000. | |
+Corollary 15.2 | Repair the bad sizes | At 9, 12 and 17 one stretched circle is needed, and one is enough. | |
+15.25 | The best possible values | Spread and biggest jump are both $b(p+1)$. | |
+pf Corollary 15.2 | Put a stretched circle in the middle | It makes room for one more symmetric partition. | | spread
+15.26; 15.27; 15.28 | Remove it and use the test | What is left passes the test of Theorem 11.1. | |
+15.29 | You cannot do better | A smaller spread would mean that there are no gaps, and that is impossible here. | |
+§15.1 | The ordinary crank | Now without changing the two extreme values. | |
+15.30 | The setting | The same three lists of sizes, with steps of 1. | |
+Theorem 15.3 | The best circles for the crank | The same picture as for the rank: spread $p+1$, and two or three stretched circles. | | spread
+15.31; 15.32; 15.33 | One rule for everything | The same rule has the smallest spread, the smallest jump and the smallest total. | |
+pf Theorem 15.3 | The same plan as for the rank | The crank $N-1$ never occurs, so the two end circles have to stretch. | |
+15.34; 15.35; 15.36; 15.37 | Remove the ends | The two end circles are forced. Take them away and look at the rest. | |
+15.38 | Fill the rest | Only for the second size in each list is one more stretched circle needed. | |
+15.39 | The total movement | A count of ups shows that no rule can be cheaper. | |
+15.40; 15.41 | The smallest sizes | For 4, 5 and 6 there is one partition for each hour. So there is just one possible circle. | |
+Corollary 15.4 | Bigger steps | What if you go on by $a$ hours at a time instead of 1? | |
+15.42; 15.43; 15.44 | The best values | Take the best circle for step 1 and use every $a$-th stop. | |
+pf Corollary 15.4 | Take powers | Doing the rule $a$ times in a row gives the new rule. | |
+15.45 | Why it is the best | Each jump goes up by at least $a$ or down by at least $p-a$. The new rule uses exactly these. | |
+§16 | From rank to crank | Can you change ranks into cranks so that both mirrors fit together? | |
+16.1 | A question from an earlier paper | The coefficients of the quotient now have a meaning: they say how many circles of each kind there are. | |
+Proposition 16.1 | Yes, and in how many ways | The number of such pairings is given exactly. | |
+16.2; 16.3; 16.4 | The formula | Count the free choices: symmetric ones, mirror pairs at hour 0, and $h$ more hours. | |
+pf Proposition 16.1 | Choose half, mirror the rest | The choices for hours 1 to $h$ are free. The mirror fixes the others. | |
+16.5 | The three choices | They do not influence each other, so the numbers are multiplied. | |
+16.6 | Many pairings, no favourite | The formula counts all possible pairings. It does not say which of them is the most natural. | |
+P5.1 | Part V: another crank and a real obstacle | Here partitions are first sorted into families. How often must a circle leave a family? | |
+P5.2 | Families bring new limits | A circle that is best overall may have to jump between families. | |
+§17 | The five-core crank | A third score, built from the remainders of the box positions modulo five. | |
+17.1; 17.2 | A score from coloured boxes | Colour each box by its column minus its row, modulo 5. The numbers of boxes of each colour give the new score. | |
+17.3 | The goal | Circles of five neighbouring values that also keep a second score, the BG-rank, the same. | |
+17.4 | Take away rims of ten | Peel off rims of ten boxes until this is no longer possible. What remains is the 10-core. Both scores depend only on it. | It is like a remainder after dividing by 10. |
+Corollary 17.1 | Up to nine pieces can stay fixed | The peeled rims are stored in ten pieces. You can keep any nine of them unchanged along the circles, but not all ten. | |
+17.5 | An exact limit | Nine is possible at every size, and ten is not. | |
+pf Corollary 17.1 | Use a known theorem | Xiong proved exactly when the coefficients are not negative. The test from Section 11 turns this into circles. | |
+17.6; 17.7; 17.8 | Translate it into circles | Fixing a piece multiplies the formula by one factor. Up to nine factors do no harm. | |
+§17.1 | How often must you leave a family? | A negative coefficient says how often. | |
+17.9 | It works for any families | The argument does not use anything special about partitions. | |
+Theorem 17.2 | A lower limit for crossings | If a family has the coefficient $-d$, then at least $2d$ circles must leave it. | |
+17.10; 17.11 | The limit and when it is exact | Each of these circles goes out and comes back, so at least $4d$ arrows cross the border. | |
+pf Theorem 17.2 | Watch one arrow on each circle | Look only at the arrow between two chosen hours. | |
+17.12; 17.13; 17.14 | Out and in | At least $d$ of these arrows leave the family, and equally many enter it. | |
+17.15; 17.16; 17.17 | Reach the limit | Two circles share their members between two families. Each of them crosses the border exactly twice. | |
+Theorem 17.3 | The first obstacle is at 34 | For all smaller sizes you can stay inside the families. At 34 at least eight circles must leave. | |
+17.18 | Exact numbers | Eight circles and sixteen arrows. Both can be reached at the same time. | |
+pf Theorem 17.3 | List the small cases | A complete list of the cores up to size 34 is enough. | |
+17.19; 17.20 | One negative number | Among all coefficients only one is negative. It is −4 and stands in the middle of the row. | |
+17.21 | Check it yourself | The paper says exactly how to list the shapes. | |
+17.22 | Put it into the theorem | With $d=4$ we get $2d=8$ circles and $4d=16$ arrows. | |
+P6.1 | Part VI: from proof to program | How can a computer find one partner without a list of all partitions? | |
+P6.2 | What is needed | You need the numbers of bricks and a way to count how many paths begin in a given way. | |
+§18 | Find your place by counting | Like finding a word in a dictionary when you know how many words come before each letter. | | fork
+18.1 | An old idea | Turn an object into its number in the list, and a number back into its object, without writing the list. | |
+Theorem 18.1 | One partner with few questions | The number of counting questions is at most twice the total length of the codes. | |
+18.2 | The conditions | You must be able to ask how many objects have a code with a given beginning. | |
+pf Theorem 18.1 | There and back | Turn the object into its number, find that place in a brick, go one place on, and turn back into an object. | |
+18.3 | A key and a path | The key says which score the object has. The path is a word of zeros and ones. | |
+18.4 | Ranking and unranking | When you turn right at a fork, add the number of leaves on the left. This gives your position. | | fork
+18.5 | Move one place | Inside a brick the next place is simple. Do the first steps backwards to get the new object. | |
+§19 | How long does it take? | Count the steps and show that they grow like a power of $N$. | |
+19.1 | Questions are not the whole cost | You also have to build the tables and work with large numbers. | |
+19.2; 19.3; 19.4 | A price list | Every kind of step gets a price. Then the total can be estimated. | |
+19.5 | Count inside an interval | How many of the numbers $0,\ldots,N-1$ begin with given binary digits? One small formula gives the answer. | |
+19.6 | Numbers of bricks | Adding up the block sizes tells you where each block begins. | |
+19.7 | A machine that reads words | A finite machine is always in one of a few states. Counting backwards from the end gives the number of words that are still possible. | |
+19.8; 19.9; 19.10 | Its cost | Even if every table is rebuilt each time, the cost stays polynomial. | |
+19.11 | A shortcut | If the places are numbered in order, you can go straight to them. | |
+19.12 | Codes for partitions | For ranks, write down the arms and legs along the diagonal. The mirror just swaps the two columns. | | flip
+19.13; 19.14; 19.15 | Count the possible continuations | Four small numbers describe where you are. Try all next pairs and add up the counts. | |
+19.16; 19.17; 19.18 | The example with 9 | From the formula you can read off that three circles are stretched and three are not. | $3+3=6$ circles with 5 partitions each make 30. | spread
+Figure 10 | The six best circles for 9 | Every dot is a place for one partition with this rank. The gaps in three rows are the stretched circles. | | spread
+19.19 | The other scores | The modified rank has no defect. The smallest crank sizes are treated separately. | |
+P7.1 | Part VII: what has been checked | What exactly has the program Lean checked, and what is still open? | |
+P7.2 | Two kinds of evidence | A proof covers every size. A test covers only the cases that were tried. | |
+§20 | Checked by Lean | Lean is a program that accepts a proof only if every single step follows from the rules of logic. | You can step through the main proof in the Lean viewer on this site. |
+20.1 | Two collections of files | They are kept apart because some files have the same names. | |
+§20.1 | The three rules in Lean | The walk, the boundary rule and the strip rule. | |
+20.2 | Where to look | All paths in this section start in the folder <code>construction</code>. | |
+20.3 | How Lean sees a partition | It is a list of positive whole numbers that never increase. Energies are doubled to avoid fractions. | |
+Table 4 | Where each step is proved | Each row names a file and the result in it. The names lead you to the exact statement. | |
+20.4 | Nothing hidden | The final theorems use only Lean’s three standard axioms. | |
+20.5 | Section 6 in Lean | These files contain the offers, the tunnels and the limit for the number of rounds. | |
+20.6 | How to read the main statement | <code>Statement</code> lists all promises: the result is a partition, the rank goes up, home after $p$ steps and never before, and the mirror law. | |
+20.7 | The mirror results | The counts of symmetric circles have their own files. | |
+20.8; 20.9 | The main theorem in Lean | <code>(k : Nat)</code> means “for every natural number $k$”. So one line covers all sizes $5k+4$. | It is the same as Theorem 1.1. |
+20.10 | What Lean cannot judge | Lean checks logic. It cannot say whether an idea is new, or whether the question was understood in the way its author meant. | |
+20.11; 20.12; 20.13 | The boundary rule in Lean | This rule has its own two theorems, one for five and one for seven hours. | |
+20.14 | Check it yourself | One command runs through all 68 files. | |
+20.15 | The strip rule in Lean | It uses the walk for partitions without a block, so the first project must be built before it. | |
+20.16; 20.17 | Limits without real numbers | A real number is described by all fractions below it. So the proof about averages needs no extra library. | The mathematician Richard Dedekind had this idea in the 19th century. |
+20.18; 20.19 | A version that surely stops | The program gets a safe upper limit for the number of steps. Then Lean knows that it ends. | |
+20.20 | A test, not a proof | A separate Python program gave the same answers for all 2,242 partitions that were tried. | |
+20.21; 20.22 | The stored tables | For some sizes all wires were stored and compared with the real rule. | | wires
+Table 5 | All 10,423 wires | None is left to do. The older 850 wires are counted separately. | |
+20.23 | What this means | For each stored wire, the way there and the way back agree with the rule. | |
+20.24 | How it was done | Many walks share the same steps. Each of the 51,270 different steps was proved once and then used again. | |
+§20.2 | The best circles in Lean | The files for Parts III to VI. | |
+20.25 | Where to look | All paths in this section start in the folder <code>optimization</code>. | |
+§20.2.1 | Checking Theorem 10.1 | The test for good circles and all its lower limits. | |
+20.26 | A project of its own | It has 51 files, and you can check it separately. | |
+20.27 | The two main statements | One assumes that the division works, and the other proves that it has to. | |
+20.28 | The finer results | Counting the best rules, and the exact extra cost. | |
+20.29 | The evaluators | These files prove that the steps in Sections 18 and 19 give the right partner and stay within the price. | |
+20.30 | From codes to partitions | Turning a partition into its code and back again changes nothing. | |
+20.31; 20.32; 20.33 | The price of each part | Each part of the program gets its own limit. Later they are added up. | |
+20.34; 20.35; 20.36; 20.37 | The total price | One formula covers the whole calculation for one partition. | |
+20.38 | Degree eleven | The limit grows like $18N^{11}$. That is a lot, but it is far less than the number of partitions when $N$ is very large. | |
+20.39; 20.40 | It never fails | If the test is passed, the program always finds a partner of the right size and score. | |
+20.41 | From start to finish | Lean proves that the finished program computes a best circle, forwards and backwards. | |
+pf 20.41 | Put the pieces together | Each partition gets an address: block, copy and position. The rule adds 1 to the position. | |
+20.42 | Addresses can be undone | So every partition gets exactly one partner. | |
+20.43 | Why it is the best | Only three kinds of jumps occur. Counting them gives exactly the lower limit. | |
+20.44; 20.45; 20.46 | Three small exceptions | For the sizes 4, 5 and 6 the crank has only one possible circle. It is stored in a small table. | |
+20.47; 20.48; 20.49; 20.50 | Count single bits | Large numbers need more work than small ones. If you count single binary digits, the power of $N$ rises from 11 to 13. | |
+20.51; 20.52 | The order does not matter | If you number the paths in another way, the circles look different but have the same quality. | |
+20.53; 20.54; 20.55 | The rounding rule again | The rule from Section 7 can also pair the leaves of these trees. | | fork
+20.56 | Python against Lean | Both programs were run on many partitions. All 28,986 answers agreed. | |
+20.57; 20.58; 20.59 | The words with three ones | Lean uses its own way of counting for Theorem 12.1. | | words
+20.60; 20.61; 20.62 | More results | A guide to the files for ranks, cranks, five-cores and the formulas in the appendices. | |
+20.63 | More notes | Files in the archive describe how each part was built. | |
+§21 | What is still open | Good questions for later work. | |
+21.1 | Three different goals | To have a rule, to compute it quickly and to keep the jumps small are three different things. | |
+21.2 | A simple move for all? | Is there one move on the picture that always works, with no special cases? Nobody knows yet. | | strip
+21.3 | When the test fails | Then other kinds of circles are needed. What is the best total in that case? | |
+21.4 | Only some arrows allowed | What if two partitions may only be neighbours if they look alike? | |
+21.5 | Who did what | Simon Watts directed the research. The paper names the AI programs that helped and what they helped with. | |
+21.6 | Where to find everything | The paper, the proofs and the programs are free to use, with credit to the author. | |
+§A | Appendix A: rules for the walks | Extra details for anyone who wants to program the walks. | | walk
+A.1 | Which step comes first | Always start with the match on the whole set. Then the way back works in the same way. | |
+A.2 | Do not mix up copies | Two copies of the same partition with different labels are different objects. | |
+§B | Appendix B: what is used below | A short reminder of the results from Section 4. | |
+B.1; B.2; B.3 | The tools | Matches for every coefficient, and the move that swaps a column for a row. | | dyson
+§C | Appendix C: two more formulas | Garvan asked for direct proofs of four formulas. Two were done in Section 4 and the other two follow here. | |
+C.1 | The task | The same bridge as before, but one step at a time. | |
+C.2; C.3 | The left-hand side | A product with the rank function. The numbers $k$ and $d$ are 1 and 2 in one case and 2 and 1 in the other. | |
+Theorem C.1 | Two formulas with partners | Every plus term on one side has its own minus term. | |
+C.4; C.5 | The formulas | Long products on the left become sums over a triangle of points on the right. | |
+C.6; C.7; C.8; C.9; C.10 | Compare with Garvan’s version | A change of letters gives his formula. The upper limit of the second sum is important. | |
+pf Theorem C.1 | Bridges once more | The same plan as in Section 4. | |
+C.11; C.12; C.13 | Turn the product into objects | Each object is a whole number together with a partition. | |
+C.14; C.15; C.16; C.17; C.18; C.19; C.20 | Two sides and helpers | Remove a column, add a row, and find the two exceptions. | | dyson
+C.21; C.22; C.23 | The grid terms | Move each one a step to the left. The table tells who meets the exceptions. | |
+C.24; C.25; C.26 | Down to nothing | After enough steps the energy is negative, and there the match is empty. Then climb back up. | |
+C.27; C.28; C.29 | The product itself | Even the famous Jacobi product can be explained by pairing objects. | |
+C.30 | Multiply by $1-z$ | This step can be undone, so no information is lost. | |
+§D | Appendix D: cut the series into seven | Sort the terms of the rank series by the remainder of their power modulo 7. | |
+D.1 | Another question by Garvan | He asked for a proof of this formula with the same kind of sums. | |
+D.2; D.3; D.4; D.5 | Notation | $\zeta$ is a complex number with $\zeta^7=1$. So powers of $\zeta$ go round a seven-hour clock. | |
+D.6; D.7 | Mock terms | These sums belong to the “mock theta functions” that Ramanujan described in his last letter in 1920. | |
+Theorem D.1 | The seven pieces | Each piece is a short product, sometimes with one extra term. The piece $R_5$ is zero. | $R_5=0$ is Dyson’s fact: for $7k+5$ all seven groups are equally big. |
+D.8; D.9; D.10 | The seven formulas | One line for each remainder. | |
+pf Theorem D.1 | Three equations for one unknown | The three families from Section 4 are solved like a system of equations. | |
+D.11; D.12; D.13; D.14 | Two sums are equal | At $z=1$ the sums for the two energies $Q$ and $D$ agree. | |
+D.15; D.16; D.17; D.18; D.19; D.20; D.21 | Solve the system | A table of sine values can be turned round, so each term can be found on its own. | |
+D.22; D.23; D.24; D.25; D.26 | The weights | After solving, each grid point gets a weight that depends only on its remainders modulo 7. | |
+D.27; D.28; D.29 | The simple pieces | Only one remainder is possible here, and this gives a pure product. | |
+D.30 | Why $R_5$ is zero | The weights of the two kinds of points are opposite and cancel. | |
+D.31; D.32; D.33 | The other three pieces | List all possible remainders and their weights. | |
+D.34; D.35 | Shift a common weight | Because two sums are equal, part of the weights can be moved over. Only two rows remain. | |
+D.36; D.37; D.38; D.39 | The sum over the cone | The new cone differs from the old one by a single line of points. | | cone
+D.40; D.41; D.42; D.43 | The other sum | A known formula, the quintuple product, evaluates it. | |
+D.44; D.45; D.46 | A short proof of that formula | Both sides change in the same way when $y$ is replaced by $ty$. So a few coefficients are enough. | |
+D.47; D.48; D.49; D.50; D.51 | Put everything together | Insert the two sums and simplify. | |
+§E | Appendix E: cut the series into five | The same method with five hours is shorter. | |
+E.1 | The changes | Only two families are needed. | |
+Theorem E.1 | The five pieces | Here $R_4=0$. This is Dyson’s fact for $5k+4$. | |
+E.2; E.3 | The five formulas | One for each remainder modulo 5. | |
+pf Theorem E.1 | The same steps | Solve two equations, compute the weights and evaluate two sums. | |
+E.4; E.5; E.6 | Two equations | The table of coefficients is easy to turn round. | |
+E.7; E.8; E.9 | The simple pieces | For remainder 4 all weights are zero, so $R_4=0$. | |
+E.10; E.11 | What is left | Only two kinds of remainders matter. | |
+E.12; E.13; E.14; E.15 | The first sum | It is evaluated with formulas by Euler and the quintuple product. | |
+E.16; E.17 | The second sum | Again the cone differs from the old one by one line. | | cone
+E.18 | The result | Insert both sums to get the last two formulas. | |
+§F | Appendix F: how often do the strips work? | Exact numbers for some sizes. | | strip
+F.1 | What is counted | Partitions in which no block fits. | |
+F.2; F.3 | A formula for the exceptions | Each strip length is independent of the others, so the counts are multiplied. | |
+F.4 | Compute with one huge number | Put a very large number in place of $q$. Then all coefficients can be read off as its digits. | |
+F.5; F.6 | From numbers to partitions | Lean proves that the formula really counts partitions and that none is counted twice. | |
+F.7 | More than 99 percent | With five hours the strip rule covers about 83% at size 54 and over 99.9% at size 504. | | strip
+§G | Appendix G: words with two ones | A family where the mirror causes much more trouble. | | words
+G.1 | Notation | The positions are numbered from $-h$ to $h$ as before. | |
+G.2 | Every circle is symmetric | So the circle with the highest score also contains the lowest score. The spread is $2(p-2)$, and that is too big for $p\ge7$. | |
+§H | Appendix H: where to find each proof | A list that links every numbered result to a file. | |
+H.1 | How to use the list | The name leads you to a statement in Lean. Read its exact conditions before you compare it with the paper. | |
+H.2 | The index | Number, result, file and name in Lean. | |
+H.3 | Check everything yourself | Commands for building all projects. The largest part needs about 7 GB of free memory. | |
+refs | References | 34 sources, in the order in which they are first mentioned. | |

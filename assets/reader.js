@@ -53,7 +53,8 @@ regions.forEach(function (r) {
  if (!childMap.has(parent)) childMap.set(parent, []);
  childMap.get(parent).push(r);
 });
-var walk = regions.filter(function (r) { return !/^ref\d/.test(idOf(r)) && X[idOf(r)]; });
+// In a long full text the walk goes passage by passage. Sentences and formulas stay clickable.
+var walk = regions.filter(function (r) { return !(P.pictures ? /^(ref|formula|sentence)\d/ : /^ref\d/).test(idOf(r)) && X[idOf(r)]; });
 
 var visited = {};
 (store('reader-' + P.id) || []).forEach(function (k) { visited[k] = 1; });
@@ -134,7 +135,7 @@ function render(el, isPreview) {
  if (x.note) out += '<div class="p-note">' + x.note + '</div>';
  if (kids.length && kids.length <= 30) out += '<div class="p-kids"><h3>Inside this part</h3><div>' + kids.map(function (k) { var kx = X[idOf(k)] || {}; return '<button type="button" data-go="' + idOf(k) + '"><span class="kchip k-' + kindClass(kx.kind) + '">' + esc(kx.kind || '') + '</span>' + stripTags(kx.head || '') + '</button>'; }).join('') + '</div></div>';
  out += '<div class="p-nav">' +
-  '<button type="button" class="btn" data-step="-1"' + (i <= 0 ? ' disabled' : '') + '>Previous</button>' +
+  '<button type="button" class="btn" data-step="-1"' + (i === 0 || i < 0 && !P.pictures ? ' disabled' : '') + '>Previous</button>' +
   (chain.length ? '<button type="button" class="btn" data-go="' + idOf(chain[chain.length - 1]) + '">Zoom out</button>' : '') +
   '<button type="button" class="btn primary" data-step="1"' + (i >= walk.length - 1 ? ' disabled' : '') + '>Next part</button></div>';
  panel.innerHTML = out;

@@ -4,7 +4,7 @@
 const edition=document.getElementById('edition');
 const P=window.PAPER=edition?window.PAPER:JSON.parse(document.getElementById('paper-data').textContent);
 function startReader(){
- const reader=document.createElement('script');reader.src='../assets/reader.js?v=pics1';document.head.append(reader);
+ const reader=document.createElement('script');reader.src='../assets/reader.js?v=pics2';document.head.append(reader);
 }
 if(edition && new URLSearchParams(location.search).get('edition')==='guide'){
  edition.textContent='Original paper';edition.href=location.pathname;
@@ -128,7 +128,7 @@ const scenes=window.paperScenes;
     draw(0);
   }
 
-  if(!edition)window.READER_VIZ=[...((P.guide||P.written)&&window.READER_VIZ||[]),(viz,H)=>{
+  if(!edition)window.READER_VIZ=[...((P.guide||P.written||P.pictures)&&window.READER_VIZ||[]),(viz,H)=>{
     viz.example=box=>{box.classList.add('demo');window.paperExample(box)};
     Object.entries(scenes).forEach(([name,scene])=>{viz[name]=box=>mount(box,scene)});
   }];
