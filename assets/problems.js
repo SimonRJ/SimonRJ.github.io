@@ -7227,12 +7227,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "A transversal one cell short",
-"meta": "Work through the matching, switching and absorption proofs and their applications.",
+"title": "One short of perfect",
+"meta": "Why every large Latin square has an almost perfect choice of cells · Our own full explanation with 12 pictures and activities",
 "href": "read/other-07.html",
 "state": "available",
 "badge": "Interactive",
-"guide": true,
 "kind": "explained",
 "also": []
 }

@@ -1,267 +1,69 @@
-/* Original illustrations for the near-transversal argument. Equal labels denote equal colours. */
+// Pictures for the Other-07 explanation.
+(()=>{
 'use strict';
-(() => {
-  const palette=['teal','purple','gold','red','ink'];
-  function label(g,x,y,value,tone='ink',radius=11) {
-    g.circle(x,y,radius,tone);
-    g.text(x,y+0.5,String(value),'white',Math.min(13,radius+2));
-  }
-  function link(g,a,b,tone='line',width=2,dashed=false) {
-    g.line(a[0],a[1],b[0],b[1],tone,width,dashed);
-  }
-  function ring(n,cx,cy,r,angle=0) {
-    return Array.from({length:n},(_,i)=>[cx+r*Math.cos(angle+i*2*Math.PI/n),cy+r*Math.sin(angle+i*2*Math.PI/n)]);
-  }
-  function square(g,x,colours,names,on,tones) {
-    const v=[[x-40,41],[x+40,41],[x+40,125],[x-40,125]];
-    const tags=[[x,22],[x+61,83],[x,146],[x-61,83]];
-    v.forEach((p,j)=>{
-      const active=on.includes(j);
-      link(g,p,v[(j+1)%4],active?tones[j]:'line',active?5:1.8,!active);
-      g.text(...tags[j],colours[j],active?'ink':'muted',13);
-    });
-    v.forEach((p,j)=>label(g,...p,names[j],on.includes(j)||on.includes((j+3)%4)?'ink':'muted',13));
-  }
-  function ribbon(g,col,y,caption) {
-    const width=260/col.length;
-    col.forEach((c,j)=>g.rect(30+j*width,y,width-1.5,16,c));
-    g.text(160,y-12,caption,'ink',13);
-  }
-  window.paperScenes={
-    latin:{title:'From cells to matching edges',last:4,draw(i,g){
-      const choice=[0,1,3,2];
-      const y=r=>34+37*r;
-      for(let r=0;r<4;r++) {
-        for(let c=0;c<4;c++){
-          const s=(r+c)%4, chosen=r<i&&c===choice[r];
-          g.rect(6+37*c,y(r)-17,34,34,chosen?palette[s]:'mist');
-          g.text(23+37*c,y(r),s,chosen?'white':'muted',16);
-        }
-      }
-      for(let r=0;r<i;r++){
-        const c=choice[r],s=(r+c)%4;
-        g.line(194,y(r),290,y(c),palette[s],3.6,r===3);
-        const t=r===3 ? .3 : .67;
-        label(g,194+96*t,(1-t)*y(r)+t*y(c),s,palette[s],9);
-      }
-      g.text(194,10,'Row','muted',12);g.text(290,10,'Col','muted',12);
-      for(let r=0;r<4;r++){
-        label(g,194,y(r),r);label(g,290,y(r),r);
-      }
-      g.text(160,174,['Addition modulo 4','Symbol 0','Symbols 0, 2','Symbols 0, 2, 1','Symbol 1 repeats'][i],i===4?'red':'ink',14);
-      return ['Read a cell as an edge joining its row to its column.','Row 0 meets column 0 at symbol 0.','Row 1 and column 1 produce a different symbol.','Row 2 meets column 3 at symbol 1. Three cells pass all tests.','The spare row 3 and column 2 meet at 1. The dashed edge would repeat the purple symbol.'][i];
-    }},
-    steiner:{title:'From triples to coloured edges',last:4,draw(i,g){
-      for(let c=0;c<3;c++) {
-        const x=38+c*47;
-        g.text(x,18,'ABC'[c],palette[c],15);
-        for(let r=0;r<3;r++){
-          const y=52+46*r;
-          if(r<i&&c<2)g.line(x,y,x+47,y,palette[r],4);
-          label(g,x,y,3*c+r+1,r<i?palette[r]:'muted',13);
-        }
-      }
-      g.arrow(154,98,181,98);
-      for(let r=0;r<3;r++){
-        const y=52+46*r;
-        if(r<i)g.line(207,y,297,y,palette[r],4);
-        label(g,207,y,r+1);label(g,297,y,r+4);
-        if(r<i)label(g,252,y,r+7,palette[r]);
-      }
-      g.text(252,18,'Projected edges','muted',12);
-      if(i===4)g.text(160,174,'3 edges · 9 distinct points','teal',14);
-      return ['Take the nine points of a three-by-three affine plane. Lines are triples. Sort the points by column.','The triple 1, 4, 7 becomes the edge 1–4 with colour 7.','The next edge avoids both old endpoints and the old colour.','All three rows give disjoint triples. Only these three lines of the plane are shown.','Lifting the rainbow matching back uses each point once. This small example even has a perfect matching.'][i];
-    }},
-    blocks:{title:'A hidden two-by-two table',last:3,draw(i,g){
-      for(let r=0;r<6;r++)for(let c=0;c<6;c++){
-        const b=((r>=3)+(c>=3))%2, symbol=b*3+(r+c)%3;
-        const x=9+26*c+(c>=3?3:0),y=13+26*r+(r>=3?3:0);
-        g.rect(x,y,24,24,b?'sand':'mint','none',3);
-        g.text(x+12,y+12,i===0?symbol:b,'ink',13);
-      }
-      if(i>=2)for(let r=0;r<6;r++)g.circle(21+r*26+(r>=3?3:0),25+r*26+(r>=3?3:0),10,'none','teal',1.7);
-      const lines=[['Six symbols','0, 1, 2','3, 4, 5'],['Block symbols','0  0  0','1  1  1'],['Row sum  3','Column sum  3','Total  6 ≡ 0'],['All colours','Total  3 ≡ 1','Conflict']][i];
-      lines.forEach((t,j)=>g.text(245,54+37*j,t,i===3&&j===2?'red':'ink',14));
-      return ['Use the lower three symbols on the two diagonal blocks and the upper three elsewhere.','Replace each symbol by its block number. Every entry now equals row block plus column block modulo two.','Any selection using every row and column has even block sum. A diagonal illustrates this parity.','Using each of the six symbols would require three ones, an odd block sum.'][i];
-    }},
-    switcher:{title:'Change only the closing colour',last:3,draw(i,g){
-      for(let j=0;j<2;j++){
-        const on=i===0?[0,1,2]:i===1?[0,1,2,3]:(j+i)%2?[0,2]:[1,3];
-        square(g,79+162*j,['1','2','3',j?'d':'c'],['w','x','y','z'],on,['teal','purple','gold',j?'red':'ink']);
-      }
-      g.text(160,171,['Same three colours','Different closing edges','M₁   ·   1, 2, 3, c','M₂   ·   1, 2, 3, d'][i],'ink',14);
-      return ['Follow the same ordered colours around three sides of each square.','The closing edges have different colours c and d.','Take vertical edges on the left and horizontal edges on the right.','Reverse both choices. Each vertex stays covered and the only palette change is c to d.'][i];
-    }},
-    edge:{title:'Same palette, different endpoints',last:3,draw(i,g){
-      for(let j=0;j<2;j++){
-        const on=i===0?[0]:i===1?[0,1,2,3]:i-2===j?[1,3]:[2];
-        square(g,79+162*j,['c','d′','b','d'],['u','v','x','w'],on,['ink','purple','gold','teal']);
-      }
-      g.text(160,171,['Two inputs of colour c','Opposite edges have colour b','Accept pair 1   ·   d, d′, b','Accept pair 2   ·   d, d′, b'][i],'ink',13);
-      return ['The two top edges specify candidate pairs of endpoints.','The three other edges of each square have the same colours in this illustration.','Cover the first pair with its two side edges. Take the bottom edge of the second square.','Swap roles. All four lower vertices stay covered, as do the same three colours.'][i];
-    }},
-    template:{title:'A small assignment template',last:4,draw(i,g){
-      const edges=[[0,2],[0,1],[1,3]],pick=[[],[2,0,1],[2,0,1],[0,1,3],[0,1,3]][i];
-      const tx=j=>50+110*j,bx=j=>32+85*j;
-      edges.forEach((a,j)=>a.forEach(k=>g.line(tx(j),43,bx(k),132,pick[j]===k?'teal':'line',pick[j]===k?5:1.5)));
-      for(let j=0;j<3;j++)label(g,tx(j),43,'X'+(j+1),'ink',15);
-      for(let j=0;j<4;j++)label(g,bx(j),132,['Y₁','Y₂','Z₁','Z₂'][j],j<2?'teal':i&&!pick.includes(j)?'muted':'gold',15);
-      g.text(160,10,'Three local absorbers','ink',13);g.text(74,166,'Fixed','teal');g.text(244,166,'Choice','ink');
-      return ['Illustration with m = 1. The three tasks must cover both fixed pairs and one candidate.','If Z₁ is selected, give it to X1.','The remaining two tasks can cover Y₁ and Y₂. Each accepted pair is used once.','If Z₂ is selected instead, the assignments shift along the chain.','The same template handles both selections. The lemma supplies a bounded degree even when m is large.'][i];
-    }},
-    menu:{title:'One request activates one switch',last:3,draw(i,g){
-      for(let j=1;j<=3;j++){
-        const x=80*j-26,active=i===j;
-        g.line(x,42,x,76,active?'gold':'line',active?4:1.5,!active);
-        g.line(x+28,42,x+28,76,active?'purple':'line',active?4:1.5,!active);
-        g.line(x,42,x+28,42,'muted',1.8,true);
-        for(const dx of [0,28]){
-          g.circle(x+dx,42,5,active?'ink':'line');
-          g.circle(x+dx,76,5,'teal');
-        }
-        g.text(x+14,19,'Pair '+j,active?'teal':'muted');
-        g.rect(x-13,120,54,27,active?'teal':'mist','line');
-        g.text(x+14,134,'S'+j,active?'white':'ink');
-        if(active)g.arrow(x+14,119,285,86,'teal',2);
-        else g.arrow(x+14,119,x+14,86,'muted',2);
-      }
-      g.text(285,52,'Spare','ink',12);g.circle(275,76,5,i?'teal':'line');g.circle(295,76,5,i?'teal':'line');
-      g.text(160,169,'Three choices shown out of 100','muted',12);
-      return i?'The two side colours serve pair '+i+'. Switch S'+i+' now covers the spare pair. All other switches stay local.':'Each switch can cover the pair directly above it or the common spare pair. Select a request by advancing the frame.';
-    }},
-    path:{title:'Exchange two edges for three',last:4,draw(i,g){
-      const x=j=>25+54*j;
-      const tags=['d₁','0','d₂','0','d₃'];
-      for(let j=0;j<5;j++){
-        const active=j%2?i<3:i>0&&j<=2*i-2;
-        g.line(x(j),84,x(j+1),84,active?(j%2?'ink':palette[j/2]):'line',active?5:2,!active);
-        g.text(x(j)+27,59,tags[j],active?'ink':'muted',14);
-      }
-      ['u','x₁','x₂','x₃','x₄','v'].forEach((a,j)=>label(g,x(j),84,a,j===0||j===5?'gold':'ink',13));
-      g.text(160,133,['2 identity edges','First candidate','Two candidate links','3 rainbow edges','6 endpoints covered'][i],'ink',15);
-      return ['Four inner vertices are paired by colour 0. The outer two are free.','Consider a new first edge from u. Its colour d₁ must be available.','The middle link uses a second fresh colour. These are proposed edges while the old pairing is still shown.','Replace both identity edges and include the final link to v.','The odd positions along the path form a perfect matching on these six vertices.'][i];
-    }},
-    cycle:{title:'Two matchings on eight vertices',last:3,draw(i,g){
-      const p=ring(8,101,92,70,Math.PI/8);
-      p.forEach((a,j)=>{
-        const show=i===1||((i===0||i===3)?j%2===1:j%2===0);
-        link(g,a,p[(j+1)%8],show?(j%2?'ink':palette[j/2]):'line',show?5:2,!show);
-      });
-      p.forEach(a=>g.circle(...a,6,'white','ink'));
-      ['d','d₁','d₂','d₃'].forEach((s,j)=>{
-        const on=i===1||i===2;
-        g.line(213,41+34*j,245,41+34*j,on?palette[j]:'ink',5);
-        g.text(270,41+34*j,on?s:'0','ink',15);
-      });
-      return ['Start with four disjoint edges of the identity colour.','The intervening edges have four different colours, including the requested d.','Take the other alternating half. It covers the same eight vertices.','Return to identity mode to release d and its three companion colours.'][i];
-    }},
-    chain:{title:'Compose three exchanges',last:3,draw(i,g){
-      const names=['c','a','b','d'];
-      for(let j=0;j<3;j++)g.line(38+81*j,64,119+81*j,64,i===3-j?'gold':'line',4);
-      names.forEach((s,j)=>label(g,38+81*j,64,s,j===3-i?'muted':palette[j],16));
-      const used=names.filter((s,j)=>j!==3-i);
-      g.text(160,18,'Colours on a three-edge detour','muted');
-      g.text(160,111,'Used once','ink');
-      used.forEach((s,j)=>label(g,103+57*j,147,s,palette[names.indexOf(s)],15));
-      return ['The three switches initially spend c, a and b, alongside their private palettes.','Free b by using d on the last link.','Move the unused position to a by switching a to b.','Switch c to a. Both middle colours are restored. The combined exchange substitutes d for c.'][i];
-    }},
-    expand:{title:'Two growing neighbourhoods',last:4,draw(i,g){
-      const p=ring(16,160,93,76,Math.PI);
-      for(let j=0;j<16;j++)link(g,p[j],p[(j+1)%16],'line',2);
-      p.forEach((a,j)=>{
-        const left=Math.min(j,16-j)<=i,right=Math.abs(8-j)<=i;
-        g.circle(...a,left||right?8:5,left&&right?'gold':left?'teal':right?'purple':'line');
-      });
-      g.text(160,73,'Radius '+i,'ink',15);
-      g.text(160,97,(1+2*i)+' of 16 each','ink',13);
-      g.text(160,120,i===4?'Overlap':'Disjoint',i===4?'teal':'muted');
-      return i<4?'Start at opposite vertices of this illustrative cycle. Each coloured ball includes every point within '+i+' steps.':'Each ball contains nine of sixteen vertices. They must intersect. The gold points give meeting places for paths.';
-    }},
-    rotate:{title:'Three calls with two random parts each',last:3,draw(i,g){
-      const rows=[['Free A','B₁','C₁'],['A₁','Free B','C₂'],['A₂','B₂','Free C']];
-      for(let j=0;j<3;j++){
-        g.text(82+j*83,18,'ABC'[j],'muted');
-        g.text(15,49+40*j,j+1,'ink');
-        rows[j].forEach((s,k)=>{
-          const active=i>j;
-          g.rect(43+83*k,32+40*j,77,33,active?(j===k?'sand':'mint'):'mist');
-          g.text(82+83*k,49+40*j,s,active?'ink':'muted',14);
-        });
-      }
-      g.text(160,166,'Gold = arbitrary remainder','ink',13);
-      return ['Take two disjoint samples per column. The remaining vertices in that column form its free part.','Use random B₁ and C₁ to support any suitable remainder in A.','The second matching uses new samples in A and C to cover an arbitrary B part.','Every set is used only once. The union of the three matchings is still a matching.'][i];
-    }},
-    addition:{title:'Where the unused pair goes',last:4,draw(i,g){
-      const u='line',m='teal',a='purple',t='gold',v='ink';
-      const rows=[
-        [u,u,u,u,u,u,u,u,u,u,u,u],
-        [m,m,m,m,m,m,u,u,u,u,u,u],
-        [m,m,m,m,m,m,m,u,u,u,u,u],
-        [m,m,m,m,m,m,m,a,a,t,t,u],
-        [m,m,m,m,m,m,m,a,a,v,v,u]
-      ][i];
-      ribbon(g,rows,41,'Rows');
-      ribbon(g,rows,90,'Columns');
-      ribbon(g,rows.map(c=>c===t?u:c),139,'Permanent colours spent');
-      g.text(160,173,rows.filter(c=>c!==u&&c!==t).length+' permanent edges','ink',13);
-      return ['An illustrative budget for twelve rows. Positions in each strip count resources.','A large rainbow matching spends six of each resource.','The extra-colour stage adds one edge. Five row and column slots remain.','Purple marks permanent additions. Gold marks two temporarily paired slots that still need distinct colours.','Absorption rematches the gold slots using fresh colours. Eleven edges leave one unused position per strip.'][i];
-    }},
-    balance:{title:'Check Figure 6 by counting edges',last:3,draw(i,g){
-      const id=[23,19,43,24][i],rb=[24,30,6,24][i];
-      g.text(160,20,['Before the move','Exchange 4 for 6','Exchange 24 for 24','Exchange 19 for 18'][i],'ink',15);
-      [['Identity',id,'teal'],['Rainbow',rb,'purple']].forEach(([s,n,c],j)=>{
-        g.text(15,58+55*j,s,'ink',13,'start');
-        g.text(303,58+55*j,n,c,15,'end');
-        for(let a=0;a<n;a++)g.rect(15+6.5*a,71+55*j,5,15,c,'none',1);
-      });
-      g.text(160,165,'Total '+(id+rb),'ink',14);
-      return ['Count just the blocks involved in the exchange.','Two new vertices and two old spares enter the six provisional edges. Some colours will repeat until the next trade.','Flip the six four-edge blocks. Eighteen rainbow colours must be recovered.','The rainbow count is unchanged. One extra identity pair has appeared and two new vertices are spare.'][i];
-    }},
-    gain:{title:'Two local improvements',last:4,draw(i,g){
-      const states=[[0,0,0],[1,-9,10],[1,-9,10],[1,-8,9],[1,-8,9]];
-      const [s,r,d]=states[i];
-      g.text(160,20,'Changes from the initial state','ink',14);
-      const entries=[['Pairs taken',s],['Rainbow size',r],['Identity size',d]];
-      entries.forEach(([name,v],j)=>{
-        const y=57+32*j;
-        g.text(8,y,name,'ink',13,'start');g.line(186,y-11,186,y+11,'muted');
-        if(v)g.rect(186+Math.min(0,v)*7,y-7,Math.abs(v)*7,14,v<0?'gold':'teal');
-        g.text(305,y,(v>0?'+':'')+v,'ink',14,'end');
-      });
-      g.text(160,163,'Score change   10 × '+s+' '+(r<0?'−':'+')+' '+Math.abs(r)+' = '+(10*s+r),'teal',14);
-      return ['The score pays ten for a supplied pair and one for a rainbow edge.','Claim 6 accepts a pair but loses nine rainbow edges.','The gain of ten identity edges offsets the rainbow loss and covers the extra pair.','Claim 7 can trade one identity edge for one rainbow edge without changing the number of pairs covered.','Both moves raise the score by one. Neither can remain possible at a maximum.'][i];
-    }},
-    repair:{title:'Four choices from a longer list',last:5,draw(i,g){
-      g.text(160,22,'Example with k = 4','muted');
-      for(let j=0;j<9;j++){
-        const on=j%2?j<2*i:i<5;
-        g.line(20+31*j,84,51+31*j,84,on?(j%2?palette[(j-1)/2]:'ink'):'line',on?4:1.6,!on);
-        if(j%2)g.text(35+31*j,58,'d'+((j+1)/2),on?'ink':'muted');
-      }
-      for(let j=0;j<10;j++)g.circle(20+31*j,84,6,(i===5&&(j===0||j===9))?'gold':'white','ink');
-      g.text(160,126,'5 identity edges  ↔  4 fresh colours','ink',14);
-      g.text(160,156,i===5?'Two spare endpoints':'Selected '+i+' of 4','teal');
-      return i===0?'Choose four distinct colours from twenty offers. Each identity edge joins the next pair.':i<5?'The next connecting edge must avoid repeated endpoints and previously selected colours. These are candidate alternatives.':'Taking the four connecting edges leaves precisely the first and last vertex free.';
-    }},
-    interleave:{title:'Alternating segments in Figure 13',last:4,draw(i,g){
-      g.text(160,22,'Three prescribed colours','ink',14);
-      const x=j=>17+26*j;
-      for(let j=0;j<3;j++){
-        const start=4*j;
-        g.rect(x(start)-9,52,96,69,'mist');
-        for(let k=0;k<3;k++){
-          const color=k===1?'red':'ink',a=x(start+k);
-          g.line(a,89,a+26,89,i===4&&k!==1?'line':color,4);
-          g.text(a+13,k===1?68:109,k===1?'c'+(j+1):'0',color,12);
-        }
-        if(j<2&&i>j){
-          g.line(x(start+3),89,x(start+4),89,'teal',4);
-          g.text(x(start+3)+13,41,'d'+(j+1),'teal',13);
-        }
-      }
-      for(let k=0;k<12;k++)g.circle(x(k),89,5,i===4&&(k===0||k===11)?'gold':'white','ink');
-      g.text(160,151,['Three separate segments','First link','Second link','6 identity pairs','5 colours and 2 spares'][i],'ink',14);
-      return ['Each four-vertex segment has two identity edges and one requested colour between them.','The first connector is forced by its two neighbouring points.','The next connector completes one alternating path.','Selecting the black edges covers all twelve points.','Take red requested edges and teal connector edges instead. Three requested colours need two connectors in this illustration.'][i];
-    }}
-  };
+const {scene,steps,widget,lesson}=W;
+const COL=['teal','gold','purple','blue','red','ink','muted','line'];
+const clock=n=>[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>(i+j)%n));
+const SQ={'4 symbols, first':[[0,1,2,3],[1,0,3,2],[2,3,0,1],[3,2,1,0]],'4 symbols, clock':clock(4),'5 symbols':[[0,1,2,3,4],[1,0,3,4,2],[2,3,4,0,1],[3,4,1,2,0],[4,2,0,1,3]],'6 symbols':[[0,1,2,3,4,5],[1,2,0,4,5,3],[2,0,1,5,3,4],[3,5,4,0,2,1],[4,3,5,1,0,2],[5,4,3,2,1,0]],'7 symbols, clock':clock(7)};
+const bestOf=L=>{const n=L.length;let ans=null;const rec=(i,c,s,skip,p)=>{if(ans)return;if(i===n){ans=p;return}const o=[...Array(n).keys()].sort(()=>Math.random()-.5);for(const j of o)if(!(c>>j&1)&&!(s>>L[i][j]&1))rec(i+1,c|1<<j,s|1<<L[i][j],skip,[...p,j]);if(skip)rec(i+1,c,s,skip-1,[...p,-1])};for(let k=0;!ans;k++)rec(0,0,0,k,[]);return ans};
+widget('grid','Choose cells without repeats',t=>{
+ const c=t.canvas(236);let k='4 symbols, clock',P=[],row=1,out;const LT='ABCDEFG';
+ const go=()=>{const g=c.clear(),L=SQ[k],n=L.length,s=Math.min(50,218/n),x0=160-n*s/2;const on=P.map((j,i)=>[i,j]).filter(p=>p[1]>=0),bad=(p)=>on.some(q=>q!==p&&(q[1]===p[1]||L[q[0]][q[1]]===L[p[0]][p[1]]));for(let i=0;i<n;i++)for(let j=0;j<n;j++){const p=on.find(q=>q[0]===i&&q[1]===j);g.cell(x0+j*s,8+i*s,s-3,s-3,LT[L[i][j]],p?(bad(p)?'red':'teal'):i===row-1?'sand':'mist',p?'white':'ink',14)}const b=on.filter(bad).length;out(b?b+' cells share a column or a symbol.':on.length+' cells without repeats.'+(on.length===n?' Perfect!':''))};
+ const reset=()=>{P=SQ[k].map(()=>-1);row=1;sr.set(1);go()};
+ t.pick('Square',Object.keys(SQ),v=>{k=v;reset()}).value=k;const sr=t.slider('Row',1,7,1,v=>{row=Math.min(v,SQ[k].length);go()});t.slider('Column (0 is none)',0,7,0,v=>{P[row-1]=v>SQ[k].length?-1:v-1;go()});
+ const r=t.row();t.button('Show a best choice',()=>{P=bestOf(SQ[k]);go()},r);t.button('Clear',()=>{P=SQ[k].map(()=>-1);go()},r);out=t.say();P=SQ[k].map(()=>-1);go();
+});
+widget('clock','Two sums that must agree',t=>{
+ const c=t.canvas(170);let n=6,out;const go=()=>{const g=c.clear(),s=n*(n-1)/2;const ring=(x,v,col,l)=>{g.circle(x,78,54,'none','line',2);for(let j=0;j<n;j++){const a=-Math.PI/2+j*2*Math.PI/n;g.node(x+54*Math.cos(a),78+54*Math.sin(a),j,j===v?col:'mist',11,j===v?'white':'muted')}g.text(x,78,v,'ink',20);g.text(x,158,l,'ink',12)};ring(84,(2*s)%n,'teal','from rows and columns');ring(236,s%n,'purple','from the symbols');out('Rows and columns: '+2*s+'. Symbols: '+s+'. On a clock with '+n+' hours these are '+(2*s)%n+' and '+s%n+'. '+(s%n===0?'They agree, so a full transversal is possible.':'They differ, so a full transversal is impossible.'))};
+ t.slider('Hours',2,12,6,v=>{n=v;go()});out=t.say();go();
+});
+widget('network','A square as a network',t=>{
+ const c=t.canvas(200);const L=SQ['5 symbols'];let f=0,out;const go=()=>{const g=c.clear();for(let i=0;i<5;i++)for(let j=0;j<5;j++)g.cell(6+j*27,34+i*27,25,25,'ABCDE'[L[i][j]],L[i][j]===f?COL[f]:'mist',L[i][j]===f?'white':'ink',12);for(let i=0;i<5;i++)for(let j=0;j<5;j++)if(L[i][j]!==f)g.line(190,30+i*36,296,30+j*36,'line',1);for(let i=0;i<5;i++)for(let j=0;j<5;j++)if(L[i][j]===f)g.line(190,30+i*36,296,30+j*36,COL[f],4);for(let i=0;i<5;i++){g.node(190,30+i*36,i+1,'ink',10,'white');g.node(296,30+i*36,i+1,'muted',10,'white')}g.text(190,9,'rows','muted',11);g.text(290,9,'columns','muted',11);out('Symbol '+'ABCDE'[f]+' has five cells. In the network they are five links, one at each dot.')};
+ t.pick('Symbol',['A','B','C','D','E'],v=>{f='ABCDE'.indexOf(v);go()});out=t.say();go();
+});
+const MIX=[[3,4,2,0,5,7,1,6],[7,1,6,2,0,3,5,4],[5,2,0,4,3,6,7,1],[4,3,7,5,1,0,6,2],[0,6,5,7,4,1,2,3],[1,0,3,6,7,2,4,5],[6,5,1,3,2,4,0,7],[2,7,4,1,6,5,3,0]];
+widget('fourth','Does the fourth link agree?',t=>{
+ const c=t.canvas(210);let k='mixed square',q,out;const go=nw=>{const L=k==='mixed square'?MIX:clock(8),n=8;if(nw||!q){const s=[...Array(n).keys()].sort(()=>Math.random()-.5);q=[s.slice(0,3),Math.floor(Math.random()*n),0];q[2]=(q[1]+1+Math.floor(Math.random()*(n-1)))%n}const g=c.clear(),cs=q[0],res=[];[q[1],q[2]].forEach((x,h)=>{const y=L[x].indexOf(cs[0]),z=[...Array(n).keys()].find(i=>L[i][y]===cs[1]),w=L[z].indexOf(cs[2]),o=16+h*160,P=[[o+16,170],[o+16,50],[o+112,50],[o+112,170]];const e=L[x][w];res.push(e);[cs[0],cs[1],cs[2],e].forEach((d,i)=>{const a=P[i],b=P[(i+1)%4];g.line(...a,...b,i===3?'red':['teal','purple','gold'][i],i===3?5:4,i===3?'6 4':undefined);const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;g.node(mx,my,'ABCDEFGH'[d],'white',11,'ink',i===3?'red':'line')});P.forEach((p,i)=>g.node(p[0],p[1],[x,y,z,w][i]+1,i%2?'muted':'ink',12,'white'))});out('Colours '+cs.map(d=>'ABCDEFGH'[d]).join(', ')+'. The closing links (red) have the colours '+'ABCDEFGH'[res[0]]+' and '+'ABCDEFGH'[res[1]]+': '+(res[0]===res[1]?'equal.':'different! We can switch between them.'))};
+ t.pick('Square',['mixed square','clock table'],v=>{k=v;go(1)});t.button('Two new walks',()=>go(1));out=t.say();go(1);
+});
+const loop=(g,o,cs,on,lab)=>{const P=[[o,160],[o,44],[o+92,44],[o+92,160]];cs.forEach((d,i)=>{const a=P[i],b=P[(i+1)%4],h=on.includes(i);g.line(...a,...b,h?d[1]:'line',h?7:2.4);const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;g.node(mx,my,d[0],h?d[1]:'white',12,h?'white':'ink',h?undefined:'line')});P.forEach(p=>g.circle(p[0],p[1],7,'ink'))};
+steps('swapcolour','A switch for two colours',['Two walks with the colours 1, 2, 3. The closing links have the colours c and d.','Position 1: opposite links with the colours c, 2 in the left loop and 1, 3 in the right loop.','Position 2: 1, 3 in the left loop and 2, d in the right loop. Same dots, but d in place of c.'],(i,g)=>{
+ const a=[['1','teal'],['2','purple'],['3','gold'],['c','red']],b=[['1','teal'],['2','purple'],['3','gold'],['d','blue']];loop(g,34,a,i===0?[0,1,2,3]:i===1?[1,3]:[0,2]);loop(g,194,b,i===0?[0,1,2,3]:i===1?[0,2]:[1,3]);
+},190);
+steps('swaplink','A switch for two links',['e and f have the same base colour. The colours d, d′ and c′ close two loops.','Cover the ends of e: d and d′ on the left, c′ on the right.','Cover the ends of f: c′ on the left, d and d′ on the right.'],(i,g)=>{
+ const S=[['d','teal'],['c′','purple'],['d′','gold'],['e','muted']],T=[['d','teal'],['c′','purple'],['d′','gold'],['f','muted']];loop(g,34,S,i===0?[0,1,2,3]:i===1?[0,2]:[1]);loop(g,194,T,i===0?[0,1,2,3]:i===1?[1]:[0,2]);if(i===1){g.circle(194,160,11,'none','line',2);g.circle(286,160,11,'none','line',2);g.text(240,182,'not covered','muted',12)}if(i===2){g.circle(34,160,11,'none','line',2);g.circle(126,160,11,'none','line',2);g.text(80,182,'not covered','muted',12)}
+},196);
+widget('hub','One of five',t=>{
+ const c=t.canvas(270);let k=2,out;const go=()=>{const g=c.clear(),cx=160,cy=135;const pair=(x,y,a,col,r)=>{const dx=9*Math.cos(a+Math.PI/2),dy=9*Math.sin(a+Math.PI/2);g.line(x-dx,y-dy,x+dx,y+dy,'line',2);g.circle(x-dx,y-dy,r,col);g.circle(x+dx,y+dy,r,col);return [[x-dx,y-dy],[x+dx,y+dy]]};
+  for(let j=1;j<=5;j++){const a=-Math.PI/2+(j-1)*2*Math.PI/5,on=j===k,X=r=>cx+r*Math.cos(a),Y=r=>cy+r*Math.sin(a);const G=[[X(78),Y(78)],[X(112),Y(112)]];const u=9*Math.cos(a+Math.PI/2),v=9*Math.sin(a+Math.PI/2);if(on){g.line(G[0][0]-u,G[0][1]-v,G[1][0]-u,G[1][1]-v,'teal',5);g.line(G[0][0]+u,G[0][1]+v,G[1][0]+u,G[1][1]+v,'gold',5)}pair(...G[1],a,on?'red':'muted',6);pair(...G[0],a,'ink',5);
+   g.line(X(20),Y(20),X(64),Y(64),on?'purple':'line',2,'4 4');if(on)g.arrow(X(52),Y(52),X(24),Y(24),'purple',5,1);else g.arrow(X(36),Y(36),X(64),Y(64),'purple',5,1);g.node(X(44),Y(44),j,on?'purple':'lilac',10,on?'white':'ink')}
+  g.circle(cx,cy,17,'sand','gold',2);g.circle(cx-7,cy,5,'ink');g.circle(cx+7,cy,5,'ink');out('Link '+k+' (red) is swallowed by two coloured links. Switch '+k+' turns to the hub in the middle. The other four switches cover their own partner links.')};
+ t.slider('Chosen link',1,5,2,v=>{k=v;go()});out=t.say();go();
+});
+const ADJ=[[3,6],[2,7],[0,2,6],[0,5],[1,3,7],[1,4]];
+widget('template','Every choice can be matched',t=>{
+ const c=t.canvas(200);let k='5, 6',out;const go=()=>{const g=c.clear(),q=k.split(', ').map(v=>+v-1),R=new Set([0,1,2,3,...q]),m={};const aug=(x,seen)=>{for(const y of ADJ[x])if(R.has(y)&&!seen.has(y)){seen.add(y);if(m[y]===undefined||aug(m[y],seen)){m[y]=x;return true}}return false};ADJ.forEach((_,x)=>aug(x,new Set()));const X=x=>45+x*46,Y=y=>22+y*39.5;ADJ.forEach((A,x)=>A.forEach(y=>g.line(X(x),50,Y(y),150,'line',1.6)));Object.entries(m).forEach(([y,x])=>g.line(X(x),50,Y(+y),150,'teal',5));ADJ.forEach((_,x)=>g.cell(X(x)-13,34,26,24,'ABCDEF'[x],'purple','white',13));for(let y=0;y<8;y++)g.node(Y(y),158,y+1,R.has(y)?(y<4?'ink':'gold'):'mist',13,R.has(y)?'white':'muted');g.text(160,16,'six boxes','muted',12);g.text(80,190,'fixed','muted',12);g.text(240,190,'optional','muted',12);out('Chosen: balls '+k.replace(', ',' and ')+'. '+Object.entries(m).sort((a,b)=>a[1]-b[1]).map(([y,x])=>'ABCDEF'[x]+' takes '+(+y+1)).join(', ')+'.')};
+ t.pick('Two optional balls',['5, 6','5, 7','5, 8','6, 7','6, 8','7, 8'],v=>{k=v;go()});out=t.say();go();
+});
+scene('machine','One round of the addition machine',3,(i,g)=>{
+ const dot=(x,y,c,r)=>g.circle(x,y,r||5,c||'ink'),base=(x,y,on)=>{g.line(x,y,x,y+24,on?'purple':'line',on?5:2);dot(x,y);dot(x,y+24)};
+ g.text(28,9,'stock of base links','muted',12,'start');const J=[14,38,62,86,110,134,220,264];J.forEach((x,j)=>base(x,24,j>5?i===0:i<3));
+ g.text(4,96,'boxes','muted',12,'start');for(let b=0;b<3;b++){const x=62+b*98,y=126,O=[...Array(8)].map((_,j)=>[x+26*Math.cos((j+.5)*Math.PI/4),y+26*Math.sin((j+.5)*Math.PI/4)]);for(let j=0;j<8;j++){const col=j%2===0,on=i<2?col:!col;g.line(...O[j],...O[(j+1)%8],on?(col?(j===0?['teal','gold','blue'][b]:'red'):'purple'):'line',on?5:1.6)}O.forEach(p=>dot(...p,'ink',4));g.text(x,y,i<2?'closed':'open','muted',11)}
+ if(i>0){g.line(178,48,220,48,'teal',5);g.line(220,24,264,48,'gold',5);g.line(264,24,306,24,'blue',5);dot(220,24);dot(220,48);dot(264,24);dot(264,48)}
+ if(i===3){for(let j=0;j<5;j++)g.line(J[j],48,J[j+1],24,'red',4);for(let j=0;j<6;j++){dot(J[j],24);dot(J[j],48)}dot(J[0],24,'gold',9);dot(J[5],48,'gold',9)}
+ g.node(178,48,'x','gold',11);g.node(306,24,'y','gold',11);
+ return ['A new row x and a new column y must be covered. All boxes are closed: they show their coloured links.','A bridge joins x and y. It takes two base links out of the stock and uses three box colours again.','The three boxes open. Now they show base links. Nine other colours (red) are missing.','A chain brings missing colours back. At its ends one row and one column stay free (gold).'][i];
+},164);
+widget('chain','Alternate and walk',t=>{
+ const c=t.canvas(150);let k=4,out;const go=()=>{const g=c.clear(),n=2*k+2,X=j=>18+j*(284/(n-1)),Y=j=>j%2?108:44;for(let j=0;j+1<n;j++)g.line(X(j),Y(j),X(j+1),Y(j+1),j%2?'red':'purple',j%2?5:4);for(let j=0;j<n;j++)g.circle(X(j),Y(j),j===0||j===n-1?10:6,j===0||j===n-1?'gold':'ink');g.text(4,14,'rows','muted',12,'start');g.text(4,140,'columns','muted',12,'start');out(k+' new colours (red) and '+(k+1)+' base links (violet). The red links cover '+2*k+' of the '+(2*k+2)+' dots. One row and one column are left over (gold).')};
+ t.slider('Missing colours',1,12,4,v=>{k=v;go()});out=t.say();go();
+});
+steps('assembly','Filling the network',['The dots and colours are divided into three parts.','The random step fills almost all of the big part. A few dots and colours are left.','The addition machine takes them in. It returns base links, one row, one column and one colour.','The absorber swallows the ends of the base links. n − 1 links are done.'],(i,g)=>{
+ const B=[['rows',30],['columns',84],['colours',138]],xs=[[6,170],[182,62],[250,64]];B.forEach(([s,y],r)=>{g.text(6,y-8,s,'muted',12,'start');xs.forEach(([x,w],j)=>g.rect(x,y,w,24,'mist','line',4));if(i>0)g.rect(6,y,156,24,'teal',undefined,4);if(i===1)g.rect(163,y,12,24,'gold',undefined,2);if(i>1){g.rect(163,y,12,24,'purple',undefined,2);g.rect(182,y,r<2?30:56,24,'purple',undefined,4);if(r<2)g.rect(214,y,24,24,i===2?'gold':'red',undefined,2);g.rect(240,y,4,24,'ink')}if(i>2)g.rect(250,y,64,24,'red',undefined,4)});g.text(90,176,'random step','ink',12);g.text(212,176,'machine','ink',12);g.text(284,176,'absorber','ink',12);
+},186);
+widget('fano','Seven points, seven triples',t=>{
+ const c=t.canvas(230);const P=[[160,20],[108,112],[56,204],[212,112],[264,204],[160,142],[160,204]];const L=[[0,1,2],[0,3,4],[0,5,6],[2,6,4],[2,5,3],[4,5,1],[1,3,6]];let a=1,b=2,out;const go=()=>{const g=c.clear(),dr=(l,col,w)=>{if(l===6)g.circle(160,142,60,'none',col,w);else g.line(...P[L[l][0]],...P[L[l][2]],col,w)};L.forEach((_,l)=>dr(l,'line',2.4));dr(a-1,'teal',6);dr(b-1,'purple',6);const s=L[a-1].filter(x=>L[b-1].includes(x));P.forEach((p,i)=>g.node(p[0],p[1],i+1,a!==b&&s.includes(i)?'red':'ink',12,'white'));out(a===b?'Choose two different triples.':'Triples '+a+' and '+b+' meet in point '+(s[0]+1)+'. So they are not separate.')};
+ t.slider('First triple',1,7,1,v=>{a=v;go()});t.slider('Second triple',1,7,2,v=>{b=v;go()});out=t.say();go();
+});
+lesson({scene:'machine',frames:[0,1,2,3],title:'The addition machine',question:'What happens to a box when its first colour is needed elsewhere?',options:['It opens and shows four base links','It is thrown away','It gets a new colour'],correct:0,link:'Its eight dots stay covered. Three other colours become free, and the chain uses them again.',next:['chain','swaplink','hub']});
 })();

@@ -13,7 +13,7 @@ Other problems · Latin squares and transversals
 | Original question | [arxiv.org](https://arxiv.org/html/1801.02893v1) |
 | External files | [github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172) |
 | Research source | [A proof of the Ryser-Brualdi-Stein conjecture for large even n](https://arxiv.org/abs/2310.19779) |
-| Explained paper | [A transversal one cell short](https://simonrj.github.io/read/other-07.html) |
+| Explained paper | [One short of perfect](https://simonrj.github.io/read/other-07.html) |
 
 ## Status
 
