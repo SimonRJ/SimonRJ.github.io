@@ -88,7 +88,7 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 | [Other-01](other/other-01/) | How far apart can two Miura-ori folds be? | Origami & flip graphs | Solved | Published Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-01) |
 | [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Published conditional Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-02) |
 | [Other-03](other/other-03/) | How negative, or how zero, can a row of the character table be? | Characters of Sₙ | Open · partial | Planned | [Exact counts for n ≤ 44](other/other-03/) |
-| [Other-04](other/other-04/) | Do Watts’s block rows reach 1 − 1/e negative? | Characters of Sₙ | Open · partial | Conditional Lean formalisation of the consequences | [Checks](other/other-04/) |
+| [Other-04](other/other-04/) | Do Watts’ block rows reach 1 − 1/e negative? | Characters of Sₙ | Open · partial | Conditional Lean formalisation of the consequences | [Checks](other/other-04/) |
 
 ## Folder layout
 

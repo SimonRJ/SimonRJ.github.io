@@ -5152,11 +5152,11 @@ window.PROBLEMS = [
 "id": "Other-04",
 "set": "other",
 "num": "04",
-"title": "Do Watts’s block rows reach 1 − 1/e negative?",
+"title": "Do Watts’ block rows reach 1 − 1/e negative?",
 "topic": "Characters of Sₙ",
 "status": "partial",
 "label": "Partial",
-"explain": "Proposition 2 of Simon Watts’s OPAC-038 preprint, stated here as a conjecture: for the block rows of its Section 2, the two constant terms satisfy A ≈ M and B − r²A = o(√n)M on almost every column. If true for every γ < 1, some row is negative on at least 1 − 1/e ≈ 63.2% of the classes for every large n, up from 56.0%. Lean 4 proves that implication and a close cousin of the statement at γ = 16π/(25√6), but not the statement itself; the paper’s written argument for all γ is unchecked and the paper calls the full range open.",
+"explain": "Proposition 2 of Simon Watts’ OPAC-038 preprint, stated here as a conjecture: for the block rows of its Section 2, the two constant terms satisfy A ≈ M and B − r²A = o(√n)M on almost every column. If true for every γ < 1, some row is negative on at least 1 − 1/e ≈ 63.2% of the classes for every large n, up from 56.0%. Lean 4 proves that implication and a close cousin of the statement at γ = 16π/(25√6), but not the statement itself; the paper’s written argument for all γ is unchecked and the paper calls the full range open.",
 "reviewed": "2026-12-20",
 "lean": false,
 "page": "#other-04",
@@ -5167,7 +5167,7 @@ window.PROBLEMS = [
 "solved_by": null,
 "solved_year": null,
 "checked": true,
-"note": "Stated as Proposition 2 of Watts’s OPAC-038 preprint (Zenodo, 15 December 2026). Lean 4 checks a related family of rows that gives 56% and checks that the statement would give 1 − 1/e, but not the statement itself."
+"note": "Stated as Proposition 2 of Watts’ OPAC-038 preprint (Zenodo, 15 December 2026). Lean 4 checks a related family of rows that gives 56% and checks that the statement would give 1 − 1/e, but not the statement itself."
 },
 "slots": [
 {
@@ -5204,7 +5204,7 @@ window.PROBLEMS = [
 "statement": {
 "formal": {
 "definitions": [
-"Notation from Watts’s OPAC-038 preprint. For $\\mu\\vdash n$ write $f_k$ for the number of parts of $\\mu$ equal to $k$, $p(n)$ for the number of partitions of $n$, $N_-(\\lambda)$ for the number of classes $\\mu\\vdash n$ with $\\chi^\\lambda(\\mu)\\lt0$, $\\alpha=\\pi/\\sqrt6$ and $s=\\sqrt n/\\alpha$.",
+"Notation from Watts’ OPAC-038 preprint. For $\\mu\\vdash n$ write $f_k$ for the number of parts of $\\mu$ equal to $k$, $p(n)$ for the number of partitions of $n$, $N_-(\\lambda)$ for the number of classes $\\mu\\vdash n$ with $\\chi^\\lambda(\\mu)\\lt0$, $\\alpha=\\pi/\\sqrt6$ and $s=\\sqrt n/\\alpha$.",
 "The rows. Fix $0\\lt\\gamma\\lt1$. Section 2 of the paper builds, for each large $n$, one row $\\lambda_n=(H_0^{N_0},H_1^{N_1},\\ldots,H_L^{N_L},1)$ with $H_0\\gt\\cdots\\gt H_L\\gt1$: blocks of equal parts and a final singleton. With $M=\\sqrt n$, $T=\\log M$, $v=T^{-1/3}$, $N_0$ is the largest power of two not exceeding $\\sqrt M/T^5$, each later block has about $v$ times as many parts as all earlier blocks together, the construction stops at the first $L$ with $r=N_0+\\cdots+N_L\\ge\\sqrt{\\gamma s}$, and the heights $H_l$ are fixed by an explicit rounding rule so that $|\\lambda_n|=n$. Then $r^2/s\\to\\gamma$.",
 "Two constant terms. For a column $\\mu$ with $f_1\\ge1$ put $b_k=f_k-[k=1]$. In $r$ variables $z_1,\\ldots,z_r$, grouped into consecutive blocks $I_l$ of sizes $N_l$, with $h_i=H_l$ for $i\\in I_l$, let $S_k=\\sum_i z_i^k$, $Q=S_1S_{-1}$ and $$F=\\prod_i z_i^{-h_i}\\prod_{k:\\,b_k\\gt0}S_k^{b_k}\\prod_{l(i)\\lt l(j)}\\Bigl(1-\\frac{z_j}{z_i}\\Bigr)\\prod_{\\substack{i\\lt j\\\\ l(i)=l(j)}}\\Bigl(1-\\frac{z_j}{z_i}\\Bigr)\\Bigl(1-\\frac{z_i}{z_j}\\Bigr).$$ With $A=\\operatorname{CT}F$, $B=\\operatorname{CT}(QF)$ and $\\mathcal D=\\prod_l N_l!$, the Frobenius formula gives $$\\mathcal D\\,\\chi^{\\lambda}(\\mu)=f_1A-B.$$",
 "The typical columns. Lemma 3 of the paper names a set of $(1-o(1))\\,p(n)$ columns (it requires $f_1\\ge1$ and explicit bounds on the multiplicities $b_k$, its conditions (6) to (9))."
