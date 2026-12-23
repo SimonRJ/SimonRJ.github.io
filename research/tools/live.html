@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Reader check</title>
+<p>Opens each reader in a hidden frame and reports what loaded. Use ?s=opac-002,other-06 to choose pages and &amp;w=390 for a phone width.</p><pre id="o"></pre>
+<script type="module">
+const q=new URLSearchParams(location.search),w=+(q.get('w')||1280),o=document.getElementById('o');
+const list=(q.get('s')||'opac-002,opac-005,opac-008,opac-017,opac-020,opac-021,opac-022,opac-030,other-06,other-08,other-09,other-11,other-12,other-15,other-16,stanley-01b,stanley-04').split(',');
+const nap=t=>new Promise(r=>setTimeout(r,t));
+for(const s of list){
+ const f=document.createElement('iframe');f.style.cssText=`position:absolute;left:-9999px;width:${w}px;height:900px`;f.src='../../read/'+s+'.html';document.body.append(f);
+ await new Promise(r=>f.onload=r);const v=f.contentWindow,d=f.contentDocument,errs=[];v.addEventListener('error',e=>errs.push(e.message));
+ let ok=false;for(let i=0;i<120&&!ok;i++){await nap(250);ok=d.querySelector('#start')&&!d.querySelector('#start').disabled&&d.querySelector('#roadmap button')}
+ await nap(1200);
+ const X=v.PAPER?.x||{},R=[...d.querySelectorAll('[data-r]')],say=R.map(n=>X[n.dataset.r]?.say||''),n=k=>d.querySelectorAll(k).length;
+ o.textContent+=`${s}: ${ok?'ready':'FAILED '+(d.querySelector('#loading')?.textContent||'')} | words ${d.querySelector('#paper').innerText.split(/\s+/).length} | parts ${R.length} | no note ${R.filter(n=>!X[n.dataset.r]&&!/^ref/.test(n.dataset.r)).length} | distinct notes ${new Set(say).size} | pictures ${n('.pic:not(.pic-lab)')} | activities ${n('.pic-lab')} | formula errors ${n('.katex-error')} | broken images ${[...d.images].filter(i=>i.complete&&!i.naturalWidth).length} | sideways ${d.documentElement.scrollWidth-w} | errors ${errs.slice(0,2)}\n`;f.remove();
+}
+o.textContent+='DONE';
+</script>

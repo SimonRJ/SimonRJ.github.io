@@ -8991,8 +8991,13 @@ window.PROBLEMS = [
 "href": "read/other-17.html",
 "state": "available",
 "badge": "Interactive",
-"kind": "explained",
-"also": []
+"also": [
+{
+"title": "Published paper, word for word",
+"href": "read/other-17-paper.html"
+}
+],
+"kind": "explained"
 }
 ],
 "statement": {
