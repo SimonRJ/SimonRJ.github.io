@@ -73,7 +73,7 @@ const scenes=window.paperScenes;
       '<button type="button" aria-label="Previous frame">‹</button><input type="range" min="0" step="1" aria-label="Animation frame">'+
       '<button type="button" aria-label="Next frame">›</button><span></span></div><output aria-live="off"></output>';
     box.firstChild.textContent=scene.title;
-    const svg=canvas(scene),g=painter(svg),bar=box.querySelector('.frames');
+    const svg=canvas(scene),g=Object.assign(painter(svg),{svg}),bar=box.querySelector('.frames');
     const speed=document.createElement('select');
     speed.setAttribute('aria-label','Playback speed');
     for (const rate of [0.5,1,1.5,2])speed.add(new Option(rate+'×',rate,false,rate===1));
@@ -150,6 +150,16 @@ try {
   // Extract text and TeX only. Never allow external foreignObject markup.
   const input=document.createElement('template'), labels=[];
   input.innerHTML=await response.text();
+  // LaTeXML assigned the full line width to every cell in Hikita's tableaux.
+  // Use the source cell width (15pt) and preserve the row and column positions.
+  if(P.id==='stanley-21')for(const row of input.content.querySelectorAll('.ltx_tikzmatrix_row')){
+   [...row.querySelectorAll('.ltx_tikzmatrix_col')].forEach((col,j)=>{
+    const box=col.querySelector('foreignObject');
+    if(!box||Number(box.getAttribute('width'))<600)return;
+    box.setAttribute('width','20');
+    col.setAttribute('transform','matrix(1 0 0 -1 '+(20*j)+' 0) translate(0,-0.55)');
+   });
+  }
   for(const node of input.content.querySelectorAll('svg foreignObject')){
    const marker=document.createElementNS(ns,'g');
    marker.setAttribute('id','diagram-label-'+labels.length);
@@ -187,9 +197,16 @@ try {
     const math=document.createElementNS('http://www.w3.org/1998/Math/MathML','math');
     math.setAttribute('alttext',tex);math.textContent=tex;box.append(math);
    }
+   box.style.cssText='overflow:visible;font:12px/1 serif;text-align:center;white-space:nowrap';
    marker.replaceWith(box);
   }
   for(const el of article.querySelectorAll('[id]'))el.id='src-'+el.id;
+  for(const el of article.querySelectorAll('svg *')){
+   for(const attr of [...el.attributes]){
+    if(attr.localName==='href'&&attr.value.startsWith('#'))attr.value='#src-'+attr.value.slice(1);
+    else if(attr.value.includes('url(#'))attr.value=attr.value.replaceAll('url(#','url(#src-');
+   }
+  }
   for(const a of article.querySelectorAll('a[href]')){
    const href=a.getAttribute('href');
    if(href.startsWith('#'))a.href='#src-'+href.slice(1);
@@ -246,6 +263,8 @@ try {
    if(!mapped.has(id))alias[id]=[id.split('.')[0],id.split('-')[0],section,'front'].find(k=>mapped.has(k));
    if(x.viz&&!P.figures[x.viz])P.figures[x.viz]=id;
   }
+ }else if(P.study){
+  window.bindStudy(P,body,mark);
  }else{
  const heads=Array.from(body.querySelectorAll('h1:not(.title,.ltx_title_document),h2,h3,h4,h5,.ltx_title_abstract,.abstract-title,.ltx_title_bibliography'));
  const units=Array.from(body.querySelectorAll('p,li:not(:has(p)),table.ltx_eqn_table,figure,.csl-entry,pre,.ltx_bibitem:not(:has(p))'));
@@ -290,7 +309,7 @@ try {
  }
  }
  const targets=new Map([...body.querySelectorAll('[data-r]')].map(n=>[n.dataset.r,n]));
- if(!edition){
+ if(!edition&&!P.study){
  const sections=entries.filter(([id])=>/^r\d+$/.test(id));
  for(const [i,[id,x]] of parts.entries()){
   if(targets.has(id))continue;
@@ -324,7 +343,7 @@ try {
   const span=document.createElement('span'),id='formula'+(++serial);
   const block=m.closest('[data-r]'),context=notes[block?.dataset.r]||notes.front;
   const display=m.classList.contains('display')||m.getAttribute('display')==='block';
-  const symbols=P.glossary.filter(([sym])=>sym===tex||sym.length>1&&tex?.includes(sym)).map(g=>g.slice(0,2)).slice(0,4);
+  const symbols=P.glossary.filter(([sym])=>sym===tex||sym.length>1&&tex?.includes(sym)&&(!P.study||!/[a-zA-Z]/.test(tex.charAt(tex.indexOf(sym)+sym.length)))).map(g=>g.slice(0,2)).slice(0,4);
   const rules=[
    [/\\(?:sum|prod)\b/,'The indices below and above the operator set the range. A sum adds the terms, while a product multiplies them.'],
    [/\\(?:binom|choose)\b/,'The binomial coefficient counts ways to choose the lower number of objects from the upper number, ignoring order.'],
@@ -336,7 +355,7 @@ try {
   ];
   const hint=rules.find(([test])=>test.test(tex||''));
   notes[id]={...context,kind:'Formula',sym:symbols.length?symbols:context.sym,
-   note:hint?hint[1]:context.note};
+   note:hint?hint[1]:context.note,...(P.study?window.studyMath(m,tex,context):{})};
   mark(span,id);span.classList.add(display?'display-math':'inline-math');
   m.replaceWith(span);
   if(tex)span.dataset.tex=tex;
@@ -375,7 +394,7 @@ try {
   const spans=groups.map(group=>{
    const el=document.createElement('span'),id='sentence'+(++serial);
    el.append(...group);
-   notes[id]={...base,kind:'Sentence'};
+   notes[id]={...base,kind:'Sentence',...(P.study?window.studySentence(el,base):{})};
    mark(el,id);return el;
   });
   p.replaceChildren(...spans);

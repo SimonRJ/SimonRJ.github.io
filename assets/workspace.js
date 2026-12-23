@@ -143,7 +143,7 @@
     var body = el('div', { class: 'body' }, [el('span', { class: 'k', text: SLOT_NAME[s.kind] }), el('h3', { text: s.title }), el('p', { text: s.meta })]);
     const more = s.also || [];
     if (guided && more.length) {
-      const section = el('details', {class:'more-links'}, [el('summary', {text: (s.kind === 'paper' ? 'Related sources' : 'Project links') + ' (' + more.length + ')'})]);
+      const section = el('details', {class:'more-links'}, [el('summary', {text: (s.kind === 'paper' ? 'Related sources' : s.kind === 'explained' ? 'Companion readers' : 'Project links') + ' (' + more.length + ')'})]);
       more.forEach(a => section.append(link(a.href,{class:'also'},[a.title])));
       body.append(section);
     } else {

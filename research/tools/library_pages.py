@@ -130,6 +130,7 @@ def build(problems):
         for s in p['slots']:
             if s['kind']=='explained' and s['href']:
                 paths.append(urljoin('/',s['href']))
+                paths.extend(urljoin('/',a['href']) for a in s.get('also',[]) if a['href'].startswith('read/'))
     paths.append('/opac-038/lecture.html')
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
         ''.join('  <url><loc>'+esc(BASE+path)+'</loc></url>\n' for path in dict.fromkeys(paths))+'</urlset>\n')

@@ -105,10 +105,11 @@ window.PROBLEMS = [
 "also": []
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "How wide is a partition?",
+"meta": "Stanton’s modified rank is positive",
+"href": "read/opac-002.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -212,10 +213,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Where does the factor hide?",
+"meta": "The crank and a hidden factor",
+"href": "read/opac-003.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -317,10 +319,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Five, seven or eleven buckets?",
+"meta": "A modified crank for 5, 7 and 11",
+"href": "read/opac-004.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -430,10 +433,11 @@ window.PROBLEMS = [
 "also": []
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Keep the colour balance fixed",
+"meta": "The 5-core crank and the BG-rank",
+"href": "read/opac-005.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -772,10 +776,11 @@ window.PROBLEMS = [
 "also": []
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Build a ring one degree at a time",
+"meta": "Filtering the cohomology of the Grassmannian",
+"href": "read/opac-008.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -886,14 +891,20 @@ window.PROBLEMS = [
 "meta": "GitHub manuscript · 2026",
 "href": "https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "White’s conjecture and the Schur cone",
+"href": "https://arxiv.org/abs/0903.2831v2"
+}
+],
+"kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Can one product imitate another?",
+"meta": "The Schur cone: are nested collections extreme?",
+"href": "read/opac-009.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -1046,7 +1057,22 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "Counting matrices over F_q with forced zeros",
+"meta": "A special case follows from the q-factorial identity in OPAC-012.",
+"href": "https://hexagonmath.org/2609.00140v1",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Related preprint · arXiv 1707.08192",
+"href": "https://arxiv.org/abs/1707.08192"
+}
+],
+"kind": "paper"
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -1133,14 +1159,20 @@ window.PROBLEMS = [
 "meta": "Hexagon preprint · 2026",
 "href": "https://hexagonmath.org/2609.00140v1",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Rook theory of the finite general linear group",
+"href": "https://arxiv.org/abs/1707.08192"
+}
+],
+"kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "When subtraction leaves a count",
+"meta": "An alternating sum of q-factorials",
+"href": "read/opac-012.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -1427,6 +1459,15 @@ window.PROBLEMS = [
 }
 ],
 "kind": "lean"
+},
+{
+"title": "Unimodal hooks in higher Lie characters",
+"meta": "Proposition 5.2 proves the single-cycle case. Conjecture 8.1 covers all partitions.",
+"href": "https://arxiv.org/pdf/1909.04460#page=39",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
 }
 ],
 "statement": {
@@ -1492,7 +1533,36 @@ window.PROBLEMS = [
 "checked": true,
 "note": "First recorded in the OPAC post"
 },
-"slots": [],
+"slots": [
+{
+"title": "Making cyclic descents on conjugacy classes explicit",
+"meta": "The cited construction covers involutions.",
+"href": "https://arxiv.org/abs/2210.14839",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Cycle types and existence",
+"href": "https://arxiv.org/abs/1909.04460"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Rotate the last position back to the first",
+"meta": "Construction for involutions",
+"href": "read/opac-017.html",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Which cycle types admit cyclic descents?",
+"href": "read/opac-017b.html"
+}
+],
+"kind": "explained"
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -1674,7 +1744,17 @@ window.PROBLEMS = [
 "checked": true,
 "note": "First recorded in the OPAC post"
 },
-"slots": [],
+"slots": [
+{
+"title": "What is the constant κ(Φ)?",
+"meta": "Hopkins and Postnikov give bounds and values by root system type.",
+"href": "https://doi.org/10.5802/alco.79",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -1737,7 +1817,36 @@ window.PROBLEMS = [
 "checked": false,
 "note": "An older question; the OPAC post traces it to Aitken and Littlewood"
 },
-"slots": [],
+"slots": [
+{
+"title": "The restriction problem",
+"meta": "The linked preprint covers partitions with at most three columns.",
+"href": "https://arxiv.org/abs/2506.11837",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Hook restriction coefficients",
+"href": "https://arxiv.org/abs/2403.03443"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Count a representation in smaller pieces",
+"meta": "At most three columns",
+"href": "read/opac-020.html",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "The hook case",
+"href": "read/opac-020b.html"
+}
+],
+"kind": "explained"
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -1824,10 +1933,11 @@ window.PROBLEMS = [
 "also": []
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Find the best ordered runs",
+"meta": "A direct proof of the localized Greene theorem",
+"href": "read/opac-021.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -1942,10 +2052,11 @@ window.PROBLEMS = [
 "also": []
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Which objects can share a chain?",
+"meta": "Localized Greene–Kleitman invariants for posets",
+"href": "read/opac-022.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -2038,7 +2149,17 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "Descent sets for tensor powers",
+"meta": "The cited article covers the defining representation of symplectic groups.",
+"href": "https://doi.org/10.1007/s10801-013-0483-4",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -2102,7 +2223,17 @@ window.PROBLEMS = [
 "checked": true,
 "note": "From unpublished notes of Reiner and White"
 },
-"slots": [],
+"slots": [
+{
+"title": "From Pólya to tableaux: the subset",
+"meta": "Reiner and White describe special cases in their unpublished notes.",
+"href": "https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -2165,7 +2296,17 @@ window.PROBLEMS = [
 "checked": true,
 "note": "From unpublished notes of Reiner and White"
 },
-"slots": [],
+"slots": [
+{
+"title": "A Schensted correspondence for necklaces",
+"meta": "Reiner and White discuss the Young subgroup case in their notes.",
+"href": "https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -2228,7 +2369,17 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "Stanley’s Jack positivity conjecture",
+"meta": "The cited paper proves the conjecture for particular families of partitions.",
+"href": "https://arxiv.org/abs/2309.13870",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -2354,7 +2505,17 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "A tableau formula for shifted Jack coefficients",
+"meta": "The preprint describes the specialisation at α = 1.",
+"href": "https://arxiv.org/abs/1912.05203",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -2417,7 +2578,17 @@ window.PROBLEMS = [
 "checked": false,
 "note": "First recorded in the OPAC post"
 },
-"slots": [],
+"slots": [
+{
+"title": "Swap dinv and area: the shuffle theorem’s symmetry",
+"meta": "The cited preprint concerns Dyck paths. The labelled problem remains open.",
+"href": "https://arxiv.org/abs/2612.06069",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -2496,12 +2667,18 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
-"kind": "explained",
-"also": []
+"title": "Trade two scores without losing an entry",
+"meta": "Hawkes’s bijection",
+"href": "read/opac-030.html",
+"state": "available",
+"badge": "Interactive",
+"also": [
+{
+"title": "Loehr’s second bijection",
+"href": "read/opac-030b.html"
+}
+],
+"kind": "explained"
 }
 ],
 "statement": {
@@ -2595,7 +2772,26 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "Coinvariants in commuting and anticommuting variables",
+"meta": "The cited paper treats the Hilbert series for one set of each kind of variable.",
+"href": "https://arxiv.org/abs/2301.09763",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+},
+{
+"title": "What if changing order changes the sign?",
+"meta": "Coinvariants in commuting and anticommuting variables",
+"href": "read/opac-031.html",
+"state": "available",
+"badge": "Partial result",
+"kind": "explained",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -2658,7 +2854,17 @@ window.PROBLEMS = [
 "checked": false,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "When are two zonotopal algebras the same?",
+"meta": "Nenashev’s classification applies to external zonotopal algebras.",
+"href": "https://arxiv.org/abs/1803.09966",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -2722,7 +2928,31 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "Banff quivers that are not Louise?",
+"meta": "Ervin and Jackson simplify the tests for the two classes of quivers.",
+"href": "https://doi.org/10.5802/alco.352",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Banff quivers that are not Louise?",
+"href": "https://arxiv.org/abs/2305.17194v1"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Where do the two tests diverge?",
+"meta": "Banff quivers that are not Louise?",
+"href": "read/opac-033.html",
+"state": "available",
+"badge": "Partial result",
+"kind": "explained",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -2815,10 +3045,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Start at an arrow with a free end",
+"meta": "Do sources and sinks suffice for Banff?",
+"href": "read/opac-034.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -2937,10 +3168,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Build a graph from simpler graphs",
+"meta": "Are Banff quivers in class P?",
+"href": "read/opac-035.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -3326,16 +3558,27 @@ window.PROBLEMS = [
 "meta": "arXiv preprint · 2018",
 "href": "https://arxiv.org/abs/1812.10454",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Anisotropy and Lefschetz properties",
+"href": "https://arxiv.org/abs/2101.07245"
+}
+],
+"kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
-"kind": "explained",
-"also": []
+"title": "What face counts can a sphere have?",
+"meta": "The g-theorem for spheres",
+"href": "read/stanley-01.html",
+"state": "available",
+"badge": "Interactive",
+"also": [
+{
+"title": "Anisotropy and Lefschetz properties",
+"href": "read/stanley-01b.html"
+}
+],
+"kind": "explained"
 }
 ],
 "statement": {
@@ -3437,10 +3680,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Can the coordinates be irrational?",
+"meta": "Convex polytopes",
+"href": "read/stanley-02.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -3528,7 +3772,17 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "Kalai’s 3ᵈ conjecture",
+"meta": "The linked article proves the bound under additional reflection symmetries.",
+"href": "https://doi.org/10.37236/13956",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -3590,7 +3844,26 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "The Charney–Davis conjecture",
+"meta": "The preprint covers flag homology spheres over the field with two elements.",
+"href": "https://arxiv.org/abs/2612.19833",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+},
+{
+"title": "A circle with no missing triangles",
+"meta": "The Charney–Davis conjecture",
+"href": "read/stanley-04.html",
+"state": "available",
+"badge": "Partial result",
+"kind": "explained",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -3680,10 +3953,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "When blocks of four cannot cover everything",
+"meta": "Decomposing k-fold acyclic complexes",
+"href": "read/stanley-05.html",
+"state": "available",
+"badge": "Counterexample",
 "kind": "explained",
 "also": []
 }
@@ -3799,10 +4073,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "A covering that refuses to fit",
+"meta": "Are Cohen–Macaulay complexes partitionable?",
+"href": "read/stanley-06.html",
+"state": "available",
+"badge": "Counterexample",
 "kind": "explained",
 "also": []
 }
@@ -3906,10 +4181,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Count flags of faces",
+"meta": "Nonnegativity of the cd-index",
+"href": "read/stanley-07.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -3997,7 +4273,17 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "Cubical h-vectors",
+"meta": "Athanasiadis proves nonnegativity for the next-to-last entry.",
+"href": "https://arxiv.org/abs/1105.3148",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -4061,7 +4347,22 @@ window.PROBLEMS = [
 "checked": true,
 "note": "Stanley stated it as a problem in his 1999 survey"
 },
-"slots": [],
+"slots": [
+{
+"title": "Plethysm coefficients and Foulkes’ conjecture",
+"meta": "The linked preprint gives a counting rule for output partitions with at most two rows.",
+"href": "https://arxiv.org/abs/2511.02312",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Related preprint · arXiv 1509.03944",
+"href": "https://arxiv.org/abs/1509.03944"
+}
+],
+"kind": "paper"
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -4151,6 +4452,10 @@ window.PROBLEMS = [
 {
 "title": "Stanley’s list · Problem 10, page 14",
 "href": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
+},
+{
+"title": "Related preprint · arXiv 2507.14026",
+"href": "https://arxiv.org/abs/2507.14026"
 }
 ],
 "kind": "paper"
@@ -4252,12 +4557,18 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
-"kind": "explained",
-"also": []
+"title": "Multiply two permutation labels",
+"meta": "Lam’s inversion diagrams",
+"href": "read/stanley-11.html",
+"state": "available",
+"badge": "Interactive",
+"also": [
+{
+"title": "Spink and Tewari’s sum of squares",
+"href": "read/stanley-11b.html"
+}
+],
+"kind": "explained"
 }
 ],
 "statement": {
@@ -4426,10 +4737,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Why do all the signs come out positive?",
+"meta": "Macdonald positivity",
+"href": "read/stanley-13.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -4525,14 +4837,24 @@ window.PROBLEMS = [
 "meta": "Preprint · 2007",
 "href": "https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Part (a) · LLT symmetry in Appendix 10",
+"href": "https://arxiv.org/abs/math/0409538v1"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Assaf · Dual equivalence graphs and LLT polynomials",
+"href": "https://arxiv.org/abs/1005.3759"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Exchange two labels in a weighted sum",
+"meta": "Part (a) · LLT symmetry in Appendix 10",
+"href": "read/stanley-14.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -4636,10 +4958,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "A geometric reason for positive coefficients",
+"meta": "Kazhdan–Lusztig positivity for every Coxeter group",
+"href": "read/stanley-15.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -4727,7 +5050,17 @@ window.PROBLEMS = [
 "checked": false,
 "note": "First stated in Stanley’s 1999 survey"
 },
-"slots": [],
+"slots": [
+{
+"title": "What do Kazhdan–Lusztig coefficients count?",
+"meta": "The paper gives a rule for the coefficient of q in finite simply laced Weyl groups.",
+"href": "https://arxiv.org/abs/1811.08184",
+"state": "available",
+"badge": "Partial result",
+"kind": "paper",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -4795,14 +5128,20 @@ window.PROBLEMS = [
 "meta": "Proposed proof · Hexagon preprint · 2026",
 "href": "https://hexagonmath.org/2611.00219v3",
 "state": "proposed",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Later use of Tang’s result",
+"href": "https://arxiv.org/pdf/2612.21372#page=6"
+}
+],
+"kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Can signed products stay nonnegative?",
+"meta": "Monomial immanants of totally nonnegative matrices",
+"href": "read/stanley-17.html",
+"state": "available",
+"badge": "Proposed proof",
 "kind": "explained",
 "also": []
 }
@@ -4886,7 +5225,35 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "Immanants of Jacobi–Trudi matrices",
+"meta": "Lesnevich gives a reduction for hook shapes.",
+"href": "https://www.numdam.org/item/10.5802/alco.331.pdf",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Stanley–Stembridge theorem",
+"href": "https://arxiv.org/abs/2410.12758"
+},
+{
+"title": "Reduction for hook shapes",
+"href": "https://arxiv.org/abs/2304.05285v1"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Follow the hook case",
+"meta": "Reduction for hook shapes",
+"href": "read/stanley-18.html",
+"state": "available",
+"badge": "Partial result",
+"kind": "explained",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -4949,7 +5316,36 @@ window.PROBLEMS = [
 "checked": true,
 "note": ""
 },
-"slots": [],
+"slots": [
+{
+"title": "Hecke monomial characters on the Kazhdan–Lusztig basis",
+"meta": "The linked preprint reports a computational check through n = 10.",
+"href": "https://arxiv.org/abs/2610.41555",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Hook shapes in every size",
+"href": "https://arxiv.org/pdf/2612.11330"
+}
+],
+"kind": "paper"
+},
+{
+"title": "How far can a finite check reach?",
+"meta": "Computational result through size ten",
+"href": "read/stanley-19.html",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Hooks of every size",
+"href": "read/stanley-19b.html"
+}
+],
+"kind": "explained"
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -5036,6 +5432,10 @@ window.PROBLEMS = [
 {
 "title": "Journal article (DOI)",
 "href": "https://doi.org/10.1090/S1079-6762-04-00140-4"
+},
+{
+"title": "Related paper · pocon.pdf",
+"href": "https://dept.math.lsa.umich.edu/~jrs/papers/pocon.pdf"
 }
 ],
 "kind": "paper"
@@ -5149,10 +5549,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "From an order to a colouring",
+"meta": "The Stanley–Stembridge conjecture",
+"href": "read/stanley-21.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -5379,15 +5780,20 @@ window.PROBLEMS = [
 {
 "title": "Journal article (DOI)",
 "href": "https://doi.org/10.1016/j.jctb.2006.06.001"
+},
+{
+"title": "Alternative proof by Ferenc Bencs",
+"href": "https://arxiv.org/abs/1409.2527v1"
 }
 ],
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "How can a graph control the roots?",
+"meta": "Alternative proof by Ferenc Bencs",
+"href": "read/stanley-23.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -5503,10 +5909,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Pick one entry in every column",
+"meta": "The monotone column permanent conjecture",
+"href": "read/stanley-24.html",
+"state": "available",
+"badge": "Interactive",
 "kind": "explained",
 "also": []
 }
@@ -5614,12 +6021,18 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
-"kind": "explained",
-"also": []
+"title": "Why are the middle counts so large?",
+"meta": "Parts (a) and (b) · Log-concavity",
+"href": "read/stanley-25.html",
+"state": "available",
+"badge": "Interactive",
+"also": [
+{
+"title": "Counterexamples for flats",
+"href": "read/stanley-25b.html"
+}
+],
+"kind": "explained"
 }
 ],
 "statement": {
@@ -5976,6 +6389,10 @@ window.PROBLEMS = [
 {
 "title": "Exact counts for n ≤ 44 and the program",
 "href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other/other-03"
+},
+{
+"title": "Related article · DOI S0002-9947-96-01481-X",
+"href": "https://doi.org/10.1090/S0002-9947-96-01481-X"
 }
 ],
 "kind": "paper"
@@ -6297,6 +6714,10 @@ window.PROBLEMS = [
 {
 "title": "An earlier general bound by Aires, Chan, Pak and Panova",
 "href": "https://arxiv.org/abs/2609.30888v2"
+},
+{
+"title": "Related article · DOI BF01111312",
+"href": "https://doi.org/10.1007/BF01111312"
 }
 ],
 "kind": "paper"
@@ -6485,6 +6906,14 @@ window.PROBLEMS = [
 {
 "title": "Cheon and Wanless on possible maximisers",
 "href": "https://users.monash.edu.au/~iwanless/papers/DittertIndecompLAA.pdf"
+},
+{
+"title": "Related article · DOI 03081088308817488",
+"href": "https://doi.org/10.1080/03081088308817488"
+},
+{
+"title": "Related paper · 2611.00197v1",
+"href": "https://hexagonmath.org/pdf/2611.00197v1#page=1"
 }
 ],
 "kind": "paper"
@@ -6890,6 +7319,10 @@ window.PROBLEMS = [
 {
 "title": "Literature correction on the two deposits",
 "href": "https://github.com/munimtechnologies/lonely-runner-16"
+},
+{
+"title": "Related article · DOI jctb.1997.1770",
+"href": "https://doi.org/10.1006/jctb.1997.1770"
 }
 ],
 "kind": "paper"
@@ -7050,6 +7483,10 @@ window.PROBLEMS = [
 {
 "title": "Superpermutation Almanac · constructions and bounds",
 "href": "https://superpermutations.com/"
+},
+{
+"title": "Related preprint · arXiv 1810.08252v4",
+"href": "https://arxiv.org/html/1810.08252v4"
 }
 ],
 "kind": "paper"
@@ -7525,6 +7962,10 @@ window.PROBLEMS = [
 {
 "title": "González-Jiménez and Xarles · the strong version",
 "href": "https://doi.org/10.1112/S1461157013000259"
+},
+{
+"title": "Publication record",
+"href": "https://github.com/alexlegeartis/RudinConjecture"
 }
 ],
 "kind": "paper"
@@ -7960,6 +8401,10 @@ window.PROBLEMS = [
 {
 "title": "Shao and Zhou’s computer-assisted bound (preprint)",
 "href": "https://aixiv.online/abs/2612.04396"
+},
+{
+"title": "Related preprint · arXiv 2609.08291",
+"href": "https://arxiv.org/abs/2609.08291"
 }
 ],
 "kind": "paper"
@@ -8122,6 +8567,10 @@ window.PROBLEMS = [
 {
 "title": "November 2026 report on further lower bounds (in Chinese)",
 "href": "https://www.sii.edu.cn/2026/1113/c27a1357/page.htm"
+},
+{
+"title": "Related paper · 1963-06.pdf",
+"href": "https://www.renyi.hu/~p_erdos/1963-06.pdf"
 }
 ],
 "kind": "paper"
@@ -8614,6 +9063,15 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "How long can two colours avoid a pattern?",
+"meta": "Lower bounds for long progressions · Seven terms remains open",
+"href": "read/other-18.html",
+"state": "available",
+"badge": "Partial result",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {

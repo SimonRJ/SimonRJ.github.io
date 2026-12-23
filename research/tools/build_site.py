@@ -126,8 +126,6 @@ def main():
             lean["also"].insert(0,dict(title="Source archive on GitHub",href=project["browse"]))
             lean["also"].append(dict(title="Separate Aguilera supplement",href=supplement))
             supplement=project["browse"]
-        if pid=="Other-18":
-            slots=[s for s in slots if s["kind"]!="explained"]
         if shared:
             lean["href"] = "lean/#opac-038/Proof/AllParameters.lean:L28"
         elif project and coverage != "external":
