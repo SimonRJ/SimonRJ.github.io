@@ -490,7 +490,7 @@
   Viewer.prototype.explain = function (s, instant) {
     if (!this.proj.archiveOnly && this.proj.browse && this.path !== 'README.md') {
       this.source.href = this.proj.browse.replace('/tree/', '/blob/') + '/' + this.path + '#L' + (s.a + 1) + (s.a === s.b ? '' : '-L' + (s.b + 1));
-      this.source.title = 'Open this step on GitHub at revision ' + this.proj.commit.slice(0, 9);
+      this.source.title = 'Open this step on GitHub · ' + (this.proj.release || this.proj.commit.slice(0, 9));
       this.source.hidden = false;
     }
     this.exMeta.textContent = 'Step ' + (this.step + 1) + ' of ' + this.steps.length + ' · ' + (s.a === s.b ? 'line ' + (s.a + 1) : 'lines ' + (s.a + 1) + '–' + (s.b + 1));

@@ -1533,7 +1533,7 @@ window.PROBLEMS = [
 "explain": "Hopkins and Postnikov proved the bound by checking the root system types (2018/19). Alex Chengyu Li’s September 2026 preprint gives a uniform proof and reports a Lean 4 formalisation; that preprint is unrefereed.",
 "reviewed": "2026-12-16",
 "lean": false,
-"leanStatus": "none",
+"leanStatus": "external",
 "leanLabel": "External files",
 "leanSupplement": "https://doi.org/10.5281/zenodo.22313850",
 "publication": {
@@ -1556,6 +1556,15 @@ window.PROBLEMS = [
 "note": "Hopkins and Postnikov proved the bound type by type; Li gave the first uniform proof"
 },
 "slots": [
+{
+"title": "Root polytope projections in Lean",
+"meta": "Alex Chengyu Li · v1.0.0 · 29 Lean files · Guided proof",
+"href": "lean/#opac-018",
+"state": "available",
+"badge": "External Lean",
+"kind": "lean",
+"also": []
+},
 {
 "title": "Solution by Li",
 "meta": "SSRN preprint · 2026",

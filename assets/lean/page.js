@@ -27,7 +27,7 @@
     if(m){
       tour.start=m.name;
       tour.notes ||= {};
-      tour.notes[m.name]={title:m.name,text:tour.lead};
+      tour.notes[m.name] ||={title:m.name,text:tour.lead};
     }
   });
   var main = document.getElementById('lp-main');
@@ -154,7 +154,7 @@
     }
     var side = el('div', { class: 'lp-side' }, [
       el('a', { href: '../problems/' + p.slug + '.html', text: 'Problem and references' }),
-      ghLink(p.browse, 'Source · ' + p.commit.slice(0, 7) + ' ↗'),
+      ghLink(p.browse, 'Source · ' + (p.release || p.commit.slice(0, 7)) + ' ↗'),
       el('a', { href: '#verification-evidence', text: 'Verification record ↓' }),
       el('a', { href: '#check', text: 'Reproduce the checks ↓' })
     ]);
@@ -249,6 +249,16 @@
   function checkSection(p) {
     var s = el('section', { class: 'lp-sec', id: 'check' });
     s.appendChild(el('h2', { text: 'Reproduce the checks' }));
+    if (p.slug==='opac-018') {
+      s.appendChild(para('Alex Chengyu Li · MIT licence · Lean 4.32.0-rc1. Compare the SHA-256 digest of the download before extracting it.'));
+      s.appendChild(el('a',{class:'lp-btn',href:p.archive,download:''},['Download Li’s Lean project · v1.0.0']));
+      s.appendChild(ghLink(p.repoUrl,'Author’s archive ↗','lp-btn'));
+      s.appendChild(pre('SHA-256 '+p.commit));
+      s.appendChild(para('The release uses absolute Windows paths. In a working copy, set packagesDir to <code>.lake/packages</code> in both lakefile.lean and lake-manifest.json and buildDir to <code>.lake/build</code> in lakefile.lean. Keep the pinned dependency revisions. Run these commands in the extracted project directory.'));
+      s.appendChild(pre('lake build RootPolytopeProjections.AxiomAudit\nlake env lean --trust=0 RootPolytopeProjections/AxiomAudit.lean'));
+      s.appendChild(para('Check the last declaration in <a href="#opac-018/RootPolytopeProjections/AxiomAudit.lean">AxiomAudit.lean</a>. Li reports the dependencies propext, Classical.choice and Quot.sound. The library’s source scan does not establish that result independently.'));
+      return s;
+    }
     if (p.slug==='other-05') {
       s.appendChild(para('Download the NOTT native_decide release from the pinned GitHub revision. Compare the archive digest and follow its README using Lean 4.19.0. The viewer includes the proof files locally and retrieves large certificate files individually from this archive.'));
       s.appendChild(ghLink(p.archive,'Download NOTT-native-decide.zip','lp-btn'));

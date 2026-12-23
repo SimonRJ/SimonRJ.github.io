@@ -257,6 +257,36 @@
     }
   };
 
+  T['opac-018'] = {
+    lead: 'Alex Chengyu Li’s proof finds a single enlargement below two that contains every projected point. <a href="../read/opac-018.html">Read the paper alongside the proof</a>.',
+    start: 'publication_root_polytope_projection_lt_two',
+    notes: {
+      publication_root_polytope_projection_lt_two: {
+        title: 'Theorem 1.1 · One scale for the whole projection',
+        text: 'U is a nonzero subspace spanned by roots. The double prime takes the image of the entire polytope under orthogonal projection. Lean asks for a number κ between 1 inclusive and 2 exclusive that makes the containment true.',
+        parts: [
+          {at:'let Ψ :=',text:'Form Ψ from the roots that lie in U. The local instances make the root system properties of Ψ available to Lean.'},
+          {at:'let rawScale',text:'Choose a dilation for each root γ. The previous theorem supplies three facts. The dilation is nonnegative, covers the projection and is at most the squared projected length divided by half the original squared length.'},
+          {at:'let scale :',text:'Replace the chosen dilation by 1 for roots already in U. Keep the length estimate for all other roots.'},
+          {at:'by_cases hγU',text:'A root in U projects to itself. It is already a vertex candidate for the subsystem hull, so the unscaled hull contains it.'},
+          {at:'have hdata :=',text:'An outside root loses its nonzero perpendicular component. Its squared projected length is strictly smaller, so dividing by half the original squared length gives a number strictly below 2.'},
+          {at:'Finset.exists_max_image',text:'There are finitely many roots. Choose a root attaining the largest scale. Its scale κ is still strictly below 2.'},
+          {at:'letI : Nonempty (Φ.subsystemIndex',text:'U is nonzero and spanned by roots, so at least one root lies in U. Its scale is 1, forcing the maximum κ to be at least 1.'},
+          {at:'have hrootProjection',text:'The subsystem polytope is convex and contains zero. Increasing a nonnegative dilation to κ therefore keeps every projected root inside.'},
+          {at:'have hall :',text:'Take the inverse image of the enlarged polytope under projection. It is convex and contains every root. The smallest such convex set, the ambient root polytope, must lie inside it.'},
+          {at:'refine ⟨κ,',text:'Return κ and both inequalities. For a point x in the image, unpack its preimage z and apply the containment just proved.'}
+        ]
+      },
+      mem_smul_of_mem_smul_of_nonneg_le: {title:'Why a larger dilation works',text:'Write x = r z. Since r/R lies between zero and one, the point (r/R)z lies on the segment from zero to z. Scaling it by R recovers x.'},
+      rootSubspace_projection_mem_smul_and_le_norm_sq_div: {title:'A witness for each root',text:'Before choosing a uniform κ, Lean produces a number r for a single root. The last inequality is the estimate in equation (7) expressed using half the squared root length.'},
+      antidominant_mem_smul_and_le_norm_sq_div: {title:'Work in one chamber',text:'Choose the signs so that every simple-root pairing is nonpositive. Negating these pairings gives nonnegative coefficients, allowing the separate estimates to be added.'},
+      fundamentalWeight_mem_rootPolytope_smul: {title:'Lemma 3.1 · Average the orbit',text:'Reflections in the other simple roots fix the chosen weight. Averaging the orbit leaves a vector in that direction inside the convex hull. Rescale it to recover the weight.'},
+      inner_dualBasis_nonneg_of_pairwise_inner_nonpos: {title:'Lemma 2.1 · Control the cross terms',text:'The original basis has nonpositive off-diagonal inner products. The dual basis has nonnegative ones, so discarding the cross terms in the squared norm gives a lower bound.'},
+      weighted_linear_le_quadratic: {title:'From (5) to (6)',text:'Each coefficient is zero or at least one, hence s ≤ s². The weights are nonnegative, so multiplication and summation preserve that inequality.'},
+      rootSubspace_projection_gauge_lt_two: {title:'Strict inequality for an outside root',text:'The gauge is the smallest dilation needed to reach the projection. The squared length decreases strictly for a root outside the subspace.'}
+    }
+  };
+
   T['opac-038'] = {
     lead: 'For every sufficiently large n, some row of the symmetric group character table is negative on at least 55.9% of conjugacy classes, beating the sign row.',
     start: 'disproof',

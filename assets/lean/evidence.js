@@ -323,7 +323,7 @@
     const q = evidence.projects[p.slug];
     if (p.status === 'external' || p.repo !== 'SimonRJ/lean-proofs') {
       container.append(tag('p', 'This external project maintains its own verification records. The local build series excludes it.'),
-        link('Inspect source at ' + p.commit.slice(0, 9), p.browse));
+        link('Inspect source · ' + (p.release || p.commit.slice(0, 9)), p.browse));
       return;
     }
     const history = link('All workflow runs', repo + '/actions/workflows/lean.yml');
