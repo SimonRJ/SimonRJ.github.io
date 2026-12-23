@@ -65,6 +65,10 @@ def main():
                 "title": "No solution yet", "meta": "This slot fills in when someone solves it",
                 "href": "", "state": "none"}),
         ]
+        if row["Lean 4 status in this project"] != "Planned" and not m.get("lean"):
+            # A Lean project recorded in the register but not yet in materials.json.
+            slots[2] = slot("lean", {"title": "Lean 4 formalisation", "meta": row["Lean 4 status in this project"],
+                                     "href": row["Proof repository"] or page + "#proof", "state": "available"}, {})
         if solved and not m.get("paper"):
             raise SystemExit(pid + " is marked solved but has no paper in problems/materials.json")
         cite = citations[pid]
