@@ -107,5 +107,25 @@
   "entry": "project/README.md",
   "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).",
   "repositoryCommit": "228609ac5c42f94f7a1b25f7ab3ee8b285160a6f"
+ },
+ "OPAC-022": {
+  "summary": "Lean 4 formalisation of Lu's Theorem 2.1, the generalized Greene–Kleitman duality theorem: for a poset with bijection h and transitive relation C_P satisfying Lu's (1)–(3), the gains of A'_k and D'_k are conjugate partitions of n, formalised both for reindexed data and in Lu's original generality. The same development proves OPAC-021 (Corollary 7.1).",
+  "contents": "Lean 4 project (14 modules, ~8,000 lines, Mathlib v4.37.1), README, axiom check",
+  "source": "Written by Muse (Meta), 19 December 2026",
+  "repository": "https://github.com/SimonRJ/opac-022",
+  "check": "Clean `lake build` (6,701 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
+  "entry": "project/README.md",
+  "note": "Canonical shared development for OPAC-021/022; the separate repository remains the citable release and the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit (update to the merged commit after that PR merges).",
+  "repositoryCommit": "1e3379ac259246e0e075786c3b837fd63552f733"
+ },
+ "OPAC-021": {
+  "summary": "Lean 4 formalisation of Lu's Corollary 7.1, the localized Greene theorem: for a permutation, the gains of A* (ascent scores of disjoint subsequences) and D* (longest descending subsequences in consecutive blocks) are conjugate partitions. Thin re-export of the shared development in SimonRJ/opac-022.",
+  "contents": "Thin Lean 4 project depending on SimonRJ/opac-022 (Mathlib v4.37.1), README, axiom check",
+  "source": "Written by Muse (Meta), 19 December 2026",
+  "repository": "https://github.com/SimonRJ/opac-021",
+  "check": "Clean `lake build` (6,701 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
+  "entry": "project/README.md",
+  "note": "Thin repository depending on SimonRJ/opac-022; the separate repository remains the citable release and the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit (update to the merged commit after that PR merges).",
+  "repositoryCommit": "2ee8b6c099ebc97bfb0616c98d8c0d60bf889ad6"
  }
 }
