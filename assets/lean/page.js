@@ -132,7 +132,7 @@
     s.appendChild(el('h2', { text: 'Check it yourself' }));
     if (p.status === 'external') {
       s.appendChild(para('This proof lives in its own repository, which explains how to build it. ' + 'This page links to the exact version the site refers to.'));
-      s.appendChild(el('div', { class: 'btns' }, [ghLink(p.browse, 'This exact version on GitHub', 'lp-btn'), ghLink(p.archive, 'Download it as a zip from GitHub', 'lp-btn ghost')]));
+      s.appendChild(el('div', { class: 'btns' }, [ghLink(p.browse, 'This exact version on GitHub', 'lp-btn'), ghLink(p.archive, 'Download it as a zip from GitHub', 'lp-btn alt')]));
       return s;
     }
     var ver = p.toolchain.replace(/.*:v?/, '');
@@ -141,7 +141,7 @@
     var tour = TOURS[p.slug] || {};
     s.appendChild(para('You do not have to trust this website. Lean can check the proof on your own computer in a few commands. The proof is right if the build succeeds, the axiom check lists only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, and the theorem’s statement says what you expect.'));
     var ol = el('ol', { class: 'lp-steps' });
-    var dl = [ el('a', { class: 'lp-btn', href: p.zip, download: '' }, ['Download ' + p.zip.split('/').pop() + ' (' + LV.kb(p.zipBytes) + ')']), ghLink(p.browse, 'This exact version on GitHub (' + p.commit.slice(0, 7) + ')', 'lp-btn ghost') ];
+    var dl = [ el('a', { class: 'lp-btn', href: p.zip, download: '' }, ['Download ' + p.zip.split('/').pop() + ' (' + LV.kb(p.zipBytes) + ')']), ghLink(p.browse, 'This exact version on GitHub (' + p.commit.slice(0, 7) + ')', 'lp-btn alt') ];
     var getKids = [para('The zip holds the Lean files and build files exactly as they are at commit <code>' + p.commit.slice(0, 12) + '</code>. Unzip it and open a terminal in the <code>' + dir + '</code> folder.'), el('div', { class: 'btns' }, dl)];
     if (p.repo && !p.local) {
       getKids.push(para('Or copy the repository with git and switch to the same version:'));

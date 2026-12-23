@@ -44,7 +44,7 @@
       el('p', { class: 'w-lead', text: 'The aim is simple: show that even very complicated mathematics can be explained with pictures and plain words, so many more people can see what it is about.' }),
       el('div', { class: 'w-cta' }, [
         el('a', { class: 'w-btn', href: '#problems', text: 'Browse all ' + n + ' problems' }),
-        el('a', { class: 'w-btn ghost', href: 'lean/', text: 'Watch a Lean proof being built' })
+        el('a', { class: 'w-btn alt', href: 'lean/', text: 'Watch a Lean proof being built' })
       ]),
       el('div', { class: 'w-stats' }, [
         stat(n, 'problems'), stat(solved, 'solved or disproved'), stat(vids, 'one-minute videos', '+ ' + count(function (p) { return p.videos && p.videos.solution; }) + ' solution videos'), stat(lean, 'Lean proofs'), stat(expl, 'explained papers')
