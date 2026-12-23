@@ -10,7 +10,7 @@ The catalogue covers 82 distinct problems. It has 38 OPAC entries, 25 from Richa
 
 The [research folders](research/README.md) give every problem its own working folder: `research/opac/opac-001/` to `opac-038/`, `research/stanley/stanley-01/` to `stanley-25/` and `research/other/other-01/` to `other-19/`. Each folder has a status card, plus a `project/` folder once work exists.
 
-* [OPAC-001](https://simonrj.github.io/#opac-001) links the [preprint](https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf), the full paper with an explanation for every passage, the solution film and a Lean 4 proof of the cycle laws for every size. The preprint has not been refereed.
+* [OPAC-001](https://simonrj.github.io/#opac-001) links the [Hexagon preprint](https://hexagonmath.org/2612.06793v1), the full paper with an explanation for every passage, the solution film and a Lean 4 proof of the cycle laws for every size. The preprint has not been refereed.
 * [OPAC-038](https://simonrj.github.io/#opac-038) links the [archived paper on Zenodo](https://doi.org/10.5281/zenodo.25224583), the [slides](research/opac/opac-038/project/explainer/slides.pdf), the narrated lecture and Theorem A in Lean 4. The lecture discusses later work beyond the 15 December archive.
 * [Stanley-22](https://simonrj.github.io/#stanley-22) links the solution papers by Prajapati and by Matherne and Morales, an [illustrated note](research/stanley/stanley-22/project/paper/main.pdf) and a Lean formalisation of their examples.
 * [Stanley-20](https://simonrj.github.io/#stanley-20) links a [Lean formalisation](research/stanley/stanley-20/project) of John Stembridge’s ten-element counterexample to the Neggers–Stanley conjecture. Petter Brändén found the first counterexamples.

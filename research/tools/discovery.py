@@ -44,7 +44,7 @@ def build(root,base,problems,write,paths):
         names=[' '.join(reversed(n.split(', ',1))) for n in f.get('author','').split(' and ') if n]
         watts='Simon Watts' in names
         is038=key=='opac-038'
-        pdf=PDF if is038 else ''
+        pdf=PDF if is038 else c.get('pdf','')
         if src.startswith('https://arxiv.org/abs/'):pdf=src.replace('/abs/','/pdf/')
         elif src.endswith('.pdf'):pdf=src.replace('github.com/','raw.githubusercontent.com/').replace('/blob/','/')
         elif f.get('eprint') and f.get('archivePrefix','').lower()=='arxiv':pdf='https://arxiv.org/pdf/'+f['eprint']

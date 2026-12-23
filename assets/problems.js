@@ -16,10 +16,11 @@ window.PROBLEMS = [
 "leanSupplement": "",
 "publication": {
 "label": "Preprint",
-"note": "Watts, GitHub (23 December 2026). The cycles are Theorem 1.1.",
-"url": "https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf"
+"note": "Watts, Hexagon (2026), version 1. The cycles are Theorem 1.1.",
+"url": "https://hexagonmath.org/2612.06793v1"
 },
 "sources": [
+"https://hexagonmath.org/2612.06793v1",
 "https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf",
 "https://github.com/SimonRJ/opac-001/tree/main/solution",
 "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
@@ -51,8 +52,8 @@ window.PROBLEMS = [
 },
 {
 "title": "OPAC-001 and Ramanujan’s partition congruences",
-"meta": "Simon Watts · Preprint · 87 pages",
-"href": "https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf",
+"meta": "Simon Watts · Hexagon preprint hexagon:2612.06793 · 87 pages",
+"href": "https://hexagonmath.org/2612.06793v1",
 "state": "available",
 "also": [
 {
@@ -153,11 +154,12 @@ window.PROBLEMS = [
 },
 "solutions": [
 {
-"text": "S. Watts, OPAC-001 and Ramanujan’s partition congruences: explicit bijections, optimal rank and crank cycles, and formal verification, preprint (2026). https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf",
-"bibtex": "@misc{Watts2026opac001,\n  author = {Watts, Simon},\n  title = {{OPAC}-001 and {R}amanujan's Partition Congruences: Explicit Bijections, Optimal Rank and Crank Cycles, and Formal Verification},\n  year = {2026},\n  howpublished = {Preprint, GitHub repository SimonRJ/opac-001},\n  note = {23 December 2026},\n  url = {https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf}\n}",
-"url": "https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf",
+"text": "S. Watts, OPAC-001 and Ramanujan’s partition congruences: explicit bijections, optimal rank and crank cycles, and formal verification, Hexagon preprint hexagon:2612.06793v1 (2026). https://hexagonmath.org/2612.06793v1",
+"bibtex": "@misc{Watts2026opac001,\n  author = {Watts, Simon},\n  title = {{OPAC}-001 and {R}amanujan's Partition Congruences: Explicit Bijections, Optimal Rank and Crank Cycles, and Formal Verification},\n  year = {2026},\n  howpublished = {Hexagon preprint hexagon:2612.06793v1},\n  note = {23 December 2026},\n  url = {https://hexagonmath.org/2612.06793v1}\n}",
+"url": "https://hexagonmath.org/2612.06793v1",
+"pdf": "https://raw.githubusercontent.com/SimonRJ/opac-001/main/solution/manuscript/main.pdf",
 "checked": true,
-"note": "Published on GitHub 23 December 2026; not refereed."
+"note": "Version 1, 23 Dec 2026; no DOI. Also on GitHub. Not refereed."
 }
 ]
 }
