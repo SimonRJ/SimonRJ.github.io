@@ -157,7 +157,8 @@ def build(problems):
                 paths.append(urljoin('/',s['href']))
                 paths.extend(urljoin('/',a['href']) for a in s.get('also',[]) if a['href'].startswith('read/'))
     paths.append('/opac-038/lecture.html')
-    paths.extend('/'+file.parent.relative_to(ROOT).as_posix()+'/' for file in sorted((ROOT/'simons-six').rglob('index.html')))
+    paths.extend('/'+file.parent.relative_to(ROOT).as_posix()+'/' for file in sorted((ROOT/'simons-six').rglob('index.html'))
+                 if file.parent.name != 'two-colours')
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
         ''.join('  <url><loc>'+esc(BASE+path)+'</loc></url>\n' for path in dict.fromkeys(paths))+'</urlset>\n')
     (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')

@@ -62,23 +62,29 @@ In a finite partially ordered set let m be the number of minimal elements. In a 
 
 Nearby work — [The 1/3–2/3 Conjecture by Early Prefixes and Conditional Insertion](https://www.stevenheilman.org/~heilman/papers/one_third_two_third.pdf), a manuscript on the single-pair question.
 
-## 4. Two prescribed colours in regular graphs
+## 4. The Price of Repetition
 
-Let d,r be positive integers and let G be a simple d-regular graph on 2dr vertices. Let D(a,b) count disjoint ordered pairs of independent sets of sizes a and b. Equivalently, colour a vertices red and b vertices blue, leave the others blank, and forbid edges between two red or two blue vertices.
+**Question.** Can a fixed number of empty kites per repeat suffice to make an aperiodic tile repeat on every board of side 4, 8, 12, 20, 32, …?
 
-**Prediction.** For every a,b ≥ 0 with a+b ≤ 2dr, the disjoint union of r copies of the complete bipartite graph K(d,d) maximises D(a,b). Equivalently the upper bound is the coefficient of x^a y^b in
+**Exact rules.** Choose n² hexagons with centres C(i,j) = (3i, √3(i+2j)), with i and j taken modulo n. These coordinates have nearest-neighbour spacing 2√3, and the hexagons have radius 2. A kite (i,j,k) joins the centre to the midpoints of the two sides incident to corner k and to that corner, whose angle is kπ/3 from the positive horizontal. The base hat consists of
 
-    [2(1+x+y)^d − 1 + 2((1+x)^d−1)((1+y)^d−1)]^r.
+    (0,0,0) (0,0,1) (0,0,4) (0,0,5)
+    (1,-1,1) (1,-1,2) (1,0,3) (1,0,4).
 
-One block either uses a single side or has two nonempty colour classes on opposite sides. The formula counts the empty colouring only once.
+The allowed placements apply an optional reflection (i,j,k) → (i,−i−j,−k), then r sixth-turns (i,j,k) → (−j,i+j,k+1), then translation by (a,b). Reduce the first two coordinates modulo n and the last modulo 6. Each placement is a set of eight distinct kites. The packing number P(n) is the maximum size of a pairwise disjoint subfamily. D(n) = 6n² − 8P(n). With F₁ = F₂ = 1 and F_{k+2} = F_{k+1} + F_k, the proposed conjecture is that D(4F_k) is bounded independently of k ≥ 2.
 
-**First interesting case.** Removing a red independent set of size a leaves exactly d(n/2−a) edges. Thus for b=2 the number of blue choices is binom(n−a,2)−d(n/2−a), independent of the red set. Together with b=0,1 and symmetry this reduces all cases with min(a,b) ≤ 2 to one-colour bounds. The first genuinely joint case is (3,3).
+**Baseline.** Unfold any perfect packing of this torus and repeat by the two period vectors. This contradicts the [aperiodic monotile theorem](https://arxiv.org/abs/2303.10798) of Smith, Myers, Kaplan and Goodman-Strauss. On even boards the area congruence therefore forces D(n) ≥ 8. Perfect infinite hat tilings exist, so discarding all hats crossing the boundary of an n by n patch gives the elementary bound D(n) = O(n).
 
-**Exact test.** All admissible orders through 12, all quotas. The enumeration retains representatives with lexicographically maximal adjacency strings, possibly alongside duplicates. The program checks the entire coefficient array using three branches per vertex. For n=12, d=3, the proposed maximum at (3,3) is 2,532.
+**A partial result derived for this problem.** Conditional only on the cited tiling construction, D(4F_k) = o(F_k). Here is the argument, which has not been formally verified.
 
-**A nearby failure.** Three colours of size four cannot properly colour K(6,6) because each colour must lie on just one side. Start with a complete tripartite graph with three groups of four. Delete one perfect matching between each pair of groups. This gives a 6-regular example admitting such a colouring. More explicitly, keep a cross-group edge precisely when the two within-group indices differ.
+1. Normalise spacing to one and rotate the centre lattice to L = ℤ[ξ] with ξ = exp(πi/3). Write φ = (1+√5)/2 and u = φ²+ξ. By equation (1) and Proposition 3.4 of [Labbé and Selinger, 2026](https://arxiv.org/pdf/2604.20964), a generic phase x on ℂ/(uL) supplies a perfect tiling. The label at z ∈ L is the colour of x+z in a fixed partition, encoding no hat or one of twelve orientations anchored at z.
+2. Set n = 4F_k. Using ξ² = ξ−1 gives 4/u = 1+(1−ξ)/φ². Hence n/u differs from the lattice point F_k+(1−ξ)F_{k−2} by (1−ξ)(F_k/φ²−F_{k−2}), which tends to zero by the Fibonacci recurrence or Binet formula (F₀ = 0). Multiplication by ξ preserves L. Both n and nξ thus tend to zero modulo uL.
+3. Choose x uniformly on the phase torus. Keep the labels on 0 ≤ i,j < n and repeat these anchor instructions periodically. Each kite reads only a fixed finite neighbourhood of anchors. Except within a fixed distance of the two seams its coverage stays exactly one. For each of the O(n) seam kites, each required anchor has been shifted by n(a+bξ) for one of finitely many fixed integer pairs (a,b). The probability of a changed label is o(1), uniformly in position, by translation invariance and the null boundary of the partition. Equivalently, use continuity of translations in L¹ on each of the thirteen indicator functions. The union bound and linearity of expectation give o(n) kites with coverage different from one. Independence is unnecessary.
+4. Pick a phase no worse than the mean. Delete all hats incident to any multiply covered kite, respecting the repetition. At most 16 placements meet any one kite, since there are 12n² placements of eight kites and the grid symmetries act transitively on the 6n² kites. Each deletion uncovers at most eight kites. The resulting packing has o(n) vacancies.
 
-Nearby work — [Mani and Mittal on one prescribed independent-set size](https://hexagonmath.org/pdf/2612.02552v1).
+The estimate allows an unbounded number of gaps, for example logarithmic growth. The boundaries in the coding include fractal curves. No linear rate for the area of their shrinking neighbourhoods has been assumed.
+
+**Check the data.** Run python3 hats.py with assertions enabled. In hats.json the placement number is ((6m+r)n+a)n+b, where m is the reflection flag. The script checks the outline against [Kaplan’s coordinates](https://github.com/isohedral/hatviz/blob/main/geometry.js), regenerates the placements and checks every listed packing. The two sharp examples use 11 hats out of a possible 12 by area at n=4 and 47 out of 48 at n=8. For n=6, hat_search.cpp exhaustively rules out 26 hats by branching on a kite with fewest remaining options. Any nonempty packing may be moved to contain placement 0 by a symmetry, and each branch either covers the chosen kite with a compatible hat or leaves it empty. Together with the 25-hat witness this gives D(6)=16. The 106-hat witness at n=12 proves only D(12) ≤ 16. The reference results are in results/hats.txt and results/hat_search.txt.
 
 ## 5. Giant components in a random Latin square
 

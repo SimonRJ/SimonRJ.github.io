@@ -82,21 +82,81 @@ const Six = (() => {
       return [svg(s,desc),u+' before '+v+' · '+num+' / 36',desc+' '+(num>=12&&num<=24?'This pair is balanced.':'This pair falls outside the balance interval.')];
     }};
   }
-  function colours(m){
-    const [a,b]=[[3,3],[2,2],[3,2],[4,4]][m];
-    const graphs=[ring(8,220,136,107),[...ring(4,111,136,76),...ring(4,329,136,76)]];
-    const data=graphs.map((xy,j)=>{
-      const edges=range(8).map(i=>[i,j?4*Math.floor(i/4)+(i+1)%4:(i+1)%8]);
-      const valid=combinations(8,a).flatMap(R=>combinations(8,b).filter(B=>B.every(x=>!R.includes(x))).map(B=>range(8).map(x=>R.includes(x)?'R':B.includes(x)?'B':''))).filter(C=>edges.every(([x,y])=>!C[x]||C[x]!==C[y]));
-      return {xy,edges,valid};
+  // The triangular lattice has basis (1,0) and (1/2,sqrt(3)/2).
+  // Units below are 1/8 horizontally and 1/(4 sqrt(3)) vertically.
+  function hats(m){
+    const data=typeof document==='undefined'?require('./experiments/hats.json'):JSON.parse(document.getElementById('hat-boards').textContent);
+    const n=[4,6,8,12][m],pack=data[n],N=6*n*n;
+    const corners=[[4,-2],[4,2],[0,4],[-4,2],[-4,-2],[0,-4]];
+    const base=[[0,0,0],[0,0,1],[0,0,4],[0,0,5],[1,-1,1],[1,-1,2],[1,0,3],[1,0,4]];
+    const mod=x=>(x+n)%n, cell=(i,j,k)=>6*(mod(i)*n+mod(j))+k;
+    function kite(i,j,k){
+      const p=[8*i+4*j,6*j];
+      const corner=d=>corners[(k+d+6)%6].map((v,l)=>p[l]+v);
+      const q=corner(0),mid=d=>corner(d).map((v,l)=>(v+q[l])/2);
+      return [p,mid(-1),q,mid(1)];
+    }
+    const polys=range(N).map(x=>kite(Math.floor(x/6/n),Math.floor(x/6)%n,x%6));
+    const positions=pack.map(id=>{
+      const w=Math.floor(id/n/n),i=Math.floor(id/n)%n,j=id%n;
+      return base.map(([x,y,k])=>{
+        if(w>=6){y=-x-y;k=(6-k)%6}
+        for(let r=0;r<w%6;r++){const t=-y;y+=x;x=t;k=(k+1)%6}
+        return [x+i,y+j,k];
+      });
     });
-    return {n:data[0].valid.length+data[1].valid.length,draw(k){
-      const j=k%2===0&&k<2*data[0].valid.length?0:1;
-      const {xy,edges,valid}=data[j],c=valid[j?k-Math.min(data[0].valid.length,Math.ceil(k/2)):k/2];
-      let s=edges.map(([a,b])=>line(xy[a],xy[b],ink,3)).join('');
-      s+=mark(xy.map((pt,i)=>node(pt,c[i]||'·',c[i]==='R'?red:c[i]==='B'?blue:white,19,c[i]?white:ink)).join(''));
-      let desc=(j?'Two squares':'One cycle')+' with '+a+' red and '+b+' blue vertices. '+valid.length+' valid choices.';
-      return [svg(s,desc),'One cycle · '+data[0].valid.length+'    /    Two squares · '+data[1].valid.length,desc+' Each square is a complete bipartite graph with two vertices per side.'];
+    const cells=positions.map(pts=>pts.map(q=>cell(...q)));
+    if(new Set(cells.flat()).size!==8*cells.length)throw Error('Overlapping hats');
+    const palette=['#167465','#92cdbb','#f2c777','#456b93','#90b5cf','#d99773','#b2aecf'];
+    const colors=[],borders=new Map();
+    function edges(v,fn){
+      v.forEach((p,k)=>{const q=v[(k+1)%v.length],a=String(p),b=String(q);fn(a<b?a+'L'+b:b+'L'+a)});
+    }
+    // Choose different colours across shared edges, including the wrap.
+    cells.forEach((tiles,id)=>{
+      const busy=new Set(),keys=[];
+      tiles.forEach(c=>edges(polys[c],k=>{
+        const key=k.split('L').map(x=>{
+          let [a,b]=x.split(',').map(Number);
+          const y=Math.floor(b/(6*n)); b-=y*6*n;a-=y*4*n;
+          return [(a+8*n)%(8*n),b].join(',');
+        }).sort().join('L');
+        busy.add(borders.get(key));keys.push(key);
+      }));
+      colors.push(palette.slice(id%4).concat(palette).find(c=>!busy.has(c))||'#c9c792');
+      keys.forEach(k=>borders.set(k,colors[id]));
+    });
+    function region(parts,fill,grid,stroke){
+      const boundary=new Set();
+      parts.forEach(v=>edges(v,k=>boundary.has(k)?boundary.delete(k):boundary.add(k)));
+      const d=parts.map(v=>'M'+v.join('L')+'Z').join('');
+      return '<path d="'+d+'" fill="'+fill+'" stroke="'+(grid?'#456160':fill)+'" stroke-width="'+(grid ? .09 : .08)+'"/>'+
+        '<path d="M'+[...boundary].join('M')+'" fill="none" stroke="'+stroke+'" stroke-width=".20" stroke-linecap="round"/>';
+    }
+    return {n:pack.length,initial:pack.length-1,cells,draw(k,repeat=false,grid=false){
+      const count=k+1,gaps=N-8*count,full=count===pack.length;
+      const owner=new Set(cells.slice(0,count).flat());
+      const S=(repeat?137:266)/n;
+      const tx=220-S*.75*(n-1),ty=140+S*Math.sqrt(3)*(n-1)/4;
+      let body=region(polys.filter((_,c)=>!owner.has(c)),full?'#fff1dd':'#f2f4ee',true,full?red:'#799091');
+      if(full)body+=polys.map((v,c)=>owner.has(c)?'':'<circle cx="'+(v[0][0]+v[2][0])/2+'" cy="'+(v[0][1]+v[2][1])/2+'" r=".62" fill="'+red+'"/>').join('');
+      cells.slice(0,count).forEach((tile,t)=>{
+        const added=t===k&&!full;
+        const part=region(repeat?positions[t].map(q=>kite(...q)):tile.map(c=>polys[c]),added?'#f9cb52':colors[t],grid,ink);
+        body+=added?'<g class="hat-new">'+part+'</g>':part;
+      });
+      let s='<defs><g id="hat-set" stroke-linejoin="round">'+body+'</g></defs>';
+      s+='<g transform="translate('+tx+' '+ty+') scale('+(S/8)+' '+(-S/(4*Math.sqrt(3)))+')">';
+      if(repeat)for(let i=-4;i<=4;i++)for(let j=-2;j<=2;j++)if(i||j)
+        s+='<use xlink:href="#hat-set" x="'+n*(8*i+4*j)+'" y="'+n*6*j+'"/>';
+      s+='<use xlink:href="#hat-set"/></g>';
+      if(!repeat){
+        s+='<g transform="translate(38 54) scale(4 -4.6188)" stroke-linejoin="round">'+region(base.map(p=>kite(...p)),mint,true,teal)+'</g>';
+        s+=label(53,93,'8 kites',16,teal)+label(385,220,gaps,26,full?red:teal)+label(385,246,'empty',15);
+      }
+      const info=n+' × '+n+' hexagons. '+count+' hats cover '+8*count+' of '+N+' kites. '+gaps+' remain empty per repeat.';
+      const fact=full?['This is optimal. The eight empty kites have the area of one hat.','An exhaustive search ruled out 26 hats. Compare the larger 8 × 8 board.','This is optimal. Twice the side length of the 4 × 4 board, with the same eight empty kites.','This packing gives an upper bound of 16. Could 107 hats fit?'][m]:'The newest hat is gold. A tile that crosses an edge continues on the opposite edge.';
+      return [svg(s,info).replace('<svg ','<svg xmlns:xlink="http://www.w3.org/1999/xlink" '),count+(count===1?' hat':' hats')+' · '+gaps+' of '+N+' kites empty',fact+(repeat?' Counts refer to one repeat.':'')];
     }};
   }
   function latin(m){
@@ -148,7 +208,7 @@ const Six = (() => {
       return [svg(s,desc),counts[k].length+' pairs here · '+avg.toFixed(2)+' on average',desc+' The average uses all 92 placements on this board.'];
     }};
   }
-  return [signs,tree,orders,colours,latin,queens];
+  return [signs,tree,orders,hats,latin,queens];
 })();
 if(typeof module!=='undefined') module.exports=Six;
 if(typeof document!=='undefined'){
@@ -158,7 +218,7 @@ if(typeof document!=='undefined'){
     const sel=get('variant'),slider=get('position'),play=get('play');
     let k=0,model,timer;
     function draw(){
-      const [graphic,heading,body]=model.draw(k);
+      const [graphic,heading,body]=model.draw(k,get('repeat-hats')?.checked,get('grid-hats')?.checked);
       const stage=get('scene');
       const before=Object.fromEntries(Array.from(stage.querySelectorAll('[data-piece]'),el=>[el.dataset.piece,el.getBoundingClientRect().left]));
       stage.innerHTML=graphic;
@@ -176,16 +236,19 @@ if(typeof document!=='undefined'){
       get('counter').textContent=(k+1)+' / '+model.n;
     }
     function stop(){clearInterval(timer);timer=null;play.textContent='Play';get('feedback').setAttribute('aria-live','polite')}
-    function reset(){stop();k=0;model=Six[Number(lab.dataset.index)](sel.selectedIndex);slider.max=model.n-1;draw()}
+    function reset(){stop();k=0;model=Six[Number(lab.dataset.index)](sel.selectedIndex);slider.max=model.n-1;k=model.initial??0;draw()}
     function move(by){k=(k+by+model.n)%model.n;draw()}
     sel.onchange=reset;
+    for(const id of ['repeat-hats','grid-hats'])if(get(id))get(id).onchange=draw;
     slider.oninput=()=>{stop();k=Number(slider.value);draw()};
     get('prev').onclick=()=>{stop();move(-1)};
     get('next').onclick=()=>{stop();move(1)};
     play.onclick=()=>{
       if(timer)return stop();
       play.textContent='Pause';get('feedback').setAttribute('aria-live','off');
-      move(1);timer=setInterval(()=>move(1),2300);
+      const advance=()=>{move(1);if(model.cells&&k===model.n-1)stop()};
+      timer=setInterval(advance,model.cells?Math.max(165,Math.round(9000/model.n)):2300);
+      advance();
     };
     if(window.IntersectionObserver)new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&timer)stop()}).observe(lab);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});

@@ -47,7 +47,7 @@ def save(url,title,summary,main,lab=False):
 def tab(rows):
     return '<table>'+''.join('<tr>'+''.join(f'<th scope="col">{v}</th>' if not i else f'<td>{v}</td>' for v in row)+'</tr>' for i,row in enumerate(rows))+'</table>'
 def build():
-    samples=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require("./lab.js").map(f=>f(0).draw(0))))'],cwd=site))
+    samples=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require("./lab.js").map(f=>{const m=f(0);return m.draw(m.initial||0)})))'],cwd=site))
     deck=''
     reviewbody=''
     for i,r in enumerate(records):
@@ -60,14 +60,30 @@ def build():
 <p><strong>Search terms included</strong> {r['terms']}.</p>{references(r)}</section>'''
         opt=''.join('<option>'+e(v)+'</option>' for v in r['variants'])
         nextone=records[(i+1)%6]
-        logs=' · '.join(link(home+'experiments/results/'+f+'.txt','Data' if len(r['files'])==1 else ('Enumeration' if not j else 'Simulation')) for j,f in enumerate(r['files']))
+        hat=r['slug']=='hat'
+        names=['Packing data','Search log'] if hat else ['Enumeration','Simulation']
+        logs=' · '.join(link(home+'experiments/results/'+f+'.txt','Data' if len(r['files'])==1 else names[j]) for j,f in enumerate(r['files']))
+        toggles=explanation=''
+        if hat:
+            values=json.dumps(json.loads((site/'experiments/hats.json').read_text()),separators=(',',':'))
+            toggles=f"""<script id="hat-boards" type="application/json">{values}</script>
+<div class="hatchoices"><label><input type="checkbox" id="repeat-hats">Repeat pattern</label><label><input type="checkbox" id="grid-hats">Show kites</label></div>"""
+            explanation=r"""<section id="fibonacci"><h2>Why Fibonacci numbers?</h2>
+<p>In 2026, Sébastien Labbé and Peter Selinger gave a way to build a perfect hat tiling from a coloured map. Each point on the floor’s triangular grid reads one instruction from the map. It either starts a hat in a particular direction or leaves that job to a neighbour.</p>
+<p>The map involves the golden ratio. Move 4, 8, 12, 20, 32, 52 or more steps along this sequence and you land increasingly close to your starting point on the map. That makes the instructions across opposite edges more likely to agree. These distances are four times the Fibonacci numbers.</p>
+<p><strong>A partial result.</strong> Using their construction, we can make the number of empty kites divided by the side length tend to zero along this sequence. The conjecture goes further. Even a count that grows as slowly as the logarithm of the side length would break it.</p>
+<details><summary>Read the mathematical argument</summary>
+<p>Write ξ = exp(πi/3), L = ℤ[ξ], φ = (1 + √5)/2 and u = φ² + ξ. By <a href="https://arxiv.org/pdf/2604.20964">equation (1) and Proposition 3.4</a>, for almost every phase x on the torus ℂ/(uL), the colour at x + z specifies a perfect tiling’s anchor instruction at z ∈ L.</p>
+<p>For n = 4Fₖ, the identity 4/u = 1 + (1 − ξ)/φ² gives n/u = Fₖ + (1 − ξ)Fₖ/φ². Since Fₖ/φ² − Fₖ₋₂ tends to zero, both n and nξ approach zero modulo uL.</p>
+<p>Choose x uniformly. Repeat one n × n block of instructions. Only O(n) kites near its seams can have coverage other than one. Each reads a bounded number of nearby instructions. Any change compares colours separated by a bounded integer combination of the two period vectors. The probability of disagreement tends uniformly to zero since the partition boundaries have area zero.</p>
+<p>By the union bound and linearity of expectation some phase gives o(n) incorrectly covered kites. Delete every hat touching a multiply covered kite. At most 16 hats can touch any kite and each deletion uncovers at most eight kites. The resulting packing has o(n) gaps. This deduction uses the cited preprint and has not been peer reviewed or formally verified.</p></details></section>"""
         body=f'''<nav class="crumbs" aria-label="Section">{link(home,'← Simon’s Six')}<span>Problem {i+1} of 6</span></nav>
 <div class="feature"><article><div class="id">{sid} · {r['topic']}</div><h1>{title}</h1>
 <p class="lead">{r['question']}</p><p>{r['intro']}</p><p>{r['tryit']}</p>
 <div class="links"><a class="primary" href="#statement">Read the conjecture ↓</a>{link('#evidence','Evidence')}{link('#references','Prior work')}</div></article>
 <figure id="lab" data-index="{i}" aria-labelledby="example"><figcaption><span id="example" class="kicker">{r['label']}</span><span id="counter"></span></figcaption>
 <div id="scene">{art}</div><div id="feedback" aria-live="polite" aria-atomic="true"><strong id="result">{answer}</strong><span id="caption">{caption}</span></div>
-<div id="controls" hidden><select id="variant" aria-label="Choose example">{opt}</select>
+<div id="controls" hidden>{toggles}<select id="variant" aria-label="Choose example">{opt}</select>
 <div class="row"><button id="prev" aria-label="Previous example">←</button><input type="range" min="0" max="1" value="0" id="position" aria-label="Example number"><button id="next" aria-label="Next example">→</button><button id="play">Play</button></div></div>
 <noscript>Enable JavaScript to step through the examples.</noscript></figure></div>
 <div class="content"><div>
@@ -77,7 +93,7 @@ def build():
 <button hidden id="copy">Copy LaTeX</button>
 <section id="evidence"><h2>{r['evidence']}</h2><p>{r['introdata']}</p>{tab(r['table'])}
 <p class="links">{logs}{link(archive,'Code and research notes ↓')}</p></section>
-<section><h2>Where to start</h2><p>{r['attack']}</p><p>Have a proof, a counterexample or an earlier reference? Include {sid} and enough detail to check your argument in a {link('https://github.com/SimonRJ/SimonRJ.github.io/issues','GitHub issue')}.</p></section></div>
+{explanation}<section><h2>Where to start</h2><p>{r['attack']}</p><p>Have a proof, a counterexample or an earlier reference? Include {sid} and enough detail to check your argument in a {link('https://github.com/SimonRJ/SimonRJ.github.io/issues','GitHub issue')}.</p></section></div>
 <aside><div id="references"><div class="id">Literature · 21 December 2026</div><h3>What is already known?</h3><p>{r['scope']}</p>{references(r)}
 {link(review+'#'+r['slug'],'Review the search and its limits →')}</div>
 <div><h3>Research status</h3><p>Part of Simon Watts’s AI-assisted collection. No matching proof or counterexample was found in this review. Priority is unconfirmed. The experiments have no formal verification.</p>{link(*r['related'])}</div></aside></div>
@@ -86,7 +102,7 @@ def build():
     save(home,'Simon’s Six · Six conjectures in combinatorics','Six proposed combinatorics conjectures with animated examples, formal statements, reproducible experiments and a review of prior work.',f'''
 <section class="intro"><div><div class="id">Six conjectures in combinatorics</div><h1>Simon’s <em>Six</em></h1>
 <p class="by">{link('/simon-watts/','Simon Watts')} · 21 December 2026 · AI-assisted research</p></div>
-<div><p>Can the pieces of a tree tell you how it grew? Do signs in a character table behave like coin flips? Try a small example, then take on the general question.</p>
+<div><p>How many gaps does it take to make impossible wallpaper repeat? Can the pieces of a tree tell you how it grew? Try a small example, then take on the general question.</p>
 <div class="links">{link(review,'Literature review →')}{link(archive,'Download experiments ↓')}</div></div></section>
 <div class="grid">{deck}</div>
 <section class="note"><h2>About the six</h2><p>These are proposed conjectures. Several extend earlier questions. Each page identifies the closest work found and separates finite checks from predictions. The review found no exact match for the six full statements, but cannot establish priority or rule out a proof elsewhere.</p><p>{link(review,'Read the source notes and search limits →')}</p></section>''')
@@ -97,6 +113,15 @@ def build():
 <p><strong>Finding.</strong> No exact earlier statement, proof or disproof was located for any of the six full formulations. There are direct precedents for special cases. The review does not establish originality. It cannot rule out different terminology, unindexed work, private correspondence or a solution implicit in a more general result. Recent preprints are reported as claims by their authors.</p>
 <nav class="links" aria-label="Jump to review">{''.join(link('#'+r['slug'],f'SS-{i+1:02d}') for i,r in enumerate(records))}</nav>
 {reviewbody}<p>{link('https://github.com/SimonRJ/SimonRJ.github.io/issues','Suggest a missing reference or correction')}</p></article>''')
+    # Keep old bookmarks useful without keeping the retired problem in the collection.
+    retired=site/'two-colours'
+    retired.mkdir(exist_ok=True)
+    (retired/'index.html').write_text("""<!doctype html><html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Previous SS-04 · Simon’s Six</title>
+<style>main{max-width:38rem;margin:12vh auto;padding:1.5rem;color:#162f43;font:18px/1.6 system-ui}a{color:#08665a}</style></head>
+<body><main><h1>SS-04 has changed</h1><p>The Price of Repetition replaces the two-colour graph problem in Simon’s Six.</p>
+<p><a href="/simons-six/hat/">Explore the new SS-04 →</a></p><p><a href="/simons-six/">All six conjectures</a> · <a href="https://github.com/SimonRJ/SimonRJ.github.io/blob/b997f6cdb6f7b32690288335478072ac79b53d2f/simons-six/experiments/README.md#4-two-prescribed-colours-in-regular-graphs">Archived graph problem</a></p></main></body></html>""")
     with zipfile.ZipFile(site/'Simons-Six-Experiments.zip','w',zipfile.ZIP_DEFLATED) as z:
         for f in sorted((site/'experiments').rglob('*')):
             if f.is_file():
