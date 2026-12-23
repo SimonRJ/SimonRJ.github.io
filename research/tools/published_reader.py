@@ -1,6 +1,6 @@
 """Build a reader that shows a published paper unchanged, with this library's notes beside it.
 
-python3 research/tools/published_reader.py
+python3 research/tools/published_reader.py [slug]
 
 assets/papers/<slug>-text.html holds the paper exactly as published. Never edit it. The notes are in
 research/tools/annotations/<slug>.txt. This script only adds tags round the paper's own words, so that a tap
@@ -15,13 +15,16 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'research/tools'))
 from original_readers import MATH, asset
 
-SLUG, PID = 'other-14', 'Other-14'
-JOURNAL = 'https://www.combinatorics.org/ojs/index.php/eljc/article/view/v31i3p35'
-TITLE = 'Improved Lower Bound for Frankl’s Union-Closed Sets Conjecture'
-LEDE = 'Take a collection of sets in which joining any two gives another set of the collection. Must some element lie in at least half of the sets? Nobody knows, but this paper proves 38 percent. Here is the whole paper, word for word. Tap any passage or formula and a plain explanation opens beside it, often with a picture you can move.'
-ROAD = [['front', 'Start here', 'The question'], ['S1', 'Introduction', 'All the results'], ['S2', 'From many to two', 'Lemmas 5 and 6'], ['S3', 'One of them is zero', 'Lemma 7'],
-        ['S4', 'Conclusion', 'Back to sets'], ['SA', 'The golden inequality', 'Appendix'], ['SA1', 'Near 0.618', 'Table 1'], ['SA2', 'The middle', 'Table 2'], ['SA3', 'Close to 1', 'By hand']]
-SYMBOLS = [[r'\mathcal F', 'The family of sets. The union of any two of them is in it again.', 'T2'],
+OPEN = 'target="_blank" rel="noopener"'
+UNCHANGED = 'The words, formulas, {parts} and their order are the authors’. Only the format differs: it is set as a web page, so lines and pages break in other places and the journal’s {left} are left out.'
+EDITIONS = {}
+EDITIONS['other-14'] = dict(pid='Other-14',
+    journal='https://www.combinatorics.org/ojs/index.php/eljc/article/view/v31i3p35',
+    title='Improved Lower Bound for Frankl’s Union-Closed Sets Conjecture',
+    lede='Take a collection of sets in which joining any two gives another set of the collection. Must some element lie in at least half of the sets? Nobody knows, but this paper proves 38 percent. Here is the whole paper, word for word. Tap any passage or formula and a plain explanation opens beside it, often with a picture you can move.',
+    road=[['front', 'Start here', 'The question'], ['S1', 'Introduction', 'All the results'], ['S2', 'From many to two', 'Lemmas 5 and 6'], ['S3', 'One of them is zero', 'Lemma 7'],
+        ['S4', 'Conclusion', 'Back to sets'], ['SA', 'The golden inequality', 'Appendix'], ['SA1', 'Near 0.618', 'Table 1'], ['SA2', 'The middle', 'Table 2'], ['SA3', 'Close to 1', 'By hand']],
+    symbols=[[r'\mathcal F', 'The family of sets. The union of any two of them is in it again.', 'T2'],
            [r'\varphi', r'The golden number $(\sqrt5-1)/2\approx0.618$, with $\varphi^2=1-\varphi$.', 'b19'],
            [r'\phi', 'The average of a rule. Not the same letter as the golden number.', 'b8'],
            [r'\phi^*', 'The smallest average that passes the test.', 'def'],
@@ -34,7 +37,33 @@ SYMBOLS = [[r'\mathcal F', 'The family of sets. The union of any two of them is 
            [r'\delta_x', 'The rule that always picks $x$.', 'b55'],
            ['G(x)', r'The gap $\varphi H(x^2)-xH(x)$.', 'Gdef'],
            ['L(x)', 'The bend of $G$ without its denominator.', 'b119'],
-           [r'\varepsilon', 'A very small positive number.', 'b48']]
+           [r'\varepsilon', 'A very small positive number.', 'b48']],
+    about='The published paper by Ryan Alweiss, Brice Huang and Mark Sellke, word for word, under CC BY-ND 4.0.', lang='en-US',
+    credit='Ryan Alweiss, Brice Huang and Mark Sellke, <em>The Electronic Journal of Combinatorics</em> 31(3) (2024), #P3.35, <a '+OPEN+' href="https://doi.org/10.37236/12232">doi.org/10.37236/12232</a>. © The authors. Shared under the <a '+OPEN+' href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a> licence. '+UNCHANGED.format(parts='figure, tables', left='page footers'))
+EDITIONS['other-17'] = dict(pid='Other-17',
+    journal='https://doi.org/10.1002/jgt.70029',
+    title='R(5, 5) ≤ 46',
+    lede='Every graph on 46 vertices contains five mutually adjacent vertices or five mutually non-adjacent ones. This is the published proof, word for word. Tap any passage or formula and an explanation opens beside it, often with a picture you can move.',
+    road=[['front', 'Start here', 'The question'], ['S1', 'Introduction', 'Bounds and the excess identity'], ['S2', 'The method in outline', 'Gluing along an edge'], ['S3', 'Dense graphs', 'Four catalogues'], ['S4', 'The linear estimate', 'Who can balance the excess?'],
+          ['S5', 'Which gluings are enough', 'Proposition 5.3 and Theorem 5.4'], ['S6', 'First computation', 'Up to 37 vertices'], ['S7', 'Second computation', 'In three phases'], ['S8', 'Conclusions', 'The limit of the method'], ['app', 'A census', 'Appendix A']],
+    symbols=[['R(s,t)', 'The least order that forces an $s$-clique or an independent $t$-set.', 'p3'],
+             [r'\mathcal R(s,t,n)', 'The graphs on $n$ vertices without an $s$-clique and without an independent $t$-set, up to isomorphism.', 'p6'],
+             ['E(s,t,n)', 'The largest number of edges of such a graph. The smallest is $e(s,t,n)$.', 'p6'],
+             ['F', 'A hypothetical graph in $\\mathcal R(5,5,46)$. The proof shows that it does not exist.', 'p21'],
+             ['F_v^+', 'The graph induced on the neighbours of $v$.', 'p9'],
+             ['F_v^-', 'The graph induced on the non-neighbours of $v$.', 'p9'],
+             [r'\text{excess}(F)', 'A sum over all vertices that is always 0.', 'eq1'],
+             [r'G\cup_KH', 'Two overlapping neighbourhoods, with the pairs between $A$ and $B$ undecided.', 'p14'],
+             ['L_1', 'The extra vertices added to a gluing problem.', 'p17'],
+             ['E_1, E_2, E_3', 'Classes of dense neighbourhoods. They lower the excess estimate by at most 5, 2 and 1.', 'p68'],
+             ['D_3', 'The 31 graphs with 21 vertices and 107 edges.', 'p53'],
+             ['P_k(G)', 'The pointed graphs from $G$ without the $k-1$ hardest ones.', 'p69'],
+             ['F[E]', 'The graph induced on the exceptional vertices.', 'p70'],
+             [r'\alpha', 'The total loss from neighbourhoods, $5m_1+2m_2+m_3$.', 'p78'],
+             [r'\beta', 'The total loss from dual neighbourhoods.', 'p78'],
+             ['n_{21}', 'The number of exceptional vertices of degree 21.', 'p79']],
+    about='The published paper by Vigleik Angeltveit and Brendan D. McKay, word for word, under a CC BY-NC-ND licence.', lang='en-AU',
+    credit='Vigleik Angeltveit and Brendan D. McKay, <em>Journal of Graph Theory</em> 112 (2026), 198–208, <a '+OPEN+' href="https://doi.org/10.1002/jgt.70029">doi.org/10.1002/jgt.70029</a>. © 2026 The Author(s), published by Wiley Periodicals LLC. Shared for non-commercial use under the <a '+OPEN+' href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivs</a> licence. '+UNCHANGED.format(parts='figures, table', left='page headers and footers'))
 
 
 def words(html):
@@ -43,7 +72,8 @@ def words(html):
     return re.sub(r'\s+', '', s.replace(r'\leqslant', r'\le').replace(r'\geqslant', r'\ge'))
 
 
-def build():
+def build(SLUG):
+    e = EDITIONS[SLUG]; PID, JOURNAL, TITLE, LEDE, ROAD, SYMBOLS = (e[k] for k in ('pid', 'journal', 'title', 'lede', 'road', 'symbols'))
     text = (ROOT/f'assets/papers/{SLUG}-text.html').read_text(encoding='utf-8')
     lines = text.split('\n')
     # Blocks are numbered in reading order. One that has an id in the paper keeps it as its name.
@@ -139,7 +169,7 @@ def build():
     page = f'''<!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{TITLE} · {PID} paper, explained</title>
-<meta name="description" content="The published paper by Ryan Alweiss, Brice Huang and Mark Sellke, word for word, under CC BY-ND 4.0. Every passage and formula opens a plain explanation, and many open a picture you can move.">
+<meta name="description" content="{e["about"]} Every passage and formula opens a plain explanation, and many open a picture you can move.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://simonrj.github.io/read/{SLUG}.html">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -158,7 +188,7 @@ def build():
  <h1>{TITLE}</h1>
  <p class="lede">{LEDE}</p>
  <div class="credit">
-  <p><strong>The paper, unchanged.</strong> Ryan Alweiss, Brice Huang and Mark Sellke, <em>The Electronic Journal of Combinatorics</em> 31(3) (2024), #P3.35, <a {out} href="https://doi.org/10.37236/12232">doi.org/10.37236/12232</a>. © The authors. Shared under the <a {out} href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a> licence. The words, formulas, figure, tables and their order are the authors’. Only the format differs: it is set as a web page, so lines and pages break in other places and the journal’s page footers are left out.</p>
+  <p><strong>The paper, unchanged.</strong> {e["credit"]}</p>
   <p><strong>Our additions, kept apart.</strong> The explanations beside the paper and the pictures and activities are by this library. They are not part of the paper, and the authors and the journal have not reviewed or endorsed them.</p>
  </div>
  <div class="tools">
@@ -177,7 +207,7 @@ def build():
 <div class="reader">
  <div class="column">
   <p id="loading" role="status">Preparing the paper…</p>
-  <article class="sheet" id="paper" tabindex="-1" lang="en-US"><div id="transcript">
+  <article class="sheet" id="paper" tabindex="-1" lang="{e["lang"]}"><div id="transcript">
 {paper.strip()}
 </div></article>
  </div>
@@ -200,8 +230,8 @@ def build():
 ''', encoding='utf-8')
     done = subprocess.run(['node', str(ROOT/'research/tools/check_originals.js')], input=json.dumps({SLUG: sorted(set(tex))}), text=True)
     print(f'{SLUG}: {len(notes)} notes, {len(figures)} pictures, {paper.count("math inline")+paper.count("math display")} formulas in the paper')
-    sys.exit(done.returncode)
+    if done.returncode: sys.exit(done.returncode)
 
 
 if __name__ == '__main__':
-    build()
+    for slug in sys.argv[1:] or EDITIONS: build(slug)

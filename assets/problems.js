@@ -8499,7 +8499,8 @@ window.PROBLEMS = [
 "href": "read/other-14.html",
 "state": "available",
 "badge": "Interactive",
-"kind": "explained"
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -8986,18 +8987,13 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Forty-six guests and no escape",
-"meta": "Why a group of 46 always contains five friends or five strangers · Our own full explanation with 9 pictures and activities",
+"title": "The full Other-17 paper, explained",
+"meta": "The published paper word for word. Every passage and formula opens an explanation, with 11 interactive pictures and activities",
 "href": "read/other-17.html",
 "state": "available",
 "badge": "Interactive",
-"also": [
-{
-"title": "Published paper, word for word",
-"href": "read/other-17-paper.html"
-}
-],
-"kind": "explained"
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {

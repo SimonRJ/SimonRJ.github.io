@@ -195,12 +195,13 @@ def static_checks(problems, projects):
     urls = [e.text for e in sitemap.iterfind(".//{*}loc")]
     guides = {f.stem for f in (ROOT/'problems/guides').glob('*.json')}
     # Readers written from their own source text have replaced these guides.
-    guides -= {'other-14', 'other-18'} | {f.stem for f in (ROOT/'research/tools/originals').glob('*.txt')}
-    # Other-14 is under CC BY-ND 4.0, so the page must hold the paper exactly as published.
-    from published_reader import words
-    page = (ROOT/'read/other-14.html').read_text(encoding='utf-8')
-    paper = page.split('<div id="transcript">',1)[1].split('</article>',1)[0]
-    check(words(paper) == words((ROOT/'assets/papers/other-14-text.html').read_text(encoding='utf-8')), 'Other-14: the text of the paper has changed')
+    guides -= {'other-14', 'other-17', 'other-18'} | {f.stem for f in (ROOT/'research/tools/originals').glob('*.txt')}
+    # These licences allow no changes, so the pages must hold the papers exactly as published.
+    from published_reader import EDITIONS, words
+    for slug, edition in EDITIONS.items():
+        page = (ROOT/f'read/{slug}.html').read_text(encoding='utf-8')
+        paper = page.split('<div id="transcript">',1)[1].split('</article>',1)[0]
+        check(words(paper) == words((ROOT/f'assets/papers/{slug}-text.html').read_text(encoding='utf-8')), edition['pid']+': the text of the paper has changed')
     for pid,project in projects.items():
         if project['status']!='external':continue
         directory=ROOT/'assets/lean/projects'

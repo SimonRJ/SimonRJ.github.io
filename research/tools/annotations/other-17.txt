@@ -1,0 +1,170 @@
+# Notes beside the published Other-17 paper. research/tools/published_reader.py builds the page.
+# The paper itself is assets/papers/other-17-text.html. Its licence (CC BY-NC-ND) allows no changes, so never edit that file.
+# place | kind | heading | explanation | why it is here | picture
+front | Paper | Forty-six vertices force order | Every graph on 46 vertices contains five mutually adjacent vertices or five mutually non-adjacent ones. The proof combines one exact counting identity, a linear estimate that forces many vertices with unusually dense neighbourhoods, and a large, twice-repeated computer search showing that two such vertices can never be adjacent. | The pictures use the language of a party: adjacent vertices are friends, non-adjacent ones are strangers. |
+title | Title | What the inequality says | $R(5,5)$ is the least $n$ such that every graph on $n$ vertices has a 5-clique or an independent 5-set. The theorem is an upper bound. With the lower bound of 43, the value lies between 43 and 46. |
+authors | Authors | The authors | Both work at the Australian National University. Brendan McKay also wrote nauty, the standard program for graph isomorphism, and proved $R(4,5)=25$ with Stanisław Radziszowski in 1995. |
+where | Address | Affiliations | The departments of the two authors. |
+mail | Address | Correspondence | The author to contact about the paper. |
+dates | Dates | Refereeing | The journal took about eighteen months from submission to acceptance. |
+p1 | Abstract | The claim and the method | “Linear programming” here means weighing linear inequalities between edge counts of neighbourhoods. The computational part was implemented twice, independently, because no reader can check it by hand. |
+
+S1 = S1..p12 | Section | Introduction | Definitions, the history of the bound (50, 49, 48, now 46) and the excess identity on which everything rests. |
+p3 | Definition | The Ramsey number | A clique has all pairs adjacent and an independent set has none. Ramsey’s theorem of 1930 guarantees that the number exists. The standard estimate $R(s,t)\le R(s-1,t)+R(s,t-1)$ gives $R(5,5)\le2R(4,5)=50$. | Exact values are known only for very small parameters. | ring
+T1-1 | Theorem | The main theorem | Equivalently, the set $\mathcal R(5,5,46)$ is empty: no graph on 46 vertices avoids both forbidden patterns. The proof assumes that such a graph $F$ exists and derives a contradiction. |
+p5 | Context | Known bounds | Exoo’s lower bound is one explicit 42-vertex graph. An upper bound has to exclude every graph of the given order, which is why progress has been so slow: 49 in 1997, 48 in 2018 and now 46. |
+p6 | Definition | Ramsey graphs and their edge counts | $\mathcal R(s,t,n)$ collects the graphs on $n$ vertices without an $s$-clique and without an independent $t$-set, one from each isomorphism class. The further condition restricts the number of edges. $e$ and $E$ are the smallest and largest edge counts that occur. | Complementation exchanges $\mathcal R(s,t,n)$ with $\mathcal R(t,s,n)$. The paper uses this symmetry all the time. |
+p7 | Observation | The degree window | The neighbourhood of $v$ has no 4-clique, since $v$ would complete it to a 5-clique. So it lies in $\mathcal R(4,5)$ and has at most $R(4,5)-1=24$ vertices. The same argument in the complement bounds the non-neighbours by 24, so $d(v)\ge m-1-24$. | For $m=46$ this leaves the degrees 21, 22, 23 and 24. | window
+p8 | Context | Why 49 was easier | At order 49 the window has one value left, so the graph would be 24-regular with neighbourhoods on 24 vertices. Two extremal graphs then carry the whole argument. At order 46 four degrees are possible, and the classes of neighbourhoods are astronomically larger. |
+p9 | Definition | Neighbourhood and dual neighbourhood | $F_v^+$ is induced on the neighbours of $v$ and $F_v^-$ on the vertices that are neither $v$ nor adjacent to it. For $F\in\mathcal R(5,5)$ the first lies in $\mathcal R(4,5)$ and the second in $\mathcal R(5,4)$. |
+p10 | Text | An identity from counting triples | Classify the 3-subsets by the number of edges they induce. Three linear counts of these classes combine to the identity. It belongs to a family of subgraph counting identities due to McKay and Radziszowski. |
+eq1 | Formula | The excess vanishes | Let $T_j$ count the triples inducing exactly $j$ edges. Then $\sum_ve(F_v^-)=T_1$ and $\sum_ve(F_v^+)=3T_3$. Moreover $e(F)(n-2)=T_1+2T_2+3T_3$ and $\sum_v\binom{d(v)}2=T_2+3T_3$. Subtracting twice the last count from the one before gives $T_1-3T_3=\frac12\sum_vd(v)(n-2d(v))$. | It holds for every graph. For Ramsey graphs each term is confined to a short interval, and this creates the tension that the proof exploits. | triples
+p12 | Context | The argument for 49 | With $n=49$ and $d(v)=24$ the last term of the identity is $-\frac12\cdot24\cdot1=-12$. The extreme edge counts are 132 for a neighbourhood and $\binom{24}2-132=144$ for a dual neighbourhood. Since $144-132-12=0$, every term must be extremal. |
+
+S2 = S2..p27 | Section | The method in outline | Exclude adjacent pairs of vertices with dense neighbourhoods by computer, then show by counting that a counterexample would have to contain such a pair. |
+p14 | Definition | Two overlapping neighbourhoods | For an edge $ab$ the vertices split into $a$, $b$, the common neighbours $K$, the private neighbours $B$ of $a$ and $A$ of $b$, and the remainder $L$. All adjacencies inside $G$ and inside $H$ are known from the catalogue. Those between $A$ and $B$ and those involving $L$ are not. | $K$ lies in $\mathcal R(3,5)$: a triangle in $K$ together with $a$ and $b$ would be a 5-clique. |
+p15 | Definition | Pointed graphs and gluing | A pointed graph is a graph with a distinguished vertex. Two of them can be overlapped if the neighbourhoods of the marked points are isomorphic, once for each isomorphism. Gluing means deciding all undetermined pairs without creating a 5-clique or an independent 5-set. | glue |
+p16 | Context | The earlier strategy | With $L_1$ empty, only the $|A|\cdot|B|$ pairs between $A$ and $B$ are open. For order 48 the partial solutions could be listed, and none extended by a single vertex. |
+p17 | Text | Why more vertices can help | A larger $L_1$ adds unknown pairs but far more constraints. Beyond a certain point the constraints win, and the number of solutions falls sharply. | The same effect appears in many constraint problems near a threshold. | toy
+p18 | Text | What must be glued | The rest of the section explains which pairs of pointed graphs have to be tested. |
+fig1 | Figure | The anatomy of a counterexample | Solid lines are known adjacencies. The heavy dashed lines mark the pairs that the computer has to decide: $A$ to $B$, and $L_1$ to $A$, $B$, $K$ and itself. The dotted outlines show the two neighbourhoods $G$ and $H$. $L_2$ is left out of the computation. | It is enough to refute the part of the graph without $L_2$. | glue
+p20 | Context | The proof for 48 | For order 48 the full catalogue of $\mathcal R(4,5,24)$, with 352,366 graphs, was available. It sufficed to glue along overlaps with at most 11 common neighbours, about two trillion operations. | A larger overlap $K$ leaves fewer vertices in total and hence weaker constraints, so small overlaps are easier. |
+p21 | Text | Catalogues that nobody can list | At order 46 neighbourhoods with 21, 22 and 23 vertices matter too. There are about $5.6\cdot10^{17}$ graphs in $\mathcal R(4,5,21)$ alone. Any proof has to avoid nearly all of them. | | census
+p22 | Text | Use only the dense graphs | The excess identity penalises vertices with many edges in their neighbourhood. So only the graphs close to the maximum $E(4,5,n)$ need to be listed, and these are few. |
+p23 | Text | The thresholds | The cut-offs are 127, 119, 113 and 107 edges for 24, 23, 22 and 21 vertices. The four classes contain 4,428, 340,699, 31,109 and 31 graphs. |
+p24-1 | Obstacle | Listing the dense graphs | The older method builds all graphs and filters afterwards. A new search is needed that keeps the edge count high from the start. |
+p24-2 | Obstacle | Too many partial solutions | Gluing smaller neighbourhoods leaves more pairs open. Extra vertices are therefore added at once. |
+p25 | Text | Not every gluing is needed | Section 5 shows that the hardest pairs of pointed graphs can be left out. This is the main theoretical advance of the paper. |
+p26 | Context | The cost | About 30 years of processor time for the first implementation, half for the catalogues and half for the gluing. |
+p27 | Context | Why the calculation was done twice | The catalogues of the two authors could be compared graph by graph. For the gluing the authors chose different methods on purpose, so that a shared error is unlikely. This is evidence of a different kind from a formally verified certificate, and the paper is open about that. |
+
+S3 = S3..p49 | Section | The dense graphs | Counts of the graphs in $\mathcal R(4,5,n)$ with nearly the largest possible number of edges, for $n=24,23,22,21$. | | census
+p29 | Text | One complete catalogue | Only for 24 vertices is the complete list known. The table shows how quickly the numbers grow as $n$ falls towards 19. |
+p30 | Text | A trade-off between classes | Lowering one threshold allows another to be raised, because only the sum of the contributions matters. The authors chose the combination that made the total work smallest. The choice of 127 in place of 128 is needed for the refined inequality in Proposition 5.3. |
+tab1 | Table | The census of $\mathcal R(4,5)$ | $N(x)$ is the number of graphs with exactly $x$ edges. The last column is exact up to $n=13$ and for $n=24$. The entries with a power of ten are statistical estimates. The counts peak at 19 vertices and vanish at 25, because $R(4,5)=25$. | Compare $n=21$: about $5.6\cdot10^{17}$ graphs in total, but only 31 with the maximum of 107 edges. | census
+S3-1 = S3-1..p34 | Section | Twenty-four vertices | The class $A$ of the next section. |
+p33 | Text | The maximum is 132 | Known from the earlier work on 49 and 48. |
+p34 | Formula | Six edge counts | The sum is $2+3+32+147+843+3401=4428$. Each step down by one edge multiplies the count several times. |
+S3-2 = S3-2..p40 | Section | Twenty-three vertices | The classes $B_1$, $B_2$ and $B_3$, and the method used to find them. |
+p36 | Text | The maximum is 122 | Four edge counts are needed. |
+p37 | Formula | A steep distribution | Together $2+119+7800+332778=340699$ graphs. Nearly all dense graphs of the whole proof are in the last class. |
+p38 | Context | Five years of processor time | This was the most expensive of the three catalogues. |
+p39 | Construction | Split at one vertex | For a vertex $x$ of a graph in $\mathcal R(4,5,23)$, the neighbours induce a graph $G\in\mathcal R(3,5,p)$ and the non-neighbours a graph $H\in\mathcal R(4,4,q)$, with $p+q+1=23$. The unknown part is the bipartite graph between them. The vector $(d_i)$ prescribes the degrees from $H$ into $G$, and the edge condition bounds its sum from below. |
+p40 | Construction | Order the search so that it fails early | Vertices of $H$ with many edges into $G$ are attached first, and a dense part of $H$ comes first as well. Partial graphs then need an unusually high edge count for their order, so few exist. Pairs $(H,d)$ with a common beginning share a branch of the search tree. | This is the usual remedy for a combinatorial explosion: meet the tightest constraints first. |
+S3-3 = S3-3..p44 | Section | Twenty-two vertices | The classes $C_2$ and $C_3$. |
+p42 | Text | The maximum is 114 | Two edge counts are needed. |
+p43 | Formula | The counts | Together 31,109 graphs. |
+p44 | Text | The same method | The higher the threshold relative to the maximum, the faster the search. |
+S3-4 = S3-4..p49 | Section | Twenty-one vertices | The class $D_3$ contains only the extremal graphs. |
+p46 | Text | Only the maximum | For 21 vertices graphs with 107 edges are enough. |
+p47 | Formula | Thirty-one graphs | This tiny class needs special care later, because two neighbourhoods with 21 vertices leave the most pairs open. |
+p48 | Text | Faster still | Only extremal graphs are kept, so the search ends early almost everywhere. |
+p49 | Context | Data | The catalogues are public and can be checked independently. |
+
+S4 = S4..T4-1 | Section | The linear estimate | Write the excess so that every ordinary vertex contributes at least 1. A counterexample then needs many exceptional vertices. |
+p51 | Text | The aim | Theorem 5.4 will list the gluing operations that suffice. |
+p52 | Text | Names for the dense classes | The letter records the number of vertices: $A$ for 24, $B$ for 23, $C$ for 22 and $D$ for 21. The index records how much a class can disturb the estimate. |
+p53 | Definition | The seven classes | Index 1 means a loss of at most 5 in the excess, index 2 a loss of 2 and index 3 a loss of 1. The printed definition of $C_3$ says 21 vertices. From Section 3.3 and the count in Table 1 it must be 22, since $E(4,5,21)=107$. | We show the paper exactly as published, including this misprint. |
+p54 | Definition | Complements | $\overline A$ describes dense dual neighbourhoods after complementation. A graph on 24 vertices with at least 127 edges has a complement with at most $276-127=149$ edges. |
+p55 | Definition | All exceptional graphs | A vertex is exceptional if its neighbourhood lies in $E$. It is exceptional in the dual sense if its dual neighbourhood lies in $\overline E$. |
+p56 | Text | Specialise to 46 | The degree window leaves four sums. |
+p57 | Formula | The identity by degree | The constants are $-\frac12d(46-2d)$, which is $24,0,-22,-42$ for $d=24,23,22,21$. |
+p58 | Text | Sizes of the two parts | A vertex of degree $d$ has $45-d$ non-neighbours. So degree 24 goes with 21, degree 23 with 22, and vice versa. |
+p59 | Formula | The same sum, regrouped | Check one line: $-104+127+1=24$. Each threshold is chosen so that the brackets are non-negative for ordinary vertices. For example, if $F_v^-$ has 21 vertices and is not in $\overline{D_3}$, its complement has at most 106 edges, so $e(F_v^-)\ge210-106=104$. | Move the sliders to see which neighbourhoods make a contribution negative. | excess
+p60 | Argument | Ordinary vertices cannot balance | If no vertex is exceptional, the excess is at least 46, but it is always 0. So the loss caused by exceptional vertices must be at least 46. |
+T4-1 | Remark | Why 127 and not 128 | With 127 excluded as well, an ordinary vertex of degree 24 contributes at least 2. The same gain appears for degree 21 in the dual form. It is used in the proof of Proposition 5.3. |
+
+S5 = S5..p97-5 | Section | Which gluings are enough | The theoretical core. Structural arguments show that a counterexample contains an adjacent pair of a manageable type. |
+p63 | Argument | The straightforward plan | If no two exceptional vertices are adjacent, they form an independent set, so there are at most 4. The same holds in the dual sense. The total loss is at most $8\cdot5=40$, and the excess is at least 6. The sentence “not in $E$” should read “in $E$”: the exceptional graphs are the ones that lower the estimate. | The plan is correct. It is only too expensive. |
+p64 | Text | Two obstacles | One concerns the size of the output, the other the running time. |
+p65 | Obstacle | Too many solutions | The glued graph has $n_1+n_2-d$ vertices. If this number is small, a huge number of partial graphs survives. Extra vertices from $L_1$ cut this number down. | | toy
+p66 | Obstacle | Some gluings are too slow | Small neighbourhoods with a large overlap leave few determined pairs. The solution is to prove that such pairs need not be tested. |
+p67 | Text | Regroup by loss | The new classes collect graphs with the same effect on the excess. |
+p68 | Definition | Classes by weight | $E_1$, $E_2$ and $E_3$ lower the bound of a vertex by at most 5, 2 and 1. For instance, $B_2$ has 120 edges against the ordinary maximum of 118. |
+p69 | Definition | Dropping the hardest points | $P(G)$ contains one pointed graph for each choice of a vertex of $G$. In $P_k(G)$ the $k-1$ hardest choices are dropped. If a vertex has at least $k$ exceptional neighbours, one of them survives, by the pigeonhole principle. | This is how Proposition 5.3 turns degree information into saved computing time. | pigeon
+p70 | Definition | The exceptional subgraph | $F[E]$ is induced on the exceptional vertices. Its edges are the edges along which one can glue. |
+p71 | Convention | A vertex in $E$ | From here on, “$v\in E$” means that the neighbourhood of $v$ is a graph in $E$. |
+T5-1 | Lemma | Seventeen vertices | A graph on 17 vertices without a 5-clique and without an independent 4-set has a vertex of degree at least 8. |
+p73 | Proof | Average degree, then a census | With 60 edges the average degree is $120/17>7$, so some degree is at least 8. The 7,147 graphs with at most 59 edges were listed and checked. For this library we confirmed the lemma by a different method: a case split and a logic solver, which found no exception. |
+T5-2 | Lemma | Twenty-one vertices | It describes what happens if two non-adjacent vertices have small degree: either some degree is large, or there is a 4-clique whose vertices have few neighbours inside $G$. Such a clique then needs many neighbours outside. |
+p75 | Proof | Extend from the dual neighbourhood | A vertex of degree 3 leaves $21-1-3=17$ non-neighbours, which form a graph in $\mathcal R(5,4,17)$, so Lemma 5.1 applies. Two vertices of degree 4 lead to 16 non-neighbours. The 2,029 possible graphs extend to 148 graphs, and all of them satisfy the lemma. We confirmed the statement independently with a logic solver. |
+T5-3 | Proposition | Five possible configurations | In $F$ or in its complement, one of five local configurations occurs. Each one yields an edge along which a feasible gluing test can be made. | The numbers 5 and 8 are what permits dropping the 4 and the 7 hardest points. |
+p77-1 | Case | A vertex of weight 5 with an exceptional neighbour | One edge is enough. These neighbourhoods have 23 or 24 vertices, so the tests are fast. |
+p77-2 | Case | Two adjacent vertices of weight 2 | Again a single edge is enough. |
+p77-3 | Case | Weight 2 with five exceptional neighbours | At least one of the five survives after dropping the four hardest points. |
+p77-4 | Case | Weight 1 with eight exceptional neighbours | At least one of the eight survives after dropping the seven hardest points. $E_3\backslash D_3$ consists of the graphs with 22 or 23 vertices. |
+p77-5 | Case | The extremal graphs on 21 vertices | The eight neighbours must lie outside $D_3$. Two neighbourhoods with 21 vertices are therefore never glued to each other. That would have been the slowest test of all. |
+pf53 = p78..p94 | Proof | Proof of Proposition 5.3 | Assume that none of the five configurations occurs in $F$ or in its complement. Bound the weighted number $\alpha$ of exceptional vertices in terms of the number $n_{21}$ of those with degree 21. The refined excess inequality then fails. |
+p78 | Proof step | Weighted counting | $\alpha$ adds up the possible losses from neighbourhoods and $\beta$ those from dual neighbourhoods. The excess is at least $46-\alpha-\beta$ and equals 0. Here “excess$(E)$” means excess$(F)$. |
+p79 | Proof step | The refined inequality | A vertex of degree 21 has a dual neighbourhood on 24 vertices. Unless this belongs to $\overline A$, it has at least 150 edges in place of 149, a gain of 1. At most $\overline m_1$ vertices belong to $\overline A$, so at least $n_{21}-\overline m_1$ vertices bring the gain. | This is where the threshold 127 is used. |
+p80 | Proof step | Consequences of the assumption | Vertices of weight 5 are isolated in $F[E]$, so they form an independent set, and $m_1\le4$. Removing them lowers the permitted independence number of the rest by $m_1$. Vertices of weight 2 have degree at most 4 and those of $E_3\backslash D_3$ degree at most 7. |
+p81 | Proof step | First claim: $m_1\le2$ | If $m_1=4$, any further exceptional vertex completes an independent 5-set. If $m_1=3$, the others are pairwise adjacent, so $m_2\le1$. Since $\alpha\ge21$ gives $2m_2+m_3\ge6$, there are at least five of them, and they form a 5-clique. |
+p82 | Proof step | Second claim, the case $m_1=2$ | The remaining $k$ exceptional vertices contain no independent 3-set, so $k\le R(3,5)-1=13$. The non-neighbours of a vertex among them form a clique, so there are at most 4, and every degree is at least $k-5$. For $k\ge11$ this contradicts the bound 4 for weight 2. So $m_2=0$ and $k=13$, all degrees are at least 8, and hence every vertex lies in $D_3$. In print, “degree at 8” lacks the words “at least”. |
+p83 | Proof step | Reduce to $\alpha=23$ | Removing vertices of weight 1 from the list keeps the assumption intact and lowers $\alpha$ to 23. The degree-21 vertices are removed first, so at most one of them remains. After this every vertex of $E_3$ has degree at most 7. |
+p84 | Proof step | One vertex of weight 5 | The others contain no independent 4-set. With at most one vertex of weight 2 there are at least 17 of them, and Lemma 5.1 gives a vertex of degree 8. Otherwise a vertex of weight 2 has at least 10 non-neighbours, among them a second vertex of weight 2. That second vertex has at least 5 neighbours there. |
+p85 | Proof step | No vertex of weight 5, four or three of weight 2 | Let $A_i$ be the vertices of $E_3$ that are not adjacent to $w_i$. If two of these sets shared 8 vertices, these together with the remaining $w$’s would form a graph on at least 10 vertices without an independent 3-set. There $w_k$ would have degree at least 5, which is configuration (3). So $|A_{ij}|\le7$. | | cases
+p86 | Formula | An inclusion–exclusion estimate | With $|A_i|\ge11$ and $|A_{ij}|\le7$ the bound is $\frac23\cdot44-\frac13\cdot42=15\frac13$. Check the middle inequality vertex by vertex: a vertex in exactly one, two or three of the sets contributes 1 on the left and $\frac23$, 1, 1 on the right. | The relation quoted before the formula is an equality only for vertices that lie in two or three sets. The estimate itself holds in every case. |
+p87 | Proof step | The contradiction | With $m_2=4$ and $m_3=15$ there are only 15 vertices available for the union. For $m_2=3$ the same count works with 17 vertices of weight 1. |
+p88 | Proof step | Two vertices of weight 2 | $F[E]$ now has 21 vertices and Lemma 5.2 applies. Its 4-clique has total degree at most 24 inside $G$. Total degree at least $22+22+22+21=87$ in $F$ leaves at least 63 edges to the 25 vertices outside. | | cases
+p89 | Formula | Bounding the triple intersections | $A_{ijk}$ together with the fourth clique vertex is independent, since an adjacent pair there would complete a 5-clique. So $|A_{ijk}|\le3$ and $\sum|A_{ijk}|\le12$. This gives $\frac{63}2-6=25\frac12$. |
+p90 | Proof step | Too large | At most $46-21=25$ vertices lie outside $G$. |
+p91 | Proof step | One vertex of weight 2 | In a graph on 22 vertices it has at least $22-1-4=17$ non-neighbours, which contain no independent 4-set. Lemma 5.1 gives a vertex of degree at least 8. |
+p92 | Proof step | No vertex of weight 2 | All degrees in the 23-vertex graph are at most 7. The paper does not say why a 4-clique with the required degrees exists. It follows from the census: leave out the possible vertex of degree 21. If the other 22 vertices had no 4-clique, they would induce at least $e(4,5,22)=88$ edges, but degrees of at most 7 allow only 77. | We added this justification. It uses the entry 88 of Table 1. |
+p93 | Formula | The same estimate again | Each $w_i$ has at least $22-7=15$ neighbours outside $G$, so $\sum|A_i|\ge60$. Again $\sum|A_{ijk}|\le12$, which gives at least 24, but only $46-23=23$ vertices are available. The sign before 24 should be “$\ge$”. |
+p94 | Proof step | Balance $\alpha$ against $\beta$ | By the second claim $n_{21}\ge\alpha-21$. In the refined inequality $\alpha$ then cancels, and what remains is a lower bound for $\overline m_1$. It exceeds what the first claim allows. In the last case both sides are exceptional, and $23+23\ge46+11+11$ is false. | | balance
+p95 | Text | From configurations to a list | Each configuration supplies an edge between two exceptional vertices, and one of them can be chosen among the easier points. |
+T5-4 | Theorem | The finite list of tests | If all these gluings fail, no graph in $\mathcal R(5,5,46)$ exists. The theory ends here and the computation begins. |
+p97-1 | Test | Weight 5 with everything | From configuration (1). No points are dropped. |
+p97-2 | Test | Weight 2 with weight 2 | From configuration (2). |
+p97-3 | Test | Weight 2 with the rest | From configuration (3), without the 4 hardest points of each graph. |
+p97-4 | Test | Weight 1 with everything | From configuration (4), without the 7 hardest points. This is the bulk of the work, since $B_3$ alone has 332,778 graphs. |
+p97-5 | Test | The extremal graphs on 21 vertices | From configuration (5). Pairs from $D_3$ and $D_3$ do not occur. |
+
+S6 = S6..p104 | Section | The first computation | A special-purpose solver that extends each overlap to 37 vertices. |
+p99 | Text | Gluing as satisfiability | Introduce a Boolean variable for each undetermined pair. For each 5-set, one clause forbids that all its pairs are edges and another forbids that none is. A solution is exactly a valid gluing. Symmetry-breaking clauses remove copies that differ only by the names of vertices in $L_1$. | | toy
+p100 | Text | Always 37 vertices | $|G|+|H|-|K|$ is the order of $G\cup_KH$. If it is below 37, vertices from $L$ fill the gap. |
+p101 | Text | Choose the extra vertices well | Every vertex of $F$ has degree at least 21. So if $v$ has only $d<21$ neighbours so far, it has at least $21-d$ further neighbours in $L$, and $L_1$ may be chosen among them. This fixes adjacencies without loss of generality. |
+p102 | Text | A bottleneck in the search | Once $v$ has degree 21, its neighbourhood must be a graph in $\mathcal R(4,5,21)$, a much smaller class than for 19 or 20 vertices. The solver decides these pairs first. |
+p103 | Result | Nothing reaches 38 vertices | A graph in $\mathcal R(5,5,46)$ containing one of the pairs would contain an extension to 38 vertices. There is none. | | funnel
+p104 | Text | A simple solver | Clause learning and restarts are what make modern solvers fast on large problems. Here millions of small, similar problems had to be solved, and a simple program was enough. |
+
+S7 = S7..p116 | Section | The second computation | An independent approach with a standard solver and different choices of $L_1$. |
+p106 | Text | The same list, another method | Only the list of Theorem 5.4 is shared with the first computation. |
+p107 | Definition | Two useful vertices of $K$ | $v$ has the fewest neighbours so far and must gain the most. $w$ is the vertex closest to degree 21 from below. |
+p108 | Text | Assumptions without loss of generality | Since $L_1$ may be any part of $L$ that is sure to exist, one chooses a part whose structure is known by Ramsey-type arguments. |
+p109-1 | Case | One extra vertex | $w$ still needs at least one neighbour, and it must lie in $L$. |
+p109-2 | Case | Two extra vertices | If $k_{\min}\le17$, then $v$ has at least 4 neighbours in $L$. The vertex $a$ is adjacent to nothing in $L$, so four independent vertices there would give an independent 5-set. Hence two of them are adjacent. |
+p109-3 | Case | Three extra vertices | $L$ has no independent 4-set, because $a$ would extend it. Since $R(3,4)=9$, nine vertices of $L$ contain a triangle. |
+p109-4 | Case | Four extra vertices | A finite check of $\mathcal R(5,4,13)$ provides two triangles with a common edge as an induced subgraph. |
+p109-5 | Case | Five extra vertices | A finite check of $\mathcal R(5,4,14)$ provides one of two graphs on five vertices, shown below. |
+p110 | Figure | The two patterns | $B_1$ is the bow tie: two triangles sharing one vertex. $B_2$ has one more edge. |
+p111 | Text | Using both patterns at once | $B_1$ and $B_2$ differ in a single pair. So $L_1$ can be fixed except for this pair. If a neighbourhood has 21 vertices, the dual neighbourhood has 24, and only $B_2$ is possible there. |
+p112 | Text | Working in phases | The program first fixes few extra vertices and refines only the cases that survive. |
+p113-1 | Step | Propagation first | Unit propagation draws all immediate conclusions from the clauses. Many cases end here. |
+p113-2 | Step | A general solver next | Glucose is an award-winning SAT solver with clause learning. It needed about one second for each case. |
+p113-3 | Step | The few hard cases | A combination of both methods settled them, always with the answer “no solution”. |
+p114 | Text | Add a vertex and try again | A solution does not refute the theorem. It only means that more vertices are needed. |
+p115 | Result | From twelve million cases to none | About 12 million overlaps led to 15,248 satisfiable cases, then to 17, then to none. | Repeating some cases with the solver Kissat guards against an error in Glucose. | funnel
+p116 | Result | The theorem follows | Together with Theorem 5.4 this proves $R(5,5)\le46$ a second time. |
+
+S8 = S8..p118 | Section | Conclusions | What has been achieved, and what the method cannot do. |
+p118 | Text | The limit of the method | For order 45 the degree window grows to 20–24 and the classes become larger still. The authors expect that progress needs new theory. Many experts believe that the true value is 43. |
+p119 = p119..p120 | Acknowledgment | Open access | The agreement between the university and the publisher paid for open access. This is why the paper may be shown here. |
+p121 = p121..p122 | Data | The graphs are public | Anyone can download the catalogues and repeat the checks. |
+refs = p123..r9 | References | References | Nine sources, numbered as in the text. |
+r1 | Source | The survey of small Ramsey numbers | A regularly updated table of all known values and bounds. |
+r2 | Source | The lower bound 43 | Exoo’s graph on 42 vertices, found by simulated annealing. |
+r3 | Source | The identities and the bound 49 | The source of the excess identity. |
+r4 | Source | The bound 48 | The direct predecessor of this paper. |
+r5 | Source | $R(4,5)=25$ | It provides the degree window. |
+r6 | Source | The catalogues | The data files. |
+r7 | Source | Glucose | The solver used in the second computation. |
+r8 | Source | Kissat | The solver used for spot checks. |
+r9 | Source | Generating graphs without repetition | The method of canonical augmentation, which lists one graph from each isomorphism class. |
+app = p125..p129 | Appendix | The census | How Table 1 was obtained. | | census
+p126 | Section | What is counted | All graphs without a 4-clique and without an independent 5-set, sorted by order and number of edges. |
+p127 | Text | Beyond what the proof needs | The table updates results from 1995. |
+p128 | Formula | Notation of the table | The extreme edge counts, and the number of graphs with a given edge count. |
+p129 | Text | Estimating a huge number | The program follows each branch of the search tree only with a certain probability and weights what it finds accordingly. The result is an unbiased estimate of the total. | The method goes back to Donald Knuth’s way of estimating the size of a search tree. |
+licence | Licence | The licence | Sharing is allowed with credit, without profit and without changes. That is why our notes stand beside the paper and never inside it. |
+copyright | Licence | Copyright | The authors keep the copyright. |

@@ -1,4 +1,4 @@
-// Pictures for the Other-17 explanation.
+// Pictures and activities beside the published Other-17 paper. All are additions by this library.
 (()=>{
 'use strict';
 const {scene,steps,widget,lesson}=W;
@@ -52,11 +52,23 @@ widget('toy','A gluing test in small',t=>{
  const r=t.row();t.button('Random filling',()=>{m=Math.floor(Math.random()*65536);go()},r);t.button('A filling that works',()=>{m=good[Math.floor(Math.random()*good.length)];go()},r);
  const q=t.row();t.button('Repair one link',()=>{const h=hit;if(!h)return go();const E=[];h[0].forEach(a=>h[0].forEach(b=>{if(a>=5&&a<9&&b>=9)E.push(4*(a-5)+b-9)}));if(E.length)m^=1<<E[Math.floor(Math.random()*E.length)];go()},q);t.button('Clear',()=>{m=0;go()},q);out=t.say();go();t.say()('For these two circles '+T.count+' of 65,536 fillings survive.');
 });
-steps('cases','Too many friendships or strangers for the space',['Four people of class 2, fifteen of class 3. Needed: 44. Room: 42.','Three people of class 2, seventeen of class 3. Needed: 39. Room: 38.','Two people of class 2. Four mutual friends need 63 friends outside. Room: 62.','One person of class 2. Lemma 7 gives 8 friends. Allowed: 7.','No one of class 2. Four mutual friends need 60 friends outside. Room: 58.'],(i,g)=>{
+steps('cases','Too many friendships or strangers for the space',['Four people of class 2, fifteen of class 3. Needed: 44. Room: 42.','Three people of class 2, seventeen of class 3. Needed: 39. Room: 38.','Two people of class 2. Four mutual friends need 63 friends outside. Room: 62.','One person of class 2. Lemma 5.1 gives 8 friends. Allowed: 7.','No one of class 2. Four mutual friends need 60 friends outside. Room: 58.'],(i,g)=>{
  const [a,b]=[[44,42],[39,38],[63,62],[8,7],[60,58]][i],s=i===3?24:3.6;g.text(20,30,'needed','ink',13,'start');g.rect(20,40,a*s,34,'gold',undefined,4);g.text(20+a*s/2,57,a,'ink',15);g.text(20,104,'room','ink',13,'start');g.rect(20,114,b*s,34,'teal',undefined,4);g.text(20+b*s/2,131,b,'white',15);g.line(20+b*s,34,20+b*s,156,'red',2,'5 4');g.text(20+b*s,170,'too much','red',12);
 },182);
 steps('funnel','Fewer and fewer cases',['About 12 million ways to put two circles together.','Simple steps settle more than half. 5.6 million go to the logic solver.','15,248 cases have a filling with the first extra people.','With one more person only 17 cases are left.','With one more person again: none.'],(i,g)=>{
  const V=[12e6,5.6e6,15248,17,0],S=['12 million','5.6 million','15,248','17','0'];V.forEach((v,j)=>{if(j>i)return;const w=v?Math.log10(v)*36+8:4,y=16+j*38;g.rect(160-w/2,y,w,28,j===i?(v?'purple':'red'):'mint',j===i?undefined:'teal',6);g.text(160,y+(v?14:14),S[j],j===i&&w>50?'white':'ink',14)});
 },212);
+widget('balance','Can the exceptional vertices pay?',t=>{
+ const c=t.canvas(150);let a=23,b=23,m=2,n=2,out;const go=()=>{const g=c.clear(),P=a<23?0:a===23&&m===2?13:a-21,Q=b<23?0:b===23&&n===2?13:b-21,x=Math.max(P-n,0),y=Math.max(Q-m,0),need=46+x+y,have=a+b,s=280/75,ok=have>=need;
+  g.text(20,20,'available: α + β = '+have,'ink',13,'start');g.rect(20,30,a*s,26,'teal','none',3);g.rect(20+a*s,30,b*s,26,'purple','none',3);
+  g.text(20,82,'needed: '+need,'ink',13,'start');g.rect(20,92,46*s,26,'mist','line',3);if(x)g.rect(20+46*s,92,x*s,26,'gold','none',3);if(y)g.rect(20+(46+x)*s,92,y*s,26,'red','none',3);g.line(20+46*s,24,20+46*s,126,'ink',1.2,true);g.text(20+46*s,138,'46','muted',12);
+  out('From 23 on, the second claim applies: at least '+P+' exceptional vertices have degree 21, and at least '+Q+' in the dual sense. So α + β must be at least 46 + '+x+' + '+y+' = '+need+'. '+(ok?'This inequality alone gives no contradiction. Such values are excluded elsewhere: α ≥ β makes α at least 23, and the first claim allows at most two vertices of weight 5.':have+' is too small. Contradiction.'))};
+ t.slider('α',21,32,23,v=>{a=v;go()});t.slider('β',15,32,23,v=>{b=v;go()});t.slider('m₁ (weight 5)',0,4,2,v=>{m=v;go()});t.slider('m̄₁ (weight 5, dual)',0,4,2,v=>{n=v;go()});out=t.say();go();
+});
+steps('pigeon','Why the hardest points can be skipped',['A vertex a of weight 2. Its neighbourhood G has 23 vertices, and each is a possible marked point.','Suppose five of its neighbours are exceptional (gold). Along each of these five edges the two neighbourhoods can be glued.','Sort the points by difficulty and drop the four hardest (crossed out).','Four drops cannot hit five gold points. At least one gluing test is still made, and it would find the graph F.'],(i,g)=>{
+ const gold=[3,8,11,17,21],drop=[3,8,11,14],P=k=>{const u=-Math.PI*.93+k*Math.PI*1.86/22;return [160+118*Math.sin(u),104-88*Math.cos(u)]};
+ for(let k=0;k<23;k++){const [x,y]=P(k),hot=i>0&&gold.includes(k),out=i>1&&drop.includes(k),win=i===3&&hot&&!out;g.line(160,104,x,y,win?'teal':hot?'gold':'line',win?3:hot?2:1);g.circle(x,y,win?9:7,win?'teal':hot?'gold':'mist','line',1);if(out){g.line(x-6,y-6,x+6,y+6,'red',2.4);g.line(x-6,y+6,x+6,y-6,'red',2.4)}}
+ g.node(160,104,'a','purple',14);
+},206);
 lesson({scene:'glue',frames:[0,1,2,3],title:'Two circles, one group',question:'Which links does the computer have to find?',options:['The links from A to B and to the extra people','The links inside K','The links from a to A'],correct:0,link:'Everything inside the two circles is known from the lists. a is not a friend of anybody in A.',next:['toy','funnel','excess']});
 })();

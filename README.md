@@ -38,7 +38,7 @@ Papers without an open licence get an original reader. It proves or outlines the
 
 `read/other-14.html` shows the journal version of the Other-14 paper word for word, with notes, pictures and activities beside and below it. The paper’s licence, CC BY-ND 4.0, does not allow changed versions to be shared. `assets/papers/other-14-text.html` holds the paper: never edit it, correct it or put anything of ours inside it. The notes are in `research/tools/annotations/other-14.txt` and the pictures in `assets/papers/other-14-viz.js`. `python3 research/tools/published_reader.py` rebuilds the page and stops if the paper’s text has changed. `read/other-14-paper.html` only leads to that page.
 
-`read/other-17-paper.html` does the same for the journal version of the Other-17 paper. Its licence, CC BY-NC-ND, also limits it to non-commercial use, so the same rules apply.
+`read/other-17.html` does the same for the journal version of the Other-17 paper, from `assets/papers/other-17-text.html`. Its licence, CC BY-NC-ND, also limits it to non-commercial use. Both editions are described in `published_reader.py`.
 
 The Lean page opens upstream sources directly for OPAC-012, Other-05, Other-09, Other-12 and Stanley-11. Their manifests contain file metadata. Do not repopulate removed source archives on rebuild. Preserve the upstream licence and notice files in rights/ alongside retained external code.
 
