@@ -6107,8 +6107,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Why are the middle counts so large?",
-"meta": "Parts (a) and (b) · Log-concavity",
+"title": "Why the counts rise once and fall once",
+"meta": "Log-concavity for all matroids · Our own full explanation with 7 pictures and activities",
 "href": "read/stanley-25.html",
 "state": "available",
 "badge": "Interactive",

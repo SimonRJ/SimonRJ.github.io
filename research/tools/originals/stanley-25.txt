@@ -1,0 +1,268 @@
+@title Why the counts rise once and fall once
+@tile Log-concavity for all matroids
+@video stanley-25-solution
+@skip solid
+@kicker Stanley Problem 25 · Solution by Adiprasito, Huh and Katz · Matroids
+@lede Count the forests in a network by their number of lines, or the independent sets of vectors by their size. The numbers rise to one peak and then fall. This was conjectured around 1970 for all matroids. Karim Adiprasito, June Huh and Eric Katz proved it in 2015 with ideas from geometry, for objects that need not have any geometry. June Huh received the Fields Medal in 2022, also for this work.
+@by Karim Adiprasito, June Huh and Eric Katz
+@paper Karim Adiprasito, June Huh and Eric Katz, “Hodge theory for combinatorial geometries”, version 2, 1 May 2018
+@source https://arxiv.org/abs/1511.02888v2
+@pdf https://arxiv.org/pdf/1511.02888v2
+@scope **What this page proves.** We prove completely how the inequality follows from the main theorem of the paper, and we prove the main theorem itself for matroids of rank 3 by a short direct calculation. For higher rank the main theorem needs about 50 pages. We prove two of its key steps and outline the others. Three classical facts are quoted. For eight matroids, among them two that cannot be drawn with vectors over any field, our program checked the counts, the products and the signs. We found no mistake in the parts we use.
+@sym E | The finite ground set: vectors, or lines of a network.
+@sym r | One less than the rank of the matroid.
+@sym w_k | The $k$th coefficient of the characteristic polynomial, without its sign.
+@sym m_k | The $k$th coefficient of the reduced polynomial, after dividing by $\lambda-1$.
+@sym f_k | The number of independent sets with $k$ elements.
+@sym x_F | A formal variable for the flat $F$.
+@sym \alpha | The sum of all $x_F$ with $i$ in $F$. It does not depend on $i$.
+@sym \beta | The sum of all $x_F$ with $i$ not in $F$. It does not depend on $i$.
+@sym \deg | The rule that turns a product of $r$ variables into a number.
+@sym \ell | An “ample” element: a sum of the $x_F$ with suitable weights.
+
+# 1. Independence without coordinates | What is a matroid?
+? One idea for vectors and networks | Both know what “independent” means.
+Take a finite set $E$ of vectors. A subset is *independent* if none of its vectors can be made from the others. Or let $E$ be the set of lines of a network. Call a set of lines independent if it contains no closed loop, that is, if it is a forest. Both notions obey the same simple rules. In 1935 Hassler Whitney made these rules into a definition: a **matroid** is a set $E$ together with a notion of independence that obeys them.
+? The rules | (1) The empty set is independent. (2) Parts of independent sets are independent. (3) If $A$ and $B$ are independent and $B$ is larger, then some element of $B$ can be added to $A$. | Matroids are used in network design, coding theory and in fast algorithms. A cheapest electricity network is found by a method that works for exactly these structures.
+How large is the largest independent part of a set? This size is called the **rank** of the set. A set is called a **flat** if every further element increases the rank. For vectors the flats are the points, lines and planes that they span. Each set $S$ lies in a smallest flat, its *closure*.
+? Fill up | Add all elements that do not increase the rank.
+!span | Choose lines in a network.
+? Four towns, six roads | The program shows the rank and fills the set up to a flat.
+Most matroids do not come from vectors at all. A famous example is the Vámos matroid with eight elements. So a proof cannot use coordinates.
+? No picture possible | For large sets, almost no matroid comes from vectors over a field. Peter Nelson proved this in 2016.
+
+# 2. Two sequences with one peak | The question
+? Count and compare neighbours | A number should be at least as large as the “middle” of its neighbours.
+Let $f_k$ be the number of independent sets with $k$ elements. The second sequence comes from colouring. The *characteristic polynomial* of a matroid of rank $r+1$ is
+? For networks | It is the polynomial that counts the colourings of the points with $\lambda$ colours, divided by a power of $\lambda$.
+$$\chi(\lambda)=\sum_{S\subseteq E}(-1)^{|S|}\,\lambda^{\,r+1-\mathrm{rank}(S)}=w_0\lambda^{r+1}-w_1\lambda^r+w_2\lambda^{r-1}-\cdots$$
+? The signs alternate | So the numbers $w_k$ are not negative.
+:: Theorem 1 (Adiprasito, Huh and Katz) | paper: Theorem 9.9
+? Conjectured by Read, Hoggar, Rota, Heron, Mason and Welsh | Between 1968 and 1976.
+For every matroid the sequences $w_0,w_1,\dots$ and $f_0,f_1,\dots$ are log-concave: each number satisfies $a_k^2\geq a_{k-1}a_{k+1}$.
+? One peak follows | The quotients $a_{k+1}/a_k$ get smaller and smaller. As soon as they are below 1, the sequence falls.
+::
+!hill | Hills of some matroids.
+? Compare a number with its neighbours | The gold line is the geometric mean of the two neighbours. The bar always reaches it.
+Since $\chi(1)=0$, one can divide by $\lambda-1$. Write $\chi(\lambda)/(\lambda-1)=m_0\lambda^r-m_1\lambda^{r-1}+m_2\lambda^{r-2}-\cdots$. Then $w_k=m_k+m_{k-1}$.
+? Why is $\chi(1)=0$? | For $\lambda=1$ the sum counts even sets minus odd sets. They pair off: add or remove a fixed element.
+:: Lemma 2 (The smaller sequence is enough) | paper: Section 9.1 | status: full
+? Adding neighbours keeps the property | So we only have to study the $m_k$.
+If the positive numbers $m_0,m_1,\dots,m_r$ are log-concave, then so are the numbers $w_k=m_k+m_{k-1}$.
+? Like in Pascal’s triangle | Each number is the sum of two neighbours.
+::
+:: Proof | status: full
+? Multiply out | Three inequalities are added.
+We have to show $(m_k+m_{k-1})^2\geq(m_{k-1}+m_{k-2})(m_{k+1}+m_k)$. After multiplying out and removing equal terms this says $m_k^2+m_{k-1}^2+m_km_{k-1}\geq m_{k-1}m_{k+1}+m_{k-2}m_k+m_{k-2}m_{k+1}$. The first two terms on the left are at least the first two on the right by assumption. For the last ones: the quotients decrease, so $\frac{m_{k-1}}{m_{k-2}}\geq\frac{m_{k+1}}{m_k}$.
+? Term by term | At the ends of the sequence the missing numbers count as 0.
+::
+
+# 3. Multiply flats | A ring made of combinatorics
+? Give each flat a variable | Then make rules for products.
+Now comes the central construction. For each flat $F$, except the empty set and $E$, take a variable $x_F$. (We assume that single elements are flats; doubles can be left out.) There are two rules:
+? Invented for geometry, valid for all matroids | Eva Maria Feichtner and Sergey Yuzvinsky wrote down this ring in 2004.
+- $x_F\,x_G=0$ if neither of the flats $F$ and $G$ contains the other.
+? Only chains survive | Like boxes that fit into each other.
+- The sum $\displaystyle\sum_{F\ni i}x_F$ is the same for all elements $i$. We call it $\alpha$.
+? A balance | Each element of $E$ has the same weight.
+Then also $\beta=\sum_{F\not\ni i}x_F$ is the same for all $i$, because $\alpha+\beta$ is the sum of all variables.
+? With $i$ and without $i$ | We may choose the element $i$ anew in each step. This freedom is the main tool.
+:: Lemma 3 (All full chains are equal) | paper: Proposition 5.8 | status: full
+? A chain with one flat of each rank | Its product has $r$ factors.
+Let $F_1\subset F_2\subset\cdots\subset F_r$ be flats of rank $1,2,\dots,r$. Then $x_{F_1}x_{F_2}\cdots x_{F_r}=\alpha^r$. If a chain of $k$ flats skips a rank below its largest one, then its product times $\alpha^{r-k}$ is 0.
+? So there is only one kind of full product | We can give it the value 1.
+::
+:: Proof | status: full
+? Choose the element $i$ outside | Then the next flat has to be larger.
+If $i$ is not in $F$, then $x_F\,\alpha=\sum_Gx_Fx_G$ with the sum over the flats $G\neq E$ that contain $F$ and $i$. So multiplying by $\alpha$ adds a larger flat to the chain. A flat of rank $r$ has no larger flat below $E$, so there the product is 0. A chain with $k$ flats that skips a rank has a largest flat of rank more than $k$. After fewer than $r-k$ steps the largest flat has rank $r$, and the next step gives 0. This proves the second claim.
+? There is not enough room | Each step needs a new rank.
+For the first claim start with $\alpha^r$. Choose $i$ in $F_1$: $\alpha^r=\sum_{G\ni i}x_G\,\alpha^{r-1}$. By the second claim only flats of rank 1 give something, and $F_1$ is the only one that contains $i$. So $\alpha^r=x_{F_1}\alpha^{r-1}$. Next choose $i$ in $F_2$ but not in $F_1$: only the flat of rank 2 that contains $F_1$ and $i$ remains, and that is $F_2$. And so on.
+? One factor after the other | The flat spanned by $F_1$ and $i$ is unique.
+::
+:: Fact 4 (The degree) | paper: Proposition 5.10 | status: outline
+? A rule that gives numbers | We prove it for rank 3 in the next section.
+There is exactly one linear rule $\deg$ on products of $r$ variables with the value 1 on every full chain.
+? Two such rules cannot differ | By Lemma 3. That there is one at all needs a proof: the rules must not force $1=0$.
+::
+**Idea of the proof.** One has to check that the value 1 on all full chains is compatible with the second rule. Take a chain in which one rank is missing. The flats that fill the gap split the remaining elements into separate groups. So each element is in exactly one of them, and the value does not depend on $i$.
+? The partition property | If $F$ is a flat, then each element outside lies in exactly one flat that is one step larger.
+
+# 4. Rank 3: a complete proof | Points and lines
+? The first interesting case | Here everything can be calculated.
+Let the rank be 3, so $r=2$. The flats are the elements themselves (“points” $i$) and the “lines” $L$. Two points lie on exactly one common line. We need numbers for all products of two variables. Let $d_i$ be the number of lines through the point $i$. The table is:
+? Only four kinds of products | The program below shows them.
+| product | value |
+? Read the table | All other products are 0.
+| $x_i\,x_L$ with $i$ on $L$ | $1$ |
+? A full chain | By the definition of $\deg$.
+| $x_L\,x_L$ | $-1$ |
+? A negative number! | A line times itself. In geometry such a line is called exceptional.
+| $x_i\,x_i$ | $1-d_i$ |
+? Usually negative too | A point on five lines gives $-4$.
+!table | Products of points and lines.
+? Choose two flats | The sum rule is checked for you.
+:: Lemma 5 (The table is consistent) | paper: Proposition 5.10 for rank 3 | status: full
+? The balance rule holds | So $\deg$ exists in rank 3.
+With these values the product of $\sum_{F\ni i}x_F$ with any variable does not depend on $i$. It is 1 for each point and 0 for each line.
+? So $\alpha x_j=1$ and $\alpha x_L=0$ | We leave out the word $\deg$ in this section.
+::
+:: Proof | status: full
+? Four small checks | Point or line, with $i$ or without $i$.
+Take a point $j\neq i$. The only non-zero products come from lines through $i$ and $j$. There is exactly one, so the sum is 1. For the point $i$ itself we get $(1-d_i)+d_i=1$. Take a line $L$ with $i$ on $L$: the sum is $x_ix_L+x_Lx_L=1-1=0$. If $i$ is not on $L$, no term is left, and the sum is 0.
+? The strange numbers $-1$ and $1-d_i$ | They are forced by exactly these checks.
+::
+:: Theorem 6 (One plus, all others minus) | paper: Theorem 1.4 for rank 3 | status: full
+? The signs of the quadratic form | This is the Hodge–Riemann relation in the smallest case.
+Every sum of variables can be written as $a=s\,\alpha+\sum_Lt_L\,x_L$ with real numbers $s,t_L$, and then $a\cdot a=s^2-\sum_Lt_L^2$.
+? Like space and time | In physics the same kind of formula, one plus and several minuses, measures distances in relativity.
+::
+:: Proof | status: full
+? Choose a good basis | $\alpha$ and the lines.
+By the definition of $\alpha$ we have $x_i=\alpha-\sum_{L\ni i}x_L$. So all variables can be written with $\alpha$ and the $x_L$. The products of these are: $\alpha\cdot\alpha=1$ (Lemma 3), $\alpha\cdot x_L=0$ (Lemma 5), $x_L\cdot x_L=-1$, and $x_L\cdot x_{L'}=0$ for different lines.
+? Perpendicular directions | All mixed products vanish.
+::
+:: Lemma 7 (The reversed inequality) | paper: Lemma 9.6 | status: full
+? A form with one plus | The usual inequality of Cauchy and Schwarz is turned round.
+Suppose a quadratic form has only one plus sign, and let $b\cdot b\geq0$. Then $(a\cdot b)^2\geq(a\cdot a)(b\cdot b)$ for all $a$.
+? For the usual length it is $\leq$ | The minus signs turn it round.
+::
+:: Proof | status: full
+? Split $a$ into two parts | One along $b$, one perpendicular to $b$.
+If $b\cdot b=0$, the right side is 0. Otherwise write $a=t\,b+c$ with $t=\frac{a\cdot b}{b\cdot b}$. Then $c\cdot b=0$. If $c\cdot c$ were positive, then $b$ and $c$ would give two perpendicular directions with plus signs. That is impossible. So $c\cdot c\leq0$, and $a\cdot a=t^2(b\cdot b)+c\cdot c\leq t^2(b\cdot b)$. Multiply by $b\cdot b$.
+? Only one direction for plus | A form with one plus cannot be positive on a whole plane.
+::
+!light | One plus and one minus.
+? Move the two arrows | Green region: positive length. The inequality is shown below the picture.
+:: Corollary 8 (Log-concavity in rank 3) | paper: Theorem 9.9 for rank 3 | status: full
+? The first complete result | Without any quoted theorem.
+In rank 3 we have $m_1^2\geq m_0m_2$.
+? In numbers | For the seven points of the Fano plane: $6^2\geq1\cdot8$.
+::
+:: Proof | status: full
+? Calculate three products | $\alpha\cdot\alpha$, $\alpha\cdot\beta$ and $\beta\cdot\beta$.
+Let there be $p$ points. We know $\alpha\cdot\alpha=1=m_0$. By Lemma 5, $\alpha\cdot\beta$ counts the points different from $i$: it is $p-1=m_1$. For $\beta\cdot\beta$ first note $\beta x_j=0$: choose $i=j$, then no flat in the sum $\beta$ contains $j$, and all products with $x_j$ are 0. For a line $L$ choose $i$ on $L$: $\beta x_L$ is the number of other points on $L$, that is, $|L|-1$. So $\beta\cdot\beta=\sum_{L\not\ni i}(|L|-1)$. This number is $m_2$, as we see in the next section for all ranks. It is not negative. So Lemma 7 with $a=\alpha$ and $b=\beta$ gives the claim.
+? Test it for the Fano plane | Seven points and seven lines with three points each. Four lines do not contain $i$. So $\beta\cdot\beta=4\cdot2=8$.
+::
+
+# 5. The numbers are products | For every rank
+? The coefficients are hidden in the ring | As products of $\alpha$ and $\beta$.
+Number the elements of $E$ by $0,1,2,\dots$ Call a chain of flats $F_1\subset F_2\subset\cdots\subset F_k$ **falling** if the smallest elements satisfy $\min F_1>\min F_2>\cdots>\min F_k>0$.
+? The larger the flat, the smaller its least element | And 0 is never contained.
+!falling | The falling chains of a small matroid.
+? Four elements, any three independent | There are three falling chains with ranks 1 and 2, and indeed $m_2=3$.
+:: Lemma 9 (Powers of $\beta$) | paper: Lemma 9.4 | status: full
+? The freedom to choose $i$ | Each time we take the smallest element.
+$\beta^k$ is the sum of the products $x_{F_1}x_{F_2}\cdots x_{F_k}$ over all falling chains with $k$ flats.
+? No powers, no signs | Every falling chain occurs exactly once.
+::
+:: Proof | status: full
+? Step by step | Put a new flat at the small end.
+For $k=1$ choose $i=0$ in the definition of $\beta$. Suppose the claim holds for $k$. Take a falling chain and multiply its product by $\beta$. Choose $i=\min F_1$. Then $\beta$ contains only flats $G$ without the element $i$. The product is 0 unless $G$ is comparable with all flats of the chain. Since $i$ lies in $F_1$ and thus in all flats of the chain, $G$ cannot contain any of them. So $G$ is properly contained in $F_1$. Its smallest element is larger than $i$. So we get exactly the falling chains with one more flat.
+? A chain grows downwards | From $F_1$ to a smaller flat $G$.
+::
+:: Theorem 10 (The coefficients as products) | paper: Lemma 9.3 and Proposition 9.5 | status: full
+? With one quoted fact | Weisner’s theorem from 1935.
+$m_k=\deg(\alpha^{r-k}\beta^k)$ for $k=0,1,\dots,r$. This is also the number of falling chains of flats of rank $1,2,\dots,k$.
+? A number, a product and a counting problem | Three views of the same thing.
+::
+:: Proof | status: full
+? First from product to chains, then from chains to the polynomial | Lemma 3 does the first step.
+Multiply Lemma 9 by $\alpha^{r-k}$ and use Lemma 3: a chain with the ranks $1,\dots,k$ gives 1, all others give 0. So the product counts the falling chains of ranks $1,\dots,k$. For the second step let $k=r$. The last coefficient of $\chi$ is $m_r$, up to sign. By Weisner’s theorem it is the sum of the corresponding numbers for the matroids $F$ over all flats $F$ of rank $r$ that do not contain the element 0. Do the same with $F$ and its smallest element, and so on. This lists exactly the falling chains. For $k\lt r$ one leaves out all flats of rank larger than $k$ and lower than $E$. This gives a new matroid of rank $k+1$. It has the same $m_0,\dots,m_k$ and the same falling chains.
+? Truncation | Cut off the top. The coefficients at the beginning only depend on the flats of small rank.
+::
+
+# 6. The main theorem | Hard Lefschetz and Hodge–Riemann
+? The signs for all ranks | The words come from geometry, the statement does not.
+Now take weights $c_F$ for the flats that satisfy $c_F+c_G>c_{F\cap G}+c_{F\cup G}$ whenever neither of $F,G$ contains the other. (They come from a function on all subsets with $c_\emptyset=c_E=0$.) The element $\ell=\sum_Fc_Fx_F$ is called **ample**.
+? Such weights exist | For example $c_F=|F|\cdot|E\setminus F|$. | In geometry ample elements come from shapes that are strictly convex.
+Let $A^q$ be the space of sums of products of $q$ variables, with the two rules.
+? The degree-$q$ part | $A^0$ and $A^r$ are one-dimensional.
+:: Theorem 11 (Adiprasito, Huh and Katz) | paper: Theorem 1.4 and Theorem 8.8 | status: outline
+? Two statements for $q\leq\frac r2$ | The second one contains the signs.
+(a) *Hard Lefschetz:* multiplication by $\ell^{\,r-2q}$ is a one-to-one map from $A^q$ onto $A^{r-q}$. (b) *Hodge–Riemann:* on the space of all $a$ in $A^q$ with $\ell^{\,r-2q+1}a=0$, the form $(-1)^q\deg(\ell^{\,r-2q}\,a\cdot a)$ is positive for $a\neq0$.
+? For $q=1$ | On all $a$ with $\ell^{r-1}a=0$ the form $\deg(\ell^{r-2}\,a\cdot a)$ is negative.
+::
+:: Theorem 12 (From signs to hills) | paper: Lemmas 9.6, 9.7 and Proposition 9.8 | status: full
+? The way back to our numbers | Given Theorem 11.
+If Theorem 11 holds, then $m_k^2\geq m_{k-1}m_{k+1}$ for all $0\lt k\lt r$, and so the numbers $w_k$ are log-concave.
+? Only $q=0$ and $q=1$ are used | But the proof of Theorem 11 needs all $q$ at the same time.
+::
+:: Proof | status: full
+? The same argument as in rank 3 | With the form $\deg(\ell^{r-2}\,a\cdot b)$.
+By truncation we may assume $k=r-1$. For ample $\ell$ consider the form $(a,b)\mapsto\deg(\ell^{r-2}ab)$ on $A^1$. By Theorem 11 with $q=0$ it is positive at $a=\ell$. With $q=1$ it is negative for all $a\neq0$ that are perpendicular to $\ell$. So it has exactly one plus sign, and Lemma 7 gives $\deg(\ell^{r-2}ab)^2\geq\deg(\ell^{r-2}aa)\deg(\ell^{r-2}bb)$ for $b=\ell$. Now $\beta$ is a limit of ample elements: for each chain of flats choose $i$ in its smallest flat; then $\beta$ is written with non-negative weights that vanish on the chain, and this is the condition for a limit. So we may put $\ell=b=\beta$ and $a=\alpha$. By Theorem 10 the three numbers are $m_{r-1}$, $m_{r-2}$ and $m_r$.
+? $\alpha^2\beta^{r-2}$, $\alpha\beta^{r-1}$, $\beta^r$ | Three neighbouring coefficients. Lemma 2 gives the claim for $w_k$.
+::
+Our program tested the signs for $q=1$ with random ample elements. For the Vámos matroid the space $A^1$ has dimension 70, and we found one plus and 69 minuses.
+? No vectors, no geometry, but the right signs | The same for seven other matroids.
+
+# 7. How the main theorem is proved | Many small steps from a simple ring
+? Add one flat after the other | Start with a ring that everybody understands.
+The authors do not go directly to the ring of the matroid. They build it up. Start with no flats at all: then the ring is that of $1,x,x^2,\dots,x^r$ with $x^{r+1}=0$, and the theorem is obvious. Then add the flats one by one, the large ones first. For each set of flats that is closed upwards there is a ring in between.
+? Large flats first | If a flat belongs to the set, then so do all larger flats.
+!flips | From simple to complicated.
+? One flat at a time | Each step is called a matroidal flip.
+:: Lemma 13 (What a step adds) | paper: Theorems 6.18 and 6.19 | status: outline
+? The new ring is the old one plus some pieces | The pieces come from smaller matroids.
+If a flat $Z$ of rank $s$ is added, then the new ring is the old ring plus $s-1$ copies of the ring of the matroid “$E$ after contracting $Z$”, moved up by $1,2,\dots,s-1$ degrees. In each ring the product pairs $A^q$ and $A^{r-q}$ perfectly.
+? Poincaré duality | Perfect pairing: if $a\neq0$, then there is a $b$ with $\deg(ab)\neq0$.
+::
+**Idea.** The old variables $x_i$ with $i$ in $Z$ become $x_i+x_Z$. The new pieces are $x_Z,x_Z^2,\dots,x_Z^{s-1}$ times products of larger flats. Higher powers of $x_Z$ can be expressed by the others. If one orders everything well, the table of all products has a triangular form with invertible blocks on the diagonal. So the pairing stays perfect.
+? Bookkeeping with blocks | The determinant is the product of the determinants of the blocks, up to a sign.
+The proof of Theorem 11 then goes round in a circle that climbs like a spiral staircase: from small matroids to larger ones, and from few flats to many. Two steps of this staircase can be explained completely.
+? Induction | On the rank and on the number of flats.
+:: Lemma 14 (Signs around each flat give Hard Lefschetz) | paper: Proposition 7.15 | status: full
+? From local to global | The local rings belong to smaller matroids.
+Let $\ell=\sum_ec_ex_e$ with all $c_e>0$. For each variable $x_e$ let $A_e$ be the ring $A$ after dividing out everything that is killed by $x_e$, with $\deg_e(a)=\deg(x_ea)$. If Hodge–Riemann holds in all rings $A_e$ (with $\ell$, and with $r-1$ in place of $r$), then Hard Lefschetz holds in $A$.
+? What does $A_e$ look like? | It is the ring of the flats that are comparable with $e$: a product of at most two smaller rings.
+::
+:: Proof | status: full
+? A sum of non-negative numbers that is 0 | The same trick as so often.
+Let $q\lt\frac r2$ (for $q=\frac r2$ there is nothing to show), and let $\ell^{r-2q}a=0$ for an $a$ in $A^q$. We show $a=0$. In each ring $A_e$ we have $\ell^{(r-1)-2q+1}a=0$. So Hodge–Riemann says that $(-1)^q\deg_e(\ell^{r-1-2q}a\cdot a)\geq0$, with equality only if $a=0$ in $A_e$. Add these numbers with the weights $c_e$:
+? Use $\ell=\sum c_ex_e$ | The sum over $e$ puts $\ell$ together again.
+$$\sum_ec_e\,(-1)^q\deg(x_e\,\ell^{r-1-2q}a\cdot a)=(-1)^q\deg(\ell^{r-2q}a\cdot a)=0.$$
+? The right side is 0 | Because $\ell^{r-2q}a=0$.
+So all terms are 0, and $a=0$ in each $A_e$. That means $x_ea=0$ for all $e$. By Poincaré duality $a=0$, because every product of degree $r-q>0$ contains some $x_e$. So the map is one-to-one. Since $A^q$ and $A^{r-q}$ have the same dimension, it is also onto.
+? Positive terms cannot cancel | Compare the proof for graphs without claws in Problem 23.
+::
+:: Lemma 15 (Signs cannot change on the way) | paper: Proposition 7.16 | status: full
+? Test one ample element, get all | The ample elements form a connected region.
+Suppose Hard Lefschetz holds for all ample elements. If Hodge–Riemann holds for one ample element, then it holds for all.
+? A continuity argument | A number that is never 0 cannot change its sign.
+::
+:: Proof | status: full
+? Walk from $\ell_0$ to $\ell_1$ | On a straight line.
+Let $\ell_t=(1-t)\ell_0+t\ell_1$. All these elements are ample. The forms $(-1)^q\deg(\ell_t^{\,r-2q}ab)$ on $A^q$ change continuously with $t$. By Hard Lefschetz and Poincaré duality none of them has the eigenvalue 0. So the numbers of positive and of negative eigenvalues stay the same. These numbers decide whether Hodge–Riemann holds, because by Hard Lefschetz $A^q$ splits into perpendicular parts of known dimensions: the part with $\ell_t^{r-2q+1}a=0$, then $\ell_t$ times the same part of $A^{q-1}$, and so on.
+? Count plus and minus | If the total is right in all degrees, then every part has the right sign.
+::
+!walk | Eigenvalues on the way.
+? None of them may cross zero | So the number of plus signs stays the same.
+**What remains** is to find one ample element with the right signs after each step. Take $\ell$ from the old ring and subtract a very small multiple $t\,x_Z$. After a clever rescaling the form tends for $t\to0$ to a sum of two forms: that of the old ring and that of the new pieces. Both have the right signs by induction, and for small $t$ the signs are the same as in the limit. The new pieces are products of two rings, and one shows that a product of two rings with the right signs has the right signs.
+? This is Section 8 of the paper | The rescaling makes the unwanted blocks of the table disappear in the limit.
+
+# 8. Independent sets and forests | The second sequence
+? One more element | Then the numbers $f_k$ appear as coefficients $m_k$.
+:: Theorem 16 (Brylawski’s trick) | paper: proof of Theorem 9.9 | status: full
+? A new matroid $M'$ | With one more element $e$ and rank one larger.
+Let $M$ be a matroid of rank $s$ on $E$. On $E\cup\{e\}$ call a set $S\cup\{e\}$ independent if $S$ is independent in $M$, and a set $S\subseteq E$ independent if one can remove at most one element so that the rest is independent in $M$. This is a matroid $M'$, and $m_k(M')=f_k(M)$ for $k=0,\dots,s$.
+? So the log-concavity of the $m_k$ gives that of the $f_k$ | Matthias Lenz pointed this out for the conjecture.
+::
+:: Proof | status: full
+? Broken circuits | We quote Whitney’s classical theorem.
+A *circuit* is a dependent set all of whose proper subsets are independent. Order the elements and remove the smallest element from each circuit: these are the broken circuits. Whitney’s theorem says that $w_k$ is the number of sets with $k$ elements that contain no broken circuit. If $e$ is the smallest element of all, then $e$ is in no broken circuit, so one may add or remove $e$ freely, and $m_k(M')$ is the number of such sets with $k$ elements that do not contain $e$.
+? Half of the sets | This is the division by $\lambda-1$.
+Let $S\subseteq E$. If $S$ is dependent in $M$, it contains a circuit $D$ of $M$. Then $D\cup\{e\}$ is a circuit of $M'$, and $D$ is its broken circuit. So $S$ is not counted. If $S$ is independent in $M$, suppose it contains a broken circuit $C\setminus\{c\}$ of $M'$. If $c=e$, then $C\subseteq S\cup\{e\}$ would be independent in $M'$, a contradiction. If $c\neq e$, then $C$ does not contain $e$, and after removing the one element $c$ it is independent in $M$. So $C$ is independent in $M'$, again a contradiction. Hence exactly the independent sets of $M$ are counted.
+? That $M'$ is a matroid | It is the dual of the free extension of the dual matroid. One can also check the three rules.
+::
+For a network the independent sets are the forests. So the numbers of forests with $0,1,2,\dots$ lines have one peak. For the complete network with four points they are $1,6,15,16$.
+? Try the forest activity | It lists the forests of small networks.
+The same holds for the *chromatic polynomial*: its coefficients are log-concave too, because it equals $\chi$ times a power of $\lambda$. Ronald Read had asked for a single peak in 1968. June Huh proved this case first, in 2012, with algebraic geometry.
+? Colouring maps and timetables | $w_k$ are the coefficients, up to sign.
+
+# 9. Looking back | Geometry without a space
+? The surprising message | Theorems about spaces can hold where there is no space.
+If a matroid comes from vectors over the complex numbers, then the ring $A$ is the cohomology ring of a real geometric object, and Theorem 11 is a classical theorem of William Hodge. But for most matroids there is no such object. The authors showed that the theorem is still true, because its proof can be carried by the combinatorics alone.
+? A house without ground | The laws of the building hold although nobody can show the building.
+Since then shorter proofs of the inequalities have been found, for example with *Lorentzian polynomials* by Petter Brändén and June Huh and with *completely log-concave polynomials* by Nima Anari and others. They show even stronger inequalities. Richard Stanley had asked a third question: are the numbers of flats of each rank also log-concave? In 2026 the answer turned out to be no.
+? Read on | The page on Problem 25B explains these counterexamples.
+**In your own words.** Give every flat a variable, invent the right multiplication, and count plus and minus signs. Then an inequality about numbers becomes a statement about the shape of a quadratic form. Ideas of this kind are now used in computer science, for example to sample random networks quickly.
+? Try it | Take five points in the plane, no three on a line. Then $p=5$, all lines have two points, and $\beta\cdot\beta$ is the number of lines that miss a given point. How many are there? Check $m_1^2\geq m_0m_2$. (Answer: 6, and $16\geq6$.)
