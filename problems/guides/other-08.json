@@ -3,202 +3,1354 @@
   "by": "Jaan Allikvere · arXiv preprint, version 2 · 2026",
   "href": "https://arxiv.org/abs/2609.02604v2",
   "intro": "Could a runner always have company nearby? Allikvere argues that a counterexample would need a product of speeds that is both very small and divisible by too many primes. The paper reports computer-assisted proofs for fourteen and fifteen runners. The general conjecture remains open.",
-  "scope": "How lattice bounds and prime divisors rule out two sizes of counterexample",
+  "scope": "Explore the lattice estimates, prime sieve and calculations for both runner counts.",
   "gloss": [
     [
+      "\\lVert x\\rVert",
+      "Distance to the nearest integer, except when a subscript specifies a vector norm.",
+      "r2-1"
+    ],
+    [
       "k",
-      "Number of moving runners after one is held fixed.",
-      "s1-2"
+      "Number of moving speeds, one fewer than the total runner count.",
+      "r2-2"
     ],
     [
       "v_i",
-      "A positive integer speed in the reduced problem.",
-      "s1-2"
-    ],
-    [
-      "\\lVert x\\rVert",
-      "Distance from x to the nearest integer.",
-      "s1-2"
+      "The nonzero integer relative speed of runner $i$.",
+      "r2-2"
     ],
     [
       "p",
-      "A prime used to classify speeds by their remainders.",
-      "s2-3"
-    ],
-    [
-      "\\ell",
-      "Refinement level of the time grid.",
-      "s3-3"
-    ],
-    [
-      "P",
-      "Our shorthand for the product of the moving speeds.",
-      "s2-2"
+      "A prime tested for compulsory divisibility of the speed product.",
+      "r2-7"
     ],
     [
       "\\log",
-      "Natural logarithm, which turns multiplication into addition.",
-      "s4-3"
+      "Natural logarithm. Applying it to a product gives a sum.",
+      "r2-11"
+    ],
+    [
+      "\\mathbb Z_{p,\\ell}",
+      "Residues modulo $p\\ell$ excluding multiples of $p$.",
+      "r3-1"
+    ],
+    [
+      "\\ell",
+      "The level controlling the modulus $p\\ell$ and the time-grid spacing $1/(p\\ell)$.",
+      "r3-1"
+    ],
+    [
+      "I(k,p,\\ell)",
+      "Tuples passing neither elimination test at the specified level.",
+      "r3-3"
+    ],
+    [
+      "J(k,p)",
+      "First-level tuples that have an improper lift at every level.",
+      "r3-4"
+    ],
+    [
+      "F_\\ell(r)",
+      "Improper tuples at level $\\ell$ reducing to $r$ modulo $p$.",
+      "r3-7"
+    ],
+    [
+      "S",
+      "Sum of all positive speeds.",
+      "r4-1"
+    ],
+    [
+      "u_i",
+      "Speed divided by the largest speed in Section 3.",
+      "r4-1"
+    ],
+    [
+      "\\Lambda",
+      "The integer lattice after projection onto the space perpendicular to the speed vector.",
+      "r4-2"
+    ],
+    [
+      "P",
+      "Orthogonal projection onto the hyperplane perpendicular to the speed vector in Section 3.",
+      "r4-2"
+    ],
+    [
+      "H",
+      "The perpendicular hyperplane in Section 3.1. The letter is reused for a scalar function in Section 3.5.",
+      "r4-2"
+    ],
+    [
+      "D,E",
+      "The projected cube and the ellipsoid contained in it.",
+      "r4-3"
+    ],
+    [
+      "F_n,R_n",
+      "The volume factor and the scale-free shape factor.",
+      "r4-4"
+    ],
+    [
+      "t_i",
+      "Squared length of the $i$th orthogonalised basis vector in the ellipsoid norm.",
+      "r7-1"
+    ],
+    [
+      "B_r",
+      "Strict lower bound for the sum of the first $r$ squared perpendicular lengths.",
+      "r7-2"
+    ],
+    [
+      "c_i",
+      "Increase $B_i-B_{i-1}$ in the prefix bound.",
+      "r8-2"
+    ],
+    [
+      "A_n",
+      "The reciprocal square root of the product of the $c_i$.",
+      "r10-1"
+    ],
+    [
+      "d_p(x)",
+      "Minimum distance in residue steps from $x$ to zero modulo $p$.",
+      "r12-1"
+    ],
+    [
+      "\\tau_k(p)",
+      "Smallest number of folded speed classes covering every folded time class.",
+      "r12-3"
+    ],
+    [
+      "q_s",
+      "Guaranteed number of privately covered times for some class in a cover of size at most $s$.",
+      "r13-3"
+    ],
+    [
+      "\\mathcal P_{13}",
+      "The 61 primes used with the flag bound for thirteen moving speeds.",
+      "r17-2"
+    ],
+    [
+      "\\mathcal P_{14}",
+      "The 71 primes used with the forced divisor for fourteen moving speeds.",
+      "r17-4"
     ]
   ],
-  "sections": [
-    {
-      "title": "Fix one runner",
-      "ref": "§1 · Theorem 1.1",
-      "summary": "The paper uses the integer-speed formulation of the conjecture. Its parameter counts only the moving runners, so the two cases in the title become 13 and 14.",
-      "parts": [
-        {
-          "kind": "Definition",
-          "text": "Move with the runner of interest. The other runners now travel at speeds relative to that runner. Reversing any of their directions preserves distance from the origin.",
-          "head": "Stay beside one runner",
-          "say": "If our runner travels at speed 5 and another at speed 3, their relative speed is $-2$. On a unit circle, moving $-2t$ laps or $2t$ laps leaves the same shortest distance back to the start.",
-          "why": "In the reduced problem we can work with positive speeds. We can choose a different reference runner and a different time for each question."
-        },
-        {
-          "kind": "Formula",
-          "text": "For $k$ moving speeds a witness is a time $t$ satisfying $$\\lVert tv_i\\rVert\\geq\\frac1{k+1}\\quad(1\\leq i\\leq k).$$",
-          "head": "Exactly on the boundary counts",
-          "say": "With speeds $1,2,3$ the target is a quarter of the track. At $t=1/4$ the three distances are $1/4,1/2,1/4$, so all three pass.",
-          "why": "The strict test for failure matters in the computer search. Rejecting a runner at exactly the threshold would change the problem."
-        },
-        {
-          "kind": "Reduction",
-          "text": "Assuming the smaller cases, it suffices to rule out counterexamples with distinct positive integer speeds having greatest common divisor one.",
-          "head": "Remove duplicates and common factors",
-          "say": "Two equal distances coming from the same speed impose just one requirement. Fewer distinct speeds give a stronger guarantee by the smaller case. Dividing all speeds by the same factor changes the time scale and leaves the possible configurations unchanged.",
-          "why": "A tuple with no common factor is called primitive. The geometric bound in the paper is for these normalised counterexamples."
-        }
-      ]
-    },
-    {
-      "title": "Force prime factors",
-      "ref": "§2 and Lemma 3.10",
-      "summary": "A failed trial time tells us something about the speeds. Small denominators force divisibility directly. Larger primes require a systematic search over residue classes.",
-      "parts": [
-        {
-          "kind": "Proof step",
-          "text": "Take $2\\leq d\\leq k+1$ and try $t=1/d$. If no speed is divisible by $d$, every distance is at least $1/d$.",
-          "head": "A one-line divisibility test",
-          "say": "The fractional parts are multiples of $1/d$. The closest nonzero possibilities to the start are $1/d$ and $(d-1)/d$ of a lap. Either is far enough. Thus a counterexample must include at least one speed divisible by $d$.",
-          "why": "The same speed may handle several values of $d$. We can require their least common multiple to divide the product without counting any prime power twice."
-        },
-        {
-          "kind": "Example",
-          "text": "Writing $P=\\prod_i v_i$, a fifteen-runner counterexample would have to satisfy $$\\operatorname{lcm}(2,3,\\ldots,15)=360360\\mid P.$$",
-          "head": "Build the compulsory divisor",
-          "say": "The highest powers of the relevant primes up to 15 are $8,9,5,7,11,13$. They are pairwise coprime, so their product divides $P$.",
-          "why": "This gives a head start. The larger prime factors found in the search will all be coprime to 360360."
-        },
-        {
-          "kind": "Proof step",
-          "text": "To force a larger prime $p$ into $P$, suppose every speed has nonzero remainder modulo $p$. At times $a/p$, these remainders determine all positions.",
-          "head": "Replace infinitely many speeds by finitely many cases",
-          "say": "Changing a speed by $p$ changes its travelled distance at time $a/p$ by exactly $a$ laps. So one good time on the grid works for the whole class of tuples with the same remainders.",
-          "why": "If every possible nonzero remainder tuple can be ruled out, some speed in any counterexample must be a multiple of $p$."
-        }
-      ]
-    },
-    {
-      "title": "Search finer grids",
-      "ref": "§4 · Propositions 4.2, 4.4 and 4.7",
-      "summary": "Some tuples block every time on the first grid. The proof keeps those tuples and refines the grid, tracking every way their remainders can change.",
-      "parts": [
-        {
-          "kind": "Example",
-          "text": "For a grid with denominator $q$, let $r$ be the remainder of $av_i$ modulo $q$. A speed blocks $a/q$ precisely when $$(k+1)\\min(r,q-r)\\lt q.$$",
-          "head": "Try a grid that misses the answer",
-          "say": "Take speeds $1,2,3$ and start with $q=5$. Every grid point fails. Doubling the denominator once still misses a quarter of a lap. Doubling again includes $5/20$, a witness.",
-          "why": "The example tests a single tuple. A proof by exhaustion must also examine the other possible lifts of its remainders.",
-          "viz": true
-        },
-        {
-          "kind": "Algorithm",
-          "text": "At level one a surviving tuple must cover every tested time with at least one blocking speed. The search separates covers needing all $k$ classes from those with a smaller cover.",
-          "head": "Start with the hardest time to block",
-          "say": "For an uncovered time, list the available speed classes that could block it. Choose a time with the fewest options and try each option. A candidate cover cannot avoid making one of those choices.",
-          "why": "Proposition 4.2 proves that branching and removing equivalent cases leave a representative of every required class."
-        },
-        {
-          "kind": "Algorithm",
-          "text": "Each refinement level $\\ell$ doubles the denominator. A remainder $r$ modulo $q$ has precisely two lifts modulo $2q$, namely $r$ and $r+q$.",
-          "head": "Why discarded cases stay discarded",
-          "say": "A witness at $a/q$ is still available at $2a/(2q)$. This lets the search focus on the remaining cases as it doubles the level through 32. Further checks use grids adapted to 14 or 15 runners.",
-          "why": "The proof needs completeness at every refinement. Finding examples of successful lifts alone would leave a gap."
-        },
-        {
-          "kind": "Proof step",
-          "text": "A second test shifts time by $j/d$ when many speeds are divisible by $d$. Those runners stay put, while the others move.",
-          "head": "Two exceptions and three possible shifts",
-          "say": "For fifteen runners, suppose twelve moving speeds are multiples of three. The smaller cases give a time good for these twelve. Each of the two exceptional runners visits three evenly spaced positions under the three shifts. At most one falls inside the forbidden arc of length $2/15$.",
-          "why": "The two exceptions can forbid at most two of the three shifts. Lemma 4.6 uses this idea to clear cases that survived the grid test."
-        }
-      ]
-    },
-    {
-      "title": "Bound the product",
-      "ref": "§3 · Proposition 3.4 and Theorem 3.8",
-      "summary": "The geometric part of the argument gives an independent upper bound on the product. It controls the rounding error in several dimensions at once.",
-      "parts": [
-        {
-          "kind": "Idea",
-          "text": "In $k$ dimensions the motion follows the line $t(v_1,\\ldots,v_k)$. Shifting a point by an integer vector leaves all its lap positions unchanged.",
-          "head": "Looking across the direction of travel",
-          "say": "Project the integer grid onto the space perpendicular to the line. The projected points form a lattice. The spacing of this lattice measures how closely the motion can approach a desired configuration after whole laps are ignored.",
-          "why": "The proof turns a statement about continuous time into a restriction on the geometry of this lattice."
-        },
-        {
-          "kind": "Proof step",
-          "text": "For a suitable lattice basis, take its first $r$ new perpendicular directions. Their squared lengths in the paper’s chosen metric must sum to more than $$\\left(\\frac{2r}{(k+1)(k+1-r)}\\right)^2.$$",
-          "head": "A small rounding error would give a witness",
-          "say": "The smaller cases give a point in an enlarged space with distances at least $1/(k+1-r)$. The spare distance above $1/(k+1)$ is $r/((k+1)(k+1-r))$. Rounding each new coordinate costs at most half a step. If the squared lengths were too small, the combined error would fit inside that allowance.",
-          "why": "Proposition 3.4 uses the adapted ellipsoid to control every coordinate of the error. It gets a separate inequality for each initial segment of the basis."
-        },
-        {
-          "kind": "Result",
-          "text": "Combining those inequalities with bounds on successive basis lengths and on the lattice volume gives $\\log P\\lt341.031991$ for $k=13$ and $\\log P\\lt414.7794$ for $k=14$.",
-          "head": "Where the numerical ceilings come from",
-          "say": "The product of perpendicular lengths measures a fundamental volume of the lattice. Lemmas 3.5–3.7 constrain that product. Theorem 3.8 then uses the relation between this volume and the speed vector to bound the geometric mean of the speeds.",
-          "why": "This is the point where the geometric half and the search half can be compared in the same units."
-        }
-      ]
-    },
-    {
-      "title": "Two contradictions",
-      "ref": "§§5–6 · Equations (9) and (10)",
-      "summary": "Different primes contribute independent factors. Taking natural logarithms lets the author add their contributions and compare them with the two ceilings.",
-      "parts": [
-        {
-          "kind": "Calculation",
-          "text": "For fourteen runners the selected 61 primes give $\\log P\\gt353.7725$, already above $341.031991$.",
-          "head": "Finish the first case",
-          "say": "If every one of these primes divides $P$, their product divides $P$ too. Its logarithm alone is more than 12 units above the ceiling. Both bounds cannot hold.",
-          "why": "The fourteen-runner conclusion becomes one of the smaller cases needed for fifteen runners."
-        },
-        {
-          "kind": "Calculation",
-          "text": "For fifteen runners the 71 primes and the compulsory factor give $$\\log P\\gt408.8233+12.7948=421.6181.$$",
-          "head": "The small divisors make the difference",
-          "say": "The prime sum by itself falls short of 414.7794. Adding the logarithm of 360360 is legitimate because the additional primes are all larger than 13. Now the lower bound exceeds the upper bound.",
-          "why": "This contradiction completes the paper’s argument for the second case."
-        },
-        {
-          "kind": "Limitation",
-          "text": "The result depends on exhaustive searches and their archived certificates. The paper reports checks on the computations and identifies independent formal verification as outstanding.",
-          "head": "What the evidence covers",
-          "say": "Section 6 describes recounts and repeat runs. The catalogue links separate Lean work on small cases, sieve calculations and restricted speeds. Those links do not certify the full searches in this paper.",
-          "why": "The argument addresses two fixed runner counts. The unrestricted conjecture still needs a proof."
-        }
-      ]
-    }
-  ],
   "related": [
-    [
-      "Full text (PDF)",
-      "https://arxiv.org/pdf/2609.02604v2"
-    ],
     [
       "Silver’s later computer-assisted work",
       "https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20"
     ]
-  ]
+  ],
+  "pdf": "https://arxiv.org/pdf/2609.02604v2",
+  "edition": "arXiv 2609.02604v2",
+  "pages": 15,
+  "sections": [
+    {
+      "page": 1,
+      "title": "Abstract",
+      "summary": "A hypothetical failure would force the same integer to be small by geometry and enormous by divisibility. The paper develops both estimates and checks where they cross.",
+      "parts": [
+        {
+          "page": 1,
+          "kind": "Result",
+          "head": "Two more runner counts",
+          "text": "Allikvere reports a computer-assisted proof of the Lonely Runner Conjecture for fourteen and fifteen runners, using smaller cases as input.",
+          "say": "The proof is by contradiction. Instead of finding an individual time for every list of speeds, it argues that a list with no successful time cannot exist."
+        },
+        {
+          "page": 1,
+          "kind": "Method",
+          "head": "Reduce the computational target",
+          "text": "A sequence of lattice inequalities lowers the logarithmic threshold for fifteen runners from about $810$ to $415$. Two modular searches and different final tests supply the required primes.",
+          "say": "A prime certified by the search contributes its logarithm towards the target. Lowering that target cuts out many of the most expensive large-prime calculations.",
+          "viz": "targets"
+        }
+      ]
+    },
+    {
+      "page": 1,
+      "title": "1. Introduction",
+      "summary": "Freeze one runner, reinterpret the track as arithmetic modulo one, then ask what a failed speed list would have to look like.",
+      "parts": [
+        {
+          "page": 1,
+          "kind": "Definition",
+          "head": "Distance around a lap",
+          "text": "For any real $x$, let $\\|x\\|=\\min_{a\\in\\mathbb Z}|x-a|$. A position on a unit track is measured modulo one.",
+          "say": "At $x=2.9$ laps the runner is $0.1$ lap short of the start. Taking the nearer integer handles both directions around the track.",
+          "viz": "track"
+        },
+        {
+          "page": 1,
+          "kind": "Equation (1)",
+          "head": "The simultaneous target",
+          "text": "$\\operatorname{LRC}(k)$ asks whether every tuple of nonzero integer speeds admits a time $t$ satisfying $$\\|tv_i\\|\\ge\\frac1{k+1}\\qquad(1\\le i\\le k).$$",
+          "say": "The same time must work for every moving runner. Equality at a boundary counts as success, which matters when the best possible separation is exactly the target.",
+          "why": "The weak inequality determines which time classes count as blocked in the computer search.",
+          "viz": "track"
+        },
+        {
+          "page": 1,
+          "kind": "Reduction",
+          "head": "Count the stationary runner",
+          "text": "The parameter $k$ counts moving speeds after one runner has been made stationary. Changing a speed’s sign preserves the distance, so positive speeds suffice.",
+          "say": "Subtracting the chosen runner’s speed from every speed puts that runner at rest. Four people become three relative speeds, as in the example.",
+          "viz": "example"
+        },
+        {
+          "page": 1,
+          "kind": "Terminology",
+          "head": "What is a witness?",
+          "text": "A list satisfying (1) has the LR property. A successful time is its witness.",
+          "say": "The example lets you search a finite time grid. Failing on a particular grid still leaves all other real times to consider.",
+          "viz": "example"
+        },
+        {
+          "page": 1,
+          "kind": "Earlier results",
+          "head": "The induction inputs",
+          "text": "Wills’s 1960s work began this line of study. The paper draws on Rosenfeld for $k=7,8$, Trakulthongchai for $k=8,9$, and Sungkawichai and Trakulthongchai for $10\\le k\\le12$.",
+          "say": "The lattice part repeatedly asks for a time that handles fewer speeds. The earlier cases also let the proof discard tuples containing duplicate speeds."
+        },
+        {
+          "page": 1,
+          "kind": "Theorem 1.1",
+          "head": "Translate the title",
+          "text": "The two targets are $\\operatorname{LRC}(13)$ and $\\operatorname{LRC}(14)$, giving fourteen and fifteen runners in total.",
+          "say": "First prove the case with thirteen moving speeds. It then becomes a lower-dimensional input for the next case."
+        },
+        {
+          "page": 1,
+          "kind": "Strategy",
+          "head": "Make many primes compulsory",
+          "text": "Bound the product of speeds in a primitive counterexample. Independently show that for each tested prime $p$ some speed must be divisible by $p$.",
+          "say": "Distinct primes are coprime. If $3,5,7$ must all divide an integer, it is at least $105$, even if they divide different factors of that integer.",
+          "viz": "primes"
+        },
+        {
+          "page": 1,
+          "kind": "Computational cost",
+          "head": "Why brute force stalls",
+          "text": "With $k=13$ and $p=199$ the normalised first-level search already has $\\binom{110}{12}=3\\,517\\,322\\,746\\,798\\,575$ candidates. For $k=14$ the old target would need primes approaching 970.",
+          "say": "The measured generation cost grew roughly like $p^6$. Doubling the prime would multiply that cost by about 64. Better bounds and more selective enumeration both matter."
+        },
+        {
+          "page": 2,
+          "kind": "Earlier bound",
+          "head": "From a sum to a product",
+          "text": "For $n$ moving speeds the earlier estimate is $\\sum_i v_i\\lt\\binom{n+1}{2}^{n-1}$. AM–GM then gives $$\\prod_i v_i\\lt\\left(\\frac{\\binom{n+1}{2}^{n-1}}n\\right)^n.$$",
+          "say": "If only the sum is known, equal speeds give the largest possible product. The new method retains information on the shape of the tuple instead of discarding it at this step."
+        },
+        {
+          "page": 2,
+          "kind": "Improvement",
+          "head": "Use every initial segment",
+          "text": "Apply lower-dimensional runner results to all $n-1$ prefixes of a reduced lattice basis. An adapted norm gives the precise covolume needed to bound the product.",
+          "say": "A prefix means the first vector, then the first two, and so on. Checking every prefix prevents the early vectors from being collectively too short.",
+          "viz": "prefix"
+        },
+        {
+          "page": 2,
+          "kind": "Table 1",
+          "head": "Compare the logarithmic ceilings",
+          "text": "The columns use natural logarithms before applying the forced divisor. {{Moving speeds|Earlier bound|Successive minima|Flag bound;;13|670.35|470.18|341.03;;14|810.07|570.46|414.78}}",
+          "say": "The middle column shows the gain from prefix estimates alone. Using orthogonal lengths and a speed-dependent ellipsoid gives another substantial improvement.",
+          "viz": "targets"
+        },
+        {
+          "page": 2,
+          "kind": "Prime budget",
+          "head": "Two reductions in cost",
+          "text": "For thirteen speeds the new argument needs only 61 of the 111 primes already checked. For fourteen speeds the factor $360360$ lowers the additional logarithmic target to $401.9846$.",
+          "say": "The factor comes from testing simple times $1/d$. Its logarithm is already earned before any of the large-prime searches begin.",
+          "why": "The two calculations have different targets because the proof for fifteen runners explicitly credits a separate forced factor.",
+          "viz": "divisor"
+        },
+        {
+          "page": 2,
+          "kind": "Search design",
+          "head": "What replaces the earlier finish?",
+          "text": "The first level separates indispensable covers from extensions of smaller covers. Binary lifts follow. Composite levels 14 and 15 require a direct search in one case and factorisation plus shifts in the other.",
+          "say": "The earlier polynomial argument relied on arithmetic that does not immediately carry over to these composite final levels. Sections 4.3 and 4.4 treat them separately."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": "2. Proof strategy and the prime-divisibility criterion",
+      "summary": "Fix a prime. To force it into the speed product, eliminate every possible tuple in which none of the speeds is a multiple of that prime.",
+      "parts": [
+        {
+          "page": 2,
+          "kind": "Notation",
+          "head": "Two scales in the modulus",
+          "text": "For a prime $p$ and a positive level $\\ell$ take $\\mathbb Z_{p,\\ell}=\\mathbb Z_{p\\ell}\\setminus p\\mathbb Z_\\ell$. Every coordinate lies outside the multiples of $p$.",
+          "say": "At $p=5$ and level two the allowed residues modulo ten are $1,2,3,4,6,7,8,9$. The extra digit distinguishes speeds agreeing only modulo five.",
+          "viz": "lifts"
+        },
+        {
+          "page": 3,
+          "kind": "Definition 2.1(a)",
+          "head": "A common divisor after one deletion",
+          "text": "A tuple is $(k,p,\\ell)$-proper if for some index $i$, $\\gcd(\\ell,v_j:j\\ne i)\\gt1$, or if the witness test in part (b) holds.",
+          "say": "A divisor common to all except possibly one speed allows a time shift that holds all the divisible runners still. The remaining runner can move out of danger.",
+          "viz": "shift"
+        },
+        {
+          "page": 3,
+          "kind": "Definition 2.1(b)",
+          "head": "A time on the grid",
+          "text": "The other test is (1) at some $t\\in (p\\ell)^{-1}\\mathbb Z$. Write $I(k,p,\\ell)$ for tuples failing both tests.",
+          "say": "Adding a multiple of $p\\ell$ to a speed changes its position at this time by a whole number of laps. A grid witness is therefore valid throughout the residue class.",
+          "viz": "example"
+        },
+        {
+          "page": 3,
+          "kind": "Definition 2.1",
+          "head": "Eventually proper",
+          "text": "A base tuple $r$ is eventually proper if some level has no improper lift of it. The exceptions form $J(k,p)$.",
+          "say": "Success survives at multiples of the level. If each first-level tuple has a successful level, a common multiple of their finitely many levels works for all. This explains the equivalence with emptiness of some $I(k,p,\\ell)$."
+        },
+        {
+          "page": 3,
+          "kind": "Symmetry",
+          "head": "Which tuples share a fate?",
+          "text": "Permuting coordinates, reversing individual signs and multiplying by a unit modulo $p$ preserve eventual properness.",
+          "say": "Permutations only relabel runners. Reversing direction leaves distance unchanged. A unit permutes the available modular time classes, and Remark 2.3 handles the finer levels."
+        },
+        {
+          "page": 3,
+          "kind": "Construction",
+          "head": "List all children",
+          "text": "Lifting from $\\ell$ to $c\\ell$ gives $w_i=v_i+a_i\\ell p$ with $0\\le a_i\\lt c$. There are $c^k$ possibilities.",
+          "say": "Each coordinate has its own new digit. Doubling a level with two coordinates produces four children, since each coordinate can independently keep or add the previous modulus.",
+          "viz": "lifts"
+        },
+        {
+          "page": 3,
+          "kind": "Induction",
+          "head": "Never discard a bad child",
+          "text": "Set $F_\\ell(r)=\\{w\\in I(k,p,\\ell):w\\equiv r\\pmod p\\}$. Generate all children of this set, then remove exactly the proper ones to get $F_{c\\ell}(r)$.",
+          "say": "A proper parent passes its witness or its divisor to every child. Hence no improper child could have come from a previously discarded parent.",
+          "why": "Completeness matters here. Losing even one untested improper descendant could make the claim that a prime is compulsory invalid.",
+          "viz": "lifts"
+        },
+        {
+          "page": 3,
+          "kind": "Lemma 2.2(i)",
+          "head": "When the last fibre disappears",
+          "text": "Assume $k\\ge3$, all smaller runner cases, and a primitive counterexample with distinct positive speeds. If $J(k,p)=\\varnothing$, then $p\\mid\\prod_i v_i$.",
+          "say": "Primitive means the common gcd of all speeds is one. If none were divisible by $p$, reducing them would produce a base tuple that eventually passes one of the two tests."
+        },
+        {
+          "page": 3,
+          "kind": "Lemma 2.2(ii)",
+          "head": "A third way to eliminate a class",
+          "text": "It also suffices if every remaining base tuple has a level where each lift is proper or all distinct positive integer representatives of its residue class satisfy (1).",
+          "say": "A proof for an entire residue class can succeed even when the particular time grid has no witness. This flexibility will matter for fifteen runners.",
+          "why": "The final shift argument will prove success for every integer representative without necessarily exhibiting a common grid witness."
+        },
+        {
+          "page": 3,
+          "kind": "Proof",
+          "head": "Transfer a grid witness",
+          "text": "Suppose $p$ divides no speed. Reduce the counterexample to a lift $w$ modulo $p\\ell$. If $t=a/(p\\ell)$ is a witness for $w$, then $t(v_i-w_i)\\in\\mathbb Z$ for every $i$.",
+          "say": "The fractional part of each position is unchanged. The same time works for the supposed counterexample, a contradiction."
+        },
+        {
+          "page": 3,
+          "kind": "Proof",
+          "head": "Hold the divisible speeds still",
+          "text": "If $g=\\gcd(\\ell,w_j:j\\ne i)\\gt1$, then $g$ divides the other speeds and cannot divide $v_i$ by primitivity. The lower cases give $t_0$ separating the others by at least $1/k$.",
+          "say": "At each $t_0+q/g$ the divisible speeds advance a whole number of laps. Their successful distances remain exactly the same.",
+          "viz": "shift"
+        },
+        {
+          "page": 3,
+          "kind": "Proof",
+          "head": "The exceptional speed escapes",
+          "text": "The remaining coordinate visits $g'=g/\\gcd(g,v_i)\\ge2$ equally spaced points. They require a closed arc of length at least $1-1/g'\\ge1/2$, while the bad open arc has length $2/(k+1)\\le1/2$.",
+          "say": "Even if both lengths equal one half, the endpoints of the bad arc are allowed. Thus at least one of the shifted times works for all speeds."
+        },
+        {
+          "page": 3,
+          "kind": "Proof",
+          "head": "Finish the alternatives",
+          "text": "In part (ii) the additional hypothesis applies directly to the original positive, distinct tuple. Each alternative contradicts failure of (1).",
+          "say": "Hence some speed must contain the prime. The proof will use the stronger alternative only for the harder set of primes in the fifteen-runner calculation."
+        },
+        {
+          "page": 3,
+          "kind": "Remark 2.3",
+          "head": "Normalise the unit orbit",
+          "text": "Here $p\\gt15$ and $\\gcd(p,\\ell)=1$. Given $v\\equiv ar\\pmod p$, choose $b\\gt0$ with $b\\equiv a^{-1}\\pmod p$ and $b\\equiv1\\pmod\\ell$.",
+          "say": "The Chinese remainder theorem solves these simultaneous conditions because the two moduli are coprime. Multiplication by $b$ brings the base tuple back to $r$."
+        },
+        {
+          "page": 4,
+          "kind": "Consequence",
+          "head": "One representative is enough",
+          "text": "The scaled tuple $bv$ remains positive and distinct. It has the same divisibility by factors of $\\ell$, and a witness for $bv$ gives one for $v$ by multiplying the time by $b$.",
+          "say": "Scaling all speeds changes how fast the configuration is traced. It does not change which configurations the runners can reach."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": "3. The lattice flag bound and the forced divisor",
+      "summary": "Consider the line traced by all speeds together. Projecting away this line turns the integer grid into a lower-dimensional lattice whose geometry restricts the possible speeds.",
+      "parts": [
+        {
+          "page": 4,
+          "kind": "Setup",
+          "head": "Normalise twice",
+          "text": "For a primitive positive tuple of length $n$ put $S=\\sum v_i$, $x_i=v_i/S$, $u_i=v_i/\\max_jv_j$, $q_i=1+2u_i-u_i^2$ and $Q=\\operatorname{diag}(q_i)$.",
+          "say": "The $x_i$ sum to one. The $u_i$ instead have largest value one. Writing $q_i=2-(1-u_i)^2$ shows $1\\lt q_i\\le2$."
+        },
+        {
+          "page": 4,
+          "kind": "Projection",
+          "head": "Forget the time direction",
+          "text": "Let $H=v^\\perp$, $P$ the orthogonal projection onto $H$, and $\\Lambda=P\\mathbb Z^n$. Its dimension is $d=n-1$ and its Euclidean covolume is $1/\\|v\\|_2$.",
+          "say": "Projecting two points that differ only by a multiple of $v$ gives the same point. For primitive $v$ the lattice of integer points in $H$ has covolume $\\|v\\|_2$. The projected lattice is its dual.",
+          "viz": "project"
+        },
+        {
+          "page": 4,
+          "kind": "Bodies",
+          "head": "Choose a measuring unit",
+          "text": "Use $D=P[-1,1]^n$ and $E=PQ^{1/2}B_2^n$, with $B_2^n$ the Euclidean unit ball. Let $\\|\\cdot\\|_E$ be the norm with unit ball $E$.",
+          "say": "The cube records simultaneous coordinate errors. An ellipsoid inside its projection permits orthogonality calculations while keeping those coordinate errors under control."
+        },
+        {
+          "page": 4,
+          "kind": "Equation (2)",
+          "head": "Separate shape from scale",
+          "text": "$$F_n(x)^2=\\left(\\prod_i q_i\\right)\\sum_i x_i^2/q_i,\\qquad R_n(x)=\\frac{n(\\prod_i x_i)^{1/n}}{F_n(x)}.$$",
+          "say": "The covolume calculation will bound $S F_n$. The identity $S F_n R_n=n(\\prod v_i)^{1/n}$ explains why the second factor is chosen this way.",
+          "why": "The first factor is accessible through a lattice determinant, while the second can be bounded by an optimisation on a simplex."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": "3.1. The ellipsoid and the covolume",
+      "summary": "First show that a bound in the new norm controls coordinate errors. Then calculate what that norm does to volume.",
+      "parts": [
+        {
+          "page": 4,
+          "kind": "Lemma 3.1",
+          "head": "Fit the ellipsoid inside",
+          "text": "$E\\subseteq D$. For $y\\in H$, their support functions are $h_E(y)=(\\sum q_i y_i^2)^{1/2}$ and $h_D(y)=\\sum |y_i|$.",
+          "say": "The support function measures how far a body reaches in a chosen direction. Since $Py=y$, taking the projection does not affect this measurement."
+        },
+        {
+          "page": 4,
+          "kind": "Proof",
+          "head": "Check only the vertices",
+          "text": "Maximise $\\sum q_i y_i^2$ on $\\{y\\in H:\\sum|y_i|\\le1\\}$. Convexity reduces the check to vertices, at intersections of $H$ with edges from $e_i$ to $-e_j$.",
+          "say": "The full unit ball for the sum of absolute values has vertices $\\pm e_i$. A positive speed vector puts all the positive ones on one side of $H$ and the negative ones on the other."
+        },
+        {
+          "page": 4,
+          "kind": "Proof",
+          "head": "One edge at a time",
+          "text": "At $(v_je_i-v_ie_j)/(v_i+v_j)$ it suffices to prove $(q_i-1)v_j^2+(q_j-1)v_i^2\\le2v_iv_j$.",
+          "say": "Substitute $v_i=M u_i$, $M=\\max v_j$. Dividing by $M^2u_i u_j$ gives $u_j(2-u_i)+u_i(2-u_j)\\le2$, exactly $(1-u_i)(1-u_j)\\ge0$.",
+          "why": "This inclusion is the bridge between a single bound on length and an error limit in every coordinate."
+        },
+        {
+          "page": 4,
+          "kind": "Lemma 3.2",
+          "head": "The adapted volume",
+          "text": "$$\\operatorname{covol}_E(\\Lambda)=\\frac1{S F_n(x)}.$$",
+          "say": "Covolume is the volume of one repeating lattice cell. In the new units a sufficiently large collection of speeds would make this cell very small."
+        },
+        {
+          "page": 5,
+          "kind": "Proof",
+          "head": "Change coordinates on the hyperplane",
+          "text": "Let $U$ have orthonormal columns spanning $H$ and $\\tilde v=v/\\|v\\|_2$. The polar ellipsoid has Gram matrix $U^\\top Q U$, so the adapted volume is $\\det\\Lambda\\,\\det(U^\\top Q U)^{-1/2}$.",
+          "say": "The polar describes the directions where the support function is at most one. Passing back to the original ellipsoid inverts its matrix, and a volume takes the square root of the determinant."
+        },
+        {
+          "page": 5,
+          "kind": "Proof",
+          "head": "Recover the omitted direction",
+          "text": "Complete $U$ to the orthogonal matrix $O=[U\\mid\\tilde v]$. The Schur complement of the upper block in $O^\\top QO$ gives $$\\det(U^\\top Q U)=\\det Q\\,\\tilde v^\\top Q^{-1}\\tilde v.$$",
+          "say": "The last diagonal entry of the inverse is the reciprocal of that Schur complement. Since $O$ is orthogonal the inverse is $O^\\top Q^{-1}O$."
+        },
+        {
+          "page": 5,
+          "kind": "Proof",
+          "head": "Cancel the Euclidean length",
+          "text": "$$\\operatorname{covol}_E(\\Lambda)^2=\\frac1{(\\prod_i q_i)\\sum_i v_i^2/q_i}=\\frac1{S^2 F_n(x)^2}.$$",
+          "say": "The factor $\\|v\\|_2^2$ in the denominator of the determinant formula cancels the one from the ordinary lattice covolume. All quantities are positive, so take square roots."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": "3.2. Points far from integers",
+      "summary": "A lower-dimensional runner theorem produces an especially well separated point in a larger space. Later the proof will round this point back to a single time.",
+      "parts": [
+        {
+          "page": 5,
+          "kind": "Lemma 3.3",
+          "head": "A rational subspace",
+          "text": "Suppose $V\\subseteq\\mathbb R^n$ is a $q$-dimensional subspace with a rational basis and no coordinate vanishes identically. Assuming $\\operatorname{LRC}(m)$ for $m\\le n+1-q$, some $s\\in V$ satisfies $\\|s_i\\|\\ge1/(n+2-q)$ for all $i$.",
+          "say": "Each extra direction of freedom improves the distance guarantee. The proof, following Giri and Kravitz, reduces both the dimension and the coordinate count together.",
+          "why": "The better separation in a larger-dimensional space supplies room for rounding errors."
+        },
+        {
+          "page": 5,
+          "kind": "Base case",
+          "head": "A rational line",
+          "text": "If $q=1$, choose a primitive integer generator $a$. Apply the runner theorem to the distinct values among the $|a_i|$ and take $s=ta$.",
+          "say": "No coordinate is zero, so these absolute values are valid positive speeds. If some values repeat, fewer distinct speeds only improve the available bound."
+        },
+        {
+          "page": 5,
+          "kind": "Induction",
+          "head": "Choose the closest pair of lines",
+          "text": "Represent coordinate functionals by nonzero vectors $a_i$ in $V$. Among nonproportional pairs minimise the angle between their lines. Reverse one sign if needed to give a nonnegative inner product.",
+          "say": "They span a space of dimension at least two, so a nonparallel pair exists. The sign reversal preserves all distances from integers.",
+          "viz": "angle"
+        },
+        {
+          "page": 5,
+          "kind": "Induction",
+          "head": "Avoid a lost coordinate",
+          "text": "Put $h=a_i+a_j$. Its line makes a strictly smaller angle with $a_i$ than the selected pair. It cannot be proportional to any coordinate functional.",
+          "say": "If another functional lay along this sum, it would give a closer pair. Therefore restricting to $h^\\perp\\cap V$ leaves every coordinate functional nonzero somewhere.",
+          "viz": "angle"
+        },
+        {
+          "page": 5,
+          "kind": "Induction",
+          "head": "Delete a determined coordinate",
+          "text": "On $V'=h^\\perp\\cap V$ the chosen coordinates agree up to sign. Deleting $j$ is injective and gives a rational $(q-1)$-dimensional subspace of $\\mathbb R^{n-1}$.",
+          "say": "Both $(n-1)+1-(q-1)$ and $(n-1)+2-(q-1)$ keep their original values. Induction uses the same lower cases and gives exactly the required distance. Restoring the deleted coordinate preserves it."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": "3.3. Prefix inequalities for Gram–Schmidt lengths",
+      "summary": "Orthogonalise the lattice basis and test every initial segment. A short prefix would allow a successful time to be constructed.",
+      "parts": [
+        {
+          "page": 5,
+          "kind": "Definition",
+          "head": "Squared lengths multiply",
+          "text": "For any basis $b_1,\\ldots,b_d$ of $\\Lambda$, form its Gram–Schmidt vectors $b_i^*$ in the $E$ inner product. Then $t_i=\\|b_i^*\\|_E^2$ and $\\prod_i t_i=\\operatorname{covol}_E(\\Lambda)^2$.",
+          "say": "Shearing a parallelepiped to make its edges perpendicular preserves volume. Its successive perpendicular heights multiply to the volume."
+        },
+        {
+          "page": 5,
+          "kind": "Proposition 3.4 · Equation (3)",
+          "head": "A lower bound at every length",
+          "text": "If the tuple is a counterexample and all lower cases hold, then for each $1\\le r\\le d$, $$\\sum_{i=1}^r t_i\\gt B_r=\\left(\\frac{2r}{(n+1)(n+1-r)}\\right)^2.$$",
+          "say": "This gives a separate constraint on each partial sum. The first few may be small, but they cannot shrink all the way to zero.",
+          "why": "The lower-dimensional theorems become inequalities for one lattice. Section 3.4 then combines them into one product bound.",
+          "viz": "prefix"
+        },
+        {
+          "page": 6,
+          "kind": "Proof",
+          "head": "Lift the first vectors",
+          "text": "Choose $z_i\\in\\mathbb Z^n$ with $Pz_i=b_i$ for $i\\le r$. The span of $v,z_1,\\ldots,z_r$ has dimension $r+1$ and contains no identically vanishing coordinate.",
+          "say": "Project a proposed linear relation. Independence of the $b_i$ kills every coefficient except that of $v$, which must then vanish too. Positivity of $v$ handles the coordinates.",
+          "viz": "project"
+        },
+        {
+          "page": 6,
+          "kind": "Proof",
+          "head": "Find the separated point",
+          "text": "Lemma 3.3 produces $s=av+\\sum_{i\\le r}a_i z_i$ with all distances at least $1/(n+1-r)$.",
+          "say": "Here $q=r+1$, so only $\\operatorname{LRC}(m)$ for $m\\le n-r$ is needed. There is a safety margin over the original target $1/(n+1)$."
+        },
+        {
+          "page": 6,
+          "kind": "Rounding",
+          "head": "Start with the last coefficient",
+          "text": "Choose integers $k_r,\\ldots,k_1$ backwards so $e=\\sum (a_i-k_i)b_i=\\sum\\theta_i b_i^*$ has $|\\theta_i|\\le1/2$.",
+          "say": "When the later integers have been chosen, the next orthogonal coefficient is a known real number minus the new integer. Choose its nearest integer. Earlier choices cannot disturb later directions.",
+          "viz": "round"
+        },
+        {
+          "page": 6,
+          "kind": "Equation (4)",
+          "head": "A Pythagorean estimate",
+          "text": "$$\\varepsilon=\\|e\\|_E\\le\\frac12\\sqrt{t_1+\\cdots+t_r}.$$",
+          "say": "The squared norm is $\\sum\\theta_i^2 t_i$. Each squared coefficient is at most a quarter because of the backward rounding.",
+          "viz": "round"
+        },
+        {
+          "page": 6,
+          "kind": "Proof",
+          "head": "Return to the speed line",
+          "text": "By Lemma 3.1 write $e=Py$ with $|y_j|\\le\\varepsilon$. Since $\\sum(a_i-k_i)z_i-y$ projects to zero, it is a multiple of $v$. Thus $s-\\sum k_i z_i-y=tv$.",
+          "say": "The projection forgets exactly the direction of the speeds. Once the projected error has been cancelled, the remaining point represents a single common time.",
+          "viz": "project"
+        },
+        {
+          "page": 6,
+          "kind": "Proof",
+          "head": "Use the spare distance",
+          "text": "Integer translations do not change the distances, so $\\|tv_j\\|\\ge1/(n+1-r)-\\varepsilon$. Failure therefore requires $$\\varepsilon\\gt\\frac1{n+1-r}-\\frac1{n+1}=\\frac{r}{(n+1)(n+1-r)}.$$",
+          "say": "At equality the time would already work. Squaring and using (4) gives the strict prefix inequality (3).",
+          "why": "Repeating this argument independently for each prefix gives a whole family of restrictions on the same basis."
+        },
+        {
+          "page": 6,
+          "kind": "Interpretation",
+          "head": "The first and last prefixes",
+          "text": "For $r=1$ this refines a two-dimensional argument of Giri and Kravitz. For $r=n-1$ the bound becomes $\\sum_i t_i\\gt((n-1)/(n+1))^2$.",
+          "say": "Modulo integer translations the full span forms a subtorus. The rounding estimate says every point there is close to the one-dimensional runner orbit if the prefix is short.",
+          "viz": "prefix"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "3.4. Korkine–Zolotarev bases and product minimisation",
+      "summary": "Lower bounds on sums do not usually control a product from below. A reduced basis prevents a sudden collapse in consecutive lengths.",
+      "parts": [
+        {
+          "page": 6,
+          "kind": "Lemma 3.5",
+          "head": "Choose a reduced basis",
+          "text": "There exists a Korkine–Zolotarev basis with $t_{i+1}\\ge3t_i/4$.",
+          "say": "In the projected lattice $b_i^*$ is shortest. Subtracting the nearest multiple in the next vector leaves squared length at most $t_{i+1}+t_i/4$. This cannot be smaller than $t_i$.",
+          "viz": "round"
+        },
+        {
+          "page": 6,
+          "kind": "Lemma 3.6",
+          "head": "The smallest possible product",
+          "text": "Let $\\rho=3/4$, $B_0=0$, $c_i=B_i-B_{i-1}$. If $c_{i+1}/c_i\\gt1/\\rho$, then $t_{i+1}\\ge\\rho t_i$ and $\\sum_{i\\le r}t_i\\ge B_r$ imply $\\prod_i t_i\\ge\\prod_i c_i$.",
+          "say": "Setting $t_i=c_i$ exactly fills every prefix. What needs proof is that shifting the lengths to create slack anywhere cannot give a smaller product.",
+          "why": "A lower bound for this product is a lower bound for squared covolume. Lemma 3.2 converts that into an upper bound on the speeds.",
+          "viz": "prefix"
+        },
+        {
+          "page": 6,
+          "kind": "Proof",
+          "head": "Rescale to ordered coordinates",
+          "text": "Put $w_i=\\rho^{i-1}$ and $z_i=t_i/w_i$. Then $z_i\\le z_{i+1}$ and $\\sum_{i\\le r}w_i z_i\\ge B_r$. Minimise $\\sum_i\\log(w_i z_i)$.",
+          "say": "Dividing out the geometric decay turns the ratio condition into ordinary ordering. The logarithm converts the product into a concave sum, increasing in every variable."
+        },
+        {
+          "page": 7,
+          "kind": "Proof",
+          "head": "Check the vertices",
+          "text": "The feasible polyhedron is contained in the positive orthant and has no line. Every feasible point is a convex combination of vertices plus a nonnegative recession vector.",
+          "say": "Moving along that extra vector only increases the objective. Concavity puts the value of the convex combination at least as high as the smallest vertex value."
+        },
+        {
+          "page": 7,
+          "kind": "Proof",
+          "head": "Count active constraints",
+          "text": "At a vertex let $\\beta$ be the number of maximal constant blocks of $z$. Then $d-\\beta$ neighbouring equalities are active. At least $\\beta$ prefix constraints must be equalities too.",
+          "say": "A vertex in $d$ dimensions needs $d$ independent tight conditions. Every break between blocks removes one neighbouring equality."
+        },
+        {
+          "page": 7,
+          "kind": "Proof",
+          "head": "Rule out equality inside a block",
+          "text": "Suppose $z_i=\\zeta$ for $a\\lt i\\le b$ and the prefix is tight at $a\\lt r\\lt b$. Feasibility at $a$ gives $\\zeta\\sum_{a\\lt i\\le r}w_i\\le\\sum_{a\\lt i\\le r}c_i$, hence $\\zeta\\le c_r/w_r$.",
+          "say": "The ratio of those two sums is a weighted average of the increasing numbers $c_i/w_i$. It cannot exceed their largest value."
+        },
+        {
+          "page": 7,
+          "kind": "Proof",
+          "head": "The next index contradicts it",
+          "text": "Feasibility at $r+1$ gives $\\zeta\\ge c_{r+1}/w_{r+1}\\gt c_r/w_r$. Thus all $\\beta$ active prefixes occur at block ends.",
+          "say": "Together the two inequalities demand that the same block height be simultaneously too large and too small. Every end must now be used to supply enough active constraints.",
+          "why": "Equal sums on each constant block are needed before applying majorisation."
+        },
+        {
+          "page": 7,
+          "kind": "Proof",
+          "head": "Compare within one block",
+          "text": "On $(a,b]$ the $t_i$ are a decreasing geometric sequence $g$ of ratio $\\rho$. Their sum equals $B_b-B_a=\\sum_{a\\lt i\\le b}c_i$.",
+          "say": "Reverse the $c_i$ on this block to compare two decreasing lists. Both have the same total, but the reversed $c$ list falls faster.",
+          "viz": "major"
+        },
+        {
+          "page": 7,
+          "kind": "Majorisation",
+          "head": "The faster fall matters",
+          "text": "Write $c^\\downarrow$ for the reversed list. Since $c^\\downarrow_{j+1}/c^\\downarrow_j\\lt\\rho$, at each split the ratio of tail sum to head sum is no larger for $c^\\downarrow$ than for $g$.",
+          "say": "Divide by the value at the split. Earlier entries are relatively larger and later entries relatively smaller in the faster-falling list. Equal totals therefore force larger leading sums.",
+          "viz": "major"
+        },
+        {
+          "page": 7,
+          "kind": "Proof",
+          "head": "Multiply the block results",
+          "text": "Schur concavity of the sum of logarithms gives $\\prod_{a\\lt i\\le b}c_i\\le\\prod_{a\\lt i\\le b}t_i$. Multiply over all blocks. Equality is attained at $t_i=c_i$.",
+          "say": "For fixed sum a more unequal distribution gives a smaller product. The ratio hypothesis makes $t_i=c_i$ feasible, so the lower bound is sharp for this optimisation.",
+          "viz": "major"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "3.5. The shape factor",
+      "summary": "A determinant estimate still has to be converted into an estimate for the product of speeds. The next lemma controls that conversion.",
+      "parts": [
+        {
+          "page": 7,
+          "kind": "Lemma 3.7",
+          "head": "Two dimension-specific constants",
+          "text": "On the positive simplex, $R_{13}\\lt101/200$ and $R_{14}\\lt1/2$. Begin with fourteen speeds.",
+          "say": "These constants will be raised to the thirteenth or fourteenth power. A seemingly modest improvement to the shape estimate changes the final prime requirement."
+        },
+        {
+          "page": 7,
+          "kind": "Substitution",
+          "head": "Minimise a scale-free function",
+          "text": "For $0\\lt u\\le1$ set $q(u)=1+2u-u^2$, $a(u)=q(u)/u^{2/n}$ and $w(u)=u^2/q(u)$. Then $$H=\\left(\\sum_i w(u_i)\\right)\\prod_i a(u_i),\\qquad R_n^2=n^2/H.$$",
+          "say": "Dividing all coordinates by their largest removes the common scale. To get $R_{14}\\lt1/2$ it suffices to prove $H\\gt784$."
+        },
+        {
+          "page": 7,
+          "kind": "Existence",
+          "head": "The minimum cannot escape",
+          "text": "At least one $u_i=1$, so $\\sum w(u_i)\\ge1/2$. Each $a(u)$ tends to infinity as $u$ tends to zero.",
+          "say": "None of the other factors can compensate by tending to zero. The minimisation therefore stays away from the missing faces of the domain."
+        },
+        {
+          "page": 7,
+          "kind": "Equation (5)",
+          "head": "Vary a single coordinate",
+          "text": "For $C=\\sum_{j\\ne i} w(u_j)$, write $\\phi(u)=a(u)(C+w(u))$. Then $$\\frac n2u^{1+2/n}\\phi'(u)=-\\beta(u),\\quad\\beta(u)=C[(n-1)u^2-(n-2)u+1]-(n-1)u^2.$$",
+          "say": "Every factor omitted from $H$ is a positive constant while this one coordinate changes. The sign of $\\phi'$ is the opposite of the sign of a quadratic."
+        },
+        {
+          "page": 7,
+          "kind": "Critical point",
+          "head": "Only one root can matter",
+          "text": "Let $\\alpha$ be the smaller root of $(n-1)u^2-(n-2)u+1$. Then $\\beta(0)\\gt0$ and $\\beta(\\alpha)\\lt0$.",
+          "say": "If $C\\le1$, the quadratic is concave or linear and has only one positive crossing. If $C\\gt1$, convexity and $\\beta(1)=2C-(n-1)\\le0$ put any second crossing at or beyond one."
+        },
+        {
+          "page": 7,
+          "kind": "Equation (6)",
+          "head": "A shared equation",
+          "text": "Every interior coordinate at a minimum lies in $(0,\\alpha)$ and satisfies $$\\frac{q(u)[1-(n-2)u+(n-1)u^2]}{nu^2(1+u)}=\\frac1A,\\qquad A=\\sum_i w(u_i).$$",
+          "say": "Unlike $C$, the sum $A$ includes the varying coordinate. It has the same value whichever coordinate is selected at the minimum.",
+          "why": "If the left side is one-to-one on the possible interval, all coordinates below the maximum must agree."
+        },
+        {
+          "page": 8,
+          "kind": "Monotonicity",
+          "head": "All interior values agree",
+          "text": "For $n=14$ the derivative on the left of (6) has the sign of $-(13u^5+26u^4-50u^3-20u^2-7u+2)$. This is negative for $0\\lt u\\lt\\alpha\\lt0.1$.",
+          "say": "Even dropping the two positive high powers inside the brackets leaves more than $2-0.05-0.2-0.7\\gt0$. A strictly decreasing function meets a fixed horizontal line only once."
+        },
+        {
+          "page": 8,
+          "kind": "Several maxima",
+          "head": "An inexpensive lower bound",
+          "text": "The stationary points of $a$ are $(6\\pm\\sqrt{23})/13$. The smaller lies between $.092$ and $.093$, where its minimum value exceeds $1.65$. Since $a(1)=2$, one has $a(u)\\gt8/5$.",
+          "say": "For the interior minimum use $q(.092)/.093^{1/7}$ as a lower bound. The other stationary point is a local maximum."
+        },
+        {
+          "page": 8,
+          "kind": "Several maxima",
+          "head": "At least two fastest speeds",
+          "text": "If $k\\ge2$ coordinates equal one, then $H\\ge(k/2)2^k(8/5)^{14-k}\\ge4(8/5)^{12}\\gt1125$.",
+          "say": "Each maximum contributes $1/2$ to the sum and two to the product. The smallest displayed bound is at $k=2$, already well above 784."
+        },
+        {
+          "page": 8,
+          "kind": "One maximum",
+          "head": "Reduce to one variable",
+          "text": "With one coordinate equal to one and thirteen equal to $t$, $$H(t)=\\frac{(1+2t+25t^2)q(t)^{12}}{t^{13/7}}.$$",
+          "say": "The bracket arises from combining $1/2$ with thirteen copies of $t^2/q(t)$. The repeated product then loses one power of $q(t)$ to the denominator.",
+          "viz": "shape"
+        },
+        {
+          "page": 8,
+          "kind": "Root isolation",
+          "head": "The fourteen-speed minimum",
+          "text": "The logarithmic derivative has the sign of $325t^3+23t^2+9t-1$. Its unique positive root lies in $(.0782,.0783)$. Evaluating increasing factors at $.0782$ and the denominator at $.0783$ gives $H\\gt796.4\\gt784$.",
+          "say": "The cubic increases for positive $t$ and changes sign inside the given interval. Raising the bounding comparison to the seventh power turns it into rational arithmetic.",
+          "why": "The target was 784. Even the conservative lower bound for the minimum clears it.",
+          "viz": "shape"
+        },
+        {
+          "page": 8,
+          "kind": "Thirteen speeds",
+          "head": "Repeat the uniqueness argument",
+          "text": "Now $\\alpha=(11-\\sqrt{73})/24\\lt.103$. The sign calculation uses $6u^5+12u^4-23u^3-9u^2-3u+1\\gt0$, so (6) still decreases.",
+          "say": "Discard the first two positive terms and replace $u$ in the negative terms by $.103$. The remaining expression stays positive. Two or more maxima give $H\\ge4(8/5)^{11}\\gt(2600/101)^2$."
+        },
+        {
+          "page": 8,
+          "kind": "Thirteen speeds",
+          "head": "Locate the other minimum",
+          "text": "The cubic is $276t^3+21t^2+8t-1$, with root in $(.0849,.0850)$. Here $$H(t)=\\frac{(1+2t+23t^2)q(t)^{11}}{t^{24/13}}\\gt663.48\\gt(2600/101)^2$$ at the minimum.",
+          "say": "Use the smaller endpoint in the numerator and the larger in the denominator. Raise to the thirteenth power to check exactly. Thus $R_{13}\\lt101/200$."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "title": "3.6. The theorem and its constants",
+      "summary": "Put the prefix, volume and shape calculations together. The resulting numbers dictate the scale of the modular search.",
+      "parts": [
+        {
+          "page": 8,
+          "kind": "Theorem 3.8",
+          "head": "The flag bound",
+          "text": "Assume all lower cases and $c_{i+1}/c_i\\gt4/3$. Put $K_n=\\prod_{i=1}^{n-1}c_i$, $A_n=K_n^{-1/2}$. Then $S F_n(x)\\le A_n$, and $R_n\\lt r_n$ implies $$\\prod_i v_i\\lt(A_n r_n/n)^n.$$",
+          "say": "A flag is a nested sequence of subspaces, here built by including one basis vector at a time. The theorem uses all of their inequalities.",
+          "viz": "prefix"
+        },
+        {
+          "page": 8,
+          "kind": "Constant",
+          "head": "Thirteen moving speeds",
+          "text": "$A_{13}\\approx6362078580113.54$ and $\\log(\\prod v_i)\\lt341.031991$.",
+          "say": "Use $r_{13}=101/200$ in $13\\log(A_{13}r_{13}/13)$. This is the target compared with a prime sum in (9).",
+          "viz": "targets"
+        },
+        {
+          "page": 9,
+          "kind": "Constant",
+          "head": "Fourteen moving speeds",
+          "text": "$$K_{14}=\\frac{2289670297}{97243124257250844122250000000000000000},\\quad A_{14}\\approx206083383792625.44.$$ Thus $\\log(\\prod v_i)\\lt14\\log(A_{14}/28)\\lt414.7794$.",
+          "say": "The denominator 28 is $14/(1/2)$ from the shape factor. The final rounded number is deliberately above the actual bound."
+        },
+        {
+          "page": 9,
+          "kind": "Proof",
+          "head": "Turn lengths into volume",
+          "text": "With a KZ basis, Lemmas 3.5 and 3.6 and Proposition 3.4 yield $\\operatorname{covol}_E(\\Lambda)^2=\\prod t_i\\ge K_n$. Lemma 3.2 gives $(S F_n)^{-2}\\ge K_n$.",
+          "say": "Taking reciprocals reverses the inequality. The lower bound on a lattice cell therefore becomes an upper bound on the size of the speeds."
+        },
+        {
+          "page": 9,
+          "kind": "Proof",
+          "head": "Convert the volume to a product",
+          "text": "$$n(\\prod v_i)^{1/n}=nS(\\prod x_i)^{1/n}=S F_n R_n\\lt A_n r_n.$$ The least consecutive ratios are $1175/688$ and $847/513$ for $n=13,14$.",
+          "say": "Both ratios exceed $4/3$, so the product minimisation lemma genuinely applies in these dimensions. Divide by $n$ and raise to the $n$th power."
+        },
+        {
+          "page": 9,
+          "kind": "Remark 3.9",
+          "head": "The older route",
+          "text": "The earlier estimate gives $14(13\\log105-\\log14)\\approx810.07$ for fourteen speeds. The reformulation in [1] gives the same ceiling.",
+          "say": "The number $105$ is $\\binom{15}{2}$. This calculation uses only the full-dimensional estimate and the arithmetic mean of the speeds."
+        },
+        {
+          "page": 9,
+          "kind": "Successive minima",
+          "head": "A halfway improvement",
+          "text": "For the successive minima of $D$, rounding independent vectors gives $\\lambda_1+\\cdots+\\lambda_r\\gt2r/[(n+1)(n+1-r)]$. The volume of $D$ is $2^{n-1}S/\\|v\\|_2$.",
+          "say": "The $i$th successive minimum is the scaling factor needed for the body to contain $i$ independent lattice vectors. Triangle inequalities replace orthogonal sums of squares here."
+        },
+        {
+          "page": 9,
+          "kind": "Comparison",
+          "head": "What orthogonality adds",
+          "text": "Minkowski’s second theorem yields $S\\lt(n+1)!\\,n!/2^n$ from those estimates, giving a logarithmic product bound near 570.46 at $n=14$. The adapted basis improves it to about 414.78.",
+          "say": "Two things change. The product of perpendicular heights is an exact volume, and $R_n$ translates that volume directly to the product of speeds.",
+          "viz": "targets"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "title": "3.7. The forced divisor",
+      "summary": "Test simple fractions of a lap before searching any large primes.",
+      "parts": [
+        {
+          "page": 9,
+          "kind": "Lemma 3.10",
+          "head": "A compulsory common multiple",
+          "text": "Every counterexample satisfies $\\operatorname{lcm}(2,3,\\ldots,n+1)\\mid\\prod_i v_i$. For $n=14$ this divisor is $360360=2^3\\,3^2\\,5\\,7\\,11\\,13$.",
+          "say": "The factor $2^3$ already includes the requirements from two and four. Multiply the largest needed powers of distinct primes to avoid counting shared factors twice.",
+          "viz": "divisor"
+        },
+        {
+          "page": 9,
+          "kind": "Proof",
+          "head": "Try time one over a denominator",
+          "text": "If $2\\le d\\le n+1$ divides no speed, all distances at $1/d$ are at least $1/d\\ge1/(n+1)$.",
+          "say": "A nonzero residue divided by $d$ is separated from an integer by at least one grid step. Thus each denominator must divide some speed. Taking the largest prime powers gives the lemma.",
+          "why": "Multiplying the denominators themselves would count some prime powers repeatedly. Taking the least common multiple avoids that mistake.",
+          "viz": "divisor"
+        },
+        {
+          "page": 9,
+          "kind": "Corollary 3.11",
+          "head": "The smaller prime target",
+          "text": "Suppose each prime in a set $\\mathcal P$ of primes greater than 13 must divide the product of a primitive, distinct fourteen-speed counterexample. A sum $\\sum_{p\\in\\mathcal P}\\log p\\gt401.9846$ suffices for $\\operatorname{LRC}(14)$.",
+          "say": "All primes beyond 13 are coprime to $360360$. Their logarithmic contributions can therefore be added to $\\log360360$ without overlap."
+        },
+        {
+          "page": 10,
+          "kind": "Proof",
+          "head": "Remove repeated speeds first",
+          "text": "Using $\\operatorname{LRC}(13)$ from Section 5, a repeated speed leaves at most thirteen distinct speeds and hence separation at least $1/14\\gt1/15$. Take a primitive, distinct positive tuple.",
+          "say": "Changing signs does not affect distance. Dividing every speed by a common factor merely rescales witness times. It is legitimate to impose both reductions."
+        },
+        {
+          "page": 10,
+          "kind": "Proof",
+          "head": "Cross the flag bound",
+          "text": "$$\\log(\\prod v_i)\\ge\\log360360+\\sum_{p\\in\\mathcal P}\\log p\\gt12.7948+401.9846=414.7794.$$",
+          "say": "The strict lower bound is already larger than the upper bound from Theorem 3.8. It remains to supply the certified primes.",
+          "viz": "primes"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "title": "4. The modular computations",
+      "summary": "At the first level, translate failure on the time grid into a covering problem. A speed covers the times at which it spoils a witness.",
+      "parts": [
+        {
+          "page": 10,
+          "kind": "Folding",
+          "head": "Use one of each pair of signs",
+          "text": "For $p$ odd let $d_p(x)=\\min(r,p-r)$ where $r$ is the least nonnegative residue of $x$. Both speed and nonzero time classes can be represented by $1,\\ldots,(p-1)/2$.",
+          "say": "The classes $a$ and $p-a$ reflect each other around the track. Since the distance is the same only one has to be tested.",
+          "viz": "cover"
+        },
+        {
+          "page": 10,
+          "kind": "Equation (7)",
+          "head": "A strict covering test",
+          "text": "A speed $v$ covers time class $a$ precisely when $$(k+1)d_p(av)\\lt p.$$",
+          "say": "Dividing by $p(k+1)$ says that at $a/p$ the runner is strictly too close to the start. Equality is safe, so using a non-strict comparison would discard genuine witnesses.",
+          "why": "This is the only test needed to translate the base level into a finite cover.",
+          "viz": "cover"
+        },
+        {
+          "page": 10,
+          "kind": "Equivalence",
+          "head": "When does a tuple survive?",
+          "text": "The first level has no gcd escape. Therefore $I(k,p,1)$ consists of the $k$-multisets of folded speeds covering every folded time. Write $\\tau_k(p)$ for the minimum number of classes needed.",
+          "say": "One uncovered time would be good for all runners. Repeated speed classes do not enlarge the union of covered times but still count towards the tuple length."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "title": "4.1. A complete two-branch covering search",
+      "summary": "Prove that the pruning rules leave at least one representative of every orbit that needs testing.",
+      "parts": [
+        {
+          "page": 10,
+          "kind": "Branching",
+          "head": "Separate two kinds of cover",
+          "text": "A cover either uses $k$ indispensable distinct classes or contains a cover on at most $k-1$ classes. Search these possibilities separately.",
+          "say": "If removing any one speed breaks coverage, every speed must own some time privately. A repeated speed can never be indispensable."
+        },
+        {
+          "page": 10,
+          "kind": "Pruning",
+          "head": "Choose a difficult time",
+          "text": "Choose an uncovered time having the fewest available covering classes. Branch over them and discard a branch only if the best remaining gains cannot cover all remaining times.",
+          "say": "Every completion must cover that difficult time. Considering all its possible providers gives a smaller branching factor without losing a completion.",
+          "viz": "cover"
+        },
+        {
+          "page": 10,
+          "kind": "Lemma 4.1",
+          "head": "Count private times",
+          "text": "Write $n=(p-1)/2$ and $m=\\lfloor(p-1)/(k+1)\\rfloor$. Among at most $s$ covering classes some class privately covers at least $$q_s=\\left\\lceil\\frac{\\max(0,2n-sm)}s\\right\\rceil$$ times.",
+          "say": "Each speed covers $m$ times because multiplication by a nonzero residue permutes the folded classes. A private time belongs to just one such class."
+        },
+        {
+          "page": 10,
+          "kind": "Proof",
+          "head": "Count incidences in two ways",
+          "text": "If $s'$ classes cover the times and $n_j$ counts times with $j$ providers, then $s'm=\\sum_j jn_j\\ge n_1+2(n-n_1)$. Thus $n_1\\ge2n-sm$.",
+          "say": "Every time needs at least one provider. Any nonprivate time consumes at least two incidences. The remaining private times must be shared among at most $s$ classes.",
+          "why": "One class meeting the private-time bound is enough because a unit can carry it to the normalised position.",
+          "viz": "cover"
+        },
+        {
+          "page": 11,
+          "kind": "Refinement",
+          "head": "Avoid heavily repeated classes",
+          "text": "For support size $s'\\le k-1$ let $h$ classes occur at least three times. Then $s'+2h\\le k$ and $s'+h\\le k-1$.",
+          "say": "If $h=0$ the second bound is the support assumption. Otherwise subtract at least one from the first inequality. These heavy classes own at most $hm$ private times."
+        },
+        {
+          "page": 11,
+          "kind": "Refinement",
+          "head": "Find a class usable for normalisation",
+          "text": "The remaining classes have at least $2n-(s'+h)m\\ge2n-(k-1)m\\gt0$ private times. One occurs at most twice and owns at least $q_{k-1}$ private times.",
+          "say": "This ensures a distinguished class can be left with multiplicity one after a single deletion. It will be moved to residue one."
+        },
+        {
+          "page": 11,
+          "kind": "First branch",
+          "head": "Every class is necessary",
+          "text": "In the irredundant case normalise a class with at least $q_k$ private times to one and keep a lexicographically least representative.",
+          "say": "A unit is an invertible multiplier modulo $p$. Multiplying the tuple by such a unit permutes the time classes, preserving the number of private times."
+        },
+        {
+          "page": 11,
+          "kind": "Second branch",
+          "head": "Restore the removed copy",
+          "text": "If the chosen class occurs twice, remove one copy. If it occurs once, delete a copy from another repeated class. Enumerate the normalised $(k-1)$-multiset and all one-class extensions.",
+          "say": "The support stayed the same through deletion. One extension therefore restores the original orbit. With $k$ distinct but redundant classes, first remove a dispensable one."
+        },
+        {
+          "page": 11,
+          "kind": "Proposition 4.2",
+          "head": "Completeness at level one",
+          "text": "For $k=13,14$ the two branches produce at least one member of every unit orbit in $I(k,p,1)$.",
+          "say": "The private-time bound supplies an allowed normalisation. The branching rule considers every possible completion and the gain test removes only impossible ones. Duplicate representatives in the second branch are harmless."
+        },
+        {
+          "page": 11,
+          "kind": "Shortcut",
+          "head": "Use the covering number",
+          "text": "For $k=13$ a certified $\\tau(p)\\ge12$ allows just twelve-class covers in the second branch. For $k=14$ and $\\tau(p)\\ge13$ use minimal thirteen-class covers. Otherwise use the general smaller-cover search.",
+          "say": "A proven lower bound can rule out all smaller supports at once. Without that preliminary proof those branches must stay."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "title": "4.2. Successive binary lifting",
+      "summary": "Each doubling of the modulus supplies another binary digit for every speed. Keep only tuples for which both elimination tests still fail.",
+      "parts": [
+        {
+          "page": 11,
+          "kind": "Lifts",
+          "head": "Stop on the first empty level",
+          "text": "For each retained $r$ compute $F_\\ell(r)$ at $\\ell=2,4,8,16,32$, stopping if empty.",
+          "say": "Each surviving parent has $2^k$ candidate children. An empty fibre guarantees eventual properness, so no further refinement of that orbit is needed.",
+          "why": "Binary levels efficiently remove most orbits. The few that remain motivate the separate composite-modulus tests.",
+          "viz": "lifts"
+        },
+        {
+          "page": 11,
+          "kind": "Equation (8)",
+          "head": "Two persistent orbits",
+          "text": "For all 111 archived primes with thirteen speeds, only the orbits of $a_{13}=(1,2,\\ldots,13)$ and $b_{13}=(1,2,\\ldots,11,13,24)$ persist to level 32.",
+          "say": "The second is the Goddyn–Wong example. Both are tight, meaning the maximum over time of the smallest distance equals exactly $1/14$. A coarse grid can miss the exact optimum.",
+          "viz": "tight"
+        },
+        {
+          "page": 11,
+          "kind": "Fourteen speeds",
+          "head": "The covering number separates the cases",
+          "text": "For tested primes with $\\tau(p)\\ge13$, only $a_{14}=(1,\\ldots,14)$ survives. Smaller covering numbers allow additional orbits.",
+          "say": "Survival does not prove failure. It identifies tuples for which the next test must use more than binary refinement.",
+          "viz": "tight"
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "title": "4.3. Fourteen runners and the level-14 fibres",
+      "summary": "The two remaining orbits are examined by refining level two by a factor of seven.",
+      "parts": [
+        {
+          "page": 11,
+          "kind": "Search",
+          "head": "Avoid a full enumeration of leaves",
+          "text": "Every improper level-two tuple has $7^{13}$ lifts to level fourteen. Assign digits successively. For each unassigned coordinate let $b_i$ be its maximum possible coverage of the currently uncovered times $U$.",
+          "say": "Each speed has seven choices. For an upper bound, pretend all remaining speeds could use their best choice without overlapping any other speed."
+        },
+        {
+          "page": 11,
+          "kind": "Pruning",
+          "head": "An optimistic upper bound",
+          "text": "If $|U|\\gt\\sum_i b_i$, discard the branch. Test every other completed tuple directly.",
+          "say": "Even under the optimistic assumption, at least one time must stay uncovered. A witness is therefore guaranteed for every completion of this branch."
+        },
+        {
+          "page": 12,
+          "kind": "Lemma 4.3",
+          "head": "Why pruning is sound",
+          "text": "If every completed tuple without a witness passes the gcd test, the fibre has no improper tuple.",
+          "say": "There are only two places a tuple can finish. Either the search discarded its branch knowing a witness exists, or it reached a leaf where both tests were checked."
+        },
+        {
+          "page": 12,
+          "kind": "Computed result",
+          "head": "A shared factor of seven",
+          "text": "For every prime in the archive the reported witness-free leaves had all thirteen coordinates divisible by seven.",
+          "say": "Seven divides the level fourteen. Deleting any coordinate still leaves a common divisor, so Definition 2.1(a) applies."
+        },
+        {
+          "page": 12,
+          "kind": "Proposition 4.4",
+          "head": "All 111 primes qualify",
+          "text": "For every prime in that archive $J(13,p)=\\varnothing$, including all members of $\\mathcal P_{13}$ used later.",
+          "say": "Binary lifting handles every orbit except (8), and the level-fourteen calculation handles those two. Distinct orbits can be eliminated at different levels."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "title": "4.4. Fifteen runners and the factors of 15",
+      "summary": "Split the final lift into two smaller calculations, then deal with exceptional speeds by shifting the time.",
+      "parts": [
+        {
+          "page": 12,
+          "kind": "Lemma 4.5",
+          "head": "Witnesses pass up through divisors",
+          "text": "If $f\\mid15$, a level-$f$ witness for a reduction $w'$ of $w$ remains valid at level fifteen. Indeed, $t(w_i-w_i')$ is integral for $t\\in(fp)^{-1}\\mathbb Z$.",
+          "say": "A witness-free lift must therefore be witness-free at both levels three and five. Either smaller search can remove many candidates early.",
+          "why": "The implication works in the useful direction. A witness at either smaller level is enough to remove a candidate from the final search.",
+          "viz": "crt"
+        },
+        {
+          "page": 12,
+          "kind": "Implementation",
+          "head": "Combine compatible digits",
+          "text": "Search $3^{14}$ and $5^{14}$ lifts separately instead of enumerating $15^{14}$ at the outset. Combine survivors using the Chinese remainder theorem and test the full grid and gcd condition.",
+          "say": "A lift digit modulo fifteen is determined uniquely by its residues modulo three and five. Combining the two survivor lists misses no possible witness-free lift.",
+          "viz": "crt"
+        },
+        {
+          "page": 12,
+          "kind": "Computed result",
+          "head": "The consecutive tuple",
+          "text": "For $a_{14}$ the search reports seven candidates with no witness on the full grid. All seven pass the gcd test.",
+          "say": "Other orbits can leave more than one exceptional speed, so a divisor may disappear whichever single coordinate is deleted."
+        },
+        {
+          "page": 12,
+          "kind": "Lemma 4.6",
+          "head": "Shift around a small number of exceptions",
+          "text": "For fourteen positive speeds and a prime $d$, let $e$ count speeds not divisible by $d$ and $m_d=\\lceil2d/15\\rceil$. If $e\\ge2$ and $e m_d\\lt d$, the LR property follows using cases up to twelve speeds.",
+          "say": "The exceptions can each forbid only a few shifts. The strict inequality guarantees that at least one shift survives all their objections.",
+          "viz": "shift"
+        },
+        {
+          "page": 12,
+          "kind": "Proof",
+          "head": "Settle the divisible group",
+          "text": "The $14-e\\le12$ divisible speeds have a time $t_0$ giving distances at least $1/(15-e)\\gt1/15$. Shifts $t_0+q/d$ leave them fixed modulo one.",
+          "say": "If a speed is $d$ times an integer, every shift adds a whole number of laps. The other speeds are the only ones still needing attention.",
+          "viz": "shift"
+        },
+        {
+          "page": 12,
+          "kind": "Proof",
+          "head": "Count the forbidden shifts",
+          "text": "Each exception visits a full $d$-point grid because $d$ is prime. The open bad arc has length $2/15$ and contains at most $\\lceil2d/15\\rceil$ grid points.",
+          "say": "The union of $e$ forbidden sets has size at most the sum of their sizes, even if some overlap. With fewer than $d$ forbidden choices one of the shifts works.",
+          "why": "The argument applies to all integer speeds in the residue class because only the divisibility pattern is used.",
+          "viz": "shift"
+        },
+        {
+          "page": 12,
+          "kind": "Applications",
+          "head": "Three and five",
+          "text": "For $d=3$ use $e=2$. For $d=5$ use $e=2,3,4$. In both cases $m_d=1$. If $e\\le1$ the gcd test already works.",
+          "say": "This covers exactly twelve divisible coordinates for three, and ten to twelve for five. Divisibility is constant throughout a residue class modulo $15p$, as required in Lemma 2.2(ii)."
+        },
+        {
+          "page": 13,
+          "kind": "Proposition 4.7",
+          "head": "What the calculation establishes",
+          "text": "For each $p\\in\\mathcal P_{14}$, a primitive distinct counterexample must have $p\\mid\\prod v_i$. For the second block of Table 2 the stronger conclusion $J(14,p)=\\varnothing$ holds.",
+          "say": "In the first block some classes need Lemma 4.6. For the second block the grid and gcd tests alone eliminate every orbit."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "title": "5. Verified primes and proof of the main theorem",
+      "summary": "Use the archived computations twice for fourteen runners. Then feed that result into the proof for fifteen runners.",
+      "parts": [
+        {
+          "page": 13,
+          "kind": "First proof",
+          "head": "Use the earlier bound",
+          "text": "The 111 primes from Proposition 4.4 give a logarithmic sum about $681.52920$. The earlier finite-checking result gives $\\log(\\prod_{i=1}^{13}v_i)\\lt670.34974\\ldots$ for a primitive counterexample.",
+          "say": "With twelve-speed cases already available, any counterexample can be made positive, primitive and distinct. Lemma 2.2(i) requires all 111 prime divisors. Their combined size exceeds the bound.",
+          "viz": "targets"
+        },
+        {
+          "page": 13,
+          "kind": "Second proof",
+          "head": "A smaller subset of the archive",
+          "text": "Take $\\mathcal P_{13}$ to contain $83,139,167,181,191$, all primes from 199 to 479, and $487,491,499,503,509,521,523,541,547$.",
+          "say": "There are 47 primes in the middle interval, so $5+47+9=61$ in total. The stronger result needs no new prime runs.",
+          "viz": "primes"
+        },
+        {
+          "page": 13,
+          "kind": "Equation (9)",
+          "head": "Compare for thirteen speeds",
+          "text": "$$\\sum_{p\\in\\mathcal P_{13}}\\log p=353.772559\\ldots\\gt353.7725\\gt341.031991.$$",
+          "say": "Again Proposition 4.4 and Lemma 2.2(i) force the divisibilities. Now the upper bound comes from the flag theorem. This gives a second contradiction proving the same runner count.",
+          "why": "The result for thirteen speeds is needed before applying the geometric bound for fourteen speeds.",
+          "viz": "primes"
+        },
+        {
+          "page": 13,
+          "kind": "Equation (10)",
+          "head": "Compare for fourteen speeds",
+          "text": "The 71 primes of Table 2 give $\\sum_{p\\in\\mathcal P_{14}}\\log p\\gt408.8233\\gt401.9846$.",
+          "say": "This time the target already allows for the factor $360360$. The additional primes alone need only exceed the reduced target.",
+          "viz": "primes"
+        },
+        {
+          "page": 13,
+          "kind": "Theorem 1.1 completed",
+          "head": "Pass from fourteen to fifteen runners",
+          "text": "The already established $\\operatorname{LRC}(13)$ supplies the last lower case. Proposition 4.7 and (10) now meet both requirements of Corollary 3.11, proving $\\operatorname{LRC}(14)$.",
+          "say": "The sequence of dependencies matters. The proof for fifteen runners can use fourteen runners because that case was established independently first."
+        },
+        {
+          "page": 14,
+          "kind": "Table 2",
+          "head": "The exact prime blocks",
+          "text": "{{Cover number|Count|Rounded-down log sum;;$\\tau(p)\\le12$|19|98.8199;;$\\tau(p)\\ge13$|52|310.0033;;Combined|71|408.8233}}",
+          "say": "Compute the combined sum before rounding. Adding the two individually rounded-down entries would omit one ten-thousandth from the displayed total.",
+          "viz": "primes"
+        },
+        {
+          "page": 14,
+          "kind": "Table 2 continued",
+          "head": "Which primes need the shift?",
+          "text": "The first block is $89,131,149,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,241$. The second consists of every prime from 239 to 569 except 241.",
+          "say": "Prime 241 belongs to the first block even though its neighbours in the list belong to the second. The split follows the covering calculation, not just numerical order."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "title": "6. Verification and reproducibility",
+      "summary": "Separate the mathematical completeness of the proposed search from whether the archived programs executed it correctly.",
+      "parts": [
+        {
+          "page": 14,
+          "kind": "Certificate contents",
+          "head": "What can be checked?",
+          "text": "Each prime record gives the search and node counts, retained tuples by binary level, and the final calculation. Separate scripts check arithmetic, file hashes, prime lists, logarithmic sums and the flag constants.",
+          "say": "The author reports fifty-digit precision with directed rounding of logarithmic bounds. Hashes check file identity, while recomputing the arithmetic checks the numerical claims."
+        },
+        {
+          "page": 14,
+          "kind": "Cross-checks",
+          "head": "Compare different implementations",
+          "text": "Small-prime direct enumeration agreed with the two-branch search. For thirteen speeds the orbit counts at $43,83,199$ matched [11] after normalisation. At 223 the shortcut and full search agreed.",
+          "say": "The author also reports matching narrow and wide encodings on small cases and agreement between general and specialised searches for fourteen speeds."
+        },
+        {
+          "page": 14,
+          "kind": "Cross-checks",
+          "head": "Recount the surviving lifts",
+          "text": "An independent recount checked survivor counts at each binary stage. Small cases exercised binary and Chinese remainder steps. Both level-fourteen searches at $p=877$ reproduced identical logs on rerun.",
+          "say": "A repeated log tests reproducibility. A separate count tests a different potential mistake, such as losing one tuple while moving to a larger modulus."
+        },
+        {
+          "page": 14,
+          "kind": "Lower-case audit",
+          "head": "Check the induction input",
+          "text": "For $\\operatorname{LRC}(12)$ the author checked that all 1092 residual tuples across 91 primes in the for-k-12 snapshot of [11] are equivalent to $(1,\\ldots,12)$. Proposition 4.4 of [10] eliminates them.",
+          "say": "This reference is to the preceding researchers’ Proposition 4.4. The nine-speed input is also located in [11] under the results for ten runners.",
+          "why": "The main theorem inherits the lower cases as hypotheses, which makes the provenance of those calculations relevant."
+        },
+        {
+          "page": 14,
+          "kind": "Scope",
+          "head": "What remains external?",
+          "text": "The author reports selected complete reruns and component checks. The full calculation still relies on the archived sources and certificates and lacks an independent full implementation or formal verification in this paper.",
+          "say": "The linked Lean project covers separate results. Opening it does not certify this entire prime computation."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "title": "7. Concluding remarks",
+      "summary": "The computation identifies which difficult configurations persist at the tested primes.",
+      "parts": [
+        {
+          "page": 14,
+          "kind": "Tightness",
+          "head": "Why some orbits survive",
+          "text": "The two tuples in (8) and the consecutive fourteen-speed tuple are tight. The computations report no other persistent orbits for the 111 archived thirteen-speed primes or for the tested fourteen-speed primes with $\\tau(p)\\ge13$.",
+          "say": "Tight tuples can succeed only at a boundary time that the binary grids miss. The converse is a finite observation about the stated prime sets. It does not classify untested primes.",
+          "viz": "tight"
+        },
+        {
+          "page": 14,
+          "kind": "Acknowledgements",
+          "head": "Earlier contributors",
+          "text": "Allikvere credits Touch Sungkawichai and Tanupat Trakulthongchai for feedback, including Trakulthongchai’s suggestion to present the two runner counts together.",
+          "say": "The first version concerned fourteen runners alone. Joining the results makes it easier to see the use of that case as an input to the next."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "title": "Data availability and use of artificial intelligence",
+      "summary": "The final page identifies the archived calculations and the author’s account of how the work was produced.",
+      "parts": [
+        {
+          "page": 15,
+          "kind": "Archives",
+          "head": "Locate the two sets of evidence",
+          "text": "The archive identifiers are 10.5281/zenodo.22066772 for fourteen runners and 10.5281/zenodo.22667683 for fifteen runners.",
+          "say": "Choose the archive by total runner count. The thirteen-speed test is in the fourteen-runner archive, whereas the fourteen-speed test belongs to the fifteen-runner archive."
+        },
+        {
+          "page": 15,
+          "kind": "Disclosure",
+          "head": "What the author reports",
+          "text": "Allikvere describes language-model help with software, drafting, exploring arguments and finding errors. The author takes responsibility for checking the mathematics, code and data.",
+          "say": "For the computational part the evidence is the search argument, software and archived records. A model’s suggestion by itself cannot establish completeness."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "title": "References",
+      "summary": "The paper’s bibliography separates the geometry behind the speed bound from the earlier computer-assisted runner results.",
+      "parts": [
+        {
+          "page": 15,
+          "kind": "References 1–3",
+          "head": "Related geometry and examples",
+          "text": "[1] Blanco, Criado and Santos study shifted variants and zonotopes. [2] Giri and Kravitz develop the geometric viewpoint. [3] Goddyn and Wong give tight examples.",
+          "say": "The subspace argument in Lemma 3.3 follows [2]. The second persistent tuple in (8) comes from [3]."
+        },
+        {
+          "page": 15,
+          "kind": "References 4–6",
+          "head": "Lattice tools and finite bounds",
+          "text": "[4] Korkine and Zolotareff and [5] Lagarias, Lenstra and Schnorr supply reduced-basis background. [6] Malikiosis, Santos and Schymura give the earlier finite-checking bound.",
+          "say": "The first proof for fourteen runners uses [6] directly. The second replaces its numerical ceiling using the lattice argument developed here."
+        },
+        {
+          "page": 15,
+          "kind": "References 7–9",
+          "head": "Eight through ten runners",
+          "text": "[7–8] Rosenfeld treats eight and nine runners. [9] Trakulthongchai treats nine and ten.",
+          "say": "The forced divisor comes from [7]. The few-exception shift adapts a technique from [8]."
+        },
+        {
+          "page": 15,
+          "kind": "References 10–12",
+          "head": "Previous searches and origins",
+          "text": "[10] Sungkawichai and Trakulthongchai treat eleven to thirteen runners. [11] is Sungkawichai’s source archive, including revisions 755b116 and bd4fb465. [12] is Wills’s 1967 work on Diophantine approximation.",
+          "say": "Source [10] supplies the prime criterion and lower cases used throughout. Source [11] lets the reader trace the residual tuples discussed in Section 6."
+        }
+      ]
+    }
+  ],
+  "redirect": {
+    "s3-1": "r2-3"
+  }
 }

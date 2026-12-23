@@ -76,3 +76,99 @@
  .sheet p.r{overflow-wrap:anywhere}
 }
 @media(max-width:480px){.katex-display{font-size:.94em}}
+
+/* The source sequence stays in the document, including full-width mathematical tables. */
+.sheet .edition{color:var(--muted);font:500 13px/1.5 var(--sans);margin:0 0 13px}
+.ptitle{font-size:clamp(20px,2vw,25px);letter-spacing:0;text-wrap:balance}
+.sheet .pauthor{font:500 14px/1.6 var(--sans);color:var(--ink2);letter-spacing:0}
+.sheet .front{padding:12px 4px 20px}
+.sec{display:flow-root}
+.sheet h3{font-variant:normal;text-wrap:balance}
+.folio{display:flex;gap:12px;align-items:center;margin-top:16px;margin-bottom:4px;font:500 12px/1.4 var(--sans)}
+.folio:after{content:'';height:1px;background:var(--line);flex:1}
+.folio a,.versions a,.part-line a{text-underline-offset:3px}
+.folio a{padding:4px 0}
+.sheet .passage{font-size:18px;line-height:1.64;padding:6px 4px;margin:4px -4px 6px;overflow-wrap:anywhere;scroll-margin-top:10px}
+.sheet .locator{font-size:.95em;font-weight:700}
+.locator:after{content:'.'}
+.passage>.katex,.p-say>.katex,.p-note>.katex,.p-why p>.katex,.p-head>.katex,.p-sym dd>.katex{display:inline-block;max-width:100%;overflow:auto;vertical-align:middle;scrollbar-width:thin}
+.sheet .passage>.katex{vertical-align:-.34em}
+.sheet .passage .katex-html{padding-bottom:.06em}
+.sheet .passage .katex-display{max-width:100%}
+.data-wrap{overflow:auto;max-width:100%;margin:10px 0 12px;max-height:50vh;scrollbar-width:thin}
+.data-wrap table{font:400 14px/1.55 var(--sans);border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;width:100%}
+.data-wrap td,.data-wrap th{padding:7px 10px;border-bottom:1px solid var(--line)}
+.data-wrap tr:nth-child(odd){background:#f6f9f8}
+.data-wrap th{position:sticky;top:0;background:var(--ink);color:white;text-align:right;z-index:1}
+.data-wrap tr>:first-child{text-align:left}
+.data-wrap table .katex{font-size:1.12em}
+.plate{border:1px solid var(--line);max-width:440px;margin:12px auto 18px;padding:12px 14px;background:#fbfcfb;border-radius:10px}
+.plate:hover{border-color:var(--accent)}
+.plate svg{max-width:100%;width:100%;display:block}
+.plate figcaption{font:500 14px/1.5 var(--sans);color:var(--ink);border-top:1px solid var(--line);padding:11px 0 0;margin-top:10px}
+.plate .try{margin-right:5px}
+.plate svg text,.motion svg text{font-family:Inter,system-ui,sans-serif;font-weight:500;font-variant-numeric:tabular-nums}
+.indexes{display:grid;grid-template-columns:1.3fr minmax(145px,.55fr) 1fr;gap:10px;margin-top:6px}
+.indexes label{display:grid;gap:5px;color:var(--muted);font:600 12px/1.4 var(--sans)}
+.indexes select{appearance:auto;background:white;font:500 14px/1.5 var(--sans);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:9px 10px;min-height:42px;width:100%;text-overflow:ellipsis;cursor:pointer}
+.roadmap{display:flex;scrollbar-width:thin}
+.roadmap button{min-width:138px;max-width:235px}
+.p-nav{position:sticky;bottom:-1px;z-index:3;background:white;flex-wrap:nowrap;padding:10px 0;gap:6px}
+.p-nav .btn{padding:6px 9px;font-size:13px;white-space:nowrap}
+.panel-in{padding-bottom:0}
+.part-line{display:flex;align-items:center;gap:10px;color:var(--muted);font:500 12px/1.5 var(--sans);flex-wrap:wrap}
+.part-line button{margin-left:auto;color:var(--accent);font:inherit;cursor:pointer;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:5px 0}
+.kchip{white-space:normal;overflow-wrap:anywhere}
+.p-sym dl div{grid-template-columns:minmax(0,auto) minmax(0,1fr)}
+.p-sym dt,.p-sym dd,.p-crumbs,.panel-in>div,.passage .katex-display{overflow-wrap:anywhere}
+.p-sym dt{overflow:auto;scrollbar-width:thin;max-width:120px}
+.motion h3{font-size:15px;font-weight:600;line-height:1.4}
+.motion .frames{display:flex;gap:6px;align-items:center}
+.motion .frames button{font-size:20px;height:38px;min-width:36px;padding:0 8px}
+.motion .frames .run{background:var(--accent);color:white;border-color:var(--accent);font-size:14px;min-width:70px}
+.motion .frames .run:hover{background:var(--accent-ink)}
+.motion .frames input{min-width:40px;flex:1}
+.motion .frames span{font:500 12px/1.4 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.motion output{font-weight:400;margin-top:10px}
+.demo{display:block}
+.demo svg{margin:9px auto}
+.demo label,.demo .demo-row{margin:6px 0}
+.demo .frames button:disabled{opacity:.55}
+@media(max-width:959px){
+ .reader{padding-top:0}.panel-in{padding-bottom:env(safe-area-inset-bottom)}
+ .sheet .passage{font-size:17px}.p-top{min-height:49px}
+ body.has-sel .reader:has(.expanded){padding-bottom:90dvh}
+ .part-line{margin:-6px 0}
+}
+@media(max-width:640px){
+ .indexes{grid-template-columns:1fr 1fr}
+ .indexes label:first-child{grid-column:1/-1}
+ .indexes select{font-size:15px}
+ .tools .btn{min-height:42px}
+ .sheet .ptitle{font-size:20px}
+ .part-line{gap:6px}
+ .plate{padding:8px}
+ .p-sym dl div{grid-template-columns:1fr}
+ .p-sym dt{max-width:100%}
+}
+@media(max-width:380px){
+ .motion .frames{gap:3px}
+ .motion .frames .run{min-width:60px;font-size:13px}
+ .motion .frames button{min-width:30px}
+ .p-nav .btn{padding:6px;font-size:12px}
+ .p-crumbs button{display:none}
+ .p-crumbs span[aria-hidden]{display:none}
+ .kchip{font-size:10px}.part-line{font-size:11px}
+}
+/* KaTeX auto-render places each inline expression inside an unclassed span. */
+:is(.passage,.p-say,.p-why p,.p-sym dd,.p-head,.p-kids button,.gloss dd) span:not([class]):has(>.katex){display:inline-block;overflow-x:auto;overflow-y:hidden;max-width:100%;vertical-align:middle;scrollbar-width:thin}
+:is(.passage,.p-say,.p-why p,.p-sym dd,.p-head,.gloss dd) span:not([class]):has(>.katex-display){display:block;overflow:visible}
+.p-kids button{max-width:100%}
+.plate,.demo,.p-why,.p-sym{overflow-wrap:anywhere}
+.p-say,.p-why p,.p-sym dd{min-height:min-content}
+#original{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;position:sticky;top:14px}
+.original-bar{display:flex;flex-wrap:wrap;gap:10px;padding:9px 12px;align-items:center;justify-content:space-between;font:500 13px/1.45 var(--sans)}
+.original-bar .btn{min-height:38px;padding:6px 10px;font-size:13px}
+#source-frame iframe{width:100%;height:calc(100dvh - 108px);display:block;border:0;background:var(--soft)}
+.part-line .source-switch{margin-left:0}
+@media(max-width:959px){.source-switch{display:none}}

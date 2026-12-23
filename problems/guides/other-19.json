@@ -3,192 +3,991 @@
   "by": "Iwan Jensen · arXiv preprint · 2013",
   "href": "https://arxiv.org/abs/1309.6709",
   "intro": "How can you count walks without storing their whole history? Jensen records which pieces still have to meet. This makes it cheaper to discard impossible completions and gives exact counts through 79 steps.",
-  "scope": "Compare two ways of joining a cut path and see which fits a remaining step budget.",
+  "scope": "Trace the transfer matrix, walk counts and analysis of the series.",
   "gloss": [
+    [
+      "\\Omega_n",
+      "The collection of $n$-step self-avoiding walks with a fixed starting point.",
+      "r2-2"
+    ],
+    [
+      "W_{\\max}",
+      "Largest width retained in the rectangle calculation.",
+      "r3-3"
+    ],
+    [
+      "\\sigma_b,\\sigma_t",
+      "Flags tracking whether the walk has touched the bottom and top borders.",
+      "r4-13"
+    ],
+    [
+      "n_{\\rm cur}, n_{\\rm add}",
+      "Shortest length already present in a state and the minimum further work required.",
+      "r5-1"
+    ],
+    [
+      "\\nu",
+      "Exponent governing typical distances as the number of steps grows.",
+      "r9-3"
+    ],
+    [
+      "\\Delta_1",
+      "First noninteger correction exponent in the scaling expansion.",
+      "r9-10"
+    ],
     [
       "c_n",
       "Number of self-avoiding walks of length n from the origin",
-      "s5-3"
+      "r2-2"
     ],
     [
       "W,L",
       "Width and length of a bounding rectangle, in unit cells",
-      "s1-2"
+      "r3-1"
     ],
     [
       "S",
       "State at a moving cut through the rectangle",
-      "s3-3"
+      "r4-10"
     ],
     [
       "G_S(x)",
       "Polynomial recording the counts by length in state S",
-      "s3-3"
+      "r4-10"
     ],
     [
       "N",
       "Largest length being counted",
-      "s1-3"
+      "r3-3"
     ],
     [
       "\\mu",
       "Connective constant, the exponential growth factor",
-      "s5-3"
+      "r2-6"
     ],
     [
       "\\gamma",
       "Exponent in the predicted law for the counts",
-      "s5-3"
+      "r2-5"
     ]
   ],
+  "related": [],
+  "pdf": "https://arxiv.org/pdf/1309.6709",
+  "edition": "arXiv 1309.6709v1",
+  "pages": 19,
   "sections": [
     {
-      "title": "A box for every walk",
-      "summary": "The infinite lattice can be replaced by a finite collection of rectangles when the length of the walk has a limit.",
-      "ref": "§2 · Finite-lattice method",
+      "page": 1,
+      "title": "Abstract",
+      "summary": "An open walk and a closed polygon impose different endpoint rules. Jensen adapts a fast method for polygons to count open walks and measure their size.",
       "parts": [
         {
-          "kind": "Definition",
-          "text": "A square-lattice walk starts at the origin, takes unit steps along grid edges and never visits a vertex twice.",
-          "head": "What counts as a different walk?",
-          "say": "A single step has four choices. Each gives three possible second steps, since immediately going back would revisit the start. That gives $c_2=12$ when different directions count separately.",
-          "why": "A drawing inside a box must ultimately account for the step sequences counted from a fixed starting point."
+          "page": 1,
+          "kind": "Method",
+          "head": "A way to look ahead",
+          "text": "A transfer matrix carries information across a rectangle one vertex at a time. The new state records the connections that must still be made.",
+          "say": "Imagine covering the right side of a drawing. Where the line disappears under the cover, mark which loose strands have to meet on the hidden side. That agreement can be checked long before drawing the rest of the line.",
+          "viz": "cuts"
         },
         {
-          "kind": "Proof step",
-          "text": "A walk spanning a rectangle of $W$ by $L$ cells needs at least $W+L$ steps.",
-          "head": "Both distances cost steps",
-          "say": "Reaching both vertical sides takes at least $L$ horizontal steps. Reaching both horizontal sides takes at least $W$ vertical steps. A step contributes to just one of these totals.",
-          "why": "A walk of at most 12 steps cannot span a rectangle seven cells wide and six cells high."
-        },
-        {
-          "kind": "Formula",
-          "text": "With $W\\le L$ and a length cut-off $N$, keep only widths $W\\le\\lfloor N/2\\rfloor$ and lengths $L\\le N-W$.",
-          "head": "Use the tightest box",
-          "say": "Every walk has a unique smallest axis-aligned rectangle. Requiring contact with all four sides prevents a walk being counted again inside larger rectangles. Exchanging the axes doubles the contribution when $W\\ne L$.",
-          "why": "At $N=79$, it is enough to consider shorter sides of at most 39 cells."
-        }
-      ]
-    },
-    {
-      "title": "Future connections",
-      "summary": "A line sweeps across each rectangle. The part of the walk to the right has to connect the edges cut by that line into a valid path.",
-      "ref": "§2.1 · Figures 1–3 and Equation (1)",
-      "parts": [
-        {
-          "kind": "Definition",
-          "text": "Read the cut from bottom to top. Record 0 for an empty edge, 1 and 2 for the lower and upper ends of an arc, and 3 for an edge leading to a free endpoint.",
-          "head": "Read the digits like brackets",
-          "say": "In $102$ the middle edge is absent and the other two must connect on the right. The digit 3 identifies a piece that runs to a walk endpoint on the right without coming back to the cut.",
-          "why": "An open walk has two ends, so the cut can have at most two free edges."
-        },
-        {
-          "kind": "Example",
-          "text": "The pattern $1122$ requires nested arcs, while $1212$ requires two separate arcs.",
-          "head": "Why is the matching unique?",
-          "say": "Match each 2 to the latest unmatched 1. Connecting the first 1 to the first 2 in $1122$ would force the remaining two ends to cross that connection.",
-          "why": "This lets a short string describe a connection requirement without listing the future path.",
-          "viz": true
-        },
-        {
-          "kind": "Proof step",
-          "text": "The state also keeps track of contact with the upper and lower borders.",
-          "head": "Two extra yes-or-no questions",
-          "say": "Two partial walks can meet the cut in precisely the same way, but only one may already have touched the bottom. Their remaining requirements then differ.",
-          "why": "Jensen can combine counts only when the information needed to finish the walk agrees."
-        }
-      ]
-    },
-    {
-      "title": "Move one vertex",
-      "summary": "Each update adds one lattice vertex. Only the edges beside the bend in the cut can change their occupied or empty status.",
-      "ref": "§2.1 · Figures 3–6",
-      "parts": [
-        {
-          "kind": "Proof step",
-          "text": "A vertex can be unused, be an endpoint, or connect two edges. If two occupied edges enter the bend, the local pair must be $12$.",
-          "head": "Why can’t we join any two ends?",
-          "say": "Each incoming edge needs a partner specified by the state. The pair $21$ already owes two connections elsewhere. Joining it would break both promises. The pair $12$ can finish the required arc here.",
-          "why": "The local degree restriction prevents branches. The connectivity rules ensure that the result is one open walk."
-        },
-        {
-          "kind": "Example",
-          "text": "Inserting a new pair inside the arc $1002$ can change the pattern to $1212$.",
-          "head": "Look at the two middle positions",
-          "say": "The new edges are already joined on the processed side. The future connections now go from the bottom edge to the second, and from the third to the top. Trace all three links and the original outer ends still communicate.",
-          "why": "The update changes the future matching without changing the connectivity that the previous state required."
-        },
-        {
-          "kind": "Formula",
-          "text": "Adding $k$ occupied edges in a move from $S$ to $S'$ gives $$G_{S'}(x)\\gets G_{S'}(x)+x^kG_S(x).$$",
-          "head": "Store a count at each length",
-          "say": "Suppose three partial paths have length 7 and two have length 9. Their polynomial is $3x^7+2x^9$. Adding two edges shifts the contribution to $3x^9+2x^{11}$.",
-          "why": "Different ways to reach the same state add their counts. This avoids storing a separate drawing of every partial walk."
-        }
-      ]
-    },
-    {
-      "title": "Prune the search",
-      "summary": "Jensen uses the specified future connections to count the steps that are still unavoidable.",
-      "ref": "§§2.2–2.3 · Table 1",
-      "parts": [
-        {
-          "kind": "Formula",
-          "text": "An arc joining positions $i\\lt j$ at nesting level $\\ell$ costs at least $j-i+2\\ell$ extra edges.",
-          "head": "Why do outer arcs cost more?",
-          "say": "The vertical distance is $j-i$. A simple innermost connection can run straight along the next column. An arc enclosing it has to go at least one column farther out and come back. Each extra layer costs two steps.",
-          "why": "With the matching fixed, one can read off these costs from the cut.",
-          "viz": true
-        },
-        {
-          "kind": "Proof step",
-          "text": "Discard a state if $n_{\\rm cur}+n_{\\rm add}\\gt N$.",
-          "head": "An early exit that loses no counted walks",
-          "say": "Here $n_{\\rm cur}$ is the shortest length stored for this state. The extra cost must take account of connecting arcs, reaching required borders and spanning the necessary length. If even the cheapest completion exceeds the cut-off, every longer one will too.",
-          "why": "An underestimate of the cost may waste time. An overestimate could throw away a valid walk."
-        },
-        {
+          "page": 1,
           "kind": "Result",
-          "text": "In the comparison at 61 steps, CPU time fell from about 138 hours to about 40 hours.",
-          "head": "What did the change save?",
-          "say": "The new count of states is only moderately smaller. A large part of the saving comes from cheaper decisions about which states to discard.",
-          "why": "This is a measured comparison for the implementations in the paper. Speedups depend on the problem size and implementation."
+          "head": "Two lengths to remember",
+          "text": "The calculation extends exact walk counts from 71 to 79 steps and measurements of walk geometry from 59 to 71 steps.",
+          "say": "Counting contributes one unit per walk. Measuring distances requires additional information for each contribution, so it reaches a smaller maximum length."
         }
       ]
     },
     {
-      "title": "Exact counts and estimates",
-      "summary": "The calculation produces integers. The subsequent analysis uses them as evidence about arbitrarily long walks.",
-      "ref": "§3 · Table 2 and §4 · Equation (2)",
+      "page": 1,
+      "title": "1. Introduction",
+      "summary": "Specify what counts as a distinct walk, then separate the growth of the number being counted from the work needed to calculate it.",
       "parts": [
         {
-          "kind": "Proof step",
-          "text": "The calculation stores counts modulo $2^{62}$ and $2^{62}-1$, then combines the residues.",
-          "head": "Recover a large integer from small remainders",
-          "say": "As a small example, a number giving remainder 2 modulo 5 and remainder 3 modulo 7 is 17 modulo 35. The Chinese remainder theorem works because the moduli have no common factor greater than one.",
-          "why": "A known bound below the product of the moduli makes the reconstructed count unique."
+          "page": 1,
+          "kind": "Motivation",
+          "head": "A lattice polymer",
+          "text": "A self-avoiding walk, abbreviated SAW, models a chain whose units cannot occupy the same lattice site [1–3].",
+          "say": "On the square lattice each move goes one unit north, south, east or west. Trying to return to any visited vertex violates the rule, even if the arriving edge is new.",
+          "viz": "walk"
         },
         {
+          "page": 1,
+          "kind": "Definition",
+          "head": "Count the moves",
+          "text": "An $n$-step walk $\\omega=(\\omega_0,\\ldots,\\omega_n)$ consists of $n+1$ different vertices, with consecutive ones nearest neighbours. Let $c_n$ be the size of $\\Omega_n$.",
+          "say": "The first vertex exists before any move. One move offers four choices. A second offers three because going straight back is forbidden, so $c_1=4$ and $c_2=12$.",
+          "viz": "walk"
+        },
+        {
+          "page": 1,
+          "kind": "Convention",
+          "head": "Which drawings are identical?",
+          "text": "Translating the starting point preserves a walk. Rotating or reflecting the step sequence can give a different walk.",
+          "say": "North followed by east and east followed by north have the same displacement but visit different intermediate vertices. They count separately."
+        },
+        {
+          "page": 1,
+          "kind": "Definition",
+          "head": "Closing an open path",
+          "text": "If the endpoints are adjacent, an unused edge between them closes the path into a self-avoiding polygon, or SAP.",
+          "say": "Three sides of a square have two free endpoints. Inserting the fourth side changes the problem to counting closed rings. The walk algorithm must avoid accidentally doing this."
+        },
+        {
+          "page": 1,
+          "kind": "Growth law",
+          "head": "What makes large lengths hard?",
+          "text": "The predicted leading form is $c_n\\sim A\\mu^n n^{\\gamma-1}$, with $\\gamma=43/32$ from statistical-mechanics arguments [4,5].",
+          "say": "The exponential factor supplies most of the growth. The additional power is $n^{11/32}$. Section 4 tests the prediction numerically. These asymptotics have a different status from the finite integer counts."
+        },
+        {
+          "page": 1,
+          "kind": "Complexity",
+          "head": "Cost of following every walk",
+          "text": "Direct enumeration has time growing roughly as $\\lambda^n$ with $\\lambda$ close to the growth constant $\\mu\\approx2.638$ [6].",
+          "say": "If a procedure spends time visiting every path, a rapidly growing number of paths means a rapidly growing bill. The transfer matrix lets one update represent many histories."
+        },
+        {
+          "page": 2,
+          "kind": "Figure 1",
+          "head": "Draw a bounding rectangle",
+          "text": "The paper’s example spans a rectangle of ten by eight unit cells.",
+          "say": "A grid with ten cells along a side has eleven vertices along that side. The illustration here draws a new example of the same dimensions. Track when it reaches each border.",
+          "viz": "box"
+        },
+        {
+          "page": 2,
+          "kind": "History",
+          "head": "Use finite regions",
+          "text": "Enting [7] counted polygons in finite boxes and combined their contributions. The reported growth rate of the work was $3^{n/4}$, giving base $\\sqrt[4]3\\approx1.316$.",
+          "say": "A finite box suffices at each length limit because no step can move the walk farther than one unit. The number of distinctions to remember is tied to the width of a cut."
+        },
+        {
+          "page": 2,
+          "kind": "History",
+          "head": "Reject a state that cannot finish",
+          "text": "The polygon refinement [8] brought the estimated base down to about 1.2 by pruning states whose shortest possible completion would exceed the requested length.",
+          "say": "If a partial shape already needs nine more steps and only eight are available, no later decision can rescue it.",
+          "viz": "example"
+        },
+        {
+          "page": 2,
+          "kind": "History",
+          "head": "The open-walk versions",
+          "text": "Conway, Enting and Guttmann [9] introduced their finite-lattice walk algorithm in 1993. Jensen’s 2004 pruned version [10] had an estimated base near 1.334.",
+          "say": "Pruning itself can take substantial time. A method that avoids many continuations can still be expensive if it has to compare many ways of joining the remaining strands."
+        },
+        {
+          "page": 2,
+          "kind": "New approach",
+          "head": "Exchange past and future",
+          "text": "The polygon method of Clisby and Jensen [11] stores prescribed right-hand connections. This paper carries that idea over to walks.",
+          "say": "Future connections complicate insertion rules but make the minimum cost of finishing much easier to compute. The next sections work through both sides of this trade.",
+          "viz": "cuts"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": "2. The finite-lattice method and TM algorithms",
+      "summary": "Assign each walk to its smallest bounding rectangle. The finite collection of possible rectangles depends on the maximum length being counted.",
+      "parts": [
+        {
+          "page": 3,
+          "kind": "Geometry",
+          "head": "Make the box unique",
+          "text": "Use rectangles $W$ cells wide and $L$ cells long, with $W\\le L$ by square-lattice symmetry. A counted walk must span both dimensions.",
+          "say": "Take the minimum and maximum horizontal and vertical coordinates of a walk. These four extremes give its unique box up to translation, so the same walk cannot be counted by a larger box.",
+          "viz": "box"
+        },
+        {
+          "page": 3,
+          "kind": "Bound",
+          "head": "Pay for both dimensions",
+          "text": "At least $L$ horizontal steps and $W$ vertical steps are needed. Therefore $n\\ge W+L$.",
+          "say": "The horizontal distance between the leftmost and rightmost visited vertices is $L$. A step in the other direction cannot help cover that distance. The same reasoning applies vertically."
+        },
+        {
+          "page": 3,
+          "kind": "Cutoff",
+          "head": "Choose the finite range",
+          "text": "Set $N=2W_{\\max}+1$. Include $W\\le W_{\\max}$ and $$W\\le L\\le 2W_{\\max}-W+1.$$",
+          "say": "The upper limit is $N-W$. The first omitted width is $W_{\\max}+1$, whose shortest spanning walk already needs $2W_{\\max}+2=N+1$ steps.",
+          "viz": "rectangles"
+        },
+        {
+          "page": 3,
+          "kind": "Counting",
+          "head": "Double the nonsquares",
+          "text": "When $L\\gt W$ the contribution is used twice. Summing the boxes gives the counts per starting vertex through $N$.",
+          "say": "A quarter-turn gives a pairing between wide and tall rectangles. For a square both orientations already occur in the same rectangle. A straight walk is the limiting case with one span zero.",
+          "viz": "rectangles"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": "2.1. Outline of the new TM algorithm",
+      "summary": "Encode how strands meet to the right of the cut. Advance the cut one vertex at a time, retaining exactly the updates compatible with a single open walk.",
+      "parts": [
+        {
+          "page": 3,
+          "kind": "Construction",
+          "head": "Cut the line",
+          "text": "A vertical cut breaks the walk into pieces. A right-hand piece can join two cut edges, forming an arc, or connect one edge to a final endpoint.",
+          "say": "A path has exactly two endpoints. Consequently at most two right-hand pieces can end freely. This is the extra freedom needed for walks compared with polygons.",
+          "viz": "cuts"
+        },
+        {
+          "page": 3,
+          "kind": "Two descriptions",
+          "head": "What information survives?",
+          "text": "Past states record connections to the left. Future states prescribe those to the right. Reflection exchanges the two descriptions.",
+          "say": "The number of potential descriptions does not explain the speedup. The gain comes from making the cost of satisfying a prescribed pairing easier to calculate."
+        },
+        {
+          "page": 3,
+          "kind": "Figure 2",
+          "head": "Follow the free edges",
+          "text": "The paper places three cuts in one walk. In order they leave two, one and zero free edges on the right.",
+          "say": "A free edge heads for a true endpoint. It need not remain free after the next vertex update. In the drawing each free stub ends with a dot.",
+          "viz": "cuts"
+        },
+        {
+          "page": 4,
+          "kind": "Equation (1)",
+          "head": "Read four edge states",
+          "text": "{{$\\sigma_i$|Meaning;;0|No occupied edge;;1|Lower end of an arc;;2|Upper end of an arc;;3|Free edge}}",
+          "say": "Read upwards from the bottom of the cut. Think of 1 as an opening bracket and 2 as its closing bracket. A 3 consumes no bracket.",
+          "viz": "cuts"
+        },
+        {
+          "page": 4,
+          "kind": "Figure 2 · Signatures",
+          "head": "Decode the strings",
+          "text": "The three bottom-up signatures are $030010230$, $300000012$ and $102001002$.",
+          "say": "In the first, positions five and seven are paired and positions two and eight are free. In the last, positions one and three pair, as do six and nine.",
+          "viz": "cuts"
+        },
+        {
+          "page": 4,
+          "kind": "Uniqueness",
+          "head": "Why do labels suffice?",
+          "text": "An upper endpoint closes the most recent unclosed lower endpoint. Connecting it differently would cross an arc.",
+          "say": "With $1122$ the third mark closes the second and the fourth closes the first. Pairing the first with the third and the second with the fourth would force an intersection.",
+          "viz": "example"
+        },
+        {
+          "page": 4,
+          "kind": "Figure 3",
+          "head": "Move one corner at a time",
+          "text": "Rather than adding an entire column, move a kink in the cut past one lattice vertex. The two incoming edges are replaced by two outgoing ones.",
+          "say": "The cut has a little step in it. Only the edges touching that step can change their occupation at this move, although labels farther away may change.",
+          "viz": "kink"
+        },
+        {
+          "page": 4,
+          "kind": "Constraints 1–2",
+          "head": "Length and degrees",
+          "text": "Each occupied edge earns a factor $x$. Two endpoints have degree one, and all other sites have degree zero or two.",
+          "say": "A vertex can be unused, carry a turn or belong to a straight segment. Three incident edges would produce a branch.",
+          "viz": "kink"
+        },
+        {
+          "page": 4,
+          "kind": "Constraints 3–4",
+          "head": "A single spanning component",
+          "text": "All occupied edges must belong to one connected component and the walk must touch all four borders.",
+          "say": "A detached cycle next to a valid open path could pass the degree check. Matching the prescribed arcs and checking completion are what exclude this situation."
+        },
+        {
+          "page": 4,
+          "kind": "Generating function",
+          "head": "Merge equal states",
+          "text": "For each signature $S$ keep a polynomial $G_S(x)$ truncated after the desired maximum degree. Its coefficient of $x^m$ counts represented partial walks of length $m$.",
+          "say": "If three histories of length four reach the same state they contribute $3x^4$. Any future choice compatible with the state acts on all three together.",
+          "viz": "polynomial"
+        },
+        {
+          "page": 5,
+          "kind": "Update formula",
+          "head": "Shift and add",
+          "text": "A move $S\\to S'$ inserting $k\\in\\{0,1,2\\}$ edges updates $$G_{S'}(x)\\leftarrow G_{S'}(x)+x^k G_S(x).$$",
+          "say": "Multiplying by $x^2$ moves every coefficient two places towards longer lengths. Add to the existing polynomial because a different source can reach the same target.",
+          "viz": "polynomial"
+        },
+        {
+          "page": 5,
+          "kind": "Degree rule",
+          "head": "Choose the new edges",
+          "text": "Two empty incoming edges allow zero, one or two new edges. One occupied input allows at most one new edge. Two occupied inputs require both outputs empty.",
+          "say": "These are necessary degree conditions. The labels can still prohibit a degree-legal move if it joins the wrong strands.",
+          "viz": "kink"
+        },
+        {
+          "page": 5,
+          "kind": "Boundary flags",
+          "head": "Remember the two side conditions",
+          "text": "Append two binary flags $\\sigma_b,\\sigma_t$ for lower and upper border contact. They distinguish neither, either one or both.",
+          "say": "Two partial paths with the same cut labels may have visited different borders. Merging them without these flags could count a walk in a box it never spans."
+        },
+        {
+          "page": 5,
+          "kind": "Initialisation",
+          "head": "Begin at the left border",
+          "text": "Only in the first column may the completely empty state start a walk. Insert a single free edge or two edges, both marked free.",
+          "say": "Those two outputs already meet at the starting vertex. Requiring them to meet again on the future side would close a polygon. Both must instead head towards endpoints.",
+          "viz": "kink"
+        },
+        {
+          "page": 5,
+          "kind": "Incoming 12",
+          "head": "Honour a prescribed pair",
+          "text": "When both incoming edges are occupied only $12$ is allowed. Join the pair at the kink and leave both outgoing edges empty.",
+          "say": "The incoming edges are consecutive along the cut, so these labels designate matching partners. Other occupied edges stay to be processed."
+        },
+        {
+          "page": 5,
+          "kind": "Completion",
+          "head": "When the last strand disappears",
+          "text": "If the join leaves no occupied cut edge, count the finished walk only if it has reached both required borders.",
+          "say": "The start has already ensured left contact. The current column determines the right extent. Width and length restrictions still apply when the box is counted."
+        },
+        {
+          "page": 5,
+          "kind": "Forbidden joins",
+          "head": "Which pairs must be excluded?",
+          "text": "The other pairs $11,22,21,13,23,31,32,33$ cannot meet at the kink.",
+          "say": "For instance $21$ closes one arc and starts another. Joining these marks directly would break the prescribed future pairing. Two free strands cannot simply be joined either."
+        },
+        {
+          "page": 6,
+          "kind": "State restriction",
+          "head": "Five local cases suffice",
+          "text": "Arrange the update so the vertical kink edge stays empty except at a $12$ join. The possible incoming states reduce to $00,10,20,30,12$.",
+          "say": "Reject moves that would create an illegal double occupancy at the next vertex. That look-ahead shortens the list of cases to consider here."
+        },
+        {
+          "page": 6,
+          "kind": "Incoming 10",
+          "head": "Continue a lower end",
+          "text": "A lower arc end must leave along one outgoing edge. A vertical continuation requires the edge immediately below to be empty.",
+          "say": "Turning into an occupied position would force a forbidden pair at the next kink. A lower end cannot finish by itself."
+        },
+        {
+          "page": 6,
+          "kind": "Incoming 20",
+          "head": "Continue or join an upper end",
+          "text": "A vertical move of an upper end is permitted with an empty or lower edge below. In the latter case check whether this finishes the walk.",
+          "say": "A lower edge underneath an upper one is the permitted $12$ pair. If other edges remain, the joined arc is only one part of the required completion."
+        },
+        {
+          "page": 6,
+          "kind": "Incoming 30",
+          "head": "A possible true endpoint",
+          "text": "A free edge can continue under the same turning restriction as $10$, or terminate at this vertex. On termination check for completion.",
+          "say": "The special label 3 gives the option that the other arc labels lack. Terminating it uses a genuine endpoint."
+        },
+        {
+          "page": 6,
+          "kind": "Incoming 00",
+          "head": "Introduce a new piece",
+          "text": "Both outputs may stay empty. With no free edges in a nonempty signature, the alternative is to occupy both outputs and splice into an accessible existing arc.",
+          "say": "The two outputs already meet on the processed side. Pairing them together again would isolate a polygon. They have to take over connections to an existing arc.",
+          "viz": "splice"
+        },
+        {
+          "page": 6,
+          "kind": "Figure 4 · Inside",
+          "head": "Split the containing arc",
+          "text": "When the insertion occurs inside an existing arc, the lower new end connects towards the lower old end and the upper towards the upper.",
+          "say": "Joining opposite ends here would cross strands. The resulting two future arcs lie side by side.",
+          "viz": "splice"
+        },
+        {
+          "page": 7,
+          "kind": "Figure 4 · Signature changes",
+          "head": "Read each insertion",
+          "text": "An inside insertion gives $1002\\to1212$. Outside, either $0012\\to1122$ or $1200\\to1122$.",
+          "say": "In the second case both inserted labels are 1. The original lower label becomes 2. The partner assignment changes even at a site whose occupancy did not change.",
+          "viz": "splice"
+        },
+        {
+          "page": 7,
+          "kind": "Figure 5",
+          "head": "Which arcs can be reached?",
+          "text": "An existing arc may be spliced only if the connection can be drawn without crossing any other arc.",
+          "say": "Imagine moving a pen from the insertion point without lifting it or cutting across the drawn arcs. A nested arc behind another one cannot be reached.",
+          "viz": "access"
+        },
+        {
+          "page": 7,
+          "kind": "Figure 5 · Branches",
+          "head": "Three possible targets",
+          "text": "In the example there are three reachable arcs. A deeper nested arc and those beyond the outer enclosure are hidden.",
+          "say": "For each reachable target apply one of the basic inside or outside changes. One source can therefore generate several different successor signatures.",
+          "viz": "access"
+        },
+        {
+          "page": 7,
+          "kind": "Free-edge insertions",
+          "head": "Use an available endpoint",
+          "text": "With one accessible free edge, insert a single edge or attach either end of a new pair. The other arcs are left intact.",
+          "say": "A free edge is usable only if no intervening arc blocks it. Two accessible free edges can provide two possible targets."
+        },
+        {
+          "page": 8,
+          "kind": "Figure 6",
+          "head": "Three transformations",
+          "text": "Suppressing zeros, insertion above a free mark gives $3\\to12$, $3\\to123$ or $3\\to132$. Insertion below has the reflected versions.",
+          "say": "One new edge consumes the old free mark to form an arc. With two new edges, one remains free, and its position in the label string depends on which edge was attached.",
+          "viz": "free"
+        },
+        {
+          "page": 8,
+          "kind": "Below the kink · Free",
+          "head": "Start with 300",
+          "text": "A new pair can take $300$ to $123$. A vertical single edge joins the free edge below, yielding a completion or the intermediate $120$.",
+          "say": "The digit 3 below the kink supplies an immediately reachable partner. If no other occupied edge survives the join, the border tests decide whether to record the walk.",
+          "viz": "free"
+        },
+        {
+          "page": 8,
+          "kind": "Below the kink · Free",
+          "head": "Insert a horizontal single edge",
+          "text": "Find an accessible free partner above or below. A partner above turns the new mark into 1 and the old 3 into 2. With the partner below the roles swap.",
+          "say": "The lower of the two sites always opens the arc. The insertion has reduced the number of free marks by one."
+        },
+        {
+          "page": 8,
+          "kind": "Below the kink · Upper or lower",
+          "head": "Do not run into another arc",
+          "text": "When an arc label lies immediately below, the single-edge insertion can go horizontally if it has an accessible free target.",
+          "say": "Both lower and upper labels are already promised to another edge. This is why the vertical option from the previous case is unavailable."
+        },
+        {
+          "page": 8,
+          "kind": "Below the kink · Empty",
+          "head": "All local insertion types",
+          "text": "With a free partner above, a pattern $000\\cdots3$ can become $100\\cdots2$, $001\\cdots2$, $301\\cdots2$ or $103\\cdots2$.",
+          "say": "The first two possibilities use a single output. The last two use both and choose which newly inserted edge keeps the free role. Their mirror images cover a partner below.",
+          "viz": "free"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "title": "2.2. Pruning",
+      "summary": "The payoff for the longer update rules is that the pairing needed to finish a state is already known.",
+      "parts": [
+        {
+          "page": 9,
+          "kind": "Test",
+          "head": "Stop when even the shortest route is too long",
+          "text": "Reject the state when $$n_{\\rm cur}+n_{\\rm add}\\gt N=2W_{\\max}+1.$$",
+          "say": "Use the lowest nonzero degree of $G_S$ for the current length. If even that shortest history cannot finish, every longer history represented by the same state also fails.",
+          "viz": "example"
+        },
+        {
+          "page": 9,
+          "kind": "Geometry",
+          "head": "Three obligations remain",
+          "text": "Account for connecting the strands, touching any missing top or bottom boundary and extending far enough in the length direction to give $L\\ge W$.",
+          "say": "Near maximum width there is little room for detours. A long excursion can exhaust the remaining step budget even if all arcs can be closed locally."
+        },
+        {
+          "page": 9,
+          "kind": "Old method",
+          "head": "Minimise over connections",
+          "text": "A past description can require searching several possible pairings to find the cheapest legal completion.",
+          "say": "Two close endpoints might seem the cheapest pair. Choosing them could leave other endpoints trapped or force a loop. A local choice need not give a legal global solution."
+        },
+        {
+          "page": 9,
+          "kind": "New method",
+          "head": "Read off the arc cost",
+          "text": "An arc joining positions $i\\lt j$ with nesting requirement $\\ell$ costs $$j-i+2\\ell.$$",
+          "say": "The vertical gap costs $j-i$. Every extra column needed to clear an inner arc requires one step out and one back. In $1122$ the inner arc costs one and the outer costs five.",
+          "viz": "example"
+        },
+        {
+          "page": 9,
+          "kind": "Complexity",
+          "head": "Scan the width once",
+          "text": "Free ends add no arc-pairing cost but can help meet the border and length requirements. The paper gives $O(W)$ operations for the pruning scan.",
+          "say": "The pairing is fixed. Many lattice routes can realise it. Read the opening and closing labels in order and keep track of the depths of finished inner arcs."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "title": "2.3. Comparative study of the algorithms",
+      "summary": "The new procedure may generate more candidate successors per state. Does eliminating the expensive pairing search compensate in practice?",
+      "parts": [
+        {
+          "page": 9,
+          "kind": "Worst case",
+          "head": "How many successors?",
+          "text": "The old update yields $O(1)$ signatures and the new one can yield $O(W)$. Jensen expects the average to remain bounded.",
+          "say": "Many distant targets are hidden behind arcs. Others require so much additional length that the pruning rule removes them immediately.",
+          "viz": "access"
+        },
+        {
+          "page": 9,
+          "kind": "Comparison",
+          "head": "Where the time goes",
+          "text": "The old pruning cost is thought to grow exponentially in $W$. The new cost is linear in $W$.",
+          "say": "This is a comparison of one state’s pruning work. The number of states as a whole still grows quickly with the walk length."
+        },
+        {
+          "page": 10,
+          "kind": "Table 1 · Old implementation",
+          "head": "Before changing the pairing",
+          "text": "{{$N$|States|Terms|Time;;41|258167|949978|00:04:03;;43|458272|1656198|00:09:10;;45|794580|2922585|00:20:33;;47|1404805|5204306|00:45:03;;49|2479142|9155623|01:33:09;;51|4303075|16201349|03:15:17;;53|7698939|28342605|06:55:35;;55|13457105|49905607|15:21:27;;57|23486864|89241921|32:22:55;;59|42037696|154839352|67:15:57;;61|72844262|275510888|138:10:11}}",
+          "say": "Each row records maximum length, state count, polynomial term count and elapsed CPU time in hours, minutes and seconds. The caption says SAP, but the surrounding discussion and Figure 7 identify this comparison as the walk calculation."
+        },
+        {
+          "page": 10,
+          "kind": "Table 1 · New implementation",
+          "head": "After changing the pairing",
+          "text": "{{$N$|States|Terms|Time;;41|237959|237959|00:02:07;;43|417066|1514488|00:04:27;;45|728771|2669337|00:09:31;;47|1293429|4646527|00:20:49;;49|2257207|8153021|00:38:11;;51|3932460|14608709|01:20:35;;53|6945579|25443108|02:33:12;;55|12198903|44768207|05:24:34;;57|21475037|78816673|11:08:06;;59|37409087|138688285|21:41:24;;61|65787437|245737647|39:58:11}}",
+          "say": "The first row prints the same count for terms and configurations. The numbers here retain that entry. At 61 steps both state and term counts decrease much less than CPU time.",
+          "viz": "timings"
+        },
+        {
+          "page": 10,
+          "kind": "Comparison",
+          "head": "Compute the saving",
+          "text": "At $N=61$ the time decreases from 138 hours 10 minutes 11 seconds to 39 hours 58 minutes 11 seconds.",
+          "say": "Divide the two times in seconds. The ratio is about 0.289, so the saving is about 71%. A reduction of only about 10% in configurations cannot on its own explain that gain.",
+          "viz": "timings"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "title": "3. Extended SAW enumerations",
+      "summary": "Use the new algorithm on multiple processors. Separate contributions by a property that stays fixed during a group of updates.",
+      "parts": [
+        {
+          "page": 10,
+          "kind": "Parallel method",
+          "head": "What survives a change of label?",
+          "text": "An update can alter a distant arc label but cannot change an edge between empty and occupied unless it is at the kink.",
+          "say": "In $0012\\to1122$ the old 1 becomes 2. Its partner changed, but the position stayed occupied. This weaker invariant is enough to divide the work.",
+          "viz": "splice"
+        },
+        {
+          "page": 10,
+          "kind": "Data decomposition",
+          "head": "Separate independent work",
+          "text": "Group states by occupation in the part of the cut away from the current updates, following [10,12].",
+          "say": "While the kink processes one portion of the cut, group by the other portion. Repartition when the moving corner reaches the next portion."
+        },
+        {
+          "page": 11,
+          "kind": "Figure 7",
+          "head": "Plot the time ratio",
+          "text": "For each $N$ plot $T_{\\rm new}/T_{\\rm old}$. The ratios generally fall as the maximum length increases.",
+          "say": "The plotted values here are calculated from Table 1. Shared multicore processors can introduce some scatter. The general decline is more useful than any one small variation.",
+          "viz": "timings"
+        },
+        {
+          "page": 11,
+          "kind": "Communication",
+          "head": "Two exchanges per column",
+          "text": "Between redistributions the processors can work independently. Two data redistributions suffice for each added column.",
+          "say": "Communication is needed when a different subset of edge occupations becomes the grouping key. It need not occur after each individual vertex."
+        },
+        {
+          "page": 11,
+          "kind": "Resources",
+          "head": "Size of the run",
+          "text": "The main computation used the NCI facility at ANU. The cluster had 1,492 nodes, typically eight 2.93 GHz cores and 24 GB per node. The count used up to 400 cores and about 1 TB.",
+          "say": "The reported total is about 16,500 CPU-hours. Summing work across processors gives a larger number than the hours spent waiting for a parallel job."
+        },
+        {
+          "page": 11,
+          "kind": "Arithmetic",
+          "head": "Store remainders",
+          "text": "For counts use $m_0=2^{62}$ and $m_1=2^{62}-1$, then reconstruct by the Chinese remainder theorem.",
+          "say": "Consecutive integers are coprime, so a pair of residues fixes one integer modulo their product. The product exceeds the required counts. The small example shows both remainders identifying one number.",
+          "viz": "residues"
+        },
+        {
+          "page": 11,
+          "kind": "Trade-off",
+          "head": "Compute both at once",
+          "text": "Processing both moduli in the same run increased memory by about 50% and time by about 15% relative to one modulus.",
+          "say": "The state transitions can be shared. Since CPU time was the scarcer resource, the extra memory bought a worthwhile saving."
+        },
+        {
+          "page": 12,
+          "kind": "Table 2",
+          "head": "Eight new exact counts",
+          "text": "{{$n$|$c_n$;;72|11107224538074654820152678182884;;73|29442884996760677051402398150644;;74|78023796077779727644807609460228;;75|206797849568186990141402577046860;;76|547952781764285893561169365957068;;77|1452142167241575828091155500636684;;78|3847327231644550282490410907667972;;79|10194710293557466193787900071923676}}",
+          "say": "These are counts for a fixed starting vertex, with orientations distinguished. The final integer has 35 digits. Each row counts walks of that exact length."
+        },
+        {
+          "page": 12,
+          "kind": "Arithmetic · Metrics",
+          "head": "Keep products within range",
+          "text": "For metric series, multiplication requires smaller moduli. Four large primes below $2^{30}$ were used together, at a total cost near 8,000 CPU-hours.",
+          "say": "Two residues under $2^{30}$ have product under $2^{60}$. Smaller residues keep intermediate products manageable. More moduli restore the necessary range at the end.",
+          "viz": "residues"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "title": "3.1. Resource use",
+      "summary": "For each width compare the largest load experienced by each worker and the time spent reorganising the work.",
+      "parts": [
+        {
+          "page": 12,
+          "kind": "Measurement",
+          "head": "Read the min and max columns",
+          "text": "Each worker records its peak number of configurations and terms. Table 3 takes the smallest and largest of these individual peaks.",
+          "say": "Two processors may reach their own maximum at different times. The extremes compare worker loads over the run."
+        },
+        {
+          "page": 12,
+          "kind": "Units",
+          "head": "Which quantities are stored?",
+          "text": "Term counts are given per modulus. The prose mentions three times this amount, although the preceding method describes two count moduli and four metric primes.",
+          "say": "Keep the table in its stated per-modulus units. The multiplier in this paragraph does not follow directly from the two lists of moduli."
+        },
+        {
+          "page": 13,
+          "kind": "Table 3 · Processing",
+          "head": "How much work at each width?",
+          "text": "{{$W$|Cores|CPU-hours;;20|48|71;;21|64|130;;22|96|233;;23|128|366;;24|192|548;;25|256|766;;26|256|1044;;27|400|1320;;28|400|1603;;29|400|1837;;30|400|2011;;31|400|2134;;32|400|1997;;33|400|1367;;34|280|685;;35|128|231}}",
+          "say": "The calculation becomes most demanding near width 31. Wider boxes leave less room for detours at fixed maximum length, so aggressive pruning can bring the cost down again.",
+          "viz": "loads"
+        },
+        {
+          "page": 13,
+          "kind": "Table 3 · Occupancy",
+          "head": "Compare peak storage",
+          "text": "{{$W$|States min|States max|Terms min|Terms max;;20|13148840|13269033|105620097|110799361;;21|17692356|17973627|123093203|128413924;;22|19262398|19818552|117757527|124452609;;23|20979889|21455635|117135449|123820823;;24|18927269|19259207|101433367|105334639;;25|18383861|18745970|97671731|100083799;;26|23823377|24298689|117585078|121505762;;27|18909565|19281974|86963922|90679689;;28|22401386|22874296|95884039|98305119;;29|25481090|25840551|100310512|102930835;;30|26643740|27211923|95761871|98905129;;31|26570470|26955370|86419643|88567259;;32|23597167|23964367|65382639|67106763;;33|17534151|18395643|46251198|51913381;;34|17266488|17639105|38259003|39771128;;35|13357320|23294968|24188367|45450559}}",
+          "say": "At width 30 the largest configuration load is only about 2.1% above the smallest. At 35 the variation is much larger. The table lets us see exceptions to otherwise good load balancing."
+        },
+        {
+          "page": 13,
+          "kind": "Table 3 · Redistribution",
+          "head": "Time spent moving work",
+          "text": "{{$W$|Min seconds|Max seconds;;20|810|839;;21|1012|1047;;22|1212|1269;;23|1303|1375;;24|1361|1427;;25|1457|1530;;26|1692|1768;;27|1697|1792;;28|1779|1876;;29|1814|1919;;30|1843|1949;;31|1797|2078;;32|1679|1800;;33|1341|1426;;34|932|1047;;35|480|1357}}",
+          "say": "Redistribution uses roughly 15% of total CPU time. Preparing and reorganising the data costs more than the message passing itself, which takes under 5% of the total."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "title": "4. Series analysis and results",
+      "summary": "The first half produced exact finite series. This part uses those coefficients to test predictions about infinitely long walks. The limiting laws are models being tested.",
+      "parts": [
+        {
+          "page": 13,
+          "kind": "Equation (2)",
+          "head": "Separate exponential and power growth",
+          "text": "$$c_n=A\\mu^n n^{\\gamma-1}[1+o(1)].$$",
+          "say": "Here $o(1)$ denotes a relative correction tending to zero. Doubling $A$ doubles the leading prediction, whereas a slight change in $\\mu$ is raised to the $n$th power.",
+          "viz": "growth"
+        },
+        {
+          "page": 13,
+          "kind": "Equation (3)",
+          "head": "A singular point",
+          "text": "For $C(x)=\\sum_{n\\ge0}c_nx^n$ the predicted singular behaviour is $$C(x)\\sim A\\Gamma(\\gamma)(1-\\mu x)^{-\\gamma}.$$",
+          "say": "The critical point is $x_c=1/\\mu$. Multiplication by $x^n$ balances the exponential growth at that value. The gamma function converts the coefficient power to the singularity amplitude."
+        },
+        {
+          "page": 13,
+          "kind": "Equation (4)",
+          "head": "Distance between the ends",
+          "text": "$$\\langle R_e^2\\rangle_n=\\frac{1}{c_n}\\sum_{\\omega\\in\\Omega_n}\\|\\omega_0-\\omega_n\\|^2\\sim Cn^{2\\nu}.$$",
+          "say": "A two-step straight walk has squared end distance four and a turn has two. The four straight and eight turning walks average to $(4\\cdot4+8\\cdot2)/12=8/3$. Here $C$ is an amplitude, distinct from the function $C(x)$.",
+          "viz": "metrics"
+        },
+        {
+          "page": 13,
+          "kind": "Equation (5)",
+          "head": "Turn the average into a series",
+          "text": "Define $R_e(x)=\\sum_n c_n\\langle R_e^2\\rangle_n x^n$. Its leading term near the singular point is $$AC\\Gamma(\\gamma+2\\nu)(1-\\mu x)^{-(\\gamma+2\\nu)}.$$",
+          "say": "Multiplying the average by the count restores the sum over individual walks. The additional factor $n^{2\\nu}$ adds $2\\nu$ to the singular exponent."
+        },
+        {
+          "page": 14,
+          "kind": "Equation (6)",
+          "head": "How spread out is the path?",
+          "text": "For each walk use $$R_g^2(\\omega)=\\frac{\\sum_{i,j=0}^{n}\\|\\omega_i-\\omega_j\\|^2}{2(n+1)^2}.$$ Its mean over $\\Omega_n$ is predicted to scale as $Dn^{2\\nu}$.",
+          "say": "The radius of gyration measures dispersion about the centre of mass. The factor two removes double counting of pairs. A path with nearby ends can still spread out widely in between.",
+          "viz": "metrics"
+        },
+        {
+          "page": 14,
+          "kind": "Equation (7)",
+          "head": "Clear the pair denominator",
+          "text": "Set $R_g(x)=\\sum_n(n+1)^2c_n\\langle R_g^2\\rangle_nx^n$. The leading singular form is $$AD\\Gamma(\\gamma+2\\nu+2)(1-\\mu x)^{-(\\gamma+2\\nu+2)}.$$",
+          "say": "The factor $(n+1)^2$ removes the average’s denominator after paired terms are combined. It adds two to the exponent. Integer coefficients allow modular computation."
+        },
+        {
+          "page": 14,
+          "kind": "Equation (8)",
+          "head": "Average over both endpoints",
+          "text": "For one walk use $$R_m^2(\\omega)=\\frac{\\sum_{j=0}^n(\\|\\omega_0-\\omega_j\\|^2+\\|\\omega_n-\\omega_j\\|^2)}{2(n+1)}.$$ Its mean is predicted to scale as $En^{2\\nu}$.",
+          "say": "Each of the $n+1$ sites is compared with both ends. The preprint switches summation letters inside this formula. Using $j$ throughout makes the intended sum explicit.",
+          "viz": "metrics"
+        },
+        {
+          "page": 14,
+          "kind": "Equation (9)",
+          "head": "One factor of length",
+          "text": "For $R_m(x)=\\sum_n(n+1)c_n\\langle R_m^2\\rangle_nx^n$ the leading form is $$AE\\Gamma(\\gamma+2\\nu+1)(1-\\mu x)^{-(\\gamma+2\\nu+1)}.$$",
+          "say": "There is just one freely chosen monomer index. One factor of $n+1$ therefore appears here, compared with two in the radius-of-gyration series."
+        },
+        {
+          "page": 14,
+          "kind": "Prediction",
+          "head": "Which features should be universal?",
+          "text": "Two-dimensional Coulomb-gas arguments [4,5] predict $\\gamma=43/32$ and $\\nu=3/4$. The growth constant $\\mu$ depends on the lattice.",
+          "say": "The same powers are expected for different lattices in two dimensions. The cited arguments are non-rigorous. A long finite series can test these values without proving them."
+        },
+        {
+          "page": 14,
+          "kind": "Equation (10)",
+          "head": "Look beyond the leading term",
+          "text": "The correction factor multiplying $A\\mu^n n^{\\gamma-1}$ is expanded as $$1+\\sum_{j\\ge1}\\frac{a_j}{n^j}+\\sum_{j\\ge0}\\frac{b_j}{n^{\\Delta_1+j}}+\\cdots.$$",
+          "say": "The first sum uses integer powers. The second starts at a noninteger $\\Delta_1$. Further families can start at larger exponents. Ignoring a slowly vanishing correction can shift a fitted answer."
+        },
+        {
+          "page": 14,
+          "kind": "Prior checks",
+          "head": "Why use three halves?",
+          "text": "Work [13] compared series through 59 steps on the square lattice and 40 on the triangular lattice with simulations. The data supported $\\Delta_1=3/2$.",
+          "say": "A term in $n^{-3/2}$ decays more slowly than $n^{-2}$. Placing it between the first two integer corrections changes which pieces of the fit absorb the observed drift."
+        },
+        {
+          "page": 14,
+          "kind": "Second singularity",
+          "head": "Why parity matters",
+          "text": "A second singularity at $-x_c$ has an exponent consistent with $1/2$ [14,15].",
+          "say": "Replacing $x$ by $-x$ in a series changes the sign of the odd powers. This explains why a correction from the negative singularity alternates between even and odd lengths."
+        },
+        {
+          "page": 15,
+          "kind": "Equation (11)",
+          "head": "Fit both contributions",
+          "text": "The working form is $$\\begin{aligned}c_n/\\mu^n\\sim{}&n^{11/32}(a_0+a_1/n+a_2/n^{3/2}\\\\&\\quad+a_3/n^2+a_4/n^{5/2}+\\cdots)\\\\&+(-1)^n n^{-3/2}(b_0+b_1/n\\\\&\\quad+b_2/n^2+b_3/n^3+\\cdots).\\end{aligned}$$",
+          "say": "The first power is $\\gamma-1=11/32$. The second line of corrections changes sign with parity. Further correction families may exist beyond those retained for fitting."
+        },
+        {
+          "page": 15,
+          "kind": "Numerical method",
+          "head": "Differential approximants",
+          "text": "Jensen uses second- and third-order differential approximants [16,17] to estimate singularities and powers from finite series.",
+          "say": "Fit a differential equation whose solution matches the known coefficients. Its possible singular points supply estimates. Varying the order and the number of coefficients reveals sensitivity to those choices."
+        },
+        {
+          "page": 15,
+          "kind": "Table 4 · Second order",
+          "head": "Vary the polynomial degree",
+          "text": "{{$L$|$x_c$|$\\gamma$;;0|0.37905227478(90)|1.3437488(14);;2|0.37905227492(70)|1.3437391(34);;4|0.37905227679(32)|1.3437440(12);;6|0.379052276419(97)|1.34374286(30);;8|0.37905227617(35)|1.34374299(63);;10|0.37905227630(17)|1.34374334(46)}}",
+          "say": "Here $L$ means the degree of the inhomogeneous polynomial, unrelated to rectangle length. Each row averages fits that use at least 71 terms. The parenthesised digits describe spread in the final decimal places."
+        },
+        {
+          "page": 15,
+          "kind": "Table 4 · Third order",
+          "head": "Check a second family of fits",
+          "text": "{{$L$|$x_c$|$\\gamma$;;0|0.37905227604(95)|1.3437435(27);;2|0.37905227663(33)|1.3437452(14);;4|0.37905227658(38)|1.3437456(16);;6|0.37905227672(32)|1.3437457(12);;8|0.37905227670(22)|1.34374578(84);;10|0.37905227670(28)|1.34374564(88)}}",
+          "say": "Compare rows at the same $L$ with the previous table. The differences between fitting methods can matter even when the estimates within one family are tightly grouped.",
+          "viz": "fit"
+        },
+        {
+          "page": 15,
+          "kind": "Estimates",
+          "head": "What the uncertainties represent",
+          "text": "The paper quotes $x_c=0.3790522766(5)$ and $\\gamma=1.343745(5)$.",
+          "say": "The spread is roughly one standard deviation among approximants. A shared systematic bias would not appear in that spread. The parentheses do not establish rigorous intervals."
+        },
+        {
+          "page": 15,
+          "kind": "Comparison",
+          "head": "Use the polygon series",
+          "text": "The earlier polygon estimate is $x_c=0.379052277752(3)$ [11]. The predicted exponent is $43/32=1.34375$.",
+          "say": "The exponent estimate differs from the prediction by 0.000005. The critical-point estimates differ by about $1.15\\cdot10^{-9}$. The polygon result has much smaller reported spread.",
+          "viz": "fit"
+        },
+        {
+          "page": 16,
+          "kind": "Figure 8 · Left",
+          "head": "Test for drift",
+          "text": "The left plot compares individual third-order $\\gamma$ estimates with the last index $n$ used and a horizontal line at $43/32$.",
+          "say": "Watch whether points systematically move as the series grows. Jensen reports no marked drift at the displayed scale. A collection of close points alone would not rule out a trend."
+        },
+        {
+          "page": 16,
+          "kind": "Figure 8 · Right",
+          "head": "Compare paired estimates",
+          "text": "The right plot compares each $\\gamma$ estimate with its corresponding $x_c$. The target is the intersection of the predicted exponent and the polygon estimate.",
+          "say": "Fitting both quantities together may move them in correlated directions. The animation shows the tabulated averages as a separate check. The individual fits appear in the paper.",
+          "viz": "fit"
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "title": "4.1. Amplitudes",
+      "summary": "Fit the coefficients directly to estimate the leading constants. Compare combinations whose units cancel.",
+      "parts": [
+        {
+          "page": 16,
+          "kind": "Direct fits",
+          "head": "Use the appropriate powers",
+          "text": "{{Series|Positive side|Alternating side;;Counts|$11/32$|$-3/2$;;End distance|$59/32$|$-3/2$;;Monomer distance|$91/32$|$1$;;Gyration|$123/32$|$2$}}",
+          "say": "For the end-distance coefficients add $2\\nu=3/2$ to $11/32$ to get $59/32$. The extra factors of $n+1$ in (9) and (7) increase this by one and two respectively."
+        },
+        {
+          "page": 16,
+          "kind": "Extrapolation",
+          "head": "Move towards infinite length",
+          "text": "Plot each fitted amplitude against $1/n$ where $n$ is the last coefficient used. A label $(k,m)$ gives the retained numbers of terms in the two parts of (11).",
+          "say": "The point $1/n=0$ represents the limit of infinitely long walks. Trying different $k,m$ checks how sensitive the extrapolation is to the number of corrections used."
+        },
+        {
+          "page": 16,
+          "kind": "Amplitude estimates",
+          "head": "Read the leading constants",
+          "text": "The reported values are $A=1.17704242(5)$, $C=0.771182(5)$, $D=0.1081975(25)$ and $E=0.339043(4)$.",
+          "say": "The first constant scales the number of walks. The other three scale mean squared distances. A change of lattice can alter the individual values."
+        },
+        {
+          "page": 17,
+          "kind": "Figure 9",
+          "head": "Four panels, four products",
+          "text": "The plotted quantities are $A,AC,AD,AE$. Counts use fits from $(4,4)$ through $(8,8)$, and metric series from $(5,5)$ through $(9,9)$.",
+          "say": "Using the displayed constants gives $AC\\approx0.907714$, $AD\\approx0.127353$ and $AE\\approx0.399068$. Divide each product by $A$ to recover the corresponding metric amplitude."
+        },
+        {
+          "page": 17,
+          "kind": "Ratios",
+          "head": "Compare distances in the same units",
+          "text": "The ratios $D/C$ and $E/C$ are expected to be universal [18].",
+          "say": "Changing the length unit multiplies each squared-distance amplitude by the same factor. Dividing cancels the choice of units. Agreement across lattices is a further physical prediction."
+        },
+        {
+          "page": 17,
+          "kind": "Equation (12)",
+          "head": "The CSCPS combination",
+          "text": "$$F=\\left(2+\\frac{y_t}{y_h}\\right)\\frac DC-2\\frac EC+\\frac12.$$",
+          "say": "Here $y_t=1/\\nu$ and $y_h=1+\\gamma/(2\\nu)$ are thermal and magnetic eigenvalues for the zero-component limit of the model. The combination was designed to test a prediction of cancellation.",
+          "viz": "relation"
+        },
+        {
+          "page": 17,
+          "kind": "Substitution",
+          "head": "Where 246 over 91 comes from",
+          "text": "In two dimensions $y_t=4/3$ and $y_h=91/48$. Hence $2+y_t/y_h=2+64/91=246/91$.",
+          "say": "Divide $43/32$ by $3/2$ to get $43/48$. Adding one gives $91/48$. These powers convert the general relation into a test involving three measured numbers."
+        },
+        {
+          "page": 17,
+          "kind": "Numerical check",
+          "head": "How close to zero?",
+          "text": "Cardy and Saleur’s prediction [18], corrected in [19], gives $F=0$. The new estimates give $F=-0.000006(15)$.",
+          "say": "The quoted spread of about 0.000015 is larger than the deviation from zero. Earlier simulations [19] and series work [20,10] also support cancellation. Rounding the inputs can change the final digit.",
+          "viz": "relation"
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "title": "5. Summary",
+      "summary": "Distinguish the exact extension of the series from the evidence it gives for statistical-mechanics predictions.",
+      "parts": [
+        {
+          "page": 18,
           "kind": "Result",
-          "text": "Table 2 extends the exact enumeration from 71 to 79 steps. The last count has 35 digits.",
-          "head": "How big is that?",
-          "say": "The table gives $c_{79}$ of about $1.01947\\times10^{34}$. This is a rounded description of a specific integer. The full table provides all of its digits.",
-          "why": "The enumeration reaches well beyond what could be listed one walk at a time."
+          "head": "What the algorithm delivered",
+          "text": "Prescribing future connectivity made the pruning calculation cheap enough to add eight walk counts and twelve terms for metric properties.",
+          "say": "The counting record in this paper runs through 79. The metric record runs through 71. The more complicated insertion choices bought a simpler test for unfinished states.",
+          "viz": "timings"
         },
         {
-          "kind": "Limitation",
-          "text": "The predicted law is $c_n\\sim A\\mu^n n^{\\gamma-1}$ with $\\gamma=43/32$.",
-          "head": "Where does 11 over 32 come from?",
-          "say": "Subtracting 1 from $43/32$ gives $11/32$. The exponential factor captures the main growth. The slower power of $n$ is difficult to distinguish from finite-length corrections.",
-          "why": "The series supports the prediction. Establishing the limiting behaviour and finding the exact square-lattice growth constant remain open."
+          "page": 18,
+          "kind": "Interpretation",
+          "head": "What the series supports",
+          "text": "The fits support the predicted exponents and refine the four leading amplitudes.",
+          "say": "No finite list determines all later coefficients. The asymptotic and ratio claims are numerical evidence under scaling assumptions. The tabulated integer counts are the exact output of the enumeration."
+        },
+        {
+          "page": 18,
+          "kind": "Acknowledgements",
+          "head": "Resources behind the calculation",
+          "text": "Jensen credits the NCI merit allocation at ANU and Australian Research Council Discovery Project DP120101593.",
+          "say": "Access to the shared cluster explains the design preference for conserving processor time even at some additional memory cost."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "title": "References",
+      "summary": "The bibliography connects the walk model, exact enumeration algorithms and the analysis of physical scaling.",
+      "parts": [
+        {
+          "page": 18,
+          "kind": "References [1–3]",
+          "head": "The model",
+          "text": "Madras and Slade (1993), Vanderzande (1998) and Janse van Rensburg (2000) develop the walk and lattice-polymer background.",
+          "say": "The path is a combinatorial object whose distances can also be studied as properties of an idealised polymer."
+        },
+        {
+          "page": 18,
+          "kind": "References [4–6]",
+          "head": "Predictions and history",
+          "text": "Nienhuis (1982, 1984) develops the physical exponent predictions. Guttmann and Conway (2001) review square-lattice enumeration.",
+          "say": "These supply the numerical targets and the historical comparison for the faster counting algorithm."
+        },
+        {
+          "page": 18,
+          "kind": "References [7–9]",
+          "head": "Finite rectangles",
+          "text": "Enting (1980) introduces the polygon method, Jensen and Guttmann (1999) refine it, and Conway, Enting and Guttmann (1993) develop the open-walk calculation.",
+          "say": "The order of citation groups algorithms by object. The open-walk method came between the two polygon studies in time."
+        },
+        {
+          "page": 18,
+          "kind": "References [10–12]",
+          "head": "Direct predecessors",
+          "text": "Jensen (2004) gives the previous walk algorithm. Clisby and Jensen (2012) prescribe polygon connections in advance. Jensen (2003) develops parallel polygon enumeration.",
+          "say": "The present method combines open endpoints, future connections and a parallel decomposition."
+        },
+        {
+          "page": 18,
+          "kind": "References [13–15]",
+          "head": "Corrections and parity",
+          "text": "Caracciolo and collaborators (2005) study scaling corrections. The two 1978 studies by Guttmann and Whittington and by Barber and collaborators inform the negative singularity analysis.",
+          "say": "These references explain why the fits allow noninteger powers and terms alternating with parity."
+        },
+        {
+          "page": 19,
+          "kind": "References [16–17]",
+          "head": "Extrapolation methods",
+          "text": "Guttmann’s 1989 chapter and the 2009 volume he edited describe series analysis and differential approximants.",
+          "say": "These are the background for inferring a singular point and power from a finite coefficient list."
+        },
+        {
+          "page": 19,
+          "kind": "References [18–20]",
+          "head": "The distance relation",
+          "text": "Cardy and Saleur (1989) propose a ratio identity. Caracciolo, Pelissetto and Sokal (1990) correct it. Guttmann and Yang (1990) test ratios by series.",
+          "say": "This is the sequence behind equation (12). The final comparison measures how closely independently fitted amplitudes obey a single relation."
         }
       ]
     }
   ],
-  "related": [
-    [
-      "Full text (PDF)",
-      "https://arxiv.org/pdf/1309.6709"
-    ]
-  ]
+  "redirect": {
+    "s2-2": "r2-9",
+    "s4-1": "r2-9"
+  }
 }

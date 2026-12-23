@@ -3,246 +3,65 @@
   "by": "Alexey Kravatskiy · arXiv:2611.37753 · 27 November 2026",
   "href": "https://arxiv.org/abs/2611.37753",
   "intro": "How can five points on a circle control the square terms of an arithmetic progression? Follow the paper’s conditional argument, then see how a separate Lean project supplies its hypothesis.",
-  "scope": "From five pairs of squares to the square-root bound, with the abc step identified.",
+  "scope": "Follow the reduction through the circle argument, abc and residue counting.",
   "gloss": [
+    [
+      "\\ll",
+      "At most a fixed constant times the expression on the right.",
+      "r2-2"
+    ],
+    [
+      "\\mathbb Z[\\mathrm i]",
+      "Numbers with integer real and imaginary parts. Multiplication multiplies their squared lengths.",
+      "r4-3"
+    ],
+    [
+      "v_p(n)",
+      "The exponent of prime $p$ in $n$. The notation $p^e\\parallel n$ says that exponent is exactly $e$.",
+      "r5-3"
+    ],
     [
       "N",
       "Length of the progression",
-      "s1-1"
+      "r1-1"
     ],
     [
       "q",
       "Step between terms",
-      "s1-1"
+      "r2-1"
     ],
     [
       "m",
       "Number of positive square terms",
-      "s2-3"
+      "r3-5"
     ],
     [
       "S",
       "Common sum of two squares",
-      "s2-4"
+      "r3-6"
     ],
     [
       "d_i",
       "Distance between the two indices of pair i",
-      "s2-4"
+      "r3-6"
     ],
     [
       "\\operatorname{rad}(n)",
       "Product of the distinct prime divisors",
-      "s1-3"
+      "r2-3"
     ],
     [
       "K^\\prime_{ij}",
       "Norm of the shared Gaussian divisor",
-      "s3-2"
+      "r2-7"
     ],
     [
       "\\omega(q)",
       "Number of distinct primes dividing the step",
-      "s6-2"
+      "r7-3"
     ]
   ],
-  "sections": [
-    {
-      "title": "How many squares?",
-      "summary": "The proposed bound must work even if the first term and the step are enormous. The paper shows exactly which number-theoretic input suffices.",
-      "ref": "§1 · Theorem 1",
-      "parts": [
-        {
-          "text": "Write $Q(N;q,a)$ for the number of squares among the $N$ integers $a+jq$ with $0\\le j\\lt N$ and $q\\ne0$.",
-          "kind": "Definition",
-          "head": "Mark every square",
-          "say": "Take $a=1$ and $q=24$. The first six terms are $1,25,49,73,97,121$. Four are squares, with roots $1,5,7,11$. The letters describe the progression, while $j$ tells you where you are in it.",
-          "why": "Allowing a zero step would let us write the same square $N$ times."
-        },
-        {
-          "text": "Rudin’s question asks whether $Q(N;q,a)\\le C\\sqrt N$ for some absolute constant $C$.",
-          "kind": "Result",
-          "head": "One constant for all progressions",
-          "say": "Among the numbers from $1$ to $100$ there are ten squares. From $1$ to $10\\,000$ there are a hundred. In general the count in this example is $\\lfloor\\sqrt N\\rfloor$.",
-          "why": "This example forces at least the square-root growth rate. The task is to rule out an unbounded advantage from other choices of $q$ and $a$."
-        },
-        {
-          "text": "Fix $0\\lt\\varepsilon\\lt1/3$. For coprime positive integers with $U+V=W$, assume $$W\\le C_\\varepsilon\\operatorname{rad}(UVW)^{1+\\varepsilon}.$$",
-          "kind": "Hypothesis",
-          "head": "Repeated prime factors count once",
-          "say": "The radical multiplies the distinct prime factors. For $1+8=9$ the product is $72=2^3\\cdot3^2$, so its radical is only $6$. Large powers can make the terms grow much faster than their radical.",
-          "why": "Theorem 1 only needs this inequality for one admissible exponent. The later Lean integration supplies the input separately."
-        }
-      ]
-    },
-    {
-      "title": "Five points on a circle",
-      "summary": "A large number of square terms creates many pairs. Pairs with the same index sum give different points on one circle.",
-      "ref": "§2 · Equation (2)",
-      "parts": [
-        {
-          "text": "Reverse the list if needed. Write $a=b^2gA$ and $q=b^2gQ$ with $g$ squarefree, $\\gcd(A,Q)=1$ and $q\\gt0$.",
-          "kind": "Reduction",
-          "head": "Remove common factors carefully",
-          "say": "Take out the greatest common divisor and split it into a square times a product of distinct primes. If $x^2=b^2g(A+jQ)$, every prime in $g$ must occur again in $A+jQ$. Thus $bg$ divides $x$ and $g$ divides $A+jQ$.",
-          "why": "Dividing by an arbitrary common factor could destroy squares. This decomposition identifies a square factor that can safely be removed."
-        },
-        {
-          "text": "If a square occurs then $\\gcd(g,Q)=1$. Keep the indices $j=j_0+gk$ satisfying $g\\mid A+jQ$ and divide their terms by $(bg)^2$.",
-          "kind": "Proof step",
-          "head": "Thin the list without losing a square",
-          "say": "A prime dividing both $g$ and $Q$ would divide $A$ as well. Hence there is a unique class of admissible indices modulo $g$. With $j_0$ the first one, the new terms are $(A+j_0Q)/g+kQ$. The new initial term and step are coprime.",
-          "why": "The shorter progression has the same square count. From here we reuse $a,q,N$ for the reduced list. Zero contributes at most one extra square."
-        },
-        {
-          "text": "If $m\\gt5\\sqrt N$ terms are positive squares, then $\\binom m2\\ge m^2/3\\gt4(2N-1)$. Some index sum $t$ occurs at least five times.",
-          "kind": "Counting",
-          "head": "Force five pairs to coincide",
-          "say": "Group unordered pairs of distinct square positions by their sum. The possible sums fit between $0$ and $2N-2$. If every group held at most four pairs there would be too few places to put them all.",
-          "why": "The other case, $m\\le5\\sqrt N$, already meets the target."
-        },
-        {
-          "text": "Each pair gives $x_i\\gt y_i\\gt0$ with $$x_i^2+y_i^2=2a+qt=S,\\qquad x_i^2-y_i^2=qd_i.$$ Here $d_i$ is the gap between the two indices.",
-          "kind": "Example",
-          "head": "Make a circle from index sums",
-          "say": "For $a=1$, $q=24$ and $t=677$, two examples are $127^2+11^2$ and $95^2+85^2$. Both equal $16\\,250$. Extend the list until five pairs appear. The example illustrates the coincidence itself, even though it has fewer than $5\\sqrt N$ squares.",
-          "why": "The circle can be huge, but every gap lies between $1$ and $N-1$. The proof exploits this contrast.",
-          "viz": true
-        }
-      ]
-    },
-    {
-      "title": "Extract small factors",
-      "summary": "The proof compares pairs of points via Gaussian integers. It extracts square factors from determinants, leaving a remainder controlled by the index gaps.",
-      "ref": "§3 · Equations (3)–(5)",
-      "parts": [
-        {
-          "text": "Put $z_i=x_i+\\mathrm i y_i$ and $z_i^2=a_i+\\mathrm i b_i$. Then $a_i=qd_i$, $b_i=2x_iy_i$ and $a_i^2+b_i^2=S^2$.",
-          "kind": "Definition",
-          "head": "Turn points into numbers",
-          "say": "A Gaussian integer is a complex number with integer coordinates. Its norm is the squared distance to zero. Multiplication multiplies norms. The real part of $z_i^2$ remembers the difference of the two squares.",
-          "why": "Every $z_i$ has norm $S$, so all five numbers share the same pool of possible prime factors."
-        },
-        {
-          "text": "Let $K^\\prime_{ij}$ be the norm of a Gaussian greatest common divisor of $z_i,z_j$, and set $K_{ij}=S/K^\\prime_{ij}$.",
-          "kind": "Proof step",
-          "head": "Split the norm two ways",
-          "say": "After dividing out the common factor, the remaining Gaussian integers $u,v$ are coprime and satisfy $u\\bar u=v\\bar v$. Thus $u$ divides $\\bar v$ and their equal norms leave only a unit factor. The units are $1,-1,\\mathrm i,-\\mathrm i$.",
-          "why": "This makes $\\bar z_i z_j$ divisible by $K^\\prime_{ij}$ and $z_i z_j$ divisible by $K_{ij}$. Squaring gives two useful square divisors."
-        },
-        {
-          "text": "Order points by angle. Put $D_{ij}=a_i b_j-b_i a_j$ and $E_{ij}=a_i b_j+b_i a_j$ for $i\\lt j$. The quotients $$J^-=\\frac{D_{ij}}{q(K^\\prime_{ij})^2},\\qquad J^+=\\frac{E_{ij}}{qK_{ij}^2}$$ are positive integers.",
-          "kind": "Formula",
-          "head": "The large factors cancel in a product",
-          "say": "The numerators are imaginary parts of the squared products above. Each contains $q$ because every $a_i$ does. Only the prime $2$ can divide both $q$ and $S$. For even $q$ all roots are odd, and the gaps have the same parity, giving the extra factor of four in $D_{ij}$.",
-          "why": "Integrality is essential. A bound on the product alone would leave room for one factor to be huge and the other tiny."
-        },
-        {
-          "text": "Expanding $D_{ij}E_{ij}$ gives $q^2S^2(d_i^2-d_j^2)$. Therefore $J^-J^+=d_i^2-d_j^2\\le N^2$.",
-          "kind": "Proof step",
-          "head": "Bound the leftover pieces",
-          "say": "Each positive integer quotient is at most $N^2$. Also $q(K^\\prime_{ij})^2\\le D_{ij}\\le qNS$, so $K_{ij}=S/K^\\prime_{ij}\\ge\\sqrt{S/N}$.",
-          "why": "The proof needs both the upper bound on the small quotients and a lower bound on how much of the norm lies outside each common divisor."
-        }
-      ]
-    },
-    {
-      "title": "Why fourth powers?",
-      "summary": "Four points yield three pairings. A prime-by-prime comparison makes the main factors fourth powers, giving the radical inequality enough leverage.",
-      "ref": "§4 · Equations (6)–(9)",
-      "parts": [
-        {
-          "text": "For four points in angular order the determinants satisfy $$D_{12}D_{34}+D_{14}D_{23}=D_{13}D_{24}.$$",
-          "kind": "Identity",
-          "head": "Pair up four of the five points",
-          "say": "This is the Plücker relation. Expanding the two products on the left cancels the terms absent on the right. Substitute $D_{ij}=q(K^\\prime_{ij})^2J^-_{ij}$ and cancel $q^2$. Each term is $A_\\nu X_\\nu^2$ with $X_\\nu$ the product of two common-divisor norms and $A_\\nu\\le N^4$.",
-          "why": "There are now exactly three terms, the shape required by $abc$."
-        },
-        {
-          "text": "For an odd prime $p$ splitting as $\\pi\\bar\\pi$, suppose $p^e$ exactly divides $S$. The exponents of $\\pi,\\bar\\pi$ in $z_i$ are $\\alpha_i,e-\\alpha_i$. Round $\\alpha_i$ to $0$ or $e$.",
-          "kind": "Proof step",
-          "head": "Give each prime a binary label",
-          "say": "The error is at most half the exponent of $p$ in $d_i$. Indeed the smaller exponent gives a power of $p$ dividing both coordinates of $z_i$. Its square divides $qd_i$, and $p$ cannot divide $q$. The exponent of $p$ in $K^\\prime_{ij}$ is $e-|\\alpha_i-\\alpha_j|$.",
-          "why": "After rounding, matching labels contribute $e$ and opposite labels contribute zero. The small gaps control the discarded information."
-        },
-        {
-          "text": "For each pairing $\\nu$ of four points, let $X_\\nu$ be the product of the two corresponding common-divisor norms. With labels $0,0,1,1$, the three products have rounded exponents $2e,0,0$. For other split sizes their rounded exponents agree.",
-          "kind": "Proof step",
-          "head": "A two-against-two split stands out",
-          "say": "Collect $p^e$ in the base $P_\\nu$ for the unique pairing matching both equal pairs. The three bases share no primes. After cancelling the common divisor of the $X_\\nu$, each remaining factor is $P_\\nu^2$ times a fraction whose numerator and denominator divide $d_1d_2d_3d_4$. Primes that do not split contribute equally and cancel.",
-          "why": "Squaring again in the determinant identity produces fourth powers. Clearing the controlled denominators gives $c_1P_1^4+c_2P_2^4=c_3P_3^4$ with $1\\le c_\\nu\\le N^{20}$."
-        },
-        {
-          "text": "Collect $p^e$ into $P_\\nu$ when pairing $\\nu$ matches the two equal pairs, and put $M=\\max P_\\nu$. After cancelling the common factor, the largest term is at least $M^4/N^{60}$ and the radical is at most $N^{60}M^3$.",
-          "kind": "Estimate",
-          "head": "Four beats three",
-          "say": "The common divisor divides the product of the three coefficients because the bases are pairwise coprime. In the radical, each of the three fourth powers contributes at most its base. Thus $abc$ gives $M^{1-3\\varepsilon}\\le C_\\varepsilon N^{120+60\\varepsilon}$.",
-          "why": "For $\\varepsilon=1/4$ the power on the left is $1/4$. Any positive exponent here lets us bound $M$ by a fixed power of $N$."
-        }
-      ]
-    },
-    {
-      "title": "Why five points?",
-      "summary": "One choice of four points can miss some primes. The five choices together control enough prime powers to bound the step.",
-      "ref": "§5 · Weighted cuts",
-      "parts": [
-        {
-          "text": "Each split prime divides the five points by their rounded labels. Weight its division by $e\\log p$. A split of sizes $2$ and $3$ separates six pairs, while every other split separates at most four. Write $T$ for the total weight of all splits of sizes two and three.",
-          "kind": "Counting",
-          "head": "How many pairs cross a divide?",
-          "say": "Each point on one side pairs with every point on the other. The counts are $2\\cdot3=6$, $1\\cdot4=4$ or $0\\cdot5=0$. Let $T$ be the combined weight of the six-pair splits.",
-          "why": "The sum of the weights of all divisions is at most $\\log S$, so the total across the ten pairs is at most $4\\log S+2T$."
-        },
-        {
-          "text": "The ten separation weights sum to at least $5\\log S-15\\log N$. Hence $\\log S\\le15\\log N+2T$.",
-          "kind": "Estimate",
-          "head": "Compare two counts of the same weight",
-          "say": "For each pair the weight differs from $\\log K_{ij}$ by at most $\\log N$, from the rounding estimate. Now use $K_{ij}\\ge\\sqrt{S/N}$ for all ten pairs.",
-          "why": "This isolates precisely the splits that the four-point equations detect."
-        },
-        {
-          "text": "Every $2+3$ split becomes $2+2$ in at least one quadruple. Thus $T$ is bounded by the sum of the logarithms of the fifteen bases from §4.",
-          "kind": "Proof step",
-          "head": "Delete one point on the larger side",
-          "say": "Five choices of the omitted point give five quadruples, each with three pairings. Every base is at most polynomial in $N$, so their logs add up to at most a constant times $\\log(2N)$.",
-          "why": "We obtain $S\\le C_1 N^B$ for fixed constants. Since $q\\le qd_i\\lt S$, the reduced step is polynomially bounded too."
-        }
-      ]
-    },
-    {
-      "title": "Count the possible roots",
-      "summary": "A congruence counts roots once the step is controlled. The separate December development then supplies the number-theoretic theorem assumed by the paper.",
-      "ref": "§6 · Theorem 1 and the later Lean integration",
-      "parts": [
-        {
-          "text": "Every root satisfies $x^2\\equiv a\\pmod q$. All positive roots fit into an interval of length at most $\\sqrt{qN}$.",
-          "kind": "Proof step",
-          "head": "Restrict the roots to residue classes",
-          "say": "The square of the distance between two nonnegative roots is at most the difference between their squares. The progression spans less than $qN$. Coprimality gives at most two possible residues modulo each odd prime power and at most four for the power of two.",
-          "why": "The Chinese remainder theorem combines these independent choices into at most $2\\cdot2^{\\omega(q)}$ residue classes, where $\\omega$ counts distinct prime divisors."
-        },
-        {
-          "text": "Each class contributes at most $1+\\sqrt{N/q}$ roots. For every fixed $\\eta\\gt0$ there is a constant $C_\\eta$ with $2^{\\omega(q)}\\le C_\\eta q^\\eta$.",
-          "kind": "Estimate",
-          "head": "Small and large steps both work",
-          "say": "Every sufficiently large prime satisfies $p^\\eta\\ge2$. The finitely many smaller primes cost only a constant. When $q\\le N$, choose $\\eta=1/2$. When $q\\gt N$, each class supplies at most two roots and we choose $\\eta\\lt1/(2B)$ using the polynomial bound on $q$.",
-          "why": "Both ranges give the required constant times $\\sqrt N$. The easy case of few squares and the possible zero term fit into the same bound."
-        },
-        {
-          "text": "The November article proves the reduction. In December the external Lean file Unconditional.lean applied OpenAI’s integer $abc$ theorem to remove that hypothesis.",
-          "kind": "Result",
-          "head": "Separate the two proof records",
-          "say": "The file first constructs classicalABC_proved. It then invokes the reduction to establish uniformIntegerRudin and the equivalent asymptotic formulation formalConjectures_rudin. The formalisation and build report are linked from the problem page.",
-          "why": "This answers the order-of-growth question. Showing that $1+24j$ attains the exact maximum for every $N\\ge6$ would require a further argument."
-        }
-      ]
-    }
-  ],
   "related": [
-    [
-      "Full text (PDF)",
-      "https://arxiv.org/pdf/2611.37753"
-    ],
     [
       "The abc paper",
       "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
@@ -251,5 +70,498 @@
       "Combined Lean proof",
       "https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean#L13-L33"
     ]
-  ]
+  ],
+  "pdf": "https://arxiv.org/pdf/2611.37753v1",
+  "edition": "arXiv 2611.37753v1",
+  "pages": 5,
+  "sections": [
+    {
+      "page": 1,
+      "title": "Abstract",
+      "summary": "The square-root estimate holds conditionally on one instance of abc. The delicate point is getting a constant independent of the progression.",
+      "parts": [
+        {
+          "page": 1,
+          "kind": "Question",
+          "head": "Where could squares hide?",
+          "text": "For a progression of $N$ integers of nonzero step, the paper deduces a uniform $O(\\sqrt N)$ bound on the square count from abc.",
+          "say": "Ordinary squares become more widely spaced. A progression can skip the intervening numbers, so that observation alone cannot give a bound for arbitrary steps.",
+          "viz": "progression"
+        },
+        {
+          "page": 1,
+          "kind": "Method",
+          "head": "Four points, then five",
+          "text": "Four ways of writing a number as two squares yield a three-term quartic equation. Combining the five four-point equations bounds the step whenever a reduced progression contains more than $5\\sqrt N$ positive squares.",
+          "say": "A common circle converts the question into geometry. Factoring its points extracts powers, abc bounds them, and counting which points each prime separates bounds the whole circle.",
+          "why": "Once the step is under control, count roots in residue classes."
+        }
+      ]
+    },
+    {
+      "page": 1,
+      "title": "1. Introduction",
+      "summary": "The maximum ranges over both the initial term and the step. Even a huge or negative starting value must obey the same bound.",
+      "parts": [
+        {
+          "page": 1,
+          "kind": "Definition",
+          "head": "Fix the length",
+          "text": "Let $Q(N;q,a)$ count squares in $a+jq$ for $0\\le j\\lt N$, with $N\\ge1$, $a,q$ integers and $q\\ne0$. Define $Q(N)=\\max_{a\\in\\mathbb Z,\\ q\\ne0} Q(N;q,a)$, allowing $a=0$.",
+          "say": "For $a=1,q=24,N=6$ the terms are $1,25,49,73,97,121$. The first three and the last are squares. A zero step would permit $N$ copies of one square.",
+          "viz": "progression"
+        },
+        {
+          "page": 1,
+          "kind": "Conjecture",
+          "head": "An exponent that cannot drop",
+          "text": "Rudin’s predicted order [9,4] is $Q(N)\\ll\\sqrt N$. The first $N$ positive integers already give $\\lfloor\\sqrt N\\rfloor$ squares.",
+          "say": "The integers through 100 have ten squares. A bound such as $CN^{0.49}$ would eventually fall below this example, however large the fixed $C$."
+        },
+        {
+          "page": 1,
+          "kind": "Hypothesis (1)",
+          "head": "Count each prime once",
+          "text": "For $n\\ge1$, let $\\operatorname{rad}(n)=\\prod_{p\\mid n}p$ over primes. For coprime positive integers $U+V=W$, assume $$W\\le C_\\varepsilon\\operatorname{rad}(UVW)^{1+\\varepsilon}.$$",
+          "say": "Take $1+8=9$. Here $UVW=72=2^3\\cdot3^2$ has radical $6$. Raising a number to the fourth power leaves its radical unchanged.",
+          "why": "The constant must work for every eligible triple."
+        },
+        {
+          "page": 1,
+          "kind": "Theorem 1",
+          "head": "One exponent suffices",
+          "text": "If (1) holds at one fixed $0\\lt\\varepsilon\\lt1/3$, then $Q(N)\\ll_\\varepsilon\\sqrt N$.",
+          "say": "The constant can depend on that choice of $\\varepsilon$. The exponent of $N$ stays exactly $1/2$, even when the abc input involves a positive loss."
+        },
+        {
+          "page": 1,
+          "kind": "Scope",
+          "head": "Maximum versus growth",
+          "text": "Whether $Q(N)=Q(N;24,1)$ for every $N\\ge6$ remains a separate question [6].",
+          "say": "The theorem permits a fixed multiplicative slack. Deciding that one progression wins for each length would require much finer comparisons.",
+          "viz": "progression"
+        },
+        {
+          "page": 1,
+          "kind": "Lean verification",
+          "head": "Which hypothesis is passed in?",
+          "text": "The paper’s Lean 4 theorem [7] takes the abc inequality with $\\varepsilon=1/4$ as an assumption.",
+          "say": "One quarter lies strictly below one third. A separate proof supplying this premise could be combined with that theorem, but is outside the argument printed here."
+        },
+        {
+          "page": 1,
+          "kind": "Related work",
+          "head": "Earlier exponents",
+          "text": "[1] obtained $N^{2/3}$ up to logarithms, then [2] brought the exponent down to $3/5$. [3] reached the square root for steps with bounded divisor count.",
+          "say": "For $N=10^6$ the bare powers give $10\\,000$, about $3\\,981$ and $1\\,000$. These compare growth rates only, since the estimates hide constants."
+        },
+        {
+          "page": 1,
+          "kind": "Related work",
+          "head": "What polynomial control buys",
+          "text": "For polynomially bounded $q$, [8, Theorem 1.4] gives exponent $1/2+\\eta$ for any fixed $\\eta\\gt0$. This paper uses abc to reach $1/2$ with no restriction on the step.",
+          "say": "Even a factor $N^{0.01}$ grows without bound. Section 6 will use a small power only in a range where it can be absorbed."
+        },
+        {
+          "page": 1,
+          "kind": "Earlier approach",
+          "head": "A circle and a congruence",
+          "text": "Cilleruelo and Granville [4, §5, Theorem 12] obtained a reduction via lattice points on circles, Gaussian divisibility and a conjectural bound on those points.",
+          "say": "Each lattice point $(x,y)$ on one such circle gives the same value $x^2+y^2$. Restricting the circle controls $q$, after which modular arithmetic counts the roots."
+        },
+        {
+          "page": 2,
+          "kind": "Comparison",
+          "head": "Why fix the degree?",
+          "text": "A separate use of Baker’s stronger abc in [4, §9] has degree depending on gaps among five squares, giving an exponential scale. The conditional result in [5, Theorem 2.5] concerns powers $k\\ge4$.",
+          "say": "A variable degree makes uniform estimates difficult. Here the fourth power will arise from products of determinants even though the original problem asks about squares."
+        },
+        {
+          "page": 2,
+          "kind": "Proof strategy",
+          "head": "Four beats three",
+          "text": "The largest base $M$ contributes $M^4$ to a term while three bases together cost at most $M^3$ in the radical, up to polynomial factors in $N$.",
+          "say": "Applying (1) leaves $4-3(1+\\varepsilon)=1-3\\varepsilon$ powers of $M$ available. Positivity explains the upper limit on $\\varepsilon$.",
+          "viz": "powers"
+        },
+        {
+          "page": 2,
+          "kind": "Proof strategy",
+          "head": "How information survives",
+          "text": "Each split of five indices into two and three becomes balanced on some four. This links the quartic estimates to the norm of the original points.",
+          "say": "Delete any one of the three on the larger side. Two indices remain on each side. A pairing in this quadruple will record the prime responsible for the split.",
+          "viz": "cuts"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": "2. Five representations on a circle",
+      "summary": "First strip out factors shared by every term. Only when many squares remain is a five-point argument needed.",
+      "parts": [
+        {
+          "page": 2,
+          "kind": "Reduction",
+          "head": "Choose a direction",
+          "text": "Reverse if $q\\lt0$, so $q\\gt0$. With at least one square present, factor $\\gcd(a,q)=b^2g$ with $g$ squarefree. Write $a=b^2gA,\\ q=b^2gQ$ and $\\gcd(A,Q)=1$.",
+          "say": "Reversal starts at the old last term and preserves every value. Splitting a common factor such as $12=2^2\\cdot3$ isolates primes with an odd exponent."
+        },
+        {
+          "page": 2,
+          "kind": "Divisibility",
+          "head": "Which indices can work?",
+          "text": "From $b^2g(A+Qn)=x^2$ we get $bg\\mid x$ and $g\\mid A+Qn$. Thus $\\gcd(g,Q)=1$ and all admissible indices are congruent modulo $g$.",
+          "say": "After dividing by $b^2$, every prime in $g$ divides the new root. A prime dividing both $g$ and $Q$ would also divide $A$, an impossibility."
+        },
+        {
+          "page": 2,
+          "kind": "Normalisation",
+          "head": "Keep just one residue",
+          "text": "For the first index $n_0$ of that class, retain $n=n_0+gk$ and divide by $(bg)^2$. The result is $$\\frac{A+Qn_0}{g}+Qk.$$",
+          "say": "For $12(1+n)$ we retain $n=2,5,8,\\ldots$, then divide $36,72,108,\\ldots$ by $36$. Every square survives, and multiplying back by a square shows no spurious ones appear."
+        },
+        {
+          "page": 2,
+          "kind": "Reduction",
+          "head": "A primitive progression",
+          "text": "The new first term is coprime to $Q$, and the length has not increased. Relabel so $\\gcd(a,q)=1$. Ignore the possible single zero.",
+          "say": "Any factor common to the new first term and $Q$ would divide $A$. Distinct terms permit at most one zero, so the final estimate can absorb it."
+        },
+        {
+          "page": 2,
+          "kind": "Counting",
+          "head": "Too many pairs for the boxes",
+          "text": "If the positive square count $m\\gt5\\sqrt N$, then $$\\binom m2\\ge m^2/3\\gt4(2N-1).$$ There are at most $2N-1$ sums of two indices.",
+          "say": "Indices run from 0 to $N-1$. If every sum occurred at most four times, there could be at most $4(2N-1)$ pairs. Hence at least five pairs share a sum $t$."
+        },
+        {
+          "page": 2,
+          "kind": "Formula (2)",
+          "head": "Draw the five points",
+          "text": "For these pairs, let $x_i\\gt y_i\\gt0$ be the roots. Then $$S=x_i^2+y_i^2=2a+qt,\\quad d_i=\\frac{x_i^2-y_i^2}{q}\\in\\{1,\\ldots,N-1\\}.$$",
+          "say": "The common sum fixes the radius $\\sqrt S$. In the example, $1+24j$ with index sum 677 gives $S=16\\,250$. This illustrates the geometry without requiring $m\\gt5\\sqrt N$.",
+          "viz": "example"
+        },
+        {
+          "page": 2,
+          "kind": "Ordering",
+          "head": "The difference recovers the pair",
+          "text": "The two positions are $(t\\pm d_i)/2$. Thus the gaps $d_i$ are distinct and share the parity of $t$. Order $z_i=x_i+\\mathrm i y_i$ by angle, giving $d_1\\gt\\cdots\\gt d_5$.",
+          "say": "As the angle increases within the first eighth of the circle, $x$ decreases and $y$ increases. The difference of their squares shrinks.",
+          "viz": "example"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": "3. Gaussian factorisations of the minors",
+      "summary": "Each pair of points has a common Gaussian factor. Its norm contributes a square to one determinant.",
+      "parts": [
+        {
+          "page": 2,
+          "kind": "Construction",
+          "head": "Double the angles",
+          "text": "Put $a_i=qd_i$, $b_i=2x_iy_i$. Then $z_i^2=a_i+\\mathrm i b_i$ and $a_i^2+b_i^2=S^2$.",
+          "say": "Squaring $x+\\mathrm i y$ gives $x^2-y^2+2\\mathrm i xy$. The new vectors lie in the first quadrant, still in angular order.",
+          "viz": "angles"
+        },
+        {
+          "page": 2,
+          "kind": "Minors",
+          "head": "Two positive integers",
+          "text": "For $i\\lt j$, set $D_{ij}=a_ib_j-b_ia_j$ and $E_{ij}=a_ib_j+b_ia_j$. Both are positive.",
+          "say": "The determinant $D$ is twice the signed area of the triangle spanned by the vectors. Increasing angle gives positive orientation. Both summands in $E$ are positive.",
+          "viz": "angles"
+        },
+        {
+          "page": 2,
+          "kind": "Gaussian gcd",
+          "head": "Remove the shared part",
+          "text": "Take $g_{ij}=\\gcd(z_i,z_j)$ in $\\mathbb Z[\\mathrm i]$. Let $u=z_i/g_{ij}$ and $v=z_j/g_{ij}$. They are coprime and $u\\bar u=v\\bar v$.",
+          "say": "The bar flips the sign of the imaginary part. Equal squared lengths before division remain equal after dividing both by the same nonzero factor."
+        },
+        {
+          "page": 3,
+          "kind": "Proof",
+          "head": "Only a rotation remains",
+          "text": "Since $u\\mid v\\bar v$ and $\\gcd(u,v)=1$, we have $u\\mid\\bar v$. Equal norms force $v$ to be a unit times $\\bar u$.",
+          "say": "The quotient has squared length one. The only possibilities are $1,-1,\\mathrm i,-\\mathrm i$, rotations through whole quarter-turns."
+        },
+        {
+          "page": 3,
+          "kind": "Definitions",
+          "head": "Split the norm",
+          "text": "Set $K'_{ij}=|g_{ij}|^2$ and $K_{ij}=|u|^2$, so $K_{ij}K'_{ij}=S$.",
+          "say": "The prime mark distinguishes two integers. One measures the shared divisor and the other measures what remains after it is removed.",
+          "viz": "factors"
+        },
+        {
+          "page": 3,
+          "kind": "Divisibility",
+          "head": "Conjugate one factor or neither",
+          "text": "$K'_{ij}\\mid\\bar z_i z_j$ and $K_{ij}\\mid z_i z_j$. Squaring and taking imaginary parts yields $(K'_{ij})^2\\mid D_{ij}$ and $K_{ij}^2\\mid E_{ij}$.",
+          "say": "The first product contains $\\bar g_{ij}g_{ij}$. The second contains $uv$, which is a unit times $u\\bar u$. Multiplying the squared complex numbers produces the minus and plus signs."
+        },
+        {
+          "page": 3,
+          "kind": "Formula (3)",
+          "head": "Divide out the step as well",
+          "text": "The quantities $$J^-_{ij}=\\frac{D_{ij}}{q(K'_{ij})^2},\\qquad J^+_{ij}=\\frac{E_{ij}}{qK_{ij}^2}$$ are integers.",
+          "say": "Both numerators contain $q$. Also $\\gcd(q,S)=\\gcd(q,2a)=\\gcd(q,2)$, so for odd $q$ this extra divisibility combines freely with the norm squares.",
+          "viz": "factors"
+        },
+        {
+          "page": 3,
+          "kind": "Even case",
+          "head": "Check the factor two",
+          "text": "Even $q$ forces odd roots, $v_2(S)=1$, $v_2(K'_{ij})=1$ and $v_2(K_{ij})=0$. Also $D_{ij}=2q(d_ix_jy_j-d_jx_iy_i)$ is divisible by $4q$.",
+          "say": "Each point shares the Gaussian divisor $1+\\mathrm i$ of norm 2. No further factor of 2 fits in $S$. The two products inside the brackets have the same parity because the gaps do."
+        },
+        {
+          "page": 3,
+          "kind": "Formula (4)",
+          "head": "A small product",
+          "text": "Using $b_i^2=S^2-a_i^2$ gives $D_{ij}E_{ij}=q^2S^2(d_i^2-d_j^2)$. Thus $$J^-_{ij}J^+_{ij}=d_i^2-d_j^2,\\qquad 1\\le J^\\pm_{ij}\\le N^2.$$",
+          "say": "In $(a_ib_j)^2-(b_ia_j)^2$ the mixed fourth-degree terms cancel. Each remaining positive integer factor is bounded by their product.",
+          "viz": "factors"
+        },
+        {
+          "page": 3,
+          "kind": "Formula (5)",
+          "head": "A lower bound for the unshared part",
+          "text": "As $D_{ij}\\le a_ib_j\\le qNS$, (3) yields $$(K'_{ij})^2\\le NS,\\qquad K_{ij}\\ge\\sqrt{S/N}.$$",
+          "say": "From $J^-\\ge1$ we have $q(K')^2\\le D$. Divide $S$ by the upper bound on $K'$ to get the lower bound that Section 5 sums."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": "4. A quartic equation from four representations",
+      "summary": "The Plücker identity supplies addition. Rounding Gaussian prime exponents makes the three terms close enough to fourth powers for abc.",
+      "parts": [
+        {
+          "page": 3,
+          "kind": "Identity",
+          "head": "Choose four points",
+          "text": "Relabel any four in angular order. Their determinants satisfy $$D_{12}D_{34}+D_{14}D_{23}=D_{13}D_{24}.$$",
+          "say": "Expand each determinant as a difference of products. Every monomial on moving all terms to one side cancels with an opposite copy. Each term pairs all four indices once.",
+          "viz": "pairings"
+        },
+        {
+          "page": 3,
+          "kind": "Formula (6)",
+          "head": "Extract squares",
+          "text": "In that order of pairings $\\nu=(ij,kl)$, set $X_\\nu=K'_{ij}K'_{kl}$ and $A_\\nu=J^-_{ij}J^-_{kl}$. Cancel $q^2$ to obtain $$A_1X_1^2+A_2X_2^2=A_3X_3^2,\\quad 1\\le A_\\nu\\le N^4.$$",
+          "say": "Each $A$ multiplies two factors bounded by $N^2$. The $X$ values may be huge. To control three bases with abc, the proof still needs to double the exponent."
+        },
+        {
+          "page": 3,
+          "kind": "Split primes",
+          "head": "Round toward either endpoint",
+          "text": "For an odd split prime $p=\\pi\\bar\\pi$, $p^e\\parallel S$, write $\\alpha_i=v_\\pi(z_i)$, so $v_{\\bar\\pi}(z_i)=e-\\alpha_i$. Round $\\alpha_i$ to $e\\beta_i$ with $\\beta_i\\in\\{0,1\\}$.",
+          "say": "For $e=6$, exponents $1,5$ round to $0,6$. A tie at 3 can go either way, but the decision for a given point and prime must persist across every quadruple."
+        },
+        {
+          "page": 3,
+          "kind": "Formula (7)",
+          "head": "How far can the rounding move?",
+          "text": "$$|\\alpha_i-e\\beta_i|\\le\\tfrac12v_p(d_i),\\quad v_p(K'_{ij})=e-|\\alpha_i-\\alpha_j|.$$",
+          "say": "Let $h=\\min(\\alpha_i,e-\\alpha_i)$. Then $p^h$ divides both coordinates, so $p^{2h}$ divides $qd_i$ and $p\\nmid q$. For the gcd, add the smaller exponent at each of the two conjugate primes."
+        },
+        {
+          "page": 3,
+          "kind": "Proof",
+          "head": "Pair equal labels",
+          "text": "The rounded exponent of $X_\\nu$ is $e$ times the number of equal-label pairs. Its error is at most $\\frac12\\sum_i v_p(d_i)$.",
+          "say": "The error in a difference is bounded by the sum of the two individual errors. Each of the four indices enters exactly once.",
+          "viz": "pairings"
+        },
+        {
+          "page": 3,
+          "kind": "Cases",
+          "head": "Only a balanced split distinguishes a pairing",
+          "text": "Four equal labels give three exponents $2e$. A three-one split gives three exponents $e$. A two-two split gives $2e,0,0$ in some order.",
+          "say": "Only one pairing can keep both groups of two intact. The other two pair across the cut twice.",
+          "viz": "pairings"
+        },
+        {
+          "page": 3,
+          "kind": "Construction",
+          "head": "Allocate each prime once",
+          "text": "Define $P_\\nu$ by multiplying the $p^e$ for which $\\nu$ pairs both equal-label groups of a two-two split. These three products are pairwise coprime.",
+          "say": "A prime enters at most one product. At inert primes and 2, conjugation preserves the Gaussian prime up to a unit, giving identical actual exponents in all three $X$ values."
+        },
+        {
+          "page": 4,
+          "kind": "Normalisation",
+          "head": "Cancel the common exponent",
+          "text": "Let $H=\\gcd(X_1,X_2,X_3)$ and $D_0=\\prod_{i=1}^4d_i\\le N^4$. Then $X_\\nu/H=P_\\nu^2t_\\nu$, with numerator and denominator of reduced $t_\\nu\\gt0$ both dividing $D_0$.",
+          "say": "Subtracting the minimum of three valuations costs at most the original error again. The resulting discrepancy is bounded by $\\sum_i v_p(d_i)=v_p(D_0)$ at each prime."
+        },
+        {
+          "page": 4,
+          "kind": "Formula (8)",
+          "head": "Clear the denominators",
+          "text": "Multiply (6) by $(D_0/H)^2$. With $c_\\nu=A_\\nu(D_0t_\\nu)^2$ we have $$c_1P_1^4+c_2P_2^4=c_3P_3^4,\\qquad 1\\le c_\\nu\\le N^{20}.$$",
+          "say": "The integer $D_0t_\\nu$ is at most $D_0^2\\le N^8$. Squaring costs $N^{16}$ and $A_\\nu$ costs at most another $N^4$."
+        },
+        {
+          "page": 4,
+          "kind": "Coprimality",
+          "head": "Prepare the abc triple",
+          "text": "Write $M=\\max_\\nu P_\\nu$. The common gcd of the three terms divides $c_1c_2c_3\\le N^{60}$. Dividing it out gives a pairwise coprime triple.",
+          "say": "Any prime dividing every term must come via coefficients on at least two terms. After cancelling the gcd, a prime dividing two remaining terms would divide their sum or difference and hence the third."
+        },
+        {
+          "page": 4,
+          "kind": "Applying (1)",
+          "head": "Four powers versus three",
+          "text": "The largest reduced term is at least $M^4/N^{60}$. The radical is at most $N^{60}M^3$. Therefore $$M^{1-3\\varepsilon}\\le C_\\varepsilon N^{120+60\\varepsilon}.$$",
+          "say": "Each $P_\\nu^4$ contributes only the distinct primes of $P_\\nu$. Insert both bounds into (1), multiply by $N^{60}$ and divide by $M^{3+3\\varepsilon}$.",
+          "viz": "powers"
+        },
+        {
+          "page": 4,
+          "kind": "Formula (9)",
+          "head": "Repeat for all five choices",
+          "text": "Since $1-3\\varepsilon\\gt0$, every quadruple and every pairing satisfy $$\\log P_\\nu\\ll_\\varepsilon\\log(2N).$$",
+          "say": "At $\\varepsilon=1/4$ the power of $M$ is $1/4$. Raising to the fourth power gives a polynomial bound, even though its exponent is large.",
+          "viz": "powers"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": "5. Weighted cuts",
+      "summary": "The five quadruples now work together. Counting how often each prime separates two points converts the fifteen bounds into control of the entire circle.",
+      "parts": [
+        {
+          "page": 4,
+          "kind": "Weights",
+          "head": "A cut for each prime",
+          "text": "Use the two labels $\\beta_i$ as sides of a cut of weight $e\\log p$. The separating weight $w_{ij}$ summed over primes differs from $\\log K_{ij}$ by at most $(\\log d_i+\\log d_j)/2$.",
+          "say": "Since $K=S/K'$, its exponent at a split prime is $|\\alpha_i-\\alpha_j|$. The rounded difference is $e$ exactly for separated pairs. The other primes contribute zero.",
+          "viz": "cuts"
+        },
+        {
+          "page": 4,
+          "kind": "Lower bound",
+          "head": "Count all ten pairs",
+          "text": "Equation (5) and the rounding errors give $$\\sum_{i\\lt j}w_{ij}\\ge5\\log S-15\\log N.$$",
+          "say": "Ten copies of $\\tfrac12(\\log S-\\log N)$ supply the main term. For each pair subtract at most another $\\log N$."
+        },
+        {
+          "page": 4,
+          "kind": "Formula (10)",
+          "head": "Count by cuts instead",
+          "text": "Let $T$ be the total weight of splits of sizes two and three. A cut of that type separates six pairs. All others separate at most four. Thus $$5\\log S-15\\log N\\le4\\log S+2T.$$",
+          "say": "A split of sizes $b$ and $5-b$ separates $b(5-b)$ pairs. Give every prime four copies of its weight, then add two more for balanced splits. Total prime weight is at most $\\log S$.",
+          "viz": "cuts"
+        },
+        {
+          "page": 4,
+          "kind": "Conclusion",
+          "head": "Recover the step",
+          "text": "Deleting a point from the larger side records each two-three cut in at least one $\\log P_\\nu$. By (9), $T\\ll_\\varepsilon\\log(2N)$. Hence $\\log S\\ll_\\varepsilon\\log(2N)$ and $q\\ll_\\varepsilon N^B$ for fixed $B\\gt0$.",
+          "say": "There are just $5\\cdot3=15$ logs to sum. Counting a prime several times only enlarges this upper estimate. Finally $q\\le qd_i=x_i^2-y_i^2\\lt S$."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": "6. The quadratic congruence",
+      "summary": "Root spacing in the ordinary integers and the small number of possible root residues finish the count.",
+      "parts": [
+        {
+          "page": 4,
+          "kind": "Interval",
+          "head": "Shrink the search",
+          "text": "The positive roots lie in an interval of length at most $\\sqrt{qN}$ and obey $x^2\\equiv a\\pmod q$.",
+          "say": "For extreme roots $x\\ge y$, $(x-y)^2\\le(x-y)(x+y)=x^2-y^2\\lt qN$. Taking square roots accounts for the square-root scale."
+        },
+        {
+          "page": 4,
+          "kind": "Local solutions",
+          "head": "Count possible residues",
+          "text": "Since $\\gcd(a,q)=1$, each odd prime power dividing $q$ gives at most two roots, and the power of 2 at most four.",
+          "say": "For roots $x,y$ the prime power divides $(x-y)(x+y)$. An odd prime cannot divide both factors. For odd roots, one of the two factors has just one factor of 2, allowing at most four lifts modulo $2^e$.",
+          "viz": "residues"
+        },
+        {
+          "page": 4,
+          "kind": "Chinese remainder theorem",
+          "head": "Combine the possibilities",
+          "text": "With $\\omega(q)$ the number of distinct prime divisors, $$m\\ll2^{\\omega(q)}(1+\\sqrt{N/q}).$$",
+          "say": "Multiply the local counts, allowing an extra factor two for the even part. In each residue class consecutive candidates are $q$ apart, so at most $1+\\sqrt{qN}/q$ fit.",
+          "viz": "residues"
+        },
+        {
+          "page": 4,
+          "kind": "Case 1",
+          "head": "When the step is short",
+          "text": "For $q\\le N$, use $2^{\\omega(q)}\\ll\\sqrt q$ to get $m\\ll\\sqrt q+\\sqrt N\\ll\\sqrt N$.",
+          "say": "For every prime $p\\ge5$, $\\sqrt p$ already pays for a factor two. The primes 2 and 3 cost only a fixed extra factor."
+        },
+        {
+          "page": 4,
+          "kind": "Case 2",
+          "head": "When the step is long",
+          "text": "For $N\\lt q\\ll_\\varepsilon N^B$, choose $0\\lt\\eta\\lt1/(2B)$. Then $2^{\\omega(q)}\\ll_\\eta q^\\eta$, so $m\\ll_\\varepsilon N^{B\\eta}\\ll\\sqrt N$.",
+          "say": "Now the spacing bracket is below two. Only finitely many primes have $p^\\eta\\lt2$. Absorb them into the constant and use the polynomial step bound for the rest."
+        },
+        {
+          "page": 4,
+          "kind": "End of proof",
+          "head": "Restore the original progression",
+          "text": "The alternative $m\\le5\\sqrt N$ already suffices. Restoring zero and reversing the initial normalisation proves Theorem 1.",
+          "say": "The shortened progression has length at most the original $N$. An extra 1 for zero fits inside a constant times $\\sqrt N$ for every $N\\ge1$."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": "Acknowledgements",
+      "summary": "The last page records how the argument and its formal version were produced.",
+      "parts": [
+        {
+          "page": 5,
+          "kind": "Provenance",
+          "head": "Which route was taken?",
+          "text": "Kravatskiy credits OpenAI’s Dot using GPT-6.2 Astra with proposing the abc approach, developing the conditional argument and formalising it in Lean 4 at his request.",
+          "say": "The original prompt asked about the Riemann hypothesis. The actual logical dependency in Theorem 1 is the particular abc inequality in (1)."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": "References",
+      "summary": "The nine items distinguish the original question, earlier estimates, the exact-maximum variant and the formal proof.",
+      "parts": [
+        {
+          "page": 5,
+          "kind": "References 1–3",
+          "head": "Earlier bounds",
+          "text": "[1] Bombieri, Granville and Pintz (1992). [2] Bombieri and Zannier (2002). [3] Bourgain and Demeter (2018, arXiv 1811.11919).",
+          "say": "The first two track improved exponents. The third treats a class of steps where a bounded number of divisors simplifies the final counting problem."
+        },
+        {
+          "page": 5,
+          "kind": "References 4–6",
+          "head": "Alternative formulations",
+          "text": "[4] Cilleruelo and Granville (2007, math/0608109). [5] Croot, Mao and Yip (2026, 2603.14654). [6] González-Jiménez and Xarles (2014, 1301.5122).",
+          "say": "Use [4] for the circle reduction, [5] for higher powers and [6] to distinguish the extremal progression question from the growth estimate."
+        },
+        {
+          "page": 5,
+          "kind": "References 7–9",
+          "head": "Formal proof and history",
+          "text": "[7] Kravatskiy (2026), RudinConjecture at commit 3fd7774. [8] Novaković (2026, 2607.15895). [9] Rudin (1960), Journal of Mathematics and Mechanics 9, 203–227.",
+          "say": "The manuscript pins its conditional Lean theorem in PinnedDeepMind.lean. The newer integration linked from the problem page has a different scope. [8] and [9] give recent and original context."
+        }
+      ]
+    }
+  ],
+  "redirect": {
+    "s2-4": "r3-6"
+  }
 }

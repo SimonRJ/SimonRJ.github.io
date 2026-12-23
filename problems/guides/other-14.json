@@ -3,158 +3,709 @@
   "by": "Ryan Alweiss, Brice Huang and Mark Sellke · The Electronic Journal of Combinatorics · 2024",
   "href": "https://doi.org/10.37236/12232",
   "intro": "If two sets are drawn independently and combined, how much information survives? The authors turn that question into a guarantee of about 38.2%. Frankl’s target is 50%. References follow the authors’ arXiv version 4.",
-  "scope": "Explore the entropy inequality behind the 38.2% frequency bound.",
+  "scope": "Explore the entropy proof and recalculate the two tables in the appendix.",
   "gloss": [
+    [
+      "\\varphi",
+      "The prescribed mean. The distinct symbol φ is the fixed golden-ratio constant.",
+      "r2-2"
+    ],
+    [
+      "\\gamma(x)",
+      "The total probability at or to the left of x.",
+      "r3-2"
+    ],
     [
       "\\mathcal F",
       "A finite collection of sets closed under taking unions.",
-      "s1-1"
+      "r2-7"
     ],
     [
       "H(t)",
       "The entropy of a yes-or-no choice with probability t of yes.",
-      "s2-2"
+      "r2-1"
     ],
     [
       "\\mathbb E",
       "Average with each outcome weighted by its probability.",
-      "s2-3"
+      "r2-3"
     ],
     [
       "\\mu",
       "The distribution of a conditional probability.",
-      "s3-1"
+      "r2-3"
     ],
     [
       "m",
       "Mean probability of absence for one element.",
-      "s3-1"
+      "r2-6"
     ],
     [
       "\\phi",
       "The positive number whose square is one minus itself.",
-      "s4-2"
+      "r2-8"
     ]
   ],
+  "related": [],
+  "pdf": "https://arxiv.org/pdf/2211.11731",
+  "edition": "arXiv 2211.11731v4",
+  "pages": 11,
   "sections": [
     {
-      "title": "Two draws",
-      "summary": "A uniform distribution has the greatest possible uncertainty on a finite set of outcomes. Union closure creates a strict loss of uncertainty.",
-      "ref": "§1 and §4, Theorem 2",
+      "page": 1,
+      "title": "Abstract",
+      "summary": "Follow a question about unions of sets into a problem about probability distributions, then return to the sets. The numerical work is in Appendix A.",
       "parts": [
         {
-          "text": "Choose $A$ and $B$ independently and uniformly from a finite union-closed family $\\mathcal F$ containing a nonempty set.",
-          "kind": "Definition",
-          "head": "Every ordered pair gets a turn",
-          "say": "With three sets, there are nine equally likely ordered pairs. A pair may repeat a set. Closure means that all nine unions land back in $\\mathcal F$.",
-          "why": "We can compare one draw and the union on exactly the same list of possible outcomes."
-        },
-        {
-          "text": "If $\\mathcal F$ has at least two members, its largest member $T$ is more likely under $A\\cup B$ than under $A$.",
-          "kind": "Proof step",
-          "head": "One outcome gains weight",
-          "say": "Taking all the unions gives $T$. Write $N=|\\mathcal F|$. Whenever either draw equals $T$, so does the union. This happens with probability $2/N-1/N^2$, which exceeds $1/N$.",
-          "why": "The union distribution cannot be uniform. A family with only one nonempty member already satisfies Frankl’s conjecture."
-        },
-        {
-          "text": "Consequently $\\mathcal H(A\\cup B)\\lt\\mathcal H(A)=\\log|\\mathcal F|$.",
+          "page": 1,
           "kind": "Result",
-          "head": "Why unequal chances matter",
-          "say": "Here $\\mathcal H$ is the average surprise $-\\log p$ of the outcome that actually occurs. With two nested sets, one draw gives odds of $1/2$ each, but their union gives $1/4$ and $3/4$. You can predict the union more successfully.",
-          "why": "The rest of the argument forces the opposite inequality if every element is too rare."
+          "head": "How often must one element occur?",
+          "text": "In a finite union-closed family containing a nonempty set, some element belongs to at least $(3-\\sqrt5)/2$ of the sets.",
+          "say": "If there are 100 sets, this forces at least 39 appearances. The usual nontriviality assumption matters. A family containing only the empty set has no element to count.",
+          "viz": "union"
+        },
+        {
+          "page": 1,
+          "kind": "Scope",
+          "head": "What the proof relies on",
+          "text": "The argument proves a lower bound by reducing Gilmer’s entropy inequality to an inequality in one real variable. The last stage uses two numerical tables.",
+          "say": "Frankl’s question asks for one half. A bound of about 0.382 is a step towards it. More accuracy in the tables alone cannot lift this method past its threshold."
         }
       ]
     },
     {
-      "title": "One element at a time",
-      "summary": "The bits of one set can be dependent. Conditional probabilities let the argument retain this dependence while using independence between the two draws.",
-      "ref": "§4, Corollary 10",
+      "page": 1,
+      "title": "1. Introduction",
+      "summary": "The mean stays fixed as the distribution varies. Finding the worst possible distribution is the central problem.",
       "parts": [
         {
-          "text": "Record a set as a row of membership bits. Let $X$ be the chance that bit $i$ is zero given the earlier bits of $A$.",
+          "page": 1,
           "kind": "Definition",
-          "head": "One probability per history",
-          "say": "Consider $\\{\\varnothing,\\{1\\},\\{1,2\\}\\}$. If the first bit is zero, the second is certainly zero. If the first bit is one, the second is zero half the time. So $X$ takes values $1$ and $1/2$ with probabilities $1/3$ and $2/3$.",
-          "why": "Its mean $m=\\mathbb E X$ equals the overall probability that element $i$ is absent."
+          "head": "A biased coin",
+          "text": "Write $H(x)=-x\\log x-(1-x)\\log(1-x)$ with natural logarithms and $0\\log0=0$.",
+          "say": "A certain outcome gives zero uncertainty. A fair coin gives $\\log2$ in these units. Exchanging heads and tails leaves the value unchanged.",
+          "viz": "entropy"
         },
         {
-          "text": "Define $H(t)=-t\\log t-(1-t)\\log(1-t)$ with $H(0)=H(1)=0$.",
-          "kind": "Formula",
-          "head": "Uncertainty of a bit",
-          "say": "Knowing that an event is certain or impossible leaves no uncertainty. An even split maximises uncertainty. The formula gives the same answer for $t$ and $1-t$, since exchanging yes and no changes neither the odds nor the information.",
-          "why": "The entropy chain rule adds the average uncertainty of each successive bit to recover the entropy of the entire row."
+          "page": 1,
+          "kind": "Definition",
+          "head": "A lottery over biases",
+          "text": "Let $M_\\varphi$ be the probability laws on $[0,1]$ whose mean is $\\varphi$.",
+          "say": "One law always returns $0.6$. Another returns 1 with probability $0.6$ and 0 otherwise. Their first moments agree although the coins they describe are quite different."
         },
         {
-          "text": "Given both histories, the chance of absence in the union is $XY$, where $Y$ is an independent copy of $X$.",
-          "kind": "Proof step",
-          "head": "A zero requires two zeros",
-          "say": "If the first history gives probability $1/2$ and the second gives $1/2$, the chance of two zeros is $1/4$. Knowing just the earlier union bits tells us less than knowing both histories. Its average remaining uncertainty is therefore at least $\\mathbb E H(XY)$.",
-          "why": "It suffices to compare $\\mathbb E H(XY)$ with the original bit’s contribution $\\mathbb E H(X)$."
+          "page": 1,
+          "kind": "Equation (1)",
+          "head": "Draw twice independently",
+          "text": "For independent $X,Y$ of law $\\mu$, put $$F(\\mu)=\\mathbb E H(XY)-\\mathbb E H(X).$$",
+          "say": "A particular element is missing from a union precisely when both samples omit it. That is the origin of the product. The two biases themselves can vary with earlier observations."
+        },
+        {
+          "page": 1,
+          "kind": "Existence",
+          "head": "Why a worst case exists",
+          "text": "The fixed-mean set is weakly compact. Both terms of $F$ are continuous in that topology, so the minimum is attained.",
+          "say": "A sequence of ever worse laws has a convergent subsequence. The mean survives the limit because the identity function is continuous and bounded. The entropy integrands are also bounded and continuous, including at the endpoints."
+        },
+        {
+          "page": 1,
+          "kind": "Theorem 1",
+          "head": "Two atoms suffice",
+          "text": "For each mean there is a minimiser supported on at most two values. Any minimiser with precisely two support points includes zero.",
+          "say": "Two assertions need proof. Section 2 reduces the number of possible biases. Section 3 pushes one of the two remaining biases all the way to the boundary.",
+          "viz": "atoms"
+        },
+        {
+          "page": 1,
+          "kind": "Threshold",
+          "head": "The surviving one-variable test",
+          "text": "$$S=\\{m\\in[0,1]:mH(x^2)\\ge xH(x)\\ \\forall x\\in[m,1]\\},\\qquad \\varphi_*=\\min S.$$",
+          "say": "Moving $m$ up increases the left side and shrinks the range of tests. The endpoint 1 passes. Continuity preserves the inequalities at a limiting threshold.",
+          "viz": "example"
+        },
+        {
+          "page": 1,
+          "kind": "Theorem 2",
+          "head": "Return to frequencies",
+          "text": "If $\\mathcal F\\subseteq 2^{[n]}$ is closed under unions and contains a nonempty member, some element occurs with frequency at least $1-\\varphi_*$.",
+          "say": "Closure means that combining any two members must give another member. Section 4 uses this restriction twice, once on the number of outputs and once on the individual bits."
+        },
+        {
+          "page": 2,
+          "kind": "Claim 3",
+          "head": "The proposed boundary",
+          "text": "Put $\\phi=(\\sqrt5-1)/2$. On $\\phi\\le x\\le1$, the claim is $\\phi H(x^2)\\ge xH(x)$ with equality only at $\\phi$ and 1.",
+          "say": "At $\\phi$ use $\\phi^2=1-\\phi$ and the symmetry of entropy. At 1 both entropies vanish. The entire interval between them still needs checking.",
+          "viz": "gap"
+        },
+        {
+          "page": 2,
+          "kind": "Claim 4",
+          "head": "The best threshold",
+          "text": "The claim is $\\varphi_*=\\phi$, giving $1-\\phi=(3-\\sqrt5)/2$.",
+          "say": "A value below $\\phi$ will fail just one well-chosen test at $x=\\phi$. For the opposite inequality all the tests have to pass at once."
+        },
+        {
+          "page": 2,
+          "kind": "Numerical scope",
+          "head": "How precise must the arithmetic be?",
+          "text": "The paper uses the computed values in the appendix with an error tolerance of $10^{-3}$ and discusses interval arithmetic.",
+          "say": "A plotted curve can hide a narrow dip. The proof bounds how much the functions can change between the sampled points. The animations here use ordinary floating-point numbers."
+        },
+        {
+          "page": 2,
+          "kind": "Related work",
+          "head": "Several routes to the same constant",
+          "text": "Gilmer [8] obtained 0.01. Chase and Lovett [6], Sawin [12] and Pebody [11] independently reached the same golden-ratio threshold as this paper.",
+          "say": "Sawin’s route also led to further improvements by Yu [15] and Cambie [5]. The ceiling described here concerns a particular inequality. Other arguments can exceed it."
+        },
+        {
+          "page": 2,
+          "kind": "Distinction",
+          "head": "Which conjecture was refuted?",
+          "text": "Ellis [7] and Sawin [12] found counterexamples to an auxiliary proposal of Gilmer. A related scalar inequality had appeared in Boppana [3].",
+          "say": "A false sufficient condition for a theorem does not settle the theorem itself. Frankl’s original half-frequency question remains separate."
+        },
+        {
+          "page": 2,
+          "kind": "Acknowledgements",
+          "head": "Contributions and support",
+          "text": "The authors credit Chase and Lovett for sharing their argument, and Sawhney and the referee for comments. Alweiss and Huang acknowledge research funding.",
+          "say": "This paragraph records who contributed to discussion and which fellowships and grants supported the authors. The mathematical dependencies are in the numbered references."
         }
       ]
     },
     {
-      "title": "The hardest distribution",
-      "summary": "Theorem 1 turns a search over all distributions into a calculation with a single adjustable number.",
-      "ref": "§§2–3, Lemmas 5–7",
+      "page": 2,
+      "title": "2. Reduction to two point masses",
+      "summary": "The objective is concave along changes of law that preserve the mean. That forces a good candidate to the edge of the set of allowed laws.",
       "parts": [
         {
-          "text": "For a fixed mean $m$, minimise $F(\\mu)=\\mathbb E H(XY)-\\mathbb E H(X)$ over the possible laws $\\mu$ of $X$.",
-          "kind": "Proof step",
-          "head": "What happens when laws mix?",
-          "say": "Lemma 5 shows that mixing two distributions of equal mean cannot push $F$ below their weighted average. After integration by parts, the nonlinear terms are negative multiples of squares of linear quantities. The signs come from power series with nonnegative coefficients.",
-          "why": "This concavity makes it possible to discard probability values one at a time."
+          "page": 2,
+          "kind": "Lemma 5 · (2)",
+          "head": "Mix only equal means",
+          "text": "For $\\mu_1,\\mu_2\\in M_\\varphi$ and $0\\le p\\le1$, $$F(p\\mu_1+(1-p)\\mu_2)\\ge pF(\\mu_1)+(1-p)F(\\mu_2).$$",
+          "say": "The mixture first chooses a law and then samples from it. In the product term two independent samples can choose different laws. Those cross terms make the inequality nontrivial."
         },
         {
-          "text": "A minimiser can be chosen with at most two possible values of $X$.",
-          "kind": "Example",
-          "head": "Moving mass without moving its mean",
-          "say": "Suppose the probabilities sit at $0,1/2,1$. Moving two units of probability from the middle to one unit at each end preserves their mean. Scale the move to fit the available mass. In one direction or the other we can empty a position without increasing $F$.",
-          "why": "Lemma 6 adapts this move to any three positions and uses approximation and a limit for general distributions."
+          "page": 2,
+          "kind": "Equation (3)",
+          "head": "An area fixed by the mean",
+          "text": "With $\\gamma(x)=\\mu([0,x])$, $$\\int_0^1\\gamma(x)\\,dx=1-\\varphi.$$",
+          "say": "Each atom of weight $w$ at $a$ adds a rectangle of width $1-a$ and height $w$. Integrating adds their areas, giving $\\mathbb E(1-X)$. The same identity holds for a continuous law.",
+          "viz": "atoms"
         },
         {
-          "text": "If the minimiser needs two values, one must be zero.",
-          "kind": "Proof step",
-          "head": "Why two positive values fail",
-          "say": "Suppose they were $a,b\\gt0$. Adding a tiny amount of probability elsewhere and compensating at $a,b$ forces the curve $f(z)=2\\mathbb E H(Xz)-H(z)$ above the line joining its two contact points. At interior contacts the curvature is nonnegative. Clearing positive denominators in $f''$ gives a quadratic with leading coefficient $-ab$. It must be positive between the contacts, forcing the curve below its chord.",
-          "why": "Lemma 7 also handles a contact at $1$, where the cleared quadratic vanishes. Only distributions on $\\{0,x\\}$ remain."
+          "page": 3,
+          "kind": "Integration by parts",
+          "head": "Move the derivative onto entropy",
+          "text": "Set $\\ell(t)=\\log(t/(1-t))$. Since $H'=-\\ell$, $$\\int H(x)\\,\\mu(dx)=\\int_0^1\\ell(x)\\gamma(x)\\,dx.$$",
+          "say": "The boundary product vanishes because $H(0)=H(1)=0$. A distribution with jumps is allowed. The integration on the left uses its probability mass."
+        },
+        {
+          "page": 3,
+          "kind": "Product term",
+          "head": "Hold one draw fixed",
+          "text": "$$\\int H(xy)\\,\\mu(dy)=H(x)+\\int_0^1x\\ell(xy)\\gamma(y)\\,dy.$$",
+          "say": "This time the top endpoint is $H(x)$ rather than zero. The factor $x$ comes from differentiating $xy$ with respect to $y$."
+        },
+        {
+          "page": 3,
+          "kind": "Second integration",
+          "head": "Where the kernel comes from",
+          "text": "$$\\frac{d}{dx}\\big[x\\ell(xy)\\big]=\\ell(xy)+\\frac1{1-xy}.$$ Thus $\\int x\\ell(xy)\\,\\mu(dx)$ equals $\\ell(y)$ minus the integral of this derivative against $\\gamma(x)\\,dx$.",
+          "say": "The product rule gives the logarithm and the chain rule supplies the fraction. At $x=0$ the factor $x$ kills the logarithmic divergence."
+        },
+        {
+          "page": 3,
+          "kind": "Substitution",
+          "head": "Match the linear pieces",
+          "text": "Writing $J=\\int_0^1\\ell(x)\\gamma(x)\\,dx$, $$\\mathbb EH(XY)=2J-\\iint\\left(\\ell(xy)+\\frac1{1-xy}\\right)\\gamma(x)\\gamma(y)\\,dx\\,dy.$$",
+          "say": "The $H(x)$ term gives one copy of $J$. The boundary $\\ell(y)$ gives the second. Subtracting the one-draw entropy leaves just one copy."
+        },
+        {
+          "page": 3,
+          "kind": "Separation",
+          "head": "Where equal means enter",
+          "text": "Split $\\ell(xy)=\\log x+\\log y+\\log(1/(1-xy))$. The $\\log x$ term contributes $(1-\\varphi)\\int_0^1\\log x\\,\\gamma(x)\\,dx$, and similarly for $y$.",
+          "say": "Equation (3) turns the integral over the other variable into a constant. Without equal means the factor could vary with the law."
+        },
+        {
+          "page": 3,
+          "kind": "Kernel",
+          "head": "A positive series",
+          "text": "The remaining kernel is $$K(t)=\\frac1{1-t}+\\log\\frac1{1-t}=1+\\sum_{k\\ge1}(1+1/k)t^k.$$",
+          "say": "Set $t=xy$. Both expansions have nonnegative coefficients, so the integrals of their partial sums increase to the integral of the kernel."
+        },
+        {
+          "page": 3,
+          "kind": "Proof of Lemma 5",
+          "head": "Each term becomes a square",
+          "text": "$$\\iint (xy)^k\\gamma(x)\\gamma(y)\\,dx\\,dy=\\left(\\int_0^1x^k\\gamma(x)\\,dx\\right)^2.$$",
+          "say": "Squaring is convex. The square of an average falls below the average of the squares by $p(1-p)(a-b)^2$. The series is integrable since its terms are bounded in integral by $2/(k+1)^2$.",
+          "why": "The kernel occurs with a minus sign. What remains after subtracting these convex terms is concave.",
+          "viz": "square"
+        },
+        {
+          "page": 4,
+          "kind": "Lemma 6",
+          "head": "Why two points can suffice",
+          "text": "Some minimiser has at most two atoms. One route uses Krein–Milman and the structure of extreme measures with fixed first moment [13].",
+          "say": "There are two constraints, total weight one and prescribed mean. The authors also give a direct argument showing how to remove surplus atoms."
+        },
+        {
+          "page": 4,
+          "kind": "Approximation",
+          "head": "Begin with finitely many weights",
+          "text": "Choose a finite law $\\hat\\mu$ with masses $b_i-b_{i-1}$ at increasing $a_i$, where $0=b_0\\lt\\cdots\\lt b_k=1$, with the same mean and within $\\varepsilon$ of the minimum.",
+          "say": "Divide the unit interval into short pieces. Move the mass of each nonempty piece to its conditional average. This preserves the mean exactly, and increasingly fine pieces approximate the original law."
+        },
+        {
+          "page": 4,
+          "kind": "Perturbation",
+          "head": "Move three weights together",
+          "text": "Add to the first three weights the vector $$\\eta(a_3-a_2,\\,-(a_3-a_1),\\,a_2-a_1).$$",
+          "say": "At locations 0, one half and 1 this transfers weight from the centre to both ends equally. At unequal spacings the two transfers must balance like weights on a lever.",
+          "viz": "atoms"
+        },
+        {
+          "page": 4,
+          "kind": "Check",
+          "head": "Two quantities stay fixed",
+          "text": "The three increments sum to zero. Their scalar product with $(a_1,a_2,a_3)$ is also zero.",
+          "say": "Expanding the scalar product makes each pairwise product appear twice with opposite signs. Thus neither total mass nor the mean changes."
+        },
+        {
+          "page": 4,
+          "kind": "Endpoint argument",
+          "head": "Remove one atom",
+          "text": "Nonnegative masses restrict $\\eta$ to $[-c_1,c_2]$ for positive $c_1,c_2$. Each endpoint kills a weight. Concavity gives at least one endpoint no worse than the starting point.",
+          "say": "Zero is a weighted average of the endpoints. If both endpoints were strictly worse, their average would exceed the value at zero, contradicting Lemma 5."
+        },
+        {
+          "page": 4,
+          "kind": "Limit",
+          "head": "Turn near-minimisers into a minimiser",
+          "text": "Repeat until only two weights remain, then take a convergent subsequence as $\\varepsilon$ decreases to zero.",
+          "say": "A two-point law is described by two locations and a mixing weight in a compact cube. If the locations merge or a weight vanishes, the limit has just one atom."
         }
       ]
     },
     {
-      "title": "A golden threshold",
-      "summary": "The remaining inequality produces the constant in the title. The last step compares the entire distribution of the union with the original draw.",
-      "ref": "§4, Corollaries 9–10 and Appendix A",
+      "page": 4,
+      "title": "3. Optimisation over two point masses",
+      "summary": "A new perturbation probes any trial point. Its first derivative produces a supporting line that the proposed two positive atoms cannot share.",
       "parts": [
         {
-          "text": "For $m\\gt0$, put probability $m/x$ at $x$ and the rest at zero, with $m\\le x\\le1$. Then $$F=\\frac m{x^2}\\big[mH(x^2)-xH(x)\\big].$$",
+          "page": 4,
+          "kind": "Lemma 7",
+          "head": "Exclude two positive biases",
+          "text": "Suppose $\\mu=p\\delta_x+(1-p)\\delta_y$ minimises $F$, with $0\\lt y\\lt x\\lt1$ and $0\\lt p\\lt1$. The endpoint $x=1$ will be treated separately.",
+          "say": "A point mass $\\delta_x$ always returns $x$. The aim is to show that two distinct positive locations make a minimum impossible."
+        },
+        {
+          "page": 4,
+          "kind": "Variation",
+          "head": "Put a little weight anywhere",
+          "text": "Write $q=(z-y)/(x-y)$. For small $t\\ge0$ use $$\\mu_t=\\mu+t\\delta_z-tq\\delta_x-t(1-q)\\delta_y.$$",
+          "say": "The total change is zero, and $z=qx+(1-q)y$ preserves the mean. Even if $q$ is negative, any mass being removed comes from an existing positive atom."
+        },
+        {
+          "page": 4,
+          "kind": "Equation (4)",
+          "head": "A nonnegative right derivative",
+          "text": "Optimality gives $$0\\le\\left.\\frac{d}{dt}F(\\mu_t)\\right|_{0+}=f(z)-qf(x)-(1-q)f(y).$$",
+          "say": "A negative derivative would give a better law by choosing a sufficiently small positive $t$. This must hold for every trial location $z$."
+        },
+        {
+          "page": 5,
+          "kind": "First variation",
+          "head": "Why the factor two?",
+          "text": "$$f(w)=2[pH(xw)+(1-p)H(yw)]-H(w).$$",
+          "say": "Perturbing the first draw or the second draw contributes identical first-order terms. Perturbing both at once gives an order-$t^2$ term that vanishes after dividing by $t$ and taking the limit."
+        },
+        {
+          "page": 5,
+          "kind": "Geometry",
+          "head": "A common tangent",
+          "text": "The graph of $f$ stays above the line through its values at $y$ and $x$. At both interior contacts its slope is $(f(x)-f(y))/(x-y)$ and its second derivative is nonnegative.",
+          "say": "Subtract the line. The remaining function has a local minimum of zero at each contact. Its slope there must vanish."
+        },
+        {
+          "page": 5,
+          "kind": "Rolle’s theorem",
+          "head": "A point in between",
+          "text": "The equal endpoint derivatives force $f''(z)=0$ somewhere strictly between $y$ and $x$.",
+          "say": "Apply Rolle’s theorem to $f'$ on the interval between the contacts. Strictly positive curvature everywhere inside would be impossible."
+        },
+        {
+          "page": 5,
+          "kind": "Derivative",
+          "head": "Differentiate the three entropies",
+          "text": "$$f'(z)=2pxH'(xz)+2(1-p)yH'(yz)-H'(z),\\quad H'(u)=\\log\\frac{1-u}{u}.$$",
+          "say": "Each inner argument contributes its own factor. The final minus comes from the entropy of one draw."
+        },
+        {
+          "page": 5,
+          "kind": "Curvature",
+          "head": "Clear the fractions",
+          "text": "$$f''(z)=\\frac1{z(1-z)}-\\frac{2px}{z(1-xz)}-\\frac{2(1-p)y}{z(1-yz)}.$$",
+          "say": "Use $H''(u)=-1/[u(1-u)]$. One factor of $x$ or $y$ cancels against the denominator after the second differentiation."
+        },
+        {
+          "page": 5,
+          "kind": "Contradiction",
+          "head": "A strict arch",
+          "text": "Set $g(z)=z(1-z)(1-xz)(1-yz)f''(z)$. This quadratic has leading coefficient $xy-2pxy-2(1-p)xy=-xy\\lt0$.",
+          "say": "All cleared factors are positive in the interior. A strictly concave quadratic nonnegative at both endpoints lies strictly above zero between them. This contradicts the interior zero.",
+          "viz": "arch"
+        },
+        {
+          "page": 5,
+          "kind": "Boundary case",
+          "head": "What if the larger atom is 1?",
+          "text": "For $x=1$, the polynomial $g$ contains a factor $1-z$, so $g(1)=0$. With $g(y)\\ge0$, strict concavity again forces $f''\\gt0$ on $(y,1)$.",
+          "say": "A strictly convex function between two endpoints lies below its chord. The variation demands that it lie above. Only continuity of $f$ at 1 is used, so a singular endpoint derivative is harmless."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": "4. Conclusion",
+      "summary": "Use the extreme distribution to control the entropy contributed by one element. Adding these inequalities is what returns us to a statement about whole sets.",
+      "parts": [
+        {
+          "page": 5,
+          "kind": "Theorem 1",
+          "head": "Join the reductions",
+          "text": "Lemma 6 provides a minimiser with at most two atoms. Lemma 7 forces one atom to be zero if both are needed.",
+          "say": "The two lemmas work in sequence. Finding a simple minimiser and locating its support are different tasks."
+        },
+        {
+          "page": 5,
+          "kind": "Lemma 8",
+          "head": "No smaller threshold",
+          "text": "Since $\\phi^2=1-\\phi$, $H(\\phi^2)=H(\\phi)\\gt0$. Every $m\\lt\\phi$ fails the test at $x=\\phi$, so $\\varphi_*\\ge\\phi$.",
+          "say": "The same witness works for every smaller mean. It lies in the allowed interval because $m\\lt\\phi$.",
+          "viz": "example"
+        },
+        {
+          "page": 5,
+          "kind": "Corollary 9",
+          "head": "What the threshold guarantees",
+          "text": "If $\\varphi\\ge\\varphi_*$ then $F(\\mu)\\ge0$ throughout $M_\\varphi$.",
+          "say": "It is enough to verify the sign at one global minimiser with the prescribed mean."
+        },
+        {
+          "page": 6,
+          "kind": "Proof",
+          "head": "Write down that minimum",
+          "text": "Use $\\mu=p\\delta_x+(1-p)\\delta_0$ with $p=\\varphi/x$, $\\varphi\\le x\\le1$. The one-point case is $p=1$.",
+          "say": "Only a double hit on $x$ contributes to the product entropy, with probability $p^2$. A single hit contributes to the one-draw entropy with probability $p$."
+        },
+        {
+          "page": 6,
+          "kind": "Factorisation",
+          "head": "Recover the defining test",
+          "text": "$$F(\\mu)=p^2H(x^2)-pH(x)=\\frac{\\varphi}{x^2}\\big[\\varphi H(x^2)-xH(x)\\big]\\ge0.$$",
+          "say": "The bracket is exactly the test for membership in $S$. Lemma 8 ensures the positive denominator is safe.",
+          "viz": "example"
+        },
+        {
+          "page": 6,
+          "kind": "Gilmer’s argument",
+          "head": "Two random sets",
+          "text": "Choose $A,A'$ independently and uniformly from $\\mathcal F$. Their union $U$ belongs to the same family.",
+          "say": "Take a minimal member $B$. The only way its union can occur is $A=A'=B$. If the family has $N\\gt1$ members this gives $1/N^2$, strictly below $1/N$.",
+          "viz": "union"
+        },
+        {
+          "page": 6,
+          "kind": "Entropy loss",
+          "head": "The output is uneven",
+          "text": "For $N\\gt1$, $H(U)\\lt\\log N=H(A)$. A singleton family with a nonempty member already satisfies the result.",
+          "say": "Uniform weights uniquely maximise entropy for $N$ outcomes. Even a single output with the wrong weight forces strict loss."
+        },
+        {
+          "page": 6,
+          "kind": "Corollary 10",
+          "head": "Compare one bit",
+          "text": "Let $c,c'$ be independent copies of a finite random context, with $\\mathbb Ep_c\\le1-\\varphi_*$. Then $$\\mathbb EH(p_c+p_{c'}-p_cp_{c'})\\ge\\mathbb EH(p_c).$$",
+          "say": "The argument inside $H$ is the probability that at least one independent bit is present. Adding both chances counts simultaneous presence twice, hence the subtraction."
+        },
+        {
+          "page": 6,
+          "kind": "Proof",
+          "head": "Use absence probabilities",
+          "text": "Take $X=1-p_c$ and $Y=1-p_{c'}$. Their common mean is at least $\\varphi_*$. Entropy symmetry makes the difference exactly $F(\\mu)$.",
+          "say": "The non-strict comparison includes equality. This follows from subtracting the assumed mean bound from one, even at the threshold."
+        },
+        {
+          "page": 6,
+          "kind": "Chain rule",
+          "head": "Apply it coordinate by coordinate",
+          "text": "Use earlier membership bits as the context for each next bit. Conditioning the next union bit on both input prefixes gives at most its entropy conditioned only on the union prefix.",
+          "say": "The two input prefixes determine their union. Extra knowledge cannot increase conditional entropy. Given the input prefixes, the draws are still independent of each other."
+        },
+        {
+          "page": 6,
+          "kind": "Theorem 2",
+          "head": "The two inequalities conflict",
+          "text": "If all frequencies were at most $1-\\varphi_*$, summing Corollary 10 over the coordinates would give $H(U)\\ge H(A)$, contrary to the strict loss.",
+          "say": "The entropy chain rule splits the uncertainty of an entire vector into the uncertainty of each next bit given everything before it."
+        },
+        {
+          "page": 6,
+          "kind": "Claim 4",
+          "head": "Pin down the constant",
+          "text": "Claim 3 puts $\\phi$ in $S$, giving $\\varphi_*\\le\\phi$. Lemma 8 gives the reverse bound.",
+          "say": "The remaining dependency is the scalar inequality. Its proof comes after the bibliography."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "References",
+      "summary": "The paper uses earlier work on union-closed families, a result on extremal probability laws and an independent history of the scalar inequality.",
+      "parts": [
+        {
+          "page": 6,
+          "kind": "References [1–4]",
+          "head": "Background and the scalar test",
+          "text": "Polymath 11 [1], Balla, Bollobás and Eccles [2], and the Bruhn–Schaudt survey [4] develop the set problem. Boppana [3] studied Boolean amplification.",
+          "say": "The same entropy expressions can arise from combining the outputs of probabilistic Boolean rules."
+        },
+        {
+          "page": 6,
+          "kind": "References [5–6]",
+          "head": "Companion results",
+          "text": "Cambie [5] pursued improved entropy bounds. Chase and Lovett [6] independently obtained the golden-ratio bound.",
+          "say": "These works indicate how a result about the same problem can depend on different inequalities."
+        },
+        {
+          "page": 7,
+          "kind": "References [7–10]",
+          "head": "Earlier routes",
+          "text": "Ellis [7] examined an auxiliary conjecture, Gilmer [8] proved a constant bound, and Karpas [9] and Knill [10] studied other features of union-closed families.",
+          "say": "Gilmer supplies the key comparison of the entropy before and after union in Section 4."
+        },
+        {
+          "page": 7,
+          "kind": "References [11–15]",
+          "head": "Extremal laws and refinements",
+          "text": "Pebody [11] and Sawin [12] extended the entropy method. Winkler [13] studied extreme measures. Wójcik [14] and Yu [15] give further results on families.",
+          "say": "Winkler is the reference for the short route in Lemma 6. The elementary mass-transfer argument avoids needing it."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "Appendix A. Proof of Claim 3",
+      "summary": "The argument splits the interval according to which quantity can be controlled. Only the first two regions use numerical tables.",
+      "parts": [
+        {
+          "page": 7,
+          "kind": "Plan",
+          "head": "Cover the entire interval",
+          "text": "Write $G(x)=\\phi H(x^2)-xH(x)$. Check $I_1=[\\phi,0.77]$, $I_2=[0.76,0.98]$ and $I_3=[0.98,1]$.",
+          "say": "The first and second intervals overlap. The last two meet at 0.98. The labels “Claim” in this appendix mark uses of numerical input.",
+          "viz": "gap"
+        },
+        {
+          "page": 8,
+          "kind": "Figure 1",
+          "head": "Where can a dip hide?",
+          "text": "The graph on $[0.6,1]$ has a flat contact with zero at $\\phi$ and returns to zero at 1.",
+          "say": "The required interval starts at $\\phi$, just to the right of 0.6. A graph suggests the shape but cannot certify a nonnegative minimum next to a zero.",
+          "viz": "gap"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "title": "A.1. Verification on the first interval",
+      "summary": "Show that a curve starting at zero with horizontal tangent bends upwards throughout the first interval.",
+      "parts": [
+        {
+          "page": 8,
+          "kind": "Derivative",
+          "head": "Differentiate both terms",
+          "text": "$$G'(x)=2x\\phi\\log\\frac{1-x^2}{x^2}-H(x)-x\\log\\frac{1-x}{x}.$$",
+          "say": "The chain rule contributes $2x$ for the squared argument. The product $xH(x)$ supplies the two subtracted terms."
+        },
+        {
+          "page": 8,
+          "kind": "Simplification",
+          "head": "Collect logarithms",
+          "text": "$$G'(x)=2x\\phi\\log\\frac{1-x^2}{x^2}+2x\\log x+(1-2x)\\log(1-x).$$",
+          "say": "Substitute the formula for $H(x)$. The $x\\log x$ term occurs twice, while the two coefficients of $\\log(1-x)$ differ."
+        },
+        {
+          "page": 8,
+          "kind": "Initial values",
+          "head": "A double contact",
+          "text": "We have $G(\\phi)=0$ and $G'(\\phi)=2(1-\\phi-\\phi^2)\\log\\phi=0$.",
+          "say": "Use $1-\\phi^2=\\phi$ and $\\log(1-\\phi)=2\\log\\phi$. This removes every logarithm except $\\log\\phi$, whose coefficient cancels."
+        },
+        {
+          "page": 8,
+          "kind": "Claim 11",
+          "head": "It suffices to prove convexity",
+          "text": "Write $G''(x)=L(x)/(1-x^2)$. On $I_1$ the denominator is positive.",
+          "say": "Positive curvature makes $G'$ increase from zero. The function itself must then rise above its initial value."
+        },
+        {
+          "page": 8,
           "kind": "Formula",
-          "head": "Two chances to land at x",
-          "say": "The product equals $x^2$ only when both draws hit $x$, an event of probability $(m/x)^2$. All other products are zero, which has zero entropy. For a single draw, only one hit is needed.",
-          "why": "The sign is determined by the expression in brackets. Change the mean and move the marker to see where this expression becomes negative.",
-          "viz": true
+          "head": "A bounded expression for the sign",
+          "text": "$$\\begin{aligned} L(x)={}&2\\phi(1-x^2)\\log(x^{-2}-1)-4\\phi\\\\ &-2x^2\\log x+2(x^2-1)\\log(1-x)\\\\ &+x+2\\log x+1.\\end{aligned}$$",
+          "say": "Multiplying out the denominator allows each term to be bounded separately. The table samples this numerator, not the original curve.",
+          "viz": "curvature"
         },
         {
-          "text": "Write $\\phi=(\\sqrt5-1)/2$. Claim 3 gives $\\phi H(x^2)\\ge xH(x)$ throughout $[\\phi,1]$.",
-          "kind": "Proof step",
-          "head": "A check across an interval",
-          "say": "At $x=\\phi$, the identity $\\phi^2=1-\\phi$ gives equality by entropy symmetry. At $x=1$ both sides vanish. Appendix A treats three overlapping ranges using calculus and computer-assisted bounds, with a stated accuracy requirement for the two numerical tables.",
-          "why": "Sampling a graph illustrates the claim. The paper’s interval estimates address the values between samples."
+          "page": 8,
+          "kind": "Equation (5) · reading note",
+          "head": "Check the derivative bound",
+          "text": "For $A(x)=2\\phi(1-x^2)\\log(x^{-2}-1)$, direct differentiation gives $$A'(x)=2\\phi[-2x\\log(x^{-2}-1)-2/x].$$",
+          "say": "The displayed estimate (5) appears to use $2x^3$ in place of $2/x$. The printed bound of 3 need not hold. On $[0.6,0.77]$ use $\\lvert\\log(x^{-2}-1)\\rvert\\le\\log2$ and $2/x\\le10/3$ instead. This gives $\\lvert A'\\rvert\\lt5.6$.",
+          "why": "This is an explanatory correction. The larger bound still leaves room in Table 1."
         },
         {
-          "text": "If each element appeared in fewer than $1-\\phi$ of the sets, then each $m$ would exceed $\\phi$. Summing the bit estimates gives $\\mathcal H(A\\cup B)\\ge\\mathcal H(A)$, a contradiction.",
-          "kind": "Result",
-          "head": "Where the fraction comes from",
-          "say": "Starting at $m=\\phi$, increasing $m$ makes the bracket larger for each eligible $x$ and narrows the interval of eligible values. The estimate therefore applies to every bit. At least one element occurs in a fraction $1-\\phi=(3-\\sqrt5)/2$ or greater.",
-          "why": "This proves a universal lower bound. It leaves the half-frequency conjecture open."
+          "page": 9,
+          "kind": "Term estimates",
+          "head": "Bound the other slopes",
+          "text": "The absolute derivative of $2x^2\\log x$ is $2x\\lvert2\\log x+1\\rvert\\le1.6$. For $2(x^2-1)\\log(1-x)$ the bound is $2\\lvert2x\\log(1-x)+x+1\\rvert\\le6.4$.",
+          "say": "The logarithm in the second expression is negative. The absolute difference is bounded by the larger magnitude of the two terms, at most $\\max(1.6\\log5,1.8)$ before doubling."
+        },
+        {
+          "page": 9,
+          "kind": "Lipschitz bound",
+          "head": "Allow for movement between samples",
+          "text": "The remaining slopes are 1 and $2/x\\le3.5$. The paper totals 15.5. With the adjusted first estimate one may use $5.6+1.6+6.4+1+3.5=18.1$.",
+          "say": "This larger constant also works down to 0.6. That matters for the nearest grid point to $\\phi$, which can be just outside the interval being proved."
+        },
+        {
+          "page": 9,
+          "kind": "Table 1",
+          "head": "Recalculate all 35 entries",
+          "text": "At $x=0.600,0.605,\\ldots,0.770$, the smallest computed $L(x)$ is approximately $0.09248$ at $0.770$.",
+          "say": "The nearest grid point is at most $1/400$ away. Allowing $0.001$ for numerical error and $18.1/400$ for motion still leaves $0.09-0.001-0.04525\\gt0$.",
+          "why": "Thus the corrected estimate gives positive curvature on the whole interval under the paper’s numerical tolerance.",
+          "viz": "curvature"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "title": "A.2. Verification on the middle interval",
+      "summary": "Bound two decreasing curves against each other using opposite ends of each small subinterval.",
+      "parts": [
+        {
+          "page": 9,
+          "kind": "Definition",
+          "head": "Split the gap",
+          "text": "Put $g_1(x)=\\phi H(x^2)$ and $g_2(x)=xH(x)$. Then $G=g_1-g_2$. On $I_2$, $g_1$ decreases.",
+          "say": "The square of 0.76 already exceeds one half. Entropy decreases on the right side of its peak, and squaring is increasing here.",
+          "viz": "entropy"
+        },
+        {
+          "page": 10,
+          "kind": "Lemma 12",
+          "head": "The second curve also decreases",
+          "text": "For $x\\ge5/7$, show $g_2'(x)=2x\\log(1/x)-(2x-1)\\log(1/(1-x))\\le0$ in the interior.",
+          "say": "The product rule gives $H(x)+xH'(x)$. Grouping the logarithms puts the positive and negative parts on opposite sides."
+        },
+        {
+          "page": 10,
+          "kind": "Equation (6)",
+          "head": "One endpoint controls the sign",
+          "text": "$$\\left(1-\\frac1{2x}\\right)\\log\\frac1{1-x}\\ge\\log\\frac1x.$$",
+          "say": "Both nonnegative factors on the left increase and the right side decreases. It suffices to check the smallest $x$, namely $5/7$."
+        },
+        {
+          "page": 10,
+          "kind": "Endpoint check",
+          "head": "Remove the logarithms",
+          "text": "At $5/7$ the condition becomes $(7/5)^{10/3}\\le7/2$. Use $(7/5)^3\\le14/5$ and $(7/5)^{1/3}\\le5/4$.",
+          "say": "The exponents add to $10/3$. The bounds multiply to $14/5$ times $5/4$, which is $7/2$ exactly."
+        },
+        {
+          "page": 10,
+          "kind": "Claim 13",
+          "head": "An entire interval from two numbers",
+          "text": "For $x_i\\le x\\le x_{i+1}$, $$g_2(x)\\le g_2(x_i)\\le g_1(x_{i+1})\\le g_1(x).$$",
+          "say": "The hardest comparison is the middle one. Take the highest possible lower curve and the lowest possible upper curve. Table 2 tests these across every adjacent pair.",
+          "viz": "crosscheck"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "title": "A.3. Verification near one",
+      "summary": "Near the endpoint both entropies approach zero. Explicit logarithmic inequalities replace the numerical mesh.",
+      "parts": [
+        {
+          "page": 10,
+          "kind": "Proposition 14",
+          "head": "Bound small probabilities",
+          "text": "For $0\\lt u\\lt1$, $$u(\\log(1/u)+1-u)\\le H(u)\\le u(\\log(1/u)+1).$$",
+          "say": "The non-logarithmic remainder is $-(1-u)\\log(1-u)$. Bound $-\\log(1-u)$ between $u$ and $u/(1-u)$ by integrating $1/(1-t)$ from 0 to $u$."
+        },
+        {
+          "page": 10,
+          "kind": "Substitution",
+          "head": "Measure distance from 1",
+          "text": "Set $x=1-\\varepsilon$, $0\\lt\\varepsilon\\le0.02$. Then $1-x^2=\\varepsilon(2-\\varepsilon)$. Use entropy symmetry in both terms.",
+          "say": "The first small probability is nearly twice the second. The important comparison is now between their logarithmic factors."
+        },
+        {
+          "page": 10,
+          "kind": "Lower and upper estimates",
+          "head": "Make the difficult comparison",
+          "text": "$$\\begin{aligned}g_1&\\ge\\phi\\varepsilon(2-\\varepsilon)\\\\&\\quad\\cdot[\\log(1/\\varepsilon)-\\log(2-\\varepsilon)+(1-\\varepsilon)^2],\\\\g_2&\\le\\varepsilon(1-\\varepsilon)[\\log(1/\\varepsilon)+1].\\end{aligned}$$",
+          "say": "Use the smaller estimate on the quantity we want larger, and the larger estimate on the one we want smaller. This proves a stronger inequality than needed."
+        },
+        {
+          "page": 10,
+          "kind": "Rearrangement",
+          "head": "Cancel the common small factor",
+          "text": "After dividing by $\\varepsilon$, the coefficient of $\\log(1/\\varepsilon)$ is $(2\\phi-1)+(1-\\phi)\\varepsilon$. The other side is $$(1-\\varepsilon)[1-\\phi(1-\\varepsilon)(2-\\varepsilon)]+\\phi(2-\\varepsilon)\\log(2-\\varepsilon).$$",
+          "say": "The coefficient is positive. The first summand on the other side is nonpositive throughout the interval. This makes a uniform comparison possible."
+        },
+        {
+          "page": 11,
+          "kind": "Table 2",
+          "head": "Inspect the cross-endpoint gaps",
+          "text": "The 97 inputs from 0.7598 to 0.9800 give 96 neighbouring comparisons. At the printed inputs the smallest recalculated difference is about 0.00200068, from 0.8175 to 0.8206.",
+          "say": "The table rounds the two functions separately. Slide through the intervals to compare the unrounded floating-point evaluations. The middle-interval proof uses the gap between different arguments.",
+          "viz": "crosscheck"
+        },
+        {
+          "page": 11,
+          "kind": "Finish Proposition 14",
+          "head": "Two constants decide the sign",
+          "text": "The right side is at most $(\\sqrt5-1)\\log2$. The left side is at least $(\\sqrt5-2)\\log50$.",
+          "say": "Use $\\phi(1-\\varepsilon)(2-\\varepsilon)\\ge1$ to drop the first summand. On the left, $1/\\varepsilon$ is at least 50."
+        },
+        {
+          "page": 11,
+          "kind": "Strictness",
+          "head": "Compare in base two",
+          "text": "$$\\log_2 50\\gt5.5\\gt3+\\sqrt5=\\frac{\\sqrt5-1}{\\sqrt5-2}.$$",
+          "say": "Indeed $50\\gt32\\sqrt2$. This proves strict positivity for every positive $\\varepsilon$ under consideration. At $\\varepsilon=0$ return to the original expression, where $G(1)=0$."
+        },
+        {
+          "page": 11,
+          "kind": "Proof of Claim 3",
+          "head": "Join the three regions",
+          "text": "Claims 11 and 13 and Proposition 14 cover $[\\phi,1]$, with equality precisely at $\\phi$ and 1.",
+          "say": "This closes the outstanding dependency of Claim 4. Theorem 2 now gives the stated frequency bound.",
+          "viz": "gap"
         }
       ]
     }
   ],
-  "related": [
-    [
-      "Author version · numbering in the guide",
-      "https://arxiv.org/pdf/2211.11731"
-    ]
-  ]
+  "redirect": {
+    "s4-1": "r2-6"
+  }
 }

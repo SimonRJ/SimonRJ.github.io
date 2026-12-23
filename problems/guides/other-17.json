@@ -3,231 +3,877 @@
   "by": "Vigleik Angeltveit and Brendan D. McKay · Journal of Graph Theory · 2026",
   "href": "https://doi.org/10.1002/jgt.70029",
   "intro": "How can a search rule out every possible colouring of 1,035 edges? A counting identity forces a small part of any counterexample to have a special shape. The authors then test how those pieces could fit together.",
-  "scope": "How a counting identity and two independent searches give the upper bound of 46",
+  "scope": "Follow the graph reductions, searches and cross-checks behind the upper bound.",
   "gloss": [
+    [
+      "\\mathcal R(s,t,n)",
+      "Avoiding graphs on $n$ vertices, counted up to relabelling.",
+      "r2-4"
+    ],
+    [
+      "e(s,t,n), E(s,t,n)",
+      "Smallest and largest possible edge counts in the indicated family.",
+      "r2-5"
+    ],
+    [
+      "\\mathcal E",
+      "The union of the seven dense neighbourhood classes.",
+      "r5-1"
+    ],
+    [
+      "P_k(G)",
+      "Mark each possible vertex, discard the $k-1$ most expensive choices, then merge isomorphic copies.",
+      "r6-5"
+    ],
+    [
+      "\\alpha,\\beta",
+      "Maximum total losses in the graph and its complement.",
+      "r6-13"
+    ],
     [
       "R(s,t)",
       "Least number of vertices forcing a red clique of size s or a blue clique of size t.",
-      "s1-4"
+      "r2-1"
     ],
     [
       "F",
       "The graph whose edges are the red pairs.",
-      "s1-1"
+      "r2-6"
     ],
     [
       "\\overline F",
       "The graph obtained by swapping red and blue.",
-      "s1-1"
+      "r1-1"
     ],
     [
       "d(v)",
       "The number of red edges meeting vertex v.",
-      "s1-4"
+      "r2-6"
     ],
     [
       "F_v^+",
       "Red graph on the red neighbours of v.",
-      "s2-1"
+      "r2-6"
     ],
     [
       "F_v^-",
       "Red graph on the blue neighbours of v.",
-      "s2-1"
+      "r2-6"
     ],
     [
       "e(G)",
       "Number of edges of graph G.",
-      "s2-1"
+      "r2-5"
     ],
     [
       "K",
       "The graph on the common red neighbours of the two marked vertices.",
-      "s5-1"
+      "r3-1"
     ]
   ],
+  "related": [],
+  "pdf": "https://arxiv.org/pdf/2409.15709v2",
+  "edition": "arXiv 2409.15709v2",
+  "pages": 14,
   "sections": [
     {
-      "title": "A hypothetical colouring",
-      "ref": "§1, Theorem 1.1",
-      "summary": "An upper bound follows if every possible attempt to avoid both colours of five-clique breaks down on 46 vertices.",
+      "page": 1,
+      "title": "Abstract",
+      "summary": "The argument has two independent obligations. Every potential counterexample must contain a patch on the search list, and no listed patch can grow into a counterexample.",
       "parts": [
         {
-          "kind": "Definition",
-          "text": "Colour every pair among $46$ vertices red or blue. Keep just the red edges to form a graph $F$. The blue edges form its complement $\\overline F$.",
-          "head": "One graph stores both colours",
-          "say": "There are $46\\times45/2=1035$ pairs. Drawing a line for red and leaving a gap for blue records a complete choice of colours. Swapping the colours produces the complement $\\overline F$.",
-          "why": "The same argument will apply whichever colour we choose to draw."
-        },
-        {
-          "kind": "Proof step",
-          "text": "Assume $F$ has neither a five-vertex clique nor a five-vertex independent set.",
-          "head": "What would a counterexample look like?",
-          "say": "A clique has every possible edge among its vertices, so on five vertices it uses ten red edges. An independent set has no red edges, so all ten pairs would be blue. Our imagined colouring forbids both.",
-          "why": "Showing that such a graph cannot exist proves the upper bound."
-        },
-        {
-          "kind": "Proof step",
-          "text": "The red neighbours of a vertex $v$ cannot contain a red four-clique. They cannot contain a blue five-clique either.",
-          "head": "A smaller Ramsey problem appears",
-          "say": "If four red neighbours all joined each other in red, adding $v$ would complete a red five-clique. A blue five-clique would already break the rule even without $v$.",
-          "why": "Every red neighbourhood must avoid a red four and a blue five. Interchanging colours gives a corresponding restriction on the blue neighbourhood."
-        },
-        {
-          "kind": "Formula",
-          "text": "Since $R(4,5)=25$, both colours have at most $24$ neighbours at $v$. Thus $$21\\le d(v)\\le24.$$",
-          "head": "Only four possible degrees",
-          "say": "There are 45 other vertices. At most 24 can be blue neighbours, leaving at least $45-24=21$ red neighbours. The same upper limit applies to the red neighbours themselves.",
-          "why": "This restricts the smaller graphs the authors need to study to only four sizes."
-        }
-      ]
-    },
-    {
-      "title": "An exact balance",
-      "ref": "§1, equation (1.2)",
-      "summary": "Count an edge once for every third vertex that sees both endpoints in blue, and subtract once for every third vertex that sees both in red. This gives a useful identity for any graph.",
-      "parts": [
-        {
-          "kind": "Definition",
-          "text": "Let $p_v=e(F_v^+)$ and $q_v=e(F_v^-)$. These count red edges inside the red and blue neighbourhoods, respectively.",
-          "head": "Two groups, one kind of edge",
-          "say": "Fix the centre $v$. Put its red neighbours in one pile and its blue neighbours in another. Count red edges within each pile. An edge joining the piles contributes to neither count at this centre.",
-          "why": "These counts can be read from the small graphs obtained by looking around one vertex."
-        },
-        {
-          "kind": "Proof step",
-          "text": "In a graph on $n$ vertices, the contribution of a red edge $xy$ to $\\sum_v(q_v-p_v)$ equals $n-d(x)-d(y)$.",
-          "head": "Follow one edge around the graph",
-          "say": "Start with one point for each of the $n-2$ possible third vertices. For each red connection from that vertex to $x$ or $y$, subtract one. Two blue connections leave a score of one, a mixed pair gives zero and two red connections give minus one. The total is $(n-2)-(d(x)-1)-(d(y)-1)$.",
-          "why": "The answer depends only on the endpoint degrees, even though the two pile counts depend on the whole neighbourhood."
-        },
-        {
-          "kind": "Formula",
-          "text": "Each degree $d(v)$ is subtracted once per edge incident to $v$. Hence $$\\sum_v(q_v-p_v)=n e(F)-\\sum_v d(v)^2.$$",
-          "head": "Where the square comes from",
-          "say": "A vertex of degree four occurs at the end of four different edges. Each appearance contributes a subtraction of four, for a total of sixteen. Summing the constant $n$ over the edges gives the first term.",
-          "why": "One side counts edges within neighbourhoods. The other uses only degrees and the total number of edges."
-        },
-        {
-          "kind": "Example",
-          "text": "Since $2e(F)=\\sum_v d(v)$, define a score $$s_v=q_v-p_v+d(v)^2-\\tfrac{n}{2}d(v).$$ Then $\\sum_v s_v=0$.",
-          "head": "Try to break the balance",
-          "say": "The paper calls this total the excess. In the five-vertex example below, edit an edge. Individual scores can change sign, but their sum must stay at zero. Half-points are possible when the number of vertices is odd.",
-          "why": "If the local restrictions on a 46-vertex graph forced all scores to be positive, that would be a contradiction.",
-          "viz": true
-        }
-      ]
-    },
-    {
-      "title": "Dense neighbourhoods",
-      "ref": "§§3–4",
-      "summary": "The identity lets the authors focus on neighbourhoods unusually rich in edges. The cut-offs are chosen so that a colouring avoiding all these dense cases would violate the balance.",
-      "parts": [
-        {
-          "kind": "Definition",
-          "text": "Mark a red neighbourhood when its size is $21,22,23,24$ and it contains at least $107,113,119,127$ red edges, respectively. Apply the same rule in blue after swapping colours.",
-          "head": "Four cut-offs for each colour",
-          "say": "For example, a red neighbourhood of size 23 qualifies if it has 119 or more red edges. A blue neighbourhood of size 23 is judged by its number of blue edges. The paper collects the qualifying graphs into a family called $E$.",
-          "why": "The authors can catalogue this family even though a complete list of all allowed neighbourhoods would be far larger."
-        },
-        {
-          "kind": "Calculation",
-          "text": "If $d(v)=23$ and neither colour qualifies at $v$, then $p_v\\le118$ and $q_v\\ge\\binom{22}{2}-112=119$.",
-          "head": "Turn a blue limit into a red minimum",
-          "say": "There are $45-23=22$ blue neighbours. Among their 231 pairs, at most 112 can be blue without reaching the cut-off of 113. All remaining pairs must be red. Here the degree term is $23^2-23\\cdot23=0$, so the score is at least one.",
-          "why": "The cut-offs for sizes 22 and 23 work together because the two neighbourhood sizes add to 45."
-        },
-        {
-          "kind": "Proof step",
-          "text": "The other three degrees also give $s_v\\ge1$ whenever neither neighbourhood qualifies. At least one qualifying neighbourhood must exist.",
-          "head": "Check another row",
-          "say": "At degree 24 we have $p_v\\le126$ and at least $\\binom{21}{2}-106=104$ red edges among the blue neighbours. The degree term adds 24, giving a score of at least two. The corresponding minimum scores at degrees 21 and 22 are two and one.",
-          "why": "Forty-six positive contributions would have a positive sum, contradicting the identity."
-        },
-        {
+          "page": 1,
           "kind": "Result",
-          "text": "For size $21$, for example, the largest possible edge count is $107$. Just $31$ graphs reach it up to relabelling.",
-          "head": "How the catalogue becomes manageable",
-          "say": "Section 3 describes constructions that split a candidate around one vertex and examine the ways to join the pieces. Maintaining a high target edge count helps discard cases early. Renaming the vertices never changes whether the edges form a forbidden set.",
-          "why": "The proof needs complete lists above the cut-offs, even if there are very many omitted examples below them."
+          "head": "What 46 guarantees",
+          "text": "Every graph on 46 vertices contains five pairwise adjacent vertices or five pairwise nonadjacent ones.",
+          "say": "Imagine keeping just the red edges of a two-coloured complete graph. A red five is the first outcome and a blue five is the second. Either outcome kills the proposed colouring."
+        },
+        {
+          "page": 1,
+          "kind": "Method",
+          "head": "How the evidence fits together",
+          "text": "Linear constraints restrict the local configurations. Two independently programmed searches exclude the survivors.",
+          "say": "The counting argument explains why a much smaller search is enough. Independent implementations check whether either route misses a possible completion.",
+          "why": "The large finite calculations are part of this proof."
         }
       ]
     },
     {
-      "title": "Find a shared edge",
-      "ref": "§5, Proposition 5.3 and Theorem 5.4",
-      "summary": "One neighbourhood alone would leave too much freedom. The next deduction forces two qualifying neighbourhoods whose centres are joined in the same colour.",
+      "page": 1,
+      "title": "1. Introduction",
+      "summary": "A counterexample cannot look arbitrary, even when seen from a single vertex. A smaller Ramsey number already constrains both sides of its neighbourhood.",
       "parts": [
         {
-          "kind": "Proof step",
-          "text": "The paper divides qualifying neighbourhoods into three groups. For each occurrence, the maximum loss from the baseline score of one is bounded by $5$, $2$ or $1$, according to its group.",
-          "head": "Count the possible shortfall",
-          "say": "For instance, a size-23 neighbourhood with 120 red edges uses two more than the unmarked limit of 118. It can lower the estimate by two points. A centre may qualify in both colours, and both losses are included.",
-          "why": "Starting from 46 points, the total possible loss must be at least 46 to make a zero sum possible."
+          "page": 1,
+          "kind": "Definition",
+          "head": "The first unavoidable size",
+          "text": "$R(s,t)$ is the least order forcing a clique of size $s$ or an independent set of size $t$.",
+          "say": "An order is a vertex count. Try redrawing the five-vertex example to avoid a red or blue triangle. An avoiding example at five proves a lower bound of six for $R(3,3)$.",
+          "viz": "example"
         },
         {
-          "kind": "Calculation",
-          "text": "There must be at least $\\lceil46/5\\rceil=10$ qualifying occurrences across the two colours. At least five belong to one colour.",
-          "head": "Five centres force a useful pair",
-          "say": "Call the more frequent colour red. The five distinct qualifying centres cannot have every pair blue, because that would be a blue five-clique. Some two centres must share a red edge.",
-          "why": "This explains why checking every compatible pair of qualifying red neighbourhoods would be sufficient."
+          "page": 1,
+          "kind": "Theorem 1.1",
+          "head": "An upper bound",
+          "text": "$$R(5,5)\\le 46.$$",
+          "say": "To prove this it suffices to rule out all avoiding graphs on exactly 46 vertices. Any larger avoiding graph would give one by taking 46 vertices and retaining all their mutual adjacencies."
         },
         {
+          "page": 1,
+          "kind": "Context",
+          "head": "The two directions",
+          "text": "The paper starts with Exoo’s lower bound of 43 [5] and earlier upper bounds of 49 [8] and 48 [1].",
+          "say": "One example on 42 vertices gives the lower bound. An upper bound needs an argument covering every graph of the stated size. The theorem leaves several possible exact values."
+        },
+        {
+          "page": 1,
+          "kind": "Notation",
+          "head": "A number versus a collection",
+          "text": "$\\mathcal R(s,t)$ collects the isomorphism classes avoiding both outcomes. Appending $n$ and an edge condition such as $e\\ge e_0$ restricts this collection.",
+          "say": "Swapping the names of two vertices throughout does not give a new graph for this census. A calligraphic letter denotes a collection, while plain $R$ gives the threshold."
+        },
+        {
+          "page": 1,
+          "kind": "Notation",
+          "head": "How dense can the graph be?",
+          "text": "Use $e(G)$ for the number of edges of $G$ and $e(s,t,n),E(s,t,n)$ for the two edge extremes.",
+          "say": "Two 23-vertex graphs can disagree sharply in how many edges they contain. Soon only the ones near the upper extreme will need to be generated."
+        },
+        {
+          "page": 1,
+          "kind": "Bound",
+          "head": "Look out from one vertex",
+          "text": "In a hypothetical $F\\in\\mathcal R(5,5,m)$ the neighbours of $v$ induce $F_v^+$ of type $(4,5)$. Its other $m-1-d(v)$ vertices induce $F_v^-$ of type $(5,4)$.",
+          "say": "Four mutual friends of $v$ would make a five with $v$. On the other side, four mutual strangers could add $v$ to make five strangers. The two sides are called the neighbourhood and dual neighbourhood.",
+          "viz": "neighbours"
+        },
+        {
+          "page": 1,
           "kind": "Proof step",
-          "text": "Proposition 5.3 sharpens this argument to five alternatives. Theorem 5.4 converts them into five families of pairs to test.",
-          "head": "Why some difficult pairs can be skipped",
-          "say": "One alternative guarantees a particular kind of centre has at least eight qualifying neighbours. Even if seven difficult choices of neighbour are set aside there, one still remains. The paper establishes separate conditions for each family using degree restrictions and the weighted counts.",
-          "why": "The shorter search needs this stronger coverage argument. A preference for easy cases alone would leave a gap."
+          "head": "Squeeze the degree",
+          "text": "By $R(4,5)=25$ [7], both sides have at most 24 vertices. Thus $$m-25\\le d(v)\\le24.$$",
+          "say": "At 50 vertices the bounds cross. At 49 each side must have exactly 24 members, so every vertex has degree 24. At 46 there are four choices left.",
+          "viz": "degrees"
+        },
+        {
+          "page": 1,
+          "kind": "Earlier result",
+          "head": "A rigid extreme",
+          "text": "The 49-vertex argument in [8] uses $E(4,5,24)=132$. Only two graphs attain it.",
+          "say": "The next identity forces every neighbourhood at order 49 to attain this maximum. That reduces the choices to two local shapes before further identities rule them out."
+        },
+        {
+          "page": 2,
+          "kind": "Identity (1.2)",
+          "head": "A balance for every graph",
+          "text": "For an $n$-vertex graph define $$\\operatorname{excess}(F)=\\sum_v\\left[e(F_v^-)-e(F_v^+)-\\tfrac12 d(v)(n-2d(v))\\right]=0.$$",
+          "say": "The zero holds for any simple graph. A triple with a single edge contributes $+1$ to the edge difference, at its isolated vertex. A triangle contributes $-3$, while other triples contribute zero.",
+          "viz": "triples"
+        },
+        {
+          "page": 2,
+          "kind": "Derivation",
+          "head": "Where the degrees enter",
+          "text": "If $t_j$ counts triples with $j$ edges, then $(n-2)e(F)=t_1+2t_2+3t_3$ and $\\sum_v\\binom{d(v)}2=t_2+3t_3$.",
+          "say": "Subtract twice the second count from the first. This gives $t_1-3t_3$, and using $\\sum_v d(v)=2e(F)$ rewrites it as $ne(F)-\\sum_v d(v)^2$. That is exactly the term subtracted in (1.2).",
+          "viz": "triples"
+        },
+        {
+          "page": 2,
+          "kind": "Application",
+          "head": "Equality forces the extremes",
+          "text": "At order 49, $e(F_v^-)\\ge\\binom{24}2-132=144$ and $e(F_v^+)\\le132$. The degree correction is 12.",
+          "say": "Each summand is at least $144-132-12=0$. Equality of the sum requires equality everywhere, explaining why [8] could work with just two neighbourhoods and their complements."
         }
       ]
     },
     {
-      "title": "Join and test",
-      "ref": "§2, Figure 1 and §§6–8",
-      "summary": "The authors independently test the configurations left by the proof. They need only show that no required pair can sit inside a complete counterexample.",
+      "page": 2,
+      "title": "2. High level description of the method",
+      "summary": "Begin at an edge. Its two ends see overlapping graphs and leave some edges unspecified. Choose extra vertices early enough to make impossible combinations fail quickly.",
       "parts": [
         {
+          "page": 2,
+          "kind": "Figure 1",
+          "head": "The four regions",
+          "text": "Fix adjacent $a,b$. Write $K$ for their common neighbours, $A$ for neighbours of $b$ alone excluding $a$, $B$ for neighbours of $a$ alone excluding $b$, and $L$ for the rest.",
+          "say": "Classify each vertex by two yes-or-no answers. There are four possible answer pairs. The diagram marks the two centres separately.",
+          "viz": "overlap"
+        },
+        {
+          "page": 2,
+          "kind": "Definition",
+          "head": "Two marked graphs",
+          "text": "Write $G=F_b^+=\\{a\\}\\cup K\\cup A$ and $H=F_a^+=\\{b\\}\\cup K\\cup B$, identifying induced graphs with their vertex sets. Mark $a$ in $G$ and $b$ in $H$.",
+          "say": "A marked vertex tells us which neighbour in one local view is the centre of the other. Each view is a $(4,5)$ graph and $G_a^+=H_b^+=K$.",
+          "viz": "overlap"
+        },
+        {
+          "page": 2,
           "kind": "Construction",
-          "text": "For a chosen red edge $ab$, identify the common red neighbours $K$ inside both neighbourhoods. The two copies of $K$ must agree on every pair.",
-          "head": "Fitting two views together",
-          "say": "The neighbourhood of $a$ contains $b$, and the neighbourhood of $b$ contains $a$. Mark those special vertices. A common neighbour appears in both views. If the views disagree about the colour of an edge on their overlap, they cannot describe the same graph.",
-          "why": "Trying the compatible identifications of the overlap gives the starting cases for the gluing search."
+          "head": "What remains undecided",
+          "text": "The partial graph $G\\cup_K H$ identifies the two copies of $K$ and adds $ab$. Edges between $A$ and $B$ are unknown.",
+          "say": "Adding all corresponding edges and non-edges inside each view is compulsory. The unknown pairs are choices. Gluing means making those choices while avoiding both forbidden fives.",
+          "viz": "overlap"
         },
         {
+          "page": 2,
+          "kind": "Proof strategy",
+          "head": "What makes a list sufficient?",
+          "text": "Choose a list of compatible pointed pairs that every possible counterexample must realise, allowing complementation.",
+          "say": "A single unavoidable pair is enough. We need a proof that every counterexample supplies one of the listed cases, even though many unlisted pairs could occur elsewhere in that graph."
+        },
+        {
+          "page": 2,
+          "kind": "Construction",
+          "head": "Bring in witnesses early",
+          "text": "Partition $L=L_1\\cup L_2$. Require a proposed gluing to accommodate selected vertices $L_1$ immediately.",
+          "say": "The choice of this subset is flexible only where its assumed shape can be guaranteed in a full graph. A new vertex brings more choices but also many more forbidden five-sets to test.",
+          "viz": "overlap"
+        },
+        {
+          "page": 3,
+          "kind": "Earlier search",
+          "head": "Adding just one vertex",
+          "text": "For 48 vertices [1] first took $L_1=\\varnothing$. No successful gluing extended by even one more vertex.",
+          "say": "In the 46-vertex problem those intermediate lists explode. Here both searches move part of the extension test into the first gluing step."
+        },
+        {
+          "page": 3,
+          "kind": "Prior reduction",
+          "head": "Why 48 was more tractable",
+          "text": "At order 48 one could choose a graph or its complement with adjacent degree-24 centres and $d=|K|\\le11$. The prior census contained 352,366 graph types on 24 vertices.",
+          "say": "The restriction on the overlap uses [1]. Three mutually connected vertices of $K$ would make a clique of five with the two centres, so $K\\in\\mathcal R(3,5,d)$."
+        },
+        {
+          "page": 3,
+          "kind": "Symmetry",
+          "head": "Matching the shared vertices",
+          "text": "The earlier search tried compatible pointed pairs and each automorphism of $K$, about two trillion gluings in total.",
+          "say": "One identification of the shared graph may align special vertices differently from another. Composing a fixed identification with every symmetry of $K$ covers all possibilities."
+        },
+        {
+          "page": 3,
+          "kind": "Obstacle",
+          "head": "Why avoid a full census?",
+          "text": "At 46 vertices both colours have degrees in $\\{21,22,23,24\\}$. Estimates in [7] for orders 21, 22 and 23 were $5.5\\cdot10^{17}$, $1.9\\cdot10^{15}$ and $10^{11}$.",
+          "say": "Smaller neighbourhoods are much less constrained. The middle of the census contains vastly more candidates than the near-maximal end. Appendix A revises the estimates.",
+          "viz": "degrees"
+        },
+        {
+          "page": 3,
+          "kind": "Reduction",
+          "head": "Keep dense local views",
+          "text": "The chosen minimum edge counts for sizes 21 through 24 are respectively 107, 113, 119 and 127.",
+          "say": "A sparse positive neighbourhood makes its summand in (1.2) larger. To compensate, the graph must have some sufficiently dense views in at least one colour.",
+          "why": "The dense graphs must be generated directly."
+        },
+        {
+          "page": 4,
+          "kind": "Reduction",
+          "head": "Two places to save work",
+          "text": "Add vertices during gluing and prove that certain expensive pointed pairs can be omitted.",
+          "say": "Section 3 addresses the cost of building the input list. Section 5 addresses the even larger cost of trying pairs from that list."
+        },
+        {
+          "page": 4,
+          "kind": "Computation",
+          "head": "Independent implementations",
+          "text": "The first author estimates 15 CPU-years each for generation and gluing. The second estimates about 50 CPU-years for the independent computation.",
+          "say": "A CPU-year is one processor working for a year. Parallel jobs overlap in calendar time. The authors could compare catalogues directly, while their different searches reduce the risk of repeating the same programming mistake."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": "3. Graphs with many edges",
+      "summary": "Construct only the dense end of each census. The cutoffs are coordinated with the linear inequalities and the cost of combining neighbourhoods.",
+      "parts": [
+        {
+          "page": 4,
+          "kind": "Trade-off",
+          "head": "Moving the boundary",
+          "text": "Using just 114 edges at order 22 could require admitting 118 at order 23. Raising the order-24 floor to 128 would weaken the later reduction.",
+          "say": "A shorter input list does not guarantee a shorter computation. Losing a unit of slack can force substantially harder pair tests."
+        },
+        {
+          "page": 5,
+          "kind": "3.1 · Order 24",
+          "head": "Reusing the census",
+          "text": "{{Edges|132|131|130|129|128|127;;Graphs|2|3|32|147|843|3,401}}",
+          "say": "Add the six counts to obtain 4,428. Only this fraction of the 352,366 graphs of order 24 enters the dense list."
+        },
+        {
+          "page": 5,
+          "kind": "3.2 · Order 23",
+          "head": "The expensive census",
+          "text": "{{Edges|122|121|120|119;;Graphs|2|119|7,800|332,778}}",
+          "say": "One extra edge at the bottom cuts the list by over 97%. Generating these four classes took about five CPU-years for the first implementation."
+        },
+        {
+          "page": 5,
+          "kind": "Construction",
+          "head": "Split around a new centre",
+          "text": "Choose $G\\in\\mathcal R(3,5,p)$ and $H\\in\\mathcal R(4,4,q)$ where $p+q+1=23$. Join the centre to all of $G$ and none of $H$.",
+          "say": "This time the desired whole graph avoids a four-clique and an independent five. Taking neighbours lowers the clique limit to three. Taking non-neighbours lowers the independent-set limit to four."
+        },
+        {
+          "page": 5,
+          "kind": "Counting",
+          "head": "Allocate the missing edges",
+          "text": "Prescribe $d_i$ links from each $v_i\\in H$ to $G$. The final edge count is $e(G)+e(H)+p+\\sum_i d_i$.",
+          "say": "If the sum cannot reach 119, the tuple is rejected before testing any individual cross edge. This uses only totals."
+        },
+        {
+          "page": 5,
+          "kind": "Algorithm",
+          "head": "Put hard tests first",
+          "text": "Order vertices of $H$ to favour large $d_i$ and dense initial subgraphs. Organise compatible choices of $H$ and tuples in a tree.",
+          "say": "After $k$ insertions a dense graph on $p+k+1$ vertices is already required. Few intermediate graphs survive, and a failed prefix eliminates all its continuations."
+        },
+        {
+          "page": 5,
+          "kind": "3.3 · Order 22",
+          "head": "Two layers suffice",
+          "text": "There are 133 graph types at 114 edges and 30,976 at 113.",
+          "say": "These two counts give 31,109 candidates. The same construction is faster because it needs only the top two layers."
+        },
+        {
+          "page": 5,
+          "kind": "3.4 · Order 21",
+          "head": "At the maximum",
+          "text": "Exactly 31 graphs have 107 edges, the maximum for order 21.",
+          "say": "The next layer down already contains 10,188. This sharp jump makes the cutoff significant. Reference [2] supplies the extremal graphs."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "4. Some linear programming",
+      "summary": "Apply the identity at order 46. A baseline of one unit per vertex must be cancelled by exceptional neighbourhoods, with known limits on their effect.",
+      "parts": [
+        {
+          "page": 6,
+          "kind": "Definition",
+          "head": "Seven exceptional classes",
+          "text": "{{Class|Vertices|Edges;;$A$|24|127–132;;$B_1$|23|121–122;;$B_2$|23|120;;$B_3$|23|119;;$C_2$|22|114;;$C_3$|22|113;;$D_3$|21|107}}",
+          "say": "The preprint prints 21 in the $C_3$ line. Section 3.3 and the maximum of 107 on 21 vertices show that the intended order is 22. We use that correction here."
+        },
+        {
+          "page": 6,
+          "kind": "Complement",
+          "head": "Read the other colour",
+          "text": "Let $\\mathcal E$ be their union and $\\overline{\\mathcal E}$ its collection of complements. For example $\\bar A$ has order 24 and at most 149 edges.",
+          "say": "Among 24 vertices there are 276 possible pairs. Swapping colours sends 127 edges to $276-127=149$ and larger counts to smaller ones."
+        },
+        {
+          "page": 6,
+          "kind": "Expansion of (1.2)",
+          "head": "Four degree corrections",
+          "text": "In $e(F_v^-)-e(F_v^+)+c_d$ put $c_d=d(d-23)$. For $d=24,23,22,21$ this gives $24,0,-22,-42$.",
+          "say": "Substitute $n=46$ into $-\\frac12d(n-2d)$. Only the local edge counts are now unknown.",
+          "viz": "degrees"
+        },
+        {
+          "page": 6,
+          "kind": "Formula",
+          "head": "Rearrange the summands",
+          "text": "Write each term as $(e(F_v^-)-u)+(w-e(F_v^+))+1$ using the following offsets. {{Degree|$u$|$w$;;24|104|127;;23|119|118;;22|135|112;;21|149|106}}",
+          "say": "Check the degree-22 line. The constant is $-135+112+1=-22$. The two brackets test whether each neighbourhood is exceptional in its own colour."
+        },
+        {
+          "page": 6,
           "kind": "Proof step",
-          "text": "Some edges between the non-overlapping pieces remain unknown. The search also introduces vertices joined to neither centre in red.",
-          "head": "Why introduce more vertices early?",
-          "say": "Each unspecified pair is a yes-or-no choice. For every set of five vertices, require at least one blue and at least one red pair. A satisfiability solver checks whether the choices can meet all these requirements at once. More vertices give more opportunities for a contradiction.",
-          "why": "Any full 46-vertex counterexample must pass the corresponding tests on smaller subsets."
+          "head": "A contradiction without dense views",
+          "text": "If $F_v^+\\notin\\mathcal E$ and $F_v^-\\notin\\overline{\\mathcal E}$ for every $v$, then $\\operatorname{excess}(F)\\ge46$.",
+          "say": "For example a nonexceptional degree-23 vertex has at most 118 positive-side edges. The other side has 22 vertices and at least $231-112=119$ edges. Both brackets are nonnegative.",
+          "why": "The actual sum is zero, so some dense views must occur."
         },
         {
+          "page": 7,
+          "kind": "Remark 4.1",
+          "head": "Why keep 127?",
+          "text": "The basic contradiction still works with the order-24 threshold at 128. The stronger selection in Theorem 5.4 uses 127.",
+          "say": "One extra unit is needed later when counting vertices of degree 21 whose opposite side has 24 vertices."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "5. Gluing pairs of pointed graphs",
+      "summary": "Which edge can be guaranteed? Count how many exceptional neighbourhoods must occur, then use the forbidden fives to force an affordable pair.",
+      "parts": [
+        {
+          "page": 7,
+          "kind": "First strategy",
+          "head": "What if every pair failed?",
+          "text": "If no adjacent exceptional centres were possible, there would be at most four exceptional vertices in each colour.",
+          "say": "Five such vertices could not all be independent. One edge among them would give exactly the overlap being ruled out."
+        },
+        {
+          "page": 7,
+          "kind": "Bound",
+          "head": "Eight exceptions fall short",
+          "text": "Each exceptional side can reduce the baseline by at most five units. Eight exceptions would leave $$46-8\\cdot5=6\\gt0.$$",
+          "say": "The largest loss comes from a 24-vertex view reaching 132 edges instead of the offset 127. Exceptions in the two colours are counted separately even if they occur at the same vertex."
+        },
+        {
+          "page": 7,
+          "kind": "Problem 1",
+          "head": "The size after gluing",
+          "text": "Two views of orders $n_1,n_2$ with $d$ shared vertices cover $n_1+n_2-d$ vertices.",
+          "say": "Two 24-vertex views with $d\\le11$ cover at least 37. Smaller views leave many more completions. Adding $L_1$ restores some of the missing constraints.",
+          "viz": "overlap"
+        },
+        {
+          "page": 7,
+          "kind": "Problem 2",
+          "head": "Classify by maximum loss",
+          "text": "Put $\\mathcal E_1=A\\cup B_1$, $\\mathcal E_2=B_2\\cup C_2$ and $\\mathcal E_3=B_3\\cup C_3\\cup D_3$.",
+          "say": "For $B_2$ the positive bracket is $118-120=-2$. For $B_3$ it is $-1$. The three groups have loss bounds 5, 2 and 1. This lets the search avoid some troublesome pairs."
+        },
+        {
+          "page": 7,
+          "kind": "Definition",
+          "head": "Delete expensive markings",
+          "text": "$P(G)$ allows any marked vertex. For $P_k(G)$ rank all markings by estimated cost, remove $k-1$, then deduplicate.",
+          "say": "If at least eight distinct neighbours are suitable, discarding seven markings still leaves one. Merging equivalent markings too early could discard more than seven actual vertices.",
+          "viz": "marks"
+        },
+        {
+          "page": 8,
+          "kind": "Notation",
+          "head": "Induced graphs of exceptions",
+          "text": "$F[\\mathcal E]$ retains vertices with $F_v^+\\in\\mathcal E$. The complementary test takes vertices with $F_v^-\\in\\overline{\\mathcal E}$ and examines them in $\\bar F$.",
+          "say": "A vertex can have degree 23 in $F$ and degree three among the exceptional vertices. The distinction between these degrees matters throughout the proof."
+        },
+        {
+          "page": 8,
+          "kind": "Lemma 5.1",
+          "head": "A degree-eight vertex",
+          "text": "Every $(5,4)$ graph of order 17 has maximum degree at least eight.",
+          "say": "At 60 edges the average degree is $120/17\\gt7$. Below 60 the authors check all 7,147 types, and all pass the same test."
+        },
+        {
+          "page": 8,
+          "kind": "Lemma 5.2",
+          "head": "Two nonadjacent low degrees",
+          "text": "Suppose a $(5,5)$ graph on 21 vertices has two nonadjacent vertices of degree at most four. It has a vertex of degree at least eight or a four-clique with degree sum at most 24.",
+          "say": "The second outcome says those four vertices spend relatively few edges inside the 21-vertex graph. Later they will need too many neighbours outside it."
+        },
+        {
+          "page": 8,
+          "kind": "Proof · Lemma 5.2",
+          "head": "Reduce to sixteen vertices",
+          "text": "A vertex of degree at most three has at least 17 non-neighbours. Use Lemma 5.1 there. Otherwise take the 16 non-neighbours of a degree-four vertex.",
+          "say": "An independent four in this set would extend to an independent five. Hence it has type $(5,4)$ and contains the other low-degree vertex."
+        },
+        {
+          "page": 8,
+          "kind": "Census · Lemma 5.2",
+          "head": "Check the second outcome",
+          "text": "With maximum degree seven and a vertex of degree at most four there are 2,029 candidates on 16 vertices. Restoring the centre and its four neighbours gives 148 relevant types on 21 vertices.",
+          "say": "Every survivor has a four-clique satisfying the degree-sum limit. These are exhaustive finite checks in the paper."
+        },
+        {
+          "page": 8,
+          "kind": "Proposition 5.3 · Cases 1–2",
+          "head": "Edges we cannot skip",
+          "text": "In one of the two colours at least one of five patterns must occur. The first two are an $\\mathcal E_1$ vertex joined to any exceptional vertex or an edge within $\\mathcal E_2$.",
+          "say": "These patterns only guarantee one useful neighbour. The search must keep all relevant markings for these pairs."
+        },
+        {
+          "page": 8,
+          "kind": "Proposition 5.3 · Cases 3–5",
+          "head": "Enough choices to prune",
+          "text": "The remaining patterns require five exceptional neighbours of an $\\mathcal E_2$ vertex, eight of an $\\mathcal E_3\\setminus D_3$ vertex, or eight outside $D_3$ but inside $\\mathcal E$ for a $D_3$ vertex.",
+          "say": "The final case excludes costly $D_3$ to $D_3$ pairs. The other cases allow one endpoint to drop four or seven expensive markings.",
+          "viz": "marks"
+        },
+        {
+          "page": 8,
+          "kind": "Proof · Weights",
+          "head": "Add the possible losses",
+          "text": "Let $m_i,\\bar m_i$ count the three groups in each colour. Set $\\alpha=5m_1+2m_2+m_3$ and $\\beta=5\\bar m_1+2\\bar m_2+\\bar m_3$. Then $\\alpha+\\beta\\ge46$.",
+          "say": "The lower estimate $46-\\alpha-\\beta$ cannot exceed the actual excess of zero. This is a necessary condition on the counts."
+        },
+        {
+          "page": 8,
+          "kind": "Proof · Refinement",
+          "head": "An extra unit for degree 21",
+          "text": "Let $n_{21}$ count exceptional vertices of degree 21 in $F$, and similarly $\\bar n_{21}$ in $\\bar F$. Then $$\\alpha+\\beta\\ge46+(n_{21}-\\bar m_1)_++(\\bar n_{21}-m_1)_+.$$",
+          "say": "Here $x_+=\\max(x,0)$. A degree-21 vertex has 24 opposite neighbours. Unless their complementary graph is in $A$, the dual side has at least 150 edges, one above 149. At most $\\bar m_1$ vertices escape that charge."
+        },
+        {
+          "page": 8,
+          "kind": "Proof · Contradiction",
+          "head": "Suppose all five patterns fail",
+          "text": "The $\\mathcal E_1$ vertices are isolated in $F[\\mathcal E]$, so $m_1\\le4$. The remaining graph avoids a clique of five and an independent set of $5-m_1$.",
+          "say": "Any independent set there can take all of the isolated vertices. The $\\mathcal E_2$ vertices are themselves independent and have degree at most four, with neighbours only in $\\mathcal E_3$."
+        },
+        {
+          "page": 9,
+          "kind": "Proof · Degree caps",
+          "head": "Who can exceed seven?",
+          "text": "Outside $D_3$ the third group has degree at most seven in $F[\\mathcal E]$. In $D_3$ the cap is $7+n_{21}-1$.",
+          "say": "A $D_3$ centre may count up to seven outside its own class and every other member inside it. When $n_{21}\\le1$ nobody in the exceptional graph can reach eight."
+        },
+        {
+          "page": 9,
+          "kind": "Claim 1",
+          "head": "Large loss limits isolates",
+          "text": "If $\\alpha\\ge21$, then $m_1\\le2$. Four isolated vertices require another vertex to reach weight 21, giving an independent five.",
+          "say": "With three isolates, two $\\mathcal E_2$ vertices already give that five. With at most one $\\mathcal E_2$ vertex, at least five vertices remain. Either they contain a non-edge to join the isolates or they form a five-clique."
+        },
+        {
+          "page": 9,
+          "kind": "Claim 2",
+          "head": "The stronger threshold",
+          "text": "If $\\alpha\\ge23$, either $(\\alpha,m_1,n_{21})=(23,2,13)$ or $m_1\\le1$ and $n_{21}\\ge\\alpha-21$.",
+          "say": "This connects the weighted count to the extra charge. The proof first treats two isolates, then reduces the rest to weight 23."
+        },
+        {
+          "page": 9,
+          "kind": "Proof · Two isolates",
+          "head": "No middle group survives",
+          "text": "For $m_1=2$ one has $m_2\\le2$ and $2m_2+m_3\\ge13$. If $m_2\\gt0$, the remaining $(5,3)$ graph has at least 11 vertices.",
+          "say": "Every vertex has at most four non-neighbours there. Two nonadjacent non-neighbours would make an independent triple, so those non-neighbours form a clique. Minimum degree at least six contradicts the cap of four on $\\mathcal E_2$."
+        },
+        {
+          "page": 9,
+          "kind": "Proof · Two isolates",
+          "head": "The exceptional thirteen",
+          "text": "With $m_2=0$ the remaining graph has $\\alpha-10$ vertices. Since $R(5,3)=14$, at most 13 fit.",
+          "say": "At size 13 each degree is at least eight by the same argument. All 13 must therefore belong to $D_3$, giving the exceptional triple of counts."
+        },
+        {
+          "page": 9,
+          "kind": "Proof · Reduction",
+          "head": "Focus on weight 23",
+          "text": "For $m_1\\le1$, failure of the claim means $n_{21}\\le\\alpha-22$. Remove $\\alpha-23$ unit-weight vertices, starting with $D_3$.",
+          "say": "There are enough unit weights because $m_1+m_2\\le4$. Deleting vertices cannot create any required adjacency pattern. At most one degree-21 exception remains."
+        },
+        {
+          "page": 9,
+          "kind": "Proof · One isolate",
+          "head": "A large dual neighbourhood",
+          "text": "If $m_1=1$, then $m_2\\le3$ and $2m_2+m_3=18$. For $m_2\\le1$ the remaining $(5,4)$ graph has at least 17 vertices, contradicting Lemma 5.1.",
+          "say": "For $m_2\\ge2$ take the non-neighbours of one middle-group vertex among the remaining vertices. At least ten remain, including a second middle-group vertex. Type $(5,3)$ forces its degree to be at least five."
+        },
+        {
+          "page": 9,
+          "kind": "Proof · No isolates",
+          "head": "Four or three middle vertices",
+          "text": "Now $m_1=0$, $m_2\\le4$ and $2m_2+m_3=23$. For each middle vertex $w_i$ let $A_i$ be its non-neighbours in the third group.",
+          "say": "If two middle vertices have at least ten common non-neighbours, these induce a $(5,3)$ graph containing another middle vertex when $m_2\\ge3$. Its degree is at least five, impossible."
+        },
+        {
+          "page": 9,
+          "kind": "Inclusion–exclusion",
+          "head": "An overlap must be large",
+          "text": "Write $S=\\sum_i|A_i|$ and $P=\\sum_{i\\lt j}|A_i\\cap A_j|$. Then $|\\bigcup_i A_i|\\ge(2S-P)/3$.",
+          "say": "A point in $r$ sets contributes $(2r-\\binom r2)/3\\le1$ for $1\\le r\\le4$. This direct inequality suffices. The equality between sums in the preprint would additionally require controlling points in just one set.",
+          "viz": "multiplicity"
+        },
+        {
+          "page": 9,
+          "kind": "Proof · Four or three",
+          "head": "Too many distinct vertices",
+          "text": "For four middle vertices, $S\\ge44$ and avoiding ten common non-neighbours gives $P\\le6\\cdot7$. Thus the union has size at least $46/3\\gt15$.",
+          "say": "Only 15 third-group vertices exist. The pair intersections omit the other two middle vertices, hence the limit of seven. With three middle vertices the same calculation gives $(2\\cdot39-3\\cdot8)/3=18\\gt17$."
+        },
+        {
+          "page": 9,
+          "kind": "Proof · Two middle vertices",
+          "head": "Invoke Lemma 5.2",
+          "text": "For $m_2=2$ the exceptional graph has 21 vertices and maximum degree at most seven. Its two middle vertices are nonadjacent and have degree at most four.",
+          "say": "Lemma 5.2 forces a four-clique with degree sum at most 24. Its small internal degrees make unusually many external neighbours necessary."
+        },
+        {
+          "page": 10,
+          "kind": "Proof · External edges",
+          "head": "At least 63 incidences",
+          "text": "For the four clique vertices $w_i$ let $A_i$ now denote their neighbours outside the 21-vertex set. Then $$\\sum_i|A_i|\\ge3\\cdot22+21-24=63.$$",
+          "say": "At most one of these centres has degree 21 in the full graph. Subtract the sum of internal degrees from the required total to get the external demand."
+        },
+        {
+          "page": 10,
+          "kind": "Proof · Triple intersections",
+          "head": "Why only twelve triple memberships?",
+          "text": "No outside vertex can meet all four. The common neighbours of any three clique vertices form an independent set of size at most four, including the remaining clique vertex.",
+          "say": "An edge among the common neighbours would complete a five-clique. Thus at most three outsiders per triple can occur. Four triples give at most twelve such outsiders."
+        },
+        {
+          "page": 10,
+          "kind": "Proof · Counting",
+          "head": "Half a vertex too many",
+          "text": "Each outside vertex supplies at most two incidences plus one extra if it meets three centres. Thus $$|\\bigcup_i A_i|\\ge(63-12)/2=25.5\\gt25.$$",
+          "say": "There are only $46-21=25$ places. Counting incidences this way also covers vertices that meet only one centre.",
+          "viz": "multiplicity"
+        },
+        {
+          "page": 10,
+          "kind": "Proof · One middle vertex",
+          "head": "Use the dual side",
+          "text": "For $m_2=1$ the exceptional graph has 22 vertices. Its middle vertex has at least 17 non-neighbours, giving a $(5,4)$ graph.",
+          "say": "Lemma 5.1 supplies degree at least eight in that subgraph, contradicting the cap of seven."
+        },
+        {
+          "page": 10,
+          "kind": "Proof · No middle vertices",
+          "head": "Four high-degree centres",
+          "text": "For $m_2=0$ there are 23 exceptional vertices. One can choose a four-clique whose vertices each have degree at least 22 in $F$.",
+          "say": "To see this, remove the possible degree-21 vertex, or any vertex if there is none. The 22 left have at most $22\\cdot7/2=77$ edges. Without a four-clique they would need at least 88 by Table 1."
+        },
+        {
+          "page": 10,
+          "kind": "Proof · Final local case",
+          "head": "The outside is too small",
+          "text": "Each clique vertex needs at least $22-7=15$ outside neighbours. Thus at least $(60-12)/2=24$ outsiders are necessary.",
+          "say": "There are only $46-23=23$. This finishes Claim 2 for all counts of middle vertices."
+        },
+        {
+          "page": 10,
+          "kind": "Proof · Comparing colours",
+          "head": "Smaller weight at most 22",
+          "text": "Take $\\alpha\\ge\\beta$, so $\\alpha\\ge23$. If $\\beta\\le20$, the refined inequality implies $\\alpha\\ge26+\\alpha-21-\\bar m_1$, forcing $\\bar m_1\\ge5$.",
+          "say": "Five isolated exceptions are impossible. If $\\beta$ is 21 or 22, replace 26 by 24 and get $\\bar m_1\\ge3$, contradicting Claim 1 in the other colour."
+        },
+        {
+          "page": 10,
+          "kind": "Proof · Both weights large",
+          "head": "Finish Proposition 5.3",
+          "text": "If $\\beta\\ge23$, the two extra charges force $m_1+\\bar m_1\\ge4$. By Claim 1 both must equal two.",
+          "say": "Claim 2 now gives weights 23 and counts 13 in both colours. Each extra charge is 11, so a total weight of 46 would need to reach 68. This contradiction forces one of the five patterns."
+        },
+        {
+          "page": 10,
+          "kind": "Theorem 5.4 · Cases 1–3",
+          "head": "The sufficient pair list",
+          "text": "Glue $P(\\mathcal E_1)$ to $P(\\mathcal E)$, $P(\\mathcal E_2)$ to itself and $P_5(\\mathcal E_2)$ to the remaining $P(\\mathcal E)$.",
+          "say": "The first two cases keep every marking. In the third, five suitable neighbours guarantee that one survives the removal of four.",
+          "viz": "marks"
+        },
+        {
+          "page": 10,
+          "kind": "Theorem 5.4 · Cases 4–5",
+          "head": "Keep one of eight",
+          "text": "Glue $P_8(\\mathcal E_3\\setminus D_3)$ to $P(\\mathcal E)$ and $P_8(D_3)$ to $P(\\mathcal E\\setminus D_3)$.",
+          "say": "These are the last two patterns of Proposition 5.3. A single matching edge would expose the counterexample, so seven markings can be discarded at the first end.",
+          "viz": "marks"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "title": "6. First gluing computation",
+      "summary": "Angeltveit tests assignments of unknown edges as a Boolean satisfiability problem. A successful assignment must avoid both sorts of five.",
+      "parts": [
+        {
+          "page": 10,
+          "kind": "Construction",
+          "head": "Turn a forbidden set into clauses",
+          "text": "Assign each unspecified pair a Boolean edge variable. Each five-set must contain at least one edge and at least one missing edge.",
+          "say": "For ten variables, one clause is the OR of all ten and the other is the OR of their negations. Already fixed pairs simplify these tests. Symmetry restrictions avoid renaming the added vertices.",
+          "viz": "clauses"
+        },
+        {
+          "page": 11,
+          "kind": "Algorithm",
+          "head": "Aim for 37 vertices",
+          "text": "If $|G|+|H|-|K|\\ge37$ take no additional vertices. Otherwise fill the difference with $L_1$.",
+          "say": "A full counterexample supplies all required extra vertices. Searching for them now limits the number of ways the original views can be glued."
+        },
+        {
+          "page": 11,
+          "kind": "Algorithm",
+          "head": "An early degree target",
+          "text": "Pick a common vertex of high current degree $d$. When short of 21 seek $\\min(|L_1|,21-d)$ additional neighbours in $L_1$.",
+          "say": "A vertex of current degree 18 needs at least three more neighbours in a full graph. If two extra places are available, choose two such neighbours. The full degree lower bound justifies that choice."
+        },
+        {
+          "page": 11,
+          "kind": "Branching",
+          "head": "Constrain the new neighbourhood",
+          "text": "Decide edges around this vertex early. When its neighbourhood reaches 21, it must belong to $\\mathcal R(4,5,21)$.",
+          "say": "The census estimates suggest far fewer types at order 21 than at 19 or 20. More restrictive intermediate shapes can make a search faster."
+        },
+        {
+          "page": 11,
           "kind": "Result",
-          "text": "Angeltveit’s computation produced $8{,}485{,}247$ candidate graphs on 37 vertices. None could be extended to 38.",
-          "head": "A dead end before 46",
-          "say": "These are the graphs reached through the required gluing cases. A surviving graph inside a 46-vertex counterexample could always take one of the other nine vertices and keep the forbidden configurations absent. Even that single step failed.",
-          "why": "The argument concerns the candidates forced by the proof. It does not exclude all Ramsey graphs on 38 vertices."
+          "head": "The extension test",
+          "text": "The specialised solver produced 8,485,247 graphs of order 37. None extended to order 38.",
+          "say": "Every 46-vertex candidate would allow that one-vertex extension. The solver used neither clause learning nor restarts. This completes the first exclusion."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "title": "7. Second gluing computation",
+      "summary": "McKay requires particular small configurations in the unused part, then tests feasibility in phases. This checks the same obstruction by a different route.",
+      "parts": [
+        {
+          "page": 11,
+          "kind": "Setup",
+          "head": "Choose the two centres of attention",
+          "text": "In $K$ choose $v$ of least current degree $k_{\\min}$ and, when possible, $w$ with greatest current degree below 21.",
+          "say": "A low degree creates many compulsory neighbours in $L$. A vertex just below 21 still needs at least one, so a single added vertex may be chosen adjacent to $w$."
         },
         {
+          "page": 11,
+          "kind": "Case · Two vertices",
+          "head": "Find an edge in the unused set",
+          "text": "For $|L|\\ge4$ and $k_{\\min}\\le17$, take two adjacent neighbours of $v$ in $L$. At degrees 18 or 19 take an edge with at least one such endpoint.",
+          "say": "Four neighbours in $L$ cannot all be independent because $a$ would join them. In the second case at least two neighbours exist. If both were isolated in $L$, the rest of $L$ would be a clique. In the phases using two added vertices there are more than four other places, ruling that out."
+        },
+        {
+          "page": 11,
+          "kind": "Case · Three vertices",
+          "head": "Take a triangle",
+          "text": "When $|L|\\ge9$, $R(3,4)=9$ forces a triangle because $L$ has no independent four. For $k_{\\min}\\le14$ require a link to $v$.",
+          "say": "Choose nine vertices including seven neighbours of $v$. A triangle in this nine must use one of the seven because there are only two other vertices available."
+        },
+        {
+          "page": 11,
+          "kind": "Case · Four vertices",
+          "head": "Two triangles sharing an edge",
+          "text": "The computation on $(5,4)$ graphs of order 13 guarantees an induced four-vertex graph with five edges. Use this when $|L|\\ge13$.",
+          "say": "Four vertices allow six pairs. Knowing the five edges and the remaining non-edge fixes the entire induced graph before branching.",
+          "viz": "shapes"
+        },
+        {
+          "page": 12,
+          "kind": "Case · Five vertices",
+          "head": "One pair remains open",
+          "text": "For $|L|\\ge14$ the census guarantees one of the two five-vertex induced graphs $B_1$ and $B_2$ pictured on page 12.",
+          "say": "Here $B_1,B_2$ denote the little graphs in the diagram on page 12. They are separate from the earlier classes of 23-vertex neighbourhoods.",
+          "viz": "shapes"
+        },
+        {
+          "page": 12,
+          "kind": "Proof step",
+          "head": "When is the last pair an edge?",
+          "text": "If either view has 21 vertices, its dual has 24. None of the 413 order-14 types avoiding $B_2$ can extend to a $(5,4)$ graph of order 24.",
+          "say": "The set $L$ lies in the dual neighbourhood. In this case choose $B_2$. Otherwise require the edges of $B_1$ and the non-edges of $B_2$. Together they decide nine of the ten pairs.",
+          "viz": "shapes"
+        },
+        {
+          "page": 12,
+          "kind": "Algorithm · Phase sizes",
+          "head": "Change the question gradually",
+          "text": "Initially reserve ten vertices as $L_2$, dropping to nine if solutions are too plentiful. A successful configuration proceeds with $|L_1|$ increased by one.",
+          "say": "One solution proves feasibility of the current constraints. A new phase can reconsider assignments when the next position is added."
+        },
+        {
+          "page": 12,
+          "kind": "Algorithm · Steps 1–3",
+          "head": "Resolve every difficult case",
+          "text": "First propagate clauses and backtrack briefly. Pass unresolved cases to Glucose for up to a minute. Use further backtracking with Glucose for the remaining timeouts.",
+          "say": "An expired time limit gives no impossibility proof. Every such case was settled, and selected searches were repeated with Kissat. The reported mean Glucose time was about one second."
+        },
+        {
+          "page": 12,
           "kind": "Result",
-          "text": "McKay used a separate staged computation, also excluding every required configuration. The two searches give the same conclusion, $R(5,5)\\le46$.",
-          "head": "An independent computational check",
-          "say": "In the second method a case that admitted a completion at one stage faced a larger extension test at the next. Only 17 cases advanced from the second stage to the third, where all failed. The paper reports these computations. This reader illustrates the argument without rerunning those searches.",
-          "why": "Independent implementations reduce the risk of a shared programming error."
+          "head": "No surviving overlap",
+          "text": "About 12 million overlaps entered the first phase. Of 5.6 million sent to Glucose, 15,248 were feasible. The 77 timeouts were resolved as infeasible. Only 17 survived phase two and none survived phase three.",
+          "say": "These are configurations, whereas the first search counted concrete graphs. The independent procedures agree that an unavoidable pair cannot occur in any full counterexample.",
+          "viz": "phases"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "title": "8. Conclusions",
+      "summary": "The theoretical list is exhaustive and both computations exclude every listed way forward.",
+      "parts": [
+        {
+          "page": 12,
+          "kind": "Conclusion",
+          "head": "Finish Theorem 1.1",
+          "text": "No member of $\\mathcal R(5,5,46)$ exists, giving $R(5,5)\\le46$.",
+          "say": "A hypothetical graph would supply a listed overlap by Theorem 5.4. The two searches each show that such an overlap could not extend far enough. The argument does not settle existence at 45."
         },
         {
-          "kind": "Limitation",
-          "text": "Together with Exoo’s 42-vertex example, the result leaves $43,44,45,46$ as candidates for $R(5,5)$.",
-          "head": "Why the answer might be smaller",
-          "say": "The paper rules out counterexamples on 46 vertices. To prove the answer is exactly 46 would also require a colouring on 45 vertices avoiding both forbidden sets. Exoo supplies one on 42.",
-          "why": "The exact threshold and the growth of the diagonal Ramsey numbers remain separate questions."
+          "page": 12,
+          "kind": "Outlook",
+          "head": "Why going lower is harder",
+          "text": "The authors expect a stronger bound to need further theory, and refer to [9] for related improvements.",
+          "say": "Moving down one vertex permits smaller neighbourhoods. Table 1 illustrates how steeply the number of shapes can rise."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "title": "Appendix A. A census of (4,5) graphs",
+      "summary": "The exact edge extremes supply ingredients of the proof. The very large estimated totals explain its design and are kept separate from the exact exclusions.",
+      "parts": [
+        {
+          "page": 13,
+          "kind": "Table 1 · Method",
+          "head": "Read a census row",
+          "text": "Let $a=e(4,5,n)$ and $b=E(4,5,n)$. Write $N_j$ for the number at $j$ edges. The four middle counts below are $N_a,N_{a+1},N_{b-1},N_b$.",
+          "say": "The generation adds vertices without duplicating isomorphic graphs. For very large totals a sampling version randomly discards a proportion at each order. Only scientific-notation totals here are estimates."
+        },
+        {
+          "page": 13,
+          "kind": "Table 1 · Orders 1–8",
+          "head": "The first graphs",
+          "text": "{{Order|$a$–$b$|Four counts|Total;;1|0–0|1, 0, 0, 1|1;;2|0–1|1, 1, 1, 1|2;;3|0–3|1, 1, 1, 1|4;;4|0–5|1, 1, 2, 1|10;;5|1–8|1, 2, 3, 1|28;;6|2–12|1, 4, 2, 1|114;;7|3–16|1, 3, 4, 1|627;;8|4–21|1, 2, 4, 1|5,588}}",
+          "say": "At four vertices the six-edge complete graph is forbidden. By order five even the empty graph has disappeared because it contains five independent vertices."
+        },
+        {
+          "page": 13,
+          "kind": "Table 1 · Orders 9–16",
+          "head": "Rapid growth",
+          "text": "{{Order|$a$–$b$|Four counts|Total;;9|6–27|1, 4, 2, 1|81,321;;10|8–33|1, 5, 3, 1|1,915,582;;11|10–40|1, 3, 2, 1|67,445,833;;12|12–48|1, 1, 1, 1|3,215,449,959;;13|17–53|1, 6, 10, 2|184,701,427,544;;14|22–60|2, 16, 4, 1|$1.113\\cdot10^{13}$;;15|27–66|1, 6, 14, 1|$5.960\\cdot10^{14}$;;16|32–72|1, 2, 138, 5|$2.320\\cdot10^{16}$}}",
+          "say": "At order 13 only two types attain the maximum of 53 edges even though more than 184 billion types exist overall. The distinction between the edge extreme and the total is already striking."
+        },
+        {
+          "page": 13,
+          "kind": "Table 1 · Orders 17–24",
+          "head": "The extreme layers",
+          "text": "{{Order|$a$–$b$|Four counts|Total;;17|41–79|5, 226, 86, 1|$5.176\\cdot10^{17}$;;18|50–85|326, 29160, 12374, 74|$4.98\\cdot10^{18}$;;19|57–92|1, 1, 46277, 210|$1.47\\cdot10^{19}$;;20|68–100|2016, 213961, 822, 1|$8.57\\cdot10^{18}$;;21|77–107|83, 5940, 10188, 31|$5.6\\cdot10^{17}$;;22|88–114|3, 94, 30976, 133|$1.8\\cdot10^{15}$;;23|101–122|1, 76, 119, 2|$9\\cdot10^{10}$;;24|116–132|9, 90, 3, 2|352,366}}",
+          "say": "The peak near 19 makes sampling later orders difficult. The estimated total over all orders is $2.93\\cdot10^{19}$. The exact last row is taken from the earlier exhaustive catalogue."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "title": "References",
+      "summary": "The proof draws on prior Ramsey results, catalogues, counting identities and satisfiability software.",
+      "parts": [
+        {
+          "page": 13,
+          "kind": "References [1–2]",
+          "head": "Earlier bound and data",
+          "text": "Angeltveit and McKay’s 2018 work [1] gives the 48 bound. Their data collection [2] lists edge-extremal $(4,5)$ graphs.",
+          "say": "The earlier 24-vertex catalogue supplies a direct input to the present search."
+        },
+        {
+          "page": 14,
+          "kind": "References [3–4]",
+          "head": "Independent solvers",
+          "text": "Audemard and Simon (2018) describe Glucose [3]. Biere, Fazekas, Fleury and Heisinger (2020) document Kissat and related solvers [4].",
+          "say": "Glucose handled reduced instances in the second computation. Kissat supplied additional cross-checks."
+        },
+        {
+          "page": 14,
+          "kind": "References [5–6]",
+          "head": "Witnesses and generation",
+          "text": "Exoo (1989) supplies the lower-bound example [5]. McKay (1998) develops generation without duplicate isomorphism classes [6].",
+          "say": "These support different tasks. One constructs a particular graph. The other systematically visits graph types."
+        },
+        {
+          "page": 14,
+          "kind": "References [7–9]",
+          "head": "The local facts",
+          "text": "McKay and Radziszowski (1995, 1997) supply $R(4,5)=25$ [7] and subgraph identities [8]. Radziszowski’s survey [9] records small Ramsey bounds.",
+          "say": "The first result limits degrees, the second forces dense views, and the survey places the new upper bound alongside other problems."
         }
       ]
     }
   ],
-  "related": [
-    [
-      "Free preprint",
-      "https://arxiv.org/abs/2409.15709"
-    ]
-  ]
+  "redirect": {
+    "s2-4": "r2-1"
+  }
 }

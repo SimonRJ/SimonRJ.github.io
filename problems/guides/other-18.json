@@ -3,210 +3,702 @@
   "by": "Michal Kouril and Jerome L. Paul · Experimental Mathematics · 2008",
   "href": "https://doi.org/10.1080/10586458.2008.10129025",
   "intro": "Colour 1,131 positions carefully and you can avoid six equally spaced marks of one colour. One more position makes this impossible. Follow the search, then build and test a full-length example from the paper.",
-  "scope": "Why six terms force a match at 1,132, with a working test of the 1,131 case",
+  "scope": "Follow the search, hardware checks and longest surviving colourings.",
   "gloss": [
+    [
+      "W(K,L)",
+      "Least length at which every colouring with $K$ colours forces a one-colour arithmetic progression of $L$ terms.",
+      "r2-1"
+    ],
+    [
+      "C_0,C_1",
+      "Two bit vectors recording which positions have already been assigned each colour.",
+      "r9-1"
+    ],
     [
       "W(2,k)",
       "First interval length forcing a single-colour progression of k terms in two colours.",
-      "s1-2"
+      "r1-1"
     ],
     [
       "a",
       "Position of the first term.",
-      "s1-1"
+      "r2-1"
     ],
     [
       "d",
       "Positive gap between successive terms.",
-      "s1-1"
+      "r2-1"
     ],
     [
       "x_i",
       "The colour at position i, stored as zero or one.",
-      "s3-1"
+      "r8-1"
     ],
     [
       "B",
       "A 56-bit block found in the longest surviving colourings.",
-      "s5-1"
+      "r11-1"
     ],
     [
       "A_1,A_2",
       "Two 112-bit blocks made from B by reversing or swapping colours.",
-      "s5-1"
+      "r11-2"
     ],
     [
       "\\lor",
       "Logical OR. One or more of the listed conditions must hold.",
-      "s3-1"
+      "r8-2"
     ],
     [
       "\\neg x_i",
       "The opposite truth value to the one at position i.",
-      "s3-1"
+      "r8-1"
     ]
   ],
+  "related": [],
+  "pdf": "https://www.cs.umd.edu/~gasarch/TOPICS/vdw/1132.pdf",
+  "edition": "Experimental Mathematics · 17 (2008), pp. 53–61",
+  "pages": 9,
   "sections": [
     {
-      "title": "Two tasks",
-      "ref": "§1 and §10",
-      "summary": "To locate a threshold exactly, the authors need a colouring that works just below it and an argument ruling out every colouring at it.",
+      "page": 1,
+      "title": "Abstract",
+      "summary": "The paper closes a one-position gap. One sufficiently long colouring gives the lower bound. Exhausting all continuations gives the matching upper bound.",
       "parts": [
         {
+          "page": 1,
+          "kind": "Result",
+          "head": "Why a single extra place matters",
+          "text": "The two-colour threshold for six equally spaced terms is $W(2,6)=1132$.",
+          "say": "One can colour 1 through 1,131 without making a monochromatic six. At length 1,132 every possible colouring has one, even if all earlier colours can be chosen afresh."
+        },
+        {
+          "page": 1,
+          "kind": "Method",
+          "head": "Two kinds of calculation",
+          "text": "Starting with the known lower bound, Kouril and Paul compress the possibilities, turn extension into Boolean satisfiability and run a parallel backtracking search.",
+          "say": "A colouring is a string of bits. Each search branch fixes a few bits and asks whether the blanks can be filled. Near the end, programmable hardware checks large numbers of constraints simultaneously."
+        }
+      ]
+    },
+    {
+      "page": 1,
+      "title": "1. Introduction",
+      "summary": "Van der Waerden’s theorem guarantees a finite threshold. Here the aim is to identify its precise location.",
+      "parts": [
+        {
+          "page": 1,
           "kind": "Definition",
-          "text": "Write a two-colouring of the integers from $1$ to $n$ as a string of $n$ bits. A forbidden pattern consists of six identical bits at positions $a,a+d,\\ldots,a+5d$, where $d\\ge1$.",
-          "head": "The gap can be very large",
-          "say": "For instance, positions $2,228,454,680,906,1132$ are separated by 226 each time. If all six carry zero, this single sequence disqualifies the entire colouring.",
-          "why": "Checking runs of consecutive positions would miss every progression with a gap greater than one."
+          "head": "A progression can skip positions",
+          "text": "For $K,L\\ge2$, colour $1,\\ldots,n$. Seek positions $a,a+d,\\ldots,a+(L-1)d$ of one colour, with $a,d\\ge1$ and $a+(L-1)d\\le n$.",
+          "say": "The gap is fixed but need not be one. In a 17-place row, $2,5,8,11,14,17$ is just as important as six consecutive positions.",
+          "viz": "spacing"
         },
         {
-          "kind": "Result",
-          "text": "An earlier construction by Kouril and Franco gives a valid string of length $1131$. Thus $W(2,6)\\ge1132$.",
-          "head": "A single witness suffices",
-          "say": "Keep only the first 900 positions of a valid 1,131-position string. Every progression in the shorter string already occurred in the longer one, so this shorter example also works. The same reasoning covers every shorter length.",
-          "why": "The lower bound follows from exhibiting just one long enough example."
+          "page": 1,
+          "kind": "Context",
+          "head": "Existence and exact values",
+          "text": "The theorem established in 1926 and published in 1927 gives existence. The earlier two-colour thresholds cited are $W(2,3)=9$, $W(2,4)=35$ and $W(2,5)=178$.",
+          "say": "Beeler and O’Neil established the last value in 1979. The rapid growth makes another direct enumeration especially expensive."
         },
         {
+          "page": 1,
+          "kind": "Lower bound",
+          "head": "An existing witness",
+          "text": "Kouril and Franco (2005) had already constructed safe colourings of length 1,131. Therefore $W(2,6)\\gt1131$.",
+          "say": "Restrict one witness to its first $m$ places. Every progression in that prefix was already checked in the longer string. This yields a safe example at every smaller length too.",
+          "why": "Section 10 describes the longest colourings. The introduction points to §8, which deals with hardware."
+        },
+        {
+          "page": 1,
+          "kind": "Strategy",
+          "head": "What still has to be excluded?",
+          "text": "It suffices to enumerate all safe strings of length 1,131 and show neither choice of final bit works for any of them.",
+          "say": "Failing to extend a particular witness would prove little. Every possible length-1,132 string has a length-1,131 prefix, so an exhaustive list changes the logic."
+        },
+        {
+          "page": 2,
+          "kind": "Definition",
+          "head": "An unavoidable pattern",
+          "text": "A pattern $P$ is $(K,L,n)$-unavoidable when every safe length-$n$ colouring contains it or an equivalent version.",
+          "say": "For two colours the copies may be reflected or colour-swapped. Requiring one representative reduces the search without claiming that a specific location must carry it.",
+          "viz": "orbit"
+        },
+        {
+          "page": 2,
           "kind": "Proof step",
-          "text": "For the reverse inequality, suppose a valid string has length $1132$. Its first $1131$ positions form a valid string which admits at least one extension.",
-          "head": "Work backwards from the extra bit",
-          "say": "The authors can rule out the hypothetical string by finding every valid prefix of length 1,131 and checking both ways of adding the last bit to each prefix.",
-          "why": "Checking the extensions of only the earlier construction could miss a different prefix that works."
+          "head": "Why longer intervals inherit it",
+          "text": "If $n\\le m\\lt W(K,L)$, a pattern unavoidable at length $n$ is unavoidable at length $m$.",
+          "say": "Choose any consecutive $n$-place window in a safe $m$-place row. It is safe itself, so the promised copy appears within it."
+        },
+        {
+          "page": 2,
+          "kind": "Figure 1",
+          "head": "Where the search becomes smaller",
+          "text": "Count safe partitions at each length and compare the peak location as a fraction of the threshold for different $L$.",
+          "say": "Here a partition means the two colour classes of the interval. The graph compares lengths on a relative scale. The animation uses direct enumeration for three and four terms to show the effect.",
+          "viz": "counts"
+        },
+        {
+          "page": 2,
+          "kind": "Steps 1–2",
+          "head": "A forced run and its boundary",
+          "text": "Every safe length-240 string has four equal neighbours in succession. Extending to a boundary of the run gives $00001$ up to symmetry. Grow these seeds into 2,537,546 patterns of length 28 or 29.",
+          "say": "The run cannot have length six. Since the row is much longer than the run, some neighbouring bit differs. Reverse if the change happens at the left end, and swap the colours if necessary."
+        },
+        {
+          "page": 2,
+          "kind": "Step 3",
+          "head": "Turn seeds into independent jobs",
+          "text": "Fix each short pattern near the centre of a row of 240 variables. Ask whether the rest can be filled without a monochromatic six.",
+          "say": "The 240 variables include the fixed ones. Each seed fixes 28 or 29 of them, leaving 212 or 211 free. The centring is a computational convenience whose coverage needs the later shifting argument.",
+          "viz": "pipeline"
+        },
+        {
+          "page": 2,
+          "kind": "Steps 4–5",
+          "head": "Feasible seeds versus solutions",
+          "text": "Only 111 initial jobs admit an extension to 240 positions. Collect all satisfying assignments for the successful jobs.",
+          "say": "A feasible seed can have many completions. Keeping just the first could lose the only one extending to a much longer row."
+        },
+        {
+          "page": 2,
+          "kind": "Step 6",
+          "head": "Pass through 326",
+          "text": "Add 86 more positions. Of the 111 viable seeds, 52 still work. They yield 648,005 safe patterns of length 326.",
+          "say": "The 52 counts short seeds and 648,005 counts long fillings of them. Comparing those numbers as if they measured the same object would be misleading.",
+          "viz": "pipeline"
+        },
+        {
+          "page": 2,
+          "kind": "Step 7",
+          "head": "Undo the compression",
+          "text": "Shift the long patterns over all possible positions, allowing their equivalent forms, and extend to 1,131. The search gives 3,552 distinct strings.",
+          "say": "A 326-place window has $1131-326+1=806$ possible starts. Distinct seeds or placements may give the same completed colouring."
+        },
+        {
+          "page": 2,
+          "kind": "Step 8",
+          "head": "Try the last bit both ways",
+          "text": "None of those 3,552 strings extends to 1,132. Combined with the lower bound, this gives the claimed equality.",
+          "say": "For each final choice only progressions ending at the new position can cause a fresh contradiction. A safe length-1,132 row would have passed one of these tests.",
+          "viz": "example"
+        },
+        {
+          "page": 3,
+          "kind": "Figure 2",
+          "head": "A peak followed by a trough",
+          "text": "For five-term progressions the number of safe strings rises sharply, falls and then begins to rise again before the threshold.",
+          "say": "The plotted vertical scale is logarithmic. A small height change can therefore mean a huge change in the number of surviving assignments. The small examples here illustrate the behaviour without estimating the six-term counts.",
+          "viz": "counts"
+        },
+        {
+          "page": 3,
+          "kind": "Remark 1.1",
+          "head": "Choose a workable intermediate length",
+          "text": "Earlier experiments suggested that as $L$ rises, the initial peak moves earlier relative to $W(2,L)$. The authors aim past it, first at 240 and then at 326.",
+          "say": "The observed shape guided the choice of window size. Correctness comes from coverage and exhaustive testing, so it does not depend on an assumed growth law."
         }
       ]
     },
     {
-      "title": "A compulsory block",
-      "ref": "§§2–5 and Table 1",
-      "summary": "A smaller search identifies a block present in every candidate. Symmetries then allow many branches to be treated together.",
+      "page": 3,
+      "title": "2. Preprocessing · Eliminating redundancies",
+      "summary": "Use symmetries of the whole interval to avoid solving the same extension problem repeatedly.",
       "parts": [
         {
-          "kind": "Result",
-          "text": "Every valid string of length $240$ contains four consecutive zeros or four consecutive ones.",
-          "head": "Search for an exception",
-          "say": "The authors searched for a string avoiding both six equally spaced identical bits and four consecutive identical bits. A branch ends as soon as it violates either rule. They found no such string of length 240.",
-          "why": "Any valid longer string contains a valid 240-position interval, so the compulsory block survives at larger sizes."
+          "page": 3,
+          "kind": "Definition",
+          "head": "Swap the colours",
+          "text": "Negation exchanges zero and one in every position, sending $00001$ to $11110$.",
+          "say": "An all-zero progression becomes all ones at exactly the same locations. Thus the property of avoiding both colours is preserved in either direction.",
+          "viz": "orbit"
         },
         {
-          "kind": "Proof step",
-          "text": "Reversing the order or exchanging the colours preserves validity. Using these operations, the compulsory run yields a copy of $00001$ up to symmetry.",
-          "head": "Why a one can follow the zeros",
-          "say": "Extend the equal run until it stops. It has length four or five, because six consecutive equal entries would already lose. At one end there must be a different bit. Reverse the order if necessary to put that bit on the right, then exchange colours if the run consists of ones.",
-          "why": "A five-bit representative is a more informative starting point for the search."
+          "page": 3,
+          "kind": "Definition",
+          "head": "Reverse the order",
+          "text": "Reversal sends $00001$ to $10000$ and index $j$ to $n+1-j$.",
+          "say": "The listed terms of a progression appear in the opposite order, but after sorting their gap is still $d$. A completion on one side reverses to a completion on the other.",
+          "viz": "orbit"
         },
         {
-          "kind": "Example",
-          "text": "Adding one bit to each end of $010$ gives four strings, but $00101$ and $10100$ are reversals of each other.",
-          "head": "Save one branch out of four",
-          "say": "The other two possibilities are $00100$ and $10101$. With the reversed pair identified, only three representatives need work. The central block $010$ reads the same backwards, which creates the duplication.",
-          "why": "The palindrome heuristic chooses extensions that encourage such coincidences. The symmetry justifies each deletion, independently of how well the heuristic performs."
+          "page": 3,
+          "kind": "Equivalence",
+          "head": "At most four forms",
+          "text": "Together with the identity and the combined operation these transformations form an equivalence class. For example $001$ gives $001,110,100,011$.",
+          "say": "Swapping twice or reversing twice returns to the start. Reversing and swapping commute, so longer combinations cannot produce any extra forms."
         },
         {
-          "kind": "Proof step",
-          "text": "The search leaves room on either side of a growing block and later restores its possible positions and orientations.",
-          "head": "A required pattern can occur off-centre",
-          "say": "If the block occurred near the right-hand end, it might have little space to grow on the right. The authors use spare, unassigned positions around smaller blocks and prove a sufficient interval length for their expansion procedure. They eventually shift the resulting patterns through the long interval.",
-          "why": "Forcing a compulsory pattern to occur exactly in the middle of the final string would be an unjustified restriction."
+          "page": 3,
+          "kind": "Definition",
+          "head": "Choose a canonical word",
+          "text": "$\\operatorname{minimal}(p)$ is the smallest binary value among the forms of $p$. Thus $\\operatorname{minimal}(1011)=0010$.",
+          "say": "Compare equal-length strings from the left. The first different bit decides which is smaller. Two patterns are equivalent exactly when this representative matches.",
+          "viz": "orbit"
+        },
+        {
+          "page": 3,
+          "kind": "Definition",
+          "head": "Positive palindrome",
+          "text": "A positive palindrome equals its own reversal, as in $00100$ or $1001$.",
+          "say": "The left and right ends mirror one another. Extending one end by a bit corresponds to extending the other end by the same bit after reflection."
+        },
+        {
+          "page": 4,
+          "kind": "Definition",
+          "head": "Negative palindrome",
+          "text": "A negative palindrome is fixed by reversal followed by negation. Examples are $1100$ and $101010$.",
+          "say": "Each pair of mirrored positions contains opposite bits. An odd length would require the central bit to be its own opposite, so only even lengths qualify."
         }
       ]
     },
     {
-      "title": "Forced moves",
-      "ref": "§§7–8",
-      "summary": "A satisfiability solver checks whether a partial colouring can be completed. The special structure of a progression makes many moves compulsory.",
+      "page": 4,
+      "title": "3. Finding unavoidable patterns",
+      "summary": "Search for a safe string that avoids the candidate pattern as well. If this second search is impossible, the pattern is forced.",
       "parts": [
         {
-          "kind": "Formula",
-          "text": "For each six-position progression $P$, require both $$\\bigvee_{i\\in P}x_i\\qquad\\text{and}\\qquad\\bigvee_{i\\in P}\\neg x_i.$$",
-          "head": "Two tests per progression",
-          "say": "The first test asks whether at least one bit is one. The second asks whether at least one bit is zero. Requiring both excludes exactly the two monochromatic assignments. The solver can test this directly without storing a long list of formulas.",
-          "why": "Satisfying every pair of tests is equivalent to finding a valid colouring."
+          "page": 4,
+          "kind": "Observation",
+          "head": "A change and a repetition",
+          "text": "In a safe binary row of length $L$, some two adjacent bits differ. At length $2L-1$ some two adjacent bits coincide.",
+          "say": "A constant row gives a progression of gap one. A strictly alternating row of length $2L-1$ gives $L$ equal odd positions with gap two.",
+          "viz": "spacing"
         },
         {
-          "kind": "Example",
-          "text": "In a progression with colours $1,1,1,1,?,1$, the missing colour must be zero.",
-          "head": "A forced bit can force another",
-          "say": "Once the zero is placed, inspect other progressions through that position. One of them might now have five zeros and a blank, requiring a one. If two progressions force incompatible colours, abandon this branch.",
-          "why": "A deduction removes a choice without risking the loss of a valid colouring."
-        },
-        {
+          "page": 4,
           "kind": "Proof step",
-          "text": "When no further deduction is available, the solver tries one colour at an unassigned position and saves the other branch for later.",
-          "head": "How the search stays exhaustive",
-          "say": "The program generally chooses a position near the centre first. Its hardware implementation uses programmable circuits to detect contradictions and forced colours, with memory to recover earlier choices. When a trial fails it returns to a saved alternative.",
-          "why": "Trying the possibilities in a clever order affects running time. Every remaining alternative still has to be resolved."
+          "head": "Lengthen a repeated pair",
+          "text": "For $L\\gt2$, a repeated pair in a nonconstant row gives $001$ up to reversal and negation by moving to an end of a maximal run.",
+          "say": "The pair could sit inside a much longer run. At its boundary two bits of the run followed by the opposite bit have precisely the required form."
+        },
+        {
+          "page": 4,
+          "kind": "Algorithm",
+          "head": "Search for a counterexample to forcing",
+          "text": "The modified solver abandons a branch on finding either a forbidden progression or a copy of the candidate pattern.",
+          "say": "A successful leaf would avoid both. Proving there is none establishes unavoidability. The longest tested run for six terms took several weeks on one computer."
+        },
+        {
+          "page": 4,
+          "kind": "Table 1",
+          "head": "Thresholds for constant runs",
+          "text": "{{Terms $L$|Run 2|Run 3|Run 4;;4|7|21|—;;5|9|61|85;;6|11|190|240}}",
+          "say": "Each run may be either colour. A dash means this table gives no value. For six terms the extra step from three equal bits to four raises the required length by 50."
+        },
+        {
+          "page": 4,
+          "kind": "Table 1 · Reading note",
+          "head": "Check the mixed pair",
+          "text": "For $01$ or $10$, the table prints $L-1$, whereas the surrounding argument gives $L$. For $00$ or $11$ it gives $2L-1$.",
+          "say": "A constant row of length $L-1$ is safe and has no mixed pair. Thus the minimum for the mixed row is $L$. This discrepancy does not affect the four-bit run used in the main computation."
         }
       ]
     },
     {
-      "title": "What survived",
-      "ref": "§1, steps 2–8, and §6, Table 2",
-      "summary": "The successive counts measure different things. Distinguish short starting patterns from complete colourings extending them.",
+      "page": 4,
+      "title": "4. Preprocessing patterns · Removing redundant branches",
+      "summary": "Grow representatives one position at a time. Padding lets a reflected representative move without falling off the segment being covered.",
       "parts": [
         {
-          "kind": "Calculation",
-          "text": "After 12 rounds of expansion and symmetry reduction, the authors retain $2{,}537{,}546$ starting patterns of length 28 or 29.",
-          "head": "Millions of small tests",
-          "say": "Each pattern fixes only part of a longer colouring. Treating them as separate instances allows different processors to work on different starting patterns.",
-          "why": "The computations can rule out many families before examining the full interval."
-        },
-        {
-          "kind": "Result",
-          "text": "Only 111 starting patterns pass the 240-position test. At 326 positions, 52 of those starting patterns survive, yielding $648{,}005$ strings.",
-          "head": "Why the count rises again",
-          "say": "A single short starting pattern can have thousands of valid completions. The number 52 counts starting patterns, while 648,005 counts the resulting longer strings.",
-          "why": "The next stage must consider all the surviving longer strings."
-        },
-        {
-          "kind": "Result",
-          "text": "Restoring the placements and extending the survivors gives $3552$ distinct valid strings of length $1131$. Neither last bit works for any of them.",
-          "head": "The exhaustive step",
-          "say": "The first 1,131 positions of a hypothetical longer string must be among the surviving colourings. Both ways of continuing each survivor fail. Together with the construction at length 1,131, this establishes $W(2,6)=1132$.",
-          "why": "The proof depends on the completeness of the search. The experiment below checks explicit witnesses separately."
-        }
-      ]
-    },
-    {
-      "title": "Build a witness",
-      "ref": "§§10–11 and Figure 9",
-      "summary": "The surviving strings have a compact structure. Change eleven bits to explore how they fit together and why the next position fails.",
-      "parts": [
-        {
+          "page": 4,
           "kind": "Construction",
-          "text": "From a block $B$ of length $56$, form $A_1$ by appending its reversed colour swap, and $A_2$ by appending the reversal of $B$ to the colour swap of $B$.",
-          "head": "Two long pieces from one short piece",
-          "say": "If the starting block were $001$, its reversal would be $100$ and its colour swap would be $110$. The corresponding pieces would be $001011$ and $110100$. The authors use the same operations on their 56-bit block.",
-          "why": "The two pieces each occupy 112 positions, with $A_2$ the colour swap of $A_1$."
+          "head": "Assigned and unassigned places",
+          "text": "An expansion fixes one extra bit at a chosen end, then allows one unassigned place on each side. Write $x$ for a free place.",
+          "say": "This accounts for three extra places of coverage per expansion even though the known pattern has grown by just one bit."
         },
         {
+          "page": 4,
           "kind": "Example",
-          "text": "Alternate five copies each of $A_1$ and $A_2$. Place one adjustable bit before, between and after these blocks. This fills $10\\times112+11=1131$ positions.",
-          "head": "Test all the gaps",
-          "say": "The 11 adjustable positions start at 1 and are 113 apart. Try changing one bit, or append a colour at position 1,132. The test below checks every six-term progression in the resulting string. It uses the numerical block from §10.",
-          "why": "A valid example proves the lower bound directly. Testing one example’s two extensions illustrates the final step of the upper bound.",
-          "viz": true
+          "head": "Start with one bit",
+          "text": "Starting from $0$, the two right extensions with padding are $x00x$ and $x01x$.",
+          "say": "A lone one has already been covered by colour exchange. Here the two branches record whether the next position agrees or disagrees with the first."
         },
         {
-          "kind": "Calculation",
-          "text": "Exactly $1776$ of the $2^{11}=2048$ assignments avoid six equally spaced matching adjustable bits. Interchanging both colours throughout the string gives the other $1776$ survivors.",
-          "head": "Why the total doubles",
-          "say": "Six equally spaced adjustable positions are also equally spaced in the full string. Their colours must therefore pass the same test. The authors report that this is the only restriction on these 11 bits for this construction. A global colour swap changes the fixed blocks as well.",
-          "why": "The total $2\\times1776=3552$ agrees with the exhaustive count."
+          "page": 4,
+          "kind": "Example",
+          "head": "Eliminate the first duplicate",
+          "text": "The four next cores are $000,001,010,011$, each padded twice on both sides. The final core has representative $001$.",
+          "say": "Reverse $011$ to $110$ and swap colours to get $001$. We can keep just three cores in the covered length of seven.",
+          "viz": "tree"
         },
         {
-          "kind": "Limitation",
-          "text": "The exact value for six terms leaves $W(2,7)$ unresolved.",
-          "head": "What changes for seven terms?",
-          "say": "A run of six can now be legal, and six identical positions in a seven-term progression are needed to force the last one. The authors report that their preprocessing did not shrink the seven-term search sufficiently.",
-          "why": "The same question for the next length requires its own lower and upper bounds."
+          "page": 4,
+          "kind": "Coverage",
+          "head": "Where can the retained word appear?",
+          "text": "After $m$ single-bit expansions of a starting length $i$, the padded length is $i+3m$. Restoring positions requires shifting and both symmetries.",
+          "say": "The guarantee concerns occurrence somewhere within the covered interval. Treating the retained word as permanently fixed at the centre could exclude genuine solutions."
+        },
+        {
+          "page": 4,
+          "kind": "Example",
+          "head": "Choose an end",
+          "text": "Expanding $0$ to the right gives $00,01$. Expanding to the left gives $00,10$, with the same representatives.",
+          "say": "Both $00$ and $01$ have a reflection symmetry, positive for the first and negative for the second. Either choice of end therefore gives the same child classes."
+        },
+        {
+          "page": 5,
+          "kind": "Example · Cases a–d",
+          "head": "Three classes at length three",
+          "text": "From $00$ and $01$, each of the four choices of extension sides yields $\\{000,001,010\\}$ after reduction.",
+          "say": "For $00$ the second child is $001$ or $100$, which are equivalent. For $01$ the outcomes reduce to $001$ and $010$ from either side.",
+          "viz": "tree"
+        },
+        {
+          "page": 5,
+          "kind": "Example · Cases a–h",
+          "head": "The first meaningful direction choice",
+          "text": "At the next level the palindromes $000,010$ have direction-independent children. Extending $001$ on the right gives $0010,0011$. Extending on the left gives $0001,1001$.",
+          "say": "There are $2^3=8$ choices of ends across the three parents. Only the direction chosen for $001$ changes the final set.",
+          "viz": "tree"
+        },
+        {
+          "page": 5,
+          "kind": "Figures 3–4",
+          "head": "Compare the two reduced trees",
+          "text": "The two lists share $0000,0001,0010,0101$. The fifth word is $0011$ on the right path or $0110$ on the left path.",
+          "say": "Negating $1001$ gives $0110$. At length six many more parents lack reflection symmetry, so the number of consequential choices grows rapidly.",
+          "viz": "tree"
+        },
+        {
+          "page": 5,
+          "kind": "Trade-off",
+          "head": "Why use a heuristic?",
+          "text": "Selecting directions jointly can make distinct parents produce duplicate children. Exact optimisation by enumerating all direction choices becomes too expensive.",
+          "say": "The heuristic only has to save work. Both branches for the chosen end are still considered. Safety comes from keeping representatives of all relevant cases."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": "5. The palindrome heuristic",
+      "summary": "Grow symmetric patterns on both ends together and choose directions that bring other patterns back to symmetry.",
+      "parts": [
+        {
+          "page": 5,
+          "kind": "Positive case",
+          "head": "Four choices collapse to three",
+          "text": "Around $010$ the four fillings of $x010x$ reduce to $00100,01010,00101,00101$.",
+          "say": "The two mixed end choices exchange under reversal. The equal end choices each preserve positive symmetry.",
+          "viz": "palindrome"
+        },
+        {
+          "page": 5,
+          "kind": "Negative case",
+          "head": "Complementary mirrored bits",
+          "text": "For $x0011x$ the representatives are $000111,011001,000110,000110$.",
+          "say": "Now reflection must be paired with negation. The two branches with equal new ends merge, and the other two remain negative palindromes.",
+          "viz": "palindrome"
+        },
+        {
+          "page": 6,
+          "kind": "Nonpalindromes",
+          "head": "Recover symmetry quickly",
+          "text": "For an asymmetric parent choose a direction with a short route to a palindrome. Left-expanding $0001$ gives $10001$ and $00001$.",
+          "say": "One child is immediately symmetrical. That creates another opportunity to expand two ends with only three distinct children."
+        },
+        {
+          "page": 6,
+          "kind": "Coverage bound",
+          "head": "How much space is enough?",
+          "text": "From five fixed bits and at most 24 single-bit expansions, $5+3\\cdot24=77$. The paper allows a margin of 77 on both sides, giving $n\\gt239+77+77=393$.",
+          "say": "At length 394 a central 240-place interval can have both margins. The initial unavoidable copy may sit anywhere in that interval. The final target 1,131 is comfortably longer."
+        },
+        {
+          "page": 6,
+          "kind": "Shifting",
+          "head": "A middle window is only temporary",
+          "text": "After passing the initial peak, shift and extend the retained patterns throughout the target row.",
+          "say": "The bound concerns the long row being covered. It does not assert that every safe 240-place row is represented by a seed at its centre."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "6. Putting the preprocessing together for W(2,6)",
+      "summary": "Follow the pattern counts through twelve iterations and compare the resulting workloads.",
+      "parts": [
+        {
+          "page": 6,
+          "kind": "Construction",
+          "head": "The opening rounds",
+          "text": "The seed $00001$ reaches $100001$ and $000001$. At the next recorded stage there are seven words of length at most nine.",
+          "say": "The six-bit first child is already a palindrome. The second can continue to a palindrome of length seven. Different branches need not have matching lengths."
+        },
+        {
+          "page": 6,
+          "kind": "Table 2 · Iterations 0–6",
+          "head": "The first counts",
+          "text": "{{Round|Symmetric|Other|Max length|Total;;0|0|1|5|1;;1|2|0|7|2;;2|4|3|9|7;;3|8|18|11|26;;4|14|78|13|92;;5|28|319|15|347;;6|46|1,252|17|1,298}}",
+          "say": "The table records completed rounds, while the printed six-bit example shows an intermediate expansion. Each row adds the two symmetry categories to obtain its total."
+        },
+        {
+          "page": 6,
+          "kind": "Table 2 · Iterations 7–12",
+          "head": "Where the authors stopped",
+          "text": "{{Round|Symmetric|Other|Max length|Total;;7|97|4,581|19|4,678;;8|176|17,034|21|17,210;;9|363|62,092|23|62,455;;10|722|224,113|25|224,835;;11|1,218|763,984|27|765,202;;12|2,429|2,535,117|29|2,537,546}}",
+          "say": "Only about one in a thousand final representatives is symmetric. Their number has grown, but the asymmetric population has grown much faster."
+        },
+        {
+          "page": 6,
+          "kind": "Comparison",
+          "head": "A manageable starting list",
+          "text": "The final seeds have length 28 or 29. All safe words of length 29 alone would number 155,896,884.",
+          "say": "The ratio is about 61.4 to one. This measures the change in starting-list sizes. Individual jobs can vary widely in cost.",
+          "viz": "pipeline"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "7. SAT solver for two colours",
+      "summary": "Convert each progression into two restrictions. A partial colouring can force a bit, leave it open or make completion impossible.",
+      "parts": [
+        {
+          "page": 6,
+          "kind": "Encoding",
+          "head": "One variable per position",
+          "text": "Let $x_i$ be true for one colour and false for the other. For every six-term progression $P$ require both $$\\bigvee_{i\\in P}x_i\\quad\\text{and}\\quad\\bigvee_{i\\in P}\\neg x_i.$$",
+          "say": "The first OR fails exactly when all six bits are zero. The second fails exactly when all six bits are one. Taking all such clauses together gives conjunctive normal form."
+        },
+        {
+          "page": 6,
+          "kind": "Example",
+          "head": "Read a clause",
+          "text": "For gap one and start one, the positive clause is $x_1\\lor x_2\\lor x_3\\lor x_4\\lor x_5\\lor x_6$.",
+          "say": "If positions one through five are false, only $x_6$ can satisfy this clause. If all six are false, that branch must end.",
+          "viz": "forcing"
+        },
+        {
+          "page": 7,
+          "kind": "Implementation",
+          "head": "Check the relevant progressions",
+          "text": "The dedicated solver checks the effect of each new assignment directly, without materialising the full formula.",
+          "say": "A newly completed bad progression must include the position just set. Only progressions containing that position can create fresh conflicts or immediate forced moves."
+        },
+        {
+          "page": 7,
+          "kind": "Algorithm",
+          "head": "DPLL search",
+          "text": "The fastest tested version used branching, forced assignments and contradiction detection. Five equal bits in a progression force the remaining blank to the opposite value.",
+          "say": "A forced blank need not be at an end. Once filled, it may force other choices. This repeated propagation dominates the calculation.",
+          "viz": "forcing"
+        },
+        {
+          "page": 7,
+          "kind": "Branching",
+          "head": "Work from the centre",
+          "text": "When a fresh decision is needed, visit positions from the middle outwards and skip those already assigned.",
+          "say": "This fixed order outperformed the alternative heuristics tested by the authors. The order changes the cost of the search, while both choices at each decision remain available.",
+          "viz": "choice"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "8. Architecture of the FPGA-based SAT solver",
+      "summary": "The hardware performs many progression tests at once. A controller decides whether to force, branch, backtrack or report a solution.",
+      "parts": [
+        {
+          "page": 7,
+          "kind": "Representation",
+          "head": "Two bits encode three states",
+          "text": "At one position $(C_0,C_1)$ may be $(0,0)$ for unknown, $(1,0)$ for zero or $(0,1)$ for one. The pair $(1,1)$ is invalid.",
+          "say": "Separate vectors let the same kind of circuit detect a forbidden run in either colour. An unassigned position is not silently treated as colour zero."
+        },
+        {
+          "page": 7,
+          "kind": "Figure 5",
+          "head": "The five blocks",
+          "text": "Three blocks propose inferences, detect contradictions and select a choice point. A logic block controls the computation and RAM stores alternatives.",
+          "say": "A result from the choice block is used only if there is no conflict or mandatory inference to deal with first.",
+          "viz": "control"
+        },
+        {
+          "page": 7,
+          "kind": "Figure 6",
+          "head": "Contradiction detection",
+          "text": "In a colour vector the CD block tests whether some progression has all six bits set. For $01111110001$ the positions two to seven trigger detection.",
+          "say": "For one candidate progression, combine six bits with AND. Combine these answers with OR to detect any forbidden progression at any gap.",
+          "viz": "spacing"
+        },
+        {
+          "page": 7,
+          "kind": "Figure 7",
+          "head": "Infer a colour",
+          "text": "The inference block sees $111101$ in one vector and outputs $000010$ as the mask of compulsory assignments in the opposite colour.",
+          "say": "Position five is the only one missing. Putting it in the current colour would set all six. If still free, it must enter the other vector.",
+          "viz": "forcing"
+        },
+        {
+          "page": 7,
+          "kind": "Figure 8",
+          "head": "Select one free position",
+          "text": "The CP block reads both vectors and marks the nearest free position to the middle with a single set bit.",
+          "say": "Read the vectors together to find zeros in both. A priority order chooses just one blank, avoiding simultaneous independent guesses.",
+          "viz": "choice"
+        },
+        {
+          "page": 8,
+          "kind": "Controller · Conflict",
+          "head": "Restore an alternative",
+          "text": "A contradiction causes the logic block to retrieve a saved assignment. With an empty stack the current problem has no solution.",
+          "say": "Every earlier binary choice saved its untried alternative. An empty stack at a dead end means all those alternatives have already failed.",
+          "viz": "control"
+        },
+        {
+          "page": 8,
+          "kind": "Controller · Inference",
+          "head": "Check the forced bits again",
+          "text": "If there is no conflict but an inference is available, update the registers and test the new state again.",
+          "say": "A compulsory assignment has no valid sibling branch. It can immediately reveal a new forced position or a contradiction.",
+          "viz": "control"
+        },
+        {
+          "page": 8,
+          "kind": "Controller · Choice",
+          "head": "Try one colour and save the other",
+          "text": "Without conflict or inference, a complete row is a solution. Otherwise try the first colour at the selected place and save the second assignment in RAM.",
+          "say": "The dedicated design drops delayed evaluation logic. Parallel checks make the simpler control path useful.",
+          "viz": "control"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "title": "9. Performance results",
+      "summary": "The paper distinguishes time to find one witness, time to enumerate all witnesses and time to rule out any longer row.",
+      "parts": [
+        {
+          "page": 8,
+          "kind": "Benchmark",
+          "head": "Three different jobs",
+          "text": "On a 3 GHz Pentium 4 the C solver took 2.613 seconds to establish $W(2,5)=178$, 0.091 seconds for one witness of length 177 and 2.683 seconds for all witnesses at 177.",
+          "say": "A first solution lets the search stop early. Exhaustion asks what happens on every remaining branch as well."
+        },
+        {
+          "page": 8,
+          "kind": "Resources",
+          "head": "Mixed cluster hardware",
+          "text": "The computation used 66 Opteron cores at 1.8 GHz, 34 Athlons at 1.533 GHz, 64 Pentium III processors at 450 MHz and roughly 50 other processors at up to 500 MHz.",
+          "say": "More than 200 processors participated at different times. Shared machines do not give a constant number of processors throughout the job."
+        },
+        {
+          "page": 8,
+          "kind": "Timing",
+          "head": "What was measured?",
+          "text": "The elapsed time was about 253 days. The first half used shared clusters for about six months. Four dedicated Virtex-4 FPGAs joined the second half.",
+          "say": "The authors estimated over a year for clusters alone and three months for hardware alone. Those two times are projections. The 253 days describe the mixed run."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "title": "10. Extreme partitions",
+      "summary": "Every safe string at the maximum length has a highly structured block description. The remaining freedom fits into eleven positions.",
+      "parts": [
+        {
+          "page": 8,
+          "kind": "Definition",
+          "head": "The recurring 56 bits",
+          "text": "Read $B$ by joining these four consecutive 14-bit chunks. {{Chunk|Bits;;1|01111001000001;;2|01111011100111;;3|11011011101000;;4|11101001010011}}",
+          "say": "Keeping leading zeros matters. Each digit describes one colour position. The interactive checker below uses the entire 56-bit word."
+        },
+        {
+          "page": 8,
+          "kind": "Definition",
+          "head": "Build two double blocks",
+          "text": "Let $R$ reverse a word and $\\bar B$ exchange its colours. Set $A_1=B\\,\\overline{R(B)}$ and $A_2=\\bar B\\,R(B)$.",
+          "say": "Each block has length 112 and $A_2$ is the colour opposite of $A_1$. Reflection determines the order of the second half.",
+          "viz": "blocks"
+        },
+        {
+          "page": 8,
+          "kind": "Construction",
+          "head": "Space the joins evenly",
+          "text": "Alternate ten blocks beginning with $A_1$. Insert one free bit at both ends and one between consecutive blocks. The length is $10\\cdot112+11=1131$.",
+          "say": "The joins lie at positions $1+113j$ for $0\\le j\\le10$. A progression of join indices becomes a progression of actual positions after multiplying the gap by 113.",
+          "viz": "blocks"
+        },
+        {
+          "page": 8,
+          "kind": "Counting",
+          "head": "Why 1,776 choices?",
+          "text": "The paper finds that the join bits need only avoid a monochromatic six among themselves. Of $2^{11}=2048$ possible strings, 1,776 pass.",
+          "say": "To check the count, test six consecutive windows of length six and the odd positions $1,3,5,7,9,11$. No larger gap fits. The assertion that mixed progressions introduce no extra restriction comes from the full enumeration.",
+          "viz": "joins"
+        },
+        {
+          "page": 8,
+          "kind": "Counting",
+          "head": "The second family",
+          "text": "Colour exchange gives the other 1,776 words, for $2\\cdot1776=3552$ in all.",
+          "say": "The first fixed block changes when all colours swap. Thus the two families do not overlap, even when the free positions can vary.",
+          "viz": "example"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "title": "11. Conclusion and future work",
+      "summary": "The decisive use of symmetry was to make an exhaustive test affordable. Extending the method depends on finding a similarly effective restriction.",
+      "parts": [
+        {
+          "page": 8,
+          "kind": "Conclusion",
+          "head": "Combine both bounds",
+          "text": "The surviving examples prove $W(2,6)\\ge1132$. Exhaustion of their extensions proves $W(2,6)\\le1132$.",
+          "say": "Only the second statement depends on the list being complete. One independently checked length-1,131 word is sufficient for the first."
+        },
+        {
+          "page": 9,
+          "kind": "Figure 9",
+          "head": "Inspect a full colouring",
+          "text": "The figure gives an example of an extreme partition. Its structure separates 1,120 fixed positions from eleven choices.",
+          "say": "Try changing one join, exchanging both colours or appending a new bit. For length 1,131 there are $\\sum_{d=1}^{226}(1131-5d)=127351$ candidate progressions. At 1,132 there are 226 more.",
+          "viz": "example"
+        },
+        {
+          "page": 9,
+          "kind": "Outlook",
+          "head": "Why seven terms remained out of reach",
+          "text": "The authors report insufficient pruning for their seven-term attempt. They suggest multicolour tests and longer forced patterns as possible extensions.",
+          "say": "A longer seed could remove many more choices before backtracking. Its unavoidability would itself need proof. This describes the outlook at publication."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "title": "12. Acknowledgements and references",
+      "summary": "These credits identify the support for the computation and distinguish its mathematical and implementation sources.",
+      "parts": [
+        {
+          "page": 9,
+          "kind": "Acknowledgements",
+          "head": "Research support",
+          "text": "The paper credits NSF grants 9871345 and 0521189 and an Ohio Board of Regents fellowship to Kouril.",
+          "say": "The work was carried out at the University of Cincinnati. The journal records receipt in May 2007 and acceptance in November 2007."
+        },
+        {
+          "page": 9,
+          "kind": "References · Thresholds",
+          "head": "Why there is a first length",
+          "text": "Van der Waerden (1927) proves the general existence theorem. Beeler and O’Neil (1979) provide earlier exact values.",
+          "say": "Existence tells us the search will eventually encounter an impossible interval. Prior exact thresholds supply smaller test problems."
+        },
+        {
+          "page": 9,
+          "kind": "References · Search methods",
+          "head": "Where the earlier computations came from",
+          "text": "Kouril and Franco (2005) discuss SAT techniques and the lower bound. Kouril’s 2006 doctoral thesis describes the parallel backtracking framework.",
+          "say": "The printed article ends on page 61, PDF page 9."
         }
       ]
     }
   ],
-  "related": [
-    [
-      "Full text · University of Maryland",
-      "https://www.cs.umd.edu/~gasarch/TOPICS/vdw/1132.pdf"
-    ]
-  ]
+  "redirect": {
+    "s5-2": "r2-13"
+  }
 }

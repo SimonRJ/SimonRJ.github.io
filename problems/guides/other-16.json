@@ -3,163 +3,559 @@
   "by": "Lennart Van Hirtum, Patrick De Causmaecker, Jens Goemaere, Tobias Kenter, Heinrich Riebler, Michael Lass and Christian Plessl · ACM Transactions on Reconfigurable Technology and Systems · 2024",
   "href": "https://doi.org/10.1145/3674147",
   "intro": "How can a machine count a 42-digit number of objects without visiting them individually? Rebuild the calculation on four variables, then see how it scales to nine. Equation numbers follow the authors’ 2023 preprint. Ten variables remain an open problem.",
-  "scope": "Build the four-variable count of 168 and see how the same method reaches nine.",
+  "scope": "Rebuild the count, explore the circuitry and follow the independent checks.",
   "gloss": [
     [
       "D(n)",
       "The number of antichains on n elements, also written M(n).",
-      "s1-1"
+      "r2-3"
     ],
     [
       "D_n",
       "The collection of all downward-closed families on n elements.",
-      "s1-1"
+      "r2-3"
     ],
     [
       "\\bot,\\top",
       "The empty family and the family of every subset.",
-      "s3-3"
+      "r2-12"
     ],
     [
       "[\\alpha,\\beta]",
       "All families that contain α and lie inside β.",
-      "s1-3"
+      "r2-14"
     ],
     [
       "\\chi\\wedge\\upsilon",
       "The sets common to two families.",
-      "s2-2"
+      "r2-18"
     ],
     [
       "\\chi\\vee\\upsilon",
       "The sets in either family or both.",
-      "s2-2"
+      "r2-18"
     ],
     [
       "C_{\\alpha,\\beta}",
       "Number of independent connected pieces between two families.",
-      "s3-2"
+      "r2-17"
     ]
   ],
+  "related": [
+    [
+      "Computation record",
+      "https://github.com/VonTum/Dedekind/commit/1cf7b019afca655586e8210f97fbb5399d61e842"
+    ]
+  ],
+  "pdf": "https://arxiv.org/pdf/2304.03039",
+  "edition": "arXiv 2304.03039v3",
+  "pages": 8,
+  "editionTitle": "A computation of D(9) using FPGA Supercomputing",
   "sections": [
     {
-      "title": "Choose a boundary",
-      "summary": "Antichains encode entire families of sets. This lets the calculation use intersections and unions as simple Boolean operations.",
-      "ref": "§1, equations (1)–(6)",
+      "page": 1,
+      "title": "Abstract",
+      "summary": "The paper has two tasks. It must count each object once, then show why one can trust an exceptionally long computation.",
       "parts": [
         {
-          "text": "An antichain is a collection of subsets with no distinct members contained one in another. The paper calls their number $D(n)$.",
-          "kind": "Definition",
-          "head": "One count, two names",
-          "say": "The catalogue uses $M(n)$. On $\\{1,2\\}$ there are four choices of a one-member antichain. Add the empty collection and the pair $\\{\\{1\\},\\{2\\}\\}$ to get $D(2)=6$.",
-          "why": "These six possibilities suffice for a miniature version of the authors’ calculation."
-        },
-        {
-          "text": "Take an antichain and include every subset of every member. The resulting family is downward closed.",
-          "kind": "Example",
-          "head": "Recover the antichain",
-          "say": "Starting with $\\{\\{1\\},\\{2\\}\\}$ adds the empty set. Keep only maximal members of the expanded family and you recover the two singletons. This also works for the empty family.",
-          "why": "The paper uses maximal true sets. Complementing each input subset reverses inclusion and gives the increasing convention used on the problem page."
-        },
-        {
-          "text": "Write $\\alpha\\le\\beta$ for containment of these families. Their intersection and union are again downward closed.",
-          "kind": "Definition",
-          "head": "What lies between two families?",
-          "say": "The interval $[\\alpha,\\beta]$ consists of all downward-closed families containing every member of $\\alpha$ and no set outside $\\beta$. When the two endpoints coincide there is just one choice.",
-          "why": "The counting formula will multiply sizes of these intervals."
-        }
-      ]
-    },
-    {
-      "title": "Split off two elements",
-      "summary": "Fix whether each of the final two elements is present. This cuts a large family into four smaller families, with a precise rule for putting them back together.",
-      "ref": "§§1–2, equations (7)–(9)",
-      "parts": [
-        {
-          "text": "The four slices for the last two bits $00,10,01,11$ are families $U,\\chi,\\upsilon,L$ on $n$ elements.",
-          "kind": "Proof step",
-          "head": "Why the slices form a diamond",
-          "say": "If a set is allowed when both extra elements are present, removing either one keeps it allowed. Removing both keeps it allowed too. Hence $L$ lies inside each middle family, and each middle family lies inside $U$.",
-          "why": "These containments, together with downward closure inside each slice, are sufficient to reconstruct the larger family."
-        },
-        {
-          "text": "Group the two middle slices by $\\alpha=\\chi\\cap\\upsilon$ and $\\beta=\\chi\\cup\\upsilon$.",
-          "kind": "Proof step",
-          "head": "Choose the outside slices",
-          "say": "A member of $L$ must occur in both middle slices, so $L$ can be any family in $[\\bot,\\alpha]$. The top slice $U$ must contain both middle slices, so it can be any family in $[\\beta,\\top]$.",
-          "why": "Once the intersection and union are fixed, these two choices are independent."
-        },
-        {
-          "text": "The remaining task is to count ordered middle pairs with this particular intersection and union.",
-          "kind": "Example",
-          "head": "Which choices are free?",
-          "say": "Everything in $\\alpha$ belongs to both middle families. Everything outside $\\beta$ belongs to neither. Every set in $\\beta\\setminus\\alpha$ must go to exactly one of the two families.",
-          "why": "The assignments cannot be made separately for every set, since both families must remain downward closed."
-        }
-      ]
-    },
-    {
-      "title": "Count connected pieces",
-      "summary": "The number of compatible middle pairs is a power of two. The exponent comes from a graph built from the sets on which the slices disagree.",
-      "ref": "§2, equation (9) and §3, Figure 1",
-      "parts": [
-        {
-          "text": "Join comparable sets in $\\beta\\setminus\\alpha$. If one contains another, they must go to the same middle family.",
-          "kind": "Proof step",
-          "head": "Follow an inclusion",
-          "say": "Suppose $\\{1,2\\}$ and $\\{1\\}$ are both in the difference. Placing $\\{1,2\\}$ in $\\chi$ forces $\\{1\\}$ into $\\chi$ too. The same argument applies if the larger set goes into $\\upsilon$.",
-          "why": "Following a path shows that all members of a connected component must stay together."
-        },
-        {
-          "text": "Conversely, each of the $C_{\\alpha,\\beta}$ connected components may independently go to either side. This gives $2^{C_{\\alpha,\\beta}}$ pairs.",
-          "kind": "Proof step",
-          "head": "Why there are no further constraints",
-          "say": "Any subset of an assigned set either belongs to $\\alpha$ already or lies in the same component. The paper can work just with maximal sets of $\\beta$ outside $\\alpha$, linking them when their intersection lies outside $\\alpha$. This gives the same components.",
-          "why": "Even if the difference is empty, the formula works. Zero components give one ordered pair."
-        },
-        {
-          "text": "Multiply the three counts and sum once per interval. $$D(n+2)=\\sum_{\\alpha\\le\\beta}|[\\bot,\\alpha]|\\,2^{C_{\\alpha,\\beta}}\\,|[\\beta,\\top]|.$$",
-          "kind": "Formula",
-          "head": "Recreate the count of 168",
-          "say": "Set $n=2$. Take $\\alpha$ containing only the empty set, and $\\beta$ containing the empty set and both singletons. The two singletons are separate components. There are two lower choices, four middle assignments and two upper choices, giving 16.",
-          "why": "Try another interval. Summing the contributions from all 20 possible intervals gives the four-variable count.",
-          "viz": true
-        }
-      ]
-    },
-    {
-      "title": "From four to nine",
-      "summary": "The real calculation uses seven-element families inside the same sum. Symmetry reduces the work and specialised hardware carries out the repeated component counts.",
-      "ref": "§§2–5, equations (10)–(11) and Table 2",
-      "parts": [
-        {
-          "text": "Permuting seven labels reduces the $2{,}414{,}682{,}040{,}998$ families to $490{,}013{,}148$ equivalence classes.",
-          "kind": "Algorithm",
-          "head": "Why the relative positions matter",
-          "say": "The families generated by the singletons $\\{1\\}$ and $\\{2\\}$ look alike after relabelling. Yet when compared with a fixed family, their labels can affect containment. The algorithm considers relative permutations and weights repeated copies so each distinct labelling counts once.",
-          "why": "There are 5,040 permutations of seven labels. Dividing by 5,040 without accounting for symmetries would give incorrect weights."
-        },
-        {
-          "text": "Duality pairs contributions with the same value. The remaining component counts run on programmable logic chips called FPGAs.",
-          "kind": "Algorithm",
-          "head": "Many small graph calculations",
-          "say": "The dual reverses the order of the families and swaps the roles of the outside intervals. The team avoids doing paired work twice, taking care with self-dual cases. Each chip runs many copies of the circuit for counting connected pieces.",
-          "why": "The computation can be divided into independent subtotals. The authors report about 47,000 FPGA hours on Noctua 2."
-        },
-        {
-          "text": "The sum gives a 42-digit answer for $D(9)$. Its value is 286386577668298411128469151667598498812366.",
+          "page": 1,
           "kind": "Result",
-          "head": "Checking the result",
-          "say": "The authors tested smaller known counts and compared sampled hardware outputs with CPU calculations. Their published data allow individual subtotals to be checked. Christian Jäkel independently obtained the same ninth number by a different method.",
-          "why": "The formula still applies to ten variables, but now its inner families need eight variables. The ninth result supplies no exact value for the tenth."
+          "head": "A 42-digit answer",
+          "text": "The proposed value of $D(9)$ is $286386577668298411128469151667598498812366$.",
+          "say": "This is a count of possible rules. A single rule answers 512 yes-or-no questions, one for each subset of nine things. The answers have to respect containment."
+        },
+        {
+          "page": 1,
+          "kind": "Method",
+          "head": "A custom counting circuit",
+          "text": "The team distributed the calculation over programmable chips on the Noctua 2 system in Paderborn.",
+          "say": "An FPGA is a chip whose logic can be wired up after manufacture. Here the team uses hundreds of copies of one small graph calculation on each chip.",
+          "viz": "cores"
+        },
+        {
+          "page": 1,
+          "kind": "Verification",
+          "head": "Two ways to check a sum",
+          "text": "The published intermediate data contain roughly 490 million separate contributions. Each can be computed again on ordinary processors, then the contributions can be added independently.",
+          "say": "Re-adding a column catches a faulty total. Rebuilding a row can also catch a faulty entry. Those checks answer different questions."
+        }
+      ]
+    },
+    {
+      "page": 1,
+      "title": "1. Introduction",
+      "summary": "Build the objects to count and learn how to switch between a Boolean function, a family of subsets and its outer boundary.",
+      "parts": [
+        {
+          "page": 1,
+          "kind": "Definition",
+          "head": "What one input looks like",
+          "text": "Let $A=\\{1,\\ldots,n\\}$ and let $\\mathcal P(A)$ be the family of all subsets of $A$.",
+          "say": "A bit records whether each element is present. With two elements, 00, 10, 01 and 11 describe the four possible inputs.",
+          "viz": "lattice"
+        },
+        {
+          "page": 1,
+          "kind": "Convention",
+          "head": "Which way is monotone?",
+          "text": "The paper represents a Boolean function by a downward-closed family of true sets. If $X$ is true, then so is each subset of $X$.",
+          "say": "If both switches together are allowed, turning off a switch must still be allowed. Complementing the input set switches between this convention and increasing functions, with no change to the count."
+        },
+        {
+          "page": 1,
+          "kind": "Notation",
+          "head": "A collection and its size",
+          "text": "Write $D_n$ for these functions and $D(n)=|D_n|$ for their number.",
+          "say": "A member of $D_2$ is one rule on four inputs. $D(2)$ is a single integer, six. Cycle through all six rules below.",
+          "viz": "lattice"
+        },
+        {
+          "page": 1,
+          "kind": "Symmetry",
+          "head": "Forget the names",
+          "text": "Permuting $A$ partitions $D_n$ into classes $\\mathcal R_n$ with count $R(n)$.",
+          "say": "With two labels the rule allowing only subsets of $\\{1\\}$ has a twin allowing only subsets of $\\{2\\}$. They become one class. The other four rules keep their own class.",
+          "viz": "orbit"
+        },
+        {
+          "page": 2,
+          "kind": "History",
+          "head": "Why each new input costs so much",
+          "text": "From Dedekind’s 1897 formulation to this computation, the known general methods have double-exponential running time. The previous frontier was $D(8)$.",
+          "say": "There are $2^n$ inputs, hence $2^{2^n}$ unrestricted truth tables. Monotonicity rules out most of them. Even choosing which middle-sized sets are maximal gives a formidable lower bound."
+        },
+        {
+          "page": 2,
+          "kind": "Table 1",
+          "head": "The labelled counts",
+          "text": "{{ $n$|$D(n)$|Attribution;;0|2|Dedekind, 1897;;1|3|Dedekind, 1897;;2|6|Dedekind, 1897;;3|20|Dedekind, 1897;;4|168|Dedekind, 1897;;5|7,581|Church, 1940;;6|7,828,354|Ward, 1946;;7|2,414,682,040,998|Church, 1965;;8|56,130,437,228,687,557,907,788|Wiedemann, 1991;;9|286,386,577,668,298,411,128,469,151,667,598,498,812,366|This computation, 2023}}",
+          "say": "At zero variables there is still one input, the empty set. It can receive either truth value. At four variables we will recover the table’s 168 directly from six smaller functions."
+        },
+        {
+          "page": 2,
+          "kind": "Table 2",
+          "head": "Counts after relabelling",
+          "text": "{{ $n$|$R(n)$;;0|2;;1|3;;2|5;;3|10;;4|30;;5|210;;6|16,353;;7|490,013,148;;8|1,392,195,548,889,993,358}}",
+          "say": "The seven-variable line uses Stephen and Yusun [3] and the next uses Pawelski [4]. The seven-variable row explains exactly why there are about 490 million subtotals.",
+          "viz": "orbit"
+        },
+        {
+          "page": 2,
+          "kind": "Definition",
+          "head": "Keep just the largest true sets",
+          "text": "The maximal members of a downward-closed family form an antichain. No two distinct members of the antichain contain one another.",
+          "say": "If two recorded sets were nested, the smaller one would fail maximality. Dropping it would lose no information."
+        },
+        {
+          "page": 2,
+          "kind": "Converse",
+          "head": "Recover every truth value",
+          "text": "Taking every subset of each antichain member produces the unique downward-closed family with those maximal members.",
+          "say": "Starting with $\\{\\{1\\},\\{2\\}\\}$ adds only the empty set. Conversely, in any finite nonempty family, starting at a true set and enlarging until forced to stop finds a maximal true set.",
+          "viz": "lattice"
+        },
+        {
+          "page": 3,
+          "kind": "Notation",
+          "head": "Membership has a special meaning",
+          "text": "For a boundary $\\alpha$, $X\\in\\alpha$ says that $\\alpha(Y)$ is true for every $Y\\subseteq X$ and $\\alpha(Z)$ is false for every $Z\\supsetneq X$.",
+          "say": "Writing $\\alpha=\\{X,Y,Z\\}$ lists the peaks. A lower point can have value true without appearing on the list."
+        },
+        {
+          "page": 3,
+          "kind": "Definition (1)",
+          "head": "Order the functions",
+          "text": "$$\\alpha\\le\\beta\\iff\\forall X\\subseteq A,\\quad \\alpha(X)\\Rightarrow\\beta(X).$$",
+          "say": "Containment is tested on the filled-in families. For example, the boundary $\\{\\{1\\}\\}$ lies below $\\{\\{1,2\\}\\}$ even though the two lists share no entry."
+        },
+        {
+          "page": 3,
+          "kind": "Equation (2)",
+          "head": "The extreme truth tables",
+          "text": "The resulting complete lattice has $\\bot(X)=\\mathrm{false}$ and $\\top(X)=\\mathrm{true}$ for every $X$.",
+          "say": "Arbitrary intersections and unions of downward-closed families are again downward closed. Hence each group of families has both a greatest lower bound and a least upper bound."
+        },
+        {
+          "page": 3,
+          "kind": "Equation (3)",
+          "head": "Two different empty objects",
+          "text": "In boundary notation $\\bot=\\varnothing$ and $\\top=\\{A\\}$.",
+          "say": "The antichain with one member $\\{\\varnothing\\}$ gives a third rule when $n\\ge1$. It accepts exactly the empty set, whereas the bottom accepts nothing."
+        },
+        {
+          "page": 3,
+          "kind": "Equation (4)",
+          "head": "An interval of choices",
+          "text": "$$[\\alpha,\\beta]=\\{\\chi\\in D_n:\\alpha\\le\\chi\\le\\beta\\}.$$",
+          "say": "Mark all sets required by the lower endpoint and ban every set outside the upper one. Complete the rest in ways that respect downward closure."
+        },
+        {
+          "page": 3,
+          "kind": "Equation (5)",
+          "head": "Join is OR",
+          "text": "$$(\\alpha\\vee\\beta)(X)=\\alpha(X)\\lor\\beta(X).$$",
+          "say": "In the filled-in picture take the union. When going back to maximal members, discard any that have been overtaken by a larger set."
+        },
+        {
+          "page": 3,
+          "kind": "Equation (6)",
+          "head": "Meet is AND",
+          "text": "$$(\\alpha\\wedge\\beta)(X)=\\alpha(X)\\land\\beta(X).$$",
+          "say": "The families generated by $\\{1\\}$ and $\\{2\\}$ have different peaks, but both contain the empty set. Their meet therefore has a single peak, the empty set."
+        },
+        {
+          "page": 3,
+          "kind": "Definition",
+          "head": "Connect peaks that cannot separate",
+          "text": "Given $\\alpha\\le\\beta$, keep the maximal true sets of $\\beta$ outside $\\alpha$. Link $X,Y$ if $\\alpha(X\\cap Y)$ is false. Write $C_{\\alpha,\\beta}$ for the number of connected components.",
+          "say": "The intersection is a shared obligation. Putting the two peaks on opposite sides would force their intersection into both families. Only intersections already inside $\\alpha$ can be shared.",
+          "viz": "connect"
+        },
+        {
+          "page": 3,
+          "kind": "Equations (7) and (8)",
+          "head": "Recover the middle pair",
+          "text": "Find all ordered pairs $(\\chi,\\upsilon)$ satisfying $$\\chi\\vee\\upsilon=\\beta,\\qquad \\chi\\wedge\\upsilon=\\alpha.$$",
+          "say": "The join tells us which inputs are accepted at least once. The meet says which are accepted twice. In the strip between them, each input must go to exactly one side."
+        },
+        {
+          "page": 3,
+          "kind": "Proof",
+          "head": "One choice per component",
+          "text": "Every path of links forces all its peaks to the same side. Conversely, assign each component to one side, close downward and include $\\alpha$ on both sides.",
+          "say": "A point outside $\\alpha$ cannot be forced by two differently assigned peaks. If it were, their intersection would also lie outside $\\alpha$ by downward closure, so the peaks would be linked.",
+          "viz": "connect"
+        },
+        {
+          "page": 3,
+          "kind": "Counting",
+          "head": "The P-coefficient",
+          "text": "There are $2^{C_{\\alpha,\\beta}}$ solutions [5, 6].",
+          "say": "Every component supplies an independent binary choice. When $\\alpha=\\beta$ there are no free components. The one pair is $(\\alpha,\\alpha)$, in agreement with $2^0=1$."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": "2. Method, theory",
+      "summary": "Two extra variables turn the counting problem into a sum over intervals. Then symmetries shrink the sum.",
+      "parts": [
+        {
+          "page": 3,
+          "kind": "Construction",
+          "head": "Why two variables disappear",
+          "text": "Fix the final two bits as $00,10,01,11$. The four slices on $n$ variables are $U,\\chi,\\upsilon,L$, where $L$ lies below both middle slices and $U$ above them.",
+          "say": "Deleting either extra element from an allowed set keeps it allowed. There is no containment rule between 10 and 01. Conversely these four inequalities suffice to glue the slices back together.",
+          "viz": "slices"
+        },
+        {
+          "page": 3,
+          "kind": "Derivation",
+          "head": "Choose the outer slices",
+          "text": "After fixing the middle meet $\\alpha$ and join $\\beta$, choose $L\\in[\\bot,\\alpha]$ and $U\\in[\\beta,\\top]$ independently.",
+          "say": "The lower slice has to fit inside both middle ones. The upper slice has to hold both. Fixing the endpoints means every possible lower choice works with every upper choice."
+        },
+        {
+          "page": 3,
+          "kind": "Formula (9)",
+          "head": "Sum over the intervals",
+          "text": "$$D(n+2)=\\sum_{\\alpha\\le\\beta\\text{ in }D_n}|[\\bot,\\alpha]|\\,2^{C_{\\alpha,\\beta}}\\,|[\\beta,\\top]|.$$",
+          "say": "With $n=2$, take only the empty set in $\\alpha$ and add both singletons in $\\beta$. Two lower choices, four middle assignments and two upper choices give 16. Work through all 20 intervals to recover 168.",
+          "why": "Every function has exactly one ordered set of slices, so no term counts it twice.",
+          "viz": "example"
+        },
+        {
+          "page": 4,
+          "kind": "Reduction",
+          "head": "Use one representative per class",
+          "text": "Let $D_\\alpha$ denote the number of distinct labellings of $\\alpha$. Lower interval size is unchanged by renaming. Fix one $\\alpha$ per class and multiply by $D_\\alpha$.",
+          "say": "Any renaming of the lower endpoint can be undone by applying the inverse renaming to the entire pair. This justifies fixing one side first."
+        },
+        {
+          "page": 4,
+          "kind": "Equation (10)",
+          "head": "The relative position still matters",
+          "text": "For class representatives define $$S_{\\alpha,\\beta}=\\frac{D_\\beta}{n!}\\sum_{\\substack{\\pi\\in S_n\\\\ \\alpha\\le\\pi\\beta}}2^{C_{\\alpha,\\pi\\beta}}.$$ Then $$D(n+2)=\\sum_\\alpha D_\\alpha|[\\bot,\\alpha]|\\sum_\\beta |[\\beta,\\top]|S_{\\alpha,\\beta}.$$",
+          "say": "Both outer indices range over class representatives. An incompatible upper class has inner weight zero. This is the paper’s nested sum split over two lines so the correction factor is visible."
+        },
+        {
+          "page": 4,
+          "kind": "Multiplicity",
+          "head": "Divide out the repeats",
+          "text": "In the list of $n!$ permutations, each distinct image of $\\beta$ occurs $n!/D_\\beta$ times.",
+          "say": "If a peak is one singleton on three labels, six permutations yield only three images. Exchanging the two unused labels changes nothing. The factor $3/6$ restores each image once.",
+          "viz": "orbit"
+        },
+        {
+          "page": 4,
+          "kind": "Work estimate",
+          "head": "How much work remains?",
+          "text": "For $n=7$ the paper estimates $4.59\\times10^{16}$ representative pairs and $1.148\\times10^{19}$ coefficient evaluations before the duality reduction.",
+          "say": "The pair count is smaller because a single representative comparison can lead to many relative placements."
+        },
+        {
+          "page": 4,
+          "kind": "Equation (11)",
+          "head": "Reverse the lattice",
+          "text": "With $\\bar\\alpha(X)=\\neg\\alpha(A\\setminus X)$, write $T(\\alpha,\\beta)$ for a summand of (9). Then $$T(\\alpha,\\beta)=T(\\bar\\beta,\\bar\\alpha).$$",
+          "say": "Duality interchanges lower and upper intervals. Taking duals of the two middle slices also swaps meet and join, giving an exact bijection between the two sets of middle pairs."
+        },
+        {
+          "page": 4,
+          "kind": "Footnote 1",
+          "head": "Do not halve a fixed point",
+          "text": "Paired terms need one computation. A self-dual pair, $\\beta=\\bar\\alpha$, must be retained once. The team reports $5.574\\times10^{18}$ remaining evaluations.",
+          "say": "These are reported work estimates. The final figure is close to half the earlier estimate. The justification for reusing a term is the identity, independent of those estimates."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": "3. Computing P-coefficients on FPGA",
+      "summary": "The repeated operation is to count components. The shape of one component controls how many steps a search needs.",
+      "parts": [
+        {
+          "page": 4,
+          "kind": "Implementation",
+          "head": "Why processors take different paths",
+          "text": "A traversal grows one connected region until it cannot expand, then restarts from an unvisited vertex. Different graphs take different numbers of iterations.",
+          "say": "A group of processor lanes executing one instruction together can spend time waiting for the slowest search. Boolean masks on custom hardware can update many vertices at once.",
+          "viz": "flood"
+        },
+        {
+          "page": 4,
+          "kind": "Circuit",
+          "head": "One operation in hardware",
+          "text": "The accelerated kernel uses Boolean operations. The optimisations in [7] give a reported mean of 4.061 iterations.",
+          "say": "One possible mask update marks all neighbours of marked vertices simultaneously. The actual circuit also has to pick a new start and detect completion."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": "4. Computation on Noctua 2",
+      "summary": "The paper now scales up from a single graph operation to an entire collection of independently checkable jobs.",
+      "parts": [
+        {
+          "page": 4,
+          "kind": "Hardware",
+          "head": "Choose a target",
+          "text": "The accelerator runs on Intel Stratix 10 GX 2800 cards at Paderborn.",
+          "say": "An FPGA can carry many physical copies of the same circuit. Each one can work on a different input graph."
+        },
+        {
+          "page": 5,
+          "kind": "Figure 1",
+          "head": "Three components",
+          "text": "The graph in the first figure splits into three connected pieces.",
+          "say": "Try a smaller graph with the same component count. Trace a chain of edges even where its endpoints are not adjacent. Three independent binary choices give eight assignments.",
+          "viz": "flood"
+        },
+        {
+          "page": 5,
+          "kind": "Throughput",
+          "head": "From cycles to completed graphs",
+          "text": "A chip holds 300 cores clocked at 450 MHz, delivering about 33 billion component counts per second.",
+          "say": "Divide $300\\times450$ million by the mean 4.061 iterations to estimate 33.24 billion completions per second. Clock ticks and completed answers have different units.",
+          "viz": "cores"
+        },
+        {
+          "page": 5,
+          "kind": "Timing",
+          "head": "Machine hours and elapsed time",
+          "text": "A chip processes about 5.2 representatives $\\alpha$ each second. The run used roughly 47,000 FPGA hours across about three months.",
+          "say": "Twenty chips each busy for one hour supply twenty chip-hours. The elapsed time depends on how many are available together and how much time is spent feeding them."
+        },
+        {
+          "page": 5,
+          "kind": "Partition",
+          "head": "Splitting the outer sum",
+          "text": "The roughly 490 million top records are assigned to jobs. The paper describes about 15,000 batches of 30,000 tops.",
+          "say": "Those round figures multiply to 450 million. They describe scale, not an exact accounting of every job. Table 2 gives the exact number of representative records."
+        },
+        {
+          "page": 5,
+          "kind": "Transfer",
+          "head": "Move one buffer at a time",
+          "text": "A top has an average buffer of about 46 million bottom records. The host sends these to the chip over PCIe.",
+          "say": "Here “top” denotes the outer loop’s $\\alpha$, even though $\\alpha$ is the lower end of the interval in (9). “Bottom” is the candidate $\\beta$."
+        },
+        {
+          "page": 5,
+          "kind": "Computation",
+          "head": "Generate the permutations on the chip",
+          "text": "For each bottom, evaluate the $7!=5040$ relative permutations and return one aggregate result to the output buffer.",
+          "say": "Making the permutations locally saves repeatedly transferring the same underlying record. Eligibility still depends on $\\alpha\\le\\pi\\beta$."
+        },
+        {
+          "page": 5,
+          "kind": "Data and footnote 2",
+          "head": "An audit can start with one row",
+          "text": "Each top produces one subtotal. The reported time to recompute a single top on 128 AMD EPYC cores is 10 to 200 seconds.",
+          "say": "The number of eligible relative placements varies. That is why checking one record does not have a fixed cost."
+        },
+        {
+          "page": 6,
+          "kind": "Figure 2",
+          "head": "Inside a counting core",
+          "text": "The second diagram follows the logic that counts components and reports the result.",
+          "say": "In this simplified model a seed starts a component, expansion marks reachable vertices and a restart increments the count. The operation finishes when no unmarked vertices remain.",
+          "viz": "flood"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "5. Correctness",
+      "summary": "Separate errors in the mathematical method, the circuit, the transfer of records and the final addition. A check can be strong against one and weak against another.",
+      "parts": [
+        {
+          "page": 6,
+          "kind": "Regression test",
+          "head": "Count the smaller cases again",
+          "text": "The generic code recovers $D(3)$ through $D(8)$. The specialised nine-variable circuit was also compared with CPU outputs on a sample.",
+          "say": "The first check exercises the common code. The second reaches the specialised circuit, though only for the sampled inputs."
+        },
+        {
+          "page": 6,
+          "kind": "Congruence",
+          "head": "A remainder of six",
+          "text": "Pawelski and Szepietowski [8] give $D(9)\\equiv6\\pmod{210}$. The answer passes.",
+          "say": "Dropping a contribution divisible by 210 leaves the remainder unchanged. The authors used this check partly to guard against overflow in 128-bit and 192-bit arithmetic. A congruence alone cannot rule out every error.",
+          "viz": "modulus"
+        },
+        {
+          "page": 6,
+          "kind": "Transfer fault",
+          "head": "A missing block",
+          "text": "The team detected occasional incorrect copies of entire 4K pages during transfers to the host. About 2,300 top records were affected.",
+          "say": "A flawless graph calculation can still give a wrong total if the host adds stale output. The unit of corruption here was a block of records."
+        },
+        {
+          "page": 6,
+          "kind": "Independent count",
+          "head": "Send an extra quantity",
+          "text": "Each buffer also reports how many permutations passed the containment test. The appropriately weighted aggregate should recover $D(8)$.",
+          "say": "A comparable pair of seven-variable families gives the two nested slices of a function on eight variables. This checks how many terms entered the computation, separately from their weights."
+        },
+        {
+          "page": 6,
+          "kind": "Estimate and footnote 3",
+          "head": "How large should the answer be?",
+          "text": "Korshunov’s approximation gives about $1.15\\times10^{41}$. The computed value is about $2.86\\times10^{41}$.",
+          "say": "The ratio is about 2.49. The authors recall estimates high by about a factor of two at three and five variables and 10% at seven. This is a scale check only."
+        },
+        {
+          "page": 7,
+          "kind": "Figure 3",
+          "head": "Read the layout",
+          "text": "The chip layout shows the repeated hardware that supplies the parallelism.",
+          "say": "The illustration here counts each group as 30 cores. The source figure shows physical placement. Our schematic explains the arithmetic of replication.",
+          "viz": "cores"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "6. Remaining potential source of errors",
+      "summary": "A repeatable programming error and a one-off bit change require different tests.",
+      "parts": [
+        {
+          "page": 7,
+          "kind": "Failure mode",
+          "head": "A transient bit change",
+          "text": "A single event upset could change a bit during computation or on its way from chip memory to system memory.",
+          "say": "A single high-order bit can have an enormous numerical effect. Repeating the computation under the same program may detect a transient fault."
+        },
+        {
+          "page": 7,
+          "kind": "Model",
+          "head": "Convert an illustrative rate",
+          "text": "For an example rate of 5,000 events per billion chip-hours, the mean over the run is $$\\lambda=47000\\cdot5000/10^9=0.235.$$",
+          "say": "The team lacked a measured rate for this particular setup. Treat the rate as an assumption for the calculation."
+        },
+        {
+          "page": 7,
+          "kind": "Probability",
+          "head": "At least one event",
+          "text": "A Poisson model gives $\\Pr(N\\ge1)=1-e^{-0.235}\\approx0.2094$.",
+          "say": "Subtract the probability of zero hits from one. This is the probability of at least one event in the example model. It does not give the probability of an incorrect answer.",
+          "viz": "risk"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "7. Conclusion",
+      "summary": "Rechecking each subtotal would reveal where a mismatch occurred, even if two errors happened to cancel in the total.",
+      "parts": [
+        {
+          "page": 7,
+          "kind": "Replication",
+          "head": "Resolve disagreements",
+          "text": "The authors began a second computation. A third evaluation was planned for any subtotal on which the first two runs disagreed.",
+          "say": "A majority vote helps when faults happen independently. A systematic bug could recur every time, which makes the independent calculation in the next section particularly valuable."
+        },
+        {
+          "page": 8,
+          "kind": "Record",
+          "head": "When was the first value obtained?",
+          "text": "The authors date the Noctua 2 result to 8 March 2023. The recorded source revision begins with 1cf7b019 in VonTum/Dedekind.",
+          "say": "A time-stamped revision lets another researcher locate the exact code associated with a reported computation."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "title": "8. Note",
+      "summary": "The note was added after a second team made its answer public. It changes the evidence available since the original abstract.",
+      "parts": [
+        {
+          "page": 8,
+          "kind": "Independent result",
+          "head": "A second calculation agrees",
+          "text": "The authors report that Christian Jäkel’s 4 April preprint [9] gives the identical ninth number.",
+          "say": "This explains why the abstract sounds tentative while this closing note is confident. Both concern nine variables. The tenth number remains a different problem."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "title": "References",
+      "summary": "The bibliography separates historical counts, the combinatorial identity, its implementation and independent tests.",
+      "parts": [
+        {
+          "page": 8,
+          "kind": "References [1–2]",
+          "head": "Starting values",
+          "text": "Dedekind (1897) introduced the problem. Wiedemann (1991) computed the eighth value.",
+          "say": "The latter quantity reappears as the validity check for the permutation stream."
+        },
+        {
+          "page": 8,
+          "kind": "References [3–4]",
+          "head": "Counts up to symmetry",
+          "text": "Stephen and Yusun (2014) and Pawelski (2021) supplied class counts used in Table 2.",
+          "say": "These records count orbits. Their sizes determine how many distinct representative rows a calculation needs."
+        },
+        {
+          "page": 8,
+          "kind": "References [5–7]",
+          "head": "From identity to machine",
+          "text": "De Causmaecker and De Wannemacker (2014), with Yellen in the later 2016 work, developed the interval methods. Van Hirtum’s 2021 thesis worked out the implementation.",
+          "say": "These are the places to follow the combinatorial coefficient, the symmetry reduction and the details of the circuit, respectively."
+        },
+        {
+          "page": 8,
+          "kind": "References [8–9]",
+          "head": "Two independent checks",
+          "text": "Pawelski and Szepietowski studied divisibility. Jäkel computed $D(9)$ independently in 2023.",
+          "say": "One source checks a residue. The other supplies all 42 digits for comparison."
         }
       ]
     }
   ],
-  "related": [
-    [
-      "Author version · numbering in the guide",
-      "https://arxiv.org/pdf/2304.03039"
-    ]
-  ]
+  "redirect": {
+    "s3-3": "r3-3"
+  }
 }

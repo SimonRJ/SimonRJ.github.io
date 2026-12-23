@@ -99,7 +99,20 @@ def check_guide(p, urls):
     ids = re.findall(r' data-r="([^"]+)"',html)
     check(config['id']==slug and ids==list(config['x']), pid + ': missing explanation')
     check(all(item[2] in ids for item in config['glossary']), pid + ': glossary link')
-    check(any(item.get('viz') for item in config['x'].values()), pid + ': no interactive example')
+    page_set = list(range(1, guide['pages']+1))
+    bodies = [part for section in guide['sections'] for part in section['parts']]
+    folios = [part['page'] for part in bodies]
+    check(folios == sorted(folios) and sorted(set(folios)) == page_set, pid + ': source page missing or out of order')
+    check([int(s) for s in config['pages']] == page_set, pid + ': incomplete page menu')
+    check(all(config['x'][key]['page'] == int(n) for n,key in config['pages'].items()),
+          pid + ': menu target on wrong page')
+    check(all(step.get('head') and step.get('say') for step in config['x'].values()), pid + ': empty annotation')
+    check(config['pdf'] == guide['pdf'] and guide['pdf'].startswith('https://'), pid + ': invalid PDF source')
+    check(set(config['redirect'].values()) <= set(ids), pid + ': broken bookmark')
+    check('example' in config['figures'] and set(config['figures']) - {'example'} ==
+          set(re.findall(r' data-plate="([^"]+)"',html)), pid + ': illustration list differs from paper')
+    check('papers/'+slug+'-viz.js?' in html and (ROOT/'assets/papers'/(slug+'-viz.js')).is_file(),
+          pid + ': missing animations')
     check('papers/'+slug+'-demo.js?' in html and (ROOT/'assets/papers'/(slug+'-demo.js')).is_file(),
           pid + ': missing demo script')
 
@@ -181,7 +194,7 @@ def check_math(problems):
     program = r"""
     const katex = require('./assets/katex/katex.min.js');
     const problems = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-    let total = 0;
+    let total = 0, pictures = 0, frames = 0;
     for (const [id, problem] of Object.entries(problems)) {
       function render(value) {
         if (value && typeof value === 'object') return Object.values(value).forEach(render);
@@ -200,13 +213,35 @@ def check_math(problems):
       if (problem.slots.some(s => s.guide)) {
         const guide = JSON.parse(require('fs').readFileSync('problems/guides/'+id.toLowerCase()+'.json','utf8'));
         render(guide);
+        global.window = {};
+        require('./assets/papers/'+id.toLowerCase()+'-viz.js');
+        const scenes = window.paperScenes;
+        const used = new Set(guide.sections.flatMap(s=>s.parts.map(p=>p.viz)).filter(v=>v && v!=='example'));
+        const check = (ok, why) => { if(!ok) throw Error(id+' '+why) };
+        check(used.size === Object.keys(scenes).length, 'figure count mismatch');
+        for (const key of used) {
+          const scene = scenes[key];
+          check(scene && scene.title && Number.isInteger(scene.last) && scene.last>0,key+' missing or empty');
+          pictures++;
+          for(let i=0; i<=scene.last; i++) {
+            let elements = 0;
+            const draw=(...args)=>{
+              elements++;
+              check(args.every(v=>v!==undefined && (typeof v!=='number'||Number.isFinite(v)) &&
+                !/NaN|undefined|Infinity/.test(String(v))),key+' invalid drawing argument '+i);
+            };
+            const caption=scene.draw(i,{line:draw,arrow:draw,circle:draw,text:draw,rect:draw,path:draw});
+            check(elements && caption && !/NaN|undefined|Infinity/.test(caption),key+' bad frame '+i);
+            frames++;
+          }
+        }
         for (const [term] of guide.gloss) {
           katex.renderToString(term,{throwOnError:true,strict:'ignore'});
           total++;
         }
       }
     }
-    console.log(total, 'formulae rendered');
+    console.log(total, 'formulae rendered,', pictures, 'animations and', frames, 'frames checked');
     if (!total) process.exitCode = 1;
     """
     result = subprocess.run(["node", "-e", program], cwd=ROOT, input=json.dumps(problems), text=True)

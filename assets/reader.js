@@ -42,8 +42,14 @@ regions.forEach(function (el) {
  el.setAttribute('aria-label', (x ? x.kind + ': ' : '') + el.textContent.replace(/\s+/g, ' ').trim().slice(0, 80));
 });
 function parentOf(el) { var p = el.parentElement && el.parentElement.closest('[data-r]'); return p || null; }
-function childrenOf(el) { return regions.filter(function (r) { return parentOf(r) === el; }); }
+function childrenOf(el) { return childMap.get(el) || []; }
 function idOf(el) { return el.getAttribute('data-r'); }
+var childMap = new Map();
+regions.forEach(function (r) {
+ var parent = parentOf(r);
+ if (!childMap.has(parent)) childMap.set(parent, []);
+ childMap.get(parent).push(r);
+});
 var walk = regions.filter(function (r) { return !/^ref\d/.test(idOf(r)) && X[idOf(r)]; });
 
 var visited = {};
@@ -56,6 +62,23 @@ function progress() {
  $('#ptext').textContent = n + ' of ' + walk.length + ' parts explored';
 }
 
+// WebKit limits history changes during rapid keyboard navigation. Always
+// update the selected step immediately and coalesce only the URL writes.
+var hashTimer, lastHashWrite = -Infinity;
+function rememberHash(id) {
+ clearTimeout(hashTimer);
+ if (location.hash.slice(1) === id) return;
+ function commit() {
+  if (!current || idOf(current) !== id) return;
+  try { history.replaceState(null, '', '#' + id); }
+  catch (err) { if (err.name !== 'SecurityError') throw err; }
+  lastHashWrite = performance.now();
+ }
+ var delay = 350 - (performance.now() - lastHashWrite);
+ if (delay > 0) hashTimer = setTimeout(commit, delay);
+ else commit();
+}
+
 function select(el, scroll) {
  if (!el) return;
  if (current) current.classList.remove('sel');
@@ -63,12 +86,12 @@ function select(el, scroll) {
  var id = idOf(el);
  visited[id] = 1; store('reader-' + P.id, Object.keys(visited)); progress();
  render(el);
- if (scroll) {
+ if (scroll && !sheet.hidden) {
   var r = el.getBoundingClientRect(), vh = innerHeight * (narrow() ? 0.45 : 1);
-  if (r.top < 70 || r.bottom > vh) el.scrollIntoView({ block: narrow() ? 'start' : 'center', behavior: reduce ? 'auto' : 'smooth' });
+  if (r.top < 70 || r.bottom > vh) el.scrollIntoView({ block: narrow() || r.height > vh * .8 ? 'start' : 'center', behavior: reduce ? 'auto' : 'smooth' });
  }
  $$('#roadmap button').forEach(function (b) { b.setAttribute('aria-current', within(el, b.dataset.go) ? 'step' : 'false'); });
- if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+ rememberHash(id);
 }
 function within(el, id) { var t = byId[id]; return t && (t === el || t.contains(el)); }
 function narrow() { return innerWidth < 960; }
@@ -101,6 +124,7 @@ function render(el) {
  if (x.viz && VIZ[x.viz]) { var v = $('#viz'); VIZ[x.viz](v); math(v); }
  doc.body.classList.add('has-sel');
  doc.body.classList.remove('sheet-min');
+ if (typeof P.selected === 'function') P.selected(id, i, walk.length);
  $('#panel').scrollTop = 0;
 }
 function stripTags(s) { return s.replace(/<[^>]+>/g, ''); }

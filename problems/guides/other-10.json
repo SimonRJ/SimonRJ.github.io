@@ -3,153 +3,1091 @@
   "by": "Stéphane Legendre · arXiv preprint · 2013",
   "href": "https://arxiv.org/pdf/1302.2025",
   "intro": "A strip of four stamps has 24 possible orders, but only 16 can be folded. Trace the creases, cut the search into equal groups and see what that tells us about longer strips.",
-  "scope": "Find the forbidden crossing and see why the strip count is a multiple of its length.",
+  "scope": "Explore the folds, meanders, symmetry classes and enumeration tables.",
   "gloss": [
+    [
+      "b(n)",
+      "Number of distinct shapes of a strip of n blank stamps.",
+      "r2-4"
+    ],
+    [
+      "h_i",
+      "Position of stamp i measured from the top, starting at one.",
+      "r3-4"
+    ],
+    [
+      "R_n",
+      "Legal orders with stamp 1 at the top.",
+      "r3-8"
+    ],
+    [
+      "r",
+      "The map that reverses the list of layers. The count r(n) is a different use of the same letter.",
+      "r4-2"
+    ],
+    [
+      "c",
+      "The map that replaces each label j by n+1−j.",
+      "r4-3"
+    ],
+    [
+      "z(n)",
+      "Number of labelled folds fixed by the reverse-complement.",
+      "r4-9"
+    ],
+    [
+      "k(p)",
+      "Number of symmetric blank shapes with 2p+1 stamps, with a single initial shape at p=0.",
+      "r4-12"
+    ],
+    [
+      "t^o(n),t^i(n)",
+      "Labelled fold counts according to whether the final leaf points out or in.",
+      "r5-2"
+    ],
+    [
+      "t^{io}(n)",
+      "Count with stamp 1 pointing in and stamp n pointing out. The two letters always follow this order.",
+      "r5-14"
+    ],
+    [
+      "m(n)",
+      "Number of oriented open meanders crossing a straight road n times.",
+      "r6-1"
+    ],
+    [
+      "M(n)",
+      "Number of closed meanders through 2n bridges.",
+      "r6-4"
+    ],
+    [
+      "r^o(n)",
+      "Count with stamp 1 on top and stamp n pointing out.",
+      "r6-10"
+    ],
+    [
+      "a(n)",
+      "Number of meander shapes with n bridges.",
+      "r7-2"
+    ],
+    [
+      "k^o(p)",
+      "Symmetric blank shapes with 2p+1 leaves and both tips outside.",
+      "r7-3"
+    ],
+    [
+      "q(n)",
+      "Number of oriented meanders fixed by the reverse-complement.",
+      "r7-7"
+    ],
     [
       "n",
       "Number of stamps in the strip",
-      "s1-1"
+      "r1-1"
     ],
     [
       "T_n",
       "Set of legal labelled stacks",
-      "s1-1"
+      "r3-1"
     ],
     [
       "t(n)",
       "Number of legal labelled stacks",
-      "s3-2"
+      "r2-2"
     ],
     [
       "r(n)",
       "Legal stacks with stamp 1 on top",
-      "s3-2"
+      "r2-8"
     ],
     [
       "C",
       "Move the top stamp to the bottom",
-      "s3-1"
+      "r3-7"
     ],
     [
       "\\lambda",
       "Exponential growth rate for strips",
-      "s4-3"
+      "r8-7"
     ]
   ],
+  "pdf": "https://arxiv.org/pdf/1302.2025",
+  "edition": "arXiv 1302.2025v1",
+  "pages": 18,
+  "related": [],
   "sections": [
     {
-      "title": "From strip to stack",
-      "summary": "Legendre studies several different counting conventions. Here every stamp has a number, so the order of the layers matters.",
-      "ref": "§2 · Figure 1",
+      "page": 1,
+      "title": "Abstract",
+      "summary": "Legendre uses one family of permutations to compare several different questions about folding strips and drawing curves.",
       "parts": [
         {
+          "page": 1,
+          "kind": "Question",
+          "head": "What exactly are we counting?",
+          "text": "A strip of $n$ joined stamps folds down to one stack. The number of outcomes depends on whether the stamps are distinguishable and which reflections count as different.",
+          "say": "With four numbered stamps there are 16 possible stacks. Rub out the numbers and identify reflections, and only five shapes remain.",
+          "viz": "shapes"
+        },
+        {
+          "page": 1,
+          "kind": "Method",
+          "head": "From folds to rivers",
+          "text": "The paper groups stacks by symmetry, distinguishes the two loose ends, then counts curves crossing a line by selecting particular stacks.",
+          "say": "Imagine each stamp as a short stretch of river crossing a road. A loose end trapped behind an earlier bend cannot connect to the outside world.",
+          "viz": "river"
+        },
+        {
+          "page": 1,
+          "kind": "Results",
+          "head": "Exact counts and observed growth",
+          "text": "Relations between these counts extend the tables of symmetric shapes and allow their growth to be compared.",
+          "say": "Some formulas come from exact pairings of objects. A curve fitted to a sequence of counts has a different status, as Section 7 explains."
+        }
+      ]
+    },
+    {
+      "page": 1,
+      "title": "1. Introduction",
+      "summary": "The early counts, geometric interpretation and later algorithms explain why several sequences occur together.",
+      "parts": [
+        {
+          "page": 1,
+          "kind": "History",
+          "head": "An old question",
+          "text": "Lucas [14] recorded a question attributed to Lemoine in 1891. When Legendre wrote this paper, no closed expression counted the foldings of a strip of arbitrary length.",
+          "say": "A computer can list each legal order for a small strip. A formula that predicts the count for every length would answer a stronger question."
+        },
+        {
+          "page": 1,
+          "kind": "History",
+          "head": "Numbering the stamps",
+          "text": "Sainte-Laguë [18] reduced the search and tabulated the labelled count $t(n)$ through $n=10$. Touchard [23] explored the problem in 1950.",
+          "say": "Labels tell the two ends apart. They also allow the search to keep one stamp on top and recover the missing orders by rotation.",
+          "viz": "orbit"
+        },
+        {
+          "page": 1,
+          "kind": "Computation",
+          "head": "Search one branch at a time",
+          "text": "In 1968 Lunnon [15] obtained $t(n)/(2n)$ through $n=24$ by exhaustive backtracking. He suggested a growth rate of $3.5$.",
+          "say": "A branch that already contains crossing creases cannot be fixed by inserting extra stamps. Backtracking abandons it early. The divisor $2n$ will come from two symmetries."
+        },
+        {
+          "page": 1,
+          "kind": "History",
+          "head": "The circle viewpoint",
+          "text": "Koehler [10] used noncrossing chord configurations related to Catalan numbers and computed $b(n)$ up to $n=16$.",
+          "say": "On one side of a stack the crease endpoints can be paired without crossings. The challenge is to fit both sides into a single strip."
+        },
+        {
+          "page": 1,
+          "kind": "Example",
+          "head": "Five shapes fit on a cover",
+          "text": "The five shapes at $n=4$ appeared on Sloane’s handbook [20]. Later sequence collections [21, 22] preserve many related counts.",
+          "say": "The number 5 counts shapes after labels disappear. The number 4 in the first column of Figure 1 counts orders with leaf 1 on top. Those rules answer different questions.",
+          "viz": "shapes"
+        },
+        {
+          "page": 2,
+          "kind": "Connection",
+          "head": "Mazes",
+          "text": "Phillips [17] relates blank stamp shapes to simple alternating transit mazes, including the ancient Cretan pattern.",
+          "say": "Trace the single route through such a maze. Each bend joins two passages without crossing another connection on the same side."
+        },
+        {
+          "page": 2,
+          "kind": "History",
+          "head": "Curves and computation",
+          "text": "Arnold [2] introduced meanders in geometry. Lando and Zvonkin [11, 12] and later authors [5–7, 1] developed the subject.",
+          "say": "A curve can cross a straight line many times without crossing itself. Listing the crossings in order gives a permutation, just as a stack does.",
+          "viz": "river"
+        },
+        {
+          "page": 2,
+          "kind": "Method",
+          "head": "Count without listing every object",
+          "text": "Jensen’s transfer method [7] extended $r(n)=t(n)/n$ through 45. Sawada and Li [19] studied generation algorithms for several related families.",
+          "say": "Different unfinished drawings can have the same connections at their boundary. A counting method can combine such states and retain their multiplicities."
+        },
+        {
+          "page": 2,
+          "kind": "Programme",
+          "head": "Why start with folds?",
+          "text": "This treatment returns to folding as the larger family. Restrictions on the two endpoints will recover the meanders and the corresponding shapes.",
+          "say": "First decide whether a permutation can be folded. Test the endpoint conditions afterwards. This separates a local crossing obstruction from the orientation of the whole curve."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": "2. Labelled stamps",
+      "summary": "A cyclic symmetry reduces the enumeration. The crossing criterion tells us why the symmetry preserves legality.",
+      "parts": [
+        {
+          "page": 2,
           "kind": "Definition",
-          "text": "Number the $n$ stamps in order along the strip. A finished fold gives a list of labels read from top to bottom. Write $T_n$ for the set of allowed lists.",
-          "head": "What does 1243 mean?",
-          "say": "Stamp 1 lies on top of stamp 2, then comes stamp 4, with stamp 3 at the bottom. Stamps 2 and 3 still share a crease even though stamp 4 sits between them.",
-          "why": "The original neighbours tell us where creases have to go. The list tells us how far they must reach."
+          "head": "Read the layers",
+          "text": "Number stamps in strip order from 1 to $n$. Read labels from top to bottom to obtain a permutation in $S_n$. The legal ones form $T_n$, with $t(n)=|T_n|$.",
+          "say": "For 1243, stamp 4 lies between 2 and 3 in the stack. Stamps 2 and 3 must still connect because they are neighbours on the original strip."
         },
         {
+          "page": 2,
           "kind": "Convention",
-          "text": "Count the same layer order once, even if different moves can produce it.",
-          "head": "Which changes matter?",
-          "say": "Looking at the stack from the other side swaps the left and right edges. The order stays the same. Turning it upside down reverses the list and gives a different labelled stack when there is more than one stamp.",
-          "why": "The convention separates this count from the number of ways of folding blank stamps."
+          "head": "Which reflections count?",
+          "text": "A left–right reflection does not alter this list. The model counts the finished stack once, independently of the sequence of folding moves.",
+          "say": "Draw all creases 1–2 on the right by convention. Turning the whole picture upside down instead reverses the order and ordinarily changes the labelled outcome."
         },
         {
+          "page": 2,
+          "kind": "Example",
+          "head": "Why 1324 fails",
+          "text": "The order 1324 forces the join from 1 to 2 to cross the join from 3 to 4.",
+          "say": "Both joins lie on the right. One endpoint of the second join is inside the first arc and the other outside. Try 1432 to see that nesting works.",
+          "viz": "example"
+        },
+        {
+          "page": 2,
+          "kind": "Lemma 2.1",
+          "head": "Koehler’s crossing criterion",
+          "text": "For two joins $i,i+1$ and $j,j+1$ with $i,j$ of the same parity, their endpoints must never alternate in circular order. This condition is also sufficient.",
+          "say": "Write $h_i$ for position, so the forbidden pattern in the lemma reads $h_i\\lt h_j\\lt h_{i+1}\\lt h_{j+1}$ around the circle. Look for alternating pairs regardless of where you start reading the four positions.",
+          "viz": "crossing"
+        },
+        {
+          "page": 2,
+          "kind": "Proof",
+          "head": "The parity rule",
+          "text": "The join from $2i-1$ to $2i$ lies on the right, and that from $2i$ to $2i+1$ on the left.",
+          "say": "The strip runs back across each successive stamp. If one join lies at its right edge, the next must start at the left edge. Induction alternates the sides all the way down."
+        },
+        {
+          "page": 2,
+          "kind": "Proof",
+          "head": "Why the test suffices",
+          "text": "On each side, nonalternating pairs of endpoints determine intervals that are either disjoint or nested. They can be joined without intersection.",
+          "say": "Draw the smallest arcs close to the stack. Draw a larger enclosing arc farther out. Doing this separately on each side produces every required crease.",
+          "viz": "crossing"
+        },
+        {
+          "page": 2,
+          "kind": "Proposition 2.2",
+          "head": "Sainte-Laguë’s rotation",
+          "text": "The map $C$ transfers the first entry of a stack to the end. It partitions $T_n$ into classes of $n$ stacks each.",
+          "say": "Imagine cutting a circular list in a different place. Four endpoints keep the same cyclic order, so the crossing test cannot change.",
+          "viz": "orbit"
+        },
+        {
+          "page": 3,
+          "kind": "Equation (2.1)",
+          "head": "One representative per class",
+          "text": "Each class meets $R_n$ exactly once. Writing $r(n)=|R_n|$ gives $$t(n)=n\\,r(n).$$",
+          "say": "Each stamp is on top exactly once in one full turn. No earlier return is possible since the labels are all different. This explains both the factor $n$ and the choice of stamp 1.",
+          "viz": "orbit"
+        },
+        {
+          "page": 3,
+          "kind": "Figure 1",
+          "head": "All four-stamp stacks",
+          "text": "{{Start|One turn|Two turns|Three turns;;1234|2341|3412|4123;;1243|2431|4312|3124;;1432|4321|3214|2143;;1342|3421|4213|2134}}",
+          "say": "Each row is one orbit. Reading the first column gives $r(4)=4$. Multiplying by four gives 16 of the 24 permutations.",
+          "viz": "orbit"
+        },
+        {
+          "page": 3,
           "kind": "Observation",
-          "text": "The crease joining stamps $i$ and $i+1$ lies on one side for odd $i$ and the opposite side for even $i$.",
-          "head": "Follow the strip",
-          "say": "Start by drawing the link from 1 to 2 on the right. The strip runs back across stamp 2, so the next crease lies on the left. Continuing gives right, left, right and so on.",
-          "why": "Only links on the same side can obstruct each other."
+          "head": "Crossed stacks stay crossed",
+          "text": "The complement $S_n\\setminus T_n$ is also closed under $C$.",
+          "say": "If a rotation fixed a crossing, rotating that legal stack back again would create a crossing. The same circular test rules this out.",
+          "viz": "example"
+        },
+        {
+          "page": 3,
+          "kind": "Algorithm",
+          "head": "Begin the tree",
+          "text": "The root at level one is 1. Level $n$ consists of the $r(n)$ members of $R_n$.",
+          "say": "Fixing the top stamp removes precisely the duplicates caused by rotation. It does not force the other stamps to be in numerical order.",
+          "viz": "tree"
+        },
+        {
+          "page": 3,
+          "kind": "Construction",
+          "head": "Insert the next leaf",
+          "text": "Attach $n+1$ to $n$ and insert the new layer into each legal gap below stamp 1, including the bottom gap.",
+          "say": "Deleting $n+1$ from a child recovers exactly one parent, so the branches cannot produce the same order twice. Only the new crease can introduce a crossing.",
+          "viz": "tree"
+        },
+        {
+          "page": 3,
+          "kind": "Symmetry",
+          "head": "Reverse everything below 1",
+          "text": "If $1ab\\cdots yz$ is legal, so is $1zy\\cdots ba$.",
+          "say": "Reverse the entire stack and rotate the bottom 1 back to the top. These operations preserve legality and interchange the relative order of 2 and 3."
+        },
+        {
+          "page": 4,
+          "kind": "Figure 2",
+          "head": "The two matching subtrees",
+          "text": "The levels for $n=1,2,3,4,5$ have $1,1,2,4,10$ nodes. Below level two each left-hand node has a right-hand partner.",
+          "say": "At level four, 1234 pairs with 1432 and 1243 pairs with 1342. Removing the largest label commutes with this pairing, so the branches match as well.",
+          "viz": "tree"
+        },
+        {
+          "page": 4,
+          "kind": "Consequence",
+          "head": "A second factor of two",
+          "text": "For $n\\gt2$ no tail of distinct labels of length at least two equals its reversal. Thus $r(n)$ is even.",
+          "say": "The labels 2 and 3 cannot both come before one another. This gives $2n\\mid t(n)$ and explains Lunnon’s normalisation."
+        },
+        {
+          "page": 4,
+          "kind": "Algorithm",
+          "head": "Lunnon’s depth-first search",
+          "text": "Search only the branch with 2 preceding 3, trying all legal insertion gaps before backtracking to the previous level.",
+          "say": "For four stamps only 1234 and 1243 remain on this side. Their partners and rotations recover all 16 labelled foldings."
         }
       ]
     },
     {
-      "title": "The crossing test",
-      "summary": "Koehler’s criterion decides whether a proposed stack works by comparing pairs of creases.",
-      "ref": "§2 · Lemma 2.1",
+      "page": 4,
+      "title": "3. Blank stamps",
+      "summary": "Erase labels and identify reflections. Symmetric shapes must be counted differently from generic ones.",
       "parts": [
         {
-          "kind": "Proof step",
-          "text": "On either side of the stack, the two ends of one crease must never alternate with the two ends of another.",
-          "head": "Compare two pairs",
-          "say": "If their ends occur in the order A, B, A, B, the first arc encloses one end of the second but leaves its other end outside. Drawing both in the same half-plane forces a crossing.",
-          "why": "A paper strip cannot pass through itself."
+          "page": 4,
+          "kind": "Definition",
+          "head": "What survives erasing labels?",
+          "text": "A shape retains the connected path through the layers. Starting from either loose end restores a strip labelling. Reading the stack from the other side reverses its order.",
+          "say": "The two choices are independent unless the shape has a symmetry. The top-stamp condition used for $R_n$ does not represent shapes whose two ends are both internal."
         },
         {
+          "page": 4,
+          "kind": "Definition",
+          "head": "Reverse the stack",
+          "text": "For a list $f$, put $f^r(i)=f(n+1-i)$. This is top–bottom reflection.",
+          "say": "The first label becomes the last. Thus 1243 becomes 3421. The labels themselves have not changed.",
+          "viz": "symmetry"
+        },
+        {
+          "page": 4,
+          "kind": "Definition",
+          "head": "Trace from the other end",
+          "text": "The complement is $f^c(i)=n+1-f(i)$. It reverses the order of numbering along the strip.",
+          "say": "For $n=4$, exchange 1 with 4 and 2 with 3. The order 1243 becomes 4312.",
+          "viz": "symmetry"
+        },
+        {
+          "page": 4,
+          "kind": "Group",
+          "head": "Four choices in all",
+          "text": "The relations $r^2=c^2=1$ and $rc=cr$ give $G=\\{1,r,c,rc\\}$ for the two operations and their compositions.",
+          "say": "One operation moves entries, the other renames them. The order of the operations cannot change the result. For very small $n$ some actions coincide."
+        },
+        {
+          "page": 5,
+          "kind": "Equivalence",
+          "head": "Orbits count blank shapes",
+          "text": "The choice of top and the choice of starting end exhaust the possible readings of an unlabelled stack. Its labelled forms therefore constitute one orbit under $G$.",
+          "say": "Try all four operations on a stack, collect different results and repeat from an unused stack. Each resulting group counts as one shape.",
+          "viz": "shapes"
+        },
+        {
+          "page": 5,
+          "kind": "Definition 3.1",
+          "head": "Reverse-complement symmetry",
+          "text": "Following Egge [4], call $f$ symmetric when $f^{rc}=f$, equivalently $$f(i)+f(n+1-i)=n+1.$$",
+          "say": "For 2143 the opposite positions give $2+3=5$ and $1+4=5$. No ordinary palindrome of four distinct symbols could do this by equality alone.",
+          "viz": "symmetry"
+        },
+        {
+          "page": 5,
+          "kind": "Proof",
+          "head": "Why the shape reflects",
+          "text": "If $f^{rc}=f$, then $f^r=f^c$. Reversing the picture has the same effect as renumbering the strip from the opposite end.",
+          "say": "After labels have been erased, changing the end from which the strip is numbered is invisible. Hence reflection preserves this shape."
+        },
+        {
+          "page": 5,
+          "kind": "Odd case",
+          "head": "The middle is fixed",
+          "text": "At $n=2p+1$ the central entry of a symmetric folding is $p+1$.",
+          "say": "The middle position is opposite itself. Substitute $i=p+1$ in the symmetry equation to get $2f(p+1)=2p+2$."
+        },
+        {
+          "page": 5,
+          "kind": "Proposition 3.2 · (3.1)",
+          "head": "Correct the division by four",
+          "text": "Koehler’s formula for $n\\gt1$ is $$b(n)=\\frac{t(n)+z(n)}4.$$",
+          "say": "Dividing all 16 four-stamp stacks by four would predict just four shapes. The four symmetric labelled stacks supply a correction of one more shape.",
+          "viz": "shapes"
+        },
+        {
+          "page": 5,
+          "kind": "Proof",
+          "head": "Separate the orbit sizes",
+          "text": "The $t(n)-z(n)$ nonsymmetric stacks occur in fours. The $z(n)$ symmetric stacks occur in pairs, so $$b(n)=\\frac{t(n)-z(n)}4+\\frac{z(n)}2.$$",
+          "say": "For $n\\gt1$ neither reversal alone nor complement alone can fix a list of distinct labels. Only the combined operation can reduce the orbit size. This also proves $z(n)$ is even."
+        },
+        {
+          "page": 5,
+          "kind": "Equation (3.2)",
+          "head": "Build an even symmetric shape",
+          "text": "For $n=2p$, a rooted fold of $p+1$ stamps determines one symmetric blank shape and hence two labelled folds. Thus $$z(2p)=2r(p+1).$$",
+          "say": "In Figure 4 the central join fixes the way two matching halves meet. For $p=2$, the two rooted triples produce the two symmetric four-stamp shapes.",
+          "viz": "double"
+        },
+        {
+          "page": 5,
+          "kind": "Odd case",
+          "head": "Grow outwards in pairs",
+          "text": "For $p\\ge1$ set $k(p)=z(2p+1)/2$. Starting at the central stamp, attach one new stamp to each end and insert the new pair in reflected positions.",
+          "say": "Removing both end stamps undoes one level. Unlike even length, a stamp sits at the centre, so there is no join at which to cut the shape in half.",
+          "viz": "oddTree"
+        },
+        {
+          "page": 6,
+          "kind": "Figure 3",
+          "head": "All blank shapes through five",
+          "text": "{{Stamps|Labelled folds|Blank shapes;;1|1|1;;2|2|1;;3|6|2;;4|16|5;;5|50|14}}",
+          "say": "At length five there are six symmetric labelled folds. Together with the 44 others these give $6/2+44/4=14$ shapes. The single stamp is treated separately.",
+          "viz": "shapes"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "4. Leaf in, leaf out",
+      "summary": "An end might be free to extend straight to the outside, or it might be trapped by a crease. This distinction controls the recursion.",
+      "parts": [
+        {
+          "page": 6,
+          "kind": "Construction",
+          "head": "Generating permutations by shifts",
+          "text": "To generate $S_n$ from $S_{n-1}$, insert the new symbol at an end and rotate the resulting list in all $n$ ways [9, 13].",
+          "say": "Rotate any output until the largest symbol is at the bottom, then delete it. That recovers a unique parent and explains why there are $n!$ outputs in all."
+        },
+        {
+          "page": 6,
+          "kind": "Definition 4.1",
+          "head": "An outward or inward end",
+          "text": "Write $T_n^o$ for stacks with the free tip of leaf $n$ pointing outside. In $T_n^i$ an enclosing crease obstructs that tip.",
+          "say": "The final stamp need not be on the bottom to point out. In 2341 its free end can escape. In 3412 the same end faces a blocking arc.",
+          "viz": "ends"
+        },
+        {
+          "page": 6,
+          "kind": "Proposition 4.2 · (4.1)",
+          "head": "How many legal children?",
+          "text": "The two classes partition $T_n$, and for $n\\ge2$ $$t(n)=t^o(n)+t^i(n)=n\\,t^o(n-1).$$",
+          "say": "At length three, four stacks have their final tip free. Each yields four children at length four, giving 16.",
+          "viz": "extend"
+        },
+        {
+          "page": 6,
+          "kind": "Proof",
+          "head": "The free case",
+          "text": "If $n-1$ points out, place $n$ at the bottom and connect it on that free side. Every rotation of the result is legal.",
+          "say": "The new arc may enclose smaller arcs. No earlier arc separates its two endpoints, so nothing forces an intersection.",
+          "viz": "extend"
+        },
+        {
+          "page": 6,
+          "kind": "Proof",
+          "head": "The blocked case",
+          "text": "If $n-1$ points in, appending $n$ forces a crossing that survives all rotations.",
+          "say": "The blocking crease traps just one of the proposed endpoints. This is exactly the alternating pattern of Lemma 2.1.",
+          "viz": "extend"
+        },
+        {
+          "page": 7,
+          "kind": "Figure 4a",
+          "head": "Reconstruct the even pair",
+          "text": "Two copies of a rooted $(p+1)$-fold, joined after removing the two auxiliary stamps, give a symmetric $2p$-fold.",
+          "say": "For a concrete reading of the construction, complement 1243 to obtain 4312. Drop the first symbol, giving 312. Append the reversed partner with labels summing to 7 to obtain 312564.",
+          "viz": "double"
+        },
+        {
+          "page": 7,
+          "kind": "Figure 4b",
+          "head": "Combine odd shapes",
+          "text": "Symmetric folds of sizes $2p+1$ and $2q+1$ combine to give one of size $2(p+q)+1$.",
+          "say": "The central stamp is shared, so the total is one less than the sum. This construction will underpin a growth inequality for $k$."
+        },
+        {
+          "page": 7,
+          "kind": "Proof",
+          "head": "Identify every parent",
+          "text": "The cyclic procedure enumerates all permutations exactly once. Only outward parents give legal children. Comparing (2.1) and (4.1) yields $$t^o(n)=r(n+1).$$",
+          "say": "Both $t^o(n)$ and $r(n+1)$ measure $t(n+1)/(n+1)$. One fixes an exposed end before extension, the other fixes the first layer afterwards."
+        },
+        {
+          "page": 7,
+          "kind": "Recurrence",
+          "head": "Subtract failures",
+          "text": "Substituting $t^o(n-1)=t(n-1)-t^i(n-1)$ gives $$t(n)=n\\big(t(n-1)-t^i(n-1)\\big).$$",
+          "say": "Every blocked parent removes $n$ candidates. Counting only its bottom extension would miss the other rotations."
+        },
+        {
+          "page": 7,
+          "kind": "Expansion",
+          "head": "Unroll to one stamp",
+          "text": "Starting from $t(1)=1$, repeated substitution gives $$t(n)=n!-\\sum_{k=1}^{n-1}\\frac{n!}{k!}t^i(k).$$",
+          "say": "The paper indexes the sum by $j=n-1-k$. Its product $n(n-1)\\cdots(n-j)$ is exactly $n!/k!$. Each removal propagates through all subsequent levels."
+        },
+        {
+          "page": 8,
+          "kind": "Figure 5",
+          "head": "The symmetric tree",
+          "text": "For $p=0,1,2,3$, the odd lengths $1,3,5,7$ have $1,1,3,9$ symmetric blank shapes.",
+          "say": "At five stamps choose a representative of each pair. Removing 1 and 5 from each and subtracting one from the remaining labels recovers the unique triple shape.",
+          "viz": "oddTree"
+        },
+        {
+          "page": 8,
+          "kind": "Proof",
+          "head": "Locate the first failure",
+          "text": "Every illegal permutation traces back uniquely to a legal parent at some level $k$ whose last leaf points in. Each such parent accounts for $n!/k!$ rejected descendants.",
+          "say": "Once a crossing appears it survives later insertions and cyclic shifts. Following parents backwards therefore identifies the step at which legality first failed."
+        },
+        {
+          "page": 8,
+          "kind": "Equation (4.2)",
+          "head": "A fraction of all orders",
+          "text": "Since $t^i(1)=t^i(2)=0$, division by $n!$ gives $$\\frac{t(n)}{n!}=1-\\sum_{k=3}^{n-1}\\frac{t^i(k)}{k!}.$$",
+          "say": "At $n=4$ the only deduction is $2/6$. At $n=5$ remove another $6/24$, leaving $5/12=50/120$.",
+          "viz": "loss"
+        },
+        {
+          "page": 8,
+          "kind": "Classification",
+          "head": "Check both tips",
+          "text": "Refine the single-end counts into $oo,io,oi,ii$, listing the status of leaf 1 first. Complementation interchanges $io$ and $oi$.",
+          "say": "Reversing the numbering exchanges the beginning and end of the strip. Each stack with only the last end free therefore has a partner with only the first end free.",
+          "viz": "ends"
+        },
+        {
+          "page": 8,
+          "kind": "Equation (4.3)",
+          "head": "Add the classes",
+          "text": "$$t(n)=t^{oo}(n)+2t^{io}(n)+t^{ii}(n).$$",
+          "say": "The factor of two counts both mixed orientations. For $n=4$ this reads $6+2\\cdot4+2=16$.",
+          "viz": "endCounts"
+        },
+        {
+          "page": 8,
+          "kind": "Table 1",
+          "head": "The first seven lengths",
+          "text": "{{n|$t^o$|$t^{oo}$|$t^{io}$|$t^{ii}$|$t^i$;;1|1|1|0|0|0;;2|2|2|0|0|0;;3|4|2|2|0|2;;4|10|6|4|2|6;;5|24|8|16|10|26;;6|66|28|38|40|78;;7|174|42|132|156|288}}",
+          "say": "Read the row at five. Eight stacks leave both ends free. Another 16 leave only the last one free. Together those 24 generate $6\\cdot24=144$ stacks at six."
+        },
+        {
+          "page": 8,
+          "kind": "Table 1",
+          "head": "The longer strips",
+          "text": "{{n|$t^o$|$t^{oo}$|$t^{io}$|$t^{ii}$|$t^i$;;8|504|162|342|546|888;;9|1406|262|1144|1986|3130;;10|4210|1076|3134|6716|9850;;11|12198|1828|10370|23742|34112;;12|37378|7852|29526|79472|108998;;13|111278|13820|97458|277178|374636;;14|346846|61388|285458|925588|1211046}}",
+          "say": "At 14 stamps, $925588$ of the $1557892$ stacks have both tips inside. Section 7 investigates how this fraction changes with length.",
+          "viz": "endCounts"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "title": "5. Meanders",
+      "summary": "A river and a road give a geometric description of those foldings whose free ends can reach the outside.",
+      "parts": [
+        {
+          "page": 9,
+          "kind": "Definition",
+          "head": "Crossing a road",
+          "text": "A meander is a non-self-intersecting oriented curve meeting a straight line transversely at $n$ distinct bridges.",
+          "say": "Transversely means a genuine crossing. Merely touching the road and turning back would give the wrong parity.",
+          "viz": "river"
+        },
+        {
+          "page": 9,
+          "kind": "Convention",
+          "head": "Where does the river finish?",
+          "text": "The road runs west to east. The river starts south-west, finishing north-east for odd $n$ and south-east for even $n$.",
+          "say": "Every bridge switches sides. At odd length the endpoints must lie on opposite sides. At even length the direction along the same side distinguishes the permitted orientation.",
+          "viz": "river"
+        },
+        {
+          "page": 9,
+          "kind": "Figure 6",
+          "head": "Bridge lists for small orders",
+          "text": "{{Bridges|Meanders|Lists along the road;;1|1|1;;2|1|12;;3|2|123, 321;;4|3|1234, 1432, 3214;;5|8|12345, 12543, 14325, 34521, 54321, 54123, 52341, 32145}}",
+          "say": "Number bridges as the river encounters them, then read the road left to right. The order 1432 puts bridge 4 between bridges 1 and 3 on the road even though the river reaches it last.",
+          "viz": "river"
+        },
+        {
+          "page": 9,
+          "kind": "Bijection",
+          "head": "Closing a river",
+          "text": "Joining the loose ends of an odd meander introduces one further crossing. With $M(n)$ counting closed curves through $2n$ bridges, $$M(n)=m(2n-1).$$",
+          "say": "Route the return outside the drawing so it crosses the extension of the road once. Cutting at that outer crossing reopens the loop. For four bridges the count is $m(3)=2$."
+        },
+        {
+          "page": 9,
           "kind": "Example",
-          "text": "The order $1324$ fails. The right-hand links joining $1$ to $2$ and $3$ to $4$ cross.",
-          "head": "Try all 24 orders",
-          "say": "Move through the orders below. In 1243 the two right-hand links occupy separate intervals. In 1342 one fits entirely inside the other. Both are legal.",
-          "why": "One crossing rules out the whole order, even if every other link fits.",
-          "viz": true
+          "head": "A fold that fails the river test",
+          "text": "A meander yields a folding. The legal stack 1243 cannot be a meander since its last leaf points into the stack.",
+          "say": "To extend that tip to infinity one would have to pierce the crease enclosing it. Being legal as a finite strip is a weaker condition.",
+          "viz": "ends"
         },
         {
-          "kind": "Proof step",
-          "text": "Conversely, if no endpoints alternate on a side, all its arcs can be drawn without intersections.",
-          "head": "Nest the arcs",
-          "say": "For each side, draw a semicircle with the two endpoints as the ends of its diameter. Disjoint intervals give disjoint curves. A smaller interval inside a larger one gives a curve inside the larger curve.",
-          "why": "Building the links on both sides realises the stack. The test is sufficient as well as necessary."
+          "page": 9,
+          "kind": "Definition",
+          "head": "Allow a trapped end",
+          "text": "Semi-meanders allow one end to wind inside. Their count at $n$ bridges is $r(n+1)$ [5]. Allowing both ends inside recovers ordinary folds [19].",
+          "say": "Adding a stamp at the freely accessible end provides a way to choose a top layer. The count agrees with $t^o(n)$ from Section 4."
+        },
+        {
+          "page": 10,
+          "kind": "Convention",
+          "head": "From stacks to directed curves",
+          "text": "Among the both-out foldings, the only remaining issue is the prescribed direction of the river. Use the bridge list as its permutation.",
+          "say": "The top-to-bottom direction of the stack now plays the role of west to east along the road. A reflection can therefore change the orientation requirement."
+        },
+        {
+          "page": 10,
+          "kind": "Proposition 5.1 · (5.1)",
+          "head": "Odd bridge counts",
+          "text": "$$m(2p-1)=t^{oo}(2p-1).$$",
+          "say": "At odd length the ends lie on opposite sides, and each both-out stack supplies one meander. At five crossings, the eight entries in Figure 6 match the eight both-out folds in Table 1."
+        },
+        {
+          "page": 10,
+          "kind": "Equation (5.2)",
+          "head": "Even bridge counts",
+          "text": "$$m(2p)=\\frac{t^{oo}(2p)}2.$$",
+          "say": "The reflected list $g^r$ is a legal fold, but the river runs from south-east to south-west. Exactly one member of the pair satisfies the convention. Six both-out folds at four bridges therefore yield three meanders.",
+          "viz": "directions"
+        },
+        {
+          "page": 10,
+          "kind": "Equation (5.3)",
+          "head": "A rooted alternative",
+          "text": "For either parity, $$m(n)=r^o(n+1).$$",
+          "say": "Insist on stamp 1 at the top and an exposed final tip in a stack one layer larger. This picks the correct orientation automatically."
+        },
+        {
+          "page": 10,
+          "kind": "Proof",
+          "head": "Delete the first stamp",
+          "text": "Delete leaf 1 and subtract 1 from each surviving label. The old second leaf is now exposed, and the other tip was already free.",
+          "say": "For example 12543 becomes 1432. Reversing the operation adds one to each bridge label and installs a new 1 on top.",
+          "viz": "deleteRoot"
         }
       ]
     },
     {
-      "title": "Count one per orbit",
-      "summary": "A change of starting point preserves legality. Sainte-Laguë’s observation turns this into an exact factor in the count.",
-      "ref": "§2 · Proposition 2.2 and Figure 2",
+      "page": 10,
+      "title": "6. Meander shapes",
+      "summary": "Which symmetries still preserve an oriented meander depends on the parity of its crossing count.",
       "parts": [
         {
-          "kind": "Proof step",
-          "text": "Move the top stamp to the bottom, leaving the remaining order unchanged. This operation $C$ preserves the crossing test.",
-          "head": "Read around a circle",
-          "say": "Start with 1324 and rotate once to get 3241. The offending ends still alternate. In general, changing where the list starts preserves the circular order of every four ends.",
-          "why": "The argument works in both directions, so a legal order can never rotate into an illegal one."
+          "page": 10,
+          "kind": "Equivalence",
+          "head": "Even and odd act differently",
+          "text": "For even $n$ the allowable symmetry is the composite $rc$. For odd $n$ both $r$ and $c$ act individually. A symmetric meander is fixed by $rc$.",
+          "say": "Reflecting left to right swaps the two ends at even length. Reversing the orientation as well restores the required starting point.",
+          "viz": "directions"
         },
         {
-          "kind": "Formula",
-          "text": "Each group of rotations contains $n$ orders and exactly one starts with stamp 1. Hence $$t(n)=n\\,r(n).$$",
-          "head": "Why divide by exactly n?",
-          "say": "Successive rotations put each of the distinct labels on top once. No shorter cycle could return the original top stamp. The representative with 1 at the top uniquely identifies its group.",
-          "why": "The computer can keep 1 fixed, count representatives and multiply once at the end."
+          "page": 10,
+          "kind": "Proposition 6.1 · (6.1)",
+          "head": "Even shapes",
+          "text": "$$a(2p)=\\frac{m(2p)+m(p)}2.$$",
+          "say": "For six crossings this gives $(14+2)/2=8$ shapes. The two symmetric meanders stand alone and the other twelve form pairs."
         },
         {
-          "kind": "Example",
-          "text": "For four stamps the representatives are $1234,1243,1342,1432$. Their rotations give $4\\times4=16$ folds.",
-          "head": "Grow the list one stamp at a time",
-          "say": "Begin with 123 and 132. Insert 4 into each gap after 1, including the bottom position. Of the six candidates, 1423 and 1324 fail the crossing test.",
-          "why": "Deleting the last numbered stamp recovers a unique parent, so distinct branches cannot double-count.",
-          "viz": true
+          "page": 10,
+          "kind": "Equation (6.2)",
+          "head": "Odd shapes",
+          "text": "For $p\\ge1$, $$a(2p+1)=\\frac{m(2p+1)+2k^o(p)}4.$$",
+          "say": "At five crossings the two symmetric shapes each represent two directed meanders. Four other meanders make a single additional shape. Treat one crossing separately."
+        },
+        {
+          "page": 11,
+          "kind": "Figure 7",
+          "head": "The four operations on stacks",
+          "text": "Starting with 1243, the four readings are 1243, 3421, 4312 and 2134. Starting with 2143, only 2143 and 3412 occur.",
+          "say": "The second stack is unchanged by reversal followed by complementation. This shows why two different orbit sizes appeared back in Section 3.",
+          "viz": "symmetry"
+        },
+        {
+          "page": 11,
+          "kind": "Figure 7",
+          "head": "Apply the orientation condition",
+          "text": "At even order, 1432 pairs with 3214 and 1234 stands alone. At odd order, 12543 belongs to a group of four and 14325 to a group of two.",
+          "say": "The two odd groups in this comparison have the same number of bridges. Their different sizes come from the symmetry of the specific path.",
+          "viz": "directions"
+        },
+        {
+          "page": 11,
+          "kind": "Equation (6.3)",
+          "head": "Same shapes in two languages",
+          "text": "Write $b^{oo}(n)$ for blank folding shapes with both ends out. Then $$a(n)=b^{oo}(n).$$",
+          "say": "The orientation changes how many labelled readings exist. After all admissible readings are identified, the underlying shapes agree."
+        },
+        {
+          "page": 11,
+          "kind": "Proof of (6.1)",
+          "head": "Count the fixed meanders",
+          "text": "Let $q(n)$ count symmetric meanders. At $2p$ crossings, $$a(2p)=\\frac{m(2p)-q(2p)}2+q(2p).$$",
+          "say": "Put all nonfixed meanders into pairs, and count each fixed member once. The result is half the total plus half the fixed count."
+        },
+        {
+          "page": 11,
+          "kind": "Proof of (6.1)",
+          "head": "One half determines the other",
+          "text": "An even symmetric meander consists of one $p$-meander and its forced partner, so $q(2p)=m(p)$.",
+          "say": "Choosing the first half determines the reflected and relabelled second half. Squaring $m(p)$ would wrongly permit two independent choices."
+        },
+        {
+          "page": 12,
+          "kind": "Proof of (6.2)",
+          "head": "Groups of four or two",
+          "text": "At $n=2p+1\\gt1$, $$a(n)=\\frac{m(n)-q(n)}4+\\frac{q(n)}2=\\frac{m(n)+q(n)}4.$$",
+          "say": "Odd length permits reversal and complement individually. If their composite fixes the path, the two individual operations give the same partner."
+        },
+        {
+          "page": 12,
+          "kind": "Proof of (6.2)",
+          "head": "Restore the orientations",
+          "text": "Each symmetric odd blank shape with exposed tips supplies the two meanders $f$ and $f^r$, so $q(2p+1)=2k^o(p)$.",
+          "say": "For seven crossings there are five such shapes. The ten symmetric meanders and the 32 other meanders count as $10/2+32/4=13$ shapes."
+        },
+        {
+          "page": 12,
+          "kind": "Proof of (6.3)",
+          "head": "Odd substitution",
+          "text": "For odd $n=2p+1\\gt1$ the blank shape formula gives $$b^{oo}(n)=\\frac{t^{oo}(n)+2k^o(p)}4=\\frac{m(n)+2k^o(p)}4.$$",
+          "say": "Equation (5.1) allows a direct replacement. This is precisely the odd expression for $a(n)$."
+        },
+        {
+          "page": 12,
+          "kind": "Proof of (6.3)",
+          "head": "Even substitution",
+          "text": "For even $n=2p$, $$b^{oo}(2p)=\\frac{2m(2p)+2r^o(p+1)}4=\\frac{m(2p)+m(p)}2.$$",
+          "say": "The factor two on the first term comes from orientation. The second uses the exposed version of the half-fold construction, then (5.3) replaces $r^o(p+1)$ by $m(p)$."
         }
       ]
     },
     {
-      "title": "Growth of long strips",
-      "summary": "The argument for an exponential growth rate uses the ability to combine smaller folds. The value of that rate is a separate question.",
-      "ref": "§7 · Equations (7.1) and (7.2)",
+      "page": 12,
+      "title": "7. Asymptotics",
+      "summary": "The paper now moves from exact finite identities to limiting questions. Keep the existence of a root limit separate from a conjecture about consecutive ratios.",
       "parts": [
         {
-          "kind": "Proof step",
-          "text": "Two representatives of lengths $p$ and $q$ give a representative of length $p+q$, so $$r(p+q)\\ge r(p)r(q).$$",
-          "head": "Join two blocks without crossing",
-          "say": "Rotate the first list until stamp $p$ is last. Renumber the second block by adding $p$ to each label. Its top stamp is now $p+1$. The joining crease links adjacent layers. Finally rotate the whole list to put 1 back on top.",
-          "why": "To recover each input, keep just its own labels in circular order and start at its smallest label. Distinct input pairs give distinct outputs."
+          "page": 12,
+          "kind": "Equation (7.1)",
+          "head": "Joining two objects",
+          "text": "For a positive sequence satisfying $$x(p)x(q)\\le x(p+q),$$ Fekete’s lemma [24] gives a limit for $x(n)^{1/n}$, possibly infinite without an upper bound.",
+          "say": "Taking logarithms turns multiplication into addition. Concatenating any pair without losing their identities produces the inequality."
         },
         {
-          "kind": "Result",
-          "text": "Taking logarithms gives a superadditive sequence. Fekete’s lemma gives a root limit, shared by $r(n)$ and $t(n)$ since $n^{1/n}\\to1$.",
-          "head": "Why the rate is finite",
-          "say": "One can bound the number of stacks by encoding the two noncrossing matchings with brackets and dots. Each layer has at most three symbols on each side. For each such encoding the linked path can be labelled from either end, giving at most $2\\cdot9^n$ possibilities.",
-          "why": "This crude upper bound is enough to rule out an infinite growth rate."
+          "page": 12,
+          "kind": "Argument",
+          "head": "Apply the joining rule",
+          "text": "The paper applies this to the rooted counts $r$ and symmetric odd shape counts $k$. Figure 4b shows the joining construction for symmetric shapes.",
+          "say": "The index of $k$ is half the number of noncentral leaves. Sharing the centre makes those indices add exactly."
         },
         {
-          "kind": "Limitation",
-          "text": "The limit $\\lambda=\\lim_{n\\to\\infty}t(n)^{1/n}$ does not by itself give the limit of $t(n+1)/t(n)$.",
-          "head": "An average can hide oscillations",
-          "say": "Consider $2^n$ multiplied by 3 for odd $n$ and by 1 for even $n$. The roots tend to 2, while successive ratios alternate between 6 and $2/3$. This is a separate illustrative sequence.",
-          "why": "Legendre discusses a stronger asymptotic form that would imply ratio convergence. The exact strip rate and a general formula for rectangular maps remain unresolved."
+          "page": 12,
+          "kind": "Equation (7.2)",
+          "head": "A proposed growth law",
+          "text": "The expected form [12, 5, 3, 8] is $$x(n)\\sim K n^\\alpha\\lambda^n.$$",
+          "say": "The constant sets the scale. A power of $n$ changes the slope slowly. The exponential term dominates the root limit. The symbol $\\sim$ asserts that the ratio tends to one."
+        },
+        {
+          "page": 12,
+          "kind": "Deduction",
+          "head": "Consecutive ratios",
+          "text": "Under (7.2), $$\\frac{x(n+1)}{x(n)}\\sim\\lambda(1+1/n)^\\alpha\\sim\\lambda.$$",
+          "say": "Dividing the two predictions cancels $K$ and all but one power of $\\lambda$. Merely knowing the root limit would not guarantee this consecutive-ratio limit.",
+          "viz": "rates"
+        },
+        {
+          "page": 12,
+          "kind": "Exact comparison",
+          "head": "Labelled, rooted and blank folds",
+          "text": "Equation (2.1) gives $t(n)^{1/n}=n^{1/n}r(n)^{1/n}$. Also $t(n)/4\\le b(n)\\le t(n)/2$ for $n\\gt1$. Thus all three have the same root growth rate.",
+          "say": "Since $n^{1/n}$ tends to one, even a factor as large as $n$ disappears from the root limit. It still changes the power exponent by one."
+        },
+        {
+          "page": 12,
+          "kind": "Numerical estimates",
+          "head": "How close are the ratios?",
+          "text": "{{Ratio|Value;;$t(45)/t(44)$|3.4385110353517;;$b(45)/b(44)$|3.4385110353636;;$k(25)/k(24)$|3.426089}}",
+          "say": "For $k$, the last ratio uses strips of lengths 51 and 49. Its agreement with the other estimates is evidence for common growth, without proving it.",
+          "viz": "rates"
+        },
+        {
+          "page": 12,
+          "kind": "Parity",
+          "head": "Why meander ratios oscillate",
+          "text": "The odd and even subsequences of $m$ are expected to have step-two growth $\\lambda^2$ with distinct amplitudes $K_1,K_2$. Consecutive ratios can alternate near $\\lambda K_1/K_2$ and $\\lambda K_2/K_1$.",
+          "say": "Multiplying two consecutive ratios removes the amplitude imbalance. Dividing at adjacent indices instead makes one ratio high and its neighbour low. The same phenomenon occurs for $a$.",
+          "viz": "zigzag"
+        },
+        {
+          "page": 13,
+          "kind": "Conjecture",
+          "head": "A common exponential rate",
+          "text": "The paper suggests the same per-step rate for $k^o$ and considers Lunnon’s proposed $\\lambda=3.5$ compatible with the bounds [1] and estimates [8] then available.",
+          "say": "This is the historical interpretation in the preprint. The exact identities for finite strips do not depend on the numerical value of the rate."
+        },
+        {
+          "page": 13,
+          "kind": "Proposition 7.1",
+          "head": "Where do loose ends go?",
+          "text": "The claimed limits are $t^{ii}(n)/t(n)\\to1$ and $m(n)/t(n)\\to0$. The proof uses the consecutive-growth estimate for $t$.",
+          "say": "The displayed proof uses more than Fekete’s lemma. Read its next asymptotic equivalence under the ratio hypothesis following (7.2).",
+          "viz": "endCounts"
+        },
+        {
+          "page": 13,
+          "kind": "Proof",
+          "head": "One exposed end",
+          "text": "Equation (4.1) gives $$\\frac{t^o(n)}{t(n)}=\\frac{t(n+1)}{(n+1)t(n)}\\sim\\frac{\\lambda}{n+1}.$$",
+          "say": "If the numerator ratio approaches a finite constant, dividing by $n+1$ forces the fraction to zero. Even a uniform bound on that ratio would be enough for this last limit."
+        },
+        {
+          "page": 13,
+          "kind": "Proof",
+          "head": "Both endpoints",
+          "text": "Both $t^{oo}$ and $t^{io}$ are bounded above by $t^o$. By (4.3), their negligible fractions force the fraction with both ends inside to approach one.",
+          "say": "The fraction with at least one free end is at most twice the single-tip fraction. Proposition 5.1 bounds the meander count by the both-out count."
+        },
+        {
+          "page": 13,
+          "kind": "Fit",
+          "head": "The power correction",
+          "text": "If $t$ has power exponent $\\alpha$, $r$ has exponent $\\alpha-1$. Figure 10 suggests $r(n)\\sim K n\\ln(n)m(n)$ with separate constants by parity.",
+          "say": "Solving for $m$ suggests a power $\\alpha-2$, with an extra logarithmic divisor if the fit persists. The shapes $a$ are expected to share that power.",
+          "viz": "fit"
+        },
+        {
+          "page": 13,
+          "kind": "Limit",
+          "head": "Vanishing among all permutations",
+          "text": "With finite exponential root growth, $$\\frac{t(n)}{n!}\\longrightarrow0.$$",
+          "say": "By Stirling’s formula the $n$th root of $n!$ grows like $n/e$. Eventually it exceeds any fixed exponential base.",
+          "viz": "loss"
+        },
+        {
+          "page": 13,
+          "kind": "Series",
+          "head": "All losses add to one",
+          "text": "Take the limit in (4.2) to obtain $$\\sum_{k=3}^{\\infty}\\frac{t^i(k)}{k!}=1.$$",
+          "say": "Think of generating a random permutation by successive insertions and rotations. The terms describe disjoint first failures of legality, and their total probability tends to one."
+        },
+        {
+          "page": 13,
+          "kind": "Series",
+          "head": "An exact tail expression",
+          "text": "Subtract the initial terms from this series to recover $$\\frac{t(n)}{n!}=\\sum_{k=n}^{\\infty}\\frac{t^i(k)}{k!}.$$",
+          "say": "For $n=4$ the removed term is $2/6$, leaving $2/3$. The infinite tail describes precisely the fraction of orders that are still legal at level four."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "title": "Appendix A. Computing the tables",
+      "summary": "Trace the inputs to the numerical tables and inspect each of the three plotted comparisons.",
+      "parts": [
+        {
+          "page": 13,
+          "kind": "Data",
+          "head": "Two families of inputs",
+          "text": "Jensen [7] supplied $r$ and $m$. Legendre used a variant of Lunnon’s algorithm [15] for $k$, testing exposed tips among the symmetric shapes to obtain $k^o$.",
+          "say": "For a symmetric shape one end is exposed exactly when the other is. A single extra test during enumeration therefore gives the second sequence.",
+          "viz": "oddTree"
+        },
+        {
+          "page": 13,
+          "kind": "Calculation",
+          "head": "Fill the remaining columns",
+          "text": "Propositions 3.2 and 6.1 then determine $b$ and $a$.",
+          "say": "At length nine, $t=9\\cdot504=4536$, $k(4)=28$ and $k^o(4)=13$. Thus $b=(4536+56)/4=1148$ and $a=(262+26)/4=72$."
+        },
+        {
+          "page": 14,
+          "kind": "Figure 8",
+          "head": "Folding ratios",
+          "text": "The graph compares consecutive ratios for $t$ and $b$ with $k(p+1)/k(p)$ placed at $n=2p+1$.",
+          "say": "At large lengths the symmetric labelled cases make only a small relative correction to $t/4$. This is why two curves become difficult to tell apart.",
+          "viz": "rates"
+        },
+        {
+          "page": 14,
+          "kind": "Figure 9",
+          "head": "Meander ratios",
+          "text": "The analogous plot for $m$, $a$ and $k^o$ shows alternating high and low values for the first two sequences.",
+          "say": "Look at the same colour two positions apart. Its trend is much smoother than the sequence of neighbouring dots.",
+          "viz": "zigzag"
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "title": "References and the final plot",
+      "summary": "These entries identify the historical sources, exact enumeration methods, growth estimates and the fitting tool.",
+      "parts": [
+        {
+          "page": 14,
+          "kind": "References [1–3]",
+          "head": "Growth and geometry",
+          "text": "[1] Albert and Paterson (2005) on meander bounds. [2] Arnold (1988) on geometry and topology. [3] Bacher (1999) on meander algebras.",
+          "say": "The first work constrains possible growth constants. The other two develop mathematical settings in which the same drawings arise."
+        },
+        {
+          "page": 14,
+          "kind": "References [4–6]",
+          "head": "Symmetry and enumeration",
+          "text": "[4] Egge (2007) on symmetric permutations. [5] Di Francesco, Golinelli and Guitter (1996) on direct enumeration. [6] Franz and Earnshaw (2002) on constructive counting.",
+          "say": "The reverse-complement convention comes from permutation theory. The other entries treat the geometric curves."
+        },
+        {
+          "page": 15,
+          "kind": "Figure 10",
+          "head": "Compare rooted folds and meanders",
+          "text": "The dots represent $r(n)/m(n)$. Two fitted curves use a multiple of $n\\ln n$, one for each parity. The paper used Mathematica’s LinearModelFit [16].",
+          "say": "Once the predictor is $n\\ln n$, the fitted multiplier is a linear parameter. The interactive plot refits it to the tabulated values for $n\\ge2$.",
+          "viz": "fit"
+        },
+        {
+          "page": 15,
+          "kind": "References [7–8]",
+          "head": "Counting and extrapolation",
+          "text": "[7] Jensen (2000), transfer matrices. [8] Jensen and Guttmann (2000), critical exponents.",
+          "say": "The first supplies exact sequence data. The second uses finite counts to study longer-term growth."
+        },
+        {
+          "page": 15,
+          "kind": "References [9–13]",
+          "head": "Generating and recognising orders",
+          "text": "[9] Knuth (2005), §7.2.1.2. [10] Koehler (1968) on stamp strips. [11, 12] Lando and Zvonkin (1992, 1993) on meanders. [13] Legendre and Paclet (2011) on cyclic shifts.",
+          "say": "Permutation generation explains the branching factors. The crossing criterion selects a special subset of those permutations."
+        },
+        {
+          "page": 15,
+          "kind": "References [14–18]",
+          "head": "The question and its variants",
+          "text": "[14] Lucas (1891), p. 120. [15] Lunnon (1968), map folding. [16] Mathematica 8.0. [17] Phillips (1989), mazes. [18] Sainte-Laguë (1937), pp. 147–162.",
+          "say": "Map folding includes sheets with more than one row. The strip studied here has just one row. The one-dimensional rotation argument must not be assumed for an arbitrary map."
+        },
+        {
+          "page": 16,
+          "kind": "References [19–22]",
+          "head": "Generation and sequence records",
+          "text": "[19] Sawada and Li (2012), generation algorithms. [20–22] Sloane’s handbook (1973), sequence essay (2002) and OEIS.",
+          "say": "Before comparing sequence entries, check which end is fixed, whether the strip is labelled and whether an odd-length family is indexed by $p$ or by $2p+1$."
+        },
+        {
+          "page": 16,
+          "kind": "References [23–24]",
+          "head": "Early analysis and a limiting tool",
+          "text": "[23] Touchard (1950), stamp folding. [24] van Lint and Wilson (1992), p. 85, for Fekete’s lemma.",
+          "say": "The joining inequality gives a reason a growth constant exists. Estimating its value from finite ratios requires additional information."
+        },
+        {
+          "page": 16,
+          "kind": "Indexing",
+          "head": "Subject classification",
+          "text": "The preprint lists 05A05 as primary and 11A05 as secondary, with indexing terms covering folding symmetries, meanders, permutations and shifts.",
+          "say": "The common encoding is a permutation. The same list of symbols can describe a stack of layers or bridges along a road."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "title": "Table 2. Folding sequences",
+      "summary": "Counts are printed as integers. The last column uses $p=(n-1)/2$ at odd lengths. A dash indicates that the table supplies no entry.",
+      "parts": [
+        {
+          "page": 17,
+          "kind": "Table 2",
+          "head": "Lengths 1 to 10",
+          "text": "{{n|$r(n)$|$b(n)$|$k(p)$;;1|1|1|1;;2|1|1|–;;3|2|2|1;;4|4|5|–;;5|10|14|3;;6|24|38|–;;7|66|120|9;;8|174|353|–;;9|504|1148|28;;10|1406|3527|–}}",
+          "say": "Check $n=6$. The 24 rooted orders give 144 labelled stacks. Four symmetric shapes bring the blank count to $(144+8)/4=38$."
+        },
+        {
+          "page": 17,
+          "kind": "Table 2",
+          "head": "Lengths 11 to 20",
+          "text": "{{n|$r(n)$|$b(n)$|$k(p)$;;11|4210|11622|89;;12|12198|36627|–;;13|37378|121622|287;;14|111278|389560|–;;15|346846|1301140|935;;16|1053874|4215748|–;;17|3328188|14146335|3072;;18|10274466|46235800|–;;19|32786630|155741571|10157;;20|102511418|512559195|–}}",
+          "say": "At $n=15$, use $p=7$. The 935 symmetric shapes contribute 1,870 labelled orders to the correction in (3.1)."
+        },
+        {
+          "page": 17,
+          "kind": "Table 2",
+          "head": "Lengths 21 to 30",
+          "text": "{{n|$r(n)$|$b(n)$|$k(p)$;;21|329903058|1732007938|33767;;22|1042277722|5732533570|–;;23|3377919260|19423092113|112736;;24|10765024432|64590165281|–;;25|35095839848|219349187968|377836;;26|112670468128|732358098471|–;;27|369192702554|2492051377341|1270203;;28|1192724674590|8349072895553|–;;29|3925446804750|28459491475593|4282311;;30|12750985286162|95632390173152|–}}",
+          "say": "The column for $k$ applies only to odd sizes. At even sizes use the rooted count at $n/2+1$ to obtain the symmetric contribution."
+        },
+        {
+          "page": 17,
+          "kind": "Table 2",
+          "head": "Lengths 31 to 40",
+          "text": "{{n|$r(n)$|$b(n)$|$k(p)$;;31|42126805350798|326482748703999|14470629;;32|137494070309894|1099952564143246|–;;33|455792943581400|3760291809049416|49005732;;34|1493892615824866|12698087239648594|–;;35|4967158911871358|43462640562005209|166261653;;36|16341143303881194|147070289751324061|–;;37|54480174340453578|503941612931723170|565055147;;38|179830726231355326|1708391899249131306|–;;39|600994488311709056|5859696262000756532|1923186472;;40|1989761816656666392|19897618166731615449|–}}",
+          "say": "These large integers still admit exact cross-checks. At every even length, subtracting $n r(n)$ from $4b(n)$ gives twice the earlier rooted count at $n/2+1$."
+        },
+        {
+          "page": 17,
+          "kind": "Table 2",
+          "head": "Lengths 41 to 51",
+          "text": "{{n|$r(n)$|$b(n)$|$k(p)$;;41|6664356253639465480|68309651603081955628|6554868916;;42|22124273546267785420|232304872236332885771|–;;43|74248957195109578520|798176289858611935664|22367933148;;44|247100408917982623532|2718104498099497818482|–;;45|830776205506531894760|9346232311986692725748|76417819396;;47|–|–|261335128098;;49|–|–|894597454360;;51|–|–|3064970675173}}",
+          "say": "The rooted data stop at 45. The final three entries continue only the symmetric enumeration, reaching $k(25)$."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "title": "Table 3. Meander sequences",
+      "summary": "Counts are printed as integers. The last column uses $p=(n-1)/2$ at odd lengths. A dash indicates that the table supplies no entry.",
+      "parts": [
+        {
+          "page": 18,
+          "kind": "Table 3",
+          "head": "Lengths 1 to 10",
+          "text": "{{n|$m(n)$|$a(n)$|$k^o(p)$;;1|1|1|1;;2|1|1|–;;3|2|1|1;;4|3|2|–;;5|8|3|2;;6|14|8|–;;7|42|13|5;;8|81|42|–;;9|262|72|13;;10|538|273|–}}",
+          "say": "At eight crossings, $m(8)=81$ is odd. The correction $m(4)=3$ makes the shape count $(81+3)/2=42$ an integer."
+        },
+        {
+          "page": 18,
+          "kind": "Table 3",
+          "head": "Lengths 11 to 20",
+          "text": "{{n|$m(n)$|$a(n)$|$k^o(p)$;;11|1828|475|36;;12|3926|1970|–;;13|13820|3506|102;;14|30694|15368|–;;15|110954|27888|299;;16|252939|126510|–;;17|933458|233809|889;;18|2172830|1086546|–;;19|8152860|2039564|2698;;20|19304190|9652364|–}}",
+          "say": "At 11 crossings, $(1828+2\\cdot36)/4=475$. The 36 counts symmetric shapes and the 72 counts the associated oriented curves."
+        },
+        {
+          "page": 18,
+          "kind": "Table 3",
+          "head": "Lengths 21 to 30",
+          "text": "{{n|$m(n)$|$a(n)$|$k^o(p)$;;21|73424650|18360296|8267;;22|176343390|88172609|–;;23|678390116|169610371|25684;;24|1649008456|824506191|–;;25|6405031050|1601297937|80349;;26|15730575554|7865294687|–;;27|61606881612|15401847339|253872;;28|152663683494|76331857094|–;;29|602188541928|150547538649|806334;;30|1503962954930|751981532942|–}}",
+          "say": "Read 28 and 14 together. The symmetric 28-bridge curves are counted by the 14-bridge entry, so add it before dividing by two."
+        },
+        {
+          "page": 18,
+          "kind": "Table 3",
+          "head": "Lengths 31 to 40",
+          "text": "{{n|$m(n)$|$a(n)$|$k^o(p)$;;31|5969806669034|1492452957398|2580279;;32|15012865733351|7506432993145|–;;33|59923200729046|14980804327584|8290645;;34|151622652413194|75811326673326|–;;35|608188709574124|152047190790814|26794566;;36|1547365078534578|773682540353704|–;;37|6234277838531806|1558569503073541|86881179;;38|15939972379349178|7969986193751019|–;;39|64477712119584604|16119428171413211|283034120;;40|165597452660771610|82798726340037900|–}}",
+          "say": "At 39 bridges, $4a(39)-m(39)$ counts the symmetric oriented members. Dividing that difference by two recovers the last column."
+        },
+        {
+          "page": 18,
+          "kind": "Table 3",
+          "head": "Lengths 41 to 45",
+          "text": "{{n|$m(n)$|$a(n)$|$k^o(p)$;;41|672265814872772972|168066454180454102|924521718;;42|1733609081727968492|866804540900696571|–;;43|7060941974458061392|1765235495130283117|3031535538;;45|–|–|9962795554}}",
+          "say": "The unrestricted counts stop at 43. The last row records $k^o(22)$, the 45-stamp symmetric shapes with exposed ends. The missing unrestricted values cannot be recovered from this row alone."
         }
       ]
     }
-  ]
+  ],
+  "redirect": {
+    "s2-2": "r3-3",
+    "s3-3": "r3-3"
+  }
 }

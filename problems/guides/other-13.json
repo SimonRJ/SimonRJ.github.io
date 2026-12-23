@@ -2,247 +2,2103 @@
   "title": "An exponential bound for sunflowers",
   "by": "OpenAI · Preprint · 24 November 2026",
   "href": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf",
-  "intro": "What can the perimeter of a rectangle tell us about overlapping sets? Follow the fixed-petal proof from a three-row letter puzzle to a bound that works on every ground set.",
-  "scope": "How a column test and a planar construction give the fixed-petal bound in Part I.",
+  "intro": "How can the cost of sharing a label control the size of a set family? Part I uses a planar construction for a fixed number of petals. Part II builds a sharper bound that tracks the number of petals.",
+  "scope": "Follow both parts, from the planar construction to the quantitative petal bound.",
   "gloss": [
+    [
+      "M_r(k)",
+      "Maximum number of distinct sets of size exactly $k$ avoiding an $r$-sunflower.",
+      "r2-2"
+    ],
+    [
+      "b_r",
+      "Smallest uniform exponential base, defined by the supremum of the $k$th roots of the maxima.",
+      "r2-7"
+    ],
+    [
+      "E_P(j)",
+      "One basis label $j$ written at all sites in $P$.",
+      "r7-3"
+    ],
+    [
+      "\\varphi",
+      "A nonnegative tensor evaluation monotone under local maps, additive on direct sums and multiplicative on products.",
+      "r7-4"
+    ],
+    [
+      "W_m(C)",
+      "Tensor supported on tuples of nonnegative degrees summing to $m-1$ among sites $C$.",
+      "r19-2"
+    ],
+    [
+      "f_s(b,n)",
+      "An achievable upper bound on the net cost of a column test with $b$ bits, $n$ active satellites and surplus $s$.",
+      "r25-1"
+    ],
     [
       "r",
       "Number of sets in a sunflower",
-      "s1-1"
+      "r1-1"
     ],
     [
       "k",
       "Set size after padding, also the word length",
-      "s1-2"
+      "r1-1"
     ],
     [
       "C",
       "Common intersection, called the core",
-      "s1-1"
+      "r2-1"
     ],
     [
       "\\mathcal W",
       "Family of words kept after colouring",
-      "s2-4"
+      "r6-1"
     ],
     [
       "G_P(L)",
       "Tensor sharing one of L labels across the sites in P",
-      "s3-1"
+      "r7-3"
     ],
     [
       "w(P)",
       "Price for sharing a binary choice across P",
-      "s4-1"
+      "r3-6"
     ],
     [
       "\\rho",
       "Price of full agreement minus the sum of group prices",
-      "s3-4"
+      "r3-6"
     ],
     [
       "\\delta(P)",
       "Half the perimeter of the convex hull in the planar construction",
-      "s4-1"
+      "r9-1"
     ]
   ],
+  "pdf": "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf",
+  "edition": "OpenAI preprint · 24 November 2026",
+  "pages": 36,
+  "related": [],
   "sections": [
     {
-      "title": "The fixed-base question",
-      "summary": "Fix the number of petals. The challenge is to find a single exponential base that works for every set size and every ground set.",
-      "ref": "§1 · Theorem 1.1",
+      "page": 1,
+      "title": "Abstract",
+      "summary": "One exponential base must work for arbitrarily large set sizes and arbitrarily many available elements. The proof first finds such a base, then reduces its dependence on the number of petals.",
       "parts": [
         {
-          "text": "Distinct sets $A_1,\\ldots,A_r$ form a sunflower when every pair has exactly the same intersection $C$.",
-          "kind": "Definition",
-          "head": "What holds the petals together?",
-          "say": "Think of $C$ as the centre. Each petal is what remains of one set after removing $C$. No two petals can still overlap, because such a point would have belonged to their common intersection. If $C$ is empty, the original sets are disjoint.",
-          "why": "A single element occurring in some but not all pairs rules out a sunflower."
+          "page": 1,
+          "kind": "Claim",
+          "head": "What the exponential measures",
+          "text": "Given $r\\ge3$, more than $B_r^k$ distinct sets of size at most $k$ force $r$ of them to have identical pairwise intersections.",
+          "say": "Fix the number of petals first. Each time the allowed size of a set increases by one, the bound can be multiplied by the same number $B_r$.",
+          "viz": "core"
         },
         {
-          "text": "Choosing one element from each of $k$ disjoint blocks of size $r-1$ gives $(r-1)^k$ distinct sets with no $r$-sunflower.",
-          "kind": "Example",
-          "head": "Why exponential growth is necessary",
-          "say": "With three petals and two options per block, three choices must repeat an option. That option would have to belong to the core, forcing all three choices to coincide. Apply this in every block and the three sets would be identical.",
-          "why": "The same reasoning works for every $r\\ge3$, so any valid base must be at least $r-1$."
-        },
-        {
-          "text": "Theorem 1.1 bounds each sunflower-free family of distinct sets of size at most $k$ by $B_r^k$ for some $B_r$ depending only on $r$.",
-          "kind": "Result",
-          "head": "The factorial disappears",
-          "say": "The classical bound for sets of size $k$ was $k!(r-1)^k$. The extra factorial eventually outgrows every fixed exponential. Part I proves existence of a fixed base. Part II gives a sharper estimate for how the base grows with $r$.",
-          "why": "This walkthrough follows the fixed-petal argument of Part I. It uses the paper’s cited theorem on Euclidean prices as an input."
+          "page": 1,
+          "kind": "Estimate",
+          "head": "The second part of the result",
+          "text": "The paper obtains $\\log B_r=O((\\log r)^4(\\log\\log(2r))^{5/2})$.",
+          "say": "The bound concerns the logarithm of the base. Raising two to that bound gives the base, and raising the base to $k$ gives the limit on family size."
         }
       ]
     },
     {
-      "title": "Write sets as words",
-      "summary": "Colour the ground set so that many sets contain one element of each colour. This turns the intersection condition into a test on individual columns.",
-      "ref": "§2 · The transversal reduction",
+      "page": 1,
+      "title": "1. The sunflower bound",
+      "summary": "The ground set can keep growing. Only the size of each member and the number of petals may enter the estimate.",
       "parts": [
         {
-          "text": "Enlarge each set to size $k$ using fresh elements belonging to that set alone.",
+          "page": 1,
+          "kind": "Definition",
+          "head": "Where must elements go?",
+          "text": "Distinct $A_1,\\ldots,A_r$ form a sunflower when $A_i\\cap A_j=C$ for every $i\\ne j$. The sets $A_i\\setminus C$ are its disjoint petals.",
+          "say": "An element seen twice belongs to a pairwise intersection, hence to all the sets. Every other element occurs once. Disjoint sets work too, with $C=\\varnothing$.",
+          "viz": "core"
+        },
+        {
+          "page": 1,
+          "kind": "Theorem 1.1",
+          "head": "Make the quantifiers precise",
+          "text": "For integers $r\\ge3$, $k\\ge1$, an avoiding family with sizes at most $k$ has at most $B_r^k$ members. In particular $M_r(k)\\le B_r^k$.",
+          "say": "The maximum ranges over every possible collection of available elements. A proof that depends on how many different elements are used would miss this quantifier."
+        },
+        {
+          "page": 1,
+          "kind": "Theorem 1.1",
+          "head": "An explicit form for the base",
+          "text": "With $H=\\log_2(2r)$ and $L=\\log_2(2H)$ one can use $$B_r=2^{CH^4L^{5/2}}$$ for an absolute constant $C$.",
+          "say": "The constant is universal. The two nested scales $H$ and $L$ will reappear in the geometric construction and the cost of recursive tests."
+        },
+        {
+          "page": 1,
+          "kind": "Earlier proof",
+          "head": "Find a small hitting set",
+          "text": "Take a maximal disjoint collection. Its union $U$ has at most $k(r-1)$ elements and intersects every member.",
+          "say": "A further disjoint set could be added if any member avoided $U$. Already $r$ disjoint members would give an empty-core sunflower."
+        },
+        {
+          "page": 1,
+          "kind": "Recurrence",
+          "head": "Where the factorial comes from",
+          "text": "For each $a\\in U$, remove $a$ from every member containing it. These smaller sets still avoid a sunflower. Thus $M_r(k)\\le k(r-1)M_r(k-1)$, giving $k!(r-1)^k$ [11].",
+          "say": "An offending collection after deletion would lift back by restoring $a$ to the core. Summing over $a$ may overcount, which is safe for an upper bound. Iterating pays for the current set size at every round."
+        },
+        {
+          "page": 1,
+          "kind": "Lower bound",
+          "head": "Choose one from each block",
+          "text": "Take $k$ disjoint blocks each of size $r-1$. The $(r-1)^k$ ways to choose one element from each give an avoiding family.",
+          "say": "Among $r$ choices in any block some choice repeats. A sunflower would have to use it in every row. Repeating this reasoning in all blocks forces identical sets.",
+          "viz": "blocks"
+        },
+        {
+          "page": 1,
+          "kind": "Open question",
+          "head": "How small could the base be?",
+          "text": "Thus $b_r=\\sup_{k\\ge1}M_r(k)^{1/k}\\ge r-1$. The estimate $b_r=O(r)$ remains open.",
+          "say": "The construction shows that a linear dependence would be optimal up to a constant. The theorem guarantees finiteness for each $r$ and a larger explicit upper bound as $r$ grows."
+        },
+        {
+          "page": 1,
           "kind": "Reduction",
-          "head": "Pad shorter sets privately",
-          "say": "For example, enlarge $\\{1,2\\}$ to $\\{1,2,u\\}$ and $\\{1,3\\}$ to $\\{1,3,v\\}$. Their intersection remains $\\{1\\}$ because the two new symbols differ. Distinctness is preserved as well.",
-          "why": "It now suffices to establish the result for sets of one size."
+          "head": "Make all sizes equal",
+          "text": "Extend each smaller member to size $k$ using fresh elements private to that member.",
+          "say": "Private elements never appear in pairwise intersections. A sunflower after padding gives one before padding, so it suffices to work with sets of exactly $k$ elements."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": "1.1 The obstruction in one coordinate",
+      "summary": "Turn sets into rows of symbols. A single column can certify that an entire array fails.",
+      "parts": [
+        {
+          "page": 2,
+          "kind": "Encoding",
+          "head": "One class per position",
+          "text": "If each set meets each of $k$ disjoint classes once, read it as a word in class order. Across $r$ rows, a constant column supplies a core element and a completely distinct column supplies petal elements.",
+          "say": "No element can migrate to another column because the classes are disjoint. A repeated letter within one column is therefore decisive.",
+          "viz": "example"
         },
         {
-          "text": "Assign each element one of $k$ colours independently and uniformly. A particular set receives every colour with probability $k!/k^k$.",
+          "page": 2,
+          "kind": "Figure 1",
+          "head": "Change one entry",
+          "text": "{{Row|First array|Second array;;1|$abc$|$abc$;;2|$ade$|$ade$;;3|$afg$|$adg$}} In the second array only rows 2 and 3 share $d$.",
+          "say": "Originally each pair met in $\\{a\\}$. Replacing $f$ by $d$ enlarges one intersection to $\\{a,d\\}$. The interactive array uses relabelled entries to test the same condition.",
+          "viz": "example"
+        },
+        {
+          "page": 2,
+          "kind": "Reduction",
+          "head": "What gets lost in colouring?",
+          "text": "Randomly assigning elements to classes will cost at most $k^k/k!\\le e^k$. Finite families suffice.",
+          "say": "A violation in an infinite family already occurs after choosing finitely many more members than the proposed bound. The exponential colouring cost can be folded into the final base."
+        },
+        {
+          "page": 2,
+          "kind": "Observation",
+          "head": "The diagonal survives",
+          "text": "Call constant and all-distinct columns admissible. In an avoiding family, an ordered tuple passing every column test must repeat one word $r$ times.",
+          "say": "A single all-distinct column makes every row different. If all other columns also pass, those distinct rows form the forbidden sunflower.",
+          "viz": "example"
+        },
+        {
+          "page": 2,
           "kind": "Counting",
-          "head": "Keep a colourful fraction",
-          "say": "For three elements there are $3^3=27$ ordered colourings, and six use every colour. The expected number of retained sets is the sum of their individual probabilities, even when sets overlap. At least one colouring achieves this average or better.",
-          "why": "The fraction can be small, but reversing this step costs at most a factor $e^k$. That can be absorbed into a fixed exponential base."
+          "head": "Filter independent choices",
+          "text": "Give each group one of $N$ words independently. Tests erase partial repetitions and return the same nonzero tensor on constant columns. The surviving $N$ choices are shared across all groups.",
+          "say": "Start with $N^r$ possible ordered choices. Any tuple away from the diagonal has a column that forces a zero factor. The test can behave arbitrarily on an all-distinct column.",
+          "viz": "diagonal"
         },
         {
-          "text": "Write each retained set in colour order as a word. For $r$ distinct words to form a sunflower, each column must be constant or have $r$ different letters.",
-          "kind": "Example",
-          "head": "Test a column yourself",
-          "say": "A constant column supplies one element of the core. A column of different letters adds a private element to each petal. Any letter repeated only partway down a column belongs to some pairwise intersections and is missing from another.",
-          "why": "The colours keep the alphabets disjoint. An element in one column can never reappear in another column.",
-          "viz": true
+          "page": 2,
+          "kind": "Comparison",
+          "head": "Charge for sharing",
+          "text": "Let a common label on sites $P$ cost $w(P)\\log_2N$. If the whole group costs $\\rho$ more per bit than the separate groups and each column costs at most $f$, then $$\\rho\\log_2N\\le kf.$$",
+          "say": "The logarithm turns tensor products into addition. The cost of changing independent choices into agreement cannot exceed the auxiliary resources consumed. A positive $\\rho$ yields $N\\le(2^{f/\\rho})^k$."
         },
         {
-          "text": "In a sunflower-free word family $\\mathcal W$, the only ordered $r$-tuples passing every column test are repetitions of the same word.",
-          "kind": "Proof step",
-          "head": "What survives when rows may repeat?",
-          "say": "If all the rows were distinct, passing every test would produce a forbidden sunflower. If two rows agree, every column contains a repeated letter. To pass, each column must then be constant down all the rows.",
-          "why": "The proof can start with every ordered tuple and filter it down to a single common choice of word."
+          "page": 2,
+          "kind": "Challenge",
+          "head": "The alphabet has no size bound",
+          "text": "The ratio $f/\\rho$ must stay bounded even as a symbol requires more and more bits.",
+          "say": "Comparing the binary names bit by bit might cost the entire length of a name. A uniform estimate has to reuse or recover most of that cost."
         }
       ]
     },
     {
-      "title": "Price a shared choice",
-      "summary": "The paper represents all choices at once by a tensor, a multidimensional array of coefficients. Its central inequality measures what it costs to turn independent choices into one shared choice.",
-      "ref": "§2 · Comparison of independent and shared labels",
+      "page": 3,
+      "title": "1.2 From fixed petals to a quantitative bound",
+      "summary": "The paper gives two constructions. Both shorten symbols temporarily and correct the false agreements introduced by shortening.",
       "parts": [
         {
-          "text": "For a group $P$ of sites and $L$ labels, write $$G_P(L)=\\sum_{j=1}^{L}\\bigotimes_{s\\in P}e_j.$$ Here $e_j$ denotes the basis vector for label $j$.",
+          "page": 3,
+          "kind": "Part I",
+          "head": "Check implications",
+          "text": "Two anchors can copy an agreed value to intermediate sites. Other implications compare shared symbols by summing over pairings $\\{x,x+p\\}$ and subtracting the unique false match.",
+          "say": "Two distinct binary names determine the unique nonzero difference $p$ that pairs them. Recovering that mistake lets the number of bits decrease without losing an exact equality test.",
+          "viz": "pair"
+        },
+        {
+          "page": 3,
+          "kind": "Part I",
+          "head": "A first estimate",
+          "text": "Planar geometry keeps the total cost of successive corrections bounded, yielding $\\log B_r=O(r^5)$.",
+          "say": "This already answers the fixed-$r$ question. The number of pair tests and the small geometric surplus make this first bound expensive when $r$ grows."
+        },
+        {
+          "page": 3,
+          "kind": "Part II",
+          "head": "Shorten the whole column",
+          "text": "Strip leading bits and shift the remaining strings by a mask. Repetitions persist. A rejected column can pass only by turning constant.",
+          "say": "A repeated pair can never split apart under a common function. If everything collapses to one output, a test inside a small prefix class can expose the repeated input.",
+          "viz": "mask"
+        },
+        {
+          "page": 3,
+          "kind": "Part II",
+          "head": "When nearly everyone agrees",
+          "text": "If almost every satellite reads one symbol, two separated groups each have that majority. Send their votes to two designated sites and compare with the anchors.",
+          "say": "One vote per group replaces a long series of pair tests. Lemma 8.2 bounds the price per output bit. Corollary 12.3 later also handles families with sunflowers via an extra tensor.",
+          "viz": "vote"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": "1.3 Earlier bounds and related questions",
+      "summary": "The literature varies both the parameter held fixed and the structure imposed on the family.",
+      "parts": [
+        {
+          "page": 3,
+          "kind": "History",
+          "head": "Two versions of the question",
+          "text": "Erdős and Rado [11] suggested substituting $c^k$ for $k!$, which would give a linear base in $r$. Erdős [9] also asked for an arbitrary base depending only on $r$. For three petals [2] gives $b_3\\ge\\sqrt{10}$.",
+          "say": "The block construction gives just 2 when $r=3$. A stronger example raises this to more than 3, warning against guessing the exact base from the simplest construction."
+        },
+        {
+          "page": 3,
+          "kind": "Random sampling",
+          "head": "Find petals in separate colours",
+          "text": "After [17], Alweiss, Lovett, Wu and Zhang [4] found a base polylogarithmic in $k$ for fixed $r$. They seek a core for which a random colour class usually contains a nonempty remainder.",
+          "say": "If each of $r$ classes fails with probability strictly less than $1/r$, their total failure probability is below one. Some colouring supplies all petals simultaneously."
+        },
+        {
+          "page": 3,
+          "kind": "Limitation",
+          "head": "Why random containment can lose a logarithm",
+          "text": "For fixed sampling parameters, families of size $(\\log k)^{(1-o(1))k}$ can lack that robust property [4]. Bounds in [22,7] have respective bases $Cr\\log(rk)$ and $Cr\\log(k+1)$.",
+          "say": "A robust sunflower must survive an extra sampling challenge. Forcing this stronger structure has a cost. Threshold questions [14,20] and monotone circuit lower bounds [24] also use related ideas [23]."
+        },
+        {
+          "page": 3,
+          "kind": "Restricted families",
+          "head": "Control the VC dimension",
+          "text": "For VC dimension $d\\ge1$, the bound in [16] has base $50dr$, following [5,13].",
+          "say": "A family shatters a set if its intersections with that set realise every subset. VC dimension records the largest shattered size, which may itself grow with $k$."
+        },
+        {
+          "page": 4,
+          "kind": "Comparison",
+          "head": "Which estimates apply without restrictions?",
+          "text": "[25] gives a base $O(r\\log(d+1))$. For unrestricted families [15] proposed $O(r^4)$, but [21] records an obstruction to its sequence-selection estimate.",
+          "say": "The latter claim cannot be used as a proved intermediate step here. This proof constructs the tests directly."
+        },
+        {
+          "page": 4,
+          "kind": "Ground-set version",
+          "head": "A different exponent",
+          "text": "For subsets of an $N$-element universe [12] sought an exponential improvement over $2^N$. Word reductions connect this to matrix multiplication [3]. Slice rank treats three petals [18], and [8] gives $3(2-1/(16r^3))^N$.",
+          "say": "The universe could contain millions of elements even when every set has size three. A good bound in terms of the universe can then be much too large."
+        },
+        {
+          "page": 4,
+          "kind": "Word version",
+          "head": "The remaining alphabet factor",
+          "text": "The word bound in [8] has base $(2r)^{2/(r-1)}D^{1-1/(r-1)}$ over $D$ symbols. Here the goal is a base independent of $D$.",
+          "say": "With $r=3$ this previous base scales like $\\sqrt D$. The reduction to arbitrary sets needs to allow arbitrarily many choices in each colour class."
+        },
+        {
+          "page": 4,
+          "kind": "Contents",
+          "head": "Read the two proofs in order",
+          "text": "Part I spans §§2–5 on pages 5–12. Part II spans §§6–12 on pages 13–34. References start on page 35.",
+          "say": "The shared counting argument is in §2. Sections 4 and 5 prove the equality test invoked earlier in §3. Part II reuses that test while replacing the geometry and correction strategy."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": "Part I · 2.1 The transversal reduction",
+      "summary": "Work first with finite word families. A probabilistic reduction will transfer an alphabet-independent estimate back to all sets.",
+      "parts": [
+        {
+          "page": 5,
           "kind": "Definition",
-          "head": "A diagonal records agreement",
-          "say": "For two sites this is an identity matrix. Its only nonzero entries have the same row and column number. For three sites the entries lie at positions $(j,j,j)$. Taking a tensor product over groups gives one summand for every independent choice of a label in each group.",
-          "why": "Use one group per row and the words of $\\mathcal W$ as labels. Each site in that group can read the chosen word."
+          "head": "Rows with repeated words allowed",
+          "text": "Let $\\mathcal W\\subseteq\\Sigma_1\\times\\cdots\\times\\Sigma_k$. For an ordered $r$-tuple of words passing all columns, two equal rows force every column to be constant.",
+          "say": "In each column those two entries agree. Admissibility then rules out the all-distinct option. Thus an admissible tuple is either diagonal or consists entirely of distinct words.",
+          "viz": "example"
         },
         {
-          "text": "A spectral point $\\varphi$ assigns values that multiply under tensor products, add under direct sums and cannot increase when each site applies a linear map. Write $h=\\log_2\\varphi$ on nonzero tensors.",
+          "page": 5,
+          "kind": "Equivalence",
+          "head": "Remember the position",
+          "text": "Identify $x$ with $\\{(i,x_i):1\\le i\\le k\\}$. Distinct such transversals form a sunflower exactly when all columns are admissible.",
+          "say": "The coordinate tags make two occurrences of a letter in different positions different elements. Constant columns give all pairwise intersections and different entries cannot contribute."
+        },
+        {
+          "page": 5,
+          "kind": "Colouring",
+          "head": "Count rainbow members",
+          "text": "Colour ground elements independently and uniformly with $k$ colours. Each member uses all colours with probability $k!/k^k$, so some colouring retains at least $(k!/k^k)|\\mathcal F|$ members.",
+          "say": "There are $k^k$ colourings of one $k$-set and $k!$ permutations of the colours. The mean count is a lower bound for the best colouring, even when members overlap.",
+          "viz": "rainbow"
+        },
+        {
+          "page": 5,
+          "kind": "Transfer",
+          "head": "Pay one exponential factor",
+          "text": "Read a retained member in colour order. A bound $M^k$ on avoiding word families gives $$|\\mathcal F|\\le(k^k/k!)M^k\\le(eM)^k.$$",
+          "say": "The inequality follows from $k!\\ge(k/e)^k$. The argument in [3] uses the partition method of [10]. The only additional factor in the base is Euler’s number."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": "2.2 The price of sharing a label",
+      "summary": "A tensor is an array with one index per site. Changing basis or projecting at each site separately is a local operation.",
+      "parts": [
+        {
+          "page": 5,
+          "kind": "Setting",
+          "head": "Sites, spaces and field",
+          "text": "Use at least two sites $S$, with finite-dimensional spaces $V_s$ over an algebraically closed field of characteristic $p\\gt0$. The tensor lies in $\\bigotimes_{s\\in S}V_s$.",
+          "say": "Characteristic two will do. The characteristic becomes important for the degree estimate later. The real-valued costs assigned to these arrays still use ordinary real arithmetic."
+        },
+        {
+          "page": 5,
+          "kind": "Operations",
+          "head": "What can be combined?",
+          "text": "A restriction $R\\to T$ acts by one linear map at each site. Products group factors at matching sites. A direct sum uses disjoint local blocks for its two inputs.",
+          "say": "Think of a product as carrying two labels at each site. A direct sum offers a choice of blocks, with every site in a summand using the same block."
+        },
+        {
+          "page": 5,
+          "kind": "Diagonal",
+          "head": "A label shared by a subset",
+          "text": "For nonempty $P\\subseteq S$ put $$E_P(j)=\\bigotimes_{s\\in P}e_j,\\qquad G_P(L)=\\sum_{j=1}^LE_P(j).$$ Other sites carry scalar one.",
+          "say": "For two sites and three labels the only nonzero entries are at $(1,1),(2,2),(3,3)$. Each basis name could itself stand for a word.",
+          "viz": "diagonal"
+        },
+        {
+          "page": 6,
+          "kind": "Spectral point",
+          "head": "Turn products into prices",
+          "text": "A spectral point sends zero to zero and the unit to one [26]. For $T\\ne0$, set $h(T)=\\log_2\\varphi(T)$. Since $T$ restricts to a unit, $h(T)\\ge0$.",
+          "say": "Choose any nonzero entry, project all sites onto its indices and rescale. Monotonicity makes the original value at least one."
+        },
+        {
+          "page": 6,
+          "kind": "Formula (2.1)",
+          "head": "A per-bit rate",
+          "text": "Define $w(P)=h(G_P(2))$. Then $$h(G_P(L))=w(P)\\log_2L,\\qquad0\\le w(P)\\le w(S)=1.$$",
+          "say": "Sharing one of eight labels is equivalent to sharing three binary labels. For other alphabet sizes a limiting argument fills the gaps."
+        },
+        {
+          "page": 6,
+          "kind": "Proof",
+          "head": "Squeeze between powers of two",
+          "text": "Take $m$ tensor copies. Their $L^m$ labels can be trimmed by projection. Compare with $2^{\\lfloor m\\log_2L\\rfloor}$ and $2^{\\lceil m\\log_2L\\rceil}$, divide prices by $m$ and pass to the limit.",
+          "say": "The two bounds differ by at most one bit of price before dividing. Afterwards the uncertainty tends to zero."
+        },
+        {
+          "page": 6,
+          "kind": "Normalisation",
+          "head": "Remove sites for free",
+          "text": "Mapping $e_j$ to 1 at a site forgets its label. Therefore $w$ increases weakly under inclusion. A singleton costs zero, whereas $G_S(2)$ is a direct sum of two units.",
+          "say": "A nonzero vector at one site can be made from a scalar by a local map. A shared binary choice at all sites has spectral value two, hence price one."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "2.3 The comparison",
+      "summary": "A controlled test consumes an auxiliary tensor and returns part of it when its controls agree. Count only the net cost.",
+      "parts": [
+        {
+          "page": 6,
+          "kind": "Control",
+          "head": "Read a word locally",
+          "text": "Maps indexed by a label combine into the linear map $e_x\\otimes v\\mapsto e_x\\otimes M_xv$. A site can retain the label while using a chosen coordinate to control a test.",
+          "say": "The prescription is linear on basis blocks. Apply it to each summand separately. To subtract two outputs, use a direct sum of inputs and multiply the second block by $-1$ at one site."
+        },
+        {
+          "page": 6,
+          "kind": "Implication",
+          "head": "What has to trigger a zero?",
+          "text": "Partition $S$ into $r$ groups. The rule $(U,V)\\to W$ demands that whenever $U,V$ agree, $W$ agrees with them.",
+          "say": "If $U,V$ differ, the rule is silent. A valid test must return a fixed nonzero $Q$ on three equal symbols and zero on a violation, with fixed input $R$ of net cost $h(R)-h(Q)$."
+        },
+        {
+          "page": 6,
+          "kind": "Proposition 2.1",
+          "head": "The central inequality",
+          "text": "Suppose the rules force admissibility, every rule $j$ has tests of cost at most $c_j$ for every alphabet, and $\\rho=w(S)-\\sum_J w(J)\\gt0$. Then $$\\rho\\log_2|\\mathcal W|\\le k\\sum_j c_j$$ for nonempty avoiding families.",
+          "say": "The surplus measures the difference between one shared label and independently shared group labels. The same rule costs are used on each of the $k$ coordinates."
+        },
+        {
+          "page": 6,
+          "kind": "Proof",
+          "head": "Give each group a word",
+          "text": "For $N=|\\mathcal W|$, start with $\\bigotimes_J G_J(N)$. Tensor it with the product $R$ of all test inputs. Keep the word labels while testing all rules on all columns.",
+          "say": "A tuple off the diagonal has an inadmissible column. A violated rule puts a zero tensor in the product, wiping out that whole summand.",
+          "viz": "diagonal"
+        },
+        {
+          "page": 7,
+          "kind": "Proof",
+          "head": "Collect surviving terms",
+          "text": "Each repeated word returns the same product $Q$. Thus $$(\\bigotimes_JG_J(N))\\otimes R\\longrightarrow G_S(N)\\otimes Q.$$",
+          "say": "The shared label marks which of the $N$ words survived. Monotonicity and (2.1) imply $\\rho\\log_2N\\le h(R)-h(Q)$, bounded by summing all test costs."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "2.4 Euclidean placement",
+      "summary": "Choose one evaluation that prices every subset simultaneously. This lets a drawing determine all the rates in a proof.",
+      "parts": [
+        {
+          "page": 7,
           "kind": "Definition",
-          "head": "A measure that local maps cannot increase",
-          "say": "The paper calls $h$ the price. Independent resources have additive prices. Let $w(P)=h(G_P(2))$. A label with $2^b$ possibilities can be treated as $b$ binary choices. Comparison with powers of two gives $h(G_P(L))=w(P)\\log_2 L$ for every positive $L$.",
-          "why": "The full set $S$ of sites has $w(S)=1$. A single site has weight zero. Geometry will let us choose the intermediate weights."
+          "head": "Look along random directions",
+          "text": "For a finite point set $P$ put $$\\delta(P)=\\sqrt{2\\pi}\\,\\mathbb E\\max_{x\\in P}\\langle G,x\\rangle,\\qquad G\\sim\\mathcal N(0,I_d).$$",
+          "say": "Project onto a random Gaussian vector and keep the largest projection. Taking the convex hull changes no maximum. Translating adds a random term of mean zero."
         },
         {
-          "text": "Use rules of the form $(U,V)\\to W$. When groups $U,V$ agree on a letter, group $W$ must share it. Each rule test uses a resource $R$ and returns a fixed nonzero $Q$ on complete agreement.",
-          "kind": "Proof step",
-          "head": "A failed implication kills a term",
-          "say": "A violation must give zero. When the two source letters differ, the output can be arbitrary. This freedom is safe because in a sunflower-free family every tuple of different or partly repeated rows has some failed rule, once the list of rules forces admissibility.",
-          "why": "One zero factor annihilates the whole summand. For every repeated word all the tests return their fixed tensors, so no genuine repeated word is lost."
+          "page": 7,
+          "kind": "Properties",
+          "head": "Lengths and semiperimeters",
+          "text": "A point has width zero, a segment has its length, and in the plane $\\delta$ is half the convex hull perimeter. Widths add under Minkowski sums.",
+          "say": "A segment is traversed twice in its degenerate boundary. For pointwise sums of two sets the maximum projection is the sum of the two maxima, giving additivity.",
+          "viz": "plane"
         },
         {
-          "text": "Let $\\rho=1-\\sum_J w(J)$, where $J$ runs over the groups. If each rule costs at most $c_j=h(R_j)-h(Q_j)$ per column, then $$\\rho\\log_2|\\mathcal W|\\le k\\sum_j c_j.$$",
+          "page": 7,
+          "kind": "Theorem 2.2",
+          "head": "Prices from a single placement",
+          "text": "For distinct sites in Euclidean space with $D=\\delta(S)\\gt0$, [19] supplies one spectral point over any field satisfying $w(P)=\\delta(P)/D$ for every nonempty $P\\subseteq S$.",
+          "say": "The full set costs one bit per bit by construction. In §8.2 the proof also needs the compatible assignment’s convexity, invariance under isometry and behaviour under scaling."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "3. A planar proof for fixed petal count",
+      "summary": "Place two anchor groups on segments and every remaining group at a single site. The extra width bought by joining the anchors will pay for agreement.",
+      "parts": [
+        {
+          "page": 7,
+          "kind": "Placement",
+          "head": "Two demands on the same diagram",
+          "text": "The total width must exceed the separate widths, yet each individual test needs suitable source and target widths for bounded cost.",
+          "say": "The first inequality concerns the entire array. Local tests may use selected subsets of sites, which is how the second demand can be met.",
+          "viz": "plane"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "3.1 Comparing and copying shared symbols",
+      "summary": "Two operations enforce the rules. A filter checks equality of shared symbols and a copying operation delivers a symbol inside a convex hull.",
+      "parts": [
+        {
+          "page": 7,
+          "kind": "Definition",
+          "head": "The equality filter",
+          "text": "For disjoint nonempty $P,T$, put $K=P\\cup T$. With common $b$-bit control $x$ on $P$ and $y$ on $T$, require $R\\mapsto\\mathbf1_{\\{x=y\\}}Q$ for fixed nonzero tensors $R,Q$.",
+          "say": "On an internally inconsistent group the output is unrestricted. This freedom lets an implication use two different source groups as one control when they agree."
+        },
+        {
+          "page": 8,
+          "kind": "Cost",
+          "head": "What length should be charged?",
+          "text": "Let $c_b(P,T)$ be the infimum of $h(R)-h(Q)$ among these filters. Choose $b=\\lceil\\log_2|\\Sigma|\\rceil$. A singleton alphabet needs no comparison.",
+          "say": "An alphabet of five symbols needs three bits. Unused binary names may simply go unused."
+        },
+        {
+          "page": 8,
+          "kind": "Theorem 3.1",
+          "head": "A sharp rate per bit",
+          "text": "Set $g=w(P)+w(T)-w(K)$, $g_-=\\max(0,-g)$ and $\\ell=\\log_2(2|K|)$. Then $$g_- b\\le c_b(P,T)\\le g_- b+Cw(K)\\sqrt{b\\ell}.$$",
+          "say": "After division by $b$, the square-root error tends to zero. For negative $g$ there is a positive price per bit. At $g=0$ the stated upper bound can still grow."
+        },
+        {
+          "page": 8,
+          "kind": "Theorem 3.1",
+          "head": "A uniform bound when there is slack",
+          "text": "When $g\\gt0$, a test costs at most $Cw(K)^2\\ell/g$ independently of $b$.",
+          "say": "For $(U,V)\\to W$, take sites of both sources in $P$ and of the target in $T$. A violation makes the two controls distinct, while a constant assignment returns the prescribed tensor."
+        },
+        {
+          "page": 8,
+          "kind": "Lemma 3.2",
+          "head": "Copy inside the hull",
+          "text": "If $P,Z$ are disjoint, nonempty and $w(P\\cup Z)=w(P)$, a common control $i\\in[N]$ on $P$ can produce $Q\\otimes E_Z(i)$ for cost at most $w(P)\\log_2(|Z|+2)$.",
+          "say": "Interior points do not enlarge a convex hull. This makes the equality of prices automatic when the targets lie inside the source hull.",
+          "viz": "plane"
+        },
+        {
+          "page": 8,
+          "kind": "Proof",
+          "head": "Store phases",
+          "text": "For $c=|Z|$, choose $L\\in\\{c+1,c+2\\}$ prime to the characteristic and a primitive $L$th root $\\zeta$. Supply $G_{P\\cup Z}(L^N)$ indexed by $t\\in(\\mathbb Z/L)^N$.",
+          "say": "Two consecutive integers cannot both be multiples of the characteristic. The root of unity lets unwanted terms cancel exactly."
+        },
+        {
+          "page": 8,
+          "kind": "Proof",
+          "head": "Erase one coordinate",
+          "text": "Sources delete $t_i$, with one applying $L^{-1}\\zeta^{-ct_i}$. Each target maps $e_t$ to $\\sum_{j=1}^N\\zeta^{t_j}e_j$.",
+          "say": "Keeping all other coordinates leaves $N-1$ shared phase labels available for return. Each selection of $i$ at a target supplies one positive copy of its exponent."
+        },
+        {
+          "page": 8,
+          "kind": "Proof",
+          "head": "Cancel the wrong outputs",
+          "text": "For $m$ targets selecting $i$, the factor $L^{-1}\\sum_{s=0}^{L-1}\\zeta^{(m-c)s}$ is zero unless $m=c$, then one. This leaves $G_P(L^{N-1})\\otimes E_Z(i)$.",
+          "say": "A geometric series around a full cycle cancels. Since $0\\le m\\le c\\lt L$, only exact agreement avoids cancellation. Equal widths make the net price just $w(P)\\log_2L$."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "title": "3.2 Placement and agreement rules",
+      "summary": "The two anchors act as a relay for any agreeing pair of groups.",
+      "parts": [
+        {
+          "page": 8,
+          "kind": "Rules (3.1)",
+          "head": "Propagate one repetition",
+          "text": "With anchors $A,B$ and satellites $Z_i$, use $$(A,B)\\to Z_i,\\quad(A,Z_i)\\to B,$$ $$(B,Z_i)\\to A,\\quad(Z_i,Z_j)\\to A\\quad(i\\lt j).$$",
+          "say": "An anchor pair forces all satellites. An anchor plus a satellite forces the second anchor. Two satellites force the first anchor and then the second. Any repetition forces a constant column."
+        },
+        {
+          "page": 8,
+          "kind": "Parameters",
+          "head": "Space the satellites",
+          "text": "For $1\\le i\\le r-2$, choose $$t=\\frac1{2(r-1)},\\qquad\\eta=\\frac{t^2}4,\\qquad y_i=1-\\frac{i}{r-1}.$$",
+          "say": "Successive heights differ by $2t$. The extra rectangle width $\\eta$ is much smaller, which will preserve slack in the local inequalities.",
+          "viz": "plane"
+        },
+        {
+          "page": 9,
+          "kind": "Figure 2",
+          "head": "Place the two anchors",
+          "text": "$A$ occupies the ends of the vertical unit segment at $x=0$ and sites $a_i=(0,y_i)$. $B$ has the corresponding sites at $x=1+\\eta$. Satellite $Z_i$ lies at $(t,y_i)$.",
+          "say": "The outer rectangle has semiperimeter $D=2+\\eta$. Only the two segments contribute separate widths, giving $\\rho=1-2/D=\\eta/D\\gt0$.",
+          "viz": "plane"
+        },
+        {
+          "page": 9,
+          "kind": "First rule",
+          "head": "Copy across a horizontal line",
+          "text": "For $(A,B)\\to Z_i$, the segment between $a_i$ and $b_i$ contains $Z_i$. Apply Lemma 3.2, then compare the delivered symbol locally.",
+          "say": "When both anchors agree, the satellite receives their symbol. A disagreement at that site can be erased by projecting onto the matching label.",
+          "viz": "plane"
+        },
+        {
+          "page": 9,
+          "kind": "Second case",
+          "head": "Test two satellites",
+          "text": "For $(Z_i,Z_j)\\to A$, use $P=\\{Z_i,Z_j\\}$ and $T=\\{a_i,a_j\\}$. With $d=|y_i-y_j|\\ge2t$, the gap is $(2d-d-t)/D\\ge t/D$.",
+          "say": "Two vertical segments cost $2d$ before normalisation. Their rectangle costs $d+t$. For $r=3$ there is only one satellite, so this rule never arises.",
+          "viz": "plane"
+        },
+        {
+          "page": 9,
+          "kind": "Third case",
+          "head": "Use the triangle inequality",
+          "text": "Adding a site at height $y$ and distance $s$ from a unit segment increases its semiperimeter by $$\\frac{\\sqrt{y^2+s^2}+\\sqrt{(1-y)^2+s^2}-1}2\\ge\\frac{\\sqrt{1+4s^2}-1}2.$$",
+          "say": "Add vectors $(y,s)$ and $(1-y,s)$. Their lengths sum to at least the length of $(1,2s)$. This covers either anchor as source.",
+          "viz": "plane"
+        },
+        {
+          "page": 9,
+          "kind": "Third case",
+          "head": "Keep a positive gap",
+          "text": "For $s=t$ or $1+\\eta-t\\ge t$, the increase exceeds $t^2/2$ since $t\\le1/4$. Subtract the extra width $\\eta$ of the rectangle to obtain $g\\gt\\eta/D$.",
+          "say": "Rationalising gives $2t^2/(\\sqrt{1+4t^2}+1)$. Its denominator is below four. Both mixed implications can therefore use Theorem 3.1."
+        },
+        {
+          "page": 9,
+          "kind": "Conclusion",
+          "head": "Count the costs",
+          "text": "At most five sites enter a test. There are $O(r)$ mixed rules at $O(r^2)$ each, $O(r^2)$ satellite-pair rules at $O(r)$ each and $O(r)$ copies at constant cost.",
+          "say": "The total per column is $O(r^3)$. Dividing by $\\rho$ of order $r^{-2}$ gives $\\log_2|\\mathcal W|=O(r^5k)$. The set reduction adds only $O(k)$."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "title": "4. Broadcasting a shared label",
+      "summary": "Broadcasting means sending a symbol known to several sources to new sites. The sources can recover a shared diagonal as part of the same operation.",
+      "parts": [
+        {
+          "page": 10,
+          "kind": "Basic construction",
+          "head": "Select one summand",
+          "text": "A source can select the $x$ term of a diagonal over $K=P\\cup Z$. This costs $w(K)b$ for $N=2^b$ possible names.",
+          "say": "A naive broadcast spends the whole initial diagonal. The following construction returns another one spread over the original sources, worth $w(P)b$."
+        },
+        {
+          "page": 10,
+          "kind": "Lemma 4.1",
+          "head": "The broadcast estimate",
+          "text": "For $\\ell=\\log_2(2|K|)$, agreeing controls on $P$ give $G_P(N)\\otimes E_Z(x)$ at net cost $$\\le(w(K)-w(P))b+O(w(K)\\sqrt{b\\ell}).$$",
+          "say": "The leading term charges for the newly covered width. The overhead divided by $b$ tends to zero for a fixed placement."
+        },
+        {
+          "page": 10,
+          "kind": "Lower bound",
+          "head": "Use every control at once",
+          "text": "Give the sources $G_P(N)$ as retained control. Any solution returning a fixed $Q$ yields $G_P(N)\\otimes R\\to G_K(N)\\otimes Q$, so net cost is at least $(w(K)-w(P))b$.",
+          "say": "The test acts linearly on the sum of all controls. The same word now spans the targets as well, and monotonicity charges for that change."
+        },
+        {
+          "page": 10,
+          "kind": "Easy cases",
+          "head": "When direct transmission suffices",
+          "text": "Carry an independent $G_P(N)$ through the elementary broadcast. This suffices for $a=|P|=1$ or $b\\le\\ell$. Hence assume $a\\ge2$, $b\\gt\\ell$ and let $c=|Z|$.",
+          "say": "A singleton has weight zero. In the other easy case, $w(P)b\\le w(K)\\sqrt{b\\ell}$ fits inside the allowable overhead."
+        },
+        {
+          "page": 10,
+          "kind": "Encoding",
+          "head": "Two equal-length codes",
+          "text": "In $V=\\{0,\\ldots,q-1\\}^m$ choose $N$ vectors of one norm as $H$. For each $u\\in H$, choose $N$ vectors $V_u$ of common norm and common inner product with $u$.",
+          "say": "The vectors in $H$ represent messages. Indices in $V_u$ will give the labels on the returned diagonal. Their equal lengths force equality in a later average.",
+          "viz": "sphere"
+        },
+        {
+          "page": 10,
+          "kind": "Equation (4.1)",
+          "head": "A single vector constraint",
+          "text": "For target labels $g_z\\in H$ and source labels $v_j\\in V_u$, impose $$\\sum_{z\\in Z}g_z=cu+\\sum_{j=2}^av_j-(a-1)v_1.$$",
+          "say": "If every target is $u$ and all source vectors coincide, the identity certainly holds. The codes are designed to make the converse hold too."
+        },
+        {
+          "page": 10,
+          "kind": "Proof",
+          "head": "Project along the message",
+          "text": "Taking the inner product with $u$ removes all $v_j$ terms. Hence $\\sum_z\\langle u,g_z\\rangle=c\\|u\\|^2$, forcing every $g_z=u$.",
+          "say": "Each projection is at most $\\|u\\|^2$ by equal norms. A sum attaining the combined maximum forces equality term by term.",
+          "viz": "sphere"
+        },
+        {
+          "page": 10,
+          "kind": "Proof",
+          "head": "Force the return labels to agree",
+          "text": "Now $v_1$ is the average of the others. Equal norms imply $\\sum_{j=2}^a\\|v_j-v_1\\|^2=0$. Exactly the $N$ common choices in $V_u$ survive.",
+          "say": "A nontrivial average of distinct points on one sphere lies inside it. Behrend [6] used this geometric observation to exclude progressions.",
+          "viz": "sphere"
+        },
+        {
+          "page": 10,
+          "kind": "Implementation",
+          "head": "Work modulo a large integer",
+          "text": "Take $L=(a+c-1)(q-1)+1$, increasing by one if necessary to avoid the characteristic. In $\\Gamma=(\\mathbb Z/L)^m$ each coordinate difference in (4.1) has absolute value below $L$.",
+          "say": "After moving negative terms across, each side has $a+c-1$ entries of size at most $q-1$. Equality modulo $L$ therefore detects actual equality."
+        },
+        {
+          "page": 10,
+          "kind": "Character test",
+          "head": "Represent the zero indicator",
+          "text": "For the difference $D\\in\\Gamma$, $$\\mathbf1_{\\{D=0\\}}=|\\Gamma|^{-1}\\sum_{\\chi\\in\\widehat\\Gamma}\\chi(D).$$",
+          "say": "Characters convert addition of vectors into multiplication of phase factors. For a nonzero difference the phases sum to zero. For zero they all equal one."
+        },
+        {
+          "page": 11,
+          "kind": "Local maps",
+          "head": "Factor the phase",
+          "text": "Supply $G_K(|\\Gamma|)$ indexed by $\\chi$. Targets use $\\chi(g_z)$, sources $j\\ge2$ use $\\chi(-v_j)$, and source 1 uses $|\\Gamma|^{-1}\\chi((a-1)v_1-cu)$.",
+          "say": "Multiplying the local coefficients recovers exactly the previous sum. Only the sources need know $u$. The surviving output is $G_P(N)\\otimes E_Z(u)$."
+        },
+        {
+          "page": 11,
+          "kind": "Parameters",
+          "head": "Make the box large enough",
+          "text": "Choose $d=\\lceil\\sqrt{b\\ell}\\rceil+4$, $q=2^d$ and $m=\\lceil b/d\\rceil+6$. Both squared norm and fixed inner product have at most $B=1+m(q-1)^2\\le q^3$ possible values.",
+          "say": "Because $m\\le d+6\\le q$, sorting vectors by these two statistics costs at most a factor $q^6$. Six extra coordinates compensate."
+        },
+        {
+          "page": 11,
+          "kind": "Pigeonhole argument",
+          "head": "Find both codes",
+          "text": "$|V|/B^2\\ge q^{m-6}\\ge2^b$. Pigeonhole first by norm for $H$, then by both statistics for each $V_u$.",
+          "say": "For a given message the second code can depend on that message. The same box works for every choice."
+        },
+        {
+          "page": 11,
+          "kind": "End of proof",
+          "head": "Subtract the return",
+          "text": "Since $\\log_2L\\le d+\\ell$, $$\\log_2|\\Gamma|\\le(b/d+7)(d+\\ell)\\le b+O(\\sqrt{b\\ell}).$$",
+          "say": "The two error scales $d$ and $b\\ell/d$ balance near $\\sqrt{b\\ell}$. Price the input at rate $w(K)$ and deduct $w(P)b$ for the recovered diagonal."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "title": "5. Constructing the equality test",
+      "summary": "Shorten the alphabet by one bit. One matching introduces a false agreement, and two broadcasts reconstruct the unwanted term so that it can be cancelled.",
+      "parts": [
+        {
+          "page": 11,
+          "kind": "Proof of Theorem 3.1",
+          "head": "Two lower bounds",
+          "text": "Fixed equal controls give $R\\to Q$. Supplying independent retained diagonals yields $G_P(2^b)\\otimes G_T(2^b)\\otimes R\\to G_K(2^b)\\otimes Q$.",
+          "say": "The first map implies nonnegative cost. The second costs at least $-gb$. Their maximum is the asserted lower bound $g_-b$.",
+          "viz": "diagonal"
+        },
+        {
+          "page": 11,
+          "kind": "Construction",
+          "head": "Pair by exclusive-or",
+          "text": "First assume $S=K$. Identify labels with binary vectors in $\\mathbb F_2^b$. Every nonzero $p$ pairs $x$ with $x+p$. Give each pair one $(b-1)$-bit name $\\pi_p(x)$.",
+          "say": "Adding the same nonzero binary string twice returns the original. Each matching therefore consists of disjoint pairs, independent of the tensor field’s characteristic.",
+          "viz": "pair"
+        },
+        {
+          "page": 11,
+          "kind": "Identity",
+          "head": "Keep the matching index",
+          "text": "Summing $E_K(p)$ over $p\\ne0$ with $\\pi_p(x)=\\pi_p(y)$ gives $G_K(2^b-1)$ for $x=y$ and $E_K(x+y)$ otherwise.",
+          "say": "Equality survives every pairing. Distinct names collide only for the one difference $p=x+y$. Retaining $p$ tells the correction exactly which term to remove.",
+          "viz": "pair"
+        },
+        {
+          "page": 11,
+          "kind": "Correction",
+          "head": "Send the difference back",
+          "text": "Broadcast $x$ from $P$ to $T$. At $T$, map $e_x$ to $e_{x+y}$ for $x\\ne y$, killing $e_y$. Broadcast this new label back to $P$ while keeping it on $T$.",
+          "say": "The output on disagreement is the unique erroneous matching label shared across $K$. On agreement the correction vanishes.",
+          "viz": "pair"
+        },
+        {
+          "page": 12,
+          "kind": "Equation (5.1)",
+          "head": "Cost of the two broadcasts",
+          "text": "Let $U_b,V_b$ be the products of their inputs and returns. The output on disagreement is $V_b\\otimes E_K(x+y)$ and $$h(U_b)-h(V_b)\\le(1-g)b+C_0\\sqrt{b\\ell}.$$",
+          "say": "Add the leading rates $1-w(P)$ and $1-w(T)$. Since $g=w(P)+w(T)-1$, the result is $1-g$."
+        },
+        {
+          "page": 12,
+          "kind": "Recursion",
+          "head": "Choose the return first",
+          "text": "Take $R_0=Q_0=1$, $L_b=2^b-1$ and $$Q_b=Q_{b-1}\\otimes V_b\\otimes G_K(L_b).$$",
+          "say": "The shorter test acts on pair names. On equal controls it preserves the entire matching diagonal, so that diagonal can be credited back."
+        },
+        {
+          "page": 12,
+          "kind": "Recursion",
+          "head": "Align the two outputs",
+          "text": "Use $$R_b=(R_{b-1}\\otimes V_b\\otimes G_K(L_b))\\oplus(Q_{b-1}\\otimes U_b).$$ Negate the second branch at one site.",
+          "say": "On disagreement each branch now produces $Q_{b-1}\\otimes V_b\\otimes E_K(x+y)$ before subtraction. In characteristic two subtraction is addition and the duplicate still cancels."
+        },
+        {
+          "page": 12,
+          "kind": "Price ratio",
+          "head": "The correction is the only increment",
+          "text": "For $f_b=\\varphi(R_b)/\\varphi(Q_b)$, $$f_0=1,\\qquad f_b=f_{b-1}+\\frac{\\varphi(U_b)}{L_b\\varphi(V_b)}\\le f_{b-1}+2^{1-gb+C_0\\sqrt{b\\ell}}.$$",
+          "say": "The direct sum adds spectral values. In the recursive term $V_b$ and the matching diagonal cancel from the ratio. In the other term $L_b\\ge2^{b-1}$ supplies the saving."
+        },
+        {
+          "page": 12,
+          "kind": "General bound",
+          "head": "Sum the first increments",
+          "text": "Bound each of the first $b$ increments by $2^{1+g_- b+C_0\\sqrt{b\\ell}}$. Taking logarithms yields $\\log_2f_b\\le g_- b+C_1\\sqrt{b\\ell}$.",
+          "say": "There are at most $b+1$ contributions including the starting value. Their logarithmic overhead $O(\\log(b+1))$ fits into the square-root allowance."
+        },
+        {
+          "page": 12,
+          "kind": "Positive gap",
+          "head": "Sum the infinite tail",
+          "text": "For $g\\gt0$, $C_0\\sqrt{b\\ell}\\le gb/2+C_0^2\\ell/(2g)$ gives $$f_b\\le1+\\frac{2^{1+C_0^2\\ell/(2g)}}{2^{g/2}-1}.$$",
+          "say": "The term $2^{-gb/2}$ is geometric. Since $0\\lt g\\le1$, taking logarithms now costs $O(\\ell/g)$ regardless of how long the labels are.",
+          "viz": "series"
+        },
+        {
+          "page": 12,
+          "kind": "Embedding",
+          "head": "The zero-width case",
+          "text": "Restore the larger site set $S$ and let $\\theta=w(K)$. If $\\theta=0$, select each control from a shared $G_K(2^b)$ at one site per group and forget the remaining indices.",
+          "say": "The two projections can both succeed only when the controls agree. The shared diagonal itself costs zero."
+        },
+        {
+          "page": 12,
+          "kind": "Embedding",
+          "head": "Rescale a positive width",
+          "text": "For $\\theta\\gt0$ pad tensors by scalars outside $K$ via $\\iota$ and put $\\psi(X)=\\varphi(\\iota X)^{1/\\theta}$. In $(X\\oplus_KY)^{\\otimes m}$ the terms with $j$ copies of $X$ have an extra diagonal $G_K(\\binom mj)$.",
+          "say": "The diagonal records which positions use $X$. Padding makes additivity less immediate because the outside sites do not know the block index."
+        },
+        {
+          "page": 13,
+          "kind": "Proof",
+          "head": "Prove additivity by taking roots",
+          "text": "A projection extracts each group. Conversely their padded direct sum maps onto the padded power. After taking power $1/\\theta$, group values are $\\binom mj\\psi(X)^j\\psi(Y)^{m-j}$.",
+          "say": "The maximum and the binomial sum differ by at most a factor $m+1$. The polynomial factors disappear on taking $m$th roots. Hence $\\psi(X\\oplus_KY)=\\psi(X)+\\psi(Y)$."
+        },
+        {
+          "page": 13,
+          "kind": "Conclusion",
+          "head": "Restore the scale",
+          "text": "The gap for $\\psi$ equals $g/\\theta$. Padding multiplies prices by $\\theta$, giving the error $C_1w(K)\\sqrt{b\\ell}$ and, for positive $g$, total cost $O(w(K)^2\\ell/g)$.",
+          "say": "This completes Theorem 3.1. Dividing the lower and upper estimates by $b$ also proves the limiting rate. The construction from §3 now has all its ingredients."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "title": "Part II · 6. Testing a whole column",
+      "summary": "Replace the many pairwise implications with one operation on all the active symbols. Its cost must grow slowly with the number of rows.",
+      "parts": [
+        {
+          "page": 13,
+          "kind": "Goal",
+          "head": "One test instead of every pair",
+          "text": "For $r\\ge4$ let $H=\\log_2(2r)$, $L=\\log_2(2H)$. A column gate must preserve constant inputs and kill nonconstant inputs with a repeat. Its value on all-distinct inputs is free.",
+          "say": "The planar proof tested up to $\\binom r2$ possible agreeing pairs. Part II handles many possible repeats at once. Three petals are already covered by Part I.",
+          "viz": "example"
+        },
+        {
+          "page": 13,
+          "kind": "Setup",
+          "head": "Anchors and active satellites",
+          "text": "Anchors $A,B$ have joint width one and individual widths totalling $1-s$. Active satellites are a subset of the remaining singleton sites.",
+          "say": "A singleton contributes no individual price. The surplus in the comparison is precisely $s$, regardless of which satellites are active."
+        },
+        {
+          "page": 13,
+          "kind": "Shortening",
+          "head": "Shift tails by masks",
+          "text": "Write each input as head $a$ and tail $v$ of $b'$ bits. For each head sum over a public mask $m_a$ and test the shorter symbols $v+m_a$ using bitwise addition modulo two.",
+          "say": "Agreement preserves every mask choice. A genuine repeated symbol stays repeated, so a violating input can survive only by collapsing all shifted tails to one value $z$.",
+          "viz": "mask"
+        },
+        {
+          "page": 13,
+          "kind": "Constraint",
+          "head": "Which masks give a false tie?",
+          "text": "At fixed $z$, a present head forces $m_a=v+z$. Two distinct tails at that head rule out any solution. Missing heads have unconstrained masks.",
+          "say": "The same mask cannot turn two different inputs into the same output. Summing directly over every possible $z$ would cost $b'$ extra bits.",
+          "viz": "mask"
+        },
+        {
+          "page": 14,
+          "kind": "Figure 3",
+          "head": "Trace one erroneous agreement",
+          "text": "{{Site|A|B|P|R|T;;Head|00|01|10|10|11;;Tail|10|01|11|11|10;;Mask|11|00|10|10|11;;Shifted|01|01|01|01|01}} At $z=01$ the repeated satellites require mask $10$.",
+          "say": "For example $11+01=10$ by bitwise exclusive-or. The shortened column with auxiliary anchors is $(u,t,10,10)$ and survives only at $u=t=10$.",
+          "viz": "mask"
+        },
+        {
+          "page": 14,
+          "kind": "Savings",
+          "head": "Recover both anchor masks",
+          "text": "Assume neither anchor symbol repeats. At a false tie each anchor occupies a head alone. It computes its mask from $z$ and broadcasts it at rate $1-w(A)$ or $1-w(B)$.",
+          "say": "The two broadcasts save $(1-s)b'$ compared with supplying full mask diagonals. Of the $b'$ bits spent on $z$, only $sb'$ remain uncovered."
+        },
+        {
+          "page": 14,
+          "kind": "Savings",
+          "head": "Use a repeated head",
+          "text": "Auxiliary anchors of widths totalling $1-s'$ receive dummy labels $u,t$. Feed them and the required masks in a repeated head into a shorter test. If all required masks coincide, just one dummy pair survives.",
+          "say": "If they differ, a repetition remains and the shorter test kills every pair. On a tie the auxiliary anchors broadcast their shared value from joint width one, saving $s'b'$ before test costs.",
+          "viz": "mask"
+        },
+        {
+          "page": 14,
+          "kind": "Inclusion and exclusion",
+          "head": "Find the correction without guessing",
+          "text": "For exact operations $I_i$ and shorter tests $T_i$, use $$I_0\\otimes I_1-(I_0-T_0)\\otimes(I_1-T_1).$$",
+          "say": "At a head with a repeat, $I_i=T_i$, making the product of differences zero. Expanding cancels the term with no shorter test, so every remaining branch earns a saving."
+        },
+        {
+          "page": 14,
+          "kind": "Guard",
+          "head": "Ensure recursive calls shrink",
+          "text": "An initial gate removes violating inputs with repeated anchors or more than $(1-p_0)n$ identical satellite symbols. On surviving violations an oversized head therefore cannot have a single tail.",
+          "say": "If an oversized head had one tail it would already trigger the guard. Its exact correction is zero, and recursive tests need only inspect smaller heads."
+        },
+        {
+          "page": 14,
+          "kind": "Majority",
+          "head": "Detect a large repetition cheaply",
+          "text": "Split active sites into two balanced and geometrically separated classes. A sufficiently frequent symbol wins a strict majority in both classes.",
+          "say": "For example, nine identical votes out of ten leave at least four of five on either side of an equal split. The task is to collect a vote without reading every symbol separately.",
+          "viz": "vote"
+        },
+        {
+          "page": 15,
+          "kind": "Projection",
+          "head": "Price only the requested bits",
+          "text": "Section 8 sends projected majority values at one wire cost per class. Section 9 gives the two destinations enough extra width, and Lemma 7.3 uses this to test full equality.",
+          "say": "Even if a projected collision occurs, a strict majority remains a majority after projection. Section 10 will collect these checks into one guard."
+        },
+        {
+          "page": 15,
+          "kind": "Strategy",
+          "head": "Three successive cost bounds",
+          "text": "Keep a split when only bit length changes. A branch can change active sites only $O(\\log r)$ times. Section 12 passes from a small linear slope to logarithmic cost and then to a bound independent of bit length.",
+          "say": "The last improvement comes from enlarging the anchor groups. A small saving on each remaining tail bit makes the correction series converge."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "title": "7.1 Gates, controls and returned tensors",
+      "summary": "The next prices hold for all allowed inputs, even when a promised output formula is only needed on special inputs.",
+      "parts": [
+        {
+          "page": 15,
+          "kind": "Definition",
+          "head": "Retain the basis controls",
+          "text": "Write $e_x=\\bigotimes_{v\\in S}e_{x_v}$. For domain $D$ a gate acts as $$\\sum_{x\\in D}e_x\\otimes Y_x\\mapsto\\sum_{x\\in D}e_x\\otimes Y_x\\otimes F(x).$$",
+          "say": "The auxiliary registers $Y_x$ can carry resources from earlier computations. Keeping the controls means later operations can reuse them."
+        },
+        {
+          "page": 15,
+          "kind": "Definition",
+          "head": "Domain versus promise",
+          "text": "Set $h(0)=-\\infty$. Cost at most $c$ means $h(F[Y])\\le h(Y)+c$ for every input on the domain. A promise restricts only where an output is specified.",
+          "say": "Two branches can cancel on the promised inputs even if no one site can check the promise. Both must still respect the price bound on the entire domain."
+        },
+        {
+          "page": 15,
+          "kind": "Composition",
+          "head": "Pass controls safely",
+          "text": "Local copying, computing and erasing have zero cost. Successive costs add provided every surviving new control tuple lies in the next domain.",
+          "say": "One gate may enforce a domain by killing inadmissible inputs first. A promise alone cannot justify feeding unpromised control tuples outside the next domain."
+        },
+        {
+          "page": 15,
+          "kind": "Communication",
+          "head": "Public and private labels",
+          "text": "A public control is free to read. Summing over a fresh public $d$-bit label costs $d$ via $G_S(2^d)$. Sending from $u$ to $v$ costs $d\\,w(\\{u,v\\})$.",
+          "say": "For a private transmission select the sender’s value in a two-site diagonal. Only those two sites need share its price."
+        },
+        {
+          "page": 16,
+          "kind": "Equation (7.1)",
+          "head": "Combine alternatives",
+          "text": "A sum is a restriction of a direct sum. Hence $$2^{h(\\sum_jX_j)}\\le\\sum_j2^{h(X_j)}.$$",
+          "say": "Add spectral values before taking a logarithm. For $m$ equal-cost branches of cost $c$ this costs at most $c+\\log_2m$. A minus sign at one site is free."
+        },
+        {
+          "page": 16,
+          "kind": "Equation (7.2)",
+          "head": "Count bits by interpolation",
+          "text": "For local bits $b_i$ with $n\\le r$, $$\\mathbf1_{\\{\\sum_i b_i=t\\}}=[z^t]\\prod_{i=1}^nz^{b_i}.$$ The cost is at most $\\log_2(n+1)$.",
+          "say": "Each site contributes its own factor. Evaluations at $n+1$ distinct field elements determine all coefficients of a polynomial of degree at most $n$.",
+          "viz": "count"
+        },
+        {
+          "page": 16,
+          "kind": "Limits",
+          "head": "Recover the missing value",
+          "text": "If $X(t)$ has degree at most $d$ and price at most $c$ for nonzero $t$, interpolate $X(t)^{\\otimes n}$ at $dn+1$ nonzero points. Then $nh(X(0))\\le nc+\\log_2(dn+1)$.",
+          "say": "Dividing by $n$ makes the extra logarithm disappear. The limiting price is at most $c$ even at the excluded value."
+        },
+        {
+          "page": 16,
+          "kind": "Offsets",
+          "head": "Align different returns",
+          "text": "A fixed nonzero return $Q$ reduces gross cost by $h(Q)$. For branches returning $Q_i$, supply all the other $Q_j$ in branch $i$, leaving common offset $\\bigotimes_jQ_j$.",
+          "say": "Every branch now has compatible output spaces. Deducting the common return after summing leaves at most $\\log_2\\sum_i2^{c_i}$ in net cost."
+        },
+        {
+          "page": 16,
+          "kind": "Lemma 7.1",
+          "head": "Diagonal comparison for gates",
+          "text": "For disjoint groups $P_i$ with union $K$ of weight one and $s=1-\\sum_iw(P_i)\\gt0$, let column gates cost $f_j$ net. If they accept constants and kill violations, $$s\\log_2 N\\le\\sum_{j=1}^kf_j$$ for $N$ avoiding words.",
+          "say": "The domain must include every tuple formed from the family. A separate cost may be used for each coordinate, unlike a single uniform estimate.",
+          "viz": "diagonal"
+        },
+        {
+          "page": 16,
+          "kind": "Proof",
+          "head": "Cancel all offsets",
+          "text": "Supply independent group diagonals, compute symbols locally and erase them after all gates. The output is $G_K(N)\\otimes\\bigotimes_jQ_j$.",
+          "say": "Only constant tuples survive. The initial price is $(1-s)\\log_2N$. On comparing input plus gross costs with output, the prices of the fixed returns cancel.",
+          "viz": "diagonal"
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "title": "7.2 Broadcasting and equality",
+      "summary": "There are two kinds of evidence that several sources agree. They support different transmission estimates.",
+      "parts": [
+        {
+          "page": 16,
+          "kind": "Distinction",
+          "head": "Where is agreement guaranteed?",
+          "text": "A domain requiring common inputs allows an exact rate. Agreement only promised on some inputs needs the controlled constructions of Part I.",
+          "say": "Only a domain guarantee applies to every summand present in a tensor. A promise may leave arbitrary other summands to be handled at bounded cost."
+        },
+        {
+          "page": 17,
+          "kind": "Lemma 7.2",
+          "head": "Broadcast and equality rates",
+          "text": "For $K=P\\cup Z$ define $c_b=w(K)-w(P)$ and $c_e=\\max\\{0,w(K)-w(P)-w(Z)\\}$. With agreement throughout the domain, broadcasting and equality cost at most $c_b b$ and $c_e b$ with unit return.",
+          "say": "The subscript on $c_b$ here stands for broadcast. Each task has zero cost with zero bits. Equality charges only for the positive part of a deficit."
+        },
+        {
+          "page": 17,
+          "kind": "Lemma 7.2",
+          "head": "Promised agreement",
+          "text": "On a promise add $O(\\sqrt{b\\log_2(2|K|)})$ to either net cost, with fixed nonzero offsets. When $w(K)=w(P)$, promised broadcast costs just $O(\\log_2(2|K|))$.",
+          "say": "Lemma 4.1 and Theorem 3.1 give the first two bounds. Lemma 3.2 avoids a dependence on $b$ in the equal-width case."
+        },
+        {
+          "page": 17,
+          "kind": "Proof",
+          "head": "Normalise on the participating sites",
+          "text": "When $w(K)\\gt0$ use the gap $g'=(w(P)+w(Z)-w(K))/w(K)$ in §5 and multiply the bound back by $w(K)$. At zero width use a direct equality filter.",
+          "say": "The logarithm from summing over lengths is absorbed into the square-root error. The construction uses local maps, so the price estimate remains valid with arbitrary auxiliary registers."
+        },
+        {
+          "page": 17,
+          "kind": "Proof",
+          "head": "Eliminate overhead on an agreed domain",
+          "text": "For an input $Y$, concatenate controls across $n$ copies. If the desired output is $Y'$, subtracting the offset price gives $$nh(Y')\\le nh(Y)+c_*nb+O(\\sqrt{nb\\ell}).$$",
+          "say": "Equality of concatenated labels means all $n$ component equalities hold. Divide by $n$ and let $n$ grow. The extra cost per copy vanishes."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "title": "7.3 Equality from projected labels",
+      "summary": "A strict majority may be known only through a chosen short projection. A geometric surplus allows full equality to be tested using such projections.",
+      "parts": [
+        {
+          "page": 17,
+          "kind": "Lemma 7.3",
+          "head": "The projection interface",
+          "text": "For $a=2$ or 3 labels $y_i$ of length $b$ on a promise, suppose any public projection $\\pi$ to $l$ bits can output $J\\otimes\\bigotimes_i E_{P_i}(\\pi(y_i))$ at cost $j+\\lambda l+t$.",
+          "say": "The $P_i$ are disjoint nonempty groups with union $K$ of weight one. The tensor $J$ may depend on the original input, even be zero, but must not vary with the projection."
+        },
+        {
+          "page": 18,
+          "kind": "Lemma 7.3",
+          "head": "Required width and conclusion",
+          "text": "Assume $j,t\\ge0$, $0\\le\\lambda\\le2$, $0\\lt\\sigma\\le1$ and $\\sum_i w(P_i)\\ge1+\\lambda+\\sigma$. For three groups also require $w(P_i\\cup P_j)\\ge w(P_i)+w(P_j)$ for each pair.",
+          "say": "The extra $\\sigma$ pays for correcting coincidences introduced by shortening. The pair condition makes the price of a two-group comparison plus broadcast simplify exactly."
+        },
+        {
+          "page": 18,
+          "kind": "Conclusion",
+          "head": "A length-independent test",
+          "text": "The output on the promise is $Q\\otimes J\\,\\mathbf1_{\\{y_1=\\cdots=y_a\\}}$ for fixed $Q\\ne0$, with net cost $$j+O(t+\\log_2(2|S|)+\\sigma^{-1}\\log_2(2|K|)).$$",
+          "say": "The bound is independent of the original bit length. Returning $J$ unchanged will let the majority procedure recover its allowance later."
+        },
+        {
+          "page": 18,
+          "kind": "Induction",
+          "head": "Compare all projections",
+          "text": "Construct equality for projected labels at each length $l$, with common offset $Q_l$ independent of $\\pi$. At $l=0$ the supplied operation gives $J$ at cost $j+t$ and $Q_0=1$.",
+          "say": "An empty projection has only one output. No comparison is needed, but retaining the same $J$ is essential for later subtraction."
+        },
+        {
+          "page": 18,
+          "kind": "Shortening",
+          "head": "Remove one leading bit",
+          "text": "Write $\\pi(y_i)=(h_i,x_i)$ with tails of length $d=l-1$. Supply two public masks $g_0,g_1$ and compare the projections $x_i+g_{h_i}$ recursively.",
+          "say": "Equal labels preserve both mask diagonals and return $J\\otimes Q_d$. A common head with unequal tails always fails. Only mixed heads can introduce false matches.",
+          "viz": "mask"
+        },
+        {
+          "page": 18,
+          "kind": "Correction",
+          "head": "Recover each erroneous pair",
+          "text": "Enumerate mixed head assignments, compute the length-$l$ projections, check heads locally and sum over a public common shifted tail $z$. For each occupied head recover $g_h=x_i+z$.",
+          "say": "One group can broadcast its own tail. If two share a head, test their tails for equality and broadcast from their union to $K$. Extend from $K$ to $S$ at equal width."
+        },
+        {
+          "page": 18,
+          "kind": "Uniqueness",
+          "head": "Subtract once per mask",
+          "text": "A surviving mixed assignment is unique and its mask pair determines $z$. After erasing temporary labels the correction has the same $J$ as the shortened branch.",
+          "say": "An erroneous label must be cancelled exactly once, including over fields of small characteristic. Align all communication offsets, include $Q_d$ and both full diagonals in $Q_l$, and subtract."
+        },
+        {
+          "page": 18,
+          "kind": "Cost",
+          "head": "One occupied head",
+          "text": "For groups indexed by $I$ in that head, testing and distributing the tail cost at most $$(1-\\sum_{i\\in I}w(P_i))d+O(\\sqrt{l\\ell}+\\log_2(2|S|)),$$ where $\\ell=\\log_2(2|K|)$.",
+          "say": "A head containing two groups can first test them, then use their combined span. A singleton head pays only for broadcasting and extension."
+        },
+        {
+          "page": 19,
+          "kind": "Proof",
+          "head": "Cancel the intermediate width",
+          "text": "For two groups the rates are $w(\\bigcup_{i\\in I}P_i)-\\sum_{i\\in I}w(P_i)$ for equality and $1-w(\\bigcup_{i\\in I}P_i)$ for broadcast.",
+          "say": "Add them and the union width disappears. Lemma 7.2(iii) bounds extending the result beyond $K$ without another linear term."
+        },
+        {
+          "page": 19,
+          "kind": "Cost",
+          "head": "Charge all mixed assignments",
+          "text": "There are at most six assignments. Relative to $j+h(Q_l)$, the leading cost is $t+\\lambda l+d+(2-\\sum_iw(P_i))d-2d$.",
+          "say": "The public value $z$ costs $d$. The two recovered mask diagonals repay $2d$. Since $l-d=1$, the width assumption leaves at most $t+2-\\sigma d$ before errors."
+        },
+        {
+          "page": 19,
+          "kind": "Convergence",
+          "head": "Spend half the savings",
+          "text": "Absorb $C\\sqrt{(d+1)\\ell}$ by $\\sigma d/2+O(\\ell/\\sigma)$. The correction then costs at most $t+O(\\ell/\\sigma+\\log_2(2|S|))-\\sigma d/2$.",
+          "say": "Equation (7.1) adds the exponentiated costs. The tail $\\sum_{d\\ge0}2^{-\\sigma d/2}=O(1/\\sigma)$ is summable. Finally take the identity projection at $l=b$.",
+          "viz": "series"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "title": "8.1 Degree tensors and the vote",
+      "summary": "To identify a strict majority, give each possible symbol a degree allowance. The winning slot is the only one that needs twice the ordinary allowance.",
+      "parts": [
+        {
+          "page": 19,
+          "kind": "Idea",
+          "head": "Select a winner with a derivative",
+          "text": "Every active voter removes an amount of degree from its own symbol’s slot. A derivative doubles the available total degree in just one slot of each summand.",
+          "say": "Any slot holding a majority exhausts an ordinary allowance. All terms vanish except the one that gives extra degree to that winner.",
+          "viz": "degree"
+        },
+        {
+          "page": 19,
+          "kind": "Definition",
+          "head": "A fixed sum of degrees",
+          "text": "Put $$W_m(C)=\\sum_{\\sum_{i\\in C}e_i=m-1,\\ e_i\\ge0}\\bigotimes_{i\\in C}v_{e_i}.$$ This reads off the coefficient of $t^{m-1}$ in a product modulo $t^m$.",
+          "say": "For two sites and $m=3$, the degree pairs are $(0,2),(1,1),(2,0)$. Reversing the second index turns them into a diagonal.",
+          "viz": "diagonalDegree"
+        },
+        {
+          "page": 19,
+          "kind": "Basis change",
+          "head": "From degree to congruence",
+          "text": "For $m$ a power of the characteristic, use basis $(1+t)^x$, $0\\le x\\lt m$. Then $W_m$ tests $\\sum_i x_i\\equiv m-1\\pmod m$.",
+          "say": "In the truncated algebra $(1+t)^m=1$. The product exponent reduces modulo $m$, and only the last basis polynomial has a term of degree $m-1$."
+        },
+        {
+          "page": 20,
+          "kind": "Lemma 8.1",
+          "head": "Price the degree allowance",
+          "text": "For powers of $p$, $h(W_m(C))=w(C)\\log_2 m$. For $|C|\\ge2$, $$h(W_s(C))\\ge w(C)\\log_2\\left\\lceil\\frac{s}{|C|-1}\\right\\rceil.$$",
+          "say": "The arbitrary-size estimate loses at most $O(\\log_2(2|C|))$ relative to a shared label of size $s$. Section 8.2 will prove both bounds."
+        },
+        {
+          "page": 20,
+          "kind": "Lemma 8.2",
+          "head": "One wire per vote result",
+          "text": "For voters $C$ with $n\\ge1$ active and destination $U\\notin C$, the cost to report an $l$-bit projection of the strict majority $y$ is at most $$j+l\\max_{i\\in C}w(\\{i,U\\})+\\log_2|C|.$$",
+          "say": "The output carries $e_{\\pi(y)}$ at $U$ and a nonzero $J$ on $C$ independent of $l,\\pi$. Unanimity allows a slot permutation returning a fixed tensor worth at least $j-O(\\log_2(2|C|))$.",
+          "viz": "vote"
+        },
+        {
+          "page": 20,
+          "kind": "Parameters",
+          "head": "Reserve one slot per symbol",
+          "text": "Take a power $m$ of $p$ at least $100(n+1)^2$. Use $M=2^b$ slots, priced by $j=Mw(C)\\log_2m$, with degree basis extended through $2m$.",
+          "say": "The allowance may be huge. Returning almost all of it on a constant column is essential. A large $m$ also leaves room for rounding down degree charges."
+        },
+        {
+          "page": 20,
+          "kind": "Construction",
+          "head": "Introduce a deformation",
+          "text": "Define $V(z)$ on a tuple of total degree $a$ using the coefficient of $t^{m-1}$ in $t^a$ modulo $t^m-zt$. For positive $a$ divisible by $m-1$ it equals $z^{a/(m-1)-1}$, and otherwise zero.",
+          "say": "Every reduction replaces $t^m$ by $zt$, dropping the exponent by $m-1$. The constant term selects $a=m-1$ and the linear term selects $a=2(m-1)$."
+        },
+        {
+          "page": 20,
+          "kind": "Derivative",
+          "head": "Double the available degree",
+          "text": "It follows that $V(0)=W_m(C)$ and $V'(0)=W_{2m-1}(C)$. At $z\\ne0$, $t^m-zt$ has $m$ distinct roots because its derivative equals $-z$.",
+          "say": "Interpolation expresses the chosen coefficient as a weighted sum of $m$ product evaluations. Thus $V(z)$ is a restriction of $G_C(m)$ with price at most $w(C)\\log_2m$.",
+          "viz": "degree"
+        },
+        {
+          "page": 20,
+          "kind": "Equation (8.1)",
+          "head": "Differentiate one slot at a time",
+          "text": "Form $$T_\\pi(z)=\\sum_x e_{\\pi(x)}^{(U)}\\otimes\\bigotimes_u\\begin{cases}V'(z)&u=x,\\\\V(z)&u\\ne x.\\end{cases}$$",
+          "say": "There is a summand for each possible symbol. The special slot both receives the doubled degree at zero and declares that symbol’s projection to the destination."
+        },
+        {
+          "page": 20,
+          "kind": "Implementation",
+          "head": "Split the derivative among voters",
+          "text": "At $z\\ne0$ the multiplier is $(\\sum_i e_i-(m-1))/((m-1)z)$. Each site supplies $e_i/((m-1)z)$, with one site subtracting $1/z$.",
+          "say": "Since $p$ divides $m$, $m-1$ is invertible in the field. Writing the multiplier as a sum of local terms makes one transmission per summand sufficient."
+        },
+        {
+          "page": 20,
+          "kind": "Cost",
+          "head": "Send just one projected label",
+          "text": "For voter $i$, use $V(z)^{\\otimes M}$ and one $l$-bit wire to $U$. Condition on wire value $v$ to sum local operators on slots satisfying $\\pi(x)=v$.",
+          "say": "Erase the local wire label and retain it at $U$. Summing the voter branches costs an extra $\\log_2|C|$ by (7.1), regardless of the public choice of projection."
+        },
+        {
+          "page": 21,
+          "kind": "Specialisation",
+          "head": "Set the parameter to zero",
+          "text": "For any input including its controls and auxiliaries, the resulting output is polynomial in $z$. The price bound therefore extends to zero.",
+          "say": "The construction for nonzero $z$ uses division, but the tensor produced is polynomial. Section 7.1 permits recovering its value at zero."
+        },
+        {
+          "page": 21,
+          "kind": "Vote",
+          "head": "Set the threshold",
+          "text": "Let $a_0=\\lfloor n/2\\rfloor+1$ and $d=\\lfloor(m-1)/a_0\\rfloor+1$. Active voters replace $v_e$ by $v_{e-d}$ at their own symbol, sending indices below $d$ to zero.",
+          "say": "The smallest majority spends $a_0d\\gt m-1$. Every term with an ordinary winning slot disappears.",
+          "viz": "degree"
+        },
+        {
+          "page": 21,
+          "kind": "Proof",
+          "head": "Ensure enough degree remains",
+          "text": "For losing symbols $t_xd\\le(a_0-1)d\\le m-1$. Even on unanimity the winning slot retains size $$s=2(m-1)-nd+1\\ge(m-1)/a_0-n+1\\ge m/(2(n+1)).$$",
+          "say": "The losing bound uses $m-1\\ge a_0(a_0-1)$. The winning bound uses $2a_0-n\\ge1$. The large starting degree makes both strict-majority detection and a valuable return possible.",
+          "viz": "degree"
+        },
+        {
+          "page": 21,
+          "kind": "Output",
+          "head": "Identify every factor of the return",
+          "text": "The winning factor is $W_{2(m-1)-t_yd+1}(C)$ and each losing factor is $W_{m-t_xd}(C)$. Their product is $J$.",
+          "say": "Every remaining tuple has a unique preimage obtained by adding back each voter’s charge. All factors survive and their values depend only on the votes, never on $\\pi$."
+        },
+        {
+          "page": 21,
+          "kind": "Unanimity",
+          "head": "Recover the allowance",
+          "text": "Move the winning slot first to obtain $W_s(C)\\otimes W_m(C)^{\\otimes(M-1)}$. By Lemma 8.1 its price is at least $j-w(C)\\log_2(m/s)-O(\\log_2(2|C|))$.",
+          "say": "Since $m/s\\le2(n+1)$ and $n\\le|C|$, the net loss grows only logarithmically in the number of voters. The output order is now independent of the winning name."
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "title": "8.2 The price of a fixed total degree",
+      "summary": "The price identity holds on two sites by reversing a basis. A geometric argument extends it to every placement.",
+      "parts": [
+        {
+          "page": 21,
+          "kind": "Equation (8.2)",
+          "head": "Unnormalised prices",
+          "text": "Use the compatible Euclidean assignment [19]. For $D=\\delta(S)$, its unnormalised price is $Dh$ with $$w(P)=\\delta(P)/D,\\qquad \\delta(P)=\\sqrt{2\\pi}\\,\\mathbb E\\max_{v\\in P}\\langle g,v\\rangle.$$",
+          "say": "Prices are jointly convex in placements, invariant under isometries and homogeneous under dilation. Coincident factors act as one local space and scalar factors do not change the price."
+        },
+        {
+          "page": 21,
+          "kind": "Proof of Lemma 8.1",
+          "head": "The easy inequality",
+          "text": "For a power $m\\gt1$ of $p$, let $f(A)$ be the unnormalised price of $W_m(A)$ divided by $\\log_2m$. The deformation $V(z)$ gives $0\\le f(A)\\le\\delta(A)$.",
+          "say": "The upper bound follows by specialisation from a restriction of a shared label. To show no price is lost, the following steps compare shapes rather than coordinates."
+        },
+        {
+          "page": 22,
+          "kind": "Equation (8.3)",
+          "head": "Intersect two sets of sites",
+          "text": "For $I=A\\cap B\\ne\\varnothing$, $$f(A\\cup B)+f(I)\\le f(A)+f(B).$$ Represent the input by the coefficient of $t^{m-1}u^{m-1}$ modulo $(t^m,u^m)$.",
+          "say": "Slots in $I$ can use both variables. A deformation will let all sites share one degree condition and just the intersection share the other."
+        },
+        {
+          "page": 22,
+          "kind": "Proof",
+          "head": "Change one variable",
+          "text": "In $B\\setminus I$ replace $u$ by $t+zu$. For $z\\ne0$ the full change is invertible since $(t+zu)^m=t^m+z^mu^m$. Undo it on $I$. The top-degree coefficient scales by $z^{m-1}$.",
+          "say": "At $z=0$ all sites contribute to the $t$ degree while only $I$ contributes to the $u$ degree. Specialisation gives $W_m(A\\cup B)\\otimes W_m(I)$ and proves (8.3)."
+        },
+        {
+          "page": 22,
+          "kind": "Convex hull",
+          "head": "Duplicates do not change price",
+          "text": "Forgetting a new slot by selecting degree zero proves monotonicity. At a coincident site $v_e\\mapsto\\sum_{a+b=e}v_a\\otimes v_b$ adds a duplicate slot reversibly in price.",
+          "say": "By convexity, putting a new site inside the hull costs at most placing it at an old site. Monotonicity gives the other inequality. Hence $f$ depends only on the hull."
+        },
+        {
+          "page": 22,
+          "kind": "Subadditivity",
+          "head": "Add shapes pointwise",
+          "text": "For polytopes $K,L$ give one slot to each vertex pair $(x_i,y_j)$. Place it first at $x_i$, then at $y_j$. The midpoint hull is $(K+L)/2$, so $f(K+L)\\le f(K)+f(L)$.",
+          "say": "Repeated sites are free. Joint convexity bounds the midpoint price by the mean of the two prices. Scaling back doubles it."
+        },
+        {
+          "page": 22,
+          "kind": "Translation",
+          "head": "Slide along a segment",
+          "text": "Join translates $A,A+v,\\ldots,A+Nv$ with $K=\\operatorname{conv}(A)$. By (8.3) each new copy adds at most $f(K+[0,v])-f(K)$.",
+          "say": "Consecutive two-copy blocks overlap in at least one full copy of $A$. The intersection term in (8.3) deducts its cost at each step."
+        },
+        {
+          "page": 22,
+          "kind": "Equality for segments",
+          "head": "Use the distant endpoints",
+          "text": "The union contains two sites distance $N\\|v\\|$ apart. Thus $$N\\|v\\|\\le f(K+[0,Nv])\\le f(K)+N(f(K+[0,v])-f(K)).$$",
+          "say": "At two sites the degree tensor is a reversed diagonal. Divide by $N$ and take the limit. Together with subadditivity this gives $f(K+[0,v])=f(K)+\\|v\\|$, hence $f=\\delta$ on sums of segments.",
+          "viz": "diagonalDegree"
+        },
+        {
+          "page": 22,
+          "kind": "Continuity",
+          "head": "Approximate round shapes",
+          "text": "For Hausdorff distance at most $t$, each polytope lies in the other plus $tQ$ for a cube $Q$ containing the unit ball. Hence $|f(K)-f(L)|\\le t\\delta(Q)$.",
+          "say": "A cube is a sum of segments. This continuity estimate extends $f$ to compact convex bodies, allowing limits of rotated averages."
+        },
+        {
+          "page": 22,
+          "kind": "Averaging",
+          "head": "Squeeze by a ball",
+          "text": "The Minkowski average of all rotations is a ball $B$ with $f(B)\\le f(K)$ and $\\delta(B)=\\delta(K)$. A ball is also a limit of averages of rotated segments. Hence $\\delta(K)=f(B)\\le f(K)\\le\\delta(K)$.",
+          "say": "Every direction has the same averaged support. Equality on segments and their sums gives equality on the ball, trapping $f(K)$ at the desired value. For $m=1$ the input is the unit."
+        },
+        {
+          "page": 22,
+          "kind": "General size",
+          "head": "Extract a smaller diagonal",
+          "text": "For $|C|=a+1\\ge2$, retain $x_i\\in[0,\\lfloor(s-1)/a\\rfloor]$ on $a$ sites and $s-1-ax_0$ on the last, for integers $x_0$ in that same range.",
+          "say": "The support condition then becomes $\\sum_{i=1}^ax_i=ax_0$. In other words the last parameter records the average.",
+          "viz": "degenerate"
+        },
+        {
+          "page": 23,
+          "kind": "Proof",
+          "head": "Keep only equality",
+          "text": "Scale by $z$ to the exponent $$\\sum_i x_i^2-ax_0^2=\\sum_i(x_i-x_0)^2.$$ At zero only a diagonal of size $1+\\lfloor(s-1)/a\\rfloor=\\lceil s/a\\rceil$ survives.",
+          "say": "The left expression is a sum of local exponents. The right expression is nonnegative and zero precisely at equality. This proves the lower bound. A singleton has price zero.",
+          "viz": "degenerate"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "title": "9. A layout for two majority votes",
+      "summary": "Use a binary code to find a balanced split. Arrange the destinations far enough apart that a shared vote is worth more than the two wires carrying it.",
+      "parts": [
+        {
+          "page": 23,
+          "kind": "Lemma 9.1",
+          "head": "Choose the scales",
+          "text": "With $r\\ge4$, $q=2$, $H=\\log_2(2r)$ and $d=\\lceil12H/\\log_2q\\rceil$, construct sites including $r-2$ satellites, a centre $O$ and a parameter $0\\lt\\rho\\lt10^{-3}$ with $\\rho^{-1}\\asymp d\\sqrt{\\log_2(2dq)}$.",
+          "say": "The number of code positions grows logarithmically with $r$. The small positive parameter sets the amount of geometric slack available to later tests."
+        },
+        {
+          "page": 23,
+          "kind": "Equation (9.1)",
+          "head": "Price two wires",
+          "text": "For each of at most $dq$ splits $(C_1,C_2)$, destinations $U,V$ satisfy $$w(\\{U,V\\})-\\max_{i\\in C_1}w(\\{x_i,U\\})-\\max_{i\\in C_2}w(\\{x_i,V\\})\\ge4\\rho.$$",
+          "say": "The maxima price the two votes separately. Their joint destination width exceeds the total, leaving a margin for the equality gate.",
+          "viz": "wires"
+        },
+        {
+          "page": 23,
+          "kind": "Balance",
+          "head": "Protect both majorities",
+          "text": "For $n\\ge2$ active sites some split has at least $n/(32q)$ active on each side. With $p_0=1/(128q)$, a symbol held by more than $(1-p_0)n$ active sites wins over three quarters of both sides.",
+          "say": "Even if all dissenters lie on the smaller side, fewer than $p_0n$ dissent among at least $4p_0n$ voters.",
+          "viz": "vote"
+        },
+        {
+          "page": 23,
+          "kind": "Anchors",
+          "head": "Two choices of surplus",
+          "text": "The central polytope has normalised width at most $10^{-3}$. For $s=\\rho,2\\rho$, exterior anchors satisfy $w(A\\cup B)=1$ and $w(A)=w(B)=(1-s)/2$. Any central site increases either width by at least $0.06$.",
+          "say": "The groups have equal cardinalities across layouts. The parameters $\\ell=\\log_2(2(|A|+|B|+2))=O(\\log_2(2dq))$ and $\\log_2|S|=O(H)$ will bound communication overhead."
+        },
+        {
+          "page": 24,
+          "kind": "Enlargement",
+          "head": "Save a little width for the last test",
+          "text": "For $s=\\rho$ enlarge every input group by width $\\alpha=\\rho/(10r)$ while keeping the groups disjoint and their union at width one. The remaining surplus is $9\\rho/10$.",
+          "say": "There are $r$ inputs, so the total extra width used is exactly $\\rho/10$. These slightly larger groups will help pay for the last shortening step."
+        },
+        {
+          "page": 24,
+          "kind": "Proof",
+          "head": "Choose separated names",
+          "text": "Assign codes $c_i\\in[q]^d$ at pairwise Hamming distance at least $d/8$. The chance a random pair fails is at most $2^{dh_2(1/8)}q^{d/8-d}\\le q^{-d/4}\\le(2r)^{-3}$.",
+          "say": "Binary entropy $h_2(1/8)\\lt5/8$ bounds the number of ways to select the disagreeing positions. Summing failure probabilities over fewer than $r^2$ pairs leaves a successful assignment."
+        },
+        {
+          "page": 24,
+          "kind": "Counting",
+          "head": "Find a balanced coordinate",
+          "text": "Classify by $c_i(j)=b$ or its complement. Among $n$ active codes some coordinate has at least $n(n-1)/8$ ordered disagreements. For largest class size $a$, $2n(n-a)\\ge n(n-1)/8$.",
+          "say": "Each disagreement has an endpoint outside the largest class. As $a\\ge n/q$ and $n-a\\ge n/32$, one may choose the first suitable split using counts alone.",
+          "viz": "vote"
+        },
+        {
+          "page": 24,
+          "kind": "Coordinates",
+          "head": "Embed each name",
+          "text": "Use $m=dq$ orthogonal unit vectors $e_{j,b}$ and place $v_i=\\sum_{j=1}^de_{j,c_i(j)}$. For the chosen axis $e=e_{j,b}$, projections are 1 in class one and 0 in class two.",
+          "say": "Every code point has squared norm $d$. One coordinate direction distinguishes the two classes even though their other coordinates vary.",
+          "viz": "wires"
+        },
+        {
+          "page": 24,
+          "kind": "Figure 4",
+          "head": "Measure the two routes",
+          "text": "Place destinations at $\\pm Te$ with $T=10d$. The longest wires total $$\\sqrt{T^2-2T+d}+\\sqrt{T^2+d}\\le2T-1+d/T=2T-9/10.$$",
+          "say": "The tangent-line bound $\\sqrt{T^2+y}\\le T+y/(2T)$ gives the inequality. The destinations are $2T$ apart. The second panel of Figure 4 shows the anchor layers above and below the central points.",
+          "viz": "wires"
+        },
+        {
+          "page": 24,
+          "kind": "Mean width",
+          "head": "Fit every split in one body",
+          "text": "The code points and destinations lie inside the cross-polytope $TB_1^m$ with $2m$ vertices. Its width is $\\sqrt{2\\pi}T\\,\\mathbb E\\max_j|g_j|\\le\\sqrt{2\\pi}T\\sqrt{2\\ln(2m)}$.",
+          "say": "The maximum projection on this body is achieved at one of the signed coordinate vertices. The Gaussian maximum grows slowly enough to allow all split directions together."
+        },
+        {
+          "page": 25,
+          "kind": "Scaling",
+          "head": "Normalise the small body",
+          "text": "Since $\\mathbb E e^{u\\max|g_j|}\\le2me^{u^2/2}$, minimise the log bound divided by $u\\gt0$. Scale by $\\gamma=10^{-5}/(d\\sqrt{\\log_2(2m)})$. Then $K=\\gamma TB_1^m$ has width at most $10^{-3}$.",
+          "say": "Taking $u=\\sqrt{2\\ln(2m)}$ gives the stated estimate. Scaling preserves the relative geometry and leaves at least $0.9\\gamma$ raw wire gap."
+        },
+        {
+          "page": 25,
+          "kind": "Prism",
+          "head": "Fix the denominator",
+          "text": "Take $P_0=[-1,1]\\times K$ and $P=P_0\\times[-h,h]$ with $h=1.025$. Put the central sites at zero in the two new coordinates and anchors on the outer faces. Then $D=\\delta(P)=2+\\delta(K)+2h\\in[4.05,4.051]$.",
+          "say": "Adding only sites inside the prism keeps the denominator fixed. With $\\rho=\\gamma/32$, the normalised wire gap $0.9\\gamma/D$ exceeds $4\\rho$.",
+          "viz": "wires"
+        },
+        {
+          "page": 25,
+          "kind": "Thickness",
+          "head": "Set an anchor rate",
+          "text": "Add an inward layer at distance $t_s=(1-s)D/2-\\delta(P_0)$ for each of $s=\\rho,2\\rho$. Its thickness lies between zero and $0.03$.",
+          "say": "The anchor’s hull is a product with an interval, so its normalised width becomes $(\\delta(P_0)+t_s)/D=(1-s)/2$. Both alternatives use the same outer faces."
+        },
+        {
+          "page": 25,
+          "kind": "Triangle",
+          "head": "Add one central point",
+          "text": "For $z=(0,x,0)$ the upper hull with $z$ contains a triangle of semiperimeter $1+\\sqrt{1+h^2+\\|x\\|^2}\\gt2.4$. Hence its normalised width exceeds $0.56$.",
+          "say": "The original anchor width was at most one half. The gain exceeds $0.06$. Reflection across the centre gives the lower anchor estimate as well."
+        },
+        {
+          "page": 25,
+          "kind": "Final enlargement",
+          "head": "Keep groups separate",
+          "text": "Add a further depth $\\alpha D$ to each anchor and a vertical segment of length $\\alpha D$ at each satellite. The layers stay within $0.04$ of the outer faces and satellite projections differ.",
+          "say": "The union still spans $P$. With $4m$ vertices per layer and only a constant number of layers, the resulting site count is $O(r+dq)$. This finishes the layout."
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "title": "10. Eliminating anchor repetitions and large majorities",
+      "summary": "The recursive test will handle a repeat in a smaller group of satellites. Two exceptional kinds of repeat must first be removed.",
+      "parts": [
+        {
+          "page": 25,
+          "kind": "Guard",
+          "head": "Filter difficult columns first",
+          "text": "Remove violating inputs where an anchor repeats or a single satellite letter is too frequent for a smaller call.",
+          "say": "Recursing on nearly the entire input would threaten the cost bound. The guard lets the proof insist on a definite proportional drop whenever the active set changes.",
+          "viz": "vote"
+        },
+        {
+          "page": 26,
+          "kind": "Domain",
+          "head": "Track activity separately",
+          "text": "For $s=\\rho$ or $2\\rho$ both anchors carry one replicated $b$-bit letter each. Exactly $n\\ge2$ satellites are active. Only those letters and the anchors enter the agreement condition.",
+          "say": "Inactive sites may still store registers. Keeping them available will let all branches return tensors in the same spaces."
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "title": "10.1 Choosing the two voting classes",
+      "summary": "Compute one balanced split from activity flags and keep that information while the same voters remain active.",
+      "parts": [
+        {
+          "page": 26,
+          "kind": "Split data",
+          "head": "Choose deterministically",
+          "text": "Order the at most $dq$ code classes. Take the first split having at least $4p_0n$ active satellites on each side and record its index and both counts.",
+          "say": "These data fix the two destinations and the exact active counts needed by the voting gates. The choice depends only on the flags."
+        },
+        {
+          "page": 26,
+          "kind": "Lemma 10.1",
+          "head": "Install the split",
+          "text": "A gate can append the split data at every site for $G=O(dqH)$. Enumerate proposed class-count vectors and discard those without a suitable split.",
+          "say": "There are at most $(n+1)^{dq}$ proposals. For each, the count predicates (7.2) cost at most $dq\\log_2(r+1)$ combined.",
+          "viz": "count"
+        },
+        {
+          "page": 26,
+          "kind": "Proof",
+          "head": "Keep exactly one proposal",
+          "text": "Adding the branches costs at most $dq\\log_2(n+1)$. Each site computes the same split data from the surviving counts and $n$.",
+          "say": "One true vector passes with coefficient one. There is no multiplicity from several qualifying splits because only the first is used."
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "title": "10.2 The guard",
+      "summary": "Three tests run on the same controls. Any zero erases the term. The cost will be independent of the number of bits.",
+      "parts": [
+        {
+          "page": 26,
+          "kind": "Lemma 10.2",
+          "head": "Guard specification",
+          "text": "Given correct split data, a fixed return on agreement and zeros on the two exceptional violations are possible for $$g_0=O(H+\\log_2(2|S|)+\\ell/\\rho).$$",
+          "say": "The guard need not decide every violation. When $b=0$ there is only one possible letter, so a unit gate suffices."
+        },
+        {
+          "page": 26,
+          "kind": "First test",
+          "head": "Equal anchors",
+          "text": "Broadcast from $A\\cup B$ at cost $O(\\log_2(2|S|))$ by Lemma 7.2(iii). Compare at each active satellite, retaining every broadcast register.",
+          "say": "When the anchors agree, a single mismatch kills the term. On agreement even the inactive sites now know the common value and can later permute their return slots."
+        },
+        {
+          "page": 26,
+          "kind": "Second test",
+          "head": "Find an anchor among satellites",
+          "text": "Suppose an active satellite has $a_A$. For a public $u$-bit projection set $x=\\pi(a_A)$ and $z_i=\\pi(a_i)$. The required output groups are $A\\cup\\{O\\}$ and $B$.",
+          "say": "The anchor sites know their own projections. The missing information is a copy of $x$ at the central site $O$."
+        },
+        {
+          "page": 27,
+          "kind": "Representative",
+          "head": "Remove duplicate projections",
+          "text": "Sum over active representatives $i$. Share $z_i$ with $O$ and all satellite sites for cost at most $10^{-3}u$. Erase a branch if an earlier active site has the same projection.",
+          "say": "If several original letters collapse to the same value, the first representative rule still counts that projected value exactly once."
+        },
+        {
+          "page": 27,
+          "kind": "Interpolation",
+          "head": "Keep the matching projected value",
+          "text": "For a surviving $i$, form $$P_i(X)=\\prod_{\\substack{j\\ {\\rm active}\\\\z_j\\ne z_i}}\\frac{X-z_j}{z_i-z_j}.$$ Evaluate at $x$ by interpolation at $r+1$ distinct field elements.",
+          "say": "At $X=z_i$ every factor is one. At any other active projected value one numerator vanishes. Each satellite supplies its factor locally and an anchor provides the interpolation weight."
+        },
+        {
+          "page": 27,
+          "kind": "Second test",
+          "head": "Compare both anchors",
+          "text": "Representative and interpolation sums cost $O(H)$. Widths total at least $1-s+0.06$. Lemma 7.3 applies with $\\lambda=10^{-3}$ and $\\sigma=0.05$. Repeat with anchors exchanged.",
+          "say": "If either anchor appears at an active satellite, its projected value can be selected. The full equality test forces the anchors to match, and the first test then forces agreement everywhere."
+        },
+        {
+          "page": 27,
+          "kind": "Third test",
+          "head": "A large majority",
+          "text": "Check the split index and active count in $C_1$ before entering each branch. A letter $y$ occurring more than $(1-p_0)n$ times wins over three quarters of both classes.",
+          "say": "The two voting gates have known counts. They send $\\pi(y)$ independently to $U$ and $V$, retaining the product $J$ of their auxiliary tensors.",
+          "viz": "vote"
+        },
+        {
+          "page": 27,
+          "kind": "Rate",
+          "head": "Check the three-group hypotheses",
+          "text": "The projected-label cost is $j+\\lambda u+O(H)$ with $\\lambda\\le w(\\{U,V\\})-4\\rho$. The groups $A,B,\\{U,V\\}$ have width sum at least $1+\\lambda+4\\rho-s$.",
+          "say": "The anchor pair gains $s$ on joining. Either anchor gains at least $0.06$ by adjoining $U$, exceeding the destination pair’s width of at most $10^{-3}$. Lemma 7.3 applies with $\\sigma=\\rho$.",
+          "viz": "wires"
+        },
+        {
+          "page": 27,
+          "kind": "Agreement",
+          "head": "Remove dependence on the winner",
+          "text": "The third test requires $a_A=a_B=y$ on the majority promise. When all agree, permute voter slots using the saved broadcast copies of $y$. The fixed return has price at least $j-O(H)$.",
+          "say": "Nearly all of the voting allowance is recovered. Erase temporary copies and supply unused branch offsets before summing, so the winning value no longer appears in the return."
+        },
+        {
+          "page": 28,
+          "kind": "Cost",
+          "head": "Remove dependence on the split",
+          "text": "Exactly one split check succeeds among at most $dq(n+1)$ branches, costing $O(H)$ to sum. The three groups have at most $|A|+|B|+2$ sites, giving the asserted $g_0$.",
+          "say": "The common padded return is independent of the activity pattern. This is what will allow cancellations across recursive calls."
+        },
+        {
+          "page": 28,
+          "kind": "Consequence",
+          "head": "Which violations remain?",
+          "text": "A surviving violation has two distinct and unrepeated anchor letters and some repeated active satellite letter. No satellite letter occurs more than $(1-p_0)n$ times.",
+          "say": "Shortening letters without changing voters preserves split data. A call that changes the voters must pay $G$ once to install a new split."
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "title": "11. Shortening a column and correcting false ties",
+      "summary": "The masks maintain real repetitions. The task is to cancel every new agreement while keeping the output on a genuine agreement fixed.",
+      "parts": [
+        {
+          "page": 28,
+          "kind": "Domain",
+          "head": "State the induction invariant",
+          "text": "Given split data and $2\\le n\\le r-2$, the gate must return one fixed nonzero offset on agreement and vanish on every violation. Cost holds on all inputs and the offset is independent of the active set.",
+          "say": "The fixed return makes an agreement indistinguishable across choices of active voters. Each correction can therefore line up with the exact term it is intended to remove."
+        },
+        {
+          "page": 28,
+          "kind": "Lemma 11.1",
+          "head": "Start with the exact test",
+          "text": "The bound $f_s(b,n)\\le sb$ is achievable. Test anchor equality on the agreed domain, broadcast from their full-width union for free, then compare all active letters locally.",
+          "say": "The anchor deficit is exactly $s$. At zero bits all letters already agree, so there is no cost. This fallback is useful for small bit lengths."
+        },
+        {
+          "page": 28,
+          "kind": "Equation (11.1)",
+          "head": "Shorten by $l$ bits",
+          "text": "For $1\\le l\\le b$ set $b'=b-l$ and $\\mathcal N_n=\\{n'\\in\\mathbb Z:2\\le n'\\le(1-p_0)n\\}$. Define $$E=\\max_{1\\le j\\le r,\\ n'\\in\\mathcal N_n}j(3l+g_0+G+f_{2\\rho}(b',n')-2\\rho b').$$",
+          "say": "An empty maximum is $-\\infty$. The multiplier $j$ counts the heads using a shorter correction. The quantity $2\\rho b'$ is the saving those corrections can earn."
+        },
+        {
+          "page": 28,
+          "kind": "Equation (11.1)",
+          "head": "Compare the branches",
+          "text": "The recursive bound is $$f_s(b,n)\\le g_0+\\max\\{f_s(b',n),\\ sb'+E\\}.$$",
+          "say": "The main call has the same active set. The correction may require fresh splits, but only on smaller groups. The guard acts before both branches."
+        },
+        {
+          "page": 28,
+          "kind": "Proof",
+          "head": "Apply the guard",
+          "text": "On a surviving violation the anchor letters are both unique and there is a satellite repeat. The guard caps each letter’s frequency at $(1-p_0)n$ among active satellites.",
+          "say": "Retaining the original control registers lets the main and correction terms be compared for each basis input with exactly the same guard output."
+        },
+        {
+          "page": 29,
+          "kind": "Main branch",
+          "head": "Supply every mask",
+          "text": "Let $\\mathcal A=\\{0,1\\}^l$ and $V=\\mathbb F_2^{b'}$. Supply $D=\\bigotimes_{a\\in\\mathcal A}G_S(2^{b'})$. Retain the masks $m_a$ and test the shifted tails $v_i+m_{a_i}$.",
+          "say": "On agreement all mask choices survive, returning $D\\otimes Q$ with $Q$ the shorter offset. The mask price is recovered. The split is unchanged.",
+          "viz": "mask"
+        },
+        {
+          "page": 29,
+          "kind": "Equation (11.2)",
+          "head": "Three possibilities in one head",
+          "text": "For fixed common shifted value $z$, the allowed mask tensor is $$I_a(z)=\\begin{cases}G_S(2^{b'})&a\\text{ absent},\\\\ E_S(v+z)&\\text{one tail value }v,\\\\0&\\text{different tails}.\\end{cases}$$",
+          "say": "Only anchors and active satellites count. A missing head leaves its mask free. One present tail determines a unique mask. Two unequal tails require contradictory masks.",
+          "viz": "mask"
+        },
+        {
+          "page": 29,
+          "kind": "False ties",
+          "head": "Recover the entire error",
+          "text": "On a surviving violation a repeated full letter still repeats. Hence the shorter gate returns zero or $Q$, giving $\\sum_{z\\in V}(\\bigotimes_a I_a(z))\\otimes Q$.",
+          "say": "Each erroneous mask tuple determines its unique $z$. This accounts for every false agreement with coefficient one, avoiding interference in positive characteristic."
+        },
+        {
+          "page": 29,
+          "kind": "Head checks",
+          "head": "Isolate the anchors",
+          "text": "Enumerate distinct ordered anchor heads, checking that each is absent from the active satellites. No assignment passes on agreement. Exactly one passes on any surviving violation that can tie.",
+          "say": "A second occurrence of an anchor head must have a different tail because its full anchor letter is unique. That would rule out a tie."
+        },
+        {
+          "page": 29,
+          "kind": "Saving",
+          "head": "Broadcast the anchor masks",
+          "text": "Supply a public $z$ for $b'$ bits. Each anchor forms $v_A+z$ or $v_B+z$ locally and broadcasts it by Lemma 7.2(i). The saving versus two full diagonals is $(1-s)b'$.",
+          "say": "The remaining price for $z$ is $sb'$. For any other head an exact slot costs at most $b'$ by supplying a mask and checking each occurrence."
+        },
+        {
+          "page": 29,
+          "kind": "Recursive correction",
+          "head": "Select a smaller head",
+          "text": "Flag only active satellites carrying head $a$. Use (7.2) to select $n'\\in\\mathcal N_n$ and install that split for $G$. Give the two inner anchors independent labels $u,t\\in V$.",
+          "say": "The flags are computed locally. A domain check precedes installing split data, so every active branch has the precise count its voting gates require."
+        },
+        {
+          "page": 29,
+          "kind": "Recursive correction",
+          "head": "Run the inner test",
+          "text": "Supply $v_i+z$ to flagged satellites and use the $(b',n',2\\rho)$ child gate. Broadcast from the inner anchors’ full-width union by Lemma 7.2(iii), keeping the mask and erasing temporary registers.",
+          "say": "Only agreement of $u,t$ is promised at this broadcast. Even branches with unequal dummy labels have the price bound. The test will eliminate them where correctness is required.",
+          "viz": "mask"
+        },
+        {
+          "page": 30,
+          "kind": "Offsets",
+          "head": "Align count branches",
+          "text": "Let $T_a(z)$ be the sum padded with all unused child and broadcast offsets. Write $Q_a$ for their common product and $\\widehat I_a=I_a\\otimes Q_a$. If $\\mathcal N_n$ is empty use $T_a=0$ and $Q_a=1$.",
+          "say": "The offsets can be prepared for every head independently of the two guessed anchor heads. They put exact and recursive calculations in the same space."
+        },
+        {
+          "page": 30,
+          "kind": "Equation (11.3)",
+          "head": "Oversized or inconsistent head",
+          "text": "If a head containing a full repeat exceeds $(1-p_0)n$, the guard ensures different tails. Then both $T_a$ and $\\widehat I_a$ vanish. At an allowed count, differing tails also give zero on both sides.",
+          "say": "In the oversized case no count branch passes. In the allowed case the repeated input forces the child gate to vanish unless the entire shorter column agrees."
+        },
+        {
+          "page": 30,
+          "kind": "Equation (11.3)",
+          "head": "A consistent repeated head",
+          "text": "With common tail $v$, exactly $u=t=v+z$ passes. Thus for every head containing a full repeat on a surviving violation, $$T_a(z)=\\widehat I_a(z).$$",
+          "say": "Each selector contributes one copy and the broadcast supplies the required mask. The proof only needs this identity at a head known to contain a repeat."
+        },
+        {
+          "page": 30,
+          "kind": "Equation (11.4)",
+          "head": "Price the recursive slot",
+          "text": "Relative to $b'+h(Q_a)$, the excess cost is at most $$G+O(H+\\log_2(2|S|))+\\max_{n'\\in\\mathcal N_n}\\big(f_{2\\rho}(b',n')-2\\rho b'\\big).$$",
+          "say": "The dummy diagonals cost $(1-2\\rho)b'$, earning the last negative term. The count tests, full-width broadcast and split installation account for the rest."
+        },
+        {
+          "page": 30,
+          "kind": "Equation (11.5)",
+          "head": "Avoid choosing the repeated head",
+          "text": "For the non-anchor heads $\\mathcal H$ use $$\\bigotimes_{a\\in\\mathcal H}\\widehat I_a-\\bigotimes_{a\\in\\mathcal H}(\\widehat I_a-T_a).$$",
+          "say": "At least one factor of the second product is zero by (11.3). All other recursive outputs can be arbitrary there. This leaves precisely the padded exact correction.",
+          "viz": "inclusion"
+        },
+        {
+          "page": 30,
+          "kind": "Subtraction",
+          "head": "Check both kinds of input",
+          "text": "On agreement the anchor-head check prevents any correction. On a surviving violation the sum over $z$ matches the padded main output exactly. The agreement offset combines $D,Q$, every $Q_a$ and the guard return.",
+          "say": "A violation failing the head checks could never tie. Thus the output is correct both when the correction is active and when it is absent."
+        },
+        {
+          "page": 30,
+          "kind": "Counting",
+          "head": "Charge the expansion",
+          "text": "The all-exact term cancels. A nonzero summand uses $1\\le j\\le\\lfloor n/2\\rfloor$ recursive heads. There are at most $2^{jl}$ choices of those heads and $2^{2l}$ choices of anchors.",
+          "say": "Each recursive head requires at least two distinct voters. The log cost is at most $(j+2)l\\le3jl$. Add $sb'$ for $z$, sum over $j$ and absorb fixed costs into $g_0$ to obtain (11.1)."
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "title": "12.1 Two estimates for the recursive test",
+      "summary": "A first induction gives a linear price with a small coefficient. The resulting discount on recursive corrections then reduces the outer test’s growth to a logarithm.",
+      "parts": [
+        {
+          "page": 31,
+          "kind": "Depth",
+          "head": "Count possible changes of active set",
+          "text": "Define $$D(n)=\\left\\lfloor\\frac{\\log_2n}{-\\log_2(1-p_0)}\\right\\rfloor,\\qquad l_0=\\lceil4g_0/\\rho\\rceil.$$",
+          "say": "Whenever $n'\\le(1-p_0)n$ the depth drops by at least one. The chosen block length $l_0$ saves enough in the linear estimate to cover one guard."
+        },
+        {
+          "page": 31,
+          "kind": "Allowance",
+          "head": "Pay for a new split only when needed",
+          "text": "Let $A_j=10(l_0+G)(j+1)$, $D_*=\\lceil H\\rceil+D(r)$ and $A_*=A_{D_*}$. Since $p_0=1/256$, $D_*=O(H)$ and $A_*\\ge(g_0/\\rho)H$.",
+          "say": "The floor-based count may have a large absolute constant. Its dependence on the number of petals is still only logarithmic."
+        },
+        {
+          "page": 31,
+          "kind": "Lemma 12.1 · (12.1)",
+          "head": "Inner anchors",
+          "text": "For all lengths and admissible counts, $$f_{2\\rho}(b,n)\\le A_{D(n)}+\\rho b/4.$$",
+          "say": "The slope is one eighth of the $2\\rho$ saving per tail bit in the correction. The fixed allowance covers the cost of switching active sets."
+        },
+        {
+          "page": 31,
+          "kind": "Lemma 12.1 · (12.2)",
+          "head": "Outer anchors",
+          "text": "The original groups satisfy $$f_\\rho(b,n)\\ll A_*+(g_0/\\rho)\\log_2(2+\\rho b/A_*).$$",
+          "say": "The alphabet size can still grow, but its bit length now appears only inside a logarithm. This residual growth can be outweighed by even a tiny linear saving."
+        },
+        {
+          "page": 31,
+          "kind": "Proof of (12.1)",
+          "head": "Main branch",
+          "text": "Induct on $b$ for every $n$, writing $D=D(n)$. If $7\\rho b/4\\le A_D$, use the exact test costing $2\\rho b$. Otherwise remove $l=l_0$ bits.",
+          "say": "The inductive allowance drops by $\\rho l/4\\ge g_0$ for the shortened main call. This covers the overhead without a new split."
+        },
+        {
+          "page": 31,
+          "kind": "Proof of (12.1)",
+          "head": "Correction branch",
+          "text": "For an eligible child the per-head increment is at most $3l+g_0+G+A_{D-1}-7\\rho b'/4\\lt0$, since $A_D-A_{D-1}=10(l+G)$.",
+          "say": "Use $b'=b-l$ and the failure of the small-length condition. Each additional recursive head decreases the bound, so the largest possible correction uses only one."
+        },
+        {
+          "page": 31,
+          "kind": "Proof of (12.1)",
+          "head": "Close the induction",
+          "text": "Including the outside costs gives $A_{D-1}+3l+2g_0+G+\\rho b'/4\\le A_D+\\rho b/4$. If there is no eligible child, only the main branch remains.",
+          "say": "The drop in active depth frees a complete block of allowance. This pays for both guards, the new split and the public choices."
+        },
+        {
+          "page": 31,
+          "kind": "Proof of (12.2)",
+          "head": "Shorten proportionally",
+          "text": "Use the exact test while $\\rho b\\le100A_*$. Otherwise take $l=\\lceil\\rho b/50\\rceil$. Equation (12.1) bounds each correction increment by $3l+g_0+G+A_*-7\\rho b'/4\\le-\\rho b$.",
+          "say": "Because $\\rho\\lt10^{-3}$, the removed fraction is tiny and almost all the tail saving remains. The negative increment covers the entire outside $\\rho b'$."
+        },
+        {
+          "page": 31,
+          "kind": "Proof of (12.2)",
+          "head": "Count the shorter calls",
+          "text": "Now $f_\\rho(b,n)\\le g_0+f_\\rho(b',n)$ with $b'\\le(1-\\rho/50)b$. It takes $O(\\rho^{-1}\\log_2(2+\\rho b/A_*))$ steps to reach the exact comparison.",
+          "say": "Each step removes a fixed fraction of the remaining length. Multiply the number of steps by $g_0$ and add the final cost at most $100A_*$."
+        }
+      ]
+    },
+    {
+      "page": 32,
+      "title": "12.2 Removing the bit length",
+      "summary": "Use the enlarged groups for exact checks and the original groups for the logarithmic-cost alternative. A small saving on each tail bit makes the accumulated errors summable.",
+      "parts": [
+        {
+          "page": 32,
+          "kind": "Lemma 12.2",
+          "head": "Uniform cost",
+          "text": "Enlarge each group by $\\alpha=\\rho/(10r)$, activating all satellites. There is a column gate of net cost $F(b)\\ll A_*$ for every replicated $b$-bit input domain.",
+          "say": "It has a fixed nonzero return for a constant column and kills every partial repetition. The original groups remain available with cost $f(t)=f_\\rho(t,r-2)$, with split data fixed in advance."
+        },
+        {
+          "page": 32,
+          "kind": "Induction",
+          "head": "One head bit",
+          "text": "Begin at $F(0)=0$. From $t$ to $t+1$, separate the first bit $a$ and supply full masks $m_0,m_1$. Run the shorter enlarged-group test on $v+m_a$.",
+          "say": "All mask pairs survive a constant column, returning both diagonals and the shorter offset $Q$. The main branch’s net cost is $F(t)$."
+        },
+        {
+          "page": 32,
+          "kind": "False tie",
+          "head": "Both heads must occur",
+          "text": "On a violation a repeat persists. The only surviving terms have every shifted tail equal to some $z$. If only one head occurs, a common shift preserves disagreement.",
+          "say": "Unlike the earlier recursion, this last construction does without a guard. The repeated pair can include an anchor."
+        },
+        {
+          "page": 32,
+          "kind": "Unique selection",
+          "head": "Check the two occupied heads",
+          "text": "Sum over the anchor head bits. When they agree, also select the first satellite of the other head, checking all earlier satellites. Exactly one branch passes when both heads occur.",
+          "say": "Choosing the first witness prevents duplicate counts. There are only $O(r)$ possible branches, costing $O(H)$ to combine."
+        },
+        {
+          "page": 32,
+          "kind": "Exact masks",
+          "head": "Sum over possible ties",
+          "text": "For a public $t$-bit value $z$, output $I_a(z)=E_S(v+z)$ if all tails at head $a$ equal $v$, and zero otherwise. Then $\\sum_z I_0(z)\\otimes I_1(z)$ lists precisely the false ties.",
+          "say": "Both heads are occupied here. The two masks determine their common shifted value uniquely."
+        },
+        {
+          "page": 32,
+          "kind": "Cost",
+          "head": "One or no anchor",
+          "text": "Let $u_a$ sum the original widths of anchors with head $a$, so $u_0+u_1=1-\\rho$. With one anchor broadcast from its enlarged group. With none use the designated enlarged satellite. Either costs $(1-u_a-\\alpha)t$.",
+          "say": "In the second case $u_a=0$ but the enlarged satellite already has width $\\alpha$. Members of the head check the broadcast value locally before adding $z$."
+        },
+        {
+          "page": 32,
+          "kind": "Cost",
+          "head": "Two anchors",
+          "text": "When both anchors have head $a$, compare them at cost $(\\rho-2\\alpha)t$. Then broadcast from their union for free. This is again at most $(1-u_a-\\alpha)t$.",
+          "say": "Both enlarged widths count toward the comparison. Agreement is now guaranteed on the surviving domain and their joint width is one."
+        },
+        {
+          "page": 32,
+          "kind": "Alternative",
+          "head": "Give all other inputs dummy labels",
+          "text": "To build $T_a(z)$, use the original groups. Each member of head $a$ supplies $v+z$. Others sum over dummy letters independently. The dummy cost is $(1-\\rho-u_a)t$.",
+          "say": "A singleton can sum its own basis locally. Only dummy anchors cost a partial diagonal. Every satellite participates, so the active set and split remain fixed."
+        },
+        {
+          "page": 33,
+          "kind": "Alternative",
+          "head": "Apply the old gate and broadcast",
+          "text": "Run the original test for $f(t)$, then use the promised anchor broadcast of Lemma 7.2(iii). For common offset $P_a$ this costs at most $(1-\\rho-u_a)t+f(t)+O(\\log_2(2|S|))$ net.",
+          "say": "Keep only the broadcast mask and erase temporary registers. Pad the exact branch to $\\widehat I_a=I_a\\otimes P_a$ for a fair comparison."
+        },
+        {
+          "page": 33,
+          "kind": "Proof",
+          "head": "A repeated head forces the dummies",
+          "text": "If a full letter repeats at head $a$, every dummy assignment contains a repeat. Different real tails force zero. For common tail $v$ only dummies all equal to $v+z$ survive. Thus $T_a=\\widehat I_a$.",
+          "say": "This identity is required at one repeated head. The other head’s promised broadcast can behave arbitrarily on inputs outside its promise."
+        },
+        {
+          "page": 33,
+          "kind": "Correction",
+          "head": "Cancel two possible sources of error",
+          "text": "For each $z$ form $$\\widehat I_0\\otimes\\widehat I_1-(\\widehat I_0-T_0)\\otimes(\\widehat I_1-T_1).$$",
+          "say": "At a violation using both heads, a repeated head makes the product of differences vanish. The exact product remains, so summing over $z$ reconstructs the entire error.",
+          "viz": "inclusion"
+        },
+        {
+          "page": 33,
+          "kind": "Output",
+          "head": "Align and subtract",
+          "text": "Append $Q$ to the correction and $P_0\\otimes P_1$ to the main branch. On agreement only the main branch survives with $G_S(2^t)^{\\otimes2}\\otimes Q\\otimes P_0\\otimes P_1$.",
+          "say": "A single-head violation gives zero in both branches. On two-head violations the padded outputs agree and subtraction cancels them."
+        },
+        {
+          "page": 33,
+          "kind": "Equation (12.3)",
+          "head": "Compare exact and alternative costs",
+          "text": "Relative to its offset, an exact head saves at least $(u_a+\\alpha)t$. An alternative contributes at most $f(t)-(u_a+\\rho)t+O(\\log_2(2|S|))$. Pay $t$ for $z$.",
+          "say": "Expanding removes the all-exact term. One alternative leaves $f(t)-\\alpha t$ and two leave $2f(t)-\\rho t$, apart from fixed overhead.",
+          "viz": "inclusion"
+        },
+        {
+          "page": 33,
+          "kind": "Equation (12.3)",
+          "head": "Sum both branches",
+          "text": "With $\\operatorname{lsum}(x,y)=\\log_2(2^x+2^y)$, $$F(t+1)\\le\\operatorname{lsum}\\big(F(t),Cg_0+\\max\\{f(t)-\\alpha t,2f(t)-\\rho t\\}\\big).$$",
+          "say": "This is equation (7.1) applied once per additional bit. The common offsets allow the price comparison even when one of the terms vanishes."
+        },
+        {
+          "page": 33,
           "kind": "Estimate",
-          "head": "A linear budget forces exponential growth",
-          "say": "Sharing the same word across every site costs $\\log_2|\\mathcal W|$. Initially the independent group labels cost only $(1-\\rho)\\log_2|\\mathcal W|$. The net cost of all tests must pay for that increase because local maps cannot raise the price.",
-          "why": "We need a positive surplus $\\rho$ and bounded costs independent of the number of different letters. Otherwise the ground set could reappear in the bound."
+          "head": "Let the linear saving win",
+          "text": "For $x=\\rho t/A_*$ use $\\log_2(2+x)\\le\\log_2 r+\\log_2(2+x/r)$ and $\\log_2(2+y)\\le C_\\delta+\\delta y$. With small enough $\\delta$, $f(t)\\le C_1A_*+\\alpha t/8$.",
+          "say": "Because $A_*\\ge(g_0/\\rho)H$, the $\\log_2 r$ cost fits inside $O(A_*)$. The second term can be made to have arbitrarily small slope at the expense of a fixed intercept."
+        },
+        {
+          "page": 33,
+          "kind": "Convergence",
+          "head": "Finish the uniform bound",
+          "text": "Both corrections including overhead are at most $C_2A_*-\\alpha t/2$. Therefore $$2^{F(b)}\\le1+2^{C_2A_*}\\sum_{t=0}^{b-1}2^{-\\alpha t/2}\\le1+O(2^{C_2A_*}/\\alpha).$$",
+          "say": "The infinite series converges for any positive $\\alpha$. The remaining logarithmic penalty $\\log_2(10r/\\rho)=O(A_*)$ by the layout, proving $F(b)\\ll A_*$.",
+          "viz": "series"
         }
       ]
     },
     {
-      "title": "Arrange the sites",
-      "summary": "A geometric theorem from a companion paper lets us price shared labels using the perimeter of a shape. A narrow extra strip of width creates the required surplus.",
-      "ref": "§§2–3 · Euclidean prices and the planar placement",
+      "page": 34,
+      "title": "12.3 The bound for sets",
+      "summary": "Now use the same price estimate for every coordinate, regardless of how many bits its alphabet needs. Return from words to the original sets.",
       "parts": [
         {
-          "text": "For sites in the plane, the cited Euclidean prices theorem permits $w(P)=\\delta(P)/\\delta(S)$, with $\\delta$ half the perimeter of the convex hull.",
-          "kind": "Definition",
-          "head": "Use half the perimeter",
-          "say": "Imagine a taut loop around the sites. For a segment it travels to the other end and back, so half its length is the segment length. For a point the length is zero. For a rectangle of width $u$ and height $v$, half the perimeter is $u+v$.",
-          "why": "This theorem connects tensor restrictions to distances. The argument below relies on that theorem rather than deriving it from plane geometry alone."
+          "page": 34,
+          "kind": "Proof of Theorem 1.1",
+          "head": "A different cube in each column",
+          "text": "For $r\\ge4$ encode each alphabet independently in binary. Lemma 12.2 gives a cost $O(A_*)$ per coordinate. With surplus $9\\rho/10$, Lemma 7.1 gives $$(9\\rho/10)\\log_2N\\ll kA_*.$$",
+          "say": "All $k$ gates act on the same groups. Their individual costs add. No term involving a coordinate’s alphabet size remains.",
+          "viz": "diagonal"
         },
         {
-          "text": "Take two vertical anchor groups $A,B$ of length one, separated by $1+\\eta$. Place $r-2$ singleton satellites $Z_i$ inside. Then $$\\rho=1-\\frac{2}{2+\\eta}=\\frac{\\eta}{2+\\eta}.$$ ",
-          "kind": "Example",
-          "head": "Two anchors and some satellites",
-          "say": "Use $t=1/(2(r-1))$ and $\\eta=t^2/4$. For three petals $t=1/4$, $\\eta=1/64$ and the surplus is $1/129$. Even a small positive number works because it stays fixed as the words grow longer.",
-          "why": "The anchors span the rectangle, and interior points cost nothing as singleton groups. These points also provide sites for comparisons."
+          "page": 34,
+          "kind": "Parameters",
+          "head": "Insert the geometric scales",
+          "text": "In the binary layout $d\\ll H$, $\\ell\\ll L$, $\\log_2|S|\\ll H$ and $\\rho^{-1}\\ll H\\sqrt L$. Thus $G=O(H^2)$ and $$g_0/\\rho\\ll H/\\rho+\\ell/\\rho^2\\ll H^2L^2.$$",
+          "say": "The guard cost involves a reciprocal surplus and the block length introduces another. Keeping both powers is necessary to recover the claimed exponents."
         },
         {
-          "text": "An agreeing anchor pair forces every satellite to agree. An agreeing anchor and satellite force the other anchor. Two agreeing satellites first force $A$.",
-          "kind": "Proof step",
-          "head": "Make any repetition spread",
-          "say": "For four rows call the satellites $Z_1,Z_2$. If those two read the same symbol, their rule forces $A$ to read it. The pair $A,Z_1$ then forces $B$. Thus either no letter repeats or all four letters agree.",
-          "why": "This list of rules detects every possible partial repetition, even in a large alphabet."
+          "page": 34,
+          "kind": "Parameters",
+          "head": "Collect the powers",
+          "text": "$A_*\\ll H(g_0/\\rho+G)\\ll H^3L^2$, hence $$\\log_2N\\ll kH^4L^{5/2}.$$ For $r=3$, Part I already gives $\\log_2N=O(k)$.",
+          "say": "The last division by $\\rho$ contributes one further factor of $H$ and a square root of $L$. Exponentiation recovers the base announced on page 1."
         },
         {
-          "text": "Place the satellites at horizontal distance $t$ from $A$, with adjacent heights $2t$ apart. For two satellites distance $d$ apart, the two vertical segments used by their rule have semiperimeter gap $2d-(d+t)=d-t\\gt0$.",
-          "kind": "Proof step",
-          "head": "Where the positive gaps come from",
-          "say": "Each segment joins two sites at the same two heights, one on the satellite line and one on the anchor. Their joint hull is a rectangle. For anchor–satellite pairs the paper instead measures the extra perimeter of a triangle. It exceeds the extra width $\\eta$.",
-          "why": "These gaps enable bounded-cost equality tests. For two agreeing anchors the satellite lies between their matching-height sites, so a separate copying lemma applies without increasing the hull."
+          "page": 34,
+          "kind": "Set families",
+          "head": "Undo both reductions",
+          "text": "The colouring retains at least an $e^{-k}$ fraction. Absorb the inverse factor into the absolute constant in $B_r$. For sets smaller than $k$, pad with private elements first.",
+          "say": "The private additions never change an intersection between distinct members. Removing them at the end preserves every sunflower obtained after padding.",
+          "viz": "rainbow"
+        },
+        {
+          "page": 34,
+          "kind": "Corollary 12.3",
+          "head": "Allow some sunflowers",
+          "text": "Suppose an order-$r$ array indexed by word tuples has tensor rank $R$, is one on the diagonal and zero on every admissible nondiagonal tuple. Then $$\\log_2N\\ll kH^4L^{5/2}+H\\sqrt L\\log_2R.$$",
+          "say": "The family can now contain sunflowers. An auxiliary array removes precisely the kind of off-diagonal contribution that the column tests were allowed to leave."
+        },
+        {
+          "page": 34,
+          "kind": "Proof",
+          "head": "Pay for rank only once",
+          "text": "For a simple tensor, one representative per group multiplies by its own factor locally. Sum $R$ such terms at cost $\\log_2R$. The column gates remove all tuples having a bad column, and the array removes the others off the diagonal.",
+          "say": "The rank cost is incurred once per word tuple. For $r\\ge4$ this gives $(9\\rho/10)\\log_2N\\ll kA_*+\\log_2R$. The planar three-group argument gives $\\log_2N\\ll k+\\log_2R$."
+        },
+        {
+          "page": 34,
+          "kind": "Product construction",
+          "head": "Multiply two avoiding families",
+          "text": "On disjoint universes take all unions of one $k$-set and one $l$-set from two avoiding families [1]. A sunflower among these unions would have constant pairwise intersection in both projections.",
+          "say": "In a projection, if two members coincide, their whole set is the intersection. All other projections contain it and have equal size, so all agree. Otherwise the projections themselves form a forbidden sunflower."
+        },
+        {
+          "page": 35,
+          "kind": "Growth rate",
+          "head": "A supremum that is a limit",
+          "text": "Both projections would therefore be constant, contradicting distinct unions. Thus $M_r(k+l)\\ge M_r(k)M_r(l)$ and Fekete’s lemma gives $$b_r=\\lim_{k\\to\\infty}M_r(k)^{1/k}.$$",
+          "say": "Take logs to turn the product inequality into superadditivity. The limiting log growth equals the supremum of averaged log growth. The block construction gives $b_r\\ge r-1$, and a linear upper bound remains open.",
+          "viz": "blocks"
         }
       ]
     },
     {
-      "title": "Cancel false matches",
-      "summary": "The hardest requirement is that checking two arbitrarily long symbols must have bounded net cost. Shortening a label creates false matches. The proof arranges for each unequal pair to produce just one error that can be removed.",
-      "ref": "§§3–5 · Copying, broadcasting and equality testing",
+      "page": 35,
+      "title": "References",
+      "summary": "The references separate the underlying geometric and algebraic results from earlier bounds and other versions of the sunflower question.",
       "parts": [
         {
-          "text": "To copy one $b$-bit label from sites $P$ to new sites $Z$, the broadcasting lemma recovers a diagonal on $P$. Its net cost has leading term $(w(P\\cup Z)-w(P))b$.",
-          "kind": "Proof step",
-          "head": "Broadcast and retain a resource",
-          "say": "The construction encodes possible labels by vectors of equal length. If several such vectors have an average of that same length, they must coincide. The proof uses this rigidity twice to force the desired copied label and to recover an independent common label at the sources.",
-          "why": "The returned diagonal lowers the net cost. The error grows only like $\\sqrt b$ for fixed sites. A separate root-of-unity construction gives constant cost for copying within the hull."
+          "page": 35,
+          "kind": "References 1–3",
+          "head": "Sets, products and words",
+          "text": "[1] Abbott (1966). [2] Abbott, Hanson and Sauer (1972). [3] Alon, Shpilka and Umans (2013, numbering from TR11-067).",
+          "say": "These supply the final product construction, the improved lower bound for three petals and the reduction from sets to words respectively."
         },
         {
-          "text": "For each nonzero bit string $p$, pair each letter $x$ with $x\\mathbin{\\oplus}p$, where $\\oplus$ means addition bit by bit modulo two. Compare the shorter pair names.",
-          "kind": "Example",
-          "head": "One collision among all matchings",
-          "say": "With two bits, the strings $01$ and $11$ share a pair only for $p=10$. For $p=01$ or $11$ they lie in different pairs. Equal inputs match for all three choices. In general the unique false match occurs at $p=x\\oplus y$.",
-          "why": "Each pair name needs one fewer bit. The recursion keeps all matching indices, making the unwanted term identifiable."
+          "page": 35,
+          "kind": "References 4–7",
+          "head": "Sampling and spheres",
+          "text": "[4] Alweiss, Lovett, Wu and Zhang (2021). [5] Balogh and collaborators (2025). [6] Behrend (1946). [7] Bell, Chueluecha and Warnke (2021).",
+          "say": "The sampling bounds are in [4,7]. The dimension restriction in [5] gives a different route. The equal-norm argument in the broadcast construction echoes [6]."
         },
         {
-          "text": "Broadcast $x$ to the sites holding $y$. For unequal letters form $x\\oplus y$ there and broadcast it back. For equal letters make this correction zero.",
-          "kind": "Proof step",
-          "head": "Recreate only the error",
-          "say": "The correction has exactly the same surviving index as the false match. Subtracting it leaves zero for unequal letters and the entire matching diagonal for equal ones. A direct sum of the two input resources allows the two outputs to be combined linearly.",
-          "why": "The matching diagonal is returned on success. Paying for it afresh at every stage would lose the uniform bound."
+          "page": 35,
+          "kind": "References 8–12",
+          "head": "Which conjecture?",
+          "text": "[8] Bucić, He and Lee (2026, 2610.26686). [9] Erdős (1973). [10] Erdős and Kleitman (1968). [11] Erdős and Rado (1960). [12] Erdős and Szemerédi (1978).",
+          "say": "For the original set-size question compare [11] with [9]. Reference [10] supplies the colouring idea. References [12,8] concern the number of available ground elements."
         },
         {
-          "text": "For two collections of sites $P,T$, put $g=w(P)+w(T)-w(P\\cup T)$. When $g\\gt0$, the equality test has bounded net cost for all bit lengths.",
-          "kind": "Estimate",
-          "head": "Why the cost stays bounded",
-          "say": "After normalising the combined sites to weight one, the paper bounds each new increment in the price ratio by $2^{1-gb+O(\\sqrt b)}$ for fixed sites. Eventually the negative linear term dominates the square root, giving a convergent geometric tail. Taking the logarithm bounds the net price.",
-          "why": "This is why the strictly positive geometric gaps mattered. The bound now survives even as the alphabet grows without limit."
-        }
-      ]
-    },
-    {
-      "title": "Return to sets",
-      "summary": "The fixed-petal proof is complete once the costs are independent of the alphabet. The paper’s second part improves how the constant depends on the number of petals.",
-      "ref": "§3 conclusion · Part II · Theorem 1.1",
-      "parts": [
-        {
-          "text": "With $r$ fixed, put $M_r=2^{(\\sum_j c_j)/\\rho}$. The comparison gives $|\\mathcal W|\\le M_r^k$.",
-          "kind": "Result",
-          "head": "Turn a linear inequality into a base",
-          "say": "The planar construction yields a logarithmic bound of order $r^5k$ on the word count. The dependence on the number of petals can be large. What matters here is that the power of the word length $k$ in the logarithmic estimate is exactly one.",
-          "why": "Exponentiating gives a fixed base for every word length, even with different alphabets in every column."
+          "page": 35,
+          "kind": "References 13–15",
+          "head": "Dimension and threshold results",
+          "text": "[13] Fox, Pach and Suk (2023). [14] Frankston, Kahn, Narayanan and Park (2021). [15] Fukuyama (2026, 2212.13609v3).",
+          "say": "These cover restricted set systems, expectation thresholds and a proposed unrestricted estimate. Read the last alongside the obstruction in [21]."
         },
         {
-          "text": "The original family has size at most $(k^k/k!)M_r^k\\le(eM_r)^k$. Private padding covers smaller sets as well.",
-          "kind": "Proof step",
-          "head": "Undo the colouring",
-          "say": "The colourful subfamily accounted for at least $k!/k^k$ of the original sets. Divide by that fraction to recover an upper bound on the whole family. The standard inequality $k!\\ge(k/e)^k$ absorbs the loss.",
-          "why": "This proves existence of the base asked for by Erdős and Rado."
+          "page": 36,
+          "kind": "References 16–19",
+          "head": "Where the geometry enters",
+          "text": "[16] Ge, Wang, Xu and Zhao (2026, 2609.18995). [17] Kostochka (1997). [18] Naslund and Sawin (2017). [19] OpenAI (2026), Euclidean geometry of the tensor spectrum.",
+          "say": "The first three contribute earlier sunflower bounds. The compatible assignment from [19] supplies Theorem 2.2 and the geometric properties used in §8.2."
         },
         {
-          "text": "Part II tests whole columns collectively and obtains $\\log B_r=O((\\log r)^4(\\log\\log(2r))^{5/2})$. The optimal dependence on $r$ remains open.",
-          "kind": "Scope",
-          "head": "What the stronger estimate adds",
-          "say": "The second construction shortens symbols together, correcting columns where partial agreement has collapsed into total agreement. The linked Lean development establishes existence of a fixed base for equal-sized sets. The displayed quantitative estimate belongs to the manuscript.",
-          "why": "The fixed-petal theorem and the sharper dependence on the number of petals are distinct claims. The walkthrough above explains the former."
+          "page": 36,
+          "kind": "References 20–23",
+          "head": "Thresholds, correction and coding",
+          "text": "[20] Park and Pham (2024). [21] Plasma AI (15 October 2026). [22] Rao (2020). [23] Rao (2026).",
+          "say": "Reference [20] addresses Kahn–Kalai. The note [21] concerns sequence selection in [15]. The two papers by Rao give a coding argument and a historical survey."
+        },
+        {
+          "page": 36,
+          "kind": "References 24–26",
+          "head": "Applications and foundations",
+          "text": "[24] Razborov (1985). [25] Shangguan (2026, 2609.30263). [26] Strassen (1988).",
+          "say": "Monotone circuit complexity motivates [24]. Restricted dimension reappears in [25]. Strassen’s asymptotic spectrum in [26] provides the framework in which local operations have monotone prices."
         }
       ]
     }
-  ]
+  ],
+  "redirect": {
+    "s2-3": "r3-1"
+  }
 }

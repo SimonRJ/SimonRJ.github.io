@@ -6273,10 +6273,10 @@ window.PROBLEMS = [
 },
 {
 "title": "How a balanced pair emerges",
-"meta": "Count legal orders, try an insertion and see how the proposed contradiction works.",
+"meta": "Follow the proposed proof from linear extensions to the certificates and appendices.",
 "href": "read/other-05.html",
 "state": "available",
-"badge": "24 parts",
+"badge": "456 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -6461,10 +6461,10 @@ window.PROBLEMS = [
 },
 {
 "title": "Why the uniform matrix wins",
-"meta": "Follow the two-zero reduction and test which transfers increase the matrix score.",
+"meta": "Trace the matrix argument through every order and the six certificate appendices.",
 "href": "read/other-06.html",
 "state": "available",
-"badge": "24 parts",
+"badge": "184 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -6683,10 +6683,10 @@ window.PROBLEMS = [
 },
 {
 "title": "A transversal one cell short",
-"meta": "How switching and absorption leave just one row and one column unused",
+"meta": "Work through the matching, switching and absorption proofs and their applications.",
 "href": "read/other-07.html",
 "state": "available",
-"badge": "16 parts",
+"badge": "390 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -6866,10 +6866,10 @@ window.PROBLEMS = [
 },
 {
 "title": "The prime sieve on a circular track",
-"meta": "How lattice bounds and prime divisors rule out two sizes of counterexample",
+"meta": "Explore the lattice estimates, prime sieve and calculations for both runner counts.",
 "href": "read/other-08.html",
 "state": "available",
-"badge": "21 parts",
+"badge": "164 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -7026,10 +7026,10 @@ window.PROBLEMS = [
 },
 {
 "title": "From overlaps to shorter words",
-"meta": "Build an overlap route and see why 872 digits refuted the factorial formula",
+"meta": "Construct the route, inspect the overlaps and test the six-symbol word.",
 "href": "read/other-09.html",
 "state": "available",
-"badge": "17 parts",
+"badge": "65 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -7184,10 +7184,10 @@ window.PROBLEMS = [
 },
 {
 "title": "Reading folds as arcs",
-"meta": "Find the forbidden crossing and see why the strip count is a multiple of its length.",
+"meta": "Explore the folds, meanders, symmetry classes and enumeration tables.",
 "href": "read/other-10.html",
 "state": "available",
-"badge": "16 parts",
+"badge": "134 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -7342,10 +7342,10 @@ window.PROBLEMS = [
 },
 {
 "title": "How to place 120 points",
-"meta": "Expand the 30 seeds in Table 1 and check every triple on the 60 × 60 grid.",
+"meta": "Build the constraint model and check the grid constructions through side 60.",
 "href": "read/other-11.html",
 "state": "available",
-"badge": "16 parts",
+"badge": "141 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -7501,10 +7501,10 @@ window.PROBLEMS = [
 },
 {
 "title": "Squares on a common circle",
-"meta": "From five pairs of squares to the square-root bound, with the abc step identified.",
+"meta": "Follow the reduction through the circle argument, abc and residue counting.",
 "href": "read/other-12.html",
 "state": "available",
-"badge": "27 parts",
+"badge": "69 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -7721,10 +7721,10 @@ window.PROBLEMS = [
 },
 {
 "title": "When sets must share a core",
-"meta": "How a column test and a planar construction give the fixed-petal bound in Part I.",
+"meta": "Follow both parts, from the planar construction to the quantitative petal bound.",
 "href": "read/other-13.html",
 "state": "available",
-"badge": "28 parts",
+"badge": "281 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -7936,10 +7936,10 @@ window.PROBLEMS = [
 },
 {
 "title": "How unions change entropy",
-"meta": "Explore the entropy inequality behind the 38.2% frequency bound.",
+"meta": "Explore the entropy proof and recalculate the two tables in the appendix.",
 "href": "read/other-14.html",
 "state": "available",
-"badge": "16 parts",
+"badge": "93 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -8098,10 +8098,10 @@ window.PROBLEMS = [
 },
 {
 "title": "When two colours suffice",
-"meta": "Test a discrete probability bound and see why fixing middle positions helps.",
+"meta": "Work through both theorems, including the fixed-vertex and Catalan arguments.",
 "href": "read/other-15.html",
 "state": "available",
-"badge": "16 parts",
+"badge": "89 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -8259,10 +8259,10 @@ window.PROBLEMS = [
 },
 {
 "title": "Counting monotone functions",
-"meta": "Build the four-variable count of 168 and see how the same method reaches nine.",
+"meta": "Rebuild the count, explore the circuitry and follow the independent checks.",
 "href": "read/other-16.html",
 "state": "available",
-"badge": "16 parts",
+"badge": "72 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -8426,10 +8426,10 @@ window.PROBLEMS = [
 },
 {
 "title": "Ruling out 46 vertices",
-"meta": "How a counting identity and two independent searches give the upper bound of 46",
+"meta": "Follow the graph reductions, searches and cross-checks behind the upper bound.",
 "href": "read/other-17.html",
 "state": "available",
-"badge": "25 parts",
+"badge": "113 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -8587,10 +8587,10 @@ window.PROBLEMS = [
 },
 {
 "title": "The last safe colouring",
-"meta": "Why six terms force a match at 1,132, with a working test of the 1,131 case",
+"meta": "Follow the search, hardware checks and longest surviving colourings.",
 "href": "read/other-18.html",
 "state": "available",
-"badge": "22 parts",
+"badge": "89 parts",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -8749,10 +8749,10 @@ window.PROBLEMS = [
 },
 {
 "title": "Counting walks across a cut",
-"meta": "Compare two ways of joining a cut path and see which fits a remaining step budget.",
+"meta": "Trace the transfer matrix, walk counts and analysis of the series.",
 "href": "read/other-19.html",
 "state": "available",
-"badge": "20 parts",
+"badge": "126 parts",
 "guide": true,
 "kind": "explained",
 "also": []

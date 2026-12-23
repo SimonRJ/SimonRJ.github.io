@@ -2,164 +2,674 @@
   "title": "Improved Lower Bounds for Property B",
   "by": "Karl Grill and Daniel Linzmayer · arXiv preprint · 2024",
   "href": "https://arxiv.org/abs/2403.05674",
-  "intro": "Line up the vertices, then turn a vertex blue only when a red edge is about to form. Why does choosing the middle of the queue carefully help? Follow the proof of Theorem 1, including the computer calculation behind the lower bound of 32 for five-element edges.",
-  "scope": "Test a discrete probability bound and see why fixing middle positions helps.",
+  "intro": "How can the order in which you colour vertices help you avoid a single-colour edge? Follow both the greedy colouring argument and the arithmetic of the special case with 2n + 1 vertices.",
+  "scope": "Work through both theorems, including the fixed-vertex and Catalan arguments.",
   "gloss": [
     [
       "n",
       "Number of vertices in each edge.",
-      "s1-1"
+      "r1-1"
     ],
     [
       "m",
       "Number of edges in the hypergraph.",
-      "s1-1"
+      "r2-1"
     ],
     [
       "v",
       "Total number of vertices.",
-      "s1-1"
+      "r2-1"
     ],
     [
       "m(n)",
       "Fewest edges of size n that can force failure in every colouring.",
-      "s4-3"
+      "r2-2"
     ],
     [
       "k",
       "A position in a random ordering of the vertices.",
-      "s3-1"
+      "r3-11"
     ],
     [
       "\\gamma",
       "Count of ordered edge pairs with exactly one shared vertex.",
-      "s3-2"
+      "r3-7"
     ],
     [
       "\\binom ab",
       "Number of ways to choose b items from a.",
-      "s3-1"
+      "r1-2"
     ]
   ],
+  "related": [],
+  "pdf": "https://arxiv.org/pdf/2403.05674",
+  "edition": "arXiv 2403.05674v3",
+  "pages": 12,
   "sections": [
     {
-      "title": "What a lower bound means",
-      "summary": "The authors want a guarantee for every hypergraph with sufficiently few edges. A single successful colouring suffices for each hypergraph.",
-      "ref": "§1, equations (3)–(5)",
+      "page": 1,
+      "title": "Abstract",
+      "summary": "The order in which vertices are coloured controls whether a greedy rule succeeds. The authors use this dependence to improve finite lower bounds.",
       "parts": [
         {
-          "text": "A family of $m$ sets of size $n$ has Property B if its $v$ elements can be coloured red and blue so every set contains both colours.",
+          "page": 1,
+          "kind": "Problem",
+          "head": "What is Property B?",
+          "text": "An $n$-uniform hypergraph has Property B when its vertices admit two colours with both colours present in every edge.",
+          "say": "Here an edge can contain five or fifty vertices. A single entirely red or entirely blue edge spoils the colouring.",
+          "viz": "greedy"
+        },
+        {
+          "page": 1,
+          "kind": "Approach",
+          "head": "A lower bound by probability",
+          "text": "The paper refines random greedy colouring for small edge sizes and studies the minimum number of edges at a fixed vertex count.",
+          "say": "To rule out a counterexample, it suffices to give each candidate graph a positive chance of success. The proof never has to find a single order that works on every graph."
+        }
+      ]
+    },
+    {
+      "page": 1,
+      "title": "1. Introduction",
+      "summary": "The older estimates explain which finite parameter sets need more careful examination.",
+      "parts": [
+        {
+          "page": 1,
           "kind": "Definition",
-          "head": "The same vertex keeps its colour",
-          "say": "Call each element a vertex and each set an edge. If two edges share a vertex, changing its colour affects both. The pairs $\\{1,2\\},\\{2,3\\},\\{1,3\\}$ already make the task impossible, because two of the three vertices must share a colour.",
-          "why": "To prove a lower bound for the first impossible size, we have to rule out all smaller obstructions."
+          "head": "Three quantities to track",
+          "text": "Write $H=(V,E)$ with $v=|V|$, $m=|E|$ and $E\\subseteq\\binom Vn$.",
+          "say": "The symbol $n$ counts the vertices in one edge. The symbol $v$ counts all vertices. Distinct edges can overlap."
         },
         {
-          "text": "For $n=5$, independent fair colours give a one-colour edge with probability $2/2^5=1/16$ for each edge.",
-          "kind": "Example",
-          "head": "What the simplest estimate buys",
-          "say": "Of the 32 possible colourings of five vertices, only the all-red and all-blue ones fail. With 15 edges, the chance of at least one failure is at most $15/16$. Hence some colouring works, even when edges overlap.",
-          "why": "At 16 edges this upper bound reaches one and stops giving a guarantee. The paper looks for a better random process."
+          "page": 1,
+          "kind": "Definition",
+          "head": "Two minima",
+          "text": "Let $m(n,v)$ be the fewest edges in a non-two-colourable example on $v$ vertices and $m(n)$ the minimum over $v$.",
+          "say": "Adding isolated vertices leaves a bad graph bad. Bounding $m(n,v)$ at just one vertex count cannot in general settle $m(n)$."
         },
         {
-          "text": "For fixed $m$, take a counterexample with the fewest vertices. Every pair of vertices must lie together in an edge.",
-          "kind": "Proof step",
-          "head": "Merge a missing pair",
-          "say": "If no edge contains both vertices, merge them into one. Every edge still has size $n$. Delete duplicates. A valid colouring of this smaller hypergraph would lift back by giving the two original vertices the merged colour. Here we minimise over counterexamples with at most $m$ edges.",
-          "why": "Each edge covers only a limited number of pairs, so this restricts the range of vertex counts to investigate."
+          "page": 2,
+          "kind": "Known values",
+          "head": "Why stop a brute-force search?",
+          "text": "The source reports exact values only through $n=4$ [13]. A complete $n$-uniform graph on $2n-1$ vertices gives $m(n)\\le\\binom{2n-1}n$ [9].",
+          "say": "One of the two colour classes has at least $n$ members. In the complete hypergraph any such selection contains an edge."
+        },
+        {
+          "page": 2,
+          "kind": "Equation (1)",
+          "head": "The exponential scale",
+          "text": "$$2^{n-1}\\le m(n)\\le(1+o(1))e\\log(2)n^2 2^{n-2}.$$",
+          "say": "Independent fair colours make a specified edge monochromatic with probability $2/2^n$. Fewer than $2^{n-1}$ edges give expected bad-edge count below one, so some colouring works. The upper estimate comes from the probabilistic constructions cited by the authors."
+        },
+        {
+          "page": 2,
+          "kind": "Equation (2)",
+          "head": "Fix an even vertex count",
+          "text": "For even $v\\gt2n$, the stated comparison is $$B\\le m(n,v)\\le2vB,\\qquad B=\\frac{\\binom vn}{2\\binom{v/2}n}.$$",
+          "say": "A balanced split puts exactly half the vertices on each side. Counting the choices for an edge that stays in one side gives the reciprocal of $B$. For large $v$ the authors compare with the construction near $n^2/2$ vertices."
+        },
+        {
+          "page": 2,
+          "kind": "Reduction",
+          "head": "Choose the fewest vertices",
+          "text": "For a fixed edge budget, a counterexample with the fewest vertices must cover every pair of vertices by an edge [11].",
+          "say": "If two vertices never occur together, identify them. No edge shrinks. A successful colouring of the smaller graph would lift to the original by giving the pair the same colour.",
+          "viz": "cover"
+        },
+        {
+          "page": 2,
+          "kind": "Equation (3)",
+          "head": "Count incidences twice",
+          "text": "$$m\\ge\\left\\lceil\\frac vn\\left\\lceil\\frac{v-1}{n-1}\\right\\rceil\\right\\rceil.$$",
+          "say": "A vertex must meet $v-1$ partners. Each incident edge supplies at most $n-1$. Sum the resulting integer degree bound over the vertices and divide by $n$, the number counted per edge."
+        },
+        {
+          "page": 2,
+          "kind": "Equation (4)",
+          "head": "Balance both colours",
+          "text": "$$m(n,v)\\ge\\frac{\\binom vn}{\\binom{\\lfloor v/2\\rfloor}n+\\binom{\\lceil v/2\\rceil}n}.$$",
+          "say": "Even with odd $v$, the two classes can differ by just one. Choose the split uniformly. The denominator counts bad positions for the vertices of any fixed edge."
+        },
+        {
+          "page": 2,
+          "kind": "Equation (5)",
+          "head": "Combine the restrictions",
+          "text": "Let $A_v$ be the bound in (3) and $B_v$ the ceiling of (4). Then $m(n)\\ge\\min_v\\max(A_v,B_v)$.",
+          "say": "At the smallest witness size both restrictions apply, so take the larger one. Because that size is unknown, take the least such obstacle over possible sizes."
+        },
+        {
+          "page": 2,
+          "kind": "History",
+          "head": "Improve the exponential lower bound",
+          "text": "Beck [2, 3] and Spencer [16] developed recolouring arguments. Radhakrishnan and Srinivasan [17] obtained $\\Omega(2^n\\sqrt{n/\\log n})$.",
+          "say": "The extra square-root factor tends to infinity, so the bound eventually beats any fixed multiple of $2^n$. This article seeks improvements at particular small $n$."
+        },
+        {
+          "page": 3,
+          "kind": "Background",
+          "head": "From recolouring to order",
+          "text": "Cherkashin and Kozik [4] recovered this scale with a greedy method due to Pluhár [14]. The survey [15] includes related multicolour problems.",
+          "say": "The proof below keeps the two-colour rule but looks more closely at which positions can cause failure."
         }
       ]
     },
     {
-      "title": "How greedy colouring fails",
-      "summary": "The procedure prevents red failures. A blue failure leaves a specific, countable pattern in the order of the vertices.",
-      "ref": "§2, greedy colouring",
+      "page": 3,
+      "title": "2. Greedy colouring",
+      "summary": "The analysis first gives each vertex a random time, then uses its exact place in the queue instead.",
       "parts": [
         {
-          "text": "Start every vertex red. Process the vertices in random order, turning a vertex blue if it finishes an edge that is still entirely red.",
+          "page": 3,
           "kind": "Algorithm",
-          "head": "Why a red edge cannot survive",
-          "say": "When the last vertex of any edge arrives, an earlier vertex is already blue or this last one is changed to blue. Once blue, a vertex stays blue.",
-          "why": "All failures must now come from edges that end entirely blue."
+          "head": "Visit each vertex once",
+          "text": "Start entirely red. Visit the vertices in order. Turn the current vertex blue if it completes an otherwise red edge.",
+          "say": "An edge is checked at its last vertex. If its earlier vertices are still red, this last change prevents an all-red finish. No later step turns blue back to red.",
+          "viz": "greedy"
         },
         {
-          "text": "Take the first vertex $u$ of a final blue edge $B$. It turned blue because it was last in another edge $A$.",
-          "kind": "Proof step",
-          "head": "A witness to failure",
-          "say": "Every other vertex of $A$ must come before $u$. Every other vertex of $B$ must come after $u$. A second shared vertex would need to be both earlier and later. Thus $A\\cap B=\\{u\\}$.",
-          "why": "The witness is an ordered pair of edges with precisely one vertex in common."
+          "page": 3,
+          "kind": "Converse",
+          "head": "Why a good order exists",
+          "text": "Given any proper colouring, process its red class before its blue class. Greedy colouring in this order succeeds.",
+          "say": "No edge lies within the original red class, so its vertices stay red. Every edge meets that class. This prevents all-blue edges even if the algorithm leaves some intended blue vertices red."
         },
         {
-          "text": "Call a vertex critical if it is last in one edge and first in another. This is necessary for failure, though it may occur even when the colouring succeeds.",
-          "kind": "Example",
-          "head": "A warning can be harmless",
-          "say": "With edges $\\{1,2,3\\}$ and $\\{3,4,5\\}$ in numerical order, vertex 3 is critical. It turns blue, but vertices 4 and 5 stay red. Both edges contain both colours.",
-          "why": "Counting every critical vertex can overestimate failure. An overestimate below one is enough."
+          "page": 3,
+          "kind": "Random order",
+          "head": "Give each vertex a clock",
+          "text": "Independent uniform weights on $[0,1]$ generate a uniform permutation by increasing weight.",
+          "say": "Ties have probability zero. Symmetry gives all orders equal probability. Conditioning on a weight now leaves all other clocks independent."
+        },
+        {
+          "page": 3,
+          "kind": "Failure witness",
+          "head": "Trace the first blue vertex",
+          "text": "If an edge ends all blue, its earliest vertex must have turned blue as the final vertex of some other edge.",
+          "say": "Call the forcing edge $A$ and the failing edge $B$. Every other member of $A$ precedes the pivot and every other member of $B$ follows it. Thus the two edges share exactly the pivot.",
+          "viz": "critical"
+        },
+        {
+          "page": 3,
+          "kind": "Definition",
+          "head": "A necessary event",
+          "text": "A vertex last in one edge and first in another is critical. Failure implies at least one critical vertex.",
+          "say": "A critical vertex need not turn blue. An earlier blue point in the forcing edge could prevent the change. Counting all critical vertices gives a safe overestimate."
+        },
+        {
+          "page": 3,
+          "kind": "Single edge",
+          "head": "Bound each side separately",
+          "text": "At weight $x$, the other $n-1$ vertices of a given incident edge all precede the pivot with probability $x^{n-1}$. For following it the chance is $(1-x)^{n-1}$.",
+          "say": "There are $mn$ possible incident vertex-edge choices. Summing their probabilities bounds each event without requiring different edges to behave independently."
+        },
+        {
+          "page": 3,
+          "kind": "Ordered pairs",
+          "head": "Count both events at once",
+          "text": "Let $\\gamma$ count ordered pairs of edges meeting in exactly one vertex. Each such pair contributes $x^{n-1}(1-x)^{n-1}$ conditional on its pivot weight.",
+          "say": "After removing the pivot, the two sets of clocks are disjoint. Multiplication is valid here. Reversing the edges describes another event."
+        },
+        {
+          "page": 3,
+          "kind": "Equation (6)",
+          "head": "Take the best estimate at each weight",
+          "text": "$$\\Pr(\\mathrm{failure})\\le\\int_0^1\\min\\{mnx^{n-1},mn(1-x)^{n-1},\\gamma[x(1-x)]^{n-1}\\}\\,dx.$$",
+          "say": "At the left end there is little time to finish an edge. At the right end there is little time to start one. In the middle use the joint test.",
+          "viz": "bounds"
+        },
+        {
+          "page": 4,
+          "kind": "Equation (7)",
+          "head": "Choose the transition point",
+          "text": "Minimise over $0\\le x\\le1/2$ the expression $$2mx^n+\\gamma\\int_x^{1-x}[u(1-u)]^{n-1}\\,du.$$",
+          "say": "Integrating the two single-edge tails gives $mx^n$ each. The two inner cutoffs are mirror images. A result strictly below one guarantees a positive chance of a good order."
+        },
+        {
+          "page": 4,
+          "kind": "Earlier application",
+          "head": "Why 670 matters",
+          "text": "The crude estimate is $\\gamma\\le m(m-1)$. Cherkashin and Kozik use $\\gamma\\le m^2$ and $u(1-u)\\le1/4$. For $n=5,m=28$, Aglave and co-authors [1] reduce to $v=23$ and $\\gamma\\le670$.",
+          "say": "There are 756 ordered pairs of distinct edges before exclusions. Cutting this to 670 makes (7) small enough to give $m(5)\\ge29$."
+        },
+        {
+          "page": 4,
+          "kind": "Discrete method",
+          "head": "Condition on an actual slot",
+          "text": "Choose a uniform permutation and index slots by $k=1,\\ldots,v$. If $p(k)$ is the probability the occupant is critical, the chance of any critical occupant is at most $\\sum_k p(k)$.",
+          "say": "This union bound can count the same ordering several times. There are exactly $k-1$ earlier and $v-k$ later slots, which gives more information than a continuous weight."
+        },
+        {
+          "page": 4,
+          "kind": "Counting",
+          "head": "Two binomial ratios",
+          "text": "Put $a_k=\\binom{k-1}{n-1}$, $b_k=\\binom{v-k}{n-1}$, $D=\\binom{v-1}{n-1}$ and $E=\\binom{v-n}{n-1}$.",
+          "say": "For one edge choose the other positions among $v-1$ slots. For a second edge, remove the $n-1$ positions already used. A binomial is zero if too few slots are available.",
+          "viz": "critical"
+        },
+        {
+          "page": 4,
+          "kind": "Equation (8)",
+          "head": "Add the smallest estimates",
+          "text": "$$p\\le\\frac1{vD}\\sum_{k=1}^{v}\\min\\{mn a_k,mn b_k,\\gamma a_k b_k/E\\}.$$",
+          "say": "A specified pivot lands at slot $k$ with chance $1/v$. The pair term then places the two disjoint remainders on opposite sides. Change the vertex and edge counts to see when this estimate alone works.",
+          "viz": "example"
+        },
+        {
+          "page": 4,
+          "kind": "Limiting case",
+          "head": "Link the sum to the integral",
+          "text": "As $v$ grows with $n,m$ fixed, the normalised summands converge to the three expressions in (6) with $x=k/v$.",
+          "say": "The ratio of falling factorials approaches the corresponding power of the fraction of slots. The sum with weights $1/v$ is a Riemann sum."
+        },
+        {
+          "page": 4,
+          "kind": "Comparison",
+          "head": "When does the pair bound help?",
+          "text": "If only the first two terms win, summing reproduces $m$ divided by the right side of (4). Improvement needs some $k\\lt(v+1)/2$ with $\\gamma b_k\\lt mnE$, or the corresponding central comparison.",
+          "say": "Summing $\\binom{k-1}{n-1}$ over the first half counts each $n$-subset once by its largest member. This is why the balanced-colouring expression reappears."
+        },
+        {
+          "page": 5,
+          "kind": "Equation (9)",
+          "head": "A restriction on the vertex count",
+          "text": "With only the crude estimate for $\\gamma$, the authors derive $\\binom{v-1}{n-1}\\lt n\\binom{v-n}{n-1}$ as the regime of interest. Its asymptotic boundary is of order $n^2/\\log n$.",
+          "say": "Write the quotient as a product of $n-1$ factors. For large $v$ each is about $1+n/v$. Taking logs produces a scale near $n^2/v$ to compare with $\\log n$."
+        },
+        {
+          "page": 5,
+          "kind": "Sharper count",
+          "head": "Delete pairs that overlap too much",
+          "text": "If a pair of vertices occurs together in $r$ edges, then $\\gamma\\le m(m-1)-r(r-1)$.",
+          "say": "Any two distinct edges in this group share at least two points. Each of their ordered pairs must be removed.",
+          "viz": "cover"
+        },
+        {
+          "page": 5,
+          "kind": "Degree estimate",
+          "head": "Remove overlaps at each pivot",
+          "text": "Write $l_i$ for a degree and $r_i$ for the greatest pair frequency involving $i$. Then $$\\gamma\\le\\sum_i[l_i(l_i-1)-r_i(r_i-1)].$$",
+          "say": "A pair meeting only at $i$ contributes at that one vertex. For each $i$, exclude the ordered pairs also sharing its most frequent partner."
+        },
+        {
+          "page": 5,
+          "kind": "Computation",
+          "head": "Keep integer comparisons exact",
+          "text": "The authors test $5\\le n\\le9$ and $2n+1\\le v\\le200$. Their C code uses GMP to clear common denominators before comparing the rational bounds.",
+          "say": "After multiplying through by a positive denominator one can compare integers exactly. A decimal display rounded to 1.000 could otherwise hide a strict inequality."
+        },
+        {
+          "page": 5,
+          "kind": "Observation",
+          "head": "Where the first improvement occurs",
+          "text": "For $n=5$ the discrete refinements improve the cited comparison for $17\\le v\\le25$. Small $v$ often leaves the older bound unchanged.",
+          "say": "For very small vertex counts, pair coverage and balanced colourings already give strong restrictions. More detailed slot information helps in the middle range."
         }
       ]
     },
     {
-      "title": "Count each position",
-      "summary": "Fix the number of vertices. Equation (8) chooses the strongest of three estimates separately at every possible position.",
-      "ref": "§2, equation (8) and Table 1",
+      "page": 5,
+      "title": "3. Locking a vertex in place",
+      "summary": "Change the distribution of orders deliberately. A single low-degree vertex can be placed where an unconstrained order is most vulnerable.",
       "parts": [
         {
-          "text": "For a given ordered pair sharing $u$, its witness occurs at position $k$ with probability $$\\frac1v\\frac{\\binom{k-1}{n-1}}{\\binom{v-1}{n-1}}\\frac{\\binom{v-k}{n-1}}{\\binom{v-n}{n-1}}.$$",
-          "kind": "Formula",
-          "head": "Place the shared vertex first",
-          "say": "The probability that $u$ is in slot $k$ is $1/v$. Place the other $n-1$ vertices of the first edge into earlier slots. There are now $v-n$ unoccupied slots, including all $v-k$ slots on the right. The second edge must use only those right-hand slots.",
-          "why": "A witness cannot occur too close to either end. The formula retains the exact number of available slots."
+          "page": 5,
+          "kind": "Setup",
+          "head": "Fix a candidate pair",
+          "text": "Choose two edges meeting at a single vertex and specify the slot of that common vertex.",
+          "say": "The first edge has to fit entirely before the pivot apart from the pivot itself. The second must fit after. That makes the centre especially important."
         },
         {
-          "text": "Multiply that probability by $\\gamma$. Two further bounds count only last vertices or only first vertices.",
-          "kind": "Proof step",
-          "head": "Three ways to overcount",
-          "say": "There are $mn$ choices of an edge and a designated vertex. For the last-vertex bound, multiply $mn/v$ by the first binomial ratio. For the first-vertex bound use $mn/v$ times $\\binom{v-k}{n-1}/\\binom{v-1}{n-1}$.",
-          "why": "Each bound applies to the same event, so at each slot we may choose the smallest."
+          "page": 6,
+          "kind": "Table 1",
+          "head": "First bounds before locking",
+          "text": "{{Method|5|6|7|8|9;;Goldberg–Russell|28|51|94|174|328;;Continuous|27|57|119|248|516;;Discrete (8)|30|62|126|259|533;;Upper bounds cited|51|147|421|1212|2401}}",
+          "say": "The table belongs to the comparison at the end of Section 2. Its footnote credits the separate 29 for five-element edges to the sharper estimate of $\\gamma$ in [1]."
         },
         {
-          "text": "Add the slot minima. With $n=5$, $v=23$, $m=30$ and $\\gamma\\le m(m-1)$, the sum is about $0.98470$.",
-          "kind": "Example",
-          "head": "Can a 30-edge obstruction live here?",
-          "say": "At these parameters, the chance of failing is at most 98.47%. Success has positive probability, ruling out this size of obstruction. Change the number of vertices to 25 and the simple estimate exceeds one. That case needs more work.",
-          "why": "Table 1 gives a global lower bound of 30 for five-element edges after considering possible vertex counts. The example tests one count at a time.",
-          "viz": true
+          "page": 6,
+          "kind": "Probability",
+          "head": "Where is the danger greatest?",
+          "text": "A fixed ordered pair contributes $a_kb_k/(vDE)$. This is largest at $k=\\lceil v/2\\rceil$ and also at the adjacent middle slot for even $v$.",
+          "say": "As the pivot moves right, slots for the first edge become plentiful while slots for the second run out. The product balances at the middle.",
+          "viz": "critical"
+        },
+        {
+          "page": 6,
+          "kind": "Degree bound",
+          "head": "Pin a low-degree vertex",
+          "text": "Let $l$ be the minimum degree and put a vertex attaining it at $v_1=\\lceil v/2\\rceil$. Pair coverage and averaging give $$\\frac{v-1}{n-1}\\le l\\le\\frac{mn}{v}.$$",
+          "say": "The left bound counts partners. The right bound uses total degree $mn$. The other $v-1$ vertices remain uniformly shuffled.",
+          "viz": "lock"
+        },
+        {
+          "page": 6,
+          "kind": "Notation",
+          "head": "Separate the edge types",
+          "text": "For $k\\lt v_1$ write $A=\\binom{k-1}{n-1}$, $B_j=\\binom{v-k-1}j$, $D_j=\\binom{v-2}j$ and $E_j=\\binom{v-n-1}j$. Let $q=m-l$.",
+          "say": "There are $q$ edges avoiding the locked vertex. When choosing positions for other vertices, the fixed slot is unavailable."
+        },
+        {
+          "page": 6,
+          "kind": "Last event",
+          "head": "An edge finishing early",
+          "text": "$$p_1(k)=\\frac{nqA}{(v-1)D_{n-1}}.$$",
+          "say": "An edge containing the locked vertex cannot finish before its fixed position. Only the $q$ other edges are candidates, each with $n$ possible last vertices."
+        },
+        {
+          "page": 6,
+          "kind": "First event",
+          "head": "Two ways an edge may start",
+          "text": "The paper uses $$p_2(k)=\\frac n{v-1}\\left(q\\frac{B_{n-1}}{D_{n-1}}+l\\frac{B_{n-2}}{D_{n-2}}\\right).$$",
+          "say": "If the edge contains the locked vertex, that one future position is already provided. Only $n-2$ further positions are needed. Using $n$ candidate pivots for that term is a safe overestimate."
+        },
+        {
+          "page": 6,
+          "kind": "Joint event",
+          "head": "Place both edges",
+          "text": "$$p_3(k)=\\frac{qA}{(v-1)D_{n-1}}\\left((q-1)\\frac{B_{n-1}}{E_{n-1}}+l\\frac{B_{n-2}}{E_{n-2}}\\right).$$",
+          "say": "First fix one edge avoiding the lock. The second edge either avoids it as well or contains it. Only a pair with a unique common vertex can contribute, so there is no extra $n$ for choosing the pivot."
+        },
+        {
+          "page": 6,
+          "kind": "Combining",
+          "head": "From a slot to a guarantee",
+          "text": "Use the least of the three upper estimates. For positions beyond the fixed vertex exchange before and after. At the fixed slot only edges through the lock can witness the event.",
+          "say": "Once the order distribution has changed, success with any positive probability still establishes a proper colouring. The argument needs no guarantee for a typical order."
+        },
+        {
+          "page": 7,
+          "kind": "One lock",
+          "head": "The first improvement",
+          "text": "One fixed vertex gives the lower bounds $31,63,127,261,537$ for edge sizes five through nine respectively.",
+          "say": "These are universal bounds after checking the possible parameters. A larger number means that more edges are required to force failure."
+        },
+        {
+          "page": 7,
+          "kind": "Two locks",
+          "head": "Separate the overlaps",
+          "text": "For two vertices track counts $l_1,l_2,l_{12}$ for edges containing exactly the indicated marked vertices. The two-lock computation raises the seven- and eight-element bounds to 128 and 262.",
+          "say": "The number containing neither is the total minus the other three counts. Overlap information prevents this partition from counting an edge twice.",
+          "viz": "lock"
+        },
+        {
+          "page": 7,
+          "kind": "Three locks",
+          "head": "Seven nonempty types",
+          "text": "With $s$ marked vertices there are $2^s-1$ nonempty intersection patterns. The three-lock calculation gives $m(5)\\ge32$.",
+          "say": "Three yes-or-no decisions give eight possibilities. Subtract the type containing no marked vertices. The authors test selected remaining parameter combinations.",
+          "viz": "lock"
+        },
+        {
+          "page": 7,
+          "kind": "Exceptional case",
+          "head": "What remains for six?",
+          "text": "For $n=6,m=63$, the paper checks $39\\le v\\le42$. The unresolved parameter pattern has $L_1=L_2=9$ and $L_{12}\\ge2$, with $L_A=\\sum_{B\\supseteq A}l_B$.",
+          "say": "Uppercase $L$ includes every superset of the marked pattern. For example $L_1=l_1+l_{12}+l_{13}+l_{123}$ counts all edges through vertex 1."
+        },
+        {
+          "page": 7,
+          "kind": "Counting check",
+          "head": "Enough vertices of degree nine",
+          "text": "Total degree is 378. With minimum degree nine there are at least $10v-378\\ge12$ vertices of degree nine.",
+          "say": "The printed paragraph gives a stronger count of 16. The displayed arithmetic alone gives 12 at $v=39$, since at most $378-9v$ vertices can have degree at least ten. Twelve already suffices."
+        },
+        {
+          "page": 7,
+          "kind": "Pair choice",
+          "head": "Force a single overlap",
+          "text": "Fix one degree-nine vertex. Its nine edges give 45 partner incidences. At least $v-1$ distinct partners must appear, so at most $46-v\\le7$ can appear more than once.",
+          "say": "Even at 39 vertices there are at least eleven other degree-nine choices. Seven repeat partners cannot exhaust them. This uses a slightly weaker bound than the printed six and gives the needed pair.",
+          "viz": "cover"
+        },
+        {
+          "page": 7,
+          "kind": "Conclusion",
+          "head": "Avoid the exceptional parameters",
+          "text": "Choose that pair as the marked vertices. Then $L_{12}=1$ and the probability test succeeds, excluding 63 edges. The paper reports similar exclusions at $(8,262)$ and $(9,537)$.",
+          "say": "The last two exclusions are reported without the full parameter runs in the text. This reader distinguishes that computational input from the arithmetic just shown."
+        },
+        {
+          "page": 7,
+          "kind": "Theorem 1",
+          "head": "Five new lower bounds",
+          "text": "{{ $n$|5|6|7|8|9;;Lower bound|32|64|128|263|538}}",
+          "say": "For example every five-uniform hypergraph with at most 31 edges can be properly coloured. This theorem does not say a 32-edge counterexample exists."
         }
       ]
     },
     {
-      "title": "Fix the middle",
-      "summary": "A pair is most likely to cause trouble near the middle. The authors put a vertex with few incident edges there, then extend the idea to several slots.",
-      "ref": "§3, Theorem 1",
+      "page": 7,
+      "title": "4. The case v = 2n + 1",
+      "summary": "With so few vertices only three possible pivot positions remain. The integrality of the number of edges through a pair now becomes decisive.",
       "parts": [
         {
-          "text": "Choose a vertex of minimum degree $\\ell$ and place it at $\\lceil v/2\\rceil$. Then $(v-1)/(n-1)\\le\\ell\\le mn/v$.",
-          "kind": "Proof step",
-          "head": "A low-risk central vertex",
-          "say": "Each of its edges covers at most $n-1$ partners. It must reach all $v-1$ others, giving the lower bound. For the upper bound, add the degrees to get $mn$ and use the fact that a minimum cannot exceed the average.",
-          "why": "Fewer incident edges give fewer pairs meeting at this central vertex. Conditioning on its position also changes the other slots."
+          "page": 7,
+          "kind": "Question",
+          "head": "A size with room to improve",
+          "text": "The authors turn to the smallest vertex count for which the answer was not known uniformly across all edge sizes in the cited work.",
+          "say": "At $2n+1$ vertices the two colour classes of a balanced split have sizes $n$ and $n+1$. Both can now contain an entire edge."
         },
         {
-          "text": "Before the fixed slot, only the $m-\\ell$ edges avoiding the fixed vertex can finish. With three fixed vertices there are seven nonempty intersection patterns to track.",
-          "kind": "Algorithm",
-          "head": "Keeping the new counts honest",
-          "say": "An edge meeting three named vertices can contain just one of them in three ways, exactly two in three ways, or all three. The authors count these cases and evaluate the resulting probability bounds with exact integer arithmetic after clearing denominators.",
-          "why": "Fixing one vertex raises the five-element lower bound to 31. The three-vertex calculation rules out the remaining 31-edge cases."
+          "page": 8,
+          "kind": "Covering bound",
+          "head": "A Catalan number appears",
+          "text": "Let $C_j=\\binom{2j}j/(j+1)$. Equation (4) becomes $$m(n,2n+1)\\ge m_0=\\frac{\\binom{2n+1}n}{n+2}=\\frac{C_{n+1}}2.$$",
+          "say": "The denominator counts one possible bad subset in the smaller class and $n+1$ in the larger. Cancelling factorials gives the Catalan expression.",
+          "viz": "catalan"
         },
         {
-          "text": "Theorem 1 gives $m(5)\\ge32$, $m(6)\\ge64$, $m(7)\\ge128$, $m(8)\\ge263$ and $m(9)\\ge538$.",
-          "kind": "Result",
-          "head": "What 32 actually says",
-          "say": "Every family with at most 31 five-element edges can be coloured successfully. The larger edge sizes also require separate case analysis. This reader illustrates the probability calculation and does not reproduce the full computer search.",
-          "why": "These are lower bounds from the 2024 paper. Determining the first impossible family size requires a matching construction or further improvements."
+          "page": 8,
+          "kind": "Equality case",
+          "head": "Steiner systems",
+          "text": "De Vries [6] relates attainment to an $(n-1,n,2n+1)$ Steiner system. Every selection of $n-1$ vertices must extend to exactly one edge.",
+          "say": "For equality the bad-colouring counts would have to fit without waste. A Steiner system is an exact covering condition."
+        },
+        {
+          "page": 8,
+          "kind": "Obstructions",
+          "head": "Parity and quadruples",
+          "text": "By [5], $C_j$ is odd precisely for $j=2^k-1$. Thus $m_0$ is a half-integer if $n=2^k-2$. The paper also invokes [12] to rule out equality outside $n\\equiv3,5\\pmod6$ in the range under discussion.",
+          "say": "An integer edge count cannot equal a half-integer. Hanani’s criterion for Steiner quadruple systems gives a further arithmetic obstruction."
+        },
+        {
+          "page": 8,
+          "kind": "Theorem 2 · first family",
+          "head": "More than rounding up",
+          "text": "For $n=2^k-2$, $k\\ge3$, $$m(n,2n+1)\\ge(C_{n+1}+3)/2.$$",
+          "say": "For $n=6$, $C_7=429$. Rounding 214.5 up gives 215. This result excludes 215 as well.",
+          "viz": "catalan"
+        },
+        {
+          "page": 8,
+          "kind": "Theorem 2 · second family",
+          "head": "A gain of three",
+          "text": "For $n=2^r(2^{2k}+1)-2$, $r,k\\ge1$, the bound is $m(n,2n+1)\\ge C_{n+1}/2+3$. Taking $r=1$ gives $n=2^{2k+1}$.",
+          "say": "The smallest such example is $n=8$. Here the fixed vertex count is 17. This bound concerns that vertex count specifically."
+        },
+        {
+          "page": 8,
+          "kind": "Baseline",
+          "head": "An integer benchmark for the degree",
+          "text": "$$L_0=\\frac{nm_0}{2n+1}=\\frac{(2n)!}{(n-1)!(n+2)!}=\\frac{\\binom{2n}{n-2}}{n-1}=\\frac{\\binom{2n}{n-1}}{n+2}.$$",
+          "say": "The denominator in lowest terms divides both $n-1$ and $n+2$, hence divides 3. For the two families $n-1$ is not divisible by 3. The displayed fractions, rather than the following printed denominator indices, give this check."
+        },
+        {
+          "page": 8,
+          "kind": "Single lock",
+          "head": "Only three slots",
+          "text": "Let $m=m_0+x$. A critical vertex requires $n-1$ places on each side. Only positions $n,n+1,n+2$ qualify. Put a minimum-degree vertex of degree $L_1$ at $n+1$.",
+          "say": "Once $2(n-1)$ other slots are committed, two spare slots determine the three ways to position the pivot.",
+          "viz": "critical"
+        },
+        {
+          "page": 8,
+          "kind": "Outer slot",
+          "head": "The first n positions",
+          "text": "For slot $n$ to finish an edge, the initial $n$ positions must be an edge avoiding the lock. This has probability at most $(m-L_1)/\\binom{2n}n$.",
+          "say": "The initial $n$ positions are a uniform subset of the $2n$ remaining vertices. The same estimate applies from the right to position $n+2$."
+        },
+        {
+          "page": 9,
+          "kind": "Centre",
+          "head": "The fixed vertex itself",
+          "text": "The middle probability is bounded by $L_1\\binom n{n-1}/\\binom{2n}{n-1}$. Together the three estimates give $$p\\le\\frac{2m+(n-1)L_1}{\\binom{2n}n}.$$",
+          "say": "Each incident edge needs its other $n-1$ vertices on one side. Convert the three fractions to the common denominator. The middle term contributes $(n+1)L_1$ and the tails subtract $2L_1$."
+        },
+        {
+          "page": 9,
+          "kind": "Averaging",
+          "head": "Use the integer constraint",
+          "text": "For $x\\le2$, $$L_1\\le L_0+\\frac{xn}{2n+1}\\lt L_0+1.$$ Thus $L_1\\le L_0$.",
+          "say": "The average lies less than one above the integer benchmark, so a minimum integer degree cannot jump over it."
+        },
+        {
+          "page": 9,
+          "kind": "First exclusion",
+          "head": "A smaller degree already wins",
+          "text": "If $L_1\\le L_0-1$, then $p\\le1+(2x+1-n)/\\binom{2n}n\\lt1$. Only $L_1=L_0$ remains.",
+          "say": "Insert $m_0+x$ and use $2m_0+(n-1)L_0=\\binom{2n}n$. The numerator of the correction is at most $5-n$, negative for these families."
+        },
+        {
+          "page": 9,
+          "kind": "Second lock",
+          "head": "Separate four edge types",
+          "text": "Place a second marked vertex at $n+2$. Write $L_{12}$ for their joint degree and $l_i=L_i-L_{12}$ for each separate count. Then $l_0=m-L_1-L_2+L_{12}$.",
+          "say": "The source selects a high-degree second vertex. The calculation cancels its individual degree. The pair frequency survives.",
+          "viz": "lock"
+        },
+        {
+          "page": 9,
+          "kind": "Outer bounds",
+          "head": "What fits around the pair?",
+          "text": "With $D=\\binom{2n-1}{n-1}=\\binom{2n-1}n$, the tail bounds are $l_0/D$ and $l_2/D$.",
+          "say": "The first $n$ places avoid both locks. The last $n$ include the second lock and exclude the first. This fixes the types of admissible edges."
+        },
+        {
+          "page": 9,
+          "kind": "Middle bounds",
+          "head": "Two directions for the centre",
+          "text": "The middle is bounded both by $nl_1/D$ and by $l_1/D+L_{12}(n-1)/\\binom{2n-1}{n-2}$.",
+          "say": "To end an edge at the middle, all other members come before the first lock. To begin there, the second lock can be used or omitted. Count these options separately."
+        },
+        {
+          "page": 10,
+          "kind": "Minimum",
+          "head": "Combine the two alternatives",
+          "text": "$$p\\le\\frac{l_0+l_2+\\min(nl_1,l_1+(n+1)L_{12})}{D}.$$",
+          "say": "The second fraction becomes $(n+1)L_{12}/D$ after cancelling factorials. Because criticality needs both events, the smaller bound is valid."
+        },
+        {
+          "page": 10,
+          "kind": "Balance point",
+          "head": "Where do the two lines meet?",
+          "text": "Set $$L_{12}^0=\\frac{L_0(n-1)}{2n}=\\frac{m_0(n-1)}{2(2n+1)}=\\frac{(2n-1)!}{(n-2)!(n+2)!}.$$",
+          "say": "Substitute $l_1=L_0-L_{12}$. One line falls with slope $-n$ and the other rises with slope $n$. Solving for their intersection gives this target.",
+          "viz": "distance"
+        },
+        {
+          "page": 10,
+          "kind": "Absolute value",
+          "head": "How far from the meeting point?",
+          "text": "The preceding minimum gives $$p\\le1+\\frac{x-n\\lvert L_{12}-L_{12}^0\\rvert}{D}.$$",
+          "say": "Use $\\min(a,b)=(a+b-\\lvert a-b\\rvert)/2$. The gap between the two linear expressions grows by $2n$ per unit of distance."
+        },
+        {
+          "page": 10,
+          "kind": "Binary test",
+          "head": "Why exact balance is impossible",
+          "text": "By [5] the exponent of two in $C_j$ is the number of ones in the binary expansion of $j+1$ minus one. With $j=n+1$, the two families give one and two ones respectively in $n+2$.",
+          "say": "The fraction $L_{12}^0=L_0(n-1)/(2n)$ has no odd denominator by its factorial form or the expression in $m_0$. Using $L_0=nm_0/(2n+1)$ and even $n$ gives a quarter-integer in the first family and a half-integer in the second.",
+          "viz": "distance"
+        },
+        {
+          "page": 10,
+          "kind": "Theorem 2 · finish",
+          "head": "A strict improvement",
+          "text": "In the first family the distance to an integer is at least $1/4$ and the candidate above $m_0$ has $x=1/2$. In the second the distance is $1/2$ and $x\\le2$.",
+          "say": "For $n\\ge6$, $n/4\\gt1/2$. For $n\\ge8$, $n/2\\gt2$. Thus the numerator of the correction is negative in both cases. The stronger half-unit observation handles $n=8$ without a borderline equality."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "title": "5. Conclusion",
+      "summary": "The authors distinguish an improvement at specific sizes from a change in the long-run growth rate.",
+      "parts": [
+        {
+          "page": 10,
+          "kind": "Outcome",
+          "head": "A finite gain",
+          "text": "The five-uniform lower bound in the cited comparison rises from 29 to 32. The fixed-size argument adds further exclusions when $v=2n+1$.",
+          "say": "The two theorems answer different questions. A bound for one fixed $v$ can be much higher than the minimum over all $v$."
+        },
+        {
+          "page": 10,
+          "kind": "Outlook",
+          "head": "Why more locks are difficult",
+          "text": "For an asymptotic improvement the authors propose increasing the number of marked vertices with $n$ while constraining their joint appearances.",
+          "say": "Doubling the number of edge types at each extra lock rapidly overwhelms a direct enumeration. The constraint on overlaps is the part that must keep pace.",
+          "viz": "lock"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "title": "6. Acknowledgements",
+      "summary": "The article records the contribution of an earlier researcher to the discussion.",
+      "parts": [
+        {
+          "page": 10,
+          "kind": "Credit",
+          "head": "Advice on the method",
+          "text": "The authors acknowledge Cherkashin’s comments and suggestions.",
+          "say": "The random greedy method used as the starting point was developed in [4]."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "title": "References",
+      "summary": "The references separate earlier numerical bounds, the colouring method and the arithmetic used in the last theorem.",
+      "parts": [
+        {
+          "page": 11,
+          "kind": "References [1–4]",
+          "head": "New bounds and earlier methods",
+          "text": "Aglave and co-authors [1] supply the previous small-size comparison. Beck [2, 3] developed recolouring. Cherkashin and Kozik [4] analysed the greedy rule.",
+          "say": "Follow [1] for the 29-edge lower bound and [4] for the continuous estimate improved by slot counting."
+        },
+        {
+          "page": 11,
+          "kind": "References [5–6]",
+          "head": "The Catalan and Steiner inputs",
+          "text": "Deutsch and Sagan [5] studied congruences of Catalan numbers. De Vries [6] connected Property B and Steiner systems.",
+          "say": "The first reference controls the denominator in the final pair argument. The second concerns exact equality in the basic covering bound."
+        },
+        {
+          "page": 11,
+          "kind": "References [7–10]",
+          "head": "Probabilistic foundations",
+          "text": "Erdős [7, 8], Erdős and Hajnal [9], and Erdős and Spencer [10] give early bounds and probabilistic methods.",
+          "say": "These are the sources behind the comparison of random colourings, complete examples and existence proofs at the beginning."
+        },
+        {
+          "page": 11,
+          "kind": "References [11–14]",
+          "head": "Covering and ordering",
+          "text": "Goldberg and Russell [11] studied the four-uniform case, Hanani [12] studied quadruple systems, Östergård [13] treated the exact four-uniform problem and Pluhár [14] developed greedy colouring.",
+          "say": "The pair-coverage reduction and greedy order are combined here even though they come from different approaches."
+        },
+        {
+          "page": 12,
+          "kind": "References [15–17]",
+          "head": "The asymptotic comparison",
+          "text": "Raigorodskii and Cherkashin [15] give a survey. Spencer [16] developed recolouring and Radhakrishnan and Srinivasan [17] established the asymptotic lower bound used for comparison.",
+          "say": "The extra factor $\\sqrt{n/\\log n}$ in Section 1 comes from [17]. The finite calculations in this paper leave that order of growth unchanged."
         }
       ]
     }
   ],
-  "related": [
-    [
-      "Full text (PDF)",
-      "https://arxiv.org/pdf/2403.05674"
-    ]
-  ]
+  "redirect": {
+    "s3-3": "r3-13"
+  }
 }

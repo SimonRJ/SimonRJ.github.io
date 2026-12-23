@@ -3,159 +3,2876 @@
   "by": "Richard Montgomery · arXiv preprint · 2023",
   "href": "https://arxiv.org/abs/2310.19779",
   "intro": "Why can the last cell be impossible to choose? Montgomery shows how to get within one cell of a full transversal in every sufficiently large Latin square. His argument works for both parities, leaving the stronger odd-order question open.",
-  "scope": "How switching and absorption leave just one row and one column unused",
+  "scope": "Work through the matching, switching and absorption proofs and their applications.",
   "gloss": [
     [
       "n",
-      "Number of rows, columns and distinct symbols.",
-      "s1-1"
+      "The order of the square. In the general switching lemmas the same letter counts all graph vertices instead.",
+      "r1-1"
     ],
     [
       "K_{n,n}",
-      "The graph connecting every row to every column.",
-      "s1-2"
+      "A complete bipartite graph, with every row joined to every column.",
+      "r4-1"
     ],
     [
-      "c_0",
-      "One chosen symbol used to organise the leftover vertices.",
-      "s2-3"
+      "A,B",
+      "The two vertex classes, usually rows and columns.",
+      "r4-1"
+    ],
+    [
+      "E_c(G)",
+      "All edges of colour c. Properness makes this a matching.",
+      "r5-1"
+    ],
+    [
+      "B_G^i(U)",
+      "Vertices no more than i edges from U.",
+      "r5-2"
+    ],
+    [
+      "C(M)",
+      "The set of colours represented on edges of a matching M.",
+      "r5-2"
+    ],
+    [
+      "V(M)",
+      "The set of all endpoints of matching edges.",
+      "r5-2"
     ],
     [
       "V_{\\rm abs}",
-      "The vertices reserved for the absorption step.",
-      "s2-2"
+      "The vertices reserved in advance for absorption.",
+      "r6-1"
     ],
     [
       "C_{\\rm abs}",
-      "The colours the final absorption step must use.",
-      "s2-2"
+      "The colours that must each be spent exactly once by the absorber.",
+      "r6-1"
     ],
     [
       "W",
-      "The collection of vertices left to be dealt with.",
-      "s2-2"
+      "The incoming set of uncovered vertices.",
+      "r6-1"
+    ],
+    [
+      "c_0",
+      "A distinguished identity colour. Its edges specify temporary pairs of vertices.",
+      "r6-2"
+    ],
+    [
+      "M_{\\rm id}",
+      "A matching of temporary identity-colour edges. It determines endpoints for absorption.",
+      "r6-4"
+    ],
+    [
+      "M_{\\rm rb}",
+      "A rainbow matching retained in the final answer.",
+      "r6-4"
+    ],
+    [
+      "\\Delta(K)",
+      "Largest number of edges incident with any vertex in K.",
+      "r9-2"
+    ],
+    [
+      "H(G)",
+      "A triple for each edge together with its colour.",
+      "r15-1"
+    ],
+    [
+      "N_H(v)",
+      "The vertices joined to v in H.",
+      "r15-2"
+    ],
+    [
+      "d_H(v)",
+      "The degree of v in H.",
+      "r15-2"
+    ],
+    [
+      "w_{cd}",
+      "Number of order-four switches exchanging colours c and d.",
+      "r25-4"
     ]
   ],
+  "related": [],
+  "pdf": "https://arxiv.org/pdf/2310.19779v1",
+  "edition": "arXiv 2310.19779v1",
+  "pages": 71,
   "sections": [
     {
-      "title": "Three restrictions",
-      "ref": "§1 · Theorem 1.2",
-      "summary": "A choice of cells has to satisfy three different tests. The graph formulation separates them into two tests on endpoints and one on colours.",
+      "page": 1,
+      "title": "Abstract",
+      "summary": "Montgomery proves a one-cell deficit for large Latin squares and a four-point deficit for large Steiner triple systems.",
       "parts": [
         {
+          "page": 1,
           "kind": "Definition",
-          "text": "Each symbol in a Latin square of order $n$ occurs once in each row and once in each column. A transversal of size $s$ uses $s$ different rows, $s$ different columns and $s$ different symbols.",
-          "head": "Why a diagonal can fail",
-          "say": "The main diagonal automatically gets the rows and columns right. If two diagonal cells contain the same symbol, the third test still fails. Try taking three cells in the addition table modulo four.",
-          "why": "A construction must control symbols at the same time as the positions.",
-          "viz": true
+          "head": "Three distinctness tests",
+          "text": "A Latin square uses $n$ symbols, each occurring once in each of $n$ rows and columns. A transversal chooses cells with distinct rows, columns and symbols.",
+          "say": "A diagonal passes the first two tests automatically. Try selecting a diagonal below and see which rule stops you.",
+          "viz": "example"
         },
         {
-          "kind": "Translation",
-          "text": "Replace a cell in row $i$ and column $j$ by an edge from row vertex $i$ to column vertex $j$. Give it the colour of the cell’s symbol.",
-          "head": "Two lists of vertices",
-          "say": "The row labelled 2 and the column labelled 2 are different vertices. Every row joins every column, giving $K_{n,n}$. At each vertex every colour appears on exactly one edge.",
-          "why": "The positions of any single symbol form a perfect matching, a fact used later to organise leftovers."
-        },
-        {
+          "page": 1,
           "kind": "Result",
-          "text": "Theorem 1.2 guarantees a rainbow matching of size $n-1$ in this model whenever $n$ is sufficiently large.",
-          "head": "What the theorem delivers",
-          "say": "A matching has no repeated endpoints. Rainbow means its edges all have different colours. A matching of this size misses exactly one row, one column and one colour.",
-          "why": "For large even orders this is the full conjectured guarantee. For odd orders the conjecture asks for one more cell."
+          "head": "One guaranteed gap",
+          "text": "The earlier upper bound $O(\\log n/\\log\\log n)$ on the minimum number of missed rows falls to one for sufficiently large $n$.",
+          "say": "The old bound can grow without limit. Even a very large constant in place of it would have been progress. Here the constant is one."
+        },
+        {
+          "page": 1,
+          "kind": "Application",
+          "head": "A second packing problem",
+          "text": "A large Steiner triple system admits at least $(n-4)/3$ disjoint triples.",
+          "say": "Each triple covers three points. The new bound therefore leaves at most four points uncovered, as Brouwer predicted."
+        },
+        {
+          "page": 1,
+          "kind": "Author note",
+          "head": "Research support",
+          "text": "Montgomery lists Warwick, ERC grant 947978 and the Leverhulme Trust.",
+          "say": "The title specifies even order because that is where a near-transversal settles the full conjectured target."
         }
       ]
     },
     {
-      "title": "A sum that cannot change",
-      "ref": "§§2.2–2.3.1",
-      "summary": "The simplest addition tables reveal why a strategy of filling arbitrary holes at the end would fail. They also suggest which holes might be repairable.",
+      "page": 2,
+      "title": "Contents",
+      "summary": "The order of presentation separates the use of three constructions from the proofs that they exist.",
       "parts": [
         {
+          "page": 2,
+          "kind": "Reading order",
+          "head": "Where to check each implication",
+          "text": "{{Part|Start page;;1–2 · Statement and strategy|3, 5;;3 · Reduction and tools|17;;4 · Large matching|31;;5–7 · Switches|34, 42, 46;;8–9 · Absorption and addition|48, 54;;10–11 · Triples and questions|63, 68}}",
+          "say": "Read §3.3 as a conditional proof first. Sections 4, 8 and 9 subsequently discharge its three assumptions."
+        },
+        {
+          "page": 2,
+          "kind": "Dependency",
+          "head": "Why Theorem 1.2 arrives early",
+          "text": "Theorems 3.1–3.2 reduce the problem to component results 3.3–3.6. Theorem 3.3 uses §4, Theorem 3.4 uses §§5–8 and Theorems 3.5–3.6 use §9.",
+          "say": "The proof of Theorem 1.2 on page 25 can already use Theorem 3.1. Its hardest ingredients still need to be proved at that point."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": "1. Introduction",
+      "summary": "Separate the parity-sensitive conjecture from the new uniform near-transversal theorem.",
+      "parts": [
+        {
+          "page": 3,
+          "kind": "Conjecture 1.1",
+          "head": "The two targets",
+          "text": "For every order the proposed guarantee is $n-1$ cells, increasing to $n$ for odd order.",
+          "say": "Euler studied decompositions into full transversals. Ryser asked for one in odd order. Brualdi proposed the universal near-transversal, and Stein considered stronger variants."
+        },
+        {
+          "page": 3,
           "kind": "Example",
-          "text": "In the square with entry $i+j$ modulo four, a full transversal would have symbol sum $0+1+2+3\\equiv 2\\pmod 4$.",
-          "head": "Count the same sum two ways",
-          "say": "Using all rows and all columns forces the sum of the selected entries to be $6+6=12$, which is zero modulo four. Using all four symbols would instead give six, which is two modulo four. No choice can satisfy both.",
-          "why": "The gap of one in the theorem can be unavoidable. Try the suggested three cells and compare the missing colour with the entry at the empty intersection.",
-          "viz": true
+          "head": "Why two is already hard",
+          "text": "The group table for order two has two copies of one symbol on each diagonal. A full transversal would be a diagonal.",
+          "say": "Take either cell in the first row. Only one cell in the second row avoids its column, and it repeats the same symbol. This explains why even and odd orders are separated."
         },
         {
-          "kind": "Proof step",
-          "text": "Suppose a reserved set of vertices must be matched together with a leftover set $W$, using precisely the colours in $C_{\\rm abs}$. In an abelian addition table this forces $$\\sum_{v\\in W}v=\\sum_{c\\in C_{\\rm abs}}c-\\sum_{v\\in V_{\\rm abs}}v.$$",
-          "head": "The leftovers inherit a constraint",
-          "say": "Every selected edge contributes the sum of its two endpoint labels. Add these equalities across a matching. Each endpoint is used once, so subtracting the labels of the reserved vertices leaves the displayed sum.",
-          "why": "Both sums on the right are fixed in advance. A single reserve cannot absorb every conceivable set of unmatched vertices."
+          "page": 3,
+          "kind": "History",
+          "head": "Shrinking the deficit",
+          "text": "After Koksma and Drake the deficit fell to $\\sqrt n$, then $O(\\log^2 n)$ and finally $O(\\log n/\\log\\log n)$.",
+          "say": "Brouwer, de Vries and Wieringa and independently Woolbright obtained the square-root bound. Hatami and Shor repaired Shor’s proof. Keevash, Pokrovskiy, Sudakov and Yepremyan obtained the last estimate."
         },
         {
-          "kind": "Idea",
-          "text": "Choose a colour $c_0$ and require the vertices to be absorbed to come in pairs joined by edges of that colour.",
-          "head": "A rule that works without arithmetic",
-          "say": "For the modular square choose $c_0=0$. Each pair then sums to zero. In an arbitrary Latin square there need be no rule for adding labels, but it still makes sense to pair each row with the column containing a chosen symbol.",
-          "why": "This gives a precise target for the step that prepares the leftover vertices."
-        }
-      ]
-    },
-    {
-      "title": "Making choices reversible",
-      "ref": "§§5–8 · Lemma 2.1",
-      "summary": "The argument builds small alternative matchings in advance, then uses a second graph to choose which alternatives to use once the leftover pairs are known.",
-      "parts": [
+          "page": 3,
+          "kind": "Theorem 1.2",
+          "head": "The new conclusion",
+          "text": "There exists $n_0$ such that every Latin square of order $n\\ge n_0$ contains a transversal of size $n-1$.",
+          "say": "The quantifier covers both parities. For odd $n$ the possible last step remains open here. The construction adapts to algebra hidden in the square.",
+          "viz": "latin"
+        },
         {
+          "page": 3,
+          "kind": "Comparison",
+          "head": "When symbols are products",
+          "text": "For group tables, Hall–Paige characterises full transversals by the Sylow $2$-subgroups being trivial or noncyclic.",
+          "say": "Classification and computation settled the group case. Analytic and combinatorial approaches also work for large groups. An arbitrary square supplies no group operation."
+        },
+        {
+          "page": 3,
+          "kind": "Theorem 1.3",
+          "head": "More symbols allowed",
+          "text": "In a Latin array each symbol occurs at most once per line. Large square arrays still admit $n-1$ choices.",
+          "say": "A rare symbol need not occur in every row. Earlier work handles arrays far from a square, leaving only the almost-square regime."
+        },
+        {
+          "page": 4,
+          "kind": "Theorem 1.4",
+          "head": "When the last cell is guaranteed",
+          "text": "At least $250n$ distinct symbols force a full transversal in large Latin arrays.",
+          "say": "Earlier sufficient counts included $n^{399/200}$ and $O(n\\log n/\\log\\log n)$. A linear bound is new here. The suggested $n+1$ threshold remains speculative."
+        },
+        {
+          "page": 4,
           "kind": "Definition",
-          "text": "A colour switcher gives two rainbow matchings covering the same vertices. Their colour sets agree except for the exchange of one colour for another.",
-          "head": "Changing a symbol without opening a hole",
-          "say": "Imagine one option uses colours $a,b,c,d$ and the other uses $a,b,c,e$. If the rest of the matching already needs $d$, switching frees that colour, provided $e$ is available.",
-          "why": "The paper counts small switches and combines them to obtain groups of colours that can be exchanged while avoiding previously used resources."
+          "head": "Steiner triples",
+          "text": "Each pair of distinct points lies in exactly one triple. Such systems exist precisely for $n\\equiv1,3\\pmod6$.",
+          "say": "Each point lies on $(n-1)/2$ triples and there are $n(n-1)/6$ triples. Integrality gives the two residues. Kirkman proved existence.",
+          "viz": "steiner"
         },
         {
-          "kind": "Proof step",
-          "text": "A local absorber can cover its own reserved vertices together with the endpoints of any one of several specified $c_0$ edges, using a fixed palette.",
-          "head": "Absorb the endpoints",
-          "say": "The chosen pair describes which two extra vertices must be covered. The final matching can join them to different partners. Simply keeping many $c_0$ edges would repeat the colour.",
-          "why": "This converts a temporary pairing that may repeat a colour into part of a rainbow matching."
+          "page": 4,
+          "kind": "Conjecture 1.5",
+          "head": "Brouwer’s target",
+          "text": "A matching of triples should have size at least $(n-4)/3$ in every system.",
+          "say": "When $n=6k+1$ this asks for $2k-1$ triples. For $6k+3$ it asks for $2k$ after rounding up. Examples show the four-point loss can occur."
         },
         {
-          "kind": "Example",
-          "text": "In the template of §2.3.2, $3m$ local absorbers can be assigned to $2m$ fixed pairs and any $m$ of another $2m$ candidate pairs.",
-          "head": "How a small menu handles many possibilities",
-          "say": "Draw one vertex for each absorber and one for each possible pair. Join them if the absorber accepts the pair. Lemma 2.1 supplies a graph with at most 100 neighbours per vertex and, for large enough $m$, a perfect assignment after any allowed choice of the candidates.",
-          "why": "The template lets the local constructions work together. Each absorber needs to accept only a bounded list even as the number of possible selections grows."
+          "page": 4,
+          "kind": "Theorem 1.6",
+          "head": "The large-order case",
+          "text": "The target holds for all sufficiently large admissible orders, improving a logarithmic-over-log-log bound on uncovered points.",
+          "say": "The proof turns triples into a suitably dense coloured graph. Some potential edges disappear, so all later machinery must tolerate missing edges."
+        },
+        {
+          "page": 4,
+          "kind": "Method",
+          "head": "Exact control after approximation",
+          "text": "First cover almost everything by a semi-random method. Prepare a reserve to absorb the remaining vertices.",
+          "say": "An arbitrary repair could violate the same sum constraint that rules out a perfect answer. The repair therefore has two stages."
         }
       ]
     },
     {
-      "title": "Finishing the matching",
-      "ref": "§§3.3, 3.6, 4 and 9",
-      "summary": "The reserved structures work in sequence. A large initial matching leaves a small imbalance to handle, the addition step organises it, and absorption supplies the remaining colours.",
+      "page": 5,
+      "title": "2. Exposition",
+      "summary": "Translate all three resources into graph language.",
       "parts": [
         {
-          "kind": "Proof step",
-          "text": "After reserving vertices and colours for the final stages, the semi-random matching step uses all but one of the colours left for it.",
-          "head": "Leave room for repairs",
-          "say": "The proof sets aside more colours than vertices per side. This leaves a little extra space when choosing edges for the unreserved colours. Each edge removes one row and one column, so the unused vertices remain balanced.",
-          "why": "A small balanced set is the input required by the addition structure."
+          "page": 5,
+          "kind": "Construction",
+          "head": "Turn cells into edges",
+          "text": "Use copies $A,B$ of the row and column indices. The edge $ab$ has the colour in cell $(a,b)$.",
+          "say": "In $K_{n,n}$ each vertex has $n$ incident edges. A proper colouring distinguishes these, so $n$ colours are necessary and a Latin square attains that minimum.",
+          "viz": "latin"
         },
         {
-          "kind": "Proof step",
-          "text": "The addition structure covers part of that set with a rainbow matching on its own palette. It arranges the other vertices into $c_0$ pairs, apart from one row and one column.",
-          "head": "Why keep two spare vertices?",
-          "say": "The construction updates the matching as it incorporates more vertices. In the addition-table example the pair left out can carry the unaccounted sum. The other temporary pairs meet the restrictive condition from the previous step.",
-          "why": "The two spare vertices are exactly the loss permitted by the theorem."
+          "page": 5,
+          "kind": "Equivalence",
+          "head": "Why a rainbow matching works",
+          "text": "A matching has disjoint endpoints. A rainbow edge set has distinct colours. Together these conditions describe a transversal exactly.",
+          "say": "Read a chosen edge backwards to recover one cell. Allowing more colours gives arrays, and allowing missing edges will accommodate triples."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": "2.1 Notation",
+      "summary": "Keep track of edges, endpoints and palettes separately.",
+      "parts": [
+        {
+          "page": 5,
+          "kind": "Notation",
+          "head": "What survives a deletion",
+          "text": "$|G|$ counts vertices and $e(G)$ counts edges. $G[A]$ is induced, $G[A,B]$ keeps cross-edges, $G-H$ deletes edges of $H$ and $G-V$ removes vertices in $V$.",
+          "say": "Removing one vertex can delete many edges. The count $e_G(A,B)$ counts ordered endpoint pairs, so overlap matters."
         },
         {
+          "page": 5,
+          "kind": "Notation",
+          "head": "Exact colour use",
+          "text": "A $C$-rainbow matching uses distinct members of $C$. An exactly-$C$-rainbow matching uses each once.",
+          "say": "With five available colours the second phrase forces exactly five edges. A balanced vertex set takes equal numbers from the two sides."
+        },
+        {
+          "page": 5,
+          "kind": "Convention",
+          "head": "Scales and random sets",
+          "text": "In a $p$-random set each item is included independently with probability $p$. Choose constants in $\\alpha\\ll\\beta$ from right to left.",
+          "say": "Once $\\beta$ is fixed, $\\alpha$ must be sufficiently small. The polynomial version permits a bound of the form $\\beta^C/C$ for a fixed positive $C$."
+        },
+        {
+          "page": 6,
+          "kind": "Convention",
+          "head": "Error intervals",
+          "text": "$(a\\pm c)b$ ranges from $(a-c)b$ to $(a+c)b$. $[\\ell]$ starts at 1 while $[\\ell]_0$ includes 0.",
+          "say": "For example $(1\\pm0.1)50$ allows 45 through 55. Asymptotic estimates refer to growth in $n$."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "2.2 Proof snapshot",
+      "summary": "The two reserved structures divide the constraint on leftover vertices into a matching problem and a conversion problem.",
+      "parts": [
+        {
+          "page": 6,
+          "kind": "Equation (1)",
+          "head": "A fixed sum",
+          "text": "In an abelian addition table any exact absorption forces $$\\sum_{v\\in W}v=\\sum_{c\\in C_{\\rm abs}}c-\\sum_{v\\in V_{\\rm abs}}v.$$",
+          "say": "Add the endpoint labels of each matching edge. Every reserved vertex and every new vertex appears once. The right side was fixed before $W$ became known."
+        },
+        {
+          "page": 6,
+          "kind": "Example",
+          "head": "Test the sum constraint",
+          "text": "In $\\mathbb Z_4$ suppose the available colours sum to 3 and the reserved vertices sum to 1. An acceptable extra set must sum to 2.",
+          "say": "A row labelled 1 and a column labelled 1 pass. Replacing the column by 2 fails. Balance between the two sides alone cannot ensure absorption."
+        },
+        {
+          "page": 6,
+          "kind": "Restriction",
+          "head": "Specify acceptable inputs",
+          "text": "Choose an identity colour $c_0$. Accept endpoints of disjoint $c_0$-edges for absorption.",
+          "say": "If $c_0=0$ in a group, every pair sums to zero. The test still makes sense when there is no addition rule."
+        },
+        {
+          "page": 6,
+          "kind": "Construction",
+          "head": "Prepare those inputs",
+          "text": "On $V_{\\rm add}\\cup W$ construct an exact rainbow part $M_{\\rm rb}$, a temporary $c_0$-matching $M_{\\rm id}$ and two spare vertices $w,z$.",
+          "say": "Only the first matching goes straight into the answer. The absorber rematches the endpoints of the second.",
+          "viz": "addition"
+        },
+        {
+          "page": 6,
+          "kind": "Order of operations",
+          "head": "Keep enough room",
+          "text": "Set aside both structures, match all but one remaining colour, convert uncovered vertices, then absorb.",
+          "say": "Reserving more colours than rows creates slack for the large matching. The final reserve spends that slack."
+        },
+        {
+          "page": 7,
+          "kind": "Invariant",
+          "head": "Why two vertices stay free",
+          "text": "While $M_{\\rm id}$ grows, the palette of $M_{\\rm rb}$ stays fixed. In the group example with identity zero the matched label sum stays fixed too.",
+          "say": "The two spare labels can change to carry the changing total of the supplied vertices. A prescribed pair of holes would remove this flexibility."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "2.3 Proof sketch",
+      "summary": "The complete graph makes the method visible before the sparse cases and quantitative error terms are introduced.",
+      "parts": [
+        {
+          "page": 7,
+          "kind": "Method",
+          "head": "Three parts for a nibble",
+          "text": "Replace a coloured edge by a triple of row, column and colour. Each item then has degree $n$ in the square case.",
+          "say": "The Rödl nibble repeatedly chooses small random batches, keeping disjoint triples. The regularity supplies comparable choices for every item."
+        },
+        {
+          "page": 7,
+          "kind": "Property A1",
+          "head": "A reliable random reserve",
+          "text": "Sample vertices and colours at rate $3/4$. With high probability any balanced supersets $V,C$ with $|V|=2|C|$ permit a rainbow matching of size $(1-o(1))|C|$.",
+          "say": "The important word is any. Reserve builders can decide later which unused items to return. Section 4 proves the quantitative form."
+        },
+        {
+          "page": 7,
+          "kind": "Method",
+          "head": "Prepare before the nibble",
+          "text": "An absorber is chosen beforehand to allow rematching after extra vertices become known.",
+          "say": "A fixed greedy matching cannot generally do that. Alternatives must already be available on the reserved resources."
+        },
+        {
+          "page": 8,
+          "kind": "Property A2",
+          "head": "An impossible ideal",
+          "text": "Suppose $|V_{\\rm abs}|=2|C_{\\rm abs}|-2\\ell$ and every balanced extra set of size $2\\ell$ could be covered along with it using exactly $C_{\\rm abs}$.",
+          "say": "Counting endpoints makes this the right size. Completing the unreserved colours using random slack would then give a full matching even in examples where one is impossible."
+        },
+        {
+          "page": 8,
+          "kind": "Proof sketch",
+          "head": "Test the ideal assumption",
+          "text": "After A1, suppose $t$ unreserved colours are missed. The free part has $t+\\ell$ unmatched vertices per side. Spending the $t$ colours would leave precisely $\\ell$ pairs to absorb.",
+          "say": "Each new edge costs one row and one column. To make this second matching greedy the sketch also assumes enough random vertices among the free ones."
+        },
+        {
+          "page": 8,
+          "kind": "Repair",
+          "head": "Restrict the request",
+          "text": "Ask A2 only for sets paired by $c_0$. Use addition to reach this condition while setting aside two vertices.",
+          "say": "The temporary equal colours certify eligibility. They are replaced before assembling the rainbow answer.",
+          "viz": "addition"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "title": "2.3.1 Algebra in the colouring",
+      "summary": "A failure of the group rule will itself provide a useful exchange.",
+      "parts": [
+        {
+          "page": 8,
+          "kind": "Equation (2)",
+          "head": "Two sums for one matching",
+          "text": "For a perfect rainbow matching in an abelian group table, $$\\sum_{v\\in H}v=\\sum_i(x_i+y_i)=2\\sum_{v\\in H}v.$$",
+          "say": "Every symbol occurs once, but every group element occurs twice among endpoints. Subtract the left-hand sum to obtain zero."
+        },
+        {
+          "page": 9,
+          "kind": "Obstruction",
+          "head": "Why even cyclic orders fail",
+          "text": "In $\\mathbb Z_n$ for even $n$, the sum of all residues equals $n/2$ modulo $n$.",
+          "say": "Pair each element with its negative. Only zero and $n/2$ remain. For order four the conflict is between 2 and 0.",
+          "viz": "example"
+        },
+        {
+          "page": 9,
+          "kind": "Property P",
+          "head": "Close a three-edge path",
+          "text": "Given successive colours $c_1,c_2,c_3$, the closing colour is $c_1-c_2+c_3$.",
+          "say": "Expand each colour into its endpoint sum. The two internal vertices cancel. Conversely the path with colours $c,c_0,d$ suggests a way to define addition from a closing edge."
+        },
+        {
+          "page": 9,
+          "kind": "Calculation",
+          "head": "Cancel the internal labels",
+          "text": "$$c_1-c_2+c_3=(v_1+v_2)-(v_2+v_3)+(v_3+v_4)=v_1+v_4.$$",
+          "say": "In $\\mathbb Z_5$, colours $4,2,1$ close with colour 3. The order of the colours matters. Moving the minus sign changes the endpoint relation."
+        },
+        {
+          "page": 9,
+          "kind": "Converse",
+          "head": "Recover a putative operation",
+          "text": "Declare $c_0$ the identity and define $c+d$ from the closing edge for $c,c_0,d$. Under P this does not depend on the starting point.",
+          "say": "Reversing the path interchanges $c,d$, suggesting commutativity. The paper notes the group interpretation without giving a separate proof of all group axioms."
+        },
+        {
+          "page": 9,
+          "kind": "Figure 1",
+          "head": "What happens if P fails",
+          "text": "For disjoint paths with the same three distinct colours but fresh, different closing colours $c,d$, choose alternating edges on each resulting square.",
+          "say": "Take the middle and closing edges on one square and the outer edges on the other. Reverse the choices to replace $c$ by $d$, keeping all eight vertices covered.",
+          "viz": "switcher"
+        },
+        {
+          "page": 9,
+          "kind": "Property P′",
+          "head": "Group together exchangeable colours",
+          "text": "Aim for closing colours in a common class for almost all suitable path pairs, with switches of order $O(\\log^4 n)$ within classes.",
+          "say": "Exact arithmetic can fail. If the discrepancy can be repaired locally, it causes no obstruction to the matching construction."
+        },
+        {
+          "page": 10,
+          "kind": "Figure 2",
+          "head": "Enlarge each group element",
+          "text": "Give each $v\\in H$ three blocks $A_v,B_v,C_v$ of size $m$. Colour $A_v\\times B_w$ properly from $C_{v+w}$.",
+          "say": "Within each block the square can vary. In the two-element group every diagonal block uses the first palette and every other block the second.",
+          "viz": "blocks"
+        },
+        {
+          "page": 10,
+          "kind": "Proof",
+          "head": "A hidden obstruction",
+          "text": "Summing block indices would force $m\\sum_v v=2m\\sum_v v$. For odd $m$ an even cyclic group still prevents perfection.",
+          "say": "An odd number of copies of a nonzero element of order two still adds to that element. This recovers Maillet’s example."
+        },
+        {
+          "page": 10,
+          "kind": "Observation",
+          "head": "Why blocks might need splitting",
+          "text": "The coarse sets $C_v$ preserve the block arithmetic of P′. Their internal colourings need not allow exchanges between every two members.",
+          "say": "If two colours always occur in rigid patterns within blocks, grouping them by index alone promises too much. The auxiliary graph checks which exchanges really exist."
+        },
+        {
+          "page": 10,
+          "kind": "Construction",
+          "head": "An auxiliary weighted graph",
+          "text": "Join colours by the number of order-four switches between them. Sort weights into $O(\\log n)$ ranges and search for expanding subgraphs.",
+          "say": "A million choices for one swap and one choice for a million swaps require different arguments. Short paths can combine successive exchanges.",
+          "viz": "chain"
+        },
+        {
+          "page": 10,
+          "kind": "Equation (3)",
+          "head": "Choose the scales",
+          "text": "$$1/n\\ll\\varepsilon\\ll\\eta\\ll\\gamma\\ll\\beta\\ll1/\\log n$$Every separation here can be polynomial.",
+          "say": "Inverse powers of $\\log n$ can be much smaller than the costs from chains of switches, yet still much bigger than $1/n$."
+        },
+        {
+          "page": 11,
+          "kind": "Estimates",
+          "head": "Budget each reserve",
+          "text": "About $\\beta n$ resources support absorption of $\\gamma n$ pairs. Addition handles order $\\eta n$ exceptions, with initial regularity error proportional to $\\varepsilon$.",
+          "say": "Start with the allowable number of difficult final repairs. Work backwards to see how accurate the first matching must be."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "title": "2.3.2 Absorption structure",
+      "summary": "First imagine the exact rule P. Later a separate exchange compensates when two closing colours disagree.",
+      "parts": [
+        {
+          "page": 11,
+          "kind": "Construction",
+          "head": "Distribute the choices",
+          "text": "Given $2m$ candidate identity edges, seek a single reserve accepting the endpoints of any $m$ of them.",
+          "say": "Providing a separate construction for each possible subset would require a huge number. Smaller overlapping menus will suffice."
+        },
+        {
+          "page": 11,
+          "kind": "Lemma 2.1",
+          "head": "A robust assignment",
+          "text": "For sufficiently large $h=3m$ there is a template of maximum degree 100 with $|X|=3m$, $|Y|=|Z|=2m$. Every $m$-subset $Z_0$ of $Z$ allows a perfect assignment of $X$ to $Y\\cup Z_0$.",
+          "say": "Each task sees at most 100 options. Even if half of $Z$ disappears, the assignments can be rearranged. The picture illustrates the condition at small size.",
+          "viz": "template"
+        },
+        {
+          "page": 11,
+          "kind": "Example",
+          "head": "Test the two choices",
+          "text": "At the illustrative scale $m=1$, use the menus $\\{Z_1,Y_1\\},\\{Y_1,Y_2\\},\\{Y_2,Z_2\\}$.",
+          "say": "Choosing $Z_1$ gives the assignment $(Z_1,Y_1,Y_2)$. Choosing $Z_2$ instead gives $(Y_1,Y_2,Z_2)$. Each task takes exactly one of its neighbours in either assignment.",
+          "viz": "template"
+        },
+        {
+          "page": 11,
+          "kind": "Construction",
+          "head": "Make one local menu",
+          "text": "Use $Y$ for fixed extra pairs and $Z$ for candidates. For each $x$ prepare disjoint resources with $|V_x|=2|C_x|-2$.",
+          "say": "One assigned pair supplies the two missing endpoints for the $|C_x|$ colours. Require this for each neighbour of $x$."
+        },
+        {
+          "page": 12,
+          "kind": "Proof",
+          "head": "Combine local choices",
+          "text": "A template assignment $\\phi$ selects exactly one pair for each $x$. Unite matchings on $V_x\\cup V(\\phi(x))$ using precisely $C_x$.",
+          "say": "Different tasks use disjoint palettes, and the assignment prevents duplicate pairs. The fixed $Y$ endpoints belong to the global reserve.",
+          "viz": "template"
+        },
+        {
+          "page": 12,
+          "kind": "Formula",
+          "head": "Verify the global deficit",
+          "text": "$$|V_{\\rm abs}|=\\sum_{x\\in X}(2|C_x|-2)+4m=2|C_{\\rm abs}|-2m.$$",
+          "say": "The $3m$ menus each need two extra vertices. The $2m$ fixed pairs already supply $4m$ vertices, leaving precisely $2m$ for the requested inputs."
+        },
+        {
+          "page": 12,
+          "kind": "Figure 3",
+          "head": "Exchange endpoints instead of colours",
+          "text": "Extend same-colour edges $u_iv_i$ by common side colours $d,d'$ to opposite edges $w_ix_i$. Property P assigns both opposite edges colour $c'$.",
+          "say": "For the desired input use its two side edges. On the other square use the opposite edge. Either choice uses exactly $d,d',c'$.",
+          "viz": "edge"
+        },
+        {
+          "page": 12,
+          "kind": "Correction",
+          "head": "If the two closing colours differ",
+          "text": "When $c',c''$ belong to a common exchangeable class, append a colour switcher using whichever closing colour the first matching lacks.",
+          "say": "The extra switch fills the complementary colour in each option. The combined palettes now coincide."
+        },
+        {
+          "page": 12,
+          "kind": "Construction",
+          "head": "Choose one of 100",
+          "text": "Arrange disjoint squares with common side colours and provide a switch between each opposite pair $w_ix_i$ and a fixed spare pair $wx$.",
+          "say": "Every choice has its own private switch. Only one needs to cover the common spare pair."
+        },
+        {
+          "page": 13,
+          "kind": "Figure 4",
+          "head": "Activate the second input",
+          "text": "For $i=2$ use $u_2w_2,v_2x_2$. Switch its private matching to $wx$ and leave every other switch covering its own opposite pair.",
+          "say": "Follow the endpoints. The second opposite pair is already covered by the two side edges. Its switch is free to move.",
+          "viz": "menu"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "title": "2.3.3 Addition structure",
+      "summary": "The converted pairs must come from a known supply, so a suitable absorber can be built in advance.",
+      "parts": [
+        {
+          "page": 13,
+          "kind": "Requirement",
+          "head": "Keep the output predictable",
+          "text": "For a small balanced input produce a prescribed rainbow palette, $\\ell_1$ internal identity edges and one unused vertex on each side.",
+          "say": "The exact counts appear in §3.2. The sketch uses illustrative sizes. Count pairs directly since some displayed sizes in the sketch disagree."
+        },
+        {
+          "page": 13,
+          "kind": "Count check",
+          "head": "Derive the required sign",
+          "text": "With $2\\ell_0+2$ incoming vertices and two final spares, counting endpoints forces $|V_{\\rm add}|=2|C_{\\rm add}|+2\\ell_1-2\\ell_0$.",
+          "say": "There must be enough vertices for all rainbow edges and all $\\ell_1$ identity edges simultaneously. The sketch prints a minus in front of both $\\ell$ terms. The formal C1–C2 counts below avoid the ambiguity."
+        },
+        {
+          "page": 13,
+          "kind": "Equation (4)",
+          "head": "Leave comparable resources",
+          "text": "Reserve random sets for the nibble, extra vertices for remaining colours and disjoint addition and absorption resources. Outside these, the vertex count should be about twice the colour count.",
+          "say": "One free row and column are needed per colour. The reservoir of extra vertices can handle a small discrepancy."
+        },
+        {
+          "page": 13,
+          "kind": "Matching assembly",
+          "head": "Four pieces in the sketch",
+          "text": "Take a large $M_1$, spend spare vertices on remaining colours via $M_2$ except for one colour, then obtain $M_3=M_{\\rm rb}$ and absorb $V(M_{\\rm id})$ into $M_4$.",
+          "say": "The unused colour balances the omitted row and column. In the formal proof the addition theorem accepts leftover colours itself."
+        },
+        {
+          "page": 14,
+          "kind": "Figure 5",
+          "head": "Trace the partitions",
+          "text": "After each stage remove the matched vertices and colours from their respective pools. The final union leaves two vertices and one colour.",
+          "say": "Temporary identity edges only identify a set of vertices for the next stage. Counting them as permanent would count some endpoints twice.",
+          "viz": "addition"
+        },
+        {
+          "page": 14,
+          "kind": "Stage i",
+          "head": "Make room for a new pair",
+          "text": "Combine incoming vertices $x,y$, old spares $\\hat w,\\hat z$ and four identity edges $E_1$ into six rainbow edges $F_1$.",
+          "say": "The twelve vertices are exactly enough. Two alternating paths each supply three rainbow edges.",
+          "viz": "path"
+        },
+        {
+          "page": 14,
+          "kind": "Stage ii",
+          "head": "Drop whole blocks",
+          "text": "Choose 24 existing rainbow edges $F_2$ including every colour in $F_1$. Their vertices admit 24 identity edges $E_2$.",
+          "say": "Each of six colour requests removes a four-edge block. Now eighteen dropped colours need replacements."
+        },
+        {
+          "page": 14,
+          "kind": "Stage iii",
+          "head": "Put the other colours back",
+          "text": "Trade nineteen identity edges $E_3$ for eighteen rainbow edges $F_3$ on the missing colours, leaving $w,z$ spare.",
+          "say": "The identity count changes by $-4+24-19=1$. The rainbow count changes by $6-24+18=0$.",
+          "viz": "balance"
+        },
+        {
+          "page": 15,
+          "kind": "Figure 6",
+          "head": "Track the new remainder",
+          "text": "In the additive model with $c_0=0$, the update gives $w+z=\\hat w+\\hat z+x+y$.",
+          "say": "The six new colours carry the sum of the two supplied and two old spare vertices. Dropping whole zero-sum blocks forces the other eighteen colours to carry the negative of that sum."
+        },
+        {
+          "page": 15,
+          "kind": "Path construction",
+          "head": "Realise the first trade",
+          "text": "Use paths of length five between $\\hat w,x$ and $y,\\hat z$. Edges two and four have colour $c_0$ and the other colours come from a random reserve.",
+          "say": "Choose the second path avoiding the first path’s vertices and other colours. This is the reason for demanding many alternatives in F4.",
+          "viz": "path"
+        },
+        {
+          "page": 15,
+          "kind": "Proof",
+          "head": "Verify disjointness",
+          "text": "Call the two paths $P_{\\hat w x}$ and $P_{y\\hat z}$. Their even-position edges comprise $E_1$ and their odd-position edges comprise $F_1$.",
+          "say": "Within one path the edges of a single parity never touch. Requiring disjoint paths and disjoint nonidentity colours allows both path trades at once."
+        },
+        {
+          "page": 15,
+          "kind": "Block construction",
+          "head": "Split the second trade into six",
+          "text": "For each required $c$ find an eight-vertex block with four identity edges and a rainbow matching of size four including $c$.",
+          "say": "Alternating around an eight-cycle turns one matching into the other. Prepare disjoint blocks ahead of time.",
+          "viz": "cycle"
+        },
+        {
+          "page": 15,
+          "kind": "Formula",
+          "head": "Why three companions?",
+          "text": "In the additive model an eight-vertex block with identity zero has total label sum zero. Therefore $c+d_1+d_2+d_3=0$.",
+          "say": "The three other colours sum to $-c$. For each requested $c$ the construction has stored this inverse as three distinct colours.",
+          "viz": "cycle"
+        },
+        {
+          "page": 16,
+          "kind": "Proof",
+          "head": "Find each eight-cycle",
+          "text": "Start with the edge of colour $c$ and its adjacent identity edges. Select two further identity edges so that the three cross-links have distinct new colours.",
+          "say": "The other three colours together offset $c$ in the group model. The condition F5 captures the construction without arithmetic."
+        },
+        {
+          "page": 16,
+          "kind": "Condition †",
+          "head": "Repair eighteen colours",
+          "text": "On 38 vertices seek nineteen identity edges and a rainbow matching on a prescribed eighteen-colour set $D$.",
+          "say": "Walk alternately along identity and required colours, beginning and ending with identity. A repeated vertex may split off an even cycle while preserving the counts."
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "title": "2.3.4 Adjustments for triples",
+      "summary": "A random partition makes a graph of density about one third. Exact instructions for the last eighteen colours may be too restrictive.",
+      "parts": [
+        {
+          "page": 16,
+          "kind": "Translation",
+          "head": "Split points into three roles",
+          "text": "Randomly label points $A,B,C$. A triple $abc$ with one of each gives edge $ab$ coloured $c$.",
+          "say": "Repeated endpoints or colours would reuse points. For $n=3m$, finding $m-1$ rainbow edges in a balanced split suffices.",
+          "viz": "steiner"
+        },
+        {
+          "page": 16,
+          "kind": "Relaxation",
+          "head": "Pick eighteen from ninety",
+          "text": "Allow 72 extra colours so the construction selects a usable eighteen. Stop the main iteration with at most 100 colours missing.",
+          "say": "A prescribed order may get stuck immediately at a missing edge. Extra options let the walk choose at each stage."
+        },
+        {
+          "page": 17,
+          "kind": "Supplement",
+          "head": "Release a fresh block",
+          "text": "Drop 100 prepared colours $D'$ by flipping to identity edges. Reincorporate the old missing set and $D'$ except one colour, with two new spare vertices.",
+          "say": "The supplementary block is chosen to suit the particular outstanding request. F7 quantifies how many such blocks exist."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "title": "3. Preliminaries · 3.1 Technical theorems",
+      "summary": "Work in a common class of graphs with the local counts expected at fixed density $p$.",
+      "parts": [
+        {
+          "page": 17,
+          "kind": "Model",
+          "head": "What density means",
+          "text": "Begin with a complete Latin colouring. If every edge is retained independently with probability $p$, expected degree and expected multiplicity of each colour are both $pn$.",
+          "say": "The technical hypotheses ask for explicit counts reminiscent of this model. They do not require the eventual graph to be generated by independent sampling."
+        },
+        {
+          "page": 17,
+          "kind": "Dependency",
+          "head": "Why switches enter only one branch",
+          "text": "The large matching uses typicality. The absorption branch uses the two-square test and §§5–7. The addition branch uses alternating paths and cycles.",
+          "say": "A failed local test has a specific consequence. For example a missing eight-cycle can prevent the refund of three companion colours during addition."
+        },
+        {
+          "page": 17,
+          "kind": "Theorem 3.1",
+          "head": "Near perfection",
+          "text": "An $(n,p,\\varepsilon)$-properly-pseudorandom bipartite graph has $n-1$ disjoint rainbow edges for large $n$, fixed $p\\gt0$ and polynomially separated $1/n\\ll\\varepsilon\\ll1/\\log n$.",
+          "say": "The name abbreviates seven checks in §3.5. The graph itself may be deterministic, as for a complete Latin square."
+        },
+        {
+          "page": 18,
+          "kind": "Theorem 3.2",
+          "head": "A surplus of colours",
+          "text": "Under the same hypotheses $|C(G)|\\ge n+100$ gives a perfect rainbow matching.",
+          "say": "This threshold concerns colours surviving all seven checks. Theorem 1.4 starts with many more because rare colours may have to be removed."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "title": "3.2 Component results",
+      "summary": "The added scale $\\alpha$ above $\\beta$ bounds the proportion of bad colours or edges.",
+      "parts": [
+        {
+          "page": 18,
+          "kind": "Theorem 3.3",
+          "head": "Large matching with flexible sets",
+          "text": "Sample vertices and colours independently at rates in $[2q/3,q]$. With high probability all three size-$qn$ supersets admit at least $qn-\\eta n$ disjoint triples.",
+          "say": "The random cores are fixed first. The remaining third can be filled in later without invalidating the estimate."
+        },
+        {
+          "page": 18,
+          "kind": "Theorem 3.4 · B",
+          "head": "A universal absorber",
+          "text": "Apart from at most $\\alpha n$ exceptional colours and $\\alpha n$ excluded candidate edges per good colour, take any $\\ell_1\\le\\gamma n$ eligible pairs. Prepare for any $\\ell_0$ of them.",
+          "say": "The reserve avoids prescribed small forbidden sets. It uses $\\beta n$ colours and $\\beta n-\\ell_0$ vertices per side. Each selected pair supplies one missing row and column.",
+          "viz": "template"
+        },
+        {
+          "page": 18,
+          "kind": "Quantifiers",
+          "head": "When the list is chosen",
+          "text": "The candidate list and up to $10\\gamma n$ forbidden vertices and colours may be specified before constructing the reserve. The final subset of $\\ell_0$ requests is chosen afterwards.",
+          "say": "Switching these two quantifiers would make the conclusion much weaker. The almost-perfect matching can only reveal its particular needs once the reserve is already fixed."
+        },
+        {
+          "page": 18,
+          "kind": "Theorem 3.5",
+          "head": "Set up the conversion",
+          "text": "For any chosen $c$ allow all but $\\alpha n$ of its edges as possible identity pairs. Construct the addition reserve in the sampled sets.",
+          "say": "The exclusions let us insist that every resulting pair can later be absorbed."
+        },
+        {
+          "page": 19,
+          "kind": "C1–C2",
+          "head": "Count the output",
+          "text": "Write $a=|\\hat A|=|\\hat B|$, $b=|\\hat C|$, both at most $\\eta n$. Reserve $2\\gamma n+1$ per side and $\\gamma n+1$ colours. Obtain $\\gamma n+a-b$ internal identity edges and $\\gamma n+b$ rainbow edges.",
+          "say": "Their sum is $2\\gamma n+a$. Exactly one vertex on either side remains free. The palette has exactly one unused member."
+        },
+        {
+          "page": 19,
+          "kind": "Example",
+          "head": "Check an unequal input",
+          "text": "For illustrative counts $\\gamma n=40$, $a=3$, $b=2$, the reserve has 81 vertices per side and 41 colours. Its response has 41 identity edges and 42 rainbow edges.",
+          "say": "The inputs raise the total to 84 pairs and 43 colours. Exactly 83 pairs and 42 colours are used. This illustrates the identities without asserting an existence threshold at this scale."
+        },
+        {
+          "page": 19,
+          "kind": "Theorem 3.6 · D1–D2",
+          "head": "The alternative budget",
+          "text": "Reserve $2\\gamma n$ per side and $\\gamma n+100$ colours. The two output sizes stay the same.",
+          "say": "Now all vertices are matched, but 100 colours remain unused. The surplus in Theorem 3.2 pays for them."
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "title": "3.3 Combining the components",
+      "summary": "The proof fixes good random sets once, then chooses the structures in dependency order.",
+      "parts": [
+        {
+          "page": 19,
+          "kind": "E1–E2",
+          "head": "Partition at random",
+          "text": "Independently send vertices and colours to their large pools with probability $3/4$. The colour pool has size at most $7n/8$ with high probability.",
+          "say": "Chernoff bounds the excess. Apply the near-perfect matching property to larger balanced sets containing the sampled cores."
+        },
+        {
+          "page": 19,
+          "kind": "E3–E4",
+          "head": "Use the complementary quarter",
+          "text": "Secure absorption with candidate capacity about $2\\gamma n$ and addition on the remaining random resources.",
+          "say": "The properties are each likely and hence simultaneously possible. The eventual constructions can avoid each other although drawn from the same quarter."
+        },
+        {
+          "page": 20,
+          "kind": "Proof · iv",
+          "head": "Choose the identity first",
+          "text": "Pick a good $c_0$, build addition using eligible edges and prepare absorption for any $\\gamma n$ resulting internal pairs.",
+          "say": "The absorber uses $\\beta n-\\gamma n$ vertices per side and $\\beta n$ colours. Its forbidden sets include the entire addition reserve."
+        },
+        {
+          "page": 20,
+          "kind": "Equation (5)",
+          "head": "Equalise the three pools",
+          "text": "The outside size per side is $N=n-\\beta n-\\gamma n-1$. At least $N$ colours remain. Choose exactly $N$ including the large random core.",
+          "say": "Subtract $(\\beta n-\\gamma n)+(2\\gamma n+1)$ from $n$. The $7n/8$ bound leaves room for all compulsory colours."
+        },
+        {
+          "page": 20,
+          "kind": "Proof",
+          "head": "Convert equal deficits",
+          "text": "After $M_1$, all three deficits equal $a=N-|M_1|\\le\\eta n$. Apply C2 with $a=b$ to get $M_2$ and $\\gamma n$ temporary identity edges.",
+          "say": "Absorb their endpoints together with the reserve into $M_3$. This uses the union in property iv. An intersection printed in this step would be empty."
+        },
+        {
+          "page": 20,
+          "kind": "Equation (6)",
+          "head": "Finish Theorem 3.1",
+          "text": "$$|M_1|+|M_2|+|M_3|=(N-a)+(\\gamma n+a)+\\beta n=n-1.$$",
+          "say": "Each palette is disjoint, and every temporary pair is replaced. Thus the sum counts a genuine rainbow matching.",
+          "viz": "addition"
+        },
+        {
+          "page": 20,
+          "kind": "Proof of Theorem 3.2",
+          "head": "Check the extra 100",
+          "text": "Use D1–D2 with $N=n-\\beta n-\\gamma n$ outside rows and exactly $N$ outside colours. Then $(N-a)+(\\gamma n+a)+\\beta n=n$.",
+          "say": "The printed arithmetic places the extra 100 outside too. They are already in $C_{\\rm add}$. Taking equal outside sizes preserves the hypothesis for $M_1$ and gives $n+100$ total colours."
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "title": "3.4 Typical hypergraphs",
+      "summary": "Three pairwise projections record degree and overlap information.",
+      "parts": [
+        {
+          "page": 21,
+          "kind": "Definition 3.7",
+          "head": "Make colours into vertices",
+          "text": "Form triples $abc$ for $ab\\in E_c(G)$. Any pair belongs to at most one triple.",
+          "say": "The endpoint pair determines its edge colour. An endpoint and a colour determine at most one other endpoint by properness."
+        },
+        {
+          "page": 21,
+          "kind": "Definition 3.8",
+          "head": "Typical bipartite graphs",
+          "text": "Part sizes are $(1\\pm\\varepsilon)n$, degrees $(1\\pm\\varepsilon)pn$, and common neighbourhoods of distinct same-side vertices have size $(1\\pm\\varepsilon)p^2n$.",
+          "say": "A potential neighbour must pass two adjacency tests. Independent tests at rate $p$ predict the factor $p^2$."
+        },
+        {
+          "page": 21,
+          "kind": "Example",
+          "head": "Read the density scale",
+          "text": "With $n=900$ and $p=1/3$, typical degrees centre on 300 and common-neighbour counts on 100.",
+          "say": "An error of one per cent would give intervals 297–303 and 99–101. The second test prevents large groups of vertices from sharing almost identical neighbourhoods."
+        },
+        {
+          "page": 21,
+          "kind": "Definitions 3.9–3.10",
+          "head": "Test every pair of parts",
+          "text": "$H_{X,Y}$ joins pairs extendible to a triple. Require typicality of $H_{A,B},H_{B,C},H_{A,C}$.",
+          "say": "The latter two projections test availability of colours at vertices. Checking only the first misses that information."
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "title": "3.5 Proper pseudorandomness",
+      "summary": "The last five conditions guarantee specific replacement patterns, beyond the degree tests.",
+      "parts": [
+        {
+          "page": 21,
+          "kind": "Definition 3.11 · F1–F2",
+          "head": "Basic checks",
+          "text": "Set $\\alpha=p^{12}/10^{100}$. Require proper colouring, two sides of size $n$, between $n$ and $(1+\\varepsilon)n$ colours and typical $H(G)$.",
+          "say": "The small constant gives a common lower bound for several very different constructions."
+        },
+        {
+          "page": 22,
+          "kind": "F3",
+          "head": "Paired squares",
+          "text": "For each $c$-edge $e$, except for at most $\\sqrt n$ partners $f$ of colour $c$, require $\\alpha n^2$ disjoint-square pairs with matching adjacent colours.",
+          "say": "The two squares in each pair must be disjoint. Different choices may overlap. This is the raw material for endpoint switches.",
+          "viz": "edge"
+        },
+        {
+          "page": 22,
+          "kind": "F4–F5 · Figure 7",
+          "head": "Paths and blocks",
+          "text": "Require $\\alpha n$ disjoint alternatives for the five-edge path trade and $\\alpha n/12$ for an eight-vertex block containing prescribed colour $d\\ne c_0$.",
+          "say": "The private vertices and three auxiliary colours are disjoint between alternatives. Common terminals and prescribed colours remain fixed.",
+          "viz": "cycle"
+        },
+        {
+          "page": 22,
+          "kind": "F6",
+          "head": "Short repairs",
+          "text": "For $0\\le k\\le20$ and at least $5k$ offered colours obtain $\\alpha n$ disjoint sets of $2k+2$ vertices supporting $k+1$ identity and $k$ rainbow edges as alternatives.",
+          "say": "The two spare vertices can change between options. For $k=18$ the required list has 90 colours."
+        },
+        {
+          "page": 22,
+          "kind": "F7",
+          "head": "Final repairs",
+          "text": "Prepare disjoint convertible blocks of 100 colours. For each list of $s\\le100$ other requested colours, at least $\\alpha^2n$ blocks allow $\\alpha n$ disjoint repairs with $100+s$ rainbow edges versus $101+s$ identity edges.",
+          "say": "A suitable block supplies many choices after the request is known. Reserving just one block could fail for a particular list."
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "title": "3.6 From Theorem 3.1 to Latin squares",
+      "summary": "Prove all seven checks even with a small fraction of missing incidences.",
+      "parts": [
+        {
+          "page": 22,
+          "kind": "Proposition 3.12",
+          "head": "Nearly complete graphs",
+          "text": "Assume at least $n$ colours and minimum degree and colour multiplicity at least $(1-\\eta)n$, with $\\eta$ sufficiently small compared with $\\varepsilon$. Then the checks hold for $p=1$.",
+          "say": "Counting edges gives $|C|\\le n/(1-\\eta)$. In any projection at most $4\\eta n$ common neighbours can be lost from the target $n$, giving F1 and F2."
+        },
+        {
+          "page": 23,
+          "kind": "F3 · First side",
+          "head": "Grow two squares at once",
+          "text": "With two disjoint edges of colour $c$, choose $c'$ present at the corresponding endpoints and absent among the four old vertices. At least $(1-7\\eta)n$ choices remain.",
+          "say": "Properness forces the two new neighbours to be distinct. Each endpoint lacks at most $3\\eta n$ colours."
+        },
+        {
+          "page": 23,
+          "kind": "F3 · Closing side",
+          "head": "Avoid repeated colours",
+          "text": "Choose $c''$ from the opposite endpoints, requiring both closing edges and excluding returns of colour $c$. At least $(1-9\\eta)n$ choices remain.",
+          "say": "There are at least $n^2/2$ ordered pairs of choices. Allowing two orders leaves at least $n^2/4$ pairs of squares, enough even without exceptional partners.",
+          "viz": "edge"
+        },
+        {
+          "page": 23,
+          "kind": "F4",
+          "head": "Extend a maximal family",
+          "text": "If fewer than $\\alpha n$ paths exist, avoid their resources. Each of two successive identity edges has at least $n/2$ choices.",
+          "say": "At most $n$ choices force equal second and third auxiliary colours, since specifying the repeated colour forces the path backwards from the final vertex. The quadratic supply wins.",
+          "viz": "path"
+        },
+        {
+          "page": 23,
+          "kind": "Proof",
+          "head": "Check the colour collision count",
+          "text": "If the last two fresh colours both equal $d$, start at $v$ and walk backwards along $d,c_0,d,c_0$.",
+          "say": "Properness forces every step. The edge to $u$ is then fixed. Each $d$ rules out at most one candidate, far fewer than the available choices."
+        },
+        {
+          "page": 23,
+          "kind": "F6′",
+          "head": "Prescribe a short list",
+          "text": "Seek disjoint blocks giving $k+1$ identity edges or all $k$ requested colours. The displayed version states $k\\le120$.",
+          "say": "The later F7 application needs up to 200. The following fixed-list construction can be read with that larger bound by counting forbidden starts along each prescribed prefix."
+        },
+        {
+          "page": 24,
+          "kind": "Proof of F6′",
+          "head": "Set aside closed cycles",
+          "text": "Outside used blocks take a maximal collection covering some requested colours and admitting a perfect identity matching. If all colours are covered, append one more identity edge.",
+          "say": "An even alternating cycle already pays for all its own vertices. Only the open part needs an extra identity edge."
+        },
+        {
+          "page": 24,
+          "kind": "Proof of F6′",
+          "head": "Walk on the remaining colours",
+          "text": "Alternate $c_0,c_1,c_0,\\ldots,c_\\ell,c_0$. At each step different surviving starts give different current vertices.",
+          "say": "Each prescribed colour acts as a partial one-to-one map. At each position discard starts hitting forbidden vertices or lacking the next colour. With a bounded number of positions this costs only a small fraction."
+        },
+        {
+          "page": 24,
+          "kind": "Calculation",
+          "head": "Bound the discarded starts",
+          "text": "For an alternating list of length at most $2k+1$ and forbidden set $U$, at most $(2k+2)|U|+(2k+1)\\eta n$ starts on one side are lost.",
+          "say": "Each prefix of the prescribed walk is injective where it is defined. At a fixed time at most $|U|$ starts arrive at a forbidden point, and at most $\\eta n$ lack the next colour. Sum these bounds over times."
+        },
+        {
+          "page": 24,
+          "kind": "Proof of F6′",
+          "head": "Remove the possibility of a repeat",
+          "text": "A shortest repeated-vertex segment would be an even alternating cycle, contradicting maximality of the closed collection. The resulting path completes another block.",
+          "say": "The endpoints of the path are the two vertices left unused by the rainbow matching. This proves the needed F6 property."
+        },
+        {
+          "page": 24,
+          "kind": "F5",
+          "head": "Complete a prescribed block",
+          "text": "Use F6′ for $d$ to find two identity edges and a $d$-edge. Connect the remaining two vertices by the F4 construction.",
+          "say": "The two four-vertex sets give eight vertices, four identity edges and the four required rainbow edges. Previously used sets are avoided greedily.",
+          "viz": "cycle"
+        },
+        {
+          "page": 24,
+          "kind": "F7 · Arithmetic check",
+          "head": "Count the blocks carefully",
+          "text": "Combine disjoint F5 blocks to reach 100 colours and apply the prescribed-list construction to the union with the request.",
+          "say": "The text prints 15 blocks. Four colours per block require 25. The bound of 120 in F6′ also needs the extension just discussed. These are reading corrections to the preprint."
+        },
+        {
+          "page": 25,
+          "kind": "Proof of Theorem 1.2",
+          "head": "Return to cells",
+          "text": "For a Latin square every degree and colour multiplicity is $n$. Proposition 3.12 and Theorem 3.1 give the claimed $n-1$ cells.",
+          "say": "The whole verification is automatic once the near-complete case is proved. Its extra flexibility matters for the next two results."
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "title": "3.7 Latin arrays · Theorem 1.3",
+      "summary": "Separate symbols by frequency before using the near-complete case.",
+      "parts": [
+        {
+          "page": 25,
+          "kind": "Theorem 3.13",
+          "head": "Few very common symbols",
+          "text": "If at most $(1-\\varepsilon)n$ colours occur more than $(1-\\varepsilon)n$ times, the earlier theorem [45] gives a perfect rainbow matching.",
+          "say": "Only the opposite case remains. It has almost enough abundant colours to behave like a Latin square."
+        },
+        {
+          "page": 25,
+          "kind": "Proposition 3.14",
+          "head": "Use rare symbols first",
+          "text": "With minimum degree at least $d\\le n/100$ and each colour used at most $n/100$ times, a rainbow matching reaches $1.8d$.",
+          "say": "Take a maximum rainbow matching. If its size $r$ is smaller, edges between unused endpoints have one of its colours, so there are at most $rn/100$ such edges."
+        },
+        {
+          "page": 25,
+          "kind": "Equation (7)",
+          "head": "Count from outside",
+          "text": "At least $2(n-1.8d)d-2(1.8d)n/100\\ge1.92nd$ edges touch the matching.",
+          "say": "Summing degrees outside counts each outside edge twice. Subtract both copies. The printed $0.92nd$ loses a leading 1 needed for the next comparison."
+        },
+        {
+          "page": 25,
+          "kind": "Proof",
+          "head": "Why both replacement colours exist",
+          "text": "At an endpoint of degree $4d$ at most $r$ neighbours are already matched and at most $r$ edges use old colours. Thus at least $4d-2r$ choices survive.",
+          "say": "Since $r\\lt1.8d$, more than $0.4d$ remain. To avoid the first replacement colour at the second endpoint, use the integer inequality $r\\le2d-1$, giving at least two choices."
+        },
+        {
+          "page": 25,
+          "kind": "Proof",
+          "head": "Augment or contradict",
+          "text": "If both ends of one matched edge have degree at least $4d$, replace it by two fresh-colour edges to unused vertices. Otherwise the incident count is at most $1.8d(n+4d)\\le1.88nd$.",
+          "say": "The two replacement edges use opposite outside classes and can avoid each other’s colours. Maximum size rules this out. The alternative contradicts the lower bound."
+        },
+        {
+          "page": 26,
+          "kind": "Proof of Theorem 1.3",
+          "head": "Split into three levels",
+          "text": "Use $C_0$ for multiplicities at least $(1-\\eta)n$, $C_1$ for the remainder down to $n/100$, and $C_2$ for rarer symbols. Take $d=\\max(0,n-|C_0\\cup C_1|)$ rare edges.",
+          "say": "Each vertex has at least $d$ rare neighbours. Use Proposition 3.14 and then enough medium colours to bring the number of removed rows up to $\\max(0,n-|C_0|)$."
+        },
+        {
+          "page": 26,
+          "kind": "Formula",
+          "head": "Count the medium edges",
+          "text": "Choose $d'=\\max(0,n-|C_0|-d)$. Then $d'\\le |C_1|$ and $d+d'\\le\\eta n$ when $|C_0|\\ge(1-\\eta)n$.",
+          "say": "The goal is that the reduced number of rows fit the common palette. The displayed $d'$ on the page refers to $C_2$, but counting the remaining common colours gives $C_0$ here."
+        },
+        {
+          "page": 26,
+          "kind": "Proof",
+          "head": "Clean exceptional lines",
+          "text": "At most $2\\eta n^2$ incidences as edges lie outside $C_0$. Cover any remaining vertices deficient in common colours by a small greedy rainbow matching.",
+          "say": "Each bad vertex accounts for at least $\\gamma n$ missing common-colour edges, so very few vertices need this treatment."
+        },
+        {
+          "page": 26,
+          "kind": "Proof",
+          "head": "Apply the near-complete case",
+          "text": "For the remaining $m$ rows keep unused common colours. There are at least $m$ of them, with near-full degrees and multiplicities. Match $m-1$ more.",
+          "say": "Each cleaning edge costs one row and at most one common colour. The common palette therefore stays large enough."
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "title": "3.8 Many symbols · Theorem 1.4",
+      "summary": "The same cleaning procedure must now preserve a surplus of 100 colours.",
+      "parts": [
+        {
+          "page": 26,
+          "kind": "Proposition 3.15",
+          "head": "Find a larger preliminary matching",
+          "text": "With $250n$ colours and $|C_0|\\ge(1-\\eta)n$, find $n-|C_0|+100$ edges outside $C_0$ if this number is positive.",
+          "say": "There are at most $200\\eta n$ medium colours. For the rare minimum-degree guarantee use $d=\\max(0,n-|C_0|-|C_1|)$ as before. The indices on this page vary in print."
+        },
+        {
+          "page": 26,
+          "kind": "Two cases",
+          "head": "Pay for the extra hundred",
+          "text": "For $d\\ge125$, $1.8d\\ge d+100$. Otherwise take one representative per rare colour. A maximum matching of size $r$ in this graph forces $|C_2|\\le rn$.",
+          "say": "No two unused vertices are adjacent. At most one endpoint of each matched edge has an outside neighbour, or we can augment. Hence $e\\le r^2+r(n-r)$. The $250n$ hypothesis leaves over $225n$ rare colours."
+        },
+        {
+          "page": 26,
+          "kind": "Proof",
+          "head": "Add the medium colours",
+          "text": "After choosing $d+100$ rare edges, greedily take one edge of each medium colour. Trim to the target size.",
+          "say": "Each medium colour has at least $n/100$ options and very few vertices have been used. The proof needs the theorem’s $250n$ assumption despite a later occurrence of $150n$."
+        },
+        {
+          "page": 27,
           "kind": "Conclusion",
-          "text": "Absorption rematches the paired vertices together with its reserve. The combined matching now covers $2n-2$ vertices and has $(2n-2)/2=n-1$ edges.",
-          "head": "Check all three restrictions again",
-          "say": "The final pieces have disjoint vertices and disjoint palettes. They therefore use every selected row, column and symbol just once. Section 3.6 applies the technical matching theorem to the graph of a Latin square.",
-          "why": "This proves the large-order near-transversal result. The proof supplies neither a treatment of every smaller order nor the extra cell demanded for odd orders."
+          "head": "Spend the surplus once",
+          "text": "After covering exceptional vertices with $M'$, at least $|C_0|-|M'|\\ge m+100$ abundant colours remain. Apply Proposition 3.12 and Theorem 3.2.",
+          "say": "The full $m$-matching combines with the preliminary edges to cover all rows and columns."
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "title": "3.9 Sublinear graph expansion",
+      "summary": "Reliable short paths in a graph of colours will become exchanges that avoid resources already in use.",
+      "parts": [
+        {
+          "page": 27,
+          "kind": "Definition 3.16",
+          "head": "Growth despite deletions",
+          "text": "For every $K$ with maximum degree at most $\\Delta$ and every $|U|\\le2|G|/3$, require $|N_{G-K}(U)|\\ge\\alpha|U|$.",
+          "say": "Here the neighbourhood counts new vertices. Removing a bounded number of incident edges at each point must leave growth.",
+          "viz": "expand"
+        },
+        {
+          "page": 27,
+          "kind": "Theorem 3.17",
+          "head": "Extract a dense expander",
+          "text": "For $\\alpha=1/(16\\log n)$ some subgraph $H$ expands despite deletion degree $\\alpha d(H)$ and satisfies $d(H)\\ge d(G)/2$, $\\delta(H)\\ge d(H)/2$.",
+          "say": "Average degree measures the remaining supply of routes. Minimum degree rules out isolated weak starting points."
+        },
+        {
+          "page": 27,
+          "kind": "Proposition 3.18",
+          "head": "Split at a failed expansion",
+          "text": "For a poorly expanding $U$, either deleting it retains average degree $d$, or the graph on $U$ and its remaining neighbours retains at least $(1-2\\alpha)d$.",
+          "say": "Count edges inside each alternative and allow deleted cross-edges separately. A detail worth checking in the displayed proof is that a crossing edge contributes twice to total degree. The printed bound counts it once."
+        },
+        {
+          "page": 27,
+          "kind": "Reading check",
+          "head": "A conservative split estimate",
+          "text": "If $d(G-U)\\lt d$, more than $d|U|/2$ edges touch $U$. At most $\\alpha d|U|$ leave $U\\cup N_{G-K}(U)$ from $U$. Its induced average therefore exceeds $(1-2\\alpha)d/(1+\\alpha)$.",
+          "say": "This direct count gives at least $(1-3\\alpha)d$. It is a weaker estimate than the one printed. The next calculation shows why the asymptotic extraction can tolerate that change."
+        },
+        {
+          "page": 28,
+          "kind": "Proof of Theorem 3.17",
+          "head": "Iterate the split",
+          "text": "Discard a vertex of degree below half the average whenever possible. Otherwise use the split. A step paying a degree loss keeps at most three quarters of the vertices.",
+          "say": "Deleting a low-degree vertex cannot lower the average. Each costly step substantially reduces graph size, so there can be at most $4\\log n$ such steps."
+        },
+        {
+          "page": 28,
+          "kind": "Estimate",
+          "head": "Bound the total cost",
+          "text": "The stated iteration uses $(1-2\\alpha)^{4\\log n}\\ge1-8\\alpha\\log n=1/2$.",
+          "say": "This follows from Bernoulli’s inequality. It explains the dependence on the preceding splitting estimate."
+        },
+        {
+          "page": 28,
+          "kind": "Reading check",
+          "head": "Use the weaker estimate",
+          "text": "For large $n$, $(1+\\alpha)2/3\\le0.7$, so fewer than $3\\log n$ costly steps occur. Then $(1-3\\alpha)^{3\\log n}\\to e^{-9/16}\\gt1/2$.",
+          "say": "This alternative calculation retains the required half for sufficiently large graphs, the regime of the application. It explains how the previous count can be used without the sharper printed factor."
+        },
+        {
+          "page": 28,
+          "kind": "Lemma 3.19",
+          "head": "Grow past half",
+          "text": "With at least $m$ starting vertices and at most $\\alpha m/2$ forbidden vertices, radius $64\\log^2 n$ reaches over half of $H$ despite permitted edge deletions.",
+          "say": "Before halfway, each step grows the ball by a factor at least $1+\\alpha/2$. Blocks of roughly $32\\log n$ steps double the size.",
+          "viz": "expand"
+        },
+        {
+          "page": 28,
+          "kind": "Proposition 3.20",
+          "head": "Round a split",
+          "text": "For $c\\gt0$, $\\lceil\\lceil c\\rceil/2\\rceil\\le\\lceil 2c/3\\rceil$.",
+          "say": "Above 3 compare $(c+1)/2$ with $2c/3$. Up to $3/2$ the left side is one, then at most two through 3."
+        },
+        {
+          "page": 29,
+          "kind": "Lemma 3.21",
+          "head": "Find a successful starting set",
+          "text": "Suppose disjoint sets together contain at least $m$ vertices and $|V|\\le\\alpha m/8$ are forbidden. One set reaches over half of $H$ within $195\\log^3 n$ steps.",
+          "say": "Grow the union, bisect the index set, and retain a half whose ball exceeds $m/4$. Repeat. Each split costs $64\\log^2 n$ steps and reduces the count of sets geometrically."
+        },
+        {
+          "page": 29,
+          "kind": "Proof",
+          "head": "Why a quarter is enough",
+          "text": "If the current selected union reaches more than $m/4$, Lemma 3.19 applies because $|V|\\le\\alpha m/8$. A further growth phase reaches more than $|H|/2$.",
+          "say": "The two half-index families together reach that union. At least one therefore reaches more than $|H|/4\\ge m/4$. Proposition 3.20 limits rounding losses when dividing the indices."
+        },
+        {
+          "page": 29,
+          "kind": "Lemma 3.22 · (8)",
+          "head": "Many short routes",
+          "text": "Assume $\\delta(H)\\ge d\\ge4\\Delta$ and $r\\le\\alpha d/(10^6\\log^3 n)$. Outside an exceptional set every pair has $r$ internally disjoint routes of length at most $400\\log^3 n$.",
+          "say": "After using some paths forbid their internal vertices. If both endpoint balls still cover over half the graph they intersect, yielding another short path."
+        },
+        {
+          "page": 29,
+          "kind": "Proof",
+          "head": "Calculate the spare routes",
+          "text": "Put $\\ell=200\\log^3 n$. Fewer than $r$ paths of length at most $2\\ell$ use fewer than $2r\\ell$ internal vertices.",
+          "say": "The next path may start and end at the same two terminals. Only its internal vertices must avoid those already used. This is exactly the blocking test for the exceptional set."
+        },
+        {
+          "page": 29,
+          "kind": "Equations (9)–(10)",
+          "head": "Bound the exceptions",
+          "text": "Include the forbidden $V$ and vertices whose growth can be blocked by at most $400r\\log^3 n$ further deletions in $B$. Aim for $|B|\\le10^4|V|\\Delta(H)/(\\alpha d)$.",
+          "say": "If this fails, removing $V$ from $B$ still leaves at least $(10^4-1)|V|\\Delta(H)/(\\alpha d)$ bad starts."
+        },
+        {
+          "page": 29,
+          "kind": "Equation (11)",
+          "head": "Collect neighbour groups",
+          "text": "Take a maximal disjoint collection of roughly $d/2$ available neighbours per selected bad start. Their union $A$ must have size at least $32|V|/\\alpha$.",
+          "say": "Otherwise many unselected starts send a large fraction of their edges into $V\\cup A$. Counting these from the small receiving set exceeds its degree capacity."
+        },
+        {
+          "page": 30,
+          "kind": "Proof of Lemma 3.22",
+          "head": "Combine the obstructions",
+          "text": "Union the extra blocking sets for selected starts. Together with $V$ they cost at most $\\alpha|A|/16$ by (8). Apply Lemma 3.21 to the surviving groups.",
+          "say": "One group reaches over half even after all these deletions. Its parent reaches the same vertices in one extra step despite its own blocker, a contradiction."
+        }
+      ]
+    },
+    {
+      "page": 30,
+      "title": "3.10 Concentration inequalities",
+      "summary": "Three probability bounds handle different kinds of dependence.",
+      "parts": [
+        {
+          "page": 30,
+          "kind": "Lemma 3.23",
+          "head": "Independent counts",
+          "text": "For $X\\sim\\mathrm{Bin}(n,p)$ and $0\\lt\\varepsilon\\lt1$, $\\Pr(|X-pn|\\gt\\varepsilon pn)\\le2e^{-\\varepsilon^2pn/3}$.",
+          "say": "This is useful when alternatives are disjoint, so their survival indicators depend on different random choices."
+        },
+        {
+          "page": 30,
+          "kind": "Lemma 3.24",
+          "head": "Bounded influence",
+          "text": "For a function of $n$ independent inputs changing by at most $k$ per input, the two-sided tail at distance $t$ is at most $2\\exp(-t^2/(k^2n))$.",
+          "say": "Count overlapping structures by bounding how many of them one changed decision can destroy."
+        },
+        {
+          "page": 30,
+          "kind": "Theorem 3.25",
+          "head": "Sequential exposure",
+          "text": "For a submartingale whose increments have magnitude at most $c_i$, $\\Pr(X_n-X_0\\le-t)\\le\\exp(-t^2/(2\\sum_i c_i^2))$.",
+          "say": "This permits adaptive decisions. The next success probability may change, provided the conditional drift has the required sign."
+        }
+      ]
+    },
+    {
+      "page": 30,
+      "title": "3.11 Counting four-cycles",
+      "summary": "A dense graph has many four-cycles, so many adjacent vertices admit alternative three-step routes.",
+      "parts": [
+        {
+          "page": 30,
+          "kind": "Proposition 3.26",
+          "head": "Count closed walks first",
+          "text": "For $e(G)\\ge\\xi n^2$, two Cauchy–Schwarz applications give $$\\sum_{w,y}|N(w)\\cap N(y)|^2\\ge(2e(G))^4/n^4\\ge16\\xi^4n^4.$$",
+          "say": "For opposite corners choose two common neighbours. The first inequality averages common-neighbour counts, then averages degrees since their squares sum to the total common-neighbour count."
+        },
+        {
+          "page": 30,
+          "kind": "Calculation",
+          "head": "Recover the factor sixteen",
+          "text": "Writing $t_{wy}=|N(w)\\cap N(y)|$, we have $\\sum t_{wy}=\\sum_x d(x)^2\\ge(2e(G))^2/n$. Hence $\\sum t_{wy}^2\\ge(\\sum t_{wy})^2/n^2$.",
+          "say": "Insert $e(G)\\ge\\xi n^2$. Raising the factor 2 from the degree sum to the fourth power explains the 16."
+        },
+        {
+          "page": 30,
+          "kind": "Proof",
+          "head": "Remove repeated vertices",
+          "text": "At most $6n^3$ ordered quadruples repeat an entry, leaving at least $10\\xi^4n^4$ labelled four-cycles in the stated range.",
+          "say": "Choose the two equal positions in six ways. Their common value and two other entries give at most three free choices of vertex."
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "title": "4. Almost-full transversals · 4.1 Typicality",
+      "summary": "Only the basic typicality test is needed for the initial large matching.",
+      "parts": [
+        {
+          "page": 31,
+          "kind": "Theorem 4.1",
+          "head": "Random cores in three roles",
+          "text": "In a typical simple tripartite triple system, sample each part independently at a rate between $2q/3$ and $q$. With high probability all extensions to $qn$ per part support $qn-\\eta n$ disjoint triples.",
+          "say": "Apply this to $H(G)$ using F2. Each selected triple gives one edge, proving Theorem 3.3."
+        },
+        {
+          "page": 31,
+          "kind": "Lemma 4.2",
+          "head": "Sample whole colours",
+          "text": "In a balanced typical bipartite graph keep each colour independently with probability $q$. Typical density changes from $p$ to $pq$ with error parameter $2\\varepsilon$.",
+          "say": "Edges of one colour survive together. Properness keeps this dependence manageable because a vertex sees each colour only once."
+        },
+        {
+          "page": 31,
+          "kind": "Corollary 4.3",
+          "head": "Allow unequal sides",
+          "text": "For nearly equal parts the same density holds with a slightly larger error $\\alpha$.",
+          "say": "Trim the larger side by at most $2\\varepsilon n$ vertices. The adjustment is small relative to the new error budget. One can use balanced restrictions containing each tested pair."
+        },
+        {
+          "page": 31,
+          "kind": "Lemma 4.4",
+          "head": "Uniform edge counts",
+          "text": "If $\\gamma\\ge8\\varepsilon$ and $|Y|\\ge1/(\\gamma p^2)$, the discrepancy from $p|X||Y|$ is at most $2\\sqrt{|X|}|Y|\\sqrt{\\gamma n}\\,p$ in the balanced setting.",
+          "say": "The estimate applies to all choices of the two sets. This will control the number of unusually high or low degrees."
+        },
+        {
+          "page": 32,
+          "kind": "Corollary 4.5",
+          "head": "Simplify the error",
+          "text": "For $|Y|\\ge qn$ the discrepancy is at most $\\eta n^2$ under the parameter hierarchy.",
+          "say": "Use $\\gamma=8\\varepsilon$ and bound the set sizes by $2n$. The proof uses a lower bound on $Y$ despite the printed $B$ in the statement."
+        },
+        {
+          "page": 32,
+          "kind": "Lemma 4.6",
+          "head": "Invoke the semi-random result",
+          "text": "A properly coloured balanced graph with sides near $n$, degrees near $pn$ and colour multiplicities at most $(1+\\varepsilon)pn$ admits $(1-\\gamma)n$ rainbow edges in a matching.",
+          "say": "A colour used too often could be a bottleneck. An upper bound on each colour and nearly equal degrees are enough here."
+        },
+        {
+          "page": 32,
+          "kind": "Corollary 4.7",
+          "head": "Pass back to triples",
+          "text": "A simple tripartite triple system with all three sizes and degrees near their targets therefore admits a matching of at least $(1-\\gamma)n$ triples.",
+          "say": "Project onto two parts, using the third as colours. A colour multiplicity equals its degree in the triple system. Trim a small imbalance before applying the lemma."
+        }
+      ]
+    },
+    {
+      "page": 32,
+      "title": "4.2 Proof of Theorem 4.1",
+      "summary": "First protect against one arbitrary part, then rotate that role three times.",
+      "parts": [
+        {
+          "page": 32,
+          "kind": "Lemma 4.8",
+          "head": "Two random parts suffice",
+          "text": "Take independent $q$-samples $A',B'$. With high probability every $C'$ of size $qn$ gives at least $(q-\\eta)n$ disjoint triples with them.",
+          "say": "For the $A,C$ projection use $B$ as colours and keep $B'$. Reverse $A,B$ for a second projection. Both have typical density $pq$."
+        },
+        {
+          "page": 32,
+          "kind": "Construction",
+          "head": "Exchange the role of colour",
+          "text": "For each triple $abc$ write the edge $ac$ with label $b$. Keeping labels in $B'$ makes a random subgraph of the $A,C$ projection.",
+          "say": "A point that was an endpoint in the original colouring can act as a colour in this argument. Simplicity of the triple system makes the new labelling proper."
+        },
+        {
+          "page": 33,
+          "kind": "G1–G2",
+          "head": "Control both projections",
+          "text": "All cuts into sets of at least $qn/2$ in $C$ have discrepancy at most $\\gamma n^2$ from density $pq$.",
+          "say": "In particular this holds for an adversarial choice of $C'$ and a set selected because its degrees look unusual."
+        },
+        {
+          "page": 33,
+          "kind": "G3–G4",
+          "head": "Control each third-part vertex",
+          "text": "Every vertex of $C$ has degree $(1\\pm2\\varepsilon)pq^2n$ into $A',B'$, whose sizes concentrate near $qn$.",
+          "say": "Triples through one fixed vertex have disjoint other endpoints. Their survival tests are independent with probability $q^2$."
+        },
+        {
+          "page": 33,
+          "kind": "Proof",
+          "head": "Remove degree outliers",
+          "text": "If $X$ has degrees above $(1+\\sqrt\\gamma)pq^2n$, G1 gives $\\sqrt\\gamma pq|X||C'|\\le\\gamma n^2$. Similarly control low degrees and both tails on $B'$.",
+          "say": "Each of the four exceptional sets has size at most $\\gamma^{1/3}pq^2n$. Simplicity limits the loss per surviving vertex to one incident triple per deletion."
+        },
+        {
+          "page": 33,
+          "kind": "Proof",
+          "head": "Apply near regularity",
+          "text": "Remaining degrees are $(1\\pm5\\gamma^{1/3})pq^2n$ and part sizes near $qn$. Corollary 4.7 proves Lemma 4.8.",
+          "say": "The density parameter becomes $pq$ because the new part size is about $qn$. Multiplying the two gives the required degree scale."
+        },
+        {
+          "page": 33,
+          "kind": "H1–H4",
+          "head": "Rotate the arbitrary part",
+          "text": "Choose $q-\\eta/4\\le3\\bar q\\le q-\\eta/10$. Split off two disjoint $\\bar q$-samples per part. Match three groups, each using two different random samples and one remainder.",
+          "say": "H4 leaves at least $\\bar qn$ after removing the two samples per part. The relevant remainder excludes just the two samples in that part. The total is at least $(3\\bar q-3\\eta/4)n$.",
+          "viz": "rotate"
+        },
+        {
+          "page": 33,
+          "kind": "Calculation",
+          "head": "Check the total error",
+          "text": "Each of the three calls gives at least $(\\bar q-\\eta/4)n$ edges. The three losses contribute $3\\eta n/4$ and the choice of $3\\bar q$ loses at most $\\eta n/4$ more.",
+          "say": "Adding these two error allowances gives $\\eta n$. Thus the result holds for every permitted completion of the random samples.",
+          "viz": "rotate"
+        }
+      ]
+    },
+    {
+      "page": 34,
+      "title": "5. Exchangeable colour classes",
+      "summary": "Work now in a properly coloured graph on $n$ vertices with at most $kn$ colours. This local $n$ counts all vertices.",
+      "parts": [
+        {
+          "page": 34,
+          "kind": "Definition 5.1",
+          "head": "Colour switcher",
+          "text": "Two order-$k$ rainbow matchings cover the same vertices, differ in palette by $c$ versus $d$, and together form disjoint rainbow four-cycles.",
+          "say": "An order-four switch uses two squares. The three unchanged colours form the switcher’s auxiliary palette.",
+          "viz": "switcher"
+        },
+        {
+          "page": 34,
+          "kind": "Definition 5.2",
+          "head": "Two rounds of avoidance",
+          "text": "Forbid up to $\\varepsilon n$ vertices and colours, including at most $\\varepsilon|C|$ colours from the class. Allow an exceptional $B\\subset C$ of size at most $\\eta|C|$, empty if no class colour was forbidden.",
+          "say": "Every pair outside $B$ must still admit a switch of order at most $\\ell$ after up to $L$ additional forbidden vertices and colours. Those last exclusions come after choosing $B$."
+        },
+        {
+          "page": 34,
+          "kind": "Definition 5.3",
+          "head": "Shared membership",
+          "text": "Call two colours $\\mathcal C$-equivalent if equal or both in a set of the collection $\\mathcal C$.",
+          "say": "The sets can overlap. Two shared memberships through an intermediate colour need not put both endpoints in one set."
+        },
+        {
+          "page": 34,
+          "kind": "Theorem 5.4 · I1–I2",
+          "head": "Control size and overlap",
+          "text": "Obtain exchangeable classes with $\\ell=2000\\log^3n$. Each colour occurs in at most $\\log^2n/\\xi$ classes of size greater than two.",
+          "say": "Pairs are exempt. A forbidden colour should disrupt only a limited number of larger classes."
+        },
+        {
+          "page": 34,
+          "kind": "I3 · Equation (12)",
+          "head": "Measure failures by weight",
+          "text": "For the set $I$ of inequivalent pairs require $$\\sum_{cd\\in I}w_{cd}\\le\\xi n^5.$$",
+          "say": "We count actual switch configurations lost. Many pairs with almost no configurations contribute little."
+        },
+        {
+          "page": 35,
+          "kind": "Strategy",
+          "head": "Handle the extremes",
+          "text": "Very light pairs contribute little even in aggregate. Heavy pairs have enough direct switches to survive exclusions.",
+          "say": "A two-colour class cannot afford even one exceptional colour when the allowed fraction is below one half."
+        },
+        {
+          "page": 35,
+          "kind": "Observation",
+          "head": "Why a pair is special",
+          "text": "For $|C|=2$ and $\\varepsilon,\\eta\\lt1/2$, the first round may forbid no member of $C$, and the exceptional set must be empty.",
+          "say": "An integer strictly smaller than one must be zero. This removes two complications when working with direct colour pairs."
+        },
+        {
+          "page": 35,
+          "kind": "Strategy",
+          "head": "Use four-cycles on colours",
+          "text": "If too many light pairs fail, a colour-graph edge has many three-edge detours around four-cycles. Combine three small switches.",
+          "say": "The intermediate colours appear once in each alternative. The overall change is confined to the endpoints.",
+          "viz": "chain"
+        },
+        {
+          "page": 35,
+          "kind": "Strategy",
+          "head": "Use expansion in the middle",
+          "text": "Divide moderate weights into factor-two bands. Extract edge-disjoint expanders and turn their vertex sets into classes.",
+          "say": "Short paths limit clashes while many alternatives survive deletions. Each large-class membership consumes some of a colour’s finite incident weight."
+        },
+        {
+          "page": 35,
+          "kind": "Proof plan",
+          "head": "Why three weight regimes?",
+          "text": "Sparse heavy edges need no detour. Very weak edges cannot fund a greedy switch after earlier choices. Intermediate edges fund greedy choices but require alternative routes around the first exclusions.",
+          "say": "Applying the same expansion argument to every weight would require both high degree and high edge weight everywhere. Neither is assured."
+        }
+      ]
+    },
+    {
+      "page": 36,
+      "title": "5.1 Counting order-four switches",
+      "summary": "Properness turns an ordered list of colours and a starting point into at most one path.",
+      "parts": [
+        {
+          "page": 36,
+          "kind": "Proposition 5.5",
+          "head": "The five bounds",
+          "text": "{{Fixed data|Maximum switches;;Exchange colour and auxiliary colour|$20n^3$;;Exchange colour and vertex|$50n^3$;;Two equal-colour edges and other colour|$1000n$;;Those edges and outside vertex|$600n$;;One edge|$100n^3$}}",
+          "say": "The first two estimates control avoidance of previously used resources. The next two control switches around fixed input edges. The last charges damage from deleting an edge."
+        },
+        {
+          "page": 36,
+          "kind": "Proof",
+          "head": "Count two squares",
+          "text": "Three specified colours give at most $3n$ rainbow paths of length three, hence at most $3n$ relevant squares. A pair of squares gives at most four choices of switch.",
+          "say": "Start anywhere and order the three colours in six ways. Reversal counts each path twice. Once one exchanged colour is specified the alternatives are forced.",
+          "viz": "switcher"
+        },
+        {
+          "page": 36,
+          "kind": "Counting",
+          "head": "Five free choices",
+          "text": "A crude order-$n^5$ estimate uses three common colours and one starting vertex per square when the number of colours is $O(n)$.",
+          "say": "Once those five choices are made, only the orders of the three colours remain. Specifying extra data removes degrees of freedom, producing the five smaller estimates."
+        },
+        {
+          "page": 36,
+          "kind": "Case i",
+          "head": "Fix two colours",
+          "text": "If adjacent, their shared vertex and the opposite one give at most $n^2$ first squares. If opposite, the two disjoint edges and pairing give at most $n^2/2$.",
+          "say": "Multiply the combined bound by $3n$ second squares and by four to get at most $18n^3$, safely below $20n^3$."
+        },
+        {
+          "page": 37,
+          "kind": "Case ii",
+          "head": "Prescribe a vertex",
+          "text": "If the vertex is on the first square there are at most $2n^2\\cdot3n$ pairs. On the second the bound is $(n^3/2)\\cdot12$.",
+          "say": "In the second count, choose an edge of the fixed colour and two other vertices first. The specified vertex and orders of shared colours leave at most twelve completions. Add the two bounds and multiply the sum by four."
+        },
+        {
+          "page": 37,
+          "kind": "Case iii",
+          "head": "Two edges and a colour",
+          "text": "The first square has at most $3n$ choices. The second has at most 18 because the fixed edge occupies one of three positions and the other two colours have at most six orders.",
+          "say": "Allow four placements of the restrictions and four switches per pair. The resulting $864n$ fits below $1000n$."
+        },
+        {
+          "page": 37,
+          "kind": "Calculation",
+          "head": "Why eighteen completions?",
+          "text": "A three-edge path in the second square contains the fixed edge $f$. Attach zero, one or two of the other edges on its first end. Order two of the three possible remaining colours.",
+          "say": "There are $3\\cdot3\\cdot2=18$ choices. Proper colouring forces the successive edges once the colours and positions are known."
+        },
+        {
+          "page": 37,
+          "kind": "Case iv",
+          "head": "Two edges and a vertex",
+          "text": "With one edge and the outside vertex prescribed, choose one more vertex and one of two cycles, at most $2n$ choices. Again at most 18 second squares remain.",
+          "say": "The same symmetry factors give $576n$, below $600n$."
+        },
+        {
+          "page": 38,
+          "kind": "Case v",
+          "head": "One edge only",
+          "text": "Choose at most $n^2$ first squares, four shared triples of colours, then at most $3n$ second squares.",
+          "say": "Either square can contain the fixed edge. Multiplying by two and by four gives $96n^3$."
+        }
+      ]
+    },
+    {
+      "page": 38,
+      "title": "5.2 Heavy edges",
+      "summary": "Count forbidden switches directly when a single colour pair carries enough weight.",
+      "parts": [
+        {
+          "page": 38,
+          "kind": "Lemma 5.6",
+          "head": "A direct exchange survives",
+          "text": "At least $150\\varepsilon n^4$ switches suffice for $(\\varepsilon,0,\\varepsilon n,4)$-exchangeability.",
+          "say": "Combining both rounds forbids up to $2\\varepsilon n$ vertices and as many colours. The first two counts eliminate at most $(20+50)2\\varepsilon n^4$, strictly less than the supply."
+        }
+      ]
+    },
+    {
+      "page": 38,
+      "title": "5.3 Light edges",
+      "summary": "A dense family of failed pairs would supply its own missing exchanges.",
+      "parts": [
+        {
+          "page": 38,
+          "kind": "Lemma 5.7",
+          "head": "Bound bad pairs",
+          "text": "At most $\\xi n^2$ pairs with weight at least $\\lambda n^3$ can fail $(\\varepsilon,0,\\varepsilon n,12)$-exchangeability under the stated scale separation.",
+          "say": "Assume more and call their graph $R$. No single edge is guaranteed to survive all exclusions directly."
+        },
+        {
+          "page": 38,
+          "kind": "J1–J2",
+          "head": "Preselect compatible witnesses",
+          "text": "Take a maximal subgraph $R'$ with one order-four switch per edge. Require switches on incident edges to have disjoint auxiliary colours and vertices.",
+          "say": "This is a local requirement. Nonincident edges may still conflict. The next argument exploits the local disjointness."
+        },
+        {
+          "page": 38,
+          "kind": "Claim 1",
+          "head": "Charge omitted edges",
+          "text": "At each colour $c$, selected switches use $3d_{R'}(c)$ auxiliary colours and $8d_{R'}(c)$ vertices. Orient every omitted edge out of an endpoint blocking at least half its switches.",
+          "say": "If neither endpoint blocked enough, a compatible switch could be added. This would contradict maximality."
+        },
+        {
+          "page": 39,
+          "kind": "Proof of Claim 1",
+          "head": "The subgraph is still dense",
+          "text": "Proposition 5.5 gives $d^+(c)\\lambda n^3/2\\le460n^3d_{R'}(c)$. Summing yields $e(R')\\ge\\lambda\\xi n^2/10^4$.",
+          "say": "The coefficient is $20\\cdot3+50\\cdot8$. The sum of selected degrees counts each selected edge twice."
+        },
+        {
+          "page": 39,
+          "kind": "Proof",
+          "head": "Choose a clean detour",
+          "text": "By Proposition 3.26 some $cd$ has quadratically many three-step detours $c,c',c'',d$. Choose a clean first switch allowing many final choices of $c''$.",
+          "say": "At a fixed start the witnesses are disjoint. Each forbidden item rules out at most one first switch."
+        },
+        {
+          "page": 39,
+          "kind": "Bound",
+          "head": "Avoid collisions at the middle",
+          "text": "For each proposed $c''$, the two selected witnesses at $c'c''$ and $c''d$ share the same middle colour as an exchange endpoint. Their private resources are disjoint by J2.",
+          "say": "As $c''$ varies, an auxiliary colour can occur once at $c'$, once at $d$, and once as the middle colour itself. This gives the bound of three in the final avoidance test."
+        },
+        {
+          "page": 39,
+          "kind": "Proof",
+          "head": "Join three switches",
+          "text": "The last two switches form an order-eight exchange. Each vertex occurs in at most two such choices and each auxiliary colour in at most three. Avoid the first switch and all exclusions.",
+          "say": "Concatenate to get order twelve. The pair $cd$ was supposed to forbid precisely this possibility.",
+          "viz": "chain"
+        }
+      ]
+    },
+    {
+      "page": 39,
+      "title": "5.4 Moderate weights",
+      "summary": "Use robust expansion for colour pairs too sparse for the previous averaging argument.",
+      "parts": [
+        {
+          "page": 39,
+          "kind": "Lemma 5.8 · (13)",
+          "head": "Quantify the route supply",
+          "text": "Set $\\alpha=1/(16\\log(kn))$. For minimum degree $\\bar d$, edge weight at least $w$ and maximum degree $\\bar\\Delta$, require $\\bar dw\\ge320\\varepsilon n^4/\\alpha$, $w\\ge10^6Ln^3\\log^3n$, $\\bar\\Delta\\le\\bar d/\\eta$ and $\\bar d\\ge10^{10}L\\log^4n$.",
+          "say": "The product controls damage in the first round. The weight alone supports greedy choices along a route, and the degree conditions supply many routes."
+        },
+        {
+          "page": 40,
+          "kind": "Claim 2",
+          "head": "Remove damaged colour pairs",
+          "text": "Delete the subgraph $K$ of edges losing at least $w/2$ switches to the first forbidden resources. Then $d_K(c)w/2\\le70\\varepsilon n^4$.",
+          "say": "Using (13), the maximum deletion degree is at most $\\alpha\\bar d$. The graph still expands."
+        },
+        {
+          "page": 40,
+          "kind": "Equation (14)",
+          "head": "Protect against later exclusions",
+          "text": "Lemma 3.22 gives $|B|\\le10^4\\varepsilon|C|/(\\alpha\\eta)\\le\\eta|C|$ and $2L$ internally disjoint short paths for good endpoints.",
+          "say": "At most $L$ new forbidden colours spoil internal vertices. Choose a surviving route with at most $500\\log^3n$ edges.",
+          "viz": "expand"
+        },
+        {
+          "page": 40,
+          "kind": "Calculation",
+          "head": "Avoid the route itself",
+          "text": "For a path of length $t$, reserve at most $L+8t$ extra vertices and $L+4t$ extra colours. The latter includes the colours on the path.",
+          "say": "Each finished switch has eight vertices and three auxiliary colours. The path contributes another colour per link up to its two fixed endpoints. Charging via Proposition 5.5 gives the stated order of loss."
+        },
+        {
+          "page": 40,
+          "kind": "Proof",
+          "head": "Build the chain greedily",
+          "text": "At step $i$ avoid previous switches, path colours and additional forbidden sets. For route length $t$ this excludes at most $(70L+480t)n^3$ more switches per edge.",
+          "say": "That is below $w/2$. Concatenating the selected alternatives gives order at most $4t\\le2000\\log^3n$.",
+          "viz": "chain"
+        }
+      ]
+    },
+    {
+      "page": 40,
+      "title": "5.5 Proof of Theorem 5.4",
+      "summary": "Assemble the direct pairs and expander classes while keeping the total uncovered weight small.",
+      "parts": [
+        {
+          "page": 41,
+          "kind": "Equations (15)–(16)",
+          "head": "Choose thresholds",
+          "text": "Take $w_0=\\xi n^3/(4k^2)$, $w_1=Kn^3$ and $w_2=150\\varepsilon n^4$ with $K$ large on the required scales. Include every exchangeable pair.",
+          "say": "All heavy pairs qualify. At most $\\xi n^2/(4K)$ light pairs fail. With the very light pairs these cost at most $\\xi n^5/2$."
+        },
+        {
+          "page": 41,
+          "kind": "Equation (17)",
+          "head": "Set band degrees",
+          "text": "Split the remaining weights into $r=2\\log n$ bands with ratio at most two. For lower endpoint $\\bar w_i$ put $d_i=\\xi n^4/(8kr\\bar w_i)$ and $\\Delta_i=400krd_i/\\xi$.",
+          "say": "Each band demands the same minimum incident weight $d_i\\bar w_i$, so a heavier band can have smaller degree."
+        },
+        {
+          "page": 41,
+          "kind": "Claim 3",
+          "head": "Control the upper degree",
+          "text": "Proposition 5.5 gives total weight at each colour at most $50n^4$. Hence $\\Delta(R_i)\\le50n^4/\\bar w_i=\\Delta_i$.",
+          "say": "Require minimum degree $d_i$ in a maximal edge-disjoint collection of expanders. The choices of $K,\\eta,\\varepsilon$ ensure all four bounds in (13)."
+        },
+        {
+          "page": 41,
+          "kind": "Proof",
+          "head": "Check the four thresholds",
+          "text": "We have $d_i\\bar w_i=\\xi n^4/(8kr)$, $\\bar w_i\\ge Kn^3$, $\\Delta_i/d_i=400kr/\\xi$ and $d_i\\ge\\xi/(1200\\varepsilon kr)$.",
+          "say": "In that order these control initial damage, witness selection, exceptional-set size and the number of surviving routes. The polynomial hierarchy makes the required slack simultaneous."
+        },
+        {
+          "page": 42,
+          "kind": "Claim 4",
+          "head": "Charge the leftovers",
+          "text": "By Theorem 3.17 each remaining band has average degree at most $4d_i$. Its weight is at most $2d_i kn\\cdot2\\bar w_i=\\xi n^5/(2r)$.",
+          "say": "A larger average would yield another qualifying expander. Summing over bands spends the remaining half of (12)."
+        },
+        {
+          "page": 42,
+          "kind": "Calculation",
+          "head": "Recover the total error",
+          "text": "If $I$ is the set of uncovered pairs, then $\\sum_{e\\in I}w_e\\le\\xi n^5/2+r\\cdot\\xi n^5/(2r)=\\xi n^5$.",
+          "say": "The first term combines the very light, light and heavy cases. The second is the sum over all moderate bands."
+        },
+        {
+          "page": 42,
+          "kind": "Conclusion",
+          "head": "Check I1–I3",
+          "text": "Each expander gives an exchangeable set. A colour belongs to at most $50n^4/(\\xi n^4/(8kr))=400kr/\\xi$ such sets.",
+          "say": "Edge-disjointness prevents double charging. For fixed $k$ and large $n$ this meets the $\\log^2n/\\xi$ overlap bound."
+        }
+      ]
+    },
+    {
+      "page": 42,
+      "title": "6. Switching same-colour edges",
+      "summary": "Change the external pair of vertices while keeping all colours fixed.",
+      "parts": [
+        {
+          "page": 42,
+          "kind": "Definition 6.1",
+          "head": "An edge switcher",
+          "text": "For disjoint $e,f$ choose $2k-2$ auxiliary vertices and $k$ colours. Adding either endpoint pair must permit an exact rainbow matching on these colours.",
+          "say": "In the formal definition the order counts colours. The four auxiliary vertices of Figure 3 correspond to three colours.",
+          "viz": "edge"
+        },
+        {
+          "page": 43,
+          "kind": "Definition 6.2",
+          "head": "Robust switchability",
+          "text": "Edges are $(\\beta,k)$-switchable if they admit a switch of order at most $k$ after banning up to $\\beta|G|$ vertices and as many colours from the auxiliary resources.",
+          "say": "The exclusion lists model work already done. A switch compatible only with an empty graph would be useless at the last stage."
+        },
+        {
+          "page": 43,
+          "kind": "Theorem 6.3 · K1–K2",
+          "head": "Requirements",
+          "text": "Assume each colour appears on at least $pn$ edges. Each same-colour pair $e,f$ must lie on opposite matching choices of at least $pn^2$ order-four colour switches.",
+          "say": "The shared colour occurs once on each matching. Its endpoints will become the two possible inputs. The remaining difference in colour requires a correction."
+        },
+        {
+          "page": 43,
+          "kind": "K3–K5",
+          "head": "What is retained",
+          "text": "Discard at most $\\alpha n$ colours and at most $\\alpha n$ edges of each retained colour. Same-colour pairs in the surviving $H$ are $(\\beta,4\\log^4 n)$-switchable in $G$.",
+          "say": "The input pairs belong to $H$. The auxiliary matchings can use the larger graph $G$."
+        }
+      ]
+    },
+    {
+      "page": 43,
+      "title": "6.1 Set-up and colour classes",
+      "summary": "Place intermediate scales between the allowed resource loss and the target number of bad edges.",
+      "parts": [
+        {
+          "page": 43,
+          "kind": "Parameters",
+          "head": "Reserve the last eight exclusions",
+          "text": "Set $\\ell=\\log^4 n$, $L=8$ and choose $\\beta\\ll\\varepsilon\\ll\\eta\\ll\\xi\\ll\\alpha_0\\ll\\alpha,1/\\log n$ with polynomial gaps.",
+          "say": "A chosen two-square configuration uses eight vertices. After the first exclusions we still need a switch avoiding those eight."
+        },
+        {
+          "page": 44,
+          "kind": "L1–L3",
+          "head": "Apply Theorem 5.4",
+          "text": "The classes are exchangeable, larger classes have bounded overlap and the inequivalent weight is at most $\\xi n^5$.",
+          "say": "K1 bounds the number of colours by $n/p$. The overlap estimate is used on classes of size greater than two as in I2."
+        }
+      ]
+    },
+    {
+      "page": 44,
+      "title": "6.2 Collective robustness",
+      "summary": "Obtain one exceptional set that works for every class simultaneously.",
+      "parts": [
+        {
+          "page": 44,
+          "kind": "Lemma 6.4 · (18)",
+          "head": "Discard heavily hit classes",
+          "text": "For forbidden palettes and vertices of size at most $10\\beta n$, remove larger classes losing an $\\varepsilon$ fraction of colours. Their union has size at most $10\\beta n\\log^2n/(\\varepsilon\\xi)\\le\\xi n/2$.",
+          "say": "Charge every removed class to the forbidden colours it contains, using the overlap bound on each charge."
+        },
+        {
+          "page": 44,
+          "kind": "M · Equation (19)",
+          "head": "Pool smaller losses",
+          "text": "Elsewhere include the local exceptional sets and all forbidden colours. This adds at most $10\\beta n+\\eta n\\log^2n/(\\xi p)\\le\\xi n/2$.",
+          "say": "A pair hit by the forbidden list cannot contain two surviving colours. Its only required loss is the hit colour itself. Together the exceptions cost at most $\\xi n$."
+        },
+        {
+          "page": 44,
+          "kind": "Quantifiers",
+          "head": "Hold the exceptional set still",
+          "text": "The common $B$ depends on the initial $\\bar C,\\bar V$. It works simultaneously for every later pair outside $B$ and every second list of at most eight resources of each kind.",
+          "say": "This order makes it possible to inspect an eight-vertex witness after the first list is known. A new exceptional set for each inspection could always rule out the pair under consideration."
+        }
+      ]
+    },
+    {
+      "page": 44,
+      "title": "6.3 From edges to pairs",
+      "summary": "Two large sets of possible partners must intersect.",
+      "parts": [
+        {
+          "page": 44,
+          "kind": "Definition 6.5",
+          "head": "A good individual edge",
+          "text": "An edge qualifies if it is $(2\\beta,2\\ell)$-switchable with at least two thirds of all edges of its colour.",
+          "say": "Individual goodness is a count of robust pairwise options. No particular partner is prescribed."
+        },
+        {
+          "page": 45,
+          "kind": "Lemma 6.6",
+          "head": "Use a common partner",
+          "text": "For two qualifying edges $e_1,e_2$ choose a common partner $f$ avoiding forbidden vertices. Build switches $e_1,f$ and $e_2,f$ disjointly.",
+          "say": "At least a third of the colour class lies in the overlap. In each final choice exactly one switch covers $f$ and the other covers the requested pair. The total order is at most $4\\ell$."
+        }
+      ]
+    },
+    {
+      "page": 45,
+      "title": "6.4 Counting bad edges",
+      "summary": "A failure to exchange endpoints should force many violations of colour equivalence.",
+      "parts": [
+        {
+          "page": 45,
+          "kind": "Lemma 6.7",
+          "head": "A bad pair is expensive",
+          "text": "If $e,f$ fail the required switch, at least $pn^2/2$ of the witnesses exchange inequivalent colours.",
+          "say": "Suppose instead that more than half have equivalent closing colours. Fix the exclusion lists witnessing the failure. Lemma 6.4 gives the global exceptional palette $B$."
+        },
+        {
+          "page": 45,
+          "kind": "Proof · N",
+          "head": "Select a clean witness",
+          "text": "For prescribed input edges, Proposition 5.5 excludes at most $600n|\\bar V|+1000n|B|$ witnesses by auxiliary collisions.",
+          "say": "Exclude the fixed inputs from this test. They are endpoints to be covered, so forbidding the auxiliary vertices never bars the inputs themselves."
+        },
+        {
+          "page": 45,
+          "kind": "Case 1",
+          "head": "Closing colours agree",
+          "text": "Remove $e$ from one matching and $f$ from the other. When the closing colours agree, the remaining three colours coincide.",
+          "say": "Each choice covers the same four private vertices and the opposite external pair. This is Figure 3, using three colours under Definition 6.1.",
+          "viz": "edge"
+        },
+        {
+          "page": 46,
+          "kind": "Case 2",
+          "head": "Closing colours differ",
+          "text": "Append a disjoint colour switch on $d,d'$ using the extra eight exclusions. For each matching take the appendage supplying the other closing colour.",
+          "say": "Both combined palettes now include both closing colours and omit the removed input colour. This contradicts the alleged obstruction."
+        },
+        {
+          "page": 46,
+          "kind": "Lemma 6.8 · (20)",
+          "head": "Double count failures",
+          "text": "Every bad edge has at least $pn/4$ bad partners. Thus $|F|(pn/4)(pn^2/2)\\le8\\xi n^5$ for the bad-edge set $F$.",
+          "say": "A witness is counted for at most four pairs and two orientations. Dividing yields $|F|\\le64\\xi n^2/p^2\\le\\alpha_0n^2$."
+        }
+      ]
+    },
+    {
+      "page": 46,
+      "title": "6.5 Choosing the subgraph",
+      "summary": "Turn an aggregate error estimate into a per-colour guarantee.",
+      "parts": [
+        {
+          "page": 46,
+          "kind": "Proof of Theorem 6.3",
+          "head": "Clean the palette",
+          "text": "Remove colours with more than $\\alpha n$ bad edges, then all other bad edges. At most $(\\alpha_0/\\alpha)n$ colours disappear.",
+          "say": "The loss is small enough for K3. K4 is built into the cutoff, and Lemma 6.6 supplies K5."
+        }
+      ]
+    },
+    {
+      "page": 46,
+      "title": "7. Switching within a colour class",
+      "summary": "Apply the colour theorem again, this time to the cleaned graph, so that repeated colours can be replaced by endpoint switches.",
+      "parts": [
+        {
+          "page": 46,
+          "kind": "Strategy",
+          "head": "Change what the switch spends",
+          "text": "Start with same-colour edge switches in $G$ and colour classes constructed in $H$.",
+          "say": "The second construction uses only edges for which the first already guarantees strong flexibility."
+        },
+        {
+          "page": 47,
+          "kind": "Theorem 7.1 · O1–O6",
+          "head": "Combined guarantee",
+          "text": "Under the previous two input conditions, retain most colours and edges. For admissible distinct inputs with equivalent colours get switches of order at most $32\\log^8n$. Inequivalent weight in $H$ is at most $\\alpha n^5$.",
+          "say": "The order grows because each common colour in a short exchange will be replaced by another short switch. The application uses vertex-disjoint inputs as in Definition 6.1."
+        },
+        {
+          "page": 47,
+          "kind": "P1–P2",
+          "head": "Allow any internal colours initially",
+          "text": "Set $\\ell=4\\log^4n$. Equal-colour edges have order-$\\ell$ switches under $2\\beta$ exclusions. For different colours use an exchange inside $H$ initially excluding only vertices.",
+          "say": "With no forbidden class colours, Definition 5.2 gives an empty exceptional set. This guarantees the exchange even if the eventual forbidden palette hits the class heavily."
+        },
+        {
+          "page": 47,
+          "kind": "Case split",
+          "head": "Same or different colours?",
+          "text": "When $c=c'$ use the existing endpoint switch immediately. Otherwise obtain $(M,M')$ of order at most $\\ell$ entirely in $H$, avoiding all four input endpoints.",
+          "say": "The four endpoints and the initial exclusions together occupy at most $4+\\beta n\\le2\\beta n$ vertices. This fits the preliminary robustness guarantee."
+        },
+        {
+          "page": 47,
+          "kind": "Proof",
+          "head": "Pair repeated colours",
+          "text": "Write the two alternatives as $\\{f,f_1,\\ldots,f_r\\}$ and $\\{f',f'_1,\\ldots,f'_r\\}$ with $f_i,f_i'$ sharing their colour. Build an endpoint switch for each pair.",
+          "say": "The common colours themselves will disappear. New private palettes can now be required to avoid every forbidden colour."
+        },
+        {
+          "page": 48,
+          "kind": "Equation (21)",
+          "head": "Check the greedy budget",
+          "text": "The number of forbidden vertices at an intermediate choice is at most $4+\\beta n+2\\ell+2\\ell^2\\le2\\beta n$. The palette cost is at most $\\beta n+\\ell^2$.",
+          "say": "The added work grows as a power of a logarithm. The spare linear allowance dominates it."
+        },
+        {
+          "page": 48,
+          "kind": "Proof",
+          "head": "Connect both external edges",
+          "text": "Append switches between $e,f$ and $e',f'$. To cover $e'$ use the internal choices covering $f,f_1,\\ldots,f_r$. To cover $e$ use the primed alternatives.",
+          "say": "Both internal matchings covered the same vertices. Every auxiliary switch spends the same colours in either mode. The resulting order is at most $2\\ell^2$."
+        },
+        {
+          "page": 48,
+          "kind": "Estimate",
+          "head": "Why the eighth power?",
+          "text": "There are $r\\lt\\ell$ common-colour pairs and two extra switches. Each costs at most $\\ell$ colours. Therefore the combined order is at most $2\\ell^2=32\\log^8 n$.",
+          "say": "The multiplication of two fourth powers of a logarithm comes from replacing the edges inside a switch with switches of their own."
+        }
+      ]
+    },
+    {
+      "page": 48,
+      "title": "8. Absorption structure",
+      "summary": "Construct a reserve accepting an arbitrary fixed-size subset of a monochromatic candidate list.",
+      "parts": [
+        {
+          "page": 48,
+          "kind": "Theorem 8.1 · Q1–Q2",
+          "head": "A weaker pair hypothesis",
+          "text": "Require at least $pn$ edges per colour. For each edge allow $n^{2/3}$ exceptional partners. Other partners need $pn^2$ witnesses with the input and exchanged edges all disjoint.",
+          "say": "Q2 allows exceptions where O2 was written for every pair. In the counting argument of Lemma 6.8 one can first subtract $n^{2/3}$ from the bad partners, still leaving at least $pn/4$ for large $n$."
+        },
+        {
+          "page": 48,
+          "kind": "Q3–Q5",
+          "head": "Uniform absorption",
+          "text": "Keep the same bounds on lost colours and edges. For $m_0\\le m_1\\le\\gamma n$ take any $m_1$ candidate edges of one retained colour. Prepare $|\\tilde V|=2|\\tilde C|-2m_0\\le\\beta n$ avoiding the given forbidden sets.",
+          "say": "Every choice of $m_0$ pairs supplies exactly the missing endpoints. The answer must use every colour of $\\tilde C$ once."
+        },
+        {
+          "page": 49,
+          "kind": "Strategy",
+          "head": "Start with an easier list",
+          "text": "First build an absorber for a convenient group of 100 edges. Transfer its choices to any requested group by same-colour switches.",
+          "say": "This avoids having to find a common pair of side colours for a predetermined set of one hundred squares.",
+          "viz": "menu"
+        },
+        {
+          "page": 49,
+          "kind": "Construction",
+          "head": "Equivalent opposite edges suffice",
+          "text": "For a good colour $c$, look for disjoint squares with successive colours $c,d,c_i',d'$ and a spare edge $wx$ whose colour is equivalent to each $c_i'$.",
+          "say": "The opposite colours may differ from square to square. Theorem 7.1 allows the switch between each opposite pair and the same spare pair.",
+          "viz": "menu"
+        }
+      ]
+    },
+    {
+      "page": 49,
+      "title": "8.1 The preliminary graph",
+      "summary": "Apply the switching construction at a smaller loss scale before discarding difficult colours.",
+      "parts": [
+        {
+          "page": 49,
+          "kind": "R1–R4",
+          "head": "Obtain $H_0$",
+          "text": "Use loss parameter $\\xi$, switching tolerance $2\\varepsilon$ and $\\ell=32\\log^8n$. The total inequivalent weight is at most $\\xi n^5$.",
+          "say": "The forbidden budget for local switches is much larger than what the final absorber must avoid. The difference pays for previous choices."
+        }
+      ]
+    },
+    {
+      "page": 49,
+      "title": "8.2 Good colours",
+      "summary": "A good colour is carried by few damaged two-square configurations.",
+      "parts": [
+        {
+          "page": 49,
+          "kind": "Definition 8.2",
+          "head": "Count two kinds of damage",
+          "text": "A colour is $p$-good if at most $p^3n^4/100$ order-four witnesses using it as a shared colour lose an edge from $H_0$ or exchange inequivalent colours.",
+          "say": "Either defect could block the common spare-pair construction. We need many witnesses free of both."
+        },
+        {
+          "page": 50,
+          "kind": "Lemma 8.3",
+          "head": "Few colours fail",
+          "text": "At most $2\\xi n^2/p$ edges are lost. By Proposition 5.5(v) and R4, at most $300\\xi n^5/p$ witnesses are damaged.",
+          "say": "Each contributes to three shared colours. Divide three times this total by the badness threshold to obtain at most $\\alpha n/2$ bad colours."
+        }
+      ]
+    },
+    {
+      "page": 50,
+      "title": "8.3 Local absorbers for a convenient list",
+      "summary": "Keep just the good colours of $H_0$ in $H$. The losses satisfy Q3–Q4.",
+      "parts": [
+        {
+          "page": 50,
+          "kind": "Definition 8.4",
+          "head": "One extra pair",
+          "text": "An order-$k$ absorber for $E$ consists of $2k-2$ private vertices and $k$ colours. Adding endpoints of any one $e\\in E$ permits an exact matching on this palette.",
+          "say": "The number of available choices can be much larger than the number activated at once."
+        },
+        {
+          "page": 50,
+          "kind": "Lemma 8.5",
+          "head": "Find clean choices",
+          "text": "Avoid up to $\\varepsilon n$ vertices and colours. Among eligible witnesses for a good $c$, at least $p^3n^4/50$ remain after exclusions and damaged witnesses are discarded.",
+          "say": "There are quadratically many eligible input pairs with quadratically many options each. Read the avoidance condition on the displayed $S_1$ as excluding collisions, as the count and subsequent use require."
+        },
+        {
+          "page": 50,
+          "kind": "Calculation",
+          "head": "Retain a positive share",
+          "text": "The count after discarding damage is at least $(p^2n^2/16)(pn^2/2)-p^3n^4/100\\ge p^3n^4/50$.",
+          "say": "Divide by $p^3n^4$. The coefficient $1/32-1/100=0.02125$ exceeds $1/50$. The remaining supply is large enough for a second averaging step."
+        },
+        {
+          "page": 50,
+          "kind": "Proof",
+          "head": "Freeze the shared data",
+          "text": "Some fixed edge $e$ of colour $c$ and two fixed side colours $c_1,c_2$ occur together in at least $p^5n/50$ witnesses.",
+          "say": "There are at most $n$ edge choices and $(n/p)^2$ ordered colour choices. Divide the previous supply by their product."
+        },
+        {
+          "page": 51,
+          "kind": "Figure 8",
+          "head": "Fix one square",
+          "text": "Once $e,c_1,c_2$ are fixed, the order of the side colours gives at most two possibilities for the first square. Keep at least $p^5n/100$ witnesses with the same opposite edge $e_2$.",
+          "say": "The common edge $e_2$ will be the spare pair. Each moving square has an opposite edge whose colour is equivalent to its colour.",
+          "viz": "menu"
+        },
+        {
+          "page": 51,
+          "kind": "Notation",
+          "head": "Read the two matchings",
+          "text": "The four edges of $M_i$ have colours $c,d,c_1,c_2$. Those of $M_i'$ have colours $c,d_i',c_1,c_2$. The fixed pair lies on the first square and $f_{i,1}$ on the second.",
+          "say": "In the second square use $e_{i,3},e_{i,4}$ for the two side edges. Their labels stay fixed across all 100 possible requests."
+        },
+        {
+          "page": 51,
+          "kind": "Proof",
+          "head": "Separate the moving squares",
+          "text": "A vertex lies on at most twelve squares with the three specified colours. Each square can be listed twice, so one choice conflicts with at most $4\\cdot12\\cdot2=96$ entries.",
+          "say": "Select a square and delete those it meets. A linear supply gives 100 disjoint squares for large enough $n$."
+        },
+        {
+          "page": 51,
+          "kind": "Proof",
+          "head": "Build and activate switches",
+          "text": "Connect each moving opposite edge $f_{i,2}$ to $e_2$ with a private switch. The order is at most $2+100\\ell\\le200\\ell$.",
+          "say": "For request $i$, use both side colours on that square. Its switch takes $e_2$ and the other switches take their own opposite pairs.",
+          "viz": "menu"
+        }
+      ]
+    },
+    {
+      "page": 51,
+      "title": "8.4 Local absorbers for prescribed lists",
+      "summary": "Convert a menu chosen for convenience into a menu chosen by the caller.",
+      "parts": [
+        {
+          "page": 52,
+          "kind": "Lemma 8.6",
+          "head": "Pair the two lists",
+          "text": "Extend a requested set to 100 edges if necessary. Obtain a disjoint convenient list $\\bar E$ and fix a bijection $\\phi:E\\to\\bar E$.",
+          "say": "For each $e$ install an endpoint switch between $e$ and $\\phi(e)$. Previous choices cost only $O(100\\ell)$ additional resources."
+        },
+        {
+          "page": 52,
+          "kind": "Proof",
+          "head": "Why the transfers fit",
+          "text": "At most $200\\ell+400\\ell+400$ vertices are needed in addition to the initial $\\varepsilon n/2$ exclusions.",
+          "say": "There are up to 100 small switches, one order-$200\\ell$ absorber and two lists of 100 pairs. These costs stay below the spare $\\varepsilon n/2$ allowance."
+        },
+        {
+          "page": 52,
+          "kind": "Proof · S",
+          "head": "Transfer one request",
+          "text": "To serve $e$, its switch covers the external pair. The original absorber takes $\\phi(e)$ and each other switch covers its own convenient pair.",
+          "say": "Every convenient pair is covered exactly once. The new order is at most $200\\ell+100\\ell=300\\ell$."
+        }
+      ]
+    },
+    {
+      "page": 52,
+      "title": "8.5 Global absorption",
+      "summary": "Combine many small menus using the bounded-degree template.",
+      "parts": [
+        {
+          "page": 52,
+          "kind": "Lemma 8.7 · T",
+          "head": "Pad to the template size",
+          "text": "Take $h=3\\gamma n$ and extend the list to $h+m_1-m_0$ edges. Place $2\\gamma n$ in $E_Y$ and the rest, including all original candidates, in $E_Z$.",
+          "say": "After retaining $m_0$ requested pairs, $(E_Z\\setminus E)\\cup E'$ has size $\\gamma n$. This is exactly the template requirement.",
+          "viz": "template"
+        },
+        {
+          "page": 53,
+          "kind": "Proof",
+          "head": "Install one menu per task",
+          "text": "For each $x\\in X$ build an absorber for its at most 100 neighbours, avoiding all earlier resources and candidate endpoints.",
+          "say": "Total colour cost is at most $300h\\ell$, below $\\beta n/2$ by the hierarchy. The vertex cost also fits, so greedy construction cannot stop early."
+        },
+        {
+          "page": 53,
+          "kind": "Proof",
+          "head": "Match the selected tasks",
+          "text": "Include the $h-m_0$ fixed pairs in the reserve. Its vertex count is $2(h-m_0)+\\sum_x(2|C_x|-2)=2|\\tilde C|-2m_0$.",
+          "say": "Use a perfect assignment of tasks to fixed plus requested pairs. The local matchings have disjoint resources, giving Q5 and Theorem 8.1."
+        }
+      ]
+    },
+    {
+      "page": 53,
+      "title": "8.6 Proof of Theorem 3.4",
+      "summary": "Check that a random choice of vertices and colours retains enough witnesses for Theorem 8.1.",
+      "parts": [
+        {
+          "page": 53,
+          "kind": "U1",
+          "head": "Retain each chosen colour",
+          "text": "In the sampled graph $G'$ at least $q_Cn/2$ colours survive. Each sampled colour has at least $2qn$ edges for a sufficiently small fixed $q$.",
+          "say": "A colour class is a matching, so retaining both endpoints gives independent trials at probability $q_V^2$. Apply Chernoff and sum the failure probabilities."
+        },
+        {
+          "page": 53,
+          "kind": "U2–U3",
+          "head": "Use the paired squares",
+          "text": "For each $e$ except at most $\\sqrt n$ partners $f$, F3 supplies $\\alpha'n^2$ paired squares with $\\alpha'=p^{12}/10^{100}$. Need $4qn^2$ witnesses when the input pair survives.",
+          "say": "The exceptional count comfortably fits the $n^{2/3}$ allowance of Q2. Alternating choices on the squares supply the required disjoint opposite edges."
+        },
+        {
+          "page": 54,
+          "kind": "Claim 5",
+          "head": "Condition on the inputs",
+          "text": "Given $c,e,f$ retained, four additional vertices and at most four extra colours survive with probability at least $q_V^4q_C^4$. Expected surviving witnesses number at least $8qn^2$.",
+          "say": "Conditioning matters because every witness requires the same inputs. Count only the additional decisions when estimating sensitivity."
+        },
+        {
+          "page": 54,
+          "kind": "Proof",
+          "head": "Concentrate uniformly",
+          "text": "By Proposition 5.5(iii–iv) a single additional decision changes the count by at most $1000n$. Lemma 3.24 bounds failure by $o(n^{-3})$.",
+          "say": "There are only order $n^3$ choices of colour and two edges of it. The union bound handles them together."
+        },
+        {
+          "page": 54,
+          "kind": "U4–U6",
+          "head": "Reach exact reserve sizes",
+          "text": "Apply Theorem 8.1 on $2n$ vertices, padding with isolated vertices if needed and halving the scale parameters. Extend the absorber by fresh rainbow edges to $\\beta n$ colours.",
+          "say": "Each extra edge adds one vertex on each side and one colour. This preserves the deficit of $\\ell_0$ per side required in B."
+        }
+      ]
+    },
+    {
+      "page": 54,
+      "title": "9. Addition structure",
+      "summary": "The main reserve handles all incoming vertices but can leave 100 colours unused. The supplement reduces that loss to one.",
+      "parts": [
+        {
+          "page": 54,
+          "kind": "Definition 9.1",
+          "head": "Localise the witnesses",
+          "text": "Say $(V,C)$ supports addition at scale $\\alpha$ if the private resources for F4–F7 can all be found within these sets.",
+          "say": "The input vertices, identity colour and requested colours are still chosen externally. Only the extra material must be on hand."
+        },
+        {
+          "page": 55,
+          "kind": "F4–F7",
+          "head": "What gets restricted",
+          "text": "Require disjoint internal path choices and eight-vertex blocks with private palettes in $C$. Require the short-repair vertices and both levels of the hundred-colour construction in $V$.",
+          "say": "This distinction matters in F6. Its offered colours need not have survived a random palette restriction."
+        }
+      ]
+    },
+    {
+      "page": 55,
+      "title": "9.1 Random restrictions",
+      "summary": "The witness blocks were arranged disjointly so that sampling retains independent alternatives.",
+      "parts": [
+        {
+          "page": 55,
+          "kind": "Lemma 9.2",
+          "head": "Preserve addition support",
+          "text": "Retain vertices and colours independently at rates $q_V,q_C$. With high probability support survives at a smaller scale $\\beta$ polynomially below $\\alpha,q_V,q_C$.",
+          "say": "Constants may shrink drastically when a whole block must survive. Every block has bounded size, so fixed powers suffice."
+        },
+        {
+          "page": 55,
+          "kind": "Proof · F4–F5",
+          "head": "Count surviving paths and cycles",
+          "text": "A private path choice survives with probability $q_V^4q_C^3$. A cycle choice survives with probability $q_V^8q_C^3$.",
+          "say": "The original lists have lengths $\\alpha n$ and $\\alpha n/12$, respectively. Chernoff supplies exponentially small lower tails and a union bound covers all inputs."
+        },
+        {
+          "page": 55,
+          "kind": "Calculation",
+          "head": "From expectation to availability",
+          "text": "For F4 the surviving number has mean $\\alpha n q_V^4q_C^3\\ge2\\beta n$. The bound cited for falling below $\\beta n$ is exponentially small in $\\beta n$.",
+          "say": "One only needs the mean to dominate the requested size by a fixed factor. This leaves ample room for a union bound over possible terminals and identity colours."
+        },
+        {
+          "page": 56,
+          "kind": "Proof · F6",
+          "head": "Handle short colour requests",
+          "text": "For $k\\le20$ each repair survives with probability $q_V^{2k+2}\\ge q_V^{42}$. It suffices to test lists of exactly $5k$ colours.",
+          "say": "Any larger list contains such a sublist. The number of tests grows polynomially in $n$ because $5k\\le100$."
+        },
+        {
+          "page": 56,
+          "kind": "Proof · F7",
+          "head": "Sample at both levels",
+          "text": "A 100-colour block survives with probability $q_V^{200}q_C^{100}$. Each separate repair needs at most 402 sampled vertices.",
+          "say": "Concentrate the number of repairs for each suitable block first, then the number of suitable blocks retained per list. At least $\\beta n$ repairs and $\\beta^2n$ blocks suffice."
+        }
+      ]
+    },
+    {
+      "page": 56,
+      "title": "9.2 Deleting edges",
+      "summary": "The identity matching will be limited to pairs accepted by the absorption theorem.",
+      "parts": [
+        {
+          "page": 56,
+          "kind": "Lemma 9.3",
+          "head": "Lose at most half the scale",
+          "text": "Deleting at most $\\alpha^2n/2$ edges preserves support at $\\alpha/2$ for $\\alpha\\le1/12$.",
+          "say": "In a disjoint family one deleted edge spoils at most one private witness. For F4 the input edge itself is explicitly excluded."
+        },
+        {
+          "page": 56,
+          "kind": "Proof · F7",
+          "head": "Separate blocks from repairs",
+          "text": "Of at least $\\alpha^2n$ suitable blocks at least half remain intact. Within each, at most $\\alpha^2n/2$ of the $\\alpha n$ repair options are destroyed.",
+          "say": "The lower bounds are still above $(\\alpha/2)^2n$ and $(\\alpha/2)n$. No independence assumption is needed."
+        }
+      ]
+    },
+    {
+      "page": 57,
+      "title": "9.3 The main addition reserve",
+      "summary": "Optimise the number of supplied vertices and colours handled. An explicit local improvement will contradict any shortfall.",
+      "parts": [
+        {
+          "page": 57,
+          "kind": "Lemma 9.4 · V1–V2",
+          "head": "The exact contract",
+          "text": "Use $\\ell_0+\\ell_1$ vertices on each side and $\\ell_1+100$ colours, with $\\ell_i\\le\\gamma n$. On input $a$ pairs and $b$ colours output $\\ell_0+a-b$ internal identity edges and $\\ell_1+b$ rainbow edges.",
+          "say": "Every input vertex is covered. Exactly 100 available colours remain unspent. The unused colours can depend on the request."
+        },
+        {
+          "page": 57,
+          "kind": "V3–V5",
+          "head": "Make two working pools",
+          "text": "Sample $V_0,C_0$ at rate $\\gamma/8$, avoiding $c_0$ in $C_0$. Keep sizes at most $\\gamma n/4$ and addition support in both these and the complementary sets $V_1,C_1$.",
+          "say": "The smaller pool provides short paths and repairs. The larger one has enough room for a separate block for each colour in $C_0$."
+        },
+        {
+          "page": 57,
+          "kind": "Construction",
+          "head": "Store two alternative matchings",
+          "text": "Take $M_1$ as all internal identity edges of $V_0$. For each $c\\in C_0$ prepare a size-four identity matching $E_{2,c}$ and a rainbow alternative $F_{2,c}$ containing $c$ in $V_1$.",
+          "say": "Each alternative has three extra colours from $C_1$. Select disjoint blocks with disjoint extra colours.",
+          "viz": "cycle"
+        },
+        {
+          "page": 57,
+          "kind": "Strategy",
+          "head": "Why the formal proof changes the order",
+          "text": "The earlier sketch processed a new pair and immediately restored missing colours. Here we may temporarily lose colours while incorporating incoming vertices, then restore the rainbow count.",
+          "say": "The score in the proof ensures that a temporary loss of nine colours is affordable whenever one new pair enters. This is what makes the weaker list condition F6 useful."
+        },
+        {
+          "page": 58,
+          "kind": "Proof",
+          "head": "Complete the inventory",
+          "text": "F5 gives more disjoint alternatives for each $c$ than the $2\\gamma n$ used vertices and $\\gamma n$ extra colours can obstruct. Let $M_2=\\bigcup_cF_{2,c}$.",
+          "say": "This gives $\\ell_1=4|C_0|\\le\\gamma n$. Add 100 unused colours to the palette and take the endpoints of $M_1,M_2$ as the reserve."
+        },
+        {
+          "page": 58,
+          "kind": "Optimisation",
+          "head": "Weight an input pair by ten",
+          "text": "Maximise $10s+r$ where $s$ counts accepted pairs and $r$ is the rainbow gain, with $-10s\\le r\\le b$. The matching sizes are $\\ell_0+s-r$ and $\\ell_1+r$.",
+          "say": "Start with $s=r=0$. Bound the number of altered original edges by a fixed multiple of the score, so most prepared blocks remain intact. The displayed coefficient is checked below."
+        },
+        {
+          "page": 58,
+          "kind": "Claim 6",
+          "head": "Add a missing pair",
+          "text": "If $x,y$ are still outside, F4 gives two intact identity edges which together with them can be replaced by three rainbow edges on colours $D$.",
+          "say": "Avoid all damaged blocks when choosing $D$. Since the changes total $O(\\eta n)$, far more path choices remain.",
+          "viz": "path"
+        },
+        {
+          "page": 58,
+          "kind": "Proof of Claim 6",
+          "head": "Pay nine colours",
+          "text": "Flip the three blocks indexed by $D$ from twelve rainbow edges to twelve identity edges. Install the three new rainbow edges. The net change is $+10$ identity and $-9$ rainbow.",
+          "say": "The score increases by $10-9=1$. The new edges use three colours just vacated by the blocks.",
+          "viz": "gain"
+        },
+        {
+          "page": 59,
+          "kind": "Claim 7",
+          "head": "Restore a missing colour",
+          "text": "If $r\\lt b$, more than 100 colours remain unused. By F6 with $k=10$, replace eleven intact identity edges by ten rainbow edges, leaving two vertices.",
+          "say": "Choose the ten colours among the unused nonidentity colours. The two newly free vertices are on opposite sides."
+        },
+        {
+          "page": 59,
+          "kind": "Calculation",
+          "head": "Check F6 precisely",
+          "text": "The unused palette has size $100+b-r$. When $r\\lt b$ at least 101 colours are available, and excluding $c_0$ still leaves at least 100. F6 for $k=10$ needs only 50.",
+          "say": "Choose a usable ten rather than prescribing ten in advance. This is the extra flexibility required in the triple-system application.",
+          "viz": "repair"
+        },
+        {
+          "page": 59,
+          "kind": "Proof of Claim 7",
+          "head": "Reinsert the freed vertices",
+          "text": "Apply the previous two-edge and twelve-edge trades to the free pair. Changes total $-11-2+12=-1$ identity and $10+3-12=1$ rainbow.",
+          "say": "All vertices stay covered while $r$ increases by one. This time the score rises without accepting an additional input pair.",
+          "viz": "gain"
+        },
+        {
+          "page": 59,
+          "kind": "Arithmetic check",
+          "head": "Check the change allowance",
+          "text": "Both improvements raise $10s+r$ by one. They can disturb twelve original rainbow edges or thirteen original identity edges.",
+          "say": "The printed allowance $100s+10r$ grows by only ten. Taking $20(10s+r)$ instead covers both counts and still leaves only $O(\\eta n)$ damaged blocks. This is a reading correction."
+        }
+      ]
+    },
+    {
+      "page": 59,
+      "title": "9.4 The supplementary reserve",
+      "summary": "Make a final exchange that leaves two vertices and one colour unused.",
+      "parts": [
+        {
+          "page": 60,
+          "kind": "Lemma 9.5 · W1–W2",
+          "head": "Final hundred-colour request",
+          "text": "Use $\\ell_0+\\ell_1+100$ vertices per side and $\\ell_1$ colours. For any 100 additional colours give $\\ell_0$ identity edges and $\\ell_1+99$ rainbow edges.",
+          "say": "The combined size is one short on each side. The unused colour need not be chosen in advance."
+        },
+        {
+          "page": 60,
+          "kind": "W3",
+          "head": "Sample convertible blocks",
+          "text": "Keep a small random subcollection of F7 blocks, sampling at rate $2/(\\alpha^2\\sqrt n)$. Each request still has at least $\\sqrt n$ suitable choices with high probability.",
+          "say": "Since at least $\\alpha^2n$ choices work beforehand, the expected usable count is at least $2\\sqrt n$. Chernoff beats the polynomial number of requests."
+        },
+        {
+          "page": 60,
+          "kind": "Proof",
+          "head": "Flip one block",
+          "text": "Use a rainbow matching on the selected blocks and identity edges elsewhere. Release 100 colours by flipping one block. On 200 identity edges elsewhere place 199 rainbow edges.",
+          "say": "Use F7 with 99 of the 100 requested colours, omitting $c_0$ if present. This needs 400 vertices. Some printed vertex counts on this page disagree with twice the number of identity edges."
+        },
+        {
+          "page": 60,
+          "kind": "Proof",
+          "head": "Check both balances",
+          "text": "The identity count changes by $100-200=-100$. The rainbow count changes by $199-100=99$.",
+          "say": "The released colours are reused on the repair. Its vertices avoid the selected blocks because only order $\\sqrt n$ blocks were retained but order $n$ repairs are available."
+        }
+      ]
+    },
+    {
+      "page": 60,
+      "title": "9.5 Proof of Theorem 3.5",
+      "summary": "Combine both reserves and pad the remaining counts with ordinary matchings.",
+      "parts": [
+        {
+          "page": 60,
+          "kind": "X1–X2",
+          "head": "Choose a robust sample",
+          "text": "The sampled sets retain addition support and at least $pq_V^2n/4$ edges of each colour inside the vertex set.",
+          "say": "Choose the preliminary support scale large enough to tolerate deletion of $\\alpha n$ ineligible identity edges. Lemma 9.3 budgets the square of its scale, so $2\\alpha$ as printed alone would be insufficient. Lemma 9.2 allows a larger intermediate scale."
+        },
+        {
+          "page": 61,
+          "kind": "X3–X5",
+          "head": "Separate the two constructions",
+          "text": "In the cleaned graph sample a $\\gamma/4$ fraction of the available vertices for the supplement. Divide the palette randomly in half. Each pair of pools retains suitable support.",
+          "say": "The supplement gets at most $\\gamma n/2$ rows. This leaves space to adjust both matching sizes independently."
+        },
+        {
+          "page": 61,
+          "kind": "X6–X9",
+          "head": "Call the two lemmas",
+          "text": "The main reserve uses $\\ell_0+\\ell_1$ rows and $\\ell_1+100$ colours. The supplement uses $\\ell'_0+\\ell'_1+100$ rows and $\\ell'_1$ colours.",
+          "say": "The main reserve produces a list of exactly 100 missing colours. Its palette is disjoint from the supplement’s, making this a valid input there."
+        },
+        {
+          "page": 61,
+          "kind": "Proof of C1",
+          "head": "Pad the reserve",
+          "text": "Add $|T_1|=\\gamma n-\\ell_0-\\ell'_0$ identity edges and $|T_2|=\\gamma n-\\ell_1-\\ell'_1-99$ fresh rainbow edges.",
+          "say": "Summing gives $2\\gamma n+1$ rows and columns and $\\gamma n+1$ available colours. X2 provides ample edges avoiding earlier choices."
+        },
+        {
+          "page": 61,
+          "kind": "Calculation",
+          "head": "Verify one side directly",
+          "text": "The row count is $(\\ell_0+\\ell_1)+(\\ell'_0+\\ell'_1+100)+(\\gamma n-\\ell_0-\\ell'_0)+(\\gamma n-\\ell_1-\\ell'_1-99)=2\\gamma n+1$.",
+          "say": "All four variable contributions cancel. The difference between the constants 100 and 99 leaves the single extra row."
+        },
+        {
+          "page": 61,
+          "kind": "Proof of C2",
+          "head": "Count temporary pairs",
+          "text": "With $a$ input pairs and $b$ input colours the identity count becomes $\\ell_0+a-b+\\ell'_0+|T_1|=\\gamma n+a-b$.",
+          "say": "All these edges lie inside the reserve and were chosen after ineligible edges were removed. Their endpoints can therefore be handed to absorption."
+        },
+        {
+          "page": 62,
+          "kind": "Proof of C2",
+          "head": "Count permanent edges",
+          "text": "The rainbow count is $\\ell_1+b+\\ell'_1+99+|T_2|=\\gamma n+b$.",
+          "say": "Exactly one available colour remains. The total count including temporary edges is $2\\gamma n+a$, leaving the required two spare vertices."
+        }
+      ]
+    },
+    {
+      "page": 62,
+      "title": "9.6 Proof of Theorem 3.6",
+      "summary": "With 100 surplus colours the main reserve already supplies precisely the desired loss.",
+      "parts": [
+        {
+          "page": 62,
+          "kind": "Y1–Y2",
+          "head": "Skip the supplement",
+          "text": "Take the main reserve with $\\ell_i\\le\\gamma n/2$. Its output sizes for inputs $a,b$ are $\\ell_0+a-b$ and $\\ell_1+b$.",
+          "say": "There are no spare vertices here. The cost of that convenience is the 100 unused colours."
+        },
+        {
+          "page": 62,
+          "kind": "Proof of D1",
+          "head": "Pad both parts",
+          "text": "Add $\\gamma n-\\ell_0$ identity edges and $\\gamma n-\\ell_1$ fresh rainbow edges. The resulting reserve has $2\\gamma n$ vertices per side and $\\gamma n+100$ colours.",
+          "say": "The main palette includes 100 unused slots even before padding. Keep the added rainbow colours disjoint from all of it."
+        },
+        {
+          "page": 62,
+          "kind": "Equation (22) · D2",
+          "head": "Conclude the variant",
+          "text": "$$|M_{\\rm id}|=\\gamma n+a-b,\\qquad |M_{\\rm rb}|=\\gamma n+b.$$",
+          "say": "Together they cover every one of the $2\\gamma n+a$ available pairs. The permanent matching uses all but 100 colours, exactly what Theorem 3.2 can afford."
+        }
+      ]
+    },
+    {
+      "page": 63,
+      "title": "10. Theorem 1.6 for Steiner triples",
+      "summary": "To use Theorem 3.1 Montgomery checks the seven graph properties after randomly assigning roles to points.",
+      "parts": [
+        {
+          "page": 63,
+          "kind": "Reduction",
+          "head": "Assign three roles",
+          "text": "For $n=3m$ assign each point to $A,B,C$ independently with equal probabilities. A triple across the parts contributes an $A,B$ edge coloured by its $C$ point.",
+          "say": "Every pair determines exactly one third point, so edge colours are well defined and proper. A rainbow matching lifts to disjoint triples. For $n\\equiv1\\pmod6$ first set one point aside.",
+          "viz": "steiner"
+        },
+        {
+          "page": 63,
+          "kind": "F1–F2",
+          "head": "Keep exact balance possible",
+          "text": "Equal sizes have probability at least $n^{-3}$. Typicality at density $1/3$ fails with probability $o(n^{-3})$ for $\\varepsilon\\ge n^{-1/8}$ in the range used.",
+          "say": "To overlap a rare balanced event, mere high probability for the other properties would be too weak. Their combined failure probability must be smaller than the probability of balance."
+        },
+        {
+          "page": 63,
+          "kind": "F3 · Figure 9",
+          "head": "Build paired squares in the triple system",
+          "text": "Fix triples $x_1x_2c,y_1y_2c$. Choosing $d_1$ forces $x_3,y_3$. Choosing $d_2$ then forces $x_4,y_4$ and the two closing colours $d_3,d_4$.",
+          "say": "Each choice uses the rule that a pair determines its third point. Allow $d_3=d_4$, which simply means the closing colours agree.",
+          "viz": "edge"
+        },
+        {
+          "page": 63,
+          "kind": "Counting",
+          "head": "Control accidental equalities",
+          "text": "There are at least $n/2$ choices at each of two stages before excluding $x_4=d_4$ or $y_4=d_3$. With the first triple fixed, $x_4,y_4,d_4$ determine the configuration.",
+          "say": "The collision $x_4=d_4$ removes one free variable, so at most $n^2$ configurations across all second triples have it. The other collision is symmetric."
+        },
+        {
+          "page": 64,
+          "kind": "Proof of F3",
+          "head": "Concentrate simultaneous choices",
+          "text": "Apart from at most $\\sqrt n$ partners, at least $n^2/8$ configurations remain. Each passes the role test with probability at least $3^{-8}$.",
+          "say": "One changed point affects at most $8n$ choices. Bounded differences gives failure $o(n^{-6})$ per input. A union bound over the order $n^3$ inputs suffices."
+        },
+        {
+          "page": 64,
+          "kind": "Figure 10 · Equation (23)",
+          "head": "Construct a five-edge path",
+          "text": "For $u,v,c_0$ choose $x_1,x_4$. The resulting triples are $ux_1d_1$, $x_1x_2c_0$, $x_2x_3d_2$, $x_3x_4c_0$ and $x_4vd_3$.",
+          "say": "At least $n^2/4$ preliminary choices exist. At most $n$ give $d_2=d_3$, since those two labels together determine the sequence.",
+          "viz": "path"
+        },
+        {
+          "page": 64,
+          "kind": "F4 · Equation (24)",
+          "head": "Make independent trials",
+          "text": "Each point lies in at most $7n$ choices. Avoiding up to $n/100$ points still permits a new path. Greedily prepare $n/800$ disjoint private lists.",
+          "say": "The four private endpoints and three colour points need seven correct roles. Their lists are disjoint, so use Chernoff with success probability $3^{-7}$."
+        },
+        {
+          "page": 64,
+          "kind": "F5",
+          "head": "Prepare the longer trial",
+          "text": "For a prescribed pair $c_0,d$ seek a cycle with eight endpoints and three additional colours, all private.",
+          "say": "Compared with the path construction, one more free endpoint will give a cubic supply of candidates."
+        },
+        {
+          "page": 65,
+          "kind": "Figure 11 · Equation (25)",
+          "head": "Build the eight-cycle",
+          "text": "Choose $x_1,x_3,x_5$ in succession. The triple rules determine the other points with alternating colours $d,c_0,d_1,c_0,d_2,c_0,d_3,c_0$.",
+          "say": "Each stage leaves at least $n/2$ choices. At most $n^2$ candidates have $d_2=d_3$, leaving at least $n^3/16$ clean cycles for large $n$.",
+          "viz": "cycle"
+        },
+        {
+          "page": 65,
+          "kind": "F5 · Equation (26)",
+          "head": "Make the cycles disjoint",
+          "text": "A forbidden set $W$ spoils at most $11|W|n^2$ choices. Greedily select $n/10^5$ disjoint private lists of eleven points.",
+          "say": "Each passes with probability $3^{-11}$. Alternating the two halves of the cycle gives the required two matchings."
+        },
+        {
+          "page": 65,
+          "kind": "Counting",
+          "head": "Why the power eleven?",
+          "text": "The prescribed $c_0$ and $d$ are fixed outside each trial. The eight endpoint roles and three additional colour roles are specified inside the trial.",
+          "say": "Four endpoints must be rows, four must be columns and three must be colours. Each independent assignment has probability one third, giving $3^{-11}$."
+        },
+        {
+          "page": 65,
+          "kind": "F6 · Equation (27)",
+          "head": "Use flexible colours",
+          "text": "For $k\\le20$ take $5k$ offered colours. Grow $x_0,y_0,\\ldots,x_k,y_k$ with triples $x_i y_i c_0$ and $y_{i-1}x_i d_i$.",
+          "say": "Each new $d_i$ determines both new endpoints. Avoid already used colours and choices that revisit old endpoints. The factor five gives room to do both.",
+          "viz": "repair"
+        },
+        {
+          "page": 66,
+          "kind": "Figure 12",
+          "head": "Extract separate walks",
+          "text": "The colour order and any one endpoint determine the walk. At most $(5k)^k(2k+2)|W\\cup\\bar C|$ choices hit a forbidden set or a colour point.",
+          "say": "For bounded $k$ this leaves many walks avoiding a small forbidden set. Use equation (27) for the direction of each link. The adjacent proof uses this drawing for F6."
+        },
+        {
+          "page": 66,
+          "kind": "Proof of F6",
+          "head": "Test the roles",
+          "text": "Use $n/10^{52}$ disjoint lists of endpoints. Each has the desired roles with probability $3^{-(2k+2)}$.",
+          "say": "Once the offered points are colours, only the endpoints must land in the correct parts. Sum failure probabilities over lists of at most 100 colours."
+        },
+        {
+          "page": 66,
+          "kind": "F7",
+          "head": "Choose many convertible blocks",
+          "text": "Set $k=100$, $r=n/10^8$. Build disjoint lists of $k$ pairs $v_j,w_j$ joined by $c_0$, with connecting colours $d_j$ from $w_j$ to $v_{j+1}$, closing back to $v_1$.",
+          "say": "Choose the next point at random excluding previously occupied points and forced collisions. The first $k-1$ connector labels determine those choices once the starting point is fixed."
+        },
+        {
+          "page": 66,
+          "kind": "Property Z",
+          "head": "Require compatible repairs",
+          "text": "For every request of at most $k$ colours, seek at least $r/2$ compatible blocks before partitioning. Each should admit many disjoint alternating lists.",
+          "say": "The intended argument has two random stages. First ensure that different requests can be interleaved with the block colours, then assign all points to roles."
+        },
+        {
+          "page": 66,
+          "kind": "Estimate check",
+          "head": "Distinguish the two scales",
+          "text": "F7 asks for $\\alpha^2m$ suitable blocks and $\\alpha m$ repairs per block in a graph with side size $m$. The sampling paragraph uses the powers in the opposite order.",
+          "say": "The smaller requirement cannot replace the larger one without a separate estimate. Check the numerical constants against Definition 3.11 when following this step."
+        },
+        {
+          "page": 66,
+          "kind": "Numerical check",
+          "head": "Check a single orientation",
+          "text": "For $p=1/3$, $\\alpha=3^{-12}10^{-100}$. One specified assignment on 300 private points has probability $3^{-300}$, smaller than $\\alpha$ but larger than $\\alpha^2$.",
+          "say": "Thus the expected number in $n/10^8$ such trials clears the smaller scale for large $n$ but cannot by itself justify the larger one. This flags an estimate in the displayed sampling argument. The theorem itself is a separate question."
+        },
+        {
+          "page": 67,
+          "kind": "Figure 13 · Equation (28)",
+          "head": "Interleave a difficult request",
+          "text": "For requested colours $c_1,\\ldots,c_k$, make a four-point segment with colours $c_0,c_i,c_0$ for each $i$. Join consecutive segments by $d_i$.",
+          "say": "The inserted connectors separate the prescribed colours. The diagram gives $k-1$ connectors and $k$ requested colours, hence $2k-1$ nonidentity edges in this path.",
+          "viz": "interleave"
+        },
+        {
+          "page": 67,
+          "kind": "Count check",
+          "head": "Compare the path and the request",
+          "text": "For $k=100$ the illustrated path has 400 vertices. Its two alternate matchings have 200 and 199 edges. The larger version of F7 with a full 100-colour request specifies 402 vertices.",
+          "say": "The 199-edge choice fits the final operation that omits one colour in Lemma 9.5. Showing the stronger condition exactly as stated needs an additional justification.",
+          "viz": "interleave"
+        },
+        {
+          "page": 67,
+          "kind": "Claim 8",
+          "head": "Most connector lists work",
+          "text": "Let $L$ contain lists of $k-1$ connector colours admitting at least $\\lambda n$ starts, $\\lambda=10^{-3}$. The claim gives $|L|\\ge0.99n^{k-1}$.",
+          "say": "Even with previous choices excluded, the probability of any one specified list is at most $(n-100kr)^{-(k-1)}$. The small exceptional fraction thus gives conditional success probability at least $3/4$."
+        },
+        {
+          "page": 67,
+          "kind": "Application",
+          "head": "Use Azuma across blocks",
+          "text": "With high probability at least half the $r$ lists work for each request. Thin the available starts so their walks have disjoint endpoints.",
+          "say": "For fixed connectors, a specified position and point determine a whole walk. Each selected walk therefore conflicts with only a bounded number of others."
+        },
+        {
+          "page": 67,
+          "kind": "Proof of Claim 8",
+          "head": "Count by starts first",
+          "text": "For each segment at most six starting choices fail locally. Each earlier segment rules out at most sixteen more. Thus $|R|\\ge\\prod_{i=1}^k(n-6-16(i-1))\\ge(n-16k)^k$.",
+          "say": "A segment contains four vertices. For each of four old vertices, choose which of the four new positions would coincide. That gives the factor sixteen."
+        },
+        {
+          "page": 67,
+          "kind": "Proof of Claim 8",
+          "head": "Count by connectors next",
+          "text": "Each arrangement determines a connector list. The proof compares its count to $|L|n+(n^{k-1}-|L|)\\lambda n$.",
+          "say": "A good list has at most $n$ starts. A valid list outside $L$ has fewer than $\\lambda n$. Lists with a repeated or forbidden connector require a separate collision allowance of lower order for fixed $k$."
+        },
+        {
+          "page": 68,
+          "kind": "Conclusion of Claim 8",
+          "head": "Rearrange the counts",
+          "text": "The displayed ratio $((n-16k)^k-\\lambda n^k)/((1-\\lambda)n)$ approaches $n^{k-1}$ in relative terms.",
+          "say": "Divide by $n^{k-1}$. For fixed $k$, $(1-16k/n)^k$ tends to one, so a fixed loss of one per cent is eventually affordable."
+        },
+        {
+          "page": 68,
+          "kind": "Theorem 1.6",
+          "head": "Read the final implication",
+          "text": "With all seven properties in hand, Theorem 3.1 gives $m-1$ disjoint triples. This leaves three points when $n=3m$ and four when one point was set aside.",
+          "say": "The conclusion follows from that graph hypothesis. The printed F7 discussion needs care about the connector count and the two sampling scales. The walkthrough describes the preprint’s argument without certifying those details."
+        }
+      ]
+    },
+    {
+      "page": 68,
+      "title": "11. Final remarks",
+      "summary": "Montgomery separates the proved matching bound from several proposed extensions.",
+      "parts": [
+        {
+          "page": 68,
+          "kind": "Variation",
+          "head": "Delete one vertex in advance",
+          "text": "Best, Pula and Wanless ask for $n-1$ rainbow edges in a proper $K_{n,n-1}$. The sketch adapts the final alternating path to start at a specified unmatched vertex.",
+          "say": "Drop another four-colour block and restore all but one of those colours. The terminal freedom becomes one spare vertex and one spare colour."
+        },
+        {
+          "page": 68,
+          "kind": "Counting",
+          "head": "How many near-transversals?",
+          "text": "For suitable group tables the asymptotic full count is $(e^{-1/2}+o(1))|G_{\\rm ab}|(n!)^2/n^n$. The author suggests $\\exp(\\Theta(n\\log n))$ near-transversals in arbitrary squares.",
+          "say": "The first count is a cited theorem. The second is a proposed use of the many choices in the nibble. It is not established by the existence proof here."
+        },
+        {
+          "page": 68,
+          "kind": "Odd order",
+          "head": "Why the last edge is harder",
+          "text": "A perfect answer loses the freedom to carry a residual sum in two spare vertices. The paper suggests that a more precise structural description may be needed.",
+          "say": "Having a near-transversal does not guarantee a usable last intersection. Try filling the final gap in the four-symbol illustration to see the type of obstruction.",
+          "viz": "example"
+        },
+        {
+          "page": 69,
+          "kind": "Typical squares",
+          "head": "Compare with a random instance",
+          "text": "Kwan proved abundance of full transversals in typical Latin squares. Eberhard, Manners and Mrazović give the typical asymptotic $(e^{-1/2}+o(1))(n!)^2/n^n$.",
+          "say": "Almost every square can have many solutions even if a small exceptional family has none. A universal theorem must handle that family too."
+        },
+        {
+          "page": 69,
+          "kind": "Related question",
+          "head": "Rainbow paths",
+          "text": "Andersen asks for length $n-2$ in a properly coloured complete graph. The paper cites the guarantee $n-O(\\sqrt n\\log n)$.",
+          "say": "Edges in a path must connect in order. The freedom to move independent pairs around in a matching has no immediate counterpart for paths. This comparison reflects the preprint’s date."
+        }
+      ]
+    },
+    {
+      "page": 69,
+      "title": "References",
+      "summary": "The bibliography links the problem’s history to the matching, expansion and probability tools in the proof.",
+      "parts": [
+        {
+          "page": 69,
+          "kind": "References 1–4",
+          "head": "Arrays and coloured graphs",
+          "text": "[1] Akbari–Alipour on transversals. [2] Alon–Asodi on delay colouring. [3] Alon–Kim–Spencer on hypergraph matching. [4] Alon–Pokrovskiy–Sudakov on rainbow cycles.",
+          "say": "The first and third belong with the two opening problems. The delay and cycle references return in the final remarks."
+        },
+        {
+          "page": 69,
+          "kind": "References 5–10",
+          "head": "Formulations and comparisons",
+          "text": "[5–6] Andersen on coloured circuits and Latin-square history. [7] Balogh–Molla and [8] Benford–Bowtell–Montgomery on cycles. [9] Best–Pula–Wanless on arrays. [10] Best–Wanless on Ryser’s wording.",
+          "say": "The attribution in Conjecture 1.1 combines several historical formulations. Reference 8 was listed as work in preparation."
+        },
+        {
+          "page": 69,
+          "kind": "References 11–15",
+          "head": "Earlier constructions",
+          "text": "[11] Bowtell–Keevash on queens. [12] Brouwer on Steiner systems. [13] Brouwer–de Vries–Wieringa on partial transversals. [14] Brualdi–Ryser on matrices. [15] Bryant–Horsley on triple systems.",
+          "say": "Reference 11 provides a related zero-sum idea. The next four trace bounds, formulations and extremal examples."
+        },
+        {
+          "page": 70,
+          "kind": "References 16–20",
+          "head": "Extremal and typical counts",
+          "text": "[16] Bryant–Horsley and [17] Colbourn–Rosa on designs. [18] Drake on Latin squares. [19–20] Eberhard–Manners–Mrazović on group tables and quasirandom squares.",
+          "say": "The abelianisation factor in §11 distinguishes the structured count in [19] from the typical count in [20]."
+        },
+        {
+          "page": 70,
+          "kind": "References 21–26",
+          "head": "Origins of the methods",
+          "text": "[21] Erdős–Gyárfás–Pyber on coverings. [22] Euler on squares. [23] Evans on sporadic groups. [24] Frankl–Rödl on coverings. [25] Georgakopoulos on delay colouring. [26] Hall–Paige on complete mappings.",
+          "say": "The complete-mapping condition is the group-theoretic form of a transversal. The covering papers provide background for absorption and the nibble."
+        },
+        {
+          "page": 70,
+          "kind": "References 27–30",
+          "head": "Technical background",
+          "text": "[27] Haslegrave–Kim–Liu on sparse minors. [28] Hatami–Shor on partial transversals. [29] Janson–Łuczak–Ruciński on random graphs. [30] Kang–Kelly–Kühn–Methuku–Osthus on nibble methods.",
+          "say": "Look to [29] for the probability inequalities and [30] for the wider approximation method."
+        },
+        {
+          "page": 70,
+          "kind": "References 31–37",
+          "head": "Inputs to the proof",
+          "text": "[31] Keevash on designs. [32] Keevash–Pokrovskiy–Sudakov–Yepremyan on Ryser. [33] Keevash–Yepremyan on symbol counts. [34] Kirkman on triples. [35] Koksma on partial transversals. [36–37] Komlós–Szemerédi on topological cliques.",
+          "say": "Reference 32 supplies the earlier deficit bound and the triple-system reduction. The final pair motivates robust expansion."
+        },
+        {
+          "page": 71,
+          "kind": "References 38–42",
+          "head": "Examples and expansion",
+          "text": "[38] Krivelevich on triangle factors. [39] Kwan on typical systems. [40] Letzter on sublinear expansion. [41] Lindner–Phelps on partial parallel classes. [42] Maillet on Latin squares.",
+          "say": "A parallel class is a matching that partitions the points. Maillet’s blocked square illustrates why perfection can fail elsewhere.",
+          "viz": "blocks"
+        },
+        {
+          "page": 71,
+          "kind": "References 43–48",
+          "head": "Matching tools",
+          "text": "[43–44] Montgomery on spanning trees and transversals. [45–46] Montgomery–Pokrovskiy–Sudakov on rainbow decompositions and Ringel. [47] Müyesser–Pokrovskiy on Hall–Paige. [48] Pokrovskiy on rainbow subgraphs.",
+          "say": "The template in Lemma 2.1 comes from [43]. The near-perfect matching input and the random-core technique use [45–46]."
+        },
+        {
+          "page": 71,
+          "kind": "References 49–53",
+          "head": "Three strands of the argument",
+          "text": "[49] Rödl on packing. [50] Rödl–Ruciński–Szemerédi on triples. [51] Ryser on combinatorics. [52] Shor on partial transversals. [53] Stein on generalisations.",
+          "say": "The first two references underpin the approximate and exact stages. The last three concern the original question and its intermediate bounds."
+        },
+        {
+          "page": 71,
+          "kind": "References 54–57",
+          "head": "Return to the starting point",
+          "text": "[54] Wang on Latin squares. [55] Wanless’s transversal survey. [56] Wilcox on Hall–Paige. [57] Woolbright on the square-root bound.",
+          "say": "To compare the paper with earlier guarantees, return to Theorem 1.2 and track the number of missing rows. The target reached here is one for sufficiently large orders."
         }
       ]
     }
   ],
-  "related": [
-    [
-      "Full text (PDF)",
-      "https://arxiv.org/pdf/2310.19779"
-    ]
-  ]
+  "redirect": {
+    "s1-1": "r1-1",
+    "s2-1": "r1-1"
+  }
 }

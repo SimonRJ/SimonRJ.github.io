@@ -3,166 +3,512 @@
   "by": "Robin Houston · arXiv preprint · 2014",
   "href": "https://arxiv.org/abs/1408.5108",
   "intro": "How can a single digit overturn a conjecture? Houston turns the order of overlapping words into a travelling salesman problem. A route through 720 permutations beats the proposed six-symbol minimum by one digit.",
-  "scope": "Build an overlap route and see why 872 digits refuted the factorial formula",
+  "scope": "Construct the route, inspect the overlaps and test the six-symbol word.",
   "gloss": [
+    [
+      "F_n",
+      "The sum of the factorials from one through n.",
+      "r2-2"
+    ],
     [
       "n",
       "Number of different symbols.",
-      "s1-1"
+      "r1-1"
     ],
     [
       "n!",
       "Number of ways to arrange n different symbols, each used once.",
-      "s1-3"
+      "r1-1"
     ],
     [
       "S(n)",
       "Minimum possible length of a superpermutation on n symbols.",
-      "s4-4"
+      "r2-1"
     ],
     [
       "s,t",
       "Two successive permutations along a route.",
-      "s2-1"
+      "r4-3"
     ],
     [
       "w(s,t)",
       "Number of new symbols needed to append t after s with maximum overlap.",
-      "s2-1"
+      "r4-3"
     ],
     [
       "o",
       "The chosen starting permutation, in increasing order.",
-      "s3-1"
+      "r4-8"
     ]
   ],
+  "related": [],
+  "pdf": "https://arxiv.org/pdf/1408.5108",
+  "edition": "arXiv 1408.5108v1",
+  "pages": 5,
   "sections": [
     {
-      "title": "The old prediction",
-      "ref": "§1 · pp. 1–2",
-      "summary": "A neat construction gives a candidate length for every alphabet size. The question is whether another construction can ever do better.",
+      "page": 1,
+      "title": "Abstract",
+      "summary": "Houston gives a string that anyone can check, even if they cannot repeat the search that found it.",
       "parts": [
         {
+          "page": 1,
           "kind": "Definition",
-          "text": "A superpermutation contains every ordering of the $n$ symbols as a consecutive block somewhere in the word.",
-          "head": "Read through a moving window",
-          "say": "Slide a window of width three along $123121321$. It shows $123,231,312,121,213,132,321$. The window $121$ repeats a digit, but the other six are exactly the six possible orders.",
-          "why": "Overlapping windows let nine written digits do the work of eighteen."
+          "head": "Every order inside one word",
+          "text": "A superpermutation on $n$ symbols contains each of the $n!$ distinct orders in a window of $n$ consecutive positions.",
+          "say": "In 1231 the first window of width three is 123 and the second is 231. You may slide the window, but you cannot skip the middle digit.",
+          "viz": "windows"
         },
         {
-          "kind": "Construction",
-          "text": "Start with the orders of $n-1$ symbols as they first appear. Attach the new symbol to each order and cycle the resulting block through its $n$ rotations.",
-          "head": "From two symbols to three",
-          "say": "The word $121$ contains $12$ then $21$. Add 3 to get $123$ and $213$. Rotating the first gives $123,231,312$, and rotating the second gives $213,132,321$.",
-          "why": "Any ordering can be rotated until the new symbol comes last. Removing it identifies the unique shorter ordering that generated this group."
+          "page": 1,
+          "kind": "Claim",
+          "head": "How short can it be?",
+          "text": "The proposed minimum $F_n=\\sum_{i=1}^n i!$ agrees with the answers through five symbols. Houston exhibits a six-symbol word shorter than $F_6$.",
+          "say": "A proposed minimum makes two promises. Some word reaches that length, and no word beats it. A single shorter word breaks the second promise.",
+          "viz": "growth"
         },
         {
-          "kind": "Formula",
-          "text": "Joining successive blocks at their overlaps yields the familiar construction of length $$1!+2!+\\cdots+n!.$$",
-          "head": "Why a construction is only an upper bound",
-          "say": "For six symbols the sum is $1+2+6+24+120+720=873$. This proves that 873 digits are enough. To prove they are necessary one would have to rule out every shorter word.",
-          "why": "Ashlock and Tillotson conjectured this sum was minimal. A single shorter example would refute the claim."
-        }
-      ]
-    },
-    {
-      "title": "Put a price on a move",
-      "ref": "§2 · p. 2",
-      "summary": "Represent each permutation by a city. The price of travelling between two cities is the extra number of symbols required to write the second ordering after the first.",
-      "parts": [
-        {
-          "kind": "Definition",
-          "text": "If the longest suffix of $s$ that matches a prefix of $t$ has length $b$, set $w(s,t)=n-b$.",
-          "head": "Reuse the end of the word",
-          "say": "For $123$ followed by $231$, the shared part is $23$. Append just $1$ to form $1231$. In reverse, $231$ ends in $1$ so appending $23$ creates $23123$. The costs are 1 and 2.",
-          "why": "The direction matters. A distance table that forces the two costs to be equal would describe a different problem.",
-          "viz": true
-        },
-        {
-          "kind": "Formula",
-          "text": "For a route visiting all $n!$ permutations exactly once, the resulting word has length $$n+\\sum_{i=1}^{n!-1} w(s_i,s_{i+1}).$$",
-          "head": "Pay for the first block in full",
-          "say": "The first permutation costs $n$ digits. After that every move appends the part of the next permutation missing from the overlap. All previously written blocks stay in place.",
-          "why": "A route through all the vertices, called a Hamiltonian path, gives a valid superpermutation. The displayed sum counts its digits exactly."
-        },
-        {
-          "kind": "Proof step",
-          "text": "Conversely, take any superpermutation and visit its permutations in the order of their first appearances. Each move costs at most the gap between the two starting positions.",
-          "head": "Why this search loses no optimum",
-          "say": "If two starts are $d$ positions apart with $d\\lt n$, the blocks already share $n-d$ positions. Their cheapest join costs at most $d$. If $d\\geq n$, even appending the entire next block costs at most $d$.",
-          "why": "Adding the gaps telescopes to the distance between the first and last starts. With the initial $n$ digits this cannot exceed the original word length. The best route and the shortest word therefore agree."
-        }
-      ]
-    },
-    {
-      "title": "Ask for a round trip",
-      "ref": "§2 · pp. 2–3",
-      "summary": "Travelling salesman software typically asks for a circuit. Houston changes the return price so the solver can search for a path using that interface.",
-      "parts": [
-        {
-          "kind": "Reduction",
-          "text": "Relabel the symbols so that the first permutation is $o=12\\ldots n$. Give every edge entering $o$ a cost of zero.",
-          "head": "Make the return journey free",
-          "say": "A circuit can be read starting at $o$. It enters $o$ only once, on the return from its last city. Deleting that free edge leaves exactly the desired path. Relabelling preserves all overlaps because equal symbols stay equal.",
-          "why": "A solver can now minimise a circuit cost without charging for a final block that the word does not need."
-        },
-        {
-          "kind": "Example",
-          "text": "For three symbols the path $123,231,312,213,132,321$ has move costs $1,1,2,1,1$. Its total word length is $3+6=9$.",
-          "head": "Can you keep every move cheap?",
-          "say": "The first two moves are rotations. Another one-digit move from $312$ would return to $123$. To reach a new order the route has to pay more. In the example, $312$ and $213$ share only the digit 2.",
-          "why": "Try different routes in the explorer. Fixing $123$ leaves just $5!=120$ possible orders of the other five cities, so the explorer can check them all.",
-          "viz": true
-        },
-        {
+          "page": 1,
           "kind": "Method",
-          "text": "The exact solver Concorde confirmed the five-symbol minimum of 153. The six-symbol search instead found a useful route with the heuristic solver LKH.",
-          "head": "Two different jobs for software",
-          "say": "Concorde can certify that a tour is optimal. Houston converted the directed costs to a larger symmetric instance for that solver. LKH could search the original directed instance directly and return promising tours.",
-          "why": "The six-symbol question only needed a route beating 873 to disprove the proposed formula."
+          "head": "A search with direction",
+          "text": "A heuristic for the asymmetric travelling salesman problem produced the counterexample.",
+          "say": "Buying the transition from one permutation to another costs extra characters. Reversing the trip can change that price.",
+          "viz": "prices"
         }
       ]
     },
     {
-      "title": "One digit saved",
-      "ref": "§§2–5 · pp. 3–4",
-      "summary": "Once the search has found a candidate, its success can be checked without reproducing the search. The lower bound is a separate mathematical task.",
+      "page": 1,
+      "title": "1. The minimal superpermutation problem",
+      "summary": "Start with a construction that always works. The distinction between producing a short word and proving it shortest drives the whole paper.",
       "parts": [
         {
+          "page": 1,
+          "kind": "Notation",
+          "head": "Name the symbols",
+          "text": "Use the alphabet $1,\\ldots,n$. Denote the least possible length by $S(n)$.",
+          "say": "Any bijective renaming preserves all the overlapping windows. This will let us prescribe the starting order later."
+        },
+        {
+          "page": 1,
+          "kind": "Conjecture",
+          "head": "The Ashlock–Tillotson bound",
+          "text": "Ashlock and Tillotson [3] constructed words giving $S(n)\\le F_n$ and conjectured equality.",
+          "say": "There are $n$ choices for the first symbol, then $n-1$ for the second, and so on. That product counts the windows needed. The sum of factorials measures the cost of one way of packing them.",
+          "viz": "growth"
+        },
+        {
+          "page": 1,
+          "kind": "Construction",
+          "head": "Insert the next symbol",
+          "text": "Given a superpermutation of length $k$ on $n-1$ symbols, the recursive procedure achieves length at most $k+n!$.",
+          "say": "Each old order generates a block of $n$ rotations. We can insert that block at a cost of $n$ new symbols and do this for all $(n-1)!$ old orders.",
+          "viz": "rotate"
+        },
+        {
+          "page": 1,
+          "kind": "Examples",
+          "head": "The first palindromes",
+          "text": "Starting from 1, the next two words are 121 and 123121321. At four symbols we get 123412314231243121342132413214321.",
+          "say": "Read the four-symbol word backwards. The same pattern returns. This symmetry is a feature of this construction, with no requirement that an optimal word have it."
+        },
+        {
+          "page": 1,
+          "kind": "Examples",
+          "head": "From one letter to five",
+          "text": "{{Symbols|New symbols|Total length;;1|1|1;;2|2|3;;3|6|9;;4|24|33;;5|120|153}}",
+          "say": "For the five-symbol palindrome printed on page 1, expand all 24 four-symbol orders. The first block is 123451234. The last block reads in reverse.",
+          "viz": "growWord"
+        },
+        {
+          "page": 1,
+          "kind": "Construction",
+          "head": "Order by first sighting",
+          "text": "Read the old word from left to right and list the $(n-1)!$ different permutations in the order in which they first occur.",
+          "say": "Later copies of an order give no new task. For example, the repeated 12 in 1212 would not earn a second block."
+        },
+        {
+          "page": 1,
+          "kind": "Construction",
+          "head": "Rotate a block",
+          "text": "For each old order $s$, append the new symbol $n$ and rotate $sn$ to the left one place at a time, stopping after the rotation $ns$.",
+          "say": "For $s=12$, the rotations 123, 231 and 312 put 3 in each of the three possible positions. Their shortest consecutive realisation in that order is 12312.",
+          "viz": "rotate"
+        },
+        {
+          "page": 1,
+          "kind": "Proof",
+          "head": "Why no order is missed",
+          "text": "Every $n$-permutation belongs to exactly one of these rotation classes. Rotate it until $n$ comes last and then erase $n$ to recover $s$.",
+          "say": "For 132, moving the first two symbols to the end gives 213. Removing 3 identifies the old order 21. This reverse recipe gives a unique class."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": "1. Joining the blocks and the small cases",
+      "summary": "The example on page 2 shows what is saved by overlaps. The record of small cases explains why the formula looked plausible.",
+      "parts": [
+        {
+          "page": 2,
+          "kind": "Construction",
+          "head": "Share the common ends",
+          "text": "Consecutive rotations overlap in $n-1$ symbols. The entire block has the form $sns$, beginning and ending with the same old order.",
+          "say": "The first $s$ is already present. Insert $ns$ immediately after it. Every later old occurrence that overlapped this copy can now overlap the new copy instead. Each insertion costs $n$, so the added length is $n(n-1)!=n!$.",
+          "viz": "rotate"
+        },
+        {
+          "page": 2,
+          "kind": "Example",
+          "head": "The two blocks from 121",
+          "text": "The old orders are 12 and 21. Their new lists are $(123,231,312)$ and $(213,132,321)$.",
+          "say": "The two lists use different cyclic orders of the original digits about the new digit 3. Together they account for all $3!=6$ orders.",
+          "viz": "windows"
+        },
+        {
+          "page": 2,
+          "kind": "Example",
+          "head": "Pay for five joins",
+          "text": "The blocks 12312 and 21321 share a 2 at the join, giving 123121321.",
+          "say": "The prices are $1,1,2,1,1$. The first word already costs three, so the total is $3+6=9$. You can try arranging the six windows in a different order.",
+          "viz": "example"
+        },
+        {
+          "page": 2,
+          "kind": "Enumeration",
+          "head": "A small unique optimum",
+          "text": "For $n\\le4$, exhaustive enumeration gives the recursive length and just one shortest word up to renaming symbols.",
+          "say": "Fix the first window to 123 when $n=3$. This removes the six equivalent choices of an alphabet order. Five remaining windows can be ordered in $5!=120$ ways.",
+          "viz": "example"
+        },
+        {
+          "page": 2,
           "kind": "Result",
-          "text": "On run 9,228, LKH returned a circuit of weight 866. Adding the initial six digits gives $6+866=872$.",
-          "head": "What the route proves",
-          "say": "The six-symbol graph has $6!=720$ vertices. The 872-digit word printed in §3 contains all 720 permutations. Since 872 is less than 873, the proposed universal minimum is false.",
-          "why": "The solver’s randomness affects how the word was found. The word itself is a concrete witness anyone can check."
+          "head": "Length and uniqueness separate",
+          "text": "Johnston [7] showed that for every $n\\ge5$ the factorial sum is attained by inequivalent words.",
+          "say": "Finding a different word of the same length settles uniqueness at that length. The lower bound still requires its own proof."
         },
         {
-          "kind": "Check",
-          "text": "A verification scans all $872-6+1=867$ length-six windows, discards any with repeated symbols and counts the distinct remaining permutations.",
-          "head": "A short independent check",
-          "say": "Put each valid window into a set. Seeing the same order twice still gives only one entry. The set must end with 720 entries, because those are all the possible orderings of the six digits.",
-          "why": "The paper includes an analysis script among its ancillary files. This simple test also works on a word supplied by any other search method."
+          "page": 2,
+          "kind": "Enumeration",
+          "head": "Eight ways to reach 153",
+          "text": "Chaffin’s exhaustive search [1, 8] found eight normalised five-symbol words of length 153 and excluded every shorter word.",
+          "say": "Here both questions are answered. The symmetry of the standard palindrome is no longer a guide to all the shortest solutions."
         },
         {
-          "kind": "Consequence",
-          "text": "The recursive construction can start with the shorter word. It gives a length of at most $872+7!=5912$ for seven symbols, and the saving persists for every larger alphabet.",
-          "head": "Carry the saving forward",
-          "say": "The old seven-symbol sum is 5913. Both constructions can pay the same additional factorial at the next step, so a one-digit improvement propagates. Further improvements can come from other constructions.",
-          "why": "The inequality refutes the factorial prediction for every $n\\geq6$. It does not determine the minimum for those larger alphabets."
+          "page": 2,
+          "kind": "Historical scope",
+          "head": "The state of play in 2014",
+          "text": "Houston left the precise minimum for $n\\ge6$ unresolved in this paper, while proving $S(n)\\lt F_n$ throughout that range.",
+          "say": "An upper bound comes from a construction. The matching six-symbol lower bound linked on the problem page is later work."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": "2. The travelling salesman problem",
+      "summary": "The reduction works in both directions. A route writes a word, and the first appearances in a word give a route.",
+      "parts": [
+        {
+          "page": 2,
+          "kind": "Definition",
+          "head": "Paths and circuits",
+          "text": "A Hamiltonian path visits every vertex precisely once. A Hamiltonian circuit adds the return to its starting vertex. The travelling salesman objective minimises total circuit weight.",
+          "say": "Think of every required permutation as a town. A route through six towns needs five outward moves and a circuit also needs a sixth move home.",
+          "viz": "circuit"
         },
         {
-          "kind": "Later work",
-          "text": "Houston’s paper proves $S(6)\\leq872$. The separate Lean record linked in the catalogue supplies $S(6)\\geq872$, so the two results together give equality.",
-          "head": "The missing direction",
-          "say": "The 2026 Superpermutation Almanac record for Jakub Halfar’s kernel-checked lower bound rules out shorter six-symbol words. That verification postdates the 2014 paper.",
-          "why": "Six symbols are settled. The exact minimum for seven symbols and the general problem remain open."
+          "page": 2,
+          "kind": "Graph",
+          "head": "A town for every order",
+          "text": "Take the complete directed graph on the $n!$ permutations, with an arc for each ordered pair of different vertices.",
+          "say": "There are 720 vertices when $n=6$, so each vertex offers 719 possible destinations. Nothing prevents a poor transition except its price."
+        },
+        {
+          "page": 2,
+          "kind": "Definition",
+          "head": "The cheapest overlap",
+          "text": "Let $w(s,t)$ be the least $k\\in\\{0,\\ldots,n\\}$ such that the last $n-k$ symbols of $s$ equal the first $n-k$ of $t$.",
+          "say": "Trying $k=0,1,2,\\ldots$ checks the longest overlap first. At $k=n$ the two empty strings agree, so this rule always returns a price.",
+          "viz": "prices"
+        },
+        {
+          "page": 2,
+          "kind": "Example",
+          "head": "One way is cheaper",
+          "text": "For example, $w(123,231)=1$ while $w(231,123)=2$.",
+          "say": "In one direction 23 can be reused. In the other, only 1 survives. An undirected distance would lose this distinction.",
+          "viz": "prices"
+        },
+        {
+          "page": 2,
+          "kind": "Proof",
+          "head": "From route to word",
+          "text": "If a path has weight $w$, write its first order and then the last $w(s,t)$ characters of each new order $t$. The resulting word has length $n+w$.",
+          "say": "At every step the current last window is exactly $s$. Its shared suffix supplies the missing beginning of $t$, and no already written window can be destroyed by appending.",
+          "viz": "example"
+        },
+        {
+          "page": 2,
+          "kind": "Proof",
+          "head": "From word to route",
+          "text": "Conversely, order all permutations by first occurrence in any word of length $L$. The induced path costs at most $L-n$.",
+          "say": "If two windows begin $d$ places apart and $d\\lt n$, they share $n-d$ symbols, so the arc costs at most $d$. If $d\\ge n$ the same inequality holds because the arc costs at most $n$. Add the gaps and the intermediate positions cancel."
+        },
+        {
+          "page": 2,
+          "kind": "Formula",
+          "head": "The exact equivalence",
+          "text": "With $w_{\\min}$ denoting the cheapest Hamiltonian path, $$S(n)=n+w_{\\min}.$$",
+          "say": "The constructed word gives the inequality in one direction. The path extracted from a shortest word gives the reverse. A minimum in one problem therefore determines the other."
+        },
+        {
+          "page": 2,
+          "kind": "Reduction",
+          "head": "Choose a starting vertex",
+          "text": "Take $o=12\\cdots n$. A relabelling of the alphabet can turn the first vertex of any optimal path into $o$.",
+          "say": "Renaming each symbol by its position in the first window preserves every suffix–prefix equality. No route price changes."
+        },
+        {
+          "page": 2,
+          "kind": "Reduction",
+          "head": "Return home free",
+          "text": "Replace the weights of all arcs into $o$ by zero. Close a path from $o$ with that free arc, or cut a circuit at its unique return to $o$.",
+          "say": "These operations undo one another. The charged part of the circuit is precisely the path we wanted. Do not append the starting word a second time.",
+          "viz": "circuit"
+        },
+        {
+          "page": 2,
+          "kind": "Method",
+          "head": "Which sort of solver?",
+          "text": "TSP is NP-hard. Houston used the exact solver Concorde [2] and the randomised heuristic LKH [5, 6].",
+          "say": "An exact run aims to exclude every cheaper route. A heuristic trades that guarantee for the chance to produce a good route quickly. Only the latter is needed to refute the conjecture."
+        },
+        {
+          "page": 2,
+          "kind": "Reduction",
+          "head": "Double the vertex set",
+          "text": "For Concorde, the Jonker–Volgenant transformation [9, 10] converts the directed instance on $n!$ vertices to a symmetric one on $2n!$ vertices.",
+          "say": "Think of each town as having an entrance and an exit, joined as a compulsory pair. A travel edge can then join an exit to the next entrance, encoding a directed price."
+        },
+        {
+          "page": 2,
+          "kind": "Computation",
+          "head": "The exact runs",
+          "text": "Concorde confirmed the length 153 for five symbols in 1929.02 seconds on a Linux EC2 m3.medium instance. Its six-symbol run ended with an internal error after several days.",
+          "say": "The symmetric problem jumps from 240 vertices to 1,440. The failed run supplies no lower bound ruling out a shorter string."
+        },
+        {
+          "page": 3,
+          "kind": "Computation",
+          "head": "A direct search succeeds",
+          "text": "LKH handles directed weights directly. Repeated searches found a circuit of cost 866, giving $6+866=872$ characters.",
+          "say": "The proposed minimum was 873, so the search could stop as soon as the cost fell below 867. The free return makes the circuit cost exactly the amount to append.",
+          "viz": "certificate"
+        },
+        {
+          "page": 3,
+          "kind": "Experiment",
+          "head": "The successful run",
+          "text": "Run 9,228 first reached the target. Each run took roughly two to four seconds on a 2010 MacBook Pro with a 2.66 GHz Core 2 Duo processor.",
+          "say": "At that rate, 9,228 sequential runs take about five to ten hours. Random choices make this an observation about that experiment."
+        },
+        {
+          "page": 3,
+          "kind": "Parameters",
+          "head": "How to reproduce the search",
+          "text": "{{LKH setting|Value;;BACKTRACKING|YES;;MAX_CANDIDATES|6 SYMMETRIC;;MOVE_TYPE|3;;PATCHING_C|3;;PATCHING_A|2}}",
+          "say": "Houston added backtracking to settings Helsgaun had used for Soler’s asymmetric instances [4]. The symmetry option concerns candidate selection. The original edge costs remain directed."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": "3. A short superpermutation on six symbols",
+      "summary": "The 872-character word is the certificate. We can test the actual digits without relying on the search log.",
+      "parts": [
+        {
+          "page": 3,
+          "kind": "Certificate",
+          "head": "Read the witness",
+          "text": "The printed word begins with 123456. Its first six windows are the rotations of that order. The next valid one is 234516, starting at position 8.",
+          "say": "The window at position 7 is 123451, which repeats 1. A superpermutation may contain unusable windows between the required ones. Play the check to scan the whole witness.",
+          "viz": "certificate"
+        },
+        {
+          "page": 3,
+          "kind": "Construction",
+          "head": "Recover the digits from gaps",
+          "text": "In this witness a jump of $k$ positions, with $k\\in\\{1,2,3\\}$, keeps the last $6-k$ digits and appends the first $k$ in reverse order.",
+          "say": "The jump from 651234 at position 63 to 234156 at position 66 keeps 234 and appends 156. This extra property is a check on the particular witness. Other superpermutations can use different moves.",
+          "viz": "jumps"
+        },
+        {
+          "page": 3,
+          "kind": "Certificate",
+          "head": "The complete reconstructed word",
+          "text": "{{Positions|First 20|Next 20|Next 20;;1–60|12345612345162345126|34512364513264513624|51364251364521364512;;61–120|34651234156234152634|15236415234615234165|23412563412536412534;;121–180|61253416253412653412|35641235461235416235|41263541236541326543;;181–240|12645316243516243156|24316524316254316245|31642531462531426531;;241–300|42563142536142531645|23146523145623145263|14523614523164532164;;301–360|53126435126431526431|25643215642315462315|42631542361542316542;;361–420|31564213564215362415|36214536215436215346|21354621345621346521;;421–480|34625134621536421563|42165342163542163452|16342516342156432516;;481–540|43256143256413256431|26543216543261534261|35426134526134256134;;541–600|26513426153246513246|53124635124631524631|25463215463251463254;;601–660|16325461325463124563|21456324156324516324|56132456312465321465;;661–720|32416532461532641532|61453261543265143625|14365214356214352614;;721–780|35216435214635214365|12436152436125436124|53612435612436514235;;781–840|61423516423514623514|26351423651432654136|25413652413562413526;;841–872|41352461352416352413|654213654123|–}}",
+          "say": "Read the three digit columns left to right and continue on the next row. The joins are part of the same word. The digits here were reconstructed from the starting order and the gaps, then checked against the witness on page 3.",
+          "why": "Only the position labels, cell boundaries and final dash are excluded when counting the 872 symbols."
+        },
+        {
+          "page": 3,
+          "kind": "Verification",
+          "head": "Check every possible start",
+          "text": "There are $872-6+1=867$ windows of length six. Filtering for six different digits gives 720 windows, with 720 different orders.",
+          "say": "The alphabet contains exactly six symbols. A window with no repeated digit is therefore a permutation, and there are only $6!=720$ possibilities. The count of distinct windows proves coverage.",
+          "viz": "certificate"
+        },
+        {
+          "page": 3,
+          "kind": "Calculation",
+          "head": "Account for every digit",
+          "text": "The gaps between successive valid starts have the following distribution. {{Gap|Number|Cost;;1|575|575;;2|141|282;;3|3|9}}",
+          "say": "The 719 gaps cost $575+282+9=866$. The unused starts total $141+2\\cdot3=147$, exactly $867-720$. These are direct checks on the printed digits.",
+          "viz": "jumps"
+        },
+        {
+          "page": 3,
+          "kind": "Conclusion",
+          "head": "One digit is decisive",
+          "text": "$$S(6)\\le872\\lt1+2+6+24+120+720=873.$$",
+          "say": "Nothing in the comparison requires guessing how much further another search could go. Every candidate of length at most 872 contradicts the old equality.",
+          "viz": "growth"
+        },
+        {
+          "page": 3,
+          "kind": "Induction",
+          "head": "The saving persists",
+          "text": "For $n\\gt6$, apply the construction of Section 1 to obtain $$S(n)\\le872+\\sum_{j=7}^n j!=F_n-1.$$",
+          "say": "Both the new upper bound and the old conjecture gain the same factorial at each step. At seven symbols the two lengths are 5,912 and 5,913. This preserves at least one digit of saving.",
+          "viz": "growth"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": "4. Remarks",
+      "summary": "Houston distinguishes a cheaply verifiable counterexample from the harder task of proving an optimum.",
+      "parts": [
+        {
+          "page": 3,
+          "kind": "Context",
+          "head": "Solvers as mathematical tools",
+          "text": "The paper puts travelling salesman solvers alongside Boolean satisfiability (SAT) and satisfiability modulo theories (SMT). It cites work on Erdős discrepancy [11, 12].",
+          "say": "In each case the mathematician must design an encoding whose outputs have the intended meaning. Here the proof linking words and paths does that work."
+        },
+        {
+          "page": 4,
+          "kind": "Outlook",
+          "head": "A challenge for exact solvers",
+          "text": "Houston suggested that weeks or months of CPU time might resolve the six-symbol instance and proposed these graphs as benchmarks.",
+          "say": "The estimate was a prediction in 2014. It adds no mathematical assumption to the shorter-word argument."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": "5. Ancillary files",
+      "summary": "These files let a reader follow the computation from an alphabet to a graph, a route and finally a word.",
+      "parts": [
+        {
+          "page": 4,
+          "kind": "Program",
+          "head": "Build the directed instance",
+          "text": "mkatsp.py writes an asymmetric TSPLIB problem. The five- and six-symbol examples are 5.atsp and 6.atsp.",
+          "say": "Check one entry by hand. The arc from 123456 to 234561 costs 1. All returns to 123456 should have cost 0 in the circuit model."
+        },
+        {
+          "page": 4,
+          "kind": "Program",
+          "head": "Prepare the exact run",
+          "text": "symmetrise.py makes 5.tsp and 6.tsp. The file concorde-output-5-symbols.txt records the smaller exact run.",
+          "say": "The transformed input goes to Concorde. The direct LKH run needs the original asymmetric file."
+        },
+        {
+          "page": 4,
+          "kind": "Program",
+          "head": "Generate a baseline",
+          "text": "mkpalindromic.py implements the recursive construction.",
+          "say": "This supplies an independent benchmark length. Starting at one and expanding five times should give 873 at six symbols.",
+          "viz": "growWord"
+        },
+        {
+          "page": 4,
+          "kind": "Program",
+          "head": "Decode a tour",
+          "text": "printtour.py turns an LKH tour into a word. The successful tour is 6.866.lkh and the decoded result is superperm-6-866.txt.",
+          "say": "Start at the identity, traverse the tour once and ignore its final free edge. The six initial symbols must be included when checking the 866 in the filename."
+        },
+        {
+          "page": 4,
+          "kind": "Source note",
+          "head": "Check the filenames",
+          "text": "Section 5 lists 6.par, then mentions 5.atsp and 5.par in describing the run. The six-symbol instance is the one with 720 vertices.",
+          "say": "The printed cross-references are inconsistent. A five-symbol instance has only 120 vertices, so checking the dimension is safer than relying on the filenames alone."
+        },
+        {
+          "page": 4,
+          "kind": "Program",
+          "head": "Verify the result",
+          "text": "splitsuperperm.py extracts permutations. Sorting its output lets one compare the list against all orders of the alphabet.",
+          "say": "Always check distinctness as well as the count. A duplicated order could otherwise conceal a missing one.",
+          "viz": "certificate"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": "References",
+      "summary": "The bibliography separates earlier results on superpermutations from the algorithms used to search for them.",
+      "parts": [
+        {
+          "page": 4,
+          "kind": "References [1–2]",
+          "head": "Counts and software",
+          "text": "[1] OEIS A180632. [2] Applegate, Bixby, Chvátal and Cook, Concorde, 2006.",
+          "say": "The sequence records enumeration information. The solver is the independent route to the five-symbol optimum."
+        },
+        {
+          "page": 5,
+          "kind": "Reference [3]",
+          "head": "The earlier conjecture",
+          "text": "[3] Ashlock and Tillotson, Congressus Numerantium 93 (1993), 91–98.",
+          "say": "Their recursive upper bound survives. Houston’s example changes the proposed equality."
+        },
+        {
+          "page": 5,
+          "kind": "References [4–6]",
+          "head": "The search method",
+          "text": "[4] Helsgaun’s Soler benchmarks. [5] Helsgaun, European Journal of Operational Research 126 (2000), 106–130. [6] Helsgaun, Mathematical Programming 1 (2009), 119–163, as listed in the preprint.",
+          "say": "These entries document the benchmark settings, the Lin–Kernighan implementation and the larger local changes used to improve a tour."
+        },
+        {
+          "page": 5,
+          "kind": "References [7–8]",
+          "head": "Earlier small cases",
+          "text": "[7] Johnston, Discrete Mathematics 313 (2013), 1553–1557. [8] Johnston’s 2014 account of Chaffin’s enumeration.",
+          "say": "The first entry addresses multiplicity. The second reports the complete five-symbol calculation."
+        },
+        {
+          "page": 5,
+          "kind": "References [9–10]",
+          "head": "The conversion and its correction",
+          "text": "[9] Jonker and Volgenant, Operations Research Letters 2 (1983), 161–163. [10] Their erratum in volume 5 (1986), 215–216.",
+          "say": "Consult the correction alongside the original construction when translating directed instances into symmetric ones."
+        },
+        {
+          "page": 5,
+          "kind": "References [11–12]",
+          "head": "A parallel use of SAT",
+          "text": "[11–12] Konev and Lisitsa’s discrepancy project and preprint arXiv:1402.2184 (2014).",
+          "say": "These sources illustrate a different way of turning a mathematical search into a finite calculation. No discrepancy theorem is needed in the proof above."
         }
       ]
     }
   ],
-  "related": [
-    [
-      "Full text (PDF)",
-      "https://arxiv.org/pdf/1408.5108"
-    ]
-  ]
+  "redirect": {
+    "s2-1": "r3-3",
+    "s3-2": "r3-3"
+  }
 }
