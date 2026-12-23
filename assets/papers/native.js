@@ -166,7 +166,7 @@ try {
    const parts=[];
    function collect(n){
     if(n.nodeType===3)parts.push({text:n.textContent});
-    else if(n.localName==='math')parts.push({tex:n.getAttribute('alttext'),text:n.textContent});
+    else if(n.localName==='math')parts.push({tex:n.getAttribute('alttext')||n.getAttribute('tex'),text:n.textContent});
     else for(const child of n.childNodes)collect(child);
    }
    collect(node);
@@ -179,6 +179,9 @@ try {
     if(/^(none|#[0-9a-f]{3,8})$/i.test(value))path.setAttribute(key,value);
    }
   }
+  // Some otherwise valid TeX attributes are dropped by HTML sanitisation.
+  // Keep only their string value for the untrusted, non-HTML math renderer.
+  const originals=new Map([...input.content.querySelectorAll('math[id][alttext]')].map(m=>[m.id,m.getAttribute('alttext')]));
   const safe=DOMPurify.sanitize(input.innerHTML,{
    ADD_URI_SAFE_ATTR:['alttext'],
    ADD_ATTR:['alttext'],RETURN_DOM_FRAGMENT:true,USE_PROFILES:{html:true,mathMl:true,svg:true},
@@ -187,6 +190,9 @@ try {
   });
   const article=safe.querySelector('article.ltx_document');
   if(!article||!article.querySelector('math'))throw Error('Missing article');
+  for(const m of article.querySelectorAll('math[id]:not([alttext])')){
+   if(originals.has(m.id))m.setAttribute('alttext',originals.get(m.id));
+  }
   for(const marker of article.querySelectorAll('svg g[id^="diagram-label-"]')){
    const label=labels[Number(marker.id.slice(14))];
    if(!label)continue;
