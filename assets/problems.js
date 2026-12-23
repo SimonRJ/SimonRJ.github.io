@@ -4068,8 +4068,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "A covering that refuses to fit",
-"meta": "Are Cohen–Macaulay complexes partitionable?",
+"title": "The jigsaw that three copies cannot finish",
+"meta": "Are Cohen–Macaulay complexes partitionable? · Our own full explanation with 7 pictures and activities",
 "href": "read/stanley-06.html",
 "state": "available",
 "badge": "Counterexample",

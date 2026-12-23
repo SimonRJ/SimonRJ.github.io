@@ -1,0 +1,235 @@
+@title The jigsaw that three copies cannot finish
+@tile Are Cohen–Macaulay complexes partitionable?
+@skip own
+@kicker Stanley-06 · Counterexample · Simplicial complexes
+@lede A shape made of triangles or tetrahedra can often be cut into neat blocks, one block for each top piece. Stanley and Garsia guessed that this always works for shapes with no hidden holes. Here is a shape with 42 tetrahedra where it fails, and the reason fits on one page.
+@by Art M. Duval, Bennet Goeckner, Caroline J. Klivans and Jeremy L. Martin
+@paper “A non-partitionable Cohen–Macaulay simplicial complex” by Art M. Duval, Bennet Goeckner, Caroline J. Klivans and Jeremy L. Martin (*Advances in Mathematics* 299, 2016, 381–395; arXiv 1504.04279v3)
+@source https://arxiv.org/abs/1504.04279v3
+@pdf https://arxiv.org/pdf/1504.04279v3
+@scope **What this page proves.** The failure to split is proved here in full, and so is the gluing step that keeps out hidden holes. Two standard facts are quoted: shellable shapes are Cohen–Macaulay, and the link between splitting and Stanley depth. We recomputed every face count and ran a complete computer search on the key 14-tetrahedron piece.
+@video stanley-06-solution
+@sym \Delta | A simplicial complex: a shape listed by its corners, edges, triangles and so on.
+@sym [R,F] | The block running from the small face $R$ up to the top piece $F$.
+@sym Q | The stubborn piece: 14 tetrahedra with part of the skin removed.
+@sym A | The seam. Five triangles along which copies are glued.
+@sym X | The solid piece $Q$ with its seam put back.
+@sym h_k | How many blocks start at a face with $k$ corners.
+@sym C_3 | Three copies of $X$ joined along one seam. This is the counterexample.
+@sym \tau | The mirror symmetry of the solid piece.
+
+# 1. The question | Cutting a shape into blocks
+? A sorting problem in disguise | Every corner, edge and triangle must be handed to exactly one top piece, and each top piece must receive a tidy block. Can that always be done? | Everything on this page is about when such a hand-out exists.
+Take a shape built from triangles or from tetrahedra. List all of its faces: the empty face, the corners, the edges, the triangles, and so on. We want to share the whole list out among the largest pieces, so that every face has exactly one owner.
+? The set-up | Think of a team sharing out jobs. Nothing may be left over and nothing may be done twice.
+~ We want to share | One owner each | The empty face counts too. It is a face with no corners, and exactly one top piece gets it.
+There is one more demand. The faces given to a top piece $F$ must form a *block*: choose a starting face $R$ inside $F$, and then $F$ owns every face that lies between $R$ and $F$. A shape that can be shared out in this way is called **partitionable**.
+? The tidy-block rule | You cannot hand $F$ a random selection. You pick one starting face, and everything between it and $F$ comes along. | The rule looks harmless. It is what makes the counterexample possible. | strip
+~ choose a starting face | What a block looks like | If $F$ is a triangle $abc$ and $R$ is the corner $a$, then $F$ owns $a$, $ab$, $ac$ and $abc$. That is 4 faces, because each of the two missing corners is in or out.
+!strip | Two triangles that share an edge. All twelve faces are handed out in two blocks.
+? A split that works | The first triangle starts from the empty face and takes 8 faces. The second starts from its new corner $d$ and takes the other 4.
+In 1979 Richard Stanley proposed that every *Cohen–Macaulay* shape is partitionable. Adriano Garsia made the same guess in 1980 for shapes that come from ordered sets. Section 3 says what the condition means. Roughly, the shape has no hidden holes, either overall or when you zoom in on any part.
+? The guess | The guess stood for more than 35 years. It says “no hidden holes” should be enough to make the sharing possible.
+~ every *Cohen–Macaulay* shape | Stanley’s guess | He called it a central question of the subject. The answer turned out to be no. | This is problem 6 on Stanley’s list.
+!video | Our one-minute film of the counterexample.
+? Watch the short version | The film shows the gluing idea. The page below fills in every step.
+:: Theorem 1 (The answer is no) | paper: Theorem 3.5 | status: full
+? The main result | One explicit shape with 16 corners and 42 tetrahedra has no hidden holes and still cannot be shared out. | One example is enough to disprove a claim about every shape.
+There is a Cohen–Macaulay complex with 16 corners, 71 edges, 98 triangles and 42 tetrahedra that is not partitionable.
+? The numbers | You could write the whole counterexample on a postcard: it is a list of 42 groups of four corners.
+::
+
+# 2. Why anyone wanted blocks | Counting with blocks
+? The prize | If a shape splits into blocks, a mysterious list of numbers suddenly counts something. | This is why the guess mattered.
+Let $\Delta$ be a complex whose top pieces all have $d$ corners, and let $f_{k-1}$ be its number of faces with $k$ corners. The numbers $h_0,\dots,h_d$ are defined by repackaging the same information:
+? A second way to count | The $f$ numbers count faces by size. The $h$ numbers are what you get after a change of variables.
+$$\sum_{k=0}^{d} f_{k-1}\,x^k=\sum_{k=0}^{d} h_k\,x^k(1+x)^{d-k}.$$
+? Same facts, new packaging | On the left, one term for each size of face. On the right, the same polynomial is built from the pieces $x^k(1+x)^{d-k}$. You can solve for the $h$ numbers one at a time. | The $h$ numbers can be negative in general, so it is not clear that they count anything.
+:: Proposition 2 (Blocks explain the numbers) | paper: Section 2.3 | status: full
+? What a splitting gives you | If the shape is partitionable, $h_k$ is the number of blocks that start at a face with $k$ corners. | A number that counts something can never be negative.
+If $\Delta$ is split into blocks $[R,F]$, one for each top piece $F$, then $h_k$ is the number of blocks whose starting face $R$ has exactly $k$ corners.
+? Read it off the starts | Forget the big ends of the blocks. Sort the small ends by size, and the tallies are the $h$ numbers.
+::
+:: Proof | status: full
+? Count one block, then add | Each block has a simple generating function. Add them up and compare with the definition.
+Suppose $R$ has $k$ corners. A face between $R$ and $F$ contains all of $R$, and is free to use or skip each of the other $d-k$ corners of $F$. So one block contributes $x^k(1+x)^{d-k}$ to the left-hand side of the formula above.
+? One block at a time | The factor $x^k$ records the corners you are forced to use. Each factor $(1+x)$ is a free choice: skip a corner or use it.
+Every face lies in exactly one block, so adding these contributions over all blocks gives the whole left-hand side. The definition of the $h$ numbers has only one solution, so $h_k$ must be the number of blocks with $k$ corners at the start.
+? Why the answer is forced | Compare the two ways of writing the same polynomial. The pieces $x^k(1+x)^{d-k}$ are independent of each other, so their multiples must agree.
+::
+:: Example 3 (The strip) | status: full
+? A tiny check | Two triangles, two blocks, and the numbers agree.
+For two triangles sharing an edge, the face counts are $1,4,5,2$ and the definition gives $h=(1,1,0,0)$. The blocks start at the empty face and at one corner. That is one start of size 0 and one of size 1, as promised.
+? It matches | $x^0(1+x)^3+x(1+x)^2=1+4x+5x^2+2x^3$. Multiply it out and see.
+::
+!try | Your turn. Choose where each triangle’s block starts and try to cover all the faces of a three-triangle strip exactly once.
+? Try to share it out | Red faces are claimed twice and grey ones are unclaimed. A perfect split has neither. Starting faces of sizes 0, 1 and 1 will do it.
+Cohen–Macaulay shapes always have $h_k\geq 0$. That fact is proved with algebra, and it cries out for a counting explanation. Blocks would have supplied one. Block splittings also appear in engineering. Provan and Ball met them in the 1970s when working out the chance that a network, such as a power grid, stays connected as parts fail.
+? Where this is used | To find how reliable a network is, you add up many combinations of working and broken parts. Blocks let you add them in a few large groups. | A counting question and an engineering question led to the same idea.
+~ That fact is proved | Proved, but not by counting | The $h$ numbers are sizes of certain vector spaces, so they cannot be negative. That does not tell you which objects they count.
+
+# 3. No hidden holes | What Cohen–Macaulay means
+? The condition in the guess | Zoom in on any face and look at what surrounds it. Nothing you see may have a hole of a lower dimension than it should.
+The *link* of a face $\sigma$ is what you see when you stand on $\sigma$ and look around. It consists of the faces that miss $\sigma$ but become faces of the shape when joined to it.
+? The view from a face | Stand at the tip of a pyramid. The link of the tip is the outline of the base. | Links let us check a shape one spot at a time. | link
+:: Definition 4 (Cohen–Macaulay) | paper: Theorem 2.1
+? The precise test | A shape passes if every view has no holes below the top dimension. The empty face counts, so the whole shape is tested as well.
+A complex $\Delta$ is **Cohen–Macaulay** if, for each face $\sigma$ (the empty face included), the reduced homology of its link vanishes in every degree below the dimension of the link:
+? Homology finds holes | Reduced homology $\tilde H_i$ is a machine that detects $i$-dimensional holes. $\tilde H_0$ notices if a shape is in several pieces, and $\tilde H_1$ notices loops that cannot be filled.
+$$\tilde H_i(\operatorname{link}\sigma)=0\qquad\text{for } i\lt \dim(\operatorname{link}\sigma).$$
+? No holes too early | A hollow ball is allowed, since its hole has the top dimension. A shape in two pieces, or with an unfilled loop, is not allowed. | Reisner proved in 1976 that this matches the algebraic definition.
+::
+!link | Two triangles that meet only at a corner fail the test. From that corner you see two separate edges.
+? A shape that fails | The link of the shared corner is in two pieces, so $\tilde H_0$ is not zero. The link has dimension 1, and degree 0 is below it.
+A simple way to be Cohen–Macaulay is to be **shellable**. This means that you can add the top pieces one at a time, and at each step the new faces have a single smallest member $R$. The new faces then form exactly the block $[R,F]$. So a shellable shape is partitionable, and its blocks appear as you build.
+? The easy case | Build in a good order and the splitting comes free. The hard question is about shapes with no good order. | We will use the quoted fact that shellable shapes are Cohen–Macaulay.
+~ So a shellable shape | Building gives blocks | The set of new faces at each step is a block, and every face is new exactly once.
+
+# 4. One rule about owners | The engine of the proof
+? The only tool we need | If a top piece owns two faces, it also owns the part they have in common.
+Suppose a shape has been split into blocks. Call $F$ the **owner** of a face $\sigma$ if $\sigma$ lies in the block of $F$. The whole proof rests on one small remark.
+? Naming the idea | “Owner” is our word. It saves us from saying “the unique interval containing this face” dozens of times.
+:: Lemma 5 (Owners keep intersections) | paper: used inside the proof of Theorem 3.3 | status: full
+? The overlap rule | Own two faces and you own their overlap. | We use it backwards. If the overlap is not available, one piece cannot own both faces.
+If $F$ owns both $\sigma$ and $\rho$, then $F$ owns $\sigma\cap\rho$ and every face between $\sigma\cap\rho$ and $F$ too.
+? The overlap comes along | Blocks have a floor $R$. Everything that sits above the floor and under $F$ is in.
+::
+:: Proof | status: full
+? One line | Both faces contain the starting face, so their overlap does as well.
+Let the block of $F$ be $[R,F]$. Both $\sigma$ and $\rho$ contain $R$, so $R\subseteq\sigma\cap\rho\subseteq F$. Anything between $\sigma\cap\rho$ and $F$ is therefore between $R$ and $F$.
+? Squeeze it | $R$ sits inside both, so it sits inside what they share.
+::
+Now suppose some faces have been *removed* from the shape. Mathematicians call what is left a **relative complex**. We can still ask for blocks, but no block may contain a removed face. The lemma then turns into a trap: if $\sigma\cap\rho$ has been removed, then $\sigma$ and $\rho$ must have different owners.
+? Setting the trap | Remove the right overlaps and you force pairs of faces apart. | The next section removes one well-chosen patch of skin and lets the lemma do the rest.
+~ if $\sigma\cap\rho$ has been removed | Forced apart | One piece cannot own both, because then it would own something that is no longer there.
+
+# 5. The stubborn piece | Fourteen tetrahedra
+? The heart of the counterexample | A small solid with part of its surface missing. It cannot be shared out, and the reason is a short chain of forced moves.
+We write 1249 for the tetrahedron with corners 1, 2, 4 and 9, and do the same for edges and triangles. Let $X$ be the solid with these fourteen tetrahedra:
+? The parts list | The corners are the ten digits 0 to 9. A string of digits is the face with those corners.
+$$\begin{gathered}1249,\ 1269,\ 1569,\ 1589,\ 1489,\ 1458,\ 1457,\\ 4578,\ 1256,\ 0125,\ 0256,\ 0123,\ 1234,\ 1347.\end{gathered}$$
+? Fourteen tetrahedra | The authors found them inside a famous ball with 21 tetrahedra that Günter Ziegler built in 1998. Added in this order, the pieces form a shelling, which we checked by computer.
+The **seam** $A$ is the part of $X$ that uses only the corners 0, 2, 3, 4, 6, 7 and 8. It is a strip of five triangles, 026, 023, 234, 347 and 478, lying on the surface of $X$. Let $Q$ be what remains when the 24 faces of $A$ are taken away.
+? Peel off a strip | The 24 faces are 1 empty face, 7 corners, 11 edges and 5 triangles. The corners 1, 5 and 9 survive in $Q$. | The edges 26 and 48 are in the seam. Those two missing edges cause all the trouble.
+~ Let $Q$ be what remains | The piece with a missing patch | $Q$ still has all 14 tetrahedra, but blocks may not use any face of the seam.
+| | empty | corners | edges | triangles | tetrahedra |
+| $X$ | 1 | 10 | 31 | 36 | 14 |
+| $A$ | 1 | 7 | 11 | 5 | 0 |
+| $Q$ | 0 | 3 | 20 | 31 | 14 |
+? Count the faces | The bottom row is the top row minus the middle row. We recounted these from the list of tetrahedra.
+There is a mirror symmetry $\tau$ that swaps 0 with 7, 2 with 4, and 6 with 8, and leaves 1, 3, 5 and 9 alone. It sends the list of tetrahedra to itself and the seam to itself. For instance, 1489 goes to 1269, and the edge 48 goes to the edge 26.
+? A mirror | Relabel the corners with $\tau$ and you get the same solid back. Any fact about one side has a twin on the other. | It cuts the work in half.
+!who | Pick a face and see which tetrahedra contain it. Only those can be its owner.
+? Look up the possible owners | A face can only be owned by a top piece that contains it. Some faces have just one candidate.
+:: Theorem 6 ($Q$ has no splitting) | paper: Theorem 3.3 | status: full
+? The key fact | However you try, the corner 5 ends up with two owners. | This is where the guess breaks.
+The faces of $Q$ cannot be divided into blocks with one block for each of its fourteen tetrahedra.
+? It is impossible | Not just hard. The proof shows a clash that no arrangement can avoid. A computer search over all possible starts agrees.
+::
+!chain | The forced moves, one at a time. Each arrow says who must own what.
+? Follow the dominoes | Step through the frames. Each step uses only the overlap rule and the list of possible owners.
+:: Proof | status: full
+? A chain of forced moves | Start at a triangle with only one possible owner. Follow the consequences until you reach corner 5. Then hold up a mirror.
+Suppose a splitting exists. **Start.** The triangle 489 is on the outside of $X$, and 1489 is the only tetrahedron that contains it. So 1489 owns 489.
+? The first domino | A triangle on the surface belongs to just one tetrahedron, so it has no choice of owner.
+**Push away.** Could 1489 own 148 as well? The two triangles overlap in the edge 48, which is in the seam and so not in $Q$. By Lemma 5 the answer is no. The only other tetrahedron containing 148 is 1458, so 1458 owns 148.
+? The trap closes once | 148 lies in two tetrahedra, 1489 and 1458. We have just ruled out the first.
+**Push again.** The triangles 148 and 458 also overlap in 48. So 1458 cannot own 458. It cannot own the edge 45 either, because an owner of 45 also owns everything between 45 and itself, and 458 is one of those faces.
+? The trap closes twice | If 1458 owned the edge 45, its block would have to include the triangle 458. It cannot.
+**Meet at 5.** The edge 45 lies in three tetrahedra: 1458, 1457 and 4578. The first is ruled out. The edge 57 lies only in the other two, 1457 and 4578. Whichever of these owns 45 also owns the triangle 457 above it. Whichever owns 57 owns 457 as well. A face has one owner, so the owner of 45 and the owner of 57 are the same tetrahedron. By Lemma 5 it owns the overlap of 45 and 57, which is the corner 5.
+? Two edges, one owner | Both edges sit under the triangle 457. That triangle has a single owner, so all three share it. | We now know that the corner 5 is owned by 1457 or by 4578.
+**The mirror.** Apply $\tau$ to every step. The seam and the list of tetrahedra do not change, so the same reasoning shows that the owner of 5 is $\tau(1457)=0125$ or $\tau(4578)=0256$.
+? Same story, other side | Relabel the argument: 48 becomes 26, 489 becomes 269, and so on.
+The corner 5 would need an owner in the list 1457, 4578 and an owner in the list 0125, 0256. The lists have nothing in common, and 5 can have only one owner. So no splitting exists.
+? The clash | Two honest arguments point to different owners. The only way out is that there was no splitting to begin with.
+::
+
+# 6. Closing up the shape | From a patch to a whole shape
+? A new problem | $Q$ has a missing patch, so it is not an honest shape. We need to fill the patch without letting the blocks escape.
+The guess is about complete shapes, and $Q$ is missing its seam. If we simply put the seam back we get $X$, which *is* partitionable, because the seam faces give blocks new places to start. The trick is to use several copies of $X$ that all share the same seam. The seam is small. Too many copies compete for it, and some copy goes without.
+? Too many guests, too few chairs | Seam faces are the only escape route. There is a fixed number of them, so with enough copies someone misses out.
+~ which *is* partitionable | One copy is fine | $X$ is shellable, so its blocks appear as you build it.
+!glue | One, two and three copies on a shared seam. The seam is counted once and everything else repeats.
+? Watch the counts | Each extra copy adds 3 corners, 20 edges, 31 triangles and 14 tetrahedra. Those are the numbers of $Q$.
+:: Theorem 7 (Gluing many copies) | paper: Theorem 3.1 | status: full
+? The general recipe | Any stubborn piece with a good seam gives a complete shape that is stubborn too. | It turns a problem about a patchy shape into one about a whole shape.
+Let $A$ be a subcomplex of $X$, with both Cohen–Macaulay. Suppose that $A$ contains every face of $X$ whose corners all lie in $A$, that $\dim A\geq\dim X-1$, and that $X$ with $A$ removed is not partitionable. If $A$ has $m$ faces and more than $m$ copies of $X$ are glued along $A$, the result is Cohen–Macaulay and not partitionable.
+? Reading the conditions | The seam must be full on its corners, so that gluing gives a proper complex. It must be at most one dimension thinner than $X$, so that gluing makes no new holes.
+::
+:: Proof | status: full
+? The pigeonhole principle | More copies than seam faces means one copy owns no seam face at all.
+Section 7 shows that the glued shape is Cohen–Macaulay. Suppose it had a splitting. Each of the $m$ seam faces has one owner, and that owner lies in one copy. So at most $m$ copies contain the owner of a seam face. With more than $m$ copies, some copy $X'$ has no tetrahedron that owns a seam face.
+? One copy is left out | Seven letterboxes cannot each get a letter if there are only six letters.
+Look at the blocks of the top pieces of $X'$. They contain no seam faces, and they contain only faces of $X'$. A face of $X'$ outside the seam lies in no other copy, so its owner must be in $X'$. Hence these blocks split $X'$ with the seam removed, and that was assumed to be impossible.
+? The contradiction | The left-out copy would have to be split using only its own non-seam faces. That is exactly the stubborn problem.
+::
+For our piece, $m=24$, so twenty-five copies are certainly enough. That gives a counterexample with 82 corners and 350 tetrahedra. We can do much better.
+? Works, but wasteful | The recipe does not look inside the proof for $Q$. If we do, far fewer copies are needed.
+:: Theorem 8 (Three copies are enough) | paper: Theorem 3.5 | status: full
+? The small counterexample | The proof for $Q$ used only two missing edges. So only two seam faces matter. | It brings the size down from 350 tetrahedra to 42.
+Let $C_3$ be three copies of $X$ glued along $A$. Then $C_3$ is Cohen–Macaulay and not partitionable. Its face counts are $1,16,71,98,42$.
+? The final shape | $16=7+3\times3$ corners and $42=3\times14$ tetrahedra. The seam adds no tetrahedra.
+::
+:: Proof | status: full
+? Only two chairs matter | Read the proof of Theorem 6 again and note which missing faces it used: 48, and its mirror image 26.
+Go back to the proof that $Q$ has no splitting. The seam was used only to say that no tetrahedron owns the edge 48, and in the mirrored half that none owns the edge 26. Every other step works in the complete shape.
+? What the old proof really needs | The proof never cared about the other 22 faces of the seam.
+Suppose $C_3$ had a splitting. The edge 48 has one owner and so does 26. Those two owners lie in at most two of the three copies. In the remaining copy no tetrahedron owns 48 or 26, so the proof of Theorem 6 runs inside that copy. It gives the copy’s corner 5 two different owners, which is a contradiction.
+? Three beats two | Two edges can rescue at most two copies. The third copy has no rescue. | pigeon
+~ so the proof of Theorem 6 runs | A check on surface triangles | The proof starts from 489, which is in one tetrahedron of $X$. It contains the corner 9, so it is not in the seam and lies in only one tetrahedron of $C_3$ too.
+::
+!pigeon | Put the owners of edges 48 and 26 in any copies you like. One copy always misses out.
+? You cannot win | There are nine ways to place two owners among three copies. In every one, some copy has neither.
+:: Remark 9 (Two copies are not enough) | paper: after Theorem 3.5 | status: check
+? Three is the limit of this trick | With two copies, each copy can have one of the two edges, and that saves both.
+Two copies glued along $A$ can be split. A computer search finds 28 blocks that work, with starts of sizes 0, 1 and 2 counted by $h=(1,9,18)$. So three is the smallest number of copies that works for this piece. The paper leaves open whether some quite different counterexample is smaller still.
+? The computer’s answer | Our program found a splitting at once. The check script on this site prints all 28 blocks.
+::
+
+# 7. Gluing makes no hidden holes | The other half
+? Checking the condition | The counterexample is only interesting if the glued shape is Cohen–Macaulay. This section shows that it is.
+:: Lemma 10 (Gluing along a good seam) | paper: Lemma 2.2 and Proposition 2.3 | status: full
+? Safe gluing | Glue two good shapes of dimension $d$ along a good seam of dimension $d$ or $d-1$. The result is good.
+Let $X_1$ and $X_2$ be Cohen–Macaulay of dimension $d$. Suppose that they meet exactly in a Cohen–Macaulay complex $A$ of dimension $d-1$ or $d$, which is full on its corners in both. Then $X_1\cup X_2$ is Cohen–Macaulay.
+? Why the seam must not be too thin | Glue two solid tetrahedra at a single point and you create the pinched corner from Section 3. A seam of dimension $d-1$ prevents that.
+::
+:: Proof | status: full
+? Check every view | For each face, compare its view in the union with its views in the two parts.
+Take a face $\sigma$ of the union. If $\sigma$ is not in $A$, it lies in only one part, and so does everything around it. Its link is the same as in that part, so it passes the test.
+? Away from the seam | Nothing changes for a face that never touches the seam from the other side.
+Now let $\sigma$ be in $A$, and suppose that it has $s$ corners. Write $L_1$, $L_2$ and $L_A$ for its links in the two parts and in the seam. The link in the union is $L_1\cup L_2$, and the two links meet exactly in $L_A$. The dimension of $L_1$ and $L_2$ is $d-s$, and the dimension of $L_A$ is at least $d-s-1$.
+? On the seam | Standing on the seam you see both sides at once, joined along what you see of the seam itself.
+There is a standard tool for the holes of a union, the Mayer–Vietoris sequence. It is a chain of maps in which each map picks up exactly where the one before stops:
+? A tool for unions | It relates holes of a union to holes of the two parts and of their overlap.
+$$\tilde H_i(L_1)\oplus\tilde H_i(L_2)\to\tilde H_i(L_1\cup L_2)\to\tilde H_{i-1}(L_A).$$
+? Holes come from somewhere | A hole of the union is either a hole of one part, or it is made when two caps are joined along a hole of the overlap that is one dimension lower.
+Let $i\lt d-s$. The left term is zero because $X_1$ and $X_2$ pass the test. The right term is zero because $i-1\lt d-s-1\leq\dim L_A$ and $A$ passes the test. When both neighbours are zero, the middle is zero as well. So the union passes the test at $\sigma$.
+? Squeezed to zero | Nothing comes in from the left and nothing leaves to the right, so nothing is there.
+::
+Our $X$ and $A$ are both shellable, and shellable shapes are Cohen–Macaulay, so the lemma applies. Glue the second copy to the first along $A$, and then glue the third copy to the result. That proves the last missing claim, and Theorem 1 follows.
+? Finishing the main theorem | The shape $C_3$ has no hidden holes and has no splitting. The guess is false. | The shellings of $X$ and $A$ are printed by our check script.
+~ Our $X$ and $A$ are both shellable | Checked by computer | We tested the listed order of the 14 tetrahedra and an order of the 5 triangles, 026, 023, 234, 347, 478. At every step the new faces have one smallest member.
+
+# 8. What else falls | Consequences
+? Knock-on effects | A second guess of Stanley’s fell on the same day.
+Stanley had also guessed in 1982 that a measure called *Stanley depth* is never less than ordinary depth. In 2008 Herzog, Jahan and Yassemi proved that, for the ring attached to a Cohen–Macaulay complex, this second guess holds exactly when the complex is partitionable.
+? Two guesses tied together | Depth is an algebraic measure of how well behaved a ring is. Stanley depth is a version you find by cutting into pieces. | Break one guess and you break the other.
+:: Corollary 11 (The depth guess is false) | paper: Section 3.2 | status: quoted
+? The second casualty | The same 42 tetrahedra give a ring that breaks the depth guess.
+The ring attached to $C_3$ has depth 4 and Stanley depth less than 4.
+? By how much? | The paper reports a computation by Lukas Katthän that the Stanley depth is 3, so the guess fails by one.
+::
+The shape $C_3$ is also *constructible*: it is built up by gluing constructible pieces of the same dimension along constructible seams one dimension lower. So it also answers a question of Hachimori, who had asked whether constructible shapes are always partitionable.
+? A stronger class falls too | Constructible sits between shellable and Cohen–Macaulay. The failure reaches that far up.
+The paper describes a still smaller patchy piece, with only five tetrahedra: 1589, 1489, 1458, 1457 and 4578, with the triangles 489, 589, 578 and 157 and their edges and corners removed. It has no splitting, which our search confirms. But its seam is not full on its corners, so the gluing recipe does not apply to it.
+? A smaller patchy example | Without a proper seam, copies cannot be glued into an honest complex. So this one does not give a smaller counterexample to the main guess.
+~ It has no splitting | Checked again here | It has 5 edges, 10 triangles and 5 tetrahedra left. There are so few choices that a program can try them all.
+:: Question 12 (Still open in the paper) | paper: Section 4 | status: open
+? What nobody knew then | The failure depends on three sheets meeting along a seam. Perhaps nicer shapes behave.
+- Can every triangulated ball be partitioned? $C_3$ is not a ball, because each seam triangle is in three tetrahedra.
+? Balls | In a ball, a triangle is in at most two tetrahedra.
+- Does partitioning work for *balanced* Cohen–Macaulay complexes, whose corners can be coloured so that each top piece uses every colour once?
+? Garsia’s original setting | Shapes that come from ordered sets are balanced. The edges of $X$ need more than four colours, so this example says nothing about them.
+- What do the $h$ numbers of a Cohen–Macaulay complex count, now that blocks are ruled out?
+? The original wish | The numbers are never negative, so there should be something to count. Blocks are not the answer.
+::

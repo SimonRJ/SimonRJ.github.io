@@ -128,7 +128,7 @@ const scenes=window.paperScenes;
     draw(0);
   }
 
-  if(!edition)window.READER_VIZ=[...(P.guide&&window.READER_VIZ||[]),(viz,H)=>{
+  if(!edition)window.READER_VIZ=[...((P.guide||P.written)&&window.READER_VIZ||[]),(viz,H)=>{
     viz.example=box=>{box.classList.add('demo');window.paperExample(box)};
     Object.entries(scenes).forEach(([name,scene])=>{viz[name]=box=>mount(box,scene)});
   }];
@@ -365,7 +365,7 @@ try {
   const span=document.createElement('span'),id='formula'+(++serial);
   const block=m.closest('[data-r]'),context=notes[block?.dataset.r]||notes.front;
   const display=m.classList.contains('display')||m.getAttribute('display')==='block';
-  const symbols=P.glossary.filter(([sym])=>sym===tex||sym.length>1&&tex?.includes(sym)&&(!P.study||!/[a-zA-Z]/.test(tex.charAt(tex.indexOf(sym)+sym.length)))).map(g=>g.slice(0,2)).slice(0,4);
+  const symbols=P.glossary.filter(([sym])=>sym===tex||sym.length>1&&tex?.includes(sym)&&(!P.study&&!P.written||!/[a-zA-Z]/.test(tex.charAt(tex.indexOf(sym)+sym.length)))).map(g=>g.slice(0,2)).slice(0,4);
   const rules=[
    [/\\(?:sum|prod)\b/,'The indices below and above the operator set the range. A sum adds the terms, while a product multiplies them.'],
    [/\\(?:binom|choose)\b/,'The binomial coefficient counts ways to choose the lower number of objects from the upper number, ignoring order.'],
@@ -377,7 +377,7 @@ try {
   ];
   const hint=rules.find(([test])=>test.test(tex||''));
   notes[id]={...context,kind:'Formula',sym:symbols.length?symbols:context.sym,
-   note:hint?hint[1]:context.note,...(P.study?window.studyMath(m,tex,context):{})};
+   note:hint&&!P.written?hint[1]:context.note,...(P.study?window.studyMath(m,tex,context):{})};
   mark(span,id);span.classList.add(display?'display-math':'inline-math');
   m.replaceWith(span);
   if(tex)span.dataset.tex=tex;
@@ -399,7 +399,7 @@ try {
   catch{span.textContent=tex;span.classList.add('tex-source')}
  }
  // Keep complete inline markup inside the sentence it belongs to.
- for(const p of body.querySelectorAll('p[data-r]')){
+ for(const p of P.written?[]:body.querySelectorAll('p[data-r]')){
   if(p.querySelector((P.guide&&!P.source?'':'.display-math,')+'table,pre,[data-r]:not([data-tex])'))continue;
   const nodes=Array.from(p.childNodes);
   const groups=[[]];

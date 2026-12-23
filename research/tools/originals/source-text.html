@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Source text for the wording check</title>
+<p>Reads one public PDF in the browser so a finished reader can be compared with its source. Nothing is stored. Use ?f=PDF address&amp;from=1&amp;to=20. Add &amp;r=stanley-06 to list the runs of six or more words that the reader shares with the PDF.</p><pre id="o">Loading</pre>
+<script type="module">
+import * as pdf from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
+pdf.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+const q=new URLSearchParams(location.search),o=document.getElementById('o');
+try{
+ const d=await pdf.getDocument(q.get('f')).promise,a=+(q.get('from')||1),b=Math.min(d.numPages,+(q.get('to')||d.numPages));
+ let out='PAGES '+d.numPages+'\n';
+ for(let p=a;p<=b;p++){
+  const c=await (await d.getPage(p)).getTextContent();let last=null,line='';out+='\n=== p'+p+'\n';
+  for(const t of c.items){
+   if(!t.str){if(t.hasEOL){line+=' '}continue}
+   const s=Math.hypot(t.transform[2],t.transform[3]),y=t.transform[5],x=t.transform[4];
+   if(last){
+    const dy=y-last.y;
+    if(Math.abs(dy)>last.s*1.05){out+=line+'\n';line='';last={y,s,x};line+=t.str;continue}
+    if(s<last.s*.85&&t.str.trim()){line+=(dy>0.5?'^':dy<-0.5?'_':'')+'{'+t.str+'}';continue}
+    line+=t.str;last={y,s:Math.max(s,last.s*.99),x};
+   }else{line+=t.str;last={y,s,x}}
+  }
+  out+=line+'\n';
+ }
+ if(q.get('r')){
+  const html=new DOMParser().parseFromString(await (await fetch('../../../read/'+q.get('r')+'.html')).text(),'text/html');
+  const data=JSON.parse(html.querySelector('#paper-data').textContent);
+  html.querySelectorAll('.math').forEach(m=>m.replaceWith(' # '));
+  const mine=[...html.querySelectorAll('#transcript p,#transcript li,#transcript h2,#transcript figcaption')].map(n=>n.textContent).concat(Object.values(data.x).flatMap(x=>[x.head,x.say,x.why||'']).map(s=>s.replace(/\$[^$]*\$/g,' # ').replace(/<[^>]+>/g,'')));
+  const words=s=>s.toLowerCase().replace(/[\u2010-\u2015]/g,'-').replace(/-\s+/g,'-').replace(/[’']/g,"'").match(/[a-z']+|#/g)||[];
+  const theirs=words(out.replace(/-\n/g,'').replace(/[_^]\{[^}]*\}/g,'')),K=6,seen=new Map();
+  for(let i=0;i+K<=theirs.length;i++){const k=theirs.slice(i,i+K).join(' ');if(!seen.has(k))seen.set(k,[]);seen.get(k).push(i)}
+  let total=0,shared=0;const runs=new Set();
+  for(const s of mine){const w=words(s);total+=w.length;
+   for(let i=0;i+K<=w.length;){let best=0;for(const j of seen.get(w.slice(i,i+K).join(' '))||[]){let n=K;while(i+n<w.length&&w[i+n]===theirs[j+n])n++;best=Math.max(best,n)}
+    if(best){runs.add(best+': '+w.slice(i,i+best).join(' '));shared+=best;i+=best}else i++}}
+  out='Reader '+q.get('r')+': '+total+' words, '+shared+' in shared runs of '+K+' or more words ('+(100*shared/total).toFixed(2)+'%), source '+theirs.length+' words\n'+[...runs].sort((a,b)=>parseInt(b)-parseInt(a)).join('\n');
+ }
+ o.textContent=out+'\nEND';
+}catch(e){o.textContent='ERROR '+e}
+</script></html>
