@@ -3653,8 +3653,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "What face counts can a sphere have?",
-"meta": "The g-theorem for spheres",
+"title": "Counting the faces of a sphere",
+"meta": "Which face counts can a triangulated sphere have? · Our own full explanation with 11 pictures and activities",
 "href": "read/stanley-01.html",
 "state": "available",
 "badge": "Interactive",
