@@ -293,20 +293,33 @@
   };
 
   T['stanley-22'] = {
-    lead: 'A counterexample: a claw-free graph on 12 vertices whose chromatic symmetric function has a negative Schur coefficient.',
-    start: 'counterexample',
+    lead: 'A counterexample: a claw-free graph on 12 vertices whose chromatic symmetric function has a negative Schur coefficient (−64), so it is not Schur positive.',
+    start: 'first_failure',
+    realAxioms: "'Stanley22.first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stanley22.second_failure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stanley22.stanley_22' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stanley22.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]",
     notes: {
       exponents: { title: 'Counting colours', text: 'Given a colouring (a list of vertex–colour pairs), this counts how many vertices got colour 0, 1, 2 and 3. It is defined case by case with <code>match</code>.' },
       alternated: { title: 'The number to compute', text: 'Adds up a contribution from every proper colouring of the graph. The result is one coefficient that would have to be at least 0 if the graph were Schur positive.' },
       negative_coefficient: { title: 'The key calculation', text: 'The coefficient is exactly −64. <code>decide +kernel</code> makes Lean’s trusted core go through all 5,376 proper colourings itself.' },
-      counterexample: { title: 'The counterexample', parts: [
-        { at: 'theorem counterexample', text: 'There are 12 different vertices and an adjacency A that is simple and claw-free, but not Schur positive.' },
+      counterexample: { title: 'The counterexample in four variables', parts: [
+        { at: 'theorem counterexample', text: 'There are 12 different vertices and an adjacency A that is simple and claw-free, but not positive in four variables. (The file <code>Stable.lean</code> extends this to every number of variables.)' },
         { at: 'refine', text: 'Name the graph (<code>vertices</code>, <code>line</code>) and fill in the four easy facts. One hole <code>?_</code> is left: “not positive”.' },
         { at: 'intro h', text: '“Not positive” means “positive leads to a contradiction”, so assume it is positive and call that h.' },
         { at: 'have hnonneg', text: 'If it were positive, the coefficient would be at least 0 (<code>obstruction</code>).' },
         { at: 'rw [negative_coefficient]', text: 'Swap in the calculated value: now hnonneg says 0 ≤ −64.' },
         { at: 'exact', text: '0 ≤ −64 is false, which Lean checks with <code>decide</code>. Contradiction, so the proof is finished.' }
-      ] }
+      ] },
+      SchurPositive: { title: 'What “Schur positive” means here', text: 'A graph is Schur positive if one list of partitions with whole-number coefficients 0 or more (<code>terms</code>) gives its chromatic symmetric polynomial in <b>every</b> number of variables n. Lean compares both sides at every monomial, after multiplying by the Vandermonde determinant.' },
+      full_implies_four: { title: 'From all sizes down to four variables', text: 'If a graph is Schur positive in the full sense, it is positive in four variables too. This is what lets a four-variable calculation disprove the full statement.' },
+      first_failure: { title: 'The first graph is not Schur positive', parts: [
+        { at: 'theorem first_failure', text: '<code>¬ SchurPositive line vertices</code>: the first graph is <b>not</b> Schur positive. ¬ means “not”.' },
+        { at: 'intro h', text: 'To prove “not”, assume it is Schur positive (call that h) and reach a contradiction. Watch Lean’s goal become <code>False</code>.' },
+        { at: 'have nonneg', text: '<code>full_implies_four</code> turns h into the four-variable version, and <code>obstruction</code> then says the special coefficient would be at least 0.' },
+        { at: 'rw [negative_coefficient]', text: 'But that coefficient was calculated to be −64. After rewriting, the fact says 0 ≤ −64.' },
+        { at: 'exact', text: '0 ≤ −64 is false (checked by <code>decide</code>), so we have a contradiction and the goal is closed. No goals are left.' }
+      ] },
+      second_failure: { title: 'The second graph is not either', text: 'The same argument for the second published graph, using its own calculated coefficient (−40).' },
+      stanley_22: { title: 'Stanley’s Problem 22, answered', text: 'There exist 12 different vertices and a simple, claw-free graph on them that is not Schur positive. The proof just puts together the pieces: the graph, its facts and <code>first_failure</code>.' },
+      disproof: { title: 'The conjecture is false', text: 'It is <b>not</b> true that every simple claw-free graph is Schur positive. Assume it is (<code>rintro h</code>), take the graph from <code>stanley_22</code> and apply h to it: contradiction.' }
     }
   };
 

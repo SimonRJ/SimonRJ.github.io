@@ -193,7 +193,7 @@
   }
   // A real theorem, labelled part by part
   function anatomy() {
-    var box = el('div', { class: 'w-anat' }, [el('h3', { text: 'How to read a Lean theorem' }), el('p', { class: 'w-intro', html: 'This is the real main theorem of the Stanley-22 proof, copied exactly from its file. It says a certain graph is a counterexample. Tap a label to see what that part means.' })]);
+    var box = el('div', { class: 'w-anat' }, [el('h3', { text: 'How to read a Lean theorem' }), el('p', { class: 'w-intro', html: 'This is a real theorem from the Stanley-22 Lean proof, copied exactly from the file <code>Stanley22.lean</code>. It says a certain graph is a counterexample when there are four variables (another file then extends this to any number). Tap a label to see what that part means.' })]);
     var code = el('div', { class: 'w-anat-code' }, [el('p', { class: 'w-loading', text: 'Loading the Lean file…' })]);
     var note = el('div', { class: 'w-anat-note', 'aria-live': 'polite' });
     box.appendChild(el('div', { class: 'w-anat-grid' }, [code, note]));

@@ -211,9 +211,9 @@ window.LEAN_CATALOG = [
 "title": "Unimodal hooks in higher Lie characters",
 "problemStatus": "Open",
 "base": "../research/opac/opac-016/project/",
-"browse": "https://github.com/SimonRJ/SimonRJ.github.io/tree/11d9056ef594d54d1bc3dce98a8723f7ad583ada/research/opac/opac-016/project",
+"browse": "https://github.com/SimonRJ/SimonRJ.github.io/tree/2060e907912cba34b9256c4a929df18339163afc/research/opac/opac-016/project",
 "repoUrl": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/opac/opac-016/project",
-"commit": "11d9056ef594d54d1bc3dce98a8723f7ad583ada",
+"commit": "2060e907912cba34b9256c4a929df18339163afc",
 "scan": {
 "sorry": 1,
 "admit": 0,
@@ -257,7 +257,7 @@ window.LEAN_CATALOG = [
 "line": 146
 }
 ],
-"zip": "zips/opac-016-11d9056.zip",
+"zip": "zips/opac-016-2060e90.zip",
 "zipBytes": 276943,
 "fileCount": 137,
 "lineCount": 18920,
@@ -696,9 +696,9 @@ window.LEAN_CATALOG = [
 "title": "Decomposing k-fold acyclic complexes",
 "problemStatus": "Disproved",
 "base": "../research/stanley/stanley-05/project/",
-"browse": "https://github.com/SimonRJ/SimonRJ.github.io/tree/11d9056ef594d54d1bc3dce98a8723f7ad583ada/research/stanley/stanley-05/project",
+"browse": "https://github.com/SimonRJ/SimonRJ.github.io/tree/2060e907912cba34b9256c4a929df18339163afc/research/stanley/stanley-05/project",
 "repoUrl": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-05/project",
-"commit": "11d9056ef594d54d1bc3dce98a8723f7ad583ada",
+"commit": "2060e907912cba34b9256c4a929df18339163afc",
 "scan": {
 "sorry": 0,
 "admit": 0,
@@ -717,7 +717,7 @@ window.LEAN_CATALOG = [
 "line": 112
 }
 ],
-"zip": "zips/stanley-05-11d9056.zip",
+"zip": "zips/stanley-05-2060e90.zip",
 "zipBytes": 29308,
 "fileCount": 9,
 "lineCount": 2124,
@@ -786,9 +786,9 @@ window.LEAN_CATALOG = [
 "title": "The Neggers–Stanley conjecture",
 "problemStatus": "Disproved",
 "base": "../research/stanley/stanley-20/project/",
-"browse": "https://github.com/SimonRJ/SimonRJ.github.io/tree/11d9056ef594d54d1bc3dce98a8723f7ad583ada/research/stanley/stanley-20/project",
+"browse": "https://github.com/SimonRJ/SimonRJ.github.io/tree/2060e907912cba34b9256c4a929df18339163afc/research/stanley/stanley-20/project",
 "repoUrl": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-20/project",
-"commit": "11d9056ef594d54d1bc3dce98a8723f7ad583ada",
+"commit": "2060e907912cba34b9256c4a929df18339163afc",
 "scan": {
 "sorry": 0,
 "admit": 0,
@@ -807,7 +807,7 @@ window.LEAN_CATALOG = [
 "line": 227
 }
 ],
-"zip": "zips/stanley-20-11d9056.zip",
+"zip": "zips/stanley-20-2060e90.zip",
 "zipBytes": 6333,
 "fileCount": 1,
 "lineCount": 233,
@@ -817,8 +817,9 @@ window.LEAN_CATALOG = [
 "id": "Stanley-22",
 "repo": "SimonRJ/stanley-22",
 "root": "lean",
-"headline": "Stanley22.lean",
+"headline": "Stable.lean",
 "check": "Build.lean",
+"checkCmd": "lake env lean -s131072 Build.lean",
 "status": "full",
 "goals": "stanley-22",
 "slug": "stanley-22",

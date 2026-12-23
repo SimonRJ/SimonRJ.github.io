@@ -54,7 +54,8 @@
     ]);
     if (p.mains && p.mains.length && p.status !== 'external') {
       var m = el('div', { class: 'lp-mains' }, [el('span', { text: 'Main results:' })]);
-      p.mains.slice(0, 8).forEach(function (x) {
+      if (t.start) m.appendChild(el('button', { type: 'button', class: 'lp-chip star', title: 'The theorem the tour starts at, in ' + p.headline, text: '★ ' + t.start, onclick: function () { openFile(p.headline, t.start, true); } }));
+      p.mains.filter(function (x) { return x.name.split('.').pop() !== t.start; }).slice(0, 7).forEach(function (x) {
         if (!x.file) return;
         m.appendChild(el('button', { type: 'button', class: 'lp-chip', title: x.file + ', line ' + x.line, text: x.name.split('.').pop(), onclick: function () { openFile(x.file, x.line - 1, true); } }));
       });
@@ -137,6 +138,7 @@
     var ver = p.toolchain.replace(/.*:v?/, '');
     var dir = p.slug;
     var chk = p.check || 'AxiomCheck.lean';
+    var tour = TOURS[p.slug] || {};
     s.appendChild(para('You do not have to trust this website. Lean can check the proof on your own computer in a few commands. The proof is right if the build succeeds, the axiom check lists only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, and the theorem’s statement says what you expect.'));
     var ol = el('ol', { class: 'lp-steps' });
     var dl = [ el('a', { class: 'lp-btn', href: p.zip, download: '' }, ['Download ' + p.zip.split('/').pop() + ' (' + LV.kb(p.zipBytes) + ')']), ghLink(p.browse, 'This exact version on GitHub (' + p.commit.slice(0, 7) + ')', 'lp-btn ghost') ];
@@ -158,12 +160,12 @@
     build.push(para('Then build everything. Lean checks every proof as it goes:'), pre('lake build'));
     build.push(para('It should finish with <code>Build completed successfully</code>. Any missing step would be reported as an error or as a warning that a declaration uses <code>sorry</code>.'));
     ol.appendChild(step('Build it', build));
-    var mains = (p.mains || []).slice(0, 4).map(function (m) { return '\'' + m.name + '\' depends on axioms: [propext, Classical.choice, Quot.sound]'; }).join('\n');
+    var mains = (p.mains || []).slice(0, 3).map(function (m) { return '\'' + m.name + '\' depends on axioms: [propext, Classical.choice, Quot.sound]'; }).join('\n');
     ol.appendChild(step('Ask which axioms it uses', [
       para('The file <code>' + esc(chk) + '</code> contains <code>#print axioms</code> lines. Run it:'),
-      pre('lake env lean ' + chk),
-      para('For each main result, Lean should answer with only the three standard axioms, like this:'),
-      pre(mains || '\'…\' depends on axioms: [propext, Classical.choice, Quot.sound]'),
+      pre(p.checkCmd || ('lake env lean ' + chk)),
+      tour.realAxioms ? para('When we ran it, Lean answered like this for the four final results:') : para('For each result, Lean should name only the standard axioms, something like this (Lean writes each name in full, and some results use fewer of the three, or none):'),
+      pre(tour.realAxioms || mains || '\'…\' depends on axioms: [propext, Classical.choice, Quot.sound]'),
       para('If you saw <code>sorryAx</code>, a step would be missing. Any other name would be an extra assumption.')
     ]));
     var stmt = [para('The axiom check cannot tell whether the theorem says what you hoped. Open the main file (★ in the file list above) and read the statement: everything in brackets before the colon is assumed.')];
@@ -178,7 +180,7 @@
       para('<b>Try Lean in your browser.</b> The <a href="https://live.lean-lang.org/" target="_blank" rel="noopener">Lean 4 web editor</a> runs Lean with Mathlib, so you can paste a short piece and see the goals. It uses its own version of Mathlib and one file at a time, so it is for exploring, not for checking a whole project.'),
       para('<b>Use GitHub in the browser.</b> On the repository page, Code → Codespaces opens a computer in the cloud where you can run the commands above without installing anything (free hours are limited).')
     ];
-    if (p.slug === 'stanley-22') more.unshift(para('<b>We did this ourselves.</b> For this page we rebuilt Stanley-22 with Lean 4.19.0. The build succeeded and Lean reported only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> for the four headline results. The goals shown in the viewer were recorded during that run.'));
+    if (p.slug === 'stanley-22') more.unshift(para('<b>We did this ourselves.</b> For this page we rebuilt Stanley-22 with Lean 4.19.0. The build succeeded, and for all 18 results in <code>Build.lean</code> Lean reported only standard axioms (some use just <code>propext</code>, and one uses none). The goals shown in the viewer were recorded during that run.'));
     ol.appendChild(step('Other ways to check', more.filter(Boolean)));
     s.appendChild(ol);
     return s;
@@ -197,10 +199,15 @@
       el('div', { html: '<h3>4. Lean checks everything</h3>If any step is wrong, Lean shows an error and the file does not build. <code>#print axioms</code> then shows which basic assumptions were used.' })
     ]));
     var g = el('div', { class: 'lp-glossary' });
-    Object.keys(GL).filter(function (w) { return GL[w].kind === 'symbol' || GL[w].kind === 'tactic'; }).slice(0, 60).forEach(function (w) {
+    var groups = [], byText = {};
+    Object.keys(GL).forEach(function (w) {
       var e = GL[w];
-      if (e.word !== w) return;
-      g.appendChild(el('div', { html: '<code>' + esc(w) + '</code>' + e.text }));
+      if (e.kind !== 'symbol' && e.kind !== 'tactic') return;
+      if (!byText[e.text]) { byText[e.text] = { words: [], text: e.text }; groups.push(byText[e.text]); }
+      byText[e.text].words.push(w);
+    });
+    groups.forEach(function (gr) {
+      g.appendChild(el('div', { html: gr.words.map(function (w) { return '<code>' + esc(w) + '</code>'; }).join(' ') + '<br>' + gr.text }));
     });
     s.appendChild(el('h3', { class: 'lp-gh', text: 'Common symbols and proof steps' }));
     s.appendChild(g);
