@@ -14,6 +14,7 @@ import threading
 import xml.etree.ElementTree as ET
 from collections import Counter
 from functools import partial
+from hashlib import sha256
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -80,6 +81,64 @@ class Document(HTMLParser):
             self.text += " " + data
 
 
+def check_original(slug, guide, html, config, ids):
+    """Check the connection between the PDF, its hit areas and the sidebar."""
+    layout = json.loads((ROOT/'problems/coordinates'/(slug+'.json')).read_text(encoding='utf-8'))
+    check(config.get('original') == layout, slug + ': stale or missing page coordinates')
+    check(re.fullmatch('[0-9a-f]{64}', layout['digest']), slug + ': invalid edition fingerprint')
+    source = config.get('sourceURL', '')
+    if source.startswith('../assets/papers/originals/'):
+        pdf = ROOT / 'read' / source
+        check(pdf.is_file() and sha256(pdf.read_bytes()).hexdigest() == layout['digest'],
+              slug + ': local PDF missing or different from annotated edition')
+    else:
+        check(source == guide['pdf'], slug + ': viewer and cited PDF differ')
+    check('papers/original.js?' in html and (ROOT/'assets/papers/original.js').is_file(),
+          slug + ': missing paper interactions')
+    paper = html.split('<article class="sheet" id="paper"',1)[-1].split('</article>',1)[0]
+    pages = layout['pages']
+    check(len(pages) == guide['pages'] == paper.count('class="source-media"'),
+          slug + ': incorrect number of PDF pages')
+    check([int(n) for n in re.findall(r' data-page="(\d+)"', paper)] == list(range(1,len(pages)+1)),
+          slug + ': PDF pages missing or out of order')
+    check(ids == ['front'] + [key for pg in pages for key,_ in pg['regions']],
+          slug + ': paper and annotation order differ')
+    check('class="passage"' not in paper and 'data-plate=' not in paper and 'class="p-detail"' not in paper,
+          slug + ': commentary belongs in the sidebar')
+    sheets = re.findall(r'<section class="leaf"[^>]*>(.*?)</section>', paper, re.S)
+    check(len(sheets) == len(pages), slug + ': missing original sheet')
+    for n, (pg, sheet) in enumerate(zip(pages, sheets), 1):
+        location = f'{slug} page {n}'
+        check(re.findall(r' data-r="([^"]+)"', sheet) == [key for key,_ in pg['regions']],
+              location + ': incorrect annotation targets')
+        check(0 <= pg['pad'] < .5 and pg['w'] > 0 and pg['h'] > 0, location + ': invalid page size')
+        check(pg['regions'] and pg['regions'][0][0] == config['pages'].get(str(n)),
+              location + ': page navigation does not start at its first annotation')
+        for key, boxes in pg['regions']:
+            check(config['x'].get(key, {}).get('page') == n, location + ': misplaced ' + key)
+        # A direct hit on a diagram takes priority, then the first matching line
+        # wins. Every passage must have a selectable point on the original.
+        targets = [*pg.get('figures', {}).items(), *pg['regions']]
+        def hit(x, y):
+            return next((key for key, boxes in targets for l,t,r,b in boxes if l <= x <= r and t <= y <= b), None)
+        for key, boxes in targets:
+            check(key in config['x'] and boxes and all(0 <= x < r <= pg['w'] and 0 <= y < b <= pg['h']
+                  for x,y,r,b in boxes), location + ': invalid highlight for ' + key)
+            check(any(hit((l+r)/2, (t+b)/2) == key for l,t,r,b in boxes),
+                  location + ': annotation obscured by another target ' + key)
+    figures = {}
+    for i, section in enumerate(guide['sections'], 1):
+        for j, part in enumerate(section['parts'], 1):
+            key = f'r{i}-{j}'
+            note = config['x'].get(key, {})
+            check(note.get('parent') == f'r{i}' and note.get('page') == part['page'] and note.get('detail'),
+                  slug + ': missing or misplaced sidebar entry ' + key)
+            check(note.get('viz') == part.get('viz'), slug + ': incorrect illustration at ' + key)
+            if part.get('viz'):
+                figures.setdefault(part['viz'], key)
+    check('example' in figures and config['figures'] == figures, slug + ': invalid illustration menu')
+
+
 def check_guide(p, urls):
     """Check that all three tiles and every interactive step belong to the same record."""
     pid, slug = p['id'], p['id'].lower()
@@ -109,8 +168,7 @@ def check_guide(p, urls):
     check(all(step.get('head') and step.get('say') for step in config['x'].values()), pid + ': empty annotation')
     check(config['pdf'] == guide['pdf'] and guide['pdf'].startswith('https://'), pid + ': invalid PDF source')
     check(set(config['redirect'].values()) <= set(ids), pid + ': broken bookmark')
-    check('example' in config['figures'] and set(config['figures']) - {'example'} ==
-          set(re.findall(r' data-plate="([^"]+)"',html)), pid + ': illustration list differs from paper')
+    check_original(slug, guide, html, config, ids)
     check('papers/'+slug+'-viz.js?' in html and (ROOT/'assets/papers'/(slug+'-viz.js')).is_file(),
           pid + ': missing animations')
     check('papers/'+slug+'-demo.js?' in html and (ROOT/'assets/papers'/(slug+'-demo.js')).is_file(),
@@ -158,6 +216,10 @@ def static_checks(problems, projects):
     sitemap = ET.parse(ROOT / "sitemap.xml")
     urls = [e.text for e in sitemap.iterfind(".//{*}loc")]
     guides = {f.stem for f in (ROOT/'problems/guides').glob('*.json')}
+    check(guides == {f.stem for f in (ROOT/'problems/coordinates').glob('*.json')},
+          'Readers and original paper coordinate files differ')
+    for module in ('pdf.min.mjs', 'pdf.worker.min.mjs'):
+        check((ROOT/'assets/pdfjs'/module).is_file(), 'Missing PDF renderer component ' + module)
     check(guides == {p['id'].lower() for p in problems.values() if any(s.get('guide') for s in p['slots'])},
           'Guide sources and research tiles differ')
     for p in problems.values():
