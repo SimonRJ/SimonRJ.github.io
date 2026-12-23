@@ -552,10 +552,10 @@ window.PROBLEMS = [
 "also": []
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Klivans and Liscio’s paper, explained",
+"meta": "Every sentence, formula and proof step in plain words, with 46 interactive pictures, games and animations",
+"href": "read/opac-007.html",
+"state": "available",
 "kind": "explained",
 "also": []
 }
