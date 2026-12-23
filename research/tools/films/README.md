@@ -36,4 +36,4 @@ Each entry in `scripts` has a title, a list of caption times in seconds and a dr
 
 ## OPAC-001 solution
 
-`opac001.py` draws the OPAC-001 solution film with the same helpers. Run it without options to render, or with `--preview`. `--ending OLD.mp4` repaints the last scene of the question film. `film.py --captions` keeps its caption list.
+`opac001.py` draws the OPAC-001 solution film with the same helpers. Run it without options to render, or with `--preview`. `--ending OLD.mp4` repaints the last scene of the question film. `film.py --captions` keeps its caption list. The film is two minutes long: the three constructions, the general theory, its uses and what is still open. `opac001_check.py` recalculates the numbers it shows and needs only Python.

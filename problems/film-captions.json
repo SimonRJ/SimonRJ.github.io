@@ -2,39 +2,67 @@
  "opac-001-solution": [
   [
    0,
-   "OPAC-001 asked for a rule that moves every partition one hour forward round a clock with five hours."
+   "OPAC-001 is solved. One paper gives three different ways to do it, and then goes further."
   ],
   [
-   3.6,
-   "Recap: rank = biggest row − number of rows. On a five-hour clock every hour holds equally many partitions of 4, 9, 14, …"
+   4.8,
+   "Score each partition: biggest row − number of rows. On a five-hour clock, every hour holds equally many partitions of 4, 9, 14, …"
   ],
   [
-   12.5,
-   "Simon Watts (December 2026) gives an exact rule for every size. Here is one of its circles for the number 9."
+   13.5,
+   "The question: find a rule that moves every partition one hour on, so that five steps bring it home. Here is one circle for 9."
   ],
   [
-   23,
-   "Step 1: give each partition five numbered tickets. A walk through plus and minus signs joins every ticket to one in the next hour."
+   21.5,
+   "Way 1: tickets. Every partition gets five. A walk through plus and minus signs joins each ticket to one in the next hour."
   ],
   [
-   32.5,
-   "Step 2: ticket 0 makes an offer. Each partition on the right accepts the offer that lands on its lowest ticket."
+   29.5,
+   "Ticket 0 makes an offer and the lowest ticket reached says yes. Refused? Go back along the accepted pair and walk on."
   ],
   [
-   41,
-   "Refused? Go back along the accepted pair and walk on. In the end everyone has exactly one partner."
+   39,
+   "Flipping the dots swaps hours 1 and 4, and hours 2 and 3. That mirror closes every circle. Seven hours work too."
   ],
   [
-   49,
-   "Step 3: flipping the dots swaps hours 1 and 4, and hours 2 and 3. This mirror closes every circle."
+   46,
+   "Way 2: counting. Trace the edge of the dots, one step at a time. The new partition is built as an edge too."
   ],
   [
-   57.5,
-   "This is in a preprint that has not yet been reviewed by a journal. Its circle rules were checked by computer in the Lean proof assistant."
+   53,
+   "At each step, count the partitions that can still be finished. The counts choose the way until one partner is left."
   ],
   [
-   62.5,
-   "In everyday words: an exact rule now exists for every size. Whether one simple move on the picture is enough is still open."
+   60.5,
+   "Way 3: sliding. Move two or three dots between the top row and the first column. This circle needs nothing else."
+  ],
+  [
+   68.5,
+   "Sliding alone moves 83% of the partitions of 54, and 99% of those of 254. The rest still use the tickets."
+  ],
+  [
+   75.5,
+   "Next question: how far must the scores jump? Add up every jump in Way 2’s circles for 9 and the total is 108."
+  ],
+  [
+   83,
+   "The paper finds the best circles. Sort the 30 scores into these six sets. The total is 72, the least any mirrored circles can have."
+  ],
+  [
+   91.5,
+   "This grows into a general theory. Take any finite collection with whole-number scores and a mirror: one test says if tidy circles exist."
+  ],
+  [
+   99.5,
+   "It gives answers for rows of 0s and 1s, and for another partition score, the crank. It also helps show what some circles cannot do."
+  ],
+  [
+   107.5,
+   "Lean, a proof-checking program, confirmed the circle rules of all three ways. The paper is a preprint and has not been refereed."
+  ],
+  [
+   113.5,
+   "Still open: one slide that works for every partition, and the exact cost when the test says no."
   ]
  ],
  "other-05-problem": [

@@ -277,7 +277,7 @@
     var url = p.cite.solutions.length ? p.cite.solutions[0].url : p.page;
     return twoWay(title, 'How to show the solution',
       function () { return formalView(so.formal, url); },
-      p.videos.solution, 'One-minute video explaining the answer to ' + p.id);
+      p.videos.solution, 'Video explaining the answer to ' + p.id);
   }
   const quickLinks=main.querySelector('.static-record .paper-actions');
   const preview=main.querySelector('.static-record .paper-preview');
