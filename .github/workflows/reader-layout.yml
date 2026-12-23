@@ -1,0 +1,29 @@
+name: Check paper layout
+on:
+  push:
+    branches: [reader-source-layout]
+    paths:
+      - 'research/tools/source_layout.py'
+      - '.github/workflows/reader-layout.yml'
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/tools
+            problems/guides
+      - name: Install PDF layout tools
+        run: sudo apt-get -qq update && sudo apt-get install -y poppler-utils
+      - name: Check source pagination and text coordinates
+        run: python3 research/tools/source_layout.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-layout
+          path: paper-layout/*.json
+          retention-days: 1
