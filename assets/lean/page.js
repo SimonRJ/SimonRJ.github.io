@@ -8,12 +8,22 @@
   var LV = window.LeanViewer, el = LV.el, esc = LV.esc;
   var bySlug = {};
   CAT.forEach(function (p) { bySlug[p.slug] = p; });
+  CAT.filter(p=>p.status==='external' && p.headline).forEach(p=>{
+    const tour=TOURS[p.slug] ||= {};
+    tour.lead ||= esc(p.lead || '');
+    const m=p.mains[0];
+    if(m){
+      tour.start=m.name;
+      tour.notes ||= {};
+      tour.notes[m.name]={title:m.name,text:tour.lead};
+    }
+  });
   var main = document.getElementById('lp-main');
   var STATUS = {
     full: ['Complete', 'The register records a complete formalisation of the result described here.'],
     conditional: ['Conditional', 'The formal proof depends on mathematical inputs stated as hypotheses.'],
     progress: ['In progress', 'The archived argument leaves proof obligations open.'],
-    external: ['External', 'The formalisation is maintained separately. Its source and build instructions are linked below.']
+    external: ['External', 'The viewer reads selected files from the pinned external revision. The library has not verified this build.']
   };
   // Scope is specific to the revision displayed. Recorded status is separate from CI.
   var SCOPE = {
@@ -108,7 +118,7 @@
       el('p', { class: 'lp-statusnote', html: note })
     ]);
     var entries = keyDeclarations(p);
-    if (entries.length && p.status !== 'external') {
+    if (entries.length) {
       var m = el('div', { class: 'lp-mains' }, [el('span', { text: 'Declarations' })]);
       entries.slice(0, 4).forEach(function (x, i) {
         var name = x.name.split('.').pop();
@@ -148,6 +158,7 @@
   }
   function flagNote(p) {
     if (!p.flagged || !p.flagged.length) return '';
+    if (p.flagged.length>3) return ' Source scan of the displayed files: '+['sorry','admit','axiom','native_decide'].map(k=>k+' × '+p.scan[k]).join(', ')+'.';
     return ' The source scan found ' + p.flagged.map(function (f) { return Object.keys(f).filter(function (k) { return k !== 'path'; }).map(function (k) { return f[k] + ' ' + esc(k); }).join(', ') + ' in <code>' + esc(f.path) + '</code>'; }).join(', ') + '.' +
       (p.slug === 'opac-016' ? ' That draft is outside the default build.' : '');
   }
@@ -227,7 +238,7 @@
     var s = el('section', { class: 'lp-sec', id: 'check' });
     s.appendChild(el('h2', { text: 'Reproduce the checks' }));
     if (p.status === 'external') {
-      s.appendChild(para('This proof lives in its own repository, which explains how to build it. ' + 'This page links to the exact version the site refers to.'));
+      s.appendChild(para('Use the upstream repository for the complete source, dependencies and build instructions. ' + 'This page links to the exact version the site refers to.'));
       s.appendChild(el('div', { class: 'btns' }, [ghLink(p.browse, 'This exact version on GitHub', 'lp-btn'), ghLink(p.archive, 'Download it as a zip from GitHub', 'lp-btn alt')]));
       return s;
     }
@@ -368,7 +379,7 @@
     ]));
     main.appendChild(card(p));
     window.scrollTo(0, 0);
-    if (p.status === 'external') {
+    if (p.status === 'external' && !p.headline) {
       appendReference(p);
       return;
     }
@@ -386,7 +397,7 @@
       return res.json();
     }).then(function (d) {
       if (instance !== viewer) return;
-      files = [{ path: 'README.md', readme: true }].concat(d.files);
+      files = p.status === 'external' ? d.files : [{ path: 'README.md', readme: true }].concat(d.files);
       body.replaceChild(fileList(p, files), body.firstChild);
       loadSelection(p);
     }).catch(function () {

@@ -116,6 +116,12 @@ def main():
         lean = next((s for s in slots if s["kind"] == "lean"), None)
         if bool(lean) != (coverage != "none"):
             raise SystemExit(pid+" has conflicting Lean records")
+        if project and coverage=="external" and project.get("headline"):
+            lean["href"]="lean/#"+project["slug"]
+        if pid=="Other-05":
+            lean["href"]=""
+        if pid=="Other-18":
+            slots=[s for s in slots if s["kind"]!="explained"]
         if shared:
             lean["href"] = "lean/#opac-038/Proof/AllParameters.lean:L28"
         elif project and coverage != "external":

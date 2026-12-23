@@ -125,6 +125,7 @@ def main(clones):
     zips_dir = os.path.join(SITE, 'lean', 'zips')
     os.makedirs(zips_dir, exist_ok=True)
     for p in cfg['projects']:
+        if p.get('status')=='external':continue
         slug = p['id'].lower()
         e = {k: p[k] for k in p if k not in ('clone',)}
         e['slug'] = slug
@@ -220,6 +221,10 @@ def main(clones):
         e['lineCount'] = sum(f['lines'] for f in e['files'])
         e['flagged'] = [dict(path=f['path'], **f['flags']) for f in e['files'] if f['flags']]
     index = [{k: v for k, v in e.items() if k != 'files'} for e in out]
+    for external in json.load(open(os.path.join(HERE,'external_lean.json'),encoding='utf-8')):
+        manifest = json.load(open(os.path.join(pdir,external['slug']+'.json'),encoding='utf-8'))
+        assert manifest['id']==external['id'] and external['headline'] in [f['path'] for f in manifest['files']]
+        index.append(external)
     js = '// Built by research/tools/build_lean_viewer.py from research/tools/lean_projects.json. Do not edit by hand.\nwindow.LEAN_CATALOG = ' + json.dumps(index, ensure_ascii=False, indent=0) + ';\n'
     os.makedirs(os.path.join(SITE, 'assets', 'lean'), exist_ok=True)
     open(os.path.join(SITE, 'assets', 'lean', 'catalog.js'), 'w', encoding='utf-8').write(js)

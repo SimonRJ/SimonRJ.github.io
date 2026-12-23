@@ -151,7 +151,7 @@
     }
     const action = guided ? {lean:'Open Lean project',paper:'Open original paper',explained:'Read it explained'}[s.kind] : CTA[s.kind];
     if (on) body.appendChild(link(s.href, { class: 'go', 'aria-label': action + ' · ' + s.title }, [action]));
-    return el('article', { class: 'slot ' + (on ? 'on' : 'off') }, [
+    return el('article', { class: 'slot ' + (on ? 'on' : 'off'), 'aria-disabled':String(!on) }, [
       el('div', { class: 'art k-' + s.kind }, [svg(s.kind), el('span', { class: 'state', text: s.badge || STATE_LABEL[s.state] || 'Available' })]),
       body
     ]);
@@ -301,9 +301,12 @@
         el('h2', { text: p.status === 'pending' ? (p.label === 'Announced' ? 'Announcement' : 'Proposed proof') : p.cite.solutions.length > 1 ? 'Solution papers' : 'Solution paper' })
       ].concat(p.cite.solutions.length ? p.cite.solutions.map(citeBlock) : [el('p', { class: 'small', text: 'No complete solution citation is listed for ' + p.id + '.' })]));
     } else {
-      const guided = p.slots.some(s => s.guide);
-      panel = p.slots.some(s=>s.href) ? el('div', { class: guided ? 'slots with-guide' : 'slots' }, p.slots.filter(s=>s.href).map(s=>slotCard(s,guided)))
-        : el('p', { class: 'small', text: 'No complete formalisation or solution paper is listed. See the sources above for the current state of the problem.' });
+      const cards = ['lean','paper','explained'].map(kind => {
+        const item = p.slots.find(s => s.kind === kind && s.href);
+        return slotCard(item || {kind, title:'Not available yet', badge:'Unavailable',
+          meta:{lean:'No Lean source is available in the viewer.',paper:'No solution or partial result is listed.',explained:'No full interactive edition is available.'}[kind]}, true);
+      });
+      panel = el('div', {class:'slots with-guide'}, cards);
     }
     panel.classList.add('panel');
     math(panel);

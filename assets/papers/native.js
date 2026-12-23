@@ -1,0 +1,304 @@
+// Render source text in the same document as the OPAC reader.
+(async function(){
+'use strict';
+const P=window.PAPER=JSON.parse(document.getElementById('paper-data').textContent);
+const scenes=window.paperScenes;
+  const palette={ink:'#192c43',teal:'#007769',purple:'#6947ae',gold:'#b95b0a',red:'#b53e4b',
+    muted:'#506479',mist:'#e9eef3',mint:'#c6eae0',sand:'#fae7b9',line:'#aebec8',white:'#ffffff',none:'none'};
+  const colour=c=>palette[c]||c;
+  const ns='http://www.w3.org/2000/svg';
+  function painter(svg) {
+    function add(type, attrs) {
+      const n=document.createElementNS(ns,type);
+      for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,String(v));
+      svg.appendChild(n);
+      return n;
+    }
+    function line(x1,y1,x2,y2,c='line',w=2,dash=false) {
+      return add('line',{x1,y1,x2,y2,stroke:colour(c),'stroke-width':w,'stroke-linecap':'round','stroke-dasharray':dash?'4 4':'none'});
+    }
+    return {
+      line,
+      arrow(x,y,u,v,c='teal',w=2) {
+        const a=Math.atan2(v-y,u-x),h=Math.min(8,Math.hypot(v-y,u-x)*.4);
+        line(x,y,u,v,c,w);
+        for (const b of [a+.54,a-.54]) line(u,v,u-h*Math.cos(b),v-h*Math.sin(b),c,w);
+      },
+      circle(cx,cy,r,fill='teal',edge='none',w=1.5) {
+        return add('circle',{cx,cy,r,fill:colour(fill),stroke:colour(edge),'stroke-width':w});
+      },
+      rect(x,y,width,height,fill='mist',edge='none',rx=4) {
+        return add('rect',{x,y,width,height,fill:colour(fill),stroke:colour(edge),rx});
+      },
+      path(d,edge='teal',w=2,fill='none') {
+        return add('path',{d,stroke:colour(edge),'stroke-width':w,fill:colour(fill),'stroke-linejoin':'round','stroke-linecap':'round'});
+      },
+      text(x,y,s,c='ink',size=13,anchor='middle') {
+        const n=add('text',{x,y,'font-size':size,'text-anchor':anchor,'dominant-baseline':'central',fill:colour(c)});
+        n.textContent=s;
+        return n;
+      }
+    };
+  }
+  function canvas(scene) {
+    const svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 320 '+(scene.height||186));
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label',scene.title);
+    return svg;
+  }
+  function fit(svg) {
+    // A few long integer and formula labels need to be fitted between the margins.
+    for(const t of svg.querySelectorAll('text')) {
+      const x=Number(t.getAttribute('x')), anchor=t.getAttribute('text-anchor');
+      const room=(anchor==='start'?320-x:anchor==='end'?x:2*Math.min(x,320-x))-3;
+      if(room>12 && t.getComputedTextLength && t.getComputedTextLength()>room) {
+        t.setAttribute('textLength',String(room));
+        t.setAttribute('lengthAdjust','spacingAndGlyphs');
+      }
+    }
+  }
+  function mount(box,scene) {
+    box.classList.add('demo','motion');
+    box.innerHTML='<h3></h3><div class="frames"><button type="button" class="run">Play</button>'+
+      '<button type="button" aria-label="Previous frame">‹</button><input type="range" min="0" step="1" aria-label="Animation frame">'+
+      '<button type="button" aria-label="Next frame">›</button><span></span></div><output aria-live="off"></output>';
+    box.firstChild.textContent=scene.title;
+    const svg=canvas(scene),g=painter(svg),bar=box.querySelector('.frames');
+    bar.before(svg);
+    const [play,back,slider,forward,count]=bar.children, out=box.querySelector('output');
+    let timer=0, at=0;
+    const last=scene.last;
+    slider.max=last;
+    function stop() {
+      clearInterval(timer);
+      timer=0;
+      play.textContent=at===last?'Replay':'Play';
+    }
+    function draw(frame) {
+      at=Math.max(0,Math.min(frame,last));
+      svg.replaceChildren();
+      out.textContent=scene.draw(at,g);
+      fit(svg);
+      slider.value=at;
+      count.textContent=(at+1)+' / '+(last+1);
+      slider.setAttribute('aria-valuetext','Frame '+(at+1)+' of '+(last+1));
+      back.disabled=at===0;
+      forward.disabled=at===last;
+      if (at===last || !timer) stop();
+    }
+    function move(frame) {stop();draw(frame)}
+    back.onclick=()=>move(at-1);
+    forward.onclick=()=>move(at+1);
+    slider.oninput=()=>move(+slider.value);
+    play.onclick=()=>{
+      if (timer) return stop();
+      if (at===last) draw(0);
+      play.textContent='Pause';
+      const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?1800:
+        last>150?130:last>40?460:last>12?880:1550;
+      timer=setInterval(()=>{
+        if (!box.isConnected||document.hidden||document.body.classList.contains('sheet-min')) return stop();
+        draw(at+1);
+      },delay);
+    };
+    box.addEventListener('keydown',e=>{
+      if(e.target===slider) return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();e.stopPropagation();move(at+(e.key==='ArrowRight'?1:-1));
+      }
+    });
+    draw(0);
+  }
+
+  window.READER_VIZ=[(viz,H)=>{
+    viz.example=box=>{box.classList.add('demo');window.paperExample(box)};
+    Object.entries(scenes).forEach(([name,scene])=>{viz[name]=box=>mount(box,scene)});
+  }];
+
+const sheet=document.querySelector('#paper'), body=document.querySelector('#transcript');
+const loading=document.querySelector('#loading');
+try {
+ if(P.source){
+  const response=await fetch(P.source,{credentials:'omit',signal:AbortSignal.timeout(45000)});
+  if(!response.ok)throw Error(response.status);
+  const safe=DOMPurify.sanitize(await response.text(),{
+   ADD_ATTR:['alttext'],RETURN_DOM_FRAGMENT:true,USE_PROFILES:{html:true,mathMl:true,svg:true},
+   FORBID_TAGS:['style','form','button','input','textarea','select','audio','video','template'],
+   FORBID_ATTR:['style','name','srcset'],ALLOW_DATA_ATTR:false
+  });
+  const article=safe.querySelector('article.ltx_document');
+  if(!article||!article.querySelector('math'))throw Error('Missing article');
+  for(const el of article.querySelectorAll('[id]'))el.id='src-'+el.id;
+  for(const a of article.querySelectorAll('a[href]')){
+   const href=a.getAttribute('href');
+   if(href.startsWith('#'))a.href='#src-'+href.slice(1);
+   else {const url=new URL(href,P.source); if(url.protocol==='https:'||url.protocol==='http:'){a.href=url;a.target='_blank';a.rel='noopener'}else a.removeAttribute('href')}
+  }
+  for(const img of article.querySelectorAll('img')){
+   const url=new URL(img.getAttribute('src'),P.source);
+   if(url.origin==='https://arxiv.org'){img.src=url;img.loading='lazy'}else img.removeAttribute('src');
+  }
+  body.replaceChildren(...article.childNodes);
+ }
+ const notes=P.x, entries=Object.entries(notes), parts=entries.filter(([id])=>/^r\d+-/.test(id));
+ const words=s=>new Set(s.toLowerCase().match(/[a-z]{4,}|\d{2,}/g)||[]);
+ const overlap=(a,b)=>{let n=0;for(const w of a)if(b.has(w))n++;return n/Math.sqrt(Math.max(1,a.size*b.size))};
+ const heads=Array.from(body.querySelectorAll('h1:not(.title,.ltx_title_document),h2,h3,h4,h5,.ltx_title_abstract,.abstract-title,.ltx_title_bibliography'));
+ const units=Array.from(body.querySelectorAll('p,li:not(:has(p)),table.ltx_eqn_table,figure,.csl-entry,pre,.ltx_bibitem:not(:has(p))'));
+ const all=Array.from(body.querySelectorAll('*'));
+ const pos=new Map(all.map((n,i)=>[n,i]));
+ const sections=entries.filter(([id])=>/^r\d+$/.test(id));
+ const anchors=[[0,0]];
+ let previous=0;
+ for(const h of heads){
+  let best=.39,index=-1;
+  const title=words(h.textContent);
+  for(let j=previous;j<sections.length;j++){
+   const score=overlap(title,words(sections[j][1].head));
+   if(score>best){best=score;index=j}
+  }
+  if(index<0)continue;
+  const id=sections[index][0], ix=parts.findIndex(([,x])=>x.parent===id);
+  const unit=units.filter(u=>pos.get(u)<pos.get(h)).length;
+  if(ix>=0 && unit<units.length){anchors.push([unit,ix]);previous=index+1;mark(h,id)}
+ }
+ anchors.push([units.length,parts.length]);
+ const lex=parts.map(([,x])=>words(x.detail+' '+x.head+' '+x.say));
+ function mark(node,id){
+  if(!node||node.dataset.r)return;
+  node.classList.add('r');node.dataset.r=id;
+ }
+ mark(body,'front');body.classList.add('front');mark(body.querySelector('h1'),'title');mark(body.querySelector('.ltx_authors,.author,.date'),'authors');
+ body.querySelector('h1')?.classList.add('ptitle');
+ const used=new Set(), alias={}, assigned=new Map();
+ // Align in reading order between matched headings. Nearby distinctive terms
+ // separate neighbouring proof steps when paragraphs wrap differently.
+ for(let j=1;j<anchors.length;j++){
+  const [a,b]=anchors[j-1], [z,y]=anchors[j];
+  let last=b;
+  for(let t=a;t<z;t++){
+   const center=b+(y-b)*(t-a)/(z-a), terms=words(units[t].textContent);
+   let best=-Infinity,idx=Math.min(parts.length-1,Math.max(last,Math.floor(center)));
+   for(let k=Math.max(last,Math.floor(center)-3);k<Math.min(y,center+4);k++){
+    let value=overlap(terms,lex[k])-.055*Math.abs(k-center);
+    if(value>best){best=value;idx=k}
+   }
+   last=idx;const [id,note]=parts[idx];
+   const key=used.has(id)?'block'+t:id;used.add(id);notes[key]=note;assigned.set(units[t],key);
+   mark(units[t],key);
+  }
+ }
+ const targets=new Map([...body.querySelectorAll('[data-r]')].map(n=>[n.dataset.r,n]));
+ for(const [i,[id,x]] of parts.entries()){
+  if(targets.has(id))continue;
+  const fallback=parts.slice(i+1).find(([k])=>targets.has(k))||parts.slice(0,i).reverse().find(([k])=>targets.has(k));
+  if(fallback)alias[id]=fallback[0];
+ }
+ for(const [id] of sections){
+  const first=parts.find(([,x])=>x.parent===id)?.[0];
+  if(!targets.has(id))alias[id]=alias[first]||first;
+ }
+ for(const [id,x] of sections){
+  const h=targets.get(id),s=h?.closest('section,.ltx_abstract,.abstract');
+  if(s&&!s.dataset.r){h.removeAttribute('data-r');h.classList.remove('r');mark(s,id)}
+ }
+ P.roadmap=P.roadmap.map(([id,...rest])=>[alias[id]||id,...rest]);
+ P.glossary.forEach(g=>g[2]=alias[g[2]]||g[2]);
+ const hash=location.hash.slice(1),dest=P.redirect[hash]||hash;
+ if(alias[dest]||dest!==hash)history.replaceState(null,'','#'+(alias[dest]||dest));
+ // Give every expression its own keyboard and pointer target. Keep upstream
+ // MathML for constructs outside KaTeX's supported subset.
+ const pending=new WeakMap();
+ const mathObserver=window.IntersectionObserver?new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   mathObserver.unobserve(entry.target);pending.get(entry.target)?.();pending.delete(entry.target);
+  }
+ },{rootMargin:'600px'}):null;
+ let serial=0;
+ for(const m of body.querySelectorAll('math,span.math')){
+  const original=m.localName==='math',tex=original?m.getAttribute('alttext'):m.textContent.trim().slice(2,-2);
+  const span=document.createElement('span'),id='formula'+(++serial);
+  const block=m.closest('[data-r]'),context=notes[block?.dataset.r]||notes.front;
+  const display=m.classList.contains('display')||m.getAttribute('display')==='block';
+  const symbols=P.glossary.filter(([sym])=>sym===tex||sym.length>1&&tex?.includes(sym)).map(g=>g.slice(0,2)).slice(0,4);
+  const rules=[
+   [/\\(?:sum|prod)\b/,'The indices below and above the operator set the range. A sum adds the terms, while a product multiplies them.'],
+   [/\\(?:binom|choose)\b/,'The binomial coefficient counts ways to choose the lower number of objects from the upper number, ignoring order.'],
+   [/\\(?:forall|exists)\b/,'Read the quantifiers in order. A choice made after “for every” can depend on the object just introduced.'],
+   [/\\(?:leq?|geq?)\b/,'Compare the expressions on either side. Equality is allowed at this bound.'],
+   [/\\(?:iff|Leftrightarrow)\b/,'The implication goes both ways. Either condition can replace the other.'],
+   [/\\(?:subseteq|supseteq)\b/,'The inclusion allows the two sets to coincide.'],
+   [/\\(?:cap|cup)\b/,'An intersection keeps common elements. A union keeps elements from either set.']
+  ];
+  const hint=rules.find(([test])=>test.test(tex||''));
+  notes[id]={...context,kind:'Formula',sym:symbols.length?symbols:context.sym,
+   note:hint?hint[1]:context.note};
+  mark(span,id);span.classList.add(display?'display-math':'inline-math');
+  m.replaceWith(span);
+  if(tex)span.dataset.tex=tex;
+  if(original){
+   span.append(m);
+   if(tex) {
+    const render=()=>{
+     try {
+      const copy=document.createElement('span');
+      katex.render(tex,copy,{displayMode:display,strict:'ignore',trust:false,throwOnError:true,maxExpand:1000,maxSize:30});
+      span.replaceChildren(copy);
+     } catch (_) { /* Keep the authoritative MathML. */ }
+    };
+    if(mathObserver){pending.set(span,render);mathObserver.observe(span)}else render();
+   }
+   continue;
+  }
+  try{katex.render(tex.replace(/\\label\{[^}]*\}/g,'').replace(/\\(?:toprule|bottomrule|midrule)/g,'\\hline ').replace(/\\multicolumn\{1\}\{c\}/g,''),span,{displayMode:display,strict:'ignore',throwOnError:true,trust:false})}
+  catch{span.textContent=tex;span.classList.add('tex-source')}
+ }
+ // Keep complete inline markup inside the sentence it belongs to.
+ for(const p of body.querySelectorAll('p[data-r]')){
+  if(p.querySelector('.display-math,table,pre'))continue;
+  const nodes=Array.from(p.childNodes);
+  const groups=[[]];
+  for(const n of nodes){
+   if(n.nodeType!==3){groups.at(-1).push(n);continue}
+   const segments=n.textContent.split(/(?<=[.!?])(?=\s+[A-Z])/);
+   segments.forEach((text,i)=>{
+    if(i)groups.push([]);
+    groups.at(-1).push(document.createTextNode(text));
+   });
+  }
+  if(groups.length<2)continue;
+  const base=notes[p.dataset.r];
+  const spans=groups.map(group=>{
+   const el=document.createElement('span'),id='sentence'+(++serial);
+   el.append(...group);
+   notes[id]={...base,kind:'Sentence'};
+   mark(el,id);return el;
+  });
+  p.replaceChildren(...spans);
+ }
+ // Section navigation and every original animation stay accessible even
+ // where two editorial explanations share one source paragraph.
+ const choices=document.getElementById('figures');
+ for(const [name,key] of Object.entries(P.figures)){
+  const id=alias[key]||key;
+  choices.add(new Option(notes[key].head,key));
+  if(id!==key&&!notes[id].viz)notes[id]={...notes[id],viz:name};
+ }
+ choices.onchange=()=>{
+   const key=choices.value;if(!key)return;
+   const target=targets.get(alias[key]||key);
+   if(target){const saved=notes[target.dataset.r];notes[target.dataset.r]=notes[key];
+    target.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+    notes[target.dataset.r]=saved}
+   choices.selectedIndex=0;
+ };
+ loading.remove();
+ document.querySelectorAll('.tools button,.tools select').forEach(n=>n.disabled=false);
+ const reader=document.createElement('script');reader.src='../assets/reader.js?v=20261221b';document.head.append(reader);
+} catch(error){
+ loading.textContent='The full text could not be loaded. Retry or use the original source above.';
+ const b=document.createElement('button');b.className='btn';b.textContent='Retry';b.onclick=()=>location.reload();loading.append(' ',b);
+ console.error(error);
+}
+})();

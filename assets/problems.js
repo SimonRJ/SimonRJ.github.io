@@ -6242,7 +6242,7 @@ window.PROBLEMS = [
 {
 "title": "Aguilera’s gap theorem",
 "meta": "Lean sources and finite certificates for the second proposed proof. Independent review is pending.",
-"href": "https://doi.org/10.5281/zenodo.25307968",
+"href": "",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -6276,7 +6276,7 @@ window.PROBLEMS = [
 "meta": "Follow the proposed proof from linear extensions to the certificates and appendices.",
 "href": "read/other-05.html",
 "state": "available",
-"badge": "456 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -6422,7 +6422,7 @@ window.PROBLEMS = [
 {
 "title": "The unique maximiser",
 "meta": "Tom Adamczewski’s project covers the inequality and equality case in every dimension, independently of Dai and co-authors.",
-"href": "https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128",
+"href": "lean/#other-06",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -6464,7 +6464,7 @@ window.PROBLEMS = [
 "meta": "Trace the matrix argument through every order and the six certificate appendices.",
 "href": "read/other-06.html",
 "state": "available",
-"badge": "184 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -6648,7 +6648,7 @@ window.PROBLEMS = [
 {
 "title": "Cyclic Latin squares",
 "meta": "Formal Conjectures proves the even cyclic case has no transversal. The two general conjectures appear as statements with proof gaps.",
-"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172",
+"href": "lean/#other-07",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -6686,7 +6686,7 @@ window.PROBLEMS = [
 "meta": "Work through the matching, switching and absorption proofs and their applications.",
 "href": "read/other-07.html",
 "state": "available",
-"badge": "390 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -6811,7 +6811,7 @@ window.PROBLEMS = [
 {
 "title": "Small cases and sieve checks",
 "meta": "David Silver’s separate project includes Lean proofs through ten runners. Larger cases also use external computations.",
-"href": "https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20",
+"href": "lean/#other-08",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -6869,7 +6869,7 @@ window.PROBLEMS = [
 "meta": "Explore the lattice estimates, prime sieve and calculations for both runner counts.",
 "href": "read/other-08.html",
 "state": "available",
-"badge": "164 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -6991,7 +6991,7 @@ window.PROBLEMS = [
 {
 "title": "Why 872 is the minimum",
 "meta": "Jakub Halfar’s lower bound matches Houston’s construction for six symbols. Seven symbols remain open.",
-"href": "https://github.com/jhalfar/superpermutation-almanac-lean/blob/7b7b96dd3c8c9b83cb517e370deaec58cff5b6f6/AlmanacSolution.lean#L9",
+"href": "lean/#other-09",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -7029,7 +7029,7 @@ window.PROBLEMS = [
 "meta": "Construct the route, inspect the overlaps and test the six-symbol word.",
 "href": "read/other-09.html",
 "state": "available",
-"badge": "65 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -7149,7 +7149,7 @@ window.PROBLEMS = [
 {
 "title": "Counting short strips",
 "meta": "Leaps in Bounds uses noncrossing permutations to prove upper bounds for strips of four to seven stamps.",
-"href": "https://github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149",
+"href": "lean/#other-10",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -7187,7 +7187,7 @@ window.PROBLEMS = [
 "meta": "Explore the folds, meanders, symmetry classes and enumeration tables.",
 "href": "read/other-10.html",
 "state": "available",
-"badge": "134 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -7307,7 +7307,7 @@ window.PROBLEMS = [
 {
 "title": "The 2n upper bound",
 "meta": "Formal Conjectures proves the general column bound. Setting k = 3 gives 2n. Whether every grid attains it is open.",
-"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81",
+"href": "lean/#other-11",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -7345,7 +7345,7 @@ window.PROBLEMS = [
 "meta": "Build the constraint model and check the grid constructions through side 60.",
 "href": "read/other-11.html",
 "state": "available",
-"badge": "141 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -7466,7 +7466,7 @@ window.PROBLEMS = [
 {
 "title": "The unconditional bound",
 "meta": "Kravatskiy’s integration applies the formal abc theorem to the paper’s reduction. It does not identify the exact maximiser.",
-"href": "https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean#L13-L33",
+"href": "lean/#other-12",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -7504,7 +7504,7 @@ window.PROBLEMS = [
 "meta": "Follow the reduction through the circle argument, abc and residue counting.",
 "href": "read/other-12.html",
 "state": "available",
-"badge": "69 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -7694,7 +7694,7 @@ window.PROBLEMS = [
 {
 "title": "The fixed-petal theorem",
 "meta": "OpenAI’s Lean proof gives an exponential bound for equal-size sets. The paper also estimates how the base depends on the petal count.",
-"href": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/Sunflower/FixedBase.lean#L41",
+"href": "lean/#other-13",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -7724,7 +7724,7 @@ window.PROBLEMS = [
 "meta": "Follow both parts, from the planar construction to the quantitative petal bound.",
 "href": "read/other-13.html",
 "state": "available",
-"badge": "281 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -7906,7 +7906,7 @@ window.PROBLEMS = [
 {
 "title": "A frequency above 40.02%",
 "meta": "This separate project proves a stronger lower bound than the paper below. The conjecture asks for at least 50%.",
-"href": "https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29",
+"href": "lean/#other-14",
 "state": "available",
 "badge": "External Lean",
 "also": [],
@@ -7939,7 +7939,7 @@ window.PROBLEMS = [
 "meta": "Explore the entropy proof and recalculate the two tables in the appendix.",
 "href": "read/other-14.html",
 "state": "available",
-"badge": "93 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -8059,7 +8059,7 @@ window.PROBLEMS = [
 {
 "title": "The first two values",
 "meta": "Formal Conjectures proves m(1) = 1 and m(2) = 3. Its later statements have proof gaps, including the bounds for five-element sets.",
-"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L54-L123",
+"href": "lean/#other-15",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -8101,7 +8101,7 @@ window.PROBLEMS = [
 "meta": "Work through both theorems, including the fixed-vertex and Catalan arguments.",
 "href": "read/other-15.html",
 "state": "available",
-"badge": "89 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -8220,7 +8220,7 @@ window.PROBLEMS = [
 {
 "title": "Two ways to count",
 "meta": "Formal Conjectures proves the equivalence of monotone functions and antichains for counting. It does not compute M(10).",
-"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L228",
+"href": "lean/#other-16",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -8262,7 +8262,7 @@ window.PROBLEMS = [
 "meta": "Rebuild the count, explore the circuitry and follow the independent checks.",
 "href": "read/other-16.html",
 "state": "available",
-"badge": "72 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -8383,7 +8383,7 @@ window.PROBLEMS = [
 {
 "title": "The six-vertex theorem",
 "meta": "Mayank Kejriwal proves R(3,3) = 6, the example in the film. The paper’s upper bound of 46 concerns R(5,5).",
-"href": "https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136",
+"href": "lean/#other-17",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -8429,7 +8429,7 @@ window.PROBLEMS = [
 "meta": "Follow the graph reductions, searches and cross-checks behind the upper bound.",
 "href": "read/other-17.html",
 "state": "available",
-"badge": "113 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []
@@ -8548,7 +8548,7 @@ window.PROBLEMS = [
 {
 "title": "Growth for long progressions",
 "meta": "OpenAI proves a lower bound for sufficiently long progressions. This is separate from the six-term calculation in the article.",
-"href": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41",
+"href": "lean/#other-18",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -8584,16 +8584,6 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
-},
-{
-"title": "The last safe colouring",
-"meta": "Follow the search, hardware checks and longest surviving colourings.",
-"href": "read/other-18.html",
-"state": "available",
-"badge": "90 parts",
-"guide": true,
-"kind": "explained",
-"also": []
 }
 ],
 "statement": {
@@ -8710,7 +8700,7 @@ window.PROBLEMS = [
 {
 "title": "Bounding the growth constant",
 "meta": "Tomar’s project bounds the growth constant. Its axiom report includes 181 native computation checks. Jensen’s paper counts walks of fixed lengths.",
-"href": "https://github.com/tejasvi/connective-constant-bound/tree/v8/lean",
+"href": "lean/#other-19",
 "state": "available",
 "badge": "External Lean",
 "also": [
@@ -8752,7 +8742,7 @@ window.PROBLEMS = [
 "meta": "Trace the transfer matrix, walk counts and analysis of the series.",
 "href": "read/other-19.html",
 "state": "available",
-"badge": "126 parts",
+"badge": "Interactive",
 "guide": true,
 "kind": "explained",
 "also": []

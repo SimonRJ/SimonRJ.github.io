@@ -129,7 +129,7 @@ function render(el, isPreview) {
  if (x.detail) out += '<div class="p-detail"><h3>In plain terms</h3>' + x.detail + '</div>';
  if (x.why) out += '<div class="p-why"><h3>Why it is here</h3><p>' + x.why + '</p></div>';
  if (x.note) out += '<div class="p-note">' + x.note + '</div>';
- if (kids.length) out += '<div class="p-kids"><h3>Inside this part</h3><div>' + kids.map(function (k) { var kx = X[idOf(k)] || {}; return '<button type="button" data-go="' + idOf(k) + '"><span class="kchip k-' + kindClass(kx.kind) + '">' + esc(kx.kind || '') + '</span>' + stripTags(kx.head || '') + '</button>'; }).join('') + '</div></div>';
+ if (kids.length && kids.length <= 30) out += '<div class="p-kids"><h3>Inside this part</h3><div>' + kids.map(function (k) { var kx = X[idOf(k)] || {}; return '<button type="button" data-go="' + idOf(k) + '"><span class="kchip k-' + kindClass(kx.kind) + '">' + esc(kx.kind || '') + '</span>' + stripTags(kx.head || '') + '</button>'; }).join('') + '</div></div>';
  out += '<div class="p-nav">' +
   '<button type="button" class="btn" data-step="-1"' + (i <= 0 ? ' disabled' : '') + '>Previous</button>' +
   (chain.length ? '<button type="button" class="btn" data-go="' + idOf(chain[chain.length - 1]) + '">Zoom out</button>' : '') +
@@ -181,14 +181,14 @@ sheet.addEventListener('mouseover', function (e) {
  var r = e.target.closest('[data-r]');
  if (r === hov) return;
  if (hov) hov.classList.remove('hov');
- hov = r; if (r) r.classList.add('hov');
+ hov = r; if (r) { r.classList.add('hov'); if (!narrow() && matchMedia('(hover:hover)').matches) showPreview(r); }
 });
 sheet.addEventListener('mouseleave', function () { if (hov) hov.classList.remove('hov'); hov = null; });
 sheet.addEventListener('click', function (e) {
  if (e.target.closest('a')) return;
  var r = e.target.closest('[data-r]');
  if (!r) return;
- if (r === current && parentOf(r)) r = parentOf(r);
+ if (r === current && (!preview || preview === r) && parentOf(r)) r = parentOf(r);
  else if (current && current.contains(r) && current !== r) { /* inner part of the selected block: go in */ }
  select(r, false);
 });

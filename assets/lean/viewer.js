@@ -32,6 +32,24 @@
     if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
     return cache[url];
   }
+  const packs = new Map();
+  async function readSource(project, path, url, assets) {
+    if (!project.bundle || !window.DecompressionStream) return getText(url);
+    if (!packs.has(project.slug)) {
+      packs.set(project.slug, fetch(assets+'projects/'+project.slug+'.json.gz?v='+project.commit).then(async response=>{
+        if(!response.ok) throw Error(response.status);
+        const bytes=new Uint8Array(await response.arrayBuffer());
+        const blob=new Blob([bytes]);
+        const stream=bytes[0]===31 ? blob.stream().pipeThrough(new DecompressionStream('gzip')) : blob.stream();
+        return new Response(stream).json();
+      }));
+    }
+    try {
+      const pack=await packs.get(project.slug);
+      if(Object.hasOwn(pack,path))return pack[path];
+    } catch (_) { packs.delete(project.slug); }
+    return getText(url);
+  }
   function getJSON(url) { return getText(url).then(JSON.parse); }
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -316,7 +334,7 @@
     this.overlay.hidden = true;
     var url = this.root + proj.base + path + '?v=' + proj.commit.slice(0, 12);
     var goalsP = proj.goals ? getJSON(this.assets + 'goals/' + proj.goals + '.json').catch(function () { return null; }) : Promise.resolve(null);
-    return Promise.all([getText(url), goalsP]).then(function (r) {
+    return Promise.all([readSource(proj,path,url,this.assets), goalsP]).then(function (r) {
       if (self.request !== request) return;
       self.load(r[0], r[1] && r[1].files ? r[1].files[path] : null, focusLine);
     }, function () {
