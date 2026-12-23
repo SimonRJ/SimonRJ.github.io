@@ -27,6 +27,7 @@ EDITIONS = {
    status='This annotated edition, including the library’s notes and pictures on this page, is also released under CC BY-SA 4.0.'),
  'other-16': dict(by='Lennart Van Hirtum, Patrick De Causmaecker, Jens Goemaere, Tobias Kenter, Heinrich Riebler, Michael Lass and Christian Plessl', src='arXiv 2304.03039v3', abs='https://arxiv.org/abs/2304.03039v3', html='https://arxiv.org/html/2304.03039v3', lic='CC BY-NC-SA 4.0', url=BY+'by-nc-sa/4.0/',
    status='This annotated edition, including the library’s notes and pictures on this page, is also released under CC BY-NC-SA 4.0 for non-commercial use. A later version appeared in <a href="https://doi.org/10.1145/3674147" rel="noopener">ACM Transactions on Reconfigurable Technology and Systems</a>.'),
+ 'opac-017b': dict(by='Ron M. Adin, Pál Hegedüs and Yuval Roichman', src='Algebraic Combinatorics 6 (2023), 1557–1591', abs='https://doi.org/10.5802/alco.323', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-017b', keys=['rotate','pairup','bars','shape']),
  'opac-018': dict(by='Alex Chengyu Li', src='Zenodo, version 1.1.0', abs='https://doi.org/10.5281/zenodo.22837660', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-018',
    keys=['shadow'], status='This is a preprint and has not been peer reviewed. Its proof has been checked in Lean.',
    heading='How large can a root polytope’s shadow be?', kicker='Geometry · Solved', title='A Classification-Free Proof of the Root-Polytope Projection Theorem',
@@ -87,7 +88,7 @@ def build(slug, e):
     t = re.sub(r'(<script id="paper-data" type="application/json">).*?(</script>)', lambda k: k[1]+payload+k[2], t, flags=re.S)
     t = t.replace('· Reading guide</span>', '· Research paper, explained</span>').replace('id="start">Explore the guide<', 'id="start">Walk me through it<')
     t = re.sub(r'native\.js\?v=\w+', 'native.js?v=full4', t)
-    t = re.sub(r'study\.js\?v=\w+', 'study.js?v=25', t)
+    t = re.sub(r'study\.js\?v=\w+', 'study.js?v=26', t)
     t = re.sub(r'native\.css\?v=\w+', 'native.css?v=full4', t)
     page.write_text(t)
     print(slug, len(data['x']), 'notes', len(data.get('guide', {})), 'numbered notes')

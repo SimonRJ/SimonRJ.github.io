@@ -361,6 +361,18 @@ scene('shadow','A slanted stick',['A root sticks out from the flat space U.','Dr
  if(i>=2)txt(112,115,'30°',ink,14);
  label(['A root outside U','The shadow in U','shadow² ÷ stick² = 3/4','2 × 3/4 = 1.5'][i]);
 });
+scene('rotate','Rotate the marks',['The shuffle 2341 goes down at place 3. We also choose to mark place 4.','Move every mark on by one place. The marks 3, 4 become 4, 1. They belong to the shuffle 4123.','Again: 1, 2. They belong to 4312.','Again: 2, 3. They belong to 3421. One more turn brings us back to 3, 4, so four shuffles form a loop.'],'How many turns bring us back to the start?',['2','3','4'],2,(i,{node,line,txt,label})=>{
+ const on=[[3,4],[4,1],[1,2],[2,3]][i],at=[[160,24],[224,76],[160,128],[96,76]];
+ at.forEach((p,j)=>line(...p,...at[(j+1)%4],pale,4));
+ at.forEach(([x,y],j)=>{const h=on.includes(j+1);node(x,y,j+1,h?teal:pale,19,h?white:ink)});
+ txt(160,76,['2341','4123','4312','3421'][i],ink,18);
+ label(['Marks 3, 4','Marks 4, 1','Marks 1, 2','Marks 2, 3'][i]);
+});
+scene('pairup','Pair neighbours',['The counts for the shuffles with one cycle of length 8 are 0, 1, 3, 4, 4, 3, 1, 0.','A pair is one from each of two neighbouring columns. Removing one pair empties the first column that had a count.','Remove two pairs from the next two columns, then two more pairs one step along.','Three more pairs finish the job. Nothing is left over, and no count ever went below zero.'],'How many pairs were used in all?',['4','8','16'],1,(i,{rect,txt,label})=>{
+ const v=[[0,1,3,4,4,3,1,0],[0,0,2,4,4,3,1,0],[0,0,0,0,2,3,1,0],[0,0,0,0,0,0,0,0]][i],full=[0,1,3,4,4,3,1,0];
+ full.forEach((f,j)=>{const x=20+j*36;for(let k=0;k<f;k++)rect(x,108-k*24,30,21,k<v[j]?teal:pale);txt(x+15,140,v[j],ink,14)});
+ label(['1 + 3 + 4 + 4 + 3 + 1 = 16','One pair taken','Four more pairs','Every count is used up'][i]);
+});
 const first=library[data.keys[0]];
 window.visualLessons[data.id]={...first,next:data.keys,labels:data.keys.map(k=>library[k].title),
  link:' '+data.lead,art:i=>'<g transform="translate(20 18)">'+art(first,i)+'</g>'};

@@ -124,6 +124,8 @@ class Doc:
                 elif k in"'`\"cHvu=^~" and k not in('~',):
                     a,i=arg(t,i); import unicodedata
                     a={'\\i':'ı'}.get(a,a); o+=unicodedata.normalize('NFC',a+{"'":'\u0301','`':'\u0300','"':'\u0308','H':'\u030b','c':'\u0327','v':'\u030c','u':'\u0306','=':'\u0304','^':'\u0302'}[k])
+                elif k in('rm','it','bf','sl') : pass
+                elif k.isdigit(): o+=' '+k
                 elif k in'%&#_{}$': o+=E(k)
                 elif k=='-': o+='\u00ad'
                 elif k=='S': o+='§'; i+=(t[i:i+1]==' ')
@@ -207,7 +209,7 @@ class Doc:
                 b0=b; b=re.sub(r'^\s*((\\label\{[^}]*\}\s*)+)',lambda k:s.label(k[1]) and '',b)
                 h=f'{name} {s.cur}'
                 if a:
-                    raw=a[0]=='@'; a=a.lstrip('@'); x=s.inline(a); h+=f'. {x}' if raw and x.startswith('[') else f' ({x})'
+                    raw=a[0]=='@'; a=a.lstrip('@'); x=s.inline(a); h+=f'. {x}' if raw and x.startswith('[') else f' {x}' if x.startswith('(') else f' ({x})'
                 cid=s.curid; mm=re.match(r'\s*(\\cite(?:\[[^\]]*\](?=\{))?\{[^}]*\})',b) or re.match(r'\s*(\\cite\[.*?\]\{[^}]*\})',b)
                 h+='.'
                 if mm and numbered: h+=' '+s.inline(mm[1]); b=b[mm.end():]

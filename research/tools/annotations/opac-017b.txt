@@ -1,0 +1,155 @@
+§1 | Section | Going round in a circle | Write a shuffle as a list and mark the places where the numbers go down. Can you also decide whether the last place counts, so that rotating the marks always gives another shuffle’s marks? | The paper finds exactly which families of shuffles allow this. | rotate
+§1.1 | Section | The question and the answer | Marks at places 1 to $n-1$ are ordinary descents. The new idea is to include place $n$, as if the list were written round a clock. | | rotate
+~The study of descent sets for permutations | Text | An old idea | Euler was already counting descents in the 1700s. | |
+~The descent set of a permutation | Definition | Where the list goes down | In $[2,4,1,3]$ the only drop is from 4 to 1, at place 2. So the descent set is $\{2\}$. | |
+~introduced a natural notion of | Definition | Join the end to the start | Cellini also compares the last number with the first. That decides whether place $n$ is a descent. | |
+~In a breakthrough work | Text | The same idea for tableaux | Tableaux are boxes filled with numbers. Rhoades found a circular version of descents for rectangles. | |
+Definition 1.1 | Definition | Three rules for a cyclic extension | Rule one: removing $n$ gives back the ordinary descents. Rule two: some pairing $p$ moves every mark on by one place. Rule three: the marks are never empty and never everything. | | rotate
+~The term “non-Escher” | Text | A joke with a point | Escher drew a staircase that goes up forever and ends where it began. A list cannot go up at every step round a circle either. | |
+Theorem 1.2 | Theorem | The answer for tableaux | A cyclic extension exists unless the shape is a connected ribbon. | This earlier theorem does much of the heavy lifting later. |
+Observation 1.3 | Observation | All shuffles together are easy | If you use every shuffle of $n$ objects, Cellini’s marks work. Rotating the list rotates the marks. | The difficulty starts when you keep only some of the shuffles. |
+Example 1.4 | Example | The six 4-cycles | These six shuffles do not work with Cellini’s marks. But other choices for place 4 do work, giving one loop of four and one loop of two. | | rotate
+~Recall that an integer is square-free | Definition | Square-free numbers | 6 is square-free because $6=2\times3$. But 12 is not, because $12=2^2\times3$ contains a square. | |
+Theorem 1.5 | Theorem | The main result | Shuffles with the same cycle lengths form a family. The family works unless all cycles have the same length $r$ and $r$ is square-free. | We checked the counting condition behind this for every family with $n=4$, 6 and 7. | rotate
+§1.2 | Section | The plan of the proof | Turn the question into one about a polynomial. Show the polynomial divides by $1+x$. Then show that the answer has no negative coefficients. | | pairup
+Definition 1.6 | Definition | Higher Lie characters | This attaches a character $\psi^\lambda$ to each family of shuffles. A <b>character</b> is a table of numbers that describes a symmetry. | |
+~An old problem of Thrall | Text | A problem from 1942 | Thrall asked for a counting rule for the pieces of these characters. It is still not solved in full. | |
+~A remarkable theorem of Gessel and Reutenauer | Text | The bridge | Their theorem says that the character $\psi^\lambda$ knows how many shuffles in the family have each descent set. | |
+Lemma 1.7 | Lemma | A test you can do with a polynomial | Count the shuffles whose descents are exactly $\{1,\ldots,k\}$, and make these counts the coefficients. A cyclic extension exists exactly when the polynomial divides by $1+x$ with no negatives in the answer. | This changes a hard existence question into arithmetic. | pairup
+(1) | Formula | The hook multiplicities | $m_{k,\lambda}$ counts how often a hook shape occurs in the character. | |
+Proposition 1.8 | Proposition | When does it divide? | It divides by $1+x$ exactly when the family is not of the bad kind. | |
+Lemma 1.9 | Lemma | Two different cycle lengths | If the cycle lengths split into two groups with nothing in common, the quotient is a product of two smaller polynomials. | Products and sums of numbers that are not negative are not negative. |
+(2) | Formula | The quotient | Dividing by $1+x$ leaves a product of two smaller polynomials. | |
+Theorem 1.10 | Theorem | The hard case | If all cycles have length $r$ and $r$ is not square-free, the quotient still has no negative coefficients. | |
+pf Theorem 1.5 | Proof | Put four results together | The lemma gives the test, the proposition gives divisibility, and the other two rule out negative coefficients. | |
+§1.3 | Section | A map of the paper | This says where each part of the proof can be found. | |
+§2 | Section | Tools from algebra | Quasisymmetric functions store descent sets inside polynomials. | |
+§2.1 | Section | Store descents in a polynomial | Each descent set gets its own special function. Adding them up records a whole family at once. | |
+Definition 2.1 | Definition | One function for each set of marks | The numbers under the $x$’s may not go down. At each place in $D$ they have to go up. | |
+(3) | Formula | Descents of a tableau | $i$ is a descent if $i+1$ sits in a lower row. | |
+Theorem 2.2 | Theorem | Gessel’s theorem | Add the functions for every tableau of one shape, and you get the Schur function of that shape. | |
+Lemma 2.3 | Lemma | Two ways to say the same thing | An equation between functions is the same as an equation between lists of descent sets. | |
+(4) | Formula | The function version | The family’s function is a sum of Schur functions. | |
+(5) | Formula | The descent version | The same statement with one monomial for each descent set. | |
+pf Lemma 2.3 | Proof | Translate term by term | The special functions are independent, so matching sums must match term by term. | |
+Corollary 2.4 | Corollary | The same for skew shapes | The translation also works for shapes with a corner cut out. | |
+Theorem 2.5 | Theorem | The Gessel–Reutenauer theorem | The function of a family of shuffles matches its higher Lie character. | This is why characters can answer the question. |
+§2.2 | Section | Circular versions | These give extra counting results. You can skip them and still follow the main proof. | |
+Theorem 2.6 | Theorem | Count one descent set | An inner product counts the objects with a chosen descent set. | |
+Theorem 2.7 | Theorem | Count one cyclic descent set | The same idea works for marks on a circle. | |
+Proposition 2.8 | Proposition | The counts are forced | There may be many cyclic extensions, but they all give the same number of objects for each set of marks. | |
+Corollary 2.9 | Corollary | Ordinary and cyclic counts agree | An equation for ordinary descents gives an equation for cyclic ones, and the other way round. | |
+(6) | Formula | The function equation | The starting equation between functions. | |
+(7) | Formula | The cyclic equation | The matching equation for cyclic descent sets. | |
+pf Corollary 2.9 | Proof | Compare every set of marks | Work out the count for each set $J$ on both sides. For the other direction, set $x_n=1$ to forget place $n$. | |
+Theorem 2.10 | Theorem | Count shuffles in a family | Gessel and Reutenauer’s count for each descent set. | |
+Theorem 2.11 | Theorem | Its circular partner | The same count for cyclic descent sets, when an extension exists. | |
+§3 | Section | Why hooks matter | A hook has one row and one column sharing a corner. Hooks are the only shapes that can cause trouble. | | shape
+§3.1 | Section | Hooks and near-hooks | A near-hook is a hook with its corner box removed. It falls into two separate pieces. | | shape
+(8) | Formula | Two lists of numbers | $m_k$ counts hooks and $e_k$ counts near-hooks. | |
+(9) | Formula | Each list gives the other | $e_k=m_k+m_{k-1}$. Going back, add and subtract in turn. | | pairup
+§3.2 | Section | Prove the polynomial test | This section proves Lemma 1.7. | | pairup
+Observation 3.1 | Observation | What the coefficient counts | $m_k$ is the number of members whose descents are exactly $1,2,\ldots,k$. | |
+pf Observation 3.1 | Proof | Only one tableau fits | There is exactly one tableau with descents $1,\ldots,k$, and its shape is a hook. | |
+Lemma 3.2 | Lemma | The test, stated fully | The extension exists exactly when each $m_k$ can be written as $d_k+d_{k-1}$ with no negative $d$. | | pairup
+pf Lemma 3.2 | Proof | Pair up the hooks | An extension splits the members with descents $\{1,\ldots,k\}$ into two groups, those with $n$ marked and those without. In the other direction, pair hooks into near-hooks, which are known to work. | | pairup
+(10) | Formula | Hooks swapped for near-hooks | After pairing, only shapes that work remain. | |
+Corollary 3.3 | Corollary | The full list of cyclic counts | The numbers $m_\lambda$ and $d_k$ tell you every count. | |
+pf Corollary 3.3 | Proof | Use the forced counts | The counts do not depend on which extension is chosen, so any one will do. | |
+§3.3 | Section | When does $1+x$ divide? | A polynomial divides by $1+x$ exactly when putting $x=-1$ gives zero. | |
+Lemma 3.4 | Lemma | One value decides | The polynomial divides exactly when the character is zero on a full cycle. | |
+pf Lemma 3.4 | Proof | Substitute $-1$ | On a full cycle, a hook gives $+1$ or $-1$ and every other shape gives 0. So the character’s value is the polynomial at $x=-1$. | |
+~Recall the Möbius function | Definition | The Möbius function | $\mu(n)$ is 0 if a square divides $n$. Otherwise it is $+1$ for an even number of primes and $-1$ for an odd number. For example $\mu(6)=1$, $\mu(5)=-1$ and $\mu(4)=0$. | This is where square-free numbers enter the story. |
+Lemma 3.5 | Lemma | The value on a full cycle | It is $\mu(r)$ when all cycles have length $r$, and 0 in every other case. | |
+pf Lemma 3.5 | Proof | Add up roots of unity | Average over the full cycles that commute with a chosen shuffle. The values are primitive $r$-th roots of unity, equally often, and their sum is $\mu(r)$. | |
+~-cycle commutes only with its own powers | Proof | A full cycle has few partners | The only shuffles that commute with a full cycle are its own powers, and their cycles all have equal length. So if the lengths in $\lambda$ differ, the value is 0. | |
+pf Proposition 1.8 | Proof | Combine the two lemmas | The value is zero unless $\lambda=(r^s)$ with $\mu(r)\ne0$, which means $r$ is square-free. | |
+Corollary 3.6 | Corollary | Half of the main theorem | In the bad cases there is no extension. In every other case only the check for negatives is left. | |
+pf Corollary 3.6 | Proof | Use the test | Put the divisibility result into Lemma 3.2. | |
+§4 | Section | More than one cycle length | This case is quick, because the character breaks into two factors. | |
+pf Lemma 1.9 | Proof | Multiply two hooks | Combining two hooks gives two bigger hooks, one step apart. That is exactly a factor of $1+x$. | | factor
+(11) | Formula | The character splits | The big character is built from the two smaller ones. | |
+Corollary 4.1 | Corollary | Finished for mixed lengths | If at least two cycle lengths are different, the extension always exists. | |
+Remark 4.2 | Remark | A second way to see it | The shapes that occur are in separate pieces, and those already have extensions. | |
+§5 | Section | One single cycle | Now every shuffle is one big loop of length $r$. The plan is to show that the coefficients go up and then down. | | bars
+Proposition 5.1 | Proposition | No negatives for one cycle | If $r$ is not square-free, the quotient has no negative coefficients. | |
+Proposition 5.2 | Proposition | Up, then down | The list $m_0,m_1,\ldots$ rises to the middle and then falls. | Such a list is called <b>unimodal</b>. |
+§5.1 | Section | An exact formula | The Witt transform gives a formula using divisors and binomials. | |
+Definition 5.3 | Definition | The numbers $f_j(r)$ | Add one term for each common divisor of $r$ and $j$. Most of the size comes from $d=1$. | |
+Observation 5.4 | Observation | Values at the ends | $f_1$ and $f_{r-1}$ are always 1. The two end values are 0 once $r>2$. | |
+Proposition 5.5 | Proposition | A formula that counts something | $f_j(r)$ is an inner product of characters. So it is a whole number and never negative. | |
+Remark 5.6 | Remark | Other proofs | Several earlier results give the same formula. | |
+Definition 5.7 | Definition | Collect them in a polynomial | $F_r(x)$ has the numbers $f_j(r)$ as coefficients. | |
+Corollary 5.8 | Corollary | Two polynomials linked | $F_r(x)$ is $1+x$ times the polynomial we care about. | |
+Observation 5.9 | Observation | A short formula | One power for each divisor of $r$. | |
+pf Observation 5.9 | Proof | Change the order of adding | Write $j=kd$ and use the binomial theorem. | |
+Remark 5.10 | Remark | The Witt transform | This is a known operation on polynomials, applied to $1-x$. | |
+Lemma 5.11 | Lemma | A formula for each coefficient | $m_j$ is written with the divisors of $r$. | |
+pf Lemma 5.11 | Proof | Divide each term by $1+x$ | Each term divides exactly. Then read off the coefficient of $x^j$. | |
+§5.2 | Section | Show it goes up, then down | The largest term behaves like a row of Pascal’s triangle. The rest is too small to spoil it. | | bars
+Lemma 5.12 | Lemma | Why up-then-down helps | If a list that goes up and then down divides by $1+x$, the quotient has no negatives. | | pairup
+pf Lemma 5.12 | Proof | Pair the differences | Each $b_i$ is a sum of differences such as $(a_3-a_2)+(a_1-a_0)$. While the list rises, every difference is zero or more. After the peak, count from the other end. | |
+(12) | Formula | Coefficients of the product | Multiplying by $1+x$ adds neighbours. | | factor
+(13) | Formula | Undo it from the left | Add and subtract in turn. | |
+(14) | Formula | Undo it from the right | The same numbers, starting at the other end. | |
+Lemma 5.13 | Lemma | The small terms really are small | Compare a term with $d>1$ to the main binomial. This bounds the ratio. | |
+pf Lemma 5.13 | Proof | Cancel factors | Write both binomials as products. Most factors cancel, and the ones left over are all less than 1. | |
+pf Proposition 5.2 | Proof | The main term wins | For $r\le7$, work out each case. For larger $r$ the small terms cannot undo the rise of the main term. Two leftover cases, $r=9$ and $r=11$, are checked by hand. | | bars
+~We clearly have | Proof | Count the divisors | The total of the small terms depends on the number of divisors $d(r)$, and that is at most $r/2$ here. | |
+Remark 5.14 | Remark | Perhaps it is always true | The authors believe every family has an up-then-down list. | |
+pf Proposition 5.1 | Proof | Two steps joined | Up-then-down plus divisible gives no negatives. | |
+Corollary 5.15 | Corollary | Single cycles are settled | The $n$-cycles work exactly when $n$ is not square-free. | For $n=4$ this is Example 1.4. |
+pf Corollary 5.15 | Proof | Use the test once more | Divisible and no negatives means that the extension exists. | |
+§6 | Section | Many cycles of the same length | This is the hardest case. Handle every $s$ together in one two-variable series. | |
+§6.1 | Section | Count with partitions | Find an exact formula for the near-hook numbers. | |
+Definition 6.1 | Definition | Partitions in a rectangle | Break $i$ into at most $s$ parts, each at most $r$. These fit inside an $s$ by $r$ box. | |
+Example 6.2 | Example | One partition of 13 | $5+3+3+2+0=13$, using five parts of size at most 6. | |
+Theorem 6.3 | Theorem | The formula | Add over partitions, and for each one multiply binomials built from the numbers $f_j(r)$. | |
+Remark 6.4 | Remark | Every factor is a whole number | For odd $j$ choose without repeats. For even $j$ repeats are allowed. Neither can be negative. | |
+Observation 6.5 | Observation | Blocks multiply | Splitting the $s$ cycles into two groups splits the characters as well. | |
+Lemma 6.6 | Lemma | The key inner product | For one value of $j$, the inner product is a single binomial. | |
+Remark 6.7 | Remark | A bonus | This gives a new proof that $f_j(r)$ is never negative. | |
+pf Lemma 6.6 | Proof | Follow the cycles | First find the character’s values. Then average them. The sum over shuffles turns into a power for each cycle, and a known identity makes a binomial. | |
+(15) | Formula | Induced characters | Average over all ways to move an element into the smaller group. | |
+(16) | Formula | The character’s values | There is one factor for each cycle of the shuffle of blocks. | |
+Lemma 6.8 | Lemma | Double cosets are partitions | Each class of overlaps is described by how many chosen points fall in each block. | |
+pf Lemma 6.8 | Proof | Count points in each block | List the counts from largest to smallest. Moving things inside blocks, or swapping blocks, does not change the list. | |
+pf Theorem 6.3 | Proof | One term for each partition | Mackey’s formula splits the inner product over double cosets. Each one gives a product of the binomials from Lemma 6.6. | |
+(17) | Formula | The sum over double cosets | The big inner product becomes a sum of smaller ones. | |
+(18) | Formula | Each term is a product | One factor for each size $j$. | |
+§6.2 | Section | A product formula | Put the numbers for every $i$ and $s$ into one series. It factors neatly. | |
+Corollary 6.9 | Corollary | The whole series as a product | There is one factor for each $j$ from 0 to $r$. | |
+pf Corollary 6.9 | Proof | Binomial series | Each sum over $k_j$ is the expansion of a power. | |
+Remark 6.10 | Remark | Small cases | For $r=2$ or 3 the hook number is 1 in a single place and 0 everywhere else. | |
+§6.3 | Section | No negatives | Finish the hard case. | |
+pf Theorem 1.10 | Proof | Every factor starts with 1 | Because $(1+x)^2$ divides $F_r$, the factors can be grouped. Each group is 1 plus $(1+x)^2$ times a series with no negatives. Products keep that form. | This completes the main theorem. |
+§7 | Section | Extra results | Links with older identities, why the obvious choice fails, and when the lists read the same backwards. | |
+§7.1 | Section | Old identities appear again | The formulas here give known results as special cases. | |
+Proposition 7.1 | Proposition | Garsia’s identity | Add a root of unity for each shuffle, with the major index as its power. The total is $\mu(r)$ or 0. | |
+Lemma 7.2 | Lemma | Characters and major index | The value on a full cycle is such a sum. | |
+pf Lemma 7.2 | Proof | Go through tableaux | Stembridge proved it for each shape. Add over the shapes that occur. | |
+(19) | Formula | Stembridge’s formula | The value of one irreducible character on a full cycle. | |
+Corollary 7.3 | Corollary | Two statements in one | Lemma 3.5 and Garsia’s identity say the same thing. | |
+pf Corollary 7.3 | Proof | Translate | Lemma 7.2 turns one into the other. | |
+Theorem 7.4 | Theorem | Kraśkiewicz and Weyman | The multiplicity counts tableaux whose major index leaves remainder 1 when divided by $n$. | |
+Corollary 7.5 | Corollary | The hook case | Count sets of $k$ numbers below $n$ whose sum leaves remainder 1. | |
+pf Corollary 7.5 | Proof | Hooks match subsets | A hook tableau is decided by its descent set, and any $k$ numbers will do. | |
+Proposition 7.6 | Proposition | Count sets by their sum | A formula with divisors for the number of $k$-sets with remainder 1. | Try $n=4$ and $k=2$. The sets $\{1,4\}$ and $\{2,3\}$ work, so the count is 2. |
+pf Proposition 7.6 | Proof | Use roots of unity as a filter | Averaging over $n$-th roots of unity keeps only the sums with the right remainder. | Engineers use the same idea, the Fourier transform, to pick one frequency out of a signal. |
+Observation 7.7 | Observation | The same formula twice | Proposition 7.6 and Proposition 5.5 are equivalent. | |
+pf Observation 7.7 | Proof | Is $n$ in the set? | Separate the sets that contain $n$ from those that do not. | |
+Remark 7.8 | Remark | A special case | So the identity follows from Theorem 6.3. | |
+Remark 7.9 | Remark | Credit to others | The formula was already known, with several proofs. | |
+§7.2 | Section | Why the obvious choice fails | Cellini’s marks work for all shuffles together, but not inside most families. | |
+Proposition 7.10 | Proposition | Equal cycles fail | For families with all cycles equal, rotating Cellini’s marks leads outside the family. | |
+pf Proposition 7.10 | Proof | A forced shuffle that is missing | Rotating one set of marks would give $\{n\}$. Only the shuffle that moves nothing has those marks, and it is not in the family. | |
+Proposition 7.11 | Proposition | Single $k$-cycles fail too | There are two small exceptions, in $S_3$ and $S_4$. | |
+pf Proposition 7.11 | Proof | Find the missing shuffle again | Rotate the marks of a carefully chosen shuffle, and show that nothing in the family has the new marks. | |
+Conjecture 7.12 | Conjecture | Only two families work | The authors expect no others. | |
+§7.3 | Section | Reading the same backwards | A list like 1, 2, 2, 1 is a <b>palindrome</b>. When do the hook numbers form one? | |
+Proposition 7.13 | Proposition | The exact condition | For one cycle, $r$ must be odd or a multiple of 4. For several cycles, $r$ must be a multiple of 4. | |
+pf Proposition 7.13 | Proof | Check remainders after dividing by 4 | When the condition holds, the signs match in pairs. When it fails, two matching places have different values. | |
+§8 | Section | What is still open | Three good problems to finish with. | Perhaps you will solve one of them. |
+Conjecture 8.1 | Conjecture | Up, then down, for every family | It has been checked for every family up to $n=15$. | | bars
+Conjecture 8.2 | Conjecture | Something even stronger | Each number squared should be at least the product of its two neighbours, when $r$ is even and not 6. | | bars
+Problem 8.3 | Problem | Give an actual recipe | The proof shows the pairing exists but does not build it. Find a rule that does. | |
