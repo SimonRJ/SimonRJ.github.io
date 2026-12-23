@@ -32,6 +32,7 @@ function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage
 
 /* ---------- regions ---------- */
 if (!doc.getElementById('transcript')) math(doc.getElementById('paper'));
+window.formulaGuide?.prepare(P);
 var regions = $$('[data-r]');
 var byId = {};
 regions.forEach(function (el) {
@@ -83,6 +84,7 @@ function rememberHash(id) {
 
 var preview = null;
 function showPreview(el) {
+ if (window.formulaGuide?.is(current) && !doc.body.classList.contains('sheet-min')) return;
  if (!el || preview === el || el === current && !preview) return;
  if (preview) preview.classList.remove('hov');
  preview = el; el.classList.add('hov');
@@ -137,6 +139,10 @@ function render(el, isPreview) {
   '<button type="button" class="btn primary" data-step="1"' + (i >= walk.length - 1 ? ' disabled' : '') + '>Next part</button></div>';
  panel.innerHTML = out;
  math(panel);
+ if (!isPreview && window.formulaGuide?.is(el)) {
+  try { window.formulaGuide.mount(el,panel,x,P,math); }
+  catch (error) { console.error('Formula walkthrough',error); }
+ }
  if (x.viz && VIZ[x.viz]) { var v = $('#viz'); VIZ[x.viz](v); math(v); window.visualGuide?.decorate(v,x.viz); }
  doc.body.classList.add('has-sel');
  doc.body.classList.remove('sheet-min');
@@ -725,7 +731,7 @@ window.addEventListener('hashchange', function () { var id = location.hash.slice
    pending.clear();full=false;
    const rooms=new Map(), changes=[];
    for(const box of boxes){
-    if(box.parentElement.closest('table,svg,.katex-html .base'))continue;
+    if(box.parentElement.closest('table,svg,.katex-html .base,.fw-equation'))continue;
     let parent=box.parentElement;
     while(parent!==root && !parent.clientWidth)parent=parent.parentElement;
     if(!rooms.has(parent)){
