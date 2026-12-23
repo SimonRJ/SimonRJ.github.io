@@ -1,14 +1,14 @@
-name: Check original editions
+name: Test original paper readers
 on:
   push:
     branches: [reader-source-layout]
     paths:
-      - 'research/tools/source_layout.py'
+      - 'research/tools/test_readers.cjs'
       - '.github/workflows/reader-layout.yml'
 permissions:
   contents: read
 jobs:
-  layout:
+  browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -17,11 +17,15 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             research/tools
-            problems/guides
-      - name: Check PDF origins and collect the CC BY edition
-        run: python3 research/tools/source_layout.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: paper-layout
-          path: paper-layout/*
-          retention-days: 1
+            assets/pdfjs
+            assets/fonts
+            assets/papers
+            assets/katex
+            read
+      - name: Check source loading, pointer events, and navigation in Chrome
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.55.0 acorn acorn-walk jsdom@26
+          python3 -m http.server 8134 --bind 127.0.0.1 &> /tmp/log &
+          node research/tools/test_readers.cjs
+      - name: Check formulae and sidebar controls
+        run: READER_BASE=http://127.0.0.1:8134 node research/tools/check_readers.js other-08 other-18

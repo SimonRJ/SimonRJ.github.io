@@ -39,9 +39,11 @@ regions.forEach(function (el) {
  byId[id] = el;
  if (x) el.setAttribute('data-kind', x.kind);
  el.setAttribute('tabindex', '0');
- el.setAttribute('aria-label', (x ? x.kind + ': ' : '') + el.textContent.replace(/\s+/g, ' ').trim().slice(0, 80));
+ if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', (x ? x.kind + ': ' : '') + el.textContent.replace(/\s+/g, ' ').trim().slice(0, 80));
 });
-function parentOf(el) { var p = el.parentElement && el.parentElement.closest('[data-r]'); return p || null; }
+function parentOf(el) {
+ if (P.original) return byId[X[idOf(el)].parent] || null;
+ var p = el.parentElement && el.parentElement.closest('[data-r]'); return p || null; }
 function childrenOf(el) { return childMap.get(el) || []; }
 function idOf(el) { return el.getAttribute('data-r'); }
 var childMap = new Map();
@@ -79,26 +81,38 @@ function rememberHash(id) {
  else commit();
 }
 
+var preview = null;
+function showPreview(el) {
+ if (!el || preview === el || el === current && !preview) return;
+ if (preview) preview.classList.remove('hov');
+ preview = el; el.classList.add('hov');
+ render(el,true);
+}
 function select(el, scroll) {
+ if (preview) preview.classList.remove('hov');
+ preview = null;
  if (!el) return;
  if (current) current.classList.remove('sel');
  current = el; el.classList.add('sel');
  var id = idOf(el);
  visited[id] = 1; store('reader-' + P.id, Object.keys(visited)); progress();
  render(el);
- if (scroll && !sheet.hidden) {
+ if (scroll && P.focusRegion) P.focusRegion(id);
+ else if (scroll && !sheet.hidden) {
   var r = el.getBoundingClientRect(), vh = innerHeight * (narrow() ? 0.45 : 1);
   if (r.top < 70 || r.bottom > vh) el.scrollIntoView({ block: narrow() || r.height > vh * .8 ? 'start' : 'center', behavior: reduce ? 'auto' : 'smooth' });
  }
  $$('#roadmap button').forEach(function (b) { b.setAttribute('aria-current', within(el, b.dataset.go) ? 'step' : 'false'); });
  rememberHash(id);
 }
-function within(el, id) { var t = byId[id]; return t && (t === el || t.contains(el)); }
+function within(el, id) {
+ if (P.original) return idOf(el) === id || X[idOf(el)].parent === id;
+ var t = byId[id]; return t && (t === el || t.contains(el)); }
 function narrow() { return innerWidth < 960; }
 
 /* ---------- the panel ---------- */
 var panel = $('#panelIn');
-function render(el) {
+function render(el, isPreview) {
  var id = idOf(el), x = X[id] || { kind: 'Part', head: 'This part', say: 'No note yet.' };
  var chain = [], p = parentOf(el);
  while (p) { chain.unshift(p); p = parentOf(p); }
@@ -112,6 +126,7 @@ function render(el) {
   '<div class="p-say">' + x.say + '</div>';
  if (x.sym && x.sym.length) out += '<div class="p-sym"><h3>The symbols</h3><dl>' + x.sym.map(function (s) { return '<div><dt>' + tex(s[0]) + '</dt><dd>' + s[1] + '</dd></div>'; }).join('') + '</dl></div>';
  if (x.viz && VIZ[x.viz]) out += '<div class="viz" id="viz"></div>';
+ if (x.detail) out += '<div class="p-detail"><h3>In plain terms</h3>' + x.detail + '</div>';
  if (x.why) out += '<div class="p-why"><h3>Why it is here</h3><p>' + x.why + '</p></div>';
  if (x.note) out += '<div class="p-note">' + x.note + '</div>';
  if (kids.length) out += '<div class="p-kids"><h3>Inside this part</h3><div>' + kids.map(function (k) { var kx = X[idOf(k)] || {}; return '<button type="button" data-go="' + idOf(k) + '"><span class="kchip k-' + kindClass(kx.kind) + '">' + esc(kx.kind || '') + '</span>' + stripTags(kx.head || '') + '</button>'; }).join('') + '</div></div>';
@@ -124,7 +139,7 @@ function render(el) {
  if (x.viz && VIZ[x.viz]) { var v = $('#viz'); VIZ[x.viz](v); math(v); }
  doc.body.classList.add('has-sel');
  doc.body.classList.remove('sheet-min');
- if (typeof P.selected === 'function') P.selected(id, i, walk.length);
+ if (typeof P.selected === 'function') P.selected(id, i, walk.length, !!isPreview);
  $('#panel').scrollTop = 0;
 }
 function stripTags(s) { return s.replace(/<[^>]+>/g, ''); }
@@ -152,6 +167,16 @@ function intro() {
 
 /* ---------- events on the paper ---------- */
 var sheet = $('#paper');
+if (P.original) {
+ P.attach({select: function (id, scroll) {select(byId[id], scroll);},
+  preview: function (id) { showPreview(byId[id]); },
+  activate: function(id) {
+   var el=byId[id];
+   if (el && current===el && (!preview || preview===el) && parentOf(el)) el=parentOf(el);
+   if (el) select(el,false);
+  }
+ });
+} else {
 sheet.addEventListener('mouseover', function (e) {
  var r = e.target.closest('[data-r]');
  if (r === hov) return;
@@ -167,6 +192,7 @@ sheet.addEventListener('click', function (e) {
  else if (current && current.contains(r) && current !== r) { /* inner part of the selected block: go in */ }
  select(r, false);
 });
+}
 sheet.addEventListener('keydown', function (e) {
  if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute('data-r')) { e.preventDefault(); select(e.target === current && parentOf(e.target) ? parentOf(e.target) : e.target, false); }
 });
@@ -179,7 +205,7 @@ doc.addEventListener('click', function (e) {
 });
 doc.addEventListener('click', function (e) { if (e.target.id === 'pmin') doc.body.classList.toggle('sheet-min'); });
 function step(d) {
- var i = current ? walk.indexOf(current) : -1;
+ var i = preview || current ? walk.indexOf(preview || current) : -1;
  if (i < 0 && current) { i = walk.indexOf(regions.filter(function (r) { return walk.indexOf(r) >= 0 && (r.compareDocumentPosition(current) & 4); }).pop() || walk[0]); }
  var n = Math.max(0, Math.min(walk.length - 1, i + d));
  select(walk[n], true);
@@ -189,6 +215,7 @@ doc.addEventListener('keydown', function (e) {
  if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
  if (e.key === 'ArrowRight' || e.key === 'j') { e.preventDefault(); step(1); }
  else if (e.key === 'ArrowLeft' || e.key === 'k') { e.preventDefault(); step(-1); }
+ else if (e.key === 'Escape' && preview && current) select(current,false);
  else if (e.key === 'Escape' && current && parentOf(current)) select(parentOf(current), true);
 });
 $('#start').addEventListener('click', function () { select(walk[0], true); });

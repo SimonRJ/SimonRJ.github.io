@@ -32,7 +32,6 @@ window.PAPER = JSON.parse(document.getElementById('paper-data').textContent);
       jump.click();
       s.selectedIndex=0;
       s.blur();
-      if(!original.hidden) original.scrollIntoView({block:'start'});
     };
   }
   menu('contents',P.roadmap.length+' sections',P.roadmap.map(([id,name,p])=>[id,name+' · '+p]));
@@ -96,16 +95,6 @@ window.PAPER = JSON.parse(document.getElementById('paper-data').textContent);
       }
     }
   }
-  // Each mathematical picture has a static figure in the paper and a working model in the panel.
-  document.querySelectorAll('[data-plate]').forEach(plate=>{
-    const scene=scenes[plate.dataset.plate],svg=canvas(scene);
-    const caption=scene.draw(scene.poster??Math.ceil(scene.last*.6),painter(svg));
-    svg.setAttribute('aria-label',scene.title+'. '+caption);
-    plate.prepend(svg);
-    plate.querySelector('figcaption').lastChild.textContent=' '+scene.title;
-  });
-  if (document.fonts) document.fonts.ready.then(()=>document.querySelectorAll('.plate svg').forEach(fit));
-
   function mount(box,scene) {
     box.classList.add('demo','motion');
     box.innerHTML='<h3></h3><div class="frames"><button type="button" class="run">Play</button>'+
@@ -164,71 +153,10 @@ window.PAPER = JSON.parse(document.getElementById('paper-data').textContent);
     Object.entries(scenes).forEach(([name,scene])=>{viz[name]=box=>mount(box,scene)});
   }];
 
-  // The desktop comparison opens the unmodified PDF at its source on request.
-  // Page links are always available, including on phones and in browsers without an inline PDF renderer.
-  const compare=$('compare'), original=$('original'), sheet=$('paper');
-  const desktop=matchMedia('(min-width:960px)');
-  const nativePDF=navigator.pdfViewerEnabled && !(navigator.maxTouchPoints>1 && /Macintosh|iPad|iPhone/.test(navigator.userAgent));
-  let currentPage=1, shownPage=0, pdf=P.pdf;
-  function showPage() {
-    if(original.hidden || shownPage===currentPage) return;
-    shownPage=currentPage;
-    $('source-page').textContent='Page '+currentPage+' of '+pages.length;
-    $('direct').href=P.pdf+'#page='+currentPage;
-    // A new element applies the PDF page fragment even in viewers which ignore hash changes.
-    const frame=document.createElement('iframe');
-    frame.title='Original paper, page '+currentPage;
-    frame.referrerPolicy='no-referrer';
-    frame.src=pdf+'#page='+currentPage+'&view=FitH';
-    $('source-frame').replaceChildren(frame);
-  }
-  function setOriginal(on){
-    original.hidden=!on;
-    sheet.hidden=on;
-    compare.setAttribute('aria-pressed',String(on));
-    compare.textContent=on?'Reading copy':'Read with PDF';
-    const toggle=inner.querySelector('.source-switch');
-    if(toggle) toggle.textContent=compare.textContent;
-    if(on) {
-      if(!sheet.querySelector('.sel')) $('start').click();
-      showPage();
-      original.scrollIntoView({block:'start'});
-    } else {
-      shownPage=0;
-      $('source-frame').replaceChildren();
-      (sheet.querySelector('.sel')||sheet).scrollIntoView({block:'start'});
-    }
-  }
-  function useViewer() {
-    compare.hidden=!nativePDF||!desktop.matches;
-    if (compare.hidden&&!original.hidden) setOriginal(false);
-  }
-  useViewer();
-  desktop.addEventListener('change',useViewer);
-  compare.onclick=async()=>{
-    // GitHub serves raw files as downloads. Give the browser the PDF MIME type.
-    if(original.hidden && pdf.startsWith('https://raw.githubusercontent.com/')){
-      compare.disabled=true;compare.textContent='Opening PDF…';
-      try {
-        const res=await fetch(pdf,{credentials:'omit',referrerPolicy:'no-referrer'});
-        if(!res.ok) throw new Error('PDF unavailable');
-        const file=await res.blob();
-        if(await file.slice(0,5).text()!=='%PDF-') throw new Error('Unexpected format');
-        pdf=URL.createObjectURL(new Blob([file],{type:'application/pdf'}));
-      } catch(_) {
-        compare.textContent='Use Original PDF ↗';
-        return;
-      } finally { compare.disabled=false; }
-    }
-    setOriginal(original.hidden);
-  };
-  $('close-pdf').onclick=()=>setOriginal(false);
-
   // Keep each step paired to its PDF page, even on a phone with the sheet collapsed.
-  P.selected=(id,index,total)=>{
+  P.selected=(id,index,total,preview)=>{
     const pg=P.x[id].page;
-    currentPage=pg;
-    showPage();
+    if(P.paint) P.paint(id,preview);
     const line=document.createElement('div');
     line.className='part-line';
     const pos=document.createElement('span');
@@ -248,12 +176,10 @@ window.PAPER = JSON.parse(document.getElementById('paper-data').textContent);
       $('contents').scrollIntoView({block:'center'});
     };
     line.append(pos,top,page);
-    if (!compare.hidden) {
-      const toggle=document.createElement('button');
-      toggle.type='button';toggle.className='source-switch';
-      toggle.textContent=original.hidden?'Read with PDF':'Reading copy';
-      toggle.onclick=()=>compare.click();
-      line.insertBefore(toggle,page);
+    if(preview) {
+      const pin=document.createElement('button');
+      pin.type='button';pin.textContent='Pin';pin.dataset.go=id;
+      line.insertBefore(pin,top);
     }
     inner.querySelector('.p-top').after(line);
     const hide=$('pmin'), expand=document.createElement('button');
@@ -270,6 +196,7 @@ window.PAPER = JSON.parse(document.getElementById('paper-data').textContent);
       panel.scrollTop=0;panel.classList.remove('expanded');queueMicrotask(label);
     });
     hide.before(expand);
+    if (preview) return;
     offerResume(id);
     try{localStorage.setItem(storageKey,id)}catch(_){}
   };

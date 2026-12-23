@@ -84,7 +84,21 @@ async function renderChecks(page) {
   Object.keys(P.x).forEach(k => { if (!ids.has(k)) fail(page, 'explanation with no region: ' + k); });
   regions.forEach(r => { if (!P.x[r.dataset.r] && !/^ref\d/.test(r.dataset.r)) fail(page, 'region with no explanation: ' + r.dataset.r); });
   const panel = doc.getElementById('panelIn');
-  for (const r of regions) { r.dispatchEvent(new win.MouseEvent('click', { bubbles: true })); scanNode(panel, page + ' panel ' + r.dataset.r, win); }
+  for (const r of regions) {
+    const key = r.dataset.r, where = page + ' panel ' + key;
+    r.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    if (P.original && P.x[key]) {
+      // jsdom exercises the real sidebar and positioned hit areas without fetching the PDF.
+      const note = P.x[key], leaf = doc.querySelector('.leaf[data-page="' + note.page + '"]');
+      if (!r.classList.contains('sel') || !leaf?.querySelector('.ink-mark.selected'))
+        fail(where, 'click did not highlight the original page');
+      if (panel.querySelector('.part-line a')?.href !== P.pdf + '#page=' + note.page)
+        fail(where, 'incorrect original page link');
+      if (note.detail && !panel.querySelector('.p-detail')) fail(where, 'missing explanation');
+      if (note.viz && !panel.querySelector('#viz.demo')) fail(where, 'missing illustration');
+    }
+    scanNode(panel, where, win);
+  }
   if (P.intro) { const d = doc.createElement('div'); d.innerHTML = P.intro; win.renderMathInElement(d, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); scanNode(d, page + ' intro', win); }
   [...new Set(errors)].forEach(e => fail(page, 'script error: ' + e.slice(0, 120)));
   console.log(page + ': ' + regions.length + ' regions and explanations opened');

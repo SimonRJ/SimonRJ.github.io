@@ -1,4 +1,4 @@
-"""Build source-ordered reading copies for the shared interactive paper reader."""
+"""Build interactive original-paper pages for the shared interactive paper reader."""
 from hashlib import sha256
 from html import escape
 from pathlib import Path
@@ -55,9 +55,9 @@ def guide_page(record, data, slots):
         raise ValueError(pid + ' source differs from reading copy')
     pages, pdf, edition = data['pages'], data['pdf'], data['edition']
     title = text(data.get('editionTitle', data['title']))
-    byline = text(data['by'].split(' · ')[0]) if pid != 'Other-05' else text(data['by'])
+    source = json.loads((ROOT/'problems/coordinates'/(slug+'.json')).read_text(encoding='utf-8'))
     roadmap = [['front','Front page', 'Title and authors']]
-    notes, sections, figures, first = {}, [], {}, {}
+    notes, sheets, figures, first = {}, [], {}, {}
     symbols = {}
     for term, desc, ident in data['gloss']:
         symbols.setdefault(ident, []).append([term, text(desc)])
@@ -78,65 +78,66 @@ def guide_page(record, data, slots):
         'Follow the numbered argument with Next part. Choose a page or an illustration to go straight to a calculation.')
     add('title', 1, 'Title', data.get('editionTitle',data['title']), data['scope'])
     add('authors', 1, 'Authors', 'Who wrote the paper?', data['by'] + '. The reading copy follows ' + edition + '.')
-    sections.append(f'''<header class="r front" data-r="front">
-    <div class="edition">{text(edition)} · {pages} pages</div>
-    <h2 class="r ptitle" data-r="title">{title}</h2>
-    <p class="r pauthor" data-r="authors">{byline}</p></header>''')
-    current_page = 0
+
+    # The paper comes directly from the original PDF. Editorial text is restricted
+    # to the sidebar. The order of stepping is the order of the printed passages.
     for i, section in enumerate(data['sections'], 1):
-        sec = 'r' + str(i)
+        sec = 'r'+str(i)
+        pg, end = section['page'], section['parts'][-1]['page']
         heading = section['title']
-        page = section['page']
-        first.setdefault(page, sec)
-        end = section['parts'][-1]['page']
-        loc = 'p. '+str(page) if page == end else f'pp. {page}–{end}'
-        roadmap.append([sec, heading, loc])
-        add(sec, page, 'Section', heading, section['summary'])
-        sections.append(f'<section class="r sec" data-r="{sec}"><h3>{text(heading)}</h3>')
+        roadmap.append([sec, heading, f'p. {pg}' if pg==end else f'pp. {pg}–{end}'])
+        add(sec, pg, 'Section', heading, section['summary'])
         for j, part in enumerate(section['parts'], 1):
             ident = f'{sec}-{j}'
-            pg, kind = part['page'], part['kind']
             viz = part.get('viz','')
-            add(ident,pg,kind,part['head'],part['say'],part.get('why',''),viz)
-            first.setdefault(pg, ident)
-            if not current_page <= pg <= pages:
-                raise ValueError(pid+' page out of order at '+ident)
-            if pg != current_page:
-                current_page = pg
-                sections.append(f'<div class="folio">{link(pdf+"#page="+str(pg),"PDF p. "+str(pg)+" ↗")}</div>')
-            marker = ''
+            add(ident, part['page'], part['kind'], part['head'], part['say'], part.get('why',''), viz)
+            notes[ident]['parent'] = sec
+            notes[ident]['detail'] = typeset(part['text'])
             if viz:
-                new = viz not in figures
                 figures.setdefault(viz, ident)
-                if new and viz!='example':
-                    marker = (f'<figure class="plate" data-plate="{escape(viz)}">'
-                              '<figcaption><span class="try">Animate</span> '+text(part['head'])+'</figcaption></figure>')
-                else:
-                    marker = '<span class="try">' + ('Try it' if viz=='example' else 'Animate') + '</span> '
-            lab = ''
-            if re.search(r'\d',kind) or kind.lower() in ('proposition','theorem','conjecture','lemma','claim','definition','proof','corollary','remark'):
-                lab = '<strong class="locator">'+text(kind)+'</strong> '
-            sections.append(f'<div class="r passage" data-r="{ident}">{marker}{lab}{typeset(part["text"])}</div>')
-        sections.append('</section>')
-    if list(first)!=list(range(1,pages+1)) or len(figures)<5 or 'example' not in figures:
-        raise ValueError(pid+' incomplete pages or figures')
-    if not set(symbols).issubset(notes):
-        raise ValueError(pid+' unresolved glossary')
+    notes['title']['parent'] = notes['authors']['parent'] = 'front'
+    ordered = {'front': notes['front']}
+    for page,layout in enumerate(source['pages'],1):
+        width,height=layout['w'],layout['h']
+        first[page]=layout['regions'][0][0]
+        spans=[]
+        for ident, boxes in layout['regions']:
+            if ident in ordered or notes[ident]['page']!=page or not boxes:
+                raise ValueError(f'{pid} invalid page {page} target {ident}')
+            ordered[ident]=notes[ident]
+            y=min(b[1] for b in boxes)
+            end=max(b[3] for b in boxes)
+            label=escape(notes[ident]['kind']+' · '+notes[ident]['head'])
+            spans.append(f'<span class="r zone" role="button" data-r="{ident}" aria-label="{label}" '
+                         f'style="top:{100*y/height:.4f}%;height:{100*(end-y)/height:.4f}%"></span>')
+        sheets.append(f'<section class="leaf" aria-label="Page {page}" data-page="{page}">'
+                      f'<div class="pdf-margin"><span>Page {page} of {pages}</span>{link(pdf+"#page="+str(page),"Open page ↗")}</div>'
+                      f'<div class="paper-scroll"><div class="paper-page" style="aspect-ratio:{width}/{height};--pad:{layout["pad"]}">'
+                      '<div class="source-media"></div><div class="page-wait">Loading the original page…</div>'
+                      +''.join(spans)+'</div></div></section>')
+    if set(notes)!=set(ordered) or set(symbols)-set(ordered) or list(first)!=list(range(1,pages+1)):
+        raise ValueError(pid+' incomplete source coverage')
     slots['explained']['badge'] = f'{len(notes)} parts'
     glossary = [[term,text(desc),anchor] for term,desc,anchor in data['gloss']]
     intro = (
-        '<h2 class="p-head">Read alongside the paper</h2><div class="p-say">'
-        '<p>Choose a passage for a plain-language explanation. Tap it again to see the section around it.</p>'
-        '<p>Use <b>Next part</b> or the arrow keys to follow the argument in order. '
-        'Select a picture to inspect it frame by frame or press <b>Play</b>.</p></div>'
-        '<div class="p-why"><h3>Lean coverage</h3><p>'+text(lean['meta'])+'</p></div>'
+        '<h2 class="p-head">Explore the original paper</h2>'
+        '<div class="p-say"><p>Hover over the paper to preview an explanation. Click or tap a sentence, formula or figure to keep it here.</p>'
+        '<p>Select the same passage again to see the surrounding section. Use the arrows or <b>Next part</b> to follow the argument.</p></div>'
+        '<div class="p-why"><h3>What the paper shows</h3><p>'+text(data['intro'])+'</p></div>'
+        '<div class="p-say"><b>Lean coverage</b><p>'+text(lean['meta'])+'</p></div>'
         '<div>'+link(lean['href'],'Open Lean project ↗')+'</div>')
-    config = dict(id=slug, roadmap=roadmap, glossary=glossary, x=notes, intro=intro,
-                  pages=first, pdf=pdf, figures=figures, redirect=data.get('redirect',{}))
-    payload = json.dumps(config, ensure_ascii=False, separators=(',',':')).replace('<',r'\u003c')
-    related = [link(data['href'],'Publication ↗')] if data['href']!=pdf else []
-    related.extend(link(href,name+' ↗') for name,href in data.get('related',[]))
-    related = '<div class="versions">' + ' · '.join(related) + '</div>' if related else ''
+    config = dict(id=slug, roadmap=roadmap, glossary=glossary, x=ordered, intro=intro,
+                  pages=first, pdf=pdf, figures=figures, redirect=data.get('redirect',{}),
+                  original=source, sourceURL=pdf, native=(pid=='Other-18'))
+    if edition.startswith('arXiv ') and pdf.startswith('https://arxiv.org/pdf/') and not pdf.endswith(edition[6:]):
+        config['editionURL']='https://arxiv.org/pdf/'+edition[6:]
+    credit=''
+    if pid=='Other-05':
+        config['sourceURL']='../assets/papers/originals/2612.02085v2.pdf'
+        credit=' · Unmodified PDF · '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')
+    payload = json.dumps(config,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+    related = ' · '.join(link(href,name+' ↗') for name,href in data.get('related',[]))
+    related = '<p>'+related+'</p>' if related else ''
     total = len(notes)
     return f'''<!doctype html>
 <!-- Generated by research/tools/paper_guides.py from problems/guides/{slug}.json -->
@@ -156,9 +157,10 @@ def guide_page(record, data, slots):
 <script src="{asset('papers/'+slug+'-demo.js')}" defer></script>
 <script src="{asset('papers/'+slug+'-viz.js')}" defer></script>
 <script src="{asset('papers/guides.js')}" defer></script>
+<script src="{asset('papers/original.js')}" defer></script>
 <script src="{asset('reader.js')}" defer></script>
 </head>
-<body>
+<body class="facsimile">
 <a class="skip" href="#paper">Skip to the paper</a>
 <header class="top">
  <a class="brand" href="/"><img src="../assets/mark.svg" width="28" height="28" alt="">Combinatorics Library</a>
@@ -168,17 +170,15 @@ def guide_page(record, data, slots):
  <p class="kicker">Explained paper &nbsp; / &nbsp; {text(paper['badge'])}</p>
  <h1>{title}</h1>
  <p class="byline">{text(data['by'])}</p>
- <p class="lede">{text(data['intro'])}</p>
+ <p class="lede">Hover or tap the paper to explore a passage. Select it again to see the section around it.</p>
  <div class="tools">
   <button type="button" class="btn primary" id="start">Walk me through it</button>
   <button type="button" class="btn" data-go="{figures['example']}">Try the example</button>
   <button type="button" class="btn" id="resume" hidden>Resume</button>
   <button type="button" class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
   <button type="button" class="btn" id="labels" aria-pressed="false">Show the parts</button>
-  <button type="button" class="btn" id="compare" aria-pressed="false" hidden>Read with PDF</button>
   <a class="btn ghost" href="{escape(pdf)}" target="_blank" rel="noopener">Original PDF ↗</a>
  </div>
- {related}
  <div class="indexes">
   <label>Contents<select id="contents" aria-label="Jump to section"></select></label>
   <label>Paper page<select id="pages" aria-label="Jump to page"></select></label>
@@ -189,21 +189,31 @@ def guide_page(record, data, slots):
 </section>
 <aside class="gloss" id="gloss" hidden aria-label="Symbols used in the paper"><div class="gloss-in" id="glossList"></div></aside>
 <div class="reader">
- <div id="original" hidden>
-  <div class="original-bar">
-    <button type="button" class="btn" id="close-pdf">← Reading copy</button>
-    <span id="source-page"></span>
-    <a href="{escape(pdf)}" id="direct" target="_blank" rel="noopener">Open PDF ↗</a>
+ <div class="document-stack">
+  <nav class="paper-tools" aria-label="Paper controls">
+   <button id="pageBack" type="button" aria-label="Previous page">‹</button>
+   <label>Page <input id="pageNumber" type="number" min="1" max="{pages}" value="1" aria-label="Source page"> / {pages}</label>
+   <button id="pageNext" type="button" aria-label="Next page">›</button>
+   <span class="grow"></span>
+   <button type="button" id="minus" aria-label="Zoom out of paper">−</button>
+   <button type="button" id="fit" title="Toggle fit to page or text">Fit page</button>
+   <button type="button" id="plus" aria-label="Zoom in on paper">+</button>
+  </nav>
+  <div class="load-error" hidden id="pdf-error"></div>
+  <article class="sheet" id="paper" tabindex="-1">
+   <div class="r source-credit" role="button" data-r="front">{text(edition)}{credit}</div>
+   {chr(10).join(sheets)}
+  </article>
+  <div class="local-copy">
+   <a target="_blank" rel="noopener" href="{escape(pdf)}">Original PDF ↗</a>
+   <label>Open a copy on this device<input id="local-pdf" type="file" accept=".pdf,application/pdf"></label>
+   <span id="file-status" role="status"></span>
   </div>
-  <div id="source-frame"></div>
  </div>
- <article class="sheet" id="paper" tabindex="-1">
-  <p class="copynote">Reading copy in our own words, following {text(edition)}. The page links open the authors’ original. The illustrations and worked examples are drawn for this reader.</p>
-  {chr(10).join(sections)}
- </article>
  <aside class="panel" id="panel" aria-label="Explanation" aria-live="polite"><div class="panel-in" id="panelIn"></div></aside>
 </div>
 <footer class="foot">
+ {related}
  <p>{link(data['href'],data['title'])} · {text(data['by'])}</p>
  <p>{link(lean['href'],'External Lean project')} · {text(lean['meta'])}</p>
  <p><a href="{url}#research">Return to {pid}</a> · <a href="/problems/?resource=explained">All explained papers</a></p>
