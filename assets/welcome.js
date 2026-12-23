@@ -46,7 +46,7 @@
           el('a',{class:'action',href:'/problems/',html:'Browse problems <span aria-hidden="true">→</span>'}),
           el('a',{class:'action outline',href:'/lean/',text:'Explore Lean projects'})
         ])
-      ]), window.youngLattice()
+      ]), window.playground()
     ]);
     const stats=el('div',{class:'library-stats'},[
       [uniqueProblems.length,'Problems','/problems/'],[solved,'Solved or disproved','/problems/?status=resolved'],
