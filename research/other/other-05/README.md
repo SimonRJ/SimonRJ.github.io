@@ -12,15 +12,17 @@ Other problems · Partially ordered sets
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-05.html) · [Film](https://simonrj.github.io/problems/videos/other-05-problem.mp4) |
 | Original question | [doi:10.1007/BF01111312](https://doi.org/10.1007/BF01111312) |
 | External files | [doi.org/10.5281/zenodo.25307968](https://doi.org/10.5281/zenodo.25307968) |
+| Research source | [The 1/3–2/3 conjecture by early prefixes and conditional insertion](https://hexagonmath.org/2612.02085v2) |
+| Explained paper | [How a balanced pair emerges](https://simonrj.github.io/read/other-05.html) |
 
 ## Status
 
 Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best possible guarantee.
 
-Aguilera reports a Lean proof with certificates. The library has not independently checked the archive.
+Lean sources and finite certificates for the second proposed proof. Independent review is pending.
 
 Sources: [doi:10.1007/BF01111312](https://doi.org/10.1007/BF01111312) · [hexagonmath.org](https://hexagonmath.org/2612.02085v2) · [arXiv 2612.27594](https://arxiv.org/abs/2612.27594v1) · [arXiv 2609.30888](https://arxiv.org/abs/2609.30888v2) · [doi:10.5281/zenodo.25307968](https://doi.org/10.5281/zenodo.25307968)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.

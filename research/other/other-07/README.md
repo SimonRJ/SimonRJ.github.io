@@ -8,16 +8,21 @@ Other problems · Latin squares and transversals
 | --- | --- |
 | Mathematical status | Open · partial (reviewed 20 December 2026) |
 | Year posed (earliest) | 1967 |
-| Lean 4 in this project | No project listed |
+| Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-07.html) · [Film](https://simonrj.github.io/problems/videos/other-07-problem.mp4) |
 | Original question | [arxiv.org](https://arxiv.org/html/1801.02893v1) |
+| External files | [github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172) |
+| Research source | [A proof of the Ryser-Brualdi-Stein conjecture for large even n](https://arxiv.org/abs/2310.19779) |
+| Explained paper | [A transversal one cell short](https://simonrj.github.io/read/other-07.html) |
 
 ## Status
 
 How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order.
 
-Sources: [arxiv.org](https://arxiv.org/html/1801.02893v1) · [arXiv 2310.19779](https://arxiv.org/abs/2310.19779) · [arXiv 2609.11006](https://arxiv.org/abs/2609.11006)
+Formal Conjectures proves the even cyclic case has no transversal. The two general conjectures appear as statements with proof gaps.
+
+Sources: [arxiv.org](https://arxiv.org/html/1801.02893v1) · [arXiv 2310.19779](https://arxiv.org/abs/2310.19779) · [arXiv 2609.11006](https://arxiv.org/abs/2609.11006) · [github.com/google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.

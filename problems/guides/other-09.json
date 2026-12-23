@@ -1,0 +1,168 @@
+{
+  "title": "Tackling the Minimal Superpermutation Problem",
+  "by": "Robin Houston · arXiv preprint · 2014",
+  "href": "https://arxiv.org/abs/1408.5108",
+  "intro": "How can a single digit overturn a conjecture? Houston turns the order of overlapping words into a travelling salesman problem. A route through 720 permutations beats the proposed six-symbol minimum by one digit.",
+  "scope": "Build an overlap route and see why 872 digits refuted the factorial formula",
+  "gloss": [
+    [
+      "n",
+      "Number of different symbols.",
+      "s1-1"
+    ],
+    [
+      "n!",
+      "Number of ways to arrange n different symbols, each used once.",
+      "s1-3"
+    ],
+    [
+      "S(n)",
+      "Minimum possible length of a superpermutation on n symbols.",
+      "s4-4"
+    ],
+    [
+      "s,t",
+      "Two successive permutations along a route.",
+      "s2-1"
+    ],
+    [
+      "w(s,t)",
+      "Number of new symbols needed to append t after s with maximum overlap.",
+      "s2-1"
+    ],
+    [
+      "o",
+      "The chosen starting permutation, in increasing order.",
+      "s3-1"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "The old prediction",
+      "ref": "§1 · pp. 1–2",
+      "summary": "A neat construction gives a candidate length for every alphabet size. The question is whether another construction can ever do better.",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "A superpermutation contains every ordering of the $n$ symbols as a consecutive block somewhere in the word.",
+          "head": "Read through a moving window",
+          "say": "Slide a window of width three along $123121321$. It shows $123,231,312,121,213,132,321$. The window $121$ repeats a digit, but the other six are exactly the six possible orders.",
+          "why": "Overlapping windows let nine written digits do the work of eighteen."
+        },
+        {
+          "kind": "Construction",
+          "text": "Start with the orders of $n-1$ symbols as they first appear. Attach the new symbol to each order and cycle the resulting block through its $n$ rotations.",
+          "head": "From two symbols to three",
+          "say": "The word $121$ contains $12$ then $21$. Add 3 to get $123$ and $213$. Rotating the first gives $123,231,312$, and rotating the second gives $213,132,321$.",
+          "why": "Any ordering can be rotated until the new symbol comes last. Removing it identifies the unique shorter ordering that generated this group."
+        },
+        {
+          "kind": "Formula",
+          "text": "Joining successive blocks at their overlaps yields the familiar construction of length $$1!+2!+\\cdots+n!.$$",
+          "head": "Why a construction is only an upper bound",
+          "say": "For six symbols the sum is $1+2+6+24+120+720=873$. This proves that 873 digits are enough. To prove they are necessary one would have to rule out every shorter word.",
+          "why": "Ashlock and Tillotson conjectured this sum was minimal. A single shorter example would refute the claim."
+        }
+      ]
+    },
+    {
+      "title": "Put a price on a move",
+      "ref": "§2 · p. 2",
+      "summary": "Represent each permutation by a city. The price of travelling between two cities is the extra number of symbols required to write the second ordering after the first.",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "If the longest suffix of $s$ that matches a prefix of $t$ has length $b$, set $w(s,t)=n-b$.",
+          "head": "Reuse the end of the word",
+          "say": "For $123$ followed by $231$, the shared part is $23$. Append just $1$ to form $1231$. In reverse, $231$ ends in $1$ so appending $23$ creates $23123$. The costs are 1 and 2.",
+          "why": "The direction matters. A distance table that forces the two costs to be equal would describe a different problem.",
+          "viz": true
+        },
+        {
+          "kind": "Formula",
+          "text": "For a route visiting all $n!$ permutations exactly once, the resulting word has length $$n+\\sum_{i=1}^{n!-1} w(s_i,s_{i+1}).$$",
+          "head": "Pay for the first block in full",
+          "say": "The first permutation costs $n$ digits. After that every move appends the part of the next permutation missing from the overlap. All previously written blocks stay in place.",
+          "why": "A route through all the vertices, called a Hamiltonian path, gives a valid superpermutation. The displayed sum counts its digits exactly."
+        },
+        {
+          "kind": "Proof step",
+          "text": "Conversely, take any superpermutation and visit its permutations in the order of their first appearances. Each move costs at most the gap between the two starting positions.",
+          "head": "Why this search loses no optimum",
+          "say": "If two starts are $d$ positions apart with $d\\lt n$, the blocks already share $n-d$ positions. Their cheapest join costs at most $d$. If $d\\geq n$, even appending the entire next block costs at most $d$.",
+          "why": "Adding the gaps telescopes to the distance between the first and last starts. With the initial $n$ digits this cannot exceed the original word length. The best route and the shortest word therefore agree."
+        }
+      ]
+    },
+    {
+      "title": "Ask for a round trip",
+      "ref": "§2 · pp. 2–3",
+      "summary": "Travelling salesman software typically asks for a circuit. Houston changes the return price so the solver can search for a path using that interface.",
+      "parts": [
+        {
+          "kind": "Reduction",
+          "text": "Relabel the symbols so that the first permutation is $o=12\\ldots n$. Give every edge entering $o$ a cost of zero.",
+          "head": "Make the return journey free",
+          "say": "A circuit can be read starting at $o$. It enters $o$ only once, on the return from its last city. Deleting that free edge leaves exactly the desired path. Relabelling preserves all overlaps because equal symbols stay equal.",
+          "why": "A solver can now minimise a circuit cost without charging for a final block that the word does not need."
+        },
+        {
+          "kind": "Example",
+          "text": "For three symbols the path $123,231,312,213,132,321$ has move costs $1,1,2,1,1$. Its total word length is $3+6=9$.",
+          "head": "Can you keep every move cheap?",
+          "say": "The first two moves are rotations. Another one-digit move from $312$ would return to $123$. To reach a new order the route has to pay more. In the example, $312$ and $213$ share only the digit 2.",
+          "why": "Try different routes in the explorer. Fixing $123$ leaves just $5!=120$ possible orders of the other five cities, so the explorer can check them all.",
+          "viz": true
+        },
+        {
+          "kind": "Method",
+          "text": "The exact solver Concorde confirmed the five-symbol minimum of 153. The six-symbol search instead found a useful route with the heuristic solver LKH.",
+          "head": "Two different jobs for software",
+          "say": "Concorde can certify that a tour is optimal. Houston converted the directed costs to a larger symmetric instance for that solver. LKH could search the original directed instance directly and return promising tours.",
+          "why": "The six-symbol question only needed a route beating 873 to disprove the proposed formula."
+        }
+      ]
+    },
+    {
+      "title": "One digit saved",
+      "ref": "§§2–5 · pp. 3–4",
+      "summary": "Once the search has found a candidate, its success can be checked without reproducing the search. The lower bound is a separate mathematical task.",
+      "parts": [
+        {
+          "kind": "Result",
+          "text": "On run 9,228, LKH returned a circuit of weight 866. Adding the initial six digits gives $6+866=872$.",
+          "head": "What the route proves",
+          "say": "The six-symbol graph has $6!=720$ vertices. The 872-digit word printed in §3 contains all 720 permutations. Since 872 is less than 873, the proposed universal minimum is false.",
+          "why": "The solver’s randomness affects how the word was found. The word itself is a concrete witness anyone can check."
+        },
+        {
+          "kind": "Check",
+          "text": "A verification scans all $872-6+1=867$ length-six windows, discards any with repeated symbols and counts the distinct remaining permutations.",
+          "head": "A short independent check",
+          "say": "Put each valid window into a set. Seeing the same order twice still gives only one entry. The set must end with 720 entries, because those are all the possible orderings of the six digits.",
+          "why": "The paper includes an analysis script among its ancillary files. This simple test also works on a word supplied by any other search method."
+        },
+        {
+          "kind": "Consequence",
+          "text": "The recursive construction can start with the shorter word. It gives a length of at most $872+7!=5912$ for seven symbols, and the saving persists for every larger alphabet.",
+          "head": "Carry the saving forward",
+          "say": "The old seven-symbol sum is 5913. Both constructions can pay the same additional factorial at the next step, so a one-digit improvement propagates. Further improvements can come from other constructions.",
+          "why": "The inequality refutes the factorial prediction for every $n\\geq6$. It does not determine the minimum for those larger alphabets."
+        },
+        {
+          "kind": "Later work",
+          "text": "Houston’s paper proves $S(6)\\leq872$. The separate Lean record linked in the catalogue supplies $S(6)\\geq872$, so the two results together give equality.",
+          "head": "The missing direction",
+          "say": "The 2026 Superpermutation Almanac record for Jakub Halfar’s kernel-checked lower bound rules out shorter six-symbol words. That verification postdates the 2014 paper.",
+          "why": "Six symbols are settled. The exact minimum for seven symbols and the general problem remain open."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "Full text (PDF)",
+      "https://arxiv.org/pdf/1408.5108"
+    ]
+  ]
+}

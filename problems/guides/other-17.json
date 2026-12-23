@@ -1,0 +1,233 @@
+{
+  "title": "R(5, 5) ≤ 46",
+  "by": "Vigleik Angeltveit and Brendan D. McKay · Journal of Graph Theory · 2026",
+  "href": "https://doi.org/10.1002/jgt.70029",
+  "intro": "How can a search rule out every possible colouring of 1,035 edges? A counting identity forces a small part of any counterexample to have a special shape. The authors then test how those pieces could fit together.",
+  "scope": "How a counting identity and two independent searches give the upper bound of 46",
+  "gloss": [
+    [
+      "R(s,t)",
+      "Least number of vertices forcing a red clique of size s or a blue clique of size t.",
+      "s1-4"
+    ],
+    [
+      "F",
+      "The graph whose edges are the red pairs.",
+      "s1-1"
+    ],
+    [
+      "\\overline F",
+      "The graph obtained by swapping red and blue.",
+      "s1-1"
+    ],
+    [
+      "d(v)",
+      "The number of red edges meeting vertex v.",
+      "s1-4"
+    ],
+    [
+      "F_v^+",
+      "Red graph on the red neighbours of v.",
+      "s2-1"
+    ],
+    [
+      "F_v^-",
+      "Red graph on the blue neighbours of v.",
+      "s2-1"
+    ],
+    [
+      "e(G)",
+      "Number of edges of graph G.",
+      "s2-1"
+    ],
+    [
+      "K",
+      "The graph on the common red neighbours of the two marked vertices.",
+      "s5-1"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "A hypothetical colouring",
+      "ref": "§1, Theorem 1.1",
+      "summary": "An upper bound follows if every possible attempt to avoid both colours of five-clique breaks down on 46 vertices.",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "Colour every pair among $46$ vertices red or blue. Keep just the red edges to form a graph $F$. The blue edges form its complement $\\overline F$.",
+          "head": "One graph stores both colours",
+          "say": "There are $46\\times45/2=1035$ pairs. Drawing a line for red and leaving a gap for blue records a complete choice of colours. Swapping the colours produces the complement $\\overline F$.",
+          "why": "The same argument will apply whichever colour we choose to draw."
+        },
+        {
+          "kind": "Proof step",
+          "text": "Assume $F$ has neither a five-vertex clique nor a five-vertex independent set.",
+          "head": "What would a counterexample look like?",
+          "say": "A clique has every possible edge among its vertices, so on five vertices it uses ten red edges. An independent set has no red edges, so all ten pairs would be blue. Our imagined colouring forbids both.",
+          "why": "Showing that such a graph cannot exist proves the upper bound."
+        },
+        {
+          "kind": "Proof step",
+          "text": "The red neighbours of a vertex $v$ cannot contain a red four-clique. They cannot contain a blue five-clique either.",
+          "head": "A smaller Ramsey problem appears",
+          "say": "If four red neighbours all joined each other in red, adding $v$ would complete a red five-clique. A blue five-clique would already break the rule even without $v$.",
+          "why": "Every red neighbourhood must avoid a red four and a blue five. Interchanging colours gives a corresponding restriction on the blue neighbourhood."
+        },
+        {
+          "kind": "Formula",
+          "text": "Since $R(4,5)=25$, both colours have at most $24$ neighbours at $v$. Thus $$21\\le d(v)\\le24.$$",
+          "head": "Only four possible degrees",
+          "say": "There are 45 other vertices. At most 24 can be blue neighbours, leaving at least $45-24=21$ red neighbours. The same upper limit applies to the red neighbours themselves.",
+          "why": "This restricts the smaller graphs the authors need to study to only four sizes."
+        }
+      ]
+    },
+    {
+      "title": "An exact balance",
+      "ref": "§1, equation (1.2)",
+      "summary": "Count an edge once for every third vertex that sees both endpoints in blue, and subtract once for every third vertex that sees both in red. This gives a useful identity for any graph.",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "Let $p_v=e(F_v^+)$ and $q_v=e(F_v^-)$. These count red edges inside the red and blue neighbourhoods, respectively.",
+          "head": "Two groups, one kind of edge",
+          "say": "Fix the centre $v$. Put its red neighbours in one pile and its blue neighbours in another. Count red edges within each pile. An edge joining the piles contributes to neither count at this centre.",
+          "why": "These counts can be read from the small graphs obtained by looking around one vertex."
+        },
+        {
+          "kind": "Proof step",
+          "text": "In a graph on $n$ vertices, the contribution of a red edge $xy$ to $\\sum_v(q_v-p_v)$ equals $n-d(x)-d(y)$.",
+          "head": "Follow one edge around the graph",
+          "say": "Start with one point for each of the $n-2$ possible third vertices. For each red connection from that vertex to $x$ or $y$, subtract one. Two blue connections leave a score of one, a mixed pair gives zero and two red connections give minus one. The total is $(n-2)-(d(x)-1)-(d(y)-1)$.",
+          "why": "The answer depends only on the endpoint degrees, even though the two pile counts depend on the whole neighbourhood."
+        },
+        {
+          "kind": "Formula",
+          "text": "Each degree $d(v)$ is subtracted once per edge incident to $v$. Hence $$\\sum_v(q_v-p_v)=n e(F)-\\sum_v d(v)^2.$$",
+          "head": "Where the square comes from",
+          "say": "A vertex of degree four occurs at the end of four different edges. Each appearance contributes a subtraction of four, for a total of sixteen. Summing the constant $n$ over the edges gives the first term.",
+          "why": "One side counts edges within neighbourhoods. The other uses only degrees and the total number of edges."
+        },
+        {
+          "kind": "Example",
+          "text": "Since $2e(F)=\\sum_v d(v)$, define a score $$s_v=q_v-p_v+d(v)^2-\\tfrac{n}{2}d(v).$$ Then $\\sum_v s_v=0$.",
+          "head": "Try to break the balance",
+          "say": "The paper calls this total the excess. In the five-vertex example below, edit an edge. Individual scores can change sign, but their sum must stay at zero. Half-points are possible when the number of vertices is odd.",
+          "why": "If the local restrictions on a 46-vertex graph forced all scores to be positive, that would be a contradiction.",
+          "viz": true
+        }
+      ]
+    },
+    {
+      "title": "Dense neighbourhoods",
+      "ref": "§§3–4",
+      "summary": "The identity lets the authors focus on neighbourhoods unusually rich in edges. The cut-offs are chosen so that a colouring avoiding all these dense cases would violate the balance.",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "Mark a red neighbourhood when its size is $21,22,23,24$ and it contains at least $107,113,119,127$ red edges, respectively. Apply the same rule in blue after swapping colours.",
+          "head": "Four cut-offs for each colour",
+          "say": "For example, a red neighbourhood of size 23 qualifies if it has 119 or more red edges. A blue neighbourhood of size 23 is judged by its number of blue edges. The paper collects the qualifying graphs into a family called $E$.",
+          "why": "The authors can catalogue this family even though a complete list of all allowed neighbourhoods would be far larger."
+        },
+        {
+          "kind": "Calculation",
+          "text": "If $d(v)=23$ and neither colour qualifies at $v$, then $p_v\\le118$ and $q_v\\ge\\binom{22}{2}-112=119$.",
+          "head": "Turn a blue limit into a red minimum",
+          "say": "There are $45-23=22$ blue neighbours. Among their 231 pairs, at most 112 can be blue without reaching the cut-off of 113. All remaining pairs must be red. Here the degree term is $23^2-23\\cdot23=0$, so the score is at least one.",
+          "why": "The cut-offs for sizes 22 and 23 work together because the two neighbourhood sizes add to 45."
+        },
+        {
+          "kind": "Proof step",
+          "text": "The other three degrees also give $s_v\\ge1$ whenever neither neighbourhood qualifies. At least one qualifying neighbourhood must exist.",
+          "head": "Check another row",
+          "say": "At degree 24 we have $p_v\\le126$ and at least $\\binom{21}{2}-106=104$ red edges among the blue neighbours. The degree term adds 24, giving a score of at least two. The corresponding minimum scores at degrees 21 and 22 are two and one.",
+          "why": "Forty-six positive contributions would have a positive sum, contradicting the identity."
+        },
+        {
+          "kind": "Result",
+          "text": "For size $21$, for example, the largest possible edge count is $107$. Just $31$ graphs reach it up to relabelling.",
+          "head": "How the catalogue becomes manageable",
+          "say": "Section 3 describes constructions that split a candidate around one vertex and examine the ways to join the pieces. Maintaining a high target edge count helps discard cases early. Renaming the vertices never changes whether the edges form a forbidden set.",
+          "why": "The proof needs complete lists above the cut-offs, even if there are very many omitted examples below them."
+        }
+      ]
+    },
+    {
+      "title": "Find a shared edge",
+      "ref": "§5, Proposition 5.3 and Theorem 5.4",
+      "summary": "One neighbourhood alone would leave too much freedom. The next deduction forces two qualifying neighbourhoods whose centres are joined in the same colour.",
+      "parts": [
+        {
+          "kind": "Proof step",
+          "text": "The paper divides qualifying neighbourhoods into three groups. For each occurrence, the maximum loss from the baseline score of one is bounded by $5$, $2$ or $1$, according to its group.",
+          "head": "Count the possible shortfall",
+          "say": "For instance, a size-23 neighbourhood with 120 red edges uses two more than the unmarked limit of 118. It can lower the estimate by two points. A centre may qualify in both colours, and both losses are included.",
+          "why": "Starting from 46 points, the total possible loss must be at least 46 to make a zero sum possible."
+        },
+        {
+          "kind": "Calculation",
+          "text": "There must be at least $\\lceil46/5\\rceil=10$ qualifying occurrences across the two colours. At least five belong to one colour.",
+          "head": "Five centres force a useful pair",
+          "say": "Call the more frequent colour red. The five distinct qualifying centres cannot have every pair blue, because that would be a blue five-clique. Some two centres must share a red edge.",
+          "why": "This explains why checking every compatible pair of qualifying red neighbourhoods would be sufficient."
+        },
+        {
+          "kind": "Proof step",
+          "text": "Proposition 5.3 sharpens this argument to five alternatives. Theorem 5.4 converts them into five families of pairs to test.",
+          "head": "Why some difficult pairs can be skipped",
+          "say": "One alternative guarantees a particular kind of centre has at least eight qualifying neighbours. Even if seven difficult choices of neighbour are set aside there, one still remains. The paper establishes separate conditions for each family using degree restrictions and the weighted counts.",
+          "why": "The shorter search needs this stronger coverage argument. A preference for easy cases alone would leave a gap."
+        }
+      ]
+    },
+    {
+      "title": "Join and test",
+      "ref": "§2, Figure 1 and §§6–8",
+      "summary": "The authors independently test the configurations left by the proof. They need only show that no required pair can sit inside a complete counterexample.",
+      "parts": [
+        {
+          "kind": "Construction",
+          "text": "For a chosen red edge $ab$, identify the common red neighbours $K$ inside both neighbourhoods. The two copies of $K$ must agree on every pair.",
+          "head": "Fitting two views together",
+          "say": "The neighbourhood of $a$ contains $b$, and the neighbourhood of $b$ contains $a$. Mark those special vertices. A common neighbour appears in both views. If the views disagree about the colour of an edge on their overlap, they cannot describe the same graph.",
+          "why": "Trying the compatible identifications of the overlap gives the starting cases for the gluing search."
+        },
+        {
+          "kind": "Proof step",
+          "text": "Some edges between the non-overlapping pieces remain unknown. The search also introduces vertices joined to neither centre in red.",
+          "head": "Why introduce more vertices early?",
+          "say": "Each unspecified pair is a yes-or-no choice. For every set of five vertices, require at least one blue and at least one red pair. A satisfiability solver checks whether the choices can meet all these requirements at once. More vertices give more opportunities for a contradiction.",
+          "why": "Any full 46-vertex counterexample must pass the corresponding tests on smaller subsets."
+        },
+        {
+          "kind": "Result",
+          "text": "Angeltveit’s computation produced $8{,}485{,}247$ candidate graphs on 37 vertices. None could be extended to 38.",
+          "head": "A dead end before 46",
+          "say": "These are the graphs reached through the required gluing cases. A surviving graph inside a 46-vertex counterexample could always take one of the other nine vertices and keep the forbidden configurations absent. Even that single step failed.",
+          "why": "The argument concerns the candidates forced by the proof. It does not exclude all Ramsey graphs on 38 vertices."
+        },
+        {
+          "kind": "Result",
+          "text": "McKay used a separate staged computation, also excluding every required configuration. The two searches give the same conclusion, $R(5,5)\\le46$.",
+          "head": "An independent computational check",
+          "say": "In the second method a case that admitted a completion at one stage faced a larger extension test at the next. Only 17 cases advanced from the second stage to the third, where all failed. The paper reports these computations. This reader illustrates the argument without rerunning those searches.",
+          "why": "Independent implementations reduce the risk of a shared programming error."
+        },
+        {
+          "kind": "Limitation",
+          "text": "Together with Exoo’s 42-vertex example, the result leaves $43,44,45,46$ as candidates for $R(5,5)$.",
+          "head": "Why the answer might be smaller",
+          "say": "The paper rules out counterexamples on 46 vertices. To prove the answer is exactly 46 would also require a colouring on 45 vertices avoiding both forbidden sets. Exoo supplies one on 42.",
+          "why": "The exact threshold and the growth of the diagonal Ramsey numbers remain separate questions."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "Free preprint",
+      "https://arxiv.org/abs/2409.15709"
+    ]
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "title": "A proof of the Ryser-Brualdi-Stein conjecture for large even n",
+  "by": "Richard Montgomery · arXiv preprint · 2023",
+  "href": "https://arxiv.org/abs/2310.19779",
+  "intro": "Why can the last cell be impossible to choose? Montgomery shows how to get within one cell of a full transversal in every sufficiently large Latin square. His argument works for both parities, leaving the stronger odd-order question open.",
+  "scope": "How switching and absorption leave just one row and one column unused",
+  "gloss": [
+    [
+      "n",
+      "Number of rows, columns and distinct symbols.",
+      "s1-1"
+    ],
+    [
+      "K_{n,n}",
+      "The graph connecting every row to every column.",
+      "s1-2"
+    ],
+    [
+      "c_0",
+      "One chosen symbol used to organise the leftover vertices.",
+      "s2-3"
+    ],
+    [
+      "V_{\\rm abs}",
+      "The vertices reserved for the absorption step.",
+      "s2-2"
+    ],
+    [
+      "C_{\\rm abs}",
+      "The colours the final absorption step must use.",
+      "s2-2"
+    ],
+    [
+      "W",
+      "The collection of vertices left to be dealt with.",
+      "s2-2"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Three restrictions",
+      "ref": "§1 · Theorem 1.2",
+      "summary": "A choice of cells has to satisfy three different tests. The graph formulation separates them into two tests on endpoints and one on colours.",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "Each symbol in a Latin square of order $n$ occurs once in each row and once in each column. A transversal of size $s$ uses $s$ different rows, $s$ different columns and $s$ different symbols.",
+          "head": "Why a diagonal can fail",
+          "say": "The main diagonal automatically gets the rows and columns right. If two diagonal cells contain the same symbol, the third test still fails. Try taking three cells in the addition table modulo four.",
+          "why": "A construction must control symbols at the same time as the positions.",
+          "viz": true
+        },
+        {
+          "kind": "Translation",
+          "text": "Replace a cell in row $i$ and column $j$ by an edge from row vertex $i$ to column vertex $j$. Give it the colour of the cell’s symbol.",
+          "head": "Two lists of vertices",
+          "say": "The row labelled 2 and the column labelled 2 are different vertices. Every row joins every column, giving $K_{n,n}$. At each vertex every colour appears on exactly one edge.",
+          "why": "The positions of any single symbol form a perfect matching, a fact used later to organise leftovers."
+        },
+        {
+          "kind": "Result",
+          "text": "Theorem 1.2 guarantees a rainbow matching of size $n-1$ in this model whenever $n$ is sufficiently large.",
+          "head": "What the theorem delivers",
+          "say": "A matching has no repeated endpoints. Rainbow means its edges all have different colours. A matching of this size misses exactly one row, one column and one colour.",
+          "why": "For large even orders this is the full conjectured guarantee. For odd orders the conjecture asks for one more cell."
+        }
+      ]
+    },
+    {
+      "title": "A sum that cannot change",
+      "ref": "§§2.2–2.3.1",
+      "summary": "The simplest addition tables reveal why a strategy of filling arbitrary holes at the end would fail. They also suggest which holes might be repairable.",
+      "parts": [
+        {
+          "kind": "Example",
+          "text": "In the square with entry $i+j$ modulo four, a full transversal would have symbol sum $0+1+2+3\\equiv 2\\pmod 4$.",
+          "head": "Count the same sum two ways",
+          "say": "Using all rows and all columns forces the sum of the selected entries to be $6+6=12$, which is zero modulo four. Using all four symbols would instead give six, which is two modulo four. No choice can satisfy both.",
+          "why": "The gap of one in the theorem can be unavoidable. Try the suggested three cells and compare the missing colour with the entry at the empty intersection.",
+          "viz": true
+        },
+        {
+          "kind": "Proof step",
+          "text": "Suppose a reserved set of vertices must be matched together with a leftover set $W$, using precisely the colours in $C_{\\rm abs}$. In an abelian addition table this forces $$\\sum_{v\\in W}v=\\sum_{c\\in C_{\\rm abs}}c-\\sum_{v\\in V_{\\rm abs}}v.$$",
+          "head": "The leftovers inherit a constraint",
+          "say": "Every selected edge contributes the sum of its two endpoint labels. Add these equalities across a matching. Each endpoint is used once, so subtracting the labels of the reserved vertices leaves the displayed sum.",
+          "why": "Both sums on the right are fixed in advance. A single reserve cannot absorb every conceivable set of unmatched vertices."
+        },
+        {
+          "kind": "Idea",
+          "text": "Choose a colour $c_0$ and require the vertices to be absorbed to come in pairs joined by edges of that colour.",
+          "head": "A rule that works without arithmetic",
+          "say": "For the modular square choose $c_0=0$. Each pair then sums to zero. In an arbitrary Latin square there need be no rule for adding labels, but it still makes sense to pair each row with the column containing a chosen symbol.",
+          "why": "This gives a precise target for the step that prepares the leftover vertices."
+        }
+      ]
+    },
+    {
+      "title": "Making choices reversible",
+      "ref": "§§5–8 · Lemma 2.1",
+      "summary": "The argument builds small alternative matchings in advance, then uses a second graph to choose which alternatives to use once the leftover pairs are known.",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "A colour switcher gives two rainbow matchings covering the same vertices. Their colour sets agree except for the exchange of one colour for another.",
+          "head": "Changing a symbol without opening a hole",
+          "say": "Imagine one option uses colours $a,b,c,d$ and the other uses $a,b,c,e$. If the rest of the matching already needs $d$, switching frees that colour, provided $e$ is available.",
+          "why": "The paper counts small switches and combines them to obtain groups of colours that can be exchanged while avoiding previously used resources."
+        },
+        {
+          "kind": "Proof step",
+          "text": "A local absorber can cover its own reserved vertices together with the endpoints of any one of several specified $c_0$ edges, using a fixed palette.",
+          "head": "Absorb the endpoints",
+          "say": "The chosen pair describes which two extra vertices must be covered. The final matching can join them to different partners. Simply keeping many $c_0$ edges would repeat the colour.",
+          "why": "This converts a temporary pairing that may repeat a colour into part of a rainbow matching."
+        },
+        {
+          "kind": "Example",
+          "text": "In the template of §2.3.2, $3m$ local absorbers can be assigned to $2m$ fixed pairs and any $m$ of another $2m$ candidate pairs.",
+          "head": "How a small menu handles many possibilities",
+          "say": "Draw one vertex for each absorber and one for each possible pair. Join them if the absorber accepts the pair. Lemma 2.1 supplies a graph with at most 100 neighbours per vertex and, for large enough $m$, a perfect assignment after any allowed choice of the candidates.",
+          "why": "The template lets the local constructions work together. Each absorber needs to accept only a bounded list even as the number of possible selections grows."
+        }
+      ]
+    },
+    {
+      "title": "Finishing the matching",
+      "ref": "§§3.3, 3.6, 4 and 9",
+      "summary": "The reserved structures work in sequence. A large initial matching leaves a small imbalance to handle, the addition step organises it, and absorption supplies the remaining colours.",
+      "parts": [
+        {
+          "kind": "Proof step",
+          "text": "After reserving vertices and colours for the final stages, the semi-random matching step uses all but one of the colours left for it.",
+          "head": "Leave room for repairs",
+          "say": "The proof sets aside more colours than vertices per side. This leaves a little extra space when choosing edges for the unreserved colours. Each edge removes one row and one column, so the unused vertices remain balanced.",
+          "why": "A small balanced set is the input required by the addition structure."
+        },
+        {
+          "kind": "Proof step",
+          "text": "The addition structure covers part of that set with a rainbow matching on its own palette. It arranges the other vertices into $c_0$ pairs, apart from one row and one column.",
+          "head": "Why keep two spare vertices?",
+          "say": "The construction updates the matching as it incorporates more vertices. In the addition-table example the pair left out can carry the unaccounted sum. The other temporary pairs meet the restrictive condition from the previous step.",
+          "why": "The two spare vertices are exactly the loss permitted by the theorem."
+        },
+        {
+          "kind": "Conclusion",
+          "text": "Absorption rematches the paired vertices together with its reserve. The combined matching now covers $2n-2$ vertices and has $(2n-2)/2=n-1$ edges.",
+          "head": "Check all three restrictions again",
+          "say": "The final pieces have disjoint vertices and disjoint palettes. They therefore use every selected row, column and symbol just once. Section 3.6 applies the technical matching theorem to the graph of a Latin square.",
+          "why": "This proves the large-order near-transversal result. The proof supplies neither a treatment of every smaller order nor the extra cell demanded for odd orders."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "Full text (PDF)",
+      "https://arxiv.org/pdf/2310.19779"
+    ]
+  ]
+}

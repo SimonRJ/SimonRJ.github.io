@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
+<link rel="stylesheet" href="/assets/library.css?v=0cd0e108e198">
 <script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
 <script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=a9086d6f25b8" defer></script>
+<script src="/assets/problems.js?v=aded7920c100" defer></script>
 <script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
 <script src="/assets/welcome.js?v=05d0309b7f10" defer></script>
-<script src="/assets/workspace.js?v=249703213c54" defer></script>
+<script src="/assets/workspace.js?v=57a602b79140" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
 <main id="main" tabindex="-1"><article class="static-record">
 <a href="/problems/">All problems</a>
 <h1>Other-10 · Map and stamp folding</h1>
-<p>Partial · Lean 4 — No project listed · Partial results</p>
+<p>Partial · Lean 4 — External files · Partial results</p>
 <p>Early work · Émile Lemoine and Édouard Lucas (1891)</p>
 <p>Computer searches count legal stacks for many small maps. For strips, the exponential growth rate exists, but its exact value and the finer asymptotics remain unsettled.</p>
 <p>Catalogue review · 2026-12-20</p>
@@ -51,10 +51,13 @@
 <p>These are labelled stacks. Identifying reflected stacks, using blank stamps or prescribing the direction of each crease changes the counting problem.</p>
 <h2>References and resources</h2>
 <p><a href="https://fr.wikisource.org/wiki/Page:Lucas_-_Th%C3%A9orie_des_nombres,_1891.pdf/154">É. Lucas, Théorie des nombres, vol. I, Gauthier-Villars, Paris (1891), p. 120. Problem suggested by É. Lemoine.</a></p>
-<p><a href="https://doi.org/10.1093/comjnl/14.1.75">Multi-dimensional map-folding</a> · W. F. Lunnon · The Computer Journal 14 (1971), 75–80</p>
-<p><a href="https://arxiv.org/pdf/1302.2025">Foldings and Meanders · Stéphane Legendre, §§2 and 7</a></p>
+<p><a href="https://github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149">Counting short strips</a> · Leaps in Bounds uses noncrossing permutations to prove upper bounds for strips of four to seven stamps.</p>
+<p><a href="https://leapsinbounds.org/constants/stamp-folding-5/">Construction and upper bound for five stamps</a></p>
+<p><a href="https://arxiv.org/pdf/1302.2025">Foldings and Meanders</a> · Stéphane Legendre · arXiv preprint · 2013</p>
+<p><a href="https://doi.org/10.1093/comjnl/14.1.75">Multi-dimensional map-folding</a></p>
 <p><a href="https://oeis.org/A000136">Labelled strips · OEIS A000136</a></p>
 <p><a href="https://oeis.org/A001418">Square maps · OEIS A001418</a></p>
+<p><a href="/read/other-10.html">Reading folds as arcs</a> · Find the forbidden crossing and see why the strip count is a multiple of its length.</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-10-problem.mp4">Problem video</a></p>
 <details><summary>Read the captions</summary><p>0:00 · Imagine a strip of four stamps. Give each one a number so you can tell them apart.</p><p>0:06 · Fold along the joins until the stamps sit in a single stack.</p><p>0:13 · Look from the side. The first fold goes right, the next goes left, then right again.</p><p>0:19 · What if the middle two stamps swap places? The same neighbours must still be joined.</p><p>0:25 · Now two folds cross on the right. The paper would have to pass through itself.</p><p>0:31 · Of the 24 possible orders, just 16 work. Count each stack once, from top to bottom.</p><p>0:39 · Arrange the same four stamps in a square. Now they join in two directions.</p><p>0:45 · You can start at any corner and go either way round. That gives eight stacks.</p><p>0:52 · The counts grow quickly. Can we predict them for any strip or rectangular map?</p></details>

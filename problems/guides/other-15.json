@@ -1,0 +1,165 @@
+{
+  "title": "Improved Lower Bounds for Property B",
+  "by": "Karl Grill and Daniel Linzmayer · arXiv preprint · 2024",
+  "href": "https://arxiv.org/abs/2403.05674",
+  "intro": "Line up the vertices, then turn a vertex blue only when a red edge is about to form. Why does choosing the middle of the queue carefully help? Follow the proof of Theorem 1, including the computer calculation behind the lower bound of 32 for five-element edges.",
+  "scope": "Test a discrete probability bound and see why fixing middle positions helps.",
+  "gloss": [
+    [
+      "n",
+      "Number of vertices in each edge.",
+      "s1-1"
+    ],
+    [
+      "m",
+      "Number of edges in the hypergraph.",
+      "s1-1"
+    ],
+    [
+      "v",
+      "Total number of vertices.",
+      "s1-1"
+    ],
+    [
+      "m(n)",
+      "Fewest edges of size n that can force failure in every colouring.",
+      "s4-3"
+    ],
+    [
+      "k",
+      "A position in a random ordering of the vertices.",
+      "s3-1"
+    ],
+    [
+      "\\gamma",
+      "Count of ordered edge pairs with exactly one shared vertex.",
+      "s3-2"
+    ],
+    [
+      "\\binom ab",
+      "Number of ways to choose b items from a.",
+      "s3-1"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "What a lower bound means",
+      "summary": "The authors want a guarantee for every hypergraph with sufficiently few edges. A single successful colouring suffices for each hypergraph.",
+      "ref": "§1, equations (3)–(5)",
+      "parts": [
+        {
+          "text": "A family of $m$ sets of size $n$ has Property B if its $v$ elements can be coloured red and blue so every set contains both colours.",
+          "kind": "Definition",
+          "head": "The same vertex keeps its colour",
+          "say": "Call each element a vertex and each set an edge. If two edges share a vertex, changing its colour affects both. The pairs $\\{1,2\\},\\{2,3\\},\\{1,3\\}$ already make the task impossible, because two of the three vertices must share a colour.",
+          "why": "To prove a lower bound for the first impossible size, we have to rule out all smaller obstructions."
+        },
+        {
+          "text": "For $n=5$, independent fair colours give a one-colour edge with probability $2/2^5=1/16$ for each edge.",
+          "kind": "Example",
+          "head": "What the simplest estimate buys",
+          "say": "Of the 32 possible colourings of five vertices, only the all-red and all-blue ones fail. With 15 edges, the chance of at least one failure is at most $15/16$. Hence some colouring works, even when edges overlap.",
+          "why": "At 16 edges this upper bound reaches one and stops giving a guarantee. The paper looks for a better random process."
+        },
+        {
+          "text": "For fixed $m$, take a counterexample with the fewest vertices. Every pair of vertices must lie together in an edge.",
+          "kind": "Proof step",
+          "head": "Merge a missing pair",
+          "say": "If no edge contains both vertices, merge them into one. Every edge still has size $n$. Delete duplicates. A valid colouring of this smaller hypergraph would lift back by giving the two original vertices the merged colour. Here we minimise over counterexamples with at most $m$ edges.",
+          "why": "Each edge covers only a limited number of pairs, so this restricts the range of vertex counts to investigate."
+        }
+      ]
+    },
+    {
+      "title": "How greedy colouring fails",
+      "summary": "The procedure prevents red failures. A blue failure leaves a specific, countable pattern in the order of the vertices.",
+      "ref": "§2, greedy colouring",
+      "parts": [
+        {
+          "text": "Start every vertex red. Process the vertices in random order, turning a vertex blue if it finishes an edge that is still entirely red.",
+          "kind": "Algorithm",
+          "head": "Why a red edge cannot survive",
+          "say": "When the last vertex of any edge arrives, an earlier vertex is already blue or this last one is changed to blue. Once blue, a vertex stays blue.",
+          "why": "All failures must now come from edges that end entirely blue."
+        },
+        {
+          "text": "Take the first vertex $u$ of a final blue edge $B$. It turned blue because it was last in another edge $A$.",
+          "kind": "Proof step",
+          "head": "A witness to failure",
+          "say": "Every other vertex of $A$ must come before $u$. Every other vertex of $B$ must come after $u$. A second shared vertex would need to be both earlier and later. Thus $A\\cap B=\\{u\\}$.",
+          "why": "The witness is an ordered pair of edges with precisely one vertex in common."
+        },
+        {
+          "text": "Call a vertex critical if it is last in one edge and first in another. This is necessary for failure, though it may occur even when the colouring succeeds.",
+          "kind": "Example",
+          "head": "A warning can be harmless",
+          "say": "With edges $\\{1,2,3\\}$ and $\\{3,4,5\\}$ in numerical order, vertex 3 is critical. It turns blue, but vertices 4 and 5 stay red. Both edges contain both colours.",
+          "why": "Counting every critical vertex can overestimate failure. An overestimate below one is enough."
+        }
+      ]
+    },
+    {
+      "title": "Count each position",
+      "summary": "Fix the number of vertices. Equation (8) chooses the strongest of three estimates separately at every possible position.",
+      "ref": "§2, equation (8) and Table 1",
+      "parts": [
+        {
+          "text": "For a given ordered pair sharing $u$, its witness occurs at position $k$ with probability $$\\frac1v\\frac{\\binom{k-1}{n-1}}{\\binom{v-1}{n-1}}\\frac{\\binom{v-k}{n-1}}{\\binom{v-n}{n-1}}.$$",
+          "kind": "Formula",
+          "head": "Place the shared vertex first",
+          "say": "The probability that $u$ is in slot $k$ is $1/v$. Place the other $n-1$ vertices of the first edge into earlier slots. There are now $v-n$ unoccupied slots, including all $v-k$ slots on the right. The second edge must use only those right-hand slots.",
+          "why": "A witness cannot occur too close to either end. The formula retains the exact number of available slots."
+        },
+        {
+          "text": "Multiply that probability by $\\gamma$. Two further bounds count only last vertices or only first vertices.",
+          "kind": "Proof step",
+          "head": "Three ways to overcount",
+          "say": "There are $mn$ choices of an edge and a designated vertex. For the last-vertex bound, multiply $mn/v$ by the first binomial ratio. For the first-vertex bound use $mn/v$ times $\\binom{v-k}{n-1}/\\binom{v-1}{n-1}$.",
+          "why": "Each bound applies to the same event, so at each slot we may choose the smallest."
+        },
+        {
+          "text": "Add the slot minima. With $n=5$, $v=23$, $m=30$ and $\\gamma\\le m(m-1)$, the sum is about $0.98470$.",
+          "kind": "Example",
+          "head": "Can a 30-edge obstruction live here?",
+          "say": "At these parameters, the chance of failing is at most 98.47%. Success has positive probability, ruling out this size of obstruction. Change the number of vertices to 25 and the simple estimate exceeds one. That case needs more work.",
+          "why": "Table 1 gives a global lower bound of 30 for five-element edges after considering possible vertex counts. The example tests one count at a time.",
+          "viz": true
+        }
+      ]
+    },
+    {
+      "title": "Fix the middle",
+      "summary": "A pair is most likely to cause trouble near the middle. The authors put a vertex with few incident edges there, then extend the idea to several slots.",
+      "ref": "§3, Theorem 1",
+      "parts": [
+        {
+          "text": "Choose a vertex of minimum degree $\\ell$ and place it at $\\lceil v/2\\rceil$. Then $(v-1)/(n-1)\\le\\ell\\le mn/v$.",
+          "kind": "Proof step",
+          "head": "A low-risk central vertex",
+          "say": "Each of its edges covers at most $n-1$ partners. It must reach all $v-1$ others, giving the lower bound. For the upper bound, add the degrees to get $mn$ and use the fact that a minimum cannot exceed the average.",
+          "why": "Fewer incident edges give fewer pairs meeting at this central vertex. Conditioning on its position also changes the other slots."
+        },
+        {
+          "text": "Before the fixed slot, only the $m-\\ell$ edges avoiding the fixed vertex can finish. With three fixed vertices there are seven nonempty intersection patterns to track.",
+          "kind": "Algorithm",
+          "head": "Keeping the new counts honest",
+          "say": "An edge meeting three named vertices can contain just one of them in three ways, exactly two in three ways, or all three. The authors count these cases and evaluate the resulting probability bounds with exact integer arithmetic after clearing denominators.",
+          "why": "Fixing one vertex raises the five-element lower bound to 31. The three-vertex calculation rules out the remaining 31-edge cases."
+        },
+        {
+          "text": "Theorem 1 gives $m(5)\\ge32$, $m(6)\\ge64$, $m(7)\\ge128$, $m(8)\\ge263$ and $m(9)\\ge538$.",
+          "kind": "Result",
+          "head": "What 32 actually says",
+          "say": "Every family with at most 31 five-element edges can be coloured successfully. The larger edge sizes also require separate case analysis. This reader illustrates the probability calculation and does not reproduce the full computer search.",
+          "why": "These are lower bounds from the 2024 paper. Determining the first impossible family size requires a matching construction or further improvements."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "Full text (PDF)",
+      "https://arxiv.org/pdf/2403.05674"
+    ]
+  ]
+}

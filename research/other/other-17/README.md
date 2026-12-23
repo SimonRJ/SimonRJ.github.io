@@ -8,18 +8,23 @@ Other problems · Graph theory & Ramsey theory
 | --- | --- |
 | Mathematical status | Open (reviewed 20 December 2026) |
 | Founding theorem | 1930 |
-| Lean 4 in this project | No project listed |
+| Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-17.html) · [Film](https://simonrj.github.io/problems/videos/other-17-problem.mp4) |
 | Original question | [doi:10.1112/plms/s2-30.1.264](https://doi.org/10.1112/plms/s2-30.1.264) |
+| External files | [github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136) |
+| Research source | [R(5, 5) ≤ 46](https://doi.org/10.1002/jgt.70029) |
+| Explained paper | [Ruling out 46 vertices](https://simonrj.github.io/read/other-17.html) |
 
 ## Status
 
 How large a complete graph forces a single-colour clique? Exoo’s construction and the upper bound of Angeltveit and McKay leave four possible values for R(5,5). The exponential growth rate of the diagonal numbers also remains open.
 
+Mayank Kejriwal proves R(3,3) = 6, the example in the film. The paper’s upper bound of 46 concerns R(5,5).
+
 Ramsey’s 1930 paper establishes the existence of finite thresholds. The date refers to the theorem, not to the first appearance of the particular question about five vertices.
 
-Sources: [doi:10.1002/jgt.70029](https://doi.org/10.1002/jgt.70029) · [arXiv 2409.15709](https://arxiv.org/abs/2409.15709) · [arXiv 2612.04894](https://arxiv.org/abs/2612.04894) · [doi:10.1002/jgt.3190130113](https://doi.org/10.1002/jgt.3190130113) · [hexagonmath.org](https://hexagonmath.org/pdf/2612.03629v1#page=1)
+Sources: [doi:10.1002/jgt.70029](https://doi.org/10.1002/jgt.70029) · [arXiv 2409.15709](https://arxiv.org/abs/2409.15709) · [arXiv 2612.04894](https://arxiv.org/abs/2612.04894) · [doi:10.1002/jgt.3190130113](https://doi.org/10.1002/jgt.3190130113) · [hexagonmath.org](https://hexagonmath.org/pdf/2612.03629v1#page=1) · [github.com/mayankkejriwal/small-ramsey-lean](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.

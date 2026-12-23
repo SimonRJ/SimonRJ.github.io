@@ -8,18 +8,23 @@ Other problems · Arithmetic progressions & Ramsey theory
 | --- | --- |
 | Mathematical status | Open (reviewed 20 December 2026) |
 | Founding theorem | 1927 |
-| Lean 4 in this project | No project listed |
+| Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-18.html) · [Film](https://simonrj.github.io/problems/videos/other-18-problem.mp4) |
 | Original question | [cir.nii.ac.jp](https://cir.nii.ac.jp/crid/1573387449045250304?lang=en) |
+| External files | [github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41) |
+| Research source | [The van der Waerden Number W(2, 6) Is 1132](https://doi.org/10.1080/10586458.2008.10129025) |
+| Explained paper | [The last safe colouring](https://simonrj.github.io/read/other-18.html) |
 
 ## Status
 
 Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first unresolved length.
 
+OpenAI proves a lower bound for sufficiently long progressions. This is separate from the six-term calculation in the article.
+
 In 1927 van der Waerden proved the existence theorem associated with Baudet’s conjecture. Determining the least thresholds is a family of quantitative questions.
 
-Sources: [doi:10.1080/10586458.2008.10129025](https://doi.org/10.1080/10586458.2008.10129025) · [doi:10.4153/CMB-1979-012-1](https://doi.org/10.4153/CMB-1979-012-1) · [leapsinbounds.org](https://leapsinbounds.org/constants/van-der-waerden-2-7/) · [arXiv 2608.20824](https://arxiv.org/abs/2608.20824)
+Sources: [doi:10.1080/10586458.2008.10129025](https://doi.org/10.1080/10586458.2008.10129025) · [doi:10.4153/CMB-1979-012-1](https://doi.org/10.4153/CMB-1979-012-1) · [leapsinbounds.org](https://leapsinbounds.org/constants/van-der-waerden-2-7/) · [arXiv 2608.20824](https://arxiv.org/abs/2608.20824) · [github.com/openai/math](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.

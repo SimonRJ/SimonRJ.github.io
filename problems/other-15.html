@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
+<link rel="stylesheet" href="/assets/library.css?v=0cd0e108e198">
 <script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
 <script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=a9086d6f25b8" defer></script>
+<script src="/assets/problems.js?v=aded7920c100" defer></script>
 <script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
 <script src="/assets/welcome.js?v=05d0309b7f10" defer></script>
-<script src="/assets/workspace.js?v=249703213c54" defer></script>
+<script src="/assets/workspace.js?v=57a602b79140" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
 <main id="main" tabindex="-1"><article class="static-record">
 <a href="/problems/">All problems</a>
 <h1>Other-15 · Property B and the smallest non-colourable families</h1>
-<p>Open · Lean 4 — No project listed · Partial results</p>
+<p>Open · Lean 4 — External files · Partial results</p>
 <p>Early work · Paul Erdős and András Hajnal (1961)</p>
 <p>Property B asks for a red–blue colouring in which every set contains both colours. The fewest sets that can make this impossible is known for set sizes up to four. Even the exact answer for five is open.</p>
 <p>Catalogue review · 2026-12-20</p>
@@ -50,10 +50,14 @@
 <p>For $n=5$, Grill and Linzmayer obtain $m(5)\ge32$. A construction recorded by Aglave and co-authors gives $m(5)\le51$. A November 2026 research announcement reports an improved lower bound of $35$.</p>
 <h2>References and resources</h2>
 <p><a href="https://www.renyi.hu/~p_erdos/1961-11.pdf#page=33">P. Erdős and A. Hajnal, On a property of families of sets, Acta Math. Acad. Sci. Hungar. 12 (1961), 87–123, p. 119, Problem 12.</a></p>
-<p><a href="https://arxiv.org/abs/2403.05674">Improved lower bounds for Property B</a> · Grill and Linzmayer · 2024 preprint · Theorem 1 gives bounds for set sizes five through nine</p>
+<p><a href="https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L54-L123">The first two values</a> · Formal Conjectures proves m(1) = 1 and m(2) = 3. Its later statements have proof gaps, including the bounds for five-element sets.</p>
+<p><a href="https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L123-L143">Unfinished formal statements</a></p>
+<p><a href="https://arxiv.org/abs/2403.05674">Improved Lower Bounds for Property B</a> · Karl Grill and Daniel Linzmayer · arXiv preprint · 2024</p>
+<p><a href="https://arxiv.org/pdf/2403.05674">Full text (PDF)</a></p>
 <p><a href="https://doi.org/10.1016/j.dam.2011.11.035">Östergård’s exact result for four-element sets</a></p>
 <p><a href="https://ajc.maths.uq.edu.au/pdf/76/ajc_v76_p073.pdf#page=3">A construction with 51 five-element sets</a></p>
 <p><a href="https://www.sii.edu.cn/2026/1113/c27a1357/page.htm">November 2026 report on further lower bounds (in Chinese)</a></p>
+<p><a href="/read/other-15.html">When two colours suffice</a> · Test a discrete probability bound and see why fixing middle positions helps.</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-15-problem.mp4">Problem video</a></p>
 <details><summary>Read the captions</summary><p>0:00 · Colour the dots red or blue. Can every marked pair contain both colours?</p><p>0:06 · Two pairs are easy. If they share a red dot, the other two dots must both be blue.</p><p>0:13 · Join those two dots. Three pairs force a same-colour pair. We write m(2) = 3.</p><p>0:19 · For triples, try seven dots. Take the three sides, the three medians and the circle.</p><p>0:26 · Each marked line or circle holds three dots. Can we put both colours in every triple?</p><p>0:32 · Fix one triple and another goes wrong. Could a different colouring work?</p><p>0:39 · All 128 colourings fail. Seven triples suffice, and six can never force a failure.</p><p>0:45 · Call this minimum m(n) for sets of size n. For sets of four, the answer jumps to 23.</p><p>0:52 · For sets of five, 51 can force a failure. How few are needed for five and larger sizes?</p></details>

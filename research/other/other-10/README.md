@@ -8,18 +8,23 @@ Other problems · Enumerative combinatorics
 | --- | --- |
 | Mathematical status | Open · partial (reviewed 20 December 2026) |
 | Early work | 1891 |
-| Lean 4 in this project | No project listed |
+| Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-10.html) · [Film](https://simonrj.github.io/problems/videos/other-10-problem.mp4) |
 | Original question | [fr.wikisource.org](https://fr.wikisource.org/wiki/Page:Lucas_-_Th%C3%A9orie_des_nombres,_1891.pdf/154) |
+| External files | [github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149](https://github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149) |
+| Research source | [Foldings and Meanders](https://arxiv.org/pdf/1302.2025) |
+| Explained paper | [Reading folds as arcs](https://simonrj.github.io/read/other-10.html) |
 
 ## Status
 
 Computer searches count legal stacks for many small maps. For strips, the exponential growth rate exists, but its exact value and the finer asymptotics remain unsettled.
 
+Leaps in Bounds uses noncrossing permutations to prove upper bounds for strips of four to seven stamps.
+
 On page 120 of Théorie des nombres, Lucas attributes both stamp problems to Lemoine. The questions about growth are modern versions. Lunnon studied rectangular and higher-dimensional maps in 1971.
 
-Sources: [arXiv 1302.2025](https://arxiv.org/pdf/1302.2025) · [doi:10.1093/comjnl/14.1.75](https://doi.org/10.1093/comjnl/14.1.75) · [oeis.org](https://oeis.org/A000136) · [oeis.org](https://oeis.org/A001418)
+Sources: [arXiv 1302.2025](https://arxiv.org/pdf/1302.2025) · [doi:10.1093/comjnl/14.1.75](https://doi.org/10.1093/comjnl/14.1.75) · [oeis.org](https://oeis.org/A000136) · [oeis.org](https://oeis.org/A001418) · [github.com/daniel-munro/leaps-in-bounds](https://github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.

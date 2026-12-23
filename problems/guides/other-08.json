@@ -1,0 +1,204 @@
+{
+  "title": "Fourteen and fifteen lonely runners",
+  "by": "Jaan Allikvere · arXiv preprint, version 2 · 2026",
+  "href": "https://arxiv.org/abs/2609.02604v2",
+  "intro": "Could a runner always have company nearby? Allikvere argues that a counterexample would need a product of speeds that is both very small and divisible by too many primes. The paper reports computer-assisted proofs for fourteen and fifteen runners. The general conjecture remains open.",
+  "scope": "How lattice bounds and prime divisors rule out two sizes of counterexample",
+  "gloss": [
+    [
+      "k",
+      "Number of moving runners after one is held fixed.",
+      "s1-2"
+    ],
+    [
+      "v_i",
+      "A positive integer speed in the reduced problem.",
+      "s1-2"
+    ],
+    [
+      "\\lVert x\\rVert",
+      "Distance from x to the nearest integer.",
+      "s1-2"
+    ],
+    [
+      "p",
+      "A prime used to classify speeds by their remainders.",
+      "s2-3"
+    ],
+    [
+      "\\ell",
+      "Refinement level of the time grid.",
+      "s3-3"
+    ],
+    [
+      "P",
+      "Our shorthand for the product of the moving speeds.",
+      "s2-2"
+    ],
+    [
+      "\\log",
+      "Natural logarithm, which turns multiplication into addition.",
+      "s4-3"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Fix one runner",
+      "ref": "§1 · Theorem 1.1",
+      "summary": "The paper uses the integer-speed formulation of the conjecture. Its parameter counts only the moving runners, so the two cases in the title become 13 and 14.",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "Move with the runner of interest. The other runners now travel at speeds relative to that runner. Reversing any of their directions preserves distance from the origin.",
+          "head": "Stay beside one runner",
+          "say": "If our runner travels at speed 5 and another at speed 3, their relative speed is $-2$. On a unit circle, moving $-2t$ laps or $2t$ laps leaves the same shortest distance back to the start.",
+          "why": "In the reduced problem we can work with positive speeds. We can choose a different reference runner and a different time for each question."
+        },
+        {
+          "kind": "Formula",
+          "text": "For $k$ moving speeds a witness is a time $t$ satisfying $$\\lVert tv_i\\rVert\\geq\\frac1{k+1}\\quad(1\\leq i\\leq k).$$",
+          "head": "Exactly on the boundary counts",
+          "say": "With speeds $1,2,3$ the target is a quarter of the track. At $t=1/4$ the three distances are $1/4,1/2,1/4$, so all three pass.",
+          "why": "The strict test for failure matters in the computer search. Rejecting a runner at exactly the threshold would change the problem."
+        },
+        {
+          "kind": "Reduction",
+          "text": "Assuming the smaller cases, it suffices to rule out counterexamples with distinct positive integer speeds having greatest common divisor one.",
+          "head": "Remove duplicates and common factors",
+          "say": "Two equal distances coming from the same speed impose just one requirement. Fewer distinct speeds give a stronger guarantee by the smaller case. Dividing all speeds by the same factor changes the time scale and leaves the possible configurations unchanged.",
+          "why": "A tuple with no common factor is called primitive. The geometric bound in the paper is for these normalised counterexamples."
+        }
+      ]
+    },
+    {
+      "title": "Force prime factors",
+      "ref": "§2 and Lemma 3.10",
+      "summary": "A failed trial time tells us something about the speeds. Small denominators force divisibility directly. Larger primes require a systematic search over residue classes.",
+      "parts": [
+        {
+          "kind": "Proof step",
+          "text": "Take $2\\leq d\\leq k+1$ and try $t=1/d$. If no speed is divisible by $d$, every distance is at least $1/d$.",
+          "head": "A one-line divisibility test",
+          "say": "The fractional parts are multiples of $1/d$. The closest nonzero possibilities to the start are $1/d$ and $(d-1)/d$ of a lap. Either is far enough. Thus a counterexample must include at least one speed divisible by $d$.",
+          "why": "The same speed may handle several values of $d$. We can require their least common multiple to divide the product without counting any prime power twice."
+        },
+        {
+          "kind": "Example",
+          "text": "Writing $P=\\prod_i v_i$, a fifteen-runner counterexample would have to satisfy $$\\operatorname{lcm}(2,3,\\ldots,15)=360360\\mid P.$$",
+          "head": "Build the compulsory divisor",
+          "say": "The highest powers of the relevant primes up to 15 are $8,9,5,7,11,13$. They are pairwise coprime, so their product divides $P$.",
+          "why": "This gives a head start. The larger prime factors found in the search will all be coprime to 360360."
+        },
+        {
+          "kind": "Proof step",
+          "text": "To force a larger prime $p$ into $P$, suppose every speed has nonzero remainder modulo $p$. At times $a/p$, these remainders determine all positions.",
+          "head": "Replace infinitely many speeds by finitely many cases",
+          "say": "Changing a speed by $p$ changes its travelled distance at time $a/p$ by exactly $a$ laps. So one good time on the grid works for the whole class of tuples with the same remainders.",
+          "why": "If every possible nonzero remainder tuple can be ruled out, some speed in any counterexample must be a multiple of $p$."
+        }
+      ]
+    },
+    {
+      "title": "Search finer grids",
+      "ref": "§4 · Propositions 4.2, 4.4 and 4.7",
+      "summary": "Some tuples block every time on the first grid. The proof keeps those tuples and refines the grid, tracking every way their remainders can change.",
+      "parts": [
+        {
+          "kind": "Example",
+          "text": "For a grid with denominator $q$, let $r$ be the remainder of $av_i$ modulo $q$. A speed blocks $a/q$ precisely when $$(k+1)\\min(r,q-r)\\lt q.$$",
+          "head": "Try a grid that misses the answer",
+          "say": "Take speeds $1,2,3$ and start with $q=5$. Every grid point fails. Doubling the denominator once still misses a quarter of a lap. Doubling again includes $5/20$, a witness.",
+          "why": "The example tests a single tuple. A proof by exhaustion must also examine the other possible lifts of its remainders.",
+          "viz": true
+        },
+        {
+          "kind": "Algorithm",
+          "text": "At level one a surviving tuple must cover every tested time with at least one blocking speed. The search separates covers needing all $k$ classes from those with a smaller cover.",
+          "head": "Start with the hardest time to block",
+          "say": "For an uncovered time, list the available speed classes that could block it. Choose a time with the fewest options and try each option. A candidate cover cannot avoid making one of those choices.",
+          "why": "Proposition 4.2 proves that branching and removing equivalent cases leave a representative of every required class."
+        },
+        {
+          "kind": "Algorithm",
+          "text": "Each refinement level $\\ell$ doubles the denominator. A remainder $r$ modulo $q$ has precisely two lifts modulo $2q$, namely $r$ and $r+q$.",
+          "head": "Why discarded cases stay discarded",
+          "say": "A witness at $a/q$ is still available at $2a/(2q)$. This lets the search focus on the remaining cases as it doubles the level through 32. Further checks use grids adapted to 14 or 15 runners.",
+          "why": "The proof needs completeness at every refinement. Finding examples of successful lifts alone would leave a gap."
+        },
+        {
+          "kind": "Proof step",
+          "text": "A second test shifts time by $j/d$ when many speeds are divisible by $d$. Those runners stay put, while the others move.",
+          "head": "Two exceptions and three possible shifts",
+          "say": "For fifteen runners, suppose twelve moving speeds are multiples of three. The smaller cases give a time good for these twelve. Each of the two exceptional runners visits three evenly spaced positions under the three shifts. At most one falls inside the forbidden arc of length $2/15$.",
+          "why": "The two exceptions can forbid at most two of the three shifts. Lemma 4.6 uses this idea to clear cases that survived the grid test."
+        }
+      ]
+    },
+    {
+      "title": "Bound the product",
+      "ref": "§3 · Proposition 3.4 and Theorem 3.8",
+      "summary": "The geometric part of the argument gives an independent upper bound on the product. It controls the rounding error in several dimensions at once.",
+      "parts": [
+        {
+          "kind": "Idea",
+          "text": "In $k$ dimensions the motion follows the line $t(v_1,\\ldots,v_k)$. Shifting a point by an integer vector leaves all its lap positions unchanged.",
+          "head": "Looking across the direction of travel",
+          "say": "Project the integer grid onto the space perpendicular to the line. The projected points form a lattice. The spacing of this lattice measures how closely the motion can approach a desired configuration after whole laps are ignored.",
+          "why": "The proof turns a statement about continuous time into a restriction on the geometry of this lattice."
+        },
+        {
+          "kind": "Proof step",
+          "text": "For a suitable lattice basis, take its first $r$ new perpendicular directions. Their squared lengths in the paper’s chosen metric must sum to more than $$\\left(\\frac{2r}{(k+1)(k+1-r)}\\right)^2.$$",
+          "head": "A small rounding error would give a witness",
+          "say": "The smaller cases give a point in an enlarged space with distances at least $1/(k+1-r)$. The spare distance above $1/(k+1)$ is $r/((k+1)(k+1-r))$. Rounding each new coordinate costs at most half a step. If the squared lengths were too small, the combined error would fit inside that allowance.",
+          "why": "Proposition 3.4 uses the adapted ellipsoid to control every coordinate of the error. It gets a separate inequality for each initial segment of the basis."
+        },
+        {
+          "kind": "Result",
+          "text": "Combining those inequalities with bounds on successive basis lengths and on the lattice volume gives $\\log P\\lt341.031991$ for $k=13$ and $\\log P\\lt414.7794$ for $k=14$.",
+          "head": "Where the numerical ceilings come from",
+          "say": "The product of perpendicular lengths measures a fundamental volume of the lattice. Lemmas 3.5–3.7 constrain that product. Theorem 3.8 then uses the relation between this volume and the speed vector to bound the geometric mean of the speeds.",
+          "why": "This is the point where the geometric half and the search half can be compared in the same units."
+        }
+      ]
+    },
+    {
+      "title": "Two contradictions",
+      "ref": "§§5–6 · Equations (9) and (10)",
+      "summary": "Different primes contribute independent factors. Taking natural logarithms lets the author add their contributions and compare them with the two ceilings.",
+      "parts": [
+        {
+          "kind": "Calculation",
+          "text": "For fourteen runners the selected 61 primes give $\\log P\\gt353.7725$, already above $341.031991$.",
+          "head": "Finish the first case",
+          "say": "If every one of these primes divides $P$, their product divides $P$ too. Its logarithm alone is more than 12 units above the ceiling. Both bounds cannot hold.",
+          "why": "The fourteen-runner conclusion becomes one of the smaller cases needed for fifteen runners."
+        },
+        {
+          "kind": "Calculation",
+          "text": "For fifteen runners the 71 primes and the compulsory factor give $$\\log P\\gt408.8233+12.7948=421.6181.$$",
+          "head": "The small divisors make the difference",
+          "say": "The prime sum by itself falls short of 414.7794. Adding the logarithm of 360360 is legitimate because the additional primes are all larger than 13. Now the lower bound exceeds the upper bound.",
+          "why": "This contradiction completes the paper’s argument for the second case."
+        },
+        {
+          "kind": "Limitation",
+          "text": "The result depends on exhaustive searches and their archived certificates. The paper reports checks on the computations and identifies independent formal verification as outstanding.",
+          "head": "What the evidence covers",
+          "say": "Section 6 describes recounts and repeat runs. The catalogue links separate Lean work on small cases, sieve calculations and restricted speeds. Those links do not certify the full searches in this paper.",
+          "why": "The argument addresses two fixed runner counts. The unrestricted conjecture still needs a proof."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "Full text (PDF)",
+      "https://arxiv.org/pdf/2609.02604v2"
+    ],
+    [
+      "Silver’s later computer-assisted work",
+      "https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20"
+    ]
+  ]
+}

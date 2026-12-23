@@ -6212,14 +6212,14 @@ window.PROBLEMS = [
 "explain": "Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best possible guarantee.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
+"leanStatus": "external",
 "leanLabel": "External files",
 "leanSupplement": "https://doi.org/10.5281/zenodo.25307968",
 "publication": {
 "label": "Preprint",
 "url": "https://arxiv.org/abs/2612.27594v1",
 "note": "The two proposed proofs are preprints. Aguilera includes a Lean formalisation with the second.",
-"leanScope": "Aguilera reports a Lean proof with certificates. The library has not independently checked the archive."
+"leanScope": "Lean sources and finite certificates for the second proposed proof. Independent review is pending."
 },
 "sources": [
 "https://doi.org/10.1007/BF01111312",
@@ -6240,18 +6240,29 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Early prefixes and conditional insertion",
-"meta": "Hexagon 2612.02085v2 · computer-assisted proposal",
-"href": "https://hexagonmath.org/2612.02085v2",
-"state": "proposed",
+"title": "Aguilera’s gap theorem",
+"meta": "Lean sources and finite certificates for the second proposed proof. Independent review is pending.",
+"href": "https://doi.org/10.5281/zenodo.25307968",
+"state": "available",
+"badge": "External Lean",
 "also": [
 {
-"title": "Aguilera’s stronger gap theorem and equality cases",
+"title": "Aguilera’s paper",
 "href": "https://arxiv.org/abs/2612.27594v1"
+}
+],
+"kind": "lean"
 },
 {
-"title": "Aguilera’s Lean sources and certificates",
-"href": "https://doi.org/10.5281/zenodo.25307968"
+"title": "The 1/3–2/3 conjecture by early prefixes and conditional insertion",
+"meta": "GPT Astra 6.3 · Strategy suggested by Swee Hong Chan · Deposited by Steven Heilman · Hexagon v2, 2026",
+"href": "https://hexagonmath.org/2612.02085v2",
+"state": "proposed",
+"badge": "Proposed proof",
+"also": [
+{
+"title": "Aguilera’s stronger theorem",
+"href": "https://arxiv.org/abs/2612.27594v1"
 },
 {
 "title": "An earlier general bound by Aires, Chan, Pak and Panova",
@@ -6261,10 +6272,12 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "How a balanced pair emerges",
+"meta": "Count legal orders, try an insertion and see how the proposed contradiction works.",
+"href": "read/other-05.html",
+"state": "available",
+"badge": "24 parts",
+"guide": true,
 "kind": "explained",
 "also": []
 }
@@ -6374,14 +6387,14 @@ window.PROBLEMS = [
 "explain": "The uniform matrix is the unique maximiser. Dai and co-authors give a proof for all dimensions. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
+"leanStatus": "external",
 "leanLabel": "External files",
 "leanSupplement": "https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128",
 "publication": {
 "label": "Preprint",
 "url": "https://arxiv.org/abs/2610.10545v1",
 "note": "The all-dimension paper is a preprint. Pang’s journal article covers dimensions 17 and above.",
-"leanScope": "A separate formal proof covers the bound and the unique equality case."
+"leanScope": "Tom Adamczewski’s project covers the inequality and equality case in every dimension, independently of Dai and co-authors."
 },
 "sources": [
 "https://doi.org/10.1080/03081088308817488",
@@ -6407,18 +6420,29 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "A proof via boundary rigidity",
-"meta": "Dai, Deng, Shi, Wu and Yang · arXiv:2610.10545v1",
-"href": "https://arxiv.org/abs/2610.10545v1",
+"title": "The unique maximiser",
+"meta": "Tom Adamczewski’s project covers the inequality and equality case in every dimension, independently of Dai and co-authors.",
+"href": "https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128",
 "state": "available",
+"badge": "External Lean",
 "also": [
-{
-"title": "Lean 4 proof including equality",
-"href": "https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128"
-},
 {
 "title": "Verification and provenance",
 "href": "https://github.com/tadamcz/dittert/tree/24f99443fb899c486fe3eca36c4bf2c55a93569a"
+}
+],
+"kind": "lean"
+},
+{
+"title": "A Proof of the Dittert Conjecture via Boundary Rigidity",
+"meta": "Xinan Dai, Wenhao Deng, Yingdong Shi, Tailin Wu and Yuchen Yang · arXiv preprint · 2026",
+"href": "https://arxiv.org/abs/2610.10545v1",
+"state": "available",
+"badge": "Solution",
+"also": [
+{
+"title": "Full text (PDF)",
+"href": "https://arxiv.org/pdf/2610.10545v1"
 },
 {
 "title": "Pang’s proof for dimensions 17 and above",
@@ -6436,10 +6460,12 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Why the uniform matrix wins",
+"meta": "Follow the two-zero reduction and test which transfers increase the matrix score.",
+"href": "read/other-06.html",
+"state": "available",
+"badge": "24 parts",
+"guide": true,
 "kind": "explained",
 "also": []
 }
@@ -6593,18 +6619,20 @@ window.PROBLEMS = [
 "explain": "How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
-"leanSupplement": "",
+"leanStatus": "external",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172",
 "publication": {
 "label": "Partial results",
 "url": "https://arxiv.org/abs/2310.19779",
-"note": "Montgomery’s Theorem 1.2 gives the near-transversal result for sufficiently large orders."
+"note": "Montgomery’s Theorem 1.2 gives the near-transversal result for sufficiently large orders.",
+"leanScope": "Formal Conjectures proves the even cyclic case has no transversal. The two general conjectures appear as statements with proof gaps."
 },
 "sources": [
 "https://arxiv.org/html/1801.02893v1",
 "https://arxiv.org/abs/2310.19779",
-"https://arxiv.org/abs/2609.11006"
+"https://arxiv.org/abs/2609.11006",
+"https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172"
 ],
 "page": "/problems/other-07.html",
 "original": "https://arxiv.org/html/1801.02893v1",
@@ -6618,11 +6646,30 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Transversals missing at most one cell",
-"meta": "Richard Montgomery · Theorem 1.2 · sufficiently large orders",
+"title": "Cyclic Latin squares",
+"meta": "Formal Conjectures proves the even cyclic case has no transversal. The two general conjectures appear as statements with proof gaps.",
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172",
+"state": "available",
+"badge": "External Lean",
+"also": [
+{
+"title": "The two transversal conjectures",
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L60-L96"
+}
+],
+"kind": "lean"
+},
+{
+"title": "A proof of the Ryser-Brualdi-Stein conjecture for large even n",
+"meta": "Richard Montgomery · arXiv preprint · 2023",
 "href": "https://arxiv.org/abs/2310.19779",
 "state": "available",
+"badge": "Partial result",
 "also": [
+{
+"title": "Full text (PDF)",
+"href": "https://arxiv.org/pdf/2310.19779"
+},
 {
 "title": "Ryser’s question in translation by Best and Wanless",
 "href": "https://arxiv.org/html/1801.02893v1"
@@ -6633,6 +6680,16 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "A transversal one cell short",
+"meta": "How switching and absorption leave just one row and one column unused",
+"href": "read/other-07.html",
+"state": "available",
+"badge": "16 parts",
+"guide": true,
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -6719,14 +6776,14 @@ window.PROBLEMS = [
 "explain": "All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of runners.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
+"leanStatus": "external",
 "leanLabel": "External files",
-"leanSupplement": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1",
+"leanSupplement": "https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20",
 "publication": {
 "label": "Partial results",
 "url": "https://arxiv.org/abs/2609.02604v2",
 "note": "The fourteen- and fifteen-runner cases appear in version 2 of Allikvere’s 2026 preprint.",
-"leanScope": "A bounded-speed result only. The general conjecture remains open."
+"leanScope": "David Silver’s separate project includes Lean proofs through ten runners. Larger cases also use external computations."
 },
 "sources": [
 "https://doi.org/10.1006/jctb.1997.1770",
@@ -6737,7 +6794,8 @@ window.PROBLEMS = [
 "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1",
 "https://doi.org/10.5281/zenodo.23304361",
 "https://doi.org/10.5281/zenodo.23552885",
-"https://github.com/munimtechnologies/lonely-runner-16"
+"https://github.com/munimtechnologies/lonely-runner-16",
+"https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20"
 ],
 "page": "/problems/other-08.html",
 "original": "https://doi.org/10.1006/jctb.1997.1770",
@@ -6751,18 +6809,37 @@ window.PROBLEMS = [
 },
 "slots": [
 {
+"title": "Small cases and sieve checks",
+"meta": "David Silver’s separate project includes Lean proofs through ten runners. Larger cases also use external computations.",
+"href": "https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20",
+"state": "available",
+"badge": "External Lean",
+"also": [
+{
+"title": "Silver’s scope and computational inputs",
+"href": "https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41"
+},
+{
+"title": "Bounded speeds · Palomar proof",
+"href": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1"
+}
+],
+"kind": "lean"
+},
+{
 "title": "Fourteen and fifteen lonely runners",
-"meta": "Jaan Allikvere · arXiv:2609.02604v2 · computer-assisted proof",
+"meta": "Jaan Allikvere · arXiv preprint, version 2 · 2026",
 "href": "https://arxiv.org/abs/2609.02604v2",
 "state": "available",
+"badge": "Partial result",
 "also": [
+{
+"title": "Full text (PDF)",
+"href": "https://arxiv.org/pdf/2609.02604v2"
+},
 {
 "title": "Dumitru and Nacu on bounded integer speeds",
 "href": "https://hexagonmath.org/2612.01658v1"
-},
-{
-"title": "Formalisation of the bounded-speed result",
-"href": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1"
 },
 {
 "title": "Peng’s reflection method for bounded speeds",
@@ -6786,6 +6863,16 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "The prime sieve on a circular track",
+"meta": "How lattice bounds and prime divisors rule out two sizes of counterexample",
+"href": "read/other-08.html",
+"state": "available",
+"badge": "21 parts",
+"guide": true,
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -6872,21 +6959,22 @@ window.PROBLEMS = [
 "explain": "The shortest word containing every ordering of six symbols has length 872. For seven symbols the Superpermutation Almanac reports bounds of 5,900 and 5,905. The general minimum remains unknown.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
+"leanStatus": "external",
 "leanLabel": "External files",
-"leanSupplement": "https://superpermutations.com/b/37",
+"leanSupplement": "https://github.com/jhalfar/superpermutation-almanac-lean/blob/7b7b96dd3c8c9b83cb517e370deaec58cff5b6f6/AlmanacSolution.lean#L9",
 "publication": {
 "label": "Partial results",
 "note": "Houston’s construction and the external lower bound agree for six symbols. The Almanac reports separate checks for its other bounds.",
 "url": "https://superpermutations.com/",
-"leanScope": "The lower-bound check for six symbols covers a single alphabet size."
+"leanScope": "Jakub Halfar’s lower bound matches Houston’s construction for six symbols. Seven symbols remain open."
 },
 "sources": [
 "https://arxiv.org/html/1810.08252v4",
 "https://arxiv.org/abs/1408.5108",
 "https://superpermutations.com/",
 "https://superpermutations.com/b/37",
-"https://superpermutations.com/b/63"
+"https://superpermutations.com/b/63",
+"https://github.com/jhalfar/superpermutation-almanac-lean/blob/7b7b96dd3c8c9b83cb517e370deaec58cff5b6f6/AlmanacSolution.lean#L9"
 ],
 "page": "/problems/other-09.html",
 "original": "https://arxiv.org/html/1810.08252v4",
@@ -6901,25 +6989,50 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "A shorter word on six symbols",
-"meta": "Robin Houston · 2014 preprint · construction of length 872",
-"href": "https://arxiv.org/abs/1408.5108",
+"title": "Why 872 is the minimum",
+"meta": "Jakub Halfar’s lower bound matches Houston’s construction for six symbols. Seven symbols remain open.",
+"href": "https://github.com/jhalfar/superpermutation-almanac-lean/blob/7b7b96dd3c8c9b83cb517e370deaec58cff5b6f6/AlmanacSolution.lean#L9",
 "state": "available",
+"badge": "External Lean",
 "also": [
 {
-"title": "Superpermutation Almanac · constructions and bounds",
-"href": "https://superpermutations.com/"
-},
-{
-"title": "Six symbols · external Lean lower bound",
+"title": "Almanac kernel check",
 "href": "https://superpermutations.com/b/37"
 },
 {
-"title": "Seven symbols · external lower bound using native_decide",
+"title": "Seven-symbol bound · native evaluation",
 "href": "https://superpermutations.com/b/63"
 }
 ],
+"kind": "lean"
+},
+{
+"title": "Tackling the Minimal Superpermutation Problem",
+"meta": "Robin Houston · arXiv preprint · 2014",
+"href": "https://arxiv.org/abs/1408.5108",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Full text (PDF)",
+"href": "https://arxiv.org/pdf/1408.5108"
+},
+{
+"title": "Superpermutation Almanac · constructions and bounds",
+"href": "https://superpermutations.com/"
+}
+],
 "kind": "paper"
+},
+{
+"title": "From overlaps to shorter words",
+"meta": "Build an overlap route and see why 872 digits refuted the factorial formula",
+"href": "read/other-09.html",
+"state": "available",
+"badge": "17 parts",
+"guide": true,
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -7005,19 +7118,21 @@ window.PROBLEMS = [
 "explain": "Computer searches count legal stacks for many small maps. For strips, the exponential growth rate exists, but its exact value and the finer asymptotics remain unsettled.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
-"leanSupplement": "",
+"leanStatus": "external",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149",
 "publication": {
 "label": "Partial results",
 "note": "Lunnon gives a counting algorithm. Legendre explains the correspondence between strip foldings and noncrossing arcs.",
-"url": "https://doi.org/10.1093/comjnl/14.1.75"
+"url": "https://doi.org/10.1093/comjnl/14.1.75",
+"leanScope": "Leaps in Bounds uses noncrossing permutations to prove upper bounds for strips of four to seven stamps."
 },
 "sources": [
 "https://arxiv.org/pdf/1302.2025",
 "https://doi.org/10.1093/comjnl/14.1.75",
 "https://oeis.org/A000136",
-"https://oeis.org/A001418"
+"https://oeis.org/A001418",
+"https://github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149"
 ],
 "page": "/problems/other-10.html",
 "original": "https://fr.wikisource.org/wiki/Page:Lucas_-_Th%C3%A9orie_des_nombres,_1891.pdf/154",
@@ -7032,14 +7147,29 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Multi-dimensional map-folding",
-"meta": "W. F. Lunnon · The Computer Journal 14 (1971), 75–80",
-"href": "https://doi.org/10.1093/comjnl/14.1.75",
+"title": "Counting short strips",
+"meta": "Leaps in Bounds uses noncrossing permutations to prove upper bounds for strips of four to seven stamps.",
+"href": "https://github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149",
 "state": "available",
+"badge": "External Lean",
 "also": [
 {
-"title": "Foldings and Meanders · Stéphane Legendre, §§2 and 7",
-"href": "https://arxiv.org/pdf/1302.2025"
+"title": "Construction and upper bound for five stamps",
+"href": "https://leapsinbounds.org/constants/stamp-folding-5/"
+}
+],
+"kind": "lean"
+},
+{
+"title": "Foldings and Meanders",
+"meta": "Stéphane Legendre · arXiv preprint · 2013",
+"href": "https://arxiv.org/pdf/1302.2025",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Multi-dimensional map-folding",
+"href": "https://doi.org/10.1093/comjnl/14.1.75"
 },
 {
 "title": "Labelled strips · OEIS A000136",
@@ -7051,6 +7181,16 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Reading folds as arcs",
+"meta": "Find the forbidden crossing and see why the strip count is a multiple of its length.",
+"href": "read/other-10.html",
+"state": "available",
+"badge": "16 parts",
+"guide": true,
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -7136,19 +7276,21 @@ window.PROBLEMS = [
 "explain": "Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 74 and for 76, 78 and 80. The maximum for arbitrary n remains unknown.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
-"leanSupplement": "",
+"leanStatus": "external",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81",
 "publication": {
 "label": "Partial results",
 "note": "The database records individual configurations. Prellberg’s December preprint gives a separate bound for large grids.",
-"url": "https://arxiv.org/abs/2612.12629v1"
+"url": "https://arxiv.org/abs/2612.12629v1",
+"leanScope": "Formal Conjectures proves the general column bound. Setting k = 3 gives 2n. Whether every grid attains it is open."
 },
 "sources": [
 "https://www.gutenberg.org/files/16713/16713-h/16713-h.htm",
 "https://arxiv.org/abs/2602.07751",
 "https://arxiv.org/abs/2612.12629v1",
-"https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html"
+"https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html",
+"https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81"
 ],
 "page": "/problems/other-11.html",
 "original": "https://www.gutenberg.org/files/16713/16713-h/16713-h.htm",
@@ -7163,11 +7305,30 @@ window.PROBLEMS = [
 },
 "slots": [
 {
+"title": "The 2n upper bound",
+"meta": "Formal Conjectures proves the general column bound. Setting k = 3 gives 2n. Whether every grid attains it is open.",
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81",
+"state": "available",
+"badge": "External Lean",
+"also": [
+{
+"title": "Open statements for large grids",
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L101-L116"
+}
+],
+"kind": "lean"
+},
+{
 "title": "Constraint Satisfaction Programming for the No-three-in-line Problem",
-"meta": "Thomas Prellberg · February 2026 preprint · explicit constructions",
+"meta": "Thomas Prellberg · arXiv preprint · February 2026",
 "href": "https://arxiv.org/abs/2602.07751",
 "state": "available",
+"badge": "Partial result",
 "also": [
+{
+"title": "Full text (PDF)",
+"href": "https://arxiv.org/pdf/2602.07751"
+},
 {
 "title": "A discrete wavefront construction · December 2026 preprint",
 "href": "https://arxiv.org/abs/2612.12629v1"
@@ -7178,6 +7339,16 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "How to place 120 points",
+"meta": "Expand the 30 seeds in Table 1 and check every triple on the 60 × 60 grid.",
+"href": "read/other-11.html",
+"state": "available",
+"badge": "16 parts",
+"guide": true,
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -7263,14 +7434,14 @@ window.PROBLEMS = [
 "explain": "Alexey Kravatskiy reduced the square-root bound to the abc conjecture. In December 2026 his external Lean project combined that argument with OpenAI’s proof of abc. The exact maximising progression is a separate question.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
+"leanStatus": "external",
 "leanLabel": "External files",
-"leanSupplement": "https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean",
+"leanSupplement": "https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean#L13-L33",
 "publication": {
 "label": "Preprint",
 "note": "The combined proof is recorded in an external Lean repository. Its two components are available as preprints.",
 "url": "https://github.com/alexlegeartis/RudinConjecture",
-"leanScope": "The combined Lean development uses the formal abc theorem to discharge the preprint’s assumption."
+"leanScope": "Kravatskiy’s integration applies the formal abc theorem to the paper’s reduction. It does not identify the exact maximiser."
 },
 "sources": [
 "https://arxiv.org/abs/2611.37753",
@@ -7278,7 +7449,8 @@ window.PROBLEMS = [
 "https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean",
 "https://github.com/alexlegeartis/RudinConjecture/actions/runs/49099745931",
 "https://math.mit.edu/~drew/abc/#classicalabc",
-"https://doi.org/10.1112/S1461157013000259"
+"https://doi.org/10.1112/S1461157013000259",
+"https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean#L13-L33"
 ],
 "page": "/problems/other-12.html",
 "original": "https://doi.org/10.1512/iumj.1960.9.59013",
@@ -7292,22 +7464,33 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Rudin’s Conjecture on Squares in Arithmetic Progressions from the abc Conjecture",
-"meta": "Alexey Kravatskiy · November 2026 preprint · the reduction",
-"href": "https://arxiv.org/abs/2611.37753",
+"title": "The unconditional bound",
+"meta": "Kravatskiy’s integration applies the formal abc theorem to the paper’s reduction. It does not identify the exact maximiser.",
+"href": "https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean#L13-L33",
 "state": "available",
+"badge": "External Lean",
 "also": [
-{
-"title": "OpenAI · The abc conjecture (11 December 2026)",
-"href": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
-},
-{
-"title": "Combined Lean theorems · pinned source",
-"href": "https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean"
-},
 {
 "title": "External build and axiom report · 13 December 2026",
 "href": "https://github.com/alexlegeartis/RudinConjecture/actions/runs/49099745931"
+}
+],
+"kind": "lean"
+},
+{
+"title": "Rudin’s Conjecture on Squares in Arithmetic Progressions from the abc Conjecture",
+"meta": "Alexey Kravatskiy · arXiv:2611.37753 · 27 November 2026",
+"href": "https://arxiv.org/abs/2611.37753",
+"state": "available",
+"badge": "Reduction",
+"also": [
+{
+"title": "Full text (PDF)",
+"href": "https://arxiv.org/pdf/2611.37753"
+},
+{
+"title": "OpenAI · The abc conjecture (11 December 2026)",
+"href": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
 },
 {
 "title": "González-Jiménez and Xarles · the strong version",
@@ -7317,10 +7500,12 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Squares on a common circle",
+"meta": "From five pairs of squares to the square-root bound, with the abc step identified.",
+"href": "read/other-12.html",
+"state": "available",
+"badge": "27 parts",
+"guide": true,
 "kind": "explained",
 "also": []
 }
@@ -7479,20 +7664,21 @@ window.PROBLEMS = [
 "explain": "For any fixed number of petals, an exponential number of sets suffices. OpenAI’s November 2026 preprint gives the bound. Its accompanying Lean files cover the fixed-base theorem for sets of equal size.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
+"leanStatus": "external",
 "leanLabel": "External files",
-"leanSupplement": "https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean",
+"leanSupplement": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/Sunflower/FixedBase.lean#L41",
 "publication": {
 "label": "Preprint",
 "note": "Theorem 1.1 also covers sets of size at most k. The authors supply separate Lean sources.",
 "url": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/README.md",
-"leanScope": "The Lean files cover the fixed-petal exponential bound for equal-size sets."
+"leanScope": "OpenAI’s Lean proof gives an exponential bound for equal-size sets. The paper also estimates how the base depends on the petal count."
 },
 "sources": [
 "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/README.md",
 "https://github.com/openai/math/blob/main/lean/docs/379.md#sunflowers",
 "https://gilkalai.wordpress.com/2026/12/09/the-sunflower-conjecture-matrix-multiplication-factoring-large-girth-graphs-and-a-million-other-things/",
-"https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean"
+"https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean",
+"https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/Sunflower/FixedBase.lean#L41"
 ],
 "page": "/problems/other-13.html",
 "original": "https://www.renyi.hu/~p_erdos/1960-04.pdf",
@@ -7506,27 +7692,40 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "An exponential bound for sunflowers",
-"meta": "OpenAI · Preprint · 24 November 2026 · Theorem 1.1",
-"href": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf",
+"title": "The fixed-petal theorem",
+"meta": "OpenAI’s Lean proof gives an exponential bound for equal-size sets. The paper also estimates how the base depends on the petal count.",
+"href": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/Sunflower/FixedBase.lean#L41",
 "state": "available",
+"badge": "External Lean",
 "also": [
-{
-"title": "Fixed-base theorem in Lean",
-"href": "https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean"
-},
 {
 "title": "Scope of the external formalisation",
 "href": "https://github.com/openai/math/blob/main/lean/docs/379.md#sunflowers"
 }
 ],
+"kind": "lean"
+},
+{
+"title": "An exponential bound for sunflowers",
+"meta": "OpenAI · Preprint · 24 November 2026",
+"href": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf",
+"state": "available",
+"badge": "Solution",
+"also": [
+{
+"title": "Manuscript and formalisation notes",
+"href": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/README.md"
+}
+],
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "When sets must share a core",
+"meta": "How a column test and a planar construction give the fixed-petal bound in Part I.",
+"href": "read/other-13.html",
+"state": "available",
+"badge": "28 parts",
+"guide": true,
 "kind": "explained",
 "also": []
 }
@@ -7677,14 +7876,14 @@ window.PROBLEMS = [
 "explain": "In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family, but the full half remains open.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
+"leanStatus": "external",
 "leanLabel": "External files",
 "leanSupplement": "https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29",
 "publication": {
 "label": "Partial results",
 "note": "The 2024 journal article proves a universal frequency bound. Later preprints report improvements.",
 "url": "https://doi.org/10.37236/12232",
-"leanScope": "The external development proves a partial frequency bound above 0.4002. The target is 0.5."
+"leanScope": "This separate project proves a stronger lower bound than the paper below. The conjecture asks for at least 50%."
 },
 "sources": [
 "https://doi.org/10.37236/12232",
@@ -7705,11 +7904,25 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Improved lower bound for Frankl’s union-closed sets conjecture",
-"meta": "Alweiss, Huang and Sellke · Electronic Journal of Combinatorics (2024) · A partial bound",
+"title": "A frequency above 40.02%",
+"meta": "This separate project proves a stronger lower bound than the paper below. The conjecture asks for at least 50%.",
+"href": "https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29",
+"state": "available",
+"badge": "External Lean",
+"also": [],
+"kind": "lean"
+},
+{
+"title": "Improved Lower Bound for Frankl’s Union-Closed Sets Conjecture",
+"meta": "Ryan Alweiss, Brice Huang and Mark Sellke · The Electronic Journal of Combinatorics · 2024",
 "href": "https://doi.org/10.37236/12232",
 "state": "available",
+"badge": "Partial result",
 "also": [
+{
+"title": "Author version · numbering in the guide",
+"href": "https://arxiv.org/pdf/2211.11731"
+},
 {
 "title": "Gilmer’s first constant bound",
 "href": "https://arxiv.org/abs/2211.09055"
@@ -7720,6 +7933,16 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "How unions change entropy",
+"meta": "Explore the entropy inequality behind the 38.2% frequency bound.",
+"href": "read/other-14.html",
+"state": "available",
+"badge": "16 parts",
+"guide": true,
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -7804,20 +8027,22 @@ window.PROBLEMS = [
 "explain": "Property B asks for a red–blue colouring in which every set contains both colours. The fewest sets that can make this impossible is known for set sizes up to four. Even the exact answer for five is open.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
-"leanSupplement": "",
+"leanStatus": "external",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L54-L123",
 "publication": {
 "label": "Partial results",
 "note": "Grill and Linzmayer give explicit lower bounds. The later announcement is listed separately.",
-"url": "https://arxiv.org/abs/2403.05674"
+"url": "https://arxiv.org/abs/2403.05674",
+"leanScope": "Formal Conjectures proves m(1) = 1 and m(2) = 3. Its later statements have proof gaps, including the bounds for five-element sets."
 },
 "sources": [
 "https://www.renyi.hu/~p_erdos/1963-06.pdf",
 "https://arxiv.org/abs/2403.05674",
 "https://doi.org/10.1016/j.dam.2011.11.035",
 "https://ajc.maths.uq.edu.au/pdf/76/ajc_v76_p073.pdf#page=3",
-"https://www.sii.edu.cn/2026/1113/c27a1357/page.htm"
+"https://www.sii.edu.cn/2026/1113/c27a1357/page.htm",
+"https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L54-L123"
 ],
 "page": "/problems/other-15.html",
 "original": "https://www.renyi.hu/~p_erdos/1961-11.pdf#page=33",
@@ -7832,11 +8057,30 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Improved lower bounds for Property B",
-"meta": "Grill and Linzmayer · 2024 preprint · Theorem 1 gives bounds for set sizes five through nine",
+"title": "The first two values",
+"meta": "Formal Conjectures proves m(1) = 1 and m(2) = 3. Its later statements have proof gaps, including the bounds for five-element sets.",
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L54-L123",
+"state": "available",
+"badge": "External Lean",
+"also": [
+{
+"title": "Unfinished formal statements",
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L123-L143"
+}
+],
+"kind": "lean"
+},
+{
+"title": "Improved Lower Bounds for Property B",
+"meta": "Karl Grill and Daniel Linzmayer · arXiv preprint · 2024",
 "href": "https://arxiv.org/abs/2403.05674",
 "state": "available",
+"badge": "Partial result",
 "also": [
+{
+"title": "Full text (PDF)",
+"href": "https://arxiv.org/pdf/2403.05674"
+},
 {
 "title": "Östergård’s exact result for four-element sets",
 "href": "https://doi.org/10.1016/j.dam.2011.11.035"
@@ -7851,6 +8095,16 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "When two colours suffice",
+"meta": "Test a discrete probability bound and see why fixing middle positions helps.",
+"href": "read/other-15.html",
+"state": "available",
+"badge": "16 parts",
+"guide": true,
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -7935,19 +8189,21 @@ window.PROBLEMS = [
 "explain": "The ninth Dedekind number was computed independently by two teams in 2023. For ten variables there are estimates and exact congruences, but the full integer remains unknown.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
-"leanSupplement": "",
+"leanStatus": "external",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L228",
 "publication": {
 "label": "Partial results",
 "note": "The published calculation covers nine variables. Two 2026 preprints give estimates and congruences for larger inputs.",
-"url": "https://doi.org/10.1145/3674147"
+"url": "https://doi.org/10.1145/3674147",
+"leanScope": "Formal Conjectures proves the equivalence of monotone functions and antichains for counting. It does not compute M(10)."
 },
 "sources": [
 "https://arxiv.org/abs/2304.00895",
 "https://doi.org/10.1145/3674147",
 "https://arxiv.org/abs/2607.08446",
-"https://arxiv.org/abs/2611.13887"
+"https://arxiv.org/abs/2611.13887",
+"https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L228"
 ],
 "page": "/problems/other-16.html",
 "original": "https://doi.org/10.1007/978-3-663-07224-9_1",
@@ -7962,11 +8218,30 @@ window.PROBLEMS = [
 },
 "slots": [
 {
+"title": "Two ways to count",
+"meta": "Formal Conjectures proves the equivalence of monotone functions and antichains for counting. It does not compute M(10).",
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L228",
+"state": "available",
+"badge": "External Lean",
+"also": [
+{
+"title": "Small cases through M(3)",
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L84-L105"
+}
+],
+"kind": "lean"
+},
+{
 "title": "A Computation of the Ninth Dedekind Number Using FPGA Supercomputing",
-"meta": "Lennart Van Hirtum and co-authors · ACM Transactions on Reconfigurable Technology and Systems (2024)",
+"meta": "Lennart Van Hirtum, Patrick De Causmaecker, Jens Goemaere, Tobias Kenter, Heinrich Riebler, Michael Lass and Christian Plessl · ACM Transactions on Reconfigurable Technology and Systems · 2024",
 "href": "https://doi.org/10.1145/3674147",
 "state": "available",
+"badge": "Partial result",
 "also": [
+{
+"title": "Author version · numbering in the guide",
+"href": "https://arxiv.org/pdf/2304.03039"
+},
 {
 "title": "Independent matrix calculation by Christian Jäkel",
 "href": "https://arxiv.org/abs/2304.00895"
@@ -7981,6 +8256,16 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Counting monotone functions",
+"meta": "Build the four-variable count of 168 and see how the same method reaches nine.",
+"href": "read/other-16.html",
+"state": "available",
+"badge": "16 parts",
+"guide": true,
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -8066,20 +8351,22 @@ window.PROBLEMS = [
 "explain": "How large a complete graph forces a single-colour clique? Exoo’s construction and the upper bound of Angeltveit and McKay leave four possible values for R(5,5). The exponential growth rate of the diagonal numbers also remains open.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
-"leanSupplement": "",
+"leanStatus": "external",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136",
 "publication": {
 "label": "Partial results",
 "note": "The bound of 46 appeared in the Journal of Graph Theory. The diagonal estimates cited below come from preprints.",
-"url": "https://doi.org/10.1002/jgt.70029"
+"url": "https://doi.org/10.1002/jgt.70029",
+"leanScope": "Mayank Kejriwal proves R(3,3) = 6, the example in the film. The paper’s upper bound of 46 concerns R(5,5)."
 },
 "sources": [
 "https://doi.org/10.1002/jgt.70029",
 "https://arxiv.org/abs/2409.15709",
 "https://arxiv.org/abs/2612.04894",
 "https://doi.org/10.1002/jgt.3190130113",
-"https://hexagonmath.org/pdf/2612.03629v1#page=1"
+"https://hexagonmath.org/pdf/2612.03629v1#page=1",
+"https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136"
 ],
 "page": "/problems/other-17.html",
 "original": "https://doi.org/10.1112/plms/s2-30.1.264",
@@ -8094,10 +8381,29 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "The upper bound R(5,5) ≤ 46",
-"meta": "Vigleik Angeltveit and Brendan D. McKay · Journal of Graph Theory (2026)",
+"title": "The six-vertex theorem",
+"meta": "Mayank Kejriwal proves R(3,3) = 6, the example in the film. The paper’s upper bound of 46 concerns R(5,5).",
+"href": "https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136",
+"state": "available",
+"badge": "External Lean",
+"also": [
+{
+"title": "Small Ramsey numbers in Lean",
+"href": "https://arxiv.org/abs/2612.04412"
+},
+{
+"title": "Formal statements for R(5,5) · proof gaps",
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/RamseyNumbers.lean#L90-L119"
+}
+],
+"kind": "lean"
+},
+{
+"title": "R(5, 5) ≤ 46",
+"meta": "Vigleik Angeltveit and Brendan D. McKay · Journal of Graph Theory · 2026",
 "href": "https://doi.org/10.1002/jgt.70029",
 "state": "available",
+"badge": "Partial result",
 "also": [
 {
 "title": "Open preprint of the bound",
@@ -8117,6 +8423,16 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Ruling out 46 vertices",
+"meta": "How a counting identity and two independent searches give the upper bound of 46",
+"href": "read/other-17.html",
+"state": "available",
+"badge": "25 parts",
+"guide": true,
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -8201,19 +8517,21 @@ window.PROBLEMS = [
 "explain": "Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first unresolved length.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
-"leanSupplement": "",
+"leanStatus": "external",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41",
 "publication": {
 "label": "Partial results",
 "note": "The six-term two-colour value is exact. The seven-term construction supplies a lower bound.",
-"url": "https://doi.org/10.1080/10586458.2008.10129025"
+"url": "https://doi.org/10.1080/10586458.2008.10129025",
+"leanScope": "OpenAI proves a lower bound for sufficiently long progressions. This is separate from the six-term calculation in the article."
 },
 "sources": [
 "https://doi.org/10.1080/10586458.2008.10129025",
 "https://doi.org/10.4153/CMB-1979-012-1",
 "https://leapsinbounds.org/constants/van-der-waerden-2-7/",
-"https://arxiv.org/abs/2608.20824"
+"https://arxiv.org/abs/2608.20824",
+"https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41"
 ],
 "page": "/problems/other-18.html",
 "original": "https://cir.nii.ac.jp/crid/1573387449045250304?lang=en",
@@ -8228,11 +8546,30 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "The van der Waerden number W(2,6) is 1132",
-"meta": "Michal Kouril and Jerome L. Paul · Experimental Mathematics (2008)",
+"title": "Growth for long progressions",
+"meta": "OpenAI proves a lower bound for sufficiently long progressions. This is separate from the six-term calculation in the article.",
+"href": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41",
+"state": "available",
+"badge": "External Lean",
+"also": [
+{
+"title": "Theorem scope",
+"href": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/160.md"
+}
+],
+"kind": "lean"
+},
+{
+"title": "The van der Waerden Number W(2, 6) Is 1132",
+"meta": "Michal Kouril and Jerome L. Paul · Experimental Mathematics · 2008",
 "href": "https://doi.org/10.1080/10586458.2008.10129025",
 "state": "available",
+"badge": "Partial result",
 "also": [
+{
+"title": "Full text · University of Maryland",
+"href": "https://www.cs.umd.edu/~gasarch/TOPICS/vdw/1132.pdf"
+},
 {
 "title": "Rabung’s progression-free colourings",
 "href": "https://doi.org/10.4153/CMB-1979-012-1"
@@ -8247,6 +8584,16 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "The last safe colouring",
+"meta": "Why six terms force a match at 1,132, with a working test of the 1,131 case",
+"href": "read/other-18.html",
+"state": "available",
+"badge": "22 parts",
+"guide": true,
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -8331,21 +8678,22 @@ window.PROBLEMS = [
 "explain": "On the square lattice, a walk can never return to a vertex it has already visited. Exact counts are available for many lengths. The precise growth law and the exact value of its exponential factor remain open.",
 "reviewed": "2026-12-20",
 "lean": false,
-"leanStatus": "none",
+"leanStatus": "external",
 "leanLabel": "External files",
-"leanSupplement": "https://github.com/tejasvi/connective-constant-bound/tree/v8",
+"leanSupplement": "https://github.com/tejasvi/connective-constant-bound/tree/v8/lean",
 "publication": {
 "label": "Partial results",
 "note": "The 2026 preprints bound the growth. The external Lean supplement concerns one upper bound for the connective constant.",
 "url": "https://arxiv.org/abs/2612.12470v2",
-"leanScope": "The linked development concerns an upper bound on the growth constant."
+"leanScope": "Tomar’s project bounds the growth constant. Its axiom report includes 181 native computation checks. Jensen’s paper counts walks of fixed lengths."
 },
 "sources": [
 "https://arxiv.org/abs/1309.6709",
 "https://doi.org/10.1103/PhysRevLett.49.1062",
 "https://arxiv.org/abs/2612.12470v2",
 "https://hexagonmath.org/2611.00474v2",
-"https://github.com/tejasvi/connective-constant-bound/tree/v8"
+"https://github.com/tejasvi/connective-constant-bound/tree/v8",
+"https://github.com/tejasvi/connective-constant-bound/tree/v8/lean"
 ],
 "page": "/problems/other-19.html",
 "original": "https://doi.org/10.1039/TF9474300012",
@@ -8360,11 +8708,30 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Exact enumeration on the square lattice",
-"meta": "Iwan Jensen · Transfer matrices and counts through 79 steps",
+"title": "Bounding the growth constant",
+"meta": "Tomar’s project bounds the growth constant. Its axiom report includes 181 native computation checks. Jensen’s paper counts walks of fixed lengths.",
+"href": "https://github.com/tejasvi/connective-constant-bound/tree/v8/lean",
+"state": "available",
+"badge": "External Lean",
+"also": [
+{
+"title": "Supporting data and certificates",
+"href": "https://github.com/tejasvi/connective-constant-bound/tree/v8"
+}
+],
+"kind": "lean"
+},
+{
+"title": "A new transfer-matrix algorithm for exact enumerations: self-avoiding walks on the square lattice",
+"meta": "Iwan Jensen · arXiv preprint · 2013",
 "href": "https://arxiv.org/abs/1309.6709",
 "state": "available",
+"badge": "Partial result",
 "also": [
+{
+"title": "Full text (PDF)",
+"href": "https://arxiv.org/pdf/1309.6709"
+},
 {
 "title": "Nienhuis’s critical exponent prediction",
 "href": "https://doi.org/10.1103/PhysRevLett.49.1062"
@@ -8376,13 +8743,19 @@ window.PROBLEMS = [
 {
 "title": "Tomar’s upper bound on the connective constant",
 "href": "https://hexagonmath.org/2611.00474v2"
-},
-{
-"title": "External Lean files for Tomar’s upper bound",
-"href": "https://github.com/tejasvi/connective-constant-bound/tree/v8"
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Counting walks across a cut",
+"meta": "Compare two ways of joining a cut path and see which fits a remaining step budget.",
+"href": "read/other-19.html",
+"state": "available",
+"badge": "20 parts",
+"guide": true,
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {

@@ -1,0 +1,160 @@
+{
+  "title": "Improved Lower Bound for Frankl’s Union-Closed Sets Conjecture",
+  "by": "Ryan Alweiss, Brice Huang and Mark Sellke · The Electronic Journal of Combinatorics · 2024",
+  "href": "https://doi.org/10.37236/12232",
+  "intro": "If two sets are drawn independently and combined, how much information survives? The authors turn that question into a guarantee of about 38.2%. Frankl’s target is 50%. References follow the authors’ arXiv version 4.",
+  "scope": "Explore the entropy inequality behind the 38.2% frequency bound.",
+  "gloss": [
+    [
+      "\\mathcal F",
+      "A finite collection of sets closed under taking unions.",
+      "s1-1"
+    ],
+    [
+      "H(t)",
+      "The entropy of a yes-or-no choice with probability t of yes.",
+      "s2-2"
+    ],
+    [
+      "\\mathbb E",
+      "Average with each outcome weighted by its probability.",
+      "s2-3"
+    ],
+    [
+      "\\mu",
+      "The distribution of a conditional probability.",
+      "s3-1"
+    ],
+    [
+      "m",
+      "Mean probability of absence for one element.",
+      "s3-1"
+    ],
+    [
+      "\\phi",
+      "The positive number whose square is one minus itself.",
+      "s4-2"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Two draws",
+      "summary": "A uniform distribution has the greatest possible uncertainty on a finite set of outcomes. Union closure creates a strict loss of uncertainty.",
+      "ref": "§1 and §4, Theorem 2",
+      "parts": [
+        {
+          "text": "Choose $A$ and $B$ independently and uniformly from a finite union-closed family $\\mathcal F$ containing a nonempty set.",
+          "kind": "Definition",
+          "head": "Every ordered pair gets a turn",
+          "say": "With three sets, there are nine equally likely ordered pairs. A pair may repeat a set. Closure means that all nine unions land back in $\\mathcal F$.",
+          "why": "We can compare one draw and the union on exactly the same list of possible outcomes."
+        },
+        {
+          "text": "If $\\mathcal F$ has at least two members, its largest member $T$ is more likely under $A\\cup B$ than under $A$.",
+          "kind": "Proof step",
+          "head": "One outcome gains weight",
+          "say": "Taking all the unions gives $T$. Write $N=|\\mathcal F|$. Whenever either draw equals $T$, so does the union. This happens with probability $2/N-1/N^2$, which exceeds $1/N$.",
+          "why": "The union distribution cannot be uniform. A family with only one nonempty member already satisfies Frankl’s conjecture."
+        },
+        {
+          "text": "Consequently $\\mathcal H(A\\cup B)\\lt\\mathcal H(A)=\\log|\\mathcal F|$.",
+          "kind": "Result",
+          "head": "Why unequal chances matter",
+          "say": "Here $\\mathcal H$ is the average surprise $-\\log p$ of the outcome that actually occurs. With two nested sets, one draw gives odds of $1/2$ each, but their union gives $1/4$ and $3/4$. You can predict the union more successfully.",
+          "why": "The rest of the argument forces the opposite inequality if every element is too rare."
+        }
+      ]
+    },
+    {
+      "title": "One element at a time",
+      "summary": "The bits of one set can be dependent. Conditional probabilities let the argument retain this dependence while using independence between the two draws.",
+      "ref": "§4, Corollary 10",
+      "parts": [
+        {
+          "text": "Record a set as a row of membership bits. Let $X$ be the chance that bit $i$ is zero given the earlier bits of $A$.",
+          "kind": "Definition",
+          "head": "One probability per history",
+          "say": "Consider $\\{\\varnothing,\\{1\\},\\{1,2\\}\\}$. If the first bit is zero, the second is certainly zero. If the first bit is one, the second is zero half the time. So $X$ takes values $1$ and $1/2$ with probabilities $1/3$ and $2/3$.",
+          "why": "Its mean $m=\\mathbb E X$ equals the overall probability that element $i$ is absent."
+        },
+        {
+          "text": "Define $H(t)=-t\\log t-(1-t)\\log(1-t)$ with $H(0)=H(1)=0$.",
+          "kind": "Formula",
+          "head": "Uncertainty of a bit",
+          "say": "Knowing that an event is certain or impossible leaves no uncertainty. An even split maximises uncertainty. The formula gives the same answer for $t$ and $1-t$, since exchanging yes and no changes neither the odds nor the information.",
+          "why": "The entropy chain rule adds the average uncertainty of each successive bit to recover the entropy of the entire row."
+        },
+        {
+          "text": "Given both histories, the chance of absence in the union is $XY$, where $Y$ is an independent copy of $X$.",
+          "kind": "Proof step",
+          "head": "A zero requires two zeros",
+          "say": "If the first history gives probability $1/2$ and the second gives $1/2$, the chance of two zeros is $1/4$. Knowing just the earlier union bits tells us less than knowing both histories. Its average remaining uncertainty is therefore at least $\\mathbb E H(XY)$.",
+          "why": "It suffices to compare $\\mathbb E H(XY)$ with the original bit’s contribution $\\mathbb E H(X)$."
+        }
+      ]
+    },
+    {
+      "title": "The hardest distribution",
+      "summary": "Theorem 1 turns a search over all distributions into a calculation with a single adjustable number.",
+      "ref": "§§2–3, Lemmas 5–7",
+      "parts": [
+        {
+          "text": "For a fixed mean $m$, minimise $F(\\mu)=\\mathbb E H(XY)-\\mathbb E H(X)$ over the possible laws $\\mu$ of $X$.",
+          "kind": "Proof step",
+          "head": "What happens when laws mix?",
+          "say": "Lemma 5 shows that mixing two distributions of equal mean cannot push $F$ below their weighted average. After integration by parts, the nonlinear terms are negative multiples of squares of linear quantities. The signs come from power series with nonnegative coefficients.",
+          "why": "This concavity makes it possible to discard probability values one at a time."
+        },
+        {
+          "text": "A minimiser can be chosen with at most two possible values of $X$.",
+          "kind": "Example",
+          "head": "Moving mass without moving its mean",
+          "say": "Suppose the probabilities sit at $0,1/2,1$. Moving two units of probability from the middle to one unit at each end preserves their mean. Scale the move to fit the available mass. In one direction or the other we can empty a position without increasing $F$.",
+          "why": "Lemma 6 adapts this move to any three positions and uses approximation and a limit for general distributions."
+        },
+        {
+          "text": "If the minimiser needs two values, one must be zero.",
+          "kind": "Proof step",
+          "head": "Why two positive values fail",
+          "say": "Suppose they were $a,b\\gt0$. Adding a tiny amount of probability elsewhere and compensating at $a,b$ forces the curve $f(z)=2\\mathbb E H(Xz)-H(z)$ above the line joining its two contact points. At interior contacts the curvature is nonnegative. Clearing positive denominators in $f''$ gives a quadratic with leading coefficient $-ab$. It must be positive between the contacts, forcing the curve below its chord.",
+          "why": "Lemma 7 also handles a contact at $1$, where the cleared quadratic vanishes. Only distributions on $\\{0,x\\}$ remain."
+        }
+      ]
+    },
+    {
+      "title": "A golden threshold",
+      "summary": "The remaining inequality produces the constant in the title. The last step compares the entire distribution of the union with the original draw.",
+      "ref": "§4, Corollaries 9–10 and Appendix A",
+      "parts": [
+        {
+          "text": "For $m\\gt0$, put probability $m/x$ at $x$ and the rest at zero, with $m\\le x\\le1$. Then $$F=\\frac m{x^2}\\big[mH(x^2)-xH(x)\\big].$$",
+          "kind": "Formula",
+          "head": "Two chances to land at x",
+          "say": "The product equals $x^2$ only when both draws hit $x$, an event of probability $(m/x)^2$. All other products are zero, which has zero entropy. For a single draw, only one hit is needed.",
+          "why": "The sign is determined by the expression in brackets. Change the mean and move the marker to see where this expression becomes negative.",
+          "viz": true
+        },
+        {
+          "text": "Write $\\phi=(\\sqrt5-1)/2$. Claim 3 gives $\\phi H(x^2)\\ge xH(x)$ throughout $[\\phi,1]$.",
+          "kind": "Proof step",
+          "head": "A check across an interval",
+          "say": "At $x=\\phi$, the identity $\\phi^2=1-\\phi$ gives equality by entropy symmetry. At $x=1$ both sides vanish. Appendix A treats three overlapping ranges using calculus and computer-assisted bounds, with a stated accuracy requirement for the two numerical tables.",
+          "why": "Sampling a graph illustrates the claim. The paper’s interval estimates address the values between samples."
+        },
+        {
+          "text": "If each element appeared in fewer than $1-\\phi$ of the sets, then each $m$ would exceed $\\phi$. Summing the bit estimates gives $\\mathcal H(A\\cup B)\\ge\\mathcal H(A)$, a contradiction.",
+          "kind": "Result",
+          "head": "Where the fraction comes from",
+          "say": "Starting at $m=\\phi$, increasing $m$ makes the bracket larger for each eligible $x$ and narrows the interval of eligible values. The estimate therefore applies to every bit. At least one element occurs in a fraction $1-\\phi=(3-\\sqrt5)/2$ or greater.",
+          "why": "This proves a universal lower bound. It leaves the half-frequency conjecture open."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "Author version · numbering in the guide",
+      "https://arxiv.org/pdf/2211.11731"
+    ]
+  ]
+}

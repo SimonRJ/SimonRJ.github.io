@@ -1,0 +1,165 @@
+{
+  "title": "A Computation of the Ninth Dedekind Number Using FPGA Supercomputing",
+  "by": "Lennart Van Hirtum, Patrick De Causmaecker, Jens Goemaere, Tobias Kenter, Heinrich Riebler, Michael Lass and Christian Plessl · ACM Transactions on Reconfigurable Technology and Systems · 2024",
+  "href": "https://doi.org/10.1145/3674147",
+  "intro": "How can a machine count a 42-digit number of objects without visiting them individually? Rebuild the calculation on four variables, then see how it scales to nine. Equation numbers follow the authors’ 2023 preprint. Ten variables remain an open problem.",
+  "scope": "Build the four-variable count of 168 and see how the same method reaches nine.",
+  "gloss": [
+    [
+      "D(n)",
+      "The number of antichains on n elements, also written M(n).",
+      "s1-1"
+    ],
+    [
+      "D_n",
+      "The collection of all downward-closed families on n elements.",
+      "s1-1"
+    ],
+    [
+      "\\bot,\\top",
+      "The empty family and the family of every subset.",
+      "s3-3"
+    ],
+    [
+      "[\\alpha,\\beta]",
+      "All families that contain α and lie inside β.",
+      "s1-3"
+    ],
+    [
+      "\\chi\\wedge\\upsilon",
+      "The sets common to two families.",
+      "s2-2"
+    ],
+    [
+      "\\chi\\vee\\upsilon",
+      "The sets in either family or both.",
+      "s2-2"
+    ],
+    [
+      "C_{\\alpha,\\beta}",
+      "Number of independent connected pieces between two families.",
+      "s3-2"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Choose a boundary",
+      "summary": "Antichains encode entire families of sets. This lets the calculation use intersections and unions as simple Boolean operations.",
+      "ref": "§1, equations (1)–(6)",
+      "parts": [
+        {
+          "text": "An antichain is a collection of subsets with no distinct members contained one in another. The paper calls their number $D(n)$.",
+          "kind": "Definition",
+          "head": "One count, two names",
+          "say": "The catalogue uses $M(n)$. On $\\{1,2\\}$ there are four choices of a one-member antichain. Add the empty collection and the pair $\\{\\{1\\},\\{2\\}\\}$ to get $D(2)=6$.",
+          "why": "These six possibilities suffice for a miniature version of the authors’ calculation."
+        },
+        {
+          "text": "Take an antichain and include every subset of every member. The resulting family is downward closed.",
+          "kind": "Example",
+          "head": "Recover the antichain",
+          "say": "Starting with $\\{\\{1\\},\\{2\\}\\}$ adds the empty set. Keep only maximal members of the expanded family and you recover the two singletons. This also works for the empty family.",
+          "why": "The paper uses maximal true sets. Complementing each input subset reverses inclusion and gives the increasing convention used on the problem page."
+        },
+        {
+          "text": "Write $\\alpha\\le\\beta$ for containment of these families. Their intersection and union are again downward closed.",
+          "kind": "Definition",
+          "head": "What lies between two families?",
+          "say": "The interval $[\\alpha,\\beta]$ consists of all downward-closed families containing every member of $\\alpha$ and no set outside $\\beta$. When the two endpoints coincide there is just one choice.",
+          "why": "The counting formula will multiply sizes of these intervals."
+        }
+      ]
+    },
+    {
+      "title": "Split off two elements",
+      "summary": "Fix whether each of the final two elements is present. This cuts a large family into four smaller families, with a precise rule for putting them back together.",
+      "ref": "§§1–2, equations (7)–(9)",
+      "parts": [
+        {
+          "text": "The four slices for the last two bits $00,10,01,11$ are families $U,\\chi,\\upsilon,L$ on $n$ elements.",
+          "kind": "Proof step",
+          "head": "Why the slices form a diamond",
+          "say": "If a set is allowed when both extra elements are present, removing either one keeps it allowed. Removing both keeps it allowed too. Hence $L$ lies inside each middle family, and each middle family lies inside $U$.",
+          "why": "These containments, together with downward closure inside each slice, are sufficient to reconstruct the larger family."
+        },
+        {
+          "text": "Group the two middle slices by $\\alpha=\\chi\\cap\\upsilon$ and $\\beta=\\chi\\cup\\upsilon$.",
+          "kind": "Proof step",
+          "head": "Choose the outside slices",
+          "say": "A member of $L$ must occur in both middle slices, so $L$ can be any family in $[\\bot,\\alpha]$. The top slice $U$ must contain both middle slices, so it can be any family in $[\\beta,\\top]$.",
+          "why": "Once the intersection and union are fixed, these two choices are independent."
+        },
+        {
+          "text": "The remaining task is to count ordered middle pairs with this particular intersection and union.",
+          "kind": "Example",
+          "head": "Which choices are free?",
+          "say": "Everything in $\\alpha$ belongs to both middle families. Everything outside $\\beta$ belongs to neither. Every set in $\\beta\\setminus\\alpha$ must go to exactly one of the two families.",
+          "why": "The assignments cannot be made separately for every set, since both families must remain downward closed."
+        }
+      ]
+    },
+    {
+      "title": "Count connected pieces",
+      "summary": "The number of compatible middle pairs is a power of two. The exponent comes from a graph built from the sets on which the slices disagree.",
+      "ref": "§2, equation (9) and §3, Figure 1",
+      "parts": [
+        {
+          "text": "Join comparable sets in $\\beta\\setminus\\alpha$. If one contains another, they must go to the same middle family.",
+          "kind": "Proof step",
+          "head": "Follow an inclusion",
+          "say": "Suppose $\\{1,2\\}$ and $\\{1\\}$ are both in the difference. Placing $\\{1,2\\}$ in $\\chi$ forces $\\{1\\}$ into $\\chi$ too. The same argument applies if the larger set goes into $\\upsilon$.",
+          "why": "Following a path shows that all members of a connected component must stay together."
+        },
+        {
+          "text": "Conversely, each of the $C_{\\alpha,\\beta}$ connected components may independently go to either side. This gives $2^{C_{\\alpha,\\beta}}$ pairs.",
+          "kind": "Proof step",
+          "head": "Why there are no further constraints",
+          "say": "Any subset of an assigned set either belongs to $\\alpha$ already or lies in the same component. The paper can work just with maximal sets of $\\beta$ outside $\\alpha$, linking them when their intersection lies outside $\\alpha$. This gives the same components.",
+          "why": "Even if the difference is empty, the formula works. Zero components give one ordered pair."
+        },
+        {
+          "text": "Multiply the three counts and sum once per interval. $$D(n+2)=\\sum_{\\alpha\\le\\beta}|[\\bot,\\alpha]|\\,2^{C_{\\alpha,\\beta}}\\,|[\\beta,\\top]|.$$",
+          "kind": "Formula",
+          "head": "Recreate the count of 168",
+          "say": "Set $n=2$. Take $\\alpha$ containing only the empty set, and $\\beta$ containing the empty set and both singletons. The two singletons are separate components. There are two lower choices, four middle assignments and two upper choices, giving 16.",
+          "why": "Try another interval. Summing the contributions from all 20 possible intervals gives the four-variable count.",
+          "viz": true
+        }
+      ]
+    },
+    {
+      "title": "From four to nine",
+      "summary": "The real calculation uses seven-element families inside the same sum. Symmetry reduces the work and specialised hardware carries out the repeated component counts.",
+      "ref": "§§2–5, equations (10)–(11) and Table 2",
+      "parts": [
+        {
+          "text": "Permuting seven labels reduces the $2{,}414{,}682{,}040{,}998$ families to $490{,}013{,}148$ equivalence classes.",
+          "kind": "Algorithm",
+          "head": "Why the relative positions matter",
+          "say": "The families generated by the singletons $\\{1\\}$ and $\\{2\\}$ look alike after relabelling. Yet when compared with a fixed family, their labels can affect containment. The algorithm considers relative permutations and weights repeated copies so each distinct labelling counts once.",
+          "why": "There are 5,040 permutations of seven labels. Dividing by 5,040 without accounting for symmetries would give incorrect weights."
+        },
+        {
+          "text": "Duality pairs contributions with the same value. The remaining component counts run on programmable logic chips called FPGAs.",
+          "kind": "Algorithm",
+          "head": "Many small graph calculations",
+          "say": "The dual reverses the order of the families and swaps the roles of the outside intervals. The team avoids doing paired work twice, taking care with self-dual cases. Each chip runs many copies of the circuit for counting connected pieces.",
+          "why": "The computation can be divided into independent subtotals. The authors report about 47,000 FPGA hours on Noctua 2."
+        },
+        {
+          "text": "The sum gives a 42-digit answer for $D(9)$. Its value is 286386577668298411128469151667598498812366.",
+          "kind": "Result",
+          "head": "Checking the result",
+          "say": "The authors tested smaller known counts and compared sampled hardware outputs with CPU calculations. Their published data allow individual subtotals to be checked. Christian Jäkel independently obtained the same ninth number by a different method.",
+          "why": "The formula still applies to ten variables, but now its inner families need eight variables. The ninth result supplies no exact value for the tenth."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "Author version · numbering in the guide",
+      "https://arxiv.org/pdf/2304.03039"
+    ]
+  ]
+}

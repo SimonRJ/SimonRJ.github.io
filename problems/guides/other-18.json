@@ -1,0 +1,212 @@
+{
+  "title": "The van der Waerden Number W(2, 6) Is 1132",
+  "by": "Michal Kouril and Jerome L. Paul · Experimental Mathematics · 2008",
+  "href": "https://doi.org/10.1080/10586458.2008.10129025",
+  "intro": "Colour 1,131 positions carefully and you can avoid six equally spaced marks of one colour. One more position makes this impossible. Follow the search, then build and test a full-length example from the paper.",
+  "scope": "Why six terms force a match at 1,132, with a working test of the 1,131 case",
+  "gloss": [
+    [
+      "W(2,k)",
+      "First interval length forcing a single-colour progression of k terms in two colours.",
+      "s1-2"
+    ],
+    [
+      "a",
+      "Position of the first term.",
+      "s1-1"
+    ],
+    [
+      "d",
+      "Positive gap between successive terms.",
+      "s1-1"
+    ],
+    [
+      "x_i",
+      "The colour at position i, stored as zero or one.",
+      "s3-1"
+    ],
+    [
+      "B",
+      "A 56-bit block found in the longest surviving colourings.",
+      "s5-1"
+    ],
+    [
+      "A_1,A_2",
+      "Two 112-bit blocks made from B by reversing or swapping colours.",
+      "s5-1"
+    ],
+    [
+      "\\lor",
+      "Logical OR. One or more of the listed conditions must hold.",
+      "s3-1"
+    ],
+    [
+      "\\neg x_i",
+      "The opposite truth value to the one at position i.",
+      "s3-1"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Two tasks",
+      "ref": "§1 and §10",
+      "summary": "To locate a threshold exactly, the authors need a colouring that works just below it and an argument ruling out every colouring at it.",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "Write a two-colouring of the integers from $1$ to $n$ as a string of $n$ bits. A forbidden pattern consists of six identical bits at positions $a,a+d,\\ldots,a+5d$, where $d\\ge1$.",
+          "head": "The gap can be very large",
+          "say": "For instance, positions $2,228,454,680,906,1132$ are separated by 226 each time. If all six carry zero, this single sequence disqualifies the entire colouring.",
+          "why": "Checking runs of consecutive positions would miss every progression with a gap greater than one."
+        },
+        {
+          "kind": "Result",
+          "text": "An earlier construction by Kouril and Franco gives a valid string of length $1131$. Thus $W(2,6)\\ge1132$.",
+          "head": "A single witness suffices",
+          "say": "Keep only the first 900 positions of a valid 1,131-position string. Every progression in the shorter string already occurred in the longer one, so this shorter example also works. The same reasoning covers every shorter length.",
+          "why": "The lower bound follows from exhibiting just one long enough example."
+        },
+        {
+          "kind": "Proof step",
+          "text": "For the reverse inequality, suppose a valid string has length $1132$. Its first $1131$ positions form a valid string which admits at least one extension.",
+          "head": "Work backwards from the extra bit",
+          "say": "The authors can rule out the hypothetical string by finding every valid prefix of length 1,131 and checking both ways of adding the last bit to each prefix.",
+          "why": "Checking the extensions of only the earlier construction could miss a different prefix that works."
+        }
+      ]
+    },
+    {
+      "title": "A compulsory block",
+      "ref": "§§2–5 and Table 1",
+      "summary": "A smaller search identifies a block present in every candidate. Symmetries then allow many branches to be treated together.",
+      "parts": [
+        {
+          "kind": "Result",
+          "text": "Every valid string of length $240$ contains four consecutive zeros or four consecutive ones.",
+          "head": "Search for an exception",
+          "say": "The authors searched for a string avoiding both six equally spaced identical bits and four consecutive identical bits. A branch ends as soon as it violates either rule. They found no such string of length 240.",
+          "why": "Any valid longer string contains a valid 240-position interval, so the compulsory block survives at larger sizes."
+        },
+        {
+          "kind": "Proof step",
+          "text": "Reversing the order or exchanging the colours preserves validity. Using these operations, the compulsory run yields a copy of $00001$ up to symmetry.",
+          "head": "Why a one can follow the zeros",
+          "say": "Extend the equal run until it stops. It has length four or five, because six consecutive equal entries would already lose. At one end there must be a different bit. Reverse the order if necessary to put that bit on the right, then exchange colours if the run consists of ones.",
+          "why": "A five-bit representative is a more informative starting point for the search."
+        },
+        {
+          "kind": "Example",
+          "text": "Adding one bit to each end of $010$ gives four strings, but $00101$ and $10100$ are reversals of each other.",
+          "head": "Save one branch out of four",
+          "say": "The other two possibilities are $00100$ and $10101$. With the reversed pair identified, only three representatives need work. The central block $010$ reads the same backwards, which creates the duplication.",
+          "why": "The palindrome heuristic chooses extensions that encourage such coincidences. The symmetry justifies each deletion, independently of how well the heuristic performs."
+        },
+        {
+          "kind": "Proof step",
+          "text": "The search leaves room on either side of a growing block and later restores its possible positions and orientations.",
+          "head": "A required pattern can occur off-centre",
+          "say": "If the block occurred near the right-hand end, it might have little space to grow on the right. The authors use spare, unassigned positions around smaller blocks and prove a sufficient interval length for their expansion procedure. They eventually shift the resulting patterns through the long interval.",
+          "why": "Forcing a compulsory pattern to occur exactly in the middle of the final string would be an unjustified restriction."
+        }
+      ]
+    },
+    {
+      "title": "Forced moves",
+      "ref": "§§7–8",
+      "summary": "A satisfiability solver checks whether a partial colouring can be completed. The special structure of a progression makes many moves compulsory.",
+      "parts": [
+        {
+          "kind": "Formula",
+          "text": "For each six-position progression $P$, require both $$\\bigvee_{i\\in P}x_i\\qquad\\text{and}\\qquad\\bigvee_{i\\in P}\\neg x_i.$$",
+          "head": "Two tests per progression",
+          "say": "The first test asks whether at least one bit is one. The second asks whether at least one bit is zero. Requiring both excludes exactly the two monochromatic assignments. The solver can test this directly without storing a long list of formulas.",
+          "why": "Satisfying every pair of tests is equivalent to finding a valid colouring."
+        },
+        {
+          "kind": "Example",
+          "text": "In a progression with colours $1,1,1,1,?,1$, the missing colour must be zero.",
+          "head": "A forced bit can force another",
+          "say": "Once the zero is placed, inspect other progressions through that position. One of them might now have five zeros and a blank, requiring a one. If two progressions force incompatible colours, abandon this branch.",
+          "why": "A deduction removes a choice without risking the loss of a valid colouring."
+        },
+        {
+          "kind": "Proof step",
+          "text": "When no further deduction is available, the solver tries one colour at an unassigned position and saves the other branch for later.",
+          "head": "How the search stays exhaustive",
+          "say": "The program generally chooses a position near the centre first. Its hardware implementation uses programmable circuits to detect contradictions and forced colours, with memory to recover earlier choices. When a trial fails it returns to a saved alternative.",
+          "why": "Trying the possibilities in a clever order affects running time. Every remaining alternative still has to be resolved."
+        }
+      ]
+    },
+    {
+      "title": "What survived",
+      "ref": "§1, steps 2–8, and §6, Table 2",
+      "summary": "The successive counts measure different things. Distinguish short starting patterns from complete colourings extending them.",
+      "parts": [
+        {
+          "kind": "Calculation",
+          "text": "After 12 rounds of expansion and symmetry reduction, the authors retain $2{,}537{,}546$ starting patterns of length 28 or 29.",
+          "head": "Millions of small tests",
+          "say": "Each pattern fixes only part of a longer colouring. Treating them as separate instances allows different processors to work on different starting patterns.",
+          "why": "The computations can rule out many families before examining the full interval."
+        },
+        {
+          "kind": "Result",
+          "text": "Only 111 starting patterns pass the 240-position test. At 326 positions, 52 of those starting patterns survive, yielding $648{,}005$ strings.",
+          "head": "Why the count rises again",
+          "say": "A single short starting pattern can have thousands of valid completions. The number 52 counts starting patterns, while 648,005 counts the resulting longer strings.",
+          "why": "The next stage must consider all the surviving longer strings."
+        },
+        {
+          "kind": "Result",
+          "text": "Restoring the placements and extending the survivors gives $3552$ distinct valid strings of length $1131$. Neither last bit works for any of them.",
+          "head": "The exhaustive step",
+          "say": "The first 1,131 positions of a hypothetical longer string must be among the surviving colourings. Both ways of continuing each survivor fail. Together with the construction at length 1,131, this establishes $W(2,6)=1132$.",
+          "why": "The proof depends on the completeness of the search. The experiment below checks explicit witnesses separately."
+        }
+      ]
+    },
+    {
+      "title": "Build a witness",
+      "ref": "§§10–11 and Figure 9",
+      "summary": "The surviving strings have a compact structure. Change eleven bits to explore how they fit together and why the next position fails.",
+      "parts": [
+        {
+          "kind": "Construction",
+          "text": "From a block $B$ of length $56$, form $A_1$ by appending its reversed colour swap, and $A_2$ by appending the reversal of $B$ to the colour swap of $B$.",
+          "head": "Two long pieces from one short piece",
+          "say": "If the starting block were $001$, its reversal would be $100$ and its colour swap would be $110$. The corresponding pieces would be $001011$ and $110100$. The authors use the same operations on their 56-bit block.",
+          "why": "The two pieces each occupy 112 positions, with $A_2$ the colour swap of $A_1$."
+        },
+        {
+          "kind": "Example",
+          "text": "Alternate five copies each of $A_1$ and $A_2$. Place one adjustable bit before, between and after these blocks. This fills $10\\times112+11=1131$ positions.",
+          "head": "Test all the gaps",
+          "say": "The 11 adjustable positions start at 1 and are 113 apart. Try changing one bit, or append a colour at position 1,132. The test below checks every six-term progression in the resulting string. It uses the numerical block from §10.",
+          "why": "A valid example proves the lower bound directly. Testing one example’s two extensions illustrates the final step of the upper bound.",
+          "viz": true
+        },
+        {
+          "kind": "Calculation",
+          "text": "Exactly $1776$ of the $2^{11}=2048$ assignments avoid six equally spaced matching adjustable bits. Interchanging both colours throughout the string gives the other $1776$ survivors.",
+          "head": "Why the total doubles",
+          "say": "Six equally spaced adjustable positions are also equally spaced in the full string. Their colours must therefore pass the same test. The authors report that this is the only restriction on these 11 bits for this construction. A global colour swap changes the fixed blocks as well.",
+          "why": "The total $2\\times1776=3552$ agrees with the exhaustive count."
+        },
+        {
+          "kind": "Limitation",
+          "text": "The exact value for six terms leaves $W(2,7)$ unresolved.",
+          "head": "What changes for seven terms?",
+          "say": "A run of six can now be legal, and six identical positions in a seven-term progression are needed to force the last one. The authors report that their preprocessing did not shrink the seven-term search sufficiently.",
+          "why": "The same question for the next length requires its own lower and upper bounds."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "Full text · University of Maryland",
+      "https://www.cs.umd.edu/~gasarch/TOPICS/vdw/1132.pdf"
+    ]
+  ]
+}

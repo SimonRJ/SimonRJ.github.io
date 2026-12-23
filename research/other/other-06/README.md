@@ -14,12 +14,14 @@ Other problems · Matrices and permanents
 | Original question | [doi:10.1080/03081088308817488](https://doi.org/10.1080/03081088308817488) |
 | External files | [github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128](https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128) |
 | Solution film | [Watch the solution](https://simonrj.github.io/problems/videos/other-06-solution.mp4) |
+| Research source | [A Proof of the Dittert Conjecture via Boundary Rigidity](https://arxiv.org/abs/2610.10545v1) |
+| Explained paper | [Why the uniform matrix wins](https://simonrj.github.io/read/other-06.html) |
 
 ## Status
 
 The uniform matrix is the unique maximiser. Dai and co-authors give a proof for all dimensions. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case.
 
-A separate formal proof covers the bound and the unique equality case.
+Tom Adamczewski’s project covers the inequality and equality case in every dimension, independently of Dai and co-authors.
 
 Minc recorded Conjecture 28 in 1983. He credited E. T. H. Wang for communicating the question and described its attribution to Eric Dittert as tentative. Bruce Hajek’s generalisation includes the same inequality. Pedro Paulo Marques do Nascimento also assembled a proof in 2026.
 
@@ -27,4 +29,4 @@ Sources: [doi:10.1080/03081088308817488](https://doi.org/10.1080/030810883088174
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.

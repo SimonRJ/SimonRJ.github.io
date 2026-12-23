@@ -11,16 +11,18 @@ Other problems · Diophantine approximation
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-08.html) · [Film](https://simonrj.github.io/problems/videos/other-08-problem.mp4) |
 | Original question | [doi:10.1006/jctb.1997.1770](https://doi.org/10.1006/jctb.1997.1770) |
-| External files | [palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1) |
+| External files | [github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20](https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20) |
+| Research source | [Fourteen and fifteen lonely runners](https://arxiv.org/abs/2609.02604v2) |
+| Explained paper | [The prime sieve on a circular track](https://simonrj.github.io/read/other-08.html) |
 
 ## Status
 
 All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of runners.
 
-A bounded-speed result only. The general conjecture remains open.
+David Silver’s separate project includes Lean proofs through ten runners. Larger cases also use external computations.
 
-Sources: [doi:10.1006/jctb.1997.1770](https://doi.org/10.1006/jctb.1997.1770) · [arXiv 2609.02604](https://arxiv.org/abs/2609.02604v2) · [hexagonmath.org](https://hexagonmath.org/2612.01658v1) · [arxiv.org](https://arxiv.org/html/2612.20846v1) · [doi:10.1007/BF01298332](https://doi.org/10.1007/BF01298332) · [palomar-registry.org](https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1) · [doi:10.5281/zenodo.23304361](https://doi.org/10.5281/zenodo.23304361) · [doi:10.5281/zenodo.23552885](https://doi.org/10.5281/zenodo.23552885) · [github.com/munimtechnologies/lonely-runner-16](https://github.com/munimtechnologies/lonely-runner-16)
+Sources: [doi:10.1006/jctb.1997.1770](https://doi.org/10.1006/jctb.1997.1770) · [arXiv 2609.02604](https://arxiv.org/abs/2609.02604v2) · [hexagonmath.org](https://hexagonmath.org/2612.01658v1) · [arxiv.org](https://arxiv.org/html/2612.20846v1) · [doi:10.1007/BF01298332](https://doi.org/10.1007/BF01298332) · [palomar-registry.org](https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1) · [doi:10.5281/zenodo.23304361](https://doi.org/10.5281/zenodo.23304361) · [doi:10.5281/zenodo.23552885](https://doi.org/10.5281/zenodo.23552885) · [github.com/munimtechnologies/lonely-runner-16](https://github.com/munimtechnologies/lonely-runner-16) · [github.com/silverdavi/lonely-runner](https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.

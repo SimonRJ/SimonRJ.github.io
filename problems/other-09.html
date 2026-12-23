@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
+<link rel="stylesheet" href="/assets/library.css?v=0cd0e108e198">
 <script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
 <script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=a9086d6f25b8" defer></script>
+<script src="/assets/problems.js?v=aded7920c100" defer></script>
 <script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
 <script src="/assets/welcome.js?v=05d0309b7f10" defer></script>
-<script src="/assets/workspace.js?v=249703213c54" defer></script>
+<script src="/assets/workspace.js?v=57a602b79140" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -51,11 +51,13 @@
 <p>The Almanac records an external kernel check of Halfar’s six-symbol lower bound. Its seven-symbol lower bound uses native computation in Lean. Neither result establishes a general formula.</p>
 <h2>References and resources</h2>
 <p><a href="https://arxiv.org/html/1810.08252v4">D. A. Ashlock and J. Tillotson, Construction of small superpermutations and minimal injective superstrings, Congressus Numerantium 93 (1993), 91–98. The linked survey discusses the problem in §2.</a></p>
-<p><a href="https://arxiv.org/abs/1408.5108">A shorter word on six symbols</a> · Robin Houston · 2014 preprint · construction of length 872</p>
+<p><a href="https://github.com/jhalfar/superpermutation-almanac-lean/blob/7b7b96dd3c8c9b83cb517e370deaec58cff5b6f6/AlmanacSolution.lean#L9">Why 872 is the minimum</a> · Jakub Halfar’s lower bound matches Houston’s construction for six symbols. Seven symbols remain open.</p>
+<p><a href="https://superpermutations.com/b/37">Almanac kernel check</a></p>
+<p><a href="https://superpermutations.com/b/63">Seven-symbol bound · native evaluation</a></p>
+<p><a href="https://arxiv.org/abs/1408.5108">Tackling the Minimal Superpermutation Problem</a> · Robin Houston · arXiv preprint · 2014</p>
+<p><a href="https://arxiv.org/pdf/1408.5108">Full text (PDF)</a></p>
 <p><a href="https://superpermutations.com/">Superpermutation Almanac · constructions and bounds</a></p>
-<p><a href="https://superpermutations.com/b/37">Six symbols · external Lean lower bound</a></p>
-<p><a href="https://superpermutations.com/b/63">Seven symbols · external lower bound using native_decide</a></p>
-<p><a href="https://superpermutations.com/b/37">Supplementary Lean files</a> · The lower-bound check for six symbols covers a single alphabet size.</p>
+<p><a href="/read/other-09.html">From overlaps to shorter words</a> · Build an overlap route and see why 872 digits refuted the factorial formula</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-09-problem.mp4">Problem video</a></p>
 <details><summary>Read the captions</summary><p>0:00 · You can arrange the digits 1, 2 and 3 in six different orders.</p><p>0:07 · Write the six orders one after another. That takes eighteen digits. Can we save space?</p><p>0:13 · Let neighbouring orders share digits. Now the whole string is only nine digits long.</p><p>0:18 · Slide a window along the string. Each step drops one digit and brings in the next.</p><p>0:23 · Skip 121 because it repeats a digit. The other windows give all six orders!</p><p>0:31 · Eight digits would give exactly six windows. Every window would have to count.</p><p>0:38 · Then each new digit must replace the one that left. The same orders start repeating.</p><p>0:46 · So nine is best. We know the shortest lengths for up to six symbols.</p><p>0:52 · For seven symbols, six lengths remain possible. Which is the shortest that works?</p></details>

@@ -138,13 +138,21 @@
     if (h.note) box.appendChild(el('div', { class: 'note', text: h.note }));
     return box;
   }
-  function slotCard(s) {
+  function slotCard(s, guided) {
     var on = !!s.href;
     var body = el('div', { class: 'body' }, [el('span', { class: 'k', text: SLOT_NAME[s.kind] }), el('h3', { text: s.title }), el('p', { text: s.meta })]);
-    (s.also || []).forEach(function (a) { body.appendChild(link(a.href, { class: 'also' }, ['Also: ' + a.title])); });
-    if (on) body.appendChild(link(s.href, { class: 'go' }, [CTA[s.kind]]));
+    const more = s.also || [];
+    if (guided && more.length) {
+      const section = el('details', {class:'more-links'}, [el('summary', {text: (s.kind === 'paper' ? 'Related sources' : 'Project links') + ' (' + more.length + ')'})]);
+      more.forEach(a => section.append(link(a.href,{class:'also'},[a.title])));
+      body.append(section);
+    } else {
+      more.forEach(function (a) { body.appendChild(link(a.href, { class: 'also' }, ['Also: ' + a.title])); });
+    }
+    const action = guided ? {lean:'Open Lean project',paper:'Open original paper',explained:'Read it explained'}[s.kind] : CTA[s.kind];
+    if (on) body.appendChild(link(s.href, { class: 'go', 'aria-label': action + ' · ' + s.title }, [action]));
     return el('article', { class: 'slot ' + (on ? 'on' : 'off') }, [
-      el('div', { class: 'art k-' + s.kind }, [svg(s.kind), el('span', { class: 'state', text: STATE_LABEL[s.state] || 'Available' })]),
+      el('div', { class: 'art k-' + s.kind }, [svg(s.kind), el('span', { class: 'state', text: s.badge || STATE_LABEL[s.state] || 'Available' })]),
       body
     ]);
   }
@@ -293,7 +301,8 @@
         el('h2', { text: p.status === 'pending' ? (p.label === 'Announced' ? 'Announcement' : 'Proposed proof') : p.cite.solutions.length > 1 ? 'Solution papers' : 'Solution paper' })
       ].concat(p.cite.solutions.length ? p.cite.solutions.map(citeBlock) : [el('p', { class: 'small', text: 'No complete solution citation is listed for ' + p.id + '.' })]));
     } else {
-      panel = p.slots.some(s=>s.href) ? el('div', { class: 'slots' }, p.slots.filter(s=>s.href).map(slotCard))
+      const guided = p.slots.some(s => s.guide);
+      panel = p.slots.some(s=>s.href) ? el('div', { class: guided ? 'slots with-guide' : 'slots' }, p.slots.filter(s=>s.href).map(s=>slotCard(s,guided)))
         : el('p', { class: 'small', text: 'No complete formalisation or solution paper is listed. See the sources above for the current state of the problem.' });
     }
     panel.classList.add('panel');

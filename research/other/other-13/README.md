@@ -12,17 +12,19 @@ Other problems · Extremal set theory
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-13.html) · [Film](https://simonrj.github.io/problems/videos/other-13-problem.mp4) |
 | Original question | [renyi.hu](https://www.renyi.hu/~p_erdos/1960-04.pdf) |
-| External files | [github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean](https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean) |
+| External files | [github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/Sunflower/FixedBase.lean#L41](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/Sunflower/FixedBase.lean#L41) |
 | Solution film | [Watch the solution](https://simonrj.github.io/problems/videos/other-13-solution.mp4) |
+| Research source | [An exponential bound for sunflowers](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf) |
+| Explained paper | [When sets must share a core](https://simonrj.github.io/read/other-13.html) |
 
 ## Status
 
 For any fixed number of petals, an exponential number of sets suffices. OpenAI’s November 2026 preprint gives the bound. Its accompanying Lean files cover the fixed-base theorem for sets of equal size.
 
-The Lean files cover the fixed-petal exponential bound for equal-size sets.
+OpenAI’s Lean proof gives an exponential bound for equal-size sets. The paper also estimates how the base depends on the petal count.
 
-Sources: [github.com/openai/math](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/README.md) · [github.com/openai/math](https://github.com/openai/math/blob/main/lean/docs/379.md#sunflowers) · [gilkalai.wordpress.com](https://gilkalai.wordpress.com/2026/12/09/the-sunflower-conjecture-matrix-multiplication-factoring-large-girth-graphs-and-a-million-other-things/) · [github.com/openai/math](https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean)
+Sources: [github.com/openai/math](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/README.md) · [github.com/openai/math](https://github.com/openai/math/blob/main/lean/docs/379.md#sunflowers) · [gilkalai.wordpress.com](https://gilkalai.wordpress.com/2026/12/09/the-sunflower-conjecture-matrix-multiplication-factoring-large-girth-graphs-and-a-million-other-things/) · [github.com/openai/math](https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean) · [github.com/openai/math](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/Sunflower/FixedBase.lean#L41)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.

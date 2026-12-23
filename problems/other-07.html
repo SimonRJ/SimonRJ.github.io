@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
+<link rel="stylesheet" href="/assets/library.css?v=0cd0e108e198">
 <script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
 <script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=a9086d6f25b8" defer></script>
+<script src="/assets/problems.js?v=aded7920c100" defer></script>
 <script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
 <script src="/assets/welcome.js?v=05d0309b7f10" defer></script>
-<script src="/assets/workspace.js?v=249703213c54" defer></script>
+<script src="/assets/workspace.js?v=57a602b79140" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
 <main id="main" tabindex="-1"><article class="static-record">
 <a href="/problems/">All problems</a>
 <h1>Other-07 · Problems in Latin squares</h1>
-<p>Partial · Lean 4 — No project listed · Partial results</p>
+<p>Partial · Lean 4 — External files · Partial results</p>
 <p>Posed by · Herbert Ryser (1967)</p>
 <p>How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order.</p>
 <p>Catalogue review · 2026-12-20</p>
@@ -52,9 +52,13 @@
 <p>This entry focuses on two linked questions within the wider family of problems about Latin squares.</p>
 <h2>References and resources</h2>
 <p><a href="https://arxiv.org/html/1801.02893v1">H. J. Ryser, Neuere Probleme in der Kombinatorik, Vorträge über Kombinatorik, Oberwolfach (1967), 69–91. English translation in D. Best and I. M. Wanless, What did Ryser Conjecture?, arXiv:1801.02893 (2018).</a></p>
-<p><a href="https://arxiv.org/abs/2310.19779">Transversals missing at most one cell</a> · Richard Montgomery · Theorem 1.2 · sufficiently large orders</p>
+<p><a href="https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172">Cyclic Latin squares</a> · Formal Conjectures proves the even cyclic case has no transversal. The two general conjectures appear as statements with proof gaps.</p>
+<p><a href="https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L60-L96">The two transversal conjectures</a></p>
+<p><a href="https://arxiv.org/abs/2310.19779">A proof of the Ryser-Brualdi-Stein conjecture for large even n</a> · Richard Montgomery · arXiv preprint · 2023</p>
+<p><a href="https://arxiv.org/pdf/2310.19779">Full text (PDF)</a></p>
 <p><a href="https://arxiv.org/html/1801.02893v1">Ryser’s question in translation by Best and Wanless</a></p>
 <p><a href="https://arxiv.org/abs/2609.11006">Counting near-transversals by Tang and Zhao</a></p>
+<p><a href="/read/other-07.html">A transversal one cell short</a> · How switching and absorption leave just one row and one column unused</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-07-problem.mp4">Problem video</a></p>
 <details><summary>Read the captions</summary><p>0:00 · Write 1, 2 and 3 in a square so that each number appears once in every row.</p><p>0:07 · Each column must contain all three numbers too. That makes this a Latin square.</p><p>0:12 · Pick one cell in each row and column. These three all show the same number.</p><p>0:19 · Try the other diagonal. Every number appears exactly once. This is a full transversal.</p><p>0:26 · Ryser asked whether every Latin square of odd size has a full transversal.</p><p>0:32 · Even sizes can fail. In this two-by-two square, both ways to choose two cells repeat a number.</p><p>0:39 · What if we allow one fewer cell? Here we can choose three cells out of four rows.</p><p>0:46 · One row, one column and one symbol go unused. Brualdi asked whether this always works.</p><p>0:52 · Can we always get all but one, and all of them when the size is odd?</p></details>

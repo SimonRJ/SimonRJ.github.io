@@ -1,0 +1,227 @@
+{
+  "title": "A Proof of the Dittert Conjecture via Boundary Rigidity",
+  "by": "Xinan Dai, Wenhao Deng, Yingdong Shi, Tailin Wu and Yuchen Yang · arXiv preprint · 2026",
+  "href": "https://arxiv.org/abs/2610.10545v1",
+  "intro": "Spread a total of n across a square grid. Could leaving a few cells empty improve the score? Dai and co-authors eliminate that possibility by showing how a supposed best grid with zeros would contradict the conditions for a maximum.",
+  "scope": "Follow the two-zero reduction and test which transfers increase the matrix score.",
+  "gloss": [
+    [
+      "A",
+      "A square matrix of nonnegative entries with total n.",
+      "s1-1"
+    ],
+    [
+      "r_i,c_j",
+      "The sum of row i and the sum of column j.",
+      "s1-1"
+    ],
+    [
+      "R,C",
+      "Products of all row sums and all column sums respectively.",
+      "s1-1"
+    ],
+    [
+      "\\operatorname{per} A",
+      "Sum of the products along all choices of one entry per row and per column.",
+      "s1-2"
+    ],
+    [
+      "\\Phi",
+      "The score R + C minus the permanent.",
+      "s1-1"
+    ],
+    [
+      "U_n",
+      "The uniform matrix, with every entry equal to 1/n.",
+      "s1-3"
+    ],
+    [
+      "m",
+      "Number of remaining rows after two are singled out.",
+      "s3-2"
+    ],
+    [
+      "Z_{ij}",
+      "Gain per unit moved from a positive entry to an empty cell at a candidate maximum.",
+      "s2-3"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "The target",
+      "summary": "The score rewards balanced row and column sums but subtracts a permanent. Reducing that penalty could, in principle, compensate for unbalanced sums.",
+      "ref": "§1 · Conjecture 1.1 and Theorem 1.2",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "Distribute a total of $n$ among the $n^2$ cells of $A$, using nonnegative entries. Let $r_i$ and $c_j$ denote the row and column sums. Define $$\\Phi(A)=\\prod_i r_i+\\prod_j c_j-\\operatorname{per} A.$$",
+          "head": "Three competing terms",
+          "say": "The row sums average one. Their product is therefore at most one by the arithmetic–geometric mean inequality. So is the product of the column sums. A large score also needs a small permanent.",
+          "why": "The two products are easy to bound separately. The challenge is to control what happens to the third term when they change."
+        },
+        {
+          "kind": "Example",
+          "text": "The permanent adds one product for each permutation of the columns. For two rows this gives $\\operatorname{per}\\left(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\right)=ad+bc$.",
+          "head": "Choose one cell per row and column",
+          "say": "Selecting the upper left forces the lower right. Selecting the upper right forces the lower left. The permanent adds both products with a plus sign. Try varying the entries below, keeping the total fixed.",
+          "why": "An empty cell can remove whole products from the sum.",
+          "viz": true
+        },
+        {
+          "kind": "Result",
+          "text": "At $U_n$ every row and column sums to one. Each of the $n!$ products equals $1/n^n$, so $$\\Phi(U_n)=2-\\frac{n!}{n^n}.$$ Theorem 1.2 gives this as the unique maximum for $n\\ge 2$.",
+          "head": "A benchmark in every dimension",
+          "say": "For a 2 by 2 grid the value is 2 minus 2/4, or 1.5. In a 3 by 3 grid it is 2 minus 6/27. Evaluating this candidate proves that the score can reach the stated value.",
+          "why": "The rest of the argument must exclude any other matrix that ties or beats it."
+        }
+      ]
+    },
+    {
+      "title": "Test a transfer",
+      "summary": "Every matrix that gives the maximum must pass a local test. Moving a tiny amount between two cells cannot improve the score.",
+      "ref": "§2 · Theorems 2.2–2.3 and Corollary 2.4",
+      "parts": [
+        {
+          "kind": "Reduction",
+          "text": "The feasible set is closed and bounded, and the score is continuous. A maximum exists. Hwang’s theorem identifies every maximiser with all entries positive as $U_n$.",
+          "head": "Why empty cells are decisive",
+          "say": "Every entry lies between zero and n. A sequence of increasingly good matrices has a convergent subsequence whose limit is still allowed. The score at that limit gives the best value.",
+          "why": "Hwang already deals with the interior. The boundary consists of matrices with at least one zero."
+        },
+        {
+          "kind": "Proof step",
+          "text": "Write $G_{ij}=\\partial\\Phi/\\partial a_{ij}$. Moving a small amount from a positive cell $u$ to another cell $v$ changes the score at initial rate $G_v-G_u$.",
+          "head": "Compare slopes at two cells",
+          "say": "Increasing one entry and decreasing another by the same amount preserves the total. When both are positive, we can test both directions. Neither can have a positive initial rate at a maximum, so the rates must be equal.",
+          "why": "All positive entries must have one common derivative, say $\\lambda$."
+        },
+        {
+          "kind": "Proof step",
+          "text": "All positive cells must have the same derivative $\\lambda$. An empty cell can receive mass but cannot give it away. Its excess derivative $Z_{ij}=G_{ij}-\\lambda$ must satisfy $Z_{ij}\\le0$.",
+          "head": "Only one direction is legal",
+          "say": "If a zero cell offered more gain than the loss at a positive cell, moving a sufficiently small amount into it would improve the score. Try moving mass into a zero in the two-row example.",
+          "why": "Finding even one positive excess derivative rules out a candidate. Passing this test by itself does not prove a maximum.",
+          "viz": true
+        },
+        {
+          "kind": "Reduction",
+          "text": "The Cheon–Wanless restriction on zero patterns forces any boundary maximiser to have two zeros in distinct rows and distinct columns.",
+          "head": "Separate the two gaps",
+          "say": "Suppose no such pair exists. Pick two zeros sharing a row but lying in different columns. Every other zero must then share that row to meet both. The same reasoning works with rows and columns exchanged. Even a lone zero is a rectangle.",
+          "why": "Cheon and Wanless exclude a zero set consisting of a single rectangular block. Relabelling now puts two independent zeros at positions (1,1) and (2,2)."
+        }
+      ]
+    },
+    {
+      "title": "Seven entries to track",
+      "summary": "For n at least five, the authors reduce a large matrix to one repeated pattern. The many interchangeable rows and columns become a single integer m.",
+      "ref": "§6 · Proposition 6.1, equations D56.1–D56.5",
+      "parts": [
+        {
+          "kind": "Proof step",
+          "text": "For orders $n\\ge5$, hold those two zeros fixed. Mixing a boundary candidate with a matrix positive everywhere else approximates its score arbitrarily closely while filling any extra zeros.",
+          "head": "Approximation is only the first step",
+          "say": "Give the original matrix weight $1-\\varepsilon$ and the second matrix weight $\\varepsilon$, with $0\\lt\\varepsilon\\lt1$. The two designated zeros stay empty. Every other cell becomes positive. Letting the weight shrink recovers the limiting score.",
+          "why": "Continuity gives a supremum on this set of matrices. The next step needs a separate argument that the supremum is attained in the required form."
+        },
+        {
+          "kind": "Reduction",
+          "text": "The paper invokes an averaging lemma to obtain a maximiser of the block form $$\\begin{pmatrix}0&a&b\\\\c&0&d\\\\e&f&g\\end{pmatrix}.$$ The last row and column represent $m=n-2$ copies each. All seven letters are positive.",
+          "head": "Read the diagram as blocks",
+          "say": "For n equal to five, the b in the first row means three identical cells. The g in the bottom right represents nine cells. The top two rows have sums $a+mb$ and $c+md$. Each later row has sum $e+f+mg$.",
+          "why": "The averaging lemma invoked here does essential work. Ordinary symmetry alone would not imply the existence of a symmetric maximiser."
+        },
+        {
+          "kind": "Counting",
+          "text": "Group permanent terms by whether the first two rows use both, one or neither of the first two columns. Their respective contributions, divided by $m!$, are $$acg^m,\\quad m(ade+bcf)g^{m-1},$$ $$m(m-1)bdefg^{m-2}.$$",
+          "head": "Where the multiplicities come from",
+          "say": "Using both forces a and c. Using neither gives m choices for the column of b and then m minus one for d. The later rows must supply e and f. In every case the m remaining columns can be assigned to the m identical later rows in $m!$ ways.",
+          "why": "An expression with three groups replaces an explicit list of $n!$ products."
+        },
+        {
+          "kind": "Proof step",
+          "text": "Write the pairs $(a,c)$, $(b,d)$ and $(e,f)$ as their means $x,y,w$ plus and minus deviations $\\xi,\\eta,\\zeta$ respectively.",
+          "head": "Change a difference while keeping a sum",
+          "say": "For example, $b=y+\\eta$ and $d=y-\\eta$. A small increase of one and equal decrease of the other changes m cells on each side. Their total stays fixed. Positivity requires $|\\eta|\\lt y$ and $|\\zeta|\\lt w$.",
+          "why": "The derivatives in all three deviation directions must vanish at an interior choice of the seven positive parameters."
+        }
+      ]
+    },
+    {
+      "title": "The contradiction",
+      "summary": "A sum of two slopes rules out many candidates immediately. In the remaining case, stationarity forces the deviations to be larger than positive entries allow.",
+      "ref": "§6 · D56.5–D56.14 and Appendix F",
+      "parts": [
+        {
+          "kind": "Formula",
+          "text": "Set $p=\\eta\\zeta$. The two missing entries satisfy $$Z_{11}+Z_{22}=2m!g^{m-1}(gx-2mp).$$",
+          "head": "Cancel the easy derivatives",
+          "say": "Subtract the derivatives at (1,2) and (2,1) from those at (1,1) and (2,2). Every affected row and column occurs once on each side. Only permanent derivatives remain. For each one, delete its row and column and take the permanent of the smaller matrix.",
+          "why": "The factor outside the brackets is positive. To keep the sum nonpositive we need $p\\ge gx/(2m)\\gt0$."
+        },
+        {
+          "kind": "Proof step",
+          "text": "Eliminating $\\xi$ by stationarity leaves a change in score of the form $$-\\alpha\\eta^2+2\\beta\\eta\\zeta-\\delta\\zeta^2-N\\eta^2\\zeta^2.$$ Its two derivative equations imply $\\alpha\\eta^2=\\delta\\zeta^2$.",
+          "head": "Make the coupled terms disappear",
+          "say": "Multiply the derivative with respect to $\\eta$ by $\\eta$, and the other derivative by $\\zeta$. Both products are zero. Subtract them and the mixed terms cancel. The paper justifies positive $\\alpha$ and $\\delta$ in this branch using curvature and its coefficient bounds.",
+          "why": "The relation fixes the ratio of the two deviations. The paper defines the coefficients in D56.3–D56.6."
+        },
+        {
+          "kind": "Bound",
+          "text": "Since $p\\gt0$, the deviations have the same sign. Their ratio and $|\\eta|\\lt y$ give $$p=\\eta^2\\sqrt{\\alpha/\\delta}\\lt y^2\\sqrt{\\alpha/\\delta}.$$",
+          "head": "An upper limit from the cells",
+          "say": "The equality of the two weighted squares gives $\\zeta/\\eta=\\sqrt{\\alpha/\\delta}$. Replacing $\\eta^2$ by $y^2$ increases the product strictly because both b and d must stay positive.",
+          "why": "A lower bound reaching this threshold will contradict the assumption of maximality."
+        },
+        {
+          "kind": "Proof step",
+          "text": "Take $w\\ge y$ by transposing if necessary. With $S=m(m+1)m!g^{m-2}$, equations D56.9–D56.12 give $$p\\ge\\frac{\\sqrt{\\alpha\\delta}}{S},\\qquad \\delta\\ge Sy^2.$$",
+          "head": "A lower limit from the slopes",
+          "say": "The first estimate uses stationarity together with the two missing-cell inequalities. The second requires the lengthy coefficient comparison in §6. The authors scale y to one, expand in nonnegative variables and bound the potentially negative contributions for every $m\\ge3$.",
+          "why": "These estimates are the technical core of the argument. Appendix F illustrates the algebra for the smallest multiplicities."
+        },
+        {
+          "kind": "Conclusion",
+          "text": "Combining the estimates gives $$p\\ge\\frac{\\delta}{S}\\sqrt{\\alpha/\\delta}\\ge y^2\\sqrt{\\alpha/\\delta}.$$ This contradicts the strict upper limit.",
+          "head": "The two intervals never overlap",
+          "say": "The empty cells would have to be unattractive enough to prevent any improving transfer. Achieving that would force at least one of the seven supposed positive entries down to zero or below.",
+          "why": "The reduced candidate cannot exist. The averaging reduction therefore rules out boundary maximisers for every $n\\ge5$."
+        }
+      ]
+    },
+    {
+      "title": "The smaller sizes",
+      "summary": "The coefficient argument assumes at least three repeated rows. Order four needs its own calculation, and earlier results cover two and three.",
+      "ref": "§§5 and 7 · Appendices D and E",
+      "parts": [
+        {
+          "kind": "Case",
+          "text": "At $n=4$, the paper classifies 23 candidate zero patterns up to relabelling rows and columns and transposing.",
+          "head": "A finite list of shapes",
+          "say": "Sixteen cells give $2^{16}$ possible masks of empty cells. The paper filters them using structural restrictions and groups equivalent masks. Each surviving shape still permits infinitely many choices of positive entries.",
+          "why": "Counting the patterns clarifies the cases. The values inside each pattern require algebraic control."
+        },
+        {
+          "kind": "Certificate",
+          "text": "The order-four argument uses a separate polynomial bound. Appendix E gives 77 coefficients in the Bernstein basis on a rescaled rectangle.",
+          "head": "Check signs exactly",
+          "say": "A Bernstein basis function on the unit interval is a positive multiple of $t^i(1-t)^{d-i}$. Every such function is nonnegative there. The rectangle uses products of two of them. Degrees ten and six give eleven times seven coefficients.",
+          "why": "The printed coefficients are all nonnegative and only the first is zero. The paper uses the domain restrictions to obtain the needed strict inequality."
+        },
+        {
+          "kind": "Result",
+          "text": "Propositions 5.1 and 6.1 exclude all remaining boundary cases. Sinkhorn’s result at $n=2$ and Hwang’s at $n=3$ complete the range.",
+          "head": "Return to the uniform matrix",
+          "say": "For the larger sizes, the surviving maximum is positive in every cell. Hwang’s positive-matrix result now identifies it as $U_n$. The independent arguments for sizes 7 through 15 in §§3–4 are additional checks.",
+          "why": "The linked Lean development follows a separate proof. It should not be read as a formal verification of each calculation in this preprint."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "Full text (PDF)",
+      "https://arxiv.org/pdf/2610.10545v1"
+    ]
+  ]
+}

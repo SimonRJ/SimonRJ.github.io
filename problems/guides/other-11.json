@@ -1,0 +1,166 @@
+{
+  "title": "Constraint Satisfaction Programming for the No-three-in-line Problem",
+  "by": "Thomas Prellberg · arXiv preprint · February 2026",
+  "href": "https://arxiv.org/abs/2602.07751",
+  "intro": "How can we check 120 dots on a grid without trusting the program that found them? Prellberg lists enough coordinates to reconstruct a witness, proving the sharp bound for each size through 60.",
+  "scope": "Expand the 30 seeds in Table 1 and check every triple on the 60 × 60 grid.",
+  "gloss": [
+    [
+      "G_n",
+      "Square grid of lattice points, numbered from 0 on both axes",
+      "s1-1"
+    ],
+    [
+      "D(n)",
+      "Largest legal number of occupied points",
+      "s1-2"
+    ],
+    [
+      "x_{ij}",
+      "1 when the site (i, j) is occupied, 0 otherwise",
+      "s2-1"
+    ],
+    [
+      "F_n",
+      "Configurations meeting the upper bound",
+      "s2-3"
+    ],
+    [
+      "\\rho",
+      "Quarter-turn about the grid centre",
+      "s3-1"
+    ],
+    [
+      "O(i,j)",
+      "Points activated by one representative",
+      "s3-2"
+    ],
+    [
+      "y_{ij}",
+      "Binary choice for an entire orbit",
+      "s3-2"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "An exact target",
+      "summary": "Bounding the answer first changes the task. One valid placement at that bound settles a grid size.",
+      "ref": "§§1 and 2.1",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "On the $n\\times n$ grid $G_n=\\{0,\\ldots,n-1\\}^2$, a placement is legal when no line contains three occupied points.",
+          "head": "Any slope counts",
+          "say": "The points $(0,0),(2,1),(4,2)$ lie on the line $y=x/2$. A test limited to rows, columns and the two main diagonal directions would miss them.",
+          "why": "The geometry dictates which groups of points must be checked."
+        },
+        {
+          "kind": "Proof step",
+          "text": "Each of the $n$ horizontal rows can hold at most two points, so $D(n)\\le 2n$.",
+          "head": "Where does the upper bound come from?",
+          "say": "For a grid with 60 rows, even an ideal placement can use only 120 points out of 3,600. The same argument works vertically.",
+          "why": "This bound applies to every placement, regardless of symmetry."
+        },
+        {
+          "kind": "Observation",
+          "text": "Attaining $2n$ forces every row and every column to contain exactly two points.",
+          "head": "A missing point cannot be made up",
+          "say": "If even one row contains only one point, filling every other row to capacity gives $1+2(n-1)=2n-1$.",
+          "why": "Instead of comparing many different totals, the search can ask a single yes-or-no question about full rows."
+        }
+      ]
+    },
+    {
+      "title": "Write the constraints",
+      "summary": "The solver chooses switches for the grid sites. An equation for each row and inequalities for the lines describe exactly what a successful choice must do.",
+      "ref": "§2.1 · Equation (1)",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "Give each site $(i,j)$ a binary variable $x_{ij}$. A full row at height $j$ satisfies $$\\sum_{i=0}^{n-1}x_{ij}=2.$$",
+          "head": "A row becomes a sum",
+          "say": "On a row with five sites the pattern $1,0,1,0,0$ has sum 2. The solver may use any two sites until another requirement rules some out.",
+          "why": "As soon as two sites in a row are selected, all the other sites in that row are forced off."
+        },
+        {
+          "kind": "Formula",
+          "text": "For every line $\\ell$ passing through at least three grid sites impose $$\\sum_{(i,j)\\in\\ell\\cap G_n}x_{ij}\\le2.$$",
+          "head": "One test covers many triples",
+          "say": "A line through five sites contains ten different triples. Limiting its total to two rules all ten out simultaneously. Lines through only two grid sites are harmless.",
+          "why": "The constraints include every direction capable of producing a triple."
+        },
+        {
+          "kind": "Proof step",
+          "text": "Solutions of the two sets of constraints form $F_n$. Any member certifies $D(n)=2n$.",
+          "head": "Check both implications",
+          "say": "The row equations guarantee the total. The line inequalities ensure legality. Conversely, every legal placement of that size passes both tests.",
+          "why": "The solver can stop at its first success. There is no need to enumerate every solution."
+        }
+      ]
+    },
+    {
+      "title": "Select whole orbits",
+      "summary": "Prellberg narrows the search by making groups of rotated sites share one switch. The original constraints still check the expanded configuration.",
+      "ref": "§3 · Equation (2)",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "For even $n$, the rotation $\\rho(i,j)=(j,n-1-i)$ generates groups of four sites.",
+          "head": "Reconstruct one group",
+          "say": "For $n=60$, the seed $(0,20)$ gives $(20,59)$, then $(59,39)$, then $(39,0)$. Turning once more restores the seed.",
+          "why": "No site lies exactly at the centre when the side length is even. There are $3600/4=900$ groups."
+        },
+        {
+          "kind": "Formula",
+          "text": "Write $y_{ij}$ for a group switch. Its coefficient on a line $\\ell$ is $|\\ell\\cap O(i,j)|$.",
+          "head": "One switch can contribute twice",
+          "say": "If two members of a group lie on the same line, activating it uses both available places there. Counting just one would allow a third point.",
+          "why": "Counting incidences preserves the original line condition after grouping."
+        },
+        {
+          "kind": "Proof step",
+          "text": "For odd $n$ the construction leaves the anti-diagonal empty, uses one half-turn pair on the main diagonal and selects $(n-1)/2$ groups of four elsewhere.",
+          "head": "Why the odd sizes differ",
+          "say": "For $n=47$ the goal is 94. Groups of four alone cannot reach it. The diagonal pair gives $23\\times4+2=94$.",
+          "why": "These symmetry restrictions are a search strategy. Failure within the restricted family would leave the general case undecided."
+        }
+      ]
+    },
+    {
+      "title": "Check a witness",
+      "summary": "The paper includes reproducible coordinates. The calculation below verifies the largest example in Table 1 by a different test from the solver’s.",
+      "ref": "§2.2 · Theorem 1 and Table 1 · §4",
+      "parts": [
+        {
+          "kind": "Example",
+          "text": "For $n=60$, the 30 seeds in Table 1 yield $120$ distinct points under quarter-turns.",
+          "head": "Build the published configuration",
+          "say": "Move the slider to add or remove groups of four. Gold dots mark the last group added. At 30 groups, check the total, the row counts and the line test together.",
+          "why": "This demonstration uses Prellberg’s listed coordinates, so it can test the result without repeating the search.",
+          "viz": true
+        },
+        {
+          "kind": "Proof step",
+          "text": "For any triple $A,B,C$, test whether $$(B_x-A_x)(C_y-A_y)=(B_y-A_y)(C_x-A_x).$$",
+          "head": "An integer test for a straight line",
+          "say": "Equal cross-products mean that the triangle has zero area. The test also works for vertical lines. At 120 points there are $120\\times119\\times118/6=280840$ triples, and none has zero area.",
+          "why": "Integer arithmetic avoids rounding errors from calculating slopes.",
+          "viz": true
+        },
+        {
+          "kind": "Result",
+          "text": "Earlier examples cover sizes $2$ through $46$ and sizes $48,50,52$. Table 1 fills the eleven remaining gaps through $60$.",
+          "head": "Putting the cases together",
+          "say": "The new sizes in the table are 47, 49, 51 and every size from 53 through 60. The upper bound is the same for all of them.",
+          "why": "Together these witnesses prove Theorem 1. Later constructions extend the range, but a proof for arbitrary grid sizes remains open."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "Full text (PDF)",
+      "https://arxiv.org/pdf/2602.07751"
+    ]
+  ]
+}

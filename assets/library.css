@@ -196,3 +196,28 @@ body[data-view=detail] #main{max-width:946px;margin-inline:auto;overflow-wrap:an
  #main{padding:0}.shell{max-width:100%;display:block}body{background:white}
  .panel{animation:none}.problem-box{overflow:visible}.hero,.problem-box,.slots,.ref{break-inside:avoid}
 }
+
+/* The three primary actions stay together, even when a bibliography is long. */
+.with-guide {container-type:inline-size;grid-template-columns:repeat(3,minmax(0,1fr))}
+.with-guide .slot {position:relative;overflow-wrap:anywhere}
+.with-guide .slot .body {padding:clamp(14px,2cqw,21px);gap:12px}
+.with-guide .slot .body .k {font-size:11px;letter-spacing:.075em;color:var(--muted)}
+.with-guide .body h3 {font:400 clamp(21px,2.6cqw,26px)/1.17 var(--serif);letter-spacing:-.025em}
+.with-guide .body p {line-height:1.55;color:var(--ink2)}
+.with-guide .slot .art {height:70px;padding:0 15px}
+.with-guide .slot .art .state {top:50%;transform:translateY(-50%);color:var(--ink)}
+.with-guide .slot .go {text-align:center;padding:8px;border-radius:7px}
+.with-guide .go:after {content:"";position:absolute;inset:0}
+.with-guide .go:focus-visible:after {outline:3px solid var(--accent);outline-offset:-4px;border-radius:10px}
+.with-guide .more-links {position:relative;z-index:1;font-size:13px;line-height:1.5}
+.with-guide summary {color:var(--accent);font-weight:600;cursor:pointer;padding:8px 0}
+.with-guide .also {display:block;padding:9px 0;border-top:1px solid var(--line);font-weight:500}
+@media (max-width:710px), (min-width:961px) and (max-width:1119px){
+ .with-guide {grid-template-columns:1fr}
+ .with-guide .slot .art {height:55px}
+ .with-guide .slot .art svg {height:34px;width:34px}
+}
+.with-guide .more-links summary {list-style:none;display:flex;align-items:center;gap:9px}
+.with-guide .more-links summary::-webkit-details-marker {display:none}
+.with-guide .more-links summary:before {content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+.with-guide .more-links[open] summary:before {transform:translateY(-1px) rotate(45deg)}

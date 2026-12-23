@@ -1,0 +1,194 @@
+{
+  "title": "A new transfer-matrix algorithm for exact enumerations: self-avoiding walks on the square lattice",
+  "by": "Iwan Jensen · arXiv preprint · 2013",
+  "href": "https://arxiv.org/abs/1309.6709",
+  "intro": "How can you count walks without storing their whole history? Jensen records which pieces still have to meet. This makes it cheaper to discard impossible completions and gives exact counts through 79 steps.",
+  "scope": "Compare two ways of joining a cut path and see which fits a remaining step budget.",
+  "gloss": [
+    [
+      "c_n",
+      "Number of self-avoiding walks of length n from the origin",
+      "s5-3"
+    ],
+    [
+      "W,L",
+      "Width and length of a bounding rectangle, in unit cells",
+      "s1-2"
+    ],
+    [
+      "S",
+      "State at a moving cut through the rectangle",
+      "s3-3"
+    ],
+    [
+      "G_S(x)",
+      "Polynomial recording the counts by length in state S",
+      "s3-3"
+    ],
+    [
+      "N",
+      "Largest length being counted",
+      "s1-3"
+    ],
+    [
+      "\\mu",
+      "Connective constant, the exponential growth factor",
+      "s5-3"
+    ],
+    [
+      "\\gamma",
+      "Exponent in the predicted law for the counts",
+      "s5-3"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "A box for every walk",
+      "summary": "The infinite lattice can be replaced by a finite collection of rectangles when the length of the walk has a limit.",
+      "ref": "§2 · Finite-lattice method",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "A square-lattice walk starts at the origin, takes unit steps along grid edges and never visits a vertex twice.",
+          "head": "What counts as a different walk?",
+          "say": "A single step has four choices. Each gives three possible second steps, since immediately going back would revisit the start. That gives $c_2=12$ when different directions count separately.",
+          "why": "A drawing inside a box must ultimately account for the step sequences counted from a fixed starting point."
+        },
+        {
+          "kind": "Proof step",
+          "text": "A walk spanning a rectangle of $W$ by $L$ cells needs at least $W+L$ steps.",
+          "head": "Both distances cost steps",
+          "say": "Reaching both vertical sides takes at least $L$ horizontal steps. Reaching both horizontal sides takes at least $W$ vertical steps. A step contributes to just one of these totals.",
+          "why": "A walk of at most 12 steps cannot span a rectangle seven cells wide and six cells high."
+        },
+        {
+          "kind": "Formula",
+          "text": "With $W\\le L$ and a length cut-off $N$, keep only widths $W\\le\\lfloor N/2\\rfloor$ and lengths $L\\le N-W$.",
+          "head": "Use the tightest box",
+          "say": "Every walk has a unique smallest axis-aligned rectangle. Requiring contact with all four sides prevents a walk being counted again inside larger rectangles. Exchanging the axes doubles the contribution when $W\\ne L$.",
+          "why": "At $N=79$, it is enough to consider shorter sides of at most 39 cells."
+        }
+      ]
+    },
+    {
+      "title": "Future connections",
+      "summary": "A line sweeps across each rectangle. The part of the walk to the right has to connect the edges cut by that line into a valid path.",
+      "ref": "§2.1 · Figures 1–3 and Equation (1)",
+      "parts": [
+        {
+          "kind": "Definition",
+          "text": "Read the cut from bottom to top. Record 0 for an empty edge, 1 and 2 for the lower and upper ends of an arc, and 3 for an edge leading to a free endpoint.",
+          "head": "Read the digits like brackets",
+          "say": "In $102$ the middle edge is absent and the other two must connect on the right. The digit 3 identifies a piece that runs to a walk endpoint on the right without coming back to the cut.",
+          "why": "An open walk has two ends, so the cut can have at most two free edges."
+        },
+        {
+          "kind": "Example",
+          "text": "The pattern $1122$ requires nested arcs, while $1212$ requires two separate arcs.",
+          "head": "Why is the matching unique?",
+          "say": "Match each 2 to the latest unmatched 1. Connecting the first 1 to the first 2 in $1122$ would force the remaining two ends to cross that connection.",
+          "why": "This lets a short string describe a connection requirement without listing the future path.",
+          "viz": true
+        },
+        {
+          "kind": "Proof step",
+          "text": "The state also keeps track of contact with the upper and lower borders.",
+          "head": "Two extra yes-or-no questions",
+          "say": "Two partial walks can meet the cut in precisely the same way, but only one may already have touched the bottom. Their remaining requirements then differ.",
+          "why": "Jensen can combine counts only when the information needed to finish the walk agrees."
+        }
+      ]
+    },
+    {
+      "title": "Move one vertex",
+      "summary": "Each update adds one lattice vertex. Only the edges beside the bend in the cut can change their occupied or empty status.",
+      "ref": "§2.1 · Figures 3–6",
+      "parts": [
+        {
+          "kind": "Proof step",
+          "text": "A vertex can be unused, be an endpoint, or connect two edges. If two occupied edges enter the bend, the local pair must be $12$.",
+          "head": "Why can’t we join any two ends?",
+          "say": "Each incoming edge needs a partner specified by the state. The pair $21$ already owes two connections elsewhere. Joining it would break both promises. The pair $12$ can finish the required arc here.",
+          "why": "The local degree restriction prevents branches. The connectivity rules ensure that the result is one open walk."
+        },
+        {
+          "kind": "Example",
+          "text": "Inserting a new pair inside the arc $1002$ can change the pattern to $1212$.",
+          "head": "Look at the two middle positions",
+          "say": "The new edges are already joined on the processed side. The future connections now go from the bottom edge to the second, and from the third to the top. Trace all three links and the original outer ends still communicate.",
+          "why": "The update changes the future matching without changing the connectivity that the previous state required."
+        },
+        {
+          "kind": "Formula",
+          "text": "Adding $k$ occupied edges in a move from $S$ to $S'$ gives $$G_{S'}(x)\\gets G_{S'}(x)+x^kG_S(x).$$",
+          "head": "Store a count at each length",
+          "say": "Suppose three partial paths have length 7 and two have length 9. Their polynomial is $3x^7+2x^9$. Adding two edges shifts the contribution to $3x^9+2x^{11}$.",
+          "why": "Different ways to reach the same state add their counts. This avoids storing a separate drawing of every partial walk."
+        }
+      ]
+    },
+    {
+      "title": "Prune the search",
+      "summary": "Jensen uses the specified future connections to count the steps that are still unavoidable.",
+      "ref": "§§2.2–2.3 · Table 1",
+      "parts": [
+        {
+          "kind": "Formula",
+          "text": "An arc joining positions $i\\lt j$ at nesting level $\\ell$ costs at least $j-i+2\\ell$ extra edges.",
+          "head": "Why do outer arcs cost more?",
+          "say": "The vertical distance is $j-i$. A simple innermost connection can run straight along the next column. An arc enclosing it has to go at least one column farther out and come back. Each extra layer costs two steps.",
+          "why": "With the matching fixed, one can read off these costs from the cut.",
+          "viz": true
+        },
+        {
+          "kind": "Proof step",
+          "text": "Discard a state if $n_{\\rm cur}+n_{\\rm add}\\gt N$.",
+          "head": "An early exit that loses no counted walks",
+          "say": "Here $n_{\\rm cur}$ is the shortest length stored for this state. The extra cost must take account of connecting arcs, reaching required borders and spanning the necessary length. If even the cheapest completion exceeds the cut-off, every longer one will too.",
+          "why": "An underestimate of the cost may waste time. An overestimate could throw away a valid walk."
+        },
+        {
+          "kind": "Result",
+          "text": "In the comparison at 61 steps, CPU time fell from about 138 hours to about 40 hours.",
+          "head": "What did the change save?",
+          "say": "The new count of states is only moderately smaller. A large part of the saving comes from cheaper decisions about which states to discard.",
+          "why": "This is a measured comparison for the implementations in the paper. Speedups depend on the problem size and implementation."
+        }
+      ]
+    },
+    {
+      "title": "Exact counts and estimates",
+      "summary": "The calculation produces integers. The subsequent analysis uses them as evidence about arbitrarily long walks.",
+      "ref": "§3 · Table 2 and §4 · Equation (2)",
+      "parts": [
+        {
+          "kind": "Proof step",
+          "text": "The calculation stores counts modulo $2^{62}$ and $2^{62}-1$, then combines the residues.",
+          "head": "Recover a large integer from small remainders",
+          "say": "As a small example, a number giving remainder 2 modulo 5 and remainder 3 modulo 7 is 17 modulo 35. The Chinese remainder theorem works because the moduli have no common factor greater than one.",
+          "why": "A known bound below the product of the moduli makes the reconstructed count unique."
+        },
+        {
+          "kind": "Result",
+          "text": "Table 2 extends the exact enumeration from 71 to 79 steps. The last count has 35 digits.",
+          "head": "How big is that?",
+          "say": "The table gives $c_{79}$ of about $1.01947\\times10^{34}$. This is a rounded description of a specific integer. The full table provides all of its digits.",
+          "why": "The enumeration reaches well beyond what could be listed one walk at a time."
+        },
+        {
+          "kind": "Limitation",
+          "text": "The predicted law is $c_n\\sim A\\mu^n n^{\\gamma-1}$ with $\\gamma=43/32$.",
+          "head": "Where does 11 over 32 come from?",
+          "say": "Subtracting 1 from $43/32$ gives $11/32$. The exponential factor captures the main growth. The slower power of $n$ is difficult to distinguish from finite-length corrections.",
+          "why": "The series supports the prediction. Establishing the limiting behaviour and finding the exact square-lattice growth constant remain open."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "Full text (PDF)",
+      "https://arxiv.org/pdf/1309.6709"
+    ]
+  ]
+}

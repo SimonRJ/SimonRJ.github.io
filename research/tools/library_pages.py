@@ -49,7 +49,7 @@ def render_record(p):
             out.append('<p>'+link(s['href'],s['title'])+' · '+esc(s['meta'])+'</p>')
             for ref in s.get('also', []):
                 out.append('<p>'+link(ref['href'],ref['title'])+'</p>')
-    if p['leanSupplement']:
+    if p['leanSupplement'] and not any(s['kind']=='lean' and s['href'] for s in p['slots']):
         scope=p['publication'].get('leanScope','External files outside the library’s build checks.')
         out.append('<p>'+link(p['leanSupplement'],'Supplementary Lean files')+' · '+esc(scope)+'</p>')
     out.append('<h2 id="video">Films</h2>')

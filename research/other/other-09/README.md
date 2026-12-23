@@ -11,18 +11,20 @@ Other problems · Permutations and words
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-09.html) · [Film](https://simonrj.github.io/problems/videos/other-09-problem.mp4) |
 | Original question | [arxiv.org](https://arxiv.org/html/1810.08252v4) |
-| External files | [superpermutations.com/b/37](https://superpermutations.com/b/37) |
+| External files | [github.com/jhalfar/superpermutation-almanac-lean/blob/7b7b96dd3c8c9b83cb517e370deaec58cff5b6f6/AlmanacSolution.lean#L9](https://github.com/jhalfar/superpermutation-almanac-lean/blob/7b7b96dd3c8c9b83cb517e370deaec58cff5b6f6/AlmanacSolution.lean#L9) |
+| Research source | [Tackling the Minimal Superpermutation Problem](https://arxiv.org/abs/1408.5108) |
+| Explained paper | [From overlaps to shorter words](https://simonrj.github.io/read/other-09.html) |
 
 ## Status
 
 The shortest word containing every ordering of six symbols has length 872. For seven symbols the Superpermutation Almanac reports bounds of 5,900 and 5,905. The general minimum remains unknown.
 
-The lower-bound check for six symbols covers a single alphabet size.
+Jakub Halfar’s lower bound matches Houston’s construction for six symbols. Seven symbols remain open.
 
 The date refers to the shortest linear word with consecutive occurrences. Earlier problems allowed gaps or used other conventions.
 
-Sources: [arxiv.org](https://arxiv.org/html/1810.08252v4) · [arXiv 1408.5108](https://arxiv.org/abs/1408.5108) · [superpermutations.com](https://superpermutations.com/) · [superpermutations.com](https://superpermutations.com/b/37) · [superpermutations.com](https://superpermutations.com/b/63)
+Sources: [arxiv.org](https://arxiv.org/html/1810.08252v4) · [arXiv 1408.5108](https://arxiv.org/abs/1408.5108) · [superpermutations.com](https://superpermutations.com/) · [superpermutations.com](https://superpermutations.com/b/37) · [superpermutations.com](https://superpermutations.com/b/63) · [github.com/jhalfar/superpermutation-almanac-lean](https://github.com/jhalfar/superpermutation-almanac-lean/blob/7b7b96dd3c8c9b83cb517e370deaec58cff5b6f6/AlmanacSolution.lean#L9)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.

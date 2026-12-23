@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
+<link rel="stylesheet" href="/assets/library.css?v=0cd0e108e198">
 <script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
 <script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=a9086d6f25b8" defer></script>
+<script src="/assets/problems.js?v=aded7920c100" defer></script>
 <script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
 <script src="/assets/welcome.js?v=05d0309b7f10" defer></script>
-<script src="/assets/workspace.js?v=249703213c54" defer></script>
+<script src="/assets/workspace.js?v=57a602b79140" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
 <main id="main" tabindex="-1"><article class="static-record">
 <a href="/problems/">All problems</a>
 <h1>Other-16 · Dedekind numbers</h1>
-<p>Open · Lean 4 — No project listed · Partial results</p>
+<p>Open · Lean 4 — External files · Partial results</p>
 <p>Early work · Richard Dedekind (1897)</p>
 <p>The ninth Dedekind number was computed independently by two teams in 2023. For ten variables there are estimates and exact congruences, but the full integer remains unknown.</p>
 <p>Catalogue review · 2026-12-20</p>
@@ -51,10 +51,14 @@
 <p>A 2026 preprint by Fihman, Van Hirtum and Plessl estimates $M(10)$ at about $8.93\times10^{78}$. A separate preprint by Pawelski, A. Szepietowski and B. Szepietowski gives the exact constraint $M(10)\equiv 106\pmod{210}$.</p>
 <h2>References and resources</h2>
 <p><a href="https://doi.org/10.1007/978-3-663-07224-9_1">R. Dedekind, Über Zerlegungen von Zahlen durch ihre grössten gemeinsamen Theiler, Fest-Schrift der Herzoglichen Technischen Hochschule Carolo-Wilhelmina (1897), 1–40.</a></p>
-<p><a href="https://doi.org/10.1145/3674147">A Computation of the Ninth Dedekind Number Using FPGA Supercomputing</a> · Lennart Van Hirtum and co-authors · ACM Transactions on Reconfigurable Technology and Systems (2024)</p>
+<p><a href="https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L228">Two ways to count</a> · Formal Conjectures proves the equivalence of monotone functions and antichains for counting. It does not compute M(10).</p>
+<p><a href="https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L84-L105">Small cases through M(3)</a></p>
+<p><a href="https://doi.org/10.1145/3674147">A Computation of the Ninth Dedekind Number Using FPGA Supercomputing</a> · Lennart Van Hirtum, Patrick De Causmaecker, Jens Goemaere, Tobias Kenter, Heinrich Riebler, Michael Lass and Christian Plessl · ACM Transactions on Reconfigurable Technology and Systems · 2024</p>
+<p><a href="https://arxiv.org/pdf/2304.03039">Author version · numbering in the guide</a></p>
 <p><a href="https://arxiv.org/abs/2304.00895">Independent matrix calculation by Christian Jäkel</a></p>
 <p><a href="https://arxiv.org/abs/2607.08446">Estimates for ten to fifteen variables</a></p>
 <p><a href="https://arxiv.org/abs/2611.13887">Exact residues for the next three numbers</a></p>
+<p><a href="/read/other-16.html">Counting monotone functions</a> · Build the four-variable count of 168 and see how the same method reaches nine.</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-16-problem.mp4">Problem video</a></p>
 <details><summary>Read the captions</summary><p>0:00 · Start with two numbers, 1 and 2. Here are all four subsets, including the empty set.</p><p>0:07 · Choose some of the sets. The rule is that no chosen set can contain another one.</p><p>0:13 · You can choose the two sets in the middle together. A selection like this is an antichain.</p><p>0:18 · Choosing nothing counts. You can also choose any one of the four sets on its own.</p><p>0:25 · Add the one allowed pair. That makes six antichains, the second Dedekind number.</p><p>0:33 · With three numbers there are eight subsets. The gold dots show all twenty antichains.</p><p>0:41 · With nine numbers, even writing down the answer takes forty-two digits.</p><p>0:46 · With ten, there are 252 sets of size five. You can choose or skip each one freely.</p><p>0:52 · That alone gives two to the power 252 choices. How many are there when all sizes are allowed?</p></details>

@@ -80,6 +80,30 @@ class Document(HTMLParser):
             self.text += " " + data
 
 
+def check_guide(p, urls):
+    """Check that all three tiles and every interactive step belong to the same record."""
+    pid, slug = p['id'], p['id'].lower()
+    slots = p['slots']
+    check([s['kind'] for s in slots] == ['lean','paper','explained'], pid + ': wrong research tiles')
+    lean, source, reader = slots
+    check(lean['href'] == p['leanSupplement'] and lean['href'].startswith('https://'),
+          pid + ': missing external Lean source')
+    check(lean['meta'] == p['publication']['leanScope'], pid + ': inconsistent scope')
+    check(reader['href'] == 'read/'+slug+'.html', pid + ': wrong reading copy')
+    check(ORIGIN + '/' + reader['href'] in urls, pid + ': guide missing from sitemap')
+    guide = json.loads((ROOT/'problems/guides'/(slug+'.json')).read_text(encoding='utf-8'))
+    check(source['href'] == guide['href'] and source['title'] == guide['title'],
+          pid + ': source and guide cover different papers')
+    html = (ROOT/reader['href']).read_text(encoding='utf-8')
+    config = json.loads(html.split('<script id="paper-data" type="application/json">',1)[1].split('</script>',1)[0])
+    ids = re.findall(r' data-r="([^"]+)"',html)
+    check(config['id']==slug and ids==list(config['x']), pid + ': missing explanation')
+    check(all(item[2] in ids for item in config['glossary']), pid + ': glossary link')
+    check(any(item.get('viz') for item in config['x'].values()), pid + ': no interactive example')
+    check('papers/'+slug+'-demo.js?' in html and (ROOT/'assets/papers'/(slug+'-demo.js')).is_file(),
+          pid + ': missing demo script')
+
+
 def static_checks(problems, projects):
     with (ROOT / "problems/register.csv").open(encoding="utf-8", newline="") as f:
         register = list(csv.DictReader(f))
@@ -112,12 +136,20 @@ def static_checks(problems, projects):
         check(bool(links) == (status != "none"), f"{pid}: Lean status and links disagree")
         if pid in projects:
             check(status == projects[pid]["status"], f"{pid}: Lean status differs from the project")
+        elif status == "external" and p.get("leanSupplement"):
+            check(links == [p["leanSupplement"]], f"{pid}: external Lean tile differs from source")
         elif status != "none":
             check(status == "conditional", f"{pid}: no project for {status}")
         if p["status"] in {"solved", "disproved"}:
             check(p["cite"]["solutions"], f"{pid}: missing solution citation")
     sitemap = ET.parse(ROOT / "sitemap.xml")
     urls = [e.text for e in sitemap.iterfind(".//{*}loc")]
+    guides = {f.stem for f in (ROOT/'problems/guides').glob('*.json')}
+    check(guides == {p['id'].lower() for p in problems.values() if any(s.get('guide') for s in p['slots'])},
+          'Guide sources and research tiles differ')
+    for p in problems.values():
+        if p['id'].lower() in guides:
+            check_guide(p, urls)
     check(len(urls) == len(set(urls)), "Duplicate sitemap entries")
     titles = set()
     for path in ["/", "/problems/", "/lean/", *paths]:
@@ -165,6 +197,14 @@ def check_math(problems):
         }
       }
       render(problem.statement);
+      if (problem.slots.some(s => s.guide)) {
+        const guide = JSON.parse(require('fs').readFileSync('problems/guides/'+id.toLowerCase()+'.json','utf8'));
+        render(guide);
+        for (const [term] of guide.gloss) {
+          katex.renderToString(term,{throwOnError:true,strict:'ignore'});
+          total++;
+        }
+      }
     }
     console.log(total, 'formulae rendered');
     if (!total) process.exitCode = 1;

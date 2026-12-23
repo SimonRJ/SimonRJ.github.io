@@ -8,18 +8,23 @@ Other problems · Discrete geometry
 | --- | --- |
 | Mathematical status | Open · partial (reviewed 20 December 2026) |
 | Early work | 1917 |
-| Lean 4 in this project | No project listed |
+| Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-11.html) · [Film](https://simonrj.github.io/problems/videos/other-11-problem.mp4) |
 | Original question | [gutenberg.org](https://www.gutenberg.org/files/16713/16713-h/16713-h.htm) |
+| External files | [github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81) |
+| Research source | [Constraint Satisfaction Programming for the No-three-in-line Problem](https://arxiv.org/abs/2602.07751) |
+| Explained paper | [How to place 120 points](https://simonrj.github.io/read/other-11.html) |
 
 ## Status
 
 Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 74 and for 76, 78 and 80. The maximum for arbitrary n remains unknown.
 
+Formal Conjectures proves the general column bound. Setting k = 3 gives 2n. Whether every grid attains it is open.
+
 This date refers to puzzle 317 in Amusements in Mathematics. Dudeney specified two of the sixteen pawns on an eight-by-eight board. The general grid problem allows all positions to vary.
 
-Sources: [gutenberg.org](https://www.gutenberg.org/files/16713/16713-h/16713-h.htm) · [arXiv 2602.07751](https://arxiv.org/abs/2602.07751) · [arXiv 2612.12629](https://arxiv.org/abs/2612.12629v1) · [wwwhomes.uni-bielefeld.de](https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html)
+Sources: [gutenberg.org](https://www.gutenberg.org/files/16713/16713-h/16713-h.htm) · [arXiv 2602.07751](https://arxiv.org/abs/2602.07751) · [arXiv 2612.12629](https://arxiv.org/abs/2612.12629v1) · [wwwhomes.uni-bielefeld.de](https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html) · [github.com/google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.

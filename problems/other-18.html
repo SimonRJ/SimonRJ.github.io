@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
+<link rel="stylesheet" href="/assets/library.css?v=0cd0e108e198">
 <script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
 <script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=a9086d6f25b8" defer></script>
+<script src="/assets/problems.js?v=aded7920c100" defer></script>
 <script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
 <script src="/assets/welcome.js?v=05d0309b7f10" defer></script>
-<script src="/assets/workspace.js?v=249703213c54" defer></script>
+<script src="/assets/workspace.js?v=57a602b79140" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
 <main id="main" tabindex="-1"><article class="static-record">
 <a href="/problems/">All problems</a>
 <h1>Other-18 · Van der Waerden numbers</h1>
-<p>Open · Lean 4 — No project listed · Partial results</p>
+<p>Open · Lean 4 — External files · Partial results</p>
 <p>Founding theorem · B. L. van der Waerden (1927)</p>
 <p>Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first unresolved length.</p>
 <p>Catalogue review · 2026-12-20</p>
@@ -50,10 +50,14 @@
 <p>For increasing $k$, a 2026 preprint by Campos, Fox and Schildkraut gives $W(2,k)\ge(1-o(1))k2^{k-1}$.</p>
 <h2>References and resources</h2>
 <p><a href="https://cir.nii.ac.jp/crid/1573387449045250304?lang=en">B. L. van der Waerden, Beweis einer Baudetschen Vermutung, Nieuw Archief voor Wiskunde 15 (1927), 212–216.</a></p>
-<p><a href="https://doi.org/10.1080/10586458.2008.10129025">The van der Waerden number W(2,6) is 1132</a> · Michal Kouril and Jerome L. Paul · Experimental Mathematics (2008)</p>
+<p><a href="https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41">Growth for long progressions</a> · OpenAI proves a lower bound for sufficiently long progressions. This is separate from the six-term calculation in the article.</p>
+<p><a href="https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/160.md">Theorem scope</a></p>
+<p><a href="https://doi.org/10.1080/10586458.2008.10129025">The van der Waerden Number W(2, 6) Is 1132</a> · Michal Kouril and Jerome L. Paul · Experimental Mathematics · 2008</p>
+<p><a href="https://www.cs.umd.edu/~gasarch/TOPICS/vdw/1132.pdf">Full text · University of Maryland</a></p>
 <p><a href="https://doi.org/10.4153/CMB-1979-012-1">Rabung’s progression-free colourings</a></p>
 <p><a href="https://leapsinbounds.org/constants/van-der-waerden-2-7/">A checked construction on 3703 integers</a></p>
 <p><a href="https://arxiv.org/abs/2608.20824">General two-colour lower bound by Campos, Fox and Schildkraut</a></p>
+<p><a href="/read/other-18.html">The last safe colouring</a> · Why six terms force a match at 1,132, with a working test of the 1,131 case</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-18-problem.mp4">Problem video</a></p>
 <details><summary>Read the captions</summary><p>0:00 · Colour the numbers from one to eight red or blue. Can you spot three equally spaced red numbers?</p><p>0:07 · Here they are. From two to five we add three. From five to eight we add three again.</p><p>0:13 · Try a different colouring. Check every triple at gaps of one, two and three. All mix colours.</p><p>0:22 · Each dot now stands for a whole colouring. Remove those with a single-colour triple.</p><p>0:27 · Only six of the 256 choices survive. Can any of them stretch to nine numbers?</p><p>0:33 · Put red at the end of each row. Every time, three equally spaced red numbers appear.</p><p>0:38 · Try blue instead. All six rows now contain a blue triple.</p><p>0:43 · Nine numbers force a triple. Longer patterns can require many more numbers.</p><p>0:52 · For seven terms we need at least 3704 numbers. What is the exact threshold?</p></details>

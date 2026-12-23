@@ -104,6 +104,9 @@ def card(row, project):
                                                row["Proof repository"])))
     if row.get("Solution film"):
         facts.append(("Solution film", link("Watch the solution", row["Solution film"])))
+    if row.get("Reader"):
+        facts.append(("Research source", link(row["Paper"]["title"], row["Paper"]["href"])))
+        facts.append(("Explained paper", link(row["Reader"]["title"], SITE + "/" + row["Reader"]["href"])))
     if row["Narrated lecture"]:
         facts.append(("Narrated lecture", link("Lecture", row["Narrated lecture"])))
     lines += ["| | |", "| --- | --- |"] + [f"| {k} | {v} |" for k, v in facts if v] + [""]
@@ -137,6 +140,8 @@ def card(row, project):
             lines.append(f"- **Automatic check:** {project['check']}")
         if project.get("note"):
             lines += ["", project["note"]]
+    elif row.get("Reader"):
+        lines.append("The Lean project is maintained externally. The library links to its source and describes the scope above.")
     else:
         lines.append("No project files yet. When work starts, put it in a `project/` folder here "
                      "(see [the folder layout](../../README.md#folder-layout)).")
@@ -156,6 +161,9 @@ def main():
     for row in rows:
         pid = row["Problem"]
         row["Scope"] = publication[pid].get("leanScope")
+        if materials.get(pid, {}).get("explained", {}).get("guide"):
+            row["Reader"] = materials[pid]["explained"]
+            row["Paper"] = materials[pid]["paper"]
         row["Origin label"] = history[pid].get("origin_label")
         if row["Origin label"] == "Recorded by":
             row["Origin label"] = "Year recorded"
@@ -195,6 +203,8 @@ def main():
                 work = link("Checks", rel + "/")
             elif pid.startswith("Other"):
                 work = link("Film", row["Film"])
+                if row.get("Reader"):
+                    work += " · " + link("Explained paper", SITE + "/" + row["Reader"]["href"])
             out.append(f"| [{pid}]({rel}/) | {headline or row['Guide title']} | {row['Subject']} | "
                        f"{row['Mathematical status']} | {row['Lean 4 status in this project']} | {work} |")
         return out

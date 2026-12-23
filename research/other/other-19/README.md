@@ -11,18 +11,20 @@ Other problems · Lattice paths & enumeration
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-19.html) · [Film](https://simonrj.github.io/problems/videos/other-19-problem.mp4) |
 | Original question | [doi:10.1039/TF9474300012](https://doi.org/10.1039/TF9474300012) |
-| External files | [github.com/tejasvi/connective-constant-bound/tree/v8](https://github.com/tejasvi/connective-constant-bound/tree/v8) |
+| External files | [github.com/tejasvi/connective-constant-bound/tree/v8/lean](https://github.com/tejasvi/connective-constant-bound/tree/v8/lean) |
+| Research source | [A new transfer-matrix algorithm for exact enumerations: self-avoiding walks on the square lattice](https://arxiv.org/abs/1309.6709) |
+| Explained paper | [Counting walks across a cut](https://simonrj.github.io/read/other-19.html) |
 
 ## Status
 
 On the square lattice, a walk can never return to a vertex it has already visited. Exact counts are available for many lengths. The precise growth law and the exact value of its exponential factor remain open.
 
-The linked development concerns an upper bound on the growth constant.
+Tomar’s project bounds the growth constant. Its axiom report includes 181 native computation checks. Jensen’s paper counts walks of fixed lengths.
 
 Orr studied lattice models for polymer chains in 1947. The specific two-dimensional exponent in this question comes from Nienhuis’s 1982 prediction.
 
-Sources: [arXiv 1309.6709](https://arxiv.org/abs/1309.6709) · [doi:10.1103/PhysRevLett.49.1062](https://doi.org/10.1103/PhysRevLett.49.1062) · [arXiv 2612.12470](https://arxiv.org/abs/2612.12470v2) · [hexagonmath.org](https://hexagonmath.org/2611.00474v2) · [github.com/tejasvi/connective-constant-bound](https://github.com/tejasvi/connective-constant-bound/tree/v8)
+Sources: [arXiv 1309.6709](https://arxiv.org/abs/1309.6709) · [doi:10.1103/PhysRevLett.49.1062](https://doi.org/10.1103/PhysRevLett.49.1062) · [arXiv 2612.12470](https://arxiv.org/abs/2612.12470v2) · [hexagonmath.org](https://hexagonmath.org/2611.00474v2) · [github.com/tejasvi/connective-constant-bound](https://github.com/tejasvi/connective-constant-bound/tree/v8) · [github.com/tejasvi/connective-constant-bound](https://github.com/tejasvi/connective-constant-bound/tree/v8/lean)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.

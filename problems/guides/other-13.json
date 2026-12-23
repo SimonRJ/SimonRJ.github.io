@@ -1,0 +1,248 @@
+{
+  "title": "An exponential bound for sunflowers",
+  "by": "OpenAI · Preprint · 24 November 2026",
+  "href": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf",
+  "intro": "What can the perimeter of a rectangle tell us about overlapping sets? Follow the fixed-petal proof from a three-row letter puzzle to a bound that works on every ground set.",
+  "scope": "How a column test and a planar construction give the fixed-petal bound in Part I.",
+  "gloss": [
+    [
+      "r",
+      "Number of sets in a sunflower",
+      "s1-1"
+    ],
+    [
+      "k",
+      "Set size after padding, also the word length",
+      "s1-2"
+    ],
+    [
+      "C",
+      "Common intersection, called the core",
+      "s1-1"
+    ],
+    [
+      "\\mathcal W",
+      "Family of words kept after colouring",
+      "s2-4"
+    ],
+    [
+      "G_P(L)",
+      "Tensor sharing one of L labels across the sites in P",
+      "s3-1"
+    ],
+    [
+      "w(P)",
+      "Price for sharing a binary choice across P",
+      "s4-1"
+    ],
+    [
+      "\\rho",
+      "Price of full agreement minus the sum of group prices",
+      "s3-4"
+    ],
+    [
+      "\\delta(P)",
+      "Half the perimeter of the convex hull in the planar construction",
+      "s4-1"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "The fixed-base question",
+      "summary": "Fix the number of petals. The challenge is to find a single exponential base that works for every set size and every ground set.",
+      "ref": "§1 · Theorem 1.1",
+      "parts": [
+        {
+          "text": "Distinct sets $A_1,\\ldots,A_r$ form a sunflower when every pair has exactly the same intersection $C$.",
+          "kind": "Definition",
+          "head": "What holds the petals together?",
+          "say": "Think of $C$ as the centre. Each petal is what remains of one set after removing $C$. No two petals can still overlap, because such a point would have belonged to their common intersection. If $C$ is empty, the original sets are disjoint.",
+          "why": "A single element occurring in some but not all pairs rules out a sunflower."
+        },
+        {
+          "text": "Choosing one element from each of $k$ disjoint blocks of size $r-1$ gives $(r-1)^k$ distinct sets with no $r$-sunflower.",
+          "kind": "Example",
+          "head": "Why exponential growth is necessary",
+          "say": "With three petals and two options per block, three choices must repeat an option. That option would have to belong to the core, forcing all three choices to coincide. Apply this in every block and the three sets would be identical.",
+          "why": "The same reasoning works for every $r\\ge3$, so any valid base must be at least $r-1$."
+        },
+        {
+          "text": "Theorem 1.1 bounds each sunflower-free family of distinct sets of size at most $k$ by $B_r^k$ for some $B_r$ depending only on $r$.",
+          "kind": "Result",
+          "head": "The factorial disappears",
+          "say": "The classical bound for sets of size $k$ was $k!(r-1)^k$. The extra factorial eventually outgrows every fixed exponential. Part I proves existence of a fixed base. Part II gives a sharper estimate for how the base grows with $r$.",
+          "why": "This walkthrough follows the fixed-petal argument of Part I. It uses the paper’s cited theorem on Euclidean prices as an input."
+        }
+      ]
+    },
+    {
+      "title": "Write sets as words",
+      "summary": "Colour the ground set so that many sets contain one element of each colour. This turns the intersection condition into a test on individual columns.",
+      "ref": "§2 · The transversal reduction",
+      "parts": [
+        {
+          "text": "Enlarge each set to size $k$ using fresh elements belonging to that set alone.",
+          "kind": "Reduction",
+          "head": "Pad shorter sets privately",
+          "say": "For example, enlarge $\\{1,2\\}$ to $\\{1,2,u\\}$ and $\\{1,3\\}$ to $\\{1,3,v\\}$. Their intersection remains $\\{1\\}$ because the two new symbols differ. Distinctness is preserved as well.",
+          "why": "It now suffices to establish the result for sets of one size."
+        },
+        {
+          "text": "Assign each element one of $k$ colours independently and uniformly. A particular set receives every colour with probability $k!/k^k$.",
+          "kind": "Counting",
+          "head": "Keep a colourful fraction",
+          "say": "For three elements there are $3^3=27$ ordered colourings, and six use every colour. The expected number of retained sets is the sum of their individual probabilities, even when sets overlap. At least one colouring achieves this average or better.",
+          "why": "The fraction can be small, but reversing this step costs at most a factor $e^k$. That can be absorbed into a fixed exponential base."
+        },
+        {
+          "text": "Write each retained set in colour order as a word. For $r$ distinct words to form a sunflower, each column must be constant or have $r$ different letters.",
+          "kind": "Example",
+          "head": "Test a column yourself",
+          "say": "A constant column supplies one element of the core. A column of different letters adds a private element to each petal. Any letter repeated only partway down a column belongs to some pairwise intersections and is missing from another.",
+          "why": "The colours keep the alphabets disjoint. An element in one column can never reappear in another column.",
+          "viz": true
+        },
+        {
+          "text": "In a sunflower-free word family $\\mathcal W$, the only ordered $r$-tuples passing every column test are repetitions of the same word.",
+          "kind": "Proof step",
+          "head": "What survives when rows may repeat?",
+          "say": "If all the rows were distinct, passing every test would produce a forbidden sunflower. If two rows agree, every column contains a repeated letter. To pass, each column must then be constant down all the rows.",
+          "why": "The proof can start with every ordered tuple and filter it down to a single common choice of word."
+        }
+      ]
+    },
+    {
+      "title": "Price a shared choice",
+      "summary": "The paper represents all choices at once by a tensor, a multidimensional array of coefficients. Its central inequality measures what it costs to turn independent choices into one shared choice.",
+      "ref": "§2 · Comparison of independent and shared labels",
+      "parts": [
+        {
+          "text": "For a group $P$ of sites and $L$ labels, write $$G_P(L)=\\sum_{j=1}^{L}\\bigotimes_{s\\in P}e_j.$$ Here $e_j$ denotes the basis vector for label $j$.",
+          "kind": "Definition",
+          "head": "A diagonal records agreement",
+          "say": "For two sites this is an identity matrix. Its only nonzero entries have the same row and column number. For three sites the entries lie at positions $(j,j,j)$. Taking a tensor product over groups gives one summand for every independent choice of a label in each group.",
+          "why": "Use one group per row and the words of $\\mathcal W$ as labels. Each site in that group can read the chosen word."
+        },
+        {
+          "text": "A spectral point $\\varphi$ assigns values that multiply under tensor products, add under direct sums and cannot increase when each site applies a linear map. Write $h=\\log_2\\varphi$ on nonzero tensors.",
+          "kind": "Definition",
+          "head": "A measure that local maps cannot increase",
+          "say": "The paper calls $h$ the price. Independent resources have additive prices. Let $w(P)=h(G_P(2))$. A label with $2^b$ possibilities can be treated as $b$ binary choices. Comparison with powers of two gives $h(G_P(L))=w(P)\\log_2 L$ for every positive $L$.",
+          "why": "The full set $S$ of sites has $w(S)=1$. A single site has weight zero. Geometry will let us choose the intermediate weights."
+        },
+        {
+          "text": "Use rules of the form $(U,V)\\to W$. When groups $U,V$ agree on a letter, group $W$ must share it. Each rule test uses a resource $R$ and returns a fixed nonzero $Q$ on complete agreement.",
+          "kind": "Proof step",
+          "head": "A failed implication kills a term",
+          "say": "A violation must give zero. When the two source letters differ, the output can be arbitrary. This freedom is safe because in a sunflower-free family every tuple of different or partly repeated rows has some failed rule, once the list of rules forces admissibility.",
+          "why": "One zero factor annihilates the whole summand. For every repeated word all the tests return their fixed tensors, so no genuine repeated word is lost."
+        },
+        {
+          "text": "Let $\\rho=1-\\sum_J w(J)$, where $J$ runs over the groups. If each rule costs at most $c_j=h(R_j)-h(Q_j)$ per column, then $$\\rho\\log_2|\\mathcal W|\\le k\\sum_j c_j.$$",
+          "kind": "Estimate",
+          "head": "A linear budget forces exponential growth",
+          "say": "Sharing the same word across every site costs $\\log_2|\\mathcal W|$. Initially the independent group labels cost only $(1-\\rho)\\log_2|\\mathcal W|$. The net cost of all tests must pay for that increase because local maps cannot raise the price.",
+          "why": "We need a positive surplus $\\rho$ and bounded costs independent of the number of different letters. Otherwise the ground set could reappear in the bound."
+        }
+      ]
+    },
+    {
+      "title": "Arrange the sites",
+      "summary": "A geometric theorem from a companion paper lets us price shared labels using the perimeter of a shape. A narrow extra strip of width creates the required surplus.",
+      "ref": "§§2–3 · Euclidean prices and the planar placement",
+      "parts": [
+        {
+          "text": "For sites in the plane, the cited Euclidean prices theorem permits $w(P)=\\delta(P)/\\delta(S)$, with $\\delta$ half the perimeter of the convex hull.",
+          "kind": "Definition",
+          "head": "Use half the perimeter",
+          "say": "Imagine a taut loop around the sites. For a segment it travels to the other end and back, so half its length is the segment length. For a point the length is zero. For a rectangle of width $u$ and height $v$, half the perimeter is $u+v$.",
+          "why": "This theorem connects tensor restrictions to distances. The argument below relies on that theorem rather than deriving it from plane geometry alone."
+        },
+        {
+          "text": "Take two vertical anchor groups $A,B$ of length one, separated by $1+\\eta$. Place $r-2$ singleton satellites $Z_i$ inside. Then $$\\rho=1-\\frac{2}{2+\\eta}=\\frac{\\eta}{2+\\eta}.$$ ",
+          "kind": "Example",
+          "head": "Two anchors and some satellites",
+          "say": "Use $t=1/(2(r-1))$ and $\\eta=t^2/4$. For three petals $t=1/4$, $\\eta=1/64$ and the surplus is $1/129$. Even a small positive number works because it stays fixed as the words grow longer.",
+          "why": "The anchors span the rectangle, and interior points cost nothing as singleton groups. These points also provide sites for comparisons."
+        },
+        {
+          "text": "An agreeing anchor pair forces every satellite to agree. An agreeing anchor and satellite force the other anchor. Two agreeing satellites first force $A$.",
+          "kind": "Proof step",
+          "head": "Make any repetition spread",
+          "say": "For four rows call the satellites $Z_1,Z_2$. If those two read the same symbol, their rule forces $A$ to read it. The pair $A,Z_1$ then forces $B$. Thus either no letter repeats or all four letters agree.",
+          "why": "This list of rules detects every possible partial repetition, even in a large alphabet."
+        },
+        {
+          "text": "Place the satellites at horizontal distance $t$ from $A$, with adjacent heights $2t$ apart. For two satellites distance $d$ apart, the two vertical segments used by their rule have semiperimeter gap $2d-(d+t)=d-t\\gt0$.",
+          "kind": "Proof step",
+          "head": "Where the positive gaps come from",
+          "say": "Each segment joins two sites at the same two heights, one on the satellite line and one on the anchor. Their joint hull is a rectangle. For anchor–satellite pairs the paper instead measures the extra perimeter of a triangle. It exceeds the extra width $\\eta$.",
+          "why": "These gaps enable bounded-cost equality tests. For two agreeing anchors the satellite lies between their matching-height sites, so a separate copying lemma applies without increasing the hull."
+        }
+      ]
+    },
+    {
+      "title": "Cancel false matches",
+      "summary": "The hardest requirement is that checking two arbitrarily long symbols must have bounded net cost. Shortening a label creates false matches. The proof arranges for each unequal pair to produce just one error that can be removed.",
+      "ref": "§§3–5 · Copying, broadcasting and equality testing",
+      "parts": [
+        {
+          "text": "To copy one $b$-bit label from sites $P$ to new sites $Z$, the broadcasting lemma recovers a diagonal on $P$. Its net cost has leading term $(w(P\\cup Z)-w(P))b$.",
+          "kind": "Proof step",
+          "head": "Broadcast and retain a resource",
+          "say": "The construction encodes possible labels by vectors of equal length. If several such vectors have an average of that same length, they must coincide. The proof uses this rigidity twice to force the desired copied label and to recover an independent common label at the sources.",
+          "why": "The returned diagonal lowers the net cost. The error grows only like $\\sqrt b$ for fixed sites. A separate root-of-unity construction gives constant cost for copying within the hull."
+        },
+        {
+          "text": "For each nonzero bit string $p$, pair each letter $x$ with $x\\mathbin{\\oplus}p$, where $\\oplus$ means addition bit by bit modulo two. Compare the shorter pair names.",
+          "kind": "Example",
+          "head": "One collision among all matchings",
+          "say": "With two bits, the strings $01$ and $11$ share a pair only for $p=10$. For $p=01$ or $11$ they lie in different pairs. Equal inputs match for all three choices. In general the unique false match occurs at $p=x\\oplus y$.",
+          "why": "Each pair name needs one fewer bit. The recursion keeps all matching indices, making the unwanted term identifiable."
+        },
+        {
+          "text": "Broadcast $x$ to the sites holding $y$. For unequal letters form $x\\oplus y$ there and broadcast it back. For equal letters make this correction zero.",
+          "kind": "Proof step",
+          "head": "Recreate only the error",
+          "say": "The correction has exactly the same surviving index as the false match. Subtracting it leaves zero for unequal letters and the entire matching diagonal for equal ones. A direct sum of the two input resources allows the two outputs to be combined linearly.",
+          "why": "The matching diagonal is returned on success. Paying for it afresh at every stage would lose the uniform bound."
+        },
+        {
+          "text": "For two collections of sites $P,T$, put $g=w(P)+w(T)-w(P\\cup T)$. When $g\\gt0$, the equality test has bounded net cost for all bit lengths.",
+          "kind": "Estimate",
+          "head": "Why the cost stays bounded",
+          "say": "After normalising the combined sites to weight one, the paper bounds each new increment in the price ratio by $2^{1-gb+O(\\sqrt b)}$ for fixed sites. Eventually the negative linear term dominates the square root, giving a convergent geometric tail. Taking the logarithm bounds the net price.",
+          "why": "This is why the strictly positive geometric gaps mattered. The bound now survives even as the alphabet grows without limit."
+        }
+      ]
+    },
+    {
+      "title": "Return to sets",
+      "summary": "The fixed-petal proof is complete once the costs are independent of the alphabet. The paper’s second part improves how the constant depends on the number of petals.",
+      "ref": "§3 conclusion · Part II · Theorem 1.1",
+      "parts": [
+        {
+          "text": "With $r$ fixed, put $M_r=2^{(\\sum_j c_j)/\\rho}$. The comparison gives $|\\mathcal W|\\le M_r^k$.",
+          "kind": "Result",
+          "head": "Turn a linear inequality into a base",
+          "say": "The planar construction yields a logarithmic bound of order $r^5k$ on the word count. The dependence on the number of petals can be large. What matters here is that the power of the word length $k$ in the logarithmic estimate is exactly one.",
+          "why": "Exponentiating gives a fixed base for every word length, even with different alphabets in every column."
+        },
+        {
+          "text": "The original family has size at most $(k^k/k!)M_r^k\\le(eM_r)^k$. Private padding covers smaller sets as well.",
+          "kind": "Proof step",
+          "head": "Undo the colouring",
+          "say": "The colourful subfamily accounted for at least $k!/k^k$ of the original sets. Divide by that fraction to recover an upper bound on the whole family. The standard inequality $k!\\ge(k/e)^k$ absorbs the loss.",
+          "why": "This proves existence of the base asked for by Erdős and Rado."
+        },
+        {
+          "text": "Part II tests whole columns collectively and obtains $\\log B_r=O((\\log r)^4(\\log\\log(2r))^{5/2})$. The optimal dependence on $r$ remains open.",
+          "kind": "Scope",
+          "head": "What the stronger estimate adds",
+          "say": "The second construction shortens symbols together, correcting columns where partial agreement has collapsed into total agreement. The linked Lean development establishes existence of a fixed base for equal-sized sets. The displayed quantitative estimate belongs to the manuscript.",
+          "why": "The fixed-petal theorem and the sharper dependence on the number of petals are distinct claims. The walkthrough above explains the former."
+        }
+      ]
+    }
+  ]
+}

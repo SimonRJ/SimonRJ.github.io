@@ -8,18 +8,23 @@ Other problems · Antichains & Boolean functions
 | --- | --- |
 | Mathematical status | Open (reviewed 20 December 2026) |
 | Early work | 1897 |
-| Lean 4 in this project | No project listed |
+| Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-16.html) · [Film](https://simonrj.github.io/problems/videos/other-16-problem.mp4) |
 | Original question | [doi:10.1007/978-3-663-07224-9_1](https://doi.org/10.1007/978-3-663-07224-9_1) |
+| External files | [github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L228](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L228) |
+| Research source | [A Computation of the Ninth Dedekind Number Using FPGA Supercomputing](https://doi.org/10.1145/3674147) |
+| Explained paper | [Counting monotone functions](https://simonrj.github.io/read/other-16.html) |
 
 ## Status
 
 The ninth Dedekind number was computed independently by two teams in 2023. For ten variables there are estimates and exact congruences, but the full integer remains unknown.
 
+Formal Conjectures proves the equivalence of monotone functions and antichains for counting. It does not compute M(10).
+
 Dedekind’s original counting problem arose from operations on divisors. The modern convention counts both constant Boolean functions.
 
-Sources: [arXiv 2304.00895](https://arxiv.org/abs/2304.00895) · [doi:10.1145/3674147](https://doi.org/10.1145/3674147) · [arXiv 2607.08446](https://arxiv.org/abs/2607.08446) · [arXiv 2611.13887](https://arxiv.org/abs/2611.13887)
+Sources: [arXiv 2304.00895](https://arxiv.org/abs/2304.00895) · [doi:10.1145/3674147](https://doi.org/10.1145/3674147) · [arXiv 2607.08446](https://arxiv.org/abs/2607.08446) · [arXiv 2611.13887](https://arxiv.org/abs/2611.13887) · [github.com/google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L228)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+The Lean project is maintained externally. The library links to its source and describes the scope above.
