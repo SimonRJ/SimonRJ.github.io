@@ -30,7 +30,7 @@ Lean 4 formalisation of Doolittle and Goeckner’s complex Ω₃: 2-fold acyclic
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Lean 4 project (8 modules, Mathlib), README
 - **Source:** Written by Claude (Anthropic), 18 December 2026
-- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/stanley-05](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-05) (mirrored here at commit `f73d9e9186be`)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/stanley-05](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-05) (mirrored here at commit `44ffc97babac`)
 - **Automatic check:** GitHub Actions workflow `Stanley-05 Lean check` builds the project and checks its axiom report on every push.
 
 A copy of this project is also in SimonRJ/lean-proofs, the shared home of every Lean proof; the copy here stays so this site's own check keeps running.

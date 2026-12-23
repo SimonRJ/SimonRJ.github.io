@@ -4,7 +4,7 @@
   const evidence = /* verification-data */
 {
   "run": 50571917616,
-  "commit": "2f18d4c46ae6a9795523f3308032a57bdf3b3924",
+  "commit": "62e2683d7517cef15dda3003cea635534ccd4fc5",
   "projects": {
     "opac-005": {
       "job": 156045604009,
@@ -57,7 +57,7 @@
     "opac-021": {
       "job": 156045603959,
       "completed": "2026-12-20T02:47:34Z",
-      "viewer": "f73d9e9186beb1db4a0c94677968efa099042141",
+      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "opac-021",
       "tree": "c54a809485e3266da4ab5cf702bf813cb8178853",
       "dependsOn": "OPAC-022",
@@ -69,7 +69,7 @@
     "opac-022": {
       "job": 156045603960,
       "completed": "2026-12-20T02:46:36Z",
-      "viewer": "f73d9e9186beb1db4a0c94677968efa099042141",
+      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "opac-022",
       "tree": "14d2ed1eebfa1b1bf6307981bd82d60f0086dc85",
       "count": 3,
@@ -82,7 +82,7 @@
     "opac-034": {
       "job": 156045603994,
       "completed": "2026-12-20T02:47:04Z",
-      "viewer": "f73d9e9186beb1db4a0c94677968efa099042141",
+      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "opac-034",
       "tree": "cbc088ee827b95350c6e7220e10a0b55917a50f0",
       "count": 2,
@@ -94,7 +94,7 @@
     "opac-035": {
       "job": 156045604062,
       "completed": "2026-12-20T02:46:17Z",
-      "viewer": "f73d9e9186beb1db4a0c94677968efa099042141",
+      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "opac-035",
       "tree": "4635d6af19ca62f944fb8e3a12876246c312fc9a",
       "dependsOn": "OPAC-034",
@@ -160,7 +160,7 @@
     "stanley-05": {
       "job": 156045603978,
       "completed": "2026-12-20T02:54:42Z",
-      "viewer": "f73d9e9186beb1db4a0c94677968efa099042141",
+      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "stanley-05/project",
       "tree": "2d4f1c09961126dc079ed334ed927c7931644e2f",
       "count": 1,
@@ -185,7 +185,7 @@
     "stanley-20": {
       "job": 156045603975,
       "completed": "2026-12-20T02:47:25Z",
-      "viewer": "f73d9e9186beb1db4a0c94677968efa099042141",
+      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "stanley-20/project",
       "tree": "97d05f90f90fcd378cd301c7abf1706de6edcfa7",
       "count": 1,
@@ -196,7 +196,7 @@
     "stanley-22": {
       "job": 156045603941,
       "completed": "2026-12-20T02:46:05Z",
-      "viewer": "f73d9e9186beb1db4a0c94677968efa099042141",
+      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "stanley-22/lean",
       "tree": "25d9e21ca47533a2dd18d1a8891fd871350dad8c",
       "count": 18,
@@ -238,7 +238,7 @@
     "other-01": {
       "job": 156045604101,
       "completed": "2026-12-20T02:48:34Z",
-      "viewer": "f73d9e9186beb1db4a0c94677968efa099042141",
+      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "other-01/lean",
       "tree": "d66315d2f18624db8f1f03bc493740c4fc7dcde3",
       "count": 12,
@@ -260,7 +260,7 @@
     "other-02": {
       "job": 156045604078,
       "completed": "2026-12-20T02:48:16Z",
-      "viewer": "f73d9e9186beb1db4a0c94677968efa099042141",
+      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "other-02/lean",
       "tree": "a642f630f608fae87e96d021211408585fab5124",
       "count": 9,
@@ -337,7 +337,7 @@
     row.append(result, time, link('View job log', jobUrl), history);
     container.append(row);
     const scope = tag('p');
-    scope.append('GitHub Actions ran at ', link(evidence.commit.slice(0, 10), repo + '/commit/' + evidence.commit),
+    scope.append('The recorded build predates the history cleanup. The corresponding source is at ', link(evidence.commit.slice(0, 10), repo + '/commit/' + evidence.commit),
       '. The project directory', q.dependsOn ? ' and its dependency ' + q.dependsOn + ' match ' : ' matches ',
       link('the viewer source at ' + q.viewer.slice(0, 10), p.browse), ' by Git tree hash.');
     container.append(scope);
@@ -362,13 +362,13 @@
     }
     const meta = tag('div');
     const lines = [
-      'Build commit    ' + evidence.commit,
+      'Source snapshot ' + evidence.commit,
       'Viewer commit   ' + q.viewer,
       'Tree ' + p.slug + '   ' + q.tree
     ];
     if (q.dependsOn) lines.push('Tree ' + q.dependsOn.toLowerCase() + '   ' + evidence.projects[q.dependsOn.toLowerCase()].tree);
     lines.push('Job completed   ' + q.completed);
-    meta.append(tag('pre', lines.join('\n')), link('Workflow at this commit', repo + '/blob/' + evidence.commit + '/.github/workflows/lean.yml'),
+    meta.append(tag('pre', lines.join('\n')), link('Workflow after cleanup', repo + '/blob/' + evidence.commit + '/.github/workflows/lean.yml'),
       ' · ', link('How records are collected', 'https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/tools/verify_lean.py'));
     container.append(details('Source hashes and workflow', meta));
   };

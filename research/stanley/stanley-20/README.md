@@ -30,7 +30,7 @@ Lean 4 formalisation of John Stembridge’s ten-element counterexample to the Ne
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Lean 4 project (one module, Mathlib), README
 - **Source:** Written by Claude (Anthropic), 18 December 2026
-- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/stanley-20](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-20) (mirrored here at commit `f73d9e9186be`)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/stanley-20](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-20) (mirrored here at commit `44ffc97babac`)
 - **Automatic check:** GitHub Actions workflow `Stanley-20 Lean check` builds the project and checks its axiom report on every push.
 
 A copy of this project is also in SimonRJ/lean-proofs, the shared home of every Lean proof; the copy here stays so this site's own check keeps running.
