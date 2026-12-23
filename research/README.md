@@ -6,7 +6,7 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 
 **Mathematical status:** 26 solved · 5 disproved · 1 announced · 1 proof proposed · 7 open with partial results · 23 open (from [`problems/register.csv`](../problems/register.csv)).
 
-**Folders with project files:** [OPAC-016](opac/opac-016/), [OPAC-038](opac/opac-038/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/).
+**Folders with project files:** [OPAC-016](opac/opac-016/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/).
 
 ## OPAC problems
 
@@ -59,7 +59,7 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 | [Stanley-02](stanley/stanley-02/) | Can a shape’s numbers dip in the middle? | Face numbers | Solved | Planned |  |
 | [Stanley-03](stanley/stanley-03/) | Can a symmetric shape beat a cube? | Face numbers | Open | Planned |  |
 | [Stanley-04](stanley/stanley-04/) | When do the edges force a face? | Face numbers | Open · partial | Planned |  |
-| [Stanley-05](stanley/stanley-05/) | Can optional vertices explain missing holes? | Face numbers | Disproved | Planned |  |
+| [Stanley-05](stanley/stanley-05/) | Can optional vertices explain missing holes? | Face numbers | Disproved | Published Lean formalisation of a known counterexample | Project files |
 | [Stanley-06](stanley/stanley-06/) | Can every face belong to just one group? | Face numbers | Disproved | Planned |  |
 | [Stanley-07](stanley/stanley-07/) | A two-letter code for nested faces | Face numbers | Solved | Planned |  |
 | [Stanley-08](stanley/stanley-08/) | What changes when the pieces are cubes? | Face numbers | Open | Planned |  |
