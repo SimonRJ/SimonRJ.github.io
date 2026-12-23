@@ -100,7 +100,7 @@ window.READER_VIZ = [function (V, H) {
       text(70+unit*v,y+4,v);
     });
     return s+(s>s*s?' > ':s===s*s?' = ':' < ')+s*s+'. '+(Number.isInteger(s)?
-      'Every nonnegative integer satisfies s ≤ s². This lets (6) control the sum in (5).':
+      'Every nonnegative integer satisfies s ≤ s².':
       s<1?'This fractional example shows why nonnegativity alone is insufficient.':'This fraction satisfies the inequality too. Try 0.5 to see it fail.');
   });
 }];

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-018 · How large can a root polytope’s shadow be?</title>
+<meta name="description" content="Explore OPAC-018 with interactive diagrams of projections, reflections and the strict bound of two.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css?v=20261221r">
+<link rel="stylesheet" href="../assets/formula.css?v=3">
+<script src="../assets/formula.js?v=3" defer></script>
+<link rel="stylesheet" href="../assets/visual-guide.css?v=1">
+<script src="../assets/visual-lessons.js?v=1" defer></script>
+<script src="../assets/visual-guide.js?v=1" defer></script>
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<script src="../assets/papers/opac-018.js?v=guide1" defer></script>
+<script src="../assets/papers/opac-018-viz.js?v=guide1" defer></script>
+<script src="../assets/reader.js?v=formula1" defer></script>
+<style>
+.li-small{font-size:.86em;line-height:1.55}
+.li-num{float:left;margin-right:.5em;font-size:.9em}
+#paper .eq:has(.li-num){display:flow-root}
+#paper .eq:has(.li-num) .katex-display{margin-left:2em}
+#paper .abstract{margin:.7em auto!important}
+#paper .refs p{font-size:.88em;text-align:left}
+#paper .refs a{overflow-wrap:anywhere}
+.li-fig label{display:grid;gap:6px;font:600 14px var(--sans)}
+.li-fig input{width:100%;accent-color:#00796b}
+.li-fig output{display:block;margin:10px 0;font:500 14px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+.li-fig svg text{font:13px var(--sans)}
+.li-fig .btn{min-height:38px}
+</style>
+</head>
+<body class="long">
+<a class="skip" href="#paper">Skip to the guide</a>
+<header class="top">
+ <a class="brand" href="../#opac-018"><img src="../assets/mark.svg" alt="" width="22" height="22"><span>OPAC and Stanley Problems</span></a>
+ <span class="crumb">OPAC-018 · Reading guide</span>
+</header>
+
+<section class="intro">
+ <p class="kicker">Geometry · OPAC-018</p>
+ <h1>How large can a root polytope’s shadow be?</h1>
+ <p class="lede">A shadow can spill outside the shape built from roots in its plane. Explore why enlarging that shape by less than a factor of two is enough.</p>
+ <div class="tools">
+  <button type="button" class="btn primary" id="start">Explore the guide</button>
+  <button type="button" class="btn" id="labels" aria-pressed="false">Show the parts</button>
+  <button type="button" class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
+  <a class="btn ghost" href="https://doi.org/10.2139/ssrn.7413938" rel="noopener">Original on SSRN</a>
+  <a class="btn ghost" href="../lean/#opac-018">Explore the Lean proof</a>
+ </div>
+ <nav class="roadmap" aria-label="Guide sections" id="roadmap"></nav>
+ <div class="progress" aria-live="polite"><span class="bar"><i id="pbar"></i></span><span id="ptext">0 of 0 parts explored</span></div>
+</section>
+
+<aside class="gloss" id="gloss" hidden aria-label="Symbols used in the paper"><div class="gloss-in" id="glossList"></div></aside>
+
+<div class="reader">
+ <article class="sheet" id="paper" tabindex="-1">
+  <p class="copynote">Independent reading guide by the Combinatorics Library. For the full argument, read Alex Chengyu Li’s <a href="https://doi.org/10.5281/zenodo.22313853">A Classification-Free Proof of the Root-Polytope Projection Theorem</a>.</p>
+<section class="r" data-r="gauge"><h2>How far must the diamond grow?</h2><p>Start with a diamond whose boundary is $|u|+|v|=1$. A point lands at $(-1,-1/2)$. It misses the diamond, but how much larger must we make it? Add the two distances from the axes. The first scale that works is $1+1/2=1.5$.</p></section>
+<section class="r" data-r="front"><h2>Compare two shapes in the same space</h2><p>Take a finite reduced crystallographic root system $\Phi$. Think of its roots as arrows starting at the origin. Their tips and everything enclosed by their convex hull form the root polytope. Choose a nonzero subspace $U$ spanned by roots. Project the whole polytope straight onto $U$. Now build a second polytope from just the roots already in $U$. Can we stretch this second shape to cover the shadow?</p></section>
+<section class="r" data-r="orbit"><h2>Why averaging helps</h2><p>A projection preserves weighted averages. So if one enlarged shape covers all projected root tips, it covers their entire convex hull. In the other direction, averaging roots inside the smaller shape gives us points we know belong to it.</p></section>
+<section class="r" data-r="dual"><h2>Turn geometry into coordinates</h2><p>Li’s argument uses simple roots as a basis for the smaller system. A dual vector picks out one coordinate by taking a dot product. Averaging over reflections in the other simple roots produces a point along that dual direction.</p></section>
+<section class="r" data-r="integer"><h2>The useful gap between zero and one</h2><p>The crystallographic condition gives integer pairings between roots and coroots. With a suitable choice of positive directions, the coefficients used here are nonnegative integers. That makes $s\leq s^2$ available when comparing the required scale with a squared length.</p></section>
+<section class="r" data-r="angle"><h2>One scale covers every tip</h2><p>For a root outside $U$, let $\theta$ be its angle to the subspace. Li bounds the scale needed for that tip by $2\cos^2\theta$. The angle is positive, so this is strictly below 2. Roots already in $U$ need at most 1. There are only finitely many tips, so the largest of these bounds is still below 2 and covers the whole shadow.</p></section>
+ </article>
+
+ <aside class="panel" id="panel" aria-label="Explanation" aria-live="polite">
+  <div class="panel-in" id="panelIn"></div>
+ </aside>
+</div>
+
+<footer class="foot"><p><a href="../problems/opac-018.html">Back to OPAC-018</a> · <a href="https://doi.org/10.2139/ssrn.7413938">Alex Chengyu Li, SSRN 7413938</a></p></footer>
+</body></html>
