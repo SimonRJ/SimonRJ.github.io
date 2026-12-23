@@ -7,6 +7,7 @@
 @paper Petter Brändén, “Counterexamples to the Neggers–Stanley conjecture”, version 2, 23 September 2004
 @source https://arxiv.org/abs/math/0408312v2
 @pdf https://arxiv.org/pdf/math/0408312v2
+@abstract The Neggers–Stanley conjecture asserts that the $W$-polynomial of a labelled poset has only real zeros. We present Brändén’s counterexamples. They consist of two disjoint chains with one additional relation. After rescaling, the polynomials converge to a Bessel-type function, and Hurwitz’s theorem shows that some zeros are not real for long chains.
 @scope **What this page proves.** The paper has four pages. We prove its theorem completely and with elementary tools. Where the paper quotes results on Bessel functions, on limits of zeros and a theorem of Simion, we give short proofs. We found two small slips in the text and explain them in the last section. With exact whole-number arithmetic we checked the two examples of the paper and searched for the smallest examples of this type.
 @sym m,n | The lengths of the two queues.
 @sym W(t) | The sum of $t^{\text{number of drops}}$ over all allowed orders.
@@ -15,7 +16,7 @@
 @sym F(z) | The limit function, the sum of $z^k/(k!)^2$ over $k=0,1,2,\dots$
 @sym \gamma_{n,k} | The product $(1-\frac1n)(1-\frac2n)\cdots(1-\frac{k-1}n)$. It is close to 1 if $n$ is large.
 
-# 1. Orders with rules | The question
+# 1. Introduction | The question
 ? First socks, then shoes | Some tasks must wait for others.
 We have $p$ tasks with the numbers $1,\dots,p$ and some rules of the form “task $i$ before task $j$”. (The rules must not contradict each other.) Such a system is called a *partially ordered set*, or poset. An **allowed order** is a list of all tasks that respects the rules.
 ? Many lists can be allowed | If there are no rules, all $p!$ lists are allowed. | Such problems appear when a mine plans its digging, a power station its maintenance, or a computer its programs.
@@ -33,7 +34,7 @@ Real zeros are valuable. If a polynomial with non-negative coefficients has only
 Joseph Neggers had asked the question for rules that fit the numbers: if $i$ must come before $j$, then $i\lt j$. Richard Stanley extended it to all numberings. Brändén’s examples disprove the extended version.
 ? Two versions | The version of Neggers was disproved a little later by John Stembridge.
 
-# 2. Two queues | A count without effort
+# 2. Two disjoint chains | A count without effort
 ? Merge two queues | Like two lanes of cars that become one.
 Our first poset consists of two queues: $1$ before $2$ before … before $m$, and $m+1$ before $m+2$ before … before $m+n$. An allowed order is a way to merge the two queues. There are $\tbinom{m+n}m$ ways: choose the places for the first queue.
 ? Merging | Within each queue nobody overtakes.
@@ -72,7 +73,7 @@ So $G$ has the zero $t=x/(1+x)$ for each of the $n$ zeros $x$ between $-1$ and 0
 !rolle | Zeros of the derivatives.
 ? Differentiate | The zeros at the ends move inside, one by one.
 
-# 3. One more rule | The example
+# 3. The counterexample | The example
 ? The smallest change | Forbid a single order.
 Now add one rule to the two queues: $m+1$ must come before $m$. So the first of the second queue comes before the last of the first queue.
 ? The queues are linked | The rule goes against the numbers: the larger number $m+1$ has to come first.
@@ -90,7 +91,7 @@ For each number $M$ there is a number $N$ such that $W$ has more than $M$ non-re
 ? The conjecture fails badly | Not by accident for a special example, but always for long queues.
 ::
 
-# 4. The limit is a wave | A famous function
+# 4. The limit function | A famous function
 ? What do long queues look like? | Rescale, and a limit appears.
 The coefficients grow very fast. So replace $t$ by $z/(mn)$. Since $\tbinom nk=\frac{n^k}{k!}\,\gamma_{n,k}$, we get
 ? Divide out the growth | $\tbinom nk=\frac{n(n-1)\cdots(n-k+1)}{k!}$. Take $n$ out of each factor.
@@ -143,7 +144,7 @@ At a zero $u$ really changes its sign. Otherwise $u=u'=0$ at this point, and the
 !compare | The sine and the Bessel wave.
 ? Shift the sine | Between two zeros of the sine there is always a zero of the wave.
 
-# 5. The end of the proof | Counting zeros
+# 5. End of the proof | Counting zeros
 ? Many zeros before, none after | That is the plan.
 :: Proof of Theorem 4 | paper: Theorem 1 | status: full
 ? Put the lemmas together | $G$ has only real zeros. After the shift most of them are gone.
@@ -161,7 +162,7 @@ Together with $z=0$ we get at most $n-r+2$ real zeros of $W$. But $W$ has $n$ ze
 The argument also explains *why* it is false. The zeros of $G$ are zeros of a wave whose hills become flat. It is enough to move the axis a little, and most crossings disappear.
 ? A fragile property | Having only real zeros can be destroyed by a small change.
 
-# 6. Explicit examples | How long must the queues be?
+# 6. Explicit counterexamples | How long must the queues be?
 ? Theorem 4 only says “long enough” | How long is that?
 By exact arithmetic one can count the real zeros of a polynomial with whole-number coefficients. The method is due to Jacques Charles François Sturm (1829): a chain of divisions with remainder, and then only signs are counted. The paper gives two examples.
 ? No rounding | So the result is a proof, not only a picture.

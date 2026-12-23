@@ -8,6 +8,7 @@
 @paper Keith McNulty, “Haiman’s conjecture for n ≤ 10: Kazhdan–Lusztig positivity of monomial immanants”, version 2, 2 November 2026
 @source https://arxiv.org/abs/2610.41555v2
 @pdf https://arxiv.org/pdf/2610.41555v2
+@abstract Haiman conjectured that monomial immanants of Kazhdan–Lusztig basis elements have non-negative coefficients. We explain how the conjecture is verified by computer for $n\leq10$. A stability argument and a reduction to extremal pairs make the calculation possible. We also discuss an order on partitions and related questions beyond class functions.
 @scope **What this page proves.** Haiman’s conjecture is still open in general. We prove everything that turns the big calculation into a theorem: the reduction to size ten, the compression with tables, and the consequences. We quote basic facts about Kazhdan–Lusztig polynomials and the theorem of Rhoades and Skandera. One direction of the last theorem is outlined. We cannot repeat the calculation for size ten here, which used 192 processors. We wrote our own program for sizes 2 to 6: all 8,902 polynomials are positive, symmetric and rise to the middle. The author states that an AI assistant helped with programs and text, and that the author checked the results and is responsible for them.
 @sym S_n | All $n!$ rearrangements of $1,\dots,n$.
 @sym \lambda | A partition of $n$: numbers that add up to $n$, the largest first.
@@ -18,7 +19,7 @@
 @sym K_{a,\mu} | The Kostka number: how many semistandard fillings of shape $a$ use $\mu_i$ copies of $i$.
 @sym N_a | The immanant of the irreducible character $a$, divided by its value at the identity.
 
-# 1. Determinants with other weights | Immanants
+# 1. Introduction | Immanants
 ? Plus and minus are only one choice | What happens with other weights?
 Take a square table $x$ of numbers. Choose one entry in each row so that no column is used twice, and multiply. There are $n!$ such products, one for each rearrangement $\sigma$. Give each product a weight $f(\sigma)$ and add up:
 ? One product for each rearrangement | In row $i$ we take the entry in column $\sigma(i)$.
@@ -55,7 +56,7 @@ The immanant with the weights $\varphi^\lambda$ is non-negative on each totally 
 ? Known cases | Partitions with parts at most 2, hooks, and, by this paper, all partitions of $n\leq10$.
 ::
 
-# 2. A finer set of building blocks | Haiman’s conjecture
+# 2. Monomial immanants | Haiman’s conjecture
 ? Infinitely many tables, finitely many numbers | Replace “for all tables” by “for all rearrangements”.
 For two rearrangements write $v\leq w$ if one gets from $w$ down to $v$ by exchanges that each remove disorder (the Bruhat order). In 1979 Kazhdan and Lusztig found a polynomial $P_{v,w}(q)$ for each such pair. (Our page on Problem 15 explains where they come from.) We need only their values at $q=1$ for now.
 ? Disorder | The length $\ell(w)$ is the number of pairs in the wrong order.
@@ -83,7 +84,7 @@ Haiman’s conjecture is true for all $n\leq10$, all partitions $\lambda$ and al
 ? A theorem with a computer | The calculation is exact, with whole numbers only.
 ::
 
-# 3. Blocks of ones decide | Three cones
+# 3. The three cones | Three cones
 ? How strong is the conjecture? | It answers the question about immanants completely.
 Let $J_\mu$ be the table with blocks of ones along the diagonal, of sizes $\mu_1,\mu_2,\dots$, and zeros elsewhere.
 ? The simplest test tables | One for each partition.
@@ -117,7 +118,7 @@ For $n\leq10$ Stembridge’s conjecture is true. And an immanant is non-negative
 ? A finite test | For $n=10$ one has to look at 42 tables only.
 ::
 
-# 4. It is enough to check size ten | Stability
+# 4. Stability | Stability
 ? Smaller sizes are hidden in larger ones | One calculation instead of nine.
 :: Lemma 9 (Two parts side by side) | paper: Lemma 2.1 | status: outline
 ? If $w$ splits, the numbers split | Like independent events.
@@ -140,7 +141,7 @@ The second part is the identity $e$ of $S_k$. Nothing is below it except itself,
 ? Example | For $w=2\,3\,1$ and $\lambda=(3)$ the number is 3. For $2\,3\,1\,4$ and $\lambda=(3,1)$ it is also 3.
 ::
 
-# 5. From a trillion to a billion | Pairs that decide
+# 5. Reduction of the computation | Pairs that decide
 ? How much must be stored? | For size 10 there are about $10^{12}$ pairs $v\leq w$. That is too much.
 The polynomials repeat a lot. Suppose $w$ goes *down* between the places $i$ and $i+1$. Then $P_{v,w}$ does not change if one exchanges the entries of $v$ at these two places. The same holds with values: if in $w$ the value $k+1$ stands before $k$, one may exchange the values $k$ and $k+1$ in $v$. This is a basic rule, proved by Kazhdan and Lusztig.
 ? A symmetry of the polynomials | It depends on the descents of $w$ only.
@@ -183,7 +184,7 @@ Similarly, a member with the most disorder uses in each value block the largest 
 For $n=10$ exactly 1,252,173,030 pairs remain. This fits into the memory of a large computer. Our own program counted the pairs for smaller sizes: for $n=4$ there are 30 instead of 213, for $n=5$ there are 242 instead of 3,781, and for $n=6$ there are 2,940 instead of 98,407.
 ? The saving grows | About 7 times for $n=4$, about 33 times for $n=6$, several hundred times for $n=10$.
 
-# 6. The calculation, by hand for one case | $w=3412$
+# 6. An example | $w=3412$
 ? The first interesting case | The smallest $w$ with a polynomial that is not 1 is $3412$ (together with $4231$).
 **Step 1: the polynomials.** One calculates them from shorter to longer elements. Pick an exchange $s$ of two neighbouring values that shortens $w$, and let $u=sw$. Then
 ? A recursion | It uses only polynomials for the shorter element $u$.
@@ -218,7 +219,7 @@ $$c_{(3),321}(q)=2(1+q+q^2)+(q^3-1)=1+2q+2q^2+q^3.$$
 Our program used these rules for sizes up to 6. As a test we also built the matrices of the Hecke algebra directly for sizes 3, 4 and 5 and compared the traces at $q=2$ and $q=3$. They agree.
 ? Two ways to the same number | Such double checks are the heart of trustworthy computing.
 
-# 7. Can one trust it? | A theorem from 192 processors
+# 7. Verification | A theorem from 192 processors
 ? A proof that nobody can read line by line | So one needs good tests.
 The big run for the numbers took 279 seconds, the one for the polynomials an hour and a half. No coefficient is negative, each polynomial is symmetric and has one hill. The largest coefficient is 35,419,702. The author reports 13 kinds of checks. The most important are:
 ? What the paper reports | We repeat this from the paper. We did not run the program for $n=10$ ourselves.
@@ -235,7 +236,7 @@ The big run for the numbers took 279 seconds, the one for the polynomials an hou
 The weakest point, says the author openly, is the last step for the polynomials with general $q$: it is tested independently only for a sample of 300 elements and two values of $q$.
 ? Honest science | A good paper tells you where a mistake could hide.
 
-# 8. Which average is larger? | An order on partitions
+# 8. Dominance and averages | An order on partitions
 ? A consequence of Theorem 5 | Compare the immanants of irreducible characters.
 For each partition $a$ of $n$ there is an irreducible character $\chi^a$. It is $\sum_\mu K_{a,\mu}\,\varphi^\mu$ with the *Kostka numbers* $K_{a,\mu}$. Divide by the value at the identity, $f^a=K_{a,(1,\dots,1)}$. The result is the normalized immanant $N_a$. For $a=(n)$ it is the permanent, for $a=(1,\dots,1)$ the determinant.
 ? Fair comparison | Now each $N_a$ is 1 on the unit table.
@@ -302,7 +303,7 @@ Use three factors with parameters $t_1,t_2,t_3$ below the diagonal and three wit
 The author proves in a companion paper that this pattern continues: for each $n$ the isolated elements are exactly the smooth ones. One half of this was known from work of Mark Skandera.
 ? So class functions are special | For them the simple test with blocks of ones is enough, at least up to size 10.
 
-# 10. What remains open | From ten to infinity
+# 10. Open problems | From ten to infinity
 ? A verification is not a proof for all $n$ | But it is strong evidence, and it finds patterns.
 Haiman’s conjecture is open for $n\geq11$ in general. For the special partitions with one long row and all other parts 1, called hooks, the same author has proved it for every $n$. That is the subject of the second page on Problem 19. For size 11 one would have to store about $5\cdot10^{10}$ pairs.
 ? Forty times more | Possible perhaps, but a new idea would be better.

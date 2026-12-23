@@ -7,6 +7,7 @@
 @paper Nicholas A. Loehr, “An Outrageous Bijective Proof of the q,t-Symmetry Property of Macdonald Polynomials”, version 1, 9 December 2026
 @source https://arxiv.org/abs/2612.15693v1
 @pdf https://arxiv.org/pdf/2612.15693v1
+@abstract The modified Macdonald polynomials satisfy $\widetilde H_\mu(x;q,t)=\widetilde H_{\mu'}(x;t,q)$. We explain a proof of this symmetry by explicit bijections on fillings. The algebraic argument, which uses determinants and division, is replaced step by step by operations on signed collections of objects. The resulting bijection is explicit but far from simple.
 @scope **What this page proves.** We prove in full: why three facts force the symmetry, how matchings can be added, chained and divided, and why swapping two neighbouring numbers keeps both scores. We quote the formulas for signed fillings from Haglund, Haiman and Loehr. The step that joins everything is outlined, because the paper itself sends the reader to a second paper for part of it. The paper is a few weeks old and, as far as we know, not yet refereed. We tested the examples and all the maps shown here by computer for small shapes.
 @sym \mu' | The flipped shape: rows of $\mu$ become columns.
 @sym \mathrm{maj} | The first score. It counts places where a number is larger than the one below, with extra points for boxes above.
@@ -16,7 +17,7 @@
 @sym S\mapsto T | An explicit pairing cancels part of the signed collection $S$, and what is left matches $T$.
 @sym \lambda\trianglelefteq\mu | For every $i$, the first $i$ parts of $\lambda$ add up to at most the first $i$ parts of $\mu$.
 
-# 1. Two scores that trade places | The puzzle
+# 1. Introduction | The puzzle
 ? A game with boxes | Fill a shape with numbers. Two rules give two scores. Then flip the shape.
 Draw a shape with rows of boxes, the longest row at the bottom. Write a number in each box. We read the boxes row by row from the top, each row from left to right. The two scores are defined with a picture in mind:
 ? Two different kinds of disorder | One score looks up and down, the other one looks mostly left and right.
@@ -38,7 +39,7 @@ For every shape $\mu$ with flipped shape $\mu'$ we have $C_\mu(x;q,t)=C_{\mu'}(x
 The algebraic proof is short. The open problem asks for more: a **bijection**, a rule that gives each filling of $\mu$ its own partner among the fillings of $\mu'$, with the scores exchanged. If you stand before two halls with equally many chairs, a count tells you that they match. A bijection tells you *which* chair goes with which.
 ? Which one goes with which? | This is problem 30 in the OPAC collection. It was solved earlier for special shapes such as hooks.
 
-# 2. What would not count | The trap of counting first
+# 2. What counts as a bijective proof | The trap of counting first
 ? A rule that begs the question | Equal numbers of things can always be matched, by lining them up. That explains nothing.
 Here is a cheap “solution”. List the fillings of $\mu$ with scores $(i,j)$ in dictionary order, do the same for $\mu'$, and send the first to the first, the second to the second. This is a clear rule. But how do we know that both lists have the same length? Only from Theorem 1. So the rule uses the very fact that it should explain.
 ? Circular reasoning | The rule works only because the theorem is already known.
@@ -47,7 +48,7 @@ The paper draws a strict line here. Each building block must be a map that we ca
 The plan sounds simple: take the algebraic proof and replace each step by a matching. An equation $A=B$ becomes a matching of objects. A minus sign becomes a colour. The difficult parts are *subtracting* and *dividing*.
 ? Translate line by line | We first look at the algebra, then build the tools, and then translate.
 
-# 3. The short proof by algebra | Three facts pin it down
+# 3. The algebraic proof | Three facts pin it down
 ? The skeleton | The big matching follows the bones of this argument.
 We need one operation. For a symmetric expression $f$, let $f[z]$ be the result of replacing each power sum $p_k=x_1^k+x_2^k+\cdots$ in $f$ by $(z^k-1)p_k$. For instance, since $m_{(1,1)}=\frac12(p_1^2-p_2)$,
 ? A stretch with signs | Think of each letter $x$ as split into a positive copy, marked with $z$, and a negative copy.
@@ -94,7 +95,7 @@ Let $\mu=(2)$ and $Z=z_1m_{(2)}+z_2m_{(1,1)}$. Row 1 says $z_1=0$. Row 2 says $(
 ? Notice the division | To make this a matching, we must divide by $1-q$ using objects. That is the next topic.
 ::
 
-# 4. Collections with signs | Adding, multiplying, chaining
+# 4. Signed collections | Adding, multiplying, chaining
 ? Coins and debts | Objects have a sign, plus or minus, and a weight such as $q^2t^{-1}$.
 Replace a polynomial by a finite collection $S$ of objects, each with a sign and a weight. Its *total* is the signed sum of the weights. Adding means putting two collections together. Multiplying means forming all pairs, where signs and weights multiply. Changing all signs means subtraction.
 ? Things in place of numbers | $1-q$ becomes a collection of two objects: a positive one of weight 1 and a negative one of weight $q$.
@@ -124,7 +125,7 @@ For square tables of collections: if $A\mapsto B$ then $\det A\mapsto\det B$; fu
 ? Multiply back | The last rule replaces “dividing by a table”. It leaves the factor $\det A$, and this must still be divided out.
 ::
 
-# 5. Dividing with objects | The surprising tool
+# 5. Division by an exposed unit | The surprising tool
 ? From $S\cdot T$ back to $T$ | If all pairs $(s,t)$ cancel, does $T$ cancel? For numbers this is division.
 Numbers allow the step from $(1-q)z=0$ to $z=0$. For collections one needs an idea: the geometric series $\frac1{1-H}=1+H+H^2+\cdots$. It becomes the collection of all finite *lists* of objects from $H$.
 ? Lists do the dividing | The list may be empty. That is the term 1. | Electrical engineers use the same series for a signal that goes round a feedback loop again and again.
@@ -153,7 +154,7 @@ Shift all weights and signs so that $u$ becomes the object 1. Then $S$ has the f
 It is important that the object really stands alone. A corner weight whose *total* is $\pm1$ is not enough, if it comes from two plus objects and one minus object. This causes trouble for $\det A$: for $\mu=(2,1,1)$ its total starts with $t^9$, but among the objects there are two of weight $t^{10}$, one plus and one minus. That is why the proof multiplies by $\det C$ first and divides by $\det L$, whose factors behave well.
 ? A detour with a purpose | We recomputed this example. The two objects of weight $t^{10}$ cancel in the total, but they stand in the way at the corner.
 
-# 6. Renaming the numbers | A swap that keeps both scores
+# 6. A symmetry of fillings | A swap that keeps both scores
 ? The first new matching | Exchange how often $a$ and $a+1$ occur, and keep maj and inv.
 Fact 2 says that $C_\mu$ is symmetric. In terms of fillings: there are as many fillings with three 1s and one 2 as with one 1 and three 2s, for each pair of scores. The paper gives an explicit matching, also based on an idea from the AI manuscript.
 ? Same scores, other supply | It is enough to swap the supplies of two neighbouring numbers. Then any order can be reached.
@@ -200,7 +201,7 @@ In the filling take all boxes with $a$ or $a+1$. Remove each pair where $a+1$ st
 ? Both scores are safe | The two scores depend only on descents and inversions.
 ::
 
-# 7. Fillings with plus and minus | Where the zeros come from
+# 7. Signed fillings and triangularity | Where the zeros come from
 ? The pairings behind Fact 2 | Here we see why so many entries of the table $L$ are 0.
 The operation $f[z]$ splits each letter into a positive and a negative copy. For fillings this means: every number $i$ may also appear as a negative number $\bar\imath$. Haglund, Haiman and Loehr describe $C_\nu[q]$ and $C_\nu[t]$ by such signed fillings, with two different orders for the numbers:
 ? Two ways to queue | In both orders $1$ is the smallest number.
@@ -239,7 +240,7 @@ In fact the diagonal entries have beautiful product formulas. With arm the numbe
 $$\prod_{c\in\nu}\bigl(t^{\mathrm{leg}(c)+1}-q^{\mathrm{arm}(c)}\bigr).$$
 ? The formula for $q$ | It is the same with $q^{\mathrm{arm}+1}-t^{\mathrm{leg}}$. We checked both for all shapes with up to 4 boxes. The paper says that AI software found them from data.
 
-# 8. Assembling the machine | From tests to a matching
+# 8. Proof of the main theorem | From tests to a matching
 ? All parts are ready | Now replace the numbers in Section 3 by collections.
 Replace $C$ by the table of collections of fillings: row $\lambda$ and column $\nu$ hold the fillings of $\nu$ with supply $\lambda$. Let $Z$ be the fillings of $\mu$, taken as positive, together with the fillings of $\mu'$, taken as negative and with $q$ and $t$ exchanged. We want $Z\mapsto\varnothing$: then each filling of $\mu$ has cancelled with one of $\mu'$, and this is the matching.
 ? The goal in new clothes | All fillings of $\mu$ are plus and all of $\mu'$ are minus. So partners are always on opposite sides.
@@ -274,7 +275,7 @@ Because of the zeros, $\det L$ is just the product of the diagonal entries $L(\n
 ? Divide again and again | For shapes with 6 boxes there are 10 divisions, and each one uses lists and chasing.
 ::
 
-# 9. What do we learn? | Useful or outrageous?
+# 9. Concluding remarks | Useful or outrageous?
 ? An honest verdict | The author himself calls the matching outrageous.
 The rule is explicit, but nobody would want to carry it out by hand, even for small shapes. It also explains no new property of the scores. A short and natural matching, which one could describe to a friend, is still missing.
 ? Solved, and still open | The problem asked for an explicit matching, and this is one. The dream of a simple one remains. | On the day this paper appeared, Graham Hawkes announced a different solution, found independently. We have not checked it.

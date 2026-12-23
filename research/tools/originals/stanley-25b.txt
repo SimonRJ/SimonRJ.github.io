@@ -8,6 +8,7 @@
 @paper Alexander Divoux, Chayim Lowen and Shouda Wang, “Matroid flat counts are not unimodal”, version 1, 24 July 2026
 @source https://arxiv.org/abs/2607.22515v1
 @pdf https://arxiv.org/pdf/2607.22515v1
+@abstract Rota conjectured in 1971 that the numbers $W_i$ of flats of rank $i$ of a matroid form a unimodal sequence. We present the counterexample found in 2026. Starting from a matroid with $W_i^2\lt W_{i-1}W_{i+1}$, one tilts the sequence by lifting every element many times to a larger space, and obtains two peaks. We give exact numbers.
 @scope **What this page proves.** We prove everything, and we go one step further than the paper: it shows that counterexamples exist, using estimates for large numbers and a theorem on prime numbers. We give exact numbers for one example instead, found with our own program. We also describe the flats directly in the network, without the dual matroid used in the paper. The authors say that an AI system helped them to find a first example of a related kind, and that they wrote the paper themselves. We found no mistake.
 @sym W_i | The number of flats of rank $i$.
 @sym r | The rank of the whole set. In a network with $n$ connected points it is $n-1$.
@@ -16,7 +17,7 @@
 @sym \tbinom tk | The number of ways to choose $k$ things from $t$.
 @sym W'_i | The number of flats of rank $i$ after the lift.
 
-# 1. Points, lines, planes | The question
+# 1. Introduction | The question
 ? How many flats of each size? | Every flat is a set that is already full.
 Take a finite set of vectors. A **flat** is the part of the set that lies in some subspace: the vectors on a line through the origin, on a plane, and so on. Its **rank** is the dimension of the space that its vectors span. Let $W_i$ be the number of flats of rank $i$.
 ? Full sets | A flat contains every vector of the set that lies in its span. | Engineers know the rank from systems of equations: it counts how many equations really say something new.
@@ -32,7 +33,7 @@ For every matroid, and so for every set of vectors and every network, the sequen
 Mason’s stronger inequality fell first. In 2026 Matt Larson found networks that violate it. But his sequences still have only one peak. The new paper turns a violated inequality into a real valley.
 ? From a dent to a valley | That is the idea of the whole proof.
 
-# 2. A network with four ways | Larson’s example
+# 2. Larson’s example | Larson’s example
 ? Two towns and four roads between them | Three long roads and one short one.
 Take two points $A$ and $B$. Connect them by three separate long ways with $t$ lines each and by one single line. This network has $3t+1$ lines and $3t-1$ points, so its rank is $r=3t-2$.
 ? Count the points | $t-1$ new points on each long way, plus $A$ and $B$.
@@ -73,7 +74,7 @@ But this sequence still has only one peak: $W_{73}>W_{74}>W_{75}$. It falls, onl
 !dent | The dent on the slope.
 ? Choose $t$ | The quotient crosses 1 at $t=26$.
 
-# 3. Tilt the slope | Multiply by powers
+# 3. Tilting the sequence | Multiply by powers
 ? A simple observation | It links the two kinds of sequences.
 Take a sequence of positive numbers and multiply the $i$th number by $c^i$. This tilts the picture. If $W_i^2\lt W_{i-1}W_{i+1}$, then there is a number $c$ with
 ? Make both neighbours larger | $c$ must be larger than $\frac{W_i}{W_{i+1}}$ and smaller than $\frac{W_{i-1}}{W_i}$.
@@ -84,7 +85,7 @@ $$c^{\,i-1}W_{i-1}>c^{\,i}W_i\lt c^{\,i+1}W_{i+1}.$$
 So we need a construction that turns a matroid into another one whose numbers of flats are $c^iW_i$. There is one that does almost this, invented by Geoff Whittle in 1989 for another purpose.
 ? Almost | There is a small extra term. We will see that it does no harm.
 
-# 4. The lift | Many copies of each vector
+# 4. Lifting a matroid | Many copies of each vector
 ? Work with remainders | Our vectors have entries $0,1,\dots,p-1$.
 Let $p$ be a prime number. We calculate with remainders modulo $p$. This is a number system in which one can add, subtract, multiply and divide, and in which linear algebra works as usual.
 ? A finite number system | For $p=5$: $3+4=2$ and $2\cdot3=1$. Such systems are used in codes on phones, discs and in space travel.
@@ -144,7 +145,7 @@ The numbers $W'_i$ themselves have up to about 150 digits. That explains why nob
 Our program looked for more examples. In this family $t=28$ is the smallest possible value, and there $p=59$ and $p=61$ work. With four long ways instead of three, already $t=25$ and $p=31$ give a valley. That example has 3,132 vectors.
 ? Our own search, with exact whole numbers | We do not know whether there are much smaller examples.
 
-# 6. The way of the paper | Without explicit numbers
+# 6. The asymptotic argument | Without explicit numbers
 ? Why there must be counterexamples | A general mechanism.
 The authors argue more generally. By Corollary 3 the quotient $W_{k-1}W_{k+1}/W_k^2$ with $k=r-2$ grows with $t$ beyond every bound. So choose $t$ such that it is larger than 4. Then $\frac{W_{k-1}}{W_k}$ is more than four times as large as $\frac{W_k}{W_{k+1}}$.
 ? Room for a prime number | Between the two quotients there is a factor of 4.
@@ -153,7 +154,7 @@ By a theorem of Chebyshev there is a prime number between $x$ and $2x$ for each 
 So there are infinitely many counterexamples, and the valley can be made as deep as one likes.
 ? How deep? | The ratio of the neighbours to the middle grows with $t$, if one also finds a prime number at the right place.
 
-# 7. What remains true | And what is still open
+# 7. Remarks and open problems | And what is still open
 ? Half of the conjecture survives | And it is a deep theorem.
 :: Fact 7 (The first half rises) | paper: Introduction | status: quoted
 ? Proved by Braden, Huh, Matherne, Proudfoot and Wang | For vectors already in 2017 by Huh and Wang.

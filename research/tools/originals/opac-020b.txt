@@ -7,7 +7,8 @@
 @paper Sridhar P. Narayanan, “Hook restriction coefficients”, version 2, 17 December 2025
 @source https://arxiv.org/abs/2403.03443v2
 @pdf https://arxiv.org/pdf/2403.03443v2
-@scope **What this page proves.** We quote three classical facts: averages of characters count copies, Frobenius’s formula, and the Pieri rule. From these the whole result is proved here. Our proof of the formula for Specht polynomials is shorter than the paper’s and takes another road. The main theorem on this page is worded a little differently from the printed one, because our computer check found cases where the printed wording gives too few. Section 7 explains this.
+@abstract The restriction coefficients count how often an irreducible representation of $S_n$ occurs in an irreducible polynomial representation of $GL_n$. For hook shapes $(k|\ell)$ we prove a combinatorial formula: the coefficient is the number of supertableaux with $\ell+1$ barred entries and weight $k$ that satisfy one condition on the last row. The proof uses a generating function and two sign-reversing involutions.
+@scope **What this page proves.** We quote one classical fact: averages of characters count copies. Frobenius’s formula and the Pieri rule are proved in the last sections, and the whole result is proved here. Our proof of the formula for Specht polynomials is shorter than the paper’s and takes another road. The main theorem on this page is worded a little differently from the printed one, because our computer check found cases where the printed wording gives too few. Section 7 explains this.
 @sym S_n | All shuffles (permutations) of $n$ things.
 @sym r_{\mu\lambda} | How many times the shuffle pattern $\mu$ appears inside the matrix pattern $\lambda$.
 @sym (k|\ell) | The hook with $k$ boxes to the right of the corner and $\ell$ boxes below it.
@@ -15,7 +16,7 @@
 @sym \bar r | The barred number $r$. In the pictures it is red, and plain numbers are blue.
 @sym \mu[n] | The shape $\mu$ with a long first row on top, so that there are $n$ boxes in total.
 
-# 1. Shuffles hidden inside a bigger symmetry | What is being counted?
+# 1. Introduction | What is being counted?
 ? A small experiment | Take three letters and look at all products of two of them. Then swap letters.
 Take the six products $x^2,\ y^2,\ z^2,\ xy,\ xz,\ yz$. Any $3\times3$ matrix can act on the letters, and it mixes all six products together. Now allow only shuffles of $x,y,z$. A shuffle can never turn $x^2$ into $xy$. So the family falls apart into pieces that do not mix.
 ? Fewer moves, more pieces | With few moves allowed, more things stay separate. | Chemists use this idea when a molecule loses part of its symmetry and one spectral line splits into several.
@@ -30,9 +31,9 @@ These numbers can be computed by a long calculation with minus signs. The **rest
 The paper solves it when $\lambda$ is a **hook** $(k|\ell)$: one row and one column that share a corner. The row has $k$ more boxes and the column has $\ell$ more.
 ? An L-shape | $(2|1)$ has a first row of 3 boxes and one box below the corner. The family of six is the hook $(1|0)$.
 
-# 2. The answer in one picture | Fill the boxes with coloured numbers
+# 2. Supertableaux and the main theorem | Fill the boxes with coloured numbers
 ? The rule first, the reason later | You can use the answer before you know why it works.
-Use the numbers $0,1,2,\dots$ in two colours. A *plain* number is blue in the pictures. A *barred* number $\bar r$ is red. Put them in this order:
+Use the numbers $0,1,2,\dots$ in two colours. A *plain* number is written $r$ and a *barred* number is written $\bar r$. Put them in this order:
 ? One long queue | Every plain number stands just in front of its barred twin.
 $$0\lt\bar0\lt1\lt\bar1\lt2\lt\bar2\lt\cdots$$
 ? Next in line | After $\bar{0}$ comes $1$. This neighbour relation is important in Section 6.
@@ -53,7 +54,7 @@ Let $\mu$ be a partition of $n$ and $k,\ell\geq0$. Then $r_{\mu(k|\ell)}$ is the
 !count | Choose a shape and a hook. The page lists the fillings.
 ? Try the experiment again | For the hook $(1|0)$ and the shapes $(3)$ and $(2,1)$ you find 2 and 2, as in Section 1.
 
-# 3. Only cycles matter | Turning symmetries into polynomials
+# 3. Characters as polynomials in cycle counts | Turning symmetries into polynomials
 ? From shuffles to numbers | A shuffle is described well enough by the lengths of its cycles.
 Follow one thing through a shuffle: it moves, moves again, and at some time it comes home. This is a *cycle*. Let $x_i$ be the number of cycles of length $i$. For each family of patterns there is a number, called the **character**, for each shuffle. It depends only on $x_1,x_2,\dots$ In the experiment it is the number of products that stay fixed.
 ? A fingerprint | For the six products, swapping $x$ and $y$ leaves $z^2$ and $xy$ in place. The character is 2.
@@ -65,7 +66,7 @@ Expanding the powers gives polynomials in the $x_i$. For example $H_2=\binom{x_1
 ? One formula for all sizes | That is the strength of character polynomials: they do not care how many letters there are.
 Hooks come from multiplying the two families. This is the first classical fact we use:
 ? The Pieri rule | A row times a column gives two hooks, depending on where the corner goes.
-:: Fact 3 (Pieri rule for a row and a column) | paper: quoted | status: quoted
+:: Fact 3 (Pieri rule for a row and a column) | paper: quoted | status: later
 ? Two hooks | $H_aE_b$ is one hook with a longer arm plus one hook with a longer leg.
 For $a,b\geq1$ the product $H_aE_b$ is the character of the hook $(a-1|b)$ plus that of $(a|b-1)$. Solving this step by step, the character of the hook $(k|\ell)$ is
 ? Subtract again and again | Each step removes the unwanted hook and creates a smaller error, until nothing is left.
@@ -75,13 +76,13 @@ $$S_{(k|\ell)}=\sum_{j=0}^{\ell}(-1)^jH_{k+1+j}E_{\ell-j}.$$
 !cycles | Choose the cycles of a shuffle and read off the characters.
 ? Characters live | With $x_1=n$ and nothing else you have the shuffle that does nothing. Then the characters are the sizes of the families.
 
-# 4. A formula for the atoms | Specht polynomials
+# 4. Specht polynomials | Specht polynomials
 ? The atoms are polynomials too | The atom $\mu[n]$ also has one formula for all large $n$.
 Take a shape $\mu$ and add a long first row until there are $n$ boxes. The result is $\mu[n]$. Its character is given by one polynomial $q_\mu$ in $x_1,x_2,\dots$ for all $n\geq|\mu|+\mu_1$. It is called the **Specht polynomial**. The simplest ones are
 ? Small cases | $q_{(1)}$ is the number of fixed things minus 1. That is the “differences” pattern.
 $$q_{(1)}=x_1-1,\qquad q_{(2)}=\tbinom{x_1}2+x_2-x_1,\qquad q_{(1,1)}=\tbinom{x_1}2-x_2-x_1+1.$$
 ? Check one | For $n=4$ and the shuffle that does nothing, $x_1=4$. Then $q_{(2)}=6-4=2$ and $q_{(1,1)}=6-4+1=3$. These are the sizes of the atoms $(2,2)$ and $(2,1,1)$.
-:: Fact 4 (Frobenius’s formula) | paper: see its reference to Macdonald’s book | status: quoted
+:: Fact 4 (Frobenius’s formula) | paper: see its reference to Macdonald’s book | status: later
 ? A machine for characters | Multiply sums of powers, multiply by a fixed factor, and read off one coefficient.
 Let $\nu=(\nu_0,\nu_1,\dots,\nu_d)$ be a partition of $n$. Its character at a shuffle with $x_i$ cycles of length $i$ is the coefficient of $t_0^{\nu_0}\cdots t_d^{\nu_d}$ in
 ? Read off a coefficient | The first product is the fixed factor. The second one has one bracket for each cycle.
@@ -103,7 +104,7 @@ Apply Fact 4 to $\nu=\mu[n]$. All terms have total degree $n$, so the exponent o
 One warning about reading the paper’s version: the equation there is written as a sum over partitions $\mu$ only. The product also has terms whose exponents do not come from a partition. The two sides agree in the coefficients that belong to partitions, and only these are used.
 ? A small point of wording | We tested the formula against 442 characters by computer, and all agreed.
 
-# 5. All multiplicities in one product | Averages do the counting
+# 5. A generating function for the multiplicities | Averages do the counting
 ? How to count atoms | Multiply two characters and take the average over all shuffles. The average is the number of copies.
 The third classical fact: the number of copies of the atom $\mu$ in a family with character $f$ is the average of $\chi_\mu\cdot f$ over all $n!$ shuffles.
 ? Like tuning a radio | Different atoms average to 0 against each other, and an atom with itself averages to 1. So the average picks out one station.
@@ -124,7 +125,7 @@ Since $\sum_iy^i/i=-\ln(1-y)$, the exponential of the sum is the product of the 
 ? Logarithms undo exponentials | Each term $y$ becomes one factor $1/(1-y)$. A term with a minus sign lands in the numerator.
 ::
 
-# 6. Making the minus signs cancel | Two clever pairings
+# 6. Sign-reversing involutions | Two clever pairings
 ? Pair up plus and minus | If each minus object has a plus partner, both can be thrown away. | Accountants do the same when a payment and its refund cancel.
 **First signs: the factor in front.** Multiply out $\prod_{i\lt j}(1-t_j/t_i)$. This is a Vandermonde determinant. It equals the sum of $\pm\prod t_i^{\,i-\sigma(i)}$ over all permutations $\sigma$ of $1,\dots,d$. The other product in Theorem 6 stays the same when the $t_i$ are renamed. So the coefficient in Theorem 6 is a signed count of fillings of diagrams with changed row lengths: row $i$ has $\mu_{\sigma(i)}-\sigma(i)+i$ boxes. In each row the numbers go up, and barred numbers do not repeat. Columns have no rule yet.
 ? Rows only | Each row chooses its own factors, without looking at the other rows. The sign is that of $\sigma$.
@@ -174,7 +175,7 @@ Now $a_{\ell+1}$ counts fillings with no bars at all but with a barred marked ce
 ? Done | A signed sum has turned into a plain count.
 ::
 
-# 7. A word about the printed theorem | Why we changed the wording
+# 7. Remarks on the statement of the theorem | Why we changed the wording
 ? Reading with care | Even good papers can have a sentence that says slightly less than was meant.
 The printed Theorem 5.7 asks that the *largest entry in the last row* be barred. Our version asks this of the marked cell. The two differ when the last row ends in plain numbers $r$ with $\overline{r-1}$ just before them.
 ? The difference in one row | The row $0,\bar0,1$ ends in a plain 1. Its marked cell is $\bar0$.
@@ -186,7 +187,7 @@ For $\mu=(2)$ and the hook $(1|0)$ the true number is 2, since $x^2+y^2$ and $xy
 We compared the two wordings with the true numbers, computed from characters, in 580 cases with up to 6 boxes. The rule with the marked cell was right in all of them. The printed wording gave a different number in 66 of them. The paper’s own steps lead to the marked cell, so we read this as a slip in the final sentence, not in the method.
 ? The method is fine | The pairing in Section 5.2 of the paper is the toggle of Lemma 8, and it gives the right rule.
 
-# 8. When is there nothing to find? | A limit on the shapes
+# 8. A vanishing result | A limit on the shapes
 ? A budget | Each box below the first row costs something. The hook gives you only a limited budget.
 :: Corollary 10 (The largest shape) | paper: Corollary 5.8 | status: full
 ? Small hooks contain only small patterns | Below the first row there can be at most as many boxes as the hook has.
@@ -205,7 +206,63 @@ If all coins are needed, then each box below the first row costs exactly one coi
 As printed, the corollary says that the number is 0 whenever $\mu\neq(k|\ell)$. This is meant only for shapes with exactly $k+\ell+1$ boxes. Smaller shapes do appear: in Section 1 the shape $(2,1)$, which is $(1)$ with a first row, appeared twice.
 ? Another reading note | Small shapes are the common ones. The corollary is about the largest.
 
-# 9. What is still open | From hooks to all shapes
+# 9. Open problems | From hooks to all shapes
 ? One family solved | The general restriction problem is still waiting.
 Hooks work because a hook is a row times a column, up to an alternating sum. The row gives plain numbers, the column gives barred ones, and the two pairings remove the signs. For other shapes $\lambda$ the same start gives a signed count, but nobody knows a pairing that removes all signs. A second paper on this site treats shapes with at most three columns.
 ? Where to go next | Compare with the reader “Count a representation in smaller pieces”. It attacks the same problem from another side. | Skills like this, finding a hidden pairing, are useful in computer science and in checking signals for errors.
+
+# 10. Examples | The rule at work
+? Worked examples | All numbers below come from listing supertableaux. In each case the dimensions add up correctly.
+Here is what Theorem 2 gives for the hooks with two and three boxes and shuffles of $n=6$ things. The atoms are written as shapes with six boxes.
+? How to check a line | The dimensions of the atoms, with multiplicities, must add up to the dimension of the hook’s representation of $GL_6$.
+| hook | family | atoms with multiplicity | dimension |
+| $(1\mid0)$ | products of degree 2 | $2(6)+2(5,1)+(4,2)$ | 21 |
+| $(0\mid1)$ | alternating forms of degree 2 | $(5,1)+(4,1,1)$ | 15 |
+| $(2\mid0)$ | products of degree 3 | $3(6)+4(5,1)+2(4,2)+(4,1,1)+(3,3)$ | 56 |
+| $(1\mid1)$ | mixed symmetry | $(6)+3(5,1)+2(4,2)+2(4,1,1)+(3,2,1)$ | 70 |
+| $(0\mid2)$ | alternating forms of degree 3 | $(4,1,1)+(3,1,1,1)$ | 20 |
+? Five decompositions | The atom $(6)$ has dimension 1, $(5,1)$ has 5, $(4,2)$ has 9 and $(4,1,1)$ has 10.
+Take the first line. We need one barred number and weight 1. For the shape $(6)$ the row can be $0,0,0,0,\bar0,1$ or $0,0,0,0,0,\bar1$. In the first case the last entry is the plain number 1 and the box before it holds $\bar0$, so the marked cell is barred. In the second case the last entry is barred. Both count, and the multiplicity is 2. The two invariants behind them are $x_1^2+\dots+x_6^2$ and $\sum_{i\lt j}x_ix_j$.
+? Two fillings, two invariants | There is no natural pairing between the two, but the numbers agree.
+The last line follows a general pattern. For $k=0$ all entries are $0$ or $\bar0$, with $\ell+1$ barred ones. A barred zero can only stand at the end of a row, and the rows below the first contain nothing else. So the shape is $(n-\ell,1^\ell)$ or $(n-\ell-1,1^{\ell+1})$. In the first case the last entry of the first row is barred as well.
+? The exterior powers | It is well known that $\Lambda^{\ell+1}$ of the permutation representation is the sum of two hook shapes.
+# 11. Proof of the Pieri rule | A row and a column make two hooks
+? Proof of Fact 3 | The claim is about characters of $GL_n$. These are Schur polynomials, sums over tableaux.
+The character of the shape $\lambda$ at a matrix with eigenvalues $z_1,\dots,z_n$ is the Schur polynomial $s_\lambda(z)=\sum_Tz^T$. Here $T$ runs over the fillings of $\lambda$ with numbers from $1$ to $n$ whose rows increase weakly and whose columns increase strictly. For a shuffle the eigenvalues are roots of unity: each cycle of length $i$ contributes all $i$-th roots of 1.
+? Characters as sums over tableaux | $H_a$ is the sum for one row of length $a$, and $E_b$ the sum for one column of length $b$.
+:: Proof of Fact 3 | status: full
+? Compare two smallest entries | The corner of the hook is the smaller one of the two first entries. This decides which hook we get.
+A term of $H_aE_b$ is a pair: a row $r_1\leq\dots\leq r_a$ and a column $c_1\lt\dots\lt c_b$. If $c_1\leq r_1$, make $c_1$ the corner of a hook, with the row to its right and the other $c$’s below it. This is a filling of the hook $(a|b-1)$. If $r_1\lt c_1$, make $r_1$ the corner, with the rest of the row to its right and the whole column below it. This is a filling of the hook $(a-1|b)$.
+? Gluing | In both cases the rows increase weakly and the column strictly, exactly as required.
+Both steps can be undone, because the shape of the hook tells which case occurred. So $H_aE_b=S_{(a|b-1)}+S_{(a-1|b)}$. With $a=k+1$ and $b=\ell$ this reads $S_{(k|\ell)}=H_{k+1}E_\ell-S_{(k+1|\ell-1)}$. Repeating it $\ell$ times ends at $S_{(k+\ell|0)}=H_{k+\ell+1}$ and gives the alternating sum.
+? A telescoping recursion | Each step moves one box from the leg to the arm and changes the sign.
+::
+# 12. Proof of Frobenius’s formula | Orthogonality with generating functions
+? Proof of Fact 4 | We show that the coefficients in the formula are characters of length 1. The same exponential trick as in Section 5 does the main work.
+Let $\alpha=(\alpha_0,\dots,\alpha_d)$ be a list of non-negative integers with sum $n$. Let $M_\alpha$ be the character of the shuffles acting on the ways to put $n$ things into boxes of sizes $\alpha_0,\dots,\alpha_d$. A distribution is fixed by a shuffle if each cycle lies in one box. So $M_\alpha$ is the coefficient of $t^\alpha$ in $\prod_i(t_0^i+\dots+t_d^i)^{x_i}$. If some $\alpha_i$ is negative, put $M_\alpha=0$.
+? Permutation characters | These are easy to compute. The atoms are obtained from them by an alternating sum.
+Expanding $\prod_{i\lt j}(1-t_j/t_i)$ as a determinant shows that the coefficient $\chi_\nu$ in Fact 4 is
+? A determinant of permutation characters | This is the Jacobi–Trudi formula in the language of shuffles.
+$$\chi_\nu=\sum_\sigma\operatorname{sgn}(\sigma)\,M_{(\nu_0-0+\sigma(0),\ \dots,\ \nu_d-d+\sigma(d))}.$$
+? Sum over permutations of 0,…,d | The identity gives $M_\nu$. Every other term belongs to a list that is strictly larger than $\nu$ in dominance order.
+:: Proposition 11 (Orthonormality) | status: full
+? Length one | The average of $\chi_\nu\chi_\lambda$ over all shuffles is an inner product. Different atoms are perpendicular.
+The average of $\chi_\nu\chi_\lambda$ over all $n!$ shuffles is 1 if $\nu=\lambda$ and 0 otherwise.
+? What it implies | An integer combination of atoms whose square has average 1 is a single atom, up to sign.
+::
+:: Proof | status: full
+? Cauchy’s determinant | Two sets of variables are used, one for each of the two characters.
+As in the proof of Theorem 6, adding the averages of $\prod_i\bigl((\sum_at_a^i)(\sum_bs_b^i)\bigr)^{x_i}$ over all $n$ gives $\exp\sum_i\frac1i\sum_{a,b}(t_as_b)^i=\prod_{a,b}\frac1{1-t_as_b}$. So the required average is the coefficient of $t^\nu s^\lambda$ in
+? The exponential trick again | Here $y_i=(\sum t_a^i)(\sum s_b^i)$.
+$$\prod_{a\lt b}\Bigl(1-\frac{t_b}{t_a}\Bigr)\Bigl(1-\frac{s_b}{s_a}\Bigr)\prod_{a,b}\frac1{1-t_as_b}.$$
+? A symmetric expression | Multiplying by powers of the variables turns the first factors into two Vandermonde products.
+Multiply by $\prod_at_a^{d-a}s_a^{d-a}$. By Cauchy’s identity the result is the determinant of the matrix with entries $\frac1{1-t_as_b}$. We need its coefficient at $t_a^{\nu_a+d-a}s_a^{\lambda_a+d-a}$. A term of the determinant is $\pm\prod_a\sum_m(t_as_{\sigma(a)})^m$. The exponents of $t_0,\dots,t_d$ are strictly decreasing, and so are those of $s_0,\dots,s_d$. So only $\sigma=\mathrm{id}$ can contribute, and it does so exactly if $\nu=\lambda$.
+? Strictly decreasing exponents | The shift by $d-a$ removes ties. Equal exponents would allow other permutations.
+::
+:: Proof of Fact 4 | status: full
+? Fix the sign | A triangular system shows that $+\chi_\nu$ and not $-\chi_\nu$ is an atom.
+By the formula above, $\chi_\nu$ is an integer combination of true characters. By Proposition 11 its square has average 1. So $\chi_\nu$ or $-\chi_\nu$ is an atom. The system $\chi_\nu=M_\nu\pm\cdots$ is triangular for dominance order, so it can be solved: $M_\nu=\chi_\nu$ plus a combination of $\chi_\lambda$ with larger $\lambda$. Hence the average of $M_\nu\chi_\nu$ is 1. For a true character $M_\nu$ this average could not be positive if $-\chi_\nu$ were the atom.
+? Positivity | The average of two true characters is never negative.
+Different $\nu$ give different atoms. There are as many partitions of $n$ as types of shuffles, so all atoms are found. The label $\nu$ defined in this way is the usual one, since $\chi_{(n)}=M_{(n)}$ is the character of “nothing changes”.
+? Complete list | The number of atoms of a finite group equals its number of conjugacy classes. For $S_n$ these correspond to cycle types.
+::

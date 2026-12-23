@@ -26,7 +26,11 @@ import json, re, subprocess, sys
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT/'research/tools/originals'
-STATUS = {'full': 'Proved in full below', 'outline': 'Main steps only', 'quoted': 'Quoted from other work', 'open': 'Open question', 'check': 'Checked by computer'}
+STATUS = {'full': 'Proved in full below', 'outline': 'Main steps only', 'quoted': 'Quoted from other work', 'later': 'Proved further down the page', 'open': 'Open question', 'check': 'Checked by computer'}
+# Names that a paper would print: credits and standard theorems.
+CREDIT = re.compile(r"’s? |, \d{4}| and [A-Z]|^(Berlekamp|McNulty|Bencs|Jacobi|Volume)$|[Tt]heorem|formula|rule for|binomial")
+SHORT = {'quoted': 'quoted without proof', 'outline': 'proof sketched', 'later': 'proved in a later section', 'open': 'open'}
+PLAIN = re.compile(r'^(A formula|The formula|The product|The middle|Splitting|Cutting|Main theorem|Garvan’s equal|Haglund’s sum|Kostant’s sums|Brylawski|McMullen’s|Pieri rule for)')
 KINDS = 'Theorem|Lemma|Proposition|Corollary|Definition|Example|Remark|Conjecture|Question|Proof|Algorithm|Fact|Claim'
 MATH = re.compile(r'(?<!\\)\$((?:[^$\\]|\\.)+)\$')
 
@@ -82,6 +86,7 @@ def sentences(s):
 class Reader:
     def __init__(self, slug):
         self.slug, self.meta, self.notes, self.sym, self.road, self.out = slug, {}, {}, [], [], []
+        self.pics = {}
         self.figures, self.n, self.tex, self.words, self.heads = {}, 0, [], 0, {}
         self.lines = (SRC/(slug+'.txt')).read_text(encoding='utf-8').splitlines()
         self.i = 0
@@ -111,6 +116,11 @@ class Reader:
         if row[3]:
             n['viz'] = row[3]; self.figures.setdefault(row[3], key)
         self.notes[key] = n
+
+    def scratch(self, row):
+        """Read a note without attaching it to a place."""
+        self.note('_', 'Picture', row)
+        return self.notes.pop('_')
 
     def peek(self):
         """Notes that belong to the block just read."""
@@ -185,12 +195,27 @@ class Reader:
                 key = self.new('t'); self.note(key, k[0], whole)
                 self.heads.setdefault(' '.join(row[0].split()[:2]), key)
                 inner = self.blocks(end=True, kind=k[0])
-                tags = ''
-                if 'paper' in info: tags += f'<span class="otag">In the paper: {esc(info["paper"])}</span>'
-                if 'status' in info and not (info['status'] == 'full' and k[0] in ('Proof', 'Example', 'Remark')): tags += f'<span class="otag o-{info["status"]}">{STATUS[info["status"]]}</span>'
-                cls = 'oproof' if k[0] == 'Proof' else 'othm o-'+k[0].lower()
-                done = '<p class="qed">□</p>' if k[0] == 'Proof' and info.get('status') != 'outline' else ''
-                out.append(f'<div class="{cls} r" data-r="{key}"><p class="ohead"><strong>{inline(row[0])}.</strong>{" "+tags if tags else ""}</p>{"".join(inner)}{done}</div>')
+                # Where to find the result, and how much of it is proved here, goes into the note.
+                more, st = [], info.get('status')
+                if 'paper' in info: more.append('In the paper: '+esc(info['paper'])+'.')
+                if st and not (st == 'full' and k[0] in ('Proof', 'Example', 'Remark')): more.append(STATUS[st]+'.')
+                if more: self.notes[key]['note'] = ' '.join(more)
+                name, mark, said = row[0], [], ''
+                m = re.match(r'(.*?) \((.*)\)$', name)
+                if m:
+                    name = m[1]
+                    if k[0] == 'Proof' or CREDIT.search(m[2]) and not PLAIN.search(m[2]): mark.append(inline(m[2]))
+                if st in SHORT and k[0] != 'Proof': mark.append(SHORT[st])
+                if st == 'outline' and k[0] == 'Proof': name = name.replace('Proof', 'Sketch of proof', 1); mark = []
+                if mark: said = ' <span class="oname">('+'; '.join(mark)+')</span>'
+                proof = k[0] == 'Proof'
+                head = f'<em class="ohead">{inline(name)}.</em> ' if proof else f'<strong class="ohead">{inline(name)}</strong>{said}<strong>.</strong> '
+                if proof and st != 'outline': inner.append('<p class="qed">□</p>')
+                inner = ''.join(inner)
+                first = re.match(r'<p(?: [^>]*)?>', inner)
+                inner = inner[:first.end()]+head+inner[first.end():] if first and 'class="qed"' not in first[0] else f'<p>{head}</p>'+inner
+                roman = '' if proof or k[0] in ('Example', 'Remark', 'Definition') else ' ltx_plain'
+                out.append(f'<div class="{"oproof" if proof else "othm o-"+k[0].lower()}{roman} r" data-r="{key}">{inner}</div>')
             elif l.startswith('$$'):
                 body = l[2:]
                 while not body.rstrip().endswith('$$'):
@@ -209,14 +234,15 @@ class Reader:
                 self.tex += MATH.findall(row[1])
                 if name == 'video':
                     film = self.meta['video']
-                    box = f'<video controls playsinline preload="none" poster="../problems/videos/{film}.jpg" src="../problems/videos/{film}.mp4"></video>'
                     if not (ROOT/f'problems/videos/{film}.mp4').is_file(): self.bad('no film '+film)
-                else:
-                    box = f'<div class="viz oviz" data-viz="{name}"></div>'
-                key = self.new('v'); self.note(key, 'Picture', whole)
-                if name != 'video':
-                    self.notes[key]['viz'] = name; self.figures.setdefault(name, key)
-                out.append(f'<figure class="ofig">{box}<figcaption class="r" data-r="{key}">{inline(row[1])}</figcaption></figure>')
+                # The paper column holds text and formulas only. The picture goes to the note of the
+                # nearest passage above it that has none, and opens in the right-hand panel.
+                x = self.scratch(whole)
+                name = 'film' if name == 'video' else name
+                home = next((k for k in reversed(list(self.notes)) if k[0] != 'q' and 'viz' not in self.notes[k]), None)
+                if home is None: self.bad('no passage for the picture '+name)
+                self.notes[home]['viz'] = name; self.figures.setdefault(name, home)
+                self.pics[name] = dict(head=x['head'], cap=inline(row[1], False), say=x['say'])
             elif re.match(r'(- |\d+\. )', l):
                 tag, items = 'ul' if l[0] == '-' else 'ol', []
                 while self.i < len(self.lines) and (m := re.match(r'(?:- |\d+\. )(.*)', self.lines[self.i])):
@@ -225,14 +251,29 @@ class Reader:
                     items.append(self.wrap('li', '', self.text(m[1], parts, kind), whole, kind))
                 out.append(f'<{tag}>{"".join(items)}</{tag}>')
             elif l.startswith('| '):
-                rows = []
-                while self.i < len(self.lines) and self.lines[self.i].startswith('| '):
-                    rows.append(columns(self.lines[self.i])); self.i += 1
-                if len({len(r) for r in rows}) != 1: self.bad('uneven table')
-                whole, _ = self.peek()
-                self.tex += [m for r in rows for c in r for m in MATH.findall(c)]
-                body = ''.join('<tr>'+''.join(f'<{"td" if j else "th"}>{inline(c)}</{"td" if j else "th"}>' for c in r)+'</tr>' for j, r in enumerate(rows))
-                out.append(self.wrap('div', 'otable', '<table>'+body+'</table>', whole, 'Table', 'b'))
+                # A note after some of the rows belongs to those rows; the table goes on after it.
+                chunks, width = [], len(columns(l))
+                while self.i < len(self.lines) and self.lines[self.i].startswith('| ') and len(columns(self.lines[self.i])) == width:
+                    rows = []
+                    while self.i < len(self.lines) and self.lines[self.i].startswith('| '):
+                        rows.append(columns(self.lines[self.i])); self.i += 1
+                    if len({len(r) for r in rows}) != 1: self.bad('uneven table')
+                    whole, _ = self.peek(); chunks.append((rows, whole))
+                self.tex += [m for rows, _ in chunks for r in rows for c in r for m in MATH.findall(c)]
+                line, first = lambda r, tag, extra='': f'<tr{extra}>'+''.join(f'<{tag}>{inline(c)}</{tag}>' for c in r)+'</tr>', True
+                if len(chunks) == 1:
+                    rows, whole = chunks[0]
+                    out.append(self.wrap('div', 'otable', '<table>'+''.join(line(r, 'td' if j else 'th') for j, r in enumerate(rows))+'</table>', whole, 'Table', 'b'))
+                else:
+                    body = ''
+                    for rows, whole in chunks:
+                        extra = ''
+                        if whole:
+                            key = self.new('b'); self.note(key, 'Table', whole); extra = f' class="r" data-r="{key}"'
+                        inner = ''
+                        for r in rows: inner += line(r, 'th' if first else 'td', '' if len(rows) > 1 else extra); first = False
+                        body += f'<tbody{extra}>{inner}</tbody>' if len(rows) > 1 else inner
+                    out.append(f'<div class="otable"><table>{body}</table></div>')
             else:
                 body = [l]; self.i += 1
                 while self.i < len(self.lines) and self.lines[self.i].strip() and not re.match(r'([?~!#%@|] |::|\$\$|- |\d+\. |!)', self.lines[self.i]):
@@ -258,11 +299,12 @@ class Reader:
             if not at: self.bad('symbol not used on the page: '+sym)
             gloss.append([sym, inline(desc, False), at[1]]); self.tex.append(sym)
         self.deepen(notes)
+        if 'film' in self.pics: notes['front']['viz'] = notes['title']['viz'] = 'film'
         data = dict(id=slug, written=True, regions=True, source='', redirect={}, roadmap=[['front', 'Start here', 'The question']]+self.road,
-                    glossary=gloss, x=notes, figures=self.figures, skip=m.get('skip', '').split())
+                    glossary=gloss, x=notes, figures=self.figures, pics=self.pics, film=m.get('video', ''), skip=m.get('skip', '').split())
         viz = (ROOT/f'assets/papers/{slug}-viz.js').read_text(encoding='utf-8')
         for name in self.figures:
-            if not re.search(r"\(\s*'"+re.escape(name)+"'", viz): self.bad('no picture called '+name)
+            if name != 'film' and not re.search(r"\(\s*'"+re.escape(name)+"'", viz): self.bad('no picture called '+name)
         payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
         src, pdf, link = m['source'], m.get('pdf', m['source']), 'target="_blank" rel="noopener"'
         head = ''.join(f'<link rel="stylesheet" href="{asset(c)}">\n' for c in ('katex/katex.min.css', 'reader.css', 'formula.css', 'visual-guide.css', 'papers/native.css', 'papers/written.css'))
@@ -271,6 +313,8 @@ class Reader:
         head += f'<link rel="stylesheet" href="../assets/papers/labs.css?v={v}">\n'+''.join(f'<script src="../assets/papers/{n}.js?v={v}" defer></script>\n' for n in ('labs', 'labs-plan', 'inline'))
         scripts = ''.join(f'<script src="{asset(s)}" defer></script>\n' for s in ('formula.js', 'papers/written.js', f'papers/{slug}-viz.js', 'visual-guide.js', 'katex/katex.min.js', 'katex/contrib/auto-render.min.js', 'papers/purify.min.js', 'papers/native.js'))
         plain = re.sub(r'[$*]', '', m['title'])
+        formal = re.search(r'“(.*?)”', m['paper'])[1].rstrip(',')
+        self.tex += MATH.findall(m['abstract'])
         html = f'''<!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(plain)} · {pid} explained</title>
@@ -306,9 +350,9 @@ class Reader:
 
 <div class="reader">
  <article class="sheet" id="paper" tabindex="-1">
-  <p class="copynote">{('A guide to '+inline(m['paper'], False)+'. The author of the paper also runs this library.') if m.get('own') else ('An independent explanation written by this library. It explains the results of '+inline(m['paper'], False)+'. It does not reproduce the paper, whose authors have not reviewed or endorsed this page.')} Labels such as “In the paper: Theorem 1” show where to look in <a href="{src}" {link}>the original ↗</a>.</p>
+  <p class="copynote">{('A guide to '+inline(m['paper'], False)+'. The author of the paper also runs this library.') if m.get('own') else ('An independent explanation written by this library. It explains the results of '+inline(m['paper'], False)+'. It does not reproduce the paper, whose authors have not reviewed or endorsed this page.')} The notes beside the text say which result of the paper is meant. Compare them with <a href="{src}" {link}>the original ↗</a>.</p>
   <p id="loading" role="status">Preparing the explanation…</p>
-  <div id="transcript"><h1 class="title">{inline(m['title'])}</h1><p class="author">Explaining work by {esc(m['by'])}</p><p class="oscope">{inline(m['scope'])}</p>{body}</div>
+  <div id="transcript"><h1 class="title">{esc(formal)}</h1><p class="author">{esc(m['by'])}</p><p class="date">An independent exposition by the OPAC and Stanley Problems library</p><section class="abstract"><h2 class="unnumbered" id="abstract">Abstract</h2><p>{inline(m['abstract'])}</p></section><div class="tp-foot"><div>{inline(m['scope'])}</div></div>{body}<section class="osec"><h2 class="unnumbered">Reference</h2><p>[1] {inline(m['paper'])}. <a {link} href="{src}">Original paper</a>.</p></section></div>
  </article>
  <aside class="panel" id="panel" aria-label="Explanation" aria-live="polite"><div class="panel-in" id="panelIn"></div></aside>
 </div>

@@ -7,6 +7,7 @@
 @paper Thomas Lam, “A combinatorial rule for Schubert multiplication”, version 2, 17 December 2026
 @source https://arxiv.org/abs/2612.22673v2
 @pdf https://arxiv.org/pdf/2612.22673v2
+@abstract We present a combinatorial rule for the structure constants of Schubert polynomials. The constants are obtained by filling a triangular table and counting configurations with odd rows. The proof interprets the count as the rank of a skew form and compares it with dimensions of spaces of test vectors, once from below and once from above.
 @scope **What this page proves.** We prove why odd rows count the rank of a table, why the table comes from moves of triangular matrices, and why the count can never be too large. We quote three published facts: the character formula of Kraśkiewicz and Pragacz, the Pieri rule, and a statement of Watanabe about weights. The last step, that the count is never too small, is given with its main construction and partly outlined. The paper is very new and, as far as we know, not yet refereed. The author states that AI tools were used in the work and that he takes full responsibility for it. We tested the rule on 396 products by computer, and it was right each time.
 @sym \mathfrak S_w | The Schubert polynomial of the permutation $w$.
 @sym c_{u,v}^{w} | The number in front of $\mathfrak S_w$ in the product $\mathfrak S_u\mathfrak S_v$.
@@ -16,7 +17,7 @@
 @sym R_w | All combinations that can be reached from the boxes of $w$ by upward moves.
 @sym h_t(L) | The number of independent $t$-tests on the space $L$.
 
-# 1. A product with whole numbers in front | The question
+# 1. Introduction | The question
 ? Multiply and sort | The product of two polynomials from a family is again a mixture of the family.
 Schubert polynomials are a family of polynomials, one polynomial $\mathfrak S_w$ for each permutation $w$. For example $\mathfrak S_{132}=x_1+x_2$ and $\mathfrak S_{213}=x_1$. Every product is a sum of members of the family:
 ? One line for each permutation | We write a permutation as the list of its values. So 132 sends 1 to 1, 2 to 3 and 3 to 2.
@@ -53,7 +54,7 @@ The number $c_{u,v}^w$ is equal to the number of odd rows of the table.
 !odd | Choose columns and hunt for odd rows.
 ? A table with 12 placements | Two rows are odd. And $\mathfrak S_{624315}$ appears 2 times in the product.
 
-# 3. Odd rows measure a rank | From counting to linear algebra
+# 3. Odd rows and ranks of skew forms | From counting to linear algebra
 ? What do odd rows have to do with it? | They count how many rows are really different when only even and odd matter.
 Replace each entry of the table by 0 if it is even and by 1 if it is odd. Calculate with $1+1=0$. This is the number system $\mathbb F_2$ of computers. The **rank** of a table is the number of rows that cannot be combined from the rows above them.
 ? Bits | $\mathbb F_2$ has only the numbers 0 and 1. Adding is the same as the logical operation “exclusive or”. | Error-correcting codes in phones and spacecraft use linear algebra over $\mathbb F_2$.
@@ -77,7 +78,7 @@ Over every field the rank of the signed table is $c_{u,v}^w$.
 It is important that the rank over $\mathbb F_2$ is not smaller than over the usual numbers. For tables in general this can happen. For these tables it does not, and this is part of the theorem.
 ? A small miracle | For example, the table with rows $(1,1)$ and $(1,-1)$ has rank 2 over the usual numbers, but rank 1 over $\mathbb F_2$.
 
-# 4. Where the table comes from | Moves of triangular tables
+# 4. Transition for triangular tables | Moves of triangular tables
 ? Boxes in motion | The placements appear when we multiply out a product of matrices.
 Take one symbol $e_{ij}$ for each place $(i,j)$ above the diagonal. Two kinds of moves act on them:
 ? Rows and columns | Think of a table of numbers. You may add multiples of a row to a row above it, and multiples of a column to a column on the right.
@@ -104,7 +105,7 @@ Multiplying out means choosing for each box a new place $(a,b)$ up and to the ri
 Look at the two halves separately. The row moves produce a family of vectors: the coefficients $v_\sigma$ of the monomials $x^\sigma$. The column moves, together with “read off $e_{D(w)}$”, produce a family of measuring functions $\lambda_\tau$. The signed table contains the values $\lambda_\tau(v_\sigma)$.
 ? Vectors and measurements | A table of measurements has a rank: the number of independent measurements on the space spanned by the vectors. | An engineer would say: how many sensors really tell us something new?
 
-# 5. Spaces and tests | The rank gets a meaning
+# 5. Representations and test vectors | The rank gets a meaning
 ? Names for the two halves | One half gives a space, the other half gives tests on it.
 :: Definition 7 (Upward spaces and tests) | paper: Definitions 2.1 to 2.4
 ? Everything reachable | Allow all row moves and all sums.
@@ -131,7 +132,7 @@ $\mathrm{ch}\,R_w=\mathfrak S_w$ for each permutation $w$, over every field.
 So $R_u\otimes R_v$ has the character $\sum_wc_{u,v}^w\,\mathfrak S_w$. It looks as if it were built from $c_{u,v}^w$ copies of each $R_w$. The tests should tell us how many copies there are. We show first that they never report too many.
 ? Building blocks | A fingerprint tells us the total mixture. Tests find the blocks one by one.
 
-# 6. Never too many | The tests give a lower bound
+# 6. The lower bound | The tests give a lower bound
 ? One half of the theorem | Every independent test finds its own copy of a block.
 Each monomial is the row count of exactly one permutation $t$: the numbers of boxes in the rows of $D(t)$ determine $t$. So every vector of pure type belongs to a permutation $t$, and we write $L[t]$ for the space of these vectors. Put the permutations in a certain order $\prec$ (dictionary order of their inverses).
 ? Row counts are codes | The list of row counts is called the Lehmer code. It is used in computing to number permutations.
@@ -157,7 +158,7 @@ If equality holds, then $\mathrm{ch}\,L=\sum h_t(L)\mathfrak S_t$. Schubert poly
 !layers | A space is taken apart into layers.
 ? Blocks and tests | Each block is seen by one test.
 
-# 7. Never too few | The space of pairs is sharp
+# 7. The upper bound | The space of pairs is sharp
 ? The other half | We must find enough tests. Lam constructs them for simple products and then climbs up.
 It remains to show that $R_u\otimes R_v$ is sharp. The idea: replace $R_v$ first by something simpler. Let $V_k$ be the span of the $k$ boxes in column $k+1$, and $\Lambda^dV_k$ the products of $d$ different boxes from this column. Its character is $e_d(x_1,\dots,x_k)$, the sum of all products of $d$ different variables.
 ? One column at a time | For $k=3$ and $d=2$: $x_1x_2+x_1x_3+x_2x_3$.
@@ -224,7 +225,7 @@ Over $\mathbb F_2$ the signs do not matter, and by Lemma 4 the rank is the numbe
 ? The circle is closed | From geometry to spaces, from spaces to tables, from tables to odd and even. One detail: Sections 4 to 7 use a field with infinitely many elements. But a rank does not change if we pass from $\mathbb F_2$ to a larger field that contains it.
 ::
 
-# 8. An old rule inside the new one | Tableaux come back
+# 8. Relation to the Littlewood–Richardson rule | Tableaux come back
 ? A check with a famous case | For special permutations the numbers have been known since the 1930s.
 A permutation is called *$k$-Grassmannian* if its values go up from place 1 to $k$ and again from place $k+1$ on. For such permutations Schubert polynomials are Schur polynomials, and the numbers are counted by the **Littlewood–Richardson rule**: count certain fillings of boxes with numbers.
 ? One descent | For example 135246 with $k=3$: up, one step down, up again.

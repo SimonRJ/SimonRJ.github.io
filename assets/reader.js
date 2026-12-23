@@ -163,7 +163,9 @@ function mountPicture(slot, show) {
   if (show.lab) window.mountLab(v, show.lab[0], show.lab[2] || {});
   else { VIZ[show.key](v); math(v); window.visualGuide?.decorate(v, show.key); }
  } else slot.replaceWith(shown.box);
- shown.box.querySelector('.p-near')?.remove();
+ shown.box.querySelectorAll('.p-near,.p-cap').forEach(function (n) { n.remove(); });
+ var info = (P.pics || {})[show.key];
+ if (info) { var c = doc.createElement('p'); c.className = 'p-cap'; c.innerHTML = '<b>' + info.head + (/[.?!]$/.test(info.head) ? '' : '.') + '</b> ' + info.say; shown.box.append(c); math(c); }
  if (!show.own) { var h = doc.createElement('h3'); h.className = 'p-near'; h.textContent = show.lab ? 'Something to try from this paper’s topic' : 'The nearest picture in this paper'; shown.box.prepend(h); }
 }
 var panel = $('#panelIn');

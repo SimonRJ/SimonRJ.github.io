@@ -7,6 +7,7 @@
 @paper Keith McNulty, “A proof of Haiman’s conjecture for hook shapes”, version 1, 7 December 2026
 @source https://arxiv.org/abs/2612.11330v1
 @pdf https://arxiv.org/pdf/2612.11330v1
+@abstract We present a proof of Haiman’s conjecture on immanants of Kazhdan–Lusztig elements for hook shapes. A sum over sequences is distributed among the points, each share satisfies a recursion, and non-negativity follows from one critical estimate. For smooth permutations the coefficients count acyclic orientations with given sinks.
 @scope **What this page proves.** We prove in full: the splitting over points for $q=1$, the telescope behind the general splitting, the cancellation of the critical terms, the one-hill property for hooks with a single row, and the counting formula with arrows for one row. We quote a theorem of Grojnowski and Haiman about positivity and basic facts about the Hecke algebra. We outline the recursion, the general formula with arrows, and the geometric proof for all hooks. Our own program confirmed the statements for all $w$ up to size 5. The author states that an AI assistant helped with programs and text, and that the author checked the results and is responsible for them.
 @sym n | The number of points.
 @sym (a,1^b) | A hook: one row of length $a$ and $b$ more rows of length 1, with $a+b=n$.
@@ -17,7 +18,7 @@
 @sym \lambda_n | The share of the point 1 for the hook with one row of length $n$.
 @sym [n]_q | The sum $1+q+\cdots+q^{n-1}$.
 
-# 1. What is to be shown? | Hooks
+# 1. Introduction | Hooks
 ? The question in short | The first page on Problem 19 explains it in detail.
 A *hook* $(a,1^b)$ is a shape with one row of $a$ boxes and a column of $b$ more boxes below its first box. For each shape there is a monomial character $\varphi$, and for each rearrangement $w$ of $1,\dots,n$ there is an element
 ? Shape and rearrangement | We insert the second into the first and get a polynomial.
@@ -33,7 +34,7 @@ Let $\varphi$ be the monomial character of a hook $(a,1^b)$ and let $w$ be any r
 Symmetry is easy, it comes from a symmetry of the Hecke algebra. The two hard parts are positivity and the single hill.
 ? Two proofs | One for positivity, another one that gives both.
 
-# 2. Give each point its share | The case $q=1$
+# 2. The case $q=1$ | The case $q=1$
 ? A sum over points | This idea is due to John Stembridge (1992).
 For $q=1$ the character $\varphi^\lambda$ is a function on rearrangements. It is determined by averages: over the group $S_\mu$ of rearrangements that stay in consecutive blocks of sizes $\mu_1,\mu_2,\dots$ the average is 1 if $\mu=\lambda$, and 0 otherwise. Now define for a point $v$
 ? The definition of $\varphi^\lambda$ | We used it on the first page as well.
@@ -54,7 +55,7 @@ Now add over all $k\geq a$ and over the $m$ points $v$, and divide by $m!$. If $
 ? Done | For $a=1$ each point gives 1, so one gets $n$ times the character.
 ::
 
-# 3. The same with $q$ | Sequences instead of cycles
+# 3. The $q$-analogue | Sequences instead of cycles
 ? In the Hecke algebra there are no cycles any more | One needs another description of the shares.
 Follow a cycle: $v\to\sigma(v)\to\sigma(\sigma(v))\to\cdots$. To test whether it has at least $a$ points, one only has to remember $a-1$ different points at a time. So let $N_k$ be a vector space whose basis are the sequences $x=(x_1,\dots,x_k)$ of $k$ different points. The Hecke algebra acts on it. For the exchange $s$ of $i$ and $i+1$ write behind $x$ the remaining points in increasing order. Then
 ? A memory with $k$ places | $sx$ is the sequence with $i$ and $i+1$ exchanged.
@@ -88,7 +89,7 @@ At the end of the ladder, for $k=n$, there is no new point, so $R_n=0$. Hence th
 !ladder | The ladder of traces.
 ? Go down step by step | Each rung gives one rotation.
 
-# 4. No share is negative | A recursion with one critical point
+# 4. Non-negativity | A recursion with one critical point
 ? Positivity | This needs one deep theorem.
 Every rearrangement is determined by the image $c$ of the point 1 and by a rearrangement of $n-1$ things. So the Hecke algebra of size $n$ consists of $n$ copies of the one of size $n-1$. Multiplication by $K_u$ from the left thus becomes an $n\times n$ table. Its entries $K_u[c,v]$ are elements of the smaller Hecke algebra.
 ? A table with entries in a smaller algebra | Row $c$: where the marked point goes. Column $v$: where it comes from.
@@ -124,7 +125,7 @@ So the sum of the dangerous terms is $q^d(\eta_k+\eta_{k+1})$. If both distances
 This is a beautiful pattern: the only possible minus signs come in pairs with the same weight. And the proof shows more than was asked. Not only the sum but each single share is non-negative.
 ? A stronger statement is easier | Induction likes strong statements.
 
-# 5. Why this does not give one hill | Different centres
+# 5. Remarks on unimodality | Different centres
 ? A warning | Sums of hills can have two peaks.
 Look again at the shares for $w=4231$ and $a=3$. They are $q+q^2$, $q^2+q^3$, $q^2+q^3$ and $q^3+q^4$. Each is a small hill, but their centres are at $1.5$, $2.5$, $2.5$ and $3.5$. For $n=5$ and $a\geq2$ there are 880 non-zero shares, and 726 of them are not symmetric around $\ell(w)/2$.
 ? Our count | It agrees with the paper.
@@ -141,7 +142,7 @@ The sum is clear. A symmetric polynomial with one hill is a sum of layers $q^j[r
 ? Then add up | All products of layers have the same centre.
 ::
 
-# 6. One row: a proof with strings | The hook $(n)$
+# 6. The case of one row | The hook $(n)$
 ? The case $b=0$ | Here the first proof can be completed to give one hill.
 For $a=n$ the shares of the points are almost equal: $\Phi^{(n)}_v=q^{v-1}\,\Phi^{(n)}_1$. (The paper proves this in half a page, by moving one exchange around the trace.) Write $\lambda_n=\Phi^{(n)}_1$. Then the sum of all shares is
 ? One polynomial, shifted | Each point adds one more factor $q$.
@@ -196,7 +197,7 @@ Finally multiply by $[n]_q$.
 We tested the formula with the strings for all $w$ up to size 5. For example, for $w=2431$ only $u=231$ appears, with $j=0$. Since $\ell(w)-\ell(u)=2$, the string is $1+q$, and so $\lambda_4(K_w)=1+q$.
 ? A small example by hand | $\varphi^{(4)}(K_w)=(1+q+q^2+q^3)(1+q)=1+2q+2q^2+2q^3+q^4$.
 
-# 7. All hooks: a look at the geometric proof | Families of flags
+# 7. The geometric proof | Families of flags
 ? The second proof | This section is an outline.
 A *flag* is a point in a line in a plane in a space, and so on. Take a matrix $X$ with $n$ different eigenvalues. For each $w$ consider the flags $F$ whose position relative to $XF$ is $w$ or smaller. They form a geometric space $Y_w$. George Lusztig proved that its (intersection) cohomology contains all character values: the number of holes in degree $2k$, sorted by symmetry type, gives the coefficients of $q^k$.
 ? Holes of a space | Cohomology counts them. The symmetry type comes from permuting the eigenvalues.
@@ -222,7 +223,7 @@ By points: $(q+q^2)+(q^2+q^3)+(q^2+q^3)+(q^3+q^4)$. By geometry: $(1+q+q^2)(q+q^
 ? Compare | The first splitting shows positivity for each point, the second one shows the hill.
 ::
 
-# 8. Count arrows | A picture for many $w$
+# 8. Acyclic orientations | A picture for many $w$
 ? A formula that one can draw | For $w$ without the patterns 3412 and 4231.
 For such $w$ (called *smooth*) draw a graph: the points are $1,\dots,n$, and $j$ and $k$ are connected if the exchange of $j$ and $k$ lies below $w$. Now give each edge a direction so that there is no closed round trip. A point is a *sink* if no arrow leaves it, and a *source* if no arrow enters it. An arrow from a smaller to a larger number is an *ascent*.
 ? Arrows without round trips | Such pictures describe tasks that depend on each other. | In project plans and in computer programs one uses such graphs to find a possible order of the steps.
@@ -257,7 +258,7 @@ Conversely, remove $n$ from a picture with the only sink 1. Let $x$ be the lowes
 The graphs that occur here are the graphs of intervals of length 1 on a line: two points are connected if their intervals overlap. For them the numbers $\varphi^\lambda(K_w)$ also count colourings. So the theorem settles hooks in a conjecture about colourings by John Shareshian and Michelle Wachs.
 ? Back to the colours | This connects Problem 19 with the Stanley–Stembridge problem.
 
-# 9. What follows, and what is open | Beyond hooks
+# 9. Consequences and open problems | Beyond hooks
 ? Two consequences | Inequalities between irreducible characters.
 The author derives inequalities for all $w$. For example, let $\chi_k$ be the irreducible character of the hook with row $k$, divided by its value at the identity. Then in each degree of $q$ the multiplicities form a chain: $\chi_n(K_w)\geq\chi_{n-1}(K_w)\geq\cdots\geq\chi_1(K_w)$.
 ? Permanent above determinant | For $q=1$ this is a chain of immanants that starts with the permanent and ends with the determinant.

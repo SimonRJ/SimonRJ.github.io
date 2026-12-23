@@ -7,6 +7,7 @@
 @paper “A non-partitionable Cohen–Macaulay simplicial complex” by Art M. Duval, Bennet Goeckner, Caroline J. Klivans and Jeremy L. Martin (*Advances in Mathematics* 299, 2016, 381–395; arXiv 1504.04279v3)
 @source https://arxiv.org/abs/1504.04279v3
 @pdf https://arxiv.org/pdf/1504.04279v3
+@abstract Stanley conjectured in 1979 that every Cohen–Macaulay simplicial complex is partitionable. We describe the counterexample of Duval, Goeckner, Klivans and Martin. A relative complex with 14 tetrahedra admits no partition. Gluing sufficiently many copies along a common subcomplex gives a Cohen–Macaulay complex that is not partitionable.
 @scope **What this page proves.** The failure to split is proved here in full, and so is the gluing step that keeps out hidden holes. Two standard facts are quoted: shellable shapes are Cohen–Macaulay, and the link between splitting and Stanley depth. We recomputed every face count and ran a complete computer search on the key 14-tetrahedron piece.
 @video stanley-06-solution
 @sym \Delta | A simplicial complex: a shape listed by its corners, edges, triangles and so on.
@@ -18,7 +19,7 @@
 @sym C_3 | Three copies of $X$ joined along one seam. This is the counterexample.
 @sym \tau | The mirror symmetry of the solid piece.
 
-# 1. The question | Cutting a shape into blocks
+# 1. Introduction | Cutting a shape into blocks
 ? A sorting problem in disguise | Every corner, edge and triangle must be handed to exactly one top piece, and each top piece must receive a tidy block. Can that always be done? | Everything on this page is about when such a hand-out exists.
 Take a shape built from triangles or from tetrahedra. List all of its faces: the empty face, the corners, the edges, the triangles, and so on. We want to share the whole list out among the largest pieces, so that every face has exactly one owner.
 ? The set-up | Think of a team sharing out jobs. Nothing may be left over and nothing may be done twice.
@@ -39,7 +40,7 @@ There is a Cohen–Macaulay complex with 16 corners, 71 edges, 98 triangles and 
 ? The numbers | You could write the whole counterexample on a postcard: it is a list of 42 groups of four corners.
 ::
 
-# 2. Why anyone wanted blocks | Counting with blocks
+# 2. Partitionability and h-vectors | Counting with blocks
 ? The prize | If a shape splits into blocks, a mysterious list of numbers suddenly counts something. | This is why the guess mattered.
 Let $\Delta$ be a complex whose top pieces all have $d$ corners, and let $f_{k-1}$ be its number of faces with $k$ corners. The numbers $h_0,\dots,h_d$ are defined by repackaging the same information:
 ? A second way to count | The $f$ numbers count faces by size. The $h$ numbers are what you get after a change of variables.
@@ -68,7 +69,7 @@ Cohen–Macaulay shapes always have $h_k\geq 0$. That fact is proved with algebr
 ? Where this is used | To find how reliable a network is, you add up many combinations of working and broken parts. Blocks let you add them in a few large groups. | A counting question and an engineering question led to the same idea.
 ~ That fact is proved | Proved, but not by counting | The $h$ numbers are sizes of certain vector spaces, so they cannot be negative. That does not tell you which objects they count.
 
-# 3. No hidden holes | What Cohen–Macaulay means
+# 3. The Cohen–Macaulay property | What Cohen–Macaulay means
 ? The condition in the guess | Zoom in on any face and look at what surrounds it. Nothing you see may have a hole of a lower dimension than it should.
 The *link* of a face $\sigma$ is what you see when you stand on $\sigma$ and look around. It consists of the faces that miss $\sigma$ but become faces of the shape when joined to it.
 ? The view from a face | Stand at the tip of a pyramid. The link of the tip is the outline of the base. | Links let us check a shape one spot at a time. | link
@@ -85,7 +86,7 @@ A simple way to be Cohen–Macaulay is to be **shellable**. This means that you 
 ? The easy case | Build in a good order and the splitting comes free. The hard question is about shapes with no good order. | We will use the quoted fact that shellable shapes are Cohen–Macaulay.
 ~ So a shellable shape | Building gives blocks | The set of new faces at each step is a block, and every face is new exactly once.
 
-# 4. One rule about owners | The engine of the proof
+# 4. A constraint on partitions | The engine of the proof
 ? The only tool we need | If a top piece owns two faces, it also owns the part they have in common.
 Suppose a shape has been split into blocks. Call $F$ the **owner** of a face $\sigma$ if $\sigma$ lies in the block of $F$. The whole proof rests on one small remark.
 ? Naming the idea | “Owner” is our word. It saves us from saying “the unique interval containing this face” dozens of times.
@@ -103,7 +104,7 @@ Now suppose some faces have been *removed* from the shape. Mathematicians call w
 ? Setting the trap | Remove the right overlaps and you force pairs of faces apart. | The next section removes one well-chosen patch of skin and lets the lemma do the rest.
 ~ if $\sigma\cap\rho$ has been removed | Forced apart | One piece cannot own both, because then it would own something that is no longer there.
 
-# 5. The stubborn piece | Fourteen tetrahedra
+# 5. A relative complex | Fourteen tetrahedra
 ? The heart of the counterexample | A small solid with part of its surface missing. It cannot be shared out, and the reason is a short chain of forced moves.
 We write 1249 for the tetrahedron with corners 1, 2, 4 and 9, and do the same for edges and triangles. Let $X$ be the solid with these fourteen tetrahedra:
 ? The parts list | The corners are the ten digits 0 to 9. A string of digits is the face with those corners.
@@ -144,7 +145,7 @@ The corner 5 would need an owner in the list 1457, 4578 and an owner in the list
 ? The clash | Two honest arguments point to different owners. The only way out is that there was no splitting to begin with.
 ::
 
-# 6. Closing up the shape | From a patch to a whole shape
+# 6. Construction of the counterexample | From a patch to a whole shape
 ? A new problem | $Q$ has a missing patch, so it is not an honest shape. We need to fill the patch without letting the blocks escape.
 The guess is about complete shapes, and $Q$ is missing its seam. If we simply put the seam back we get $X$, which *is* partitionable, because the seam faces give blocks new places to start. The trick is to use several copies of $X$ that all share the same seam. The seam is small. Too many copies compete for it, and some copy goes without.
 ? Too many guests, too few chairs | Seam faces are the only escape route. There is a fixed number of them, so with enough copies someone misses out.
@@ -186,7 +187,7 @@ Two copies glued along $A$ can be split. A computer search finds 28 blocks that 
 ? The computer’s answer | Our program found a splitting at once. The check script on this site prints all 28 blocks.
 ::
 
-# 7. Gluing makes no hidden holes | The other half
+# 7. Gluing Cohen–Macaulay complexes | The other half
 ? Checking the condition | The counterexample is only interesting if the glued shape is Cohen–Macaulay. This section shows that it is.
 :: Lemma 10 (Gluing along a good seam) | paper: Lemma 2.2 and Proposition 2.3 | status: full
 ? Safe gluing | Glue two good shapes of dimension $d$ along a good seam of dimension $d$ or $d-1$. The result is good.
@@ -210,7 +211,7 @@ Our $X$ and $A$ are both shellable, and shellable shapes are Cohen–Macaulay, s
 ? Finishing the main theorem | The shape $C_3$ has no hidden holes and has no splitting. The guess is false. | The shellings of $X$ and $A$ are printed by our check script.
 ~ Our $X$ and $A$ are both shellable | Checked by computer | We tested the listed order of the 14 tetrahedra and an order of the 5 triangles, 026, 023, 234, 347, 478. At every step the new faces have one smallest member.
 
-# 8. What else falls | Consequences
+# 8. Consequences | Consequences
 ? Knock-on effects | A second guess of Stanley’s fell on the same day.
 Stanley had also guessed in 1982 that a measure called *Stanley depth* is never less than ordinary depth. In 2008 Herzog, Jahan and Yassemi proved that, for the ring attached to a Cohen–Macaulay complex, this second guess holds exactly when the complex is partitionable.
 ? Two guesses tied together | Depth is an algebraic measure of how well behaved a ring is. Stanley depth is a version you find by cutting into pieces. | Break one guess and you break the other.

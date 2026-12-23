@@ -7,7 +7,8 @@
 @paper “Infinite families of crank functions, Stanton-type conjectures, and unimodality” by Kathrin Bringmann, Kevin Gomez, Larry Rolen and Zack Tripp (*Research in the Mathematical Sciences* 9, 2022, article 37; arXiv 2108.12979v2)
 @source https://arxiv.org/abs/2108.12979v2
 @pdf https://arxiv.org/pdf/2108.12979v2
-@scope **What this page proves.** We prove the theorem from two published facts, which we quote: the product formula for the crank by Andrews and Garvan, and the staircase inequality of Ji and Zang. The divisibility, which the paper takes from Garvan, is proved here in full. We checked every size 4, 9, 14, … up to 129 by computer.
+@abstract We study the crank polynomials of the numbers $5n+4$ at the level of coefficients. The fifth cyclotomic factor divides the crank polynomial of $5n+4$, and we show that the quotient has non-negative coefficients. The proof combines Garvan’s equidistribution theorem with the unimodality of the crank, due to Ji and Zang. We include proofs of the product formula and of the theta expansion on which equidistribution rests.
+@scope **What this page proves.** We prove the theorem from two published facts: the product formula for the crank by Andrews and Garvan, and the staircase inequality of Ji and Zang. The divisibility, which the paper takes from Garvan, is proved here in full. We checked every size 4, 9, 14, … up to 129 by computer. The product formula and the threefold product are proved in the last sections, so the inequality of Ji and Zang is the only result that we quote.
 @video opac-003-solution
 @sym \zeta | A placeholder. The power of $\zeta$ records the crank and the number in front counts partitions.
 @sym q | A second placeholder. The power of $q$ records the size being split.
@@ -17,7 +18,7 @@
 @sym T(z;q) | A product of three simple factors for each $k$. It has a surprisingly sparse expansion.
 @sym S_j(z) | The sum $z^{-j}+\dots+z^{j}$ of $2j+1$ neighbouring powers.
 
-# 1. Five equal groups | The puzzle behind the crank
+# 1. Introduction | The puzzle behind the crank
 ? A pattern that begged for a reason | Ramanujan spotted that some counts always divide by 5. The crank was invented to show the five equal groups.
 A **partition** of $n$ is a way to write $n$ as a sum of whole numbers, where order does not matter. The number 4 has five partitions: $4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$. Write $p(n)$ for the number of partitions of $n$. In 1919 Ramanujan proved that $p(5n+4)$ is always a multiple of 5. So $p(4)=5$, $p(9)=30$, $p(14)=135$, and so on for ever.
 ? Splitting a number into piles | Think of sharing out identical sweets into piles. Only the pile sizes matter.
@@ -34,7 +35,7 @@ Let a partition have $w$ ones. If $w=0$, its crank is its largest part. If $w\gt
 !piles | The partitions of 9, dropped into five bins by crank.
 ? Five bins of six | All 30 partitions land in five equal bins. The same works for every size $5n+4$.
 
-# 2. The claim | Dividing leaves nothing negative
+# 2. Statement of the main theorem | Dividing leaves nothing negative
 ? From five bins to one factor | “Five equal groups” can be written as “a certain factor divides a certain polynomial”. Stanton looked at what is left after dividing.
 Let $M(m,n)$ be the number of partitions of $n$ with crank $m$. Pack these numbers into one expression, the *crank polynomial*:
 ? A tidy way to store a list | The powers of $\zeta$ work like labels on a row of jars. The number in front says what is in the jar.
@@ -67,7 +68,7 @@ $$\zeta^{-9}+\zeta^{-6}+\zeta^{-5}+\zeta^{-3}+\zeta^{-2}+\zeta.$$
 Why does it matter that nothing is negative? A list of numbers that are never negative often counts something. Stanton hoped that these numbers would lead to a direct matching between the five groups, with no formulas at all. That matching is still not known.
 ? The dream | If somebody finds what the quotient counts, we may be able to see the five equal groups directly. | The theorem says the dream is possible. It does not yet make it come true.
 
-# 3. When does the factor divide? | A test with ten bins
+# 3. A criterion for divisibility | A test with ten bins
 ? Turning algebra into sorting | We need a way to tell if the factor divides without doing the division.
 Dividing by $\Phi_5(\zeta^2)$ sounds like algebra, but it is really about sorting into bins. Even and odd powers never mix, because the factor has only even powers.
 ? Evens and odds | An even power times an even power is even. An odd power times an even power is odd. So the even and odd halves can be handled one at a time.
@@ -93,11 +94,11 @@ There is a second way to say this. The polynomial $\Phi_5(\zeta^2)$ is zero at e
 !circle | The eight special points. The crank polynomial has to vanish at every one.
 ? Points on a circle | Multiplying by a fifth root of 1 is a turn by one fifth of a circle. A full set of five turns balances out to zero.
 
-# 4. Why the factor divides | A short proof with products
+# 4. Garvan’s equidistribution theorem | A short proof with products
 ? The first half of the theorem | We show that the crank polynomial is zero at the eight points. All we need is a famous product and some remainders mod 5.
 The first tool is the generating function that Andrews and Garvan used to define the crank in its modern form.
 ? All sizes at once | A generating function handles every $n$ at the same time by adding a second label $q$.
-:: Theorem 5 (The product for the crank) | paper: equation (2.2) | status: quoted
+:: Theorem 5 (The product for the crank) | paper: equation (2.2) | status: later
 ? One product holds every crank count | Multiply out the product. The number in front of $\zeta^mq^n$ is $M(m,n)$, as long as $n\geq2$.
 $$\sum_{n\geq 0}\operatorname{crank}_n(\zeta)\,q^n=\prod_{k\geq 1}\frac{1-q^k}{(1-\zeta q^k)(1-\zeta^{-1}q^k)}.$$
 ? Reading it | Each $k$ brings one factor on top and two below. We compared it with the definition for every size from 2 to 18 by listing all partitions. | For $n=1$ the product gives slightly different numbers. That does not matter here, because our sizes start at 4.
@@ -139,7 +140,7 @@ The powers in $T(\zeta;q^2)$ are $j(j+1)$, with remainder 0, 1 or 2. Those in $T
 !remain | Pick a remainder from each series and see which pairs reach 4.
 ? Try every pair | Nine pairs, and just one of them adds to 4. That pair always carries a factor that is zero.
 
-# 5. A staircase makes it positive | The key idea of the paper
+# 5. Quotients of unimodal polynomials | The key idea of the paper
 ? The second half | Now we know the division is exact. Why is nothing negative? Because the crank counts step down from the middle.
 Exact division does not stop negative numbers from appearing. For instance, $1+\zeta^5=(1+\zeta)(1-\zeta+\zeta^2-\zeta^3+\zeta^4)$. The authors noticed that a simple shape rules this out.
 ? Division can go negative | The left side has no negative number, but the quotient has two. So we need to know more about the crank counts.
@@ -167,7 +168,7 @@ For the right half we use a mirror instead of more adding. Replace $\zeta$ by $\
 !stairs | Step heights, then every tenth step added up. Watch the quotient for size 14 appear.
 ? The proof as a film | Grey bars are the crank counts. Green steps go up and red steps go down. In the left half there are no red steps at all.
 
-# 6. The crank counts are a staircase | The last ingredient
+# 6. Unimodality of the crank | The last ingredient
 ? One fact left to find | We need the crank counts to step down in twos from the middle.
 Do crank counts have this shape? Neighbouring counts can wobble when $n$ is small. For size 9 they run $2,3,2,3,1,\dots$ from the middle. For large sizes the wobble disappears.
 ? A wobble at small sizes | The even and odd counts are slightly out of step. Comparing in twos avoids the wobble.
@@ -194,7 +195,7 @@ For $4\leq n\leq 43$ there are finitely many numbers to compare. Our program che
 ? Small sizes by computer | The check takes less than a second. Only sizes 2 and 3 fail, and they are not of the form $5n+4$.
 ::
 
-# 7. Putting it together | The proof in four lines
+# 7. Proof of Theorem 2 | The proof in four lines
 ? The finish | Equal bins give exact division. The staircase gives positivity.
 :: Proof of Theorem 2 | status: full
 ? Assemble the pieces | Each half of the theorem has one key fact behind it.
@@ -209,3 +210,71 @@ Take a size $N=5n+4$. By Theorem 6 the factor $\Phi_5(\zeta^2)$ divides $\operat
 ? An open invitation | Find 27 objects of 17 kinds that explain size 14, in a way that works for every size, and you will have gone further than this theorem.
 The same paper settles a companion guess, where the crank is adjusted for the primes 5, 7 and 11. That is [OPAC-004](../read/opac-004.html). It also shows that the guess for Dyson’s first score, the rank, would follow from a staircase for the rank. That one was settled later, and it is [OPAC-002](../read/opac-002.html).
 ? Family of problems | Three questions, one idea. | If you enjoyed the staircase, OPAC-004 uses it with a twist at both ends.
+
+# 8. The generating function of the crank | A proof with one series
+? From the definition to the product | The crank is defined by a rule with two cases. This section shows that the two cases add up to one product. The argument is that of Andrews and Garvan from 1988.
+Theorem 5 is an identity between a rule about ones and an infinite product. We write $(a;q)_j=(1-a)(1-aq)\cdots(1-aq^{j-1})$, with $(a;q)_0=1$, and $(a;q)_\infty$ for the infinite product.
+? Standard notation | The symbol $(a;q)_j$ is called a $q$-Pochhammer symbol. All series are formal power series in $q$, so no question of convergence arises.
+:: Lemma 10 (The q-binomial theorem) | status: full
+? Cauchy’s series | For $a=0$ it becomes Euler’s expansion of $1/(x;q)_\infty$.
+$$\frac{(ax;q)_\infty}{(x;q)_\infty}=\sum_{j\geq0}\frac{(a;q)_j}{(q;q)_j}\,x^j.$$
+? Read the coefficients | The coefficient of $x^j$ is a product of $j$ quotients. For $a=q^{-n}$ the series stops, and one gets a finite binomial theorem.
+::
+:: Proof | status: full
+? A functional equation decides | Two power series in $x$ with constant term 1 that satisfy the same equation are equal.
+Call the left side $F(x)=\sum c_jx^j$. Taking one factor out of each product gives $(1-x)F(x)=(1-ax)F(qx)$. Comparing the coefficients of $x^j$ yields $c_j-c_{j-1}=q^jc_j-aq^{j-1}c_{j-1}$, hence
+? Replace x by qx | The products for $F(qx)$ start one factor later. That is the only property of the product that is used.
+$$c_j=\frac{1-aq^{j-1}}{1-q^j}\,c_{j-1}.$$
+? One step of the recursion | Together with $c_0=1$ it determines all coefficients.
+Starting from $c_0=1$ this gives $c_j=(a;q)_j/(q;q)_j$.
+? Multiply the steps | The factors $1-a,\,1-aq,\dots$ and $1-q,\,1-q^2,\dots$ collect in numerator and denominator.
+::
+:: Proof of Theorem 5 | status: full
+? Split by the number of ones | The index $j$ of the series will turn out to be the number of ones in the partition.
+Use Lemma 10 with $x=\zeta^{-1}q$ and $a=\zeta q$, so that $ax=q^2$. It says
+? Choose a and x | The choice is made so that $ax=q^2$, which leaves a numerator without $\zeta$.
+$$\frac{(q^2;q)_\infty}{(\zeta^{-1}q;q)_\infty}=\sum_{j\geq0}\frac{(\zeta q;q)_j}{(q;q)_j}\,\zeta^{-j}q^j.$$
+? A series for one of the two denominators | The factors with $\zeta^{-1}$ are expanded. Those with $\zeta$ are kept as a product.
+Multiply by $(1-q)/(\zeta q;q)_\infty$. The left side becomes the product in Theorem 5. On the right the factors $(\zeta q;q)_j$ cancel, and we get
+? Cancel common factors | $(\zeta q;q)_\infty=(\zeta q;q)_j\,(\zeta q^{j+1};q)_\infty$.
+$$\frac{1-q}{(\zeta q;q)_\infty}+\sum_{j\geq1}\frac{\zeta^{-j}q^j}{(q^2;q)_{j-1}\,(\zeta q^{j+1};q)_\infty}.$$
+? Two kinds of terms | The first term will count partitions without ones, the $j$-th term of the sum those with exactly $j$ ones.
+**Partitions with ones.** In the $j$-th term the factor $q^j$ stands for $j$ ones. The factor $1/(q^2;q)_{j-1}$ produces parts of sizes $2,\dots,j$ without any weight. The last factor produces parts larger than $j$, each with a weight $\zeta$. So the exponent of $\zeta$ is the number of parts larger than $j$, minus $j$. This is the crank of a partition with $j$ ones.
+? The definition appears | The second case of Definition 1 is visible term by term. This is why ones play such a special part.
+**Partitions without ones.** The series $1/(\zeta q;q)_\infty$ counts partitions with $\zeta$ to the power of the number of parts. Reflecting the diagram, it also counts them with $\zeta$ to the power of the largest part. Subtracting $q$ times this series removes, for each non-empty partition of $n-1$, the partition of $n$ obtained by adding a part 1. Its largest part is the same. What remains is the sum of $\zeta^{\text{largest part}}$ over the partitions without ones.
+? A cancellation by adding a one | Partitions of $n$ that contain a 1 correspond to all partitions of $n-1$. Adding a 1 changes the largest part only for the empty partition.
+The empty partition is the only exception. It affects size 1, where the product has the coefficient $\zeta-1+\zeta^{-1}$ instead of a single term. For all $n\geq2$, and for $n=0$, the product gives exactly the crank polynomial.
+? The famous exception at size 1 | It is usual to define $\operatorname{crank}_1(\zeta)=\zeta-1+\zeta^{-1}$ by the product. None of the sizes $5n+4$ is affected.
+::
+# 9. Jacobi’s triple product | Jacobi’s triple product
+? The second tool of Section 4 | The expansion of $T(z;q)$ was used as a classical result. Here is a derivation.
+The expansion of $T(z;q)$ in Section 4 is a form of Jacobi’s triple product identity from 1829. We derive it with a combinatorial argument of Frobenius.
+? Two steps | First the triple product itself, then the division by $1-z^{-1}$ that leads to the sums $S_j$.
+:: Lemma 11 (Jacobi) | status: full
+? A theta function as a product | On the right only one power of $q$ occurs for each power of $z$, and it is a triangular number.
+$$\prod_{k\geq1}(1-q^k)(1+zq^k)(1+z^{-1}q^{k-1})=\sum_{j\in\mathbb Z}z^jq^{j(j+1)/2}.$$
+? Sum over all integers | The exponents for $j$ and $-j-1$ are equal. This pairing is used below.
+::
+:: Proof | status: full
+? Again a functional equation, plus one constant | The equation gives all coefficients up to one common factor. That factor counts partitions.
+Let $G(z)=\prod_{k\geq1}(1+zq^k)(1+z^{-1}q^{k-1})=\sum_jg_jz^j$. Replacing $z$ by $zq$ shifts the factors and gives $zq\,G(zq)=G(z)$. So $g_j=q^jg_{j-1}$, and therefore $g_j=q^{j(j+1)/2}g_0$ for all integers $j$.
+? Shift by one factor | The factor $1+zq$ leaves the first product and $1+z^{-1}q^{-1}$ enters the second one. Their quotient is $zq$.
+It remains to find $g_0$. A term with $z^0$ chooses equally many different numbers $k_1\gt\dots\gt k_d\geq1$ from the first product and $l_1\gt\dots\gt l_d\geq0$ from the second. Draw a partition with $d$ boxes on the diagonal, where the $i$-th diagonal box together with the boxes to its right makes $k_i$ boxes, and $l_i$ boxes lie below it. Every partition arises exactly once in this way. So $g_0=\sum p(n)q^n=\prod1/(1-q^k)$.
+? Frobenius coordinates | A partition is cut into hooks along its diagonal. Arms and legs are strictly decreasing sequences.
+::
+Now put $-z$ for $z$ and pair the terms $j$ and $-j-1$ for $j\geq0$. They have the same power of $q$ and opposite signs, and they give $(-1)^jq^{j(j+1)/2}(z^j-z^{-j-1})$. The product contains the factor $1-z^{-1}$ for $k=1$. Dividing by it, we find
+? Divide by the first factor | After this division the remaining factors are exactly those of $T(z;q)$.
+$$\frac{z^j-z^{-j-1}}{1-z^{-1}}=z^{-j}+z^{-j+1}+\dots+z^j=S_j(z).$$
+? A finite geometric sum | It has $2j+1$ terms. For a fifth root of unity it vanishes when 5 divides $2j+1$.
+This is the expansion of $T(z;q)$. For $z\to1$ it becomes another identity of Jacobi, $\prod(1-q^k)^3=\sum_{j\geq0}(-1)^j(2j+1)q^{j(j+1)/2}$. The factor $2j+1$ gives a direct proof that $5\mid p(5n+4)$, without any score: work modulo 5 with $\prod\frac1{1-q^k}=\prod\frac{(1-q^k)(1-q^k)^3}{(1-q^k)^5}$.
+? Ramanujan’s own route | Modulo 5 the denominator is $\prod(1-q^{5k})$. In the numerator an exponent with remainder 4 forces $5\mid2j+1$, by the table in Section 4.
+# 10. Asymptotics and remarks | Size, shape and what remains open
+? A look at large sizes | The theorem of Ji and Zang concerns all $n\geq44$. The asymptotic shape explains why a single hill is to be expected.
+For large $n$ the crank counts follow a fixed curve. With $\beta=\pi/\sqrt{6n}$, Dyson conjectured and Bringmann and Dousse proved that, for $m$ up to about $\frac1{\pi\sqrt6}\sqrt n\log n$,
+? A bell-shaped curve | The function $1/\cosh^2$ is the density of the logistic distribution.
+$$M(m,n)\sim\frac\beta4\,\frac{1}{\cosh^2(\beta m/2)}\;p(n).$$
+? Read the formula | Near $m=0$ the counts are close to $\frac\beta4p(n)$, and they decay like $e^{-\beta m}$ for larger $m$.
+The curve decreases for $m\geq0$, and so do the counts, except where neighbouring values are so close that lower order terms matter. Ji and Zang take another road. They reduce the claim to the growth of two auxiliary partition functions.
+? Two styles of proof | For the rank, the analytic method with explicit error terms was carried out in [OPAC-002](../read/opac-002.html).
+What does the quotient in Theorem 2 count? Setting $\zeta=1$ gives $\frac15p(5n+4)$. So the coefficients are the sizes of groups in a finer sorting of one fifth of all partitions. A natural set of $\frac15p(5n+4)$ objects with a score would be a complete explanation of Ramanujan’s congruence. Theorem 2 says that the numbers are compatible with such a set.
+? The combinatorial question | It is still open. A construction of rank cycles, a related but different problem, is the subject of [OPAC-001](../read/opac-001.html).

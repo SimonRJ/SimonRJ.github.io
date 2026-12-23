@@ -8,6 +8,7 @@
 @paper J. Haglund, M. Haiman and N. Loehr, “A combinatorial formula for Macdonald polynomials”, version 1, 28 September 2004
 @source https://arxiv.org/abs/math/0409538v1
 @pdf https://arxiv.org/pdf/math/0409538v1
+@abstract Haglund, Haiman and Loehr express the modified Macdonald polynomial $\widetilde H_\mu(x;q,t)$ as a sum over all fillings of the diagram of $\mu$, weighted by two statistics, inv and maj. We prove the formula. The sum is symmetric because it is a sum of LLT-type polynomials, and it satisfies the two triangularity conditions by sign-reversing involutions on signed fillings.
 @scope **What this page proves.** The proof in the paper is elementary, and we follow all of it. The two cancellations and the two-letter lemma are proved in full. We quote the description of Macdonald’s polynomials by three properties and one general fact about symmetric polynomials. The reduction to two letters and the applications at the end are partly outlined. By computer we compared the formula with an independent calculation for all shapes with up to four boxes, and we tested both cancellations on 28,200 fillings. In the printed definition of the two-letter lemma one inequality points the wrong way. We use the corrected version and say so there.
 @sym \mu | The shape: rows of boxes, the longest at the bottom.
 @sym \sigma | A filling: a whole number $1,2,3,\dots$ in each box.
@@ -17,7 +18,7 @@
 @sym C_\mu | The sum of $q^{\mathrm{inv}(\sigma)}\,t^{\mathrm{maj}(\sigma)}\,x^\sigma$ over all fillings.
 @sym \widetilde H_\mu | Macdonald’s polynomial for the shape $\mu$.
 
-# 1. Numbers in boxes | The formula
+# 1. Introduction | The formula
 ? A recipe that everybody can follow | Fill, count, add.
 Take a shape $\mu$ of boxes. We draw the longest row at the bottom and all rows start at the left. Write a number $1,2,3,\dots$ into each box, in any way you like. This is a *filling* $\sigma$. For each filling we count two things.
 ? No rules for the numbers | They need not increase. Repetitions are allowed.
@@ -45,7 +46,7 @@ There are six fillings. Their terms are $1$, $q$, $q$, $t$, $t$ and $qt$. So the
 !six | All six fillings of the example.
 ? Check each term | Descents are marked in gold.
 
-# 2. Why the second count is never negative | Triples in a circle
+# 2. Inversion triples | Triples in a circle
 ? The original definition has a minus sign | It is easier to calculate with, but it hides why the result is not negative.
 For the proofs we need another description. Two boxes **attack** each other if they share a row, or if their rows are neighbours and the upper box is further to the right. Read the boxes row by row from the top, each row from left to right. If of two attacking boxes the first one in this order has the larger number, we have an *inversion*.
 ? Who attacks whom? | A box sees all boxes in its row, and in the row below all boxes to its left. In reading order these are exactly the boxes between it and the box directly below it.
@@ -66,7 +67,7 @@ If $x\gt y$, then $z$ cannot satisfy both $z\geq x$ and $z\leq y$, so at least o
 ? The rule for equal numbers | If two numbers are equal, treat the one that comes first in reading order as the smaller one.
 ::
 
-# 3. How to recognise a Macdonald polynomial | Three properties
+# 3. Characterisation of Macdonald polynomials | Three properties
 ? A wanted poster | We need not know where the polynomials come from. We need to know how to identify them.
 A polynomial in the $x_i$ is *symmetric* if exchanging variables does not change it. For a shape $\rho$ let $m_\rho$ be the sum of all different products of powers with the exponents $\rho_1,\rho_2,\dots$. Every symmetric polynomial is a combination of these. It is also a polynomial in the *power sums* $p_k=x_1^k+x_2^k+\cdots$. We need an unusual operation: multiply each $p_k$ by $q^k-1$. We write $f^{(q)}$ for the result, and $f^{(t)}$ if we use $t^k-1$ instead.
 ? Turn the knobs | Example: $p_1$ becomes $(q-1)p_1$ and $p_2$ becomes $(q^2-1)p_2$. | Changing each frequency by its own factor is what a filter in sound engineering does.
@@ -86,7 +87,7 @@ $\widetilde H_\mu$ is the only symmetric polynomial with these properties:
 So we have to show that $C_\mu$ is symmetric and passes the three tests. The third test is easy: only the filling with 1 in all boxes gives $x_1^n$, and it has $\mathrm{inv}=\mathrm{maj}=0$.
 ? One down, three to go | Symmetry, first test, second test. As a bonus we get a new proof that polynomials with these properties exist.
 
-# 4. Symmetry for two numbers | A lemma about points on a line
+# 4. A symmetry lemma | A lemma about points on a line
 ? Is $C_\mu$ symmetric? | It is not obvious. The counts compare numbers, so 1 and 2 play different roles.
 It is enough to exchange neighbours, the numbers $k$ and $k+1$. In the end everything comes down to a pretty statement about two numbers and points on a line.
 ? All other numbers stay fixed | We look at 1 and 2 instead of $k$ and $k+1$.
@@ -109,7 +110,7 @@ So before the change these words contribute $q^r\,x_1x_2\,G''$, and afterwards $
 ? Backwards from the easy case | At the end we know that $G$ is symmetric. Then it was symmetric at every step before.
 ::
 
-# 5. From shapes to points on a line | Why the sum is symmetric
+# 5. Symmetry of the generating function | Why the sum is symmetric
 ? Three reductions | Each one removes a complication.
 :: Theorem 7 (Symmetry) | paper: Theorems 3.1 and 3.3 | status: outline
 ? The condition for everything else | The sums for fixed descents are known as LLT polynomials, after Lascoux, Leclerc and Thibon.
@@ -128,7 +129,7 @@ $C_\mu$ is a symmetric polynomial. Even the part of $C_\mu$ with a fixed set of 
 ? The outlined step | That flipping preserves symmetry is Lemma 10.1 in the paper. It uses the fact of the next section.
 ::
 
-# 6. Negative numbers in the boxes | A tool for the tests
+# 6. Superization | A tool for the tests
 ? How can we multiply $p_k$ by $q^k-1$ in a sum over fillings? | The answer is a well-known trick: use two kinds of numbers.
 We allow the letters $1,\bar1,2,\bar2,\dots$. The letter $\bar a$ is called *negative*, and it has the size $a$. We need an order of the letters. Two equal negative letters count as “the first is larger”: $I(\bar a,\bar a)=1$, while $I(a,a)=0$. With this rule descents, inversions and both counts are defined as before.
 ? Two kinds of the same number | Positive ones like to stand in a row, negative ones like to stand in a column. | Physics knows two kinds of particles that behave like this, bosons and fermions.
@@ -144,7 +145,7 @@ Here $m$ is the number of negative letters, $p$ the number of positive ones, and
 Now there are many terms with plus and with minus. We look for pairs of fillings whose terms cancel. Such a pairing must change the number of negative letters by one and keep everything else.
 ? Cancel in pairs | What has no partner remains. If we are lucky, only few fillings remain. | This method is called a sign-reversing involution.
 
-# 7. The first test | Changing a sign in a row
+# 7. The first triangularity | Changing a sign in a row
 ? The order for the first test | $1\lt\bar1\lt2\lt\bar2\lt\cdots$. The letters $a$ and $\bar a$ are neighbours.
 :: Lemma 9 (First cancellation) | paper: Lemma 5.1 | status: full
 ? Partners | All fillings in which two attacking boxes have the same size can be cancelled.
@@ -175,7 +176,7 @@ Let the size $i$ occur $\rho_i$ times in a surviving filling. The sizes $1,\dots
 ? Boxes counted in two ways | By rows on one side, by columns on the other.
 ::
 
-# 8. The second test | Changing a sign in a column
+# 8. The second triangularity | Changing a sign in a column
 ? The order for the second test | $1\lt2\lt3\lt\cdots\lt\bar3\lt\bar2\lt\bar1$. Now $a$ and $\bar a$ are far apart.
 :: Lemma 11 (Second cancellation) | paper: Lemma 5.2 | status: full
 ? Small numbers high up | All fillings with a size that is too small for its row can be cancelled.
@@ -206,7 +207,7 @@ In a surviving filling the sizes $1,\dots,j$ occur only in the rows $1,\dots,j$.
 ? Finished | $C_\mu$ is symmetric and passes all three tests. By Fact 5 $C_\mu=\widetilde H_\mu$. This is Theorem 2.
 ::
 
-# 9. What the formula gives us | Old results become easy
+# 9. Consequences | Old results become easy
 ? A good formula explains other formulas | The paper derives four older results. We explain them briefly.
 Obviously all coefficients of $\widetilde H_\mu$ are polynomials in $q$ and $t$ with whole numbers. This had been open for about seven years after Macdonald’s discovery. Now it can be seen from the formula.
 ? From the definition one would only expect fractions | A sum of powers of $q$ and $t$ is not a fraction.

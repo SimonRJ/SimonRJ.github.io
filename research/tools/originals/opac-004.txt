@@ -7,7 +7,8 @@
 @paper “Infinite families of crank functions, Stanton-type conjectures, and unimodality” by Kathrin Bringmann, Kevin Gomez, Larry Rolen and Zack Tripp (*Research in the Mathematical Sciences* 9, 2022, article 37; arXiv 2108.12979v2)
 @source https://arxiv.org/abs/2108.12979v2
 @pdf https://arxiv.org/pdf/2108.12979v2
-@scope **What this page proves.** The theorem is proved from three published facts, which we quote: the product formula for the crank, equal buckets for 11, and the staircase inequality of Ji and Zang. Equal buckets for 5 and 7 are proved here in full with a trick about squares. The last section, on the rank and on coloured partitions, only outlines the paper’s further results. We checked every case up to size 130 by computer.
+@abstract Stanton proposed to modify the crank polynomial by moving its two extreme terms, and conjectured that the modified polynomials for the moduli 5, 7 and 11 have quotients with non-negative coefficients. We prove this from the equidistribution of the crank and its unimodality. Equidistribution is proved for all three moduli by completing squares. We also discuss the analogous statements for the rank and for coloured partitions.
+@scope **What this page proves.** The theorem is proved from published facts: the product formula for the crank (proved in the [OPAC-003 reader](../read/opac-003.html)), Winquist’s identity for 11, and the staircase inequality of Ji and Zang, which we quote. Equal buckets for 5, 7 and 11 are proved here with a trick about squares. The last section, on the rank and on coloured partitions, only outlines the paper’s further results. We checked every case up to size 130 by computer.
 @video opac-004-solution
 @sym \ell | One of the primes 5, 7 or 11: the number of buckets.
 @sym N | The size being split. It is $\ell n+\beta$ with $\beta=4$, 5 or 6.
@@ -18,7 +19,7 @@
 @sym p(n) | The number of partitions of $n$.
 @sym T(z;q) | A product of three simple factors for each $k$. It has a surprisingly sparse expansion.
 
-# 1. One score, three kinds of bucket | Where the numbers 5, 7 and 11 come from
+# 1. Introduction | Where the numbers 5, 7 and 11 come from
 ? Three famous patterns | Ramanujan found that certain partition counts always divide by 5, by 7 or by 11. The crank explains all three.
 A partition of $n$ splits $n$ into whole-number parts, and $p(n)$ counts the ways to do it. Ramanujan discovered three patterns that never stop:
 ? Counting ways to split | For example $p(4)=5$, because 4 can be split as $4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$.
@@ -42,7 +43,7 @@ Since $\zeta^\ell-1=(\zeta-1)\Phi_\ell(\zeta)$, the factor divides $\zeta^{m+\el
 ? Only a scaled copy will do | A polynomial with $\ell$ terms can be a multiple of $1+\zeta+\dots+\zeta^{\ell-1}$ only by scaling it.
 ::
 
-# 2. Two partitions in the wrong place | Stanton’s small repair
+# 2. The modified crank | Stanton’s small repair
 ? A tiny change with a big effect | The buckets are level, so the division is exact. But the answer has negative numbers in it, until two scores are moved.
 Try the smallest case. The five partitions of 4 have cranks $-4,-2,0,2,4$. Divide by the bucket factor:
 ? A disappointing answer | Exact division, but look at the signs.
@@ -70,13 +71,13 @@ For $\ell=5,7,11$ and every $n\geq 0$, the quotient $\operatorname{crank}^*_N(\z
 !video | Our short film of the idea.
 ? Watch first, read second | The film shows the staircase idea. The page fills in every step.
 
-# 3. Why the buckets are level | A trick with squares
+# 3. Equidistribution modulo 5 and 7 | A trick with squares
 ? The first ingredient | We need exact division. For 5 and 7 it follows from a neat fact about square numbers.
 The number of partitions with each crank can be read off from one product, found by Andrews and Garvan.
 ? The master product | Every size and every crank is packed into this one expression.
 $$\sum_{N\geq 0}\operatorname{crank}_N(\zeta)\,q^N=\prod_{k\geq 1}\frac{1-q^k}{(1-\zeta q^k)(1-\zeta^{-1}q^k)}.$$
 ? A quoted fact | The number in front of $\zeta^mq^N$ is $M(m,N)$ for $N\geq2$. We compared it with a full list of partitions for sizes 2 to 18.
-We also need Jacobi’s expansion of a threefold product. Here $S_j(z)=z^{-j}+\dots+z^{j}$ has $2j+1$ terms.
+We also need Jacobi’s expansion of a threefold product, which is proved in the last sections of the [OPAC-003 reader](../read/opac-003.html). Here $S_j(z)=z^{-j}+\dots+z^{j}$ has $2j+1$ terms.
 ? A sparse product | Nearly everything cancels. Only the triangular numbers $0,1,3,6,10,\dots$ survive as powers of $q$.
 $$T(z;q)=\prod_{k\geq 1}(1-q^k)(1-zq^k)(1-z^{-1}q^k)=\sum_{j\geq 0}(-1)^jq^{j(j+1)/2}S_j(z).$$
 ? Why the number of terms matters | If $z$ is an $\ell$-th root of 1, other than 1, then $\ell$ neighbouring powers add to 0. So $S_j(z)=0$ whenever $\ell$ divides $2j+1$.
@@ -110,7 +111,7 @@ Squares leave $0,1,4$ and tripled squares leave $0,3,2$. The only way to reach 0
 !squares | Pick two squares mod 7 or mod 5 and try to make the total zero.
 ? See the trap | Only one square in the grid reaches zero, and it is the one where the coefficient cancels.
 
-# 4. Staircases divide well | The key idea of the paper
+# 4. Quotients of unimodal polynomials | The key idea of the paper
 ? The second ingredient | Level buckets give exact division. The shape of the counts decides the signs.
 Look at the counts from left to right. If they climb to the middle and then go down, the list is called **unimodal**. The authors’ insight was that this shape, together with left-right symmetry, forces a good quotient.
 ? One peak | A list with one hill and no dips. Going up may include level steps.
@@ -133,7 +134,7 @@ For $m\gt0$ use symmetry. Swapping $\zeta$ and $\zeta^{-1}$ leaves $f$ alone and
 !hill | The proof as a film, for the 77 partitions of 12 and seven buckets.
 ? Watch the steps add up | The size 12 list is not a perfect hill, since small sizes wobble a little. Even so, every sum comes out at 0 or more.
 
-# 5. The very end of the list | Why sliding by exactly one bucket turn is enough
+# 5. The extreme values of the crank | Why sliding by exactly one bucket turn is enough
 ? The third ingredient | We must check that the two moved partitions land on a step with room to spare.
 So the crank counts should form one hill. Ji and Zang proved almost exactly that.
 ? The big quoted theorem | It covers the whole list except the last jar.
@@ -162,7 +163,7 @@ So the partition has no ones, and its largest part is $N-k$. The other parts for
 !ending | The last steps of the staircase, before and after the move.
 ? Room to spare | The moved block lands on step $\ell$. The next step inwards is higher by at least 2, so one more block fits.
 
-# 6. The proof | Putting the pieces together
+# 6. Proof of Theorem 3 | Putting the pieces together
 ? All ingredients are ready | Exact division, one hill, and a safe landing.
 :: Proof of Theorem 3 | status: full
 ? Large sizes by argument, small sizes by computer | The quoted staircase starts at size 44. Below that there are only 18 sizes to test.
@@ -180,13 +181,13 @@ So Lemma 5 applies, and no coefficient of the quotient is negative. For $N\leq43
 !sizes | The counts and the quotient for your choice of prime and size.
 ? Explore | The gold bars never drop below the line.
 
-# 7. Further afield | The rank and coloured partitions (outline)
+# 7. The rank and coloured partitions | The rank and coloured partitions (outline)
 ? The rest of the paper | The same recipe, one shape and one factor, reaches other scores. The paper needs an unproved shape there.
 **The rank.** Dyson’s first score is the *rank*: the largest part minus the number of parts. It gives level buckets for 5 and 7. Stanton made the same guess for it, after moving the two end scores in by one place.
 ? An older score | The rank works for 5 and 7 but not for 11. That failure is why Dyson hoped for a crank.
 :: Theorem 8 (The rank, if the staircase holds) | paper: Theorem 1.5 and Conjecture 1.4 | status: outline
 ? A theorem with an “if” | The paper shows that the rank guess follows if the rank counts step down for all sizes from 39 on.
-Suppose that, for all $n\geq39$ and $0\leq m\leq n-2$, at least as many partitions of $n$ have rank $m$ as have rank $m+1$. Then the modified rank quotients for 5 and 7 also have no negative coefficient.
+Suppose that, for all $n\geq39$ and $0\leq m\leq n-3$, at least as many partitions of $n$ have rank $m$ as have rank $m+1$. Then the modified rank quotients for 5 and 7 also have no negative coefficient.
 ? Why it follows | It is Lemma 5 again. The missing piece was the staircase for ranks. A later paper by Bringmann, Man and Rolen settled the rank guess, and the [OPAC-002 reader](../read/opac-002.html) shows that work.
 ::
 **Coloured partitions.** Let each part be painted in one of $k$ colours, and let $p_k(n)$ count the painted partitions of $n$. Many patterns like Ramanujan’s are known. For example, 5 always divides $p_7(5n+3)$. The paper proposes two families of scores, called $A_k$ and $B_k$. Each is made by multiplying several copies of the crank product, in which $\zeta$ is replaced by powers such as $\zeta^2,\zeta^3,\zeta^4,\zeta^5$.
@@ -204,3 +205,56 @@ If Conjecture 9 is true, then for most of the known patterns the quotient of the
 ::
 In our tests, $A_7$ at sizes 18, 23 and 28 divides exactly by $\Phi_5(\zeta)$, with 1 as the smallest nonzero number in each quotient. Nobody yet knows what any of these quotients count. A direct answer would let us match one bucket with the next, partition by partition.
 ? A good open problem | Ramanujan’s patterns are more than a century old. A bucket-to-bucket matching for them is still missing.
+
+# 8. Equidistribution modulo 11 | The missing case, from Winquist’s identity
+? The hardest of the three primes | For 5 and 7 one or two threefold products suffice. For 11 there are ten factors in the numerator, and a different identity is needed.
+Theorem 4 was proved for 5 and 7. Let now $\zeta$ be an eleventh root of 1 other than 1. Complete the denominator of the crank product to all eleven roots. The numerator is then
+? The same first step | The five pairs $\zeta^{\pm1},\dots,\zeta^{\pm5}$ and the root 1 give $1-q^{11k}$ in the denominator.
+$$\prod_{k\geq1}(1-q^k)^2\prod_{r=2}^5(1-\zeta^rq^k)(1-\zeta^{-r}q^k).$$
+? Ten factors for each k | They have the pattern of the root system $B_2$ together with two factors for the rank.
+In 1969 Lasse Winquist found an expansion of a product with ten factors, in order to give an elementary proof of $11\mid p(11n+6)$. We quote it.
+? An identity made for this purpose | Atkin and Swinnerton-Dyer had given earlier proofs. Winquist’s identity was later recognised as the case $B_2$ of the Macdonald identities.
+:: Fact 11 (Winquist’s identity) | status: quoted
+? A double theta series | The right side is a sum of products of theta type in $a$ and $b$.
+Let $W(a,b)$ be the product over $k\geq1$ of $(1-q^k)^2$, of $(1-xq^{k-1})(1-x^{-1}q^k)$ for $x=a$ and $x=b$, and of $(1-xq^{k-1})(1-x^{-1}q^k)$ for $x=ab$ and $x=ab^{-1}$. Then
+? The eight theta factors | They belong to $a$, $b$, $ab$ and $a/b$ and their inverses.
+$$W(a,b)=\sum_{i\geq0}\sum_{j\in\mathbb Z}(-1)^{i+j}q^{\frac{3i(i+1)}2+\frac{j(3j+1)}2}\Bigl[\bigl(a^{-3i}-a^{3i+3}\bigr)\bigl(b^{-3j}-b^{3j+1}\bigr)+\bigl(a^{-3j+1}-a^{3j+2}\bigr)\bigl(b^{3i+2}-b^{-3i-1}\bigr)\Bigr].$$
+? What matters below | In every bracket the two exponents of $a$ differ by $3(2i+1)$ or by $6j+1$. We checked the identity by computer up to $q^8$.
+::
+:: Proof for 11 | status: full
+? Choose a and b | The four exponents $2,5,2+5,2-5$ are, up to sign and modulo 11, the numbers $2,5,4,3$.
+Put $a=\zeta^2$ and $b=\zeta^5$. Then $ab=\zeta^7=\zeta^{-4}$ and $ab^{-1}=\zeta^{-3}$. So $W(\zeta^2,\zeta^5)$ is our numerator, multiplied by the constant $(1-\zeta^2)(1-\zeta^5)(1-\zeta^{-4})(1-\zeta^{-3})$, which is not 0.
+? Four extra factors | In $W$ one factor of each pair starts with $q^0$. These four factors do not contain $q$.
+Let $E$ be an exponent of $q$ in the sum with $E\equiv6\pmod{11}$. Multiply by 24 and add 10:
+? Complete the squares | The numbers 24 and 10 are chosen to turn the exponent into a sum of two squares.
+$$9(2i+1)^2+(6j+1)^2=24E+10\equiv24\cdot6+10=154\equiv0\pmod{11}.$$
+? 154 is 14 times 11 | Completing the square was also the main step for 5 and 7.
+Since $-1$ is not a square modulo 11, both squares must vanish. So 11 divides $2i+1$ and $6j+1$. But then $a^{-3i}=a^{3i+3}$, because the exponents differ by $3(2i+1)$, and $a^{-3j+1}=a^{3j+2}$, because they differ by $6j+1$. Both products in the bracket are 0.
+? The bracket collapses | Each product contains a factor that is a difference of two equal powers of $\zeta$.
+So no power $q^{11n+6}$ survives in the numerator. Dividing by $\prod(1-q^{11k})$ does not change this. Hence $\operatorname{crank}_{11n+6}(\zeta)=0$, and $\Phi_{11}$ divides the polynomial.
+? The three proofs side by side | For 5, 7 and 11 the argument is the same: a sum of two weighted squares vanishes modulo $\ell$ only if both squares do.
+::
+# 9. A congruence for seven colours | A congruence for seven colours, proved
+? Back to Section 7 | One of the coloured patterns has a proof of the same type.
+Section 7 mentions that 5 divides $p_7(5n+3)$. This follows from the cube of Euler’s product, which Jacobi expanded as
+? Jacobi’s cube | It is the case $z\to1$ of the threefold product.
+$$\prod_{k\geq1}(1-q^k)^3=\sum_{j\geq0}(-1)^j(2j+1)\,q^{j(j+1)/2}.$$
+? Coefficients that can be divisible by 5 | The factor $2j+1$ does the work.
+:: Proposition 12 (Seven colours) | paper: one of the known patterns behind Section 7 | status: full
+? Always a multiple of five | For $n=3$ the size is 18, and the number is $80{,}782{,}800$.
+For every $n\geq0$ the number $p_7(5n+3)$ is a multiple of 5.
+? Seven copies of each part | A part of size 4, say, exists in seven colours.
+::
+:: Proof | status: full
+? Work modulo 5 | The binomial coefficients $\binom5i$ with $0\lt i\lt5$ are multiples of 5, so $(1-x)^5\equiv1-x^5$.
+The generating function is $\prod(1-q^k)^{-7}=\prod(1-q^k)^3\big/\prod(1-q^k)^{10}$. Modulo 5 the denominator is $\prod(1-q^{5k})^2$, a series in $q^5$. So it is enough to look at exponents $\frac{j(j+1)}2\equiv3$ in the numerator. By the table of remainders they occur only for $j\equiv2$ modulo 5, and then 5 divides $2j+1$.
+? The remainder 3 is special | The triangular numbers leave remainders $0,1,3,1,0$. The value 3 occurs once in each period.
+::
+The same proof shows that a score with equal buckets should exist here, since the vanishing comes from $S_j(\zeta)$ at a fifth root of 1. The paper’s families $A_k$ and $B_k$ are built so that this happens for many pairs of $k$ and $\ell$ at once.
+? From a congruence to a score | Replace $(1-q^k)^3$ by $T(z;q)$ and the number $2j+1$ becomes the sum $S_j(z)$ with $2j+1$ terms.
+# 10. Later results | Later results
+? The outlined theorem has become unconditional | A hypothesis of Section 7 was proved in 2022.
+Theorem 8 depends on a staircase for the rank. In 2022 Bringmann, Man and Rolen proved this staircase, $N(m,n)\geq N(m+1,n)$ for $n\geq39$ and $0\leq m\leq n-3$, by the circle method with explicit error terms and a computer check for the remaining sizes. So the rank part of Stanton’s conjecture is true as well. Their paper is explained word for word in the [OPAC-002 reader](../read/opac-002.html).
+? Why the last steps are excluded | One partition has rank $n-1$ and none has rank $n-2$. Stanton’s modification moves this partition by one step, which repairs the end of the staircase.
+The proof of Lemma 5 gives slightly more than it states. The coefficient $b_m$ for $m\leq0$ is a sum of steps $c_{m-i\ell}-c_{m-i\ell-1}$. So positivity is equivalent to the non-negativity of these sums, and a hill is sufficient but not necessary. This explains why the quotient can be positive for small $N$ although the crank counts of that size do not form a hill.
+? Sufficient, not necessary | For $N=9$ and $\ell=5$ the counts wobble near the middle, and still no coefficient of the quotient is negative.

@@ -8,6 +8,7 @@
 @paper Petter Brändén, James Haglund, Mirkó Visontai and David G. Wagner, “Proof of the monotone column permanent conjecture”, version 2, 15 October 2010
 @source https://arxiv.org/abs/1010.2565v2
 @pdf https://arxiv.org/pdf/1010.2565v2
+@abstract Let $A$ be a real square matrix whose columns are weakly monotone, and let $J$ be the all-ones matrix. We prove that $\operatorname{per}(zJ+A)$ has only real zeros. A multivariate version is reduced to Ferrers matrices with entries 0 and 1, for which a differential recurrence preserves stability. We include consequences for Eulerian polynomials and inequalities for permanents.
 @scope **What this page proves.** The main theorem is proved completely. The paper uses a deep theorem of Borcea and Brändén at the central point; we replace it by a short direct argument. The applications to permutations and the two inequalities are also proved in full. The theorem of Grace in the last section and some extensions are only outlined. We found three small slips in the paper, which do not affect its results, and explain them at the end. Our program tested the formulas with exact numbers for all 350 staircase tables up to size $5\times5$ and for 300 random sorted tables.
 @sym \mathrm{per} | The permanent: the sum over all assignments of the product of the chosen entries.
 @sym a_{ij} | The number in row $i$ and column $j$ of the table.
@@ -19,7 +20,7 @@
 @sym \partial P | The sum of the derivatives of $P$ with respect to the variables in the first rows that count.
 @sym k | The number of zeros in the last column.
 
-# 1. Workers and jobs | The permanent
+# 1. Introduction | The permanent
 ? One job for each worker | A table of scores and all ways to assign.
 We have $n$ workers (rows) and $n$ jobs (columns). The number $a_{ij}$ says how well worker $i$ can do job $j$. An **assignment** gives each worker exactly one job, and each job is done. Multiply the $n$ scores of an assignment. Then add these products over all $n!$ assignments. The result is called the *permanent* and written $\mathrm{per}$:
 ? Like a determinant without minus signs | It looks simpler but is much harder to compute. No fast method is known.
@@ -41,7 +42,7 @@ Let $A$ be an $n\times n$ table of real numbers whose columns are sorted from la
 !zeros | Sorted and unsorted tables.
 ? Shuffle and sort | With sorted columns all points lie on the real line.
 
-# 2. One variable for each column | A stronger claim
+# 2. The multivariate conjecture | A stronger claim
 ? Ask for more | In a proof by steps a stronger claim is often easier to prove.
 We give each column its own variable $z_j$ and look at the table with entries $z_j+a_{ij}$. Let $\mathbb H$ be the upper half of the plane of complex numbers, without the real line. We call a polynomial in several variables **stable** if it is never 0 when all variables are in $\mathbb H$.
 ? A forbidden zone | No zeros if all variables are in the upper half. | Engineers use the same idea: a control system is stable if a certain polynomial has no zeros in a forbidden half-plane. A power grid is designed in this way.
@@ -61,7 +62,7 @@ By Theorem 2 the polynomial $\mathrm{per}(z+a_{ij})$ has no zero in $\mathbb H$.
 ? What remains is the real line | It lies between the two halves.
 ::
 
-# 3. Mix the columns | From all numbers to zeros and ones
+# 3. Reduction to zero–one matrices | From all numbers to zeros and ones
 ? Simple columns are enough | Every sorted column is a mixture of simple ones.
 A sorted column of zeros and ones looks like $1,\dots,1,0,\dots,0$. We call it a *simple column*. Each sorted column is made of simple ones: for example
 ? Layers | Start with the smallest number, then add a layer for each step.
@@ -86,7 +87,7 @@ By assumption this holds for all simple columns $v$. If we add such columns with
 ? $n$ steps later | All columns are arbitrary sorted columns.
 ::
 
-# 4. Staircases | A form with a hidden mirror
+# 4. Ferrers matrices | A form with a hidden mirror
 ? Zeros and ones with a clear border | Then the table can be exchanged with its mirror image.
 Now all columns are simple. The order of the columns does not matter for a permanent. So sort them: the columns with few ones to the left, those with many ones to the right. We get a **staircase table**: ones at the top right, zeros at the bottom left.
 ? Rows and columns are both sorted | Such shapes are named after Ferrers.
@@ -112,7 +113,7 @@ Let all $z_j$ be in $\mathbb H$. Then $\mathrm{per}(z_j+a_{ij})=z_1z_2\cdots z_n
 ? A little turn | It replaces a limit theorem of Hurwitz, which is used in the paper.
 ::
 
-# 5. Remove a row and a column | How staircases grow
+# 5. A differential recurrence | How staircases grow
 ? From size $n$ to size $n-1$ | A formula with one derivative.
 Look at the corner at the bottom right. It is 0 or 1. If it is 1, exchange rows and columns, zeros and ones, and the names $x$ and $y$. That gives a staircase table with the same permanent and with 0 in this corner. So we may assume that the corner is 0. Then the whole last row consists of zeros, that is, of $x_n$.
 ? The hidden mirror at work | Without the variables $x_i$ this would not be possible.
@@ -135,7 +136,7 @@ Take an assignment for $B$. Let $(i,n)$ be the chosen place in the last column a
 !grow | From a big assignment to a small one.
 ? Step by step | The two chosen places at the border are replaced by one.
 
-# 6. The pull of the zeros | The central argument
+# 6. Stability | The central argument
 ? Why the sum cannot be zero | All zeros are on the same side.
 :: Lemma 8 (All zeros pull downwards) | paper: replaces Proposition 2.7 | status: full
 ? A direct proof | The paper uses a general theorem about operators that preserve stability.
@@ -165,7 +166,7 @@ Since $y_n$ is in $\mathbb H$, the number $1/y_n$ is in the lower half, so $-k/y
 With Lemmas 6, 4 and 3 this proves Theorem 2 and Theorem 1.
 ? The chain | Staircases → simple columns → sorted columns → one variable.
 
-# 7. Drops in permutations | A gift for counting
+# 7. Eulerian polynomials | A gift for counting
 ? A special staircase | It counts permutations by their drops.
 Take the staircase table with a 1 at all places $(i,j)$ with $i\lt j$. An assignment is a permutation $\sigma$ of the numbers $1,\dots,n$. It uses a 1 for each $i$ with $\sigma(i)>i$. Such an $i$ is called a **rise over the diagonal**, or *excedance*. Put $x_i=1$ and $y_j=z$: then the permanent is $\sum_\sigma z^{\text{number of excedances}}$.
 ? For $n=3$ | $1+4z+z^2$: one permutation without excedance, four with one, one with two.
@@ -197,7 +198,7 @@ In the proof of Lemma 7 the bypass does not change the number of cycles. Only in
 ? The exchange of rows and columns is also fine | It turns $\sigma$ into its inverse, with the same number of cycles.
 ::
 
-# 8. Two inequalities | What stability tells us about real tables
+# 8. Inequalities | What stability tells us about real tables
 ? Use the theorem for real numbers | No complex numbers in the results.
 Let $A$ be a table with sorted columns. For a set $S$ of columns let $A_S$ be the table in which these columns are replaced by columns of ones.
 ? Some jobs become easy | Everybody has the score 1 for them.
@@ -226,7 +227,7 @@ Let $b>a$ be two neighbours in a column, $b$ in row $i$ and $a$ in row $i+1$. Th
 There is a famous inequality in the other direction, conjectured by van der Waerden in 1926 and proved in 1981: if all rows and columns have the sum 1 and no entry is negative, then the permanent is at least $n!/n^n$.
 ? Two bounds, one number | Leonid Gurvits found a short proof with stable polynomials.
 
-# 9. A theorem of Grace, and three slips | Outlook
+# 9. Grace’s theorem and remarks | Outlook
 ? An old theorem gets a new proof | It is about zeros in circles.
 :: Theorem 14 (Grace, 1902) | paper: Theorem 4.7 | status: outline
 ? Two polynomials that are bound together | Their zeros cannot avoid each other.

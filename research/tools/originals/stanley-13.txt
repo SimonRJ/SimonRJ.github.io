@@ -8,6 +8,7 @@
 @paper Mark Haiman, “Hilbert schemes, polygraphs, and the Macdonald positivity conjecture”, version 2, 8 December 2000
 @source https://arxiv.org/abs/math/0010246v2
 @pdf https://arxiv.org/pdf/math/0010246v2
+@abstract To a partition $\mu$ of $n$ one attaches a determinant $\Delta_\mu$ in $2n$ variables. The $n!$ theorem states that the partial derivatives of $\Delta_\mu$ span a space of dimension $n!$, and it implies Macdonald’s positivity conjecture. We explain Haiman’s proof through the isospectral Hilbert scheme of points in the plane and the polygraph theorem.
 @scope **What this page proves.** We prove in full that there are never more than $n!$ derivatives, and that the bridge from polygraphs to the geometry works. We prove the polygraph theorem in the first case and explain the machine that proves it in general. The geometric induction and the final step to Macdonald polynomials are outlined, with all their ingredients named. By computer we confirmed the number $n!$ for all shapes with up to five boxes, the table of Macdonald numbers for up to four boxes, and the polygraph theorem in small cases.
 @sym \mu | A partition of $n$, drawn as a shape with $n$ boxes.
 @sym \Delta_\mu | The determinant that belongs to the shape $\mu$.
@@ -19,7 +20,7 @@
 @sym Z(n,l) | The polygraph: $n$ points $P_j$ and $l$ points $Q_i$, each $Q_i$ on some $P_j$.
 @sym R(n,l) | The polynomial functions on the polygraph.
 
-# 1. A determinant and its derivatives | The puzzle
+# 1. Introduction | The puzzle
 ? One polynomial, many children | Start with one polynomial. Take derivatives again and again. Count.
 Take $n$ points $(x_1,y_1),\dots,(x_n,y_n)$ in the plane. Take a shape $\mu$ made of $n$ boxes in the corner, with rows that do not get longer. Each box has a position: row $i=0,1,2,\dots$ and column $j=0,1,2,\dots$. Write one column of a table for each box and one row for each point. In it we put the number $x^iy^j$ for this point. The determinant of the table is $\Delta_\mu$.
 ? A number for each arrangement of points | Boxes choose the powers, points give the values.
@@ -44,7 +45,7 @@ $\dim D_\mu=n!$ for every shape $\mu$ with $n$ boxes.
 Adriano Garsia and Mark Haiman noticed this in the early 1990s and expected an easy proof. In three dimensions the pattern breaks. For four points in space and the determinant with columns $1,x,y,z$ one would expect 24, but there are only 20 derivatives.
 ? The plane is special | So a proof has to use the plane somewhere. That is a hint that geometry matters.
 
-# 2. Macdonald’s numbers | Why anyone cares
+# 2. Macdonald polynomials | Why anyone cares
 ? A problem from 1988 | It is about polynomials that do not change when you exchange the variables.
 A polynomial is *symmetric* if it stays the same when we exchange its variables. The most important symmetric polynomials are the Schur polynomials $s_\lambda$, one for each shape $\lambda$. In 1988 Ian Macdonald found a new family $\widetilde H_\mu$ with two extra parameters $q$ and $t$. For special values of $q$ and $t$ it gives almost all families that were known before.
 ? One family above all others | Like a control panel with two knobs. | These polynomials also appear in models of particles that move on a circle.
@@ -74,7 +75,7 @@ The coefficient of $t^rq^s$ in $\widetilde K_{\lambda\mu}(q,t)$ is the number of
 !grid | The derivatives sorted by degree and symmetry.
 ? Choose a shape | The numbers in the grid always add up to $n!$.
 
-# 3. Never more than n! | Points that collide
+# 3. The upper bound | Points that collide
 ? One half can be proved by hand | The idea is already the idea of the whole paper: move the points apart.
 Let us call a polynomial *alternating* if it changes its sign when two points are exchanged. For a polynomial $h$ let $\mathrm{Alt}(h)=\sum_w\mathrm{sign}(w)\,w h$, summed over all $n!$ renamings $w$. For each set $D$ of $n$ different boxes, in the corner or not, there is a determinant $\Delta_D$, and each alternating polynomial is a combination of them in exactly one way.
 ? Determinants are building blocks | $\mathrm{Alt}$ of a product of powers is a determinant, or 0 if two points have the same powers.
@@ -109,7 +110,7 @@ $\dim D_\mu\leq n!$.
 So Theorem 2 says that the rank does *not* drop. For a single family of points this is hard to see. Haiman therefore looks at all collisions together, as one geometric object.
 ? The hard half | A sudden drop is a sign of a bad corner in a geometric object. So one has to show that the object has no bad corners.
 
-# 4. The space of all collisions | Hilbert’s name, Grothendieck’s idea
+# 4. The Hilbert scheme of points | Hilbert’s name, Grothendieck’s idea
 ? A point of this space is a whole arrangement | $n$ points in the plane, or a collision of some of them.
 How do we describe a collision? By the polynomials that vanish on it. For $n$ different points let $I$ be the set of all polynomials $f(x,y)$ that are 0 at these points. Then among all polynomials modulo $I$ exactly $n$ are independent. In general the **Hilbert scheme** $H_n$ is the set of all *ideals* $I$ for which exactly $n$ polynomials are independent modulo $I$.
 ? Remember the equations, not the points | An ideal is a set of polynomials that is closed under sums and under multiplication by any polynomial.
@@ -201,7 +202,7 @@ On this piece $p$ becomes a polynomial in the $x_j,y_j$. Which ones appear? A fu
 ? Two sets of points become one | The $Q$’s are a second copy of the $P$’s that can be renamed separately.
 ::
 
-# 7. The first case and the great induction | How the polygraph theorem is proved
+# 7. Freeness of the polygraph ring | How the polygraph theorem is proved
 ? One point $Q$ | This case can be done completely.
 :: Proposition 13 (One point $Q$) | paper: Section 4.2 | status: full
 ? $l=1$ | One wandering point and $n$ places for it.
@@ -248,7 +249,7 @@ Suppose the theorem is known for $(n-1,l)$ and for $(n,l-1)$. Then the functions
 ? Like writing a number in decimal form | Split off the last digit, then treat the rest in the same way.
 ::
 
-# 8. From n! to Macdonald | The last step
+# 8. Macdonald positivity | The last step
 ? Recognise a family by three properties | Then show that the derivatives have these properties.
 Collect the pieces of $D_\mu$ in a symmetric polynomial: a piece of type $\lambda$ and degrees $r,s$ contributes $t^rq^s\,s_\lambda$. Call the sum $F_\mu$. We have to show $F_\mu=\widetilde H_\mu$.
 ? Translate symmetry into polynomials | Frobenius found this dictionary around 1900.

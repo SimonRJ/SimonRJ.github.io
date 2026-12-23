@@ -7,6 +7,7 @@
 @paper Hunter Spink and Vasu Tewari, “A nonnegative formula for Schubert structure constants”, version 1, 11 December 2026
 @source https://arxiv.org/abs/2612.18835v1
 @pdf https://arxiv.org/pdf/2612.18835v1
+@abstract We present a formula that writes each Schubert structure constant as a sum of squares with non-negative rational weights. The weights come from defects along paths in the Bruhat order. The proof compares two families of representatives in the cohomology of the flag variety, one built from divided differences and one from Kostant’s harmonic forms.
 @scope **What this page proves.** We explain the formula completely, prove that its weights are positive, and follow the proof that it gives the right numbers. We quote three theorems of Kostant and a few standard identities for moves on products. One direct calculation is only outlined, and we checked it by computer. The formula itself was right in all 340 products that we tested. The paper is very new and, as far as we know, not yet refereed. Its authors state that AI tools helped them to find Kostant’s old idea, to search the literature and to proofread.
 @sym I(w) | The inversions of $w$: pairs of places $ij$ with $i\lt j$ and $w(i)\gt w(j)$.
 @sym C(w) | The product of the differences $w(i)-w(j)$ over all inversions.
@@ -17,7 +18,7 @@
 @sym \mathrm{sq}(L) | The square of $L$: $L$ times its mirror image.
 @sym D_i | The divided difference for squares.
 
-# 1. Numbers that should show that they are positive | The question
+# 1. Introduction | The question
 ? Plus and minus | A formula with minus signs can have a positive result. But it does not show it.
 To each permutation $w$ belongs a Schubert polynomial $\mathfrak S_w$. Products of these polynomials can be written with whole numbers in front:
 ? One polynomial for each arrangement | For example $\mathfrak S_{213}=x_1$ and $\mathfrak S_{132}=x_1+x_2$. The reader for the paper of Thomas Lam on this site shows more examples.
@@ -36,7 +37,7 @@ $$c_{uvw}=\partial_{w_\circ}(\mathfrak S_u\mathfrak S_v\mathfrak S_w).$$
 In geometry $c_{uvw}$ is a number of points in which three surfaces meet. A number of points is not negative. But problem 11 in Stanley’s collection asks for a reason that uses only finite patterns. A sum of squares would be such a reason: $d^2\geq0$ for every number $d$, with either sign.
 ? Squares hide the sign | That is the plan. The minus signs may stay, but only inside a square. | Engineers use the same idea when they add up squared errors.
 
-# 2. Moves, defects and routes | The ingredients
+# 2. Reduced words, defects and paths | The ingredients
 ? Four small tools | All of them are simple rules for pairs of places.
 **Pairs.** Let $I(w)$ be the set of inversions of $w$. For example $I(1423)=\{23,24\}$, since the value 4 at place 2 stands before the smaller values 2 and 3. For a set $S$ of pairs let $E_S$ be the product of the symbols $E_{ij}$ in dictionary order. We use the rule $E\cdot E'=-E'\cdot E$. So a product with the same symbol twice is 0.
 ? A product with signs | If you exchange two neighbours, the sign changes.
@@ -64,7 +65,7 @@ $\theta_{12}$ turns $E_{23}E_{24}$ into $E_{13}E_{24}+E_{23}E_{14}=E_{13}E_{24}-
 $$q_\gamma=\frac1{t_1t_2\cdots t_m}.$$
 ? A positive fraction | In Example 1 both defects are 2. So the two routes with moves have the weights $\tfrac12$ and $\tfrac14$.
 
-# 3. The formula | Weights times squares
+# 3. The main formula | Weights times squares
 ? Put everything together | Three permutations, three routes, one number $d$.
 Take one route for each of $u,v,w$ and multiply the three results. All in all there are $\tbinom n2$ symbols, so the product is a number $d$ times the product of *all* symbols in dictionary order. Every symbol must appear exactly once, otherwise we get 0.
 ? Three sets fill everything | The three sets of pairs must fit together like puzzle pieces.
@@ -94,7 +95,7 @@ So $c_{uvw}=\tfrac13(1+1+1)=1$.
 The routes are finite in number: each move makes a pair longer, and the pairs cannot get longer than allowed.
 ? The process ends | The sum of all lengths $j-i$ in a set of different pairs is at most $\tbinom{n+1}3$.
 
-# 4. Why the weights are positive | Defects and arrows
+# 4. Positivity of the weights | Defects and arrows
 ? Is a defect ever 0 after a move? | Then we would divide by 0. We show that this cannot happen.
 Give each pair $ij$ the arrow $\varepsilon_i-\varepsilon_j$: a list of $n$ numbers with $+1$ at place $i$, $-1$ at place $j$ and 0 elsewhere. The *weight vector* $\eta_S$ of a set $S$ is the sum of its arrows.
 ? Add up arrows | For $\{23,24\}$ we get $(0,2,-1,-1)$.
@@ -140,7 +141,7 @@ In a result of merging, each term contains a new pair $ik$ but neither $ij$ nor 
 ? The gap stays visible | A long pair without either of the short ones is exactly a defective triple.
 ::
 
-# 5. Squares as objects | Products with a mirror
+# 5. Squares and involutions | Products with a mirror
 ? Where do squares come from? | From multiplying something by its own mirror image.
 For each symbol $E_{ab}$ take a mirror symbol $\bar E_{ab}$. We work in the space $\mathcal C$ of all sums of products $\bar E_{S'}E_S$ in which $S'$ and $S$ have the same weight vector. For $L$ with $p$ symbols in each term, all of the same weight vector, let
 ? Left and right half | In geometry these products are differential forms on the space of flags, and the mirror is complex conjugation.
@@ -171,7 +172,7 @@ If just one symbol is missing, one half has all pairs and the other half misses 
 ? Equal weight vectors are required | So such a product does not belong to our space.
 ::
 
-# 6. Kostant’s representatives | An idea from 1963
+# 6. Kostant’s harmonic representatives | An idea from 1963
 ? One special sum for each permutation | It begins with a square and gets corrections.
 Kostant was looking for the best closed sum for each permutation $w$. He used a second operator $\partial_r$, which merges symbols within each half. The sum $\Delta=d\,\partial_r+\partial_r\,d$ is called a *Laplace operator*, and $z$ with $\Delta z=0$ is called **harmonic**.
 ? Harmonic means balanced | A stretched soap film and a steady temperature are described by $\Delta z=0$. | Laplace operators appear in heat, sound and electric fields. Every electrical engineer meets them.
@@ -203,7 +204,7 @@ $$\hat s_u\,\hat s_v\,\hat s_w=C(u)C(v)C(w)\sum_{\alpha,\beta,\gamma}q_\alpha q_
 There is a short way to finish with geometry: known theorems of Kostant and Kumar say that $\hat s_w$ represents the surface that belongs to $w$. The authors want a proof without geometry. They show that the $\hat s_w$ follow the same recursion as the Schubert polynomials.
 ? Two families, one recursion | If two families start equally and follow the same rule, they agree.
 
-# 7. Divided differences for squares | A new operator
+# 7. Divided differences | A new operator
 ? Imitate the tool of Section 1 | We need an operator $D_i$ on $\mathcal C$ that acts like $\partial_i$.
 Fix $i$. The operator $D_i$ has two steps.
 ? Remove and average | Geometers do the same when they integrate over a small sphere.
@@ -244,7 +245,7 @@ We have $\kappa\beta=0$ and $d\beta=0$. So $(\kappa d+d\kappa)\beta=0$, that is 
 ? Both steps pass over $\beta$ | So does $D_i$.
 ::
 
-# 8. Polynomials turn into squares | The first family
+# 8. The first family of representatives | The first family
 ? Give each variable a value | Not a number, but a sum of squares.
 Let $\omega_j=\sum_{b\gt j}\mathrm{sq}(E_{jb})-\sum_{a\lt j}\mathrm{sq}(E_{aj})$. These sums are closed and commute with each other. So we can put them into a polynomial: $f(\omega)$ is $f$ with $x_j$ replaced by $\omega_j$.
 ? For $n=3$ | $\omega_1=\mathrm{sq}(E_{12})+\mathrm{sq}(E_{13})$ and $\omega_2=\mathrm{sq}(E_{23})-\mathrm{sq}(E_{12})$.
@@ -261,7 +262,7 @@ The product $\omega_i\omega_{i+1}$ does contain $E_{i,i+1}$. But a direct calcul
 ? Only $h$ is left | That is $\partial_if$.
 ::
 
-# 9. Kostant’s sums follow the same rule | The second family
+# 9. The second family of representatives | The second family
 ? The heart of the proof | Here the averages and the inversions meet.
 :: Theorem 16 (Recursion) | paper: Theorem 7.5 | status: full
 ? Compare with $\partial_i\mathfrak S_w$ | The same rule, exactly and without any exact correction.
@@ -284,7 +285,7 @@ Finally $C(w)=g\cdot C(ws_i)$. For the inversion at $i,i+1$ contributes the fact
 !chain | The chain between two inversion sets.
 ? One symbol after another | The example is $w=4231$ with $i=1$ and $g=2$.
 
-# 10. Both families meet | The end of the proof
+# 10. Proof of the main theorem | The end of the proof
 ? Start at the top | Then climb down with the same steps.
 :: Theorem 17 (The two families agree) | paper: Theorem 8.2 | status: full
 ? Squares and polynomials | One is the best representative of the other.

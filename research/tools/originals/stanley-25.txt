@@ -8,6 +8,7 @@
 @paper Karim Adiprasito, June Huh and Eric Katz, “Hodge theory for combinatorial geometries”, version 2, 1 May 2018
 @source https://arxiv.org/abs/1511.02888v2
 @pdf https://arxiv.org/pdf/1511.02888v2
+@abstract The coefficients of the characteristic polynomial of a matroid form a log-concave sequence in absolute value, as conjectured by Rota, Heron and Welsh. We explain the proof by Adiprasito, Huh and Katz. The coefficients are intersection numbers in the Chow ring of the matroid, and log-concavity follows from the Hodge–Riemann relations in degree one. Rank three is treated in full.
 @scope **What this page proves.** We prove completely how the inequality follows from the main theorem of the paper, and we prove the main theorem itself for matroids of rank 3 by a short direct calculation. For higher rank the main theorem needs about 50 pages. We prove two of its key steps and outline the others. Three classical facts are quoted. For eight matroids, among them two that cannot be drawn with vectors over any field, our program checked the counts, the products and the signs. We found no mistake in the parts we use.
 @sym E | The finite ground set: vectors, or lines of a network.
 @sym r | One less than the rank of the matroid.
@@ -20,7 +21,7 @@
 @sym \deg | The rule that turns a product of $r$ variables into a number.
 @sym \ell | An “ample” element: a sum of the $x_F$ with suitable weights.
 
-# 1. Independence without coordinates | What is a matroid?
+# 1. Introduction | What is a matroid?
 ? One idea for vectors and networks | Both know what “independent” means.
 Take a finite set $E$ of vectors. A subset is *independent* if none of its vectors can be made from the others. Or let $E$ be the set of lines of a network. Call a set of lines independent if it contains no closed loop, that is, if it is a forest. Both notions obey the same simple rules. In 1935 Hassler Whitney made these rules into a definition: a **matroid** is a set $E$ together with a notion of independence that obeys them.
 ? The rules | (1) The empty set is independent. (2) Parts of independent sets are independent. (3) If $A$ and $B$ are independent and $B$ is larger, then some element of $B$ can be added to $A$. | Matroids are used in network design, coding theory and in fast algorithms. A cheapest electricity network is found by a method that works for exactly these structures.
@@ -31,7 +32,7 @@ How large is the largest independent part of a set? This size is called the **ra
 Most matroids do not come from vectors at all. A famous example is the Vámos matroid with eight elements. So a proof cannot use coordinates.
 ? No picture possible | For large sets, almost no matroid comes from vectors over a field. Peter Nelson proved this in 2016.
 
-# 2. Two sequences with one peak | The question
+# 2. The two log-concavity statements | The question
 ? Count and compare neighbours | A number should be at least as large as the “middle” of its neighbours.
 Let $f_k$ be the number of independent sets with $k$ elements. The second sequence comes from colouring. The *characteristic polynomial* of a matroid of rank $r+1$ is
 ? For networks | It is the polynomial that counts the colourings of the points with $\lambda$ colours, divided by a power of $\lambda$.
@@ -57,7 +58,7 @@ We have to show $(m_k+m_{k-1})^2\geq(m_{k-1}+m_{k-2})(m_{k+1}+m_k)$. After multi
 ? Term by term | At the ends of the sequence the missing numbers count as 0.
 ::
 
-# 3. Multiply flats | A ring made of combinatorics
+# 3. The Chow ring of a matroid | A ring made of combinatorics
 ? Give each flat a variable | Then make rules for products.
 Now comes the central construction. For each flat $F$, except the empty set and $E$, take a variable $x_F$. (We assume that single elements are flats; doubles can be left out.) There are two rules:
 ? Invented for geometry, valid for all matroids | Eva Maria Feichtner and Sergey Yuzvinsky wrote down this ring in 2004.
@@ -87,7 +88,7 @@ There is exactly one linear rule $\deg$ on products of $r$ variables with the va
 **Idea of the proof.** One has to check that the value 1 on all full chains is compatible with the second rule. Take a chain in which one rank is missing. The flats that fill the gap split the remaining elements into separate groups. So each element is in exactly one of them, and the value does not depend on $i$.
 ? The partition property | If $F$ is a flat, then each element outside lies in exactly one flat that is one step larger.
 
-# 4. Rank 3: a complete proof | Points and lines
+# 4. Rank three | Points and lines
 ? The first interesting case | Here everything can be calculated.
 Let the rank be 3, so $r=2$. The flats are the elements themselves (“points” $i$) and the “lines” $L$. Two points lie on exactly one common line. We need numbers for all products of two variables. Let $d_i$ be the number of lines through the point $i$. The table is:
 ? Only four kinds of products | The program below shows them.
@@ -144,7 +145,7 @@ Let there be $p$ points. We know $\alpha\cdot\alpha=1=m_0$. By Lemma 5, $\alpha\
 ? Test it for the Fano plane | Seven points and seven lines with three points each. Four lines do not contain $i$. So $\beta\cdot\beta=4\cdot2=8$.
 ::
 
-# 5. The numbers are products | For every rank
+# 5. Intersection numbers | For every rank
 ? The coefficients are hidden in the ring | As products of $\alpha$ and $\beta$.
 Number the elements of $E$ by $0,1,2,\dots$ Call a chain of flats $F_1\subset F_2\subset\cdots\subset F_k$ **falling** if the smallest elements satisfy $\min F_1>\min F_2>\cdots>\min F_k>0$.
 ? The larger the flat, the smaller its least element | And 0 is never contained.
@@ -171,7 +172,7 @@ Multiply Lemma 9 by $\alpha^{r-k}$ and use Lemma 3: a chain with the ranks $1,\d
 ? Truncation | Cut off the top. The coefficients at the beginning only depend on the flats of small rank.
 ::
 
-# 6. The main theorem | Hard Lefschetz and Hodge–Riemann
+# 6. The Kähler package | Hard Lefschetz and Hodge–Riemann
 ? The signs for all ranks | The words come from geometry, the statement does not.
 Now take weights $c_F$ for the flats that satisfy $c_F+c_G>c_{F\cap G}+c_{F\cup G}$ whenever neither of $F,G$ contains the other. (They come from a function on all subsets with $c_\emptyset=c_E=0$.) The element $\ell=\sum_Fc_Fx_F$ is called **ample**.
 ? Such weights exist | For example $c_F=|F|\cdot|E\setminus F|$. | In geometry ample elements come from shapes that are strictly convex.
@@ -195,7 +196,7 @@ By truncation we may assume $k=r-1$. For ample $\ell$ consider the form $(a,b)\m
 Our program tested the signs for $q=1$ with random ample elements. For the Vámos matroid the space $A^1$ has dimension 70, and we found one plus and 69 minuses.
 ? No vectors, no geometry, but the right signs | The same for seven other matroids.
 
-# 7. How the main theorem is proved | Many small steps from a simple ring
+# 7. Structure of the proof | Many small steps from a simple ring
 ? Add one flat after the other | Start with a ring that everybody understands.
 The authors do not go directly to the ring of the matroid. They build it up. Start with no flats at all: then the ring is that of $1,x,x^2,\dots,x^r$ with $x^{r+1}=0$, and the theorem is obvious. Then add the flats one by one, the large ones first. For each set of flats that is closed upwards there is a ring in between.
 ? Large flats first | If a flat belongs to the set, then so do all larger flats.
@@ -239,7 +240,7 @@ Let $\ell_t=(1-t)\ell_0+t\ell_1$. All these elements are ample. The forms $(-1)^
 **What remains** is to find one ample element with the right signs after each step. Take $\ell$ from the old ring and subtract a very small multiple $t\,x_Z$. After a clever rescaling the form tends for $t\to0$ to a sum of two forms: that of the old ring and that of the new pieces. Both have the right signs by induction, and for small $t$ the signs are the same as in the limit. The new pieces are products of two rings, and one shows that a product of two rings with the right signs has the right signs.
 ? This is Section 8 of the paper | The rescaling makes the unwanted blocks of the table disappear in the limit.
 
-# 8. Independent sets and forests | The second sequence
+# 8. Independent sets | The second sequence
 ? One more element | Then the numbers $f_k$ appear as coefficients $m_k$.
 :: Theorem 16 (Brylawski’s trick) | paper: proof of Theorem 9.9 | status: full
 ? A new matroid $M'$ | With one more element $e$ and rank one larger.
@@ -258,7 +259,7 @@ For a network the independent sets are the forests. So the numbers of forests wi
 The same holds for the *chromatic polynomial*: its coefficients are log-concave too, because it equals $\chi$ times a power of $\lambda$. Ronald Read had asked for a single peak in 1968. June Huh proved this case first, in 2012, with algebraic geometry.
 ? Colouring maps and timetables | $w_k$ are the coefficients, up to sign.
 
-# 9. Looking back | Geometry without a space
+# 9. Concluding remarks | Geometry without a space
 ? The surprising message | Theorems about spaces can hold where there is no space.
 If a matroid comes from vectors over the complex numbers, then the ring $A$ is the cohomology ring of a real geometric object, and Theorem 11 is a classical theorem of William Hodge. But for most matroids there is no such object. The authors showed that the theorem is still true, because its proof can be carried by the combinatorics alone.
 ? A house without ground | The laws of the building hold although nobody can show the building.

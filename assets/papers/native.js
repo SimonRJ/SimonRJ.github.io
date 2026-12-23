@@ -4,7 +4,7 @@
 const edition=document.getElementById('edition');
 const P=window.PAPER=edition?window.PAPER:JSON.parse(document.getElementById('paper-data').textContent);
 function startReader(){
- const reader=document.createElement('script');reader.src='../assets/reader.js?v=4cb7701e5c';document.head.append(reader);
+ const reader=document.createElement('script');reader.src='../assets/reader.js?v=ba024377b3';document.head.append(reader);
 }
 if(edition && new URLSearchParams(location.search).get('edition')==='guide'){
  edition.textContent='Original paper';edition.href=location.pathname;
@@ -514,7 +514,7 @@ try {
  const choices=document.getElementById('figures');
  for(const [name,key] of Object.entries(P.figures)){
   const id=alias[key]||key;
-  choices.add(new Option(notes[key].head,key));
+  choices.add(new Option((P.pics?.[name]?.head||notes[key].head).replace(/<[^>]+>|\$/g,''),key));
   if(id!==key&&!notes[id].viz)notes[id]={...notes[id],viz:name};
  }
  choices.onchange=()=>{

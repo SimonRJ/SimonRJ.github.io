@@ -7,6 +7,7 @@
 @paper “Extreme rays of the cone of log-concavity”, a manuscript dated 9 September 2026 from a project directed by David E. Anderson, who names the AI systems that wrote the proof on its first page. It proves a conjecture of Dennis White and builds on White’s own paper (arXiv 0903.2831)
 @source https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf
 @pdf https://raw.githubusercontent.com/pseudoeffective/opac009/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf
+@abstract The two-row Schur functions, evaluated at a log-concave sequence, are non-negative. Products of them span a cone in each degree. White conjectured that its extreme rays are the products indexed by nested collections. We prove both directions: products with an interlacing pair split by explicit identities, and nested products are shown to be extreme by a degeneration to sequences with constant growth on an interval.
 @scope **What this page proves.** Both directions of the theorem are proved here. The manuscript quotes one direction from White, and we give short splitting formulas for it. We quote one standard fact about products of Schur functions, and we use unique factorisation of polynomials. The manuscript has not been through journal review as far as we know. We checked the formulas by computer, and a separate check on this site tests the theorem in every degree up to 13.
 @video opac-009-solution
 @sym h_k | The $k$-th number in the list, or a variable standing for it. We set $h_0=1$.
@@ -17,7 +18,7 @@
 @sym \varphi(A) | All the end numbers of $A$, written in decreasing order.
 @sym \delta_k | A small nudge to the growth rate at step $k$.
 
-# 1. Lists without a dent | Where the tests come from
+# 1. Introduction | Where the tests come from
 ? A shape with one hill | Test scores, rainfall in a year, rows of Pascal’s triangle: many lists rise and then fall without a dent. | Spotting this shape by calculation is what the products are for.
 Take a list of positive numbers $h_0,h_1,h_2,\dots$ with $h_0=1$. It is called **log-concave** if $h_k^2\geq h_{k-1}h_{k+1}$ for every $k$. The rows of Pascal’s triangle have this property: in $1,4,6,4,1$ we have $6^2\geq4\cdot4$ and $4^2\geq1\cdot6$. Such a list has one hill and no dents.
 ? A fair-share test | Each number, squared, is at least the product of its two neighbours.
@@ -34,7 +35,7 @@ These expressions are the **Schur functions** with two rows. Those with one row 
 !video | Our short film of the question and the answer.
 ? Watch first, read second | The film shows the bars. The page fills in every step.
 
-# 2. Mixtures and extreme rays | Which tests are really needed?
+# 2. The cone of log-concavity | Which tests are really needed?
 ? The question | If one product is a mixture of others, it is not needed. Which ones cannot be made by mixing?
 Fix a total size $N$. Take any collection $A$ of pairs $(a,b)$ with $a\geq b\geq1$ and of single numbers $(c)$ whose entries add up to $N$. Repeats are allowed. Write $s_A$ for the product of all its Schur functions. The **cone** $\mathcal C_N$ contains all mixtures of these products, with weights that are 0 or more:
 ? Like mixing paint | A few basic colours give many others, but only by adding. You may not take colour away.
@@ -44,12 +45,12 @@ A product spans an **extreme ray** if it is a basic colour: whenever it is writt
 ? Basic colours | You cannot mix pure red from other paints. | In optimisation, extreme rays are the corners that matter. Engineers use them to find best plans.
 !cone | All five products of size 3, drawn as points.
 ? A triangle of mixtures | The corners are extreme. The two other points lie on the edge and in the middle.
-The picture shows the case $N=3$. There are five products, and just three of them are extreme:
+For $N=3$ there are five products, and just three of them are extreme:
 ? A complete small case | The three corners are $(3)$, $(2,1)$ and the collection made of $(1,1)$ and $(1)$.
 $$h_2h_1=h_3+s_{(2,1)},\qquad h_1^3=h_3+s_{(2,1)}+s_{(1,1)}h_1.$$
 ? Two mixtures | Check them with the definition: $s_{(2,1)}=h_2h_1-h_3$ and $s_{(1,1)}=h_1^2-h_2$.
 
-# 3. Bars and dots | White’s answer
+# 3. Nested collections and the main theorem | White’s answer
 ? From formulas to pictures | Draw a pair as a bar and a single number as a dot. Then the answer can be seen.
 Draw the pair $(a,b)$ as a bar on the number line from $b$ to $a$. Call $b$ its *bottom* and $a$ its *top*. Draw a single number $(c)$ as a dot at $c$. A pair $(p,p)$ is a bar of length 0.
 ? A drawing for each collection | For size 3 the corners are a dot at 3, a bar from 1 to 2, and a zero bar at 1 together with a dot at 1.
@@ -74,7 +75,7 @@ The product $s_A$ spans an extreme ray of $\mathcal C_N$ if and only if $A$ is n
 !bars | Set two bars and see if they clash. If they do, the splitting appears.
 ? Make a clash | Slide the ends. A clash always gives two new collections that add up to the old one.
 
-# 4. A clash can always be split | The easier direction
+# 4. Interlacing pairs are not extreme | The easier direction
 ? Half of the theorem | If two members interlace, we write their product as a sum of two other products.
 :: Lemma 3 (Splitting formulas) | paper: quoted there from White’s Theorem 4 | status: full
 ? Four small identities | Each one is checked by multiplying out. | They come from the rule for $2\times2$ determinants that mathematicians call a Plücker relation.
@@ -109,7 +110,7 @@ Look at $h_ah_b-h_{a+1}h_{b-1}$ as an expression in $h_{a+1}$. It has the form $
 This proves that a product with a clash is never extreme. From now on let $A$ be nested. We assume that $s_A$ is *not* extreme and look for a contradiction.
 ? Change of plan | To show that something cannot be split, suppose that it can, and see what goes wrong.
 
-# 5. What a splitting would look like | A first restriction
+# 5. Reduction to a dominance condition | A first restriction
 ? Set up the enemy | If a tidy product could be split, the parts could be chosen tidy as well, and they must be “spread out” at least as much.
 Write $\varphi(A)$ for the list of all numbers in $A$, largest first. For two lists with the same sum, say that $\mu$ **dominates** $\lambda$ if for each $k$ the $k$ largest numbers of $\mu$ add up to at least as much as the $k$ largest of $\lambda$.
 ? More top-heavy | $(4,1)$ dominates $(3,2)$, because $4\geq3$ and $4+1\geq3+2$. | Economists use the same idea to compare how unequal incomes are.
@@ -131,7 +132,7 @@ The cone has finitely many generators, and by Fact 5 it never contains both an e
 ? No cancellation | If you only add positive amounts, everything you put in shows up in the total.
 ::
 
-# 6. Make the growth flat | The key trick
+# 6. Degeneration to flat growth | The key trick
 ? Test the equation on clever lists | The $h_k$ are free variables. So we may put in any list we like. We choose lists for which many factors become zero.
 Choose growth rates that never go up. Write the rate at step $k$ as $e^{d(k)}$, so that $h_k=e^{d(1)+\dots+d(k)}$. Then a short calculation gives
 ? Exponentials turn products into sums | Multiplying growth factors is the same as adding the $d$ values.
@@ -162,7 +163,7 @@ Now take any nudges, divide by $t^m$ and let $t$ go to 0. Only the parts with ex
 ? Keep the leading terms | True for all values of the variables means true as polynomials.
 ::
 
-# 7. Read the ends of the bars | From polynomials back to pictures
+# 7. Recovering the endpoints | From polynomials back to pictures
 ? What the traces remember | The polynomial $P_B$ remembers the bottoms of the bars and the tops of the bars.
 For a collection of $m$ bars, list the bottoms in increasing order as $b_1\leq\dots\leq b_m$ and the tops as $a_1\leq\dots\leq a_m$.
 ? Two sorted lists | We forget for a moment which top belongs to which bottom.
@@ -199,7 +200,7 @@ Take the largest bottom $b$. Suppose that a bar with this bottom has top $a^*$, 
 !match | Sorted ends, joined step by step.
 ? Join the ends | Start with the largest bottom and give it the nearest free top.
 
-# 8. No dot: the contradiction | The first case
+# 8. Proof of Theorem 2 without a singleton | The first case
 ? Everything comes together | If $A$ has only bars, all parts turn out to be equal to $A$.
 Let $D$ be the bars of $A$ and $m$ their number. Let $n$ be the length of $\varphi(A)$. It is $2m$, or $2m+1$ if there is a dot. Take for $I$ the interval from the smallest to the largest number in $\varphi(A)$, so that all bars of $A$ are inside.
 ? Count the numbers | Each bar uses two numbers and a dot uses one.
@@ -215,7 +216,7 @@ All collections have the same total $N$. So the tops of this $M_B$ have the same
 ? Equal sums force equal parts | If each number is at most its partner and the totals agree, then no number can be smaller.
 ::
 
-# 9. One dot: a little more care | The second case
+# 9. Proof of Theorem 2 with a singleton | The second case
 ? A dot can trade | With a dot present, bars could shrink while the dot moves. Dominance forbids it.
 Now let $A$ consist of the bars $D$ and one dot at $c$. Since $A$ is nested, no longer bar touches $c$. So the bars split into three groups: $D_-$ with everything below $c$, $D_0$ with the zero bars $(c,c)$, and $D_+$ with everything above $c$.
 ? Three neighbourhoods | Left of the dot, exactly at the dot, right of the dot.
@@ -248,3 +249,53 @@ Is the last part really needed? Yes. Take $A$ with bars $(5,4)$, $(2,1)$ and a d
 ? The basic colours get rare | At size 10 there are 279 products, and only 61 of them are extreme.
 What about Schur functions with three or more rows? The formula in Section 6 is special to two rows, so the trick does not carry over directly. The question is open here.
 ? A door left open | For larger shapes nobody has a complete picture like bars and dots yet, as far as the manuscript says. | If you like puzzles, start with small sizes and a computer.
+
+# 10. Example: degree 4 | Eleven products, five of them extreme
+? A full example | Size 3 is shown in Section 2. In size 4 all four splitting formulas are needed.
+For $N=4$ there are 11 collections, and five of them are nested. The extreme products are
+? Five basic colours | They are linearly independent as polynomials in $h_1,\dots,h_4$, and there are $p(4)=5$ monomials of this size.
+$$h_4,\quad s_{(3,1)},\quad s_{(2,2)},\quad h_2\,s_{(1,1)},\quad s_{(1,1)}^2.$$
+? One dot at most | Two dots always clash. The dot at 2 and the bar from 1 to 1 do not meet, so $h_2s_{(1,1)}$ is nested.
+The other six products are sums of these, with the following coefficients:
+? Read a row as a sum | For example $h_2h_2=h_4+s_{(3,1)}+s_{(2,2)}$. Every entry follows from Lemma 3.
+| product | $h_4$ | $s_{(3,1)}$ | $s_{(2,2)}$ | $h_2s_{(1,1)}$ | $s_{(1,1)}^2$ |
+| $h_3h_1$ | 1 | 1 | 0 | 0 | 0 |
+| $h_2h_2$ | 1 | 1 | 1 | 0 | 0 |
+| $h_1s_{(2,1)}$ | 0 | 0 | 1 | 1 | 0 |
+| $h_2h_1^2$ | 1 | 1 | 1 | 1 | 0 |
+| $h_1^2s_{(1,1)}$ | 0 | 0 | 0 | 1 | 1 |
+| $h_1^4$ | 1 | 1 | 1 | 2 | 1 |
+? The table of size 4 | All coefficients are non-negative integers, because each splitting formula has coefficients 1.
+The table has a practical meaning. Suppose that a linear combination of products of size 4 is to be shown non-negative for every log-concave list. It suffices that its coefficients in the five extreme products are non-negative. For $N=4$ the cone is a simplex, so these coefficients are unique. For $N\geq6$ the number of extreme rays exceeds the dimension, and the coefficients are no longer unique.
+? A certificate of positivity | Membership in the cone is a linear programming problem. The extreme rays are the smallest list of generators one can use.
+The counts for small sizes show how much is saved:
+? How many are left | Both columns were obtained by listing all collections and testing all pairs with Definition 1.
+| size $N$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| all collections | 1 | 3 | 5 | 11 | 18 | 35 | 57 | 102 | 165 | 279 |
+| nested collections | 1 | 2 | 3 | 5 | 7 | 13 | 17 | 28 | 40 | 61 |
+| partitions (dimension) | 1 | 2 | 3 | 5 | 7 | 11 | 15 | 22 | 30 | 42 |
+? Three sequences | Up to size 5 the nested collections form a basis. From size 6 on there are more of them than dimensions.
+# 11. Dominance and Schur positivity | Dominance and Schur positivity
+? Two claims in one fact | Non-negativity is deep. The statement about dominance has a short proof.
+Fact 5 contains two statements. The first, that all coefficients are non-negative, holds because a product of Schur functions is the character of a tensor product of representations of $GL_n$, and such a representation is a direct sum of irreducible ones. The Littlewood–Richardson rule even gives the coefficients as numbers of tableaux. We use this without proof.
+? The quoted part | It is a standard theorem of representation theory. See for example Macdonald’s book, Chapter I.9.
+The second statement says which $\mu$ can occur. Here is a proof.
+? The elementary part | It needs only the expansion of a product of $h$’s, which is Pieri’s rule applied several times.
+:: Proposition 11 (The leading term) | paper: part of equation (2) | status: full
+? Triangular | In the basis of Schur functions, $s_A$ begins with $s_{\varphi(A)}$, and all other terms are strictly larger in dominance order.
+Every $s_\mu$ in the expansion of $s_A$ satisfies $\mu\trianglerighteq\varphi(A)$, and $s_{\varphi(A)}$ has coefficient 1.
+? Dominance | $\mu\trianglerighteq\lambda$ means $\mu_1+\dots+\mu_k\geq\lambda_1+\dots+\lambda_k$ for all $k$.
+::
+:: Proof | status: full
+? Expand twice | First into products of $h$’s with signs, then each of these into Schur functions.
+Write $h_\rho=h_{\rho_1}h_{\rho_2}\cdots$. Multiplying out all factors $h_ah_b-h_{a+1}h_{b-1}$ of $s_A$ gives $h_{\varphi(A)}$ plus terms $\pm h_\rho$, where $\rho$ arises from $\varphi(A)$ by replacing at least one pair $a\geq b$ by $a+1$ and $b-1$. Each replacement makes the list strictly larger in dominance order, since it moves a box from a smaller part to a larger one.
+? Moving a box upwards | This is the elementary step of dominance order. A part 0 is simply left out.
+Next, $h_\rho=\sum_\mu K_{\mu\rho}s_\mu$, where $K_{\mu\rho}$ counts the fillings of $\mu$ with $\rho_1$ ones, $\rho_2$ twos and so on, with rows weakly and columns strictly increasing. In such a filling the numbers $1,\dots,k$ lie in the first $k$ rows. So $\rho_1+\dots+\rho_k\leq\mu_1+\dots+\mu_k$. For $\mu=\rho$ there is exactly one filling, with $i$ in every box of row $i$.
+? Kostka numbers | The matrix $(K_{\mu\rho})$ is triangular with ones on the diagonal.
+So the terms with $\rho\neq\varphi(A)$ contribute only $\mu$ strictly above $\varphi(A)$, and $h_{\varphi(A)}$ contributes $s_{\varphi(A)}$ once.
+? No cancellation at the bottom | The signs concern larger $\mu$ only. Non-negativity after cancellation is the quoted part.
+::
+Two remarks put the theorem into perspective. First, $\varphi$ forgets which numbers are paired. The collections with bars $(4,1),(3,2)$ and $(4,3),(2,1)$ are both nested and have the same leading term. So triangularity alone cannot prove the theorem, and the ends of the bars must be recovered in another way. This is the purpose of Sections 6 and 7.
+? Why more is needed | The first pair consists of a bar inside another bar, the second of two bars side by side.
+Second, the cone $\mathcal C_N$ is smaller than the cone of all Schur-positive functions. For example $s_{(1,1)}^2=s_{(2,2)}+s_{(2,1,1)}+s_{(1,1,1,1)}$ is a sum of Schur functions, but it is extreme in $\mathcal C_4$, since $s_{(2,1,1)}$ and $s_{(1,1,1,1)}$ are not products of functions with at most two rows.
+? Two notions of positivity | $s_{(1,1,1,1)}$ can be negative for a log-concave list. A totally positive list, a Pólya frequency sequence, is needed for that.

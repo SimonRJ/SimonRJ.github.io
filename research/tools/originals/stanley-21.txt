@@ -8,6 +8,7 @@
 @paper Tatsuyuki Hikita, “A proof of the Stanley–Stembridge conjecture”, version 2, 25 December 2025
 @source https://arxiv.org/abs/2410.12758v2
 @pdf https://arxiv.org/pdf/2410.12758v2
+@abstract The Stanley–Stembridge conjecture states that the chromatic symmetric function of a unit interval graph is a non-negative combination of elementary symmetric functions. We explain Hikita’s proof. The coefficients are, up to an explicit factor, probabilities in a random process that builds standard tableaux box by box.
 @scope **What this page proves.** We prove Hikita’s formula completely, except for one theorem of Abreu and Nigro, which we quote and test. For the step from his formula to the original conjecture we also quote a theorem of Guay-Paquet. Our proof follows the plan of the paper, but we have reorganised the calculation: everything comes down to three short identities for one simple fraction. By computer we confirmed the formula with exact fractions for all 625 graphs with up to seven vertices. We found no mistake in the parts we use.
 @sym e(j) | The talks up to number $e(j)$ are over when talk $j$ starts.
 @sym X(q) | The sum over all proper colourings, sorted by the colours used and by the number of rises.
@@ -19,7 +20,7 @@
 @sym \varphi_c | The probability that the next box falls on column $c$.
 @sym h(c,d) | The fraction $\frac{[c-d-1]}{[c-d]}$. It says what changes if column $d$ turns from red to white.
 
-# 1. Rooms for talks | The question
+# 1. Introduction | The question
 ? A timetable as a graph | Each talk is a point. Two talks that overlap are joined by a line.
 Imagine $n$ talks of equal length, numbered by their starting time. Two talks that overlap cannot be in the same room. Draw a point for each talk and a line for each overlap. Such a picture is called a *unit interval graph*. A **proper colouring** gives each point a colour (a room) so that joined points have different colours.
 ? Rooms, radio channels, processors | The same task appears if machines share a power line, or if radio stations share frequencies.
@@ -47,7 +48,7 @@ $$X=4\,e_4+5\,e_3e_1-2\,e_2e_2+e_2e_1e_1.$$
 !coef | Coefficients of small graphs.
 ? Bars for $c_\lambda$ | Only the claw goes below the line.
 
-# 2. A hint from the numbers | They look like probabilities
+# 2. Probabilities | They look like probabilities
 ? Add up the coefficients in a clever way | A total of 1 appears.
 Divide each coefficient by $\lambda_1!\lambda_2!\cdots$. In the example: $\frac3{3!}+\frac1{2!\,1!}=\frac12+\frac12=1$. This is no accident.
 ? Shares of a whole | Numbers $\geq0$ with sum 1 could be probabilities.
@@ -64,7 +65,7 @@ In $X$ the product $x_1x_2\cdots x_n$ occurs $n!$ times, because if all colours 
 If the shares are probabilities, what is the experiment? Hikita found one: boxes fall into columns, one for each talk, and $\lambda$ is the shape of the pile at the end. If one can prove this, the conjecture follows at once, because probabilities are not negative.
 ? The main idea of the paper | Do not fight against minus signs. Find an experiment in which they cannot occur.
 
-# 3. A dial called q | A finer count
+# 3. The $q$-analogue | A finer count
 ? Count and measure | The dial makes the statement sharper, and the proof becomes easier to guide.
 John Shareshian and Michelle Wachs refined the count. Number the colours. A line between talks $i\lt j$ is a **rise** if $j$ has the larger colour. A colouring with $r$ rises gets the weight $q^r$. So
 ? A sum with weights | For $q=1$ all weights are 1 and we get the old $X$.
@@ -83,7 +84,7 @@ In a group of $k$ talks all colours are different. Choose $k$ colours. We must s
 ? The $q$-version of $k!$ | For $k=2$: one order has a rise, the other one has none, so $1+q$.
 ::
 
-# 4. Boxes that fall | The experiment
+# 4. A Markov chain on tableaux | The experiment
 ? Drop box after box | One box for each talk. The pile remembers what happened.
 We build a pile of numbered boxes. At step $n$ the box with the number $n$ falls on top of some column. To decide where, look at the pile **from above** and use the number $r=e(n)$. A column is
 ? Red and white | Red: a talk that is still running lies on top. White: the talk on top is over, or the column is empty.
@@ -128,7 +129,7 @@ Let $P_\lambda(e)$ be the probability that the pile for the timetable $e$ ends w
 !shapes | Probabilities of the final shapes.
 ? Compare the two sides | The program runs through all ways the boxes can fall.
 
-# 5. A balance for timetables | The plan of the proof
+# 5. The modular law | The plan of the proof
 ? Do not compute, compare | Both sides satisfy the same balance law and agree on easy cases.
 To prove that two complicated quantities are equal, one can show that both obey the same rule and that they start with the same values. The rule here is a balance between three timetables that differ very little. Let $f$ be any function of timetables. It satisfies the **balance law** if
 ? Three neighbours on a scale | The middle one is an average of the outer ones with weights 1 and $q$.
@@ -166,7 +167,7 @@ For three talks one can see it directly. There are five timetables. Four consist
 So the plan is: show that the colourings satisfy the balance law (Section 6), show that the falling boxes satisfy it too (Sections 7 to 9), and compare on separate groups.
 ? Three tasks | Then Theorem 7 does the rest.
 
-# 6. Colourings are balanced | A check by hand
+# 6. The chromatic side | A check by hand
 ? Only three colours matter | Those of the twins and of the third talk.
 :: Theorem 8 (The balance law for colourings) | paper: Theorem 2.9 | status: full
 ? Each coefficient $c_\lambda$ obeys it | Since $X(q)$ does.
@@ -193,7 +194,7 @@ In type II, $v=i$ comes later than the twins $r$ and $r+1$, and in $e$ it is joi
 ? Add over all choices | A balance that holds for each part holds for the whole.
 ::
 
-# 7. One fraction rules everything | What if a column changes its colour?
+# 7. An interpolation identity | What if a column changes its colour?
 ? The key to the calculation | In the paper this is Corollary 4.11.
 In a balance triple the colours of the columns differ in one or two places. So we need to know how the probabilities change if one column $d$ turns from red to white. The answer is a single fraction:
 ? The hero of the proof | It depends only on the distance $c-d$.
@@ -226,7 +227,7 @@ For different numbers $a,b,z$: (A) $h(a,b)+h(b,a)=\frac{1+q}q$. (B) $h(a,b)h(z,a
 ? Our program tested 300 random cases | All three identities hold in each of them.
 ::
 
-# 8. Two boxes in a row | Three lemmas about falling boxes
+# 8. Transition probabilities for two boxes | Three lemmas about falling boxes
 ? What happens locally | Then we let the remaining boxes fall.
 It is convenient to let the boxes fall on any columns, without asking whether the pile has the form of a staircase. The rules for red and white still make sense, and so does $\varphi_c$. If one starts with an empty pile, only proper shapes occur: a box falls on column $c$ only if column $c-1$ is red and column $c$ is white. So the top box on the left has a larger number, and column $c-1$ is higher.
 ? Why higher? | In a pile of this kind the numbers increase along each row. If both columns had the same height, the top box on the left would have the smaller number.
@@ -277,7 +278,7 @@ $$h(c,d)h(d,b)+h(d,c)h(c,b)-\bigl(h(c,d)+h(d,c)\bigr)\frac{1+q\,h(c,b)h(d,b)}{1+
 ? Three identities, three uses | The proof is complete.
 ::
 
-# 9. The remaining boxes | From two boxes to the whole pile
+# 9. The general case | From two boxes to the whole pile
 ? Local balance becomes global balance | The conditions in type I and II are made for this.
 :: Lemma 14 (What later boxes do) | paper: Lemma 3.10 | status: full
 ? Partners stay partners | As long as the level does not separate them.
@@ -319,7 +320,7 @@ Fix $\lambda$. The functions $\frac{c_\lambda(q)}{[\lambda_1]!\,[\lambda_2]!\cdo
 ? The formula is proved | The only quoted step is Theorem 7. With $q=1$ we get Conjecture 1 for timetables.
 ::
 
-# 10. The full conjecture and what is open | Looking ahead
+# 10. Remarks and open problems | Looking ahead
 ? From timetables to posets | One more quoted theorem.
 The original conjecture speaks about *partially ordered sets* in which no chain of three elements is unrelated to a fourth element. (That is the claw again: the graph joins unrelated elements.) Talks of equal length are only a special case.
 ? The name in the literature | Such posets are called $(3+1)$-free.

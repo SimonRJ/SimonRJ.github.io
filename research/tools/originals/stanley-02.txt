@@ -7,6 +7,7 @@
 @paper Kalle Karu, “Hard Lefschetz theorem for nonrational polytopes”, version 4, 17 December 2002, later published in *Inventiones Mathematicae* 157 (2004)
 @source https://arxiv.org/abs/math/0112087v4
 @pdf https://arxiv.org/pdf/math/0112087v4
+@abstract The toric $h$-vector of a convex polytope is symmetric and unimodal. For rational polytopes this follows from the hard Lefschetz theorem for toric varieties. We explain Karu’s proof for all polytopes, which replaces the variety by sheaves of piecewise polynomial functions on a fan. The stronger Hodge–Riemann relations are proved by induction, by cutting off a cone.
 @scope **What this page proves.** We give the complete proof in the plane, where every idea can be drawn. For higher dimensions we prove the steps that carry the argument: the signature rule, the restriction to a ray, and the cutting formula. We quote the basic facts about the spaces $H_k$ and McMullen’s theorem for simplicial fans, as the paper does. The last steps are outlined and marked. We checked the areas, volumes, signs and face numbers on this page by computer.
 @video stanley-02-solution
 @sym \Sigma | A fan: cones that fit together and fill all directions.
@@ -17,7 +18,7 @@
 @sym \hat\Sigma | The fan after one cone has been split at a new ray $v$.
 @sym \overline\Delta | The small fan that belongs to the corner that was cut off.
 
-# 1. A list with one hill | What is being claimed?
+# 1. Introduction | What is being claimed?
 ? Counting with a twist | The numbers of corners, edges and faces are hidden in a shorter and more beautiful list.
 A cube has 8 corners, 12 edges and 6 faces. An octahedron has 6, 12 and 8. From such numbers one can make a new list $h_0,h_1,\dots,h_n$. For the octahedron it is $1,3,3,1$. For the cube it is $1,5,5,1$. In four dimensions the cube gives $1,12,14,12,1$.
 ? The h-list | It reads the same forwards and backwards. And it rises to the middle.
@@ -33,7 +34,7 @@ For solids whose corners have rational coordinates Stanley had a proof, by a det
 Karu’s idea is to forget the curved space and to work with functions on the cones over the faces. All steps then make sense for every polytope.
 ? Keep the algebra, drop the space | The theorem about functions is even stronger than the hill.
 
-# 2. The recipe for the list | From faces to numbers
+# 2. The toric h-vector | From faces to numbers
 ? How to compute $h$ | For solids with triangular faces the recipe is short. Other faces need a correction.
 Let the polytope $Q$ have dimension $n$. If all its faces are simplices (triangles, tetrahedra and so on), then
 ? The simple recipe | $f_{j}$ is the number of faces of dimension $j$. The empty face counts too, as $f_{-1}=1$.
@@ -46,7 +47,7 @@ $$\sum_kh_kx^k=\sum_{F}g_F(x)\,(x-1)^{n-1-\dim F}.$$
 In three dimensions the result is always $1,v-3,v-3,1$, where $v$ is the number of corners.
 ? A quick rule | The cube has 8 corners, so $h_1=5$.
 
-# 3. Functions made of pieces | Turning a solid into algebra
+# 3. Piecewise polynomial functions | Turning a solid into algebra
 ? Tents and fans | We build a space of functions whose dimensions are the numbers $h_k$.
 Put the origin inside $Q$ and draw a cone from it over each face. These cones form a **fan** $\Sigma$. They fit together along their walls and fill all directions. Look at functions that are continuous and given by a polynomial on each cone. The polynomials may change from cone to cone.
 ? Tents | A tent roof is linear on each piece of cloth and has folds at the poles. | Computer graphics and engineering programs build shapes from such pieces. They call it the finite element method.
@@ -76,7 +77,7 @@ For $k\lt n/2$ the map $H_k(\Sigma)\to H_{n-k}(\Sigma)$, $f\mapsto\ell^{\,n-2k}f
 ? This gives the hill | If $f\mapsto\ell^{\,n-2k}f$ loses nothing, then its first step $f\mapsto\ell f$ from $H_k$ to $H_{k+1}$ loses nothing. So $h_k\leq h_{k+1}$.
 ::
 
-# 4. The total of a function | An area hidden in a sum of fractions
+# 4. The evaluation map | An area hidden in a sum of fractions
 ? One number from many pieces | A function of degree $n$ gets a total. For $\ell^n$ it is a volume.
 Let $\sigma$ be a cone with $n$ rays $u_1,\dots,u_n$. A point in it is $x=c_1u_1+\dots+c_nu_n$ with $c_i\geq0$. Put $\Phi_\sigma(x)=|\det(u_1,\dots,u_n)|\,c_1c_2\cdots c_n$. This polynomial is 0 on all walls of $\sigma$. The **total** of a piecewise polynomial $f$ is
 ? A sum of fractions | Each cone contributes its own polynomial divided by $\Phi_\sigma$. All polynomials are used on the whole space, not only on their cones.
@@ -104,7 +105,7 @@ Let $P$ be the set of all $y$ with $y\cdot x\leq\ell(x)$ for every $x$. Then $\l
 !polygon | Move the sides of the polygon. The total follows.
 ? Twice the area | Each ray of the fan is perpendicular to one side of the polygon $P$. The value of $\ell$ at the ray is the distance of this side from the centre.
 
-# 5. A rule about signs | The stronger theorem
+# 5. Hodge–Riemann bilinear relations | The stronger theorem
 ? Why ask for more? | The statement “nothing is lost” is hard to prove by induction. A statement about signs is easier, because signs can be added.
 For $f,g\in H_k$ with $k\leq n/2$ consider the number $\langle\ell^{\,n-2k}fg\rangle$. Call $f\in H_k$ **primitive** if $\ell^{\,n-2k+1}f=0$. These are the elements that are new in degree $k$.
 ? New elements | Everything else in $H_k$ comes from $H_{k-1}$ by multiplying with $\ell$.
@@ -128,7 +129,7 @@ In both cases multiplying by $\ell$ loses nothing below the middle. If $f=\ell g
 !signs | The signs in the plane: one plus, and $r-3$ minus.
 ? One plus only | The plus belongs to $\ell$ itself.
 
-# 6. The whole proof in the plane | All ideas in a small case
+# 6. The two-dimensional case | All ideas in a small case
 ? Proof in two dimensions | The theorem for polygons is old. But its proof shows the plan of the big one.
 In the plane the sign rule says: $\langle\ell^2\rangle\gt0$, and if $\langle\ell f\rangle=0$ with $f\neq0$ in $H_1$ then $\langle f^2\rangle\lt0$. The first part is clear, because an area is positive.
 ? A rule about areas | The second part is an inequality that Minkowski found around 1900.
@@ -169,7 +170,7 @@ Put $c=\langle\ell f\rangle/\langle\ell^2\rangle$. Then $f-c\,\ell$ is primitive
 ? One line | Multiply by $\langle\ell^2\rangle\gt0$.
 ::
 
-# 7. Looking along one ray | From dimension $n$ to dimension $n-1$
+# 7. Restriction to a ray | From dimension $n$ to dimension $n-1$
 ? McMullen’s idea | Restrict everything to the neighbourhood of one ray. There one dimension disappears.
 Take a ray $u$ in a fan of dimension $n$. The cones that contain $u$ form its *star*. Look at the star along the ray, so that $u$ becomes a point. You see a complete fan $\Sigma_u$ of dimension $n-1$.
 ? A view from the top | Look at the tip of a pyramid from above. The edges at the tip form a flat fan.
@@ -204,7 +205,7 @@ where all terms on the right are at least 0. So all are 0, and the strict part o
 From here McMullen proved the sign rule for all simplicial fans. We quote this, as Karu does.
 ? The known case | Simplicial fans belong to polytopes with simplex faces. For them one can also move the corners slightly until all coordinates are rational.
 
-# 8. Cutting off a corner | The heart of the new proof
+# 8. Subdivision of a cone | The heart of the new proof
 ? From simple to complicated | Start with a simplicial fan and undo its cuts one by one.
 Any fan can be turned into a simplicial one by splitting its cones: put a new ray $v$ inside a cone $\sigma$ and join it to the walls of $\sigma$. Begin with the largest cones and go down. Karu goes along this chain *backwards*. The sign rule holds at the simplicial end. He shows: if it holds for the split fan $\hat\Sigma$, then it holds for $\Sigma$.
 ? One cut at a time | So there are two inductions: on the dimension, and on the number of cuts.
@@ -247,7 +248,7 @@ Let $s\in H_k(\Sigma)$ be primitive. Take $t$ from Lemma 15 and $b$ from Lemma 1
 ? The last sentence hides a small check | It uses that $H_k(\Sigma)$ sits inside $H_k(\hat\Sigma)$. A splitting of cones never makes two different elements equal.
 ::
 
-# 9. The piece that was cut off | Sliding to a product
+# 9. The local fan | Sliding to a product
 ? A small and special fan | All its cones with trouble lie in one cone $\sigma$.
 It remains to prove the sign rule for $\overline\Delta$. First, nothing is lost:
 ? Two steps | First show that no zero directions exist. Then count the signs.
@@ -274,7 +275,7 @@ The sign rule holds for $\overline\Delta$.
 ? Slide it straight | It is the sliding trick of Theorem 10, now with a whole fan. | Engineers use the same method to study stability: change a parameter slowly and watch whether any eigenvalue crosses zero.
 ::
 
-# 10. The end of the proof | Everything runs backwards
+# 10. End of the proof | Everything runs backwards
 ? Collecting the parts | Two inductions, one formula and one slide.
 !chain | The order of the steps.
 ? The plan as a picture | Each arrow uses a statement in dimension $n-1$ or an earlier cut.

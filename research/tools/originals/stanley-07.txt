@@ -7,6 +7,7 @@
 @paper Kalle Karu, “The cd-index of fans and lattices”, version 2, 31 October 2004, published as “The cd-index of fans and posets” in *Compositio Mathematica* 142 (2006)
 @source https://arxiv.org/abs/math/0410513v2
 @pdf https://arxiv.org/pdf/math/0410513v2
+@abstract The cd-index encodes the flag numbers of a polytope, or more generally of an Eulerian poset. We explain Karu’s proof that its coefficients are non-negative for convex polytopes. The coefficients are realised as dimensions of vector spaces obtained from sheaves on a fan by two operations and a duality.
 @scope **What this page proves.** All counting statements are proved here in full from one fact about faces, Euler’s relation. Our proofs of the mirror rule and of the reading rule count chains directly, while the paper uses duality of sheaves. For the final step we quote one fact from topology and outline one lemma about dual systems; the rest is proved. We checked the two operations C and D by computer on ten solids of dimension 2 to 4.
 @video stanley-07-solution
 @sym f_S | The number of staircases that visit exactly the levels in $S$.
@@ -20,7 +21,7 @@
 @sym D | Forget the top level, then apply $E$ and subtract the old table.
 @sym F_\sigma | A space of vectors attached to the face $\sigma$. Its dimension is a count, so it cannot be negative.
 
-# 1. Staircases on a solid | What do we count?
+# 1. Introduction | What do we count?
 ? Corner, edge, face | A solid is more than its number of corners. We also want to know how the parts meet.
 Take a convex polytope of dimension $n$. Give its parts *levels*: a corner has level 1, an edge level 2, a polygon level 3 and so on, up to level $n$ for the largest faces. The empty face has level 0. A **staircase** is a list of faces, each one lying inside the next.
 ? Climbing up | On a cube: a corner, then an edge at this corner, then a square with this edge. | A cube has $8\cdot3\cdot2=48$ full staircases, one for each of its symmetries.
@@ -31,7 +32,7 @@ These numbers are far from independent. For instance $8-12+6=2$. How much do we 
 !stairs | The staircases of a cube, level by level.
 ? Three steps up | Each full staircase is one small triangle in the picture.
 
-# 2. Subtract, then rewrite | How the letters c and d appear
+# 2. The cd-index | How the letters c and d appear
 ? Two moves | First a subtraction makes the numbers symmetric. Then two letters shorten the list.
 Define new numbers by adding and subtracting over subsets:
 ? In and out | Start with $f_T$, take away the staircases that miss one level, add those that miss two, and so on.
@@ -56,7 +57,7 @@ All coefficients of the cd-index of a convex polytope are integers and at least 
 !table | Choose a solid and read its cd-index.
 ? Many solids, no minus sign | The coefficient of $c^n$ is always 1.
 
-# 3. Solids in space | A picture for the numbers
+# 3. Three-dimensional polytopes | A picture for the numbers
 ? Three dimensions | Here we can see what the two numbers mean.
 In dimension 2, a polygon with $k$ corners has $\Psi=cc+(k-2)\,d$. In dimension 3 let $v$, $e$ and $w$ be the numbers of corners, edges and faces.
 ? Polygons first | A hexagon has $cc+4d$. Check: $(1+t_1)(1+t_2)+4(t_1+t_2)=1+5t_1+5t_2+t_1t_2$, and $h_1=6-1=5$.
@@ -75,7 +76,7 @@ There is a nice way to see these numbers. Suppose a round trip along edges visit
 !trip | A round trip on the cube and the four edges it leaves out.
 ? What do the coefficients count? | Karu says that he has no general answer. The round trip is the best picture we have.
 
-# 4. Tables of numbers on the faces | A mirror rule
+# 4. Functions on the fan | A mirror rule
 ? A flexible tool | Give each face a weight. Then study what happens to the staircase polynomial.
 Let $\Delta$ be the set of all faces of level 0 to $n$ (without the solid itself), and $\Delta^{\leq m}$ those of level at most $m$. We use one fact about polytopes:
 ? One fact only | Everything in Sections 4 to 6 follows from it.
@@ -109,7 +110,7 @@ On the other side, sort $P_m(Ef)$ by $f$: the number $(-1)^{m-k}f(\sigma)$ is mu
 ? They agree | A small sum with a big effect: $\Psi+(t-1)\Psi=t\Psi$.
 ::
 
-# 5. Why two letters are enough | Proof of Theorem 1
+# 5. Existence of the cd-index | Proof of Theorem 1
 ? Average with the mirror image | A symmetric polynomial is half the sum of itself and its mirror image.
 :: Proof of Theorem 1 | paper: Proposition 2.2 | status: full
 ? Term by term | In the sum each face gives a cd-expression.
@@ -123,7 +124,7 @@ So $2P$, and hence $P$, is a combination of cd-words. It is unique: different wo
 ? No other way to write it | If $xc+yd=0$, then $x+y=0$ and $x+y\,t_{n-1}=0$. So $y(t_{n-1}-1)=0$.
 ::
 
-# 6. Reading off a coefficient | Two operations
+# 6. Operators for the coefficients | Two operations
 ? A machine for the coefficients | Start with a table full of ones. Each letter of the word is an instruction.
 Let $f$ be a table on $\Delta^{\leq m}$. The operation $C$ forgets the top level: $Cf$ is the table $f$ on $\Delta^{\leq m-1}$. The operation $D$ also starts by forgetting the top level. Then it forms $E(Cf)-Cf$. This is 0 on level $m-1$, so we keep only levels up to $m-2$:
 ? One level down, two levels down | $c$ has degree 1 and $d$ has degree 2, so the levels fit.
@@ -150,7 +151,7 @@ So $C$ passes to the words that end with $c$ and removes this letter, and $D$ do
 Now Theorem 2 has a new form: *the tables never contain a negative number.* Forgetting is harmless. The danger is the subtraction $E-1$.
 ? What is left to prove | $E$ itself contains minus signs. Why should $(Ef)(\sigma)\geq f(\sigma)$ hold?
 
-# 7. Spaces instead of numbers | A count of dimensions
+# 7. Sheaves on the fan | A count of dimensions
 ? Raise the level | Replace each number by a space of vectors with this dimension. A dimension cannot be negative.
 A **system** $F$ on $\Delta^{\leq m}$ gives each face $\sigma$ a vector space $F_\sigma$, and a linear map $F_\sigma\to F_\tau$ whenever $\tau\subset\sigma$. Going down in two steps must be the same as going down in one. Its table is $f(\sigma)=\dim F_\sigma$. (Mathematicians call such systems *sheaves*.)
 ? Rooms and passages | Each face has a room. The passages lead from large faces to small ones.
@@ -178,7 +179,7 @@ The new row is the old one without its first place. From the third old place on 
 ? Done | The definition of “balanced” was made for this.
 ::
 
-# 8. The dual system | Building the mirror from spaces
+# 8. Duality | Building the mirror from spaces
 ? The operation $E$ for systems | We look for a system whose table is $Ef$.
 Let $F$ be balanced on $\Delta^{\leq m}$. Put $F^\vee_\sigma=N_\sigma^*$, the space of linear functions on $N_\sigma$. If $\tau\subset\sigma$ there is a natural map $F^\vee_\sigma\to F^\vee_\tau$. So $F^\vee$ is again a system, and its table is $Ef$.
 ? The dual system | Linear functions turn arrows around. That is why the maps again go down.
@@ -217,7 +218,7 @@ This choice depends on $\sigma$, because of the signs. But the determinant of $\
 ? Avoid finitely many bad curves | If you throw a dart at a wall, you almost surely miss all lines drawn on it. | Engineers call this a generic position. Random tests in computer programs use the same principle.
 ::
 
-# 9. The end of the proof | All tables are dimensions
+# 9. Non-negativity | All tables are dimensions
 ? Put the parts together | $C$ and $D$ now act on systems.
 :: Lemma 11 (The kernel is balanced) | paper: Lemma 4.7 | status: full
 ? The operation $D$ for systems | So we can go on with the next letter.

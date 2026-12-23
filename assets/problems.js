@@ -343,7 +343,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Where the factor hides in the crank",
-"meta": "Why does the crank polynomial split so neatly for sizes 4, 9, 14 and so on? · Our own full explanation with 6 pictures and activities",
+"meta": "Why does the crank polynomial split so neatly for sizes 4, 9, 14 and so on? · Our own full explanation with 7 pictures and activities",
 "href": "read/opac-003.html",
 "state": "available",
 "badge": "Interactive",
@@ -449,7 +449,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Five, seven or eleven equal buckets",
-"meta": "Does moving two scores make every crank quotient positive? · Our own full explanation with 6 pictures and activities",
+"meta": "Does moving two scores make every crank quotient positive? · Our own full explanation with 7 pictures and activities",
 "href": "read/opac-004.html",
 "state": "available",
 "badge": "Interactive",
@@ -686,7 +686,7 @@ window.PROBLEMS = [
 },
 {
 "title": "The chip in the middle stays behind",
-"meta": "Do three-chip moves always sort a pile of 3, 7, 11 or 15 chips? · Our own full explanation with 5 pictures and activities",
+"meta": "Do three-chip moves always sort a pile of 3, 7, 11 or 15 chips? · Our own full explanation with 6 pictures and activities",
 "href": "read/opac-006.html",
 "state": "available",
 "kind": "explained",
@@ -806,7 +806,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Four at a time, and always in order",
-"meta": "Do chips that move two left and two right always end up sorted? · Our own full explanation with 5 pictures and activities",
+"meta": "Do chips that move two left and two right always end up sorted? · Our own full explanation with 6 pictures and activities",
 "href": "read/opac-007.html",
 "state": "available",
 "kind": "explained",
@@ -1030,7 +1030,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Can these building blocks be split any further?",
-"meta": "Which products of two-row Schur functions are extreme rays? · Our own full explanation with 6 pictures and activities",
+"meta": "Which products of two-row Schur functions are extreme rays? · Our own full explanation with 7 pictures and activities",
 "href": "read/opac-009.html",
 "state": "available",
 "badge": "Interactive",
@@ -3684,7 +3684,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Counting the faces of a sphere",
-"meta": "Which face counts can a triangulated sphere have? · Our own full explanation with 11 pictures and activities",
+"meta": "Which face counts can a triangulated sphere have? · Our own full explanation with 12 pictures and activities",
 "href": "read/stanley-01.html",
 "state": "available",
 "badge": "Interactive",
@@ -4190,7 +4190,7 @@ window.PROBLEMS = [
 },
 {
 "title": "The jigsaw that three copies cannot finish",
-"meta": "Are Cohen–Macaulay complexes partitionable? · Our own full explanation with 7 pictures and activities",
+"meta": "Are Cohen–Macaulay complexes partitionable? · Our own full explanation with 8 pictures and activities",
 "href": "read/stanley-06.html",
 "state": "available",
 "badge": "Counterexample",

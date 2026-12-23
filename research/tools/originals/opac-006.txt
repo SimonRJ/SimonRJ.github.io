@@ -7,7 +7,8 @@
 @paper “Confluence in labeled chip-firing” by Caroline Klivans and Patrick Liscio (*Journal of Combinatorial Theory, Series A* 186, 2022, article 105542; arXiv 2006.12324v1)
 @source https://arxiv.org/abs/2006.12324v1
 @pdf https://arxiv.org/pdf/2006.12324v1
-@scope **What this page proves.** The sorting theorem is proved here in full from one classical fact about unnumbered chips, which we quote. The plan is the paper’s. Two steps are our own versions, because the paper leaves one of them out and states the other in a form that our computer found to be slightly wrong. We tested every step in thousands of random games with up to 27 chips.
+@abstract In the labeled chip-firing process considered here, three chips at a site fire: the smallest moves left, the largest moves right and the middle one stays. We prove that $4m-1$ chips starting at the origin always end in sorted order. The proof compares the labeled process with an unlabeled one, bounds the positions of small chips, and follows the final moves, which form a diamond. Small cases show that other numbers of chips do not sort in general.
+@scope **What this page proves.** The sorting theorem is proved here in full. The plan is the paper’s. Two steps are our own versions, because the paper leaves one of them out and states the other in a form that our computer found to be slightly wrong. We tested every step in thousands of random games with up to 27 chips. The classical fact is now proved as well, in Section 7.
 @video opac-006-solution
 @sym m | Half the width of the final picture. The number of chips is $4m-1$.
 @sym (x,y) | A late move. It happens at site $x-y$, and smaller numbers mean closer to the end.
@@ -15,7 +16,7 @@
 @sym a | Which chips count as small: the $2a-1$ smallest ones.
 @sym a+s | The number of small chips guaranteed to be at home after sweep $s$.
 
-# 1. Three chips, two moves | The game and the question
+# 1. Introduction | The game and the question
 ? A new rule | One chip watches while the other two move. | The older game, where only two chips are chosen and both move, was solved by Hopkins, McConville and Propp. They guessed that this version sorts as well.
 All chips start at site 0 of an endless street, whose sites are the whole numbers. Each chip has its own number.
 ? The starting pile | Sites are like house numbers. Negative numbers are to the left.
@@ -39,9 +40,9 @@ Start with $4m-1$ chips at site 0. Every game stops with one chip at each of the
 !video | Our short film of the idea.
 ? Watch first, read second | The film shows how the ending is forced. The page fills in every step.
 
-# 2. Blank chips and the broom | The shape of the ending
+# 2. The unlabeled process | The shape of the ending
 ? Forget the numbers | First we find out where the piles end up and how often each site fires.
-:: Fact 3 (Blank chips always agree) | paper: used in Lemma 3.8 | status: quoted
+:: Fact 3 (Blank chips always agree) | paper: used in Lemma 3.8 | status: later
 ? The abelian property | If chips have no numbers, the order of the moves does not change the ending, nor how often each site fires.
 With blank chips, every game from a given start stops, and all of them end in the same picture. Each site also fires the same number of times in all of them.
 ? A classical fact | Two sites that can fire do not disturb each other. This is well known for chip-firing on any network.
@@ -89,7 +90,7 @@ Let $f(k)$ be the number of moves at site $k$, and let $0\leq k\lt m$. Each move
 ? Odd numbers make squares | $1+3=4$, $1+3+5=9$. | A fact the ancient Greeks loved, doing a job in a 2020 paper.
 ::
 
-# 3. No freedom at the end | The diamond of late moves
+# 3. The final diamond | The diamond of late moves
 ? Choices run out | Early moves can be chosen freely. The late ones cannot.
 Single out the last $m-|k|$ moves at each site $k$. Give them coordinates: $(x,y)$ is a move at site $x-y$, the move $(0,0)$ is the last one at site 0, and adding 1 to both $x$ and $y$ goes back one move at the same site. The chosen moves have $0\leq x,y\leq m-1$. They form a **diamond**.
 ? A map of the ending | Columns are sites. Higher up means earlier.
@@ -124,7 +125,7 @@ Site $k$ has $m-|k|$ diamond moves. So before the diamond it had $c_k+2(m-|k|)-(
 ? The same shape as before | We met this row in Lemma 4: a 3 in the middle of a row of twos.
 ::
 
-# 4. Crowds of small chips | How bad can the mess be?
+# 4. Bounds on the positions of small chips | How bad can the mess be?
 ? The real difficulty | In the waiting picture the numbers can be in the wrong places. We must show that they are never too wrong.
 Pick a number $a$ from 1 to $m$. Call the $2a-1$ smallest chips *small* and all others *large*. The small chips belong on the sites $-m,\dots,-m+a-1$, which have room for $1+2(a-1)=2a-1$ chips. Call these sites **home**. We want to show that all small chips get home, for every choice of $a$.
 ? Two colours are enough | If this works for every cut between small and large, then the whole street is sorted. | Programmers use the same trick to test sorting machines. It is called the zero-one principle.
@@ -160,7 +161,7 @@ In the waiting picture, for $0\leq l\leq a-1$, there are at most $a-l-1$ small c
 !crowd | Mark some chips as small, play a random game up to the waiting picture, and compare with the limits.
 ? Test the limits | The crowd to the right of each site never exceeds the limit shown below it.
 
-# 5. One more home with every sweep | The endgame
+# 5. Proof of Theorem 2 | The endgame
 ? The last phase | The broom brings small chips home. We show that it brings enough.
 Now play the sweeps. At each stop the broom carries the smallest chip it has met so far to the left, leaves the middle one, and throws the largest back by one step. We follow the number of small chips at home.
 ? What the broom carries | Three chips at each stop, and the smallest goes on.
@@ -188,7 +189,7 @@ Lemma 5 gives the piles. For each $a$ from 1 to $m$, Lemma 11 with $s=a-1$ says 
 ? The end | Any rearranged game has the same ending as the original one, so every game sorts. | Knowing that a process gives the same answer in any order is precious in computing, where many machines work at once and nobody controls who goes first.
 ::
 
-# 6. Close calls | Why other sizes fail, and two notes on the paper
+# 6. Other numbers of chips and remarks | Why other sizes fail, and two notes on the paper
 ? How sharp is this? | One or two chips more, and the proof has no room.
 **Size $4m+1$.** The diamond is the same, but the mess before it is bigger. For 5 chips you can already go wrong. The paper explains a way that works for every such size: keep the two smallest chips back at site 0, let the others settle, and only then let those two move. Another chip has already taken the place at the far left, and it never leaves.
 ? One chip too late | Site $-m$ never fires. Whoever gets there first stays.
@@ -201,3 +202,48 @@ Lemma 5 gives the piles. For each $a$ from 1 to $m$, Lemma 11 with $s=a-1$ says 
 The paper gives numbers to the chips so that most numbers are used twice. Its Lemma 3.10 adds that, on certain extreme sites, at most one of two chips with the same number can be present at a time. Our computer found a game with 11 chips, numbered $-3$ to 3, where this fails after three moves. All moves are at site 0. They use the chips $-3,-2,0$, then $1,2,3$, then $1,2,2$. After that both chips numbered 1 are on site $-1$. The proof on this page does not use that sentence. Also, the proof of Lemma 3.12 refers to itself at a point where Lemma 3.11 is meant.
 ? Why it is harmless | What the argument needs is a limit for whole crowds of small chips, as in our Lemma 10. That limit passed all our tests.
 ::
+
+# 7. The abelian property | Proof of Fact 3
+? The abelian property, proved | The result is due to Björner, Lovász and Shor for general graphs. The version here is adapted to the street with a loop at each site.
+Two things have to be shown: every game stops, and all games agree. The second statement has a short proof that does not use the special form of the street.
+? Existence and uniqueness | Termination depends on the starting position. Agreement holds for any network.
+:: Lemma 13 (Nobody fires more often than necessary) | status: full
+? The least action principle | A game that has stopped is also the most economical one: no legal game can fire a site more often.
+Let one game from a given start stop after firing each site $i$ exactly $t_i$ times. Then no legal game from the same start ever fires a site $i$ more than $t_i$ times.
+? What is compared | On the left a game that ends, on the right an arbitrary legal game, finished or not.
+::
+:: Proof | status: full
+? Look at the first violation | Up to this moment every site has fired at most as often as in the finished game.
+Suppose some legal game fires a site $i$ for the $(t_i+1)$-st time, and that this is the first such event. Just before it, site $i$ has fired $t_i$ times and each neighbour $j$ at most $t_j$ times. So site $i$ holds at most as many chips as at the end of the finished game: it has lost the same number and received at most as many. But there it holds at most 2 chips and cannot fire. This is a contradiction.
+? Lost the same, received no more | The number of chips at $i$ is start minus $2\times$(own moves) plus the moves of both neighbours.
+::
+If two games stop, the lemma applied both ways shows that they fire every site equally often. The final picture depends only on these numbers. So it remains to see that games stop.
+? Uniqueness follows by symmetry | Neither game can fire a site more often than the other.
+:: Lemma 14 (Every game stops) | status: full
+? Bounded space, growing spread | The chips cannot run far away, and each move spreads them a little more.
+From $n$ chips at site 0 every game has at most $2n^3$ moves.
+? A crude bound | The true number is much smaller. For $4m-1$ chips it is $\frac{m(2m^2+1)}3$.
+::
+:: Proof | status: full
+? No long gaps | Once a road has been used, one of its two ends is never empty again.
+Consider two neighbouring sites $i$ and $i+1$, one of which has fired. If $i$ was the last of the two to fire, it sent a chip to $i+1$, which is still there. In the other case the roles are exchanged. So one of the two sites is occupied from then on. Hence there are never two empty neighbouring sites between occupied ones, and the occupied sites span at most $2n-1$ sites in a row.
+? Chips hold the interval together | With $n$ chips at least every second site in the span is occupied.
+Let $x_1,\dots,x_n$ be the positions. A move replaces two of them, both equal to $x$, by $x-1$ and $x+1$. The sum of all positions stays 0, so the span contains 0 and all $|x_i|\leq2n-2$. The sum of the squares grows by exactly $(x-1)^2+(x+1)^2-2x^2=2$. It never exceeds $n(2n-2)^2\lt4n^3$. So there are fewer than $2n^3$ moves.
+? Energy grows by two each time | The sum of squares is a potential function. A bounded function that grows by 2 with each move can grow only finitely often.
+::
+The same function counts the moves exactly. In the final picture for $4m-1$ chips the sum of squares is $2m^2+4\sum_{k=1}^{m-1}k^2$. Half of it is $m^2+\frac{(m-1)m(2m-1)}3=\frac{m(2m^2+1)}3$, in agreement with Lemma 6, since $\sum_{|k|\lt m}(m-|k|)^2$ has the same value.
+? Two ways to count | For $m=2$ both give 6 moves, for $m=4$ both give 44.
+# 8. Small cases | Where the sorting fails
+? The other sizes in detail | We list all endings for four and five chips and see which choices lead to disorder.
+**Four chips.** Site 0 fires once and then holds two chips. The three possible endings are $1\,|\,23\,|\,4$, $\ 1\,|\,24\,|\,3$ and $2\,|\,13\,|\,4$, where the bars separate the sites $-1,0,1$. The first move may use 1, 2, 3 (then 3 goes right and 4 stays), 2, 3, 4 (then 2 goes left and 1 stays), or a set that contains both 1 and 4.
+? One free choice is enough | Four chips are at the site, a move uses three. The unused chip never gets a chance to move.
+**Five chips.** Now site 0 fires twice, and at the end one chip is left. The endings are $12\,|\,3\,|\,45$, $\ 12\,|\,4\,|\,35$ and $13\,|\,2\,|\,45$. For the second one, fire 1, 2, 3 first: 3 goes right, 2 stays. Then 2, 4, 5 are left at 0, and 2 goes left, 5 goes right. Chip 4 ends to the left of chip 3.
+? The diamond has no room here | For 7 chips the last move at each site of the diamond finds exactly three chips. For 5 chips the first move at 0 finds five.
+In both cases only neighbours in the order are exchanged. For larger sizes that are not of the form $4m-1$ the numbers of different endings grow quickly, as the table in Section 1 shows. A formula for them is not known to us.
+? An open counting question | The computer finds 13 endings for 6 chips and 29 for 8.
+# 9. The zero–one principle | A general remark on sorting proofs
+? The trick of Section 4 in general | Many statements about sorting can be reduced to lists with just two different values.
+Section 4 replaced the numbers by two classes, small and large. The justification is general. A move chooses three chips and orders them. If we replace each number $x$ by 0 or 1, according to whether $x\leq c$, then the move on numbers becomes a move on zeros and ones. A final picture is sorted exactly if for each $c$ its picture of zeros and ones is sorted.
+? Monotone maps commute with comparisons | Knuth proves this principle for sorting networks. Here the choice of chips replaces the network.
+There is one difference from sorting networks. There the sequence of comparisons is fixed in advance. Here a player may look at the numbers and choose the worst moves. The bound in Lemma 10 has to hold against such a player, and this is why it compares with *every* blank game with fewer chips.
+? Worst case, not average case | The shadow game of Lemma 9 is an upper bound for all strategies at the same time.

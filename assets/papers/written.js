@@ -59,29 +59,25 @@ window.READER_VIZ=[(viz,H)=>{
    say(){const o=el('output');o.setAttribute('aria-live','polite');return s=>{o.textContent=s}}};
   build(tools);
  };
- // Pictures inside the text start once the reader is ready and they come near the screen.
- setTimeout(()=>{
-  const boxes=[...document.querySelectorAll('.oviz[data-viz]')];
-  const start=b=>{if(b.dataset.on)return;b.dataset.on='1';viz[b.dataset.viz]?.(b);for(const e of ['click','mouseover','keydown'])b.addEventListener(e,x=>x.stopPropagation())};
-  if(!window.IntersectionObserver)return boxes.forEach(start);
-  const see=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){see.unobserve(e.target);start(e.target)}}),{rootMargin:'500px'});
-  boxes.forEach(b=>see.observe(b));
-  document.querySelectorAll('.ofig video').forEach(v=>v.addEventListener('click',e=>e.stopPropagation()));
- },0);
 }];
-// The shared activities join in, and their list at the top also names the pictures already in the text.
-const base=window.inlinePictures,plan=window.LAB_PLAN;
-if(plan?.[id])plan[id]=plan[id].filter(l=>!skip.includes(l[0]));
-if(base)window.inlinePictures=(H,X,regions,VIZ)=>{
- const bare=Object.fromEntries(Object.entries(X).map(([k,x])=>[k,{...x,viz:null}]));
- base({...H,P:{...H.P,figures:{}}},bare,regions,VIZ);
- const nav=document.querySelector('.picnav'),row=nav?.querySelector('.picnav-row'),pics=[...document.querySelectorAll('.oviz[data-viz]')];
- if(!row)return;
- const cards=[...document.querySelectorAll('.pic')],tabs=[...row.children],all=cards.map((c,j)=>[c,tabs[j]]);
- for(const p of pics){const b=document.createElement('button'),f=p.closest('figure');b.type='button';b.textContent=scenes[p.dataset.viz]?.title||(widgets.find(w=>w[0]===p.dataset.viz)||[])[1];
-  b.onclick=()=>f.scrollIntoView({block:'start',behavior:H.reduce?'auto':'smooth'});all.push([f,b])}
- all.sort((a,b)=>a[0].compareDocumentPosition(b[0])&4?-1:1);row.append(...all.map(x=>x[1]));
- nav.querySelector('b').textContent=pics.length+' pictures and '+cards.length+' extra '+(cards.length===1?'thing':'things')+' to try';
+// The paper column keeps to text and formulas. Pictures, the film and the shared activities
+// belong to passages and open in the right-hand panel when a reader hovers or taps.
+const plan=(window.LAB_PLAN?.[id]||[]).filter(l=>!skip.includes(l[0]));
+window.inlinePictures=(H,X,regions,VIZ)=>{
+ const P=H.P,info=P.pics||={};
+ VIZ.film=box=>{const v=document.createElement('video');Object.assign(v,{controls:true,playsInline:true,preload:'none',poster:'../problems/videos/'+P.film+'.jpg',src:'../problems/videos/'+P.film+'.mp4'});v.style.cssText='display:block;width:100%;border-radius:12px;background:#000';box.append(v)};
+ // Spread the activities over passages that have no picture yet.
+ const free=regions.filter(r=>/^[pts]\d+$/.test(r.dataset.r)&&!X[r.dataset.r]?.viz),jobs=[];
+ plan.filter(l=>window.LABS?.[l[0]]).forEach(([key,why,opt],i,all)=>{
+  const r=free[Math.floor((i+.5)*free.length/all.length)];if(!r)return;
+  const name='try-'+i;VIZ[name]=box=>window.mountLab(box,key,{...opt});
+  X[r.dataset.r].viz=name;info[name]={head:opt?.title||window.LABS[key].title,say:why,lab:true};
+ });
+ for(const r of regions){const v=X[r.dataset.r]?.viz;if(v&&VIZ[v]&&!jobs.some(j=>j[0]===v)&&!['front','title'].includes(r.dataset.r))jobs.push([v,r.dataset.r])}
+ const nav=document.createElement('nav'),row=document.createElement('div');nav.className='picnav';row.className='picnav-row';nav.setAttribute('aria-label','Pictures and activities');
+ nav.innerHTML='<div class="picnav-top"><b>'+jobs.length+' pictures and activities, shown beside the text</b></div>';nav.append(row);
+ for(const [v,at] of jobs){const b=document.createElement('button');b.type='button';b.className=info[v]?.lab?'try':'';b.textContent=v==='film'?'Watch the short film':(scenes[v]?.title||(widgets.find(w=>w[0]===v)||[])[1]||info[v]?.head||v).replace(/\$/g,'');b.onclick=()=>H.select(at);row.append(b)}
+ document.querySelector('.progress')?.before(nav);
 };
 window.W={painter,scene,steps,widget,lesson,make,col};
 })();

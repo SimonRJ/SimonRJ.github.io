@@ -7,6 +7,7 @@
 @paper Ferenc Bencs, “Christoffel–Darboux type identities for independence polynomial”, version 1, 8 September 2014
 @source https://arxiv.org/abs/1409.2527v1
 @pdf https://arxiv.org/pdf/1409.2527v1
+@abstract We prove identities of Christoffel–Darboux type for the independence polynomial of a graph. They express a two-variable difference as a sum over paths and cycles in claw-free graphs. As a consequence we obtain the theorem of Chudnovsky and Seymour that the independence polynomial of a claw-free graph has only real zeros.
 @scope **What this page proves.** We prove all new identities of the paper and the theorem on claw-free graphs, with every step written out. The paper leaves out the proof of one corollary; we give it. For two older identities on matchings we only give the statement of the main one. One formula in the introduction of the paper has the wrong sign; we explain this in Section 4. Our program tested all identities with exact numbers on all 1,099 graphs with at most five numbered points and on 250 random larger graphs.
 @sym I(G,x) | The polynomial of the graph $G$: the coefficient of $x^k$ counts the independent sets with $k$ points.
 @sym G-u | The graph $G$ without the point $u$ and its lines.
@@ -17,7 +18,7 @@
 @sym \xi | A zero of the polynomial. The question is whether it is real.
 @sym \bar\xi | The mirror image of $\xi$: the sign of the imaginary part is changed.
 
-# 1. Groups without conflict | The question
+# 1. Introduction | The question
 ? Who can sit together? | A line means a conflict.
 Draw a point for each guest and a line between two guests who do not get along. A set of points without any line between them is called **independent**. The empty set also counts.
 ? No conflicts inside | Other examples: radio masts that do not disturb each other, or jobs that can run at the same time.
@@ -49,7 +50,7 @@ If a polynomial has only real zeros, then so has its derivative, because between
 ? Even a little more than we need | The binomial numbers themselves are of this type.
 ::
 
-# 2. Two sets on top of each other | The main idea
+# 2. Pairs of independent sets | The main idea
 ? A film with two colours | All proofs on this page use this picture.
 Take two independent sets $A$ and $B$ of the same graph. Paint the points of $A$ green and the points of $B$ purple. A point in both sets gets both colours. Now look only at the painted points and the lines between them.
 ? What can this picture look like? | It is much simpler than the whole graph.
@@ -72,7 +73,7 @@ For later we note two simple rules. For each point $u$,
 $$I(G,x)=I(G-u,x)+x\,I(G-N[u],x),\qquad I'(G,x)=\sum_uI(G-N[u],x).$$
 ? The second rule | The derivative of $x^{|A|}$ is $|A|x^{|A|-1}$: once for each point $u$ of $A$.
 
-# 3. Two guests and the parity of their distance | First identity
+# 3. The first identity | First identity
 ? A question from chemistry | It compares groups with $u$, with $v$, with both and with none.
 Let $u$ and $v$ be two different points. Is it easier to choose $u$ if $v$ is not there? One compares two products. Their difference has a beautiful formula.
 ? A test for influence | If $u$ and $v$ had no influence on each other, the difference would be 0.
@@ -107,7 +108,7 @@ In every piece $H$ the colours are those of $G$ or exactly exchanged. So the sig
 Russell Merrifield and Howard Simmons, who studied molecules, had claimed this for all graphs with $x=1$. That is false. Our program looked at all small graphs: up to four points there is no exception. With five points the difference can be 0. The first exceptions with the wrong sign have six points. One of them is the last graph in the activity above: distance 2, but difference $+2$.
 ? A conjecture that failed | Ivan Gutman pointed this out. Martin Trinks proved the claim for graphs without odd cycles before Bencs.
 
-# 4. One guest and two variables | Second identity
+# 4. The second identity | Second identity
 ? The same trick with two dials | $x$ for the first set and $y$ for the second.
 Now we give the two sets different variables. For a piece $H$ that contains $u$ let $a(H)$ be the number of points with the colour of $u$ and $b(H)$ the number of the others.
 ? For a path with three points and $u$ at the end | $a(H)=2$ and $b(H)=1$.
@@ -144,7 +145,7 @@ We have $\frac{x^ay^b-x^by^a}{x-y}\to(a-b)\,x^{a+b-1}$ for $y\to x$. Similarly, 
 ? Both limits | Write the numerator as a difference that is 0 for $y=x$.
 ::
 
-# 5. What a graph without claws allows | Paths and cycles only
+# 5. Claw-free graphs | Paths and cycles only
 ? The condition finally enters | Until now $G$ could be any graph.
 :: Lemma 9 (Simple pieces) | paper: Section 3 | status: full
 ? Every point of $H$ has at most two neighbours in $H$ | That leaves few possibilities.
@@ -159,7 +160,7 @@ Suppose a point $w$ of $H$ has three neighbours in $H$. They all have the other 
 !claw | From a piece to a path.
 ? Why the third neighbour is impossible | Step by step.
 
-# 6. The proof of the theorem | A sum of positive numbers cannot be zero
+# 6. Proof of the main theorem | A sum of positive numbers cannot be zero
 ? Two lines are enough now | Put a zero and its mirror image into Theorem 7.
 :: Proof of Theorem 1 | paper: Section 3 | status: full
 ? The smallest counterexample | We show that it cannot exist.
@@ -177,7 +178,7 @@ Every term on the right is at least 0. Moreover, $\xi\neq0$ because $I(G,0)=1$. 
 Which step fails for the claw? There $H$ can be the whole claw, with $p=3$ and $r=1$. Then $(p-r)\bigl(x^3y-xy^3\bigr)=2xy(x-y)(x+y)$. For $x=\xi$, $y=\bar\xi$ the factor $x+y=2\,\mathrm{Re}\,\xi$ can be negative. So this term can cancel the positive ones.
 ? One bad term is enough | For a true claw the zeros are about $-0.32$ and $-1.34\pm1.16\,i$. The real part is negative.
 
-# 7. Matchings as a special case | Older and still useful
+# 7. Matchings | Older and still useful
 ? Pairs instead of single guests | Physicists asked this question first.
 A **matching** is a set of lines of a graph without common ends: people who dance in pairs. Let $m_k$ be the number of matchings with $k$ lines. Make a new graph: one point for each line, and two new points are joined if the old lines share an end. It is called the *line graph*.
 ? Lines become points | A matching becomes an independent set.
