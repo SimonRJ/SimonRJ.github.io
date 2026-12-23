@@ -4845,8 +4845,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Exchange two labels in a weighted sum",
-"meta": "Part (a) · LLT symmetry in Appendix 10",
+"title": "Macdonald’s polynomials from numbers in boxes",
+"meta": "A counting formula with two statistics · Our own full explanation with 7 pictures and activities",
 "href": "read/stanley-14.html",
 "state": "available",
 "badge": "Interactive",
