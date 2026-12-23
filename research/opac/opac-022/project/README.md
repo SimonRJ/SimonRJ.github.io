@@ -10,7 +10,7 @@ OPAC-021; originally Lewis–Lyu–Pylyavskyy–Sen).
 > **Repository structure.** This repository (`SimonRJ/opac-022`) holds the
 > canonical shared development proving both OPAC-022 and OPAC-021.
 > The companion repository
-> [SimonRJ/opac-021](https://github.com/SimonRJ/opac-021) is a thin
+> [SimonRJ/lean-proofs/opac-021](https://github.com/SimonRJ/lean-proofs/tree/main/opac-021) is a thin
 > re-export of `GreeneKleitman.opac021` depending on this repository,
 > so the proof code lives in exactly one place.
 

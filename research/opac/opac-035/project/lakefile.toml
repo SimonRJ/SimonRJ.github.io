@@ -11,14 +11,13 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.37.0"
 
-# The shared Banff development lives in SimonRJ/opac-034 (it proves both
-# OPAC-034 and OPAC-035). This repository re-exports the OPAC-035 theorem.
-# Pinned to the opac-034 lean-verification branch commit (PR #1);
-# re-pin to the merged commit after that PR merges.
+# The shared development lives in the opac-034 folder of SimonRJ/lean-proofs
+# (it proves both problems). This project re-exports its theorem.
 [[require]]
 name = "opac-034"
-git = "https://github.com/SimonRJ/opac-034"
-rev = "4e6b4ace809fa4f3fe1c8453877f1e1a093c662e"
+git = "https://github.com/SimonRJ/lean-proofs"
+rev = "f73d9e9186beb1db4a0c94677968efa099042141"
+subDir = "opac-034"
 
 [[lean_lib]]
 name = "OPAC035"

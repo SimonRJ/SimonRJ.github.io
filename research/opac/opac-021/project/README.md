@@ -9,7 +9,7 @@ subsequences in consecutive blocks) are conjugate partitions of `n`
 
 > **Repository structure.** This is a thin repository. The shared
 > development proving both OPAC-021 and OPAC-022 (Lu Theorem 2.1)
-> lives in [SimonRJ/opac-022](https://github.com/SimonRJ/opac-022),
+> lives in [SimonRJ/lean-proofs/opac-022](https://github.com/SimonRJ/lean-proofs/tree/main/opac-022),
 > which this project depends on via Lake; see that repository's
 > README for statement fidelity, the proof outline, and repairs to
 > gaps in Lu's paper. Proof code lives in exactly one place.
