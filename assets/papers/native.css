@@ -56,3 +56,20 @@
 #transcript :is(h1,h2,h3,h4,.eq-anchor,.eq-number,figure,[label]){scroll-margin-top:4rem}
 #transcript .eq-anchor{display:block;height:0}
 #transcript figcaption{font-size:.94em;line-height:1.45;margin:.6em 0 1.4em}
+
+/* Full-text editions built from the published LaTeX. */
+#transcript .ltx_plain p:not(.qed){font-style:italic}
+#transcript .ltx_plain p em{font-style:normal}
+#transcript .qed{float:none;text-align:right;margin:-.6em 0 .6em}
+#transcript .ltx_table{overflow-x:auto;margin:1em 0}
+#transcript .ltx_table td{border:1px solid var(--line);padding:.35em .7em;vertical-align:top}
+#paper #transcript .ltx_eqn_table.numbered{margin-inline:auto}
+#transcript .ltx_eqn_table.numbered .ltx_align_right{padding-left:2.4em}
+#transcript figure.plain{margin:1em 0;text-align:center}
+#transcript figure:has(img){text-align:center}
+#transcript .figure-line{display:block;text-align:center;margin:1em 0}
+.li-fig label{display:grid;gap:6px;font:600 14px var(--sans)}
+.li-fig input{width:100%;accent-color:#00796b}
+.li-fig output{display:block;margin:10px 0;font:500 14px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+.li-fig svg text{font:13px var(--sans)}
+.li-fig .btn{min-height:38px}

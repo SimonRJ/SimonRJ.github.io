@@ -128,7 +128,7 @@ const scenes=window.paperScenes;
     draw(0);
   }
 
-  if(!edition)window.READER_VIZ=[(viz,H)=>{
+  if(!edition)window.READER_VIZ=[...(P.guide&&window.READER_VIZ||[]),(viz,H)=>{
     viz.example=box=>{box.classList.add('demo');window.paperExample(box)};
     Object.entries(scenes).forEach(([name,scene])=>{viz[name]=box=>mount(box,scene)});
   }];
@@ -400,7 +400,7 @@ try {
  }
  // Keep complete inline markup inside the sentence it belongs to.
  for(const p of body.querySelectorAll('p[data-r]')){
-  if(p.querySelector('.display-math,table,pre,[data-r]:not([data-tex])'))continue;
+  if(p.querySelector((P.guide&&!P.source?'':'.display-math,')+'table,pre,[data-r]:not([data-tex])'))continue;
   const nodes=Array.from(p.childNodes);
   const groups=[[]];
   for(const n of nodes){
@@ -416,7 +416,11 @@ try {
   const spans=groups.map(group=>{
    const el=document.createElement('span'),id='sentence'+(++serial);
    el.append(...group);
-   notes[id]={...base,kind:'Sentence',...(P.study?window.studySentence(el,base):{})};
+   const own=P.study?window.studySentence(el,base):{};
+   notes[id]={...base,kind:'Sentence',...own};
+   // A formula shares the explanation written for its own sentence.
+   if(own.say)for(const f of el.querySelectorAll('[data-tex]')){const x=notes[f.dataset.r];if(x)notes[f.dataset.r]={...x,head:x.head.split(' · ')[0]+' · '+own.head,say:own.say,why:own.why,viz:own.viz}}
+   if(own.viz)P.figures[own.viz]||=id;
    mark(el,id);return el;
   });
   p.replaceChildren(...spans);
@@ -432,7 +436,7 @@ try {
  }
  choices.onchange=()=>{
    const key=choices.value;if(!key)return;
-   const target=targets.get(alias[key]||key);
+   const target=targets.get(alias[key]||key)||body.querySelector('[data-r="'+key+'"]');
    if(target){const saved=notes[target.dataset.r];notes[target.dataset.r]=notes[key];
     target.scrollIntoView({block:'start'});
     target.dispatchEvent(new CustomEvent('readerjump',{bubbles:true}));

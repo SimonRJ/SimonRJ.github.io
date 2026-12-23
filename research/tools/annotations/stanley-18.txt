@@ -1,0 +1,89 @@
+§1 | Section | A cousin of the determinant | A <b>determinant</b> adds up products from a grid, each with a plus or minus sign. Replace the signs by other numbers and you get an <b>immanant</b>. The question is whether certain answers can ever be negative. | The paper proves they reduce to a simpler case for hook shapes. | matrix
+~A fundamental class of objects | Text | Grids built from shapes | A skew shape is a staircase of boxes with a smaller staircase cut from its corner. Each shape gives a grid of polynomials called a Jacobi–Trudi matrix. | |
+~A virtual character of the symmetric group | Definition | Numbers attached to shuffles | $S_n$ is the set of all ways to shuffle $n$ objects. A virtual character gives a whole number to each shuffle, and shuffles with the same cycle pattern get the same number. | |
+~Immanants are analogues of determinants | Definition | Swap the signs for a character | Keep the products from the determinant, but weight them with the numbers of a character. | | matrix
+~For any symmetric function this property | Definition | No negative coefficients | Positive here means that every coefficient in the expansion is zero or more. | When coefficients are never negative, they usually count something. |
+Conjecture 1.1 | Conjecture | Stembridge’s question | Do monomial immanants of these grids always expand with no negative coefficients? | |
+Conjecture 1.2 | Conjecture | The same question about shuffles | The immanant character should come from shuffling simple arrangements. This is another way to state Conjecture 1.1. | |
+~Perhaps better known | Text | The famous special case | When $\theta$ is a single row, this is the Stanley–Stembridge conjecture. | After this paper appeared, Hikita announced a proof of that case. |
+Conjecture 1.3 | Conjecture | Reduce to the famous case | Every immanant character should be a sum of Stanley–Stembridge characters, with no subtraction. | |
+Theorem 1.4 | Theorem | It works for hooks | If $\theta$ is a hook, the reduction in Conjecture 1.3 is true. | A hook is one row and one column sharing a corner. | hooks
+Corollary 1.5 | Corollary | Two cases that follow at once | For hooks and two kinds of skew shape, Conjecture 1.2 is now proved too. | |
+§2 | Section | The language of the paper | Partitions, tableaux, characters, immanants and Hessenberg functions, each with an example. | |
+~of a positive integer | Definition | Partitions | A partition breaks a whole number into parts written from largest to smallest. For example, $8=6+1+1$. | |
+~A semi-standard Young tableau | Definition | Rules for filling boxes | Numbers may repeat along a row but must get bigger going down a column. | |
+~number of semi-standard Young tableaux with shape | Definition | Count the fillings | $K_{\lambda,c}$ counts fillings of shape $\lambda$ that use the number $i$ exactly $c_i$ times. | | hooks
+Example 2.1 | Example | Three fillings of a hook | Use two 1s, two 2s, three 3s and one 4. The corner must be 1. Choose two of 2, 3 and 4 to go below it. There are three choices. | | hooks
+Lemma 2.2 | Lemma | Hooks are easy to count | With $r$ different numbers in use, the count is $\binom{r-1}k$. | Only how many different numbers appear matters, not how often. | hooks
+pf Lemma 2.2 | Proof | Choose what goes down the column | The corner is the smallest number. Choose $k$ of the other $r-1$ values for the column. Everything else goes along the row in order, in only one way. | | hooks
+§2.1 | Section | Shuffles meet polynomials | There is a dictionary between characters of shuffles and symmetric polynomials. | |
+Example 2.3 | Example | Two characters | The sign character gives $+1$ or $-1$. Another counts how many objects a shuffle leaves in place. | |
+~Symmetric functions | Definition | Swapping variables changes nothing | A symmetric function stays the same however you shuffle its variables, like $x+y+z$. | |
+~There is a natural inner product | Definition | Multiply and average | To compare two characters, multiply their values on each shuffle, add them all, and divide by the number of shuffles. | |
+~via the Frobenius | Definition | The dictionary | The Frobenius map turns a character into a symmetric function and back, keeping sums and inner products the same. | |
+~the following are equivalent | Text | Three ways to say one thing | A character comes from shuffling simple arrangements exactly when its expansion in the $h$ basis has no negative whole-number coefficients. | |
+§2.2 | Section | Define the immanant | Here the main objects are written down carefully. | | matrix
+Definition 2.4 | Definition | The immanant | For each shuffle $w$, multiply one entry from each row, weight it by $\chi(w)$, and add. | With the sign character this is the determinant. | matrix
+Definition 2.5 | Definition | The Jacobi–Trudi matrix | Entry $(i,j)$ is $h$ with a lowered number read from the two shapes and the position. If the number is negative the entry is 0, and $h_0=1$. | |
+Example 2.6 | Example | A small case worked out | Three characters of $S_3$ are applied to one 3 by 3 grid. The answers have no negative Schur coefficients. | |
+Theorem 2.7 | Theorem | Haiman’s theorem | Immanants from irreducible characters are always Schur-positive. | |
+Definition 2.8 | Definition | The immanant character | $\Gamma$ collects Kostka numbers over all shuffles with the same cycle pattern. | |
+(1) | Formula | How $\Gamma$ is computed | For every shuffle in the class, change the content, count the tableaux, and add. | |
+Lemma 2.9 | Lemma | One inner product gives one coefficient | The inner product of $\Gamma$ with $\phi$ is the coefficient of $s_\theta$ in the immanant of $\phi$. | So a question about polynomials becomes a question about $\Gamma$. |
+pf Lemma 2.9 | Proof | Add in a different order | Write out both sides as sums over shuffles. They contain the same terms. | |
+§2.3 | Section | A staircase that remembers the zeros | When $\theta$ is a single row, only the pattern of zeros in the grid matters. That pattern is a staircase. | | hess
+Definition 2.10 | Definition | Hessenberg function | A list that never goes down, with $h(i)\ge i$. It gives the height of a staircase in each column. | | hess
+Example 2.11 | Example | Read the staircase from a grid | In each column, find the last entry that is not zero. That row number is $h(j)$. | |
+Lemma 2.12 | Lemma | When does a shuffle fit? | A shuffle gives no negative entries exactly when $w(i)\le h(i)$ in every column. | In the picture, every 1 must be on the staircase. | hess
+pf Lemma 2.12 | Proof | Check each column | The entry for column $i$ is negative exactly when $w(i)$ is lower than the staircase allows. | |
+Example 2.13 | Example | Two fit and one does not | For $h=(3,3,4,4)$ the shuffles 1234 and 3142 stay on the grey boxes. The shuffle 3412 puts a 1 on a white box. | | hess
+Lemma 2.14 | Lemma | Count the shuffles that fit | For a single row, $\Gamma$ counts the shuffles in a class that fit the staircase, times a constant. | | hess
+pf Lemma 2.14 | Proof | The Kostka number is 1 or 0 | A single row can be filled in one way if the content has no negative entry, and in no way otherwise. | |
+Example 2.15 | Example | A complete table | For $h=(3,3,4,4)$, twelve shuffles fit. Sort them by cycle pattern to get each value of $\Gamma_h$. | Check: $1+4+1+3+3=12$. |
+§3 | Section | Make the shape simpler first | Four shortcuts. Remove empty rows, change the number of objects, reorder separate pieces, and split separate pieces. | The proofs wait until Appendix A. |
+Proposition 3.1 | Proposition | Empty rows do not matter | Delete an empty row from the skew shape and $\Gamma$ stays the same. | |
+Proposition 3.2 | Proposition | Extra objects do no harm | If the reduction works for $n-1$ objects, it works for $n$ objects. | |
+Proposition 3.3 | Proposition | The order of the pieces is free | Two shapes made of the same connected pieces have the same $\Gamma$. | |
+Proposition 3.4 | Proposition | Split a shape with one row for $\theta$ | For two separate pieces, $\Gamma$ is a product of the smaller ones. | |
+Proposition 3.5 | Proposition | Split in general | For any $\theta$ the answer is a sum of products. The weights are Littlewood–Richardson coefficients, which are never negative. | |
+Corollary 3.6 | Corollary | Connected shapes are enough | To prove either conjecture, you only need shapes in one piece. | |
+pf Corollary 3.6 | Proof | Build up from the pieces | Products and sums of good characters are still good. | |
+§4 | Section | The main result | Count hook tableaux by choosing a set $J$ of columns, and give each choice its own staircase. | | hooks
+Lemma 4.1 | Lemma | What to look for | Find a list of staircases so that each shuffle fits exactly $K$ of them. Then $\Gamma$ is the sum of the matching characters. | This turns the problem into counting. | hess
+pf Lemma 4.1 | Proof | Add over a cycle class | If the counts agree for every shuffle, they agree when added over each class. | |
+Theorem 4.2 | Theorem | The key count | For each set $J$ of $k$ columns, cut one box from the staircase in those columns where the corner entry is exactly 1. Each shuffle fits exactly the right number of these staircases. | | hess
+pf Theorem 4.2 | Proof | Count the sets that avoid the zeros | Let $Z_w$ be the columns where the shuffle gives a zero. The shuffle still fits the cut staircase exactly when $J$ avoids $Z_w$. The number of such sets is $\binom{n-1-z_w}k$, which is the hook count. | |
+~First we verify that | Proof | It is still a staircase | A cut never takes the staircase below the diagonal, because the shape has no empty rows. | |
+~is non-decreasing | Proof | The steps still go the right way | If two neighbouring columns have equal height, only the first can have corner entry 1. So the cut cannot create a downward step. | |
+~suffices to restrict our attention | Proof | Ignore shuffles that never fit | If a shuffle does not fit the full staircase, it does not fit a smaller one either. | |
+~many nonzero terms, and thus | Proof | Use the hook count | There are $n-z_w$ numbers in use, so Lemma 2.2 gives $\binom{n-z_w-1}k$. | | hooks
+~We next claim that | Proof | The test for fitting | The shuffle fits after the cut exactly when $J$ and $Z_w$ share no column. | |
+~There are precisely | Proof | Count the choices | Choose $k$ columns from the $n-1-z_w$ allowed ones. This is the same number as before, so the proof is done. | |
+Corollary 4.3 | Corollary | The formula for hooks | $\Gamma$ for a hook is a sum of Stanley–Stembridge characters, one for each set $J$. | This is Theorem 1.4 with an exact recipe. | hooks
+(2) | Formula | The sum over sets | One term for each choice of $k$ columns. | |
+pf Corollary 4.3 | Proof | Join the two results | Theorem 4.2 supplies the list of staircases that Lemma 4.1 asked for. Then group equal staircases. | |
+Example 4.4 | Example | Three sets, three staircases | With $h=(3,3,4,4)$ and $k=2$, the sets are {1,2}, {1,3} and {2,3}. Each gives its own staircase, and $\Gamma$ is the sum of three characters. | | hess
+Theorem 4.5 | Theorem | A case already known | For abelian staircases the Stanley–Stembridge conjecture was proved by Harada and Precup. | |
+Definition 4.6 | Definition | Pre-abelian shapes | Turn every 1 in the grid into 0. If the new staircase is abelian, call the shape pre-abelian. | |
+Example 4.7 | Example | Shapes that are, and shapes that are not | Three shapes fail the test and three pass. | |
+Corollary 4.8 | Corollary | Pre-abelian shapes work | For these shapes every staircase in the sum is abelian, so every term is good. | |
+pf Corollary 4.8 | Proof | Each term is already known | Use Theorem 4.5 on each staircase. | |
+Theorem 4.9 | Theorem | Thin staircases | Dahlberg proved the case where the staircase is never more than two steps above the diagonal. | |
+Corollary 4.10 | Corollary | Thin shapes work too | Cutting boxes keeps a thin staircase thin, so each term is covered. | |
+pf Corollary 4.10 | Proof | Smaller stays small | $h^J(i)\le h(i)$, so the same limit holds. | |
+App A | Appendix | The four shortcuts, proved | These pages are careful algebra with characters. The ideas are simple: relabel, regroup and compare term by term. | |
+Definition A.1 | Definition | Induced characters | Start with a character of a smaller group and spread it over the big group by averaging. | |
+Lemma A.2 | Lemma | Separate pieces do not mix | If the shape breaks after row $i$, a shuffle that mixes the two blocks gives a negative entry. | |
+pf Lemma A.2 | Proof | One mixed row is enough | Take a row sent across the break. Its entry is below zero. | |
+Proposition A.3 | Proposition | Empty rows, restated | This is Proposition 3.1, now with its proof. | |
+(3) | Formula | Two sums to match | The proof pairs the terms on the left with the terms on the right. | |
+pf Proposition A.3 | Proof | Slide the empty row to the end | A cycle moves the empty row to the last place. The other entries keep their values, and the count ignores their order. | |
+Proposition A.4 | Proposition | Extra objects, restated | This is Proposition 3.2, with its proof. | |
+pf Proposition A.4 | Proof | The big character is spread from the small one | The character on $n$ objects is induced from the one on $n-1$. Inducing keeps sums the same. | |
+Proposition A.5 | Proposition | Reordering pieces, restated | This is Proposition 3.3, with its proof. | |
+(4) | Formula | The match to prove | The two shapes give the same total over each cycle class. | |
+pf Proposition A.5 | Proof | Relabel the rows | A relabelling $\sigma$ carries one shape to the other. It only shuffles the entries, and the count does not depend on their order. | |
+Proposition A.6 | Proposition | Splitting, restated | This is Proposition 3.5, with its proof. | |
+(5) | Formula | Fill the shape in two stages | First place the small numbers in a smaller shape. Then place the rest in what is left over. | |
+(6) | Formula | Skew counts from ordinary counts | A skew Kostka number is a sum of ordinary ones, with weights that are never negative. | |
+pf Proposition A.6 | Proof | Rebuild the big sum | Write out the product, use the two facts about Kostka numbers, and Lemma A.2 shows that no other shuffles contribute. | |

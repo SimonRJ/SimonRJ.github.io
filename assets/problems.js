@@ -1649,7 +1649,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Li’s proof, explained",
-"meta": "Explanatory guide · Interactive geometry and proof ideas",
+"meta": "Full paper · Interactive geometry and step-by-step notes",
 "href": "read/opac-018.html",
 "state": "available",
 "kind": "explained",

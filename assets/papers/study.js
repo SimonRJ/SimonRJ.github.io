@@ -35,12 +35,29 @@ function explain(text){
 }
 // Name the numbered results that a passage relies on.
 function cited(text){
- const hits=[...new Set(text.match(/(?:Theorem|Lemma|Proposition|Corollary|Remark|Example) [A-D\d]+\.\d+/g)||[])].filter(k=>data.guide[k]);
+ const hits=[...new Set(text.match(/(?:Theorem|Lemma|Proposition|Corollary|Remark|Example|Conjecture|Observation) [A-D\d]+\.\d+/g)||[])].filter(k=>data.guide[k]);
  return hits.length?{detail:'Mentioned here: '+hits.map(k=>'<b>'+k+'</b>, “'+data.guide[k].head+'”').join('; ')+'.'}:{};
+}
+// Notes whose label starts with ~ belong to the passage containing those words.
+const passages=Object.entries(data.guide||{}).filter(([k])=>k[0]==='~').map(([k,g])=>[k.slice(1),g]);
+function plain(node){
+ const copy=node.cloneNode(true);
+ for(const m of copy.querySelectorAll('[data-tex]'))m.textContent='$'+m.dataset.tex+'$';
+ for(const m of copy.querySelectorAll('span.math'))m.textContent='$'+m.textContent.trim().slice(2,-2)+'$';
+ return copy.textContent.replace(/\s+/g,' ');
+}
+function passage(node){
+ if(!passages.length)return [];
+ const text=plain(node);return passages.filter(([k])=>text.includes(k)).map(([,g])=>g);
 }
 window.studySentence=node=>{
  const text=node.textContent;
- if(data.guide)return cited(text);
+ if(data.guide){
+  const own=passage(node);
+  if(!own.length)return cited(text);
+  const why=own.map(g=>g.why).filter(Boolean).join(' '),viz=own.find(g=>g.viz)?.viz;
+  return {kind:own[0].kind,head:own[0].head,say:own.map(g=>g.say).join(' '),why:why||undefined,viz,...cited(text)};
+ }
  const move=moves.find(([test])=>test.test(text));
  return {...explain(text),...(move?{head:move[1]}:{})};
 };
@@ -98,7 +115,7 @@ window.bindStudy=(P,body,mark)=>{
  mark(body,'front');notes.front=describe('Paper',P.heading,P.lead,P.outcome);
  // Reviewed notes are keyed by the paper's own numbering. Containers become
  // regions too, so a second tap zooms out to the statement, proof or section.
- const label=n=>n?.textContent.replace(/\s+/g,' ').match(/(?:Theorem|Lemma|Proposition|Corollary|Remark|Example|Definition) [A-D\d]+(?:\.\d+)?/)?.[0];
+ const label=n=>n?.textContent.replace(/\s+/g,' ').match(/(?:Theorem|Lemma|Proposition|Corollary|Remark|Example|Definition|Conjecture|Observation|Problem) [A-D\d]+(?:\.\d+)?/)?.[0];
  const secKey=n=>{const m=n.id.replace(/^src-/,'').match(/^([SA])(\d+)(?:\.SS(\d+))?$/);
   if(!m)return '';
   const top=m[1]==='A'?String.fromCharCode(64+Number(m[2])):m[2];
@@ -122,6 +139,8 @@ window.bindStudy=(P,body,mark)=>{
  const own=g=>g&&{...g,own:true};
  function nearest(el,role){
   if(role==='Source'||role==='Table')return null;
+  const one=el.matches('p,li')?passage(el):[];
+  if(one.length===1)return {...own(one[0]),passage:true};
   const tag=el.matches('table.ltx_eqn_table')&&[...el.querySelectorAll('.ltx_tag')].map(t=>t.textContent.trim()).find(t=>P.guide[t]);
   if(tag)return own(P.guide[tag]);
   const th=el.closest('.ltx_theorem');
@@ -152,7 +171,7 @@ window.bindStudy=(P,body,mark)=>{
   const why={Source:'Follow the reference for the original result or method that this paper uses.',Statement:'The assumptions restrict when this claim is valid. The conclusion is what later steps can use.',Proof:'This passage justifies the preceding claim. Track how its assumptions enter the argument.',Table:'Read the headings first. Follow a single row across before comparing different cases.',Figure:'Use the caption to match each label to the object in the argument.',Equation:'Read the two sides separately. A chain of equalities describes different ways of computing the same expression.'}[role];
   const g=P.guide&&nearest(el,role);
   if(g){
-   const lead=role==='Proof'?'A step in this proof. ':'';
+   const lead=role==='Proof'&&!g.passage?'A step in this proof. ':'';
    notes[id]={kind:role==='Passage'?'Text':role==='Statement'?g.kind:role,head:g.head,say:lead+g.say,...(g.why?{why:g.why}:{}),...cited(el.textContent)};
    if(g.own&&g.viz){notes[id].viz=g.viz;P.figures[g.viz]||=id}
    continue;
@@ -315,6 +334,32 @@ scene('cancel','Two factors cancel',['Take a fraction with one factor for each v
  line(60,75,260,75,ink,3);
  [0,1].forEach(j=>{const hot=i>0&&j===1,gone=i>2&&j===1;if(gone)return;[['y',32],['x',90]].forEach(([v,y])=>{rect(68+j*96,y-6,86,32,hot?rust:v==='x'?teal:plum);txt(111+j*96,y+10,'1 − '+(i>0&&j===1?'t':v+(j?'₂':'₁'))+'z',white,14)});if(i===2&&j===1){line(164,122,250,26,ink,4)}});
  label(['Two on top, two below','Set x₂ = y₂ = t','They cancel','One on top, one below'][i]);
+});
+scene('peel','Clear the way to an arrow',['Arrows run a to b, b to i, and i to j. We want i to become a source.','Nothing enters a, so a is a source. Flip its arrow.','Now nothing enters b. It is a source, so flip both of its arrows.','Nothing enters i any more. It is a source, and the arrow from i to j never changed.'],'Which vertex do we flip second?',['a','b','i'],1,(i,{arrow,node,label})=>{
+ const x=[38,120,202,284];
+ [[0,1,i===1],[1,2,i>=2],[2,3,false]].forEach(([p,q,back])=>{const c=p===2?rust:ink;back?arrow(x[q]-19,78,x[p]+21,78,c):arrow(x[p]+19,78,x[q]-21,78,c)});
+ ['a','b','i','j'].forEach((v,j)=>node(x[j],78,v,j===[0,1,2,2][i]&&i!==0||i===0&&j===0?teal:plum,18));
+ label(['Start at the free end','a flipped, b is next','b flipped','i is a source'][i]);
+});
+scene('hess','Does the shuffle fit?',['The column heights 3, 3, 4, 4 make a staircase of grey boxes.','The shuffle 3142 puts its ones in rows 3, 1, 4 and 2. All four are on the staircase.','The shuffle 3412 needs row 4 in column 2. That box is outside.','Exactly 12 of the 24 shuffles fit this staircase.'],'How many boxes are outside the staircase?',['1','2','4'],1,(i,{rect,txt,label})=>{
+ const p=i===1?[3,1,4,2]:i===2?[3,4,1,2]:[];
+ for(let c=0;c<4;c++)for(let r=0;r<4;r++){const on=r<[3,3,4,4][c],one=p[c]===r+1;rect(88+c*37,4+r*37,34,34,one?on?teal:rust:on?'#b9c7d6':'#f4f7fa');if(one)txt(105+c*37,21+r*37,1,white,17)}
+ label(['Heights 3, 3, 4, 4','3142 fits','3412 does not fit','12 of 24 fit'][i]);
+});
+scene('hooks','Choose what goes down',['A hook has one long row and one column. The corner box must hold 1.','We have 1, 1, 2, 2, 3, 3, 3, 4. Choose two different numbers from 2, 3 and 4 for the column.','Choose 2 and 4. Everything else goes along the row in order.','The choices are 2 and 3, 2 and 4, 3 and 4. So there are three fillings.'],'How many ways are there to choose 2 numbers from 3?',['2','3','6'],1,(i,{rect,txt,label})=>{
+ const row=i<2?[1,'','','','','']:i===2?[1,1,2,3,3,3]:[1,1,2,2,3,3],col=i<2?['','']:i===2?[2,4]:[3,4];
+ row.forEach((v,j)=>{rect(48+j*38,14,35,35,j===0?teal:pale);txt(65.5+j*38,31.5,v,j===0?white:ink,17)});
+ col.forEach((v,j)=>{rect(48,52+j*38,35,35,i===1?gold:plum);txt(65.5,69.5+j*38,v||'?',i===1?ink:white,17)});
+ if(i===1)['2','3','4'].forEach((v,j)=>{rect(140+j*50,82,40,36,plum);txt(160+j*50,100,v,white,17)});
+ label(['The hook (6, 1, 1)','Pick two of 2, 3, 4','One filling','3 fillings in all'][i]);
+});
+scene('shadow','A slanted stick',['A root sticks out from the flat space U.','Drop its tip straight down. The shadow is shorter than the stick.','At 30 degrees the squared shadow is three quarters of the squared stick.','Double it: 2 × 3/4 = 1.5. A stick outside U always gives less than 2.'],'Can the shadow be as long as the stick?',['Only if it lies flat','Always','Never, even if flat'],0,(i,{line,arrow,txt,label})=>{
+ line(30,128,290,128,ink,2);txt(277,113,'U');
+ if(i)arrow(60,128,216,128,plum);
+ arrow(60,128,216,38,teal);
+ if(i)line(216,42,216,126,rust,2);
+ if(i>=2)txt(112,115,'30°',ink,14);
+ label(['A root outside U','The shadow in U','shadow² ÷ stick² = 3/4','2 × 3/4 = 1.5'][i]);
 });
 const first=library[data.keys[0]];
 window.visualLessons[data.id]={...first,next:data.keys,labels:data.keys.map(k=>library[k].title),

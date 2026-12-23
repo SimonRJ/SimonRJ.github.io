@@ -29,7 +29,7 @@ The overview, catalogue and individual records use shared navigation. The guide 
 
 [Rights and credits](rights/index.html) records the edition or guide for all 63 reader routes, and source and licence details for the Lean projects. The catalogue build preserves reviewed editions. To add an edition, verify the rights for that exact version and any third-party figures, include author, source, licence and change notices, and update the register. The native reader only imports reviewed arXiv versions. Otherwise publish original commentary with an ordinary source link. Do not regenerate local transcripts from unlicensed sources.
 
-`python3 research/tools/full_editions.py` rebuilds the full-text readers for OPAC-005, OPAC-008, Other-13, Other-15 and Other-16. Their numbered notes are in `research/tools/annotations/`. Other-15 and Other-16 are ShareAlike editions, and Other-16 is limited to non-commercial use.
+`python3 research/tools/full_editions.py` rebuilds the full-text readers listed in that file. Papers with a local transcript were converted from the published LaTeX or set from the published PDF, and every word was compared with the PDF. Their numbered notes are in `research/tools/annotations/`. Other-15 and Other-16 are ShareAlike editions, and Other-16 is limited to non-commercial use.
 
 The Lean page opens upstream sources directly for OPAC-012, Other-05, Other-09, Other-12 and Stanley-11. Their manifests contain file metadata. Do not repopulate removed source archives on rebuild. Preserve the upstream licence and notice files in rights/ alongside retained external code.
 

@@ -1,0 +1,57 @@
+§1 | Section | A shape and its shadow | Roots are special arrows from the centre. Join their tips and fill in the shape to get the <b>root polytope</b>. Shine a light straight onto a flat slice $U$. How far does the shadow stick out past the smaller shape built from the roots already in $U$? | The answer is always less than double. That is OPAC-018. | gauge
+~Let $\Phi$ be a finite reduced crystallographic root system in a Euclidean space $V$. Its | Text | Start with a root system | A root system is a very symmetric set of arrows. Reflect it in the mirror of any one of its arrows and you get the same set back. | |
+~Its root polytope is | Text | Fill in the shape | conv means the <b>convex hull</b>: stretch a rubber skin around all the tips. | |
+~Orthogonal projection sends | Text | The shadow can be too big | Dropping every point straight down onto $U$ gives a shadow. It can stick out past the shape made by the roots inside $U$. | | gauge
+~Hopkins and Postnikov proved that this enlargement | Text | What was known | They proved the factor is below two, but by checking every family of root systems one at a time. | |
+~Hopkins asked for a uniform proof | Problem | The open problem | A <b>uniform</b> proof uses one argument for every root system, with no list of cases. | |
+~Cellini and Marietti later | Text | Earlier progress | They cut the problem down, but the final step still needed a case check. | |
+~The proof below was developed independently | Text | The two new tools | One tool is an average over symmetries. The other is a fact about vectors that lean away from each other. | |
+Theorem 1.1 | Theorem | The shadow fits in less than double | There is one number $\kappa$ below 2 so that stretching the smaller shape by $\kappa$ covers the whole shadow. | The factor may be different for different systems, but it never reaches 2. | gauge
+~For a centrally symmetric convex body | Definition | Measure with a stretch factor | $\gamma_P(x)$ is the smallest stretch of $P$ that reaches the point $x$. If $x$ is on the edge the gauge is 1. | |
+~cannot generally be replaced by | Text | You do need some stretch | This example shows a shadow that really does stick out. | | gauge
+~The roots in $U$ form three mutually | Example | Three directions at right angles | $\alpha_1$, $\alpha_3$ and $\alpha_4$ are all perpendicular. In $U$ they make an octahedron. | |
+~The gauge of this vector in | Example | One and a half | The shadow is half of each of three arrows. Three halves make $1.5$, so the octahedron must grow by $1.5$. | The bound proved later gives $2\cdot\frac{3/2}{2}=1.5$ here as well, so it is exact in this case. | gauge
+~Here is the proof in outline | Text | The plan | Use symmetry to put the shadow in a good position. Write it with whole-number coefficients. Then compare a sum with a sum of squares. | |
+~the right-hand side is strictly smaller than two | Text | Why it is below two | A shadow of a slanted stick is shorter than the stick. So $\Vert p\Vert ^2/\Vert \alpha\Vert ^2$ is below 1, and twice that is below 2. | | shadow
+§2 | Section | Tools for the job | Two facts: how stretch factors add, and how a dual basis behaves. | |
+~Convexity also gives the following | Text | Stretch factors add | If one arrow needs stretch $r_1$ and another needs $r_2$, their sum needs at most $r_1+r_2$. | |
+~For a root $\beta$ | Definition | Useful abbreviations | $d_\beta$ is half the squared length of $\beta$. The <b>coroot</b> $\beta^\vee$ is $\beta$ divided by that number. | |
+~This fixes the normalization | Text | Whole numbers appear | Pairings of roots with coroots are always whole numbers. That is what <b>crystallographic</b> means. | Crystals repeat in regular steps, and this is the same kind of rule. |
+~Simple roots form an obtuse basis | Text | Arrows that lean apart | Two different simple roots meet at 90 degrees or more. So their inner product is zero or negative. | | dual
+Lemma 2.1 | Lemma | Lean apart, and the duals lean together | If the basis vectors all meet at right or obtuse angles, then the dual vectors all meet at right or acute angles. | Later this makes every cross term zero or positive, so it can be thrown away safely. | dual
+pf Lemma 2.1 | Proof | Split into negatives and positives | Write a dual vector in the basis. Put the negative coefficients in $v$ and the positive ones in $w$. If $v$ were not zero, two calculations of the same number would disagree. | |
+~Duality gives | Proof | Read off a coefficient | A dual vector picks out one coordinate. So the inner product of $\lambda_i$ and $\lambda_j$ is just the coefficient $c_j$. | |
+~Every off-diagonal term in | Proof | Two minuses make a plus | A positive coefficient times a negative one is negative. The inner product of the two basis vectors is also zero or negative. So the product of all three is zero or positive. | |
+~On the one hand, duality gives | Proof | First calculation | It gives a number that is zero or below. | |
+~On the other hand | Proof | Second calculation | It gives $\Vert v\Vert ^2$ plus something not negative. If $v$ is not zero this is above zero. Both cannot be true. | This is <b>proof by contradiction</b>. |
+§3 | Section | Average over mirrors | Take a simple root $\varepsilon$. Reflect it in every way that uses only the other simple roots, then average the results. | An average of tips always stays inside the shape. | orbit
+~be the vector dual to | Definition | Pick out one direction | $\lambda_\varepsilon$ is perpendicular to every simple root except $\varepsilon$. | | dual
+~The corresponding fundamental weight | Definition | The same direction, rescaled | $\omega_\varepsilon$ is $\lambda_\varepsilon$ times the number $d_\varepsilon$. | |
+Lemma 3.1 | Lemma | How much stretch a dual direction needs | The arrow $\omega_\varepsilon$ is inside the root polytope once it is stretched by $d_\varepsilon\Vert \lambda_\varepsilon\Vert ^2$. | | orbit
+(1) | Formula | Where the arrow lies | The arrow is inside the stretched root polytope. | |
+(2) | Formula | The same fact as a gauge | The stretch needed is at most this number. | |
+pf Lemma 3.1 | Proof | The average must point the right way | The average does not move under the other mirrors. Only one line has that property, and it is the line through $\omega_\varepsilon$. One inner product then tells us how far along the line it is. | |
+~$ is a root, so $a | Proof | The average is inside | Each reflected root is a tip of the shape. The average of tips is inside the shape. | | orbit
+~A vector is fixed by every generating | Proof | What stays still | A mirror leaves an arrow alone only if the arrow lies in the mirror. | |
+~this common fixed space is the line | Proof | Only one line is left | Being perpendicular to all simple roots but one leaves a single direction. | |
+~is fixed by $W'$, we also have | Proof | Find the distance | All the reflected copies have the same inner product with $\omega_\varepsilon$, so the average has it too. | |
+~Substituting $\omega | Proof | Turn it into a stretch | Divide to see how much the shape must grow to reach $\omega_\varepsilon$. | |
+§4 | Section | Put the tools together | Bound the shadow of one root. Then use the fact that there are only finitely many roots. | | angle
+pf Theorem 1.1 | Proof | One root at a time | A root in $U$ is its own shadow, so it needs no stretch. For a root outside $U$, move the shadow to a good position, expand it, and compare two estimates. | |
+~We first prove a bound | Proof | Start with one root | If every tip’s shadow fits, then the whole shadow fits, because the shape is filled in between the tips. | |
+~The Weyl chambers are fundamental domains | Proof | Turn it to a good position | The mirrors cut the space into matching wedges. Some symmetry carries the shadow into the wedge we want. | |
+~Replacing $\alpha$ by the root | Proof | Nothing is lost | The symmetry keeps both shapes the same, so we may work with the moved root. | |
+(3) | Formula | The good position | The shadow makes a right or obtuse angle with every simple root in $U$. | |
+~show that each | Proof | Whole numbers, zero or more | The pairing is a whole number because the system is crystallographic. The good position makes it zero or more. | | integer
+(4) | Formula | The shadow in dual coordinates | The shadow is a negative multiple of a whole-number mix of dual vectors. | |
+~nonnegative scaling gives | Proof | Use the average lemma | Each piece $d_\alpha s_i\lambda_i$ sits inside a stretched copy of the shape. | |
+(5) | Formula | Upper estimate, a plain sum | Add the stretch factors. The total uses each $s_i$ once. | |
+~the cross terms in the squared norm | Proof | Throw away the cross terms | By Lemma 2.1 the cross terms are zero or positive. Leaving them out can only make the total smaller. | | dual
+(6) | Formula | Lower estimate, a sum of squares | The squared length is at least a total that uses each $s_i^2$. | |
+~Every nonnegative integer satisfies | Proof | The key little fact | $0\le0$, $1\le1$, $2\le4$, $3\le9$. A whole number is never bigger than its square. This would fail for one half. | This tiny fact joins the two estimates. | integer
+(7) | Formula | The bound for one root | The stretch needed is at most twice the squared length of the shadow divided by the squared length of the root. | It equals $2\cos^2\theta$, where $\theta$ is the angle between the root and $U$. | angle
+~Orthogonal projection strictly decreases | Proof | A slanted stick has a short shadow | The root is outside $U$, so its shadow is really shorter. The fraction is below 1. | | angle
+~The root system $\Phi$ is finite | Proof | Take the largest | There are finitely many roots, so there is a largest bound. Each one is below 2, so the largest is too. | With infinitely many numbers below 2, the limit could still be 2. Finiteness matters here. |
+~Orthogonal projection commutes with taking | Proof | From tips to the whole shape | The shadow of a filled shape is the filled shape of the shadows of its tips. | |
+~The formula for $\kappa$ | Text | It is all about angles | The closer a root lies to $U$, the closer its bound is to 2. | | angle
+§5 | Section | Checked by a computer | The whole argument has been written in Lean, a language in which a computer checks every step. | You can explore the Lean proof on this site. |

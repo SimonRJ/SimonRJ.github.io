@@ -3,8 +3,11 @@
 Notes live in research/tools/annotations/<slug>.txt, one per line:
 label | kind | heading | explanation | why it is here | picture
 Labels are the paper's own numbers. "pf Lemma 2.1" is a proof, "§3.1" a section.
-OPAC-005, OPAC-008, Other-15 and Other-16 load their pinned arXiv HTML. Other-13
-is stored here because its source is a GitHub repository under Apache 2.0.
+A label starting with ~ marks the passage that contains those exact words, with
+formulas written as $TeX$.
+OPAC-005, OPAC-008, Other-15 and Other-16 load their pinned arXiv HTML. The other
+papers are stored in assets/papers/<text>-text.html, taken from the published
+LaTeX or PDF of the version named below.
 """
 from html import escape
 from pathlib import Path
@@ -24,6 +27,15 @@ EDITIONS = {
    status='This annotated edition, including the library’s notes and pictures on this page, is also released under CC BY-SA 4.0.'),
  'other-16': dict(by='Lennart Van Hirtum, Patrick De Causmaecker, Jens Goemaere, Tobias Kenter, Heinrich Riebler, Michael Lass and Christian Plessl', src='arXiv 2304.03039v3', abs='https://arxiv.org/abs/2304.03039v3', html='https://arxiv.org/html/2304.03039v3', lic='CC BY-NC-SA 4.0', url=BY+'by-nc-sa/4.0/',
    status='This annotated edition, including the library’s notes and pictures on this page, is also released under CC BY-NC-SA 4.0 for non-commercial use. A later version appeared in <a href="https://doi.org/10.1145/3674147" rel="noopener">ACM Transactions on Reconfigurable Technology and Systems</a>.'),
+ 'opac-018': dict(by='Alex Chengyu Li', src='Zenodo, version 1.1.0', abs='https://doi.org/10.5281/zenodo.22837660', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-018',
+   keys=['shadow'], status='This is a preprint and has not been peer reviewed. Its proof has been checked in Lean.',
+   heading='How large can a root polytope’s shadow be?', kicker='Geometry · Solved', title='A Classification-Free Proof of the Root-Polytope Projection Theorem',
+   lead='Shine a light straight onto a flat slice through a very symmetric shape. The shadow can stick out past the smaller shape inside the slice, but never by a factor of two.',
+   outcome='One proof covers every root system, with no list of cases.', visual=True),
+ 'opac-033': dict(by='Tucker J. Ervin and Blake Jackson', src='Algebraic Combinatorics 7 (2024), 853–860', abs='https://doi.org/10.5802/alco.352', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-033', keys=['quiver','peel','cycle']),
+ 'opac-034': dict(by='Tucker J. Ervin and Blake Jackson', src='Algebraic Combinatorics 7 (2024), 853–860', abs='https://doi.org/10.5802/alco.352', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-033', keys=['peel','quiver','cycle']),
+ 'opac-035': dict(by='Tucker J. Ervin and Blake Jackson', src='Algebraic Combinatorics 7 (2024), 853–860', abs='https://doi.org/10.5802/alco.352', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-033', keys=['quiver','peel','cycle']),
+ 'stanley-18': dict(by='Nathan R. T. Lesnevich', src='Algebraic Combinatorics 7 (2024), 137–157', abs='https://doi.org/10.5802/alco.331', lic='CC BY 4.0', url=BY+'by/4.0/', text='stanley-18', keys=['hooks','hess','matrix']),
 }
 
 
@@ -46,9 +58,12 @@ def build(slug, e):
     m = re.search(r'(<script id="paper-data" type="application/json">)(.*?)(</script>)', t, re.S)
     data = json.loads(m[2])
     data.pop('companion', None)
-    data['source'] = e['html']
+    data['source'] = e.get('html', '')
+    for key in ('heading', 'lead', 'outcome'):
+        if key in e:
+            data[key] = e[key]
     if 'keys' in e:
-        data['guide'], data['keys'] = notes(slug), e['keys']
+        data['guide'], data['keys'] = notes(e.get('text', slug)), e['keys']
         data['roadmap'] = [['front', 'Front page', 'Title and abstract']]
     body = '<div id="transcript"></div>'
     if slug == 'other-13':
@@ -59,15 +74,20 @@ def build(slug, e):
             data['x'][key] = dict(data['x'][note[1]]) if isinstance(note, list) else note
         data['regions'] = True
         body = '<div id="transcript">'+text+'</div>'
+    if 'text' in e:
+        body = '<div id="transcript">'+(ROOT/'assets/papers'/(e['text']+'-text.html')).read_text()+'</div>'
+        t = re.sub(r'(<a target="_blank" rel="noopener" href=")[^"]*(">Research source ↗</a>)', lambda k: k[1]+e['abs']+k[2], t)
+        t = re.sub(r'(<a target="_blank" rel="noopener" href=")[^"]*(">Original paper ↗</a></footer>)', lambda k: k[1]+e['abs']+k[2], t)
     copy = (f'<p class="copynote">The full text of the paper by {escape(e["by"])}, reproduced from <a href="{e["abs"]}" target="_blank" rel="noopener">{e["src"]}</a> under '
-            f'<a href="{e["url"]}" rel="noopener">{e["lic"]}</a>. {CHANGES} {e["status"]}</p>')
+            f'<a href="{e["url"]}" rel="noopener">{e["lic"]}</a>. {CHANGES} {e.get("status", "")}</p>')
     a, b = t.index('  <p class="copynote">'), t.index(' <aside class="panel" id="panel"')
     t = t[:a]+'  '+copy+'\n  <p id="loading" role="status">Preparing the paper…</p>\n  '+body+'\n </article>\n'+t[b:]
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     t = re.sub(r'(<script id="paper-data" type="application/json">).*?(</script>)', lambda k: k[1]+payload+k[2], t, flags=re.S)
     t = t.replace('· Reading guide</span>', '· Research paper, explained</span>').replace('id="start">Explore the guide<', 'id="start">Walk me through it<')
-    t = re.sub(r'native\.js\?v=\w+', 'native.js?v=full2', t)
-    t = re.sub(r'study\.js\?v=\w+', 'study.js?v=22', t)
+    t = re.sub(r'native\.js\?v=\w+', 'native.js?v=full3', t)
+    t = re.sub(r'study\.js\?v=\w+', 'study.js?v=23', t)
+    t = re.sub(r'native\.css\?v=\w+', 'native.css?v=full3', t)
     page.write_text(t)
     print(slug, len(data['x']), 'notes', len(data.get('guide', {})), 'numbered notes')
 
