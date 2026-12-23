@@ -28,6 +28,11 @@ async def check(browser, slug):
             el.dispatchEvent(new MouseEvent('click', {bubbles:true}));
             const ui = document.querySelector('.fw');
             if (!ui || ui.scrollWidth > ui.clientWidth+3) throw Error('Missing or overflowing formula guide');
+            for (const box of [ui.closest('.panel'), ui.querySelector('.fw-equation'), ui.querySelector('.fw-info math')]) {
+              if (box && getComputedStyle(box).scrollbarWidth !== 'none' &&
+                  getComputedStyle(box, '::-webkit-scrollbar').display !== 'none')
+                throw Error('Visible scrollbar in formula walkthrough');
+            }
             const menu = ui.querySelector('select');
             for (const option of menu.options) {
               menu.value = option.value;

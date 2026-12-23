@@ -5,7 +5,7 @@
 .fw-top,.fw-controls,.fw-tabs{display:flex;gap:5px;align-items:center;padding:10px 12px}
 .fw-top{justify-content:space-between;color:var(--accent-ink);font-size:13px}
 .fw-top span{font-size:11px;font-variant-numeric:tabular-nums}
-.fw-equation{display:flex;align-items:center;margin:0 10px;min-height:58px;background:white;border:1px solid #e3e6f5;border-radius:10px;padding:9px 4px;overflow:auto;scrollbar-width:thin}
+.fw-equation{display:grid;grid-template-columns:max-content;justify-content:safe center;gap:6px;align-items:center;margin:0 10px;min-height:58px;background:white;border:1px solid #e3e6f5;border-radius:10px;padding:9px 4px;overflow:auto}
 .fw-equation math{margin:auto;flex:none;cursor:pointer;font-family:math;line-height:normal}
 .fw-equation .fw-lit{background:#ffdc87;color:#371f03;box-shadow:0 0 0 2px #ffdc87;border-radius:2px}
 .fw :is(button,select){font:600 12px/1.25 var(--sans);color:var(--ink);padding:6px;border-radius:9px;border:1px solid var(--line2);cursor:pointer;background:white;min-height:38px}
@@ -24,7 +24,8 @@
 .fw-info p{margin:6px 0 9px}
 .fw-info>:last-child{margin-bottom:0}
 @media(max-width:959px){.fw-top{padding:6px 10px}.fw-tabs button{padding:4px 3px}.fw-info{padding:10px 12px}.fw-controls button{min-height:42px}.fw-controls select{font-size:14px;min-height:42px}}
-.fw-equation{display:grid;grid-template-columns:max-content;justify-content:safe center;gap:6px;max-height:164px}
 .fw-equation math{min-width:max-content}
 .fw-equation math:not(:only-child){margin:0}
-@media(max-width:959px){.fw-equation{max-height:118px}}
+/* Keep touch, wheel and keyboard access for unusually wide expressions. */
+.panel:has(.fw),.fw,.fw *{scrollbar-width:none}
+.panel:has(.fw)::-webkit-scrollbar,.fw::-webkit-scrollbar,.fw *::-webkit-scrollbar{display:none;width:0;height:0}
