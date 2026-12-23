@@ -8,18 +8,27 @@
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
-| Lean 4 in this project | Planned |
+| Mathematical status | Solved (reviewed 19 December 2026) |
+| Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-006.html) · [Film](https://simonrj.github.io/problems/films/opac-006.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/08/sorting-via-chip-firing/) |
 | Field guide | October 2026, page 12 (assessment: Solved) |
+| Proof repository | [github.com/SimonRJ/opac-006](https://github.com/SimonRJ/opac-006) |
 
 ## Status
 
 Klivans and Liscio proved that with 4k + 3 chips every legal sequence of three-chip moves ends in the same weakly sorted arrangement.
 
-Sources: [doi:10.1016/j.jcta.2021.105542](https://doi.org/10.1016/j.jcta.2021.105542) · [arXiv 2006.12324](https://arxiv.org/abs/2006.12324)
+Sources: [doi:10.1016/j.jcta.2021.105542](https://doi.org/10.1016/j.jcta.2021.105542) · [arXiv 2006.12324](https://arxiv.org/abs/2006.12324) · [github.com/SimonRJ/opac-006](https://github.com/SimonRJ/opac-006)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+Lean 4 formalisation of Klivans and Liscio’s confluence theorem for labelled chip-firing with three-chip moves: with 4k+3 labelled chips at the origin, every legal sequence terminates in the same weakly sorted arrangement, one chip at each of −(k+1), 0, k+1 and two at each other site in [−(k+1), k+1]. The published proof in §3.5 has gaps (Lemma 3.10 is false as printed), so the formalised proof is substantially new.
+
+- **Start here:** [project/README.md](project/README.md)
+- **Contents:** Lean 4 project (10 modules, Mathlib v4.37.0), README, axiom check
+- **Source:** Written by Muse (Meta), 19 December 2026
+- **Separate repository:** [github.com/SimonRJ/opac-006](https://github.com/SimonRJ/opac-006) (mirrored here at commit `fb12b6c0b5ff`)
+- **Automatic check:** Clean `lake build` and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
+
+The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).
