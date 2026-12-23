@@ -9,6 +9,7 @@
 | | |
 | --- | --- |
 | Mathematical status | Open (reviewed 17 December 2026) |
+| Year posed (earliest) | 2017-07-25 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-011.html) · [Film](https://simonrj.github.io/problems/films/opac-011.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/) |

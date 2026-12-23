@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Solved (reviewed 16 December 2026) |
+| Year posed (earliest) | 1968-1976 parts |
+| Year solved/disproved | 2015-11 AHK; 2026-07 disproofs c (preprint) · 2018 Annals a/b (journal) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-25.html) · [Film](https://simonrj.github.io/problems/films/stanley-25.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=26) |

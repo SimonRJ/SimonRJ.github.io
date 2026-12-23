@@ -9,6 +9,8 @@
 | | |
 | --- | --- |
 | Mathematical status | Disproved (reviewed 16 December 2026) |
+| Year posed (earliest) | 1998 |
+| Year solved/disproved | 2026-07 (preprint) |
 | Lean 4 in this project | Published Lean formalisation of known counterexamples |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-22.html) · [Film](https://simonrj.github.io/problems/stanley22/explainer.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=25) |
@@ -17,7 +19,7 @@
 
 ## Status
 
-The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive.
+The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive. The solution is currently preprint/manuscript only, not journal-published.
 
 Sources: [arXiv 2607.26364](https://arxiv.org/abs/2607.26364) · [arXiv 2607.21508](https://arxiv.org/abs/2607.21508)
 
