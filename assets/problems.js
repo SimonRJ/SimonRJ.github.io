@@ -4732,8 +4732,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Why do all the signs come out positive?",
-"meta": "Macdonald positivity",
+"title": "One polynomial with exactly n! derivatives",
+"meta": "Why Macdonald’s numbers are never negative · Our own full explanation with 8 pictures and activities",
 "href": "read/stanley-13.html",
 "state": "available",
 "badge": "Interactive",

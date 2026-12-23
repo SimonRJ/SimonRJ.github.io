@@ -1,0 +1,274 @@
+@title One polynomial with exactly n! derivatives
+@tile Why Macdonald’s numbers are never negative
+@skip filling orbits
+@video stanley-13-solution
+@kicker Stanley Problem 13 · Solution by Mark Haiman · Macdonald polynomials
+@lede Take a certain determinant and differentiate it in all possible ways. How many different results are there, up to combinations? The answer is always $n!$. It sounds like an exercise. It took almost ten years and a journey through the geometry of colliding points, and it solved one of the best known problems about symmetric polynomials.
+@by Mark Haiman
+@paper Mark Haiman, “Hilbert schemes, polygraphs, and the Macdonald positivity conjecture”, version 2, 8 December 2000
+@source https://arxiv.org/abs/math/0010246v2
+@pdf https://arxiv.org/pdf/math/0010246v2
+@scope **What this page proves.** We prove in full that there are never more than $n!$ derivatives, and that the bridge from polygraphs to the geometry works. We prove the polygraph theorem in the first case and explain the machine that proves it in general. The geometric induction and the final step to Macdonald polynomials are outlined, with all their ingredients named. By computer we confirmed the number $n!$ for all shapes with up to five boxes, the table of Macdonald numbers for up to four boxes, and the polygraph theorem in small cases.
+@sym \mu | A partition of $n$, drawn as a shape with $n$ boxes.
+@sym \Delta_\mu | The determinant that belongs to the shape $\mu$.
+@sym D_\mu | All combinations of derivatives of $\Delta_\mu$.
+@sym \widetilde K_{\lambda\mu}(q,t) | The Macdonald numbers: polynomials in $q$ and $t$.
+@sym H_n | The Hilbert scheme: all ways to place $n$ points in the plane, collisions included.
+@sym X_n | The same with an order of the $n$ points.
+@sym I_\mu | The most special collision of shape $\mu$ at the origin.
+@sym Z(n,l) | The polygraph: $n$ points $P_j$ and $l$ points $Q_i$, each $Q_i$ on some $P_j$.
+@sym R(n,l) | The polynomial functions on the polygraph.
+
+# 1. A determinant and its derivatives | The puzzle
+? One polynomial, many children | Start with one polynomial. Take derivatives again and again. Count.
+Take $n$ points $(x_1,y_1),\dots,(x_n,y_n)$ in the plane. Take a shape $\mu$ made of $n$ boxes in the corner, with rows that do not get longer. Each box has a position: row $i=0,1,2,\dots$ and column $j=0,1,2,\dots$. Write one column of a table for each box and one row for each point. In it we put the number $x^iy^j$ for this point. The determinant of the table is $\Delta_\mu$.
+? A number for each arrangement of points | Boxes choose the powers, points give the values.
+:: Example 1 (The area of a triangle) | status: full
+? The shape with three boxes in an L | Its boxes have the positions $(0,0)$, $(0,1)$ and $(1,0)$. They give the columns $1$, $y$, $x$.
+For $\mu=(2,1)$ we get, up to sign,
+? A well known formula | The determinant of the rows $1,x_i,y_i$ is twice the area of the triangle with a sign.
+$$\Delta_{21}=\det\begin{pmatrix}1&x_1&y_1\\1&x_2&y_2\\1&x_3&y_3\end{pmatrix}=\pm2\cdot\text{area of the triangle }P_1P_2P_3.$$
+? Zero for points on a line | The determinant notices whether three points lie on a line. | Programs for maps and games calculate areas in this way.
+Differentiating with respect to $x_1$ gives $y_2-y_3$. In this way we get $y_2-y_3$, $y_3-y_1$, $y_1-y_2$. These three have the sum 0, so only two are independent. The same for $x$. Differentiate once more, and we get constants. Together: $1+2+2+1=6=3!$ independent polynomials.
+? Count carefully | A polynomial that is a combination of others does not count.
+::
+!triangle | The derivatives of the triangle determinant, layer by layer.
+? Each derivative takes away one power | The top layer is the determinant, the bottom layer is the number 1.
+Let $D_\mu$ be the space of all combinations of $\Delta_\mu$ and its derivatives of every order.
+? A family with one ancestor | The number of independent members is the dimension of $D_\mu$.
+:: Theorem 2 (The n! theorem) | paper: Theorem 2, Conjecture 2.2.1
+? Always the same number | The shape changes the polynomials, but not their number.
+$\dim D_\mu=n!$ for every shape $\mu$ with $n$ boxes.
+? Checked by computer | We counted for all 18 shapes with up to five boxes: 1, 2, 6, 24 and 120.
+::
+Adriano Garsia and Mark Haiman noticed this in the early 1990s and expected an easy proof. In three dimensions the pattern breaks. For four points in space and the determinant with columns $1,x,y,z$ one would expect 24, but there are only 20 derivatives.
+? The plane is special | So a proof has to use the plane somewhere. That is a hint that geometry matters.
+
+# 2. Macdonald’s numbers | Why anyone cares
+? A problem from 1988 | It is about polynomials that do not change when you exchange the variables.
+A polynomial is *symmetric* if it stays the same when we exchange its variables. The most important symmetric polynomials are the Schur polynomials $s_\lambda$, one for each shape $\lambda$. In 1988 Ian Macdonald found a new family $\widetilde H_\mu$ with two extra parameters $q$ and $t$. For special values of $q$ and $t$ it gives almost all families that were known before.
+? One family above all others | Like a control panel with two knobs. | These polynomials also appear in models of particles that move on a circle.
+Written with Schur polynomials, they look like this:
+? A change of coordinates | The numbers in front are the unknown quantities.
+$$\widetilde H_\mu=\sum_\lambda\widetilde K_{\lambda\mu}(q,t)\,s_\lambda.$$
+? Coefficients that depend on $q$ and $t$ | By definition they are just fractions of polynomials.
+For three boxes the coefficients are:
+? A first look | Each entry is a sum of powers with plus signs.
+| | $\lambda=3$ | $\lambda=21$ | $\lambda=111$ |
+| $\mu=3$ | $1$ | $q+q^2$ | $q^3$ |
+| $\mu=21$ | $1$ | $q+t$ | $qt$ |
+| $\mu=111$ | $1$ | $t+t^2$ | $t^3$ |
+? No minus signs, no fractions | Is this always so? Macdonald thought it was.
+:: Theorem 3 (Macdonald positivity) | paper: Theorem 2, Conjecture 2.1.2
+? The solution of the problem | Polynomials with the whole numbers $0,1,2,\dots$ as coefficients.
+Each $\widetilde K_{\lambda\mu}(q,t)$ is a polynomial in $q$ and $t$ whose coefficients are non-negative whole numbers.
+? Positive numbers count something | The best explanation of a positive whole number is a list of things that it counts.
+::
+What do they count? Here $D_\mu$ comes in. If we rename the points, $\Delta_\mu$ at most changes its sign. So the group $S_n$ of all renamings acts on $D_\mu$. Such a space can be cut into smallest pieces. There is one type of smallest piece for each shape $\lambda$. Moreover, we can sort $D_\mu$ by the degree $r$ in the $x_i$ and the degree $s$ in the $y_i$.
+? Sort by symmetry and by degree | For $\lambda=3$ the piece is a polynomial that no renaming changes. For $\lambda=111$ it is one that changes its sign at each exchange. | In quantum physics particles are sorted by symmetry in the same way.
+:: Theorem 4 (What the numbers count) | paper: Theorem 2, Conjecture 2.2.2
+? The meaning of the coefficients | A count of pieces cannot be negative.
+The coefficient of $t^rq^s$ in $\widetilde K_{\lambda\mu}(q,t)$ is the number of pieces of type $\lambda$ in the part of $D_\mu$ with degree $r$ in $x$ and $s$ in $y$.
+? Theorem 3 follows at once | And so does Theorem 2, because all numbers for $q=t=1$ were known.
+::
+!grid | The derivatives sorted by degree and symmetry.
+? Choose a shape | The numbers in the grid always add up to $n!$.
+
+# 3. Never more than n! | Points that collide
+? One half can be proved by hand | The idea is already the idea of the whole paper: move the points apart.
+Let us call a polynomial *alternating* if it changes its sign when two points are exchanged. For a polynomial $h$ let $\mathrm{Alt}(h)=\sum_w\mathrm{sign}(w)\,w h$, summed over all $n!$ renamings $w$. For each set $D$ of $n$ different boxes, in the corner or not, there is a determinant $\Delta_D$, and each alternating polynomial is a combination of them in exactly one way.
+? Determinants are building blocks | $\mathrm{Alt}$ of a product of powers is a determinant, or 0 if two points have the same powers.
+:: Lemma 5 (Derivatives and a pairing) | paper: Proposition 3.7.1 | status: full
+? A table instead of derivatives | Its rows and columns are polynomials $p$ and $g$.
+Let $\langle p,g\rangle_\mu$ be the coefficient of $\Delta_\mu$ in $\mathrm{Alt}(p\,g)$. The rank of this pairing is $\dim D_\mu$.
+? Rank | The number of independent rows of the infinite table with the entries $\langle p,g\rangle_\mu$.
+::
+:: Proof | status: full
+? Replace variables by derivatives | $p(\partial)$ means: put $\partial/\partial x_i$ for $x_i$ and $\partial/\partial y_i$ for $y_i$.
+For polynomials $f,h$ let $(f,h)$ be the constant term of $f(\partial)h$. Two different products of powers have the value 0, and a product with itself has a positive value. So the coefficient of $\Delta_\mu$ in $\mathrm{Alt}(h)$ is a fixed positive number times $(h,\Delta_\mu)$. With $h=pg$ we see that $\langle p,g\rangle_\mu$ is, up to this number, the constant term of $g(\partial)\,p(\partial)\Delta_\mu$. It is 0 for all $g$ only if $p(\partial)\Delta_\mu=0$. So the rank is the number of independent polynomials $p(\partial)\Delta_\mu$, that is, $\dim D_\mu$.
+? A polynomial is known by its derivatives | If all derivatives of a polynomial are 0 at the origin, the polynomial is 0.
+::
+:: Theorem 6 (The easy half) | paper: part of Proposition 3.7.3 | status: full
+? At most $n!$ | The proof uses points that move together.
+$\dim D_\mu\leq n!$.
+? One rank-one table for each renaming | $n!$ of them can only give a rank of at most $n!$.
+::
+:: Proof | status: full
+? Pull the points apart | Then use a limit.
+**Points in the shape.** Choose different numbers $\alpha_0,\alpha_1,\dots$ and $\beta_0,\beta_1,\dots$. For $\varepsilon\gt0$ and each box $(i,j)$ of $\mu$ take the point $(\varepsilon\alpha_i,\varepsilon\beta_j)$. These are $n$ different points that form a crooked picture of the shape. For $\varepsilon\to0$ they all run into the origin.
+? A shape made of dots | See the next picture.
+**Powers on these points.** On these points each product $x^ay^b$ can be written in exactly one way as a combination of the powers $x^iy^j$ with $(i,j)$ in $\mu$. To see this, use the products $(x-\varepsilon\alpha_0)\cdots(x-\varepsilon\alpha_{i-1})(y-\varepsilon\beta_0)\cdots(y-\varepsilon\beta_{j-1})$, which are 0 at all points whose row is above $i$ or whose column is before $j$. If $(a,b)$ is not in $\mu$, only smaller powers are needed, and each time the difference in degree is made up by a power of $\varepsilon$. So all coefficients tend to 0.
+? Newton’s way to interpolate | One value after another is adjusted, without spoiling the earlier ones.
+**The pairing on these points.** Let $\Delta_D(\varepsilon)$ be the value of $\Delta_D$ at our $n$ points. By what we have just seen, $\Delta_D(\varepsilon)/\Delta_\mu(\varepsilon)$ tends to 0 for all $D\neq\mu$. For $D=\mu$ it is 1. Therefore the value of $\mathrm{Alt}(pg)$ at our points, divided by $\Delta_\mu(\varepsilon)$, tends to the coefficient of $\Delta_\mu$, that is, to $\langle p,g\rangle_\mu$.
+? The other determinants disappear | In the limit only $\Delta_\mu$ is left.
+**The rank.** The value of $\mathrm{Alt}(pg)$ at a list $P$ of points is $\sum_w\mathrm{sign}(w)\,p(wP)\,g(wP)$. This is a sum of $n!$ tables of the form “number of the row times number of the column”. So its rank is at most $n!$. In a limit the rank can drop, but not rise. Hence $\dim D_\mu\leq n!$.
+? Why can it not rise? | If the limit has $r$ independent rows, then some determinant of size $r$ is not 0. Then it is not 0 shortly before the limit.
+::
+!collide | Points that form a shape run into the origin.
+? Before the limit the rank is exactly $n!$ | The question is whether it drops at the last moment.
+So Theorem 2 says that the rank does *not* drop. For a single family of points this is hard to see. Haiman therefore looks at all collisions together, as one geometric object.
+? The hard half | A sudden drop is a sign of a bad corner in a geometric object. So one has to show that the object has no bad corners.
+
+# 4. The space of all collisions | Hilbert’s name, Grothendieck’s idea
+? A point of this space is a whole arrangement | $n$ points in the plane, or a collision of some of them.
+How do we describe a collision? By the polynomials that vanish on it. For $n$ different points let $I$ be the set of all polynomials $f(x,y)$ that are 0 at these points. Then among all polynomials modulo $I$ exactly $n$ are independent. In general the **Hilbert scheme** $H_n$ is the set of all *ideals* $I$ for which exactly $n$ polynomials are independent modulo $I$.
+? Remember the equations, not the points | An ideal is a set of polynomials that is closed under sums and under multiplication by any polynomial.
+!two | Two points collide.
+? What is left of two points? | The common place and the direction of the line through them.
+For two points that collide, $I$ remembers the direction in which they met: $I$ contains all $f$ that are 0 at the point and whose derivative in this direction is 0 as well. For three and more points there are richer collisions. The most special ones belong to shapes: $I_\mu$ contains all combinations of powers $x^iy^j$ with $(i,j)$ outside $\mu$. The points in the proof of Theorem 6 run into $I_\mu$.
+? Inside the shape: $n$ independent powers | Outside: everything becomes 0.
+:: Fact 7 (Fogarty) | paper: Proposition 3.2.2 | status: quoted
+? A smooth space | Without corners, edges or crossings.
+$H_n$ is smooth and connected and has the dimension $2n$. Each point of $H_n$ can be moved to one of the $I_\mu$ by stretching the plane.
+? Here the plane is essential | For points in space of three dimensions the corresponding statement is false in general.
+::
+We need the points in a fixed order. The **isospectral Hilbert scheme** $X_n$ consists of all pairs of an ideal $I$ in $H_n$ and a list $P_1,\dots,P_n$ of its points, each as often as it occurs in the collision.
+? Give names to the points | “Isospectral” means “with the same spectrum”. The points are the common eigenvalues of two matrices.
+If all points are different, there are $n!$ lists for the same $I$. If all points collide, there is only one list. But this one should count $n!$ times, just as the number 0 counts twice as a solution of $x^2=0$. Does it really? This is the key question.
+? Count with multiplicity | The parabola $y=x^2$ has two points at each height above 0. At height 0 there is one point, which counts twice.
+:: Theorem 8 (Translation into geometry) | paper: Proposition 3.7.3 | status: outline
+? Algebra on one side, geometry on the other | Everything depends on the point of $X_n$ above $I_\mu$.
+For a shape $\mu$ the following are equivalent: $\dim D_\mu=n!$; and $X_n$ is *Gorenstein* at the point above $I_\mu$.
+? Gorenstein | A word for spaces with corners that are still well-behaved. Each fibre has the right multiplicity, and in each fibre there is a perfect pairing.
+::
+:: Proof (idea) | status: outline
+? The pairing of Section 3 for every $I$ | Not only on a special path to $I_\mu$.
+The pairing can be defined for every $I$ in $H_n$: replace the coefficient of $\Delta_\mu$ by the corresponding determinant modulo $I$. Its image is the ring of functions on $X_n$. For different points the rank is $n!$. If the rank is still $n!$ at $I_\mu$, then it is $n!$ in a whole neighbourhood. Then the functions on $X_n$ form a bundle of spaces of the constant dimension $n!$, and the pairing is perfect. This is the Gorenstein property.
+? Constant rank | The set where the rank is at least $n!$ is open.
+Conversely, let $X_n$ be Gorenstein above $I_\mu$. Then the fibre has the dimension $n!$, and each renaming acts on it as on the $n!$ lists. In a Gorenstein fibre there is one element, up to factors, that lies in every ideal that is not 0. It changes its sign at each exchange, like $\Delta_\mu$. If the pairing had a kernel, this element would be in it, and $\Delta_\mu$ would have to be 0. That is absurd.
+? A socle | This smallest element is a kind of foundation stone. If you remove anything, you remove this stone.
+::
+
+# 5. The geometric induction | From n-1 points to n points
+? The main theorem | It is about all collisions at once.
+:: Theorem 9 (Main theorem) | paper: Theorem 1
+? No bad surprises in $X_n$ | With Theorem 8 it proves the $n!$ theorem for all shapes.
+For every $n$ the space $X_n$ is Gorenstein (and *normal*, which is another kind of good behaviour).
+? The real goal of the paper | The rest is a consequence.
+::
+The idea is induction. Suppose we know the theorem for $n-1$ points. Let $H_{n-1,n}$ be the space of all pairs of a collision of $n$ points and a collision of $n-1$ points inside it. There are two maps: forget the larger one, or forget the smaller one.
+? A bridge with two ends | One end is $n-1$, the other end is $n$.
+!bridge | From $X_{n-1}$ over the bridge to $X_n$.
+? Go up, then down | The good property is carried over the bridge.
+- **Up.** The bridge space is smooth (Tikhomirov). So the space $X_{n-1,n}$ of ordered lists above it inherits the Gorenstein property from $X_{n-1}$.
+? Pulling back is harmless | Good properties survive if we only add parameters.
+- **Down.** The map $X_{n-1,n}\to X_n$ forgets the smaller collision. For different points nothing is forgotten, since the removed point $P_n$ is known. Only above rich collisions many choices become one point. One has to show that no information about functions is lost.
+? This is the dangerous step | When several points become one, a corner may arise.
+For the step down three things are needed.
+? A checklist | The first one is easy, the second one is known by induction, the third one is the core of the paper.
+:: Lemma 10 (Small fibres) | paper: Proposition 3.5.3 | status: outline
+? How many choices are there? | The set of choices is a projective space of some dimension $d$.
+If the choices of the smaller collision form a space of dimension $d$ at a point where $r$ of the $n$ points have collided, then $r\geq\tbinom{d+2}2$.
+? Rich collisions need many points | For $d=1$ at least 3 points, for $d=2$ at least 6 points.
+::
+:: Proof (idea) | status: outline
+? The worst case is a shape | Then one can count corners.
+The dimension $d$ is largest at the special collisions $I_\mu$. There the smaller collisions correspond to removing a box from a corner of $\mu$ (and mixtures of corners). With $s$ corners $d=s-1$. A shape with $s$ corners has at least $1+2+\cdots+s=\tbinom{s+1}2$ boxes.
+? The staircase | It is the smallest shape with $s$ corners.
+::
+!corners | Shapes with many corners need many boxes.
+? Compare boxes and corners | The staircase is best possible.
+The second thing: away from the locus where all $y$-coordinates are equal, the points can be divided into two groups that are far apart. There the statement follows from smaller $n$. The third thing is what remains: near the points with $y_1=\cdots=y_n$. There one needs to know that the coordinates $y_1,\dots,y_n$ are *independent* on $X_n$ in a strong sense:
+? Divide and conquer | Collisions at different places do not influence each other.
+:: Theorem 11 (The crucial independence) | paper: Proposition 3.8.1 and Corollary 3.8.2
+? A statement of pure algebra | No geometry is left in it.
+Let $J$ be the set of all sums of products of a polynomial and an alternating polynomial, and let $J^d$ be the set of all sums of products of $d$ elements of $J$. Then $J^d$ is a *free module* over the polynomials in $y_1,\dots,y_n$.
+? Free module | There are basis elements such that each element of $J^d$ is a combination of them in exactly one way, with polynomials in the $y_i$ as coefficients. | A module is like a space of vectors in which one may multiply by polynomials instead of numbers.
+::
+Why $J$? The space $X_n$ arises from the space of all lists of $n$ points by *blowing up* $J$: each collision is replaced by all possible values of the ratios of alternating polynomials. So the $J^d$ contain everything about $X_n$. If Theorem 11 is granted, a general criterion about functions with small fibres (Lemma 3.8.5 in the paper) finishes the step down for $n\gt3$. For $n\leq3$ one checks $n!$ by hand.
+? Ratios remember directions | For two points the alternating polynomials are combinations of $x_1-x_2$ and $y_1-y_2$. Their ratio is the slope of the line.
+
+# 6. Polygraphs | A simple object with a deep property
+? Points that sit on points | To prove Theorem 11 Haiman invented a new object.
+Take $n$ points $P_1,\dots,P_n$ in the plane and $l$ further points $Q_1,\dots,Q_l$. The only rule is: each $Q_i$ must lie on one of the $P_j$. All such configurations together form the **polygraph** $Z(n,l)$.
+? A choice for each $Q_i$ | Function $f$ says on which point $P_{f(i)}$ the point $Q_i$ sits.
+!sit | Each point Q sits on one of the points P.
+? $n^l$ pieces | Each choice is a flat piece. Where two points $P$ coincide, pieces meet.
+For each of the $n^l$ choices $f$ there is one flat piece $W_f$. The $P_j$ can be moved freely, and the $Q_i$ follow. Let $R(n,l)$ be the ring of polynomial functions on $Z(n,l)$. We write $(x_j,y_j)$ for the coordinates of $P_j$ and $(a_i,b_i)$ for those of $Q_i$.
+? Functions on many sheets | A function on $Z(n,l)$ is a list of $n^l$ polynomials in the $x_j,y_j$ that fit together where the sheets meet.
+:: Theorem 12 (Polygraph theorem) | paper: Theorem 3
+? The heart of the paper | About 30 of its 60 pages are devoted to it.
+$R(n,l)$ is a free module over the polynomials in $y_1,\dots,y_n$, for all $n$ and $l$.
+? Free in one half of the variables | It is not free over the polynomials in all $x_j$ and $y_j$. For $n=2$, $l=1$ two pieces of dimension 4 meet in a set of dimension 2, and that is too small.
+::
+:: Proof of Theorem 11 from Theorem 12 | paper: Section 4.11 | status: full
+? Choose the number of points $Q$ cleverly | For $J$ itself take $l=n$.
+We explain $d=1$. Let $l=n$. The renamings of $Q_1,\dots,Q_n$ act on $R(n,n)$. Let $R'$ be the part of all functions that change their sign when two $Q$’s are exchanged. By averaging with signs, $R(n,n)$ splits into $R'$ and a rest, so $R'$ is free as well (for graded modules a direct part of a free one is free).
+? Half of a free module | “Graded” means sorted by degree. That is important here.
+Let $p$ be in $R'$. If $f(i)=f(j)$ for two different $i,j$, then $Q_i=Q_j$ on the piece $W_f$. Exchanging them changes nothing, but also the sign of $p$. So $p=0$ on $W_f$. The remaining pieces belong to the $n!$ permutations $f$, and the renamings of the $Q$’s move them into each other. So $p$ is known if we know it on the single piece where $Q_i=P_i$ for all $i$.
+? One piece is enough | The other values follow by symmetry.
+On this piece $p$ becomes a polynomial in the $x_j,y_j$. Which ones appear? A function in $R'$ is a sum of polynomials in $x,y$ times alternating polynomials in the $Q$’s. If we put $Q_i=P_i$, we get exactly the elements of $J$. So $R'$ and $J$ are the same as modules, and $J$ is free. For $J^d$ take $l=nd$, divide the $Q$’s into $d$ blocks of $n$ points, and do the same in each block.
+? Two sets of points become one | The $Q$’s are a second copy of the $P$’s that can be renamed separately.
+::
+
+# 7. The first case and the great induction | How the polygraph theorem is proved
+? One point $Q$ | This case can be done completely.
+:: Proposition 13 (One point $Q$) | paper: Section 4.2 | status: full
+? $l=1$ | One wandering point and $n$ places for it.
+$R(n,1)$ is free over the polynomials in $y_1,\dots,y_n$.
+? Example | For $n=2$ a basis over the $y$’s begins with the functions $1$ and $b_1-y_2$. In our computer check there were $2(d+1)$ basis elements of degree $d$ in the $x$’s and $a$.
+::
+:: Proof | status: full
+? Cut off one piece | The last sheet $Q=P_n$ against all others.
+Let $W$ be the piece $Q=P_n$, and let $Z'$ be the union of the other pieces. Functions on $Z'$ are $R(n-1,1)$ with the free extra variables $x_n,y_n$. The piece $W$ meets $Z'$ where $Q=P_n$ lies on one of $P_1,\dots,P_{n-1}$. This is again a polygraph $Z(n-1,1)$, with $P_n$ in the role of $Q$. (The equations also fit: after moving $Q$ to the origin, the pieces are given by $P_j=0$, and for such independent equations the ideal of a union is the product.)
+? The intersection is an old friend | That is why induction works.
+So a function on $Z(n,1)$ is a pair of a function $g$ on $W$ and a function $h$ on $Z'$ that agree on the intersection. In other words, $R(n,1)$ is the kernel of the map $(g,h)\mapsto g-h$ onto $R(n-1,1)$. Here $g$ comes from a free module and $h$ too, by induction. The target is free over the polynomials in $y_1,\dots,y_{n-1}$. On it $y_n$ acts like a further coordinate of $Q$. Over all $n$ variables it needs only one step of relations (“$y_n$ times a basis element equals …”). For graded modules this is enough: the kernel of a map from a free module onto such a target is free.
+? Hilbert’s syzygies | Relations between relations. After one step there is nothing more to say.
+::
+For general $n$ and $l$ this trick is not enough. Haiman uses a principle that reduces everything to the case in which at most two of the numbers $y_1,\dots,y_n$ are equal.
+? Ignore small sets | “Three equal” or “two pairs equal” needs two equations. Such sets are too small to matter.
+:: Lemma 14 (Two equal numbers are enough) | paper: Lemma 4.4.9 | status: full
+? A local test for a basis | The motor of the whole proof.
+Let $M$ be a module over the polynomials in $y_1,\dots,y_n$ in which no non-zero element becomes 0 by multiplying with a non-zero polynomial. Let $B$ be a subset of $M$. If $B$ is a basis near each point $(y_1,\dots,y_n)$ with at most one pair of equal coordinates, then $B$ is a basis of $M$.
+? Near a point | There we may also divide by polynomials that are not 0 at the point.
+::
+:: Proof | status: full
+? Look at the denominators | A fraction that is defined almost everywhere is a polynomial.
+Let $m$ be an element of $M$. Near each allowed point $m=\sum_bp_b\,b$ with fractions $p_b$. The fractions are uniquely determined, so they are the same for all allowed points. Suppose that $p_b$, in lowest terms, has a denominator that is not constant. The denominator is 0 on a set given by *one* equation. In lowest terms the fraction is not defined at most points of this set. But the forbidden points satisfy at least *two* independent equations. So the set contains allowed points at which $p_b$ is not defined, a contradiction. So all $p_b$ are polynomials.
+? One equation against two | In the plane, a curve cannot be hidden inside a few points.
+::
+If only $y_p=y_q$, then only the points $P_p$ and $P_q$ can meet. All other points play no role. So one needs to know the case $n=2$ very precisely. For it Haiman writes down an explicit basis for every $l$. (Our program confirmed the size of the basis for $n=2$, $l\leq3$ and for $n=3$, $l\leq2$ in low degrees.)
+? Everything is a story about two points | And two points can be understood completely.
+The basis for general $n$ is then built step by step. Let $Y_t$ be the part of $Z(n,l)$ in which $x_1=0$ and the point $P_1$ is not used by $Q_1,\dots,Q_t$.
+? A chain of growing parts | From $Y_l$ to $Y_0$ the condition gets weaker.
+!stages | The three stages of the induction.
+? A loop in $n$ and $l$ | It starts with one point $P$ or no point $Q$.
+:: Theorem 15 (The three stages) | paper: Theorem 4 and Section 4.10 | status: outline
+? The great induction | It proves more than Theorem 12: the basis is also a basis for a whole list of parts of the polygraph.
+Suppose the theorem is known for $(n-1,l)$ and for $(n,l-1)$. Then the functions on $Y_l$, then on $Y_{l-1},\dots,Y_0$, and finally on $Z(n,l)$ are free modules with suitable bases.
+? Why prove more? | In an induction a stronger statement can be easier, because you may also assume more.
+::
+:: Proof (stages) | status: outline
+? The first and the last stage are short | The middle one is hard work.
+**First stage.** On $Y_l$ the point $P_1$ is not used at all. Its coordinate $x_1$ is 0, and $y_1$ is free. So we have $Z(n-1,l)$ and one free variable.
+? Remove one point | The case $n-1$ is known.
+**Middle stage.** To go from $Y_t$ to $Y_{t-1}$, one adds the pieces with $x_1=0$ on which $Q_t$ sits on $P_1$, but $Q_1,\dots,Q_{t-1}$ do not. The functions that are 0 on $Y_t$ are compared with functions on a special arrangement with $Q_t$ as an extra point above $Z(n,l-1)$. A basis there is lifted: for each basis element below one takes the products with $1,b_t,b_t^2,\dots$, up to a power that depends on how many positions are allowed for $Q_t$. That both sides agree is checked where at most two $y$’s are equal.
+? Forget $Q_t$ and put it back | This is where most of the thirty pages go.
+**Last stage.** $Y_0$ is the part with $x_1=0$. Multiplication by $x_1$ never makes a non-zero function 0, since $x_1$ is not 0 on any whole piece. So the functions of degree $d$ in the $x$’s and $a$’s consist of $x_1$ times functions of degree $d-1$, and a part that corresponds to functions on $Y_0$. Both are free. Going up degree by degree we get a basis for all functions.
+? Like writing a number in decimal form | Split off the last digit, then treat the rest in the same way.
+::
+
+# 8. From n! to Macdonald | The last step
+? Recognise a family by three properties | Then show that the derivatives have these properties.
+Collect the pieces of $D_\mu$ in a symmetric polynomial: a piece of type $\lambda$ and degrees $r,s$ contributes $t^rq^s\,s_\lambda$. Call the sum $F_\mu$. We have to show $F_\mu=\widetilde H_\mu$.
+? Translate symmetry into polynomials | Frobenius found this dictionary around 1900.
+:: Fact 16 (Three properties are enough) | paper: Proposition 2.1.1 | status: quoted
+? A wanted poster | Only one family fits.
+$\widetilde H_\mu$ is the only symmetric polynomial with these properties.
+? Two about shapes, one about size | The operation “divide by $1-q$” is meant in the sense of symmetric functions: replace each power sum $p_k$ by $p_k/(1-q^k)$.
+1. If we multiply each $p_k$ by $1-q^k$, only Schur polynomials $s_\lambda$ with $\lambda\geq\mu$ appear.
+? Order of shapes | $\lambda\geq\mu$ means that the first rows of $\lambda$ together have at least as many boxes as those of $\mu$, for each number of rows.
+2. The same with $t$ instead of $q$ and the shape $\mu$ reflected at the diagonal.
+? Mirror symmetry | $x$ and $y$, $t$ and $q$, rows and columns are exchanged together.
+3. The coefficient of $s_n$, for the shape with one row, is 1.
+? Normalisation | It fixes the common factor.
+::
+:: Proof of Theorem 4 (idea) | paper: Section 3.9 | status: outline
+? Set all $y$ to 0 | The independence of the $y$’s is used a second time.
+The third property says that only constants are unchanged by all renamings, once. This is clear for $D_\mu$. For the first property look at $X_n$ near the point above $I_\mu$. Since the $y_i$ are independent there, setting $y_1=\cdots=y_n=0$ has a simple effect on $F_\mu$: it multiplies each $p_k$ by $1-q^k$, up to a factor that does not depend on $\lambda$. On the other hand, after setting $y=0$ we have only one set of variables. This case was known: the ring that is left is the cohomology ring of a *Springer fibre*, and only shapes $\lambda\geq\mu$ appear in it.
+? The one-variable case is classical | It was understood by Hotta, Springer, Garsia and Procesi.
+The second property follows by exchanging $x$ and $y$. So $F_\mu$ has all three properties, and $F_\mu=\widetilde H_\mu$. Hence the coefficients of $\widetilde K_{\lambda\mu}$ count pieces of $D_\mu$. They are not negative.
+? The problem is solved | All the geometry was needed to know that nothing collapses in the limit.
+::
+What is left to do? The proof tells us *what* the numbers count, but it gives no list. Haiman asks for a basis of $D_\mu$ that can be read off from pictures of numbered boxes. For $\widetilde H_\mu$ itself Haglund, Haiman and Loehr found in 2004 a formula with fillings of the shape. A simple rule of this kind for each single $\widetilde K_{\lambda\mu}$ is still not known in general.
+? Knowing that and knowing how | A proof of existence and a recipe are two different things. | Many methods of modern algebra began with a stubborn exercise like $n!$. If a question resists, there may be something new behind it.
