@@ -132,6 +132,57 @@
       el('p', null, ['Spotted a mistake? ', link('https://github.com/SimonRJ/SimonRJ.github.io/issues', null, ['Report it on GitHub']), ' · ', link('problems/register.csv', null, ['Progress register (CSV)']), ' · © ' + YEAR + ' Simon Watts'])
     ]);
   }
+  var VIEW_KEY = 'problem-view';
+  function savedView() { try { return localStorage.getItem(VIEW_KEY) || 'formal'; } catch (e) { return 'formal'; } }
+  function math(node) {
+    if (window.renderMathInElement) {
+      try {
+        window.renderMathInElement(node, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+      } catch (e) { /* leave the TeX source visible */ }
+    }
+    return node;
+  }
+  function statementBlock(p) {
+    var st = p.statement;
+    var box = el('section', { class: 'problem-box', 'aria-label': 'The problem' });
+    var head = el('div', { class: 'pb-head' }, [el('h2', { text: 'The problem' })]);
+    var seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'How to show the problem' });
+    var body = el('div', { class: 'pb-body' });
+    var views = [['formal', 'Full statement'], ['illustrated', 'Illustrated']];
+    var btns = views.map(function (v) {
+      var b = el('button', { type: 'button', text: v[1] });
+      b.addEventListener('click', function () { show(v[0]); try { localStorage.setItem(VIEW_KEY, v[0]); } catch (e) {} });
+      seg.appendChild(b);
+      return b;
+    });
+    head.appendChild(seg);
+    function show(which) {
+      btns.forEach(function (b, i) { b.setAttribute('aria-pressed', String(views[i][0] === which)); });
+      body.textContent = '';
+      if (which === 'illustrated') {
+        var il = st.illustrated;
+        var steps = el('ol', { class: 'steps' });
+        il.steps.forEach(function (s) { steps.appendChild(el('li', null, [el('b', { text: s.title }), el('span', { text: s.text })])); });
+        var fig = el('figure', { class: 'diagram' }, [el('div', { class: 'svg', role: 'img', 'aria-label': il.svg_alt, html: il.svg }), el('figcaption', { text: il.svg_alt })]);
+        body.appendChild(el('div', { class: 'illus panel' }, [
+          el('div', { class: 'illus-grid' }, [fig, steps]),
+          el('p', { class: 'big-q' }, [el('span', { text: 'The big question' }), il.question]),
+          el('p', { class: 'why', text: il.takeaway })
+        ]));
+      } else {
+        var f = st.formal;
+        var defs = el('div', { class: 'defs' }, f.definitions.map(function (d) { return el('p', { text: d }); }));
+        var src = el('p', { class: 'src' }, ['As stated in: ' + f.source + '. ', link(p.cite.original.url, null, ['Open the source'])]);
+        if (!f.checked) src.appendChild(el('span', { class: 'unsure', text: 'Not yet confirmed' }));
+        body.appendChild(el('div', { class: 'formal panel' }, [defs, el('div', { class: 'stmt', text: f.statement }), src]));
+      }
+      math(body);
+    }
+    show(savedView());
+    box.appendChild(head);
+    box.appendChild(body);
+    return box;
+  }
   function renderProblem(p, tab) {
     var idx = P.indexOf(p);
     var same = P.filter(function (x) { return x.set === p.set; });
@@ -177,6 +228,7 @@
       panel = el('div', { class: 'slots' }, p.slots.map(slotCard));
     }
     panel.classList.add('panel');
+    math(panel);
     var prev = P[(idx + P.length - 1) % P.length], next = P[(idx + 1) % P.length];
     main.textContent = '';
     [
@@ -189,6 +241,7 @@
         el('span', { class: 'strip-label', text: 'Where it sits among the ' + same.length + ' ' + setName(p) + ' problems' }),
         strip
       ]),
+      statementBlock(p),
       tabs, panel,
       el('nav', { class: 'pager', 'aria-label': 'Next and previous problems' }, [
         link('#' + prev.id.toLowerCase(), null, [el('span', { text: '← Previous' }), prev.id]),
