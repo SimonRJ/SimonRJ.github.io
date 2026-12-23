@@ -2,10 +2,12 @@
 """Build assets/problems.js, the data behind the home page.
 
 Reads problems/register.csv (status, titles, topics), problems/history.json
-(who posed and who solved each problem), problems/materials.json (the four
-research slots), problems/citations.json (how to cite the original
+(who posed and who solved each problem), problems/materials.json (the Lean proof
+and solution paper for the research area), problems/citations.json (how to cite the original
 conjecture and the solution) and problems/statements.json (the full
-statement and the illustrated version of each problem). Run it after editing any of them:
+statement of each problem and its solution). The one-minute videos in
+problems/videos/ (<id>-problem.mp4 and <id>-solution.mp4, each with a .jpg poster) are
+picked up automatically. Run it after editing any of them:
 
     python3 research/tools/build_site.py
 """
@@ -19,6 +21,7 @@ HISTORY = ROOT / "problems" / "history.json"
 MATERIALS = ROOT / "problems" / "materials.json"
 CITATIONS = ROOT / "problems" / "citations.json"
 STATEMENTS = ROOT / "problems" / "statements.json"
+VIDEOS = ROOT / "problems" / "videos"
 OUT = ROOT / "assets" / "problems.js"
 
 STATUS = {
@@ -54,10 +57,6 @@ def main():
         m = materials.get(pid, {})
         solved = key not in ("open", "partial")
         slots = [
-            slot("video", m.get("video"), {
-                "title": "Short explainer film", "meta": "Silent film · about 30 sec", "href": page + "#film"}),
-            slot("interactive", m.get("interactive"), {
-                "title": "Try an example", "meta": "Worked example on the problem page", "href": page + "#example"}),
             slot("lean", m.get("lean"), {
                 "title": "No Lean proof yet", "meta": "A formal proof is planned for this problem",
                 "href": "", "state": "planned"}),
@@ -67,14 +66,26 @@ def main():
         ]
         if row["Lean 4 status in this project"] != "Planned" and not m.get("lean"):
             # A Lean project recorded in the register but not yet in materials.json.
-            slots[2] = slot("lean", {"title": "Lean 4 formalisation", "meta": row["Lean 4 status in this project"],
+            slots[0] = slot("lean", {"title": "Lean 4 formalisation", "meta": row["Lean 4 status in this project"],
                                      "href": row["Proof repository"] or page + "#proof", "state": "available"}, {})
         if solved and not m.get("paper"):
             raise SystemExit(pid + " is marked solved but has no paper in problems/materials.json")
+        # The research area shows only what exists: a Lean proof and a solution paper.
+        slots = [s for s in slots if s.get("href")]
         cite = citations[pid]
         if solved and not cite.get("solution"):
             raise SystemExit(pid + " is marked solved but has no solution citation in problems/citations.json")
         h = history[pid]
+        st = statements[pid]
+        statement = {"formal": st["formal"]}
+        if st.get("solution"):
+            statement["solution"] = {"formal": st["solution"]["formal"]}
+        videos = {}
+        for kind in ("problem", "solution"):
+            name = pid.lower() + "-" + kind
+            if (VIDEOS / (name + ".mp4")).exists():
+                videos[kind] = {"src": "problems/videos/" + name + ".mp4",
+                                "poster": "problems/videos/" + name + ".jpg"}
         problems.append({
             "id": pid,
             "set": "opac" if pid.startswith("OPAC") else "stanley",
@@ -90,7 +101,8 @@ def main():
             "original": row["Original question"],
             "history": h,
             "slots": slots,
-            "statement": statements[pid],
+            "statement": statement,
+            "videos": videos,
             "cite": {
                 "original": cite["original"],
                 "solutions": [cite[k] for k in ("solution", "solution2") if cite.get(k)],
