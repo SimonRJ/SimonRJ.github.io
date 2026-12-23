@@ -115,7 +115,7 @@ window.bindStudy=(P,body,mark)=>{
  mark(body,'front');notes.front=describe('Paper',P.heading,P.lead,P.outcome);
  // Reviewed notes are keyed by the paper's own numbering. Containers become
  // regions too, so a second tap zooms out to the statement, proof or section.
- const label=n=>n?.textContent.replace(/\s+/g,' ').match(/(?:Theorem|Lemma|Proposition|Corollary|Remark|Example|Definition|Conjecture|Observation|Problem|Question) [A-D\d]+(?:\.\d+)?/)?.[0];
+ const label=n=>n?.textContent.replace(/\s+/g,' ').match(/(?:Theorem|Lemma|Proposition|Corollary|Remark|Example|Definition|Conjecture|Observation|Problem|Question|Claim|Fact|Notation|Construction) [A-D\d]+(?:\.\d+)?/)?.[0];
  const secKey=n=>{const m=n.id.replace(/^src-/,'').match(/^([SA])(\d+)(?:\.SS(\d+))?$/);
   if(!m)return '';
   const top=m[1]==='A'?String.fromCharCode(64+Number(m[2])):m[2];
