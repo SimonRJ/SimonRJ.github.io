@@ -6,7 +6,7 @@ GitHub Pages serves the root of main. There is no build step. To test the media 
 
 ## Research programme
 
-There are 38 OPAC problems, 25 questions from Richard Stanley’s list, and a growing set of other problems (Other-01 and Other-02 so far, both about Miura-ori flip graphs). Each problem page shows its full statement, a one-minute video, who posed and solved it, the Lean proof and solution paper where they exist, and how to cite it. Every paper link goes to the paper’s own host: arXiv, Zenodo, a journal or the author’s page.
+There are 38 OPAC problems, 25 questions from Richard Stanley’s list, and a growing set of other problems (Other-01 and Other-02 so far, both about Miura-ori flip graphs, each with a Lean 4 check in its own repository). Each problem page shows its full statement, a one-minute video, who posed and solved it, the Lean proof and solution paper where they exist, and how to cite it. Every paper link goes to the paper’s own host: arXiv, Zenodo, a journal or the author’s page.
 
 The [research folders](research/README.md) give every problem its own working folder: `research/opac/opac-001/` to `opac-038/` and `research/stanley/stanley-01/` to `stanley-25/`. Each folder has a status card, plus a `project/` folder once work exists.
 
@@ -39,7 +39,7 @@ The home page, titled OPAC and Stanley Problems, lists every problem in three se
 
 The home page reads `assets/problems.js`, which `python3 research/tools/build_site.py` builds from five files:
 
-* [register.csv](problems/register.csv) for status, titles, topics and Lean status.
+* [register.csv](problems/register.csv) for status, titles, topics and Lean status. A Lean status containing the word “conditional” shows its Lean tile but not the “Lean 4 proof” badge, because the proof rests on stated hypotheses.
 * [history.json](problems/history.json) for who posed and solved each problem. Set `checked` to false when a name or year is not confirmed by a first source; the page then shows “Not yet confirmed”.
 * [materials.json](problems/materials.json) for the Lean proof, solution paper and explained paper (`explained`, pointing to `read/<id>.html`) in the Research tab. A problem marked solved must have a `paper` entry, or the script stops.
 * [citations.json](problems/citations.json) for the Cite tab: a plain reference and a BibTeX entry for the original conjecture and for each solution paper. Set `checked` to false when the details were not read on an authoritative page; the page then shows “Not yet confirmed”. A problem marked solved must have a `solution` entry.

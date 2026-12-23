@@ -102,7 +102,9 @@ def main():
             "label": label,
             "explain": row["Status explanation"],
             "reviewed": row["Review date"],
-            "lean": row["Lean 4 status in this project"] != "Planned",
+            # A conditional formalisation gets its Lean tile but not the "Lean 4 proof" badge.
+            "lean": row["Lean 4 status in this project"] != "Planned"
+                    and "conditional" not in row["Lean 4 status in this project"].lower(),
             "page": page,
             "original": row["Original question"],
             "history": h,

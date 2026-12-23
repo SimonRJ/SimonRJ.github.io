@@ -9,17 +9,24 @@
 | Mathematical status | Solved (reviewed 19 December 2026) |
 | Year posed (earliest) | 2026-06 |
 | Year solved/disproved | 2026-08 (preprint) |
-| Lean 4 in this project | Planned |
+| Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/#other-01) · [Film](https://simonrj.github.io/problems/videos/other-01-problem.mp4) |
 | Original question | [arXiv 2606.22614](https://arxiv.org/abs/2606.22614) |
 | Preprint | [doi:10.5281/zenodo.22019186](https://doi.org/10.5281/zenodo.22019186) |
+| Proof repository | [github.com/SimonRJ/other-01](https://github.com/SimonRJ/other-01) |
 
 ## Status
 
-Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The solution is currently preprint/manuscript only, not journal-published.
+Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The result is also verified in Lean 4 in this project, in Gupta’s height-function model. The solution is currently preprint/manuscript only, not journal-published.
 
 Sources: [doi:10.5281/zenodo.22019186](https://doi.org/10.5281/zenodo.22019186) · [arXiv 2606.22614](https://arxiv.org/abs/2606.22614)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+Lean 4 verification of Watts’s paper: Gupta’s slowest-chain conjecture and the exact diameter (r/12)(3s² + r² − 4 + 3ε) of the m × n Miura-ori flip graph, in Gupta’s height-function model. Gupta’s distance formula and the isoperimetric bound are proved too, so no outside result is assumed; the link from crease patterns to height functions is not formalised.
+
+- **Contents:** Lean 4 project (10 modules, about 2,100 lines, Lean 4.19.0 and Mathlib v4.19.0), README, axiom check, checksums
+- **Source:** Written with AI assistance, 20 December 2026
+- **Separate repository:** [github.com/SimonRJ/other-01](https://github.com/SimonRJ/other-01)
+- **Website materials:** [https://simonrj.github.io/#other-01](https://simonrj.github.io/#other-01)
+- **Automatic check:** Clean `lake build` and axiom check run 20 December 2026: no `sorry` or `admit`, and the main theorems depend only on propext, Classical.choice and Quot.sound.

@@ -4673,9 +4673,9 @@ window.PROBLEMS = [
 "topic": "Origami & flip graphs",
 "status": "solved",
 "label": "Solved",
-"explain": "Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The solution is currently preprint/manuscript only, not journal-published.",
+"explain": "Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The result is also verified in Lean 4 in this project, in Gupta’s height-function model. The solution is currently preprint/manuscript only, not journal-published.",
 "reviewed": "2026-12-19",
-"lean": false,
+"lean": true,
 "page": "#other-01",
 "original": "https://arxiv.org/abs/2606.22614",
 "history": {
@@ -4687,6 +4687,14 @@ window.PROBLEMS = [
 "note": "Gupta posed the slowest-chain conjecture in version 2 of arXiv:2606.22614 (2026). Watts’s proof is a Zenodo preprint of 20 August 2026; Gupta’s version 3 (13 November 2026) credits it."
 },
 "slots": [
+{
+"title": "Theorems 1.1 and 1.2 in Lean 4",
+"meta": "10 modules · axiom check · Gupta’s height-function model",
+"href": "https://github.com/SimonRJ/other-01",
+"state": "available",
+"kind": "lean",
+"also": []
+},
 {
 "title": "The slowest-chain conjecture and the exact diameter of rectangular Miura-ori flip graphs",
 "meta": "Simon Watts · Zenodo preprint · 9 pages",
@@ -4771,7 +4779,7 @@ window.PROBLEMS = [
 "topic": "Origami & flip graphs",
 "status": "solved",
 "label": "Solved",
-"explain": "Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. The solution is currently preprint/manuscript only, not journal-published.",
+"explain": "Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. A Lean 4 check in this project verifies the paper’s argument, taking Gupta’s results and two computed tables as stated hypotheses. The solution is currently preprint/manuscript only, not journal-published.",
 "reviewed": "2026-12-19",
 "lean": false,
 "page": "#other-02",
@@ -4785,6 +4793,14 @@ window.PROBLEMS = [
 "note": "Gupta’s remainder degree conjecture (Conjecture 7.2 of arXiv:2607.05567v2, July 2026) was open from 8 flips on. Watts’s proof is a Zenodo preprint of 18 August 2026; Gupta’s version 3 (26 August 2026) also proves the 8-flip case and thanks Watts for an independent proof."
 },
 "slots": [
+{
+"title": "Theorem 1.1 in Lean 4, from stated inputs",
+"meta": "3 modules · Gupta’s results and two tables taken as hypotheses",
+"href": "https://github.com/SimonRJ/other-02",
+"state": "available",
+"kind": "lean",
+"also": []
+},
 {
 "title": "The degree-eight case of the Miura-ori flip-graph degree bound",
 "meta": "Simon Watts · Zenodo preprint · 8 pages",

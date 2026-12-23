@@ -85,8 +85,8 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 
 | Problem | Question | Subject | Status | Lean 4 | Work |
 | --- | --- | --- | --- | --- | --- |
-| [Other-01](other/other-01/) | How far apart can two Miura-ori folds be? | Origami & flip graphs | Solved | Planned |  |
-| [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Planned |  |
+| [Other-01](other/other-01/) | How far apart can two Miura-ori folds be? | Origami & flip graphs | Solved | Published Lean formalisation | [Separate repository](https://github.com/SimonRJ/other-01) |
+| [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Published conditional Lean formalisation | [Separate repository](https://github.com/SimonRJ/other-02) |
 
 ## Folder layout
 
