@@ -9,7 +9,7 @@
   var TABS = [['research', 'Research'], ['cite', 'Cite']];
   var STATE_LABEL = { available: 'Available', planned: 'Planned', progress: 'In progress', none: 'Not solved yet', announced: 'Announced', proposed: 'Proposed' };
   var SLOT_NAME = { video: 'Explainer video', interactive: 'Interactive explainer', lean: 'Lean proof', paper: 'Solution paper', explained: 'Explained paper' };
-  var CTA = { video: 'Watch', interactive: 'Open the explainer', lean: 'View the proof', paper: 'Read the paper', explained: 'Read it explained' };
+  var CTA = { video: 'Watch', interactive: 'Open the explainer', lean: 'Watch it being built', paper: 'Read the paper', explained: 'Read it explained' };
   var ICON = {
     video: '<circle cx="32" cy="32" r="22"/><path d="M27 22v20l16-10z" fill="currentColor"/>',
     interactive: '<rect x="10" y="12" width="44" height="32" rx="4"/><path d="M30 30l14 6-6 2-2 6z" fill="currentColor"/><path d="M24 52h16"/>',
@@ -63,7 +63,10 @@
     tree.textContent = '';
     var q = query.trim().toLowerCase();
     var shown = 0, closed = closedSets();
-    tree.appendChild(link('#', { class: 'navlink', 'aria-current': current ? null : 'page' }, [el('span', { class: 't', text: 'All problems' })]));
+    var hv = location.hash.replace(/^#/, '');
+    tree.appendChild(link('#', { class: 'navlink', 'aria-current': !current && hv !== 'problems' ? 'page' : null }, [el('span', { class: 't', text: 'Welcome: how this site works' })]));
+    tree.appendChild(link('#problems', { class: 'navlink', 'aria-current': !current && hv === 'problems' ? 'page' : null }, [el('span', { class: 't', text: 'All problems' })]));
+    tree.appendChild(link('lean/', { class: 'navlink' }, [el('span', { class: 't', text: 'Lean proofs, built step by step' })]));
     SETS.forEach(function (c) {
       var items = P.filter(function (p) {
         return p.set === c[0] && (!q || (p.id + ' ' + p.title + ' ' + p.topic + ' ' + p.history.posed_by + ' ' + (p.history.solved_by || '')).toLowerCase().indexOf(q) >= 0);
@@ -264,7 +267,7 @@
     var prev = P[(idx + P.length - 1) % P.length], next = P[(idx + 1) % P.length];
     main.textContent = '';
     [
-      el('div', { class: 'crumbs' }, [link('#', null, ['All problems']), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
+      el('div', { class: 'crumbs' }, [link('#problems', null, ['All problems']), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
       el('section', { class: 'hero' }, [
         el('span', { class: 'ghost', 'aria-hidden': 'true', text: p.num }),
         badges,
@@ -313,9 +316,15 @@
       var tab = TABS.some(function (t) { return t[0] === parts[1]; }) ? parts[1] : 'research';
       renderProblem(p, tab);
       window.scrollTo(0, 0);
+    } else if (parts[0] === 'problems' || !window.renderWelcome) {
+      if (window.leaveWelcome) window.leaveWelcome();
+      renderHome();
+    } else if (parts[0] === '' || parts[0] === 'guide' || parts[0] === 'welcome') {
+      window.renderWelcome(main, siteFooter());
     } else {
       renderHome();
     }
+    if (p && window.leaveWelcome) window.leaveWelcome();
     renderTree(p || null);
   }
   window.addEventListener('hashchange', route);

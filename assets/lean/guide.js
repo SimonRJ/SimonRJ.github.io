@@ -1,0 +1,359 @@
+// Plain-words guide for the Lean viewer: a glossary of Lean words and
+// symbols, and a short tour of the main theorem of each project.
+// The Lean code itself is never stored here: the viewer quotes the files.
+(function () {
+  'use strict';
+
+  // ---------- Glossary ----------
+  // kind: tactic (a proof step), word (part of Lean's language), symbol, axiom.
+  var G = {};
+  function add(kind, words, text) { words.split(' ').forEach(function (w) { G[w] = { kind: kind, text: text, word: w }; }); }
+
+  // Proof steps (tactics)
+  add('tactic', 'intro intros rintro', 'Takes the next “for every …” or “if …” from the goal and gives it a name, like saying “let x be any number” or “suppose h is true”.');
+  add('tactic', 'exact', 'Finishes the goal by handing Lean something that is exactly what the goal asks for.');
+  add('tactic', 'apply', 'Uses a known result whose conclusion matches the goal. What is left to show is that result’s assumptions.');
+  add('tactic', 'refine', 'Like <code>exact</code>, but leaves holes marked <code>?_</code> to be filled in by the next steps.');
+  add('tactic', 'rw rewrite nth_rewrite rwa', 'Rewrites: uses an equation <code>a = b</code> to replace <code>a</code> by <code>b</code> in the goal, like substituting in algebra.');
+  add('tactic', 'simp simp_all dsimp', 'Simplifies: Lean tries a big list of known tidy-up facts (like <code>x + 0 = x</code>) over and over.');
+  add('tactic', 'simpa', 'Simplifies both the goal and a fact, then checks they match.');
+  add('tactic', 'omega', 'Solves puzzles about whole numbers with +, −, ≤ and constants automatically, like an expert at linear arithmetic.');
+  add('tactic', 'linarith nlinarith', 'Proves an inequality by adding up the inequalities it already knows, with the right multiples.');
+  add('tactic', 'positivity', 'Proves that something is positive or at least zero, by looking at how it is built.');
+  add('tactic', 'ring ring_nf', 'Proves two algebra expressions are equal by expanding and collecting terms, the way you would by hand.');
+  add('tactic', 'field_simp', 'Clears fractions so that <code>ring</code> or <code>linarith</code> can finish.');
+  add('tactic', 'linear_combination', 'Proves an equation by adding known equations with chosen multiples.');
+  add('tactic', 'norm_num', 'Does exact arithmetic with actual numbers, like checking <code>2 + 2 = 4</code> or <code>7 &lt; 10</code>.');
+  add('tactic', 'decide', 'Asks Lean to check a finite statement by working it all out. <code>decide +kernel</code> makes Lean’s small trusted core do the whole calculation itself.');
+  add('tactic', 'native_decide', 'Checks by running compiled code. It is fast but trusts the compiler, so careful projects avoid it.');
+  add('tactic', 'constructor', 'Splits a goal like “A and B” (or “A if and only if B”) into separate goals.');
+  add('tactic', 'cases rcases obtain', 'Opens up a fact to use its pieces, for example turning “there is an x with P x” into an actual x and a proof of P x.');
+  add('tactic', 'induction', 'Proof by induction: prove the first case, then show each case follows from the one before.');
+  add('tactic', 'have', 'Proves a smaller fact on the way and gives it a name to use later.');
+  add('tactic', 'show change', 'Restates the goal in an equivalent form that is easier to read or use.');
+  add('tactic', 'calc', 'A chain of steps <code>a = b = c ≤ d</code>, each with its own reason, like a worked calculation.');
+  add('tactic', 'unfold delta', 'Replaces a defined word by its definition.');
+  add('tactic', 'by_contra by_contradiction exfalso absurd contradiction', 'Proof by contradiction: assume the opposite and show it leads to something impossible.');
+  add('tactic', 'by_cases split_ifs', 'Splits into cases, for example “when the condition holds” and “when it does not”.');
+  add('tactic', 'use exists', 'Proves “there exists …” by naming the thing that works.');
+  add('tactic', 'rfl', 'Both sides are the same once everything is worked out, so they are equal.');
+  add('tactic', 'exact_mod_cast push_cast norm_cast', 'Deals with moving between number systems, such as a whole number viewed as a real number.');
+  add('tactic', 'ext funext', 'Two things are equal if they agree at every point: this step reduces the goal to checking each point.');
+  add('tactic', 'congr gcongr', 'Reduces a goal about two similar-looking expressions to goals about their differing parts.');
+  add('tactic', 'interval_cases fin_cases', 'Checks every value in a small range one by one.');
+  add('tactic', 'subst', 'Replaces a variable everywhere by the value it is known to equal.');
+  add('tactic', 'trivial tauto aesop', 'Lets Lean search for a short proof by itself.');
+  add('tactic', 'left right', 'To prove “A or B”, choose which side to prove.');
+  add('tactic', 'specialize', 'Uses a “for every x” fact at one particular x.');
+  add('tactic', 'set', 'Gives a long expression a short name.');
+  add('tactic', 'convert', 'Uses a fact that is almost the goal, leaving the small differences as new goals.');
+  add('tactic', 'choose', 'Turns “for every x there is a y” into a function picking a y for each x.');
+  add('tactic', 'filter_upwards', 'Combines several “eventually true” facts about large numbers.');
+  add('tactic', 'sorry', 'A placeholder meaning “proof missing”. Lean accepts the file but warns loudly, and the axiom check shows <code>sorryAx</code>. A finished proof has none.');
+
+  // Parts of the language
+  add('word', 'theorem lemma', 'Starts a result: its name, what it claims (after the colon) and its proof (after <code>:=</code>). Lean will not accept it unless every step checks.');
+  add('word', 'def', 'Defines a new word, such as a function or a number, so later statements can use it.');
+  add('word', 'abbrev', 'A short name for something already defined.');
+  add('word', 'structure', 'A record made of named fields, like a form with boxes to fill in.');
+  add('word', 'inductive', 'Defines a new kind of object by listing all the ways to build one.');
+  add('word', 'class instance', 'Lets Lean find standard facts automatically, for example that whole numbers can be added.');
+  add('word', 'namespace', 'Puts the names that follow into a family, so <code>foo</code> inside <code>namespace Bar</code> is really <code>Bar.foo</code>.');
+  add('word', 'section end', 'Opens or closes a section or namespace.');
+  add('word', 'open', 'Lets the file use short names from a family instead of long full names.');
+  add('word', 'variable', 'Declares names (like <code>n : ℕ</code>) that every result below may use.');
+  add('word', 'import', 'Loads another file, so its definitions and results can be used here.');
+  add('word', 'module public @[expose]', 'Part of Lean’s newer module system. It says which definitions other files may see. It does not change any mathematics.');
+  add('word', 'private protected', 'Controls where a name can be used. It does not change the mathematics.');
+  add('word', 'noncomputable', 'This definition describes a mathematical object that a computer cannot simply calculate, such as a real number given by a limit.');
+  add('word', 'by', 'Starts a proof written as a list of steps (tactics). Each step changes the goal until nothing is left.');
+  add('word', 'fun λ ↦ =>', 'Makes a function: <code>fun x ↦ x + 1</code> is “the function sending x to x + 1”.');
+  add('word', 'let', 'Gives a value a name for the next part of the expression.');
+  add('word', 'match with |', 'Looks at which shape something has and does a different thing in each case.');
+  add('word', 'if then else', 'A choice: one value when the condition is true, another when it is false.');
+  add('word', 'where', 'Adds helper definitions after the main one.');
+  add('word', 'example', 'A result with no name, often a quick test.');
+  add('word', 'set_option', 'Changes a setting, for example giving Lean more time (<code>maxHeartbeats</code>) for a big calculation. It never changes what is true.');
+  add('word', '#print', '<code>#print axioms X</code> asks Lean which basic assumptions result X depends on.');
+  add('word', '#check', 'Shows the exact statement of a result.');
+  add('word', '#eval', 'Runs a calculation and shows the answer.');
+  add('word', 'Prop', 'The type of statements: things that can be true or false and can have proofs.');
+  add('word', 'Type Sort', 'The type of types, such as the type of whole numbers.');
+  add('word', 'ℕ Nat', 'The natural numbers 0, 1, 2, 3, … (Lean starts at 0).');
+  add('word', 'ℤ Int', 'The integers …, −2, −1, 0, 1, 2, …');
+  add('word', 'ℚ Rat', 'The rational numbers (fractions).');
+  add('word', 'ℝ Real', 'The real numbers.');
+  add('word', 'ℂ Complex', 'The complex numbers.');
+  add('word', 'Fin', '<code>Fin n</code> is the set {0, 1, …, n − 1}: a list of n labels.');
+  add('word', 'Finset', 'A finite set. <code>Finset.range n</code> is {0, 1, …, n − 1}.');
+  add('word', 'List', 'A list of things in order, like [3, 1, 2].');
+  add('word', 'Antitone', 'Never goes up: each value is at least the next one.');
+  add('word', 'Polynomial MvPolynomial', 'Polynomials in one variable, or in several variables.');
+
+  // Symbols
+  add('symbol', '∀', '“For every”. <code>∀ x, P x</code> means P holds for every x.');
+  add('symbol', '∃', '“There exists”. <code>∃ x, P x</code> means some x makes P true.');
+  add('symbol', '→', '“Implies”, or a function from one type to another.');
+  add('symbol', '↔', '“If and only if”: both directions are true.');
+  add('symbol', '¬', '“Not”.');
+  add('symbol', '∧', '“And”.');
+  add('symbol', '∨', '“Or”.');
+  add('symbol', '≠', '“Is not equal to”.');
+  add('symbol', '≤ ≥', '“At most” and “at least”.');
+  add('symbol', '∈ ∉', '“Is in” and “is not in” a set or list.');
+  add('symbol', '⊆', '“Is contained in”.');
+  add('symbol', '∑', 'Sum: add up the values.');
+  add('symbol', '∏', 'Product: multiply the values.');
+  add('symbol', '⟨ ⟩', 'Angle brackets bundle pieces together, such as an object and a proof about it.');
+  add('symbol', ':=', '“Is defined as” or “is proved by”. What comes after is the definition or the proof.');
+  add('symbol', ':', '“Has type”. <code>n : ℕ</code> says n is a natural number; <code>h : P</code> says h is a proof of P.');
+  add('symbol', '⊢', 'In Lean’s goal view: the thing still to be proved. Above it are the facts you may use.');
+  add('symbol', '←', 'In <code>rw [← h]</code>: use the equation h backwards, right to left.');
+  add('symbol', '·', 'A bullet point in a proof: the start of one case.');
+  add('symbol', '?_', 'A hole in a proof, to be filled in by a later step.');
+  add('symbol', '⁻¹', 'The inverse, such as 1/x.');
+  add('symbol', '↑', 'Treat a number as living in a bigger number system.');
+  add('symbol', '∘', 'Composition: do one function, then another.');
+  add('symbol', '×', 'Pairs: <code>A × B</code> holds pairs (a, b).');
+  add('symbol', '%', 'Remainder after division.');
+  add('symbol', '∅', 'The empty set.');
+  add('symbol', '≃', 'A perfect matching between two sets (a bijection).');
+  add('symbol', '--', 'A comment for humans. Lean ignores the rest of the line.');
+  add('symbol', '/-', 'A longer comment for humans, ending with -/. Lean ignores it.');
+
+  // Axioms
+  add('axiom', 'propext', 'Standard axiom: two statements that imply each other are equal.');
+  add('axiom', 'Classical.choice', 'Standard axiom of choice: from “something exists” you may pick one.');
+  add('axiom', 'Quot.sound', 'Standard axiom about quotients (grouping things into classes).');
+  add('axiom', 'sorryAx', 'Appears only when a proof uses <code>sorry</code>, meaning a step is missing.');
+
+  // ---------- Tours ----------
+  // For each project: a plain lead sentence, the theorem the tour starts at,
+  // and notes for chosen declarations. Notes may split a declaration into
+  // parts with "at": the first line containing that text starts the part.
+  var T = {};
+
+  T['opac-005'] = {
+    lead: 'For every number of the form 5n + 4, the “crank polynomial” of its partitions can be divided by 1 + z + z² + z³ + z⁴ and the answer has no negative coefficients.',
+    start: 'opac005_fixed_bg_rank',
+    notes: {
+      opac005_fixed_bg_rank: { title: 'The main theorem, one BG-rank at a time', parts: [
+        { at: 'theorem', text: 'For every n and every BG-rank j, Lean is asked to prove a statement about the partitions of 5n + 4 with that BG-rank (a number measuring how a partition’s boxes alternate in colour, like a chessboard).' },
+        { at: '∃ H', text: 'The claim: there is a polynomial H (a <code>LaurentPolynomial</code>, which may also have negative powers of z) with two properties.' },
+        { at: 'fiveCyclotomic * H', text: '<code>fiveCyclotomic</code> is 1 + z + z² + z³ + z⁴. It times H equals the crank polynomial, so the division works exactly, and <code>IsNonnegLaurent H</code> says every coefficient of H is 0 or more.' },
+        { at: 'refine', text: 'The proof names H directly (<code>hPoly n j</code>, built earlier in the project), proves its coefficients are non-negative using <code>hCoeff_nonneg</code>, and then checks the multiplication coefficient by coefficient (<code>ext c</code>).' }
+      ] },
+      opac005_unrestricted: { title: 'All BG-ranks together', text: 'Adding up the answers for every BG-rank gives the statement for all partitions of 5n + 4 at once. The proof uses <code>choose</code> to pick an H for each rank, adds them, and checks each partition is counted once.' }
+    }
+  };
+
+  T['opac-006'] = {
+    lead: 'With 4k + 3 numbered chips on a number line, firing three at a time always ends in the same sorted arrangement, whatever order you fire in.',
+    start: 'opac006',
+    notes: {
+      opac006: { title: 'The main theorem', parts: [
+        { at: 'theorem opac006', text: '<code>S : MoveSeq k</code> is any legal sequence of moves with 4k + 3 chips. A move picks three chips at one site, sends the smallest one step left and the largest one step right, and leaves the middle one.' },
+        { at: '(hterm', text: '<code>hterm</code> is the assumption that the game has stopped: at the end (<code>S.pos S.T</code>) every site holds at most two chips, so no move is possible.' },
+        { at: '(∀ x, S.pos', text: 'First conclusion: every chip x ends at a fixed site, <code>finalSite k (groupIndex x)</code>, worked out from its label alone. So the ending never depends on the order of moves.' },
+        { at: '(∀ x y', text: 'Second conclusion: if x ≤ y then chip x ends at or to the left of chip y. That is what “sorted” means.' },
+        { at: 'S.T ≤', text: 'Third conclusion: the number of moves is at most a fixed total (the sum of the “odometer”, how often each site can fire). So the game always stops.' },
+        { at: 'opac006_of_sigmaZeroHypothesis', text: 'The proof combines a big result proved earlier in the project with two checks of one special case, one for the game and one for its mirror image.' }
+      ] }
+    }
+  };
+
+  T['opac-007'] = {
+    lead: 'With 4m numbered chips on a number line, firing four at a time (two left, two right) always ends in the same sorted arrangement.',
+    start: 'opac007',
+    notes: {
+      opac007: { title: 'The main theorem', parts: [
+        { at: 'theorem opac007', text: '<code>S</code> is any legal sequence of four-chip moves with 4m chips starting at the origin.' },
+        { at: '(hterm', text: 'The game has stopped: every site holds at most three chips, so no move of four is possible.' },
+        { at: '(∀ x, S.pos', text: 'Every chip x ends at <code>finalSite m (pairIndex x)</code>: chips 0 and 1 together, then 2 and 3, and so on, in order.' },
+        { at: '∀ x y', text: 'And smaller labels never end to the right of larger ones: the chips are sorted.' },
+        { at: 'refine', text: 'The proof: the first part is the lemma <code>pos_terminal_eq_finalSite</code>. For sortedness, rewrite both positions with that lemma and use that <code>finalSite</code> goes up as the pair index goes up.' }
+      ] }
+    }
+  };
+
+  T['opac-009'] = {
+    lead: 'A product of two-row Schur polynomials is an “extreme ray” of the two-row Schur cone exactly when its factors are nested (no two interlace).',
+    start: 'opac009',
+    notes: {
+      opac009: { title: 'The main theorem', parts: [
+        { at: 'theorem opac009', text: 'For a total size N ≥ 1 and a collection A of partitions with at most two parts whose sizes add to N…' },
+        { at: 'ExtremeRay N A ↔ Nested A', text: '…the product s_A lies on an edge of the cone (it cannot be split as a positive mix of other products) <b>if and only if</b> A is nested.' },
+        { at: 'rw', text: 'The proof rewrites the goal using White’s own formulation (proved just above) and then shows the two formulations agree.' }
+      ] },
+      opac009_whiteExtreme_iff_nested: { title: 'White’s formulation', text: 'The same result in White’s words. <code>constructor</code> splits the “if and only if” into two directions, each proved by a big result from earlier files.' }
+    }
+  };
+
+  T['opac-016'] = {
+    lead: 'Work in progress: Lean proves the OPAC-016 question <b>if</b> four big hypotheses are true. Those hypotheses are not proved yet.',
+    start: 'allTypesBlocks',
+    notes: {
+      allTypesBlocks: { title: 'A conditional theorem', parts: [
+        { at: 'theorem allTypesBlocks', text: 'This theorem’s conclusion, <code>Valley.Problem</code>, is the real OPAC-016 question. But it has assumptions in brackets that must be supplied.' },
+        { at: '(est', text: '<code>est</code>, <code>one</code>, <code>small</code> and <code>pieces</code> are the four hypotheses. Each is a large piece of mathematics that is still unproved. So this is “if these four are true, the answer is yes”, not a proof of the answer.' },
+        { at: 'apply', text: 'The proof applies an earlier result, <code>allTypes16</code>, and fills in its inputs from the hypotheses.' }
+      ] }
+    }
+  };
+
+  T['opac-021'] = {
+    lead: 'For any permutation, two lists of numbers built from it are conjugate partitions of n: one is the other flipped along its diagonal.',
+    start: 'opac021_localized_greene',
+    notes: {
+      opac021_localized_greene: { title: 'The main theorem', parts: [
+        { at: 'theorem', text: '<code>σ : Equiv.Perm (Fin n)</code> is any permutation (shuffle) of the numbers 0 to n − 1.' },
+        { at: 'Antitone (GreeneKleitman.lamStar', text: '<code>lamStar σ</code> and <code>muStar σ</code> are the “gains” of two scores built from σ. <code>Antitone</code> says each list never goes up, like the rows of a partition.' },
+        { at: '(∑ i ∈ Finset.range n', text: 'Each list adds up to n, and is zero from position n on. So each is a partition of n.' },
+        { at: 'IsConjugate', text: 'And the two partitions are conjugate: draw one as rows of boxes, flip it, and you get the other.' },
+        { at: 'GreeneKleitman.opac021 σ', text: 'The proof is one line: it uses the theorem proved in the OPAC-022 project, which this project depends on.' }
+      ] }
+    }
+  };
+
+  T['opac-022'] = {
+    lead: 'Lu’s generalised Greene–Kleitman theorem: two lists of “gains” built from a poset are always conjugate partitions of n.',
+    start: 'lu_theorem_2_1',
+    notes: {
+      lu_theorem_2_1: { title: 'Lu’s Theorem 2.1', parts: [
+        { at: 'theorem', text: '<code>D : GreeneData n</code> packs up a poset of size n with the extra data Lu’s theorem needs.' },
+        { at: 'Antitone D.lam', text: 'Both lists of gains never go up…' },
+        { at: '(∑ i ∈ Finset.range n, D.lam', text: '…each adds up to n and is zero from position n on…' },
+        { at: '(∀ q, D.mu q', text: '…and they are conjugate: entry q of one list counts how many entries of the other are bigger than q.' },
+        { at: 'opac022 D', text: 'Proved by <code>opac022</code>, the main theorem in <code>Trajectory.lean</code>.' }
+      ] },
+      opac021: { title: 'OPAC-021 as a special case', text: 'Lu’s Corollary 7.1 for permutations. <code>obtain</code> takes the six facts from <code>opac022</code> applied to data built from σ, and <code>exact</code> passes them on.' }
+    }
+  };
+
+  T['opac-034'] = {
+    lead: 'Banff quivers can always be recognised using only cuts at sources and sinks: the two definitions B and B′ describe the same quivers.',
+    start: 'banff_eq_banff\'',
+    notes: {
+      "banff_eq_banff'": { title: 'OPAC-034: B = B′', text: '<code>IsBanff W R ↔ IsBanff\' W R</code>: a quiver R is Banff in the original sense if and only if it is Banff using only source and sink covering pairs. The two directions are the two named lemmas inside ⟨ ⟩.' },
+      banff_subset_classP: { title: 'OPAC-035: every nonempty Banff quiver is in class P', text: 'Chains three inclusions together: Banff ⊆ Banff′ ⊆ P′ ⊆ P. <code>[Nonempty W]</code> says the quiver has at least one vertex.' },
+      "banff_subset_banff'": { title: 'The hard direction', text: 'Proved by going through every way a quiver can be shown to be Banff (<code>IsBanff.rec</code>), and showing each one also works with source and sink cuts only.' }
+    }
+  };
+
+  T['opac-035'] = {
+    lead: 'Every nonempty Banff quiver belongs to class P.',
+    start: 'opac035_banff_subset_classP',
+    notes: {
+      opac035_banff_subset_classP: { title: 'The main theorem', parts: [
+        { at: 'theorem', text: '<code>W</code> is the set of vertices, finite (<code>Fintype</code>) and not empty (<code>Nonempty</code>). R is a quiver on W.' },
+        { at: '(h : Banff.IsBanff', text: 'If R is a Banff quiver…' },
+        { at: 'Banff.IsClassP', text: '…then R is in class P.' },
+        { at: 'Banff.banff_subset_classP h', text: 'The proof is one line, using the theorem from the OPAC-034 project.' }
+      ] }
+    }
+  };
+
+  T['opac-038'] = {
+    lead: 'In the character table of the symmetric group, the sign row is not always the most negative row: other rows beat it in arbitrarily large sizes.',
+    start: 'disproof',
+    notes: {
+      disproof: { title: 'The disproof', text: 'Two claims joined by ∧: for every b there is a size n ≥ b where some row strictly beats the sign row (<code>Schur.Winning n</code>), and so “eventually the sign row is always the maximum” is false (<code>¬Reduction.EventualMaximum</code>). The proof uses estimates proved in hundreds of earlier files.' },
+      unbounded_irreducible: { title: 'The same result in standard words', text: 'For every b there is n ≥ b and an irreducible representation ρ of the symmetric group with real character such that more conjugacy classes have a negative character value than have a negative sign. Everything here is written with Mathlib’s own words, so a reader can check the statement means what it should.' }
+    }
+  };
+
+  T['stanley-05'] = {
+    lead: 'A counterexample: a complex Ω₃ that is 2-fold acyclic over every ring but cannot be cut into rank-two Boolean intervals.',
+    start: 'disproof',
+    notes: {
+      no_rank_two_partition: { title: 'No good partition exists', text: 'For every way P of cutting Ω₃ into pieces, P is not a partition into rank-two Boolean intervals. The proof gives each face a weight (<code>y</code>) and shows that no partition into such intervals can match the weights’ total.' },
+      disproof: { title: 'The answer to Stanley’s Problem 5', text: '<code>¬ Problem5 K</code>: the statement of Problem 5 (for k = 2) is false, over every commutative ring K. Assume it (<code>intro h</code>), apply it to Ω₃ to get a partition P, and contradict <code>no_rank_two_partition</code>.' }
+    }
+  };
+
+  T['stanley-06'] = {
+    lead: 'A counterexample: a Cohen–Macaulay complex with 16 vertices and 42 tetrahedra that cannot be partitioned.',
+    start: 'stanley06',
+    notes: {
+      stanley06: { title: 'The main theorem', text: 'There exists a complex Δ on 16 vertices that is pure, Cohen–Macaulay and <b>not</b> partitionable. The proof names it, <code>C3</code>, and gives the three facts proved in other files.' },
+      not_all_cohenMacaulay_partitionable: { title: 'Stanley’s conjecture is false', text: 'It is not true that every Cohen–Macaulay complex is partitionable. Assume it (<code>intro h</code>) and apply it to C3, which contradicts <code>C3_not_partitionable</code>.' }
+    }
+  };
+
+  T['stanley-20'] = {
+    lead: 'A counterexample to the Neggers–Stanley conjecture: a labelled poset with 10 elements whose descent polynomial does not have only real roots.',
+    start: 'counterexample',
+    notes: {
+      num_extensions: { title: 'Counting orderings', text: 'Stembridge’s poset has exactly 113 linear extensions. Lean checks this by listing them (<code>decide +kernel</code>).' },
+      W_eq: { title: 'The descent polynomial', text: 'Counting descents in those 113 orderings gives W = X² + 14X³ + 46X⁴ + 41X⁵ + 11X⁶ (the coefficients add up to 113).' },
+      lag_negative: { title: 'A test that fails', text: 'A test quantity <code>lag</code> must be at least 0 for every polynomial with only real roots. At −42/25 it is negative for W.' },
+      counterexample: { title: 'Not real-rooted', text: 'If W were real-rooted, <code>lag_nonneg</code> would say the test is ≥ 0, but <code>lag_negative</code> says it is &lt; 0. That is a contradiction.' },
+      disproof: { title: 'The answer to Stanley’s Problem 20', text: 'It is not true that every labelled poset has a real-rooted descent polynomial: the 10-element poset is the exception.' }
+    }
+  };
+
+  T['stanley-22'] = {
+    lead: 'A counterexample: a claw-free graph on 12 vertices whose chromatic symmetric function has a negative Schur coefficient.',
+    start: 'counterexample',
+    notes: {
+      exponents: { title: 'Counting colours', text: 'Given a colouring (a list of vertex–colour pairs), this counts how many vertices got colour 0, 1, 2 and 3. It is defined case by case with <code>match</code>.' },
+      alternated: { title: 'The number to compute', text: 'Adds up a contribution from every proper colouring of the graph. The result is one coefficient that would have to be at least 0 if the graph were Schur positive.' },
+      negative_coefficient: { title: 'The key calculation', text: 'The coefficient is exactly −64. <code>decide +kernel</code> makes Lean’s trusted core go through all 5,376 proper colourings itself.' },
+      counterexample: { title: 'The counterexample', parts: [
+        { at: 'theorem counterexample', text: 'There are 12 different vertices and an adjacency A that is simple and claw-free, but not Schur positive.' },
+        { at: 'refine', text: 'Name the graph (<code>vertices</code>, <code>line</code>) and fill in the four easy facts. One hole <code>?_</code> is left: “not positive”.' },
+        { at: 'intro h', text: '“Not positive” means “positive leads to a contradiction”, so assume it is positive and call that h.' },
+        { at: 'have hnonneg', text: 'If it were positive, the coefficient would be at least 0 (<code>obstruction</code>).' },
+        { at: 'rw [negative_coefficient]', text: 'Swap in the calculated value: now hnonneg says 0 ≤ −64.' },
+        { at: 'exact', text: '0 ≤ −64 is false, which Lean checks with <code>decide</code>. Contradiction, so the proof is finished.' }
+      ] }
+    }
+  };
+
+  T['stanley-24'] = {
+    lead: 'For a real matrix whose columns only go up, the polynomial per(xJ + A) has only real roots, with leading coefficient n!.',
+    start: 'stanley24',
+    notes: {
+      columnPoly: { title: 'The column permanent', text: 'The permanent of the matrix with entries z_j + a_ij, a polynomial in n variables. A permanent is like a determinant but with every sign +.' },
+      stanley24: { title: 'Stanley’s Problem 24', parts: [
+        { at: 'theorem stanley24', text: 'A is any real n × n matrix…' },
+        { at: '(hA', text: '…whose columns are weakly increasing: going down a column, entries never get smaller.' },
+        { at: 'diagonalPermanent A ≠ 0', text: 'Then per(xJ + A) is not the zero polynomial, it <code>Splits</code> (all its roots are real), and its top coefficient is n!.' },
+        { at: 'have hcoeff', text: 'First the leading coefficient n!, which also shows the polynomial is not zero.' },
+        { at: 'refine Polynomial.Splits', text: 'For real roots: every root over ℂ must have imaginary part 0. If it did not, real stability (proved earlier) would be broken, either by the root or by its mirror image.' }
+      ] }
+    }
+  };
+
+  T['other-01'] = {
+    lead: 'The exact diameter of the Miura-ori flip graph: the largest number of flips ever needed to turn one fold pattern into another.',
+    start: 'diam_flipGraph',
+    notes: {
+      diam_flipGraph_eq_Dmn: { title: 'Theorem 5.2', text: 'The diameter of the flip graph equals D(m, n), a number defined earlier by a formula over the grid.' },
+      flipGraph_connected: { title: 'Every pattern can reach every other', text: 'The flip graph is connected: any fold pattern can be turned into any other by flips.' },
+      diam_flipGraph: { title: 'Theorem 1.2, the exact diameter', parts: [
+        { at: 'theorem diam_flipGraph', text: 'For grids with m, n ≥ 2…' },
+        { at: '((flipGraph m n).diam', text: '…the diameter equals (r/12)(3s² + r² − 4 + 3ε), where r = min(m, n), s = max(m, n) and ε is 1 when m + n is odd, 0 otherwise. Lean works in ℚ here so it can divide by 12.' },
+        { at: 'rw [diam_flipGraph_eq_Dmn', text: 'Replace the diameter by D(m, n), then split into the cases n ≤ m and m ≤ n and use the closed formula for D with <code>linarith</code>.' }
+      ] }
+    }
+  };
+
+  T['other-02'] = {
+    lead: 'Conditional: <b>if</b> Gupta’s quoted results and the two computed tables are correct, then the degree-eight remainders are polynomials of total degree at most 5.',
+    start: 'degree_eight_remainder_bound',
+    notes: {
+      GuptaInputs: { title: 'Hypotheses, not proofs', text: 'A <code>structure</code> listing facts from Gupta’s paper and the paper’s Theorem 3.1. Lean does <b>not</b> prove these here. Every theorem that takes <code>H : GuptaInputs</code> is true only if these facts are.' },
+      TransferTables: { title: 'The computed tables, assumed', text: 'Tables 1 and 2, computed by a separate program, are taken as given. Lean checks what follows from them, not the tables themselves.' },
+      degree_eight_remainder_bound: { title: 'Theorem 1.1, from stated inputs', parts: [
+        { at: 'theorem degree_eight_remainder_bound', text: 'Notice <code>(H : GuptaInputs) (T : TransferTables)</code>: the theorem needs both hypotheses. Then for every split a + b = 8 with 1 ≤ a ≤ b…' },
+        { at: '(∃ P : MvPolynomial', text: '…on m, n ≥ 7 the remainder R agrees with one polynomial P of total degree at most 5…' },
+        { at: '(∀ m, 2 ≤ m', text: '…and on each boundary row and column it agrees with a polynomial of degree at most 5.' },
+        { at: 'obtain', text: 'The proof takes the coefficient form, <code>remainder_bound</code>, and turns lists of coefficients into actual polynomials.' }
+      ] }
+    }
+  };
+
+  window.LEAN_GLOSSARY = G;
+  window.LEAN_TOURS = T;
+})();

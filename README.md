@@ -15,6 +15,16 @@ The [research folders](research/README.md) give every problem its own working fo
 * [Stanley-20](https://simonrj.github.io/#stanley-20) links a [Lean formalisation](research/stanley/stanley-20/project) of John Stembridge’s ten-element counterexample to the Neggers–Stanley conjecture. Petter Brändén found the first counterexamples.
 * [Stanley-05](https://simonrj.github.io/#stanley-05) links a [Lean formalisation](research/stanley/stanley-05/project) of Doolittle and Goeckner’s complex Ω₃, which is 2-fold acyclic but has no partition into rank-two Boolean intervals.
 
+## Front page and Lean viewer
+
+The front page (`#` in index.html, drawn by `assets/welcome.js` with `assets/welcome.css`) explains what the site is for, the three sections, a part-by-part tour of a problem page, what each tile shows, and what Lean 4 is, with a labelled real theorem, a walk-through of opening a Lean proof and the live viewer playing Stanley-22. The full list of problems is at `#problems`.
+
+[lean/](https://simonrj.github.io/lean/) shows every Lean project being typed out step by step in a code window, with a plain-words explanation of each step, Lean’s goals where they were recorded, a zip of each project and instructions to check it. Each Lean tile on a problem page opens `lean/#<id>`, with the GitHub source as a second link.
+
+* The list of projects is `research/tools/lean_projects.json`. To add one (for example a new `SimonRJ/other-03`), add an entry with its repository, clone folder, main file (`headline`), axiom-check file (`check`) and status (`full`, `conditional`, `progress` or `external`), clone the repositories into one folder and run `python3 research/tools/build_lean_viewer.py <that folder>`. It copies the `.lean` files exactly into `lean/src/<id>/`, writes `lean/zips/<id>-<commit>.zip`, `assets/lean/catalog.js` and `assets/lean/projects/<id>.json`. Then point the problem’s `lean` entry in materials.json at `lean/#<id>` and rerun build_site.py. Projects inside this repository (`local`) are read in place.
+* The plain-words tour of each project’s main theorem and the glossary of Lean words and symbols are in `assets/lean/guide.js`. Every other step is explained automatically from what kind of Lean command it is and the author’s own doc comment.
+* Lean’s goals are shown only where they were recorded from a real run of Lean: Stanley-22 so far. `research/tools/lean-goals/Goals.lean` prints them for a built project (`LEAN_PATH=.lake/build/lib/lean lean --run Goals.lean File.lean > raw.jsonl`) and `filter_goals.py` keeps one entry per visible tactic, stored in `assets/lean/goals/<id>.json`.
+
 ## Read a real paper (prototype)
 
 [read/stanley-20.html](https://simonrj.github.io/read/stanley-20.html) is an interactive reading copy of Petter Brändén’s four-page paper *Counterexamples to the Neggers–Stanley conjecture* (2004). Hovering or tapping a sentence, formula, theorem or proof draws a box round it, and a side panel (a bottom sheet on phones) explains it in plain words for a reader of about 16, with the symbols, why the step is there, and an interactive picture where one helps. Tapping again zooms out to the paragraph, proof or section around it.
@@ -35,7 +45,7 @@ The [register](problems/register.csv) records the mathematical assessment, evide
 
 ## Maintenance
 
-The home page, titled OPAC and Stanley Problems, lists every problem in three sections: OPAC-001 to OPAC-038, Stanley-01 to Stanley-25, then Other problems (Other-01 onwards). On wide screens a sidebar repeats the list as three sections that fold open and shut, with a search box. Each problem opens at `#opac-038`, `#stanley-22`, `#other-01` and so on, with tabs for Research and Cite (`#opac-038/cite`). The Research tab shows the Lean proof and the solution paper, only where they exist, and for every solved problem an Explained paper tile: a link to its interactive reader in `read/`, or a greyed “Planned” tile until one is written. Each problem also shows who first posed it and who solved it, with years.
+The problem list (`#problems`) shows every problem in three sections: OPAC-001 to OPAC-038, Stanley-01 to Stanley-25, then Other problems (Other-01 onwards). On wide screens a sidebar repeats the list as three sections that fold open and shut, with a search box. Each problem opens at `#opac-038`, `#stanley-22`, `#other-01` and so on, with tabs for Research and Cite (`#opac-038/cite`). The Research tab shows the Lean proof and the solution paper, only where they exist, and for every solved problem an Explained paper tile: a link to its interactive reader in `read/`, or a greyed “Planned” tile until one is written. Each problem also shows who first posed it and who solved it, with years.
 
 The home page reads `assets/problems.js`, which `python3 research/tools/build_site.py` builds from five files:
 

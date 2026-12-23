@@ -342,10 +342,15 @@ window.PROBLEMS = [
 {
 "title": "Xiong’s 5-core crank theorem in Lean 4",
 "meta": "Lean 4 project · 10 modules",
-"href": "https://github.com/SimonRJ/opac-005",
+"href": "lean/#opac-005",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/opac-005"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Xiong",
@@ -441,10 +446,15 @@ window.PROBLEMS = [
 {
 "title": "Klivans–Liscio confluence, three-chip moves",
 "meta": "Lean 4 project · 10 modules",
-"href": "https://github.com/SimonRJ/opac-006",
+"href": "lean/#opac-006",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/opac-006"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Klivans and Liscio",
@@ -538,10 +548,15 @@ window.PROBLEMS = [
 {
 "title": "Klivans–Liscio confluence, four-chip moves",
 "meta": "Lean 4 project · 5 modules",
-"href": "https://github.com/SimonRJ/opac-007",
+"href": "lean/#opac-007",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/opac-007"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Klivans and Liscio",
@@ -724,10 +739,15 @@ window.PROBLEMS = [
 {
 "title": "White’s two-row conjecture in Lean 4",
 "meta": "Lean 4 project · 10 modules",
-"href": "https://github.com/SimonRJ/opac-009",
+"href": "lean/#opac-009",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/opac-009"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by David Anderson’s project",
@@ -923,10 +943,15 @@ window.PROBLEMS = [
 {
 "title": "External Lean proof of the polynomial claim",
 "meta": "Lean 4 · David Anderson’s project",
-"href": "https://github.com/pseudoeffective/opac012",
+"href": "lean/#opac-012",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "David Anderson’s repository on GitHub",
+"href": "https://github.com/pseudoeffective/opac012"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by David Anderson’s project",
@@ -1172,10 +1197,15 @@ window.PROBLEMS = [
 {
 "title": "Conditional Lean checkpoint",
 "meta": "135 modules · four hypotheses still unproved",
-"href": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/opac/opac-016",
+"href": "lean/#opac-016",
 "state": "progress",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/opac/opac-016"
+}
+],
+"kind": "lean"
 }
 ],
 "statement": {
@@ -1474,10 +1504,15 @@ window.PROBLEMS = [
 {
 "title": "Localized Greene theorem in Lean 4",
 "meta": "Lean 4 project · builds on OPAC-022",
-"href": "https://github.com/SimonRJ/opac-021",
+"href": "lean/#opac-021",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/opac-021"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Frank Lu",
@@ -1574,10 +1609,15 @@ window.PROBLEMS = [
 {
 "title": "Localized Greene–Kleitman invariants in Lean 4",
 "meta": "Lean 4 project · 14 modules",
-"href": "https://github.com/SimonRJ/opac-022",
+"href": "lean/#opac-022",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/opac-022"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Frank Lu",
@@ -2292,10 +2332,15 @@ window.PROBLEMS = [
 {
 "title": "Source and sink cuts suffice for Banff quivers",
 "meta": "Lean 4 project · 7 modules",
-"href": "https://github.com/SimonRJ/opac-034",
+"href": "lean/#opac-034",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/opac-034"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Ervin and Jackson",
@@ -2391,10 +2436,15 @@ window.PROBLEMS = [
 {
 "title": "Every nonempty Banff quiver is in class P",
 "meta": "Lean 4 project · builds on OPAC-034",
-"href": "https://github.com/SimonRJ/opac-035",
+"href": "lean/#opac-035",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/opac-035"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Ervin and Jackson",
@@ -2625,10 +2675,15 @@ window.PROBLEMS = [
 {
 "title": "Theorem A in Lean 4",
 "meta": "726 modules · replay log and audit",
-"href": "https://github.com/SimonRJ/opac-038",
+"href": "lean/#opac-038",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/opac-038"
+}
+],
+"kind": "lean"
 },
 {
 "title": "A disproof of OPAC-038 by blocks of equal parts",
@@ -3013,10 +3068,15 @@ window.PROBLEMS = [
 {
 "title": "Doolittle and Goeckner’s Ω₃ in Lean 4",
 "meta": "8 modules · Mathlib",
-"href": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-05/project",
+"href": "lean/#stanley-05",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-05/project"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Doolittle and Goeckner",
@@ -3110,10 +3170,15 @@ window.PROBLEMS = [
 {
 "title": "Cohen–Macaulay partitionability in Lean 4",
 "meta": "Lean 4 project · 8 modules",
-"href": "https://github.com/SimonRJ/stanley-06",
+"href": "lean/#stanley-06",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/stanley-06"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Duval, Goeckner, Klivans and Martin",
@@ -4113,10 +4178,15 @@ window.PROBLEMS = [
 {
 "title": "Stembridge’s counterexample in Lean 4",
 "meta": "1 module · Mathlib",
-"href": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-20/project",
+"href": "lean/#stanley-20",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-20/project"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Brändén",
@@ -4301,10 +4371,15 @@ window.PROBLEMS = [
 {
 "title": "Two claw-free counterexamples in Lean 4",
 "meta": "9 modules · kernel replay",
-"href": "https://github.com/SimonRJ/stanley-22",
+"href": "lean/#stanley-22",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/stanley-22"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Prajapati",
@@ -4503,10 +4578,15 @@ window.PROBLEMS = [
 {
 "title": "Stanley-24 in Lean 4",
 "meta": "Lean 4 project · 4 modules",
-"href": "https://github.com/SimonRJ/stanley-24",
+"href": "lean/#stanley-24",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/stanley-24"
+}
+],
+"kind": "lean"
 },
 {
 "title": "Solution by Brändén, Haglund, Visontai and Wagner",
@@ -4690,10 +4770,15 @@ window.PROBLEMS = [
 {
 "title": "Theorems 1.1 and 1.2 in Lean 4",
 "meta": "10 modules · axiom check · Gupta’s height-function model",
-"href": "https://github.com/SimonRJ/other-01",
+"href": "lean/#other-01",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/other-01"
+}
+],
+"kind": "lean"
 },
 {
 "title": "The slowest-chain conjecture and the exact diameter of rectangular Miura-ori flip graphs",
@@ -4796,10 +4881,15 @@ window.PROBLEMS = [
 {
 "title": "Theorem 1.1 in Lean 4, from stated inputs",
 "meta": "3 modules · Gupta’s results and two tables taken as hypotheses",
-"href": "https://github.com/SimonRJ/other-02",
+"href": "lean/#other-02",
 "state": "available",
-"kind": "lean",
-"also": []
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/other-02"
+}
+],
+"kind": "lean"
 },
 {
 "title": "The degree-eight case of the Miura-ori flip-graph degree bound",
