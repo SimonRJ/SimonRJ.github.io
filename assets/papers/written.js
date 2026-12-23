@@ -1,7 +1,7 @@
 // Shared tools for the original solution readers: drawing, activities and in-page pictures.
 (()=>{
 'use strict';
-const {id,skip=[]}=JSON.parse(document.querySelector('#paper-data').textContent);
+const {id}=JSON.parse(document.querySelector('#paper-data').textContent);
 const ns='http://www.w3.org/2000/svg';
 const palette={ink:'#192c43',teal:'#007769',purple:'#6947ae',gold:'#b95b0a',red:'#b53e4b',blue:'#1f5fbf',muted:'#506479',
  mist:'#e9eef3',mint:'#c6eae0',sand:'#fae7b9',lilac:'#ddd2f4',rose:'#f6d3d3',sky:'#cfe1fa',line:'#aebec8',white:'#ffffff',none:'none'};
@@ -60,24 +60,6 @@ window.READER_VIZ=[(viz,H)=>{
   build(tools);
  };
 }];
-// The paper column keeps to text and formulas. Pictures, the film and the shared activities
-// belong to passages and open in the right-hand panel when a reader hovers or taps.
-const plan=(window.LAB_PLAN?.[id]||[]).filter(l=>!skip.includes(l[0]));
-window.inlinePictures=(H,X,regions,VIZ)=>{
- const P=H.P,info=P.pics||={};
- VIZ.film=box=>{const v=document.createElement('video');Object.assign(v,{controls:true,playsInline:true,preload:'none',poster:'../problems/videos/'+P.film+'.jpg',src:'../problems/videos/'+P.film+'.mp4'});v.style.cssText='display:block;width:100%;border-radius:12px;background:#000';box.append(v)};
- // Spread the activities over passages that have no picture yet.
- const free=regions.filter(r=>/^[pts]\d+$/.test(r.dataset.r)&&!X[r.dataset.r]?.viz),jobs=[];
- plan.filter(l=>window.LABS?.[l[0]]).forEach(([key,why,opt],i,all)=>{
-  const r=free[Math.floor((i+.5)*free.length/all.length)];if(!r)return;
-  const name='try-'+i;VIZ[name]=box=>window.mountLab(box,key,{...opt});
-  X[r.dataset.r].viz=name;info[name]={head:opt?.title||window.LABS[key].title,say:why,lab:true};
- });
- for(const r of regions){const v=X[r.dataset.r]?.viz;if(v&&VIZ[v]&&!jobs.some(j=>j[0]===v)&&!['front','title'].includes(r.dataset.r))jobs.push([v,r.dataset.r])}
- const nav=document.createElement('nav'),row=document.createElement('div');nav.className='picnav';row.className='picnav-row';nav.setAttribute('aria-label','Pictures and activities');
- nav.innerHTML='<div class="picnav-top"><b>'+jobs.length+' pictures and activities, shown beside the text</b></div>';nav.append(row);
- for(const [v,at] of jobs){const b=document.createElement('button');b.type='button';b.className=info[v]?.lab?'try':'';b.textContent=v==='film'?'Watch the short film':(scenes[v]?.title||(widgets.find(w=>w[0]===v)||[])[1]||info[v]?.head||v).replace(/\$/g,'');b.onclick=()=>H.select(at);row.append(b)}
- document.querySelector('.progress')?.before(nav);
-};
+window.pictureTitles=new Proxy({},{get:(o,k)=>(widgets.find(w=>w[0]===k)||[])[1]});
 window.W={painter,scene,steps,widget,lesson,make,col};
 })();

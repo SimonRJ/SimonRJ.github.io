@@ -164,7 +164,7 @@ def build(SLUG):
     data = dict(id=SLUG, written=True, regions=True, pictures=True, source='', redirect={}, roadmap=ROAD, glossary=SYMBOLS, x=notes, figures=figures, skip=[])
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     css = ''.join(f'<link rel="stylesheet" href="{asset(c)}">\n' for c in ('katex/katex.min.css', 'reader.css', 'formula.css', 'visual-guide.css', 'papers/native.css', 'papers/labs.css', 'papers/published.css'))
-    js = ''.join(f'<script src="{asset(s)}" defer></script>\n' for s in ('papers/labs.js', 'papers/labs-plan.js', 'formula.js', 'papers/written.js', f'papers/{SLUG}-viz.js', 'papers/published.js', 'visual-guide.js', 'katex/katex.min.js', 'katex/contrib/auto-render.min.js', 'papers/purify.min.js', 'papers/native.js'))
+    js = ''.join(f'<script src="{asset(s)}" defer></script>\n' for s in ('papers/labs.js', 'papers/labs-plan.js', 'formula.js', 'papers/written.js', f'papers/{SLUG}-viz.js', 'papers/inline.js', 'visual-guide.js', 'katex/katex.min.js', 'katex/contrib/auto-render.min.js', 'papers/purify.min.js', 'papers/native.js'))
     out = 'target="_blank" rel="noopener"'
     page = f'''<!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -213,7 +213,6 @@ def build(SLUG):
  </div>
  <aside class="panel" id="panel" aria-label="Explanation by this library" aria-live="polite"><p class="ours">Our explanation. Not part of the paper.</p><div class="panel-in" id="panelIn"></div></aside>
 </div>
-<section class="extras" id="extras" aria-label="Pictures and activities by this library" hidden></section>
 <footer class="foot"><span><a href="../problems/{SLUG}.html#research">Back to {PID}</a> · <a href="../rights/#{SLUG}-paper">Rights and credits</a> · <a {out} href="{JOURNAL}">Original paper ↗</a></span></footer>
 <script id="paper-data" type="application/json">{payload}</script>
 </body></html>

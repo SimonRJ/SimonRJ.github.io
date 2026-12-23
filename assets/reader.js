@@ -165,7 +165,7 @@ function mountPicture(slot, show) {
  } else slot.replaceWith(shown.box);
  shown.box.querySelectorAll('.p-near,.p-cap').forEach(function (n) { n.remove(); });
  var info = (P.pics || {})[show.key];
- if (info) { var c = doc.createElement('p'); c.className = 'p-cap'; c.innerHTML = '<b>' + info.head + (/[.?!]$/.test(info.head) ? '' : '.') + '</b> ' + info.say; shown.box.append(c); math(c); }
+ if (info) { var c = doc.createElement('p'); c.className = 'p-cap'; c.innerHTML = info.lab ? info.say : '<b>' + info.head + (/[.?!]$/.test(info.head) ? '' : '.') + '</b> ' + info.say; shown.box.append(c); math(c); }
  if (!show.own) { var h = doc.createElement('h3'); h.className = 'p-near'; h.textContent = show.lab ? 'Something to try from this paper’s topic' : 'The nearest picture in this paper'; shown.box.prepend(h); }
 }
 var panel = $('#panelIn');
@@ -683,7 +683,7 @@ VIZ.grid = function (el) {
    H holds the drawing helpers above, so each paper's pictures look the same. */
 var H = { h: h, s: s, esc: esc, math: math, tex: tex, svgBox: svgBox, line: line, text: text, playButton: playButton,
  sleep: sleep, token: token, alive: alive, cap: cap, frame: frame, pathOf: pathOf, fmt: fmt, binom: binom,
- reduce: reduce, P: P, VIZ: VIZ, select: function (id) { if (byId[id]) select(byId[id], true); } };
+ reduce: reduce, P: P, VIZ: VIZ, select: function (id) { if (byId[id]) select(byId[id], true); }, show: function (el) { select(el, true); } };
 (window.READER_VIZ || []).forEach(function (fn) { try { fn(VIZ, H); } catch (e) { if (window.console) console.error(e); } });
 
 /* ---------- pictures beside the text ---------- */

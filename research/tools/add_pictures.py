@@ -10,7 +10,7 @@ TAGS = (f'<link rel="stylesheet" href="../assets/papers/labs.css?v={V}">\n'
 for page in sorted((ROOT/'read').glob('*.html')):
     t = page.read_text()
     # A published paper shown unchanged takes no pictures into its text, and a page that only leads on needs none.
-    if 'papers/published.js' in t or 'http-equiv="refresh"' in t:
+    if 'papers/published.css' in t or 'http-equiv="refresh"' in t:
         continue
     t = re.sub(r'<(?:link|script)[^>]*assets/papers/(?:labs|labs-plan|inline)\.(?:css|js)[^>]*>(?:</script>)?\n', '', t)
     assert t.count('</head>') == 1, page
