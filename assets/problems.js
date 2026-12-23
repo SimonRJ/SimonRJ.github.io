@@ -9310,12 +9310,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Counting walks across a cut",
-"meta": "Trace the transfer matrix, walk counts and analysis of the series.",
+"title": "Counting ten million billion billion billion walks",
+"meta": "How a line that knows the future counts walks nobody could list · Our own full explanation with 7 pictures and activities",
 "href": "read/other-19.html",
 "state": "available",
 "badge": "Interactive",
-"guide": true,
 "kind": "explained",
 "also": []
 }

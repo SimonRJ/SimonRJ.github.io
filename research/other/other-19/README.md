@@ -13,7 +13,7 @@ Other problems · Lattice paths & enumeration
 | Original question | [doi:10.1039/TF9474300012](https://doi.org/10.1039/TF9474300012) |
 | External files | [github.com/tejasvi/connective-constant-bound/tree/v8/lean](https://github.com/tejasvi/connective-constant-bound/tree/v8/lean) |
 | Research source | [A new transfer-matrix algorithm for exact enumerations: self-avoiding walks on the square lattice](https://arxiv.org/abs/1309.6709) |
-| Explained paper | [Counting walks across a cut](https://simonrj.github.io/read/other-19.html) |
+| Explained paper | [Counting ten million billion billion billion walks](https://simonrj.github.io/read/other-19.html) |
 
 ## Status
 

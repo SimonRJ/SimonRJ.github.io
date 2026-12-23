@@ -1,0 +1,220 @@
+@title Counting ten million billion billion billion walks
+@tile How a line that knows the future counts walks nobody could list
+@kicker Other Problem 19 · Partial result · Counting
+@lede Walk along the streets of a city like a chessboard and never visit a corner twice. How many such walks have 79 steps? The answer has 35 digits. No computer could try them all. This page shows the trick that counted them: a line that sweeps over the map and notes what still has to happen.
+@by Iwan Jensen
+@paper Iwan Jensen, “A new transfer-matrix algorithm for exact enumerations: self-avoiding walks on the square lattice”, arXiv version 1, 26 September 2013 (preprint)
+@source https://arxiv.org/abs/1309.6709v1
+@pdf https://arxiv.org/pdf/1309.6709v1
+@scope **What this page proves.** We prove that the growth factor exists, that rectangles are enough, that the sweep counts each walk exactly once, and that the pruning rule loses nothing. We wrote our own program from these rules. It agrees with a direct count up to 12 steps and gives the known numbers up to 17 steps. The numbers for 72 to 79 steps come from the paper; we could not repeat that huge calculation, but we tested the printed numbers in several ways. The formulas for very long walks are predictions from physics and are not proved.
+@video other-19-problem
+@sym c_n | The number of self-avoiding walks with $n$ steps from a fixed start.
+@sym \mu | The growth factor: each extra step multiplies the number of walks by about $2.638$.
+@sym W | The shorter side of the rectangle around a walk, in steps.
+@sym L | The longer side of the rectangle.
+@sym N | The longest walks that we want to count.
+@sym \gamma | A number that corrects the simple growth. It is believed to be $\frac{43}{32}$.
+@sym A | The constant in front of the growth formula, about $1.177$.
+
+# 1. Never the same corner twice | The question
+? A walk with a memory | It is easy to describe and very hard to count.
+Start at a crossing in a city where all streets form squares. In each step go one block north, south, east or west. The only rule is: never visit a crossing twice. Such a walk is called **self-avoiding**. Let $c_n$ be the number of these walks with $n$ steps.
+? The first numbers | $c_1=4$ and $c_2=12$, because you may not turn back. $c_4=100$, since 8 of the 108 walks would close a square.
+| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+? Eight sizes | No simple rule is known that continues this list.
+| $c_n$ | 4 | 12 | 36 | 100 | 284 | 780 | 2172 | 5916 |
+? Always a multiple of 4 | Turning a walk by a quarter gives another one. Mirror images show even more: $c_n-4$ is a multiple of 8.
+!walk | Take a walk yourself. Can you get stuck?
+? A dead end | The shortest walk that traps itself has 7 steps.
+Chemists met this question in the 1940s. A long molecule such as a plastic or a protein is a chain, and two parts of the chain cannot be at the same place. A self-avoiding walk is the simplest model of such a molecule.
+? Chains in nature | How large is a tangled molecule? How many shapes can it take? | Engineers who design plastics, gels and battery materials use such models.
+How many walks have 79 steps? The paper gives the answer:
+? A 35-digit number | A computer that lists a billion walks per second would need more than $10^{17}$ years.
+$$c_{79}=10{,}194{,}710{,}293{,}557{,}466{,}193{,}787{,}900{,}071{,}923{,}676.$$
+? Exact to the last digit | It is a count and not an estimate. The calculation took about 16,500 hours of computer time, shared among up to 400 processors.
+
+# 2. The growth factor | What can be proved
+? Each step multiplies | At every corner there are at most 3 ways to go on. Often there are fewer.
+:: Theorem 1 (A growth factor exists) | paper: Introduction | status: full
+? An old theorem | It was proved by John Hammersley in the 1950s. The upper bound is our addition, from the number in the paper.
+The numbers $c_n^{1/n}$ approach a limit $\mu$, and $2\leq\mu\leq c_{79}^{1/79}\lt2.695$.
+? The true value | Measurements give $\mu=2.63815853\ldots$
+::
+:: Proof | status: full
+? Cut a walk into two | Both parts are self-avoiding too.
+Cut a walk with $m+n$ steps after $m$ steps. We get a self-avoiding walk with $m$ steps and one with $n$ steps. Different walks give different pairs. So
+? Not every pair works | Two walks glued together may touch. So there are at most as many long walks as pairs.
+$$c_{m+n}\leq c_m\,c_n.$$
+? For example | $c_4=100\leq c_2\cdot c_2=144$.
+By a lemma of Michael Fekete, a list with this property has a limit $\mu$ of $c_n^{1/n}$, and the limit is at most every single $c_n^{1/n}$. With $n=79$ we get the upper bound. Walks that only go north and east never meet themselves. There are $2^n$ of them, so $\mu\geq2$. $\square$
+? From one number to all | The single number $c_{79}$ says something about walks of every length.
+::
+So listing all walks takes $2.638$ times longer for every additional step. The new method needs only about $1.42$ times longer per step. This makes the difference between 40 steps and 79 steps.
+? A better kind of growth | We computed $1.42$ from the running times in the paper's first table.
+
+# 3. Put each walk in a box | Rectangles
+? Sort before you count | Every walk fits exactly into one smallest rectangle.
+Draw the smallest rectangle around a walk. It has sides of $W$ and $L$ steps, and the walk touches all four sides. Two walks with the same shape at different places count once. So $c_n$ is the sum over all rectangles of the walks with $n$ steps that fit exactly.
+? A sorted list | This idea is called the finite lattice method. Ian Enting used it first in 1980.
+:: Lemma 2 (Few boxes are enough) | paper: Section 2 | status: full
+? Only small boxes matter | A walk must be long enough to reach all sides.
+To count all walks with up to $N=2w+1$ steps it is enough to study rectangles with $W\leq L$, $W\leq w$ and $W+L\leq N$.
+? For 79 steps | The shorter side is at most 39. The hardest widths in the paper are around 31.
+::
+:: Proof | status: full
+? Count the steps in each direction | East-west and north-south steps are counted separately.
+A walk that touches all four sides makes at least $L$ steps along one direction and at least $W$ along the other. So $W+L\leq N$. By turning the picture we may take $W\leq L$ and count each box with $W\lt L$ twice. From $2W\leq W+L\leq2w+1$ we get $W\leq w$. $\square$
+? Twice | A box that is 2 wide and 5 long also stands for the box that is 5 wide and 2 long.
+::
+!boxes | Which boxes contain the walks with $n$ steps?
+? Add up the table | The numbers were found by our own program. Their sum is $c_n$.
+
+# 4. A line that sweeps over the box | The main idea
+? Forget most of the walk | We do not look at whole walks. We only look at the places where a line cuts them.
+Now fix a box. A line moves over it from left to right, one crossing after another. It cuts some of the streets that the walk uses. What must we remember about the part on the left? Not its shape! We only need to know how the cut streets belong together.
+? The key to all savings | Thousands of different left parts have the same cut pattern. They can be counted as one.
+The older programs noted the **past**: which cut streets are already joined on the left. Nathan Clisby and Iwan Jensen turned this around in 2012 for closed loops. They note the **future**: which cut streets *will* be joined on the right. The paper extends this to walks with two ends. Each cut street gets one of four labels:
+? Write down a promise | The label says what must happen later. Parts that break the promise are never made.
+- **0:** the walk does not use this street.
+? Empty | Most streets are empty.
+- **1 and 2:** the two streets will be joined on the right. 1 is the lower end, 2 the upper end.
+? A pair of brackets | Since the walk does not cross itself, these pairs are nested like brackets: 1 is “(” and 2 is “)”.
+- **3:** this street will lead to an end of the walk.
+? A free end | There are at most two of them, because a walk has two ends.
+!sweep | Watch the line and the labels.
+? The labels look to the right | Cover the left part with your hand. The labels tell you exactly how the right part must join the streets.
+A list of labels from bottom to top is called a **state**. For each state the program keeps only a short table: how many left parts with $0,1,2,\dots$ steps lead to this state.
+? Many walks in one table | Adding tables is all the work. This is why such methods are called transfer-matrix methods. | Your phone uses the same idea to decode a noisy signal: it keeps the best few states and forgets the rest of the past.
+
+# 5. The rules at one crossing | How the line moves on
+? One corner at a time | The line passes one crossing. Two streets arrive there and two leave.
+The line passes a crossing. One street comes from below and one from the left. One leaves to the right and one goes up. A crossing in the middle of a walk uses two of its four streets, an end uses one, and an unused crossing uses none.
+? At most two streets | More would mean visiting the crossing twice.
+**Two arriving streets.** They may be used together only if they were promised to each other: labels 1 below and 2 on the left. Then the pair is finished. All other combinations are forbidden.
+? Keep the promise | If two streets with other labels met here, the walk would join the wrong parts or close a loop.
+**One arriving street.** It goes on to the right or up and keeps its label. If its label is 3, the walk may also end here.
+? The easy case | A label moves with its street.
+**No arriving street.** We can leave the crossing empty. Or the walk visits this crossing for the first time. Then a new end or a new bend begins here, and *old promises have to be changed*. This is the difficult case.
+? New streets need partners | The walk is one single piece. So the new part must be tied to a part that already exists.
+Suppose a new bend starts here with two streets going out. In the finished walk it lies on some promised connection. So we choose an old pair or a free street and lead its connection through the new crossing:
+? A detour | The old promise “A will be joined to B” becomes “A will be joined to the lower new street, and the upper new street to B”.
+| Old labels | New labels | What happens |
+? The rules of Section 2.1 of the paper | The new streets are written in bold.
+| 1 · 2, new part between them | 1 **2 1** 2 | the pair around us splits into two pairs |
+? Between | The lower street of the pair joins the lower new street, and so on.
+| 1 2, new part below | **1 1** 2 2 | the new streets become two lower ends |
+? Below | The old lower end 1 turns into an upper end 2. Two pairs, one inside the other.
+| 1 2, new part above | 1 1 **2 2** | the mirror image |
+? Above | Now the old upper end turns into a lower end.
+| 3, new part below | **1 3** 2 or **3 1** 2 | one new street is joined to the free one, the other is free |
+? A free street | There are two ways, because either new street can be the one that leads to the end.
+If the new crossing is an *end* of the walk, only one street goes out. Then it must be joined to an old free street: the labels 3 and the new street become a pair 1, 2.
+? An end is used up | One 3 disappears. The promise “this leads to an end” is now fixed to this crossing.
+!insert | Four ways to change old promises.
+? Never through a wall | Only pairs that can be reached without crossing another pair may be used.
+:: Theorem 3 (Every walk is counted once) | paper: Section 2.1 | status: full
+? Why the program is right | The paper describes the rules. Here is a proof that they count correctly.
+Start with the empty state. In the first column a crossing may begin the walk, with one or two free streets. Then apply the rules to all crossings of the box, column by column. The number of ways to reach a finished walk that touches all four sides is the number of self-avoiding walks that fit exactly into the box.
+? Without direction | The two ends are not marked. For $c_n$ we multiply by 2, since a walk can be walked both ways.
+::
+:: Proof | status: full
+? Two directions | Each walk gives one sequence of choices, and each sequence gives one walk.
+**From a walk to choices.** Take a walk in the box. At every position of the line, label each cut street by what the walk really does on the right. Since the walk does not cross itself, the connections on the right are nested. Moving over one crossing changes the labels as in one of the rules, because the crossing has 0, 1 or 2 used streets and all cases are listed. So the walk gives exactly one sequence of choices.
+? The walk tells us its own future | We only write down what we see.
+**From choices to a walk.** A sequence of choices tells us which streets are used. So different walks belong to different sequences. We must show that the used streets really form one walk. We claim: if we draw the promised connections on the right of the line, the picture is always *one* single path without crossings.
+? One picture for each moment | Left of the line are real streets. Right of the line are promised arcs.
+This is true at the start. Each rule keeps it true. A new crossing is put on one of the promised connections, or a promised connection is shortened, or it becomes real when labels 1 and 2 meet. At the end no promise is left, and the picture is the walk itself. $\square$
+? Something that never changes | Look for a statement that every single step preserves. Programmers call it an invariant. It is the best way to be sure that a program is right.
+::
+We wrote a short program with exactly these rules. Up to 12 steps it agrees with a direct count, and up to 17 steps with the known numbers: $c_{17}=46{,}466{,}676$.
+? A test on a small scale | The direct count of 12 steps lists 324,932 walks.
+
+# 6. Throw away hopeless cases | Pruning
+? Look ahead | Many states can never lead to a walk that is short enough.
+We only want walks with at most $N$ steps. Suppose a state was reached with $n$ steps, and at least $r$ more steps are needed to finish. If $n+r\gt N$, we can throw the state away. This is called **pruning**, like cutting dead branches from a tree.
+? Less memory, less time | In our program with 11 steps it removes almost two thirds of the states.
+Here the new labels pay off. If one only knows the past, it is hard to find $r$: one would have to try all ways to join the cut streets. If the future is fixed, one can simply read it off.
+? The reason for the whole change | The number of states is almost the same as before. But the look ahead becomes fast.
+:: Lemma 4 (The shortest way home) | paper: Section 2.2 | status: full
+? One pair | The formula holds for a straight line at the end of a column.
+Let two cut streets in rows $i\lt j$ be promised to each other, and let $l$ be the number of pairs that lie nested one inside the other below this arc. Then their connection needs at least $j-i+2l$ more steps.
+? Count up and count sideways | $j-i$ steps up, and $l$ steps to the right and back.
+::
+:: Proof | status: full
+? Room for the inner pairs | The inner connections are in the way.
+The path must go up from row $i$ to row $j$. This takes at least $j-i$ steps. The innermost pair may turn at once in the next column. The pair around it has to pass outside, so it needs one more column. Each further level needs one column more. With $l$ levels inside, the path goes $l$ columns further right and comes back: $2l$ steps. $\square$
+? Like layers of an onion | The outer layer has to go around all the others.
+::
+The rest of the estimate is about the edges of the box: steps to reach the bottom and the top, if this has not happened yet, and steps to make the box at least as long as it is wide.
+? Three parts | Pairs, edges, length.
+:: Remark 5 (Do not count a step twice) | paper: Section 2.2 | status: check
+? A trap that we fell into | The paper lists the parts as a sum. One has to be careful with this.
+The steps to the right that an outer pair needs may be the same steps that make the box long enough. If one simply adds both numbers, the estimate can become too large, and good walks are lost. Our first program did this. It was right up to 14 steps and then found $6{,}416{,}384$ walks with 15 steps in place of $6{,}416{,}596$. After the correction all numbers agree. We do not know how the author's program handles this. Its results agree with all earlier counts.
+? 212 lost walks | A small test with known answers found the mistake at once. Good programmers test every rule.
+::
+!prune | How many more steps does a state need?
+? Read it off | The labels show the pairs. Count the rows and the layers.
+| Longest walk | States, old method | States, new method | Time, old | Time, new |
+? From the first table of the paper | Same results, but less time.
+| 49 | 2,479,142 | 2,257,207 | 1.6 hours | 0.6 hours |
+? Not much fewer states | The gain comes from faster work on each state.
+| 55 | 13,457,105 | 12,198,903 | 15 hours | 5.4 hours |
+? A third of the time | The advantage grows with the length.
+| 61 | 72,844,262 | 65,787,437 | 138 hours | 40 hours |
+? Less than 30 percent | The time grows by a factor of about $1.42$ for each step.
+
+# 7. Numbers that do not fit | Tricks for big computers
+? 35 digits | A usual computer number has only about 19 digits.
+The counts are too large for one memory cell. The program calculates only with remainders: once modulo $m_0=2^{62}$ and once modulo $m_1=2^{62}-1$. These two numbers have no common factor. By the **Chinese remainder theorem** the two remainders determine every number below $m_0m_1\approx2\cdot10^{37}$.
+? A clock with two hands | If you know a number's remainders modulo 7 and modulo 11, you know the number up to 76. | The same theorem is used when your browser sends a secret message.
+!clock | Two remainders, one number.
+? Find the number | Each pair of remainders appears exactly once.
+We tested this with the printed $c_{79}$: its two remainders are $4155189040485126108$ and $4157399665894753175$, and from them one gets all 35 digits back.
+? A small check | It shows that the two moduli are large enough.
+The work is shared among hundreds of processors. The trick: when the line passes a crossing, only the two streets at this crossing can change from empty to used. For all others the pattern “empty or used” stays the same. So states with different patterns elsewhere never meet, and they can be handled by different processors.
+? Divide the work | The labels of far away streets may change, but not whether they are used. | Planning such calculations is the job of a computational engineer. Weather forecasts work in the same way.
+
+# 8. What the numbers tell us | Measuring the growth
+? From exact numbers to a law | Physicists have a prediction, and the new numbers can test it.
+For long walks physicists expect
+? Three unknown numbers | $\mu$ depends on the street pattern. $\gamma$ should be the same for all flat patterns.
+$$c_n\approx A\,\mu^n\,n^{\gamma-1},\qquad\gamma=\frac{43}{32}.$$
+? A prediction from 1982 | Bernard Nienhuis found it with ideas from physics. It is widely believed, but nobody has proved it.
+Such a formula is only right in the limit. For real data one has to add smaller terms, some of which change sign from step to step. The paper fits long lists of numbers and gets $\gamma=1.343745$ with an uncertainty of 5 in the last digit. The prediction is $43/32=1.34375$. A perfect match. The constant is $A=1.17704242$, also with an uncertainty of 5 in the last digit.
+? Seven correct digits | A measurement cannot prove an exact value. But this one is very convincing.
+!growth | The growth factor, step by step.
+? Slowly down | Without the correction $n^{\gamma-1}$ one would need millions of steps to see $\mu$.
+We repeated a part of this test. From only the eight new numbers $c_{72},\dots,c_{79}$, and with $\mu$ and the powers as given, a fit with eight terms gives $A\approx1.17704$ or $1.17704$, depending on the choice of terms. This agrees with the paper. A wrong digit in one of the large numbers would have destroyed the match.
+? Our own fit | $1.1770425$ and $1.1770426$. The paper has $1.1770424$.
+The paper also measures sizes. Let $\langle R_e^2\rangle_n$ be the mean of the squared distance between start and end. It should grow like $C\,n^{3/2}$. For a walk *without* the rule it grows like $n$. So a self-avoiding walk spreads out more: it has to keep out of its own way.
+? How far do you get? | After 12 steps the mean squared distance is $34.19$. A walk that forgets its past only has $12$.
+| Steps $n$ | 2 | 4 | 6 | 8 | 10 | 12 |
+? Mean squared distance | We computed these numbers by listing all walks.
+| $\langle R_e^2\rangle_n$ | 2.667 | 7.040 | 12.574 | 19.013 | 26.243 | 34.187 |
+? Doubling the steps | From 6 to 12 steps the value grows by $2.72$. The law $n^{3/2}$ predicts $2.83$ for long walks.
+Two other sizes are the mean distance between all pairs of places, with a constant $D$, and the mean distance of a place from the ends, with a constant $E$. A theory predicts the relation $\frac{246}{91}\frac DC-2\frac EC+\frac12=0$. With the measured values $C=0.771182$, $D=0.1081975$ and $E=0.339043$ the left side is $-0.000007$.
+? Zero, as predicted | Three different measurements fit together to five digits after the point.
+
+# 9. Slips and open questions | To finish
+? Reading carefully | Small misprints do not change the results.
+:: Remark 6 (Three misprints) | paper: Table 1, Section 3.1 and equation (8) | status: check
+? For readers of the original | We found them while we checked the numbers.
+1. In the first table the entry for the terms of the new method with $N=41$ repeats the number of states, $237959$. In all other lines there are about $3.6$ times as many terms as states.
+? A copied number | The right value should be near $860{,}000$.
+2. The text says that three times the listed number of terms was stored, one set for each modulus. But the count of walks uses two moduli.
+? Two or three? | It may refer to a different run.
+3. In the formula for the mean distance from the ends the sum runs over $i$, but the terms contain $j$. Both should be the same letter.
+? A wrong letter | The meaning is clear from the text.
+::
+**What is open.** There is no formula for $c_n$, and no proof that $\gamma=\frac{43}{32}$. For the honeycomb pattern Hugo Duminil-Copin and Stanislav Smirnov proved in 2012 that $\mu=\sqrt{2+\sqrt2}$. For the square pattern no exact value is known.
+? A great prize | Duminil-Copin and Smirnov both received the Fields Medal, the highest honour in mathematics.
+**What we checked.** All tests take a few seconds.
+? Try it | A program for walks with up to 10 steps is a good project for a beginner. | Ideas like “note only what the future needs” make programs a billion times faster. People who find them are valuable in every field of engineering.
+| Test | Result |
+? Our tests | Each one could have failed.
+| Direct count up to 12 steps and sweep up to 17 steps | equal to the known numbers |
+? Two methods | They share no code.
+| Sweep with and without pruning, up to 11 steps | equal; 1,951 and 5,316 states |
+? Pruning is safe | After the correction in Remark 5.
+| $c_n$ and $c_n-4$ for $n=72$ to $79$ | multiples of 4 and of 8 |
+? Symmetry | A test of the printed numbers. A random wrong digit would fail it most of the time.
