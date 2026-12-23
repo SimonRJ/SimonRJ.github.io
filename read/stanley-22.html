@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read a real paper: A counterexample to the claw-free Schur-positivity conjecture</title>
+<meta name="claude:search" content="An interactive reader for Jitendra Prajapati's four-page paper that disproved Stanley's claw-free Schur-positivity conjecture (Stanley-22) with a 12-vertex line graph and the coefficient −64. Tap or hover any sentence, formula, table or proof and a side panel explains it in everyday language, with interactive pictures and animations that play when pressed. Like an annotated study edition of a maths paper.">
+<meta name="description" content="Click along through the four-page paper that disproved the claw-free Schur-positivity conjecture, with every sentence, formula and proof step explained in plain words, plus interactive pictures and animations.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css?v=20261219s22">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<script src="../assets/papers/stanley-22.js?v=20261219s22" defer></script>
+<script src="../assets/papers/stanley-22-data.js?v=20261219s22" defer></script>
+<script src="../assets/papers/stanley-22-viz.js?v=20261219s22" defer></script>
+<script src="../assets/reader.js?v=20261219s22" defer></script>
+<style>
+/* page-local additions for the Stanley-22 reader (shared reader.css is unchanged) */
+.sheet h4{font:italic 700 17px var(--serif);margin:22px 0 10px}
+.sub{padding:4px 8px;margin:0 -8px}
+.sheet code{font:15px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f3f3ef;padding:1px 4px;border-radius:4px;white-space:nowrap}
+.sheet .url{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.ptab{margin:14px 0 18px;overflow-x:auto}
+.ptab table{border-collapse:collapse;margin:0 auto;font-size:16px;font-variant-numeric:tabular-nums}
+.ptab th,.ptab td{padding:4px 12px;text-align:right}
+.ptab th:first-child{text-align:left;font-weight:400}
+.ptab thead th{border-bottom:1.2px solid #16171a;font-weight:400}
+.ptab thead{border-top:1.2px solid #16171a}.ptab tbody tr:last-child td,.ptab tbody tr:last-child th{border-bottom:1.2px solid #16171a}
+.ptab tbody tr:last-child td,.ptab tbody tr:last-child th{border-top:.8px solid #16171a}
+.fig.figH .hl line,.fig.figH .hl line:nth-child(3),.fig.figH .hl line:last-child{stroke:#16171a;stroke-width:1.8}
+.fig.figH .hl line:nth-child(n+5):nth-child(-n+10){stroke:#2f3bff}
+.fig.figH .hl line:nth-child(n+11){stroke:#ea580c;stroke-width:2.2}
+.s22-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.s22-row select{min-height:38px;border-radius:10px;border:1px solid var(--line2);padding:0 10px;font:14px var(--sans);background:#fff}
+.s22-mono{font-size:15px;line-height:1.7;overflow-x:auto;padding:4px 2px}
+.s22-choices{display:flex;flex-wrap:wrap;gap:6px}
+.s22-choices .btn{min-height:36px;padding:0 10px;font-size:13px}
+.s22-perms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.s22-perms .pp{text-align:center;padding:7px 0;border-radius:8px;background:#eef0ff;font:600 15px var(--sans);font-variant-numeric:tabular-nums;transition:opacity .3s,background .3s}
+.s22-perms .pp.x1,.s22-perms .pp.x2{background:var(--orange-soft);text-decoration:line-through}
+.s22-perms .pp.x3{background:#fde68a;text-decoration:line-through}
+.s22-perms .pp.gone{opacity:.25;text-decoration:line-through}
+.s22-perms .pp.keep{background:#d1fae5}
+.s22-g6 .g6chars{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.s22-g6 .g6c{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:4px;border-radius:8px;background:#f3f3ef;font:12px var(--sans)}
+.s22-g6 .g6c.first{background:#fde68a}
+.s22-g6 .g6c b{font:700 16px ui-monospace,Menlo,monospace}
+.s22-g6 .g6c small{font-size:10px;color:var(--muted)}
+.s22-g6 .g6c code{font:11px ui-monospace,Menlo,monospace}
+.g6m{border-collapse:collapse;margin:0 auto}
+.g6m td{width:14px;height:14px;border:1px solid #e4e4de;padding:0}
+.g6m td.on{background:var(--accent)}.g6m td.dg{background:#d4d4cc}
+.s22-tabx{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.ytab{border-collapse:collapse}
+.ytab td{width:26px;height:26px;border:1.5px solid #2563eb;text-align:center;font:700 14px var(--sans)}
+.ytab td.c1{background:#dbeafe}.ytab td.c2{background:#ffedd5}.ytab td.c3{background:#ccfbf1}.ytab td.c4{background:#fae8ff}
+</style>
+</head>
+<body>
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="top">
+ <a class="brand" href="../#stanley-22"><img src="../assets/mark.svg" alt="" width="22" height="22"><span>OPAC and Stanley Problems</span></a>
+ <span class="crumb">Stanley-22 · Solution paper, explained</span>
+</header>
+
+<section class="intro">
+ <p class="kicker">Read a real paper</p>
+ <h1>A counterexample to the claw-free Schur-positivity conjecture</h1>
+ <p class="lede">Jitendra Prajapati’s four-page paper from 2026 that settled Stanley’s problem 22 with one graph on twelve vertices and the number −64. Tap or hover any sentence, formula, table or proof and the panel explains it in everyday words, with pictures to play with. Tap again to zoom out to the paragraph or section around it.</p>
+ <div class="tools">
+  <button type="button" class="btn primary" id="start">Walk me through it</button>
+  <button type="button" class="btn" id="labels" aria-pressed="false">Show the parts</button>
+  <button type="button" class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
+  <a class="btn ghost" href="https://arxiv.org/abs/2607.26364" rel="noopener">Original on arXiv</a>
+ </div>
+ <nav class="roadmap" aria-label="How the paper is built" id="roadmap"></nav>
+ <div class="progress" aria-live="polite"><span class="bar"><i id="pbar"></i></span><span id="ptext">0 of 0 parts explored</span></div>
+</section>
+
+<aside class="gloss" id="gloss" hidden aria-label="Symbols used in the paper"><div class="gloss-in" id="glossList"></div></aside>
+
+<div class="reader">
+ <article class="sheet" id="paper" tabindex="-1">
+  <p class="copynote">The paper’s own text, formulas, numbering, table and references, reproduced under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> from arXiv version 2 (22 August 2026). Changes: the paper is set as a web page, so line breaks and page breaks differ; the author’s email address is left out, web addresses are shown as plain text, and the figure of the graph $H$ is drawn for this page (the paper describes $H$ in words). The citable original is on <a href="https://arxiv.org/abs/2607.26364" rel="noopener">arXiv</a>. This is a preprint and has not been peer reviewed.</p>
+
+  <header class="r front" data-r="front">
+   <p class="r journal" data-r="kind">arXiv:2607.26364v2 [math.CO] · 22 Aug 2026 · License: CC BY 4.0</p>
+   <h2 class="r ptitle" data-r="title">A counterexample to the claw-free<br>Schur-positivity conjecture</h2>
+   <p class="r pauthor" data-r="author">Jitendra Prajapati<br><span class="aff">Independent Researcher. Verification code: <span class="url">https://github.com/infinityscroll/claw-free-schur-counterexample</span>.</span><br><span class="aff">July 2026</span></p>
+   <div class="r abstract" data-r="abstract"><p class="abs-h">Abstract</p><p><span class="r" data-r="abs1">The claw-free Schur-positivity conjecture, recorded by Stanley (1998) and credited there to Gasharov, asserts that the chromatic symmetric function of every claw-free graph is Schur-positive.</span> <span class="r" data-r="abs2">We give a counterexample on $12$ vertices: the line graph $G$ of the graph obtained from a $4$-cycle by attaching triangles at two opposite vertices and pendant edges at the other two satisfies $[s_{(3,3,3,3)}]X_G=-64$.</span> <span class="r" data-r="abs3">The coefficient follows from a short computation by hand and is also reproduced by three exact implementations.</span> <span class="r" data-r="abs4">An exhaustive computation over all $216{,}777$ connected claw-free graphs on at most $11$ vertices shows that every one is Schur-positive, so $12$ vertices is the minimum order of any counterexample.</span> <span class="r" data-r="abs5">A complete census of the $1{,}728{,}404$ connected claw-free graphs on $12$ vertices finds exactly two non-Schur-positive isomorphism classes; the other has graph6 code <code>K?`CR@`bAbRB</code> and coefficient $[s_{(3,3,3,3)}]=-40$.</span></p></div>
+  </header>
+
+  <section class="r sec" data-r="s1">
+   <h3>1. Introduction</h3>
+   <p class="r" data-r="s1-p1"><span class="r" data-r="xg-def">For a finite simple graph $G=(V,E)$, the chromatic symmetric function of Stanley [3] is
+    <span class="r eq" data-r="xg-eq"><span class="r" data-r="xg-lhs">$\displaystyle X_G$</span>$\displaystyle\;=\;$<span class="r" data-r="xg-sum">$\displaystyle\sum_{\kappa}$</span>$\,$<span class="r" data-r="xg-prod">$\displaystyle\prod_{v\in V}x_{\kappa(v)}$</span>$,$</span>
+    the sum over all proper colourings $\kappa:V\to\{1,2,\ldots\}$.</span> <span class="r" data-r="gasharov">Gasharov [1] proved that the incomparability graph of any $(3+1)$-free poset is Schur-positive.</span> <span class="r" data-r="conj">Stanley [4, Conjecture 1.4], crediting Gasharov, conjectured that Schur positivity extends to all claw-free graphs, i.e. graphs with no induced $K_{1,3}$.</span> <span class="r" data-r="special">Subsequent work established further special cases [2], including, recently, generalized nets [7].</span></p>
+
+   <p class="r" data-r="false">We show the conjecture is false.</p>
+
+   <p class="r" data-r="chron"><span class="r" data-r="chron1"><em>Independent work and chronology.</em> The example in Theorem 1 was released in the public verification repository on July 22, 2026.</span> <span class="r" data-r="chron2">Matherne and Morales submitted an independently obtained preprint on July 23, 2026, giving two counterexamples [5].</span> <span class="r" data-r="chron3">Their two graphs are isomorphic to the two graphs classified here: each pair contains two distinct order-$12$ counterexamples, and Proposition 4 shows that exactly two such isomorphism classes exist.</span> <span class="r" data-r="chron4">The independence was publicly confirmed by the authors; the example was also independently verified by D. Grinberg and others [6].</span></p>
+
+   <div class="r thm" data-r="thm1"><span class="r" data-r="thm1-H"><b>Theorem 1.</b> <em>Let $H$ be the graph obtained from a $4$-cycle $abcda$ by attaching a triangle at $a$, a triangle at $c$, and pendant edges at $b$ and $d$,</em></span> <span class="r" data-r="thm1-G"><em>and let $G=L(H)$ be its line graph ($12$ vertices, $22$ edges, graph6 code <code>K?`CRAWWUXIM</code>).</em></span> <span class="r" data-r="thm1-claim"><em>Then $G$ is connected and claw-free, and</em>
+    <span class="r eq" data-r="thm1-eq"><span class="r" data-r="thm1-coef">$\displaystyle[s_{(3,3,3,3)}]$</span><span class="r" data-r="thm1-X">$\displaystyle X_G$</span>$\displaystyle\;=\;$<span class="r" data-r="thm1-64">$\displaystyle-64$</span>$.$</span></span></div>
+
+   <figure class="r fig figH" data-r="figH">
+    <svg viewBox="0 0 520 300" role="img" aria-label="The graph H: a square a, b, c, d with a triangle a, u, v on the left, a triangle c, x, y on the right, an edge from b up to l and an edge from d down to m">
+     <g class="hl">
+      <line x1="170" y1="150" x2="260" y2="80"/><line x1="260" y1="80" x2="350" y2="150"/><line x1="350" y1="150" x2="260" y2="220"/><line x1="260" y1="220" x2="170" y2="150"/>
+      <line x1="170" y1="150" x2="80" y2="95"/><line x1="170" y1="150" x2="80" y2="205"/><line x1="80" y1="95" x2="80" y2="205"/>
+      <line x1="350" y1="150" x2="440" y2="95"/><line x1="350" y1="150" x2="440" y2="205"/><line x1="440" y1="95" x2="440" y2="205"/>
+      <line x1="260" y1="80" x2="260" y2="22"/><line x1="260" y1="220" x2="260" y2="278"/></g>
+     <g class="hn"><circle cx="170" cy="150" r="13"/><circle cx="260" cy="80" r="13"/><circle cx="350" cy="150" r="13"/><circle cx="260" cy="220" r="13"/>
+      <circle cx="80" cy="95" r="13"/><circle cx="80" cy="205" r="13"/><circle cx="440" cy="95" r="13"/><circle cx="440" cy="205" r="13"/>
+      <circle cx="260" cy="22" r="13"/><circle cx="260" cy="278" r="13"/></g>
+     <g class="ht"><text x="170" y="155">a</text><text x="260" y="85">b</text><text x="350" y="155">c</text><text x="260" y="225">d</text>
+      <text x="80" y="100">u</text><text x="80" y="210">v</text><text x="440" y="100">x</text><text x="440" y="210">y</text>
+      <text x="260" y="27">ℓ</text><text x="260" y="283">m</text></g>
+    </svg>
+    <figcaption>The graph $H$ of Theorem 1, drawn for this page from the paper’s description. Its line graph $G=L(H)$ has one vertex for each of the $12$ edges.</figcaption>
+   </figure>
+
+   <p class="r" data-r="linegraphs">Since $G$ is a line graph, the theorem also disproves the corresponding restriction of the conjecture to line graphs, even when the root graph has maximum degree four.</p>
+  </section>
+
+  <section class="r sec" data-r="s2">
+   <h3>2. Proof of Theorem 1</h3>
+   <p class="r" data-r="s2-p1"><span class="r" data-r="edges">Write the edges of $H$ as $ab,bc,cd,da$ (the $4$-cycle), $au,av,uv$ (the triangle at $a$), $cx,cy,xy$ (the triangle at $c$), $b\ell$ and $dm$ (the pendant edges).</span> <span class="r" data-r="clawfree">Line graphs are claw-free: of any three edges of $H$ meeting a fixed edge $e$, two share an endpoint of $e$.</span> <span class="r" data-r="connected">Connectivity of $G$ follows from connectivity of $H$.</span></p>
+
+   <section class="r sub" data-r="s21">
+    <h4>2.1. Stable partitions</h4>
+    <p class="r" data-r="s21-p1"><span class="r" data-r="stab-match">Stable (independent) sets of $G=L(H)$ are exactly matchings of $H$,</span> <span class="r" data-r="stab-count">so the coefficient $[m_\lambda]X_G$ counts ordered partitions of $E(H)$ into matchings with sizes $\lambda_1,\lambda_2,\ldots$</span></p>
+
+    <div class="r thm" data-r="lem2"><b>Lemma 2.</b> <em>The matching number of $H$ is $4$.</em></div>
+
+    <div class="r proof" data-r="lem2-pf"><p><span class="r" data-r="lem2-four"><em>Proof.</em> $\{uv,xy,b\ell,dm\}$ is a matching of size $4$.</span> <span class="r" data-r="lem2-perfect">Since $H$ has ten vertices, a matching of size $5$ would be perfect.</span> <span class="r" data-r="lem2-leaves">It would have to contain the two leaf edges $b\ell$ and $dm$.</span> <span class="r" data-r="lem2-tri">Removing their endpoints leaves the two disjoint triangles on $\{a,u,v\}$ and $\{c,x,y\}$, neither of which has a perfect matching.</span> <span class="r" data-r="lem2-end">Thus no matching of size $5$ exists. <span class="qed">∎</span></span></p></div>
+
+    <p class="r" data-r="s21-p2"><span class="r" data-r="parts4">Consequently every stable partition of $V(G)$ has parts of size at most $4$, hence at least $\lceil 12/4\rceil=3$ parts,</span> <span class="r" data-r="vanish5">and every monomial coefficient $[m_\lambda]X_G$ with $\lambda_1\ge5$ vanishes.</span></p>
+   </section>
+
+   <section class="r sub" data-r="s22">
+    <h4>2.2. Counting the four-part stable partitions</h4>
+    <p class="r" data-r="s22-p1"><span class="r" data-r="deg-a">Since the vertex $a$ has degree $4$ in $H$, in any partition of $E(H)$ into $4$ matchings the four edges $ab,ad,au,av$ lie in four distinct parts;</span> <span class="r" data-r="normal">normalizing their labels to $1,2,3,4$ picks exactly one labelled representative from each unordered partition.</span> <span class="r" data-r="perm-p">The four edges at the other degree-$4$ vertex $c$ receive a permutation $p$ of $\{1,2,3,4\}$ on $(bc,cd,cx,cy)$ subject to $p_1\ne1$ (as $bc$ meets $ab$ at $b$) and $p_2\ne2$ (as $cd$ meets $ad$ at $d$);</span> <span class="r" data-r="fourteen">there are $24-6-6+2=14$ such $p$.</span> <span class="r" data-r="two-labels">Given $p$, each of the four remaining edges $b\ell,dm,uv,xy$ has exactly two admissible labels, independently.</span> <span class="r" data-r="sorting">Sorting the class sizes of the resulting $14\cdot16=224$ labelled partitions gives the following distribution.</span></p>
+
+    <div class="r ptab" data-r="table">
+     <table>
+      <thead><tr><th class="r" data-r="tab-p">$p$</th><th class="r" data-r="tab-4422">$(4,4,2,2)$</th><th class="r" data-r="tab-4332">$(4,3,3,2)$</th><th class="r" data-r="tab-3333">$(3,3,3,3)$</th></tr></thead>
+      <tbody>
+       <tr class="r" data-r="tab-row1"><th>$2134$ or $2143$ (each)</th><td>4</td><td>8</td><td>4</td></tr>
+       <tr class="r" data-r="tab-row2"><th>each of the other $12$</th><td>2</td><td>12</td><td>2</td></tr>
+       <tr class="r" data-r="tab-total"><th>total</th><td>32</td><td>160</td><td>32</td></tr>
+      </tbody>
+     </table>
+    </div>
+
+    <p class="r" data-r="s22-p2"><span class="r" data-r="none444">No partition of type $(4,4,4)$ or $(4,4,3,1)$ occurs.</span> <span class="r" data-r="mN">With
+     <span class="r eq" data-r="mN-eq"><span class="r" data-r="mN-lhs">$\displaystyle[m_\lambda]X_G$</span>$\displaystyle\;=\;$<span class="r" data-r="mN-N">$\displaystyle N_\lambda$</span>$\,$<span class="r" data-r="mN-prod">$\displaystyle\prod_j m_j(\lambda)!$</span>$,$</span>
+     where $N_\lambda$ is the number of unordered stable partitions of type $\lambda$ and $m_j(\lambda)$ the multiplicity of $j$ in $\lambda$:</span>
+     <span class="r eq" data-r="mvals"><span class="r" data-r="m4422">$\displaystyle[m_{4422}]=32\cdot2!\cdot2!=128,$</span>$\quad$<span class="r" data-r="m4332">$\displaystyle[m_{4332}]=160\cdot2!=320,$</span>$\quad$<span class="r" data-r="m3333">$\displaystyle[m_{3333}]=32\cdot4!=768.$</span></span></p>
+   </section>
+
+   <section class="r sub" data-r="s23">
+    <h4>2.3. Triangular inversion</h4>
+    <p class="r" data-r="s23-p1"><span class="r" data-r="kostka">Since $s_\nu=\sum_\lambda K_{\nu\lambda}m_\lambda$ with the Kostka matrix unitriangular with respect to dominance,</span> <span class="r" data-r="parts-le4">and since all monomial coefficients with $\lambda_1\ge5$ vanish, the only Schur coefficients that can be nonzero are indexed by partitions with parts at most $4$;</span> <span class="r" data-r="s444">and the coefficients $[s_\nu]X_G$ for $\nu\in\{(4,4,4),(4,4,3,1)\}$ vanish because the corresponding monomial coefficients (and all higher ones) do.</span> <span class="r" data-r="kvals">Using $K_{(4,4,2,2),(4,3,3,2)}=1$, $K_{(4,4,2,2),(3,3,3,3)}=2$, $K_{(4,3,3,2),(3,3,3,3)}=3$:</span>
+     <span class="r eq" data-r="s-top"><span class="r" data-r="s4422">$\displaystyle[s_{4422}]=128,$</span>$\quad$<span class="r" data-r="s4332">$\displaystyle[s_{4332}]=320-1\cdot128=192,$</span></span>
+     <span class="r eq" data-r="s3333"><span class="r" data-r="s3333-lhs">$\displaystyle[s_{3333}]$</span>$\displaystyle\;=\;$<span class="r" data-r="s3333-768">$\displaystyle768$</span>$\displaystyle\;-\;$<span class="r" data-r="s3333-2">$\displaystyle2\cdot128$</span>$\displaystyle\;-\;$<span class="r" data-r="s3333-3">$\displaystyle3\cdot192$</span>$\displaystyle\;=\;$<span class="r" data-r="s3333-64">$\displaystyle-64.$</span> <span class="qed">∎</span></span></p>
+
+    <div class="r thm" data-r="rem3"><b>Remark 3.</b> The full Schur expansion of $X_G$ (all $77$ coefficients, computed exactly by three separately implemented routes) has $(3,3,3,3)$ as its only negative coefficient.</div>
+   </section>
+  </section>
+
+  <section class="r sec" data-r="s3">
+   <h3>3. Verification and minimality</h3>
+   <p class="r" data-r="s3-p1"><span class="r" data-r="routes">The coefficient $[s_{(3,3,3,3)}]X_G=-64$, and the fact that it is the only negative Schur coefficient, have been reproduced by three separately implemented exact routes: normalized edge colourings and semistandard tableau enumeration; power-sum inclusion–exclusion; and a stable-partition dynamic program followed by exact Kostka inversion.</span> <span class="r" data-r="selftests">The implementations include self-tests on complete graphs, the claw, and brute-force colouring counts.</span></p>
+
+   <div class="r thm" data-r="prop4"><span class="r" data-r="prop4-11"><b>Proposition 4</b> (computational). <em>Every connected claw-free graph on at most $11$ vertices has Schur-positive chromatic symmetric function.</em></span> <span class="r" data-r="prop4-12"><em>Among the connected claw-free graphs on $12$ vertices, exactly two isomorphism classes are not Schur-positive: the graph in Theorem 1 and the graph $G'$ with graph6 code <code>K?`CR@`bAbRB</code>.</em></span> <span class="r" data-r="prop4-40"><em>Their negative coefficients are respectively $[s_{(3,3,3,3)}]X_G=-64$ and $[s_{(3,3,3,3)}]X_{G'}=-40$, and neither graph has another negative Schur coefficient.</em></span> <span class="r" data-r="prop4-min"><em>Consequently these are exactly the two counterexamples of minimum order.</em></span></div>
+
+   <p class="r" data-r="geng">The computation enumerated all connected graphs on $1\le n\le12$ vertices with nauty’s geng. The connected-graph counts match OEIS A001349 exactly.</p>
+
+   <div class="r ptab" data-r="census">
+    <table>
+     <thead><tr><th>order</th><th class="r" data-r="cen-conn">connected</th><th class="r" data-r="cen-cf">claw-free</th><th class="r" data-r="cen-bad">non-Schur-positive</th></tr></thead>
+     <tbody>
+      <tr class="r" data-r="cen-8"><th>$\le 8$</th><td>12,113</td><td>1,145</td><td>0</td></tr>
+      <tr class="r" data-r="cen-9"><th>$9$</th><td>261,080</td><td>4,494</td><td>0</td></tr>
+      <tr class="r" data-r="cen-10"><th>$10$</th><td>11,716,571</td><td>26,389</td><td>0</td></tr>
+      <tr class="r" data-r="cen-11"><th>$11$</th><td>1,006,700,565</td><td>184,749</td><td>0</td></tr>
+      <tr class="r" data-r="cen-12"><th>$12$</th><td>164,059,830,476</td><td>1,728,404</td><td>2</td></tr>
+      <tr class="r" data-r="cen-total"><th>total</th><td>165,078,520,805</td><td>1,945,181</td><td>2</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <p class="r" data-r="s3-p3"><span class="r" data-r="exact">Every Schur coefficient was computed exactly in integer arithmetic.</span> <span class="r" data-r="disconn">Disconnected graphs of order at most $12$ reduce to smaller connected components, since chromatic symmetric functions multiply under disjoint union and Schur positivity is closed under products.</span></p>
+  </section>
+
+  <section class="r sec" data-r="prov">
+   <h3>Computational provenance</h3>
+   <p class="r" data-r="prov-p">The counterexample was found by an exhaustive computer search. The graph, short proof, exact verification programs, and census logs are available in the public verification repository.</p>
+  </section>
+
+  <section class="r refs" data-r="refs">
+   <h3>References</h3>
+   <ol>
+    <li class="r" data-r="ref1">V. Gasharov, <em>Incomparability graphs of $(3+1)$-free posets are $s$-positive</em>, Discrete Math. 157 (1996) 193–197.</li>
+    <li class="r" data-r="ref2">V. Gasharov, <em>On Stanley’s chromatic symmetric function and clawfree graphs</em>, Discrete Math. 205 (1999) 229–234, doi:10.1016/S0012-365X(99)00106-5.</li>
+    <li class="r" data-r="ref3">R. P. Stanley, <em>A symmetric function generalization of the chromatic polynomial of a graph</em>, Adv. Math. 111 (1995) 166–194.</li>
+    <li class="r" data-r="ref4">R. P. Stanley, <em>Graph colorings and related symmetric functions: ideas and applications</em>, Discrete Math. 193 (1998) 267–286.</li>
+    <li class="r" data-r="ref5">J. P. Matherne, A. H. Morales, <em>Chromatic symmetric functions of claw-free graphs are not Schur positive</em>, arXiv:2607.21508 (2026).</li>
+    <li class="r" data-r="ref6">MathOverflow, <em>Is this a counterexample to the claw-free Schur-positivity conjecture?</em>, question 513515 (2026).</li>
+    <li class="r" data-r="ref7">E. Shelburne, S. van Willigenburg, <em>Schur-positivity for generalized nets</em>, Enumerative Combinatorics and Applications 5:1 (2025), Article S2R8, doi:10.54550/ECA2025V5S1R8.</li>
+   </ol>
+  </section>
+
+ </article>
+
+ <aside class="panel" id="panel" aria-label="Explanation" aria-live="polite">
+  <div class="panel-in" id="panelIn"></div>
+ </aside>
+</div>
+
+<footer class="foot">
+ <p>Paper: Jitendra Prajapati, <em>A counterexample to the claw-free Schur-positivity conjecture</em>, arXiv:2607.26364v2 (2026), <a href="https://arxiv.org/abs/2607.26364" rel="noopener">arxiv.org/abs/2607.26364</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. The explanations, drawings, animations and computer checks on this page are by this site, not by the author. The same counterexamples were found independently by Jacob P. Matherne and Alejandro H. Morales (arXiv:2607.21508).</p>
+ <p><a href="../#stanley-22">Back to Stanley-22</a></p>
+</footer>
+</body></html>
