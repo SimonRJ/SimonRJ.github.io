@@ -1,0 +1,240 @@
+@title Counting staircases on a solid with two letters
+@tile Why the cd-index of a polytope is never negative
+@skip triangles
+@kicker Stanley Problem 7 · Solved · Chains of faces
+@lede Go from a corner to an edge to a face of a solid. How many such staircases are there? All these counts fit into one short formula made from two letters, c and d. Kalle Karu proved that the numbers in this formula are never negative.
+@by Kalle Karu
+@paper Kalle Karu, “The cd-index of fans and lattices”, version 2, 31 October 2004, published as “The cd-index of fans and posets” in *Compositio Mathematica* 142 (2006)
+@source https://arxiv.org/abs/math/0410513v2
+@pdf https://arxiv.org/pdf/math/0410513v2
+@scope **What this page proves.** All counting statements are proved here in full from one fact about faces, Euler’s relation. Our proofs of the mirror rule and of the reading rule count chains directly, while the paper uses duality of sheaves. For the final step we quote one fact from topology and outline one lemma about dual systems; the rest is proved. We checked the two operations C and D by computer on ten solids of dimension 2 to 4.
+@video stanley-07-solution
+@sym f_S | The number of staircases that visit exactly the levels in $S$.
+@sym h_T | The staircase numbers after a clever subtraction.
+@sym c | A letter that stands for $1+t_i$. Letters must not change places.
+@sym d | A letter that stands for $t_i+t_{i+1}$.
+@sym \Psi | The cd-index of the solid.
+@sym P_m(f) | The staircase polynomial when the top step is weighted by $f$.
+@sym E | An operation on number tables: add with signs over everything above a face.
+@sym C | Forget the top level of a table.
+@sym D | Forget the top level, then apply $E$ and subtract the old table.
+@sym F_\sigma | A space of vectors attached to the face $\sigma$. Its dimension is a count, so it cannot be negative.
+
+# 1. Staircases on a solid | What do we count?
+? Corner, edge, face | A solid is more than its number of corners. We also want to know how the parts meet.
+Take a convex polytope of dimension $n$. Give its parts *levels*: a corner has level 1, an edge level 2, a polygon level 3 and so on, up to level $n$ for the largest faces. The empty face has level 0. A **staircase** is a list of faces, each one lying inside the next.
+? Climbing up | On a cube: a corner, then an edge at this corner, then a square with this edge. | A cube has $8\cdot3\cdot2=48$ full staircases, one for each of its symmetries.
+For a set $S$ of levels let $f_S$ be the number of staircases that visit exactly the levels in $S$. A cube has $f_{\{1\}}=8$ corners, $f_{\{2\}}=12$ edges, $f_{\{3\}}=6$ squares. Every square has 4 corners, so $f_{\{1,3\}}=24$. For $S=\varnothing$ we set $f_\varnothing=1$.
+? Eight numbers for a cube | There are $2^3$ sets of levels. The eight numbers are $1,8,12,6,24,24,24,48$.
+These numbers are far from independent. For instance $8-12+6=2$. How much do we really have to know?
+? Hidden relations | If you know the corners and faces of a solid, Euler’s formula tells you the edges.
+!stairs | The staircases of a cube, level by level.
+? Three steps up | Each full staircase is one small triangle in the picture.
+
+# 2. Subtract, then rewrite | How the letters c and d appear
+? Two moves | First a subtraction makes the numbers symmetric. Then two letters shorten the list.
+Define new numbers by adding and subtracting over subsets:
+? In and out | Start with $f_T$, take away the staircases that miss one level, add those that miss two, and so on.
+$$h_T=\sum_{S\subseteq T}(-1)^{|T|-|S|}f_S.$$
+? For the cube | $h_\varnothing=1$, $h_1=7$, $h_2=11$, $h_3=5$, $h_{12}=5$, $h_{13}=11$, $h_{23}=7$, $h_{123}=1$.
+The list has a mirror: $T$ and its complement have the same number. Write a variable $t_i$ for level $i$ and collect the numbers in one polynomial, the *staircase polynomial* $P=\sum_Th_T\,t^T$, where $t^T$ is the product of the $t_i$ with $i\in T$.
+? One package | For the cube: $1+7t_1+11t_2+5t_3+5t_1t_2+11t_1t_3+7t_2t_3+t_1t_2t_3$.
+Now try to build $P$ from two kinds of blocks. The letter $c$ takes the next variable and stands for $1+t_i$. The letter $d$ takes the next two and stands for $t_i+t_{i+1}$. The order of the letters matters. For the cube one finds
+? Building blocks | In three variables the possible words are $ccc$, $cd$ and $dc$. For example $dc=(t_1+t_2)(1+t_3)$ and $cd=(1+t_1)(t_2+t_3)$.
+$$P=ccc+6\,dc+4\,cd.$$
+? Eight numbers become three | And one of the three is always 1. | This is data compression without loss.
+:: Theorem 1 (The letters suffice) | paper: Proposition 2.2 | status: full
+? First main fact | It was found by Fine, and proved by Bayer and Klapper.
+For every convex polytope the staircase polynomial can be written in exactly one way as a combination of words in $c$ and $d$. This expression $\Psi$ is called the **cd-index**.
+? Proof in Section 5 | We need a mirror rule first.
+::
+:: Theorem 2 (No negative numbers) | paper: Theorem 1.3
+? The main result | It was conjectured for cell spheres by Bayer and Klapper, and in wider form by Stanley. It is problem 7 on his list.
+All coefficients of the cd-index of a convex polytope are integers and at least 0.
+? Not only polytopes | The proof works for every finite order of faces that looks like a sphere, even if no solid with straight sides exists.
+::
+!table | Choose a solid and read its cd-index.
+? Many solids, no minus sign | The coefficient of $c^n$ is always 1.
+
+# 3. Solids in space | A picture for the numbers
+? Three dimensions | Here we can see what the two numbers mean.
+In dimension 2, a polygon with $k$ corners has $\Psi=cc+(k-2)\,d$. In dimension 3 let $v$, $e$ and $w$ be the numbers of corners, edges and faces.
+? Polygons first | A hexagon has $cc+4d$. Check: $(1+t_1)(1+t_2)+4(t_1+t_2)=1+5t_1+5t_2+t_1t_2$, and $h_1=6-1=5$.
+:: Proposition 3 (Three-dimensional solids) | paper: compare the introduction | status: full
+? The complete formula | Two easy counts give everything.
+$\Psi=ccc+(v-2)\,dc+(w-2)\,cd$.
+? For the cube | $v-2=6$ and $w-2=4$.
+::
+:: Proof | status: full
+? Compare a few coefficients | A cd-expression has only three unknown numbers.
+By Theorem 1 we have $\Psi=\alpha\,ccc+\beta\,dc+\gamma\,cd$. The constant term gives $\alpha=1$. The coefficient of $t_1$ is $\alpha+\beta=h_1=v-1$, and that of $t_3$ is $\alpha+\gamma=h_3=w-1$.
+? Three equations | Now $\beta=v-2$ and $\gamma=w-2$ follow at once.
+::
+There is a nice way to see these numbers. Suppose a round trip along edges visits every corner exactly once. On a cube such a trip uses 8 edges and leaves 4 edges out. The trip is a polygon with $v$ corners, with its own index $cc+(v-2)d$. Each edge that is left out adds $c\,d$. Indeed $e-v=w-2$ by Euler’s formula.
+? A round trip | Such trips are called Hamiltonian cycles. Not every solid has one. | Planning round trips is a famous hard problem in logistics.
+!trip | A round trip on the cube and the four edges it leaves out.
+? What do the coefficients count? | Karu says that he has no general answer. The round trip is the best picture we have.
+
+# 4. Tables of numbers on the faces | A mirror rule
+? A flexible tool | Give each face a weight. Then study what happens to the staircase polynomial.
+Let $\Delta$ be the set of all faces of level 0 to $n$ (without the solid itself), and $\Delta^{\leq m}$ those of level at most $m$. We use one fact about polytopes:
+? One fact only | Everything in Sections 4 to 6 follows from it.
+:: Fact 4 (Euler’s relation) | paper: “Eulerian” in Section 2.4 | status: quoted
+? Alternating sums | For $\sigma$ = the empty face of a solid: $w-e+v-1=1$.
+For each face $\sigma$ in $\Delta$, the sum of $(-1)^{n-\text{level}(\tau)}$ over all $\tau$ in $\Delta$ with $\tau\supseteq\sigma$ is 1. The same holds for the boundary of each face.
+? A classic | For solids it is Euler’s formula $v-e+w=2$. For a corner it says: as many edges as faces meet there.
+::
+Let $f$ be a table that gives a number $f(\sigma)$ to each face of level at most $m$. Its staircase polynomial is
+? Weighted staircases | Only the highest step counts with its weight. For $f=1$ and $m=n$ this is the polynomial $P$ of Section 2.
+$$P_m(f)=\sum_{\sigma_1\subset\dots\subset\sigma_k}f(\sigma_k)\prod_{i\ \text{not visited}}(t_i-1).$$
+? Why $t_i-1$? | Multiplying out reproduces the additions and subtractions of $h_T$. The empty staircase counts with $f(\varnothing)$.
+Sort the staircases by their highest step $\sigma$, of level $k$. The steps below it form a staircase on the boundary of $\sigma$. Let $\Psi_\sigma$ be the staircase polynomial of this boundary, in the variables $t_1,\dots,t_{k-1}$, with $\Psi_\varnothing=1$. Then
+? From big to small | This formula lets us argue by induction on the dimension.
+$$P_m(f)=\sum_{\sigma}f(\sigma)\,\Psi_\sigma\prod_{i=k+1}^m(t_i-1).$$
+? The top level is visited | So no factor $t_k-1$ appears.
+Define a new table $Ef$ by adding with signs over everything above a face: $(Ef)(\sigma)=\sum_{\tau\supseteq\sigma}(-1)^{m-\text{level}(\tau)}f(\tau)$.
+? Looking up | Faces of the top level $m$ count with plus, the next level with minus, and so on. By Fact 4, $E1=1$ when $m=n$.
+:: Lemma 5 (Mirror rule) | paper: Propositions 4.6 and (3) of Section 2.2, for sheaves | status: full
+? $E$ is a mirror | Applying $E$ to the table turns the polynomial around.
+$P_m(Ef)$ arises from $P_m(f)$ by replacing each monomial $t^T$ by $t^{T'}$, where $T'$ is the complement of $T$ in $\{1,\dots,m\}$. In particular the staircase polynomial of a polytope is equal to its own mirror image.
+? The symmetry of $h_T$ | Apply the rule to $f=1$ and $m=n$, where $E1=1$.
+::
+:: Proof | status: full
+? Compute both sides | The mirror image of $t_i-1$ is $1-t_i$.
+Use induction on the level. So each $\Psi_\sigma$ is its own mirror image in $t_1,\dots,t_{k-1}$. In the mirror image of $P_m(f)$ the term of $\sigma$ is
+? One face at a time | The variable $t_k$ did not occur in the term. So its mirror image contains $t_k$. For $\sigma=\varnothing$ there is no such factor.
+$$f(\sigma)\,\Psi_\sigma\,t_k\prod_{i\gt k}(1-t_i)=(-1)^{m-k}f(\sigma)\,\Psi_\sigma\,t_k\prod_{i\gt k}(t_i-1).$$
+? Collect the signs | There are $m-k$ factors, each gives one minus sign.
+On the other side, sort $P_m(Ef)$ by $f$: the number $(-1)^{m-k}f(\sigma)$ is multiplied by $\prod_{i\gt k}(t_i-1)$ and by the sum of $\Psi_\rho\prod_{\text{level}(\rho)\lt i\leq k}(t_i-1)$ over all $\rho\subseteq\sigma$. The term $\rho=\sigma$ gives $\Psi_\sigma$. The terms with $\rho\neq\sigma$ add up to $(t_k-1)$ times the staircase polynomial of the boundary of $\sigma$, which is $(t_k-1)\Psi_\sigma$. Together this is $t_k\Psi_\sigma$, as on the left.
+? They agree | A small sum with a big effect: $\Psi+(t-1)\Psi=t\Psi$.
+::
+
+# 5. Why two letters are enough | Proof of Theorem 1
+? Average with the mirror image | A symmetric polynomial is half the sum of itself and its mirror image.
+:: Proof of Theorem 1 | paper: Proposition 2.2 | status: full
+? Term by term | In the sum each face gives a cd-expression.
+We have $2P=P+(\text{mirror image of }P)$. By the formulas above, the face $\sigma$ of level $k\geq1$ contributes
+? Add the two terms | $\Psi_\sigma$ is a cd-expression by induction, in the variables before $t_k$.
+$$\Psi_\sigma\cdot\bigl(1+(-1)^{n-k}t_k\bigr)\prod_{i=k+1}^n(t_i-1).$$
+? Even or odd | It depends on the number of levels above $\sigma$.
+Two neighbouring factors combine to $(t_i-1)(t_{i+1}-1)=(1+t_i)(1+t_{i+1})-2(t_i+t_{i+1})=cc-2d$. If $n-k$ is even, the contribution is $\Psi_\sigma\,c\,(cc-2d)^{(n-k)/2}$. If $n-k$ is odd, the first bracket is $-(t_k-1)$, and the contribution is $-\Psi_\sigma(cc-2d)^{(n-k+1)/2}$. The empty face gives $2(cc-2d)^{n/2}$ if $n$ is even and 0 if $n$ is odd.
+? Always pairs | In each case the factors can be put into pairs, or one is left over that makes a $c$. | The paper prints the product for the empty face with $i\gt1$. It should start at $i=1$. Then its result is the one given here.
+So $2P$, and hence $P$, is a combination of cd-words. It is unique: different words are independent, because the last letter can be read off. An expression $xc+yd$, with $x$ and $y$ free of $t_n$, has $x+y$ as its coefficient of $t_n$, and what is left determines $x$ and $y$ too.
+? No other way to write it | If $xc+yd=0$, then $x+y=0$ and $x+y\,t_{n-1}=0$. So $y(t_{n-1}-1)=0$.
+::
+
+# 6. Reading off a coefficient | Two operations
+? A machine for the coefficients | Start with a table full of ones. Each letter of the word is an instruction.
+Let $f$ be a table on $\Delta^{\leq m}$. The operation $C$ forgets the top level: $Cf$ is the table $f$ on $\Delta^{\leq m-1}$. The operation $D$ also starts by forgetting the top level. Then it forms $E(Cf)-Cf$. This is 0 on level $m-1$, so we keep only levels up to $m-2$:
+? One level down, two levels down | $c$ has degree 1 and $d$ has degree 2, so the levels fit.
+$$Df=(E-1)\,Cf\quad\text{on }\Delta^{\leq m-2}.$$
+? Why 0 on the top? | A face of the top level has nothing above it except itself. So $E$ does not change its number.
+:: Theorem 6 (The reading rule) | paper: Proposition 1.2 | status: full
+? Follow the word from right to left | After all letters only one number is left, on the empty face.
+Let $W$ be a word in $c$ and $d$ of degree $n$. Start with the table 1 on $\Delta$ and apply the operations $C$ and $D$ given by the letters of $W$, beginning with the *last* letter. The number that remains on the empty face is the coefficient of $W$ in the cd-index.
+? For the word $cd$ on a cube | First $D$: a corner gets $3-1-1=1$ and the empty face gets $12-8+1-1=4$. Then $C$ keeps the 4. Indeed the coefficient of $cd$ is 4.
+::
+!machine | Watch the operations on the cube.
+? Two words | For $dc$ first forget the squares, then forget the edges and use $E-1$.
+:: Proof | status: full
+? Follow the polynomial | See what $C$ and $D$ do to $P_m(f)$.
+**The letter C.** $P_{m-1}(Cf)$ is the coefficient of $t_m$ in $P_m(f)$: the variable $t_m$ comes only from staircases that do not visit level $m$, through the factor $t_m-1$.
+? Forgetting is easy | Staircases that reach level $m$ have no factor with $t_m$ at all.
+**The mirror.** Suppose $P_m(f)=x+y$, where $x$ is a cd-expression of degree $m$ and $y$ one of degree $m-1$. Both are their own mirror images in their variables. So by Lemma 5, $P_m(Ef)=x+y\,t_m$. Hence $P_m(Ef-f)=y\,(t_m-1)$. The table $Ef-f$ is 0 on level $m$, so its polynomial also has the factor $t_m-1$, and we get $P_{m-1}(Ef-f)=y$.
+? $E-1$ isolates $y$ | The part $x$ cancels completely.
+**Both together.** Let $P_m(f)=x+y$ as before, and write $x=x_1c+x_2d$. The coefficient of $t_m$ in $x$ is $x_1+x_2$, and $y$ does not contain $t_m$. So $P_{m-1}(Cf)=x_1+x_2$. Here $x_1$ has degree $m-1$ and $x_2$ degree $m-2$. So we can use the mirror argument for $Cf$ and find $P_{m-2}(Df)=x_2$.
+? Peeling a word | $C$ keeps $x_1$ as the main part, $D$ keeps $x_2$.
+So $C$ passes to the words that end with $c$ and removes this letter, and $D$ does the same for $d$. We begin with $f=1$ and $P_n(1)=\Psi$. After the whole word has been peeled off, the main part is the coefficient of $W$. And $P_0$ of a table is just the number on the empty face.
+? The end of the word | This also shows that the coefficients are integers.
+::
+Now Theorem 2 has a new form: *the tables never contain a negative number.* Forgetting is harmless. The danger is the subtraction $E-1$.
+? What is left to prove | $E$ itself contains minus signs. Why should $(Ef)(\sigma)\geq f(\sigma)$ hold?
+
+# 7. Spaces instead of numbers | A count of dimensions
+? Raise the level | Replace each number by a space of vectors with this dimension. A dimension cannot be negative.
+A **system** $F$ on $\Delta^{\leq m}$ gives each face $\sigma$ a vector space $F_\sigma$, and a linear map $F_\sigma\to F_\tau$ whenever $\tau\subset\sigma$. Going down in two steps must be the same as going down in one. Its table is $f(\sigma)=\dim F_\sigma$. (Mathematicians call such systems *sheaves*.)
+? Rooms and passages | Each face has a room. The passages lead from large faces to small ones.
+For a face $\sigma$ look at the faces above it, level by level, and write down the *row*
+? A row of sums | $\bigoplus$ means: one vector from each space. The arrows add up the maps with signs $\pm1$.
+$$\bigoplus_{\text{level }m}F_\pi\ \to\bigoplus_{\text{level }m-1}F_\pi\ \to\cdots\to F_\sigma.$$
+? Signs from orientation | The signs are chosen such that two arrows in a row give 0. Between two faces that differ by two levels there are exactly two faces, and their contributions cancel.
+The system is **balanced** if this row has no gaps for any $\sigma$: at every place except the first, exactly those vectors go to 0 that come from the place before. Let $N_\sigma$ be the space of vectors in the first place that go to 0. Counting dimensions along the row gives
+? The only place with something new | It is like a queue where everyone steps forward one place: what you see at the front equals an alternating sum.
+$$\dim N_\sigma=\sum_{\tau\supseteq\sigma}(-1)^{m-\text{level}(\tau)}\dim F_\tau=(Ef)(\sigma).$$
+? So $Ef$ is a dimension | This already shows that $Ef$ is not negative.
+:: Fact 7 (The starting system) | paper: Example 4.2 | status: quoted
+? Spheres have no gaps | It is the statement that the boundary of a polytope is a sphere, and so is its surface around each face.
+The system with $F_\sigma=\mathbb R$ for all $\sigma$ in $\Delta$, and with identity maps, is balanced.
+? The topology enters here | All other steps are linear algebra.
+::
+:: Lemma 8 (Forgetting keeps the balance) | paper: Example 4.2 | status: full
+? The operation $C$ | It has a version for systems.
+If $F$ is balanced on $\Delta^{\leq m}$, then its restriction to $\Delta^{\leq m-1}$ is balanced.
+? Shorter rows | Only the first place is cut off.
+::
+:: Proof | status: full
+? Nothing changes further down | The first place is allowed to have a remainder.
+The new row is the old one without its first place. From the third old place on nothing has changed. The second old place is now the first one, and there no condition is required.
+? Done | The definition of “balanced” was made for this.
+::
+
+# 8. The dual system | Building the mirror from spaces
+? The operation $E$ for systems | We look for a system whose table is $Ef$.
+Let $F$ be balanced on $\Delta^{\leq m}$. Put $F^\vee_\sigma=N_\sigma^*$, the space of linear functions on $N_\sigma$. If $\tau\subset\sigma$ there is a natural map $F^\vee_\sigma\to F^\vee_\tau$. So $F^\vee$ is again a system, and its table is $Ef$.
+? The dual system | Linear functions turn arrows around. That is why the maps again go down.
+:: Lemma 9 (The dual is balanced) | paper: Lemma 4.4 | status: outline
+? Nothing is lost | The dual system can be used as well as the original one.
+If $F$ is balanced on $\Delta^{\leq m}$, then so is $F^\vee$.
+? And the dual of the dual is $F$ | The paper proves this too. We do not need it.
+::
+:: Proof (idea) | status: outline
+? Split off the top level | Then use a smaller case.
+Separate the spaces on the top level $m$ from the rest. For a single face $\pi$ of the top level the dual system is constant, with the space $F_\pi^*$ on all faces of $\pi$. Its rows have no gaps, since $\pi$ is a cell. The rest lives on $\Delta^{\leq m-1}$ and is handled by induction. The rows of $F^\vee$ are put together from these two kinds, and a standard comparison of rows shows that no gap appears.
+? Small systems, then all | The comparison is the “long exact sequence”, a basic tool of algebraic topology.
+::
+Now the key question. We want $\dim F^\vee_\sigma-\dim F_\sigma$ to be a dimension. So we look for a map from $F^\vee$ *onto* $F$. Then its kernel, the space of vectors that go to 0, has exactly this dimension.
+? A map onto | If a map from a room of dimension 7 covers all of a room of dimension 4, then the kernel has dimension 3.
+On the top level $F^\vee_\sigma=F_\sigma^*$ has the same dimension as $F_\sigma$. Any such space can be mapped to $F_\sigma$. But the maps for different faces must fit together with the passages of the systems. Here Karu has a beautiful trick: he uses the level *above*, which was just forgotten.
+? Help from above | We had $F$ on level $m+1$ before we applied $C$. This extra information makes the maps fit.
+:: Proposition 10 (A map onto exists) | paper: Proposition 4.8 | status: full
+? The key step | Random choices work.
+Let $F$ be balanced on $\Delta^{\leq m+1}$. Restrict it to $\Delta^{\leq m}$ and form the dual $F^\vee$ there. Then there is a map of systems from $F^\vee$ onto this restriction of $F$.
+? A general existence proof | No special choice is written down. Almost every choice is good.
+::
+!square | How the maps are built, and why they fit.
+? The diamond | Two ways lead from $\pi$ down to $\tau$. Their signs are opposite.
+:: Proof | status: full
+? Go up, across, and down | Each map is a composition of three.
+Choose for each face $\pi$ of level $m+1$ a linear map $\varphi_\pi:F_\pi^*\to F_\pi$. For a face $\sigma$ of level $m$ define
+? From $\sigma$ up to $\pi$ and back | The first arrow is the dual of the passage from $\pi$ to $\sigma$, the last one is the passage itself.
+$$\varphi_\sigma:\ F_\sigma^*\to\bigoplus_{\pi\supset\sigma}F_\pi^*\ \xrightarrow{\ \varphi_\pi\ }\ \bigoplus_{\pi\supset\sigma}F_\pi\to F_\sigma,$$
+? Add over all $\pi$ | One of the two outer arrows carries the signs $\pm1$.
+**They fit together.** For a face $\tau$ of level $m-1$ the maps $\varphi_\sigma$ with $\sigma\supset\tau$ must send whatever is 0 in $F^\vee_\tau$ to 0 in $F_\tau$. Written out, this is a sum over all $\pi\supset\sigma\supset\tau$. For given $\pi$ and $\tau$ there are exactly two faces $\sigma$ between them, and their signs are opposite. So the sum is 0. On lower levels the spaces are determined by the first places of the rows, and the maps follow automatically.
+? The diamond property | It is a consequence of Euler’s relation: between two levels there are exactly two ways.
+**They are onto.** Fix one $\sigma$. Up to signs of the $\varphi_\pi$, choose each $\varphi_\pi$ to be a positive definite symmetric form, like the usual dot product. Since $\bigoplus F_\pi\to F_\sigma$ is onto, the first arrow $F_\sigma^*\to\bigoplus F_\pi^*$ loses nothing. A positive definite form stays positive definite on a smaller space. So $\varphi_\sigma$ is invertible for this choice.
+? Positive stays positive | If $v\cdot v\gt0$ for all vectors, then also for all vectors of a subspace.
+This choice depends on $\sigma$, because of the signs. But the determinant of $\varphi_\sigma$ is a polynomial in the entries of all the $\varphi_\pi$. We have seen that it is not the zero polynomial. The product of these finitely many polynomials, one for each $\sigma$, is not the zero polynomial either. So there is a choice for which all $\varphi_\sigma$ are invertible at once. On lower levels every vector of $F_\tau$ comes from the top level, because the rows have no gaps. So the map is onto everywhere.
+? Avoid finitely many bad curves | If you throw a dart at a wall, you almost surely miss all lines drawn on it. | Engineers call this a generic position. Random tests in computer programs use the same principle.
+::
+
+# 9. The end of the proof | All tables are dimensions
+? Put the parts together | $C$ and $D$ now act on systems.
+:: Lemma 11 (The kernel is balanced) | paper: Lemma 4.7 | status: full
+? The operation $D$ for systems | So we can go on with the next letter.
+In Proposition 10 let $G$ be the kernel of the map. Then $G$ is 0 on level $m$, it is balanced on $\Delta^{\leq m-1}$, and its table is $D$ of the table of $F$.
+? Exactly the table we need | $\dim G_\sigma=(Ef)(\sigma)-f(\sigma)$, where $f$ is the table on $\Delta^{\leq m}$.
+::
+:: Proof | status: full
+? Compare three rows | The rows of $G$, $F^\vee$ and $F$.
+On level $m$ the map is one-to-one, so $G$ is 0 there. Elsewhere $\dim G_\sigma=\dim F^\vee_\sigma-\dim F_\sigma=(Ef)(\sigma)-f(\sigma)$, because the map is onto. In the rows of $F^\vee$ and $F$ only the first place may have a remainder. Comparing the three rows shows that in the row of $G$ only the first two places may have one. The first place is 0. So if we start the row at level $m-1$, only the new first place may have a remainder. This means that $G$ is balanced on $\Delta^{\leq m-1}$.
+? One place to the right | A remainder of $F$ in place 1 can only show up in place 2 of $G$.
+::
+:: Proof of Theorem 2 | status: full
+? A space for each coefficient | Then the coefficient is a dimension.
+Let $W$ be a word of degree $n$. Start with the system of Fact 7, whose table is 1. For the letter $c$ restrict it (Lemma 8). For the letter $d$ pass to the kernel $G$ (Proposition 10 and Lemma 11), restricted to the levels that are left. The tables change exactly by the operations $C$ and $D$. At the end one vector space is left on the empty face. By Theorem 6 its dimension is the coefficient of $W$. So this coefficient is a whole number and not negative.
+? Counting finishes the job | The proof does not tell us *what* the number counts. But it shows that it counts something: the directions of a space.
+::
+The argument used the solid only in two places: Euler’s relation and Fact 7. So it holds for all finite ordered sets with these properties. They are called *Gorenstein\** posets. Stanley had shown before that for this large class no other linear inequality is true in general. So the theorem says all that can be said.
+? Best possible | “Coefficients are not negative” is the strongest linear statement about staircase counts of such objects.
+For special solids there is an older proof by Stanley. If the faces can be glued on one by one in a good order, a *shelling*, then each new face adds words with positive coefficients. Karu recalls this proof as well. His new proof needs no order.
+? Build it face by face | Like the round trip in Section 3, a shelling explains the coefficients by pieces of surface. Convex polytopes do have shellings, but general spheres may not.

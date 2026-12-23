@@ -4176,8 +4176,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Count flags of faces",
-"meta": "Nonnegativity of the cd-index",
+"title": "Counting staircases on a solid with two letters",
+"meta": "Why the cd-index of a polytope is never negative · Our own full explanation with 5 pictures and activities",
 "href": "read/stanley-07.html",
 "state": "available",
 "badge": "Interactive",
