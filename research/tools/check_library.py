@@ -91,6 +91,19 @@ def check_native(slug, guide, html, config):
     else:
         original=(ROOT/'assets/papers'/(slug+'-text.html')).read_text(encoding='utf-8')
         check(original in html and 'class="math ' in original, slug + ': incomplete embedded transcript')
+        ids = set(re.findall(r'\bid="([^"]+)"', original))
+        links = re.findall(r'href="#([^"]+)"', original)
+        check(set(links) <= ids, slug + ': missing cross-reference target')
+        check(not re.search(r'class="eq-number"[^>]*>[^<]+</span><span class="eq-number"', original),
+              slug + ': stacked equation numbers')
+        if slug == 'other-13':
+            check(re.findall(r'<figcaption>Figure (\d+)\.', original) == ['1','2','3','4'],
+                  slug + ': figure captions out of sequence')
+            check('href="#sec:degree">3.2<' not in original and 'id="sec:degree">8.2 ' in original,
+                  slug + ': incorrect degree subsection')
+        if slug == 'other-05':
+            check('<caption>Table A.1.' in original and 'href="#rank:rank:table">1<' not in original,
+                  slug + ': incorrect appendix table reference')
     figures = {}
     for i, section in enumerate(guide['sections'], 1):
         for j, part in enumerate(section['parts'], 1):

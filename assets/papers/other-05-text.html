@@ -12,7 +12,7 @@ of elements <span class="math inline">\(x\)</span> and <span class="math inline"
 partial order place <span class="math inline">\(x\)</span> earlier than
 <span class="math inline">\(y\)</span>.</p>
 </div>
-</header>
+</header><nav aria-label="Contents" class="paper-contents"><strong>Contents</strong><a href="#introduction">1. Introduction<span>2</span></a><a href="#sec:opening-replay">2. The fourth and fifth labels<span>4</span></a><a href="#twoideals">3. A displacement bound from two ideals<span>11</span></a><a href="#sec:third-any-width">4. A third child after the fifth code seven, without a width bound<span>13</span></a><a href="#bzero">5. The case with no code 2 or 3<span>15</span></a><a href="#gated">6. Conditional insertion with prescribed first blocks<span>21</span></a><a href="#estimates-from-the-first-two-minima">7. Estimates from the first two minima<span>22</span></a><a href="#a-gap-before-a-delayed-element">8. A gap before a delayed element<span>23</span></a><a href="#sec:d2seven">9. Two children of the first point and codes seven, seven<span>26</span></a><a href="#sec:continue-opening">10. The openings with fifth code two, three or five<span>29</span></a><a href="#fivecase">11. Two children and fifth code five<span>31</span></a><a href="#twelvecase">12. Twelve remaining nine-label words<span>32</span></a><a href="#lastpart">13. Completing the case of fifth code seven<span>34</span></a><a href="#hex:rank">Appendix A. A gap above one third for posets of width at least 32<span>39</span></a><a href="#hex:min">Appendix B. The first labels of a finite poset at balance at most one third<span>55</span></a><a href="#bibliography">References<span>76</span></a></nav>
 <p><em>Status and scope.</em> This is a proposed computer-assisted
 proof. The finite calculations are reproducible. The mathematical
 reductions and the translation into certificate tests require
@@ -185,7 +185,7 @@ of <span class="math inline">\(12\)</span> and <span class="math inline">\(21\)<
 <p>We prove the lemma by conditional insertion. For some rows the
 general rank bounds do not suffice, so we first derive sharper estimates
 for a late element whose sole predecessor is <span class="math inline">\(x\)</span>.</p>
-<h2 id="late-elements-and-the-cone-measure">Late elements and the cone
+<h2 id="late-elements-and-the-cone-measure">2.1. Late elements and the cone
 measure</h2>
 <p>Set <span class="math inline">\(t=1/3\)</span>, <span class="math inline">\(c=2/3\)</span>, <span class="math inline">\(X=h_x\)</span>, <span class="math inline">\(Y=h_y\)</span>, and <span class="math inline">\(q=\mathbb P(y\mathrel{\triangleleft}x)\le
 t\)</span>. The probability that a given minimum appears first cannot
@@ -227,7 +227,7 @@ inequalities. Thus <span class="math inline">\(S(a+b)\le
 S(a)S(b)\)</span> for <span class="math inline">\(a,b\ge0\)</span>.
 Integrating gives <span class="math inline">\(\mathbb E_Q
 T^2\le2\mu^2\)</span>.</p>
-<h2 id="an-estimate-using-the-earlier-neighbor">An estimate using the
+<h2 id="an-estimate-using-the-earlier-neighbor">2.2. An estimate using the
 earlier neighbor</h2>
 <p>Put <span class="math inline">\(A=Z_u-Z_x\)</span>, <span class="math inline">\(B=\mathbb P_P(A&lt;0)\)</span>, <span class="math inline">\(\sigma=\mathbb P_Q(A&lt;0)\)</span>, <span class="math inline">\(\rho=1-\sigma\)</span>, <span class="math inline">\(\alpha=\mathbb P_Q(0&lt;A&lt;T)\)</span>, <span class="math inline">\(g=\mathbb E_Q(A\mid A&gt;0)\)</span> and <span class="math inline">\(p=\mathbb P_P(v\mathrel{\triangleleft}u)\le
 t\)</span>. Here <span class="math inline">\(u,v\)</span> are
@@ -310,7 +310,7 @@ then apply Cauchy–Schwarz with weights <span class="math inline">\(\alpha,1-\a
 endpoint by concavity. For the nonlinear term write <span class="math inline">\(L=c-\xi\)</span> and <span class="math inline">\(J=\sqrt{L^2-2(1+\lambda)t^2}\)</span>. The second
 derivative of <span class="math inline">\((\xi+J)^2/2\)</span> is <span class="math inline">\((1-L/J)^2-(\xi+J)(L^2-J^2)/J^3\le0\)</span>, and
 use continuity at zero.</p>
-<h2 id="an-estimate-using-the-later-neighbor">An estimate using the
+<h2 id="an-estimate-using-the-later-neighbor">2.3. An estimate using the
 later neighbor</h2>
 <p>In the cone for <span class="math inline">\(Q\)</span> write <span class="math inline">\(D=Z_z-Z_x\)</span>, and let <span class="math inline">\(\nu=\mathbb P_P(D&gt;0)\ge 1-q^2\ge 8/9\)</span>.
 The mean of <span class="math inline">\((-D)_+\)</span> in <span class="math inline">\(P\)</span> is at most <span class="math inline">\((1-\nu)/c\)</span>, since after <span class="math inline">\(z\)</span> but before <span class="math inline">\(x\)</span> the chance of <span class="math inline">\(x\)</span> being next is at least <span class="math inline">\(c\)</span>. By FKG <span class="math display">\[c\mu\le\mathbb E_Q\min(D_+,T)\le\mathbb
@@ -370,7 +370,7 @@ subtracted quadratic in <span class="math inline">\(r\)</span> by the
 smaller endpoint value. It bounds <span class="math inline">\(\log
 d\)</span> by eight terms of the series for <span class="math inline">\(2\operatorname{arctanh}((d-1)/(d+1))\)</span> and
 a geometric tail.</p>
-<h2 id="a-rational-test-for-lower-bounds-on-h_u">A rational test for
+<h2 id="a-rational-test-for-lower-bounds-on-h_u">2.4. A rational test for
 lower bounds on <span class="math inline">\(h_u\)</span></h2>
 <p>We first justify the bounds on <span class="math inline">\(B,\sigma\)</span> used when <span class="math inline">\(u\)</span> does not lie above <span class="math inline">\(x\)</span>. Then <span class="math inline">\(u\)</span> lies above <span class="math inline">\(y\)</span>. If the first probability of <span class="math inline">\(x\)</span> is <span class="math inline">\(a\)</span> in a poset with just these minima, the
 probability of <span class="math inline">\(u\mathrel{\triangleleft}x\)</span> is at most
@@ -416,7 +416,7 @@ square root in <span class="math inline">\(G\)</span> down to eight
 decimals increases the expression. All comparisons, including
 admissibility of <span class="math inline">\(\lambda\)</span> and
 positivity of denominators, use rational arithmetic.</p>
-<h2 id="applying-the-test">Applying the test</h2>
+<h2 id="applying-the-test">2.5. Applying the test</h2>
 <p>The two gaps around <span class="math inline">\(v\)</span> sum to at
 most <span class="math inline">\(5.6\)</span>, so <span class="math inline">\(0.44+0.0938W\le2.8\)</span> and <span class="math inline">\(m\le W+X+1.8&lt;29\)</span>. Test <span class="math inline">\(L=m-2.8\)</span> for <span class="math inline">\(19\le m\le29\)</span> with both choices for <span class="math inline">\(x\prec u\)</span> and with <span class="math inline">\(k=0\)</span>. This rules out <span class="math inline">\(m\ge19\)</span>. If <span class="math inline">\(E_n\)</span> denotes the event that the first
 entry is <span class="math inline">\(x\)</span> and the second is
@@ -444,7 +444,7 @@ through <span class="math inline">\(u\)</span> is above <span class="math inline
 <span class="math inline">\(x\)</span> and <span class="math inline">\(u\)</span>. In the remaining case <span class="math inline">\(D_u\subseteq\{x,y\}\)</span>, since every other
 predecessor would be such an intermediate point. Its last predecessor
 has expected rank at most <span class="math inline">\(X+Y-1\le3.4\)</span>. Test <span class="math inline">\(I(A+F(m-2-n),3.4)\)</span> with <span class="math inline">\(k=0\)</span>.</p>
-<h2 id="four-additional-prefixes">Four additional prefixes</h2>
+<h2 id="four-additional-prefixes">2.6. Four additional prefixes</h2>
 <p>The only further estimate used is <span class="eq-number" id="op:special">(5)</span><span class="math display">\[\label{op:special}
                    h_9\le8.63+14\mathbb P(E_9)\]</span> when <span class="math inline">\(m\ge10\)</span> and the codes <span class="math inline">\(d_4,\ldots,d_9\)</span> are one of <span class="math display">\[\begin{array}{rrrrrr}
 7&amp;7&amp;15&amp;63&amp;63&amp;127\\
@@ -508,7 +508,7 @@ the case <span class="math inline">\(x\nprec u\)</span>.</p></li>
 u\)</span> even if the earlier point <span class="math inline">\(j\)</span> is above <span class="math inline">\(y\)</span> but not above <span class="math inline">\(x\)</span>. The checker verifies all 530 tests,
 with slack greater than <span class="math inline">\(0.00042\)</span>.
 This proves <a data-reference="op:special" data-reference-type="eqref" href="#op:special">(5)</a> by <a data-reference="op:mark" data-reference-type="eqref" href="#op:mark">(4)</a>.</p>
-<h2 id="exhaustive-insertion-certificates">Exhaustive insertion
+<h2 id="exhaustive-insertion-certificates">2.7. Exhaustive insertion
 certificates</h2>
 <p>Let <span class="math inline">\(n\)</span> be the number of true
 initial labels specified. Extend the code word by any nonempty ideal of
@@ -763,7 +763,7 @@ x\prec j\ \text{for all }3\le j\le n&amp;8.05&amp;8.69&amp;9.33
 \end{array}\]</span> together with <span class="math display">\[\Pr(f(x)=1,\ f^{-1}(2)&gt;n)&gt;0.021 .\]</span>
 Here <span class="math inline">\(f^{-1}(2)\)</span> is the label in the
 second position.</p>
-<h2 id="the-modified-comparison">The modified comparison</h2>
+<h2 id="the-modified-comparison">4.1. The modified comparison</h2>
 <p>We detail the numerical tests in <code>third/caps.py</code>. Let
 <span class="math inline">\(v=m\)</span>, <span class="math inline">\(u=m-1\)</span>, <span class="math inline">\(z=m+1\)</span> and <span class="math inline">\(\mu=e(P)/e(P\setminus\{v\})\)</span>. Equations <a data-reference="op:earlier" data-reference-type="eqref" href="#op:earlier">(2)</a> and <a data-reference="op:later" data-reference-type="eqref" href="#op:later">(3)</a>
 apply without change. Their proofs use only <span class="math inline">\(D_v=\{x\}\)</span>, the two minima, the comparison
@@ -857,7 +857,7 @@ restriction.</p>
 <p>We work with an initial segment of the labels and bound the
 probability that the next point lies outside it. This avoids any bound
 on the size of <span class="math inline">\(F_4\)</span>.</p>
-<h2 id="initial-bounds">Initial bounds</h2>
+<h2 id="initial-bounds">5.1. Initial bounds</h2>
 <p>Assume a strict counterexample. The rank estimates in Appendix <a data-reference="hex:rank" data-reference-type="ref" href="#hex:rank">A</a> give <span class="math display">\[\mathbb
 P(j\mathrel{\triangleleft}i)&lt;1/3\quad(i&lt;j),\qquad
   |h_i-i|\le1.794,\qquad h_{i+1}-h_i\ge0.6666 .\]</span> Let <span class="math inline">\(a_i\)</span> denote the probability that <span class="math inline">\(i\)</span> appears immediately after its last
@@ -894,7 +894,7 @@ available with total first probability at least <span class="math inline">\(1-x\
 children. Hence <span class="eq-number" id="bz:li">(6)</span><span class="math display">\[\label{bz:li}
        N a_c \ge x(3-x), \qquad
        \mathbb P(\text{start with }1,c)=a_c-x/N.\]</span></p>
-<h2 id="a-rank-estimate-for-a-later-child">A rank estimate for a later
+<h2 id="a-rank-estimate-for-a-later-child">5.2. A rank estimate for a later
 child</h2>
 <p>We first bound the mean rank of an earlier point in terms of the mean
 ranks of a child and a later point above its parent.</p>
@@ -977,7 +977,7 @@ h_{m-1}\le0.690(m+2.794)+0.310(4/3)-1/6
 a_c\ge x(3-x)\)</span>. If <span class="math inline">\(x\le0.4\)</span>,
 this gives at least <span class="math inline">\((8/13)/26.691&gt;0.023\)</span>. Otherwise <span class="math inline">\(T\ge2\)</span> gives <span class="math inline">\(a_c\ge2x/N\)</span>, so <span class="math inline">\(a_c-x/N\ge x/N&gt;0.4/(2h_2-1)\)</span>, which
 suffices since <span class="math inline">\(h_2\le3.794\)</span>.</p>
-<h2 id="two-children-and-the-first-probabilities-after-them">Two
+<h2 id="two-children-and-the-first-probabilities-after-them">5.3. Two
 children and the first probabilities after them</h2>
 <p>Suppose <span class="math inline">\(d=2\)</span> and <span class="math inline">\(d_3=d_4=1\)</span>. For an ideal <span class="math inline">\(J\)</span>, let <span class="math inline">\(W_J=e(P\smallsetminus J)/e(P)\)</span> denote the
 probability of any one specified ordering of <span class="math inline">\(J\)</span> as a prefix. Use masks as subscripts.
@@ -1045,7 +1045,7 @@ monotonicity, for every named ideal <span class="math inline">\(J\)</span> conta
 Indeed every original minimum in the group is still available after
 deleting <span class="math inline">\(J\)</span>. Unnamed members
 contribute to <span class="math inline">\(\lambda_J\)</span>.</p>
-<h2 id="initial-scores">Initial scores</h2>
+<h2 id="initial-scores">5.4. Initial scores</h2>
 <p>Start with the codes <span class="math inline">\(0,0,1,1\)</span> and
 counts <span class="math inline">\(d\in\{2,\ldots,10\}\)</span>. Here
 <span class="math inline">\(10\)</span> represents all <span class="math inline">\(d\ge10\)</span> since this first stage ends at
@@ -1088,7 +1088,7 @@ require a later neighbor. Thus every score has nonpositive expectation.
 Each line in <code>initial.txt</code> lists <span class="math inline">\(s\)</span>, the test, the codes, the rank weights,
 the inversion weights in increasing order of <span class="math inline">\(j\)</span> and then <span class="math inline">\(i\)</span>, and the indicated extra weights when
 applicable. A final extra weight of zero is used for ninth code <span class="math inline">\(75\)</span>.</p>
-<h2 id="continuation-scores">Continuation scores</h2>
+<h2 id="continuation-scores">5.5. Continuation scores</h2>
 <p>For <a data-reference="bz:exception" data-reference-type="eqref" href="#bz:exception">(11)</a> continue by appending
 any ideal of the prefix with mask greater than three. This is exhaustive
 because all children are already named and the codes <span class="math inline">\(0,2,3\)</span> are excluded. At a tested prefix we
@@ -1127,7 +1127,7 @@ parameters in between. <span class="math display">\[\begin{array}{ll}
 \bottomrule
 \end{array}\]</span> The three run terms are <span class="math inline">\(W_{15}\)</span> times <span class="math inline">\(3/2+3v/2+l-u\)</span>, <span class="math inline">\(1+4l-3v\)</span> and <span class="math inline">\(12l-1\)</span>, respectively. By the preceding
 estimates every score has nonpositive expectation.</p>
-<h2 id="checking-each-exterior-order">Checking each exterior order</h2>
+<h2 id="checking-each-exterior-order">5.6. Checking each exterior order</h2>
 <p>Fix a linear extension of the exterior <span class="math inline">\(P\smallsetminus[s]\)</span>. A named point’s
 deadline is the number of exterior points before its first exterior
 successor, or the exterior size if it has none. Its slot is the number
@@ -1285,10 +1285,10 @@ p_2(\{1,3\})=uv'/v,\quad p_2(\{1,4\})=uw'/w,\quad vs=wt
 The probability masses of elements with predecessor sets <span class="math inline">\(\{1,3\}\)</span> and <span class="math inline">\(\{1,4\}\)</span> immediately after the respective
 deletions are <span class="math display">\[k_3=1-uv'/v-s,\qquad
 k_4=1-uw'/w-t.\]</span> Let <span class="math inline">\(q=1/3\)</span>. Each of the following inequalities
-counts disjoint prefixes or families of extensions. <span class="eq-number" id="st43">(12)</span><span class="eq-number" id="st32">(13)</span><span class="math display">\[\begin{aligned}
-q&amp;&gt;rw+(1-r+ru+2rue)w',\label{st43}\\
+counts disjoint prefixes or families of extensions. <span class="eq-anchor" id="st43"></span><span class="eq-anchor" id="st32"></span><span class="math display">\[\begin{aligned}
+q&amp;&gt;rw+(1-r+ru+2rue)w',\label{st43}&amp;\quad\text{(12)}\\
 q&amp;&gt;rv\big(1+s(1+k_4)\big)
-    \ge rv\big(1+w(1+u+w)-uw'\big).\label{st32}
+    \ge rv\big(1+w(1+u+w)-uw'\big).\label{st32}&amp;\quad\text{(13)}
 \end{aligned}\]</span> For <a data-reference="st43" data-reference-type="eqref" href="#st43">(12)</a>, count extensions with <span class="math inline">\(4\)</span> before <span class="math inline">\(3\)</span>. Use prefixes <span class="math inline">\(14\)</span>, <span class="math inline">\(124\)</span>, extensions starting with <span class="math inline">\(2\)</span> where <span class="math inline">\(4\)</span> immediately follows <span class="math inline">\(1\)</span>, and prefixes <span class="math inline">\(12b4\)</span> or <span class="math inline">\(21b4\)</span> with <span class="math inline">\(D_b=\{2\}\)</span> or <span class="math inline">\(\{1,2\}\)</span>. After <span class="math inline">\(2\)</span> starts the list, <span class="math inline">\(3,4\)</span> are unavailable until <span class="math inline">\(1\)</span> occurs, and the chance of <span class="math inline">\(4\)</span> immediately thereafter is at least
 <span class="math inline">\(w'\)</span>. The same lower bound
 applies after <span class="math inline">\(12b\)</span> or <span class="math inline">\(21b\)</span>. For <a data-reference="st32" data-reference-type="eqref" href="#st32">(13)</a>, count
@@ -1348,13 +1348,13 @@ H=h_x-M,\quad W=h_y-M,\quad
 a=\Pr(f(y)=f(x)+1),\quad \mu=1/a_y .\]</span> As usual use zero for the
 maximum over an empty set and <span class="math inline">\(n+1\)</span>
 for the first successor position when there is no successor. If <span class="math inline">\(D\subseteq D_x\)</span>, put <span class="math inline">\(m=\#\{v\in D_x:D\subseteq D_v\}\)</span>. Then
-<span class="eq-number" id="pxH">(14)</span><span class="eq-number" id="pxW">(15)</span><span class="eq-number" id="pxmain">(16)</span><span class="math display">\[\begin{aligned}
+<span class="eq-anchor" id="pxH"></span><span class="eq-anchor" id="pxW"></span><span class="eq-anchor" id="pxmain"></span><span class="math display">\[\begin{aligned}
 H&amp;\le \tfrac1{3a}+\tfrac\mu9-\tfrac m6
-       \le \tfrac4{9a}-\tfrac m6,\label{pxH}\\
-W-H&amp;\ge\tfrac1{9a}+\tfrac13+\tfrac m6,\label{pxW}\\
+       \le \tfrac4{9a}-\tfrac m6,\label{pxH}&amp;\quad\text{(14)}\\
+W-H&amp;\ge\tfrac1{9a}+\tfrac13+\tfrac m6,\label{pxW}&amp;\quad\text{(15)}\\
 h_y-h_x&amp;\ge \max\big\{\tfrac23+\tfrac m2,
               \tfrac14(h_x-M)+\tfrac13+\tfrac{5m}{24}\big\}.
-              \label{pxmain}
+              \label{pxmain}&amp;\quad\text{(16)}
 \end{aligned}\]</span> If <span class="math inline">\(D\)</span> need
 not lie in <span class="math inline">\(D_x\)</span>, put <span class="math inline">\(B=\Pr(f(x)&lt;T)\)</span>. When <span class="math inline">\(B&lt; (2-\sqrt2)/3\)</span> one still has <span class="eq-number" id="pxB">(17)</span><span class="math display">\[\label{pxB}
 h_y-h_x\ge \tfrac13+B+
@@ -1429,7 +1429,7 @@ is <span class="math inline">\(1-p-B\)</span> with the same cap <span class="mat
 two. Therefore <span class="math display">\[W-H\ge\frac{(2/3-B)^2/2-1/9}{a}+\frac13+\frac32 B
 .\]</span> Weakening the coefficient <span class="math inline">\(3/2\)</span> to <span class="math inline">\(1\)</span> and eliminating <span class="math inline">\(1/a\)</span> gives <a data-reference="pxB" data-reference-type="eqref" href="#pxB">(17)</a>. ◻</p>
 </div>
-<h2 id="a-sharper-inequality-for-general-predecessor-ideals">A sharper
+<h2 id="a-sharper-inequality-for-general-predecessor-ideals">8.1. A sharper
 inequality for general predecessor ideals</h2>
 <p>Assume <span class="math inline">\(D\)</span> is nonempty and <span class="math inline">\(B=\Pr(f(x)&lt;T)\le1/3\)</span>. Then <span class="eq-number" id="pxsharp">(18)</span><span class="math display">\[\label{pxsharp}
 h_y-h_x\ge \tfrac13+
@@ -1460,7 +1460,7 @@ negative part, at most <span class="math inline">\(p^2/a\)</span>, gives
 \frac{(1-p)(1-p-B)/2-p^2}{a}+\frac{1-p}{2}
 \ge \frac{1/9-B/3}{a}+\frac13 .\]</span> Combine this with <span class="math inline">\(H+B\le (4/9-B/3)/a\)</span>. ◻</p>
 </div>
-<h2 id="numerical-caps-for-delayed-elements">Numerical caps for delayed
+<h2 id="numerical-caps-for-delayed-elements">8.2. Numerical caps for delayed
 elements</h2>
 <p>Use the hypotheses of the first two minima estimates. Suppose <span class="math inline">\(y\)</span> is a label with no earlier code <span class="math inline">\(2\)</span> and with <span class="math inline">\(D_y\in\{\{2\},\{1,2\}\}\)</span>. Let <span class="math inline">\(x=y-1\ge8\)</span>, <span class="math inline">\(B=\Pr(f(x)&lt;f(2))\)</span>. Every label from
 <span class="math inline">\(3\)</span> through <span class="math inline">\(x\)</span> is above <span class="math inline">\(1\)</span>, since otherwise a minimal label above
@@ -1497,7 +1497,7 @@ minima as above. For an ideal <span class="math inline">\(A\)</span>,
 let <span class="math inline">\(M(A)\)</span> be the expected rank of
 its last point. We write <span class="math inline">\(d_j\)</span> for
 the bit mask of <span class="math inline">\(D_j\)</span>.</p>
-<h2 id="a-mark-for-a-point-outside-the-prefix">A mark for a point
+<h2 id="a-mark-for-a-point-outside-the-prefix">9.1. A mark for a point
 outside the prefix</h2>
 <p>For a true prefix of length <span class="math inline">\(n=9\)</span>
 or <span class="math inline">\(10\)</span> with no code <span class="math inline">\(2\)</span> or <span class="math inline">\(3\)</span>, write <span class="math inline">\(y\)</span> for the first label with one of these
@@ -1515,7 +1515,7 @@ puts <span class="math inline">\(2\)</span> strictly after position
 is zero. Thus each grouped sum in the checker keeps these counts for all
 <span class="math inline">\(k\)</span>, using the same cumulative sums
 as for the rank coefficients.</p>
-<h2 id="the-last-six-ten-label-prefixes">The last six ten-label
+<h2 id="the-last-six-ten-label-prefixes">9.2. The last six ten-label
 prefixes</h2>
 <p>For the following values of <span class="math inline">\((d_7,d_8,d_9,d_{10})\)</span> we use a sharper
 bound. <span class="math display">\[\begin{array}{ccc}
@@ -1563,7 +1563,7 @@ insertion. Use the incoming bound <span class="math inline">\(I(A+F(x-11),9.694)
           \le h_4+h_3/3\le6.463 ,\]</span> since <span class="math inline">\(h_3\le(h_5+h_1)/2\le4.097\)</span>. Use <span class="math inline">\(L_j(6.463)\)</span> at <span class="math inline">\(j=x\)</span> and its propagated bound for <span class="math inline">\(j&lt;x\)</span>. The test covers <span class="math inline">\(0\le B\le0.14\)</span> by 28 intervals of length
 <span class="math inline">\(1/200\)</span>. For all <span class="math inline">\(5549\)</span> comparisons the lower bound exceeds
 the upper bound by more than <span class="math inline">\(0.0271\)</span>, proving <a data-reference="d2:final" data-reference-type="eqref" href="#d2:final">(20)</a>.</p>
-<h2 id="when-the-fifth-and-sixth-codes-are-both-seven">When the fifth
+<h2 id="when-the-fifth-and-sixth-codes-are-both-seven">9.3. When the fifth
 and sixth codes are both seven</h2>
 <p>Here the first six codes are <span class="math inline">\((0,0,1,1,7,7)\)</span>, no later code is <span class="math inline">\(1\)</span>, and some code is <span class="math inline">\(2\)</span> or <span class="math inline">\(3\)</span>. We handle the <span class="math inline">\(35\)</span> nine-label words in
 <code>parents</code>. Write <span class="math inline">\(D=1.694\)</span>
@@ -1682,7 +1682,7 @@ predecessor ideal allowed. The files <code>front2.txt</code>,
 over, in the corresponding <code>live</code> files, consist of <span class="math inline">\(19\)</span>, <span class="math inline">\(62\)</span> and <span class="math inline">\(57\)</span> words of length eight. Each has
 precisely two occurrences of code <span class="math inline">\(1\)</span>
 so far.</p>
-<h2 id="a-third-child">A third child</h2>
+<h2 id="a-third-child">10.1. A third child</h2>
 <p>We exclude <span class="math inline">\(d\ge3\)</span> for all <span class="math inline">\(138\)</span> words. Use the notation of Section <a data-reference="sec:opening-replay" data-reference-type="ref" href="#sec:opening-replay">2</a>. We have <span class="math inline">\(Y=h_2\le3.4\)</span>. For <span class="math inline">\(s=2,3\)</span> this follows from <span class="math inline">\(2Y\le h_5\le6.8\)</span>. For <span class="math inline">\(s=5\)</span>, <span class="math inline">\(2h_3-X\le h_5\)</span> gives <span class="math inline">\(h_3\le4.15\)</span>, and the gap preceding <span class="math inline">\(3\)</span> gives <span class="math inline">\(1.0735Y\le0.9265h_3+0.0735X-0.387\)</span>. Let
 <span class="math inline">\(m\ge9\)</span> be the next label with code
 <span class="math inline">\(1\)</span> and <span class="math inline">\(u=m-1\)</span>. We use <span class="math display">\[\begin{array}{c|cc}
@@ -1718,7 +1718,7 @@ incoming and outgoing gaps at <span class="math inline">\(j\)</span>,
 since <span class="math inline">\(D_j=\{2\}\)</span>. Here <span class="math inline">\(I,g\)</span> are as in Section <a data-reference="sec:opening-replay" data-reference-type="ref" href="#sec:opening-replay">2</a>. All <span class="math inline">\(1042\)</span> comparisons succeed, with slack
 greater than <span class="math inline">\(0.000511\)</span> whenever the
 test interval is nonempty.</p>
-<h2 id="insertion-with-the-extra-caps">Insertion with the extra
+<h2 id="insertion-with-the-extra-caps">10.2. Insertion with the extra
 caps</h2>
 <p>Use ordinary rank and inversion scores with caps initially <span class="math inline">\(C_1=1.5\)</span>, <span class="math inline">\(C_i=i+1.794\)</span> for <span class="math inline">\(i&gt;1\)</span>. For <span class="math inline">\(d=2\)</span> lower <span class="math inline">\(C_2\)</span> initially to <span class="math inline">\(2.956\)</span>, using <span class="math inline">\(h_2&lt;2.95\)</span> from Section 7, which has no
 width hypothesis. For <span class="math inline">\(j=n,\ldots,2\)</span>
@@ -1740,7 +1740,7 @@ word append every nonempty predecessor ideal except code <span class="math inlin
 of <code>nine.txt</code>. The four words <span class="math display">\[(0,0,1,1,3,7,15,31,r),\qquad
 r=39,47,55,63,\]</span> go to the separate twelve-prefix calculation. We
 detail the other eight here.</p>
-<h2 id="eight-splits-at-nine-labels">Eight splits at nine labels</h2>
+<h2 id="eight-splits-at-nine-labels">10.3. Eight splits at nine labels</h2>
 <p>For a set <span class="math inline">\(A\)</span> of named labels let
 <span class="math inline">\(U(A)\)</span> denote the event that some
 label beyond <span class="math inline">\(9\)</span> precedes at least
@@ -1790,7 +1790,7 @@ without a later <span class="math inline">\(5\)</span>, use the second
 row if a later <span class="math inline">\(2\)</span> or <span class="math inline">\(3\)</span> exists (<code>late2.txt</code>).
 Otherwise use the third row if a later <span class="math inline">\(7\)</span> exists (<code>late7.txt</code>). If
 none exists, use ordinary caps (<code>other.txt</code>).</p>
-<h2 id="coverage-and-the-conditional-polynomials">Coverage and the
+<h2 id="coverage-and-the-conditional-polynomials">10.4. Coverage and the
 conditional polynomials</h2>
 <p>For each test the first exterior point has a nonempty predecessor
 ideal in the named prefix. Exclude from its possible masks those codes
@@ -1904,7 +1904,7 @@ thousandths, when <span class="math inline">\(D_i\)</span> is empty, a
 singleton or <span class="math inline">\(\{1,2\}\)</span>. Use zero, the
 current predecessor cap, or the given bound on <span class="math inline">\(M(\{1,2\})\)</span> for <span class="math inline">\(R_i\)</span>. This follows from uniform
 insertion.</p>
-<h2 id="the-numerical-bound-with-the-new-displacement">The numerical
+<h2 id="the-numerical-bound-with-the-new-displacement">12.1. The numerical
 bound with the new displacement</h2>
 <p>Take a delayed label <span class="math inline">\(y&gt;n\)</span>,
 <span class="math inline">\(n=9\)</span> or <span class="math inline">\(10\)</span>, and <span class="math inline">\(x=y-1\)</span>. We use the following choices.</p>
@@ -1927,7 +1927,7 @@ cases <span class="math inline">\(x,y\)</span> are incomparable and
 quadratic, and <code>tight.py</code> verifies the endpoints. Thus <span class="math inline">\(F(M_0+Z)\le M_0+Z-1-D\)</span> and <span class="math inline">\(y\le M_0+Z\)</span>. Since <span class="math inline">\(F(y)-0.70y\)</span> increases with <span class="math inline">\(y\)</span>, subtracting the span <span class="math inline">\(0.70(y-1-j)-0.072\)</span> yields, for <span class="math inline">\(8\le j\le n\)</span>, <span class="math display">\[h_j\le0.70j+2.625+0.30M_0+K_j U_n(a),
 \qquad K_8=K_9=8.4,\quad K_{10}=10.2 .\]</span> For <span class="math inline">\(B&gt;0.11\)</span> this follows directly from
 displacement, since the rows use <span class="math inline">\(M_0\ge2.80\)</span> and <span class="math inline">\(M_0\ge3.20\)</span> if <span class="math inline">\(n=10\)</span>.</p>
-<h2 id="two-tighter-bounds">Two tighter bounds</h2>
+<h2 id="two-tighter-bounds">12.2. Two tighter bounds</h2>
 <p>Consider the following two ten-label words, given by their last six
 codes. Put <span class="math inline">\(a=2\)</span>. For each row the
 table specifies the choice of <span class="math inline">\(y\)</span>,
@@ -1969,7 +1969,7 @@ the assumed lower bound on <span class="math inline">\(h_{10}\)</span>.
 The table follows. For <span class="math inline">\(j=8,9,10\)</span> we
 may thus use <span class="math inline">\(H-0.666(10-j)+10U_{10}(2)\)</span> as an upper
 bound on <span class="math inline">\(h_j\)</span>.</p>
-<h2 id="certificate-coverage">Certificate coverage</h2>
+<h2 id="certificate-coverage">12.3. Certificate coverage</h2>
 <p>Use the gated calculation of Section 6. The default gates are <span class="math inline">\(2,5,9\)</span>. A first exterior point has a
 nonempty predecessor ideal different from <span class="math inline">\(\{1\}\)</span>, and if it omits <span class="math inline">\(2\)</span> it must contain one of <span class="math inline">\(3,4\)</span> and therefore also <span class="math inline">\(1\)</span>. Whenever there is no code <span class="math inline">\(2\)</span>, every label from <span class="math inline">\(3\)</span> on is above <span class="math inline">\(1\)</span>, so gate <span class="math inline">\(2\)</span> may be replaced by <span class="math inline">\(3\)</span>. If there is no code <span class="math inline">\(5\)</span>, gates <span class="math inline">\(2,9\)</span> alone suffice. Indeed, a first
 exterior point with neither <span class="math inline">\(2\)</span> nor
@@ -2013,7 +2013,7 @@ the nonpositive expectation of the corresponding scores.</p>
 <code>insert/</code> and <code>seven/</code> check this part. We specify
 the full tree to make clear why the positive-<span class="math inline">\(b\)</span> hypothesis suffices regardless of how
 far out the first occurrence of a small code might be.</p>
-<h2 id="first-reductions">First reductions</h2>
+<h2 id="first-reductions">13.1. First reductions</h2>
 <p>Start at <span class="math inline">\(0,0,1,1,7\)</span>. At every
 step adjoin every nonempty ideal except the ideal <span class="math inline">\(\{1\}\)</span>. The first exterior point has all
 of its predecessors among the named labels. If these include <span class="math inline">\(2\)</span> they contain gate <span class="math inline">\(2\)</span>. Otherwise, since the exterior code
@@ -2064,7 +2064,7 @@ remaining words, the <span class="math inline">\(35\)</span> with <span class="m
 words in <code>twelve/roots.txt</code>, treated in Section 12. This
 leaves nine words with <span class="math inline">\(d_6=2\)</span> and
 <span class="math inline">\(36\)</span> with <span class="math inline">\(d_6=3\)</span>.</p>
-<h2 id="from-ten-labels-to-eleven">From ten labels to eleven</h2>
+<h2 id="from-ten-labels-to-eleven">13.2. From ten labels to eleven</h2>
 <p>The last <span class="math inline">\(45\)</span> words have <span class="math inline">\(1350\)</span> ten-label continuations. Types
 <code>a</code> and <code>b</code> exclude <span class="math inline">\(1330\)</span> and <span class="math inline">\(13\)</span> of these, respectively. Of the
 remaining seven, three use the type <code>s</code> split below. The
@@ -2093,7 +2093,7 @@ insertion polynomial.</p>
                  (31,95,127,159),\ (31,95,127,191)\}.\]</span> In each
 one, <span class="math inline">\(D_{11}\)</span> contains the ideal of
 mask <span class="math inline">\(23\)</span>.</p>
-<h2 id="splitting-on-later-codes-at-ten-and-eleven-labels">Splitting on
+<h2 id="splitting-on-later-codes-at-ten-and-eleven-labels">13.3. Splitting on
 later codes at ten and eleven labels</h2>
 <p>Fix <span class="math inline">\(n=10\)</span> or <span class="math inline">\(11\)</span>. Let <span class="math inline">\(A_q\)</span> be the ideal of mask <span class="math inline">\(q\)</span>, where <span class="math inline">\(q\in\{3,7,23\}\)</span> and <span class="math inline">\(A_q\subseteq D_n\)</span>. Assume some <span class="math inline">\(y&gt;n\)</span> has <span class="math inline">\(D_y\subseteq A_q\)</span>. Put <span class="math inline">\(x=y-1\)</span>. We have <span class="math inline">\(x\parallel y\)</span>, as <span class="math inline">\(x\)</span> does not belong to <span class="math inline">\(A_q\)</span>. Write <span class="math display">\[M=M(A_q),\quad \beta=\mathbb P(E_n(A_q)),\qquad
 B=\mathbb P(f(x)&lt;\max_{v\in D_y}f(v)).\]</span> Then <span class="math inline">\(B\le\beta\)</span>, since <span class="math inline">\(x\)</span> is exterior or <span class="math inline">\(x=n\)</span> with <span class="math inline">\(A_q\subseteq D_x\)</span>. We have <span class="math inline">\(M(D_y)\le M\le h_n-1\le h_x-1\)</span>. Let <span class="math inline">\(A=1.0938\)</span> and <span class="math inline">\(c=(1-3\beta)/(4-3\beta)\)</span>. If <span class="math inline">\(\beta\le0.15\)</span>, use <a data-reference="pxsharp" data-reference-type="eqref" href="#pxsharp">(18)</a>,
@@ -2144,7 +2144,7 @@ resulting restricted gates. For <span class="math inline">\(r=31\)</span> this s
 eleventh code and apply the same restriction to the remaining exterior.
 There are <span class="math inline">\(57\)</span> such extensions in
 all. These are the last cases.</p>
-<h2 id="a-worked-insertion-certificate">A worked insertion
+<h2 id="a-worked-insertion-certificate">13.4. A worked insertion
 certificate</h2>
 <p>Consider the first type <code>d</code> row. We have <span class="math display">\[(d_1,\dots,d_{10})=(0,0,1,1,7,3,31,23,95,127)\]</span>
 and are testing the hypothesis <span class="math inline">\(D_{11}\subseteq[5]\)</span>. With <span class="math inline">\(I_j=\mathbf 1_{\{f(j)&lt;f(j-1)\}}\)</span> its
@@ -2182,7 +2182,7 @@ the event indicator if any member of the marked set remains. Keeping
 both the number of paths and their score sum at each state gives the
 values above. This check illustrates and tests the implementation. The
 proof uses positivity for all deadlines.</p>
-<h2 id="verification-and-conclusion">Verification and conclusion</h2>
+<h2 id="verification-and-conclusion">13.5. Verification and conclusion</h2>
 <p>For this last tree <code>seven/check.py</code> visits all
 continuations and validates the handoffs to the other two lists. It
 expands each row into signed coefficients on the ranks, the inversion
@@ -2255,7 +2255,7 @@ children. For fifth code <span class="math inline">\(7\)</span>, Section
 4 forces exactly two children. The tree just verified, including its
 transfers to Sections 9 and 12, excludes all such counterexamples. This
 proves Theorem <a data-reference="main" data-reference-type="ref" href="#main">1</a>. <span class="math inline">\(\square\)</span></p>
-<h1 id="hex:rank">A. A gap above one third for posets of width at least
+<h1 id="hex:rank">Appendix A. A gap above one third for posets of width at least
 32</h1>
 <blockquote>
 <p><span class="smallcaps">Summary.</span> We give a computer-assisted
@@ -2267,7 +2267,7 @@ small balance constant we show that each exceeds <span class="math inline">\(1/3
 the displacement of mean ranks, derived by a finite recurrence with
 integer arithmetic.</p>
 </blockquote>
-<p><span><span class="smallcaps"></span></span><span>The result</span>
+<h2>A.1. The result</h2><p>
 Let <span class="math inline">\(f\)</span> be a uniformly random linear
 extension of a finite poset <span class="math inline">\(P\)</span> of
 order <span class="math inline">\(n\ge2\)</span>, with ranks starting at
@@ -2312,8 +2312,8 @@ antichain of size <span class="math inline">\(32\)</span> forces one
 point to have a small probability of appearing immediately. That point
 would have to be far, in mean rank, from both its neighbors. A bound on
 mean ranks makes this impossible.</p>
-<p><span><span class="smallcaps"></span></span><span>Immediate
-appearance and antichains</span><span id="rank:sec:flow" label="rank:sec:flow"></span> For <span class="math inline">\(x\in
+<h2 id="rank:sec:flow">A.2. Immediate
+appearance and antichains</h2><p> For <span class="math inline">\(x\in
 P\)</span> write <span class="math inline">\(D_x=\{z:z\prec x\}\)</span>
 and <span class="math inline">\(U_x=\{z:x\prec z\}\)</span>. Use the
 ranks <span class="math inline">\(0,n+1\)</span> for the maximum of an
@@ -2327,10 +2327,10 @@ while <span class="math inline">\(w(P)\)</span> denotes width.</p>
 <div class="HexLemma" id="rank:lem:insert">
 <p><strong>Lemma A.2.1</strong> (Uniform insertion). <em>Erase <span class="math inline">\(x\)</span> from the random extension. Let <span class="math inline">\(J_x\)</span> be the number of slots in the
 resulting list in which <span class="math inline">\(x\)</span> can
-legally be inserted. Then <span class="eq-number" id="rank:eq:early">(A.2.1)</span><span class="eq-number" id="rank:eq:wait">(A.2.2)</span><span class="math display">\[\begin{aligned}
-a_x&amp;=\mathbb E(1/J_x)=\mathbb P(f(x)=S_x-1),\label{rank:eq:early}\\
+legally be inserted. Then <span class="eq-anchor" id="rank:eq:early"></span><span class="eq-anchor" id="rank:eq:wait"></span><span class="math display">\[\begin{aligned}
+a_x&amp;=\mathbb E(1/J_x)=\mathbb P(f(x)=S_x-1),\label{rank:eq:early}&amp;\quad\text{(A.2.1)}\\
 w_x&amp;=\mathbb E(S_x-f(x))=(1+\mathbb
-EJ_x)/2\ge(1+\mu_x)/2.\label{rank:eq:wait}
+EJ_x)/2\ge(1+\mu_x)/2.\label{rank:eq:wait}&amp;\quad\text{(A.2.2)}
 \end{aligned}\]</span> For any other <span class="math inline">\(y\)</span> and integer <span class="math inline">\(k\ne0\)</span>, <span class="eq-number" id="rank:eq:cap">(A.2.3)</span><span class="math display">\[\label{rank:eq:cap}
             \mathbb P(f(y)-f(x)=k)\le\min(a_x,a_y).\]</span></em></p>
 </div>
@@ -2366,8 +2366,8 @@ q_*\)</span> implies <span class="math inline">\(a_x&gt;1/32\)</span>
 for every <span class="math inline">\(x\)</span>. By <a data-reference="rank:eq:cap" data-reference-type="eqref" href="#rank:eq:cap">(A.2.3)</a>, a small value of <span class="math inline">\(a_x\)</span> bounds the probability of each
 possible rank difference involving <span class="math inline">\(x\)</span>. Proposition <a data-reference="rank:prop:inverse" data-reference-type="ref" href="#rank:prop:inverse">A.4.1</a> turns this bound into a lower
 bound on the gap in mean ranks.</p>
-<p><span><span class="smallcaps"></span></span><span>The distribution of
-a rank difference</span><span id="rank:sec:dist" label="rank:sec:dist"></span> For incomparable points <span class="math inline">\(x,y\)</span> put <span class="math display">\[D=f(y)-f(x),\qquad d=h_y-h_x,\qquad p=\mathbb
+<h2 id="rank:sec:dist">A.3. The distribution of
+a rank difference</h2><p> For incomparable points <span class="math inline">\(x,y\)</span> put <span class="math display">\[D=f(y)-f(x),\qquad d=h_y-h_x,\qquad p=\mathbb
 P(D&lt;0),\qquad b_j=\mathbb P(D=j).\]</span> A list with <span class="math inline">\(x\)</span> immediately before <span class="math inline">\(y\)</span> exists by first listing the ideal <span class="math inline">\(D_x\cup D_y\)</span> in extension order, then
 <span class="math inline">\(x,y\)</span>, then the rest. Interchange
 gives <span class="math inline">\(b_1=b_{-1}&gt;0\)</span>. Write <span class="math inline">\(\ell=p/b_1\ge1\)</span> and <span class="math inline">\(r=1+1/\ell\)</span>.</p>
@@ -2418,8 +2418,8 @@ makes the means distinct and gives <span class="math inline">\(\mathbb
 P(f(j)&lt;f(i))\le
 \delta(P)\)</span> for <span class="math inline">\(i&lt;j\)</span>.
 Comparable pairs have this property directly.</p>
-<h2><span><span class="smallcaps"></span></span><span>Small immediate
-probability forces a large gap</span><span id="rank:sec:pair" label="rank:sec:pair"></span></h2>
+<h2 id="rank:sec:pair">A.4. Small immediate
+probability forces a large gap</h2>
 <div class="HexProposition" id="rank:prop:inverse">
 <p><strong>Proposition A.4.1</strong>. <em>Suppose <span class="math inline">\(\mathbb P(f(y)&lt;f(x))\le q_*\)</span>, set <span class="math inline">\(s=1-q_*\)</span>, and let <span class="math inline">\(\mu\)</span> be either <span class="math inline">\(\mu_x\)</span> or <span class="math inline">\(\mu_y\)</span>. If <span class="math inline">\(x\prec y\)</span>, then <span class="math inline">\(d=h_y-h_x\ge(1+\mu)/2\)</span>. If <span class="math inline">\(x,y\)</span> are incomparable, then <span class="eq-number" id="rank:eq:inverse">(A.4.1)</span><span class="math display">\[\label{rank:eq:inverse}
 d\ge\max\left\{\frac{s^2\mu}{2}+\frac{s}{2}-q_*\ell,\
@@ -2460,8 +2460,8 @@ t(\ell+\tfrac12)-\frac{t/12+3/16}{\ell}
        &gt;t(\ell+\tfrac12)-\frac1{4\ell}.\]</span> Now <span class="math inline">\((1-t)^2/2=0.072542405&gt;0.07254\)</span>, so <a data-reference="rank:eq:inter" data-reference-type="eqref" href="#rank:eq:inter">(A.4.3)</a> gives the second
 bound. ◻</p>
 </div>
-<h2><span><span class="smallcaps"></span></span><span>Why the cutoff is
-32</span><span id="rank:sec:finish" label="rank:sec:finish"></span> The
+<h2 id="rank:sec:finish">A.5. Why the cutoff is
+32 The
 only global estimate we need concerns the displacement of a point from
 its label when the points are sorted by mean rank.</h2>
 <div class="HexTheorem" id="rank:geom:main">
@@ -2496,12 +2496,12 @@ maximum antichain <span class="math inline">\(A\)</span>, Lemma <a data-referen
 This proves <span class="math inline">\(w(P)\le31\)</span> and hence the
 theorem. ◻</p>
 </div>
-<p><span><strong></strong></span>*<span>Scope</span> In any sequence
+<p><strong>Scope.</strong> In any sequence
 with <span class="math inline">\(\delta(P)\to1/3\)</span>, the widths
 are eventually at most <span class="math inline">\(31\)</span>,
 irrespective of the direction of approach. This argument leaves width
 <span class="math inline">\(31\)</span> open.</p>
-<p><span><strong></strong></span>*<span>The displacement estimate</span>
+<p><strong>The displacement estimate.</strong>
 We use the cutoff <span class="math inline">\(0.333334\)</span>
 throughout the proof of Theorem <a data-reference="rank:geom:main" data-reference-type="ref" href="#rank:geom:main">A.5.1</a>. In
 particular, Section <a data-reference="rank:app:wait" data-reference-type="ref" href="#rank:app:wait">A.7</a> proves <span class="math display">\[h_{i+1}-h_i\ge
@@ -2511,8 +2511,8 @@ the weighted count in Section <a data-reference="rank:displacement" data-refere
 recurrence in Section <a data-reference="rank:app:dp" data-reference-type="ref" href="#rank:app:dp">A.9</a> gives the bound <span class="math inline">\(1.79301\)</span> for every order of the poset.
 Instructions for reproducing the computation appear at the end of this
 appendix.</p>
-<p><span><span class="smallcaps"></span></span><span>Two elementary
-estimates for a pair</span><span id="rank:app:span" label="rank:app:span"></span> Throughout Sections <a data-reference="rank:app:span" data-reference-type="ref" href="#rank:app:span">A.6</a>–<a data-reference="rank:app:dp" data-reference-type="ref" href="#rank:app:dp">A.9</a> assume <span class="math inline">\(\delta(P)\le q=q_*=0.333334\)</span>. Our goal is
+<h2 id="rank:app:span">A.6. Two elementary
+estimates for a pair</h2><p> Throughout Sections <a data-reference="rank:app:span" data-reference-type="ref" href="#rank:app:span">A.6</a>–<a data-reference="rank:app:dp" data-reference-type="ref" href="#rank:app:dp">A.9</a> assume <span class="math inline">\(\delta(P)\le q=q_*=0.333334\)</span>. Our goal is
 Theorem <a data-reference="rank:geom:main" data-reference-type="ref" href="#rank:geom:main">A.5.1</a>. We first show that neighboring
 mean ranks are separated, then relate this separation to the waiting
 times. The final step bounds the displacement at a label of maximum
@@ -2554,8 +2554,8 @@ endpoints. ◻</p>
 <p>For a comparable pair the gap is at least one. Thus <span class="math inline">\(h_{i+1}-h_i
 \ge0.6666\)</span> holds throughout, including the two boundary
 gaps.</p>
-<h2><span><span class="smallcaps"></span></span><span>How waiting times
-control the gaps</span><span id="rank:app:wait" label="rank:app:wait"></span></h2>
+<h2 id="rank:app:wait">A.7. How waiting times
+control the gaps</h2>
 <div class="HexProposition" id="rank:imp:main">
 <p><strong>Proposition A.7.1</strong>. <em>If <span class="math inline">\(h_x&lt;h_y\)</span>, then <span class="math display">\[h_y-h_x\ge\max\{0.387+0.0735(w_x+w_y),\
 0.44+0.0938\max(w_x,w_y)\}.\]</span></em></p>
@@ -2568,7 +2568,7 @@ probability and differs from <span class="math inline">\(a_x\)</span>.
 By Lemmas <a data-reference="rank:geom:mad" data-reference-type="ref" href="#rank:geom:mad">A.3.1</a> and <a data-reference="rank:lem:one" data-reference-type="ref" href="#rank:lem:one">A.6.1</a>, for <span class="math inline">\(j\ge1\)</span>, <span class="eq-number" id="rank:imp:growth">(A.7.1)</span><span class="math display">\[\label{rank:imp:growth}
 b_j\le ar^{j-1},\quad \mathbb E(j-D)_+\le p\ell r^j,\quad
 d\ge\max\{L_j(\ell),L_0(\ell)\}.\]</span>
-<span><strong></strong></span><span>Two random insertions</span> For
+<strong>A.7.1. Two random insertions.</strong> For
 <span class="math inline">\(1/2\le\theta&lt;1\)</span> and <span class="math inline">\(s=1-\theta\)</span> put <span class="math display">\[\Phi(t)=\theta(t)_++s(-t)_+,\qquad
 C=s\left(1-\tfrac23\sqrt{2s}\right).\]</span> Take <span class="math inline">\(h=j+u\)</span> with integer <span class="math inline">\(j\ge1\)</span> and <span class="math inline">\(0\le u&lt;1\)</span>. Define <span class="math display">\[G= r^j(\ell+u)+\frac{r^{j-1}}{6\ell}
                    \big((1-u)^3+ru^3\big).\]</span></p>
@@ -2674,7 +2674,7 @@ smoothed variable is uniform on an interval of length <span class="math inline">
 <span class="math inline">\(\theta sk/2\)</span>, which is the minimum
 over all offsets. Average and use <a data-reference="rank:imp:growth" data-reference-type="eqref" href="#rank:imp:growth">(A.7.1)</a> as in Lemma <a data-reference="rank:imp:slots" data-reference-type="ref" href="#rank:imp:slots">A.7.2</a>. ◻</p>
 </div>
-<p><span><strong></strong></span><span>Choosing the offset</span>
+<p><strong>A.7.2. Choosing the offset.</strong>
 Rearranging <a data-reference="rank:imp:slotineq" data-reference-type="eqref" href="#rank:imp:slotineq">(A.7.2)</a> gives <span class="eq-number" id="rank:imp:bound">(A.7.4)</span><span class="math display">\[\label{rank:imp:bound}
 d\ge \frac c\theta W+I(\ell),\qquad
 I(\ell)=h-\frac1\theta\left[
@@ -2684,7 +2684,7 @@ used <span class="math inline">\(p\le q\)</span>. This replacement is
 valid since <span class="math inline">\(G_*\ge(\ell-c)r^j+c\ge
 \ell+5j/6\)</span>, whereas <span class="math inline">\(s(2+(h-1)/\ell)\le 1+j/2\)</span> and <span class="math inline">\(c(2-1/\ell)&gt;0\)</span>. Similarly Lemma <a data-reference="rank:imp:single" data-reference-type="ref" href="#rank:imp:single">A.7.3</a> gives <span class="eq-number" id="rank:imp:one">(A.7.5)</span><span class="math display">\[\label{rank:imp:one}
 d\ge s w+I_1(\ell),\qquad I_1(\ell)=h-s/2-q(G-s)/\theta .\]</span></p>
-<p><span><strong></strong></span>*<span>The range <span class="math inline">\(1\le\ell\le4\)</span></span> For each row of the
+<p><strong>The range <span class="math inline">\(1\le\ell\le4\)</span>.</strong> For each row of the
 table below take <span class="math inline">\(\rho=0.0735\theta/c&lt;1\)</span> and <span class="math inline">\(\rho_1=0.0938/s\le1\)</span>. Combining <a data-reference="rank:imp:bound" data-reference-type="eqref" href="#rank:imp:bound">(A.7.4)</a> and <a data-reference="rank:imp:one" data-reference-type="eqref" href="#rank:imp:one">(A.7.5)</a> with <span class="math inline">\(d\ge L_k(\ell)\)</span> gives <span class="math display">\[\begin{aligned}
         d-0.0735W&amp;\ge \rho I(\ell)+(1-\rho)L_k(\ell),\\
         d-0.0938w&amp;\ge \rho_1 I_1(\ell)+(1-\rho_1)L_k(\ell).
@@ -2718,7 +2718,7 @@ C\)</span> in each row. <span class="math display">\[\begin{array}{ccccccc}
 exact fractions throughout these substitutions. Concavity ensures the
 same lower bounds throughout each interval. This proves the proposition
 for <span class="math inline">\(1\le\ell\le4\)</span>.</p>
-<p><span><strong></strong></span>*<span>The range <span class="math inline">\(\ell\ge4\)</span></span> Set <span class="math inline">\(h=\ell+1\)</span>, <span class="math inline">\(\theta=0.9062\)</span> and <span class="math inline">\(c=0.0735\theta\le C\)</span>. We show that <span class="eq-number" id="rank:imp:round">(A.7.6)</span><span class="math display">\[\label{rank:imp:round}
+<p><strong>The range <span class="math inline">\(\ell\ge4\)</span>.</strong> Set <span class="math inline">\(h=\ell+1\)</span>, <span class="math inline">\(\theta=0.9062\)</span> and <span class="math inline">\(c=0.0735\theta\le C\)</span>. We show that <span class="eq-number" id="rank:imp:round">(A.7.6)</span><span class="math display">\[\label{rank:imp:round}
                          G\le \ell\exp(1+1/(2\ell)).\]</span> Put <span class="math inline">\(x=1/\ell\)</span>, so <span class="math inline">\(r=1+x\)</span>. From the formula for <span class="math inline">\(G\)</span>, <span class="math display">\[\log(G/\ell)=\frac{1+x}{x}\log(1+x)
       +\log(1+ux)-u\log(1+x)
       +\log\left(1+\frac{x^2((1-u)^3+ru^3)}{6r(1+ux)}\right).\]</span>
@@ -2749,8 +2749,8 @@ finishes the proof of Proposition <a data-reference="rank:imp:main" data-refere
 <p>At the bottom and top the boundary gaps are <span class="math inline">\(w_1\)</span> and <span class="math inline">\(w_n\)</span> by Lemma <a data-reference="rank:lem:insert" data-reference-type="ref" href="#rank:lem:insert">A.2.1</a>. Since
 each waiting time is at least one, the same two bounds remain valid on
 giving the artificial neighbor waiting time one.</p>
-<p><span><span class="smallcaps"></span></span><span>A weighted count on
-an ideal</span><span id="rank:displacement" label="rank:displacement"></span> We apply the weighted ideal method of
+<h2 id="rank:displacement">A.8. A weighted count on
+an ideal</h2><p> We apply the weighted ideal method of
 Haqi <span class="citation" data-cites="Haq">[14]</span> to the maximal
 elements of the ideal. We count each such element only while it can
 still be last in the observed ideal.</p>
@@ -2807,8 +2807,8 @@ end as <span class="math inline">\(n+1\)</span>. Now expand each
 positive part as the first argument minus the minimum and
 rearrange. ◻</p>
 </div>
-<p><span><strong></strong></span><span>A bound from an incomparable
-point</span></p>
+<p><strong>A.8.1. A bound from an incomparable
+point.</strong></p>
 <div class="HexLemma" id="rank:geom:hazardenvelope">
 <p><strong>Lemma A.8.2</strong>. <em>If <span class="math inline">\(a\in
 A\)</span>, <span class="math inline">\(a\parallel b\)</span> and <span class="math inline">\(h_a&lt;h_b\)</span>, then <span class="math display">\[\Gamma_a\le 0.62+\lambda_a
@@ -2845,8 +2845,8 @@ z{e^z-1}+a_0z+\frac{z^2}8
 multiplying by <span class="math inline">\(e^z-1\)</span> and comparing
 power series. Finally <span class="math inline">\(qe^c&lt;c\)</span>. ◻</p>
 </div>
-<p><span><strong></strong></span><span>Nine further offsets</span><span id="rank:sec:offsets" label="rank:sec:offsets"></span> Keep the
-assumptions of Lemma <a data-reference="rank:geom:hazardenvelope" data-reference-type="ref" href="#rank:geom:hazardenvelope">A.8.2</a>. For the pair <span class="math inline">\(a,b\)</span>, use <span class="math inline">\(\ell,r,p\)</span> as in Lemma <a data-reference="rank:geom:mad" data-reference-type="ref" href="#rank:geom:mad">A.3.1</a>. For a row of Table <a data-reference="rank:rank:table" data-reference-type="ref" href="#rank:rank:table">1</a>, choose an integer <span class="math inline">\(k\)</span> supported on the two integers
+<p><strong id="rank:sec:offsets">A.8.2. Nine further offsets.</strong> Keep the
+assumptions of Lemma <a data-reference="rank:geom:hazardenvelope" data-reference-type="ref" href="#rank:geom:hazardenvelope">A.8.2</a>. For the pair <span class="math inline">\(a,b\)</span>, use <span class="math inline">\(\ell,r,p\)</span> as in Lemma <a data-reference="rank:geom:mad" data-reference-type="ref" href="#rank:geom:mad">A.3.1</a>. For a row of Table <a data-reference="rank:rank:table" data-reference-type="ref" href="#rank:rank:table">A.1</a>, choose an integer <span class="math inline">\(k\)</span> supported on the two integers
 bracketing <span class="math inline">\(a_0\ell+b_0\)</span>, with this
 mean. Then <span class="math inline">\(p\mathbb Er^k\le c_0\)</span>. To
 see this, put <span class="math inline">\(z=\log(1+1/\ell)\)</span>. If
@@ -2863,8 +2863,8 @@ Indeed, average the inequality for <span class="math inline">\(\Gamma_a\)</span>
 allow a smaller constant term at the cost of a positive coefficient for
 <span class="math inline">\(\ell\)</span>. The linear bound in <a data-reference="rank:eq:input" data-reference-type="eqref" href="#rank:eq:input">(A.6.1)</a> will let us eliminate
 this remaining parameter.</p>
-<p><span><strong></strong></span><span>Using a label with largest
-displacement</span> We now prove Theorem <a data-reference="rank:geom:main" data-reference-type="ref" href="#rank:geom:main">A.5.1</a>. Set
+<p><strong>A.8.3. Using a label with largest
+displacement.</strong> We now prove Theorem <a data-reference="rank:geom:main" data-reference-type="ref" href="#rank:geom:main">A.5.1</a>. Set
 <span class="math display">\[D_* = \max_i |i-h_i|,\qquad W_* = \max_i
 w_i.\]</span> Reversing the partial order sends label <span class="math inline">\(i\)</span> to label <span class="math inline">\(n+1-i\)</span> and changes <span class="math inline">\(i-h_i\)</span> to its negative. It preserves <span class="math inline">\(w_i\)</span> at the corresponding point by <a data-reference="rank:eq:wait" data-reference-type="eqref" href="#rank:eq:wait">(A.2.2)</a>. Thus we may pass to
 the dual if necessary and choose <span class="math inline">\(m\)</span>
@@ -2885,8 +2885,8 @@ F_j:=\Gamma_j-\lambda_j(t_j+\tau)
         \le \left(1-\frac{t_j+\tau}{u_j}\right)_+.\]</span> The last
 inequality follows by maximizing <span class="math inline">\(\min(1,\lambda_j
 u_j)-\lambda_j(t_j+\tau)\)</span>.</p>
-<p><span><strong></strong></span><span>An initial bound on all waiting
-times</span> First take <span class="math inline">\(\tau=0\)</span>. If
+<p><strong>A.8.4. An initial bound on all waiting
+times.</strong> First take <span class="math inline">\(\tau=0\)</span>. If
 <span class="math inline">\(m\le2\)</span> we have <span class="math inline">\(D_*\le1\)</span>. For <span class="math inline">\(m\ge3\)</span> and <span class="math inline">\(j\ge2\)</span>, the bound <span class="math inline">\(t_j-t_{j-1}\ge0.0938 u_j\)</span> gives <span class="math display">\[F_j\le\frac{t_j-t_{j-1}}{0.0938}\,
              \frac{(1-t_j/u_j)_+}{u_j}
      \le\frac{1}{0.3752}\int_{t_{j-1}}^{t_j}\frac{dv}{v}.\]</span> Here
@@ -2903,8 +2903,8 @@ h_{i+1}-h_{i-1}\le2+2D_*.\]</span> Thus <span class="eq-number" id="rank:eq:boot
 D_*\le1+\frac{\log(W_*/0.66)}{0.3752}.\]</span> At <span class="math inline">\(W_*=200\)</span> the left side is <span class="math inline">\(18.20\)</span>, whereas the right side is less
 than <span class="math inline">\(1+6/0.3752&lt;17\)</span>. The left
 side has larger derivative thereafter. This proves <span class="math inline">\(W_*&lt;200\)</span>.</p>
-<p><span><strong></strong></span><span>A bound for a positive
-summand</span> Take <span class="math inline">\(\tau=0.7\)</span>
+<p><strong>A.8.5. A bound for a positive
+summand.</strong> Take <span class="math inline">\(\tau=0.7\)</span>
 henceforth. For <span class="math inline">\(j&gt;0\)</span> with <span class="math inline">\(F_j&gt;0\)</span>, let <span class="math display">\[x=t_j,\quad y=t_{j-1},\quad v=u_j,\quad
   R=y+\tau,\quad G=x-y,\quad A=v-x-\tau&gt;0.\]</span> The point <span class="math inline">\(a=m-j\)</span> is maximal in <span class="math inline">\(I\)</span>, and therefore incomparable to <span class="math inline">\(b=a+1\)</span>. Writing <span class="math inline">\(\lambda=\lambda_j\)</span>, apply Lemma <a data-reference="rank:geom:hazardenvelope" data-reference-type="ref" href="#rank:geom:hazardenvelope">A.8.2</a> to obtain <span class="math display">\[F_j\le\min\{\lambda A,\
 0.62-\lambda(R+0.236)\}.\]</span> Eliminating <span class="math inline">\(\lambda\)</span> and using <a data-reference="rank:rank:main" data-reference-type="eqref" href="#rank:rank:main">(A.8.4)</a> gives <span class="eq-number" id="rank:rank:upper">(A.8.6)</span><span class="math display">\[\label{rank:rank:upper}
@@ -2916,7 +2916,7 @@ pair. The following table also records the rounded constants used in the
 recurrence.</p>
 <div id="rank:rank:table">
 <table>
-<caption>Nine choices of the integer offset.</caption>
+<caption>Table A.1. Nine choices of the integer offset.</caption>
 <thead>
 <tr class="header">
 <th style="text-align: center;"><span class="math inline">\(a_0\)</span></th>
@@ -3014,13 +3014,13 @@ F_j\le\max\left\{C_0,\
 denominators are positive for <span class="math inline">\(v\ge1\)</span>. The bounds in <a data-reference="rank:rank:upper" data-reference-type="eqref" href="#rank:rank:upper">(A.8.6)</a> and <a data-reference="rank:rank:cut" data-reference-type="eqref" href="#rank:rank:cut">(A.8.7)</a> are nondecreasing in
 <span class="math inline">\(v\)</span> and nonincreasing in <span class="math inline">\(x,y\)</span>. For <span class="math inline">\(A\le0\)</span> use the upper bound zero. This
 monotonicity lets us substitute lower bounds for spans and upper bounds
-for waiting times in the calculation below. <span><span class="smallcaps"></span></span><span>A finite calculation of the
-displacement</span><span id="rank:app:dp" label="rank:app:dp"></span>
+for waiting times in the calculation below. </p><h2 id="rank:app:dp">A.9. A finite calculation of the
+displacement</h2><p>
 The only quantity still to be bounded is the sum in <a data-reference="rank:rank:main" data-reference-type="eqref" href="#rank:rank:main">(A.8.4)</a>. We maximize an
 upper bound over all sequences of waiting times and partial spans
 satisfying the preceding inequalities. Keeping rounded states makes the
 calculation finite, uniformly in <span class="math inline">\(m\)</span>.</p>
-<p><span><strong></strong></span><span>Recurrence</span> All three
+<p><strong>A.9.1. Recurrence.</strong> All three
 implementations use <span class="math inline">\(\tau=0.7\)</span>. In a
 run with <span class="math inline">\(W_*\le W\)</span>, cover <span class="math inline">\([1,W]\)</span> by consecutive intervals starting
 at <span class="math inline">\(1\)</span>. If <span class="math inline">\(u\)</span> is one endpoint, the next is <span class="math display">\[\min\left\{W,\ u+b+
@@ -3048,7 +3048,7 @@ bounds in <a data-reference="rank:rank:cut" data-reference-type="eqref" href="#
 and add it to the total. Store <span class="math inline">\(w\)</span>
 and round <span class="math inline">\(x\)</span> down to the mesh for
 the next step.</p>
-<p><span><strong></strong></span><span>Why pruning is valid</span> Both
+<p><strong>A.9.2. Why pruning is valid.</strong> Both
 gap constraints are monotone in the lower endpoints. The upper bound on
 the contribution is nonincreasing in <span class="math inline">\(x,y\)</span>. Thus a state with weakly smaller
 interval index and height and a weakly larger total permits the same
@@ -3071,7 +3071,7 @@ contribution remains since the actual spans increase. Take the best
 total over all stopping points, including <span class="math inline">\(j=0\)</span>, to cover this case and all possible
 lengths <span class="math inline">\(m\)</span>. The process ends by the
 first <span class="math inline">\(j\)</span> with <span class="math inline">\(0.6666j\ge W-\tau\)</span>.</p>
-<p><span><strong></strong></span><span>Output</span> After adding <span class="math inline">\(\tau-1\)</span> to the maximum, the three runs
+<p><strong>A.9.3. Output.</strong> After adding <span class="math inline">\(\tau-1\)</span> to the maximum, the three runs
 give <span class="math display">\[\begin{array}{rrrr}
 \toprule W&amp;b&amp;e&amp;\text{upper bound on }D_*\\ \midrule
 200&amp;0.100&amp;0.010&amp;2.18267\\
@@ -3081,8 +3081,8 @@ give <span class="math display">\[\begin{array}{rrrr}
 \end{array}\]</span> The first row uses <span class="math inline">\(W_*&lt;200\)</span>. The inequality <span class="math inline">\(0.0938W_*\le D_*+0.56\)</span> then gives <span class="math inline">\(W_*&lt;32\)</span>, and, after the second row,
 <span class="math inline">\(W_*&lt;26\)</span>. The last row proves
 Theorem <a data-reference="rank:geom:main" data-reference-type="ref" href="#rank:geom:main">A.5.1</a>. <span class="math inline">\(\square\)</span></p>
-<p><span><span class="smallcaps"></span></span>*<span>Reproducing the
-numerical checks</span> In the working directory obtained from the <a href="https://github.com/sheilman77/one_third_two_thirds">GitHub
+<h2>Reproducing the
+numerical checks</h2><p> In the working directory obtained from the <a href="https://github.com/sheilman77/one_third_two_thirds">GitHub
 repository</a>, go to <code>ranks/</code>. Use Python 3.10 or later with
 assertions enabled and a C++17 compiler supporting the signed overflow
 sanitizer. Run</p>
@@ -3090,20 +3090,20 @@ sanitizer. Run</p>
 <p>This checks the constants and runs the integer recurrence in
 <code>displacement.cpp</code>. The two C# versions below provide
 alternative implementations. All checks are deterministic.</p>
-<p><span><strong></strong></span>*<span>Rounding in the C++
-implementation</span> The program uses millionths for waiting times and
-heights, and hundred-thousandths for scores. For a row of Table <a data-reference="rank:rank:table" data-reference-type="ref" href="#rank:rank:table">1</a> put <span class="math inline">\(d=R+0.236\)</span> and <span class="math inline">\(B=(C_1v-C_2-R)_+\)</span>. The implementation
+<p><strong>Rounding in the C++
+implementation.</strong> The program uses millionths for waiting times and
+heights, and hundred-thousandths for scores. For a row of Table <a data-reference="rank:rank:table" data-reference-type="ref" href="#rank:rank:table">A.1</a> put <span class="math inline">\(d=R+0.236\)</span> and <span class="math inline">\(B=(C_1v-C_2-R)_+\)</span>. The implementation
 rounds <span class="math inline">\((C_0d+0.62B)/(d+B)\)</span> upwards
 in score units. This gives exactly the bound in <a data-reference="rank:rank:cut" data-reference-type="eqref" href="#rank:rank:cut">(A.8.7)</a> before rounding,
 including the case <span class="math inline">\(B=0\)</span>.</p>
-<p><span><strong></strong></span>*<span>Rational inequalities</span> The
+<p><strong>Rational inequalities.</strong> The
 script <code>check_constants.py</code> verifies the cutoff arithmetic,
 the endpoint evaluations in Sections <a data-reference="rank:app:span" data-reference-type="ref" href="#rank:app:span">A.6</a> and <a data-reference="rank:app:wait" data-reference-type="ref" href="#rank:app:wait">A.7</a>, the nine offsets in
-Table <a data-reference="rank:rank:table" data-reference-type="ref" href="#rank:rank:table">1</a>, and the initial waiting-time
+Table <a data-reference="rank:rank:table" data-reference-type="ref" href="#rank:rank:table">A.1</a>, and the initial waiting-time
 bound. It uses fractions, bounding exponentials by a Taylor sum with a
 geometric remainder and logarithms by the series for <span class="math inline">\(2\operatorname{arctanh}((x-1)/(x+1))\)</span>.</p>
-<p><span><strong></strong></span>*<span>Displacement recurrence in
-C#</span> From the same directory, run the following in
+<p><strong>Displacement recurrence in
+C#.</strong> From the same directory, run the following in
 PowerShell 7.</p>
 <pre><code>    Add-Type -Path ./Width32Gap.cs -CompilerOptions '/optimize','/checked+'
     [Width32Gap]::Main()</code></pre>
@@ -3115,8 +3115,8 @@ times by <span class="math inline">\(10^6\)</span> and contributions by
 values for the displacement are <span class="math inline">\(218267\)</span>, <span class="math inline">\(182604\)</span> and <span class="math inline">\(179301\)</span>. The code separately checks the
 logarithm and the strict inequalities of the main argument. Its final
 line is <code>Numerical checks passed.</code></p>
-<p><span><strong></strong></span>*<span>Independent implementation of
-the recurrence</span> In a fresh PowerShell 7 session run</p>
+<p><strong>Independent implementation of
+the recurrence.</strong> In a fresh PowerShell 7 session run</p>
 <pre><code>    Add-Type -Path ./Replay.cs -CompilerOptions '/optimize','/checked+'
     [Replay]::Main()</code></pre>
 <p>This version retains zero contributions, evaluates all nine rows and
@@ -3126,7 +3126,7 @@ sums in units of <span class="math inline">\(10^{-5}\)</span> are <span class="m
 <p>The programs check the numerical steps. The reductions to finite
 inequalities, in particular the state domination argument and the
 probabilistic inequalities, are proved in the text.</p>
-<h1 id="hex:min">B. The first labels of a finite poset at balance at most
+<h1 id="hex:min">Appendix B. The first labels of a finite poset at balance at most
 one third</h1>
 <blockquote>
 <p><span class="smallcaps">Summary.</span> Using the mean-rank estimates
@@ -3139,8 +3139,8 @@ on the minima, balance strictly below one third also forces at least two
 points whose only strict predecessor is the first label. The argument
 uses three finite checks with integer and rational certificates.</p>
 </blockquote>
-<p><span><span class="smallcaps"></span></span><span>The
-reduction</span> Let <span class="math inline">\(P\)</span> be a finite
+<h2>B.1. The
+reduction</h2><p> Let <span class="math inline">\(P\)</span> be a finite
 poset with at least two elements. For a uniform random linear extension
 let <span class="math inline">\(f(i)\)</span> denote the rank of <span class="math inline">\(i\)</span>, beginning at one. Set <span class="math display">\[\delta(P)=\max_{i\ne j}\min\{\mathbb
 P(f(i)&lt;f(j)),\mathbb P(f(j)&lt;f(i))\},
@@ -3184,7 +3184,7 @@ rank-difference and displacement arguments in Appendix <a data-reference="hex:
 calculation first uses <span class="math inline">\(1/3\)</span> for its
 scores. We then bound the change in the estimates for those same scores
 when the cutoff increases in Section <a data-reference="min:sec:margin" data-reference-type="ref" href="#min:sec:margin">B.6.6</a>.</p>
-<p><span><strong></strong></span><span>How the proof is organized</span>
+<p><strong>B.1.1. How the proof is organized.</strong>
 The first calculation uses a stopped word, with a mark for each unnamed
 entry. It rules out four or more minima and restricts the opening in the
 case of three. The second uses the rank of the last label before a
@@ -3206,8 +3206,8 @@ above, if <span class="math inline">\(\delta(P)\le q_0\)</span> then
 <span class="math inline">\(P\)</span> has at most three minimal
 elements. If there are exactly three, labels <span class="math inline">\(1,2\)</span> are minimal and <span class="math inline">\(D_3\subseteq\{1\}\)</span>.</em></p>
 </div>
-<h2><span><span class="smallcaps"></span></span><span>A short record of a
-random extension</span><span id="min:three:words" label="min:three:words"></span></h2>
+<h2 id="min:three:words">B.2. A short record of a
+random extension</h2>
 <p>Assume <span class="math inline">\(\delta(P)\le q_0\)</span> and
 suppose there are at least three minimal elements. We will keep track of
 at most seven elements, one of them always the first in majority order.
@@ -3216,7 +3216,7 @@ ideal, meaning that every predecessor of an element of <span class="math inline"
 <p>The useful feature of the record is that a very small amount of
 information determines its conditional law. The calculation works for
 every size of the rest of the poset.</p>
-<p><span><strong></strong></span><span>The record</span> Choose an
+<p><strong>B.2.1. The record.</strong> Choose an
 integer <span class="math inline">\(q\)</span> with <span class="math inline">\(2\le q\le6\)</span>. Append a chain above <span class="math inline">\(P\)</span> if necessary so that there are at least
 <span class="math inline">\(q\)</span> elements outside <span class="math inline">\(Q\)</span>. Read a uniform linear extension up to
 but excluding the <span class="math inline">\(q\)</span>th element
@@ -3255,8 +3255,8 @@ event <span class="math inline">\(A\)</span> read from the word let
              \mathbb P(A)=\sum_d\mathbb P(d)\frac{n_d(A)}{n_d}.\]</span>
 We can allow all vectors with the stated restrictions, taking
 probability zero for any that cannot occur.</p>
-<p><span><strong></strong></span><span>How much is lost at the stopping
-time?</span> For <span class="math inline">\(x\in Q\)</span> let <span class="math inline">\(D(x)\)</span> be its set of strict predecessors.
+<p><strong>B.2.2. How much is lost at the stopping
+time?</strong> For <span class="math inline">\(x\in Q\)</span> let <span class="math inline">\(D(x)\)</span> be its set of strict predecessors.
 Say <span class="math inline">\(x\)</span> is available after an initial
 segment if <span class="math inline">\(x\)</span> is still missing and
 all of <span class="math inline">\(D(x)\)</span> have appeared. Write
@@ -3307,11 +3307,11 @@ required. ◻</p>
 <p>Write <span class="math inline">\(O_{x,j}\)</span> for the
 probability of observing <span class="math inline">\(x\)</span> at rank
 <span class="math inline">\(j\)</span> in the word, and <span class="math inline">\(B_{x,t}\)</span> for the probability that <span class="math inline">\(x\)</span> is missing and <span class="math inline">\(T=t\)</span>. Both can be read from the word. Then
-<span class="eq-number" id="min:three:lower">(B.2.2)</span><span class="eq-number" id="min:three:upper">(B.2.3)</span><span class="math display">\[\begin{aligned}
+<span class="eq-anchor" id="min:three:lower"></span><span class="eq-anchor" id="min:three:upper"></span><span class="math display">\[\begin{aligned}
 h_x&amp;\ge\sum_j j O_{x,j}+\sum_t(t+1)B_{x,t},
-     &amp;&amp;x\in Q,\label{min:three:lower}\\
+     &amp;&amp;x\in Q,\label{min:three:lower}&amp;\quad\text{(B.2.2)}\\
 h_x&amp;\le\sum_j j O_{x,j}+\sum_t(t+1/a_x)B_{x,t},
-     &amp;&amp;x\text{ minimal}.\label{min:three:upper}
+     &amp;&amp;x\text{ minimal}.\label{min:three:upper}&amp;\quad\text{(B.2.3)}
 \end{aligned}\]</span> Indeed, rank <span class="math inline">\(T\)</span> is occupied by an outside element.
 Conditional on the actual segment through rank <span class="math inline">\(T\)</span>, the further wait for any missing
 minimum has mean at most <span class="math inline">\(1/a_x\)</span> by
@@ -3320,10 +3320,10 @@ Lemma <a data-reference="min:three:available" data-reference-type="ref" href="#
 elements in <span class="math inline">\(I\)</span> and <span class="math inline">\(s\)</span> outside elements, where <span class="math inline">\(0\le s&lt;q\)</span>. Suppose <span class="math inline">\(D(x)\subseteq I\)</span> and <span class="math inline">\(x\notin I\)</span>. Let <span class="math inline">\(A\)</span> be this state event and let <span class="math inline">\(C\)</span> be the event that the state occurs and
 <span class="math inline">\(x\)</span> is next. Even at the end of the
 word we know whether <span class="math inline">\(x\)</span> is next,
-since the omitted element is outside <span class="math inline">\(Q\)</span>. We have <span class="eq-number" id="min:three:state">(B.2.4)</span><span class="eq-number" id="min:three:state2">(B.2.5)</span><span class="math display">\[\begin{aligned}
-\mathbb P(C)&amp;\ge a_x\mathbb P(A),\label{min:three:state}\\
+since the omitted element is outside <span class="math inline">\(Q\)</span>. We have <span class="eq-anchor" id="min:three:state"></span><span class="eq-anchor" id="min:three:state2"></span><span class="math display">\[\begin{aligned}
+\mathbb P(C)&amp;\ge a_x\mathbb P(A),\label{min:three:state}&amp;&amp;&amp;\quad\text{(B.2.4)}\\
 \mathbb P(C)&amp;\ge p_x-b_x(1-\mathbb P(A)) &amp;&amp;(x\text{
-minimal}),\label{min:three:state2}
+minimal}),\label{min:three:state2}&amp;\quad\text{(B.2.5)}
 \end{aligned}\]</span> where <span class="math inline">\(b_x=1\)</span>
 at the first label and <span class="math inline">\(b_x=0.334\)</span>
 for all other minima. Indeed, <span class="math inline">\(p_x\le
@@ -3331,9 +3331,9 @@ b_x\)</span> by comparison with the first label, and <span class="math inline">\
 minima. The certificate uses <a data-reference="min:three:state2" data-reference-type="eqref" href="#min:three:state2">(B.2.5)</a> only when <span class="math inline">\(s=0\)</span> and <span class="math inline">\(|I|\le2\)</span>. Finally, for <span class="math inline">\(r_x&lt;r_y\)</span>, <span class="eq-number" id="min:three:inv">(B.2.6)</span><span class="math display">\[\label{min:three:inv}
 \mathbb P(\text{$y$ appears with $x$ still
 missing})\le0.334.\]</span></p>
-<h2><span><span class="smallcaps"></span></span><span>Fitting the records
-to the mean ranks</span><span id="min:three:systems" label="min:three:systems"></span></h2>
-<p><span><strong></strong></span><span>Rank inequalities</span> Here we
+<h2 id="min:three:systems">B.3. Fitting the records
+to the mean ranks</h2>
+<p><strong>B.3.1. Rank inequalities.</strong> Here we
 list the remaining inequalities used in the proof. Let <span class="math inline">\(H_j\)</span> denote the mean rank at majority
 label <span class="math inline">\(j\)</span>, with <span class="math inline">\(H_0=0\)</span>. For each known minimum put <span class="math inline">\(L_x=H_{r_x-1}\)</span>, <span class="math inline">\(U_x=H_{r_x+1}\)</span>. Thus <span class="math inline">\(h_x=H_{r_x}\)</span>. Use the bounds <span class="math display">\[|h_x-r_x|\le1.848,\qquad
 U_x\le r_x+2.848,\qquad L_x\ge r_x-2.848\]</span> from Theorem <a data-reference="min:geom:main" data-reference-type="ref" href="#min:geom:main">B.1.2</a>. By Section <a data-reference="min:app:span" data-reference-type="ref" href="#min:app:span">B.8</a>, <span class="math display">\[H_v-H_u\ge G(v-u),\qquad
@@ -3361,7 +3361,7 @@ five-minimum argument below. For each known minimum also use <span class="math i
 consequences of <span class="math inline">\(U_x\ge0.666/p_x\)</span>
 obtained by squaring <span class="math inline">\(vp_x-1\)</span>. Recall
 that <span class="math inline">\(p_x=O_{x,1}\)</span>.</p>
-<p><span><strong></strong></span><span>The known elements</span> First
+<p><strong>B.3.2. The known elements.</strong> First
 suppose there are at least five minima. Take the first five in majority
 order as <span class="math inline">\(Q\)</span>. The first label is
 minimal. We distinguish three possibilities for the length <span class="math inline">\(k\)</span> of the initial run of minima, capped at
@@ -3411,8 +3411,8 @@ systems. For example <span class="math inline">\((0,1,0,3,3)\)</span>
 records a minimum, its successor, a second minimum and two more elements
 with the first two labels as predecessors. We add the third minimum at
 an unspecified label.</p>
-<p><span><strong></strong></span><span>The rational
-certificates</span></p>
+<p><strong>B.3.3. The rational
+certificates.</strong></p>
 <div class="proof">
 <p><em>Proof of Theorem <a data-reference="min:main" data-reference-type="ref" href="#min:main">B.1.3</a>.</em> Each of the <span class="math inline">\(3+62+44\)</span> systems consists of the
 inequalities above. Each is impossible by a single nonnegative linear
@@ -3451,8 +3451,8 @@ exclude five or more minima. The next <span class="math inline">\(62\)</span> ex
 the first three labels. Reversing the order proves the assertion for
 maximal elements. ◻</p>
 </div>
-<p><span><span class="smallcaps"></span></span><span>An inequality for
-two of the minima</span><span id="min:s:three" label="min:s:three"></span> We begin with an inequality for two minima.
+<h2 id="min:s:three">B.4. An inequality for
+two of the minima</h2><p> We begin with an inequality for two minima.
 In this and the remaining sections a mark means the position of a first
 successor in a fixed list of the other elements, using length plus one
 if necessary.</p>
@@ -3479,8 +3479,8 @@ probability at least <span class="math inline">\(1/s\)</span>. Thus
 <span class="math inline">\(b\)</span> precedes <span class="math inline">\(a\)</span> with probability at least <span class="math inline">\((1+1/s)/r\)</span>. The excess of the left side
 over <span class="math inline">\(15\)</span> is therefore at least <span class="math inline">\((s+1)(r-6.5+9/s)/r\ge0\)</span>, since <span class="math inline">\(s+9/s\ge6\)</span>. ◻</p>
 </div>
-<p><span><span class="smallcaps"></span></span><span>A late second or
-third minimum</span><span id="min:s:late" label="min:s:late"></span> Let
+<h2 id="min:s:late">B.5. A late second or
+third minimum</h2><p> Let
 <span class="math inline">\(t=0.334\)</span> and <span class="math inline">\(s=1-t\)</span>. We continue to write <span class="math inline">\(D_i\)</span> for the set of strict predecessors of
 <span class="math inline">\(i\)</span>. The label bound from
 Corollary <a data-reference="min:nine:result" data-reference-type="ref" href="#min:nine:result">B.9.3</a> is fourteen.</p>
@@ -3503,7 +3503,7 @@ in the order of the remaining elements has probability <span class="math inline"
 insertion slots gives <span class="eq-number" id="min:proj:insert">(B.5.1)</span><span class="math display">\[\label{min:proj:insert}
 [X]=H,\quad [Y_0]=W,\quad [v]=p:=\mathbb P(f(y)&lt;f(x))\le
 t.\]</span></p>
-<p><span><strong></strong></span><span>Input estimates</span></p>
+<p><strong>B.5.1. Input estimates.</strong></p>
 <p>By the bounds for the neighbors of a minimum in Section <a data-reference="min:prices" data-reference-type="ref" href="#min:prices">B.9</a>, and the displacement bound
 <span class="math inline">\(|h_i-i|\le1.84747\)</span>, we have <span class="eq-number" id="min:proj:upper">(B.5.2)</span><span class="math display">\[\begin{aligned}
 L:=m-2.85 &amp;&lt; H\le 0.67933(m+2.848)-0.0974-0.063d\le U,\notag\\
@@ -3523,8 +3523,8 @@ increases with <span class="math inline">\(d\)</span> and decreases with
 <span class="math inline">\(p\)</span>. At <span class="math inline">\(p=t\)</span> it exceeds <span class="math inline">\(Y\)</span> for <span class="math inline">\(8\le
 m\le10\)</span> with <span class="math inline">\(d=5\)</span>, and also
 for <span class="math inline">\(11\le m\le12\)</span> with <span class="math inline">\(d=6\)</span>.</p>
-<p><span><strong></strong></span><span>An upper bound on the earlier
-ranks</span> First suppose there are three minima. Write <span class="math inline">\(q=1/\mu\)</span> and <span class="math inline">\(p_i=\mathbb P(f(i)=1)\)</span> for <span class="math inline">\(i=1,2\)</span>. The starts <span class="math inline">\(2\)</span> and <span class="math inline">\(y,2\)</span> are disjoint and both have <span class="math inline">\(2\)</span> before <span class="math inline">\(1\)</span>. Deleting the minimal point <span class="math inline">\(y\)</span> does not decrease the first probability
+<p><strong>B.5.2. An upper bound on the earlier
+ranks.</strong> First suppose there are three minima. Write <span class="math inline">\(q=1/\mu\)</span> and <span class="math inline">\(p_i=\mathbb P(f(i)=1)\)</span> for <span class="math inline">\(i=1,2\)</span>. The starts <span class="math inline">\(2\)</span> and <span class="math inline">\(y,2\)</span> are disjoint and both have <span class="math inline">\(2\)</span> before <span class="math inline">\(1\)</span>. Deleting the minimal point <span class="math inline">\(y\)</span> does not decrease the first probability
 of <span class="math inline">\(2\)</span>. Indeed, this probability is
 the reciprocal of the mean number of insertion slots for <span class="math inline">\(2\)</span>, which cannot increase by the deletion
 monotonicity in Section <a data-reference="min:prices" data-reference-type="ref" href="#min:prices">B.9</a>. Thus <span class="math inline">\(p_2(1+q)\le t\)</span>. Since <span class="math inline">\(p_1+p_2+q=1\)</span>, we get <span class="math display">\[h_1\le 1/p_1\le (1-q-t/(1+q))^{-1}
@@ -3579,8 +3579,8 @@ in increasing order dominate <span class="math inline">\(1,\ldots,n\)</span>. <s
 Substituting the unrounded upper bound in <a data-reference="min:proj:upper" data-reference-type="eqref" href="#min:proj:upper">(B.5.2)</a> into the middle
 expression in <a data-reference="min:proj:a" data-reference-type="eqref" href="#min:proj:a">(B.5.3)</a>, then adding <span class="math inline">\(H-n(n+1)/2\)</span>, gives <span class="math inline">\(\Omega\le1.68\)</span> in both cases. For <span class="math inline">\(d\ge2\)</span> it suffices to use <span class="math inline">\(d=2\)</span>, as this maximizes that upper bound.
 This leaves <span class="math inline">\(8\le m\le12\)</span>.</p>
-<p><span><strong></strong></span><span>Keeping the rank of one more
-point</span></p>
+<p><strong>B.5.3. Keeping the rank of one more
+point.</strong></p>
 <p>Let <span class="math inline">\(I=D_x\cup\{x\}\)</span>, <span class="math inline">\(J=[n]\smallsetminus I\)</span> and <span class="math inline">\(b=|J|=n-d-1&gt;0\)</span>. Write <span class="math inline">\(j\)</span> for the greatest label in <span class="math inline">\(J\)</span>. In an extension of <span class="math inline">\(Q\)</span> let <span class="math inline">\(r\)</span> be the rank of <span class="math inline">\(j\)</span> in the restricted order on <span class="math inline">\(J\)</span>. Crucially, <span class="math inline">\(r\)</span> is fixed once the relative order on the
 complement of <span class="math inline">\(I\)</span> is fixed. By the
 majority inequalities in <span class="math inline">\(P\)</span>, <span class="eq-number" id="min:proj:r">(B.5.4)</span><span class="math display">\[\label{min:proj:r}
@@ -3611,7 +3611,7 @@ use <span class="math inline">\(E=0\)</span>. We claim <span class="eq-number" i
 correction for the uncapped laws. Finally <span class="math inline">\(\sum_{i&lt;n}\min(k,R_i)\ge\sum_{i=1}^{n-1}\min(k,i)\)</span>.
 Using <span class="math inline">\(h_i=[KR_i+\min(K,R_i)]\)</span> proves
 the claim.</p>
-<p><span><strong></strong></span><span>Two tail estimates</span></p>
+<p><strong>B.5.4. Two tail estimates.</strong></p>
 <p>To control large values of <span class="math inline">\(R\)</span>,
 define, for <span class="math inline">\(l\in\{n,14,22\}\)</span>, <span class="math display">\[G_l(z)=(z-l)_+\big((z-l)_+-(2U-2d-1)\big),\qquad
 P_l=(k-v)G_l(z)+vG_l(z+1).\]</span> Then <span class="math inline">\([P_l]=\mathbb EG_l(f(x))\le0\)</span>. In fact
@@ -3633,7 +3633,7 @@ Then <span class="math inline">\([C_*],[C_i]\le0\)</span>. On <span class="math 
 Deleting the initial ideal cannot increase the mean rank of <span class="math inline">\(x\)</span>, so the conditional expectation of
 <span class="math inline">\(R-k\)</span> is at most <span class="math inline">\(\mathbb E_Q R\le H\le U\)</span> by deletion
 monotonicity in Section <a data-reference="min:prices" data-reference-type="ref" href="#min:prices">B.9</a>.</p>
-<p><span><strong></strong></span><span>An integer certificate</span></p>
+<p><strong>B.5.5. An integer certificate.</strong></p>
 <p>For each row, the file <code>projected.py</code> supplies <span class="math inline">\(m,d,a,c,U,M,Y\)</span> and a dictionary of weights
 <span class="math inline">\(w\)</span>. After <span class="math inline">\(m,d\)</span> all numbers, including the weights,
 are in millionths. Unlisted weights are zero. The weights are
@@ -3797,8 +3797,8 @@ nonnegativity. All these checks use integers, scaling the differences by
 Running <code>python3 projected.py</code> verifies all the inequalities
 with Python’s standard integer and rational arithmetic. This proves
 Theorem <a data-reference="min:proj:main" data-reference-type="ref" href="#min:proj:main">B.5.1</a>.</p>
-<p><span><span class="smallcaps"></span></span><span>A common finite
-calculation for both numbers of minima</span> Let <span class="math inline">\(t\)</span> be the number of minima and <span class="math inline">\(m\)</span> the largest label among them.
+<h2>B.6. A common finite
+calculation for both numbers of minima</h2><p> Let <span class="math inline">\(t\)</span> be the number of minima and <span class="math inline">\(m\)</span> the largest label among them.
 Theorem <a data-reference="min:main" data-reference-type="ref" href="#min:main">B.1.3</a> and the projection reduce the
 alternatives to the following.</p>
 <ol>
@@ -3815,8 +3815,8 @@ gives <span class="math display">\[h_7\ge0.666(5-d)+\tfrac12+\frac{d+1}{2(0.334)
    &gt;8.65&gt;\frac{7+2.37}{1.092},\]</span> contrary to the gap after
 the minimum. No other labels are excluded before the finite
 calculation.</p>
-<p><span><strong></strong></span><span>Rank bounds for a selected
-ideal</span> For now use <span class="math inline">\(\delta(P)\le1/3\)</span> to derive the score
+<p><strong>B.6.1. Rank bounds for a selected
+ideal.</strong> For now use <span class="math inline">\(\delta(P)\le1/3\)</span> to derive the score
 coefficients. The branching rules below remain valid up to <span class="math inline">\(q_0\)</span>. Put <span class="math display">\[g_0(a)=\max\{0.666a,0.7a-0.072\},\quad
 U=m+2.8,\quad Y=(U-0.43)/1.092,\quad d=|D_{m-1}|.\]</span> Use <span class="math inline">\(d=1\)</span> as a lower bound if <span class="math inline">\(m-1\)</span> is omitted at <span class="math inline">\(m=7,8\)</span>. Since <span class="math inline">\(w_m=h_m\)</span>, the next gap gives <span class="math inline">\(h_m\le Y\)</span>. For a minimal label <span class="math inline">\(j\)</span> and any <span class="math inline">\(i&lt;j\)</span> we have <span class="eq-number" id="min:sharp1">(B.6.1)</span><span class="math display">\[\label{min:sharp1}
 h_j\ge 1.25h_i+\tfrac13+|D_i|/6,\qquad
@@ -3830,7 +3830,7 @@ increases with <span class="math inline">\(p\)</span> for <span class="math inli
 h_i\le H-g_0(m-1-i)\quad (i&lt;m).\]</span> Always take also <span class="math inline">\(h_i\le i+1.8\)</span>. When <span class="math inline">\(t=2\)</span>, <span class="math inline">\(h_1\le1.5\)</span> since the probability <span class="math inline">\(p_1\)</span> of starting with <span class="math inline">\(1\)</span> is at least <span class="math inline">\(2/3\)</span> and cannot decrease before <span class="math inline">\(1\)</span> appears. If <span class="math inline">\(m&gt;2\)</span>, then <span class="math inline">\(1\prec2\)</span>, and either first or second place
 for <span class="math inline">\(m\)</span> makes it precede <span class="math inline">\(2\)</span>. Writing <span class="math inline">\(p_m=\mathbb P(f(m)=1)\)</span> gives <span class="math inline">\(1-(1-p_m)^2\le1/3\)</span>, whence <span class="math inline">\(h_1\le1/(1-p_m)&lt;1.226\)</span>. When <span class="math inline">\(t=3\)</span> and <span class="math inline">\(m\ge5\)</span>, use <span class="math display">\[h_1\le(1-v-1/(3(1+v)))^{-1},\qquad
 v=1/(2(m-2.8)).\]</span> Indeed <span class="math inline">\(p_m\le1/(2h_{m-1})\le v\)</span> by Lemma <a data-reference="min:geom:span" data-reference-type="ref" href="#min:geom:span">B.9.1</a>, and the two starts <span class="math inline">\(2\)</span> and <span class="math inline">\(m,2\)</span> give <span class="math inline">\(p_2(1+p_m)\le1/3\)</span>. For <span class="math inline">\(t=3\)</span> we have <span class="math inline">\(h_m\ge3.5\)</span> by Lemma <a data-reference="min:lem:threeprice" data-reference-type="ref" href="#min:lem:threeprice">B.4.1</a> with <span class="math inline">\((a,b,c)=(1,2,m)\)</span>.</p>
-<p><span><strong></strong></span><span>Exhaustive branching</span> Use
+<p><strong>B.6.2. Exhaustive branching.</strong> Use
 the code <span class="math inline">\(\sum_{i\in D_j}2^{i-1}\)</span> for
 the <span class="math inline">\(j\)</span>th strict predecessor set in
 local numbering. All selected labels are in order of increasing absolute
@@ -3858,7 +3858,7 @@ minimum, whence <span class="math inline">\(w_6\ge h_6/2\)</span> by
 insertion symmetry. Counting the six distinct ranks gives <span class="math inline">\(21\le6h_6-15\cdot0.666\)</span>. Thus <span class="math inline">\(h_7\ge h_6+w_6\ge1.5h_6&gt;7.2\)</span>, whereas
 Corollary <a data-reference="min:geom:ancestors" data-reference-type="ref" href="#min:geom:ancestors">B.9.2</a> with <span class="math inline">\(h_9\le10.8\)</span> gives <span class="math inline">\(h_7\le0.68\cdot10.8-0.16&lt;7.2\)</span>.</p></li>
 </ol>
-<p><span><strong></strong></span><span>The integer scores</span> Take a
+<p><strong>B.6.3. The integer scores.</strong> Take a
 nonnegative integer combination of the following expressions, each with
 nonpositive mean at <span class="math inline">\(\delta(P)\le
 1/3\)</span>. We describe them before multiplying by <span class="math inline">\(3000\)</span>.</p>
@@ -3882,7 +3882,7 @@ minus the indicator of the initial event described above.</p></li>
 show that the score has positive conditional expectation for every order
 of the exterior. For <span class="math inline">\(\delta(P)\le
 1/3\)</span> this already contradicts the nonpositive expectation.</p>
-<p><span><strong></strong></span><span>Conditional insertion</span> Fix
+<p><strong>B.6.4. Conditional insertion.</strong> Fix
 the relative order of the exterior, keeping this whole order fixed.
 Number insertion slots starting at one, before the first exterior
 element. Each selected label has a deadline, the position of its first
@@ -3941,7 +3941,7 @@ all nonnegative integers. Otherwise split a variable at zero and replace
 it by <span class="math inline">\(z+1\)</span> on the positive branch.
 Pascal’s identity gives the new coefficients. Both branches are always
 checked.</p>
-<p><span><strong></strong></span><span>Results and replay</span><span id="min:results" label="min:results"></span> The table counts terminal
+<p><strong id="min:results">B.6.5. Results and replay.</strong> The table counts terminal
 certificates at each final minimal label. <span class="math display">\[\begin{array}{c|rrrrrrr|r}
 t\backslash
 m&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8&amp;\text{total}\\\midrule
@@ -3955,8 +3955,8 @@ certifies <span class="math inline">\(831\)</span> rows and <span class="math in
 basis. Run <code>sh verify.sh</code> in <code>minima/</code> to check
 all three calculations, using Python 3.10 or later with assertions
 enabled, a C++17 compiler and the GMP C++ library.</p>
-<p><span><strong></strong></span><span>A uniform margin for the same
-certificates</span><span id="min:sec:margin" label="min:sec:margin"></span> Write <span class="math inline">\(Q=1/3+\varepsilon\)</span> with <span class="math inline">\(0\le\varepsilon\le q_0-1/3\)</span> and assume
+<p><strong id="min:sec:margin">B.6.6. A uniform margin for the same
+certificates.</strong> Write <span class="math inline">\(Q=1/3+\varepsilon\)</span> with <span class="math inline">\(0\le\varepsilon\le q_0-1/3\)</span> and assume
 <span class="math inline">\(\delta(P)\le Q\)</span>. The stopped-word
 and projection checks use the relaxed comparison bound <span class="math inline">\(0.334\)</span> and the rank estimates at <span class="math inline">\(q_0\)</span>, so the same branches must still be
 considered. We retain the original scores of the last check, including
@@ -4026,8 +4026,8 @@ chain and a singleton has balance <span class="math inline">\(1/3\)</span> and o
 predecessor is label <span class="math inline">\(1\)</span>. Reversing
 the order proves the dual assertions. ◻</p>
 </div>
-<p><span><span class="smallcaps"></span></span><span>Exponential
-spacings and rank differences</span><span id="min:app:average" label="min:app:average"></span> We use the FKG inequality on the order
+<h2 id="min:app:average">B.7. Exponential
+spacings and rank differences</h2><p> We use the FKG inequality on the order
 cone below. One can truncate and approximate on finite product grids,
 since the order constraints are closed under coordinatewise minima and
 maxima and the weight is log-modular. The other analytic fact used here
@@ -4081,8 +4081,8 @@ argument. The bound <span class="math inline">\(F(t)\le p
 e^{t/\ell}\)</span> for every real <span class="math inline">\(t\)</span> means that <span class="math inline">\(Z_y-Z_x\)</span> stochastically dominates <span class="math inline">\(\ell(\log(1/p)-E)\)</span> for a mean-one
 exponential <span class="math inline">\(E\)</span>. The mean of the
 lower bound is positive. Thus when <span class="math inline">\(\delta(P)\le 0.334\)</span>, heights are distinct
-and the increasing order of heights is the majority order. <span><span class="smallcaps"></span></span><span>The span of four
-labels</span><span id="min:app:span" label="min:app:span"></span> Use
+and the increasing order of heights is the majority order. </p><h2 id="min:app:span">B.8. The span of four
+labels</h2><p> Use
 <span class="math inline">\(\delta(P)\le q_0&lt;q=0.334\)</span>, with
 labels in order of increasing <span class="math inline">\(h\)</span>.</p>
 <div class="HexTheorem">
@@ -4094,7 +4094,7 @@ h_z-h_x\ge
   1.42,&amp;x\parallel z .
 \end{cases}\]</span> Consequently <span class="math inline">\(h_j-h_i\ge0.7(j-i)-0.072\)</span> whenever <span class="math inline">\(i&lt;j\)</span>.</em></p>
 </div>
-<p><span><strong></strong></span><span>One pair</span> For <span class="math inline">\(T=f(v)-f(u)\)</span> and incomparable <span class="math inline">\(u&lt;v\)</span>, write <span class="math inline">\(p=\mathbb P(T&lt;0)\)</span>, <span class="math inline">\(a=\mathbb P(T=1)=\mathbb P(T=-1)\)</span>, <span class="math inline">\(l=p/a\)</span>, <span class="math inline">\(d=\mathbb ET\)</span>, and <span class="math inline">\(b_k=\mathbb P(T=k)\)</span>. By Lemma <a data-reference="min:geom:mad" data-reference-type="ref" href="#min:geom:mad">B.7.1</a>, <span class="math inline">\(p\le
+<p><strong>B.8.1. One pair.</strong> For <span class="math inline">\(T=f(v)-f(u)\)</span> and incomparable <span class="math inline">\(u&lt;v\)</span>, write <span class="math inline">\(p=\mathbb P(T&lt;0)\)</span>, <span class="math inline">\(a=\mathbb P(T=1)=\mathbb P(T=-1)\)</span>, <span class="math inline">\(l=p/a\)</span>, <span class="math inline">\(d=\mathbb ET\)</span>, and <span class="math inline">\(b_k=\mathbb P(T=k)\)</span>. By Lemma <a data-reference="min:geom:mad" data-reference-type="ref" href="#min:geom:mad">B.7.1</a>, <span class="math inline">\(p\le
 q=0.334\)</span>, <span class="math inline">\(l\ge1\)</span>, <span class="math inline">\(b_2\le a(1+1/l)\)</span> and <span class="math inline">\(\mathbb ET_-\le pl\)</span>, where <span class="math inline">\(T_-=\max(-T,0)\)</span>. We also have <span class="eq-number" id="min:eq:input">(B.8.1)</span><span class="math display">\[\label{min:eq:input}
 d\ge\max\{0.48+0.0966l,L_2(l),L_3(l),L_4(l)\},
 \qquad L_r(l)=r-ql(1+1/l)^r .\]</span></p>
@@ -4105,10 +4105,10 @@ consists of concave arcs with endpoints at <span class="math inline">\(1\)</span
 <span class="math inline">\(2\sinh(v/2)\ge v\)</span> with <span class="math inline">\(v=\log(1/0.334)/r\)</span>. Thus <span class="math inline">\(r-1.0966l_r\)</span> increases and is greater than
 <span class="math inline">\(0.48\)</span> at <span class="math inline">\(r=2\)</span>. This proves <a data-reference="min:eq:input" data-reference-type="eqref" href="#min:eq:input">(B.8.1)</a> by concavity.</p>
 <div class="HexLemma" id="min:lem:one">
-<p><strong>Lemma B.8.2</strong>. <em>Set <span class="math inline">\(U=\mathbb P(T\ge3)\)</span>. Then <span class="eq-number" id="min:eq:tail">(B.8.2)</span><span class="eq-number" id="min:eq:better">(B.8.3)</span><span class="math display">\[\begin{aligned}
-d&amp;\ge 2-p(l+2+1/l)+U\ge L_2(l)+U ,\label{min:eq:tail}\\
+<p><strong>Lemma B.8.2</strong>. <em>Set <span class="math inline">\(U=\mathbb P(T\ge3)\)</span>. Then <span class="eq-anchor" id="min:eq:tail"></span><span class="eq-anchor" id="min:eq:better"></span><span class="math display">\[\begin{aligned}
+d&amp;\ge 2-p(l+2+1/l)+U\ge L_2(l)+U ,\label{min:eq:tail}&amp;\quad\text{(B.8.2)}\\
 d&amp;\ge 2.5-p(l+2.5+2/l)\ge M(l):=2.5-q(l+2.5+2/l).
-\label{min:eq:better}
+\label{min:eq:better}&amp;\quad\text{(B.8.3)}
 \end{aligned}\]</span> In particular <span class="math inline">\(d&gt;0.66399\)</span>.</em></p>
 </div>
 <div class="proof">
@@ -4127,7 +4127,7 @@ b_1+b_3\)</span>, so <span class="math inline">\(b_2\le(1-p)/2\)</span>.</p>
 ET_+\ge2(1-p)-a+U\)</span> and <span class="math inline">\(U=1-p-a-b_2\)</span>. Use <span class="math inline">\(\mathbb ET_-\le pl\)</span> for <a data-reference="min:eq:tail" data-reference-type="eqref" href="#min:eq:tail">(B.8.2)</a>. Then substitute <span class="math inline">\(U\ge(1-p)/2-a\)</span> for <a data-reference="min:eq:better" data-reference-type="eqref" href="#min:eq:better">(B.8.3)</a>. If <span class="math inline">\(d\le0.66399\)</span>, then <span class="math inline">\(l&lt;2\)</span> by <a data-reference="min:eq:input" data-reference-type="eqref" href="#min:eq:input">(B.8.1)</a>. On the intervals <span class="math inline">\([1,1.005]\)</span>, <span class="math inline">\([1.005,1.62]\)</span> and <span class="math inline">\([1.62,2]\)</span>, respectively, use <span class="math inline">\(L_2\)</span>, <span class="math inline">\(M\)</span> and <span class="math inline">\(L_3\)</span>. Each is concave and exceeds <span class="math inline">\(0.66399\)</span> at both endpoints, a
 contradiction. ◻</p>
 </div>
-<p><span><strong></strong></span><span>A third label</span> Let <span class="math inline">\(D=f(y)-f(x)\)</span> and <span class="math inline">\(E=f(z)-f(y)\)</span>, where <span class="math inline">\(x&lt;y&lt;z\)</span>. Use subscripts <span class="math inline">\(D,E\)</span> for the quantities in Lemma <a data-reference="min:lem:one" data-reference-type="ref" href="#min:lem:one">B.8.2</a>. We may assume <span class="math inline">\(d_D+d_E&lt;1.42\)</span>. Both gaps are then less
+<p><strong>B.8.2. A third label.</strong> Let <span class="math inline">\(D=f(y)-f(x)\)</span> and <span class="math inline">\(E=f(z)-f(y)\)</span>, where <span class="math inline">\(x&lt;y&lt;z\)</span>. Use subscripts <span class="math inline">\(D,E\)</span> for the quantities in Lemma <a data-reference="min:lem:one" data-reference-type="ref" href="#min:lem:one">B.8.2</a>. We may assume <span class="math inline">\(d_D+d_E&lt;1.42\)</span>. Both gaps are then less
 than <span class="math inline">\(0.757\)</span>, so both involve
 incomparable pairs. Also <span class="math inline">\(l_D,l_E&lt;2.35\)</span>. Indeed <a data-reference="min:eq:input" data-reference-type="eqref" href="#min:eq:input">(B.8.1)</a> first gives <span class="math inline">\(l&lt;2.87\)</span> and <span class="math inline">\(L_4&gt;0.757\)</span> at both <span class="math inline">\(2.35\)</span> and <span class="math inline">\(2.87\)</span>.</p>
 <p>If <span class="math inline">\(x\prec z\)</span>, we have <span class="math inline">\(U_D\ge p_E-a_E\)</span> since <span class="math inline">\(E\le-2\)</span> implies <span class="math inline">\(D\ge3\)</span>. The analogous inequality holds on
@@ -4155,7 +4155,7 @@ endpoints. Since <span class="math inline">\(d_D+d_E&lt;1.42\)</span>,
 both gaps are now less than <span class="math inline">\(0.72\)</span>.
 Thus <span class="math inline">\(l_D,l_E&lt;1.67\)</span>, by <span class="math inline">\(L_3\)</span> on <span class="math inline">\([1.67,2.35]\)</span>, and consequently <span class="math inline">\(a_D,a_E&gt;0.19\)</span>. Repeat the preceding
 argument with the first breakpoint at <span class="math inline">\(1.23\)</span> instead of <span class="math inline">\(1.15\)</span>. This gives <span class="math inline">\(d_D,d_E&gt;0.71\)</span>, a contradiction.</p>
-<p><span><strong></strong></span><span>A fourth label</span> Write <span class="math inline">\(A=f(y)-f(x)\)</span>, <span class="math inline">\(B=f(z)-f(y)\)</span> and <span class="math inline">\(C=f(w)-f(z)\)</span>. Suppose <span class="math inline">\(d_A+d_B+d_C&lt;2.1\)</span>. Then each gap is less
+<p><strong>B.8.3. A fourth label.</strong> Write <span class="math inline">\(A=f(y)-f(x)\)</span>, <span class="math inline">\(B=f(z)-f(y)\)</span> and <span class="math inline">\(C=f(w)-f(z)\)</span>. Suppose <span class="math inline">\(d_A+d_B+d_C&lt;2.1\)</span>. Then each gap is less
 than <span class="math inline">\(0.773\)</span>, so all three pairs are
 incomparable. Each <span class="math inline">\(l\)</span> is less than
 <span class="math inline">\(2.45\)</span> by <a data-reference="min:eq:input" data-reference-type="eqref" href="#min:eq:input">(B.8.1)</a>, first using <span class="math inline">\(0.48+0.0966l\)</span> and then <span class="math inline">\(L_4\)</span> on <span class="math inline">\([2.45,3.04]\)</span>. Hence <span class="math inline">\(p&gt;0.299\)</span> and <span class="math inline">\(a&gt;0.122\)</span> by <a data-reference="min:eq:better" data-reference-type="eqref" href="#min:eq:better">(B.8.3)</a>. Indeed <span class="math inline">\(l+2.5+2/l\)</span> is convex on <span class="math inline">\([1,2.45]\)</span> with maximum at <span class="math inline">\(2.45\)</span>, so <span class="math inline">\(p&gt;1.727/(2.45+2.5+2/2.45)&gt;0.299\)</span> and
@@ -4174,16 +4174,16 @@ As <span class="math inline">\(d_B&lt;0.773\)</span> this gives <span class="mat
 follows that all three gaps exceed <span class="math inline">\(0.71\)</span>. For <span class="math inline">\(A,C\)</span> use <span class="math inline">\(L_2+0.095\)</span> up to <span class="math inline">\(l=1.4\)</span>. For all three use <span class="math inline">\(M\)</span> on <span class="math inline">\([1.4,1.62]\)</span> and <span class="math inline">\(L_3\)</span> on <span class="math inline">\([1.62,2.45]\)</span>. This last contradiction
 proves the four-label assertion. The final bound in the theorem follows
 by grouping consecutive gaps in threes, with at most two gaps left over.
-<span><span class="smallcaps"></span></span><span>The two neighbors of a
-minimal element</span> <span id="min:prices" label="min:prices"></span>
+</p><h2>B.9. The two neighbors of a
+minimal element</h2><p> <span id="min:prices" label="min:prices"></span>
 Let <span class="math inline">\(t=0.334\)</span>. We use the probability
 model in Section <a data-reference="min:app:average" data-reference-type="ref" href="#min:app:average">B.7</a>. By Theorem <a data-reference="min:geom:main" data-reference-type="ref" href="#min:geom:main">B.1.2</a>, Section <a data-reference="min:app:span" data-reference-type="ref" href="#min:app:span">B.8</a> and the pair bounds
-of Appendix <a data-reference="hex:rank" data-reference-type="ref" href="#hex:rank">A</a>, <span class="eq-number" id="min:nine:D">(B.9.1)</span><span class="eq-number" id="min:nine:space">(B.9.2)</span><span class="math display">\[\begin{aligned}
-|h_i-i|&amp;\le1.84747,\label{min:nine:D}\\
+of Appendix <a data-reference="hex:rank" data-reference-type="ref" href="#hex:rank">A</a>, <span class="eq-anchor" id="min:nine:D"></span><span class="eq-anchor" id="min:nine:space"></span><span class="math display">\[\begin{aligned}
+|h_i-i|&amp;\le1.84747,\label{min:nine:D}&amp;\quad\text{(B.9.1)}\\
 h_{i+1}-h_i&amp;\ge\max\{0.66399,\
 0.39+0.072(w_i+w_{i+1}),\notag\\[-3pt]
     &amp;\hspace{44mm} 0.43+0.092\max(w_i,w_{i+1})\}.
-\label{min:nine:space}
+\label{min:nine:space}&amp;\quad\text{(B.9.2)}
 \end{aligned}\]</span> We first quantify what happens to the two gaps
 next to a minimal point. We will use the following monotonicity. In the
 exponential cone, deleting an ideal makes the remaining coordinates and
@@ -4367,7 +4367,7 @@ most <span class="math inline">\(14\)</span>.</em></p>
 Lemma <a data-reference="min:geom:span" data-reference-type="ref" href="#min:geom:span">B.9.1</a> gives <span class="math inline">\(m-2.848\le
 h_{m-1}\le0.67933(m+2.848)-0.0974\)</span>, which implies <span class="math inline">\(m&lt;15\)</span>. The case <span class="math inline">\(m=1\)</span> is immediate. ◻</p>
 </div>
-<h2>References</h2><div class="thebibliography">
+<h2 id="bibliography">References</h2><div class="thebibliography">
 <p><span>99</span> M. Aigner, <em>A note on merging</em>, Order
 <strong>2</strong> (1985), 257–264. M. Aires, S. H. Chan, I. Pak and G.
 Panova, <em>Breaking the infinite barrier in the <span class="math inline">\(1/3\)</span>–<span class="math inline">\(2/3\)</span> conjecture</em>, <a href="https://arxiv.org/abs/2609.30888">arXiv:2609.30888</a>. M. Aires

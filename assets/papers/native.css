@@ -46,3 +46,13 @@
 #transcript .ltx_role_author{min-width:0;max-width:100%}
 #transcript .ltx_equationgroup{max-width:100%}
 #transcript .ltx_note_outer{display:block;font-size:.85em}
+
+/* The contents retain the page numbers of the printed editions. */
+#transcript .paper-contents{margin:1.7em auto;line-height:1.4;font-size:.94em}
+#transcript .paper-contents strong{display:block;text-align:center;margin-bottom:.5em}
+#transcript .paper-contents a{display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding:.25em 0;text-decoration:none;border-bottom:1px dotted var(--line)}
+#transcript .paper-contents a:hover,#transcript .paper-contents a:focus-visible{text-decoration:underline}
+#transcript .paper-contents a span{font-variant-numeric:tabular-nums}
+#transcript :is(h1,h2,h3,h4,.eq-anchor,.eq-number,figure,[label]){scroll-margin-top:4rem}
+#transcript .eq-anchor{display:block;height:0}
+#transcript figcaption{font-size:.94em;line-height:1.45;margin:.6em 0 1.4em}
