@@ -1,0 +1,245 @@
+@title Sort the columns and the zeros become real
+@tile Proof of the monotone column permanent conjecture
+@video stanley-24-solution
+@skip cycles perm
+@kicker Stanley Problem 24 · Solution by Brändén, Haglund, Visontai and Wagner
+@lede Give each of $n$ workers one of $n$ jobs, multiply the scores, and add over all ways to do it. This sum is called a permanent. Now raise all scores by the same number $z$. If the scores in each column of the table are sorted, then the sum is a polynomial in $z$ with only real zeros. This was a conjecture for eleven years. Here is a proof that uses nothing deeper than the picture of an upper and a lower half of the plane.
+@by Petter Brändén, James Haglund, Mirkó Visontai and David G. Wagner
+@paper Petter Brändén, James Haglund, Mirkó Visontai and David G. Wagner, “Proof of the monotone column permanent conjecture”, version 2, 15 October 2010
+@source https://arxiv.org/abs/1010.2565v2
+@pdf https://arxiv.org/pdf/1010.2565v2
+@scope **What this page proves.** The main theorem is proved completely. The paper uses a deep theorem of Borcea and Brändén at the central point; we replace it by a short direct argument. The applications to permutations and the two inequalities are also proved in full. The theorem of Grace in the last section and some extensions are only outlined. We found three small slips in the paper, which do not affect its results, and explain them at the end. Our program tested the formulas with exact numbers for all 350 staircase tables up to size $5\times5$ and for 300 random sorted tables.
+@sym \mathrm{per} | The permanent: the sum over all assignments of the product of the chosen entries.
+@sym a_{ij} | The number in row $i$ and column $j$ of the table.
+@sym z_j | The variable of column $j$.
+@sym \mathbb H | The upper half of the plane: all numbers $a+bi$ with $b>0$.
+@sym x_i | The variable for the zeros of row $i$ in a staircase table.
+@sym y_j | The variable for the ones of column $j$ in a staircase table.
+@sym P | The permanent of the smaller table, without the last row and column.
+@sym \partial P | The sum of the derivatives of $P$ with respect to the variables in the first rows that count.
+@sym k | The number of zeros in the last column.
+
+# 1. Workers and jobs | The permanent
+? One job for each worker | A table of scores and all ways to assign.
+We have $n$ workers (rows) and $n$ jobs (columns). The number $a_{ij}$ says how well worker $i$ can do job $j$. An **assignment** gives each worker exactly one job, and each job is done. Multiply the $n$ scores of an assignment. Then add these products over all $n!$ assignments. The result is called the *permanent* and written $\mathrm{per}$:
+? Like a determinant without minus signs | It looks simpler but is much harder to compute. No fast method is known.
+$$\mathrm{per}(A)=\sum_\sigma a_{1\sigma(1)}\,a_{2\sigma(2)}\cdots a_{n\sigma(n)}.$$
+? $\sigma$ is the assignment | $\sigma(i)$ is the job of worker $i$. For $n=2$: $a_{11}a_{22}+a_{12}a_{21}$.
+!assign | All assignments of a small table.
+? Go through the six ways | The products are added one after the other.
+Permanents count many things: seating plans, matchings, and the ways to place rooks on a chessboard so that they do not attack each other.
+? Rooks | One rook in each row and each column. The table has a 1 where a rook may stand and a 0 elsewhere. | In physics permanents describe light particles in a circuit of mirrors. That is an idea for quantum computers.
+Now add the same number $z$ to all entries. We get a polynomial in $z$ of degree $n$. Where are its zeros?
+? Training for everybody | Each score goes up by $z$. A negative $z$ lowers all scores.
+Take the table with $a_{11}=a_{22}=1$ and $a_{12}=a_{21}=0$. The permanent is $(z+1)^2+z^2=2z^2+2z+1$. It has no real zero. But if we sort each column, so that the larger number is on top, we get $a_{11}=a_{12}=1$ and $a_{21}=a_{22}=0$, and the permanent is $2z(z+1)$ with the zeros 0 and $-1$.
+? Sorting helps | The numbers in the columns are the same. Only their order has changed.
+:: Theorem 1 (Brändén, Haglund, Visontai and Wagner) | paper: Section 1 and Section 3.4
+? Conjectured by Haglund, Ono and Wagner in 1999 | A footnote in the paper jokes that it was, after all, not a permanent conjecture.
+Let $A$ be an $n\times n$ table of real numbers whose columns are sorted from large to small. Then all zeros of the polynomial $\mathrm{per}(z+a_{ij})$ are real.
+? Each column by itself | The rows need not be sorted. For example, column 1 may be 5, 2, 2 and column 2 may be 1, 0, $-7$.
+::
+!zeros | Sorted and unsorted tables.
+? Shuffle and sort | With sorted columns all points lie on the real line.
+
+# 2. One variable for each column | A stronger claim
+? Ask for more | In a proof by steps a stronger claim is often easier to prove.
+We give each column its own variable $z_j$ and look at the table with entries $z_j+a_{ij}$. Let $\mathbb H$ be the upper half of the plane of complex numbers, without the real line. We call a polynomial in several variables **stable** if it is never 0 when all variables are in $\mathbb H$.
+? A forbidden zone | No zeros if all variables are in the upper half. | Engineers use the same idea: a control system is stable if a certain polynomial has no zeros in a forbidden half-plane. A power grid is designed in this way.
+:: Theorem 2 (The version with many variables) | paper: Section 1
+? Conjectured by Haglund and Visontai in 2009 | It implies Theorem 1.
+If the columns of $A$ are sorted from large to small, then $\mathrm{per}(z_j+a_{ij})$ is stable.
+? $n$ variables instead of one | Each column can move by itself.
+::
+:: Lemma 3 (Why this is enough) | paper: Section 1 | status: full
+? From many variables back to one | Put in the same value everywhere.
+Theorem 2 implies Theorem 1.
+? A real polynomial has zeros in mirror pairs | So a forbidden upper half also forbids the lower half.
+::
+:: Proof | status: full
+? Set $z_1=\cdots=z_n=z$ | Then use the mirror image.
+By Theorem 2 the polynomial $\mathrm{per}(z+a_{ij})$ has no zero in $\mathbb H$. Its coefficients are real. So with each zero its mirror image is also a zero. Hence there is no zero in the lower half either. All zeros are real.
+? What remains is the real line | It lies between the two halves.
+::
+
+# 3. Mix the columns | From all numbers to zeros and ones
+? Simple columns are enough | Every sorted column is a mixture of simple ones.
+A sorted column of zeros and ones looks like $1,\dots,1,0,\dots,0$. We call it a *simple column*. Each sorted column is made of simple ones: for example
+? Layers | Start with the smallest number, then add a layer for each step.
+$$(5,3,3,1)=1\cdot(1,1,1,1)+2\cdot(1,1,1,0)+2\cdot(1,0,0,0).$$
+? The weights are the heights of the steps | Only the weight of the column $(1,1,1,1)$ may be negative.
+!mix | A column in layers.
+? Build the column | Three layers with the weights 1, 2 and 2.
+:: Lemma 4 (Mixing is allowed) | paper: Proposition 2.5 and Lemma 3.1 | status: full
+? It is enough to prove Theorem 2 for tables of zeros and ones | The paper uses convex cones here. Our argument is a little more direct.
+If $\mathrm{per}(z_j+a_{ij})$ is stable for all tables with simple columns, then it is stable for all tables with sorted columns.
+? Replace the columns one by one | In $n$ steps.
+::
+:: Proof | status: full
+? One column at a time | The other columns are fixed.
+Suppose we already know the claim if column 1 is any simple column and the columns 2 to $n$ are given. Fix values of $z_2,\dots,z_n$ in $\mathbb H$. For a column $v$ let $F(v)$ be the permanent with $v$ as the first column and $z_j+a_{ij}$ in the others. The permanent is linear in each column. Let $e=(1,\dots,1)$. So with $z_1+v$ in the first column we get $F(v)+z_1F(e)$.
+? A straight line in $z_1$ | Only two numbers matter: $F(v)$ and $F(e)$.
+First, $F(e)\neq0$: the column $e$ is simple, so $F(e)+z_1F(e)=(1+z_1)F(e)$ is not 0. Now $F(v)+z_1F(e)\neq0$ for all $z_1$ in $\mathbb H$ means that $-F(v)/F(e)$ is not in $\mathbb H$, that is,
+? Divide by $F(e)$ | A number is not in the upper half if its imaginary part is at most 0.
+$$\mathrm{Im}\,\frac{F(v)}{F(e)}\geq0.$$
+? A condition that can be added | If it holds for two columns, then it holds for their sum.
+By assumption this holds for all simple columns $v$. If we add such columns with non-negative weights, it still holds. If we add a real multiple of $e$, the quotient changes by a real number, and its imaginary part stays the same. So it holds for all sorted columns. Do the same for column 2, and so on.
+? $n$ steps later | All columns are arbitrary sorted columns.
+::
+
+# 4. Staircases | A form with a hidden mirror
+? Zeros and ones with a clear border | Then the table can be exchanged with its mirror image.
+Now all columns are simple. The order of the columns does not matter for a permanent. So sort them: the columns with few ones to the left, those with many ones to the right. We get a **staircase table**: ones at the top right, zeros at the bottom left.
+? Rows and columns are both sorted | Such shapes are named after Ferrers.
+Replace each 1 in column $j$ by the variable $y_j$ and each 0 in row $i$ by the variable $x_i$. Call the new table $B$. For example, with $n=3$ and the columns $(0,0,0)$, $(1,0,0)$, $(1,1,0)$:
+? The ones look up to their column, the zeros look to their row | A new way to write the same information.
+$$B=\begin{pmatrix}x_1&y_2&y_3\\x_2&x_2&y_3\\x_3&x_3&x_3\end{pmatrix}.$$
+? The border runs like a staircase | $x$ below, $y$ above.
+!stairs | Build a staircase.
+? Change the steps | The button exchanges rows with columns and zeros with ones. The permanent stays the same.
+:: Theorem 5 (Staircases are stable) | paper: Theorem 3.4
+? The core of the proof | We prove it in Sections 5 and 6.
+For each staircase table the permanent of $B$ is not 0 if all $x_i$ and all $y_j$ are in $\mathbb H$.
+? $2n$ variables | That is more freedom than before, but the form is more symmetric.
+::
+:: Lemma 6 (Theorem 5 implies Theorem 2) | paper: Lemma 3.2 | status: full
+? Divide each column by its variable | Then compare.
+If Theorem 5 is true, then $\mathrm{per}(z_j+a_{ij})$ is stable for all tables with simple columns, and by Lemma 4 for all sorted tables.
+? A change of variables | $y_j=1+1/z_j$.
+::
+:: Proof | status: full
+? Take $z_j$ out of column $j$ | The entries become $1+1/z_j$ (for a 1) and 1 (for a 0).
+Let all $z_j$ be in $\mathbb H$. Then $\mathrm{per}(z_j+a_{ij})=z_1z_2\cdots z_n\cdot\mathrm{per}(B)$ with $x_i=1$ and $y_j=1+1/z_j$. All $y_j$ are in the lower half, because $1/z_j$ is. Since $B$ has real coefficients, we may take mirror images: we have to show that $\mathrm{per}(B)\neq0$ if all $x_i=1$ and all $y_j$ are in $\mathbb H$. Theorem 5 does not quite say this, because 1 lies on the border. But all terms of $\mathrm{per}(B)$ have degree $n$. So if we turn all variables by a small angle, the permanent is multiplied by a number of length 1. A small turn to the left moves 1 into $\mathbb H$ and leaves the $y_j$ in $\mathbb H$. So Theorem 5 applies.
+? A little turn | It replaces a limit theorem of Hurwitz, which is used in the paper.
+::
+
+# 5. Remove a row and a column | How staircases grow
+? From size $n$ to size $n-1$ | A formula with one derivative.
+Look at the corner at the bottom right. It is 0 or 1. If it is 1, exchange rows and columns, zeros and ones, and the names $x$ and $y$. That gives a staircase table with the same permanent and with 0 in this corner. So we may assume that the corner is 0. Then the whole last row consists of zeros, that is, of $x_n$.
+? The hidden mirror at work | Without the variables $x_i$ this would not be possible.
+Let $k\geq1$ be the number of zeros in the last column. So the last column has $y_n$ in the first $n-k$ rows and then $x_{n-k+1},\dots,x_n$. Let $P$ be the permanent of the smaller table, without the last row and the last column.
+? Two kinds of rows | Those with $y_n$ at the end and those with $x_i$ at the end.
+:: Lemma 7 (A formula for growing) | paper: Lemma 3.3 | status: full
+? Multiply and differentiate | $\partial P$ is a sum of derivatives.
+$\mathrm{per}(B)=x_n\bigl(k\,P+y_n\,\partial P\bigr)$, where $\partial P$ is the sum of the derivatives of $P$ with respect to $x_1,\dots,x_{n-k}$ and $y_1,\dots,y_{n-1}$.
+? Test $n=1$ | $\mathrm{per}(B)=x_1$, with $k=1$, $P=1$ and $\partial P=0$.
+::
+:: Proof | status: full
+? Turn a big assignment into a small one | Connect the last row with the last column.
+Take an assignment for $B$. Let $(i,n)$ be the chosen place in the last column and $(n,j)$ the one in the last row. If $i=n$, just remove this place: we get an assignment of the small table and the factor $x_n$. If $i\lt n$, replace the two places $(i,n)$ and $(n,j)$ by the single place $(i,j)$. Again we get an assignment of the small table. Conversely, a small assignment and a row $i$ determine the big one.
+? A bypass | The rook in the last column and the one in the last row are merged.
+**Rows with $x_i$ at the end** ($i$ from $n-k+1$ to $n-1$). Such a row consists only of $x_i$. So the big product contains $x_n\cdot x_i$ where the small one contains $x_i$: it is $x_n$ times the small product. Together with the case $i=n$ these are $k$ cases, and each gives $x_n P$.
+? $k$ times the same | One for each zero in the last column.
+**Rows with $y_n$ at the end** ($i$ from 1 to $n-k$). The big product contains $x_n\cdot y_n$ in place of the entry $b_{ij}$ of the small one. So we have to remove one factor from the small product, for each of the first $n-k$ rows. Removing a factor is what a derivative does, because each variable occurs at most once in a product. The factors in the first $n-k$ rows are exactly the $x_i$ with $i\leq n-k$ and all the $y_j$, because the lower rows contain no $y_j$. So the sum is $x_ny_n\,\partial P$.
+? Derivative = remove a factor | For example, the derivative of $x_1y_2y_3$ with respect to $y_2$ is $x_1y_3$.
+::
+!grow | From a big assignment to a small one.
+? Step by step | The two chosen places at the border are replaced by one.
+
+# 6. The pull of the zeros | The central argument
+? Why the sum cannot be zero | All zeros are on the same side.
+:: Lemma 8 (All zeros pull downwards) | paper: replaces Proposition 2.7 | status: full
+? A direct proof | The paper uses a general theorem about operators that preserve stability.
+Let $P$ be a polynomial that is not 0 if all its variables are in $\mathbb H$. Let $\partial P$ be a sum of derivatives with respect to some of the variables. Then for all values of the variables in $\mathbb H$ the quotient $\partial P/P$ has an imaginary part of at most 0.
+? The quotient lies in the lower half or on its border | It can never be a number in $\mathbb H$.
+::
+:: Proof | status: full
+? Move all these variables together | Then only one variable $t$ is left.
+Fix values in $\mathbb H$. Add the same number $t$ to all variables that occur in $\partial P$. This gives a polynomial $p(t)$ with $p(0)=P$ and $p'(0)=\partial P$. If $t$ is real or in $\mathbb H$, then the variables are still in $\mathbb H$, so $p(t)\neq0$. So all zeros $t_1,\dots,t_d$ of $p$ lie in the lower half. If $p$ is constant, then $\partial P=0$. Otherwise write $p$ as a product of factors $t-t_j$ and differentiate:
+? The derivative divided by the function | This is a sum over the zeros.
+$$\frac{\partial P}P=\frac{p'(0)}{p(0)}=\sum_j\frac1{0-t_j}.$$
+? A pull from each zero | Like small forces.
+Each $-t_j$ is in the upper half, so $\frac1{-t_j}$ is in the lower half. The sum of numbers in the lower half is in the lower half.
+? $1/w$ exchanges the two halves | Because $\frac1w=\frac{\bar w}{|w|^2}$, and $\bar w$ is the mirror image. | Physicists see an electric field here: charges at the points $t_j$ all pull to the same side.
+::
+!pull | Zeros below, pull downwards.
+? New zeros | The gold arrow is the sum. It always points down. The number $-k/y_n$ always lies above.
+:: Proof of Theorem 5 | paper: Theorem 3.4 | status: full
+? Step by step from small to large | Now everything is ready.
+We use induction on $n$. For $n=0$ the permanent is 1. Let $n\geq1$, and let all variables be in $\mathbb H$. As in Section 5 we may assume that the corner is 0. By Lemma 7 we must show that $k\,P+y_n\,\partial P\neq0$. By induction $P\neq0$. Suppose the sum were 0. Then
+? Solve for the quotient | Divide by $P$ and by $y_n$.
+$$\frac{\partial P}P=-\frac k{y_n}.$$
+? The two sides are on different sides of the border | That is the contradiction.
+Since $y_n$ is in $\mathbb H$, the number $1/y_n$ is in the lower half, so $-k/y_n$ is in $\mathbb H$. But by Lemma 8 the left side is not in $\mathbb H$. This is a contradiction.
+? $k\geq1$ is needed | For $k=0$ the right side would be 0, and that is allowed on the border.
+::
+With Lemmas 6, 4 and 3 this proves Theorem 2 and Theorem 1.
+? The chain | Staircases → simple columns → sorted columns → one variable.
+
+# 7. Drops in permutations | A gift for counting
+? A special staircase | It counts permutations by their drops.
+Take the staircase table with a 1 at all places $(i,j)$ with $i\lt j$. An assignment is a permutation $\sigma$ of the numbers $1,\dots,n$. It uses a 1 for each $i$ with $\sigma(i)>i$. Such an $i$ is called a **rise over the diagonal**, or *excedance*. Put $x_i=1$ and $y_j=z$: then the permanent is $\sum_\sigma z^{\text{number of excedances}}$.
+? For $n=3$ | $1+4z+z^2$: one permutation without excedance, four with one, one with two.
+:: Theorem 9 (Eulerian polynomials) | paper: Section 4.3 | status: full
+? Known since Frobenius, but now with a refinement | The refinement keeps track of the places.
+(a) The polynomial $\sum_\sigma z^{\mathrm{exc}(\sigma)}$ has only real zeros. (b) It is the same polynomial if one counts drops, that is, places in the list $\sigma(1),\sigma(2),\dots,\sigma(n)$ where a number is followed by a smaller one. (c) The refined sum with a product of variables $y_a$ over the tops $a$ of all drops is stable.
+? The top of a drop | In $3\,1\,2$ there is one drop, from 3 to 1. Its top is 3.
+::
+:: Proof | status: full
+? Read a permutation as a set of cycles | Then write the cycles behind each other.
+(a) is Theorem 5 together with the turn from Lemma 6. (b) Write a permutation $\tau$ in cycles, each number followed by its image. Let each cycle end with its smallest number, and order the cycles by these smallest numbers. Remove the brackets. This gives a list, and from the list one can recover the cycles: a cycle ends at each number that is smaller than everything after it. Inside a cycle $a$ is followed by $\tau(a)$. From one cycle to the next the numbers go up. So the tops of the drops in the list are the numbers $a$ with $\tau(a)\lt a$. For the inverse permutation $\sigma$ of $\tau$ these are the values $a=\sigma(i)$ with $\sigma(i)>i$. (c) So the refined sum over drops is the permanent with $x_i=1$.
+? A famous dictionary | Dominique Foata used it to compare many ways of counting. | For example $\tau=(3\,1)(4\,5\,2)$ gives the list $3\,1\,4\,5\,2$ with drops at 3 and 5.
+::
+!drops | Two ways to count.
+? Go through all permutations | In the end both columns have the same bars.
+:: Corollary 10 (Drops avoid each other) | paper: Section 4.3 | status: full
+? A statement about chance | It follows from Theorem 12 below.
+Choose a permutation at random. Let $a$ and $b$ be two different numbers. If you learn that $a$ is the top of a drop, then it does not become more likely that $b$ is one.
+? Negative correlation | $\mathrm{Pr}(a\text{ and }b)\leq\mathrm{Pr}(a)\cdot\mathrm{Pr}(b)$.
+::
+:: Lemma 11 (Counting cycles as well) | paper: Section 4.2 | status: full
+? One more dial | Each assignment gets the factor $\alpha$ for each cycle of its permutation.
+Let $\alpha>0$. If each product in the permanent of $B$ gets the factor $\alpha^{\text{number of cycles}}$, then Theorem 5 is still true.
+? With $\alpha=1$ | That is the old theorem.
+::
+:: Proof | status: full
+? Only one number changes | $k$ becomes $\alpha+k-1$.
+In the proof of Lemma 7 the bypass does not change the number of cycles. Only in the case $i=n$ a cycle of length 1 disappears. So the formula becomes $x_n\bigl((\alpha+k-1)P+y_n\,\partial P\bigr)$. Since $\alpha+k-1>0$, the proof of Theorem 5 works as before.
+? The exchange of rows and columns is also fine | It turns $\sigma$ into its inverse, with the same number of cycles.
+::
+
+# 8. Two inequalities | What stability tells us about real tables
+? Use the theorem for real numbers | No complex numbers in the results.
+Let $A$ be a table with sorted columns. For a set $S$ of columns let $A_S$ be the table in which these columns are replaced by columns of ones.
+? Some jobs become easy | Everybody has the score 1 for them.
+:: Theorem 12 (Jobs compete) | paper: Proposition 2.6 and Corollary 4.8 | status: full
+? Making two jobs easy at the same time | The effects do not strengthen each other.
+Let $i\neq j$ be two columns that are not in $S$. Then $\mathrm{per}(A_{S\cup i})\cdot\mathrm{per}(A_{S\cup j})\geq\mathrm{per}(A_{S\cup\{i,j\}})\cdot\mathrm{per}(A_S)$.
+? Four permanents | “One each” is at least “both and none”.
+::
+:: Proof | status: full
+? Only two variables | All others are set to 0.
+The table $A_S$ has sorted columns too. So we may replace $A$ by $A_S$ and assume that $S$ is empty. Let the two columns be 1 and 2. Write $\mathrm{per}(z_j+a_{ij})=g+z_1h$, where $g$ and $h$ depend on the other variables. As in the proof of Lemma 4, stability means $\mathrm{Im}(g/h)\geq0$, or $\mathrm{Im}(g\bar h)\geq0$, for all other variables in $\mathbb H$. The last inequality remains true on the border. So put $z_3=\cdots=z_n=0$ and $z_2=i\varepsilon$ with a small $\varepsilon>0$. Then $g=g_0+i\varepsilon g_2$ and $h=h_0+i\varepsilon h_2$ with real numbers, and $\mathrm{Im}(g\bar h)=\varepsilon(g_2h_0-g_0h_2)$. So $g_2h_0\geq g_0h_2$. Here $g_0=\mathrm{per}(A)$, $h_0$ has ones in column 1, $g_2$ has ones in column 2, and $h_2$ has ones in both.
+? Compare with the claim | It is exactly this inequality.
+Corollary 10 is the same calculation for the polynomial in Theorem 9 (c), at the point where all $y_a$ are 1.
+? All variables equal to 1 | Then each value or derivative is a number of permutations.
+::
+:: Theorem 13 (An upper bound) | paper: Corollary 4.9 | status: full
+? Equal columns are the largest case | Averaging increases the permanent.
+Let the columns of $A$ be sorted and all entries $\geq0$. Let $s_j$ be the sum of column $j$. Then $\mathrm{per}(A)\leq\frac{n!}{n^n}\,s_1s_2\cdots s_n$.
+? Equality for constant columns | Then each of the $n!$ products is $\frac{s_1}n\cdots\frac{s_n}n$.
+::
+:: Proof | status: full
+? Make neighbours equal | Small steps towards the average.
+Let $b>a$ be two neighbours in a column, $b$ in row $i$ and $a$ in row $i+1$. The permanent is $b\,M_i+a\,M_{i+1}+\text{rest}$, where $M_i$ is the permanent without row $i$ and without this column. The table for $M_{i+1}$ still has row $i$, and the one for $M_i$ has row $i+1$ in its place. Row $i$ has larger or equal entries everywhere. So $M_{i+1}\geq M_i$. If we replace both numbers by their average, the permanent changes by $\frac{b-a}2(M_{i+1}-M_i)\geq0$. Repeat this. The columns get closer and closer to constant columns with the same sums, and for these we have equality.
+? A smoothing argument | The columns stay sorted all the time.
+::
+There is a famous inequality in the other direction, conjectured by van der Waerden in 1926 and proved in 1981: if all rows and columns have the sum 1 and no entry is negative, then the permanent is at least $n!/n^n$.
+? Two bounds, one number | Leonid Gurvits found a short proof with stable polynomials.
+
+# 9. A theorem of Grace, and three slips | Outlook
+? An old theorem gets a new proof | It is about zeros in circles.
+:: Theorem 14 (Grace, 1902) | paper: Theorem 4.7 | status: outline
+? Two polynomials that are bound together | Their zeros cannot avoid each other.
+Let $f$ and $g$ have degree $n$ with zeros $z_1,\dots,z_n$ and $w_1,\dots,w_n$, and suppose that $\mathrm{per}(w_i-z_j)=0$. If a disc contains all zeros of $g$, then it contains at least one zero of $f$.
+? A disc or a half-plane | Also the outside of a circle is allowed.
+::
+!grace | Two zeros and a disc.
+? Try to avoid the disc | The case $n=2$ with $w=\pm1$. Then $z_2=1/z_1$. One of the two gold points is always inside.
+**Idea of the proof.** A map of the form $t\mapsto\frac{at+b}{ct+d}$ turns the disc into $\mathbb H$. The condition does not change, because each such map only gives factors for whole rows and whole columns. So let all $w_i$ be in $\mathbb H$. If all $z_j$ were outside $\mathbb H$, then all $-z_j$ would be in $\mathbb H$ or on its border. If the $w_i$ are real, the table $w_i+z_j$ has equal steps in each column, so it is sorted, and Theorem 2 applies. One extends this from real to complex $w_i$ and gets $\mathrm{per}(w_i-z_j)\neq0$, which is a contradiction.
+? What we leave out | The step from real to complex $w_i$. The paper does it with a short lemma on operators.
+The paper also shows that sums over smaller assignments ($k$ workers and $k$ jobs, out of $m$ workers and $n$ jobs) are stable for staircase tables, and for sorted tables with at least as many rows as columns.
+? By adding rows of zeros | Then one picks out a coefficient.
+**Three small slips.** (1) In the proof of the main theorem the paper assumes $a_{1n}=0$. It should be $a_{nn}=0$, the corner at the bottom right. (2) The formula that connects the condition of Grace with a permanent has the factor $n!$. Our program finds $(-1)^n/n!$. Only the zeros matter there, so the proof is still correct. (3) The paper says that excedances of $\sigma$ become drops of the list made from the cycles of $\sigma$. For $\sigma=231$ there are two excedances, but the list $2\,3\,1$ has one drop. One has to take the inverse permutation, as we did in Section 7. The total count is the same.
+? Checked by computer | For all permutations with up to six numbers and for Grace’s formula up to $n=4$.
+**In your own words.** The proof turns “all zeros are real” into “nothing can be zero in a half-plane”. Then a picture is enough: forces that all pull to the same side cannot cancel. This half-plane method was used in 2013 to solve the famous Kadison–Singer problem, which came from quantum physics.
+? Try it | Take the columns $(1,0)$ and $(2,0)$. The permanent of $z+a_{ij}$ is $(z+1)z+(z+2)z=z(2z+3)$. Now turn the second column round and compute again. Are the zeros still real?
