@@ -207,9 +207,10 @@ def test_filters(page, problems):
     rows = page.locator(".prow:visible")
     reset = page.locator("#reset-filters")
     check(rows.count() == len(problems), "Catalogue missing rows")
-    first = next(iter(problems))
-    page.locator("#catalogue-search").fill(first)
-    check(rows.count() == 1 and first in rows.first.inner_text(), "Identifier search failed")
+    for pid in problems:
+        for query in (pid, pid.lower().replace("-", " ")):
+            page.locator("#catalogue-search").fill(query)
+            check(rows.count() == 1 and pid in rows.first.inner_text(), f"Identifier search failed for {query}")
     reset.click()
     for selector, key, value in (("#filter-status", "status", "open"), ("#filter-lean", "leanStatus", "full")):
         page.locator(selector).select_option(value)

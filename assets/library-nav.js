@@ -1,4 +1,12 @@
 // Shared primary navigation. Real document URLs also work without the router.
+// Match problem numbers independently of years and identifiers in citations.
+window.libraryProblemId = query => {
+  const match = query.trim().match(/^(opac|stanley|other)[\s#_\u2010-\u2015-]*(\d{1,3})$/i);
+  if (!match || +match[2] === 0) return null;
+  const collection = match[1].toLowerCase();
+  return collection + '-' + String(+match[2]).padStart(collection === 'opac' ? 3 : 2, '0');
+};
+
 (() => {
   const bar = document.getElementById('library-header');
   if (!bar) return;

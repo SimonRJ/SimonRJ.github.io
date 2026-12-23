@@ -5759,7 +5759,7 @@ window.PROBLEMS = [
 "leanSupplement": "",
 "publication": {
 "label": "Preprint",
-"note": "Watts, Zenodo (2026), version 1.0. Gupta also covers this case in a revised preprint.",
+"note": "Watts, Zenodo (2026), version 1.0.",
 "url": "https://doi.org/10.5281/zenodo.22073084"
 },
 "sources": [

@@ -100,7 +100,11 @@
     });
     if (q && !shown) tree.appendChild(el('p', { class: 'nomatch', text: 'No problems match that search.' }));
   }
-  searchBox.addEventListener('input', function () { query = searchBox.value; renderTree(currentProblem()); });
+  searchBox.addEventListener('input', function () {
+    query = searchBox.value;
+    renderTree(currentProblem());
+    nav.querySelector('.nav-inner').scrollTop = 0;
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key==='Escape' && currentProblem() && !nav.hidden) {setSidebar(false);document.getElementById('index-toggle').focus();return}
     if (e.key!=='/' || e.ctrlKey || e.altKey || e.metaKey || /input|textarea|select/i.test(e.target.tagName))return;
@@ -123,7 +127,7 @@
     if (!h.checked) yr.appendChild(el('span', { class: 'unsure', text: 'Not yet confirmed' }));
     var box = el('section', { class: 'history', 'aria-label': 'History' }, [
       el('div', { class: 'side' }, [el('span', { class: 'k', text: 'First posed' }), el('span', { class: 'who', text: h.posed_by }), yr]),
-      el('div', { class: 'gap' }, [el('b', { text: span <= 0 ? 'Same year' : span + (span === 1 ? ' year' : ' years') }), el('span', { text: openNow ? 'and counting' : 'to answer' })]),
+      el('div', { class: 'gap' }, [el('b', { text: !h.checked ? 'Dates' : span <= 0 ? 'Same year' : span + (span === 1 ? ' year' : ' years') }), el('span', { text: !h.checked ? 'provisional' : openNow ? 'and counting' : p.status === 'pending' ? 'to announcement' : 'to answer' })]),
       el('div', { class: 'side' }, [
         el('span', { class: 'k', text: label }),
         el('span', { class: 'who ' + (openNow ? 't-open' : 't-' + p.status), text: openNow ? (p.status === 'partial' ? 'Still open, with partial results' : 'Still open') : h.solved_by }),
@@ -210,7 +214,7 @@
       body.appendChild(which === 'video' ? videoView(video, videoLabel) : formalNode());
       math(body);
     }
-    show(savedView());
+    show(location.hash==='#question' ? 'formal' : savedView());
     box.appendChild(head);
     box.appendChild(body);
     return box;
@@ -261,7 +265,7 @@
     });
     var tabs = el('nav', { class: 'tabs', 'aria-label': 'Sections' });
     TABS.forEach(function (t) {
-      var a = link(base + '#' + t[0], { class: 'tab', 'aria-current': tab === t[0] ? 'page' : null }, [t[1]]);
+      var a = link(base + '#' + t[0], { id:t[0], class: 'tab', 'aria-current': tab === t[0] ? 'page' : null }, [t[1]]);
       tabs.appendChild(a);
     });
     var panel;
@@ -269,7 +273,7 @@
       panel = el('div', { class: 'cite' }, [
         el('h2', { text: 'Original question' }),
         citeBlock(p.cite.original),
-        el('h2', { text: p.cite.solutions.length > 1 ? 'Solution papers' : 'Solution paper' })
+        el('h2', { text: p.status === 'pending' ? (p.label === 'Announced' ? 'Announcement' : 'Proposed proof') : p.cite.solutions.length > 1 ? 'Solution papers' : 'Solution paper' })
       ].concat(p.cite.solutions.length ? p.cite.solutions.map(citeBlock) : [el('p', { class: 'small', text: 'No complete solution citation is listed for ' + p.id + '.' })]));
     } else {
       panel = p.slots.some(s=>s.href) ? el('div', { class: 'slots' }, p.slots.filter(s=>s.href).map(slotCard))
@@ -285,6 +289,11 @@
 
         el('h1', { text: p.title }),
         scopeBlock(p),
+        el('nav',{class:'record-links','aria-label':'Jump to'},[
+          link(base+'#question',{},['Statement']),
+          link(base+'#research',{},['Research']),
+          link(base+'#cite',{},['Cite'])
+        ]),
         el('p',{class:'record-summary',text:p.explain}),
         literature(p),
         historyBlock(p),
@@ -305,6 +314,8 @@
     return new Date(date+'T12:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   }
   function contains(p,q) {
+    const id=window.libraryProblemId(q);
+    if(id)return p.id.toLowerCase()===id;
     const norm = s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-–—’']/g,' ').toLowerCase();
     const field=norm([p.id,p.title,p.topic,p.history.posed_by,p.history.solved_by,...p.cite.solutions.map(s=>s.text)].join(' '));
     return norm(q).trim().split(/\s+/).every(word=>field.includes(word));
@@ -312,7 +323,7 @@
   function catalogue(){
     document.title='Problem catalogue · Combinatorics Library';
     const params = new URLSearchParams(location.search);
-    const input=el('input',{type:'search',id:'catalogue-search',placeholder:'Search by title, problem ID, topic or person','aria-label':'Search problems',value:params.get('q')||'',autocomplete:'off'});
+    const input=el('input',{type:'search',id:'catalogue-search',placeholder:'Title, ID, topic or name','aria-label':'Search problems',value:params.get('q')||'',autocomplete:'off'});
     const result=el('div',{class:'results'}), count=el('div',{class:'result-count',role:'status'});
     const reset=el('button',{type:'button',id:'reset-filters',text:'Clear filters'});
     const fields={};
@@ -362,7 +373,7 @@
         const group=fields.sort.value==='recent'?pretty(p.reviewed):!fields.sort.value?setName(p):'';
         if(group!==key){key=group;result.append(el('h2',{class:'set',text:key}));}
         const h=p.history;
-        const desc='Posed by '+h.posed_by+' ('+h.posed_year+')'+(h.solved_by?' · '+(SOLVED_LABEL[p.status]||p.label+' by')+' '+h.solved_by+' ('+h.solved_year+')':'');
+        const desc='Posed by '+h.posed_by+' ('+h.posed_year+')'+(h.solved_by?' · '+(SOLVED_LABEL[p.status]||p.label+' by')+' '+h.solved_by+' ('+h.solved_year+')':'')+(h.checked?'':' · Historical details unconfirmed');
         result.append(link(p.page,{class:'prow'},[
           el('span',{class:'mono id',text:p.id}),
           el('span',{class:'main'},[el('b',{text:p.title}),el('span',{class:'sub',text:desc}),el('span',{class:'coverage',text:'Lean · '+p.leanLabel+'    /    '+p.publication.label})]),
@@ -398,7 +409,7 @@
     const urls=new Set([p.cite.original.url,...p.sources]);
     if (pub.url) urls.add(pub.url);
     for(const c of p.cite.solutions)urls.add(c.url);
-    const heading={'OPAC-038':'Theorem A holds at a fixed length constant. The proposed 1 − 1/e extension is a separate open question.','OPAC-016':'The Lean project is a checkpoint. It assumes the missing estimates and does not close the general case.','Other-02':'The Lean argument assumes Gupta’s input results and two computed tables.','Other-04':'Lean checks the consequences assuming Proposition 2. This is part of the OPAC-038 project.','OPAC-001':'No complete formalisation of the requested bijections is listed here.'};
+    const heading={'OPAC-038':'Theorem A holds at a fixed length constant. The proposed 1 − 1/e extension is a separate open question.','OPAC-016':'The Lean project is a checkpoint. It assumes the missing estimates and does not close the general case.','Other-04':'Lean checks the consequences assuming Proposition 2. This is part of the OPAC-038 project.'};
     if(p.leanSupplement)list.append(el('p',{class:'scope-note',text:'The author links supplementary Lean files. These are outside the library’s build and axiom checks.'}));
     if(heading[p.id])list.append(el('p',{class:'scope-note',text:heading[p.id]}));
     if(p.id==='OPAC-038')list.append(el('p',{class:'related'},[
@@ -452,7 +463,13 @@
       const tab=legacy[0]==='cite'?'cite':'research';
       renderProblem(p,tab);
       renderTree(p);sidebar();
-      if(['cite','research'].includes(legacy[0])){
+      const box=main.querySelector('.problem-box');
+      box.id='question';
+      if(legacy[0]==='question'){
+        box.tabIndex=-1;
+        box.scrollIntoView({block:'start'});
+        box.focus({preventScroll:true});
+      }else if(['cite','research'].includes(legacy[0])){
         main.querySelector('.tabs').scrollIntoView({block:'start'});
         main.querySelector('.tab[aria-current]').focus({preventScroll:true});
       }

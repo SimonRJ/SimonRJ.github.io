@@ -57,12 +57,13 @@
         el('span', { class: 'lp-tile-foot' }, [el('small', { text: p.status === 'external' ? p.repo : LV.plural(p.fileCount, 'Lean file') + ' · Lean ' + p.toolchain.replace(/.*:v?/, '') }), el('span', { 'aria-hidden': 'true', text: '→' })])
       ]);
       g.appendChild(tile);
-      return { node: tile, status: p.status, index: normalise([p.id, p.title, t.lead, SCOPE[p.slug], (p.mains || []).map(function (m) { return m.name; }).join(' ')].join(' ')) };
+      return { node: tile, slug: p.slug, status: p.status, index: normalise([p.id, p.title, t.lead, SCOPE[p.slug], (p.mains || []).map(function (m) { return m.name; }).join(' ')].join(' ')) };
     });
     function draw() {
-      var n = 0, words = normalise(query.value).split(' ');
+      var n = 0, words = normalise(query.value).split(' '), id = window.libraryProblemId(query.value);
       items.forEach(function (i) {
-        i.node.hidden = !(status === 'all' || status === i.status) || !words.every(function (w) { return i.index.includes(w); });
+        var matches = id ? id === i.slug : words.every(function (w) { return i.index.includes(w); });
+        i.node.hidden = !(status === 'all' || status === i.status) || !matches;
         if (!i.node.hidden) n++;
       });
       result.textContent = n ? LV.plural(n, 'project') : 'No projects match these filters.';

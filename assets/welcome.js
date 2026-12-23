@@ -39,8 +39,8 @@
     const hero=el('section',{class:'library-hero'},[
       el('div',{class:'intro-copy'},[
         el('p',{class:'overline',text:'Algebraic combinatorics'}),
-        el('h1',{html:'Hard maths,<br><em>made visible.</em>'}),
-        el('p',{class:'summary',text:'Explore the OPAC and Stanley problems through short films, annotated papers and step-by-step Lean proofs.'}),
+        el('h1',{html:'Problems<br><em>and proofs</em>'}),
+        el('p',{class:'summary',text:'Explore questions from OPAC, Richard Stanley’s list and related work. See what remains open, read the original sources and inspect formal proofs in Lean 4.'}),
         el('div',{class:'actions'},[
           el('a',{class:'action',href:'/problems/',html:'Browse problems <span aria-hidden="true">→</span>'}),
           el('a',{class:'action outline',href:'/lean/',text:'Explore Lean projects'})

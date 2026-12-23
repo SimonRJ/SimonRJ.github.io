@@ -89,6 +89,8 @@ body[data-view=detail] .shell{max-width:1440px;padding:0 clamp(20px,4vw,64px)}
 body[data-view=detail] #main{max-width:946px;margin-inline:auto;overflow-wrap:anywhere}
 .nav{width:clamp(245px,23vw,308px);min-width:0;flex:0 0 clamp(245px,23vw,308px);padding:32px 16px 0 0}
 .nav-inner{overflow-x:hidden;scrollbar-width:thin;padding-right:8px}
+.nav-inner .search{position:sticky;top:0;z-index:2;box-shadow:0 5px 0 var(--paper)}
+.nav-inner{scroll-padding-top:54px}
 .navlink .t,.sec-name small{white-space:normal;line-height:1.45}
 .navlink .t{overflow-wrap:anywhere}.navlink{padding:9px 6px;align-items:baseline;gap:7px}
 .navsec{border-radius:6px}.navsec .items{padding-left:4px;margin-left:4px}
@@ -97,6 +99,9 @@ body[data-view=detail] #main{max-width:946px;margin-inline:auto;overflow-wrap:an
 .navlink[aria-current=page] .dot{box-shadow:0 0 0 1px white}
 #q{font-size:16px}.search:focus-within{outline:2px solid var(--accent)}
 #main .crumbs{align-items:center;gap:10px}
+.record-links{display:flex;flex-wrap:wrap;gap:0 22px;margin:-8px 0}
+.record-links a{display:flex;align-items:center;min-height:42px;font:500 14px var(--sans);text-underline-offset:4px}
+.problem-box{scroll-margin-top:22px}
 #index-toggle{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 11px;font:500 13px var(--sans);min-height:38px;cursor:pointer;color:var(--ink)}
 .hero h1{font-size:clamp(35px,3.8vw,54px);margin-bottom:8px;line-height:1.12}
 .evidence-line{display:grid;grid-template-columns:.8fr 1fr 1.2fr;gap:20px;border-block:1px solid var(--line2);padding:16px 0}
@@ -135,7 +140,7 @@ body[data-view=detail] #main{max-width:946px;margin-inline:auto;overflow-wrap:an
  .library-hero{gap:2%}.action{min-height:46px;font-size:13px;padding:0 11px;gap:6px}
  .library-stats span{font-size:13px}.library-stats strong{font-size:32px}
  .nav:not([hidden]){display:block;width:100%;padding:12px 0;border:0}
- .nav-inner{position:relative;top:0;max-height:56vh}.nav-inner .search{position:sticky;top:0;z-index:2}
+ .nav-inner{position:relative;top:0;max-height:56vh}
  .overview-columns{gap:4%}.criteria,.paths>div{gap:12px}.criteria div,.paths a{padding:18px}
  .entry{display:block}.entry time{display:block;margin-bottom:6px}
 }
@@ -155,6 +160,7 @@ body[data-view=detail] #main{max-width:946px;margin-inline:auto;overflow-wrap:an
  .paths{margin-top:40px}.paths>div,.criteria{gap:12px}
  .overview-page h3{font-size:20px}.collection-n{font-size:12px}
  .filters{grid-template-columns:1fr 1fr;gap:12px}.filter-bottom{gap:8px}.filter-bottom label{margin:0}
+ .record-links{column-gap:14px}.record-links a{font-size:13px;min-height:44px}
  .filters label:last-child{grid-column:1/-1}.catalogue-tools select{font-size:16px}
  .prow{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:16px 0}.prow .id{grid-column:1}.prow .st{grid-column:2;grid-row:1}.prow .main{grid-column:1/-1}
  .home .set{margin-top:20px}.home h1{margin-bottom:20px}

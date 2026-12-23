@@ -6,7 +6,7 @@ GitHub Pages serves the root of main. The generated HTML and JavaScript are comm
 
 ## Research programme
 
-There are 38 OPAC problems, 25 questions from Richard Stanley’s list, and a growing set of other problems (Other-01 and Other-02 about Miura-ori flip graphs, each with a Lean 4 check, and Other-03, Sam Hopkins’s open question on how negative or how zero a row of the character table of Sₙ can be, and Other-04, Proposition 2 of the OPAC-038 preprint stated as a conjecture, which would give rows about 63% negative; every Lean project now lives in [SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs), one folder per problem). Each problem page shows its full statement, a one-minute video, who posed and solved it, the Lean proof and solution paper where they exist, and how to cite it. Every paper link goes to the paper’s own host: arXiv, Zenodo, a journal or the author’s page.
+One catalogue covers 38 OPAC problems, 25 questions from Richard Stanley’s list and four related questions in origami and character theory. All contributors appear under the same criteria. Each record connects the problem statement and short film with the available research, citation data and formalisation. It gives separate assessments for the mathematical question, the formal proof and the publication record.
 
 The [research folders](research/README.md) give every problem its own working folder: `research/opac/opac-001/` to `opac-038/` and `research/stanley/stanley-01/` to `stanley-25/`. Each folder has a status card, plus a `project/` folder once work exists.
 
@@ -17,15 +17,15 @@ The [research folders](research/README.md) give every problem its own working fo
 
 ## Front page and Lean viewer
 
-The overview, catalogue and individual records use shared navigation. The guide at /#guide retains the annotated proof demo and tours. Indexing follows /problems/<slug>.html, with legacy hash links and citation links preserved. All authors appear in the same catalogue. Recent review dates describe editorial activity rather than publication dates.
+The overview, catalogue and individual records use shared navigation. The guide at /#guide retains the annotated proof demo and tours. Problem links follow `/problems/<slug>.html`. Use `#question`, `#research` or `#cite` to jump to a specific section. Legacy hash links still work. Review dates describe editorial activity. Searches by problem number, such as `OPAC-001` or `Stanley 5`, match the record identifier directly.
 
-[lean/](https://simonrj.github.io/lean/) shows every Lean project being typed out step by step in a code window, with a plain-words explanation of each step, Lean’s goals where they were recorded, a zip of each project and instructions to check it. Each Lean tile on a problem page opens `lean/#<id>`, with the GitHub source as a second link.
+[lean/](https://simonrj.github.io/lean/) lists 18 projects. The 17 hosted projects provide source snapshots, a step-by-step viewer and instructions for reproducing the build. The external project links to its maintainers’ materials. The viewer labels saved Lean goals separately from explanatory text. Each Lean tile on a problem page opens `lean/#<id>`, with the GitHub source as a second link.
 
 * The list of projects is `research/tools/lean_projects.json`. Every project of ours lives in a folder of [SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs). To add one (for example a new `other-03` folder there), add an entry with `repo` SimonRJ/lean-proofs, `clone` lean-proofs, its `folder`, its Lean `root` inside the clone, main file (`headline`), axiom-check file (`check`) and status (`full`, `conditional`, `progress` or `external`), clone lean-proofs (and any external repository) into one folder and run `python3 research/tools/build_lean_viewer.py <that folder>`. It copies the `.lean` files exactly into `lean/src/<id>/`, writes `lean/zips/<id>-<commit>.zip`, `assets/lean/catalog.js` and `assets/lean/projects/<id>.json`. Then point the problem’s `lean` entry in materials.json at `lean/#<id>` and rerun build_site.py. Projects inside this repository (`local`) are read in place.
 * The plain-words tour of each project’s main theorem and the glossary of Lean words and symbols are in `assets/lean/guide.js`. Every other step is explained automatically from what kind of Lean command it is and the author’s own doc comment.
 * Lean’s goals are shown only where they were recorded from a real run of Lean: Stanley-22 so far. `research/tools/lean-goals/Goals.lean` prints them for a built project (`LEAN_PATH=.lake/build/lib/lean lean --run Goals.lean File.lean > raw.jsonl`) and `filter_goals.py` keeps one entry per visible tactic, stored in `assets/lean/goals/<id>.json`.
 
-## Read a real paper (prototype)
+## Annotated papers
 
 [read/stanley-20.html](https://simonrj.github.io/read/stanley-20.html) is an interactive reading copy of Petter Brändén’s four-page paper *Counterexamples to the Neggers–Stanley conjecture* (2004). Hovering or tapping a sentence, formula, theorem or proof draws a box round it, and a side panel (a bottom sheet on phones) explains it in plain words for a reader of about 16, with the symbols, why the step is there, and an interactive picture where one helps. Tapping again zooms out to the paragraph, proof or section around it.
 
@@ -34,7 +34,7 @@ The overview, catalogue and individual records use shared navigation. The guide 
 * Before publishing a reader, run `node research/tools/check_readers.js` (it needs `npm install jsdom acorn acorn-walk` and the site served on port 8123, for example with `python3 -m http.server 8123`). It opens every region's explanation and reports maths that would not display. Two rules keep maths safe: inside `$...$` write `\lt` and `\gt`, never `<` or `>`, because the browser reads `<` followed by a letter as the start of a tag; and write explanations that contain TeX only in `` R`...` `` or `` String.raw`...` `` strings, because ordinary JavaScript quotes remove the backslashes.
 * Pictures only move when Play is pressed. Reading progress is kept in the reader’s own browser.
 
-## External results from David Anderson’s project
+## Source notes for OPAC-009 and OPAC-012
 
 * [OPAC-009](https://simonrj.github.io/#opac-009) counts the [written argument](https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf) for White’s two-row conjecture as a solution. This is not the same as journal review or formal verification. To reproduce the finite check, run `python3 research/opac/opac-009/check-opac-009.py` with Python 3.10 or later and SciPy. The verifier checks all 2,982 products in total degrees 1 through 13.
 * [OPAC-012](https://simonrj.github.io/#opac-012) links the [Hexagon preprint](https://hexagonmath.org/2609.00140v1) and the external Lean sources. The proof covers the polynomial assertion. The general matrix problem in OPAC-011 is separate.
