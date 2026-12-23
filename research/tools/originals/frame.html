@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Page in a phone frame</title>
+<p>Shows one page of this site in small frames. Use ?p=/read/other-14-paper.html&amp;w=360&amp;at=0,3000 for the width and the scroll positions. Add &amp;brief=1 for the counts alone.</p>
+<pre id="o">Loading</pre><div id="r" style="display:flex;gap:10px;align-items:flex-start"></div>
+<script type="module">
+const q=new URLSearchParams(location.search),r=document.getElementById('r'),o=[],w=+(q.get('w')||360),h=+(q.get('h')||860);
+for(const at of (q.get('at')||'0').split(',')){
+ const f=document.createElement('iframe');f.width=w;f.height=h;f.style.border='1px solid #999';f.style.flex='none';f.src=new URL('../../../'+q.get('p').replace(/^\//,''),location.href);r.append(f);
+ await new Promise(k=>f.onload=k);const d=f.contentDocument;for(let i=0;i<100&&!d.documentElement.dataset.ready;i++)await new Promise(k=>setTimeout(k,50));
+ await d.fonts.ready;d.documentElement.scrollTop=+at;
+ if(!o.length)o.push('height '+d.documentElement.scrollHeight+', sideways overflow '+(d.documentElement.scrollWidth-w)+', formula errors '+d.querySelectorAll('.katex-error').length+', formulas '+d.querySelectorAll('.katex').length+', broken pictures '+[...d.images].filter(i=>!i.naturalWidth).length+', dead links '+[...d.querySelectorAll('a[href^="#"]')].filter(a=>!d.getElementById(a.hash.slice(1))).length+', wide boxes '+[...d.querySelectorAll('.wide')].filter(e=>e.scrollWidth>e.clientWidth+1).length);
+}
+if(q.get('brief'))r.remove();
+document.getElementById('o').textContent=o.join('\n')+' READY';
+</script>

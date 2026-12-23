@@ -34,6 +34,8 @@ The overview, catalogue and individual records use shared navigation. The guide 
 
 Papers without an open licence get an original reader. It proves or outlines the same results in our own words, with our own examples and pictures, credits the authors and links to the paper. Each one is a text file in `research/tools/originals/` with its pictures in `assets/papers/`. `python3 research/tools/original_readers.py` rebuilds them and tests every formula and picture. The scripts in `research/tools/originals/checks/` recompute the examples. To look over a page, serve the repository and open `research/tools/originals/look.html`. `source-text.html` in the same folder lists any run of words a reader shares with its paper. Write from notes on the mathematics, never from the paper’s text.
 
+`read/other-14-paper.html` shows the journal version of the Other-14 paper word for word. Its licence, CC BY-ND 4.0, does not allow changed versions to be shared. Do not annotate it, correct it or edit anything inside `#paper`. The library’s explanation is the separate reader `read/other-14.html`.
+
 The Lean page opens upstream sources directly for OPAC-012, Other-05, Other-09, Other-12 and Stanley-11. Their manifests contain file metadata. Do not repopulate removed source archives on rebuild. Preserve the upstream licence and notice files in rights/ alongside retained external code.
 
 ## Source notes for OPAC-009 and OPAC-012

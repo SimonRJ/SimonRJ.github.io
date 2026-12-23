@@ -1,0 +1,42 @@
+/* Papers shown exactly as published. The library's own words stay outside .sheet. */
+.published .about,.published main{max-width:900px;margin:0 auto;padding:0 clamp(12px,3vw,24px)}
+.published .about{margin:28px auto 22px;font:15px/1.6 var(--sans);color:var(--ink2)}
+.published .about p{margin:0 0 10px}.published .about .kicker{color:var(--accent)}
+.published main{padding-bottom:28px}
+.published .sheet h1{font:700 clamp(23px,3.6vw,31px)/1.25 var(--serif);text-align:center;letter-spacing:0;margin:0 0 .8em}
+.published .sheet h2{font:700 1.38em/1.3 var(--serif);margin:1.7em 0 .7em}
+.published .sheet h3{font:700 1.1em/1.3 var(--serif);font-variant:normal;letter-spacing:0;margin:1.7em 0 .6em}
+.published .sheet :is(h2,h3)>i{font-style:normal;margin-right:1em}
+.published .sheet p{margin:0 0 .35em;text-indent:1.6em;text-align:left;hyphens:manual}
+.published .sheet :is(p.flush,p.thm,p.names,p.dates,p.item,.fns p){text-indent:0}
+.published .sheet p.thm{margin:.9em 0}.published .sheet p.item{margin:.5em 0 .5em .9em}
+.published .sheet .names{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2.4em;font-size:1.18em;margin-bottom:.9em}
+.published .sheet .dates{text-align:center;margin-bottom:2em}
+.published .names a{text-decoration:none}
+.published .abstract{max-width:94%;margin:0 auto 2em;font-size:.93em}
+.published .sheet .abstract h2{font-size:1em;text-align:center;margin:0 0 .4em}
+.published .run{margin-right:.9em}
+.published .cite{color:#b91c1c;text-decoration:none}
+.published .fns{margin:1.4em 0;padding-top:.6em;border-top:1px solid var(--line2);font-size:.82em}
+.published .fns code,.published .refs code{overflow-wrap:anywhere}
+.published .eq{display:flex;align-items:center;margin:.35em 0}
+.published .wide{overflow-x:auto;overflow-y:hidden;flex:1;max-width:100%}
+.published .eq .katex-display{margin:.45em 0;padding:2px 0}
+.published .eq :is(.katex-display>.katex,.katex-html){white-space:nowrap!important}
+.published .num{padding-left:.8em}
+.published .qed{float:right;margin-left:1em}.published .eq .qed{float:none}
+.published .refs{list-style:none;margin:0;padding:0;counter-reset:r}
+.published .refs li{counter-increment:r;position:relative;margin:0 0 .5em;padding-left:2.7em}
+.published .refs li::before{content:'[' counter(r) ']';position:absolute;left:0;width:2.1em;text-align:right}
+.published .sc{font-variant:small-caps}
+.published figure{margin:1.8em 0}
+.published figure img{display:block;width:min(100%,480px);height:auto;margin:0 auto}
+.published figcaption{margin-top:.9em}
+.published table{border-collapse:collapse;margin:0 auto;font-size:.84em}
+.published :is(td,th){border:1px solid #16171a;padding:.12em .55em;text-align:center;font-weight:400}
+.published .g{border-left:4px double #16171a}
+.published thead th{border-bottom:4px double #16171a}
+.published :target{background:#eef4ff;border-radius:4px}
+@media (max-width:600px){.published main{padding:0 0 20px}.published .sheet{border-radius:0;border-inline:0}.published .abstract{max-width:none}}
+@media print{.published :is(.about,.top,.foot,.skip){display:none}.published .sheet{border:0;box-shadow:none}}
+.published .nb,.published .nb .katex-html{white-space:nowrap!important}

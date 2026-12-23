@@ -8500,7 +8500,12 @@ window.PROBLEMS = [
 "state": "available",
 "badge": "Interactive",
 "kind": "explained",
-"also": []
+"also": [
+{
+"title": "Published paper, word for word",
+"href": "read/other-14-paper.html"
+}
+]
 }
 ],
 "statement": {
