@@ -1,12 +1,3 @@
-// Shared, independent view-count badge (loaded once; no mathematical content is sent).
-(() => {
-  if (document.getElementById('library-views-loader')) return;
-  const script = document.createElement('script');
-  script.id = 'library-views-loader';
-  script.src = '/assets/library-views.js?v=1';
-  document.head.append(script);
-})();
-
 // Follow the structure produced by the maths typesetter. Nothing leaves the browser.
 (() => {
 'use strict';
