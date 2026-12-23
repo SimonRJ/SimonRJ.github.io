@@ -30,11 +30,14 @@ Select any status in either directory to open the sources. The [open list](https
 
 The home page, titled OPAC and Stanley Problems, lists every problem in order: OPAC-001 to OPAC-038, then Stanley-01 to Stanley-25. On wide screens a sidebar repeats the list with a search box. Each problem opens at `#opac-038`, `#stanley-22` and so on, with tabs for Research, Overview, Status and Cite (`#opac-038/status`). Every problem shows the same four research slots in the same order: explainer video, interactive explainer, Lean proof and solution paper. Missing slots stay in place and say Planned or Not solved yet. Each problem also shows who first posed it and who solved it, with years.
 
-The home page reads `assets/problems.js`, which `python3 research/tools/build_site.py` builds from three files:
+The home page reads `assets/problems.js`, which `python3 research/tools/build_site.py` builds from four files:
 
 * [register.csv](problems/register.csv) for status, titles, topics and Lean status.
 * [history.json](problems/history.json) for who posed and solved each problem. Set `checked` to false when a name or year is not confirmed by a first source; the page then shows “Not yet confirmed”.
 * [materials.json](problems/materials.json) for the four research slots. A problem marked solved must have a `paper` entry, or the script stops.
+* [citations.json](problems/citations.json) for the Cite tab: a plain reference and a BibTeX entry for the original conjecture and for each solution paper. Set `checked` to false when the details were not read on an authoritative page; the page then shows “Not yet confirmed”. A problem marked solved must have a `solution` entry.
+
+The footer on every view explains how to cite the website itself and carries a short note on accuracy.
 
 Update the individual page, the list in problems/index.html and the register together, then run `python3 research/tools/build.py` to refresh the research cards and `python3 research/tools/build_site.py` to refresh the home page. Keep previous links stable. The home page uses assets/workspace.css and assets/workspace.js; the individual problem pages still use assets/site.js. Citation metadata lives in catalogue.js. Use a DOI only for the exact work and version it identifies.
 
