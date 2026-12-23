@@ -1,7 +1,7 @@
 /* Lean viewer: code window, controls, explanation panel. Uses the site's
    colours and fonts from workspace.css. */
 .lv{--code-bg:#14161c;--code-ink:#e6e6e0;--code-dim:#7d838d;--code-line:#23262e;--code-cur:#1d2330}
-.lv-work{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:16px;align-items:start}
+.lv-work{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr);gap:16px;align-items:start}
 .lv-editor{background:var(--code-bg);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 32px rgba(17,18,22,.12);min-width:0}
 .lv-chrome{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#0f1116;border-bottom:1px solid var(--code-line)}
 .lv-dots{display:flex;gap:6px}.lv-dots i{width:10px;height:10px;border-radius:50%;background:#3a3e48}
@@ -17,12 +17,13 @@
 .lv-grow{flex:1}
 .lv-bar{height:3px;background:var(--code-line)}.lv-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f3bff,#22c55e);transition:width .3s}
 .lv-codewrap{position:relative}
-.lv-code{height:min(62vh,560px);overflow:auto;padding:10px 0 40px;font:500 13px/1.6 var(--mono);color:var(--code-ink);outline:none;-webkit-overflow-scrolling:touch}
+.lv-code{height:clamp(420px,78vh,1100px);overflow:auto;padding:10px 0 40px;font:500 13px/1.6 var(--mono);color:var(--code-ink);outline:none;-webkit-overflow-scrolling:touch}
 .lv-code:focus-visible{box-shadow:inset 0 0 0 2px #4450ff}
 .cl{display:flex;min-height:1.6em;padding-right:16px;cursor:pointer}
 .cl.pending{display:none}
 .cl .no{flex:0 0 3.4em;text-align:right;padding-right:14px;color:#4b505b;user-select:none}
-.cl .tx{white-space:pre;flex:1;min-width:max-content}
+/* Long lines wrap onto the next line. The continuation keeps the line's own indent plus 4 more spaces, so the code shape stays readable. */
+.cl .tx{white-space:pre-wrap;overflow-wrap:anywhere;flex:1;min-width:0;padding-left:calc((var(--ind,0) + 4) * 1ch);text-indent:calc((var(--ind,0) + 4) * -1ch)}
 .cl.cur{background:var(--code-cur)}.cl.cur .no{color:#9aa3b2;box-shadow:inset 3px 0 0 #2f3bff}
 .lv-loading{padding:16px 20px;color:var(--code-dim);font:14px var(--sans)}.lv-loading a{color:#9ab0ff}
 .t-kw{color:#ff8fb1}.t-tac{color:#7dd3fc}.t-ty{color:#fcd38d}.t-num{color:#c4b5fd}.t-str{color:#a7f3d0}
@@ -62,19 +63,28 @@
 .lv-jump{flex:1;min-width:0;min-height:34px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);font-size:13px;padding:0 6px}
 
 /* embedded (home page) */
-.lv-embed .lv-code{height:340px}
+.lv-embed .lv-work{grid-template-columns:1fr}
+.lv-embed .lv-code{height:min(60vh,460px)}
 .lv-embed .lv-explain{position:static;max-height:none}
 
-@media (max-width:900px){
+@media (max-width:1200px){
   .lv-work{grid-template-columns:1fr}
   .lv-explain{position:static;max-height:none}
-  .lv-code{height:min(42vh,380px);font-size:12.5px}
-  .lv-embed .lv-code{height:300px}
+  .lv-code{height:clamp(360px,62vh,760px)}
+}
+@media (max-width:900px){
+  .lv-code{height:clamp(320px,60vh,640px);font-size:12.5px}
+  .lv-embed .lv-code{height:min(55vh,400px)}
+}
+@media (max-width:600px){
+  .lv-code{font-size:12px}
+  .cl{padding-right:10px}
+  .cl .no{flex-basis:2.7em;padding-right:9px}
 }
 @media (prefers-reduced-motion:reduce){.lv-caret{animation:none}.lv-bar span,.lv-goal{transition:none}}
 
 /* ---------- the Lean page (lean/index.html) ---------- */
-.lp{max-width:1280px;margin:0 auto;padding:22px clamp(16px,3.5vw,40px) 64px}
+.lp{max-width:1720px;margin:0 auto;padding:22px clamp(16px,3.5vw,40px) 64px}
 .lp-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px;font-size:14px}
 .lp-top a{font-weight:600;text-decoration:none}
 .lp-top .sep{color:var(--line2)}
@@ -96,7 +106,7 @@
 .lp-chip{border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:4px 10px;font:500 12px var(--mono);cursor:pointer;color:var(--ink)}
 .lp-chip:hover{border-color:var(--accent);color:var(--accent)}
 .lp-side a{display:block;margin-top:6px;font-weight:600;font-size:14px}
-.lp-body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+.lp-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
 .lp-files{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
 .lp-files h3{font:700 13px var(--sans);margin:2px 4px 8px}
 .lp-files input{width:100%;min-height:36px;border:1px solid var(--line2);border-radius:8px;padding:0 10px;font-size:13px;margin-bottom:8px}

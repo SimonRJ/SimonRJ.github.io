@@ -318,6 +318,7 @@
     var frag = document.createDocumentFragment();
     this.lineEls = lines.map(function (l, i) {
       var tx = el('span', { class: 'tx' });
+      tx.style.setProperty('--ind', String(l.replace(/\t/g, '  ').match(/^ */)[0].length));
       self.toks[i].forEach(function (tk) { tx.appendChild(self.tokEl(tk)); });
       var d = el('div', { class: 'cl pending', 'data-n': String(i) }, [el('span', { class: 'no', 'aria-hidden': 'true', text: String(i + 1) }), tx]);
       frag.appendChild(d);
