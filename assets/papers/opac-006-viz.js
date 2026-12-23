@@ -657,7 +657,7 @@ VIZ.stage38 = function (el) {
    var cnt = JSON.parse(st.frames[i]); clear(st.g); var gap = 340 / (2 * m + 3), X = function (k) { return 20 + (k + m + 1.5) * gap; };
    for (var k = -m - 1; k <= m + 1; k++) { T(st.g, X(k), 178, minus(k), 'lab small'); var v = cnt[k] || 0;
     for (var j = 0; j < v; j++) circle(st.g, X(k), 155 - j * 13, 6, { style: 'fill:' + (v >= 3 ? '#fed7aa' : '#c7d2fe') + ';stroke:#111216' });
-    if (v) T(st.g, X(k), 145 - v * 13, String(v), 'lab small'); }
+    if (v) T(st.g, X(k), 157 - v * 13, String(v), 'lab small'); }
    T(st.g, 10, 16, 'move ' + i + ' of ' + (st.frames.length - 1), 'lab small', 'start');
   },
   caps: [[0, 'Start: $4m-1=11$ identical chips at $0$. Orange piles can fire.'], [3, 'Each stage fires the origin once, sending one chip each way, then lets the ripple run out: piles of $3$ fire and leave $1$, so a run of alternating $1$s and $3$s travels outwards.'], [14, 'When the ripple reaches the edge it drops the extra chips on the outermost sites that still hold fewer than $2$, then the run shrinks back.'], [23, 'The end: $1,2,2,1,2,2,1$, exactly as Lemma 3.8 says. Since the unlabelled game always ends the same way, one route is enough.']] });
@@ -763,7 +763,7 @@ VIZ.discuss5 = function (el) {
   for (var k = 0; k < 9; k++) { var x0 = 40 + k * 37; var p = s('path', { d: 'M' + x0 + ' 20 C ' + x0 + ' 90, 190 80, 190 130', style: 'fill:none;stroke:' + (i >= 2 ? '#16a34a' : '#9ca3af') + ';stroke-width:1.5' }, g); }
   s('path', { d: 'M190 130 L250 180 L190 230 L130 180 Z', style: 'fill:' + (i >= 1 ? '#e0e7ff' : '#f3f4f6') + ';stroke:#111216;stroke-width:1.5' }, g);
   T(g, 190, 184, 'final diamond', 'lab', 'middle');
-  T(g, 300, 30, 'many ways to play', 'lab small', 'start');
+  T(g, 190, 13, 'Different orders of play', 'lab small', 'middle');
   setStat(info, ['Early on there are many different ways to play (grey paths).', 'Condition 1: the process ends in a locally confluent region, the diamond. Once you enter it, the end is decided by the state you enter with.', 'Condition 2: every way of reaching the diamond brings a state that leads to the same end. In the paper the position bounds (Lemmas 2.8–2.9 and 3.10–3.12) supply this.'][i]);
  }, ['Paths', 'Condition 1', 'Condition 2']);
 };
@@ -801,7 +801,7 @@ VIZ.story = function (el) {
   },
   draw: function (st, t) {
    var i = t < 8 ? 0 : Math.min(st.frames.length - 1, Math.floor((t - 8) / 16 * st.frames.length));
-   if (i !== st.last) { st.last = i; st.chips.forEach(function (c, j) { c.pos = st.frames[i][j]; }); drawStacks(st.g, st.chips, { w: 380, lo: -3, hi: 3, base: 170, r: 12, colour: function (c) { return hue((c.tgt + 2) / 4); } }); }
+   if (i !== st.last) { st.last = i; st.chips.forEach(function (c, j) { c.pos = st.frames[i][j]; }); drawStacks(st.g, st.chips, { w: 380, lo: -3, hi: 3, base: 181, r: 10, colour: function (c) { return hue((c.tgt + 2) / 4); } }); }
    clear(st.t); T(st.t, 190, 22, t < 8 ? 'Seven numbered chips on the number line' : t < 24 ? 'Fire three at a time: smallest left, largest right' : t < 32 ? 'Final: 1 | 2 3 | 4 | 5 6 | 7  — sorted' : 'Always? Klivans and Liscio: yes, for 4k+3 chips', 'lab', 'middle');
   },
   caps: [[0, 'Chips numbered $1$ to $7$ all start at site $0$.'], [4, 'A pile with at least $3$ chips may fire: choose any three, the smallest steps left, the largest steps right, the middle one stays.'], [8, 'Here is one random game, move by move.'], [24, 'When no pile has $3$ chips the game stops. The chips read in order from left to right, with ties allowed on a site: “weakly sorted”.'], [32, 'OPAC-006 asked whether this always happens, whatever choices you make, when the number of chips is $4k+3$. This paper proved it does (Theorem 3.13).']] });

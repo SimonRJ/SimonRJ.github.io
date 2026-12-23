@@ -517,7 +517,7 @@ VIZ.transfer = function (el) {
  var COLS = ['#93c5fd', '#fca5a5', '#86efac'];
  var svg = H.svgBox(el, 360, 120, 'The 12 columns of height 3');
  cols.forEach(function (c, k) { c.forEach(function (x, i) { s('rect', { x: 8 + k * 29, y: 10 + i * 22, width: 22, height: 20, fill: COLS[x], stroke: '#fff' }, svg); }); });
- txt(svg, 180, 105, '12 possible columns for m = 3; ' + pairs + ' ordered pairs that may stand side by side', 11, INK, 600);
+ txt(svg, 180, 105, '12 columns · ' + pairs + ' allowed side-by-side pairs', 13, INK, 600);
  var r = row(el), nn = 4, out = h('div', { 'class': 'mi-tab' }); el.appendChild(out);
  slider(r, 'Number of columns n', 2, 8, nn, function (v) { nn = v; draw(); });
  var c = cap(el, '');

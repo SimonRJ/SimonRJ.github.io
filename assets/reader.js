@@ -113,6 +113,7 @@ function narrow() { return innerWidth < 960; }
 /* ---------- the panel ---------- */
 var panel = $('#panelIn');
 function render(el, isPreview) {
+ window.visualGuide?.beforeRender();
  var id = idOf(el), x = X[id] || { kind: 'Part', head: 'This part', say: 'No note yet.' };
  var chain = [], p = parentOf(el);
  while (p) { chain.unshift(p); p = parentOf(p); }
@@ -136,7 +137,7 @@ function render(el, isPreview) {
   '<button type="button" class="btn primary" data-step="1"' + (i >= walk.length - 1 ? ' disabled' : '') + '>Next part</button></div>';
  panel.innerHTML = out;
  math(panel);
- if (x.viz && VIZ[x.viz]) { var v = $('#viz'); VIZ[x.viz](v); math(v); }
+ if (x.viz && VIZ[x.viz]) { var v = $('#viz'); VIZ[x.viz](v); math(v); window.visualGuide?.decorate(v,x.viz); }
  doc.body.classList.add('has-sel');
  doc.body.classList.remove('sheet-min');
  if (typeof P.selected === 'function') P.selected(id, i, walk.length, !!isPreview);
@@ -193,6 +194,7 @@ sheet.addEventListener('click', function (e) {
  select(r, false);
 });
 }
+sheet.addEventListener('readerjump',e=>select(e.target,false));
 sheet.addEventListener('keydown', function (e) {
  if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute('data-r')) { e.preventDefault(); select(e.target === current && parentOf(e.target) ? parentOf(e.target) : e.target, false); }
 });
@@ -462,7 +464,7 @@ VIZ.lower = function (el) {
  var curve = s('path', { 'class': 'curve' }, svg), dots = s('g', {}, svg);
  var svg2 = svgBox(g2, 160, hh, 'The three zeros in the complex plane'), G = frame(svg2, 160, hh, [-5, 0.5], [-1.6, 1.6], 18);
  line(svg2, G.X(-5), G.Y(0), G.X(0.5), G.Y(0), 'axis'); line(svg2, G.X(0), G.Y(-1.6), G.X(0), G.Y(1.6), 'axis faint');
- text(svg2, 80, 14, 'complex plane', 'lab'); text(svg2, G.X(0.4), G.Y(0) - 5, 'real', 'lab small', 'end'); text(svg2, G.X(0) + 4, G.Y(1.45), 'imaginary', 'lab small', 'start');
+ text(svg2, 80, 14, 'complex plane', 'lab'); text(svg2, G.X(0.4), G.Y(0) - 5, 'real', 'lab small', 'end'); text(svg2, G.X(0) - 4, G.Y(1.24), 'imaginary', 'lab small', 'end');
  var cdots = s('g', {}, svg2);
  var ctl = h('label', { 'class': 'slider' }, '<span>Lower by <b id="cv">0.00</b></span>');
  var rng = h('input', { type: 'range', min: '0', max: '1.6', step: '0.01', value: '0', 'aria-label': 'How far to lower the graph' });
@@ -627,6 +629,17 @@ var H = { h: h, s: s, esc: esc, math: math, tex: tex, svgBox: svgBox, line: line
 (window.READER_VIZ || []).forEach(function (fn) { try { fn(VIZ, H); } catch (e) { if (window.console) console.error(e); } });
 
 /* ---------- start ---------- */
+window.visualGuide?.init(H, function (id, name) {
+ const target = byId[id] || byId[P.visualAliases?.[id]] ||
+   regions.find(r=>X[idOf(r)]?.viz===name) || byId.front;
+ if (!target) return;
+ const key=idOf(target), saved=X[key];
+ try { X[key]=X[id]; select(target,false); }
+ finally { X[key]=saved; }
+}, function () {
+ const target=preview||current;
+ if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
+});
 progress();
 var start = location.hash.slice(1);
 if (start && byId[start]) select(byId[start], true); else intro();

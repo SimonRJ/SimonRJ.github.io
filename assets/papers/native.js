@@ -4,7 +4,7 @@
 const edition=document.getElementById('edition');
 const P=window.PAPER=edition?window.PAPER:JSON.parse(document.getElementById('paper-data').textContent);
 function startReader(){
- const reader=document.createElement('script');reader.src='../assets/reader.js?v=20261221r';document.head.append(reader);
+ const reader=document.createElement('script');reader.src='../assets/reader.js?v=20261221visual';document.head.append(reader);
 }
 if(edition && new URLSearchParams(location.search).get('edition')==='guide'){
  edition.textContent='Original paper';edition.href=location.pathname;
@@ -74,6 +74,12 @@ const scenes=window.paperScenes;
       '<button type="button" aria-label="Next frame">›</button><span></span></div><output aria-live="off"></output>';
     box.firstChild.textContent=scene.title;
     const svg=canvas(scene),g=painter(svg),bar=box.querySelector('.frames');
+    const speed=document.createElement('select');
+    speed.setAttribute('aria-label','Playback speed');
+    for (const rate of [0.5,1,1.5,2])speed.add(new Option(rate+'×',rate,false,rate===1));
+    const speedLabel=document.createElement('label');speedLabel.append('Playback speed ',speed);
+    box.append(speedLabel);
+    speed.onchange=()=>{if(timer){stop();play.click()}};
     bar.before(svg);
     const [play,back,slider,forward,count]=bar.children, out=box.querySelector('output');
     let timer=0, at=0;
@@ -88,6 +94,8 @@ const scenes=window.paperScenes;
       at=Math.max(0,Math.min(frame,last));
       svg.replaceChildren();
       out.textContent=scene.draw(at,g);
+      svg.setAttribute('aria-label',scene.title+'. '+out.textContent);
+      out.setAttribute('aria-live',timer?'off':'polite');
       fit(svg);
       slider.value=at;
       count.textContent=(at+1)+' / '+(last+1);
@@ -107,12 +115,12 @@ const scenes=window.paperScenes;
       const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?1800:
         last>150?130:last>40?460:last>12?880:1550;
       timer=setInterval(()=>{
-        if (!box.isConnected||document.hidden||document.body.classList.contains('sheet-min')) return stop();
+        if (!box.isConnected||document.hidden||(!box.closest('dialog')&&document.body.classList.contains('sheet-min'))) return stop();
         draw(at+1);
-      },delay);
+      },delay/Number(speed.value));
     };
     box.addEventListener('keydown',e=>{
-      if(e.target===slider) return;
+      if(e.target===slider||e.target===speed) return;
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
         e.preventDefault();e.stopPropagation();move(at+(e.key==='ArrowRight'?1:-1));
       }
@@ -374,6 +382,7 @@ try {
  }
  // Section navigation and every original animation stay accessible even
  // where two editorial explanations share one source paragraph.
+ P.visualAliases=alias;
  const choices=document.getElementById('figures');
  for(const [name,key] of Object.entries(P.figures)){
   const id=alias[key]||key;
@@ -384,7 +393,8 @@ try {
    const key=choices.value;if(!key)return;
    const target=targets.get(alias[key]||key);
    if(target){const saved=notes[target.dataset.r];notes[target.dataset.r]=notes[key];
-    target.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+    target.scrollIntoView({block:'start'});
+    target.dispatchEvent(new CustomEvent('readerjump',{bubbles:true}));
     notes[target.dataset.r]=saved}
    choices.selectedIndex=0;
  };

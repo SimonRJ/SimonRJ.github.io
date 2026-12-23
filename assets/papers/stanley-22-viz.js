@@ -808,7 +808,8 @@ VIZ.vandermonde = function (el) {
 VIZ.fullexp = function (el) {
  var which = 'sG';
  seg(el, 'Graph', [['sG', 'G'], ['sGp', 'G′']], which, function (v) { which = v; draw(); });
- var svg = H.svgBox(el, 340, 200, 'Bar chart of all 77 Schur coefficients');
+ var svg = H.svgBox(el, 380, 215, 'Bar chart of all 77 Schur coefficients');
+ svg.setAttribute('viewBox','-34 -5 380 215');
  var c = U.legend(el, '');
  var pick = null;
  function f(v) { return (v < 0 ? -1 : 1) * Math.log10(1 + Math.abs(v)); }

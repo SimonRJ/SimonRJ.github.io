@@ -1326,7 +1326,7 @@ VIZ.counts = function (el) {
  function total() { var t = 0; for (var k = -m; k <= m; k++) t += fires(m, k); return t; }
  function draw(nowMoves) {
   H.clear(g);
-  var n = 2 * m + 1, bw = 310 / n, vmax = fires(m, 0), top = 30, base = 186, sc = (base - top) / vmax;
+  var n = 2 * m + 1, bw = 310 / n, vmax = fires(m, 0), top = 44, base = 186, sc = (base - top) / vmax;
   H.line(g, 24, base, 336, base, 'axis');
   for (var k = -m; k <= m; k++) {
    var v = fires(m, k), x = 26 + (k + m) * bw, hh = v * sc;
@@ -1335,7 +1335,7 @@ VIZ.counts = function (el) {
    txt(g, x + bw / 2, base - hh - 5, String(v), n > 13 ? 9 : 10.5, INK, 'middle', 600);
    txt(g, x + bw / 2, base + 14, M(k), n > 13 ? 8.5 : 10);
   }
-  txt(g, 4, 16, 'dashed: formula ' + '(m−|k|+1 choose 2); blue: one random game', 10, '#5f6670', 'start');
+  txt(g, 4, 16, 'Dashed outline = prediction. Blue = one game.', 12, '#5f6670', 'start');
   var T = total();
   var lead = 'Site $k$ fires $\\binom{m-|k|+1}{2}$ times, shown by the dashed bars: with $m=' + m + '$ that is ' + T + ' moves in all. ';
   if (nowMoves != null) CF.set(cap, lead + 'Playing a random game: ' + nowMoves + ' of ' + T + ' moves made.');
