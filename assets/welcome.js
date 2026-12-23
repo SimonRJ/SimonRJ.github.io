@@ -58,7 +58,7 @@
     var sets = [
       ['opac', 'OPAC', 'Open Problems in Algebraic Combinatorics', 'A list of open problems posted on the OPAC blog, each proposed by a working mathematician. They cover partitions, symmetric functions, posets, chip-firing, quivers and more.', 'opac-006'],
       ['stanley', 'Stanley', 'From Richard Stanley’s list', 'Problems from Richard Stanley’s famous list of positivity problems and conjectures in algebraic combinatorics. Several have since been solved, and some turned out to be false.', 'stanley-22'],
-      ['other', 'Other problems', 'Added over time', 'More problems, starting with two about Miura-ori, a way of folding paper used in solar panels and maps.', 'other-01']
+      ['other', 'Other problems', 'Added over time', 'More problems: two about Miura-ori, a way of folding paper used in solar panels and maps, and one about how negative a row of numbers in a character table can be.', 'other-01']
     ];
     var g = el('div', { class: 'w-sets' });
     sets.forEach(function (s) {

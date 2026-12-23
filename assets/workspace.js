@@ -216,6 +216,17 @@
     var src = el('p', { class: 'src' }, ['As stated in: ' + f.source + '. ', link(url, null, ['Open the source'])]);
     if (!f.checked) src.appendChild(el('span', { class: 'unsure', text: 'Not yet confirmed' }));
     var kids = [defs, el('div', { class: 'stmt', text: f.statement })];
+    if (f.known) kids.push(el('div', { class: 'known' }, [el('h3', { text: 'What is known' })].concat(f.known.map(function (k) { return el('p', { text: k }); }))));
+    if (f.table) {
+      var t = f.table;
+      kids.push(el('figure', { class: 'stable' }, [
+        el('div', { class: 'stable-scroll' }, [el('table', {}, [
+          el('thead', {}, [el('tr', {}, t.headers.map(function (h) { return el('th', { text: h }); }))]),
+          el('tbody', {}, t.rows.map(function (r) { return el('tr', {}, r.map(function (c) { return el('td', { text: c }); })); }))
+        ])]),
+        el('figcaption', { text: t.caption + (t.note ? ' ' + t.note : '') })
+      ]));
+    }
     if (f.caveat) kids.push(el('p', { class: 'caveat', text: f.caveat }));
     kids.push(src);
     return el('div', { class: 'formal panel' }, kids);

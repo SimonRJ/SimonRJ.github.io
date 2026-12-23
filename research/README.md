@@ -2,7 +2,7 @@
 
 # Research folders
 
-This folder has one working folder for every problem on the site: 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 2 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
+This folder has one working folder for every problem on the site: 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 3 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
 
 **Mathematical status:** 28 solved · 5 disproved · 1 announced · 1 proof proposed · 7 open with partial results · 23 open (from [`problems/register.csv`](../problems/register.csv)).
 
@@ -87,6 +87,7 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 | --- | --- | --- | --- | --- | --- |
 | [Other-01](other/other-01/) | How far apart can two Miura-ori folds be? | Origami & flip graphs | Solved | Published Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-01) |
 | [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Published conditional Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-02) |
+| [Other-03](other/other-03/) | How negative, or how zero, can a row of the character table be? | Characters of Sₙ | Open · partial | Planned | [Exact counts for n ≤ 44](other/other-03/) |
 
 ## Folder layout
 

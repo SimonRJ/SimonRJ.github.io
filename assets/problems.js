@@ -4963,5 +4963,183 @@ window.PROBLEMS = [
 }
 ]
 }
+},
+{
+"id": "Other-03",
+"set": "other",
+"num": "03",
+"title": "How negative, or how zero, can a row of the character table be?",
+"topic": "Characters of Sₙ",
+"status": "partial",
+"label": "Partial",
+"explain": "The zero half is answered by known results: a row indexed by a 4-core vanishes on every class with a part divisible by 4, which is almost every class, and every n has a 4-core, so the largest share of zeros in a row tends to 100%. The negative half is open: Simon Watts’s OPAC-038 preprint gives rows that are about 56% negative for every large n, no upper bound below 100% is known, and for every n up to 44 the sign row has the most negative entries (exact computation for this site).",
+"reviewed": "2026-12-20",
+"lean": false,
+"page": "#other-03",
+"original": "https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries",
+"history": {
+"posed_by": "Sam Hopkins",
+"posed_year": 2026,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Asked in a comment on MathOverflow question 420865 on 16 December 2026, after Watts’s OPAC-038 preprint showed that a row can be about 56% negative. The zero half follows from known results on t-cores."
+},
+"slots": [
+{
+"title": "Best known lower bound: about 56% negative",
+"meta": "Simon Watts · OPAC-038 Zenodo preprint · Theorem A",
+"href": "https://doi.org/10.5281/zenodo.25224583",
+"state": "available",
+"also": [
+{
+"title": "Zeros in rows indexed by cores (McSpirit and Ono)",
+"href": "https://doi.org/10.4153/S0008439522000443"
+},
+{
+"title": "Exact counts for n ≤ 44 and the program",
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other/other-03"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"The character table of $\\mathfrak S_n$ has one row for each irreducible character $\\chi^\\lambda$ ($\\lambda\\vdash n$) and one column for each conjugacy class, that is each cycle type $\\mu\\vdash n$. It is a $p(n)\\times p(n)$ table of integers, and each class counts once, whatever its size.",
+"For $\\lambda\\vdash n$ put $N_-(\\lambda)=\\#\\{\\mu\\vdash n:\\chi^\\lambda(\\mu)\\lt0\\}$ and $N_0(\\lambda)=\\#\\{\\mu\\vdash n:\\chi^\\lambda(\\mu)=0\\}$, and $$M_-(n)=\\max_{\\lambda\\vdash n}\\frac{N_-(\\lambda)}{p(n)},\\qquad M_0(n)=\\max_{\\lambda\\vdash n}\\frac{N_0(\\lambda)}{p(n)}.$$",
+"The sign row has $N_-(1^n)=\\tfrac12\\bigl(p(n)-q(n)\\bigr)$, where $q(n)$ counts partitions into distinct odd parts, so it is about half negative. The trivial row $(n)$ is $1$ everywhere: no negatives and no zeros."
+],
+"statement": "Question (Hopkins, 2026). Asymptotically, what is the largest fraction of a row of the character table of $\\mathfrak S_n$ that can be negative? That is, what are $\\liminf_{n\\to\\infty}M_-(n)$ and $\\limsup_{n\\to\\infty}M_-(n)$, and can they be close to $1$? Similarly, how large can the fraction of zero entries be: what is the asymptotic behaviour of $M_0(n)$?",
+"known": [
+"Negative entries (open). Watts’s OPAC-038 preprint (2026, Theorem A, checked in Lean 4) gives rows with $N_-(\\lambda_n)/p(n)\\to1-e^{-16\\pi/(25\\sqrt6)}\\approx0.5599$, so $\\liminf_{n\\to\\infty}M_-(n)\\ge0.5599$. The same preprint shows that $1-1/e\\approx0.632$ would follow from its Proposition 2, which is not yet proved. No upper bound below $1$ is known to us.",
+"Zero entries (answered by known results). If $\\lambda$ is a $t$-core (no hook length divisible by $t$), then $\\chi^\\lambda(\\mu)=0$ whenever $\\mu$ has a part divisible by $t$, a standard consequence of the Murnaghan–Nakayama rule (McSpirit and Ono 2023, Lemma 2.1; Barman and Mahatab 2025, Lemma 3.2; checked here for a $4$-core of every $n\\le44$). Every $n$ has a $4$-core (the $t$-core partition conjecture for $t\\ge4$; Granville and Ono 1996, with earlier work), and the share of partitions of $n$ with no part divisible by $4$ tends to $0$. Hence $M_0(n)\\to1$. For triangular $n$ the staircase $(k,k-1,\\dots,1)$ is a $2$-core and vanishes on every class with an even part. We did not find this short argument written down as an answer to Hopkins’s comment."
+],
+"table": {
+"caption": "Exact values for small $n$, computed for this site from the full character table (every $n\\le44$ was computed; a sample is shown). Each class counts once.",
+"headers": [
+"$n$",
+"$p(n)$",
+"most negatives",
+"most zeros",
+"row with most zeros"
+],
+"rows": [
+[
+"4",
+"5",
+"2 (40.0%) · sign row",
+"2 (40.0%)",
+"$(2^2)$"
+],
+[
+"6",
+"11",
+"5 (45.5%) · sign row",
+"7 (63.6%)",
+"$(3,2,1)$"
+],
+[
+"8",
+"22",
+"10 (45.5%) · sign row",
+"16 (72.7%)",
+"$(4,2,1^2)$"
+],
+[
+"10",
+"42",
+"20 (47.6%) · sign row",
+"34 (81.0%)",
+"$(4,3,2,1)$"
+],
+[
+"15",
+"176",
+"86 (48.9%) · sign row",
+"153 (86.9%)",
+"$(5,4,3,2,1)$"
+],
+[
+"20",
+"627",
+"310 (49.4%) · sign row",
+"499 (79.6%)",
+"$(6^2,2^4)$"
+],
+[
+"21",
+"792",
+"392 (49.5%) · sign row",
+"733 (92.6%)",
+"$(6,5,4,3,2,1)$"
+],
+[
+"25",
+"1,958",
+"973 (49.7%) · sign row",
+"1,794 (91.6%)",
+"$(8,5,4,3,2,1^3)$"
+],
+[
+"28",
+"3,718",
+"1,851 (49.8%) · sign row",
+"3,559 (95.7%)",
+"$(7,6,5,4,3,2,1)$"
+],
+[
+"30",
+"5,604",
+"2,793 (49.8%) · sign row",
+"5,219 (93.1%)",
+"$(9,6,5,4,3,2,1)$"
+],
+[
+"36",
+"17,977",
+"8,972 (49.9%) · sign row",
+"17,503 (97.4%)",
+"$(8,7,6,5,4,3,2,1)$"
+],
+[
+"40",
+"37,338",
+"18,646 (49.9%) · sign row",
+"36,084 (96.6%)",
+"$(10,7,6,5,4,3,2,1^3)$"
+],
+[
+"44",
+"75,175",
+"37,556 (50.0%) · sign row",
+"71,514 (95.1%)",
+"$(12,7,6,5,4,3,2,1^5)$"
+]
+],
+"note": "For every $n\\le44$ the sign row $(1^n)$ has the most negative entries (tied with other rows only at $n=3,4,5,7$), so $M_-(n)=\\frac{p(n)-q(n)}{2p(n)}\\lt\\frac12$ there. Percentages are rounded to one decimal place."
+},
+"source": "Sam Hopkins, comment of 16 December 2026 on MathOverflow question 420865",
+"checked": true,
+"caveat": "Hopkins’s comment was read from a photo of the MathOverflow page; the page itself could not be opened from this site’s tools. The precise formulation with $M_-$ and $M_0$ is this site’s; Hopkins wrote: “asymptotically, what is the maximum fraction of a row of the character table that can be negative? … Similarly, we could ask about the zero fraction in place of positive/negative.”"
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-03-problem.mp4",
+"poster": "problems/videos/other-03-problem.jpg"
+}
+},
+"cite": {
+"original": {
+"text": "S. Hopkins, comment on MathOverflow question 420865, “Row of the character table of symmetric group with most negative entries”, 16 December 2026. https://mathoverflow.net/questions/420865",
+"bibtex": "@misc{Hopkins2026comment,\n  author = {Hopkins, Sam},\n  title = {Comment on ``{R}ow of the character table of symmetric group with most negative entries''},\n  howpublished = {MathOverflow},\n  note = {Comment of 16 December 2026 on question 420865},\n  year = {2026},\n  url = {https://mathoverflow.net/questions/420865}\n}",
+"url": "https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries",
+"checked": false,
+"note": "Read from a photo of the MathOverflow page (comment dated 16 December, under the answer of the same day that cites Zenodo record 25224583); the page itself could not be opened from this site’s tools."
+},
+"solutions": []
+}
 }
 ];
