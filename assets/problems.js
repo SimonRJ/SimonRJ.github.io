@@ -3675,8 +3675,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Can the coordinates be irrational?",
-"meta": "Convex polytopes",
+"title": "One hill for every solid",
+"meta": "Why the face numbers of any polytope rise to the middle · Our own full explanation with 8 pictures and activities",
 "href": "read/stanley-02.html",
 "state": "available",
 "badge": "Interactive",
