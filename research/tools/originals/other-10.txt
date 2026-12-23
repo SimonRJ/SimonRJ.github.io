@@ -1,0 +1,210 @@
+@title Folding stamps, crossing rivers
+@tile How stamp strips, winding rivers and old mazes count the same things
+@kicker Other Problem 10 · Partial result · Counting
+@lede In how many ways can you fold a strip of stamps into one small pile? The question is from 1891 and still has no formula. But the foldings hide a lot of order. They also describe rivers that wind across a road and the famous maze on coins from Crete.
+@by Stéphane Legendre
+@paper Stéphane Legendre, “Foldings and meanders”, arXiv version 1, 8 February 2013 (dated 31 May 2012)
+@source https://arxiv.org/abs/1302.2025v1
+@pdf https://arxiv.org/pdf/1302.2025v1
+@scope **What this page proves.** All exact relations between the counting numbers are proved in full: rotation, open ends, blank stamps, rivers and their mirror images. For the speed of growth we prove that it exists and lies between 2.9 and 4. The finer statements about large numbers rest on assumptions that nobody has proved, and we mark them. We listed all foldings of up to 9 stamps and checked every formula against them and against the long tables of the paper. We also point out three places in the paper that need care.
+@video other-10-problem
+@sym t(n) | The number of foldings of $n$ stamps with the numbers $1$ to $n$ on them.
+@sym r(n) | The foldings with stamp 1 on top.
+@sym b(n) | The different shapes, when nothing is printed on the stamps.
+@sym z(n) | The foldings that look the same when the pile is turned over and the strip is read backwards.
+@sym m(n) | The ways in which a river can cross a road at $n$ bridges.
+@sym a(n) | The river shapes, when mirror images count as the same.
+@sym \lambda | The growth factor: each extra stamp multiplies the number of foldings by about $\lambda$.
+
+# 1. A strip of stamps | An old puzzle
+? Paper in your hand | Cut a strip with four squares, write 1, 2, 3, 4 on them, and fold it into a pile one stamp wide.
+A strip of $n$ stamps is folded along the lines between the stamps until it is a pile. Read the numbers in the pile from top to bottom. For 3 stamps all 6 orders are possible. For 4 stamps only 16 of the 24 orders are. For example, no folding gives the order 1, 3, 2, 4.
+? Paper cannot pass through paper | This is the whole difficulty. | Engineers fold solar panels for satellites, airbags and heart stents. They ask the same question: which orders of layers are possible?
+!fold | Look at all foldings, one after another.
+? A side view | Each line is a stamp seen from the side. The curves are the folds.
+Émile Lemoine and Édouard Lucas asked in 1891 how many foldings there are. No formula is known to this day. The first numbers are:
+? No formula | One can compute the numbers one by one, but the work grows very fast.
+| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+? Eight sizes | The paper lists the numbers up to 45 stamps.
+| $t(n)$, numbered stamps | 1 | 2 | 6 | 16 | 50 | 144 | 462 | 1392 |
+? Orders of the numbers | Two foldings are different if the numbers in the pile are in a different order.
+| $b(n)$, blank stamps | 1 | 1 | 2 | 5 | 14 | 38 | 120 | 353 |
+? Only shapes | Turn the pile over or start at the other end of the strip: the shape stays the same.
+
+# 2. When is an order possible? | Looking at the sides
+? Left and right | All folds between stamps 1 and 2, 3 and 4, 5 and 6 are on the same side of the pile.
+Look at the pile from the side. The fold between 1 and 2 is on the right. Then the paper runs back, so the fold between 2 and 3 is on the left. It goes on like this: right, left, right, left.
+? Like a snake | Each stamp runs from one side to the other.
+:: Lemma 1 (No crossing) | paper: Lemma 2.1 (due to Koehler) | status: full
+? A test for an order | You only need to look at folds on the same side.
+An order of the numbers comes from a folding exactly when no two folds on the same side cross. Two folds cross if, going down the pile, we meet one end of the first, one end of the second, the other end of the first and the other end of the second.
+? Curves in half a page | Two arcs can lie side by side or one inside the other. If their ends alternate, they must cross.
+::
+:: Proof | status: full
+? Both directions | The arcs on one side only have to avoid each other.
+If two folds on one side alternate, the first one cuts the space beside the pile into an inside and an outside. The second one has one end inside and one outside, so it would have to pass through paper. If no two alternate, draw a half circle for every fold on each side. Half circles that do not alternate do not cross. This drawing is a folded strip. $\square$
+? For 1, 3, 2, 4 | On the right are the folds 1–2 and 3–4. Going down we meet 1, 3, 2, 4: they alternate.
+::
+!cross | Why 1, 3, 2, 4 is impossible.
+? The red arcs | They would have to cut each other.
+
+# 3. Move the top stamp to the bottom | Rotation
+? A simple trick with a big effect | Take the top stamp and put it under the pile, without tearing the strip.
+:: Theorem 2 (Rotation) | paper: Proposition 2.2 (due to Sainte-Laguë) | status: full
+? Count only the foldings with stamp 1 on top | The others come from these by moving stamps from top to bottom.
+If the top stamp of a folding is moved to the bottom, the result is again a folding. Hence $t(n)=n\cdot r(n)$.
+? For 4 stamps | $r(4)=4$ and $t(4)=4\cdot4=16$.
+::
+:: Proof | status: full
+? Think of a circle | Bend the pile into a ring. Then there is no top and no bottom.
+Put the $n$ places on a circle and join the ends of each fold on one side by a straight line inside the circle. Two folds alternate exactly when their lines cross. This does not depend on where we start to read the circle. So the test of Lemma 1 gives the same answer after a rotation. If we rotate $n$ times, each stamp is on top exactly once, and these $n$ orders are all different. So the foldings fall into groups of $n$, and each group has exactly one folding with stamp 1 on top. $\square$
+? Groups of equal size | This is a useful way of counting: count the groups and multiply.
+::
+!rotate | Rotate a folding of four stamps.
+? Four pictures of one ring | After four moves we are back at the start.
+All foldings with stamp 1 on top can be grown like a tree. Start with one stamp. Add stamp 2 below. Then put each new stamp at any place that can be reached without crossing.
+? A family tree | A computer can walk through this tree. This is how the numbers were first found in the 1960s.
+!grow | Grow your own folding, stamp by stamp.
+? Only the open places | Sometimes the last stamp is locked in, and only few places remain.
+For $n\geq3$ the number $r(n)$ is even. Keep stamp 1 in place and read all other stamps in the opposite order. By Lemma 1 this is again a folding. If stamp 2 was above stamp 3, it is now below.
+? Pairs | So the foldings with stamp 1 on top come in pairs. The computer needs to do only half of the work.
+
+# 4. Is the last stamp free? | Open and closed ends
+? The end of the strip | It matters whether the end of the strip can see the outside.
+The last stamp $n$ has a free edge. Call it **out** if you could glue another stamp to this edge and lead it around the outside to the bottom of the pile. Otherwise it is locked behind some fold; call it **in**. Let $t^o(n)$ and $t^i(n)$ count the foldings with the last stamp out and in.
+? Can it escape? | In the picture the free edge is out if no arc on its side goes around it.
+:: Theorem 3 (One more stamp) | paper: Proposition 4.2 | status: full
+? A step from $n$ to $n+1$ | It looks like a formula, but it needs the number of open ends.
+We have $t(n+1)=(n+1)\,t^o(n)$, and so $t^o(n)=r(n+1)$.
+? Check with 4 stamps | 10 of the 16 foldings have the last stamp out, and $t(5)=5\cdot10=50$.
+::
+:: Proof | status: full
+? Rotation again | Look only at the foldings that have the new stamp at the bottom.
+A folding of $n+1$ stamps with stamp $n+1$ at the bottom arises from a folding of $n$ stamps with the last stamp out: glue the new stamp on and lead it around. Taking it off goes back. By rotation, exactly one in $n+1$ foldings of $n+1$ stamps has stamp $n+1$ at the bottom. So there are $t(n+1)/(n+1)=r(n+1)$ of them. $\square$
+? Glue on, take off | Two steps that undo each other show that two numbers are equal.
+::
+Since $t^o(n)=t(n)-t^i(n)$, dividing by $(n+1)!$ gives a step rule. Adding all the steps gives
+? Adding up steps | $\frac{t(n+1)}{(n+1)!}=\frac{t(n)}{n!}-\frac{t^i(n)}{n!}$.
+$$\frac{t(n)}{n!}=1-\sum_{k=3}^{n-1}\frac{t^i(k)}{k!}.$$
+? The share of possible orders | $n!$ is the number of all orders of $n$ stamps.
+The left side is the share of orders that can be folded. It drops quickly: 100 percent for 3 stamps, 67 percent for 4, 42 percent for 5, 20 percent for 6. We will see that it goes to 0. So the locked ends satisfy the pretty rule $\sum_{k\geq3}t^i(k)/k!=1$.
+? An endless sum | $\frac26+\frac6{24}+\frac{26}{120}+\dots=1$. With the numbers up to 44 the sum is 1 to 15 digits.
+
+# 5. Stamps without numbers | Counting shapes
+? Four ways to read one pile | When the stamps are blank, several number orders show the same shape.
+Let nothing be printed on the stamps. We may turn the pile over, and we may start at either end of the strip. In numbers: turning over reads the order backwards. Starting at the other end replaces each number $j$ by $n+1-j$. Doing both gives a third change. Two orders have the same **shape** if one of these changes turns one into the other.
+? We take this as the definition | The paper says that it can be shown that no other changes occur. For drawings of a strip this is what “same shape” means.
+!turn | One pile, four number orders.
+? Sometimes only two | Some piles look the same after turning over and renumbering.
+:: Theorem 4 (Shapes) | paper: Proposition 3.2 (due to Koehler) | status: full
+? Count with symmetry | The pile is called symmetric if turning over and renumbering changes nothing.
+Let $z(n)$ be the number of symmetric foldings. For $n\geq2$ we have $b(n)=\dfrac{t(n)+z(n)}4$. For an even number of stamps $z(2p)=2\,r(p+1)$.
+? For 4 stamps | $z(4)=2r(3)=4$ and $b(4)=(16+4)/4=5$.
+::
+:: Proof | status: full
+? Groups of 4 and of 2 | First the formula for $b(n)$, then the symmetric ones.
+Turning over never gives the same order, and neither does renumbering alone, since the top stamp would have to equal the bottom one or $j=n+1-j$ for all $j$. So a shape has 4 orders, or 2 if it is symmetric. The number of shapes is
+? Two cases | A symmetric pile looks the same after both changes, so its four orders shrink to two.
+$$b(n)=\frac{t(n)-z(n)}4+\frac{z(n)}2=\frac{t(n)+z(n)}4.$$
+? A mean value | This way of counting shapes is used for molecules and for coloured necklaces too.
+Now let $n=2p$. Renumbering keeps each fold on its side, because $j$ and $2p-j$ are both even or both odd. So a symmetric pile is a mirror image of itself, with the mirror lying flat in the middle of the pile. A fold that passes the mirror joins a stamp to its own mirror image. So it joins $j$ to $2p+1-j$, and this is a fold only for $j=p$.
+? Only one fold crosses the middle | The strip passes from the upper half to the lower half exactly once.
+So the upper half is a folding of the stamps $1,\dots,p$ (or of $2p,\dots,p+1$) whose last stamp is out: it must reach the mirror. By Theorem 3 there are $t^o(p)=r(p+1)$ such foldings. Each one, with its mirror image, gives a symmetric pile. With the two choices we get $z(2p)=2r(p+1)$. $\square$
+? Half a pile is enough | The lower half is only a copy.
+::
+For an odd number of stamps the middle stamp stays in the middle, and the pile is symmetric under a half turn. No short formula is known. The paper counts these piles up to 51 stamps: with $2p+1$ stamps there are $k(p)=z(2p+1)/2$ shapes, namely $1,3,9,28,89,\dots$ for $p=1,2,3,\dots$
+? Grow from the middle | Start with the middle stamp and add one stamp at each end in every step.
+
+# 6. A river and a road | The same pictures, seen differently
+? Meanders | Meander was the name of a river in Turkey with many bends.
+A road runs from west to east. A river comes from the southwest and flows to the east. It crosses the road at $n$ bridges and never touches itself. In how many ways can it wind? Bends that can be pulled straight without moving a bridge do not count.
+? Number the bridges along the river | Read the numbers along the road and you get an order of $1,\dots,n$.
+!river | Turn a pile on its side: the strip becomes a river.
+? Folds become bends | The stamps become the bridges. The left side is south, the right side is north.
+:: Theorem 5 (Rivers are piles with two open ends) | paper: Proposition 5.1 | status: full
+? The dictionary | For a river both ends must reach the outside. A stamp strip may be locked in.
+Let $t^{oo}(n)$ count the foldings in which the first and the last stamp are out. Then $m(n)=t^{oo}(n)$ for odd $n$ and $m(n)=\frac12t^{oo}(n)$ for even $n\geq2$.
+? Check | 5 stamps: 8 foldings with both ends out, and 8 rivers with 5 bridges. 4 stamps: 6 and 3.
+::
+:: Proof | status: full
+? Only the direction matters | A river has a start and a direction. A pile has a top and a bottom.
+Turn the pile by a quarter, so that the stamps cross a road. A river with $n$ bridges is a folding whose two ends reach far away. If $n$ is odd, the ends are on different sides of the road, and every such folding is a river from the southwest to the northeast. If $n$ is even, both ends are south of the road. One end is west of the other. The river must *start* at the western end. Of a folding and the same folding turned over exactly one satisfies this. $\square$
+? One of two | Turning the pile over exchanges west and east.
+::
+If only the start is out, one gets half of the way: such “semi-meanders” with $n$ bridges correspond to all foldings of $n+1$ stamps with stamp 1 on top. If you join the two ends of a river with $2p-1$ bridges, you get a closed loop with $2p$ crossings. So closed loops are counted by $m(2p-1)=1,2,8,42,262,\dots$
+? Closed loops | We counted them a second time with a sweep from west to east, up to 20 crossings: $8{,}152{,}860$ loops.
+**The maze on the coins.** The maze of the coins of Knossos has one path without choices. It passes 7 rings and ends in the middle, the 8th place. The rings are visited in the order $3,2,1,4,7,6,5,8$. Such mazes obey the same no-crossing rule on both sides of the entrance line. So they are rivers too: mazes that end at place $n$ correspond to rivers with $n-1$ bridges.
+? A maze with no wrong turns | Tony Phillips discovered this link in the 1980s. | Mathematicians notice when two questions are secretly one. Then one answer pays twice.
+!maze | Follow the thread of the Cretan maze.
+? Count the rings | $3,2,1,4,7,6,5,8$. Every step goes from an odd to an even number or back.
+:: Remark 6 (Which list counts the mazes?) | paper: Introduction | status: check
+? A small slip | It is a side remark in the paper and does not affect the results.
+The introduction says that these mazes are counted by the same numbers as blank stamps. Our list of all such mazes gives $1,1,2,3,8,14,42$ for $n=2,\dots,8$. These are the river numbers $m(1),\dots,m(7)$, and not the numbers $1,1,2,5,14,38,120$ of blank stamps.
+? Two different lists | They agree for the first three entries only.
+::
+
+# 7. Rivers in the mirror | Counting river shapes
+? Same shape again | Now mirror images of rivers count as one.
+:: Theorem 7 (River shapes) | paper: Proposition 6.1 | status: full
+? One formula for even, one for odd | They are proved like Theorem 4.
+Let $a(n)$ be the number of river shapes and $k^o(p)$ the number of symmetric shapes of $2p+1$ blank stamps with both ends out. Then
+? Which rivers are symmetric? | With an even number of bridges the mirror stands across the road. With an odd number the river looks the same after a half turn.
+$$a(2p)=\frac{m(2p)+m(p)}2,\qquad a(2p+1)=\frac{m(2p+1)+2k^o(p)}4.$$
+? Check the first cases | $a(4)=(3+1)/2=2$ and $a(5)=(8+2\cdot2)/4=3$.
+::
+:: Proof | status: full
+? Groups again | First even, then odd.
+**Even.** For a river with $2p$ bridges only one change gives a river again: the mirror image from west to east with the direction reversed. So a shape has 2 rivers, or 1 if it is symmetric. A symmetric river crosses the mirror exactly once, as in Theorem 4. Its western half is a river with $p$ bridges that then runs to the mirror. So there are $m(p)$ symmetric rivers, and $a(2p)=\frac{m(2p)-m(p)}2+m(p)$.
+? A river and its reflection | Joined at the mirror, they make one symmetric river.
+**Odd.** Now all changes give rivers again: turning over, renumbering and both. A shape has 4 rivers, or 2 if it is symmetric. The symmetric ones are the symmetric piles with both ends out. There are $2k^o(p)$ of them. So $a(2p+1)=\frac{m(2p+1)-2k^o(p)}4+k^o(p)$. $\square$
+? The same count as before | It also shows that $a(n)$ is the number of blank shapes with both ends out.
+::
+
+# 8. How fast do the numbers grow? | Large strips
+? Multiply for each stamp | Every new stamp multiplies the number of foldings by a bit more than 3.
+:: Theorem 8 (The growth factor exists) | paper: Section 7 | status: full
+? What can be proved | The two bounds are our addition. They use only simple counting and one table entry.
+The numbers $r(n)^{1/n}$ approach a limit $\lambda$, and $2.9\lt\lambda\leq4$. The numbers $t(n)$ and $b(n)$ have the same growth factor.
+? A limit | For large $n$ the number of foldings behaves like $\lambda^n$, up to slower factors.
+::
+:: Proof | status: full
+? Put a small pile inside a large one | Two foldings make one.
+Take a folding of $p$ stamps and one of $q$ stamps, both with stamp 1 on top. Make the second pile tiny and hang it directly below the last stamp of the first pile. Its stamp 1 is on top, so it can be glued to that last stamp without crossing anything. We get a folding of $p+q$ stamps with stamp 1 on top. The two parts can be read off again. So
+? A tiny pile fits anywhere | Right below the last stamp there is always a little room.
+$$r(p)\,r(q)\leq r(p+q).$$
+? Fekete’s lemma | It says: if a list of numbers has this property and does not grow too fast, the limit of $r(n)^{1/n}$ exists and is at least as large as each $r(n)^{1/n}$.
+**From above.** On each side the folds form arcs that do not cross. Such a picture is known once we know which places are upper ends of arcs, and which places have no arc. On each side there are at most $2^n\cdot n^2$ possibilities. The two sides determine the strip, except for its direction. So $t(n)\leq2n^4\cdot4^n$, and $\lambda\leq4$.
+? The power of $n$ does not matter | For large $n$ the $n$th root of $2n^4$ is almost 1.
+**From below.** By Fekete’s lemma $\lambda\geq r(45)^{1/45}$. The table has $r(45)=830776205506531894760$. Its 45th root is $2.916\ldots$ The numbers $t(n)=n\,r(n)$ and $b(n)$, which lies between $t(n)/4$ and $t(n)$, grow with the same factor. $\square$
+? A number with 21 digits | It was computed by Iwan Jensen in 2000.
+::
+!speed | The growth factor, measured from one size to the next.
+? Slowly upwards | The dots have not yet reached the limit. This is typical.
+What is $\lambda$? W. F. Lunnon guessed $3\frac12$ in 1968, and the paper repeats this guess. The paper by Jensen and Guttmann on which it relies gives a sharper value: $\lambda=3.501837$ with an uncertainty of about $3$ in the last digit. So exactly $3.5$ does not fit.
+? Close, but not equal | $3.5$ and $3.501837$ look alike. But the error bar is 600 times smaller than the difference. This is a measurement and not a proof.
+Physicists expect the more precise forms $r(n)\approx K\lambda^n/n^{\bar\alpha}$ and $m(n)\approx K'\lambda^n/n^{\alpha}$. Here the constants $K'$ for even and odd $n$ differ.
+? The power of $n$ | It describes how much the simple growth $\lambda^n$ must be corrected. Rivers and foldings have different powers.
+:: Remark 9 (Two statements that need care) | paper: Section 7 | status: check
+? Not proved, and one is doubtful | We point them out so that you do not rely on them.
+1. The paper finds that $r(n)/m(n)$ is fitted well by a constant times $n\ln n$, and suggests that the two powers differ by exactly 1. The analysis by Jensen and Guttmann gives $\alpha\approx3.4208$ and $\bar\alpha\approx2.0537$. The difference is about $1.367$. In the range of the table the two curves can hardly be told apart.
+? A slope test | Between $n=31$ and $n=43$ the ratio grows like $n^{1.22}$, and this slope is still increasing. This fits $1.367$ better than $1$.
+2. The paper concludes that for large $n$ almost all foldings have both ends locked in. Its argument uses that $r(n+1)/r(n)$ approaches $\lambda$. This is very likely, but not proved. What follows without it: there are infinitely many $n$ for which the share of foldings with the last stamp out is as small as you like.
+? Why this part is safe | The share is $\frac{r(n+1)}{n\,r(n)}$. If it stayed above some fixed value, $r(n)$ would grow like a factorial. But it is at most $2n^4\cdot4^n$.
+::
+In numbers: for 10 stamps 30 percent of the foldings have the last stamp out, for 20 stamps 16 percent, and for 44 stamps less than 8 percent.
+? Locked in | The longer the strip, the more likely its ends are deep inside the pile.
+
+# 9. What we checked, and what is open | Results
+? Our tests | Small cases completely, tables by formula.
+| Check | Range | Result |
+? What we did | All programs run in less than a second.
+| All foldings listed; Theorems 2 to 5 and 7 | up to 9 stamps | all agree |
+? Direct listing | For up to 7 stamps we also tried every order of the numbers.
+| Table of $b(n)$ from $r(n)$ and $k(p)$ | up to 45 stamps | all agree |
+? A test of the printed table | A single wrong digit would show.
+| Table of $a(n)$ from $m(n)$ and $k^o(p)$ | up to 43 bridges | all agree |
+? The second table | Same method.
+| Closed loops by a sweep | up to 20 crossings | all agree |
+? An independent count | It uses the method that is explained in the reader for Other-19.
+**What is open.** Nobody has a formula for $t(n)$, or a fast way to compute it. For maps, which are folded in two directions, even less is known. The number of ways to fold a square map has been computed only for small maps.
+? Your turn | Take a strip with 5 stamps and find all 14 shapes. | Folding is now a branch of engineering. Space telescopes and solar sails travel folded and must open without a jam.

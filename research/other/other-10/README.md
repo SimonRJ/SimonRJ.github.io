@@ -13,7 +13,7 @@ Other problems · Enumerative combinatorics
 | Original question | [fr.wikisource.org](https://fr.wikisource.org/wiki/Page:Lucas_-_Th%C3%A9orie_des_nombres,_1891.pdf/154) |
 | External files | [github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149](https://github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149) |
 | Research source | [Foldings and Meanders](https://arxiv.org/pdf/1302.2025) |
-| Explained paper | [Reading folds as arcs](https://simonrj.github.io/read/other-10.html) |
+| Explained paper | [Folding stamps, crossing rivers](https://simonrj.github.io/read/other-10.html) |
 
 ## Status
 

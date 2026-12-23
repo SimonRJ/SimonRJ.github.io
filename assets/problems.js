@@ -7736,12 +7736,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Reading folds as arcs",
-"meta": "Explore the folds, meanders, symmetry classes and enumeration tables.",
+"title": "Folding stamps, crossing rivers",
+"meta": "How stamp strips, winding rivers and old mazes count the same things · Our own full explanation with 8 pictures and activities",
 "href": "read/other-10.html",
 "state": "available",
 "badge": "Interactive",
-"guide": true,
 "kind": "explained",
 "also": []
 }
