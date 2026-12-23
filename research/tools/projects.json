@@ -36,6 +36,16 @@
   "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).",
   "repositoryCommit": "7b2ee8da7892f501966d08d113f621c01979d199"
  },
+ "OPAC-005": {
+  "summary": "Lean 4 formalisation of OPAC-005 following Xiong (arXiv:2610.28186, §§2–4): for partitions of 5n+4, the five-core crank polynomial divided by [5]_z = 1+z+z²+z³+z⁴ has coefficientwise nonnegative quotient, both at each fixed BG-rank and unrestricted. The exact integer crank lift cc = 1 + 2(R₀−R₄) + R₁−R₃ is used.",
+  "contents": "Lean 4 project (10 modules, ~6,550 lines, Mathlib v4.37.1), README, axiom check",
+  "source": "Written by Muse (Meta), 19 December 2026",
+  "repository": "https://github.com/SimonRJ/opac-005",
+  "check": "Clean `lake build` (6,697 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
+  "entry": "project/README.md",
+  "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges). A claimed external formalisation (google-deepmind/formal-papers-2026) was audited statically but not built or copied; this development is de novo.",
+  "repositoryCommit": "2fc91c22ba7821fe2e616fc1c1508bf9768b2b5f"
+ },
  "OPAC-034": {
   "summary": "Lean 4 formalisation of Ervin and Jackson’s theorem that source and sink cuts suffice for Banff quivers (B = B′). This repository holds the shared Banff development proving both OPAC-034 and OPAC-035.",
   "contents": "Lean 4 project (7 modules, Mathlib v4.37.0), README, axiom check",
