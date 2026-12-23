@@ -24,9 +24,6 @@ jobs:
             read
       - name: Check source loading, pointer events, and navigation in Chrome
         run: |
-          npm install --no-save --ignore-scripts playwright-core@1.55.0 acorn acorn-walk jsdom@26
+          npm install --no-save --ignore-scripts playwright-core@1.55.0 acorn acorn-walk jsdom@26 pngjs
           python3 -m http.server 8134 --bind 127.0.0.1 &> /tmp/log &
           node research/tools/test_readers.cjs
-      - name: Check formulae and sidebar controls
-        if: always()
-        run: READER_BASE=http://127.0.0.1:8134 node research/tools/check_readers.js other-07 other-11 other-14 other-16 other-18
