@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OPAC &amp; Stanley · Algebraic combinatorics · Simon Watts</title>
+<title>OPAC and Stanley Problems</title>
 <meta name="description" content="Find 63 problems in algebraic combinatorics with who posed and solved each one, short films, worked examples, papers and Lean 4 proof files by Simon Watts.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -12,17 +12,6 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
- <a class="brand" href="#">
-  <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#111216"/><rect x="7" y="7" width="7" height="7" fill="#fff"/><rect x="16" y="7" width="7" height="7" fill="#fff"/><rect x="7" y="16" width="7" height="7" fill="#fff"/><rect x="16" y="16" width="7" height="7" fill="#2f3bff"/></svg>
-  <b>Simon Watts</b><span>Algebraic combinatorics</span>
- </a>
- <button class="pill browse" id="browse" type="button" aria-controls="nav" aria-expanded="false">Browse problems</button>
- <div class="tally" aria-label="Status colours">
-  <span><i class="dot s-solved"></i>Solved</span><span><i class="dot s-partial"></i>Partial</span><span><i class="dot s-open"></i>Open</span><span><i class="dot s-pending"></i>Awaiting</span>
-  <a class="pill" href="https://github.com/SimonRJ">GitHub</a>
- </div>
-</header>
 <div class="shell">
  <nav class="nav" id="nav" aria-label="All problems">
   <div class="nav-inner">
@@ -37,29 +26,12 @@
 
 <template id="home-tpl">
  <section class="home">
-  <h1>Sixty-three problems.<br><em>Who asked, who answered, and what’s still open.</em></h1>
-  <p class="intro">38 questions from Open Problems in Algebraic Combinatorics and 25 of Richard Stanley’s positivity problems. Every problem has the same four things: an explainer video, an interactive explainer, a Lean proof and the solution paper, where they exist.</p>
-  <div class="bar" role="img"></div>
-  <div class="legend"><span><b data-count="solved"></b> solved or disproved</span><span><b data-count="partial"></b> partial</span><span><b data-count="open"></b> open</span><span><b data-count="pending"></b> awaiting confirmation</span></div>
-
-  <h2>Featured lecture</h2>
-  <a class="feature" href="opac-038/lecture.html">
-   <div class="txt"><span>OPAC-038 · 26:48</span><b>How to beat the sign row</b><p>Can a character table row have more negative entries than the sign row? See why the last box in a partition matters.</p></div>
-   <svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#1e2a6b" stroke="#a5b4fc" stroke-width="1"><rect x="10" y="10" width="28" height="22"/><rect x="40" y="10" width="28" height="22"/><rect x="70" y="10" width="28" height="22"/><rect x="100" y="10" width="28" height="22"/><rect x="130" y="10" width="28" height="22"/><rect x="160" y="10" width="28" height="22"/><rect x="190" y="10" width="28" height="22"/><rect x="220" y="10" width="28" height="22"/><rect x="10" y="34" width="28" height="22"/><rect x="40" y="34" width="28" height="22"/><rect x="70" y="34" width="28" height="22"/><rect x="100" y="34" width="28" height="22"/><rect x="130" y="34" width="28" height="22"/><rect x="10" y="58" width="28" height="22"/><rect x="40" y="58" width="28" height="22"/><rect x="70" y="58" width="28" height="22"/></g><rect x="10" y="82" width="28" height="22" fill="#2f3bff"/></svg>
-  </a>
-
-  <h2>Answered in 2026</h2>
-  <div class="cards" id="recent"></div>
-
-  <h2 id="about">About the research</h2>
-  <div class="about">
-   <p>Simon Watts studies questions from <a href="https://realopacblog.wordpress.com/">Open Problems in Algebraic Combinatorics</a> (OPAC). The <a href="problems/index.html">problem directory</a> also covers Richard Stanley’s 25 positivity problems. The aim is to give each problem an accessible explanation, a film and a proof or disproof in Lean 4.</p>
-   <p>Simon Watts selected OPAC-038, conducted and directed the research, and verified the work. He used OpenAI’s ChatGPT to generate and refine mathematical constructions, proof arguments, Lean code, manuscript text and visual explanations. Independent human review is welcome.</p>
-   <p>For Stanley-22, ChatGPT generated the formalisation and educational material for the counterexamples found by <a href="https://arxiv.org/abs/2607.26364">Prajapati</a> and independently by <a href="https://arxiv.org/abs/2607.21508">Matherne and Morales</a>.</p>
-   <p>Who posed and who solved each problem comes from the original OPAC posts, Stanley’s survey and the solvers’ papers. Entries marked “Not yet confirmed” could not be traced to a first source. Corrections are welcome.</p>
-   <p>The <a href="https://zenodo.org/records/25224583">OPAC-038 preprint and supplements</a> are archived together. The paper and original explainers are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The Lean code uses the <a href="opac-038/MIT.txt">MIT licence</a>.</p>
-  </div>
-  <footer class="foot"><span>© 2026 Simon Watts</span><a href="https://github.com/SimonRJ">GitHub</a><a href="problems/register.csv" download>Progress register (CSV)</a><a href="problems/index.html">Problem directory</a></footer>
+  <h1>OPAC and Stanley Problems</h1>
+  <p class="intro">All 63 problems, with who posed each one, who solved it, and its video, interactive explainer, Lean proof and paper.</p>
+  <h2 class="set">OPAC</h2>
+  <div class="rows" id="list-opac"></div>
+  <h2 class="set">Stanley</h2>
+  <div class="rows" id="list-stanley"></div>
  </section>
 </template>
 </body></html>
