@@ -1,3 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Widths</title><body style="margin:0;background:#ccc"><script>
-const q=new URLSearchParams(location.search),f=document.createElement('iframe');f.style='border:0;background:#fff;display:block;width:'+(q.get('w')||390)+'px;height:'+(q.get('h')||900)+'px';f.src='index.html?play='+q.get('play');document.body.append(f);
-f.onload=()=>setTimeout(()=>{const d=f.contentDocument;if(q.get('at'))f.contentWindow.scrollTo(0,d.querySelector(q.get('at')).getBoundingClientRect().top-8)},600)</script>
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Widths</title><body style="margin:0;background:#ccc;display:flex;gap:8px"><script>
+const q=new URLSearchParams(location.search);
+for(const play of (q.get('play')||'').split(',')){const f=document.createElement('iframe');f.style='flex:none;border:0;background:#fff;width:'+(q.get('w')||390)+'px;height:'+(q.get('h')||890)+'px';f.src='index.html?play='+play;document.body.append(f);
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument;f.contentWindow.scrollTo(0,d.querySelector('.play').getBoundingClientRect().top-8)},700)}</script>

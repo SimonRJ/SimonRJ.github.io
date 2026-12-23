@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Play test</title><pre id="out">running</pre><iframe width="1280" height="900"></iframe><script>
+const out=document.querySelector('#out'),f=document.querySelector('iframe'),log=[],wait=ms=>new Promise(r=>setTimeout(r,ms));
+const ok=(c,m)=>log.push((c?'PASS ':'FAIL ')+m);
+async function load(play,w){f.width=w;f.src='index.html?play='+play+'&w='+w;await new Promise(r=>f.onload=r);for(let i=0;i<50&&!f.contentDocument.querySelector('.play');i++)await wait(50);await wait(100);return f.contentDocument}
+(async()=>{try{
+ let d,W;const on=s=>d.querySelector('.play-panel.on '+s),all=s=>[...d.querySelectorAll('.play-panel.on '+s)],say=()=>on('.play-say').textContent,btn=t=>all('.play-row button').find(b=>b.textContent===t);
+ const click=el=>el.dispatchEvent(new f.contentWindow.MouseEvent('click',{bubbles:true}));
+ const key=(el,k)=>{el.focus();el.dispatchEvent(new f.contentWindow.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}))};
+ for(const w of [320,360,390,768,1024,1280])for(const p of ['lattice','clock','signs','folds','sunflowers']){d=await load(p,w);const r=d.documentElement,b=on('').getBoundingClientRect?0:0;const wide=r.scrollWidth-r.clientWidth;const hs=[...d.querySelectorAll('.play-panel')].map(x=>x.scrollHeight);if(wide>0||all('*').some(e=>e.getBoundingClientRect().right>r.clientWidth+1))ok(false,p+' too wide at '+w);if(p==='clock')log.push('     width '+w+': section height '+Math.round(d.querySelector('.play').getBoundingClientRect().height)+', panel contents '+[...d.querySelectorAll('.play-panel')].map(x=>Math.round(x.lastElementChild.getBoundingClientRect().bottom-x.getBoundingClientRect().top)))}
+ ok(!log.some(x=>x.startsWith('FAIL')),'no overflow at six widths');
+ d=await load('clock',390);W=f.contentWindow;const L=W.playground.logic;
+ for(const [name,moves] of [['5 hours','↓↓→→→↓↓→→→↓↓'],['7 hours','→→→→↓↓↓→→→→↓↓↓→→→→↓↓↓↓↓↓']]){btn(name).click();for(const m of moves)btn(m).click();ok(say().includes('Home again after '+moves.length)&&say().includes('fewest possible'),name+': '+say())}
+ btn('5 hours').click();for(const m of '→↓↓↓→→→↓↓→→→↓↓')btn(m).click();ok(say().includes('It can be done in 12'),'clock detour: '+say());
+ btn('Restart').click();const svg=on('svg'),box=svg.getBoundingClientRect(),pt=(t,x,y)=>svg.dispatchEvent(new W.PointerEvent(t,{clientX:box.left+x*box.width/580,clientY:box.top+y*box.width/580,pointerId:1,bubbles:true}));
+ pt('pointerdown',200,40);pt('pointermove',240,40);pt('pointermove',280,40);pt('pointermove',360,40);ok(say().includes('Got it! Next: hour 2. Squares moved: 3'),'drag stops at the hour: '+say());pt('pointerup',360,40);
+ pt('pointerdown',340,300);pt('pointerup',340,300);ok(say().includes('Squares moved: 3'),'tapping the clock does nothing');
+ d=await load('signs',390);
+ for(const n of ['4','5','7 squares']){btn(n).click();const size=parseInt(n);let wins=[];
+  // walk through every shape by keyboard and by tap, one square at a time
+  const seen=new Set(),read=()=>say().split(':')[0].replace(' ties with the single column','');let steps=0;
+  for(;steps<400;steps++){const corners=all('[role=button]');click(corners[Math.floor(Math.random()*corners.length)]);const spots=all('[role=button]');key(spots[Math.floor(Math.random()*spots.length)],'Enter');const s=say();if(s.includes('ties'))wins.push(read());seen.add(s.startsWith('The single column')?'column':read())}
+  ok(seen.size===L.partitions(size).length,n+': '+seen.size+' shapes reached');ok(true,'   winners '+[...new Set(wins)].join(' | '))}
+ ok(d.activeElement.closest('.play svg'),'keyboard focus stays in the picture');
+ d=await load('folds',390);
+ for(const [n,rows,cols] of [['2 × 3',2,3],['3 × 3',3,3],['3 × 4 tiles',3,4]]){btn(n).click();const left=()=>+(say().match(/needed: (\d+)/)||[0,0])[1];let k=0;
+  while(left()&&k<30){const before=left();let done=false;for(let i=0;i<rows*cols;i++){const t=all('.tile')[i];if(!t.classList.contains('can'))continue;click(t);k++;if(left()<before){done=true;break}click(all('.tile')[i]);k++}if(!done)break}
+  ok(say().includes('Inside out')&&all('.crease').every(c=>c.classList.contains('done')),n+': '+say());
+  btn('Restart').click();const h=Array.from({length:rows},(_,i)=>Array.from({length:cols},(_,j)=>-(i+j))),plan=[];while(L.flipsLeft(h)){const b=L.flipsLeft(h);out:for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const nb=[[i-1,j],[i+1,j],[i,j-1],[i,j+1]].filter(([a,c])=>h[a]?.[c]!==undefined).map(([a,c])=>h[a][c]-h[i][j]);if(new Set(nb).size!==1)continue;h[i][j]+=2*nb[0];if(L.flipsLeft(h)<b){plan.push(i*cols+j);break out}h[i][j]-=2*nb[0]}}
+  for(const i of plan)key(all('.tile')[i],' ');ok(say().includes('fewest possible'),n+' best: '+say())}
+ btn('Restart').click();click(all('.tile')[5]);ok(say().includes('locked'),say());
+ d=await load('sunflowers',390);const card=i=>all('.card')[i];
+ [0,1,2].forEach(i=>click(card(i)));ok(say().startsWith('Sunflower')&&all('.mine').length===2,say());[0,1].forEach(i=>click(card(i)));ok(all('.mine').length===0,'cards go back');
+ [0,13,26].forEach(i=>click(card(i)));ok(say().includes('no dots at all'),say());btn('Restart').click();
+ [0,1,3,4,9,10,12,13].forEach(i=>click(card(i)));ok(say().startsWith('8 cards'),say());btn('Restart').click();
+ [0,1,3,4,9,10,14,17,23].forEach(i=>click(card(i)));ok(say().includes('most anyone'),say());
+ const next=d.querySelector('[aria-label="Next activity"]'),title=()=>d.querySelector('.play h2').textContent,seen=[];for(let i=0;i<5;i++){next.click();seen.push(title())}ok(new Set(seen).size===5&&all('.mine').length===9,'arrows go round, game kept: '+seen.join(', '));
+ d=await load('',1280);log.push('     today opens on '+title());ok([...d.querySelectorAll('.play-panel:not(.on)')].every(p=>getComputedStyle(p).visibility==='hidden'),'hidden panels cannot be reached');
+ }catch(e){log.push('ERROR '+e.stack)}out.textContent=log.join('\n')+'\nDONE'})()
+</script>

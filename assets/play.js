@@ -256,7 +256,7 @@ function paperFolds(panel) {
 /* ---------- Other-13: collect cards without making a sunflower ---------- */
 function sunflowers(panel) {
   const svg = stage(panel, '27 cards. Each card is a set of three dots, one from each row of a three by three grid');
-  const ui = foot(panel, 'Each card is a set of three dots. Collect as many as you can, but never three cards where every pair shares exactly the same dots. That is a sunflower.');
+  const ui = foot(panel, 'Each card is a set of three dots. Collect as many as you can. The trap is a sunflower: three cards where every pair shares the same dots, or no dots at all.');
   let kept = new Set(), trio = [];
   const clash = k => { const c = [...kept]; for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) if (sunflower(c[i], c[j], k)) return [c[i], c[j], k]; return null; };
   function reset() { kept = new Set(); trio = []; redraw(svg, paint); tell(); }
