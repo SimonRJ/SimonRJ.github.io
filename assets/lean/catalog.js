@@ -353,9 +353,9 @@ window.LEAN_CATALOG = [
 "title": "A direct proof of the localized Greene theorem",
 "problemStatus": "Solved",
 "repoUrl": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-021",
-"browse": "https://github.com/SimonRJ/lean-proofs/tree/44ffc97babacf77b3827ab1995ebd2e1e41756ee/opac-021",
+"browse": "https://github.com/SimonRJ/lean-proofs/tree/9720727bdec9300e8b10dc3da68acc434be9a0ca/opac-021",
 "base": "src/opac-021/",
-"commit": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
+"commit": "9720727bdec9300e8b10dc3da68acc434be9a0ca",
 "scan": {
 "sorry": 0,
 "admit": 0,
@@ -374,8 +374,8 @@ window.LEAN_CATALOG = [
 "line": 24
 }
 ],
-"zip": "zips/opac-021-f73d9e9.zip",
-"zipBytes": 99005,
+"zip": "zips/opac-021-9720727.zip",
+"zipBytes": 99016,
 "fileCount": 2,
 "lineCount": 40,
 "flagged": []
@@ -486,9 +486,9 @@ window.LEAN_CATALOG = [
 "title": "Are Banff quivers in class P?",
 "problemStatus": "Solved",
 "repoUrl": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-035",
-"browse": "https://github.com/SimonRJ/lean-proofs/tree/44ffc97babacf77b3827ab1995ebd2e1e41756ee/opac-035",
+"browse": "https://github.com/SimonRJ/lean-proofs/tree/9720727bdec9300e8b10dc3da68acc434be9a0ca/opac-035",
 "base": "src/opac-035/",
-"commit": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
+"commit": "9720727bdec9300e8b10dc3da68acc434be9a0ca",
 "scan": {
 "sorry": 0,
 "admit": 0,
@@ -507,8 +507,8 @@ window.LEAN_CATALOG = [
 "line": 23
 }
 ],
-"zip": "zips/opac-035-f73d9e9.zip",
-"zipBytes": 26962,
+"zip": "zips/opac-035-9720727.zip",
+"zipBytes": 26973,
 "fileCount": 2,
 "lineCount": 33,
 "flagged": []

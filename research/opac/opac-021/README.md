@@ -30,7 +30,7 @@ Lean 4 formalisation of Lu's Corollary 7.1, the localized Greene theorem: for a 
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Thin Lean 4 project depending on SimonRJ/opac-022 (Mathlib v4.37.1), README, axiom check
 - **Source:** Written by Muse (Meta), 19 December 2026
-- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/opac-021](https://github.com/SimonRJ/lean-proofs/tree/main/opac-021) (mirrored here at commit `f2cf463a8fad`)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/opac-021](https://github.com/SimonRJ/lean-proofs/tree/main/opac-021) (mirrored here at commit `9720727bdec9`)
 - **Automatic check:** Clean `lake build` (6,701 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
 
 SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here. It depends on the opac-022 folder of SimonRJ/lean-proofs.
