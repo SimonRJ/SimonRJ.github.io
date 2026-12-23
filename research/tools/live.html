@@ -6,7 +6,7 @@ const list=(dump||q.get('s')||'opac-002,opac-005,opac-008,opac-017,opac-020,opac
 const nap=t=>new Promise(r=>setTimeout(r,t));
 await nap(9000);
 for(const s of list){
- const f=document.createElement('iframe');f.style.cssText=`position:absolute;left:-9999px;visibility:${dump?'hidden':'visible'};width:${w}px;height:900px`;f.setAttribute('aria-hidden','true');f.src='../../read/'+s+'.html';document.body.append(f);
+ const f=document.createElement('iframe');f.style.cssText=`position:absolute;left:-9999px;visibility:hidden;width:${w}px;height:900px`;f.setAttribute('aria-hidden','true');f.src='../../read/'+s+'.html';document.body.append(f);
  await new Promise(r=>f.onload=r);const v=f.contentWindow,d=f.contentDocument,errs=[];v.addEventListener('error',e=>errs.push(e.message));
  let ok=false;for(let i=0;i<120&&!ok;i++){await nap(250);ok=d.querySelector('#start')&&!d.querySelector('#start').disabled&&d.querySelector('#roadmap button')}
  await nap(1200);
@@ -18,7 +18,7 @@ for(const s of list){
    else out+='\n# '+tx(n,150)+' :: '+tx(n.nextElementSibling||n,300)}
   o.textContent=out.slice(+q.get('from')||0);f.remove();break}
  const X=v.PAPER?.x||{},R=[...d.querySelectorAll('[data-r]')],say=R.map(n=>X[n.dataset.r]?.say||''),n=k=>d.querySelectorAll(k).length;
- o.textContent+=`${s}: ${ok?'ready':'FAILED '+(d.querySelector('#loading')?.textContent||'')} | words ${d.querySelector('#paper').innerText.split(/\s+/).length} | parts ${R.length} | no note ${R.filter(n=>!X[n.dataset.r]&&!/^ref/.test(n.dataset.r)).length} | distinct notes ${new Set(say).size} | pictures ${n('.pic:not(.pic-lab)')} | activities ${n('.pic-lab')} | formula errors ${n('.katex-error')} | broken images ${[...d.images].filter(i=>i.complete&&!i.naturalWidth).length} | sideways ${d.documentElement.scrollWidth-w} | errors ${errs.slice(0,2)}\n`;f.remove();
+ o.textContent+=`${s}: ${ok?'ready':'FAILED '+(d.querySelector('#loading')?.textContent||'')} | words ${d.querySelector('#paper').textContent.split(/\s+/).length} | parts ${R.length} | no note ${R.filter(n=>!X[n.dataset.r]&&!/^ref/.test(n.dataset.r)).length} | distinct notes ${new Set(say).size} | pictures ${n('.pic:not(.pic-lab)')} | activities ${n('.pic-lab')} | formula errors ${n('.katex-error')} | broken images ${[...d.images].filter(i=>i.complete&&!i.naturalWidth).length} | sideways ${d.documentElement.scrollWidth-w} | errors ${errs.slice(0,2)}\n`;f.remove();
 }
 o.textContent+='DONE';
 </script>
