@@ -91,7 +91,23 @@ function showPreview(el) {
  preview = el; el.classList.add('hov');
  render(el,true);
 }
+/* After a jump the page moves under a still pointer. Keep the chosen note until the reader moves the pointer or scrolls. */
+function hoverOn(t) {
+ var r = t.closest('[data-r]');
+ if (P.original || r === hov) return;
+ if (hov) hov.classList.remove('hov');
+ hov = r; if (r) { r.classList.add('hov'); if (!narrow() && matchMedia('(hover:hover)').matches) showPreview(r); }
+}
+var hold = null, at = { x: 0, y: 0 };
+doc.addEventListener('mousemove', function (e) {
+ at = { x: e.clientX, y: e.clientY };
+ if (!hold || Math.hypot(at.x - hold.x, at.y - hold.y) < 8) return;
+ var el = hold.over; hold = null;
+ if (el && el === e.target) hoverOn(el);
+});
+doc.addEventListener('wheel', function () { hold = null; }, { passive: true });
 function select(el, scroll) {
+ if (scroll) hold = { x: at.x, y: at.y, over: null };
  if (preview) preview.classList.remove('hov');
  preview = null;
  if (!el) return;
@@ -186,10 +202,7 @@ if (P.original) {
  });
 } else {
 sheet.addEventListener('mouseover', function (e) {
- var r = e.target.closest('[data-r]');
- if (r === hov) return;
- if (hov) hov.classList.remove('hov');
- hov = r; if (r) { r.classList.add('hov'); if (!narrow() && matchMedia('(hover:hover)').matches) showPreview(r); }
+ if (hold) hold.over = e.target; else hoverOn(e.target);
 });
 sheet.addEventListener('mouseleave', function () { if (hov) hov.classList.remove('hov'); hov = null; });
 sheet.addEventListener('click', function (e) {
