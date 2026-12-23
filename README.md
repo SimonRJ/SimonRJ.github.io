@@ -116,6 +116,7 @@ The overview page has a section with five things to play with: Young’s lattice
 - `assets/play.js` and `assets/play.css` hold the section. `assets/lattice.js` draws Young’s lattice.
 - To open the page on one activity, add `?play=lattice`, `clock`, `signs`, `folds` or `sunflowers` to its address.
 - `python3 research/tools/check_play.py` works out the mathematics separately and compares it with the page’s own code.
+- `node research/tools/check_folds.js` visits every pattern that the folding pictures can show, here and in the Other-01 reader, and tests that each drawn corner folds flat.
 
 ## Pictures and activities in the readers
 

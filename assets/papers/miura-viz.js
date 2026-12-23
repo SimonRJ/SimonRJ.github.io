@@ -116,12 +116,15 @@ VIZ.miura = function (el) {
    poly.onclick = function () { flip(i, j); };
    if (show) { var t = txt(svg, (a[0] + cc[0]) / 2, (a[1] + cc[1]) / 2 + 6, String(g[i][j]), 18, INK, 700); t.style.cursor = 'pointer'; t.onclick = poly.onclick; }
   })(i, j);
-  /* creases: orange when the number goes up to the right or downwards, blue when it goes down */
-  for (i = 0; i < m; i++) for (j = 0; j < n - 1; j++) { var p1 = P(i, j + 1), p2 = P(i + 1, j + 1); s('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: g[i][j + 1] > g[i][j] ? ORANGE : BLUE, 'stroke-width': 3.2, 'stroke-linecap': 'round' }, svg); }
+  /* Orange is a mountain, blue a valley. Creases between two rows: orange when the number goes up on the way down.
+     Creases inside a row: orange when it goes up to the right in the second row, and the other way round in the
+     first and third, because the slant of the tiles turns over in every row. Then every corner folds flat:
+     research/tools/check_folds.js tests all patterns. */
+  for (i = 0; i < m; i++) for (j = 0; j < n - 1; j++) { var p1 = P(i, j + 1), p2 = P(i + 1, j + 1); s('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: (g[i][j + 1] > g[i][j]) === (i % 2 === 1) ? ORANGE : BLUE, 'stroke-width': 3.2, 'stroke-linecap': 'round' }, svg); }
   for (i = 0; i < m - 1; i++) for (j = 0; j < n; j++) { var q1 = P(i + 1, j), q2 = P(i + 1, j + 1); s('line', { x1: q1[0], y1: q1[1], x2: q2[0], y2: q2[1], stroke: g[i + 1][j] > g[i][j] ? ORANGE : BLUE, 'stroke-width': 3.2, 'stroke-linecap': 'round' }, svg); }
   var pts = []; for (j = 0; j <= n; j++) pts.push(P(0, j)); for (i = 1; i <= m; i++) pts.push(P(i, n)); for (j = n - 1; j >= 0; j--) pts.push(P(m, j)); for (i = m - 1; i >= 1; i--) pts.push(P(i, 0));
   s('polygon', { points: pts.map(function (p) { return p.join(','); }).join(' '), fill: 'none', stroke: INK, 'stroke-width': 2 }, svg);
-  setCap(c, '<b>Tap a shaded tile to flip it.</b> Orange creases are mountain folds and blue ones valley folds (here: orange where the number goes up, moving right or down). Orange tiles are peaks, blue tiles are dips: only they can flip. This pattern has <b>' + (ex.min.length + ex.max.length) + '</b> possible flips.');
+  setCap(c, '<b>Tap a shaded tile to flip it.</b> Orange creases are mountain folds and blue ones valley folds. Every inside corner has three of one kind and one of the other, so it folds flat. To read them from the numbers: a crease between two rows is orange where the number goes up on the way down. A crease inside the middle row is orange where the number goes up to the right, and in the top and bottom rows it is the other way round. Orange tiles are peaks, blue tiles are dips: only they can flip. This pattern has <b>' + (ex.min.length + ex.max.length) + '</b> possible flips.');
  }
  function flip(i, j) {
   var k = kind(g, i, j);
