@@ -6114,7 +6114,7 @@ window.PROBLEMS = [
 "badge": "Interactive",
 "also": [
 {
-"title": "Counterexamples for flats",
+"title": "A valley where nobody expected one",
 "href": "read/stanley-25b.html"
 }
 ],

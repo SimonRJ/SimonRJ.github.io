@@ -1,0 +1,169 @@
+@title A valley where nobody expected one
+@tile Counterexamples for the numbers of flats
+@video stanley-25-solution
+@skip forest
+@kicker Stanley Problem 25(c) · Counterexamples by Divoux, Lowen and Wang · Flats of matroids
+@lede Take some vectors and count the points, lines, planes and higher flats that they span. In 1970 Gian-Carlo Rota guessed that these numbers rise to one peak and then fall. It took 56 years to find out that this is false. We build an explicit counterexample with 5,016 vectors and check every step by hand.
+@by Alexander Divoux, Chayim Lowen and Shouda Wang
+@paper Alexander Divoux, Chayim Lowen and Shouda Wang, “Matroid flat counts are not unimodal”, version 1, 24 July 2026
+@source https://arxiv.org/abs/2607.22515v1
+@pdf https://arxiv.org/pdf/2607.22515v1
+@scope **What this page proves.** We prove everything, and we go one step further than the paper: it shows that counterexamples exist, using estimates for large numbers and a theorem on prime numbers. We give exact numbers for one example instead, found with our own program. We also describe the flats directly in the network, without the dual matroid used in the paper. The authors say that an AI system helped them to find a first example of a related kind, and that they wrote the paper themselves. We found no mistake.
+@sym W_i | The number of flats of rank $i$.
+@sym r | The rank of the whole set. In a network with $n$ connected points it is $n-1$.
+@sym t | The number of lines on each of the three long ways in the network.
+@sym p | A prime number. We calculate with the remainders $0,1,\dots,p-1$.
+@sym \tbinom tk | The number of ways to choose $k$ things from $t$.
+@sym W'_i | The number of flats of rank $i$ after the lift.
+
+# 1. Points, lines, planes | The question
+? How many flats of each size? | Every flat is a set that is already full.
+Take a finite set of vectors. A **flat** is the part of the set that lies in some subspace: the vectors on a line through the origin, on a plane, and so on. Its **rank** is the dimension of the space that its vectors span. Let $W_i$ be the number of flats of rank $i$.
+? Full sets | A flat contains every vector of the set that lies in its span. | Engineers know the rank from systems of equations: it counts how many equations really say something new.
+Networks have flats too. A set of lines of a network is a flat if no further line has both ends in the same connected piece. Its rank is the number of points minus the number of pieces.
+? Closed under shortcuts | If two points are already connected, then the direct line between them must be in the set as well.
+For the complete network with four points we get $W_0=1$, $W_1=6$, $W_2=7$, $W_3=1$. In all small examples the numbers rise and then fall.
+? One peak | Such a sequence is called unimodal.
+:: Conjecture 1 (Rota 1970) | paper: Conjecture 1.1 | status: check
+? This page shows that it is false | John Mason asked for even more: $W_i^2\geq W_{i-1}W_{i+1}$.
+For every matroid, and so for every set of vectors and every network, the sequence $W_0,W_1,\dots,W_r$ has only one peak.
+? Problem 25(c) in Stanley’s list | Parts (a) and (b) are about other counts. They are true, as explained on the page on Problem 25.
+::
+Mason’s stronger inequality fell first. In 2026 Matt Larson found networks that violate it. But his sequences still have only one peak. The new paper turns a violated inequality into a real valley.
+? From a dent to a valley | That is the idea of the whole proof.
+
+# 2. A network with four ways | Larson’s example
+? Two towns and four roads between them | Three long roads and one short one.
+Take two points $A$ and $B$. Connect them by three separate long ways with $t$ lines each and by one single line. This network has $3t+1$ lines and $3t-1$ points, so its rank is $r=3t-2$.
+? Count the points | $t-1$ new points on each long way, plus $A$ and $B$.
+!theta | Remove lines from the network.
+? Which sets are flats? | A gold line shows a missing line that must be put back.
+:: Lemma 2 (The flats of this network) | paper: proof of Lemma 3.1 | status: full
+? Look at what is missing | It is easier to describe the missing lines.
+Let $a_1,a_2,a_3$ be the numbers of missing lines on the three long ways. The set of the remaining lines is a flat in exactly two cases:
+? Two kinds of flats | Either all ways are broken, or at least one is whole.
+- (I) The single line is missing, and $a_1,a_2,a_3\geq1$. Then the rank is $r+2-(a_1+a_2+a_3)$.
+? All four ways are interrupted | The rest consists of loose pieces without a loop.
+- (II) The single line is there, and none of the numbers $a_1,a_2,a_3$ is equal to 1. Then the rank is $r$ minus the sum of $a_j-1$ over all broken ways.
+? One missing line alone is not allowed | One could go round the other way and find its two ends connected.
+::
+:: Proof | status: full
+? Are the two ends of a missing line connected? | If yes, the set is not a flat.
+Suppose all four ways are interrupted. The remaining lines contain no loop, and they contain no connection around any missing line, since each loop of the network uses two whole ways. So the set is a flat. Without loops the rank is the number of lines, $3t+1-(a_1+a_2+a_3+1)$, and this is $r+2-(a_1+a_2+a_3)$.
+? Case (I) | $3t=r+2$.
+Now suppose at least one way is whole. Then $A$ and $B$ are connected. If exactly one line is missing on some way, its ends are connected through $A$ and $B$, so the set is not a flat. The single line is a way of length 1: it cannot miss two lines, so it must be there. If a way misses $a_j\geq2$ lines, it falls into two end pieces, which belong to the piece of $A$ and $B$, and $a_j-1$ pieces in the middle. The ends of each missing line lie in different pieces. So we have a flat, and there are $\sum(a_j-1)$ additional pieces. Each of them lowers the rank by 1.
+? Case (II) | More pieces, smaller rank.
+::
+:: Corollary 3 (Four neighbouring numbers) | paper: proof of Lemma 3.1 | status: full
+? Near the upper end of the sequence | Only a few lines are missing there.
+Write $\tbinom tk$ for the number of ways to choose $k$ of $t$ lines. Then $W_{r-1}=t^3+3\tbinom t2$, $\;W_{r-2}=3t^2\tbinom t2+3\tbinom t3+3\tbinom t2^2$, and $W_{r-3}=3t^2\tbinom t3+3t\tbinom t2^2+3\tbinom t4+6\tbinom t3\tbinom t2+\tbinom t2^3$.
+? Polynomials in $t$ | Of degree 3, 4 and 6. This jump from 4 to 6 is the reason for everything.
+::
+:: Proof | status: full
+? List the possible missing numbers | First kind (I), then kind (II).
+For rank $r-1$ in case (I) we need $a_1+a_2+a_3=3$, so one missing line on each long way: $t^3$ choices. In case (II) one way misses two lines: $3\tbinom t2$ choices. For rank $r-2$ in case (I) the numbers are $2,1,1$ in some order. In case (II) one way misses three lines, or two ways miss two lines each. For rank $r-3$ in case (I) the numbers are $3,1,1$ or $2,2,1$ in some order. In case (II) they are $4$, or $3,2$, or $2,2,2$, with 0 for the other ways.
+? Multiply the choices | For example $3,2$ and $0$: six orders, and $\tbinom t3\tbinom t2$ choices each.
+::
+For large $t$ the middle number is too small: $W_{r-3}W_{r-1}$ grows like $t^9$, but $W_{r-2}^2$ only like $t^8$. For $t=26$ we get
+? Mason’s inequality fails | Our program confirms that 26 is the first such $t$ in this family.
+$$W_{75}\cdot W_{73}=18{,}551\cdot52{,}954{,}525\;>\;983{,}775^2=W_{74}^2.$$
+? The quotient is 1.015 | A small violation. For larger $t$ it becomes as large as you like.
+But this sequence still has only one peak: $W_{73}>W_{74}>W_{75}$. It falls, only not smoothly.
+? A dent on a slope | How can we turn it into a valley? Tilt the slope!
+!dent | The dent on the slope.
+? Choose $t$ | The quotient crosses 1 at $t=26$.
+
+# 3. Tilt the slope | Multiply by powers
+? A simple observation | It links the two kinds of sequences.
+Take a sequence of positive numbers and multiply the $i$th number by $c^i$. This tilts the picture. If $W_i^2\lt W_{i-1}W_{i+1}$, then there is a number $c$ with
+? Make both neighbours larger | $c$ must be larger than $\frac{W_i}{W_{i+1}}$ and smaller than $\frac{W_{i-1}}{W_i}$.
+$$c^{\,i-1}W_{i-1}>c^{\,i}W_i\lt c^{\,i+1}W_{i+1}.$$
+? A valley | The quotient condition says exactly that there is room for such a $c$.
+!tilt | Tilt until a valley appears.
+? Two controls | For $t=28$ the valley appears only between $c=57.5$ and $c=61.2$.
+So we need a construction that turns a matroid into another one whose numbers of flats are $c^iW_i$. There is one that does almost this, invented by Geoff Whittle in 1989 for another purpose.
+? Almost | There is a small extra term. We will see that it does no harm.
+
+# 4. The lift | Many copies of each vector
+? Work with remainders | Our vectors have entries $0,1,\dots,p-1$.
+Let $p$ be a prime number. We calculate with remainders modulo $p$. This is a number system in which one can add, subtract, multiply and divide, and in which linear algebra works as usual.
+? A finite number system | For $p=5$: $3+4=2$ and $2\cdot3=1$. Such systems are used in codes on phones, discs and in space travel.
+:: Lemma 4 (Networks as vectors) | paper: Section 3 | status: full
+? It works for each prime number | So we are free to choose $p$ later.
+Give each line of a network from point $a$ to point $b$ the vector with $1$ at place $a$, $-1$ at place $b$ and $0$ elsewhere. Then for each $p$ the flats of these vectors are the flats of the network, with the same ranks.
+? The famous matrix of a network | Kirchhoff used it for electric circuits.
+::
+:: Proof | status: full
+? What do the vectors of a connected piece span? | All vectors on this piece with sum 0.
+Along a path the vectors add up (with suitable signs) to the vector with 1 at the start and $-1$ at the end. So the vectors of a connected piece with $m$ points span all vectors on these points with entries that add up to 0. This space has dimension $m-1$. The vector of a line between two different pieces is not in the span of the given lines, because in each piece the entries would have to add up to 0. So a line lies in the span exactly if its ends are connected.
+? The same condition as for networks | And the rank is the number of points minus the number of pieces.
+::
+**The lift.** Let $V$ be a set of vectors, none of them 0 and none a multiple of another. Add one new coordinate in front. Take all vectors $(s,v)$ with $v$ in $V$ and $s=0,1,\dots,p-1$, and also the vector $(1,0,\dots,0)$, called the *apex*. This set $V'$ has $p\cdot|V|+1$ vectors, and its rank is larger by one.
+? A tower over each vector | And one point above everything.
+!lift | The lift and its two kinds of flats.
+? Step by step | With $p=3$. Vertical flats contain the apex, slanted ones do not.
+:: Theorem 5 (Counting after the lift) | paper: Lemma 4.1 | status: full
+? Bonin and Qin, 2001 | A clean formula.
+For $1\leq i\leq r$ we have $W'_i=p^{\,i}\,W_i+W_{i-1}$.
+? The tilt is $p^i$ | And the extra term $W_{i-1}$ is tiny in comparison.
+::
+:: Proof | status: full
+? With the apex or without it | Two kinds of flats.
+**With the apex.** If a flat contains the apex, then with $(s,v)$ it contains all $(s',v)$. So it consists of the apex and the full towers over a set $G$, and $G$ is a flat of $V$ of rank $i-1$. Conversely each flat $G$ of rank $i-1$ gives such a flat of rank $i$. That makes $W_{i-1}$ flats.
+? Vertical flats | The apex adds one dimension.
+**Without the apex.** Let $U$ be the span of the flat. Then $(1,0,\dots,0)$ is not in $U$. So for each vector $v$ there is at most one $s$ with $(s,v)$ in $U$: the difference of two of them would be a multiple of the apex. So the first coordinate is a function $s=g(v)$ on the projection of $U$, and this function is linear because $U$ is a subspace. The flat consists of the vectors $(g(v),v)$ with $v$ in a flat $G$ of $V$ of rank $i$. Conversely each flat $G$ of rank $i$ and each linear function $g$ on its span give such a flat. A linear function on a space of dimension $i$ can be chosen freely on a basis, so there are $p^i$ of them. That makes $p^iW_i$ flats.
+? Slanted flats | Like the graph of a linear function over $G$.
+::
+!sum | The formula at work.
+? Compare the two parts | Purple: $p^iW_i$. Gold: $W_{i-1}$.
+
+# 5. The counterexample | Exact numbers
+? Everything is ready | Choose $t=28$ and $p=59$.
+:: Theorem 6 (Divoux, Lowen and Wang) | paper: Theorem 1.2 | status: full
+? With our explicit example | It has 5,016 vectors with entries $0,\dots,58$ and rank 83.
+Rota’s conjecture is false. Let $V'$ be the lift with $p=59$ of the network with $t=28$. Then $W'_{79}>W'_{80}\lt W'_{81}$.
+? A real valley | Between two higher numbers, near the end of the sequence.
+::
+:: Proof | status: full
+? Insert into the formulas | No estimate is needed.
+The network has 85 lines and the rank $r=82$. By Corollary 3 we have
+? $\tbinom{28}2=378$, $\tbinom{28}3=3276$, $\tbinom{28}4=20475$ | Check the first one: $28^3+3\cdot378=21952+1134=23086$.
+$$W_{81}=23{,}086,\qquad W_{80}=1{,}327{,}536,\qquad W_{79}=81{,}208{,}953.$$
+? Falling, but unevenly | First by a factor of 61, then by a factor of 57.5.
+Theorem 5 gives the two differences:
+? Take out the common power | $59^{79}$ in the first line and $59^{80}$ in the second line.
+$$W'_{79}-W'_{80}=59^{79}\bigl(W_{79}-59\,W_{80}\bigr)+W_{78}-W_{79}=59^{79}\cdot2{,}884{,}329+W_{78}-W_{79},$$
+? The bracket | $59\cdot1{,}327{,}536=78{,}324{,}624$.
+$$W'_{81}-W'_{80}=59^{80}\bigl(59\,W_{81}-W_{80}\bigr)+W_{80}-W_{79}=59^{80}\cdot34{,}538+W_{80}-W_{79}.$$
+? The bracket | $59\cdot23{,}086=1{,}362{,}074$.
+Both are positive: the only negative term is $-W_{79}$, which is about $-81$ million, and the first terms have more than a hundred digits.
+? A valley of about 3 per cent | The three numbers are in the ratio $1.037:1:1.026$.
+::
+The numbers $W'_i$ themselves have up to about 150 digits. That explains why nobody found such an example by trying small cases.
+? 5,016 vectors in a space of dimension 83 | A computer can never list all flats. Only the formulas make it possible.
+Our program looked for more examples. In this family $t=28$ is the smallest possible value, and there $p=59$ and $p=61$ work. With four long ways instead of three, already $t=25$ and $p=31$ give a valley. That example has 3,132 vectors.
+? Our own search, with exact whole numbers | We do not know whether there are much smaller examples.
+
+# 6. The way of the paper | Without explicit numbers
+? Why there must be counterexamples | A general mechanism.
+The authors argue more generally. By Corollary 3 the quotient $W_{k-1}W_{k+1}/W_k^2$ with $k=r-2$ grows with $t$ beyond every bound. So choose $t$ such that it is larger than 4. Then $\frac{W_{k-1}}{W_k}$ is more than four times as large as $\frac{W_k}{W_{k+1}}$.
+? Room for a prime number | Between the two quotients there is a factor of 4.
+By a theorem of Chebyshev there is a prime number between $x$ and $2x$ for each $x>1$. So there is a prime $p$ between $\frac12\cdot\frac{W_{k-1}}{W_k}$ and $\frac{W_{k-1}}{W_k}$. Then $pW_k\lt W_{k-1}$ and $pW_{k+1}>2W_k$. With the lift for this $p$ one gets a valley at $k$, as in our example.
+? Bertrand’s postulate | This theorem is quoted in the paper and here. Our explicit example does not need it.
+So there are infinitely many counterexamples, and the valley can be made as deep as one likes.
+? How deep? | The ratio of the neighbours to the middle grows with $t$, if one also finds a prime number at the right place.
+
+# 7. What remains true | And what is still open
+? Half of the conjecture survives | And it is a deep theorem.
+:: Fact 7 (The first half rises) | paper: Introduction | status: quoted
+? Proved by Braden, Huh, Matherne, Proudfoot and Wang | For vectors already in 2017 by Huh and Wang.
+For every matroid of rank $r$ we have $W_0\leq W_1\leq\cdots\leq W_{\lfloor r/2\rfloor}$.
+? Our valley is far to the right | At rank 80 of 83. This fits.
+::
+:: Question 8 (Points, lines, planes) | paper: Introduction | status: open
+? Mason’s inequality for $i=2$ | The first interesting case.
+Is $W_2^2\geq W_1W_3$ for every matroid? In words: is the square of the number of lines at least the number of points times the number of planes?
+? Known in many cases | For networks (Stonesifer 1975), if no line has more than four points (Seymour 1982), and for rank 4 with at most eleven points.
+::
+**In your own words.** A conjecture can be true for all examples that one can write down, and still be false. The counterexample was found by combining two old ideas: a network that bends the sequence a little, and a lift that tilts it. In engineering, too, hidden weaknesses often appear only in the combination of two harmless parts.
+? Try it | Compute the lift of the complete network with four points for $p=2$: $W'_1=2\cdot6+1=13$ and $W'_2=4\cdot7+6=34$. What is $W'_3$? (Answer: $8\cdot1+7=15$.)
