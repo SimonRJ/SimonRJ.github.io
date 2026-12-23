@@ -13,6 +13,7 @@ The [research folders](research/README.md) give every problem its own working fo
 * [OPAC-038](problems/opac-038.html) includes the [archived paper](https://doi.org/10.5281/zenodo.25224583), slides, a character table, a silent film and Theorem A in Lean 4. The later narrated lecture has its own URL and discusses subsequent work beyond the 15 December archive.
 * [Stanley-22](problems/stanley-22.html) includes a colouring experiment, signed terms, a note, films and a Lean formalisation of the examples discovered by Prajapati and independently by Matherne and Morales. Claude rechecked it independently on 18 December 2026.
 * [Stanley-20](problems/stanley-20.html) includes a Lean formalisation of John Stembridge’s ten-element counterexample to the Neggers–Stanley conjecture. Petter Brändén found the first counterexamples. Claude wrote the formalisation.
+* [Stanley-05](problems/stanley-05.html) includes a Lean formalisation of Doolittle and Goeckner’s complex Ω₃, which is 2-fold acyclic but has no partition into rank-two Boolean intervals. Claude wrote the formalisation.
 
 ## External results from David Anderson’s project
 
