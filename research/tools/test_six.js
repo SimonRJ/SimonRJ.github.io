@@ -11,6 +11,8 @@ labs.forEach((lab,i)=>totals[i].forEach((expected,j)=>{
   if(i===3){
     const n=[4,6,8,12][j];
     const ids=model.cells.flat();
+    assert.match(model.draw(0)[0],/1 hat covers 8 of /);
+    assert.match(model.draw(1)[0],/2 hats cover 16 of /);
     assert(ids.every(t=>Number.isInteger(t)&&t>=0&&t<6*n*n));
     assert.equal(6*n*n-new Set(ids).size,[8,16,8,16][j]);
     for(const repeat of [true,false])for(const grid of [true,false]){

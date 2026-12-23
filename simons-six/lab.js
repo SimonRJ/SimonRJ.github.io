@@ -154,7 +154,8 @@ const Six = (() => {
         s+='<g transform="translate(38 54) scale(4 -4.6188)" stroke-linejoin="round">'+region(base.map(p=>kite(...p)),mint,true,teal)+'</g>';
         s+=label(53,93,'8 kites',16,teal)+label(385,220,gaps,26,full?red:teal)+label(385,246,'empty',15);
       }
-      const info=n+' × '+n+' hexagons. '+count+' hats cover '+8*count+' of '+N+' kites. '+gaps+' remain empty per repeat.';
+      const info=n+' × '+n+' hexagons. '+count+(count===1?' hat covers ':' hats cover ')+8*count+' of '+N+' kites. '+gaps+' remain empty per repeat.'+
+        (repeat?' The wallpaper repeats across both edges.':'')+(grid?' Kite outlines are visible.':'');
       const fact=full?['This is optimal. The eight empty kites have the area of one hat.','An exhaustive search ruled out 26 hats. Compare the larger 8 × 8 board.','This is optimal. Twice the side length of the 4 × 4 board, with the same eight empty kites.','This packing gives an upper bound of 16. Could 107 hats fit?'][m]:'The newest hat is gold. A tile that crosses an edge continues on the opposite edge.';
       return [svg(s,info).replace('<svg ','<svg xmlns:xlink="http://www.w3.org/1999/xlink" '),count+(count===1?' hat':' hats')+' · '+gaps+' of '+N+' kites empty',fact+(repeat?' Counts refer to one repeat.':'')];
     }};
@@ -232,7 +233,10 @@ if(typeof document!=='undefined'){
       }
       get('result').textContent=heading;
       get('caption').textContent=body;
-      slider.value=k;slider.setAttribute('aria-valuetext',(k+1)+' of '+model.n);
+      slider.value=k;
+      const placed=(k+1)+' of '+model.n;
+      if(model.cells)slider.setAttribute('aria-label','Hats placed');
+      slider.setAttribute('aria-valuetext',placed+(model.cells?' hats placed':''));
       get('counter').textContent=(k+1)+' / '+model.n;
     }
     function stop(){clearInterval(timer);timer=null;play.textContent='Play';get('feedback').setAttribute('aria-live','polite')}
