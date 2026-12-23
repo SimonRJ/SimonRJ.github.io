@@ -5167,7 +5167,7 @@ window.PROBLEMS = [
 "solved_by": null,
 "solved_year": null,
 "checked": true,
-"note": "Stated as Proposition 2 of Watts’s OPAC-038 preprint (Zenodo, 15 December 2026), where Lean 4 checks the case that gives 56% and the implication to 1 − 1/e, but not the statement itself for the full range of γ."
+"note": "Stated as Proposition 2 of Watts’s OPAC-038 preprint (Zenodo, 15 December 2026). Lean 4 checks a related family of rows that gives 56% and checks that the statement would give 1 − 1/e, but not the statement itself."
 },
 "slots": [
 {
@@ -5191,7 +5191,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Proposition 2, explained sentence by sentence",
-"href": "read/opac-038.html"
+"href": "read/opac-038.html#prop2"
 },
 {
 "title": "Checks for this site",
