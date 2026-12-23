@@ -10,6 +10,10 @@ for(const s of list){
  await new Promise(r=>f.onload=r);const v=f.contentWindow,d=f.contentDocument,errs=[];v.addEventListener('error',e=>errs.push(e.message));
  let ok=false;for(let i=0;i<120&&!ok;i++){await nap(250);ok=d.querySelector('#start')&&!d.querySelector('#start').disabled&&d.querySelector('#roadmap button')}
  await nap(1200);
+ if(q.get('front')){ // Front matter as the reader shows it, up to the abstract.
+  const T=d.querySelector('#transcript'),h=T?.querySelector('h1'),a=T?.querySelector('.ltx_authors'),clean=n=>{const c=n.cloneNode(true);c.querySelectorAll('.pic,svg').forEach(x=>x.remove());c.querySelectorAll('math,.katex').forEach(m=>m.replaceWith('$'));return c.outerHTML.replace(/ (?:tabindex|data-r|aria-[a-z]+|role|style|id|href)="[^"]*"/g,'')};
+  let out='',n=T?.firstElementChild;for(let i=0;n&&i<9&&!n.matches('.ltx_abstract,.abstract');i++,n=n.nextElementSibling)out+=clean(n).slice(0,3500)+'\n';
+  o.textContent+='\n=== '+s+'\n'+out;f.remove();continue}
  if(dump){ // Outline of a paper: its headings, statements, start of each proof and numbered formulas, for writing notes.
   const tx=(n,k)=>{const c=n.cloneNode(true);c.querySelectorAll('.pic,.ltx_note').forEach(x=>x.remove());c.querySelectorAll('math').forEach(m=>m.replaceWith('$'+(m.getAttribute('alttext')||m.textContent).replace(/\\displaystyle|\\left|\\right|\\operatorname/g,'')+'$'));return c.textContent.replace(/\s+/g,' ').trim().slice(0,k)};
   let out='';for(const n of d.querySelectorAll('#transcript h2,#transcript h3,.ltx_title_abstract,.ltx_theorem,.ltx_proof,table.ltx_eqn_table')){
