@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-25 · Log-concavity for graphs and matroids · Combinatorics Library</title>
+<meta name="description" content="Solved · Real zeros &amp; total positivity. All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-25.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-25 · Log-concavity for graphs and matroids · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-25.html">
+<meta property="og:description" content="Solved · Real zeros &amp; total positivity. All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-25 · Log-concavity for graphs and matroids · Combinatorics Library", "url": "https://simonrj.github.io/problems/stanley-25.html", "description": "Solved · Real zeros & total positivity. All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=8f13c685eb13">
+<script src="/assets/library-nav.js?v=aec0d714af25" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=3e4ac74aa3e0" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=6d167716fff9" defer></script>
+<script src="/assets/workspace.js?v=ec534e36e9ef" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>Stanley-25 · Log-concavity for graphs and matroids</h1>
+<p>Solved · Lean 4 — No project listed · Article + preprint</p>
+<p>Posed by Read, Rota, Welsh and Mason (1968)</p>
+<p>Result by Adiprasito, Huh and Katz; Divoux, Lowen and Wang (2026)</p>
+<p>Historical attribution or date awaits confirmation.</p>
+<p>All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2>Question</h2>
+<p>A sequence $a_0,\dots,a_m$ of nonnegative numbers is unimodal if $a_0\le\cdots\le a_j\ge\cdots\ge a_m$ for some $j$, and log-concave if $a_i^2\ge a_{i-1}a_{i+1}$ for $0&lt;i&lt;m$.</p>
+<p>For a matroid $M$ on $E$ with rank function $r$, the characteristic polynomial is $\chi_M(t)=\sum_{A\subseteq E}(-1)^{|A|}t^{r(E)-r(A)}$; for the cycle matroid of a graph $G$ with $c$ components, $\chi_G(t)=t^{c}\chi_M(t)$ is the chromatic polynomial.</p>
+<p>$I_i$ is the number of $i$-element independent sets of $M$ (for a graph: $i$-edge spanning forests), and $W_i$ is the number of elements of rank $i$ in a geometric lattice (flats of rank $i$).</p>
+<p>Problem. Are the following sequences unimodal, or even log-concave? (a) The absolute values of the coefficients of the chromatic polynomial of a graph, or more generally of $\chi_M(t)$ for a matroid $M$. (b) The number of $i$-edge spanning forests of a graph, or more generally the numbers $I_i$ of $i$-element independent sets of a matroid. (c) The numbers $W_i$ of elements of rank $i$ in a geometric lattice.</p>
+<h2>Result</h2>
+<p>Theorem (Adiprasito–Huh–Katz). For every matroid $M$: (a) the absolute values of the coefficients of $\chi_M(t)$ form a log-concave sequence (the Heron–Rota–Welsh conjecture), and in particular so do those of the chromatic polynomial of any graph; (b) the numbers $I_i$ of $i$-element independent sets form a log-concave sequence (the $f$-vector of the independence complex is log-concave). Counterexample (Divoux–Lowen–Wang). (c) There are matroids whose numbers $W_i$ of flats of rank $i$ do not form a unimodal sequence, disproving Rota&#x27;s 1970 unimodality conjecture.</p>
+<p>The flats counterexample (c) is an unrefereed 2026 preprint.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1016/S0021-9800(68)80087-0">R. C. Read, An introduction to chromatic polynomials, J. Combin. Theory 4 (1968), 52–71.</a></p>
+<p><a href="https://doi.org/10.4007/annals.2018.188.2.1">K. Adiprasito, J. Huh and E. Katz, Hodge theory for combinatorial geometries, Ann. of Math. (2) 188 (2018), 381–452. arXiv:1511.02888.</a></p>
+<p><a href="https://arxiv.org/abs/2607.22515">A. Divoux, C. Lowen and S. Wang, Matroid flat counts are not unimodal, preprint (2026). arXiv:2607.22515.</a></p>
+<p><a href="https://arxiv.org/abs/1511.02888">Results on coefficients, independent sets and flats</a> · Adiprasito, Huh and Katz (2018) · Divoux, Lowen and Wang (2026)</p>
+<p><a href="/problems/videos/stanley-25-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/stanley-25-solution.mp4">Solution video</a></p>
+</article></main>
+</div>
+</body></html>

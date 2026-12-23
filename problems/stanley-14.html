@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-14 · LLT polynomials: symmetry and Schur positivity · Combinatorics Library</title>
+<meta name="description" content="Solved · Representations &amp; symmetric functions. Assaf gave a combinatorial proof of LLT symmetry (2010); Haglund, Haiman and Loehr had earlier used the symmetry. Grojnowski and Haiman proved Schur positivity for all LLT polynomials (unpublished, 2006/07).">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-14.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-14 · LLT polynomials: symmetry and Schur positivity · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-14.html">
+<meta property="og:description" content="Solved · Representations &amp; symmetric functions. Assaf gave a combinatorial proof of LLT symmetry (2010); Haglund, Haiman and Loehr had earlier used the symmetry. Grojnowski and Haiman proved Schur positivity for all LLT polynomials (unpublished, 2006/07).">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-14 · LLT polynomials: symmetry and Schur positivity · Combinatorics Library", "url": "https://simonrj.github.io/problems/stanley-14.html", "description": "Solved · Representations & symmetric functions. Assaf gave a combinatorial proof of LLT symmetry (2010); Haglund, Haiman and Loehr had earlier used the symmetry. Grojnowski and Haiman proved Schur positivity for all LLT polynomials (unpublished, 2006/07).", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=8f13c685eb13">
+<script src="/assets/library-nav.js?v=aec0d714af25" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=3e4ac74aa3e0" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=6d167716fff9" defer></script>
+<script src="/assets/workspace.js?v=ec534e36e9ef" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>Stanley-14 · LLT polynomials: symmetry and Schur positivity</h1>
+<p>Solved · Lean 4 — No project listed · Preprint</p>
+<p>Posed by Lascoux, Leclerc and Thibon (1997)</p>
+<p>Result by Grojnowski and Haiman (2007)</p>
+<p>Assaf gave a combinatorial proof of LLT symmetry (2010); Haglund, Haiman and Loehr had earlier used the symmetry. Grojnowski and Haiman proved Schur positivity for all LLT polynomials (unpublished, 2006/07).</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2>Question</h2>
+<p>A $k$-ribbon is a connected skew shape of $k$ cells containing no $2\times2$ square. A ($k$-)ribbon tableau $T$ of shape $\lambda/\mu$ is a tiling of $\lambda/\mu$ by $k$-ribbons, each labelled by a positive integer, so that the ribbons with label $\le i$ cover a shape $\lambda^{(i)}/\mu$ for each $i$ and each $\lambda^{(i)}/\lambda^{(i-1)}$ is a horizontal ribbon strip; $x^T=\prod_i x_i^{\#\{\text{ribbons labelled } i\}}$.</p>
+<p>The spin of a ribbon $R$ is $(h(R)-1)/2$, where $h(R)$ is its number of rows, and $\operatorname{spin}(T)=\sum_R(h(R)-1)/2$.</p>
+<p>The ribbon (LLT) polynomial is $H^{(k)}_{\lambda/\mu}(x;q)=\sum_T q^{\operatorname{spin}(T)}x^T$, summed over $k$-ribbon tableaux of shape $\lambda/\mu$.</p>
+<p>Problem. (a) Give a combinatorial proof that $H^{(k)}_{\lambda/\mu}(x;q)$ is a symmetric function of $x$. (b) When $H^{(k)}_{\lambda/\mu}(x;q)$ is expanded in Schur functions, are the coefficients polynomials in $q$ (up to the overall power of $q$ fixed by the spin normalisation) with nonnegative integer coefficients?</p>
+<h2>Result</h2>
+<p>$G^{(k)}_{\mu/\nu}(x;u)$ denotes the paper&#x27;s combinatorial LLT polynomial (Definition 6.6), the spin-weighted generating function of semistandard $k$-ribbon tableaux of shape $\mu/\nu$, and $q=u^2$.</p>
+<p>Theorem. Let $m=\min_{T}\operatorname{spin}(T)$ over semistandard $k$-ribbon tableaux $T$ of shape $\mu/\nu$. Then $u^{-m}G^{(k)}_{\mu/\nu}(x;u)=\sum_\lambda g^{\lambda,k}_{\mu/\nu}(q)\,s_\lambda(x)$, where each $g^{\lambda,k}_{\mu/\nu}(q)$ is a polynomial in $q$ with nonnegative coefficients. This follows from a positivity theorem for affine Hecke algebras (Theorem 5.9). Part (a), a combinatorial proof of symmetry, was given separately by Assaf (2010).</p>
+<p>The Grojnowski–Haiman paper is an unpublished preprint; Assaf&#x27;s symmetry proof was not read here.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1063/1.531807">A. Lascoux, B. Leclerc and J.-Y. Thibon, Ribbon tableaux, Hall–Littlewood functions, quantum affine algebras, and unipotent varieties, J. Math. Phys. 38 (1997), 1041–1068.</a></p>
+<p><a href="https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf">I. Grojnowski and M. Haiman, Affine Hecke algebras and positivity of LLT and Macdonald polynomials, preprint (2007).</a></p>
+<p><a href="https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf">Solution by Grojnowski and Haiman</a> · Preprint · 2007</p>
+<p><a href="/problems/videos/stanley-14-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/stanley-14-solution.mp4">Solution video</a></p>
+</article></main>
+</div>
+</body></html>

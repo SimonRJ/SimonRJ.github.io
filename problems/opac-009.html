@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-009 · The Schur cone: are nested collections extreme? · Combinatorics Library</title>
+<meta name="description" content="Solved · Symmetric functions. The manuscript from David Anderson’s project characterises extreme rays by nesting in the two-row Schur cone, including repeated parts and factors. The OPAC moderator described the result as a possible…">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-009.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-009 · The Schur cone: are nested collections extreme? · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/opac-009.html">
+<meta property="og:description" content="Solved · Symmetric functions. The manuscript from David Anderson’s project characterises extreme rays by nesting in the two-row Schur cone, including repeated parts and factors. The OPAC moderator described the result as a possible…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-009 · The Schur cone: are nested collections extreme? · Combinatorics Library", "url": "https://simonrj.github.io/problems/opac-009.html", "description": "Solved · Symmetric functions. The manuscript from David Anderson’s project characterises extreme rays by nesting in the two-row Schur cone, including repeated parts and factors. The OPAC moderator described the result as a possible…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=8f13c685eb13">
+<script src="/assets/library-nav.js?v=aec0d714af25" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=3e4ac74aa3e0" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=6d167716fff9" defer></script>
+<script src="/assets/workspace.js?v=ec534e36e9ef" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>OPAC-009 · The Schur cone: are nested collections extreme?</h1>
+<p>Solved · Lean 4 — Complete · Manuscript</p>
+<p>Posed by Dennis White (2009)</p>
+<p>Result by David Anderson’s project (2026)</p>
+<p>The manuscript from David Anderson’s project characterises extreme rays by nesting in the two-row Schur cone, including repeated parts and factors. The OPAC moderator described the result as a possible resolution. This catalogue records it as solved on the strength of the manuscript and accompanying formalisation.</p>
+<p>Catalogue review · 2026-12-19</p>
+<h2>Question</h2>
+<p>$P_2$ is the set of partitions with at most two parts. For a finite multiset $A=\{\alpha^1,\alpha^2,\dots\}\subset P_2$ with $\sum_i|\alpha^i|=N$, put $s_A=\prod_i s_{\alpha^i}$. The cone $C_N^2$ is the set of nonnegative linear combinations of all such $s_A$; $s_A$ is extreme if it is not a nonnegative linear combination of the other generators $s_B$.</p>
+<p>A pair $\lambda,\mu\in P_2$ is interlaced if, after possibly swapping them, (i) $\lambda=(\lambda_1,\lambda_2)$, $\mu=(\mu_1,\mu_2)$ with $\lambda_2,\mu_2&gt;0$ and $\lambda_1&gt;\mu_1\ge\lambda_2&gt;\mu_2$; or (ii) $\lambda=(\lambda_1,\lambda_2)$ with $\lambda_1&gt;\lambda_2&gt;0$, $\mu=(\mu_1)$ and $\lambda_1\ge\mu_1\ge\lambda_2$; or (iii) $\lambda=(\lambda_1)$ and $\mu=(\mu_1)$ both have one part. Otherwise the pair is nested, and $A$ is nested if every pair of its members is nested.</p>
+<p>White&#x27;s theorems: if $A$ is not nested then $s_A$ is not extreme; if $A$ is nested and all parts of the members of $A$ are distinct, then $s_A$ is extreme.</p>
+<p>Conjecture. If $A\subset P_2$ is nested, then $s_A$ is extreme in $C_N^2$ (with no assumption that the parts are distinct).</p>
+<h2>Result</h2>
+<p>Theorem. For every $N\ge1$ and every finite multiset $A$ of nonempty partitions with at most two parts and total size $N$, the product $s_A$ spans an extreme ray of $C_N^2$ if and only if $A$ is nested. Repeated members are counted with multiplicity; in particular a pair $(p,p)$ interlaces with nothing, and a nested multiset has at most one one-part member.</p>
+<p>Unrefereed manuscript whose listed authors are AI systems, directed by D. E. Anderson; it has not been peer reviewed.</p>
+<h2>References and resources</h2>
+<p><a href="https://arxiv.org/abs/0903.2831">D. E. White, The Schur cone and the cone of log concavity, preprint (2009). arXiv:0903.2831.</a></p>
+<p><a href="https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf">Extreme rays of the cone of log-concavity, unrefereed AI-generated manuscript from David Anderson’s project (9 September 2026), GitHub repository pseudoeffective/opac009. https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf</a></p>
+<p><a href="/lean/#opac-009">White’s two-row conjecture in Lean 4</a> · 12 Lean files · Complete</p>
+<p><a href="https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf">Solution by David Anderson’s project</a> · GitHub manuscript · 2026</p>
+<p><a href="/problems/videos/opac-009-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/opac-009-solution.mp4">Solution video</a></p>
+</article></main>
+</div>
+</body></html>

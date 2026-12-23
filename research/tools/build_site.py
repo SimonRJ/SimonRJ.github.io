@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build assets/problems.js, the data behind the home page.
+"""Build the library, individual pages, catalogue and sitemap.
 
 Reads problems/register.csv (status, titles, topics), problems/history.json
 (who posed and who solved each problem), problems/materials.json (the Lean proof
@@ -11,7 +11,9 @@ picked up automatically. Run it after editing any of them:
 
     python3 research/tools/build_site.py
 """
+import argparse
 import csv
+import library_pages
 import json
 from pathlib import Path
 
@@ -44,6 +46,14 @@ def slot(kind, data, default):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--reuse-media', action='store_true', help='Sparse checkout only: preserve media links from the last complete build')
+    sparse = parser.parse_args().reuse_media
+    def load_js(path):
+        return {r["id"]:r for r in json.loads(path.read_text(encoding="utf-8").split(" = ",1)[1].strip().rstrip(";"))}
+    previous = load_js(OUT) if sparse else {}
+    projects = load_js(ROOT / "assets/lean/catalog.js")
+    pub = json.loads((ROOT/"problems/publication.json").read_text(encoding="utf-8"))
     rows = list(csv.DictReader(REGISTER.open(encoding="utf-8")))
     history = json.loads(HISTORY.read_text(encoding="utf-8"))
     materials = json.loads(MATERIALS.read_text(encoding="utf-8"))
@@ -53,7 +63,7 @@ def main():
     for row in rows:
         pid = row["Problem"]
         key, label = STATUS[row["Mathematical status"]]
-        page = "#" + pid.lower()
+        page = "/problems/" + pid.lower() + ".html"
         m = materials.get(pid, {})
         solved = key not in ("open", "partial")
         slots = [
@@ -64,10 +74,7 @@ def main():
                 "title": "No solution yet", "meta": "This slot fills in when someone solves it",
                 "href": "", "state": "none"}),
         ]
-        if row["Lean 4 status in this project"] != "Planned" and not m.get("lean"):
-            # A Lean project recorded in the register but not yet in materials.json.
-            slots[0] = slot("lean", {"title": "Lean 4 formalisation", "meta": row["Lean 4 status in this project"],
-                                     "href": row["Proof repository"], "state": "available"}, {})
+        supplement = row["Proof repository"] if row["Lean 4 status in this project"] == "External source linked with the paper" else ""
         if solved and not m.get("paper"):
             raise SystemExit(pid + " is marked solved but has no paper in problems/materials.json")
         # The research area shows only what exists: a Lean proof and a solution paper.
@@ -78,6 +85,20 @@ def main():
             slots.append(slot("explained", m.get("explained"), {
                 "title": "Explained paper coming", "meta": "A click-along reading of the solution paper, with every step explained",
                 "href": "", "state": "planned"}))
+        project = projects.get(pid)
+        shared = pid == 'Other-04'
+        coverage = "conditional" if shared else project["status"] if project else "none"
+        lean = next((s for s in slots if s["kind"] == "lean"), None)
+        if bool(lean) != (coverage != "none"):
+            raise SystemExit(pid+" has conflicting Lean records")
+        if shared:
+            lean["href"] = "lean/#opac-038/Proof/AllParameters.lean:L28"
+        elif project and coverage != "external":
+            lean["meta"] = str(project["fileCount"]) + " Lean files · " + library_pages.LEAN[coverage]
+            if project["fileCount"] == 1:
+                lean["meta"] = lean["meta"].replace("1 Lean files", "1 Lean file")
+            if project.get("dependsOn"):
+                lean["meta"] += " · Uses " + project["dependsOn"]
         cite = citations[pid]
         if solved and not cite.get("solution"):
             raise SystemExit(pid + " is marked solved but has no solution citation in problems/citations.json")
@@ -92,6 +113,10 @@ def main():
             if (VIDEOS / (name + ".mp4")).exists():
                 videos[kind] = {"src": "problems/videos/" + name + ".mp4",
                                 "poster": "problems/videos/" + name + ".jpg"}
+        if sparse:
+            videos = previous[pid]["videos"]
+        elif not videos.get("problem"):
+            raise SystemExit("No question film for "+pid+". In a sparse checkout use --reuse-media.")
         problems.append({
             "id": pid,
             "set": "opac" if pid.startswith("OPAC") else "stanley" if pid.startswith("Stanley") else "other",
@@ -102,9 +127,12 @@ def main():
             "label": label,
             "explain": row["Status explanation"],
             "reviewed": row["Review date"],
-            # A conditional formalisation gets its Lean tile but not the "Lean 4 proof" badge.
-            "lean": row["Lean 4 status in this project"] != "Planned"
-                    and "conditional" not in row["Lean 4 status in this project"].lower(),
+            "lean": coverage == "full",
+            "leanStatus": coverage,
+            "leanLabel": "External files" if supplement else library_pages.LEAN[coverage],
+            "leanSupplement": supplement,
+            "publication": pub[pid],
+            "sources": [u.strip() for u in row['Status sources'].split('|') if u.strip().startswith('https://')],
             "page": page,
             "original": row["Original question"],
             "history": h,
@@ -116,10 +144,13 @@ def main():
                 "solutions": [cite[k] for k in ("solution", "solution2") if cite.get(k)],
             },
         })
+    if set(pub) != {p["id"] for p in problems}:
+        raise SystemExit("Missing or unknown publication records")
     OUT.write_text(
         "// Generated by research/tools/build_site.py. Edit the register, history or materials and rerun.\n"
         "window.PROBLEMS = " + json.dumps(problems, ensure_ascii=False, indent=0) + ";\n",
         encoding="utf-8")
+    library_pages.build(problems)
     print("Wrote", OUT.relative_to(ROOT), "with", len(problems), "problems")
 
 

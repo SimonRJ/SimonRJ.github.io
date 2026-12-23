@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-02 · Toric h-vectors of all polytopes · Combinatorics Library</title>
+<meta name="description" content="Solved · Face numbers. Karu proved the required inequalities for all convex polytopes, including those with no rational realisation. Stanley’s broader question for Gorenstein* lattices remains open, so “solved” here is for polytopes.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-02.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-02 · Toric h-vectors of all polytopes · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-02.html">
+<meta property="og:description" content="Solved · Face numbers. Karu proved the required inequalities for all convex polytopes, including those with no rational realisation. Stanley’s broader question for Gorenstein* lattices remains open, so “solved” here is for polytopes.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-02 · Toric h-vectors of all polytopes · Combinatorics Library", "url": "https://simonrj.github.io/problems/stanley-02.html", "description": "Solved · Face numbers. Karu proved the required inequalities for all convex polytopes, including those with no rational realisation. Stanley’s broader question for Gorenstein* lattices remains open, so “solved” here is for polytopes.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=8f13c685eb13">
+<script src="/assets/library-nav.js?v=aec0d714af25" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=3e4ac74aa3e0" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=6d167716fff9" defer></script>
+<script src="/assets/workspace.js?v=ec534e36e9ef" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>Stanley-02 · Toric h-vectors of all polytopes</h1>
+<p>Solved · Lean 4 — No project listed · Journal article</p>
+<p>Posed by Richard Stanley (1987)</p>
+<p>Result by Kalle Karu (2001)</p>
+<p>Karu proved the required inequalities for all convex polytopes, including those with no rational realisation. Stanley’s broader question for Gorenstein* lattices remains open, so “solved” here is for polytopes.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2>Question</h2>
+<p>Let $\hat P$ be an Eulerian poset of rank $d+1$ (e.g. the face lattice of a $d$-polytope) with rank function $\rho$. Define polynomials recursively by $f([\hat0,\hat0],x)=g([\hat0,\hat0],x)=1$ and $f(\hat P,x)=\sum_{\hat0\le t&lt;\hat1}g([\hat0,t],x)\,(x-1)^{d-\rho(t)}$.</p>
+<p>Writing $f(\hat P,x)=\sum_{i=0}^d h_i x^{d-i}$, set $g(\hat P,x)=h_0+(h_1-h_0)x+\cdots+(h_m-h_{m-1})x^m$ with $m=\lfloor d/2\rfloor$; $(h_0,\dots,h_d)$ is the toric $h$-vector, with $h_i=h_{d-i}$.</p>
+<p>For rational polytopes $h_i=\dim IH^{2i}(X_P;\mathbb R)$ for the toric variety $X_P$; for simplicial polytopes it is the usual $h$-vector. A Gorenstein* lattice is one whose order complex with $\hat0,\hat1$ removed is Gorenstein*.</p>
+<p>Problem 2. Let $P$ be an arbitrary convex $d$-polytope, or more generally let $L$ be a Gorenstein* lattice (of rank $d+1$). Does the toric $h$-vector $(h_0,\dots,h_d)$ of $P$ (or $L$) satisfy $h_0\le h_1\le\cdots\le h_{\lfloor d/2\rfloor}$, or at least $h_i\ge0$ for all $i$?</p>
+<h2>Result</h2>
+<p>Theorem. Let $\Sigma$ be a projective fan of dimension $n$ and let $l$ be a conewise linear strictly convex function on $\Sigma$. Then the combinatorial intersection cohomology of $\Sigma$ satisfies the Hard Lefschetz theorem with respect to multiplication by $l$. Consequently, for every convex $d$-polytope $P$, rational or not, the toric $h$-vector satisfies $h_0\le h_1\le\cdots\le h_{\lfloor d/2\rfloor}$, and in particular $h_i\ge0$ for all $i$.</p>
+<p>The polytope inequalities are the standard consequence of Theorem 0.1; the question for Gorenstein* lattices remains open.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.2969/aspm/01110187">R. P. Stanley, Generalized h-vectors, intersection cohomology of toric varieties, and related results, in Commutative Algebra and Combinatorics, Adv. Stud. Pure Math. 11 (1987), 187–213.</a></p>
+<p><a href="https://doi.org/10.1007/s00222-004-0358-3">K. Karu, Hard Lefschetz theorem for nonrational polytopes, Invent. Math. 157 (2004), 419–447. arXiv:math/0112087.</a></p>
+<p><a href="https://arxiv.org/abs/math/0112087">Solution by Karu</a> · Inventiones Mathematicae 157 (2004), 419–447</p>
+<p><a href="/problems/videos/stanley-02-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/stanley-02-solution.mp4">Solution video</a></p>
+</article></main>
+</div>
+</body></html>

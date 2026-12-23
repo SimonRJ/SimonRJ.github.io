@@ -230,6 +230,7 @@
     if (this.o.embed) h.classList.add('lv-embed');
     // editor
     this.tabName = el('span', { class: 'lv-tab' });
+    this.source = el('a', { class: 'lv-source', text: 'Source ↗', target: '_blank', rel: 'noopener', hidden: true });
     this.stepLabel = el('span', { class: 'lv-steplabel', 'aria-live': 'polite' });
     this.btnPrev = el('button', { type: 'button', class: 'lv-btn', 'aria-label': 'Previous step', onclick: function () { self.go(self.step - 1); } }, [el('span', { 'aria-hidden': 'true', text: '‹' })]);
     this.btnPlay = el('button', { type: 'button', class: 'lv-btn lv-play', onclick: function () { self.toggle(); } });
@@ -243,7 +244,7 @@
     this.fromTop = el('button', { type: 'button', class: 'lv-fromtop', onclick: function () { self.overlay.hidden = true; self.lineEls.forEach(function (d) { d.classList.add('pending'); }); self.revealed = -1; self.select(0, true, true); self.play(); } }, ['or start from line 1']);
     this.overlay = el('div', { class: 'lv-overlay' }, [this.startBtn, this.fromTop]);
     var editor = el('div', { class: 'lv-editor' }, [
-      el('div', { class: 'lv-chrome' }, [el('span', { class: 'lv-dots', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]), this.tabName]),
+      el('div', { class: 'lv-chrome' }, [el('span', { class: 'lv-dots', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]), this.tabName, this.source]),
       el('div', { class: 'lv-controls' }, [this.btnPrev, this.btnPlay, this.btnNext, this.stepLabel, el('span', { class: 'lv-grow' }), this.btnSpeed, this.btnAll]),
       this.bar,
       el('div', { class: 'lv-codewrap' }, [this.codeBox, this.overlay])
@@ -266,6 +267,7 @@
     this.work = el('div', { class: 'lv-work' }, [editor, explain]);
     h.appendChild(this.work);
     this.setPlayLabel(false);
+    this.enableControls(false);
     this.codeBox.addEventListener('click', function (ev) {
       var tok = ev.target.closest('[data-w]');
       if (tok) self.showWord(tok.getAttribute('data-w'));
@@ -280,9 +282,12 @@
       if (ev.key === 'ArrowLeft') { self.go(self.step - 1); ev.preventDefault(); }
     });
   };
+  Viewer.prototype.enableControls = function (enabled) {
+    [this.btnPrev, this.btnPlay, this.btnNext, this.btnAll, this.jump].forEach(function (b) { b.disabled = !enabled; });
+  };
   Viewer.prototype.setPlayLabel = function (on) {
     this.btnPlay.textContent = on ? '❚❚ Pause' : (this.done ? '↻ Replay' : '▶ Play');
-    this.btnPlay.setAttribute('aria-label', on ? 'Pause' : 'Play');
+    this.btnPlay.setAttribute('aria-label', on ? 'Pause' : this.done ? 'Replay' : 'Play');
   };
 
   // Load a file of a project. proj is a catalog entry; path a file path.
@@ -290,17 +295,32 @@
     var self = this;
     this.stop();
     this.proj = proj; this.path = path;
+    var request = this.request = {};
+    this.steps = null;
+    this.done = false;
+    this.setPlayLabel(false);
+    this.enableControls(false);
+    this.source.hidden = true;
+    this.stepLabel.textContent = '';
+    this.bar.firstChild.style.width = '0%';
+    this.jump.textContent = '';
+    this.exTitle.textContent = '';
+    this.exMeta.textContent = '';
+    this.exText.textContent = '';
+    this.words.textContent = '';
+    this.exDoc.hidden = this.goalBox.hidden = this.tapped.hidden = true;
     this.tabName.textContent = path.split('/').pop();
     this.tabName.title = path;
     this.codeBox.textContent = '';
     this.codeBox.appendChild(el('p', { class: 'lv-loading', text: 'Loading ' + path + '…' }));
     this.overlay.hidden = true;
-    var url = this.root + proj.base + path;
+    var url = this.root + proj.base + path + '?v=' + proj.commit.slice(0, 12);
     var goalsP = proj.goals ? getJSON(this.assets + 'goals/' + proj.goals + '.json').catch(function () { return null; }) : Promise.resolve(null);
     return Promise.all([getText(url), goalsP]).then(function (r) {
-      if (self.path !== path) return;
+      if (self.request !== request) return;
       self.load(r[0], r[1] && r[1].files ? r[1].files[path] : null, focusLine);
     }, function () {
+      if (self.request !== request) return;
       self.codeBox.textContent = '';
       self.codeBox.appendChild(el('p', { class: 'lv-loading' }, ['This file could not be loaded. ', el('a', { href: proj.browse + '/' + path, target: '_blank', rel: 'noopener', text: 'Open it on GitHub' }), '.']));
     });
@@ -345,9 +365,14 @@
     } else if (focusLine != null) {
       for (var s = 0; s < this.steps.length; s++) if (focusLine >= this.steps[s].a && focusLine <= this.steps[s].b) { target = s; break; }
     }
+    if (!this.steps.length) {
+      this.codeBox.textContent = 'This file contains no proof steps.';
+      return;
+    }
+    this.enableControls(true);
     this.target = target;
     this.overlay.hidden = false;
-    this.startBtn.lastChild.textContent = target ? 'Watch the main theorem being built' : 'Watch it being built';
+    this.startBtn.lastChild.textContent = target ? 'Play from this theorem' : 'Play from the start';
     this.fromTop.hidden = !target;
     this.noGoalNoted = false;
     this.select(target, true, true);
@@ -429,6 +454,11 @@
     this.updateBar();
   };
   Viewer.prototype.explain = function (s, instant) {
+    if (this.proj.browse && this.path !== 'README.md') {
+      this.source.href = this.proj.browse.replace('/tree/', '/blob/') + '/' + this.path + '#L' + (s.a + 1) + (s.a === s.b ? '' : '-L' + (s.b + 1));
+      this.source.title = 'Open this step on GitHub at revision ' + this.proj.commit.slice(0, 9);
+      this.source.hidden = false;
+    }
     this.exMeta.textContent = 'Step ' + (this.step + 1) + ' of ' + this.steps.length + ' · ' + (s.a === s.b ? 'line ' + (s.a + 1) : 'lines ' + (s.a + 1) + '–' + (s.b + 1));
     this.exTitle.textContent = s.title;
     this.exText.innerHTML = s.text;
@@ -569,6 +599,8 @@
       chars.forEach(function (c) { c.node.textContent = c.text; });
       if (caret.parentNode) caret.parentNode.removeChild(caret);
     }
+    // If interrupted, restore the text before the same line can be read again.
+    this.restoreLine = finishLine;
     var id = this.typingId = {};
     this.raf = requestAnimationFrame(frame);
   };
@@ -605,11 +637,12 @@
     clearTimeout(this.timer);
     this.typingId = null;
     if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.restoreLine) { this.restoreLine(); this.restoreLine = null; }
     this.setPlayLabel(false);
   };
   Viewer.prototype.toggle = function () { if (this.playing) this.stop(); else this.play(); };
   Viewer.prototype.go = function (i) {
-    if (!this.steps) return;
+    if (!this.steps || !this.steps.length) return;
     this.stop();
     this.overlay.hidden = true;
     this.done = false;
@@ -623,9 +656,11 @@
     } else this.select(i, true);
   };
   Viewer.prototype.showAll = function () {
+    if (!this.steps || !this.steps.length) return;
     this.stop();
     this.overlay.hidden = true;
     this.revealTo(this.steps.length - 1);
+    this.scrollToLine(this.steps[this.step].a, true);
     this.lineEls.forEach(function (d) { d.classList.remove('pending'); });
     if (this.afterEl) this.afterEl.classList.remove('waiting');
     this.btnNext.disabled = this.step === this.steps.length - 1;

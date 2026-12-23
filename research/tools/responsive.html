@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive layout check · Combinatorics Library</title>
+<style>
+* { box-sizing: border-box }
+body { font: 15px/1.5 system-ui,sans-serif; color: #17283c; background: #f5f6f5; margin: 0; }
+main { display: flex; align-items: flex-start; gap: 24px; padding: 16px; }
+aside { flex: 0 0 272px; position: sticky; top: 16px }
+h1 { margin: 0 0 8px; font-size: 21px }
+label,output,summary { display: block; font-weight: 600; margin-top: 12px }
+select,button { width: 100%; font: inherit; border-radius: 6px; border: 1px solid #8e9d9f; padding: 8px; cursor: pointer; color: inherit; background: #fff; margin-top: 4px }
+button { background:#086659; color: white; border-color: transparent; font-weight: 600; margin-top: 12px }
+button:disabled,select:disabled { opacity: .65; cursor: wait }
+iframe { flex: none; border: 0; outline: 1px solid #c1cbc9; background: white }
+output { color: #086659; white-space: pre-line; overflow-wrap: anywhere }
+.fail,li { color: #95391f }
+ul { overflow-wrap: anywhere; padding-left: 20px; max-height: 32vh; overflow: auto; font-size: 13px }
+@media(max-width:690px) { main { flex-direction: column } aside { flex: auto; position: static; width: min(100%, 390px) } }
+</style>
+<script src="/assets/problems.js"></script>
+</head>
+<body>
+<main>
+<aside>
+  <h1>Responsive layout check</h1>
+  <label for="route">Library page</label>
+  <select id="route">
+    <option value="/">Overview</option>
+    <option value="/problems/">Problem catalogue</option>
+    <option value="/problems/opac-001.html">Open problem</option>
+    <option value="/problems/opac-038.html">Disproof</option>
+    <option value="/problems/other-02.html">Conditional proof</option>
+    <option value="/#guide">Guide</option>
+    <option value="/lean/">Lean projects</option>
+    <option value="/lean/#stanley-22">Lean viewer</option>
+    <option value="/read/stanley-20.html">Explained paper</option>
+  </select>
+  <label for="width">Viewport width</label>
+  <select id="width">
+    <option>320</option>
+    <option selected>390</option>
+    <option>768</option>
+    <option>1280</option>
+  </select>
+  <button id="reload">Reload page</button>
+  <button id="test">Check every problem</button>
+  <output id="result" aria-live="polite"></output>
+  <ul id="failures"></ul>
+  <p>Measures document overflow, visible main headings and KaTeX errors. This checks layout at a CSS width. Touch behaviour and browser differences need separate testing.</p>
+</aside>
+<iframe title="Library at the selected width" width="390" height="844"></iframe>
+</main>
+<script>
+'use strict';
+let frame = document.querySelector('iframe');
+const route = document.querySelector('#route'), width = document.querySelector('#width');
+const reload = document.querySelector('#reload'), test = document.querySelector('#test');
+const result = document.querySelector('#result'), failures = document.querySelector('#failures');
+const problems = (window.PROBLEMS || []).filter(p => /^(?:opac|stanley|other)-\d+$/i.test(p.id));
+const path = p => '/problems/' + p.id.toLowerCase() + '.html';
+const group = document.createElement('optgroup');
+group.label = 'All problems';
+for (const p of problems) group.append(new Option(p.id + ' · ' + p.title, path(p)));
+route.append(group);
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+let batch = false;
+function measure() {
+  const doc = frame.contentDocument;
+  if (!doc) return { bad: true, text: 'Outside the library. Reload a library page.' };
+  const root = doc.documentElement;
+  const headings = [...doc.querySelectorAll('h1')].filter(h => h.getClientRects().length && h.textContent.trim());
+  const extra = Math.max(0, root.scrollWidth - root.clientWidth);
+  const mathErrors = doc.querySelectorAll('.katex-error').length;
+  const detail = /^\/problems\/[a-z]+-\d+\.html$/.test(doc.location.pathname);
+  const missing = detail && !doc.querySelector('.problem-box .stmt');
+  const bad = extra > 1 || headings.length !== 1 || mathErrors > 0 || missing;
+  const text = root.clientWidth + ' × ' + root.clientHeight + ' px\nOverflow ' + extra +
+    ' px · H1 count ' + headings.length + '\nKaTeX errors ' + mathErrors +
+    (missing ? '\nMissing problem statement' : '') + '\n' + (headings[0]?.textContent.trim() || '');
+  return {bad, text};
+}
+function report(info) {
+  result.classList.toggle('fail', info.bad);
+  result.textContent = info.text;
+}
+async function inspect(url) {
+  // A new document ensures changes to a fragment also trigger a load event.
+  const next = frame.cloneNode(false);
+  next.width = width.value;
+  next.height = width.value === '320' ? 640 : width.value === '768' ? 1024 : 844;
+  const ready = new Promise(resolve => {
+    const timeout = setTimeout(() => resolve(false), 14000);
+    next.onload = () => { clearTimeout(timeout); resolve(true); };
+  });
+  next.src = url;
+  frame.replaceWith(next);
+  frame = next;
+  if (!await ready) return {bad: true, text: 'Page load timed out'};
+  const doc = next.contentDocument;
+  if (!doc) return {bad: true, text: 'Page could not be inspected'};
+  await Promise.race([doc.fonts.ready, sleep(3000)]);
+  await sleep(80);
+  return measure();
+}
+async function run(all) {
+  if (batch) return;
+  batch = true;
+  for (const c of [route,width,reload,test]) c.disabled = true;
+  failures.replaceChildren();
+  try {
+    if (!all) {
+      report({text: 'Loading…'});
+      report(await inspect(route.value));
+    } else {
+      if (!problems.length) throw Error('Problem register unavailable');
+      let count = 0;
+      for (const p of problems) {
+        report({text: 'Checking ' + p.id + ' (' + (++count) + ' of ' + problems.length + ')'});
+        const info = await inspect(path(p));
+        if (info.bad) {
+          const li = document.createElement('li');
+          li.textContent = p.id + ' · ' + info.text;
+          failures.append(li);
+        }
+      }
+      await inspect(route.value);
+      report({bad: failures.childElementCount > 0, text: count + ' problem pages at ' +
+        width.value + ' px\n' + failures.childElementCount + ' with issues'});
+    }
+  } catch (error) {
+    report({bad: true, text: error.message});
+  } finally {
+    batch = false;
+    for (const c of [route,width,reload,test]) c.disabled = false;
+  }
+}
+route.onchange = width.onchange = reload.onclick = () => run(false);
+test.onclick = () => run(true);
+run(false);
+</script>
+</body>
+</html>

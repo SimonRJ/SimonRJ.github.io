@@ -11,7 +11,19 @@ window.PROBLEMS = [
 "explain": "The rank classes have equal sizes. A direct rule that cycles the partitions through those classes modulo 5 and 7 remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-001",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [
+"https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
+"https://arxiv.org/abs/2209.12239"
+],
+"page": "/problems/opac-001.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "history": {
 "posed_by": "Dennis Stanton",
@@ -27,7 +39,7 @@ window.PROBLEMS = [
 "definitions": [
 "A partition $\\lambda=(\\lambda_1\\ge\\lambda_2\\ge\\cdots\\ge\\lambda_\\ell>0)$ of $n$ (written $\\lambda\\vdash n$) has length $\\ell(\\lambda)=\\ell$; its Dyson rank is $\\operatorname{rank}(\\lambda)=\\lambda_1-\\ell(\\lambda)$.",
 "$\\operatorname{rank}_n(z)=\\sum_{\\lambda\\vdash n}z^{\\operatorname{rank}(\\lambda)}$, so that $\\displaystyle\\sum_{n\\ge0}\\operatorname{rank}_n(z)\\,q^n=\\sum_{n\\ge0}\\frac{q^{n^2}}{(zq;q)_n\\,(q/z;q)_n}$.",
-"Dyson's rank identities (proved by Atkin and Swinnerton-Dyer): $\\operatorname{rank}(\\lambda)\\bmod 5$ is equidistributed over $\\lambda\\vdash 5n+4$ and $\\operatorname{rank}(\\lambda)\\bmod 7$ over $\\lambda\\vdash 7n+5$; equivalently $1+z+\\cdots+z^4$ divides $\\operatorname{rank}_{5n+4}(z)$, though not with a nonnegative cofactor."
+"Atkin and Swinnerton-Dyer proved that the rank classes have equal size modulo $5$ for partitions of $5n+4$, and modulo $7$ for partitions of $7n+5$. For $m=5$ or $7$ this is equivalent to divisibility of the corresponding rank polynomial by $1+z+\\cdots+z^{m-1}$. The quotient can have negative coefficients."
 ],
 "statement": "Problem. For every $n\\ge0$, construct an explicit bijection $\\phi$ of order $5$ on the set of partitions of $5n+4$ such that $\\operatorname{rank}(\\phi(\\lambda))\\equiv\\operatorname{rank}(\\lambda)+1\\pmod 5$ for all $\\lambda\\vdash 5n+4$, so that $\\phi$ permutes the partitions in $5$-cycles through the five rank classes. Likewise, construct an explicit bijection of order $7$ on the partitions of $7n+5$ that raises the rank by $1$ modulo $7$.",
 "source": "OPAC post (D. Stanton), 2 Sep 2019, OPAC-001",
@@ -59,10 +71,21 @@ window.PROBLEMS = [
 "topic": "Partitions & q-series",
 "status": "solved",
 "label": "Solved",
-"explain": "Bringmann, Man and Rolen proved nonnegativity of both modified rank quotients for all n. The solution is currently preprint/manuscript only, not journal-published.",
+"explain": "Bringmann, Man and Rolen proved nonnegativity of both modified rank quotients for all n.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-002",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Bringmann, Man and Rolen, arXiv (2022).",
+"url": "https://arxiv.org/abs/2209.12239"
+},
+"sources": [
+"https://arxiv.org/abs/2209.12239"
+],
+"page": "/problems/opac-002.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "history": {
 "posed_by": "Dennis Stanton",
@@ -108,7 +131,7 @@ window.PROBLEMS = [
 "statement": "Theorem. For $n\\ge39$ and $0\\le m\\le n-3$, $$N(m,n)\\ge N(m+1,n),$$ that is, partition ranks are unimodal. Consequently Stanton's conjecture holds: for all $n\\ge0$, $$\\frac{\\operatorname{Mrank}_{5n+4}(z)}{1+z+z^2+z^3+z^4}\\qquad\\text{and}\\qquad\\frac{\\operatorname{Mrank}_{7n+5}(z)}{1+z+\\cdots+z^6}$$ are Laurent polynomials in $z$ with nonnegative coefficients.",
 "source": "arXiv:2209.12239, Theorem 1.6 (Conjecture 1.4, and hence Conjecture 1.1, is true)",
 "checked": true,
-"caveat": "Unrefereed preprint; no journal version found."
+"caveat": "The source cited here is an arXiv preprint."
 }
 }
 },
@@ -136,7 +159,7 @@ window.PROBLEMS = [
 "bibtex": "@misc{Bringmann2022unimodality,\n  author = {Bringmann, Kathrin and Man, Siu Hang and Rolen, Larry},\n  title = {Unimodality of ranks and a proof of {S}tanton's conjecture},\n  year = {2022},\n  eprint = {2209.12239},\n  archivePrefix = {arXiv},\n  primaryClass = {math.NT},\n  note = {Preprint}\n}",
 "url": "https://arxiv.org/abs/2209.12239",
 "checked": true,
-"note": "arXiv v1 25 Sep 2022; no journal version found."
+"note": "The citation identifies the arXiv version."
 }
 ]
 }
@@ -152,7 +175,19 @@ window.PROBLEMS = [
 "explain": "Bringmann, Gomez, Rolen and Tripp proved that dividing the crank polynomial by the five-term factor in z² gives nonnegative coefficients.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-003",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Research in the Mathematical Sciences 9, article 37 (2022).",
+"url": "https://doi.org/10.1007/s40687-022-00333-3"
+},
+"sources": [
+"https://arxiv.org/abs/2108.12979",
+"https://doi.org/10.1007/s40687-022-00333-3"
+],
+"page": "/problems/opac-003.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "history": {
 "posed_by": "Dennis Stanton",
@@ -165,11 +200,16 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Solution by Bringmann, Gomez, Rolen and Tripp",
-"meta": "arXiv preprint · 2021",
+"meta": "Research in the Mathematical Sciences 9, article 37 (2022)",
 "href": "https://arxiv.org/abs/2108.12979",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.1007/s40687-022-00333-3"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -196,7 +236,7 @@ window.PROBLEMS = [
 "statement": "Theorem. For all $n\\ge0$, $$\\frac{\\operatorname{AGcrank}_{5n+4}(z)}{1+z^2+z^4+z^6+z^8}$$ is a Laurent polynomial in $z$ with nonnegative coefficients. (This is part (2) of Stanton's Conjecture 1.2 in the paper, where \"positive\" is read as \"nonnegative\".)",
 "source": "arXiv:2108.12979, Theorem 1.3 (parts (2) and (3) of Conjecture 1.2 are true)",
 "checked": true,
-"caveat": "Unrefereed preprint (v2, March 2022); no journal version found."
+"caveat": ""
 }
 }
 },
@@ -220,11 +260,11 @@ window.PROBLEMS = [
 },
 "solutions": [
 {
-"text": "K. Bringmann, K. Gomez, L. Rolen and Z. Tripp, Infinite families of crank functions, Stanton-type conjectures, and unimodality, preprint (2021). arXiv:2108.12979.",
-"bibtex": "@misc{Bringmann2021infinite,\n  author = {Bringmann, Kathrin and Gomez, Kevin and Rolen, Larry and Tripp, Zack},\n  title = {Infinite families of crank functions, {S}tanton-type conjectures, and unimodality},\n  year = {2021},\n  eprint = {2108.12979},\n  archivePrefix = {arXiv},\n  note = {Preprint}\n}",
-"url": "https://arxiv.org/abs/2108.12979",
+"text": "K. Bringmann, K. Gomez, L. Rolen and Z. Tripp, Infinite families of crank functions, Stanton-type conjectures, and unimodality, Res. Math. Sci. 9 (2022), no. 3, article 37. arXiv:2108.12979.",
+"bibtex": "@article{Bringmann2022infinite,\n  author = {Bringmann, Kathrin and Gomez, Kevin and Rolen, Larry and Tripp, Zack},\n  title = {Infinite families of crank functions, {S}tanton-type conjectures, and unimodality},\n  journal = {Research in the Mathematical Sciences},\n  volume = {9},\n  number = {3},\n  year = {2022},\n  eprint = {2108.12979},\n  archivePrefix = {arXiv},\n  note = {Article 37},\n  doi = {10.1007/s40687-022-00333-3}\n}",
+"url": "https://doi.org/10.1007/s40687-022-00333-3",
 "checked": true,
-"note": "arXiv v1 31 Aug 2021; no journal reference on arXiv and none found by search."
+"note": "The first arXiv version appeared in 2021. The journal article appeared in 2022."
 }
 ]
 }
@@ -240,7 +280,19 @@ window.PROBLEMS = [
 "explain": "Bringmann, Gomez, Rolen and Tripp proved nonnegativity of the modified crank quotients for all three moduli, 5, 7 and 11.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-004",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Research in the Mathematical Sciences 9, article 37 (2022).",
+"url": "https://doi.org/10.1007/s40687-022-00333-3"
+},
+"sources": [
+"https://arxiv.org/abs/2108.12979",
+"https://doi.org/10.1007/s40687-022-00333-3"
+],
+"page": "/problems/opac-004.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "history": {
 "posed_by": "Dennis Stanton",
@@ -253,11 +305,16 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Solution by Bringmann, Gomez, Rolen and Tripp",
-"meta": "arXiv preprint · 2021",
+"meta": "Research in the Mathematical Sciences 9, article 37 (2022)",
 "href": "https://arxiv.org/abs/2108.12979",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.1007/s40687-022-00333-3"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -284,7 +341,7 @@ window.PROBLEMS = [
 "statement": "Theorem. For all $n\\ge0$, $$\\frac{\\operatorname{MAGcrank}_{5n+4,5}(z)}{1+z+\\cdots+z^{4}},\\qquad\\frac{\\operatorname{MAGcrank}_{7n+5,7}(z)}{1+z+\\cdots+z^{6}},\\qquad\\frac{\\operatorname{MAGcrank}_{11n+6,11}(z)}{1+z+\\cdots+z^{10}}$$ are Laurent polynomials in $z$ with nonnegative coefficients. (This is part (3) of Stanton's Conjecture 1.2 in the paper, written there as $\\operatorname{crank}^*_{\\ell,n}(\\zeta)/\\Phi_\\ell(\\zeta)$ for $\\ell\\in\\{5,7,11\\}$.)",
 "source": "arXiv:2108.12979, Theorem 1.3 (parts (2) and (3) of Conjecture 1.2 are true)",
 "checked": true,
-"caveat": "Unrefereed preprint (v2, March 2022); no journal version found."
+"caveat": ""
 }
 }
 },
@@ -308,11 +365,11 @@ window.PROBLEMS = [
 },
 "solutions": [
 {
-"text": "K. Bringmann, K. Gomez, L. Rolen and Z. Tripp, Infinite families of crank functions, Stanton-type conjectures, and unimodality, preprint (2021). arXiv:2108.12979.",
-"bibtex": "@misc{Bringmann2021infinite,\n  author = {Bringmann, Kathrin and Gomez, Kevin and Rolen, Larry and Tripp, Zack},\n  title = {Infinite families of crank functions, {S}tanton-type conjectures, and unimodality},\n  year = {2021},\n  eprint = {2108.12979},\n  archivePrefix = {arXiv},\n  note = {Preprint}\n}",
-"url": "https://arxiv.org/abs/2108.12979",
+"text": "K. Bringmann, K. Gomez, L. Rolen and Z. Tripp, Infinite families of crank functions, Stanton-type conjectures, and unimodality, Res. Math. Sci. 9 (2022), no. 3, article 37. arXiv:2108.12979.",
+"bibtex": "@article{Bringmann2022infinite,\n  author = {Bringmann, Kathrin and Gomez, Kevin and Rolen, Larry and Tripp, Zack},\n  title = {Infinite families of crank functions, {S}tanton-type conjectures, and unimodality},\n  journal = {Research in the Mathematical Sciences},\n  volume = {9},\n  number = {3},\n  year = {2022},\n  eprint = {2108.12979},\n  archivePrefix = {arXiv},\n  note = {Article 37},\n  doi = {10.1007/s40687-022-00333-3}\n}",
+"url": "https://doi.org/10.1007/s40687-022-00333-3",
 "checked": true,
-"note": "arXiv v1 31 Aug 2021; no journal reference on arXiv and none found by search."
+"note": "The first arXiv version appeared in 2021. The journal article appeared in 2022."
 }
 ]
 }
@@ -328,7 +385,19 @@ window.PROBLEMS = [
 "explain": "Huan Xiong’s October 2026 preprint proves nonnegativity for every fixed BG-rank. Summing over those ranks gives the unrestricted result.",
 "reviewed": "2026-12-19",
 "lean": true,
-"page": "#opac-005",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Xiong, arXiv (2026).",
+"url": "https://arxiv.org/abs/2610.28186"
+},
+"sources": [
+"https://arxiv.org/abs/2610.28186",
+"https://github.com/SimonRJ/lean-proofs/tree/main/opac-005"
+],
+"page": "/problems/opac-005.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "history": {
 "posed_by": "Dennis Stanton",
@@ -341,7 +410,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Xiong’s 5-core crank theorem in Lean 4",
-"meta": "Lean 4 project · 10 modules",
+"meta": "12 Lean files · Complete",
 "href": "lean/#opac-005",
 "state": "available",
 "also": [
@@ -432,7 +501,20 @@ window.PROBLEMS = [
 "explain": "Klivans and Liscio proved that with 4k + 3 chips every legal sequence of three-chip moves ends in the same weakly sorted arrangement.",
 "reviewed": "2026-12-19",
 "lean": true,
-"page": "#opac-006",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Journal of Combinatorial Theory, Series A 186, 105542 (2022).",
+"url": "https://doi.org/10.1016/j.jcta.2021.105542"
+},
+"sources": [
+"https://doi.org/10.1016/j.jcta.2021.105542",
+"https://arxiv.org/abs/2006.12324",
+"https://github.com/SimonRJ/lean-proofs/tree/main/opac-006"
+],
+"page": "/problems/opac-006.html",
 "original": "https://realopacblog.wordpress.com/2019/09/08/sorting-via-chip-firing/",
 "history": {
 "posed_by": "Hopkins, McConville and Propp",
@@ -445,7 +527,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Klivans–Liscio confluence, three-chip moves",
-"meta": "Lean 4 project · 10 modules",
+"meta": "12 Lean files · Complete",
 "href": "lean/#opac-006",
 "state": "available",
 "also": [
@@ -458,11 +540,16 @@ window.PROBLEMS = [
 },
 {
 "title": "Solution by Klivans and Liscio",
-"meta": "arXiv preprint · 2020",
+"meta": "Journal of Combinatorial Theory, Series A 186, 105542 (2022)",
 "href": "https://arxiv.org/abs/2006.12324",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.1016/j.jcta.2021.105542"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Klivans and Liscio’s paper, explained",
@@ -534,7 +621,20 @@ window.PROBLEMS = [
 "explain": "Klivans and Liscio proved that four-chip moves give a unique weakly sorted arrangement whenever the number of chips is divisible by four.",
 "reviewed": "2026-12-18",
 "lean": true,
-"page": "#opac-007",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Journal of Combinatorial Theory, Series A 186, 105542 (2022).",
+"url": "https://doi.org/10.1016/j.jcta.2021.105542"
+},
+"sources": [
+"https://doi.org/10.1016/j.jcta.2021.105542",
+"https://arxiv.org/abs/2006.12324",
+"https://github.com/SimonRJ/lean-proofs/tree/main/opac-007"
+],
+"page": "/problems/opac-007.html",
 "original": "https://realopacblog.wordpress.com/2019/09/08/sorting-via-chip-firing/",
 "history": {
 "posed_by": "Hopkins, McConville and Propp",
@@ -547,7 +647,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Klivans–Liscio confluence, four-chip moves",
-"meta": "Lean 4 project · 5 modules",
+"meta": "7 Lean files · Complete",
 "href": "lean/#opac-007",
 "state": "available",
 "also": [
@@ -560,11 +660,16 @@ window.PROBLEMS = [
 },
 {
 "title": "Solution by Klivans and Liscio",
-"meta": "arXiv preprint · 2020",
+"meta": "Journal of Combinatorial Theory, Series A 186, 105542 (2022)",
 "href": "https://arxiv.org/abs/2006.12324",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.1016/j.jcta.2021.105542"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Klivans and Liscio’s paper, explained",
@@ -636,7 +741,18 @@ window.PROBLEMS = [
 "explain": "Huan Xiong’s October 2026 preprint proves the Reiner–Tudose formula for the Hilbert series at every stage of the filtration.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-008",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Xiong, arXiv (2026).",
+"url": "https://arxiv.org/abs/2610.28780"
+},
+"sources": [
+"https://arxiv.org/abs/2610.28780"
+],
+"page": "/problems/opac-008.html",
 "original": "https://realopacblog.wordpress.com/2019/09/15/on-the-cohomology-of-the-grassmannian/",
 "history": {
 "posed_by": "Reiner and Tudose",
@@ -722,10 +838,26 @@ window.PROBLEMS = [
 "topic": "Symmetric functions",
 "status": "solved",
 "label": "Solved",
-"explain": "A Schur product in the two-row cone spans an extreme ray exactly when its factors are nested in White’s sense. The manuscript from David Anderson’s project covers repeated parts and repeated factors. An AI-assisted review found no gap in the written proof, so this site counts it as solved. The OPAC moderator called it a possible resolution. No peer review was found; the result is now also verified in Lean 4 in this project (see Proof repository).",
+"explain": "The manuscript from David Anderson’s project characterises extreme rays by nesting in the two-row Schur cone, including repeated parts and factors. The OPAC moderator described the result as a possible resolution. This catalogue records it as solved on the strength of the manuscript and accompanying formalisation.",
 "reviewed": "2026-12-19",
 "lean": true,
-"page": "#opac-009",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Manuscript",
+"note": "The project hosts the manuscript on GitHub at a fixed revision.",
+"url": "https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf"
+},
+"sources": [
+"https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf",
+"https://github.com/pseudoeffective/opac009",
+"https://arxiv.org/abs/0903.2831v2",
+"https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/",
+"https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/opac/opac-009/check-opac-009.py",
+"https://github.com/SimonRJ/lean-proofs/tree/main/opac-009"
+],
+"page": "/problems/opac-009.html",
 "original": "https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/",
 "history": {
 "posed_by": "Dennis White",
@@ -738,7 +870,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "White’s two-row conjecture in Lean 4",
-"meta": "Lean 4 project · 10 modules",
+"meta": "12 Lean files · Complete",
 "href": "lean/#opac-009",
 "state": "available",
 "also": [
@@ -751,7 +883,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Solution by David Anderson’s project",
-"meta": "Written solution · 2026",
+"meta": "GitHub manuscript · 2026",
 "href": "https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf",
 "state": "available",
 "kind": "paper",
@@ -827,7 +959,20 @@ window.PROBLEMS = [
 "explain": "The general three-row classification remains open. The two-row proof in OPAC-009 uses a two-term determinant identity that does not extend directly to three rows.",
 "reviewed": "2026-12-17",
 "lean": false,
-"page": "#opac-010",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [
+"https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/",
+"https://arxiv.org/abs/0903.2831v2",
+"https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf"
+],
+"page": "/problems/opac-010.html",
 "original": "https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/",
 "history": {
 "posed_by": "Dennis White",
@@ -878,7 +1023,20 @@ window.PROBLEMS = [
 "explain": "The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. The question for all ranks and all 321-avoiding permutations remains open.",
 "reviewed": "2026-12-17",
 "lean": false,
-"page": "#opac-011",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "A special case follows from the q-factorial identity in OPAC-012.",
+"url": "https://hexagonmath.org/2609.00140v1"
+},
+"sources": [
+"https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/",
+"https://arxiv.org/abs/1707.08192",
+"https://hexagonmath.org/2609.00140v1"
+],
+"page": "/problems/opac-011.html",
 "original": "https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/",
 "history": {
 "posed_by": "Lewis and Morales",
@@ -926,10 +1084,27 @@ window.PROBLEMS = [
 "topic": "Partitions & q-series",
 "status": "solved",
 "label": "Solved",
-"explain": "Every coefficient is a nonnegative integer for every n. David Anderson’s project proves the Lewis–Morales conjecture for this sum and gives a sharp bound for a larger family. The polynomial proof is available in Lean 4. The solution is currently preprint/manuscript only, not journal-published.",
+"explain": "Every coefficient is a nonnegative integer for every n. David Anderson’s project proves the Lewis–Morales conjecture for this sum and gives a sharp bound for a larger family. The polynomial proof is available in Lean 4.",
 "reviewed": "2026-12-17",
 "lean": false,
-"page": "#opac-012",
+"leanStatus": "external",
+"leanLabel": "External",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Anderson, Hexagon (2026), version 1.",
+"url": "https://hexagonmath.org/2609.00140v1"
+},
+"sources": [
+"https://hexagonmath.org/2609.00140v1",
+"https://github.com/pseudoeffective/opac012",
+"https://github.com/pseudoeffective/opac012/blob/689ba1e6371aab24fd280962a77f1b233d09f937/lean/OPAC012/Main.lean",
+"https://github.com/pseudoeffective/opac012/blob/689ba1e6371aab24fd280962a77f1b233d09f937/lean/OPAC012/Sharpness.lean",
+"https://github.com/pseudoeffective/opac012/actions/runs/36504317982/job/109202174310",
+"https://arxiv.org/abs/1707.08192",
+"https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/"
+],
+"page": "/problems/opac-012.html",
 "original": "https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/",
 "history": {
 "posed_by": "Lewis and Morales",
@@ -1030,7 +1205,19 @@ window.PROBLEMS = [
 "explain": "A cyclic identity is known for the descents of a permutation alone. The joint identity that also records the cyclic descents of its inverse remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-013",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [
+"https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
+"https://arxiv.org/abs/1710.06664"
+],
+"page": "/problems/opac-013.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
 "posed_by": "Adin and Roichman",
@@ -1081,7 +1268,18 @@ window.PROBLEMS = [
 "explain": "The cyclic descent identity is known. An explicit Robinson–Schensted bijection that explains the extra copies of tableaux remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-014",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [
+"https://arxiv.org/abs/1710.06664"
+],
+"page": "/problems/opac-014.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
 "posed_by": "Adin, Reiner and Roichman",
@@ -1132,7 +1330,19 @@ window.PROBLEMS = [
 "explain": "Gessel and Reutenauer proved the counting identity in 1993. A bijection preserving descents for every cycle type and its cyclic analogue remain open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-015",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [
+"https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
+"https://arxiv.org/abs/1909.04460"
+],
+"page": "/problems/opac-015.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
 "posed_by": "Adin and Roichman",
@@ -1183,7 +1393,18 @@ window.PROBLEMS = [
 "explain": "The counts rise and then fall for permutations with a single cycle. Whether this holds for every cycle type remains a conjecture. The statement here is the strengthened post-2021 form, not the original 2019 OPAC formulation.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-016",
+"leanStatus": "progress",
+"leanLabel": "In progress",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Proposition 5.2 proves the single-cycle case. Conjecture 8.1 covers all partitions.",
+"url": "https://arxiv.org/pdf/1909.04460#page=39"
+},
+"sources": [
+"https://arxiv.org/pdf/1909.04460#page=39"
+],
+"page": "/problems/opac-016.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
 "posed_by": "Hegedüs and Roichman",
@@ -1196,7 +1417,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Conditional Lean checkpoint",
-"meta": "135 modules · four hypotheses still unproved",
+"meta": "137 Lean files · In progress",
 "href": "lean/#opac-016",
 "state": "progress",
 "also": [
@@ -1215,9 +1436,10 @@ window.PROBLEMS = [
 "For hooks, $m_{(n-k,1^k),\\mu}=\\#\\{\\pi\\in C_\\mu:\\operatorname{Des}(\\pi)=\\{1,\\dots,k\\}\\}$ for $0\\le k\\le n-1$, i.e. the number of $\\pi\\in C_\\mu$ with $\\pi_1>\\cdots>\\pi_{k+1}=1<\\pi_{k+2}<\\cdots<\\pi_n$.",
 "A sequence $a_0,\\dots,a_{n-1}$ is unimodal if $a_0\\le\\cdots\\le a_N\\ge a_{N+1}\\ge\\cdots\\ge a_{n-1}$ for some $N$."
 ],
-"statement": "Question. For which partitions $\\mu\\vdash n$ is the sequence $\\{m_{(n-k,1^k),\\mu}\\}_{k=0}^{n-1}$ unimodal? It is known for $\\mu=(n)$, and Hegedüs and Roichman conjectured unimodality for every rectangular $\\mu=(r^s)$ (verified for $r\\le40$, $s\\le5$).",
-"source": "OPAC post, 6 Oct 2019, OPAC-016; Hegedüs–Roichman arXiv:1909.04460v1, Conj. 6.11",
-"checked": true
+"statement": "OPAC-016 asks which partitions $\\mu\\vdash n$ give a unimodal sequence $\\{m_{(n-k,1^k),\\mu}\\}_{k=0}^{n-1}$. The stronger conjecture of Adin, Hegedüs and Roichman asserts that the sequence is unimodal for every partition $\\mu\\vdash n$.",
+"source": "Adin and Roichman, OPAC-016 (6 October 2019), and Adin, Hegedüs and Roichman, arXiv:1909.04460, Conjecture 8.1",
+"checked": true,
+"caveat": "The authors prove the single-cycle case and report checks for $n\\le15$ and rectangles $(r^s)$ with $r\\le40$ and $s\\le5$."
 }
 },
 "videos": {
@@ -1232,7 +1454,7 @@ window.PROBLEMS = [
 "bibtex": "@misc{Hegedus2019higher,\n  author = {Heged{\\\"u}s, P{\\'a}l and Roichman, Yuval},\n  title = {Higher {L}ie characters and cyclic descent extension on conjugacy classes},\n  year = {2019},\n  eprint = {1909.04460v1},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO},\n  note = {Conjecture 6.11. Later versions with R. M. Adin appeared in Algebraic Combinatorics 6(6) (2023), 1557--1591}\n}",
 "url": "https://arxiv.org/abs/1909.04460v1",
 "checked": true,
-"note": "The unimodality conjecture is Conjecture 6.11 of arXiv v1 (10 Sep 2019), whose title page lists only P. Hegedüs and Y. Roichman; Adin joined in later versions, and the published version carries the later (strengthened) form."
+"note": "The 2019 OPAC question asks for a classification. The first version of the preprint discussed rectangles. Conjecture 8.1 in the later version with Ron Adin asks for unimodality for every partition."
 },
 "solutions": []
 }
@@ -1248,7 +1470,19 @@ window.PROBLEMS = [
 "explain": "The cycle types that admit a rotation are known. An explicit construction works for eligible involutions, but the general rule remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-017",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The cited construction covers involutions.",
+"url": "https://arxiv.org/abs/2210.14839"
+},
+"sources": [
+"https://arxiv.org/abs/1909.04460",
+"https://arxiv.org/abs/2210.14839"
+],
+"page": "/problems/opac-017.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
 "posed_by": "Adin and Roichman",
@@ -1299,7 +1533,19 @@ window.PROBLEMS = [
 "explain": "Hopkins and Postnikov proved the bound by checking the root system types (2018/19). Alex Chengyu Li’s September 2026 preprint gives a uniform proof and reports a Lean 4 formalisation; that preprint is unrefereed.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-018",
+"leanStatus": "none",
+"leanLabel": "External files",
+"leanSupplement": "https://doi.org/10.5281/zenodo.22313850",
+"publication": {
+"label": "Preprint",
+"note": "Li, SSRN (2026). The question asks for a uniform proof.",
+"url": "https://doi.org/10.2139/ssrn.7413938"
+},
+"sources": [
+"https://doi.org/10.2139/ssrn.7413938",
+"https://doi.org/10.5281/zenodo.22313850"
+],
+"page": "/problems/opac-018.html",
 "original": "https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/",
 "history": {
 "posed_by": "Hopkins and Postnikov",
@@ -1315,8 +1561,13 @@ window.PROBLEMS = [
 "meta": "SSRN preprint · 2026",
 "href": "https://doi.org/10.2139/ssrn.7413938",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Li’s Lean formalisation on Zenodo",
+"href": "https://doi.org/10.5281/zenodo.22313850"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -1372,7 +1623,7 @@ window.PROBLEMS = [
 "bibtex": "@misc{Li2026classification,\n  author = {Li, Alex Chengyu},\n  title = {A classification-free proof of the root-polytope projection theorem},\n  year = {2026},\n  howpublished = {SSRN preprint},\n  doi = {10.2139/ssrn.7413938}\n}",
 "url": "https://doi.org/10.2139/ssrn.7413938",
 "checked": true,
-"note": "Posted 11 Sep 2026 (revised 18 Sep 2026); unrefereed. Companion Lean 4 formalisation: A. C. Li, Zenodo (2026), doi:10.5281/zenodo.22313851."
+"note": "The author links the companion Lean formalisation under Zenodo DOI 10.5281/zenodo.22313850."
 }
 ]
 }
@@ -1388,7 +1639,19 @@ window.PROBLEMS = [
 "explain": "The projection factors are bounded and many exact values are known. Explaining the sharp factors through standard root system invariants remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-019",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Hopkins and Postnikov give bounds and values by root system type.",
+"url": "https://doi.org/10.5802/alco.79"
+},
+"sources": [
+"https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/",
+"https://doi.org/10.5802/alco.79"
+],
+"page": "/problems/opac-019.html",
 "original": "https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/",
 "history": {
 "posed_by": "Sam Hopkins",
@@ -1439,7 +1702,19 @@ window.PROBLEMS = [
 "explain": "Counting rules are known for hook shapes and for partitions with at most three columns. A rule covering all shapes remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-020",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The linked preprint covers partitions with at most three columns.",
+"url": "https://arxiv.org/abs/2506.11837"
+},
+"sources": [
+"https://arxiv.org/abs/2403.03443",
+"https://arxiv.org/abs/2506.11837"
+],
+"page": "/problems/opac-020.html",
 "original": "https://realopacblog.wordpress.com/2019/11/17/the-restriction-problem/",
 "history": {
 "posed_by": "Mike Zabrocki",
@@ -1487,10 +1762,23 @@ window.PROBLEMS = [
 "topic": "Discrete dynamics",
 "status": "solved",
 "label": "Solved",
-"explain": "Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system. The solution is currently preprint/manuscript only, not journal-published.",
+"explain": "Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system.",
 "reviewed": "2026-12-19",
 "lean": true,
-"page": "#opac-021",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Lu, arXiv (2021), Corollary 7.1.",
+"url": "https://arxiv.org/abs/2101.11078"
+},
+"sources": [
+"https://arxiv.org/pdf/2101.11078#page=17",
+"https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
+"https://github.com/SimonRJ/lean-proofs/tree/main/opac-021"
+],
+"page": "/problems/opac-021.html",
 "original": "https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
 "history": {
 "posed_by": "Joel Brewster Lewis",
@@ -1503,7 +1791,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Localized Greene theorem in Lean 4",
-"meta": "Lean 4 project · builds on OPAC-022",
+"meta": "2 Lean files · Complete · Uses OPAC-022",
 "href": "lean/#opac-021",
 "state": "available",
 "also": [
@@ -1551,7 +1839,7 @@ window.PROBLEMS = [
 "statement": "Theorem. (The localized Greene theorem, obtained as Corollary 7.1.) For every $w\\in\\mathfrak S_n$, with $A'_k$ and $D'_k$ as defined above, the sequences $\\lambda'=(A'_k-A'_{k-1})_{k\\ge1}$ and $\\mu'=(D'_k-D'_{k-1})_{k\\ge1}$ are partitions of $n$, and they are conjugate to each other. The proof runs a minimum-cost network-flow argument in the style of the classical Greene–Kleitman proof, without the box–ball system.",
 "source": "arXiv:2101.11078, Theorem 2.1 and Corollary 7.1",
 "checked": true,
-"caveat": "Unrefereed preprint; no journal version is listed on arXiv."
+"caveat": "The source cited here is an arXiv preprint."
 }
 }
 },
@@ -1579,7 +1867,7 @@ window.PROBLEMS = [
 "bibtex": "@misc{Lu2021generalization,\n  author = {Lu, Frank Y.},\n  title = {A Generalization of the {G}reene--{K}leitman Duality Theorem},\n  year = {2021},\n  eprint = {2101.11078},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO},\n  url = {https://arxiv.org/abs/2101.11078}\n}",
 "url": "https://arxiv.org/abs/2101.11078",
 "checked": true,
-"note": "Preprint; no journal reference listed on arXiv."
+"note": "The citation identifies the arXiv version."
 }
 ]
 }
@@ -1592,10 +1880,23 @@ window.PROBLEMS = [
 "topic": "Discrete dynamics",
 "status": "solved",
 "label": "Solved",
-"explain": "Frank Lu’s Theorem 2.1 defines a common generalisation for partially ordered sets with extra ordering data. It recovers both the permutation scores and classical Greene–Kleitman duality. The solution is currently preprint/manuscript only, not journal-published.",
+"explain": "Frank Lu’s Theorem 2.1 defines a common generalisation for partially ordered sets with extra ordering data. It recovers both the permutation scores and classical Greene–Kleitman duality.",
 "reviewed": "2026-12-19",
 "lean": true,
-"page": "#opac-022",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Lu, arXiv (2021), Theorem 2.1.",
+"url": "https://arxiv.org/abs/2101.11078"
+},
+"sources": [
+"https://arxiv.org/abs/2101.11078",
+"https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
+"https://github.com/SimonRJ/lean-proofs/tree/main/opac-022"
+],
+"page": "/problems/opac-022.html",
 "original": "https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
 "history": {
 "posed_by": "Joel Brewster Lewis",
@@ -1608,7 +1909,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Localized Greene–Kleitman invariants in Lean 4",
-"meta": "Lean 4 project · 14 modules",
+"meta": "16 Lean files · Complete",
 "href": "lean/#opac-022",
 "state": "available",
 "also": [
@@ -1658,7 +1959,7 @@ window.PROBLEMS = [
 "statement": "Theorem. With $A'_0=D'_0=0$, set $\\lambda_k=A'_k-A'_{k-1}$ and $\\mu_k=D'_k-D'_{k-1}$. Then $\\lambda=(\\lambda_1,\\lambda_2,\\dots)$ and $\\mu=(\\mu_1,\\mu_2,\\dots)$ are partitions of $n$, and they are conjugate. Taking $P$ to be the chain $1<\\cdots<n$ with $h$ given by a permutation $w$ and $C_P=\\{(x,y):h(x)<h(y)\\}$ recovers the localized Greene theorem of Lewis, Lyu, Pylyavskyy and Sen (Corollary 7.1); taking $h$ to be a linear extension and $C_P={<_P}$ recovers Greene–Kleitman duality (Corollary 7.2).",
 "source": "arXiv:2101.11078, Theorem 2.1 and Corollaries 7.1–7.2",
 "checked": true,
-"caveat": "Unrefereed preprint (arXiv v1, January 2021); no journal version is listed."
+"caveat": "The source cited here is an arXiv preprint."
 }
 }
 },
@@ -1686,7 +1987,7 @@ window.PROBLEMS = [
 "bibtex": "@misc{Lu2021generalization,\n  author = {Lu, Frank Y.},\n  title = {A Generalization of the {G}reene--{K}leitman Duality Theorem},\n  year = {2021},\n  eprint = {2101.11078},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO},\n  url = {https://arxiv.org/abs/2101.11078}\n}",
 "url": "https://arxiv.org/abs/2101.11078",
 "checked": true,
-"note": "Preprint; no journal reference listed on arXiv."
+"note": "The citation identifies the arXiv version."
 }
 ]
 }
@@ -1702,7 +2003,19 @@ window.PROBLEMS = [
 "explain": "Explicit descent rules exist for the vector representations of classical groups. A construction for general representations remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-023",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The cited article covers the defining representation of symplectic groups.",
+"url": "https://doi.org/10.1007/s10801-013-0483-4"
+},
+"sources": [
+"https://realopacblog.wordpress.com/2019/12/01/descent-sets-for-tensor-powers/",
+"https://doi.org/10.1007/s10801-013-0483-4"
+],
+"page": "/problems/opac-023.html",
 "original": "https://realopacblog.wordpress.com/2019/12/01/descent-sets-for-tensor-powers/",
 "history": {
 "posed_by": "Bruce Westbury",
@@ -1754,7 +2067,19 @@ window.PROBLEMS = [
 "explain": "For cyclic rotations, select tableaux whose major index is divisible by the number of positions. A natural selection rule for arbitrary permutation groups remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-024",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Reiner and White describe special cases in their unpublished notes.",
+"url": "https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf"
+},
+"sources": [
+"https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
+"https://realopacblog.wordpress.com/2019/12/15/from-schensted-to-polya/"
+],
+"page": "/problems/opac-024.html",
 "original": "https://realopacblog.wordpress.com/2019/12/15/from-schensted-to-polya/",
 "history": {
 "posed_by": "Reiner and White",
@@ -1785,11 +2110,11 @@ window.PROBLEMS = [
 },
 "cite": {
 "original": {
-"text": "V. Reiner and D. White, Some notes on Pólya’s theorem, Kostka numbers and the RSK correspondence, unpublished notes. https://www-users.math.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
-"bibtex": "@unpublished{Reiner2012notes,\n  author = {Reiner, Victor and White, Dennis},\n  title = {Some notes on {P}{\\'o}lya's theorem, {K}ostka numbers and the {RSK} correspondence},\n  note = {Unpublished notes},\n  url = {https://www-users.math.umn.edu/~reiner/Papers/UnfinishedPolya.pdf}\n}",
-"url": "https://www-users.math.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
-"checked": false,
-"note": "Title taken from the OPAC post 'From Schensted to Pólya' (Dennis White, 15 December 2019), which lists the notes as 'unpublished (2019)'; the PDF itself could not be opened to confirm its date (register dates it to 2012 or earlier). The question is stated as an OPAC problem in that post."
+"text": "V. Reiner and D. White, Some notes on Pólya’s theorem, Kostka numbers and the RSK correspondence, unpublished notes, 7 April 2020. https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
+"bibtex": "@unpublished{Reiner2020notes,\n  author = {Reiner, Victor and White, Dennis},\n  title = {Some notes on {P}{\\'o}lya's theorem, {K}ostka numbers and the {RSK} correspondence},\n  year = {2020},\n  note = {Unpublished notes dated 7 April},\n  url = {https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf}\n}",
+"url": "https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
+"checked": true,
+"note": "Reiner’s publication list traces the questions to White’s seminar on 30 November 2012. The linked notes are dated 7 April 2020."
 },
 "solutions": []
 }
@@ -1805,7 +2130,19 @@ window.PROBLEMS = [
 "explain": "The usual Robinson–Schensted–Knuth correspondence works for Young subgroups. A general bijection matching colouring orbits with tableau pairs remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-025",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Reiner and White discuss the Young subgroup case in their notes.",
+"url": "https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf"
+},
+"sources": [
+"https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
+"https://realopacblog.wordpress.com/2019/12/15/from-schensted-to-polya/"
+],
+"page": "/problems/opac-025.html",
 "original": "https://realopacblog.wordpress.com/2019/12/15/from-schensted-to-polya/",
 "history": {
 "posed_by": "Reiner and White",
@@ -1836,11 +2173,11 @@ window.PROBLEMS = [
 },
 "cite": {
 "original": {
-"text": "V. Reiner and D. White, Some notes on Pólya’s theorem, Kostka numbers and the RSK correspondence, unpublished notes. https://www-users.math.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
-"bibtex": "@unpublished{Reiner2012notes,\n  author = {Reiner, Victor and White, Dennis},\n  title = {Some notes on {P}{\\'o}lya's theorem, {K}ostka numbers and the {RSK} correspondence},\n  note = {Unpublished notes},\n  url = {https://www-users.math.umn.edu/~reiner/Papers/UnfinishedPolya.pdf}\n}",
-"url": "https://www-users.math.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
-"checked": false,
-"note": "Title taken from the OPAC post 'From Schensted to Pólya' (Dennis White, 15 December 2019), which lists the notes as 'unpublished (2019)'; the PDF itself could not be opened to confirm its date (register dates it to 2012 or earlier). The question is stated as an OPAC problem in that post."
+"text": "V. Reiner and D. White, Some notes on Pólya’s theorem, Kostka numbers and the RSK correspondence, unpublished notes, 7 April 2020. https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
+"bibtex": "@unpublished{Reiner2020notes,\n  author = {Reiner, Victor and White, Dennis},\n  title = {Some notes on {P}{\\'o}lya's theorem, {K}ostka numbers and the {RSK} correspondence},\n  year = {2020},\n  note = {Unpublished notes dated 7 April},\n  url = {https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf}\n}",
+"url": "https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
+"checked": true,
+"note": "Reiner’s publication list traces the questions to White’s seminar on 30 November 2012. The linked notes are dated 7 April 2020."
 },
 "solutions": []
 }
@@ -1856,7 +2193,19 @@ window.PROBLEMS = [
 "explain": "Hook formulas prove positivity for special families, including rectangular unions. Stanley’s conjecture for all triples of partitions remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-026",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The cited paper proves the conjecture for particular families of partitions.",
+"url": "https://arxiv.org/abs/2309.13870"
+},
+"sources": [
+"https://arxiv.org/abs/2309.13870",
+"https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/"
+],
+"page": "/problems/opac-026.html",
 "original": "https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/",
 "history": {
 "posed_by": "Richard Stanley",
@@ -1907,7 +2256,19 @@ window.PROBLEMS = [
 "explain": "The scaled coefficients are polynomials in α. It remains to prove that every coefficient is nonnegative for all allowed shapes.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-027",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [
+"https://arxiv.org/abs/1912.05203",
+"https://arxiv.org/abs/2403.02490"
+],
+"page": "/problems/opac-027.html",
 "original": "https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/",
 "history": {
 "posed_by": "Alexandersson and Féray",
@@ -1958,7 +2319,19 @@ window.PROBLEMS = [
 "explain": "At α = 1, factorial Schur functions give a positive rule. A positive formula satisfying the shifted Jack recursion for general α remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-028",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The preprint describes the specialisation at α = 1.",
+"url": "https://arxiv.org/abs/1912.05203"
+},
+"sources": [
+"https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/",
+"https://arxiv.org/abs/1912.05203"
+],
+"page": "/problems/opac-028.html",
 "original": "https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/",
 "history": {
 "posed_by": "Alexandersson and Féray",
@@ -2009,7 +2382,19 @@ window.PROBLEMS = [
 "explain": "A December 2026 preprint exchanges area and dinv on Dyck paths. The full problem asks for a bijection on word parking functions that also preserves the labels and their multiplicities.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-029",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The cited preprint concerns Dyck paths. The labelled problem remains open.",
+"url": "https://arxiv.org/abs/2612.06069"
+},
+"sources": [
+"https://arxiv.org/abs/2612.06069",
+"https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/"
+],
+"page": "/problems/opac-029.html",
 "original": "https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/",
 "history": {
 "posed_by": "Maria Gillespie",
@@ -2061,7 +2446,19 @@ window.PROBLEMS = [
 "explain": "In December 2026 preprints, Graham Hawkes and Nicholas Loehr each give a bijection that transposes the shape, preserves the entries with their multiplicities and swaps inv and maj.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-030",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Separate arXiv preprints by Hawkes and by Loehr (2026).",
+"url": "https://arxiv.org/abs/2612.15646"
+},
+"sources": [
+"https://arxiv.org/abs/2612.15646",
+"https://arxiv.org/abs/2612.15693"
+],
+"page": "/problems/opac-030.html",
 "original": "https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/",
 "history": {
 "posed_by": "Maria Gillespie",
@@ -2073,13 +2470,13 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Solution by Hawkes and Loehr",
+"title": "Separate proofs by Hawkes and by Loehr",
 "meta": "Two arXiv preprints · 2026",
 "href": "https://arxiv.org/abs/2612.15646",
 "state": "available",
 "also": [
 {
-"title": "Second preprint",
+"title": "Loehr’s preprint",
 "href": "https://arxiv.org/abs/2612.15693"
 }
 ],
@@ -2163,7 +2560,19 @@ window.PROBLEMS = [
 "explain": "Rhoades and Wilson computed the Hilbert series for the symmetric group with one commuting and one anticommuting set of variables. The full structure for general groups and numbers of sets remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-031",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The cited paper treats the Hilbert series for one set of each kind of variable.",
+"url": "https://arxiv.org/abs/2301.09763"
+},
+"sources": [
+"https://arxiv.org/abs/2301.09763",
+"https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/"
+],
+"page": "/problems/opac-031.html",
 "original": "https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/",
 "history": {
 "posed_by": "Mike Zabrocki",
@@ -2214,7 +2623,19 @@ window.PROBLEMS = [
 "explain": "Nenashev classified the external algebras. The corresponding classifications for central and internal algebras remain open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-032",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Nenashev’s classification applies to external zonotopal algebras.",
+"url": "https://arxiv.org/abs/1803.09966"
+},
+"sources": [
+"https://arxiv.org/abs/1803.09966",
+"https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/"
+],
+"page": "/problems/opac-032.html",
 "original": "https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/",
 "history": {
 "posed_by": "Gleb Nenashev",
@@ -2266,7 +2687,19 @@ window.PROBLEMS = [
 "explain": "Ervin and Jackson reduced both tests to arrows at sources or sinks. Whether every Banff quiver is Louise remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-033",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Ervin and Jackson simplify the tests for the two classes of quivers.",
+"url": "https://doi.org/10.5802/alco.352"
+},
+"sources": [
+"https://doi.org/10.5802/alco.352",
+"https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/"
+],
+"page": "/problems/opac-033.html",
 "original": "https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/",
 "history": {
 "posed_by": "Bucher and Machacek",
@@ -2318,7 +2751,20 @@ window.PROBLEMS = [
 "explain": "Ervin and Jackson proved that source and sink arrows suffice at each step of the Banff test, allowing quiver mutations.",
 "reviewed": "2026-12-18",
 "lean": true,
-"page": "#opac-034",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Algebraic Combinatorics 7 (2024), 853–860.",
+"url": "https://doi.org/10.5802/alco.352"
+},
+"sources": [
+"https://doi.org/10.5802/alco.352",
+"https://arxiv.org/abs/2305.17194",
+"https://github.com/SimonRJ/lean-proofs/tree/main/opac-034"
+],
+"page": "/problems/opac-034.html",
 "original": "https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/",
 "history": {
 "posed_by": "Bucher and Machacek",
@@ -2331,7 +2777,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Source and sink cuts suffice for Banff quivers",
-"meta": "Lean 4 project · 7 modules",
+"meta": "9 Lean files · Complete",
 "href": "lean/#opac-034",
 "state": "available",
 "also": [
@@ -2344,11 +2790,16 @@ window.PROBLEMS = [
 },
 {
 "title": "Solution by Ervin and Jackson",
-"meta": "arXiv preprint · 2023",
+"meta": "Algebraic Combinatorics 7 (2024), 853–860",
 "href": "https://arxiv.org/abs/2305.17194",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.5802/alco.352"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -2422,7 +2873,20 @@ window.PROBLEMS = [
 "explain": "Ervin and Jackson proved that every nonempty Banff quiver belongs to class P by reducing the test to sources and sinks.",
 "reviewed": "2026-12-18",
 "lean": true,
-"page": "#opac-035",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Algebraic Combinatorics 7 (2024), 853–860.",
+"url": "https://doi.org/10.5802/alco.352"
+},
+"sources": [
+"https://doi.org/10.5802/alco.352",
+"https://arxiv.org/abs/2305.17194",
+"https://github.com/SimonRJ/lean-proofs/tree/main/opac-035"
+],
+"page": "/problems/opac-035.html",
 "original": "https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/",
 "history": {
 "posed_by": "Bucher and Machacek",
@@ -2435,7 +2899,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Every nonempty Banff quiver is in class P",
-"meta": "Lean 4 project · builds on OPAC-034",
+"meta": "2 Lean files · Complete · Uses OPAC-034",
 "href": "lean/#opac-035",
 "state": "available",
 "also": [
@@ -2448,11 +2912,16 @@ window.PROBLEMS = [
 },
 {
 "title": "Solution by Ervin and Jackson",
-"meta": "arXiv preprint · 2023",
+"meta": "Algebraic Combinatorics 7 (2024), 853–860",
 "href": "https://arxiv.org/abs/2305.17194",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.5802/alco.352"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -2524,7 +2993,19 @@ window.PROBLEMS = [
 "explain": "Paul Zinn-Justin announced a rank-matrix criterion for selecting the half-turn symmetric matrices in the completion. In February 2025 he reported that his proof was unpublished.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-036",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Talk abstract",
+"note": "IPAM workshop, April 2024. No written proof is cited.",
+"url": "https://www.ipam.ucla.edu/abstract/?pcode=GSIWS2&tid=19598"
+},
+"sources": [
+"https://realopacblog.wordpress.com/2022/08/02/the-dedekind-macneille-completion-of-type-b-bruhat-order/",
+"https://www.ipam.ucla.edu/abstract/?pcode=GSIWS2&tid=19598"
+],
+"page": "/problems/opac-036.html",
 "original": "https://realopacblog.wordpress.com/2022/08/02/the-dedekind-macneille-completion-of-type-b-bruhat-order/",
 "history": {
 "posed_by": "Sam Hopkins",
@@ -2532,16 +3013,21 @@ window.PROBLEMS = [
 "solved_by": "Paul Zinn-Justin",
 "solved_year": 2024,
 "checked": true,
-"note": "Announced in a talk; no written proof yet"
+"note": "In February 2025, Zinn-Justin said the proof was unpublished."
 },
 "slots": [
 {
 "title": "Announced by Zinn-Justin",
-"meta": "Talk abstract · no written proof yet",
+"meta": "Talk abstract · April 2024",
 "href": "https://www.ipam.ucla.edu/abstract/?pcode=GSIWS2&tid=19598",
 "state": "announced",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "OPAC discussion",
+"href": "https://realopacblog.wordpress.com/2022/08/02/the-dedekind-macneille-completion-of-type-b-bruhat-order/"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -2567,10 +3053,10 @@ window.PROBLEMS = [
 "solution": {
 "formal": {
 "definitions": [],
-"statement": "Announced result. Zinn-Justin announced a new explicit description of the Dedekind–MacNeille completion $\\widehat{B_n}$ of type B Bruhat order, in terms of alternating sign matrices; according to the OPAC record it selects the elements of $\\widehat{B_n}$ among the half-turn symmetric alternating sign matrices of size $2n$ by a condition on their rank matrices $r_{i,j}(A)$.",
-"source": "IPAM talk abstract, Workshop II: Integrability and Algebraic Combinatorics, April 2024; rank-matrix form as reported in the OPAC record",
-"checked": false,
-"caveat": "Announced in a talk only; no written statement or proof has appeared (unpublished as of February 2025)."
+"statement": "Paul Zinn-Justin announced a description of $\\widehat{B_n}$ in terms of alternating sign matrices. In a subsequent comment on the OPAC post he described a condition on rank matrices selecting the required half-turn symmetric alternating sign matrices.",
+"source": "IPAM talk abstract (April 2024) and Zinn-Justin’s comment on OPAC-036 (23 February 2025)",
+"checked": true,
+"caveat": "These sources document the announcement. They do not give the proof."
 }
 }
 },
@@ -2594,7 +3080,7 @@ window.PROBLEMS = [
 "bibtex": "@misc{ZinnJustin2024macneille,\n  author = {Zinn-Justin, Paul},\n  title = {The {M}ac{N}eille completion of the type {B} {B}ruhat poset},\n  howpublished = {Talk, IPAM Workshop II: Integrability and Algebraic Combinatorics, UCLA},\n  year = {2024},\n  note = {Workshop held 15--19 April 2024},\n  url = {https://www.ipam.ucla.edu/abstract/?pcode=GSIWS2&tid=19598}\n}",
 "url": "https://www.ipam.ucla.edu/abstract/?pcode=GSIWS2&tid=19598",
 "checked": true,
-"note": "Announced in a talk only; no written proof. Exact date of the talk within the workshop week not shown on the abstract page."
+"note": "Zinn-Justin discussed the criterion in a comment on the OPAC post on 23 February 2025."
 }
 ]
 }
@@ -2610,7 +3096,19 @@ window.PROBLEMS = [
 "explain": "Counting antichains gives values through n = 10 in OEIS A378072. A general enumeration formula remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#opac-037",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [
+"https://oeis.org/A378072",
+"https://realopacblog.wordpress.com/2022/08/02/the-dedekind-macneille-completion-of-type-b-bruhat-order/"
+],
+"page": "/problems/opac-037.html",
 "original": "https://realopacblog.wordpress.com/2022/08/02/the-dedekind-macneille-completion-of-type-b-bruhat-order/",
 "history": {
 "posed_by": "Sam Hopkins",
@@ -2661,7 +3159,20 @@ window.PROBLEMS = [
 "explain": "Simon Watts’s December 2026 preprint gives a row with more negative entries than the sign row in every sufficiently large degree. Theorem A concerns the comparison with sign. The exact maximum remains open.",
 "reviewed": "2026-12-16",
 "lean": true,
-"page": "#opac-038",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Watts, Zenodo (2026), version 1.0.0. The disproof is Theorem A.",
+"url": "https://doi.org/10.5281/zenodo.25224583"
+},
+"sources": [
+"https://doi.org/10.5281/zenodo.25224583",
+"https://github.com/SimonRJ/lean-proofs/tree/main/opac-038",
+"https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries"
+],
+"page": "/problems/opac-038.html",
 "original": "https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/",
 "history": {
 "posed_by": "Sam Hopkins",
@@ -2674,7 +3185,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Theorem A in Lean 4",
-"meta": "726 modules · replay log and audit",
+"meta": "729 Lean files · Complete",
 "href": "lean/#opac-038",
 "state": "available",
 "also": [
@@ -2749,8 +3260,8 @@ window.PROBLEMS = [
 "text": "S. Hopkins, Row of the character table of symmetric group with most negative entries, MathOverflow question 420865 (2022). https://mathoverflow.net/questions/420865",
 "bibtex": "@misc{Hopkins2022row,\n  author = {Hopkins, Sam},\n  title = {Row of the character table of symmetric group with most negative entries},\n  howpublished = {MathOverflow},\n  note = {Question 420865},\n  year = {2022},\n  url = {https://mathoverflow.net/questions/420865}\n}",
 "url": "https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries",
-"checked": false,
-"note": "MathOverflow page could not be opened; title from the URL, asker and date (22 April 2022) from the problem register. Restated as OPAC-038 in the post 'Maximizing negative entries in symmetric group character tables' (submitted by Sam Hopkins, 2 May 2025), https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/."
+"checked": true,
+"note": "Sam Hopkins asked the question on 22 April 2022 and restated it as OPAC-038 on 2 May 2025."
 },
 "solutions": [
 {
@@ -2771,10 +3282,22 @@ window.PROBLEMS = [
 "topic": "Face numbers",
 "status": "solved",
 "label": "Solved",
-"explain": "The g-theorem extends to simplicial homology spheres. Their h-vectors increase weakly up to the middle and satisfy the same growth conditions as those of simplicial polytopes. The solution is currently preprint/manuscript only, not journal-published.",
+"explain": "The g-theorem extends to simplicial homology spheres. Their h-vectors increase weakly up to the middle and satisfy the same growth conditions as those of simplicial polytopes.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-01",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Adiprasito, arXiv (2018).",
+"url": "https://arxiv.org/abs/1812.10454"
+},
+"sources": [
+"https://arxiv.org/abs/2101.07245",
+"https://arxiv.org/abs/1812.10454"
+],
+"page": "/problems/stanley-01.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=3",
 "history": {
 "posed_by": "Peter McMullen",
@@ -2839,8 +3362,8 @@ window.PROBLEMS = [
 "text": "P. McMullen, The numbers of faces of simplicial polytopes, Israel J. Math. 9 (1971), 559–570.",
 "bibtex": "@article{McMullen1971numbers,\n  author = {McMullen, Peter},\n  title = {The numbers of faces of simplicial polytopes},\n  journal = {Israel Journal of Mathematics},\n  volume = {9},\n  year = {1971},\n  pages = {559--570},\n  doi = {10.1007/BF02771471}\n}",
 "url": "https://doi.org/10.1007/BF02771471",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; DOI not opened. McMullen conjectured the g-theorem for simplicial polytopes; the sphere version is the g-conjecture as stated in Stanley's survey."
+"checked": true,
+"note": "McMullen conjectured the polytope case. Stanley’s survey states the sphere version."
 },
 "solutions": [
 {
@@ -2864,7 +3387,19 @@ window.PROBLEMS = [
 "explain": "Karu proved the required inequalities for all convex polytopes, including those with no rational realisation. Stanley’s broader question for Gorenstein* lattices remains open, so “solved” here is for polytopes.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-02",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Inventiones Mathematicae 157 (2004), 419–447.",
+"url": "https://doi.org/10.1007/s00222-004-0358-3"
+},
+"sources": [
+"https://arxiv.org/abs/math/0112087",
+"https://math.mit.edu/~rstan/papers/problems_update.html"
+],
+"page": "/problems/stanley-02.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=4",
 "history": {
 "posed_by": "Richard Stanley",
@@ -2877,11 +3412,16 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Solution by Karu",
-"meta": "arXiv preprint · 2001",
+"meta": "Inventiones Mathematicae 157 (2004), 419–447",
 "href": "https://arxiv.org/abs/math/0112087",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.1007/s00222-004-0358-3"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -2928,16 +3468,16 @@ window.PROBLEMS = [
 "text": "R. P. Stanley, Generalized h-vectors, intersection cohomology of toric varieties, and related results, in Commutative Algebra and Combinatorics, Adv. Stud. Pure Math. 11 (1987), 187–213.",
 "bibtex": "@incollection{Stanley1987generalized,\n  author = {Stanley, Richard P.},\n  title = {Generalized $h$-vectors, intersection cohomology of toric varieties, and related results},\n  booktitle = {Commutative Algebra and Combinatorics},\n  series = {Advanced Studies in Pure Mathematics},\n  volume = {11},\n  publisher = {North-Holland},\n  year = {1987},\n  pages = {187--213},\n  doi = {10.2969/aspm/01110187}\n}",
 "url": "https://doi.org/10.2969/aspm/01110187",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; DOI not opened."
+"checked": true,
+"note": "Stanley introduced the generalised h-vector in this chapter."
 },
 "solutions": [
 {
 "text": "K. Karu, Hard Lefschetz theorem for nonrational polytopes, Invent. Math. 157 (2004), 419–447. arXiv:math/0112087.",
 "bibtex": "@article{Karu2004hard,\n  author = {Karu, Kalle},\n  title = {Hard {L}efschetz theorem for nonrational polytopes},\n  journal = {Inventiones Mathematicae},\n  volume = {157},\n  year = {2004},\n  pages = {419--447},\n  doi = {10.1007/s00222-004-0358-3},\n  eprint = {math/0112087},\n  archivePrefix = {arXiv}\n}",
-"url": "https://arxiv.org/abs/math/0112087",
+"url": "https://doi.org/10.1007/s00222-004-0358-3",
 "checked": true,
-"note": "Title, author and date (v1 11 Dec 2001) read on arXiv; journal volume, pages and DOI not opened. Settles the polytope case; Bressler and Lunts strengthened it (arXiv:math/0302236)."
+"note": "Karu proves the polytope case. Bressler and Lunts give a strengthening in arXiv:math/0302236."
 }
 ]
 }
@@ -2953,7 +3493,19 @@ window.PROBLEMS = [
 "explain": "The bound holds through dimension four. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-03",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The linked article proves the bound under additional reflection symmetries.",
+"url": "https://doi.org/10.37236/13956"
+},
+"sources": [
+"https://doi.org/10.37236/13956",
+"https://mathworld.wolfram.com/Kalais3dConjecture.html"
+],
+"page": "/problems/stanley-03.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=5",
 "history": {
 "posed_by": "Gil Kalai",
@@ -3003,7 +3555,19 @@ window.PROBLEMS = [
 "explain": "Choi’s December 2026 preprint proves the inequality for flag homology spheres over the field of two elements. Stanley’s broader question for rational homology spheres remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-04",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The preprint covers flag homology spheres over the field with two elements.",
+"url": "https://arxiv.org/abs/2612.19833"
+},
+"sources": [
+"https://arxiv.org/abs/2612.19833",
+"https://math.mit.edu/~rstan/papers/problems.pdf#page=3"
+],
+"page": "/problems/stanley-04.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=5",
 "history": {
 "posed_by": "Charney and Davis",
@@ -3037,8 +3601,8 @@ window.PROBLEMS = [
 "text": "R. Charney and M. Davis, The Euler characteristic of a nonpositively curved, piecewise Euclidean manifold, Pacific J. Math. 171 (1995), 117–137.",
 "bibtex": "@article{Charney1995euler,\n  author = {Charney, Ruth and Davis, Michael},\n  title = {The {E}uler characteristic of a nonpositively curved, piecewise {E}uclidean manifold},\n  journal = {Pacific Journal of Mathematics},\n  volume = {171},\n  year = {1995},\n  pages = {117--137},\n  doi = {10.2140/pjm.1995.171.117}\n}",
 "url": "https://doi.org/10.2140/pjm.1995.171.117",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; DOI not opened. Stanley's broader Gorenstein* version is in his 1999 survey."
+"checked": true,
+"note": "Stanley’s survey discusses a broader formulation for Gorenstein* complexes."
 },
 "solutions": []
 }
@@ -3054,7 +3618,18 @@ window.PROBLEMS = [
 "explain": "Doolittle and Goeckner constructed a 2-fold acyclic complex whose faces cannot be partitioned into Boolean intervals of rank two.",
 "reviewed": "2026-12-18",
 "lean": true,
-"page": "#stanley-05",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Combinatorial Theory 1, article 13 (2021).",
+"url": "https://doi.org/10.5070/C61055379"
+},
+"sources": [
+"https://arxiv.org/abs/1811.08518"
+],
+"page": "/problems/stanley-05.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=6",
 "history": {
 "posed_by": "Richard Stanley",
@@ -3067,7 +3642,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Doolittle and Goeckner’s Ω₃ in Lean 4",
-"meta": "8 modules · Mathlib",
+"meta": "9 Lean files · Complete",
 "href": "lean/#stanley-05",
 "state": "available",
 "also": [
@@ -3080,11 +3655,16 @@ window.PROBLEMS = [
 },
 {
 "title": "Solution by Doolittle and Goeckner",
-"meta": "arXiv preprint · 2018",
+"meta": "Combinatorial Theory 1, article 13 (2021)",
 "href": "https://arxiv.org/abs/1811.08518",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.5070/C61055379"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -3129,10 +3709,10 @@ window.PROBLEMS = [
 "cite": {
 "original": {
 "text": "R. P. Stanley, A combinatorial decomposition of acyclic simplicial complexes, Discrete Math. 120 (1993), 175–182.",
-"bibtex": "@article{Stanley1993combinatorial,\n  author = {Stanley, Richard P.},\n  title = {A combinatorial decomposition of acyclic simplicial complexes},\n  journal = {Discrete Mathematics},\n  volume = {120},\n  year = {1993},\n  pages = {175--182}\n}",
-"url": "https://math.mit.edu/~rstan/papers/problems.pdf",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; publisher page not opened, no DOI given."
+"bibtex": "@article{Stanley1993combinatorial,\n  author = {Stanley, Richard P.},\n  title = {A combinatorial decomposition of acyclic simplicial complexes},\n  journal = {Discrete Mathematics},\n  volume = {120},\n  year = {1993},\n  pages = {175--182},\n  doi = {10.1016/0012-365X(93)90574-D}\n}",
+"url": "https://doi.org/10.1016/0012-365X(93)90574-D",
+"checked": true,
+"note": "Stanley lists this paper as number 90 in his annotated bibliography."
 },
 "solutions": [
 {
@@ -3156,7 +3736,19 @@ window.PROBLEMS = [
 "explain": "Duval, Goeckner, Klivans and Martin constructed a Cohen–Macaulay complex for which no such partition exists.",
 "reviewed": "2026-12-19",
 "lean": true,
-"page": "#stanley-06",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Advances in Mathematics 299 (2016), 381–395.",
+"url": "https://doi.org/10.1016/j.aim.2016.05.011"
+},
+"sources": [
+"https://arxiv.org/abs/1504.04279",
+"https://github.com/SimonRJ/lean-proofs/tree/main/stanley-06"
+],
+"page": "/problems/stanley-06.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=7",
 "history": {
 "posed_by": "Richard Stanley",
@@ -3169,7 +3761,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Cohen–Macaulay partitionability in Lean 4",
-"meta": "Lean 4 project · 8 modules",
+"meta": "10 Lean files · Complete",
 "href": "lean/#stanley-06",
 "state": "available",
 "also": [
@@ -3182,11 +3774,16 @@ window.PROBLEMS = [
 },
 {
 "title": "Solution by Duval, Goeckner, Klivans and Martin",
-"meta": "arXiv preprint · 2015",
+"meta": "Advances in Mathematics 299 (2016), 381–395",
 "href": "https://arxiv.org/abs/1504.04279",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.1016/j.aim.2016.05.011"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -3235,8 +3832,8 @@ window.PROBLEMS = [
 "text": "R. P. Stanley, Balanced Cohen–Macaulay complexes, Trans. Amer. Math. Soc. 249 (1979), 139–157.",
 "bibtex": "@article{Stanley1979balanced,\n  author = {Stanley, Richard P.},\n  title = {Balanced {C}ohen--{M}acaulay complexes},\n  journal = {Transactions of the American Mathematical Society},\n  volume = {249},\n  year = {1979},\n  pages = {139--157},\n  doi = {10.1090/S0002-9947-1979-0526314-6}\n}",
 "url": "https://doi.org/10.1090/S0002-9947-1979-0526314-6",
-"checked": false,
-"note": "From memory, not opened; this paper is not in the survey's reference list. Garsia asked the question independently: A. M. Garsia, Combinatorial methods in the theory of Cohen–Macaulay rings, Adv. Math. 38 (1980), 229–266."
+"checked": true,
+"note": "Stanley lists this paper as number 36 in his annotated bibliography. Garsia independently raised the question."
 },
 "solutions": [
 {
@@ -3244,7 +3841,7 @@ window.PROBLEMS = [
 "bibtex": "@article{Duval2016nonpartitionable,\n  author = {Duval, Art M. and Goeckner, Bennet and Klivans, Caroline J. and Martin, Jeremy L.},\n  title = {A non-partitionable {C}ohen--{M}acaulay simplicial complex},\n  journal = {Advances in Mathematics},\n  volume = {299},\n  year = {2016},\n  pages = {381--395},\n  doi = {10.1016/j.aim.2016.05.011},\n  eprint = {1504.04279},\n  archivePrefix = {arXiv}\n}",
 "url": "https://doi.org/10.1016/j.aim.2016.05.011",
 "checked": true,
-"note": "Title, authors and DOI read on arXiv; volume and pages not opened."
+"note": "The preprint first appeared in 2015. The journal article appeared in 2016."
 }
 ]
 }
@@ -3260,7 +3857,18 @@ window.PROBLEMS = [
 "explain": "Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-07",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Compositio Mathematica 142 (2006), 701–718.",
+"url": "https://doi.org/10.1112/S0010437X06001928"
+},
+"sources": [
+"https://arxiv.org/abs/math/0410513"
+],
+"page": "/problems/stanley-07.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=9",
 "history": {
 "posed_by": "Richard Stanley",
@@ -3273,11 +3881,16 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Solution by Karu",
-"meta": "arXiv preprint · 2004",
+"meta": "Compositio Mathematica 142 (2006), 701–718",
 "href": "https://arxiv.org/abs/math/0410513",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.1112/S0010437X06001928"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -3325,16 +3938,16 @@ window.PROBLEMS = [
 "text": "R. P. Stanley, Flag f-vectors and the cd-index, Math. Z. 216 (1994), 483–499.",
 "bibtex": "@article{Stanley1994flag,\n  author = {Stanley, Richard P.},\n  title = {Flag $f$-vectors and the $cd$-index},\n  journal = {Mathematische Zeitschrift},\n  volume = {216},\n  year = {1994},\n  pages = {483--499},\n  doi = {10.1007/BF02572336}\n}",
 "url": "https://doi.org/10.1007/BF02572336",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; DOI not opened."
+"checked": true,
+"note": ""
 },
 "solutions": [
 {
 "text": "K. Karu, The cd-index of fans and posets, Compos. Math. 142 (2006), 701–718. arXiv:math/0410513.",
 "bibtex": "@article{Karu2006cdindex,\n  author = {Karu, Kalle},\n  title = {The $cd$-index of fans and posets},\n  journal = {Compositio Mathematica},\n  volume = {142},\n  year = {2006},\n  pages = {701--718},\n  doi = {10.1112/S0010437X06001928},\n  eprint = {math/0410513},\n  archivePrefix = {arXiv}\n}",
-"url": "https://arxiv.org/abs/math/0410513",
+"url": "https://doi.org/10.1112/S0010437X06001928",
 "checked": true,
-"note": "arXiv entry (v1 24 Oct 2004) read, titled 'The cd-index of fans and lattices' there; journal title, volume, pages and DOI not opened."
+"note": "The arXiv version is titled “The cd-index of fans and lattices”."
 }
 ]
 }
@@ -3350,7 +3963,18 @@ window.PROBLEMS = [
 "explain": "Athanasiadis proved that the next-to-last entry is nonnegative. Nonnegativity of every entry and the stronger growth condition for Gorenstein* complexes remain open in general.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-08",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Athanasiadis proves nonnegativity for the next-to-last entry.",
+"url": "https://arxiv.org/abs/1105.3148"
+},
+"sources": [
+"https://arxiv.org/abs/1105.3148"
+],
+"page": "/problems/stanley-08.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=10",
 "history": {
 "posed_by": "Ron Adin",
@@ -3402,7 +4026,19 @@ window.PROBLEMS = [
 "explain": "Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. A general rule and the full Foulkes inequality remain open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-09",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The linked preprint gives a counting rule for output partitions with at most two rows.",
+"url": "https://arxiv.org/abs/2511.02312"
+},
+"sources": [
+"https://arxiv.org/abs/2511.02312",
+"https://arxiv.org/abs/1509.03944"
+],
+"page": "/problems/stanley-09.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=12",
 "history": {
 "posed_by": "H. O. Foulkes",
@@ -3436,8 +4072,8 @@ window.PROBLEMS = [
 "text": "H. O. Foulkes, Concomitants of the quintic and sextic up to degree four in the coefficients of the ground form, J. London Math. Soc. 25 (1950), 205–209.",
 "bibtex": "@article{Foulkes1950concomitants,\n  author = {Foulkes, H. O.},\n  title = {Concomitants of the quintic and sextic up to degree four in the coefficients of the ground form},\n  journal = {Journal of the London Mathematical Society},\n  volume = {25},\n  year = {1950},\n  pages = {205--209},\n  doi = {10.1112/jlms/s1-25.3.205}\n}",
 "url": "https://doi.org/10.1112/jlms/s1-25.3.205",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; DOI not opened. The plethysm problem itself is stated in Stanley's 1999 survey."
+"checked": true,
+"note": "The broader plethysm problem appears in Stanley’s survey."
 },
 "solutions": []
 }
@@ -3453,7 +4089,19 @@ window.PROBLEMS = [
 "explain": "Lauda and Panova’s December 2026 preprint gives a counting rule when one partition has at most two rows. A positive rule for arbitrary triples remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-10",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Lauda and Panova treat Kronecker coefficients with a two-row partition.",
+"url": "https://arxiv.org/abs/2612.11653"
+},
+"sources": [
+"https://arxiv.org/abs/2612.11653",
+"https://arxiv.org/abs/2507.14026"
+],
+"page": "/problems/stanley-10.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14",
 "history": {
 "posed_by": "Francis Murnaghan",
@@ -3487,8 +4135,8 @@ window.PROBLEMS = [
 "text": "F. D. Murnaghan, The analysis of the Kronecker product of irreducible representations of the symmetric group, Amer. J. Math. 60 (1938), 761–784.",
 "bibtex": "@article{Murnaghan1938analysis,\n  author = {Murnaghan, Francis D.},\n  title = {The analysis of the {K}ronecker product of irreducible representations of the symmetric group},\n  journal = {American Journal of Mathematics},\n  volume = {60},\n  year = {1938},\n  pages = {761--784},\n  doi = {10.2307/2371610}\n}",
 "url": "https://doi.org/10.2307/2371610",
-"checked": false,
-"note": "From memory, not opened. Kronecker coefficients go back to Murnaghan; the request for a positive combinatorial rule is as stated in Stanley's 1999 survey, which can be cited alongside."
+"checked": true,
+"note": "Murnaghan studied these coefficients in 1938. The request for a positive combinatorial rule is stated in Stanley’s survey."
 },
 "solutions": []
 }
@@ -3501,22 +4149,34 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "solved",
 "label": "Solved",
-"explain": "Two December 2026 preprints give general rules for multiplying Schubert polynomials. Lam counts odd source words derived from inversion diagrams, and Spink and Tewari give a nonnegative algorithm.",
+"explain": "Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-11",
+"leanStatus": "none",
+"leanLabel": "External files",
+"leanSupplement": "https://websites.umich.edu/~tfylam/SchubertLean.zip",
+"publication": {
+"label": "Preprint",
+"note": "Separate arXiv preprints by Lam and by Spink and Tewari (2026).",
+"url": "https://arxiv.org/abs/2612.22673"
+},
+"sources": [
+"https://arxiv.org/abs/2612.22673",
+"https://arxiv.org/abs/2612.18835"
+],
+"page": "/problems/stanley-11.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14",
 "history": {
 "posed_by": "Richard Stanley",
 "posed_year": 1999,
-"solved_by": "Lam; Spink and Tewari",
+"solved_by": "Thomas Lam and, independently, Hunter Spink and Vasu Tewari",
 "solved_year": 2026,
-"checked": false,
-"note": "The question goes back to the 1980s"
+"checked": true,
+"note": "The question predates Stanley’s list. The date shown is for the survey draft."
 },
 "slots": [
 {
-"title": "Solution by Lam; Spink and Tewari",
+"title": "Separate proofs by Lam and by Spink and Tewari",
 "meta": "Two arXiv preprints · 2026",
 "href": "https://arxiv.org/abs/2612.22673",
 "state": "available",
@@ -3524,6 +4184,10 @@ window.PROBLEMS = [
 {
 "title": "Spink and Tewari preprint",
 "href": "https://arxiv.org/abs/2612.18835"
+},
+{
+"title": "Lam’s external Lean files (ZIP)",
+"href": "https://websites.umich.edu/~tfylam/SchubertLean.zip"
 }
 ],
 "kind": "paper"
@@ -3550,10 +4214,10 @@ window.PROBLEMS = [
 "solution": {
 "formal": {
 "definitions": [],
-"statement": "Theorem (Lam, arXiv:2612.22673). For all permutations $u,v,w$, the Schubert structure constant $c^w_{uv}$ equals the number of certain odd source words built from inversion diagrams. Theorem (Spink and Tewari, arXiv:2612.18835). There is an algorithm computing every $c^w_{uv}$ in which all quantities are nonnegative, giving a combinatorial proof that $c^w_{uv}\\ge0$.",
-"source": "arXiv:2612.22673 and arXiv:2612.18835 (abstract pages not read); stated from the site's status summary",
-"checked": false,
-"caveat": "Both are unrefereed December 2026 preprints, and the theorems here were not read on the papers themselves."
+"statement": "Lam counts odd source words associated with the inversion diagrams of the permutations. This count equals the Schubert structure constant $c^w_{uv}$. Spink and Tewari express the structure constant as a sum of integer squares with positive rational weights. Both formulas give $c^w_{uv}\\ge 0$.",
+"source": "Lam, arXiv:2612.22673v2, Theorem 1.3, and Spink and Tewari, arXiv:2612.18835v1, introduction",
+"checked": true,
+"caveat": "Both papers are preprints. Neither claims to settle the stronger computational complexity question."
 }
 }
 },
@@ -3577,18 +4241,18 @@ window.PROBLEMS = [
 },
 "solutions": [
 {
-"text": "Lam, preprint (2026). arXiv:2612.22673.",
-"bibtex": "@misc{Lam2026schubert,\n  author = {Lam},\n  year = {2026},\n  eprint = {2612.22673},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO}\n}",
+"text": "T. Lam, A combinatorial rule for Schubert multiplication, preprint (2026). arXiv:2612.22673.",
+"bibtex": "@misc{Lam2026schubert,\n  author = {Lam, Thomas},\n  title = {A combinatorial rule for {S}chubert multiplication},\n  year = {2026},\n  eprint = {2612.22673},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO}\n}",
 "url": "https://arxiv.org/abs/2612.22673",
-"checked": false,
-"note": "arXiv abstract page could not be read (fetch rate limit); title and full author names not verified. Fill from the arXiv page before publishing."
+"checked": true,
+"note": "Submitted 14 December 2026 and revised 17 December 2026. See Theorem 1.3."
 },
 {
-"text": "H. Spink and V. Tewari, preprint (2026). arXiv:2612.18835.",
-"bibtex": "@misc{Spink2026schubert,\n  author = {Spink, Hunter and Tewari, Vasu},\n  year = {2026},\n  eprint = {2612.18835},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO}\n}",
+"text": "H. Spink and V. Tewari, A nonnegative formula for Schubert structure constants, preprint (2026). arXiv:2612.18835.",
+"bibtex": "@misc{Spink2026schubert,\n  author = {Spink, Hunter and Tewari, Vasu},\n  title = {A nonnegative formula for {S}chubert structure constants},\n  year = {2026},\n  eprint = {2612.18835},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO}\n}",
 "url": "https://arxiv.org/abs/2612.18835",
-"checked": false,
-"note": "arXiv abstract page could not be read (fetch rate limit); title not verified, first names from memory. Fill from the arXiv page before publishing."
+"checked": true,
+"note": "Submitted 11 December 2026. The introduction discusses what counts as a combinatorial formula."
 }
 ]
 }
@@ -3604,7 +4268,19 @@ window.PROBLEMS = [
 "explain": "The row sum is a multiplicity in the conjugation action. A direct combinatorial rule for counting it for every partition remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-12",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [
+"https://arxiv.org/abs/1603.05898",
+"https://arxiv.org/pdf/2611.33966#page=7"
+],
+"page": "/problems/stanley-12.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=15",
 "history": {
 "posed_by": "Richard Stanley",
@@ -3655,7 +4331,18 @@ window.PROBLEMS = [
 "explain": "Mark Haiman proved that every coefficient in the Schur expansion of a modified Macdonald polynomial is a polynomial in q and t with nonnegative integer coefficients.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-13",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Journal of the American Mathematical Society 14 (2001), 941–1006.",
+"url": "https://doi.org/10.1090/S0894-0347-01-00373-3"
+},
+"sources": [
+"https://arxiv.org/abs/math/0010246"
+],
+"page": "/problems/stanley-13.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=16",
 "history": {
 "posed_by": "Ian Macdonald",
@@ -3668,11 +4355,16 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Solution by Haiman",
-"meta": "arXiv preprint · 2000",
+"meta": "Journal of the American Mathematical Society 14 (2001), 941–1006",
 "href": "https://arxiv.org/abs/math/0010246",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.1090/S0894-0347-01-00373-3"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -3721,16 +4413,16 @@ window.PROBLEMS = [
 "text": "I. G. Macdonald, A new class of symmetric functions, Publ. I.R.M.A. Strasbourg 372/S-20, Actes 20e Séminaire Lotharingien (1988), 131–171.",
 "bibtex": "@inproceedings{Macdonald1988new,\n  author = {Macdonald, I. G.},\n  title = {A new class of symmetric functions},\n  booktitle = {Actes du 20e S{\\'e}minaire Lotharingien},\n  series = {Publ. I.R.M.A. Strasbourg},\n  number = {372/S-20},\n  year = {1988},\n  pages = {131--171}\n}",
 "url": "https://www.mat.univie.ac.at/~slc/opapers/s20macdonald.html",
-"checked": false,
-"note": "From memory, not opened; the survey's reference list does not contain this paper. URL is the Séminaire Lotharingien archive and was not checked."
+"checked": true,
+"note": "The Séminaire Lotharingien de Combinatoire archive lists this paper as B20a."
 },
 "solutions": [
 {
 "text": "M. Haiman, Hilbert schemes, polygraphs, and the Macdonald positivity conjecture, J. Amer. Math. Soc. 14 (2001), 941–1006. arXiv:math/0010246.",
 "bibtex": "@article{Haiman2001hilbert,\n  author = {Haiman, Mark},\n  title = {Hilbert schemes, polygraphs, and the {M}acdonald positivity conjecture},\n  journal = {Journal of the American Mathematical Society},\n  volume = {14},\n  year = {2001},\n  pages = {941--1006},\n  doi = {10.1090/S0894-0347-01-00373-3},\n  eprint = {math/0010246},\n  archivePrefix = {arXiv}\n}",
-"url": "https://arxiv.org/abs/math/0010246",
+"url": "https://doi.org/10.1090/S0894-0347-01-00373-3",
 "checked": true,
-"note": "Title, author and date (v1 25 Oct 2000) read on arXiv; journal volume, pages and DOI not opened."
+"note": "The preprint first appeared in 2000. The journal article appeared in 2001."
 }
 ]
 }
@@ -3746,7 +4438,19 @@ window.PROBLEMS = [
 "explain": "Assaf gave a combinatorial proof of LLT symmetry (2010); Haglund, Haiman and Loehr had earlier used the symmetry. Grojnowski and Haiman proved Schur positivity for all LLT polynomials (unpublished, 2006/07).",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-14",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Grojnowski and Haiman, author-hosted preprint (2007).",
+"url": "https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf"
+},
+"sources": [
+"https://arxiv.org/pdf/math/0409538#page=24",
+"https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf"
+],
+"page": "/problems/stanley-14.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=18",
 "history": {
 "posed_by": "Lascoux, Leclerc and Thibon",
@@ -3812,8 +4516,8 @@ window.PROBLEMS = [
 "text": "A. Lascoux, B. Leclerc and J.-Y. Thibon, Ribbon tableaux, Hall–Littlewood functions, quantum affine algebras, and unipotent varieties, J. Math. Phys. 38 (1997), 1041–1068.",
 "bibtex": "@article{Lascoux1997ribbon,\n  author = {Lascoux, Alain and Leclerc, Bernard and Thibon, Jean-Yves},\n  title = {Ribbon tableaux, {H}all--{L}ittlewood functions, quantum affine algebras, and unipotent varieties},\n  journal = {Journal of Mathematical Physics},\n  volume = {38},\n  year = {1997},\n  pages = {1041--1068},\n  doi = {10.1063/1.531807}\n}",
 "url": "https://doi.org/10.1063/1.531807",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; DOI not opened."
+"checked": true,
+"note": ""
 },
 "solutions": [
 {
@@ -3837,7 +4541,18 @@ window.PROBLEMS = [
 "explain": "Ben Elias and Geordie Williamson proved nonnegativity for every Coxeter group using the Hodge theory of Soergel bimodules.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-15",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Annals of Mathematics 180 (2014), 1089–1136.",
+"url": "https://doi.org/10.4007/annals.2014.180.3.6"
+},
+"sources": [
+"https://arxiv.org/abs/1212.0791"
+],
+"page": "/problems/stanley-15.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=18",
 "history": {
 "posed_by": "Kazhdan and Lusztig",
@@ -3850,11 +4565,16 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Solution by Elias and Williamson",
-"meta": "arXiv preprint · 2012",
+"meta": "Annals of Mathematics 180 (2014), 1089–1136",
 "href": "https://arxiv.org/abs/1212.0791",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.4007/annals.2014.180.3.6"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -3902,16 +4622,16 @@ window.PROBLEMS = [
 "text": "D. Kazhdan and G. Lusztig, Representations of Coxeter groups and Hecke algebras, Invent. Math. 53 (1979), 165–184.",
 "bibtex": "@article{Kazhdan1979representations,\n  author = {Kazhdan, David and Lusztig, George},\n  title = {Representations of {C}oxeter groups and {H}ecke algebras},\n  journal = {Inventiones Mathematicae},\n  volume = {53},\n  year = {1979},\n  pages = {165--184},\n  doi = {10.1007/BF01390031}\n}",
 "url": "https://doi.org/10.1007/BF01390031",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; DOI not opened."
+"checked": true,
+"note": ""
 },
 "solutions": [
 {
 "text": "B. Elias and G. Williamson, The Hodge theory of Soergel bimodules, Ann. of Math. (2) 180 (2014), 1089–1136. arXiv:1212.0791.",
 "bibtex": "@article{Elias2014hodge,\n  author = {Elias, Ben and Williamson, Geordie},\n  title = {The {H}odge theory of {S}oergel bimodules},\n  journal = {Annals of Mathematics (2)},\n  volume = {180},\n  year = {2014},\n  pages = {1089--1136},\n  doi = {10.4007/annals.2014.180.3.6},\n  number = {3},\n  eprint = {1212.0791},\n  archivePrefix = {arXiv}\n}",
-"url": "https://arxiv.org/abs/1212.0791",
+"url": "https://doi.org/10.4007/annals.2014.180.3.6",
 "checked": true,
-"note": "Journal reference read on arXiv; journal DOI not opened."
+"note": "The authors first posted the preprint in 2012."
 }
 ]
 }
@@ -3927,7 +4647,18 @@ window.PROBLEMS = [
 "explain": "Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A direct rule covering every coefficient in all finite and affine Weyl groups remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-16",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The paper gives a rule for the coefficient of q in finite simply laced Weyl groups.",
+"url": "https://arxiv.org/abs/1811.08184"
+},
+"sources": [
+"https://arxiv.org/abs/1811.08184"
+],
+"page": "/problems/stanley-16.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=18",
 "history": {
 "posed_by": "Richard Stanley",
@@ -3977,7 +4708,19 @@ window.PROBLEMS = [
 "explain": "Qiyue Tang’s November 2026 preprint proposes a proof in all sizes. Dong and Wu use Tang’s result as Lemma 2.4 in their December preprint without giving a separate proof.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-17",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Tang, Hexagon (2026), version 3. This is a proposed proof.",
+"url": "https://hexagonmath.org/2611.00219v3"
+},
+"sources": [
+"https://hexagonmath.org/2611.00219v3",
+"https://arxiv.org/pdf/2612.21372#page=6"
+],
+"page": "/problems/stanley-17.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=19",
 "history": {
 "posed_by": "John Stembridge",
@@ -4037,8 +4780,8 @@ window.PROBLEMS = [
 "text": "J. R. Stembridge, Some conjectures for immanants, Canad. J. Math. 44 (1992), 1079–1099.",
 "bibtex": "@article{Stembridge1992some,\n  author = {Stembridge, John R.},\n  title = {Some conjectures for immanants},\n  journal = {Canadian Journal of Mathematics},\n  volume = {44},\n  year = {1992},\n  pages = {1079--1099},\n  doi = {10.4153/CJM-1992-066-1}\n}",
 "url": "https://doi.org/10.4153/CJM-1992-066-1",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; DOI not opened."
+"checked": true,
+"note": ""
 },
 "solutions": [
 {
@@ -4062,7 +4805,19 @@ window.PROBLEMS = [
 "explain": "Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. The case of arbitrary Schur coefficients remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-18",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Lesnevich gives a reduction for hook shapes.",
+"url": "https://www.numdam.org/item/10.5802/alco.331.pdf"
+},
+"sources": [
+"https://www.numdam.org/item/10.5802/alco.331.pdf",
+"https://arxiv.org/abs/2410.12758"
+],
+"page": "/problems/stanley-18.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=20",
 "history": {
 "posed_by": "John Stembridge",
@@ -4096,8 +4851,8 @@ window.PROBLEMS = [
 "text": "J. R. Stembridge, Some conjectures for immanants, Canad. J. Math. 44 (1992), 1079–1099.",
 "bibtex": "@article{Stembridge1992some,\n  author = {Stembridge, John R.},\n  title = {Some conjectures for immanants},\n  journal = {Canadian Journal of Mathematics},\n  volume = {44},\n  year = {1992},\n  pages = {1079--1099},\n  doi = {10.4153/CJM-1992-066-1}\n}",
 "url": "https://doi.org/10.4153/CJM-1992-066-1",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; DOI not opened. The conjecture is Conjecture 4.1 there, per the survey."
+"checked": true,
+"note": "Stanley’s survey cites Conjecture 4.1 of this paper."
 },
 "solutions": []
 }
@@ -4113,7 +4868,19 @@ window.PROBLEMS = [
 "explain": "Keith McNulty’s preprints cover every partition through n = 10 and hook partitions of every size. The general case remains open.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-19",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The linked preprint reports a computational check through n = 10.",
+"url": "https://arxiv.org/abs/2610.41555"
+},
+"sources": [
+"https://arxiv.org/abs/2610.41555",
+"https://arxiv.org/pdf/2612.11330"
+],
+"page": "/problems/stanley-19.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=20",
 "history": {
 "posed_by": "Mark Haiman",
@@ -4132,8 +4899,8 @@ window.PROBLEMS = [
 "A polynomial $a_0+a_1q+\\cdots+a_mq^m$ is symmetric if $a_i=a_{m-i}$ and unimodal if $a_0\\le\\cdots\\le a_j\\ge\\cdots\\ge a_m$ for some $j$."
 ],
 "statement": "Conjecture (Haiman). For every $\\lambda\\vdash n$ and every $w\\in S_n$, $q^{\\ell(w)/2}\\,\\phi^\\lambda_q(C'_w)$ is a polynomial in $q$ with nonnegative integer coefficients that is symmetric about $q^{\\ell(w)/2}$ and unimodal.",
-"source": "Stanley survey, Problem 19 (normalisation reconstructed from Haiman 1993)",
-"checked": false
+"source": "Haiman (1993), Conjecture 2.1, and McNulty, arXiv:2610.41555v2, Conjecture 1.1",
+"checked": true
 }
 },
 "videos": {
@@ -4147,8 +4914,8 @@ window.PROBLEMS = [
 "text": "M. Haiman, Hecke algebra characters and immanant conjectures, J. Amer. Math. Soc. 6 (1993), 569–595.",
 "bibtex": "@article{Haiman1993hecke,\n  author = {Haiman, Mark},\n  title = {Hecke algebra characters and immanant conjectures},\n  journal = {Journal of the American Mathematical Society},\n  volume = {6},\n  year = {1993},\n  pages = {569--595},\n  doi = {10.1090/S0894-0347-1993-1186961-9}\n}",
 "url": "https://doi.org/10.1090/S0894-0347-1993-1186961-9",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; DOI not opened."
+"checked": true,
+"note": "Conjecture 2.1 is the version concerning monomial characters of the Hecke algebra."
 },
 "solutions": []
 }
@@ -4164,7 +4931,20 @@ window.PROBLEMS = [
 "explain": "Petter Brändén found counterexamples for labelled posets. John Stembridge then found counterexamples even for naturally labelled posets.",
 "reviewed": "2026-12-18",
 "lean": true,
-"page": "#stanley-20",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Electronic Research Announcements of the AMS 10 (2004), 155–158.",
+"url": "https://doi.org/10.1090/S1079-6762-04-00140-4"
+},
+"sources": [
+"https://arxiv.org/abs/math/0408312",
+"https://dept.math.lsa.umich.edu/~jrs/papers/pocon.pdf",
+"https://websites.umich.edu/~jrs/data/pocon/"
+],
+"page": "/problems/stanley-20.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=23",
 "history": {
 "posed_by": "Joseph Neggers",
@@ -4177,7 +4957,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Stembridge’s counterexample in Lean 4",
-"meta": "1 module · Mathlib",
+"meta": "1 Lean file · Complete",
 "href": "lean/#stanley-20",
 "state": "available",
 "also": [
@@ -4190,11 +4970,16 @@ window.PROBLEMS = [
 },
 {
 "title": "Solution by Brändén",
-"meta": "arXiv preprint · 2004",
+"meta": "Electronic Research Announcements of the AMS 10 (2004), 155–158",
 "href": "https://arxiv.org/abs/math/0408312",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.1090/S1079-6762-04-00140-4"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Brändén’s paper, explained",
@@ -4244,15 +5029,15 @@ window.PROBLEMS = [
 "bibtex": "@article{Neggers1978representations,\n  author = {Neggers, Joseph},\n  title = {Representations of finite partially ordered sets},\n  journal = {Journal of Combinatorics, Information \\& System Sciences},\n  volume = {3},\n  year = {1978},\n  pages = {113--133}\n}",
 "url": "https://math.mit.edu/~rstan/papers/problems.pdf",
 "checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; no DOI. Stanley extended it in 1986."
+"note": "The linked survey gives the reference to Neggers and discusses Stanley’s extension. The original paper has not been checked directly."
 },
 "solutions": [
 {
 "text": "P. Brändén, Counterexamples to the Neggers–Stanley conjecture, Electron. Res. Announc. Amer. Math. Soc. 10 (2004), 155–158. arXiv:math/0408312.",
 "bibtex": "@article{Branden2004counterexamples,\n  author = {Br{\\\"a}nd{\\'e}n, Petter},\n  title = {Counterexamples to the {N}eggers--{S}tanley conjecture},\n  journal = {Electronic Research Announcements of the American Mathematical Society},\n  volume = {10},\n  year = {2004},\n  pages = {155--158},\n  doi = {10.1090/S1079-6762-04-00140-4},\n  eprint = {math/0408312},\n  archivePrefix = {arXiv}\n}",
-"url": "https://arxiv.org/abs/math/0408312",
+"url": "https://doi.org/10.1090/S1079-6762-04-00140-4",
 "checked": true,
-"note": "arXiv v1 23 Aug 2004 read; journal identifier from Stanley's update page; pages not opened. Naturally labelled counterexamples: J. R. Stembridge, Trans. Amer. Math. Soc. (2007)."
+"note": "Brändén gave the first counterexamples. The Lean project studies a naturally labelled example by Stembridge."
 }
 ]
 }
@@ -4268,7 +5053,19 @@ window.PROBLEMS = [
 "explain": "Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-21",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Journal of the American Mathematical Society, published online in 2026.",
+"url": "https://doi.org/10.1090/jams/1090"
+},
+"sources": [
+"https://arxiv.org/abs/2410.12758",
+"https://doi.org/10.1090/jams/1090"
+],
+"page": "/problems/stanley-21.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=25",
 "history": {
 "posed_by": "Stanley and Stembridge",
@@ -4281,11 +5078,16 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Solution by Hikita",
-"meta": "arXiv preprint · 2024",
+"meta": "Journal of the American Mathematical Society, published online in 2026",
 "href": "https://arxiv.org/abs/2410.12758",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.1090/jams/1090"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -4313,7 +5115,7 @@ window.PROBLEMS = [
 "statement": "Theorem. If $P$ is a finite $(3+1)$-free poset, then the chromatic symmetric function $X_{\\operatorname{inc}(P)}$ is $e$-positive. Hikita obtains this as a corollary of a probabilistic interpretation of the coefficients of the elementary symmetric function expansion of the chromatic quasisymmetric function of a unit interval graph (the incomparability graph of a poset that is both $(3+1)$-free and $(2+2)$-free); Guay-Paquet's earlier reduction extends the unit interval case to all $(3+1)$-free posets.",
 "source": "arXiv:2410.12758v2, abstract",
 "checked": true,
-"caveat": "Unrefereed preprint (no journal reference listed); the reduction step is Guay-Paquet's earlier result."
+"caveat": "The reduction to unit interval graphs uses Guay-Paquet’s earlier result."
 }
 }
 },
@@ -4332,16 +5134,16 @@ window.PROBLEMS = [
 "text": "R. P. Stanley and J. R. Stembridge, On immanants of Jacobi–Trudi matrices and permutations with restricted position, J. Combin. Theory Ser. A 62 (1993), 261–279.",
 "bibtex": "@article{Stanley1993immanants,\n  author = {Stanley, Richard P. and Stembridge, John R.},\n  title = {On immanants of {J}acobi--{T}rudi matrices and permutations with restricted position},\n  journal = {Journal of Combinatorial Theory, Series A},\n  volume = {62},\n  year = {1993},\n  pages = {261--279},\n  doi = {10.1016/0097-3165(93)90048-D}\n}",
 "url": "https://doi.org/10.1016/0097-3165(93)90048-D",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; DOI not opened. The e-positivity form appears in Stanley, Adv. Math. 111 (1995), 166–194."
+"checked": true,
+"note": "The e-positivity formulation appears in Stanley, Advances in Mathematics 111 (1995), 166–194."
 },
 "solutions": [
 {
-"text": "T. Hikita, A proof of the Stanley–Stembridge conjecture, preprint (2024). arXiv:2410.12758.",
-"bibtex": "@misc{Hikita2024proof,\n  author = {Hikita, Tatsuyuki},\n  title = {A proof of the {S}tanley--{S}tembridge conjecture},\n  year = {2024},\n  eprint = {2410.12758},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO}\n}",
-"url": "https://arxiv.org/abs/2410.12758",
+"text": "T. Hikita, A proof of the Stanley–Stembridge conjecture, J. Amer. Math. Soc., published online in 2026. doi:10.1090/jams/1090. arXiv:2410.12758.",
+"bibtex": "@article{Hikita2026proof,\n  author = {Hikita, Tatsuyuki},\n  title = {A proof of the {S}tanley--{S}tembridge conjecture},\n  journal = {Journal of the American Mathematical Society},\n  year = {2026},\n  note = {Published online},\n  eprint = {2410.12758},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO},\n  doi = {10.1090/jams/1090}\n}",
+"url": "https://doi.org/10.1090/jams/1090",
 "checked": true,
-"note": "arXiv v1 16 Oct 2024 (v2 Dec 2025); no journal reference listed."
+"note": "The arXiv preprint first appeared in October 2024. The journal published the article online in 2026."
 }
 ]
 }
@@ -4354,10 +5156,22 @@ window.PROBLEMS = [
 "topic": "Graph theory",
 "status": "disproved",
 "label": "Disproved",
-"explain": "The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive. The solution is currently preprint/manuscript only, not journal-published.",
+"explain": "The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive.",
 "reviewed": "2026-12-16",
 "lean": true,
-"page": "#stanley-22",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Separate arXiv preprints by Prajapati and by Matherne and Morales (2026).",
+"url": "https://arxiv.org/abs/2607.26364"
+},
+"sources": [
+"https://arxiv.org/abs/2607.26364",
+"https://arxiv.org/abs/2607.21508"
+],
+"page": "/problems/stanley-22.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=25",
 "history": {
 "posed_by": "Vesselin Gasharov",
@@ -4370,7 +5184,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Two claw-free counterexamples in Lean 4",
-"meta": "9 modules · kernel replay",
+"meta": "10 Lean files · Complete",
 "href": "lean/#stanley-22",
 "state": "available",
 "also": [
@@ -4382,18 +5196,18 @@ window.PROBLEMS = [
 "kind": "lean"
 },
 {
-"title": "Solution by Prajapati",
-"meta": "arXiv preprint · 2026",
+"title": "Counterexamples by Prajapati and by Matherne and Morales",
+"meta": "Two arXiv preprints · 2026",
 "href": "https://arxiv.org/abs/2607.26364",
 "state": "available",
 "also": [
 {
-"title": "Illustrated note by Simon Watts",
-"href": "https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/stanley/stanley-22/project/paper/main.pdf"
-},
-{
 "title": "Matherne and Morales preprint",
 "href": "https://arxiv.org/abs/2607.21508"
+},
+{
+"title": "Illustrated note by Simon Watts",
+"href": "https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/stanley/stanley-22/project/paper/main.pdf"
 }
 ],
 "kind": "paper"
@@ -4424,7 +5238,7 @@ window.PROBLEMS = [
 "statement": "Counterexample. Let $H$ be the graph obtained from a $4$-cycle by attaching a triangle at each of two opposite vertices and a pendant edge at each of the other two, and let $G$ be the line graph of $H$. Then $G$ is a claw-free graph on $12$ vertices with $[s_{(3,3,3,3)}]X_G=-64$, so $X_G$ is not Schur-positive. Moreover every connected claw-free graph on at most $11$ vertices is Schur-positive, so $12$ is the minimum order of a counterexample, and among connected claw-free graphs on $12$ vertices exactly two isomorphism classes are not Schur-positive; the second has coefficient $-40$ at $(3,3,3,3)$.",
 "source": "arXiv:2607.26364, abstract",
 "checked": true,
-"caveat": "Unrefereed preprint; the independent counterexample of Matherne and Morales (arXiv:2607.21508) was not read here."
+"caveat": "The enumeration and minimality claims are from Prajapati’s preprint. A formal check of individual counterexamples does not establish the exhaustive search."
 }
 }
 },
@@ -4443,8 +5257,8 @@ window.PROBLEMS = [
 "text": "R. P. Stanley, Graph colorings and related symmetric functions: ideas and applications, Discrete Math. 193 (1998), 267–286.",
 "bibtex": "@article{Stanley1998graph,\n  author = {Stanley, Richard P.},\n  title = {Graph colorings and related symmetric functions: ideas and applications},\n  journal = {Discrete Mathematics},\n  volume = {193},\n  year = {1998},\n  pages = {267--286},\n  doi = {10.1016/S0012-365X(98)00146-0}\n}",
 "url": "https://doi.org/10.1016/S0012-365X(98)00146-0",
-"checked": false,
-"note": "Journal details confirmed on Stanley's papers page; DOI not opened. Stanley states the claw-free conjecture here and credits it to Gasharov."
+"checked": true,
+"note": "Stanley states the conjecture here and credits it to Gasharov."
 },
 "solutions": [
 {
@@ -4455,11 +5269,11 @@ window.PROBLEMS = [
 "note": "arXiv v1 29 Jul 2026 (v2 Aug 2026)."
 },
 {
-"text": "J. P. Matherne and A. H. Morales, preprint (2026). arXiv:2607.21508.",
-"bibtex": "@misc{Matherne2026claw,\n  author = {Matherne, Jacob P. and Morales, Alejandro H.},\n  year = {2026},\n  eprint = {2607.21508},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO}\n}",
+"text": "J. P. Matherne and A. H. Morales, Chromatic symmetric functions of claw-free graphs are not Schur positive, preprint (2026). arXiv:2607.21508.",
+"bibtex": "@misc{Matherne2026claw,\n  author = {Matherne, Jacob P. and Morales, Alejandro H.},\n  title = {Chromatic symmetric functions of claw-free graphs are not {S}chur positive},\n  year = {2026},\n  eprint = {2607.21508},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO}\n}",
 "url": "https://arxiv.org/abs/2607.21508",
-"checked": false,
-"note": "Independent counterexample (confirmed by Wang, Zhang and Zhao, arXiv:2607.27166); arXiv page rate-limited, so title not verified and first names from memory."
+"checked": true,
+"note": "Matherne and Morales also give counterexamples using line graphs."
 }
 ]
 }
@@ -4475,7 +5289,18 @@ window.PROBLEMS = [
 "explain": "Maria Chudnovsky and Paul Seymour proved that every zero of the independence polynomial of a claw-free graph is real.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-23",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Journal article",
+"note": "Journal of Combinatorial Theory, Series B 97 (2007), 350–357.",
+"url": "https://doi.org/10.1016/j.jctb.2006.06.001"
+},
+"sources": [
+"https://web.math.princeton.edu/~mchudnov/roots.pdf"
+],
+"page": "/problems/stanley-23.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=25",
 "history": {
 "posed_by": "Yahya Ould Hamidoune",
@@ -4488,11 +5313,16 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Solution by Chudnovsky and Seymour",
-"meta": "Paper · 2004",
+"meta": "Journal of Combinatorial Theory, Series B 97 (2007), 350–357",
 "href": "https://web.math.princeton.edu/~mchudnov/roots.pdf",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.1016/j.jctb.2006.06.001"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -4537,18 +5367,18 @@ window.PROBLEMS = [
 "cite": {
 "original": {
 "text": "Y. O. Hamidoune, On the numbers of independent k-sets in a claw free graph, J. Combin. Theory Ser. B 50 (1990), 241–244.",
-"bibtex": "@article{Hamidoune1990numbers,\n  author = {Hamidoune, Yahya Ould},\n  title = {On the numbers of independent $k$-sets in a claw free graph},\n  journal = {Journal of Combinatorial Theory, Series B},\n  volume = {50},\n  year = {1990},\n  pages = {241--244}\n}",
-"url": "https://math.mit.edu/~rstan/papers/problems.pdf",
-"checked": false,
-"note": "details from the reference list of Stanley's 1999 survey; no DOI opened. Stanley stated the real-roots conjecture in 1998 (Discrete Math. 193 (1998), 267–286)."
+"bibtex": "@article{Hamidoune1990numbers,\n  author = {Hamidoune, Yahya Ould},\n  title = {On the numbers of independent $k$-sets in a claw free graph},\n  journal = {Journal of Combinatorial Theory, Series B},\n  volume = {50},\n  year = {1990},\n  pages = {241--244},\n  doi = {10.1016/0095-8956(90)90079-F}\n}",
+"url": "https://doi.org/10.1016/0095-8956(90)90079-F",
+"checked": true,
+"note": "Hamidoune studied the numbers of independent sets. Stanley stated the real-roots conjecture in Discrete Mathematics 193 (1998), 267–286."
 },
 "solutions": [
 {
 "text": "M. Chudnovsky and P. Seymour, The roots of the independence polynomial of a clawfree graph, J. Combin. Theory Ser. B 97 (2007), 350–357.",
 "bibtex": "@article{Chudnovsky2007roots,\n  author = {Chudnovsky, Maria and Seymour, Paul},\n  title = {The roots of the independence polynomial of a clawfree graph},\n  journal = {Journal of Combinatorial Theory, Series B},\n  volume = {97},\n  year = {2007},\n  pages = {350--357},\n  doi = {10.1016/j.jctb.2006.06.001}\n}",
-"url": "https://web.math.princeton.edu/~mchudnov/roots.pdf",
+"url": "https://doi.org/10.1016/j.jctb.2006.06.001",
 "checked": true,
-"note": "Title, authors and dates (1 Feb 2004, revised 19 May 2006) read on the authors' PDF; journal volume, pages and DOI not opened."
+"note": "The authors’ manuscript is dated 1 February 2004, with a revision on 19 May 2006."
 }
 ]
 }
@@ -4564,7 +5394,19 @@ window.PROBLEMS = [
 "explain": "Brändén, Haglund, Visontai and Wagner proved the real-rootedness claim for monotone columns. Reversing the rows interchanges increasing and decreasing columns without changing the permanent.",
 "reviewed": "2026-12-19",
 "lean": true,
-"page": "#stanley-24",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Book chapter",
+"note": "Notions of Positivity and the Geometry of Polynomials (2011), 63–78.",
+"url": "https://doi.org/10.1007/978-3-0348-0142-3_5"
+},
+"sources": [
+"https://arxiv.org/abs/1010.2565",
+"https://github.com/SimonRJ/lean-proofs/tree/main/stanley-24"
+],
+"page": "/problems/stanley-24.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=26",
 "history": {
 "posed_by": "Haglund, Ono and Wagner",
@@ -4577,7 +5419,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Stanley-24 in Lean 4",
-"meta": "Lean 4 project · 4 modules",
+"meta": "6 Lean files · Complete",
 "href": "lean/#stanley-24",
 "state": "available",
 "also": [
@@ -4590,11 +5432,16 @@ window.PROBLEMS = [
 },
 {
 "title": "Solution by Brändén, Haglund, Visontai and Wagner",
-"meta": "arXiv preprint · 2010",
+"meta": "Notions of Positivity and the Geometry of Polynomials (2011), 63–78",
 "href": "https://arxiv.org/abs/1010.2565",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Book chapter (DOI)",
+"href": "https://doi.org/10.1007/978-3-0348-0142-3_5"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -4640,18 +5487,18 @@ window.PROBLEMS = [
 "cite": {
 "original": {
 "text": "J. Haglund, K. Ono and D. G. Wagner, Theorems and conjectures involving rook polynomials with only real zeros, in Topics in Number Theory (University Park, PA, 1997), Math. Appl. 467, Kluwer, Dordrecht, 1999, pp. 207–221.",
-"bibtex": "@incollection{Haglund1999theorems,\n  author = {Haglund, James and Ono, Ken and Wagner, David G.},\n  title = {Theorems and conjectures involving rook polynomials with only real zeros},\n  booktitle = {Topics in Number Theory (University Park, PA, 1997)},\n  series = {Mathematics and Its Applications},\n  volume = {467},\n  publisher = {Kluwer},\n  address = {Dordrecht},\n  year = {1999},\n  pages = {207--221}\n}",
-"url": "https://math.mit.edu/~rstan/papers/problems.pdf",
-"checked": false,
-"note": "Survey lists it as 'to appear' (1997 conference); book volume and pages from memory, not opened."
+"bibtex": "@incollection{Haglund1999theorems,\n  author = {Haglund, James and Ono, Ken and Wagner, David G.},\n  title = {Theorems and conjectures involving rook polynomials with only real zeros},\n  booktitle = {Topics in Number Theory (University Park, PA, 1997)},\n  series = {Mathematics and Its Applications},\n  volume = {467},\n  publisher = {Kluwer},\n  address = {Dordrecht},\n  year = {1999},\n  pages = {207--221},\n  doi = {10.1007/978-1-4613-0305-3_13}\n}",
+"url": "https://doi.org/10.1007/978-1-4613-0305-3_13",
+"checked": true,
+"note": "The chapter appeared in 1999 following the 1997 conference."
 },
 "solutions": [
 {
 "text": "P. Brändén, J. Haglund, M. Visontai and D. G. Wagner, Proof of the monotone column permanent conjecture, in Notions of Positivity and the Geometry of Polynomials, Trends Math., Birkhäuser, Basel, 2011, pp. 63–78. arXiv:1010.2565.",
-"bibtex": "@incollection{Branden2011proof,\n  author = {Br{\\\"a}nd{\\'e}n, Petter and Haglund, James and Visontai, Mirk{\\'o} and Wagner, David G.},\n  title = {Proof of the monotone column permanent conjecture},\n  booktitle = {Notions of Positivity and the Geometry of Polynomials},\n  series = {Trends in Mathematics},\n  publisher = {Birkh{\\\"a}user},\n  address = {Basel},\n  year = {2011},\n  pages = {63--78},\n  eprint = {1010.2565},\n  archivePrefix = {arXiv}\n}",
-"url": "https://arxiv.org/abs/1010.2565",
+"bibtex": "@incollection{Branden2011proof,\n  author = {Br{\\\"a}nd{\\'e}n, Petter and Haglund, James and Visontai, Mirk{\\'o} and Wagner, David G.},\n  title = {Proof of the monotone column permanent conjecture},\n  booktitle = {Notions of Positivity and the Geometry of Polynomials},\n  series = {Trends in Mathematics},\n  publisher = {Birkh{\\\"a}user},\n  address = {Basel},\n  year = {2011},\n  pages = {63--78},\n  eprint = {1010.2565},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-3-0348-0142-3_5}\n}",
+"url": "https://doi.org/10.1007/978-3-0348-0142-3_5",
 "checked": true,
-"note": "Title, authors and date (v1 13 Oct 2010) read on arXiv; book details not opened."
+"note": "The chapter appeared in 2011, following the 2010 preprint."
 }
 ]
 }
@@ -4667,7 +5514,19 @@ window.PROBLEMS = [
 "explain": "All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.",
 "reviewed": "2026-12-16",
 "lean": false,
-"page": "#stanley-25",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Article + preprint",
+"note": "An Annals of Mathematics article (2018) covers parts (a) and (b). A 2026 preprint disproves (c).",
+"url": "https://doi.org/10.4007/annals.2018.188.2.1"
+},
+"sources": [
+"https://arxiv.org/abs/1511.02888",
+"https://arxiv.org/abs/2607.22515"
+],
+"page": "/problems/stanley-25.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=26",
 "history": {
 "posed_by": "Read, Rota, Welsh and Mason",
@@ -4679,12 +5538,21 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Solution by Adiprasito, Huh and Katz",
-"meta": "arXiv preprint · 2015, plus a 2026 follow-up",
+"title": "Results on coefficients, independent sets and flats",
+"meta": "Adiprasito, Huh and Katz (2018) · Divoux, Lowen and Wang (2026)",
 "href": "https://arxiv.org/abs/1511.02888",
 "state": "available",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Counterexamples for flats, part (c)",
+"href": "https://arxiv.org/abs/2607.22515"
+},
+{
+"title": "Journal article (DOI)",
+"href": "https://doi.org/10.4007/annals.2018.188.2.1"
+}
+],
+"kind": "paper"
 },
 {
 "title": "Explained paper coming",
@@ -4731,16 +5599,23 @@ window.PROBLEMS = [
 "text": "R. C. Read, An introduction to chromatic polynomials, J. Combin. Theory 4 (1968), 52–71.",
 "bibtex": "@article{Read1968introduction,\n  author = {Read, Ronald C.},\n  title = {An introduction to chromatic polynomials},\n  journal = {Journal of Combinatorial Theory},\n  volume = {4},\n  year = {1968},\n  pages = {52--71},\n  doi = {10.1016/S0021-9800(68)80087-0}\n}",
 "url": "https://doi.org/10.1016/S0021-9800(68)80087-0",
-"checked": false,
-"note": "From memory, not opened; not in the survey's references. Read conjectured unimodality of chromatic polynomials; the other parts are due to Rota, Welsh and Mason (1970s)."
+"checked": true,
+"note": "Read conjectured unimodality for chromatic polynomials. The remaining questions are due to Rota, Welsh and Mason."
 },
 "solutions": [
 {
 "text": "K. Adiprasito, J. Huh and E. Katz, Hodge theory for combinatorial geometries, Ann. of Math. (2) 188 (2018), 381–452. arXiv:1511.02888.",
 "bibtex": "@article{Adiprasito2018hodge,\n  author = {Adiprasito, Karim and Huh, June and Katz, Eric},\n  title = {Hodge theory for combinatorial geometries},\n  journal = {Annals of Mathematics (2)},\n  volume = {188},\n  year = {2018},\n  pages = {381--452},\n  doi = {10.4007/annals.2018.188.2.1},\n  number = {2},\n  eprint = {1511.02888},\n  archivePrefix = {arXiv}\n}",
-"url": "https://arxiv.org/abs/1511.02888",
+"url": "https://doi.org/10.4007/annals.2018.188.2.1",
 "checked": true,
-"note": "Title, authors and date (v1 9 Nov 2015) read on arXiv; journal details not opened. The flats part was disproved by Divoux, Lowen and Wang, arXiv:2607.22515 (2026)."
+"note": "This article covers parts (a) and (b). The separate preprint by Divoux, Lowen and Wang addresses part (c)."
+},
+{
+"text": "A. Divoux, C. Lowen and S. Wang, Matroid flat counts are not unimodal, preprint (2026). arXiv:2607.22515.",
+"bibtex": "@misc{Divoux2026matroid,\n  author = {Divoux, Alexander and Lowen, Chayim and Wang, Shouda},\n  title = {Matroid flat counts are not unimodal},\n  year = {2026},\n  eprint = {2607.22515},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO}\n}",
+"url": "https://arxiv.org/abs/2607.22515",
+"checked": true,
+"note": "Submitted 24 July 2026. This counterexample concerns part (c)."
 }
 ]
 }
@@ -4753,10 +5628,22 @@ window.PROBLEMS = [
 "topic": "Origami & flip graphs",
 "status": "solved",
 "label": "Solved",
-"explain": "Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The result is also verified in Lean 4 in this project, in Gupta’s height-function model. The solution is currently preprint/manuscript only, not journal-published.",
+"explain": "Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The result is also verified in Lean 4 in this project, in Gupta’s height-function model.",
 "reviewed": "2026-12-19",
 "lean": true,
-"page": "#other-01",
+"leanStatus": "full",
+"leanLabel": "Complete",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Watts, Zenodo (2026), version 1.",
+"url": "https://doi.org/10.5281/zenodo.22019186"
+},
+"sources": [
+"https://doi.org/10.5281/zenodo.22019186",
+"https://arxiv.org/abs/2606.22614"
+],
+"page": "/problems/other-01.html",
 "original": "https://arxiv.org/abs/2606.22614",
 "history": {
 "posed_by": "Chakshu Gupta",
@@ -4769,7 +5656,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Theorems 1.1 and 1.2 in Lean 4",
-"meta": "10 modules · axiom check · Gupta’s height-function model",
+"meta": "12 Lean files · Complete",
 "href": "lean/#other-01",
 "state": "available",
 "also": [
@@ -4864,10 +5751,22 @@ window.PROBLEMS = [
 "topic": "Origami & flip graphs",
 "status": "solved",
 "label": "Solved",
-"explain": "Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. A Lean 4 check in this project verifies the paper’s argument, taking Gupta’s results and two computed tables as stated hypotheses. The solution is currently preprint/manuscript only, not journal-published.",
+"explain": "Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. A Lean 4 check in this project verifies the paper’s argument, taking Gupta’s results and two computed tables as stated hypotheses.",
 "reviewed": "2026-12-19",
 "lean": false,
-"page": "#other-02",
+"leanStatus": "conditional",
+"leanLabel": "Conditional",
+"leanSupplement": "",
+"publication": {
+"label": "Preprint",
+"note": "Watts, Zenodo (2026), version 1.0. Gupta also covers this case in a revised preprint.",
+"url": "https://doi.org/10.5281/zenodo.22073084"
+},
+"sources": [
+"https://doi.org/10.5281/zenodo.22073084",
+"https://arxiv.org/abs/2607.05567"
+],
+"page": "/problems/other-02.html",
 "original": "https://arxiv.org/abs/2607.05567",
 "history": {
 "posed_by": "Chakshu Gupta",
@@ -4880,7 +5779,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Theorem 1.1 in Lean 4, from stated inputs",
-"meta": "3 modules · Gupta’s results and two tables taken as hypotheses",
+"meta": "5 Lean files · Conditional",
 "href": "lean/#other-02",
 "state": "available",
 "also": [
@@ -4975,7 +5874,22 @@ window.PROBLEMS = [
 "explain": "The zero half is answered by known results: a row indexed by a 4-core vanishes on every class with a part divisible by 4, which is almost every class, and every n has a 4-core, so the largest share of zeros in a row tends to 100%. The negative half is open: Simon Watts’s OPAC-038 preprint gives rows that are about 56% negative for every large n, no upper bound below 100% is known, for every n up to 44 the sign row has the most negative entries, and at n = 112 a hook row is already 50.05% negative (exact computations for this site).",
 "reviewed": "2026-12-20",
 "lean": false,
-"page": "#other-03",
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The linked preprint gives a lower bound for the proportion of negative entries.",
+"url": "https://doi.org/10.5281/zenodo.25224583"
+},
+"sources": [
+"https://mathoverflow.net/questions/420865",
+"https://doi.org/10.5281/zenodo.25224583",
+"https://doi.org/10.4153/S0008439522000443",
+"https://doi.org/10.1090/S0002-9947-96-01481-X",
+"https://doi.org/10.5281/zenodo.23100887"
+],
+"page": "/problems/other-03.html",
 "original": "https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries",
 "history": {
 "posed_by": "Sam Hopkins",
@@ -5156,10 +6070,22 @@ window.PROBLEMS = [
 "topic": "Characters of Sₙ",
 "status": "partial",
 "label": "Partial",
-"explain": "Proposition 2 of Simon Watts’ OPAC-038 preprint, stated here as a conjecture: for the block rows of its Section 2, the two constant terms satisfy A ≈ M and B − r²A = o(√n)M on almost every column. If true for every γ < 1, some row is negative on at least 1 − 1/e ≈ 63.2% of the classes for every large n, up from 56.0%. Lean 4 proves that implication and a close cousin of the statement at γ = 16π/(25√6), but not the statement itself; the paper’s written argument for all γ is unchecked and the paper calls the full range open.",
+"explain": "For every fixed γ between 0 and 1, the required integral comparison for the prescribed block rows remains open. A proof would imply a lower bound of 1 − 1/e (about 63.2%) for the limit inferior of the maximum negative fraction. A related construction at a fixed parameter gives a limit of about 56.0%.",
 "reviewed": "2026-12-20",
 "lean": false,
-"page": "#other-04",
+"leanStatus": "conditional",
+"leanLabel": "Conditional",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The preprint treats a related family. The full parameter range remains open.",
+"url": "https://doi.org/10.5281/zenodo.25224583"
+},
+"sources": [
+"https://doi.org/10.5281/zenodo.25224583",
+"https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllParameters.lean"
+],
+"page": "/problems/other-04.html",
 "original": "https://doi.org/10.5281/zenodo.25224583",
 "history": {
 "posed_by": "Simon Watts",
@@ -5173,7 +6099,7 @@ window.PROBLEMS = [
 {
 "title": "What follows from it, in Lean 4",
 "meta": "PropositionTwo as a hypothesis · the conjecture itself is not proved",
-"href": "https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllParameters.lean",
+"href": "lean/#opac-038/Proof/AllParameters.lean:L28",
 "state": "available",
 "also": [
 {

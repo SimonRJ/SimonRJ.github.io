@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-038 · Which row of the character table is most negative? · Combinatorics Library</title>
+<meta name="description" content="Disproved · Characters of Sₙ. Simon Watts’s December 2026 preprint gives a row with more negative entries than the sign row in every sufficiently large degree. Theorem A concerns the comparison with sign. The exact maximum remains open.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-038.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-038 · Which row of the character table is most negative? · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/opac-038.html">
+<meta property="og:description" content="Disproved · Characters of Sₙ. Simon Watts’s December 2026 preprint gives a row with more negative entries than the sign row in every sufficiently large degree. Theorem A concerns the comparison with sign. The exact maximum remains open.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-038 · Which row of the character table is most negative? · Combinatorics Library", "url": "https://simonrj.github.io/problems/opac-038.html", "description": "Disproved · Characters of Sₙ. Simon Watts’s December 2026 preprint gives a row with more negative entries than the sign row in every sufficiently large degree. Theorem A concerns the comparison with sign. The exact maximum remains open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=8f13c685eb13">
+<script src="/assets/library-nav.js?v=aec0d714af25" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=3e4ac74aa3e0" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=6d167716fff9" defer></script>
+<script src="/assets/workspace.js?v=ec534e36e9ef" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>OPAC-038 · Which row of the character table is most negative?</h1>
+<p>Disproved · Lean 4 — Complete · Preprint</p>
+<p>Posed by Sam Hopkins (2022)</p>
+<p>Result by Simon Watts (2026)</p>
+<p>Simon Watts’s December 2026 preprint gives a row with more negative entries than the sign row in every sufficiently large degree. Theorem A concerns the comparison with sign. The exact maximum remains open.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2>Question</h2>
+<p>The character table of $\mathfrak S_n$ has rows indexed by irreducible characters $\chi^\lambda$ ($\lambda\vdash n$) and columns by conjugacy classes, i.e. cycle types $\mu\vdash n$; its entries $\chi^\lambda(\mu)$ are integers.</p>
+<p>For $\lambda\vdash n$ let $N(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)&lt;0\}$ be the number of negative entries in row $\lambda$.</p>
+<p>The sign character is $\chi^{(1^n)}(\mu)=(-1)^{n-\ell(\mu)}$; its row sum is the number of self-conjugate partitions of $n$, so roughly half its entries are negative.</p>
+<p>Question (Hopkins). Is it true that for all sufficiently large $n$ the row of the character table of $\mathfrak S_n$ with the most negative entries is the sign row, i.e. $N(\lambda)\le N(1^n)$ for every $\lambda\vdash n$?</p>
+<h2>Result</h2>
+<p>For $\lambda\vdash n$ let $N_-(\lambda)$ and $N_0(\lambda)$ be the numbers of $\mu\vdash n$ with $\chi^\lambda(\mu)&lt;0$ and $\chi^\lambda(\mu)=0$, and let $p(n)$ be the number of partitions of $n$. The sign row has $N_-((1^n))=(p(n)-q(n))/2\le p(n)/2$, where $q(n)$ counts partitions into distinct odd parts.</p>
+<p>Counterexample. There are partitions $\lambda_n\vdash n$ for all sufficiently large $n$ such that $$\ell(\lambda_n)\sim\tfrac45n^{1/4},\qquad \frac{N_0(\lambda_n)}{p(n)}\to0,\qquad \frac{N_-(\lambda_n)}{p(n)}\to\theta:=1-\exp\!\Big(-\frac{16\pi}{25\sqrt6}\Big)=0.5599\ldots$$ In particular $N_-(\lambda_n)\ge\tfrac{559}{1000}\,p(n)&gt;N_-((1^n))$ for all large $n$, so the sign row is not eventually the row with the most negative entries.</p>
+<p>Unrefereed preprint; Theorem A is formally verified in Lean 4.</p>
+<h2>References and resources</h2>
+<p><a href="https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries">S. Hopkins, Row of the character table of symmetric group with most negative entries, MathOverflow question 420865 (2022). https://mathoverflow.net/questions/420865</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.25224583">S. Watts, A disproof of OPAC-038 by blocks of equal parts, preprint, Zenodo (2026), version 1.0.0. doi:10.5281/zenodo.25224583.</a></p>
+<p><a href="/lean/#opac-038">Theorem A in Lean 4</a> · 729 Lean files · Complete</p>
+<p><a href="https://doi.org/10.5281/zenodo.25224583">A disproof of OPAC-038 by blocks of equal parts</a> · Simon Watts · Zenodo preprint · 35 pages</p>
+<p><a href="/read/opac-038.html">Watts’s paper, explained</a> · Every sentence, formula and proof step in plain words, with 35 interactive pictures and animations</p>
+<p><a href="/problems/videos/opac-038-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/opac-038-solution.mp4">Solution video</a></p>
+</article></main>
+</div>
+</body></html>

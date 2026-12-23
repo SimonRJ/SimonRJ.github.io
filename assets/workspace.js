@@ -5,11 +5,11 @@
   var P = window.PROBLEMS || [];
   var byId = {};
   P.forEach(function (p) { byId[p.id.toLowerCase()] = p; });
-  var YEAR = 2026;
+  var YEAR = new Date().getFullYear();
   var TABS = [['research', 'Research'], ['cite', 'Cite']];
   var STATE_LABEL = { available: 'Available', planned: 'Planned', progress: 'In progress', none: 'Not solved yet', announced: 'Announced', proposed: 'Proposed' };
-  var SLOT_NAME = { video: 'Explainer video', interactive: 'Interactive explainer', lean: 'Lean proof', paper: 'Solution paper', explained: 'Explained paper' };
-  var CTA = { video: 'Watch', interactive: 'Open the explainer', lean: 'Watch it being built', paper: 'Read the paper', explained: 'Read it explained' };
+  var SLOT_NAME = { video: 'Explainer video', interactive: 'Interactive explainer', lean: 'Lean project', paper: 'Research source', explained: 'Explained paper' };
+  var CTA = { video: 'Watch', interactive: 'Open the explainer', lean: 'Open Lean project', paper: 'Open source', explained: 'Read it explained' };
   var ICON = {
     video: '<circle cx="32" cy="32" r="22"/><path d="M27 22v20l16-10z" fill="currentColor"/>',
     interactive: '<rect x="10" y="12" width="44" height="32" rx="4"/><path d="M30 30l14 6-6 2-2 6z" fill="currentColor"/><path d="M24 52h16"/>',
@@ -33,7 +33,7 @@
   function ext(href) { return /^https?:/.test(href); }
   function link(href, attrs, kids) {
     attrs = attrs || {};
-    attrs.href = href;
+    attrs.href = href && !/^(?:https?:|#|\/)/.test(href) ? '/'+href : href;
     if (ext(href)) { attrs.target = '_blank'; attrs.rel = 'noopener'; }
     return el('a', attrs, kids);
   }
@@ -63,13 +63,15 @@
     tree.textContent = '';
     var q = query.trim().toLowerCase();
     var shown = 0, closed = closedSets();
-    var hv = location.hash.replace(/^#/, '');
-    tree.appendChild(link('#', { class: 'navlink', 'aria-current': !current && hv !== 'problems' ? 'page' : null }, [el('span', { class: 't', text: 'Welcome: how this site works' })]));
-    tree.appendChild(link('#problems', { class: 'navlink', 'aria-current': !current && hv === 'problems' ? 'page' : null }, [el('span', { class: 't', text: 'All problems' })]));
-    tree.appendChild(link('lean/', { class: 'navlink' }, [el('span', { class: 't', text: 'Lean proofs, built step by step' })]));
+    tree.appendChild(link('/problems/',{class:'navlink'},['All problems →']));
+    if(narrow.matches){
+      const close=el('button',{class:'navlink',type:'button',text:'Close index'});
+      close.onclick=()=>{setSidebar(false);document.getElementById('index-toggle').focus()};
+      tree.prepend(close);
+    }
     SETS.forEach(function (c) {
       var items = P.filter(function (p) {
-        return p.set === c[0] && (!q || (p.id + ' ' + p.title + ' ' + p.topic + ' ' + p.history.posed_by + ' ' + (p.history.solved_by || '')).toLowerCase().indexOf(q) >= 0);
+        return p.set === c[0] && (!q || contains(p,q));
       });
       if (!items.length) return;
       shown += items.length;
@@ -79,7 +81,7 @@
       var listId = 'nav-' + c[0];
       var list = el('div', { class: 'items', id: listId, hidden: open ? null : '' });
       items.forEach(function (p) {
-        list.appendChild(link('#' + p.id.toLowerCase(), { class: 'navlink', 'aria-current': current === p ? 'page' : null }, [
+        list.appendChild(link(p.page, { class: 'navlink', title:p.id+' · '+p.title+' · '+p.label, 'aria-current': current === p ? 'page' : null }, [
           el('span', { class: 'dot s-' + p.status }), el('span', { class: 'mono', text: p.num }), el('span', { class: 't', text: p.title })
         ]));
       });
@@ -100,16 +102,17 @@
   }
   searchBox.addEventListener('input', function () { query = searchBox.value; renderTree(currentProblem()); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && document.activeElement !== searchBox && !/input|textarea/i.test(document.activeElement.tagName)) {
-      e.preventDefault(); searchBox.focus();
-    }
+    if (e.key==='Escape' && currentProblem() && !nav.hidden) {setSidebar(false);document.getElementById('index-toggle').focus();return}
+    if (e.key!=='/' || e.ctrlKey || e.altKey || e.metaKey || /input|textarea|select/i.test(e.target.tagName))return;
+    e.preventDefault();
+    const search=document.getElementById('catalogue-search');
+    if(search)search.focus();
+    else if(currentProblem()){setSidebar(true);searchBox.focus()}
+    else location.href='/problems/?focus=1';
   });
-
-  // ----- views -----
   var main = document.getElementById('main');
   function currentProblem() {
-    var h = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
-    return byId[h[0]] || null;
+    return byId[location.pathname.split('/').pop().replace(/\.html$/,'')]||null;
   }
   function historyBlock(p) {
     var h = p.history;
@@ -124,7 +127,7 @@
       el('div', { class: 'side' }, [
         el('span', { class: 'k', text: label }),
         el('span', { class: 'who ' + (openNow ? 't-open' : 't-' + p.status), text: openNow ? (p.status === 'partial' ? 'Still open, with partial results' : 'Still open') : h.solved_by }),
-        el('span', { class: 'yr', text: openNow ? 'Waiting for a solver' : String(h.solved_year) })
+        el('span', { class: 'yr', text: openNow ? 'Reviewed '+pretty(p.reviewed) : String(h.solved_year) })
       ])
     ]);
     if (h.note) box.appendChild(el('div', { class: 'note', text: h.note }));
@@ -144,7 +147,8 @@
     var b = el('button', { type: 'button', class: 'copy', text: label });
     b.addEventListener('click', function () {
       var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1500); };
-      if (navigator.clipboard) navigator.clipboard.writeText(textFn()).then(done, function () { b.textContent = 'Select and copy'; });
+      const fallback=()=>{const field=el('textarea',{readonly:'',class:'manual-copy','aria-label':'Copy selection'});field.value=textFn();b.parentElement.nextElementSibling.before(field);field.focus();field.select();field.onblur=()=>field.remove();};
+      if (navigator.clipboard) navigator.clipboard.writeText(textFn()).then(done, fallback);else fallback();
     });
     return b;
   }
@@ -160,9 +164,9 @@
   }
   function siteFooter() {
     return el('footer', { class: 'sitefoot' }, [
-      el('p', null, [el('b', { text: 'Cite this website: ' }), 'Simon Watts, OPAC and Stanley Problems, https://simonrj.github.io/, ' + YEAR + '.']),
-      el('p', { text: 'This site is maintained by one person, with help from AI tools. Names, dates, statuses and references are checked where possible but may contain errors, so check the original papers before you rely on or cite them. Entries marked “Not yet confirmed” could not be traced to a first source.' }),
-      el('p', null, ['Spotted a mistake? ', link('https://github.com/SimonRJ/SimonRJ.github.io/issues', null, ['Report it on GitHub']), ' · ', link('problems/register.csv', null, ['Progress register (CSV)']), ' · © ' + YEAR + ' Simon Watts'])
+      el('p', null, [el('b', { text: 'Cite this website: ' }), 'Simon Watts (maintainer), Combinatorics Library, https://simonrj.github.io/, ' + YEAR + '.']),
+      el('p', { text: 'An independent, AI-assisted catalogue. Check the original sources before citing a result. Entries marked “Not yet confirmed” await a primary source.' }),
+      el('p', null, [link('/#guide',null,['Review criteria']), ' · ', link('https://github.com/SimonRJ/SimonRJ.github.io/issues', null, ['Report it on GitHub']), ' · ', link('problems/register.csv', null, ['Progress register (CSV)']), ' · © ' + YEAR + ' Simon Watts'])
     ]);
   }
   var VIEW_KEY = 'problem-view';
@@ -177,8 +181,8 @@
   }
   // A box with two views: the full statement and a one-minute video (when there is one).
   function videoView(v, label) {
-    var vid = el('video', { controls: '', preload: 'none', playsinline: '', poster: v.poster, 'aria-label': label });
-    vid.appendChild(el('source', { src: v.src, type: 'video/mp4' }));
+    var vid = el('video', { controls: '', preload: 'none', playsinline: '', poster: '/'+v.poster, 'aria-label': label });
+    vid.appendChild(el('source', { src: '/'+v.src, type: 'video/mp4' }));
     vid.appendChild(el('p', null, ['Your browser cannot play this video. ', link(v.src, null, ['Download it'])]));
     return el('div', { class: 'video panel' }, [vid]);
   }
@@ -213,7 +217,7 @@
   }
   function formalView(f, url, kicker) {
     var defs = el('div', { class: 'defs' }, (f.definitions || []).map(function (d) { return el('p', { text: d }); }));
-    var src = el('p', { class: 'src' }, ['As stated in: ' + f.source + '. ', link(url, null, ['Open the source'])]);
+    var src = el('p', { class: 'src' }, ['Source · ' + f.source.replace(/[.]$/,'') + '. ', link(url, null, ['Open the source'])]);
     if (!f.checked) src.appendChild(el('span', { class: 'unsure', text: 'Not yet confirmed' }));
     var kids = [defs, el('div', { class: 'stmt', text: f.statement })];
     if (f.known) kids.push(el('div', { class: 'known' }, [el('h3', { text: 'What is known' })].concat(f.known.map(function (k) { return el('p', { text: k }); }))));
@@ -240,7 +244,7 @@
   function solutionBlock(p) {
     var so = p.statement.solution;
     if (!so) return null;
-    var title = p.status === 'disproved' ? 'The answer: disproved' : p.label === 'Announced' ? 'The announced answer' : p.label === 'Proposed' ? 'The proposed answer' : 'The solution';
+    var title = p.status === 'disproved' ? 'The disproof' : p.label === 'Announced' ? 'The announced answer' : p.label === 'Proposed' ? 'The proposed answer' : 'The solution';
     var url = p.cite.solutions.length ? p.cite.solutions[0].url : p.page;
     return twoWay(title, 'How to show the solution',
       function () { return formalView(so.formal, url); },
@@ -249,40 +253,40 @@
   function renderProblem(p, tab) {
     var idx = P.indexOf(p);
     var same = P.filter(function (x) { return x.set === p.set; });
-    var base = '#' + p.id.toLowerCase();
-    document.title = p.id + ' · ' + p.title + ' · OPAC and Stanley Problems';
+    var base = p.page;
+    document.title = p.id + ' · ' + p.title + ' · Combinatorics Library';
     var strip = el('div', { class: 'strip', role: 'list', 'aria-label': 'Problems in ' + setName(p) });
     same.forEach(function (x) {
-      strip.appendChild(link('#' + x.id.toLowerCase(), { class: 'dot s-' + x.status, role: 'listitem', 'aria-label': x.id + ' · ' + x.label, title: x.id + ' · ' + x.title, 'aria-current': x === p ? 'page' : null }));
+      strip.appendChild(link(x.page, { class: 'dot s-' + x.status, role: 'listitem', 'aria-label': x.id + ' · ' + x.label, title: x.id + ' · ' + x.title, 'aria-current': x === p ? 'page' : null }));
     });
-    var badges = el('div', { class: 'badges' }, [el('span', { class: 'badge' }, [el('span', { class: 'dot s-' + p.status }), el('span', { class: 't-' + p.status, text: p.label })])]);
-    if (p.lean) badges.appendChild(el('span', { class: 'badge dark', text: 'Lean 4 proof' }));
     var tabs = el('nav', { class: 'tabs', 'aria-label': 'Sections' });
     TABS.forEach(function (t) {
-      var a = link(base + (t[0] === 'research' ? '' : '/' + t[0]), { class: 'tab', 'aria-current': tab === t[0] ? 'page' : null }, [t[1]]);
+      var a = link(base + '#' + t[0], { class: 'tab', 'aria-current': tab === t[0] ? 'page' : null }, [t[1]]);
       tabs.appendChild(a);
     });
     var panel;
     if (tab === 'cite') {
       panel = el('div', { class: 'cite' }, [
-        el('h2', { text: 'Original conjecture' }),
+        el('h2', { text: 'Original question' }),
         citeBlock(p.cite.original),
         el('h2', { text: p.cite.solutions.length > 1 ? 'Solution papers' : 'Solution paper' })
-      ].concat(p.cite.solutions.length ? p.cite.solutions.map(citeBlock) : [el('p', { class: 'small', text: 'No solution yet. This section fills in when someone solves ' + p.id + '.' })]));
+      ].concat(p.cite.solutions.length ? p.cite.solutions.map(citeBlock) : [el('p', { class: 'small', text: 'No complete solution citation is listed for ' + p.id + '.' })]));
     } else {
-      panel = p.slots.length ? el('div', { class: 'slots' }, p.slots.map(slotCard))
-        : el('p', { class: 'small', text: 'No Lean proof or solution paper yet. They will appear here when they exist.' });
+      panel = p.slots.some(s=>s.href) ? el('div', { class: 'slots' }, p.slots.filter(s=>s.href).map(slotCard))
+        : el('p', { class: 'small', text: 'No complete formalisation or solution paper is listed. See the sources above for the current state of the problem.' });
     }
     panel.classList.add('panel');
     math(panel);
     var prev = P[(idx + P.length - 1) % P.length], next = P[(idx + 1) % P.length];
     main.textContent = '';
     [
-      el('div', { class: 'crumbs' }, [link('#problems', null, ['All problems']), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
+      el('div', { class: 'crumbs' }, [link('/problems/', null, ['All problems']), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
       el('section', { class: 'hero' }, [
-        el('span', { class: 'ghost', 'aria-hidden': 'true', text: p.num }),
-        badges,
+
         el('h1', { text: p.title }),
+        scopeBlock(p),
+        el('p',{class:'record-summary',text:p.explain}),
+        literature(p),
         historyBlock(p),
         el('span', { class: 'strip-label', text: 'Where it sits among the ' + same.length + ' ' + setName(p) + ' problems' }),
         strip
@@ -291,54 +295,176 @@
       solutionBlock(p),
       tabs, panel,
       el('nav', { class: 'pager', 'aria-label': 'Next and previous problems' }, [
-        link('#' + prev.id.toLowerCase(), null, [el('span', { text: '← Previous' }), prev.id]),
-        link('#' + next.id.toLowerCase(), null, [el('span', { text: 'Next →' }), next.id])
+        link(prev.page, null, [el('span', { text: '← Previous' }), prev.id]),
+        link(next.page, null, [el('span', { text: 'Next →' }), next.id])
       ])
     ].filter(Boolean).forEach(function (n) { main.appendChild(n); });
     main.appendChild(siteFooter());
   }
-  function renderHome() {
-    document.title = 'OPAC and Stanley Problems';
-    main.textContent = '';
-    main.appendChild(document.getElementById('home-tpl').content.cloneNode(true));
-    var intro = main.querySelector('.intro');
-    if (intro) intro.textContent = 'All ' + P.length + ' problems, with who posed each one, who solved it, a one-minute video, and its Lean proof and paper where there is one.';
-    SETS.forEach(function (c) {
-      var s = c[0];
-      var box = document.getElementById('list-' + s);
-      if (!box) return;
-      P.filter(function (p) { return p.set === s; }).forEach(function (p) {
-        var h = p.history;
-        var ans = h.solved_by ? (SOLVED_LABEL[p.status] || p.label) + ' · ' + h.solved_by + ', ' + h.solved_year : 'Still open';
-        box.appendChild(link('#' + p.id.toLowerCase(), { class: 'prow' }, [
-          el('span', { class: 'mono id', text: p.id }),
-          el('span', { class: 'main' }, [el('b', { text: p.title }), el('span', { class: 'sub', text: 'Posed by ' + h.posed_by + ', ' + h.posed_year + ' · ' + ans })]),
-          el('span', { class: 'st' }, [el('span', { class: 'dot s-' + p.status }), el('span', { class: 't-' + p.status, text: p.label })])
-        ]));
+  function pretty(date) {
+    return new Date(date+'T12:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  }
+  function contains(p,q) {
+    const norm = s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-–—’']/g,' ').toLowerCase();
+    const field=norm([p.id,p.title,p.topic,p.history.posed_by,p.history.solved_by,...p.cite.solutions.map(s=>s.text)].join(' '));
+    return norm(q).trim().split(/\s+/).every(word=>field.includes(word));
+  }
+  function catalogue(){
+    document.title='Problem catalogue · Combinatorics Library';
+    const params = new URLSearchParams(location.search);
+    const input=el('input',{type:'search',id:'catalogue-search',placeholder:'Search by title, problem ID, topic or person','aria-label':'Search problems',value:params.get('q')||'',autocomplete:'off'});
+    const result=el('div',{class:'results'}), count=el('div',{class:'result-count',role:'status'});
+    const reset=el('button',{type:'button',id:'reset-filters',text:'Clear filters'});
+    const fields={};
+    const filter=(key,title,items)=>{
+      const s=el('select',{id:'filter-'+key,'aria-label':title},items.map(([value,name])=>el('option',{value,text:name})));
+      if(items.some(([v])=>v===params.get(key)))s.value=params.get(key);
+      fields[key]=s;s.addEventListener('change',update);
+      return el('label',{},[el('span',{text:title}),s]);
+    };
+    const unique=values=>[...new Set(values)].sort().map(x=>[x,x]);
+    const filters=el('div',{class:'filters'},[
+      filter('set','Collection',[['','All collections'],['opac','OPAC'],['stanley','Stanley'],['other','Other problems']]),
+      filter('status','Mathematical status',[['','All statuses'],['resolved','Solved or disproved'],['unresolved','Open or partial'],['open','Open'],['partial','Partial'],['solved','Solved'],['disproved','Disproved'],['pending','Announced or proposed']]),
+      filter('lean','Lean coverage',[['','All coverage'],['linked','With Lean material'],['full','Complete'],['conditional','Conditional'],['progress','In progress'],['external','External project'],['files','External files'],['none','No project listed']]),
+      filter('publication','Publication record',[['','All records'],...unique(P.map(p=>p.publication.label))]),
+      filter('resource','Resource',[['','Any resource'],['films','Short films'],['solution','Solution film'],['explained','Explained paper'],['paper','Research paper']])
+    ]);
+    const sort=filter('sort','Order',[['','Collection order'],['recent','Recent reviews'],['oldest','Earliest questions'],['title','Title A–Z']]);
+    const date=el('button',{class:'date-filter',type:'button',hidden:''});
+    const controls=el('section',{class:'catalogue-tools','aria-label':'Filter problems'},[input,filters,el('div',{class:'filter-bottom'},[count,date,reset,sort])]);
+    const page=el('section',{class:'home'},[el('h1',{text:'Problem catalogue'}),controls,result]);
+    main.replaceChildren(page,siteFooter());
+    function update(){
+      for (const key of ['q',...Object.keys(fields)]){
+        const v=key==='q'?input.value:fields[key].value;
+        if(v)params.set(key,v);else params.delete(key);
+      }
+      const d=params.get('date');
+      date.hidden=!d;
+      if(d)date.textContent=pretty(d)+' ×';
+      const list=P.filter(p=>{
+        const status=fields.status.value, lean=fields.lean.value, resource=fields.resource.value;
+        return (!d || p.reviewed===d) && (!input.value || contains(p,input.value)) &&
+          (!fields.set.value || p.set===fields.set.value) &&
+          (!status || p.status===status || status==='resolved' && ['solved','disproved'].includes(p.status) || status==='unresolved' && ['open','partial'].includes(p.status)) &&
+          (!lean || (p.leanSupplement?'files':p.leanStatus)===lean || lean==='linked' && (p.leanStatus!=='none'||p.leanSupplement)) &&
+          (!fields.publication.value || fields.publication.value===p.publication.label) &&
+          (!resource || resource==='films' && Object.keys(p.videos).length || resource==='solution' && p.videos.solution || p.slots.some(s=>s.kind===resource && s.href));
       });
-    });
-    main.appendChild(siteFooter());
-    window.scrollTo(0, 0);
-  }
-  function route() {
-    var parts = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
-    var p = byId[parts[0]];
-    if (p) {
-      var tab = TABS.some(function (t) { return t[0] === parts[1]; }) ? parts[1] : 'research';
-      renderProblem(p, tab);
-      window.scrollTo(0, 0);
-    } else if (parts[0] === 'problems' || !window.renderWelcome) {
-      if (window.leaveWelcome) window.leaveWelcome();
-      renderHome();
-    } else if (parts[0] === '' || parts[0] === 'guide' || parts[0] === 'welcome' || /^w-/.test(parts[0])) {
-      window.renderWelcome(main, siteFooter());
-      if (/^w-/.test(parts[0])) { var t = document.getElementById(parts[0]); if (t) t.scrollIntoView(); }
-    } else {
-      renderHome();
+      if(fields.sort.value==='recent')list.sort((a,b)=>b.reviewed.localeCompare(a.reviewed));
+      if(fields.sort.value==='oldest')list.sort((a,b)=>a.history.posed_year-b.history.posed_year);
+      if(fields.sort.value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'en'));
+      count.textContent=list.length+' of '+P.length+' problems';
+      result.replaceChildren();
+      let key='';
+      for(const p of list){
+        const group=fields.sort.value==='recent'?pretty(p.reviewed):!fields.sort.value?setName(p):'';
+        if(group!==key){key=group;result.append(el('h2',{class:'set',text:key}));}
+        const h=p.history;
+        const desc='Posed by '+h.posed_by+' ('+h.posed_year+')'+(h.solved_by?' · '+(SOLVED_LABEL[p.status]||p.label+' by')+' '+h.solved_by+' ('+h.solved_year+')':'');
+        result.append(link(p.page,{class:'prow'},[
+          el('span',{class:'mono id',text:p.id}),
+          el('span',{class:'main'},[el('b',{text:p.title}),el('span',{class:'sub',text:desc}),el('span',{class:'coverage',text:'Lean · '+p.leanLabel+'    /    '+p.publication.label})]),
+          el('span',{class:'st'},[el('span',{class:'dot s-'+p.status}),el('span',{class:'t-'+p.status,text:p.label})])
+        ]));
+      }
+      if(!list.length) result.append(el('p',{class:'empty',text:'No matching problems. Change your search or clear the filters.'}));
+      const url='/problems/'+(params.size?'?'+params:'');
+      if(location.pathname+location.search!==url)history.replaceState(null,'',url);
     }
-    if (p && window.leaveWelcome) window.leaveWelcome();
-    renderTree(p || null);
+    date.onclick=()=>{params.delete('date');update()};
+    reset.onclick=()=>{input.value='';params.delete('date');Object.values(fields).forEach(f=>f.value='');update();input.focus()};
+    input.addEventListener('input',update);
+    if(params.has('focus')){input.focus();params.delete('focus')}
+    update();
   }
-  window.addEventListener('hashchange', route);
+  function scopeBlock(p) {
+    const l=p.leanStatus, pub=p.publication;
+    const lean = p.slots.find(s=>s.kind==='lean');
+    const row=(k,v,href,cls='')=>el('div',{class:'metric '+cls},[
+      el('span',{class:'metric-label',text:k}),
+      href?link(href,{class:'metric-value'},[v]):el('b',{class:'metric-value',text:v})
+    ]);
+    return el('section',{class:'evidence-line','aria-label':'Record status'},[
+      row('Problem',p.label,null,'t-'+p.status),
+      row('Lean coverage',p.leanLabel,lean?.href||p.leanSupplement,'scope-'+l),
+      row('Publication record',pub.label,pub.url)
+    ]);
+  }
+  function literature(p) {
+    const pub=p.publication;
+    const list=el('div',{class:'sources'},[]);
+    const urls=new Set([p.cite.original.url,...p.sources]);
+    if (pub.url) urls.add(pub.url);
+    for(const c of p.cite.solutions)urls.add(c.url);
+    const heading={'OPAC-038':'Theorem A holds at a fixed length constant. The proposed 1 − 1/e extension is a separate open question.','OPAC-016':'The Lean project is a checkpoint. It assumes the missing estimates and does not close the general case.','Other-02':'The Lean argument assumes Gupta’s input results and two computed tables.','Other-04':'Lean checks the consequences assuming Proposition 2. This is part of the OPAC-038 project.','OPAC-001':'No complete formalisation of the requested bijections is listed here.'};
+    if(p.leanSupplement)list.append(el('p',{class:'scope-note',text:'The author links supplementary Lean files. These are outside the library’s build and axiom checks.'}));
+    if(heading[p.id])list.append(el('p',{class:'scope-note',text:heading[p.id]}));
+    if(p.id==='OPAC-038')list.append(el('p',{class:'related'},[
+      link('/lean/#opac-038/Proof/AllDegrees.lean:L19',{},['Theorem A in Lean']),link('/problems/other-03.html',{},['Extremal question']),link('/problems/other-04.html',{},['Proposition 2'])
+    ]));
+    if(pub.note)list.append(el('p',{class:'pub-note'},[pub.url?link(pub.url,{},[pub.note]):pub.note]));
+    const details=el('details',{},[el('summary',{text:'Sources and review · '+pretty(p.reviewed)})]);
+    const refs=el('ol');
+    for (const url of urls) {
+      if(!/^https?:\/\//.test(url))continue;
+      const citation=[p.cite.original,...p.cite.solutions].find(c=>c.url===url);
+      refs.append(el('li',{},[link(url,{},[citation?citation.text:url.replace(/^https?:\/\//,'')])]));
+    }
+    details.append(refs,link('/#guide',{},['How the status labels work']));
+    list.append(details);return list;
+  }
+  const nav=document.getElementById('nav');
+  const narrow=matchMedia('(max-width: 960px)');
+  let hiddenIndex=false;
+  try{hiddenIndex=localStorage.getItem('indexHidden')==='1'}catch(e){}
+  function setSidebar(open) {
+    const toggle=document.getElementById('index-toggle');
+    nav.hidden=!open;
+    if(!toggle)return;
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'Hide index':'Show index';
+    document.body.classList.toggle('index-open',open);
+  }
+  function sidebar() {
+    const toggle=el('button',{type:'button',id:'index-toggle','aria-controls':'nav'});
+    main.querySelector('.crumbs').prepend(toggle);
+    toggle.onclick=()=>{
+      setSidebar(nav.hidden);
+      if(!narrow.matches){hiddenIndex=nav.hidden;try{localStorage.setItem('indexHidden',hiddenIndex?'1':'0')}catch(e){}}
+      if(narrow.matches && !nav.hidden){searchBox.focus();nav.scrollIntoView({block:'start'})}
+    };
+    setSidebar(!narrow.matches && !hiddenIndex);
+    const a=tree.querySelector('[aria-current="page"]');
+    if(a&&!nav.hidden){const node=nav.querySelector('.nav-inner');node.scrollTop=Math.max(0,a.getBoundingClientRect().top-node.getBoundingClientRect().top-node.clientHeight/2)}
+  }
+  narrow.addEventListener('change',()=>{if(currentProblem()){renderTree(currentProblem());setSidebar(!narrow.matches&&!hiddenIndex)}});
+  function route() {
+    const legacy=location.hash.slice(1).toLowerCase().split('/');
+    if(Object.hasOwn(byId,legacy[0])) {location.replace(byId[legacy[0]].page+(legacy[1]==='cite'?'#cite':''));return;}
+    if(legacy[0]==='problems'){location.replace('/problems/');return;}
+    if(legacy[0]==='main' && !main.querySelector('.static-record')){main.focus();return;}
+    if(window.leaveWelcome)window.leaveWelcome();
+    const p=currentProblem();
+    let section='problems';
+    if(p){
+      const tab=legacy[0]==='cite'?'cite':'research';
+      renderProblem(p,tab);
+      renderTree(p);sidebar();
+      if(['cite','research'].includes(legacy[0])){
+        main.querySelector('.tabs').scrollIntoView({block:'start'});
+        main.querySelector('.tab[aria-current]').focus({preventScroll:true});
+      }
+    }else if(document.body.dataset.view==='problems'){catalogue()}
+    else{
+      section=/^#(guide|w-)/.test(location.hash)?'guide':'home';
+      window.renderWelcome(main,siteFooter());
+      if(/^#w-/.test(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+    window.setLibrarySection?.(section);
+  }
+  document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};
+  window.addEventListener('hashchange',route);
   route();
 })();

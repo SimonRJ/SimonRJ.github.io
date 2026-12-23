@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-21 · The Stanley–Stembridge conjecture · Combinatorics Library</title>
+<meta name="description" content="Solved · Real zeros &amp; total positivity. Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-21.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-21 · The Stanley–Stembridge conjecture · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-21.html">
+<meta property="og:description" content="Solved · Real zeros &amp; total positivity. Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-21 · The Stanley–Stembridge conjecture · Combinatorics Library", "url": "https://simonrj.github.io/problems/stanley-21.html", "description": "Solved · Real zeros & total positivity. Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=8f13c685eb13">
+<script src="/assets/library-nav.js?v=aec0d714af25" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=3e4ac74aa3e0" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=6d167716fff9" defer></script>
+<script src="/assets/workspace.js?v=ec534e36e9ef" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>Stanley-21 · The Stanley–Stembridge conjecture</h1>
+<p>Solved · Lean 4 — No project listed · Journal article</p>
+<p>Posed by Stanley and Stembridge (1993)</p>
+<p>Result by Tatsuyuki Hikita (2024)</p>
+<p>Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2>Question</h2>
+<p>For a graph $G$ with vertex set $V$, the chromatic symmetric function is $X_G=\sum_\kappa x_1^{a_1(\kappa)}x_2^{a_2(\kappa)}\cdots$, summed over proper colourings $\kappa:V\to\{1,2,\dots\}$ (adjacent vertices get different colours), where $a_i(\kappa)=\#\kappa^{-1}(i)$.</p>
+<p>A finite poset $P$ is $(3+1)$-free if it has no induced subposet isomorphic to the disjoint union of a $3$-element chain and a $1$-element chain. Its incomparability graph $\operatorname{inc}(P)$ has vertex set $P$, with $x,y$ adjacent when they are incomparable.</p>
+<p>$X_G$ is $e$-positive if all coefficients of its expansion in the elementary symmetric functions $e_\lambda$ are nonnegative.</p>
+<p>Conjecture (Stanley–Stembridge). If $P$ is a finite $(3+1)$-free poset, then $X_{\operatorname{inc}(P)}$ is $e$-positive.</p>
+<h2>Result</h2>
+<p>Theorem. If $P$ is a finite $(3+1)$-free poset, then the chromatic symmetric function $X_{\operatorname{inc}(P)}$ is $e$-positive. Hikita obtains this as a corollary of a probabilistic interpretation of the coefficients of the elementary symmetric function expansion of the chromatic quasisymmetric function of a unit interval graph (the incomparability graph of a poset that is both $(3+1)$-free and $(2+2)$-free); Guay-Paquet&#x27;s earlier reduction extends the unit interval case to all $(3+1)$-free posets.</p>
+<p>The reduction to unit interval graphs uses Guay-Paquet’s earlier result.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1016/0097-3165(93)90048-D">R. P. Stanley and J. R. Stembridge, On immanants of Jacobi–Trudi matrices and permutations with restricted position, J. Combin. Theory Ser. A 62 (1993), 261–279.</a></p>
+<p><a href="https://doi.org/10.1090/jams/1090">T. Hikita, A proof of the Stanley–Stembridge conjecture, J. Amer. Math. Soc., published online in 2026. doi:10.1090/jams/1090. arXiv:2410.12758.</a></p>
+<p><a href="https://arxiv.org/abs/2410.12758">Solution by Hikita</a> · Journal of the American Mathematical Society, published online in 2026</p>
+<p><a href="/problems/videos/stanley-21-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/stanley-21-solution.mp4">Solution video</a></p>
+</article></main>
+</div>
+</body></html>

@@ -1,0 +1,35 @@
+// Shared primary navigation. Real document URLs also work without the router.
+(() => {
+  const bar = document.getElementById('library-header');
+  if (!bar) return;
+  bar.innerHTML = `<div class="library-inner">
+    <a class="wordmark" href="/"><img src="/assets/mark.svg" alt="" width="34" height="34">Combinatorics Library</a>
+    <nav id="library-menu" aria-label="Library">
+      <a href="/" data-section="home">Overview</a>
+      <a href="/problems/" data-section="problems">Problems</a>
+      <a href="/lean/" data-section="lean">Lean projects</a>
+      <a href="/#guide" data-section="guide">Guide</a>
+    </nav>
+    <a class="repository" href="https://github.com/SimonRJ/SimonRJ.github.io" aria-label="Website source on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+    <button id="library-toggle" type="button" aria-controls="library-menu" aria-expanded="false">Menu <span aria-hidden="true"></span></button>
+  </div>`;
+  const menu = bar.querySelector('nav'), btn = bar.querySelector('button');
+  function open(state) {
+    btn.setAttribute('aria-expanded', String(state));
+    menu.classList.toggle('open', state);
+  }
+  btn.onclick = () => open(btn.getAttribute('aria-expanded') !== 'true');
+  document.addEventListener('click', e => { if (!btn.contains(e.target)) open(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { open(false); btn.focus(); }
+  });
+  bar.addEventListener('focusout', e => { if (!bar.contains(e.relatedTarget)) open(false); });
+  window.setLibrarySection = section => {
+    for (const a of menu.children) {
+      if (a.dataset.section === section) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    }
+    open(false);
+  };
+  window.setLibrarySection(document.body.dataset.view || 'home');
+})();

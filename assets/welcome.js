@@ -31,28 +31,77 @@
   function slot(p, k) { return (p.slots || []).filter(function (s) { return s.kind === k && s.href; })[0]; }
 
   // ---------- 1. hero ----------
-  function hero() {
-    var n = P.length;
-    var solved = count(function (p) { return p.status === 'solved' || p.status === 'disproved'; });
-    var lean = count(function (p) { return slot(p, 'lean'); });
-    var vids = count(function (p) { return p.videos && p.videos.problem; });
-    var expl = count(function (p) { return slot(p, 'explained'); });
-    return el('section', { class: 'w-hero' }, [
-      el('p', { class: 'w-kicker', text: 'Welcome' }),
-      el('h1', { html: 'Hard maths,<br>made visible' }),
-      el('p', { class: 'w-lead', text: 'This site collects ' + n + ' research problems from algebraic combinatorics and nearby areas. Some were open for decades. For each one you can read the exact question, watch a one-minute animated video, see who asked it and who answered it, and, where it exists, open the solution paper, an explained reading of it, and a proof checked by the computer program Lean.' }),
-      el('p', { class: 'w-lead', text: 'The aim is simple: show that even very complicated mathematics can be explained with pictures and plain words, so many more people can see what it is about.' }),
-      el('div', { class: 'w-cta' }, [
-        el('a', { class: 'w-btn', href: '#problems', text: 'Browse all ' + n + ' problems' }),
-        el('a', { class: 'w-btn alt', href: 'lean/', text: 'Watch a Lean proof being built' })
-      ]),
-      el('div', { class: 'w-stats' }, [
-        stat(n, 'problems'), stat(solved, 'solved or disproved'), stat(vids, 'one-minute videos', '+ ' + count(function (p) { return p.videos && p.videos.solution; }) + ' solution videos'), stat(lean, 'Lean proofs'), stat(expl, 'explained papers')
-      ])
+  function overview() {
+    const projects=window.LEAN_CATALOG || [];
+    const solved=count(p=>['solved','disproved'].includes(p.status));
+    const videos=P.reduce((n,p)=>n+Object.keys(p.videos).length,0);
+    const explained=count(p=>slot(p,'explained'));
+    const hero=el('section',{class:'library-hero'},[
+      el('div',{class:'intro-copy'},[
+        el('p',{class:'overline',text:'Algebraic combinatorics'}),
+        el('h1',{html:'Hard maths,<br><em>made visible.</em>'}),
+        el('p',{class:'summary',text:'Explore the OPAC and Stanley problems through short films, annotated papers and step-by-step Lean proofs.'}),
+        el('div',{class:'actions'},[
+          el('a',{class:'action',href:'/problems/',html:'Browse problems <span aria-hidden="true">→</span>'}),
+          el('a',{class:'action outline',href:'/lean/',text:'Explore Lean projects'})
+        ])
+      ]), window.youngLattice()
+    ]);
+    const stats=el('div',{class:'library-stats'},[
+      [P.length,'Problems','/problems/'],[solved,'Solved or disproved','/problems/?status=resolved'],
+      [projects.length,'Lean projects','/lean/'],[videos,'Short films','/problems/?resource=films'],
+      [explained,'Explained papers','/problems/?resource=explained']
+    ].map(([number,label,href])=>el('a',{href},[el('strong',{text:String(number)}),el('span',{text:label})])));
+    const collections=el('section',{class:'collections'},[el('h2',{text:'Collections'})]);
+    for(const [set,title,desc] of [['opac','OPAC','Open Problems in Algebraic Combinatorics'],['stanley','Stanley’s list','Positivity problems and conjectures'],['other','Other problems','Origami and character tables']]){
+      const items=P.filter(p=>p.set===set);
+      collections.append(el('a',{class:'collection',href:'/problems/?set='+set},[
+        el('div',{},[el('h3',{text:title}),el('p',{text:desc})]),
+        el('span',{class:'collection-n',text:items.length+' problems'}),el('span',{'aria-hidden':'true',class:'arr',text:'→'})
+      ]));
+    }
+    const recent=el('section',{class:'recent'},[
+      el('div',{class:'sec-top'},[el('h2',{text:'Recent reviews'}),el('a',{href:'/problems/?sort=recent',text:'View all →'})])
+    ]);
+    const dates=[...new Set(P.map(p=>p.reviewed))].sort().reverse();
+    for(const date of dates.slice(0,3)){
+      const batch=P.filter(p=>p.reviewed===date);
+      recent.append(el('div',{class:'entry'},[
+        el('time',{dateTime:date,text:pretty(date)}),
+        el('div',{},[el('a',{href:batch[0].page,text:batch[0].title}),
+          el('p',{},[batch[0].id+' · '+batch[0].label,
+            batch.length>1?el('a',{class:'batch',href:'/problems/?date='+date,text:'+'+(batch.length-1)+' more'}):null])])
+      ]));
+    }
+    const start=el('section',{class:'paths'},[
+      el('h2',{text:'Inside the library'}),
+      el('div',{},[
+        ['/problems/?resource=explained','Read a paper','Select a formula or proof step for an explanation beside the original.'],
+        ['/problems/?status=unresolved','Explore open questions','See what is known, what remains open and which sources support each assessment.'],
+        ['/#guide','Learn how Lean works','Follow a proof from its definitions to the final check.']
+      ].map(([href,title,desc])=>el('a',{href},[el('h3',{text:title+' →'}),el('p',{text:desc})])))
+    ]);
+    return el('div',{class:'overview-page'},[hero,stats,el('div',{class:'overview-columns'},[collections,recent]),start]);
+  }
+  function pretty(date) {
+    return new Date(date+'T12:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  }
+  function methods(){
+    const c=window.LEAN_CATALOG || [];
+    const full=c.filter(x=>x.status==='full').length;
+    return el('section',{class:'methods'},[
+      el('p',{class:'overline',text:'Reader’s guide'}),
+      el('h1',{text:'How to read the evidence'}),
+      el('p',{class:'summary',text:'Each record answers three separate questions. Follow its sources to check the details.'}),
+      el('div',{class:'criteria'},[
+        ['Mathematical status','Solved and disproved reflect the catalogue’s assessment of the question as stated. Open and partial indicate unresolved work. Announced and proposed results remain outside the solved total.'],
+        ['Lean coverage',full+' of '+c.length+' listed projects report a complete formalisation of the indicated result. Conditional proofs require additional inputs. Unfinished projects and external sources are labelled separately. Several problems can share one project. Supplementary files linked by authors are outside this count.'],
+        ['Publication record','A journal article, preprint, manuscript or talk describes the source available. A preprint may be unrefereed. A catalogue review date records an editorial check, separate from peer review.']
+      ].map(([title,text])=>el('div',{},[el('h2',{text:title}),el('p',{text})]))),
+      el('p',{class:'w-intro',html:'The proof player walks through saved code. For verification, compare the exact theorem and its assumptions with the mathematical claim, inspect the build and axiom report, then reproduce the check using the pinned sources. A successful build alone cannot establish that the formal statement matches the intended problem.'}),
+      el('p',{class:'w-intro',html:'Simon Watts maintains this independent collection with AI assistance for research, formalisation and explanations. Original problem proposers, solvers and sources are credited on each record. <a href="https://github.com/SimonRJ/SimonRJ.github.io/issues">Report a correction</a> with the problem ID and supporting reference.'})
     ]);
   }
-  function stat(v, label, sub) { return el('div', { class: 'w-stat' }, [el('b', { text: String(v) }), el('span', { text: label }), sub ? el('small', { text: sub }) : null]); }
-
   // ---------- 2. the three sections ----------
   function sections() {
     var sets = [
@@ -71,11 +120,11 @@
         el('p', { class: 'w-set-sub', text: s[2] }),
         el('p', { text: s[3] }),
         dots,
-        el('p', { class: 'w-set-foot', text: done + ' solved or disproved, ' + (list.length - done) + ' still open or partly solved' }),
+        el('p', { class: 'w-set-foot', text: done + ' solved or disproved, ' + (list.length - done) + ' unresolved or awaiting confirmation' }),
         ex ? el('a', { href: '#' + ex.id.toLowerCase(), text: 'Try one: ' + ex.id + ', ' + ex.title + ' →' }) : null
       ]));
     });
-    return wrap('sections', 'What is on the site', 'The problems come in three sections. On a computer they are listed down the left side; on a phone, use “Browse all problems”. Each coloured square below is one problem.', [g, legend()]);
+    return wrap('sections', 'What is on the site', 'The problems come in three sections. Use the catalogue filters to narrow the list. Each square below represents one problem.', [g, legend()]);
   }
   function legend() {
     var items = [['solved', 'Solved'], ['disproved', 'Disproved (shown false)'], ['partial', 'Partly solved'], ['pending', 'Announced or proposed answer'], ['open', 'Still open']];
@@ -87,27 +136,27 @@
 
   // ---------- 3. a guided tour of a problem page ----------
   var SPOTS = [
-    ['badges', 'Status', 'Every problem shows whether it is solved, disproved (shown to be false), partly solved, has an announced or proposed answer, or is still open. A dark “Lean 4 proof” badge means a computer has checked the answer.'],
+    ['badges', 'Status', 'Every problem shows whether it is solved, disproved (shown to be false), partly solved, has an announced or proposed answer, or is still open. The Lean coverage and publication record appear separately.'],
     ['history', 'History', 'Who first asked the question and when, who answered it, and how many years that took.'],
     ['strip', 'Where it sits', 'Each little square is one problem from the same section. Tap any square to jump straight to it.'],
     ['problem', 'The problem', 'The exact question. The switch at the top changes between the full mathematical statement and a one-minute video that explains it with animations.'],
     ['solution', 'The solution', 'For solved problems, the answer, again as a full statement or a video.'],
     ['tabs', 'Research and Cite', 'Research shows the tiles below. Cite gives a ready-made reference, with BibTeX, for the original question and for each solution paper.'],
-    ['tiles', 'The tiles', 'Each tile opens something: the Lean proof, the solution paper on its own website, and an explained reading of the paper. A greyed tile marked “Planned” is not ready yet.'],
+    ['tiles', 'The tiles', 'Each tile opens something: the Lean proof, the solution paper on its own website, and an explained reading of the paper.'],
     ['pager', 'Next and previous', 'Step through the problems one by one.']
   ];
   function mock() {
     var d = el('div', { class: 'wm', 'aria-hidden': 'true' });
     d.innerHTML = '' +
       '<div class="wm-crumbs">All problems / Stanley / Graphs / Stanley-22</div>' +
-      '<div class="wm-badges" data-spot="badges"><span class="wm-badge"><i class="dot s-disproved"></i>Disproved</span><span class="wm-badge dark">Lean 4 proof</span></div>' +
+      '<div class="wm-badges" data-spot="badges"><span class="wm-badge"><i class="dot s-disproved"></i>Disproved</span><span class="wm-badge dark">Lean · Complete</span></div>' +
       '<div class="wm-title">Are claw-free graphs Schur-positive?</div>' +
       '<div class="wm-history" data-spot="history"><div><small>FIRST POSED</small><b>…</b></div><div class="wm-gap"><b>yrs</b><small>to answer</small></div><div><small>DISPROVED BY</small><b class="t-disproved">…</b></div></div>' +
       '<div class="wm-strip" data-spot="strip">' + new Array(25).join('<i></i>') + '<i class="cur"></i></div>' +
       '<div class="wm-box" data-spot="problem"><div class="wm-boxhead"><b>The problem</b><span class="wm-seg"><span>Full statement</span><span class="on">Video</span></span></div><div class="wm-video"><span>▶</span></div></div>' +
       '<div class="wm-box" data-spot="solution"><div class="wm-boxhead"><b>The answer: disproved</b><span class="wm-seg"><span class="on">Full statement</span><span>Video</span></span></div><div class="wm-lines"><i></i><i></i><i class="short"></i></div></div>' +
       '<div class="wm-tabs" data-spot="tabs"><span class="on">Research</span><span>Cite</span></div>' +
-      '<div class="wm-tiles" data-spot="tiles"><div><i class="k-lean"></i><small>LEAN PROOF</small><b>Watch it being built</b></div><div><i class="k-paper"></i><small>SOLUTION PAPER</small><b>Read the paper</b></div><div><i class="k-explained"></i><small>EXPLAINED PAPER</small><b>Read it explained</b></div></div>' +
+      '<div class="wm-tiles" data-spot="tiles"><div><i class="k-lean"></i><small>LEAN PROOF</small><b>Open Lean project</b></div><div><i class="k-paper"></i><small>SOLUTION PAPER</small><b>Read the paper</b></div><div><i class="k-explained"></i><small>EXPLAINED PAPER</small><b>Read it explained</b></div></div>' +
       '<div class="wm-pager" data-spot="pager"><span>← Previous</span><span>Next →</span></div>';
     return d;
   }
@@ -157,7 +206,7 @@
     var leanEx = P.filter(function (p) { return p.id === 'OPAC-006'; })[0];
     var items = [
       ['video', 'One-minute videos', 'Every problem has an animated video of about a minute, and solved problems have a second one for the answer. Switch to them with the “Video” button in the problem box.', '#stanley-05', 'See one'],
-      ['paper', 'Solution paper', 'The paper where the answer was published, opened on its own website (arXiv, Zenodo, a journal or the author’s page), so you always read the real source.', '#opac-002', 'See one'],
+      ['paper', 'Solution paper', 'Open the cited paper on its own host. Check the publication record for the journal or preprint details.', '#opac-002', 'See one'],
       ['explained', 'Explained paper', 'A reading copy of a real research paper. Tap any sentence, formula or proof and a panel explains it in plain words, with interactive pictures.', 'read/stanley-20.html', 'Try one'],
       ['lean', 'Lean proof', 'The proof written in Lean 4 and checked by computer. It opens a code window where the proof is typed out step by step, with an explanation beside every step.', leanEx ? 'lean/#opac-006' : 'lean/', 'Watch one']
     ];
@@ -179,9 +228,9 @@
       ]),
       el('div', { class: 'w-kinds' }, [
         el('p', { class: 'w-kicker', text: 'Lean on this site' }),
-        el('p', { id: 'w-leancount', text: 'Solved problems on this site have a Lean proof where one has been written. There are three kinds:' }),
+        el('p', { id: 'w-leancount', text: 'The scope of the formalisation matters.' }),
         el('ul', null, [
-          el('li', { html: '<span class="lp-status full">✓ Fully checked by Lean</span> every step is checked and nothing is assumed beyond Lean’s three standard axioms.' }),
+          el('li', { html: '<span class="lp-status full">Complete</span> the specified result has a closed proof using at most Lean’s standard axioms.' }),
           el('li', { html: '<span class="lp-status conditional">Proved from stated hypotheses</span> every step is checked, but some inputs are assumed. The page says which.' }),
           el('li', { html: '<span class="lp-status progress">Work in progress</span> a checkpoint that still rests on unproved hypotheses.' })
         ])
@@ -247,8 +296,8 @@
   }
   // An animated walk-through of opening a Lean proof
   var SCENES = [
-    ['Open a problem', 'Pick any problem with a dark “Lean 4 proof” badge, such as Stanley-22.'],
-    ['Tap the Lean proof tile', 'On the Research tab, the Lean proof tile says “Watch it being built”.'],
+    ['Open a problem', 'Pick a problem with complete Lean coverage, such as Stanley-22.'],
+    ['Tap the Lean proof tile', 'On the Research tab, choose “Open Lean project”.'],
     ['Choose a file', 'The file marked ★ holds the main theorem. You can open any other file too.'],
     ['Press Play', 'The real code is typed out one step at a time, highlighted in the window.'],
     ['Read what is happening', 'Beside each step: what it means in plain words and, where recorded, what Lean still has to prove (the line starting ⊢).'],
@@ -257,8 +306,8 @@
   function walk() {
     var phone = el('div', { class: 'ww-phone', 'aria-hidden': 'true' });
     phone.innerHTML = '' +
-      '<div class="ww-scr" data-s="0"><div class="ww-h">All problems</div><div class="ww-row"><b>Stanley-21</b><i class="dot s-solved"></i></div><div class="ww-row ww-tap"><b>Stanley-22</b><span class="ww-pill">Lean 4 proof</span><i class="dot s-disproved"></i></div><div class="ww-row"><b>Stanley-23</b><i class="dot s-solved"></i></div><div class="ww-row"><b>Stanley-24</b><span class="ww-pill">Lean 4 proof</span><i class="dot s-solved"></i></div></div>' +
-      '<div class="ww-scr" data-s="1"><div class="ww-h">Research · Cite</div><div class="ww-tile ww-tap"><i class="k-lean"></i><small>LEAN PROOF</small><b>Watch it being built</b></div><div class="ww-tile"><i class="k-paper"></i><small>SOLUTION PAPER</small><b>Read the paper</b></div></div>' +
+      '<div class="ww-scr" data-s="0"><div class="ww-h">All problems</div><div class="ww-row"><b>Stanley-21</b><i class="dot s-solved"></i></div><div class="ww-row ww-tap"><b>Stanley-22</b><span class="ww-pill">Lean · Complete</span><i class="dot s-disproved"></i></div><div class="ww-row"><b>Stanley-23</b><i class="dot s-solved"></i></div><div class="ww-row"><b>Stanley-24</b><span class="ww-pill">Lean · Complete</span><i class="dot s-solved"></i></div></div>' +
+      '<div class="ww-scr" data-s="1"><div class="ww-h">Research · Cite</div><div class="ww-tile ww-tap"><i class="k-lean"></i><small>LEAN PROOF</small><b>Open Lean project</b></div><div class="ww-tile"><i class="k-paper"></i><small>SOLUTION PAPER</small><b>Read the paper</b></div></div>' +
       '<div class="ww-scr" data-s="2"><div class="ww-h">Files</div><div class="ww-file">README.md</div><div class="ww-file">Colourings.lean</div><div class="ww-file">Schur.lean</div><div class="ww-file ww-tap">★ Stanley22.lean</div><div class="ww-file">Totals.lean</div></div>' +
       '<div class="ww-scr dark" data-s="3"><div class="ww-bar"><span class="ww-play ww-tap">▶ Play</span><small>Step 10 of 16</small></div><pre class="ww-code"></pre></div>' +
       '<div class="ww-scr" data-s="4"><div class="ww-h">What’s happening</div><p class="ww-ex">“Not positive” means “positive leads to a contradiction”, so assume it is positive and call that h.</p><div class="ww-goal"><small>AFTER THIS STEP</small><pre></pre></div></div>' +
@@ -311,16 +360,16 @@
       el('h3', { text: 'A real example: watch it now' }),
       el('p', { class: 'w-intro', html: 'This is the actual viewer, playing the real Stanley-22 file. The goals on the right were recorded from a real run of Lean on this file. Press <b>Play</b>, or tap <b>›</b> to go one step at a time.' }),
       host,
-      el('p', { class: 'w-more' }, [el('a', { href: 'lean/', text: 'See all ' + count(function (p) { return slot(p, 'lean'); }) + ' Lean proofs →' })])
+      el('p', { class: 'w-more' }, [el('a', { href: 'lean/', text: 'See all ' + (window.LEAN_CATALOG||[]).length + ' Lean projects →' })])
     ]);
     observe(box, function () { loadViewer(host); }, '400px');
     return box;
   }
   function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   function loadViewer(host) {
-    if (!document.querySelector('link[href^="assets/lean/viewer.css"]')) document.head.appendChild(el('link', { rel: 'stylesheet', href: 'assets/lean/viewer.css?v=20261220d' }));
-    var v = '?v=20261220d';
-    var chain = window.LeanViewer ? Promise.resolve() : loadScript('assets/lean/catalog.js' + v).then(function () { return loadScript('assets/lean/guide.js' + v); }).then(function () { return loadScript('assets/lean/viewer.js' + v); });
+    if (!document.querySelector('link[href^="assets/lean/viewer.css"]')) document.head.appendChild(el('link', { rel: 'stylesheet', href: 'assets/lean/viewer.css?v=library1' }));
+    var v = '?v=library1';
+    var chain = window.LeanViewer ? Promise.resolve() : loadScript('assets/lean/guide.js' + v).then(function () { return loadScript('assets/lean/viewer.js' + v); });
     chain.then(function () {
       var proj = (window.LEAN_CATALOG || []).filter(function (p) { return p.slug === 'stanley-22'; })[0];
       if (!proj) return;
@@ -334,7 +383,7 @@
     var c = window.LEAN_CATALOG || [], n = { full: 0, conditional: 0, progress: 0, external: 0 };
     c.forEach(function (p) { n[p.status]++; });
     var t = document.getElementById('w-leancount');
-    if (t) t.textContent = c.length + ' problems have a Lean proof: ' + n.full + ' fully checked, ' + n.conditional + ' proved from stated hypotheses, ' + n.progress + ' work in progress' + (n.external ? ', and ' + n.external + ' kept in another mathematician’s project' : '') + '. The three kinds:';
+    if (t) t.textContent = c.length + ' projects · ' + n.full + ' complete · ' + n.conditional + ' conditional · ' + n.progress + ' in progress · ' + n.external + ' external';
   }
 
   // ---------- 6. closing ----------
@@ -352,11 +401,13 @@
 
   window.renderWelcome = function (main, footer) {
     clearAll();
-    document.title = 'OPAC and Stanley Problems · hard maths, made visible';
+    const guide = /^#(guide|w-)/.test(location.hash);
+    document.title = (guide ? 'Reader’s guide' : 'OPAC and Stanley problems') + ' · Combinatorics Library';
     main.textContent = '';
-    var w = el('div', { class: 'welcome' }, [hero(), sections(), tour(), tiles(), leanSec(), closing()]);
+    var w = guide ? el('div', { class: 'welcome' }, [methods(), sections(), tour(), tiles(), leanSec(), closing()]) : overview();
     main.appendChild(w);
     if (footer) main.appendChild(footer);
+    if(guide)updateCounts();
     if (!/^#w-/.test(location.hash)) window.scrollTo(0, 0);
   };
   window.leaveWelcome = clearAll;

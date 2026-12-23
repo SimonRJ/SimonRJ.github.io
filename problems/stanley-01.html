@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-01 · The g-theorem for spheres · Combinatorics Library</title>
+<meta name="description" content="Solved · Face numbers. The g-theorem extends to simplicial homology spheres. Their h-vectors increase weakly up to the middle and satisfy the same growth conditions as those of simplicial polytopes.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-01.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-01 · The g-theorem for spheres · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-01.html">
+<meta property="og:description" content="Solved · Face numbers. The g-theorem extends to simplicial homology spheres. Their h-vectors increase weakly up to the middle and satisfy the same growth conditions as those of simplicial polytopes.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-01 · The g-theorem for spheres · Combinatorics Library", "url": "https://simonrj.github.io/problems/stanley-01.html", "description": "Solved · Face numbers. The g-theorem extends to simplicial homology spheres. Their h-vectors increase weakly up to the middle and satisfy the same growth conditions as those of simplicial polytopes.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=8f13c685eb13">
+<script src="/assets/library-nav.js?v=aec0d714af25" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=3e4ac74aa3e0" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=6d167716fff9" defer></script>
+<script src="/assets/workspace.js?v=ec534e36e9ef" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>Stanley-01 · The g-theorem for spheres</h1>
+<p>Solved · Lean 4 — No project listed · Preprint</p>
+<p>Posed by Peter McMullen (1971)</p>
+<p>Result by Karim Adiprasito (2018)</p>
+<p>The g-theorem extends to simplicial homology spheres. Their h-vectors increase weakly up to the middle and satisfy the same growth conditions as those of simplicial polytopes.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2>Question</h2>
+<p>For a $(d-1)$-dimensional simplicial complex $\Delta$ with $f_i$ faces of dimension $i$ (and $f_{-1}=1$), the $h$-vector $(h_0,\dots,h_d)$ is defined by $\sum_{i=0}^d f_{i-1}(x-1)^{d-i}=\sum_{i=0}^d h_i x^{d-i}$.</p>
+<p>$\Delta$ is Gorenstein* (over $\mathbb Q$) if for every face $F$, including $F=\varnothing$, $\tilde H_i(\operatorname{lk}F;\mathbb Q)\cong\mathbb Q$ for $i=\dim\operatorname{lk}F$ and $0$ otherwise; triangulations of spheres and rational homology spheres are examples, and $h_i=h_{d-i}$ (Dehn–Sommerville).</p>
+<p>Let $g_0=1$ and $g_i=h_i-h_{i-1}$ for $1\le i\le\lfloor d/2\rfloor$. The sequence $(g_0,\dots,g_{\lfloor d/2\rfloor})$ is an $M$-vector if $g_i\ge0$ and $g_{i+1}\le g_i^{\langle i\rangle}$ for $i\ge1$, where for $g_i=\binom{a_i}{i}+\binom{a_{i-1}}{i-1}+\cdots+\binom{a_j}{j}$ with $a_i&gt;a_{i-1}&gt;\cdots&gt;a_j\ge j\ge1$ one sets $g_i^{\langle i\rangle}=\binom{a_i+1}{i+1}+\cdots+\binom{a_j+1}{j+1}$.</p>
+<p>The $g$-theorem (Billera–Lee, Stanley) says that the $h$-vectors of boundaries of simplicial $d$-polytopes are exactly those with $h_i=h_{d-i}$ and $(g_0,\dots,g_{\lfloor d/2\rfloor})$ an $M$-vector.</p>
+<p>Problem 1. Let $\Delta$ be a Gorenstein* simplicial complex of dimension $d-1$. Does the generalized lower bound inequality $h_0\le h_1\le\cdots\le h_{\lfloor d/2\rfloor}$ hold for $\Delta$? More generally, does the $g$-theorem hold for $\Delta$, i.e. is $(g_0,g_1,\dots,g_{\lfloor d/2\rfloor})$ an $M$-vector?</p>
+<h2>Result</h2>
+<p>Theorem. Let $\Delta$ be a simplicial rational homology $(d-1)$-sphere, for example any simplicial $(d-1)$-sphere. Then $(g_0,g_1,\dots,g_{\lfloor d/2\rfloor})$ is an $M$-vector; in particular $h_0\le h_1\le\cdots\le h_{\lfloor d/2\rfloor}$. Hence the $h$-vectors of such spheres are exactly those of boundaries of simplicial $d$-polytopes, which is McMullen&#x27;s $g$-conjecture. The proof rests on a generic Lefschetz property of the face ring over $\mathbb R$ (Theorem I(1) for PL spheres, extended in Section 9).</p>
+<p>Preprint with no journal version listed; a later proof is by Adiprasito, Papadakis and Petrotou (arXiv:2101.07245).</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1007/BF02771471">P. McMullen, The numbers of faces of simplicial polytopes, Israel J. Math. 9 (1971), 559–570.</a></p>
+<p><a href="https://arxiv.org/abs/1812.10454">K. Adiprasito, Combinatorial Lefschetz theorems beyond positivity, preprint (2018). arXiv:1812.10454.</a></p>
+<p><a href="https://arxiv.org/abs/1812.10454">Solution by Adiprasito</a> · arXiv preprint · 2018</p>
+<p><a href="/problems/videos/stanley-01-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/stanley-01-solution.mp4">Solution video</a></p>
+</article></main>
+</div>
+</body></html>

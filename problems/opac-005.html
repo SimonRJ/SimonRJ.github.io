@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-005 · The 5-core crank and the BG-rank · Combinatorics Library</title>
+<meta name="description" content="Solved · Partitions &amp; q-series. Huan Xiong’s October 2026 preprint proves nonnegativity for every fixed BG-rank. Summing over those ranks gives the unrestricted result.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-005.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-005 · The 5-core crank and the BG-rank · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/opac-005.html">
+<meta property="og:description" content="Solved · Partitions &amp; q-series. Huan Xiong’s October 2026 preprint proves nonnegativity for every fixed BG-rank. Summing over those ranks gives the unrestricted result.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-005 · The 5-core crank and the BG-rank · Combinatorics Library", "url": "https://simonrj.github.io/problems/opac-005.html", "description": "Solved · Partitions & q-series. Huan Xiong’s October 2026 preprint proves nonnegativity for every fixed BG-rank. Summing over those ranks gives the unrestricted result.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=8f13c685eb13">
+<script src="/assets/library-nav.js?v=aec0d714af25" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=3e4ac74aa3e0" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=6d167716fff9" defer></script>
+<script src="/assets/workspace.js?v=ec534e36e9ef" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>OPAC-005 · The 5-core crank and the BG-rank</h1>
+<p>Solved · Lean 4 — Complete · Preprint</p>
+<p>Posed by Dennis Stanton (2019)</p>
+<p>Result by Xiong (2026)</p>
+<p>Huan Xiong’s October 2026 preprint proves nonnegativity for every fixed BG-rank. Summing over those ranks gives the unrestricted result.</p>
+<p>Catalogue review · 2026-12-19</p>
+<h2>Question</h2>
+<p>The 5-core crank of Garvan–Kim–Stanton assigns an integer to each $\lambda\vdash 5n+4$ through the 5-core of $\lambda$; its generating function is $\displaystyle\sum_{n\ge0}q^{n+1}\sum_{\lambda\vdash5n+4}z^{\operatorname{5corecrank}(\lambda)}=\frac{1}{(q;q)_\infty^5}\sum_{\substack{\vec a\in\mathbb Z^5\\ a_0+\cdots+a_4=1}}q^{Q(\vec a)}z^{\sum_{i=0}^4 i\,a_i}$, where $Q(\vec a)=\sum_{i=0}^4a_i^2-\sum_{i=0}^4a_ia_{i+1}$ and $a_5=a_0$.</p>
+<p>The BG-rank (Berkovich–Garvan) of $\lambda$ is $\sum_{i\ge1}(-1)^{i+1}\operatorname{par}(\lambda_i)$, where $\operatorname{par}(k)=1$ if $k$ is odd and $0$ if $k$ is even; equivalently, black minus white cells when the Young diagram is coloured like a chessboard with the corner cell black.</p>
+<p>$\operatorname{5corecrank}_N(z)=\sum_{\lambda\vdash N}z^{\operatorname{5corecrank}(\lambda)}$, and $\operatorname{5corecrank}_{N,j}(z)$ is the same sum restricted to partitions of BG-rank $j$.</p>
+<p>Conjecture. For all $n\ge0$ and all integers $j$, $$\frac{\operatorname{5corecrank}_{5n+4}(z)}{1+z+z^2+z^3+z^4}\qquad\text{and}\qquad\frac{\operatorname{5corecrank}_{5n+4,j}(z)}{1+z+z^2+z^3+z^4}$$ are Laurent polynomials in $z$ with nonnegative coefficients.</p>
+<h2>Result</h2>
+<p>Xiong writes $K_{n,j}(z)=\operatorname{5corecrank}_{5n+4,j}(z)$, with the BG-rank as $\operatorname{BG}(\lambda)=\sum_{(i,k)\in\lambda}(-1)^{i+k}$ and the 5-core crank lifted to the integer $\operatorname{cc}(\lambda)=1+2(R_0-R_4)+R_1-R_3$, where $R_r$ is the number of cells of $\lambda$ whose content is congruent to $r$ modulo $5$.</p>
+<p>Theorem. For all $n\ge0$ and all $j\in\mathbb Z$, $$\frac{\operatorname{5corecrank}_{5n+4,j}(z)}{1+z+z^2+z^3+z^4}\in\mathbb Z_{\ge0}[z,z^{-1}],$$ and hence, summing over $j$, the same holds for $\operatorname{5corecrank}_{5n+4}(z)$. Moreover, with $\Psi(u,z,q)=\sum_{n\ge0}q^{n+1}\sum_j u^j\operatorname{5corecrank}_{5n+4,j}(z)$ and $D(q)=\prod_{d\ge1}(1-q^{2d})$, the series $D(q)^M\,\Psi(u,z,q)/(1+z+\cdots+z^4)$ has nonnegative coefficients if and only if $M\le 9$.</p>
+<p>Unrefereed preprint (October 2026); the long proof relies on many finite identities and coefficient bounds.</p>
+<h2>References and resources</h2>
+<p><a href="https://realopacblog.wordpress.com/2019/09/02/rankcrank/">D. Stanton, The rank and cranks, Open Problems in Algebraic Combinatorics (blog), 2 September 2019. https://realopacblog.wordpress.com/2019/09/02/rankcrank/</a></p>
+<p><a href="https://arxiv.org/abs/2610.28186">H. Xiong, Sharp Euler-factor positivity for the BG-rank-refined five-core crank, preprint (2026). arXiv:2610.28186.</a></p>
+<p><a href="/lean/#opac-005">Xiong’s 5-core crank theorem in Lean 4</a> · 12 Lean files · Complete</p>
+<p><a href="https://arxiv.org/abs/2610.28186">Solution by Xiong</a> · arXiv preprint · 2026</p>
+<p><a href="/problems/videos/opac-005-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/opac-005-solution.mp4">Solution video</a></p>
+</article></main>
+</div>
+</body></html>

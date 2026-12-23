@@ -1,0 +1,120 @@
+"""Write accessible catalogue pages and a sitemap from the same data as the interactive UI."""
+from html import escape as esc
+from pathlib import Path
+from urllib.parse import urljoin
+from hashlib import sha256
+import json
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = 'https://simonrj.github.io'
+NAME = 'Combinatorics Library'
+LEAN = {'full':'Complete', 'conditional':'Conditional', 'progress':'In progress', 'external':'External', 'none':'No project listed'}
+
+
+def link(path, text):
+    return '<a href="{}">{}</a>'.format(esc(urljoin('/', path)), esc(text))
+
+
+def render_record(p):
+    h = p['history']
+    out = [link('/problems/', 'All problems'), f'<h1>{esc(p["id"])} · {esc(p["title"])}</h1>',
+           f'<p>{esc(p["label"])} · Lean 4 — {esc(p["leanLabel"])} · {esc(p["publication"]["label"])}</p>',
+           f'<p>Posed by {esc(h["posed_by"])} ({h["posed_year"]})</p>']
+    if h['solved_by']:
+        out.append(f'<p>Result by {esc(h["solved_by"])} ({h["solved_year"]})</p>')
+    if not h['checked']:
+        out.append('<p>Historical attribution or date awaits confirmation.</p>')
+    out += [f'<p>{esc(p["explain"])}</p>', f'<p>Catalogue review · {p["reviewed"]}</p>']
+    for title, section in [('Question',p['statement']),('Result',p['statement'].get('solution'))]:
+        if section:
+            f = section['formal']
+            out.append('<h2>'+title+'</h2>')
+            for text in [*f.get('definitions', []), f['statement'], *f.get('known', []), f.get('caveat','')]:
+                if text:
+                    out.append('<p>'+esc(text)+'</p>')
+            if not f['checked']:
+                out.append('<p>Statement awaits confirmation against the original source.</p>')
+    out += ['<h2>References and resources</h2>']
+    for ref in [p['cite']['original'],*p['cite']['solutions']]:
+        out.append('<p>'+link(ref['url'],ref['text'])+('' if ref['checked'] else ' (unconfirmed)')+'</p>')
+    for s in p['slots']:
+        if s['href']:
+            out.append('<p>'+link(s['href'],s['title'])+' · '+esc(s['meta'])+'</p>')
+    if p['leanSupplement']:
+        out.append('<p>'+link(p['leanSupplement'],'Supplementary Lean files')+'</p>')
+    for kind, video in p['videos'].items():
+        out.append('<p>'+link(video['src'], kind.title()+' video')+'</p>')
+    return '\n'.join(out)
+
+
+def build(problems):
+    assets = ['workspace.css','welcome.css','library-nav.css','library.css','library-nav.js','lean/catalog.js',
+              'problems.js','lattice.js','welcome.js','workspace.js']
+    def ref(name):
+        digest = sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12]
+        return '/assets/'+name+'?v='+digest
+    styles = '\n'.join(f'<link rel="stylesheet" href="{ref(n)}">' for n in assets if n.endswith('.css'))
+    scripts = '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in assets if n.endswith('.js'))
+    paths = ['/', '/problems/', '/lean/']
+    def write(path, view, title, desc, body):
+        url = BASE+path
+        meta = json.dumps({'@context':'https://schema.org','@type':'WebPage' if view=='detail' else 'CollectionPage',
+            'name':title,'url':url,'description':desc,'isPartOf':{'@type':'WebSite','name':NAME,'url':BASE+'/'}},
+            ensure_ascii=False).replace('<',r'\u003c')
+        target = ROOT / path.lstrip('/')
+        if path.endswith('/'):
+            target /= 'index.html'
+        math = '' if view!='detail' else '''<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>'''
+        target.write_text(f'''<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:url" content="{url}">
+<meta property="og:description" content="{esc(desc)}">
+<script type="application/ld+json">{meta}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+{math}
+{styles}
+{scripts}
+</head>
+<body data-view="{view}">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">{NAME}</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+{body}
+</article></main>
+</div>
+</body></html>
+''',encoding='utf-8')
+    desc = 'Explore open problems, solutions and Lean 4 formalisations in algebraic combinatorics, with original sources, short films and interactive papers.'
+    listing = ''.join('<li>'+link(p['page'],p['id']+' · '+p['title'])+' — '+esc(p['label'])+'</li>\n' for p in problems)
+    write('/','home','OPAC and Stanley problems · '+NAME,desc,
+          '<h1>Combinatorics Library</h1><p>'+desc+'</p><p>'+link('/problems/',f'Browse all {len(problems)} problems')+'</p><h2>OPAC, Stanley and other problems</h2><ul>'+listing+'</ul>')
+    write('/problems/','problems','Problem catalogue · '+NAME,
+          'Search the OPAC and Stanley collections by topic, contributor, mathematical status, publication and Lean coverage.',
+          '<h1>Problem catalogue</h1><ul>'+listing+'</ul>')
+    for p in problems:
+        paths.append(p['page'])
+        write(p['page'],'detail',p['id']+' · '+p['title']+' · '+NAME,
+              p['label']+' · '+p['topic']+'. '+p['explain'][:210].rsplit(' ',1)[0]+'…' if len(p['explain'])>210 else p['label']+' · '+p['topic']+'. '+p['explain'],
+              render_record(p))
+        for s in p['slots']:
+            if s['kind']=='explained' and s['href']:
+                paths.append(urljoin('/',s['href']))
+    paths.append('/opac-038/lecture.html')
+    (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+        ''.join('  <url><loc>'+esc(BASE+path)+'</loc></url>\n' for path in dict.fromkeys(paths))+'</urlset>\n')
+    (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')

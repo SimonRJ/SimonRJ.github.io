@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Regression checks for the published Combinatorics Library.
+
+Run after build_site.py. No dependencies for static checks. To also test the
+rendered site, install Python Playwright and Chromium and add --browser. Use
+--chromium /path/to/chromium for a system installation. Media are not fetched.
+"""
+import argparse
+import csv
+import json
+import re
+import subprocess
+import threading
+import xml.etree.ElementTree as ET
+from collections import Counter
+from functools import partial
+from html.parser import HTMLParser
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+ROOT = Path(__file__).resolve().parents[2]
+ORIGIN = "https://simonrj.github.io"
+PROBLEM = re.compile(r"/problems/(?:opac-\d+|stanley-\d+|other-\d+)\.html$")
+errors = []
+
+
+def check(ok, message):
+    if not ok:
+        errors.append(message)
+
+
+def data(filename, name):
+    js = (ROOT / filename).read_text(encoding="utf-8")
+    items = json.loads(js.split("window." + name, 1)[1].split("=", 1)[1].strip().rstrip(";"))
+    by_id = {p["id"]: p for p in items}
+    check(len(items) == len(by_id) > 0, f"{filename}: missing or duplicate records")
+    return by_id
+
+
+class Document(HTMLParser):
+    def __init__(self, url):
+        super().__init__()
+        self.url, self.title, self.text = url, "", ""
+        self.links, self.canonical, self.ids = set(), [], set()
+        self.description = self.in_title = self.skip = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in {"script", "style", "template"}:
+            self.skip = True
+        if self.skip:
+            return
+        if "id" in a:
+            check(a["id"] not in self.ids, f"{self.url}: duplicate id {a['id']}")
+            self.ids.add(a["id"])
+        if tag == "title":
+            self.in_title = True
+        if tag == "meta" and a.get("name") == "description":
+            self.description = bool(a.get("content", "").strip())
+        if tag == "meta" and a.get("name") == "robots":
+            check("noindex" not in a.get("content", "").lower(), f"{self.url}: noindex")
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical.append(a.get("href"))
+        if tag == "a" and a.get("href"):
+            target = urlsplit(urljoin(ORIGIN + self.url, a["href"]))
+            if target.hostname == urlsplit(ORIGIN).hostname:
+                self.links.add(target.path)
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style", "template"}:
+            self.skip = False
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+        elif not self.skip:
+            self.text += " " + data
+
+
+def static_checks(problems, projects):
+    with (ROOT / "problems/register.csv").open(encoding="utf-8", newline="") as f:
+        register = list(csv.DictReader(f))
+    check([r["Problem"] for r in register] == list(problems), "Register and generated problem list differ")
+    pub = json.loads((ROOT / "problems/publication.json").read_text(encoding="utf-8"))
+    check(pub.keys() == problems.keys(), "Publication records and problem IDs differ")
+    check(projects.keys() <= problems.keys(), "Orphan Lean project")
+    paths = {"/problems/" + pid.lower() + ".html": pid for pid in problems}
+    statuses = {"Solved": "solved", "Disproved": "disproved", "Open": "open",
+                "Open · partial": "partial", "Announced": "pending", "Proof proposed": "pending"}
+    for row in register:
+        pid = row["Problem"]
+        if pid not in problems:
+            continue
+        p = problems[pid]
+        check(p["status"] == statuses.get(row["Mathematical status"]), f"{pid}: mathematical status differs")
+        check(p["title"] == row["Guide title"], f"{pid}: title differs from the register")
+        check(p["reviewed"] == row["Review date"], f"{pid}: review date differs from the register")
+        check(p.get("publication") == pub.get(pid), f"{pid}: publication differs from source")
+        status = p.get("leanStatus")
+        check(status in {"full", "conditional", "progress", "external", "none"}, f"{pid}: bad Lean status")
+        links = [s["href"] for s in p["slots"] if s["kind"] == "lean" and s.get("href")]
+        check(bool(links) == (status != "none"), f"{pid}: Lean status and links disagree")
+        if pid in projects:
+            check(status == projects[pid]["status"], f"{pid}: Lean status differs from the project")
+        elif status != "none":
+            check(status == "conditional", f"{pid}: no project for {status}")
+        if p["status"] in {"solved", "disproved"}:
+            check(p["cite"]["solutions"], f"{pid}: missing solution citation")
+    sitemap = ET.parse(ROOT / "sitemap.xml")
+    urls = [e.text for e in sitemap.iterfind(".//{*}loc")]
+    check(len(urls) == len(set(urls)), "Duplicate sitemap entries")
+    titles = set()
+    for path in ["/", "/problems/", "/lean/", *paths]:
+        check(ORIGIN + path in urls, f"{path}: missing sitemap entry")
+        html = ROOT / path.lstrip("/")
+        if path.endswith("/"):
+            html /= "index.html"
+        if not html.is_file():
+            errors.append(f"{path}: page missing")
+            continue
+        doc = Document(path)
+        doc.feed(html.read_text(encoding="utf-8"))
+        check(doc.canonical == [ORIGIN + path], f"{path}: wrong or missing canonical URL")
+        check(doc.title and doc.title not in titles and doc.description, f"{path}: check title and description")
+        titles.add(doc.title)
+        for link in doc.links:
+            if PROBLEM.fullmatch(link):
+                check(link in paths, f"{path}: unregistered link {link}")
+        if path == "/problems/":
+            check(paths.keys() <= doc.links, f"Static catalogue missing {len(paths.keys() - doc.links)} links")
+        if path in paths:
+            pid = paths[path]
+            check(pid.lower() in doc.title.lower(), f"{path}: title lacks identifier")
+            check(pid.lower() in doc.text.lower() and len(doc.text.strip()) > 100, f"{path}: missing static content")
+
+
+def check_math(problems):
+    """Exercise the bundled KaTeX directly, even when no browser is installed."""
+    program = r"""
+    const katex = require('./assets/katex/katex.min.js');
+    const problems = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+    let total = 0;
+    for (const [id, problem] of Object.entries(problems)) {
+      function render(value) {
+        if (value && typeof value === 'object') return Object.values(value).forEach(render);
+        if (typeof value !== 'string') return;
+        for (const m of value.matchAll(/(\$\$?)([\s\S]+?)\1/g)) {
+          try {
+            katex.renderToString(m[2], {throwOnError: true, strict: 'ignore', displayMode: m[1] === '$$'});
+            total++;
+          } catch (error) {
+            console.error(id, error.message);
+            process.exitCode = 1;
+          }
+        }
+      }
+      render(problem.statement);
+    }
+    console.log(total, 'formulae rendered');
+    if (!total) process.exitCode = 1;
+    """
+    result = subprocess.run(["node", "-e", program], cwd=ROOT, input=json.dumps(problems), text=True)
+    check(result.returncode == 0, "KaTeX rendering failed")
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def browser_checks(problems, executable):
+    from playwright.sync_api import sync_playwright
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT))) as server, sync_playwright() as pw:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{server.server_port}"
+        browser = pw.chromium.launch(executable_path=executable)
+        try:
+            for width in (390, 1366):
+                page = browser.new_page(viewport={"width": width, "height": 860}, reduced_motion="reduce")
+                page.set_default_timeout(7000)
+                page.on("pageerror", lambda e: errors.append(f"{page.url}: {e}"))
+                page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base + "/")
+                           and r.request.resource_type != "media" else r.abort())
+                for path in ["/", "/lean/", "/problems/", *[f"/problems/{pid.lower()}.html" for pid in problems]]:
+                    response = page.goto(base + path)
+                    check(response and response.ok, f"{path}: load failure")
+                    page.evaluate("() => document.fonts.ready.then(() => true)")
+                    extra = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+                    check(extra <= 1, f"{path} at {width}px: horizontal overflow of {extra}px")
+                    if path == "/problems/":
+                        test_filters(page, problems)
+                    if PROBLEM.fullmatch(path):
+                        check(page.locator(".problem-box .stmt").count(), f"{path}: statement missing")
+                        check(page.locator(".problem-box .katex").count(), f"{path}: formulae not typeset")
+                        check(not page.locator(".katex-error").count(), f"{path}: KaTeX error")
+                page.close()
+        finally:
+            browser.close()
+            server.shutdown()
+
+
+def test_filters(page, problems):
+    rows = page.locator(".prow:visible")
+    reset = page.locator("#reset-filters")
+    check(rows.count() == len(problems), "Catalogue missing rows")
+    first = next(iter(problems))
+    page.locator("#catalogue-search").fill(first)
+    check(rows.count() == 1 and first in rows.first.inner_text(), "Identifier search failed")
+    reset.click()
+    for selector, key, value in (("#filter-status", "status", "open"), ("#filter-lean", "leanStatus", "full")):
+        page.locator(selector).select_option(value)
+        check(rows.count() == sum(p[key] == value for p in problems.values()), f"Incorrect count for {selector}")
+        reset.click()
+    check(rows.count() == len(problems), "Reset did not restore all rows")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--browser", action="store_true")
+    parser.add_argument("--math", action="store_true", help="Test formulae with Node.js and bundled KaTeX")
+    parser.add_argument("--chromium", help="System Chromium executable (implies --browser)")
+    args = parser.parse_args()
+    problems = data("assets/problems.js", "PROBLEMS")
+    projects = data("assets/lean/catalog.js", "LEAN_CATALOG")
+    print(f"{len(problems)} problems", dict(Counter(p["status"] for p in problems.values())))
+    print(f"{len(projects)} projects", dict(Counter(p["status"] for p in projects.values())))
+    static_checks(problems, projects)
+    if args.math:
+        check_math(problems)
+    if not errors and (args.browser or args.chromium):
+        browser_checks(problems, args.chromium)
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print("Library checks passed" + (" (including Chromium)" if args.browser or args.chromium else " (static)"))

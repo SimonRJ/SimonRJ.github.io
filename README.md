@@ -1,8 +1,8 @@
-# OPAC and Stanley Problems
+# Combinatorics Library · OPAC and Stanley problems
 
-[Browse 67 problems](https://simonrj.github.io/) · [OPAC-038](https://simonrj.github.io/#opac-038)
+[Overview](https://simonrj.github.io/) · [Catalogue](https://simonrj.github.io/problems/) · [Lean projects](https://simonrj.github.io/lean/) · [Guide](https://simonrj.github.io/#guide)
 
-GitHub Pages serves the root of main. There is no build step. To test the media locally, serve the repository over HTTP. The site uses local fonts and media.
+GitHub Pages serves the root of main. The generated HTML and JavaScript are committed alongside their sources. To test the media locally, serve the repository over HTTP. The site uses local fonts and media.
 
 ## Research programme
 
@@ -17,7 +17,7 @@ The [research folders](research/README.md) give every problem its own working fo
 
 ## Front page and Lean viewer
 
-The front page (`#` in index.html, drawn by `assets/welcome.js` with `assets/welcome.css`) explains what the site is for, the three sections, a part-by-part tour of a problem page, what each tile shows, and what Lean 4 is, with a labelled real theorem, a walk-through of opening a Lean proof and the live viewer playing Stanley-22. The full list of problems is at `#problems`.
+The overview, catalogue and individual records use shared navigation. The guide at /#guide retains the annotated proof demo and tours. Indexing follows /problems/<slug>.html, with legacy hash links and citation links preserved. All authors appear in the same catalogue. Recent review dates describe editorial activity rather than publication dates.
 
 [lean/](https://simonrj.github.io/lean/) shows every Lean project being typed out step by step in a code window, with a plain-words explanation of each step, Lean’s goals where they were recorded, a zip of each project and instructions to check it. Each Lean tile on a problem page opens `lean/#<id>`, with the GitHub source as a second link.
 
@@ -45,11 +45,23 @@ The [register](problems/register.csv) records the mathematical assessment, evide
 
 ## Maintenance
 
-The problem list (`#problems`) shows every problem in three sections: OPAC-001 to OPAC-038, Stanley-01 to Stanley-25, then Other problems (Other-01 onwards). On wide screens a sidebar repeats the list as three sections that fold open and shut, with a search box. Each problem opens at `#opac-038`, `#stanley-22`, `#other-01` and so on, with tabs for Research and Cite (`#opac-038/cite`). The Research tab shows the Lean proof and the solution paper, only where they exist, and for every solved problem an Explained paper tile: a link to its interactive reader in `read/`, or a greyed “Planned” tile until one is written. Each problem also shows who first posed it and who solved it, with years.
+Run these commands from the repository root after editing the sources.
 
-The home page reads `assets/problems.js`, which `python3 research/tools/build_site.py` builds from five files:
+```sh
+python3 research/tools/build_site.py
+python3 research/tools/check_library.py --math
+python3 research/tools/verify_lean.py --check
+```
 
-* [register.csv](problems/register.csv) for status, titles, topics and Lean status. A Lean status containing the word “conditional” shows its Lean tile but not the “Lean 4 proof” badge, because the proof rests on stated hypotheses.
+The first command writes the shared data, static overview and catalogue, every individual record, sitemap and robots.txt. For sparse checkouts without the video directory, use --reuse-media to carry forward the last known media links. The second checks the generated pages, IDs and links, and typesets formulae using Node and the bundled KaTeX. Add --browser for Playwright with Chromium. The layout harness at research/tools/responsive.html checks the served pages at phone, tablet and desktop widths.
+
+Publication records come from [publication.json](problems/publication.json). They describe cited evidence, including partial results. Problem status and dates come from the register. The viewer manifest in assets/lean/catalog.js supplies the scope of each indexed project. Other-04 refers to a conditional implication inside OPAC-038. Separately linked author supplements are labelled External files. These links do not increase the project count.
+
+The public workflow in SimonRJ/lean-proofs checks builds on push. To refresh the evidence from the newest successful main run, use `python3 research/tools/verify_lean.py` with GitHub CLI read access. It checks project directory trees against the pinned viewer commits, including shared dependencies, before updating assets/lean/evidence.js. The verification records are dated snapshots. Review the source, regenerate the pages, run the checks above and commit the updated files. Preserve original statements and distinguish unproved hypotheses from axiom reports.
+
+Additional source records:
+
+* [register.csv](problems/register.csv) for status, titles, topics and Lean status.
 * [history.json](problems/history.json) for who posed and solved each problem. Set `checked` to false when a name or year is not confirmed by a first source; the page then shows “Not yet confirmed”.
 * [materials.json](problems/materials.json) for the Lean proof, solution paper and explained paper (`explained`, pointing to `read/<id>.html`) in the Research tab. A problem marked solved must have a `paper` entry, or the script stops.
 * [citations.json](problems/citations.json) for the Cite tab: a plain reference and a BibTeX entry for the original conjecture and for each solution paper. Set `checked` to false when the details were not read on an authoritative page; the page then shows “Not yet confirmed”. A problem marked solved must have a `solution` entry.
@@ -59,7 +71,7 @@ The home page reads `assets/problems.js`, which `python3 research/tools/build_si
 
 The footer on every view explains how to cite the website itself and carries a short note on accuracy.
 
-After editing any of these files, run `python3 research/tools/build_site.py` to refresh the site. The site uses assets/workspace.css and assets/workspace.js. Link every paper to its own host (arXiv, Zenodo, a journal or the author’s page), not to a copy on this site. Use a DOI only for the exact work and version it identifies. A visit to an old address, such as `/problems/opac-038.html`, is sent to the matching problem by [404.html](404.html).
+After editing any of these files, run `python3 research/tools/build_site.py` to refresh the site. The site uses assets/workspace.css and assets/workspace.js. Link every paper to its own host (arXiv, Zenodo, a journal or the author’s page), not to a copy on this site. Use a DOI only for the exact work and version it identifies. The static pages contain the question, assessment and references before the interactive script loads.
 
 The OPAC-038 narrated lecture (opac-038/lecture.html, styled with assets/site.css and assets/theme.css) uses a local HLS playlist and 42 fragmented MP4 segments. The Download MP4 button in opac-038/lecture.html assembles the original 79,039,015 bytes on demand from eleven sequential parts. Its SHA-256 is 2475e929f16b62765f09db1c795b97818c064a9e5ba9a49c15439e614e25a4de. For a new film, update the media folder and metadata in stream.js together, including the codec, checksum and byte counts. Also update the poster, timed transcript, chapter file and subtitles.
 

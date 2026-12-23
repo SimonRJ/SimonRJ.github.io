@@ -25,7 +25,7 @@
   add('tactic', 'linear_combination', 'Proves an equation by adding known equations with chosen multiples.');
   add('tactic', 'norm_num', 'Does exact arithmetic with actual numbers, like checking <code>2 + 2 = 4</code> or <code>7 &lt; 10</code>.');
   add('tactic', 'decide', 'Asks Lean to check a finite statement by working it all out. <code>decide +kernel</code> makes Lean’s small trusted core do the whole calculation itself.');
-  add('tactic', 'native_decide', 'Checks by running compiled code. It is fast but trusts the compiler, so careful projects avoid it.');
+  add('tactic', 'native_decide', 'Checks by running compiled code. The result also depends on the compiler and execution environment.');
   add('tactic', 'constructor', 'Splits a goal like “A and B” (or “A if and only if B”) into separate goals.');
   add('tactic', 'cases rcases obtain', 'Opens up a fact to use its pieces, for example turning “there is an x with P x” into an actual x and a proof of P x.');
   add('tactic', 'induction', 'Proof by induction: prove the first case, then show each case follows from the one before.');
@@ -134,7 +134,7 @@
   var T = {};
 
   T['opac-005'] = {
-    lead: 'For every number of the form 5n + 4, the “crank polynomial” of its partitions can be divided by 1 + z + z² + z³ + z⁴ and the answer has no negative coefficients.',
+    lead: 'For partitions of 5n + 4, dividing the five-core crank polynomial by 1 + z + z² + z³ + z⁴ gives nonnegative coefficients, even at fixed BG-rank.',
     start: 'opac005_fixed_bg_rank',
     notes: {
       opac005_fixed_bg_rank: { title: 'The main theorem, one BG-rank at a time', parts: [
@@ -189,13 +189,17 @@
     }
   };
 
+  T['opac-012'] = {
+    lead: 'David Anderson’s project covers the polynomial statement for the alternating sum. The general matrix-counting problem is separate.'
+  };
+
   T['opac-016'] = {
-    lead: 'Work in progress: Lean proves the OPAC-016 question <b>if</b> four big hypotheses are true. Those hypotheses are not proved yet.',
+    lead: 'A reduction of hook unimodality to block estimates, single-length cases, small cases and a factorisation. These four inputs remain open here.',
     start: 'allTypesBlocks',
     notes: {
       allTypesBlocks: { title: 'A conditional theorem', parts: [
-        { at: 'theorem allTypesBlocks', text: 'This theorem’s conclusion, <code>Valley.Problem</code>, is the real OPAC-016 question. But it has assumptions in brackets that must be supplied.' },
-        { at: '(est', text: '<code>est</code>, <code>one</code>, <code>small</code> and <code>pieces</code> are the four hypotheses. Each is a large piece of mathematics that is still unproved. So this is “if these four are true, the answer is yes”, not a proof of the answer.' },
+        { at: 'theorem allTypesBlocks', text: 'This theorem’s conclusion, <code>Valley.Problem</code>, is the real OPAC-016 question. The parameter <code>fl</code> supplies the floor property of the ordered field. Four more assumptions follow.' },
+        { at: '(est', text: '<code>est</code>, <code>one</code>, <code>small</code> and <code>pieces</code> supply the four mathematical inputs. The implication alone leaves these obligations open.' },
         { at: 'apply', text: 'The proof applies an earlier result, <code>allTypes16</code>, and fills in its inputs from the hypotheses.' }
       ] }
     }
@@ -216,7 +220,7 @@
   };
 
   T['opac-022'] = {
-    lead: 'Lu’s generalised Greene–Kleitman theorem: two lists of “gains” built from a poset are always conjugate partitions of n.',
+    lead: 'In Lu’s generalised Greene–Kleitman theorem, the gains of two statistics on a poset with additional structure form conjugate partitions.',
     start: 'lu_theorem_2_1',
     notes: {
       lu_theorem_2_1: { title: 'Lu’s Theorem 2.1', parts: [
@@ -254,9 +258,12 @@
   };
 
   T['opac-038'] = {
-    lead: 'In the character table of the symmetric group, the sign row is not always the most negative row: other rows beat it in arbitrarily large sizes.',
+    lead: 'For every sufficiently large n, some row of the symmetric group character table is negative on at least 55.9% of conjugacy classes, beating the sign row.',
     start: 'disproof',
     notes: {
+      every_degree_limits: { title: 'Theorem A · limiting proportions', text: 'One family of rows works for every sufficiently large degree. Its length divided by the fourth root of n tends to 4/5. The fractions of negative entries, with zeros included or excluded, both tend to about 0.55993458. The fraction of zeros tends to zero.' },
+      eventual_trace_limits: { title: 'Theorem A · representation form', text: 'This states the limiting behaviour for traces of irreducible representations. Each conjugacy class counts once.' },
+      eventual_raw_and_miller: { title: 'Theorem A · comparison with sign', text: 'The comparison holds for all sufficiently large degrees. The second statistic counts the fraction of negative entries after removing zero entries.' },
       disproof: { title: 'The disproof', text: 'Two claims joined by ∧: for every b there is a size n ≥ b where some row strictly beats the sign row (<code>Schur.Winning n</code>), and so “eventually the sign row is always the maximum” is false (<code>¬Reduction.EventualMaximum</code>). The proof uses estimates proved in hundreds of earlier files.' },
       unbounded_irreducible: { title: 'The same result in standard words', text: 'For every b there is n ≥ b and an irreducible representation ρ of the symmetric group with real character such that more conjugacy classes have a negative character value than have a negative sign. Everything here is written with Mathlib’s own words, so a reader can check the statement means what it should.' }
     }
@@ -339,7 +346,7 @@
   };
 
   T['other-01'] = {
-    lead: 'The exact diameter of the Miura-ori flip graph: the largest number of flips ever needed to turn one fold pattern into another.',
+    lead: 'The exact diameter of the rectangular Miura-ori flip graph in Gupta’s height-function model.',
     start: 'diam_flipGraph',
     notes: {
       diam_flipGraph_eq_Dmn: { title: 'Theorem 5.2', text: 'The diameter of the flip graph equals D(m, n), a number defined earlier by a formula over the grid.' },
@@ -353,7 +360,7 @@
   };
 
   T['other-02'] = {
-    lead: 'Conditional: <b>if</b> Gupta’s quoted results and the two computed tables are correct, then the degree-eight remainders are polynomials of total degree at most 5.',
+    lead: 'Assuming Gupta’s results and two computed tables, the degree-eight remainders have polynomial descriptions of total degree at most five.',
     start: 'degree_eight_remainder_bound',
     notes: {
       GuptaInputs: { title: 'Hypotheses, not proofs', text: 'A <code>structure</code> listing facts from Gupta’s paper and the paper’s Theorem 3.1. Lean does <b>not</b> prove these here. Every theorem that takes <code>H : GuptaInputs</code> is true only if these facts are.' },

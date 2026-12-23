@@ -4,7 +4,7 @@
    "definitions": [
     "A partition $\\lambda=(\\lambda_1\\ge\\lambda_2\\ge\\cdots\\ge\\lambda_\\ell>0)$ of $n$ (written $\\lambda\\vdash n$) has length $\\ell(\\lambda)=\\ell$; its Dyson rank is $\\operatorname{rank}(\\lambda)=\\lambda_1-\\ell(\\lambda)$.",
     "$\\operatorname{rank}_n(z)=\\sum_{\\lambda\\vdash n}z^{\\operatorname{rank}(\\lambda)}$, so that $\\displaystyle\\sum_{n\\ge0}\\operatorname{rank}_n(z)\\,q^n=\\sum_{n\\ge0}\\frac{q^{n^2}}{(zq;q)_n\\,(q/z;q)_n}$.",
-    "Dyson's rank identities (proved by Atkin and Swinnerton-Dyer): $\\operatorname{rank}(\\lambda)\\bmod 5$ is equidistributed over $\\lambda\\vdash 5n+4$ and $\\operatorname{rank}(\\lambda)\\bmod 7$ over $\\lambda\\vdash 7n+5$; equivalently $1+z+\\cdots+z^4$ divides $\\operatorname{rank}_{5n+4}(z)$, though not with a nonnegative cofactor."
+    "Atkin and Swinnerton-Dyer proved that the rank classes have equal size modulo $5$ for partitions of $5n+4$, and modulo $7$ for partitions of $7n+5$. For $m=5$ or $7$ this is equivalent to divisibility of the corresponding rank polynomial by $1+z+\\cdots+z^{m-1}$. The quotient can have negative coefficients."
    ],
    "statement": "Problem. For every $n\\ge0$, construct an explicit bijection $\\phi$ of order $5$ on the set of partitions of $5n+4$ such that $\\operatorname{rank}(\\phi(\\lambda))\\equiv\\operatorname{rank}(\\lambda)+1\\pmod 5$ for all $\\lambda\\vdash 5n+4$, so that $\\phi$ permutes the partitions in $5$-cycles through the five rank classes. Likewise, construct an explicit bijection of order $7$ on the partitions of $7n+5$ that raises the rank by $1$ modulo $7$.",
    "source": "OPAC post (D. Stanton), 2 Sep 2019, OPAC-001",
@@ -77,7 +77,7 @@
     "statement": "Theorem. For $n\\ge39$ and $0\\le m\\le n-3$, $$N(m,n)\\ge N(m+1,n),$$ that is, partition ranks are unimodal. Consequently Stanton's conjecture holds: for all $n\\ge0$, $$\\frac{\\operatorname{Mrank}_{5n+4}(z)}{1+z+z^2+z^3+z^4}\\qquad\\text{and}\\qquad\\frac{\\operatorname{Mrank}_{7n+5}(z)}{1+z+\\cdots+z^6}$$ are Laurent polynomials in $z$ with nonnegative coefficients.",
     "source": "arXiv:2209.12239, Theorem 1.6 (Conjecture 1.4, and hence Conjecture 1.1, is true)",
     "checked": true,
-    "caveat": "Unrefereed preprint; no journal version found."
+    "caveat": "The source cited here is an arXiv preprint."
    },
    "illustrated": {
     "steps": [
@@ -144,7 +144,7 @@
     "statement": "Theorem. For all $n\\ge0$, $$\\frac{\\operatorname{AGcrank}_{5n+4}(z)}{1+z^2+z^4+z^6+z^8}$$ is a Laurent polynomial in $z$ with nonnegative coefficients. (This is part (2) of Stanton's Conjecture 1.2 in the paper, where \"positive\" is read as \"nonnegative\".)",
     "source": "arXiv:2108.12979, Theorem 1.3 (parts (2) and (3) of Conjecture 1.2 are true)",
     "checked": true,
-    "caveat": "Unrefereed preprint (v2, March 2022); no journal version found."
+    "caveat": ""
    },
    "illustrated": {
     "steps": [
@@ -211,7 +211,7 @@
     "statement": "Theorem. For all $n\\ge0$, $$\\frac{\\operatorname{MAGcrank}_{5n+4,5}(z)}{1+z+\\cdots+z^{4}},\\qquad\\frac{\\operatorname{MAGcrank}_{7n+5,7}(z)}{1+z+\\cdots+z^{6}},\\qquad\\frac{\\operatorname{MAGcrank}_{11n+6,11}(z)}{1+z+\\cdots+z^{10}}$$ are Laurent polynomials in $z$ with nonnegative coefficients. (This is part (3) of Stanton's Conjecture 1.2 in the paper, written there as $\\operatorname{crank}^*_{\\ell,n}(\\zeta)/\\Phi_\\ell(\\zeta)$ for $\\ell\\in\\{5,7,11\\}$.)",
     "source": "arXiv:2108.12979, Theorem 1.3 (parts (2) and (3) of Conjecture 1.2 are true)",
     "checked": true,
-    "caveat": "Unrefereed preprint (v2, March 2022); no journal version found."
+    "caveat": ""
    },
    "illustrated": {
     "steps": [
@@ -834,9 +834,10 @@
     "For hooks, $m_{(n-k,1^k),\\mu}=\\#\\{\\pi\\in C_\\mu:\\operatorname{Des}(\\pi)=\\{1,\\dots,k\\}\\}$ for $0\\le k\\le n-1$, i.e. the number of $\\pi\\in C_\\mu$ with $\\pi_1>\\cdots>\\pi_{k+1}=1<\\pi_{k+2}<\\cdots<\\pi_n$.",
     "A sequence $a_0,\\dots,a_{n-1}$ is unimodal if $a_0\\le\\cdots\\le a_N\\ge a_{N+1}\\ge\\cdots\\ge a_{n-1}$ for some $N$."
    ],
-   "statement": "Question. For which partitions $\\mu\\vdash n$ is the sequence $\\{m_{(n-k,1^k),\\mu}\\}_{k=0}^{n-1}$ unimodal? It is known for $\\mu=(n)$, and Hegedüs and Roichman conjectured unimodality for every rectangular $\\mu=(r^s)$ (verified for $r\\le40$, $s\\le5$).",
-   "source": "OPAC post, 6 Oct 2019, OPAC-016; Hegedüs–Roichman arXiv:1909.04460v1, Conj. 6.11",
-   "checked": true
+   "statement": "OPAC-016 asks which partitions $\\mu\\vdash n$ give a unimodal sequence $\\{m_{(n-k,1^k),\\mu}\\}_{k=0}^{n-1}$. The stronger conjecture of Adin, Hegedüs and Roichman asserts that the sequence is unimodal for every partition $\\mu\\vdash n$.",
+   "source": "Adin and Roichman, OPAC-016 (6 October 2019), and Adin, Hegedüs and Roichman, arXiv:1909.04460, Conjecture 8.1",
+   "checked": true,
+   "caveat": "The authors prove the single-cycle case and report checks for $n\\le15$ and rectangles $(r^s)$ with $r\\le40$ and $s\\le5$."
   },
   "illustrated": {
    "steps": [
@@ -1083,7 +1084,7 @@
     "statement": "Theorem. (The localized Greene theorem, obtained as Corollary 7.1.) For every $w\\in\\mathfrak S_n$, with $A'_k$ and $D'_k$ as defined above, the sequences $\\lambda'=(A'_k-A'_{k-1})_{k\\ge1}$ and $\\mu'=(D'_k-D'_{k-1})_{k\\ge1}$ are partitions of $n$, and they are conjugate to each other. The proof runs a minimum-cost network-flow argument in the style of the classical Greene–Kleitman proof, without the box–ball system.",
     "source": "arXiv:2101.11078, Theorem 2.1 and Corollary 7.1",
     "checked": true,
-    "caveat": "Unrefereed preprint; no journal version is listed on arXiv."
+    "caveat": "The source cited here is an arXiv preprint."
    },
    "illustrated": {
     "steps": [
@@ -1156,7 +1157,7 @@
     "statement": "Theorem. With $A'_0=D'_0=0$, set $\\lambda_k=A'_k-A'_{k-1}$ and $\\mu_k=D'_k-D'_{k-1}$. Then $\\lambda=(\\lambda_1,\\lambda_2,\\dots)$ and $\\mu=(\\mu_1,\\mu_2,\\dots)$ are partitions of $n$, and they are conjugate. Taking $P$ to be the chain $1<\\cdots<n$ with $h$ given by a permutation $w$ and $C_P=\\{(x,y):h(x)<h(y)\\}$ recovers the localized Greene theorem of Lewis, Lyu, Pylyavskyy and Sen (Corollary 7.1); taking $h$ to be a linear extension and $C_P={<_P}$ recovers Greene–Kleitman duality (Corollary 7.2).",
     "source": "arXiv:2101.11078, Theorem 2.1 and Corollaries 7.1–7.2",
     "checked": true,
-    "caveat": "Unrefereed preprint (arXiv v1, January 2021); no journal version is listed."
+    "caveat": "The source cited here is an arXiv preprint."
    },
    "illustrated": {
     "steps": [
@@ -1793,10 +1794,10 @@
   "solution": {
    "formal": {
     "definitions": [],
-    "statement": "Announced result. Zinn-Justin announced a new explicit description of the Dedekind–MacNeille completion $\\widehat{B_n}$ of type B Bruhat order, in terms of alternating sign matrices; according to the OPAC record it selects the elements of $\\widehat{B_n}$ among the half-turn symmetric alternating sign matrices of size $2n$ by a condition on their rank matrices $r_{i,j}(A)$.",
-    "source": "IPAM talk abstract, Workshop II: Integrability and Algebraic Combinatorics, April 2024; rank-matrix form as reported in the OPAC record",
-    "checked": false,
-    "caveat": "Announced in a talk only; no written statement or proof has appeared (unpublished as of February 2025)."
+    "statement": "Paul Zinn-Justin announced a description of $\\widehat{B_n}$ in terms of alternating sign matrices. In a subsequent comment on the OPAC post he described a condition on rank matrices selecting the required half-turn symmetric alternating sign matrices.",
+    "source": "IPAM talk abstract (April 2024) and Zinn-Justin’s comment on OPAC-036 (23 February 2025)",
+    "checked": true,
+    "caveat": "These sources document the announcement. They do not give the proof."
    },
    "illustrated": {
     "steps": [
@@ -2494,10 +2495,10 @@
   "solution": {
    "formal": {
     "definitions": [],
-    "statement": "Theorem (Lam, arXiv:2612.22673). For all permutations $u,v,w$, the Schubert structure constant $c^w_{uv}$ equals the number of certain odd source words built from inversion diagrams. Theorem (Spink and Tewari, arXiv:2612.18835). There is an algorithm computing every $c^w_{uv}$ in which all quantities are nonnegative, giving a combinatorial proof that $c^w_{uv}\\ge0$.",
-    "source": "arXiv:2612.22673 and arXiv:2612.18835 (abstract pages not read); stated from the site's status summary",
-    "checked": false,
-    "caveat": "Both are unrefereed December 2026 preprints, and the theorems here were not read on the papers themselves."
+    "statement": "Lam counts odd source words associated with the inversion diagrams of the permutations. This count equals the Schubert structure constant $c^w_{uv}$. Spink and Tewari express the structure constant as a sum of integer squares with positive rational weights. Both formulas give $c^w_{uv}\\ge 0$.",
+    "source": "Lam, arXiv:2612.22673v2, Theorem 1.3, and Spink and Tewari, arXiv:2612.18835v1, introduction",
+    "checked": true,
+    "caveat": "Both papers are preprints. Neither claims to settle the stronger computational complexity question."
    },
    "illustrated": {
     "steps": [
@@ -2916,8 +2917,8 @@
     "A polynomial $a_0+a_1q+\\cdots+a_mq^m$ is symmetric if $a_i=a_{m-i}$ and unimodal if $a_0\\le\\cdots\\le a_j\\ge\\cdots\\ge a_m$ for some $j$."
    ],
    "statement": "Conjecture (Haiman). For every $\\lambda\\vdash n$ and every $w\\in S_n$, $q^{\\ell(w)/2}\\,\\phi^\\lambda_q(C'_w)$ is a polynomial in $q$ with nonnegative integer coefficients that is symmetric about $q^{\\ell(w)/2}$ and unimodal.",
-   "source": "Stanley survey, Problem 19 (normalisation reconstructed from Haiman 1993)",
-   "checked": false
+   "source": "Haiman (1993), Conjecture 2.1, and McNulty, arXiv:2610.41555v2, Conjecture 1.1",
+   "checked": true
   },
   "illustrated": {
    "steps": [
@@ -3055,7 +3056,7 @@
     "statement": "Theorem. If $P$ is a finite $(3+1)$-free poset, then the chromatic symmetric function $X_{\\operatorname{inc}(P)}$ is $e$-positive. Hikita obtains this as a corollary of a probabilistic interpretation of the coefficients of the elementary symmetric function expansion of the chromatic quasisymmetric function of a unit interval graph (the incomparability graph of a poset that is both $(3+1)$-free and $(2+2)$-free); Guay-Paquet's earlier reduction extends the unit interval case to all $(3+1)$-free posets.",
     "source": "arXiv:2410.12758v2, abstract",
     "checked": true,
-    "caveat": "Unrefereed preprint (no journal reference listed); the reduction step is Guay-Paquet's earlier result."
+    "caveat": "The reduction to unit interval graphs uses Guay-Paquet’s earlier result."
    },
    "illustrated": {
     "steps": [
@@ -3123,7 +3124,7 @@
     "statement": "Counterexample. Let $H$ be the graph obtained from a $4$-cycle by attaching a triangle at each of two opposite vertices and a pendant edge at each of the other two, and let $G$ be the line graph of $H$. Then $G$ is a claw-free graph on $12$ vertices with $[s_{(3,3,3,3)}]X_G=-64$, so $X_G$ is not Schur-positive. Moreover every connected claw-free graph on at most $11$ vertices is Schur-positive, so $12$ is the minimum order of a counterexample, and among connected claw-free graphs on $12$ vertices exactly two isomorphism classes are not Schur-positive; the second has coefficient $-40$ at $(3,3,3,3)$.",
     "source": "arXiv:2607.26364, abstract",
     "checked": true,
-    "caveat": "Unrefereed preprint; the independent counterexample of Matherne and Morales (arXiv:2607.21508) was not read here."
+    "caveat": "The enumeration and minimality claims are from Prajapati’s preprint. A formal check of individual counterexamples does not establish the exhaustive search."
    },
    "illustrated": {
     "steps": [

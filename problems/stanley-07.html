@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-07 · Nonnegativity of the cd-index · Combinatorics Library</title>
+<meta name="description" content="Solved · Face numbers. Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-07.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-07 · Nonnegativity of the cd-index · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-07.html">
+<meta property="og:description" content="Solved · Face numbers. Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-07 · Nonnegativity of the cd-index · Combinatorics Library", "url": "https://simonrj.github.io/problems/stanley-07.html", "description": "Solved · Face numbers. Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=8f13c685eb13">
+<script src="/assets/library-nav.js?v=aec0d714af25" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=3e4ac74aa3e0" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=6d167716fff9" defer></script>
+<script src="/assets/workspace.js?v=ec534e36e9ef" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>Stanley-07 · Nonnegativity of the cd-index</h1>
+<p>Solved · Lean 4 — No project listed · Journal article</p>
+<p>Posed by Richard Stanley (1994)</p>
+<p>Result by Kalle Karu (2004)</p>
+<p>Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2>Question</h2>
+<p>Let $P$ be a finite graded poset of rank $n+1$ with $\hat0$ and $\hat1$. For $S\subseteq[n]$ let $\alpha_P(S)$ be the number of chains of $P$ whose ranks (other than $0$ and $n+1$) are exactly $S$, and $\beta_P(S)=\sum_{T\subseteq S}(-1)^{|S-T|}\alpha_P(T)$.</p>
+<p>The $ab$-index is $\Phi_P(a,b)=\sum_{S\subseteq[n]}\beta_P(S)\,u_S$ in noncommuting variables, where $u_S=u_1\cdots u_n$ with $u_i=b$ if $i\in S$ and $u_i=a$ otherwise.</p>
+<p>If $P$ is Eulerian (every interval $[x,y]$ with $x&lt;y$ has equally many elements of even and odd rank), there is a unique polynomial $\Psi_P(c,d)$ in noncommuting $c,d$ with $\Phi_P(a,b)=\Psi_P(a+b,\ ab+ba)$: the $cd$-index.</p>
+<p>$P$ is Gorenstein* if it is Eulerian and its proper part $P-\{\hat0,\hat1\}$ is Cohen–Macaulay (equivalently, its order complex is a homology sphere); face lattices of convex polytopes are examples.</p>
+<p>Question. If $P$ is a Gorenstein* poset, are all coefficients of the $cd$-index $\Psi_P(c,d)$ nonnegative?</p>
+<h2>Result</h2>
+<p>Theorem. The $cd$-index $\Psi_P(c,d)$ of every Gorenstein* poset $P$ has nonnegative coefficients. More generally, nonnegativity holds for complete fans and regular CW-spheres.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1007/BF02572336">R. P. Stanley, Flag f-vectors and the cd-index, Math. Z. 216 (1994), 483–499.</a></p>
+<p><a href="https://doi.org/10.1112/S0010437X06001928">K. Karu, The cd-index of fans and posets, Compos. Math. 142 (2006), 701–718. arXiv:math/0410513.</a></p>
+<p><a href="https://arxiv.org/abs/math/0410513">Solution by Karu</a> · Compositio Mathematica 142 (2006), 701–718</p>
+<p><a href="/problems/videos/stanley-07-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/stanley-07-solution.mp4">Solution video</a></p>
+</article></main>
+</div>
+</body></html>

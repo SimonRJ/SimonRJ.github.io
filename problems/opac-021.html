@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-021 · A direct proof of the localized Greene theorem · Combinatorics Library</title>
+<meta name="description" content="Solved · Discrete dynamics. Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-021.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-021 · A direct proof of the localized Greene theorem · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/opac-021.html">
+<meta property="og:description" content="Solved · Discrete dynamics. Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-021 · A direct proof of the localized Greene theorem · Combinatorics Library", "url": "https://simonrj.github.io/problems/opac-021.html", "description": "Solved · Discrete dynamics. Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=8f13c685eb13">
+<script src="/assets/library-nav.js?v=aec0d714af25" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=3e4ac74aa3e0" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=6d167716fff9" defer></script>
+<script src="/assets/workspace.js?v=ec534e36e9ef" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>OPAC-021 · A direct proof of the localized Greene theorem</h1>
+<p>Solved · Lean 4 — Complete · Preprint</p>
+<p>Posed by Joel Brewster Lewis (2019)</p>
+<p>Result by Frank Lu (2021)</p>
+<p>Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system.</p>
+<p>Catalogue review · 2026-12-19</p>
+<h2>Question</h2>
+<p>Greene&#x27;s theorem: for $w\in\mathfrak S_n$ let $A_k$ (resp. $D_k$) be the largest total size of $k$ disjoint increasing (resp. decreasing) subsequences of $w$; then $\lambda_k=A_k-A_{k-1}$ and $\mu_k=D_k-D_{k-1}$ define conjugate partitions of $n$, and $\lambda$ is the Robinson–Schensted shape of $w$.</p>
+<p>For a sequence $u$, $\operatorname{asc}^*(u)=0$ if $u$ is empty and $1+\operatorname{asc}(u)$ otherwise, where $\operatorname{asc}(u)$ is the number of ascents of $u$. Let $A&#x27;_k=\max\sum_{i=1}^k\operatorname{asc}^*(u_i)$ over $k$ disjoint subsequences $u_1,\dots,u_k$ of $w$.</p>
+<p>Let $D&#x27;_k=\max\sum_{i=1}^k d(u_i)$ over factorizations $w=u_1u_2\cdots u_k$ into $k$ consecutive (possibly empty) pieces, where $d(u)$ is the length of the longest decreasing subsequence of $u$. Put $\lambda&#x27;_k=A&#x27;_k-A&#x27;_{k-1}$ and $\mu&#x27;_k=D&#x27;_k-D&#x27;_{k-1}$.</p>
+<p>Localized Greene theorem (Lewis–Lyu–Pylyavskyy–Sen): $\lambda&#x27;$ and $\mu&#x27;$ are conjugate partitions of $n$, and $\mu&#x27;$ is the soliton partition of the multicolour box-ball system started from $w$.</p>
+<p>Problem. Give a direct proof of the localized Greene theorem, staying within the combinatorics of permutations and avoiding the box-ball machinery: for every $w\in\mathfrak S_n$, the sequences $\lambda&#x27;=(A&#x27;_k-A&#x27;_{k-1})_{k\ge1}$ and $\mu&#x27;=(D&#x27;_k-D&#x27;_{k-1})_{k\ge1}$ are partitions of $n$ that are conjugate to each other.</p>
+<h2>Result</h2>
+<p>Lu&#x27;s Theorem 2.1 is a duality theorem for a finite poset with an additional labelling, generalising both the classical Greene–Kleitman theorem and the localized version; Corollary 7.1 specialises it to $P=\{1,\dots,n\}$ with the labelling given by $w^{-1}$.</p>
+<p>Theorem. (The localized Greene theorem, obtained as Corollary 7.1.) For every $w\in\mathfrak S_n$, with $A&#x27;_k$ and $D&#x27;_k$ as defined above, the sequences $\lambda&#x27;=(A&#x27;_k-A&#x27;_{k-1})_{k\ge1}$ and $\mu&#x27;=(D&#x27;_k-D&#x27;_{k-1})_{k\ge1}$ are partitions of $n$, and they are conjugate to each other. The proof runs a minimum-cost network-flow argument in the style of the classical Greene–Kleitman proof, without the box–ball system.</p>
+<p>The source cited here is an arXiv preprint.</p>
+<h2>References and resources</h2>
+<p><a href="https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/">J. B. Lewis, A localized version of Greene’s theorem, Open Problems in Algebraic Combinatorics (blog), 24 November 2019. https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/</a></p>
+<p><a href="https://arxiv.org/abs/2101.11078">F. Y. Lu, A generalization of the Greene–Kleitman duality theorem, preprint (2021). arXiv:2101.11078.</a></p>
+<p><a href="/lean/#opac-021">Localized Greene theorem in Lean 4</a> · 2 Lean files · Complete · Uses OPAC-022</p>
+<p><a href="https://arxiv.org/abs/2101.11078">Solution by Frank Lu</a> · arXiv preprint · 2021</p>
+<p><a href="/problems/videos/opac-021-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/opac-021-solution.mp4">Solution video</a></p>
+</article></main>
+</div>
+</body></html>
