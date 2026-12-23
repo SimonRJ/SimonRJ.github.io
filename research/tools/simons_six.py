@@ -136,7 +136,7 @@ def build():
     (site/'simons-six.bib').write_text('\n\n'.join([*(cite_bib(i,r) for i,r in enumerate(records)),SET_BIB])+'\n')
     save(home,'Simon’s Six · Six conjectures in combinatorics','Six proposed combinatorics conjectures with animated examples, formal statements, reproducible experiments and a review of prior work.',f'''
 <section class="intro"><div><div class="id">Six conjectures in combinatorics</div><h1>Simon’s <em>Six</em></h1>
-<p class="by">{link('/simon-watts/','Simon Watts')} · 21 December 2026 · AI-assisted research</p></div>
+<p class="by">{link('/simon-watts/','Simon Watts')} · {link('https://orcid.org/0009-0008-1527-2953','ORCID')} · 21 December 2026 · AI-assisted research</p></div>
 <div><p>How many gaps does it take to make impossible wallpaper repeat? Can the pieces of a tree tell you how it grew? Try a small example, then take on the general question.</p>
 <div class="links">{link(review,'Literature review →')}{link(archive,'Download experiments ↓')}{link('#cite','Cite the problems')}</div></div></section>
 <div class="grid">{deck}</div>
