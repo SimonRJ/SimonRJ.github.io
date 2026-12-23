@@ -80,6 +80,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -162,6 +170,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -241,6 +257,14 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/2108.12979",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -329,6 +353,14 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/2610.28186",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -421,6 +453,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -510,6 +550,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -590,6 +638,14 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/2610.28780",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -679,6 +735,14 @@ window.PROBLEMS = [
 "href": "https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -870,6 +934,14 @@ window.PROBLEMS = [
 "href": "https://hexagonmath.org/2609.00140v1",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -1215,6 +1287,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -1406,6 +1486,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -1497,6 +1585,14 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/2101.11078",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -1948,6 +2044,14 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -2200,6 +2304,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -2291,6 +2403,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -2371,6 +2491,14 @@ window.PROBLEMS = [
 "href": "https://www.ipam.ucla.edu/abstract/?pcode=GSIWS2&tid=19598",
 "state": "announced",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -2518,6 +2646,14 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -2601,6 +2737,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -2682,6 +2826,14 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/math/0112087",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -2873,6 +3025,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -2962,6 +3122,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -3044,6 +3212,14 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/math/0410513",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -3286,6 +3462,14 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -3424,6 +3608,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -3507,6 +3699,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -3589,6 +3789,14 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/1212.0791",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -3721,6 +3929,14 @@ window.PROBLEMS = [
 "href": "https://hexagonmath.org/2611.00219v3",
 "state": "proposed",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -3907,13 +4123,16 @@ window.PROBLEMS = [
 "meta": "arXiv preprint · 2004",
 "href": "https://arxiv.org/abs/math/0408312",
 "state": "available",
-"also": [
+"kind": "paper",
+"also": []
+},
 {
-"title": "Read the paper, explained",
-"href": "read/stanley-20.html"
-}
-],
-"kind": "paper"
+"title": "Brändén’s paper, explained",
+"meta": "Every sentence, formula and proof step in plain words, with 10 interactive pictures",
+"href": "read/stanley-20.html",
+"state": "available",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -3996,6 +4215,14 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/2410.12758",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -4095,6 +4322,14 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -4182,6 +4417,14 @@ window.PROBLEMS = [
 "href": "https://web.math.princeton.edu/~mchudnov/roots.pdf",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],
@@ -4272,6 +4515,14 @@ window.PROBLEMS = [
 "state": "available",
 "kind": "paper",
 "also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -4353,6 +4604,14 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/1511.02888",
 "state": "available",
 "kind": "paper",
+"also": []
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
 "also": []
 }
 ],

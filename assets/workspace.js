@@ -8,13 +8,14 @@
   var YEAR = 2026;
   var TABS = [['research', 'Research'], ['cite', 'Cite']];
   var STATE_LABEL = { available: 'Available', planned: 'Planned', progress: 'In progress', none: 'Not solved yet', announced: 'Announced', proposed: 'Proposed' };
-  var SLOT_NAME = { video: 'Explainer video', interactive: 'Interactive explainer', lean: 'Lean proof', paper: 'Solution paper' };
-  var CTA = { video: 'Watch', interactive: 'Open the explainer', lean: 'View the proof', paper: 'Read the paper' };
+  var SLOT_NAME = { video: 'Explainer video', interactive: 'Interactive explainer', lean: 'Lean proof', paper: 'Solution paper', explained: 'Explained paper' };
+  var CTA = { video: 'Watch', interactive: 'Open the explainer', lean: 'View the proof', paper: 'Read the paper', explained: 'Read it explained' };
   var ICON = {
     video: '<circle cx="32" cy="32" r="22"/><path d="M27 22v20l16-10z" fill="currentColor"/>',
     interactive: '<rect x="10" y="12" width="44" height="32" rx="4"/><path d="M30 30l14 6-6 2-2 6z" fill="currentColor"/><path d="M24 52h16"/>',
     lean: '<path d="M24 18 10 32l14 14M40 18l14 14-14 14"/><path d="M28 34l4 4 8-12"/>',
-    paper: '<rect x="14" y="8" width="36" height="48" rx="3"/><path d="M22 20h20M22 28h20M22 36h14"/>'
+    paper: '<rect x="14" y="8" width="36" height="48" rx="3"/><path d="M22 20h20M22 28h20M22 36h14"/>',
+    explained: '<rect x="8" y="8" width="32" height="48" rx="3"/><path d="M15 18h18M15 44h14"/><rect x="12" y="25" width="24" height="12" rx="2" stroke-width="2.5"/><path d="M36 31h6"/><rect x="42" y="22" width="16" height="18" rx="3" fill="currentColor"/>'
   };
   var SOLVED_LABEL = { solved: 'Solved by', disproved: 'Disproved by' };
   var query = '';
