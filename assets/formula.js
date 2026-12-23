@@ -278,26 +278,27 @@ function expression(el){
  const ns='http://www.w3.org/1998/Math/MathML';
  const root=document.createElementNS(ns,'math');
  const row=document.createElementNS(ns,'mrow');root.append(row);
- const tr=el.closest('tr.ltx_eqn_row');
+ const tr=el.closest('math')?null:el.closest('tr.ltx_eqn_row');
+ const sources=[];
  let focus;
  for(const part of tr?tr.querySelectorAll('[data-tex],.inline-math:not([data-tex]),.display-math:not([data-tex])'):[el]){
-  if(part.closest('tr.ltx_eqn_row')!==tr||part.closest('.ltx_eqn_eqno'))continue;
+  if(tr&&(part.closest('tr.ltx_eqn_row')!==tr||part.closest('math,.ltx_eqn_eqno')))continue;
   let m=part.querySelector('math');
   if(!m&&part.dataset.tex){
    const tmp=document.createElement('div');
-   try{katex.render(part.dataset.tex,tmp,{output:'mathml',strict:false,trust:false,maxSize:30});m=tmp.querySelector('math')}catch{}
+   try{katex.render(part.dataset.tex,tmp,{displayMode:part.classList.contains('display-math'),strict:false,trust:false,maxSize:30});m=tmp.querySelector('math')}catch{}
   }
   if(!m)continue;
   const block=document.createElementNS(ns,'mrow');
   for(const n of children(m.querySelector('semantics')||m))block.append(n.cloneNode(true));
   if(part===el)focus=block;
-  row.append(block);
+  row.append(block);sources.push({part,block,m});
  }
  for(const e of row.querySelectorAll('annotation,annotation-xml,mphantom'))e.remove();
  for(const e of row.querySelectorAll('[id],[data-r],[tabindex],[href]')){
   for(const attr of ['id','data-r','tabindex','href'])e.removeAttribute(attr);
  }
- return {root,row,focus};
+ return {root,row,focus,sources};
 }
 const cache=new Map();
 function glyph(tex){
@@ -497,8 +498,118 @@ function makeSteps(row,x,P,local,el){
   local.sentences.find(s=>s.length>20&&/\b(?:prove|define|show|implies|hence|because|since|where|denote|obtain|follows|count|given|result)\b/i.test(s))||local.context||local.sentences[0]||'';
  return {steps,read,interpretation,sign,why,role,purpose,quote,rich:!special&&exact.has(whole),whyRich:!special&&!P.study,whole};
 }
+// Use the paper's rendered glyphs for display. MathML supplies the teaching
+// steps, but its browser layout can differ from the visible KaTeX formula.
+function formulaView(sources,steps,eq){
+ const strip=document.createElement('div');
+ strip.className='fw-strip';
+ const marked=new Map(),sizes=[];
+ const key=s=>normal(s).normalize('NFKC').replace(/[\u200b-\u200f\u2060-\u2064]/g,'');
+ for(const {part,block,m} of sources){
+  const original=m.closest('.katex')||m;
+  const copy=original.cloneNode(true);
+  copy.classList.remove('fw-target','sel','hov','r');
+  for(const n of [copy,...copy.querySelectorAll('[id],[data-r],[tabindex],[href]')]){
+   for(const a of ['id','data-r','data-kind','tabindex','href'])n.removeAttribute(a);
+  }
+  const box=document.createElement('span');
+  box.className='fw-part';
+  if(original.closest('.katex-display'))box.classList.add('katex-display');
+  box.append(copy);strip.append(box);
+  sizes.push({original,copy,part});
+  // A native MathML table can contain smaller, separately typeset expressions.
+  const nested=copy.querySelectorAll('.katex');
+  original.querySelectorAll('.katex').forEach((child,i)=>sizes.push({original:child,copy:nested[i],part}));
+  const visual=copy.matches('.katex')&&copy.querySelector('.katex-html');
+  const atoms=[...block.querySelectorAll(types)].filter(n=>clean(n.textContent));
+  if(!visual){
+   const displayed=[...copy.querySelectorAll(types)].filter(n=>clean(n.textContent)&&!n.closest('mphantom,annotation-xml'));
+   atoms.forEach((a,i)=>marked.set(a,[displayed[i]||copy]));
+   continue;
+  }
+  // KaTeX can render the denominator before the numerator in DOM order.
+  // Match occurrences by glyph within each formula cell, not by DOM index.
+  const glyphs=new Map(),used=new Map();
+  function index(value,node){
+   if(!value)return;
+   if(!glyphs.has(value))glyphs.set(value,[]);
+   glyphs.get(value).push(node);
+  }
+  for(const n of visual.querySelectorAll('span')){
+   if(n.childElementCount)continue;
+   const value=key(n.textContent);
+   if(!value)continue;
+   index(value,n);
+   if([...value].length>1)for(const letter of new Set(value))index(letter,n);
+  }
+  for(const atom of atoms){
+   const value=key(atom.textContent);
+   const matches=glyphs.get(value)||glyphs.get(key(token(atom)));
+   if(matches){
+    const i=used.get(value)||0;
+    marked.set(atom,[matches[i%matches.length]]);used.set(value,i+1);
+   }else{
+    const pieces=[...value].map(v=>glyphs.get(v)?.[0]).filter(Boolean);
+    if(pieces.length)marked.set(atom,pieces);
+   }
+  }
+  for(const atom of atoms){
+   if(marked.has(atom))continue;
+   const radical=atom.closest('msqrt,mroot')&&visual.querySelector('.sqrt');
+   const delim=visual.querySelector(atom.textContent==='}'?'.mclose':'.mopen');
+   marked.set(atom,[radical||delim||visual]);
+  }
+ }
+ eq.append(strip);
+ for(const step of steps){
+  const active=new Set();
+  for(const node of step.nodes){
+   const tokens=node.matches(types)?[node]:node.querySelectorAll(types);
+   for(const atom of tokens)for(const glyph of marked.get(atom)||[])active.add(glyph);
+  }
+  step.display=active.size?[...active]:[strip];
+ }
+ // Overlay scrollbars disappear on touch devices, so supply a persistent
+ // draggable control there. Platforms with native tracks use those instead.
+ const bar=document.createElement('input');
+ bar.type='range';bar.className='fw-pan';bar.min=0;bar.step=1;bar.value=0;bar.hidden=true;
+ bar.setAttribute('aria-label','Scroll formula horizontally');
+ eq.after(bar);
+ eq.tabIndex=0;eq.setAttribute('role','region');eq.setAttribute('aria-label','Selected formula');
+ const sync=()=>{bar.value=String(eq.scrollLeft)};
+ eq.addEventListener('scroll',sync,{passive:true});
+ bar.oninput=()=>{eq.scrollLeft=Number(bar.value)};
+ function measure(){
+  if(!eq.isConnected)return;
+  for(const {original,copy,part} of sizes){
+   const style=getComputedStyle(original.isConnected?original:part);
+   copy.style.fontSize=style.fontSize;
+   copy.style.color=style.color;
+  }
+  const limit=eq.scrollWidth-eq.clientWidth;
+  bar.max=String(limit);
+  bar.hidden=limit<=1||eq.offsetHeight-eq.clientHeight>3;
+  sync();
+ }
+ function reveal(targets){
+  if(!targets?.length){eq.scrollLeft=0;return}
+  const b=eq.getBoundingClientRect(),r=targets[0].getBoundingClientRect();
+  if(r.left<b.left+4||r.right>b.right-4)eq.scrollLeft+=r.left-b.left+Math.min(r.width,b.width)/2-b.width/2;
+  sync();
+ }
+ measure();
+ if(document.fonts)document.fonts.ready.then(measure);
+ if(window.ResizeObserver){
+  const observer=new ResizeObserver(()=>{
+   if(!eq.isConnected){observer.disconnect();return}
+   measure();
+  });
+  observer.observe(eq);observer.observe(strip);
+ }
+ return reveal;
+}
 function mount(el,panel,x,P,math){
- const {root,row,focus}=expression(el);
+ const {root,row,focus,sources}=expression(el);
  if(!row.textContent)return;
  const local=nearby(el);
  const {steps,read,interpretation,sign,why,role,purpose,quote,rich,whyRich}=makeSteps(row,x,P,local,el);
@@ -526,52 +637,12 @@ function mount(el,panel,x,P,math){
  select.add(new Option('Role in the paper',total+1));
  tabs[2].textContent='In this paper';
  panel.querySelector('.p-top').after(ui);
- eq.append(root);
+ const reveal=formulaView(sources,steps,eq);
  let current=-1,last=0;
- // Keep complete operands together. Long chains break before a relation.
- let lines=[root];
- function wrap(){
-  if(!eq.clientWidth)return;
-  root.style.fontSize='20px';
-  if(root.scrollWidth<=eq.clientWidth-10)return;
-  const nodes=operands(row);
-  const chunks=[[]];
-  let depth=0;
-  for(const n of nodes){
-   const sign=n.matches('mo')?plain(n):'';
-   if(['(','[','{','⟨'].includes(sign))depth++;
-   if([')',']','}','⟩'].includes(sign))depth--;
-   if(!depth&&['=',':=','=:','≔','≥','≤','<','>','⇔','⇒','≈','≡'].includes(sign)&&chunks.at(-1).length)chunks.push([]);
-   chunks.at(-1).push(n);
-  }
-  if(chunks.length<2||chunks.some(ch=>ch.length===1&&ch[0].matches('mo')))return;
-  lines=chunks.map(chunk=>{
-   const line=root.cloneNode(false),group=row.cloneNode(false);
-   group.append(...chunk);line.append(group);return line;
-  });
-  eq.replaceChildren(...lines);
-  // Preserve the target for a glossary entry spanning a whole relation.
-  for(const step of steps)if(!step.nodes.some(n=>eq.contains(n)))step.nodes=lines;
- }
- wrap();
- function fit(){
-  if(!ui.isConnected||!eq.clientWidth)return;
-  for(const line of lines){
-   line.style.fontSize='20px';
-   const natural=line.scrollWidth;
-   line.style.fontSize=Math.min(20,Math.max(16,20*(eq.clientWidth-10)/Math.max(natural,1)))+'px';
-  }
-  const active=eq.querySelector('.fw-lit');
-  if(active){
-   const r=active.getBoundingClientRect(),b=eq.getBoundingClientRect();
-   eq.scrollLeft+=r.x-b.x+Math.min(r.width,b.width)/2-b.width/2;
-   eq.scrollTop+=r.y-b.y+Math.min(r.height,b.height)/2-b.height/2;
-  }else{eq.scrollLeft=0;eq.scrollTop=0}
- }
  function go(i){
   i=Math.min(total+1,Math.max(0,i));
   if(current===i)return;
-  if(current>=0&&current<total)for(const n of steps[current].nodes)n.classList.remove('fw-lit');
+  if(current>=0&&current<total)for(const n of steps[current].display)n.classList.remove('fw-lit');
   current=i;select.value=String(i);back.disabled=i===0;next.disabled=i===total+1;
   tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',j===(i<total?0:i-total+1)));
   counter.textContent=i<total?(i+1)+' of '+total:i===total?'Putting it together':'The argument';
@@ -579,7 +650,7 @@ function mount(el,panel,x,P,math){
   if(i<total){
    last=i;
    const step=steps[i];
-   for(const n of step.nodes)n.classList.add('fw-lit');
+   for(const n of step.display)n.classList.add('fw-lit');
    const title=document.createElement('h3'),mini=root.cloneNode(false);
    const atom=step.nodes[0].cloneNode(true);
    atom.classList.remove('fw-lit');
@@ -598,28 +669,23 @@ function mount(el,panel,x,P,math){
    if(quote)append('blockquote',short(quote,450));
    if(P.study&&x.say)append('p',x.say,true);
   }
-  fit();
+  reveal(steps[i]?.display);
  }
  const lookup=new WeakMap();
- steps.forEach((s,i)=>s.nodes.forEach(n=>lookup.set(n,i)));
+ steps.forEach((s,i)=>s.display.forEach(n=>{if(!lookup.has(n))lookup.set(n,i)}));
  eq.addEventListener('click',e=>{
   for(let n=e.target;n&&n!==eq;n=n.parentElement)if(lookup.has(n)){go(lookup.get(n));break}
  });
  back.onclick=()=>go(current-1);next.onclick=()=>go(current+1);
  tabs[0].onclick=()=>go(last);tabs[1].onclick=()=>go(total);tabs[2].onclick=()=>go(total+1);
  select.onchange=()=>go(Number(select.value));
- if(window.ResizeObserver){
-  let previous=0;
-  const observer=new ResizeObserver(()=>{if(!ui.isConnected)observer.disconnect();else if(ui.clientWidth!==previous){previous=ui.clientWidth;fit()}});
-  observer.observe(ui);
- }
  ui.onkeydown=e=>{
-  if(e.target===select)return;
+  if(e.target===select||e.target===eq||e.target.matches('.fw-pan')){e.stopPropagation();return}
   if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();e.stopPropagation();go(current+(e.key==='ArrowRight'?1:-1))}
  };
  const first=focus&&steps.findIndex(s=>s.nodes.some(n=>focus.contains(n)));
  go(first>0?first:0);
- requestAnimationFrame(fit);
+
 }
 window.formulaGuide={
  prepare(P){

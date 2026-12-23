@@ -28,11 +28,32 @@ async def check(browser, slug):
             el.dispatchEvent(new MouseEvent('click', {bubbles:true}));
             const ui = document.querySelector('.fw');
             if (!ui || ui.scrollWidth > ui.clientWidth+3) throw Error('Missing or overflowing formula guide');
-            for (const box of [ui.closest('.panel'), ui.querySelector('.fw-equation'), ui.querySelector('.fw-info math')]) {
+            for (const box of [ui.closest('.panel'), ui.querySelector('.fw-info math')]) {
               if (box && getComputedStyle(box).scrollbarWidth !== 'none' &&
                   getComputedStyle(box, '::-webkit-scrollbar').display !== 'none')
                 throw Error('Visible scrollbar in formula walkthrough');
             }
+            const viewport = ui.querySelector('.fw-equation');
+            const pan = ui.querySelector('.fw-pan');
+            if (getComputedStyle(viewport).overflowX !== 'auto') throw Error('Horizontal scrolling disabled');
+            const original = el.matches('.katex') ? el : el.querySelector('.katex');
+            if (original) {
+              const copy = [...viewport.querySelectorAll('.katex')].find(k =>
+                k.querySelector('.katex-html').textContent===original.querySelector('.katex-html').textContent);
+              if (!copy || getComputedStyle(copy).fontSize !== getComputedStyle(original).fontSize)
+                throw Error('Mismatched formula or font size');
+              if (getComputedStyle(copy.querySelector('.katex-html')).whiteSpace!=='nowrap')
+                throw Error('Formula can wrap');
+            }
+            const end = viewport.scrollWidth-viewport.clientWidth;
+            if (end > 1) {
+              if (!pan.hidden) {
+                pan.value=pan.max;
+                pan.dispatchEvent(new Event('input'));
+              } else viewport.scrollLeft=end;
+              if (Math.abs(viewport.scrollLeft-end)>1) throw Error('Cannot reach formula end');
+              viewport.scrollLeft=0;
+            } else if (!pan.hidden) throw Error('Scrollbar on a short formula');
             const menu = ui.querySelector('select');
             for (const option of menu.options) {
               menu.value = option.value;
