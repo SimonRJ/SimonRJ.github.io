@@ -3,11 +3,25 @@
 Same format as full_editions.py: label | kind | heading | explanation | why it is here | picture
 Run after editing the notes. It changes only the page data, never the paper."""
 import json, re, sys
-from full_editions import ROOT, notes
+from full_editions import ROOT
 
 SOURCE = {'opac-022': 'opac-021'}
 SLUGS = 'opac-002 opac-012 opac-017 opac-020 opac-021 opac-022 opac-030 stanley-01b stanley-04 stanley-17'.split()
 V = '28'
+
+
+def notes(slug):
+    out = {}
+    for line in (ROOT/f'research/tools/annotations/{slug}.txt').read_text(encoding='utf-8').splitlines():
+        if not line.strip() or line[0] == '#':
+            continue
+        # Bars inside formulas have no space on both sides.
+        row = [x.strip() for x in re.split(r'(?:^|\s)\|(?=\s|$)', line)]+['']*6
+        label, kind, head, say, why, viz = row[:6]
+        if not (label and kind and head and say) or label in out or any(row[6:]):
+            raise SystemExit(slug+': '+line[:90])
+        out[label] = {k: v for k, v in dict(kind=kind, head=head, say=say, why=why, viz=viz).items() if v}
+    return out
 
 
 def main():

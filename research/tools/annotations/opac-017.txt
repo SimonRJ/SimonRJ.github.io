@@ -1,0 +1,95 @@
+§1 | Section | Cyclic descents for involutions | A cyclic descent extension adds a possible descent at position $n$ and a rotation of the set such that descents rotate along. Its existence on conjugacy classes was known through characters, but without a construction. For involutions this paper gives one, by drawing them as matchings of points on a circle. | OPAC-017 asks for explicit constructions for all admissible classes. Here the class of involutions with $k$ fixed points is done. | match
+Definition 1.1 | Definition | Cyclic extension of a descent map | The axioms ask that cDes restricts to Des, that the bijection $p$ shifts descents by one modulo $n$, and that neither the empty nor the full set occurs. Without the last axiom an extension would be allowed to look like an endless staircase, hence the name of Escher. | The fibre sizes $|\mathrm{cDes}^{-1}(J)|$ are determined uniquely by Des, but the map itself is not. |
+Example 1.2 | Example | Cellini’s cyclic descents | For all of $S_n$ one compares also the last entry with the first. The rotation $p$ moves the last entry to the front. |
+Example 1.3 | Example | Why subsets are harder | On the transpositions of $S_4$ Cellini’s sets are not closed under rotation, since their sizes do not fit. A different definition works, with orbits of length 4 and 2. | | perm
+Theorem 1.4 | Theorem | When an extension exists | It exists unless the cycle type is $(r^s)$ with $r$ square-free. The proof uses higher Lie characters and gives no map. The case $r=2$, $k=0$ is excluded, which explains the exceptions below. |
+Problem 1.5 | Problem | The open problem | This is the statement recorded as OPAC-017. |
+Theorem 1.6 | Theorem | The result for involutions | For $0<k<n$ there is a cyclic extension on involutions with $k$ fixed points. For $k=0$ the exceptional set is the matching of opposite points, where all $n$ positions become cyclic descents. |
+Remark 1.7 | Remark | Involutions as matchings | Two-cycles become arcs, fixed points remain unmatched. The word “involution” refers to one-line notation, “matching” to the picture. |
+Definition 1.8 | Definition | Standard descents of a matching | Descents are read from the one-line notation of the involution. They have no evident meaning in the picture. |
+Definition 1.9 | Definition | Geometric descents | The three conditions depend only on the local picture at $i$ and $i+1$: a short arc, a crossing, or an unmatched point followed by a matched one. | This statistic can be defined on a circle as well, and that is the decisive advantage. | arcs
+Lemma 1.10 | Lemma | A symmetric joint distribution | For perfect matchings the pair (Des, MDes) has the same distribution as (MDes, Des). |
+Theorem 1.11 | Theorem | Equidistribution with fixed points | MDes together with the crossing number has the same distribution as Des together with the nesting number, for every number $k$ of fixed points. |
+Theorem 1.12 | Theorem | A Schur-positive refinement | The quasisymmetric generating function of MDes, refined by unmatched points and crossings, equals a sum of Schur functions with explicit weights. For $q=t=1$ it is $\sum_\lambda s_\lambda$, the character of the Gelfand model of $S_n$. |
+Definition 1.13 | Definition | Descents on the circle | The same three conditions, now with addition modulo $n$. Rotation of the circle obviously rotates this set. |
+Proposition 1.14 | Proposition | Transport the rotation | A bijection that turns Des into MDes carries the rotation of the circle over to involutions with the standard descent set. The precise order of the maps is the one in Proposition 5.3. |
+§2 | Section | Tools | Robinson–Schensted, oscillating tableaux and the bijection of Chen, Deng, Du, Stanley and Yan. | |
+§2.1 | Section | Permutations and tableaux | The main fact is that $\mathrm{Des}(\pi)=\mathrm{Des}(Q_\pi)$, which moves the question to standard Young tableaux. |
+Proposition 2.1 | Proposition | Schensted’s theorem | The number of rows is the length of a longest decreasing subsequence. |
+Proposition 2.2 | Proposition | Inversion exchanges the tableaux | $P_\pi=Q_{\pi^{-1}}$. Involutions therefore correspond to single tableaux, which gives the count $\#\mathcal I_n=\sum_\lambda f^\lambda$. |
+Proposition 2.3 | Proposition | Fixed points are odd columns | A theorem of Schützenberger. For $k=0$ all columns have even length. |
+Corollary 2.4 | Corollary | Involutions as tableaux | $\pi\mapsto Q_\pi$ is a bijection from involutions with $k$ fixed points to tableaux with $k$ odd columns, and it keeps descents. |
+pf Corollary 2.4 | Proof | Combine the three facts | Proposition 2.2 gives the bijection and the descents, Proposition 2.3 the number of odd columns. |
+Observation 2.5 | Observation | Small letters are independent of large ones | Row insertion of small letters is not influenced by larger ones. So restricting the tableau to small entries is the same as inserting the restricted word. |
+Proposition 2.6 | Proposition | Shuffle in an increasing run | Add the letters $n-k+1,\dots,n$ in increasing order at arbitrary places. The shape then has exactly $k$ odd columns. |
+pf Proposition 2.6 | Proof | A horizontal strip | The $k$ large letters form an increasing sequence and so occupy a horizontal strip. Attached to a shape with even columns only, each new box makes one column odd. |
+Corollary 2.7 | Corollary | Where the large letters sit | They are the bottom boxes of the odd columns, increasing from left to right. So they can be removed and restored uniquely. |
+§2.2 | Section | Oscillating tableaux | A walk in Young’s lattice from the empty shape back to itself in which every step adds or removes one box. There are $(2n-1)!!$ of length $2n$, the number of perfect matchings. |
+Definition 2.8 | Definition | Sundaram’s bijection | At the left end of an arc insert the label of the right end, and at the right end delete it. Only the shapes are recorded. |
+Example 2.9 | Example | A matching on eight points | The labels can be reconstructed by running the process backwards, which is why the shapes suffice. |
+Theorem 2.10 | Theorem | It is a bijection | Between perfect matchings of $2n$ points and closed oscillating tableaux of length $2n$. |
+Observation 2.11 | Observation | Descents in terms of steps | A descent at $i$ depends only on steps $i$ and $i+1$: add then delete, add then add lower, delete then delete higher. |
+Definition 2.12 | Definition | Transpose all shapes | It is an involution on oscillating tableaux, and through Theorem 2.10 on matchings. |
+Proposition 2.13 | Proposition | Another reading of the transpose | Replacing row insertion by the dual procedure gives the transposed walk. |
+Corollary 2.14 | Corollary | Reverse the walk | Conjugation by $w_0$ reflects the matching left to right. In the walk this is reversal of time. |
+pf Corollary 2.14 | Proof | Rotate the permutation matrix | Rotation by 180 degrees exchanges the roles of openers and closers. |
+§2.3 | Section | Crossings and nestings | The transpose of the walk exchanges the two statistics. |
+Definition 2.15 | Definition | Crossing and nesting number | $k$ mutually crossing arcs, or $k$ arcs inside each other. The largest such $k$ is the number of columns, respectively rows, that occur in the walk. |
+Example 2.16 | Example | Both numbers in one picture | With 8 points and 2 fixed points both numbers equal 2. |
+Example 2.17 | Example | The transposed walk | The walk of Example 2.9 is transposed and translated back into a matching. |
+Theorem 2.18 | Theorem | Crossings and nestings are symmetric | The theorem of Chen, Deng, Du, Stanley and Yan (2007). Before it, only the case of 2-crossings, counted by Catalan numbers, was classical. |
+§3 | Section | Two descent statistics compared | The involution $\iota$ handles perfect matchings. Fixed points need an additional detour through shuffles. |
+Theorem 3.1 | Theorem | An explicit bijection | It exchanges the geometric and the standard descent set and turns crossings into nestings. The version proved below is Proposition 3.7. |
+§3.1 | Section | Perfect matchings | Without fixed points the transposed walk already gives the desired bijection. |
+Proposition 3.2 | Proposition | The involution exchanges the descent sets | The conditions of Observation 2.11, read for transposed shapes, are precisely the conditions for a geometric descent. |
+pf Proposition 3.2 | Proof | Compare two consecutive steps | Transposition turns “strictly lower row” into “weakly to the left”. Going through the possible pairs of steps gives short arcs and crossings. |
+Remark 3.3 | Remark | Kim’s earlier argument | The same comparison proves that descents and the major index are symmetrically distributed on these involutions. |
+Corollary 3.4 | Corollary | Four statistics at once | Des, MDes, crossing and nesting number are exchanged simultaneously. |
+pf Corollary 3.4 | Proof | Use the involution twice | Because $\iota$ is an involution, each identity also holds in the other direction. |
+§3.2 | Section | Matchings with fixed points | The map $\hat\iota$ removes the fixed points, applies $\iota$, inserts them as an increasing run and returns through Robinson–Schensted. |
+Remark 3.5 | Remark | Why the obvious extension fails | The bijection of Chen and his coauthors exists for fixed points too, but it does not exchange the descent sets. A small example on 5 points shows this. |
+Definition 3.6 | Definition | The map in three steps | res splits off the fixed points, $\iota$ acts on the rest, emb writes the fixed points as the largest letters in increasing order. The last step $q$ goes to the involution with the same recording tableau. |
+Proposition 3.7 | Proposition | The bijection has the right properties | $\mathrm{MDes}(\pi)=\mathrm{Des}(\hat\iota(\pi))$ and crossings become nestings. |
+pf Proposition 3.7 | Proof | Compose two bijections | Lemma 3.11 covers the first half and Corollary 3.18 the second. |
+Example 3.8 | Example | Follow one involution | $[4,2,6,1,5,3]$ has the fixed points 2 and 5. All intermediate results are shown. |
+Definition 3.9 | Definition | Statistics on shuffles | Crossings and nestings of a shuffle are those of the matching that remains after deleting the large letters. |
+Example 3.10 | Example | A shuffle that is no involution | After deletion of 5 and 6 a matching with one crossing pair is left. |
+Lemma 3.11 | Lemma | The first half | The map $\varphi$ turns geometric descents into ordinary descents of the shuffle. |
+pf Lemma 3.11 | Proof | Four cases | Positions $i$ and $i+1$ may be fixed or matched. An unmatched point followed by a matched one becomes a large letter before a small one, a descent. The case “both matched” is Proposition 3.2. |
+Corollary 3.12 | Corollary | As generating functions | The same statement, summed over all involutions with $k$ fixed points. |
+Lemma 3.13 | Lemma | Nestings are half the height | Nested arcs yield a decreasing subsequence of twice their number. A fixed point in the middle can contribute one more element, hence the floor. |
+pf Lemma 3.13 | Proof | Symmetry of decreasing sequences | A longest decreasing subsequence of an involution can be chosen symmetric, and then it consists of nested arcs. |
+Remark 3.14 | Remark | Even height | Without fixed points all columns are even, so the floor is not needed. |
+Corollary 3.15 | Corollary | The formula for shuffles | An increasing run adds at most one to a decreasing subsequence, and the floor absorbs it. |
+pf Corollary 3.15 | Proof | Compare lengths | The heights differ by 0 or 1, and the smaller one is even. |
+Lemma 3.16 | Lemma | Shuffles and tableaux | $Q$ is a bijection from the shuffles to all tableaux with $k$ odd columns. |
+pf Lemma 3.16 | Proof | Construct the inverse | Given the shape, Corollary 2.7 determines the positions of the large letters in $P$. Reverse insertion then recovers the shuffle. |
+Example 3.17 | Example | Reverse insertion in detail | From a recording tableau the insertion tableau is rebuilt and the word is read off. |
+Corollary 3.18 | Corollary | The second half | $q$ keeps descents and nestings. |
+pf Corollary 3.18 | Proof | Same recording tableau | Descents and nesting number depend only on $Q$. |
+§4 | Section | Schur positivity | Replace each descent set by the corresponding fundamental quasisymmetric function. |
+§4.1 | Section | Background | A set of combinatorial objects with descent sets is called Schur-positive if the sum of the functions $F_{n,\mathrm{Des}}$ is a non-negative combination of Schur functions. |
+Theorem 4.1 | Theorem | Tableaux give Schur functions | Gessel’s theorem: $s_\lambda=\sum_{T\in\mathrm{SYT}(\lambda)}F_{n,\mathrm{Des}(T)}$. |
+§4.2 | Section | The refined formula | Theorem 1.11 is combined with the dictionary between involutions and tableaux. |
+Proposition 4.2 | Proposition | Sort by shape | Matchings are grouped by the shape of the corresponding tableau. Unmatched points are odd columns, and crossings are half the height. |
+pf Proposition 4.2 | Proof | Apply the bijection and the lemmas | Theorem 1.11 replaces MDes by Des, then Corollary 2.4 and Lemma 3.13 pass to tableaux. |
+pf Theorem 1.12 | Proof | From monomials to quasisymmetric functions | The linear map $\mathbf x^J\mapsto F_{n,J}$ and Theorem 4.1 finish the argument. |
+§5 | Section | The cyclic extension | Rotate the circle, and translate the result back to involutions and tableaux. |
+Observation 5.1 | Observation | Rotation is equivariant | It is evident from the picture, since the definition of cMDes is invariant under rotation. |
+Lemma 5.2 | Lemma | The two exceptions | The set is empty only without chords. It is full only for the matching of opposite points. |
+pf Lemma 5.2 | Proof | Look at transitions | If matched and unmatched points both occur, there is a transition of each kind, so one position is a cyclic descent and another is not. |
+Proposition 5.3 | Proposition | Explicit cyclic descents on involutions | The construction even preserves the nesting number $j$. So each class of involutions splits into smaller sets that also carry an extension. | This solves the problem for involutions. |
+pf Proposition 5.3 | Proof | Conjugate the rotation | Fixed points and crossing number do not change under rotation, and $\hat\iota$ translates the latter into the nesting number. |
+Proposition 5.4 | Proposition | The version for tableaux | The same for standard Young tableaux with $k$ odd columns and given height. Here $h=Q\circ\hat\iota$. |
+pf Proposition 5.4 | Proof | Move along the recording tableau | $Q$ preserves descents, so everything can be carried over. |
+Remark 5.5 | Remark | Known special cases | Two-row rectangles correspond to non-crossing matchings, and the rotation becomes promotion on $\mathrm{SYT}(n,n)$. |
+§6 | Section | A stronger equidistribution | A conjecture from an earlier version has been proved in the meantime. It allows a joint statement about crossings and nestings. |
+Conjecture 6.1 | Conjecture | Cycles against shuffles | The descent distribution on permutations with prescribed relative orders of two groups of cycles equals that on shuffles. |
+Example 6.2 | Example | Four elements on each side | The two sets are different, but the descent sets agree as multisets. |
+Proposition 6.3 | Proposition | The conjecture is true | The proof is due to the reference quoted there and is not reproduced. |
+Corollary 6.4 | Corollary | An implicit bijection | Equal distributions guarantee a bijection that also preserves the crossing number, but do not exhibit one. |
+pf Corollary 6.4 | Proof | Specialise | Take the identity on $k$ letters and a fixed-point-free involution. |
+Remark 6.5 | Remark | Explicit against complete | The explicit map $q$ does not keep the crossing number. The map $\phi$ does, but it is not explicit. |
+Theorem 6.6 | Theorem | Symmetry with all statistics | Crossings and nestings are exchanged together with the two descent sets, for all $k$. |
+pf Theorem 6.6 | Proof | Exchange one factor | In the proof of Theorem 1.11 replace $q$ by $\phi$. |
+Problem 6.7 | Problem | Still open | An explicit bijection for Theorem 6.6 is asked for. |
