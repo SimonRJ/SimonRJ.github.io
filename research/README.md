@@ -2,9 +2,9 @@
 
 # Research folders
 
-This folder has one working folder for every problem on the site: 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf). Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
+This folder has one working folder for every problem on the site: 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 2 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
 
-**Mathematical status:** 26 solved · 5 disproved · 1 announced · 1 proof proposed · 7 open with partial results · 23 open (from [`problems/register.csv`](../problems/register.csv)).
+**Mathematical status:** 28 solved · 5 disproved · 1 announced · 1 proof proposed · 7 open with partial results · 23 open (from [`problems/register.csv`](../problems/register.csv)).
 
 **Folders with project files:** [OPAC-005](opac/opac-005/), [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-009](opac/opac-009/), [OPAC-016](opac/opac-016/), [OPAC-021](opac/opac-021/), [OPAC-022](opac/opac-022/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/), [Stanley-24](stanley/stanley-24/).
 
@@ -81,6 +81,13 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 | [Stanley-24](stanley/stanley-24/) | Shifting every entry by the same amount | Real zeros & total positivity | Solved | Published Lean formalisation | Project files |
 | [Stanley-25](stanley/stanley-25/) | How smoothly do the counts rise and fall? | Real zeros & total positivity | Solved | Planned |  |
 
+## Other problems
+
+| Problem | Question | Subject | Status | Lean 4 | Work |
+| --- | --- | --- | --- | --- | --- |
+| [Other-01](other/other-01/) | How far apart can two Miura-ori folds be? | Origami & flip graphs | Solved | Planned |  |
+| [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Planned |  |
+
 ## Folder layout
 
 ```text
@@ -90,6 +97,8 @@ research/
 │   ├── opac-001/ … opac-038/
 ├── stanley/
 │   ├── stanley-01/ … stanley-25/
+├── other/
+│   ├── other-01/ …
 └── tools/
     ├── build.py         regenerates this index and every card
     └── projects.json    descriptions of the project folders

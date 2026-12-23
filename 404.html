@@ -10,7 +10,7 @@
 (function () {
   var p = location.pathname.toLowerCase(), m;
   var to = null;
-  if ((m = p.match(/\/problems\/(opac-\d{3}|stanley-\d{2})(\.html)?\/?$/))) to = '/#' + m[1];
+  if ((m = p.match(/\/problems\/(opac-\d{3}|stanley-\d{2}|other-\d{2})(\.html)?\/?$/))) to = '/#' + m[1];
   else if ((m = p.match(/\/problems\/(?:films|posters)\/(opac-\d{3}|stanley-\d{2})\./))) to = '/#' + m[1];
   else if (/\/problems\/stanley22\//.test(p)) to = '/#stanley-22';
   else if (/\/problems\/stanley05\//.test(p)) to = '/#stanley-05';

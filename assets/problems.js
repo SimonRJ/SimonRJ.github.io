@@ -4664,5 +4664,198 @@ window.PROBLEMS = [
 }
 ]
 }
+},
+{
+"id": "Other-01",
+"set": "other",
+"num": "01",
+"title": "How far apart can two Miura-ori folds be?",
+"topic": "Origami & flip graphs",
+"status": "solved",
+"label": "Solved",
+"explain": "Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The solution is currently preprint/manuscript only, not journal-published.",
+"reviewed": "2026-12-19",
+"lean": false,
+"page": "#other-01",
+"original": "https://arxiv.org/abs/2606.22614",
+"history": {
+"posed_by": "Chakshu Gupta",
+"posed_year": 2026,
+"solved_by": "Simon Watts",
+"solved_year": 2026,
+"checked": true,
+"note": "Gupta posed the slowest-chain conjecture in version 2 of arXiv:2606.22614 (2026). Watts’s proof is a Zenodo preprint of 20 August 2026; Gupta’s version 3 (13 November 2026) credits it."
+},
+"slots": [
+{
+"title": "The slowest-chain conjecture and the exact diameter of rectangular Miura-ori flip graphs",
+"meta": "Simon Watts · Zenodo preprint · 9 pages",
+"href": "https://doi.org/10.5281/zenodo.22019186",
+"state": "available",
+"also": [
+{
+"title": "Gupta’s paper that posed it (arXiv)",
+"href": "https://arxiv.org/abs/2606.22614"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Watts’s paper, explained",
+"meta": "Every sentence, formula and proof step in plain words, with interactive pictures and animations",
+"href": "read/other-01.html",
+"state": "available",
+"kind": "explained",
+"also": []
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"The $m\\times n$ Miura-ori $M_{m,n}$ has $mn$ parallelogram faces. Its locally flat-foldable mountain–valley assignments correspond to integer height functions $h$ on the $m\\times n$ grid of faces, with $|h(u)-h(v)|=1$ for neighbouring faces $u,v$, taken up to adding a constant.",
+"A legal face flip switches every crease around one face. In heights it changes $h(v)$ by $\\pm2$ at a strict local extremum $v$. The origami flip graph $\\mathrm{OFG}(M_{m,n})$ joins two assignments that differ by one legal flip.",
+"For an integer 1-Lipschitz function $\\phi$ on the grid, $\\operatorname{disp}(\\phi)=\\min_{K\\in\\mathbb Z}\\sum_v|\\phi(v)-K|$. Gupta showed that the flip distance between $h$ and $h'$ is $\\operatorname{disp}\\big((h'-h)/2\\big)$.",
+"For $m\\ge n$ and $N=mn$, let $\\nu(s)$ be the least size of the closed neighbourhood $N[A]$ of a coordinatewise order ideal $A$ of the grid with $|A|=s$, and let $D(m,n)=\\min_{K\\in\\mathbb Z}\\sum_{i=1}^m\\sum_{j=1}^n|(i+j)-K|$."
+],
+"statement": "Conjecture (Gupta, slowest-chain conjecture). Let $m\\ge n\\ge2$ and $N=mn$. Every chain $1\\le c_1<c_2<\\cdots<c_t\\le N-1$ with $c_{j+1}\\ge\\nu(c_j)$ satisfies $\\sum_{j=1}^t\\min(c_j,N-c_j)\\le D(m,n)$. By Gupta’s reduction this gives $\\operatorname{diam}\\mathrm{OFG}(M_{m,n})=D(m,n)$, matching his lower bound.",
+"source": "Watts (2026), Theorem 1.1, which restates Gupta’s Conjecture 4.6 of arXiv:2606.22614v2; also restated in Gupta’s version 3, Appendix C.7",
+"checked": true,
+"caveat": "Gupta’s version 2 itself was not opened for this site; the wording here follows Watts’s paper and Gupta’s version 3."
+},
+"solution": {
+"formal": {
+"definitions": [
+"Write $r=\\min(m,n)$, $s=\\max(m,n)$, and $\\varepsilon=1$ if $m+n$ is odd, $\\varepsilon=0$ if $m+n$ is even."
+],
+"statement": "Theorem (Watts 2026). The slowest-chain conjecture holds for every rectangle, and for all $m,n\\ge2$, $$\\operatorname{diam}\\mathrm{OFG}(M_{m,n})=\\frac{r}{12}\\left(3s^2+r^2-4+3\\varepsilon\\right).$$",
+"source": "Watts, Zenodo preprint (2026), Theorems 1.1 and 1.2",
+"checked": true,
+"caveat": "Preprint, not peer reviewed. This site checked the formula against a full computer search of the flip graph on 13 small grids (up to 4 × 5) and checked the paper’s lemmas on many more."
+}
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-01-problem.mp4",
+"poster": "problems/videos/other-01-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/other-01-solution.mp4",
+"poster": "problems/videos/other-01-solution.jpg"
+}
+},
+"cite": {
+"original": {
+"text": "C. Gupta, Height functions on the m × n Miura-ori flip graph: degree sequence and diameter, preprint (2026). arXiv:2606.22614.",
+"bibtex": "@misc{Gupta2026height,\n  author = {Gupta, Chakshu},\n  title = {Height functions on the $m \\times n$ {M}iura-ori flip graph: degree sequence and diameter},\n  year = {2026},\n  eprint = {2606.22614},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO}\n}",
+"url": "https://arxiv.org/abs/2606.22614",
+"checked": true,
+"note": "Title and author read on arXiv (version 3, 13 November 2026). The slowest-chain conjecture is Conjecture 4.6 of version 2."
+},
+"solutions": [
+{
+"text": "S. Watts, The slowest-chain conjecture and the exact diameter of rectangular Miura-ori flip graphs, preprint, Zenodo (2026). doi:10.5281/zenodo.22019186.",
+"bibtex": "@misc{Watts2026slowest,\n  author = {Watts, Simon},\n  title = {The slowest-chain conjecture and the exact diameter of rectangular {M}iura-ori flip graphs},\n  year = {2026},\n  publisher = {Zenodo},\n  version = {v1},\n  doi = {10.5281/zenodo.22019186},\n  url = {https://doi.org/10.5281/zenodo.22019186}\n}",
+"url": "https://doi.org/10.5281/zenodo.22019186",
+"checked": true,
+"note": "Zenodo record read: version v1, published 20 August 2026, CC BY 4.0."
+}
+]
+}
+},
+{
+"id": "Other-02",
+"set": "other",
+"num": "02",
+"title": "How many Miura-ori patterns allow exactly 8 flips?",
+"topic": "Origami & flip graphs",
+"status": "solved",
+"label": "Solved",
+"explain": "Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. The solution is currently preprint/manuscript only, not journal-published.",
+"reviewed": "2026-12-19",
+"lean": false,
+"page": "#other-02",
+"original": "https://arxiv.org/abs/2607.05567",
+"history": {
+"posed_by": "Chakshu Gupta",
+"posed_year": 2026,
+"solved_by": "Simon Watts",
+"solved_year": 2026,
+"checked": true,
+"note": "Gupta’s remainder degree conjecture (Conjecture 7.2 of arXiv:2607.05567v2, July 2026) was open from 8 flips on. Watts’s proof is a Zenodo preprint of 18 August 2026; Gupta’s version 3 (26 August 2026) also proves the 8-flip case and thanks Watts for an independent proof."
+},
+"slots": [
+{
+"title": "The degree-eight case of the Miura-ori flip-graph degree bound",
+"meta": "Simon Watts · Zenodo preprint · 8 pages",
+"href": "https://doi.org/10.5281/zenodo.22073084",
+"state": "available",
+"also": [
+{
+"title": "Gupta’s paper that posed it (arXiv)",
+"href": "https://arxiv.org/abs/2607.05567"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Watts’s paper, explained",
+"meta": "Every sentence, formula and proof step in plain words, with interactive pictures and animations",
+"href": "read/other-02.html",
+"state": "available",
+"kind": "explained",
+"also": []
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"Vertices of the $m\\times n$ Miura-ori flip graph are integer height functions on the $m\\times n$ grid (neighbours differ by exactly 1), up to a constant. The degree of a vertex is its number of strict local extrema (peaks and dips).",
+"$E_d(m,n)$ is the number of vertices of degree $d$, and $N_{(a,b)}(m,n)$ counts those with $a$ minima and $b$ maxima, so $E_d=\\sum_{a+b=d,\\,1\\le a\\le b}(2-\\delta_{ab})N_{(a,b)}$.",
+"Gupta proved that on $m,n\\ge\\max(d-1,2)$, $E_d$ agrees with a symmetric polynomial $p_d(m,n)$ of degree $d-2$ in each variable, and splits $N_{(a,b)}=2f_{(a,b)}(n)+2f_{(a,b)}(m)+R_{(a,b)}(m,n)$ with single-side terms $f$ and a nonnegative remainder $R_{(a,b)}$."
+],
+"statement": "Conjecture (Gupta, remainder degree bound, case $d=8$). For every split $a+b=8$, the remainder $R_{(a,b)}$ has total degree at most $d-3=5$. Then $p_8$ has total degree $6$, not only degree $6$ in each variable.",
+"source": "Watts (2026), equation (2), which restates Gupta’s Conjecture 7.2 of arXiv:2607.05567v2",
+"checked": true,
+"caveat": "Gupta’s version 2 itself was not opened for this site; the wording here follows Watts’s paper."
+},
+"solution": {
+"formal": {
+"definitions": [],
+"statement": "Theorem (Watts 2026). For every split $(a,b)$ with $a+b=8$, $R_{(a,b)}$ is piecewise polynomial on $m,n\\ge2$ with every piece of total degree at most $5$, and on $m,n\\ge7$ it is a single polynomial of total degree at most $5$. On $m,n\\ge7$, $E_8(m,n)=\\tfrac{1}{180}(m^6+n^6)-\\tfrac{1}{60}(m^5+n^5)+\\cdots-56788$, of total degree $6$.",
+"source": "Watts, Zenodo preprint (2026), Theorem 1.1 and Proposition 6.1",
+"checked": true,
+"caveat": "Preprint, not peer reviewed; computer-assisted (exact transfer-matrix counts). This site recomputed all 42 + 35 counts in Tables 1 and 2 with its own program, and Gupta’s version 3 of arXiv:2607.05567 also proves this case."
+}
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-02-problem.mp4",
+"poster": "problems/videos/other-02-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/other-02-solution.mp4",
+"poster": "problems/videos/other-02-solution.jpg"
+}
+},
+"cite": {
+"original": {
+"text": "C. Gupta, One construction for the Miura-ori flip-graph degree sequence, preprint (2026). arXiv:2607.05567.",
+"bibtex": "@misc{Gupta2026construction,\n  author = {Gupta, Chakshu},\n  title = {One construction for the {M}iura-ori flip-graph degree sequence},\n  year = {2026},\n  eprint = {2607.05567},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO}\n}",
+"url": "https://arxiv.org/abs/2607.05567",
+"checked": true,
+"note": "arXiv page read: v1 6 July, v2 12 July, v3 26 August 2026. The remainder degree conjecture is Conjecture 7.2 of version 2."
+},
+"solutions": [
+{
+"text": "S. Watts, The degree-eight case of the Miura-ori flip-graph degree bound, preprint, Zenodo (2026). doi:10.5281/zenodo.22073084.",
+"bibtex": "@misc{Watts2026degree,\n  author = {Watts, Simon},\n  title = {The degree-eight case of the {M}iura-ori flip-graph degree bound},\n  year = {2026},\n  publisher = {Zenodo},\n  version = {1.0},\n  doi = {10.5281/zenodo.22073084},\n  url = {https://doi.org/10.5281/zenodo.22073084}\n}",
+"url": "https://doi.org/10.5281/zenodo.22073084",
+"checked": true,
+"note": "Zenodo record read: version 1.0, published 18 August 2026, CC BY 4.0; Chakshu Gupta listed as contributor."
+}
+]
+}
 }
 ];

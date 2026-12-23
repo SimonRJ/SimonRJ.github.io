@@ -94,7 +94,7 @@ def main():
                                 "poster": "problems/videos/" + name + ".jpg"}
         problems.append({
             "id": pid,
-            "set": "opac" if pid.startswith("OPAC") else "stanley",
+            "set": "opac" if pid.startswith("OPAC") else "stanley" if pid.startswith("Stanley") else "other",
             "num": pid.split("-")[1],
             "title": row["Guide title"],
             "topic": row["Subject"],

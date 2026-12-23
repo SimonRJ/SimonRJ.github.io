@@ -40,29 +40,58 @@
   function svg(kind) {
     return el('span', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">' + ICON[kind] + '</svg>' });
   }
-  function setName(p) { return p.set === 'opac' ? 'OPAC' : 'Stanley'; }
+  // The problem collections, in the order they appear in the sidebar and on the home page.
+  var SETS = [
+    ['opac', 'OPAC problems', 'Open Problems in Algebraic Combinatorics'],
+    ['stanley', 'Stanley problems', 'From Richard Stanley’s list'],
+    ['other', 'Other problems', 'More maths problems, added over time']
+  ];
+  var SET_SHORT = { opac: 'OPAC', stanley: 'Stanley', other: 'Other' };
+  function setName(p) { return SET_SHORT[p.set] || p.set; }
 
   // ----- sidebar -----
   var tree = document.getElementById('tree');
   var searchBox = document.getElementById('q');
+  var NAV_KEY = 'nav-closed';
+  function closedSets() { try { return JSON.parse(localStorage.getItem(NAV_KEY) || '[]'); } catch (e) { return []; } }
+  function setClosed(key, closed) {
+    var c = closedSets().filter(function (k) { return k !== key; });
+    if (closed) c.push(key);
+    try { localStorage.setItem(NAV_KEY, JSON.stringify(c)); } catch (e) { /* private mode */ }
+  }
   function renderTree(current) {
     tree.textContent = '';
     var q = query.trim().toLowerCase();
-    var shown = 0;
+    var shown = 0, closed = closedSets();
     tree.appendChild(link('#', { class: 'navlink', 'aria-current': current ? null : 'page' }, [el('span', { class: 't', text: 'All problems' })]));
-    [['opac', 'OPAC'], ['stanley', 'Stanley']].forEach(function (c) {
+    SETS.forEach(function (c) {
       var items = P.filter(function (p) {
         return p.set === c[0] && (!q || (p.id + ' ' + p.title + ' ' + p.topic + ' ' + p.history.posed_by + ' ' + (p.history.solved_by || '')).toLowerCase().indexOf(q) >= 0);
       });
       if (!items.length) return;
       shown += items.length;
-      var list = el('div', { class: 'items' });
+      // A section starts open unless the reader closed it; it always opens while searching
+      // or when it holds the problem on screen.
+      var open = !!q || (current && current.set === c[0]) || closed.indexOf(c[0]) < 0;
+      var listId = 'nav-' + c[0];
+      var list = el('div', { class: 'items', id: listId, hidden: open ? null : '' });
       items.forEach(function (p) {
         list.appendChild(link('#' + p.id.toLowerCase(), { class: 'navlink', 'aria-current': current === p ? 'page' : null }, [
           el('span', { class: 'dot s-' + p.status }), el('span', { class: 'mono', text: p.num }), el('span', { class: 't', text: p.title })
         ]));
       });
-      tree.appendChild(el('div', null, [el('div', { class: 'group-head' }, [el('span', { text: c[1] }), el('span', { class: 'mono', text: String(items.length) })]), list]));
+      var head = el('button', { type: 'button', class: 'sec-head', 'aria-expanded': String(open), 'aria-controls': listId }, [
+        el('span', { class: 'sec-name' }, [el('b', { text: c[1] }), el('small', { text: c[2] })]),
+        el('span', { class: 'sec-count mono', text: String(items.length) }),
+        el('span', { class: 'chev', 'aria-hidden': 'true' })
+      ]);
+      head.addEventListener('click', function () {
+        var nowOpen = list.hidden;
+        list.hidden = !nowOpen;
+        head.setAttribute('aria-expanded', String(nowOpen));
+        if (!q) setClosed(c[0], !nowOpen);
+      });
+      tree.appendChild(el('section', { class: 'navsec set-' + c[0], 'aria-label': c[1] }, [head, list]));
     });
     if (q && !shown) tree.appendChild(el('p', { class: 'nomatch', text: 'No problems match that search.' }));
   }
@@ -258,8 +287,12 @@
     document.title = 'OPAC and Stanley Problems';
     main.textContent = '';
     main.appendChild(document.getElementById('home-tpl').content.cloneNode(true));
-    ['opac', 'stanley'].forEach(function (s) {
+    var intro = main.querySelector('.intro');
+    if (intro) intro.textContent = 'All ' + P.length + ' problems, with who posed each one, who solved it, a one-minute video, and its Lean proof and paper where there is one.';
+    SETS.forEach(function (c) {
+      var s = c[0];
       var box = document.getElementById('list-' + s);
+      if (!box) return;
       P.filter(function (p) { return p.set === s; }).forEach(function (p) {
         var h = p.history;
         var ans = h.solved_by ? (SOLVED_LABEL[p.status] || p.label) + ' · ' + h.solved_by + ', ' + h.solved_year : 'Still open';

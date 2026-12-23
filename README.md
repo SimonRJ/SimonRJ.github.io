@@ -1,12 +1,12 @@
 # OPAC and Stanley Problems
 
-[Browse 63 problems](https://simonrj.github.io/) · [OPAC-038](https://simonrj.github.io/#opac-038)
+[Browse 65 problems](https://simonrj.github.io/) · [OPAC-038](https://simonrj.github.io/#opac-038)
 
 GitHub Pages serves the root of main. There is no build step. To test the media locally, serve the repository over HTTP. The site uses local fonts and media.
 
 ## Research programme
 
-There are 38 OPAC problems and 25 questions from Richard Stanley’s list. Each problem page shows its full statement, a one-minute video, who posed and solved it, the Lean proof and solution paper where they exist, and how to cite it. Every paper link goes to the paper’s own host: arXiv, Zenodo, a journal or the author’s page.
+There are 38 OPAC problems, 25 questions from Richard Stanley’s list, and a growing set of other problems (Other-01 and Other-02 so far, both about Miura-ori flip graphs). Each problem page shows its full statement, a one-minute video, who posed and solved it, the Lean proof and solution paper where they exist, and how to cite it. Every paper link goes to the paper’s own host: arXiv, Zenodo, a journal or the author’s page.
 
 The [research folders](research/README.md) give every problem its own working folder: `research/opac/opac-001/` to `opac-038/` and `research/stanley/stanley-01/` to `stanley-25/`. Each folder has a status card, plus a `project/` folder once work exists.
 
@@ -19,7 +19,7 @@ The [research folders](research/README.md) give every problem its own working fo
 
 [read/stanley-20.html](https://simonrj.github.io/read/stanley-20.html) is an interactive reading copy of Petter Brändén’s four-page paper *Counterexamples to the Neggers–Stanley conjecture* (2004). Hovering or tapping a sentence, formula, theorem or proof draws a box round it, and a side panel (a bottom sheet on phones) explains it in plain words for a reader of about 16, with the symbols, why the step is there, and an interactive picture where one helps. Tapping again zooms out to the paragraph, proof or section around it.
 
-* The page is plain HTML: each region is an element with `data-r="id"`. The explanations, glossary and roadmap are in `assets/papers/stanley-20.js`; numbers computed for the pictures are in `assets/papers/stanley-20-data.js`. The engine is `assets/reader.js` with `assets/reader.css`, so another paper needs only its own HTML page and data file.
+* The page is plain HTML: each region is an element with `data-r="id"`. The explanations, glossary and roadmap are in `assets/papers/stanley-20.js`; numbers computed for the pictures are in `assets/papers/stanley-20-data.js`. The engine is `assets/reader.js` with `assets/reader.css`, so another paper needs only its own HTML page and data file. The two Miura-ori readers, [read/other-01.html](https://simonrj.github.io/read/other-01.html) and [read/other-02.html](https://simonrj.github.io/read/other-02.html), share their pictures in `assets/papers/miura-viz.js` and `assets/papers/miura-data.js` (exact counts computed for this site).
 * The sentences are restated, not copied, because the paper’s text is under the publisher’s copyright. Formulas, numbers, labels and references follow the paper; three apparent misprints in the arXiv text are corrected and flagged in their notes.
 * Pictures only move when Play is pressed. Reading progress is kept in the reader’s own browser.
 
@@ -34,7 +34,7 @@ The [register](problems/register.csv) records the mathematical assessment, evide
 
 ## Maintenance
 
-The home page, titled OPAC and Stanley Problems, lists every problem in order: OPAC-001 to OPAC-038, then Stanley-01 to Stanley-25. On wide screens a sidebar repeats the list with a search box. Each problem opens at `#opac-038`, `#stanley-22` and so on, with tabs for Research and Cite (`#opac-038/cite`). The Research tab shows the Lean proof and the solution paper, only where they exist, and for every solved problem an Explained paper tile: a link to its interactive reader in `read/`, or a greyed “Planned” tile until one is written. Each problem also shows who first posed it and who solved it, with years.
+The home page, titled OPAC and Stanley Problems, lists every problem in three sections: OPAC-001 to OPAC-038, Stanley-01 to Stanley-25, then Other problems (Other-01 onwards). On wide screens a sidebar repeats the list as three sections that fold open and shut, with a search box. Each problem opens at `#opac-038`, `#stanley-22`, `#other-01` and so on, with tabs for Research and Cite (`#opac-038/cite`). The Research tab shows the Lean proof and the solution paper, only where they exist, and for every solved problem an Explained paper tile: a link to its interactive reader in `read/`, or a greyed “Planned” tile until one is written. Each problem also shows who first posed it and who solved it, with years.
 
 The home page reads `assets/problems.js`, which `python3 research/tools/build_site.py` builds from five files:
 
