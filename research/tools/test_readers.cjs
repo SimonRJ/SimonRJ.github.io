@@ -14,13 +14,13 @@ async function run(){
      const frame=document.createElement('iframe');
      const gutter=innerWidth-document.documentElement.clientWidth;
      frame.style.cssText='position:absolute;left:-4.5px;top:-4px;width:calc(100% + '+(gutter+9+extra)+'px);height:calc(100% + '+(10+extra)+'px);border:0';
-     frame.src=window.PAPER.pdf+'#page='+page+'&toolbar=0&navpanes=0&scrollbar=0&view=Fit';
+     frame.src=window.PAPER.pdf+'#page='+page+'&toolbar=0&navpanes=0&scrollbar=0&zoom=100';
      host.replaceChildren(frame);
      return [gutter,frame.getBoundingClientRect().width];
    };
    document.body.append(host)
  });
- for(const [w,n,extra] of [[905,2,0],[905,2,20],[905,1,0],[905,9,0],[550,2,0],[1230,2,0],[800,2,0],[905,2,35]]){
+ for(const [w,n,extra] of [[816,2,0],[816,2,3],[816,9,3],[816,1,3],[816,3,4]]){
   const dims=await p.evaluate(([w,n,e])=>window.pick(w,n,e),[w,n,extra]);
   await p.waitForTimeout(2100);
   const {width,height,data}=PNG.sync.read(await p.screenshot({clip:{x:0,y:0,width:w+88,height:Math.ceil(w*792/612)+80}}));
