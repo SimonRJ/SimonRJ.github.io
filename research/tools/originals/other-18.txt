@@ -1,0 +1,221 @@
+@title Long colourings without a pattern
+@tile Colouring numbers with secret codes to avoid even steps
+@kicker Other Problem 18 · Partial result · Arithmetic progressions
+@lede Colour the numbers 1, 2, 3, … red or blue. Sooner or later you must get an evenly spaced run in one colour. How long can you avoid it? This page explains a new and very long colouring. It is made from the same number codes that steer satellites.
+@by Marcelo Campos, Jacob Fox and Carl Schildkraut
+@paper Marcelo Campos, Jacob Fox and Carl Schildkraut, “A new lower bound for two-color van der Waerden numbers”, arXiv version 1, 21 August 2026 (preprint)
+@source https://arxiv.org/abs/2608.20824v1
+@pdf https://arxiv.org/pdf/2608.20824v1
+@scope **What this page proves.** The colouring and every step of its proof are given in full, from the arithmetic of the code numbers to the bound $w(k)\gt\frac1{10}k\,2^k$. For the best constant the paper uses two deep theorems about sums of primes. We quote these. We also checked 13 colourings completely by computer, up to a circle of 3,937 numbers. The authors state that an AI system found the colouring and a first proof; the proof in the paper is their own.
+@video other-18-problem
+@sym w(k) | The first length at which a one-coloured run of $k$ evenly spaced numbers cannot be avoided.
+@sym p | A prime number.
+@sym s | The sum of the chosen primes. The colouring avoids runs of $s+1$ terms.
+@sym Q | The size of the circle: the product of the numbers $2^p-1$.
+@sym \mathbb F_{2^p} | A number system with $2^p$ elements in which $1+1=0$.
+@sym \alpha | An element whose powers run through all elements except 0.
+@sym c_p(n) | The colour of $n$ in the pattern that belongs to the prime $p$.
+
+# 1. A game you must lose | Evenly spaced runs
+? Colour and lose | It is like noughts and crosses on a number line, with a draw being impossible.
+Write down the numbers 1 to 9 and colour each one red or blue. You will always find three numbers in one colour with equal gaps, such as 2, 5, 8. With 8 numbers you can still escape: red 1, 2, 5, 6 and blue 3, 4, 7, 8.
+? Try it with two pens | There are 512 ways to colour nine numbers. Every one of them has such a triple.
+A list $a,a+d,a+2d,\dots$ with $k$ terms and step $d\neq0$ is called a **progression** of length $k$. In 1927 Bartel van der Waerden proved that for every length $k$ there is a point from which you cannot escape. The first such length is called $w(k)$.
+? A famous theorem | It is one of the first results that say: complete disorder is impossible.
+| $k$ | $w(k)$ | $2^k$ |
+? Known values | Only these four beyond the trivial $w(2)=3$ are known. | The last one needed a huge computer search. It was finished in 2008.
+| 3 | 9 | 8 |
+? Three in a row | You can check it by hand.
+| 4 | 35 | 16 |
+? Four in a row | From 35 numbers on you always lose.
+| 5 | 178 | 32 |
+? Five in a row | Found in the 1970s with a computer.
+| 6 | 1132 | 64 |
+? Six in a row | Kouril and Paul used special hardware that they programmed for this one question.
+How fast does $w(k)$ grow? The upper bounds are gigantic. This page is about the other side: colourings that hold out for a long time.
+? Two sides | To show that $w(k)$ is large, one good colouring is enough.
+:: Theorem 1 (Long colourings) | paper: Theorem 1
+? The new result | The phrase “for large $k$” hides a factor that comes as close to 1 as you like.
+For every number $c\lt1$ and all large enough $k$ we have $w(k)\geq c\cdot k\,2^{k-1}$.
+? A factor $k$ more | Before, one only knew a fixed fraction of $2^k$ for general $k$.
+::
+In 1968 Elwyn Berlekamp proved this when $k-1$ is a prime number. Paul Erdős conjectured that $w(k)/2^k$ grows without limit for all $k$. The new colouring settles this. It joins several of Berlekamp’s colourings into one.
+? From primes to all numbers | Not every number is prime. But every large number is a sum of a few primes.
+
+# 2. From a line to a circle | A useful trick
+? Roll it up | A pattern on a circle can be repeated along a line.
+Put $n$ numbers on a circle and colour them. On a circle a progression may go around, again and again. We ask for more than on a line: *no* step $d$ between 1 and $n-1$ may give a one-coloured run of $k$ terms, even when it goes around.
+? A harder game | A run on a circle can come back to the same place. Then it counts all the same.
+:: Lemma 2 (Unrolling) | paper: Lemma 2 | status: full
+? From circle to line | We gain a factor of $k-1$ for free.
+If a circle with $n$ numbers has a colouring without one-coloured runs of $k$ terms, then $w(k)\gt(k-1)\,n$.
+? For example | A circle with 7 numbers and no run of 4 gives a line of 21 numbers without a run of 4.
+::
+:: Proof | status: full
+? Repeat the pattern | Colour the line $1,\dots,(k-1)n$ by going around the circle $k-1$ times.
+Take $k$ terms on the line with step $d$. All of them fit into $(k-1)n$ numbers, so $(k-1)d\leq(k-1)n-1$, and $d\lt n$. So on the circle this is a run with a step between 1 and $n-1$. It is not in one colour. $\square$
+? Why $k-1$ times and not more | With one more copy the step $d=n$ would fit. It always lands on the same place of the circle.
+::
+!wrap | A circle with 7 places, unrolled three times.
+? The same seven colours again and again | No four evenly spaced places on this line have one colour.
+So we look for large circles with short runs. A random colouring is not good enough. We need a pattern with a hidden rule.
+? Order that looks like chance | The next section builds it.
+
+# 3. Numbers made of switches | A new arithmetic
+? Counting with 0 and 1 | We build a number system with exactly $2^p$ elements.
+Take lists of $p$ digits 0 or 1. Add them place by place with $1+1=0$. Multiplying by a special element $\alpha$ means: shift the list one place to the left. If a 1 falls out on the left, add a fixed pattern. For $p=3$ the pattern is $011$, which means $\alpha^3=\alpha+1$.
+? Shift and add | Start with $001$. Shifting gives $010$, then $100$, then $011$, because a 1 fell out. | Computers do this with a few transistors. Such number systems protect data on phones, disks and in space.
+$$001,\;010,\;100,\;011,\;110,\;111,\;101,\;\text{and again }001.$$
+? All seven | The powers $1,\alpha,\alpha^2,\dots,\alpha^6$ are all elements except $000$. Then $\alpha^7=1$.
+:: Lemma 3 (Three facts about the system) | paper: facts (a) to (c) | status: quoted
+? What we need to know | These are standard facts about finite fields. They go back to Évariste Galois, who died at age 20 in 1832.
+For every prime $p$ there is a number system $\mathbb F_{2^p}$ with $2^p$ elements in which one can add, subtract, multiply and divide, and $1+1=0$.
+? A field | The same rules as for fractions, but with finitely many elements.
+1. There is an $\alpha$ whose powers $\alpha^0,\alpha^1,\dots,\alpha^{2^p-2}$ are all elements except 0. Then $\alpha^{2^p-1}=1$.
+? One element makes all | So the powers of $\alpha$ sit on a circle with $2^p-1$ places.
+2. The elements form a space of dimension $p$ over the numbers 0 and 1.
+? Directions | $p$ switches, each on or off.
+3. If $\gamma$ is not 0 or 1, then no equation $f(\gamma)=0$ holds with a polynomial $f\neq0$ of degree less than $p$ and coefficients 0 and 1.
+? No short relations | This uses that $p$ is prime. For $p=4$ there is an element with $\gamma^2=\gamma+1$, and it would spoil the colouring.
+::
+Now the colouring. Give the place $n$ on the circle the colour $c_p(n)$: the *first digit* of $\alpha^n$.
+? One digit decides | For $p=3$ the colours are $0,0,1,0,1,1,1$. For $p=2$ they are $0,1,1$.
+!register | A row of switches that shifts and adds.
+? The colour is what falls out | This machine is called a shift register. | The signals of GPS satellites are built from two such registers with 10 switches each. Radar and secure radio use them too. It is a nice job for an electrical engineer in defence or space.
+
+# 4. A wall that stops every run | One prime
+? Berlekamp’s theorem | Why the pattern of switches has no long one-coloured runs.
+The elements whose first digit is 0 form a **wall**: a flat part that contains half of the system. Sums of elements in the wall stay in the wall. A place $n$ has colour 0 exactly when $\alpha^n$ lies in the wall.
+? Half of space | In a room the floor is a flat part. Adding two arrows along the floor gives an arrow along the floor.
+:: Theorem 4 (Berlekamp) | paper: Theorem 3 | status: full
+? The first case | It is the special case of Theorem 5 with one prime. The proof is short enough to see it twice.
+The circle with $2^p-1$ places and the colours $c_p(n)$ has no one-coloured run of $p+1$ terms.
+? For $p=3$ | A circle of 7 with no run of 4. Here $k=p+1$.
+::
+:: Proof | status: full
+? Runs become powers | Adding $d$ to the place means multiplying by $\gamma=\alpha^d$.
+Take a run $a,a+d,\dots,a+pd$. The elements at these places are $\beta,\beta\gamma,\dots,\beta\gamma^p$ with $\beta=\alpha^a$ and $\gamma=\alpha^d$. Since $d$ is not a multiple of $2^p-1$, we have $\gamma\neq1$.
+? From steps to factors | A run with equal steps becomes a list with equal ratios.
+Suppose all have the same colour. Take neighbours and subtract: $\beta\gamma^{j+1}-\beta\gamma^j=\beta(\gamma-1)\gamma^j$ for $j=0,\dots,p-1$. If all were in the wall, the differences are in the wall. If all were outside, their first digits are all 1, and the differences have first digit 0. So **in both cases the differences lie in the wall.**
+? The clever move | Subtracting treats both colours at once. It costs one term, so we need $p+1$ terms and not $p$.
+These are $p$ elements. If some sum of them were 0, we could divide by $\beta(\gamma-1)$ and get $f(\gamma)=0$ with a polynomial $f\neq0$ of degree at most $p-1$. By fact 3 this is impossible. So the $p$ differences point in $p$ independent directions and fill the whole space. But the wall is not the whole space. $\square$
+? Too many directions for a wall | Three independent arrows cannot all lie on the floor.
+::
+!wall | Arrows of a run, their differences and the wall.
+? See the contradiction | The differences are forced into the wall, but they need all directions.
+For $k=p+1$ the unrolling lemma gives $w(p+1)\gt p\,(2^p-1)$. For example $w(4)\gt21$, $w(6)\gt155$ and $w(8)\gt889$.
+? Compare with the truth | $w(4)=35$ and $w(6)=1132$. The colouring is not the best, but it is good for every prime.
+
+# 5. Mix several patterns | The new step
+? Two clocks | If $k-1$ is not prime, we use several primes that add up to $k-1$.
+Take different primes $p_1,\dots,p_t$. Let $s=p_1+\dots+p_t$ and $Q=(2^{p_1}-1)\cdots(2^{p_t}-1)$. On a circle with $Q$ places give $n$ the colour
+? One clock for each prime | The clock of $p$ has $2^p-1$ hours. We look at all clocks at time $n$.
+$$c(n)=c_{p_1}(n)+c_{p_2}(n)+\dots+c_{p_t}(n)\qquad\text{with }1+1=0.$$
+? Even or odd | The colour is 1 if an odd number of clocks show a 1.
+!mix | Two patterns with periods 3 and 7, and their mix with period 21.
+? A switch with two buttons | Pressing both leaves the light as it was. Electricians call it a two-way switch.
+:: Theorem 5 (The mixed colouring) | paper: Lemma 4 | status: full
+? The main new result | With one prime it is Berlekamp’s theorem.
+The circle with $Q$ places and the colours $c(n)$ has no one-coloured run of $s+1$ terms.
+? Lengths add, circles multiply | For the primes 2 and 3 we get a circle of $3\cdot7=21$ places and no run of 6.
+::
+The proof follows the same path, with one big space made of several small ones. First we need the fact about independent directions.
+? Side by side | A point of the big space is a list with one element from each small system.
+:: Lemma 6 (Directions add up) | paper: Lemma 5 | status: full
+? Fact 3 for several primes | The primes must be different.
+Let $I$ be a set of different primes with sum $\sigma$. For each $p\in I$ choose $\gamma_p\in\mathbb F_{2^p}$, not 0 or 1. For $j\geq0$ let $v_j$ be the list with entries $\gamma_p^{\,j}(\gamma_p-1)$, one for each $p\in I$. Then $v_0,\dots,v_{\sigma-1}$ are independent. So they fill the whole space, which has dimension $\sigma$.
+? No hidden relation | The number of lists is exactly the number of directions.
+::
+:: Proof | status: full
+? A polynomial with many factors | One polynomial would have to be 0 at all $\gamma_p$ at once.
+A sum of some of the $v_j$ that gives 0 means: there is a polynomial $f\neq0$ of degree at most $\sigma-1$ with $f(\gamma_p)(\gamma_p-1)=0$ for every $p\in I$. Since $\gamma_p\neq1$, we get $f(\gamma_p)=0$. Let $m_p$ be the polynomial of smallest degree with $m_p(\gamma_p)=0$. Its degree is $p$ by facts 2 and 3, it cannot be factored, and it divides $f$.
+? Smallest polynomial | The $p+1$ elements $1,\gamma,\dots,\gamma^p$ live in $p$ directions, so some relation of degree $p$ exists. By fact 3 none is shorter.
+For different primes the $m_p$ have different degrees. So they are different polynomials without common factors, and their product divides $f$. The product has degree $\sigma$, more than $f$ has. This is a contradiction. $\square$
+? Like whole numbers | If 3 and 7 both divide a number, then 21 divides it.
+::
+:: Proof of Theorem 5 | status: full
+? The same wall, a larger space | We follow the run on all clocks at once.
+Suppose the run $a,a+d,\dots,a+sd$ has one colour, where $d$ is not a multiple of $Q$. For each prime $p$ of our list put $\beta_p=\alpha_p^a$ and $\gamma_p=\alpha_p^d$. Let $I$ be the set of those $p$ with $\gamma_p\neq1$.
+? Which clocks move? | If $d$ is a multiple of $2^p-1$, the clock of $p$ shows the same hour at every step.
+**Some clock moves.** If all $\gamma_p$ were 1, then $d$ would be a multiple of every $2^p-1$. These numbers have no common factors, because $\gcd(2^a-1,2^b-1)=2^{\gcd(a,b)}-1$ and the primes are different. So $d$ would be a multiple of $Q$, which we excluded.
+? Common factors | $\gcd(7,31)=1$ and $\gcd(3,127)=1$. We tested the rule for all $a,b$ up to 24.
+**A new wall.** In the big space of all lists $(z_p)$ take those for which the sum of the first digits of $\beta_pz_p$ is 0. This is again a flat part $U$ that contains exactly half of the space. The list $u_j$ with entries $\gamma_p^{\,j}$ lies in $U$ exactly when $a+jd$ has colour 0.
+? One digit of the whole | Adding first digits is the same as mixing the colours.
+**Subtract.** As before, one colour implies that all differences $v_j=u_{j+1}-u_j$ for $j=0,\dots,s-1$ lie in $U$. Their entries are $\gamma_p^{\,j}(\gamma_p-1)$. The entry is 0 if the clock of $p$ stands still.
+? Both colours at once | If all $u_j$ have digit sum 1, the differences have digit sum 0.
+**Fill the space.** Let $W$ be the part of the big space where only entries with $p\in I$ may be different from 0. By Lemma 6 the first $\sigma\leq s$ differences fill all of $W$. So $W$ would lie inside $U$. But take a prime $p\in I$ and a list whose only entry is at $p$. This entry can be chosen so that the first digit of $\beta_pz_p$ is 1. Then the list is in $W$ and not in $U$. $\square$
+? The wall is too small again | We need $s+1$ terms to get $s$ differences, and $\sigma$ of them are enough.
+::
+!explore | Choose primes, a start and a step. Look for a one-coloured run.
+? You will not find one | The program tried all starts and all steps for 13 choices of primes. The longest runs had length $s$, and in colour 0 only $s-1$.
+
+# 6. Every number is a sum of primes | From circles to $w(k)$
+? Choose the primes | We need $p_1+\dots+p_t=k-1$. And the circle should be as large as possible.
+For primes with sum $s=k-1$ the circle has $Q=2^{k-1}(1-2^{-p_1})\cdots(1-2^{-p_t})$ places. The loss is small when all primes are large. So we want few and large primes.
+? Lose a little for each prime | The prime 2 costs a quarter. The prime 7 costs less than one percent.
+:: Theorem 7 (A bound for every $k$) | paper: Remark 1 | status: full
+? Without deep theorems | It only uses that there is a prime between $n/2$ and $n$.
+For every $k\geq3$ we have $w(k)\gt\frac1{10}\,k\,2^k$.
+? For all $k$ from 3 on | This already proves Erdős’s conjecture that $w(k)/2^k$ grows without limit.
+::
+:: Proof | status: full
+? Be greedy | Always take the largest prime that fits.
+Start with $n=k-1$. As long as $n\geq2$, choose a prime $p$ with $n/2\lt p\leq n$ and replace $n$ by $n-p$. Such a prime exists by the theorem of Chebyshev (Bertrand’s postulate). The rest is smaller than $n/2$ and so smaller than $p$. Hence the next prime is smaller, and all primes are different. We stop at 0 or 1.
+? Try $k-1=24$ | Take 23, and 1 is left. For $k-1=26$ take 23 and 3.
+So the primes have the sum $k-1$ or $k-2$. In both cases the circle has no run of $k$ terms, and it has at least $2^{k-2}\prod_p(1-2^{-p})$ places. The product over *all* primes is larger than $0.63$. By Lemma 2
+? At worst one half is lost | $\frac34\cdot\frac78\cdot\frac{31}{32}\cdot\frac{127}{128}\cdots\approx0.630$.
+$$w(k)\gt(k-1)\cdot0.63\cdot2^{k-2}=0.1575\,\frac{k-1}k\cdot k\,2^k\geq0.105\;k\,2^k.$$
+? For $k\geq3$ | Then $\frac{k-1}k\geq\frac23$. $\square$
+::
+!split | Split $k-1$ into primes and see the bound.
+? Greedy and still good | For all $k$ below 2,000 the greedy choice gives at least $0.175\cdot k\,2^k$.
+To reach the best constant $\frac12$ we need primes that add up to exactly $k-1$ and are all large.
+? Closer to the limit | The best possible with this method is $k\,2^{k-1}=\frac12k\,2^k$.
+:: Lemma 8 (Nearly equal primes) | paper: Lemma 6 | status: quoted
+? Deep theorems about primes | They continue work of Ivan Vinogradov from 1937.
+Every large odd number is the sum of three different primes of nearly equal size, by a theorem of Matomäki, Maynard and Shao. Every large even number is the sum of four different primes of nearly equal size.
+? Example | $1001=331+313+357$ does not work, since $357=3\cdot7\cdot17$. But $1001=317+331+353$ does. For even numbers choose the first prime near a quarter and use the odd case for the rest.
+::
+:: Proof of Theorem 1 | status: full
+? Put the pieces together | With Lemma 8 as given.
+For large $k$ write $k-1$ as a sum of three or four different primes, each larger than $k/5$. Then $Q\geq2^{k-1}(1-2^{-k/5})^4$. By Theorem 5 and Lemma 2, $w(k)\gt(k-1)\,Q$. Divided by $k\,2^{k-1}$ this is at least $\frac{k-1}k(1-2^{-k/5})^4$, which comes as close to 1 as we like. $\square$
+? The loss disappears | For $k=101$ the factor is already about $0.99$.
+::
+
+# 7. A few more numbers | A bonus
+? Extend the line | Berlekamp knew how to add $p$ more numbers. The paper remarks that this still works for the mixed colouring.
+The longest runs of colour 0 have only $s-1$ terms. This asymmetry leaves some room at the ends of the line. One can add $s$ further numbers in total. We tested it: start the pattern at a good place, continue it at the ends, but flip the new numbers.
+? A little extra | This does not change the size of the bound. It is a nice puzzle for small cases.
+| Primes | $k$ | Length of the line |
+? Lines found by our program | None of these lines contains a one-coloured run of $k$ terms.
+| 2 | 3 | 8 |
+? The best possible | $w(3)=9$, so 8 is the longest line for three terms.
+| 3 | 4 | 24 |
+? Three laps and three more | The record is 34.
+| 5 | 6 | 160 |
+? Five laps of 31 and five more | $155+5=160$.
+| 2 and 5 | 8 | 658 |
+? Seven laps of 93 and seven more | The single prime 7 gives 889 plus 7, which is better.
+| 3 and 5 | 9 | 1744 |
+? Eight laps of 217 and eight more | Here $k-1=8$ is not prime, so Berlekamp’s theorem gives nothing.
+
+# 8. Where things stand | People, machines and open questions
+? An unusual story | The authors describe openly how the result was found.
+The authors write that the colouring, and a proof, came from a question to an AI system. They then wrote their own proof, built on their account of Berlekamp’s case. Every step can be checked by a human, and we have done so on this page.
+? Who checks? | A proof counts if every step is right, no matter who or what had the idea. | People who can check and explain what a machine proposes will be needed more, not less. That is a good reason to learn proofs.
+**What remains open.** The true growth of $w(k)$ is unknown. Erdős offered 500 dollars for deciding whether $w(k)$ grows faster than every $C^k$. For *three* colours Fox and Hunter announced in 2026 that this is so. For two colours it is open. The exact value of $w(7)$ is unknown too.
+? Big gaps | Between $k\,2^{k-1}$ and the best upper bound lies a giant unknown land.
+**What we checked.** All 13 circles below were tested for every start and every step.
+? Complete tests | A run may go around the circle as often as it likes.
+| Primes | $s+1$ | Circle | Longest runs in colours 0 and 1 |
+? Some of the 13 cases | In every case the longest runs are $s-1$ and $s$.
+| 3 | 4 | 7 | 2 and 3 |
+? One prime | Berlekamp’s case.
+| 2 and 3 | 6 | 21 | 4 and 5 |
+? The smallest mixture | It gives a line of 105 numbers.
+| 2, 3 and 5 | 11 | 651 | 9 and 10 |
+? Three primes | A line of 6,510 numbers.
+| 2, 3 and 7 | 13 | 2,667 | 11 and 12 |
+? Three primes again | Compare the next line, with the same sum.
+| 5 and 7 | 13 | 3,937 | 11 and 12 |
+? Fewer and larger primes are better | The same length of run, but a circle that is half as large again. A line of 47,244 numbers.

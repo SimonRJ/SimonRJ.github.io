@@ -9150,8 +9150,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "How long can two colours avoid a pattern?",
-"meta": "Lower bounds for long progressions · Seven terms remains open",
+"title": "Long colourings without a pattern",
+"meta": "Colouring numbers with secret codes to avoid even steps · Our own full explanation with 6 pictures and activities",
 "href": "read/other-18.html",
 "state": "available",
 "badge": "Partial result",

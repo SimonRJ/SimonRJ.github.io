@@ -13,7 +13,7 @@ Other problems · Arithmetic progressions & Ramsey theory
 | Original question | [cir.nii.ac.jp](https://cir.nii.ac.jp/crid/1573387449045250304?lang=en) |
 | External files | [github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41) |
 | Research source | [The van der Waerden Number W(2, 6) Is 1132](https://doi.org/10.1080/10586458.2008.10129025) |
-| Explained paper | [The last safe colouring](https://simonrj.github.io/read/other-18.html) |
+| Explained paper | [Long colourings without a pattern](https://simonrj.github.io/read/other-18.html) |
 
 ## Status
 
