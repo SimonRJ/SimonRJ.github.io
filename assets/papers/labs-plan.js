@@ -7,6 +7,18 @@ const arrows=(a,b,c)=>[a,b,c,
  ['forest','Loops decide everything in this paper. Here is what “no loops” looks like when lines have no direction.',{title:'Spot the loops'},'§3']];
 const mut=['mutate','Mutation is the one move the whole paper is about.',{},'§2'],ban=['banff','These green arrows are the paper’s covering pairs.',{},'Definition 2.9'],tri=['triext','This is a triangular extension. The proofs glue small quivers together this way.',{},'Definition 2.8'];
 window.LAB_PLAN={
+'opac-006':[["endings","This is the whole question in small sizes: which piles always sort?",{r:"three",n:5},"1"]],
+'opac-007':[["endings","With 4 or 8 chips there is one ending. In between there are many.",{r:"four",n:6},"1"],["endings","The oldest rule, with two chips. Only even piles sort.",{r:"two",n:4,title:"Compare the two-chip rule"},"7"]],
+'opac-038':[["charrow","The paper asks which row has the most negative entries.",{},"1"],["partition","Each row and each column of the table belongs to a shape like this.",{view:"hook"},"2"]],
+'other-01':[["miura","These heights are the functions in the paper. The distance shown is the dispersion it studies.",{},"1"],["boxpath","A sublevel set is a staircase shape like this, called an order ideal.",{k:3,l:4},"2"]],
+'other-02':[["miura","The degree of a state is the number of low and high spots. The paper counts states by degree.",{title:"Count the low and high spots"},"1"]],
+'other-05':[["third","This is the conjecture in the title, in its smallest cases.",{}],["third","How fair can the fairest pair be with four things?",{n:4,rel:[[0,1],[2,3]],title:"Try four things"}]],
+'other-06':[["products","A permanent adds all six products. Dittert’s conjecture compares it with row and column totals.",{k:"per"}]],
+'other-07':[["latin","Even clocks have no full choice. Other squares of the same size may have several.",{g:"k4"},"2"]],
+'other-10':[["stamps","Only 50 of the 120 orders of five stamps can be folded.",{},"2"]],
+'other-13':[["sunflower","Pairs are the simplest case. The paper is about sets of any size.",{},"1.1"]],
+'stanley-20':[["queue","Drops in a merged line give the polynomial of the conjecture.",{},"2"],["queue","One more rule changes the list. With very long queues the real zeros are lost.",{x:1,a:4,b:4,title:"Add the extra rule"},"3"]],
+'stanley-22':[["schur","The conjecture said: no claw, no negative number. Here you can test small pictures.",{g:"ring"},"1"],["colour","The symmetric function records colourings like these.",{},"1"],["indep","The computation counts ways to split the graph into sets with no neighbours.",{g:"ring"},"2"]],
 'opac-002':[['partition','Rank is the score this paper studies.',{view:'rank'}],['sorting','The theorem compares neighbouring bars like these.',{stat:'rank',m:0,n:12}],['logcon','The bars climb once and fall once. That is what “unimodal” means.'],['euler','Every partition count comes from factors like these.'],['sorting','The original conjecture came from piles of equal size.',{stat:'rank',m:5,n:8,title:'Five equal piles'}]],
 'opac-003':[['partition','The crank depends on how many ones there are.',{view:'crank'}],['sorting','The paper’s conjectures grew out of this surprise.',{stat:'crank',m:5,n:8}],['euler','Crank functions are built from factors like these, some dividing and some multiplying.',{on:[3,1,1,1,0,0,0,0]}],['logcon','The paper also asks when a list has just one peak.'],['abacus','Cores and cranks are close relatives. Both explain the special role of five.']],
 'opac-004':[['sorting','A modified crank polynomial starts from bars like these.',{stat:'crank',m:0,n:11}],['partition','Work out one crank by hand first.',{view:'crank'}],['euler','Dividing by a cyclotomic factor is safe only when the result has no red bars.',{on:[1,1,0,0,1,0,0,0]}],['sorting','Equal piles are what makes the division come out exactly.',{stat:'crank',m:7,n:11,title:'Try seven piles'}],['logcon','Check when a list has a single peak.']],
@@ -53,4 +65,33 @@ window.LAB_PLAN={
 'stanley-25':[['flats','Closed sets of points are called flats.'],['forest','Choosing lines without loops is the main example of a matroid.'],['logcon','The paper proves that certain lists always pass this test.',{list:[1,6,11,6,0]}],['solid','The same kind of theorem holds for solids.'],['flats','No long lines at all.',{g:'five',title:'Points in general position'}]],
 'stanley-25b':[['flats','The paper counts closed sets by rank, just like these bars.'],['logcon','The surprise is a list with a dip.',{list:[2,7,4,7,2]}],['flats','One long line changes the counts.',{g:'pen',title:'One long line'}],['forest','Independent sets do pass the test.']]
 };
+// A second round of activities, added on 24 December 2026.
+const more={
+'opac-002':["ramanujan","The rank was invented to explain columns like these.",{}],
+'opac-003':["ramanujan","The crank explains all three primes at once.",{q:11,w:10}],
+'opac-004':["ramanujan","Every full column asks for an explanation by equal piles.",{q:7,w:8}],
+'opac-005':["ramanujan","The refined identities start from this pattern.",{}],
+'opac-008':["syt","For a box shape this count is the degree of the Grassmannian, a classical answer in geometry.",{mu:"3,3"}],
+'opac-009':["syt","Two-row shapes are the ones in this paper.",{mu:"4,2"}],
+'opac-017':["syt","Descents of tables match descents of shuffles.",{mu:"3,2"}],
+'opac-017b':["syt","Descents of tables match descents of shuffles.",{mu:"3,2"},"§1.1"],
+'opac-020':["syt","The number of tables is the size of the type that belongs to a shape.",{mu:"2,2,2"}],
+'opac-020b':["syt","A hook shape: the table is fixed by what goes in the first column.",{mu:"4,1,1"}],
+'opac-021':["syt","The second table made by the insertion rule is one of these.",{mu:"3,2,1"}],
+'opac-022':["syt","Each shuffle belongs to a pair of tables of one shape.",{mu:"3,2,1"}],
+'opac-033':["collect","Each step here is one mutation. Collect them all.",{g:"a3"},"§2"],
+'opac-034':["collect","Each step here is one mutation. Collect them all.",{g:"a4"},"§2"],
+'opac-035':["collect","Each step here is one mutation. Collect them all.",{g:"d4"},"§2"],
+'stanley-01':["lefschetz","This is the theorem behind the g-list, small enough to test by hand.",{n:4}],
+'stanley-01b':["lefschetz","The proof needs a class with this property.",{n:4}],
+'stanley-02':["lefschetz","Here is hard Lefschetz in a very small ring.",{n:3}],
+'stanley-11':["syt","There are 16 tables of this staircase shape, and also 16 shortest words for the longest shuffle of 4.",{mu:"3,2,1"}],
+'stanley-15':["lefschetz","The proof shows this property for Soergel’s modules, with no geometry available.",{n:4}],
+'stanley-17':["syt","The number of tables is the size of the character’s space.",{mu:"3,2,1"}],
+'stanley-18':["schur","Characters of steps give symmetric functions like these.",{g:"path"},"§2.1"],
+'stanley-19b':["syt","A hook shape and its tables.",{mu:"4,1,1"}],
+'stanley-21':["schur","Before e-positivity comes the weaker Schur positivity. A claw already breaks it.",{g:"claw",title:"What a claw does to the numbers"}],
+'stanley-25':["lefschetz","The Chow ring of a matroid has this property too. That is the heart of the paper.",{n:4}]
+};
+for(const k in more)window.LAB_PLAN[k].push(more[k]);
 })();

@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
-V = '5'
+V = '6'
 TAGS = (f'<link rel="stylesheet" href="../assets/papers/labs.css?v={V}">\n'
         f'<script src="../assets/papers/labs.js?v={V}" defer></script>\n'
         f'<script src="../assets/papers/labs-plan.js?v={V}" defer></script>\n'
@@ -17,6 +17,6 @@ for page in sorted((ROOT/'read').glob('*.html')):
     # Before the first deferred script, so the reader finds everything ready.
     t, n = re.subn(r'(?=<script src="\.\./assets/formula\.js)', TAGS, t, count=1)
     assert n == 1, page
-    page.write_text(re.sub(r'reader\.js\?v=\w+', 'reader.js?v=pics1', t))
+    page.write_text(re.sub(r'reader\.js\?v=\w+', 'reader.js?v=pics5', t))
 native = ROOT/'assets/papers/native.js'
-native.write_text(re.sub(r'reader\.js\?v=\w+', 'reader.js?v=pics1', native.read_text()))
+native.write_text(re.sub(r'reader\.js\?v=\w+', 'reader.js?v=pics5', native.read_text()))
