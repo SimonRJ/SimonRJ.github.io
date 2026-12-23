@@ -137,6 +137,19 @@ window.bindStudy=(P,body,mark)=>{
   }
  }
  const own=g=>g&&{...g,own:true};
+ // Papers set from LaTeX have numbered headings and bold statement names instead of nested sections.
+ const where=new Map();
+ if(P.guide&&!body.querySelector('section,.ltx_theorem')){
+  let sec=[],stmt='',inside=false;
+  for(const n of body.querySelectorAll('h1,h2,h3,p,table,li')){
+   const num=n.matches('h1,h2,h3')&&n.querySelector('.header-section-number')?.textContent.trim();
+   if(n.matches('h1,h2,h3')){sec=num?['§'+num,'§'+num.split('.')[0]]:[];stmt='';inside=false;where.set(n,sec);continue}
+   const proof=n.closest('.proof'),name=!proof&&n.querySelector('strong,b')===n.firstElementChild?label(n.firstElementChild):'';
+   if(name){stmt=name;inside=true}
+   const about=proof&&label(proof.querySelector('em,i'))||stmt;
+   where.set(n,[...(proof?['pf '+about]:name?[name]:[]),...sec]);
+  }
+ }
  function nearest(el,role){
   if(role==='Source'||role==='Table')return null;
   const one=el.matches('p,li')?passage(el):[];
@@ -148,6 +161,7 @@ window.bindStudy=(P,body,mark)=>{
   const pf=el.closest('.ltx_proof');
   if(pf){const key=proofKey.get(pf)||'';const g=P.guide[key]||P.guide[key.slice(3)];if(g)return g}
   for(let s=el.closest('section');s;s=s.parentElement?.closest('section')){const g=P.guide[secKey(s)];if(g)return g}
+  for(const key of where.get(el)||[]){const g=P.guide[key];if(g)return {...g,proof:key.startsWith('pf ')}}
   return null;
  }
  const blocks=[...body.querySelectorAll('h1,h2,h3,h4,h5,h6,.ltx_title_abstract,.ltx_authors,p,figure,table,pre,li:not(:has(p)),.ltx_title_theorem,.ltx_title_proof,.ltx_title_lemma,.ltx_title_definition')];
