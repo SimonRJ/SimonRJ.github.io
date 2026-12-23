@@ -79,7 +79,7 @@
     var filter = el('input', { type: 'search', placeholder: 'Filter files', 'aria-label': 'Filter files' });
     var holder = el('div', { class: 'lp-filelist' });
     box.appendChild(toggle);
-    box.appendChild(el('h3', { text: 'Files' }));
+    box.appendChild(el('h3', { text: list.length > 12 ? 'Files (' + list.length + ')' : 'Files' }));
     if (list.length > 12) box.appendChild(filter);
     box.appendChild(holder);
     if (window.matchMedia('(max-width:900px)').matches) box.classList.add('closed');
@@ -89,7 +89,6 @@
       var lastDir = null, shown = 0;
       list.forEach(function (f) {
         if (q && f.path.toLowerCase().indexOf(q) < 0) return;
-        if (shown > 400) return;
         shown++;
         var dir = f.path.indexOf('/') >= 0 ? f.path.slice(0, f.path.lastIndexOf('/') + 1) : '';
         if (dir !== lastDir) { if (dir) holder.appendChild(el('div', { class: 'lp-folder', text: dir })); lastDir = dir; }
@@ -100,7 +99,7 @@
         ]);
         holder.appendChild(b);
       });
-      if (shown > 400) holder.appendChild(el('p', { class: 'small', text: 'Type in the filter box to find more files.' }));
+      if (!shown) holder.appendChild(el('p', { class: 'small', text: 'No file matches that.' }));
       markCurrent();
     }
     filter.addEventListener('input', draw);
