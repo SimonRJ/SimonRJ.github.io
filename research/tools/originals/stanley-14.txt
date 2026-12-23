@@ -247,3 +247,32 @@ One defines moves that change one $k+1$ into $k$ (and sometimes shift a few neig
 ::
 What is still open? The formula writes $\widetilde H_\mu$ with products of powers, not with Schur polynomials. That all $\widetilde K_{\lambda\mu}$ have non-negative coefficients had been proved by Haiman with geometry (see Problem 13 on this site). A list of fillings for each $\widetilde K_{\lambda\mu}$, for all shapes, is still wanted.
 ? From experiment to proof | Haglund found his rule by trying out many statistics on a computer. | This is a common way to work today, in mathematics as in engineering: experiment first, then prove that it always works.
+
+# 10. Specialisations | What the formula says at special values
+? Consequences that can be read off | For $q=1$ or $t=1$ the sum over fillings becomes a product. These facts were known before, but had longer proofs.
+:: Proposition 15 (Symmetry in q and t) | status: full
+? Reflect the shape | This does not follow from the formula itself, only from the characterisation.
+$\widetilde H_\mu(x;q,t)=\widetilde H_{\mu'}(x;t,q)$.
+? An open bijection | A proof by a natural bijection of fillings is not known. See the [OPAC-030b reader](../read/opac-030b.html).
+::
+:: Proof | status: full
+? Uniqueness does the work | Exchanging $q$ and $t$ exchanges the first two properties.
+By Fact 5 the polynomial $\widetilde H_{\mu'}(x;t,q)$ is characterised by three properties. Exchange $q$ with $t$ and $\mu$ with $\mu'$ in the list. Property 1 for $\mu'$ becomes property 2 for $\mu$, and conversely. Property 3 does not change. So both sides satisfy the same three properties and are equal.
+? No calculation | The same idea shows other symmetries, for example under inverting $q$ and $t$.
+::
+:: Proposition 16 (Products over columns) | status: full
+? The case $q=1$ | Only maj is counted, and maj is a sum over the columns.
+Let $\widetilde H_\mu(x;1,t)$ be the value at $q=1$. Then $\widetilde H_\mu(x;1,t)=\prod_j\widetilde H_{(1^{\mu'_j})}(x;1,t)$, where $\mu'_j$ is the height of the $j$-th column. In the same way $\widetilde H_\mu(x;q,1)=\prod_i\widetilde H_{(\mu_i)}(x;q,1)$.
+? Columns become independent | At $q=t=1$ one gets $(x_1+x_2+\cdots)^n$.
+::
+:: Proof | status: full
+? A filling is a list of columns | The statistic inv connects different columns, but it is not counted.
+For $q=1$ the weight of a filling is $t^{\mathrm{maj}(\sigma)}x^\sigma$. The contribution of a descent depends only on its own column. So maj is the sum of the values for the single columns, and a filling is an arbitrary choice of a filling for each column. The sum is therefore a product. The second statement follows from the first one by Proposition 15.
+? Distributive law | The product of the column sums, multiplied out, is the sum over all fillings.
+::
+For a single column of height $n$ the fillings are words of length $n$, and maj is the classical major index. By the correspondence of Robinson and Schensted the sum is
+? Words and tableaux | Read the column from top to bottom. The descents of a word are the descents of its recording tableau.
+$$\widetilde H_{(1^n)}(x;q,t)=\sum_\lambda\Bigl(\sum_Tt^{\mathrm{maj}(T)}\Bigr)s_\lambda(x),$$
+? Sum over standard tableaux | $T$ runs over the standard tableaux of shape $\lambda$, and $\mathrm{maj}(T)$ is the sum of all $i$ for which $i+1$ is in a row further away from the longest row.
+so $\widetilde K_{\lambda,(1^n)}=\sum_Tt^{\mathrm{maj}(T)}$. This is a formula with non-negative coefficients. For $n=3$ it gives $1$, $t+t^2$ and $t^3$. For general $\mu$ and $q=1$ the product of such sums is again Schur-positive, by the Littlewood–Richardson rule. So positivity is elementary on the lines $q=1$ and $t=1$.
+? Positivity on two lines | The difficulty lies in separating the two parameters.

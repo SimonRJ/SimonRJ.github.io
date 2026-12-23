@@ -239,3 +239,30 @@ The argument used the solid only in two places: Euler’s relation and Fact 7. S
 ? Best possible | “Coefficients are not negative” is the strongest linear statement about staircase counts of such objects.
 For special solids there is an older proof by Stanley. If the faces can be glued on one by one in a good order, a *shelling*, then each new face adds words with positive coefficients. Karu recalls this proof as well. His new proof needs no order.
 ? Build it face by face | Like the round trip in Section 3, a shelling explains the coefficients by pieces of surface. Convex polytopes do have shellings, but general spheres may not.
+
+# 10. How many numbers are independent? | Fibonacci numbers and examples
+? The information in the cd-index | The $2^n$ numbers $f_S$ are determined by the coefficients of the cd-words. There are far fewer of them.
+Theorem 1 has a consequence for the question at the end of Section 1. All numbers $f_S$ are linear combinations of the coefficients of the cd-index, and the coefficients can be counted.
+? From flags to words | The coefficient of $c^n$ is always 1. The others are free, as Bayer and Billera proved.
+:: Proposition 12 (Fibonacci) | status: full
+? 1, 2, 3, 5, 8 | In dimension 4 the 16 flag numbers depend on four numbers, in dimension 5 the 32 flag numbers depend on seven.
+There are $F_{n+1}$ words of degree $n$ in $c$ and $d$, where $F_1=F_2=1$ and $F_{k+1}=F_k+F_{k-1}$. So the $2^n$ flag numbers of an $n$-dimensional polytope are determined by $F_{n+1}-1$ of its cd-coefficients.
+? Exponential against exponential | $2^n$ is compared with about $1.618^n$.
+::
+:: Proof | status: full
+? Look at the last letter | It is the usual recursion.
+A word of degree $n$ ends in $c$ and leaves a word of degree $n-1$, or it ends in $d$ and leaves one of degree $n-2$. For $n=0$ and $n=1$ there is one word each. This is the recursion of the Fibonacci numbers. The coefficient of $c^n$ is the constant term of $P$, which is $f_\varnothing=1$.
+? The initial values | The empty word has degree 0. The only word of degree 1 is $c$.
+::
+Here are the cd-indices of simplices and cubes in dimensions 3 and 4. They were computed from the numbers $f_S$ by solving the linear equations, which have a unique solution by Theorem 1.
+? Two families | All coefficients are positive, and those of the cube are at least as large as those of the simplex.
+| solid | cd-index |
+| simplex, $n=3$ | $c^3+2\,dc+2\,cd$ |
+| cube, $n=3$ | $c^3+6\,dc+4\,cd$ |
+| simplex, $n=4$ | $c^4+3\,dc^2+5\,cdc+3\,c^2d+4\,d^2$ |
+| cube, $n=4$ | $c^4+14\,dc^2+16\,cdc+6\,c^2d+20\,d^2$ |
+? Read a line | The coefficient of $dc^2$ is $v-2$, where $v$ is the number of corners: $5-2=3$ and $16-2=14$.
+The sums of the coefficients for the simplex are 5, 16 and 61 for $n=3,4,5$. These are Euler numbers, which count alternating permutations. The simplex is extremal: Billera and Ehrenborg proved in 2000 that among all convex polytopes of dimension $n$ the simplex has the smallest coefficient for every cd-word.
+? A sharper inequality | Non-negativity is the first step. For Gorenstein* lattices the corresponding statement was proved by Ehrenborg and Karu.
+Every inequality for the coefficients is an inequality for flag numbers. For $n=4$ the coefficient of $d^2$ equals $f_{\{1,3\}}-2f_{\{1\}}-2f_{\{3\}}+4$. So every four-dimensional polytope satisfies $f_{\{1,3\}}\geq2f_{\{1\}}+2f_{\{3\}}-4$. Here $f_{\{1,3\}}$ counts the pairs of a polygon and one of its corners. For the simplex both sides differ by 4, for the cube by 20.
+? A hidden inequality | It cannot be derived from Euler’s relation. For the cube $96-32-48+4=20$.

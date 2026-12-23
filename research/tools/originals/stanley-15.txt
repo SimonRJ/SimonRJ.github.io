@@ -33,7 +33,7 @@ $$H_xH_s=\begin{cases}H_{xs}&\text{if }xs\text{ is longer than }x,\\H_{xs}+(v^{-
 ? A small extra term | It appears each time a step goes back.
 There is a symmetry of this system, called *bar*. It exchanges $v$ and $v^{-1}$ and sends $H_s$ to its inverse. Kazhdan and Lusztig looked for elements that this symmetry does not change.
 ? Example | $H_s+v$ stays the same under bar. This is the first interesting element.
-:: Fact 1 (Kazhdan and Lusztig) | paper: Section 3.2 | status: quoted
+:: Fact 1 (Kazhdan and Lusztig) | paper: Section 3.2 | status: later
 ? A second basis | It is determined by two conditions.
 For each $x$ there is exactly one element $C_x=H_x+\sum_{y\lt x}h_{y,x}\,H_y$ that is unchanged by bar and in which all $h_{y,x}$ are polynomials in $v$ without constant term.
 ? The polynomials in question | Up to a power of $v$, these $h_{y,x}$ are the Kazhdan–Lusztig polynomials.
@@ -297,3 +297,28 @@ So Theorem 4 holds for all elements of all Coxeter groups, and with it the posit
 ? A quarter of a circle closed | The original paper of 1979 spoke about all Coxeter groups. After 33 years the theory had returned to this generality.
 The proof gives even more. It is a new, purely algebraic proof of a famous formula about representations of Lie algebras, the *Kazhdan–Lusztig conjecture* of 1979. And it shows that a deep pattern of geometry, the pyramid of signs, exists where no geometry is known. Similar ideas later led to the solution of old questions about matroids (Problems 24 and 25 on this site).
 ? Structure without a space | A pattern can be more general than the objects in which it was found. | Whoever learns linear algebra well, with eigenvalues, forms and signs, has a key to quantum physics, control engineering and to theorems like this one.
+
+# 11. The Kazhdan–Lusztig basis | Existence and uniqueness, proved
+? Fact 1 with proof | The argument is short and shows where the subtraction comes from that makes positivity a problem.
+From the multiplication rule $H_s^2=1+(v^{-1}-v)H_s$ we get $H_s^{-1}=H_s+v-v^{-1}$. So bar sends $H_s$ to $H_s+v-v^{-1}$, and $C_s=H_s+v$ is unchanged: its image is $H_s+v-v^{-1}+v^{-1}$. The rule for multiplying by $C_s$ is
+? Multiplication by $C_s$ | It has only non-negative coefficients.
+$$H_yC_s=\begin{cases}H_{ys}+v\,H_y&\text{if }ys\text{ is longer than }y,\\H_{ys}+v^{-1}H_y&\text{if }ys\text{ is shorter.}\end{cases}$$
+? Two cases | In the second case $(v^{-1}-v)+v=v^{-1}$.
+:: Proof of Fact 1 | status: full
+? Uniqueness, then existence | Both parts use that a polynomial that is symmetric under $v\mapsto v^{-1}$ and has no constant term must be 0.
+**Uniqueness.** Writing $H_y$ as a product of generators shows that bar sends $H_y$ to $H_y$ plus a combination of $H_z$ with $z\lt y$. Suppose that $\sum_yp_yH_y$ is unchanged by bar and that all $p_y$ are polynomials in $v$ without constant term. Let $y$ be maximal with $p_y\neq0$. Comparing the coefficients of $H_y$ gives $p_y(v)=p_y(v^{-1})$. This is impossible. So the difference of two candidates for $C_x$ is 0.
+? A maximal element | Only positive powers on one side, only negative ones on the other.
+**Existence.** Use induction on the length. Let $xs$ be longer than $x$. The element $C_xC_s$ is unchanged by bar, and its largest term is $H_{xs}$. By the rule above, the coefficient of $H_y$ is $h_{ys,x}+v\,h_{y,x}$ if $ys$ is longer than $y$, and $h_{ys,x}+v^{-1}h_{y,x}$ if it is shorter. These are polynomials in $v$. A constant term $m_y$ can appear only in the second case, and it is the coefficient of $v$ in $h_{y,x}$. Subtract $m_yC_y$ for the largest such $y$, then continue with the next one. The result is unchanged by bar and has no constant terms below $xs$. It is $C_{xs}$.
+? The recipe | The polynomial $h_{ys,x}$ has a constant term only for $ys=x$. This is the leading term $H_{xs}$.
+::
+So $C_xC_s=C_{xs}+\sum_ym_yC_y$, where $m_y$ is the coefficient of $v$ in $h_{y,x}$ and the sum is over $y\lt x$ with $ys$ shorter than $y$. This is the formula at the beginning of Section 4.
+? The numbers $m_y$ | They are the famous coefficients $\mu(y,x)$. They also describe the $W$-graph of the group.
+:: Example 16 (Three things) | status: full
+? The first subtraction | For the rearrangements of three things all $h_{y,x}$ are powers of $v$.
+Let $s$ and $t$ be the two exchanges of neighbours in $S_3$. Then $C_sC_t=H_{st}+v(H_s+H_t)+v^2=C_{st}$. Multiplying by $C_s$ gives
+? No subtraction yet | In $C_{st}$ the element $s$ has the coefficient $v$, and $ss$ is shorter than $s$. So $m_s=1$ in the next step.
+$$C_{st}C_s=H_{sts}+v(H_{st}+H_{ts})+(1+v^2)H_s+v^2H_t+(v+v^3).$$
+? A constant term | It belongs to $H_s$.
+Subtracting $C_s=H_s+v$ leaves $C_{sts}=H_{sts}+v(H_{st}+H_{ts})+v^2(H_s+H_t)+v^3$. On the side of bimodules this means $B_sB_tB_s\cong B_{sts}\oplus B_s$. The local intersection form for $y=s$ is a table with one entry. A calculation shows that this entry is $\pm2\cos60^\circ=\pm1$. For two mirrors at a right angle it would be 0. In that case $s$ and $t$ commute, and $sts$ is not a new element.
+? The bimodule splits | One number different from 0 decides. For larger groups the table has more rows, and one needs the signs.
+::

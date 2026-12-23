@@ -243,3 +243,34 @@ What does the new rule not give? To decide whether a row is odd one has to look 
 ? How simple can a rule be? | Computer science has a precise name for quick checking: the class #P. | Questions like this decide which counting problems computers can solve in practice.
 Earlier in the same month another paper, by Hunter Spink and Vasu Tewari, appeared with a different non-negative formula for the same numbers. It has its own reader on this site.
 ? Two answers in one month | After decades without one. You can compare the two methods.
+
+# 9. Two products by hand | The rule in the smallest cases
+? Following the definitions | The product $\mathfrak S_{132}^2$ has two terms, and each is found by a table with one or two rows.
+Let $u=v=132$. Then $D(u)=D(v)$ consists of the single box $(2,3)$, and $\mathfrak S_{132}^2=(x_1+x_2)^2=x_1x_2+(x_1^2+x_1x_2+x_2^2)=\mathfrak S_{231}+\mathfrak S_{1423}$.
+? What to expect | Both structure constants must be 1.
+:: Example 18 (Two tables) | status: full
+? One table with two rows, one with two columns | The rank is 1 in both cases.
+**The case $w=231$.** The diagram has the boxes $(1,3)$ and $(2,3)$. One of the two boxes of $u$ and $v$ goes up to row 1, the other stays. There are two placements. Their row names are $(1\,|\,2)$ and $(2\,|\,1)$, and the column name is $(3\,|\,3)$ in both cases. The table is $\begin{pmatrix}1\\1\end{pmatrix}$. The first row is odd. In the second row a sum of columns is odd only if it is odd in the first row too. So there is one odd row.
+**The case $w=1423$.** The boxes are $(2,3)$ and $(2,4)$. One box moves to the right. The row name is $(2\,|\,2)$ in both cases, and the column names are $(3\,|\,4)$ and $(4\,|\,3)$. The table is $\begin{pmatrix}1&1\end{pmatrix}$ with one odd row.
+? The same rank for two reasons | Two placements exist in both cases. Counting placements alone would give 2.
+::
+The example shows why one counts odd rows and not placements. The two placements are related by exchanging the images of the two boxes, and in the signed table this exchange changes the sign. The table has rank 1 with either choice of signs.
+? Counting orbits | For larger permutations the exchanges form a more complicated system, and only the rank has a meaning.
+# 10. Multiplying by one variable at a time | Monk’s formula from divided differences
+? A classical case with full proof | For $u=s_k$, the exchange of $k$ and $k+1$, the constants are 0 or 1. This was known to Monk in 1959.
+The polynomial of the exchange $s_k$ is $\mathfrak S_{s_k}=x_1+\dots+x_k$. For this factor all constants can be calculated directly. It is the case $d=1$ of Fact 12.
+? The first factor | It has degree 1. So $w$ has one inversion more than $v$.
+:: Proposition 19 (Monk’s formula) | status: full
+? Add one inversion | Exchange two values across the bar between place $k$ and place $k+1$.
+$\mathfrak S_{s_k}\,\mathfrak S_v=\sum\mathfrak S_{vt_{ab}}$. The sum is over all $a\leq k\lt b$ for which exchanging the values of $v$ at the places $a$ and $b$ adds exactly one inversion.
+? For the example | $v=132$, $k=2$ gives $231$ from the places $1,3$ and $1423$ from the places $2,4$.
+::
+:: Proof | status: full
+? Extract the coefficient by differentiating | A divided difference operator picks out one Schubert polynomial.
+For a permutation $w$ with a reduced word $w=s_{i_1}\cdots s_{i_l}$ let $\partial_w=\partial_{i_1}\cdots\partial_{i_l}$. If $F$ is homogeneous of degree $l$, then $\partial_wF$ is the coefficient of $\mathfrak S_w$ in $F$, because $\partial_w\mathfrak S_y$ is 1 for $y=w$ and 0 for all other $y$ of the same length.
+? Dual to the basis | This follows from $\partial_i\mathfrak S_y=\mathfrak S_{ys_i}$ or 0.
+Now let $F=f\,\mathfrak S_v$ with $f=x_1+\dots+x_k$. The product rule is $\partial_i(fg)=(\partial_if)\,g+(s_if)\,\partial_ig$. Apply it for $i_l,\dots,i_1$ in turn. If $f$ is never differentiated, then $\partial_w\mathfrak S_v$ appears, which is 0 for reasons of degree. Otherwise $f$ is differentiated once, in the step $i_j$, and becomes a constant. The remaining operators must form $\partial_v$. So $v$ arises from $w$ by leaving out one letter, that is $w=vt_{ab}$ for a transposition with $a\lt b$.
+? One letter is omitted | A constant is differentiated to 0, so exactly one of the operators acts on $f$.
+The constant is the coefficient of $x_a$ in $f$ minus the coefficient of $x_b$, since the exchanges before the step $i_j$ carry the places $a$ and $b$ to $i_j$ and $i_j+1$. It is 1 if $a\leq k\lt b$ and 0 otherwise.
+? Only pairs across the bar | If both places are on the same side, the two coefficients are equal.
+::

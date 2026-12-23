@@ -123,7 +123,7 @@ A move $\theta_{ab}$ adds the arrow $\varepsilon_a-\varepsilon_b$ to the weight 
 ? $aj$ minus $bj$, or $ib$ minus $ia$ | Both differences are $\varepsilon_a-\varepsilon_b$.
 To see that the defect is positive we need one more operation. Let $\partial$ *merge* two pairs: it replaces $E_{ij}E_{jk}$ by $E_{ik}$, in all possible ways, with suitable signs.
 ? Two become one | The number of symbols goes down by one.
-:: Fact 6 (Moves and merging) | paper: Proposition 7.2 | status: quoted
+:: Fact 6 (Moves and merging) | paper: Proposition 7.2 | status: later
 ? Two standard identities | They hold for all matrices of this kind.
 $\partial\partial=0$, and $\theta_{ab}z=E_{ab}\cdot\partial z+\partial(E_{ab}\cdot z)$ for all products $z$.
 ? Insert, then merge | A move is the same as inserting $E_{ab}$ and merging it with something.
@@ -318,3 +318,29 @@ If we multiply a closed sum by an exact one, the result is exact. So $\hat s_u\h
 ? Equal start, equal steps | So they agree on each level.
 What is still open? A sum of squares with fractions is not yet a list of things that one can count. The strictest version of problem 11 asks for such a list, whose members can be checked quickly. The authors say clearly that their formula does not decide whether such a list exists. A few days later Thomas Lam published a different rule. It gives the same numbers as the rank of a table.
 ? Two answers, two ideas | Squares here, odd rows there. Both begin with the same products of pairs. | Old papers can hold the key to new problems. It pays to read them.
+
+# 11. Moves and merging | Proof of Fact 6
+? The identities behind the defects | They are the basic formulas for the homology of the Lie algebra of strictly upper triangular matrices.
+Read $E_{ab}$ with $a\lt b$ as the matrix with a single 1 in row $a$ and column $b$. The commutator is $[E_{ab},E_{bc}]=E_{ac}$, and $[E_{ab},E_{cd}]=0$ if $b\neq c$ and $a\neq d$. The move $\theta_{ab}$ replaces one factor $x$ of a product by $[E_{ab},x]$ and adds the results. This gives the two rules of Section 2: $[E_{ab},E_{bj}]=E_{aj}$ and $[E_{ab},E_{ia}]=-E_{ib}$. Merging is
+? Commutators | Jacobi’s identity is the only property that is used.
+$$\partial(x_1\cdots x_m)=\sum_{p\lt q}(-1)^{p+q+1}\,[x_p,x_q]\,x_1\cdots\widehat{x_p}\cdots\widehat{x_q}\cdots x_m.$$
+? The signs, written out | The factors with a hat are left out. For $m=2$ the formula reads $\partial(xy)=[x,y]$.
+:: Lemma 19 (The two identities) | paper: Proposition 7.2 | status: full
+? Fact 6 | The second identity is known as Cartan’s formula.
+For each $x$ let $\theta_x$ replace each factor $y$ by $[x,y]$, one at a time. Then $\theta_xz=x\cdot\partial z+\partial(x\cdot z)$ and $\partial\partial=0$.
+? For every Lie algebra | Nothing special about triangular matrices is needed.
+::
+:: Proof | status: full
+? Sort the terms by the role of the first factor | Then use induction for the second identity.
+In $\partial(x\cdot x_1\cdots x_m)$ the pairs that contain $x$ contribute $\sum_q(-1)^{q-1}[x,x_q]\,x_1\cdots\widehat{x_q}\cdots x_m$. Moving $[x,x_q]$ to the place of $x_q$ costs $q-1$ exchanges, so this is $\theta_x(x_1\cdots x_m)$. In the pairs that do not contain $x$, both indices are raised by one, and the new factor $[x_p,x_q]$ stands before $x$. Exchanging the two gives a minus sign. These terms are $-x\cdot\partial(x_1\cdots x_m)$. This is the first identity.
+? Two kinds of pairs | The sign $(-1)^{p+q+1}$ does not change if both indices are raised by one.
+By Jacobi’s identity $\theta_x$ respects commutators, so $\theta_x\partial=\partial\theta_x$. Suppose that $\partial\partial z=0$ is known for products with $m$ factors. Then $\partial\partial(xz)=\partial(\theta_xz-x\,\partial z)=\theta_x\partial z-\partial(x\,\partial z)$. By the first identity applied to $\partial z$, this equals $x\cdot\partial\partial z=0$.
+? Induction on the number of factors | For one factor $\partial$ is 0, and nothing has to be shown.
+::
+:: Example 20 (Three exchanges for $n=3$) | status: full
+? The formula in the smallest interesting case | The product $x_1\cdot x_1\cdot(x_1+x_2)$ contains $x_1^2x_2$ once.
+Let $u=v=213$ and $w=132$. Here $c_{uvw}=\partial_{w_\circ}\bigl(x_1^2(x_1+x_2)\bigr)=1$. The inversion sets are $\{12\}$, $\{12\}$ and $\{23\}$, so $C(u)=C(v)=C(w)=1$, and $C(321)=1\cdot1\cdot2=2$. The only non-empty routes are $\theta_{23}$ for $u$ and $v$, with $E_{12}\mapsto-E_{13}$, and $\theta_{12}$ for $w$, with $E_{23}\mapsto E_{13}$. The set $\{13\}$ has defect 1, so all weights are 1.
+? Short routes | The triple $1\lt2\lt3$ is the only one. It is defective for $\{13\}$, because the long pair is there without the short ones.
+The product must contain 12, 13 and 23. This happens in two ways: a move for $u$ only, or a move for $v$ only. In both cases $d=\pm1$. The formula gives $\frac12(1+1)=1$.
+? A check of the constant | A move for $w$ would leave 12 twice and gives 0.
+::

@@ -273,3 +273,38 @@ The second property follows by exchanging $x$ and $y$. So $F_\mu$ has all three 
 ::
 What is left to do? The proof tells us *what* the numbers count, but it gives no list. Haiman asks for a basis of $D_\mu$ that can be read off from pictures of numbered boxes. For $\widetilde H_\mu$ itself Haglund, Haiman and Loehr found in 2004 a formula with fillings of the shape. A simple rule of this kind for each single $\widetilde K_{\lambda\mu}$ is still not known in general.
 ? Knowing that and knowing how | A proof of existence and a recipe are two different things. | Many methods of modern algebra began with a stubborn exercise like $n!$. If a question resists, there may be something new behind it.
+
+# 9. The case of one row | The n! theorem for the Vandermonde determinant
+? A complete proof in a special case | For $\mu=(n)$ only one set of variables occurs, and the theorem goes back to the theory of symmetric polynomials.
+If $\mu$ has a single row, then $\Delta_\mu$ is the Vandermonde determinant $\det(y_i^{\,j-1})=\prod_{i\lt k}(y_k-y_i)$. In this case one can write down a basis of $D_\mu$.
+? One set of variables | For a single column the same holds with $x$ in place of $y$.
+:: Proposition 17 (A basis of derivatives) | status: full
+? Artin’s monomials | The exponents satisfy $a_1=0$, $a_2\leq1$, $a_3\leq2$ and so on. There are $n!$ of them.
+Let $\Delta$ be the Vandermonde determinant in $y_1,\dots,y_n$. The derivatives $\partial_1^{a_1}\cdots\partial_n^{a_n}\Delta$ with $0\leq a_i\leq i-1$ are a basis of the space spanned by all derivatives. So this space has dimension $n!$.
+? Which derivatives suffice | For $n=3$ they are $\Delta$, $\partial_2\Delta$, $\partial_3\Delta$, $\partial_2\partial_3\Delta$, $\partial_3^2\Delta$ and $\partial_2\partial_3^2\Delta$.
+::
+:: Proof | status: full
+? Leading monomials | Independence can be read off from the largest monomial of each derivative.
+Order monomials by comparing first the exponents of $y_n$, then those of $y_{n-1}$, and so on. The largest monomial of $\Delta$ is $y_n^{n-1}y_{n-1}^{n-2}\cdots y_2$. This order is compatible with division. So the largest monomial of the derivative with exponents $a$ is $\prod y_i^{\,i-1-a_i}$, with a coefficient that is not 0 because $a_i\leq i-1$. Different $a$ have different largest monomials. Hence the $n!$ derivatives are linearly independent.
+? A triangular system | A linear combination that is 0 would need two terms with the same largest monomial.
+By Theorem 6 the space has at most dimension $n!$. So the derivatives form a basis.
+? The easy half is used | The bound $\dim D_\mu\leq n!$ holds for all shapes.
+::
+For a general shape no such basis is known. The leading monomials of the derivatives of $\Delta_\mu$ depend on both sets of variables in a complicated way. This is why Haiman had to find a proof that does not produce a basis.
+? The difficulty in general | Conjectural bases exist for special shapes, for example for hooks, where the theorem has elementary proofs.
+# 10. Why the space is the regular representation | Dimension n! determines the pieces
+? From a dimension to a representation | If the dimension is right, then the multiplicities at $q=t=1$ are right as well.
+:: Proposition 18 (Regular representation) | paper: compare Section 3.7 | status: full
+? Each type as often as its dimension | So $\widetilde K_{\lambda\mu}(1,1)=f^\lambda$, the number of standard tableaux of shape $\lambda$.
+If $\dim D_\mu=n!$, then $D_\mu$ contains the piece of type $\lambda$ exactly $f^\lambda$ times, where $f^\lambda$ is its dimension.
+? Forgetting the degrees | The grading distributes these copies over different powers of $q$ and $t$.
+::
+:: Proof | status: full
+? A family of point sets | Functions on $n!$ points that are permuted freely form the regular representation. The limit cannot change this.
+In the proof of Theorem 6 the pairing on the list of points $P(\varepsilon)$ has as its image a quotient of the functions on the orbit of $P(\varepsilon)$ under $S_n$. The orbit has $n!$ elements, and $S_n$ permutes them freely. So the functions on it form the regular representation, in which each type $\lambda$ occurs $f^\lambda$ times.
+? Free orbits | The points of the list are different, so no renaming except the trivial one fixes the list.
+For $\varepsilon\to0$ the multiplicity of each type in the image can only go down, since ranks can only go down in a limit, and this holds for each type separately. If the total dimension is still $n!$, no multiplicity has dropped. The limit is isomorphic to $D_\mu$, possibly with the type $\lambda$ replaced by $\lambda'$ because of the sign of $\Delta_\mu$. Since $f^\lambda=f^{\lambda'}$, the statement follows.
+? Ranks are semicontinuous | The argument applies to the projection onto each type.
+::
+For $\mu=(2,1)$ the table in Section 2 gives $1+(q+t)\,s_{21}+qt$. With $f^{21}=2$ the dimensions are $1+2+2+1=6$, as in Example 1.
+? A check | The bidegrees are $(0,0)$, $(1,0)$, $(0,1)$ and $(1,1)$.
