@@ -64,7 +64,7 @@ It begins and ends with a step of the first match, so the number of steps is odd
 ::
 Where do the signs come from? The generating function of the rank satisfies identities in which many terms cancel. The paper finds, for each single coefficient, an explicit match that carries out this cancelling. Then it uses Lemma 2 again and again, from larger to smaller energies, until only the tickets of $A_r$ (plus) and $A_{r+1}$ (minus) are left. A match on them has to join left with right.
 ? The long part of the paper | Sections 3 to 5 there build these matches. Two of the identities are due to Garvan. | No step uses the fact that the piles are equal. That matters in Section 5.
-:: Proposition 3 (The ticket walk) | paper: Theorem 1.2 | status: quoted
+:: Proposition 3 (The ticket walk) | paper: Theorem 1.2 | status: outline
 ? Two-way roads | We take this result from the paper.
 For both values of $p$ and every $r$ there is an explicit two-way rule $\Phi_r$ between the $d$ tickets of all partitions in $A_r$ and the $d$ tickets of all partitions in $A_{r+1}$.
 ? Computed from one ticket | You start from a single partition with a ticket. You never need a list of the whole pile.
@@ -83,7 +83,7 @@ As long as partitions are left, each round accepts at least one offer, and no pa
 ::
 :: Proof | status: full
 ? Look at any offer | If there is a partition on the left, there is an offer.
-Someone on the right receives this offer, and so accepts exactly one. Different roads end on different tickets, so the lowest ticket is never a tie.
+As long as someone on the left is free, there is an offer. The partition on the right that receives it accepts exactly one offer. Different roads end on different tickets, so the lowest ticket is never a tie.
 ? No ties | The roads are two-way, so two offers cannot arrive on the same ticket.
 ::
 What about those who were refused? Remove the accepted pairs, but keep their roads as bridges. If a road ends on ticket $i$ of an accepted partition on the right, jump to ticket $i$ of its partner on the left and follow the road from there. Repeat until you reach a partition that is still free.
