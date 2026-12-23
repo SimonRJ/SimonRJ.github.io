@@ -163,7 +163,7 @@ window.bindStudy=(P,body,mark)=>{
   const heading=el.matches('h1,h2,h3,h4,h5,h6,.ltx_title_abstract')&&!el.closest('.ltx_theorem,.ltx_proof');
   if(heading){
    section=text;sectionText=text.toLowerCase();
-   if(el.matches('h1,h2,.ltx_title_abstract'))P.roadmap.push([id,text,el.matches('.ltx_title_abstract,.unnumbered,.ltx_title_bibliography')?'Overview':'Go to section']);
+   if(el.matches('h1,h2,.ltx_title_abstract'))P.roadmap.push([id,text.replace(/\\[()]/g,''),el.matches('.ltx_title_abstract,.unnumbered,.ltx_title_bibliography')?'Overview':'Go to section']);
   }
   const role=el.closest('.ltx_bibitem')||/^(references|bibliography)/i.test(section)?'Source':
    heading?'Section':el.matches('figure')?'Figure':el.matches('table.ltx_eqn_table')?'Equation':el.matches('table')?'Table':
