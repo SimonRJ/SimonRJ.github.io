@@ -8,18 +8,24 @@
 
 | | |
 | --- | --- |
-| Mathematical status | Disproved (reviewed 16 December 2026) |
-| Lean 4 in this project | Planned |
+| Mathematical status | Disproved (reviewed 18 December 2026) |
+| Lean 4 in this project | Published Lean formalisation of a known counterexample |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-20.html) · [Film](https://simonrj.github.io/problems/films/stanley-20.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=23) |
 | Field guide | October 2026, page 65 (assessment: Resolved negatively) |
+| Proof repository | [github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-20/project](https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-20/project) |
 
 ## Status
 
 Petter Brändén found counterexamples for labelled posets. John Stembridge then found counterexamples even for naturally labelled posets.
 
-Sources: [arxiv.org](https://arxiv.org/abs/math/0408312) · [dept.math.lsa.umich.edu](https://dept.math.lsa.umich.edu/~jrs/papers/pocon.pdf)
+Sources: [arxiv.org](https://arxiv.org/abs/math/0408312) · [dept.math.lsa.umich.edu](https://dept.math.lsa.umich.edu/~jrs/papers/pocon.pdf) · [websites.umich.edu](https://websites.umich.edu/~jrs/data/pocon/)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+Lean 4 formalisation of John Stembridge’s ten-element counterexample to the Neggers–Stanley conjecture (Brändén found the first counterexamples).
+
+- **Start here:** [project/README.md](project/README.md)
+- **Contents:** Lean 4 project (one module, Mathlib), README
+- **Source:** Written by Claude (Anthropic), 18 December 2026
+- **Automatic check:** GitHub Actions workflow `Stanley-20 Lean check` builds the project and checks its axiom report on every push.
