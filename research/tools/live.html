@@ -5,7 +5,7 @@ const q=new URLSearchParams(location.search),dump=q.get('d'),w=+(q.get('w')||128
 const list=(dump||q.get('s')||'opac-002,opac-005,opac-008,opac-017,opac-020,opac-021,opac-022,opac-030,other-06,other-08,other-09,other-11,other-12,other-15,other-16,stanley-01b,stanley-04').split(',');
 const nap=t=>new Promise(r=>setTimeout(r,t));
 for(const s of list){
- const f=document.createElement('iframe');f.style.cssText=`position:absolute;left:-9999px;width:${w}px;height:900px`;f.src='../../read/'+s+'.html';document.body.append(f);
+ const f=document.createElement('iframe');f.style.cssText=`position:absolute;left:-9999px;width:${w}px;height:900px`;f.setAttribute('aria-hidden','true');f.src='../../read/'+s+'.html';document.body.append(f);
  await new Promise(r=>f.onload=r);const v=f.contentWindow,d=f.contentDocument,errs=[];v.addEventListener('error',e=>errs.push(e.message));
  let ok=false;for(let i=0;i<120&&!ok;i++){await nap(250);ok=d.querySelector('#start')&&!d.querySelector('#start').disabled&&d.querySelector('#roadmap button')}
  await nap(1200);
