@@ -4,7 +4,7 @@
 const edition=document.getElementById('edition');
 const P=window.PAPER=edition?window.PAPER:JSON.parse(document.getElementById('paper-data').textContent);
 function startReader(){
- const reader=document.createElement('script');reader.src='../assets/reader.js?v=pics7';document.head.append(reader);
+ const reader=document.createElement('script');reader.src='../assets/reader.js?v=4cb7701e5c';document.head.append(reader);
 }
 if(edition && new URLSearchParams(location.search).get('edition')==='guide'){
  edition.textContent='Original paper';edition.href=location.pathname;
@@ -133,6 +133,88 @@ const scenes=window.paperScenes;
     Object.entries(scenes).forEach(([name,scene])=>{viz[name]=box=>mount(box,scene)});
   }];
 
+// Set the front matter as a printed title page: title, one line of names, then the abstract.
+// Grants, addresses and dates go into small footnotes below it, as in the PDF.
+function titlePage(body){
+ const h1=body.querySelector('h1'),box=body.querySelector('.ltx_authors');
+ h1?.matches('.title')&&h1.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
+ if(!h1||!box)return;
+ h1.classList.add('tp-title');box.classList.add('tp-authors');
+ const make=(cls,...kids)=>{const n=document.createElement('div');n.className=cls;n.append(...kids);return n};
+ const creators=[...box.querySelectorAll('.ltx_creator')];
+ if(!creators.length){
+  // Local editions: names on the first line, journal details below.
+  const nodes=[...box.childNodes],cut=nodes.findIndex(n=>n.nodeName==='BR');
+  if(cut>0)box.replaceChildren(make('tp-names',...nodes.slice(0,cut)),make('tp-meta',...nodes.slice(cut+1)));
+  else box.replaceChildren(make('tp-names',...nodes));
+  return;
+ }
+ const trim=n=>{ // Remove the converter's labels and the space around the text.
+  n.querySelectorAll('.ltx_contact_name,.ltx_note_name').forEach(x=>x.remove());
+  while(n.firstChild?.nodeType===3&&!n.firstChild.data.trim())n.firstChild.remove();
+  while(n.lastChild?.nodeType===3&&!n.lastChild.data.trim())n.lastChild.remove();
+  return n;
+ };
+ const text=n=>n.textContent.replace(/\s+/g,' ').trim(),foot=make('tp-foot'),names=make('tp-names'),places=make('tp-places'),mails=make('tp-places');
+ // Papers with labelled affiliations print them under the names. The AMS style prints addresses as notes.
+ const labels=[...box.querySelectorAll('.ltx_contact_name')].map(text);
+ const under=!!box.querySelector('.ltx_role_affiliation')||labels.includes('Email:');
+ for(const n of body.querySelectorAll('.ltx_pubnotes')){
+  for(const note of n.querySelectorAll('.ltx_pubnote')){
+   const label=note.matches('.ltx_role_thanks')?'':note.querySelector('.ltx_note_name')?.textContent.trim()||'';
+   foot.append(make('',...(label?[label+' ']:[]),...trim(note).childNodes));
+  }
+  n.remove();
+ }
+ const found=[],people=creators.map(c=>{
+  const own=[];
+  for(const holder of c.querySelectorAll('.ltx_author_notes_content,.ltx_author_notes:not(:has(.ltx_author_notes_content))'))for(const n of [...holder.childNodes]){
+   if(n.nodeType===3&&!n.data.trim())continue;
+   const el=n.nodeType===3?make('',n.data.trim()):make('',...trim(n).childNodes);
+   if(n.nodeType===1&&n.matches('.ltx_role_email')){own.push([el,'mail']);continue}
+   if(!text(el))continue;
+   const known=under&&found.find(f=>text(f.el)===text(el)),place=known||{el,by:0};
+   if(!known)found.push(place);
+   place.by++;own.push([place,'place']);
+  }
+  return {name:c.querySelector('.ltx_personname'),own};
+ });
+ // Number the affiliations only when authors share them or have several.
+ const pointer=f=>/^ORCID|footnote$/i.test(text(f.el)),places1=found.filter(f=>!pointer(f)),mark1=f=>places1.indexOf(f)+1;
+ const numbered=under&&people.length>1&&places1.length>1&&(found.some(f=>f.by>1)||people.some(p=>p.own.filter(o=>o[1]==='place').length>1));
+ people.forEach((p,i)=>{
+  if(i){
+   const gap=creators[i].previousElementSibling,sep=gap?.matches('.ltx_author_before')?gap.textContent.trim():'';
+   names.append(sep===','||!sep?' ':' '+sep+' ');
+  }
+  const who=document.createElement('span');who.className='tp-name';who.append(...p.name.childNodes);
+  if(who.lastChild?.nodeType===3)who.lastChild.data=who.lastChild.data.trimEnd();
+  if(numbered){const sup=document.createElement('sup');sup.textContent=p.own.filter(o=>o[1]==='place').map(o=>mark1(o[0])).filter(Boolean).sort().join(',');who.append(sup)}
+  const next=creators[i+1]?.previousElementSibling,join=next?.matches('.ltx_author_before')?next.textContent.trim():'';
+  if(i<people.length-1&&(join===','||!join))who.append(',');
+  names.append(who);
+ });
+ if(under){
+  found.forEach(f=>{if(numbered&&mark1(f)){const sup=document.createElement('sup');sup.textContent=mark1(f);f.el.prepend(sup)}places.append(f.el)});
+  for(const p of people)for(const [el,kind] of p.own)if(kind==='mail')mails.append(el);
+ }
+ const dates=[...body.querySelectorAll('.ltx_dates')];
+ for(const d of dates)if(/Date:/.test(d.textContent)){foot.prepend(make('',text(d).replace(/^\((.*)\)$/,'$1')));d.remove()}
+ if(!under){
+  const seen=new Set();
+  for(const p of people)for(const [o,kind] of p.own){
+   const el=kind==='mail'?o:o.el;if(seen.has(el))continue;seen.add(el);
+   if(kind==='mail'){el.prepend('Email address: ');el.className='tp-mail'}else el.className='tp-address';
+   foot.append(el);
+  }
+ }
+ box.replaceChildren(names,...[places,mails].filter(n=>n.childNodes.length));
+ for(const d of dates)if(d.isConnected||body.contains(d)){d.classList.add('tp-date');box.after(d)}
+ if(!foot.childNodes.length)return;
+ let after=body.querySelector('.ltx_abstract')||[...body.querySelectorAll('.ltx_para')].slice(0,2).find(p=>/^Abstract/.test(text(p)))||box;
+ while(after.nextElementSibling?.matches('.ltx_keywords,.ltx_classification'))after=after.nextElementSibling;
+ foot.setAttribute('role','note');after.after(foot);
+}
 const sheet=document.querySelector('#paper');let body=document.querySelector('#transcript');
 if(edition){
  P.source=edition.dataset.source;P.redirect={};P.figures={};
@@ -226,6 +308,7 @@ try {
   }
   body.replaceChildren(...article.childNodes);
  }
+ titlePage(body);
  const notes=P.x, entries=Object.entries(notes), parts=entries.filter(([id])=>/^r\d+-/.test(id));
  const words=s=>new Set(s.toLowerCase().match(/[a-z]{4,}|\d{2,}/g)||[]);
  const overlap=(a,b)=>{let n=0;for(const w of a)if(b.has(w))n++;return n/Math.sqrt(Math.max(1,a.size*b.size))};
