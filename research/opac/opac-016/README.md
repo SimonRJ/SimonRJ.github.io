@@ -28,4 +28,7 @@ Part XVI checkpoint: a proposed all-types argument (AI-assisted, unreviewed) and
 - **Start here:** [project/START-HERE.md](project/START-HERE.md)
 - **Contents:** Lean 4 project (135 modules), notes PDF and TeX, certificate scripts, earlier Parts I–XV, independent review of 17 December 2026
 - **Source:** OPAC016-Lean-Checkpoint-v16, 17 December 2026
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/opac-016](https://github.com/SimonRJ/lean-proofs/tree/main/opac-016) (mirrored here at commit `f73d9e9186be`)
 - **Automatic check:** GitHub Actions workflow `OPAC-016 Lean check` builds the project and checks its axiom report on every push.
+
+A copy of this project is also in SimonRJ/lean-proofs, the shared home of every Lean proof; the copy here stays so this site's own check keeps running.

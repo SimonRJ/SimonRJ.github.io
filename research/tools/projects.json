@@ -4,156 +4,165 @@
   "entry": "project/START-HERE.md",
   "contents": "Lean 4 project (135 modules), notes PDF and TeX, certificate scripts, earlier Parts I–XV, independent review of 17 December 2026",
   "source": "OPAC016-Lean-Checkpoint-v16, 17 December 2026",
-  "check": "GitHub Actions workflow `OPAC-016 Lean check` builds the project and checks its axiom report on every push."
+  "check": "GitHub Actions workflow `OPAC-016 Lean check` builds the project and checks its axiom report on every push.",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-016",
+  "repositoryCommit": "f73d9e9186beb1db4a0c94677968efa099042141",
+  "note": "A copy of this project is also in SimonRJ/lean-proofs, the shared home of every Lean proof; the copy here stays so this site's own check keeps running."
  },
  "OPAC-006": {
   "summary": "Lean 4 formalisation of Klivans and Liscio’s confluence theorem for labelled chip-firing with three-chip moves: with 4k+3 labelled chips at the origin, every legal sequence terminates in the same weakly sorted arrangement, one chip at each of −(k+1), 0, k+1 and two at each other site in [−(k+1), k+1]. The published proof in §3.5 has gaps (Lemma 3.10 is false as printed), so the formalised proof is substantially new.",
   "contents": "Lean 4 project (10 modules, Mathlib v4.37.0), README, axiom check",
   "source": "Written by Muse (Meta), 19 December 2026",
-  "repository": "https://github.com/SimonRJ/opac-006",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-006",
   "check": "Clean `lake build` and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
   "entry": "project/README.md",
-  "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).",
-  "repositoryCommit": "fb12b6c0b5ff9ce67e7dcf395901c20c6aafd374"
+  "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here.",
+  "repositoryCommit": "b6e0e37914d68a9a5e5b372f69b6f418c5eeb71f"
  },
  "OPAC-007": {
   "summary": "Lean 4 formalisation of Klivans and Liscio’s confluence theorem for labelled chip-firing with four-chip moves: with 4m labelled chips at the origin, every legal sequence terminates in the same weakly sorted arrangement, two chips at each site ±1, …, ±m.",
   "contents": "Lean 4 project (5 modules, Mathlib v4.37.0), README, axiom check",
   "source": "Written by Muse (Meta), 18 December 2026",
-  "repository": "https://github.com/SimonRJ/opac-007",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-007",
   "check": "Clean `lake build` and axiom check verified locally 18 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
   "entry": "project/README.md",
-  "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).",
-  "repositoryCommit": "062abfe4a9787ce369047db81447457cc39b1724"
+  "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here.",
+  "repositoryCommit": "d13bf0b28e496b7ef1d2b0435981fffa6b821b10"
  },
  "OPAC-009": {
   "summary": "Lean 4 formalisation of White’s Conjecture 3, Theorem 1.1 of the Anderson manuscript: a product of Schur polynomials of partitions with at most two parts, of fixed total degree, spans an extreme ray of the two-row Schur cone if and only if its factors are nested in White’s sense, allowing repeated parts and repeated factors. The original OPAC question asked for the nested ⇒ extreme direction; the formalised equivalence is stronger.",
   "contents": "Lean 4 project (10 modules, ~6,800 lines, Mathlib v4.37.1), README, axiom check",
   "source": "Written by Muse (Meta), 19 December 2026",
-  "repository": "https://github.com/SimonRJ/opac-009",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-009",
   "check": "Clean `lake build` (6,715 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
   "entry": "project/README.md",
-  "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).",
-  "repositoryCommit": "7b2ee8da7892f501966d08d113f621c01979d199"
+  "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here.",
+  "repositoryCommit": "a567eb66c8bd37bdc0638f8b085c1a39935466af"
  },
  "OPAC-005": {
   "summary": "Lean 4 formalisation of OPAC-005 following Xiong (arXiv:2610.28186, §§2–4): for partitions of 5n+4, the five-core crank polynomial divided by [5]_z = 1+z+z²+z³+z⁴ has coefficientwise nonnegative quotient, both at each fixed BG-rank and unrestricted. The exact integer crank lift cc = 1 + 2(R₀−R₄) + R₁−R₃ is used.",
   "contents": "Lean 4 project (10 modules, ~6,550 lines, Mathlib v4.37.1), README, axiom check",
   "source": "Written by Muse (Meta), 19 December 2026",
-  "repository": "https://github.com/SimonRJ/opac-005",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-005",
   "check": "Clean `lake build` (6,697 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
   "entry": "project/README.md",
-  "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges). A claimed external formalisation (google-deepmind/formal-papers-2026) was audited statically but not built or copied; this development is de novo.",
-  "repositoryCommit": "2fc91c22ba7821fe2e616fc1c1508bf9768b2b5f"
+  "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here. A claimed external formalisation (google-deepmind/formal-papers-2026) was audited statically but not built or copied; this development is de novo.",
+  "repositoryCommit": "77daa703825ec9fd41316283e2bdf7387158e022"
  },
  "OPAC-034": {
   "summary": "Lean 4 formalisation of Ervin and Jackson’s theorem that source and sink cuts suffice for Banff quivers (B = B′). This repository holds the shared Banff development proving both OPAC-034 and OPAC-035.",
   "contents": "Lean 4 project (7 modules, Mathlib v4.37.0), README, axiom check",
   "source": "Written by Muse (Meta), 18 December 2026",
-  "repository": "https://github.com/SimonRJ/opac-034",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-034",
   "check": "Clean `lake build` and axiom check verified locally 18 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
   "entry": "project/README.md",
-  "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the merged main commit of the separate repository.",
-  "repositoryCommit": "75bacfc0d68f1016e3befe335caa3f93c60e9aec"
+  "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here.",
+  "repositoryCommit": "005050e81e061229308f7899e33ba06b01eccafb"
  },
  "OPAC-035": {
   "summary": "Lean 4 formalisation of Ervin and Jackson’s result that every nonempty Banff quiver belongs to class P. Thin repository depending on SimonRJ/opac-034, where the shared proof lives, and re-exporting the OPAC-035 theorem.",
   "contents": "Lean 4 project (one module re-exporting the theorem, Mathlib v4.37.0), README, axiom check",
   "source": "Written by Muse (Meta), 18 December 2026",
-  "repository": "https://github.com/SimonRJ/opac-035",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-035",
   "check": "Clean `lake build` and axiom check verified locally 18 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
   "entry": "project/README.md",
-  "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the merged main commit of the separate repository.",
-  "repositoryCommit": "edc01ddcc0892174b5124c68f05260ed8d0bc3e0"
+  "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here.",
+  "repositoryCommit": "4afb3232ddea7fccff968fbc215c6c070d06d2e3"
  },
  "OPAC-038": {
   "summary": "A disproof by blocks of equal parts (Theorem A), with paper, slides, film and a Lean 4 verification.",
   "entry": "project/README.md",
   "contents": "Paper and LaTeX source, Lean 4 project, verification audit, slides and film",
-  "repository": "https://github.com/SimonRJ/opac-038",
-  "repositoryCommit": "50cb30a5f82f549973915206f002bfe158f2b948",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-038",
+  "repositoryCommit": "0280928e8dd6e94cc49794157d8a4ac0c5061610",
   "website": "https://simonrj.github.io/#opac-038",
-  "note": "The separate repository and the Zenodo record remain the citable release. The lecture site stays at /opac-038/ so its links do not change."
+  "note": "The Zenodo record (and its SimonRJ/opac-038 release) remains the citable release; SimonRJ/lean-proofs now holds the same files with their history. The lecture site stays at /opac-038/ so its links do not change."
  },
  "Stanley-06": {
   "summary": "Lean 4 formalisation of Duval, Goeckner, Klivans and Martin’s counterexample to Stanley’s Partitionability Conjecture: an explicit pure Cohen–Macaulay complex on 16 vertices (42 tetrahedral facets) that is not partitionable.",
   "contents": "Lean 4 project (8 modules, Mathlib v4.37.0), README, axiom check, certificate generation script",
   "source": "Written by Muse (Meta), 19 December 2026",
-  "repository": "https://github.com/SimonRJ/stanley-06",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-06",
   "check": "Clean `lake build` and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
   "entry": "project/README.md",
-  "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).",
-  "repositoryCommit": "245addefe17b3513f9b8f4c6fed18fe58a71ba99"
+  "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here.",
+  "repositoryCommit": "3668b0b5fb33cab150c90831b6d53cb70af9c88e"
  },
  "Stanley-05": {
   "summary": "Lean 4 formalisation of Doolittle and Goeckner’s complex Ω₃: 2-fold acyclic over every commutative ring, with no partition into rank-two Boolean intervals.",
   "entry": "project/README.md",
   "contents": "Lean 4 project (8 modules, Mathlib), README",
   "source": "Written by Claude (Anthropic), 18 December 2026",
-  "check": "GitHub Actions workflow `Stanley-05 Lean check` builds the project and checks its axiom report on every push."
+  "check": "GitHub Actions workflow `Stanley-05 Lean check` builds the project and checks its axiom report on every push.",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-05",
+  "repositoryCommit": "f73d9e9186beb1db4a0c94677968efa099042141",
+  "note": "A copy of this project is also in SimonRJ/lean-proofs, the shared home of every Lean proof; the copy here stays so this site's own check keeps running."
  },
  "Stanley-20": {
   "summary": "Lean 4 formalisation of John Stembridge’s ten-element counterexample to the Neggers–Stanley conjecture (Brändén found the first counterexamples).",
   "entry": "project/README.md",
   "contents": "Lean 4 project (one module, Mathlib), README",
   "source": "Written by Claude (Anthropic), 18 December 2026",
-  "check": "GitHub Actions workflow `Stanley-20 Lean check` builds the project and checks its axiom report on every push."
+  "check": "GitHub Actions workflow `Stanley-20 Lean check` builds the project and checks its axiom report on every push.",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-20",
+  "repositoryCommit": "f73d9e9186beb1db4a0c94677968efa099042141",
+  "note": "A copy of this project is also in SimonRJ/lean-proofs, the shared home of every Lean proof; the copy here stays so this site's own check keeps running."
  },
  "Stanley-22": {
   "summary": "Lean 4 formalisation of two published counterexamples (claw-free graphs with negative Schur coefficients).",
   "entry": "project/README.md",
   "contents": "Illustrated note, Lean 4 project with kernel replay, independent Python check",
-  "repository": "https://github.com/SimonRJ/stanley-22",
-  "repositoryCommit": "94025f8613f30c5daa04eca083f08d3c24c6ae56",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-22",
+  "repositoryCommit": "4866269fe42ac31d645df0ed137d378165d5c8ed",
   "website": "https://simonrj.github.io/#stanley-22",
-  "note": "The separate repository remains the citable release."
+  "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project, with its history."
  },
  "Stanley-24": {
   "summary": "Lean 4 formalisation of Stanley Problem 24 (Haglund–Ono–Wagner monotone column permanent conjecture) and the Brändén–Haglund–Visontai–Wagner multivariate real-stability strengthening: for a real matrix with weakly monotone columns, per(zⱼ + aᵢⱼ) is real stable, and per(xJ + A) splits over ℝ with leading coefficient n!. An independent formalisation exists in Per Alexandersson's RealRooted repository; this development does not reuse that code.",
   "contents": "Lean 4 project (4 modules, ~2,100 lines, Mathlib v4.37.1), README, axiom check",
   "source": "Written by Muse (Meta), 19 December 2026",
-  "repository": "https://github.com/SimonRJ/stanley-24",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-24",
   "check": "Clean `lake build` (7,373 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), no `sorry`/`admit`/`native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
   "entry": "project/README.md",
-  "note": "The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).",
-  "repositoryCommit": "228609ac5c42f94f7a1b25f7ab3ee8b285160a6f"
+  "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here.",
+  "repositoryCommit": "b3f32f37d6d9c642b4768502a5db3cf4b24e6961"
  },
  "OPAC-022": {
   "summary": "Lean 4 formalisation of Lu's Theorem 2.1, the generalized Greene–Kleitman duality theorem: for a poset with bijection h and transitive relation C_P satisfying Lu's (1)–(3), the gains of A'_k and D'_k are conjugate partitions of n, formalised both for reindexed data and in Lu's original generality. The same development proves OPAC-021 (Corollary 7.1).",
   "contents": "Lean 4 project (14 modules, ~8,000 lines, Mathlib v4.37.1), README, axiom check",
   "source": "Written by Muse (Meta), 19 December 2026",
-  "repository": "https://github.com/SimonRJ/opac-022",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-022",
   "check": "Clean `lake build` (6,701 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
   "entry": "project/README.md",
-  "note": "Canonical shared development for OPAC-021/022; the separate repository remains the citable release and the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit (update to the merged commit after that PR merges).",
-  "repositoryCommit": "1e3379ac259246e0e075786c3b837fd63552f733"
+  "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here. This folder holds the shared development for OPAC-021 and OPAC-022.",
+  "repositoryCommit": "4f0fd9c6ea8c2c3e400029bfc7c5476b9de7682e"
  },
  "OPAC-021": {
   "summary": "Lean 4 formalisation of Lu's Corollary 7.1, the localized Greene theorem: for a permutation, the gains of A* (ascent scores of disjoint subsequences) and D* (longest descending subsequences in consecutive blocks) are conjugate partitions. Thin re-export of the shared development in SimonRJ/opac-022.",
   "contents": "Thin Lean 4 project depending on SimonRJ/opac-022 (Mathlib v4.37.1), README, axiom check",
   "source": "Written by Muse (Meta), 19 December 2026",
-  "repository": "https://github.com/SimonRJ/opac-021",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-021",
   "check": "Clean `lake build` (6,701 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).",
   "entry": "project/README.md",
-  "note": "Thin repository depending on SimonRJ/opac-022; the separate repository remains the citable release and the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit (update to the merged commit after that PR merges).",
-  "repositoryCommit": "2ee8b6c099ebc97bfb0616c98d8c0d60bf889ad6"
+  "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here. It depends on the opac-022 folder of SimonRJ/lean-proofs.",
+  "repositoryCommit": "f2cf463a8fad86a18f855c35e8c39d1f28fbc46b"
  },
  "Other-01": {
   "summary": "Lean 4 verification of Watts’s paper: Gupta’s slowest-chain conjecture and the exact diameter (r/12)(3s² + r² − 4 + 3ε) of the m × n Miura-ori flip graph, in Gupta’s height-function model. Gupta’s distance formula and the isoperimetric bound are proved too, so no outside result is assumed; the link from crease patterns to height functions is not formalised.",
   "contents": "Lean 4 project (10 modules, about 2,100 lines, Lean 4.19.0 and Mathlib v4.19.0), README, axiom check, checksums",
   "source": "Written with AI assistance, 20 December 2026",
-  "repository": "https://github.com/SimonRJ/other-01",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/other-01",
   "check": "Clean `lake build` and axiom check run 20 December 2026: no `sorry` or `admit`, and the main theorems depend only on propext, Classical.choice and Quot.sound.",
   "website": "https://simonrj.github.io/#other-01",
-  "repositoryCommit": "a864dc7"
+  "repositoryCommit": "0dcf58c69d06247850cf970b2a7949b0c70f4c34"
  },
  "Other-02": {
   "summary": "Conditional Lean 4 verification of Watts’s paper on the degree-eight case of Gupta’s degree bound. The paper’s argument (Lemmas 5.1 and 7.2, Propositions 6.1 and 7.1, Theorem 1.1) is proved from two named premises: Gupta’s quoted results with the paper’s Theorem 3.1 (GuptaInputs), and the computed Tables 1 and 2 (TransferTables). Those premises are stated but not proved.",
   "contents": "Lean 4 project (3 modules, about 950 lines, Lean 4.19.0 and Mathlib v4.19.0), README, axiom check, checksums",
   "source": "Written with AI assistance, 20 December 2026",
-  "repository": "https://github.com/SimonRJ/other-02",
+  "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/other-02",
   "check": "Clean `lake build` and axiom check run 20 December 2026: no `sorry` or `admit`, and the main theorems depend only on propext, Classical.choice and Quot.sound.",
   "website": "https://simonrj.github.io/#other-02",
-  "repositoryCommit": "97ed536"
+  "repositoryCommit": "07dc761e02dd586876ee902638ff974abf2f2664"
  }
 }

@@ -85,8 +85,8 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 
 | Problem | Question | Subject | Status | Lean 4 | Work |
 | --- | --- | --- | --- | --- | --- |
-| [Other-01](other/other-01/) | How far apart can two Miura-ori folds be? | Origami & flip graphs | Solved | Published Lean formalisation | [Separate repository](https://github.com/SimonRJ/other-01) |
-| [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Published conditional Lean formalisation | [Separate repository](https://github.com/SimonRJ/other-02) |
+| [Other-01](other/other-01/) | How far apart can two Miura-ori folds be? | Origami & flip graphs | Solved | Published Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-01) |
+| [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Published conditional Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-02) |
 
 ## Folder layout
 
@@ -109,7 +109,7 @@ Each problem folder contains:
 - `README.md`: a card generated from the register, with the status, the sources and links to the problem page, film and original question. Don't edit it by hand.
 - `project/` (when work exists): the working project. Inside it, keep one entry file (`README.md` or `START-HERE.md`) and, for new work, use `notes/` for the written argument, `lean/` for the Lean 4 project, `scripts/` for computations and `logs/` for their outputs.
 
-Projects mirrored from a separate release repository (OPAC-038 and Stanley-22) are copied unchanged, so their `SHA256SUMS` files still verify. The separate repositories and the Zenodo record remain the citable releases.
+Projects mirrored from a release repository (OPAC-038 and Stanley-22) are copied unchanged, so their `SHA256SUMS` files still verify. Every Lean project now lives in [SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs), one folder per problem; the Zenodo record remains the citable release of OPAC-038.
 
 ## Status labels
 

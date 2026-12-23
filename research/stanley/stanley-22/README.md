@@ -15,7 +15,7 @@
 | Introduction | [Problem page](https://simonrj.github.io/#stanley-22) · [Film](https://simonrj.github.io/problems/videos/stanley-22-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=25) |
 | Field guide | October 2026, page 67 (assessment: Resolved negatively) |
-| Proof repository | [github.com/SimonRJ/stanley-22](https://github.com/SimonRJ/stanley-22) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/stanley-22](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-22) |
 
 ## Status
 
@@ -29,7 +29,7 @@ Lean 4 formalisation of two published counterexamples (claw-free graphs with neg
 
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Illustrated note, Lean 4 project with kernel replay, independent Python check
-- **Separate repository:** [github.com/SimonRJ/stanley-22](https://github.com/SimonRJ/stanley-22) (mirrored here at commit `94025f8613f3`)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/stanley-22](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-22) (mirrored here at commit `4866269fe42a`)
 - **Website materials:** [Stanley-22 on the website](https://simonrj.github.io/#stanley-22)
 
-The separate repository remains the citable release.
+SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project, with its history.

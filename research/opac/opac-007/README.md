@@ -15,13 +15,13 @@
 | Introduction | [Problem page](https://simonrj.github.io/#opac-007) · [Film](https://simonrj.github.io/problems/videos/opac-007-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/08/sorting-via-chip-firing/) |
 | Field guide | October 2026, page 13 (assessment: Solved) |
-| Proof repository | [github.com/SimonRJ/opac-007](https://github.com/SimonRJ/opac-007) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/opac-007](https://github.com/SimonRJ/lean-proofs/tree/main/opac-007) |
 
 ## Status
 
 Klivans and Liscio proved that four-chip moves give a unique weakly sorted arrangement whenever the number of chips is divisible by four.
 
-Sources: [doi:10.1016/j.jcta.2021.105542](https://doi.org/10.1016/j.jcta.2021.105542) · [arXiv 2006.12324](https://arxiv.org/abs/2006.12324) · [github.com/SimonRJ/opac-007](https://github.com/SimonRJ/opac-007)
+Sources: [doi:10.1016/j.jcta.2021.105542](https://doi.org/10.1016/j.jcta.2021.105542) · [arXiv 2006.12324](https://arxiv.org/abs/2006.12324) · [github.com/SimonRJ/lean-proofs/tree/main/opac-007](https://github.com/SimonRJ/lean-proofs/tree/main/opac-007)
 
 ## Work in this folder
 
@@ -30,7 +30,7 @@ Lean 4 formalisation of Klivans and Liscio’s confluence theorem for labelled c
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Lean 4 project (5 modules, Mathlib v4.37.0), README, axiom check
 - **Source:** Written by Muse (Meta), 18 December 2026
-- **Separate repository:** [github.com/SimonRJ/opac-007](https://github.com/SimonRJ/opac-007) (mirrored here at commit `062abfe4a978`)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/opac-007](https://github.com/SimonRJ/lean-proofs/tree/main/opac-007) (mirrored here at commit `d13bf0b28e49`)
 - **Automatic check:** Clean `lake build` and axiom check verified locally 18 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
 
-The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).
+SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here.

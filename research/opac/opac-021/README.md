@@ -15,13 +15,13 @@
 | Introduction | [Problem page](https://simonrj.github.io/#opac-021) · [Film](https://simonrj.github.io/problems/videos/opac-021-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/) |
 | Field guide | October 2026, page 27 (assessment: Essentially resolved) |
-| Proof repository | [github.com/SimonRJ/opac-021](https://github.com/SimonRJ/opac-021) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/opac-021](https://github.com/SimonRJ/lean-proofs/tree/main/opac-021) |
 
 ## Status
 
 Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system. The solution is currently preprint/manuscript only, not journal-published.
 
-Sources: [arXiv 2101.11078](https://arxiv.org/pdf/2101.11078#page=17) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/) · [github.com/SimonRJ/opac-021](https://github.com/SimonRJ/opac-021)
+Sources: [arXiv 2101.11078](https://arxiv.org/pdf/2101.11078#page=17) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/) · [github.com/SimonRJ/lean-proofs/tree/main/opac-021](https://github.com/SimonRJ/lean-proofs/tree/main/opac-021)
 
 ## Work in this folder
 
@@ -30,7 +30,7 @@ Lean 4 formalisation of Lu's Corollary 7.1, the localized Greene theorem: for a 
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Thin Lean 4 project depending on SimonRJ/opac-022 (Mathlib v4.37.1), README, axiom check
 - **Source:** Written by Muse (Meta), 19 December 2026
-- **Separate repository:** [github.com/SimonRJ/opac-021](https://github.com/SimonRJ/opac-021) (mirrored here at commit `2ee8b6c099eb`)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/opac-021](https://github.com/SimonRJ/lean-proofs/tree/main/opac-021) (mirrored here at commit `f2cf463a8fad`)
 - **Automatic check:** Clean `lake build` (6,701 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
 
-Thin repository depending on SimonRJ/opac-022; the separate repository remains the citable release and the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit (update to the merged commit after that PR merges).
+SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here. It depends on the opac-022 folder of SimonRJ/lean-proofs.

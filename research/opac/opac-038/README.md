@@ -16,14 +16,14 @@
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/) |
 | Field guide | October 2026, page 44 (assessment: Partial progress) |
 | Preprint | [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) |
-| Proof repository | [github.com/SimonRJ/opac-038](https://github.com/SimonRJ/opac-038) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/opac-038](https://github.com/SimonRJ/lean-proofs/tree/main/opac-038) |
 | Narrated lecture | [Lecture](https://simonrj.github.io/opac-038/lecture.html) |
 
 ## Status
 
 Simon Watts’s December 2026 preprint gives a row with more negative entries than the sign row in every sufficiently large degree. Theorem A concerns the comparison with sign. The exact maximum remains open.
 
-Sources: [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) · [github.com/SimonRJ/opac-038](https://github.com/SimonRJ/opac-038) · [mathoverflow.net](https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries)
+Sources: [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) · [github.com/SimonRJ/lean-proofs/tree/main/opac-038](https://github.com/SimonRJ/lean-proofs/tree/main/opac-038) · [mathoverflow.net](https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries)
 
 ## Work in this folder
 
@@ -31,7 +31,7 @@ A disproof by blocks of equal parts (Theorem A), with paper, slides, film and a 
 
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Paper and LaTeX source, Lean 4 project, verification audit, slides and film
-- **Separate repository:** [github.com/SimonRJ/opac-038](https://github.com/SimonRJ/opac-038) (mirrored here at commit `50cb30a5f82f`)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/opac-038](https://github.com/SimonRJ/lean-proofs/tree/main/opac-038) (mirrored here at commit `0280928e8dd6`)
 - **Website materials:** [OPAC-038 on the website](https://simonrj.github.io/#opac-038)
 
-The separate repository and the Zenodo record remain the citable release. The lecture site stays at /opac-038/ so its links do not change.
+The Zenodo record (and its SimonRJ/opac-038 release) remains the citable release; SimonRJ/lean-proofs now holds the same files with their history. The lecture site stays at /opac-038/ so its links do not change.

@@ -13,7 +13,7 @@
 | Introduction | [Problem page](https://simonrj.github.io/#other-02) · [Film](https://simonrj.github.io/problems/videos/other-02-problem.mp4) |
 | Original question | [arXiv 2607.05567](https://arxiv.org/abs/2607.05567) |
 | Preprint | [doi:10.5281/zenodo.22073084](https://doi.org/10.5281/zenodo.22073084) |
-| Proof repository | [github.com/SimonRJ/other-02](https://github.com/SimonRJ/other-02) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/other-02](https://github.com/SimonRJ/lean-proofs/tree/main/other-02) |
 
 ## Status
 
@@ -27,6 +27,6 @@ Conditional Lean 4 verification of Watts’s paper on the degree-eight case of G
 
 - **Contents:** Lean 4 project (3 modules, about 950 lines, Lean 4.19.0 and Mathlib v4.19.0), README, axiom check, checksums
 - **Source:** Written with AI assistance, 20 December 2026
-- **Separate repository:** [github.com/SimonRJ/other-02](https://github.com/SimonRJ/other-02)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/other-02](https://github.com/SimonRJ/lean-proofs/tree/main/other-02)
 - **Website materials:** [https://simonrj.github.io/#other-02](https://simonrj.github.io/#other-02)
 - **Automatic check:** Clean `lake build` and axiom check run 20 December 2026: no `sorry` or `admit`, and the main theorems depend only on propext, Classical.choice and Quot.sound.

@@ -347,7 +347,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/opac-005"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-005"
 }
 ],
 "kind": "lean"
@@ -451,7 +451,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/opac-006"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-006"
 }
 ],
 "kind": "lean"
@@ -553,7 +553,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/opac-007"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-007"
 }
 ],
 "kind": "lean"
@@ -744,7 +744,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/opac-009"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-009"
 }
 ],
 "kind": "lean"
@@ -1202,7 +1202,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/opac/opac-016"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-016"
 }
 ],
 "kind": "lean"
@@ -1509,7 +1509,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/opac-021"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-021"
 }
 ],
 "kind": "lean"
@@ -1614,7 +1614,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/opac-022"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-022"
 }
 ],
 "kind": "lean"
@@ -2337,7 +2337,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/opac-034"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-034"
 }
 ],
 "kind": "lean"
@@ -2441,7 +2441,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/opac-035"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-035"
 }
 ],
 "kind": "lean"
@@ -2680,7 +2680,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/opac-038"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-038"
 }
 ],
 "kind": "lean"
@@ -3073,7 +3073,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-05/project"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-05"
 }
 ],
 "kind": "lean"
@@ -3175,7 +3175,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/stanley-06"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-06"
 }
 ],
 "kind": "lean"
@@ -4183,7 +4183,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-20/project"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-20"
 }
 ],
 "kind": "lean"
@@ -4376,7 +4376,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/stanley-22"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-22"
 }
 ],
 "kind": "lean"
@@ -4583,7 +4583,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/stanley-24"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-24"
 }
 ],
 "kind": "lean"
@@ -4775,7 +4775,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/other-01"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-01"
 }
 ],
 "kind": "lean"
@@ -4886,7 +4886,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/other-02"
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-02"
 }
 ],
 "kind": "lean"

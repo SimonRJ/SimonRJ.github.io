@@ -15,7 +15,7 @@
 | Introduction | [Problem page](https://simonrj.github.io/#stanley-05) · [Film](https://simonrj.github.io/problems/videos/stanley-05-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=6) |
 | Field guide | October 2026, page 50 (assessment: Resolved negatively) |
-| Proof repository | [github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-05/project](https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-05/project) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/stanley-05](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-05) |
 
 ## Status
 
@@ -30,4 +30,7 @@ Lean 4 formalisation of Doolittle and Goeckner’s complex Ω₃: 2-fold acyclic
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Lean 4 project (8 modules, Mathlib), README
 - **Source:** Written by Claude (Anthropic), 18 December 2026
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/stanley-05](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-05) (mirrored here at commit `f73d9e9186be`)
 - **Automatic check:** GitHub Actions workflow `Stanley-05 Lean check` builds the project and checks its axiom report on every push.
+
+A copy of this project is also in SimonRJ/lean-proofs, the shared home of every Lean proof; the copy here stays so this site's own check keeps running.

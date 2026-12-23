@@ -5,6 +5,7 @@ Usage: python3 research/tools/build_lean_viewer.py CLONES
 
 CLONES is a folder holding a git clone of every repository named in
 research/tools/lean_projects.json (folder name = its "clone" field).
+Most projects are folders of SimonRJ/lean-proofs ("folder" field).
 For each project this script:
 
 * copies every .lean file, plus the README and build files, exactly as
@@ -139,17 +140,25 @@ def main(clones):
             e['repoUrl'] = 'https://github.com/SimonRJ/SimonRJ.github.io/tree/main/' + p['local']
         else:
             clone = os.path.join(clones, p['clone'])
-            commit = git(clone, 'rev-parse', 'HEAD')
             root = os.path.join(clone, p.get('root', ''))
-            e['repoUrl'] = 'https://github.com/' + p['repo']
-            sub = (p['root'] + '/') if p.get('root') else ''
+            if p.get('folder'):
+                # One folder of a shared repository such as SimonRJ/lean-proofs:
+                # use the last commit that changed this folder, so its zip and
+                # links stay the same when other folders change.
+                commit = git(clone, 'log', '-1', '--format=%H', '--', p['folder'])
+                repo_root = os.path.join(clone, p['folder'])
+                e['repoUrl'] = 'https://github.com/' + p['repo'] + '/tree/main/' + p['folder']
+            else:
+                commit = git(clone, 'rev-parse', 'HEAD')
+                repo_root = clone
+                e['repoUrl'] = 'https://github.com/' + p['repo']
+                e['archive'] = 'https://github.com/' + p['repo'] + '/archive/' + commit + '.zip'
             e['browse'] = 'https://github.com/' + p['repo'] + '/tree/' + commit + ('/' + p['root'] if p.get('root') else '')
-            e['archive'] = 'https://github.com/' + p['repo'] + '/archive/' + commit + '.zip'
             if p.get('copy', True):
                 dest = os.path.join(SITE, 'lean', 'src', slug)
                 if os.path.isdir(dest):
                     shutil.rmtree(dest)
-                for rel, src in project_files(root, clone):
+                for rel, src in project_files(root, repo_root):
                     os.makedirs(os.path.dirname(os.path.join(dest, rel)), exist_ok=True)
                     shutil.copyfile(src, os.path.join(dest, rel))
                 e['base'] = 'src/' + slug + '/'
@@ -191,8 +200,15 @@ def main(clones):
                 os.remove(os.path.join(zips_dir, old))
         if p.get('copy', True):
             with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
-                for rel, src in project_files(root, clone if 'local' not in p else root):
+                for rel, src in project_files(root, repo_root if 'local' not in p else root):
                     z.write(src, slug + '/' + rel)
+                # A project that imports a sibling folder (opac-021 -> ../opac-022)
+                # gets that folder in the same zip, so it builds after unzipping.
+                dep = next((d for d in cfg['projects'] if d['id'] == p.get('dependsOn')), None)
+                if dep and p.get('folder') and dep.get('folder'):
+                    droot = os.path.join(clones, dep['clone'], dep.get('root', ''))
+                    for rel, src in project_files(droot, os.path.join(clones, dep['clone'], dep['folder'])):
+                        z.write(src, dep['id'].lower() + '/' + rel)
             e['zip'] = 'zips/' + zname
             e['zipBytes'] = os.path.getsize(zpath)
         out.append(e)

@@ -13,7 +13,7 @@
 | Introduction | [Problem page](https://simonrj.github.io/#other-01) · [Film](https://simonrj.github.io/problems/videos/other-01-problem.mp4) |
 | Original question | [arXiv 2606.22614](https://arxiv.org/abs/2606.22614) |
 | Preprint | [doi:10.5281/zenodo.22019186](https://doi.org/10.5281/zenodo.22019186) |
-| Proof repository | [github.com/SimonRJ/other-01](https://github.com/SimonRJ/other-01) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/other-01](https://github.com/SimonRJ/lean-proofs/tree/main/other-01) |
 
 ## Status
 
@@ -27,6 +27,6 @@ Lean 4 verification of Watts’s paper: Gupta’s slowest-chain conjecture and t
 
 - **Contents:** Lean 4 project (10 modules, about 2,100 lines, Lean 4.19.0 and Mathlib v4.19.0), README, axiom check, checksums
 - **Source:** Written with AI assistance, 20 December 2026
-- **Separate repository:** [github.com/SimonRJ/other-01](https://github.com/SimonRJ/other-01)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/other-01](https://github.com/SimonRJ/lean-proofs/tree/main/other-01)
 - **Website materials:** [https://simonrj.github.io/#other-01](https://simonrj.github.io/#other-01)
 - **Automatic check:** Clean `lake build` and axiom check run 20 December 2026: no `sorry` or `admit`, and the main theorems depend only on propext, Classical.choice and Quot.sound.

@@ -15,13 +15,13 @@
 | Introduction | [Problem page](https://simonrj.github.io/#stanley-06) · [Film](https://simonrj.github.io/problems/videos/stanley-06-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=7) |
 | Field guide | October 2026, page 51 (assessment: Resolved negatively) |
-| Proof repository | [github.com/SimonRJ/stanley-06](https://github.com/SimonRJ/stanley-06) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/stanley-06](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-06) |
 
 ## Status
 
 Duval, Goeckner, Klivans and Martin constructed a Cohen–Macaulay complex for which no such partition exists.
 
-Sources: [arXiv 1504.04279](https://arxiv.org/abs/1504.04279) · [github.com/SimonRJ/stanley-06](https://github.com/SimonRJ/stanley-06)
+Sources: [arXiv 1504.04279](https://arxiv.org/abs/1504.04279) · [github.com/SimonRJ/lean-proofs/tree/main/stanley-06](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-06)
 
 ## Work in this folder
 
@@ -30,7 +30,7 @@ Lean 4 formalisation of Duval, Goeckner, Klivans and Martin’s counterexample t
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Lean 4 project (8 modules, Mathlib v4.37.0), README, axiom check, certificate generation script
 - **Source:** Written by Muse (Meta), 19 December 2026
-- **Separate repository:** [github.com/SimonRJ/stanley-06](https://github.com/SimonRJ/stanley-06) (mirrored here at commit `245addefe17b`)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/stanley-06](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-06) (mirrored here at commit `3668b0b5fb33`)
 - **Automatic check:** Clean `lake build` and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
 
-The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).
+SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here.

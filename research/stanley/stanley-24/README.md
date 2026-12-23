@@ -15,13 +15,13 @@
 | Introduction | [Problem page](https://simonrj.github.io/#stanley-24) · [Film](https://simonrj.github.io/problems/videos/stanley-24-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=26) |
 | Field guide | October 2026, page 69 (assessment: Solved) |
-| Proof repository | [github.com/SimonRJ/stanley-24](https://github.com/SimonRJ/stanley-24) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/stanley-24](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-24) |
 
 ## Status
 
 Brändén, Haglund, Visontai and Wagner proved the real-rootedness claim for monotone columns. Reversing the rows interchanges increasing and decreasing columns without changing the permanent.
 
-Sources: [arXiv 1010.2565](https://arxiv.org/abs/1010.2565) · [github.com/SimonRJ/stanley-24](https://github.com/SimonRJ/stanley-24)
+Sources: [arXiv 1010.2565](https://arxiv.org/abs/1010.2565) · [github.com/SimonRJ/lean-proofs/tree/main/stanley-24](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-24)
 
 ## Work in this folder
 
@@ -30,7 +30,7 @@ Lean 4 formalisation of Stanley Problem 24 (Haglund–Ono–Wagner monotone colu
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Lean 4 project (4 modules, ~2,100 lines, Mathlib v4.37.1), README, axiom check
 - **Source:** Written by Muse (Meta), 19 December 2026
-- **Separate repository:** [github.com/SimonRJ/stanley-24](https://github.com/SimonRJ/stanley-24) (mirrored here at commit `228609ac5c42`)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/stanley-24](https://github.com/SimonRJ/lean-proofs/tree/main/stanley-24) (mirrored here at commit `b3f32f37d6d9`)
 - **Automatic check:** Clean `lake build` (7,373 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), no `sorry`/`admit`/`native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
 
-The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).
+SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here.

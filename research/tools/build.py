@@ -121,7 +121,7 @@ def card(row, project):
         if project.get("repository"):
             commit = project.get("repositoryCommit", "")
             mirrored = " (mirrored here at commit `" + commit[:12] + "`)" if has_project and commit else ""
-            lines.append(f"- **Separate repository:** {link(project['repository'].replace('https://', ''), project['repository'])}{mirrored}")
+            lines.append(f"- **Lean repository:** {link(project['repository'].replace('https://', ''), project['repository'])}{mirrored}")
         if project.get("website"):
             lines.append(f"- **Website materials:** [{project['website'].lstrip('./')}]({project['website']})")
         if project.get("check"):
@@ -201,9 +201,10 @@ def main():
              "- `project/` (when work exists): the working project. Inside it, keep one entry file "
              "(`README.md` or `START-HERE.md`) and, for new work, use `notes/` for the written argument, "
              "`lean/` for the Lean 4 project, `scripts/` for computations and `logs/` for their outputs.", "",
-             "Projects mirrored from a separate release repository (OPAC-038 and Stanley-22) are copied "
-             "unchanged, so their `SHA256SUMS` files still verify. The separate repositories and the Zenodo record "
-             "remain the citable releases.", "",
+             "Projects mirrored from a release repository (OPAC-038 and Stanley-22) are copied "
+             "unchanged, so their `SHA256SUMS` files still verify. Every Lean project now lives in "
+             "[SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs), one folder per problem; the Zenodo "
+             "record remains the citable release of OPAC-038.", "",
              "## Status labels", "",
              "The mathematical status and the Lean column come from the register and describe the question as "
              "phrased on each page. A proposed or announced proof is labelled separately and is not counted "

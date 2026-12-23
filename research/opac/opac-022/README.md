@@ -15,13 +15,13 @@
 | Introduction | [Problem page](https://simonrj.github.io/#opac-022) · [Film](https://simonrj.github.io/problems/videos/opac-022-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/) |
 | Field guide | October 2026, page 28 (assessment: Essentially resolved) |
-| Proof repository | [github.com/SimonRJ/opac-022](https://github.com/SimonRJ/opac-022) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/opac-022](https://github.com/SimonRJ/lean-proofs/tree/main/opac-022) |
 
 ## Status
 
 Frank Lu’s Theorem 2.1 defines a common generalisation for partially ordered sets with extra ordering data. It recovers both the permutation scores and classical Greene–Kleitman duality. The solution is currently preprint/manuscript only, not journal-published.
 
-Sources: [arXiv 2101.11078](https://arxiv.org/abs/2101.11078) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/) · [github.com/SimonRJ/opac-022](https://github.com/SimonRJ/opac-022)
+Sources: [arXiv 2101.11078](https://arxiv.org/abs/2101.11078) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/) · [github.com/SimonRJ/lean-proofs/tree/main/opac-022](https://github.com/SimonRJ/lean-proofs/tree/main/opac-022)
 
 ## Work in this folder
 
@@ -30,7 +30,7 @@ Lean 4 formalisation of Lu's Theorem 2.1, the generalized Greene–Kleitman dual
 - **Start here:** [project/README.md](project/README.md)
 - **Contents:** Lean 4 project (14 modules, ~8,000 lines, Mathlib v4.37.1), README, axiom check
 - **Source:** Written by Muse (Meta), 19 December 2026
-- **Separate repository:** [github.com/SimonRJ/opac-022](https://github.com/SimonRJ/opac-022) (mirrored here at commit `1e3379ac2592`)
+- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/opac-022](https://github.com/SimonRJ/lean-proofs/tree/main/opac-022) (mirrored here at commit `4f0fd9c6ea8c`)
 - **Automatic check:** Clean `lake build` (6,701 jobs) and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.1), with no `sorry`, `admit` or `native_decide`; CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
 
-Canonical shared development for OPAC-021/022; the separate repository remains the citable release and the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit (update to the merged commit after that PR merges).
+SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here. This folder holds the shared development for OPAC-021 and OPAC-022.
