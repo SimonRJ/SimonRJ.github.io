@@ -114,6 +114,9 @@ def main():
         shared = pid == 'Other-04'
         coverage = "conditional" if shared else project["status"] if project else "external" if linked else "none"
         lean = next((s for s in slots if s["kind"] == "lean"), None)
+        if project and project.get("archiveOnly") and not lean:
+            lean=slot("lean",dict(title=project["headline"].split("/")[-1],meta=project["lead"],badge="External Lean",href="lean/#"+project["slug"]),{})
+            slots.insert(0,lean)
         if bool(lean) != (coverage != "none"):
             raise SystemExit(pid+" has conflicting Lean records")
         if project and coverage=="external" and project.get("headline"):

@@ -11,6 +11,11 @@
   CAT.filter(p=>p.status==='external' && p.headline).forEach(p=>{
     const tour=TOURS[p.slug] ||= {};
     tour.lead ||= esc(p.lead || '');
+    if(p.archiveOnly) tour.notes={
+      admissible_count:{title:'From a count to a coefficient',text:'The rule counts passing words. The equality places that natural number in the integers and identifies it with the coefficient defined independently by divided differences.'},
+      admissible_product:{title:'Working in one rank',text:'The hypotheses bound the support of each input. Once the common rank is large enough, the counting formula expands the product in that ring.'},
+      incidence_rank:{title:'Why a binary matrix works',text:'Each row or column represents a placement choice. The proof uses the rank over the two-element field as an integer, retaining the whole coefficient, including even values.'}
+    };
     const m=p.mains[0];
     if(m){
       tour.start=m.name;
@@ -237,6 +242,12 @@
   function checkSection(p) {
     var s = el('section', { class: 'lp-sec', id: 'check' });
     s.appendChild(el('h2', { text: 'Reproduce the checks' }));
+    if (p.archiveOnly) {
+      s.appendChild(para('Thomas Lam’s archive includes the build instructions, Audit.lean and verification.txt. Compare the SHA-256 digest before reproducing the checks.'));
+      s.appendChild(ghLink(p.archive,'Download the university archive','lp-btn'));
+      s.appendChild(pre('SHA-256 '+p.commit));
+      return s;
+    }
     if (p.status === 'external') {
       s.appendChild(para('Use the upstream repository for the complete source, dependencies and build instructions. ' + 'This page links to the exact version the site refers to.'));
       s.appendChild(el('div', { class: 'btns' }, [ghLink(p.browse, 'This exact version on GitHub', 'lp-btn'), ghLink(p.archive, 'Download it as a zip from GitHub', 'lp-btn alt')]));

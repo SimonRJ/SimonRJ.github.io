@@ -2118,5 +2118,57 @@ window.LEAN_CATALOG = [
 "fileCount": 126,
 "lineCount": 15708,
 "bundle": true
+},
+{
+"id": "Stanley-11",
+"title": "Schubert structure constants",
+"status": "external",
+"slug": "stanley-11",
+"repo": "Thomas Lam · University of Michigan",
+"commit": "64c7ecc9a4569fb4ec43514652fd3178e8bede2865ea5cc7f90cf6b07c20bec0",
+"problemStatus": "Solved",
+"repoUrl": "https://websites.umich.edu/~tfylam/SchubertLean.zip",
+"toolchain": "leanprover/lean4:v4.7.0-rc2",
+"mathlib": "",
+"lead": "Thomas Lam’s inversion rule computes the coefficient of each Schubert polynomial in a product. The proof pads both inputs with fixed points to work in one common rank.",
+"headline": "Schubert/Product.lean",
+"base": "",
+"browse": "https://websites.umich.edu/~tfylam/SchubertLean.zip",
+"archive": "https://websites.umich.edu/~tfylam/SchubertLean.zip",
+"archiveOnly": true,
+"bundle": true,
+"mains": [
+{
+"name": "schubert_product",
+"line": 63,
+"file": "Schubert/Product.lean"
+},
+{
+"name": "admissible_product",
+"line": 55,
+"file": "Schubert/Product.lean"
+},
+{
+"name": "admissible_count",
+"line": 40,
+"file": "Schubert/Product.lean"
+},
+{
+"name": "incidence_rank",
+"line": 46,
+"file": "Schubert/Product.lean"
+}
+],
+"flagged": [],
+"scan": {
+"sorry": 0,
+"admit": 0,
+"axiom": 0,
+"native_decide": 0,
+"theorems": 713,
+"defs": 244
+},
+"fileCount": 93,
+"lineCount": 11734
 }
 ];

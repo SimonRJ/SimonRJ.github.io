@@ -81,51 +81,16 @@ class Document(HTMLParser):
             self.text += " " + data
 
 
-def check_original(slug, guide, html, config, ids):
-    """Check the connection between the PDF, its hit areas and the sidebar."""
-    layout = json.loads((ROOT/'problems/coordinates'/(slug+'.json')).read_text(encoding='utf-8'))
-    check(config.get('original') == layout, slug + ': stale or missing page coordinates')
-    check(re.fullmatch('[0-9a-f]{64}', layout['digest']), slug + ': invalid edition fingerprint')
-    source = config.get('sourceURL', '')
-    if source.startswith('../assets/papers/originals/'):
-        pdf = ROOT / 'read' / source
-        check(pdf.is_file() and sha256(pdf.read_bytes()).hexdigest() == layout['digest'],
-              slug + ': local PDF missing or different from annotated edition')
+def check_native(slug, guide, html, config):
+    check('id="transcript"' in html and 'papers/native.js?' in html, slug + ': native reader missing')
+    check(not any(k in html for k in ['papers/original.js', 'class="leaf"', '<iframe', 'pdfjs/']),
+          slug + ': PDF overlay in reader')
+    if guide['edition'].startswith('arXiv '):
+        check(config['source']=='https://arxiv.org/html/'+guide['edition'].split()[1],
+              slug + ': unexpected arXiv edition')
     else:
-        check(source == guide['pdf'], slug + ': viewer and cited PDF differ')
-    check('papers/original.js?' in html and (ROOT/'assets/papers/original.js').is_file(),
-          slug + ': missing paper interactions')
-    paper = html.split('<article class="sheet" id="paper"',1)[-1].split('</article>',1)[0]
-    pages = layout['pages']
-    check(len(pages) == guide['pages'] == paper.count('class="source-media"'),
-          slug + ': incorrect number of PDF pages')
-    check([int(n) for n in re.findall(r' data-page="(\d+)"', paper)] == list(range(1,len(pages)+1)),
-          slug + ': PDF pages missing or out of order')
-    check(ids == ['front'] + [key for pg in pages for key,_ in pg['regions']],
-          slug + ': paper and annotation order differ')
-    check('class="passage"' not in paper and 'data-plate=' not in paper and 'class="p-detail"' not in paper,
-          slug + ': commentary belongs in the sidebar')
-    sheets = re.findall(r'<section class="leaf"[^>]*>(.*?)</section>', paper, re.S)
-    check(len(sheets) == len(pages), slug + ': missing original sheet')
-    for n, (pg, sheet) in enumerate(zip(pages, sheets), 1):
-        location = f'{slug} page {n}'
-        check(re.findall(r' data-r="([^"]+)"', sheet) == [key for key,_ in pg['regions']],
-              location + ': incorrect annotation targets')
-        check(0 <= pg['pad'] < .5 and pg['w'] > 0 and pg['h'] > 0, location + ': invalid page size')
-        check(pg['regions'] and pg['regions'][0][0] == config['pages'].get(str(n)),
-              location + ': page navigation does not start at its first annotation')
-        for key, boxes in pg['regions']:
-            check(config['x'].get(key, {}).get('page') == n, location + ': misplaced ' + key)
-        # A direct hit on a diagram takes priority, then the first matching line
-        # wins. Every passage must have a selectable point on the original.
-        targets = [*pg.get('figures', {}).items(), *pg['regions']]
-        def hit(x, y):
-            return next((key for key, boxes in targets for l,t,r,b in boxes if l <= x <= r and t <= y <= b), None)
-        for key, boxes in targets:
-            check(key in config['x'] and boxes and all(0 <= x < r <= pg['w'] and 0 <= y < b <= pg['h']
-                  for x,y,r,b in boxes), location + ': invalid highlight for ' + key)
-            check(any(hit((l+r)/2, (t+b)/2) == key for l,t,r,b in boxes),
-                  location + ': annotation obscured by another target ' + key)
+        original=(ROOT/'assets/papers'/(slug+'-text.html')).read_text(encoding='utf-8')
+        check(original in html and 'class="math ' in original, slug + ': incomplete embedded transcript')
     figures = {}
     for i, section in enumerate(guide['sections'], 1):
         for j, part in enumerate(section['parts'], 1):
@@ -145,7 +110,7 @@ def check_guide(p, urls):
     slots = p['slots']
     check([s['kind'] for s in slots] == ['lean','paper','explained'], pid + ': wrong research tiles')
     lean, source, reader = slots
-    check(lean['href'] == p['leanSupplement'] and lean['href'].startswith('https://'),
+    check(lean['href'] == ('' if slug=='other-05' else 'lean/#'+slug) and p['leanSupplement'].startswith('https://'),
           pid + ': missing external Lean source')
     check(lean['meta'] == p['publication']['leanScope'], pid + ': inconsistent scope')
     check(reader['href'] == 'read/'+slug+'.html', pid + ': wrong reading copy')
@@ -155,20 +120,17 @@ def check_guide(p, urls):
           pid + ': source and guide cover different papers')
     html = (ROOT/reader['href']).read_text(encoding='utf-8')
     config = json.loads(html.split('<script id="paper-data" type="application/json">',1)[1].split('</script>',1)[0])
-    ids = re.findall(r' data-r="([^"]+)"',html)
-    check(config['id']==slug and ids==list(config['x']), pid + ': missing explanation')
+    ids=list(config['x'])
+    check(config['id']==slug and 'front' in ids, pid + ': missing explanation')
     check(all(item[2] in ids for item in config['glossary']), pid + ': glossary link')
     page_set = list(range(1, guide['pages']+1))
     bodies = [part for section in guide['sections'] for part in section['parts']]
     folios = [part['page'] for part in bodies]
     check(folios == sorted(folios) and sorted(set(folios)) == page_set, pid + ': source page missing or out of order')
-    check([int(s) for s in config['pages']] == page_set, pid + ': incomplete page menu')
-    check(all(config['x'][key]['page'] == int(n) for n,key in config['pages'].items()),
-          pid + ': menu target on wrong page')
     check(all(step.get('head') and step.get('say') for step in config['x'].values()), pid + ': empty annotation')
-    check(config['pdf'] == guide['pdf'] and guide['pdf'].startswith('https://'), pid + ': invalid PDF source')
+    check(guide['pdf'].startswith('https://'), pid + ': invalid PDF source')
     check(set(config['redirect'].values()) <= set(ids), pid + ': broken bookmark')
-    check_original(slug, guide, html, config, ids)
+    check_native(slug, guide, html, config)
     check('papers/'+slug+'-viz.js?' in html and (ROOT/'assets/papers'/(slug+'-viz.js')).is_file(),
           pid + ': missing animations')
     check('papers/'+slug+'-demo.js?' in html and (ROOT/'assets/papers'/(slug+'-demo.js')).is_file(),
@@ -204,11 +166,11 @@ def static_checks(problems, projects):
         status = p.get("leanStatus")
         check(status in {"full", "conditional", "progress", "external", "none"}, f"{pid}: bad Lean status")
         links = [s["href"] for s in p["slots"] if s["kind"] == "lean" and s.get("href")]
-        check(bool(links) == (status != "none"), f"{pid}: Lean status and links disagree")
+        check(bool(links or (status=="external" and p.get("leanSupplement"))) == (status != "none"), f"{pid}: Lean status and links disagree")
         if pid in projects:
             check(status == projects[pid]["status"], f"{pid}: Lean status differs from the project")
         elif status == "external" and p.get("leanSupplement"):
-            check(links == [p["leanSupplement"]], f"{pid}: external Lean tile differs from source")
+            check(not links, f"{pid}: external Lean tile differs from source")
         elif status != "none":
             check(status == "conditional", f"{pid}: no project for {status}")
         if p["status"] in {"solved", "disproved"}:
@@ -216,10 +178,19 @@ def static_checks(problems, projects):
     sitemap = ET.parse(ROOT / "sitemap.xml")
     urls = [e.text for e in sitemap.iterfind(".//{*}loc")]
     guides = {f.stem for f in (ROOT/'problems/guides').glob('*.json')}
-    check(guides == {f.stem for f in (ROOT/'problems/coordinates').glob('*.json')},
-          'Readers and original paper coordinate files differ')
-    for module in ('pdf.min.mjs', 'pdf.worker.min.mjs'):
-        check((ROOT/'assets/pdfjs'/module).is_file(), 'Missing PDF renderer component ' + module)
+    guides.discard('other-18')  # Only the original journal PDF is available.
+    for pid,project in projects.items():
+        if project['status']!='external':continue
+        directory=ROOT/'assets/lean/projects'
+        manifest=json.loads((directory/(project['slug']+'.json')).read_text())
+        files=manifest['files']
+        check(len(files)==project['fileCount'] and project['headline'] in [f['path'] for f in files],
+              pid+': invalid external source index')
+        if project.get('bundle'):
+            import gzip
+            pack=json.loads(gzip.decompress((directory/(project['slug']+'.json.gz')).read_bytes()))
+            check(all(sha256(pack[f['path']].encode()).hexdigest()==f['sha256'] for f in files),
+                  pid+': source differs from pinned revision')
     check(guides == {p['id'].lower() for p in problems.values() if any(s.get('guide') for s in p['slots'])},
           'Guide sources and research tiles differ')
     for p in problems.values():
@@ -338,6 +309,8 @@ def browser_checks(problems, executable):
                     if path == "/problems/":
                         test_filters(page, problems)
                     if PROBLEM.fullmatch(path):
+                        check(page.locator(".slot .k").all_text_contents()==["Lean project","Research source","Explained paper"], f"{path}: inconsistent research tiles")
+                        check(not page.locator(".slot.off a").count(), f"{path}: unavailable tile is clickable")
                         check(page.locator(".problem-box .stmt").count(), f"{path}: statement missing")
                         check(page.locator(".problem-box .katex").count(), f"{path}: formulae not typeset")
                         check(not page.locator(".katex-error").count(), f"{path}: KaTeX error")

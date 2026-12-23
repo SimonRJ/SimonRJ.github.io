@@ -1,6 +1,6 @@
 // Checks every explained-paper reader (read/*.html) for maths that would not display.
 //
-//   npm install jsdom acorn acorn-walk     (once, anywhere on NODE_PATH)
+//   npm install jsdom acorn acorn-walk playwright     (once, anywhere on NODE_PATH)
 //   python3 -m http.server 8123 &          (from the repository root)
 //   node research/tools/check_readers.js   (exit code 1 if anything is wrong)
 //
@@ -71,6 +71,34 @@ function scanNode(root, where, win) {
 }
 
 async function renderChecks(page) {
+  const html = fs.readFileSync(path.join(ROOT, 'read', page + '.html'), 'utf8');
+  if (html.includes('id="transcript"')) {
+    // Native editions load their pinned article asynchronously. Exercise these
+    // in Chromium, which also implements MathML and IntersectionObserver.
+    const { chromium } = require('playwright');
+    const browser = await chromium.launch({executablePath: process.env.CHROMIUM || undefined});
+    try {
+      const t = await browser.newPage();
+      t.on('pageerror', e=>fail(page,String(e)));
+      await t.goto(BASE + '/read/' + page + '.html',{waitUntil:'domcontentloaded'});
+      await t.waitForSelector('#panelIn h2',{timeout:60000});
+      const result = await t.evaluate(()=>{
+        const regions=Array.from(document.querySelectorAll('#paper [data-r]'));
+        const math=document.querySelectorAll('#transcript [data-tex]');
+        const issues=[];
+        if (!math.length || document.querySelector('.tex-source,.leaf,iframe,.katex-error')) issues.push('missing or unrendered mathematics');
+        if (regions.some(r=>!PAPER.x[r.dataset.r]?.say)) issues.push('unannotated region');
+        for(const n of [math[0],math[Math.floor(math.length/2)],math[math.length-1]]) {
+          n?.click();
+          if(!n?.classList.contains('sel') || !document.querySelector('#panelIn .p-say')) issues.push('selection failed');
+        }
+        return {count:regions.length,issues};
+      });
+      result.issues.forEach(issue=>fail(page,issue));
+      console.log(page+': '+result.count+' native regions');
+    } finally { await browser.close(); }
+    return;
+  }
   const errors = [];
   const vc = new VirtualConsole(); vc.on('jsdomError', e => errors.push(String(e.message || e)));
   const dom = await JSDOM.fromURL(BASE + '/read/' + page + '.html', { runScripts: 'dangerously', resources: 'usable', pretendToBeVisual: true, virtualConsole: vc });
@@ -107,7 +135,12 @@ async function renderChecks(page) {
 
 (async () => {
   const pages = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(path.join(ROOT, 'read')).filter(f => f.endsWith('.html')).map(f => f.slice(0, -5));
-  for (const p of pages) { sourceChecks(p); await renderChecks(p); }
-  console.log(failures ? failures + ' problem(s) found' : 'All ' + pages.length + ' readers render their maths cleanly');
+  for (const p of pages) {
+    const html = fs.readFileSync(path.join(ROOT,'read',p+'.html'),'utf8');
+    if (html.includes('http-equiv="refresh"')) continue;
+    if (!html.includes('id="transcript"')) sourceChecks(p);
+    await renderChecks(p);
+  }
+  console.log(failures ? failures + ' problem(s) found' : 'Reader checks passed');
   process.exit(failures ? 1 : 0);
 })();

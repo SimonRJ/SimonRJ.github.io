@@ -4189,7 +4189,7 @@ window.PROBLEMS = [
 "explain": "Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.",
 "reviewed": "2026-12-16",
 "lean": false,
-"leanStatus": "none",
+"leanStatus": "external",
 "leanLabel": "External files",
 "leanSupplement": "https://websites.umich.edu/~tfylam/SchubertLean.zip",
 "publication": {
@@ -4212,6 +4212,15 @@ window.PROBLEMS = [
 "note": "The question predates Stanley’s list. The date shown is for the survey draft."
 },
 "slots": [
+{
+"title": "Product.lean",
+"meta": "Thomas Lam’s inversion rule computes the coefficient of each Schubert polynomial in a product. The proof pads both inputs with fixed points to work in one common rank.",
+"badge": "External Lean",
+"href": "lean/#stanley-11",
+"kind": "lean",
+"also": [],
+"state": "available"
+},
 {
 "title": "Separate proofs by Lam and by Spink and Tewari",
 "meta": "Two arXiv preprints · 2026",

@@ -34,6 +34,7 @@
   }
   const packs = new Map();
   async function readSource(project, path, url, assets) {
+    if (project.archiveOnly && !window.DecompressionStream) throw Error("Cannot unpack source");
     if (!project.bundle || !window.DecompressionStream) return getText(url);
     if (!packs.has(project.slug)) {
       packs.set(project.slug, fetch(assets+'projects/'+project.slug+'.json.gz?v='+project.commit).then(async response=>{
@@ -48,6 +49,7 @@
       const pack=await packs.get(project.slug);
       if(Object.hasOwn(pack,path))return pack[path];
     } catch (_) { packs.delete(project.slug); }
+    if (project.archiveOnly) throw Error("Missing bundled source");
     return getText(url);
   }
   function getJSON(url) { return getText(url).then(JSON.parse); }
@@ -340,7 +342,7 @@
     }, function () {
       if (self.request !== request) return;
       self.codeBox.textContent = '';
-      self.codeBox.appendChild(el('p', { class: 'lv-loading' }, ['This file could not be loaded. ', el('a', { href: proj.browse + '/' + path, target: '_blank', rel: 'noopener', text: 'Open it on GitHub' }), '.']));
+      self.codeBox.appendChild(el('p', { class: 'lv-loading' }, ['This file could not be loaded. ', el('a', { href: proj.archiveOnly ? proj.archive : proj.browse + '/' + path, target: '_blank', rel: 'noopener', text: proj.archiveOnly ? 'Download the archive' : 'Open it on GitHub' }), '.']));
     });
   };
   Viewer.prototype.load = function (text, goals, focusLine) {
@@ -472,7 +474,7 @@
     this.updateBar();
   };
   Viewer.prototype.explain = function (s, instant) {
-    if (this.proj.browse && this.path !== 'README.md') {
+    if (!this.proj.archiveOnly && this.proj.browse && this.path !== 'README.md') {
       this.source.href = this.proj.browse.replace('/tree/', '/blob/') + '/' + this.path + '#L' + (s.a + 1) + (s.a === s.b ? '' : '-L' + (s.b + 1));
       this.source.title = 'Open this step on GitHub at revision ' + this.proj.commit.slice(0, 9);
       this.source.hidden = false;
