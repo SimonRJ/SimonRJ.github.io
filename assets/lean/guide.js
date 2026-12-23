@@ -193,17 +193,6 @@
     lead: 'David Anderson’s project covers the polynomial statement for the alternating sum. The general matrix-counting problem is separate.'
   };
 
-  T['opac-016'] = {
-    lead: 'A reduction of hook unimodality to block estimates, single-length cases, small cases and a factorisation. These four inputs remain open here.',
-    start: 'allTypesBlocks',
-    notes: {
-      allTypesBlocks: { title: 'A conditional theorem', parts: [
-        { at: 'theorem allTypesBlocks', text: 'This theorem’s conclusion, <code>Valley.Problem</code>, is the real OPAC-016 question. The parameter <code>fl</code> supplies the floor property of the ordered field. Four more assumptions follow.' },
-        { at: '(est', text: '<code>est</code>, <code>one</code>, <code>small</code> and <code>pieces</code> supply the four mathematical inputs. The implication alone leaves these obligations open.' },
-        { at: 'apply', text: 'The proof applies an earlier result, <code>allTypes16</code>, and fills in its inputs from the hypotheses.' }
-      ] }
-    }
-  };
 
   T['opac-021'] = {
     lead: 'For any permutation, two lists of numbers built from it are conjugate partitions of n: one is the other flipped along its diagonal.',

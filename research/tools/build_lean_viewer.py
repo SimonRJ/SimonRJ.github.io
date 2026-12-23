@@ -162,6 +162,8 @@ def main(clones):
                 for rel, src in project_files(root, repo_root):
                     os.makedirs(os.path.dirname(os.path.join(dest, rel)), exist_ok=True)
                     shutil.copyfile(src, os.path.join(dest, rel))
+                if slug in ('stanley-05','stanley-20') and not os.path.exists(os.path.join(dest, 'LICENSE')):
+                    shutil.copyfile(os.path.join(SITE, 'research', 'stanley', slug, 'project', 'LICENSE'), os.path.join(dest, 'LICENSE'))
                 e['base'] = 'src/' + slug + '/'
         e['commit'] = commit
         files, texts, total = [], {}, {'sorry': 0, 'admit': 0, 'axiom': 0, 'native_decide': 0, 'theorems': 0, 'defs': 0}
@@ -203,6 +205,8 @@ def main(clones):
             with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
                 for rel, src in project_files(root, repo_root if 'local' not in p else root):
                     z.write(src, slug + '/' + rel)
+                if slug in ('stanley-05','stanley-20') and slug + '/LICENSE' not in z.namelist():
+                    z.write(os.path.join(SITE, 'research', 'stanley', slug, 'project', 'LICENSE'), slug + '/LICENSE')
                 # A project that imports a sibling folder (opac-021 -> ../opac-022)
                 # gets that folder in the same zip, so it builds after unzipping.
                 dep = next((d for d in cfg['projects'] if d['id'] == p.get('dependsOn')), None)

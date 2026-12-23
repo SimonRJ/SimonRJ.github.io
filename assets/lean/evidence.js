@@ -54,15 +54,6 @@
         "'SchurCone.opac009_whiteExtreme_iff_nested' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
-    "opac-016": {
-      "job": 156045604010,
-      "completed": "2026-12-20T02:51:02Z",
-      "viewer": "f73d9e9186beb1db4a0c94677968efa099042141",
-      "root": "opac-016/project",
-      "tree": "d7ef5dd1e221fb685b22be49dfcd92d3093fb99e",
-      "count": 575,
-      "summary": "CoreStep.allTypesBlocks depends on ['Classical.choice', 'Quot.sound', 'propext']"
-    },
     "opac-021": {
       "job": 156045603959,
       "completed": "2026-12-20T02:47:34Z",

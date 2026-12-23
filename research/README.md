@@ -6,7 +6,7 @@ The site covers 82 distinct problems in 82 listings. These include 38 from [Open
 
 **Mathematical status:** 31 solved · 5 disproved · 1 announced · 2 proof proposed · 15 open with partial results · 28 open (from [`problems/register.csv`](../problems/register.csv)).
 
-**Folders with project files:** [OPAC-005](opac/opac-005/), [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-009](opac/opac-009/), [OPAC-016](opac/opac-016/), [OPAC-021](opac/opac-021/), [OPAC-022](opac/opac-022/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/), [Stanley-24](stanley/stanley-24/).
+**Folders with project files:** [OPAC-005](opac/opac-005/), [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-009](opac/opac-009/), [OPAC-021](opac/opac-021/), [OPAC-022](opac/opac-022/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/), [Stanley-24](stanley/stanley-24/).
 
 ## OPAC problems
 
@@ -27,7 +27,7 @@ The site covers 82 distinct problems in 82 listings. These include 38 from [Open
 | [OPAC-013](opac/opac-013/) | A cyclic Robinson–Schensted identity | Permutations & tableaux | Open | Planned |  |
 | [OPAC-014](opac/opac-014/) | A bijection for cyclic descents | Permutations & tableaux | Open | Planned |  |
 | [OPAC-015](opac/opac-015/) | Descents on a conjugacy class, bijectively | Permutations & tableaux | Open | Planned |  |
-| [OPAC-016](opac/opac-016/) | Unimodal hooks in higher Lie characters | Permutations & tableaux | Open | In progress with outstanding hypotheses | Project files |
+| [OPAC-016](opac/opac-016/) | Unimodal hooks in higher Lie characters | Permutations & tableaux | Open | No complete formalisation listed | Problem only |
 | [OPAC-017](opac/opac-017/) | Making cyclic descents on conjugacy classes explicit | Permutations & tableaux | Open · partial | Planned |  |
 | [OPAC-018](opac/opac-018/) | Squashed root polytopes never double | Geometry & algebra | Solved | External source linked with the paper |  |
 | [OPAC-019](opac/opac-019/) | What is the constant κ(Φ)? | Geometry & algebra | Open | Planned |  |

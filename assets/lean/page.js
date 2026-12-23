@@ -44,7 +44,6 @@
     'opac-006': 'Klivans–Liscio, Theorem 3.13. The formal statement also specifies each chip’s final position.',
     'opac-007': 'Klivans–Liscio, Theorem 3.2 with r = 2. The formal statement specifies each chip’s final position.',
     'opac-009': 'The two-row cone includes repeated parts. The proof establishes both directions of White’s nesting criterion.',
-    'opac-016': 'In <code>allTypesBlocks</code>, <code>fl</code> supplies the floor property. The four remaining inputs are <code>est</code>, <code>one</code>, <code>small</code> and <code>pieces</code>. The target uses the descent-set formulation.',
     'opac-021': 'Lu’s Corollary 7.1 concerns the partitions for permutations. The additional requirement of a direct proof is assessed by reading the argument.',
     'opac-022': 'Lu’s Theorem 2.1 uses a poset with extra data. Its application to permutations yields Corollary 7.1.',
     'opac-034': 'Ervin–Jackson, Theorem 3.3. The same project supplies Corollary 3.4 for nonempty Banff quivers.',
@@ -178,7 +177,7 @@
     if (!p.flagged || !p.flagged.length) return '';
     if (p.flagged.length>3) return ' Source scan of the displayed files: '+['sorry','admit','axiom','native_decide'].map(k=>k+' × '+p.scan[k]).join(', ')+'.';
     return ' The source scan found ' + p.flagged.map(function (f) { return Object.keys(f).filter(function (k) { return k !== 'path'; }).map(function (k) { return f[k] + ' ' + esc(k); }).join(', ') + ' in <code>' + esc(f.path) + '</code>'; }).join(', ') + '.' +
-      (p.slug === 'opac-016' ? ' That draft is outside the default build.' : '');
+      '';
   }
 
   function fileList(p, list) {

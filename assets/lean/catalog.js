@@ -296,75 +296,6 @@ window.LEAN_CATALOG = [
 "flagged": []
 },
 {
-"id": "OPAC-016",
-"repo": "SimonRJ/lean-proofs",
-"folder": "opac-016",
-"root": "opac-016/project",
-"headline": "BlockMoments.lean",
-"check": "BlockMoments.lean",
-"status": "progress",
-"slug": "opac-016",
-"title": "Unimodal hooks in higher Lie characters",
-"problemStatus": "Open",
-"repoUrl": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-016",
-"browse": "https://github.com/SimonRJ/lean-proofs/tree/f73d9e9186beb1db4a0c94677968efa099042141/opac-016/project",
-"base": "src/opac-016/",
-"commit": "f73d9e9186beb1db4a0c94677968efa099042141",
-"scan": {
-"sorry": 1,
-"admit": 0,
-"axiom": 0,
-"native_decide": 0,
-"theorems": 1125,
-"defs": 588
-},
-"toolchain": "leanprover/lean4:v4.19.0",
-"mathlib": "v4.19.0",
-"usesMathlib": true,
-"mains": [
-{
-"name": "oriented_product",
-"file": "BlockMoments.lean",
-"line": 19
-},
-{
-"name": "coeff_mult",
-"file": "BlockMoments.lean",
-"line": 29
-},
-{
-"name": "Represents16.prod",
-"file": "BlockMoments.lean",
-"line": 69
-},
-{
-"name": "BlockConditions.products",
-"file": "BlockMoments.lean",
-"line": 109
-},
-{
-"name": "BlockConditions.estimates",
-"file": "BlockMoments.lean",
-"line": 127
-},
-{
-"name": "allTypesBlocks",
-"file": "BlockMoments.lean",
-"line": 146
-}
-],
-"zip": "zips/opac-016-f73d9e9.zip",
-"zipBytes": 276943,
-"fileCount": 137,
-"lineCount": 18920,
-"flagged": [
-{
-"path": "next/FiveTarget.lean",
-"sorry": 1
-}
-]
-},
-{
 "id": "OPAC-021",
 "repo": "SimonRJ/lean-proofs",
 "folder": "opac-021",
@@ -820,7 +751,7 @@ window.LEAN_CATALOG = [
 }
 ],
 "zip": "zips/stanley-05-f73d9e9.zip",
-"zipBytes": 29308,
+"zipBytes": 30049,
 "fileCount": 9,
 "lineCount": 2124,
 "flagged": []
@@ -913,7 +844,7 @@ window.LEAN_CATALOG = [
 }
 ],
 "zip": "zips/stanley-20-f73d9e9.zip",
-"zipBytes": 6333,
+"zipBytes": 7074,
 "fileCount": 1,
 "lineCount": 233,
 "flagged": []

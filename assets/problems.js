@@ -1425,8 +1425,8 @@ window.PROBLEMS = [
 "explain": "The counts rise and then fall for permutations with a single cycle. Whether this holds for every cycle type remains a conjecture. The statement here is the strengthened post-2021 form, not the original 2019 OPAC formulation.",
 "reviewed": "2026-12-16",
 "lean": false,
-"leanStatus": "progress",
-"leanLabel": "In progress",
+"leanStatus": "none",
+"leanLabel": "No project listed",
 "leanSupplement": "",
 "publication": {
 "label": "Partial results",
@@ -1448,17 +1448,12 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Conditional Lean checkpoint",
-"meta": "137 Lean files · In progress",
-"href": "lean/#opac-016",
-"state": "progress",
-"also": [
-{
-"title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-016"
-}
-],
-"kind": "lean"
+"title": "No Lean proof yet",
+"meta": "A formal proof is planned for this problem",
+"href": "",
+"state": "planned",
+"kind": "lean",
+"also": []
 },
 {
 "title": "Unimodal hooks in higher Lie characters",

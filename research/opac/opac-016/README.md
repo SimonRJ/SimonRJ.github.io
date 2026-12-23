@@ -20,15 +20,3 @@
 The counts rise and then fall for permutations with a single cycle. Whether this holds for every cycle type remains a conjecture. The statement here is the strengthened post-2021 form, not the original 2019 OPAC formulation.
 
 Sources: [arXiv 1909.04460](https://arxiv.org/pdf/1909.04460#page=39)
-
-## Work in this folder
-
-Part XVI checkpoint: a proposed all-types argument (AI-assisted, unreviewed) and a Lean 4 project whose final theorem is a conditional implication with four unproved hypotheses.
-
-- **Start here:** [project/START-HERE.md](project/START-HERE.md)
-- **Contents:** Lean 4 project (135 modules), notes PDF and TeX, certificate scripts, earlier Parts I–XV, independent review of 17 December 2026
-- **Source:** OPAC016-Lean-Checkpoint-v16, 17 December 2026
-- **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/opac-016](https://github.com/SimonRJ/lean-proofs/tree/main/opac-016) (mirrored here at commit `f73d9e9186be`)
-- **Automatic check:** GitHub Actions workflow `OPAC-016 Lean check` builds the project and checks its axiom report on every push.
-
-A copy of this project is also in SimonRJ/lean-proofs, the shared home of every Lean proof; the copy here stays so this site's own check keeps running.

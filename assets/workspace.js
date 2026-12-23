@@ -140,7 +140,7 @@
   }
   function slotCard(s, guided) {
     var on = !!s.href;
-    var body = el('div', { class: 'body' }, [el('span', { class: 'k', text: s.kind==='explained' && /^Explanatory guide/.test(s.meta) ? 'Explanatory guide' : SLOT_NAME[s.kind] }), el('h3', { text: s.title }), el('p', { text: s.meta })]);
+    var body = el('div', { class: 'body' }, [el('span', { class: 'k', text: SLOT_NAME[s.kind] }), el('h3', { text: s.title }), el('p', { text: s.meta })]);
     const more = s.also || [];
     if (guided && more.length) {
       const section = el('details', {class:'more-links'}, [el('summary', {text: (s.kind === 'paper' ? 'Related sources' : s.kind === 'explained' ? 'Companion readers' : 'Project links') + ' (' + more.length + ')'})]);
@@ -149,7 +149,7 @@
     } else {
       more.forEach(function (a) { body.appendChild(link(a.href, { class: 'also' }, ['Also: ' + a.title])); });
     }
-    const action = s.kind==='explained' && /^Explanatory guide/.test(s.meta) ? 'Explore the guide' : guided ? {lean:'Open Lean project',paper:'Open original paper',explained:'Read it explained'}[s.kind] : CTA[s.kind];
+    const action = guided ? {lean:'Open Lean project',paper:'Open original paper',explained:'Read it explained'}[s.kind] : CTA[s.kind];
     if (on) body.appendChild(link(s.href, { class: 'go', 'aria-label': action + ' · ' + s.title }, [action]));
     return el('article', { class: 'slot ' + (on ? 'on' : 'off'), 'aria-disabled':String(!on) }, [
       el('div', { class: 'art k-' + s.kind }, [svg(s.kind), el('span', { class: 'state', text: s.badge || STATE_LABEL[s.state] || 'Available' })]),
@@ -445,7 +445,7 @@
     const urls=new Set([p.cite.original.url,...p.sources]);
     if (pub.url) urls.add(pub.url);
     for(const c of p.cite.solutions)urls.add(c.url);
-    const heading={'OPAC-038':'Theorem A holds at a fixed length constant. The proposed 1 − 1/e extension is a separate open question.','OPAC-016':'The Lean project is a checkpoint. It assumes the missing estimates and does not close the general case.','Other-04':'Lean checks the consequences assuming Proposition 2. This is part of the OPAC-038 project.'};
+    const heading={'OPAC-038':'Theorem A holds at a fixed length constant. The proposed 1 − 1/e extension is a separate open question.','Other-04':'Lean checks the consequences assuming Proposition 2. This is part of the OPAC-038 project.'};
     if(p.relatedFilm)list.append(el('p',{class:'scope-note'},['Same question, another film · ',link(p.relatedFilm.href+'#video',{},[p.relatedFilm.id+' · '+p.relatedFilm.text])]));
     if(p.leanSupplement)list.append(el('p',{class:'scope-note'},[link(p.leanSupplement,{},['External Lean evidence']), ' · ',p.publication.leanScope||'The library has not run its own build and axiom checks on these files.']));
     if(heading[p.id])list.append(el('p',{class:'scope-note',text:heading[p.id]}));
