@@ -267,3 +267,33 @@ Since then shorter proofs of the inequalities have been found, for example with 
 ? Read on | The page on Problem 25B explains these counterexamples.
 **In your own words.** Give every flat a variable, invent the right multiplication, and count plus and minus signs. Then an inequality about numbers becomes a statement about the shape of a quadratic form. Ideas of this kind are now used in computer science, for example to sample random networks quickly.
 ? Try it | Take five points in the plane, no three on a line. Then $p=5$, all lines have two points, and $\beta\cdot\beta$ is the number of lines that miss a given point. How many are there? Check $m_1^2\geq m_0m_2$. (Answer: 6, and $16\geq6$.)
+
+# 10. The complete network with four points | All numbers in one example
+? A matroid of rank 3 | The six lines of the network form a matroid with $r=2$. Every object of Sections 2 to 5 can be written down.
+Let $M$ be the matroid of the complete network with four points. It has 6 elements. Its flats of rank 2 are the 4 triangles, with three elements each, and the 3 pairs of opposite lines. So there are 7 flats of rank 2.
+? Points and lines | In the language of Section 4 there are 6 points and 7 lines. Two points always lie on exactly one of them: $4\cdot3+3\cdot1=15=\binom62$.
+:: Example 17 (Its Chow ring) | status: full
+? Three numbers | They are products of $\alpha$ and $\beta$.
+The colouring polynomial of the network is $\lambda(\lambda-1)(\lambda-2)(\lambda-3)$, so $\chi(\lambda)=(\lambda-1)(\lambda-2)(\lambda-3)=\lambda^3-6\lambda^2+11\lambda-6$. Dividing by $\lambda-1$ gives $\lambda^2-5\lambda+6$. Hence $(m_0,m_1,m_2)=(1,5,6)$ and $(w_0,w_1,w_2,w_3)=(1,6,11,6)$. By Theorem 10
+? From colourings to products | $\alpha\cdot\beta$ is the number of points different from a given one, $6-1=5$.
+$$\alpha^2=1,\qquad\alpha\beta=5,\qquad\beta^2=6,\qquad5^2\geq1\cdot6.$$
+? The inequality | The determinant of the form on the span of $\alpha$ and $\beta$ is $6-25=-19$, so there is one plus and one minus sign.
+The space $A^1$ is spanned by $6+7$ variables with 5 relations, so it has dimension 8. By Theorem 6 the form has the matrix with 1 for $\alpha$ and $-1$ for each of the 7 lines. Writing $\beta=s\alpha+\sum t_Lx_L$ we find $s=\alpha\cdot\beta=5$ and $\sum t_L^2=s^2-\beta^2=19$.
+? One plus and seven minuses | The defect in the inequality is a sum of squares.
+::
+For the independent sets one has $f=(1,6,15,16)$. Theorem 1 gives $6^2\geq15$ and $15^2\geq6\cdot16$. In general the inequality for $f$ can be strengthened: Mason conjectured in 1972, and Anari, Liu, Oveis Gharan and Vinzant and independently Brändén and Huh proved, that $\frac{f_k}{\binom nk}$ is log-concave, where $n$ is the number of elements.
+? The strongest form | For the example the numbers are $1,1,1,\frac{16}{20}$. Equality holds in the first inequality, since any two elements are independent.
+# 11. Deletion and contraction | An elementary recursion for the coefficients
+? Another way to compute | The characteristic polynomial can be found by removing one element at a time.
+:: Proposition 18 (Recursion) | status: full
+? Two smaller matroids | $M\setminus e$ leaves out $e$. In $M/e$ the element $e$ counts as already chosen.
+Let $e$ be an element that is independent and whose removal does not lower the rank of $M$. Then $\chi_M=\chi_{M\setminus e}-\chi_{M/e}$, and so $w_k(M)=w_k(M\setminus e)+w_{k-1}(M/e)$.
+? For networks | Delete a line, or merge its two ends. This is the usual recursion for colourings.
+::
+:: Proof | status: full
+? Split the sum over all subsets | Sets with $e$ and sets without $e$.
+In $\chi_M(\lambda)=\sum_S(-1)^{|S|}\lambda^{r+1-\mathrm{rank}(S)}$ the sets without $e$ give $\chi_{M\setminus e}$. For a set $S=T\cup e$ the rank in $M$ is one more than the rank of $T$ in $M/e$, and $M/e$ has the rank $r$. So these sets give $-\chi_{M/e}$. Comparing coefficients, with their alternating signs, gives the second statement.
+? Signs combine | Both contributions to $w_k$ are non-negative. By induction all $w_k$ are non-negative.
+::
+The recursion shows that the numbers $w_k$ are non-negative. It does not show that they are log-concave, because the sum of two log-concave sequences need not be log-concave. This is the reason why an elementary induction fails and why the proof needs a structure that carries more information than the numbers.
+? Why induction on numbers fails | The Chow ring remembers how the two sequences are related.

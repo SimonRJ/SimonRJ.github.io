@@ -168,3 +168,28 @@ Is $W_2^2\geq W_1W_3$ for every matroid? In words: is the square of the number o
 ::
 **In your own words.** A conjecture can be true for all examples that one can write down, and still be false. The counterexample was found by combining two old ideas: a network that bends the sequence a little, and a lift that tilts it. In engineering, too, hidden weaknesses often appear only in the combination of two harmless parts.
 ? Try it | Compute the lift of the complete network with four points for $p=2$: $W'_1=2\cdot6+1=13$ and $W'_2=4\cdot7+6=34$. What is $W'_3$? (Answer: $8\cdot1+7=15$.)
+
+# 8. What is true for all matroids | De Bruijn and Erdős
+? A theorem with a short proof | Although the sequence can have a valley, it is never smaller near the top than near the bottom.
+Although the $W_i$ need not have a single peak, there are inequalities that always hold. The oldest is a theorem of de Bruijn and Erdős from 1948.
+? The case of rank 3 | It is the first case of the statement that the sequence is top-heavy.
+:: Theorem 9 (De Bruijn and Erdős) | status: full
+? At least as many lines as points | So $W_1\leq W_2$ for each matroid of rank 3.
+Let $p\geq3$ points be given, not all on one line, and suppose that any two of them lie on exactly one line. If $m$ is the number of lines with at least two points, then $m\geq p$.
+? No geometry of the plane is used | The proof is a double count and holds for abstract points and lines.
+::
+:: Proof | status: full
+? An argument attributed to Conway | Each pair of a point and a line that does not contain it gets a weight.
+Let $d_i$ be the number of lines through the point $i$ and $s_L$ the number of points on the line $L$. If $i$ is not on $L$, then the lines from $i$ to the points of $L$ are different. So $d_i\geq s_L$. Suppose that $m\lt p$. Then $p\,d_i\gt m\,s_L$, and hence $p\,(m-d_i)\lt m\,(p-s_L)$ whenever $i$ is not on $L$. Each point misses at least one line and each line misses at least one point. Therefore
+? Two sums over the same pairs | For each point $i$ there are $m-d_i$ lines that miss it, and for each line $L$ there are $p-s_L$ points off it.
+$$1=\sum_i\sum_{L\not\ni i}\frac1{p\,(m-d_i)}\gt\sum_L\sum_{i\notin L}\frac1{m\,(p-s_L)}=1.$$
+? A contradiction | The two sums run over the same pairs. Each term on the left is larger than the corresponding term on the right.
+This is impossible. So $m\geq p$.
+? Equality | It occurs for projective planes and for the arrangement in which all points but one lie on a line.
+::
+In 1974 Dowling and Wilson conjectured the general version: $W_i\leq W_j$ whenever $i\leq j\leq r-i$. It was proved for vectors by Huh and Wang in 2017 and for all matroids by Braden, Huh, Matherne, Proudfoot and Wang. In particular the numbers increase up to the middle, and a valley can only occur in the upper half. In the counterexample $r=82$ becomes 83 after the lift, and the valley is at rank 80.
+? Where a valley can be | The proof uses a relative of the Chow ring and its Hodge–Riemann relations, as in the [Stanley-25 reader](../read/stanley-25.html).
+The valley is not deep. From the exact numbers in Section 5 one finds
+? Relative size | The leading terms $59^iW_i$ decide.
+$$\frac{W'_{79}}{W'_{80}}\approx\frac{81{,}208{,}953}{59\cdot1{,}327{,}536}\approx1.037,\qquad\frac{W'_{81}}{W'_{80}}\approx\frac{59\cdot23{,}086}{1{,}327{,}536}\approx1.026.$$
+? Three per cent | The construction can be repeated or combined to obtain deeper valleys and larger numbers of peaks. We do not pursue this here.

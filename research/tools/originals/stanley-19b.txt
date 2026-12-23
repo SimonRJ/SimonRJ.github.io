@@ -266,3 +266,27 @@ Open questions remain. Does each single share have one hill? This is known for $
 ? The next step | Haiman’s conjecture for all shapes is still open.
 A lesson from this work: if a sum is hard to understand, split it. Sometimes one has to split it in two different ways to see two different properties.
 ? Two views of one thing | Engineers do the same with signals: once as a function of time, once as a sum of frequencies.
+
+# 10. Symmetry of the polynomials | The easy part of the theorem
+? The symmetry in Theorem 1 | Section 1 calls it easy. Here is the argument.
+:: Proposition 15 (Palindromic) | status: full
+? The same from both ends | It holds for every character of the Hecke algebra whose values are polynomials in $q$, not only for hooks.
+For every partition $\lambda$ and every $w$ we have $q^{\ell(w)}\,\varphi^\lambda(K_w)(q^{-1})=\varphi^\lambda(K_w)(q)$.
+? The centre | The coefficients of $q^i$ and $q^{\ell(w)-i}$ agree.
+::
+:: Proof | status: full
+? Bar and characters | Bar is a ring automorphism of the Hecke algebra. It sends characters to characters.
+Bar replaces $q$ by $q^{-1}$ and $T_s$ by $T_s^{-1}$. For an irreducible character $\chi$ define $\chi^*(h)=\overline{\chi(\overline h)}$. This is again an irreducible character, since bar respects products. For $q=1$ bar is the identity, so $\chi^*$ and $\chi$ specialise to the same character of $S_n$. A character of the Hecke algebra is determined by its specialisation, and therefore $\chi^*=\chi$.
+? Deformation | The irreducible characters of the Hecke algebra correspond to those of $S_n$ by setting $q=1$.
+The monomial characters are integer combinations of the irreducible ones. So $\overline{\varphi^\lambda(h)}=\varphi^\lambda(\overline h)$ for all $h$. Now take $h=K_w$ and use $\overline{K_w}=q^{-\ell(w)}K_w$.
+? The defining property | Kazhdan–Lusztig elements are chosen such that bar changes them only by a power of $q$.
+::
+:: Example 16 (All of $S_3$ for one row) | status: full
+? Two formulas agree | The product of Proposition 14 and the direct calculation in the companion paper give the same polynomial.
+Let $w=321$. All exchanges lie below $w$, so the graph is complete on three points, with $d_2=1$ and $d_3=2$. By Proposition 14 the share of the point 1 is $[1]_q[2]_q=1+q$, and by Section 6
+? Count neighbours | Point 2 has the smaller neighbour 1. Point 3 has the smaller neighbours 1 and 2.
+$$\varphi^{(3)}(K_{321})=[3]_q\,(1+q)=1+2q+2q^2+q^3.$$
+? The product of $q$-integers | It is $[3]_q!$, symmetric around $3/2=\ell(w)/2$.
+The [Stanley-19 reader](../read/stanley-19.html) obtains the same polynomial from the traces of the elements $T_v$. For $w=w_\circ$ in $S_n$ the same reasoning gives $[n]_q!$.
+? General pattern | For the complete graph $d_k=k-1$.
+::

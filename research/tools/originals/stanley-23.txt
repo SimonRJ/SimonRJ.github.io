@@ -200,3 +200,26 @@ $$\mu(G,x)\,\mu(G-u,y)-\mu(G-u,x)\,\mu(G,y)=(x-y)\sum_P\mu(G-P,x)\,\mu(G-P,y).$$
 ? Sum over all paths $P$ that start at $u$ | Two matchings on top of each other give paths and cycles. The name Christoffel–Darboux comes from a similar formula for polynomials in physics.
 **In your own words.** Put two objects on top of each other, look at the connected pieces and swap one of them. This “swap a piece” trick is one of the most useful ideas in counting. It is used in the study of phone networks, in the theory of magnets, and for allocating radio frequencies.
 ? Try it | Take a path with three points and check Theorem 4 for the two ends. Left side: $(1+2x)^2-(1+3x+x^2)(1+x)=-x^3$. Which pieces $H$ occur on the right? Only the whole path, with a minus sign.
+
+# 8. Paths and cycles of guests | Examples with explicit zeros
+? The simplest graphs without a claw | For paths the zeros can be written down.
+Let $P_n$ be the path with $n$ points. Its connected pieces are paths, so it has no claw. Leaving out an end point gives the recursion $I(P_n,x)=I(P_{n-1},x)+x\,I(P_{n-2},x)$ with $I(P_0,x)=1$ and $I(P_1,x)=1+x$. For $x=1$ these are Fibonacci numbers.
+? The rule from Section 2 | Take $u$ to be the last point. Then $N[u]$ consists of the last two points.
+:: Proposition 11 (Zeros for a path) | status: full
+? All zeros are real and explicit | They are smaller than $-\frac14$, and for long paths they come arbitrarily close to it.
+The zeros of $I(P_n,x)$ are the numbers $-\dfrac1{4\cos^2\frac{k\pi}{n+2}}$ for $1\leq k\leq\frac{n+1}2$.
+? For n = 2 | $k=1$ gives $-\frac1{4\cos^2(\pi/4)}=-\frac12$, the zero of $1+2x$.
+::
+:: Proof | status: full
+? Substitute an angle | The recursion becomes the addition formula for the sine.
+Put $x=-\frac1{4\cos^2\theta}$ with $0\lt\theta\lt\frac\pi2$. We claim that
+? Closed form | It is a Chebyshev polynomial in disguise.
+$$I(P_n,x)=\frac{\sin\bigl((n+2)\theta\bigr)}{(2\cos\theta)^{n+1}\sin\theta}.$$
+? Check the start | For $n=0$ the right side is $\frac{\sin2\theta}{2\cos\theta\sin\theta}=1$. For $n=1$ it is $\frac{4\cos^2\theta-1}{4\cos^2\theta}=1+x$.
+The recursion for the right side says $\sin((n+2)\theta)=2\cos\theta\,\sin((n+1)\theta)-\sin(n\theta)$, which is the addition formula. So the claim holds for all $n$. The right side is 0 for $\theta=\frac{k\pi}{n+2}$. The values of $k$ between 1 and $\frac{n+1}2$ give different $x$, and their number is the largest number of independent points in $P_n$, that is the degree. So there are no other zeros.
+? Count and compare | A polynomial of degree $d$ with $d$ different real zeros has no others.
+::
+For the cycle $C_n$ with $n\geq4$ one has $I(C_n,x)=I(P_{n-1},x)+x\,I(P_{n-3},x)$, and the same substitution gives $I(C_n,x)=\frac{2\cos n\theta}{(2\cos\theta)^n}$. The zeros are again real, at $\theta=\frac{(2k-1)\pi}{2n}$.
+? Cycles | For $n=4$ this is $1+4x+2x^2$ with the zeros $-1\pm\frac1{\sqrt2}$.
+These examples show that no bound of the form “all zeros are smaller than $-c$” with $c\gt\frac14$ can hold for all graphs without a claw. For the complete graph with $n$ points $I=1+nx$, and the zero $-\frac1n$ even tends to 0. The position of the largest zero is important in probability theory: the local lemma of Lovász holds in its best form up to this zero, as Shearer showed.
+? Why zeros matter | For graphs of degree at most $\Delta$ the largest zero lies below $-\frac{(\Delta-1)^{\Delta-1}}{\Delta^\Delta}$. For $\Delta=2$ this is $-\frac14$.

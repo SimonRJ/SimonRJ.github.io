@@ -191,3 +191,42 @@ And what survived of the conjecture? For large classes of posets the coefficient
 ? A weaker statement can still be true | A false conjecture often shows the way to a better one.
 What can one learn? A pattern that holds in a thousand small cases can fail in larger ones. A good test is to ask: what happens in the limit? The limit of these polynomials is a wave, and waves with decreasing hills do not survive a shift.
 ? Think about large cases | Engineers test bridges and power lines for extreme loads for the same reason.
+
+# 8. Order polynomials | Why the W-polynomial is natural
+? The background of the conjecture | Counting drops looks arbitrary. It is the natural numerator of a generating function.
+Suppose that the rules fit the numbers: if $i$ must come before $j$, then $i\lt j$. Let $\Omega(k)$ be the number of maps $f$ from the tasks to $\{0,1,\dots,k\}$ with $f(i)\leq f(j)$ whenever $i$ comes before $j$.
+? Schedules with k+1 time slots | $\Omega(k)$ is a polynomial in $k$ of degree $p$, the order polynomial.
+:: Proposition 8 (Stanley) | status: full
+? The numerator counts drops | So $W$ plays the role of an $h$-vector.
+For a poset with $p$ tasks whose rules fit the numbers,
+? A rational function | The denominator depends only on $p$.
+$$\sum_{k\geq0}\Omega(k)\,t^k=\frac{W(t)}{(1-t)^{p+1}}.$$
+? Example | For two tasks without rules $\Omega(k)=(k+1)^2$ and $W=1+t$.
+::
+:: Proof | status: full
+? Sort the tasks by their values | Each map belongs to exactly one allowed order.
+Given $f$, list the tasks by increasing value, and tasks with equal value by increasing number. This is an allowed order, because the rules fit the numbers. At each drop of the list the value must increase strictly. Conversely, let an allowed order with $d$ drops be given. The maps that belong to it are the sequences $0\leq f_1\leq\dots\leq f_p\leq k$ with strict increase at the $d$ drops. Subtracting 1 after each drop shows that there are $\binom{p+k-d}p$ of them.
+? Remove the strict steps | What remains are weakly increasing sequences with values up to $k-d$.
+Now $\sum_k\binom{p+k-d}p\,t^k=\frac{t^d}{(1-t)^{p+1}}$. Adding over all allowed orders gives the claim.
+? The negative binomial series | Each order contributes one term $t^d$.
+::
+For two queues of lengths $m$ and $n$ the maps for the two queues are independent, and $\Omega(k)=\binom{m+k}m\binom{n+k}n$. So Lemma 2 is equivalent to the identity
+? An identity as a by-product | It can also be proved by comparing coefficients.
+$$\sum_{k\geq0}\binom{m+k}m\binom{n+k}n\,t^k=\frac{\sum_j\binom mj\binom nj\,t^j}{(1-t)^{m+n+1}}.$$
+? Vandermonde in disguise | For $n=0$ it is the binomial series.
+# 9. What the counterexample does not destroy | Log-concavity
+? One peak without real zeros | The coefficients of the counterexample still behave well.
+Real zeros imply that the coefficients are log-concave, but not conversely. The polynomials of Section 3 show the difference.
+? Three properties | Real zeros imply log-concavity, and log-concavity of positive numbers implies a single peak.
+:: Proposition 9 (Still log-concave) | status: full
+? The weaker statement survives | For all lengths $m$ and $n$.
+The coefficients $\binom mk\binom nk$, $k\geq1$, of $W$ form a log-concave sequence.
+? No contradiction | The number 1 that was removed is the first coefficient. The inequality for $k=1$ only becomes easier.
+::
+:: Proof | status: full
+? Products of log-concave sequences | One line for each factor.
+For binomial coefficients $\binom mk^2\geq\binom m{k-1}\binom m{k+1}$, because the quotient $\binom m{k+1}/\binom mk=\frac{m-k}{k+1}$ decreases in $k$. The product of two log-concave sequences of positive numbers is log-concave. Leaving out the first term does not affect the other inequalities.
+? Decreasing quotients | This is the usual way to check log-concavity.
+::
+Whether $W$ always has a single peak for general labelled posets is a different question. For posets whose rules fit the numbers the answer is also not known in general.
+? The open part | Stembridge’s examples show that real zeros fail there too.

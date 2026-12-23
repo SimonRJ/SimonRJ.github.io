@@ -340,3 +340,31 @@ What did our computer check? For all 625 timetables with up to seven talks and f
 ? A test, not a proof | But it protects against mistakes in our own explanation.
 **In your own words.** A hard positivity question became easy after the right experiment was found. The search for such an experiment is typical of modern mathematics, and also of engineering: if a formula is hard to understand, look for a process that produces it. Random processes with exact formulas are used to plan networks, to test chips and to estimate the reliability of power systems.
 ? Try it | Take $e=(0,0,1,1)$. Let the boxes fall by hand. You should find the shapes $(4)$ and $(3,1)$ with the probabilities $\frac13$ and $\frac23$ for $q=1$.
+
+# 11. The path with four talks | An example with all steps
+? The process in full | All falling boxes for the timetable $0,0,1,2$, with $q=1$.
+Let four talks overlap only with their neighbours, so $e=(0,0,1,2)$. We follow the process of Section 4 for $q=1$, where $[k]=k$.
+? A path | The graph is a path with four points.
+Box 1 falls on column 1. Box 2 has level 0, so column 1 is red and box 2 falls on column 2. Box 3 has level 1. It falls on column 1 or on column 3, each with probability $\frac12$. In the first case the tops are 3 and 2. For box 4 with level 2 only column 2 is a possible place, and the pile ends with two rows of length 2. In the second case the tops are $1,2,3$. Box 4 falls on column 1 with probability $\frac23$ and on column 4 with probability $\frac13$.
+? Three shapes | Rows are read from the bottom of the pile. The probabilities add up to 1.
+| shape $\lambda$ | $P_\lambda$ | $c_\lambda=P_\lambda\,\lambda_1!\lambda_2!\cdots$ |
+| $(2,2)$ | $\frac12$ | 2 |
+| $(3,1)$ | $\frac12\cdot\frac23=\frac13$ | 2 |
+| $(4)$ | $\frac12\cdot\frac13=\frac16$ | 4 |
+? From probabilities to coefficients | All coefficients are whole numbers, although the probabilities are fractions.
+So $X=4\,e_4+2\,e_3e_1+2\,e_2e_2$. One can check the result with a theorem of Stanley. The sum of all $c_\lambda$ for which $\lambda$ has $j$ parts is the number of acyclic orientations of the graph with exactly $j$ sinks. A path with four points has $2^3=8$ orientations, all acyclic. Four of them have one sink, and four have two sinks. Indeed $c_4=4$ and $c_{31}+c_{22}=4$.
+? An independent check | An orientation gives each line a direction. A sink is a point without outgoing arrow.
+# 12. Consequences of positivity | Schur functions and sinks
+? What e-positivity implies | It is stronger than most other positivity statements about colourings.
+:: Proposition 19 (Schur positivity) | status: full
+? A weaker statement | It had been proved earlier by Gasharov, with a direct counting argument.
+If $X$ is a combination of the $e_\lambda$ with non-negative coefficients, then it is also a combination of Schur functions with non-negative coefficients.
+? One direction only | The Schur function $s_{21}=e_2e_1-e_3$ shows that the converse fails.
+::
+:: Proof | status: full
+? Kostka numbers again | Products of elementary functions are characters of representations.
+We have $e_\lambda=\sum_\mu K_{\mu',\lambda}\,s_\mu$, where the $K$ are numbers of tableaux and hence not negative. Insert this into $X=\sum c_\lambda e_\lambda$.
+? Pieri’s rule | Multiplying by $e_k$ adds $k$ boxes, no two of them in the same row.
+::
+In terms of representations, Theorem 6 says more. The refined function $X(q)$ is, up to a sign twist, the character of $S_n$ on the cohomology of a Hessenberg variety. This was conjectured by Shareshian and Wachs and proved by Brosnan and Chow and by Guay-Paquet. Positivity in the basis $e_\lambda$ means that this representation has the character of a sum of permutation representations on cosets of Young subgroups. A permutation basis that explains it geometrically is not known in general.
+? The geometric meaning | A proof of positivity by geometry would have to find such a basis. Hikita’s proof finds the numbers without it.

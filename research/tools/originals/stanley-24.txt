@@ -244,3 +244,36 @@ The paper also shows that sums over smaller assignments ($k$ workers and $k$ job
 ? Checked by computer | For all permutations with up to six numbers and for Grace’s formula up to $n=4$.
 **In your own words.** The proof turns “all zeros are real” into “nothing can be zero in a half-plane”. Then a picture is enough: forces that all pull to the same side cannot cancel. This half-plane method was used in 2013 to solve the famous Kadison–Singer problem, which came from quantum physics.
 ? Try it | Take the columns $(1,0)$ and $(2,0)$. The permanent of $z+a_{ij}$ is $(z+1)z+(z+2)z=z(2z+3)$. Now turn the second column round and compute again. Are the zeros still real?
+
+# 10. Van der Waerden’s inequality | A proof with stable polynomials
+? The other direction | Section 8 mentions the lower bound for permanents. Leonid Gurvits found a short proof that uses stability.
+:: Theorem 15 (Egorychev and Falikman) | status: full
+? The minimum of the permanent | Equality holds for the table in which all entries are $\frac1n$.
+Let $A$ be an $n\times n$ table with non-negative entries in which all rows and all columns have the sum 1. Then $\mathrm{per}(A)\geq\frac{n!}{n^n}$.
+? For n = 2 | The table is $\begin{pmatrix}a&1-a\\1-a&a\end{pmatrix}$ with permanent $a^2+(1-a)^2\geq\frac12$.
+::
+Consider the polynomial $p(x_1,\dots,x_n)=\prod_i(a_{i1}x_1+\dots+a_{in}x_n)$. It is stable, since each factor has an imaginary part that is not 0 if all $x_j$ are in $\mathbb H$. The permanent is the coefficient of $x_1x_2\cdots x_n$. Define the *capacity* $\mathrm{cap}(p)$ as the infimum of $\frac{p(x)}{x_1\cdots x_n}$ over all positive $x$.
+? A lower bound for a coefficient | The capacity is easy to estimate, the coefficient is not. The proof connects them one variable at a time.
+:: Lemma 16 (One variable) | status: full
+? The only place where real zeros are used | The function $g(k)=\left(\frac{k-1}k\right)^{k-1}$, with $g(1)=1$, decreases to $\frac1e$.
+Let $R(t)$ be a polynomial of degree at most $k$ with non-negative coefficients and only real zeros. If $R(t)\geq Ct$ for all $t\gt0$, then $R'(0)\geq g(k)\,C$.
+? A tangent at zero | Without real zeros $R'(0)$ could be 0 although $R(t)\geq Ct$, as for $1+t^2$.
+::
+:: Proof | status: full
+? Arithmetic and geometric mean | The choice of $t$ is optimal.
+If $R(0)=0$, then $R'(0)=\lim R(t)/t\geq C$. Otherwise $R(t)=R(0)\prod_{j=1}^k(1+a_jt)$ with $a_j\geq0$, and $R'(0)=R(0)\sum a_j$. If $R'(0)=0$, then $R$ is constant and $C\leq0$. Let $s=\sum a_j\gt0$. The inequality between the means gives $R(t)\leq R(0)\bigl(1+\frac{st}k\bigr)^k$. For $k\geq2$ and $t=\frac k{(k-1)s}$ we get
+? Insert the best value | For $k=1$ the claim is clear, because $R(t)=R(0)+R'(0)t$ and one lets $t$ grow.
+$$C\leq\frac{R(t)}t\leq R(0)\,s\,\frac{k-1}k\Bigl(\frac k{k-1}\Bigr)^k=R'(0)\Bigl(\frac k{k-1}\Bigr)^{k-1}.$$
+? Rearranged | This is $R'(0)\geq g(k)\,C$.
+::
+:: Proof of Theorem 15 | status: full
+? Remove the variables one by one | Each step costs a factor $g(k)$, and the product of these factors is $\frac{n!}{n^n}$.
+**The capacity is at least 1.** By the weighted inequality of the means $\sum_ja_{ij}x_j\geq\prod_jx_j^{a_{ij}}$, since the row sums are 1. Multiplying over $i$ and using that the column sums are 1 gives $p(x)\geq x_1\cdots x_n$.
+? Both conditions are used | Rows for the inequality, columns for the product.
+**One step.** Let $q(x_1,\dots,x_{n-1})$ be the derivative of $p$ with respect to $x_n$ at $x_n=0$. For fixed positive $x_1,\dots,x_{n-1}$ the polynomial $R(t)=p(x_1,\dots,x_{n-1},t)$ has non-negative coefficients and, because $p$ is stable, only real zeros. Its degree is at most $n$, and $R(t)\geq\mathrm{cap}(p)\,x_1\cdots x_{n-1}\,t$. By Lemma 16 $\mathrm{cap}(q)\geq g(n)\,\mathrm{cap}(p)$. As a limit of stable polynomials $q$ is stable or 0.
+? Hurwitz’s theorem | A limit of polynomials without zeros in a region has no zeros there, or it is identically 0.
+**The end.** After $n$ steps the coefficient of $x_1\cdots x_n$ is left, and the polynomials have the degrees $n,n-1,\dots,1$. So $\mathrm{per}(A)\geq g(n)\,g(n-1)\cdots g(1)$. Since $g(k)=\frac{k!}{k^k}\Big/\frac{(k-1)!}{(k-1)^{k-1}}$, the product telescopes to $\frac{n!}{n^n}$.
+? A telescoping product | The degree goes down by one in each step because $q$ is homogeneous of degree $n-1$.
+::
+Together with Theorem 13 this gives bounds in both directions for tables with sorted columns: if all column sums are 1, then $\mathrm{per}(A)\leq\frac{n!}{n^n}$. If the row sums are 1 as well, then sorted columns force all entries to be $\frac1n$, and both bounds agree.
+? The two theorems meet | In a table with sorted columns the first row has the largest entries. Equal row sums then make all entries of a column equal.

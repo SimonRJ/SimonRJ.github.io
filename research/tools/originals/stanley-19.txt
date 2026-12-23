@@ -309,3 +309,42 @@ Haiman’s conjecture is open for $n\geq11$ in general. For the special partitio
 ? Forty times more | Possible perhaps, but a new idea would be better.
 What can we learn from this work? Compress before you compute. Use symmetries. Test with independent programs. And say clearly what has been tested and what has not.
 ? A good motto for every engineer | Bridges, power grids and spacecraft are designed with such programs. People who can both prove and compute are in demand everywhere.
+
+# 11. Monomial characters and symmetric functions | Where the name comes from
+? A dictionary | Class functions on $S_n$ correspond to symmetric functions of degree $n$. Under this correspondence the $\varphi^\lambda$ become the simplest symmetric functions.
+Frobenius attached to a class function $f$ on $S_n$ the symmetric function $\mathrm{ch}(f)=\frac1{n!}\sum_\sigma f(\sigma)\,p_{\sigma}$, where $p_\sigma$ is the product of the power sums $p_k=\sum x_i^k$ over the cycle lengths $k$ of $\sigma$. This map is an isomorphism, and it respects the scalar products.
+? The characteristic map | The trivial character goes to $h_n$, the sign to $e_n$, and the irreducible character $\chi^a$ to the Schur function $s_a$.
+:: Proposition 17 (Monomial functions) | status: full
+? The name explained | $\varphi^\lambda$ corresponds to $m_\lambda$, the sum of all different rearrangements of the monomial $x^\lambda$.
+$\mathrm{ch}(\varphi^\lambda)=m_\lambda$. In particular $\varphi^{(1^n)}$ is the sign character, $\varphi^{(n)}$ is $n$ on the $n$-cycles and 0 elsewhere, and $\chi^a=\sum_\mu K_{a,\mu}\varphi^\mu$.
+? Three consequences | The last one was used in Section 8.
+::
+:: Proof | status: full
+? Dual bases | The averages in Definition 1 are scalar products with the complete symmetric functions.
+The average of $f$ over $S_\mu$ is the scalar product of $f$ with the character induced from the trivial character of $S_\mu$. The characteristic of this induced character is $h_\mu=h_{\mu_1}h_{\mu_2}\cdots$. So Definition 1 says $\langle\mathrm{ch}(\varphi^\lambda),h_\mu\rangle=1$ for $\mu=\lambda$ and 0 otherwise. The monomial functions are exactly the dual basis of the $h_\mu$.
+? Frobenius reciprocity | It turns an average over a subgroup into a scalar product on the whole group.
+The special cases follow from $m_{(1^n)}=e_n$, $m_{(n)}=p_n$ and $s_a=\sum_\mu K_{a,\mu}m_\mu$. The class function with characteristic $p_n$ is supported on the $n$-cycles, and there it has the value $n$, since there are $(n-1)!$ of them.
+? Reading off values | For $n=3$: $m_{21}=p_2p_1-p_3$, so $\varphi^{(2,1)}$ is 2 on exchanges, $-3$ on three-cycles and 0 at the identity.
+::
+Two cases of Stembridge’s conjecture are now obvious. For $\lambda=(1^n)$ the immanant is the determinant. For $\lambda=(n)$ it is $n$ times the sum of the products for the $n$-cycles, and all entries of the table are non-negative.
+? The two ends | The difficult cases lie between them, where the character has both signs.
+# 12. Size three without a computer | Stembridge’s conjecture for $n=3$
+? A direct proof | For $n=3$ only $\lambda=(2,1)$ remains. The proof uses inequalities for $2\times2$ determinants.
+Write the six products of a totally non-negative table of size 3 as
+? Names for the products | $A$, $B$, $C$ belong to the three exchanges, $D$ and $E$ to the three-cycles.
+$$A=x_{12}x_{21}x_{33},\quad B=x_{11}x_{23}x_{32},\quad C=x_{13}x_{22}x_{31},\quad D=x_{12}x_{23}x_{31},\quad E=x_{13}x_{21}x_{32}.$$
+? The identity is missing | Its product $x_{11}x_{22}x_{33}$ has the weight 0 in this immanant.
+:: Proposition 18 (The immanant for (2,1)) | status: full
+? Non-negative | This is $2(A+B+C)-3(D+E)$ in terms of the character values 2 and $-3$.
+On totally non-negative tables of size 3 we have $2(A+B+C)\geq3(D+E)$.
+? Sharp | For the table with all entries 1 both sides are 6.
+::
+:: Proof | status: full
+? Three inequalities added up | Each of them is a statement about minors.
+From $x_{23}x_{31}\leq x_{21}x_{33}$ and $x_{13}x_{21}\leq x_{11}x_{23}$ we get $D\leq A$ and $E\leq B$. So $A+B\geq D+E$.
+? Two small determinants | The first uses the rows 2, 3 and the columns 1, 3, the second the rows 1, 2 and the columns 1, 3.
+For a totally non-negative table the determinant is at most the product of complementary diagonal minors (Koteljanskii). Expanding $x_{11}(x_{22}x_{33}-x_{23}x_{32})-\det\geq0$ gives $A+C\geq D+E$. Expanding $x_{33}(x_{11}x_{22}-x_{12}x_{21})-\det\geq0$ gives $B+C\geq D+E$. The sum of the three inequalities is the claim.
+? An inequality of Hadamard type | The same inequality holds for positive definite symmetric matrices.
+::
+For $n=4$ such direct arguments become long, and for larger $n$ they seem hopeless. The use of Kazhdan–Lusztig elements replaces them by a finite calculation for each $n$.
+? Why a general method is needed | The number of products grows like $n!$, and the inequalities between them become more complicated.
