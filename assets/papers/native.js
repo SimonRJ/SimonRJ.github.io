@@ -302,6 +302,14 @@ try {
  mark(body,'front');body.classList.add('front');mark(body.querySelector('h1'),'title');mark(body.querySelector('.ltx_authors,.author,.date'),'authors');
  body.querySelector('h1')?.classList.add('ptitle');
  const used=new Set(), assigned=new Map();
+ const numbers=parts.map(([,x])=>[x.kind,x.head].join(' '));
+ function numbered(u){
+  const tag=u.matches('table.ltx_eqn_table')?u.querySelector('.ltx_tag_equation')?.textContent.trim():'';
+  const title=u.matches('p')?u.closest('.ltx_theorem')?.querySelector('.ltx_title_theorem')?.textContent.match(/(?:Theorem|Lemma|Proposition|Corollary) [\d.]*\d/)?.[0]:'';
+  if(/^\(\d+\)$/.test(tag))return numbers.findIndex(k=>/^(?:Equation|Formula|Bound|Inequality|Definition)?s? ?\(/.test(k)&&k.split(' ').slice(0,2).join(' ').includes(tag));
+  if(title)return numbers.findIndex(k=>k.startsWith(title+' '));
+  return -1;
+ }
  // Align in reading order between matched headings. Nearby distinctive terms
  // separate neighbouring proof steps when paragraphs wrap differently.
  for(let j=1;j<anchors.length;j++){
@@ -314,7 +322,9 @@ try {
     let value=overlap(terms,lex[k])-.055*Math.abs(k-center);
     if(value>best){best=value;idx=k}
    }
-   last=idx;const [id,note]=parts[idx];
+   last=idx;
+   // A printed number beats word overlap. This changes only the note shown.
+   const exact=numbered(units[t]),[id,note]=parts[exact<0?idx:exact];
    const key=used.has(id)?'block'+t:id;used.add(id);notes[key]=note;assigned.set(units[t],key);
    mark(units[t],key);
   }
