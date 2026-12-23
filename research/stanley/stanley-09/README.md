@@ -11,7 +11,7 @@
 | Mathematical status | Open (reviewed 16 December 2026) |
 | Year posed (earliest) | 1950 Foulkes; stated 1999 |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/stanley-09.html) · [Film](https://simonrj.github.io/problems/films/stanley-09.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#stanley-09) · [Film](https://simonrj.github.io/problems/videos/stanley-09-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=12) |
 | Field guide | October 2026, page 54 (assessment: Open) |
 

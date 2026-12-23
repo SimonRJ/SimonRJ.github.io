@@ -12,7 +12,7 @@
 | Year posed (earliest) | 2021-01-10 |
 | Year solved/disproved | 2023-05-26 (preprint) · 2024 (journal) |
 | Lean 4 in this project | Published Lean formalisation |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-035.html) · [Film](https://simonrj.github.io/problems/films/opac-035.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-035) · [Film](https://simonrj.github.io/problems/videos/opac-035-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/) |
 | Field guide | October 2026, page 41 (assessment: Solved) |
 | Proof repository | [github.com/SimonRJ/opac-035](https://github.com/SimonRJ/opac-035) |

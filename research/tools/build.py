@@ -173,7 +173,7 @@ def main():
              "[Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and "
              f"{sum(r['Problem'].startswith('Stanley') for r in rows)} from "
              "[Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf). "
-             f"The pages in [`problems/`](../problems/) introduce each problem on the [website]({SITE}/#directory). "
+             f"Each problem has its own page on the [website]({SITE}/). "
              "These folders hold the working material behind them.", "",
              f"**Mathematical status:** {summary} (from [`problems/register.csv`](../problems/register.csv)).", "",
              "**Folders with project files:** " + ", ".join(
@@ -200,8 +200,7 @@ def main():
              "`lean/` for the Lean 4 project, `scripts/` for computations and `logs/` for their outputs.", "",
              "Projects mirrored from a separate release repository (OPAC-038 and Stanley-22) are copied "
              "unchanged, so their `SHA256SUMS` files still verify. The separate repositories and the Zenodo record "
-             "remain the citable releases. The website copies at `/opac-038/` and `/problems/stanley22/` "
-             "stay where they are so that existing links keep working.", "",
+             "remain the citable releases.", "",
              "## Status labels", "",
              "The mathematical status and the Lean column come from the register and describe the question as "
              "phrased on each page. A proposed or announced proof is labelled separately and is not counted "

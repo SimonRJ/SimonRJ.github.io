@@ -2,7 +2,7 @@
 
 # Research folders
 
-This folder has one working folder for every problem on the site: 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf). The pages in [`problems/`](../problems/) introduce each problem on the [website](https://simonrj.github.io/#directory). These folders hold the working material behind them.
+This folder has one working folder for every problem on the site: 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf). Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
 
 **Mathematical status:** 26 solved · 5 disproved · 1 announced · 1 proof proposed · 7 open with partial results · 23 open (from [`problems/register.csv`](../problems/register.csv)).
 
@@ -100,7 +100,7 @@ Each problem folder contains:
 - `README.md`: a card generated from the register, with the status, the sources and links to the problem page, film and original question. Don't edit it by hand.
 - `project/` (when work exists): the working project. Inside it, keep one entry file (`README.md` or `START-HERE.md`) and, for new work, use `notes/` for the written argument, `lean/` for the Lean 4 project, `scripts/` for computations and `logs/` for their outputs.
 
-Projects mirrored from a separate release repository (OPAC-038 and Stanley-22) are copied unchanged, so their `SHA256SUMS` files still verify. The separate repositories and the Zenodo record remain the citable releases. The website copies at `/opac-038/` and `/problems/stanley22/` stay where they are so that existing links keep working.
+Projects mirrored from a separate release repository (OPAC-038 and Stanley-22) are copied unchanged, so their `SHA256SUMS` files still verify. The separate repositories and the Zenodo record remain the citable releases.
 
 ## Status labels
 

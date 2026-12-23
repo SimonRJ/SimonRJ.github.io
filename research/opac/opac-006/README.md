@@ -12,7 +12,7 @@
 | Year posed (earliest) | 2016-12-20 |
 | Year solved/disproved | 2020 (preprint) · 2022 (journal) |
 | Lean 4 in this project | Published Lean formalisation |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-006.html) · [Film](https://simonrj.github.io/problems/films/opac-006.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-006) · [Film](https://simonrj.github.io/problems/videos/opac-006-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/08/sorting-via-chip-firing/) |
 | Field guide | October 2026, page 12 (assessment: Solved) |
 | Proof repository | [github.com/SimonRJ/opac-006](https://github.com/SimonRJ/opac-006) |

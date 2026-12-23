@@ -12,7 +12,7 @@
 | Year posed (earliest) | 1992 |
 | Year solved/disproved | 2026-11-08/09 proposed (preprint) |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/stanley-17.html) · [Film](https://simonrj.github.io/problems/films/stanley-17.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#stanley-17) · [Film](https://simonrj.github.io/problems/videos/stanley-17-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=19) |
 | Field guide | October 2026, page 62 (assessment: Open) |
 

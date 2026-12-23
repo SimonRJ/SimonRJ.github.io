@@ -12,7 +12,7 @@
 | Year posed (earliest) | 1978/1986 |
 | Year solved/disproved | 2004-08-23 general; 2004-11-27 natural (preprint) · 2004; 2006/2007 (journal) |
 | Lean 4 in this project | Published Lean formalisation of a known counterexample |
-| Introduction | [Problem page](https://simonrj.github.io/problems/stanley-20.html) · [Film](https://simonrj.github.io/problems/films/stanley-20.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#stanley-20) · [Film](https://simonrj.github.io/problems/videos/stanley-20-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=23) |
 | Field guide | October 2026, page 65 (assessment: Resolved negatively) |
 | Proof repository | [github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-20/project](https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-20/project) |

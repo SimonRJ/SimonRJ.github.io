@@ -12,7 +12,7 @@
 | Year posed (earliest) | 2018-03-22 |
 | Year solved/disproved | 2026-09-11 SSRN (preprint) |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-018.html) · [Film](https://simonrj.github.io/problems/films/opac-018.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-018) · [Film](https://simonrj.github.io/problems/videos/opac-018-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/) |
 | Field guide | October 2026, page 24 (assessment: Status uncertain) |
 

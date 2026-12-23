@@ -12,7 +12,7 @@
 | Year posed (earliest) | 1999 print; 1997 conf |
 | Year solved/disproved | 2010-10-13 (preprint) · 2011 (journal) |
 | Lean 4 in this project | Published Lean formalisation |
-| Introduction | [Problem page](https://simonrj.github.io/problems/stanley-24.html) · [Film](https://simonrj.github.io/problems/films/stanley-24.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#stanley-24) · [Film](https://simonrj.github.io/problems/videos/stanley-24-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=26) |
 | Field guide | October 2026, page 69 (assessment: Solved) |
 | Proof repository | [github.com/SimonRJ/stanley-24](https://github.com/SimonRJ/stanley-24) |

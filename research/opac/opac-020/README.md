@@ -11,7 +11,7 @@
 | Mathematical status | Open · partial (reviewed 16 December 2026) |
 | Year posed (earliest) | unknown roots <=1935 |
 | Lean 4 in this project | Planned |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-020.html) · [Film](https://simonrj.github.io/problems/films/opac-020.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-020) · [Film](https://simonrj.github.io/problems/videos/opac-020-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/11/17/the-restriction-problem/) |
 | Field guide | October 2026, page 26 (assessment: Partial progress) |
 

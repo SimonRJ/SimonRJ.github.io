@@ -12,7 +12,7 @@
 | Year posed (earliest) | 1993 |
 | Year solved/disproved | 2018-11-20 (preprint) · 2021-12-15 (journal) |
 | Lean 4 in this project | Published Lean formalisation of a known counterexample |
-| Introduction | [Problem page](https://simonrj.github.io/problems/stanley-05.html) · [Film](https://simonrj.github.io/problems/films/stanley-05.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#stanley-05) · [Film](https://simonrj.github.io/problems/videos/stanley-05-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=6) |
 | Field guide | October 2026, page 50 (assessment: Resolved negatively) |
 | Proof repository | [github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-05/project](https://github.com/SimonRJ/SimonRJ.github.io/tree/main/research/stanley/stanley-05/project) |

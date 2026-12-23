@@ -12,7 +12,7 @@
 | Year posed (earliest) | 2009-03-16 |
 | Year solved/disproved | unknown (preprint) |
 | Lean 4 in this project | Published Lean formalisation |
-| Introduction | [Problem page](https://simonrj.github.io/problems/opac-009.html) · [Film](https://simonrj.github.io/problems/films/opac-009.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/#opac-009) · [Film](https://simonrj.github.io/problems/videos/opac-009-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/) |
 | Field guide | October 2026, page 15 (assessment: Open) |
 | Proof repository | [github.com/SimonRJ/opac-009](https://github.com/SimonRJ/opac-009) |
@@ -21,7 +21,7 @@
 
 A Schur product in the two-row cone spans an extreme ray exactly when its factors are nested in White’s sense. The manuscript from David Anderson’s project covers repeated parts and repeated factors. An AI-assisted review found no gap in the written proof, so this site counts it as solved. The OPAC moderator called it a possible resolution. No peer review was found; the result is now also verified in Lean 4 in this project (see Proof repository).
 
-Sources: [github.com/pseudoeffective/opac009](https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf) · [github.com/pseudoeffective/opac009](https://github.com/pseudoeffective/opac009) · [arXiv 0903.2831](https://arxiv.org/abs/0903.2831v2) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/) · [simonrj.github.io](https://simonrj.github.io/problems/check-opac-009.py) · [github.com/SimonRJ/opac-009](https://github.com/SimonRJ/opac-009)
+Sources: [github.com/pseudoeffective/opac009](https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf) · [github.com/pseudoeffective/opac009](https://github.com/pseudoeffective/opac009) · [arXiv 0903.2831](https://arxiv.org/abs/0903.2831v2) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/) · [simonrj.github.io](https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/opac/opac-009/check-opac-009.py) · [github.com/SimonRJ/opac-009](https://github.com/SimonRJ/opac-009)
 
 ## Work in this folder
 
