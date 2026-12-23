@@ -6,7 +6,7 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 
 **Mathematical status:** 26 solved · 5 disproved · 1 announced · 1 proof proposed · 7 open with partial results · 23 open (from [`problems/register.csv`](../problems/register.csv)).
 
-**Folders with project files:** [OPAC-016](opac/opac-016/), [OPAC-038](opac/opac-038/), [Stanley-22](stanley/stanley-22/).
+**Folders with project files:** [OPAC-016](opac/opac-016/), [OPAC-038](opac/opac-038/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/).
 
 ## OPAC problems
 
@@ -74,7 +74,7 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 | [Stanley-17](stanley/stanley-17/) | Beyond the determinant | Representations & symmetric functions | Proof proposed | Planned |  |
 | [Stanley-18](stanley/stanley-18/) | Reweighting a matrix of shapes | Representations & symmetric functions | Open · partial | Planned |  |
 | [Stanley-19](stanley/stanley-19/) | A mirror and a single peak | Representations & symmetric functions | Open · partial | Planned |  |
-| [Stanley-20](stanley/stanley-20/) | Counting drops in an ordered list | Real zeros & total positivity | Disproved | Planned |  |
+| [Stanley-20](stanley/stanley-20/) | Counting drops in an ordered list | Real zeros & total positivity | Disproved | Published Lean formalisation of a known counterexample | Project files |
 | [Stanley-21](stanley/stanley-21/) | Colouring pairs that cannot be compared | Real zeros & total positivity | Solved | Planned |  |
 | [Stanley-22](stanley/stanley-22/) | How can counting give −64? | Graph theory | Disproved | Published Lean formalisation of known counterexamples | Project files |
 | [Stanley-23](stanley/stanley-23/) | Choosing vertices that never touch | Real zeros & total positivity | Solved | Planned |  |
