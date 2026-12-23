@@ -4953,8 +4953,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "A geometric reason for positive coefficients",
-"meta": "Kazhdan–Lusztig positivity for every Coxeter group",
+"title": "Positive numbers from geometry without a space",
+"meta": "Kazhdan–Lusztig polynomials have no minus signs · Our own full explanation with 7 pictures and activities",
 "href": "read/stanley-15.html",
 "state": "available",
 "badge": "Interactive",
