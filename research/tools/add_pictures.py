@@ -17,6 +17,6 @@ for page in sorted((ROOT/'read').glob('*.html')):
     # Before the first deferred script, so the reader finds everything ready.
     t, n = re.subn(r'(?=<script src="\.\./assets/formula\.js)', TAGS, t, count=1)
     assert n == 1, page
-    page.write_text(re.sub(r'reader\.js\?v=\w+', 'reader.js?v=pics6', t))
+    page.write_text(re.sub(r'reader\.js\?v=\w+', 'reader.js?v=pics7', t))
 native = ROOT/'assets/papers/native.js'
-native.write_text(re.sub(r'reader\.js\?v=\w+', 'reader.js?v=pics6', native.read_text()))
+native.write_text(re.sub(r'reader\.js\?v=\w+', 'reader.js?v=pics7', native.read_text()))

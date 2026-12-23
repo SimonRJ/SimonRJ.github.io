@@ -130,13 +130,48 @@ function within(el, id) {
 function narrow() { return innerWidth < 960; }
 
 /* ---------- the panel ---------- */
+/* A part without a picture of its own shows the nearest one in the paper. */
+var pictured = null, place = null, shown = null;
+function picture(el, x, isPreview) {
+ if (x.viz && VIZ[x.viz]) return { key: x.viz, own: true };
+ if (/source|reference|author/i.test(x.kind || '') || el.closest('.ltx_bibliography,.references,#references')) return null;
+ if (!isPreview && window.formulaGuide?.is(el)) return null;
+ place = place || new Map(regions.map(function (r, i) { return [r, i]; }));
+ pictured = pictured || regions.filter(function (r) { var k = (X[idOf(r)] || {}).viz; return k && VIZ[k]; });
+ var plan = ((window.LAB_PLAN || {})[location.pathname.split('/').pop().replace('.html', '')] || []).filter(function (l) { return window.LABS && window.LABS[l[0]]; });
+ // A paper with hardly any pictures of its own uses its activities, spread along the text.
+ if (pictured.length < 3 || new Set(pictured.map(function (r) { return X[idOf(r)].viz; })).size < 2) if (plan.length) {
+  var i = Math.min(plan.length - 1, Math.floor(place.get(el) / regions.length * plan.length));
+  return { key: 'activity-' + i, lab: plan[i] };
+ }
+ var at = place.get(el), best = null, gap = Infinity;
+ pictured.forEach(function (r) {
+  // Prefer a picture inside this part, then one just before it, then one just after.
+  var d = el.contains(r) ? 0 : place.get(r) - at, cost = d > 0 ? 2 * d : -d;
+  if (d && X[idOf(r)].head === x.head) cost /= 1000; // The same topic elsewhere in the paper.
+  if (r.dataset.r === 'front' && d) cost += regions.length;
+  if (cost < gap) { gap = cost; best = r; }
+ });
+ return best && { key: X[idOf(best)].viz };
+}
+function mountPicture(slot, show) {
+ // Keep a running animation when the pointer moves to a part with the same picture.
+ if (!shown || shown.key !== show.key) {
+  var box = doc.createElement('div'), v = doc.createElement('div');
+  v.className = 'viz'; v.id = 'viz'; box.className = 'p-show'; box.append(v); slot.replaceWith(box);
+  shown = { key: show.key, box: box };
+  if (show.lab) window.mountLab(v, show.lab[0], show.lab[2] || {});
+  else { VIZ[show.key](v); math(v); window.visualGuide?.decorate(v, show.key); }
+ } else slot.replaceWith(shown.box);
+ shown.box.querySelector('.p-near')?.remove();
+ if (!show.own) { var h = doc.createElement('h3'); h.className = 'p-near'; h.textContent = show.lab ? 'Something to try from this paper’s topic' : 'The nearest picture in this paper'; shown.box.prepend(h); }
+}
 var panel = $('#panelIn');
 function render(el, isPreview) {
  window.visualGuide?.beforeRender();
  var id = idOf(el), x = X[id] || { kind: 'Part', head: 'This part', say: 'No note yet.' };
  var chain = [], p = parentOf(el);
  while (p) { chain.unshift(p); p = parentOf(p); }
- var kids = childrenOf(el);
  var i = walk.indexOf(el);
  var out = '<div class="p-top"><nav class="p-crumbs" aria-label="Where this part sits">' +
   chain.map(function (c) { return '<button type="button" data-go="' + idOf(c) + '">' + esc((X[idOf(c)] || {}).kind || '') + '</button><span aria-hidden="true">›</span>'; }).join('') +
@@ -145,12 +180,12 @@ function render(el, isPreview) {
   '<h2 class="p-head">' + x.head + '</h2>' +
   '<div class="p-say">' + x.say + '</div>';
  if (x.sym && x.sym.length) out += '<div class="p-sym"><h3>The symbols</h3><dl>' + x.sym.map(function (s) { return '<div><dt>' + tex(s[0]) + '</dt><dd>' + s[1] + '</dd></div>'; }).join('') + '</dl></div>';
- if (x.viz && VIZ[x.viz]) out += '<div class="viz" id="viz"></div>';
+ var show = picture(el, x, isPreview);
+ if (show) out += '<div id="pshow"></div>';
  if (x.detail) out += '<div class="p-detail"><h3>In plain terms</h3>' + x.detail + '</div>';
  if (x.deep) out += '<div class="p-deep"><h3>In more depth</h3><p>' + x.deep + '</p></div>';
  if (x.why) out += '<div class="p-why"><h3>Why it is here</h3><p>' + x.why + '</p></div>';
  if (x.note) out += '<div class="p-note">' + x.note + '</div>';
- if (kids.length && kids.length <= 30) out += '<div class="p-kids"><h3>Inside this part</h3><div>' + kids.map(function (k) { var kx = X[idOf(k)] || {}; return '<button type="button" data-go="' + idOf(k) + '"><span class="kchip k-' + kindClass(kx.kind) + '">' + esc(kx.kind || '') + '</span>' + stripTags(kx.head || '') + '</button>'; }).join('') + '</div></div>';
  out += '<div class="p-nav">' +
   '<button type="button" class="btn" data-step="-1"' + (i === 0 || i < 0 && !P.pictures ? ' disabled' : '') + '>Previous</button>' +
   (chain.length ? '<button type="button" class="btn" data-go="' + idOf(chain[chain.length - 1]) + '">Zoom out</button>' : '') +
@@ -161,7 +196,7 @@ function render(el, isPreview) {
   try { window.formulaGuide.mount(el,panel,x,P,math); }
   catch (error) { console.error('Formula walkthrough',error); }
  }
- if (x.viz && VIZ[x.viz]) { var v = $('#viz'); VIZ[x.viz](v); math(v); window.visualGuide?.decorate(v,x.viz); }
+ if (show) mountPicture($('#pshow'), show);
  doc.body.classList.add('has-sel');
  doc.body.classList.remove('sheet-min');
  if (typeof P.selected === 'function') P.selected(id, i, walk.length, !!isPreview);
