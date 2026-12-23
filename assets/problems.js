@@ -5334,7 +5334,7 @@ window.PROBLEMS = [
 "badge": "Partial result",
 "also": [
 {
-"title": "Hooks of every size",
+"title": "Hooks: one hill for every rearrangement",
 "href": "read/stanley-19b.html"
 }
 ],

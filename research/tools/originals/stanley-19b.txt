@@ -1,0 +1,267 @@
+@title Hooks: one hill for every rearrangement
+@tile Haiman’s conjecture for hook shapes
+@skip bruhat choose products
+@kicker Stanley Problem 19 · Second paper by McNulty · Hook shapes
+@lede A computer can check sizes up to ten. A proof is needed for all sizes. For one family of shapes, the hooks, Keith McNulty found two proofs. The first one gives each point its own share and shows that no share is negative. The second one uses geometry to show that the numbers rise to the middle and then fall. This page follows the first proof closely and tells the story of the second.
+@by Keith McNulty
+@paper Keith McNulty, “A proof of Haiman’s conjecture for hook shapes”, version 1, 7 December 2026
+@source https://arxiv.org/abs/2612.11330v1
+@pdf https://arxiv.org/pdf/2612.11330v1
+@scope **What this page proves.** We prove in full: the splitting over points for $q=1$, the telescope behind the general splitting, the cancellation of the critical terms, the one-hill property for hooks with a single row, and the counting formula with arrows for one row. We quote a theorem of Grojnowski and Haiman about positivity and basic facts about the Hecke algebra. We outline the recursion, the general formula with arrows, and the geometric proof for all hooks. Our own program confirmed the statements for all $w$ up to size 5. The author states that an AI assistant helped with programs and text, and that the author checked the results and is responsible for them.
+@sym n | The number of points.
+@sym (a,1^b) | A hook: one row of length $a$ and $b$ more rows of length 1, with $a+b=n$.
+@sym T_x | The standard basis element for $x$ in the Hecke algebra.
+@sym K_w | The Kazhdan–Lusztig element for $w$, a sum of $P_{x,w}(q)\,T_x$.
+@sym \ell(w) | The number of pairs that $w$ puts in the wrong order.
+@sym \Phi^{(a)}_v | The share of the point $v$ for the hook with the row $a$.
+@sym \lambda_n | The share of the point 1 for the hook with one row of length $n$.
+@sym [n]_q | The sum $1+q+\cdots+q^{n-1}$.
+
+# 1. What is to be shown? | Hooks
+? The question in short | The first page on Problem 19 explains it in detail.
+A *hook* $(a,1^b)$ is a shape with one row of $a$ boxes and a column of $b$ more boxes below its first box. For each shape there is a monomial character $\varphi$, and for each rearrangement $w$ of $1,\dots,n$ there is an element
+? Shape and rearrangement | We insert the second into the first and get a polynomial.
+$$K_w=\sum_{x\leq w}P_{x,w}(q)\,T_x$$
+? The Kazhdan–Lusztig element | $T_x$ are the basis elements of the Hecke algebra. For $q=1$ they multiply like rearrangements.
+in the Hecke algebra. Its rules are $T_xT_s=T_{xs}$ if the exchange $s$ makes $x$ longer, and $T_s^2=(q-1)T_s+q$.
+? A deformed group | For $q=1$ the second rule becomes $T_s^2=1$.
+:: Theorem 1 (McNulty) | paper: Theorem 1.2
+? For all sizes | Hooks of every size, every $w$, and with the variable $q$.
+Let $\varphi$ be the monomial character of a hook $(a,1^b)$ and let $w$ be any rearrangement of $n=a+b$ things. Then the polynomial $\varphi(K_w)$ has non-negative integer coefficients. They are symmetric around $\ell(w)/2$ and rise up to the middle.
+? Positive, symmetric, one hill | For example $q+3q^2+3q^3+q^4$ for $a=3$ and $w=4231$.
+::
+Symmetry is easy, it comes from a symmetry of the Hecke algebra. The two hard parts are positivity and the single hill.
+? Two proofs | One for positivity, another one that gives both.
+
+# 2. Give each point its share | The case $q=1$
+? A sum over points | This idea is due to John Stembridge (1992).
+For $q=1$ the character $\varphi^\lambda$ is a function on rearrangements. It is determined by averages: over the group $S_\mu$ of rearrangements that stay in consecutive blocks of sizes $\mu_1,\mu_2,\dots$ the average is 1 if $\mu=\lambda$, and 0 otherwise. Now define for a point $v$
+? The definition of $\varphi^\lambda$ | We used it on the first page as well.
+$$f_v(\sigma)=\begin{cases}(-1)^{a-1}\,\mathrm{sgn}(\sigma)&\text{if the cycle of }\sigma\text{ through }v\text{ has at least }a\text{ points},\\0&\text{otherwise.}\end{cases}$$
+? The share of $v$ | $\mathrm{sgn}(\sigma)$ is $+1$ or $-1$, depending on whether the number of pairs in wrong order is even or odd.
+!cycle | Cycles and shares.
+? Tap two points to exchange their targets | Only points in long cycles get a share.
+:: Proposition 2 (Stembridge) | paper: Theorem 5.4 for $q=1$ | status: full
+? The shares add up to the character | For $a\geq2$.
+For $a\geq2$ we have $f_1+f_2+\cdots+f_n=\varphi^{(a,1^b)}$.
+? A formula without tables | One reads off the value from the cycles.
+::
+:: Proof | status: full
+? Compute averages | Block by block.
+Take first a single block with $m$ points and a point $v$ in it. Add up $\mathrm{sgn}(\sigma)$ over all $\sigma$ in $S_m$ for which the cycle through $v$ has exactly $k$ points. There are $(m-1)(m-2)\cdots(m-k+1)$ ways to choose this cycle, its sign is $(-1)^{k-1}$, and the other $m-k$ points are rearranged in all ways. The signs of these cancel, unless $m-k$ is 0 or 1. So for $k=m$ we get $(-1)^{m-1}(m-1)!$ and for $k=m-1\geq1$ we get $(-1)^m(m-1)!$, and otherwise 0.
+? Only two lengths survive | A set of two or more points has as many even as odd rearrangements.
+Now add over all $k\geq a$ and over the $m$ points $v$, and divide by $m!$. If $m>a$, both lengths are allowed and cancel. If $m\lt a$, none is allowed. For $m=a$ only $k=m$ is allowed, and with the factor $(-1)^{a-1}$ we get 1. For several blocks the point $v$ lies in one of them. The average of the sign over each of the other blocks is 0, unless this block has size 1. So the average is 1 exactly if one block has size $a$ and all others have size 1. This is the definition of $\varphi^{(a,1^b)}$.
+? Done | For $a=1$ each point gives 1, so one gets $n$ times the character.
+::
+
+# 3. The same with $q$ | Sequences instead of cycles
+? In the Hecke algebra there are no cycles any more | One needs another description of the shares.
+Follow a cycle: $v\to\sigma(v)\to\sigma(\sigma(v))\to\cdots$. To test whether it has at least $a$ points, one only has to remember $a-1$ different points at a time. So let $N_k$ be a vector space whose basis are the sequences $x=(x_1,\dots,x_k)$ of $k$ different points. The Hecke algebra acts on it. For the exchange $s$ of $i$ and $i+1$ write behind $x$ the remaining points in increasing order. Then
+? A memory with $k$ places | $sx$ is the sequence with $i$ and $i+1$ exchanged.
+$$T_s\,x=\begin{cases}-x&\text{if neither }i\text{ nor }i+1\text{ is in }x,\\-\,sx&\text{if }i\text{ stands before }i+1,\\(q-1)\,x-q\,sx&\text{if }i+1\text{ stands before }i.\end{cases}$$
+? Three simple rules | For $q=1$ this is the permutation of the points, with a sign for each exchange.
+:: Definition 3 (Shares) | paper: Definition 4.1
+? A shift by one place | The new point $v$ enters at the front, the last one is forgotten.
+Let $k=a-1$. For $h$ in the Hecke algebra let $\Phi^{(a)}_v(h)$ be $(-1)^k$ times the sum, over all $x$ that do not contain $v$, of the coefficient of $(x_1,\dots,x_k)$ in $h\cdot(v,x_1,\dots,x_{k-1})$.
+? Read it for $q=1$ | $h=\sigma$ must send $v$ to $x_1$, $x_1$ to $x_2$, and so on, and $v$ must not appear again among $k$ points. So the cycle of $v$ has more than $k$ points.
+::
+!shares | The shares of the four points for $n=4$.
+? Choose $w$ and $a$ | The shares are different polynomials. Their sum is symmetric with one hill.
+:: Theorem 4 (Splitting) | paper: Theorem 1.4(3) | status: outline
+? The shares still add up | Now for all $q$.
+For $a\geq2$ the sum $\Phi^{(a)}_1+\cdots+\Phi^{(a)}_n$ is the $q$-version of the character of the hook $(a,1^b)$.
+? No counting of cycles any more | One uses traces of matrices.
+::
+:: Proof (telescope in full, last step outlined) | status: outline
+? Three simple operations on sequences | Forget the last point, put a new one in front, rotate.
+Let $\pi$ forget the last point of a sequence. Let $E$ put a new point in front, in all possible ways, and add up. Let $C$ rotate: the last point goes to the front. Let $R=R_k$ put a new point in front and forget the last one, in all ways. Then on sequences of length $k$
+? What happens if one forgets and then inserts? | The inserted point can be the forgotten one, or a new one.
+$$E\,\pi=R_k+C,\qquad\pi\,E=R_{k-1}.$$
+? Two orders, two results | On the left we land at length $k$, on the right at length $k-1$.
+The map $\pi$ commutes with the Hecke algebra. For traces one always has $\mathrm{tr}(AB)=\mathrm{tr}(BA)$. So $\mathrm{tr}(hE\pi)=\mathrm{tr}(\pi hE)=\mathrm{tr}(h\pi E)$, and we get
+? A telescope | Each step down the ladder removes one term.
+$$\mathrm{tr}(h\,R_k)=\mathrm{tr}(h\,R_{k-1})-\mathrm{tr}(h\,C)\quad\text{on sequences of length }k.$$
+? What does the left side mean? | Up to sign it is the sum of all shares for $a=k+1$, by Definition 3.
+At the end of the ladder, for $k=n$, there is no new point, so $R_n=0$. Hence the sum of the shares is an alternating sum of the traces of the rotations $C$ for the lengths $k\geq a$. Each of these is a trace of the Hecke algebra. This is shown by induction on $k$ with Newton’s identities, which connect power sums and elementary symmetric functions. In the language of symmetric functions, the rotation of length $k$ corresponds to $\pm p_ke_{n-k}$, and the alternating sum of these leaves only the monomial function of the hook.
+? The last step for symmetric functions | $p_ke_j$ contains two monomial functions, of the hooks with rows $k$ and $k+1$. In the alternating sum neighbours cancel.
+::
+!ladder | The ladder of traces.
+? Go down step by step | Each rung gives one rotation.
+
+# 4. No share is negative | A recursion with one critical point
+? Positivity | This needs one deep theorem.
+Every rearrangement is determined by the image $c$ of the point 1 and by a rearrangement of $n-1$ things. So the Hecke algebra of size $n$ consists of $n$ copies of the one of size $n-1$. Multiplication by $K_u$ from the left thus becomes an $n\times n$ table. Its entries $K_u[c,v]$ are elements of the smaller Hecke algebra.
+? A table with entries in a smaller algebra | Row $c$: where the marked point goes. Column $v$: where it comes from.
+:: Fact 5 (Grojnowski and Haiman) | paper: Theorem 1.3 | status: quoted
+? The deep input | Proved with geometry (hyperbolic localization, a theorem of Tom Braden).
+Each entry $K_u[c,v]$ is a sum of Kazhdan–Lusztig elements $K_{u'}$ of size $n-1$, and the coefficients are polynomials in $q$ without negative coefficients.
+? Checked for small sizes | For $n=5$ we found 2,459 coefficients. None is negative.
+::
+The shares fit perfectly to this table. If one follows the cycle one step, from $v$ to $c$, and then removes the point $v$, the cycle becomes shorter by 1. This gives the recursion
+? One step along the cycle | Size $n$ becomes $n-1$ and $a$ becomes $a-1$.
+$$\Phi^{(a)}_{v}(h)=\sum_{c\neq v}\Phi^{(a-1)}_{v'}\bigl(h[c,v]\bigr),$$
+? The outline of the recursion | The new functions on the right are slightly more general than the shares, see below.
+where the functions on the right belong to a point $v'$ and contain in addition a *rotation*: all points of an interval move by one place, and the last one jumps back to the beginning. Such rotations appear because removing a point changes the numbering. If one starts with a rotation, one gets rotations again. This is a small calculation with four cases.
+? Rotations stay rotations | This closed family makes an induction possible.
+:: Theorem 6 (Positive shares) | paper: Theorem 4.8 | status: full
+? The core of the first proof | Assuming Fact 5 and the recursion.
+For all $a$, $v$ and $w$ the polynomial $\Phi^{(a)}_v(K_w)$ has no negative coefficient.
+? Together with Theorem 4 | This proves the positivity in Theorem 1.
+::
+:: Proof | status: full
+? Induction on $a$ | There is only one kind of dangerous term.
+For $a=1$ the share is the sign character. It is 1 for $K_e$ and 0 for all other $K_w$. Now let $a\geq2$ and $w\neq e$. (For $w=e$ the share is 0.) By the recursion and Fact 5 the share is a sum of terms: a polynomial without negative coefficients, times a function for $a-1$ at some $K_{u'}$. If $u'\neq e$, the second factor is non-negative by induction. The dangerous terms are those with $u'=e$. There the second factor is the value of the function at the identity. It is
+? The value at the identity | A rotation of an interval with $|c-l|$ points is one cycle with this length. $l$ is a fixed point, the anchor.
+$$\eta_c=\begin{cases}(-1)^{a+|c-l|+1}&\text{if }|c-l|\geq a-1,\\0&\text{otherwise.}\end{cases}$$
+? Here minus signs appear | They alternate with the distance from the anchor $l$.
+How often does $K_e$ occur in the entry $K_w[c,v]$? This can be read off from sequences of length 1. There each $K_s=T_s+1$ has rank one. For $w\neq e$ the multiplicity is 0 unless $w=s_is_{i\pm1}s_{i\pm2}\cdots$ is a product of neighbouring exchanges in increasing or decreasing order. And then it is the *same* power of $q$ for two neighbouring values, $c=k$ and $c=k+1$, and 0 for all other $c$.
+? A pair of neighbours with equal weight | For other $w$ one uses a theorem about the longest increasing subsequence.
+So the sum of the dangerous terms is $q^d(\eta_k+\eta_{k+1})$. If both distances are smaller than $a-1$, this is $0+0$. If both are at least $a-1$, the signs are opposite and the sum is 0. If exactly one is at least $a-1$, then it is equal to $a-1$, and the sign is $(-1)^{2a}=+1$. So the sum is 0 or $q^d$. It is never negative.
+? The danger disappears | Either nothing, or cancellation, or a plus.
+::
+!border | The critical terms.
+? Move the pair | It always gives 0 or 1.
+This is a beautiful pattern: the only possible minus signs come in pairs with the same weight. And the proof shows more than was asked. Not only the sum but each single share is non-negative.
+? A stronger statement is easier | Induction likes strong statements.
+
+# 5. Why this does not give one hill | Different centres
+? A warning | Sums of hills can have two peaks.
+Look again at the shares for $w=4231$ and $a=3$. They are $q+q^2$, $q^2+q^3$, $q^2+q^3$ and $q^3+q^4$. Each is a small hill, but their centres are at $1.5$, $2.5$, $2.5$ and $3.5$. For $n=5$ and $a\geq2$ there are 880 non-zero shares, and 726 of them are not symmetric around $\ell(w)/2$.
+? Our count | It agrees with the paper.
+!hills | Adding hills.
+? Move the centre of the second hill | With the same centre the sum always has one peak.
+:: Lemma 7 (Same centre) | paper: Section 7 | status: full
+? Two safe operations | Sums with equal centres and products.
+Let two polynomials with non-negative coefficients be symmetric with one hill. If they have the same centre, their sum is again of this kind. Their product is always of this kind, and its centre is the sum of the centres.
+? A useful tool | Every such polynomial is a sum of blocks of equal coefficients.
+::
+:: Proof | status: full
+? Cut the hill into layers | Like a stepped pyramid.
+The sum is clear. A symmetric polynomial with one hill is a sum of layers $q^j[r]_q=q^j+\cdots+q^{j+r-1}$ with the same centre. So it is enough to multiply two layers. For $r\leq s$ the coefficients of $[r]_q[s]_q$ are $1,2,\dots,r,r,\dots,r,\dots,2,1$: symmetric with one hill.
+? Then add up | All products of layers have the same centre.
+::
+
+# 6. One row: a proof with strings | The hook $(n)$
+? The case $b=0$ | Here the first proof can be completed to give one hill.
+For $a=n$ the shares of the points are almost equal: $\Phi^{(n)}_v=q^{v-1}\,\Phi^{(n)}_1$. (The paper proves this in half a page, by moving one exchange around the trace.) Write $\lambda_n=\Phi^{(n)}_1$. Then the sum of all shares is
+? One polynomial, shifted | Each point adds one more factor $q$.
+$$\varphi^{(n)}(K_w)=(1+q+\cdots+q^{n-1})\,\lambda_n(K_w)=[n]_q\,\lambda_n(K_w).$$
+? The factor $[n]_q$ is a flat hill | By Lemma 7 it is enough to show that $\lambda_n(K_w)$ has one hill.
+Now remove the last point $n$. Let $s$ be the exchange of $n-1$ and $n$. Every element of the Hecke algebra of size $n$ is a sum of elements $a$ and $a\,T_s\,b$ with $a,b$ of size $n-1$. Define two maps to size $n-1$:
+? Cut the algebra into two parts | Those without $T_s$ and those with $T_s$.
+$$\mathrm{pr}(a)=a,\quad\mathrm{pr}(aT_sb)=0,\qquad\partial(a)=0,\quad\partial(aT_sb)=ab.$$
+? Keep or cut | $\mathrm{pr}$ keeps the part without $T_s$. $\partial$ cuts $T_s$ out of the other part.
+:: Fact 8 (Cutting) | paper: Lemma 10.2 | status: quoted
+? One size down | These rules define the function $\lambda_n$ completely.
+Both maps are well defined, and $\lambda_n(h)=\lambda_{n-1}(\partial(h))$ for all $h$.
+? A relative of a knot invariant | The same rule appears in the trace of Vaughan Jones and Adrian Ocneanu, from which one gets polynomials for knots.
+::
+:: Theorem 9 (Strings) | paper: Theorem 10.3 | status: full
+? The heart of this section | Half a picture is completed to a symmetric one.
+Let $w$ move the point $n$. Write $\mathrm{pr}(K_w)=\sum_ue_u(q)\,K_u$ over $u$ of size $n-1$. If $e_u$ contains the term $e\,q^j$, then $2j\lt\ell(w)-\ell(u)$, and in $\partial(K_w)$ the element $K_u$ gets the string
+? From one power to a string | The first power is $q^j$, the last one its mirror image.
+$$e\,\bigl(q^j+q^{j+1}+\cdots+q^{\ell(w)-\ell(u)-j-1}\bigr).$$
+? Symmetric around $(\ell(w)-\ell(u)-1)/2$ | For each $j$. So all strings of the same $u$ have the same centre.
+::
+:: Proof | status: full
+? Use the mirror | The Hecke algebra has a symmetry called bar.
+**The mirror.** Bar replaces $q$ by $q^{-1}$ and $T_s$ by $T_s^{-1}=q^{-1}T_s+(q^{-1}-1)$. For Kazhdan–Lusztig elements $\overline{K_w}=q^{-\ell(w)}K_w$. For $h=aT_sb$ we get $\overline h=q^{-1}\,\overline a\,T_s\,\overline b+(q^{-1}-1)\,\overline a\,\overline b$. So for all $h$
+? Check both sorts of elements | For $h=a$ there is nothing to do.
+$$\mathrm{pr}(\overline h)=\overline{\mathrm{pr}(h)}+(q^{-1}-1)\,\overline{\partial(h)}.$$
+? Keep and cut are mixed by the mirror | This connects the two maps.
+**Compare coefficients.** Let $A_u$ be the coefficient of $K_u$ in $\partial(K_w)$. Put $h=K_w$ and compare the coefficients of $K_u$ on both sides. After applying the mirror once more this gives
+? Solve for $A_u$ | $\overline{e_u}$ is $e_u$ with $q^{-1}$ instead of $q$.
+$$(q-1)\,A_u=q^{\ell(w)-\ell(u)}\;\overline{e_u}-e_u.$$
+? A difference of mirror images | A term $e\,q^j$ gives $e\,(q^{\ell(w)-\ell(u)-j}-q^j)$.
+Divide by $q-1$: this is a geometric sum, exactly the string of the theorem.
+**The bound for $j$.** Compare the coefficient of $T_u$ in $\mathrm{pr}(K_w)=\sum e_tK_t$. It gives $e_u=P_{u,w}-\sum_{t>u}e_t\,P_{u,t}$. Kazhdan–Lusztig polynomials have degree at most $(\ell(w)-\ell(u)-1)/2$. By induction from long to short elements $u$ the products on the right have even smaller degree. So $2j\leq\ell(w)-\ell(u)-1$.
+? The strings have positive length | Otherwise the division would give a negative sum.
+::
+!string | Complete a power to a string.
+? Choose $j$ and the difference of lengths | The string goes from $q^j$ to its mirror image.
+:: Corollary 10 (One hill for one row) | paper: Corollary 10.4 | status: full
+? Theorem 1 for the hook $(n)$ | Without geometry except for Fact 5.
+$\lambda_n(K_w)$ and $\varphi^{(n)}(K_w)$ have non-negative coefficients, are symmetric and have one hill.
+? For all $w$ | If $w$ does not move the point $n$, both are 0 (for $n\geq2$).
+::
+:: Proof | status: full
+? Induction on $n$ | Each step is a product of two hills.
+By Fact 8 and Theorem 9 $\lambda_n(K_w)$ is a sum of products: a string, times $\lambda_{n-1}(K_u)$. The numbers $e$ are non-negative by the version of Fact 5 for cutting off the last point. By induction $\lambda_{n-1}(K_u)$ has one hill with centre $(\ell(u)-n+2)/2$. By Lemma 7 each product has one hill, with the centre
+? Add the centres | $\ell(u)$ cancels!
+$$\frac{\ell(w)-\ell(u)-1}2+\frac{\ell(u)-n+2}2=\frac{\ell(w)-n+1}2.$$
+? The same centre for all terms | So the sum has one hill.
+Finally multiply by $[n]_q$.
+? The centre moves by $(n-1)/2$ | to $\ell(w)/2$, as claimed.
+::
+We tested the formula with the strings for all $w$ up to size 5. For example, for $w=2431$ only $u=231$ appears, with $j=0$. Since $\ell(w)-\ell(u)=2$, the string is $1+q$, and so $\lambda_4(K_w)=1+q$.
+? A small example by hand | $\varphi^{(4)}(K_w)=(1+q+q^2+q^3)(1+q)=1+2q+2q^2+2q^3+q^4$.
+
+# 7. All hooks: a look at the geometric proof | Families of flags
+? The second proof | This section is an outline.
+A *flag* is a point in a line in a plane in a space, and so on. Take a matrix $X$ with $n$ different eigenvalues. For each $w$ consider the flags $F$ whose position relative to $XF$ is $w$ or smaller. They form a geometric space $Y_w$. George Lusztig proved that its (intersection) cohomology contains all character values: the number of holes in degree $2k$, sorted by symmetry type, gives the coefficients of $q^k$.
+? Holes of a space | Cohomology counts them. The symmetry type comes from permuting the eigenvalues.
+!flag | A flag and its image.
+? How far does $X$ move the flag? | The position is described by a rearrangement.
+For such spaces there is the *hard Lefschetz theorem*: the numbers of holes rise up to the middle dimension and then fall symmetrically. But this holds for the irreducible characters. A monomial character is a difference of these, and a difference of hills need not be a hill.
+? Not directly applicable | One has to find positive pieces first.
+:: Theorem 11 (Formula for hooks) | paper: Theorem 8.11 | status: outline
+? Products of two hills | All with the same centre.
+For $a\geq2$ the polynomial $\varphi^{(a,1^b)}(K_w)$ is a sum of products $\beta_c(q)\,\varsigma_c(q)$. Each factor has non-negative coefficients and is symmetric with one hill. The centres are $\ell(c)/2$ and $(\ell(w)-\ell(c))/2$.
+? The centres add up to $\ell(w)/2$ | So by Lemma 7 the whole sum has one hill. This proves Theorem 1.
+::
+:: Proof (idea) | status: outline
+? Forget the flag piece by piece | First the largest space, then the next one, …
+Keep only the first $R$ spaces of each flag. The space $Y_w$ is thus mapped to a space of shorter flags. By the *decomposition theorem* its cohomology splits into pieces that live on certain subsets. These subsets are described by rearrangements $c$ of a special form. The pieces are counted by polynomials, and by a relative version of the Lefschetz theorem each of them has one hill.
+? A tower of maps | In each step one space is forgotten.
+For a hook one needs to know only the pieces that sit at *fixed flags*, those that $X$ does not move. The new idea: for each $c$ the author constructs a rearrangement $w_c$ with the same subset that has no increasing subsequence longer than $R$. By a theorem of Haiman then only characters with few rows can appear in $Y_{w_c}$. This forces the counts at the fixed flags to be multiples of the trivial character. So the factor for the symmetry type is as simple as possible, and the polynomials $\beta_c$ remain.
+? A clever choice of a representative | The subset is the same, but the long increasing subsequences are gone.
+::
+:: Example 12 | paper: Example 8.B
+? Two different ways to split the same polynomial | $a=3$ and $w=4231$.
+By points: $(q+q^2)+(q^2+q^3)+(q^2+q^3)+(q^3+q^4)$. By geometry: $(1+q+q^2)(q+q^2)+q^2(1+q)$. Both give $q+3q^2+3q^3+q^4$. In the second one each term has the centre $5/2$.
+? Compare | The first splitting shows positivity for each point, the second one shows the hill.
+::
+
+# 8. Count arrows | A picture for many $w$
+? A formula that one can draw | For $w$ without the patterns 3412 and 4231.
+For such $w$ (called *smooth*) draw a graph: the points are $1,\dots,n$, and $j$ and $k$ are connected if the exchange of $j$ and $k$ lies below $w$. Now give each edge a direction so that there is no closed round trip. A point is a *sink* if no arrow leaves it, and a *source* if no arrow enters it. An arrow from a smaller to a larger number is an *ascent*.
+? Arrows without round trips | Such pictures describe tasks that depend on each other. | In project plans and in computer programs one uses such graphs to find a possible order of the steps.
+!arrows | Turn the arrows.
+? Tap an edge | The picture counts only if there is no round trip and exactly one sink.
+:: Theorem 13 (Arrows) | paper: Theorem 1.6 | status: outline
+? Each share counts pictures | We checked it for all 58 connected smooth $w$ up to size 5.
+Let $w$ be smooth and its graph connected, $n\geq2$. Then $\Phi^{(a)}_v(K_w)$ is the sum over all directions without round trip whose only sink is $v$. A picture with $r$ sources and $m$ ascents counts as
+? A weight for each picture | It is the number of ways to choose $n-a$ sources, not including the smallest one.
+$$\binom{r-1}{n-a}\,q^m.$$
+? Positive by itself | No cancellation at all.
+::
+:: Proof (idea) | status: outline
+? Partial traces | Split off a set of points.
+The proof writes all shares at $v$ as alternating sums over sets $I$ of points that contain $v$, with one-row functions on $I$. For smooth $w$ each table entry that is needed is a single power of $q$ times a product of two smaller elements. The points outside $I$ must have no edges among each other. They become sources. This gives binomial coefficients with alternating signs, and $\binom r0-\binom r1+\cdots$ up to $\binom rm$ is $\pm\binom{r-1}m$.
+? Sources can be removed | What remains is a picture on the smaller set.
+::
+For one row, $a=n$, every picture counts $q^m$, and the sum can be calculated:
+? A product formula | Each point contributes one factor.
+:: Proposition 14 (Product) | paper: Corollary 12.3(2) | status: full
+? Pictures with the only sink 1 | For graphs of smooth $w$, connected.
+Let $d_k$ be the number of neighbours of $k$ that are smaller than $k$. Then the sum of $q^m$ over all pictures with the only sink 1 is $[d_2]_q\,[d_3]_q\cdots[d_n]_q$.
+? Example | For the complete graph with 4 points: $1\cdot(1+q)(1+q+q^2)$.
+::
+:: Proof | status: full
+? Add the last point | In these graphs the smaller neighbours of $n$ are the points just before $n$, and they are all connected with each other.
+Take a picture on $1,\dots,n-1$ with the only sink 1. The $d=d_n$ neighbours of $n$ are connected with each other, so the arrows put them into a line: from the highest to the lowest. To avoid a round trip, the arrows between $n$ and its neighbours must be such that the $i$ highest neighbours point to $n$, and $n$ points to the others. If $i=d$, then $n$ would be a second sink. So $i=0,1,\dots,d-1$ are allowed. The $i$ arrows to $n$ are ascents, the others are not. This gives the factor $1+q+\cdots+q^{d-1}$.
+? Where can $n$ be inserted in the line? | Everywhere except at the very bottom.
+Conversely, remove $n$ from a picture with the only sink 1. Let $x$ be the lowest neighbour of $n$ in the line. The arrow must go from $n$ to $x$, otherwise all neighbours would point to $n$ and $n$ would be a sink. So no other point loses its last outgoing arrow: a higher neighbour still has an arrow to a lower one. So what remains is a picture with the only sink 1.
+? Both directions fit | The product follows by induction.
+::
+The graphs that occur here are the graphs of intervals of length 1 on a line: two points are connected if their intervals overlap. For them the numbers $\varphi^\lambda(K_w)$ also count colourings. So the theorem settles hooks in a conjecture about colourings by John Shareshian and Michelle Wachs.
+? Back to the colours | This connects Problem 19 with the Stanley–Stembridge problem.
+
+# 9. What follows, and what is open | Beyond hooks
+? Two consequences | Inequalities between irreducible characters.
+The author derives inequalities for all $w$. For example, let $\chi_k$ be the irreducible character of the hook with row $k$, divided by its value at the identity. Then in each degree of $q$ the multiplicities form a chain: $\chi_n(K_w)\geq\chi_{n-1}(K_w)\geq\cdots\geq\chi_1(K_w)$.
+? Permanent above determinant | For $q=1$ this is a chain of immanants that starts with the permanent and ends with the determinant.
+Open questions remain. Does each single share have one hill? This is known for $n\leq6$, for the first and the last point, and for $a\leq2$ and $a=n$. Is there a proof of the one-hill property for all hooks without geometry? And above all: what about shapes that are not hooks? There the pieces at the fixed flags are no longer enough.
+? The next step | Haiman’s conjecture for all shapes is still open.
+A lesson from this work: if a sum is hard to understand, split it. Sometimes one has to split it in two different ways to see two different properties.
+? Two views of one thing | Engineers do the same with signals: once as a function of time, once as a sum of frequencies.
