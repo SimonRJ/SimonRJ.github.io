@@ -4559,7 +4559,7 @@ window.PROBLEMS = [
 "badge": "Interactive",
 "also": [
 {
-"title": "Spink and Tewari’s sum of squares",
+"title": "A sum of squares that cannot be negative",
 "href": "read/stanley-11b.html"
 }
 ],

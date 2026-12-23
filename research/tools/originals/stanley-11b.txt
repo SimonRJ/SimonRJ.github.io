@@ -1,0 +1,319 @@
+@title A sum of squares that cannot be negative
+@tile Why the numbers in a product are never negative
+@skip pipes braid
+@kicker Stanley Problem 11 · A second answer · Schubert polynomials
+@lede Some whole numbers in a famous multiplication table are never negative. Geometry knows why. Hunter Spink and Vasu Tewari find a formula that shows it directly: each number is a sum of squares with positive weights. The key had been waiting in a paper of Bertram Kostant from 1963.
+@by Hunter Spink and Vasu Tewari
+@paper Hunter Spink and Vasu Tewari, “A nonnegative formula for Schubert structure constants”, version 1, 11 December 2026
+@source https://arxiv.org/abs/2612.18835v1
+@pdf https://arxiv.org/pdf/2612.18835v1
+@scope **What this page proves.** We explain the formula completely, prove that its weights are positive, and follow the proof that it gives the right numbers. We quote three theorems of Kostant and a few standard identities for moves on products. One direct calculation is only outlined, and we checked it by computer. The formula itself was right in all 340 products that we tested. The paper is very new and, as far as we know, not yet refereed. Its authors state that AI tools helped them to find Kostant’s old idea, to search the literature and to proofread.
+@sym I(w) | The inversions of $w$: pairs of places $ij$ with $i\lt j$ and $w(i)\gt w(j)$.
+@sym C(w) | The product of the differences $w(i)-w(j)$ over all inversions.
+@sym E_S | The product of the symbols $E_{ij}$ for all pairs $ij$ in $S$.
+@sym \theta_{ab} | A move that makes one pair longer.
+@sym t(S) | The defect of $S$: the number of defective triples.
+@sym q_\gamma | The weight of a route $\gamma$: a product of fractions $\tfrac1t$.
+@sym \mathrm{sq}(L) | The square of $L$: $L$ times its mirror image.
+@sym D_i | The divided difference for squares.
+
+# 1. Numbers that should show that they are positive | The question
+? Plus and minus | A formula with minus signs can have a positive result. But it does not show it.
+To each permutation $w$ belongs a Schubert polynomial $\mathfrak S_w$. Products of these polynomials can be written with whole numbers in front:
+? One polynomial for each arrangement | For example $\mathfrak S_{213}=x_1$ and $\mathfrak S_{132}=x_1+x_2$. The reader for the paper of Thomas Lam on this site shows more examples.
+$$\mathfrak S_u\,\mathfrak S_v=\sum_{w}c_{u,v}^{\,w}\,\mathfrak S_w.$$
+? The numbers of the problem | We know how to calculate them. We would like to see why they are never negative.
+It is practical to treat the three permutations equally. Let $w_\circ$ be the permutation $n\cdots21$, with all $\tbinom n2$ inversions. If $u,v,w$ have $\tbinom n2$ inversions together, let $c_{uvw}$ be the number in front of $\mathfrak S_{w_\circ w}$ in $\mathfrak S_u\mathfrak S_v$. It does not matter in which order we take $u,v,w$.
+? Three equal partners | The permutation $w_\circ w$ arises from $w$ by replacing each value $k$ by $n+1-k$.
+One can calculate $c_{uvw}$ with *divided differences*. For a polynomial $f$ let $s_if$ be $f$ with $x_i$ and $x_{i+1}$ exchanged, and
+? Subtract and divide | The numerator is 0 for $x_i=x_{i+1}$. So the division always works.
+$$\partial_if=\frac{f-s_if}{x_i-x_{i+1}}.$$
+? An old tool | This is like the slope of a line: a difference divided by a difference. | Divided differences go back to Newton. Programs use them to draw smooth curves through data points.
+If $w(i)\gt w(i+1)$, then $\partial_i\mathfrak S_w=\mathfrak S_{ws_i}$, where $ws_i$ is $w$ with the values at the places $i$ and $i+1$ exchanged. Otherwise $\partial_i\mathfrak S_w=0$. After $\tbinom n2$ suitable steps, called $\partial_{w_\circ}$, only a number is left:
+? Climb down | Each step removes one inversion and one degree.
+$$c_{uvw}=\partial_{w_\circ}(\mathfrak S_u\mathfrak S_v\mathfrak S_w).$$
+? Correct but not convincing | There are minus signs in each step. Nothing tells us that the result cannot be negative.
+In geometry $c_{uvw}$ is a number of points in which three surfaces meet. A number of points is not negative. But problem 11 in Stanley’s collection asks for a reason that uses only finite patterns. A sum of squares would be such a reason: $d^2\geq0$ for every number $d$, with either sign.
+? Squares hide the sign | That is the plan. The minus signs may stay, but only inside a square. | Engineers use the same idea when they add up squared errors.
+
+# 2. Moves, defects and routes | The ingredients
+? Four small tools | All of them are simple rules for pairs of places.
+**Pairs.** Let $I(w)$ be the set of inversions of $w$. For example $I(1423)=\{23,24\}$, since the value 4 at place 2 stands before the smaller values 2 and 3. For a set $S$ of pairs let $E_S$ be the product of the symbols $E_{ij}$ in dictionary order. We use the rule $E\cdot E'=-E'\cdot E$. So a product with the same symbol twice is 0.
+? A product with signs | If you exchange two neighbours, the sign changes.
+**Moves.** For $a\lt b$ the move $\theta_{ab}$ changes one symbol at a time, in all possible ways, and adds up the results:
+? Longer pairs | A pair can be made longer at its beginning or at its end.
+- a pair $bj$ that begins at $b$ becomes $aj$,
+? Begin earlier | For example $\theta_{12}$ turns 24 into 14.
+- a pair $ia$ that ends at $a$ becomes $ib$, with a minus sign,
+? End later | For example $\theta_{34}$ turns 13 into 14, with a minus sign.
+- all other pairs give nothing.
+? Where does this rule come from? | It is the commutator $E_{ab}E_{cd}-E_{cd}E_{ab}$ of two simple matrices.
+:: Example 1 (Two moves) | paper: compare Example 2.4
+? Start with 1423 | The picture shows the same steps.
+$\theta_{12}$ turns $E_{23}E_{24}$ into $E_{13}E_{24}+E_{23}E_{14}=E_{13}E_{24}-E_{14}E_{23}$. If we apply $\theta_{12}$ again, both terms give $E_{13}E_{14}$, and the result is $2E_{13}E_{14}$. After that no move does anything.
+? Two ways to the same place | That is where the number 2 comes from.
+::
+!moves | The moves of the example as a tree.
+? Signs and equal results | Equal products are collected at the end.
+**Defects.** Take a set $S$ of pairs and three places $i\lt j\lt k$. The triple is *defective* if $S$ contains the long pair $ik$ but neither of the short pairs $ij$ and $jk$, or if it contains both short pairs but not the long one. The number of defective triples is the **defect** $t(S)$.
+? Two forbidden pictures | Inversions never look like this. If $w(i)\gt w(j)\gt w(k)$, then also $w(i)\gt w(k)$.
+!defect | Tap pairs to build a set and count its defective triples.
+? Look for defect 0 | If there is none, a permutation has exactly your set of inversions.
+**Routes.** Start with $E_{I(w)}$ and apply moves one after another, as long as the result is not 0. The list of moves is a *route* $\gamma$ for $w$, and the result is called $z_\gamma$. We shall see that all terms of a result have the same defect, and that it is positive after each move. If the defects along the route are $t_1,\dots,t_m$, the **weight** of the route is
+? The empty route counts too | It has $z=E_{I(w)}$ and weight 1.
+$$q_\gamma=\frac1{t_1t_2\cdots t_m}.$$
+? A positive fraction | In Example 1 both defects are 2. So the two routes with moves have the weights $\tfrac12$ and $\tfrac14$.
+
+# 3. The formula | Weights times squares
+? Put everything together | Three permutations, three routes, one number $d$.
+Take one route for each of $u,v,w$ and multiply the three results. All in all there are $\tbinom n2$ symbols, so the product is a number $d$ times the product of *all* symbols in dictionary order. Every symbol must appear exactly once, otherwise we get 0.
+? Three sets fill everything | The three sets of pairs must fit together like puzzle pieces.
+:: Theorem 2 (Sum of squares) | paper: Theorem A
+? The main result | On the right there are only positive fractions and squares.
+Let $C(w)$ be the product of all $w(i)-w(j)$ with $ij\in I(w)$. If $u,v,w$ have $\tbinom n2$ inversions together, then the following holds.
+? The factor in front | For $n=4$ the denominator $C(4321)$ is 12.
+$$c_{uvw}=\frac{C(u)\,C(v)\,C(w)}{C(w_\circ)}\sum_{\alpha,\beta,\gamma}q_\alpha\,q_\beta\,q_\gamma\;d_{\alpha\beta\gamma}^{\,2}.$$
+? Weights times squares | Each term is a positive fraction times a square.
+The sum is over all routes $\alpha$ for $u$, $\beta$ for $v$ and $\gamma$ for $w$.
+? Nothing can cancel | So $c_{uvw}\geq0$, and $c_{uvw}\gt0$ as soon as one single $d$ is not 0.
+::
+:: Example 3 (Three squares) | status: full
+? Calculate by hand | Take $u=v=1423$ and $w=2143$.
+Here $C(u)=C(v)=2\cdot1$, $C(w)=1$ and $C(4321)=12$. The factor in front is $\tfrac4{12}=\tfrac13$. With $I(2143)=\{12,34\}$, the sets for $u$ and $v$ must fill 13, 14, 23, 24. This happens three times:
+? Longest pairs and shortest pairs | The products from Example 1 are $E_{23}E_{24}$, then $E_{13}E_{24}-E_{14}E_{23}$, then $2E_{13}E_{14}$.
+| moves for $u$ | moves for $v$ | weight | $d$ | weight times $d^2$ |
+| none | $\theta_{12}$ twice | $\tfrac14$ | $2$ | $1$ |
+| $\theta_{12}$ | $\theta_{12}$ | $\tfrac12\cdot\tfrac12$ | $-2$ | $1$ |
+| $\theta_{12}$ twice | none | $\tfrac14$ | $2$ | $1$ |
+? One minus sign | It disappears when we square.
+So $c_{uvw}=\tfrac13(1+1+1)=1$.
+? A whole number appears | Fractions in front, fractions in the weights, and in the end they always make a whole number.
+::
+!squares | Calculate the formula for several examples.
+? The bars are weights times squares | They always add up to the right number.
+The routes are finite in number: each move makes a pair longer, and the pairs cannot get longer than allowed.
+? The process ends | The sum of all lengths $j-i$ in a set of different pairs is at most $\tbinom{n+1}3$.
+
+# 4. Why the weights are positive | Defects and arrows
+? Is a defect ever 0 after a move? | Then we would divide by 0. We show that this cannot happen.
+Give each pair $ij$ the arrow $\varepsilon_i-\varepsilon_j$: a list of $n$ numbers with $+1$ at place $i$, $-1$ at place $j$ and 0 elsewhere. The *weight vector* $\eta_S$ of a set $S$ is the sum of its arrows.
+? Add up arrows | For $\{23,24\}$ we get $(0,2,-1,-1)$.
+:: Lemma 4 (The defect depends only on the arrows) | paper: Lemma 2.10 | status: full
+? A scalar product | It measures the angle between two vectors.
+Let $S^c$ be the set of all pairs that are not in $S$. Then $t(S)=\tfrac12\,\eta_S\cdot\eta_{S^c}$. Since $\eta_S+\eta_{S^c}$ is always the same vector, $t(S)$ depends only on $\eta_S$.
+? Different sets, same defect | Two sets with the same sum of arrows have the same number of defective triples.
+::
+:: Proof | status: full
+? Compare two arrows at a time | Most of them are perpendicular.
+The scalar product of two different arrows is 0 if they have no place in common. Two different pairs with a common place lie in exactly one triple $i\lt j\lt k$. So we can add up over triples. In a triple the arrows satisfy $ij+jk=ik$. Let us go through the cases: if $S$ contains exactly $ik$ from the triple, we get $\tfrac12(\varepsilon_i-\varepsilon_k)\cdot(\varepsilon_i-\varepsilon_k)=1$. The same if $S$ contains exactly $ij$ and $jk$. If $S$ contains exactly $ij$, the other two arrows have the sum $\varepsilon_i+\varepsilon_j-2\varepsilon_k$, which is perpendicular to $\varepsilon_i-\varepsilon_j$, and we get 0. In the remaining cases it is the same with the roles exchanged, or one side is empty.
+? Eight cases | Only the two defective ones give 1. | Physicists call these arrows roots. They describe symmetries of particles.
+::
+:: Lemma 5 (Defect 0 means inversions) | paper: Corollary 2.11 | status: full
+? The widget in words | No defective triple, so a permutation.
+$t(S)=0$ exactly if $S=I(w)$ for a permutation $w$.
+? A test for inversion sets | Three places at a time are enough.
+::
+:: Proof | status: full
+? Read $S$ as a list of wins | Let place $i$ “win” against $j$ if its value is larger.
+For $i\lt j$ let $i$ win if $ij\in S$, and let $j$ win otherwise. If there is no defective triple, then no three places win in a circle. For $i$ beats $j$ beats $k$ beats $i$ would mean $ij,jk\in S$ and $ik\notin S$, and the other circle would mean $ik\in S$ and $ij,jk\notin S$. A complete list of games without circles of three gives a ranking. Take the ranks as values $w(i)$. Conversely the inversions of a permutation clearly have no defective triple.
+? A tournament | In a sports league without circles one can write down a clear table.
+::
+A move $\theta_{ab}$ adds the arrow $\varepsilon_a-\varepsilon_b$ to the weight vector, whether it changes the beginning or the end of a pair. So all terms of $z_\gamma$ have the same weight vector and by Lemma 4 the same defect.
+? $aj$ minus $bj$, or $ib$ minus $ia$ | Both differences are $\varepsilon_a-\varepsilon_b$.
+To see that the defect is positive we need one more operation. Let $\partial$ *merge* two pairs: it replaces $E_{ij}E_{jk}$ by $E_{ik}$, in all possible ways, with suitable signs.
+? Two become one | The number of symbols goes down by one.
+:: Fact 6 (Moves and merging) | paper: Proposition 7.2 | status: quoted
+? Two standard identities | They hold for all matrices of this kind.
+$\partial\partial=0$, and $\theta_{ab}z=E_{ab}\cdot\partial z+\partial(E_{ab}\cdot z)$ for all products $z$.
+? Insert, then merge | A move is the same as inserting $E_{ab}$ and merging it with something.
+::
+:: Proposition 7 (No inversion set after a move) | paper: Proposition 7.2 and Corollary 7.3 | status: full
+? The weights are fine | We never divide by 0.
+If $\gamma$ is not empty, then $E_{I(y)}$ does not occur in $z_\gamma$, for any permutation $y$. So the defect after each move is positive.
+? Two short steps | Everything after a move is a result of merging. Inversion sets are never results of merging.
+::
+:: Proof | status: full
+? Use the rule for inversions twice | Once at the start, once at the end.
+At the start $\partial E_{I(w)}=0$. For if $ij$ and $jk$ are inversions, so is $ik$, and merging them would give $E_{ik}$ twice. Now if $\partial z=0$, then by Fact 6 $\theta_{ab}z=\partial(E_{ab}z)$ is a result of merging, and because $\partial\partial=0$ merging it again gives 0. So we can go on: after one or more moves everything is of the form $\partial(\dots)$.
+? The property is passed on | Each $z_\gamma$ is a result of merging and becomes 0 if you merge again.
+In a result of merging, each term contains a new pair $ik$ but neither $ij$ nor $jk$, because these two were used up. (If one of them were still there, it would have been there twice.) So the triple is defective, and the set is not an inversion set. By Lemma 5 its defect is not 0.
+? The gap stays visible | A long pair without either of the short ones is exactly a defective triple.
+::
+
+# 5. Squares as objects | Products with a mirror
+? Where do squares come from? | From multiplying something by its own mirror image.
+For each symbol $E_{ab}$ take a mirror symbol $\bar E_{ab}$. We work in the space $\mathcal C$ of all sums of products $\bar E_{S'}E_S$ in which $S'$ and $S$ have the same weight vector. For $L$ with $p$ symbols in each term, all of the same weight vector, let
+? Left and right half | In geometry these products are differential forms on the space of flags, and the mirror is complex conjugation.
+$$\mathrm{sq}(L)=i^{\,p^2}\,\bar L\cdot L.$$
+? Why the factor? | It takes care of the signs. Here $i$ is the imaginary unit with $i^2=-1$.
+:: Lemma 8 (Squares multiply) | paper: Definition 3.6 | status: full
+? The best property of squares | Like $a^2b^2=(ab)^2$ for numbers.
+$\mathrm{sq}(L)\,\mathrm{sq}(M)=\mathrm{sq}(LM)$. And $\mathrm{sq}(cL)=c^2\,\mathrm{sq}(L)$ for real numbers $c$.
+? A sign loses its power | $\mathrm{sq}(-L)=\mathrm{sq}(L)$.
+::
+:: Proof | status: full
+? Move one factor past another | Count the exchanges.
+In $\bar L\,L\,\bar M\,M$ we move $\bar M$ past $L$. If $L$ has $p$ and $M$ has $q$ symbols, these are $pq$ exchanges. This gives the sign $(-1)^{pq}$. On the other hand $i^{(p+q)^2}=i^{p^2}i^{q^2}i^{2pq}=i^{p^2}i^{q^2}(-1)^{pq}$. The two signs cancel.
+? Made to measure | That is why the exponent is $p^2$.
+::
+On $\mathcal C$ there is a *differential* $d$: it replaces one symbol by a sum of products of two symbols, following the rule $E_{ab}\to\sum_cE_{ac}E_{cb}$. Here $E_{ab}$ with $a\gt b$ stands for a mirror symbol. We have $dd=0$. A sum $z$ with $dz=0$ is called **closed**, and a sum of the form $dy$ is called **exact**.
+? Split one into two | $d$ is the partner of merging: one becomes two. | In electricity theory an electric field without rotation is closed, and a field that comes from a voltage is exact.
+Exact parts will not matter in the end. For the products with the largest possible number of symbols this is easy to see:
+? A last safety net | We need it in Section 8.
+:: Lemma 9 (Nothing exact at the top) | paper: Proposition 8.3 | status: full
+? The top is one-dimensional | There is only one product that contains everything.
+In $\mathcal C$, a product with one symbol less than the maximum does not exist. So at the top an exact sum is 0.
+? If there is no $y$, then $dy=0$ | A short and useful argument.
+::
+:: Proof | status: full
+? Count both halves | One of them would be complete, the other one not.
+If just one symbol is missing, one half has all pairs and the other half misses one pair $ab$. The weight vectors differ by $\varepsilon_a-\varepsilon_b\neq0$. This is not allowed in $\mathcal C$.
+? Equal weight vectors are required | So such a product does not belong to our space.
+::
+
+# 6. Kostant’s representatives | An idea from 1963
+? One special sum for each permutation | It begins with a square and gets corrections.
+Kostant was looking for the best closed sum for each permutation $w$. He used a second operator $\partial_r$, which merges symbols within each half. The sum $\Delta=d\,\partial_r+\partial_r\,d$ is called a *Laplace operator*, and $z$ with $\Delta z=0$ is called **harmonic**.
+? Harmonic means balanced | A stretched soap film and a steady temperature are described by $\Delta z=0$. | Laplace operators appear in heat, sound and electric fields. Every electrical engineer meets them.
+:: Fact 10 (Kostant) | paper: Theorems 3.4, 3.7 and 3.8 | status: quoted
+? Three theorems in one | All are proved with linear algebra only.
+1. Harmonic sums are closed, and every closed sum differs from exactly one harmonic sum by an exact one.
+? One best representative | In each class there is exactly one.
+2. $\Delta$ multiplies $\bar E_{S'}E_S$ by $2t(S)$ and adds $2\sum_{a\lt b}\bar\theta_{ab}\bar E_{S'}\cdot\theta_{ab}E_S$. Here $\bar\theta_{ab}$ is the mirror image of the move $\theta_{ab}$ with the opposite sign.
+? Defects and moves appear | These are the ingredients of Section 2.
+3. Let $R$ be the operation “apply the second part of $\Delta/2$, divide by the defect, change the sign”, where terms with defect 0 are left out. The sums $s_w=\mathrm{sq}(E_{I(w)})+R\,\mathrm{sq}(E_{I(w)})+R^2\,\mathrm{sq}(E_{I(w)})+\cdots$ are harmonic. Together they span all harmonic sums.
+? Correct step by step | Each step removes the error of the last one. The process ends since pairs only get longer.
+::
+Kostant’s operation $R$ looks complicated. But applied to a square it gives squares again. This is the central observation of the paper:
+? Two minus signs cancel | One comes from the mirror, one from $R$.
+:: Theorem 11 (Kostant’s sums are sums of squares) | paper: Proposition 4.1 and Theorem 4.2 | status: full
+? The weights are those of Section 2 | Each route gives one square.
+$$s_w=\sum_{\gamma}q_\gamma\,\mathrm{sq}(z_\gamma),\qquad\text{over all routes }\gamma\text{ for }w.$$
+? Example 1 | $s_{1423}=\mathrm{sq}(E_{23}E_{24})+\tfrac12\,\mathrm{sq}(E_{13}E_{24}-E_{14}E_{23})+\mathrm{sq}(E_{13}E_{14})$.
+::
+:: Proof | status: full
+? One step of $R$ | Then repeat.
+Let $L$ be a sum of products with the same weight vector. The second part of $\Delta/2$ sends $\mathrm{sq}(L)$ to $\sum\bar\theta_{ab}(\bar L)\,\theta_{ab}(L)$ times $i^{p^2}$. Since $\bar\theta_{ab}$ has the opposite sign, this is $-\sum_{a\lt b}\mathrm{sq}(\theta_{ab}L)$. All terms of $\theta_{ab}L$ have the same defect $t$. So dividing by the defect and changing the sign gives $R\,\mathrm{sq}(L)=\sum_{a\lt b}\tfrac1t\,\mathrm{sq}(\theta_{ab}L)$. Start with $L=E_{I(w)}$ and repeat this. After $m$ steps we have a sum over all routes with $m$ moves, with the factor $q_\gamma$. By Proposition 7 no term is left out.
+? Moves become routes | The powers of $R$ count the number of moves.
+::
+Now multiply three of these sums. By Lemma 8 products of squares are squares, and at the top only $\mathrm{sq}(d\cdot E_{\rm all})=d^2\,\mathrm{sq}(E_{\rm all})$ remains. Here $E_{\rm all}$ is the product of all symbols. With $\hat s_w=C(w)\,s_w$ we get:
+? The formula appears | We have to compare it with the number $c_{uvw}$.
+$$\hat s_u\,\hat s_v\,\hat s_w=C(u)C(v)C(w)\sum_{\alpha,\beta,\gamma}q_\alpha q_\beta q_\gamma\,d_{\alpha\beta\gamma}^{\,2}\cdot\mathrm{sq}(E_{\rm all}).$$
+? Exactly the sum in Theorem 2 | We must show that this is $C(w_\circ)\,c_{uvw}\,\mathrm{sq}(E_{\rm all})$.
+There is a short way to finish with geometry: known theorems of Kostant and Kumar say that $\hat s_w$ represents the surface that belongs to $w$. The authors want a proof without geometry. They show that the $\hat s_w$ follow the same recursion as the Schubert polynomials.
+? Two families, one recursion | If two families start equally and follow the same rule, they agree.
+
+# 7. Divided differences for squares | A new operator
+? Imitate the tool of Section 1 | We need an operator $D_i$ on $\mathcal C$ that acts like $\partial_i$.
+Fix $i$. The operator $D_i$ has two steps.
+? Remove and average | Geometers do the same when they integrate over a small sphere.
+1. **Remove.** Keep only the terms that contain both $E_{i,i+1}$ and its mirror image. Remove both. (Formally: write the sum as $\mathrm{sq}(E_{i,i+1})\,\psi_1+\psi_2$ and take $\psi_1$.)
+? One square disappears | The other terms are thrown away.
+2. **Average.** The places $i$ and $i+1$ can be mixed by the move $e=\theta_{i,i+1}$ and its reverse $f=\theta_{i+1,i}$. Project onto the part that is not changed by this mixing. Call this projection $\Pi_i$.
+? Make it symmetric | Like the average of $x$ and $y$ when you want something that treats both equally.
+!average | How averaging works on a chain of vectors.
+? A chain of length $g$ | The average gives each step of the chain the same share $\tfrac1g$.
+:: Lemma 12 (Averaging a square) | paper: Proposition 7.4 | status: full
+? This gives the factor $C(w)$ later | One number $g$ for each step.
+Let $v_0,\dots,v_{g-1}$ be a chain in which $e$ leads from each vector to a multiple of the next one and $f$ leads back, and let $v_0^*,\dots,v_{g-1}^*$ be the dual vectors on the mirror side. Then $\Pi_i(v_{g-1}^*v_{g-1})=\tfrac1g(v_0^*v_0+\cdots+v_{g-1}^*v_{g-1})$.
+? The end of the chain is spread out | Each part gets the same share.
+::
+:: Proof | status: full
+? Think of matrices | The products $v_j^*v_k$ are the entries of a $g\times g$ matrix.
+Products of mirror vectors and vectors correspond to $g\times g$ matrices. Such a matrix is not changed by the mixing exactly if it commutes with $e$ and $f$. By Schur’s lemma only multiples of the unit matrix do. The projection keeps the *trace*, the sum of the diagonal entries. Our matrix has a single 1 in the corner, so its trace is 1. The unit matrix has the trace $g$. So we get $\tfrac1g$ times the unit matrix.
+? Trace in, trace out | The same total, evenly distributed.
+::
+:: Proposition 13 (Compatibility) | paper: Theorem 5.5 and Proposition 7.1 | status: outline
+? $D_i$ respects the structure | So it respects closed, exact and harmonic sums.
+$D_i$ commutes with $d$, with merging in the left half and with merging in the right half. In particular, it sends closed sums to closed ones, exact sums to exact ones and harmonic sums to harmonic ones.
+? The order does not matter | First $d$, then $D_i$ gives the same as first $D_i$, then $d$.
+::
+:: Proof (main idea) | status: outline
+? Two standard identities | They are due to Cartan.
+Let $\kappa$ remove $E_{i,i+1}$ and $\bar\kappa$ its mirror symbol. Cartan’s identities say that $\kappa d+d\kappa$ and $\bar\kappa d+d\bar\kappa$ are, up to names, the mixing moves $f$ and $e$. Apply $d$ after removing both symbols and push it to the right. The extra terms begin with $e$ or $f$, or count weights that cancel in $\mathcal C$. The averaging $\Pi_i$ makes everything 0 that begins with $e$ or $f$. So the extra terms vanish. For merging it is easier: $E_{i,i+1}$ is never the result of merging two pairs, so removing it does not interfere.
+? Averages of changes are 0 | What the mixing changes has no unchanged part.
+::
+:: Lemma 14 (Constants can be taken out) | paper: Corollary 5.4 and Proposition 5.6 | status: full
+? As for $\partial_i$ | A factor that is symmetric in $x_i$ and $x_{i+1}$ can be taken out of $\partial_i$.
+Let $\beta$ be closed and contain neither $E_{i,i+1}$ nor its mirror symbol. Then $D_i(\beta\,\psi)=\beta\,D_i(\psi)$ for all $\psi$.
+? $\beta$ is a constant for $D_i$ | It does not notice the mixing at all.
+::
+:: Proof | status: full
+? Use Cartan’s identities again | $\beta$ is unchanged by the mixing.
+We have $\kappa\beta=0$ and $d\beta=0$. So $(\kappa d+d\kappa)\beta=0$, that is $f\beta=0$, and in the same way $e\beta=0$. Removing the two symbols from $\beta\psi$ only concerns $\psi$. And averaging treats $\beta$ like a constant.
+? Both steps pass over $\beta$ | So does $D_i$.
+::
+
+# 8. Polynomials turn into squares | The first family
+? Give each variable a value | Not a number, but a sum of squares.
+Let $\omega_j=\sum_{b\gt j}\mathrm{sq}(E_{jb})-\sum_{a\lt j}\mathrm{sq}(E_{aj})$. These sums are closed and commute with each other. So we can put them into a polynomial: $f(\omega)$ is $f$ with $x_j$ replaced by $\omega_j$.
+? For $n=3$ | $\omega_1=\mathrm{sq}(E_{12})+\mathrm{sq}(E_{13})$ and $\omega_2=\mathrm{sq}(E_{23})-\mathrm{sq}(E_{12})$.
+:: Theorem 15 (On polynomials $D_i$ is $\partial_i$) | paper: Proposition 6.3 and Theorem 6.4 | status: full
+? The new tool copies the old one | Up to an exact sum, which we may ignore.
+$D_i\big(f(\omega)\big)-(\partial_if)(\omega)$ is exact for each polynomial $f$.
+? The same rule | Calculate with polynomials or with squares.
+::
+:: Proof | status: outline
+? Split off one factor $x_i$ | The rest is symmetric.
+Every polynomial can be written as $f=g+x_ih$, where $g$ and $h$ are symmetric in $x_i$ and $x_{i+1}$. Then $\partial_if=h$. A symmetric polynomial contains $x_i$ and $x_{i+1}$ only in the form $x_i+x_{i+1}$ and $x_ix_{i+1}$. In $\omega_i+\omega_{i+1}$ the terms with $\mathrm{sq}(E_{i,i+1})$ cancel. So this sum and all other $\omega_j$ are constants for $D_i$ by Lemma 14.
+? Sum and product | Every symmetric polynomial in two variables is made of these two.
+The product $\omega_i\omega_{i+1}$ does contain $E_{i,i+1}$. But a direct calculation shows that it differs by an exact sum from another closed sum, a small determinant, that does not contain it. (We checked this identity by computer for $n=3,4,5$.) So up to exact sums $g(\omega)$ and $h(\omega)$ are constants for $D_i$. Hence $D_i(f(\omega))$ is $g(\omega)D_i(1)+h(\omega)D_i(\omega_i)$ up to an exact sum. Finally $D_i(1)=0$, since there is nothing to remove, and $D_i(\omega_i)=1$.
+? Only $h$ is left | That is $\partial_if$.
+::
+
+# 9. Kostant’s sums follow the same rule | The second family
+? The heart of the proof | Here the averages and the inversions meet.
+:: Theorem 16 (Recursion) | paper: Theorem 7.5 | status: full
+? Compare with $\partial_i\mathfrak S_w$ | The same rule, exactly and without any exact correction.
+$D_i\,\hat s_w=\hat s_{ws_i}$ if $w(i)\gt w(i+1)$. Otherwise $D_i\,\hat s_w=0$.
+? Checked | We tested it for all permutations of three and of four things.
+::
+:: Proof | status: full
+? Only one coefficient counts | A harmonic sum is known if we know its coefficients at inversion sets.
+**Reading off.** By Theorem 11 and Proposition 7, the coefficient of $\mathrm{sq}(E_{I(y)})$ in $s_w$ is 1 for $y=w$ and 0 for all other $y$. By Proposition 13 $D_is_w$ is harmonic, so by Fact 10 it is a sum $\sum_ya_ys_y$. And $a_y$ is the coefficient of $\mathrm{sq}(E_{I(y)})$ in $D_is_w$.
+? Fingerprints | Each $s_y$ has its own fingerprint.
+**Only the first square matters.** For a route $\gamma$ with at least one move, the right half of $\mathrm{sq}(z_\gamma)$ is a result of merging. By Proposition 13 the same is true after applying $D_i$. So by the argument for Proposition 7 $E_{I(y)}$ does not occur. Hence we need only look at $D_i\,\mathrm{sq}(E_{I(w)})$.
+? All corrections are invisible | They do not touch the coefficients that we want.
+**The first square.** If $w(i)\lt w(i+1)$, then $E_{i,i+1}$ does not occur in $E_{I(w)}$, and we get 0. Now let $w(i)\gt w(i+1)$ and $g=w(i)-w(i+1)$. If we remove $E_{i,i+1}$, what is left is $I(ws_i)$ with the names $i$ and $i+1$ exchanged. Let us compare this set with $I(ws_i)$ itself. For a place $k$ with $w(k)$ not between $w(i+1)$ and $w(i)$, the pairs of $k$ with $i$ and $i+1$ are both there or both missing. For the $g-1$ places $k$ whose value lies between them, exactly one of the two is there. The exchange changes which one it is.
+? Values in between | There are exactly $g-1$ whole numbers between two numbers with difference $g$.
+So starting at $E_{I(ws_i)}$, the move $e$ can change $g-1$ symbols, each once. After $g-1$ moves all of them are changed. This is a chain $v_0,\dots,v_{g-1}$ of length $g$. It begins with $E_{I(ws_i)}$ and ends with what is left of $E_{I(w)}$. By Lemma 12 averaging the square of the end gives $\tfrac1g$ times the sum over the whole chain. The first part is $\tfrac1g\,\mathrm{sq}(E_{I(ws_i)})$. All others come after a move and contain no inversion set. So $D_is_w=\tfrac1g\,s_{ws_i}$.
+? The number $g$ appears | It is the length of the chain.
+Finally $C(w)=g\cdot C(ws_i)$. For the inversion at $i,i+1$ contributes the factor $g$, and the other differences are the same for $w$ and $ws_i$. Multiplying by $C(w)$ gives $D_i\hat s_w=\hat s_{ws_i}$.
+? The factor $C$ is made for this | It collects all numbers $g$ on the way.
+::
+!chain | The chain between two inversion sets.
+? One symbol after another | The example is $w=4231$ with $i=1$ and $g=2$.
+
+# 10. Both families meet | The end of the proof
+? Start at the top | Then climb down with the same steps.
+:: Theorem 17 (The two families agree) | paper: Theorem 8.2 | status: full
+? Squares and polynomials | One is the best representative of the other.
+$\hat s_w-\mathfrak S_w(\omega)$ is exact for each permutation $w$.
+? They represent the same thing | Only an exact sum lies between them.
+::
+:: Lemma 18 (The top coefficient) | paper: Proposition 8.1 | status: full
+? A polynomial of the highest degree | The result is a number times $\mathrm{sq}(E_{\rm all})$.
+If all terms of $f$ have the degree $\tbinom n2$, then $f(\omega)=C(w_\circ)\cdot\partial_{w_\circ}f\cdot\mathrm{sq}(E_{\rm all})$.
+? Here divided differences return | $\partial_{w_\circ}f$ is the number from Section 1.
+::
+:: Proof of Lemma 18 | status: full
+? Which terms survive? | Only those with all exponents different.
+Exchanging two variables $x_a$ and $x_b$ is the same as renaming two places. Then $\mathrm{sq}(E_{cd})$ gets a minus sign for each pair whose order is reversed. The number of such pairs is odd. So the top coefficient changes its sign when two variables are exchanged, just like $\partial_{w_\circ}f$. Hence both are 0 on terms with two equal exponents. With degree $\tbinom n2$ and different exponents only $0,1,\dots,n-1$ in some order are possible. So we only have to compare one term: $x_1^{n-1}x_2^{n-2}\cdots x_{n-1}$, for which $\partial_{w_\circ}$ gives 1.
+? One example is enough | The signs take care of all others.
+The sum $\omega_1$ contains only the $n-1$ squares $\mathrm{sq}(E_{1b})$, and each can be used once. So $\omega_1^{n-1}$ uses all of them, in $(n-1)!$ possible orders. Then $\omega_2^{n-2}$ must use the $n-2$ squares $\mathrm{sq}(E_{2b})$ with $b\gt2$, and so on. This gives $(n-1)!\,(n-2)!\cdots1!=C(w_\circ)$.
+? A product of factorials | For $n=4$ it is $3!\cdot2!\cdot1!=12$, as in Example 3.
+::
+:: Proof of Theorem 17 | status: full
+? Induction from above | Each step removes one inversion.
+For $w_\circ$ we have $\mathfrak S_{w_\circ}=x_1^{n-1}x_2^{n-2}\cdots x_{n-1}$, and by Lemma 18 both sides are $C(w_\circ)\,\mathrm{sq}(E_{\rm all})$. If the claim is true for $w$ and $w(i)\gt w(i+1)$, apply $D_i$. By Theorem 16 the left family gives $\hat s_{ws_i}$. By Theorem 15 the right family gives $\mathfrak S_{ws_i}(\omega)$ up to an exact sum. And $D_i$ sends exact sums to exact sums. In this way we reach all permutations.
+? Down the ladder | Sorting a list by exchanging neighbours reaches every arrangement.
+::
+:: Proof of Theorem 2 | paper: end of Section 8 | status: full
+? Multiply three times | Then look at the top.
+If we multiply a closed sum by an exact one, the result is exact. So $\hat s_u\hat s_v\hat s_w$ and $(\mathfrak S_u\mathfrak S_v\mathfrak S_w)(\omega)$ differ by an exact sum. We are at the top, so by Lemma 9 this difference is 0. By Lemma 18 the second product is $C(w_\circ)\,c_{uvw}\,\mathrm{sq}(E_{\rm all})$. The first one is the sum from Section 6. Compare the coefficients and divide by $C(w_\circ)$. This is the formula.
+? The circle closes | The numbers from the divided differences are sums of squares.
+::
+!ladder | Two ladders with the same steps.
+? Equal start, equal steps | So they agree on each level.
+What is still open? A sum of squares with fractions is not yet a list of things that one can count. The strictest version of problem 11 asks for such a list, whose members can be checked quickly. The authors say clearly that their formula does not decide whether such a list exists. A few days later Thomas Lam published a different rule. It gives the same numbers as the rank of a table.
+? Two answers, two ideas | Squares here, odd rows there. Both begin with the same products of pairs. | Old papers can hold the key to new problems. It pays to read them.
