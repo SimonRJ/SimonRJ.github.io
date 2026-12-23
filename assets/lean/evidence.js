@@ -3,11 +3,9 @@
   'use strict';
   const evidence = /* verification-data */
 {
-  "run": 50571917616,
   "commit": "62e2683d7517cef15dda3003cea635534ccd4fc5",
   "projects": {
     "opac-005": {
-      "job": 156045604009,
       "completed": "2026-12-20T02:47:27Z",
       "viewer": "77daa703825ec9fd41316283e2bdf7387158e022",
       "root": "opac-005",
@@ -19,7 +17,6 @@
       ]
     },
     "opac-006": {
-      "job": 156045603790,
       "completed": "2026-12-20T02:46:55Z",
       "viewer": "25a5d9595ae1d2b7fcd430bea167d3c4af4592ae",
       "root": "opac-006",
@@ -31,7 +28,6 @@
       ]
     },
     "opac-007": {
-      "job": 156045603962,
       "completed": "2026-12-20T02:46:17Z",
       "viewer": "677f8036b953042d848d342a24dc589c292e18c5",
       "root": "opac-007",
@@ -43,7 +39,6 @@
       ]
     },
     "opac-009": {
-      "job": 156045603976,
       "completed": "2026-12-20T02:46:41Z",
       "viewer": "a567eb66c8bd37bdc0638f8b085c1a39935466af",
       "root": "opac-009",
@@ -55,7 +50,6 @@
       ]
     },
     "opac-021": {
-      "job": 156045603959,
       "completed": "2026-12-20T02:47:34Z",
       "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "opac-021",
@@ -67,7 +61,6 @@
       ]
     },
     "opac-022": {
-      "job": 156045603960,
       "completed": "2026-12-20T02:46:36Z",
       "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "opac-022",
@@ -80,7 +73,6 @@
       ]
     },
     "opac-034": {
-      "job": 156045603994,
       "completed": "2026-12-20T02:47:04Z",
       "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "opac-034",
@@ -92,7 +84,6 @@
       ]
     },
     "opac-035": {
-      "job": 156045604062,
       "completed": "2026-12-20T02:46:17Z",
       "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "opac-035",
@@ -104,7 +95,6 @@
       ]
     },
     "opac-038": {
-      "job": 156045604028,
       "completed": "2026-12-20T03:11:54Z",
       "viewer": "0280928e8dd6e94cc49794157d8a4ac0c5061610",
       "root": "opac-038/lean",
@@ -158,7 +148,6 @@
       "replay": "Project modules 726, safe constants 17574, theorem entries 13664, skipped partial or unsafe declarations 2226\nStatement of OPAC038.unbounded_irreducible uses only upstream symbols.\nStatement of OPAC038.unbounded_margin uses only upstream symbols.\nStatement of OPAC038.unbounded_miller uses only upstream symbols.\nStatement of OPAC038.unbounded_parity_standard uses only upstream symbols.\nStatement of OPAC038.eventual_raw_and_miller uses only upstream symbols.\nStatement of OPAC038.eventual_nonlinear_parity uses only upstream symbols.\nStatement of OPAC038.eventual_trace_limits uses only upstream symbols.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     },
     "stanley-05": {
-      "job": 156045603978,
       "completed": "2026-12-20T02:54:42Z",
       "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "stanley-05/project",
@@ -169,7 +158,6 @@
       ]
     },
     "stanley-06": {
-      "job": 156045604222,
       "completed": "2026-12-20T02:49:35Z",
       "viewer": "9fee8259b346e217e450aeed337204815e97b9d4",
       "root": "stanley-06",
@@ -183,7 +171,6 @@
       ]
     },
     "stanley-20": {
-      "job": 156045603975,
       "completed": "2026-12-20T02:47:25Z",
       "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "stanley-20/project",
@@ -194,7 +181,6 @@
       ]
     },
     "stanley-22": {
-      "job": 156045603941,
       "completed": "2026-12-20T02:46:05Z",
       "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "stanley-22/lean",
@@ -223,7 +209,6 @@
       "replay": "Project modules 9, safe constants 164, theorem entries 103, skipped partial or unsafe declarations 212\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     },
     "stanley-24": {
-      "job": 156045604083,
       "completed": "2026-12-20T02:48:23Z",
       "viewer": "b3f32f37d6d9c642b4768502a5db3cf4b24e6961",
       "root": "stanley-24",
@@ -236,7 +221,6 @@
       ]
     },
     "other-01": {
-      "job": 156045604101,
       "completed": "2026-12-20T02:48:34Z",
       "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "other-01/lean",
@@ -258,7 +242,6 @@
       ]
     },
     "other-02": {
-      "job": 156045604078,
       "completed": "2026-12-20T02:48:16Z",
       "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
       "root": "other-02/lean",
@@ -323,7 +306,7 @@
         link('Inspect source · ' + (p.release || p.commit.slice(0, 9)), p.browse));
       return;
     }
-    const history = link('All workflow runs', repo + '/actions/workflows/lean.yml');
+    const history = link('Build after cleanup', repo + '/actions/runs/51301112983');
     if (!q || q.viewer !== p.commit || q.root !== p.root || q.dependsOn !== p.dependsOn) {
       container.append(tag('p', 'No matching build record has been archived here for this revision.'), history);
       return;
@@ -333,8 +316,9 @@
     const time = tag('time', date(q.completed) + ' UTC');
     time.dateTime = q.completed;
     time.title = q.completed;
-    const jobUrl = repo + '/actions/runs/' + evidence.run + '/job/' + q.job;
-    row.append(result, time, link('View job log', jobUrl), history);
+    const cleanJobs = {"opac-022":158476144326,"opac-007":158476144610,"opac-034":158476144671,"opac-038":158476144810,"stanley-22":158476144827,"opac-006":158476144840,"other-02":158476144884,"opac-005":158476144915,"opac-009":158476144932,"stanley-05":158476144997,"opac-035":158476145058,"opac-021":158476145068,"other-01":158476145085,"stanley-06":158476145125,"stanley-20":158476145181,"stanley-24":158476145184};
+    const jobUrl = repo + '/actions/runs/51301112983/job/' + cleanJobs[p.slug];
+    row.append(result, time, cleanJobs[p.slug] ? link('Check rebuild log', jobUrl) : history);
     container.append(row);
     const scope = tag('p');
     scope.append('The recorded build predates the history cleanup. The corresponding source is at ', link(evidence.commit.slice(0, 10), repo + '/commit/' + evidence.commit),
@@ -346,7 +330,7 @@
     }
     const body = tag('div');
     body.append(tag('p', q.summary ? 'The workflow prints a summary. The project also supplies its original reference log.' :
-      'These lines come from the axiom check in the linked job. GitHub timestamps have been removed.'));
+      'These lines come from the archived axiom check dated above. GitHub timestamps have been removed.'));
     body.append(tag('pre', q.summary || q.output.join('\n')));
     if (q.summary) body.append(link('Open reference log', repo + '/blob/' + evidence.commit + '/' + q.root + '/lean.log'));
     body.append(tag('p', 'An axiom check lists logical dependencies. Read the theorem’s type to inspect its hypotheses and compare it with the paper.'));
@@ -354,7 +338,7 @@
       (q.count === 1 ? ' report' : ' reports'), body));
     if (q.replay) {
       const replay = tag('div');
-      replay.append(tag('p', 'The authors recorded this separate replay through Lean’s kernel. The Actions job above checks the build and axiom report.'),
+      replay.append(tag('p', 'The authors recorded this separate replay through Lean’s kernel. The linked rebuild checks the build and axiom report.'),
         tag('pre', q.replay), link('Source transcript', repo + '/blob/' + evidence.commit + '/' + q.root + '/kernel-replay.txt'));
       container.append(details('Recorded kernel replay · passed for listed safe declarations', replay));
     } else {
