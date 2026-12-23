@@ -856,7 +856,7 @@ VIZ.census = function (el) {
   if (mine) U.tx(svg, X0 + L(r[2]) * SC + 6, y + 23, '✓', 12, TEAL, 800, 'start');
  });
  U.tx(svg, 330, 206, 'grey: connected graphs · blue: claw-free · ✓ recounted here', 10, '#5f6670', 500, 'end');
- c.innerHTML = 'The paper’s census on a log scale: each grid line is a factor of $1000$. Claw-free graphs are a tiny share of all graphs: about $1$ in $95{,}000$ at $12$ vertices. The green ticks mark the rows this site recounted with its own program: $1{,}145$ graphs up to $8$ vertices and $4{,}494$ on $9$, all Schur-positive, as the paper says.';
+ c.innerHTML = 'The paper’s census on a log scale: each grid line is a factor of $1000$. Claw-free graphs are a tiny share of all graphs: about $1$ in $95{,}000$ at $12$ vertices. The green ticks mark the rows this site recounted with its own program: $1{,}145$ graphs up to $8$ vertices, $4{,}494$ on $9$ and $26{,}389$ on $10$, all Schur-positive, as the paper says.';
  H.math(c);
 };
 
