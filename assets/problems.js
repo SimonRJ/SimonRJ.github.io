@@ -4324,10 +4324,10 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Prajapati’s paper, explained",
+"meta": "Every sentence, formula and proof step in plain words, with 24 interactive pictures, games and animations",
+"href": "read/stanley-22.html",
+"state": "available",
 "kind": "explained",
 "also": []
 }
