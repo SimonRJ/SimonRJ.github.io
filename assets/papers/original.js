@@ -14,6 +14,8 @@
     function add(key,bounds,figure=false){
       if(!lookup.has(key)) lookup.set(key,[]);
       for(const [x,y,r,b] of bounds){
+        const prior=lookup.get(key).find(z=>z.x===x&&z.y===y&&z.r===r&&z.b===b);
+        if(prior){prior.figure ||= figure;continue}
         const box={x,y,r,b,key,figure};
         boxes.push(box);
         lookup.get(key).push(box);
@@ -217,6 +219,15 @@
   function nativePage(p){
     if(p.media.querySelector('iframe'))return;
     const frame=document.createElement('iframe');
+    // Chromium's PDF plugin insets the sheet by its page shadow and by
+    // the platform's scroll gutter, even with the toolbar turned off.
+    // Extend the viewer into the clipped margin to keep PDF points exact.
+    if(navigator.vendor==='Google Inc.'){
+      const gutter=Math.max(0,innerWidth-document.documentElement.clientWidth);
+      frame.style.setProperty('width','calc(100% + '+(gutter+9)+'px)','important');
+      frame.style.setProperty('height','calc(100% + 10px)','important');
+      frame.style.inset='-4px auto auto -4.5px';
+    }
     frame.title='Original page '+p.num;
     frame.referrerPolicy='no-referrer';
     frame.tabIndex=-1;

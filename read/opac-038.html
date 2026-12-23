@@ -15,6 +15,14 @@
 <script src="../assets/papers/opac-038-data.js?v=20261219o" defer></script>
 <script src="../assets/papers/opac-038-viz.js?v=20261219o" defer></script>
 <script src="../assets/reader.js?v=20261219o" defer></script>
+<style>
+/* Keep verification commands and long inline formulae within the paper on phones. */
+@media(max-width:959px){
+ .sheet pre.code{overflow-x:auto}
+ .sheet{overflow-wrap:anywhere}
+ .sheet span:not([class]):has(>.katex){display:inline-block;overflow-x:auto;overflow-y:hidden;max-width:100%;vertical-align:middle;scrollbar-width:thin}
+}
+</style>
 </head>
 <body class="long">
 <a class="skip" href="#paper">Skip to the paper</a>

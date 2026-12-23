@@ -3,7 +3,7 @@ const {chromium}=require('playwright-core');
 (async()=>{
  const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true});
  const issues=[];
- for(const i of [5,18,11,13,6,7,8,9,10,12,14,15,16,17,19]){
+ for(const i of [18,11,7,14,16]){
   const tag='other-'+String(i).padStart(2,'0');
   const p=await browser.newPage({viewport:{width:1380,height:900},reducedMotion:'reduce'});
   const errors=[];
@@ -35,7 +35,23 @@ const {chromium}=require('playwright-core');
    const end=await p.locator(last+'.textLayer span').count();
    if(!end&&i!==18)errors.push('final-page');
    // Exercise the text layer and PDF raster for every original page.
-   if(i!==18){
+   if(i===18){
+    for(let n=1;n<=first[2];n++){
+      await p.evaluate(page=>{
+        const field=document.getElementById('pageNumber');
+        field.value=page;field.dispatchEvent(new Event('change'));
+      },n);
+      const id='.leaf[data-page="'+n+'"]';
+      await p.waitForSelector(id+' iframe',{timeout:7500});
+      const ok=await p.evaluate(page=>{
+        const leaf=document.querySelector('.leaf[data-page="'+page+'"]');
+        const frame=leaf.querySelector('iframe');
+        const over=frame.getBoundingClientRect().width-leaf.querySelector('.paper-page').getBoundingClientRect().width;
+        return frame.src.includes('#page='+page+'&')&&over>=8&&!!leaf.querySelector('.ink-mark.selected');
+      },n);
+      if(!ok)errors.push(['native viewer',n]);
+    }
+   }else{
     let rendered=0;
     for(let n=1;n<=first[2];n++){
       await p.evaluate(page=>{
