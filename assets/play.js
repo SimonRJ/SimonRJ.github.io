@@ -86,7 +86,8 @@ class Pen {
   text(x, y, words, size = 20, colour = C.ink, align = 'center', weight = 600) { const c = this.c; c.font = weight + ' ' + size + 'px Inter, system-ui, sans-serif'; c.fillStyle = colour; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(words, x, y + size * .04); }
 }
 const width = (shape, z) => shape[0] * z, height = (shape, z) => shape.length * z;
-function shapeAt(g, shape, x, y, z, fill = C.mint, edge = C.teal) { shape.forEach((v, i) => { for (let j = 0; j < v; j++) g.box(x + j * z + .5, y + i * z + .5, z - 1, z - 1, fill, edge, z > 14 ? 3 : 0, z > 14 ? 1.4 : .8); }); }
+// Small shapes are drawn as plain tiles in their edge colour, because outlines would blur.
+function shapeAt(g, shape, x, y, z, fill = C.mint, edge = C.teal) { const big = z > 9; shape.forEach((v, i) => { for (let j = 0; j < v; j++) g.box(x + j * z + .5, y + i * z + .5, z - 1, z - 1, big ? fill : edge, big ? edge : null, big ? 3 : 0); }); }
 const centred = (g, shape, cx, cy, z, fill, edge) => shapeAt(g, shape, cx - width(shape, z) / 2, cy - height(shape, z) / 2, z, fill, edge);
 const spot = (cx, cy, r, h, p) => [cx + r * Math.sin(2 * Math.PI * h / p), cy - r * Math.cos(2 * Math.PI * h / p)];
 function dial(g, cx, cy, r, p, hand, lit = () => 0, size = 18) {
@@ -97,9 +98,9 @@ function dial(g, cx, cy, r, p, hand, lit = () => 0, size = 18) {
 
 /* ---------- film 1: OPAC-001 ---------- */
 const NINE = partitions(9), HOME = CIRCLES[0];
-const CORNER = [[290, 42], [478, 150], [426, 332], [154, 332], [102, 150]];
+const CORNER = [[290, 48], [488, 150], [434, 336], [146, 336], [92, 150]];
 const gridSpot = k => [50 + k % 8 * 69, 52 + Math.floor(k / 8) * 98];
-const hourSpot = (() => { const seen = [0, 0, 0, 0, 0]; return NINE.map(s => { const h = hour(s), n = seen[h]++; return [CORNER[h][0] + (n % 3 - 1) * 44, CORNER[h][1] + (Math.floor(n / 3) - .5) * 42]; }); })();
+const hourSpot = (() => { const seen = [0, 0, 0, 0, 0]; return NINE.map(s => { const h = hour(s), n = seen[h]++; return [CORNER[h][0] + (n % 3 - 1) * 49, CORNER[h][1] + (Math.floor(n / 3) - .5) * 45]; }); })();
 // Squares that both shapes have stay where they are. The others move across.
 function morph(g, from, to, k, x, y, z) {
   const cells = s => s.flatMap((v, i) => span(v).map(j => [i, j])), has = (s, [i, j]) => (s[i] || 0) > j;
@@ -114,7 +115,7 @@ const clockFilm = {id: 'clock', name: 'Ranks on a clock', href: '/problems/opac-
   [8, 0, 'Give each shape a score: its longest row minus its number of rows. Put the score on a clock with five hours.', (g, s) => {
     const show = go(s, 0, .5) * (1 - go(s, 4.2, 4.8)), fly = go(s, 4.6, 6.6);
     g.fade(go(s, 4.4, 5.4), () => dial(g, 290, 206, 62, 5, null, undefined, 15));
-    NINE.forEach((shape, k) => { const a = gridSpot(k), b = hourSpot[k]; g.fade(1 - show * .88, () => centred(g, shape, mix(a[0], b[0], fly), mix(a[1], b[1], fly), mix(6, 4, fly))); });
+    NINE.forEach((shape, k) => { const a = gridSpot(k), b = hourSpot[k]; g.fade(1 - show * .88, () => centred(g, shape, mix(a[0], b[0], fly), mix(a[1], b[1], fly), mix(6, 4.8, fly))); });
     g.fade(show, () => {
       shapeAt(g, HOME[0], 60, 120, 30);
       g.fade(go(s, .7, 1.1), () => { g.line([[60, 104], [268, 104]], C.rust, 3); g.text(164, 86, 'longest row 7'); });
@@ -124,7 +125,7 @@ const clockFilm = {id: 'clock', name: 'Ranks on a clock', href: '/problems/opac-
     });
   }],
   [5.5, 0, 'Every hour gets exactly six shapes. Can one rule move every shape on by one hour?', (g, s) => {
-    NINE.forEach((shape, k) => centred(g, shape, ...hourSpot[k], 4, hour(shape) === Math.floor(s / .45) && s < 2.25 ? C.gold : C.mint, C.teal));
+    NINE.forEach((shape, k) => centred(g, shape, ...hourSpot[k], 4.8, hour(shape) === Math.floor(s / .45) && s < 2.25 ? C.gold : C.mint, hour(shape) === Math.floor(s / .45) && s < 2.25 ? C.rust : C.teal));
     dial(g, 290, 206, 62, 5, null, undefined, 15);
     for (let h = 0; h < 5; h++) g.fade(go(s, 2.6 + .25 * h, 3 + .25 * h), () => { const [x, y] = spot(290, 206, 97, h + .5, 5), [u, v] = spot(290, 206, 97, h + .62, 5), a = Math.atan2(v - y, u - x); g.line([spot(290, 206, 97, h + .34, 5), spot(290, 206, 98, h + .42, 5), [x, y], spot(290, 206, 98, h + .58, 5), [u, v]], C.rust, 3); for (const b of [a + .5, a - .5]) g.line([[u, v], [u - 10 * Math.cos(b), v - 10 * Math.sin(b)]], C.rust, 3); });
     g.fade(go(s, 3.9, 4.4), () => g.text(290, 206, '?', 44, C.rust));
@@ -139,7 +140,7 @@ const clockFilm = {id: 'clock', name: 'Ranks on a clock', href: '/problems/opac-
   [6.5, 1, 'His rule sorts all 30 shapes into six circles like this one, with nothing left over.', (g, s) => {
     CIRCLES.forEach((ring, c) => { const cx = 98 + c % 3 * 192, cy = 102 + Math.floor(c / 3) * 198; g.fade(go(s, .22 * c, .22 * c + .5), () => {
       g.disc(cx, cy, 44, null, C.line, 2);
-      ring.forEach(shape => { const [x, y] = spot(cx, cy, 68, hour(shape), 5), at = mod(s * .9, 5), near = Math.min(mod(at - hour(shape), 5), mod(hour(shape) - at, 5)); centred(g, shape, x, y, 4.2, near < .3 ? C.gold : C.mint, near < .3 ? C.brown : C.teal); });
+      ring.forEach(shape => { const [x, y] = spot(cx, cy, 70, hour(shape), 5), at = mod(s * .9, 5), near = Math.min(mod(at - hour(shape), 5), mod(hour(shape) - at, 5)); centred(g, shape, x, y, 4.6, near < .3 ? C.gold : C.mint, near < .3 ? C.rust : C.teal); });
       g.disc(...spot(cx, cy, 44, s * .9, 5), 5, C.rust);
     }); });
   }],
@@ -185,9 +186,9 @@ const signFilm = {id: 'signs', name: 'The most minus signs', href: '/problems/op
     g.text(562, 292, 'how many 1s, for 1,000 squares', 18, C.soft, 'right', 500);
     if (s > 3.2) { const x = X(Math.floor(line) + 1); g.line([[x, 30], [x, 250]], C.red, 3); g.fade(go(s, 6.6, 7), () => g.text(x + 10, 44, 'the limit', 20, C.red, 'left')); }
     const share = s > 3.2 ? sum(ONES.slice(1, Math.floor(line) + 1)) : 0; meter(g, 326, share, [[.5, 'half', 'center']]);
-    if (s > 6.8) g.text(552, 337, (100 * share).toFixed(1) + '%', 18, C.ink, 'right');
+    if (s > 6.8) g.text(32 + 540 * share, 337, (100 * share).toFixed(1) + '%', 18, C.ink, 'left');
   }],
-  [6.5, 1, 'As the shapes grow, the share of minus signs climbs to 55.99%. So yes, the single column is beaten.', (g, s) => {
+  [6.5, 1, 'As the shapes grow, the share of minus signs climbs towards 55.99%. So yes, the single column is beaten.', (g, s) => {
     const v = THETA * go(s, .3, 3);
     g.text(290, 130, (Math.floor(v * 1e4) / 100).toFixed(2) + '%', 84, v > .5 ? C.brown : C.ink, 'center', 700);
     g.text(290, 200, 'of the numbers in the row are negative', 21, C.soft, 'center', 500);
@@ -243,7 +244,7 @@ const PETALS = [['2', '3'], ['4', '5'], ['6', '7']], HUES = [C.rust, C.blue, C.p
 function mark(g, x, y, r, c) { if (c === 0) g.disc(x, y, r, HUES[0]); else if (c === 1) g.box(x - r * .88, y - r * .88, r * 1.76, r * 1.76, HUES[1], null, 1); else g.area([[x, y - r * 1.15], [x + r * 1.1, y + r * .8], [x - r * 1.1, y + r * .8]], HUES[2]); }
 const curve = (g, k, wide = 4) => { const n = 9, pts = []; for (let i = 0; i <= n * k + 1e-9; i += .25) { const a = Math.floor(i), f = i - a, L = q => Math.log2(oldLimit(q)); pts.push([60 + i * 52, 350 - 9.5 * mix(L(a), L(Math.min(n, a + 1)), f)]); } if (pts.length > 1) g.line(pts, C.red, wide); };
 const steady = (g, k, dash) => g.line([[60, 350], [60 + 468 * k, 350 - 9.5 * 14.4 * k]], C.deep, 5, dash);
-const axes = g => { g.line([[60, 20], [60, 350], [548, 350]], C.line, 2.5); g.text(548, 374, 'size of each set', 19, C.soft, 'right', 500); g.text(70, 28, 'how many sets', 19, C.soft, 'left', 500); };
+const axes = g => { g.line([[60, 20], [60, 350], [548, 350]], C.line, 2.5); g.text(548, 374, 'size of each set', 19, C.soft, 'right', 500); g.text(70, 28, 'how many sets (each step up doubles)', 19, C.soft, 'left', 500); };
 const flowerFilm = {id: 'sunflowers', name: 'Sets without a sunflower', href: '/problems/other-13.html', source: 'Other-13', scenes: [
   [7, 0, 'Three sets make a sunflower when every pair shares exactly the same things. Here each pair shares only the 1.', (g, s) => {
     const cx = 190, cy = 205; PETALS.forEach((q, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 3, b = go(s, .8 + k * .7, 1.6 + k * .7), c = g.c;
@@ -254,10 +255,10 @@ const flowerFilm = {id: 'sunflowers', name: 'Sets without a sunflower', href: '/
   [7.5, 0, 'How many sets can avoid one? In 1960 Paul Erdős and Richard Rado found a limit, but it grows faster and faster as the sets get bigger.', (g, s) => {
     span(5).forEach(i => { const k = i + 1, on = go(s, .4 + i * .8, 1.1 + i * .8), full = oldLimit(k), h = Math.min(310, full * .36) * on, x = 48 + i * 102; g.box(x, 350 - h, 74, h, full * .36 > 310 ? C.red : C.gold, full * .36 > 310 ? C.red : C.brown, 3);
       g.fade(on, () => { g.text(x + 37, full * .36 > 310 ? 62 : 350 - h - 18, oldLimit(k).toLocaleString('en-AU'), 23, full * .36 > 310 ? '#fff' : C.ink); if (full * .36 > 310) g.area([[x + 37, 12], [x + 54, 34], [x + 20, 34]], C.red); }); g.text(x + 37, 372, k, 21, C.soft); });
-    g.line([[40, 351], [545, 351]], C.line, 2.5);
+    g.line([[40, 351], [545, 351]], C.line, 2.5); g.text(40, 26, 'limit for sets of 1, 2, 3, 4 and 5 things', 20, C.soft, 'left', 500);
   }],
   [5.5, 0, 'They asked if a steady limit is enough: multiply by the same number each time the sets get one bigger.', (g, s) => {
-    axes(g); curve(g, go(s, .2, 1.8)); g.fade(go(s, 1.6, 2), () => g.text(400, 70, '1960 limit', 21, C.red, 'right'));
+    axes(g); curve(g, go(s, .2, 1.8)); g.fade(go(s, 1.6, 2), () => g.text(420, 105, '1960 limit', 21, C.red, 'right'));
     const k = go(s, 2.2, 3.4); if (k > 0) steady(g, k, [10, 12]); g.fade(go(s, 3.4, 3.9), () => g.text(470, 278, 'steady limit?', 21, C.deep));
   }],
   [8.5, 1, 'OpenAI’s 2026 proof says yes. First, colour everything at random and keep the sets with one of each colour. For sets of three, some colouring keeps at least 2 in every 9.', (g, s) => {
@@ -274,9 +275,9 @@ const flowerFilm = {id: 'sunflowers', name: 'Sets without a sunflower', href: '/
     g.fade(tell, () => g.text(290, 372, second ? 'No sunflower' : 'A sunflower', 26, second ? C.red : C.deep));
   }],
   [8, 1, 'Then new algebra limits the words with no sunflower, however long the alphabet is. So a steady limit works, for every size of set.', (g, s) => {
-    axes(g); curve(g, 1); g.text(400, 70, '1960 limit', 21, C.red, 'right');
+    axes(g); curve(g, 1); g.text(420, 105, '1960 limit', 21, C.red, 'right');
     const k = go(s, .8, 3.2); if (k > 0) steady(g, k); g.fade(go(s, 3.2, 3.7), () => g.text(470, 278, 'steady limit ✓', 21, C.deep));
-    g.fade(go(s, 4.4, 5), () => g.text(300, 318, 'picture not to scale', 17, C.soft, 'center', 500));
+    g.fade(go(s, 4.4, 5), () => g.text(330, 330, 'the steady line is not to scale', 17, C.soft, 'center', 500));
   }]
 ]};
 

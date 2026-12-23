@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Checks the mathematics behind the activities on the overview page (assets/play.js).
+"""Checks the mathematics in the films on the overview page (assets/play.js).
 
 Everything here is worked out from the definitions, without using the page's own code.
 Then the page's code is run in Node and compared with these answers.
 """
-import json, subprocess
+import json, math, subprocess
+from fractions import Fraction
 from collections import deque, Counter
 from functools import lru_cache
 from itertools import combinations, product
@@ -22,42 +23,26 @@ def parts(n, m=None):
             yield (k,)+r
 
 
-# ---- Rank clock: hooks with n squares, a of them along the row and n-1-a down the column.
-def clock(n, p, start):
-    P = list(parts(n))
-    c = Counter((x[0]-len(x)) % p for x in P)
-    assert len(c) == p and len(set(c.values())) == 1          # the hours really are shared equally
-    hour = [((a+1)-(n-a)) % p for a in range(n)]
-    assert hour[start] == 0
-    # shortest walk: one square at a time, collecting hours 1, 2, ..., p-1 in order, then home
-    seen, todo, goals = {(start, 0): 0}, deque([(start, 0)]), None
-    while todo:
-        a, got = s = todo.popleft()
-        if got == p:
-            goals = seen[s]; break
-        for b in (a-1, a+1):
-            if 0 <= b < n:
-                g = got+1 if (hour[b] == got+1 or got == p-1 and b == start) else got
-                if (b, g) not in seen:
-                    seen[b, g] = seen[s]+1; todo.append((b, g))
-    # every way of always stopping at the nearest right hour
-    ends = Counter()
-    def walk(a, k, total):
-        if k == p:
-            ends[a, total] += 1; return
-        for d in (-1, 1):
-            b = a
-            while 0 <= b+d < n:
-                b += d
-                if hour[b] == (k+1) % p:
-                    walk(b, k+1, total+abs(b-a)); break
-    walk(start, 0, 0)
-    return len(P), len(P)//p, goals, dict(ends)
-
-print('clock 5:', clock(9, 5, 4)); print('clock 7:', clock(12, 7, 2))
-assert clock(9, 5, 4)[2] == 12 and set(clock(9, 5, 4)[3]) == {(4, 12)}   # always home, always 12
-assert clock(12, 7, 2)[2] == 24
-out['clock'] = {'5': clock(9, 5, 4)[2], '7': clock(12, 7, 2)[2]}
+# ---- OPAC-001: scores on a clock. The rule itself is compared with the Lean output kept in opac-001-viz.js.
+rank = lambda x: x[0]-len(x)
+for p, sizes in ((5, (4, 9, 14, 19, 24)), (7, (5, 12, 19, 26))):
+    for n in sizes:
+        c = Counter(rank(x) % p for x in parts(n))
+        assert len(c) == p and len(set(c.values())) == 1, (n, p)     # every hour holds equally many
+assert Counter(rank(x) % 5 for x in parts(9)) == {h: 6 for h in range(5)}
+src = (ROOT/'assets/papers/opac-001-viz.js').read_text(encoding='utf-8')
+rule = dict(w.split('>') for w in src.split("const N9='", 1)[1].split("'", 1)[0].split())
+rule = {tuple(map(int, a)): tuple(map(int, b)) for a, b in rule.items()}
+assert set(rule) == set(rule.values()) == set(parts(9))
+circles = set()
+for x in rule:
+    ring = [x]
+    while rule[ring[-1]] != x: ring.append(rule[ring[-1]])
+    assert len(ring) == 5 and all(rank(rule[y]) % 5 == (rank(y)+1) % 5 for y in ring)
+    circles.add(frozenset(ring))
+assert len(circles) == 6
+print('scores: 30 shapes, 6 in each hour, 6 circles of 5; equal shares also for 4, 14, 19, 24 and, with seven hours, 5, 12, 19, 26')
+out['rule'] = [[list(a), list(b)] for a, b in rule.items()]
 
 
 # ---- Minus signs: the character table by the Murnaghan-Nakayama rule on beta numbers.
@@ -93,6 +78,17 @@ for n in (4, 5, 7):
     ties = [l for l in P if neg[l] == best and l != (1,)*n]
     print(f'n={n}: {len(P)} columns, single column has {column} minus signs, ties {ties}')
     out['rows'][n] = {'-'.join(map(str, l)): [chi(l, m) for m in P] for l in P}
+
+
+# Share of the ways to split 1,000 squares that hold 1 to 20 ones, and the limit of the paper.
+N = 1000; cnt = [1]+[0]*N
+for k in range(1, N+1):
+    for m in range(k, N+1): cnt[m] += cnt[m-k]
+stop = round(16/25*N**.5); share = Fraction(cnt[N-1]-cnt[N-stop-1], cnt[N])
+theta = 1-math.exp(-16*math.pi/(25*math.sqrt(6)))
+assert stop == 20 and Fraction(1, 2) < share and int(theta*1e4) == 5599
+print(f'ones: 1 to {stop} ones is {float(share):.4%} of the ways to split 1,000; in the limit {theta:.4%}')
+out['ones'] = [stop, float(share), theta]
 
 
 # ---- Paper folds: true mountain and valley creases, and flip distances by exhaustive search.
@@ -159,36 +155,42 @@ for m, n in ((2, 3), (3, 3), (3, 4)):
     out['folds'][f'{m}x{n}'] = [[list(h), E[h]] for h in list(D)[:4000]]
 
 
-# ---- Sunflowers: a set takes one dot from each of three rows of three.
-W = [frozenset((r, c) for r, c in enumerate(w)) for w in product(range(3), repeat=3)]
-def sunflower(a, b, c): return a & b == a & c == b & c
-bad = [t for t in combinations(range(27), 3) if sunflower(*(W[i] for i in t))]
-through = [[[x for x in t if x != i] for t in bad if i in t] for i in range(27)]
-def free(k, S): return all(not (a in S and b in S) for a, b in through[k])
-best, example, small = 0, None, 99
-def grow(k, S):
-    global best, example
-    if len(S) > best: best, example = len(S), sorted(S)
-    if len(S)+27-k <= best: return
-    for i in range(k, 27):
-        if len(S)+27-i <= best: return
-        if free(i, S): S.add(i); grow(i+1, S); S.remove(i)
-grow(0, set())
-two = [i for i, w in enumerate(product(range(3), repeat=3)) if 2 not in w]
-assert best == 9 and len(two) == 8 and all(not set(t) <= set(two) for t in bad)
-print(f'sunflowers: {len(bad)} trios of 27 sets, largest family without one has {best}, for example {example}; two dots a row gives {len(two)}')
-out['sunflower'] = [list(t) for t in bad]
+spread = lambda m, n: min(sum(abs(i+j-K) for i in range(m) for j in range(n)) for K in range(m+n))
+far = lambda m, n: min(m, n)*(3*max(m, n)**2+min(m, n)**2-4+3*((m+n) % 2))//12
+assert all(spread(m, n) == far(m, n) for m in range(2, 13) for n in range(2, 13)) and far(10, 10) == 330
+# The flood: new tiles reached from every choice of 6 tiles on a 5 x 5 sheet.
+G = [sum(1 << 5*a+b for a, b in nbrs(5, 5, i, j)) for i in range(5) for j in range(5)]
+def new(cells):
+    s = r = 0
+    for c in cells: s |= 1 << c; r |= G[c]
+    return bin(r & ~s).count('1')
+fewest = min(map(new, combinations(range(25), 6)))
+assert new([0, 1, 2, 5, 6, 10]) == 4 == fewest and new([0, 1, 2, 5, 6, 7]) == 5
+print('flood: 6 tiles always reach at least', fewest, 'new ones; the staircase reaches 4 and the block 5')
+
+
+# ---- Sunflowers: a set takes one thing from each of three columns.
+W = [frozenset(enumerate(w)) for w in product(range(3), repeat=3)]
+for t in combinations(range(27), 3):
+    a, b, c = (W[i] for i in t); columns = [len({dict(W[i])[r] for i in t}) for r in range(3)]
+    assert (a & b == a & c == b & c) == (2 not in columns)      # all the same or all different in every column
+rainbow = sum(len(set(c)) == 3 for c in product(range(3), repeat=3))
+assert Fraction(rainbow, 27) == Fraction(2, 9)                  # so some colouring keeps at least 2 in every 9
+out['old'] = [math.factorial(k)*2**k for k in range(1, 10)]
+print('sunflowers: the column test is right for all', math.comb(27, 3), 'trios; 1960 limits', out['old'][:5])
 
 # ---- The page's own code gives the same answers.
 js = r'''
 const fs=require('fs'),vm=require('vm');const window={};vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),{window});
-const L=window.playground.logic,T=JSON.parse(fs.readFileSync(0,'utf8')),same=(a,b,m)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(m+' '+JSON.stringify([a,b]).slice(0,300))};let k=0;
-for(const [p,v] of Object.entries(T.clock)){same(L.clocks[p].fewest,v,'clock');k++}
-for(const n in T.rows)for(const s in T.rows[n]){same(L.partitions(+n).map(m=>L.character(s.split('-').map(Number),m)),T.rows[n][s],'row '+s);k++}
-for(const s in T.folds){const [m,n]=s.split('x').map(Number);for(const [h,d] of T.folds[s]){same(L.flipsLeft(Array.from({length:m},(_,i)=>h.slice(i*n,i*n+n))),d,'fold '+s);k++}}
-const bad=new Set(T.sunflower.map(String));for(let a=0;a<27;a++)for(let b=a+1;b<27;b++)for(let c=b+1;c<27;c++){same(L.sunflower(a,b,c),bad.has(String([a,b,c])),'trio');k++}
+const L=window.playground.logic,T=JSON.parse(fs.readFileSync(0,'utf8')),same=(a,b,m)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(m+' '+JSON.stringify([a,b]).slice(0,300));k++};let k=0;
+const rule=new Map(T.rule.map(([a,b])=>[String(a),b]));for(const c of L.CIRCLES)c.forEach((s,i)=>{same(c[(i+1)%5],rule.get(String(s)),'circle');same(L.hour(c[(i+1)%5]),(L.hour(s)+1)%5,'hour')});same(new Set(L.CIRCLES.flat().map(String)).size,30,'shapes');
+for(const n in T.rows)for(const s in T.rows[n])same(L.partitions(+n).map(m=>L.character(s.split('-').map(Number),m)),T.rows[n][s],'row '+s);
+same(L.LIMIT(1000),T.ones[0],'limit');const o=L.onesShare(1000,20).slice(1).reduce((a,b)=>a+b);if(Math.abs(o-T.ones[1])>1e-9||Math.abs(L.THETA-T.ones[2])>1e-12)throw Error('ones '+o);
+for(const s in T.folds){const [m,n]=s.split('x').map(Number);for(const [h,d] of T.folds[s])same(L.flipsLeft(Array.from({length:m},(_,i)=>h.slice(i*n,i*n+n))),d,'fold '+s);same(L.insideOut(m,n).length,L.farthest(m,n),'plan '+s)}
+same([L.farthest(3,3),L.farthest(3,4),L.farthest(10,10)],[8,14,330],'answers');same([L.reached(L.STAIRS).length,L.reached(L.BLOCK).length],[4,5],'flood');
+same(L.after(3,3,L.PLAN),[[4,5,6],[5,6,7],[6,7,8]].map(r=>r.map(v=>v+L.after(3,3,L.PLAN)[0][0]-4)),'inside out');
+same(T.old.map((_,i)=>L.oldLimit(i+1)),T.old,'1960');same(L.COLOURING.filter(c=>new Set(c).size===3).length,2,'colouring');
 console.log('page code agrees in '+k+' comparisons');
 '''
-if (ROOT/'assets/play.js').exists():
-    r = subprocess.run(['node', '-e', js, str(ROOT/'assets/play.js')], input=json.dumps(out), text=True, capture_output=True)
-    print(r.stdout, r.stderr[-900:]); assert r.returncode == 0
+r = subprocess.run(['node', '-e', js, str(ROOT/'assets/play.js')], input=json.dumps(out), text=True, capture_output=True)
+print(r.stdout, r.stderr[-900:]); assert r.returncode == 0
