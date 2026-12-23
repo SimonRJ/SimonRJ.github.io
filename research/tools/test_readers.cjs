@@ -34,6 +34,24 @@ const {chromium}=require('playwright-core');
    await p.waitForSelector(last+':is(.textLayer span,iframe)',{timeout:13000});
    const end=await p.locator(last+'.textLayer span').count();
    if(!end&&i!==18)errors.push('final-page');
+   // Exercise the text layer and PDF raster for every original page.
+   if(i!==18){
+    let rendered=0;
+    for(let n=1;n<=first[2];n++){
+      await p.evaluate(page=>{
+       const field=document.getElementById('pageNumber');
+       field.value=page;field.dispatchEvent(new Event('change'));
+      },n);
+      const id='.leaf[data-page="'+n+'"]';
+      await p.waitForSelector(id+' .textLayer span',{timeout:7500});
+      const ok=await p.evaluate(page=>{
+       const leaf=document.querySelector('.leaf[data-page="'+page+'"]');
+       return !!(leaf.querySelector('canvas')&&leaf.querySelector('.ink-mark.selected')&&leaf.querySelector('.zone.sel'));
+      },n);
+      if(!ok)errors.push(['missing target',n]);else rendered++;
+    }
+    if(rendered!==first[2])errors.push('incomplete');
+   }
    console.log(tag,'first page spans / native frames / pages',first,'hover',hover,'click',click,'end spans',end,'errors',JSON.stringify(errors));
   }catch(e){errors.push(String(e).split('\n')[0]);console.log(tag,JSON.stringify(errors))}
   if(errors.length)issues.push(tag);

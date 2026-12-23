@@ -28,4 +28,5 @@ jobs:
           python3 -m http.server 8134 --bind 127.0.0.1 &> /tmp/log &
           node research/tools/test_readers.cjs
       - name: Check formulae and sidebar controls
+        if: always()
         run: READER_BASE=http://127.0.0.1:8134 node research/tools/check_readers.js other-08 other-18

@@ -105,16 +105,27 @@ def check_original(slug, guide, html, config, ids):
           slug + ': paper and annotation order differ')
     check('class="passage"' not in paper and 'data-plate=' not in paper and 'class="p-detail"' not in paper,
           slug + ': commentary belongs in the sidebar')
-    for n, pg in enumerate(pages, 1):
+    sheets = re.findall(r'<section class="leaf"[^>]*>(.*?)</section>', paper, re.S)
+    check(len(sheets) == len(pages), slug + ': missing original sheet')
+    for n, (pg, sheet) in enumerate(zip(pages, sheets), 1):
         location = f'{slug} page {n}'
+        check(re.findall(r' data-r="([^"]+)"', sheet) == [key for key,_ in pg['regions']],
+              location + ': incorrect annotation targets')
         check(0 <= pg['pad'] < .5 and pg['w'] > 0 and pg['h'] > 0, location + ': invalid page size')
         check(pg['regions'] and pg['regions'][0][0] == config['pages'].get(str(n)),
               location + ': page navigation does not start at its first annotation')
         for key, boxes in pg['regions']:
             check(config['x'].get(key, {}).get('page') == n, location + ': misplaced ' + key)
-        for key, boxes in [*pg['regions'], *pg.get('figures', {}).items()]:
+        # A direct hit on a diagram takes priority, then the first matching line
+        # wins. Every passage must have a selectable point on the original.
+        targets = [*pg.get('figures', {}).items(), *pg['regions']]
+        def hit(x, y):
+            return next((key for key, boxes in targets for l,t,r,b in boxes if l <= x <= r and t <= y <= b), None)
+        for key, boxes in targets:
             check(key in config['x'] and boxes and all(0 <= x < r <= pg['w'] and 0 <= y < b <= pg['h']
                   for x,y,r,b in boxes), location + ': invalid highlight for ' + key)
+            check(any(hit((l+r)/2, (t+b)/2) == key for l,t,r,b in boxes),
+                  location + ': annotation obscured by another target ' + key)
     figures = {}
     for i, section in enumerate(guide['sections'], 1):
         for j, part in enumerate(section['parts'], 1):

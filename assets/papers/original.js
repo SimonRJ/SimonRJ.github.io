@@ -83,8 +83,8 @@
     }
     if(dist<1100)return best;
   }
-  function cancelPreview(){clearTimeout(hoverTimer)}
-  let down;
+  function cancelPreview(){clearTimeout(hoverTimer);hovered=null}
+  let down,hoverY;
   P.attach=controller=>{
     hand=controller;
     sheet.addEventListener('pointerdown',e=>{cancelPreview();down=[e.clientX,e.clientY]});
@@ -92,6 +92,7 @@
       if(e.pointerType!=='mouse'||e.buttons||innerWidth<960||performance.now()<pausedUntil)return;
       const id=nearest(e);
       if(hovered===id)return;
+      hoverY=window.scrollY;
       cancelPreview();hovered=id;
       if(id)hoverTimer=setTimeout(()=>hand.preview(id),115);
     });
@@ -102,10 +103,10 @@
       if(e.detail&&window.getSelection()?.toString())return;
       const id=nearest(e);
       if(id){
-        cancelPreview();hand.activate(id);
+        cancelPreview();hand.activate(id);pausedUntil=performance.now()+310;
         // A phone's explanation drawer should never cover the tapped line.
         if(innerWidth<960&&e.detail){
-          const edge=$('panel').getBoundingClientRect().top;
+          const edge=innerHeight-$('panel').offsetHeight;
           if(e.clientY>edge-25)window.scrollBy(0,e.clientY-Math.max(95,edge*.48));
         }
       }
@@ -144,7 +145,9 @@
   }
   let requested=false;
   window.addEventListener('scroll',()=>{
-    cancelPreview();
+    // The scroll event may arrive *after* the pointer has already reached
+    // the new position. Only invalidate a hit when the paper has moved.
+    if(hovered && Math.abs(window.scrollY-hoverY)>1)cancelPreview();
     if(!requested){requested=true;requestAnimationFrame(()=>{position();requested=false})}
   },{passive:true});
   function pan(p,b){
@@ -191,7 +194,13 @@
   $('fit').onclick=()=>{fitText=zoom?false:!fitText;zoom=0;resize()};
   $('minus').onclick=()=>{if(zoom)zoom--;else fitText=false;resize()};
   $('plus').onclick=()=>{zoom=Math.min(zooms.length-1,zoom+1);resize()};
-  let adjust;window.addEventListener('resize',()=>{clearTimeout(adjust);adjust=setTimeout(()=>resize(false),175)});
+  let adjust,lastWidth=innerWidth;
+  window.addEventListener('resize',()=>{
+    // iOS also emits a resize while hiding its address bar.
+    if(lastWidth===innerWidth)return;
+    lastWidth=innerWidth;
+    clearTimeout(adjust);adjust=setTimeout(()=>resize(false),175);
+  });
 
   function want(p) {
     if(p.wanted)return;
