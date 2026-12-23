@@ -219,21 +219,25 @@
   function nativePage(p){
     if(p.media.querySelector('iframe'))return;
     const frame=document.createElement('iframe');
-    // Chromium's PDF plugin insets the sheet by its page shadow and by
-    // the platform's scroll gutter, even with the toolbar turned off.
-    // Extend the viewer into the clipped margin to keep PDF points exact.
-    if(navigator.vendor==='Google Inc.'){
+    // In Chromium, fitting a PDF to an iframe can round the two zoom
+    // factors differently after a jump. A fixed 96 dpi viewport takes
+    // exactly 4/3 CSS pixels per PDF point. Scale that viewport with
+    // the paper and clip only the viewer shadow and scrollbar.
+    const fixed=navigator.vendor==='Google Inc.'&&P.native;
+    if(fixed){
       const gutter=Math.max(0,innerWidth-document.documentElement.clientWidth);
-      frame.style.setProperty('width','calc(100% + '+(gutter+9)+'px)','important');
-      frame.style.setProperty('height','calc(100% + 10px)','important');
-      frame.style.inset='-4px auto auto -4.5px';
+      const {w,h}=p.geometry;
+      frame.style.setProperty('width',(w*4/3+gutter+10)+'px','important');
+      frame.style.setProperty('height',(h*4/3+10)+'px','important');
+      frame.style.transformOrigin='top left';
+      frame.style.transform='scale(calc(var(--total-scale-factor) * .75)) translate(-5px,-3px)';
     }
     frame.title='Original page '+p.num;
     frame.referrerPolicy='no-referrer';
     frame.tabIndex=-1;
     frame.setAttribute('aria-hidden','true');
     frame.onload=()=>{p.wait.hidden=true};
-    frame.src=(P.editionURL||P.pdf)+'#page='+p.num+'&toolbar=0&navpanes=0&scrollbar=0&view=Fit';
+    frame.src=(P.editionURL||P.pdf)+'#page='+p.num+'&toolbar=0&navpanes=0&scrollbar=0&'+(fixed?'zoom=100':'view=Fit');
     p.media.replaceChildren(frame);
   }
   async function paintPage(p) {

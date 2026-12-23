@@ -8590,7 +8590,7 @@ window.PROBLEMS = [
 "meta": "Follow the search, hardware checks and longest surviving colourings.",
 "href": "read/other-18.html",
 "state": "available",
-"badge": "89 parts",
+"badge": "90 parts",
 "guide": true,
 "kind": "explained",
 "also": []
