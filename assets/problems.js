@@ -900,8 +900,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Can one product imitate another?",
-"meta": "The Schur cone: are nested collections extreme?",
+"title": "Can these building blocks be split any further?",
+"meta": "Which products of two-row Schur functions are extreme rays? · Our own full explanation with 6 pictures and activities",
 "href": "read/opac-009.html",
 "state": "available",
 "badge": "Interactive",

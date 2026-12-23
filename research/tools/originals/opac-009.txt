@@ -1,0 +1,250 @@
+@title Can these building blocks be split any further?
+@tile Which products of two-row Schur functions are extreme rays?
+@skip boxpath
+@kicker OPAC-009 · Solved · Schur functions
+@lede Some lists of numbers rise and fall without a dent. A family of products tests for this. Some products are mixtures of others and add nothing new. Dennis White guessed exactly which ones cannot be split, and a picture of bars and dots tells them apart.
+@by David Anderson’s project (a proof written by AI systems under his direction)
+@paper “Extreme rays of the cone of log-concavity”, a manuscript dated 9 September 2026 from a project directed by David E. Anderson, who names the AI systems that wrote the proof on its first page. It proves a conjecture of Dennis White and builds on White’s own paper (arXiv 0903.2831)
+@source https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf
+@pdf https://raw.githubusercontent.com/pseudoeffective/opac009/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf
+@scope **What this page proves.** Both directions of the theorem are proved here. The manuscript quotes one direction from White, and we give short splitting formulas for it. We quote one standard fact about products of Schur functions, and we use unique factorisation of polynomials. The manuscript has not been through journal review as far as we know. We checked the formulas by computer, and a separate check on this site tests the theorem in every degree up to 13.
+@video opac-009-solution
+@sym h_k | The $k$-th number in the list, or a variable standing for it. We set $h_0=1$.
+@sym s_{(a,b)} | The test $h_ah_b-h_{a+1}h_{b-1}$. In pictures: a bar from $b$ to $a$.
+@sym s_A | The product of all tests and single terms in the collection $A$.
+@sym \mathcal C_N | The cone: all mixtures of the products $s_A$ of total size $N$.
+@sym n_I(B) | The number of bars of $B$ that lie inside the interval $I$.
+@sym \varphi(A) | All the end numbers of $A$, written in decreasing order.
+@sym \delta_k | A small nudge to the growth rate at step $k$.
+
+# 1. Lists without a dent | Where the tests come from
+? A shape with one hill | Test scores, rainfall in a year, rows of Pascal’s triangle: many lists rise and then fall without a dent. | Spotting this shape by calculation is what the products are for.
+Take a list of positive numbers $h_0,h_1,h_2,\dots$ with $h_0=1$. It is called **log-concave** if $h_k^2\geq h_{k-1}h_{k+1}$ for every $k$. The rows of Pascal’s triangle have this property: in $1,4,6,4,1$ we have $6^2\geq4\cdot4$ and $4^2\geq1\cdot6$. Such a list has one hill and no dents.
+? A fair-share test | Each number, squared, is at least the product of its two neighbours.
+Another way to say it uses *growth rates*. The rate at step $k$ is $h_k/h_{k-1}$, the factor by which the list grows. Log-concave means that the growth rates never go up.
+? Growth that slows down | In $1,4,6,4,1$ the rates are $4,\ 1.5,\ 0.67,\ 0.25$. They keep falling. | We will use growth rates in the main proof.
+If the rates never go up, then more is true. For all $a\geq b\geq1$,
+? More tests | Neighbours are not the only numbers that can be compared.
+$$s_{(a,b)}=h_ah_b-h_{a+1}h_{b-1}\geq0.$$
+? Push the ends apart | Move $a$ up by one and $b$ down by one. In a list with one hill the product gets smaller, or stays the same.
+These expressions are the **Schur functions** with two rows. Those with one row are the single terms, $s_{(c)}=h_c$. Schur functions appear all over mathematics and in the physics of particles. Multiply several of them and you get another expression that is never negative on a log-concave list.
+? A big family of tests | Products of things that are at least 0 are at least 0.
+!tests | Choose a list and a test. The test looks at four numbers.
+? Try the lists | For the two log-concave lists no test is negative. For the list with a dent some are.
+!video | Our short film of the question and the answer.
+? Watch first, read second | The film shows the bars. The page fills in every step.
+
+# 2. Mixtures and extreme rays | Which tests are really needed?
+? The question | If one product is a mixture of others, it is not needed. Which ones cannot be made by mixing?
+Fix a total size $N$. Take any collection $A$ of pairs $(a,b)$ with $a\geq b\geq1$ and of single numbers $(c)$ whose entries add up to $N$. Repeats are allowed. Write $s_A$ for the product of all its Schur functions. The **cone** $\mathcal C_N$ contains all mixtures of these products, with weights that are 0 or more:
+? Like mixing paint | A few basic colours give many others, but only by adding. You may not take colour away.
+$$\mathcal C_N=\Big\{\textstyle\sum_A c_A\,s_A\ :\ c_A\geq0\Big\}.$$
+? All possible mixtures | Here the $h_k$ are treated as independent variables. So an equation between products must hold for all values.
+A product spans an **extreme ray** if it is a basic colour: whenever it is written as a mixture of products, only multiples of itself appear.
+? Basic colours | You cannot mix pure red from other paints. | In optimisation, extreme rays are the corners that matter. Engineers use them to find best plans.
+!cone | All five products of size 3, drawn as points.
+? A triangle of mixtures | The corners are extreme. The two other points lie on the edge and in the middle.
+The picture shows the case $N=3$. There are five products, and just three of them are extreme:
+? A complete small case | The three corners are $(3)$, $(2,1)$ and the collection made of $(1,1)$ and $(1)$.
+$$h_2h_1=h_3+s_{(2,1)},\qquad h_1^3=h_3+s_{(2,1)}+s_{(1,1)}h_1.$$
+? Two mixtures | Check them with the definition: $s_{(2,1)}=h_2h_1-h_3$ and $s_{(1,1)}=h_1^2-h_2$.
+
+# 3. Bars and dots | White’s answer
+? From formulas to pictures | Draw a pair as a bar and a single number as a dot. Then the answer can be seen.
+Draw the pair $(a,b)$ as a bar on the number line from $b$ to $a$. Call $b$ its *bottom* and $a$ its *top*. Draw a single number $(c)$ as a dot at $c$. A pair $(p,p)$ is a bar of length 0.
+? A drawing for each collection | For size 3 the corners are a dot at 3, a bar from 1 to 2, and a zero bar at 1 together with a dot at 1.
+:: Definition 1 (Interlacing and nested) | paper: Section 1
+? Clashing members | Two members clash if their pictures get tangled.
+Two members **interlace** in these cases:
+? Three kinds of clash | Bar with bar, bar with dot, dot with dot.
+1. two bars overlap and each sticks out beyond the other, on opposite sides: $a\gt d\geq b\gt e$ for the pairs $(a,b)$ and $(d,e)$;
+? Partial overlap | If one bar contains the other, or if they do not meet, there is no clash.
+2. a dot lies on a bar that is longer than 0: $a\geq c\geq b$ with $a\gt b$;
+? A dot on a bar | The ends of the bar count too.
+3. both are dots.
+? Two dots always clash | So a collection without clashes has at most one dot.
+A collection is **nested** if no two of its members interlace.
+? Tidy pictures | Bars are inside one another or apart, and a single dot sits clear of all longer bars.
+::
+:: Theorem 2 (White’s conjecture) | paper: Theorem 1.1 | status: full
+? Tidy means basic | The products that cannot be split are exactly the tidy ones. | This is OPAC-009. White proved one direction, and part of the other.
+The product $s_A$ spans an extreme ray of $\mathcal C_N$ if and only if $A$ is nested.
+? Two directions | A clash lets us split. No clash means that no splitting exists. The second half is the hard one.
+::
+!bars | Set two bars and see if they clash. If they do, the splitting appears.
+? Make a clash | Slide the ends. A clash always gives two new collections that add up to the old one.
+
+# 4. A clash can always be split | The easier direction
+? Half of the theorem | If two members interlace, we write their product as a sum of two other products.
+:: Lemma 3 (Splitting formulas) | paper: quoted there from White’s Theorem 4 | status: full
+? Four small identities | Each one is checked by multiplying out. | They come from the rule for $2\times2$ determinants that mathematicians call a Plücker relation.
+Every interlacing pair of members has a product that is a sum of two products of other collections. With $s_{(a,0)}$ and $h_0$ read as $h_a$ and 1:
+? Read as recipes | On the left is the clash. On the right are the two parts of the mixture.
+- two bars with $a\gt d\geq b\gt e$: $\ s_{(a,b)}s_{(d,e)}=s_{(b-1,e)}s_{(a,d+1)}+s_{(a,e)}s_{(d,b)}$;
+? Pull apart or put inside | The first part separates the bars. The second puts one bar inside the other.
+- a dot with $b\leq c\lt a$: $\ s_{(a,b)}h_c=h_as_{(c,b)}+h_{b-1}s_{(a,c+1)}$;
+? Cut the bar at the dot | The dot jumps to one end and the bar is shortened.
+- a dot with $c=a\gt b$: $\ s_{(a,b)}h_a=s_{(a,a)}h_b+h_{a+1}s_{(a-1,b)}$;
+? A dot on the top end | This case needs its own formula, because the previous one would have no room for $c+1$.
+- two dots with $c\geq d$: $\ h_ch_d=s_{(c,d)}+h_{c+1}h_{d-1}$.
+? Two dots | This is just the definition of $s_{(c,d)}$, written the other way round.
+::
+:: Proof | status: full
+? Multiply out | Write each $s$ with the formula of Section 1 and compare.
+For the third line, the right side is $(h_ah_a-h_{a+1}h_{a-1})h_b+h_{a+1}(h_{a-1}h_b-h_ah_{b-1})$. The two terms with $h_{a+1}h_{a-1}h_b$ cancel, and $h_ah_ah_b-h_{a+1}h_ah_{b-1}=s_{(a,b)}h_a$ is left. The other lines work in the same way. In every line the two collections on the right are different from the one on the left.
+? One example in full | We also checked all the formulas by computer for numbers up to 8.
+::
+So a collection with a clash is a mixture of other collections. To conclude that it is not extreme we must know that different collections are never multiples of each other.
+? A gap to close | What if a “different” product were secretly the same expression?
+:: Lemma 4 (Different collections, different products) | paper: Lemma 2.1 | status: full
+? Products remember their factors | Just as 30 can only be $2\cdot3\cdot5$, a product $s_A$ can only come from the collection $A$.
+If $A\neq B$, then $s_A$ is not a multiple of $s_B$.
+? Unique factorisation | Polynomials have prime factors too, in only one way.
+::
+:: Proof | status: full
+? Show that each factor is prime | Then the list of factors is determined by the product.
+Look at $h_ah_b-h_{a+1}h_{b-1}$ as an expression in $h_{a+1}$. It has the form $p-h_{a+1}q$, where $p=h_ah_b$ and $q=h_{b-1}$ have no common factor. Such an expression cannot be factored. The single $h_c$ cannot be factored either. Two different pairs give different expressions: the largest index that appears is $a+1$, and its partner is $h_{b-1}$. Factorisation of polynomials into primes is unique, so the collection can be read off from the product.
+? Read off the pair | The factor $h_5h_3-h_6h_2$ can only belong to $(5,3)$.
+::
+This proves that a product with a clash is never extreme. From now on let $A$ be nested. We assume that $s_A$ is *not* extreme and look for a contradiction.
+? Change of plan | To show that something cannot be split, suppose that it can, and see what goes wrong.
+
+# 5. What a splitting would look like | A first restriction
+? Set up the enemy | If a tidy product could be split, the parts could be chosen tidy as well, and they must be “spread out” at least as much.
+Write $\varphi(A)$ for the list of all numbers in $A$, largest first. For two lists with the same sum, say that $\mu$ **dominates** $\lambda$ if for each $k$ the $k$ largest numbers of $\mu$ add up to at least as much as the $k$ largest of $\lambda$.
+? More top-heavy | $(4,1)$ dominates $(3,2)$, because $4\geq3$ and $4+1\geq3+2$. | Economists use the same idea to compare how unequal incomes are.
+:: Fact 5 (Expanding a product) | paper: equation (2) | status: quoted
+? Products of Schur functions | A product is a sum of Schur functions with no minus signs. The least top-heavy one is known.
+The product $s_A$ is a sum of Schur functions $s_\mu$ with coefficients that are 0 or more. Only $\mu$ that dominate $\varphi(A)$ appear, and $\varphi(A)$ itself appears exactly once.
+? A classical rule | It follows from the Littlewood–Richardson rule. We use it as a black box.
+::
+:: Lemma 6 (The enemy) | paper: Lemma 2.2 | status: full
+? A splitting into tidy parts | We may assume that every part is nested, and every part is at least as top-heavy as $A$.
+If $A$ is nested and $s_A$ is not extreme, then there are nested collections $B\neq A$ and numbers $c_B\gt0$ with
+? Finite and positive | The sum has finitely many parts.
+$$s_A=\sum_Bc_B\,s_B,\qquad\varphi(B)\text{ dominates }\varphi(A)\text{ for each }B.$$
+? The equation we want to break | All later steps squeeze information out of this one line.
+::
+:: Proof | status: full
+? Use only basic colours | Every mixture can be made from extreme products.
+The cone has finitely many generators, and by Fact 5 it never contains both an expression and its negative. Such a cone is generated by its extreme rays. The extreme products are nested, by Section 4. Write $s_A$ as a mixture of extreme products $s_B$. None of them is $s_A$ or a multiple of it. In Fact 5 nothing can cancel, because all signs are plus. So each $s_{\varphi(B)}$ that appears on the right must appear on the left, and this means that $\varphi(B)$ dominates $\varphi(A)$.
+? No cancellation | If you only add positive amounts, everything you put in shows up in the total.
+::
+
+# 6. Make the growth flat | The key trick
+? Test the equation on clever lists | The $h_k$ are free variables. So we may put in any list we like. We choose lists for which many factors become zero.
+Choose growth rates that never go up. Write the rate at step $k$ as $e^{d(k)}$, so that $h_k=e^{d(1)+\dots+d(k)}$. Then a short calculation gives
+? Exponentials turn products into sums | Multiplying growth factors is the same as adding the $d$ values.
+$$s_{(a,b)}=h_ah_b\left(1-e^{\,d(a+1)-d(b)}\right).$$
+? When is it zero? | The bracket is 0 exactly when the rates at step $b$ and at step $a+1$ are equal. Since rates never go up, all rates in between are equal too.
+Now fix an interval $I=[x,y]$ of whole numbers. Make the growth flat on the steps $x,x+1,\dots,y+1$, and strictly falling everywhere else. Then $s_{(a,b)}=0$ exactly for bars that lie inside $I$, that is $x\leq b\leq a\leq y$. All other factors are positive.
+? A trap for bars | Bars inside the flat stretch disappear. Bars that stick out survive.
+!flat | Move the flat stretch and see which tests become zero.
+? Flat growth kills bars | The shaded bars are the ones inside the interval.
+Let $n_I(B)$ be the number of bars of $B$ inside $I$. Next we nudge the flat stretch a little: replace $d(k)$ by $d(k)+t\,\delta_k$ for the steps $k=x,\dots,y+1$, where $t$ is tiny. A bar inside $I$ now gives a tiny number, which for small $t$ is close to
+? A gentle nudge | Zero turns into something small, and its size tells us about the ends of the bar.
+$$t\,h_ah_b\,(\delta_b-\delta_{a+1}).$$
+? First-order size | This comes from $1-e^{u}\approx-u$ for small $u$. | It is the same approximation that engineers use when they replace a curve by its tangent line.
+:: Lemma 7 (Counting bars) | paper: Lemma 3.1 | status: full
+? Every part has at least as many bars inside | In each interval, no part $B$ can have fewer bars than $A$.
+In the equation of Lemma 6, $n_I(B)\geq n_I(A)$ for every interval $I$ and every $B$. Moreover, let $m=n_I(A)$ and
+? One polynomial for each collection | Multiply one factor for each bar inside $I$.
+$$P_B=\prod_{(a,b)\text{ inside }I}(\delta_b-\delta_{a+1}).$$
+? Only the inside bars | A bar with ends $b$ and $a$ leaves the trace $\delta_b-\delta_{a+1}$.
+Then there are numbers $\alpha_B\gt0$ with $P_A=\sum\alpha_BP_B$, where the sum is over those $B$ with exactly $m$ bars inside $I$.
+? A simpler equation | The products of Schur functions have become products of linear pieces. | Different intervals may give different numbers $\alpha_B$. That does no harm.
+::
+:: Proof | status: full
+? Compare tiny sizes | Each bar inside $I$ contributes one factor $t$.
+For small $t$ the product $s_B$ is about $t^{\,n_I(B)}K_BP_B$, where $K_B$ is a positive number that does not depend on the nudges. Let $r$ be the smallest value of $n_I(B)$ on the right side, and suppose that $r\lt m$. Choose nudges that strictly go down, so that every $P_B$ is positive. Divide the equation by $t^r$ and let $t$ go to 0. The left side goes to 0. The right side goes to a sum of positive numbers. That is impossible, so $r\geq m$.
+? Who vanishes faster? | More bars inside means a smaller number. The right side cannot be much bigger than the left. | Because everything on the right is positive, nothing can cancel to save it.
+Now take any nudges, divide by $t^m$ and let $t$ go to 0. Only the parts with exactly $m$ bars inside $I$ remain, and we get $K_AP_A=\sum c_BK_BP_B$. This holds for all nudges, so it is an equation between polynomials. Divide by $K_A$.
+? Keep the leading terms | True for all values of the variables means true as polynomials.
+::
+
+# 7. Read the ends of the bars | From polynomials back to pictures
+? What the traces remember | The polynomial $P_B$ remembers the bottoms of the bars and the tops of the bars.
+For a collection of $m$ bars, list the bottoms in increasing order as $b_1\leq\dots\leq b_m$ and the tops as $a_1\leq\dots\leq a_m$.
+? Two sorted lists | We forget for a moment which top belongs to which bottom.
+:: Lemma 8 (The ends move inwards) | paper: Lemma 4.1 | status: full
+? Bars get shorter | If $M$ has at least as many bars as $D$ in every interval, its bottoms are higher and its tops are lower.
+Let $D$ and $M$ both consist of $m$ bars inside $[w,u]$, with $n_J(M)\geq n_J(D)$ for every interval $J$ inside $[w,u]$. Then $b_i(M)\geq b_i(D)$ and $a_i(M)\leq a_i(D)$ for all $i$.
+? Place by place | Compare the sorted lists, first with first, second with second, and so on.
+::
+:: Proof | status: full
+? Use intervals that touch one wall | Intervals $[x,u]$ only see bottoms. Intervals $[w,y]$ only see tops.
+All bars have tops at most $u$. So $n_{[x,u]}$ counts the bottoms that are at least $x$. Since $M$ has at least as many of these for each $x$, its sorted list of bottoms is at least as large in each place. The intervals $[w,y]$ do the same for the tops.
+? Counting settles the order | If at least as many numbers reach every height, then the sorted list is at least as high everywhere.
+::
+:: Lemma 9 (Two special terms) | paper: Lemma 4.2 | status: full
+? Pick all bottoms, or all tops | Expand $P_M$. The lightest term comes from choosing $\delta_b$ in every bracket. The heaviest comes from choosing $\delta_{a+1}$ in every bracket.
+Let $D$ and $M$ have $m$ bars each. If the bottoms of $M$ add up to at least as much as those of $D$, then the term $\prod\delta_{b}$ over the bottoms of $D$ appears in $P_M$ only if $M$ has the same bottoms as $D$, and then its coefficient is 1. If the tops of $M$ add up to at most as much as those of $D$, then the term $\prod\delta_{a+1}$ over the tops of $D$ appears in $P_M$ only if $M$ has the same tops as $D$, and then its coefficient is $(-1)^m$.
+? Fingerprints | One term identifies the bottoms, and another one identifies the tops.
+::
+:: Proof | status: full
+? Weigh the terms | Give $\delta_k$ the weight $k$.
+In each bracket $\delta_b-\delta_{a+1}$ the second choice is heavier, because $a+1\gt b$. So exactly one term of $P_M$ has the least weight: the one that takes all bottoms. Every other term is strictly heavier. The term we look for has weight at most that minimum, so it can only be that one. For the tops, turn the argument round.
+? Lightest and heaviest | There is just one way to be lightest, so nothing can cancel it.
+::
+:: Lemma 10 (Rebuild the bars) | paper: Lemma 4.3 | status: full
+? Tops and bottoms are enough | If no bars interlace, the sorted ends tell you how to join them.
+Two collections of bars without interlacing that have the same tops and the same bottoms are equal.
+? Like matching brackets | In $((\,)(\,))$ you know which brackets belong together.
+::
+:: Proof | status: full
+? Start with the highest bottom | Its partner must be the nearest top.
+Take the largest bottom $b$. Suppose that a bar with this bottom has top $a^*$, and that some other top $a$ with $b\leq a\lt a^*$ belongs to a bar with a smaller bottom $d$. Then $a^*\gt a\geq b\gt d$, so the two bars interlace, which is not allowed. So the bars with bottom $b$ take the smallest tops available from $b$ on. Remove them and repeat with the next largest bottom.
+? Forced step by step | At every stage there is only one possible choice.
+::
+!match | Sorted ends, joined step by step.
+? Join the ends | Start with the largest bottom and give it the nearest free top.
+
+# 8. No dot: the contradiction | The first case
+? Everything comes together | If $A$ has only bars, all parts turn out to be equal to $A$.
+Let $D$ be the bars of $A$ and $m$ their number. Let $n$ be the length of $\varphi(A)$. It is $2m$, or $2m+1$ if there is a dot. Take for $I$ the interval from the smallest to the largest number in $\varphi(A)$, so that all bars of $A$ are inside.
+? Count the numbers | Each bar uses two numbers and a dot uses one.
+A list that dominates $\varphi(A)$ cannot be longer than $\varphi(A)$. And by Lemma 7 each $B$ has at least $m$ bars inside $I$. So
+? Trapped between two bounds | There is hardly any room left for $B$.
+$$2m\leq 2\,n_I(B)\leq\text{length of }\varphi(B)\leq n\leq 2m+1.$$
+? Exactly $m$ bars | So every $B$ has exactly $m$ bars, all inside $I$, and at most one dot. Call its bars $M_B$.
+:: Proof of Theorem 2 without a dot | status: full
+? Compare one coefficient | Look at the term made of all bottoms.
+Suppose that $A$ has no dot. Then $n=2m$, so no $B$ has a dot either. By Lemmas 7 and 8 the bottoms of each $M_B$ are at least those of $D$, place by place, and the tops are at most those of $D$. In the equation $P_D=\sum\alpha_BP_{M_B}$, the term $\prod\delta_b$ over the bottoms of $D$ has coefficient 1 on the left. So some $B$ on the right must contain it, and by Lemma 9 this $B$ has the same bottoms as $D$.
+? Somebody must supply the term | A term on the left has to come from somewhere on the right.
+All collections have the same total $N$. So the tops of this $M_B$ have the same sum as the tops of $D$. Place by place they are at most as large, so they are equal. By Lemma 10, $M_B=D$ and therefore $B=A$. But $B\neq A$ was assumed. This contradiction shows that $s_A$ is extreme.
+? Equal sums force equal parts | If each number is at most its partner and the totals agree, then no number can be smaller.
+::
+
+# 9. One dot: a little more care | The second case
+? A dot can trade | With a dot present, bars could shrink while the dot moves. Dominance forbids it.
+Now let $A$ consist of the bars $D$ and one dot at $c$. Since $A$ is nested, no longer bar touches $c$. So the bars split into three groups: $D_-$ with everything below $c$, $D_0$ with the zero bars $(c,c)$, and $D_+$ with everything above $c$.
+? Three neighbourhoods | Left of the dot, exactly at the dot, right of the dot.
+Apply Lemma 7 to the three intervals below $c$, at $c$, and above $c$. Every $B$ has at least as many bars in each of them as $A$. As the total is exactly $m$, the numbers are equal. So the bars of $B$ split into $M_-$, the same $D_0$, and $M_+$. By Lemma 8, inside each group the bottoms can only be higher and the tops only lower than in $A$.
+? The groups match in size | No bar of $B$ crosses $c$.
+In $P_D=\sum\alpha_BP_{M_B}$ cancel the common factor for $D_0$. This time look at a mixed term: take all *tops* in the lower group and all *bottoms* in the upper group. The two groups use different variables. So Lemma 9 applies to each, and all parts that contain this term do so with the same sign. Therefore some $B$ has the same tops as $D$ in the lower group and the same bottoms as $D$ in the upper group.
+? A clever choice of fingerprint | The ends next to the dot are pinned. Only the far ends could still differ.
+For this $B$ let $p\geq0$ be how much the lower bottoms have gone up in total, and $q\geq0$ how much the upper tops have gone down. The total $N$ is fixed, so the dot of $B$ must sit at $c'=c-p+q$. If $c'=0$ there is no dot.
+? The dot pays the difference | What the bars lose or gain, the dot gives back.
+:: Proof of Theorem 2 with a dot | status: full
+? Use dominance twice | First for the largest numbers, then for the smallest.
+**The upper group: $q=0$.** Let $r$ be the number of ends in the upper group. The $r$ largest numbers in $\varphi(A)$ are exactly the ends of $D_+$. Suppose that $c'\gt c$. Then $q\gt p\geq0$, so the upper group is not empty. The $r+1$ numbers above $c$ in $B$ are the ends of $M_+$ and $c'$. Leave out the smallest of them, which is at least $c+1$. The sum of the $r$ largest is then at most
+? If the dot moves up | It joins the big numbers, but the big numbers together have not grown enough.
+$$(\text{ends of }D_+)-q+c'-(c+1)=(\text{ends of }D_+)-p-1.$$
+? Too small | Dominance needs at least the sum of the ends of $D_+$.
+That is less than dominance requires. So $c'\leq c$. Now the $r$ largest numbers of $B$ are the ends of $M_+$, and their sum is the old sum minus $q$. Dominance gives $q=0$.
+? The upper group is unchanged | And the dot is at $c'=c-p$.
+**The lower group: $p=0$.** If the lower group is empty there is nothing to do. Otherwise let it have $s$ ends. Dominance also says that the $s$ *smallest* numbers of $B$ add up to at most the $s$ smallest numbers of $A$, which are the ends of $D_-$. In $B$ the $s+1$ smallest numbers are the ends of $M_-$ and $c'$. Let $z$ be the largest of these $s+1$. The $s$ smallest then have the sum
+? Look from the other end | If the largest numbers add up to more, the smallest add up to less.
+$$(\text{ends of }D_-)+p+c'-z=(\text{ends of }D_-)+c-z.$$
+? The amounts cancel | Remember that $c'=c-p$.
+So $z\geq c$. The ends of $M_-$ are all smaller than $c$, and $c'\leq c$. The only possibility is $z=c'=c$, and hence $p=0$.
+? The dot cannot move | Every freedom is gone.
+With $p=q=0$, both the tops and the bottoms agree in each group. By Lemma 10 the bars are the same, and the dot is the same. So $B=A$, which was excluded. Hence $s_A$ is extreme, and Theorem 2 is proved.
+? The end of the hunt | The supposed splitting contained $A$ itself, so it was no splitting at all.
+::
+Is the last part really needed? Yes. Take $A$ with bars $(5,4)$, $(2,1)$ and a dot at 3, and $B$ with bars $(4,4)$, $(2,1)$ and a dot at 4. Both are nested, and $B$ passes all the tests on bars and fingerprints. Only dominance rules it out, because $\varphi(B)=(4,4,4,2,1)$ starts with 4 and $\varphi(A)=(5,4,3,2,1)$ starts with 5.
+? A near miss | The example is from the manuscript. It shows that every tool in the proof has a job.
+!count | How many products of each size are extreme?
+? The basic colours get rare | At size 10 there are 279 products, and only 61 of them are extreme.
+What about Schur functions with three or more rows? The formula in Section 6 is special to two rows, so the trick does not carry over directly. The question is open here.
+? A door left open | For larger shapes nobody has a complete picture like bars and dots yet, as far as the manuscript says. | If you like puzzles, start with small sizes and a computer.
