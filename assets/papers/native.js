@@ -144,7 +144,7 @@ if(edition){
 const loading=document.querySelector('#loading');
 try {
  if(P.source){
-  const cleared = new Set(["https://arxiv.org/html/2209.12239v1","https://arxiv.org/html/2210.14839v2","https://arxiv.org/html/2506.11837v2","https://arxiv.org/html/2101.11078v1","https://arxiv.org/html/2612.15646v1","https://arxiv.org/html/2610.10545v1","https://arxiv.org/html/2609.02604v2","https://arxiv.org/html/1408.5108v1","https://arxiv.org/html/2602.07751v1","https://arxiv.org/html/2611.37753v1","https://arxiv.org/html/2101.07245v3","https://arxiv.org/html/2612.19833v1"]);
+  const cleared = new Set(["https://arxiv.org/html/2209.12239v1","https://arxiv.org/html/2210.14839v2","https://arxiv.org/html/2506.11837v2","https://arxiv.org/html/2101.11078v1","https://arxiv.org/html/2612.15646v1","https://arxiv.org/html/2610.10545v1","https://arxiv.org/html/2609.02604v2","https://arxiv.org/html/1408.5108v1","https://arxiv.org/html/2602.07751v1","https://arxiv.org/html/2611.37753v1","https://arxiv.org/html/2101.07245v3","https://arxiv.org/html/2612.19833v1","https://arxiv.org/html/2610.28186v1","https://arxiv.org/html/2610.28780v1","https://arxiv.org/html/2403.05674v3","https://arxiv.org/html/2304.03039v3"]);
   if(!cleared.has(P.source)) throw Error('Use the original source link for this edition.');
   const response=await fetch(P.source,{credentials:'omit',signal:AbortSignal.timeout(45000)});
   if(!response.ok)throw Error(response.status);
@@ -271,8 +271,10 @@ try {
    if(!mapped.has(id))alias[id]=[id.split('.')[0],id.split('-')[0],section,'front'].find(k=>mapped.has(k));
    if(x.viz&&!P.figures[x.viz])P.figures[x.viz]=id;
   }
- }else if(P.companion){
+ }else if(P.companion||P.regions){
+  // P.regions: the transcript already names the note for each passage.
   mark(body,'front');mark(body.querySelector('h1'),'title');
+  if(P.regions)mark(body.querySelector('.author'),'authors');
  }else if(P.study){
   window.bindStudy(P,body,mark);
  }else{
@@ -319,7 +321,7 @@ try {
  }
  }
  const targets=new Map([...body.querySelectorAll('[data-r]')].map(n=>[n.dataset.r,n]));
- if(!edition&&!P.study){
+ if(!edition&&!P.study&&!P.regions){
  const sections=entries.filter(([id])=>/^r\d+$/.test(id));
  for(const [i,[id,x]] of parts.entries()){
   if(targets.has(id))continue;
@@ -388,7 +390,7 @@ try {
  }
  // Keep complete inline markup inside the sentence it belongs to.
  for(const p of body.querySelectorAll('p[data-r]')){
-  if(p.querySelector('.display-math,table,pre'))continue;
+  if(p.querySelector('.display-math,table,pre,[data-r]:not([data-tex])'))continue;
   const nodes=Array.from(p.childNodes);
   const groups=[[]];
   for(const n of nodes){

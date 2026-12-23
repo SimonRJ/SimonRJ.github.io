@@ -85,7 +85,10 @@ def check_native(slug, guide, html, config):
     check('id="transcript"' in html and 'papers/native.js?' in html, slug + ': native reader missing')
     check(not any(k in html for k in ['papers/original.js', 'class="leaf"', '<iframe', 'pdfjs/']),
           slug + ': PDF overlay in reader')
-    if guide['edition'].startswith('arXiv '):
+    if config.get('companion'):
+        # Independent guides never load the paper itself.
+        check(not config['source'], slug + ': guide loads the full text')
+    elif guide['edition'].startswith('arXiv '):
         check(config['source']=='https://arxiv.org/html/'+guide['edition'].split()[1],
               slug + ': unexpected arXiv edition')
     else:
