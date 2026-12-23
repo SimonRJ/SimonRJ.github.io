@@ -88,7 +88,7 @@ def build(slug, e):
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     t = re.sub(r'(<script id="paper-data" type="application/json">).*?(</script>)', lambda k: k[1]+payload+k[2], t, flags=re.S)
     t = t.replace('· Reading guide</span>', '· Research paper, explained</span>').replace('id="start">Explore the guide<', 'id="start">Walk me through it<')
-    t = re.sub(r'native\.js\?v=\w+', 'native.js?v=full4', t)
+    t = re.sub(r'native\.js\?v=\w+', 'native.js?v=full5', t)
     t = re.sub(r'study\.js\?v=\w+', 'study.js?v=27', t)
     t = re.sub(r'native\.css\?v=\w+', 'native.css?v=full4', t)
     page.write_text(t)

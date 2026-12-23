@@ -19,7 +19,7 @@ window.paperScenes={
   degrees:{title:'Split the other vertices',last:5,draw(i,g){
     const n=i===0?50:i===1?49:46, d=i<2?24:19+i, q=n-1-d;
     g.text(160,27,'Order '+n+'  ·  centre excluded','ink',16);
-    g.rect(13,61,d*6,36,'red');g.rect(13+d*6,61,q*6,'#3f6c9e');
+    g.rect(13,61,d*6,36,'red');g.rect(13+d*6,61,q*6,36,'#3f6c9e');
     g.text(13+3*d,79,d+' neighbours','white',13);g.text(13+6*d+3*q,79,q+' others','white',13);
     g.text(160,125,'Maximum on either side   24','muted');
     g.text(160,154,q>24?'Impossible':'Degree correction   '+d*(2*d-n)/2,'ink',15);

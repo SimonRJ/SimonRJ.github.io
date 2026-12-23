@@ -97,3 +97,12 @@ python3 research/tools/build_site.py
 ```
 
 The second command renders static examples and rebuilds the experiment archive from simons-six/experiments. The third refreshes the sitemap and versioned links to shared navigation assets. Keep the priority notes and experiment limitations alongside the claims.
+
+## Pictures and activities in the readers
+
+Every page in `read/` shows its pictures beside the passage they explain.
+
+- `assets/papers/labs.js` holds the shared activities. Their numbers are calculated live.
+- `assets/papers/labs-plan.js` says which activities belong to each reader, why, and where.
+- `assets/papers/inline.js` places the pictures and builds the list at the top of the page.
+- After changing any of these files, raise `V` in `research/tools/add_pictures.py` and run it.

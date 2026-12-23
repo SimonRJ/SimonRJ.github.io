@@ -634,6 +634,9 @@ var H = { h: h, s: s, esc: esc, math: math, tex: tex, svgBox: svgBox, line: line
  reduce: reduce, P: P, VIZ: VIZ, select: function (id) { if (byId[id]) select(byId[id], true); } };
 (window.READER_VIZ || []).forEach(function (fn) { try { fn(VIZ, H); } catch (e) { if (window.console) console.error(e); } });
 
+/* ---------- pictures beside the text ---------- */
+if(window.inlinePictures) try { window.inlinePictures(H, X, regions, VIZ); } catch (e) { console.error(e); }
+
 /* ---------- start ---------- */
 window.visualGuide?.init(H, function (id, name) {
  const target = byId[id] || byId[P.visualAliases?.[id]] ||
