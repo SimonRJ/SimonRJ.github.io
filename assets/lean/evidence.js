@@ -320,6 +320,12 @@
     container.classList.add('le-record');
     const heading = tag('h2', 'Verification record');
     container.append(heading);
+    if (p.slug === 'opac-018' && p.commit === 'fdda2ac67da20bd4fd7d8e775cdd1d85185179002b316371316e8eb7d780cf38') {
+      container.append(tag('p', '21 December 2026 · Local build passed using Lean 4.32.0-rc1 and Mathlib 6f6d267d6dab. Only the two Windows build paths changed in the working copy.'),
+        tag('p', 'The audit printed dependencies for 117 declarations. The publication theorem uses only propext, Classical.choice and Quot.sound. Lean’s bundled leanchecker replayed all 28 project modules against their imports.'),
+        link('Build log, axiom audit and kernel replay', '../assets/lean/projects/opac-018-verification.txt'));
+      return;
+    }
     const q = evidence.projects[p.slug];
     if (p.status === 'external' || p.repo !== 'SimonRJ/lean-proofs') {
       container.append(tag('p', 'This external project maintains its own verification records. The local build series excludes it.'),

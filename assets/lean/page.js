@@ -122,7 +122,7 @@
   }
   function card(p) {
     var t = TOURS[p.slug] || {};
-    var note = STATUS[p.status][1] + (SCOPE[p.slug] ? ' ' + SCOPE[p.slug] : '') + (p.dependsOn ? ' The shared proof is in <a href="#' + esc(p.dependsOn.toLowerCase()) + '">' + esc(p.dependsOn) + '</a>.' : '') + flagNote(p);
+    var note = (p.slug==='opac-018' && p.commit==='fdda2ac67da20bd4fd7d8e775cdd1d85185179002b316371316e8eb7d780cf38' ? 'Li’s release passed a local Lean build, axiom audit and kernel replay on 21 December 2026. See the verification record below.' : STATUS[p.status][1]) + (SCOPE[p.slug] ? ' ' + SCOPE[p.slug] : '') + (p.dependsOn ? ' The shared proof is in <a href="#' + esc(p.dependsOn.toLowerCase()) + '">' + esc(p.dependsOn) + '</a>.' : '') + flagNote(p);
     var left = el('div', null, [
       el('div', { class: 'lp-meta' }, [el('span', { class: 'mono', text: p.id }), statusBadge(p.status)]),
       el('h1', { text: p.title }),
@@ -255,8 +255,8 @@
       s.appendChild(ghLink(p.repoUrl,'Author’s archive ↗','lp-btn'));
       s.appendChild(pre('SHA-256 '+p.commit));
       s.appendChild(para('The release uses absolute Windows paths. In a working copy, set packagesDir to <code>.lake/packages</code> in both lakefile.lean and lake-manifest.json and buildDir to <code>.lake/build</code> in lakefile.lean. Keep the pinned dependency revisions. Run these commands in the extracted project directory.'));
-      s.appendChild(pre('lake build RootPolytopeProjections.AxiomAudit\nlake env lean --trust=0 RootPolytopeProjections/AxiomAudit.lean'));
-      s.appendChild(para('Check the last declaration in <a href="#opac-018/RootPolytopeProjections/AxiomAudit.lean">AxiomAudit.lean</a>. Li reports the dependencies propext, Classical.choice and Quot.sound. The library’s source scan does not establish that result independently.'));
+      s.appendChild(pre('lake build RootPolytopeProjections.AxiomAudit\nlake env lean --trust=0 RootPolytopeProjections/AxiomAudit.lean\nlake env leanchecker -v RootPolytopeProjections'));
+      s.appendChild(para('Check the last declaration in <a href="#opac-018/RootPolytopeProjections/AxiomAudit.lean">AxiomAudit.lean</a>. Li reports the dependencies propext, Classical.choice and Quot.sound. Compare the output with the verification record above.'));
       return s;
     }
     if (p.slug==='other-05') {

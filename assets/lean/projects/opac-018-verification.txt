@@ -1,0 +1,720 @@
+OPAC-018 · Alex Chengyu Li · v1.0.0
+Local verification on 21 December 2026
+Lean 4.32.0-rc1 (b4812ae53eea93439ad5dce5a5c26591c31cb697)
+Mathlib 6f6d267d6dab648062ec50502204cf512cd7274f
+Original ZIP SHA-256 fdda2ac67da20bd4fd7d8e775cdd1d85185179002b316371316e8eb7d780cf38
+
+Only the build paths changed in the working copy.
+lakefile.lean and lake-manifest.json use .lake/packages for packagesDir.
+lakefile.lean uses .lake/build for buildDir.
+All 28 project modules match the original ZIP byte for byte.
+Mathlib dependencies were loaded from the pinned revision and its build cache.
+Lean's bundled leanchecker replays the project declarations with their imports.
+
+$ lake build RootPolytopeProjections.AxiomAudit
+✔ [3045/3055] Built RootPolytopeProjections.ProjectionStrict (2.0s)
+✔ [3046/3111] Built RootPolytopeProjections.CoreInequality (3.1s)
+✔ [3047/3111] Built RootPolytopeProjections.ConvexAverage (3.1s)
+✔ [3180/3201] Built RootPolytopeProjections.OrthogonalNorm (3.2s)
+✔ [3193/3206] Built RootPolytopeProjections.DualBasisExpansion (3.7s)
+✔ [3194/3206] Built RootPolytopeProjections.FactorTwoAssembly (3.5s)
+✔ [3195/3207] Built RootPolytopeProjections.EuclideanRootSystem (3.5s)
+✔ [3196/3207] Built RootPolytopeProjections.OrbitAverage (3.0s)
+✔ [3197/3207] Built RootPolytopeProjections.HighestRoot (2.9s)
+✔ [3208/3226] Built RootPolytopeProjections.DeletedRootAssembly (3.5s)
+✔ [3209/3226] Built RootPolytopeProjections.EuclideanBasis (3.5s)
+✔ [3210/3226] Built RootPolytopeProjections.EuclideanHighestRoot (3.6s)
+✔ [3211/3226] Built RootPolytopeProjections.DualBasisNonnegative (4.2s)
+✔ [3212/3226] Built RootPolytopeProjections.DynkinGraph (7.5s)
+✔ [3213/3226] Built RootPolytopeProjections.RootSubsystem (6.5s)
+✔ [3214/3226] Built RootPolytopeProjections.ParabolicWeyl (4.4s)
+✔ [3215/3226] Built RootPolytopeProjections.DeletedSimpleRoot (4.4s)
+✔ [3216/3226] Built RootPolytopeProjections.FundamentalWeightBound (3.9s)
+✔ [3217/3226] Built RootPolytopeProjections.DeletedParabolicAction (5.0s)
+✔ [3218/3226] Built RootPolytopeProjections.WeylChamber (3.0s)
+✔ [3219/3226] Built RootPolytopeProjections.DeletedWeylChamber (3.9s)
+✔ [3220/3226] Built RootPolytopeProjections.DeletedFundamentalWeightBound (4.0s)
+✔ [3221/3226] Built RootPolytopeProjections.AntidominantGauge (4.2s)
+✔ [3222/3226] Built RootPolytopeProjections.SimpleRootProjection (5.3s)
+✔ [3223/3226] Built RootPolytopeProjections.ArbitraryRootSubspace (5.4s)
+✔ [3224/3226] Built RootPolytopeProjections.MaximalParabolicProjection (3.5s)
+✔ [3225/3226] Built RootPolytopeProjections.PublicationTheorem (4.2s)
+ℹ [3226/3226] Built RootPolytopeProjections.AxiomAudit (2.7s)
+info: RootPolytopeProjections/AxiomAudit.lean:29:0: 'RootPolytopeProjections.weighted_linear_lt_two_of_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:30:0: 'RootPolytopeProjections.weighted_linear_le_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:31:0: 'RootPolytopeProjections.strict_norm_starProjection_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:32:0: 'RootPolytopeProjections.sq_norm_starProjection_lt_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:33:0: 'RootPolytopeProjections.factorTwo_of_exact_projection_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:34:0: 'RootPolytopeProjections.factorTwo_of_projection_norm_lower_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:35:0: 'RootPolytopeProjections.sum_inner_smul_of_inner_dual_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:36:0: 'RootPolytopeProjections.starProjection_eq_sum_inner_smul_of_subspace_dual_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:37:0: 'RootPolytopeProjections.finite_average_mem_convexHull_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:38:0: 'RootPolytopeProjections.gauge_le_inv_of_eq_smul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:39:0: 'RootPolytopeProjections.gauge_convexHull_range_le_inv_of_average_eq_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:40:0: 'RootPolytopeProjections.finset_sum_mem_sum_smul_of_mem_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:41:0: 'RootPolytopeProjections.orbitAverage_mem_convexHull_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:42:0: 'RootPolytopeProjections.orbitAverage_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:43:0: 'RootPolytopeProjections.gauge_orbitPolytope_le_inv_of_average_eq_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:44:0: 'RootPolytopeProjections.orbitAverage_eq_inner_div_normSq_smul_of_fixed_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:45:0: 'RootPolytopeProjections.gauge_le_normSq_div_of_orbit_average_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:46:0: 'RootPolytopeProjections.mem_inv_smul_of_orbit_average_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:47:0: 'RootPolytopeProjections.norm_sum_smul_sq_of_pairwise_inner_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:48:0: 'RootPolytopeProjections.norm_sum_smul_sq_of_pairwise_weighted_inner_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:49:0: 'RootPolytopeProjections.sum_sq_norm_le_norm_sum_sq_of_pairwise_weighted_inner_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:50:0: 'RootPolytopeProjections.deletedRoot_factorTwo_of_dualBasis_and_gauge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:51:0: 'RootPolytopeProjections.deletedRoot_gauge_le_projection_norm_div_of_dualBasis_and_gauge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:52:0: 'RootPolytopeProjections.maximalHeightPositiveRootIndex_isPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:53:0: 'RootPolytopeProjections.height_le_maximalHeightPositiveRootIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:54:0: 'RootPolytopeProjections.maximalHeightPositiveRoot_pairingIn_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:55:0: 'RootPolytopeProjections.root_eq_sum_rootCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:56:0: 'RootPolytopeProjections.rootCoefficient_nonneg_of_isPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:57:0: 'RootPolytopeProjections.maximalHeightPositiveRootCoefficient_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:58:0: 'RootPolytopeProjections.pairingIn_eq_sum_rootCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:59:0: 'RootPolytopeProjections.maximalHeightPositiveRootCoefficient_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:60:0: 'RootPolytopeProjections.EuclideanRootSystem.weylGroupRootRep_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:61:0: 'RootPolytopeProjections.EuclideanRootSystem.weylGroupRootRep_root_mem_rootSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:62:0: 'RootPolytopeProjections.EuclideanRootSystem.weylGroupToPerm_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:63:0: 'RootPolytopeProjections.EuclideanRootSystem.dynkinGraph_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:64:0: 'RootPolytopeProjections.inner_dualBasis_nonneg_of_pairwise_inner_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:65:0: 'RootPolytopeProjections.EuclideanRootSystem.simpleRoot_inner_nonpos_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:66:0: 'RootPolytopeProjections.EuclideanRootSystem.simpleRoot_inner_le_neg_half_norm_mul_of_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:67:0: 'RootPolytopeProjections.EuclideanRootSystem.norm_normalizedSimpleRoot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:68:0: 'RootPolytopeProjections.EuclideanRootSystem.normalizedSimpleRoot_inner_nonpos_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:69:0: 'RootPolytopeProjections.EuclideanRootSystem.normalizedSimpleRoot_inner_le_neg_half_of_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:70:0: 'RootPolytopeProjections.EuclideanRootSystem.dynkinGraph_acyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:71:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedSimpleBasis_coe_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:72:0: 'RootPolytopeProjections.EuclideanRootSystem.inner_deletedDual_deletedSimple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:73:0: 'RootPolytopeProjections.EuclideanRootSystem.inner_deletedFundamentalWeight_deletedSimple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:74:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedSimpleRoot_mem_deletedRootSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:75:0: 'RootPolytopeProjections.EuclideanRootSystem.zero_mem_deletedRootPolytope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:76:0: 'RootPolytopeProjections.EuclideanRootSystem.reflection_mem_deletedSubspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:77:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedWeyl_smul_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:78:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedRootRep_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:79:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedParabolicRootRep_simpleRoot_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:80:0: 'RootPolytopeProjections.EuclideanRootSystem.reflection_deletedFundamentalWeight_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:81:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedParabolicRootRep_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:82:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedParabolicRootRep_fundamentalWeight_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:83:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedParabolicFixed_mem_span_fundamentalWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:84:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedFundamentalWeight_gauge_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:85:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedReverseCoupling_zero_or_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:86:0: 'RootPolytopeProjections.EuclideanRootSystem.inner_deletedSimple_eq_neg_length_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:87:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedSimpleRoot_not_mem_deletedSubspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:88:0: 'RootPolytopeProjections.EuclideanRootSystem.inner_deletedSimpleBasis_nonpos_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:89:0: 'RootPolytopeProjections.EuclideanRootSystem.inner_deletedSimpleDualBasis_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:90:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedProjection_eq_neg_sum_coupling_dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:91:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedProjection_gauge_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:92:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedRootPolytope_neg_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:93:0: 'RootPolytopeProjections.EuclideanRootSystem.simpleRoot_neg_projection_gauge_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:94:0: 'RootPolytopeProjections.EuclideanRootSystem.simpleRoot_projection_gauge_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:95:0: 'RootPolytopeProjections.EuclideanRootSystem.inner_root_deletedSimple_eq_neg_length_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:96:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedRootReverseCoupling_zero_or_one_le_of_inner_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:97:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedProjectionOfRoot_eq_neg_sum_coupling_dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:98:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedProjectionOfRoot_gauge_le_of_antidominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:99:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedRoot_projection_gauge_lt_two_of_antidominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:100:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedRoot_projection_gauge_le_norm_sq_div_of_antidominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:101:0: 'RootPolytopeProjections.EuclideanRootSystem.inner_deletedSimple_deletedWeylHeightVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:102:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedSimpleReflection_decreases_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:103:0: 'RootPolytopeProjections.EuclideanRootSystem.exists_deletedWeyl_antidominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:104:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedRootRep_mem_deletedRootSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:105:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedRootRep_mem_deletedRootPolytope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:106:0: 'RootPolytopeProjections.EuclideanRootSystem.gauge_deletedRootPolytope_deletedRootRep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:107:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedProjectionOfRoot_weyl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:108:0: 'RootPolytopeProjections.EuclideanRootSystem.maximalParabolic_root_projection_gauge_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:109:0: 'RootPolytopeProjections.EuclideanRootSystem.maximalParabolic_root_projection_gauge_le_norm_sq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:110:0: 'RootPolytopeProjections.EuclideanRootSystem.deletedFundamentalWeight_mem_smul_rootPolytope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:111:0: 'RootPolytopeProjections.innerBilinForm_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:112:0: 'RootPolytopeProjections.EuclideanRootSystem.inner_simpleRootDualBasis_simpleRootBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:113:0: 'RootPolytopeProjections.EuclideanRootSystem.inner_fundamentalWeight_simpleRoot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:114:0: 'RootPolytopeProjections.EuclideanRootSystem.coroot_apply_mul_root_normSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:115:0: 'RootPolytopeProjections.EuclideanRootSystem.highestRootCoefficient_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:116:0: 'RootPolytopeProjections.EuclideanRootSystem.inner_highestRoot_fundamentalWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:117:0: 'RootPolytopeProjections.EuclideanRootSystem.rootLengthHalf_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:118:0: 'RootPolytopeProjections.EuclideanRootSystem.reflection_fundamentalWeight_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:119:0: 'RootPolytopeProjections.EuclideanRootSystem.parabolicRootRep_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:120:0: 'RootPolytopeProjections.EuclideanRootSystem.parabolicRootRep_root_mem_rootSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:121:0: 'RootPolytopeProjections.EuclideanRootSystem.parabolicRootRep_fundamentalWeight_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:122:0: 'RootPolytopeProjections.EuclideanRootSystem.parabolicFixed_mem_span_fundamentalWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:123:0: 'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_gauge_le_normSq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:124:0: 'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_gauge_le_simpleRootAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:125:0: 'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_mem_simpleRootAverage_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:126:0: 'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_mem_rootPolytope_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:127:0: 'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_gauge_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:128:0: 'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_gauge_le_loose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:129:0: 'RootPolytopeProjections.EuclideanRootSystem.rootSubsystemPairing_isRootSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:130:0: 'RootPolytopeProjections.EuclideanRootSystem.rootSubsystemPairing_isCrystallographic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:131:0: 'RootPolytopeProjections.EuclideanRootSystem.rootSubsystemPairing_isReduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:132:0: 'RootPolytopeProjections.EuclideanRootSystem.rootSubsystemInnerInvariantForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:133:0: 'RootPolytopeProjections.EuclideanRootSystem.rootSubsystem_rootSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:134:0: 'RootPolytopeProjections.EuclideanRootSystem.rootSubsystem_rootPolytope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:135:0: 'RootPolytopeProjections.EuclideanRootSystem.subsystemIndex_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:136:0: 'RootPolytopeProjections.EuclideanRootSystem.exists_weyl_antidominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:137:0: 'RootPolytopeProjections.EuclideanRootSystem.weylGroupRootRep_mem_rootPolytope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:138:0: 'RootPolytopeProjections.EuclideanRootSystem.gauge_rootPolytope_weylGroupRootRep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:139:0: 'RootPolytopeProjections.EuclideanRootSystem.antidominant_mem_smul_and_le_norm_sq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:140:0: 'RootPolytopeProjections.EuclideanRootSystem.antidominant_gauge_le_norm_sq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:141:0: 'RootPolytopeProjections.EuclideanRootSystem.rootSubspace_projection_mem_smul_and_le_norm_sq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:142:0: 'RootPolytopeProjections.EuclideanRootSystem.rootSubspace_projection_gauge_le_norm_sq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:143:0: 'RootPolytopeProjections.EuclideanRootSystem.rootSubspace_projection_gauge_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:144:0: 'RootPolytopeProjections.mem_smul_of_mem_smul_of_nonneg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootPolytopeProjections/AxiomAudit.lean:145:0: 'RootPolytopeProjections.EuclideanRootSystem.publication_root_polytope_projection_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3226 jobs).
+Exit code 0
+
+$ lake env lean --trust=0 RootPolytopeProjections/AxiomAudit.lean
+'RootPolytopeProjections.weighted_linear_lt_two_of_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.weighted_linear_le_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.strict_norm_starProjection_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.sq_norm_starProjection_lt_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.factorTwo_of_exact_projection_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.factorTwo_of_projection_norm_lower_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.sum_inner_smul_of_inner_dual_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.starProjection_eq_sum_inner_smul_of_subspace_dual_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.finite_average_mem_convexHull_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.gauge_le_inv_of_eq_smul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.gauge_convexHull_range_le_inv_of_average_eq_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.finset_sum_mem_sum_smul_of_mem_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.orbitAverage_mem_convexHull_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.orbitAverage_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.gauge_orbitPolytope_le_inv_of_average_eq_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.orbitAverage_eq_inner_div_normSq_smul_of_fixed_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.gauge_le_normSq_div_of_orbit_average_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.mem_inv_smul_of_orbit_average_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.norm_sum_smul_sq_of_pairwise_inner_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.norm_sum_smul_sq_of_pairwise_weighted_inner_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.sum_sq_norm_le_norm_sum_sq_of_pairwise_weighted_inner_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.deletedRoot_factorTwo_of_dualBasis_and_gauge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.deletedRoot_gauge_le_projection_norm_div_of_dualBasis_and_gauge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.maximalHeightPositiveRootIndex_isPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.height_le_maximalHeightPositiveRootIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.maximalHeightPositiveRoot_pairingIn_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.root_eq_sum_rootCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.rootCoefficient_nonneg_of_isPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.maximalHeightPositiveRootCoefficient_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.pairingIn_eq_sum_rootCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.maximalHeightPositiveRootCoefficient_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.weylGroupRootRep_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.weylGroupRootRep_root_mem_rootSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.weylGroupToPerm_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.dynkinGraph_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.inner_dualBasis_nonneg_of_pairwise_inner_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.simpleRoot_inner_nonpos_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.simpleRoot_inner_le_neg_half_norm_mul_of_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.norm_normalizedSimpleRoot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.normalizedSimpleRoot_inner_nonpos_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.normalizedSimpleRoot_inner_le_neg_half_of_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.dynkinGraph_acyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedSimpleBasis_coe_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.inner_deletedDual_deletedSimple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.inner_deletedFundamentalWeight_deletedSimple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedSimpleRoot_mem_deletedRootSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.zero_mem_deletedRootPolytope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.reflection_mem_deletedSubspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedWeyl_smul_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedRootRep_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedParabolicRootRep_simpleRoot_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.reflection_deletedFundamentalWeight_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedParabolicRootRep_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedParabolicRootRep_fundamentalWeight_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedParabolicFixed_mem_span_fundamentalWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedFundamentalWeight_gauge_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedReverseCoupling_zero_or_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.inner_deletedSimple_eq_neg_length_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedSimpleRoot_not_mem_deletedSubspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.inner_deletedSimpleBasis_nonpos_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.inner_deletedSimpleDualBasis_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedProjection_eq_neg_sum_coupling_dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedProjection_gauge_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedRootPolytope_neg_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.simpleRoot_neg_projection_gauge_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.simpleRoot_projection_gauge_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.inner_root_deletedSimple_eq_neg_length_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedRootReverseCoupling_zero_or_one_le_of_inner_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedProjectionOfRoot_eq_neg_sum_coupling_dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedProjectionOfRoot_gauge_le_of_antidominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedRoot_projection_gauge_lt_two_of_antidominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedRoot_projection_gauge_le_norm_sq_div_of_antidominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.inner_deletedSimple_deletedWeylHeightVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedSimpleReflection_decreases_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.exists_deletedWeyl_antidominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedRootRep_mem_deletedRootSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedRootRep_mem_deletedRootPolytope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.gauge_deletedRootPolytope_deletedRootRep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedProjectionOfRoot_weyl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.maximalParabolic_root_projection_gauge_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.maximalParabolic_root_projection_gauge_le_norm_sq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.deletedFundamentalWeight_mem_smul_rootPolytope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.innerBilinForm_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.inner_simpleRootDualBasis_simpleRootBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.inner_fundamentalWeight_simpleRoot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.coroot_apply_mul_root_normSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.highestRootCoefficient_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.inner_highestRoot_fundamentalWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.rootLengthHalf_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.reflection_fundamentalWeight_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.parabolicRootRep_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.parabolicRootRep_root_mem_rootSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.parabolicRootRep_fundamentalWeight_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.parabolicFixed_mem_span_fundamentalWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_gauge_le_normSq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_gauge_le_simpleRootAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_mem_simpleRootAverage_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_mem_rootPolytope_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_gauge_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.fundamentalWeight_gauge_le_loose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.rootSubsystemPairing_isRootSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.rootSubsystemPairing_isCrystallographic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.rootSubsystemPairing_isReduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.rootSubsystemInnerInvariantForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.rootSubsystem_rootSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.rootSubsystem_rootPolytope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.subsystemIndex_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.exists_weyl_antidominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.weylGroupRootRep_mem_rootPolytope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.gauge_rootPolytope_weylGroupRootRep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.antidominant_mem_smul_and_le_norm_sq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.antidominant_gauge_le_norm_sq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.rootSubspace_projection_mem_smul_and_le_norm_sq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.rootSubspace_projection_gauge_le_norm_sq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.rootSubspace_projection_gauge_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RootPolytopeProjections.mem_smul_of_mem_smul_of_nonneg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPolytopeProjections.EuclideanRootSystem.publication_root_polytope_projection_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exit code 0
+
+$ lake env leanchecker -v RootPolytopeProjections
+replaying RootPolytopeProjections.SimpleRootProjection
+replaying RootPolytopeProjections.HighestRoot
+replaying RootPolytopeProjections.DeletedRootAssembly
+replaying RootPolytopeProjections.FactorTwoAssembly
+replaying RootPolytopeProjections.ArbitraryRootSubspace
+replaying RootPolytopeProjections.ParabolicWeyl
+replaying RootPolytopeProjections.DeletedWeylChamber
+replaying RootPolytopeProjections.EuclideanHighestRoot
+replaying RootPolytopeProjections.AxiomAudit
+replaying RootPolytopeProjections.WeylChamber
+replaying RootPolytopeProjections.DeletedSimpleRoot
+replaying RootPolytopeProjections.PublicationTheorem
+replaying RootPolytopeProjections.DynkinGraph
+replaying RootPolytopeProjections.EuclideanBasis
+replaying RootPolytopeProjections.DeletedParabolicAction
+replaying RootPolytopeProjections.DualBasisNonnegative
+replaying RootPolytopeProjections.OrbitAverage
+replaying RootPolytopeProjections.CoreInequality
+replaying RootPolytopeProjections.ProjectionStrict
+replaying RootPolytopeProjections.RootSubsystem
+replaying RootPolytopeProjections.DualBasisExpansion
+replaying RootPolytopeProjections.MaximalParabolicProjection
+replaying RootPolytopeProjections.OrthogonalNorm
+replaying RootPolytopeProjections.EuclideanRootSystem
+replaying RootPolytopeProjections.ConvexAverage
+replaying RootPolytopeProjections.DeletedFundamentalWeightBound
+replaying RootPolytopeProjections.FundamentalWeightBound
+replaying RootPolytopeProjections.AntidominantGauge
+Exit code 0
