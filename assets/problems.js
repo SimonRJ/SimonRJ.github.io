@@ -1835,7 +1835,7 @@ window.PROBLEMS = [
 "badge": "Partial result",
 "also": [
 {
-"title": "The hook case",
+"title": "Counting shuffle patterns with coloured numbers",
 "href": "read/opac-020b.html"
 }
 ],
