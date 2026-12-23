@@ -458,17 +458,21 @@ var P8 = [[0, 6, 1], [6, 0, 1], [0, 5, -3], [5, 0, -3], [4, 1, 540], [1, 4, 540]
 /* 180 * p8(m, n) as integer coefficients [i, j, c] for m^i n^j (from the paper's formula (9)) */
 function p8(m, n) { var t = 0n, M = BigInt(m), Nn = BigInt(n); P8.forEach(function (q) { t += BigInt(q[2]) * M ** BigInt(q[0]) * Nn ** BigInt(q[1]); }); return t % 180n === 0n ? Number(t / 180n) : Number(t) / 180; }
 VIZ.edtable = function (el) {
- var d = 8;
+ var d = 8, first = 7;
  var r = row(el); seg(r, 'Number of flips d', [2, 3, 4, 5, 6, 7, 8], 8, function (v) { d = v; draw(); });
+ var columns = row(el);
+ columns.appendChild(h('span', {}, 'Columns n'));
+ seg(columns, 'Columns n', [[2,'2–4'],[5,'5–6'],[7,'7–10'],[11,'11–14']], first, function (v) { first = v; draw(); });
  var t = h('div', { 'class': 'mi-tab mi-wide' }); el.appendChild(t);
  var c = cap(el, '');
  function draw() {
+  var last = first === 2 ? 4 : first === 5 ? 6 : first + 3;
   var hi = Math.max(d - 1, 2), out = '<table><tr><th>m \\ n</th>';
-  for (var n = 2; n <= 14; n++) out += '<th>' + n + '</th>';
+  for (var n = first; n <= last; n++) out += '<th>' + n + '</th>';
   out += '</tr>';
   for (var m = 2; m <= 12; m++) {
    out += '<tr><th>' + m + '</th>';
-   for (n = 2; n <= 14; n++) { var v = E(m, n, d), inHi = m >= hi && n >= hi, ok = d === 8 && inHi && p8(m, n) === v; out += '<td class="' + (inHi ? 'hi' : '') + (ok ? ' ok' : '') + '">' + num(v) + '</td>'; }
+   for (n = first; n <= last; n++) { var v = E(m, n, d), inHi = m >= hi && n >= hi, ok = d === 8 && inHi && p8(m, n) === v; out += '<td class="' + (inHi ? 'hi' : '') + (ok ? ' ok' : '') + '">' + num(v) + '</td>'; }
    out += '</tr>';
   }
   t.innerHTML = out + '</table>';
@@ -583,9 +587,9 @@ VIZ.diffs = function (el) {
  function draw() {
   var v = []; for (var n = 7; n <= 13; n++) v.push(E(m, n, 8) - 4 * binom(m - 2, 6) - 4 * binom(n - 2, 6));
   var html = '', k = 0;
-  while (v.length) { html += '<div style="padding-left:' + (k * 2.2) + 'em">' + v.map(function (x) { return '<span' + (v.length === 1 ? ' class="zero"' : '') + '>' + num(x) + '</span>'; }).join('') + '</div>'; if (v.length === 1) break; v = v.slice(1).map(function (x, i) { return x - v[i]; }); k++; }
+  while (v.length) { html += '<div><b>' + (k ? 'Δ' + '<sup>' + k + '</sup>' : 'A<sub>8</sub>') + '</b>' + v.map(function (x) { return '<span' + (v.length === 1 ? ' class="zero"' : '') + '>' + num(x) + '</span>'; }).join('') + '</div>'; if (v.length === 1) break; v = v.slice(1).map(function (x, i) { return x - v[i]; }); k++; }
   out.innerHTML = html;
-  setCap(c, 'Top row: $A_8(' + m + ',n)$ for $n=7,\\dots,13$, from this site’s counts (they match Table 2). Each row below is the differences of the row above. After six rounds only $0$ is left, which is what happens exactly when the values come from a polynomial of degree at most 5.');
+  setCap(c, 'The first row gives $A_8(' + m + ',n)$ for $n=7,\\dots,13$, from this site’s counts (they match Table 2). Each row below is the differences of the row above. After six rounds only $0$ is left, which is what happens exactly when the values come from a polynomial of degree at most 5.');
  }
  draw();
 };
@@ -602,7 +606,7 @@ VIZ.params = function (el) {
 
 /* ---------- 22. what this site checked ---------- */
 VIZ.checks01 = function (el) {
- el.appendChild(h('div', { 'class': 'mi-tab' }, '<table><tr><th>check</th><th>range</th><th>result</th></tr>' +
+ el.appendChild(h('div', { 'class': 'mi-tab mi-checks' }, '<table><tr><th>check</th><th>range</th><th>result</th></tr>' +
   '<tr><td>Full search of the real flip graph: diameter = formula</td><td>2×2 to 2×8, 3×3 to 3×6, 4×4, 4×5</td><td>✓ all 13</td></tr>' +
   '<tr><td>Flip distance = spread score, for every pair</td><td>up to 3×5, 4×4, 2×6</td><td>✓</td></tr>' +
   '<tr><td>Proposition 3.3 over all order ideals</td><td>152,362 ideals, m ≤ 10, n ≤ 8</td><td>✓</td></tr>' +
@@ -613,10 +617,10 @@ VIZ.checks01 = function (el) {
  cap(el, 'This site’s own programs (Python and C), written separately from the paper’s script. Checks are not proofs, but every one agrees with the paper.');
 };
 VIZ.checks02 = function (el) {
- el.appendChild(h('div', { 'class': 'mi-tab' }, '<table><tr><th>check</th><th>range</th><th>result</th></tr>' +
+ el.appendChild(h('div', { 'class': 'mi-tab mi-checks' }, '<table><tr><th>check</th><th>range</th><th>result</th></tr>' +
   '<tr><td>Own transfer counts = brute-force degrees</td><td>2×2 to 4×5</td><td>✓</td></tr>' +
   '<tr><td>Table 1 (42 values) and the n = 14 hold-out</td><td>m = 7..12</td><td>✓</td></tr>' +
-  '<tr><td>Formula (9) equals every count</td><td>all 48 grids with m, n in 7..14</td><td>✓</td></tr>' +
+  '<tr><td>Formula (9) equals every count</td><td>7 ≤ m ≤ 12, 7 ≤ n ≤ 14</td><td>✓</td></tr>' +
   '<tr><td>Table 2 (35 values), sixth differences 0</td><td>m = 2..6</td><td>✓</td></tr>' +
   '<tr><td>Degree-5 part and Appendix A expansion</td><td>exact algebra</td><td>✓</td></tr>' +
   '<tr><td>Split counts: (1), R ≥ 0, row polynomials</td><td>m ≤ 12, n ≤ 14</td><td>✓</td></tr>' +

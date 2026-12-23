@@ -8,13 +8,13 @@
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/reader.css?v=20261221r">
-<link rel="stylesheet" href="../assets/papers/miura.css?v=20261220o1">
+<link rel="stylesheet" href="../assets/papers/miura.css?v=20261221m">
 <script src="../assets/katex/katex.min.js" defer></script>
 <script src="../assets/katex/contrib/auto-render.min.js" defer></script>
-<script src="../assets/papers/other-02.js?v=20261220m" defer></script>
+<script src="../assets/papers/other-02.js?v=20261221m" defer></script>
 <script src="../assets/papers/miura-data.js?v=20261220o1" defer></script>
-<script src="../assets/papers/miura-viz.js?v=20261220o1" defer></script>
-<script src="../assets/reader.js?v=20261221r" defer></script>
+<script src="../assets/papers/miura-viz.js?v=20261221m" defer></script>
+<script src="../assets/reader.js?v=20261221m" defer></script>
 </head>
 <body>
 <a class="skip" href="#paper">Skip to the paper</a>
@@ -47,7 +47,7 @@
    <p class="r journal" data-r="kind">Zenodo preprint · doi:10.5281/zenodo.22073084 · Version 1.0 · 18 August 2026 · Contributor: Chakshu Gupta · License: CC BY 4.0</p>
    <h2 class="r ptitle" data-r="title">The degree-eight case of the Miura-ori<br>flip-graph degree bound</h2>
    <p class="r pauthor" data-r="author">Simon Watts</p>
-   <div class="r abstract" data-r="abstract"><p class="abs-h">Abstract</p><p><span class="r" data-r="abs1">Gupta recently gave a uniform construction for the degree sequence of the $m\times n$ Miura-ori flip graph.</span> <span class="r" data-r="abs2">On the high region $m,n\ge d-1$, the number $E_d(m,n)$ of degree-$d$ vertices is unconditionally a symmetric polynomial of degree at most $d-2$ in each variable.</span> <span class="r" data-r="abs3">Its conjectured total-degree bound rests on showing that every non-single-side remainder $R_{(a,b)}$ has degree at most $d-3$; this is proved for separable families and was left open for non-separable families from $d=8$ onward.</span></p>
+   <div class="r abstract" data-r="abstract"><p class="abs-h">Abstract.</p><p><span class="r" data-r="abs1">Gupta recently gave a uniform construction for the degree sequence of the $m\times n$ Miura-ori flip graph.</span> <span class="r" data-r="abs2">On the high region $m,n\ge d-1$, the number $E_d(m,n)$ of degree-$d$ vertices is unconditionally a symmetric polynomial of degree at most $d-2$ in each variable.</span> <span class="r" data-r="abs3">Its conjectured total-degree bound rests on showing that every non-single-side remainder $R_{(a,b)}$ has degree at most $d-3$; this is proved for separable families and was left open for non-separable families from $d=8$ onward.</span></p>
     <p><span class="r" data-r="abs4">We prove the degree-$8$ bound.</span> <span class="r" data-r="abs5">First, the column transfer argument is refined with separate markers for strict minima and strict maxima. This shows that every split count $N_{(a,b)}$, and hence every remainder $R_{(a,b)}$, is itself a single polynomial on $m,n\ge d-1$, with degree at most $d-2$ in each variable.</span> <span class="r" data-r="abs6">Second, Gupta’s envelope parameter count gives the unconditional growth bound $E_8(m,n)=O((m+n)^{11})$.</span> <span class="r" data-r="abs7">Exact transfer-matrix counts at $42$ high-region points then identify Gupta’s displayed formula for $p_8$ without assuming the conjectured total-degree bound.</span> <span class="r" data-r="abs8">Subtracting the single-side contribution leaves an aggregate remainder polynomial of total degree $5$; positivity therefore forces each split remainder polynomial on the high quadrant to have degree at most $5$.</span> <span class="r" data-r="abs9">Five additional exact boundary-row certificates, together with the split-refined polynomiality theorem and symmetry, give the same bound on every unbounded boundary strip.</span> <span class="r" data-r="abs10">Thus the degree-$8$ instance of Gupta’s remainder degree conjecture holds.</span></p></div>
    <p class="r msc" data-r="msc"><small>Date: 18 August 2026. DOI: 10.5281/zenodo.22073084. 2020 <em>Mathematics Subject Classification.</em> Primary 05A15; Secondary 05C07, 05C30, 52C07. <em>Key words and phrases.</em> Miura-ori, origami flip graph, degree sequence, transfer matrix, computer-assisted proof, quasi-polynomial.</small></p>
   </header>
@@ -128,7 +128,7 @@
   <section class="r sec" data-r="s5">
    <h3>5. A six-row uniqueness certificate</h3>
    <p class="r" data-r="disp9">Gupta displays the following candidate polynomial in [3, Section 9]:
-    <span class="eq tagged"><span class="tag">(9)</span>$$\begin{aligned}\hat p_8(m,n)={}&amp;\tfrac1{180}(m^6+n^6)-\tfrac1{60}(m^5+n^5)+3(m^4n+mn^4)\\&amp;+\tfrac{14}3(m^3n^2+m^2n^3)+\tfrac{95}{36}(m^4+n^4)+\tfrac{91}3(m^3n+mn^3)\\&amp;+210m^2n^2-\tfrac{1399}{12}(m^3+n^3)-\tfrac{2780}3(m^2n+mn^2)\\&amp;-\tfrac{41609}{45}(m^2+n^2)-\tfrac{11822}3mn+\tfrac{125353}5(m+n)-56788.\end{aligned}$$</span></p>
+    <span class="eq tagged"><span class="tag">(9)</span>$$\hat p_8\left(m,n\right)=\tfrac1{180}\left(m^6+n^6\right)-\tfrac1{60}\left(m^5+n^5\right)+3\left(m^4n+mn^4\right)+\tfrac{14}3\left(m^3n^2+m^2n^3\right)+\tfrac{95}{36}\left(m^4+n^4\right)+\tfrac{91}3\left(m^3n+mn^3\right)+210m^2n^2-\tfrac{1399}{12}\left(m^3+n^3\right)-\tfrac{2780}3\left(m^2n+mn^2\right)-\tfrac{41609}{45}\left(m^2+n^2\right)-\tfrac{11822}3mn+{\tfrac{125353}5\left(m+n\right)-56788}.$$</span></p>
    <p class="r" data-r="circ">The interpolation used to display this formula restricts to total degree at most $6$, so (9) alone does not establish the open degree bound. The following observation removes that circularity.</p>
    <div class="r thm" data-r="lem51"><b>Lemma 5.1</b> (six-row uniqueness)<b>.</b> <em>Let $P,Q\in\mathbb Q[m,n]$ be symmetric polynomials of degree at most $6$ in each variable, and suppose</em>
     $$\deg_{\mathrm{tot}}(P-Q)\le11.$$
@@ -155,7 +155,7 @@
     </tbody></table></div>
    <p class="r" data-r="hold">Direct substitution shows that every one of the $42$ integers in Table 1 equals $\hat p_8(m,n)$. As a nonessential hold-out check, the same computation at $n=14$ gives</p>
    <div class="r ptab" data-r="tab14"><table><thead><tr><th>$m$</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead>
-    <tbody><tr><th>$E_8(m,14)$</th><td>2324864</td><td>3195476</td><td>4239808</td><td>5474644</td><td>6917984</td><td>8589080</td></tr></tbody></table></div>
+    <tbody><tr><th>$E_8(m,14)$</th><td>2324864</td><td>3195476</td><td>4239808</td><td>5474644</td><td>6917984</td><td>8589080,</td></tr></tbody></table></div>
    <p class="r" data-r="hold2">and these six values also agree with (9).</p>
    <div class="r thm" data-r="prop61"><b>Proposition 6.1.</b> <em>On $m,n\ge7$ one has</em>
     $$E_8(m,n)=P_8(m,n)=\hat p_8(m,n).$$
@@ -243,7 +243,7 @@
   <section class="r sec" data-r="appA">
    <h3>Appendix A. Expanded aggregate remainder</h3>
    <p class="r" data-r="appA-p">For reference, exact subtraction in Proposition 7.1 gives
-    $$\begin{aligned}15A_8(m,n)={}&amp;2m^5+45m^4n+15m^4+70m^3n^2+455m^3n-1610m^3+70m^2n^3\\&amp;+3150m^2n^2-13900m^2n-14295m^2+45mn^4+455mn^3-13900mn^2\\&amp;-59110mn+376728m+2n^5+15n^4-1610n^3-14295n^2+376728n-852660.\end{aligned}$$
+    $$15A_8(m,n)=2m^5+45m^4n+15m^4+70m^3n^2+455m^3n-1610m^3+70m^2n^3+3150m^2n^2-13900m^2n-14295m^2+45mn^4+455mn^3-13900mn^2-59110mn+376728m+2n^5+15n^4-1610n^3-14295n^2+376728n-852660.$$
     This expression is not needed for the degree argument; it is included to facilitate independent symbolic verification.</p>
   </section>
  </article>

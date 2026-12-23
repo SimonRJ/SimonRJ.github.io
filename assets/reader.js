@@ -641,7 +641,7 @@ window.addEventListener('hashchange', function () { var id = location.hash.slice
  // their interactive targets. Repeat only a stub column when one is needed.
  const paper=document.getElementById('paper');
  const formats={
-  'other-02':{8:[3,1],7:[3,1],9:[3,1]},
+  'other-02':{8:[4,1],7:[3,1],9:[4,1]},
   'other-05':{8:[4,0]},
   'other-10':{15:[7,1]},
   'other-14':{12:[4,0]},

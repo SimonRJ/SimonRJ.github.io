@@ -26,14 +26,33 @@
 .mi-mini{display:flex;align-items:center;gap:10px}
 .mi-mini svg{width:120px}
 svg.mi-grid{display:block;margin:6px auto;max-width:100%;height:auto}
-.mi-tab{overflow-x:auto;margin:8px 0}
+.mi-tab{margin:8px 0}
 .mi-tab table{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;margin:0 auto}
 .mi-tab th,.mi-tab td{padding:3px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .mi-tab th{font-weight:600;color:var(--ink2)}
-.mi-wide table{font-size:11px}
+.mi-wide table{font-size:12px;width:100%}
+.mi-wide :is(td,th){padding-inline:3px}
+.mi-checks td{white-space:normal;overflow-wrap:normal;text-align:left;vertical-align:top}
+.mi-checks th{text-align:left}
+.mi-checks td:last-child{color:#166534;text-align:center}
 .mi-wide td.hi{background:#f1f5f9}
 .mi-wide td.ok{background:#dcfce7}
-.mi-diff{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;line-height:1.9;margin:8px 0}
-.mi-diff span{display:inline-block;min-width:4.4em;text-align:right;margin-right:.2em}
+.mi-diff{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.9;margin:8px 0}
+.mi-diff>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .7em;padding:.3em 0 .3em 2.5em;border-bottom:1px solid var(--line)}
+.mi-diff b{margin-left:-2.5em;width:1.8em;color:var(--ink2)}
+.mi-diff span{white-space:nowrap}
 .mi-diff span.zero{color:#16a34a;font-weight:700}
 .viz video{width:100%;border-radius:10px;background:#0e1116}
+
+/* Keep the printed reference format and give wrapped polynomial terms room. */
+#paper .refs li::marker{content:"[" counter(list-item) "]  "}
+#paper :is([data-r="disp9"],[data-r="appA-p"]) .katex-html{line-height:2.15;text-align:left}
+#paper :is([data-r="disp9"],[data-r="appA-p"]) .katex-html>.base{line-height:1.2}
+#paper .ptab table{font-variant-numeric:tabular-nums}
+#paper .ptab table+table{margin-block-start:1.2em}
+#paper .ptab table thead{background:#f2f5f4}
+#paper .ptab table tbody tr:nth-child(even){background:#f8faf9}
+@media(max-width:540px){
+ #paper [data-r="disp9"] .eq.tagged{padding-left:0}
+ #paper [data-r="disp9"] .eq.tagged>.tag{position:static;display:block;transform:none;text-align:right}
+}
