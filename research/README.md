@@ -6,7 +6,7 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 
 **Mathematical status:** 26 solved · 5 disproved · 1 announced · 1 proof proposed · 7 open with partial results · 23 open (from [`problems/register.csv`](../problems/register.csv)).
 
-**Folders with project files:** [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-016](opac/opac-016/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/).
+**Folders with project files:** [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-009](opac/opac-009/), [OPAC-016](opac/opac-016/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/).
 
 ## OPAC problems
 
@@ -20,7 +20,7 @@ This folder has one working folder for every problem on the site: 38 from [Open 
 | [OPAC-006](opac/opac-006/) | Sorting chips three at a time | Discrete dynamics | Solved | Published Lean formalisation | Project files |
 | [OPAC-007](opac/opac-007/) | Can pairs of chips sort themselves? | Discrete dynamics | Solved | Published Lean formalisation | Project files |
 | [OPAC-008](opac/opac-008/) | Building the Grassmannian one degree at a time | Geometry & algebra | Solved | Planned |  |
-| [OPAC-009](opac/opac-009/) | Which two-row products are indispensable? | Symmetric functions | Solved | Planned |  |
+| [OPAC-009](opac/opac-009/) | Which two-row products are indispensable? | Symmetric functions | Solved | Published Lean formalisation | Project files |
 | [OPAC-010](opac/opac-010/) | Finding the corners of the three-row cone | Symmetric functions | Open | Planned |  |
 | [OPAC-011](opac/opac-011/) | Counting matrices with prescribed zeros | Matrices & orders | Open | Planned |  |
 | [OPAC-012](opac/opac-012/) | What survives an alternating sum of q-factorials? | Partitions & q-series | Solved | Planned |  |
