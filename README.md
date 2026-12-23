@@ -15,6 +15,14 @@ The [research folders](research/README.md) give every problem its own working fo
 * [Stanley-20](https://simonrj.github.io/#stanley-20) links a [Lean formalisation](research/stanley/stanley-20/project) of John Stembridge’s ten-element counterexample to the Neggers–Stanley conjecture. Petter Brändén found the first counterexamples.
 * [Stanley-05](https://simonrj.github.io/#stanley-05) links a [Lean formalisation](research/stanley/stanley-05/project) of Doolittle and Goeckner’s complex Ω₃, which is 2-fold acyclic but has no partition into rank-two Boolean intervals.
 
+## Read a real paper (prototype)
+
+[read/stanley-20.html](https://simonrj.github.io/read/stanley-20.html) is an interactive reading copy of Petter Brändén’s four-page paper *Counterexamples to the Neggers–Stanley conjecture* (2004). Hovering or tapping a sentence, formula, theorem or proof draws a box round it, and a side panel (a bottom sheet on phones) explains it in plain words for a reader of about 16, with the symbols, why the step is there, and an interactive picture where one helps. Tapping again zooms out to the paragraph, proof or section around it.
+
+* The page is plain HTML: each region is an element with `data-r="id"`. The explanations, glossary and roadmap are in `assets/papers/stanley-20.js`; numbers computed for the pictures are in `assets/papers/stanley-20-data.js`. The engine is `assets/reader.js` with `assets/reader.css`, so another paper needs only its own HTML page and data file.
+* The sentences are restated, not copied, because the paper’s text is under the publisher’s copyright. Formulas, numbers, labels and references follow the paper; three apparent misprints in the arXiv text are corrected and flagged in their notes.
+* Pictures only move when Play is pressed. Reading progress is kept in the reader’s own browser.
+
 ## External results from David Anderson’s project
 
 * [OPAC-009](https://simonrj.github.io/#opac-009) counts the [written argument](https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf) for White’s two-row conjecture as a solution. This is not the same as journal review or formal verification. To reproduce the finite check, run `python3 research/opac/opac-009/check-opac-009.py` with Python 3.10 or later and SciPy. The verifier checks all 2,982 products in total degrees 1 through 13.

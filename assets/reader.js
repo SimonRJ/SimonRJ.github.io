@@ -1,0 +1,574 @@
+/* Interactive paper reader.
+   The paper is plain HTML in the page; every element with data-r="id" is a region.
+   Explanations come from window.PAPER.x[id] (assets/papers/<paper>.js).
+   Hover shows a box, a click or tap selects the innermost region, a second tap
+   zooms out to the region around it. Pictures in VIZ play only when pressed. */
+(function () {
+'use strict';
+var P = window.PAPER, X = P.x;
+var doc = document, $ = function (s, r) { return (r || doc).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SVGNS = 'http://www.w3.org/2000/svg';
+
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function math(node) {
+ if (window.renderMathInElement) window.renderMathInElement(node, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+}
+function tex(s) { return window.katex ? window.katex.renderToString(s, { throwOnError: false }) : esc(s); }
+function h(tag, attrs, html) {
+ var e = doc.createElement(tag);
+ if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+ if (html != null) e.innerHTML = html;
+ return e;
+}
+function s(tag, attrs, parent) {
+ var e = doc.createElementNS(SVGNS, tag);
+ for (var k in attrs) e.setAttribute(k, attrs[k]);
+ if (parent) parent.appendChild(e);
+ return e;
+}
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+/* ---------- regions ---------- */
+math(doc.getElementById('paper'));
+var regions = $$('[data-r]');
+var byId = {};
+regions.forEach(function (el) {
+ var id = el.getAttribute('data-r'), x = X[id];
+ byId[id] = el;
+ if (x) el.setAttribute('data-kind', x.kind);
+ el.setAttribute('tabindex', '0');
+ el.setAttribute('aria-label', (x ? x.kind + ': ' : '') + el.textContent.replace(/\s+/g, ' ').trim().slice(0, 80));
+});
+function parentOf(el) { var p = el.parentElement && el.parentElement.closest('[data-r]'); return p || null; }
+function childrenOf(el) { return regions.filter(function (r) { return parentOf(r) === el; }); }
+function idOf(el) { return el.getAttribute('data-r'); }
+var walk = regions.filter(function (r) { return !/^ref\d/.test(idOf(r)) && X[idOf(r)]; });
+
+var visited = {};
+(store('reader-' + P.id) || []).forEach(function (k) { visited[k] = 1; });
+var current = null, hov = null;
+
+function progress() {
+ var n = 0; walk.forEach(function (r) { if (visited[idOf(r)]) n++; });
+ $('#pbar').style.width = (100 * n / walk.length).toFixed(1) + '%';
+ $('#ptext').textContent = n + ' of ' + walk.length + ' parts explored';
+}
+
+function select(el, scroll) {
+ if (!el) return;
+ if (current) current.classList.remove('sel');
+ current = el; el.classList.add('sel');
+ var id = idOf(el);
+ visited[id] = 1; store('reader-' + P.id, Object.keys(visited)); progress();
+ render(el);
+ if (scroll) {
+  var r = el.getBoundingClientRect(), vh = innerHeight * (narrow() ? 0.45 : 1);
+  if (r.top < 70 || r.bottom > vh) el.scrollIntoView({ block: narrow() ? 'start' : 'center', behavior: reduce ? 'auto' : 'smooth' });
+ }
+ $$('#roadmap button').forEach(function (b) { b.setAttribute('aria-current', within(el, b.dataset.go) ? 'step' : 'false'); });
+ if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+}
+function within(el, id) { var t = byId[id]; return t && (t === el || t.contains(el)); }
+function narrow() { return innerWidth < 960; }
+
+/* ---------- the panel ---------- */
+var panel = $('#panelIn');
+function render(el) {
+ var id = idOf(el), x = X[id] || { kind: 'Part', head: 'This part', say: 'No note yet.' };
+ var chain = [], p = parentOf(el);
+ while (p) { chain.unshift(p); p = parentOf(p); }
+ var kids = childrenOf(el);
+ var i = walk.indexOf(el);
+ var out = '<div class="p-top"><nav class="p-crumbs" aria-label="Where this part sits">' +
+  chain.map(function (c) { return '<button type="button" data-go="' + idOf(c) + '">' + esc((X[idOf(c)] || {}).kind || '') + '</button><span aria-hidden="true">›</span>'; }).join('') +
+  '<span class="kchip k-' + kindClass(x.kind) + '">' + esc(x.kind) + '</span></nav>' +
+  '<button type="button" class="p-min" id="pmin" aria-label="Hide explanation">Hide</button></div>' +
+  '<h2 class="p-head">' + x.head + '</h2>' +
+  '<div class="p-say">' + x.say + '</div>';
+ if (x.sym && x.sym.length) out += '<div class="p-sym"><h3>The symbols</h3><dl>' + x.sym.map(function (s) { return '<div><dt>' + tex(s[0]) + '</dt><dd>' + s[1] + '</dd></div>'; }).join('') + '</dl></div>';
+ if (x.viz && VIZ[x.viz]) out += '<div class="viz" id="viz"></div>';
+ if (x.why) out += '<div class="p-why"><h3>Why it is here</h3><p>' + x.why + '</p></div>';
+ if (x.note) out += '<div class="p-note">' + x.note + '</div>';
+ if (kids.length) out += '<div class="p-kids"><h3>Inside this part</h3><div>' + kids.map(function (k) { var kx = X[idOf(k)] || {}; return '<button type="button" data-go="' + idOf(k) + '"><span class="kchip k-' + kindClass(kx.kind) + '">' + esc(kx.kind || '') + '</span>' + stripTags(kx.head || '') + '</button>'; }).join('') + '</div></div>';
+ out += '<div class="p-nav">' +
+  '<button type="button" class="btn" data-step="-1"' + (i <= 0 ? ' disabled' : '') + '>Previous</button>' +
+  (chain.length ? '<button type="button" class="btn" data-go="' + idOf(chain[chain.length - 1]) + '">Zoom out</button>' : '') +
+  '<button type="button" class="btn primary" data-step="1"' + (i >= walk.length - 1 ? ' disabled' : '') + '>Next part</button></div>';
+ panel.innerHTML = out;
+ math(panel);
+ if (x.viz && VIZ[x.viz]) { var v = $('#viz'); VIZ[x.viz](v); math(v); }
+ doc.body.classList.add('has-sel');
+ doc.body.classList.remove('sheet-min');
+ $('#panel').scrollTop = 0;
+}
+function stripTags(s) { return s.replace(/<[^>]+>/g, ''); }
+function kindClass(k) {
+ k = (k || '').toLowerCase();
+ if (/definition/.test(k)) return 'def';
+ if (/theorem|conjecture/.test(k)) return 'thm';
+ if (/proof/.test(k)) return 'proof';
+ if (/example|known/.test(k)) return 'ex';
+ if (/formula/.test(k)) return 'eq';
+ if (/construction|observation|counting/.test(k)) return 'key';
+ if (/remark/.test(k)) return 'rem';
+ return 'ctx';
+}
+function intro() {
+ panel.innerHTML = '<h2 class="p-head">How to read this paper</h2>' +
+  '<div class="p-say"><p><b>Hover or tap</b> any sentence, formula or block on the page. A box appears round it, and this panel explains it in plain words.</p>' +
+  '<p><b>Tap the same part again</b> to zoom out to the paragraph, proof or section around it. Some boxes are one symbol-packed formula; others are a whole proof.</p>' +
+  '<p><b>Walk me through it</b> steps through every part in order. The arrow keys do the same.</p>' +
+  '<p>Pictures with a <b>Play</b> button only move when you press it.</p></div>' +
+  '<div class="p-why"><h3>How a paper is built</h3><p>Nearly every maths paper uses the same building blocks. This one has them all:</p></div>' +
+  '<div class="anat">' + [['def', 'Definition', 'fixes exactly what a word means'], ['ex', 'Example', 'tests the definitions on a small case'], ['thm', 'Conjecture / Theorem', 'the precise claim'], ['proof', 'Proof', 'the argument that the claim is true'], ['rem', 'Remark', 'a comment or limitation'], ['ctx', 'Context', 'history, motivation, references']].map(function (a) { return '<div><span class="kchip k-' + a[0] + '">' + a[1] + '</span><span>' + a[2] + '</span></div>'; }).join('') + '</div>';
+}
+
+/* ---------- events on the paper ---------- */
+var sheet = $('#paper');
+sheet.addEventListener('mouseover', function (e) {
+ var r = e.target.closest('[data-r]');
+ if (r === hov) return;
+ if (hov) hov.classList.remove('hov');
+ hov = r; if (r) r.classList.add('hov');
+});
+sheet.addEventListener('mouseleave', function () { if (hov) hov.classList.remove('hov'); hov = null; });
+sheet.addEventListener('click', function (e) {
+ if (e.target.closest('a')) return;
+ var r = e.target.closest('[data-r]');
+ if (!r) return;
+ if (r === current && parentOf(r)) r = parentOf(r);
+ else if (current && current.contains(r) && current !== r) { /* inner part of the selected block: go in */ }
+ select(r, false);
+});
+sheet.addEventListener('keydown', function (e) {
+ if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute('data-r')) { e.preventDefault(); select(e.target === current && parentOf(e.target) ? parentOf(e.target) : e.target, false); }
+});
+doc.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-go],[data-step]');
+ if (!b || sheet.contains(b)) return;
+ if (b.dataset.go) { select(byId[b.dataset.go], true); if (b.closest('.gloss')) toggleGloss(false); }
+ else step(+b.dataset.step);
+ if (b.id === 'pmin') return;
+});
+doc.addEventListener('click', function (e) { if (e.target.id === 'pmin') doc.body.classList.toggle('sheet-min'); });
+function step(d) {
+ var i = current ? walk.indexOf(current) : -1;
+ if (i < 0 && current) { i = walk.indexOf(regions.filter(function (r) { return walk.indexOf(r) >= 0 && (r.compareDocumentPosition(current) & 4); }).pop() || walk[0]); }
+ var n = Math.max(0, Math.min(walk.length - 1, i + d));
+ select(walk[n], true);
+}
+doc.addEventListener('keydown', function (e) {
+ var t = e.target.tagName;
+ if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
+ if (e.key === 'ArrowRight' || e.key === 'j') { e.preventDefault(); step(1); }
+ else if (e.key === 'ArrowLeft' || e.key === 'k') { e.preventDefault(); step(-1); }
+ else if (e.key === 'Escape' && current && parentOf(current)) select(parentOf(current), true);
+});
+$('#start').addEventListener('click', function () { select(walk[0], true); });
+$('#labels').addEventListener('click', function () {
+ var on = doc.body.classList.toggle('labels');
+ this.setAttribute('aria-pressed', on ? 'true' : 'false');
+});
+function toggleGloss(on) {
+ var g = $('#gloss'), b = $('#glossBtn');
+ if (on === undefined) on = g.hidden;
+ g.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false');
+}
+$('#glossBtn').addEventListener('click', function () { toggleGloss(); });
+
+/* roadmap and glossary */
+$('#roadmap').innerHTML = P.roadmap.map(function (r, i) { return '<button type="button" data-go="' + r[0] + '"><b>' + (i + 1) + '</b><span>' + esc(r[1]) + '</span><small>' + esc(r[2]) + '</small></button>'; }).join('');
+$('#glossList').innerHTML = '<h2>Symbols in this paper</h2><dl>' + P.glossary.map(function (g) {
+ return '<div><dt>' + tex(g[0]) + '</dt><dd>' + g[1] + ' <button type="button" class="see" data-go="' + g[2] + '">See it</button></dd></div>';
+}).join('') + '</dl>';
+math($('#glossList'));
+
+/* ---------- picture helpers ---------- */
+function svgBox(el, w, hgt, label) {
+ var svg = s('svg', { viewBox: '0 0 ' + w + ' ' + hgt, role: 'img', 'aria-label': label });
+ el.appendChild(svg); return svg;
+}
+function line(svg, x1, y1, x2, y2, cls) { return s('line', { x1: x1, y1: y1, x2: x2, y2: y2, 'class': cls || '' }, svg); }
+function text(svg, x, y, str, cls, anchor) { var t = s('text', { x: x, y: y, 'class': cls || '', 'text-anchor': anchor || 'middle' }, svg); t.textContent = str; return t; }
+function playButton(label) { return h('button', { type: 'button', 'class': 'btn play' }, '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>' + (label || 'Play')); }
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+var runToken = 0; /* cancels an animation when the panel changes */
+function token() { return ++runToken; }
+function alive(t, el) { return t === runToken && doc.body.contains(el); }
+function cap(el, html) { var p = h('p', { 'class': 'vcap' }, html); el.appendChild(p); return p; }
+
+/* polynomial helpers: coefficients low to high */
+function pval(c, x) { var v = 0; for (var i = c.length - 1; i >= 0; i--) v = v * x + c[i]; return v; }
+function roots(c) { /* Durand-Kerner for small degree, real coefficients */
+ var n = c.length - 1, a = c.map(function (v) { return v / c[n]; }), z = [], i, k;
+ for (i = 0; i < n; i++) z.push([Math.cos(2 * Math.PI * i / n + 0.4) * 1.3, Math.sin(2 * Math.PI * i / n + 0.4) * 1.3]);
+ function ev(x) { var re = 0, im = 0; for (var j = n; j >= 0; j--) { var r2 = re * x[0] - im * x[1] + (j === n ? 1 : a[j]); im = re * x[1] + im * x[0]; re = r2; } return [re, im]; }
+ for (k = 0; k < 300; k++) {
+  for (i = 0; i < n; i++) {
+   var num = ev(z[i]), den = [1, 0];
+   for (var j = 0; j < n; j++) if (j !== i) { var d = [z[i][0] - z[j][0], z[i][1] - z[j][1]]; den = [den[0] * d[0] - den[1] * d[1], den[0] * d[1] + den[1] * d[0]]; }
+   var q = den[0] * den[0] + den[1] * den[1] || 1e-30;
+   z[i] = [z[i][0] - (num[0] * den[0] + num[1] * den[1]) / q, z[i][1] - (num[1] * den[0] - num[0] * den[1]) / q];
+  }
+ }
+ return z;
+}
+function binom(n, k) { if (k < 0 || k > n) return 0; var r = 1; for (var i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
+function Fval(x) { var t = 1, sum = 1; for (var k = 1; k < 80; k++) { t *= x / (k * k); sum += t; if (Math.abs(t) < 1e-17 * Math.max(1, Math.abs(sum)) && k > 10) break; } return sum; }
+function fmt(v, d) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d); }
+
+/* a small plotting frame: x range, y range, in a w×h svg */
+function frame(svg, w, hgt, xr, yr, pad) {
+ pad = pad || 28;
+ var X = function (x) { return pad + (x - xr[0]) / (xr[1] - xr[0]) * (w - 2 * pad); };
+ var Y = function (y) { return hgt - pad + 4 - (y - yr[0]) / (yr[1] - yr[0]) * (hgt - 2 * pad); };
+ return { X: X, Y: Y };
+}
+function pathOf(fn, F, xr, yr, steps) {
+ var d = '', pen = false;
+ for (var i = 0; i <= steps; i++) {
+  var x = xr[0] + (xr[1] - xr[0]) * i / steps, y = fn(x);
+  if (!isFinite(y)) { pen = false; continue; }
+  var yc = Math.max(yr[0] - 0.5, Math.min(yr[1] + 0.5, y));
+  d += (pen ? 'L' : 'M') + F.X(x).toFixed(1) + ' ' + F.Y(yc).toFixed(1);
+  pen = true;
+ }
+ return d;
+}
+function signZeros(fn, xr, steps) { /* real zeros by sign change, excluding the end points */
+ var out = [], px = xr[0], pv = fn(px);
+ for (var i = 1; i < steps; i++) {
+  var x = xr[0] + (xr[1] - xr[0]) * i / steps, v = fn(x);
+  if (pv === 0 || (pv < 0) !== (v < 0)) { var a = px, b = x, fa = pv; for (var k = 0; k < 40; k++) { var m = (a + b) / 2, fm = fn(m); if ((fa < 0) === (fm < 0)) { a = m; fa = fm; } else b = m; } out.push((a + b) / 2); }
+  px = x; pv = v;
+ }
+ return out;
+}
+
+/* ---------- pictures ---------- */
+var VIZ = {};
+
+/* Hasse diagrams: tap a dot to see what must come before and after it */
+VIZ.hasse = function (el) {
+ var posets = {
+  'P₂,₂': { nodes: { 1: [70, 150], 2: [70, 60], 3: [170, 150], 4: [170, 60] }, edges: [[1, 2], [3, 4], [3, 2]] },
+  'P₃,₄': { nodes: { 1: [80, 170], 2: [80, 115], 3: [80, 60], 4: [190, 190], 5: [190, 140], 6: [190, 90], 7: [190, 40] }, edges: [[1, 2], [2, 3], [4, 5], [5, 6], [6, 7], [4, 3]] }
+ };
+ var name = 'P₂,₂', pick = null;
+ var seg = h('div', { 'class': 'seg', role: 'group', 'aria-label': 'Which poset' });
+ Object.keys(posets).forEach(function (k) { var b = h('button', { type: 'button', 'aria-pressed': k === name ? 'true' : 'false' }, k); b.onclick = function () { name = k; pick = null; $$('button', seg).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); draw(); }; seg.appendChild(b); });
+ el.appendChild(seg);
+ var holder = h('div'); el.appendChild(holder);
+ var c = cap(el, '');
+ function rel(pp) { /* transitive closure: below[x] = set of y with y ≺ x */
+  var below = {}; Object.keys(pp.nodes).forEach(function (k) { below[k] = {}; });
+  var changed = true;
+  pp.edges.forEach(function (e) { below[e[1]][e[0]] = 1; });
+  while (changed) { changed = false; Object.keys(below).forEach(function (x) { Object.keys(below[x]).forEach(function (y) { Object.keys(below[y]).forEach(function (z) { if (!below[x][z]) { below[x][z] = 1; changed = true; } }); }); }); }
+  return below;
+ }
+ function draw() {
+  holder.innerHTML = '';
+  var pp = posets[name], below = rel(pp), svg = svgBox(holder, 260, 220, 'Hasse diagram of ' + name);
+  pp.edges.forEach(function (e) { var a = pp.nodes[e[0]], b = pp.nodes[e[1]]; line(svg, a[0], a[1], b[0], b[1], 'edge' + ((e[0] === 3 && e[1] === 2 && name === 'P₂,₂') || (e[0] === 4 && e[1] === 3 && name !== 'P₂,₂') ? ' extra' : '')); });
+  Object.keys(pp.nodes).forEach(function (k) {
+   var p = pp.nodes[k], cls = 'node';
+   if (pick) { if (k === pick) cls += ' on'; else if (below[pick][k]) cls += ' before'; else if (below[k][pick]) cls += ' after'; }
+   var g = s('g', { 'class': cls, tabindex: '0', role: 'button', 'aria-label': 'Element ' + k }, svg);
+   s('circle', { cx: p[0], cy: p[1], r: 15 }, g); text(g, p[0], p[1] + 5, k);
+   g.addEventListener('click', function () { pick = k; draw(); });
+   g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick = k; draw(); } });
+  });
+  if (!pick) c.innerHTML = 'Lines go <b>upwards</b> from “before” to “after”. The orange line is the one extra rule. Tap a dot.';
+  else {
+   var bef = Object.keys(below[pick]).sort(), aft = Object.keys(pp.nodes).filter(function (k) { return below[k][pick]; }).sort();
+   c.innerHTML = 'Before <b>' + pick + '</b> you must do: ' + (bef.length ? bef.join(', ') : 'nothing') + '. It must come before: ' + (aft.length ? aft.join(', ') : 'nothing') + '.';
+  }
+ }
+ draw();
+};
+
+/* list orders, mark descents, cross out rule breakers, tally */
+function orders(el, list, rules, label) {
+ var box = h('div', { 'class': 'orders' }); el.appendChild(box);
+ var tally = h('p', { 'class': 'tally' }); el.appendChild(tally);
+ var bar = h('div', { 'class': 'vbar' }); el.appendChild(bar);
+ var play = playButton(); bar.appendChild(play);
+ var rows = list.map(function (p) {
+  var broken = rules.filter(function (r) { return p.indexOf(r[0]) > p.indexOf(r[1]); });
+  var row = h('div', { 'class': 'order' + (broken.length ? ' broken' : '') });
+  var d = 0, html = '';
+  p.forEach(function (v, i) {
+   html += '<span class="num">' + v + '</span>';
+   if (i < p.length - 1) { var down = p[i] > p[i + 1]; if (down) d++; html += '<span class="gap' + (down ? ' down' : '') + '" aria-hidden="true">' + (down ? '↘' : '') + '</span>'; }
+  });
+  html += broken.length ? '<span class="why">breaks ' + broken[0][0] + ' ≺ ' + broken[0][1] + '</span>' : '<span class="dc">' + d + (d === 1 ? ' descent' : ' descents') + '</span>';
+  row.innerHTML = html; row.dataset.d = d; row.dataset.ok = broken.length ? '0' : '1';
+  box.appendChild(row); return row;
+ });
+ function sum(upTo) {
+  var cnt = {};
+  rows.slice(0, upTo).forEach(function (r) { if (r.dataset.ok === '1') cnt[r.dataset.d] = (cnt[r.dataset.d] || 0) + 1; });
+  var terms = Object.keys(cnt).sort().map(function (k) { var n = cnt[k]; k = +k; return (k === 0 ? n : (n === 1 ? '' : n) + (k === 1 ? 't' : 't^' + k)); });
+  tally.innerHTML = terms.length ? '$' + label + '=' + terms.join('+') + '$' : '';
+  math(tally);
+ }
+ sum(rows.length);
+ play.onclick = async function () {
+  var t = token();
+  rows.forEach(function (r) { r.classList.add('dim'); });
+  tally.innerHTML = '';
+  for (var i = 0; i < rows.length; i++) {
+   await sleep(650); if (!alive(t, el)) return;
+   rows[i].classList.remove('dim'); rows[i].classList.add('flash');
+   sum(i + 1);
+  }
+ };
+}
+VIZ.shuffles22 = function (el) {
+ cap(el, 'All six ways to interleave the chains $1\\prec2$ and $3\\prec4$. The rule $3\\prec2$ removes one. Arrows mark descents.');
+ orders(el, [[1, 2, 3, 4], [1, 3, 2, 4], [1, 3, 4, 2], [3, 1, 2, 4], [3, 1, 4, 2], [3, 4, 1, 2]], [[3, 2]], 'W(P_{2,2},t)');
+};
+VIZ.eulerian3 = function (el) {
+ cap(el, 'With no rules, all six orders of $1,2,3$ count.');
+ orders(el, [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]], [], 'W');
+};
+
+/* tap a number to swap it with its right-hand neighbour */
+VIZ.descent = function (el) {
+ var p = [3, 1, 4, 2, 5];
+ var row = h('div', { 'class': 'order big' }); el.appendChild(row);
+ var c = cap(el, '');
+ var bar = h('div', { 'class': 'vbar' }); el.appendChild(bar);
+ var mix = h('button', { type: 'button', 'class': 'btn' }, 'Shuffle'); bar.appendChild(mix);
+ function draw() {
+  var d = 0; row.innerHTML = '';
+  p.forEach(function (v, i) {
+   var b = h('button', { type: 'button', 'class': 'num', 'aria-label': 'Swap ' + v + ' with the next number' }, String(v));
+   b.onclick = function () { if (i < p.length - 1) { var t = p[i]; p[i] = p[i + 1]; p[i + 1] = t; draw(); } };
+   row.appendChild(b);
+   if (i < p.length - 1) { var down = p[i] > p[i + 1]; if (down) d++; row.appendChild(h('span', { 'class': 'gap' + (down ? ' down' : ''), 'aria-hidden': 'true' }, down ? '↘' : '')); }
+  });
+  c.innerHTML = 'des $=' + d + '$. Tap a number to swap it with the one after it.';
+  math(c);
+ }
+ mix.onclick = function () { for (var i = p.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = p[i]; p[i] = p[j]; p[j] = t; } draw(); };
+ draw();
+};
+
+/* descent tops and bottoms build a shuffle */
+VIZ.tops = function (el) {
+ var m = 3, n = 4, B = { 1: 1 }, T = { 6: 1 };
+ cap(el, 'Deck one is $1,2,3$ and deck two is $4,5,6,7$. Pick which cards are descent <b>bottoms</b> (deck one) and <b>tops</b> (deck two).');
+ var pick = h('div', { 'class': 'decks' }); el.appendChild(pick);
+ var out = h('div', { 'class': 'order big' }); el.appendChild(out);
+ var c = cap(el, '');
+ var poly = h('p', { 'class': 'tally' }); el.appendChild(poly);
+ function chips(lo, hi, set, label) {
+  var row = h('div', { 'class': 'deck' }, '<span class="dl">' + label + '</span>');
+  for (var v = lo; v <= hi; v++) (function (v) {
+   var b = h('button', { type: 'button', 'class': 'chip' + (v > m ? ' d2' : ' d1'), 'aria-pressed': set[v] ? 'true' : 'false' }, String(v));
+   b.onclick = function () { if (set[v]) delete set[v]; else set[v] = 1; draw(); };
+   row.appendChild(b);
+  })(v);
+  return row;
+ }
+ function draw() {
+  pick.innerHTML = '';
+  pick.appendChild(chips(1, m, B, 'Bottoms'));
+  pick.appendChild(chips(m + 1, m + n, T, 'Tops'));
+  var b = Object.keys(B).map(Number).sort(function (x, y) { return x - y; }), t = Object.keys(T).map(Number).sort(function (x, y) { return x - y; }), k = b.length;
+  out.innerHTML = '';
+  if (b.length !== t.length) { c.innerHTML = 'Pick the same number of tops and bottoms: every step down uses one of each.'; poly.innerHTML = ''; return; }
+  var seq = [], a = 1, d2 = m + 1;
+  for (var i = 0; i < k; i++) { while (a < b[i]) seq.push(a++); while (d2 <= t[i]) seq.push(d2++); }
+  while (a <= m) seq.push(a++); while (d2 <= m + n) seq.push(d2++);
+  seq.forEach(function (v, i) {
+   var cls = 'num ' + (v > m ? 'd2' : 'd1') + (T[v] ? ' top' : '') + (B[v] ? ' bot' : '');
+   out.appendChild(h('span', { 'class': cls }, String(v)));
+   if (i < seq.length - 1) { var down = seq[i] > seq[i + 1]; out.appendChild(h('span', { 'class': 'gap' + (down ? ' down' : ''), 'aria-hidden': 'true' }, down ? '↘' : '')); }
+  });
+  c.innerHTML = 'This is the <b>only</b> shuffle with exactly these tops and bottoms. With $k=' + k + '$ there are $\\binom{3}{' + k + '}\\binom{4}{' + k + '}=' + binom(3, k) + '\\times' + binom(4, k) + '=' + binom(3, k) * binom(4, k) + '$ shuffles with ' + k + (k === 1 ? ' descent.' : ' descents.') + (k === 0 ? ' It is the identity, the one order Brändén’s extra rule removes.' : '');
+  var terms = [0, 1, 2, 3].map(function (j) { var v = binom(3, j) * binom(4, j), str = j === 0 ? '' + v : v + (j === 1 ? 't' : 't^' + j); return j === k ? '\\boxed{' + str + '}' : str; });
+  poly.innerHTML = '$W(\\mathbf{3}\\sqcup\\mathbf{4},t)=' + terms.join('+') + '$';
+  math(c); math(poly);
+ }
+ draw();
+};
+
+/* lower a wiggly graph and watch two zeros leave the line */
+VIZ.lower = function (el) {
+ var base = [3.2, 5.6, 2.8, 0.4]; /* 0.4(t+1)(t+2)(t+4) */
+ var w = 300, hh = 190, xr = [-5, 0.6], yr = [-2.4, 2.4];
+ var wrap = h('div', { 'class': 'two' }); el.appendChild(wrap);
+ var g1 = h('div'), g2 = h('div'); wrap.appendChild(g1); wrap.appendChild(g2);
+ var svg = svgBox(g1, w, hh, 'Graph of a cubic lowered by c'), F = frame(svg, w, hh, xr, yr, 22);
+ line(svg, F.X(xr[0]), F.Y(0), F.X(xr[1]), F.Y(0), 'axis');
+ text(svg, F.X(xr[1]) - 2, F.Y(0) - 6, 't', 'lab', 'end');
+ var curve = s('path', { 'class': 'curve' }, svg), dots = s('g', {}, svg);
+ var svg2 = svgBox(g2, 160, hh, 'The three zeros in the complex plane'), G = frame(svg2, 160, hh, [-5, 0.5], [-1.6, 1.6], 18);
+ line(svg2, G.X(-5), G.Y(0), G.X(0.5), G.Y(0), 'axis'); line(svg2, G.X(0), G.Y(-1.6), G.X(0), G.Y(1.6), 'axis faint');
+ text(svg2, 80, 14, 'complex plane', 'lab'); text(svg2, G.X(0.4), G.Y(0) - 5, 'real', 'lab small', 'end'); text(svg2, G.X(0) + 4, G.Y(1.45), 'imaginary', 'lab small', 'start');
+ var cdots = s('g', {}, svg2);
+ var ctl = h('label', { 'class': 'slider' }, '<span>Lower by <b id="cv">0.00</b></span>');
+ var rng = h('input', { type: 'range', min: '0', max: '1.6', step: '0.01', value: '0', 'aria-label': 'How far to lower the graph' });
+ ctl.appendChild(rng); el.appendChild(ctl);
+ var c = cap(el, '');
+ var bar = h('div', { 'class': 'vbar' }); el.appendChild(bar);
+ var play = playButton('Lower it by 1'); bar.appendChild(play);
+ function draw(cv) {
+  var co = base.slice(); co[0] -= cv;
+  curve.setAttribute('d', pathOf(function (x) { return pval(co, x); }, F, xr, yr, 240));
+  var z = roots(co); dots.innerHTML = ''; cdots.innerHTML = '';
+  var real = 0, cx = null;
+  z.forEach(function (r) {
+   var isR = Math.abs(r[1]) < 1e-6;
+   if (isR) { real++; s('circle', { cx: F.X(r[0]), cy: F.Y(0), r: 5, 'class': 'zero' }, dots); }
+   else cx = r;
+   s('circle', { cx: G.X(r[0]), cy: G.Y(Math.max(-1.5, Math.min(1.5, r[1]))), r: 5, 'class': isR ? 'zero' : 'zero cx' }, cdots);
+  });
+  $('#cv', el).textContent = cv.toFixed(2);
+  c.innerHTML = real === 3 ? 'Three real zeros: the graph crosses the line three times.' :
+   'Only one real zero. The hump sank below the line, and two zeros left as a complex pair, about $' + fmt(cx[0], 2) + '\\pm' + Math.abs(cx[1]).toFixed(2) + 'i$.';
+  math(c);
+ }
+ rng.oninput = function () { token(); draw(+rng.value); };
+ play.onclick = async function () {
+  var t = token();
+  for (var i = 0; i <= 50; i++) { if (!alive(t, el)) return; var v = i / 50; rng.value = v; draw(v); await sleep(40); }
+ };
+ draw(0);
+};
+
+/* the Bessel-type function F on the negative numbers */
+VIZ.bessel = function (el) {
+ var w = 340, hh = 200, xr = [-40, 0], yr = [-1.25, 1.25];
+ var svg = svgBox(el, w, hh, 'Graph of F(t) for t from minus 40 to 0'), F = frame(svg, w, hh, xr, yr, 24);
+ [-1, 1].forEach(function (y) { line(svg, F.X(xr[0]), F.Y(y), F.X(xr[1]), F.Y(y), 'band'); text(svg, F.X(xr[0]) - 4, F.Y(y) + 4, String(y).replace('-', '−'), 'lab small', 'end'); });
+ line(svg, F.X(xr[0]), F.Y(0), F.X(xr[1]), F.Y(0), 'axis');
+ [-40, -30, -20, -10, 0].forEach(function (x) { text(svg, F.X(x), F.Y(-1.25) + 14, String(x).replace('-', '−'), 'lab small'); });
+ var curve = s('path', { 'class': 'curve', d: pathOf(Fval, F, xr, yr, 400) }, svg);
+ var zs = s('g', { 'class': 'zs' }, svg);
+ [-1.4458, -7.6178, -18.7217, -34.7601].forEach(function (z) { s('circle', { cx: F.X(z), cy: F.Y(0), r: 4.5, 'class': 'zero' }, zs); });
+ text(svg, F.X(-12.3), F.Y(0.30) - 8, 'hump 0.30', 'lab small');
+ cap(el, 'This is $F(t)$ for negative $t$, a stretched copy of $J_0$. It crosses zero again and again (dots), and after $t=0$ it never gets back to $1$ or down to $-1$ (dashed lines).');
+ var bar = h('div', { 'class': 'vbar' }); el.appendChild(bar);
+ var play = playButton(); bar.appendChild(play);
+ play.onclick = async function () {
+  var t = token(), L = curve.getTotalLength ? curve.getTotalLength() : 1000;
+  zs.style.opacity = 0; curve.style.transition = 'none'; curve.style.strokeDasharray = L; curve.style.strokeDashoffset = L;
+  curve.getBoundingClientRect();
+  curve.style.transition = reduce ? 'none' : 'stroke-dashoffset 2.4s ease'; curve.style.strokeDashoffset = 0;
+  await sleep(2400); if (!alive(t, el)) return; zs.style.opacity = 1;
+ };
+};
+
+/* zoomed two-chain polynomials settle onto F, then get lowered by 1 */
+VIZ.limit = function (el) {
+ var w = 340, hh = 210, xr = [-40, 0], yr = [-1.6, 1.6], k = 11, lowered = false;
+ var svg = svgBox(el, w, hh, 'Zoomed W-polynomials and their limit F'), F = frame(svg, w, hh, xr, yr, 24);
+ [-1, 1].forEach(function (y) { line(svg, F.X(xr[0]), F.Y(y), F.X(xr[1]), F.Y(y), 'band'); text(svg, F.X(xr[0]) - 4, F.Y(y) + 4, String(y).replace('-', '−'), 'lab small', 'end'); });
+ line(svg, F.X(xr[0]), F.Y(0), F.X(xr[1]), F.Y(0), 'axis');
+ s('path', { 'class': 'curve ghost', d: pathOf(Fval, F, xr, yr, 300) }, svg);
+ var cur = s('path', { 'class': 'curve' }, svg), dots = s('g', {}, svg);
+ var lg = h('p', { 'class': 'legend' }, '<span class="sw ghost"></span>limit $F$ <span class="sw main"></span><span id="lname"></span>'); el.appendChild(lg);
+ var ctl = h('label', { 'class': 'slider' }, '<span>Chain length $m=n=$ <b id="kv"></b></span>');
+ var rng = h('input', { type: 'range', min: '2', max: '30', step: '1', value: String(k), 'aria-label': 'Chain length' });
+ ctl.appendChild(rng); el.appendChild(ctl);
+ var c = cap(el, '');
+ var bar = h('div', { 'class': 'vbar' }); el.appendChild(bar);
+ var play = playButton(); bar.appendChild(play);
+ var tog = h('button', { type: 'button', 'class': 'btn', 'aria-pressed': 'false' }, 'Subtract 1'); bar.appendChild(tog);
+ function g(x) { var sum = 0, kk = k * k; for (var j = k; j >= 0; j--) sum = sum * (x / kk) + binom(k, j) * binom(k, j); return sum - (lowered ? 1 : 0); }
+ function draw() {
+  cur.setAttribute('d', pathOf(g, F, xr, yr, 500));
+  cur.setAttribute('class', 'curve' + (lowered ? ' low' : ''));
+  var z = signZeros(g, [xr[0], -0.05], 800); dots.innerHTML = '';
+  z.forEach(function (x) { s('circle', { cx: F.X(x), cy: F.Y(0), r: 4.5, 'class': 'zero' + (lowered ? ' cx' : '') }, dots); });
+  $('#kv', el).textContent = k;
+  $('#lname', el).innerHTML = lowered ? tex('f_{' + k + ',' + k + '}') + ' (lowered by 1)' : tex('f_{' + k + ',' + k + '}+1') + ' (two chains, zoomed)';
+  c.innerHTML = lowered ? 'After subtracting $1$ the curve crosses zero <b>' + z.length + '</b> time' + (z.length === 1 ? '' : 's') + ' in this window. ' + (z.length === 0 ? 'The humps cannot reach the line any more, so those zeros are no longer real.' : 'For short chains the curve is still far from $F$, so some humps stay tall.') :
+   'In this window the zoomed polynomial crosses zero <b>' + z.length + '</b> times. ' + (k >= 11 ? 'It hugs $F$ closely, and its humps stay between $-1$ and $1$.' : 'Make the chains longer and it settles onto $F$.');
+  math(c); math(lg);
+ }
+ rng.oninput = function () { token(); k = +rng.value; draw(); };
+ tog.onclick = function () { token(); lowered = !lowered; tog.setAttribute('aria-pressed', lowered ? 'true' : 'false'); draw(); };
+ play.onclick = async function () {
+  var t = token(); lowered = false; tog.setAttribute('aria-pressed', 'false');
+  for (k = 2; k <= 30; k++) { if (!alive(t, el)) return; rng.value = k; draw(); await sleep(k < 12 ? 380 : 140); }
+  await sleep(700); if (!alive(t, el)) return;
+  lowered = true; tog.setAttribute('aria-pressed', 'true'); draw();
+ };
+ draw();
+};
+
+/* zeros of W(P_{k,k},t), zoomed by k², as k grows */
+VIZ.motion = function (el) {
+ var data = P.motion || [], w = 340, hh = 200, xr = [-45, 1], yr = [-5, 5], idx = 9;
+ var svg = svgBox(el, w, hh, 'Zeros of the W-polynomial in the complex plane'), F = frame(svg, w, hh, xr, yr, 22);
+ line(svg, F.X(xr[0]), F.Y(0), F.X(xr[1]), F.Y(0), 'axis'); line(svg, F.X(0), F.Y(yr[0]), F.X(0), F.Y(yr[1]), 'axis faint');
+ [-40, -30, -20, -10].forEach(function (x) { text(svg, F.X(x), F.Y(0) + 16, String(x).replace('-', '−'), 'lab small'); });
+ [-1.4458, -7.6178, -18.7217, -34.7601].forEach(function (z) { line(svg, F.X(z), F.Y(0) - 7, F.X(z), F.Y(0) + 7, 'tick'); });
+ text(svg, F.X(-44), F.Y(4.2), 'imaginary', 'lab small', 'start');
+ var dots = s('g', {}, svg);
+ var ctl = h('label', { 'class': 'slider' }, '<span>Chain length $m=n=$ <b id="mk"></b></span>');
+ var rng = h('input', { type: 'range', min: '0', max: String(data.length - 1), step: '1', value: String(idx), 'aria-label': 'Chain length' });
+ ctl.appendChild(rng); el.appendChild(ctl);
+ var c = cap(el, '');
+ var bar = h('div', { 'class': 'vbar' }); el.appendChild(bar);
+ var play = playButton(); bar.appendChild(play);
+ function draw() {
+  var d = data[idx]; if (!d) return;
+  dots.innerHTML = '';
+  var off = 0, cx = [];
+  d.P.forEach(function (z) {
+   if (z[0] < xr[0]) { off++; return; }
+   var isR = Math.abs(z[1]) < 1e-6; if (!isR) cx.push(z);
+   s('circle', { cx: F.X(z[0]), cy: F.Y(z[1]), r: 5, 'class': isR ? 'zero' : 'zero cx' }, dots);
+  });
+  $('#mk', el).textContent = d.k;
+  var top = cx.filter(function (z) { return z[1] > 0; })[0];
+  c.innerHTML = (top ? '<b>Two zeros have left the real line</b>, at about $' + fmt(top[0], 2) + '\\pm' + top[1].toFixed(2) + 'i$ in the zoomed picture, which is $' + fmt(top[0] / (d.k * d.k), 5) + '\\pm' + (top[1] / (d.k * d.k)).toFixed(5) + 'i$ before zooming.' : 'All zeros are real.') +
+   ' ' + (off ? off + ' more zeros lie further left, all real.' : '') + ' Grey ticks mark the zeros of $F$.';
+  math(c);
+ }
+ rng.oninput = function () { token(); idx = +rng.value; draw(); };
+ play.onclick = async function () {
+  var t = token();
+  for (idx = 0; idx < data.length; idx++) { if (!alive(t, el)) return; rng.value = idx; draw(); await sleep(idx === 9 ? 1400 : 600); }
+  idx = data.length - 1;
+ };
+ math(ctl);
+ draw();
+};
+
+/* where the conjecture fails, for chain lengths up to 30 */
+VIZ.grid = function (el) {
+ var g = P.grid || [], n = g.length;
+ cap(el, 'Each square is one poset $P_{m,n}$. Orange squares have non-real zeros. Tap a square.');
+ var box = h('div', { 'class': 'grid', role: 'grid', 'aria-label': 'Number of non-real zeros for m and n from 1 to ' + n });
+ box.style.gridTemplateColumns = 'repeat(' + n + ',minmax(0,1fr))';
+ el.appendChild(box);
+ var c = cap(el, '');
+ function show(m, k) {
+  var v = g[m - 1][k - 1];
+  c.innerHTML = '$P_{' + m + ',' + k + '}$: degree ' + Math.min(m, k) + ', ' + (v ? '<b>' + v + ' non-real zeros</b>.' : 'all zeros real.');
+  math(c);
+ }
+ for (var i = 1; i <= n; i++) for (var j = 1; j <= n; j++) (function (i, j) {
+  var v = g[i - 1][j - 1], b = h('button', { type: 'button', 'class': 'cell v' + Math.min(v, 4) + (i === 11 && j === 11 ? ' mark' : ''), 'aria-label': 'm ' + i + ', n ' + j + ': ' + v + ' non-real zeros' });
+  b.onmouseenter = b.onfocus = b.onclick = function () { show(i, j); };
+  box.appendChild(b);
+ })(i, j);
+ cap(el, 'Rows are $m$, columns are $n$, both from 1 to ' + n + '. The outlined square is $P_{11,11}$. $P_{36,6}$ sits just off the right edge: with a chain of 6, length 36 is the first that fails. Computed for this page.');
+ show(11, 11);
+};
+
+/* ---------- start ---------- */
+progress();
+var start = location.hash.slice(1);
+if (start && byId[start]) select(byId[start], true); else intro();
+window.addEventListener('hashchange', function () { var id = location.hash.slice(1); if (byId[id] && byId[id] !== current) select(byId[id], true); });
+})();
