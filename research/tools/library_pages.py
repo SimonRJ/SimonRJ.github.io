@@ -3,7 +3,8 @@ from html import escape as esc
 from pathlib import Path
 from urllib.parse import urljoin
 from hashlib import sha256
-import json
+import json, discovery
+from share_cards import cards
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = 'https://simonrj.github.io'
@@ -62,7 +63,7 @@ def render_record(p):
 
 
 def build(problems):
-    assets = ['workspace.css','welcome.css','library-nav.css','library.css','library-nav.js','lean/catalog.js',
+    assets = ['workspace.css','welcome.css','library-nav.css','library.css','discovery.css','discovery.js','library-nav.js','lean/catalog.js',
               'problems.js','lattice.js','welcome.js','workspace.js']
     def ref(name):
         digest = sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12]
@@ -70,11 +71,26 @@ def build(problems):
     styles = '\n'.join(f'<link rel="stylesheet" href="{ref(n)}">' for n in assets if n.endswith('.css'))
     scripts = '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in assets if n.endswith('.js'))
     paths = ['/', '/problems/', '/lean/']
-    def write(path, view, title, desc, body):
+    def write(path, view, title, desc, body, schema=None, tags='', card='library'):
+        if view=='detail':
+            card=Path(path).stem
+            if card=='opac-038':
+                title='OPAC-038 disproved · Negative entries in symmetric group character tables · Simon Watts'
+            else:title=title.removesuffix(' · '+NAME)+' · '+by_page[path]['topic']
+            quick,more=extras[path]
+            body=body.replace('</h1>','</h1>'+quick,1)+more
+        image=BASE+'/assets/share/'+card+'.png'
+        if view=='publications':
+            body='<div class="publication">'+body+'<div class="paper-actions"><a href="/publications/">Publications</a><a href="/updates/">Updates</a><a href="/feed.xml">RSS</a></div></div>'
+        else:body+='<a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>'
+        
         url = BASE+path
         meta = json.dumps({'@context':'https://schema.org','@type':'WebPage' if view=='detail' else 'CollectionPage',
             'name':title,'url':url,'description':desc,'isPartOf':{'@type':'WebSite','name':NAME,'url':BASE+'/'}},
             ensure_ascii=False).replace('<',r'\u003c')
+        if schema:
+            meta=json.dumps({'@context':'https://schema.org',**schema},ensure_ascii=False).replace('<',r'\u003c')
+        js=scripts if view!='publications' else '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in ['library-nav.js','discovery.js'])
         target = ROOT / path.lstrip('/')
         if path.endswith('/'):
             target /= 'index.html'
@@ -92,16 +108,19 @@ def build(problems):
 <meta property="og:title" content="{esc(title)}"><meta property="og:url" content="{url}">
 <meta property="og:description" content="{esc(desc)}">
 <script type="application/ld+json">{meta}</script>
+{tags}<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(title)}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
 {math}
 {styles}
-{scripts}
+{js}
 </head>
 <body data-view="{view}">
 <a class="skip" href="#main">Skip to content</a>
-<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">{NAME}</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">{NAME}</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/publications/">Publications</a></div></header>
 <div class="shell">
 <nav class="nav" id="nav" hidden aria-label="Problem index">
 <div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
@@ -113,6 +132,12 @@ def build(problems):
 </div>
 </body></html>
 ''',encoding='utf-8')
+    by_page={p['page']:p for p in problems}
+    for folder in ['publications','updates','simon-watts']:
+        (ROOT/folder).mkdir(exist_ok=True)
+    extras=discovery.build(ROOT,BASE,problems,write,paths)
+    cards(ROOT,problems)
+    paths.append(discovery.PDF)
     desc = 'Explore open problems, solutions and Lean 4 formalisations in combinatorics, with original sources, short films and interactive papers.'
     listing = ''.join('<li>'+link(p['page'],p['id']+' · '+p['title'])+' — '+esc(p['label'])+
                       (' (also '+esc(p['crossListOf'])+')' if p.get('crossListOf') else '')+'</li>\n' for p in problems)

@@ -1,0 +1,22 @@
+body[data-view="publications"] .shell,body[data-view="publications"] #main,body[data-view="publications"] .static-record{display:block;width:100%;max-width:none;margin:0;padding:0;overflow:visible}
+.publication{width:min(790px,88vw);margin:clamp(32px,6vw,82px) auto 80px;overflow-wrap:anywhere;color:var(--ink);line-height:1.65}
+.publication h1{font:400 clamp(34px,4.5vw,58px)/1.09 var(--serif);letter-spacing:-.03em;margin:16px 0;text-wrap:balance}
+.publication h2{font:400 30px/1.2 var(--serif);margin:36px 0 12px}
+.publication p{font-size:17px;margin:12px 0}
+.publication small,.paper-more strong{font:650 12px/1.5 system-ui;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
+.publication ul{list-style:none;margin:28px 0;padding:0}
+.publication li{border-top:1px solid var(--line);padding:24px 0;display:grid;gap:6px}
+.publication li a{font:400 25px/1.24 var(--serif);color:var(--ink);text-decoration:none}
+.publication li a:hover,.paper-more a:hover{text-decoration:underline}
+.publication li span,.paper-preview span{font-size:15px;color:var(--muted)}
+.publication pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:18px;font:14px/1.65 monospace}
+.paper-actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.paper-actions a,.paper-actions button{font:600 14px/1.4 system-ui;color:var(--accent-ink);border:1px solid var(--line2);border-radius:7px;padding:10px 14px;background:white;cursor:pointer;text-decoration:none}
+.paper-actions a:first-child,.paper-actions a:hover,.paper-actions button:hover{background:var(--accent);color:white}
+.paper-more,.paper-preview{display:grid;gap:7px;margin:18px 0 24px;padding:17px 20px;background:var(--soft);border-left:3px solid var(--accent);font-size:16px;line-height:1.5;text-align:left}
+.paper-more a,.publication p a{color:var(--accent)}
+.paper-preview meter{width:100%;height:12px}
+@media(min-width:841px) and (max-width:1100px){#library-header .repository{display:none}#library-header .library-inner,#library-menu{gap:14px}}
+@media(min-width:741px){.overview-page .paths>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.publication li,.paper-preview{min-width:0;grid-template-columns:minmax(0,1fr)}
+.publication #bib{white-space:pre-wrap;word-break:break-word}

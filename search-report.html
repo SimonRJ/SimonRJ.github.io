@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Search traffic · Combinatorics Library</title>
+<style>body{margin:6vh auto;width:min(90%,830px);background:#fcfcf8;color:#17283c;font:17px/1.6 system-ui}h1{font:42px Georgia}a,b{color:#086659}input{max-width:100%}li{padding:12px 0;border-bottom:1px solid #ddd;overflow-wrap:anywhere}section{padding:20px;background:#edf4ee}</style></head><body>
+<a href="/">Combinatorics Library</a><h1>Google search traffic</h1>
+<p>In <a href="https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fsimonrj.github.io%2F">Search Console</a>, choose your date range, export the performance report as CSV and unzip it. Choose Pages.csv below. Your data stays in this tab.</p>
+<section><label>Pages.csv &nbsp; <input type="file" accept=".csv,text/csv"></label><p id="summary" role="status"></p></section><ol></ol>
+<script>
+function report(text){
+ const rows=text.trim().split(/\r?\n/).map(line=>Array.from((line+',').matchAll(/(?:"((?:[^"]|"")*)"|([^,]*)),/g),m=>m[1]??m[2]));
+ const header=rows.shift().map(s=>s.trim().toLowerCase());
+ const col=k=>header.indexOf(k);
+ if(!header[0].includes('page')||col('clicks')<0||col('impressions')<0)throw Error();
+ return rows.map(row=>{
+  const u=new URL(row[0]);
+  const number=k=>Number(row[col(k)].replaceAll(',',''));
+  const clicks=number('clicks'), impressions=number('impressions');
+  if(u.hostname!=='simonrj.github.io'||!Number.isFinite(clicks+impressions))throw Error();
+  return {path:u.pathname,clicks,impressions};
+ }).sort((a,b)=>b.clicks-a.clicks||b.impressions-a.impressions)
+}
+const list=document.querySelector('ol'),summary=document.querySelector('#summary');
+document.querySelector('input').onchange=async ev=>{
+ list.replaceChildren();
+ try{
+ const rows=report(await ev.target.files[0].text());
+ const stats=arr=>{
+ const sum=k=>arr.reduce((n,r)=>n+r[k],0),c=sum('clicks'),i=sum('impressions');
+ return c+' clicks · '+i+' impressions · '+(i?(100*c/i).toFixed(2)+'% CTR':'—')
+ };
+ summary.textContent='Exported rows · '+stats(rows)+' / OPAC-038 · '+stats(rows.filter(r=>r.path.includes('opac-038')));
+ for(const row of rows){
+ const li=document.createElement('li'),b=document.createElement('b');
+ b.textContent=row.path;li.append(b,document.createElement('br'),stats([row]));list.append(li)
+ }
+ }catch{summary.textContent='Choose the English Pages.csv export for simonrj.github.io.'}
+};
+</script></body></html>

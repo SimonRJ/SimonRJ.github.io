@@ -79,10 +79,11 @@
       el('div',{},[
         ['/problems/?resource=explained','Read a paper','Select a formula or proof step for an explanation beside the original.'],
         ['/problems/?status=unresolved','Explore open questions','See what is known, what remains open and which sources support each assessment.'],
+        ['/publications/','Browse publications','Find papers, download citations and explore the results behind each problem.'],
         ['/#guide','Learn how Lean works','Follow a proof from its definitions to the final check.']
       ].map(([href,title,desc])=>el('a',{href},[el('h3',{text:title+' →'}),el('p',{text:desc})])))
     ]);
-    return el('div',{class:'overview-page'},[hero,stats,el('div',{class:'overview-columns'},[collections,recent]),start]);
+    return el('div',{class:'overview-page'},[hero,stats,el('div',{class:'overview-columns'},[collections,recent]),start,el('div',{class:'paper-actions'},[el('a',{href:'/updates/',text:'Research updates'}),el('a',{href:'/feed.xml',text:'RSS feed'}),el('a',{href:'/simon-watts/',text:'Simon Watts'})])]);
   }
   function pretty(date) {
     return new Date(date+'T12:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -403,7 +404,7 @@
   window.renderWelcome = function (main, footer) {
     clearAll();
     const guide = /^#(guide|w-)/.test(location.hash);
-    document.title = (guide ? 'Reader’s guide' : 'OPAC and Stanley problems') + ' · Combinatorics Library';
+    document.title = (guide ? 'Reader’s guide' : 'OPAC, Stanley and other problems') + ' · Combinatorics Library';
     main.textContent = '';
     var w = guide ? el('div', { class: 'welcome' }, [methods(), sections(), tour(), tiles(), leanSec(), closing()]) : overview();
     main.appendChild(w);

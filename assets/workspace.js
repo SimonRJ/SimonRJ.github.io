@@ -279,11 +279,14 @@
       function () { return formalView(so.formal, url); },
       p.videos.solution, 'One-minute video explaining the answer to ' + p.id);
   }
+  const quickLinks=main.querySelector('.static-record .paper-actions');
+  const preview=main.querySelector('.static-record .paper-preview');
+  const more=main.querySelector('.static-record .paper-more');
   function renderProblem(p, tab) {
     var idx = P.indexOf(p);
     var same = P.filter(function (x) { return x.set === p.set; });
     var base = p.page;
-    document.title = p.id + ' · ' + p.title + ' · Combinatorics Library';
+
     var strip = el('div', { class: 'strip', role: 'list', 'aria-label': 'Problems in ' + setName(p) });
     same.forEach(function (x) {
       strip.appendChild(link(x.page, { class: 'dot s-' + x.status, role: 'listitem', 'aria-label': x.id + ' · ' + x.label, title: x.id + ' · ' + x.title, 'aria-current': x === p ? 'page' : null }));
@@ -325,6 +328,8 @@
           link(base+'#cite',{},['Cite'])
         ]),
         el('p',{class:'record-summary',text:p.explain}),
+        quickLinks || document.createTextNode(""),
+        preview || document.createTextNode(""),
         literature(p),
         historyBlock(p),
         el('span', { class: 'strip-label', text: 'Where it sits among the ' + same.length + ' ' + setName(p) + ' problems' }),
@@ -332,7 +337,7 @@
       ]),
       statementBlock(p),
       solutionBlock(p),
-      tabs, panel,
+      tabs, panel, more,
       el('nav', { class: 'pager', 'aria-label': 'Next and previous problems' }, [
         link(prev.page, null, [el('span', { text: '← Previous' }), prev.id]),
         link(next.page, null, [el('span', { text: 'Next →' }), next.id])

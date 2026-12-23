@@ -86,3 +86,9 @@ The OPAC-038 narrated lecture (opac-038/lecture.html, styled with assets/site.cs
 
 © 2026 Simon Watts. The paper, slides and original explanations are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [DM Sans](assets/fonts/DMSans-OFL.txt), [Fraunces](assets/fonts/Fraunces-OFL.txt), [Bricolage Grotesque](assets/fonts/BricolageGrotesque-OFL.txt), [Inter](assets/fonts/Inter-OFL.txt) and [JetBrains Mono](assets/fonts/JetBrainsMono-OFL.txt) font licences are bundled.
 
+
+### Publications and search reporting
+
+The site build also runs discovery.py and share_cards.py. Install Pillow and the DejaVu Sans Bold and DejaVu Serif fonts before regenerating previews. Checked solution citations with the same source URL share one publication record. The OPAC-038 PDF is mirrored beside its citation page for Scholar. Keep the Google verification file in the repository root.
+
+[Search traffic report](https://simonrj.github.io/search-report.html) processes a Search Console Pages.csv export locally. It does not collect individual visits or upload the export. [Research updates](https://simonrj.github.io/updates/) and [RSS](https://simonrj.github.io/feed.xml) follow catalogue review dates.
