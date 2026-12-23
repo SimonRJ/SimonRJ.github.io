@@ -164,6 +164,7 @@
       panel = el('div', { class: 'statusbox' }, [
         el('div', { class: 'big' }, [el('span', { class: 'dot s-' + p.status }), el('span', { class: 't-' + p.status, text: p.label })]),
         el('p', { text: p.explain }),
+        el('p', { class: 'small' }, ['First posed in: ' + p.cite.original.text]),
         el('p', { class: 'small' }, ['Checked against the progress register on ' + p.reviewed + '. ', link(p.original, null, ['Read the original question']), ' · ', link(p.page + '#status', null, ['All sources'])])
       ]);
     } else if (tab === 'cite') {

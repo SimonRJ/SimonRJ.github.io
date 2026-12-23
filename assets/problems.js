@@ -19,7 +19,7 @@ window.PROBLEMS = [
 "solved_by": null,
 "solved_year": null,
 "checked": true,
-"note": "Builds on Dyson’s 1944 work on ranks"
+"note": "Builds on Dyson’s 1944 work on ranks. The OPAC post is titled “The rank and cranks”"
 },
 "slots": [
 {
@@ -944,12 +944,12 @@ window.PROBLEMS = [
 "page": "problems/opac-014.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
-"posed_by": "Adin and Roichman",
-"posed_year": 2018,
+"posed_by": "Adin, Reiner and Roichman",
+"posed_year": 2017,
 "solved_by": null,
 "solved_year": null,
 "checked": true,
-"note": ""
+"note": "Problem 7.12 in their paper on cyclic descents, first posted in 2017"
 },
 "slots": [
 {
@@ -1076,12 +1076,12 @@ window.PROBLEMS = [
 "page": "problems/opac-016.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
-"posed_by": "Adin, Hegedüs and Roichman",
+"posed_by": "Hegedüs and Roichman",
 "posed_year": 2019,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": ""
+"checked": true,
+"note": "Adin joined as an author in later versions of the paper, which state a stronger form"
 },
 "slots": [
 {
@@ -1119,9 +1119,9 @@ window.PROBLEMS = [
 ],
 "cite": {
 "original": {
-"text": "R. M. Adin, P. Hegedüs and Y. Roichman, Higher Lie characters and cyclic descent extension on conjugacy classes, Algebr. Comb. 6(6) (2023), 1557–1591. arXiv:1909.04460.",
-"bibtex": "@article{Adin2023higher,\n  author = {Adin, Ron M. and Heged{\\\"u}s, P{\\'a}l and Roichman, Yuval},\n  title = {Higher {L}ie characters and cyclic descent extension on conjugacy classes},\n  journal = {Algebraic Combinatorics},\n  volume = {6},\n  number = {6},\n  pages = {1557--1591},\n  year = {2023},\n  doi = {10.5802/alco.323},\n  eprint = {1909.04460},\n  archivePrefix = {arXiv}\n}",
-"url": "https://doi.org/10.5802/alco.323",
+"text": "P. Hegedüs and Y. Roichman, Higher Lie characters and cyclic descent extension on conjugacy classes, preprint (2019), arXiv:1909.04460v1, Conjecture 6.11. Later versions, with R. M. Adin as a co-author, appeared in Algebr. Comb. 6(6) (2023), 1557–1591.",
+"bibtex": "@misc{Hegedus2019higher,\n  author = {Heged{\\\"u}s, P{\\'a}l and Roichman, Yuval},\n  title = {Higher {L}ie characters and cyclic descent extension on conjugacy classes},\n  year = {2019},\n  eprint = {1909.04460v1},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO},\n  note = {Conjecture 6.11. Later versions with R. M. Adin appeared in Algebraic Combinatorics 6(6) (2023), 1557--1591}\n}",
+"url": "https://arxiv.org/abs/1909.04460v1",
 "checked": true,
 "note": "The unimodality conjecture is Conjecture 6.11 of arXiv v1 (10 Sep 2019), whose title page lists only P. Hegedüs and Y. Roichman; Adin joined in later versions, and the published version carries the later (strengthened) form."
 },
