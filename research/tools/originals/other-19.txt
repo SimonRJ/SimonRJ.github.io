@@ -219,3 +219,28 @@ Two other sizes are the mean distance between all pairs of places, with a consta
 ? Pruning is safe | After the correction in Remark 5.
 | $c_n$ and $c_n-4$ for $n=72$ to $79$ | multiples of 4 and of 8 |
 ? Symmetry | A test of the printed numbers. A random wrong digit would fail it most of the time.
+
+# 10. Two bounds | Bridges, and the number of states
+? Rigorous statements about growth | Theorem 1 gives an upper bound for $\mu$. Bridges give lower bounds. The second result explains why the method is so fast.
+:: Proposition 7 (Bridges) | status: full
+? A lower bound from below | A bridge starts at its unique leftmost column and ends at a rightmost one.
+Let $b_n$ be the number of self-avoiding walks with $n$ steps whose starting point is strictly to the left of all other points and whose end point is not to the left of any other point. Then $b_mb_n\leq b_{m+n}$, and $b_n^{1/n}\leq\mu$ for every $n$.
+? Longer bridges are better | The numbers $b_1,\dots,b_8$ are $1,3,7,17,41,101,251,631$. For $n=12$ one gets $\mu\geq26083^{1/12}\gt2.33$.
+::
+:: Proof | status: full
+? Bridges can be joined | Two bridges put one after the other never touch.
+Attach the second bridge to the end point of the first one. All its other points lie strictly to the right of this point, and the first bridge has no points there. So the result is self-avoiding, and it is again a bridge. Different pairs give different bridges. This proves the inequality. Applying it $k$ times gives $b_n^k\leq b_{nk}\leq c_{nk}$. Take the $nk$-th root and let $k\to\infty$.
+? Fekete’s argument upside down | The numbers $c_n$ are submultiplicative and bound $\mu$ from above. The numbers $b_n$ are supermultiplicative and bound it from below. | Hammersley and Welsh proved in 1962 that both sequences have the same growth rate.
+::
+:: Proposition 8 (Few states) | status: full
+? Nested pairs are counted by Motzkin numbers | A state is a word in the four labels, but most words are impossible.
+In a box of width $w$ there are at most $4\,(w+3)^2\,3^{\,w+2}$ states.
+? The base is 3 | With $N=2w+1$ steps this is about $1.73^N$, while the number of walks grows like $2.64^N$.
+::
+:: Proof | status: full
+? Replace the labels 3 by 0 | What remains is a word of nested brackets with gaps.
+The line cuts at most $w+2$ streets. Replace the labels 3 in a state by 0. The labels 1 and 2 then form a correct system of brackets, because the promised connections do not cross. Such words are among the $3^{w+2}$ words in the letters 0, 1, 2. A walk has only two ends, so at most two labels 3 have to be put back, for which there are at most $(w+3)^2$ possibilities. The factor 4 records whether the walk has already touched the bottom and the top of the box.
+? A crude but honest count | The number of bracket words of length $m$ is the Motzkin number, about $3^m/m^{3/2}$.
+::
+Pruning reduces the base further. A state with many nested pairs needs many additional steps, by Lemma 4, so it cannot belong to a short walk. The measured growth is about $1.42^N$ for the time of the calculation. No proof of this rate is known to us.
+? Theory and measurement | The bound $1.73^N$ is rigorous. The value $1.42$ was read off from the running times.

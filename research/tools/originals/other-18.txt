@@ -7,7 +7,7 @@
 @source https://arxiv.org/abs/2608.20824v1
 @pdf https://arxiv.org/pdf/2608.20824v1
 @abstract Let $w(k)$ be the least $N$ such that every two-colouring of $\{1,\dots,N\}$ contains a monochromatic arithmetic progression of length $k$. We give the proof that $w(k)\geq(\frac12-o(1))\,k\,2^k$ for all $k$. The colouring adds several colourings of Berlekamp type that belong to different primes. An elementary choice of primes gives $w(k)\gt\frac1{10}k\,2^k$ for every $k\geq3$.
-@scope **What this page proves.** The colouring and every step of its proof are given in full, from the arithmetic of the code numbers to the bound $w(k)\gt\frac1{10}k\,2^k$. For the best constant the paper uses two deep theorems about sums of primes. We quote these. We also checked 13 colourings completely by computer, up to a circle of 3,937 numbers. The authors state that an AI system found the colouring and a first proof; the proof in the paper is their own.
+@scope **What this page proves.** The colouring and every step of its proof are given in full, from the arithmetic of the code numbers to the bound $w(k)\gt\frac1{10}k\,2^k$. For the best constant the paper uses two deep theorems about sums of primes. We quote these. We also checked 13 colourings completely by computer, up to a circle of 3,937 numbers. The authors state that an AI system found the colouring and a first proof; the proof in the paper is their own. The facts about finite fields are proved in Section 9.
 @video other-18-problem
 @sym w(k) | The first length at which a one-coloured run of $k$ evenly spaced numbers cannot be avoided.
 @sym p | A prime number.
@@ -68,7 +68,7 @@ Take lists of $p$ digits 0 or 1. Add them place by place with $1+1=0$. Multiplyi
 ? Shift and add | Start with $001$. Shifting gives $010$, then $100$, then $011$, because a 1 fell out. | Computers do this with a few transistors. Such number systems protect data on phones, disks and in space.
 $$001,\;010,\;100,\;011,\;110,\;111,\;101,\;\text{and again }001.$$
 ? All seven | The powers $1,\alpha,\alpha^2,\dots,\alpha^6$ are all elements except $000$. Then $\alpha^7=1$.
-:: Lemma 3 (Three facts about the system) | paper: facts (a) to (c) | status: quoted
+:: Lemma 3 (Three facts about the system) | paper: facts (a) to (c) | status: later
 ? What we need to know | These are standard facts about finite fields. They go back to Évariste Galois, who died at age 20 in 1832.
 For every prime $p$ there is a number system $\mathbb F_{2^p}$ with $2^p$ elements in which one can add, subtract, multiply and divide, and $1+1=0$.
 ? A field | The same rules as for fractions, but with finitely many elements.
@@ -220,3 +220,30 @@ The authors write that the colouring, and a proof, came from a question to an AI
 ? Three primes again | Compare the next line, with the same sum.
 | 5 and 7 | 13 | 3,937 | 11 and 12 |
 ? Fewer and larger primes are better | The same length of run, but a circle that is half as large again. A line of 47,244 numbers.
+
+# 9. Finite fields | Proof of Lemma 3
+? The three facts, proved | The arguments are standard. They are included because the colouring depends on nothing else.
+:: Proof of Lemma 3 | status: full
+? Counting decides everything | The size of a subfield divides the exponent. For a prime exponent there is no room between the smallest field and the whole one.
+**Existence.** Let $K$ be a field that contains $\mathbb F_2$ and in which $x^{2^p}-x$ splits into linear factors. Its derivative is $-1$, so it has $2^p$ different zeros. Since $(x+y)^2=x^2+y^2$ in characteristic two, the zeros are closed under addition, and also under multiplication and division. They form the field $\mathbb F_{2^p}$. It is a vector space over $\mathbb F_2$, and its dimension is $p$ because it has $2^p$ elements. This is (2).
+? Zeros of one polynomial | The map $x\mapsto x^{2^p}$ respects sums and products. The field consists of its fixed points.
+**A generator.** Let $m$ be the largest order of an element in the multiplicative group. In a finite commutative group the order of every element divides $m$. So all $2^p-1$ elements satisfy $x^m=1$. This equation has at most $m$ solutions, hence $m=2^p-1$. This is (1).
+? A polynomial has few zeros | The same proof shows that the multiplicative group of every finite field is cyclic.
+**Degrees.** Let $\gamma\neq0,1$, and let $g$ be the polynomial of smallest degree $e$ over $\mathbb F_2$ with $g(\gamma)=0$. The elements $f(\gamma)$ form a field with $2^e$ elements, and $\mathbb F_{2^p}$ is a vector space over it. So $2^p$ is a power of $2^e$, and $e$ divides $p$. Since $\gamma$ is not in $\mathbb F_2$, we have $e\neq1$. As $p$ is a prime, $e=p$. This is (3).
+? The place where primes enter | For a composite exponent there are elements of smaller degree, and the colouring has long monochromatic runs.
+::
+:: Example 9 (The circle with seven places) | status: full
+? The smallest interesting circle | All steps can be checked by hand.
+For $p=3$ the powers of $\alpha$ listed in Section 3 have the first digits $0,0,1,0,1,1,1$. This is the colouring of a circle with 7 places. For step 1 the longest runs are $0,0$ and $1,1,1$. The other steps give nothing new: multiplying the places by 2 only shifts the colouring, and multiplying them by $-1$ reverses it. So no step gives four equal colours in a row, in agreement with Theorem 4. Unrolling gives a line of 21 numbers without a run of length 4.
+? A hidden symmetry | The places with colour 1 are $2,4,5,6$. Up to a shift this is the complement of the Fano plane’s difference set $\{1,2,4\}$.
+::
+# 10. Comparison with random colourings | How good is the bound?
+? What chance can do | The probabilistic method gives a bound for all $k$ at once. It is much weaker.
+Colour $1,\dots,N$ at random. There are at most $\frac{N^2}{2(k-1)}$ progressions of length $k$, and each is monochromatic with probability $2^{1-k}$. If the product is less than 1, some colouring has no monochromatic progression. So
+? The union bound | A starting point and a step determine a progression. The step is at most $\frac{N-1}{k-1}$.
+$$w(k)\gt\sqrt{(k-1)\,2^{k}}.$$
+? Only the square root | For $k=10$ this is about 96. The bound $\frac1{10}k\,2^k$ is 1024.
+The local lemma of Erdős and Lovász uses the fact that a progression meets only about $kN$ others. It improves the bound to a constant times $2^k/k$. Algebraic colourings win another factor $k^2$. They are much more regular than random ones: in a random colouring of a circle with $2^p$ places one expects runs of length about $2p$ for some step, and here all runs have length at most $p$.
+? Structure beats chance | The reason is that the $p$ differences in the proof of Theorem 4 are independent for every step at the same time.
+For upper bounds the situation is quite different. Gowers proved $w(k)\leq2^{2^{2^{2^{2^{k+9}}}}}$. Graham asked whether $w(k)\lt2^{k^2}$. For two colours no better upper bound is known to us.
+? The gap | Computed values such as $w(6)=1132$ lie well above $k\,2^{k-1}=192$. | A better lower bound for two colours would need a new idea.

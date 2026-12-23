@@ -345,3 +345,34 @@ Let $n$ be a multiple of 3. Divide the points at random into rows, columns and c
 ? Every dot and colour counted | The program checks the final matching completely.
 | Absorber with 104 dots in the clock with 601 hours | all choices work |
 ? Template and wheels | The six choices from the picture.
+
+# 12. A classical lower bound | The bound with a square root, proved completely
+? An older theorem in full | The table in Section 1 begins with the bound $n-\sqrt n$. Its proof is short and shows the idea of exchanging cells in the simplest form.
+The first entry of the table in Section 1 has an elementary proof. We include it, since it contains a chain of exchanges, the ancestor of the switchers in Section 5.
+? Exchange along a chain | A partial transversal is enlarged by removing some cells and adding one more than were removed.
+:: Theorem 17 (Brouwer, de Vries and Wieringa; Woolbright) | status: full
+? At most about the square root is missing | For $n=100$ at least 91 cells can be chosen.
+Every Latin square of order $n$ has a transversal with more than $n-\sqrt n$ cells.
+? No randomness | The argument works for every $n$, without “large enough”.
+::
+:: Proof | status: full
+? Grow a set of columns | From each free row one gets $\delta$ new columns. There are not more than $n$ columns, and this bounds $\delta$.
+Let $T$ be a transversal with as many cells as possible, and let $\delta=n-|T|$. So $\delta$ rows $x_1,\dots,x_\delta$, a set $C_0$ of $\delta$ columns and $\delta$ symbols are not used by $T$. We define sets of columns $C_1,\dots,C_\delta$. Given $C_{k-1}$, look at the symbols in row $x_k$ and the columns of $C_{k-1}$.
+? The set-up | Free rows, columns and symbols are those that $T$ does not meet.
+**Claim.** All these symbols are used by $T$. Suppose that the cell in row $x_k$ and column $c_{k-1}\in C_{k-1}$ has a free symbol. If $c_{k-1}\notin C_0$, then $T$ has a cell in this column, and by the construction below its symbol also stands in row $x_{k-1}$ in some column $c_{k-2}\in C_{k-2}$. Remove the cell from $T$ and add the cell $(x_{k-1},c_{k-2})$ with the same symbol. Continue in this way until a column $c_j\in C_0$ is reached. If a column occurs twice in the chain, leave out the part between the two occurrences. In the end the number of removed cells is one less than the number of added cells, and rows, columns and symbols are still different. This contradicts the choice of $T$.
+? A chain of exchanges | Each step repairs one conflict and creates one in a column with a smaller index. The chain stops at a free column.
+Now let $C_k$ consist of $C_0$ and the columns of those cells of $T$ whose symbols stand in row $x_k$ in a column of $C_{k-1}$. By the claim there are $|C_{k-1}|$ such cells, and their columns are not in $C_0$. So $|C_k|=|C_{k-1}|+\delta$, and therefore $|C_\delta|=\delta+\delta^2$.
+? The sets grow linearly | Different symbols in $T$ stand in different columns. This is where the transversal property is used.
+There are only $n$ columns. Hence $\delta^2+\delta\leq n$, and so $\delta\lt\sqrt n$.
+? The final count | For $n=6$ this gives $\delta\leq2$. In truth $\delta\leq1$ for all squares of order 6.
+::
+The improvements of Shor and of Keevash, Pokrovskiy, Sudakov and Yepremyan start from the same exchanges but follow many chains at the same time. The sets of reachable columns then grow much faster than by a fixed amount in each round, which leads to bounds with logarithms. Montgomery’s proof needs a further idea, because chains alone cannot see the sum obstruction of Theorem 3: they would have to fail for the clock table with $n$ even when one asks for $n$ cells.
+? Why chains are not enough | Any method that ignores the addition structure would also prove a false statement about even clocks.
+# 13. The random matching | What the semi-random method does
+? Fact 5 in outline | The construction is due to Rödl. We describe the calculation behind it without the error estimates.
+Fact 5 rests on the *nibble*. Suppose that each row, column and colour that remains has about $D$ allowed links. Choose each link with probability $\varepsilon/D$ and keep those that conflict with no other chosen link. A given vertex or colour is then used with probability about $\varepsilon e^{-3\varepsilon}$, since a chosen link competes with about $3D$ others.
+? One round | The three competitors are the row, the column and the colour of the link.
+After the round a link survives if its other two elements survive. So the degrees shrink by the factor $(1-\varepsilon)^2$, up to smaller errors, and the number of vertices by the factor $1-\varepsilon$. The ratio between them stays under control as long as $D$ is large. After about $\frac1\varepsilon\log\frac1\gamma$ rounds only the fraction $\gamma$ of the vertices is left. Concentration inequalities show that all degrees stay close to their expected values at the same time.
+? Regularity is preserved | The surviving structure looks like a random part of the original one. This is why the process can be repeated.
+The method cannot reach the end: when $D$ is only a power of $\log n$, the random fluctuations are as large as the degrees. The last $w$ rows, columns and colours need the reserved structures of Sections 7 and 8.
+? Where randomness stops | The remainder is tiny but not empty. Absorption was invented for this situation.

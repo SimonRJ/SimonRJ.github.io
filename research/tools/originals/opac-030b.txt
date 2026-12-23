@@ -8,7 +8,7 @@
 @source https://arxiv.org/abs/2612.15693v1
 @pdf https://arxiv.org/pdf/2612.15693v1
 @abstract The modified Macdonald polynomials satisfy $\widetilde H_\mu(x;q,t)=\widetilde H_{\mu'}(x;t,q)$. We explain a proof of this symmetry by explicit bijections on fillings. The algebraic argument, which uses determinants and division, is replaced step by step by operations on signed collections of objects. The resulting bijection is explicit but far from simple.
-@scope **What this page proves.** We prove in full: why three facts force the symmetry, how matchings can be added, chained and divided, and why swapping two neighbouring numbers keeps both scores. We quote the formulas for signed fillings from Haglund, Haiman and Loehr. The step that joins everything is outlined, because the paper itself sends the reader to a second paper for part of it. The paper is a few weeks old and, as far as we know, not yet refereed. We tested the examples and all the maps shown here by computer for small shapes.
+@scope **What this page proves.** We prove in full: why three facts force the symmetry, how matchings can be added, chained and divided, and why swapping two neighbouring numbers keeps both scores. We quote the formulas for signed fillings from Haglund, Haiman and Loehr. The step that joins everything is outlined, because the paper itself sends the reader to a second paper for part of it. The paper is a few weeks old and, as far as we know, not yet refereed. We tested the examples and all the maps shown here by computer for small shapes. The rules for determinants of collections are proved in the last section.
 @sym \mu' | The flipped shape: rows of $\mu$ become columns.
 @sym \mathrm{maj} | The first score. It counts places where a number is larger than the one below, with extra points for boxes above.
 @sym \mathrm{inv} | The second score. It counts pairs in the wrong order, corrected by the boxes to the right.
@@ -119,7 +119,7 @@ Start in $T$. If the path ends in $U$, it has an even number of lines, because t
 ::
 Tables of collections can be multiplied like tables of numbers, and determinants work too: a determinant becomes a signed collection of ways to choose one object from each row and column. We quote the following from earlier work of Loehr and Mendes.
 ? Bijective matrix algebra | Large parts of school-book matrix algebra have such matchings.
-:: Fact 6 (Determinants with objects) | paper: Proposition 13 | status: quoted
+:: Fact 6 (Determinants with objects) | paper: Proposition 13 | status: later
 ? Three rules for determinants | Each one is an explicit pairing, not just an equation.
 For square tables of collections: if $A\mapsto B$ then $\det A\mapsto\det B$; further $\det(AB)\mapsto\det A\cdot\det B$; and there is a table $\mathrm{adj}(A)$ with $\mathrm{adj}(A)\cdot A\mapsto\det A\cdot I$, where $I$ is the table with 1 on the diagonal.
 ? Multiply back | The last rule replaces “dividing by a table”. It leaves the factor $\det A$, and this must still be divided out.
@@ -281,3 +281,31 @@ The rule is explicit, but nobody would want to carry it out by hand, even for sm
 ? Solved, and still open | The problem asked for an explicit matching, and this is one. The dream of a simple one remains. | On the day this paper appeared, Graham Hawkes announced a different solution, found independently. We have not checked it.
 What is valuable are the tools: chasing, dividing with lists, and the swap that keeps both scores. They show that even a proof with determinants and division can be turned into pure matching.
 ? Tools for other problems | Computer programs that check long proofs work in a similar spirit: each step must be a definite rule, and nothing may be assumed in secret.
+
+# 10. Determinants of signed collections | Three cancellations
+? Fact 6, proved | Each identity for determinants of numbers comes from pairing terms. The pairings are explicit, so they work for collections.
+Let $A$ be a square table whose entry $A(i,j)$ is a finite signed collection. An object of $\det A$ is a permutation $\sigma$ together with one object $a_i\in A(i,\sigma(i))$ for each $i$. Its sign is the sign of $\sigma$ times the signs of all $a_i$, and its weight is the product of the weights.
+? What a determinant means here | It is the usual expansion over all permutations, read as a list of objects and not as a number.
+:: Proposition 17 (Three rules) | paper: Proposition 13 | status: full
+? The rules of Fact 6 | They replace entries, multiply determinants, and handle the adjugate.
+(a) If $A\mapsto B$ entry by entry, then $\det A\mapsto\det B$. (b) $\det(AB)\mapsto\det A\cdot\det B$. (c) $\mathrm{adj}(A)\cdot A\mapsto\det A\cdot I$.
+? In numbers | (b) is the multiplication theorem, (c) is Cramer’s rule.
+::
+:: Proof | status: full
+? Always change the first possible place | The choice of the first place makes each pairing undo itself.
+**(a)** Take an object $(\sigma;a_1,\dots,a_n)$. If some $a_i$ is cancelled in $A(i,\sigma(i))\mapsto B(i,\sigma(i))$, take the smallest such $i$ and replace $a_i$ by its partner. The weight stays and the sign changes. Applying the rule twice gives back the object. In the remaining objects every $a_i$ is matched with an object of $B(i,\sigma(i))$.
+? Entries change one at a time | The permutation is not touched.
+**(b)** An object of $\det(AB)$ consists of $\sigma$, indices $k_1,\dots,k_n$, and objects $a_i\in A(i,k_i)$, $b_i\in B(k_i,\sigma(i))$. Suppose that two indices are equal. Take the first pair $i\lt i'$ in dictionary order with $k_i=k_{i'}$, exchange $b_i$ with $b_{i'}$ and $\sigma(i)$ with $\sigma(i')$. The indices $k$ do not change, so the same pair is found again. The sign of $\sigma$ changes. If all $k_i$ are different, then $i\mapsto k_i$ is a permutation $\pi$, and $\sigma=\rho\pi$ for a permutation $\rho$. The object splits into one of $\det A$ with $\pi$ and one of $\det B$ with $\rho$, and the signs multiply.
+? Repeated indices cancel | For numbers this is the proof of the formula of Cauchy and Binet in the square case.
+**(c)** The entry of $\mathrm{adj}(A)\cdot A$ at $(i,j)$ consists of a permutation $\sigma$, objects $a_l\in A(l,\sigma(l))$ for all $l\neq k$, where $\sigma(k)=i$, and one more object $a'\in A(k,j)$. For $i=j$ this is an object of $\det A$. For $i\neq j$ let $l$ be the row with $\sigma(l)=j$. Exchange the roles of $a_l$ and $a'$: now row $k$ uses column $j$ with the object $a'$, row $l$ is left out, and $a_l\in A(l,j)$ is the additional object. The new permutation differs from $\sigma$ by one transposition, so the sign changes. The exchange undoes itself.
+? Two equal columns | For numbers one says that a determinant with two equal columns is 0.
+::
+:: Example 18 (A diagonal entry) | status: full
+? The smallest case of the product formula | The test for $t$ applied to one row of two boxes.
+For $\nu=(2)$ the fillings with letters give $C_{(2)}=m_{(2)}+(1+q)\,m_{(1,1)}$. By the formulas of Section 3 the coefficient of $m_{(2)}$ in $C_{(2)}[t]$ is
+? Two terms contribute | $m_{(2)}[t]$ contributes $t^2-1$ and $m_{(1,1)}[t]$ contributes $1-t$.
+$$(t^2-1)+(1+q)(1-t)=(t-1)(t-q).$$
+? Two factors, two boxes | The left box has arm 1 and leg 0, the right box has arm 0 and leg 0. The product formula of Section 7 gives $(t-q)(t-1)$.
+The highest power of $t$ is $t^2$ with coefficient 1. It is the exposed unit that Theorem 8 needs.
+? The lonely object | It is the filling with 1 in both boxes.
+::

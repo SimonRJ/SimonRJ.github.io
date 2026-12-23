@@ -209,3 +209,28 @@ In numbers: for 10 stamps 30 percent of the foldings have the last stamp out, fo
 ? An independent count | It uses the method that is explained in the reader for Other-19.
 **What is open.** Nobody has a formula for $t(n)$, or a fast way to compute it. For maps, which are folded in two directions, even less is known. The number of ways to fold a square map has been computed only for small maps.
 ? Your turn | Take a strip with 5 stamps and find all 14 shapes. | Folding is now a branch of engineering. Space telescopes and solar sails travel folded and must open without a jam.
+
+# 10. Pairs of arch systems | Bounds from Catalan numbers
+? A second way to count | A closed river is a pair of arch systems, one above and one below the road, that form a single loop.
+If one joins the ends of a river with $2p-1$ bridges, one gets a closed curve that crosses the road $2p$ times. The parts above the road form a system of $p$ arches on $2p$ points without crossings, and so do the parts below. The number of such systems is the Catalan number $C_p=\frac1{p+1}\binom{2p}p$. Conversely, a pair of arch systems gives a river exactly if the arches form a single loop.
+? Closed meanders | For $p=2$ there are two systems, hence four pairs. Two of the pairs form a single loop, and $m(3)=2$.
+:: Proposition 10 (Catalan bounds) | status: full
+? Between $C_p$ and its square | The numbers $m(2p-1)$ for $p=1,\dots,5$ are $1,2,8,42,262$. The Catalan numbers are $1,2,5,14,42$.
+For all $p\geq1$ we have $C_p\leq m(2p-1)\leq C_p^2$.
+? Exponential bounds | Since $C_p$ grows like $4^p$, the growth rate per bridge lies between 2 and 4.
+::
+:: Proof | status: full
+? The upper bound is clear | The lower bound says that every system above has a suitable system below.
+There are $C_p^2$ pairs, which gives the upper bound. For the lower bound we show by induction that for each system above there is a system below such that both form a single loop. For $p=1$ this is clear.
+? Induction on the number of arches | One small arch is removed and put back.
+Let $p\geq2$. The upper system contains an arch that joins two neighbouring points $i$ and $i+1$. Remove these two points. By induction there is a lower system that closes the remaining arches to one loop. Assume that there is a point $i-1$ and that it is joined below to $j$. Put $i$ and $i+1$ back, replace the lower arch from $i-1$ to $j$ by one from $i-1$ to $i$ and one from $i+1$ to $j$. No crossing arises, since the three points $i-1,i,i+1$ are neighbours. The loop now runs from $i-1$ to $i$, over the upper arch to $i+1$, and then to $j$. If $i$ is the first point, use the point $i+2$ in the same way.
+? A detour of the loop | The new arch is inserted into the loop at one place, so there is still only one loop.
+::
+The true growth rate of $m(n)$ per bridge is not known exactly. Numerical studies give about $12.2629$ for two bridges, that is about $3.50$ for one. Di Francesco, Golinelli and Guitter conjectured an exact power law with an exponent from conformal field theory. Neither the rate nor the exponent has been proved.
+? Physics and folded strips | The conjectured asymptotic form is $m(2p-1)\approx\text{const}\cdot R^{2p}/p^{\alpha}$ with $\alpha=\frac{29+\sqrt{145}}{12}$.
+# 11. How the numbers are computed | Open arcs as states
+? An algorithm | The long tables of the paper cannot come from listing all foldings. A transfer matrix is needed.
+Listing all foldings of 30 stamps is impossible. The effective method cuts the picture of the river by a vertical line between two bridges and records only how the open arcs on the left are connected above and below the road. Moving the line over one bridge changes this state by a local rule. The number of states grows much more slowly than the number of foldings, which allows one to go much further.
+? States instead of pictures | Jensen used this method for meanders. The same idea counts self-avoiding walks in the [Other-19 reader](../read/other-19.html).
+The relations of this page then give all other sequences: $t(n)=n\,r(n)$, the shapes $b(n)$ from $t(n)$ and $z(n)$, and the river shapes from $m(n)$. An error in one table would destroy the divisibility properties, for example that $r(n)$ is even for $n\geq3$. So the relations also serve as checks.
+? Internal checks | We used them for all entries of the tables that we quote.

@@ -288,3 +288,33 @@ With the sign rule comes Theorem 4, and with it the hill of Theorem 1. No coordi
 ? What was gained | The proof uses only cones, polynomials and signs. | Similar arguments were later used for matroids and other objects without any geometry behind them. You can meet them in other readers on this site.
 A question for further thought: the numbers $h_k-h_{k-1}$ are now known to be at least 0. For simplicial polytopes one knows exactly which lists can occur. For general polytopes this is still not known.
 ? Still open | The lists of all possible h-numbers of general polytopes have no known description.
+
+# 11. Volumes and Brion’s formula | Why the total is a volume
+? Fact 6 from a theorem of Brion | The sum of fractions in Section 4 is the constant term of an exponential integral.
+Let $P$ be the polytope of all $y$ with $y\cdot x\leq\ell(x)$. We assume that all cones of $\Sigma$ are simplex cones. On a cone $\sigma$ the function $\ell$ is linear, $\ell(x)=v_\sigma\cdot x$, and the points $v_\sigma$ are the corners of $P$.
+? Cones and corners | The fan $\Sigma$ is the normal fan of $P$. Its largest cones correspond to the corners of $P$.
+:: Proposition 19 (Exponential sums) | status: outline
+? Brion’s theorem | It is an identity of meromorphic functions. The poles of the single terms cancel.
+$$\int_Pe^{\,y\cdot x}\,dy=\sum_\sigma\frac{e^{\,\ell_\sigma(x)}}{\Phi_\sigma(x)}.$$
+? One term for each corner | On the right every term has poles, on the left there are none.
+::
+:: Proof | status: outline
+? Cones at the corners | The integral over a cone is a product of integrals over half-lines.
+Let $u_1,\dots,u_n$ be the rays of $\sigma$ and $u_1^*,\dots,u_n^*$ the dual basis. Near $v_\sigma$ the polytope looks like the cone of all $v_\sigma-\sum s_iu_i^*$ with $s_i\geq0$. The integral of $e^{\,y\cdot x}$ over this cone is
+? The substitution | The volume element contributes the factor $1/|\det(u_1,\dots,u_n)|$. The coordinates of $x$ are $c_i=u_i^*\cdot x$.
+$$\frac{e^{\,v_\sigma\cdot x}}{|\det(u_1,\dots,u_n)|}\prod_i\int_0^\infty e^{-s_ic_i}\,ds_i=\frac{e^{\,\ell_\sigma(x)}}{\Phi_\sigma(x)}.$$
+? A product of simple integrals | It converges if all $c_i$ are positive. The right side is defined for all $x$ off the walls.
+Brion’s theorem says that the integrals over the cones at all corners add up to the integral over $P$, if each is extended to a rational expression. The reason is that the indicator function of $P$ equals the sum of the indicator functions of these cones up to cones that contain a line, and the latter contribute 0.
+? The quoted part | The decomposition of indicator functions is known as the theorem of Brianchon and Gram.
+::
+Now expand both sides for small $x$. On the left the constant term is $\operatorname{vol}(P)$. On the right the terms of degree 0 come from $\ell_\sigma^n/n!$. So $\operatorname{vol}(P)=\frac1{n!}\langle\ell^n\rangle$, which is Fact 6. The terms of lower degree give $\langle\ell^k\rangle=0$ for $k\lt n$.
+? Compare degrees | A sum of fractions of negative degree without poles must be 0. This is the analogue of Lemma 5 in all dimensions.
+:: Example 20 (A rectangle) | status: full
+? Four rays | The smallest fan for which the form has both signs.
+Take the plane fan with the rays $e_1,e_2,-e_1,-e_2$ and let $\lambda_1,\dots,\lambda_4$ be the functions that are 1 at one ray and 0 at the others. Then $\langle\lambda_i^2\rangle=0$, $\langle\lambda_i\lambda_{i+1}\rangle=1$ and $\lambda_1\lambda_3=\lambda_2\lambda_4=0$. For $\ell=a\lambda_1+b\lambda_2+c\lambda_3+d\lambda_4$ one finds
+? Neighbours meet | The square of $\lambda_1$ has total 0, because its two fractions have opposite signs.
+$$\langle\ell^2\rangle=2(ab+bc+cd+da)=2(a+c)(b+d).$$
+? Twice an area | $P$ is the rectangle with the sides $a+c$ and $b+d$.
+In $H_1$ we have $\lambda_1=\lambda_3$ and $\lambda_2=\lambda_4$, since the coordinates $\lambda_1-\lambda_3$ and $\lambda_2-\lambda_4$ are set to 0. So $H_1$ has dimension 2, and the form is $\begin{pmatrix}0&1\\1&0\end{pmatrix}$. It has one plus and one minus sign, as Theorem 10 says for $r=4$. A primitive element for $\ell$ is $f=(a+c)\lambda_1-(b+d)\lambda_2$, and $\langle f^2\rangle=-2(a+c)(b+d)\lt0$.
+? The signs in the smallest case | In $H_1$ the function $\ell$ is $(a+c)\lambda_1+(b+d)\lambda_2$. Its product with $f$ has total 0.
+::

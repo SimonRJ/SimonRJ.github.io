@@ -362,3 +362,40 @@ Now let $u=\sum_bc_bx_b$ with constants $c_b$. Since $1+1=0$, we have $u^2=\sum_
 ? Two proofs are better than one | For a hard theorem a second, different proof is the best check.
 **Questions that remain.** For spheres with extra symmetry one looks for stronger rules. And one may ask for which special coordinates the map works. The hill is safe, but how to choose good coordinates without luck is still open in general.
 ? Try it yourself | Draw a triangulated ball surface with 7 corners. Count edges and triangles. You must get 15 and 10. | People who can turn a shape into numbers and a question into a matrix are needed in mining, energy and space engineering.
+
+# 14. The Dehn–Sommerville relations | Symmetry of the h-vector, proved
+? The mirror rule | Section 2 uses $h_k=h_{d-k}$. The proof needs only Euler’s formula for links.
+Write $|F|$ for the number of corners of a face. The definition of the $h$-numbers can be written as a polynomial identity in two ways. With $h(x)=\sum_kh_kx^k$ it says
+? Two forms of one definition | The second form arises from the first by replacing $x$ by $1/x$ and multiplying by $x^d$.
+$$h(x)=\sum_{F}x^{|F|}(1-x)^{d-|F|},\qquad x^dh(1/x)=\sum_F(x-1)^{d-|F|}.$$
+? Sums over all faces | The empty face is included. It contributes $(1-x)^d$ to the first sum.
+:: Proposition 20 (Dehn and Sommerville) | status: full
+? Symmetric numbers | It holds for every triangulated sphere and more generally for every Eulerian complex.
+For a triangulated sphere of dimension $d-1$ both sums are equal. So $h_k=h_{d-k}$ for all $k$.
+? Half of the information | For $d=3$ it says $h_0=h_3$ and $h_1=h_2$, which is Euler’s formula together with $3f_2=2f_1$.
+::
+:: Proof | status: full
+? Expand and exchange the sums | The inner sum is an Euler characteristic.
+The binomial formula gives $x^{|G|}=\sum_{F\subseteq G}(x-1)^{|G|-|F|}$. Insert this into the first sum and sort by $F$:
+? Subsets of a face are faces | So the sum over $F$ runs over all faces below $G$.
+$$h(x)=\sum_F\sum_{G\supseteq F}(x-1)^{|G|-|F|}(1-x)^{d-|G|}=\sum_F(x-1)^{d-|F|}\sum_{G\supseteq F}(-1)^{d-|G|}.$$
+? All powers of $x-1$ combine | The exponents $|G|-|F|$ and $d-|G|$ add up to $d-|F|$.
+The faces $G\supseteq F$ correspond to the faces of the link of $F$, which has the homology of a sphere of dimension $d-|F|-1$. By Euler’s formula the inner sum is 1.
+? Links of faces | For a facet $F$ the only $G$ is $F$ itself, and the sum is 1 as well.
+::
+# 15. Consequences for face numbers | From the g-theorem to extremal problems
+? What the inequalities say | Two classical theorems follow by short calculations.
+:: Corollary 21 (Upper and lower bounds) | status: full
+? Extremal spheres | The upper bound is Stanley’s theorem of 1975, the lower one is due to Barnette for solids.
+Let $\Sigma$ be a triangulated sphere of dimension $d-1$ with $n$ corners. Then $h_k\leq\binom{n-d+k-1}k$ for $k\leq d/2$. If $d\geq4$, then $f_1\geq dn-\binom{d+1}2$.
+? Many faces and few faces | Cyclic polytopes reach the upper bound for all $k$. Stacked polytopes reach the lower bound.
+::
+:: Proof | status: full
+? Macaulay’s bound and one inequality | Only $g_1=n-d-1$ enters.
+We have $h_1=n-d$ and $g_1=n-d-1$. A set of monomials in $g_1$ variables contains at most $\binom{g_1+k-1}k$ monomials of degree $k$. So $g_k\leq\binom{n-d+k-2}k$, and adding these numbers from 0 to $k$ gives $h_k\leq\binom{n-d+k-1}k$.
+? A sum along a diagonal of Pascal’s triangle | $\sum_{j\leq k}\binom{a+j}{j}=\binom{a+k+1}{k}$ with $a=n-d-2$.
+For the second claim use $g_2\geq0$, that is $h_2\geq h_1$. The definition gives $h_2=f_1-(d-1)n+\binom d2$. So $f_1\geq(d-1)n-\binom d2+n-d=dn-\binom{d+1}2$.
+? Rigidity again | The number $dn-\binom{d+1}2$ is the number of rods that a rigid frame in $d$-dimensional space needs. This is the case $k=1$ of the key fact.
+::
+The second inequality is the simplest case of the $g$-theorem that is not a formal consequence of Euler’s relation. Its proof through rigidity, due to Kalai, was one of the motivations for the general Lefschetz approach. The higher inequalities $g_k\geq0$ for $k\geq3$ had no proof for general spheres before 2018.
+? History in one line | For $d\leq5$ the numbers $g_1$ and $g_2$ are all there is. The first open case was $g_3$ for spheres of dimension 5.

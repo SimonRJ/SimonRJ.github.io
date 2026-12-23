@@ -234,3 +234,41 @@ The paper describes a still smaller patchy piece, with only five tetrahedra: 158
 - What do the $h$ numbers of a Cohen–Macaulay complex count, now that blocks are ruled out?
 ? The original wish | The numbers are never negative, so there should be something to count. Blocks are not the answer.
 ::
+
+# 9. Shellable complexes are Cohen–Macaulay | A fact from Section 3, proved
+? One of the quoted facts | The proof is the gluing argument of Section 7 with a single tetrahedron as the second part.
+Section 7 uses that $X$ and $A$ are Cohen–Macaulay because they are shellable. This implication is standard. Here is a proof with the tools of this page.
+? Shellable | The facets are added one by one, and the new faces at each step have a smallest member $R$.
+:: Lemma 13 (Parts of the boundary of a simplex) | status: full
+? Balls and spheres | A union of some facets of the boundary is a ball, and all of them together form a sphere.
+Let $F$ be a simplex with $d$ corners and let $B$ be the union of the facets $F\setminus v$ for $v$ in a non-empty set $V$ of corners of $F$. Then $B$ is Cohen–Macaulay of dimension $d-2$.
+? Facets opposite to V | In a shelling $V$ is the smallest new face $R$.
+::
+:: Proof | status: full
+? Links are of the same kind | So it is enough to know the homology of such a union.
+Let $\sigma$ be a face of $B$. Its link in $B$ is the union of the facets of the simplex $F\setminus\sigma$ opposite to the corners in $V\setminus\sigma$. This set is not empty, since $\sigma$ lies in some $F\setminus v$. If $V\setminus\sigma$ is not all of $F\setminus\sigma$, then all these facets have a common corner. The link is a cone and has no reduced homology. Otherwise the link is the whole boundary of a simplex, a sphere, and its reduced homology is only in the top degree.
+? Cone or sphere | In both cases the condition of Definition 4 holds.
+::
+:: Proposition 14 (Shellable implies Cohen–Macaulay) | status: full
+? Order of construction | The converse is false. There are balls that are not shellable.
+Every shellable complex is Cohen–Macaulay.
+? A checkable condition | Shellability can be verified by listing an order. The homology of all links need not be computed.
+::
+:: Proof | status: full
+? Add one facet | The Mayer–Vietoris sequence of Section 7 is used once more.
+Use induction on the number of facets. Let $F$ be the last facet with smallest new face $R$, and let $X_1$ be the complex before this step. A face of $F$ is old exactly if it does not contain $R$. So $F$ meets $X_1$ in the union $B$ of the facets $F\setminus v$ with $v\in R$. If $R$ is empty, $F$ is the first facet, and a simplex is Cohen–Macaulay. Otherwise $B$ is Cohen–Macaulay of dimension one less by Lemma 13. The sequence in the proof of Lemma 10 now applies to the links in $X_1$, in the simplex $F$ and in $B$, and shows that $X_1\cup F$ is Cohen–Macaulay.
+? The intersection is known | Fullness of the seam is not needed here. The two links of a common face always meet in its link in the intersection.
+::
+# 10. The h-vectors of the pieces | What partitionability would count
+? Numbers behind the counterexample | The $h$-vector of the counterexample is non-negative, as it must be. It just does not count blocks.
+From the face counts one computes the following $h$-vectors.
+? Use the formula of Section 2 | For $C_3$ the polynomial is $1+16x+71x^2+98x^3+42x^4$.
+| complex | faces | $h$-vector |
+| $X$ | $1,10,31,36,14$ | $1,6,7,0,0$ |
+| $A$ | $1,7,11,5$ | $1,4,0,0$ |
+| $C_3$ | $1,16,71,98,42$ | $1,12,29,0,0$ |
+? Add up the entries | The sum of the entries of $h$ is the number of facets: 14, 5 and 42.
+If $C_3$ were partitionable, its $h$-vector would say how many blocks start at a face with $k$ corners. The numbers themselves give no hint that this is impossible. The obstruction is local: it concerns the owners of the corner 5 in one of the copies.
+? No numerical obstruction | A proof by counting alone cannot work. This is one reason why the conjecture stayed open for a long time.
+There is also a positive side. For a Cohen–Macaulay complex the entries of $h$ are the dimensions of the graded pieces of its face ring modulo a system of parameters. After the counterexample, a combinatorial meaning of these numbers in general is again an open problem. Duval and Zhang proposed a weaker decomposition into *Boolean trees*, which exists for every complex when the homology is taken into account.
+? What replaces blocks | A Boolean tree can be larger than a block. Conjectures about such decompositions are treated in the [Stanley-05 reader](../read/stanley-05.html).
