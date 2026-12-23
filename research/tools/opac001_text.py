@@ -327,6 +327,14 @@ def page(folder):
             kind = NAMED.get(k) or (k.split()[0] if kinds[k] == 'theorem' else KIND[kinds[k]])
             assert k not in notes, k
             notes[k] = {'kind': kind, 'head': f[1], 'say': f[2]} | ({'why': f[3]} if f[3] else {}) | ({'viz': f[4]} if f[4] else {})
+    # The graduate-level layer.
+    here = ''
+    for line in (ROOT/'research/tools/annotations/depth-3.txt').read_text(encoding='utf-8').splitlines():
+        if line.startswith('= '): here = line[2:].strip()
+        elif here == 'opac-001' and ' :: ' in line and line[0] != '#':
+            k, text = line.split(' :: ', 1)
+            assert k in notes, k
+            notes[k]['deep'] = text
     # The sources say where the paper uses them.
     used = {}
     here = '0'
