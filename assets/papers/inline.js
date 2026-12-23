@@ -45,5 +45,14 @@ window.inlinePictures=(H,X,regions,VIZ)=>{
  }
  const spot=document.getElementById('roadmap')||document.querySelector('.tools');(spot?.closest('.roadmap')||spot)?.after(nav);
  document.documentElement.dataset.ready='1';
+ fitWide();document.fonts?.ready.then(fitWide);
 };
+// Long displayed formulas of the published papers shrink to the column, down to 60 percent. Beyond that they scroll.
+function fitWide(){
+ for(const w of document.querySelectorAll('.published #transcript .wide')){
+  w.style.fontSize='';const base=parseFloat(getComputedStyle(w).fontSize);
+  for(let k=0,s=1;k<4&&w.scrollWidth>w.clientWidth+1&&s>.6;k++){s=Math.max(.6,s*(w.clientWidth-2)/w.scrollWidth);w.style.fontSize=base*s+'px'}
+ }
+}
+let wait;addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeout(fitWide,150)});
 })();
