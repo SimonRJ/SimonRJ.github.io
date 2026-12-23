@@ -1,0 +1,732 @@
+{
+ "other-05-problem": [
+  [
+   0,
+   "Three jobs need doing. A must come before B. You can do C whenever you like."
+  ],
+  [
+   7,
+   "Put C last, in the middle or first. Those are all the orders that obey the rule."
+  ],
+  [
+   13,
+   "Pick one of the three lists at random. How often does A come before C?"
+  ],
+  [
+   20,
+   "Now compare B with C instead. Only the top list puts B first in that pair."
+  ],
+  [
+   26,
+   "So A beats C two thirds of the time, and B beats C one third of the time."
+  ],
+  [
+   34,
+   "Both comparisons land on the gold band. But A always comes before B."
+  ],
+  [
+   41,
+   "Three lists cannot split exactly in half. One against two is as close as we can get."
+  ],
+  [
+   47,
+   "Now take any finite set of jobs whose before-and-after rules allow several orders."
+  ],
+  [
+   52,
+   "Must some pair come in each possible order at least one third of the time?"
+  ]
+ ],
+ "other-06-problem": [
+  [
+   0,
+   "Fill a square with numbers, all zero or bigger. Here the four numbers must add up to 2."
+  ],
+  [
+   7,
+   "Add across each row. Multiply the two totals and you get 0.96."
+  ],
+  [
+   13,
+   "Do the same down the columns. Both columns add to 1, so their product is 1."
+  ],
+  [
+   19,
+   "Now pick one number from each row and column. There are two ways. Multiply each pair."
+  ],
+  [
+   26,
+   "Add those products. The result, 0.56, is called the permanent."
+  ],
+  [
+   32,
+   "Add the row and column products and subtract the permanent. That gives a score of 1.40."
+  ],
+  [
+   39,
+   "Slide every entry towards one half. Watch the score rise while the total stays 2."
+  ],
+  [
+   46,
+   "The even split scores 1.50. Can we beat it? And what happens in bigger squares?"
+  ],
+  [
+   52,
+   "When the total equals the number of rows, does splitting it equally win every time?"
+  ]
+ ],
+ "other-06-solution": [
+  [
+   0,
+   "The equal split wins. To see why in a small square, call its four numbers a, b, c and d."
+  ],
+  [
+   6,
+   "Multiply the row totals, then the column totals. Expand each product into four terms."
+  ],
+  [
+   13,
+   "Now subtract the permanent. That cancels one copy of each diagonal product."
+  ],
+  [
+   18,
+   "Six products survive. Each possible pair of entries appears exactly once."
+  ],
+  [
+   23,
+   "Since the entries add to 2, we can rewrite this using their distances from one half."
+  ],
+  [
+   30,
+   "Any gap costs points. To score 1.5, all four entries must equal one half."
+  ],
+  [
+   38,
+   "For larger squares, Hwang showed that a winner with only positive entries has to be uniform."
+  ],
+  [
+   45,
+   "Dai and co-authors rule out the other case. No square containing a zero can win."
+  ],
+  [
+   52,
+   "So the equal split wins for every size. A separate Lean proof reaches the same result."
+  ]
+ ],
+ "other-07-problem": [
+  [
+   0,
+   "Write 1, 2 and 3 in a square so that each number appears once in every row."
+  ],
+  [
+   7,
+   "Each column must contain all three numbers too. That makes this a Latin square."
+  ],
+  [
+   12,
+   "Pick one cell in each row and column. These three all show the same number."
+  ],
+  [
+   19,
+   "Try the other diagonal. Every number appears exactly once. This is a full transversal."
+  ],
+  [
+   26,
+   "Ryser asked whether every Latin square of odd size has a full transversal."
+  ],
+  [
+   32,
+   "Even sizes can fail. In this two-by-two square, both ways to choose two cells repeat a number."
+  ],
+  [
+   39.5,
+   "What if we allow one fewer cell? Here we can choose three cells out of four rows."
+  ],
+  [
+   46,
+   "One row, one column and one symbol go unused. Brualdi asked whether this always works."
+  ],
+  [
+   52,
+   "Can we always get all but one, and all of them when the size is odd?"
+  ]
+ ],
+ "other-08-problem": [
+  [
+   0,
+   "Three runners start together on a circular track. They run 1, 2 and 4 laps per minute."
+  ],
+  [
+   8,
+   "Pick the fastest runner. Mark a third of a lap on either side of her."
+  ],
+  [
+   15,
+   "At 10 seconds the nearest runner is exactly a third of a lap away. She is lonely."
+  ],
+  [
+   21.5,
+   "Keep going. Now watch the orange runner who runs two laps per minute."
+  ],
+  [
+   27,
+   "At 20 seconds the other two meet. Orange is a third of a lap from both."
+  ],
+  [
+   32.5,
+   "One runner left. Can the slowest runner get far enough away too?"
+  ],
+  [
+   38,
+   "Yes. At 30 seconds both faster runners are half a lap away."
+  ],
+  [
+   46,
+   "Each had a lonely moment. They did not need to be lonely together."
+  ],
+  [
+   52,
+   "For k runners with distinct constant speeds, will each get a gap of at least 1/k of a lap?"
+  ]
+ ],
+ "other-09-problem": [
+  [
+   0,
+   "You can arrange the digits 1, 2 and 3 in six different orders."
+  ],
+  [
+   7,
+   "Write the six orders one after another. That takes eighteen digits. Can we save space?"
+  ],
+  [
+   13,
+   "Let neighbouring orders share digits. Now the whole string is only nine digits long."
+  ],
+  [
+   18,
+   "Slide a window along the string. Each step drops one digit and brings in the next."
+  ],
+  [
+   23,
+   "Skip 121 because it repeats a digit. The other windows give all six orders!"
+  ],
+  [
+   31.5,
+   "Eight digits would give exactly six windows. Every window would have to count."
+  ],
+  [
+   38,
+   "Then each new digit must replace the one that left. The same orders start repeating."
+  ],
+  [
+   46,
+   "So nine is best. We know the shortest lengths for up to six symbols."
+  ],
+  [
+   52,
+   "For seven symbols, six lengths remain possible. Which is the shortest that works?"
+  ]
+ ],
+ "other-10-problem": [
+  [
+   0,
+   "Imagine a strip of four stamps. Give each one a number so you can tell them apart."
+  ],
+  [
+   6,
+   "Fold along the joins until the stamps sit in a single stack."
+  ],
+  [
+   13,
+   "Look from the side. The first fold goes right, the next goes left, then right again."
+  ],
+  [
+   19,
+   "What if the middle two stamps swap places? The same neighbours must still be joined."
+  ],
+  [
+   25,
+   "Now two folds cross on the right. The paper would have to pass through itself."
+  ],
+  [
+   31,
+   "Of the 24 possible orders, just 16 work. Count each stack once, from top to bottom."
+  ],
+  [
+   39,
+   "Arrange the same four stamps in a square. Now they join in two directions."
+  ],
+  [
+   45,
+   "You can start at any corner and go either way round. That gives eight stacks."
+  ],
+  [
+   52,
+   "The counts grow quickly. Can we predict them for any strip or rectangular map?"
+  ]
+ ],
+ "other-11-problem": [
+  [
+   0,
+   "Pick points on a square grid. Three on the same straight line spoil your arrangement."
+  ],
+  [
+   6.5,
+   "Watch out for diagonals, too. Even a line that goes two across and one down counts."
+  ],
+  [
+   13,
+   "A row can hold at most two points. With five rows, that gives a ceiling of ten."
+  ],
+  [
+   20,
+   "To reach ten, we also need exactly two points in each column. Is that enough?"
+  ],
+  [
+   26,
+   "Look along the long diagonal. Three of the points still line up."
+  ],
+  [
+   32,
+   "Move these two gold points across their rows. Each column still has two points."
+  ],
+  [
+   37,
+   "Try every pair. This time, none of their lines hits a third point. Ten works!"
+  ],
+  [
+   45,
+   "On a chessboard we can even fit sixteen. Again, every row has two."
+  ],
+  [
+   52,
+   "For an n by n grid with n at least 2, can we always fit twice the side length?"
+  ]
+ ],
+ "other-12-problem": [
+  [
+   0,
+   "Count from 1 to 16. Which numbers can you make by multiplying a whole number by itself?"
+  ],
+  [
+   6,
+   "There are four squares. Each new border of tiles turns one square into the next."
+  ],
+  [
+   13,
+   "Now start at 1 and take equal jumps of 24. This is an arithmetic progression."
+  ],
+  [
+   19,
+   "Four of the first six terms are squares. Look at their side lengths."
+  ],
+  [
+   26,
+   "Compare longer lists. Counting by ones, we get six squares in 36 terms."
+  ],
+  [
+   32,
+   "Keep the length the same, but count by 24. Now ten numbers are squares."
+  ],
+  [
+   39,
+   "Each rise marks another square. Watch the gold staircase climb faster."
+  ],
+  [
+   46,
+   "Both examples stay below twice the square root of the list length. Other steps may differ."
+  ],
+  [
+   52,
+   "Rudin asked if one multiple of the square root works for every progression of N terms."
+  ]
+ ],
+ "other-12-solution": [
+  [
+   0,
+   "In 2026 a Lean proof settled the square-root bound. Here is one idea behind it."
+  ],
+  [
+   6.5,
+   "Pick the square terms at the two ends of this list. They add up to 170."
+  ],
+  [
+   11.5,
+   "Another pair makes the same total. That works because the spacing is constant."
+  ],
+  [
+   17,
+   "In a longer list, six pairs can even share a sum. Their square roots lie on one circle."
+  ],
+  [
+   25,
+   "The number of pairs grows quickly, but there are fewer than twice as many totals as terms."
+  ],
+  [
+   31,
+   "With enough squares, at least five pairs must share one total. That is the key to the proof."
+  ],
+  [
+   38,
+   "Kravatskiy used equations with fourth powers and the abc theorem to bound the reduced step."
+  ],
+  [
+   45,
+   "Counting the possible remainders of the square roots gives the final bound."
+  ],
+  [
+   52,
+   "The combined proof uses OpenAI’s abc result. The exact maximum is a separate question."
+  ]
+ ],
+ "other-13-problem": [
+  [
+   0,
+   "Take three sets of three numbers. Look at the numbers they share."
+  ],
+  [
+   6.5,
+   "Every pair shares just the number 1. That common part is called the core."
+  ],
+  [
+   13,
+   "Each set has two numbers of its own. These separate parts are the petals."
+  ],
+  [
+   19.5,
+   "Together they form a sunflower. Even three disjoint sets work. Their core is empty."
+  ],
+  [
+   26,
+   "How many sets can avoid a sunflower? Try choosing one letter from each pair."
+  ],
+  [
+   32.5,
+   "Here are eight sets. In these three, only two share the letter a. That spoils it."
+  ],
+  [
+   39,
+   "Any three distinct rows differ in some column. With two options, exactly two must agree there."
+  ],
+  [
+   45.5,
+   "Every extra pair doubles the count. We get 2ᵏ sets with no three-petal sunflower."
+  ],
+  [
+   52,
+   "For any fixed number of petals, can a constant raised to the set size force a sunflower?"
+  ]
+ ],
+ "other-13-solution": [
+  [
+   0,
+   "For triples, give every number a random colour. Use that colour wherever the number appears."
+  ],
+  [
+   6.5,
+   "Keep sets with every colour. For sets of size k, some colouring keeps at least a fraction e⁻ᵏ."
+  ],
+  [
+   13,
+   "Read each surviving set in colour order. Each becomes a word, one letter per colour."
+  ],
+  [
+   19.5,
+   "Equal entries give the core. Columns with all different entries give the separate petals."
+  ],
+  [
+   26,
+   "A repeat in just two rows spoils this sunflower. Test each column for these partial repeats."
+  ],
+  [
+   32.5,
+   "Now take three words with no sunflower. Choose three rows, allowing repeated choices."
+  ],
+  [
+   39,
+   "The tests leave only triples in which all three rows are copies of the same word."
+  ],
+  [
+   45.5,
+   "The hard step uses tensors to bound the number of words, even with unlimited letter choices."
+  ],
+  [
+   52,
+   "Undoing the colouring still gives a constant raised to k. The conjecture is true."
+  ]
+ ],
+ "other-14-problem": [
+  [
+   0,
+   "Take two sets of letters. Their union contains every letter that appears in either set."
+  ],
+  [
+   6.5,
+   "The letter b appears on both sides. In the union we write it only once."
+  ],
+  [
+   13,
+   "Keep these three sets and add the empty set. We now have a family of four sets."
+  ],
+  [
+   19.5,
+   "Take the union of any two. The result is already here. Our family is union-closed."
+  ],
+  [
+   26,
+   "How often does each letter appear? The letter b turns up in three of the four sets."
+  ],
+  [
+   33,
+   "Now take all eight subsets of three letters. This family is union-closed too."
+  ],
+  [
+   39,
+   "Pair each set missing a with the same set plus a. Exactly half contain a."
+  ],
+  [
+   45.5,
+   "The same pairing works for b and c. So half is the most we could guarantee."
+  ],
+  [
+   52,
+   "In every finite union-closed family containing a nonempty set, must some element reach half?"
+  ]
+ ],
+ "other-15-problem": [
+  [
+   0,
+   "Colour the dots red or blue. Can every marked pair contain both colours?"
+  ],
+  [
+   6.5,
+   "Two pairs are easy. If they share a red dot, the other two dots must both be blue."
+  ],
+  [
+   13,
+   "Join those two dots. Three pairs force a same-colour pair. We write m(2) = 3."
+  ],
+  [
+   19.5,
+   "For triples, try seven dots. Take the three sides, the three medians and the circle."
+  ],
+  [
+   26,
+   "Each marked line or circle holds three dots. Can we put both colours in every triple?"
+  ],
+  [
+   32.5,
+   "Fix one triple and another goes wrong. Could a different colouring work?"
+  ],
+  [
+   39,
+   "All 128 colourings fail. Seven triples suffice, and six can never force a failure."
+  ],
+  [
+   45.5,
+   "Call this minimum m(n) for sets of size n. For sets of four, the answer jumps to 23."
+  ],
+  [
+   52,
+   "For sets of five, 51 can force a failure. How few are needed for five and larger sizes?"
+  ]
+ ],
+ "other-16-problem": [
+  [
+   0,
+   "Start with two numbers, 1 and 2. Here are all four subsets, including the empty set."
+  ],
+  [
+   7,
+   "Choose some of the sets. The rule is that no chosen set can contain another one."
+  ],
+  [
+   13,
+   "You can choose the two sets in the middle together. A selection like this is an antichain."
+  ],
+  [
+   18,
+   "Choosing nothing counts. You can also choose any one of the four sets on its own."
+  ],
+  [
+   25,
+   "Add the one allowed pair. That makes six antichains, the second Dedekind number."
+  ],
+  [
+   33,
+   "With three numbers there are eight subsets. The gold dots show all twenty antichains."
+  ],
+  [
+   41,
+   "With nine numbers, even writing down the answer takes forty-two digits."
+  ],
+  [
+   46,
+   "With ten, there are 252 sets of size five. You can choose or skip each one freely."
+  ],
+  [
+   52,
+   "That alone gives two to the power 252 choices. How many are there when all sizes are allowed?"
+  ]
+ ],
+ "other-17-problem": [
+  [
+   0,
+   "Put five points in a ring. Join every pair, using red around the edge and blue inside."
+  ],
+  [
+   7.8,
+   "Look for a triangle with all three sides the same colour. Neither colour has one."
+  ],
+  [
+   14,
+   "Now take six points. Pick any one of them and look at its five connections."
+  ],
+  [
+   20.8,
+   "At least three must share a colour. Say they are red. Look at their three far ends."
+  ],
+  [
+   28,
+   "If even one edge between those ends is red, it completes a red triangle."
+  ],
+  [
+   33.5,
+   "Otherwise all three edges between them are blue, so they form a blue triangle."
+  ],
+  [
+   40.5,
+   "Six points always work. Five can fail. We write this as R(3, 3) = 6."
+  ],
+  [
+   46.5,
+   "Now ask for five points with all ten edges the same colour."
+  ],
+  [
+   52,
+   "The answer lies between 43 and 46. Which is it? How fast does the answer grow for larger groups?"
+  ]
+ ],
+ "other-18-problem": [
+  [
+   0,
+   "Colour the numbers from one to eight red or blue. Can you spot three equally spaced red numbers?"
+  ],
+  [
+   7.6,
+   "Here they are. From two to five we add three. From five to eight we add three again."
+  ],
+  [
+   13,
+   "Try a different colouring. Check every triple at gaps of one, two and three. All mix colours."
+  ],
+  [
+   22,
+   "Each dot now stands for a whole colouring. Remove those with a single-colour triple."
+  ],
+  [
+   27.5,
+   "Only six of the 256 choices survive. Can any of them stretch to nine numbers?"
+  ],
+  [
+   33.5,
+   "Put red at the end of each row. Every time, three equally spaced red numbers appear."
+  ],
+  [
+   38.5,
+   "Try blue instead. All six rows now contain a blue triple."
+  ],
+  [
+   43.5,
+   "Nine numbers force a triple. Longer patterns can require many more numbers."
+  ],
+  [
+   52,
+   "For seven terms we need at least 3704 numbers. What is the exact threshold?"
+  ]
+ ],
+ "other-19-problem": [
+  [
+   0,
+   "Start at the gold dot. Move one step at a time along the grid lines."
+  ],
+  [
+   7.5,
+   "Never visit a point twice. This red arrow leads to a point we already used."
+  ],
+  [
+   14,
+   "How many walks can you make? The first step has four possible directions."
+  ],
+  [
+   19,
+   "Going straight back is forbidden. That leaves three choices for the second step."
+  ],
+  [
+   24,
+   "The third step also has three choices. So there are 36 walks of three steps."
+  ],
+  [
+   29,
+   "A fourth step suggests 108 walks. But watch these eight paths close a square."
+  ],
+  [
+   34.5,
+   "Each lands back on its starting point. Take away those eight and 100 remain."
+  ],
+  [
+   40,
+   "Here are all 100. We count different directions separately, even when the shapes match."
+  ],
+  [
+   46,
+   "As walks get longer, more of the old path can get in the way."
+  ],
+  [
+   52,
+   "Can we find a formula for the count and predict how fast it grows?"
+  ]
+ ],
+ "other-20-problem": [
+  [
+   0,
+   "Build a staircase with six squares. The rows have lengths 3, 2 and 1."
+  ],
+  [
+   6.25,
+   "Each shape stands for a symmetry pattern. Combine the staircase with the purple shape."
+  ],
+  [
+   11.2,
+   "How many copies of the staircase occur in the product? That number is a Kronecker coefficient."
+  ],
+  [
+   17,
+   "Here we can count corners. Remove a square and keep the rows left aligned, longest first."
+  ],
+  [
+   23.5,
+   "The shapes on the right show every way to do it. There are three choices."
+  ],
+  [
+   29.5,
+   "For this product the rule skips the highest removable corner. Two choices remain."
+  ],
+  [
+   35,
+   "Put (5, 1) between copies of any six-box shape. Count its removable corners and take away one."
+  ],
+  [
+   41,
+   "The shape (4, 2) gives one copy. The rectangle has just one corner, so it gives zero."
+  ],
+  [
+   48,
+   "This trick works because the middle shape has only one square below the first row."
+  ],
+  [
+   53.6,
+   "Can we find objects to count directly, whatever three shapes of equal size we choose?"
+  ]
+ ]
+}

@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=c8d2dfba284f">
+<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
 <script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
 <script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=218dbed84777" defer></script>
+<script src="/assets/problems.js?v=0c9279fb45bb" defer></script>
 <script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
-<script src="/assets/welcome.js?v=94ade2788fc4" defer></script>
-<script src="/assets/workspace.js?v=11bf35d1e678" defer></script>
+<script src="/assets/welcome.js?v=d36ca6d3a809" defer></script>
+<script src="/assets/workspace.js?v=249703213c54" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,11 +38,11 @@
 <a href="/problems/">All problems</a>
 <h1>OPAC-029 · Swap dinv and area: the shuffle theorem’s symmetry</h1>
 <p>Open · Lean 4 — No project listed · Partial results</p>
-<p>Posed by Maria Gillespie (2020)</p>
+<p>Posed by · Maria Gillespie (2020)</p>
 <p>Historical attribution or date awaits confirmation.</p>
 <p>A December 2026 preprint exchanges area and dinv on Dyck paths. The full problem asks for a bijection on word parking functions that also preserves the labels and their multiplicities.</p>
 <p>Catalogue review · 2026-12-16</p>
-<h2>Question</h2>
+<h2 id="question">Question</h2>
 <p>$\mathcal{WP}_n$ is the set of word parking functions $\sigma=(D,w)$: $D$ is a Dyck path from $(0,0)$ to $(n,n)$, and $w$ places a positive integer label in the cell to the right of each north step, increasing from bottom to top in each column.</p>
 <p>Let $a_i$ be the number of full cells between $D$ and the diagonal in row $i$ and $l_i$ the label in row $i$. Then $\operatorname{area}(\sigma)=\sum_i a_i$ and $\operatorname{dinv}(\sigma)=\#\{i&lt;j: a_i=a_j,\ l_i&lt;l_j\}+\#\{i&lt;j: a_i=a_j+1,\ l_i&gt;l_j\}$.</p>
 <p>$Z^\sigma=\prod_i z_i^{m_i(\sigma)}$, where $m_i(\sigma)$ is the number of labels equal to $i$.</p>
@@ -50,6 +50,7 @@
 <p>Problem. Find a bijection $\Phi:\mathcal{WP}_n\to\mathcal{WP}_n$ with $$\operatorname{area}(\Phi(\sigma))=\operatorname{dinv}(\sigma),\qquad \operatorname{dinv}(\Phi(\sigma))=\operatorname{area}(\sigma)$$ (and $Z^{\Phi(\sigma)}=Z^\sigma$, so that it explains the $q,t$-symmetry of the right-hand side monomial by monomial). Even the case of ordinary parking functions, which gives the symmetry of $C_n(q,t)$ for labels $1,\dots,n$, is open.</p>
 <h2>References and resources</h2>
 <p><a href="https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/">M. M. Gillespie, Two q,t-symmetry problems in symmetric function theory, Open Problems in Algebraic Combinatorics (blog), 12 January 2020. https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/</a></p>
+<h2 id="video">Films</h2>
 <p><a href="/problems/videos/opac-029-problem.mp4">Problem video</a></p>
 </article></main>
 </div>

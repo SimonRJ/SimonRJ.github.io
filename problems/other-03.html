@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=c8d2dfba284f">
+<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
 <script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
 <script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=218dbed84777" defer></script>
+<script src="/assets/problems.js?v=0c9279fb45bb" defer></script>
 <script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
-<script src="/assets/welcome.js?v=94ade2788fc4" defer></script>
-<script src="/assets/workspace.js?v=11bf35d1e678" defer></script>
+<script src="/assets/welcome.js?v=d36ca6d3a809" defer></script>
+<script src="/assets/workspace.js?v=249703213c54" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,10 +38,10 @@
 <a href="/problems/">All problems</a>
 <h1>Other-03 · How negative, or how zero, can a row of the character table be?</h1>
 <p>Partial · Lean 4 — No project listed · Partial results</p>
-<p>Posed by Sam Hopkins (2026)</p>
+<p>Posed by · Sam Hopkins (2026)</p>
 <p>The zero half is answered by known results: a row indexed by a 4-core vanishes on every class with a part divisible by 4, which is almost every class, and every n has a 4-core, so the largest share of zeros in a row tends to 100%. The negative half is open: Simon Watts’s OPAC-038 preprint gives rows that are about 56% negative for every large n, no upper bound below 100% is known, for every n up to 44 the sign row has the most negative entries, and at n = 112 a hook row is already 50.05% negative (exact computations for this site).</p>
 <p>Catalogue review · 2026-12-20</p>
-<h2>Question</h2>
+<h2 id="question">Question</h2>
 <p>The character table of $\mathfrak S_n$ has one row for each irreducible character $\chi^\lambda$ ($\lambda\vdash n$) and one column for each conjugacy class, that is each cycle type $\mu\vdash n$. It is a $p(n)\times p(n)$ table of integers, and each class counts once, whatever its size.</p>
 <p>For $\lambda\vdash n$ put $N_-(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)\lt0\}$ and $N_0(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)=0\}$, and $$M_-(n)=\max_{\lambda\vdash n}\frac{N_-(\lambda)}{p(n)},\qquad M_0(n)=\max_{\lambda\vdash n}\frac{N_0(\lambda)}{p(n)}.$$</p>
 <p>The sign row has $N_-(1^n)=\tfrac12\bigl(p(n)-q(n)\bigr)$, where $q(n)$ counts partitions into distinct odd parts, so it is about half negative. The trivial row $(n)$ is $1$ everywhere: no negatives and no zeros.</p>
@@ -54,6 +54,10 @@
 <h2>References and resources</h2>
 <p><a href="https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries">S. Hopkins, comment on MathOverflow question 420865, “Row of the character table of symmetric group with most negative entries”, 16 December 2026. https://mathoverflow.net/questions/420865</a></p>
 <p><a href="https://doi.org/10.5281/zenodo.25224583">Best known lower bound: about 56% negative</a> · Simon Watts · OPAC-038 Zenodo preprint · Theorem A</p>
+<p><a href="https://doi.org/10.5281/zenodo.23100887">Hook rows that beat the sign row from n = 112 (Watts, Zenodo preprint)</a></p>
+<p><a href="https://doi.org/10.4153/S0008439522000443">Zeros in rows indexed by cores (McSpirit and Ono)</a></p>
+<p><a href="https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other/other-03">Exact counts for n ≤ 44 and the program</a></p>
+<h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-03-problem.mp4">Problem video</a></p>
 </article></main>
 </div>

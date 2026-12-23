@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-08 · The lonely runner conjecture · Combinatorics Library</title>
+<meta name="description" content="Partial · Diophantine approximation. All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of…">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-08.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-08 · The lonely runner conjecture · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/other-08.html">
+<meta property="og:description" content="Partial · Diophantine approximation. All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-08 · The lonely runner conjecture · Combinatorics Library", "url": "https://simonrj.github.io/problems/other-08.html", "description": "Partial · Diophantine approximation. All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
+<script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=0c9279fb45bb" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=d36ca6d3a809" defer></script>
+<script src="/assets/workspace.js?v=249703213c54" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>Other-08 · The lonely runner conjecture</h1>
+<p>Partial · Lean 4 — External files · Partial results</p>
+<p>Posed by · Jörg Wills (1967)</p>
+<p>All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of runners.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>Let $k\ge 2$ runners start together on a circular track of circumference $1$ at pairwise distinct constant speeds $v_1,\ldots,v_k$. At time $t$, runner $i$ is at $tv_i$ modulo $1$.</p>
+<p>Write $\lVert u\rVert=\min_{m\in\mathbb Z}|u-m|$. The shorter distance around the track between runners $i$ and $j$ is $\lVert t(v_i-v_j)\rVert$.</p>
+<p>For each runner $i$, is there a time $t_i\gt0$ such that $$\lVert t_i(v_i-v_j)\rVert\ge\frac1k\qquad\text{for every }j\ne i\,?$$ Different runners may have different lonely times.</p>
+<p>With speeds $1,2,3$ and $t=1/3$, the runners are at $1/3$, $2/3$ and $0$. All three are lonely at this instant.</p>
+<p>Allikvere’s revised 2026 preprint treats $14$ and $15$ runners by computer-assisted arguments, building on results for smaller groups.</p>
+<p>Later, unrefereed reports by Allikvere and Toner claim the sixteen-runner case and a deduction of the seventeen-runner case from it, respectively. The latter depends on the former.</p>
+<p>In the equivalent integer-speed problem, fix one runner at the origin and let $m=k-1$ others move. Dumitru and Nacu, and separately Peng, report that sufficiently large $m$ works when the $m$ distinct positive integer speeds are at most $(2+\varepsilon)m$ for some absolute $\varepsilon\gt0$.</p>
+<p>The linked Lean record concerns the bounded-speed result only. Arbitrary starting positions give a different problem.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1006/jctb.1997.1770">W. Bienia, L. Goddyn, P. Gvozdjak, A. Sebő and M. Tarsi, Flows, View Obstructions, and the Lonely Runner, Journal of Combinatorial Theory, Series B 72 (1998), 1–9.</a></p>
+<p><a href="https://arxiv.org/abs/2609.02604v2">Fourteen and fifteen lonely runners</a> · Jaan Allikvere · arXiv:2609.02604v2 · computer-assisted proof</p>
+<p><a href="https://hexagonmath.org/2612.01658v1">Dumitru and Nacu on bounded integer speeds</a></p>
+<p><a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&amp;version=1">Formalisation of the bounded-speed result</a></p>
+<p><a href="https://arxiv.org/html/2612.20846v1">Peng’s reflection method for bounded speeds</a></p>
+<p><a href="https://doi.org/10.1007/BF01298332">Wills’s original approximation paper</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.23304361">Allikvere · sixteen runners, unrefereed</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.23552885">Toner · seventeen runners assuming sixteen, unrefereed</a></p>
+<p><a href="https://github.com/munimtechnologies/lonely-runner-16">Literature correction on the two deposits</a></p>
+<p><a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&amp;version=1">Supplementary Lean files</a> · A bounded-speed result only. The general conjecture remains open.</p>
+<h2 id="video">Films</h2>
+<p><a href="/problems/videos/other-08-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Three runners start together on a circular track. They run 1, 2 and 4 laps per minute.</p><p>0:08 · Pick the fastest runner. Mark a third of a lap on either side of her.</p><p>0:15 · At 10 seconds the nearest runner is exactly a third of a lap away. She is lonely.</p><p>0:21 · Keep going. Now watch the orange runner who runs two laps per minute.</p><p>0:27 · At 20 seconds the other two meet. Orange is a third of a lap from both.</p><p>0:32 · One runner left. Can the slowest runner get far enough away too?</p><p>0:38 · Yes. At 30 seconds both faster runners are half a lap away.</p><p>0:46 · Each had a lonely moment. They did not need to be lonely together.</p><p>0:52 · For k runners with distinct constant speeds, will each get a gap of at least 1/k of a lap?</p></details>
+</article></main>
+</div>
+</body></html>

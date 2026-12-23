@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-11 · The no-three-in-line problem · Combinatorics Library</title>
+<meta name="description" content="Partial · Discrete geometry. Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 74 and for 76, 78 and 80. The maximum for arbitrary n remains…">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-11.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-11 · The no-three-in-line problem · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/other-11.html">
+<meta property="og:description" content="Partial · Discrete geometry. Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 74 and for 76, 78 and 80. The maximum for arbitrary n remains…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-11 · The no-three-in-line problem · Combinatorics Library", "url": "https://simonrj.github.io/problems/other-11.html", "description": "Partial · Discrete geometry. Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 74 and for 76, 78 and 80. The maximum for arbitrary n remains…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
+<script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=0c9279fb45bb" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=d36ca6d3a809" defer></script>
+<script src="/assets/workspace.js?v=249703213c54" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>Other-11 · The no-three-in-line problem</h1>
+<p>Partial · Lean 4 — No project listed · Partial results</p>
+<p>Early work · Henry Ernest Dudeney (1917)</p>
+<p>Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 74 and for 76, 78 and 80. The maximum for arbitrary n remains unknown.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>Use the grid of $n^2$ points $G_n=\{1,\ldots,n\}^2$. Three distinct points are collinear if one straight line passes through all three. This includes lines of any slope.</p>
+<p>Let $D(n)$ be the largest size of a subset of $G_n$ containing no collinear triple.</p>
+<p>Determine $D(n)$ for arbitrary $n\ge2$. Can one always choose $2n$ points? If equality eventually fails, how large is $D(n)$ compared with $n$?</p>
+<p>Each row holds at most two chosen points, so $D(n)\le2n$. Equality forces exactly two in every row and every column. For $n=3$, leaving out the main diagonal gives six valid points.</p>
+<p>Prellberg’s February 2026 preprint gives constructions for $2\le n\le60$. By 14 December, Flammenkamp’s database included examples through $74$ and for $76,78,80$. Harrison Green found the configuration for $n=80$.</p>
+<p>A December 2026 preprint by Prellberg reports the computer-assisted lower bound $D(n)\ge (1.5050371-o(1))n$. Here the error in the coefficient tends to zero as $n$ grows.</p>
+<p>The grid has $n$ points along each side. Counting the corners of $n\times n$ unit squares instead would give $n+1$ points per side.</p>
+<h2>References and resources</h2>
+<p><a href="https://www.gutenberg.org/files/16713/16713-h/16713-h.htm">H. E. Dudeney, Amusements in Mathematics, Thomas Nelson and Sons (1917), puzzle 317, A Puzzle with Pawns.</a></p>
+<p><a href="https://arxiv.org/abs/2602.07751">Constraint Satisfaction Programming for the No-three-in-line Problem</a> · Thomas Prellberg · February 2026 preprint · explicit constructions</p>
+<p><a href="https://arxiv.org/abs/2612.12629v1">A discrete wavefront construction · December 2026 preprint</a></p>
+<p><a href="https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html">Flammenkamp’s database of configurations · updated 14 December 2026</a></p>
+<h2 id="video">Films</h2>
+<p><a href="/problems/videos/other-11-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Pick points on a square grid. Three on the same straight line spoil your arrangement.</p><p>0:06 · Watch out for diagonals, too. Even a line that goes two across and one down counts.</p><p>0:13 · A row can hold at most two points. With five rows, that gives a ceiling of ten.</p><p>0:20 · To reach ten, we also need exactly two points in each column. Is that enough?</p><p>0:26 · Look along the long diagonal. Three of the points still line up.</p><p>0:32 · Move these two gold points across their rows. Each column still has two points.</p><p>0:37 · Try every pair. This time, none of their lines hits a third point. Ten works!</p><p>0:45 · On a chessboard we can even fit sixteen. Again, every row has two.</p><p>0:52 · For an n by n grid with n at least 2, can we always fit twice the side length?</p></details>
+</article></main>
+</div>
+</body></html>

@@ -19,31 +19,45 @@ def render_record(p):
     h = p['history']
     out = [link('/problems/', 'All problems'), f'<h1>{esc(p["id"])} · {esc(p["title"])}</h1>',
            f'<p>{esc(p["label"])} · Lean 4 — {esc(p["leanLabel"])} · {esc(p["publication"]["label"])}</p>',
-           f'<p>Posed by {esc(h["posed_by"])} ({h["posed_year"]})</p>']
+           f'<p>{esc(h.get("origin_label") or "Posed by")} · {esc(h["posed_by"])} ({h["posed_year"]})</p>']
     if h['solved_by']:
-        out.append(f'<p>Result by {esc(h["solved_by"])} ({h["solved_year"]})</p>')
+        label = {'Proposed':'Proof proposed by', 'Announced':'Announced by'}.get(p['label'],'Result by')
+        out.append(f'<p>{label} {esc(h["solved_by"])} ({h["solved_year"]})</p>')
     if not h['checked']:
         out.append('<p>Historical attribution or date awaits confirmation.</p>')
+    if p.get('relatedFilm'):
+        alt=p['relatedFilm']
+        out.append('<p>Same question, another film · '+link(alt['href']+'#video',alt['id']+' · '+alt['text'])+'</p>')
     out += [f'<p>{esc(p["explain"])}</p>', f'<p>Catalogue review · {p["reviewed"]}</p>']
-    for title, section in [('Question',p['statement']),('Result',p['statement'].get('solution'))]:
+    result = {'Proposed':'Proposed answer', 'Announced':'Announced answer'}.get(p['label'],'Result')
+    for title, section in [('Question',p['statement']),(result,p['statement'].get('solution'))]:
         if section:
             f = section['formal']
-            out.append('<h2>'+title+'</h2>')
+            out.append('<h2'+(' id="question"' if title=='Question' else '')+'>'+title+'</h2>')
             for text in [*f.get('definitions', []), f['statement'], *f.get('known', []), f.get('caveat','')]:
                 if text:
                     out.append('<p>'+esc(text)+'</p>')
             if not f['checked']:
                 out.append('<p>Statement awaits confirmation against the original source.</p>')
+            if f.get('sourceURL'):
+                out.append('<p>'+link(f['sourceURL'],f['source'])+'</p>')
     out += ['<h2>References and resources</h2>']
     for ref in [p['cite']['original'],*p['cite']['solutions']]:
         out.append('<p>'+link(ref['url'],ref['text'])+('' if ref['checked'] else ' (unconfirmed)')+'</p>')
     for s in p['slots']:
         if s['href']:
             out.append('<p>'+link(s['href'],s['title'])+' · '+esc(s['meta'])+'</p>')
+            for ref in s.get('also', []):
+                out.append('<p>'+link(ref['href'],ref['title'])+'</p>')
     if p['leanSupplement']:
-        out.append('<p>'+link(p['leanSupplement'],'Supplementary Lean files')+'</p>')
+        scope=p['publication'].get('leanScope','External files outside the library’s build checks.')
+        out.append('<p>'+link(p['leanSupplement'],'Supplementary Lean files')+' · '+esc(scope)+'</p>')
+    out.append('<h2 id="video">Films</h2>')
     for kind, video in p['videos'].items():
         out.append('<p>'+link(video['src'], kind.title()+' video')+'</p>')
+        if video.get('captions'):
+            out.append('<details><summary>Read the captions</summary>'+''.join(
+                '<p>0:%02d · %s</p>' % (int(t),esc(line)) for t,line in video['captions'])+'</details>')
     return '\n'.join(out)
 
 
@@ -99,12 +113,14 @@ def build(problems):
 </div>
 </body></html>
 ''',encoding='utf-8')
-    desc = 'Explore open problems, solutions and Lean 4 formalisations in algebraic combinatorics, with original sources, short films and interactive papers.'
-    listing = ''.join('<li>'+link(p['page'],p['id']+' · '+p['title'])+' — '+esc(p['label'])+'</li>\n' for p in problems)
-    write('/','home','OPAC and Stanley problems · '+NAME,desc,
-          '<h1>Combinatorics Library</h1><p>'+desc+'</p><p>'+link('/problems/',f'Browse all {len(problems)} problems')+'</p><h2>OPAC, Stanley and other problems</h2><ul>'+listing+'</ul>')
+    desc = 'Explore open problems, solutions and Lean 4 formalisations in combinatorics, with original sources, short films and interactive papers.'
+    listing = ''.join('<li>'+link(p['page'],p['id']+' · '+p['title'])+' — '+esc(p['label'])+
+                      (' (also '+esc(p['crossListOf'])+')' if p.get('crossListOf') else '')+'</li>\n' for p in problems)
+    total = sum(not p.get('crossListOf') for p in problems)
+    write('/','home','OPAC, Stanley and other problems · '+NAME,desc,
+          '<h1>Combinatorics Library</h1><p>'+desc+'</p><p>'+link('/problems/',f'Browse all {total} problems')+'</p><h2>OPAC, Stanley and other problems</h2><ul>'+listing+'</ul>')
     write('/problems/','problems','Problem catalogue · '+NAME,
-          'Search the OPAC and Stanley collections by topic, contributor, mathematical status, publication and Lean coverage.',
+          'Search OPAC, Stanley and other combinatorics problems by topic, contributor, mathematical status, publication and Lean coverage.',
           '<h1>Problem catalogue</h1><ul>'+listing+'</ul>')
     for p in problems:
         paths.append(p['page'])

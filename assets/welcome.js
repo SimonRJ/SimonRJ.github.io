@@ -27,7 +27,8 @@
     o.observe(node);
     (window.__wObs = window.__wObs || []).push(o);
   }
-  function count(f) { return P.filter(f).length; }
+  const uniqueProblems=P.filter(p=>!p.crossListOf);
+  function count(f) { return uniqueProblems.filter(f).length; }
   function slot(p, k) { return (p.slots || []).filter(function (s) { return s.kind === k && s.href; })[0]; }
 
   // ---------- 1. hero ----------
@@ -38,9 +39,9 @@
     const explained=count(p=>slot(p,'explained'));
     const hero=el('section',{class:'library-hero'},[
       el('div',{class:'intro-copy'},[
-        el('p',{class:'overline',text:'Algebraic combinatorics'}),
+        el('p',{class:'overline',text:'Combinatorics'}),
         el('h1',{html:'Problems<br><em>and proofs</em>'}),
-        el('p',{class:'summary',text:'Explore questions from OPAC, Richard Stanley’s list and related work. See what remains open, read the original sources and inspect formal proofs in Lean 4.'}),
+        el('p',{class:'summary',text:'Explore OPAC, Richard Stanley’s list and other problems in combinatorics. Watch one-minute films, read the original sources and inspect formal proofs in Lean 4.'}),
         el('div',{class:'actions'},[
           el('a',{class:'action',href:'/problems/',html:'Browse problems <span aria-hidden="true">→</span>'}),
           el('a',{class:'action outline',href:'/lean/',text:'Explore Lean projects'})
@@ -48,12 +49,12 @@
       ]), window.youngLattice()
     ]);
     const stats=el('div',{class:'library-stats'},[
-      [P.length,'Problems','/problems/'],[solved,'Solved or disproved','/problems/?status=resolved'],
+      [uniqueProblems.length,'Problems','/problems/'],[solved,'Solved or disproved','/problems/?status=resolved'],
       [projects.length,'Lean projects','/lean/'],[videos,'Short films','/problems/?resource=films'],
       [explained,'Explained papers','/problems/?resource=explained']
     ].map(([number,label,href])=>el('a',{href},[el('strong',{text:String(number)}),el('span',{text:label})])));
     const collections=el('section',{class:'collections'},[el('h2',{text:'Collections'})]);
-    for(const [set,title,desc] of [['opac','OPAC','Open Problems in Algebraic Combinatorics'],['stanley','Stanley’s list','Positivity problems and conjectures'],['other','Other problems','Origami and character tables']]){
+    for(const [set,title,desc] of [['opac','OPAC','Open Problems in Algebraic Combinatorics'],['stanley','Stanley’s list','Positivity problems and conjectures'],['other','Other problems','Ramsey theory, set systems, folding and more']]){
       const items=P.filter(p=>p.set===set);
       collections.append(el('a',{class:'collection',href:'/problems/?set='+set},[
         el('div',{},[el('h3',{text:title}),el('p',{text:desc})]),
@@ -65,7 +66,7 @@
     ]);
     const dates=[...new Set(P.map(p=>p.reviewed))].sort().reverse();
     for(const date of dates.slice(0,3)){
-      const batch=P.filter(p=>p.reviewed===date);
+      const batch=uniqueProblems.filter(p=>p.reviewed===date);
       recent.append(el('div',{class:'entry'},[
         el('time',{dateTime:date,text:pretty(date)}),
         el('div',{},[el('a',{href:batch[0].page,text:batch[0].title}),
@@ -107,7 +108,7 @@
     var sets = [
       ['opac', 'OPAC', 'Open Problems in Algebraic Combinatorics', 'A list of open problems posted on the OPAC blog, each proposed by a working mathematician. They cover partitions, symmetric functions, posets, chip-firing, quivers and more.', 'opac-006'],
       ['stanley', 'Stanley', 'From Richard Stanley’s list', 'Problems from Richard Stanley’s famous list of positivity problems and conjectures in algebraic combinatorics. Several have since been solved, and some turned out to be false.', 'stanley-22'],
-      ['other', 'Other problems', 'Added over time', 'More problems: two about Miura-ori, a way of folding paper used in solar panels and maps, and two about how negative a row of numbers in a character table can be.', 'other-01']
+      ['other', 'Other problems', 'Across combinatorics', 'From folding maps to colouring graphs, explore extremal questions and counting problems. Other-20 revisits Stanley-10 with a different film. The library counts the question once.', 'other-17']
     ];
     var g = el('div', { class: 'w-sets' });
     sets.forEach(function (s) {
@@ -394,7 +395,7 @@
       start('#stanley-22', 'A surprise answer', 'Stanley-22: a 12-vertex graph that answers a ' + yrs + ' with a surprise, and a Lean proof you can watch.'),
       start('#opac-006', 'A game with chips', 'OPAC-006: fire chips on a number line and they always end up sorted.'),
       start('#other-01', 'Folding paper', 'Other-01: how many flips can it take to turn one Miura-ori fold into another?'),
-      start('#problems', 'Everything', 'The full list of all ' + P.length + ' problems.')
+      start('#problems', 'Everything', 'The full list of all ' + uniqueProblems.length + ' problems.')
     ])]);
   }
   function start(href, t, d) { return el('a', { class: 'w-start', href: href }, [el('b', { text: t }), el('span', { text: d })]); }

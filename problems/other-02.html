@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=c8d2dfba284f">
+<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
 <script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
 <script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=218dbed84777" defer></script>
+<script src="/assets/problems.js?v=0c9279fb45bb" defer></script>
 <script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
-<script src="/assets/welcome.js?v=94ade2788fc4" defer></script>
-<script src="/assets/workspace.js?v=11bf35d1e678" defer></script>
+<script src="/assets/welcome.js?v=d36ca6d3a809" defer></script>
+<script src="/assets/workspace.js?v=249703213c54" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,11 +38,11 @@
 <a href="/problems/">All problems</a>
 <h1>Other-02 · How many Miura-ori patterns allow exactly 8 flips?</h1>
 <p>Solved · Lean 4 — Conditional · Preprint</p>
-<p>Posed by Chakshu Gupta (2026)</p>
+<p>Posed by · Chakshu Gupta (2026)</p>
 <p>Result by Simon Watts (2026)</p>
 <p>Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. A Lean 4 check in this project verifies the paper’s argument, taking Gupta’s results and two computed tables as stated hypotheses.</p>
 <p>Catalogue review · 2026-12-19</p>
-<h2>Question</h2>
+<h2 id="question">Question</h2>
 <p>Vertices of the $m\times n$ Miura-ori flip graph are integer height functions on the $m\times n$ grid (neighbours differ by exactly 1), up to a constant. The degree of a vertex is its number of strict local extrema (peaks and dips).</p>
 <p>$E_d(m,n)$ is the number of vertices of degree $d$, and $N_{(a,b)}(m,n)$ counts those with $a$ minima and $b$ maxima, so $E_d=\sum_{a+b=d,\,1\le a\le b}(2-\delta_{ab})N_{(a,b)}$.</p>
 <p>Gupta proved that on $m,n\ge\max(d-1,2)$, $E_d$ agrees with a symmetric polynomial $p_d(m,n)$ of degree $d-2$ in each variable, and splits $N_{(a,b)}=2f_{(a,b)}(n)+2f_{(a,b)}(m)+R_{(a,b)}(m,n)$ with single-side terms $f$ and a nonnegative remainder $R_{(a,b)}$.</p>
@@ -55,8 +55,11 @@
 <p><a href="https://arxiv.org/abs/2607.05567">C. Gupta, One construction for the Miura-ori flip-graph degree sequence, preprint (2026). arXiv:2607.05567.</a></p>
 <p><a href="https://doi.org/10.5281/zenodo.22073084">S. Watts, The degree-eight case of the Miura-ori flip-graph degree bound, preprint, Zenodo (2026). doi:10.5281/zenodo.22073084.</a></p>
 <p><a href="/lean/#other-02">Theorem 1.1 in Lean 4, from stated inputs</a> · 5 Lean files · Conditional</p>
+<p><a href="https://github.com/SimonRJ/lean-proofs/tree/main/other-02">Source on GitHub</a></p>
 <p><a href="https://doi.org/10.5281/zenodo.22073084">The degree-eight case of the Miura-ori flip-graph degree bound</a> · Simon Watts · Zenodo preprint · 8 pages</p>
+<p><a href="https://arxiv.org/abs/2607.05567">Gupta’s paper that posed it (arXiv)</a></p>
 <p><a href="/read/other-02.html">Watts’s paper, explained</a> · Every sentence, formula and proof step in plain words, with interactive pictures and animations</p>
+<h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-02-problem.mp4">Problem video</a></p>
 <p><a href="/problems/videos/other-02-solution.mp4">Solution video</a></p>
 </article></main>

@@ -40,7 +40,7 @@ def page_text(problem):
         m = re.search(pattern, text, re.S)
         return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
 
-    return grab(r"<h1>(.*?)</h1>"), grab(r'<p class="question">(.*?)</p>')
+    return grab(r"<h1>(.*?)</h1>").removeprefix(problem + " · "), grab(r'<p class="question">(.*?)</p>')
 
 
 def nice_date(iso):
@@ -74,8 +74,11 @@ def card(row, project):
     headline, question = page_text(pid)
     collection = "OPAC" if pid.startswith("OPAC") else "Stanley’s list" if pid.startswith("Stanley") else "Other problems"
     lines = [GENERATED, "", f"# {pid} · {headline or row['Guide title']}", ""]
-    lines.append(f"*{row['Guide title']}* · {collection} · {row['Subject']}")
+    lines.append(f"{collection} · {row['Subject']}")
     lines.append("")
+    if row.get("Related listing"):
+        peer = row["Related listing"]
+        lines += [f"The same question has a different film at [{peer}]({SITE}/problems/{peer.lower()}.html#video).", ""]
     if question:
         lines += [f"> {question}", ""]
 
@@ -85,7 +88,7 @@ def card(row, project):
     ] if x)
     facts = [
         ("Mathematical status", f"{row['Mathematical status']} (reviewed {nice_date(row['Review date'])})"),
-        ("Year posed (earliest)", row.get("Year posed (earliest)", "")),
+        (row.get("Origin label") or "Year posed (earliest)", row.get("Year posed (earliest)", "")),
         ("Year solved/disproved", solved_years),
         ("Lean 4 in this project", row["Lean 4 status in this project"]),
         ("Introduction", " · ".join(x for x in [link("Problem page", row["Introduction"]),
@@ -97,13 +100,19 @@ def card(row, project):
     if row["Preprint DOI"]:
         facts.append(("Preprint", link(f"doi:{row['Preprint DOI']}", f"https://doi.org/{row['Preprint DOI']}")))
     if row["Proof repository"]:
-        facts.append(("Proof repository", link(row["Proof repository"].replace("https://", ""),
+        facts.append(("External files" if row.get("Scope") else "Proof repository", link(row["Proof repository"].replace("https://", ""),
                                                row["Proof repository"])))
+    if row.get("Solution film"):
+        facts.append(("Solution film", link("Watch the solution", row["Solution film"])))
     if row["Narrated lecture"]:
         facts.append(("Narrated lecture", link("Lecture", row["Narrated lecture"])))
     lines += ["| | |", "| --- | --- |"] + [f"| {k} | {v} |" for k, v in facts if v] + [""]
 
     lines += ["## Status", "", row["Status explanation"], ""]
+    if row.get("Scope"):
+        lines += [row["Scope"], ""]
+    if row.get("Origin label") and row.get("Dating notes"):
+        lines += [row["Dating notes"], ""]
     sources = [s.strip() for s in row["Status sources"].split("|") if s.strip()]
     if sources:
         lines += ["Sources: " + " · ".join(link(source_label(s), s) for s in sources), ""]
@@ -138,8 +147,28 @@ def card(row, project):
 def main():
     rows = list(csv.DictReader((ROOT / "problems" / "register.csv").open(encoding="utf-8")))
     projects = json.loads((RESEARCH / "tools" / "projects.json").read_text(encoding="utf-8"))
-
+    data = ROOT / "problems"
+    materials = json.loads((data / "materials.json").read_text(encoding="utf-8"))
+    publication = json.loads((data / "publication.json").read_text(encoding="utf-8"))
+    history = json.loads((data / "history.json").read_text(encoding="utf-8"))
+    captions = json.loads((data / "film-captions.json").read_text(encoding="utf-8"))
+    listings = rows.copy()
     for row in rows:
+        pid = row["Problem"]
+        row["Scope"] = publication[pid].get("leanScope")
+        row["Origin label"] = history[pid].get("origin_label")
+        if row["Origin label"] == "Recorded by":
+            row["Origin label"] = "Year recorded"
+        if pid.lower() + "-solution" in captions:
+            row["Solution film"] = row["Film"].replace("-problem.mp4","-solution.mp4")
+        alt = materials.get(pid, {}).get("alternate")
+        if alt:
+            key = alt["id"]
+            row["Related listing"] = key
+            listings.append({**row, "Problem": key, "Related listing": pid, "Guide title": alt["title"],
+                             "Introduction": f"{SITE}/problems/{key.lower()}.html",
+                             "Film": f"{SITE}/problems/videos/{key.lower()}-problem.mp4", "Solution film": ""})
+    for row in listings:
         folder = folder_of(row["Problem"])
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "README.md").write_text(card(row, projects.get(row["Problem"])), encoding="utf-8")
@@ -147,7 +176,7 @@ def main():
     def table(prefix):
         out = ["| Problem | Question | Subject | Status | Lean 4 | Work |",
                "| --- | --- | --- | --- | --- | --- |"]
-        for row in rows:
+        for row in listings:
             pid = row["Problem"]
             if not pid.startswith(prefix):
                 continue
@@ -156,8 +185,16 @@ def main():
             work = ""
             if (folder_of(pid) / "project").is_dir():
                 work = "Project files"
+            elif projects.get(pid, {}).get('repository'):
+                work = link("Lean repository", projects[pid]["repository"])
             elif pid in projects:
                 work = "Repository placeholder"
+            elif pid == "Other-03":
+                work = link("Exact counts for n ≤ 44", rel + "/")
+            elif pid == "Other-04":
+                work = link("Checks", rel + "/")
+            elif pid.startswith("Other"):
+                work = link("Film", row["Film"])
             out.append(f"| [{pid}]({rel}/) | {headline or row['Guide title']} | {row['Subject']} | "
                        f"{row['Mathematical status']} | {row['Lean 4 status in this project']} | {work} |")
         return out
@@ -168,12 +205,13 @@ def main():
     with_files = [r["Problem"] for r in rows if (folder_of(r["Problem"]) / "project").is_dir()]
 
     index = [GENERATED, "", "# Research folders", "",
-             f"This folder has one working folder for every problem on the site: "
+             f"The site covers {len(rows)} distinct problems in {len(listings)} listings. These include "
              f"{sum(r['Problem'].startswith('OPAC') for r in rows)} from "
              "[Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and "
              f"{sum(r['Problem'].startswith('Stanley') for r in rows)} from "
              "[Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus "
              f"{sum(r['Problem'].startswith('Other') for r in rows)} other problems. "
+             "Other-20 and Stanley-10 share one question and offer different films. "
              f"Each problem has its own page on the [website]({SITE}/). "
              "These folders hold the working material behind them.", "",
              f"**Mathematical status:** {summary} (from [`problems/register.csv`](../problems/register.csv)).", "",
@@ -202,18 +240,18 @@ def main():
              "(`README.md` or `START-HERE.md`) and, for new work, use `notes/` for the written argument, "
              "`lean/` for the Lean 4 project, `scripts/` for computations and `logs/` for their outputs.", "",
              "Projects mirrored from a release repository (OPAC-038 and Stanley-22) are copied "
-             "unchanged, so their `SHA256SUMS` files still verify. Every Lean project now lives in "
-             "[SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs), one folder per problem; the Zenodo "
+             "unchanged, so their `SHA256SUMS` files still verify. The hosted Lean projects live in "
+             "[SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs), one folder per problem. The Zenodo "
              "record remains the citable release of OPAC-038.", "",
              "## Status labels", "",
              "The mathematical status and the Lean column come from the register and describe the question as "
              "phrased on each page. A proposed or announced proof is labelled separately and is not counted "
              "as a solution. A conditional Lean implication is not a Lean proof of the problem.", "",
              "## Regenerate", "",
-             "After changing `problems/register.csv` or `tools/projects.json`, run "
-             "`python3 research/tools/build.py` from the repository root and commit the result.", ""]
+             "In a full checkout, run `python3 research/tools/build_site.py` and then "
+             "`python3 research/tools/build.py` from the repository root.", ""]
     (RESEARCH / "README.md").write_text("\n".join(index), encoding="utf-8")
-    print(f"Wrote {len(rows)} cards and research/README.md")
+    print(f"Wrote {len(listings)} cards and research/README.md")
 
 
 if __name__ == "__main__":

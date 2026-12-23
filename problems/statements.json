@@ -2429,9 +2429,15 @@
     "The Kronecker coefficients $g_{\\lambda\\mu\\nu}$ are defined by $\\chi^\\lambda\\chi^\\mu=\\sum_{\\nu\\vdash n}g_{\\lambda\\mu\\nu}\\chi^\\nu$ (pointwise product of characters); equivalently $g_{\\lambda\\mu\\nu}=\\frac{1}{n!}\\sum_{w\\in S_n}\\chi^\\lambda(w)\\chi^\\mu(w)\\chi^\\nu(w)\\in\\mathbb{N}$.",
     "In symmetric functions, $s_\\lambda*s_\\mu=\\sum_{\\nu}g_{\\lambda\\mu\\nu}\\,s_\\nu$, where $*$ is the internal (Kronecker) product."
    ],
-   "statement": "Problem. Find a combinatorial interpretation of the Kronecker coefficients $g_{\\lambda\\mu\\nu}$ (a set of combinatorial objects of cardinality $g_{\\lambda\\mu\\nu}$), thereby proving combinatorially that $g_{\\lambda\\mu\\nu}\\ge0$.",
-   "source": "Stanley survey, Problem 10",
-   "checked": true
+   "statement": "For every triple of partitions $\\lambda,\\mu,\\nu$ of the same integer, find a direct combinatorial rule that counts exactly $g_{\\lambda\\mu\\nu}$ objects. Such a rule would explain why the coefficient is nonnegative.",
+   "source": "Richard Stanley, Positivity problems and conjectures in algebraic combinatorics, Problem 10",
+   "checked": true,
+   "known": [
+    "For $n\\ge 3$, $g_{\\lambda,(n-1,1),\\lambda}$ is the number of removable corners of $\\lambda$ minus one. For $(3,2,1)$ there are three such corners, so the coefficient is $2$. See Bessenrodt and van Willigenburg, Lemma 4.1.",
+    "Lauda and Panova treat a partition with at most two rows. Pak and Slonim give a single counting function that agrees with the coefficient on a fraction $1-O(1/n)$ of all triples of partitions of $n$.",
+    "Ganz describes a tiling interpretation in which finding a root may require a global search. The stronger algorithmic version asks for objects that can be recognised in polynomial time."
+   ],
+   "sourceURL": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
   },
   "illustrated": {
    "steps": [
@@ -3544,6 +3550,303 @@
    "source": "Simon Watts, A disproof of OPAC-038 by blocks of equal parts, Zenodo preprint (15 December 2026), Proposition 2 with equations (1)–(3), Section 2 and Lemma 3",
    "checked": true,
    "caveat": "The paper states this as Proposition 2 and gives a written argument for it; this site lists it as a conjecture because the paper says the improvement to 1 − 1/e depends on it and that it remains open in the full parameter range. The construction of the rows is summarised here; the exact rounding rules are in Section 2 of the paper. Preprint, not peer reviewed."
+  }
+ },
+ "Other-05": {
+  "formal": {
+   "definitions": [
+    "A linear extension of a finite partially ordered set $P$ is a list of its elements that respects every required comparison. Choose uniformly from all such lists. Let $p(x,y)$ be the probability that $x$ appears before $y$.",
+    "Suppose the only rule on $a,b,c$ is $a\\lt b$. The lists are $abc$, $acb$ and $cab$. Thus $p(a,c)=2/3$ and $p(b,c)=1/3$. Neither choice can bring the probability closer to one half."
+   ],
+   "statement": "If $P$ is not totally ordered, must there be distinct elements $x,y$ with $$\\frac13\\le p(x,y)\\le\\frac23\\,?$$",
+   "source": "Kislitsyn (1968), in the probability formulation of Aires, Chan, Pak and Panova (2026)",
+   "checked": true,
+   "known": [
+    "Write $\\delta(P)=\\max_{x\\ne y}\\min\\{p(x,y),p(y,x)\\}$. The question asks whether $\\delta(P)\\ge 1/3$. The example above shows that the constant cannot be increased.",
+    "Aires, Chan, Pak and Panova report a uniform lower bound of $(5-\\sqrt5)/10+\\varepsilon$ for some fixed $\\varepsilon\\gt0$ in Theorem 1.2 of their 2026 preprint."
+   ]
+  },
+  "solution": {
+   "formal": {
+    "definitions": [],
+    "statement": "The Hexagon submission reports $\\delta(P)\\ge 1/3$. Aguilera reports equality precisely for orders formed by placing singletons and copies of the three-element example in sequence, with every element of an earlier block below every element of a later one. In all other non-total orders he reports $\\delta(P)\\gt1/3+10^{-8}$.",
+    "source": "Hexagon 2612.02085v2 and Aguilera (2026), Theorem 1",
+    "checked": true,
+    "caveat": "The Hexagon submission declares that no part had been checked and understood by a human at submission. Aguilera supplies separate Lean materials. This catalogue has not independently replayed them."
+   }
+  }
+ },
+ "Other-06": {
+  "formal": {
+   "definitions": [
+    "Let $A=(a_{ij})$ be an $n\\times n$ matrix of nonnegative real numbers whose entries sum to $n$, where $n\\ge2$. Write $r_i$ for its row sums and $c_j$ for its column sums.",
+    "The permanent adds the products obtained by choosing one entry in each row and column. Every permutation contributes with a plus sign. $$\\operatorname{per}(A)=\\sum_{\\sigma\\in S_n}\\prod_{i=1}^n a_{i,\\sigma(i)}.$$",
+    "The Dittert function is $$\\Phi(A)=\\prod_{i=1}^n r_i+\\prod_{j=1}^n c_j-\\operatorname{per}(A).$$"
+   ],
+   "statement": "Is $\\Phi(A)\\le 2-n!/n^n$, with equality exactly when every entry of $A$ is $1/n$?",
+   "source": "Dittert’s question in Minc (1983), Conjecture 28, also stated in Dai et al. (2026), Conjecture 1.1",
+   "checked": true,
+   "known": [
+    "At the uniform matrix every row and column sums to $1$. Each of the $n!$ terms of the permanent is $1/n^n$, giving the proposed value.",
+    "When every row and column sums to $1$, the inequality reduces to the van der Waerden bound on the permanent. The Dittert problem also permits unequal sums.",
+    "Hwang established that a maximiser with all entries positive must be uniform. Pang proves the full statement for $n\\ge17$."
+   ]
+  },
+  "solution": {
+   "formal": {
+    "definitions": [],
+    "statement": "The maximum is $2-n!/n^n$ and the only maximiser has all entries $1/n$. Dai and co-authors rule out maximisers with zero entries. Their argument uses a certificate for $n=4$ and a common reduction for $n\\ge5$. Hwang’s result then identifies the maximiser.",
+    "source": "Dai et al. (2026), introduction and main theorem",
+    "checked": true,
+    "caveat": "The external Lean proof takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
+   }
+  }
+ },
+ "Other-07": {
+  "formal": {
+   "definitions": [
+    "A Latin square of order $n$ is an $n\\times n$ array of $n$ symbols, each appearing once in every row and every column.",
+    "A partial transversal is a collection of cells with distinct rows, distinct columns and distinct symbols. With $n$ cells it is a full transversal.",
+    "For example, the main diagonal in $$\\begin{pmatrix}1&2&3\\\\2&3&1\\\\3&1&2\\end{pmatrix}$$ reads $1,3,2$, so it gives a full transversal."
+   ],
+   "statement": "Ryser’s question asks whether every Latin square of odd order $n$ has a full transversal. Brualdi’s question asks whether every Latin square of any order $n$ has a partial transversal of size $n-1$.",
+   "source": "Ryser (1967), translated by Best and Wanless (2018), and Montgomery (2023), Conjecture 1.1",
+   "checked": true,
+   "known": [
+    "Even orders need a different target. In the order-two square with rows $1,2$ and $2,1$, either way of using both rows and columns repeats a symbol.",
+    "Montgomery proves that every sufficiently large Latin square has a partial transversal of size $n-1$. This covers both parities. The result leaves the extra cell required by Ryser’s question unresolved.",
+    "Tang and Zhao’s 2026 preprint also estimates how many such near-transversals exist for large $n$."
+   ],
+   "caveat": "This entry focuses on two linked questions within the wider family of problems about Latin squares."
+  }
+ },
+ "Other-08": {
+  "formal": {
+   "definitions": [
+    "Let $k\\ge 2$ runners start together on a circular track of circumference $1$ at pairwise distinct constant speeds $v_1,\\ldots,v_k$. At time $t$, runner $i$ is at $tv_i$ modulo $1$.",
+    "Write $\\lVert u\\rVert=\\min_{m\\in\\mathbb Z}|u-m|$. The shorter distance around the track between runners $i$ and $j$ is $\\lVert t(v_i-v_j)\\rVert$."
+   ],
+   "statement": "For each runner $i$, is there a time $t_i\\gt0$ such that $$\\lVert t_i(v_i-v_j)\\rVert\\ge\\frac1k\\qquad\\text{for every }j\\ne i\\,?$$ Different runners may have different lonely times.",
+   "source": "Bienia, Goddyn, Gvozdjak, Sebő and Tarsi (1998), in relative-speed notation",
+   "checked": true,
+   "known": [
+    "With speeds $1,2,3$ and $t=1/3$, the runners are at $1/3$, $2/3$ and $0$. All three are lonely at this instant.",
+    "Allikvere’s revised 2026 preprint treats $14$ and $15$ runners by computer-assisted arguments, building on results for smaller groups.",
+    "Later, unrefereed reports by Allikvere and Toner claim the sixteen-runner case and a deduction of the seventeen-runner case from it, respectively. The latter depends on the former.",
+    "In the equivalent integer-speed problem, fix one runner at the origin and let $m=k-1$ others move. Dumitru and Nacu, and separately Peng, report that sufficiently large $m$ works when the $m$ distinct positive integer speeds are at most $(2+\\varepsilon)m$ for some absolute $\\varepsilon\\gt0$."
+   ],
+   "caveat": "The linked Lean record concerns the bounded-speed result only. Arbitrary starting positions give a different problem."
+  }
+ },
+ "Other-09": {
+  "formal": {
+   "definitions": [
+    "A permutation of $n$ symbols uses each symbol once. A superpermutation is a word containing all $n!$ permutations as blocks of $n$ consecutive symbols. Blocks may overlap.",
+    "Write $S(n)$ for the minimum length of such a word. In $123121321$, windows starting at positions $1,2,3,5,6,7$ give $123,231,312,213,132,321$. The window at position $4$ gives $121$, which repeats a symbol."
+   ],
+   "statement": "For each $n\\ge1$, determine $S(n)$. In particular, what is the exact value of $S(7)$?",
+   "known": [
+    "A word of length $L$ has $L-n+1$ windows of length $n$, so $S(n)\\ge n!+n-1$. Combining consecutive windows as efficiently as possible is the difficulty.",
+    "For $n=1,2,3,4,5,6$ the minima are $1,3,9,33,153,872$. The recursive construction of length $\\sum_{j=1}^n j!$ gives $873$ for six symbols. Houston beat it by one symbol in 2014.",
+    "As of 20 December 2026 the Superpermutation Almanac lists $5900\\le S(7)\\le5905$. The lower bound is attributed to Jakub Halfar and the upper bound to Andrei Teodorescu."
+   ],
+   "source": "Ashlock and Tillotson (1993), as presented in Engen and Vatter, Containing All Permutations, §2",
+   "checked": true,
+   "caveat": "The Almanac records an external kernel check of Halfar’s six-symbol lower bound. Its seven-symbol lower bound uses native computation in Lean. Neither result establishes a general formula."
+  }
+ },
+ "Other-10": {
+  "formal": {
+   "definitions": [
+    "Label all $mn$ panels of a rectangular $m\\times n$ sheet. Fold along the grid lines until the panels lie in one flat stack, without tearing the paper or allowing it to pass through itself.",
+    "Let $F(m,n)$ count the possible orders of the labels from top to bottom. Two folding sequences giving the same order count once. Reversing an order gives a different order when there is more than one panel. A strip of $n$ stamps has $T(n)=F(1,n)$."
+   ],
+   "statement": "Find a general counting formula for $F(m,n)$ beyond enumeration of the possible layer orders. Even for strips, what is the exact growth constant $\\lambda=\\lim_{n\\to\\infty} T(n)^{1/n}$, and does $T(n+1)/T(n)$ converge to it?",
+   "known": [
+    "For a strip, draw the labels down the stack. Connect $1$ to $2$, $3$ to $4$, and so on along one side. On the other side connect $2$ to $3$, $4$ to $5$, and so on. A legal order has no crossings on either side. In $1324$ the pairs $(1,2)$ and $(3,4)$ alternate in height, forcing a crossing.",
+    "For $n=1,2,3,4,5,6$ the strip counts are $1,2,6,16,50,144$. The first square map counts $F(n,n)$ are $1,8,1368,300608$.",
+    "Legendre, §7, explains why the $n$th-root limit exists. This alone does not imply convergence of the successive ratios."
+   ],
+   "source": "Lucas (1891), p. 120, Lunnon (1971) and Legendre, Foldings and Meanders, §§2 and 7",
+   "checked": true,
+   "caveat": "These are labelled stacks. Identifying reflected stacks, using blank stamps or prescribing the direction of each crease changes the counting problem."
+  }
+ },
+ "Other-11": {
+  "formal": {
+   "definitions": [
+    "Use the grid of $n^2$ points $G_n=\\{1,\\ldots,n\\}^2$. Three distinct points are collinear if one straight line passes through all three. This includes lines of any slope.",
+    "Let $D(n)$ be the largest size of a subset of $G_n$ containing no collinear triple."
+   ],
+   "statement": "Determine $D(n)$ for arbitrary $n\\ge2$. Can one always choose $2n$ points? If equality eventually fails, how large is $D(n)$ compared with $n$?",
+   "known": [
+    "Each row holds at most two chosen points, so $D(n)\\le2n$. Equality forces exactly two in every row and every column. For $n=3$, leaving out the main diagonal gives six valid points.",
+    "Prellberg’s February 2026 preprint gives constructions for $2\\le n\\le60$. By 14 December, Flammenkamp’s database included examples through $74$ and for $76,78,80$. Harrison Green found the configuration for $n=80$.",
+    "A December 2026 preprint by Prellberg reports the computer-assisted lower bound $D(n)\\ge (1.5050371-o(1))n$. Here the error in the coefficient tends to zero as $n$ grows."
+   ],
+   "source": "Dudeney, puzzle 317, and Prellberg, Constraint Satisfaction Programming for the No-three-in-line Problem, §1",
+   "checked": true,
+   "caveat": "The grid has $n$ points along each side. Counting the corners of $n\\times n$ unit squares instead would give $n+1$ points per side."
+  }
+ },
+ "Other-12": {
+  "formal": {
+   "definitions": [
+    "Choose integers $a$ and $q\\ne0$. The $N$ terms are $a,a+q,\\ldots,a+(N-1)q$. Let $Q(N;q,a)$ count the terms equal to $m^2$ for some integer $m$.",
+    "For example, $1,25,49,73,97,121$ has step $24$ and contains four squares, with square roots $1,5,7,11$."
+   ],
+   "statement": "Does an absolute constant $C$ exist such that, for every $N\\ge1$, every starting term $a$ and every nonzero step $q$, $$Q(N;q,a)\\le C\\sqrt N\\,?$$",
+   "known": [
+    "The progression $1,2,\\ldots,N$ contains $\\lfloor\\sqrt N\\rfloor$ squares. A uniform bound of strictly smaller order is therefore impossible."
+   ],
+   "source": "Rudin (1960), as formulated in Kravatskiy (2026), §1",
+   "checked": true,
+   "caveat": "The step must be nonzero. Otherwise repeating the same square $N$ times would defeat the bound."
+  },
+  "solution": {
+   "formal": {
+    "definitions": [
+     "For a positive integer $b$, let $\\operatorname{rad}(b)$ be the product of its distinct prime divisors. The classical $abc$ bound says that for each $\\varepsilon\\gt0$ a constant $K_\\varepsilon$ bounds $z$ by $K_\\varepsilon\\operatorname{rad}(xyz)^{1+\\varepsilon}$ whenever $x+y=z$ are coprime positive integers."
+    ],
+    "statement": "Yes. The maximum square count over all such progressions grows on the order of $\\sqrt N$. Kravatskiy’s reduction and the integer $abc$ bound together prove the required upper estimate.",
+    "known": [
+     "If many terms are squares, many pairs share the same index sum. Since $(a+iq)+(a+jq)=2a+(i+j)q$, this gives several representations of one number as a sum of two squares.",
+     "Kravatskiy converts these representations into equations involving fourth powers. Applying $abc$ and combining the resulting estimates bounds the step in a reduced progression. Counting square roots modulo the step then gives the uniform bound.",
+     "The external Lean build at revision 4c3aa6ce801a reports only propext, Classical.choice and Quot.sound for both RudinABC.uniformIntegerRudin and RudinABC.formalConjectures_rudin."
+    ],
+    "source": "Kravatskiy (2026), Theorem 1, OpenAI (2026), The abc conjecture, and the combined Lean source, Unconditional.lean",
+    "checked": true,
+    "caveat": "This proves a bound up to a constant. It does not determine the exact maximum or prove the stronger conjecture about the progression $24j+1$."
+   }
+  }
+ },
+ "Other-13": {
+  "formal": {
+   "definitions": [
+    "An $r$-sunflower consists of distinct sets $A_1,\\ldots,A_r$ with the same intersection $C$ for every pair. In symbols, $A_i\\cap A_j=C$ whenever $i\\ne j$. The core $C$ may be empty. The petals $A_i\\setminus C$ are pairwise disjoint.",
+    "For example, $\\{1,2,3\\}$, $\\{1,4,5\\}$ and $\\{1,6,7\\}$ form a sunflower with core $\\{1\\}$."
+   ],
+   "statement": "For each fixed integer $r\\ge3$, is there a constant $B_r$ such that, for every $k\\ge1$, any family of more than $B_r^k$ distinct $k$-element sets contains an $r$-sunflower? The same base must work for every $k$ and every finite ground set.",
+   "known": [
+    "Erdős and Rado gave the upper bound $k!(r-1)^k$ on the size of a family avoiding these sunflowers. The challenge was to remove the factorial.",
+    "An exponential bound is necessary. Choose one element from each of $k$ disjoint blocks of size $r-1$. This gives $(r-1)^k$ sets. In a sunflower the choices in each block would have to be identical or all different. With only $r-1$ options they must be identical in every block, contradicting distinctness."
+   ],
+   "source": "Erdős and Rado (1960), p. 86, in the modern fixed-petal formulation",
+   "checked": true
+  },
+  "solution": {
+   "formal": {
+    "definitions": [
+     "Colour each element independently with one of $k$ equally likely colours. Some colouring gives at least a $k!/k^k$ fraction of the sets all $k$ colours. Write each such set in colour order as a word. In $r$ distinct words, a sunflower occurs exactly when the letters in each column are all equal or all different."
+    ],
+    "statement": "Theorem 1.1 of OpenAI’s preprint gives a bound of $B_r^k$ on the number of distinct sets of size at most $k$ that can avoid an $r$-sunflower. The base depends only on $r$.",
+    "known": [
+     "The key estimate bounds a sunflower-free collection of words by $M_r^k$ independently of the alphabet. The proof builds tensor operations that eliminate tuples with a partial repetition in a column. Only tuples repeating the same word survive all tests.",
+     "The colouring argument then bounds the original family by $(k^k/k!)M_r^k\\le(eM_r)^k$. To include smaller sets, pad each to size $k$ with new elements used only by that set. This leaves all pairwise intersections unchanged."
+    ],
+    "caveat": "The external Lean development covers existence of a base for equal-sized sets. The manuscript also estimates how the base depends on the number of petals.",
+    "source": "OpenAI (2026), Theorem 1.1 and the reduction to words in Part I",
+    "checked": true
+   }
+  }
+ },
+ "Other-14": {
+  "formal": {
+   "definitions": [
+    "Take a finite family $\\mathcal{F}$ of distinct finite sets. At least one member must be nonempty. The family is union-closed if $A\\cup B\\in\\mathcal{F}$ whenever $A,B\\in\\mathcal{F}$.",
+    "For an element $x$ in the union of the family, let $d(x)$ count how many members contain $x$."
+   ],
+   "statement": "Must there always be an element $x$ such that $$2d(x)\\ge |\\mathcal{F}|\\,?$$",
+   "known": [
+    "Half would be sharp. In the family $\\{\\varnothing,\\{1\\},\\{2\\},\\{1,2\\}\\}$, each element occurs twice. More generally, in a power set, toggling one element pairs every set containing it with one omitting it.",
+    "Gilmer introduced an entropy argument for a universal constant bound. Alweiss, Huang and Sellke proved that some element occurs in at least a $(3-\\sqrt{5})/2\\approx0.382$ fraction of the family.",
+    "A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990>0.4042$. This remains below $1/2$."
+   ],
+   "source": "Frankl’s conjecture as recorded by Bruhn and Schaudt, pp. 1–2",
+   "checked": true
+  }
+ },
+ "Other-15": {
+  "formal": {
+   "definitions": [
+    "An $n$-uniform hypergraph is a finite set of vertices together with a family of distinct $n$-element subsets called edges. It has Property B if one can colour each vertex red or blue so that every edge contains both colours.",
+    "Write $m(n)$ for the smallest possible number of edges in an $n$-uniform hypergraph without Property B. The number of vertices can vary."
+   ],
+   "statement": "Determine $m(n)$ for $n\\ge5$. In particular, how few five-element sets can force a monochromatic set in every red–blue colouring?",
+   "known": [
+    "Three pairs forming a triangle force one pair of the same colour. Any two distinct pairs can be coloured with both colours on each pair. Thus $m(2)=3$. The first four values are $1,3,7,23$.",
+    "All $n$-element subsets of $2n-1$ vertices give an example, since one colour must occupy at least $n$ vertices. Conversely, in an independent fair colouring each edge has probability $2^{1-n}$ of being monochromatic. Fewer than $2^{n-1}$ edges therefore admit a good colouring.",
+    "For $n=5$, Grill and Linzmayer obtain $m(5)\\ge32$. A construction recorded by Aglave and co-authors gives $m(5)\\le51$. A November 2026 research announcement reports an improved lower bound of $35$."
+   ],
+   "source": "Erdős and Hajnal (1961), p. 119, with the exact-value question discussed by Erdős (1963)",
+   "checked": true
+  }
+ },
+ "Other-16": {
+  "formal": {
+   "definitions": [
+    "An antichain is a collection of subsets of $[n]=\\{1,\\dots,n\\}$ in which no two distinct members satisfy $A\\subseteq B$. Count the empty collection too. The total is the Dedekind number $M(n)$.",
+    "Equivalently, count functions $f:\\{0,1\\}^n\\to\\{0,1\\}$ such that increasing any input never lowers the output. Identify each input with its set of ones. The minimal sets producing output $1$ form an antichain and determine the whole function.",
+    "For $n=2$ there are four subsets. Each makes an antichain by itself. The only two-member antichain is $\\{\\{1\\},\\{2\\}\\}$. Including the empty collection gives $M(2)=6$."
+   ],
+   "statement": "Determine the exact values of $M(n)$ for $n\\ge 10$, beginning with $M(10)$.",
+   "known": [
+    "Jäkel and, independently, Van Hirtum and co-authors computed $M(9)$ in 2023. The answer has $42$ decimal digits.",
+    "Every collection of five-element subsets of $[10]$ is an antichain, giving the elementary bound $M(10)\\ge 2^{\\binom{10}{5}}=2^{252}$.",
+    "A 2026 preprint by Fihman, Van Hirtum and Plessl estimates $M(10)$ at about $8.93\\times10^{78}$. A separate preprint by Pawelski, A. Szepietowski and B. Szepietowski gives the exact constraint $M(10)\\equiv 106\\pmod{210}$."
+   ],
+   "source": "Dedekind (1897), with the modern formulation and counts in Fihman, Van Hirtum and Plessl (2026), Table 1",
+   "checked": true
+  }
+ },
+ "Other-17": {
+  "formal": {
+   "definitions": [
+    "In the complete graph $K_N$ every pair of vertices is joined by an edge. Colour each edge red or blue. A red clique on $s$ vertices has all $\\binom{s}{2}$ internal edges red, and similarly for blue.",
+    "The Ramsey number $R(s,t)$ is the least $N$ for which every such colouring contains a red clique on $s$ vertices or a blue clique on $t$ vertices."
+   ],
+   "statement": "Determine $R(5,5)$. More generally, find the growth of $R(n,n)$ as $n\\to\\infty$. In particular, does $R(n,n)^{1/n}$ have a limit, and if so what is it?",
+   "known": [
+    "A red pentagon with blue diagonals avoids both colours of triangle. On six vertices, pick one vertex. At least three of its five incident edges share a colour, say red. A red edge among the three neighbours completes a red triangle. Otherwise those neighbours form a blue triangle. Hence $R(3,3)=6$.",
+    "Exoo gave a colouring on $42$ vertices avoiding both colours of five-clique. Angeltveit and McKay proved the upper bound by combining linear programming with computer searches. Thus $43\\le R(5,5)\\le46$.",
+    "A random colouring gives $R(n,n)\\ge 2^{n/2}$ for large $n$. In December 2026, Chen, Fan and Wang reported an upper bound of $3.4451^n$. A later preprint by Mack Grenfell reports $R(n,n)\\le 3.1049885226^n$ for all sufficiently large $n$. The exponential growth rate remains unknown."
+   ],
+   "source": "Ramsey (1930) for existence, Exoo (1989) and Angeltveit and McKay (2026) for the finite bounds, and Theorem 1 of each cited December 2026 preprint for the asymptotic estimates",
+   "checked": true
+  }
+ },
+ "Other-18": {
+  "formal": {
+   "definitions": [
+    "An arithmetic progression of length $k$ is a list $a,a+d,\\dots,a+(k-1)d$ with positive integers $a,d$. Its terms are equally spaced, and the gap $d$ can be larger than one.",
+    "Write $W(r,k)$ for the least $N$ such that every colouring of $\\{1,\\dots,N\\}$ with $r$ colours contains a length-$k$ arithmetic progression whose terms all have the same colour. Here the number of colours comes first."
+   ],
+   "statement": "Determine the exact values of $W(r,k)$ for general $r,k\\ge 2$. A concrete target is $W(2,7)$.",
+   "known": [
+    "The colouring $\\mathrm{RRBBRRBB}$ of $1$ to $8$ has no monochromatic three-term progression. Every two-colouring of $1$ to $9$ has one, so $W(2,3)=9$.",
+    "Kouril and Paul proved $W(2,6)=1132$. For seven terms, Rabung’s construction colours $3703$ integers without a monochromatic progression of length seven, giving $W(2,7)\\ge3704$.",
+    "For increasing $k$, a 2026 preprint by Campos, Fox and Schildkraut gives $W(2,k)\\ge(1-o(1))k2^{k-1}$."
+   ],
+   "source": "Van der Waerden (1927), Rabung (1979), Kouril and Paul (2008), and Campos, Fox and Schildkraut (2026)",
+   "checked": true
+  }
+ },
+ "Other-19": {
+  "formal": {
+   "definitions": [
+    "Start at $v_0=(0,0)$ in the square lattice $\\mathbb Z^2$. At each step move one unit north, south, east or west. A walk $v_0,\\dots,v_n$ is self-avoiding if all $n+1$ vertices are distinct.",
+    "Let $c_n$ count these walks. Rotations and reflections count separately whenever they give different step sequences. The first counts are $1,4,12,36,100$ for $n=0,1,2,3,4$.",
+    "Splitting a walk after $m$ steps and translating its tail to the origin gives $c_{m+n}\\le c_m c_n$. Subadditivity of $\\log c_n$ then gives the connective constant $\\mu=\\lim_{n\\to\\infty}c_n^{1/n}$."
+   ],
+   "statement": "Find an effective formula for $c_n$ and determine its asymptotic growth. In particular, find $\\mu$ exactly and decide whether there is a constant $A>0$ such that $$c_n\\sim A\\mu^n n^{11/32}.$$",
+   "known": [
+    "At four steps there are $4\\cdot3^3=108$ walks that avoid immediate reversals. Eight trace a unit square back to the starting vertex, leaving $c_4=100$.",
+    "Jensen computed the counts through $79$ steps. In a 2026 preprint, Tomar reports $\\mu\\le 2.6586513$ with accompanying Lean files. Those files address this upper bound only.",
+    "Lu’s December 2026 preprint gives $0\\le\\log(c_n/\\mu^n)\\le\\exp(C\\sqrt{\\log n})$ for some constant $C$ and all $n\\ge2$. The predicted power $11/32$ would give a much sharper logarithmic correction."
+   ],
+   "source": "Orr (1947) for the early model, Nienhuis (1982) for the exponent prediction, and Lu (2026), Section 1, for the square-lattice formulation",
+   "checked": true,
+   "caveat": "The question concerns the square lattice. Changing the permitted steps or the lattice changes the counting sequence."
   }
  }
 }

@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=c8d2dfba284f">
+<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
 <script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
 <script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=218dbed84777" defer></script>
+<script src="/assets/problems.js?v=0c9279fb45bb" defer></script>
 <script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
-<script src="/assets/welcome.js?v=94ade2788fc4" defer></script>
-<script src="/assets/workspace.js?v=11bf35d1e678" defer></script>
+<script src="/assets/welcome.js?v=d36ca6d3a809" defer></script>
+<script src="/assets/workspace.js?v=249703213c54" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,11 +38,11 @@
 <a href="/problems/">All problems</a>
 <h1>OPAC-005 · The 5-core crank and the BG-rank</h1>
 <p>Solved · Lean 4 — Complete · Preprint</p>
-<p>Posed by Dennis Stanton (2019)</p>
+<p>Posed by · Dennis Stanton (2019)</p>
 <p>Result by Xiong (2026)</p>
 <p>Huan Xiong’s October 2026 preprint proves nonnegativity for every fixed BG-rank. Summing over those ranks gives the unrestricted result.</p>
 <p>Catalogue review · 2026-12-19</p>
-<h2>Question</h2>
+<h2 id="question">Question</h2>
 <p>The 5-core crank of Garvan–Kim–Stanton assigns an integer to each $\lambda\vdash 5n+4$ through the 5-core of $\lambda$; its generating function is $\displaystyle\sum_{n\ge0}q^{n+1}\sum_{\lambda\vdash5n+4}z^{\operatorname{5corecrank}(\lambda)}=\frac{1}{(q;q)_\infty^5}\sum_{\substack{\vec a\in\mathbb Z^5\\ a_0+\cdots+a_4=1}}q^{Q(\vec a)}z^{\sum_{i=0}^4 i\,a_i}$, where $Q(\vec a)=\sum_{i=0}^4a_i^2-\sum_{i=0}^4a_ia_{i+1}$ and $a_5=a_0$.</p>
 <p>The BG-rank (Berkovich–Garvan) of $\lambda$ is $\sum_{i\ge1}(-1)^{i+1}\operatorname{par}(\lambda_i)$, where $\operatorname{par}(k)=1$ if $k$ is odd and $0$ if $k$ is even; equivalently, black minus white cells when the Young diagram is coloured like a chessboard with the corner cell black.</p>
 <p>$\operatorname{5corecrank}_N(z)=\sum_{\lambda\vdash N}z^{\operatorname{5corecrank}(\lambda)}$, and $\operatorname{5corecrank}_{N,j}(z)$ is the same sum restricted to partitions of BG-rank $j$.</p>
@@ -55,7 +55,9 @@
 <p><a href="https://realopacblog.wordpress.com/2019/09/02/rankcrank/">D. Stanton, The rank and cranks, Open Problems in Algebraic Combinatorics (blog), 2 September 2019. https://realopacblog.wordpress.com/2019/09/02/rankcrank/</a></p>
 <p><a href="https://arxiv.org/abs/2610.28186">H. Xiong, Sharp Euler-factor positivity for the BG-rank-refined five-core crank, preprint (2026). arXiv:2610.28186.</a></p>
 <p><a href="/lean/#opac-005">Xiong’s 5-core crank theorem in Lean 4</a> · 12 Lean files · Complete</p>
+<p><a href="https://github.com/SimonRJ/lean-proofs/tree/main/opac-005">Source on GitHub</a></p>
 <p><a href="https://arxiv.org/abs/2610.28186">Solution by Xiong</a> · arXiv preprint · 2026</p>
+<h2 id="video">Films</h2>
 <p><a href="/problems/videos/opac-005-problem.mp4">Problem video</a></p>
 <p><a href="/problems/videos/opac-005-solution.mp4">Solution video</a></p>
 </article></main>

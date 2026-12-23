@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   var P = window.PROBLEMS || [];
+  const problemCount=P.filter(p=>!p.crossListOf).length;
   var byId = {};
   P.forEach(function (p) { byId[p.id.toLowerCase()] = p; });
   var YEAR = new Date().getFullYear();
@@ -44,7 +45,7 @@
   var SETS = [
     ['opac', 'OPAC problems', 'Open Problems in Algebraic Combinatorics'],
     ['stanley', 'Stanley problems', 'From Richard Stanley’s list'],
-    ['other', 'Other problems', 'More maths problems, added over time']
+    ['other', 'Other problems', 'Folding, set systems, graphs and more']
   ];
   var SET_SHORT = { opac: 'OPAC', stanley: 'Stanley', other: 'Other' };
   function setName(p) { return SET_SHORT[p.set] || p.set; }
@@ -126,7 +127,7 @@
     var yr = el('span', { class: 'yr' }, [String(h.posed_year)]);
     if (!h.checked) yr.appendChild(el('span', { class: 'unsure', text: 'Not yet confirmed' }));
     var box = el('section', { class: 'history', 'aria-label': 'History' }, [
-      el('div', { class: 'side' }, [el('span', { class: 'k', text: 'First posed' }), el('span', { class: 'who', text: h.posed_by }), yr]),
+      el('div', { class: 'side' }, [el('span', { class: 'k', text: h.origin_label || 'First posed' }), el('span', { class: 'who', text: h.posed_by }), yr]),
       el('div', { class: 'gap' }, [el('b', { text: !h.checked ? 'Dates' : span <= 0 ? 'Same year' : span + (span === 1 ? ' year' : ' years') }), el('span', { text: !h.checked ? 'provisional' : openNow ? 'and counting' : p.status === 'pending' ? 'to announcement' : 'to answer' })]),
       el('div', { class: 'side' }, [
         el('span', { class: 'k', text: label }),
@@ -188,7 +189,23 @@
     var vid = el('video', { controls: '', preload: 'none', playsinline: '', poster: '/'+v.poster, 'aria-label': label });
     vid.appendChild(el('source', { src: '/'+v.src, type: 'video/mp4' }));
     vid.appendChild(el('p', null, ['Your browser cannot play this video. ', link(v.src, null, ['Download it'])]));
-    return el('div', { class: 'video panel' }, [vid]);
+    const panel = el('div', { class: 'video panel' }, [vid]);
+    if (v.captions) {
+      const lines = v.captions.map(([seconds, caption]) => {
+        const stamp = '0:' + String(Math.floor(seconds)).padStart(2,'0');
+        const jump = el('button', {type:'button', text:stamp, 'aria-label':'Play from '+stamp});
+        jump.onclick = () => {
+          vid.currentTime = seconds;
+          vid.scrollIntoView({block:'nearest'});
+          vid.play().catch(() => vid.focus());
+        };
+        return el('li',{},[jump,el('span',{text:caption})]);
+      });
+      panel.append(el('details',{class:'film-script'},[
+        el('summary',{text:'Read the captions'}),el('ol',{},lines)
+      ]));
+    }
+    return panel;
   }
   function twoWay(title, label, formalNode, video, videoLabel) {
     var box = el('section', { class: 'problem-box', 'aria-label': title });
@@ -214,14 +231,14 @@
       body.appendChild(which === 'video' ? videoView(video, videoLabel) : formalNode());
       math(body);
     }
-    show(location.hash==='#question' ? 'formal' : savedView());
+    show(location.hash==='#question' ? 'formal' : location.hash==='#video' && title==='The problem' ? 'video' : savedView());
     box.appendChild(head);
     box.appendChild(body);
     return box;
   }
   function formalView(f, url, kicker) {
     var defs = el('div', { class: 'defs' }, (f.definitions || []).map(function (d) { return el('p', { text: d }); }));
-    var src = el('p', { class: 'src' }, ['Source · ' + f.source.replace(/[.]$/,'') + '. ', link(url, null, ['Open the source'])]);
+    var src = el('p', { class: 'src' }, ['Source · ' + f.source.replace(/[.]$/,'') + '. ', link(f.sourceURL || url, null, ['Open the source'])]);
     if (!f.checked) src.appendChild(el('span', { class: 'unsure', text: 'Not yet confirmed' }));
     var kids = [defs, el('div', { class: 'stmt', text: f.statement })];
     if (f.known) kids.push(el('div', { class: 'known' }, [el('h3', { text: 'What is known' })].concat(f.known.map(function (k) { return el('p', { text: k }); }))));
@@ -291,6 +308,7 @@
         scopeBlock(p),
         el('nav',{class:'record-links','aria-label':'Jump to'},[
           link(base+'#question',{},['Statement']),
+          link(base+'#video',{},['Video']),
           link(base+'#research',{},['Research']),
           link(base+'#cite',{},['Cite'])
         ]),
@@ -366,14 +384,15 @@
       if(fields.sort.value==='recent')list.sort((a,b)=>b.reviewed.localeCompare(a.reviewed));
       if(fields.sort.value==='oldest')list.sort((a,b)=>a.history.posed_year-b.history.posed_year);
       if(fields.sort.value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'en'));
-      count.textContent=list.length+' of '+P.length+' problems';
+      const distinct=new Set(list.map(p=>p.crossListOf||p.id)).size;
+      count.textContent=distinct+' of '+problemCount+' problems'+(distinct<list.length?' · one cross-listing':'');
       result.replaceChildren();
       let key='';
       for(const p of list){
         const group=fields.sort.value==='recent'?pretty(p.reviewed):!fields.sort.value?setName(p):'';
         if(group!==key){key=group;result.append(el('h2',{class:'set',text:key}));}
         const h=p.history;
-        const desc='Posed by '+h.posed_by+' ('+h.posed_year+')'+(h.solved_by?' · '+(SOLVED_LABEL[p.status]||p.label+' by')+' '+h.solved_by+' ('+h.solved_year+')':'')+(h.checked?'':' · Historical details unconfirmed');
+        const desc=(p.crossListOf?'Also '+p.crossListOf+' · ':'')+(h.origin_label?h.origin_label+' · ':'Posed by ')+h.posed_by+' ('+h.posed_year+')'+(h.solved_by?' · '+(SOLVED_LABEL[p.status]||p.label+' by')+' '+h.solved_by+' ('+h.solved_year+')':'')+(h.checked?'':' · Historical details unconfirmed');
         result.append(link(p.page,{class:'prow'},[
           el('span',{class:'mono id',text:p.id}),
           el('span',{class:'main'},[el('b',{text:p.title}),el('span',{class:'sub',text:desc}),el('span',{class:'coverage',text:'Lean · '+p.leanLabel+'    /    '+p.publication.label})]),
@@ -410,7 +429,8 @@
     if (pub.url) urls.add(pub.url);
     for(const c of p.cite.solutions)urls.add(c.url);
     const heading={'OPAC-038':'Theorem A holds at a fixed length constant. The proposed 1 − 1/e extension is a separate open question.','OPAC-016':'The Lean project is a checkpoint. It assumes the missing estimates and does not close the general case.','Other-04':'Lean checks the consequences assuming Proposition 2. This is part of the OPAC-038 project.'};
-    if(p.leanSupplement)list.append(el('p',{class:'scope-note',text:'The author links supplementary Lean files. These are outside the library’s build and axiom checks.'}));
+    if(p.relatedFilm)list.append(el('p',{class:'scope-note'},['Same question, another film · ',link(p.relatedFilm.href+'#video',{},[p.relatedFilm.id+' · '+p.relatedFilm.text])]));
+    if(p.leanSupplement)list.append(el('p',{class:'scope-note'},[link(p.leanSupplement,{},['External Lean evidence']), ' · ',p.publication.leanScope||'The library has not run its own build and axiom checks on these files.']));
     if(heading[p.id])list.append(el('p',{class:'scope-note',text:heading[p.id]}));
     if(p.id==='OPAC-038')list.append(el('p',{class:'related'},[
       link('/lean/#opac-038/Proof/AllDegrees.lean:L19',{},['Theorem A in Lean']),link('/problems/other-03.html',{},['Extremal question']),link('/problems/other-04.html',{},['Proposition 2'])
@@ -465,7 +485,7 @@
       renderTree(p);sidebar();
       const box=main.querySelector('.problem-box');
       box.id='question';
-      if(legacy[0]==='question'){
+      if(legacy[0]==='question'||legacy[0]==='video'){
         box.tabIndex=-1;
         box.scrollIntoView({block:'start'});
         box.focus({preventScroll:true});

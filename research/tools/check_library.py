@@ -83,9 +83,16 @@ class Document(HTMLParser):
 def static_checks(problems, projects):
     with (ROOT / "problems/register.csv").open(encoding="utf-8", newline="") as f:
         register = list(csv.DictReader(f))
-    check([r["Problem"] for r in register] == list(problems), "Register and generated problem list differ")
+    main = [pid for pid,p in problems.items() if not p.get('crossListOf')]
+    check([r["Problem"] for r in register] == main, "Register and generated problem list differ")
+    for pid,p in problems.items():
+        if p.get('crossListOf'):
+            primary = problems[p['crossListOf']]
+            for field in ('status','publication','history','cite','statement'):
+                check(p[field] == primary[field], f"{pid}: conflicting {field} for cross-listing")
+            check(p['videos']['problem'] != primary['videos']['problem'], f"{pid}: film repeated")
     pub = json.loads((ROOT / "problems/publication.json").read_text(encoding="utf-8"))
-    check(pub.keys() == problems.keys(), "Publication records and problem IDs differ")
+    check(pub.keys() == set(main), "Publication records and problem IDs differ")
     check(projects.keys() <= problems.keys(), "Orphan Lean project")
     paths = {"/problems/" + pid.lower() + ".html": pid for pid in problems}
     statuses = {"Solved": "solved", "Disproved": "disproved", "Open": "open",
@@ -227,7 +234,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     problems = data("assets/problems.js", "PROBLEMS")
     projects = data("assets/lean/catalog.js", "LEAN_CATALOG")
-    print(f"{len(problems)} problems", dict(Counter(p["status"] for p in problems.values())))
+    distinct = [p for p in problems.values() if not p.get("crossListOf")]
+    print(f"{len(distinct)} problems in {len(problems)} listings", dict(Counter(p["status"] for p in distinct)))
     print(f"{len(projects)} projects", dict(Counter(p["status"] for p in projects.values())))
     static_checks(problems, projects)
     if args.math:

@@ -6,9 +6,9 @@ GitHub Pages serves the root of main. The generated HTML and JavaScript are comm
 
 ## Research programme
 
-One catalogue covers 38 OPAC problems, 25 questions from Richard Stanley’s list and four related questions in origami and character theory. All contributors appear under the same criteria. Each record connects the problem statement and short film with the available research, citation data and formalisation. It gives separate assessments for the mathematical question, the formal proof and the publication record.
+The catalogue covers 82 distinct problems in 83 listings. It has 38 OPAC entries, 25 from Richard Stanley’s list and 20 in [Other problems](https://simonrj.github.io/problems/?set=other). [Other-20](https://simonrj.github.io/problems/other-20.html#video) and [Stanley-10](https://simonrj.github.io/problems/stanley-10.html#video) share a single record for Kronecker coefficients. Their two films illustrate different examples. All contributors appear under the same criteria. Each record connects the problem statement and short film with the available research, citation data and formalisation. It gives separate assessments for the mathematical question, the formal proof and the publication record.
 
-The [research folders](research/README.md) give every problem its own working folder: `research/opac/opac-001/` to `opac-038/` and `research/stanley/stanley-01/` to `stanley-25/`. Each folder has a status card, plus a `project/` folder once work exists.
+The [research folders](research/README.md) give every problem its own working folder: `research/opac/opac-001/` to `opac-038/`, `research/stanley/stanley-01/` to `stanley-25/` and `research/other/other-01/` to `other-20/`. Each folder has a status card, plus a `project/` folder once work exists.
 
 * [OPAC-038](https://simonrj.github.io/#opac-038) links the [archived paper on Zenodo](https://doi.org/10.5281/zenodo.25224583), the [slides](research/opac/opac-038/project/explainer/slides.pdf), the narrated lecture and Theorem A in Lean 4. The lecture discusses later work beyond the 15 December archive.
 * [Stanley-22](https://simonrj.github.io/#stanley-22) links the solution papers by Prajapati and by Matherne and Morales, an [illustrated note](research/stanley/stanley-22/project/paper/main.pdf) and a Lean formalisation of their examples.
@@ -17,7 +17,7 @@ The [research folders](research/README.md) give every problem its own working fo
 
 ## Front page and Lean viewer
 
-The overview, catalogue and individual records use shared navigation. The guide at /#guide retains the annotated proof demo and tours. Problem links follow `/problems/<slug>.html`. Use `#question`, `#research` or `#cite` to jump to a specific section. Legacy hash links still work. Review dates describe editorial activity. Searches by problem number, such as `OPAC-001` or `Stanley 5`, match the record identifier directly.
+The overview, catalogue and individual records use shared navigation. The guide at /#guide retains the annotated proof demo and tours. Problem links follow `/problems/<slug>.html`. Use `#question`, `#video`, `#research` or `#cite` to jump to a specific section. Legacy hash links still work. Review dates describe editorial activity. Searches by problem number, such as `OPAC-001` or `Stanley 5`, match the record identifier directly.
 
 [lean/](https://simonrj.github.io/lean/) lists 18 projects. The 17 hosted projects provide source snapshots, a step-by-step viewer and instructions for reproducing the build. The external project links to its maintainers’ materials. The viewer labels saved Lean goals separately from explanatory text. Each Lean tile on a problem page opens `lean/#<id>`, with the GitHub source as a second link.
 
@@ -67,7 +67,8 @@ Additional source records:
 * [citations.json](problems/citations.json) for the Cite tab: a plain reference and a BibTeX entry for the original conjecture and for each solution paper. Set `checked` to false when the details were not read on an authoritative page; the page then shows “Not yet confirmed”. A problem marked solved must have a `solution` entry.
 
 * [statements.json](problems/statements.json) for the box at the top of each problem: the full mathematical statement (definitions and the conjecture in LaTeX, with where it was read), and for solved problems the statement of the solution in a second box. Set `checked` to false on a statement that could not be read on its source. Maths is drawn with the bundled [KaTeX](assets/katex/LICENSE) 0.16. The older `illustrated` entries are kept in the file but no longer shown.
-* [problems/videos/](problems/videos/) for the one-minute videos. Each box switches between the full statement and its video: `<id>-problem.mp4` for the problem and `<id>-solution.mp4` for the solution (for example `opac-002-problem.mp4`), each with a `.jpg` poster of the same name. The build script picks them up when the file exists. They are Manim animations at 1080p, 30 frames per second, H.264, about 1.5 MB each.
+* [problems/videos/](problems/videos/) for the one-minute videos. Each box switches between the full statement and its video: `<id>-problem.mp4` for the problem and `<id>-solution.mp4` for the solution (for example `opac-002-problem.mp4`), each with a `.jpg` poster of the same name. The build script picks them up when the file exists. The original Manim films and the newer Cairo animations use 1080p H.264 video at 30 frames per second. The [film sources](research/tools/films/) include instructions for rebuilding Other-05 through Other-20 and exporting their timed captions.
+* [film-captions.json](problems/film-captions.json) supplies the optional text view below each of these films. Use the time buttons to play from the corresponding line. The alternate entry in `materials.json` supplies the second listing for Stanley-10, which is counted only once in status totals.
 
 The footer on every view explains how to cite the website itself and carries a short note on accuracy.
 

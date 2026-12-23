@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-06 · The Dittert conjecture · Combinatorics Library</title>
+<meta name="description" content="Solved · Matrices and permanents. The uniform matrix is the unique maximiser. Dai and co-authors give a proof for all dimensions. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case.">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-06.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-06 · The Dittert conjecture · Combinatorics Library"><meta property="og:url" content="https://simonrj.github.io/problems/other-06.html">
+<meta property="og:description" content="Solved · Matrices and permanents. The uniform matrix is the unique maximiser. Dai and co-authors give a proof for all dimensions. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-06 · The Dittert conjecture · Combinatorics Library", "url": "https://simonrj.github.io/problems/other-06.html", "description": "Solved · Matrices and permanents. The uniform matrix is the unique maximiser. Dai and co-authors give a proof for all dimensions. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
+<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
+<script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
+<script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
+<script src="/assets/problems.js?v=0c9279fb45bb" defer></script>
+<script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
+<script src="/assets/welcome.js?v=d36ca6d3a809" defer></script>
+<script src="/assets/workspace.js?v=249703213c54" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="/problems/">All problems</a>
+<h1>Other-06 · The Dittert conjecture</h1>
+<p>Solved · Lean 4 — External files · Preprint</p>
+<p>Recorded by · Henry Minc (1983)</p>
+<p>Result by Dai et al. (2026)</p>
+<p>The uniform matrix is the unique maximiser. Dai and co-authors give a proof for all dimensions. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>Let $A=(a_{ij})$ be an $n\times n$ matrix of nonnegative real numbers whose entries sum to $n$, where $n\ge2$. Write $r_i$ for its row sums and $c_j$ for its column sums.</p>
+<p>The permanent adds the products obtained by choosing one entry in each row and column. Every permutation contributes with a plus sign. $$\operatorname{per}(A)=\sum_{\sigma\in S_n}\prod_{i=1}^n a_{i,\sigma(i)}.$$</p>
+<p>The Dittert function is $$\Phi(A)=\prod_{i=1}^n r_i+\prod_{j=1}^n c_j-\operatorname{per}(A).$$</p>
+<p>Is $\Phi(A)\le 2-n!/n^n$, with equality exactly when every entry of $A$ is $1/n$?</p>
+<p>At the uniform matrix every row and column sums to $1$. Each of the $n!$ terms of the permanent is $1/n^n$, giving the proposed value.</p>
+<p>When every row and column sums to $1$, the inequality reduces to the van der Waerden bound on the permanent. The Dittert problem also permits unequal sums.</p>
+<p>Hwang established that a maximiser with all entries positive must be uniform. Pang proves the full statement for $n\ge17$.</p>
+<h2>Result</h2>
+<p>The maximum is $2-n!/n^n$ and the only maximiser has all entries $1/n$. Dai and co-authors rule out maximisers with zero entries. Their argument uses a certificate for $n=4$ and a common reduction for $n\ge5$. Hwang’s result then identifies the maximiser.</p>
+<p>The external Lean proof takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1080/03081088308817488">H. Minc, Theory of permanents 1978–1981, Linear and Multilinear Algebra 12 (1983), 227–263, Conjecture 28.</a></p>
+<p><a href="https://arxiv.org/abs/2610.10545v1">X. Dai, W. Deng, Y. Shi, T. Wu and Y. Yang, A Proof of the Dittert Conjecture via Boundary Rigidity, arXiv:2610.10545v1 (2026).</a></p>
+<p><a href="https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128">T. Adamczewski (maintainer), Dittert conjecture, Lean 4 development generated by GPT-6 Astra (2026), revision 24f99443fb89, theorem DittertConjecture.dittert_conjecture.</a></p>
+<p><a href="https://arxiv.org/abs/2610.10545v1">A proof via boundary rigidity</a> · Dai, Deng, Shi, Wu and Yang · arXiv:2610.10545v1</p>
+<p><a href="https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128">Lean 4 proof including equality</a></p>
+<p><a href="https://github.com/tadamcz/dittert/tree/24f99443fb899c486fe3eca36c4bf2c55a93569a">Verification and provenance</a></p>
+<p><a href="https://doi.org/10.1016/j.laa.2026.11.014">Pang’s proof for dimensions 17 and above</a></p>
+<p><a href="https://arxiv.org/abs/2607.29191v2">Li, Xiong and Yang’s exact certificate for dimension four</a></p>
+<p><a href="https://users.monash.edu.au/~iwanless/papers/DittertIndecompLAA.pdf">Cheon and Wanless on possible maximisers</a></p>
+<p><a href="https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128">Supplementary Lean files</a> · A separate formal proof covers the bound and the unique equality case.</p>
+<h2 id="video">Films</h2>
+<p><a href="/problems/videos/other-06-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Fill a square with numbers, all zero or bigger. Here the four numbers must add up to 2.</p><p>0:07 · Add across each row. Multiply the two totals and you get 0.96.</p><p>0:13 · Do the same down the columns. Both columns add to 1, so their product is 1.</p><p>0:19 · Now pick one number from each row and column. There are two ways. Multiply each pair.</p><p>0:26 · Add those products. The result, 0.56, is called the permanent.</p><p>0:32 · Add the row and column products and subtract the permanent. That gives a score of 1.40.</p><p>0:39 · Slide every entry towards one half. Watch the score rise while the total stays 2.</p><p>0:46 · The even split scores 1.50. Can we beat it? And what happens in bigger squares?</p><p>0:52 · When the total equals the number of rows, does splitting it equally win every time?</p></details>
+<p><a href="/problems/videos/other-06-solution.mp4">Solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · The equal split wins. To see why in a small square, call its four numbers a, b, c and d.</p><p>0:06 · Multiply the row totals, then the column totals. Expand each product into four terms.</p><p>0:13 · Now subtract the permanent. That cancels one copy of each diagonal product.</p><p>0:18 · Six products survive. Each possible pair of entries appears exactly once.</p><p>0:23 · Since the entries add to 2, we can rewrite this using their distances from one half.</p><p>0:30 · Any gap costs points. To score 1.5, all four entries must equal one half.</p><p>0:38 · For larger squares, Hwang showed that a winner with only positive entries has to be uniform.</p><p>0:45 · Dai and co-authors rule out the other case. No square containing a zero can win.</p><p>0:52 · So the equal split wins for every size. A separate Lean proof reaches the same result.</p></details>
+</article></main>
+</div>
+</body></html>

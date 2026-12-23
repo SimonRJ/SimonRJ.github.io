@@ -4086,20 +4086,24 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "open",
 "label": "Open",
-"explain": "Lauda and Panova’s December 2026 preprint gives a counting rule when one partition has at most two rows. A positive rule for arbitrary triples remains open.",
-"reviewed": "2026-12-16",
+"explain": "A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. Finding a direct rule with efficiently checkable objects for every triple remains open.",
+"reviewed": "2026-12-20",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
 "leanSupplement": "",
 "publication": {
 "label": "Partial results",
-"note": "Lauda and Panova treat Kronecker coefficients with a two-row partition.",
-"url": "https://arxiv.org/abs/2612.11653"
+"note": "Pak and Slonim give an almost-everywhere counting rule in a December 2026 preprint.",
+"url": "https://arxiv.org/abs/2612.28645"
 },
 "sources": [
+"https://arxiv.org/abs/2612.28645",
 "https://arxiv.org/abs/2612.11653",
-"https://arxiv.org/abs/2507.14026"
+"https://hexagonmath.org/2612.02507v1",
+"https://arxiv.org/pdf/1105.3170#page=10",
+"https://arxiv.org/abs/2507.14026",
+"https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
 ],
 "page": "/problems/stanley-10.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14",
@@ -4108,10 +4112,37 @@ window.PROBLEMS = [
 "posed_year": 1938,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": "Stanley asked for a positive rule in his 1999 survey"
+"checked": true,
+"note": "Murnaghan studied these coefficients in 1938. Stanley’s 1999 survey states the counting problem as Problem 10.",
+"origin_label": "Early work"
 },
-"slots": [],
+"slots": [
+{
+"title": "Almost all Kronecker coefficients have a combinatorial interpretation",
+"meta": "Pak and Slonim · preprint, December 2026 · partial result",
+"href": "https://arxiv.org/abs/2612.28645",
+"state": "available",
+"also": [
+{
+"href": "https://arxiv.org/abs/2612.11653",
+"title": "Lauda and Panova on two-row partitions"
+},
+{
+"href": "https://arxiv.org/pdf/1105.3170#page=10",
+"title": "Bessenrodt and van Willigenburg, Lemma 4.1 · the rule in the corners film"
+},
+{
+"href": "https://hexagonmath.org/2612.02507v1",
+"title": "Ganz’s approach via a global tiling"
+},
+{
+"title": "Stanley’s list · Problem 10, page 14",
+"href": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
+}
+],
+"kind": "paper"
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -4119,9 +4150,15 @@ window.PROBLEMS = [
 "The Kronecker coefficients $g_{\\lambda\\mu\\nu}$ are defined by $\\chi^\\lambda\\chi^\\mu=\\sum_{\\nu\\vdash n}g_{\\lambda\\mu\\nu}\\chi^\\nu$ (pointwise product of characters); equivalently $g_{\\lambda\\mu\\nu}=\\frac{1}{n!}\\sum_{w\\in S_n}\\chi^\\lambda(w)\\chi^\\mu(w)\\chi^\\nu(w)\\in\\mathbb{N}$.",
 "In symmetric functions, $s_\\lambda*s_\\mu=\\sum_{\\nu}g_{\\lambda\\mu\\nu}\\,s_\\nu$, where $*$ is the internal (Kronecker) product."
 ],
-"statement": "Problem. Find a combinatorial interpretation of the Kronecker coefficients $g_{\\lambda\\mu\\nu}$ (a set of combinatorial objects of cardinality $g_{\\lambda\\mu\\nu}$), thereby proving combinatorially that $g_{\\lambda\\mu\\nu}\\ge0$.",
-"source": "Stanley survey, Problem 10",
-"checked": true
+"statement": "For every triple of partitions $\\lambda,\\mu,\\nu$ of the same integer, find a direct combinatorial rule that counts exactly $g_{\\lambda\\mu\\nu}$ objects. Such a rule would explain why the coefficient is nonnegative.",
+"source": "Richard Stanley, Positivity problems and conjectures in algebraic combinatorics, Problem 10",
+"checked": true,
+"known": [
+"For $n\\ge 3$, $g_{\\lambda,(n-1,1),\\lambda}$ is the number of removable corners of $\\lambda$ minus one. For $(3,2,1)$ there are three such corners, so the coefficient is $2$. See Bessenrodt and van Willigenburg, Lemma 4.1.",
+"Lauda and Panova treat a partition with at most two rows. Pak and Slonim give a single counting function that agrees with the coefficient on a fraction $1-O(1/n)$ of all triples of partitions of $n$.",
+"Ganz describes a tiling interpretation in which finding a root may require a global search. The stronger algorithmic version asks for objects that can be recognised in polynomial time."
+],
+"sourceURL": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
 }
 },
 "videos": {
@@ -4139,6 +4176,11 @@ window.PROBLEMS = [
 "note": "Murnaghan studied these coefficients in 1938. The request for a positive combinatorial rule is stated in Stanley’s survey."
 },
 "solutions": []
+},
+"relatedFilm": {
+"id": "Other-20",
+"href": "/problems/other-20.html",
+"text": "Counting corners of a diagram"
 }
 },
 {
@@ -6162,6 +6204,2415 @@ window.PROBLEMS = [
 "note": "Zenodo record read: version 1.0.0, published 15 December 2026, CC BY 4.0. Proposition 2 read in paper/main.tex of the release (SimonRJ/lean-proofs, folder opac-038)."
 },
 "solutions": []
+}
+},
+{
+"id": "Other-05",
+"set": "other",
+"num": "05",
+"title": "The 1/3–2/3 conjecture",
+"topic": "Partially ordered sets",
+"status": "pending",
+"label": "Proposed",
+"explain": "Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best possible guarantee.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "External files",
+"leanSupplement": "https://doi.org/10.5281/zenodo.25307968",
+"publication": {
+"label": "Preprint",
+"url": "https://arxiv.org/abs/2612.27594v1",
+"note": "The two proposed proofs are preprints. Aguilera includes a Lean formalisation with the second.",
+"leanScope": "Aguilera reports a Lean proof with certificates. The library has not independently checked the archive."
+},
+"sources": [
+"https://doi.org/10.1007/BF01111312",
+"https://hexagonmath.org/2612.02085v2",
+"https://arxiv.org/abs/2612.27594v1",
+"https://arxiv.org/abs/2609.30888v2",
+"https://doi.org/10.5281/zenodo.25307968"
+],
+"page": "/problems/other-05.html",
+"original": "https://doi.org/10.1007/BF01111312",
+"history": {
+"posed_by": "Sergey Kislitsyn",
+"posed_year": 1968,
+"solved_by": "GPT Astra 6.3 and Andres Aguilera",
+"solved_year": 2026,
+"checked": true,
+"note": "Michael Fredman independently raised the question in the context of sorting. In December 2026 Steven Heilman deposited the first manuscript, generated by GPT Astra 6.3 using a strategy suggested by Swee Hong Chan. Andres Aguilera then reported a stronger result that also characterises equality."
+},
+"slots": [
+{
+"title": "Early prefixes and conditional insertion",
+"meta": "Hexagon 2612.02085v2 · computer-assisted proposal",
+"href": "https://hexagonmath.org/2612.02085v2",
+"state": "proposed",
+"also": [
+{
+"title": "Aguilera’s stronger gap theorem and equality cases",
+"href": "https://arxiv.org/abs/2612.27594v1"
+},
+{
+"title": "Aguilera’s Lean sources and certificates",
+"href": "https://doi.org/10.5281/zenodo.25307968"
+},
+{
+"title": "An earlier general bound by Aires, Chan, Pak and Panova",
+"href": "https://arxiv.org/abs/2609.30888v2"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"A linear extension of a finite partially ordered set $P$ is a list of its elements that respects every required comparison. Choose uniformly from all such lists. Let $p(x,y)$ be the probability that $x$ appears before $y$.",
+"Suppose the only rule on $a,b,c$ is $a\\lt b$. The lists are $abc$, $acb$ and $cab$. Thus $p(a,c)=2/3$ and $p(b,c)=1/3$. Neither choice can bring the probability closer to one half."
+],
+"statement": "If $P$ is not totally ordered, must there be distinct elements $x,y$ with $$\\frac13\\le p(x,y)\\le\\frac23\\,?$$",
+"source": "Kislitsyn (1968), in the probability formulation of Aires, Chan, Pak and Panova (2026)",
+"checked": true,
+"known": [
+"Write $\\delta(P)=\\max_{x\\ne y}\\min\\{p(x,y),p(y,x)\\}$. The question asks whether $\\delta(P)\\ge 1/3$. The example above shows that the constant cannot be increased.",
+"Aires, Chan, Pak and Panova report a uniform lower bound of $(5-\\sqrt5)/10+\\varepsilon$ for some fixed $\\varepsilon\\gt0$ in Theorem 1.2 of their 2026 preprint."
+]
+},
+"solution": {
+"formal": {
+"definitions": [],
+"statement": "The Hexagon submission reports $\\delta(P)\\ge 1/3$. Aguilera reports equality precisely for orders formed by placing singletons and copies of the three-element example in sequence, with every element of an earlier block below every element of a later one. In all other non-total orders he reports $\\delta(P)\\gt1/3+10^{-8}$.",
+"source": "Hexagon 2612.02085v2 and Aguilera (2026), Theorem 1",
+"checked": true,
+"caveat": "The Hexagon submission declares that no part had been checked and understood by a human at submission. Aguilera supplies separate Lean materials. This catalogue has not independently replayed them."
+}
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-05-problem.mp4",
+"poster": "problems/videos/other-05-problem.jpg",
+"captions": [
+[
+0,
+"Three jobs need doing. A must come before B. You can do C whenever you like."
+],
+[
+7,
+"Put C last, in the middle or first. Those are all the orders that obey the rule."
+],
+[
+13,
+"Pick one of the three lists at random. How often does A come before C?"
+],
+[
+20,
+"Now compare B with C instead. Only the top list puts B first in that pair."
+],
+[
+26,
+"So A beats C two thirds of the time, and B beats C one third of the time."
+],
+[
+34,
+"Both comparisons land on the gold band. But A always comes before B."
+],
+[
+41,
+"Three lists cannot split exactly in half. One against two is as close as we can get."
+],
+[
+47,
+"Now take any finite set of jobs whose before-and-after rules allow several orders."
+],
+[
+52,
+"Must some pair come in each possible order at least one third of the time?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "S. S. Kislitsyn, A finite partially ordered set and its corresponding set of permutations, Mathematical Notes 4 (1968), 798–801.",
+"url": "https://doi.org/10.1007/BF01111312",
+"bibtex": "@article{Kislitsyn1968,\n  author = {Kislitsyn, S. S.},\n  title = {A finite partially ordered set and its corresponding set of permutations},\n  journal = {Mathematical Notes},\n  volume = {4},\n  number = {5},\n  pages = {798--801},\n  year = {1968},\n  doi = {10.1007/BF01111312},\n  url = {https://doi.org/10.1007/BF01111312}\n}",
+"checked": true,
+"note": ""
+},
+"solutions": [
+{
+"text": "The 1/3–2/3 conjecture by early prefixes and conditional insertion, Hexagon 2612.02085v2 (2026). Steven Heilman deposited the manuscript and credits GPT Astra 6.3 with the derivation and Swee Hong Chan with the strategy.",
+"url": "https://hexagonmath.org/2612.02085v2",
+"bibtex": "@misc{Hexagon261202085,\n  title = {The 1/3--2/3 conjecture by early prefixes and conditional insertion},\n  howpublished = {Hexagon 2612.02085v2},\n  year = {2026},\n  note = {Deposited by Steven Heilman. Generated by GPT Astra 6.3 with a strategy suggested by Swee Hong Chan.},\n  url = {https://hexagonmath.org/2612.02085v2}\n}",
+"checked": true,
+"note": "Deposited by Steven Heilman. Generated by GPT Astra 6.3 with a strategy suggested by Swee Hong Chan."
+},
+{
+"text": "A. Aguilera, A gap above one third in the balance constants of finite posets, arXiv:2612.27594v1 (2026), Theorem 1.",
+"url": "https://arxiv.org/abs/2612.27594v1",
+"bibtex": "@misc{Aguilera2026Gap,\n  author = {Aguilera, Andres},\n  title = {A gap above one third in the balance constants of finite posets},\n  year = {2026},\n  eprint = {2612.27594v1},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO},\n  note = {Theorem 1. Lean materials at doi:10.5281/zenodo.25307968.},\n  url = {https://arxiv.org/abs/2612.27594v1}\n}",
+"checked": true,
+"note": "Theorem 1. Lean materials at doi:10.5281/zenodo.25307968."
+}
+]
+}
+},
+{
+"id": "Other-06",
+"set": "other",
+"num": "06",
+"title": "The Dittert conjecture",
+"topic": "Matrices and permanents",
+"status": "solved",
+"label": "Solved",
+"explain": "The uniform matrix is the unique maximiser. Dai and co-authors give a proof for all dimensions. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128",
+"publication": {
+"label": "Preprint",
+"url": "https://arxiv.org/abs/2610.10545v1",
+"note": "The all-dimension paper is a preprint. Pang’s journal article covers dimensions 17 and above.",
+"leanScope": "A separate formal proof covers the bound and the unique equality case."
+},
+"sources": [
+"https://doi.org/10.1080/03081088308817488",
+"https://arxiv.org/abs/2610.10545v1",
+"https://doi.org/10.1016/j.laa.2026.11.014",
+"https://arxiv.org/abs/2607.29191v2",
+"https://users.monash.edu.au/~iwanless/papers/DittertIndecompLAA.pdf",
+"https://github.com/tadamcz/dittert/tree/24f99443fb899c486fe3eca36c4bf2c55a93569a",
+"https://github.com/pedromnasc/dittert-conjecture-proof",
+"https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128",
+"https://hexagonmath.org/pdf/2611.00197v1#page=1"
+],
+"page": "/problems/other-06.html",
+"original": "https://doi.org/10.1080/03081088308817488",
+"history": {
+"posed_by": "Henry Minc",
+"posed_year": 1983,
+"solved_by": "Dai et al.",
+"solved_year": 2026,
+"checked": true,
+"note": "Minc recorded Conjecture 28 in 1983. He credited E. T. H. Wang for communicating the question and described its attribution to Eric Dittert as tentative. Bruce Hajek’s generalisation includes the same inequality. Pedro Paulo Marques do Nascimento also assembled a proof in 2026.",
+"origin_label": "Recorded by"
+},
+"slots": [
+{
+"title": "A proof via boundary rigidity",
+"meta": "Dai, Deng, Shi, Wu and Yang · arXiv:2610.10545v1",
+"href": "https://arxiv.org/abs/2610.10545v1",
+"state": "available",
+"also": [
+{
+"title": "Lean 4 proof including equality",
+"href": "https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128"
+},
+{
+"title": "Verification and provenance",
+"href": "https://github.com/tadamcz/dittert/tree/24f99443fb899c486fe3eca36c4bf2c55a93569a"
+},
+{
+"title": "Pang’s proof for dimensions 17 and above",
+"href": "https://doi.org/10.1016/j.laa.2026.11.014"
+},
+{
+"title": "Li, Xiong and Yang’s exact certificate for dimension four",
+"href": "https://arxiv.org/abs/2607.29191v2"
+},
+{
+"title": "Cheon and Wanless on possible maximisers",
+"href": "https://users.monash.edu.au/~iwanless/papers/DittertIndecompLAA.pdf"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"Let $A=(a_{ij})$ be an $n\\times n$ matrix of nonnegative real numbers whose entries sum to $n$, where $n\\ge2$. Write $r_i$ for its row sums and $c_j$ for its column sums.",
+"The permanent adds the products obtained by choosing one entry in each row and column. Every permutation contributes with a plus sign. $$\\operatorname{per}(A)=\\sum_{\\sigma\\in S_n}\\prod_{i=1}^n a_{i,\\sigma(i)}.$$",
+"The Dittert function is $$\\Phi(A)=\\prod_{i=1}^n r_i+\\prod_{j=1}^n c_j-\\operatorname{per}(A).$$"
+],
+"statement": "Is $\\Phi(A)\\le 2-n!/n^n$, with equality exactly when every entry of $A$ is $1/n$?",
+"source": "Dittert’s question in Minc (1983), Conjecture 28, also stated in Dai et al. (2026), Conjecture 1.1",
+"checked": true,
+"known": [
+"At the uniform matrix every row and column sums to $1$. Each of the $n!$ terms of the permanent is $1/n^n$, giving the proposed value.",
+"When every row and column sums to $1$, the inequality reduces to the van der Waerden bound on the permanent. The Dittert problem also permits unequal sums.",
+"Hwang established that a maximiser with all entries positive must be uniform. Pang proves the full statement for $n\\ge17$."
+]
+},
+"solution": {
+"formal": {
+"definitions": [],
+"statement": "The maximum is $2-n!/n^n$ and the only maximiser has all entries $1/n$. Dai and co-authors rule out maximisers with zero entries. Their argument uses a certificate for $n=4$ and a common reduction for $n\\ge5$. Hwang’s result then identifies the maximiser.",
+"source": "Dai et al. (2026), introduction and main theorem",
+"checked": true,
+"caveat": "The external Lean proof takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
+}
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-06-problem.mp4",
+"poster": "problems/videos/other-06-problem.jpg",
+"captions": [
+[
+0,
+"Fill a square with numbers, all zero or bigger. Here the four numbers must add up to 2."
+],
+[
+7,
+"Add across each row. Multiply the two totals and you get 0.96."
+],
+[
+13,
+"Do the same down the columns. Both columns add to 1, so their product is 1."
+],
+[
+19,
+"Now pick one number from each row and column. There are two ways. Multiply each pair."
+],
+[
+26,
+"Add those products. The result, 0.56, is called the permanent."
+],
+[
+32,
+"Add the row and column products and subtract the permanent. That gives a score of 1.40."
+],
+[
+39,
+"Slide every entry towards one half. Watch the score rise while the total stays 2."
+],
+[
+46,
+"The even split scores 1.50. Can we beat it? And what happens in bigger squares?"
+],
+[
+52,
+"When the total equals the number of rows, does splitting it equally win every time?"
+]
+]
+},
+"solution": {
+"src": "problems/videos/other-06-solution.mp4",
+"poster": "problems/videos/other-06-solution.jpg",
+"captions": [
+[
+0,
+"The equal split wins. To see why in a small square, call its four numbers a, b, c and d."
+],
+[
+6,
+"Multiply the row totals, then the column totals. Expand each product into four terms."
+],
+[
+13,
+"Now subtract the permanent. That cancels one copy of each diagonal product."
+],
+[
+18,
+"Six products survive. Each possible pair of entries appears exactly once."
+],
+[
+23,
+"Since the entries add to 2, we can rewrite this using their distances from one half."
+],
+[
+30,
+"Any gap costs points. To score 1.5, all four entries must equal one half."
+],
+[
+38,
+"For larger squares, Hwang showed that a winner with only positive entries has to be uniform."
+],
+[
+45,
+"Dai and co-authors rule out the other case. No square containing a zero can win."
+],
+[
+52,
+"So the equal split wins for every size. A separate Lean proof reaches the same result."
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "H. Minc, Theory of permanents 1978–1981, Linear and Multilinear Algebra 12 (1983), 227–263, Conjecture 28.",
+"url": "https://doi.org/10.1080/03081088308817488",
+"bibtex": "@article{Minc1983,\n  author = {Minc, Henryk},\n  title = {Theory of permanents 1978--1981},\n  journal = {Linear and Multilinear Algebra},\n  volume = {12},\n  pages = {227--263},\n  year = {1983},\n  note = {Conjecture 28, tentatively attributed to E. Dittert},\n  doi = {10.1080/03081088308817488},\n  url = {https://doi.org/10.1080/03081088308817488}\n}",
+"checked": true,
+"note": "Minc records a tentative attribution to Eric Dittert on page 249."
+},
+"solutions": [
+{
+"text": "X. Dai, W. Deng, Y. Shi, T. Wu and Y. Yang, A Proof of the Dittert Conjecture via Boundary Rigidity, arXiv:2610.10545v1 (2026).",
+"url": "https://arxiv.org/abs/2610.10545v1",
+"bibtex": "@misc{DaiEtAl2026Dittert,\n  author = {Dai, Xinan and Deng, Wenhao and Shi, Yingdong and Wu, Tailin and Yang, Yuchen},\n  title = {A Proof of the {Dittert} Conjecture via Boundary Rigidity},\n  year = {2026},\n  eprint = {2610.10545v1},\n  archivePrefix = {arXiv},\n  primaryClass = {math.RA},\n  url = {https://arxiv.org/abs/2610.10545v1}\n}",
+"checked": true,
+"note": ""
+},
+{
+"text": "T. Adamczewski (maintainer), Dittert conjecture, Lean 4 development generated by GPT-6 Astra (2026), revision 24f99443fb89, theorem DittertConjecture.dittert_conjecture.",
+"url": "https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128",
+"bibtex": "@misc{DittertLean2026,\n  title = {{Dittert} conjecture},\n  howpublished = {GitHub repository tadamcz/dittert},\n  year = {2026},\n  note = {Tom Adamczewski (maintainer). Lean 4 proof generated by GPT-6 Astra. Revision 24f99443fb899c486fe3eca36c4bf2c55a93569a.},\n  url = {https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128}\n}",
+"checked": true,
+"note": "Tom Adamczewski (maintainer). Lean 4 proof generated by GPT-6 Astra. Revision 24f99443fb899c486fe3eca36c4bf2c55a93569a."
+}
+]
+}
+},
+{
+"id": "Other-07",
+"set": "other",
+"num": "07",
+"title": "Problems in Latin squares",
+"topic": "Latin squares and transversals",
+"status": "partial",
+"label": "Partial",
+"explain": "How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"url": "https://arxiv.org/abs/2310.19779",
+"note": "Montgomery’s Theorem 1.2 gives the near-transversal result for sufficiently large orders."
+},
+"sources": [
+"https://arxiv.org/html/1801.02893v1",
+"https://arxiv.org/abs/2310.19779",
+"https://arxiv.org/abs/2609.11006"
+],
+"page": "/problems/other-07.html",
+"original": "https://arxiv.org/html/1801.02893v1",
+"history": {
+"posed_by": "Herbert Ryser",
+"posed_year": 1967,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "The date refers to Ryser’s odd-order question. Richard Brualdi later proposed the near-transversal statement. Sherman Stein made related conjectures in the 1970s."
+},
+"slots": [
+{
+"title": "Transversals missing at most one cell",
+"meta": "Richard Montgomery · Theorem 1.2 · sufficiently large orders",
+"href": "https://arxiv.org/abs/2310.19779",
+"state": "available",
+"also": [
+{
+"title": "Ryser’s question in translation by Best and Wanless",
+"href": "https://arxiv.org/html/1801.02893v1"
+},
+{
+"title": "Counting near-transversals by Tang and Zhao",
+"href": "https://arxiv.org/abs/2609.11006"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"A Latin square of order $n$ is an $n\\times n$ array of $n$ symbols, each appearing once in every row and every column.",
+"A partial transversal is a collection of cells with distinct rows, distinct columns and distinct symbols. With $n$ cells it is a full transversal.",
+"For example, the main diagonal in $$\\begin{pmatrix}1&2&3\\\\2&3&1\\\\3&1&2\\end{pmatrix}$$ reads $1,3,2$, so it gives a full transversal."
+],
+"statement": "Ryser’s question asks whether every Latin square of odd order $n$ has a full transversal. Brualdi’s question asks whether every Latin square of any order $n$ has a partial transversal of size $n-1$.",
+"source": "Ryser (1967), translated by Best and Wanless (2018), and Montgomery (2023), Conjecture 1.1",
+"checked": true,
+"known": [
+"Even orders need a different target. In the order-two square with rows $1,2$ and $2,1$, either way of using both rows and columns repeats a symbol.",
+"Montgomery proves that every sufficiently large Latin square has a partial transversal of size $n-1$. This covers both parities. The result leaves the extra cell required by Ryser’s question unresolved.",
+"Tang and Zhao’s 2026 preprint also estimates how many such near-transversals exist for large $n$."
+],
+"caveat": "This entry focuses on two linked questions within the wider family of problems about Latin squares."
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-07-problem.mp4",
+"poster": "problems/videos/other-07-problem.jpg",
+"captions": [
+[
+0,
+"Write 1, 2 and 3 in a square so that each number appears once in every row."
+],
+[
+7,
+"Each column must contain all three numbers too. That makes this a Latin square."
+],
+[
+12,
+"Pick one cell in each row and column. These three all show the same number."
+],
+[
+19,
+"Try the other diagonal. Every number appears exactly once. This is a full transversal."
+],
+[
+26,
+"Ryser asked whether every Latin square of odd size has a full transversal."
+],
+[
+32,
+"Even sizes can fail. In this two-by-two square, both ways to choose two cells repeat a number."
+],
+[
+39.5,
+"What if we allow one fewer cell? Here we can choose three cells out of four rows."
+],
+[
+46,
+"One row, one column and one symbol go unused. Brualdi asked whether this always works."
+],
+[
+52,
+"Can we always get all but one, and all of them when the size is odd?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "H. J. Ryser, Neuere Probleme in der Kombinatorik, Vorträge über Kombinatorik, Oberwolfach (1967), 69–91. English translation in D. Best and I. M. Wanless, What did Ryser Conjecture?, arXiv:1801.02893 (2018).",
+"url": "https://arxiv.org/html/1801.02893v1",
+"bibtex": "@inproceedings{Ryser1967,\n  author = {Ryser, Herbert J.},\n  title = {Neuere Probleme in der Kombinatorik},\n  booktitle = {Vorträge über Kombinatorik},\n  address = {Oberwolfach},\n  pages = {69--91},\n  year = {1967},\n  note = {Translated by Darcy Best and Ian M. Wanless, arXiv:1801.02893 (2018).},\n  url = {https://arxiv.org/html/1801.02893v1}\n}",
+"checked": true,
+"note": "Translated by Darcy Best and Ian M. Wanless, arXiv:1801.02893 (2018)."
+},
+"solutions": []
+}
+},
+{
+"id": "Other-08",
+"set": "other",
+"num": "08",
+"title": "The lonely runner conjecture",
+"topic": "Diophantine approximation",
+"status": "partial",
+"label": "Partial",
+"explain": "All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of runners.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "External files",
+"leanSupplement": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1",
+"publication": {
+"label": "Partial results",
+"url": "https://arxiv.org/abs/2609.02604v2",
+"note": "The fourteen- and fifteen-runner cases appear in version 2 of Allikvere’s 2026 preprint.",
+"leanScope": "A bounded-speed result only. The general conjecture remains open."
+},
+"sources": [
+"https://doi.org/10.1006/jctb.1997.1770",
+"https://arxiv.org/abs/2609.02604v2",
+"https://hexagonmath.org/2612.01658v1",
+"https://arxiv.org/html/2612.20846v1",
+"https://doi.org/10.1007/BF01298332",
+"https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1",
+"https://doi.org/10.5281/zenodo.23304361",
+"https://doi.org/10.5281/zenodo.23552885",
+"https://github.com/munimtechnologies/lonely-runner-16"
+],
+"page": "/problems/other-08.html",
+"original": "https://doi.org/10.1006/jctb.1997.1770",
+"history": {
+"posed_by": "Jörg Wills",
+"posed_year": 1967,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Wills studied the approximation problem in 1967. Thomas Cusick independently approached it through view obstruction in 1973. The runner formulation appeared in a 1998 paper by Bienia and co-authors."
+},
+"slots": [
+{
+"title": "Fourteen and fifteen lonely runners",
+"meta": "Jaan Allikvere · arXiv:2609.02604v2 · computer-assisted proof",
+"href": "https://arxiv.org/abs/2609.02604v2",
+"state": "available",
+"also": [
+{
+"title": "Dumitru and Nacu on bounded integer speeds",
+"href": "https://hexagonmath.org/2612.01658v1"
+},
+{
+"title": "Formalisation of the bounded-speed result",
+"href": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1"
+},
+{
+"title": "Peng’s reflection method for bounded speeds",
+"href": "https://arxiv.org/html/2612.20846v1"
+},
+{
+"title": "Wills’s original approximation paper",
+"href": "https://doi.org/10.1007/BF01298332"
+},
+{
+"title": "Allikvere · sixteen runners, unrefereed",
+"href": "https://doi.org/10.5281/zenodo.23304361"
+},
+{
+"title": "Toner · seventeen runners assuming sixteen, unrefereed",
+"href": "https://doi.org/10.5281/zenodo.23552885"
+},
+{
+"title": "Literature correction on the two deposits",
+"href": "https://github.com/munimtechnologies/lonely-runner-16"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"Let $k\\ge 2$ runners start together on a circular track of circumference $1$ at pairwise distinct constant speeds $v_1,\\ldots,v_k$. At time $t$, runner $i$ is at $tv_i$ modulo $1$.",
+"Write $\\lVert u\\rVert=\\min_{m\\in\\mathbb Z}|u-m|$. The shorter distance around the track between runners $i$ and $j$ is $\\lVert t(v_i-v_j)\\rVert$."
+],
+"statement": "For each runner $i$, is there a time $t_i\\gt0$ such that $$\\lVert t_i(v_i-v_j)\\rVert\\ge\\frac1k\\qquad\\text{for every }j\\ne i\\,?$$ Different runners may have different lonely times.",
+"source": "Bienia, Goddyn, Gvozdjak, Sebő and Tarsi (1998), in relative-speed notation",
+"checked": true,
+"known": [
+"With speeds $1,2,3$ and $t=1/3$, the runners are at $1/3$, $2/3$ and $0$. All three are lonely at this instant.",
+"Allikvere’s revised 2026 preprint treats $14$ and $15$ runners by computer-assisted arguments, building on results for smaller groups.",
+"Later, unrefereed reports by Allikvere and Toner claim the sixteen-runner case and a deduction of the seventeen-runner case from it, respectively. The latter depends on the former.",
+"In the equivalent integer-speed problem, fix one runner at the origin and let $m=k-1$ others move. Dumitru and Nacu, and separately Peng, report that sufficiently large $m$ works when the $m$ distinct positive integer speeds are at most $(2+\\varepsilon)m$ for some absolute $\\varepsilon\\gt0$."
+],
+"caveat": "The linked Lean record concerns the bounded-speed result only. Arbitrary starting positions give a different problem."
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-08-problem.mp4",
+"poster": "problems/videos/other-08-problem.jpg",
+"captions": [
+[
+0,
+"Three runners start together on a circular track. They run 1, 2 and 4 laps per minute."
+],
+[
+8,
+"Pick the fastest runner. Mark a third of a lap on either side of her."
+],
+[
+15,
+"At 10 seconds the nearest runner is exactly a third of a lap away. She is lonely."
+],
+[
+21.5,
+"Keep going. Now watch the orange runner who runs two laps per minute."
+],
+[
+27,
+"At 20 seconds the other two meet. Orange is a third of a lap from both."
+],
+[
+32.5,
+"One runner left. Can the slowest runner get far enough away too?"
+],
+[
+38,
+"Yes. At 30 seconds both faster runners are half a lap away."
+],
+[
+46,
+"Each had a lonely moment. They did not need to be lonely together."
+],
+[
+52,
+"For k runners with distinct constant speeds, will each get a gap of at least 1/k of a lap?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "W. Bienia, L. Goddyn, P. Gvozdjak, A. Sebő and M. Tarsi, Flows, View Obstructions, and the Lonely Runner, Journal of Combinatorial Theory, Series B 72 (1998), 1–9.",
+"url": "https://doi.org/10.1006/jctb.1997.1770",
+"bibtex": "@article{BieniaEtAl1998,\n  author = {Bienia, Wojciech and Goddyn, Luis and Gvozdjak, Pavol and Sebő, András and Tarsi, Michael},\n  title = {Flows, View Obstructions, and the Lonely Runner},\n  journal = {Journal of Combinatorial Theory, Series B},\n  volume = {72},\n  number = {1},\n  pages = {1--9},\n  year = {1998},\n  doi = {10.1006/jctb.1997.1770},\n  url = {https://doi.org/10.1006/jctb.1997.1770}\n}",
+"checked": true,
+"note": ""
+},
+"solutions": []
+}
+},
+{
+"id": "Other-09",
+"set": "other",
+"num": "09",
+"title": "Shortest superpermutations",
+"topic": "Permutations and words",
+"status": "partial",
+"label": "Partial",
+"explain": "The shortest word containing every ordering of six symbols has length 872. For seven symbols the Superpermutation Almanac reports bounds of 5,900 and 5,905. The general minimum remains unknown.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "External files",
+"leanSupplement": "https://superpermutations.com/b/37",
+"publication": {
+"label": "Partial results",
+"note": "Houston’s construction and the external lower bound agree for six symbols. The Almanac reports separate checks for its other bounds.",
+"url": "https://superpermutations.com/",
+"leanScope": "The lower-bound check for six symbols covers a single alphabet size."
+},
+"sources": [
+"https://arxiv.org/html/1810.08252v4",
+"https://arxiv.org/abs/1408.5108",
+"https://superpermutations.com/",
+"https://superpermutations.com/b/37",
+"https://superpermutations.com/b/63"
+],
+"page": "/problems/other-09.html",
+"original": "https://arxiv.org/html/1810.08252v4",
+"history": {
+"posed_by": "Daniel Ashlock and Jenett Tillotson",
+"posed_year": 1993,
+"note": "The date refers to the shortest linear word with consecutive occurrences. Earlier problems allowed gaps or used other conventions.",
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"origin_label": "Early work"
+},
+"slots": [
+{
+"title": "A shorter word on six symbols",
+"meta": "Robin Houston · 2014 preprint · construction of length 872",
+"href": "https://arxiv.org/abs/1408.5108",
+"state": "available",
+"also": [
+{
+"title": "Superpermutation Almanac · constructions and bounds",
+"href": "https://superpermutations.com/"
+},
+{
+"title": "Six symbols · external Lean lower bound",
+"href": "https://superpermutations.com/b/37"
+},
+{
+"title": "Seven symbols · external lower bound using native_decide",
+"href": "https://superpermutations.com/b/63"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"A permutation of $n$ symbols uses each symbol once. A superpermutation is a word containing all $n!$ permutations as blocks of $n$ consecutive symbols. Blocks may overlap.",
+"Write $S(n)$ for the minimum length of such a word. In $123121321$, windows starting at positions $1,2,3,5,6,7$ give $123,231,312,213,132,321$. The window at position $4$ gives $121$, which repeats a symbol."
+],
+"statement": "For each $n\\ge1$, determine $S(n)$. In particular, what is the exact value of $S(7)$?",
+"known": [
+"A word of length $L$ has $L-n+1$ windows of length $n$, so $S(n)\\ge n!+n-1$. Combining consecutive windows as efficiently as possible is the difficulty.",
+"For $n=1,2,3,4,5,6$ the minima are $1,3,9,33,153,872$. The recursive construction of length $\\sum_{j=1}^n j!$ gives $873$ for six symbols. Houston beat it by one symbol in 2014.",
+"As of 20 December 2026 the Superpermutation Almanac lists $5900\\le S(7)\\le5905$. The lower bound is attributed to Jakub Halfar and the upper bound to Andrei Teodorescu."
+],
+"source": "Ashlock and Tillotson (1993), as presented in Engen and Vatter, Containing All Permutations, §2",
+"checked": true,
+"caveat": "The Almanac records an external kernel check of Halfar’s six-symbol lower bound. Its seven-symbol lower bound uses native computation in Lean. Neither result establishes a general formula."
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-09-problem.mp4",
+"poster": "problems/videos/other-09-problem.jpg",
+"captions": [
+[
+0,
+"You can arrange the digits 1, 2 and 3 in six different orders."
+],
+[
+7,
+"Write the six orders one after another. That takes eighteen digits. Can we save space?"
+],
+[
+13,
+"Let neighbouring orders share digits. Now the whole string is only nine digits long."
+],
+[
+18,
+"Slide a window along the string. Each step drops one digit and brings in the next."
+],
+[
+23,
+"Skip 121 because it repeats a digit. The other windows give all six orders!"
+],
+[
+31.5,
+"Eight digits would give exactly six windows. Every window would have to count."
+],
+[
+38,
+"Then each new digit must replace the one that left. The same orders start repeating."
+],
+[
+46,
+"So nine is best. We know the shortest lengths for up to six symbols."
+],
+[
+52,
+"For seven symbols, six lengths remain possible. Which is the shortest that works?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "D. A. Ashlock and J. Tillotson, Construction of small superpermutations and minimal injective superstrings, Congressus Numerantium 93 (1993), 91–98. The linked survey discusses the problem in §2.",
+"url": "https://arxiv.org/html/1810.08252v4",
+"bibtex": "@article{AshlockTillotson1993,\n  author = {Ashlock, Daniel A. and Tillotson, Jenett},\n  title = {Construction of small superpermutations and minimal injective superstrings},\n  journal = {Congressus Numerantium},\n  volume = {93},\n  pages = {91--98},\n  year = {1993}\n}",
+"checked": true,
+"note": "Bibliography checked against Houston, reference 3. The link opens the survey by Engen and Vatter."
+},
+"solutions": []
+}
+},
+{
+"id": "Other-10",
+"set": "other",
+"num": "10",
+"title": "Map and stamp folding",
+"topic": "Enumerative combinatorics",
+"status": "partial",
+"label": "Partial",
+"explain": "Computer searches count legal stacks for many small maps. For strips, the exponential growth rate exists, but its exact value and the finer asymptotics remain unsettled.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Lunnon gives a counting algorithm. Legendre explains the correspondence between strip foldings and noncrossing arcs.",
+"url": "https://doi.org/10.1093/comjnl/14.1.75"
+},
+"sources": [
+"https://arxiv.org/pdf/1302.2025",
+"https://doi.org/10.1093/comjnl/14.1.75",
+"https://oeis.org/A000136",
+"https://oeis.org/A001418"
+],
+"page": "/problems/other-10.html",
+"original": "https://fr.wikisource.org/wiki/Page:Lucas_-_Th%C3%A9orie_des_nombres,_1891.pdf/154",
+"history": {
+"posed_by": "Émile Lemoine and Édouard Lucas",
+"posed_year": 1891,
+"note": "On page 120 of Théorie des nombres, Lucas attributes both stamp problems to Lemoine. The questions about growth are modern versions. Lunnon studied rectangular and higher-dimensional maps in 1971.",
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"origin_label": "Early work"
+},
+"slots": [
+{
+"title": "Multi-dimensional map-folding",
+"meta": "W. F. Lunnon · The Computer Journal 14 (1971), 75–80",
+"href": "https://doi.org/10.1093/comjnl/14.1.75",
+"state": "available",
+"also": [
+{
+"title": "Foldings and Meanders · Stéphane Legendre, §§2 and 7",
+"href": "https://arxiv.org/pdf/1302.2025"
+},
+{
+"title": "Labelled strips · OEIS A000136",
+"href": "https://oeis.org/A000136"
+},
+{
+"title": "Square maps · OEIS A001418",
+"href": "https://oeis.org/A001418"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"Label all $mn$ panels of a rectangular $m\\times n$ sheet. Fold along the grid lines until the panels lie in one flat stack, without tearing the paper or allowing it to pass through itself.",
+"Let $F(m,n)$ count the possible orders of the labels from top to bottom. Two folding sequences giving the same order count once. Reversing an order gives a different order when there is more than one panel. A strip of $n$ stamps has $T(n)=F(1,n)$."
+],
+"statement": "Find a general counting formula for $F(m,n)$ beyond enumeration of the possible layer orders. Even for strips, what is the exact growth constant $\\lambda=\\lim_{n\\to\\infty} T(n)^{1/n}$, and does $T(n+1)/T(n)$ converge to it?",
+"known": [
+"For a strip, draw the labels down the stack. Connect $1$ to $2$, $3$ to $4$, and so on along one side. On the other side connect $2$ to $3$, $4$ to $5$, and so on. A legal order has no crossings on either side. In $1324$ the pairs $(1,2)$ and $(3,4)$ alternate in height, forcing a crossing.",
+"For $n=1,2,3,4,5,6$ the strip counts are $1,2,6,16,50,144$. The first square map counts $F(n,n)$ are $1,8,1368,300608$.",
+"Legendre, §7, explains why the $n$th-root limit exists. This alone does not imply convergence of the successive ratios."
+],
+"source": "Lucas (1891), p. 120, Lunnon (1971) and Legendre, Foldings and Meanders, §§2 and 7",
+"checked": true,
+"caveat": "These are labelled stacks. Identifying reflected stacks, using blank stamps or prescribing the direction of each crease changes the counting problem."
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-10-problem.mp4",
+"poster": "problems/videos/other-10-problem.jpg",
+"captions": [
+[
+0,
+"Imagine a strip of four stamps. Give each one a number so you can tell them apart."
+],
+[
+6,
+"Fold along the joins until the stamps sit in a single stack."
+],
+[
+13,
+"Look from the side. The first fold goes right, the next goes left, then right again."
+],
+[
+19,
+"What if the middle two stamps swap places? The same neighbours must still be joined."
+],
+[
+25,
+"Now two folds cross on the right. The paper would have to pass through itself."
+],
+[
+31,
+"Of the 24 possible orders, just 16 work. Count each stack once, from top to bottom."
+],
+[
+39,
+"Arrange the same four stamps in a square. Now they join in two directions."
+],
+[
+45,
+"You can start at any corner and go either way round. That gives eight stacks."
+],
+[
+52,
+"The counts grow quickly. Can we predict them for any strip or rectangular map?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "É. Lucas, Théorie des nombres, vol. I, Gauthier-Villars, Paris (1891), p. 120. Problem suggested by É. Lemoine.",
+"url": "https://fr.wikisource.org/wiki/Page:Lucas_-_Th%C3%A9orie_des_nombres,_1891.pdf/154",
+"bibtex": "@book{Lucas1891,\n  author = {Lucas, Édouard},\n  title = {Théorie des nombres},\n  volume = {1},\n  publisher = {Gauthier-Villars},\n  address = {Paris},\n  year = {1891},\n  note = {See p. 120}\n}",
+"checked": true,
+"note": "On page 120, Examples II and III cover both the strip and the rectangular sheet. Lucas credits Lemoine for both questions."
+},
+"solutions": []
+}
+},
+{
+"id": "Other-11",
+"set": "other",
+"num": "11",
+"title": "The no-three-in-line problem",
+"topic": "Discrete geometry",
+"status": "partial",
+"label": "Partial",
+"explain": "Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 74 and for 76, 78 and 80. The maximum for arbitrary n remains unknown.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The database records individual configurations. Prellberg’s December preprint gives a separate bound for large grids.",
+"url": "https://arxiv.org/abs/2612.12629v1"
+},
+"sources": [
+"https://www.gutenberg.org/files/16713/16713-h/16713-h.htm",
+"https://arxiv.org/abs/2602.07751",
+"https://arxiv.org/abs/2612.12629v1",
+"https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html"
+],
+"page": "/problems/other-11.html",
+"original": "https://www.gutenberg.org/files/16713/16713-h/16713-h.htm",
+"history": {
+"posed_by": "Henry Ernest Dudeney",
+"posed_year": 1917,
+"note": "This date refers to puzzle 317 in Amusements in Mathematics. Dudeney specified two of the sixteen pawns on an eight-by-eight board. The general grid problem allows all positions to vary.",
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"origin_label": "Early work"
+},
+"slots": [
+{
+"title": "Constraint Satisfaction Programming for the No-three-in-line Problem",
+"meta": "Thomas Prellberg · February 2026 preprint · explicit constructions",
+"href": "https://arxiv.org/abs/2602.07751",
+"state": "available",
+"also": [
+{
+"title": "A discrete wavefront construction · December 2026 preprint",
+"href": "https://arxiv.org/abs/2612.12629v1"
+},
+{
+"title": "Flammenkamp’s database of configurations · updated 14 December 2026",
+"href": "https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"Use the grid of $n^2$ points $G_n=\\{1,\\ldots,n\\}^2$. Three distinct points are collinear if one straight line passes through all three. This includes lines of any slope.",
+"Let $D(n)$ be the largest size of a subset of $G_n$ containing no collinear triple."
+],
+"statement": "Determine $D(n)$ for arbitrary $n\\ge2$. Can one always choose $2n$ points? If equality eventually fails, how large is $D(n)$ compared with $n$?",
+"known": [
+"Each row holds at most two chosen points, so $D(n)\\le2n$. Equality forces exactly two in every row and every column. For $n=3$, leaving out the main diagonal gives six valid points.",
+"Prellberg’s February 2026 preprint gives constructions for $2\\le n\\le60$. By 14 December, Flammenkamp’s database included examples through $74$ and for $76,78,80$. Harrison Green found the configuration for $n=80$.",
+"A December 2026 preprint by Prellberg reports the computer-assisted lower bound $D(n)\\ge (1.5050371-o(1))n$. Here the error in the coefficient tends to zero as $n$ grows."
+],
+"source": "Dudeney, puzzle 317, and Prellberg, Constraint Satisfaction Programming for the No-three-in-line Problem, §1",
+"checked": true,
+"caveat": "The grid has $n$ points along each side. Counting the corners of $n\\times n$ unit squares instead would give $n+1$ points per side."
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-11-problem.mp4",
+"poster": "problems/videos/other-11-problem.jpg",
+"captions": [
+[
+0,
+"Pick points on a square grid. Three on the same straight line spoil your arrangement."
+],
+[
+6.5,
+"Watch out for diagonals, too. Even a line that goes two across and one down counts."
+],
+[
+13,
+"A row can hold at most two points. With five rows, that gives a ceiling of ten."
+],
+[
+20,
+"To reach ten, we also need exactly two points in each column. Is that enough?"
+],
+[
+26,
+"Look along the long diagonal. Three of the points still line up."
+],
+[
+32,
+"Move these two gold points across their rows. Each column still has two points."
+],
+[
+37,
+"Try every pair. This time, none of their lines hits a third point. Ten works!"
+],
+[
+45,
+"On a chessboard we can even fit sixteen. Again, every row has two."
+],
+[
+52,
+"For an n by n grid with n at least 2, can we always fit twice the side length?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "H. E. Dudeney, Amusements in Mathematics, Thomas Nelson and Sons (1917), puzzle 317, A Puzzle with Pawns.",
+"url": "https://www.gutenberg.org/files/16713/16713-h/16713-h.htm",
+"bibtex": "@book{Dudeney1917,\n  author = {Dudeney, Henry Ernest},\n  title = {Amusements in Mathematics},\n  publisher = {Thomas Nelson and Sons},\n  year = {1917},\n  note = {Puzzle 317, A Puzzle with Pawns},\n  url = {https://www.gutenberg.org/files/16713/16713-h/16713-h.htm}\n}",
+"checked": true,
+"note": "The linked edition contains the chessboard puzzle and its solution."
+},
+"solutions": []
+}
+},
+{
+"id": "Other-12",
+"set": "other",
+"num": "12",
+"title": "Rudin’s conjecture on squares in arithmetic progressions",
+"topic": "Additive number theory",
+"status": "solved",
+"label": "Solved",
+"explain": "Alexey Kravatskiy reduced the square-root bound to the abc conjecture. In December 2026 his external Lean project combined that argument with OpenAI’s proof of abc. The exact maximising progression is a separate question.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean",
+"publication": {
+"label": "Preprint",
+"note": "The combined proof is recorded in an external Lean repository. Its two components are available as preprints.",
+"url": "https://github.com/alexlegeartis/RudinConjecture",
+"leanScope": "The combined Lean development uses the formal abc theorem to discharge the preprint’s assumption."
+},
+"sources": [
+"https://arxiv.org/abs/2611.37753",
+"https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+"https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean",
+"https://github.com/alexlegeartis/RudinConjecture/actions/runs/49099745931",
+"https://math.mit.edu/~drew/abc/#classicalabc",
+"https://doi.org/10.1112/S1461157013000259"
+],
+"page": "/problems/other-12.html",
+"original": "https://doi.org/10.1512/iumj.1960.9.59013",
+"history": {
+"posed_by": "Walter Rudin",
+"posed_year": 1960,
+"note": "The November 2026 preprint assumes abc. The combined Lean build of 13 December uses OpenAI’s proof of abc to discharge that assumption. Kravatskiy credits OpenAI’s Dot for assistance with the reduction and formalisation.",
+"solved_by": "Alexey Kravatskiy and OpenAI",
+"solved_year": 2026,
+"checked": true
+},
+"slots": [
+{
+"title": "Rudin’s Conjecture on Squares in Arithmetic Progressions from the abc Conjecture",
+"meta": "Alexey Kravatskiy · November 2026 preprint · the reduction",
+"href": "https://arxiv.org/abs/2611.37753",
+"state": "available",
+"also": [
+{
+"title": "OpenAI · The abc conjecture (11 December 2026)",
+"href": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+},
+{
+"title": "Combined Lean theorems · pinned source",
+"href": "https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean"
+},
+{
+"title": "External build and axiom report · 13 December 2026",
+"href": "https://github.com/alexlegeartis/RudinConjecture/actions/runs/49099745931"
+},
+{
+"title": "González-Jiménez and Xarles · the strong version",
+"href": "https://doi.org/10.1112/S1461157013000259"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"Choose integers $a$ and $q\\ne0$. The $N$ terms are $a,a+q,\\ldots,a+(N-1)q$. Let $Q(N;q,a)$ count the terms equal to $m^2$ for some integer $m$.",
+"For example, $1,25,49,73,97,121$ has step $24$ and contains four squares, with square roots $1,5,7,11$."
+],
+"statement": "Does an absolute constant $C$ exist such that, for every $N\\ge1$, every starting term $a$ and every nonzero step $q$, $$Q(N;q,a)\\le C\\sqrt N\\,?$$",
+"known": [
+"The progression $1,2,\\ldots,N$ contains $\\lfloor\\sqrt N\\rfloor$ squares. A uniform bound of strictly smaller order is therefore impossible."
+],
+"source": "Rudin (1960), as formulated in Kravatskiy (2026), §1",
+"checked": true,
+"caveat": "The step must be nonzero. Otherwise repeating the same square $N$ times would defeat the bound."
+},
+"solution": {
+"formal": {
+"definitions": [
+"For a positive integer $b$, let $\\operatorname{rad}(b)$ be the product of its distinct prime divisors. The classical $abc$ bound says that for each $\\varepsilon\\gt0$ a constant $K_\\varepsilon$ bounds $z$ by $K_\\varepsilon\\operatorname{rad}(xyz)^{1+\\varepsilon}$ whenever $x+y=z$ are coprime positive integers."
+],
+"statement": "Yes. The maximum square count over all such progressions grows on the order of $\\sqrt N$. Kravatskiy’s reduction and the integer $abc$ bound together prove the required upper estimate.",
+"known": [
+"If many terms are squares, many pairs share the same index sum. Since $(a+iq)+(a+jq)=2a+(i+j)q$, this gives several representations of one number as a sum of two squares.",
+"Kravatskiy converts these representations into equations involving fourth powers. Applying $abc$ and combining the resulting estimates bounds the step in a reduced progression. Counting square roots modulo the step then gives the uniform bound.",
+"The external Lean build at revision 4c3aa6ce801a reports only propext, Classical.choice and Quot.sound for both RudinABC.uniformIntegerRudin and RudinABC.formalConjectures_rudin."
+],
+"source": "Kravatskiy (2026), Theorem 1, OpenAI (2026), The abc conjecture, and the combined Lean source, Unconditional.lean",
+"checked": true,
+"caveat": "This proves a bound up to a constant. It does not determine the exact maximum or prove the stronger conjecture about the progression $24j+1$."
+}
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-12-problem.mp4",
+"poster": "problems/videos/other-12-problem.jpg",
+"captions": [
+[
+0,
+"Count from 1 to 16. Which numbers can you make by multiplying a whole number by itself?"
+],
+[
+6,
+"There are four squares. Each new border of tiles turns one square into the next."
+],
+[
+13,
+"Now start at 1 and take equal jumps of 24. This is an arithmetic progression."
+],
+[
+19,
+"Four of the first six terms are squares. Look at their side lengths."
+],
+[
+26,
+"Compare longer lists. Counting by ones, we get six squares in 36 terms."
+],
+[
+32,
+"Keep the length the same, but count by 24. Now ten numbers are squares."
+],
+[
+39,
+"Each rise marks another square. Watch the gold staircase climb faster."
+],
+[
+46,
+"Both examples stay below twice the square root of the list length. Other steps may differ."
+],
+[
+52,
+"Rudin asked if one multiple of the square root works for every progression of N terms."
+]
+]
+},
+"solution": {
+"src": "problems/videos/other-12-solution.mp4",
+"poster": "problems/videos/other-12-solution.jpg",
+"captions": [
+[
+0,
+"In 2026 a Lean proof settled the square-root bound. Here is one idea behind it."
+],
+[
+6.5,
+"Pick the square terms at the two ends of this list. They add up to 170."
+],
+[
+11.5,
+"Another pair makes the same total. That works because the spacing is constant."
+],
+[
+17,
+"In a longer list, six pairs can even share a sum. Their square roots lie on one circle."
+],
+[
+25,
+"The number of pairs grows quickly, but there are fewer than twice as many totals as terms."
+],
+[
+31,
+"With enough squares, at least five pairs must share one total. That is the key to the proof."
+],
+[
+38,
+"Kravatskiy used equations with fourth powers and the abc theorem to bound the reduced step."
+],
+[
+45,
+"Counting the possible remainders of the square roots gives the final bound."
+],
+[
+52,
+"The combined proof uses OpenAI’s abc result. The exact maximum is a separate question."
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "W. Rudin, Trigonometric series with gaps, Journal of Mathematics and Mechanics 9 (1960), 203–227.",
+"url": "https://doi.org/10.1512/iumj.1960.9.59013",
+"bibtex": "@article{Rudin1960,\n  author = {Rudin, Walter},\n  title = {Trigonometric series with gaps},\n  journal = {Journal of Mathematics and Mechanics},\n  year = {1960},\n  volume = {9},\n  number = {2},\n  pages = {203--227},\n  doi = {10.1512/iumj.1960.9.59013}\n}",
+"checked": true,
+"note": "See also Kravatskiy, §1 and reference 9."
+},
+"solutions": [
+{
+"text": "A. Kravatskiy, Rudin’s Conjecture on Squares in Arithmetic Progressions from the abc Conjecture, arXiv:2611.37753 (2026), Theorem 1. See the linked Lean integration for the unconditional conclusion.",
+"url": "https://arxiv.org/abs/2611.37753",
+"bibtex": "@misc{Kravatskiy2026Rudin,\n  author = {Kravatskiy, Alexey},\n  title = {{Rudin}’s Conjecture on Squares in Arithmetic Progressions from the {abc} Conjecture},\n  year = {2026},\n  eprint = {2611.37753},\n  archivePrefix = {arXiv},\n  primaryClass = {math.NT},\n  note = {Combined Lean proof at revision 4c3aa6ce801a5231ba69d5d736a063bc595c3a76},\n  url = {https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean}\n}",
+"checked": true,
+"note": "The preprint alone proves an implication."
+},
+{
+"text": "OpenAI, The abc conjecture, preprint (11 December 2026). The combined proof uses the classical integer case.",
+"url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+"bibtex": "@misc{OpenAI2026abc,\n  author = {{OpenAI}},\n  title = {The {abc} conjecture},\n  year = {2026},\n  month = {December},\n  howpublished = {Preprint},\n  url = {https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf}\n}",
+"checked": true,
+"note": "Pinned revision 0a7d702ba75db81ba09de7600adeefcd637588c1."
+}
+]
+}
+},
+{
+"id": "Other-13",
+"set": "other",
+"num": "13",
+"title": "The Erdős–Rado sunflower conjecture",
+"topic": "Extremal set theory",
+"status": "solved",
+"label": "Solved",
+"explain": "For any fixed number of petals, an exponential number of sets suffices. OpenAI’s November 2026 preprint gives the bound. Its accompanying Lean files cover the fixed-base theorem for sets of equal size.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean",
+"publication": {
+"label": "Preprint",
+"note": "Theorem 1.1 also covers sets of size at most k. The authors supply separate Lean sources.",
+"url": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/README.md",
+"leanScope": "The Lean files cover the fixed-petal exponential bound for equal-size sets."
+},
+"sources": [
+"https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/README.md",
+"https://github.com/openai/math/blob/main/lean/docs/379.md#sunflowers",
+"https://gilkalai.wordpress.com/2026/12/09/the-sunflower-conjecture-matrix-multiplication-factoring-large-girth-graphs-and-a-million-other-things/",
+"https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean"
+],
+"page": "/problems/other-13.html",
+"original": "https://www.renyi.hu/~p_erdos/1960-04.pdf",
+"history": {
+"posed_by": "Paul Erdős and Richard Rado",
+"posed_year": 1960,
+"solved_by": "OpenAI",
+"solved_year": 2026,
+"checked": true,
+"note": "The 1960 paper introduced the question in the language of Δ-systems. The modern formulation here uses distinct sets."
+},
+"slots": [
+{
+"title": "An exponential bound for sunflowers",
+"meta": "OpenAI · Preprint · 24 November 2026 · Theorem 1.1",
+"href": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf",
+"state": "available",
+"also": [
+{
+"title": "Fixed-base theorem in Lean",
+"href": "https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean"
+},
+{
+"title": "Scope of the external formalisation",
+"href": "https://github.com/openai/math/blob/main/lean/docs/379.md#sunflowers"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"An $r$-sunflower consists of distinct sets $A_1,\\ldots,A_r$ with the same intersection $C$ for every pair. In symbols, $A_i\\cap A_j=C$ whenever $i\\ne j$. The core $C$ may be empty. The petals $A_i\\setminus C$ are pairwise disjoint.",
+"For example, $\\{1,2,3\\}$, $\\{1,4,5\\}$ and $\\{1,6,7\\}$ form a sunflower with core $\\{1\\}$."
+],
+"statement": "For each fixed integer $r\\ge3$, is there a constant $B_r$ such that, for every $k\\ge1$, any family of more than $B_r^k$ distinct $k$-element sets contains an $r$-sunflower? The same base must work for every $k$ and every finite ground set.",
+"known": [
+"Erdős and Rado gave the upper bound $k!(r-1)^k$ on the size of a family avoiding these sunflowers. The challenge was to remove the factorial.",
+"An exponential bound is necessary. Choose one element from each of $k$ disjoint blocks of size $r-1$. This gives $(r-1)^k$ sets. In a sunflower the choices in each block would have to be identical or all different. With only $r-1$ options they must be identical in every block, contradicting distinctness."
+],
+"source": "Erdős and Rado (1960), p. 86, in the modern fixed-petal formulation",
+"checked": true
+},
+"solution": {
+"formal": {
+"definitions": [
+"Colour each element independently with one of $k$ equally likely colours. Some colouring gives at least a $k!/k^k$ fraction of the sets all $k$ colours. Write each such set in colour order as a word. In $r$ distinct words, a sunflower occurs exactly when the letters in each column are all equal or all different."
+],
+"statement": "Theorem 1.1 of OpenAI’s preprint gives a bound of $B_r^k$ on the number of distinct sets of size at most $k$ that can avoid an $r$-sunflower. The base depends only on $r$.",
+"known": [
+"The key estimate bounds a sunflower-free collection of words by $M_r^k$ independently of the alphabet. The proof builds tensor operations that eliminate tuples with a partial repetition in a column. Only tuples repeating the same word survive all tests.",
+"The colouring argument then bounds the original family by $(k^k/k!)M_r^k\\le(eM_r)^k$. To include smaller sets, pad each to size $k$ with new elements used only by that set. This leaves all pairwise intersections unchanged."
+],
+"caveat": "The external Lean development covers existence of a base for equal-sized sets. The manuscript also estimates how the base depends on the number of petals.",
+"source": "OpenAI (2026), Theorem 1.1 and the reduction to words in Part I",
+"checked": true
+}
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-13-problem.mp4",
+"poster": "problems/videos/other-13-problem.jpg",
+"captions": [
+[
+0,
+"Take three sets of three numbers. Look at the numbers they share."
+],
+[
+6.5,
+"Every pair shares just the number 1. That common part is called the core."
+],
+[
+13,
+"Each set has two numbers of its own. These separate parts are the petals."
+],
+[
+19.5,
+"Together they form a sunflower. Even three disjoint sets work. Their core is empty."
+],
+[
+26,
+"How many sets can avoid a sunflower? Try choosing one letter from each pair."
+],
+[
+32.5,
+"Here are eight sets. In these three, only two share the letter a. That spoils it."
+],
+[
+39,
+"Any three distinct rows differ in some column. With two options, exactly two must agree there."
+],
+[
+45.5,
+"Every extra pair doubles the count. We get 2ᵏ sets with no three-petal sunflower."
+],
+[
+52,
+"For any fixed number of petals, can a constant raised to the set size force a sunflower?"
+]
+]
+},
+"solution": {
+"src": "problems/videos/other-13-solution.mp4",
+"poster": "problems/videos/other-13-solution.jpg",
+"captions": [
+[
+0,
+"For triples, give every number a random colour. Use that colour wherever the number appears."
+],
+[
+6.5,
+"Keep sets with every colour. For sets of size k, some colouring keeps at least a fraction e⁻ᵏ."
+],
+[
+13,
+"Read each surviving set in colour order. Each becomes a word, one letter per colour."
+],
+[
+19.5,
+"Equal entries give the core. Columns with all different entries give the separate petals."
+],
+[
+26,
+"A repeat in just two rows spoils this sunflower. Test each column for these partial repeats."
+],
+[
+32.5,
+"Now take three words with no sunflower. Choose three rows, allowing repeated choices."
+],
+[
+39,
+"The tests leave only triples in which all three rows are copies of the same word."
+],
+[
+45.5,
+"The hard step uses tensors to bound the number of words, even with unlimited letter choices."
+],
+[
+52,
+"Undoing the colouring still gives a constant raised to k. The conjecture is true."
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "P. Erdős and R. Rado, Intersection theorems for systems of sets, J. London Math. Soc. 35 (1960), 85–90, especially p. 86.",
+"url": "https://www.renyi.hu/~p_erdos/1960-04.pdf",
+"bibtex": "@article{ErdosRado1960intersection,\n  author = {Erd{\\H{o}}s, Paul and Rado, Richard},\n  title = {Intersection theorems for systems of sets},\n  journal = {Journal of the London Mathematical Society},\n  volume = {35},\n  pages = {85--90},\n  year = {1960},\n  doi = {10.1112/jlms/s1-35.1.85}\n}",
+"checked": true,
+"note": ""
+},
+"solutions": [
+{
+"text": "OpenAI, An exponential bound for sunflowers, preprint, 24 November 2026, Theorem 1.1.",
+"url": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf",
+"bibtex": "@misc{OpenAI2026sunflowers,\n  author = {{OpenAI}},\n  title = {An exponential bound for sunflowers},\n  year = {2026},\n  note = {Preprint, 24 November, Theorem 1.1},\n  url = {https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf}\n}",
+"checked": true,
+"note": ""
+}
+]
+}
+},
+{
+"id": "Other-14",
+"set": "other",
+"num": "14",
+"title": "Frankl’s union-closed sets conjecture",
+"topic": "Extremal set theory",
+"status": "partial",
+"label": "Partial",
+"explain": "In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family, but the full half remains open.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29",
+"publication": {
+"label": "Partial results",
+"note": "The 2024 journal article proves a universal frequency bound. Later preprints report improvements.",
+"url": "https://doi.org/10.37236/12232",
+"leanScope": "The external development proves a partial frequency bound above 0.4002. The target is 0.5."
+},
+"sources": [
+"https://doi.org/10.37236/12232",
+"https://arxiv.org/abs/2211.09055",
+"https://arxiv.org/abs/2609.08291",
+"https://aixiv.online/abs/2612.04396",
+"https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29"
+],
+"page": "/problems/other-14.html",
+"original": "https://arxiv.org/pdf/1309.3297#page=2",
+"history": {
+"posed_by": "Péter Frankl",
+"posed_year": 1979,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Bruhn and Schaudt trace Frankl’s formulation to 1979 and its first printed appearance to the 1985 volume Graphs and Order. They also record an earlier folklore attribution."
+},
+"slots": [
+{
+"title": "Improved lower bound for Frankl’s union-closed sets conjecture",
+"meta": "Alweiss, Huang and Sellke · Electronic Journal of Combinatorics (2024) · A partial bound",
+"href": "https://doi.org/10.37236/12232",
+"state": "available",
+"also": [
+{
+"title": "Gilmer’s first constant bound",
+"href": "https://arxiv.org/abs/2211.09055"
+},
+{
+"title": "Shao and Zhou’s computer-assisted bound (preprint)",
+"href": "https://aixiv.online/abs/2612.04396"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"Take a finite family $\\mathcal{F}$ of distinct finite sets. At least one member must be nonempty. The family is union-closed if $A\\cup B\\in\\mathcal{F}$ whenever $A,B\\in\\mathcal{F}$.",
+"For an element $x$ in the union of the family, let $d(x)$ count how many members contain $x$."
+],
+"statement": "Must there always be an element $x$ such that $$2d(x)\\ge |\\mathcal{F}|\\,?$$",
+"known": [
+"Half would be sharp. In the family $\\{\\varnothing,\\{1\\},\\{2\\},\\{1,2\\}\\}$, each element occurs twice. More generally, in a power set, toggling one element pairs every set containing it with one omitting it.",
+"Gilmer introduced an entropy argument for a universal constant bound. Alweiss, Huang and Sellke proved that some element occurs in at least a $(3-\\sqrt{5})/2\\approx0.382$ fraction of the family.",
+"A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990>0.4042$. This remains below $1/2$."
+],
+"source": "Frankl’s conjecture as recorded by Bruhn and Schaudt, pp. 1–2",
+"checked": true
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-14-problem.mp4",
+"poster": "problems/videos/other-14-problem.jpg",
+"captions": [
+[
+0,
+"Take two sets of letters. Their union contains every letter that appears in either set."
+],
+[
+6.5,
+"The letter b appears on both sides. In the union we write it only once."
+],
+[
+13,
+"Keep these three sets and add the empty set. We now have a family of four sets."
+],
+[
+19.5,
+"Take the union of any two. The result is already here. Our family is union-closed."
+],
+[
+26,
+"How often does each letter appear? The letter b turns up in three of the four sets."
+],
+[
+33,
+"Now take all eight subsets of three letters. This family is union-closed too."
+],
+[
+39,
+"Pair each set missing a with the same set plus a. Exactly half contain a."
+],
+[
+45.5,
+"The same pairing works for b and c. So half is the most we could guarantee."
+],
+[
+52,
+"In every finite union-closed family containing a nonempty set, must some element reach half?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "P. Frankl, union-closed sets conjecture (1979), recorded in H. Bruhn and O. Schaudt, The journey of the union-closed sets conjecture, arXiv:1309.3297 (2013), pp. 1–2.",
+"url": "https://arxiv.org/pdf/1309.3297#page=2",
+"bibtex": "@misc{BruhnSchaudt2013union,\n  author = {Bruhn, Henning and Schaudt, Oliver},\n  title = {The journey of the union-closed sets conjecture},\n  year = {2013},\n  archivePrefix = {arXiv},\n  eprint = {1309.3297},\n  note = {Conjecture of P{\\'e}ter Frankl, 1979}\n}",
+"checked": true,
+"note": "The citation points to the survey that documents the oral formulation."
+},
+"solutions": []
+}
+},
+{
+"id": "Other-15",
+"set": "other",
+"num": "15",
+"title": "Property B and the smallest non-colourable families",
+"topic": "Hypergraph colouring",
+"status": "open",
+"label": "Open",
+"explain": "Property B asks for a red–blue colouring in which every set contains both colours. The fewest sets that can make this impossible is known for set sizes up to four. Even the exact answer for five is open.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Grill and Linzmayer give explicit lower bounds. The later announcement is listed separately.",
+"url": "https://arxiv.org/abs/2403.05674"
+},
+"sources": [
+"https://www.renyi.hu/~p_erdos/1963-06.pdf",
+"https://arxiv.org/abs/2403.05674",
+"https://doi.org/10.1016/j.dam.2011.11.035",
+"https://ajc.maths.uq.edu.au/pdf/76/ajc_v76_p073.pdf#page=3",
+"https://www.sii.edu.cn/2026/1113/c27a1357/page.htm"
+],
+"page": "/problems/other-15.html",
+"original": "https://www.renyi.hu/~p_erdos/1961-11.pdf#page=33",
+"history": {
+"posed_by": "Paul Erdős and András Hajnal",
+"posed_year": 1961,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Erdős and Hajnal defined the minimum and asked for its order of growth in 1961. Erdős explicitly discussed the exact values in 1963.",
+"origin_label": "Early work"
+},
+"slots": [
+{
+"title": "Improved lower bounds for Property B",
+"meta": "Grill and Linzmayer · 2024 preprint · Theorem 1 gives bounds for set sizes five through nine",
+"href": "https://arxiv.org/abs/2403.05674",
+"state": "available",
+"also": [
+{
+"title": "Östergård’s exact result for four-element sets",
+"href": "https://doi.org/10.1016/j.dam.2011.11.035"
+},
+{
+"title": "A construction with 51 five-element sets",
+"href": "https://ajc.maths.uq.edu.au/pdf/76/ajc_v76_p073.pdf#page=3"
+},
+{
+"title": "November 2026 report on further lower bounds (in Chinese)",
+"href": "https://www.sii.edu.cn/2026/1113/c27a1357/page.htm"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"An $n$-uniform hypergraph is a finite set of vertices together with a family of distinct $n$-element subsets called edges. It has Property B if one can colour each vertex red or blue so that every edge contains both colours.",
+"Write $m(n)$ for the smallest possible number of edges in an $n$-uniform hypergraph without Property B. The number of vertices can vary."
+],
+"statement": "Determine $m(n)$ for $n\\ge5$. In particular, how few five-element sets can force a monochromatic set in every red–blue colouring?",
+"known": [
+"Three pairs forming a triangle force one pair of the same colour. Any two distinct pairs can be coloured with both colours on each pair. Thus $m(2)=3$. The first four values are $1,3,7,23$.",
+"All $n$-element subsets of $2n-1$ vertices give an example, since one colour must occupy at least $n$ vertices. Conversely, in an independent fair colouring each edge has probability $2^{1-n}$ of being monochromatic. Fewer than $2^{n-1}$ edges therefore admit a good colouring.",
+"For $n=5$, Grill and Linzmayer obtain $m(5)\\ge32$. A construction recorded by Aglave and co-authors gives $m(5)\\le51$. A November 2026 research announcement reports an improved lower bound of $35$."
+],
+"source": "Erdős and Hajnal (1961), p. 119, with the exact-value question discussed by Erdős (1963)",
+"checked": true
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-15-problem.mp4",
+"poster": "problems/videos/other-15-problem.jpg",
+"captions": [
+[
+0,
+"Colour the dots red or blue. Can every marked pair contain both colours?"
+],
+[
+6.5,
+"Two pairs are easy. If they share a red dot, the other two dots must both be blue."
+],
+[
+13,
+"Join those two dots. Three pairs force a same-colour pair. We write m(2) = 3."
+],
+[
+19.5,
+"For triples, try seven dots. Take the three sides, the three medians and the circle."
+],
+[
+26,
+"Each marked line or circle holds three dots. Can we put both colours in every triple?"
+],
+[
+32.5,
+"Fix one triple and another goes wrong. Could a different colouring work?"
+],
+[
+39,
+"All 128 colourings fail. Seven triples suffice, and six can never force a failure."
+],
+[
+45.5,
+"Call this minimum m(n) for sets of size n. For sets of four, the answer jumps to 23."
+],
+[
+52,
+"For sets of five, 51 can force a failure. How few are needed for five and larger sizes?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "P. Erdős and A. Hajnal, On a property of families of sets, Acta Math. Acad. Sci. Hungar. 12 (1961), 87–123, p. 119, Problem 12.",
+"url": "https://www.renyi.hu/~p_erdos/1961-11.pdf#page=33",
+"bibtex": "@article{ErdosHajnal1961families,\n  author = {Erd{\\H{o}}s, Paul and Hajnal, Andr{\\'a}s},\n  title = {On a property of families of sets},\n  journal = {Acta Mathematica Academiae Scientiarum Hungaricae},\n  volume = {12},\n  pages = {87--123},\n  year = {1961},\n  note = {Problem 12, p. 119},\n  url = {https://www.renyi.hu/~p_erdos/1961-11.pdf}\n}",
+"checked": true,
+"note": ""
+},
+"solutions": []
+}
+},
+{
+"id": "Other-16",
+"set": "other",
+"num": "16",
+"title": "Dedekind numbers",
+"topic": "Antichains & Boolean functions",
+"status": "open",
+"label": "Open",
+"explain": "The ninth Dedekind number was computed independently by two teams in 2023. For ten variables there are estimates and exact congruences, but the full integer remains unknown.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The published calculation covers nine variables. Two 2026 preprints give estimates and congruences for larger inputs.",
+"url": "https://doi.org/10.1145/3674147"
+},
+"sources": [
+"https://arxiv.org/abs/2304.00895",
+"https://doi.org/10.1145/3674147",
+"https://arxiv.org/abs/2607.08446",
+"https://arxiv.org/abs/2611.13887"
+],
+"page": "/problems/other-16.html",
+"original": "https://doi.org/10.1007/978-3-663-07224-9_1",
+"history": {
+"posed_by": "Richard Dedekind",
+"posed_year": 1897,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Dedekind’s original counting problem arose from operations on divisors. The modern convention counts both constant Boolean functions.",
+"origin_label": "Early work"
+},
+"slots": [
+{
+"title": "A Computation of the Ninth Dedekind Number Using FPGA Supercomputing",
+"meta": "Lennart Van Hirtum and co-authors · ACM Transactions on Reconfigurable Technology and Systems (2024)",
+"href": "https://doi.org/10.1145/3674147",
+"state": "available",
+"also": [
+{
+"title": "Independent matrix calculation by Christian Jäkel",
+"href": "https://arxiv.org/abs/2304.00895"
+},
+{
+"title": "Estimates for ten to fifteen variables",
+"href": "https://arxiv.org/abs/2607.08446"
+},
+{
+"title": "Exact residues for the next three numbers",
+"href": "https://arxiv.org/abs/2611.13887"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"An antichain is a collection of subsets of $[n]=\\{1,\\dots,n\\}$ in which no two distinct members satisfy $A\\subseteq B$. Count the empty collection too. The total is the Dedekind number $M(n)$.",
+"Equivalently, count functions $f:\\{0,1\\}^n\\to\\{0,1\\}$ such that increasing any input never lowers the output. Identify each input with its set of ones. The minimal sets producing output $1$ form an antichain and determine the whole function.",
+"For $n=2$ there are four subsets. Each makes an antichain by itself. The only two-member antichain is $\\{\\{1\\},\\{2\\}\\}$. Including the empty collection gives $M(2)=6$."
+],
+"statement": "Determine the exact values of $M(n)$ for $n\\ge 10$, beginning with $M(10)$.",
+"known": [
+"Jäkel and, independently, Van Hirtum and co-authors computed $M(9)$ in 2023. The answer has $42$ decimal digits.",
+"Every collection of five-element subsets of $[10]$ is an antichain, giving the elementary bound $M(10)\\ge 2^{\\binom{10}{5}}=2^{252}$.",
+"A 2026 preprint by Fihman, Van Hirtum and Plessl estimates $M(10)$ at about $8.93\\times10^{78}$. A separate preprint by Pawelski, A. Szepietowski and B. Szepietowski gives the exact constraint $M(10)\\equiv 106\\pmod{210}$."
+],
+"source": "Dedekind (1897), with the modern formulation and counts in Fihman, Van Hirtum and Plessl (2026), Table 1",
+"checked": true
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-16-problem.mp4",
+"poster": "problems/videos/other-16-problem.jpg",
+"captions": [
+[
+0,
+"Start with two numbers, 1 and 2. Here are all four subsets, including the empty set."
+],
+[
+7,
+"Choose some of the sets. The rule is that no chosen set can contain another one."
+],
+[
+13,
+"You can choose the two sets in the middle together. A selection like this is an antichain."
+],
+[
+18,
+"Choosing nothing counts. You can also choose any one of the four sets on its own."
+],
+[
+25,
+"Add the one allowed pair. That makes six antichains, the second Dedekind number."
+],
+[
+33,
+"With three numbers there are eight subsets. The gold dots show all twenty antichains."
+],
+[
+41,
+"With nine numbers, even writing down the answer takes forty-two digits."
+],
+[
+46,
+"With ten, there are 252 sets of size five. You can choose or skip each one freely."
+],
+[
+52,
+"That alone gives two to the power 252 choices. How many are there when all sizes are allowed?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "R. Dedekind, Über Zerlegungen von Zahlen durch ihre grössten gemeinsamen Theiler, Fest-Schrift der Herzoglichen Technischen Hochschule Carolo-Wilhelmina (1897), 1–40.",
+"url": "https://doi.org/10.1007/978-3-663-07224-9_1",
+"bibtex": "@incollection{Dedekind1897Zerlegungen,\n  author = {Dedekind, Richard},\n  title = {Über Zerlegungen von Zahlen durch ihre grössten gemeinsamen Theiler},\n  booktitle = {Fest-Schrift der Herzoglichen Technischen Hochschule Carolo-Wilhelmina},\n  publisher = {Vieweg+Teubner Verlag},\n  year = {1897},\n  pages = {1--40},\n  doi = {10.1007/978-3-663-07224-9_1}\n}",
+"checked": true,
+"note": "The antichain and Boolean-function descriptions are equivalent modern formulations."
+},
+"solutions": []
+}
+},
+{
+"id": "Other-17",
+"set": "other",
+"num": "17",
+"title": "Ramsey numbers and their growth",
+"topic": "Graph theory & Ramsey theory",
+"status": "open",
+"label": "Open",
+"explain": "How large a complete graph forces a single-colour clique? Exoo’s construction and the upper bound of Angeltveit and McKay leave four possible values for R(5,5). The exponential growth rate of the diagonal numbers also remains open.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The bound of 46 appeared in the Journal of Graph Theory. The diagonal estimates cited below come from preprints.",
+"url": "https://doi.org/10.1002/jgt.70029"
+},
+"sources": [
+"https://doi.org/10.1002/jgt.70029",
+"https://arxiv.org/abs/2409.15709",
+"https://arxiv.org/abs/2612.04894",
+"https://doi.org/10.1002/jgt.3190130113",
+"https://hexagonmath.org/pdf/2612.03629v1#page=1"
+],
+"page": "/problems/other-17.html",
+"original": "https://doi.org/10.1112/plms/s2-30.1.264",
+"history": {
+"posed_by": "Frank P. Ramsey",
+"posed_year": 1930,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Ramsey’s 1930 paper establishes the existence of finite thresholds. The date refers to the theorem, not to the first appearance of the particular question about five vertices.",
+"origin_label": "Founding theorem"
+},
+"slots": [
+{
+"title": "The upper bound R(5,5) ≤ 46",
+"meta": "Vigleik Angeltveit and Brendan D. McKay · Journal of Graph Theory (2026)",
+"href": "https://doi.org/10.1002/jgt.70029",
+"state": "available",
+"also": [
+{
+"title": "Open preprint of the bound",
+"href": "https://arxiv.org/abs/2409.15709"
+},
+{
+"title": "Chen, Fan and Wang on the diagonal growth rate (preprint)",
+"href": "https://arxiv.org/abs/2612.04894"
+},
+{
+"title": "Exoo · a 42-vertex colouring",
+"href": "https://doi.org/10.1002/jgt.3190130113"
+},
+{
+"title": "Grenfell · a diagonal bound below 3.105 to the power n",
+"href": "https://hexagonmath.org/pdf/2612.03629v1#page=1"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"In the complete graph $K_N$ every pair of vertices is joined by an edge. Colour each edge red or blue. A red clique on $s$ vertices has all $\\binom{s}{2}$ internal edges red, and similarly for blue.",
+"The Ramsey number $R(s,t)$ is the least $N$ for which every such colouring contains a red clique on $s$ vertices or a blue clique on $t$ vertices."
+],
+"statement": "Determine $R(5,5)$. More generally, find the growth of $R(n,n)$ as $n\\to\\infty$. In particular, does $R(n,n)^{1/n}$ have a limit, and if so what is it?",
+"known": [
+"A red pentagon with blue diagonals avoids both colours of triangle. On six vertices, pick one vertex. At least three of its five incident edges share a colour, say red. A red edge among the three neighbours completes a red triangle. Otherwise those neighbours form a blue triangle. Hence $R(3,3)=6$.",
+"Exoo gave a colouring on $42$ vertices avoiding both colours of five-clique. Angeltveit and McKay proved the upper bound by combining linear programming with computer searches. Thus $43\\le R(5,5)\\le46$.",
+"A random colouring gives $R(n,n)\\ge 2^{n/2}$ for large $n$. In December 2026, Chen, Fan and Wang reported an upper bound of $3.4451^n$. A later preprint by Mack Grenfell reports $R(n,n)\\le 3.1049885226^n$ for all sufficiently large $n$. The exponential growth rate remains unknown."
+],
+"source": "Ramsey (1930) for existence, Exoo (1989) and Angeltveit and McKay (2026) for the finite bounds, and Theorem 1 of each cited December 2026 preprint for the asymptotic estimates",
+"checked": true
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-17-problem.mp4",
+"poster": "problems/videos/other-17-problem.jpg",
+"captions": [
+[
+0,
+"Put five points in a ring. Join every pair, using red around the edge and blue inside."
+],
+[
+7.8,
+"Look for a triangle with all three sides the same colour. Neither colour has one."
+],
+[
+14,
+"Now take six points. Pick any one of them and look at its five connections."
+],
+[
+20.8,
+"At least three must share a colour. Say they are red. Look at their three far ends."
+],
+[
+28,
+"If even one edge between those ends is red, it completes a red triangle."
+],
+[
+33.5,
+"Otherwise all three edges between them are blue, so they form a blue triangle."
+],
+[
+40.5,
+"Six points always work. Five can fail. We write this as R(3, 3) = 6."
+],
+[
+46.5,
+"Now ask for five points with all ten edges the same colour."
+],
+[
+52,
+"The answer lies between 43 and 46. Which is it? How fast does the answer grow for larger groups?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "F. P. Ramsey, On a problem of formal logic, Proceedings of the London Mathematical Society (2) 30 (1930), 264–286.",
+"url": "https://doi.org/10.1112/plms/s2-30.1.264",
+"bibtex": "@article{Ramsey1930Logic,\n  author = {Ramsey, Frank P.},\n  title = {On a Problem of Formal Logic},\n  journal = {Proceedings of the London Mathematical Society},\n  series = {2},\n  volume = {30},\n  year = {1930},\n  pages = {264--286},\n  doi = {10.1112/plms/s2-30.1.264}\n}",
+"checked": true,
+"note": "Founding theorem. The quantitative questions are later developments."
+},
+"solutions": []
+}
+},
+{
+"id": "Other-18",
+"set": "other",
+"num": "18",
+"title": "Van der Waerden numbers",
+"topic": "Arithmetic progressions & Ramsey theory",
+"status": "open",
+"label": "Open",
+"explain": "Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first unresolved length.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "The six-term two-colour value is exact. The seven-term construction supplies a lower bound.",
+"url": "https://doi.org/10.1080/10586458.2008.10129025"
+},
+"sources": [
+"https://doi.org/10.1080/10586458.2008.10129025",
+"https://doi.org/10.4153/CMB-1979-012-1",
+"https://leapsinbounds.org/constants/van-der-waerden-2-7/",
+"https://arxiv.org/abs/2608.20824"
+],
+"page": "/problems/other-18.html",
+"original": "https://cir.nii.ac.jp/crid/1573387449045250304?lang=en",
+"history": {
+"posed_by": "B. L. van der Waerden",
+"posed_year": 1927,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "In 1927 van der Waerden proved the existence theorem associated with Baudet’s conjecture. Determining the least thresholds is a family of quantitative questions.",
+"origin_label": "Founding theorem"
+},
+"slots": [
+{
+"title": "The van der Waerden number W(2,6) is 1132",
+"meta": "Michal Kouril and Jerome L. Paul · Experimental Mathematics (2008)",
+"href": "https://doi.org/10.1080/10586458.2008.10129025",
+"state": "available",
+"also": [
+{
+"title": "Rabung’s progression-free colourings",
+"href": "https://doi.org/10.4153/CMB-1979-012-1"
+},
+{
+"title": "A checked construction on 3703 integers",
+"href": "https://leapsinbounds.org/constants/van-der-waerden-2-7/"
+},
+{
+"title": "General two-colour lower bound by Campos, Fox and Schildkraut",
+"href": "https://arxiv.org/abs/2608.20824"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"An arithmetic progression of length $k$ is a list $a,a+d,\\dots,a+(k-1)d$ with positive integers $a,d$. Its terms are equally spaced, and the gap $d$ can be larger than one.",
+"Write $W(r,k)$ for the least $N$ such that every colouring of $\\{1,\\dots,N\\}$ with $r$ colours contains a length-$k$ arithmetic progression whose terms all have the same colour. Here the number of colours comes first."
+],
+"statement": "Determine the exact values of $W(r,k)$ for general $r,k\\ge 2$. A concrete target is $W(2,7)$.",
+"known": [
+"The colouring $\\mathrm{RRBBRRBB}$ of $1$ to $8$ has no monochromatic three-term progression. Every two-colouring of $1$ to $9$ has one, so $W(2,3)=9$.",
+"Kouril and Paul proved $W(2,6)=1132$. For seven terms, Rabung’s construction colours $3703$ integers without a monochromatic progression of length seven, giving $W(2,7)\\ge3704$.",
+"For increasing $k$, a 2026 preprint by Campos, Fox and Schildkraut gives $W(2,k)\\ge(1-o(1))k2^{k-1}$."
+],
+"source": "Van der Waerden (1927), Rabung (1979), Kouril and Paul (2008), and Campos, Fox and Schildkraut (2026)",
+"checked": true
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-18-problem.mp4",
+"poster": "problems/videos/other-18-problem.jpg",
+"captions": [
+[
+0,
+"Colour the numbers from one to eight red or blue. Can you spot three equally spaced red numbers?"
+],
+[
+7.6,
+"Here they are. From two to five we add three. From five to eight we add three again."
+],
+[
+13,
+"Try a different colouring. Check every triple at gaps of one, two and three. All mix colours."
+],
+[
+22,
+"Each dot now stands for a whole colouring. Remove those with a single-colour triple."
+],
+[
+27.5,
+"Only six of the 256 choices survive. Can any of them stretch to nine numbers?"
+],
+[
+33.5,
+"Put red at the end of each row. Every time, three equally spaced red numbers appear."
+],
+[
+38.5,
+"Try blue instead. All six rows now contain a blue triple."
+],
+[
+43.5,
+"Nine numbers force a triple. Longer patterns can require many more numbers."
+],
+[
+52,
+"For seven terms we need at least 3704 numbers. What is the exact threshold?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "B. L. van der Waerden, Beweis einer Baudetschen Vermutung, Nieuw Archief voor Wiskunde 15 (1927), 212–216.",
+"url": "https://cir.nii.ac.jp/crid/1573387449045250304?lang=en",
+"bibtex": "@article{VanDerWaerden1927Baudet,\n  author = {van der Waerden, B. L.},\n  title = {Beweis einer {Baudetschen} Vermutung},\n  journal = {Nieuw Archief voor Wiskunde},\n  volume = {15},\n  year = {1927},\n  pages = {212--216},\n  url = {https://cir.nii.ac.jp/crid/1573387449045250304?lang=en}\n}",
+"checked": true,
+"note": "The link is a bibliographic record for the original existence theorem."
+},
+"solutions": []
+}
+},
+{
+"id": "Other-19",
+"set": "other",
+"num": "19",
+"title": "Counting self-avoiding walks",
+"topic": "Lattice paths & enumeration",
+"status": "open",
+"label": "Open",
+"explain": "On the square lattice, a walk can never return to a vertex it has already visited. Exact counts are available for many lengths. The precise growth law and the exact value of its exponential factor remain open.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/tejasvi/connective-constant-bound/tree/v8",
+"publication": {
+"label": "Partial results",
+"note": "The 2026 preprints bound the growth. The external Lean supplement concerns one upper bound for the connective constant.",
+"url": "https://arxiv.org/abs/2612.12470v2",
+"leanScope": "The linked development concerns an upper bound on the growth constant."
+},
+"sources": [
+"https://arxiv.org/abs/1309.6709",
+"https://doi.org/10.1103/PhysRevLett.49.1062",
+"https://arxiv.org/abs/2612.12470v2",
+"https://hexagonmath.org/2611.00474v2",
+"https://github.com/tejasvi/connective-constant-bound/tree/v8"
+],
+"page": "/problems/other-19.html",
+"original": "https://doi.org/10.1039/TF9474300012",
+"history": {
+"posed_by": "W. J. C. Orr",
+"posed_year": 1947,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Orr studied lattice models for polymer chains in 1947. The specific two-dimensional exponent in this question comes from Nienhuis’s 1982 prediction.",
+"origin_label": "Early work"
+},
+"slots": [
+{
+"title": "Exact enumeration on the square lattice",
+"meta": "Iwan Jensen · Transfer matrices and counts through 79 steps",
+"href": "https://arxiv.org/abs/1309.6709",
+"state": "available",
+"also": [
+{
+"title": "Nienhuis’s critical exponent prediction",
+"href": "https://doi.org/10.1103/PhysRevLett.49.1062"
+},
+{
+"title": "Lu on the error in the exponential approximation",
+"href": "https://arxiv.org/abs/2612.12470v2"
+},
+{
+"title": "Tomar’s upper bound on the connective constant",
+"href": "https://hexagonmath.org/2611.00474v2"
+},
+{
+"title": "External Lean files for Tomar’s upper bound",
+"href": "https://github.com/tejasvi/connective-constant-bound/tree/v8"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"Start at $v_0=(0,0)$ in the square lattice $\\mathbb Z^2$. At each step move one unit north, south, east or west. A walk $v_0,\\dots,v_n$ is self-avoiding if all $n+1$ vertices are distinct.",
+"Let $c_n$ count these walks. Rotations and reflections count separately whenever they give different step sequences. The first counts are $1,4,12,36,100$ for $n=0,1,2,3,4$.",
+"Splitting a walk after $m$ steps and translating its tail to the origin gives $c_{m+n}\\le c_m c_n$. Subadditivity of $\\log c_n$ then gives the connective constant $\\mu=\\lim_{n\\to\\infty}c_n^{1/n}$."
+],
+"statement": "Find an effective formula for $c_n$ and determine its asymptotic growth. In particular, find $\\mu$ exactly and decide whether there is a constant $A>0$ such that $$c_n\\sim A\\mu^n n^{11/32}.$$",
+"known": [
+"At four steps there are $4\\cdot3^3=108$ walks that avoid immediate reversals. Eight trace a unit square back to the starting vertex, leaving $c_4=100$.",
+"Jensen computed the counts through $79$ steps. In a 2026 preprint, Tomar reports $\\mu\\le 2.6586513$ with accompanying Lean files. Those files address this upper bound only.",
+"Lu’s December 2026 preprint gives $0\\le\\log(c_n/\\mu^n)\\le\\exp(C\\sqrt{\\log n})$ for some constant $C$ and all $n\\ge2$. The predicted power $11/32$ would give a much sharper logarithmic correction."
+],
+"source": "Orr (1947) for the early model, Nienhuis (1982) for the exponent prediction, and Lu (2026), Section 1, for the square-lattice formulation",
+"checked": true,
+"caveat": "The question concerns the square lattice. Changing the permitted steps or the lattice changes the counting sequence."
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-19-problem.mp4",
+"poster": "problems/videos/other-19-problem.jpg",
+"captions": [
+[
+0,
+"Start at the gold dot. Move one step at a time along the grid lines."
+],
+[
+7.5,
+"Never visit a point twice. This red arrow leads to a point we already used."
+],
+[
+14,
+"How many walks can you make? The first step has four possible directions."
+],
+[
+19,
+"Going straight back is forbidden. That leaves three choices for the second step."
+],
+[
+24,
+"The third step also has three choices. So there are 36 walks of three steps."
+],
+[
+29,
+"A fourth step suggests 108 walks. But watch these eight paths close a square."
+],
+[
+34.5,
+"Each lands back on its starting point. Take away those eight and 100 remain."
+],
+[
+40,
+"Here are all 100. We count different directions separately, even when the shapes match."
+],
+[
+46,
+"As walks get longer, more of the old path can get in the way."
+],
+[
+52,
+"Can we find a formula for the count and predict how fast it grows?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "W. J. C. Orr, Statistical treatment of polymer solutions at infinite dilution, Transactions of the Faraday Society 43 (1947), 12–27.",
+"url": "https://doi.org/10.1039/TF9474300012",
+"bibtex": "@article{Orr1947Polymer,\n  author = {Orr, W. J. C.},\n  title = {Statistical treatment of polymer solutions at infinite dilution},\n  journal = {Transactions of the Faraday Society},\n  volume = {43},\n  year = {1947},\n  pages = {12--27},\n  doi = {10.1039/TF9474300012}\n}",
+"checked": true,
+"note": "An early lattice enumeration. Nienhuis’s later exponent prediction appears in the research materials."
+},
+"solutions": []
+}
+},
+{
+"id": "Other-20",
+"set": "other",
+"num": "20",
+"title": "Counting Kronecker coefficients",
+"topic": "Representations & symmetric functions",
+"status": "open",
+"label": "Open",
+"explain": "A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. Finding a direct rule with efficiently checkable objects for every triple remains open.",
+"reviewed": "2026-12-20",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Pak and Slonim give an almost-everywhere counting rule in a December 2026 preprint.",
+"url": "https://arxiv.org/abs/2612.28645"
+},
+"sources": [
+"https://arxiv.org/abs/2612.28645",
+"https://arxiv.org/abs/2612.11653",
+"https://hexagonmath.org/2612.02507v1",
+"https://arxiv.org/pdf/1105.3170#page=10",
+"https://arxiv.org/abs/2507.14026",
+"https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
+],
+"page": "/problems/other-20.html",
+"original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14",
+"history": {
+"posed_by": "Francis Murnaghan",
+"posed_year": 1938,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Murnaghan studied these coefficients in 1938. Stanley’s 1999 survey states the counting problem as Problem 10.",
+"origin_label": "Early work"
+},
+"slots": [
+{
+"title": "Almost all Kronecker coefficients have a combinatorial interpretation",
+"meta": "Pak and Slonim · preprint, December 2026 · partial result",
+"href": "https://arxiv.org/abs/2612.28645",
+"state": "available",
+"also": [
+{
+"href": "https://arxiv.org/abs/2612.11653",
+"title": "Lauda and Panova on two-row partitions"
+},
+{
+"href": "https://arxiv.org/pdf/1105.3170#page=10",
+"title": "Bessenrodt and van Willigenburg, Lemma 4.1 · the rule in the corners film"
+},
+{
+"href": "https://hexagonmath.org/2612.02507v1",
+"title": "Ganz’s approach via a global tiling"
+},
+{
+"title": "Stanley’s list · Problem 10, page 14",
+"href": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
+}
+],
+"kind": "paper"
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"For $\\lambda\\vdash n$ let $\\chi^\\lambda$ be the irreducible character of the symmetric group $S_n$ indexed by $\\lambda$.",
+"The Kronecker coefficients $g_{\\lambda\\mu\\nu}$ are defined by $\\chi^\\lambda\\chi^\\mu=\\sum_{\\nu\\vdash n}g_{\\lambda\\mu\\nu}\\chi^\\nu$ (pointwise product of characters); equivalently $g_{\\lambda\\mu\\nu}=\\frac{1}{n!}\\sum_{w\\in S_n}\\chi^\\lambda(w)\\chi^\\mu(w)\\chi^\\nu(w)\\in\\mathbb{N}$.",
+"In symmetric functions, $s_\\lambda*s_\\mu=\\sum_{\\nu}g_{\\lambda\\mu\\nu}\\,s_\\nu$, where $*$ is the internal (Kronecker) product."
+],
+"statement": "For every triple of partitions $\\lambda,\\mu,\\nu$ of the same integer, find a direct combinatorial rule that counts exactly $g_{\\lambda\\mu\\nu}$ objects. Such a rule would explain why the coefficient is nonnegative.",
+"source": "Richard Stanley, Positivity problems and conjectures in algebraic combinatorics, Problem 10",
+"checked": true,
+"known": [
+"For $n\\ge 3$, $g_{\\lambda,(n-1,1),\\lambda}$ is the number of removable corners of $\\lambda$ minus one. For $(3,2,1)$ there are three such corners, so the coefficient is $2$. See Bessenrodt and van Willigenburg, Lemma 4.1.",
+"Lauda and Panova treat a partition with at most two rows. Pak and Slonim give a single counting function that agrees with the coefficient on a fraction $1-O(1/n)$ of all triples of partitions of $n$.",
+"Ganz describes a tiling interpretation in which finding a root may require a global search. The stronger algorithmic version asks for objects that can be recognised in polynomial time."
+],
+"sourceURL": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
+}
+},
+"videos": {
+"problem": {
+"src": "problems/videos/other-20-problem.mp4",
+"poster": "problems/videos/other-20-problem.jpg",
+"captions": [
+[
+0,
+"Build a staircase with six squares. The rows have lengths 3, 2 and 1."
+],
+[
+6.25,
+"Each shape stands for a symmetry pattern. Combine the staircase with the purple shape."
+],
+[
+11.2,
+"How many copies of the staircase occur in the product? That number is a Kronecker coefficient."
+],
+[
+17,
+"Here we can count corners. Remove a square and keep the rows left aligned, longest first."
+],
+[
+23.5,
+"The shapes on the right show every way to do it. There are three choices."
+],
+[
+29.5,
+"For this product the rule skips the highest removable corner. Two choices remain."
+],
+[
+35,
+"Put (5, 1) between copies of any six-box shape. Count its removable corners and take away one."
+],
+[
+41,
+"The shape (4, 2) gives one copy. The rectangle has just one corner, so it gives zero."
+],
+[
+48,
+"This trick works because the middle shape has only one square below the first row."
+],
+[
+53.6,
+"Can we find objects to count directly, whatever three shapes of equal size we choose?"
+]
+]
+}
+},
+"cite": {
+"original": {
+"text": "F. D. Murnaghan, The analysis of the Kronecker product of irreducible representations of the symmetric group, Amer. J. Math. 60 (1938), 761–784.",
+"bibtex": "@article{Murnaghan1938analysis,\n  author = {Murnaghan, Francis D.},\n  title = {The analysis of the {K}ronecker product of irreducible representations of the symmetric group},\n  journal = {American Journal of Mathematics},\n  volume = {60},\n  year = {1938},\n  pages = {761--784},\n  doi = {10.2307/2371610}\n}",
+"url": "https://doi.org/10.2307/2371610",
+"checked": true,
+"note": "Murnaghan studied these coefficients in 1938. The request for a positive combinatorial rule is stated in Stanley’s survey."
+},
+"solutions": []
+},
+"crossListOf": "Stanley-10",
+"relatedFilm": {
+"id": "Stanley-10",
+"href": "/problems/stanley-10.html",
+"text": "Multiplying symmetries"
 }
 }
 ];

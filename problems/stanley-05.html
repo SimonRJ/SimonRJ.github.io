@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=25c4c301e2c2">
-<link rel="stylesheet" href="/assets/library.css?v=c8d2dfba284f">
+<link rel="stylesheet" href="/assets/library.css?v=3b3f66e39077">
 <script src="/assets/library-nav.js?v=9b48e9169b35" defer></script>
 <script src="/assets/lean/catalog.js?v=e64b928e0e35" defer></script>
-<script src="/assets/problems.js?v=218dbed84777" defer></script>
+<script src="/assets/problems.js?v=0c9279fb45bb" defer></script>
 <script src="/assets/lattice.js?v=d02e57b0d0f2" defer></script>
-<script src="/assets/welcome.js?v=94ade2788fc4" defer></script>
-<script src="/assets/workspace.js?v=11bf35d1e678" defer></script>
+<script src="/assets/welcome.js?v=d36ca6d3a809" defer></script>
+<script src="/assets/workspace.js?v=249703213c54" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,11 +38,11 @@
 <a href="/problems/">All problems</a>
 <h1>Stanley-05 · Decomposing k-fold acyclic complexes</h1>
 <p>Disproved · Lean 4 — Complete · Journal article</p>
-<p>Posed by Richard Stanley (1993)</p>
+<p>Posed by · Richard Stanley (1993)</p>
 <p>Result by Doolittle and Goeckner (2018)</p>
 <p>Doolittle and Goeckner constructed a 2-fold acyclic complex whose faces cannot be partitioned into Boolean intervals of rank two.</p>
 <p>Catalogue review · 2026-12-18</p>
-<h2>Question</h2>
+<h2 id="question">Question</h2>
 <p>A simplicial complex $\Delta$ is a family of finite sets (faces) closed under taking subsets; $\dim F=|F|-1$, so $\dim\emptyset=-1$. The link of a face is $\operatorname{lk}_\Delta F=\{G\in\Delta: G\cap F=\emptyset,\ G\cup F\in\Delta\}$, with $\operatorname{lk}_\Delta\emptyset=\Delta$.</p>
 <p>$\Delta$ is acyclic if its reduced homology vanishes: $\tilde H_i(\Delta;\mathbb{Q})=0$ for all $i$. It is $k$-fold acyclic if $\operatorname{lk}_\Delta F$ is acyclic for every face $F$ with $|F|\le k-1$ (that is, $\dim F\le k-2$), including $F=\emptyset$.</p>
 <p>For faces $F\subseteq F&#x27;$, the interval is $[F,F&#x27;]=\{H\in\Delta: F\subseteq H\subseteq F&#x27;\}$, a Boolean interval of rank $|F&#x27;|-|F|$.</p>
@@ -53,7 +53,10 @@
 <p><a href="https://doi.org/10.1016/0012-365X(93)90574-D">R. P. Stanley, A combinatorial decomposition of acyclic simplicial complexes, Discrete Math. 120 (1993), 175–182.</a></p>
 <p><a href="https://doi.org/10.5070/C61055379">J. Doolittle and B. Goeckner, Resolving Stanley&#x27;s conjecture on k-fold acyclic complexes, Combinatorial Theory 1 (2021), #13. arXiv:1811.08518.</a></p>
 <p><a href="/lean/#stanley-05">Doolittle and Goeckner’s Ω₃ in Lean 4</a> · 9 Lean files · Complete</p>
+<p><a href="https://github.com/SimonRJ/lean-proofs/tree/main/stanley-05">Source on GitHub</a></p>
 <p><a href="https://arxiv.org/abs/1811.08518">Solution by Doolittle and Goeckner</a> · Combinatorial Theory 1, article 13 (2021)</p>
+<p><a href="https://doi.org/10.5070/C61055379">Journal article (DOI)</a></p>
+<h2 id="video">Films</h2>
 <p><a href="/problems/videos/stanley-05-problem.mp4">Problem video</a></p>
 <p><a href="/problems/videos/stanley-05-solution.mp4">Solution video</a></p>
 </article></main>
