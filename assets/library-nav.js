@@ -32,6 +32,11 @@ window.libraryProblemId = query => {
     <a class="repository" href="https://github.com/SimonRJ/SimonRJ.github.io" aria-label="Website source on GitHub">GitHub <span aria-hidden="true">↗</span></a>
     <button id="library-toggle" type="button" aria-controls="library-menu" aria-expanded="false">Menu <span aria-hidden="true"></span></button>
   </div>`;
+  const rights = document.createElement('a');
+  rights.href = '/rights/';
+  rights.textContent = 'Rights & credits';
+  rights.style.cssText = 'display:block;width:fit-content;margin:20px auto 48px;color:#08665a;font:13px system-ui';
+  document.body.append(rights);
   const menu = bar.querySelector('nav'), btn = bar.querySelector('button');
   function open(state) {
     btn.setAttribute('aria-expanded', String(state));

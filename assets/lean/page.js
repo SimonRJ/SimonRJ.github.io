@@ -2,6 +2,7 @@
 // being built, and learn how to check it yourself.
 (function () {
   'use strict';
+  const linkOnly = p => ["opac-012","other-05","other-09","other-12","stanley-11"].includes(p.slug);
   var CAT = window.LEAN_CATALOG || [];
   var GL = window.LEAN_GLOSSARY || {};
   var TOURS = window.LEAN_TOURS || {};
@@ -129,6 +130,11 @@
       el('p', { class: 'lead', html: t.lead || '' }),
       el('p', { class: 'lp-statusnote', html: note })
     ]);
+    if (linkOnly(p)) {
+      left.querySelector('.lp-statusnote').textContent = 'External project. Read the source and its terms at the original host.';
+      left.appendChild(ghLink(p.browse,'Open original Lean source ↗','lp-btn'));
+      return left;
+    }
     var entries = keyDeclarations(p);
     if (entries.length) {
       var m = el('div', { class: 'lp-mains' }, [el('span', { text: 'Declarations' })]);
@@ -413,7 +419,9 @@
       el('label', { for: 'lp-select', class: 'sr', text: 'Choose a project' }), pick
     ]));
     main.appendChild(card(p));
+    if(p.status==='external' && !linkOnly(p)) main.appendChild(ghLink('/rights/#'+p.slug+'-code','Source licence and credits','lp-btn alt'));
     window.scrollTo(0, 0);
+    if (linkOnly(p)) {main.appendChild(foot());return;}
     if (p.status === 'external' && !p.headline) {
       appendReference(p);
       return;

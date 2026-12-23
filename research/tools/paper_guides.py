@@ -138,6 +138,7 @@ def build(problems):
         slots={s['kind']:s for s in record['slots']}
         if not slots.get('explained',{}).get('guide'):continue
         slug=record['id'].lower()
-        if slug=='other-18':continue
-        data=json.loads((INDEX/(slug+'.json')).read_text())
-        (ROOT/'read'/(slug+'.html')).write_text(guide_page(record,data,slots),encoding='utf-8')
+        # Published readers have per-edition attribution and independent guides.
+        # Never restore full text or automatic loading during a catalogue rebuild.
+        if (ROOT/'read'/(slug+'.html')).is_file(): continue
+        raise ValueError('Review source rights and create a guide before listing '+slug)

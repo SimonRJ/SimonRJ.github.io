@@ -1284,7 +1284,7 @@ window.LEAN_CATALOG = [
 "archive": "https://raw.githubusercontent.com/sheilman77/one_third_two_thirds_formal/2653622556af6971f11ee0e3304bd5c648eef38e/NOTT-native-decide.zip",
 "archiveOnly": true,
 "archiveDigest": "f698397661362859bc7c239bc0814de949ccefdc83fa3a598e2a86d55cf66ce5",
-"bundle": true,
+"bundle": false,
 "mains": [
 {
 "name": "conjecture",
@@ -2794,7 +2794,7 @@ window.LEAN_CATALOG = [
 "browse": "https://websites.umich.edu/~tfylam/SchubertLean.zip",
 "archive": "https://websites.umich.edu/~tfylam/SchubertLean.zip",
 "archiveOnly": true,
-"bundle": true,
+"bundle": false,
 "mains": [
 {
 "name": "schubert_product",
