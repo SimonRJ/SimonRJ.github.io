@@ -1,18 +1,23 @@
-// Things to play with on the overview page: Young's lattice and one activity from each of four solutions.
-// The visitor moves between them with the arrows or dots. Nothing changes by itself while the page is open.
-// A different one comes first each day. research/tools/check_play.py checks the mathematics used here.
+// The moving pictures on the overview page: four short films, each showing a problem and then its solution,
+// and Young's lattice to explore. The films play in turn until the visitor uses a control. They are drawn live,
+// so every picture is calculated here. research/tools/check_play.py and check_folds.js check them.
 (() => {
 'use strict';
+/* ---------- mathematics, without any drawing ---------- */
 const mod = (a, p) => (a % p + p) % p;
 const minus = v => String(v).replace('-', '−');
-
-/* ---------- mathematics, without any drawing ---------- */
+const sum = a => a.reduce((x, y) => x + y, 0);
+const span = n => Array.from({length: n}, (_, i) => i);
 function partitions(n, m = n) {
   if (!n) return [[]];
   const all = [];
   for (let k = Math.min(n, m); k; k--) for (const rest of partitions(n - k, k)) all.push([k, ...rest]);
   return all;
 }
+const hour = (shape, p = 5) => mod(shape[0] - shape.length, p);
+// The rule of the OPAC-001 paper for the 30 partitions of 9, as its Lean function turn5 gives it. Six circles of five.
+const CIRCLES = ['72 81 6111 32211 42111', '63 51111 222111 22221 54', '333 441 321111 621 3222', '4221 3111111 111111111 33111 3321', '4311 432 522 9 711', '2211111 5211 531 411111 21111111']
+  .map(c => c.split(' ').map(s => [...s].map(Number)));
 // Murnaghan–Nakayama rule: slide one bead k places down and look at how many beads it passes.
 function character(shape, mu) {
   if (!mu.length) return 1;
@@ -26,296 +31,320 @@ function character(shape, mu) {
   }
   return total;
 }
+// Share of the partitions of n with exactly j ones, for j = 0, 1, ..., top.
+function onesShare(n, top) {
+  const p = [1, ...Array(n).fill(0)];
+  for (let k = 1; k <= n; k++) for (let i = k; i <= n; i++) p[i] += p[i - k];
+  return span(top + 1).map(j => (p[n - j] - p[n - j - 1]) / p[n]);
+}
+const LIMIT = n => Math.round(16 / 25 * Math.sqrt(n)), THETA = 1 - Math.exp(-16 * Math.PI / (25 * Math.sqrt(6)));
 const around = (h, i, j) => [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]].filter(([a, b]) => h[a]?.[b] !== undefined);
 // A tile can flip when its number is above all its neighbours (−2) or below them all (+2).
 function flipStep(h, i, j) {
   const d = new Set(around(h, i, j).map(([a, b]) => h[a][b] - h[i][j]));
   return d.size === 1 ? 2 * [...d][0] : 0;
 }
-const goalHeight = (i, j) => i + j;
 // Gupta's distance formula: half the differences to the goal, measured from the best single number.
-function flipsLeft(h) {
-  const gap = h.flatMap((row, i) => row.map((v, j) => (goalHeight(i, j) - v) / 2));
-  const base = gap[0], q = gap.map(v => v - base).sort((a, b) => a - b), mid = q[q.length >> 1];
-  return q.reduce((s, v) => s + Math.abs(v - mid), 0);
+function flipsLeft(h, goal = (i, j) => i + j) {
+  const gap = h.flatMap((row, i) => row.map((v, j) => (goal(i, j) - v) / 2));
+  const q = gap.map(v => v - gap[0]).sort((a, b) => a - b), mid = q[q.length >> 1];
+  return sum(q.map(v => Math.abs(v - mid)));
 }
-// Card k takes one dot from each of three rows. Its dots are the digits of k in base 3.
-const dots = k => [Math.floor(k / 9), Math.floor(k / 3) % 3, k % 3];
-const sunflower = (a, b, c) => [0, 1, 2].every(r => new Set([a, b, c].map(k => dots(k)[r])).size !== 2);
-const clocks = {5: {n: 9, start: 4, fewest: 12}, 7: {n: 12, start: 2, fewest: 24}};
+const slope = (m, n) => span(m).map(i => span(n).map(j => 4 - i - j));
+// The shortest way from the slope to its opposite, one flip at a time: [[row, column], ...]
+function insideOut(m, n) {
+  const h = slope(m, n), plan = [];
+  while (flipsLeft(h)) {
+    const now = flipsLeft(h);
+    const next = span(m * n).map(k => [Math.floor(k / n), k % n]).find(([i, j]) => { const d = flipStep(h, i, j); if (!d) return false; h[i][j] += d; if (flipsLeft(h) < now) return true; h[i][j] -= d; return false; });
+    plan.push(next);
+  }
+  return plan;
+}
+const farthest = (m, n) => { const r = Math.min(m, n), s = Math.max(m, n); return r * (3 * s * s + r * r - 4 + 3 * ((r + s) % 2)) / 12; };
+// Mountain (+1) and valley (−1) creases. In the first, third, ... row the side creases read the other way round.
+const sideFold = (h, i, j) => (i % 2 ? 1 : -1) * Math.sign(h[i][j + 1] - h[i][j]);
+const rowFold = (h, i, j) => Math.sign(h[i + 1][j] - h[i][j]);
+const STAIRS = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [2, 0]], BLOCK = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2]];
+const reached = (cells, n = 5) => { const has = new Set(cells.map(String)), out = new Map(); for (const [i, j] of cells) for (const c of [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]]) if (c.every(v => v >= 0 && v < n) && !has.has(String(c))) out.set(String(c), c); return [...out.values()]; };
+const oldLimit = k => { let v = 1; for (let i = 1; i <= k; i++) v *= 2 * i; return v; }; // k! times 2 to the power k
+const COLOURING = ['012', '110', '020', '221', '102', '001', '211', '202', '121'].map(s => [...s].map(Number));
 
-/* ---------- small helpers ---------- */
-const NS = 'http://www.w3.org/2000/svg';
-function node(tag, attrs = {}, parent, text) {
-  const el = document.createElement(tag);
-  for (const k in attrs) el.setAttribute(k, attrs[k]);
-  if (text !== undefined) el.textContent = text;
-  parent?.append(el);
-  return el;
+/* ---------- drawing ---------- */
+const C = {ink: '#17283c', soft: '#546675', line: '#94b5ae', faint: '#cbdad5', paper: '#fcfcf8', mint: '#dcece6', teal: '#36776e', deep: '#0a645a', gold: '#eab45f', brown: '#89561a', rust: '#c17f25', sand: '#fdf0d6', red: '#c0501f', blue: '#3b6fb5', plum: '#7d5a9e'};
+const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const go = (s, from, to) => ease((s - from) / (to - from));
+const mix = (a, b, k) => a + (b - a) * k;
+class Pen {
+  constructor(canvas) { this.canvas = canvas; this.c = canvas.getContext('2d'); canvas.width = 1160; canvas.height = 800; }
+  start() { const c = this.c; c.setTransform(2, 0, 0, 2, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, 580, 400); }
+  fade(a, f) { if (a <= 0) return; const c = this.c, was = c.globalAlpha; c.globalAlpha = was * Math.min(1, a); f(); c.globalAlpha = was; }
+  box(x, y, w, h, fill, edge, r = 2, width = 1.4) { const c = this.c; c.beginPath(); if (r && c.roundRect) c.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); else c.rect(x, y, w, h); if (fill) { c.fillStyle = fill; c.fill(); } if (edge) { c.strokeStyle = edge; c.lineWidth = width; c.stroke(); } }
+  disc(x, y, r, fill, edge, width = 1.6) { const c = this.c; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); if (fill) { c.fillStyle = fill; c.fill(); } if (edge) { c.strokeStyle = edge; c.lineWidth = width; c.stroke(); } }
+  line(points, colour, width = 2, dash) { const c = this.c; c.beginPath(); points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.strokeStyle = colour; c.lineWidth = width; c.lineCap = c.lineJoin = 'round'; c.setLineDash(dash || []); c.stroke(); c.setLineDash([]); }
+  area(points, fill, edge, width = 2) { const c = this.c; c.beginPath(); points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (edge) { c.strokeStyle = edge; c.lineWidth = width; c.lineJoin = 'round'; c.stroke(); } }
+  text(x, y, words, size = 20, colour = C.ink, align = 'center', weight = 600) { const c = this.c; c.font = weight + ' ' + size + 'px Inter, system-ui, sans-serif'; c.fillStyle = colour; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(words, x, y + size * .04); }
 }
-function draw(tag, attrs, parent, text) {
-  const el = document.createElementNS(NS, tag);
-  for (const k in attrs) el.setAttribute(k, attrs[k]);
-  if (text !== undefined) el.textContent = text;
-  parent.append(el);
-  return el;
-}
-function tappable(el, label, action) {
-  el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', label);
-  el.classList.add('tap');
-  el.addEventListener('click', action);
-  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); action(e); } });
-}
-// Pictures are drawn afresh after each move, so keep the keyboard on the same square.
-function redraw(svg, paint) {
-  const at = svg.contains(document.activeElement) ? document.activeElement.getAttribute('data-key') : null;
-  svg.replaceChildren(); paint();
-  if (at !== null) (svg.querySelector('[data-key="' + at + '"][tabindex]') || svg.querySelector('[tabindex]'))?.focus({preventScroll: true});
-}
-function stage(panel, label) {
-  const box = node('div', {class: 'graph'}, panel);
-  return draw('svg', {viewBox: '0 0 580 400', role: 'group', 'aria-label': label}, box);
-}
-function foot(panel, tip) {
-  node('p', {class: 'play-tip'}, panel, tip);
-  const say = node('p', {class: 'play-say', 'aria-live': 'polite'}, panel);
-  const row = node('div', {class: 'play-row'}, panel);
-  return {
-    say(text, won) { say.textContent = text; say.classList.toggle('won', !!won); },
-    button(text, action, label) { const b = node('button', {type: 'button'}, row, text); if (label) b.setAttribute('aria-label', label); b.onclick = action; return b; },
-    choose(name, options, value, action) {
-      const group = node('div', {class: 'play-pick', role: 'group', 'aria-label': name}, row);
-      for (const [v, text] of options) {
-        const b = node('button', {type: 'button', 'aria-pressed': String(v === value)}, group, text);
-        b.onclick = () => { for (const c of group.children) c.setAttribute('aria-pressed', String(c === b)); action(v); };
-      }
-    },
-    source(href, text) { node('a', {href}, row, text + ' →'); }
-  };
+const width = (shape, z) => shape[0] * z, height = (shape, z) => shape.length * z;
+function shapeAt(g, shape, x, y, z, fill = C.mint, edge = C.teal) { shape.forEach((v, i) => { for (let j = 0; j < v; j++) g.box(x + j * z + .5, y + i * z + .5, z - 1, z - 1, fill, edge, z > 14 ? 3 : 0, z > 14 ? 1.4 : .8); }); }
+const centred = (g, shape, cx, cy, z, fill, edge) => shapeAt(g, shape, cx - width(shape, z) / 2, cy - height(shape, z) / 2, z, fill, edge);
+const spot = (cx, cy, r, h, p) => [cx + r * Math.sin(2 * Math.PI * h / p), cy - r * Math.cos(2 * Math.PI * h / p)];
+function dial(g, cx, cy, r, p, hand, lit = () => 0, size = 18) {
+  g.disc(cx, cy, r, C.paper, C.line, 2);
+  if (hand !== null) { g.line([[cx, cy], spot(cx, cy, r - size * 1.6, hand, p)], C.rust, size / 4); g.disc(cx, cy, size / 4, C.deep); }
+  for (let h = 0; h < p; h++) { const [x, y] = spot(cx, cy, r, h, p), on = lit(h); g.disc(x, y, size, on ? C.deep : C.paper, on ? C.deep : C.line); g.text(x, y, h, size * 1.05, on ? '#fff' : C.ink); }
 }
 
-/* ---------- Young's lattice (drawn by lattice.js) ---------- */
+/* ---------- film 1: OPAC-001 ---------- */
+const NINE = partitions(9), HOME = CIRCLES[0];
+const CORNER = [[290, 42], [478, 150], [426, 332], [154, 332], [102, 150]];
+const gridSpot = k => [50 + k % 8 * 69, 52 + Math.floor(k / 8) * 98];
+const hourSpot = (() => { const seen = [0, 0, 0, 0, 0]; return NINE.map(s => { const h = hour(s), n = seen[h]++; return [CORNER[h][0] + (n % 3 - 1) * 44, CORNER[h][1] + (Math.floor(n / 3) - .5) * 42]; }); })();
+// Squares that both shapes have stay where they are. The others move across.
+function morph(g, from, to, k, x, y, z) {
+  const cells = s => s.flatMap((v, i) => span(v).map(j => [i, j])), has = (s, [i, j]) => (s[i] || 0) > j;
+  for (const [i, j] of cells(from)) if (has(to, [i, j])) g.box(x + j * z + 1, y + i * z + 1, z - 2, z - 2, C.mint, C.teal, 3);
+  const out = cells(from).filter(c => !has(to, c)), into = cells(to).filter(c => !has(from, c));
+  out.forEach(([i, j], q) => { const [a, b] = into[q]; g.box(x + mix(j, b, k) * z + 1, y + mix(i, a, k) * z + 1 - Math.sin(Math.PI * k) * 8, z - 2, z - 2, C.gold, C.brown, 3); });
+}
+const clockFilm = {id: 'clock', name: 'Ranks on a clock', href: '/problems/opac-001.html', source: 'OPAC-001', scenes: [
+  [4.5, 0, 'There are 30 ways to set out 9 squares in rows, with no row longer than the one above.', (g, s) => {
+    NINE.forEach((shape, k) => g.fade(go(s, .06 * k, .06 * k + .4), () => centred(g, shape, ...gridSpot(k), 6)));
+  }],
+  [8, 0, 'Give each shape a score: its longest row minus its number of rows. Put the score on a clock with five hours.', (g, s) => {
+    const show = go(s, 0, .5) * (1 - go(s, 4.2, 4.8)), fly = go(s, 4.6, 6.6);
+    g.fade(go(s, 4.4, 5.4), () => dial(g, 290, 206, 62, 5, null, undefined, 15));
+    NINE.forEach((shape, k) => { const a = gridSpot(k), b = hourSpot[k]; g.fade(1 - show * .88, () => centred(g, shape, mix(a[0], b[0], fly), mix(a[1], b[1], fly), mix(6, 4, fly))); });
+    g.fade(show, () => {
+      shapeAt(g, HOME[0], 60, 120, 30);
+      g.fade(go(s, .7, 1.1), () => { g.line([[60, 104], [268, 104]], C.rust, 3); g.text(164, 86, 'longest row 7'); });
+      g.fade(go(s, 1.4, 1.8), () => { g.line([[44, 121], [44, 179]], C.rust, 3); g.text(50, 204, '2 rows', 20, C.ink, 'left'); });
+      g.fade(go(s, 2, 2.4), () => g.text(164, 270, '7 − 2 = 5', 30));
+      const turn = 5 * go(s, 2.3, 3.6); dial(g, 420, 200, 100, 5, turn, h => turn > 4.95 && h === 0, 21);
+    });
+  }],
+  [5.5, 0, 'Every hour gets exactly six shapes. Can one rule move every shape on by one hour?', (g, s) => {
+    NINE.forEach((shape, k) => centred(g, shape, ...hourSpot[k], 4, hour(shape) === Math.floor(s / .45) && s < 2.25 ? C.gold : C.mint, C.teal));
+    dial(g, 290, 206, 62, 5, null, undefined, 15);
+    for (let h = 0; h < 5; h++) g.fade(go(s, 2.6 + .25 * h, 3 + .25 * h), () => { const [x, y] = spot(290, 206, 97, h + .5, 5), [u, v] = spot(290, 206, 97, h + .62, 5), a = Math.atan2(v - y, u - x); g.line([spot(290, 206, 97, h + .34, 5), spot(290, 206, 98, h + .42, 5), [x, y], spot(290, 206, 98, h + .58, 5), [u, v]], C.rust, 3); for (const b of [a + .5, a - .5]) g.line([[u, v], [u - 10 * Math.cos(b), v - 10 * Math.sin(b)]], C.rust, 3); });
+    g.fade(go(s, 3.9, 4.4), () => g.text(290, 206, '?', 44, C.rust));
+  }],
+  [11.5, 1, 'Simon Watts found one. Each time some squares move, and the shape goes on by exactly one hour. After five moves it is home.', (g, s) => {
+    const step = Math.min(5, Math.floor(s / 1.9)), k = step < 5 ? go(s - step * 1.9, .7, 1.7) : 0, now = HOME[step % 5], next = HOME[(step + 1) % 5];
+    if (step < 5) morph(g, now, next, k, 26, 60, 28); else shapeAt(g, HOME[0], 26, 60, 28, C.gold, C.brown);
+    dial(g, 440, 190, 100, 5, mod(step + k, 5), h => step >= 5 || h <= step, 21);
+    g.text(26, 262, step < 5 && k > .02 && k < .98 ? '' : now[0] + ' − ' + now.length + ' = ' + minus(now[0] - now.length) + ', hour ' + hour(now), 22, C.ink, 'left');
+    g.text(26, 330, now.join(' + '), 20, C.soft, 'left', 500);
+  }],
+  [6.5, 1, 'His rule sorts all 30 shapes into six circles like this one, with nothing left over.', (g, s) => {
+    CIRCLES.forEach((ring, c) => { const cx = 98 + c % 3 * 192, cy = 102 + Math.floor(c / 3) * 198; g.fade(go(s, .22 * c, .22 * c + .5), () => {
+      g.disc(cx, cy, 44, null, C.line, 2);
+      ring.forEach(shape => { const [x, y] = spot(cx, cy, 68, hour(shape), 5), at = mod(s * .9, 5), near = Math.min(mod(at - hour(shape), 5), mod(hour(shape) - at, 5)); centred(g, shape, x, y, 4.2, near < .3 ? C.gold : C.mint, near < .3 ? C.brown : C.teal); });
+      g.disc(...spot(cx, cy, 44, s * .9, 5), 5, C.rust);
+    }); });
+  }],
+  [7, 1, 'It works for 4, 9, 14, 19 and so on, and with seven hours for 5, 12, 19 and so on. A computer has checked the proof in Lean 4.', (g, s) => {
+    for (const [cx, p, words] of [[155, 5, '4, 9, 14, 19, …'], [425, 7, '5, 12, 19, 26, …']]) g.fade(go(s, p === 5 ? 0 : .8, p === 5 ? .6 : 1.4), () => { dial(g, cx, 160, 100, p, mod(Math.floor(s) + go(s % 1, .4, .9), p), () => 0, 19); g.text(cx, 312, words, 24); g.text(cx, 344, 'squares', 20, C.soft, 'center', 500); });
+  }]
+]};
+
+/* ---------- film 2: OPAC-038 ---------- */
+const SEVEN = partitions(7), TABLE = SEVEN.map(s => SEVEN.map(m => character(s, m))), MINUS = TABLE.map(r => r.filter(v => v < 0).length);
+const ONES = onesShare(1000, 90), STOP = LIMIT(1000);
+const rowOf = (g, values, x, y, w, across, on = 1) => values.forEach((v, k) => g.fade(go(on * values.length, k, k + 1), () => { const a = x + k % across * w, b = y + Math.floor(k / across) * w; g.box(a, b, w - 6, w - 6, v < 0 ? C.gold : v ? C.mint : C.paper, v < 0 ? C.brown : v ? C.teal : C.line, 6); g.text(a + w / 2 - 3, b + w / 2 - 3, minus(v), 21); }));
+function meter(g, y, share, marks) { g.box(20, y, 540, 22, C.paper, C.line, 4); if (share > 0) g.box(20, y, 540 * share, 22, C.gold, C.brown, 4); for (const [f, words, side] of marks) { g.line([[20 + 540 * f, y - 7], [20 + 540 * f, y + 32]], C.ink, 2.5); g.text(20 + 540 * f + (side === 'right' ? 4 : -4), y + 46, words, 19, C.soft, side, 500); } }
+const TOWER = [[4, 250], [3, 200], [3, 155], [2, 112]];
+const signFilm = {id: 'signs', name: 'The most minus signs', href: '/problems/opac-038.html', source: 'OPAC-038', scenes: [
+  [6.5, 0, 'In the mathematics of shuffling, every shape made of squares has its own row of numbers.', (g, s) => {
+    const list = [[4, 3], [3, 2, 1, 1], [1, 1, 1, 1, 1, 1, 1]], k = Math.min(2, Math.floor(s / 2.1)), r = s - 2.1 * k;
+    g.fade(go(r, 0, .35), () => shapeAt(g, list[k], 34, 40, 40));
+    rowOf(g, TABLE[SEVEN.findIndex(p => String(p) === String(list[k]))], 300, 40, 66, 4, go(r, .2, 1.3));
+  }],
+  [7, 0, 'Here are all 15 rows for 7 squares. Gold is a minus sign. No row has more of them than the single column.', (g, s) => {
+    TABLE.forEach((row, i) => { const y = 14 + i * 25, last = i === 14, best = MINUS[i] === 7;
+      g.fade(go(s, i * .12, i * .12 + .4), () => { centred(g, SEVEN[i], 40, y + 10, 3.2, last ? C.gold : C.mint, last ? C.brown : C.teal); row.forEach((v, j) => g.box(84 + j * 20, y, 18, 20, v < 0 ? C.gold : v ? C.mint : C.paper, v < 0 ? C.brown : C.line, 2, .8)); });
+      const w = go(s, 2.6 + i * .08, 3.2 + i * .08); g.fade(w, () => { g.box(400, y + 2, MINUS[i] * 17 * w, 16, best ? C.gold : C.faint, best ? C.brown : C.line, 2, 1); g.text(400 + MINUS[i] * 17 * w + 14, y + 10, MINUS[i], 17, best ? C.ink : C.soft, 'center', best ? 700 : 500); });
+      if (last) g.fade(go(s, 4.6, 5), () => g.box(80, y - 3, 308, 26, null, C.red, 4, 3)); });
+  }],
+  [5.5, 0, 'The single column never has more than half. With a huge number of squares, can any row beat it?', (g, s) => {
+    span(9).forEach(i => g.box(268, 20 + i * 24, 23, 23, C.gold, C.brown, 3)); g.text(279, 250, '⋮', 30, C.brown);
+    meter(g, 300, .5 * go(s, .3, 1.8), [[.5, 'half', 'center']]);
+    g.fade(go(s, 2.6, 3.1), () => g.text(425, 150, '?', 90, C.rust));
+  }],
+  [7, 1, 'Simon Watts chose long, low shapes: blocks of equal rows, with one extra square underneath.', (g, s) => {
+    let y = 40, r = 0;
+    TOWER.forEach(([rows, w], b) => { for (let i = 0; i < rows; i++, r++) { const k = go(s, .3 + r * .22, .8 + r * .22), z = 12; g.fade(k, () => { for (let x = 0; x < w * 1.9 * k; x += z) g.box(40 + x, y, z - 1, 17, b % 2 ? C.mint : C.gold, b % 2 ? C.teal : C.brown, 2, .9); }); y += 19; } y += 9; });
+    g.fade(go(s, 3.4, 3.8), () => g.box(40, y, 11, 17, C.deep, C.deep, 2));
+    g.fade(go(s, 4.2, 4.7), () => g.text(290, 372, 'block after block, for ever larger shapes', 20, C.soft, 'center', 500));
+  }],
+  [9.5, 1, 'Each number in such a row belongs to one way of splitting the squares up. If that way has only a few 1s, the number is almost always negative.', (g, s) => {
+    const X = j => 34 + j * 5.8, grow = go(s, .2, 1.8), line = STOP * go(s, 3.2, 6.6), top = Math.max(...ONES);
+    ONES.forEach((v, j) => { const h = 210 * v / top * grow, on = j && s > 3.2 && j <= line; g.box(X(j), 250 - h, 4.8, h, j ? on ? C.gold : C.mint : C.faint, j ? on ? C.brown : C.teal : C.line, 0, .8); });
+    g.line([[30, 251], [562, 251]], C.line, 2);
+    for (const j of [0, 20, 40, 60, 80]) g.text(X(j) + 3, 268, j, 17, C.soft, 'center', 500);
+    g.text(562, 292, 'how many 1s, for 1,000 squares', 18, C.soft, 'right', 500);
+    if (s > 3.2) { const x = X(Math.floor(line) + 1); g.line([[x, 30], [x, 250]], C.red, 3); g.fade(go(s, 6.6, 7), () => g.text(x + 10, 44, 'the limit', 20, C.red, 'left')); }
+    const share = s > 3.2 ? sum(ONES.slice(1, Math.floor(line) + 1)) : 0; meter(g, 326, share, [[.5, 'half', 'center']]);
+    if (s > 6.8) g.text(552, 337, (100 * share).toFixed(1) + '%', 18, C.ink, 'right');
+  }],
+  [6.5, 1, 'As the shapes grow, the share of minus signs climbs to 55.99%. So yes, the single column is beaten.', (g, s) => {
+    const v = THETA * go(s, .3, 3);
+    g.text(290, 130, (Math.floor(v * 1e4) / 100).toFixed(2) + '%', 84, v > .5 ? C.brown : C.ink, 'center', 700);
+    g.text(290, 200, 'of the numbers in the row are negative', 21, C.soft, 'center', 500);
+    meter(g, 280, v, [[.5, 'single column', 'right'], [THETA, 'Watts’s rows', 'left']]);
+  }]
+]};
+
+/* ---------- film 3: Other-01 ---------- */
+const PLAN = insideOut(3, 3), TRY = [[0, 0], [0, 1], [2, 2]];
+const after = (m, n, moves) => { const h = slope(m, n); for (const [i, j] of moves) h[i][j] += flipStep(h, i, j); return h; };
+const SHEET = {x: 48, y: 22, w: 150, h: 118, slant: 34};
+const NEXT_TO = [[0, 0], [0, 1], [1, 0], [1, 1]];
+// tile: the flip under way, as [row, column, progress]. hue: how a finished crease is coloured.
+function sheet(g, h, o = {}) {
+  const {x, y, w, h: t, slant, m = h.length, n = h[0].length} = {...SHEET, ...o.at}, P = (i, j) => [x + j * w + i % 2 * slant, y + i * t], [a, b, k] = o.tile || [-1, -1, 0];
+  const shown = o.tile && k > .5 ? h.map((r, i) => r.map((v, j) => i === a && j === b ? v + flipStep(h, i, j) : v)) : h, first = slope(m, n);
+  for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) g.area([P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j)], i === a && j === b ? C.gold : o.can && flipStep(shown, i, j) ? C.sand : (i + j) % 2 ? '#e9f1ed' : '#f4f8f5');
+  const thick = (o.thick || 6), crease = (p, q, v, was, moving) => { const wide = moving ? thick * Math.abs(1 - 2 * k) : thick; if (wide > .4) g.line([p, q], o.goal && v !== was ? C.deep : '#a9691a', wide, v > 0 ? null : [thick / 2, thick * 2.1]); };
+  g.fade(o.creases ?? 1, () => {
+    for (let i = 0; i < m; i++) for (let j = 0; j < n - 1; j++) crease(P(i, j + 1), P(i + 1, j + 1), sideFold(shown, i, j), sideFold(first, i, j), i === a && (j === b || j + 1 === b));
+    for (let i = 0; i < m - 1; i++) for (let j = 0; j < n; j++) crease(P(i + 1, j), P(i + 1, j + 1), rowFold(shown, i, j), rowFold(first, i, j), j === b && (i === a || i + 1 === a));
+  });
+  g.area([...span(m + 1).map(i => P(i, 0)), ...span(m + 1).reverse().map(i => P(i, n))], null, C.teal, 2);
+  if (o.numbers) g.fade(o.numbers, () => shown.forEach((r, i) => r.forEach((v, j) => { const p = P(i, j), q = P(i + 1, j + 1); g.text((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, minus(v), 34, C.ink, 'center', 700); })));
+}
+function flips(g, s, moves, each, o) { const k = Math.min(moves.length, Math.max(0, Math.floor(s / each))), on = k < moves.length && s >= 0; sheet(g, after(3, 3, moves.slice(0, k)), {...o, tile: on ? [...moves[k], go(s - k * each, .1 * each, .85 * each)] : null}); return k; }
+const foldFilm = {id: 'folds', name: 'Turning a fold inside out', href: '/problems/other-01.html', source: 'Other-01', scenes: [
+  [5.5, 0, 'A Miura fold packs a sheet flat, like a map. Solid creases are mountain folds and dashed creases are valley folds.', (g, s) => sheet(g, slope(3, 3), {creases: go(s, .5, 2)})],
+  [7.5, 0, 'Flipping a tile swaps the folds around it, from mountain to valley and back. Only the shaded tiles can flip.', (g, s) => flips(g, s - 1.2, TRY, 1.8, {can: true})],
+  [5.5, 0, 'What is the most flips you could ever need to get from one fold to another?', (g, s) => {
+    const at = {y: 110, w: 62, h: 58, slant: 16}; sheet(g, slope(3, 3), {at: {...at, x: 14}, thick: 4});
+    g.fade(go(s, .8, 1.4), () => sheet(g, after(3, 3, PLAN), {at: {...at, x: 364}, thick: 4}));
+    g.fade(go(s, 1.6, 2.2), () => { g.line([[232, 200], [346, 200]], C.rust, 4); g.line([[334, 190], [346, 200], [334, 210]], C.rust, 4); g.text(289, 160, '? flips', 26, C.rust); });
+  }],
+  [7, 1, 'First, a trick by Chakshu Gupta: write numbers on the tiles so that neighbours differ by 1. A flip changes one number by 2.', (g, s) => flips(g, s - 3.4, [[0, 0]], 2, {can: true, numbers: go(s, .4, 1.4)})],
+  [10, 1, 'The longest journey turns the whole sheet inside out. On a 3 × 3 sheet that takes 8 flips.', (g, s) => { const k = flips(g, s - .6, PLAN, 1, {goal: true}); g.disc(536, 48, 34, C.paper, C.rust, 3); g.text(536, 48, k, 34); }],
+  [8.5, 1, 'Why is nothing longer? Simon Watts treated the numbers as a rising flood. From 6 wet tiles, the staircase spreads the slowest.', (g, s) => {
+    [[STAIRS, 40, 'staircase'], [BLOCK, 320, 'block']].forEach(([cells, x, name], q) => { const z = 42, next = reached(cells);
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) g.box(x + j * z + 1, 50 + i * z + 1, z - 2, z - 2, C.paper, C.line, 3);
+      cells.forEach(([i, j], k) => g.fade(go(s, .3 + .25 * k, .7 + .25 * k), () => g.box(x + j * z + 1, 50 + i * z + 1, z - 2, z - 2, C.blue, '#254a7d', 3)));
+      const start = q ? 4.6 : 2.6; next.forEach(([i, j], k) => g.fade(go(s, start + .25 * k, start + .4 + .25 * k), () => g.box(x + j * z + 1, 50 + i * z + 1, z - 2, z - 2, '#a9c6ea', C.blue, 3)));
+      g.text(x + 105, 24, name, 22); g.fade(go(s, start + 1, start + 1.5), () => g.text(x + 105, 292, next.length + ' new tiles', 24, C.blue)); });
+    g.fade(go(s, 6.4, 6.9), () => g.text(290, 350, 'A slow flood means a long journey.', 21, C.soft, 'center', 500));
+  }],
+  [7.5, 1, 'His proof gives the exact answer for every sheet, from the short side r and the long side s.', (g, s) => {
+    g.fade(go(s, 0, .6), () => { g.text(82, 60, 'r', 32); g.line([[62, 80], [102, 80]], C.ink, 2.5); g.text(82, 102, '12', 28); g.text(116, 80, '( 3 s² + r² − 4 + 3 e )', 34, C.ink, 'left'); g.text(290, 150, 'e is 1 when r + s is odd, and 0 when it is even', 19, C.soft, 'center', 500); });
+    [[3, 3], [3, 4], [10, 10]].forEach(([m, n], k) => g.fade(go(s, 1.6 + k, 2.1 + k), () => { const x = 105 + k * 185; g.box(x - 78, 196, 156, 150, C.paper, C.line, 10); g.text(x, 230, m + ' × ' + n, 24); g.text(x, 283, farthest(m, n), 48, C.deep, 'center', 700); g.text(x, 324, 'flips', 19, C.soft, 'center', 500); }));
+  }]
+]};
+
+/* ---------- film 4: Other-13 ---------- */
+const PETALS = [['2', '3'], ['4', '5'], ['6', '7']], HUES = [C.rust, C.blue, C.plum];
+function mark(g, x, y, r, c) { if (c === 0) g.disc(x, y, r, HUES[0]); else if (c === 1) g.box(x - r * .88, y - r * .88, r * 1.76, r * 1.76, HUES[1], null, 1); else g.area([[x, y - r * 1.15], [x + r * 1.1, y + r * .8], [x - r * 1.1, y + r * .8]], HUES[2]); }
+const curve = (g, k, wide = 4) => { const n = 9, pts = []; for (let i = 0; i <= n * k + 1e-9; i += .25) { const a = Math.floor(i), f = i - a, L = q => Math.log2(oldLimit(q)); pts.push([60 + i * 52, 350 - 9.5 * mix(L(a), L(Math.min(n, a + 1)), f)]); } if (pts.length > 1) g.line(pts, C.red, wide); };
+const steady = (g, k, dash) => g.line([[60, 350], [60 + 468 * k, 350 - 9.5 * 14.4 * k]], C.deep, 5, dash);
+const axes = g => { g.line([[60, 20], [60, 350], [548, 350]], C.line, 2.5); g.text(548, 374, 'size of each set', 19, C.soft, 'right', 500); g.text(70, 28, 'how many sets', 19, C.soft, 'left', 500); };
+const flowerFilm = {id: 'sunflowers', name: 'Sets without a sunflower', href: '/problems/other-13.html', source: 'Other-13', scenes: [
+  [7, 0, 'Three sets make a sunflower when every pair shares exactly the same things. Here each pair shares only the 1.', (g, s) => {
+    const cx = 190, cy = 205; PETALS.forEach((q, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 3, b = go(s, .8 + k * .7, 1.6 + k * .7), c = g.c;
+      if (b > 0) { c.save(); c.translate(cx, cy); c.rotate(a); c.beginPath(); c.ellipse(82 * b, 0, 92 * b, 56 * b, 0, 0, 7); c.fillStyle = 'rgba(234,180,95,.42)'; c.fill(); c.strokeStyle = C.brown; c.lineWidth = 2.5; c.stroke(); c.restore(); }
+      g.fade(go(s, 1.3 + k * .7, 1.7 + k * .7), () => { q.forEach((v, i) => { const d = a + (i ? .24 : -.24); g.text(cx + 122 * Math.cos(d), cy + 122 * Math.sin(d), v, 28); }); g.text(480, 120 + k * 60, '{ 1, ' + q.join(', ') + ' }', 28, C.ink); }); });
+    g.disc(cx, cy, 30, C.brown); g.text(cx, cy, '1', 30, '#fff');
+  }],
+  [7.5, 0, 'How many sets can avoid one? In 1960 Paul Erdős and Richard Rado found a limit, but it grows faster and faster as the sets get bigger.', (g, s) => {
+    span(5).forEach(i => { const k = i + 1, on = go(s, .4 + i * .8, 1.1 + i * .8), full = oldLimit(k), h = Math.min(310, full * .36) * on, x = 48 + i * 102; g.box(x, 350 - h, 74, h, full * .36 > 310 ? C.red : C.gold, full * .36 > 310 ? C.red : C.brown, 3);
+      g.fade(on, () => { g.text(x + 37, full * .36 > 310 ? 62 : 350 - h - 18, oldLimit(k).toLocaleString('en-AU'), 23, full * .36 > 310 ? '#fff' : C.ink); if (full * .36 > 310) g.area([[x + 37, 12], [x + 54, 34], [x + 20, 34]], C.red); }); g.text(x + 37, 372, k, 21, C.soft); });
+    g.line([[40, 351], [545, 351]], C.line, 2.5);
+  }],
+  [5.5, 0, 'They asked if a steady limit is enough: multiply by the same number each time the sets get one bigger.', (g, s) => {
+    axes(g); curve(g, go(s, .2, 1.8)); g.fade(go(s, 1.6, 2), () => g.text(400, 70, '1960 limit', 21, C.red, 'right'));
+    const k = go(s, 2.2, 3.4); if (k > 0) steady(g, k, [10, 12]); g.fade(go(s, 3.4, 3.9), () => g.text(470, 278, 'steady limit?', 21, C.deep));
+  }],
+  [8.5, 1, 'OpenAI’s 2026 proof says yes. First, colour everything at random and keep the sets with one of each colour. For sets of three, some colouring keeps at least 2 in every 9.', (g, s) => {
+    const done = s > 2.6; COLOURING.forEach((c, k) => { const x = 106 + k % 3 * 184, y = 74 + Math.floor(k / 3) * 126, keep = new Set(c).size === 3, k2 = go(s, 3.2, 4);
+      g.fade(keep ? 1 : 1 - .78 * k2, () => { g.box(x - 78, y - 46, 156, 92, keep && k2 > 0 ? C.sand : C.paper, keep && k2 > 0 ? C.brown : C.line, 12, keep ? 1.6 + 2 * k2 : 1.6);
+        c.forEach((v, i) => { const X = x + (i - 1) * 48; if (s < .7) g.disc(X, y, 14, C.faint); else mark(g, X, y, 15, done ? v : mod(v + i + k + Math.floor(s * 6), 3)); }); }); });
+  }],
+  [9, 1, 'Next, line up each set by colour, like a word. In a sunflower, every column is all the same or all different. Two the same spoils it.', (g, s) => {
+    const second = s > 5, rows = second ? ['ADG', 'AEH', 'AEI'] : ['ADG', 'AEH', 'AFI'], tell = second ? go(s, 6, 6.5) : go(s, 1.8, 2.3) * (1 - go(s, 4.6, 5));
+    for (let j = 0; j < 3; j++) { const x = 170 + j * 120, kinds = new Set(rows.map(r => r[j])).size, bad = kinds === 2; mark(g, x, 34, 14, j);
+      g.fade(tell, () => g.box(x - 46, 62, 92, 246, bad ? '#fde8dc' : C.mint, bad ? C.red : C.teal, 12, 3));
+      rows.forEach((r, i) => g.fade(go(s, .3 + .3 * i, .7 + .3 * i), () => g.text(x, 105 + i * 80, r[j], 48, second && i === 2 && j === 1 ? C.red : C.ink, 'center', 700)));
+      g.fade(tell, () => g.text(x, 330, bad ? 'two the same' : kinds === 1 ? 'all the same' : 'all different', 17, bad ? C.red : C.teal)); }
+    g.fade(tell, () => g.text(290, 372, second ? 'No sunflower' : 'A sunflower', 26, second ? C.red : C.deep));
+  }],
+  [8, 1, 'Then new algebra limits the words with no sunflower, however long the alphabet is. So a steady limit works, for every size of set.', (g, s) => {
+    axes(g); curve(g, 1); g.text(400, 70, '1960 limit', 21, C.red, 'right');
+    const k = go(s, .8, 3.2); if (k > 0) steady(g, k); g.fade(go(s, 3.2, 3.7), () => g.text(470, 278, 'steady limit ✓', 21, C.deep));
+    g.fade(go(s, 4.4, 5), () => g.text(300, 318, 'picture not to scale', 17, C.soft, 'center', 500));
+  }]
+]};
+
+/* ---------- the player ---------- */
+function node(tag, attrs = {}, parent, text) { const el = document.createElement(tag); for (const k in attrs) el.setAttribute(k, attrs[k]); if (text !== undefined) el.textContent = text; parent?.append(el); return el; }
+const PART = ['Problem', 'Solution'];
+function film(panel, f, ended) {
+  const long = sum(f.scenes.map(x => x[0])), starts = f.scenes.map((_, i) => sum(f.scenes.slice(0, i).map(x => x[0]))), solution = starts[f.scenes.findIndex(x => x[1])];
+  const canvas = node('canvas', {role: 'img', 'aria-label': PART.map((p, k) => p + ': ' + f.scenes.filter(x => x[1] === k).map(x => x[2]).join(' ')).join(' ')}, node('div', {class: 'graph'}, panel)), pen = new Pen(canvas);
+  const words = node('p', {class: 'play-words', 'aria-hidden': 'true'}, panel), row = node('div', {class: 'play-row'}, panel);
+  const play = node('button', {type: 'button', class: 'play-go'}, row);
+  const parts = node('div', {class: 'play-pick', role: 'group', 'aria-label': 'Part of the film'}, row), picks = PART.map((p, k) => { const b = node('button', {type: 'button'}, parts, p); b.onclick = () => { touch(); seek(k ? solution : 0); run(true); }; return b; });
+  const bar = node('input', {type: 'range', min: 0, max: long, step: .1, value: 0, 'aria-label': 'Place in the film'}, row);
+  node('a', {href: f.href}, row, f.source + ' →');
+  let t = 0, on = false, last = 0, frame = 0, scene = -1, touched = false;
+  const touch = () => { touched = true; panel.dispatchEvent(new Event('touched', {bubbles: true})); };
+  function show() {
+    const i = Math.max(0, starts.findLastIndex ? starts.findLastIndex(a => a <= t) : starts.filter(a => a <= t).length - 1), [, part, say, paint] = f.scenes[i];
+    pen.start(); paint(pen, Math.min(t - starts[i], f.scenes[i][0]));
+    if (i !== scene) { scene = i; words.replaceChildren(); node('b', {}, words, PART[part] + ' '); words.append(say); picks.forEach((b, k) => b.setAttribute('aria-pressed', String(k === part))); }
+    bar.value = t; bar.setAttribute('aria-valuetext', PART[part] + ', ' + Math.round(t) + ' of ' + Math.round(long) + ' seconds');
+  }
+  function seek(v) { t = Math.min(long, Math.max(0, v)); show(); }
+  function tick(now) { if (!on) return; t += Math.min(.1, (now - last) / 1000); last = now; if (t >= long) { t = long; show(); run(false); ended(); return; } show(); frame = requestAnimationFrame(tick); }
+  function run(yes) { cancelAnimationFrame(frame); on = yes; if (yes) { if (t >= long) t = 0; last = performance.now(); frame = requestAnimationFrame(tick); } play.textContent = yes ? 'Pause' : 'Play'; }
+  play.onclick = () => { touch(); run(!on); };
+  bar.oninput = () => { touch(); run(false); seek(+bar.value); };
+  document.fonts?.ready.then(() => { if (!on) show(); });
+  run(false); show();
+  return {seek, run, solution, long, get on() { return on; }, get touched() { return touched; }};
+}
 function lattice(panel) {
   const fig = window.youngLattice(), caption = fig.querySelector('figcaption');
   panel.append(fig.querySelector('.graph'));
-  node('p', {class: 'play-tip'}, panel, 'Tap a shape. The gold lines show one way to build it from a single square, adding a square each time.');
-  const say = node('p', {class: 'play-say'}, panel), row = node('div', {class: 'play-row'}, panel);
-  say.append('You chose ', caption.querySelector('.lambda'));
-  row.append(caption.querySelector('.diagram-buttons'));
+  const words = node('p', {class: 'play-words'}, panel, 'Tap a shape. The gold lines show one way to build it from a single square, adding a square each time. You chose '), row = node('div', {class: 'play-row'}, panel);
+  words.append(caption.querySelector('.lambda')); row.append(caption.querySelector('.diagram-buttons'));
 }
 
-/* ---------- OPAC-001: slide squares round a corner to visit every hour ---------- */
-function rankClock(panel) {
-  const svg = stage(panel, 'Squares along a row and down a column, with a clock between them');
-  const ui = foot(panel, 'Drag squares round the corner. Score = squares in the top row − number of rows. Reach hours 1, 2, 3 … in order, then get back to your first shape.');
-  let p = 5, a, got, moved, stops, done, held = false;
-  const hour = () => mod(2 * a + 1 - clocks[p].n, p);
-  function reset() { a = clocks[p].start; got = 0; moved = 0; stops = [a]; done = false; paint(); tell(); }
-  function tell(landed) {
-    const {n, fewest, start} = clocks[p], row = a + 1, rows = n - a, score = 'Score ' + row + ' − ' + rows + ' = ' + minus(row - rows) + ', so hour ' + hour() + '. ';
-    if (done) return ui.say('Home again after ' + moved + ' moves of one square! ' + (moved === fewest ? 'That is the fewest possible.' : 'It can be done in ' + fewest + '.'), true);
-    if (got === p - 1) return ui.say(score + (hour() === 0 && a !== start ? 'Right hour, but not the shape you began with.' : 'Now go back to the first shape, ' + (start + 1) + ' across.'));
-    ui.say(score + (landed ? 'Got it! ' : '') + 'Next: hour ' + (got + 1) + '. Squares moved: ' + moved + '.');
-  }
-  // One square at a time, so the nearest right shape is never skipped. Returns true on reaching a wanted hour.
-  function step(d) {
-    if (done || a + d < 0 || a + d >= clocks[p].n) return false;
-    a += d; moved++;
-    if (got < p - 1 ? hour() === got + 1 : a === clocks[p].start) { got++; stops.push(a); done = got === p; return true; }
-    return false;
-  }
-  function go(target) {
-    let landed = false;
-    while (a !== target && !landed && !done) landed = step(Math.sign(target - a));
-    paint(); tell(landed); return landed;
-  }
-  function paint() {
-    const {n} = clocks[p], z = 360 / n, x0 = 20, y0 = 20, cx = 340, cy = 232, R = 116;
-    svg.replaceChildren();
-    const cell = (i, j, kind) => draw('rect', {x: x0 + j * z + 1.5, y: y0 + i * z + 1.5, width: z - 3, height: z - 3, rx: 3, class: kind}, svg);
-    for (let k = a + 1; k < n; k++) cell(0, k, 'ghost');
-    for (let k = n - a; k < n; k++) cell(k, 0, 'ghost');
-    cell(0, 0, 'deep');
-    for (let k = 1; k <= a; k++) cell(0, k, k === a ? 'gold' : 'mint');
-    for (let k = 1; k < n - a; k++) cell(k, 0, k === n - a - 1 ? 'gold' : 'mint');
-    draw('circle', {cx, cy, r: R, class: 'dial'}, svg);
-    const at = (h, r) => [cx + r * Math.sin(2 * Math.PI * h / p), cy - r * Math.cos(2 * Math.PI * h / p)];
-    const [hx, hy] = at(hour(), R - 34);
-    draw('line', {x1: cx, y1: cy, x2: hx, y2: hy, class: 'hand'}, svg); draw('circle', {cx, cy, r: 7, class: 'deep'}, svg);
-    for (let h = 0; h < p; h++) {
-      const [x, y] = at(h, R), visited = done || h <= got && h < p, want = !done && h === (got + 1) % p;
-      draw('circle', {cx: x, cy: y, r: 25, class: visited && !want ? 'deep' : want ? 'want' : 'plain'}, svg);
-      draw('text', {x, y: y + 8, class: visited && !want ? 'light' : ''}, svg, h);
-    }
-  }
-  function target(e) {
-    const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) * 580 / b.width - 20, y = (e.clientY - b.top) * 400 / b.height - 20, {n} = clocks[p], z = 360 / n;
-    const reach = Math.max(z, 44) + 12;
-    if (!held && !(y < reach && y > -20 || x < reach && x > -20)) return null;
-    const k = Math.min(n - 1, Math.max(0, Math.floor((x > y ? x : y) / z)));
-    return x > y ? k : n - 1 - k;
-  }
-  svg.addEventListener('pointerdown', e => {
-    const t = target(e); if (t === null || done) return;
-    held = true; try { svg.setPointerCapture(e.pointerId); } catch {}
-    if (go(t)) held = false;
-  });
-  svg.addEventListener('pointermove', e => { if (held) { if (go(target(e))) held = false; } else svg.style.cursor = target(e) === null ? '' : 'grab'; });
-  for (const type of ['pointerup', 'pointercancel']) svg.addEventListener(type, () => { held = false; });
-  // Keep a phone from scrolling the page while squares are being dragged.
-  for (const type of ['touchstart', 'touchmove']) svg.addEventListener(type, e => { if (held || type === 'touchstart' && target(e.touches[0]) !== null) e.preventDefault(); }, {passive: false});
-  ui.button('↓', () => go(Math.max(0, a - 1)), 'Move one square down into the column');
-  ui.button('→', () => go(Math.min(clocks[p].n - 1, a + 1)), 'Move one square up into the row');
-  ui.choose('Clock', [[5, '5 hours'], [7, '7 hours']], p, v => { p = v; reset(); });
-  ui.button('Restart', reset);
-  ui.source('/problems/opac-001.html', 'OPAC-001 solution');
-  reset();
-}
-
-/* ---------- OPAC-038: hunt for minus signs in the character table ---------- */
-function minusSigns(panel) {
-  const svg = stage(panel, 'A shape made of squares, and the numbers in its row of the character table');
-  const ui = foot(panel, 'Tap a gold square, then a dashed spot, to move it. Every shape gives a row of numbers. Can another shape match the minus signs of a single column?');
-  let n = 7, shape, lifted, table;
-  const count = s => table.filter(m => character(s, m) < 0).length;
-  const name = s => s.join(' + ');
-  function reset() { shape = {4: [2, 2], 5: [3, 2], 7: [4, 3]}[n]; lifted = false; table = partitions(n); show(); }
-  function show() { redraw(svg, paint); tell(); }
-  function tell() {
-    if (lifted) return ui.say('Now pick a dashed spot for the square.');
-    const best = count(Array(n).fill(1)), c = count(shape), of = c + ' minus signs out of ' + table.length;
-    if (shape.length === n) ui.say('The single column: ' + of + '. Now match it with a different shape.');
-    else if (c === best) ui.say(name(shape) + ' ties with the single column: ' + of + '! For ' + n + ' squares no shape has more.', true);
-    else ui.say(name(shape) + ': ' + of + '. The single column has ' + best + '.');
-  }
-  function paint() {
-    const z = Math.min(44, 280 / n), x0 = 18, y0 = 14;
-    const cell = (i, j, kind) => draw('rect', {x: x0 + j * z + 1.5, y: y0 + i * z + 1.5, width: z - 3, height: z - 3, rx: 3, class: kind, 'data-key': i + '-' + j}, svg);
-    shape.forEach((v, i) => { for (let j = 0; j < v; j++) {
-      const corner = !lifted && j === v - 1 && (shape[i + 1] || 0) < v, el = cell(i, j, corner ? 'gold' : 'mint');
-      if (corner) tappable(el, 'Pick up the last square of row ' + (i + 1), () => { shape = shape.map((w, r) => r === i ? w - 1 : w).filter(w => w); lifted = true; show(); });
-    } });
-    if (lifted) for (let i = 0; i <= shape.length; i++) if (!i || (shape[i] || 0) < shape[i - 1])
-      tappable(cell(i, shape[i] || 0, 'spot'), 'Put it at the end of row ' + (i + 1), () => { shape = [...shape]; shape[i] = (shape[i] || 0) + 1; lifted = false; show(); });
-    const w = 64, across = 4, values = lifted ? table.map(() => null) : table.map(m => character(shape, m));
-    values.forEach((v, k) => {
-      const x = 312 + k % across * w, y = 14 + Math.floor(k / across) * w;
-      draw('rect', {x, y, width: w - 6, height: w - 6, rx: 6, class: v === null ? 'ghost' : v < 0 ? 'neg' : v ? 'pos' : 'plain'}, svg);
-      if (v !== null) draw('text', {x: x + w / 2 - 3, y: y + w / 2 + 5, class: v < 0 ? 'strong' : ''}, svg, minus(v));
-    });
-    const X = f => 20 + 540 * f, share = lifted ? 0 : count(shape) / table.length, column = count(Array(n).fill(1)) / table.length;
-    draw('rect', {x: X(0), y: 336, width: 540, height: 18, rx: 4, class: 'plain'}, svg);
-    draw('rect', {x: X(0), y: 336, width: 540 * share, height: 18, rx: 4, class: 'neg'}, svg);
-    for (const [f, text, side] of [[column, 'single column', 'end'], [.56, 'giant shapes: 56%', 'start']]) {
-      draw('line', {x1: X(f), x2: X(f), y1: 328, y2: 366, class: 'mark'}, svg);
-      draw('text', {x: X(f) + (side === 'end' ? 4 : -4), y: 388, class: 'small', style: 'text-anchor:' + side}, svg, text);
-    }
-  }
-  ui.choose('Squares', [[4, '4'], [5, '5'], [7, '7 squares']], n, v => { n = v; reset(); });
-  ui.button('Restart', reset);
-  ui.source('/problems/opac-038.html', 'OPAC-038 solution');
-  reset();
-}
-
-/* ---------- Other-01: turn a Miura fold inside out, one tile at a time ---------- */
-function paperFolds(panel) {
-  const svg = stage(panel, 'A folded sheet of slanted tiles. Solid creases are mountains and dashed creases are valleys');
-  const ui = foot(panel, 'Tap a shaded tile to flip it: its mountain folds (solid) and valley folds (dashed) swap. Turn every gold crease green to swap the whole sheet.');
-  let m = 3, n = 3, h, flips, fewest;
-  const first = (i, j) => -(i + j);
-  function reset() { h = Array.from({length: m}, (_, i) => Array.from({length: n}, (_, j) => first(i, j))); flips = 0; fewest = flipsLeft(h); show(); tell(); }
-  function show() { redraw(svg, paint); }
-  function tell(stuck) {
-    const left = flipsLeft(h);
-    if (stuck) return ui.say('That tile is locked by its neighbours. Try a shaded one.');
-    if (!left) return ui.say('Inside out in ' + flips + ' flips! ' + (flips === fewest ? 'That is the fewest possible. No two folds of this sheet are further apart.' : 'It can be done in ' + fewest + '.'), true);
-    ui.say('Flips used: ' + flips + '. Fewest still needed: ' + left + '.');
-  }
-  function paint() {
-    const S = 34, W = Math.min(150, (550 - S) / n), H = Math.min(120, 372 / m), ox = (580 - n * W - S) / 2, oy = (400 - m * H) / 2;
-    const P = (i, j) => [ox + j * W + i % 2 * S, oy + i * H], pts = (...q) => q.map(v => v.map(c => c.toFixed(1)).join(',')).join(' ');
-    h.forEach((row, i) => row.forEach((v, j) => {
-      const d = flipStep(h, i, j), el = draw('polygon', {points: pts(P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j)), class: 'tile ' + (d ? 'can' : (i + j) % 2 ? 'dim' : 'pale'), 'data-key': i + '-' + j}, svg);
-      tappable(el, 'Tile ' + (j + 1) + ' of row ' + (i + 1) + (d ? ', can flip' : ', locked'), () => { if (d) { h[i][j] += d; flips++; } show(); tell(!d); });
-    }));
-    // In even rows the side creases read the other way round. This gives a real mountain and valley pattern.
-    const crease = (p, q, now, was) => draw('line', {x1: p[0], y1: p[1], x2: q[0], y2: q[1], class: 'crease' + (now > 0 ? '' : ' valley') + (now === was ? '' : ' done')}, svg);
-    for (let i = 0; i < m; i++) for (let j = 0; j < n - 1; j++) { const s = i % 2 ? 1 : -1; crease(P(i, j + 1), P(i + 1, j + 1), s * (h[i][j + 1] - h[i][j]), -s); }
-    for (let i = 0; i < m - 1; i++) for (let j = 0; j < n; j++) crease(P(i + 1, j), P(i + 1, j + 1), h[i + 1][j] - h[i][j], -1);
-    const edge = [];
-    for (let i = 0; i <= m; i++) edge.push(P(i, 0));
-    for (let i = m; i >= 0; i--) edge.push(P(i, n));
-    draw('polygon', {points: pts(...edge), class: 'rim'}, svg);
-  }
-  ui.choose('Sheet', [['23', '2 × 3'], ['33', '3 × 3'], ['34', '3 × 4 tiles']], '33', v => { m = +v[0]; n = +v[1]; reset(); });
-  ui.button('Restart', reset);
-  ui.source('/problems/other-01.html', 'Other-01 solution');
-  reset();
-}
-
-/* ---------- Other-13: collect cards without making a sunflower ---------- */
-function sunflowers(panel) {
-  const svg = stage(panel, '27 cards. Each card is a set of three dots, one from each row of a three by three grid');
-  const ui = foot(panel, 'Each card is a set of three dots. Collect as many as you can. The trap is a sunflower: three cards where every pair shares the same dots, or no dots at all.');
-  let kept = new Set(), trio = [];
-  const clash = k => { const c = [...kept]; for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) if (sunflower(c[i], c[j], k)) return [c[i], c[j], k]; return null; };
-  function reset() { kept = new Set(); trio = []; redraw(svg, paint); tell(); }
-  function tell() {
-    const n = kept.size, cards = n + (n === 1 ? ' card' : ' cards');
-    if (trio.length) {
-      const [a, b, c] = trio.map(dots), core = [0, 1, 2].filter(r => a[r] === b[r] && b[r] === c[r]).length;
-      return ui.say('Sunflower! ' + (core ? 'Each pair of these three shares the same ' + (core === 1 ? 'dot' : core + ' dots') + ' and nothing else.' : 'These three share no dots at all, and that counts too.') + ' The last card stays out.');
-    }
-    if (n === 9) return ui.say('9 cards and no sunflower! That is the most anyone can collect here.', true);
-    const full = n && ![...Array(27).keys()].some(k => !kept.has(k) && !clash(k));
-    ui.say(cards + '. ' + (full ? 'No other card fits. Tap one of yours to put it back. ' : '') + (n === 8 ? 'Using only two dots in every row gives 8 too. Can you beat it?' : 'The most possible is 9.'));
-  }
-  function choose(k) {
-    trio = [];
-    if (!kept.delete(k)) { const bad = clash(k); if (bad) trio = bad; else kept.add(k); }
-    redraw(svg, paint); tell();
-  }
-  function paint() {
-    const w = 60, t = 124;
-    for (let k = 0; k < 27; k++) {
-      const [a, b, c] = dots(k), x = 8 + (a * 3 + c) * (w + 1.5) + a * 6, y = 10 + b * (t + 5), mine = kept.has(k), bad = trio.includes(k);
-      const g = draw('g', {class: 'card' + (mine ? ' mine' : '') + (bad ? ' bad' : ''), 'data-key': k}, svg);
-      draw('rect', {x, y, width: w - 3, height: t - 4, rx: 8}, g);
-      dots(k).forEach((d, r) => { for (let j = 0; j < 3; j++) draw('circle', {cx: x + 11.5 + j * 17, cy: y + 26 + r * 34, r: j === d ? 8 : 2.5, class: j === d ? 'on' : 'off'}, g); });
-      tappable(g, 'Card with dots ' + dots(k).map(d => ['left', 'middle', 'right'][d]).join(', ') + (mine ? ', collected' : ''), () => choose(k));
-      g.setAttribute('aria-pressed', String(mine));
-    }
-  }
-  ui.button('Restart', reset);
-  ui.source('/problems/other-13.html', 'Other-13 solution');
-  reset();
-}
-
-/* ---------- the section itself ---------- */
-const LIST = [['lattice', 'Young’s lattice', lattice], ['clock', 'The rank clock', rankClock], ['signs', 'Minus-sign hunt', minusSigns], ['folds', 'Inside-out folding', paperFolds], ['sunflowers', 'Dodge the sunflower', sunflowers]];
+const FILMS = [clockFilm, signFilm, foldFilm, flowerFilm], NAMES = [...FILMS.map(f => [f.id, f.name]), ['lattice', 'Young’s lattice']];
 window.playground = function () {
-  const root = node('section', {class: 'play', 'aria-label': 'Things to play with'});
+  const root = node('section', {class: 'play', 'aria-label': 'Problems and solutions in motion'});
   const head = node('div', {class: 'play-head'}, root);
-  const back = node('button', {type: 'button', class: 'play-turn', 'aria-label': 'Previous activity'}, head, '←');
-  const middle = node('div', {}, head), title = node('h2', {'aria-live': 'polite'}, middle), marks = node('div', {class: 'play-dots'}, middle);
-  const next = node('button', {type: 'button', class: 'play-turn', 'aria-label': 'Next activity'}, head, '→');
-  const deck = node('div', {class: 'play-deck'}, root);
-  const asked = LIST.findIndex(([id]) => id === new URLSearchParams(location.search).get('play')), now = new Date();
-  let index = asked >= 0 ? asked : Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5) % LIST.length;
-  const panels = LIST.map(([id, name, make], i) => {
+  const back = node('button', {type: 'button', class: 'play-turn', 'aria-label': 'Previous animation'}, head, '←');
+  const middle = node('div', {}, head), title = node('h2', {}, middle), marks = node('div', {class: 'play-dots'}, middle);
+  const next = node('button', {type: 'button', class: 'play-turn', 'aria-label': 'Next animation'}, head, '→');
+  const deck = node('div', {class: 'play-deck'}, root), still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const ask = new URLSearchParams(location.search), wanted = NAMES.findIndex(([id]) => id === ask.get('play')), now = new Date();
+  // Films play in turn by themselves only until a visitor uses any control, and never with reduced motion.
+  let index = wanted >= 0 ? wanted : Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5) % FILMS.length, free = !still && !ask.get('t'), seen = false, wait = 0;
+  const players = [], panels = NAMES.map(([, name], i) => {
     const panel = node('div', {class: 'play-panel', role: 'group', 'aria-label': name}, deck);
-    make(panel);
-    node('button', {type: 'button', 'aria-label': name + ', ' + (i + 1) + ' of ' + LIST.length, title: name}, marks).onclick = () => turn(i);
+    if (FILMS[i]) players[i] = film(panel, FILMS[i], () => { if (free) wait = setTimeout(() => { if (free && seen) turn((index + 1) % FILMS.length, true); }, 2500); }); else lattice(panel);
+    node('button', {type: 'button', 'aria-label': name + ', ' + (i + 1) + ' of ' + NAMES.length, title: name}, marks).onclick = () => pick(i);
     return panel;
   });
-  function turn(i) {
-    index = mod(i, LIST.length); title.textContent = LIST[index][1];
+  root.addEventListener('touched', () => { free = false; clearTimeout(wait); });
+  function turn(i, start) {
+    players[index]?.run(false); clearTimeout(wait); index = mod(i, NAMES.length); title.textContent = NAMES[index][1];
     panels.forEach((panel, k) => panel.classList.toggle('on', k === index));
     [...marks.children].forEach((b, k) => k === index ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    if (players[index]) { players[index].seek(0); if (start) players[index].run(true); }
   }
-  back.onclick = () => turn(index - 1); next.onclick = () => turn(index + 1);
-  turn(index);
+  function pick(i) { free = false; turn(i, !still); }
+  back.onclick = () => pick(index - 1); next.onclick = () => pick(index + 1);
+  turn(index, false); if (ask.get('t')) players[index]?.seek(+ask.get('t'));
+  // Play only while the section is on the screen.
+  if (free && 'IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (free) players[index]?.run(seen); else if (!seen) players[index]?.run(false); }, {threshold: .35}).observe(deck);
   return root;
 };
-window.playground.logic = {partitions, character, flipsLeft, sunflower, clocks};
+window.playground.logic = {partitions, character, hour, CIRCLES, onesShare, LIMIT, THETA, flipsLeft, flipStep, insideOut, farthest, reached, STAIRS, BLOCK, oldLimit, COLOURING, FILMS, Pen, slope, after, PLAN, TRY};
 })();
