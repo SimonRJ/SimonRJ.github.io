@@ -92,3 +92,15 @@ The OPAC-038 narrated lecture (opac-038/lecture.html, styled with assets/site.cs
 The site build also runs discovery.py and share_cards.py. Install Pillow and the DejaVu Sans Bold and DejaVu Serif fonts before regenerating previews. Checked solution citations with the same source URL share one publication record. The OPAC-038 PDF is mirrored beside its citation page for Scholar. Keep the Google verification file in the repository root.
 
 [Search traffic report](https://simonrj.github.io/search-report.html) processes a Search Console Pages.csv export locally. It does not collect individual visits or upload the export. [Research updates](https://simonrj.github.io/updates/) and [RSS](https://simonrj.github.io/feed.xml) follow catalogue review dates.
+
+### Simon’s Six
+
+[Simon’s Six](https://simonrj.github.io/simons-six/) has its own index and literature review. It is separate from the 82-problem register. Update research/tools/six_text.py and simons-six/lab.js, then run the following from the repository root with Python 3 and Node.js.
+
+```sh
+node research/tools/test_six.js
+python3 research/tools/simons_six.py
+python3 research/tools/build_site.py
+```
+
+The second command renders static examples and rebuilds the experiment archive from simons-six/experiments. The third refreshes the sitemap and versioned links to shared navigation assets. Keep the priority notes and experiment limitations alongside the claims.

@@ -83,7 +83,7 @@
         ['/#guide','Learn how Lean works','Follow a proof from its definitions to the final check.']
       ].map(([href,title,desc])=>el('a',{href},[el('h3',{text:title+' →'}),el('p',{text:desc})])))
     ]);
-    return el('div',{class:'overview-page'},[hero,stats,el('div',{class:'overview-columns'},[collections,recent]),start,el('div',{class:'paper-actions'},[el('a',{href:'/updates/',text:'Research updates'}),el('a',{href:'/feed.xml',text:'RSS feed'}),el('a',{href:'/simon-watts/',text:'Simon Watts'})])]);
+    return el('div',{class:'overview-page'},[hero,stats,el('div',{class:'overview-columns'},[collections,recent]),start,el('div',{class:'paper-actions'},[el('a',{href:'/simons-six/',text:'Simon’s Six'}),el('a',{href:'/updates/',text:'Research updates'}),el('a',{href:'/feed.xml',text:'RSS feed'}),el('a',{href:'/simon-watts/',text:'Simon Watts'})])]);
   }
   function pretty(date) {
     return new Date(date+'T12:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});

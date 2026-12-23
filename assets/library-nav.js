@@ -17,6 +17,7 @@ window.libraryProblemId = query => {
       <a href="/problems/" data-section="problems">Problems</a>
       <a href="/lean/" data-section="lean">Lean projects</a>
       <a href="/publications/" data-section="publications">Publications</a>
+      <a href="/simons-six/" data-section="six">Simon’s Six</a>
       <a href="/#guide" data-section="guide">Guide</a>
     </nav>
     <a class="repository" href="https://github.com/SimonRJ/SimonRJ.github.io" aria-label="Website source on GitHub">GitHub <span aria-hidden="true">↗</span></a>

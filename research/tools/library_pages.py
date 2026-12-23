@@ -120,7 +120,7 @@ def build(problems):
 </head>
 <body data-view="{view}">
 <a class="skip" href="#main">Skip to content</a>
-<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">{NAME}</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/publications/">Publications</a></div></header>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">{NAME}</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/publications/">Publications</a><a href="/simons-six/">Simon’s Six</a></div></header>
 <div class="shell">
 <nav class="nav" id="nav" hidden aria-label="Problem index">
 <div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
@@ -157,6 +157,7 @@ def build(problems):
                 paths.append(urljoin('/',s['href']))
                 paths.extend(urljoin('/',a['href']) for a in s.get('also',[]) if a['href'].startswith('read/'))
     paths.append('/opac-038/lecture.html')
+    paths.extend('/'+file.parent.relative_to(ROOT).as_posix()+'/' for file in sorted((ROOT/'simons-six').rglob('index.html')))
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
         ''.join('  <url><loc>'+esc(BASE+path)+'</loc></url>\n' for path in dict.fromkeys(paths))+'</urlset>\n')
     (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')
