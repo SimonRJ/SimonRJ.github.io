@@ -1,70 +1,49 @@
+// Pictures for the Other-14 explanation.
+(()=>{
 'use strict';
-(() => {
-const phi=(Math.sqrt(5)-1)/2,H=x=>x<=0||x>=1?0:-x*Math.log(x)-(1-x)*Math.log1p(-x);
-const a=x=>phi*H(x*x),b=x=>x*H(x),gap=x=>a(x)-b(x),L=x=>2*phi*(1-x*x)*Math.log(x**-2-1)-4*phi-2*x*x*Math.log(x)+2*(x*x-1)*Math.log1p(-x)+x+2*Math.log(x)+1;
-const grid=[0.7598, 0.76, 0.7603, 0.7606, 0.7609, 0.7613, 0.7617, 0.7621, 0.7626, 0.7631, 0.7637, 0.7643, 0.765, 0.7657, 0.7665, 0.7673, 0.7682, 0.7692, 0.7702, 0.7713, 0.7725, 0.7738, 0.7752, 0.7766, 0.7781, 0.7797, 0.7814, 0.7832, 0.7851, 0.7871, 0.7892, 0.7913, 0.7935, 0.7958, 0.7982, 0.8007, 0.8033, 0.806, 0.8088, 0.8116, 0.8145, 0.8175, 0.8206, 0.8237, 0.8269, 0.8301, 0.8334, 0.8368, 0.8402, 0.8437, 0.8472, 0.8507, 0.8543, 0.8579, 0.8615, 0.8651, 0.8688, 0.8725, 0.8762, 0.8799, 0.8836, 0.8873, 0.8909, 0.8945, 0.8981, 0.9017, 0.9052, 0.9087, 0.9122, 0.9156, 0.919, 0.9223, 0.9256, 0.9288, 0.9319, 0.935, 0.938, 0.9409, 0.9437, 0.9465, 0.9492, 0.9518, 0.9543, 0.9567, 0.959, 0.9612, 0.9633, 0.9654, 0.9674, 0.9693, 0.9711, 0.9728, 0.9744, 0.9759, 0.9773, 0.9787, 0.98];
-function plot(g,i,last,f,lo,hi,max,title){
-  const x=t=>29+265*(t-lo)/(hi-lo),y=v=>150-116*v/max,t=lo+(hi-lo)*i/last;
-  g.line(29,22,29,150);g.line(29,150,296,150);
-  g.text(29,169,lo.toFixed(3));g.text(294,169,hi.toFixed(3));
-  let d='';
-  for(let j=0;j<=200;j++){const z=lo+j*(hi-lo)/200;d+=(j?'L':'M')+x(z)+' '+y(f(z))}
-  g.path(d,'teal',2.5);g.line(x(t),y(f(t)),x(t),150,'gold',1.5,true);g.circle(x(t),y(f(t)),4,'gold');
-  g.text(160,13,title+'('+t.toFixed(3)+') = '+f(t).toFixed(6),'ink',14);
-  return t;
-}
-window.paperScenes={
- union:{title:'Union of two independent draws',last:8,draw(i,g){
-   const names=['∅','{a}','{a,b}'],c=['purple','teal','gold'],counts=[0,0,0];
-   for(let j=0;j<3;j++){g.text(99+j*65,15,names[j]);g.text(39,52+51*j,names[j])}
-   for(let j=0;j<9;j++){
-    const r=Math.floor(j/3),k=j%3,n=Math.max(r,k);
-    if(j<=i)counts[n]++;
-    g.rect(70+k*65,31+r*51,58,42,j<=i?c[n]:'mist');
-    if(j<=i)g.text(99+k*65,52+r*51,names[n],'white',14)
-   }
-   return 'Union counts for ∅, {a}, {a,b} are '+counts.join(', ')+'. '+(i===8?'Unequal weights mean entropy has fallen.':'Each cell represents one equally likely pair.');
- }},
- entropy:{title:'Uncertainty of one bit',last:20,draw(i,g){
-   plot(g,i,20,H,0,1,.7,'H');return i===10?'A fair coin gives the highest point.':'Swapping the two outcomes gives the same entropy at '+(1-i/20).toFixed(2)+'.';
- }},
- atoms:{title:'Hold the mean at one half',last:10,draw(i,g){
-   const w=[i/20,1-i/10,i/20];g.line(14,145,306,145);
-   w.forEach((v,j)=>{let x=62+j*98;g.rect(x-23,145-115*v,46,115*v,'teal');g.text(x,132-115*v,v.toFixed(2));g.text(x,165,'x = '+j/2,'muted')});
-   return 'The two end masses each gain half of what leaves the middle. The mean stays at '+(w[1]/2+w[2]).toFixed(2)+'.';
- }},
- square:{title:'A square below its chord',last:10,draw(i,g){
-   const p=i/10;g.line(30,151,286,32,'gold',2);
-   g.path('M30 151 Q158 151 286 32','teal',2.5);
-   g.line(30+256*p,151-119*p,30+256*p,151-119*p*p,'purple',3);
-   for (const v of [p,p*p])g.circle(30+256*p,151-119*v,4,'ink');
-   g.text(46,17,'p = '+p.toFixed(1));g.text(165,171,'0                                         1');
-   return 'Mixing the squares gives '+p.toFixed(2)+'. Squaring the mixture gives '+(p*p).toFixed(2)+'. The difference is '+(p-p*p).toFixed(2)+'.';
- }},
- arch:{title:'A quadratic with negative leading term',last:10,draw(i,g){
-   const t=i/10;g.line(25,141,295,141);g.path('M30 141 Q160 -89 290 141','teal',3);
-   g.circle(30+t*260,141-460*t*(1-t),5,'gold');g.text(30,164,'y');g.text(290,164,'x');
-   return 'A model arch with zero endpoints has height '+(t*(1-t)).toFixed(2)+' here. Raising either endpoint can only lift its interior.';
- }},
- gap:{title:'Figure 1 · The entropy gap',last:28,draw(i,g){
-   const t=plot(g,i,28,gap,phi,1,.01,'G');return i===0||i===28?'At this endpoint the two entropies balance.':'The upper term is '+a(t).toFixed(6)+' and the lower term is '+b(t).toFixed(6)+'.';
- }},
- curvature:{title:'Table 1 · Recompute the numerator',last:34,draw(i,g){
-   const x=plot(g,i,34,L,.6,.77,.13,'L');return 'Sample '+(i+1)+' of 35. Allowing for 0.001 error and 18.1 ÷ 400 drift leaves '+(L(x)-.001-18.1/400).toFixed(5)+'.';
- }},
- crosscheck:{title:'Table 2 · Compare neighbouring rows',last:95,draw(i,g){
-   const u=grid[i],v=grid[i+1],lo=b(v),hi=a(u);
-   const y=x=>136-97*(x-lo)/(hi-lo);
-   g.line(67,32,67,144);g.line(253,32,253,144);
-   for(let [f,c] of [[a,'teal'],[b,'purple']]){
-    g.line(67,y(f(u)),253,y(f(v)),c,2);
-    for(let [x,t] of [[67,u],[253,v]])g.circle(x,y(f(t)),4,c);
-   }
-   g.line(67,y(b(u)),253,y(b(u)),'purple',1,true);
-   g.line(67,y(a(v)),253,y(a(v)),'teal',1,true);
-   g.text(160,15,'Gap   '+(a(v)-b(u)).toFixed(8),'ink',15);
-   g.text(67,162,u.toFixed(4));g.text(253,162,v.toFixed(4));
-   return 'Interval '+(i+1)+'. Upper curve on the right gives '+a(v).toFixed(7)+'. Lower curve on the left gives '+b(u).toFixed(7)+'. Scale adjusts to this interval.';
- }}
-};
+const {scene,steps,widget,lesson}=W,PI=Math.PI,phi=(Math.sqrt(5)-1)/2;
+const H=x=>x<=0||x>=1?0:-x*Math.log(x)-(1-x)*Math.log(1-x),G=x=>phi*H(x*x)-x*H(x);
+const name=s=>s?[0,1,2].filter(i=>s>>i&1).map(i=>'abc'[i]).join(''):'∅';
+widget('family','Build a union-closed collection',t=>{
+ const c=t.canvas(196);let F=new Set([1,6]),out;const P=[[160,176],[70,126],[160,126],[70,72],[250,126],[160,72],[250,72],[160,24]];
+ const close=()=>{let n=-1;while(n!==F.size){n=F.size;[...F].forEach(a=>[...F].forEach(b=>F.add(a|b)))}};
+ const go=()=>{const g=c.clear();for(let s=0;s<8;s++)for(let i=0;i<3;i++)if(!(s>>i&1))g.line(...P[s],...P[s|1<<i],'line',1.4);P.forEach((p,s)=>g.node(...p,name(s),F.has(s)?'teal':'mist',15,F.has(s)?'white':'muted'));
+  const n=F.size,w=[0,1,2].map(i=>[...F].filter(s=>s>>i&1).length);out(n===0||(n===1&&F.has(0))?'Tap a set to start.':n+' sets. '+w.map((v,i)=>'abc'[i]+' is in '+v).join(', ')+'. Best share: '+Math.round(100*Math.max(...w)/n)+' percent.')};
+ const r=t.row();for(let s=0;s<8;s++)t.button(name(s),()=>{if(F.has(s)){F.delete(s)}else F.add(s);close();go()},r);out=t.say();close();go();
+});
+widget('coin','The surprise of a coin',t=>{
+ const c=t.canvas(170);let x=.9,out;const X=u=>30+264*u,Y=v=>146-176*v;const go=()=>{const g=c.clear();g.line(30,146,300,146,'ink',1.4);let d='';for(let i=0;i<=80;i++)d+=(i?'L':'M')+X(i/80)+' '+Y(H(i/80));g.path(d,'teal',3);[[x,'gold','x'],[x*x,'purple','x²']].forEach(([u,col,l])=>{g.line(X(u),146,X(u),Y(H(u)),col,2,'4 4');g.circle(X(u),Y(H(u)),6,col);g.text(X(u),160,l,col,13)});g.line(X(phi),146,X(phi),150,'red',2);
+  const a=H(x),b=H(x*x);out('Missing with chance '+x.toFixed(2)+': surprise '+a.toFixed(3)+'. After joining, chance '+(x*x).toFixed(3)+': surprise '+b.toFixed(3)+'. '+(Math.abs(a-b)<.004?'Almost equal: x is close to the golden number.':b>a?'It goes up.':'It goes down.'))};
+ t.slider('Chance x of missing',.05,.98,.9,v=>{x=v;go()},.01);out=t.say();go();
+});
+const A=[1,0,0,1,0,0,0,1,0,0],B=[0,0,1,1,0,0,1,0,0,0];
+scene('union','Joining two random sets',10,(i,g)=>{
+ const cell=(j,y,on,col,dim)=>g.rect(48+j*26,y,22,26,on?col:'mist',dim?'line':'none',4);g.text(24,42,'A','teal',16);g.text(24,84,'B','purple',16);g.text(24,146,'A∪B','gold',13);
+ for(let j=0;j<10;j++){cell(j,28,A[j],'teal');cell(j,70,B[j],'purple');if(j<i)cell(j,132,A[j]||B[j],'gold');if(j===i-1){g.rect(46+j*26,24,26,138,'none','red',4)}}
+ const u=A.slice(0,i).filter((v,j)=>v||B[j]).length;return i===0?'Two random sets with ten elements. A coloured box means: the element is in the set.':i<10?'Element '+i+': '+(A[i-1]||B[i-1]?'in at least one of them, so it is in the union.':'missing in both, so it is missing in the union.'):'A has 3 elements, B has 3, and the union has '+u+'. Being in the union is less rare, so it is more surprising.';
+},176);
+scene('squeeze','Three chances, one balance',16,(i,g)=>{
+ const a=[.15,.5,.95],w0=[.25,.5,.25],s=i/16,e=s*.5/(a[2]-a[0]),w=[w0[0]+e*(a[2]-a[1]),w0[1]-e*(a[2]-a[0]),w0[2]+e*(a[1]-a[0])],X=u=>30+260*u,m=a.reduce((q,x,j)=>q+x*w0[j],0);
+ g.line(X(0),120,X(1),120,'ink',3);g.poly([[X(m),122],[X(m)-12,146],[X(m)+12,146]],'gold','none');g.text(X(m),160,'average','muted',12);
+ a.forEach((x,j)=>{const r=Math.sqrt(Math.max(0,w[j]))*38;if(r>1)g.circle(X(x),118-r,r,['teal','purple','teal'][j]);g.text(X(x),108-2*r,w[j].toFixed(2),'ink',13)});
+ return i===0?'Three numbers with chances 0.25, 0.50 and 0.25.':i<16?'The middle one shrinks, the outer ones grow. The average does not move.':'The middle number has gone. If F got larger this way, slide the other way instead.';
+},172);
+steps('touch','Up, down, up',['A curve f and a straight line L below it.','They touch at b and at a. There the curve bends upwards.','Between them the curve comes back to the line, so it must bend downwards somewhere.','But the parabola g has the same sign as the bend. It opens downwards: it cannot be +, then −, then +.'],(i,g)=>{
+ const f=x=>70*((x-.25)**2)*((x-.75)**2)*14,X=u=>36+250*u,Y=(u,v)=>126-28*u-v*1.7;let d='';for(let j=0;j<=80;j++){const u=j/80;d+=(j?'L':'M')+X(u)+' '+Math.max(6,Y(u,f(u)))}
+ if(i<3){g.line(X(0),Y(0,0),X(1),Y(1,0),'ink',2);g.path(d,'teal',3.2);if(i>=1)[[.25,'b'],[.75,'a']].forEach(([u,l])=>{g.circle(X(u),Y(u,0),6,'gold');g.text(X(u),Y(u,0)+20,l,'ink',15);g.text(X(u),Y(u,0)-22,'+','teal',20)});if(i===2){g.circle(X(.5),Y(.5,f(.5)),5,'red');g.text(X(.5),Y(.5,f(.5))-14,'−','red',22)}}
+ else{g.line(30,96,296,96,'ink',1.6);let p='';for(let j=0;j<=60;j++){const u=j/60;p+=(j?'L':'M')+X(u)+' '+(96-(72-520*(u-.5)**2)*.9)}g.path(p,'purple',3.2);g.text(X(.5),50,'+','teal',22);g.text(X(.02),124,'−','red',22);g.text(X(.98),124,'−','red',22);[[.25,'b'],[.75,'a']].forEach(([u,l])=>{g.circle(X(u),96,5,'gold');g.text(X(u),114,l,'ink',15)})}
+},158);
+widget('golden','The gap G(x)',t=>{
+ const c=t.canvas(176);let x=.8,out;const X=u=>26+270*u,Y=v=>140-11500*v;const go=()=>{const g=c.clear();g.line(26,140,300,140,'ink',1.4);let d='';for(let i=0;i<=200;i++)d+=(i?'L':'M')+X(i/200)+' '+Y(G(i/200));g.path(d,'teal',3);g.line(X(phi),140,X(phi),150,'red',2.4);g.text(X(phi),164,'golden number','red',11);g.text(X(0),154,'0','muted',11);g.text(X(1),154,'1','muted',11);g.circle(X(x),Y(G(x)),6,'gold');out('x = '+x.toFixed(3)+': φ·H(x²) = '+(phi*H(x*x)).toFixed(4)+' and x·H(x) = '+(x*H(x)).toFixed(4)+'. Gap '+G(x).toFixed(5)+'.')};
+ t.slider('x',0,1,.8,v=>{x=v;go()},.005);out=t.say();go();
+});
+steps('zeros','Counting zeros down the ladder',['If G had an extra zero, it would have four. The gold one is the touching point.','G′ is 0 between neighbours, and also at 0 and at the golden number: five zeros.','G″ is 0 between neighbours: four zeros.','G‴ is 0 between neighbours: three zeros. But it has at most two!'],(i,g)=>{
+ const X=u=>54+240*u,R=[['G',[0,phi,.8,1]],['G′',[0,.3,phi,.71,.91]],['G″',[.12,.46,.66,.81]],['G‴',[.28,.56,.74]]];R.forEach(([l,z],r)=>{if(r>i)return;const y=24+r*40;g.text(24,y,l,'ink',16);g.line(X(0),y,X(1),y,'line',2);z.forEach(u=>g.circle(X(u),y,6,r===3?'red':u===phi?'gold':'teal'));if(r){const q=R[r-1][1],n=z.filter(u=>!(r===1&&(u===0||u===phi)));for(let j=0;j<q.length-1;j++){g.line(X(q[j]),y-34,X(n[j]),y-7,'line',1.2);g.line(X(q[j+1]),y-34,X(n[j]),y-7,'line',1.2)}}});
+},166);
+const lb=(n,k)=>{let s=0;for(let i=1;i<=k;i++)s+=Math.log10((n-k+i)/i);return s};
+widget('sizes','Sets of each size',t=>{
+ const c=t.canvas(160);let n=40,out;const go=()=>{const g=c.clear(),k=Math.round(n*(1-phi)),M=lb(n,Math.floor(n/2));g.line(24,132,300,132,'ink',1.4);for(let j=0;j<=n;j++){const w=276/(n+1),h=112*lb(n,j)/M;g.rect(24+j*w,132-h,Math.max(1.5,w-1),h,j===k?'gold':j===n-k?'purple':'mint','none')}g.text(24+276*(k+.5)/(n+1),148,k,'gold',13);g.text(24+276*(n-k+.5)/(n+1),148,n-k,'purple',13);const v=lb(n,k),e=Math.floor(v);out('Out of '+n+' elements: about '+(10**(v-e)).toFixed(2)+' × 10^'+e+' sets of size '+k+', and exactly as many of size '+(n-k)+'. (The bars show the number of digits.)')};
+ t.slider('Elements',8,90,40,v=>{n=v;go()});out=t.say();go();
+});
+lesson({scene:'union',frames:[0,4,8,10],title:'What joining does to rare elements',question:'An element is missing from a random set with chance 0.9. How often is it missing from the union of two?',options:['0.81 of the time','0.9 of the time','0.45 of the time'],correct:0,link:'0.9 · 0.9 = 0.81. This is closer to a fair coin, so the union is more surprising.',next:['coin','golden','family']});
 })();

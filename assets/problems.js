@@ -8496,12 +8496,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "How unions change entropy",
-"meta": "Explore the entropy proof and recalculate the two tables in the appendix.",
+"title": "Some element is always popular",
+"meta": "Why joining two random sets forces a popular element · Our own full explanation with 8 pictures and activities",
 "href": "read/other-14.html",
 "state": "available",
 "badge": "Interactive",
-"guide": true,
 "kind": "explained",
 "also": []
 }

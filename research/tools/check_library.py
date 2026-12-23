@@ -194,7 +194,8 @@ def static_checks(problems, projects):
     sitemap = ET.parse(ROOT / "sitemap.xml")
     urls = [e.text for e in sitemap.iterfind(".//{*}loc")]
     guides = {f.stem for f in (ROOT/'problems/guides').glob('*.json')}
-    guides.discard('other-18')  # The long-progression paper uses the native reader.
+    # Readers written from their own source text have replaced these guides.
+    guides -= {'other-18'} | {f.stem for f in (ROOT/'research/tools/originals').glob('*.txt')}
     for pid,project in projects.items():
         if project['status']!='external':continue
         directory=ROOT/'assets/lean/projects'

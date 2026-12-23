@@ -270,7 +270,7 @@ class Reader:
 <a class="skip" href="#paper">Skip to the explanation</a>
 <header class="top">
  <a class="brand" href="../problems/{slug.rstrip('b')}.html"><img src="../assets/mark.svg" alt="" width="22" height="22"><span>OPAC and Stanley Problems</span></a>
- <span class="crumb">{pid} · Solution, explained</span>
+ <span class="crumb">{pid} · {"Research paper" if slug.startswith("other") else "Solution"}, explained</span>
 </header>
 
 <section class="intro">
@@ -320,7 +320,7 @@ def register(slug, m, pictures):
             for t in [tile]+tile.get('also', []):
                 if t['href'] == f'read/{slug}.html':
                     old.append((t['title'], t.get('meta')))
-                    t['title'] = title
+                    t['title'] = title; t.pop('guide', None)
                     if 'meta' in t: t['meta'] = meta
     path = ROOT/'problems/materials.json'; data = json.loads(path.read_text(encoding='utf-8'))
     update(e['explained'] for e in data.values() if isinstance(e, dict) and 'explained' in e)
@@ -333,6 +333,9 @@ def register(slug, m, pictures):
         if about: t = t.replace(f'</a> · {escape(about)}</p>', f'</a> · {escape(meta)}</p>')
         t = t.replace(escape(was), escape(title))
     page.write_text(t, encoding='utf-8')
+    for notes in ROOT.glob(f'research/*/{slug}/README.md'):
+        t = notes.read_text(encoding='utf-8')
+        notes.write_text(re.sub(r'\[[^\]]*\](\(https://simonrj\.github\.io/read/%s\.html\))' % slug, lambda x: '['+title+']'+x[1], t), encoding='utf-8')
 
 
 def main(slugs):
