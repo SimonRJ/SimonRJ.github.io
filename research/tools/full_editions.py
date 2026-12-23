@@ -35,6 +35,7 @@ EDITIONS = {
  'opac-033': dict(by='Tucker J. Ervin and Blake Jackson', src='Algebraic Combinatorics 7 (2024), 853–860', abs='https://doi.org/10.5802/alco.352', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-033', keys=['quiver','peel','cycle']),
  'opac-034': dict(by='Tucker J. Ervin and Blake Jackson', src='Algebraic Combinatorics 7 (2024), 853–860', abs='https://doi.org/10.5802/alco.352', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-033', keys=['peel','quiver','cycle']),
  'opac-035': dict(by='Tucker J. Ervin and Blake Jackson', src='Algebraic Combinatorics 7 (2024), 853–860', abs='https://doi.org/10.5802/alco.352', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-033', keys=['quiver','peel','cycle']),
+ 'stanley-05': dict(by='Joseph Doolittle and Bennet Goeckner', src='Combinatorial Theory 1 (2021), #13', abs='https://doi.org/10.5070/C61055379', lic='CC BY 4.0', url=BY+'by/4.0/', text='stanley-05', keys=['interval','faces','factor']),
  'stanley-18': dict(by='Nathan R. T. Lesnevich', src='Algebraic Combinatorics 7 (2024), 137–157', abs='https://doi.org/10.5802/alco.331', lic='CC BY 4.0', url=BY+'by/4.0/', text='stanley-18', keys=['hooks','hess','matrix']),
 }
 
@@ -85,9 +86,9 @@ def build(slug, e):
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     t = re.sub(r'(<script id="paper-data" type="application/json">).*?(</script>)', lambda k: k[1]+payload+k[2], t, flags=re.S)
     t = t.replace('· Reading guide</span>', '· Research paper, explained</span>').replace('id="start">Explore the guide<', 'id="start">Walk me through it<')
-    t = re.sub(r'native\.js\?v=\w+', 'native.js?v=full3', t)
-    t = re.sub(r'study\.js\?v=\w+', 'study.js?v=23', t)
-    t = re.sub(r'native\.css\?v=\w+', 'native.css?v=full3', t)
+    t = re.sub(r'native\.js\?v=\w+', 'native.js?v=full4', t)
+    t = re.sub(r'study\.js\?v=\w+', 'study.js?v=24', t)
+    t = re.sub(r'native\.css\?v=\w+', 'native.css?v=full4', t)
     page.write_text(t)
     print(slug, len(data['x']), 'notes', len(data.get('guide', {})), 'numbered notes')
 

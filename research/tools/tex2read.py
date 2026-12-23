@@ -72,7 +72,11 @@ class Doc:
         s.img+=1; n=s.img; alt=alt or (s.alts[n-1] if n<=len(s.alts) else 'MISSING')
         if alt=='MISSING': s.warn.add('alt %d'%n)
         name=f'{s.slug}-fig{n}'
-        if s.final:
+        crop=re.fullmatch(r'\s*CROP(\d+)\s*',src)
+        if s.final and crop:
+            Path(name+'.svg').write_text(Path(f'crop{crop[1]}.svg').read_text())
+            w,h=re.search(r'width="([\d.]+)(?:pt)?" height="([\d.]+)',Path(name+'.svg').read_text()).groups(); s.imgs.append(name); wh=f' width="{round(float(w)*1.5)}" height="{round(float(h)*1.5)}"'
+        elif s.final:
             src=re.sub(r'\\label\{[^}]*\}','',src)
             Path(name+'.tex').write_text(r'\documentclass[border=2pt,varwidth=17cm]{standalone}\usepackage[T1]{fontenc}\usepackage{lmodern,mathtools,amssymb,xcolor,tikz,tikz-cd,ytableau}'+s.pre+r'\begin{document}\noindent '+src+r'\end{document}')
             r=subprocess.run(['pdflatex','-interaction=nonstopmode','-halt-on-error',name+'.tex'],capture_output=True,text=True)
@@ -185,7 +189,7 @@ class Doc:
             if m[1]:
                 j=close(t,m.end()); title=t[m.end():j-1]; lv={'section':1,'subsection':2,'subsubsection':3}[m[1]]
                 o+=s.closesec(lv)
-                if lv==1: s.sec+=1; s.sub=s.ssub=0; s.thm=0; s.eq=0 if s.sec_eq else s.eq; s.cur=s.S; s.curid=('A' if s.app else 'S')+str(s.sec)
+                if lv==1: s.sec+=1; s.fig=0 if s.sec_eq else s.fig; s.sub=s.ssub=0; s.thm=0; s.eq=0 if s.sec_eq else s.eq; s.cur=s.S; s.curid=('A' if s.app else 'S')+str(s.sec)
                 elif lv==2: s.sub+=1; s.ssub=0; s.cur=f'{s.S}.{s.sub}'; s.curid=f'{"A" if s.app else "S"}{s.sec}.SS{s.sub}'
                 else: s.ssub+=1; s.cur=f'{s.S}.{s.sub}.{s.ssub}'; s.curid=f'S{s.sec}.SS{s.sub}.SSS{s.ssub}'
                 s.open.append(lv); n=s.cur; t2=s.inline(s.label(title)); ml=re.compile(r'\s*((\\label\{[^}]*\}\s*)+)').match(t,j)
@@ -248,9 +252,9 @@ class Doc:
             elif env in('center','figure'):
                 a,k=opt(b,0); b=b[k:]
                 if env=='figure':
-                    s.fig+=1; s.cur=str(s.fig); s.curid=f'F{s.fig}'; k=b.index('\\caption{')+9; e=close(b,k); cap=s.inline(s.label(b[k:e-1])); s.label(b)
+                    s.fig+=1; s.cur=f'{s.S}.{s.fig}' if s.sec_eq else str(s.fig); s.curid=f'F{s.fig}'; k=b.index('\\caption{')+9; e=close(b,k); cap=s.inline(s.label(b[k:e-1])); s.label(b)
                     src=b[:k-9].replace('\\centering','').strip()
-                    o+=f'<figure id="{s.curid}">{s.image(src)}<figcaption>Figure {s.fig}. {cap}</figcaption></figure>\n'
+                    o+=f'<figure id="{s.curid}">{s.image(src)}<figcaption>Figure {s.cur}. {cap}</figcaption></figure>\n'
                 elif re.search(r'ytableau|ydiagram|\\young|tikz',b): o+=f'<figure class="plain">{s.image(re.sub(r"\\vspace\{[^}]*\}","",b))}</figure>\n'
                 else: o+=f'<div class="ltx_align_center">{s.block(b)}</div>\n'
             elif env=='tabular':

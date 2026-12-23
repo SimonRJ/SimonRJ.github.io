@@ -1,0 +1,78 @@
+§1 | Section | Can shapes always be packed into blocks? | A <b>simplicial complex</b> is a shape made from points, edges, triangles and tetrahedra. List every piece. Can the list be sorted into neat blocks with nothing left over? Stanley said yes for one kind of shape and guessed yes for another. | This paper finds a shape that breaks the guess. | interval
+~One particularly beautiful result | Text | The theorem that started it | It connects two very different things: whether a shape has holes, and how its list of pieces can be sorted. | |
+Theorem 1.1 | Theorem | No holes means perfect pairs | If a shape has no holes at all, every piece can be paired with a piece one size bigger that contains it. The smaller pieces of the pairs form a shape on their own. | A rank 1 block is just a pair. |
+~possess similar decompositions | Text | The guess | A shape with an even stronger “no holes” property should split into bigger blocks. | |
+Definition 1.2 | Definition | $k$-fold acyclic | <b>Acyclic</b> means no holes. The <b>link</b> of a piece is what you see around it. $k$-fold acyclic means there are no holes around any small piece either. | |
+Conjecture 1.3 | Conjecture | Stanley’s conjecture from 1993 | A $k$-fold acyclic shape should split into blocks of $2^k$ pieces, and the smallest pieces of the blocks should form a shape. | The answer turns out to be no. It took 25 years to find a counterexample. | interval
+~-dimensional faces of | Definition | Count the pieces by size | $f_0$ counts points, $f_1$ counts edges, $f_2$ counts triangles, and so on. $f_{-1}=1$ counts the empty piece. | |
+~further showed that the | Text | A strong hint | The counts always divide exactly by $(1+t)^k$, just as they would if the blocks existed. | That is why the conjecture looked so likely. |
+(1.1) | Formula | The counts look right | Each factor $1+t$ stands for one free choice: leave a vertex out, or put it in. So $(1+t)^k$ is the count for one block. | | factor
+~it would provide a combinatorial witness for this | Text | Counting is not enough | The counts divide perfectly, and yet the pieces cannot be sorted. | |
+~In Section 3, we describe | Text | The plan | First find a small troublesome part. Then glue on enough copies of it that something has to go wrong. | |
+§2 | Section | The words you need | Faces, links, cones, intervals and stacked shapes. | | faces
+~is a subset of | Definition | The rule for a complex | If a triangle is in the shape, so are its edges and corners. Nothing can have a missing side. | | faces
+~The elements of | Definition | Faces and facets | Every piece is a face. A facet is a face that is not inside a bigger one. The list of facets tells you the whole shape. | |
+~is pure if all facets | Definition | Pure shapes | All the biggest pieces are the same size. | |
+~A subcomplex of | Definition | Shapes inside shapes | A subcomplex is a smaller shape inside. It is <b>induced</b> if it contains every piece of the big shape that uses only its points. | |
+~-fold cone of | Definition | Make a cone | Add a new point and join it to everything. Do that $k$ times for a $k$-fold cone. | |
+~is not a topological property | Text | It depends on how you cut it up | Two shapes can look the same when stretched like rubber and still differ here, because one is cut into smaller pieces. | |
+~is the set of all of the faces of | Definition | A shape with a part taken out | A relative complex keeps only the pieces that are not in the smaller shape. It need not be a shape on its own. | |
+~An interval | Definition | A block | Fix a smallest piece and a biggest piece. The block has every piece between them. With $k$ extra points there are $2^k$ of them. | | interval
+Definition 2.1 | Definition | Boolean trees | A tree is looser than a block. Join two trees of the same size by one link between their smallest pieces. It still has $2^i$ pieces, but fewer connections are required. | Loosening the rule makes the conjecture true. |
+Definition 2.2 | Definition | Stacked shapes | Start with one tetrahedron and keep gluing new ones on. Each new one must be glued along exactly one whole face. | |
+~Another characterization of stacked | Text | One new point each time | Each new facet brings exactly one new vertex. | |
+§3 | Section | Build the counterexample | Find a stubborn part. Glue many copies of it together so that there are not enough spare pieces to rescue them all. | |
+Lemma 3.1 | Lemma | Gluing keeps the property | If two shapes and their overlap all have no holes in the strong sense, then so does the glued shape. | |
+pf Lemma 3.1 | Proof | Look around each small piece | If the piece is in only one shape, nothing changes. If it is in both, the Mayer–Vietoris sequence shows that no new hole can appear. | |
+~We then have the Mayer–Vietoris sequence | Proof | A tool for glued shapes | This sequence links the holes of two shapes, of their overlap and of the union. If the ones on both sides are zero, the one in the middle is zero. | |
+Theorem 3.2 | Theorem | The recipe | Take a relative complex that cannot be split into blocks. Glue enough copies together along $\Gamma$. The result has the strong “no holes” property but cannot be split into blocks. | |
+pf Theorem 3.2 | Proof | Too many copies, not enough spares | Each stubborn copy must borrow at least $2^k$ pieces from $\Gamma$. But $\Gamma$ has only $\ell$ pieces, and there are more than $\ell/2^k$ copies. | This is the <b>pigeonhole principle</b>. Eleven pigeons cannot each have their own hole if there are only ten. |
+~many faces. Since | Proof | How much must be borrowed | The number of pieces is right for $p(1)$ blocks, but they do not fit. So more blocks are needed, and the extra pieces have to come from somewhere else. | |
+~By the pigeonhole principle | Proof | One copy misses out | With more copies than chances to borrow, some copy would have to manage alone. We know it cannot. | |
+Example 3.3 | Example | A small stubborn part | $\Psi$ has 5 edges, 10 triangles and 5 tetrahedra. That is 20 pieces, the right number for five blocks of four. But no arrangement works. | We tried every arrangement by computer and found none. |
+~is not an induced subcomplex | Text | One problem to fix | The gluing recipe needs an induced subcomplex, and this example does not have one. So it must be placed inside something bigger. | |
+~We now consider the following complex | Text | The base shape | $\Gamma$ is a solid ball made of nine tetrahedra, using eight points called $A$ to $H$. | |
+~Within | Text | Six strips | Four special edges can be paired in six ways. Each pair is joined by a strip of two triangles. | |
+(3.1) | Formula | The six strips | Each pair of triangles joins two of the edges $AB$, $CD$, $EF$ and $GH$. | |
+(3.2) | Formula | Four new triangles | A new point is added above each of the four edges. | |
+~For any pair of triangles from | Text | Where the stubborn parts go | Two new triangles and one strip have exactly the shape of $\Upsilon$. So a copy of the stubborn example can be glued there. | |
+~We obtain | Text | Glue in six copies | There are six ways to choose two of the four new triangles, so six copies go in. | Choosing 2 from 4 gives $\binom42=6$. |
+(3.3) | Formula | The thirty new tetrahedra | Each row is one copy with five tetrahedra. Six rows make 30. | |
+Theorem 3.4 | Theorem | The bigger part is stubborn too | $\Phi$ cannot be split into blocks of four. | |
+pf Theorem 3.4 | Proof | 24 needed, 16 available | Each of the six copies must borrow at least 4 pieces, so 24 are needed. Only 16 pieces lie outside the copies. | |
+~immediately implies that | Text | The first counterexample | $\Gamma$ has $1+8+22+24+9=64$ pieces. Since $64/4=16$, gluing 17 copies is enough. | |
+~With these improvements | Text | Six copies are enough | Counting more carefully, each copy must borrow at least 8 pieces and only 43 can be used. Six copies would need 48. | |
+Remark 3.5 | Remark | Three copies are enough | A computer shows that three copies already work. The shape has 20 points, 136 edges, 216 triangles and 99 tetrahedra. | We rebuilt this shape from the list of facets and got the same counts. They do divide by $(1+t)^2$. |
+Proposition 3.6 | Proposition | Go up a dimension | A shape can be split into blocks of rank $k$ exactly when its cone can be split into blocks of rank $k+1$. | So one counterexample gives counterexamples in every higher dimension. |
+pf Proposition 3.6 | Proof | Add or remove the tip | Adding the tip of the cone doubles each block. Going back, throw away the pieces that contain the tip and see that blocks are left. | |
+§4 | Section | A weaker version that is true | Replace strict blocks by looser trees, and Stanley’s idea works. | |
+~We will rely on algebraic shifting | Text | A tidy-up machine | Algebraic shifting turns any shape into a much more regular one, while keeping its counts and its hole information. | |
+Proposition 4.1 | Proposition | Read holes from the tidy shape | In the shifted shape, certain facets count the iterated Betti numbers. | <b>Betti numbers</b> count holes of each dimension. |
+Theorem 4.2 | Theorem | Peel in layers | Any complex can be peeled into layers. At each layer the pieces come in matched pairs, except for a set counted by Betti numbers. | |
+Proposition 4.3 | Proposition | Shifting keeps the property | If the shape is $k$-fold acyclic, so is its shifted version. | |
+Proposition 4.4 | Proposition | The tidy shape is a cone | A shifted shape with the strong property is a $k$-fold cone. | |
+pf Proposition 4.4 | Proof | Pull off one tip at a time | No holes forces every facet to contain the point 1. Remove it and repeat for 2, 3 and so on up to $k$. | |
+Theorem 4.5 | Theorem | Trees always work | Every $k$-fold acyclic shape splits into boolean trees of rank $k$, and the smallest pieces form a shape. | This is Stanley’s conjecture with “block” replaced by “tree”. |
+pf Theorem 4.5 | Proof | Double the trees $k$ times | Begin with every piece as its own tiny tree. At each step, match trees in pairs. After $k$ steps each tree has $2^k$ pieces. | |
+~Step 0: | Proof | Start with single pieces | One piece alone is a tree of rank 0. | |
+~We will perform the following step | Proof | Join them in pairs | The layer theorem matches each smallest piece with one that is one size bigger. Join their trees. Nothing is left over, because there are no holes to count. | |
+~Furthermore, if we stop | Proof | The bottoms form a shape | After $k$ rounds the smallest pieces that remain are one of the subcomplexes in the chain. | |
+~We note the similarity between | Text | A similar story | Another well-known conjecture also failed for blocks and was rescued by trees. | |
+§5 | Section | A case where Stanley was right | If $k$ is as big as the dimension, the original conjecture is true. | |
+Theorem 5.1 | Theorem | The two-dimensional case | For surfaces made of triangles, the strong property means the shape is stacked. | |
+Proposition 5.2 | Proposition | Stacked shapes split perfectly | Each time you glue on a new facet, you add one new block. | |
+pf Proposition 5.2 | Proof | Follow the building order | Each new facet brings one new point $v$. The new pieces are exactly those that contain $v$, and they form a block. | |
+Lemma 5.3 | Lemma | The counts in this case | If there are $n$ facets, the counts are $(1+t)^d(1+nt)$. | |
+pf Lemma 5.3 | Proof | Use Stanley’s result | It is a special case of the formula (1.1). | |
+Lemma 5.4 | Lemma | Everything hangs together | You can walk from any facet to any other by crossing shared walls. | |
+pf Lemma 5.4 | Proof | A gap would make a hole | If the facets fell into two groups, the view around some small piece would be in two separate parts. That counts as a hole, which is not allowed. | |
+Theorem 5.5 | Theorem | The strong property forces stacking | A $d$-dimensional, $d$-fold acyclic shape must be stacked. | |
+pf Theorem 5.5 | Proof | Follow a tree through the facets | Choose a tree that visits every facet. Build the shape in that order. Add up the block counts and they match exactly, so no two blocks overlap. | |
+~which simplifies to | Proof | Check the sum | $(1+t)^d\big((1+t)+(j-1)t\big)=(1+t)^d(1+jt)$. | |
+~By the converse of the addition principle | Proof | Equal totals mean no overlap | If the blocks cover everything and their sizes add up to exactly the total, nothing was counted twice. | |
+Corollary 5.6 | Corollary | The conjecture is true at the top | When $k$ equals the dimension, blocks always work. | |
+§6 | Section | Questions still open | Good problems for the future. | Perhaps you will solve one of them. |
+Question 6.1 | Question | How small can a counterexample be? | Nobody knows the smallest one, counting faces, vertices or facets. | |
+Question 6.2 | Question | Can it fit in ordinary space? | This counterexample is three-dimensional, but you could not build it in our space without it crossing itself. | |
+Question 6.3 | Question | What about solid balls? | Maybe a ball cut into tetrahedra is always well behaved. | |
+Question 6.4 | Question | What usually happens? | Pick a shape at random. How likely is it to split into blocks? | |
