@@ -1,3 +1,12 @@
+// Shared, independent view-count badge (loaded once; no mathematical content is sent).
+(() => {
+  if (document.getElementById('library-views-loader')) return;
+  const script = document.createElement('script');
+  script.id = 'library-views-loader';
+  script.src = '/assets/library-views.js?v=1';
+  document.head.append(script);
+})();
+
 // Shared primary navigation. Real document URLs also work without the router.
 // Match problem numbers independently of years and identifiers in citations.
 window.libraryProblemId = query => {
