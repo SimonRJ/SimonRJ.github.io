@@ -178,7 +178,7 @@ const signFilm = {id: 'signs', name: 'The most minus signs', href: '/problems/op
     g.fade(go(s, 3.4, 3.8), () => g.box(40, y, 11, 17, C.deep, C.deep, 2));
     g.fade(go(s, 4.2, 4.7), () => g.text(290, 372, 'block after block, for ever larger shapes', 20, C.soft, 'center', 500));
   }],
-  [9.5, 1, 'Each number in such a row belongs to one way of splitting the squares up. If that way has only a few 1s, the number is almost always negative.', (g, s) => {
+  [9.5, 1, 'Each number belongs to one way of splitting the squares up. If that way has only a few 1s, the number is almost always negative.', (g, s) => {
     const X = j => 34 + j * 5.8, grow = go(s, .2, 1.8), line = STOP * go(s, 3.2, 6.6), top = Math.max(...ONES);
     ONES.forEach((v, j) => { const h = 210 * v / top * grow, on = j && s > 3.2 && j <= line; g.box(X(j), 250 - h, 4.8, h, j ? on ? C.gold : C.mint : C.faint, j ? on ? C.brown : C.teal : C.line, 0, .8); });
     g.line([[30, 251], [562, 251]], C.line, 2);
@@ -261,7 +261,7 @@ const flowerFilm = {id: 'sunflowers', name: 'Sets without a sunflower', href: '/
     axes(g); curve(g, go(s, .2, 1.8)); g.fade(go(s, 1.6, 2), () => g.text(420, 105, '1960 limit', 21, C.red, 'right'));
     const k = go(s, 2.2, 3.4); if (k > 0) steady(g, k, [10, 12]); g.fade(go(s, 3.4, 3.9), () => g.text(470, 278, 'steady limit?', 21, C.deep));
   }],
-  [8.5, 1, 'OpenAI’s 2026 proof says yes. First, colour everything at random and keep the sets with one of each colour. For sets of three, some colouring keeps at least 2 in every 9.', (g, s) => {
+  [8.5, 1, 'OpenAI’s 2026 proof says yes. Colour things at random and keep the sets with one of each colour. For sets of 3, some colouring keeps at least 2 in 9.', (g, s) => {
     const done = s > 2.6; COLOURING.forEach((c, k) => { const x = 106 + k % 3 * 184, y = 74 + Math.floor(k / 3) * 126, keep = new Set(c).size === 3, k2 = go(s, 3.2, 4);
       g.fade(keep ? 1 : 1 - .78 * k2, () => { g.box(x - 78, y - 46, 156, 92, keep && k2 > 0 ? C.sand : C.paper, keep && k2 > 0 ? C.brown : C.line, 12, keep ? 1.6 + 2 * k2 : 1.6);
         c.forEach((v, i) => { const X = x + (i - 1) * 48; if (s < .7) g.disc(X, y, 14, C.faint); else mark(g, X, y, 15, done ? v : mod(v + i + k + Math.floor(s * 6), 3)); }); }); });
