@@ -1574,10 +1574,10 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Explained paper coming",
-"meta": "A click-along reading of the solution paper, with every step explained",
-"href": "",
-"state": "planned",
+"title": "Li’s proof, explained",
+"meta": "Full five-page preprint · Interactive geometry and proof steps",
+"href": "read/opac-018.html",
+"state": "available",
 "kind": "explained",
 "also": []
 }
