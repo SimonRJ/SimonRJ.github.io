@@ -17,7 +17,7 @@
   };
   var viewer, current, files;
 
-  function statusBadge(st) { return el('span', { class: 'lp-status ' + st, text: (st === 'full' ? '✓ ' : st === 'external' ? '↗ ' : '◐ ') + STATUS[st][0] }); }
+  function statusBadge(st) { return el('span', { class: 'lp-status ' + st, text: (st === 'full' ? '✓ ' : st === 'external' ? '↗ ' : '') + STATUS[st][0] }); }
   function ghLink(href, text, cls) { return el('a', { href: href, target: '_blank', rel: 'noopener', class: cls || null, text: text }); }
 
   // ---------- the list of projects ----------

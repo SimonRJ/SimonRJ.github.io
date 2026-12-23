@@ -121,6 +121,7 @@
       m.querySelector('.wm-history div:last-child b').textContent = h.solved_by || '…';
       m.querySelector('.wm-gap b').textContent = (h.solved_year - h.posed_year) + ' yrs';
       m.querySelector('.wm-title').textContent = p.title;
+      m.querySelector('.wm-crumbs').textContent = 'All problems / Stanley / ' + p.topic + ' / Stanley-22';
     }
     var cap = el('div', { class: 'wt-cap', 'aria-live': 'polite' }, [el('b'), el('p')]);
     var nums = el('div', { class: 'wt-nums', role: 'tablist', 'aria-label': 'Parts of a problem page' });
@@ -181,8 +182,8 @@
         el('p', { id: 'w-leancount', text: 'Solved problems on this site have a Lean proof where one has been written. There are three kinds:' }),
         el('ul', null, [
           el('li', { html: '<span class="lp-status full">✓ Fully checked by Lean</span> every step is checked and nothing is assumed beyond Lean’s three standard axioms.' }),
-          el('li', { html: '<span class="lp-status conditional">◐ Proved from stated hypotheses</span> every step is checked, but some inputs are assumed. The page says which.' }),
-          el('li', { html: '<span class="lp-status progress">◐ Work in progress</span> a checkpoint that still rests on unproved hypotheses.' })
+          el('li', { html: '<span class="lp-status conditional">Proved from stated hypotheses</span> every step is checked, but some inputs are assumed. The page says which.' }),
+          el('li', { html: '<span class="lp-status progress">Work in progress</span> a checkpoint that still rests on unproved hypotheses.' })
         ])
       ])
     ]));
@@ -224,14 +225,16 @@
           var pi = -1;
           PARTS.forEach(function (p, k) { if (pi < 0 && p.m.test(lines[i]) && !btns[k]) pi = k; });
           var row = el('div', { class: 'w-al', 'data-p': String(pi) });
-          row.appendChild(el('span', { class: 'w-ln', text: String(i + 1) }));
-          row.appendChild(el('code', { text: lines[i] }));
+          var slotEl = el('span', { class: 'w-tagslot' });
           if (pi >= 0) {
             var b2 = el('button', { type: 'button', class: 'w-tag', text: PARTS[pi].label });
             (function (k) { b2.addEventListener('click', function () { pick(k, btns.filter(Boolean)); }); })(pi);
             btns[pi] = b2;
-            row.appendChild(b2);
+            slotEl.appendChild(b2);
           }
+          row.appendChild(slotEl);
+          row.appendChild(el('span', { class: 'w-ln', text: String(i + 1) }));
+          row.appendChild(el('code', { text: lines[i] }));
           code.appendChild(row);
         }
         // rows that continue the claim belong to it
