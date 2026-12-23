@@ -8,18 +8,27 @@
 
 | | |
 | --- | --- |
-| Mathematical status | Disproved (reviewed 16 December 2026) |
-| Lean 4 in this project | Planned |
+| Mathematical status | Disproved (reviewed 19 December 2026) |
+| Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-06.html) · [Film](https://simonrj.github.io/problems/films/stanley-06.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=7) |
 | Field guide | October 2026, page 51 (assessment: Resolved negatively) |
+| Proof repository | [github.com/SimonRJ/stanley-06](https://github.com/SimonRJ/stanley-06) |
 
 ## Status
 
 Duval, Goeckner, Klivans and Martin constructed a Cohen–Macaulay complex for which no such partition exists.
 
-Sources: [arXiv 1504.04279](https://arxiv.org/abs/1504.04279)
+Sources: [arXiv 1504.04279](https://arxiv.org/abs/1504.04279) · [github.com/SimonRJ/stanley-06](https://github.com/SimonRJ/stanley-06)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+Lean 4 formalisation of Duval, Goeckner, Klivans and Martin’s counterexample to Stanley’s Partitionability Conjecture: an explicit pure Cohen–Macaulay complex on 16 vertices (42 tetrahedral facets) that is not partitionable.
+
+- **Start here:** [project/README.md](project/README.md)
+- **Contents:** Lean 4 project (8 modules, Mathlib v4.37.0), README, axiom check, certificate generation script
+- **Source:** Written by Muse (Meta), 19 December 2026
+- **Separate repository:** [github.com/SimonRJ/stanley-06](https://github.com/SimonRJ/stanley-06) (mirrored here at commit `245addefe17b`)
+- **Automatic check:** Clean `lake build` and axiom check verified locally 19 December 2026 (Lean/Mathlib v4.37.0); CI workflow prepared in the repository PR for manual addition (the Muse GitHub App lacks workflows permission).
+
+The separate repository remains the citable release; the copy here is mirrored from it. repositoryCommit is the lean-verification branch commit of the separate repository (update to the merged commit after that PR merges).
