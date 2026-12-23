@@ -5544,8 +5544,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "From an order to a colouring",
-"meta": "The Stanley–Stembridge conjecture",
+"title": "Colour counts from falling boxes",
+"meta": "A proof of the Stanley–Stembridge conjecture · Our own full explanation with 9 pictures and activities",
 "href": "read/stanley-21.html",
 "state": "available",
 "badge": "Interactive",

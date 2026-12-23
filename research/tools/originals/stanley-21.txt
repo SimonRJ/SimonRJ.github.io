@@ -1,0 +1,341 @@
+@title Colour counts from falling boxes
+@tile A proof of the Stanley–Stembridge conjecture
+@video stanley-21-solution
+@skip orbits perm
+@kicker Stanley Problem 21 · Solution by Hikita · The Stanley–Stembridge conjecture
+@lede Talks at a conference overlap, and overlapping talks need different rooms. In how many ways can the rooms be given out? In 1993 Richard Stanley and John Stembridge guessed that the answer always splits into simple pieces with no minus sign. In 2024 Tatsuyuki Hikita proved it: he let boxes fall by chance, and the pieces turned out to be probabilities. A probability is never negative.
+@by Tatsuyuki Hikita
+@paper Tatsuyuki Hikita, “A proof of the Stanley–Stembridge conjecture”, version 2, 25 December 2025
+@source https://arxiv.org/abs/2410.12758v2
+@pdf https://arxiv.org/pdf/2410.12758v2
+@scope **What this page proves.** We prove Hikita’s formula completely, except for one theorem of Abreu and Nigro, which we quote and test. For the step from his formula to the original conjecture we also quote a theorem of Guay-Paquet. Our proof follows the plan of the paper, but we have reorganised the calculation: everything comes down to three short identities for one simple fraction. By computer we confirmed the formula with exact fractions for all 625 graphs with up to seven vertices. We found no mistake in the parts we use.
+@sym e(j) | The talks up to number $e(j)$ are over when talk $j$ starts.
+@sym X(q) | The sum over all proper colourings, sorted by the colours used and by the number of rises.
+@sym e_\lambda | A product of the simple pieces $e_k$, for example $e_{(2,1)}=e_2e_1$.
+@sym c_\lambda | The coefficient of $e_\lambda$. The question is whether it can be negative.
+@sym [k] | The number $k$ with a dial $q$: $[k]=\frac{q^k-1}{q-1}$. For $q=1$ it is the usual $k$.
+@sym [k]! | The product $[1][2]\cdots[k]$.
+@sym P_\lambda(e) | The probability that the falling boxes end in the shape $\lambda$.
+@sym \varphi_c | The probability that the next box falls on column $c$.
+@sym h(c,d) | The fraction $\frac{[c-d-1]}{[c-d]}$. It says what changes if column $d$ turns from red to white.
+
+# 1. Rooms for talks | The question
+? A timetable as a graph | Each talk is a point. Two talks that overlap are joined by a line.
+Imagine $n$ talks of equal length, numbered by their starting time. Two talks that overlap cannot be in the same room. Draw a point for each talk and a line for each overlap. Such a picture is called a *unit interval graph*. A **proper colouring** gives each point a colour (a room) so that joined points have different colours.
+? Rooms, radio channels, processors | The same task appears if machines share a power line, or if radio stations share frequencies.
+We can store the whole timetable in a short list of numbers. For talk $j$ let $e(j)$ be the number of talks that are over when $j$ starts. Then $j$ overlaps exactly the earlier talks $e(j)+1,\dots,j-1$. The list satisfies $0\leq e(j)\lt j$ and never goes down.
+? A staircase | For $n=3$ there are five such lists: $000$, $001$, $002$, $011$ and $012$. | In general one gets the Catalan numbers $1,2,5,14,42,132,\dots$
+!stairs | Move the talks.
+? The numbers and the graph | Change the list below. The bars, the graph and the list always show the same information.
+Now count more precisely. Give each colour a variable $x_1,x_2,\dots$. A colouring contributes the product of the variables of its colours. The sum over all proper colourings is the *chromatic symmetric function* $X$, introduced by Stanley in 1995. For a complete graph with $k$ points all colours are different. The sum of all products of $k$ different variables is called
+? One word for each colouring | For two joined points: $x_1x_2$ occurs twice, since either point can have colour 1.
+$$e_k=x_1x_2\cdots x_k+\cdots,\qquad\text{so}\quad X=k!\,e_k\ \text{ for the complete graph.}$$
+? The simple pieces | Each choice of $k$ colours can be distributed in $k!$ ways.
+For a general graph $X$ can be written in exactly one way as a sum of products of these pieces. We write $e_\lambda=e_{\lambda_1}e_{\lambda_2}\cdots$ for a list $\lambda_1\geq\lambda_2\geq\cdots$ with sum $n$. For example, for three talks of which only neighbours overlap,
+? Partitions | The list $\lambda$ is a partition of $n$. For $n=3$: $(3)$, $(2,1)$ and $(1,1,1)$.
+$$X=3\,e_3+e_2e_1.$$
+? Check one coefficient | $x_1x_2x_3$ occurs 6 times on the left (all colours differ). On the right: $3\cdot1+1\cdot3=6$.
+:: Conjecture 1 (Stanley and Stembridge, 1993) | paper: Conjecture 2.2, for these graphs
+? No minus signs | Now a theorem.
+For a graph of overlapping talks of equal length, all coefficients $c_\lambda$ in $X=\sum_\lambda c_\lambda e_\lambda$ are non-negative.
+? Why is that surprising? | The coefficients come from solving equations. Usually some of the solutions are negative.
+::
+For other graphs it can fail. Take a star with one centre and three outer points. Our program finds
+? The claw | No timetable of equally long talks gives this graph: three talks that do not overlap each other cannot all overlap a fourth one of the same length.
+$$X=4\,e_4+5\,e_3e_1-2\,e_2e_2+e_2e_1e_1.$$
+? There is a minus sign | So the special shape of the graph must be used in the proof.
+!coef | Coefficients of small graphs.
+? Bars for $c_\lambda$ | Only the claw goes below the line.
+
+# 2. A hint from the numbers | They look like probabilities
+? Add up the coefficients in a clever way | A total of 1 appears.
+Divide each coefficient by $\lambda_1!\lambda_2!\cdots$. In the example: $\frac3{3!}+\frac1{2!\,1!}=\frac12+\frac12=1$. This is no accident.
+? Shares of a whole | Numbers $\geq0$ with sum 1 could be probabilities.
+:: Lemma 2 (The shares add up to 1) | paper: Introduction | status: full
+? True for every graph | Also for the claw, where one share is negative.
+For each graph with $n$ points $\displaystyle\sum_\lambda\frac{c_\lambda}{\lambda_1!\,\lambda_2!\cdots}=1$.
+? Compare one coefficient | We look only at the term $x_1x_2\cdots x_n$.
+::
+:: Proof | status: full
+? Count colourings with $n$ different colours | They are all proper.
+In $X$ the product $x_1x_2\cdots x_n$ occurs $n!$ times, because if all colours are different, each colouring is proper. In $e_\lambda$ it occurs $\frac{n!}{\lambda_1!\lambda_2!\cdots}$ times: distribute the $n$ variables among the factors. So $n!=\sum_\lambda c_\lambda\,\frac{n!}{\lambda_1!\lambda_2!\cdots}$. Divide by $n!$.
+? Distribute $n$ things into groups | Of sizes $\lambda_1,\lambda_2,\dots$
+::
+If the shares are probabilities, what is the experiment? Hikita found one: boxes fall into columns, one for each talk, and $\lambda$ is the shape of the pile at the end. If one can prove this, the conjecture follows at once, because probabilities are not negative.
+? The main idea of the paper | Do not fight against minus signs. Find an experiment in which they cannot occur.
+
+# 3. A dial called q | A finer count
+? Count and measure | The dial makes the statement sharper, and the proof becomes easier to guide.
+John Shareshian and Michelle Wachs refined the count. Number the colours. A line between talks $i\lt j$ is a **rise** if $j$ has the larger colour. A colouring with $r$ rises gets the weight $q^r$. So
+? A sum with weights | For $q=1$ all weights are 1 and we get the old $X$.
+$$X(q)=\sum_{\text{proper colourings}}q^{\text{number of rises}}\cdot(\text{product of the variables})=\sum_\lambda c_\lambda(q)\,e_\lambda.$$
+? Still symmetric | For timetables it does not matter which colours are used, only how often each is used. That is not obvious. It follows from Theorems 7 and 8 below: $X(q)$ is a combination of the symmetric expressions in Lemma 3.
+Numbers also get a dial: $[k]=1+q+\cdots+q^{k-1}=\frac{q^k-1}{q-1}$ and $[k]!=[1][2]\cdots[k]$. The fraction also makes sense for negative $k$: for example $[-1]=-\frac1q$.
+? A stretched number | For $q=1$ we get $k$. For $q=2$ we get $1,3,7,15,\dots$
+:: Lemma 3 (Separate groups of talks) | paper: Proposition 2.5 | status: full
+? The easy graphs | In each group all talks overlap. Talks of different groups do not.
+If the talks form separate groups of sizes $\alpha_1,\alpha_2,\dots$, one after the other, and all talks in a group overlap, then $X(q)=[\alpha_1]!\,e_{\alpha_1}\cdot[\alpha_2]!\,e_{\alpha_2}\cdots$
+? The start of everything | These graphs have only one non-zero coefficient.
+::
+:: Proof | status: full
+? One group at a time | Colourings of separate groups are independent.
+In a group of $k$ talks all colours are different. Choose $k$ colours. We must sum $q^{\text{rises}}$ over all their orders. Insert the colours from the smallest to the largest: the $i$th colour can be put on any of $i$ places between the earlier ones. The number of earlier talks with a smaller colour is then $0,1,\dots,i-1$. This gives the factor $1+q+\cdots+q^{i-1}=[i]$. Together: $[k]!$. Separate groups have no lines between them, so the sums are multiplied.
+? The $q$-version of $k!$ | For $k=2$: one order has a rise, the other one has none, so $1+q$.
+::
+
+# 4. Boxes that fall | The experiment
+? Drop box after box | One box for each talk. The pile remembers what happened.
+We build a pile of numbered boxes. At step $n$ the box with the number $n$ falls on top of some column. To decide where, look at the pile **from above** and use the number $r=e(n)$. A column is
+? Red and white | Red: a talk that is still running lies on top. White: the talk on top is over, or the column is empty.
+- **red** if its top box has a number larger than $r$. The place 0 to the left of the pile is also red.
+? Still running | Box $n$ belongs to a talk that overlaps the one on top.
+- **white** if it is empty or if its top box has a number at most $r$.
+? Free | The talk on top is over when talk $n$ starts.
+Going from left to right the colour changes some times. Write $w_1\lt w_2\lt\cdots\lt w_{k+1}$ for the places where white starts (red on the left, white here), and $b_1\lt\cdots\lt b_k$ for the places where red starts again. They alternate: $w_1\lt b_1\lt w_2\lt b_2\lt\cdots\lt w_{k+1}$. The new box falls on one of the columns $w_i$. The probability for $c=w_i$ is
+? Only at the left end of a white part | On other white columns the probability is 0.
+$$\varphi_c=\frac{\prod_j[c-b_j]}{\prod_{j\neq i}[c-w_j]}.$$
+? A fraction of differences | Distances to the red starts, divided by the distances to the other white starts.
+!drop | Drop boxes yourself.
+? Tap for the next box | The probabilities are shown below the columns. Try different timetables and turn the dial $q$.
+:: Example 4 (Three talks) | paper: Section 1 | status: full
+? The timetable $e=(0,0,1)$ | Talk 1 is over when talk 3 starts.
+Box 1 falls on column 1. At step 2 we have $r=0$, so column 1 is red, and box 2 falls on column 2. At step 3 we have $r=1$: column 1 is white (top box 1), column 2 is red, column 3 is white. So white starts at 1 and 3, red at 2. We get $\varphi_1=\frac{[-1]}{[-2]}=\frac q{1+q}$ and $\varphi_3=\frac{[1]}{[2]}=\frac1{1+q}$. The final shapes are $(2,1)$ and $(3)$, given by the lengths of the rows.
+? With $q=1$ | Both have probability $\frac12$, just as the shares $\frac12$ and $\frac12$ in Section 2.
+::
+:: Lemma 5 (These are probabilities) | paper: Section 1.1 and Remark 4.8 | status: full
+? Positive, and total 1 | So one can really carry out the experiment.
+For $q>0$ all $\varphi_c$ are positive and their sum is 1.
+? No minus sign can survive | This is the reason for the positivity in the theorem.
+::
+:: Proof | status: full
+? Count signs, then take a limit | Two short arguments.
+**Positive.** $[k]$ has the same sign as $k$. For $c=w_i$ the starts to the right of $c$ are $b_i,\dots,b_k$ and $w_{i+1},\dots,w_{k+1}$. Both lists have $k+1-i$ members. So above and below there are equally many minus signs. They cancel.
+? Red and white alternate | That is why the numbers agree.
+**Sum 1.** Write $u_c=q^{-c}$ (for $q\neq1$). Then $u_c-u_d=u_c(1-q)\,[c-d]$, so the bracket $[c-d]$ is an ordinary difference, up to a factor that depends only on $c$. Look at the function
+? An address for each column | Now distances become ordinary differences.
+$$\Psi(z)=\frac{\prod_j(z-u_{b_j})}{\prod_j(z-u_{w_j})}.$$
+? One more factor below than above | $k$ factors above and $k+1$ below.
+Split it into partial fractions: $\Psi(z)=\sum_c\frac{\varphi_c}{z-u_c}$ with $\varphi_c=\prod_j(u_c-u_{b_j})\big/\prod_{w_j\neq c}(u_c-u_{w_j})$. This is the same $\varphi_c$ as before: the extra factors $u_c(1-q)$ appear $k$ times above and $k$ times below, so they cancel. Multiply by $z$ and let $z$ become very large. The left side tends to 1 and the right side to $\sum_c\varphi_c$. For $q=1$ let $q$ tend to 1.
+? Partial fractions | Known from integration. The numbers above the fractions are the probabilities.
+::
+!share | Paint the columns.
+? Tap a column to change its colour | The bars always add up to 1, whatever you paint.
+:: Theorem 6 (Hikita’s formula) | paper: Theorem 1.6
+? Colourings = falling boxes | The main theorem of the paper.
+Let $P_\lambda(e)$ be the probability that the pile for the timetable $e$ ends with rows of lengths $\lambda_1,\lambda_2,\dots$. Then $c_\lambda(q)=P_\lambda(e)\cdot[\lambda_1]!\,[\lambda_2]!\cdots$
+? So $c_\lambda\geq0$ for all $q>0$ | With $q=1$ this is Conjecture 1.
+::
+!shapes | Probabilities of the final shapes.
+? Compare the two sides | The program runs through all ways the boxes can fall.
+
+# 5. A balance for timetables | The plan of the proof
+? Do not compute, compare | Both sides satisfy the same balance law and agree on easy cases.
+To prove that two complicated quantities are equal, one can show that both obey the same rule and that they start with the same values. The rule here is a balance between three timetables that differ very little. Let $f$ be any function of timetables. It satisfies the **balance law** if
+? Three neighbours on a scale | The middle one is an average of the outer ones with weights 1 and $q$.
+$$(1+q)\,f(e)=f(e')+q\,f(e'')$$
+? In the paper: modular law | It was found by Guay-Paquet and, with $q$, by Seung Jin Lee and others.
+for all triples of the following two types.
+? Two ways to be twins | In both cases there are two talks that behave in the same way for all others.
+- **Type I.** Two talks $i,i+1$ with $e(i)=r$ and $e(i+1)=r+1$, and no talk $j$ has $e(j)=i$. In $e'$ both numbers are $r$, in $e''$ both are $r+1$.
+? The twins are $i$ and $i+1$ | Only the talk $r+1$ can tell them apart: it overlaps $i$ but not $i+1$. | In $e'$ it overlaps both, in $e''$ none of them.
+- **Type II.** A talk $i$ with $e(i)=r$ and $e(r)=e(r+1)$. In $e'$ the number $e(i)$ is $r-1$, in $e''$ it is $r+1$.
+? The twins are $r$ and $r+1$ | Only talk $i$ can tell them apart: it overlaps $r+1$ but not $r$.
+(The new lists must again be timetables, that is, non-decreasing with $e(j)\lt j$.)
+? A condition | Otherwise the triple is not used.
+!twins | One line, two lines, no line.
+? The three graphs | The gold talk is joined to one twin, to both, or to none.
+:: Theorem 7 (Abreu and Nigro) | paper: Theorem 2.13 | status: quoted
+? The balance law and the easy graphs decide everything | A very useful theorem from 2021.
+If two functions satisfy the balance law and agree on all timetables with separate groups (Lemma 3), then they agree on all timetables.
+? We quote this | Our program tested it for up to seven talks: with $q=2$ the balance equations always determine all values.
+::
+For three talks one can see it directly. There are five timetables. Four consist of separate groups. The fifth, $001$, is the middle of a triple with the ends $000$ and $002$. So its value is $\frac{f(000)+q\,f(002)}{1+q}$. For colourings this gives $\frac{[3]!\,e_3+q\,[2]!\,e_2e_1}{1+q}=[3]\,e_3+q\,e_2e_1$. With $q=1$ this is $3e_3+e_2e_1$, as before.
+? A first success | We computed a colour count without a single colouring.
+| talks | timetables | separate groups | triples of type I | triples of type II |
+? Counted by our program | The last two columns are always equal in our table.
+| 3 | 5 | 4 | 1 | 1 |
+? The case above | The same triple has both types.
+| 4 | 14 | 8 | 5 | 5 |
+? Six other timetables | The triples determine all six.
+| 5 | 42 | 16 | 21 | 21 |
+? Groups double | With $n$ talks there are $2^{n-1}$ ways to cut them into groups.
+| 6 | 132 | 32 | 84 | 84 |
+? One hundred others | Still determined.
+| 7 | 429 | 64 | 330 | 330 |
+? The largest case we tested | 365 unknown values, all determined.
+So the plan is: show that the colourings satisfy the balance law (Section 6), show that the falling boxes satisfy it too (Sections 7 to 9), and compare on separate groups.
+? Three tasks | Then Theorem 7 does the rest.
+
+# 6. Colourings are balanced | A check by hand
+? Only three colours matter | Those of the twins and of the third talk.
+:: Theorem 8 (The balance law for colourings) | paper: Theorem 2.9 | status: full
+? Each coefficient $c_\lambda$ obeys it | Since $X(q)$ does.
+For each triple of type I or II, $(1+q)X_e=X_{e'}+qX_{e''}$.
+? A direct proof | The paper cites earlier work here. We give a short proof.
+::
+:: Proof | status: full
+? Fix all other colours | Then only two colourings of the twins remain.
+Let the twins be $s$ and $s+1$, and let $v$ be the third talk. The twins overlap each other, and all other talks treat them alike. So fix the colours of all other talks, including $v$, and the two different colours $a\lt b$ of the twins. There are two ways to give $a$ and $b$ to the twins. The lines from the twins to talks other than $v$ then have the same number of rises for both ways and for all three graphs. The line between the twins has a rise in one of the two ways. What remains are the lines to $v$. Let $c$ be the colour of $v$.
+? Two ways | $(a,b)$ or $(b,a)$. The first one has a rise between the twins, so it gets an extra factor $q$.
+In type I, $v=r+1$ comes earlier than the twins, and in $e$ it is joined to the first twin. The sums over the two ways are:
+? Five cases | $c$ can be below, between, above or equal to one of the two colours.
+| colour of $v$ | one line: $e$ | both lines: $e'$ | no line: $e''$ |
+? The three graphs | We must check: $(1+q)$ times the first equals the second plus $q$ times the third.
+| $c\lt a$ | $q+q^2$ | $q^2(1+q)$ | $1+q$ |
+? Both lines rise | Check: $(1+q)(q+q^2)=q^2(1+q)+q(1+q)$. ✓
+| $a\lt c\lt b$ | $2q$ | $q(1+q)$ | $1+q$ |
+? One line rises | Check: $2q(1+q)=q(1+q)+q(1+q)$. ✓
+| $c>b$ | $1+q$ | $1+q$ | $1+q$ |
+? No line rises | Check: $(1+q)(1+q)=(1+q)+q(1+q)$. ✓
+| $c=a$ or $c=b$ | $q$ | $0$ | $1+q$ |
+? One way is forbidden | If $c=a$, the first twin must get $b$. If $c=b$, it must get $a$. Check: $(1+q)q=0+q(1+q)$. ✓
+In type II, $v=i$ comes later than the twins $r$ and $r+1$, and in $e$ it is joined to the second twin. The same calculation gives the same table with $c\lt a$ and $c>b$ exchanged. So the balance law holds for each choice of the fixed colours, and hence for the sum.
+? Add over all choices | A balance that holds for each part holds for the whole.
+::
+
+# 7. One fraction rules everything | What if a column changes its colour?
+? The key to the calculation | In the paper this is Corollary 4.11.
+In a balance triple the colours of the columns differ in one or two places. So we need to know how the probabilities change if one column $d$ turns from red to white. The answer is a single fraction:
+? The hero of the proof | It depends only on the distance $c-d$.
+$$h(c,d)=\frac{[c-d-1]}{[c-d]}=\frac{u_c-u_d/q}{u_c-u_d}.$$
+? With $q=1$ | $h=1-\frac1{c-d}$. Far away from $d$ almost nothing changes.
+:: Lemma 9 (Turning one column white) | paper: Lemma 4.10 and Corollary 4.11 | status: full
+? Multiply by $h$ | The paper checks four cases. One formula for all of them is enough.
+If column $d$ turns from red to white, then $\Psi(z)$ gets the factor $\frac{z-u_d/q}{z-u_d}$. For each $c\neq d$ the new $\varphi_c$ is the old one times $h(c,d)$.
+? We write $\varphi_c=0$ if box $n$ cannot fall on $c$ | Then the rule holds for all columns.
+::
+:: Proof | status: full
+? Write $\Psi$ as a product over red columns | Then turning one column white just removes one factor.
+We have $u_{d+1}=u_d/q$. We claim that
+? One factor for each red column | Neighbouring factors cancel.
+$$\Psi(z)=\frac1{z-u_1}\prod_{d\text{ red},\ d\geq1}\frac{z-u_d}{z-u_{d+1}}.$$
+? A telescope | Like $\frac12\cdot\frac23\cdot\frac34=\frac14$.
+Indeed, for a red part from $s$ to $t$ almost everything cancels, and $\frac{z-u_s}{z-u_{t+1}}$ remains. Here $s$ is a red start and $t+1$ is a white start, as it should be. If the first red part begins at column 1, then its factor $z-u_1$ cancels the first fraction. That is right too, since then white does not start at 1. If column $d$ turns white, its factor is removed. This means multiplying by $\frac{z-u_{d+1}}{z-u_d}$. In the partial fractions the number above $z-u_c$ is multiplied by the value of this factor at $z=u_c$, which is $h(c,d)$.
+? Put in $z=u_c$ | This is allowed because $u_c\neq u_d$.
+::
+!flip | Turn one column white.
+? Old bars and new bars | Each bar is multiplied by $h(c,d)$. The column $d$ itself gets the rest.
+:: Lemma 10 (Three identities) | paper: used in Sections 4.3 to 4.5 | status: full
+? All the algebra of the proof | We need nothing else.
+For different numbers $a,b,z$: (A) $h(a,b)+h(b,a)=\frac{1+q}q$. (B) $h(a,b)h(z,a)+h(b,a)h(z,b)=\frac1q+h(z,a)h(z,b)$. (C) $h(a,b)h(b,z)+h(b,a)h(a,z)=\frac1q+h(a,z)h(b,z)$.
+? With $q=1$, (A) says | $\left(1-\frac1{a-b}\right)+\left(1+\frac1{a-b}\right)=2$.
+::
+:: Proof | status: full
+? Compare poles | Two functions with the same poles and the same limit are equal.
+(A) The sum is $\frac{(u_a-u_b/q)-(u_b-u_a/q)}{u_a-u_b}=1+\frac1q$. (B) Regard both sides as functions of $u_z$. Since $h(z,a)=1+\left(1-\frac1q\right)\frac{u_a}{u_z-u_a}$, both sides have simple poles at $u_a$ and $u_b$. At $u_a$ the first term on the left and the product on the right have the same coefficient, because $h(z,b)$ becomes $h(a,b)$. In the same way for $u_b$. If $u_z$ becomes large, the left side tends to $h(a,b)+h(b,a)=\frac{1+q}q$ and the right side to $\frac1q+1$. So the difference has no poles and tends to 0, hence it is 0. (C) By (A) we may replace $h(z,a)$ by $\frac{1+q}q-h(a,z)$ in (B), and in the same way for $b$. After multiplying out, using (A) once more, one gets (C).
+? Our program tested 300 random cases | All three identities hold in each of them.
+::
+
+# 8. Two boxes in a row | Three lemmas about falling boxes
+? What happens locally | Then we let the remaining boxes fall.
+It is convenient to let the boxes fall on any columns, without asking whether the pile has the form of a staircase. The rules for red and white still make sense, and so does $\varphi_c$. If one starts with an empty pile, only proper shapes occur: a box falls on column $c$ only if column $c-1$ is red and column $c$ is white. So the top box on the left has a larger number, and column $c-1$ is higher.
+? Why higher? | In a pile of this kind the numbers increase along each row. If both columns had the same height, the top box on the left would have the smaller number.
+A **mixture** of piles is a list of piles with weights, such as “pile $S$ with weight 0.3 and pile $T$ with weight 0.7”. The weights can be any numbers. Letting a box fall turns a mixture into a new one.
+? Bookkeeping | Each pile passes on its weight in the shares $\varphi_c$.
+:: Lemma 11 (Two boxes at the same level) | paper: Lemma 3.11 | status: full
+? The first of the three key lemmas | The weights of the two orders have a fixed ratio.
+Let the boxes $n$ and $n+1$ fall with the same $r\lt n$. Compare the result “$n$ on column $c$ and $n+1$ on column $d$” with the result in which the two numbers are exchanged. Their probabilities have the ratio $h(c,d):h(d,c)$.
+? The ratio depends only on the distance of the columns | Nothing else about the pile matters.
+::
+:: Proof | status: full
+? Compare with a symmetric product | Use Lemma 9 once.
+Both columns must be white at the start, and $c\neq d$, since box $n$ is red for box $n+1$. Let $\varphi_c^{d}$ be the probability of $c$ if column $d$ is painted red, and $\varphi_d^{c}$ the other way round. The first box falls on $c$ with probability $\varphi_c=h(c,d)\,\varphi_c^{d}$ by Lemma 9. Then column $c$ is red, so the second box falls on $d$ with probability $\varphi_d^{c}$. Together: $h(c,d)\cdot\varphi_c^{d}\varphi_d^{c}$. The product at the end does not change if $c$ and $d$ are exchanged.
+? So only $h$ is left in the ratio | The symmetric part cancels.
+::
+!two | Two boxes and two orders.
+? Which box falls first? | Both columns get a box in the end. Only the numbers are exchanged.
+Call a mixture **$r$-tuned** if for each pile with $r$ on top of column $a$ and $r+1$ on top of column $b$ its weight and that of the pile with $r$ and $r+1$ exchanged have the ratio $h(a,b):h(b,a)$, and if there are no other piles in it. Call a mixture **$r$-cancelling** if exchanging $r$ and $r+1$ changes the sign of each weight. Lemma 11 says: after two boxes $n,n+1$ with the same level we have an $n$-tuned mixture.
+? Two kinds of partners | Tuned: a fixed ratio. Cancelling: opposite weights. | A cancelling mixture disappears if one only looks at the shape, because both partners have the same shape.
+:: Lemma 12 (One box on a tuned pile) | paper: Lemma 3.12 | status: full
+? The second key lemma | For type II.
+Start with an $r$-tuned mixture. Let one box fall in three ways: with level $r$, with level $r-1$, and with level $r+1$. Then $(1+q)$ times the first result minus the second minus $q$ times the third is $r$-cancelling.
+? The balance law for one box | Up to partners that cancel.
+::
+:: Proof | status: full
+? Look at two partner piles together | Use identity (B).
+Take one pair: pile $S$ with $r$ on column $a$ and $r+1$ on column $b$ and weight $h(a,b)$, and its partner $S'$ with weight $h(b,a)$. With level $r-1$ both columns are red. Let $p_c$ be the probability of $c$ in this case. It is the same for $S$ and $S'$. With level $r+1$ both columns are white, so the probability is $h(c,a)h(c,b)\,p_c$ for both. With level $r$ only the box $r$ is white: for $S$ this is column $a$, for $S'$ it is column $b$. So the probabilities are $h(c,a)\,p_c$ and $h(c,b)\,p_c$. We have to show that the weights of “$c$ on $S$” and “$c$ on $S'$” in the combination add up to 0. Divided by $(1+q)\,p_c$, their sum is
+? Three levels, two piles | Only the colours of columns $a$ and $b$ differ.
+$$h(a,b)h(c,a)+h(b,a)h(c,b)-\bigl(h(a,b)+h(b,a)\bigr)\frac{1+q\,h(c,a)h(c,b)}{1+q}.$$
+? Use (A) | The bracket is $\frac{1+q}q$. So the last term is $\frac1q+h(c,a)h(c,b)$.
+By (A) and (B) this is 0. For $c=a$ or $c=b$ one uses the function $\Psi$ in place of $p_c$: by the same calculation with a variable $z$ in place of $u_c$ the combination of the three functions is 0, so all numbers in its partial fractions are 0.
+? No special case | The identity holds for all $z$.
+::
+:: Lemma 13 (Two boxes in a type I triple) | paper: Lemma 3.13 | status: full
+? The third key lemma | For type I.
+Take any pile with the boxes $1,\dots,n-1$ and let $r\lt n-1$. Let two boxes $n,n+1$ fall with the levels $(r,r+1)$, with $(r,r)$, and with $(r+1,r+1)$. Then $(1+q)$ times the first result minus the second minus $q$ times the third is $n$-cancelling.
+? Level of box $n$, then level of box $n+1$ | Exactly the numbers in $e$, $e'$ and $e''$.
+::
+:: Proof | status: full
+? Which box can tell the levels $r$ and $r+1$ apart? | Only box $r+1$, and only if it lies on top.
+If the box $r+1$ is not on top of a column, then the levels $r$ and $r+1$ give the same colours, and all three results are equal. By Lemma 11 the combination is $(1+q)-1-q=0$ times this result. Now let $r+1$ lie on top of column $b$. With level $r$ this column is red, with level $r+1$ it is white.
+? One column changes | All others are the same for both levels.
+**Both boxes on columns $c,d$ other than $b$.** As in Lemma 11 put $M=\varphi_c^d\varphi_d^c$, where all colours are those of level $r$. By Lemma 9 the result “$n$ on $c$, $n+1$ on $d$” has the probability $h(c,d)h(d,b)M$ for the levels $(r,r+1)$, $h(c,d)M$ for $(r,r)$, and $h(c,b)h(c,d)h(d,b)M$ for $(r+1,r+1)$. Add the same with $c$ and $d$ exchanged. The combination, divided by $(1+q)M$, is
+? Turn column $b$ white | For the second box, for no box, for both boxes.
+$$h(c,d)h(d,b)+h(d,c)h(c,b)-\bigl(h(c,d)+h(d,c)\bigr)\frac{1+q\,h(c,b)h(d,b)}{1+q}=0$$
+? By (A) and (C) | The last term is $\frac1q+h(c,b)h(d,b)$.
+**One box on column $b$.** With the levels $(r,r)$ this is impossible, since $b$ is red. With $(r,r+1)$ only the second box can fall there. Let $p$ be the probability of $c$ at level $r$, and $s$ that of $b$ if $b$ is white and $c$ is red. Then “$n$ on $c$, $n+1$ on $b$” has the probability $ps$ for $(r,r+1)$ and $h(c,b)\,ps$ for $(r+1,r+1)$. “$n$ on $b$, $n+1$ on $c$” has $0$ and $h(b,c)\,ps$. The sum of the combinations is $(1+q)ps-q\bigl(h(c,b)+h(b,c)\bigr)ps=0$ by (A).
+? Three identities, three uses | The proof is complete.
+::
+
+# 9. The remaining boxes | From two boxes to the whole pile
+? Local balance becomes global balance | The conditions in type I and II are made for this.
+:: Lemma 14 (What later boxes do) | paper: Lemma 3.10 | status: full
+? Partners stay partners | As long as the level does not separate them.
+(i) If a box with level different from $r$ falls on an $r$-cancelling mixture, the result is again $r$-cancelling. (ii) If a box with level smaller than $r$ falls on an $r$-tuned mixture, the result is again $r$-tuned.
+? Two simple rules | (i) is for the time after the special step, (ii) for the time between two special steps.
+::
+:: Proof | status: full
+? Look at the colours of the two columns | With the boxes $r$ and $r+1$.
+(i) Exchanging $r$ and $r+1$ could change the colours only if one of them is at most the level and the other is not. This happens only for the level $r$. So partners have the same colours and pass on the same shares. (ii) If the level is smaller than $r$, both columns are red. No box falls on them, so $r$ and $r+1$ stay on top. The ratio depends only on the columns, so it stays right.
+? A lid | Red columns are closed.
+::
+:: Theorem 15 (The balance law for falling boxes) | paper: Propositions 3.14 and 3.15 | status: full
+? The heart of the proof | Now everything fits together.
+For each $\lambda$ the function $P_\lambda(e)$ satisfies the balance law for all triples of type I and II.
+? Both sides now obey the same law | Colourings by Theorem 8, boxes by this theorem.
+::
+:: Proof | status: full
+? Follow the boxes through the triple | Before, during and after the change.
+**Type I.** The boxes $1,\dots,i-1$ fall in the same way for all three timetables. Then the boxes $i,i+1$ have the levels $(r,r+1)$, $(r,r)$, $(r+1,r+1)$. Here $r+1\lt i$, because $e''$ is a timetable. By Lemma 13 the combination is $i$-cancelling. No later box has the level $i$: this is the condition in type I. So by Lemma 14 (i) the combination stays $i$-cancelling until the end. Partners have the same shape and opposite weights, so for each shape $\lambda$ the sum is 0.
+? The strange condition | “No $j$ with $e(j)=i$” means exactly that the twins are never separated.
+**Type II.** The boxes $r$ and $r+1$ fall with the same level, because $e(r)=e(r+1)$. By Lemma 11 the mixture is then $r$-tuned. The boxes $r+2,\dots,i-1$ have levels of at most $e'(i)=r-1$. So by Lemma 14 (ii) it stays tuned. Now box $i$ falls with the level $r$, $r-1$ or $r+1$. By Lemma 12 the combination is $r$-cancelling. The later boxes have levels of at least $e''(i)=r+1$. So by Lemma 14 (i) it stays cancelling, and for each shape the sum is 0.
+? Prepared in time | The twins fell long before. Their weights waited for box $i$.
+::
+!triple | The balance on a scale.
+? Two outer weights and the middle | Choose a triple and a shape. The middle value is the average with weights 1 and $q$.
+:: Lemma 16 (Separate groups, again) | paper: Proposition 3.5 | status: full
+? No chance at all | For these timetables each box has only one possible column.
+If the timetable consists of separate groups of sizes $\alpha_1,\alpha_2,\dots$, then the pile ends with probability 1 in the shape whose rows are these numbers in decreasing order.
+? Each group becomes a row | Then the rows fall down, so that the long ones are at the bottom.
+::
+:: Proof | status: full
+? One group at a time | All earlier talks are over.
+Let a new group begin. For its boxes the level is the number of all boxes in earlier groups. So all old boxes count as white, and all columns are white. The first box of the group falls on column 1. Then column 1 is red, and the second box falls on column 2, and so on: at each step the red columns are $1,\dots,j-1$, and white starts only at $j$. So the group puts one box on each of the columns $1,\dots,\alpha$. In the end column $j$ has as many boxes as there are groups of size at least $j$. This is the shape whose rows are the group sizes in decreasing order.
+? Turn the table | Rows of lengths $\alpha$, pushed down.
+::
+:: Proof of Theorem 6 | paper: Theorem 1.6 | status: full
+? Put it together | Two functions, one law, the same start.
+Fix $\lambda$. The functions $\frac{c_\lambda(q)}{[\lambda_1]!\,[\lambda_2]!\cdots}$ and $P_\lambda(e)$ both satisfy the balance law, by Theorems 8 and 15. On separate groups both are 1 if the group sizes are the members of $\lambda$ in some order, and otherwise 0, by Lemmas 3 and 16. By Theorem 7 they are equal for all timetables.
+? The formula is proved | The only quoted step is Theorem 7. With $q=1$ we get Conjecture 1 for timetables.
+::
+
+# 10. The full conjecture and what is open | Looking ahead
+? From timetables to posets | One more quoted theorem.
+The original conjecture speaks about *partially ordered sets* in which no chain of three elements is unrelated to a fourth element. (That is the claw again: the graph joins unrelated elements.) Talks of equal length are only a special case.
+? The name in the literature | Such posets are called $(3+1)$-free.
+:: Theorem 17 (Guay-Paquet, 2013) | paper: Theorem 2.2 | status: quoted
+? Reduce to timetables | Also a balance argument.
+For each such poset, $X$ is a sum of functions $X$ of timetables with non-negative weights.
+? So the special case is enough | Non-negative times non-negative is non-negative.
+::
+Together with Theorem 6 this proves the conjecture of Stanley and Stembridge from 1993 in full.
+? A question that was open for more than 30 years | It has connections to geometry (Hessenberg varieties) and to the representation theory of Hecke algebras.
+:: Question 18 (Shareshian and Wachs) | paper: Conjecture 2.6 | status: open
+? A sharper statement | Open, according to the paper.
+Is each $c_\lambda(q)$ a polynomial in $q$ whose coefficients are non-negative whole numbers?
+? Theorem 6 gives less | It shows that the *values* for $q>0$ are not negative. But $1-q+q^2$ also has only positive values, although it has a minus sign.
+::
+What did our computer check? For all 625 timetables with up to seven talks and for $q=1$ and $q=2$ (up to five talks also for $q=\frac13$) we computed the colourings on one side and all falling boxes on the other side, with exact fractions. The formula was right in all 1,314 cases.
+? A test, not a proof | But it protects against mistakes in our own explanation.
+**In your own words.** A hard positivity question became easy after the right experiment was found. The search for such an experiment is typical of modern mathematics, and also of engineering: if a formula is hard to understand, look for a process that produces it. Random processes with exact formulas are used to plan networks, to test chips and to estimate the reliability of power systems.
+? Try it | Take $e=(0,0,1,1)$. Let the boxes fall by hand. You should find the shapes $(4)$ and $(3,1)$ with the probabilities $\frac13$ and $\frac23$ for $q=1$.
