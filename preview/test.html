@@ -23,7 +23,7 @@ async function load(play,w){f.width=w;f.src='index.html?play='+play+'&w='+w;awai
  ok(d.activeElement.closest('.play svg'),'keyboard focus stays in the picture');
  d=await load('folds',390);
  for(const [n,rows,cols] of [['2 × 3',2,3],['3 × 3',3,3],['3 × 4 tiles',3,4]]){btn(n).click();const left=()=>+(say().match(/needed: (\d+)/)||[0,0])[1];let k=0;
-  while(left()&&k<30){const before=left();let done=false;for(let i=0;i<rows*cols;i++){const t=all('.tile')[i];if(!t.classList.contains('can'))continue;click(t);k++;if(left()<before){done=true;break}click(all('.tile')[i]);k++}if(!done)break}
+  while(left()&&k<400){const before=left();let done=false;for(let i=0;i<rows*cols;i++){const t=all('.tile')[i];if(!t.classList.contains('can'))continue;click(t);k++;if(left()<before){done=true;break}click(all('.tile')[i]);k++}if(!done)break}
   ok(say().includes('Inside out')&&all('.crease').every(c=>c.classList.contains('done')),n+': '+say());
   btn('Restart').click();const h=Array.from({length:rows},(_,i)=>Array.from({length:cols},(_,j)=>-(i+j))),plan=[];while(L.flipsLeft(h)){const b=L.flipsLeft(h);out:for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const nb=[[i-1,j],[i+1,j],[i,j-1],[i,j+1]].filter(([a,c])=>h[a]?.[c]!==undefined).map(([a,c])=>h[a][c]-h[i][j]);if(new Set(nb).size!==1)continue;h[i][j]+=2*nb[0];if(L.flipsLeft(h)<b){plan.push(i*cols+j);break out}h[i][j]-=2*nb[0]}}
   for(const i of plan)key(all('.tile')[i],' ');ok(say().includes('fewest possible'),n+' best: '+say())}
