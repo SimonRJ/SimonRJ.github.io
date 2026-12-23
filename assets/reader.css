@@ -216,3 +216,30 @@ body.labels .sheet [data-kind=Example]::before,body.labels .sheet [data-kind=Exa
 }
 @media (max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.sheet p{text-align:left}.anat .kchip{min-width:110px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* animations that behave like short videos (OPAC-038 reader and later papers) */
+.film{display:flex;flex-direction:column;gap:8px}
+.film svg{background:#fbfbf8;border-radius:12px}
+.film-bar{display:flex;align-items:center;gap:10px}
+.film-btn{flex:none;width:44px;height:44px;border-radius:999px;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer}
+.film-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.film-bar input{flex:1;min-width:0;min-height:32px;accent-color:var(--accent)}
+.film-time{flex:none;font:12px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.film-cap{min-height:3em}
+.viz .ybox{fill:#dbeafe;stroke:#2563eb;stroke-width:1}
+.viz .ybox.hot{fill:var(--orange-soft);stroke:var(--orange)}
+.viz .ybox.one{fill:#fde68a;stroke:#b45309}
+.viz .neg{fill:var(--orange)}.viz .pos{fill:#93c5fd}.viz .nil{fill:#e5e7eb}
+.viz .bar{fill:var(--accent)}.viz .bar.alt{fill:var(--orange)}.viz .bar.faint{fill:#d1d5db}
+.viz .dot{fill:var(--accent)}.viz .dot.alt{fill:var(--orange)}.viz .dot.faint{fill:#9ca3af}
+.viz .area{fill:var(--accent);opacity:.16}.viz .area.alt{fill:var(--orange);opacity:.2}
+.viz .ring{fill:none;stroke:#c9c9c2;stroke-width:1.2}
+.viz .big{font:700 22px var(--display,var(--sans));fill:var(--ink)}
+.viz .mid{font:600 15px var(--sans);fill:var(--ink)}
+.viz .lab.alt{fill:var(--orange)}.viz .lab.acc{fill:var(--accent)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.hi td{background:var(--orange-soft)}
+.vscroll{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.viz video{width:100%;border-radius:12px;background:#000}
