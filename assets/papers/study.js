@@ -186,7 +186,7 @@ window.bindStudy=(P,body,mark)=>{
   const g=P.guide&&nearest(el,role);
   if(g){
    const lead=role==='Proof'&&!g.passage?'A step in this proof. ':'';
-   notes[id]={kind:role==='Passage'?'Text':role==='Statement'?g.kind:role,head:g.head,say:lead+g.say,...(g.why?{why:g.why}:{}),...cited(el.textContent)};
+   notes[id]={kind:role==='Passage'?'Text':role==='Statement'?g.kind:role,head:g.head,say:lead+g.say,...(g.deep?{deep:g.deep}:{}),...(g.why?{why:g.why}:{}),...cited(el.textContent)};
    if(g.own&&g.viz){notes[id].viz=g.viz;P.figures[g.viz]||=id}
    continue;
   }

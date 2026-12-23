@@ -52,6 +52,16 @@ def notes(slug):
         if not (label and kind and head and say) or label in out:
             raise ValueError(slug+': '+line[:80])
         out[label] = {k: v for k, v in dict(kind=kind, head=head, say=say, why=why, viz=viz).items() if v}
+    # The graduate-level layer, kept in its own file.
+    here = ''
+    for line in (ROOT/'research/tools/annotations/depth-4.txt').read_text(encoding='utf-8').splitlines():
+        if line.startswith('= '):
+            here = line[2:].strip()
+        elif here == slug and ' :: ' in line and line[0] != '#':
+            k, text = line.split(' :: ', 1)
+            if k not in out or 'deep' in out[k]:
+                raise ValueError(f'{slug}: {k}')
+            out[k]['deep'] = text
     return out
 
 
@@ -89,7 +99,7 @@ def build(slug, e):
     t = re.sub(r'(<script id="paper-data" type="application/json">).*?(</script>)', lambda k: k[1]+payload+k[2], t, flags=re.S)
     t = t.replace('· Reading guide</span>', '· Research paper, explained</span>').replace('id="start">Explore the guide<', 'id="start">Walk me through it<')
     t = re.sub(r'native\.js\?v=\w+', 'native.js?v=full5', t)
-    t = re.sub(r'study\.js\?v=\w+', 'study.js?v=28', t)
+    t = re.sub(r'study\.js\?v=\w+', 'study.js?v=29', t)
     t = re.sub(r'native\.css\?v=\w+', 'native.css?v=full4', t)
     page.write_text(t)
     print(slug, len(data['x']), 'notes', len(data.get('guide', {})), 'numbered notes')

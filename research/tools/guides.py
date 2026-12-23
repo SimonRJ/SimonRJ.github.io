@@ -7,7 +7,7 @@ from full_editions import ROOT
 
 SOURCE = {'opac-022': 'opac-021'}
 SLUGS = 'opac-002 opac-012 opac-017 opac-020 opac-021 opac-022 opac-030 stanley-01b stanley-04 stanley-17'.split()
-V = '28'
+V = '29'
 
 
 def notes(slug):
