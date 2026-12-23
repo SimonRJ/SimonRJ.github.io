@@ -223,8 +223,8 @@
     var p = bySlug[slug];
     main.textContent = '';
     main.appendChild(el('header', { class: 'lp-hero' }, [
-      el('h1', { text: p ? 'Watch the ' + p.id + ' proof being built' : 'Lean proofs, built step by step' }),
-      el('p', { html: p ? 'Pick a file, press <b>Play</b>, and the real Lean code is typed out a step at a time, with a plain-words explanation of each step beside it. Tap any coloured word in the code to see what it means.' : 'Every Lean proof on this site, shown in a code window as it is typed out step by step, with plain words beside it saying what each part means. Pick a problem to start. New to Lean? Read <a href="#learn">Lean in a minute</a> first.' })
+      el('h1', { text: p ? (p.status === 'external' ? 'The ' + p.id + ' Lean proof' : 'Watch the ' + p.id + ' proof being built') : 'Lean proofs, built step by step' }),
+      el('p', { html: p && p.status === 'external' ? 'This proof is kept in its author’s own project, so it is not played here. You can open it there and check it yourself.' : p ? 'Pick a file, press <b>Play</b>, and the real Lean code is typed out a step at a time, with a plain-words explanation of each step beside it. Tap any coloured word in the code to see what it means.' : 'Every Lean proof on this site, shown in a code window as it is typed out step by step, with plain words beside it saying what each part means. Pick a problem to start. New to Lean? Read <a href="#learn">Lean in a minute</a> first.' })
     ]));
     var pick = el('select', { id: 'lp-select', onchange: function () { location.hash = pick.value; } }, [el('option', { value: '', text: 'Choose a problem…' })].concat(CAT.map(function (x) { return el('option', { value: x.slug, text: x.id + ' · ' + x.title, selected: p === x ? '' : null }); })));
     main.appendChild(el('div', { class: 'lp-pick' }, [el('label', { for: 'lp-select', text: 'Problem' }), pick]));
