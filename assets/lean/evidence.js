@@ -50,11 +50,14 @@
       ]
     },
     "opac-021": {
-      "completed": "2026-12-20T02:47:34Z",
-      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
+      "completed": "2026-12-23T23:56:52Z",
+      "viewer": "9720727bdec9300e8b10dc3da68acc434be9a0ca",
       "root": "opac-021",
-      "tree": "c54a809485e3266da4ab5cf702bf813cb8178853",
+      "tree": "a4af6fe0b90e98051278664dca2738f1f6c8b284",
       "dependsOn": "OPAC-022",
+      "run": 51467916217,
+      "job": 159049429326,
+      "commit": "9720727bdec9300e8b10dc3da68acc434be9a0ca",
       "count": 1,
       "output": [
         "'opac021_localized_greene' depends on axioms: [propext, Classical.choice, Quot.sound]"
@@ -84,11 +87,14 @@
       ]
     },
     "opac-035": {
-      "completed": "2026-12-20T02:46:17Z",
-      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
+      "completed": "2026-12-23T23:56:35Z",
+      "viewer": "9720727bdec9300e8b10dc3da68acc434be9a0ca",
       "root": "opac-035",
-      "tree": "4635d6af19ca62f944fb8e3a12876246c312fc9a",
+      "tree": "10423a974985e55738bc8e56b40834098a8f514b",
       "dependsOn": "OPAC-034",
+      "run": 51467916217,
+      "job": 159049429176,
+      "commit": "9720727bdec9300e8b10dc3da68acc434be9a0ca",
       "count": 1,
       "output": [
         "'opac035_banff_subset_classP' depends on axioms: [propext, Classical.choice, Quot.sound]"
@@ -323,11 +329,12 @@
     time.dateTime = q.completed;
     time.title = q.completed;
     const cleanJobs = {"opac-022":158476144326,"opac-007":158476144610,"opac-034":158476144671,"opac-038":158476144810,"stanley-22":158476144827,"opac-006":158476144840,"other-02":158476144884,"opac-005":158476144915,"opac-009":158476144932,"stanley-05":158476144997,"opac-035":158476145058,"opac-021":158476145068,"other-01":158476145085,"stanley-06":158476145125,"stanley-20":158476145181,"stanley-24":158476145184};
-    const jobUrl = repo + '/actions/runs/51301112983/job/' + cleanJobs[p.slug];
-    row.append(result, time, cleanJobs[p.slug] ? link('Check rebuild log', jobUrl) : history);
+    const jobUrl = q.job ? repo + '/actions/runs/' + q.run + '/job/' + q.job : repo + '/actions/runs/51301112983/job/' + cleanJobs[p.slug];
+    row.append(result, time, q.job ? link('Check build log', jobUrl) : cleanJobs[p.slug] ? link('Check rebuild log', jobUrl) : history);
     container.append(row);
     const scope = tag('p');
-    scope.append('The recorded build predates the history cleanup. The corresponding source is at ', link(evidence.commit.slice(0, 10), repo + '/commit/' + evidence.commit),
+    const built = q.commit || evidence.commit;
+    scope.append((q.commit ? '' : 'The recorded build predates the history cleanup. ') + 'The corresponding source is at ', link(built.slice(0, 10), repo + '/commit/' + built),
       '. The project directory', q.dependsOn ? ' and its dependency ' + q.dependsOn + ' match ' : ' matches ',
       link('the viewer source at ' + q.viewer.slice(0, 10), p.browse), ' by Git tree hash.');
     container.append(scope);
