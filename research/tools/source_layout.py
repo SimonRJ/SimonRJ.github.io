@@ -1,5 +1,5 @@
 """Check public paper layout for source-linked readers without storing paper contents."""
-import json, hashlib, time, urllib.request, os, sys
+import re, json, hashlib, time, urllib.request, os, sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import subprocess,tempfile
@@ -19,8 +19,10 @@ for item in sorted(home.glob('other-*.json')):
             cors=src.headers.get('Access-Control-Allow-Origin','none')
         if not raw.startswith(b'%PDF-') or len(raw)>20_000_000: raise ValueError('Expected a PDF of under 20 MB')
         result=subprocess.run(['pdftotext','-bbox-layout','-','-'],input=raw,stdout=subprocess.PIPE,check=True,timeout=20)
+        xml = re.sub(rb'[\x00-\x08\x0b\x0c\x0e-\x1f]', b' ', result.stdout)
+        print(item.stem,'source',url,'CORS',cors,'content',len(raw),flush=True)
         entries=[]
-        for p in ET.fromstring(result.stdout).findall('.//{*}page'):
+        for p in ET.fromstring(xml).findall('.//{*}page'):
             words=[]
             for line in p.findall('.//{*}line'):
                 w=[]
@@ -33,6 +35,6 @@ for item in sorted(home.glob('other-*.json')):
                 if w: words.append(w)
             entries.append([float(p.get('width')),float(p.get('height')),words])
         print(item.stem,'pages',len(entries),'expected',rec['pages'],'access-control',cors,'bytes',len(raw),flush=True)
-        (out/item.name).write_text(json.dumps({'layout':entries,'sha256':hashlib.sha256(raw).hexdigest()},separators=(',',':')))
+        (out/item.name).write_text(json.dumps({'layout':entries,'cors':cors,'sha256':hashlib.sha256(raw).hexdigest()},separators=(',',':')))
     except Exception as e:
         print(item.stem,'unavailable:',str(e)[:140],flush=True)
