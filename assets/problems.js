@@ -5327,8 +5327,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "How far can a finite check reach?",
-"meta": "Computational result through size ten",
+"title": "A billion pairs and no minus sign",
+"meta": "Haiman’s positivity checked up to size ten · Our own full explanation with 7 pictures and activities",
 "href": "read/stanley-19.html",
 "state": "available",
 "badge": "Partial result",

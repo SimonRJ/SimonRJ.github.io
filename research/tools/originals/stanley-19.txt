@@ -1,0 +1,310 @@
+@title A billion pairs and no minus sign
+@tile Haiman’s positivity checked up to size ten
+@skip cycles partition
+@video stanley-19-problem
+@kicker Stanley Problem 19 · Partial solution by McNulty · Monomial immanants
+@lede A determinant adds up products from a table, some with plus and some with minus. Change the signs and weights, and you get other sums, the immanants. Which of them can never become negative on well-behaved tables? Mark Haiman suggested a strong answer in 1993. Keith McNulty checked it for all tables up to size ten, with a clever count that makes an impossible calculation possible.
+@by Keith McNulty
+@paper Keith McNulty, “Haiman’s conjecture for n ≤ 10: Kazhdan–Lusztig positivity of monomial immanants”, version 2, 2 November 2026
+@source https://arxiv.org/abs/2610.41555v2
+@pdf https://arxiv.org/pdf/2610.41555v2
+@scope **What this page proves.** Haiman’s conjecture is still open in general. We prove everything that turns the big calculation into a theorem: the reduction to size ten, the compression with tables, and the consequences. We quote basic facts about Kazhdan–Lusztig polynomials and the theorem of Rhoades and Skandera. One direction of the last theorem is outlined. We cannot repeat the calculation for size ten here, which used 192 processors. We wrote our own program for sizes 2 to 6: all 8,902 polynomials are positive, symmetric and rise to the middle. The author states that an AI assistant helped with programs and text, and that the author checked the results and is responsible for them.
+@sym S_n | All $n!$ rearrangements of $1,\dots,n$.
+@sym \lambda | A partition of $n$: numbers that add up to $n$, the largest first.
+@sym \varphi^\lambda | The monomial character of $\lambda$, a function on $S_n$.
+@sym P_{v,w} | The Kazhdan–Lusztig polynomial for the pair $v\leq w$.
+@sym c_{\lambda,w} | The number that should not be negative. With $(q)$ it is a polynomial.
+@sym J_\mu | The table with blocks of ones, of sizes $\mu_1,\mu_2,\dots$
+@sym K_{a,\mu} | The Kostka number: how many semistandard fillings of shape $a$ use $\mu_i$ copies of $i$.
+@sym N_a | The immanant of the irreducible character $a$, divided by its value at the identity.
+
+# 1. Determinants with other weights | Immanants
+? Plus and minus are only one choice | What happens with other weights?
+Take a square table $x$ of numbers. Choose one entry in each row so that no column is used twice, and multiply. There are $n!$ such products, one for each rearrangement $\sigma$. Give each product a weight $f(\sigma)$ and add up:
+? One product for each rearrangement | In row $i$ we take the entry in column $\sigma(i)$.
+$$d_f(x)=\sum_{\sigma\in S_n}f(\sigma)\,x_{1,\sigma(1)}\,x_{2,\sigma(2)}\cdots x_{n,\sigma(n)}.$$
+? A family of sums | With the weights $\pm1$ this is the determinant, with all weights 1 the permanent.
+We look at weights that depend only on the lengths of the cycles of $\sigma$. Such a function is called a *class function*, and $d_f$ is called an **immanant**.
+? Cycles | Follow $1\to\sigma(1)\to\sigma(\sigma(1))\to\cdots$ until you come back.
+A table is **totally non-negative** if every smaller square determinant that one can cut out of it is at least 0. This is much stronger than having no negative entry.
+? A very well-behaved table | Such tables count paths in networks that do not cross. | They appear in electrical networks, in vibrations of beams and in statistics.
+!imm | Three immanants of a $3\times3$ table.
+? The sum of the six terms | Single terms can be negative. On totally non-negative tables the whole sum is not.
+Which immanants are non-negative on all totally non-negative tables? John Stembridge found a candidate list in 1992. To describe it, cut $1,\dots,n$ into consecutive blocks of sizes $\mu_1,\mu_2,\dots$ and let $S_\mu$ be the rearrangements that stay inside the blocks. There are $\mu!=\mu_1!\,\mu_2!\cdots$ of them.
+? Example | For $\mu=(2,1)$ the group $S_\mu$ has two elements: do nothing, or exchange 1 and 2.
+:: Definition 1 (Monomial characters)
+? Weights with a clear task | Each one sees only its own block size.
+For a partition $\lambda$ let $\varphi^\lambda$ be the class function with
+? One condition for each $\mu$ | There are as many conditions as unknown values, and they determine $\varphi^\lambda$.
+$$\frac1{\mu!}\sum_{\sigma\in S_\mu}\varphi^\lambda(\sigma)=\begin{cases}1&\text{if }\mu=\lambda,\\0&\text{if }\mu\neq\lambda.\end{cases}$$
+? An average | The average over the block group is 1 for the right partition and 0 for all others.
+::
+For $n=3$ the solution is this table. You can check the averages by hand: there are one identity, three exchanges and two three-cycles.
+? Try it | For $\lambda=(2,1)$ and $\mu=(3)$: $0+3\cdot2+2\cdot(-3)=0$.
+| $\lambda$ | identity | exchange | three-cycle |
+? The columns are the three cycle types | Each row below is one list of weights.
+| $(3)$ | $0$ | $0$ | $3$ |
+? Only the three-cycles count | The average over all six is $2\cdot3/6=1$.
+| $(2,1)$ | $0$ | $2$ | $-3$ |
+? Here is a minus sign | So it is not clear that the immanant is non-negative.
+| $(1,1,1)$ | $1$ | $-1$ | $1$ |
+? This is the determinant | The weights are the usual signs.
+:: Conjecture 2 (Stembridge) | paper: Section 1 | status: open
+? The candidate list | One immanant for each partition.
+The immanant with the weights $\varphi^\lambda$ is non-negative on each totally non-negative table.
+? Known cases | Partitions with parts at most 2, hooks, and, by this paper, all partitions of $n\leq10$.
+::
+
+# 2. A finer set of building blocks | Haiman’s conjecture
+? Infinitely many tables, finitely many numbers | Replace “for all tables” by “for all rearrangements”.
+For two rearrangements write $v\leq w$ if one gets from $w$ down to $v$ by exchanges that each remove disorder (the Bruhat order). In 1979 Kazhdan and Lusztig found a polynomial $P_{v,w}(q)$ for each such pair. (Our page on Problem 15 explains where they come from.) We need only their values at $q=1$ for now.
+? Disorder | The length $\ell(w)$ is the number of pairs in the wrong order.
+:: Fact 3 (Rhoades and Skandera) | paper: equation (1) | status: quoted
+? Better building blocks | Each immanant is a combination of them.
+There are $n!$ special sums $\mathrm{Imm}_w$, one for each $w$, that are non-negative on all totally non-negative tables. And for all weights $f$
+? The weights in front | They are computed with Kazhdan–Lusztig polynomials.
+$$d_f=\sum_{w\in S_n}f(C_w)\,\mathrm{Imm}_w\qquad\text{with}\quad f(C_w)=\sum_{v\leq w}P_{v,w}(1)\,f(v).$$
+? Read it as a recipe | If all numbers $f(C_w)$ are non-negative, then $d_f$ is non-negative on all these tables.
+::
+So we want the numbers $c_{\lambda,w}=\varphi^\lambda(C_w)$. Haiman’s conjecture says that they are never negative. It says even more. There is a version with a variable $q$. The group is replaced by the *Hecke algebra*, a deformation in which each basis element $T_v$ behaves like $v$ when $q=1$. The characters $\varphi^\lambda$ have versions there too. Then
+? From numbers to polynomials | Set $q=1$ to get back the number.
+$$c_{\lambda,w}(q)=\sum_{v\leq w}P_{v,w}(q)\,\varphi^\lambda_q(T_v).$$
+? One polynomial for each shape and each rearrangement | For $n=10$ there are $42\cdot3{,}628{,}800$ of them, more than 152 million.
+:: Conjecture 4 (Haiman) | paper: Conjecture 1.1 | status: open
+? Three properties | Positive, symmetric, with one hill.
+All coefficients of $c_{\lambda,w}(q)$ are non-negative integers. Read from left to right they are the same as from right to left, and they do not decrease up to the middle, which is at $\ell(w)/2$.
+? Example | $1+2q+2q^2+2q^3+q^4$ is symmetric and has one hill (with a flat top).
+::
+!coef | All polynomials for four things.
+? Choose a rearrangement | The bars are the coefficients of the five polynomials.
+:: Theorem 5 (McNulty) | paper: Theorem 1.3
+? The main result | Haiman had checked this for $n\leq7$.
+Haiman’s conjecture is true for all $n\leq10$, all partitions $\lambda$ and all $w$ in $S_n$.
+? A theorem with a computer | The calculation is exact, with whole numbers only.
+::
+
+# 3. Blocks of ones decide | Three cones
+? How strong is the conjecture? | It answers the question about immanants completely.
+Let $J_\mu$ be the table with blocks of ones along the diagonal, of sizes $\mu_1,\mu_2,\dots$, and zeros elsewhere.
+? The simplest test tables | One for each partition.
+:: Lemma 6 (Test tables) | paper: Lemma 3.1 | status: full
+? What immanants do on them | They measure an average.
+$J_\mu$ is totally non-negative. For each class function $f$ the immanant is $d_f(J_\mu)=\sum_{\sigma\in S_\mu}f(\sigma)$. In particular the immanant of $\varphi^\lambda$ is $\mu!$ on $J_\lambda$ (with $\mu=\lambda$) and 0 on all other $J_\mu$.
+? Each monomial immanant sees one table | This is the averaging condition of Definition 1.
+::
+:: Proof | status: full
+? Products of ones and zeros | Most of them vanish.
+A product is 1 if $\sigma$ stays inside the blocks, and 0 otherwise. This gives the formula. Now cut out a smaller square. If from some block it takes more rows than columns, then these rows have ones only in few columns, so they are dependent and the determinant is 0. The same holds with columns. Otherwise the square again consists of blocks of ones, and its determinant is the product of determinants of such blocks. Each of these is 1 (for a single entry) or 0 (for equal rows).
+? No negative determinant | So $J_\mu$ is totally non-negative.
+::
+!cones | Three sets of weights, one inside another.
+? The outer set is easy, the inner set is safe | If they are equal, everything between them is equal too.
+Now compare three conditions on a class function $f$. (A) All numbers $f(C_w)$ are non-negative. (B) $d_f$ is non-negative on all totally non-negative tables. (C) $d_f(J_\mu)\geq0$ for all $\mu$.
+? From strong to weak | (A) can be calculated, (B) is what we want to know, (C) is a very short test.
+:: Theorem 7 (Three cones) | paper: Theorem 3.2 | status: full
+? One way always, both ways if Haiman is right | True for all $n$.
+(A) implies (B), and (B) implies (C). The functions with (C) are exactly the combinations of the $\varphi^\lambda$ with non-negative numbers. So if all $c_{\lambda,w}\geq0$ for some $n$, then (A), (B) and (C) are the same for this $n$.
+? A question about infinitely many tables | It is answered by a few tables with zeros and ones.
+::
+:: Proof | status: full
+? Three short steps | Fact 3, Lemma 6, and a basis.
+(A) implies (B) by Fact 3. (B) implies (C) since the $J_\mu$ are totally non-negative. Write $f=\sum_\lambda a_\lambda\varphi^\lambda$, which is possible since there are as many $\varphi^\lambda$ as cycle types and they are independent. By Lemma 6 $d_f(J_\mu)=\mu!\,a_\mu$. So (C) says that all $a_\mu\geq0$. If all $c_{\lambda,w}\geq0$, then such an $f$ satisfies $f(C_w)=\sum_\lambda a_\lambda c_{\lambda,w}\geq0$, which is (A).
+? The circle closes | (A) → (B) → (C) → (A).
+::
+:: Corollary 8 | paper: Corollary 1.4 | status: full
+? What follows for $n\leq10$ | From Theorems 5 and 7.
+For $n\leq10$ Stembridge’s conjecture is true. And an immanant is non-negative on all totally non-negative tables of size $n$ exactly if it is non-negative on the tables $J_\mu$.
+? A finite test | For $n=10$ one has to look at 42 tables only.
+::
+
+# 4. It is enough to check size ten | Stability
+? Smaller sizes are hidden in larger ones | One calculation instead of nine.
+:: Lemma 9 (Two parts side by side) | paper: Lemma 2.1 | status: outline
+? If $w$ splits, the numbers split | Like independent events.
+Suppose $w$ rearranges $1,\dots,m$ among themselves by $w_1$ and the rest by $w_2$. Then $c_{\lambda,w}=\sum c_{\mu,w_1}\,c_{\nu,w_2}$. The sum is over all ways to divide the parts of $\lambda$ into two partitions, $\mu$ of $m$ and $\nu$ of $n-m$.
+? Divide the parts | For $\lambda=(2,1)$ and $m=1$ there is only $\mu=(1)$, $\nu=(2)$.
+::
+:: Proof (idea) | status: outline
+? Each ingredient splits | Order, polynomials and characters.
+Everything below $w$ is again a pair $v_1,v_2$, and $P_{v,w}$ is the product of the two polynomials for the parts. This is a known property. For the characters one checks the averages of Definition 1: on a block group $S_\alpha\times S_\beta$ both sides have the same average, namely 1 if the parts of $\alpha$ and $\beta$ together are $\lambda$, and 0 otherwise.
+? Averages determine the function | So the two sides are equal on pairs.
+::
+:: Lemma 10 (Stability) | paper: Lemmas 4.1 and 4.3 | status: full
+? Add a point that does not move | Nothing changes.
+Add $k$ fixed points to $w$ and $k$ parts equal to 1 to $\lambda$. Then $c_{\lambda,w}$ stays the same. So if the conjecture holds for size $N$, then it holds for all smaller sizes.
+? The polynomials stay the same too | Also the middle, since no disorder is added.
+::
+:: Proof | status: full
+? Use Lemma 9 | The second part does nothing.
+The second part is the identity $e$ of $S_k$. Nothing is below it except itself, so $c_{\nu,e}=\varphi^\nu(e)$. By Definition 1 with $\mu=(1,\dots,1)$ this is 1 if $\nu=(1,\dots,1)$ and 0 otherwise. So in the sum of Lemma 9 only one term remains. It is $c_{\lambda,w}$ itself.
+? Example | For $w=2\,3\,1$ and $\lambda=(3)$ the number is 3. For $2\,3\,1\,4$ and $\lambda=(3,1)$ it is also 3.
+::
+
+# 5. From a trillion to a billion | Pairs that decide
+? How much must be stored? | For size 10 there are about $10^{12}$ pairs $v\leq w$. That is too much.
+The polynomials repeat a lot. Suppose $w$ goes *down* between the places $i$ and $i+1$. Then $P_{v,w}$ does not change if one exchanges the entries of $v$ at these two places. The same holds with values: if in $w$ the value $k+1$ stands before $k$, one may exchange the values $k$ and $k+1$ in $v$. This is a basic rule, proved by Kazhdan and Lusztig.
+? A symmetry of the polynomials | It depends on the descents of $w$ only.
+So for given $w$ cut the places into blocks, such that $w$ goes down inside each block. Cut the values into blocks in the same way. All $v$ that differ only by rearranging inside blocks have the same polynomial. We call them a *family*. It is enough to store one member, the one with the most disorder.
+? One representative for each family | The paper calls such a pair $(x,w)$ extremal.
+What characterizes a family? Count for each block $a$ of places and each block $b$ of values how many entries of $v$ from place block $a$ lie in value block $b$. This gives a small table $T_{ab}$ of whole numbers. The row sums are the sizes of the place blocks and the column sums those of the value blocks.
+? A contingency table | Statisticians use the same tables, for example “eye colour against hair colour”.
+!table | The seven families for $w=3412$.
+? Choose a family | The thick lines are the borders of the blocks. Compare the corner sums with those of $w$.
+:: Lemma 11 (Families are tables) | paper: Section 5 | status: full
+? Count and construct | Each table belongs to exactly one family.
+Two rearrangements are in the same family exactly if they have the same table. Every table of non-negative integers with the right row and column sums occurs. Let the place blocks have the sizes $\alpha_a$ and the value blocks the sizes $\beta_b$. Then the family with table $T$ has this many members:
+? A product of factorials | Our program confirmed the size for all families in the example.
+$$\frac{\prod_a\alpha_a!\;\prod_b\beta_b!}{\prod_{a,b}T_{ab}!}.$$
+? Example | For $w=3412$ all blocks together give $2!\cdot2!=4$. So the sizes are $4/\prod T_{ab}!$.
+::
+:: Proof | status: full
+? Fill in the table | Distribute places and values.
+Moves inside blocks do not change the table. Now build a member: for each $a$ decide which of the $\alpha_a$ places go to which value block. There are $\prod_a\alpha_a!/\prod_{a,b}T_{ab}!$ possibilities. For each $b$ decide which of its values go to which place block: $\prod_b\beta_b!/\prod_{a,b}T_{ab}!$ possibilities. Finally match the $T_{ab}$ places with the $T_{ab}$ values: $\prod T_{ab}!$ possibilities. The product is the formula. And any two such choices differ by moves inside place blocks and value blocks.
+? Three choices | The factorials of $T_{ab}$ cancel once.
+::
+Which families lie below $w$? The order $v\leq w$ can be tested by counting: for all $i,j$ let $r_v(i,j)$ be the number of entries $\geq j$ among the first $i$ entries of $v$. Then $v\leq w$ exactly if $r_v(i,j)\leq r_w(i,j)$ for all $i,j$. This is a classical fact.
+? Large values early mean disorder | A larger element has more large values at the beginning.
+:: Lemma 12 (Only the corners matter) | paper: Lemma 5.3 | status: full
+? A quick test | For members with the most disorder in their families.
+Let $x$ and $w$ both be the members with the most disorder in their families. Then $x\leq w$ exactly if the inequality $r_x(i,j)\leq r_w(i,j)$ holds at the corners of the blocks. There the numbers are sums of entries of the small tables.
+? Compare small tables | No list of all elements below $w$ is needed.
+::
+:: Proof | status: full
+? Fill in between the corners | The numbers inside a block follow from the corners.
+In a member with the most disorder the entries go down inside each place block. Let the block have the places $i_0+1,\dots,i_1$ and let $i$ be one of them. The entries $\geq j$ in this block come first. So
+? Either all of the first ones are large, or all large ones are already there | Take the smaller number.
+$$r(i,j)=\min\bigl(r(i_0,j)+(i-i_0),\;r(i_1,j)\bigr).$$
+? The number at $i$ from the numbers at $i_0$ and $i_1$ | The same formula for $x$ and $w$.
+Similarly, a member with the most disorder uses in each value block the largest values first. So for a block with the values $j_0,\dots,j_1$ we get at the end of a place block $r(i_0,j)=\min\bigl(r(i_0,j_1+1)+(j_1+1-j),\,r(i_0,j_0)\bigr)$. Both formulas grow if the numbers at the corners grow. So the inequalities at the corners imply all the others.
+? Monotone | Larger inputs, larger outputs.
+::
+!size | How much is saved?
+? The scale is squeezed | Equal steps to the right mean equal factors.
+For $n=10$ exactly 1,252,173,030 pairs remain. This fits into the memory of a large computer. Our own program counted the pairs for smaller sizes: for $n=4$ there are 30 instead of 213, for $n=5$ there are 242 instead of 3,781, and for $n=6$ there are 2,940 instead of 98,407.
+? The saving grows | About 7 times for $n=4$, about 33 times for $n=6$, several hundred times for $n=10$.
+
+# 6. The calculation, by hand for one case | $w=3412$
+? The first interesting case | The smallest $w$ with a polynomial that is not 1 is $3412$ (together with $4231$).
+**Step 1: the polynomials.** One calculates them from shorter to longer elements. Pick an exchange $s$ of two neighbouring values that shortens $w$, and let $u=sw$. Then
+? A recursion | It uses only polynomials for the shorter element $u$.
+$$P_{x,w}=P_{sx,u}+q\,P_{x,u}-(\text{a correction from elements }z\lt u\text{ with }sz\lt z).$$
+? The correction | It removes terms of too high degree. In our example it is empty.
+For $w=3412$ we have $u=2413$. The families of $u$ show which $x$ lie below it. For $x=1324$ both $P_{sx,u}$ and $P_{x,u}$ are 1, so $P_{x,w}=1+q$. For $x=1432$, $3214$ and $3412$ the element $x$ does not lie below $u$, so only the first term counts and $P_{x,w}=1$.
+? Four families below $w$ | The table widget shows them: the other three families have a corner sum that is too large.
+**Step 2: the characters.** Add up $\varphi^\lambda$ over each family. This gives
+? Add first, multiply later | Each family has one polynomial, so one can add the characters first.
+| family of | $P(1)$ | $(4)$ | $(3,1)$ | $(2,2)$ | $(2,1,1)$ | $(1^4)$ |
+? The columns are the five partitions | Each entry is a sum of characters over one family.
+| $1324$ | $2$ | $0$ | $0$ | $0$ | $2$ | $0$ |
+? This family has two members | The identity $1234$ and $1324$ itself.
+| $1432$ | $1$ | $0$ | $6$ | $0$ | $-2$ | $0$ |
+? Four members | The characters of all four are added.
+| $3214$ | $1$ | $0$ | $6$ | $0$ | $-2$ | $0$ |
+? Four members | The characters of all four are added.
+| $3412$ | $1$ | $8$ | $-8$ | $4$ | $0$ | $0$ |
+? Four members, among them $w$ | The top family always has the weight 1.
+**Step 3: add up** with the numbers $P(1)$ as weights. The result is $(8,4,4,0,0)$. All are non-negative, although single entries are negative. For $(2,1,1)$ we get $2\cdot2-2-2=0$: without the factor 2 from the polynomial $1+q$ the result would be negative!
+? The polynomials know something | Exactly the right weight appears in the right place.
+With the variable $q$ one needs the traces $\varphi^\lambda_q(T_v)$, which are not constant on cycle types any more. Here one uses a method of Geck and Pfeiffer. A trace satisfies $\tau(ab)=\tau(ba)$. From this one gets two rules for an exchange $s$:
+? Shorten step by step | Until each element has the shortest possible length for its cycle type.
+- If $svs$ has the same length as $v$, then $\tau(T_v)=\tau(T_{svs})$.
+? Move around | No change.
+- If $svs$ is shorter by 2, then $\tau(T_v)=(q-1)\,\tau(T_{sv})+q\,\tau(T_{svs})$.
+? Go down | This follows from the rule $T_s^2=(q-1)T_s+q$ of the Hecke algebra.
+For the shortest elements there is a known formula. For $n=3$ one gets, for example, $\varphi^{(3)}_q(T_{321})=q^3-1$ and $\varphi^{(3)}_q=1+q+q^2$ at both three-cycles. Adding up for $w=321$ gives
+? Six elements | Two three-cycles, $321$, and three others with the value 0.
+$$c_{(3),321}(q)=2(1+q+q^2)+(q^3-1)=1+2q+2q^2+q^3.$$
+? Symmetric with one hill | It is $(1+q)(1+q+q^2)$. The minus sign has disappeared.
+Our program used these rules for sizes up to 6. As a test we also built the matrices of the Hecke algebra directly for sizes 3, 4 and 5 and compared the traces at $q=2$ and $q=3$. They agree.
+? Two ways to the same number | Such double checks are the heart of trustworthy computing.
+
+# 7. Can one trust it? | A theorem from 192 processors
+? A proof that nobody can read line by line | So one needs good tests.
+The big run for the numbers took 279 seconds, the one for the polynomials an hour and a half. No coefficient is negative, each polynomial is symmetric and has one hill. The largest coefficient is 35,419,702. The author reports 13 kinds of checks. The most important are:
+? What the paper reports | We repeat this from the paper. We did not run the program for $n=10$ ourselves.
+1. **Another program.** All 1,252,173,030 stored polynomials were compared with *Coxeter3*, written by Fokko du Cloux. There was no difference.
+? Independent code | A mistake would have to occur in both programs in the same way.
+2. **Known answers.** For blocks of sizes $\alpha$ let $w$ reverse each block. Then $c_{\lambda,w}$ must be $\alpha!$ if $\lambda$ has the parts $\alpha$, and 0 otherwise.
+? Why? | Then $C_w$ is the sum over the block group, and Definition 1 gives the answer.
+3. **Symmetries** that the method does not know: reading $w$ backwards, or taking the inverse, must not change the numbers.
+? Free tests | If a program respects a symmetry by accident, it is probably right. (Reading backwards here means turning places and values around at the same time.)
+4. **Colourings of graphs.** For 16,796 special elements $w$ the polynomials also count proper colourings of certain graphs. They were computed again in this way, without any Kazhdan–Lusztig polynomial.
+? A bridge to Problem 21 | These are the chromatic functions of the Stanley–Stembridge problem.
+5. **Room for the numbers.** One proves beforehand that no intermediate result exceeds $2^{63}$, the limit of the computer’s whole numbers.
+? Overflow | A number that is too big would silently turn into a wrong one. In 1996 the rocket Ariane 5 was lost because of such an error.
+The weakest point, says the author openly, is the last step for the polynomials with general $q$: it is tested independently only for a sample of 300 elements and two values of $q$.
+? Honest science | A good paper tells you where a mistake could hide.
+
+# 8. Which average is larger? | An order on partitions
+? A consequence of Theorem 5 | Compare the immanants of irreducible characters.
+For each partition $a$ of $n$ there is an irreducible character $\chi^a$. It is $\sum_\mu K_{a,\mu}\,\varphi^\mu$ with the *Kostka numbers* $K_{a,\mu}$. Divide by the value at the identity, $f^a=K_{a,(1,\dots,1)}$. The result is the normalized immanant $N_a$. For $a=(n)$ it is the permanent, for $a=(1,\dots,1)$ the determinant.
+? Fair comparison | Now each $N_a$ is 1 on the unit table.
+:: Theorem 13 (A finite test) | paper: Theorem 1.5 | status: full
+? Compare two lists of fractions | No table $x$ is needed.
+Let $n\leq10$. Then $N_a\geq N_b$ on all totally non-negative tables exactly if $K_{a,\mu}/f^a\geq K_{b,\mu}/f^b$ for all partitions $\mu$ of $n$.
+? An inequality for infinitely many tables | It is decided by at most 42 fractions.
+::
+:: Proof | status: full
+? Use Corollary 8 | The difference is an immanant.
+$N_a-N_b$ is the immanant of the class function $\sum_\mu\bigl(K_{a,\mu}/f^a-K_{b,\mu}/f^b\bigr)\varphi^\mu$. By Corollary 8 it is non-negative on all these tables exactly if it is non-negative on each $J_\mu$. By Lemma 6 its value there is $\mu!$ times the number in the bracket.
+? Done | If one bracket is negative, then $J_\mu$ is an explicit counterexample.
+::
+:: Example 14 | paper: Example 8.A | status: check
+? Two that cannot be compared | $a=(3,1)$ and $b=(2,2)$.
+We have $f^a=3$ and $f^b=2$. For $\mu=(4),(3,1),(2,2),(2,1,1),(1^4)$ the fractions are $0,\frac13,\frac13,\frac23,1$ for $a$ and $0,0,\frac12,\frac12,1$ for $b$. At $(3,1)$ the first list is larger, at $(2,2)$ the second one.
+? Neither wins | On $J_{(3,1)}$ the values are 2 and 0, on $J_{(2,2)}$ they are $\frac43$ and 2.
+::
+!order | The order of the normalized immanants.
+? A line goes from the larger to the smaller | Dashed lines are missing here but present in the usual dominance order.
+This order is subtle. We recomputed it with Kostka numbers up to $n=10$ and found the same results as the paper. For $n\leq3$ it is the usual dominance order. For $n\leq5$ any two partitions have a best common lower bound. For $n=6$ this fails: $(4,2)$ and $(3,3)$ have the two different maximal common lower bounds $(3,2,1)$ and $(2,2,2)$. For $n=10$ there are 723 comparable pairs, against 776 in the dominance order.
+? A mathematical structure appears | Nobody has a simple description of this order for all $n$. That is an open problem.
+One can also compare sums. The permanent is the largest of the $N_a$, but can it beat several at once? On the unit table all are 1, so one has to measure from the determinant. For $n=6$:
+? A surprising inequality | It holds on all totally non-negative tables of size 6.
+$$\mathrm{per}+2\det\;\geq\;N_{(3,1,1,1)}+N_{(2,2,2)}+N_{(2,1,1,1,1)}.$$
+? Check with blocks | The difference on $J_\mu$ divided by $\mu!$, times 10, is $10,10,10,10,10,10,9,8,7,0,0$ for the eleven partitions. We confirmed this.
+This inequality cannot be obtained by adding inequalities between two of the $N_a$. For at the unit table both sides are equal, so each such inequality in the sum would have to be of the form $\alpha(N_a-N_b)\geq0$. The term $2\det$ would have to come from some $\det\geq N_b$. But that is false on $J_b$, where the determinant is 0 and $N_b$ is positive.
+? Three together | A real cooperation of three terms.
+
+# 9. Beyond class functions | Where the story changes
+? General weights | Drop the condition that the weight depends only on cycles.
+Now allow all weights $f$. Each sum $d_f$ is still a combination $\sum a_w\mathrm{Imm}_w$. If all $a_w\geq0$, it is non-negative on all totally non-negative tables. Is this also necessary? No. For $n=4$ the sum
+? A counterexample | It has a negative coefficient. The paper attributes it to a companion paper.
+$$\tfrac12\,\mathrm{Imm}_{1432}+\tfrac12\,\mathrm{Imm}_{3214}-\mathrm{Imm}_{3412}$$
+? Never negative | We tried 20,000 random totally non-negative tables. The smallest value was positive.
+is non-negative on all such tables. So call $w$ **isolated** if the coefficient $a_w$ has to be non-negative in every sum $d_f$ that is non-negative on all totally non-negative tables.
+? Which building blocks cannot be compensated? | For these the coefficient tells the truth.
+Almost all totally non-negative tables can be made by multiplying simple tables: the unit table with one extra positive number $t_k$ next to the diagonal, in a fixed order. (One also needs a diagonal table, but this only multiplies all sums by the same number.) So each $\mathrm{Imm}_w$ becomes a polynomial in the $t_k$, with non-negative coefficients. Collect all exponent vectors $(\alpha_1,\alpha_2,\dots)$ that appear in some $\mathrm{Imm}_w$. Their convex hull is a polytope, the *Newton polytope*.
+? A shape made of exponents | Each monomial is a point.
+!newton | Which term wins if the parameters grow?
+? Turn the direction | The farthest corner wins. Corners that belong to one $w$ only are the good ones.
+:: Theorem 15 (Isolation) | paper: Theorem 9.1 | status: outline
+? A criterion in geometry | Look at the corners.
+$w$ is isolated exactly if the Newton polytope has a corner $\alpha$ whose monomial appears in $\mathrm{Imm}_w$ and in no other $\mathrm{Imm}_v$.
+? A corner that belongs to one $w$ | There this $w$ can be separated from all others.
+::
+:: Proof (one direction in full) | status: outline
+? Go far in one direction | Then one monomial dominates.
+**Such a corner isolates $w$.** Choose numbers $c_k$ such that $\sum c_k\beta_k$ is largest exactly at the corner $\beta=\alpha$. Put $t_k=s^{c_k}$ and let $s$ grow. Divide by the largest power of $s$. In the limit all terms vanish except the monomial $\alpha$. So $\mathrm{Imm}_w$ tends to a positive number and all other $\mathrm{Imm}_v$ tend to 0. Then $d_f\geq0$ gives $a_w\geq0$ in the limit.
+? A table that sees only $w$ | At least in the limit.
+**The converse** (outline). If $w$ is isolated, then by the separation of convex sets there is a sequence of tables for which only $\mathrm{Imm}_w$ survives, relative to the sum of all. One studies where the monomials can go in such a limit: always to one side of the polytope (a corner, an edge, a face, …), and all monomials of this side remain. So all of them belong to $w$ only, in particular a corner of this side.
+? Nothing can hide | The limits are described by the theory of toric varieties.
+::
+:: Theorem 16 | paper: Theorem 9.2 | status: outline
+? Small sizes | Proved with exact certificates.
+For $n\leq3$ all $w$ are isolated. For $n=4$ and $n=5$ the isolated $w$ are exactly those that do not contain the patterns $3412$ and $4231$: 22 of 24, and 88 of 120.
+? Smooth and singular | These $w$ are exactly the ones for which a certain geometric space, the Schubert variety, is smooth.
+::
+:: Proof (case $n=3$ in full) | status: full
+? Six corners | One for each rearrangement.
+Use three factors with parameters $t_1,t_2,t_3$ below the diagonal and three with $u_1,u_2,u_3$ above. We computed the six polynomials. They contain 14 different monomials. For each $w$ the following monomial appears only in $\mathrm{Imm}_w$, and there is a direction in which it is the farthest: $1$ for $123$, $t_2u_2$ for $132$, $t_3u_3$ for $213$, $t_2t_3u_2u_3$ for $231$, $t_1t_2u_1u_2$ for $312$, $t_2t_3^2u_1u_2u_3$ for $321$. Our program confirmed the six directions given in the paper. For $n=4,5$ the paper stores such directions for each isolated $w$. For the others it shows that each candidate is the midpoint between two other exponent vectors, so it is not a corner.
+? A midpoint is never a corner | A simple argument that a computer can check exactly.
+::
+The author proves in a companion paper that this pattern continues: for each $n$ the isolated elements are exactly the smooth ones. One half of this was known from work of Mark Skandera.
+? So class functions are special | For them the simple test with blocks of ones is enough, at least up to size 10.
+
+# 10. What remains open | From ten to infinity
+? A verification is not a proof for all $n$ | But it is strong evidence, and it finds patterns.
+Haiman’s conjecture is open for $n\geq11$ in general. For the special partitions with one long row and all other parts 1, called hooks, the same author has proved it for every $n$. That is the subject of the second page on Problem 19. For size 11 one would have to store about $5\cdot10^{10}$ pairs.
+? Forty times more | Possible perhaps, but a new idea would be better.
+What can we learn from this work? Compress before you compute. Use symmetries. Test with independent programs. And say clearly what has been tested and what has not.
+? A good motto for every engineer | Bridges, power grids and spacecraft are designed with such programs. People who can both prove and compute are in demand everywhere.
