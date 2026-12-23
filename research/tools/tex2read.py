@@ -46,7 +46,7 @@ class Doc:
         s.body=expand(re.sub(r'(?<!\\)%.*','',body),macros); s.lab={}; s.pre=pre; s.alts=images or []; s.warn=set()
     def run(s):
         for s.final in (0,1):
-            s.sec=s.sub=s.ssub=s.thm=s.eq=s.fig=0; s.app=False; s.cur=''; s.img=0; s.open=[]; s.imgs=[]
+            s.sec=s.sub=s.ssub=s.thm=s.eq=s.fig=0; s.app=False; s.cur=''; s.img=0; s.open=[]; s.imgs=[]; s.notes=[]
             out=s.block(s.body)+s.closesec(0)
         return out
     S=property(lambda s: chr(64+s.sec) if s.app else str(s.sec))
@@ -129,6 +129,8 @@ class Doc:
                 elif k in'%&#_{}$': o+=E(k)
                 elif k=='-': o+='\u00ad'
                 elif k=='S': o+='§'; i+=(t[i:i+1]==' ')
+                elif k=='footnote':
+                    a,i=arg(t,i); s.notes.append(s.inline(a)); n=len(s.notes); o+=f'<sup><a href="#fn{n}" id="fnref{n}">{n}</a></sup>'
                 elif k=='url': a,i=arg(t,i); o+=f'<a href="{a}">{E(a)}</a>'
                 elif k=='href': a,i=arg(t,i); b,i=arg(t,i); o+=f'<a href="{a}">{s.inline(b)}</a>'
                 elif k=='parbox': q,i=opt(t,i); a,i=arg(t,i); a,i=arg(t,i); o+=s.inline(a)
@@ -254,7 +256,7 @@ class Doc:
             elif env in('center','figure'):
                 a,k=opt(b,0); b=b[k:]
                 if env=='figure':
-                    s.fig+=1; s.cur=f'{s.S}.{s.fig}' if s.sec_eq else str(s.fig); s.curid=f'F{s.fig}'; k=b.index('\\caption{')+9; e=close(b,k); cap=s.inline(s.label(b[k:e-1])); s.label(b)
+                    s.fig+=1; s.cur=f'{s.S}.{s.fig}' if s.sec_eq and not getattr(s,'plainfig',0) else str(s.fig); s.curid=f'F{s.fig}'; k=b.index('\\caption{')+9; e=close(b,k); cap=s.inline(s.label(b[k:e-1])); s.label(b)
                     src=b[:k-9].replace('\\centering','').strip()
                     o+=f'<figure id="{s.curid}">{s.image(src)}<figcaption>Figure {s.cur}. {cap}</figcaption></figure>\n'
                 elif re.search(r'ytableau|ydiagram|\\young|tikz',b): o+=f'<figure class="plain">{s.image(re.sub(r"\\vspace\{[^}]*\}","",b))}</figure>\n'
@@ -266,6 +268,7 @@ def finish(d,title,authors,abstract,refs,ack='',extra=''):
     out=d.run(); absx=''.join(f'<p>{d.inline(p.strip())}</p>' for p in re.split(r'\n\s*\n',abstract.strip()))
     r=''.join(f'<li class="ltx_bibitem" id="bib.{n}"><p>[{n}] {x}</p></li>\n' for n,x in enumerate(refs,1))
     h=f'<h1 class="ltx_title ltx_title_document">{title}</h1>\n<div class="ltx_authors">{authors}</div>\n<div class="ltx_abstract"><h6 class="ltx_title ltx_title_abstract">Abstract</h6>{absx}</div>\n{out}'
+    if d.notes: h+='<section id="footnotes"><h2>Footnotes</h2><ol>'+''.join(f'<li id="fn{n}"><p>{x}</p></li>' for n,x in enumerate(d.notes,1))+'</ol></section>\n'
     if ack: h+=f'<section id="ack"><h2>Acknowledgements</h2><p>{ack}</p></section>\n'
     h+=extra+f'<section class="ltx_bibliography" id="bib"><h2 class="ltx_title_bibliography">References</h2><ul class="ltx_biblist">{r}</ul></section>\n'
     bad=[x for x in d.warn]; print(d.slug,'warnings',bad,'images',len(d.imgs),'eq',d.eq)

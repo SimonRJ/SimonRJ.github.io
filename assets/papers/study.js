@@ -373,6 +373,17 @@ scene('pairup','Pair neighbours',['The counts for the shuffles with one cycle of
  full.forEach((f,j)=>{const x=20+j*36;for(let k=0;k<f;k++)rect(x,108-k*24,30,21,k<v[j]?teal:pale);txt(x+15,140,v[j],ink,14)});
  label(['1 + 3 + 4 + 4 + 3 + 1 = 16','One pair taken','Four more pairs','Every count is used up'][i]);
 });
+scene('stairs','Up a step or stay level',['There are seven positions. The set J holds positions 3, 5 and 6.','Go up one step at each position outside J. Positions 1 and 2 give heights 1 and 2.','Position 3 is in J, so stay level. Position 4 goes up. Positions 5 and 6 stay level.','Position 7 goes up to 4. Multiply the heights: 1 × 2 × 2 × 3 × 3 × 3 × 4 = 432.'],'What happens at position 5?',['Go up','Stay level','Go down'],1,(i,{rect,txt,label})=>{
+ const h=[1,2,2,3,3,3,4],J=[3,5,6],show=[0,2,6,7][i];
+ h.forEach((v,j)=>{const x=20+j*41,inJ=J.includes(j+1);if(j<show){rect(x,120-v*25,36,v*25,inJ?plum:teal);txt(x+18,108-v*25,v,ink,14)}txt(x+18,137,j+1,inJ?plum:ink,14)});
+ label(['J = {3, 5, 6}','Outside J: go up','In J: stay level','1·2·2·3·3·3·4 = 432'][i]);
+});
+scene('bell','Group people, then rank the groups',['Three people A, B and C will be put into ranked groups.','Three groups of one: rank them in 3 × 2 × 1 = 6 ways.','Two groups: 3 ways to choose who is alone, and 2 ways to rank. That is 6.','One group holds everybody: 1 way. The total is 6 + 6 + 1 = 13.'],'How many ways use exactly two groups?',['3','6','13'],1,(i,{rect,txt,node,label})=>{
+ const g=[[['A','B','C']],[['A'],['B'],['C']],[['A','B'],['C']],[['A','B','C']]][i];
+ let x=160-g.reduce((s,a)=>s+a.length*40+18,-18)/2;
+ g.forEach((a,k)=>{const w=a.length*40;if(i)rect(x,38,w,60,[teal,plum,ink][k]);a.forEach((v,j)=>node(x+20+j*40,68,v,i?white:teal,15,i?ink:white));if(i)txt(x+w/2,116,['1st','2nd','3rd'][k],ink,13);x+=w+18});
+ label(['A, B, C','3! = 6 ways','3 × 2 = 6 ways','6 + 6 + 1 = 13'][i]);
+});
 const first=library[data.keys[0]];
 window.visualLessons[data.id]={...first,next:data.keys,labels:data.keys.map(k=>library[k].title),
  link:' '+data.lead,art:i=>'<g transform="translate(20 18)">'+art(first,i)+'</g>'};

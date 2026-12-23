@@ -1,0 +1,254 @@
+§1 | Section | A number system with two kinds of letters | Some letters behave normally: $x_1x_2=x_2x_1$. Others change sign when they swap: $\theta_1\theta_2=-\theta_2\theta_1$. Mix the two kinds, set every symmetric expression equal to zero, and ask how much is left. | The answer is counted by ordered set partitions. This paper proves that count. | bell
+~acts on $\mathbb C[\mathbf x_n]$ by subscript permutation | Definition | Symmetric polynomials | Shuffle the variables and a symmetric polynomial stays the same, like $x_1+x_2+x_3$. | |
+~E. Artin proved | Text | The classical answer | Artin found an easy list that works. The power of $x_1$ must be less than 1, of $x_2$ less than 2, of $x_3$ less than 3, and so on. That gives $1\times2\times3\times\cdots=n!$ pieces. | |
+(1.1) | Formula | The classical count | A <b>Hilbert series</b> has the number of independent pieces of degree $d$ as its coefficient of $q^d$. At $q=1$ this one gives $n!$. | |
+(1.2) | Formula | A number spread out over degrees | $[3]_q=1+q+q^2$. Put $q=1$ and it becomes 3. | | factor
+~consider the polynomial ring | Text | Two sets of ordinary variables | Garsia and Haiman doubled the ordinary variables. The answer there is $(n+1)^{n-1}$, which was very hard to prove. | |
+(1.3) | Formula | Shuffle both sets together | A shuffle moves the $x$’s and the $y$’s in the same way. | |
+(1.4) | Formula | The diagonal version | Two sets of ordinary letters with every symmetric expression set to zero. | |
+(1.5) | Formula | Superspace | Ordinary letters $x$ joined with sign-changing letters $\theta$. A $\theta$ can be used at most once, because $\theta_1\theta_1=-\theta_1\theta_1$ forces it to be zero. | | swap
+~This ring arises in physics | Text | Where physics comes in | Bosons, such as particles of light, can pile into the same state. Fermions, such as electrons, cannot. The $x$ and $\theta$ letters copy that behaviour. | Electrons refusing to share a state is part of why semiconductors and computer chips work. |
+(1.6) | Formula | Shuffle both kinds together | A shuffle moves the $x$’s and the $\theta$’s in the same way. | |
+(1.7) | Formula | The object being studied | $SR_n$ is superspace with every symmetric expression set equal to zero. | |
+(1.8) | Formula | What is set to zero | Every multiple of a symmetric expression that has no constant part. | |
+~The study of $SR_n$ was initiated by | Text | The guess | The size should be the number of <b>ordered set partitions</b>. These are the ways to put $n$ people into groups and then rank the groups. | For 3 people there are 13 ways. | bell
+(1.9) | Formula | The strongest guess | It describes the size and also how shuffles act. It is still open. | |
+(1.10) | Formula | The formula this paper proves | For each number of groups $k$, count the ways to make the groups and then rank them, while keeping track of degree. | This is the main target, OPAC-031. | bell
+(1.11) | Formula | Build Stirling numbers step by step | The newest person joins one of the $k$ groups or starts a new group. | |
+(1.12) | Formula | The starting value | With nobody there is exactly one arrangement, the empty one. | |
+~Haglund, Rhoades and Shimozono | Text | Related objects | Other rings with the same counts were understood first. | |
+(1.13) | Formula | A ring with the same count | This one uses only ordinary letters, so ordinary tools worked on it. | |
+(1.14) | Formula | How shuffles act on it | The action is known in this case. | |
+(1.15) | Formula | It also comes from geometry | It is the cohomology ring of a space made from lists of lines. | |
+(1.16) | Formula | A superspace Vandermonde | A special expression. Starting from it and taking derivatives gives another model. | |
+(1.17) | Formula | A bigger guess | Zabrocki adds a second set of ordinary letters. | |
+~In fact, before this paper | Text | How little was known | Nobody had proved even the size of $SR_n$. | |
+~In this paper, we will prove | Text | The two main results | One gives the exact size in every degree. The other describes the space by starting from one polynomial and taking derivatives. | |
+~Since the direct analysis | Text | Get rid of the difficult letters | The plan is to turn a question about $\theta$’s into several questions about ordinary polynomials, one for each set $J$. | |
+~For a given subset | Text | Step one, an upper limit | Show that $SR_n$ cannot be bigger than the formula. | |
+(1.18) | Formula | The leading polynomial | For each $j$ in $J$, multiply $x_j$ by its differences with all later variables. | |
+~This leads to a general recipe | Text | Step two, a lower limit | Show that $SR_n$ cannot be smaller. When the two limits agree, the answer is exact. | |
+(1.19) | Formula | Colon ideals | These are the polynomials that land in $I_n$ after you multiply by $f_J$. | |
+§2 | Section | The tools | First the rules of superspace, then facts about ordinary polynomials. | |
+§2.1 | Section | Rules of superspace | Degrees, derivatives, a way to measure perpendicular, and the $J$-staircase. | | swap
+(2.1) | Formula | Sort by the $\theta$’s | Every element is a sum, with one ordinary polynomial for each set $J$ of $\theta$’s. | |
+(2.2) | Formula | Gale order | Write both sets in increasing order and compare them place by place. For example $\{1,3\}\le\{2,3\}$. | |
+(2.3) | Formula | Derivative by a $\theta$ | Move $\theta_i$ to the front, changing sign each time it passes a letter, and then delete it. | | swap
+(2.4) | Formula | The Euler operator | Differentiate by each $x_i$ and attach $\theta_i$. Ordinary degree goes down by one and $\theta$ degree goes up by one. | |
+(2.5) | Formula | Higher versions | Differentiate $j$ times before attaching $\theta_i$. | |
+(2.6) | Formula | Do several in a row | One operator for each number in $J$. | |
+(2.7) | Formula | Two degrees at once | Count ordinary letters and $\theta$ letters separately. | |
+(2.8) | Formula | Derivatives copy the letters | Ordinary derivatives can be swapped freely. The $\theta$ derivatives change sign. | |
+(2.9) | Formula | Turn an element into an operator | Replace each letter by its derivative. | |
+(2.10) | Formula | The $\odot$ action | $f\odot g$ means use $f$ as an instruction to differentiate $g$. | For example $x_1^2\odot x_1^3=6x_1$. |
+(2.11) | Formula | An inner product | Differentiate and keep the constant. This lets us say when two elements are perpendicular. | |
+(2.12) | Formula | The harmonic space | Everything that is sent to zero by the whole ideal. | It has the same size as the quotient, but its members are actual polynomials. |
+~For a subset $J\subseteq[n]$, we define the | Definition | The $J$-staircase | Walk along positions 1 to $n$. Go up one step at each position that is not in $J$. Stay level at each position in $J$. | | stairs
+(2.13) | Formula | The first step | Begin at 1, or at 0 if position 1 is in $J$. | |
+(2.14) | Formula | Up or level | Stay level when the next position is in $J$. Otherwise go up one. | | stairs
+~For example, if $n=7$ and | Example | A staircase to check | With $J=\{3,5,6\}$ the heights are 1, 2, 2, 3, 3, 3, 4. | | stairs
+Lemma 2.1 | Lemma | Two counts agree | Multiply the heights of each staircase and add over all sets $J$. You get the number of ordered set partitions. | For $n=3$ the products are 6, 2, 4 and 1, and they add to 13. | bell
+(2.15) | Formula | The same with degrees | Each height becomes a $q$-number. | |
+§2.2 | Section | Facts about ordinary polynomials | Regular sequences, colon ideals and Poincaré duality. | |
+(2.16) | Formula | Hilbert series | The coefficient of $q^i$ is the size of the degree $i$ part. | |
+(2.17) | Formula | A regular sequence | Each new equation is really new, so nothing is wasted. | |
+(2.18) | Formula | Count straight from the degrees | For a regular sequence, multiply one $q$-number for each degree. | Two equations of degrees 2 and 3 leave $2\times3=6$ pieces. | factor
+(2.19) | Formula | Where all are zero | The points at which every polynomial in the list is zero. | |
+Lemma 2.2 | Lemma | A simple test | $n$ polynomials form a regular sequence exactly when the only common zero is the origin. | This turns algebra into solving equations. |
+(2.20) | Formula | The colon ideal | Everything that lands in the ideal after you multiply by $f$. | |
+~we will need a criterion for determining | Definition | Balanced algebras | The top degree has size one, and degree $i$ pairs perfectly with degree $d-i$. The list of sizes then reads the same backwards. | |
+Lemma 2.3 | Lemma | Contained and the same top degree | If one ideal sits inside another, both quotients are balanced, and the top degrees match, then the ideals are equal. | This gives the key equality in Theorem 4.12. |
+(2.21) | Formula | The inner product on polynomials | The same idea without any $\theta$’s. | |
+(2.22) | Formula | Harmonic polynomials | Those sent to zero by the ideal. | |
+(2.23) | Formula | The Vandermonde polynomial | Multiply the differences of all pairs of variables. | |
+(2.24) | Formula | One polynomial makes them all | Every harmonic polynomial is a derivative of the Vandermonde. | |
+(2.25) | Formula | Which derivatives give zero? | Exactly those in the classical ideal. | |
+§3 | Section | Not bigger than the formula | Build a list that is long enough to reach everything. | |
+§3.1 | Section | A regular sequence for each $J$ | Use a moving pointer to write down $n$ polynomials for each set $J$. | | stairs
+Lemma 3.1 | Lemma | You may differentiate | If something is in the ideal, its Euler derivative is too. | |
+(3.1) | Formula | The product rule | The usual rule for derivatives, with a possible change of sign. | |
+pf Lemma 3.1 | Proof | Use the product rule | The operator ignores shuffles and follows the product rule. That is all that is needed. | |
+(3.2) | Formula | Two families of symmetric polynomials | $h_r$ allows repeated letters and $e_r$ does not. | |
+(3.3) | Formula | High degree means zero | With enough degree, $h_r$ of a smaller set of variables is already in the ideal. | |
+(3.4) | Formula | Its derivative as well | This follows from Lemma 3.1. | |
+(3.5) | Formula | One element for each position | To the left of $J$, use a plain $h$. After that, use a derivative of $h$ and drop one $\theta$. | |
+~Consider a linear array of | Text | Picture a moving pointer | Draw $n$ boxes and mark those in $J$. Move a pointer from left to right and read off one element at each box. | |
+Lemma 3.2 | Lemma | Three useful facts | Each element is in the ideal, its degree is the height of the staircase, and its $\theta$ parts are $J$ or later. | | stairs
+(3.6) | Formula | Which $\theta$’s survive | Any repeated $\theta$ makes a term zero. | |
+pf Lemma 3.2 | Proof | Watch the pointer move | The degree goes up only when the pointer passes a box that is not in $J$. | |
+(3.7) | Formula | Drop the $\theta$’s | Keep only the ordinary polynomial that multiplies $\theta_J$. | |
+(3.8) | Formula | Equal, up to later terms | The difference uses only sets that come after $J$ in Gale order. | |
+Lemma 3.3 | Lemma | A surprising identity | Two derivatives of $h$ are linked by two terms of lower degree. | The authors call it miraculous, and would like to know a deeper reason. |
+(3.9) | Formula | The identity | It lets you swap which variable you differentiate by. | |
+pf Lemma 3.3 | Proof | Expand, cancel, regroup | Two terms cancel. The leftover brackets do not contain the variable you differentiate by, so their derivatives are zero. | |
+(3.10) | Formula | Expand | Write out the right-hand side. | |
+(3.11) | Formula | Two terms cancel | The crossed-out terms have opposite signs. | |
+(3.12) | Formula | What is left | Each curly bracket is the derivative of something without that variable, so it is zero. | |
+~somewhat miraculous | Text | An honest remark | The proof shows that it is true, but not why. Mathematicians care about both. | |
+Lemma 3.4 | Lemma | More derivatives in the ideal | All derivatives $\partial_jh$ with $j$ in $J$ are in the ideal made from our $n$ polynomials. | |
+(3.13) | Formula | A stronger claim | Only the generators from $j_0$ onwards are needed. | |
+(3.14) | Formula | Leave out one position | $c_0$ is the first position after $j_0$ that is not in $J$. | |
+(3.15) | Formula | New polynomials found | The identity produces these one at a time. | |
+(3.16) | Formula | They are in the ideal | So the ideal contains a smaller problem of the same kind. | |
+(3.17) | Formula | One variable fewer | The variable $x_{c_0}$ is not needed now. | |
+(3.18) | Formula | The same problem, smaller | This is the claim for a new set $J'$. | |
+pf Lemma 3.4 | Proof | Remove one variable at a time | Use the identity again and again. Each round leaves the same problem with one variable fewer. | This is induction again, like dominoes falling. |
+~An example may help clarify | Example | The proof with real numbers | Follow $n=7$ and $J=\{3,5,6\}$. Each line uses the identity once. | |
+Lemma 3.5 | Lemma | The list is a regular sequence | As long as 1 is not in $J$, the only common zero is the origin. | |
+pf Lemma 3.5 | Proof | Force each coordinate to zero | First the coordinates in $J$ must be zero. Put those in, and the remaining equations force the others to be zero one after another. | |
+(3.19) | Formula | What remains | Put zero in for each variable in $J$. | |
+(3.20) | Formula | The count for each $J$ | Multiply the $q$-numbers of the staircase heights. | | stairs
+§3.2 | Section | Straighten everything out | Any element can be rewritten with a limited list, plus something zero, plus later terms. | |
+Lemma 3.6 | Lemma | The straightening lemma | $f\cdot\theta_J$ is a mix of a finite list, something in the ideal, and terms with later $\theta$ sets. | Repeat for the later terms until nothing is left. |
+(3.21) | Formula | How long the list is | One entry for each piece counted by the staircase. | | stairs
+(3.22) | Formula | Three parts | The list, the part that is zero, and the later terms. | |
+pf Lemma 3.6 | Proof | Divide with remainder | Write $f$ as a remainder plus multiples of the $p$’s. Then swap each $p$ for its $q$, which is in the ideal. | |
+(3.23) | Formula | Remainder plus multiples | This is like $17=3\times5+2$. | |
+(3.24) | Formula | Attach $\theta_J$ | Multiply both sides. | |
+(3.25) | Formula | Swap $p$ for $q$ | They differ only by later terms. | |
+(3.26) | Formula | One list for each $J$ | Put all the lists together. | |
+(3.27) | Formula | Why the list reaches everything | Use the lemma on the latest set that fails. The leftover terms are later, so they already work. | |
+Proposition 3.7 | Proposition | The upper limit | $SR_n$ is no bigger than the formula in any degree. | Half the job is done. |
+(3.28) | Formula | At most this much | Every coefficient on the left is at most the one on the right. | |
+pf Proposition 3.7 | Proof | Count the list | The list reaches everything, so its length is an upper limit. Lemma 2.1 adds it up. | | bell
+§4 | Section | Machines that pick out one $\theta_J$ | To show $SR_n$ is not too small, build operators whose last $\theta$ part is exactly $\theta_J$. | |
+§4.1 | Section | Build the operators | Use minors of a triangular matrix to combine the higher Euler operators. | | matrix
+(4.1) | Formula | A triangular matrix | It has 1’s on the diagonal and zeros above. | |
+(4.2) | Formula | Count from the other end | Replace $k$ by $n-k+1$. | |
+Definition 4.1 | Definition | The operator $\mathfrak D_J$ | Add up higher Euler operators. The weights are determinants cut from the matrix. | |
+(4.3) | Formula | The recipe | One term for each set $I$ of the same size as $J$. | |
+~in Gale order. As an example, when | Example | The case $n=3$ | Three operators, one for each pair. Some determinants are zero and are crossed out. | |
+Lemma 4.2 | Lemma | A coefficient is a determinant | Apply several Euler operators, and each $\theta_K$ comes with a determinant of derivatives. | | matrix
+(4.4) | Formula | The determinant | One row for each variable, and one column for each number of derivatives. | |
+Definition 4.3 | Definition | The polynomials $\mathfrak F_{J,K}$ | They record what $\mathfrak D_J$ does to the coefficient of $\theta_K$. | |
+(4.5) | Formula | The recipe | Matrix minors times small determinants of powers. | |
+(4.6) | Formula | Operators and polynomials | Knowing every $\mathfrak F_{J,K}$ tells you the whole operator. | |
+Remark 4.4 | Remark | How they were found | The authors first met them as flagged Schur polynomials. The matrix form is easier to use. | |
+Lemma 4.5 | Lemma | One big determinant | Stack two blocks to make one square matrix whose determinant is $\mathfrak F_{J,K}$. | |
+(4.7) | Formula | Two blocks | Powers of variables on top and $h$ polynomials below. | |
+(4.8) | Formula | The top block | Falling powers of the variables in $K$. | |
+(4.9) | Formula | The bottom block | Rows of the triangular matrix for positions not in $J$. | |
+(4.10) | Formula | Laplace’s rule | Expand a determinant by choosing which columns go to the top block. | |
+pf Lemma 4.5 | Proof | Expand along the blocks | The expansion gives the definition of $\mathfrak F_{J,K}$, term by term. | |
+Definition 4.6 | Definition | The polynomial $f_J$ | A product of simple factors, one group for each $j$ in $J$. | |
+(4.11) | Formula | The factors | $x_j$ times its differences with every later variable. | |
+Lemma 4.7 | Lemma | When is $f_J$ zero in the quotient? | Exactly when 1 is in $J$. | |
+(4.12) | Formula | A useful trick | Every symmetric polynomial counts as zero, so this product counts as 1. | |
+(4.13) | Formula | Move one factor across | Multiply both sides by all the other factors. | |
+(4.14) | Formula | Compare powers of $t$ | Powers of $x_1$ match elementary polynomials in the other variables. | |
+(4.15) | Formula | It is zero | $f_{\{1\}}$ becomes $n\,x_1^n$, which is already known to be zero. | |
+(4.16) | Formula | The biggest case without 1 | Multiply the variables and all the differences. | |
+(4.17) | Formula | It is not zero | Something paired with itself is positive, just as $a^2>0$ when $a\ne0$. | |
+pf Lemma 4.7 | Proof | Two directions | If 1 is in $J$, a short calculation gives zero. If not, use it to differentiate the Vandermonde and see that something is left. | |
+Lemma 4.8 | Lemma | Zero unless $K$ comes no later than $J$ | And when $K=J$, the coefficient is $\pm f_J$. | So $\mathfrak D_J$ has a clear leading term. |
+(4.18) | Formula | The leading coefficient | It factors completely. | |
+pf Lemma 4.8 | Proof | Clear columns with row 1’s | Use each 1 at the bottom to clear the entries on its left. In the end only a small determinant is left, and its entries factor. | |
+~To see how this works in our example | Example | A 5 by 5 determinant | Follow the steps. The 5 by 5 determinant shrinks to 2 by 2. | |
+(4.19) | Formula | The general result | An $r$ by $r$ determinant whose entries are products of differences. | |
+§4.2 | Section | Three descriptions of one ideal | The colon ideal can be described by division, by equations, or by a set of points. | |
+(4.20) | Formula | The colon ideal again | What you must multiply $f_J$ by to land in $I_n$. | |
+Definition 4.9 | Definition | A space built from one polynomial | Begin with the Vandermonde, and take every derivative and Euler operator you can. | |
+Lemma 4.10 | Lemma | The polynomials belong | Each $p_{J,i}$ is in the colon ideal. | |
+(4.21) | Formula | First thing about $\theta_J$ | $q_{J,i}$ starts at $\theta_J$ and goes later. | |
+(4.22) | Formula | Second thing about $\theta_J$ | $\mathfrak D_J(\delta_n)$ ends at $\theta_J$ and goes earlier. | |
+(4.23) | Formula | It is harmonic | So the ideal must send it to zero. | |
+(4.24) | Formula | One gives zero on the other | An element of the ideal acting on a harmonic element. | |
+(4.25) | Formula | Only $\theta_J$ overlaps | One list goes later and the other goes earlier, so only one term is left. That term must be zero. | |
+pf Lemma 4.10 | Proof | They meet at a single place | The two expressions share only $\theta_J$. That one shared term gives the result. | |
+~is called $j$-resentful if | Definition | Resentful shuffles | Position $j$ is resentful if it holds the biggest number, or if someone later beats it by exactly 1. | The authors’ footnote tells it as a music competition. |
+(4.26) | Formula | Shuffles without resentment in $J$ | No position in $J$ may be resentful. | |
+Proposition 4.11 | Proposition | A neat count | Multiply the heights of the $J$-staircase. | We checked this by listing all shuffles up to $n=6$. | stairs
+(4.27) | Formula | Multiply the heights | For example $J=\{3,5,6\}$ with $n=7$ gives $1\cdot2\cdot2\cdot3\cdot3\cdot3\cdot4=432$. | | stairs
+(4.28) | Formula | Choices at each step | One choice is lost for each earlier position in $J$. | |
+pf Proposition 4.11 | Proof | Add one person at a time | Build the shuffle from left to right. At each step count the places that cause no resentment. | |
+~To explain, we recall the powerful theory of | Text | Orbit harmonics | Take a finite set of points. Turn the equations for those points into a graded ideal that still remembers how many points there were. | |
+(4.29) | Formula | Polynomials zero on the points | The ideal of a set of points. | |
+(4.30) | Formula | Keep only the top part | Take the highest-degree part of each polynomial. | |
+(4.31) | Formula | The size does not change | The new quotient has one dimension for each point. | |
+Theorem 4.12 | Theorem | Three descriptions agree | The colon ideal, the ideal made by the $p$’s and the ideal from the shuffles are the same. | The first two carry the main proof. |
+(4.32) | Formula | Its Hilbert series | Multiply the $q$-numbers of the staircase. | | stairs
+(4.33) | Formula | One is inside the other | This is Lemma 4.10. | |
+(4.34) | Formula | The top degrees match | Add the two degrees and get $\binom n2$. | |
+(4.35) | Formula | So they are equal | Lemma 2.3 turns “inside, with the right top degree” into “equal”. | |
+(4.36) | Formula | Colon means take points away | In geometry, dividing by $\mathcal J$ removes its points. | |
+(4.37) | Formula | A shifted version of $f_J$ | It is zero exactly at the resentful shuffles. | |
+(4.38) | Formula | The points that are left | All shuffles, minus the resentful ones. | |
+(4.39) | Formula | Equations for all shuffles | The symmetric polynomials take the same values as they do at $(1,2,\ldots,n)$. | |
+(4.40) | Formula | Points to ideals | The Nullstellensatz translates between sets of points and ideals. | |
+(4.41) | Formula | Take the top parts | This gives one direction. | |
+(4.42) | Formula | Equal sizes | The quotient has one dimension for each allowed shuffle. | |
+(4.43) | Formula | Squeezed | The same number is at both ends, so everything between is equal. | |
+pf Theorem 4.12 | Proof | Contain, then compare sizes | Show that one ideal lies inside another. Then show that they have the same size, so they must be equal. | |
+§5 | Section | The main theorems | Bring the upper and lower limits together. | | bell
+§5.1 | Section | Describe the harmonic space | One polynomial and its derivatives give everything. | |
+Theorem 5.1 | Theorem | The operator theorem | Every superharmonic element comes from the Vandermonde by Euler operators and derivatives. | Swanson and Wallach conjectured this. |
+(5.1) | Formula | The whole space | Add the pieces for every set $I$. | |
+(5.2) | Formula | The annihilator | All polynomials that send $f$ to zero. | |
+(5.3) | Formula | It is the colon ideal | Sending $f_J\odot\delta_n$ to zero is the same as landing in $I_n$ after multiplying by $f_J$. | |
+(5.4) | Formula | Suppose some mix gives zero | We want to show that this forces every coefficient to be zero. | |
+(5.5) | Formula | It gives zero on the whole space | That is the assumption. | |
+(5.6) | Formula | Test it on one operator | It must give zero on each $\mathfrak D_K(\delta_n)$. | |
+(5.7) | Formula | Choose the earliest set | $J_0$ is the earliest set with a coefficient that is not zero. | |
+(5.8) | Formula | Only one part is left | Every other set misses, because of the order. | |
+(5.9) | Formula | Now it is about ordinary polynomials | These are independent, so all the coefficients are zero. | |
+(5.10) | Formula | The squeeze | The same number is at both ends, so every $\le$ is an $=$. | |
+pf Theorem 5.1 | Proof | Not too big and not too small | Section 3 gives the upper limit. The operators give a lower limit of the same size. | |
+§5.2 | Section | The count | Now read off the exact size in each degree. | | bell
+Lemma 5.2 | Lemma | Independent for each $J$ means independent together | You can check one set $J$ at a time. | |
+(5.11) | Formula | Put the lists together | Attach $\theta_J$ to each list. | |
+(5.12) | Formula | Suppose a mix is zero | Assume there is a hidden relation. | |
+(5.13) | Formula | The same in harmonic form | It must give zero on the harmonic space. | |
+(5.14) | Formula | Test the earliest set | Use the operator for $J_0$. | |
+(5.15) | Formula | A contradiction | This relation is not allowed, so there is no hidden relation. | |
+pf Lemma 5.2 | Proof | The same trick again | Choose the earliest set and test it. | |
+Theorem 5.3 | Theorem | The conjecture is proved | The size of $SR_n$ in each degree is given by the formula with $q$-Stirling numbers. | At $q=z=1$ the sizes are 1, 3, 13, 75, and so on. This settles the counting part of OPAC-031. | bell
+(5.16) | Formula | The answer | $k$ is the number of groups. $[k]!_q$ ranks them and $\mathrm{Stir}_q(n,k)$ forms them. | | bell
+(5.17) | Formula | The list for one $J$ | Its degrees come from the staircase. | | stairs
+(5.18) | Formula | Squeezed between equal limits | At least the formula and at most the formula, so exactly the formula. | |
+pf Theorem 5.3 | Proof | Two limits meet | Lemma 5.2 gives “at least” and Proposition 3.7 gives “at most”. | |
+Theorem 5.4 | Theorem | A recipe for bases | Find a basis for each ordinary quotient, and put them together to get a basis for $SR_n$. | |
+(5.19) | Formula | Join the lists | One list for each $J$. | |
+(5.20) | Formula | A basis of real polynomials | Apply $\mathfrak D_J$ in a certain way to get actual harmonic elements. | |
+(5.21) | Formula | A map between two spaces | From all the ordinary quotients to the harmonic space. | |
+(5.22) | Formula | Its rule | Turn $h_J$ into an operator and use it twice. | |
+(5.23) | Formula | The rule makes sense | The ideal goes to zero, so the choice of $h_J$ does not matter. | |
+(5.24) | Formula | Only the last term matters | The $\theta_J$ picks out one coefficient. | |
+(5.25) | Formula | Harmonic polynomials again | This time for the colon ideal. | |
+(5.26) | Formula | Up to earlier terms | So the map reaches everything, one set at a time. | |
+pf Theorem 5.4 | Proof | Same size and reaches everything | A map between spaces of the same size that reaches everything is a perfect match. | |
+§5.3 | Section | An easy list of monomials | Is there a simple list like Artin’s? | | stairs
+(5.27) | Formula | Stay below the staircase | Each power must be less than the height at that place. | | stairs
+Conjecture 5.5 | Conjecture | The simple list works | A footnote says that this was proved while the paper was being reviewed. | | stairs
+(5.28) | Formula | The list for $SR_n$ | Attach $\theta_J$ to each one. | |
+Lemma 5.6 | Lemma | A practice case | A list of monomials works for ideals made from derivatives of $h$. | |
+(5.29) | Formula | The ideal | Some derivatives of $h_r$ and some of $h_{r+1}$. | |
+(5.30) | Formula | The list | Small limits on each power. | |
+(5.31) | Formula | Euler’s formula in disguise | Add the generators in the right way to get a multiple of $h_r$. | |
+(5.32) | Formula | So $h_r$ is in the ideal | Divide by the number $C$. | |
+(5.33) | Formula | Product rule | Split $h_{r+1}$ into the part with $x_p$ and the part without it. | |
+(5.34) | Formula | The size | One $q$-number for each generator. | |
+(5.35) | Formula | An exact sequence | A chain of maps in which each one picks up exactly where the last one stops. | |
+(5.36) | Formula | Set one variable to zero | This makes the problem smaller. | |
+(5.37) | Formula | What happens to most derivatives | They become the same derivative with fewer variables. | |
+(5.38) | Formula | What happens to the special one | Its degree goes down by one. | |
+(5.39) | Formula | The smaller ideal | It is the same kind of ideal with one variable fewer. | |
+(5.40) | Formula | A simpler sequence | Replace the last term by the smaller problem. | |
+(5.41) | Formula | Sizes add up | Left plus right equals the middle. | |
+(5.42) | Formula | The list for the smaller problem | Known by induction. | |
+(5.43) | Formula | Split the list | Monomials with an $x_p$ and monomials without. | |
+pf Lemma 5.6 | Proof | Split into two smaller problems | Handle the monomials that contain $x_p$ and those that do not. Both are smaller cases. | |
+Proposition 5.7 | Proposition | One case of the conjecture | It is true when $J$ is the last few positions. | |
+(5.44) | Formula | The equations in this case | Plain $h$’s first, and then derivatives. | |
+pf Proposition 5.7 | Proof | Limit each power | The first equations limit the first powers and Lemma 5.6 limits the rest. The count shows that nothing is wasted. | |
+(5.45) | Formula | A map that might help | Swap two neighbouring variables and multiply by their difference. | |
+§6 | Section | What comes next | How do shuffles act on $SR_n$? That question is still open here. | |
+(6.1) | Formula | A map that should be a perfect match | Both sides have the same size, but nobody has shown that it matches. | |
+(6.2) | Formula | Multiply across the middle | A Lefschetz element carries degree $i$ perfectly to degree $d-i$. | |
+Conjecture 6.1 | Conjecture | The hard Lefschetz property | The quotients should behave as if they came from smooth shapes. It was tested up to $n=7$. | |
+~One of the most aesthetically pleasing | Text | Other kinds of symmetry | Shuffles are only one group of symmetries. The same question makes sense for others. | |
+Theorem 6.2 | Theorem | Solomon’s theorem | The symmetric elements of superspace are built from the basic symmetric polynomials and their derivatives. | |
+(6.3) | Formula | The basis | Choose any set of the basic derivatives. | |
+(6.4) | Formula | A famous product | It counts symmetries by how much they leave still. | |
+(6.5) | Formula | The case of shuffles | It counts shuffles by their number of cycles. | |
+(6.6) | Formula | The type $F_4$ answer | The size in each degree for one special symmetry group. | There is a small misprint in the first bracket: “$9q^{22}4+q^{23}$” should be $9q^{22}+4q^{23}$. We added the numbers, and then they match (6.7). |
+(6.7) | Formula | Put $q=1$ | Add the coefficients in each bracket. | Two numbers, 1396 and 244, are each 4 more than expected. So the simple pattern fails here. |

@@ -33,6 +33,7 @@ EDITIONS = {
    heading='How large can a root polytope’s shadow be?', kicker='Geometry · Solved', title='A Classification-Free Proof of the Root-Polytope Projection Theorem',
    lead='Shine a light straight onto a flat slice through a very symmetric shape. The shadow can stick out past the smaller shape inside the slice, but never by a factor of two.',
    outcome='One proof covers every root system, with no list of cases.', visual=True),
+ 'opac-031': dict(by='Brendon Rhoades and Andrew Timothy Wilson', src='Forum of Mathematics, Pi 12 (2024), e16', abs='https://doi.org/10.1017/fmp.2024.14', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-031', keys=['bell','stairs','swap','matrix']),
  'opac-033': dict(by='Tucker J. Ervin and Blake Jackson', src='Algebraic Combinatorics 7 (2024), 853–860', abs='https://doi.org/10.5802/alco.352', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-033', keys=['quiver','peel','cycle']),
  'opac-034': dict(by='Tucker J. Ervin and Blake Jackson', src='Algebraic Combinatorics 7 (2024), 853–860', abs='https://doi.org/10.5802/alco.352', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-033', keys=['peel','quiver','cycle']),
  'opac-035': dict(by='Tucker J. Ervin and Blake Jackson', src='Algebraic Combinatorics 7 (2024), 853–860', abs='https://doi.org/10.5802/alco.352', lic='CC BY 4.0', url=BY+'by/4.0/', text='opac-033', keys=['quiver','peel','cycle']),
@@ -88,7 +89,7 @@ def build(slug, e):
     t = re.sub(r'(<script id="paper-data" type="application/json">).*?(</script>)', lambda k: k[1]+payload+k[2], t, flags=re.S)
     t = t.replace('· Reading guide</span>', '· Research paper, explained</span>').replace('id="start">Explore the guide<', 'id="start">Walk me through it<')
     t = re.sub(r'native\.js\?v=\w+', 'native.js?v=full4', t)
-    t = re.sub(r'study\.js\?v=\w+', 'study.js?v=26', t)
+    t = re.sub(r'study\.js\?v=\w+', 'study.js?v=27', t)
     t = re.sub(r'native\.css\?v=\w+', 'native.css?v=full4', t)
     page.write_text(t)
     print(slug, len(data['x']), 'notes', len(data.get('guide', {})), 'numbered notes')
