@@ -667,7 +667,6 @@ window.addEventListener('hashchange', function () { var id = location.hash.slice
   'other-02':{8:[4,1],7:[3,1],9:[4,1]},
   'other-05':{8:[4,0]},
   'other-10':{15:[7,1]},
-  'other-14':{12:[4,0]},
   'other-17':{8:[3,1]},
   'other-19':{9:[4,1]}
  };
@@ -735,7 +734,7 @@ window.addEventListener('hashchange', function () { var id = location.hash.slice
    pending.clear();full=false;
    const rooms=new Map(), changes=[];
    for(const box of boxes){
-    if(box.parentElement.closest('table,svg,.katex-html .base,.fw-equation'))continue;
+    if(box.parentElement.closest('table,svg,.katex-html .base,.fw-equation,.published .wide'))continue;
     let parent=box.parentElement;
     while(parent!==root && !parent.clientWidth)parent=parent.parentElement;
     if(!rooms.has(parent)){

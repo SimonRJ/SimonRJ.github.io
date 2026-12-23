@@ -13,7 +13,7 @@ Other problems · Extremal set theory
 | Original question | [arXiv 1309.3297](https://arxiv.org/pdf/1309.3297#page=2) |
 | External files | [github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29](https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29) |
 | Research source | [Improved Lower Bound for Frankl’s Union-Closed Sets Conjecture](https://doi.org/10.37236/12232) |
-| Explained paper | [Some element is always popular](https://simonrj.github.io/read/other-14.html) |
+| Explained paper | [The full Other-14 paper, explained](https://simonrj.github.io/read/other-14.html) |
 
 ## Status
 

@@ -251,8 +251,6 @@ class Reader:
             if not re.search(r"\(\s*'"+re.escape(name)+"'", viz): self.bad('no picture called '+name)
         payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
         src, pdf, link = m['source'], m.get('pdf', m['source']), 'target="_blank" rel="noopener"'
-        # A page in read/ that shows the paper itself, unchanged, where its licence allows that.
-        published = f'\n  <a href="{m["published"]}">Published paper, word for word</a>' if m.get('published') else ''
         head = ''.join(f'<link rel="stylesheet" href="{asset(c)}">\n' for c in ('katex/katex.min.css', 'reader.css', 'formula.css', 'visual-guide.css', 'papers/native.css', 'papers/written.css'))
         # The shared activities, at the version that add_pictures.py uses.
         v = re.search(r"^V = '(\w+)'", (ROOT/'research/tools/add_pictures.py').read_text(encoding='utf-8'), re.M)[1]
@@ -284,7 +282,7 @@ class Reader:
   <button disabled class="btn" id="labels" aria-pressed="false">Show the parts</button>
   <button disabled class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
   <select disabled aria-label="Jump to illustration" class="btn" id="figures"><option value="">Illustrations</option></select>
-  <a {link} href="{src}">Read the paper ↗</a>{published}
+  <a {link} href="{src}">Read the paper ↗</a>
  </div>
  <nav class="roadmap" aria-label="How the explanation is built" id="roadmap"></nav>
  <div class="progress" aria-live="polite"><span class="bar"><i id="pbar"></i></span><span id="ptext">0 of 0 parts explored</span></div>

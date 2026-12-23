@@ -1,0 +1,172 @@
+# Notes beside the published Other-14 paper. research/tools/published_reader.py builds the page.
+# The paper itself is assets/papers/other-14-text.html. Its licence (CC BY-ND 4.0) allows no changes, so never edit that file.
+# place | kind | heading | explanation | why it is here | picture
+# A place is an id in the paper, bN for the Nth block, or  name = first..last  for a group of blocks.
+# ~ first words | heading | explanation | why | picture     gives one sentence its own note.
+front | Paper | Some element is always popular | Take a collection of sets in which joining any two gives another set of the collection. Must one element lie in at least half of the sets? Nobody knows. This paper proves that one lies in at least 38 percent of them, with coin flips, information and the golden ratio. Tap any sentence, formula or box for a plain explanation. | The words in the frame are the authors’. The notes, pictures and activities are ours. |
+title | Title | The title, word by word | A <b>lower bound</b> is a number that the truth cannot be below. <b>Improved</b> means that it is bigger than the bound known before. Before this work the best proven share was 1 percent. | |
+authors | Authors | The people who found it | Ryan Alweiss, Brice Huang and Mark Sellke. The small letters lead to the universities where they worked. |
+dates | Dates | From sending in to printing | Other mathematicians checked the paper for almost a year before the journal accepted it. This checking is called peer review. The second line is the licence that lets us show the paper here, unchanged. |
+abstract | Abstract | The whole paper in three sentences | Read it first for the main claim. Everything in it is explained again below. |
+b5 | Abstract | What is proved | “Union-closed” means that joining two sets of the family gives a set of the family. The paper shows that some element is then in at least 38 percent of the sets. | Frankl asked for 50 percent in 1979. That is still open. | family
+~ One case | A little help from a computer | One inequality with a single unknown $x$ is checked by calculating many values. The rest is proved by hand. |
+b6 | Codes | A shelf number for mathematics | 05D05 stands for “extremal set theory”: how large or small can a family of sets be if it obeys a rule? The published paper prints this line twice, so we show it twice. |
+
+S1 = S1..b25 | Section | Introduction | The section turns a question about sets into a question about one function $F$ of chances. Then it states all the results. |
+b8 | Text | A lottery over chances | A <b>probability measure</b> $\mu$ on $[0,1]$ is a rule for picking a random number between 0 and 1. Its <b>expectation</b> is the average pick. $\mathcal M_\phi$ collects all rules with average $\phi$. | Think of $x$ as the chance that an element is <em>missing</em> from a random set. |
+eq1 | Formula | Surprise after joining, minus surprise before | Pick $x$ and $y$ separately by the same rule. $xy$ is the chance that an element is missing from <em>both</em> sets, so it is missing from their union. $F$ compares the surprise of the union with the surprise of one set. | If $F$ is never negative, joining two sets never loses surprise. | coin
+b10 | Text | Entropy | $H(x)$ measures how surprising a coin is that shows heads with chance $x$. A sure result has surprise 0. A fair coin has the most, $\log2\approx0.693$. | Claude Shannon invented this measure in 1948 for telephone lines. Every phone and every ZIP file uses it, and electrical engineers learn it at university. | coin
+~ Note that | A smallest value exists | “Continuous” and “compact” together promise that $F$ really reaches its lowest value. Without that promise, the values could creep down for ever and never arrive. |
+~ In this note | What comes next | Four statements follow. The rest of the paper proves them. |
+T1 | Theorem | Two numbers are enough | A rule may use thousands of different numbers. This theorem says that the lowest $F$ is reached by a rule with at most two. If it needs two, one of them is 0. | It shrinks a huge search to one unknown number. |
+def = b12..b13 | Definition | The numbers that pass the test | Test a number $\phi$ like this: for each $x$ from $\phi$ to 1, is $\phi H(x^2)$ at least $xH(x)$? $S$ collects the numbers that pass, and $\phi^*$ is the smallest one. | Try $m=0.55$ in the picture: the curve dips below zero, so 0.55 fails. | threshold
+b14 | Text | Why there is a smallest one | A larger $\phi$ makes the left side bigger and leaves fewer $x$ to test. So once a number passes, all larger ones pass too. |
+~ As in the recent | Back to sets | The passage from numbers to sets is due to Justin Gilmer. Section 4 recalls it. |
+fn-a | Address | Ryan Alweiss | Where the author worked, and an email address. |
+fn-b | Address | Brice Huang | A department of electrical engineering and computer science. Entropy is at home there. |
+fn-c | Address | Mark Sellke | A department of statistics, the science of chance and data. |
+T2 | Theorem | The main result about sets | In every union-closed family some element is in at least a share $1-\phi^*$ of the sets. The number $n$ counts the elements, and $2^{[n]}$ is the collection of all their subsets. | The family that holds only the empty set must be left out: it has no element at all. | family
+b19 | Text | The golden number | $\varphi\approx0.618$ is the number with $\varphi^2=1-\varphi$. Careful: the paper uses two versions of the Greek letter phi. $\varphi$ is this fixed number, and $\phi$ is a variable average. |
+~ In the Appendix | A computer checks some numbers | The computer only needs to be right to three decimal places. |
+~ We require | How safe is that? | Interval arithmetic keeps a lower and an upper value for each number, so rounding can never hide a mistake. Engineers use it where safety matters. |
+T3 | Claim | The golden inequality | From the golden number up to 1, $\varphi H(x^2)$ is never below $xH(x)$. They are equal only at the two ends. | It is a close call: the gap is never larger than about 0.009. | golden
+b21 | Text | What the claim is worth | It says exactly how large $\phi^*$ is. |
+~ Then, Theorem | The 38 percent | $1-\varphi=0.38197\ldots$, so some element is in at least 38.19 percent of the sets. |
+~ This is a natural | The method cannot see further | Take all sets with about 38.2 percent of the elements and all with 61.8 percent. There are equally many of both, and joining two small ones usually gives a big one. Entropy notices no gain. | Knowing the limit of a tool is as useful as the tool itself. | sizes
+~ Interestingly | An old friend | Ravi Boppana met the same inequality in the 1980s, when he studied circuits made of simple switches. |
+T4 | Claim | The smallest number that passes is golden | One half is easy (Lemma 8). The other half is Claim 3. |
+b23 | Context | A question that is easy to ask | Many people have worked on Frankl’s question. The numbers in brackets point to the list of references. |
+~ The recent breakthrough | Gilmer’s surprise | In November 2022 Justin Gilmer proved the first fixed percentage, 1 percent. He was working in industry at the time. | A new idea can come from anywhere. |
+b24 | Context | Four teams, one number | Within days, four groups reached the same 38 percent with Gilmer’s idea. |
+~ [<a class="cite" href="#r12">12</a>] also outlined | A tiny step further | Sawin suggested to pick the second set not quite independently of the first. The gain is less than a tenth of a percent, but it shows that $1-\varphi$ is not the end. |
+~ Moreover | A shortcut that is closed | One of Gilmer’s own guesses would have given the full 50 percent. It turned out to be false. Frankl’s question itself is not affected. |
+b25 | Thanks | Thanks and money | The authors thank colleagues and the referee, and name the grants that paid for the work. |
+
+S2 = S2..b52 | Section | From many numbers to two | A random rule may use very many numbers. This section shows that the lowest $F$ needs at most two of them. |
+T5 = T5..eq2 | Lemma | $F$ is a hill, not a valley | Mix two rules with the same average. $F$ of the mixture is at least the mixture of the two values. This is called <b>concave</b>. | On a hill the lowest point of any path is at one of its ends. That is how numbers will be removed. |
+P5 = b29..b45 | Proof | Bend the formula until squares appear | The proof rewrites $F$ in three moves: use the running total $\gamma$, throw away the straight parts, and show that the rest is a sum of squares with a minus sign. |
+b29b = b29..b30 | Proof | The running total | $\gamma(x)$ is the chance that the pick is at most $x$. It climbs from left to right and ends at 1. The average pick is 1 minus the area under it. |
+eq3 = b31..eq3 | Proof | A fixed area | All rules in $\mathcal M_\phi$ have the same area under $\gamma$. This will be used in a moment. | It is the only place where “same average” matters. |
+b33b = b33..b34 | Proof | Integration by parts | This trick moves the slope from one factor to the other. The middle term vanishes, because $H(0)=H(1)=0$. |
+b35b = b35..b36 | Proof | The same trick twice | First hold $x$ still and treat $y$. Then treat $x$. The last three lines put the pieces together. | Tap the formula to go through it piece by piece. |
+b37b = b37..b38 | Proof | $F$ in the new language | One single integral and one double integral. Only the double one can bend. |
+b39 | Proof | Throw away the straight parts | “Linear” means that a formula changes along a straight line. Straight parts never spoil a hill. |
+b40 | Formula | Why $\log x$ is straight | The integral over $y$ is the fixed area $1-\phi$. So only one $\gamma$ is left. |
+b41b = b41..b42 | Proof | What is left | This part has a minus sign in $F$. So it must be a valley (convex) for $F$ to be a hill. |
+b43 | Proof | A sum with only plus signs | $\frac1{1-t}=1+t+t^2+\cdots$ and $\log\frac1{1-t}=t+\frac{t^2}2+\frac{t^3}3+\cdots$. Put $t=xy$. | It is enough to look at one power at a time. |
+b44 | Formula | A perfect square | $x^k$ and $y^k$ separate, and both integrals are the same number. | |
+b45 | Proof | Squares are valleys | The square of a straight function is a parabola that opens upwards. Add up many valleys and you get a valley. |
+~ (Note that | Small print | The integrals stay finite, so the infinite sum may be split into its terms. |
+T6 | Lemma | At most two numbers | $\operatorname{arg\,min}$ means “the places where the lowest value is reached”. One of them is a rule with only one or two numbers. | |
+P6 = b47..b52 | Proof | Remove one number at a time | There is a short proof with a big theorem and a longer one with bare hands. |
+b47 | Proof | The short proof | The Krein-Milman theorem says that a solid shape without dents is built from its corners. Here the corners are the rules with one or two numbers. A hill has its lowest point at a corner. |
+b48 | Proof | The proof by hand | Start with the best rule. Replace it by one with finitely many numbers that is almost as good. $\varepsilon$ is the small loss. |
+b49 | Formula | Weights as steps | The number $a_i$ is picked with chance $b_i-b_{i-1}$. The $b$’s climb from 0 to 1 like stairs. |
+b50 | Proof | Aim for two | Suppose three or more numbers are needed. We now show how to lose one. |
+b51 | Formula | A seesaw with three weights | Take weight from the middle number and give it to the outer two, or the other way round. The factors are chosen so that the total and the average stay the same. | Check with 1, 2 and 4: $1\cdot2-2\cdot3+4\cdot1=0$. | squeeze
+b52 | Proof | Slide until one is gone | We can slide until some weight reaches 0. By Lemma 5 one of the two ends is no worse than the start. | | squeeze
+~ Iterating | Again and again | Repeat until only two numbers are left. |
+~ Taking a subsequential | Let the small loss go to 0 | Rules with two numbers can only move towards rules with at most two numbers. The limit is as good as the best rule. |
+
+S3 = S3..b73 | Section | One of the two is zero | Two numbers and one weight are still too many unknowns. This section shows that one of the numbers must be 0. |
+T7 | Lemma | Two positive numbers are never best | If the rule uses two different numbers and none of them is 0, then $F$ can still be made smaller. |
+P7 = b55..b73 | Proof | A curve that would have to bend up, down, up | Suppose such a rule were the best. Then a certain curve would have to bend in a way that a parabola cannot. | | touch
+b55 | Proof | Suppose it were the best | $p\delta_x+(1-p)\delta_y$ means: pick $x$ with chance $p$ and $y$ otherwise. The rule could now try a third number $z$. |
+b56b = b56..b57 | Proof | Try a third number | Give $z$ the tiny chance $t$, and take it from $x$ and $y$ so that the average stays the same. |
+b58 | Formula | It cannot get smaller | If the old rule was the best, the change of $F$ is never negative. Divided by $t$, this is a slope. |
+eq4 = b59..eq4 | Proof | A curve above a line | $qf(x)+(1-q)f(y)$ is the height at $z$ of the straight line through two points of the curve $f$. So the curve is never below the line. | | touch
+b61b = b61..b62 | Definition | The curve $f$ | The factor 2 appears because the new number can be the first or the second pick in $H(xy)$. |
+b63 | Proof | Like a rope pressed to the ground | The curve stays above the line and touches it at $y$ and at $x$. | | touch
+ia | Proof | Same slope as the line | At a touching point the curve runs along the line. |
+b65 | Proof | It bends upwards there | $f''$ is the bend of the curve. Above a line, touching it, a curve can only bend up. |
+b66b = b66..b67 | Proof | And downwards in between | Between the two touching points the curve rises and comes back. Somewhere it must bend down. |
+b68b = b68..b69 | Proof | Compute the bend | Differentiate twice. The logarithms turn into fractions. |
+b70b = b70..b71 | Proof | A parabola in disguise | Multiply by the denominators. They are positive, so the sign stays the same. The result $g$ is a parabola that opens downwards. | | touch
+b72 | Proof | Contradiction | Between two places where it is not negative, a parabola that opens downwards is positive. So it cannot do “up, down, up”. | | touch
+b73 | Proof | What if one number is 1? | At the edge the bend may be infinite. |
+~ However in this case | The edge is harmless | At $z=1$ the factor $1-z$ makes $g$ equal to 0. The same picture works. |
+~ (Note that | Small print | The bend at 1 is never used. |
+
+S4 = S4..b87 | Section | Put the pieces together | Now all the reductions are combined, first for numbers and then for sets. |
+b75 | Proof | Two lemmas, one theorem | Lemma 6: two numbers are enough. Lemma 7: one of them is 0. |
+T8 | Lemma | Nothing below the golden number passes | This is the easy half of Claim 4. |
+b77 | Proof | One test is enough to fail | $\varphi^2=1-\varphi$, and heads and tails are equally surprising. So $H(\varphi^2)=H(\varphi)$. Test a smaller $\phi$ at $x=\varphi$: it fails. | | threshold
+T9 | Corollary | Joining never loses surprise | If the average is large enough, $F$ is never negative. |
+P9 = b79..b80 | Proof | Only one unknown left | The best rule picks $x$ with chance $\phi/x$ and 0 otherwise. The chance must be $\phi/x$ to make the average $\phi$. |
+b80 | Formula | The test appears again | Both picks must be $x$, which has chance $\phi^2/x^2$. Take out the common factor. The bracket is the test from the introduction. | | threshold
+b81 | Text | From numbers back to sets | Here the paper uses Gilmer’s argument. The picture shows its first step. | | union
+~ We recall | Gilmer’s idea | Pick two sets from the family at random and join them. The result is in the family again, but not all results are equally likely. A fair choice is the most surprising one, so the union is <em>less</em> surprising than one random set. | | union
+~ On the other hand | The clash | Suppose every element were in less than 38 percent of the sets. Reveal the elements one at a time. Corollary 10 says that each step is at least as surprising for the union. So the union is <em>not</em> less surprising. Both cannot be true. | This is the whole theorem in two sentences. | union
+T10 = T10..b83 | Corollary | The same fact for chances of being present | $p_c$ is the chance that an element is in the set, given what we already know, $c$. The expression $p_c+p_{c'}-p_cp_{c'}$ is the chance that it is in at least one of two sets. | 10 percent becomes 19 percent. Rare things become less rare, and more surprising. | coin
+P10 = b84..b85 | Proof | Swap “present” for “missing” | Put $x=1-p_c$, the chance of being missing. |
+b84 | Proof | Averages turn round | If the average chance of being present is at most $1-\phi^*$, the average chance of being missing is at least $\phi^*$. The paper prints $\phi>\phi^*$ here. Equality is possible too, and Corollary 9 covers it. |
+b85 | Formula | It is $F$ again | $1-(p_c+p_{c'}-p_cp_{c'})=(1-p_c)(1-p_{c'})=xy$, and $H$ is the same for a chance and for 1 minus that chance. |
+P4 = b86..b87 | Proof | Two halves make an equality | Not above $\varphi$ by Claim 3, not below $\varphi$ by Lemma 8. So $\phi^*=\varphi$. | Only Claim 3 is still open. The appendix proves it. |
+
+SR = refs..r15 | References | Where the facts come from | The list of works that the paper uses. The references with a link lead to arXiv, an open library of research papers. |
+r1 | Reference | A team project in public | Polymath projects let anyone join in online. The eleventh was about Frankl’s question, in 2016. |
+r2 | Reference | Large families | Frankl’s claim is true for families that contain very many of all possible sets. |
+r3 | Reference | Boppana’s switches | An earlier place where the golden inequality turns up, in a problem about electronic circuits. | |
+r4 | Reference | A survey | The best place to read the history of the question up to 2015. |
+r5 | Reference | Slightly better | Works out how much Sawin’s idea can gain. |
+r6 | Reference | A second proof | One of the groups that reached 38 percent at the same time. |
+r7 | Reference | A counterexample | Shows that one of Gilmer’s guesses is false. |
+r8 | Reference | The paper that started it | Gilmer’s first fixed percentage, by comparing surprises. | |
+r9 | Reference | Two earlier results | Another study of large families. |
+r10 | Reference | An older bound | Before Gilmer, all bounds became weaker as the family grew. |
+r11 | Reference | A fourth proof | Again the same number, 38 percent. |
+r12 | Reference | A proof and a plan | Sawin also saw how to get a little further. |
+r13 | Reference | Corners of a shape | The source for the short proof of Lemma 6. |
+r14 | Reference | An older study | Published in 1999, long before the entropy idea. |
+r15 | Reference | Slightly better, too | Uses Lemma 5 of this paper. |
+
+SA = SA..b160 | Appendix | The golden inequality, checked | One function $G$ must stay above zero from the golden number to 1. The interval is cut into three pieces, and each piece gets its own argument. | | golden
+b106 | Text | A clear label for computer results | In this appendix the word “Claim” warns you: this step uses numbers from a computer. Lemmas and propositions do not. |
+~ The only computations | Only two tables | We recalculated all entries of both tables, 35 and 97 rows. They agree up to rounding. |
+Gdef = b107..b108 | Definition | The gap | $G$ is the left side of Claim 3 minus the right side. A picture shows that it is never negative, but a picture is not a proof: a tiny dip could hide between two pixels. | | golden
+b109 | Formula | The goal | Above or on zero, all the way from $\varphi$ to 1. | |
+b110 | Text | Three pieces | $G$ is 0 at both ends, so these need special care. The middle can be checked with a table. |
+fig1 | Figure | The curve of the authors | It starts at 0 at the golden number, climbs to about 0.009 near $x=0.94$ and falls back to 0 at 1. | Compare it with our moving version. | golden
+SA1 = SA1..tab1 | Section | Near the golden number | Here $G$ starts at 0, and its slope is 0 too. If the curve only bends upwards, it can never go below zero. |
+b113b = b113..b114 | Formula | The slope of $G$ | The first line uses the product rule and the chain rule. Then equal logarithms are collected. |
+b115b = b115..b116 | Formula | Flat at the start | All logarithms turn into multiples of $\log\varphi$. The factor $1-\varphi-\varphi^2$ is exactly 0. | The golden number again: it makes the curve <em>touch</em> zero and not cross it. |
+T11 | Claim | The first piece is safe | From $\varphi\approx0.618$ to $0.77$. |
+P11 = b118..b128 | Proof | Show that the curve bends upwards | The bend is measured by $L(x)$. A table gives $L$ at 35 places, and a speed limit covers the gaps between them. |
+b118 | Proof | Value 0, slope 0, bend upwards | Then the curve can only climb. $1-x^2$ is positive, so $L$ has the same sign as the bend $G''$. |
+b119 | Formula | The bend without its denominator | This is the function in Table 1. Move the slider to calculate it yourself. | | tableone
+b120 | Proof | A speed limit | The <b>Lipschitz constant</b> says how fast a function can change at most. With a speed limit, a few measurements control everything in between. | Radar and other control systems use the same idea: between two measurements a plane cannot jump. |
+eq5 | Formula | The first term, and a small slip | We get $2/x$ where the paper prints $\lvert2x^3\rvert$, because the slope of $\log(x^{-2}-1)$ is $-\frac{2}{x(1-x^2)}$. Then this term can change at a speed of up to 4.8, not 3. | It does no harm. With the larger bound 5.6 for this term the total is 18.1, and $18.1/400\approx0.045$ is still well below 0.09, the smallest value in the table. |
+b122 | Proof | Two handy bounds | $\log2=0.693\ldots$ and $\varphi=0.618\ldots$, while $5/8=0.625$. |
+b123 | Formula | The second term | The slope of $x^2\log x$ is $2x\log x+x$, by the product rule. |
+b124 | Proof | Between $-1$ and 0 | $\log x$ is negative for $x\lt1$ and reaches $-1$ only at $x=0.368$. |
+b125 | Formula | The third term | $\frac{x^2-1}{1-x}$ is just $-(x+1)$. The rest is rounded up generously. |
+b126 | Proof | Two easy terms, then add | Speeds add up at most. |
+b127 | Formula | Total speed limit | $1.6+6.4+1+3+3.5=15.5$. With the corrected first term it is $18.1$. The true top speed on this piece is only about 0.62. |
+b128 | Proof | Close the gaps | Each $x$ is at most $\frac1{400}$ away from a table place. On such a short way $L$ can change by at most $15.5/400\lt0.04$. | | tableone
+~ In Table | Read the table | All 35 values are above 0.09, more than twice what is needed. | | tableone
+tab1 | Table | Thirty-five places | Read it column by column. The smallest value is 0.0925, at $x=0.770$. We recalculated every entry. | Move the slider and compare. | tableone
+SA2 = SA2..b145 | Section | The middle piece | Here the gap is big enough to compare two falling curves step by step. | | stairs
+b131b = b131..b132 | Definition | Two curves | $g_1$ must stay above $g_2$. | | stairs
+b133 | Text | The upper curve falls | $x^2$ is above $\frac12$ here. From $\frac12$ on, $H$ goes down. |
+T12 | Lemma | The lower curve falls too | From $5/7\approx0.714$ up to 1. |
+P12 = b135..b142 | Proof | One test place decides | If the slope is not positive at $5/7$, it is not positive anywhere after that. |
+b135b = b135..b136 | Proof | The slope of $g_2$ | The product rule again, sorted so that both logarithms are positive. |
+eq6 = b137..eq6 | Proof | Rewrite the question | Divide by $2x$ and move one term to the other side. |
+b139 | Proof | One side climbs, one side falls | If the climbing side is ahead at the start, it stays ahead. |
+b140b = b140..b141 | Proof | Put in $x=5/7$ | $1-\frac{1}{2x}=\frac3{10}$, $\frac1{1-x}=\frac72$ and $\frac1x=\frac75$. |
+b142 | Proof | Without a calculator | $(7/5)^3=2.744$ is at most $2.8$. And $7/5=1.4$ is at most $(5/4)^3=1.953$, so $(7/5)^{1/3}\leq5/4$. Multiply: $2.8\cdot1.25=3.5$. |
+T13 | Claim | The middle piece is safe | From $0.76$ to $0.98$. |
+P13 = b144..b145 | Proof | A staircase between two curves | Compare the <em>end</em> of a step on the upper curve with the <em>start</em> of the step on the lower curve. | | stairs
+b144 | Proof | Ninety-seven places | The steps are chosen so that the upper curve at the next place is still above the lower curve at this place. | | stairs
+b145 | Formula | Why the whole step is safe | Both curves fall. So on the step the lower one is at most its first value, and the upper one is at least its last value. | |
+SA3 = SA3..b159 | Section | Close to 1 | Near 1 the gap closes again. A table cannot help there, so the authors calculate with $\varepsilon=1-x$. |
+T14 | Proposition | The last piece is safe | From $0.98$ to 1. It is a proposition and not a claim: no computer is needed. |
+P14 = b148..b159 | Proof | Zoom in on the corner | Replace each side by a simpler one, then compare. |
+b148b = b148..b149 | Proof | Simple bounds for small chances | For small $\varepsilon$ the surprise $H(\varepsilon)$ is about $\varepsilon(\log\frac1\varepsilon+1)$. |
+b150b = b150..b151 | Proof | Both sides near 1 | $x^2=1-(2\varepsilon-\varepsilon^2)$. So $g_1$ sees a small chance that is almost twice as large. |
+tab2 | Table | The staircase in numbers | Three columns belong together: $x$, $g_1(x)$ and $g_2(x)$. Compare $g_1$ in one row with $g_2$ in the row before. In the journal this table also stands inside the proof of Proposition 14, but it belongs to Claim 13. | We recalculated all 97 rows. | stairs
+b153b = b153..b154 | Proof | Remove the common factor | Everything is a multiple of $\varepsilon$. After dividing, the logarithm stands on the left. |
+b155b = b155..b156 | Proof | Replace both sides by plain numbers | The right side is at most $2\varphi\log2\approx0.857$. The left side is at least $(\sqrt5-2)\log50\approx0.924$, because $\frac1\varepsilon$ is at least 50. |
+b157b = b157..b158 | Proof | Compare without a calculator | $2^5\cdot1.5=48$ is less than 50, and $\log_2 1.5$ is more than $\frac12$. On the other side, $3+\sqrt5\approx5.24$. |
+b159 | Proof | Equality only at 1 | For $\varepsilon>0$ the left side is really larger. At $\varepsilon=0$, that is $x=1$, both entropies are 0. |
+b160 | Proof | All three pieces fit | They cover everything from $\varphi$ to 1, so Claim 3 holds, and with it the 38 percent. | There is also a proof without any computer: count how often $G$ and its slopes can be zero. The picture shows it. We added it, and it is not in the paper. | zeros

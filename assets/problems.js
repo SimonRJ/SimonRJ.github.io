@@ -8494,17 +8494,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Some element is always popular",
-"meta": "Why joining two random sets forces a popular element · Our own full explanation with 8 pictures and activities",
+"title": "The full Other-14 paper, explained",
+"meta": "The published paper word for word. Every passage and formula opens a plain explanation, with 13 interactive pictures and activities",
 "href": "read/other-14.html",
 "state": "available",
 "badge": "Interactive",
-"also": [
-{
-"title": "Published paper, word for word",
-"href": "read/other-14-paper.html"
-}
-],
 "kind": "explained"
 }
 ],

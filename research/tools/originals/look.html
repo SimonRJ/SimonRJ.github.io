@@ -2,7 +2,7 @@
 <style>body{margin:0;font:12px system-ui}#row{display:flex;gap:6px}iframe{border:0;outline:1px solid #999;flex:none}pre{margin:4px;white-space:pre-wrap}</style>
 <!-- ?r=stanley-06&w=390&at=0,3,6,9 shows the page at that width, scrolled to each picture (0 is the top; h2 means section 2; p12 opens part 12).
      ?r=stanley-06&pics=1&frame=2 shows every picture at once.
-     ?r=stanley-06&test=1 opens every part and reports faults. Add &f=PDF address for the wording check. All three can go together. Serve from the repository root. -->
+     ?r=stanley-06&test=1 opens every part, moves its sliders and reports faults. Add &f=PDF address for the wording check. All three can go together. Serve from the repository root. -->
 <pre id="o">Working</pre><div id="row" aria-hidden="true"></div>
 <script>
 (async()=>{
@@ -21,8 +21,8 @@ if(q.get('test'))for(const slug of q.get('r').split(',')){
  for(const w of [360,1300]){
   const {f,d,errors,win}=await open(slug,w,800);
   const P=win.PAPER,regions=[...d.querySelectorAll('#paper [data-r]')];
-  for(const b of d.querySelectorAll('.oviz')){b.scrollIntoView({behavior:'instant'});for(let i=0;i<20&&!b.children.length;i++)await wait(50)}
-  for(const b of d.querySelectorAll('.oviz')){if(!b.children.length)bad.push(w+' empty picture '+b.dataset.viz);if(b.scrollWidth>b.clientWidth+2)bad.push(w+' picture too wide '+b.dataset.viz)}
+  for(const b of d.querySelectorAll('.oviz,.extras .pic-box')){b.scrollIntoView({behavior:'instant'});for(let i=0;i<20&&!b.children.length;i++)await wait(50)}
+  for(const b of d.querySelectorAll('.oviz,.extras .pic-box')){if(!b.children.length)bad.push(w+' empty picture '+(b.dataset.viz||b.parentElement.textContent.slice(0,40)));if(b.scrollWidth>b.clientWidth+2)bad.push(w+' picture too wide '+(b.dataset.viz||b.parentElement.textContent.slice(0,40)))}
   if(d.documentElement.scrollWidth>w+1)bad.push(w+' page scrolls sideways: '+[...d.querySelectorAll('#paper *')].filter(n=>n.getBoundingClientRect().right>w+1&&!n.closest('.otable,svg')).slice(0,3).map(n=>n.className+':'+n.textContent.slice(0,50)).join(' / '));
   for(const n of d.querySelectorAll('#paper .odisplay .katex-html')){const box=n.closest('.odisplay').getBoundingClientRect(),r=Math.max(...[...n.querySelectorAll('.base')].map(b=>b.getBoundingClientRect().right));if(r>box.right+4)bad.push(w+' long formula by '+Math.round(r-box.right)+': '+n.closest('[data-tex]').dataset.tex.slice(0,60))}
   if(d.querySelector('.katex-error,.tex-source'))bad.push(w+' formula not drawn');
@@ -33,10 +33,11 @@ if(q.get('test'))for(const slug of q.get('r').split(',')){
    const say=panel.querySelector('.p-say'),plain=panel.cloneNode(true);plain.querySelectorAll('.katex,.fw,script').forEach(n=>n.remove());
    if(!say||!say.textContent.trim())bad.push('empty note '+r.dataset.r);
    if(/\$|\\[a-z]/.test(plain.textContent))bad.push('raw TeX in note '+r.dataset.r+': '+plain.textContent.match(/.{0,30}(\$|\\[a-z]).{0,30}/)?.[0]);
+   for(const s of panel.querySelectorAll('.viz input[type=range]'))for(const v of [s.min,s.max]){s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));const t=panel.querySelector('.viz output');if(!t||!t.textContent||/NaN|undefined/.test(t.textContent))bad.push('picture stops at '+r.dataset.r)}
    if(panel.querySelector('.katex-error'))bad.push('formula error in note '+r.dataset.r);
   }
   errors.forEach(e=>bad.push(w+' script: '+e));
-  if(w===1300)said.push(slug+': '+regions.length+' parts opened, '+d.querySelectorAll('.oviz').length+' pictures in the text');
+  if(w===1300)said.push(slug+': '+regions.length+' parts opened, '+d.querySelectorAll('.oviz,.extras .pic-box').length+' pictures in the text');
   f.remove();
  }
  said.push(...new Set(bad.map(b=>'  '+b)));
@@ -47,7 +48,7 @@ if(q.get('f')){
 }
 if(q.get('pics')){
  // Every picture on one screen. frame=k sets the film frames.
- const {d}=await open(q.get('r').split(',')[0],1580,880),all=[...d.querySelectorAll('.oviz')];
+ const {d}=await open(q.get('r').split(',')[0],1580,880),all=[...d.querySelectorAll('.oviz,.extras .pic-box')];
  for(const b of all){b.scrollIntoView({behavior:'instant'});for(let i=0;i<20&&!b.children.length;i++)await wait(50)}
  const box=d.createElement('div');box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;padding:4px';
  const from=+(q.get('from')||0);
