@@ -1,89 +1,62 @@
-(() => {
+// Pictures for the Other-17 explanation.
+(()=>{
 'use strict';
-const wheel = (n,x=160,y=86,r=64) => Array.from({length:n},(_,j)=>[x+r*Math.sin(j*2*Math.PI/n), y-r*Math.cos(j*2*Math.PI/n)]);
-const pairs = n => Array.from({length:n},(_,i)=>Array.from({length:i},(_,j)=>[j,i])).flat();
-window.paperScenes={
-  neighbours:{title:'The view from v',last:3,draw(i,g){
-    const p=wheel(8,160,92,75);
-    for(const [j,k] of pairs(8)){
-      const same=(k<4)===(j<4), edge=(j+k)%3===0||k-j===1;
-      if(i===0 || same && (i===2&&k<4 || i===3&&j>=4))g.line(...p[j],...p[k],edge?'red':'#3f6c9e',i===0?1:2,!edge);
-    }
-    p.forEach((pos,j)=>{
-      if(i<2)g.line(160,92,...pos,j<4?'red':'#3f6c9e',2.5,j>=4);
-      g.circle(...pos,6,j<4?'red':'#3f6c9e');
-    });
-    g.circle(160,92,12,'ink');g.text(160,92,'v','white',14);
-    return ['A small illustration. Solid red pairs are edges, dashed blue pairs are absent.','Group the other eight vertices by the colour of their link to v.','Look inside the red group. Four mutually red neighbours would give a red five with v.','Now inside the blue group. One solid red pair suffices to stop these four making a blue five with v.'][i];
-  }},
-  degrees:{title:'Split the other vertices',last:5,draw(i,g){
-    const n=i===0?50:i===1?49:46, d=i<2?24:19+i, q=n-1-d;
-    g.text(160,27,'Order '+n+'  ·  centre excluded','ink',16);
-    g.rect(13,61,d*6,36,'red');g.rect(13+d*6,61,q*6,36,'#3f6c9e');
-    g.text(13+3*d,79,d+' neighbours','white',13);g.text(13+6*d+3*q,79,q+' others','white',13);
-    g.text(160,125,'Maximum on either side   24','muted');
-    g.text(160,154,q>24?'Impossible':'Degree correction   '+d*(2*d-n)/2,'ink',15);
-    return i===0?'Even filling the red side to 24 leaves 25 on the blue side.':i===1?'At order 49 both sides have to be full.':'At 46 vertices the two counts sum to 45. Put d = '+d+' into d(d − 23).';
-  }},
-  triples:{title:'A single triple in (1.2)',last:3,draw(i,g){
-    const p=[[160,22],[66,122],[254,122]], e=pairs(3);
-    e.forEach(([j,k],a)=>g.line(...p[j],...p[k],a<i?'teal':'line',3,a>=i));
-    p.forEach((q,j)=>{g.circle(...q,15,'ink');g.text(...q,i===3?'−1':i===1&&j===2?'+1':'0','white',13)});
-    g.text(160,164,'Contribution   '+[0,'+1',0,'−3'][i],'ink',16);
-    return ['With no edges there is nothing to count in either induced graph.','At the isolated vertex the opposite edge lies in its dual neighbourhood.','At the centre the other two vertices have no edge. At the ends the other two are on different sides.','Every vertex sees an edge in its positive neighbourhood. Each contributes minus one.'][i];
-  }},
-  overlap:{title:'Reconstruct Figure 1',last:4,draw(i,g){
-    const p=[[90,33],[230,33],[160,96],[46,96],[274,96],[95,153],[225,153]];
-    const edges=[[0,1],[0,2],[0,3],[1,2],[1,4]];
-    edges.forEach(([j,k],a)=>{if(i>=(a===0?0:a<3?1:2))g.line(...p[j],...p[k],a===0?'ink':a<3?'teal':'purple',3)});
-    if(i===4){g.path('M46 110 Q160 149 274 110','gold',2);[2,3,4].forEach(j=>g.line(...p[j],...p[5],'gold',2,true))}
-    p.forEach((a,j)=>{if(i<[0,0,1,1,2,3,3][j])return;g.circle(...a,15,j<2?'ink':j===3?'teal':j===4?'purple':'mist');g.text(...a,['a','b','K','B','A','L₁','L₂'][j],j<2||j===3||j===4?'white':'ink',14)});
-    return ['Fix the edge ab. Each remaining circle will stand for a set of vertices.','The neighbours of a are b, K and B.','The neighbours of b are a, K and A. Count the overlap K just once.','Those seeing neither centre are split into L₁ and L₂.','Orange marks pairs yet to test between regions. The solver also checks the internal choices for L₁.'][i];
-  }},
-  marks:{title:'Discard seven, keep one',last:7,draw(i,g){
-    for(let j=0;j<8;j++){
-      const x=46+j%4*76,y=37+Math.floor(j/4)*60;
-      g.circle(x,y,20,j<i?'mist':'teal');g.text(x,y,j+1,j<i?'muted':'white',15);
-      if(j<i)g.line(x-14,y+12,x+14,y-12,'red',2);
-    }
-    g.text(160,152,(8-i)+' suitable '+(i===7?'mark remains':'marks remain'),'ink',15);
-    return 'Worst case for eight suitable markings. Each deletion so far has removed a useful one. Even seven such deletions cannot remove all eight.';
-  }},
-  multiplicity:{title:'How a point is counted',last:4,draw(i,g){
-    for(let j=0;j<4;j++){
-      const x=46+j*76;g.rect(x-27,20,54,50,j<i?'mint':'mist');g.text(x,45,'A'+(j+1),'ink',14);
-      if(j<i)g.line(x,70,160,108,'teal');
-    }
-    g.circle(160,110,11,'gold');g.text(160,147,'Set hits  '+i+'     Pair hits  '+i*(i-1)/2,'ink',15);
-    return 'This point contributes '+(2*i-i*(i-1)/2)+'/3 to the inclusion–exclusion lower bound and '+(i?1:0)+' to the union. The lower bound never overcounts it.';
-  }},
-  clauses:{title:'Ten pairs, two conditions',last:3,draw(i,g){
-    const p=wheel(5,160,75,60);
-    pairs(5).forEach(([j,k],a)=>g.line(...p[j],...p[k],i===0?'line':i===1||i===2&&a?'red':'#3f6c9e',2.5));
-    p.forEach(a=>g.circle(...a,6,'ink'));
-    g.text(160,161,['Undecided','All red','Both colours','All blue'][i],'ink',15);
-    return ['Each pair becomes one binary choice.','The clause asking for a missing edge fails.','One blue edge is enough to break this red five. Other five-sets still need checks.','The clause asking for a red edge fails.'][i];
-  }},
-  shapes:{title:'Guaranteed small subgraphs',last:3,draw(i,g){
-    if(i===0){
-      const p=[[92,24],[228,24],[228,162],[92,162]];
-      for(let j=0;j<4;j++)g.line(...p[j],...p[(j+1)%4],'teal',3);
-      g.line(...p[0],...p[2],'teal',3);
-      p.forEach(a=>g.circle(...a,7,'ink'));
-      return 'Four vertices and five edges give two triangles sharing a diagonal.';
-    }
-    g.text(160,24,'Five vertices · ten pairs','ink',16);
-    for(let j=0;j<10;j++){
-      const x=46+57*(j%5),y=63+45*Math.floor(j/5);
-      g.rect(x-20,y-17,40,34,j===9?'sand':'mint');
-      g.text(x,y,j!==9?'✓':i===1?'?':i===2?'0':'1',j===9?'ink':'teal',16);
-    }
-    g.text(160,159,['','Nine fixed · one free','B₁ · last pair absent','B₂ · last pair present'][i],'ink',14);
-    return ['','Each tick represents a prescribed edge or non-edge. The drawing in the paper gives the actual adjacencies.','One possibility is to leave the remaining pair unjoined.','The order-24 extension test can force the last pair to be joined.'][i];
-  }},
-  phases:{title:'Follow the feasible cases',last:3,draw(i,g){
-    ['≈ 12 million','15,248','17','0'].forEach((s,j)=>{g.rect(10,7+44*j,300,36,j===i?'teal':'mist');g.text(24,25+44*j,['Overlaps','Phase 1','Phase 2','Phase 3'][j],j===i?'white':'ink',14,'start');g.text(296,25+44*j,j<=i?s:'…',j===i?'white':'ink',14,'end')});
-    return ['Begin with the compatible overlaps from the sufficient list.','Resolve even the cases that initially exceeded the time limit.','Add an extra vertex to the feasibility test. Only 17 cases survive.','Requiring one more vertex rules out all 17.'][i];
-  }}
-};
+const {scene,steps,widget,lesson}=W;
+const TAU=2*Math.PI;
+widget('ring','Record circles',t=>{
+ const c=t.canvas(300),Z={'5 people':[5,[1],'three friends','three strangers'],'8 people':[8,[1,4],'three friends','four strangers'],'17 people':[17,[1,2,4,8],'four friends','four strangers'],'41 people':[41,[2,3,4,6,7,9,10,11,15,16],'five friends','five strangers']};let k='17 people',d=0,out;
+ const go=()=>{const g=c.clear(),[n,S,a,b]=Z[k],P=i=>[160+136*Math.sin(i*TAU/n),150-136*Math.cos(i*TAU/n)],D=d?[S[(d-1)%S.length]]:S;D.forEach((s,j)=>{for(let i=0;i<n;i++){if(2*s===n&&i>=s)continue;const [x,y]=P(i),[u,v]=P((i+s)%n);g.line(x,y,u,v,['teal','purple','gold','blue','red'][S.indexOf(s)%5],n>20&&!d?.7:1.8)}});for(let i=0;i<n;i++){const [x,y]=P(i);g.circle(x,y,n>20?4:7,'ink')}out('Friends have distance '+(S.length>1?S.slice(0,-1).join(', ')+' or '+S[S.length-1]:S[0])+'. No '+a+' and no '+b+'.'+(d?' You see only distance '+D[0]+'.':''))};
+ t.pick('Circle',Object.keys(Z),v=>{k=v;d=0;go()}).value=k;const r=t.row();t.button('One distance',()=>{d=d%Z[k][1].length+1;go()},r);t.button('All distances',()=>{d=0;go()},r);out=t.say();go();
+});
+widget('window','How many friends are allowed?',t=>{
+ const c=t.canvas(120);let n=46,out;const go=()=>{const g=c.clear(),X=v=>14+v*8.6;for(let v=0;v<34;v++){const lo=v>=n-25,hi=v<=24;g.rect(X(v),44,7.4,34,lo&&hi?'teal':'mist',undefined,1)}g.line(X(25)-.6,30,X(25)-.6,92,'red',2);g.text(X(25)-2,22,'at most 24','red',12);g.line(X(n-25)-.6,30,X(n-25)-.6,92,'purple',2);g.text(X(n-25),106,'at least '+(n-25),'purple',12);const L=[];for(let v=n-25;v<=24;v++)L.push(v);out(L.length?(L.length===1?'Everyone has exactly 24 friends.':'Everyone has '+L[0]+' to 24 friends: '+L.length+' values.'):'No number is allowed. A group of '+n+' without five friends and five strangers cannot exist.')};
+ t.slider('People',36,52,46,v=>{n=v;go()});out=t.say();go();
+});
+steps('triples','Four kinds of groups of three',['No friendship. Nobody counts this group.','One friendship. The third person counts it: two friends among my strangers. This group is in T₁.','Two friendships. The person in the middle has two friends who do not know each other. This group is in T₂.','Three friendships. Each of the three counts it: two friends among my friends. This group is in T₃.'],(i,g)=>{
+ const P=[[160,32],[90,150],[230,150]],E=[[],[[1,2]],[[0,1],[0,2]],[[0,1],[0,2],[1,2]]][i];[[0,1],[0,2],[1,2]].forEach(([a,b])=>{const on=E.some(e=>e[0]===a&&e[1]===b);g.line(...P[a],...P[b],on?'teal':'line',on?6:2,on?undefined:'5 5')});
+ const see=[[],[0],[0],[0,1,2]][i];P.forEach((p,j)=>g.node(p[0],p[1],see.includes(j)?'!':'',see.includes(j)?(i===2?'purple':'gold'):'mist',16,'white'));
+},186);
+const NN=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],CC=[1,2,4,10,28,114,627,5588,81321,1915582,67445833,3215449959,184701427544,1.113e13,5.96e14,2.32e16,5.176e17,4.98e18,1.47e19,8.57e18,5.6e17,1.8e15,9e10,352366];
+widget('census','The mountain of graphs',t=>{
+ const c=t.canvas(210);let n=22,out;const SP={21:31,22:31109,23:340699,24:4428},f=v=>v<1e10?v.toLocaleString('en'):'about '+(v/10**Math.floor(Math.log10(v))).toFixed(1)+' · 10^'+Math.floor(Math.log10(v));
+ const go=()=>{const g=c.clear(),X=k=>22+(k-1)*12.2,H=v=>Math.max(2,Math.log10(v)*8.6);NN.forEach((k,i)=>{g.rect(X(k),180-H(CC[i]),10,H(CC[i]),k===n?'purple':'mint','teal',1);if(SP[k])g.rect(X(k)+2,180-H(SP[k]),6,H(SP[k]),'gold',undefined,1);if(k%4===0||k===1)g.text(X(k)+5,196,k,'ink',11)});g.line(18,180,316,180,'ink',1.2);out(n+' people: '+f(CC[n-1])+' graph'+(n===1?'':'s')+'.'+(SP[n]?' Special ones (gold): '+SP[n].toLocaleString('en')+'.':'')+' The heights show the number of digits.')};
+ t.slider('People',1,24,22,v=>{n=v;go()});out=t.say();go();
+});
+widget('excess','What does one person add?',t=>{
+ const c=t.canvas(150);const R={24:[116,132,77,107,24],23:[101,122,88,114,0],22:[88,114,101,122,-22],21:[77,107,116,132,-42]};let d=23,a=118,b=112,out,sa,sb;
+ const go=()=>{const g=c.clear(),[a0,a1,b0,b1,k]=R[d],m=45-d,tot=m*(m-1)/2,M=tot-b,v=M-a+k,LA={24:126,23:118,22:112,21:106},sp=a>LA[d],ms=b>LA[m];
+  g.text(8,18,'links among the '+d+' friends','ink',12,'start');g.rect(8,26,a*1.0,20,sp?'gold':'teal',undefined,3);g.text(14+a,36,a+(sp?'  special':''),'ink',12,'start');
+  g.text(8,66,'links among the '+m+' strangers','ink',12,'start');g.rect(8,74,M,20,ms?'gold':'purple',undefined,3);g.text(14+M,84,M+(ms?'  mirror':''),'ink',12,'start');
+  g.text(8,124,'contribution','ink',13,'start');g.node(120,124,v,v>0?'teal':'red',16);
+  out(M+' − '+a+(k?(k>0?' + ':' − ')+Math.abs(k):'')+' = '+v+'. '+(v>0?(sp||ms?'Still positive.':'An ordinary person always adds at least 1.'):'This person helps to pay the bill.'))};
+ const set=()=>{a=Math.min(R[d][1],Math.max(R[d][0],a));b=Math.min(R[d][3],Math.max(R[d][2],b));go()};
+ t.pick('Friends',['24','23','22','21'],v=>{d=+v;a={24:126,23:118,22:112,21:106}[d];b={24:106,23:112,22:118,21:126}[d];sa.set(a);sb.set(b);set()}).value='23';
+ sa=t.slider('Links among friends',77,132,118,v=>{a=v;set()});sb=t.slider('Friendships missing among strangers',77,132,112,v=>{b=v;set()});out=t.say();go();
+});
+steps('glue','Gluing two circles',['a and b are special friends. Nothing else is drawn yet.','All friends of b: they are a, the common friends K, and A. All links inside this circle are known.','All friends of a: they are b, K and B. The two circles overlap in K.','Unknown: links from A to B, and links to the extra people L₁. The program tries to fill them in.'],(i,g)=>{
+ const el=(x,y,rx,ry,s,f,c)=>{g.path('M'+(x-rx)+' '+y+' A'+rx+' '+ry+' 0 1 1 '+(x+rx)+' '+y+' A'+rx+' '+ry+' 0 1 1 '+(x-rx)+' '+y,c,2.4,f);g.text(x,y,s,'ink',16)};
+ if(i>=1)g.path('M22 112 Q20 40 100 26 Q206 14 214 92 Q216 150 120 152 Q26 156 22 112','teal',2,'none','6 4');
+ if(i>=2)g.path('M298 112 Q300 40 220 26 Q114 14 106 92 Q104 150 200 152 Q294 156 298 112','purple',2,'none','6 4');
+ if(i===3){g.path('M78 118 Q160 176 242 118','red',5,'none','8 6');g.path('M62 132 Q70 190 128 196','red',4,'none','8 6');g.path('M258 132 Q250 190 192 196','red',4,'none','8 6');g.line(160,118,160,178,'red',4,'8 6');el(160,196,32,17,'L₁','sand','gold')}
+ if(i>=1){el(62,112,26,20,'A','mint','teal');el(160,96,28,20,'K','lilac','purple')}
+ if(i>=2)el(258,112,26,20,'B','sky','blue');
+ g.line(128,46,192,46,'gold',5);g.node(120,46,'a','gold',14);g.node(200,46,'b','gold',14);
+},222);
+const T={count:"874",edges:[[0,1],[0,2],[0,3],[0,4],[0,9],[0,10],[0,11],[0,12],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[2,7],[2,8],[2,10],[2,11],[3,5],[3,8],[3,11],[3,12],[4,6],[4,9],[4,12],[5,7],[6,8],[9,10],[9,11],[10,12]],good:[29596,25564,22175,16156,27356,19123,31637,30492,61212,49755,24247,28403]};
+widget('toy','A gluing test in small',t=>{
+ const c=t.canvas(250),n=13;let m=0,out;const base=T.edges,good=T.good;let hit=null;
+ const adj=()=>{const M=[...Array(n)].map(()=>Array(n).fill(0));base.forEach(([a,b])=>M[a][b]=M[b][a]=1);for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(m>>(4*i+j)&1)M[5+i][9+j]=M[9+j][5+i]=1;return M};
+ const find=M=>{for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let x=b+1;x<n;x++)for(let y=x+1;y<n;y++){const s=M[a][b]+M[a][x]+M[a][y]+M[b][x]+M[b][y]+M[x][y];if(s===6||s===0)return [[a,b,x,y],s]}return null};
+ const P=[[125,24],[195,24],[122,78],[160,92],[198,78],...[0,1,2,3].map(i=>[34+i*22,120+i*32]),...[0,1,2,3].map(i=>[286-i*22,120+i*32])],nm=['a','b','K','K','K','A','A','A','A','B','B','B','B'];
+ const go=()=>{const g=c.clear(),M=adj();hit=find(M);for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(M[a][b])g.line(...P[a],...P[b],a>=5&&a<9&&b>=9?'gold':'line',a>=5&&a<9&&b>=9?2.4:1.3);if(hit){const h=hit[0];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)g.line(...P[h[i]],...P[h[j]],'red',2.6,hit[1]?undefined:'3 5')}P.forEach((p,i)=>g.node(p[0],p[1],nm[i],hit&&hit[0].includes(i)?'red':i<2?'gold':i<5?'purple':i<9?'teal':'blue',11));const k=[...m.toString(2)].filter(x=>x==='1').length;out(k+' of 16 links filled in. '+(hit?(hit[1]?'Four friends found (red).':'Four strangers found (red, dotted).'):'No four friends and no four strangers. This filling survives!'))};
+ const r=t.row();t.button('Random filling',()=>{m=Math.floor(Math.random()*65536);go()},r);t.button('A filling that works',()=>{m=good[Math.floor(Math.random()*good.length)];go()},r);
+ const q=t.row();t.button('Repair one link',()=>{const h=hit;if(!h)return go();const E=[];h[0].forEach(a=>h[0].forEach(b=>{if(a>=5&&a<9&&b>=9)E.push(4*(a-5)+b-9)}));if(E.length)m^=1<<E[Math.floor(Math.random()*E.length)];go()},q);t.button('Clear',()=>{m=0;go()},q);out=t.say();go();t.say()('For these two circles '+T.count+' of 65,536 fillings survive.');
+});
+steps('cases','Too many friendships or strangers for the space',['Four people of class 2, fifteen of class 3. Needed: 44. Room: 42.','Three people of class 2, seventeen of class 3. Needed: 39. Room: 38.','Two people of class 2. Four mutual friends need 63 friends outside. Room: 62.','One person of class 2. Lemma 7 gives 8 friends. Allowed: 7.','No one of class 2. Four mutual friends need 60 friends outside. Room: 58.'],(i,g)=>{
+ const [a,b]=[[44,42],[39,38],[63,62],[8,7],[60,58]][i],s=i===3?24:3.6;g.text(20,30,'needed','ink',13,'start');g.rect(20,40,a*s,34,'gold',undefined,4);g.text(20+a*s/2,57,a,'ink',15);g.text(20,104,'room','ink',13,'start');g.rect(20,114,b*s,34,'teal',undefined,4);g.text(20+b*s/2,131,b,'white',15);g.line(20+b*s,34,20+b*s,156,'red',2,'5 4');g.text(20+b*s,170,'too much','red',12);
+},182);
+steps('funnel','Fewer and fewer cases',['About 12 million ways to put two circles together.','Simple steps settle more than half. 5.6 million go to the logic solver.','15,248 cases have a filling with the first extra people.','With one more person only 17 cases are left.','With one more person again: none.'],(i,g)=>{
+ const V=[12e6,5.6e6,15248,17,0],S=['12 million','5.6 million','15,248','17','0'];V.forEach((v,j)=>{if(j>i)return;const w=v?Math.log10(v)*36+8:4,y=16+j*38;g.rect(160-w/2,y,w,28,j===i?(v?'purple':'red'):'mint',j===i?undefined:'teal',6);g.text(160,y+(v?14:14),S[j],j===i&&w>50?'white':'ink',14)});
+},212);
+lesson({scene:'glue',frames:[0,1,2,3],title:'Two circles, one group',question:'Which links does the computer have to find?',options:['The links from A to B and to the extra people','The links inside K','The links from a to A'],correct:0,link:'Everything inside the two circles is known from the lists. a is not a friend of anybody in A.',next:['toy','funnel','excess']});
 })();

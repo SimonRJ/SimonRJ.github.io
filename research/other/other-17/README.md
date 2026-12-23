@@ -13,7 +13,7 @@ Other problems · Graph theory & Ramsey theory
 | Original question | [doi:10.1112/plms/s2-30.1.264](https://doi.org/10.1112/plms/s2-30.1.264) |
 | External files | [github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136) |
 | Research source | [R(5, 5) ≤ 46](https://doi.org/10.1002/jgt.70029) |
-| Explained paper | [Ruling out 46 vertices](https://simonrj.github.io/read/other-17.html) |
+| Explained paper | [Forty-six guests and no escape](https://simonrj.github.io/read/other-17.html) |
 
 ## Status
 

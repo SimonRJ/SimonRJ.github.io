@@ -8988,12 +8988,11 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Ruling out 46 vertices",
-"meta": "Follow the graph reductions, searches and cross-checks behind the upper bound.",
+"title": "Forty-six guests and no escape",
+"meta": "Why a group of 46 always contains five friends or five strangers · Our own full explanation with 9 pictures and activities",
 "href": "read/other-17.html",
 "state": "available",
 "badge": "Interactive",
-"guide": true,
 "kind": "explained",
 "also": []
 }
