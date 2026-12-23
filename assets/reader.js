@@ -147,6 +147,7 @@ function render(el, isPreview) {
  if (x.sym && x.sym.length) out += '<div class="p-sym"><h3>The symbols</h3><dl>' + x.sym.map(function (s) { return '<div><dt>' + tex(s[0]) + '</dt><dd>' + s[1] + '</dd></div>'; }).join('') + '</dl></div>';
  if (x.viz && VIZ[x.viz]) out += '<div class="viz" id="viz"></div>';
  if (x.detail) out += '<div class="p-detail"><h3>In plain terms</h3>' + x.detail + '</div>';
+ if (x.deep) out += '<div class="p-deep"><h3>In more depth</h3><p>' + x.deep + '</p></div>';
  if (x.why) out += '<div class="p-why"><h3>Why it is here</h3><p>' + x.why + '</p></div>';
  if (x.note) out += '<div class="p-note">' + x.note + '</div>';
  if (kids.length && kids.length <= 30) out += '<div class="p-kids"><h3>Inside this part</h3><div>' + kids.map(function (k) { var kx = X[idOf(k)] || {}; return '<button type="button" data-go="' + idOf(k) + '"><span class="kchip k-' + kindClass(kx.kind) + '">' + esc(kx.kind || '') + '</span>' + stripTags(kx.head || '') + '</button>'; }).join('') + '</div></div>';

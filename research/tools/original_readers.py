@@ -82,12 +82,24 @@ def sentences(s):
 class Reader:
     def __init__(self, slug):
         self.slug, self.meta, self.notes, self.sym, self.road, self.out = slug, {}, {}, [], [], []
-        self.figures, self.n, self.tex, self.words = {}, 0, [], 0
+        self.figures, self.n, self.tex, self.words, self.heads = {}, 0, [], 0, {}
         self.lines = (SRC/(slug+'.txt')).read_text(encoding='utf-8').splitlines()
         self.i = 0
 
     def bad(self, what):
         raise SystemExit(f'{self.slug}.txt line {self.i+1}: {what}')
+
+    def deepen(self, notes):
+        """Add the graduate-level layer of research/tools/annotations/depth-*.txt."""
+        here, rows = None, {}
+        for f in sorted((ROOT/'research/tools/annotations').glob('depth-*.txt')):
+            for l in f.read_text(encoding='utf-8').splitlines():
+                if l.startswith('= '): here = l[2:].strip()
+                elif here == self.slug and ' :: ' in l and l[0] != '#': rows.update([l.split(' :: ', 1)])
+        for place, text in rows.items():
+            key = 'front' if place == 'front' else self.heads.get(place)
+            if key not in notes: raise SystemExit(f'{self.slug}: no statement {place}')
+            self.tex += MATH.findall(text); notes[key]['deep'] = inline(text, False)
 
     def note(self, key, kind, row, default=None):
         row = (cells(row)+['']*4)[:4]
@@ -171,6 +183,7 @@ class Reader:
                 whole, _ = self.peek()
                 if not whole: self.bad('a statement needs a note')
                 key = self.new('t'); self.note(key, k[0], whole)
+                self.heads.setdefault(' '.join(row[0].split()[:2]), key)
                 inner = self.blocks(end=True, kind=k[0])
                 tags = ''
                 if 'paper' in info: tags += f'<span class="otag">In the paper: {esc(info["paper"])}</span>'
@@ -244,6 +257,7 @@ class Reader:
             at = re.search(r'data-r="(\w+)"(?:(?!data-r=)[\s\S])*?'+re.escape(esc(sym))+r'(?![a-zA-Z])', body)
             if not at: self.bad('symbol not used on the page: '+sym)
             gloss.append([sym, inline(desc, False), at[1]]); self.tex.append(sym)
+        self.deepen(notes)
         data = dict(id=slug, written=True, regions=True, source='', redirect={}, roadmap=[['front', 'Start here', 'The question']]+self.road,
                     glossary=gloss, x=notes, figures=self.figures, skip=m.get('skip', '').split())
         viz = (ROOT/f'assets/papers/{slug}-viz.js').read_text(encoding='utf-8')
