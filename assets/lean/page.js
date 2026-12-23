@@ -40,6 +40,7 @@
   };
   // Scope is specific to the revision displayed. Recorded status is separate from CI.
   var SCOPE = {
+    'opac-001': 'Theorem 1.1 of the preprint. OPAC5 and OPAC7 cover every size. The files shown are the signed construction. The boundary rule, the strip rule and the optimality results have separate projects in the repository.',
     'opac-005': 'The proof follows Xiong’s §§2–4. The sharper nine-factor results in §§5–6 lie outside its scope.',
     'opac-006': 'Klivans–Liscio, Theorem 3.13. The formal statement also specifies each chip’s final position.',
     'opac-007': 'Klivans–Liscio, Theorem 3.2 with r = 2. The formal statement specifies each chip’s final position.',
@@ -313,6 +314,7 @@
     var stmt = [para('Compare the definitions, quantifiers and premises with the <a href="../problems/' + p.slug + '.html">problem statement</a>. An axiom list can omit assumptions supplied as arguments to a theorem.')];
     if (SCOPE[p.slug]) stmt.push(para(SCOPE[p.slug]));
     ol.appendChild(step('Review the claim', stmt));
+    if (p.slug === 'opac-001') ol.appendChild(step('Replay the kernel checks', [para('Use the Git checkout above. This script builds the files without Lake and replays every module with leanchecker.'), pre('bash verify.sh')]));
     if (p.slug === 'opac-038' || p.slug === 'stanley-22') {
       ol.appendChild(step('Replay the kernel checks', [
         para('Use the Git checkout above for <a href="' + esc(p.browse.replace('/tree/','/blob/')) + '/modules.txt" target="_blank" rel="noopener">modules.txt</a>. Replay checks the listed modules against a fresh environment. Review the counts of replayed and skipped declarations.'),

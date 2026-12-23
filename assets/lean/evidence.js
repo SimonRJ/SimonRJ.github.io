@@ -300,6 +300,12 @@
         link('Build log, axiom audit and kernel replay', '../assets/lean/projects/opac-018-verification.txt'));
       return;
     }
+    if (p.slug === 'opac-001' && p.commit === '16fec9500da97ca6621d7e4f16109059cefb4896') {
+      container.append(tag('p', '23 December 2026 · Local build and kernel replay passed using Lean 4.37.1. The project does not use Mathlib.'),
+        tag('p', 'OPAC5 and OPAC7 use only propext, Classical.choice and Quot.sound. Lean’s bundled leanchecker replayed the modules. The recorded goals in DirectMain, DirectRank, Direct, Unlabel and Main come from the same files.'),
+        link('Build log, axiom reports and kernel replay', p.browse.replace('/tree/', '/blob/').replace('/construction/anc/signed', '/run-records/signed.log')));
+      return;
+    }
     const q = evidence.projects[p.slug];
     if (p.status === 'external' || p.repo !== 'SimonRJ/lean-proofs') {
       container.append(tag('p', 'This external project maintains its own verification records. The local build series excludes it.'),

@@ -1,6 +1,51 @@
 // Built by research/tools/build_lean_viewer.py from research/tools/lean_projects.json. Do not edit by hand.
 window.LEAN_CATALOG = [
 {
+"id": "OPAC-001",
+"repo": "SimonRJ/opac-001",
+"folder": "solution",
+"root": "solution/construction/anc/signed",
+"headline": "DirectMain.lean",
+"check": "EntryPoints.lean",
+"status": "full",
+"goals": "opac-001",
+"slug": "opac-001",
+"title": "Ranks and cranks: the missing bijections",
+"problemStatus": "Solved",
+"repoUrl": "https://github.com/SimonRJ/opac-001/tree/main/solution",
+"browse": "https://github.com/SimonRJ/opac-001/tree/16fec9500da97ca6621d7e4f16109059cefb4896/solution/construction/anc/signed",
+"base": "src/opac-001/",
+"commit": "16fec9500da97ca6621d7e4f16109059cefb4896",
+"scan": {
+"sorry": 0,
+"admit": 0,
+"axiom": 0,
+"native_decide": 0,
+"theorems": 344,
+"defs": 469
+},
+"toolchain": "leanprover/lean4:v4.37.1",
+"mathlib": "",
+"usesMathlib": false,
+"mains": [
+{
+"name": "OPAC.Port.Direct.OPAC5",
+"file": "DirectMain.lean",
+"line": 48
+},
+{
+"name": "OPAC.Port.Direct.OPAC7",
+"file": "DirectMain.lean",
+"line": 49
+}
+],
+"zip": "zips/opac-001-16fec95.zip",
+"zipBytes": 94635,
+"fileCount": 63,
+"lineCount": 5749,
+"flagged": []
+},
+{
 "id": "OPAC-005",
 "repo": "SimonRJ/lean-proofs",
 "folder": "opac-005",

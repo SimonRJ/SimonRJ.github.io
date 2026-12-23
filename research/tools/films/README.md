@@ -33,3 +33,7 @@ Previews go to the temporary directory. The full render writes to `problems/vide
 
 Each entry in `scripts` has a title, a list of caption times in seconds and a drawing function. The drawing function uses the helpers in `film.py` with coordinates measured from the top left. The caption band starts at y = 900. The title occupies the first 3.2 seconds. Captions in the video and the expandable text view come from the same list. After editing a caption, render that film again and export the captions before rebuilding the site.
 
+
+## OPAC-001 solution
+
+`opac001.py` draws the OPAC-001 solution film with the same helpers. Run it without options to render, or with `--preview`. `--ending OLD.mp4` repaints the last scene of the question film. `film.py --captions` keeps its caption list.

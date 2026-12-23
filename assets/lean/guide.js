@@ -133,6 +133,20 @@
   // parts with "at": the first line containing that text starts the part.
   var T = {};
 
+  T['opac-001'] = {
+    lead: 'For every size 5k + 4 and 7k + 5, an explicit rule moves each partition one rank class forward and returns after exactly 5 or 7 steps.',
+    start: 'OPAC5',
+    notes: {
+      partsEq: { title: 'What counts as a partition of n', text: 'Membership in the list <code>parts n</code> means exactly this: the parts are positive, they never increase, and they add up to n.' },
+      iterate: { title: 'Repeat a rule k times', text: '<code>iterate f x k</code> applies f to x again and again, k times.' },
+      action: { title: 'The rule on ordinary lists', text: 'If x is a partition of n, take the step computed by <code>system</code> in DirectRank.lean. Any other list stays where it is. The Boolean s chooses the modulus: false for 5 and true for 7.' },
+      Statement: { title: 'Everything that is claimed', text: 'For every partition x of n: f x is again a partition of n. After k steps the rank has grown by k modulo p. After p steps x returns, and never earlier. The two inverse laws hold. The last line says that conjugation reverses the rule.' },
+      complete: { title: 'All claims at once', text: 'The proof moves the statement from lists to the type <code>Part n</code> of genuine partitions and uses <code>allCycles</code>, which was proved for the pairing construction. The only hypothesis is <code>good s n</code>: n leaves remainder 4 modulo 5, or 5 modulo 7.' },
+      OPAC5: { title: 'OPAC-001 modulo 5', text: 'For every natural number k, the rule <code>turn5 k</code> satisfies the whole statement on the partitions of 5k + 4. There are no further assumptions.' },
+      OPAC7: { title: 'OPAC-001 modulo 7', text: 'The same for the partitions of 7k + 5 and cycles of length seven.' }
+    }
+  };
+
   T['opac-005'] = {
     lead: 'For partitions of 5n + 4, dividing the five-core crank polynomial by 1 + z + z² + z³ + z⁴ gives nonnegative coefficients, even at fixed BG-rank.',
     start: 'opac005_fixed_bg_rank',

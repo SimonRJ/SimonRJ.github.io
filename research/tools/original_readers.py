@@ -4,7 +4,8 @@ Each reader is one text file, research/tools/originals/<slug>.txt, plus its pict
 assets/papers/<slug>-viz.js. Run  python3 research/tools/original_readers.py [slug ...]
 
 @key value          page details: title, tile, kicker, lede, by, paper, source, pdf, scope, video,
-                    skip (shared activities that this reader does not need)
+                    skip (shared activities that this reader does not need),
+                    own (yes when the paper is by the author of this library)
 @sym TeX | meaning  one line of the symbol list
 # Heading | note    a section. The short text after the bar goes in the contents strip
 :: Theorem 1 (Name) | paper: Theorem 3.1 | status: full
@@ -235,7 +236,7 @@ class Reader:
         pid = slug.upper() if not slug.startswith(('stanley', 'other')) else slug.capitalize()
         front = dict(kind='Front page', head='How to use this page', say=inline(m['lede'], False)+' Tap any sentence, formula or box for a plain explanation.', why=inline(m['scope'], False))
         notes = {'front': front, 'title': dict(kind='Title', head=inline(m['title'], False), say=inline(m['lede'], False)),
-                 'authors': dict(kind='Credit', head='Whose work is this?', say=inline(m['paper'], False)+'. The results belong to the authors. The words, pictures and order of explanation on this page are ours.')}
+                 'authors': dict(kind='Credit', head='Whose work is this?', say=inline(m['paper'], False)+('. Simon Watts also runs this library, so this page explains his own work.' if m.get('own') else '. The results belong to the authors. The words, pictures and order of explanation on this page are ours.'))}
         notes.update(self.notes)
         # A symbol points at the first region that shows it.
         gloss = []
@@ -291,7 +292,7 @@ class Reader:
 
 <div class="reader">
  <article class="sheet" id="paper" tabindex="-1">
-  <p class="copynote">An independent explanation written by this library. It explains the results of {inline(m['paper'], False)}. It does not reproduce the paper, whose authors have not reviewed or endorsed this page. Labels such as “In the paper: Theorem 1” show where to look in <a href="{src}" {link}>the original ↗</a>.</p>
+  <p class="copynote">{('A guide to '+inline(m['paper'], False)+'. The author of the paper also runs this library.') if m.get('own') else ('An independent explanation written by this library. It explains the results of '+inline(m['paper'], False)+'. It does not reproduce the paper, whose authors have not reviewed or endorsed this page.')} Labels such as “In the paper: Theorem 1” show where to look in <a href="{src}" {link}>the original ↗</a>.</p>
   <p id="loading" role="status">Preparing the explanation…</p>
   <div id="transcript"><h1 class="title">{inline(m['title'])}</h1><p class="author">Explaining work by {esc(m['by'])}</p><p class="oscope">{inline(m['scope'])}</p>{body}</div>
  </article>

@@ -6,20 +6,22 @@ window.PROBLEMS = [
 "num": "001",
 "title": "Ranks and cranks: the missing bijections",
 "topic": "Partitions & q-series",
-"status": "open",
-"label": "Open",
-"explain": "The rank classes have equal sizes. A direct rule that cycles the partitions through those classes modulo 5 and 7 remains open.",
-"reviewed": "2026-12-16",
-"lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
+"status": "solved",
+"label": "Solved",
+"explain": "Simon Watts’s December 2026 preprint constructs an explicit permutation for every size in both progressions. It raises the rank by one modulo 5 or 7 and every orbit has length 5 or 7. Lean 4 checks these laws for all sizes. The preprint has not been refereed. A single geometric move for every diagram remains open.",
+"reviewed": "2026-12-23",
+"lean": true,
+"leanStatus": "full",
+"leanLabel": "Complete",
 "leanSupplement": "",
 "publication": {
-"label": "No solution listed",
-"note": "",
-"url": ""
+"label": "Preprint",
+"note": "Watts, GitHub (23 December 2026). The cycles are Theorem 1.1.",
+"url": "https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf"
 },
 "sources": [
+"https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf",
+"https://github.com/SimonRJ/opac-001/tree/main/solution",
 "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "https://arxiv.org/abs/2209.12239"
 ],
@@ -28,12 +30,48 @@ window.PROBLEMS = [
 "history": {
 "posed_by": "Dennis Stanton",
 "posed_year": 2019,
-"solved_by": null,
-"solved_year": null,
+"solved_by": "Simon Watts",
+"solved_year": 2026,
 "checked": true,
 "note": "Builds on Dyson’s 1944 work on ranks. The OPAC post is titled “The rank and cranks”"
 },
-"slots": [],
+"slots": [
+{
+"title": "Rank cycles for every size in Lean 4",
+"meta": "63 Lean files · Complete",
+"href": "lean/#opac-001",
+"state": "available",
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/opac-001/tree/main/solution/construction/anc/signed"
+}
+],
+"kind": "lean"
+},
+{
+"title": "OPAC-001 and Ramanujan’s partition congruences",
+"meta": "Simon Watts · Preprint · 87 pages",
+"href": "https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf",
+"state": "available",
+"also": [
+{
+"title": "Paper source and complete verification",
+"href": "https://github.com/SimonRJ/opac-001/tree/main/solution"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Moving every partition round the clock",
+"meta": "An exact rule that cycles partitions through the rank classes modulo 5 and 7 · Our own full explanation with 7 pictures and activities",
+"href": "read/opac-001.html",
+"state": "available",
+"badge": "Interactive",
+"kind": "explained",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -44,12 +82,65 @@ window.PROBLEMS = [
 "statement": "Problem. For every $n\\ge0$, construct an explicit bijection $\\phi$ of order $5$ on the set of partitions of $5n+4$ such that $\\operatorname{rank}(\\phi(\\lambda))\\equiv\\operatorname{rank}(\\lambda)+1\\pmod 5$ for all $\\lambda\\vdash 5n+4$, so that $\\phi$ permutes the partitions in $5$-cycles through the five rank classes. Likewise, construct an explicit bijection of order $7$ on the partitions of $7n+5$ that raises the rank by $1$ modulo $7$.",
 "source": "OPAC post (D. Stanton), 2 Sep 2019, OPAC-001",
 "checked": true
+},
+"solution": {
+"formal": {
+"definitions": [
+"Write $Y(n)$ for the partitions of $n$, $R(\\lambda)$ for Dyson’s rank and $J$ for conjugation, so that $R(J\\lambda)=-R(\\lambda)$."
+],
+"statement": "Theorem (Watts). Let $p=5$ and $n\\equiv4\\pmod 5$, or $p=7$ and $n\\equiv5\\pmod 7$, with $n\\ge0$. An explicit algorithm defines a permutation $f$ of $Y(n)$ with $R(f\\lambda)\\equiv R(\\lambda)+1\\pmod p$, $f^{\\,p}=\\mathrm{id}$ and $JfJ=f^{-1}$. Every orbit has length exactly $p$. The construction does not assume that the rank classes have equal size.",
+"source": "S. Watts, preprint, 23 December 2026, Theorem 1.1",
+"checked": true,
+"caveat": "Unrefereed preprint. The three laws are proved in Lean 4 for every size."
+}
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/opac-001-problem.mp4",
 "poster": "problems/videos/opac-001-problem.jpg"
+},
+"solution": {
+"src": "problems/videos/opac-001-solution.mp4",
+"poster": "problems/videos/opac-001-solution.jpg",
+"captions": [
+[
+0,
+"OPAC-001 asked for a rule that moves every partition one hour forward round a clock with five hours."
+],
+[
+3.6,
+"Recap: rank = biggest row − number of rows. On a five-hour clock every hour holds equally many partitions of 4, 9, 14, …"
+],
+[
+12.5,
+"Simon Watts (December 2026) gives an exact rule for every size. Here is one of its circles for the number 9."
+],
+[
+23,
+"Step 1: give each partition five numbered tickets. A walk through plus and minus signs joins every ticket to one in the next hour."
+],
+[
+32.5,
+"Step 2: ticket 0 makes an offer. Each partition on the right accepts the offer that lands on its lowest ticket."
+],
+[
+41,
+"Refused? Go back along the accepted pair and walk on. In the end everyone has exactly one partner."
+],
+[
+49,
+"Step 3: flipping the dots swaps hours 1 and 4, and hours 2 and 3. This mirror closes every circle."
+],
+[
+57.5,
+"This is in a preprint that has not yet been reviewed by a journal. Its circle rules were checked by computer in the Lean proof assistant."
+],
+[
+62.5,
+"In everyday words: an exact rule now exists for every size. Whether one simple move on the picture is enough is still open."
+]
+]
 }
 },
 "cite": {
@@ -60,7 +151,15 @@ window.PROBLEMS = [
 "checked": true,
 "note": "Submitted by Dennis Stanton (posted by the blog moderator). The rank itself goes back to F. J. Dyson, Some guesses in the theory of partitions, Eureka 8 (1944), 10–15; the bijection question as stated first appears in this post."
 },
-"solutions": []
+"solutions": [
+{
+"text": "S. Watts, OPAC-001 and Ramanujan’s partition congruences: explicit bijections, optimal rank and crank cycles, and formal verification, preprint (2026). https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf",
+"bibtex": "@misc{Watts2026opac001,\n  author = {Watts, Simon},\n  title = {{OPAC}-001 and {R}amanujan's Partition Congruences: Explicit Bijections, Optimal Rank and Crank Cycles, and Formal Verification},\n  year = {2026},\n  howpublished = {Preprint, GitHub repository SimonRJ/opac-001},\n  note = {23 December 2026},\n  url = {https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf}\n}",
+"url": "https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf",
+"checked": true,
+"note": "Published on GitHub 23 December 2026; not refereed."
+}
+]
 }
 },
 {
@@ -1447,14 +1546,6 @@ window.PROBLEMS = [
 "note": "Adin joined as an author in later versions of the paper, which state a stronger form"
 },
 "slots": [
-{
-"title": "No Lean proof yet",
-"meta": "A formal proof is planned for this problem",
-"href": "",
-"state": "planned",
-"kind": "lean",
-"also": []
-},
 {
 "title": "Unimodal hooks in higher Lie characters",
 "meta": "Proposition 5.2 proves the single-cycle case. Conjecture 8.1 covers all partitions.",

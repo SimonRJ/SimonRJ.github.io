@@ -4,7 +4,7 @@
 
 The site covers 82 distinct problems in 82 listings. These include 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 19 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
 
-**Mathematical status:** 31 solved · 5 disproved · 1 announced · 2 proof proposed · 15 open with partial results · 28 open (from [`problems/register.csv`](../problems/register.csv)).
+**Mathematical status:** 32 solved · 5 disproved · 1 announced · 2 proof proposed · 15 open with partial results · 27 open (from [`problems/register.csv`](../problems/register.csv)).
 
 **Folders with project files:** [OPAC-005](opac/opac-005/), [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-009](opac/opac-009/), [OPAC-021](opac/opac-021/), [OPAC-022](opac/opac-022/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/), [Stanley-24](stanley/stanley-24/).
 
@@ -12,7 +12,7 @@ The site covers 82 distinct problems in 82 listings. These include 38 from [Open
 
 | Problem | Question | Subject | Status | Lean 4 | Work |
 | --- | --- | --- | --- | --- | --- |
-| [OPAC-001](opac/opac-001/) | Ranks and cranks: the missing bijections | Partitions & q-series | Open | No complete formalisation listed |  |
+| [OPAC-001](opac/opac-001/) | Ranks and cranks: the missing bijections | Partitions & q-series | Solved | Proof published with replay log |  |
 | [OPAC-002](opac/opac-002/) | Stanton’s modified rank is positive | Partitions & q-series | Solved | Planned |  |
 | [OPAC-003](opac/opac-003/) | The crank and a hidden factor | Partitions & q-series | Solved | Planned |  |
 | [OPAC-004](opac/opac-004/) | A modified crank for 5, 7 and 11 | Partitions & q-series | Solved | Planned |  |

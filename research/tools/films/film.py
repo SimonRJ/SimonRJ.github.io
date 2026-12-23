@@ -246,7 +246,8 @@ def _load(n):
     return importlib.import_module('group_'+letter).scripts[n]
 def captions():
     """Export the same lines drawn on the films for the accessible text view."""
-    data={}
+    opac = importlib.import_module('opac001')
+    data={opac.NAME:[[t, s.replace('\n',' ')] for t,s in opac.CAPS]}
     for letter in 'abcd':
         for n, (_, cues, _) in importlib.import_module('group_'+letter).scripts.items():
             stem='other-%02d-'%(n%100)+('solution' if n>=100 else 'problem')

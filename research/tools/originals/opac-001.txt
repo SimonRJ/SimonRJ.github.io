@@ -1,0 +1,190 @@
+@title Moving every partition round the clock
+@tile An exact rule that cycles partitions through the rank classes modulo 5 and 7
+@own yes
+@kicker OPAC-001 · Solved · Partitions and ranks
+@lede Sort the partitions of 9 by a simple score and you get five equal piles. That always works for 4, 9, 14, 19 and so on, and with seven piles for 5, 12, 19 and so on. Here is an exact rule that takes each partition to a partner in the next pile, and comes home after five or seven steps.
+@by Simon Watts
+@paper Simon Watts, “OPAC-001 and Ramanujan’s Partition Congruences: Explicit Bijections, Optimal Rank and Crank Cycles, and Formal Verification”, preprint, 23 December 2026
+@source https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf
+@pdf https://github.com/SimonRJ/opac-001/raw/main/solution/manuscript/main.pdf
+@scope **What this page proves.** We prove in full how paths match signed objects, how tickets turn into partners, how the mirror closes the circles, why the piles are equal, and why some circle must stretch. The construction of the signed walk itself is only outlined, because it fills many pages of the paper. The preprint has not been refereed. Lean, a proof checking program, has checked the circle laws for every size.
+@video opac-001-solution
+@sym \lambda | A partition: whole numbers from large to small.
+@sym R(\lambda) | The rank: the biggest part minus the number of parts.
+@sym A_r | The pile of all partitions of $n$ whose rank leaves remainder $r$.
+@sym p | The number of hours on the clock, 5 or 7.
+@sym J | The mirror: swap rows and columns of the picture.
+@sym d | The number of tickets for each partition: 5 when $p=5$ and 14 when $p=7$.
+@sym \Phi_r | The ticket walk from pile $r$ to pile $r+1$.
+@sym g_r | The partner rule from pile $r$ to pile $r+1$, without tickets.
+@sym B_r | The rule that leads from pile 0 all the way to pile $r$.
+@sym f | The final rule: one hour forward.
+
+# 1. A clock for partitions | The question
+? Piles on a clock | A partition breaks a number into parts. A score tells us which hour it belongs to.
+A *partition* $\lambda$ of $n$ writes $n$ as a sum of whole numbers, from large to small. We draw each part as a row of boxes. Its *rank* is the biggest part minus the number of parts:
+? Five numbers for a start | The partition 5 + 2 + 1 + 1 of 9 has rank 5 − 4 = 1.
+$$R(\lambda)=\lambda_1-\ell(\lambda).$$
+? A one-line score | Here $\lambda_1$ is the biggest part and $\ell(\lambda)$ counts the parts. | Freeman Dyson introduced the rank in 1944.
+Now put the ranks on a clock with $p$ hours, so that only the remainder modulo $p$ counts. Write $A_r$ for the pile at hour $r$. The number 9 has 30 partitions, and each of the five piles holds exactly 6. Atkin and Swinnerton-Dyer proved in 1954 that this always happens for $n=5k+4$ with $p=5$, and for $n=7k+5$ with $p=7$.
+? Always equal | For 14 there are 135 partitions and 27 in each pile. | Equal piles explain why these partition numbers divide by 5 or by 7.
+Their proof compares formulas. It does not say *which* partition in the next pile belongs to a given one. In 2019 Dennis Stanton asked for an explicit rule.
+? Counting is not matching | Two bags can hold equally many marbles without telling you which marble goes with which.
+:: Theorem 1 (An exact rule) | paper: Theorem 1.1 | status: outline
+? The main result | The proof is spread over Sections 2 to 4. Only the ticket walk of Section 2 is outlined.
+Let $p=5$ and $n=5k+4$, or $p=7$ and $n=7k+5$. There is an explicit rule $f$ on the partitions of $n$ with
+? Two families | The sizes 4, 9, 14, … go with five hours, and 5, 12, 19, … with seven.
+$$\begin{gathered}R(f\lambda)\equiv R(\lambda)+1\pmod p,\\f^{\,p}=\mathrm{id},\qquad JfJ=f^{-1}.\end{gathered}$$
+? Three promises | One hour forward each time. Home after $p$ steps. And in the mirror the circle runs backwards.
+So every circle visits each hour exactly once.
+? No short cuts | After fewer than $p$ steps the hour is different, so you cannot be home yet.
+::
+!clock | Choose a partition and see its circle. Every circle here was computed by the checked Lean program.
+? Real output of the rule | Try the partition 9 itself, then its mirror image 1 + 1 + … + 1. The second circle runs through the mirror images backwards.
+
+# 2. Walks through plus and minus signs | Every partition gets tickets
+? The hidden engine | It is hard to match partitions directly. It gets easier when each one has several numbered copies.
+Give every partition $d$ tickets, numbered from 0. We use $d=5$ for $p=5$ and $d=14$ for $p=7$. The aim of this section is a rule $\Phi_r$ that joins every ticket in $A_r$ to exactly one ticket in $A_{r+1}$, and back.
+? A bigger, easier game | Six partitions with five tickets each make 30 tickets on both sides.
+The tool is a set in which each object carries a plus or a minus sign. A *match* pairs all objects so that each pair has one plus and one minus.
+? Perfect cancelling | Think of +1 and −1 adding to 0.
+:: Lemma 2 (Walk until you are back) | paper: Lemma 3.1 | status: full
+? Two matches make a third | This idea goes back to Garsia and Milne.
+Let $S$ be a finite set with signs and $E$ a part of it. Suppose we know a match on all of $S$, and a match on the objects outside $E$. Then a definite walk gives a match on $E$.
+? What you need | One match uses everything. The other only uses the helpers outside $E$.
+::
+!walk | A walk from one kept object to another.
+? Red, blue, red | Solid steps use the first match, dashed steps the second.
+:: Proof | status: full
+? Just follow the steps | You never have to choose.
+Start at an object of $E$. Take the step of the first match. If you are in $E$ again, stop. If not, take the step of the second match, then the first again, and so on. No object can appear twice, because every step can be undone. The set is finite, so the walk stops.
+? It cannot run forever | The first repeated object would have two different ways back, and there is only one.
+It begins and ends with a step of the first match, so the number of steps is odd. Each step changes the sign. So the two ends have opposite signs. Starting at the other end gives the same walk backwards.
+? A match on $E$ | Odd many sign changes turn plus into minus.
+::
+Where do the signs come from? The generating function of the rank satisfies identities in which many terms cancel. The paper finds, for each single coefficient, an explicit match that carries out this cancelling. Then it uses Lemma 2 again and again, from larger to smaller energies, until only the tickets of $A_r$ (plus) and $A_{r+1}$ (minus) are left. A match on them has to join left with right.
+? The long part of the paper | Sections 3 to 5 there build these matches. Two of the identities are due to Garvan. | No step uses the fact that the piles are equal. That matters in Section 5.
+:: Proposition 3 (The ticket walk) | paper: Theorem 1.2 | status: quoted
+? Two-way roads | We take this result from the paper.
+For both values of $p$ and every $r$ there is an explicit two-way rule $\Phi_r$ between the $d$ tickets of all partitions in $A_r$ and the $d$ tickets of all partitions in $A_{r+1}$.
+? Computed from one ticket | You start from a single partition with a ticket. You never need a list of the whole pile.
+::
+!wires | All 30 ticket roads from hour 0 to hour 1 for the number 9.
+? Real roads | They were computed with the function that Lean checked.
+
+# 3. From tickets to partners | Offers and answers
+? One partner each | A partition has five roads. We must pick a single partner fairly.
+Now we remove the tickets. Work in rounds. In each round every partition on the left makes one offer: it follows the road of its ticket 0. A partition on the right may receive several offers. It accepts the one that arrives on its lowest ticket.
+? A simple protocol | An offer can only be refused if a better one arrives at the same place.
+:: Lemma 4 (Every round makes pairs) | paper: Lemma 6.1 | status: full
+? No standstill | So the process must finish.
+As long as partitions are left, each round accepts at least one offer, and no partition is in two accepted pairs.
+? One yes for each | Everybody makes one offer and says yes at most once.
+::
+:: Proof | status: full
+? Look at any offer | If there is a partition on the left, there is an offer.
+Someone on the right receives this offer, and so accepts exactly one. Different roads end on different tickets, so the lowest ticket is never a tie.
+? No ties | The roads are two-way, so two offers cannot arrive on the same ticket.
+::
+What about those who were refused? Remove the accepted pairs, but keep their roads as bridges. If a road ends on ticket $i$ of an accepted partition on the right, jump to ticket $i$ of its partner on the left and follow the road from there. Repeat until you reach a partition that is still free.
+? Bridges | A pair that has been removed works like a tunnel with $d$ numbered lanes.
+:: Proposition 5 (Partners without tickets) | paper: Proposition 6.2 | status: full
+? The tickets are gone | What is left is a plain rule from partitions to partitions.
+The new roads join the tickets of the remaining partitions, again in both directions. Repeating the rounds gives a two-way rule $g_r$ from $A_r$ to $A_{r+1}$.
+? Use the same trick again | The new round starts with fewer partitions.
+::
+:: Proof | status: full
+? The same walking argument | Every step can be undone, as in Lemma 2.
+Start on a free ticket on the left. Every ticket on the way has only one road or bridge that leads to it, and nothing leads to the start. So the walk never repeats and must end on a free ticket on the right. Walking backwards undoes it. By Lemma 4 the number of free partitions drops in every round, so after finitely many rounds everyone has one partner.
+? Both directions | To find who is matched with a partition on the right, run the walk backwards.
+::
+!rounds | The two rounds for the number 9.
+? Four at once, then two | After round one, 3 + 3 + 3 and 2 + 2 + 1 + 1 + 1 + 1 + 1 still have no partner.
+
+# 4. The mirror closes the circle | From pile to pile and home
+? A problem at the end | Going 0 → 1 → 2 → 3 → 4 → 0 with five separate rules, you might come home to a different partition.
+Flipping a picture across its diagonal swaps rows and columns. Call this mirror $J$. The biggest part and the number of parts trade places, so $R(J\lambda)=-R(\lambda)$. The mirror swaps hour $r$ with hour $-r$.
+? Hours in the mirror | With five hours: 1 and 4 trade places, also 2 and 3. Hour 0 stays.
+We only use the partner rules for the first half of the clock. Let $h=(p-1)/2$, so $h=2$ or $3$. Put
+? Half is enough | The other half comes from the mirror.
+$$\begin{gathered}B_0=\mathrm{id},\qquad B_j=g_{j-1}\cdots g_1g_0,\\B_{-j}=J\,B_j\,J\qquad(1\le j\le h).\end{gathered}$$
+? From hour 0 to any hour | For $B_{-j}$: flip, walk $j$ hours forward, flip again.
+Each $B_r$ is a two-way rule from $A_0$ to $A_r$. So every partition has an address: its hour $r$ and its *seed* in $A_0$. The rule $f$ keeps the seed and moves the hour:
+? Hour and seed | It is like a street with house numbers. Stay in the street and go to the next house.
+$$f=B_{r+1}\,B_r^{-1}\quad\text{on }A_r.$$
+? Down to hour 0, then up | First find the seed. Then climb to the next hour.
+:: Proof of Theorem 1 | paper: Section 6 | status: full
+? Read it off the addresses | Given the ticket walk, all three promises are now easy.
+A partition with address $(r,s)$ goes to $(r+1,s)$. So the rank grows by 1 modulo $p$, and after $p$ steps we are at $(r,s)$ again. The definition of $B_{-j}$ says that $J$ sends $(r,s)$ to $(-r,Js)$. Hence $JfJ$ sends $(r,s)$ first to $(-r,Js)$, then to $(-r+1,Js)$, and finally to $(r-1,s)$. This is one step back.
+? Forward in the mirror is backward | A clock seen in a mirror runs the wrong way round.
+::
+!mirror | How one circle for the number 9 is put together.
+? Half built, half reflected | The last arrow, from hour 2 to hour 3, joins the two halves.
+
+# 5. Two famous facts for free | Why the piles are equal
+? A surprise | We never used that the piles have equal size. So now we may conclude it.
+:: Corollary 6 (Equal piles and Ramanujan) | paper: Section 1.1 | status: full
+? Dyson’s guess from 1944 | And two congruences found by Ramanujan.
+The five piles for $n=5k+4$ are equally large, and so are the seven piles for $n=7k+5$. So the number of partitions of $5k+4$ is divisible by 5, and that of $7k+5$ by 7.
+? A reason you can walk | Partitions of 4, 9, 14: 5, 30, 135.
+::
+:: Proof | status: full
+? Count circles | Each circle takes one partition from each pile.
+By Theorem 1 all partitions lie on circles of length $p$ that visit every hour once. So each pile has as many members as there are circles.
+? Thirty is five times six | The 30 partitions of 9 form six circles.
+::
+
+# 6. Two quicker rules | Counting along the rim, and moving strips
+? Is there an easier way? | The ticket walk always works, but it can be long. The paper gives two more rules.
+**Along the rim.** Read the outline of a partition as a word of zeros and ones. A table tells how many partitions of each pile begin with a given piece of the word. The paper’s second rule compares two such tables, rounds the shares up or down, and writes the next partition one letter at a time. It uses a number of steps that is bounded by a power of $n$. But it needs to know that the piles are equal.
+? A recipe with counting | Only counts are stored, never a list of partitions. | This is the version you would choose for a large number.
+**Moving strips.** Take the largest square inside the picture. To its right, count the columns of height $i$ and call the number $a_i$. Below it, count the rows of length $i$ and call that $b_i$. Moving a column of height $i$ from the right to a row of length $i$ below keeps the number of boxes and lowers the rank by 2.
+? Slide a strip round the corner | One end loses a strip and the other end gains it.
+:: Proposition 7 (The strip move) | paper: Theorem 8.1 | status: full
+? Work modulo $p$ on one strip length | Two moves of rank 2 can add up to 1 on the clock.
+Suppose $a_i$ lies in a block of $p$ neighbouring numbers $m,m+1,\dots,m+p-1$, all between 0 and $a_i+b_i$. Replace $a_i$ by
+? A small clock of its own | The $p$ neighbouring numbers form a circle.
+$$m+\bigl((a_i-m+h+1)\bmod p\bigr)$$
+? Go $h+1$ places on, round the block | For $p=5$ this means 3 places forward or 2 back.
+and change $b_i$ so that $a_i+b_i$ stays the same. Then the rank grows by 1 modulo $p$, and after $p$ moves the partition is back.
+? Only a few strips move | Always $h$ or $h+1$ of them.
+::
+:: Proof | status: full
+? Two lines | The sum $a_i+b_i$ does not change, so the block stays available.
+If $a_i$ changes by $c$, then $b_i$ changes by $-c$ and the rank by $2c$. Here $c\equiv h+1$, and $2(h+1)=p+1\equiv1\pmod p$. The numbers $h+1$ and $p$ have no common factor, so $p$ moves run once through the block.
+? Half of 1 | On a clock with 5 hours, 3 is “one half”, because 3 + 3 = 6 is hour 1.
+::
+!strip | Try the strip move on hooks.
+? Sometimes no block fits | Then the full rule falls back on the ticket walk.
+The paper chooses the blocks in a way that the mirror respects, and uses the ticket walk for the partitions without a block. Their share shrinks at least as fast as $e^{-c\sqrt n}$, for some constant $c>0$. For large $n$ almost every partition moves by a few strips. On average about 2.4 boxes move for $p=5$ and about 3.4 for $p=7$.
+? Exact averages | They tend to 12/5 and 24/7.
+!compare | Three rules, one job.
+? They can disagree | All three promise the same laws, but they may choose different circles.
+
+# 7. How far must the rank jump? | A circle that has to stretch
+? Calm circles | Can the ranks on a circle be five neighbouring numbers? Not for all circles.
+Many rules satisfy Theorem 1. A tidy one would keep the actual ranks on each circle close together. The best we could hope for is $p$ consecutive numbers, a *spread* of $p-1$.
+? Spread | Largest rank minus smallest rank on a circle.
+:: Theorem 8 (One circle has to stretch) | paper: Theorem 14.1 | status: full
+? A lower limit | It holds for every possible rule, not only for this one.
+For every such rule, some circle has spread at least $p+1$.
+? The ideal is out of reach | For $n=4$ there is only one circle, with ranks $3,1,0,-1,-3$. Its spread is 6.
+::
+:: Proof | status: full
+? Look at the longest row | The partition $n$ itself has rank $n-1$.
+The largest rank is $n-1$. The rank $n-2$ never occurs: a partition with $\ell\ge2$ parts has a biggest part of at most $n-\ell+1$, so its rank is at most $n+1-2\ell\le n-3$. The circle through the single row $n$ must also visit the hour of $n-2$. The next smaller rank at this hour is $n-2-p$. So the spread is at least $(n-1)-(n-2-p)=p+1$.
+? A missing number forces a jump | One gap in the list of ranks is enough.
+::
+The paper shows that $p+1$ can always be reached, and it finds one rule that has the smallest spread, the smallest jumps and the smallest total movement at the same time. Its general test works for any finite set with a score and a mirror.
+? The second half of the paper | It also treats another score, the crank.
+
+# 8. What has been checked, and what is open | A careful summary
+? How sure can we be? | Mathematical proofs can be checked by people and by programs.
+- **Checked by Lean for every size:** the ticket walk, the partner rule, and the three laws of Theorem 1. You can [follow this proof in the Lean viewer](../lean/#opac-001).
+? The heart of the matter | Lean works from definitions and accepts no gaps. Only its three usual axioms appear.
+- **Written proofs:** some statements in the paper are only partly covered by Lean. The paper marks each one.
+? Honest labels | A table near the front of the paper lists them.
+- **Not refereed yet:** the paper is a preprint. No journal has reviewed it.
+? Next step | Other mathematicians now have to read it and compare it with earlier work.
+- **Still open:** one single move on the picture that works for *every* partition, without tickets and without counting.
+? The dream rule | The strip move comes close, but a few partitions escape it.
