@@ -5436,8 +5436,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "From a shuffle to a complex root",
-"meta": "Explanatory guide · 10 activities on descents and polynomial roots",
+"title": "One forbidden order spoils the zeros",
+"meta": "A counterexample to the poset conjecture · Our own full explanation with 6 pictures and activities",
 "href": "read/stanley-20.html",
 "state": "available",
 "kind": "explained",

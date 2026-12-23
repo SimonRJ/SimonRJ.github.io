@@ -1,0 +1,192 @@
+@title One forbidden order spoils the zeros
+@tile A counterexample to the poset conjecture
+@video stanley-20-solution
+@kicker Stanley Problem 20 · Solution by Brändén · The poset conjecture
+@lede Put tasks in order when some must come before others. Count the possible orders by their number of drops. For 26 years people believed that the resulting polynomial has only real zeros. In 2004 Petter Brändén found a very simple counterexample: two queues and one extra rule. This page proves everything, from the definition to the last step.
+@by Petter Brändén
+@paper Petter Brändén, “Counterexamples to the Neggers–Stanley conjecture”, version 2, 23 September 2004
+@source https://arxiv.org/abs/math/0408312v2
+@pdf https://arxiv.org/pdf/math/0408312v2
+@scope **What this page proves.** The paper has four pages. We prove its theorem completely and with elementary tools. Where the paper quotes results on Bessel functions, on limits of zeros and a theorem of Simion, we give short proofs. We found two small slips in the text and explain them in the last section. With exact whole-number arithmetic we checked the two examples of the paper and searched for the smallest examples of this type.
+@sym m,n | The lengths of the two queues.
+@sym W(t) | The sum of $t^{\text{number of drops}}$ over all allowed orders.
+@sym \tbinom nk | The number of ways to choose $k$ things from $n$.
+@sym k! | The product $1\cdot2\cdot3\cdots k$, with $0!=1$.
+@sym F(z) | The limit function, the sum of $z^k/(k!)^2$ over $k=0,1,2,\dots$
+@sym \gamma_{n,k} | The product $(1-\frac1n)(1-\frac2n)\cdots(1-\frac{k-1}n)$. It is close to 1 if $n$ is large.
+
+# 1. Orders with rules | The question
+? First socks, then shoes | Some tasks must wait for others.
+We have $p$ tasks with the numbers $1,\dots,p$ and some rules of the form “task $i$ before task $j$”. (The rules must not contradict each other.) Such a system is called a *partially ordered set*, or poset. An **allowed order** is a list of all tasks that respects the rules.
+? Many lists can be allowed | If there are no rules, all $p!$ lists are allowed. | Such problems appear when a mine plans its digging, a power station its maintenance, or a computer its programs.
+A **drop** in a list is a place where a number is followed by a smaller one. In $1\,3\,2\,4$ there is one drop, from 3 to 2. We count the allowed orders by their drops:
+? Descents | In mathematics a drop is called a descent.
+$$W(t)=\sum_{\text{allowed orders}}t^{\text{number of drops}}.$$
+? A polynomial that stores numbers | The coefficient of $t^k$ is the number of allowed orders with $k$ drops.
+:: Conjecture 1 (Neggers 1978, Stanley 1986) | paper: Conjecture 1 | status: check
+? The claim that turned out to be false | Many special cases had been proved.
+For each poset with numbers all zeros of $W(t)$ are real numbers.
+? Why did one believe this? | Without rules one gets the Eulerian polynomials, and these have only real zeros. So do many other examples.
+::
+Real zeros are valuable. If a polynomial with non-negative coefficients has only real zeros, then its coefficients rise to one peak and then fall. So the conjecture would have explained why so many counting sequences look like one hill.
+? One peak | This fact goes back to Isaac Newton.
+Joseph Neggers had asked the question for rules that fit the numbers: if $i$ must come before $j$, then $i\lt j$. Richard Stanley extended it to all numberings. Brändén’s examples disprove the extended version.
+? Two versions | The version of Neggers was disproved a little later by John Stembridge.
+
+# 2. Two queues | A count without effort
+? Merge two queues | Like two lanes of cars that become one.
+Our first poset consists of two queues: $1$ before $2$ before … before $m$, and $m+1$ before $m+2$ before … before $m+n$. An allowed order is a way to merge the two queues. There are $\tbinom{m+n}m$ ways: choose the places for the first queue.
+? Merging | Within each queue nobody overtakes.
+!merge | Merge two queues.
+? Choose who goes next | A drop occurs exactly when a car of the second queue is followed by one of the first queue.
+:: Lemma 2 (Counting the drops) | paper: Section 2 | status: full
+? A product of two binomial numbers | It explains the symmetric form.
+The number of ways to merge the two queues with exactly $k$ drops is $\tbinom mk\tbinom nk$.
+? Example $m=n=2$ | $1$, $4$, $1$ for zero, one and two drops. Together these are the 6 ways to merge.
+::
+:: Proof | status: full
+? The drops determine everything | Choose the numbers on both sides of the drops.
+In each queue the numbers increase, and all numbers of the second queue are larger than those of the first one. So a drop always goes from a number of the second queue to a number of the first one. Let the drops be $b_1\to a_1$, $b_2\to a_2$, …, $b_k\to a_k$ from left to right. Then $b_1\lt b_2\lt\cdots\lt b_k$ and $a_1\lt a_2\lt\cdots\lt a_k$. Conversely choose any $k$ numbers from the first queue and any $k$ from the second one. There is exactly one way to merge with these drops: first all of the first queue before $a_1$, then the second queue up to $b_1$, then the first queue from $a_1$ up to just before $a_2$, then the second queue after $b_1$ up to $b_2$, and so on. At the end come the rest of the first queue from $a_k$ on and then the rest of the second queue.
+? No other way | Between two drops the numbers must increase, so the part from the first queue comes first.
+::
+!corners | Drops as corners of a path.
+? A path in a grid | A step to the right for the first queue, a step up for the second one. The drops are the corners of one kind.
+So for two queues without further rules we get
+? All $k$ from 0 to the smaller queue | Let us call this polynomial $G(t)$.
+$$G(t)=\sum_{k\geq0}\tbinom mk\tbinom nk\,t^k.$$
+? Rodica Simion, 1984 | She showed that $G$ has only real zeros. We give another proof.
+:: Lemma 3 (Only real zeros) | paper: Section 2 | status: full
+? The conjecture is true for two queues | So the example is close to a positive case.
+Let $m\geq n$. Then $G(t)$ has $n$ different real zeros, all negative.
+? As many zeros as the degree | So there are no others.
+::
+:: Proof | status: full
+? Differentiate a simple polynomial $n$ times | Between two zeros of a function there is always a zero of its derivative.
+Look at $p(x)=x^n(1+x)^m$. It has the zeros 0 ($n$ times) and $-1$ ($m$ times). Differentiate once: a multiple zero loses one, and between $-1$ and $0$ a new zero appears. Differentiate again: again the two ends lose one zero, and now there are two zeros between them. After $n$ steps there are $n$ different zeros between $-1$ and 0, none at 0, and $m-n$ at $-1$. Together these are $m$, the degree. On the other hand, by the product rule
+? Count the zeros | In each step the zeros inside increase by one.
+$$\frac{p^{(n)}(x)}{n!}=\sum_k\tbinom nk\tbinom mk\,x^k(1+x)^{m-k}=(1+x)^m\,G\!\left(\frac x{1+x}\right).$$
+? Compare the terms | In the $k$th term $(1+x)^m$ is differentiated $k$ times and $x^n$ is differentiated $n-k$ times.
+So $G$ has the zero $t=x/(1+x)$ for each of the $n$ zeros $x$ between $-1$ and 0. These $t$ are different and negative.
+? A change of variables | The interval from $-1$ to 0 is stretched to all negative numbers.
+::
+!rolle | Zeros of the derivatives.
+? Differentiate | The zeros at the ends move inside, one by one.
+
+# 3. One more rule | The example
+? The smallest change | Forbid a single order.
+Now add one rule to the two queues: $m+1$ must come before $m$. So the first of the second queue comes before the last of the first queue.
+? The queues are linked | The rule goes against the numbers: the larger number $m+1$ has to come first.
+Which ways to merge are forbidden by this? Only those in which $m$ comes before $m+1$. But then the whole first queue comes before the whole second queue. This is the single order $1,2,3,\dots,m+n$, and it has no drop. So
+? One order less | The constant term 1 disappears.
+$$W(t)=G(t)-1=\sum_{k\geq1}\tbinom mk\tbinom nk\,t^k.$$
+? Shift the graph down by 1 | That is all that happens.
+For $m=n=2$ this is $4t+t^2$, with the real zeros 0 and $-4$. For small queues nothing bad happens. But if a graph is shifted down, it can lose zeros: hills that were only a little above the axis are now below it.
+? The danger | The number of real zeros can decrease by 2. Then two non-real zeros appear.
+!zeros | The zeros of $W$ in the plane.
+? Make the queues longer | Gold points are not on the real line. They come in mirror pairs.
+:: Theorem 4 (Brändén) | paper: Theorem 1
+? As many non-real zeros as you like | Not only a single example, but a whole family.
+For each number $M$ there is a number $N$ such that $W$ has more than $M$ non-real zeros whenever both queues are longer than $N$.
+? The conjecture fails badly | Not by accident for a special example, but always for long queues.
+::
+
+# 4. The limit is a wave | A famous function
+? What do long queues look like? | Rescale, and a limit appears.
+The coefficients grow very fast. So replace $t$ by $z/(mn)$. Since $\tbinom nk=\frac{n^k}{k!}\,\gamma_{n,k}$, we get
+? Divide out the growth | $\tbinom nk=\frac{n(n-1)\cdots(n-k+1)}{k!}$. Take $n$ out of each factor.
+$$G\!\left(\frac z{mn}\right)=\sum_k\gamma_{m,k}\,\gamma_{n,k}\,\frac{z^k}{(k!)^2}\;\longrightarrow\;F(z)=\sum_{k\geq0}\frac{z^k}{(k!)^2}.$$
+? For $m,n\to\infty$ | Each $\gamma$ tends to 1.
+:: Lemma 5 (The limit is uniform) | status: full
+? Close to each other on a whole interval | Not only at single points.
+For each $a>0$ and each $\varepsilon>0$ there is an $N$ such that for $m,n>N$ the difference between $G(z/(mn))$ and $F(z)$ is smaller than $\varepsilon$ for all $z$ between $-a$ and 0.
+? A band around $F$ | The graph of the polynomial stays inside it.
+::
+:: Proof | status: full
+? Split the sum | A few large terms and a small rest.
+All $\gamma$ lie between 0 and 1. So the difference is at most $\sum_k(1-\gamma_{m,k}\gamma_{n,k})\,a^k/(k!)^2$. Choose $K$ such that the terms with $k>K$ add up to less than $\varepsilon/2$. This is possible because $(k!)^2$ grows much faster than $a^k$. For the remaining finitely many $k$ all $\gamma$ tend to 1. So for large $m$ and $n$ this part is also smaller than $\varepsilon/2$.
+? Standard in analysis | First the tail, then finitely many terms.
+::
+!wave | The wave and its polynomials.
+? Longer queues follow the wave longer | The dashed line shows the height 1. After the shift by 1 it becomes the axis.
+The function $F$ is known in physics. With $z=-x^2/4$ it becomes $J(x)=F(-x^2/4)$, the *Bessel function* of order 0. It describes the vibration of a round drum.
+? A drum | Its zeros are the places where the membrane does not move. | Bessel functions also appear in radio signals, in cables and in heat flow. Every electrical engineer meets them.
+:: Lemma 6 (Small waves) | paper: Section 2 | status: full
+? The waves never reach 1 again | This is the crucial point.
+For all $z\lt0$ we have $-1\lt F(z)\lt1$.
+? So after the shift by 1 everything is below the axis | $F(z)-1\lt0$ for all $z\lt0$.
+::
+:: Proof | status: full
+? $J$ is an average of cosines | An average of numbers between $-1$ and 1.
+Take the average of $\cos(x\cos\theta)$ over all angles $\theta$ of a full circle. Use the series of the cosine. The average of $(\cos\theta)^{2k}$ is $\tbinom{2k}k/4^k$. (Write $\cos\theta$ as half the sum of $e^{i\theta}$ and $e^{-i\theta}$ and expand: only the middle term has a non-zero average.) So the average is
+? Term by term | $\frac1{(2k)!}\tbinom{2k}k=\frac1{(k!)^2}$.
+$$\sum_k\frac{(-1)^kx^{2k}}{(2k)!}\cdot\frac{\tbinom{2k}k}{4^k}=\sum_k\frac{(-x^2/4)^k}{(k!)^2}=J(x).$$
+? The same series | So $J(x)$ is this average.
+For $x\neq0$ the values $\cos(x\cos\theta)$ are at most 1 and at least $-1$, and they are not constant. So the average lies strictly between.
+? Averages are less extreme | Only a constant function reaches its maximum on average.
+::
+:: Lemma 7 (Infinitely many zeros) | paper: Section 2 | status: full
+? A wave that never stops | We compare it with the sine.
+$J(x)$ changes its sign infinitely often for $x>0$. So $F(z)$ changes its sign infinitely often for $z\lt0$.
+? One change in each interval of length $\pi$ | For $J$. In terms of $z$ the distances become larger and larger.
+::
+:: Proof | status: full
+? A differential equation | It says how strongly the curve is bent back to the axis.
+From the series one checks $z\,F''+F'=F$. For $u(x)=\sqrt x\,J(x)$ this becomes
+? A calculation | Insert $z=-x^2/4$ and use the chain rule.
+$$u''=-\left(1+\frac1{4x^2}\right)u.$$
+? Bent more strongly than the sine | The sine satisfies $v''=-v$.
+Suppose $u>0$ on an interval from $c$ to $c+\pi$. Let $v=\sin(x-c)$, which is also positive there. Look at $D=u'v-uv'$. Its derivative is $u''v-uv''=-\frac1{4x^2}uv\lt0$. So $D$ decreases. But at the left end $D=-u(c)\leq0$, and at the right end $D=u(c+\pi)\geq0$. This is a contradiction. The case $u\lt0$ is the same with $-u$. So $u$ has a zero in each open interval of length $\pi$.
+? Sturm’s comparison | A stronger pull to the axis means more zeros.
+At a zero $u$ really changes its sign. Otherwise $u=u'=0$ at this point, and then the differential equation gives $u=0$ everywhere, which is false.
+? Position and speed 0 | Then a pendulum never starts to move.
+::
+!compare | The sine and the Bessel wave.
+? Shift the sine | Between two zeros of the sine there is always a zero of the wave.
+
+# 5. The end of the proof | Counting zeros
+? Many zeros before, none after | That is the plan.
+:: Proof of Theorem 4 | paper: Theorem 1 | status: full
+? Put the lemmas together | $G$ has only real zeros. After the shift most of them are gone.
+**Choose an interval.** By Lemma 7 there is an $a>0$ such that $F$ changes its sign at least $M+3$ times between $-a$ and 0. Choose points in between where $F$ is alternately positive and negative.
+? Mark the hills and valleys | Finitely many points.
+**Choose $N$.** By Lemma 5, for large $m,n$ the function $g(z)=G(z/(mn))$ is so close to $F$ that it has the same signs at these points. So $g$ has at least $M+3$ zeros between $-a$ and 0. We need a second property: $g(z)\lt1$ for all $z$ with $-a\leq z\lt0$. Away from 0 this follows from Lemmas 5 and 6, since there $F$ stays below 1 by a fixed amount. Near 0 it is true because $g(z)=1+\gamma z+\cdots$ increases there from left to right.
+? Near 0 one has to look more closely | For $-1\leq z\lt0$ the terms of the series alternate and become smaller. So $g(z)-1$ has the sign of its first term $z$.
+**Count.** Let $n$ be the length of the shorter queue. By Lemma 3 $g$ has exactly $n$ zeros, all real and different. Say $r\geq M+3$ of them lie between $-a$ and 0. The others are $n-r$ zeros to the left of $-a$. Now we count the solutions of $g(z)=1$. These are the zeros of $W$, rescaled.
+? Where can $g$ have the height 1? | At 0, but not between $-a$ and 0, and not to the right of 0, where $g>1$.
+How many solutions are there to the left of $-a$? Between two solutions of $g=1$ there is a zero of the derivative $g'$. And $g'$ has degree $n-1$, with exactly one zero between each two neighbouring zeros of $g$. So to the left of $-a$ there are at most $n-r$ zeros of $g'$. Hence there are at most $n-r+1$ solutions, also if one counts multiple solutions several times.
+? Rolle’s theorem again | One more solution than turning points.
+Together with $z=0$ we get at most $n-r+2$ real zeros of $W$. But $W$ has $n$ zeros. So at least $r-2\geq M+1$ zeros are not real.
+? Done | The conjecture of Neggers and Stanley is false.
+::
+The argument also explains *why* it is false. The zeros of $G$ are zeros of a wave whose hills become flat. It is enough to move the axis a little, and most crossings disappear.
+? A fragile property | Having only real zeros can be destroyed by a small change.
+
+# 6. Explicit examples | How long must the queues be?
+? Theorem 4 only says “long enough” | How long is that?
+By exact arithmetic one can count the real zeros of a polynomial with whole-number coefficients. The method is due to Jacques Charles François Sturm (1829): a chain of divisions with remainder, and then only signs are counted. The paper gives two examples.
+? No rounding | So the result is a proof, not only a picture.
+- For $m=n=11$ two zeros are not real, approximately $-0.10902\pm0.01308\,i$.
+? We confirmed the count | 9 different real zeros, degree 11.
+- For $m=36$, $n=6$ we have $W=216t+9450t^2+142800t^3+883575t^4+2261952t^5+1947792t^6$, and two zeros are not real.
+? Degree 6 only | We confirmed the coefficients and the count.
+We searched further with our own program. For each length $n$ of the shorter queue this table shows the smallest $m$ for which non-real zeros appear.
+? Our search | For $n\leq5$ we found none up to $m=129$.
+| $n$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ |
+? The shorter queue | It is also the degree of $W$.
+| smallest $m$ | $36$ | $20$ | $15$ | $12$ | $11$ | $11$ |
+? The longer queue | So $36$ and $6$ in the paper is the first case for $n=6$.
+So the smallest examples of this kind have $9+12=21$ or $10+11=21$ tasks. John Stembridge later found counterexamples with only 10 tasks and other rules. One of them has been checked completely by a computer proof system, and this site shows that proof on its Lean page.
+? Even smaller | With 10 tasks there are more kinds of rules, and one needs a clever search.
+
+# 7. Remarks | Two slips, and what survived
+? Reading carefully | Small errors happen in good papers too.
+**First slip.** In the formula for the Bessel function the paper has $(-z^2/2)^k$. It should be $(-z^2/4)^k$. One sees this from the average in Lemma 6: the term for $k=1$ is $-\frac{x^2}2\cdot\frac12=-\frac{x^2}4$. This does not matter for the proof, since only the properties of $F$ are used.
+? A harmless factor | It only changes the scale.
+**Second slip.** In the last remark, and in the definition of the second queue, an $n$ is printed where $m$ is meant. The extra rule is “$m+1$ before $m$”. It is this rule that does not fit the numbers.
+? Check with the example | For $m=n=2$ the paper lists five orders. In all of them 3 comes before 2.
+The paper also says briefly that one “loses” the zeros in the interval. We added the count of zeros to the left of it. This is why we asked for $M+3$ sign changes and not only $M+1$.
+? A gap that is easy to close | One must exclude that new real zeros appear elsewhere.
+And what survived of the conjecture? For large classes of posets the coefficients still have one peak. Brändén, and also Victor Reiner and Volkmar Welker, proved this for posets in which all longest chains have the same length and the rules fit the numbers. So the hill is more stable than the real zeros.
+? A weaker statement can still be true | A false conjecture often shows the way to a better one.
+What can one learn? A pattern that holds in a thousand small cases can fail in larger ones. A good test is to ask: what happens in the limit? The limit of these polynomials is a wave, and waves with decreasing hills do not survive a shift.
+? Think about large cases | Engineers test bridges and power lines for extreme loads for the same reason.
