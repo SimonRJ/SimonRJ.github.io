@@ -4552,8 +4552,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Multiply two permutation labels",
-"meta": "Lam’s inversion diagrams",
+"title": "Multiply Schubert polynomials by moving boxes",
+"meta": "A counting rule for the numbers in a product · Our own full explanation with 6 pictures and activities",
 "href": "read/stanley-11.html",
 "state": "available",
 "badge": "Interactive",

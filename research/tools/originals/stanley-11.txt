@@ -1,0 +1,244 @@
+@title Multiply Schubert polynomials by moving boxes
+@tile A counting rule for the numbers in a product
+@skip bruhat braid
+@kicker Stanley Problem 11 · New solution · Schubert polynomials
+@lede Multiply two Schubert polynomials and the result is a sum of others, with whole numbers in front. For decades nobody could say what these numbers count. Thomas Lam gives a rule: move boxes up and to the right in all possible ways, fill in a table, and count its odd rows.
+@by Thomas Lam
+@paper Thomas Lam, “A combinatorial rule for Schubert multiplication”, version 2, 17 December 2026
+@source https://arxiv.org/abs/2612.22673v2
+@pdf https://arxiv.org/pdf/2612.22673v2
+@scope **What this page proves.** We prove why odd rows count the rank of a table, why the table comes from moves of triangular matrices, and why the count can never be too large. We quote three published facts: the character formula of Kraśkiewicz and Pragacz, the Pieri rule, and a statement of Watanabe about weights. The last step, that the count is never too small, is given with its main construction and partly outlined. The paper is very new and, as far as we know, not yet refereed. The author states that AI tools were used in the work and that he takes full responsibility for it. We tested the rule on 396 products by computer, and it was right each time.
+@sym \mathfrak S_w | The Schubert polynomial of the permutation $w$.
+@sym c_{u,v}^{w} | The number in front of $\mathfrak S_w$ in the product $\mathfrak S_u\mathfrak S_v$.
+@sym D(w) | The boxes $(i,j)$ with $i\lt j$ and $w(i)\gt w(j)$: the inversions of $w$.
+@sym \sigma | A row name of the table: the new row numbers of the boxes, sorted.
+@sym \tau | A column name of the table: the new column numbers, sorted.
+@sym R_w | All combinations that can be reached from the boxes of $w$ by upward moves.
+@sym h_t(L) | The number of independent $t$-tests on the space $L$.
+
+# 1. A product with whole numbers in front | The question
+? Multiply and sort | The product of two polynomials from a family is again a mixture of the family.
+Schubert polynomials are a family of polynomials, one polynomial $\mathfrak S_w$ for each permutation $w$. For example $\mathfrak S_{132}=x_1+x_2$ and $\mathfrak S_{213}=x_1$. Every product is a sum of members of the family:
+? One line for each permutation | We write a permutation as the list of its values. So 132 sends 1 to 1, 2 to 3 and 3 to 2.
+$$\mathfrak S_u\,\mathfrak S_v=\sum_wc_{u,v}^{w}\,\mathfrak S_w.$$
+? The numbers in question | For instance $(x_1+x_2)^2=x_1x_2+(x_1^2+x_1x_2+x_2^2)$, that is $\mathfrak S_{132}^2=\mathfrak S_{2314}+\mathfrak S_{1423}$.
+The numbers $c_{u,v}^w$ are never negative. Geometry explains this: each one counts the solutions of a puzzle about lines and planes in general position. But a number that counts should also have a simple list behind it, which one could write down. To find such a list is problem 11 in Stanley’s collection.
+? A count without a list | We know that the answer is a number of things. We did not know which things. | Such intersection counts also turn up in robotics, where one asks in how many positions a machine arm can reach a target.
+!product | Choose two permutations and see their product.
+? Small products | All numbers here are 1. Larger permutations give larger numbers.
+
+# 2. The rule | Move boxes, fill a table, count odd rows
+? Learn it first, prove it later | You need only boxes and even or odd numbers.
+For a permutation $w$ draw a box in row $i$ and column $j$ whenever $i\lt j$ and $w(i)\gt w(j)$. These boxes form the diagram $D(w)$. All of them lie to the right of the diagonal. The number of boxes is the *length* of $w$. The number $c_{u,v}^w$ can only be different from 0 if the length of $w$ is the sum of the other two. We assume this from now on.
+? Inversions as boxes | The permutation 231 has two inversions. Its boxes are $(1,3)$ and $(2,3)$.
+:: Definition 1 (Placement) | paper: Definition 1.1
+? Move all boxes | The boxes of $u$ and $v$ together fill the places of $w$ exactly.
+A **placement** moves the boxes of $D(u)$ and of $D(v)$ onto the places of $D(w)$, one box on each place. A box may only go up or stay in its row, and only go right or stay in its column.
+? Up and right | A box at $(i,j)$ may go to $(a,b)$ if $a\leq i$ and $b\geq j$.
+::
+For each placement write down two names. The **row name** $\sigma$: for each row of $D(u)$, and then for each row of $D(v)$, list the *new row numbers* of its boxes in increasing order. The **column name** $\tau$: for each column of $D(u)$, and then of $D(v)$, list the *new column numbers* in increasing order. Now make a table. Its rows are the row names in dictionary order, its columns are the column names. Each entry counts the placements with these two names.
+? Forget a little | The names do not say which box went where. They only remember the rows or the columns. So several placements can have the same names.
+!place | Step through the placements of an example.
+? Two diagrams, one target | The numbers in the boxes tell where each box goes.
+:: Definition 2 (Odd row) | paper: Definition 1.2
+? A test with columns | Choose some columns and add up the entries in each row.
+A row of the table is **odd** if one can choose some of the columns such that the sum over these columns is odd in this row and even in all rows above it.
+? New information | The row contains something, modulo 2, that the rows above do not have.
+::
+:: Theorem 3 (Lam’s rule) | paper: Theorem 1.3
+? The answer to problem 11 | A number of rows is a number of things that you can list.
+The number $c_{u,v}^w$ is equal to the number of odd rows of the table.
+? Checked by computer | We compared the rule with the true products in 396 cases. It was right every time.
+::
+!odd | Choose columns and hunt for odd rows.
+? A table with 12 placements | Two rows are odd. And $\mathfrak S_{624315}$ appears 2 times in the product.
+
+# 3. Odd rows measure a rank | From counting to linear algebra
+? What do odd rows have to do with it? | They count how many rows are really different when only even and odd matter.
+Replace each entry of the table by 0 if it is even and by 1 if it is odd. Calculate with $1+1=0$. This is the number system $\mathbb F_2$ of computers. The **rank** of a table is the number of rows that cannot be combined from the rows above them.
+? Bits | $\mathbb F_2$ has only the numbers 0 and 1. Adding is the same as the logical operation “exclusive or”. | Error-correcting codes in phones and spacecraft use linear algebra over $\mathbb F_2$.
+:: Lemma 4 (Odd means independent) | paper: proof of Theorem 1.3 | status: full
+? One simple fact of linear algebra | A row is odd exactly if it is not a sum of rows above it.
+The number of odd rows is the rank of the table over $\mathbb F_2$.
+? Two ways to say it | The columns are witnesses. They show that the row is new.
+::
+:: Proof | status: full
+? Choose columns, or solve equations | It is the same thing.
+A choice of columns adds up some entries in each row. If a row is the sum of some rows above it, and all rows above give an even number, then this row gives an even number too. So it is not odd. Now suppose that a row is not a sum of rows above it. Then there is a linear function that is 0 on all rows above and 1 on this row. Over $\mathbb F_2$ a linear function just adds up the entries of some columns. These columns show that the row is odd.
+? Functions are choices | Each column is either used or not. That is why $\mathbb F_2$ fits so well.
+::
+So the rule says: $c_{u,v}^w$ is a rank. Lam proves a stronger statement that holds in every number system. For this the entries need signs. A placement is a rearrangement of the boxes, so it has a sign $+1$ or $-1$, like a permutation. Let the **signed table** add up these signs.
+? Signs disappear modulo 2 | Since $-1=1$ in $\mathbb F_2$, both tables are the same there.
+:: Theorem 5 (The number is a rank) | paper: Theorem 1.6
+? The real main theorem | The rank of the signed table is always the right number.
+Over every field the rank of the signed table is $c_{u,v}^w$.
+? Theorem 3 follows | Use the field $\mathbb F_2$ and Lemma 4.
+::
+It is important that the rank over $\mathbb F_2$ is not smaller than over the usual numbers. For tables in general this can happen. For these tables it does not, and this is part of the theorem.
+? A small miracle | For example, the table with rows $(1,1)$ and $(1,-1)$ has rank 2 over the usual numbers, but rank 1 over $\mathbb F_2$.
+
+# 4. Where the table comes from | Moves of triangular tables
+? Boxes in motion | The placements appear when we multiply out a product of matrices.
+Take one symbol $e_{ij}$ for each place $(i,j)$ above the diagonal. Two kinds of moves act on them:
+? Rows and columns | Think of a table of numbers. You may add multiples of a row to a row above it, and multiples of a column to a column on the right.
+- a **row move** sends $e_{ij}$ to $\sum_{a\leq i}x_{ai}\,e_{aj}$,
+? Upwards | The numbers $x_{ai}$ can be chosen freely. With $x_{ii}$ the box stays in its row.
+- a **column move** sends $e_{ij}$ to $\sum_{b\geq j}y_{jb}\,e_{ib}$.
+? To the right | The two kinds of moves do not disturb each other. You may do them in any order.
+For a set $D$ of boxes let $e_D$ be the product of its symbols, with the rule $e\cdot e'=-e'\cdot e$. So a product with the same symbol twice is 0, as two boxes cannot share a place. (This is called an *exterior* product.)
+? Two boxes, one place | If $e\cdot e=-e\cdot e$, then $e\cdot e=0$. | Electrons obey the same rule: no two of them can be in the same state.
+!moves | One box is moved by a row move and a column move.
+? All ways at once | The result is a sum over all places the box can reach.
+Start with $e_{D(u)}$ and $e_{D(v)}$. Use a row move and a column move on each of them, with four independent sets of numbers $x,y,x',y'$. Multiply the two results and ask for the coefficient of $e_{D(w)}$.
+? Every box goes somewhere | The boxes of $u$ and $v$ land on the places of $w$, one box on each place.
+:: Proposition 6 (The table is a pairing) | paper: Section 3 | status: full
+? Multiply out | Each term belongs to one placement.
+This coefficient is $\sum_{\sigma,\tau}\widetilde m(\sigma,\tau)\,x^\sigma y^\tau$. Here $\widetilde m(\sigma,\tau)$ is the entry of the signed table, $x^\sigma$ is a product of variables $x$, $x'$ determined by the row name, and $y^\tau$ a product of variables $y$, $y'$ determined by the column name.
+? Names become monomials | A box from row $i$ that goes to row $a$ gives a factor $x_{ai}$.
+::
+:: Proof | status: full
+? One factor for each box | Collect the factors of rows and of columns.
+Multiplying out means choosing for each box a new place $(a,b)$ up and to the right. The product is not 0 only if all places are different, and it gives $\pm e_{D(w)}$ only if the places are those of $D(w)$. So the terms are the placements, and the sign is the sign of the rearrangement. A box that goes from $(i,j)$ to $(a,b)$ contributes $x_{ai}\,y_{jb}$. The product of all the $x$-factors tells us, for each old row, how often each new row occurs. That is exactly the row name. In the same way the $y$-factors are the column name.
+? Sorting is harmless | The factors commute. So only the sorted lists matter.
+::
+Look at the two halves separately. The row moves produce a family of vectors: the coefficients $v_\sigma$ of the monomials $x^\sigma$. The column moves, together with “read off $e_{D(w)}$”, produce a family of measuring functions $\lambda_\tau$. The signed table contains the values $\lambda_\tau(v_\sigma)$.
+? Vectors and measurements | A table of measurements has a rank: the number of independent measurements on the space spanned by the vectors. | An engineer would say: how many sensors really tell us something new?
+
+# 5. Spaces and tests | The rank gets a meaning
+? Names for the two halves | One half gives a space, the other half gives tests on it.
+:: Definition 7 (Upward spaces and tests) | paper: Definitions 2.1 to 2.4
+? Everything reachable | Allow all row moves and all sums.
+Let $R_w$ be the space spanned by everything that row moves can make from $e_{D(w)}$. An **upward space** is any space that is closed under row moves. A **$t$-test** on an upward space $L$ first applies a map built from column moves and then reads off the coefficient of $e_{D(t)}$. Let $h_t(L)$ be the number of linearly independent $t$-tests on $L$.
+? The space for $u$ and $v$ | Pairs of a vector from $R_u$ and one from $R_v$ span an upward space, called $R_u\otimes R_v$. Row moves act on both parts at the same time.
+::
+:: Proposition 8 (The rank counts tests) | paper: Proposition 2.6 | status: full
+? What the table measures | Nothing is missing: the table contains all vectors and all tests.
+The rank of the signed table for $u,v,w$ is $h_w(R_u\otimes R_v)$.
+? A new form of the claim | We now have to show $h_w(R_u\otimes R_v)=c_{u,v}^w$.
+::
+:: Proof | status: full
+? Enough vectors, enough tests | Both families span everything.
+By definition the vectors $v_\sigma$ span $R_u\otimes R_v$. For the tests we need all maps that commute with row moves. Such a map cannot mix rows, because it commutes with stretching a single row. And if we know what it does with $e_{j-1,j}$, the box next to the diagonal, then we know it for all boxes above, because they are reached by row moves. So it must be a column move, the same one in every row. For two inputs it is a column move on each, followed by adding. Hence the $\lambda_\tau$ span all $w$-tests. The rank of the table of values is then the number of independent tests on the space.
+? Commuting is a strong condition | “It does not matter whether you go up first or right first” leaves only one kind of map.
+::
+Upward spaces have a fingerprint. Give a product of boxes the monomial in which the exponent of $x_i$ is the number of boxes in row $i$. The **character** $\mathrm{ch}\,L$ adds up these monomials over a basis of $L$.
+? Count boxes in rows | For $R_{132}$ there are two vectors, $e_{23}$ and $e_{13}$. The character is $x_2+x_1$.
+:: Fact 9 (Kraśkiewicz and Pragacz) | paper: equation (3) | status: quoted
+? Schubert polynomials are fingerprints | That is why these spaces enter the story.
+$\mathrm{ch}\,R_w=\mathfrak S_w$ for each permutation $w$, over every field.
+? Products become pairs | So $\mathrm{ch}(R_u\otimes R_v)=\mathfrak S_u\mathfrak S_v$.
+::
+So $R_u\otimes R_v$ has the character $\sum_wc_{u,v}^w\,\mathfrak S_w$. It looks as if it were built from $c_{u,v}^w$ copies of each $R_w$. The tests should tell us how many copies there are. We show first that they never report too many.
+? Building blocks | A fingerprint tells us the total mixture. Tests find the blocks one by one.
+
+# 6. Never too many | The tests give a lower bound
+? One half of the theorem | Every independent test finds its own copy of a block.
+Each monomial is the row count of exactly one permutation $t$: the numbers of boxes in the rows of $D(t)$ determine $t$. So every vector of pure type belongs to a permutation $t$, and we write $L[t]$ for the space of these vectors. Put the permutations in a certain order $\prec$ (dictionary order of their inverses).
+? Row counts are codes | The list of row counts is called the Lehmer code. It is used in computing to number permutations.
+:: Fact 10 (Watanabe) | paper: Lemma 4.1 | status: quoted
+? A smallest type | It makes it possible to take off one layer after the other.
+Consider all products of boxes whose column counts are those of $D(t)$. If such a product has type $s$, then $t\preceq s$. And the only product of type $t$ itself is $e_{D(t)}$.
+? $e_{D(t)}$ stands at the bottom | Everything else with these column counts comes later in the order.
+::
+:: Proposition 11 (Tests never overcount) | paper: Proposition 2.7 | status: full
+? A comparison of polynomials | “$\geq$” means: for each monomial, the coefficient on the left is at least the one on the right.
+For every upward space $L$ we have $\mathrm{ch}\,L\geq\sum_th_t(L)\,\mathfrak S_t$. If equality holds, then $h_t(L)$ is the coefficient of $\mathfrak S_t$ in $\mathrm{ch}\,L$.
+? Equality is the goal | A space with equality is called **sharp**. For a sharp space the tests find everything.
+::
+:: Proof | status: full
+? Take off layers | One layer for each permutation $t$.
+Let $L_{\leq t}$ be the upward space made from all vectors of type $s\preceq t$ in $L$, and $L_{\prec t}$ the one made from the types before $t$. Take $h=h_t(L)$ independent $t$-tests. Before reading off the coefficient, we may throw away all products whose column counts are not those of $D(t)$. This changes nothing in the tests. So we have $h$ maps from $L$ to the space of Fact 10.
+? Prepare the tests | Now the fact can be applied to the images.
+A map keeps types. By Fact 10 vectors of type before $t$ go to 0, so $L_{\prec t}$ goes to 0. And vectors of type $t$ go to multiples of $e_{D(t)}$. As the tests are independent, the $h$ maps together send $L[t]$ onto all lists of $h$ numbers. With row moves we reach $h$ copies of $R_t$. So the layer $L_{\leq t}/L_{\prec t}$ is large enough to cover $h$ copies of $R_t$, and its character is at least $h\,\mathfrak S_t$. Add up all layers.
+? The factor space | The layer contains what is new at $t$. | The number of copies is the number of independent tests.
+If equality holds, then $\mathrm{ch}\,L=\sum h_t(L)\mathfrak S_t$. Schubert polynomials are linearly independent, so the numbers $h_t(L)$ are the coefficients.
+? Only one way to write it | A polynomial has only one expression in Schubert polynomials.
+::
+!layers | A space is taken apart into layers.
+? Blocks and tests | Each block is seen by one test.
+
+# 7. Never too few | The space of pairs is sharp
+? The other half | We must find enough tests. Lam constructs them for simple products and then climbs up.
+It remains to show that $R_u\otimes R_v$ is sharp. The idea: replace $R_v$ first by something simpler. Let $V_k$ be the span of the $k$ boxes in column $k+1$, and $\Lambda^dV_k$ the products of $d$ different boxes from this column. Its character is $e_d(x_1,\dots,x_k)$, the sum of all products of $d$ different variables.
+? One column at a time | For $k=3$ and $d=2$: $x_1x_2+x_1x_3+x_2x_3$.
+:: Fact 12 (Pieri rule) | paper: Section 5 | status: quoted
+? Multiplying by a simple factor | All numbers are 0 or 1 here.
+$\mathfrak S_z\cdot e_d(x_1,\dots,x_k)=\sum_t\mathfrak S_t$, over all $t$ that are reached from $z$ by $d$ exchanges of the following kind. Each exchange swaps the values at two places $p\leq k\lt q$, adds exactly one inversion, and the values at $q$ (before the exchange) go down from step to step.
+? A chain of exchanges | For each endpoint $t$ there is only one such chain, and the places $p$ are all different.
+::
+:: Lemma 13 (What one exchange does to the boxes) | paper: Lemma 5.2 | status: full
+? Boxes move up and right | One new box appears, some others are shifted.
+Let $y(p)=a\lt b=y(q)$, and let $t$ arise from $y$ by exchanging these two values, with one more inversion. Then $D(t)$ arises from $D(y)$ like this: add the box $(p,q)$; move the box $(q,s)$ up to $(p,s)$ for all $s\gt q$ with $a\lt y(s)\lt b$; move the box $(i,p)$ right to $(i,q)$ for all $i\lt p$ with $a\lt y(i)\lt b$. All other boxes stay.
+? Just what we need | Upward moves and moves to the right are the two kinds of moves of Section 4.
+::
+!cover | An exchange and its effect on the diagram.
+? Three things happen | One box is new, one goes up, one goes right.
+:: Proof | status: full
+? Compare inversions | Only pairs that involve the places $p$ or $q$ can change.
+Since only one inversion is added, no place between $p$ and $q$ has a value between $a$ and $b$. Take $s\gt q$. In $y$, the box $(q,s)$ is there if $y(s)\lt b$ and $(p,s)$ is there if $y(s)\lt a$. After the exchange the conditions are swapped. So a change occurs only if $a\lt y(s)\lt b$, and then $(q,s)$ is replaced by $(p,s)$. The argument for $i\lt p$ is the same with columns. For places between $p$ and $q$ nothing changes, since their values are smaller than $a$ or larger than $b$.
+? 444 cases | We also checked the lemma for all such exchanges of five things.
+::
+:: Lemma 14 (Simple products are sharp) | paper: Lemma 5.3 | status: outline
+? One test for each term | The Pieri rule tells us which tests we must find.
+For every permutation $z$ the space $R_z\otimes\Lambda^dV_k$ is sharp.
+? Why this is enough | By Fact 12 each $\mathfrak S_t$ appears at most once. So one non-zero $t$-test for each $t$ in the Pieri rule is all we need.
+::
+:: Proof (main idea) | status: outline
+? Follow the chain | Make the exchanges one after another, on vectors and on tests.
+Let $t$ be the end of a chain with exchanges $(p_1,q_1),\dots,(p_d,q_d)$. Build a vector: in $R_z$ make the upward moves of Lemma 13 for all exchanges. In $\Lambda^dV_k$ take the boxes in the rows $p_1,\dots,p_d$. Build a test: make the moves to the right for all exchanges, and spread the column $k+1$ over the columns $q_1,\dots,q_d$. Then multiply the two parts and read off $e_{D(t)}$. By Lemma 13 the boxes come from $D(z)$ to $D(t)$, and the second factor supplies the $d$ new boxes $(p_j,q_j)$.
+? Vector and test share the work | The vector goes up, the test goes right.
+One must show that nothing cancels. The new boxes could also be spread in a different order, with $(p_j,s)$ for a wrong column $s=q_r$, $r\gt j$. But the values at the places $q$ go down along the chain. This implies that the box $(p_j,s)$ is already there. A product with the same box twice is 0. So only the right order survives, and the test is $\pm1$ on the vector.
+? The rule against doubles | The condition in the Pieri rule is used exactly here.
+::
+:: Lemma 15 (Sharpness passes to the kernel) | paper: Lemma 5.4 | status: full
+? Subtracting sharp spaces | If the whole and the quotient are sharp, so is the rest.
+Let $\pi:L\to L''$ be an allowed map (built from column moves) onto $L''$ with kernel $L'$, and let $L''$ be sharp. Then $h_t(L)=h_t(L')+h_t(L'')$ for all $t$. So $L$ is sharp exactly if $L'$ is.
+? The numbers add up | Characters add up too: $\mathrm{ch}\,L=\mathrm{ch}\,L'+\mathrm{ch}\,L''$.
+::
+:: Proof | status: full
+? Sort the tests of $L$ | Restrict them to the kernel.
+Every test on $L'$ comes from a test on $L$, because tests are given by formulas that make sense on the larger space. So restricting tests from $L$ to $L'$ is onto. Which tests become 0 on $L'$? They have the form $\bar\lambda\circ\pi$ with a linear function $\bar\lambda$ on $L''$. We claim that $\bar\lambda$ is a test on $L''$. As in Proposition 11, a $t$-test is 0 on all types except $t$, and 0 on $L_{\prec t}$. So $\bar\lambda$ has the same two properties on $L''$. For a sharp space the layer at $t$ is exactly $h_t(L'')$ copies of $R_t$. So the functions with these two properties form a space of dimension $h_t(L'')$, and all of them are tests.
+? Sharp means: no gaps | On a sharp space the two simple properties already characterise tests.
+So the tests that vanish on $L'$ are just the tests of $L''$, and the dimensions add up. Then the two sides of the inequality in Proposition 11 add up as well.
+? One equality gives the other | If two of the three spaces are sharp, so is the third.
+::
+:: Proposition 16 (Pairs are sharp) | paper: Proposition 2.8 | status: full
+? The last step | Build a large sharp space that contains the one we want, and peel off the rest.
+For all $u$ and $v$ the space $R_u\otimes R_v$ is sharp.
+? Based on Lemma 14 | So this proof is complete once Lemma 14 is granted.
+::
+:: Proof | status: full
+? Up, then down | First multiply by simple factors. Then remove layers.
+**Up.** If $L$ is sharp, so is $L\otimes\Lambda^dV_k$. Indeed, by Proposition 11 a sharp $L$ is a tower of layers $R_t$, and the projections onto them are allowed maps. Tensor the tower with $\Lambda^dV_k$. Each layer becomes $R_t\otimes\Lambda^dV_k$, which is sharp by Lemma 14. Now use Lemma 15 for one layer after the other.
+? Sharp times simple is sharp | The number of layers does not matter.
+**A big sharp space.** Let $T_v$ be the span of all products of boxes with the same column counts as $D(v)$. Column by column, it is a product of spaces $\Lambda^dV_k$. So $R_u\otimes T_v$ is sharp, starting from the sharp space $R_u$.
+? A space with a simple structure | In each column choose the right number of boxes, without any other condition.
+**Down.** By Fact 10 the lowest layer of $T_v$ is $R_v$, and all other layers are $R_s$ with $s$ later than $v$. Use induction, beginning with the last permutation: we may assume that all $R_u\otimes R_s$ with $s$ after $v$ are sharp. Remove these layers from $R_u\otimes T_v$ one at a time. By Lemma 15 the rest stays sharp. In the end $R_u\otimes R_v$ is left.
+? Like carving a statue | Start with a large block and take away what does not belong.
+::
+:: Proof of Theorems 3 and 5 | paper: end of Section 2 | status: full
+? Four equalities | Each one was shown in one of the sections above.
+$$c_{u,v}^w=[\mathfrak S_w]\,\mathrm{ch}(R_u\otimes R_v)=h_w(R_u\otimes R_v)=\text{rank of the signed table}.$$
+? Read from left to right | Fact 9, then Propositions 11 and 16, then Proposition 8.
+Over $\mathbb F_2$ the signs do not matter, and by Lemma 4 the rank is the number of odd rows.
+? The circle is closed | From geometry to spaces, from spaces to tables, from tables to odd and even. One detail: Sections 4 to 7 use a field with infinitely many elements. But a rank does not change if we pass from $\mathbb F_2$ to a larger field that contains it.
+::
+
+# 8. An old rule inside the new one | Tableaux come back
+? A check with a famous case | For special permutations the numbers have been known since the 1930s.
+A permutation is called *$k$-Grassmannian* if its values go up from place 1 to $k$ and again from place $k+1$ on. For such permutations Schubert polynomials are Schur polynomials, and the numbers are counted by the **Littlewood–Richardson rule**: count certain fillings of boxes with numbers.
+? One descent | For example 135246 with $k=3$: up, one step down, up again.
+:: Proposition 17 (Odd rows are tableaux) | paper: Proposition 6.1 | status: outline
+? The new rule contains the old one | There is a direct translation.
+Let $u,v,w$ be $k$-Grassmannian. In an odd row name, all boxes of $D(v)$ stay in their rows. The part for $D(u)$ gives a filling: if a box from row $i$ goes to row $a$, write the number $k+1-i$ in row $k+1-a$. This translates the odd rows one-to-one into the Littlewood–Richardson fillings.
+? We tested it | In 230 triples with 181 odd rows the translation always gave correct and different fillings.
+::
+:: Proof (idea) | status: outline
+? A game of pairs | Suppose a rule of the filling is broken. Then placements can be paired off.
+If the numbers in the filling broke one of the order rules, some column would have to hold two marked boxes. Exchanging the images of the first two of them gives another placement with the same column name. This pairs up all placements that are counted, so their number is even. But for an odd row it is odd. Hence no rule is broken. Since both sides have the same number of elements, the translation reaches every filling.
+? Even and odd again | A pairing without leftovers shows that a number is even.
+::
+What does the new rule not give? To decide whether a row is odd one has to look at many placements at once. So it is not a rule of the kind “list the objects and check each one quickly”. Igor Pak has conjectured that no such quick rule exists. Lam’s rule does not contradict this.
+? How simple can a rule be? | Computer science has a precise name for quick checking: the class #P. | Questions like this decide which counting problems computers can solve in practice.
+Earlier in the same month another paper, by Hunter Spink and Vasu Tewari, appeared with a different non-negative formula for the same numbers. It has its own reader on this site.
+? Two answers in one month | After decades without one. You can compare the two methods.
