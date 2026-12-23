@@ -2669,7 +2669,7 @@ window.PROBLEMS = [
 "badge": "Interactive",
 "also": [
 {
-"title": "Loehr’s second bijection",
+"title": "Turning a proof by algebra into a perfect matching",
 "href": "read/opac-030b.html"
 }
 ],
