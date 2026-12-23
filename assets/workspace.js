@@ -319,8 +319,9 @@
     } else if (parts[0] === 'problems' || !window.renderWelcome) {
       if (window.leaveWelcome) window.leaveWelcome();
       renderHome();
-    } else if (parts[0] === '' || parts[0] === 'guide' || parts[0] === 'welcome') {
+    } else if (parts[0] === '' || parts[0] === 'guide' || parts[0] === 'welcome' || /^w-/.test(parts[0])) {
       window.renderWelcome(main, siteFooter());
+      if (/^w-/.test(parts[0])) { var t = document.getElementById(parts[0]); if (t) t.scrollIntoView(); }
     } else {
       renderHome();
     }

@@ -354,7 +354,7 @@
     var w = el('div', { class: 'welcome' }, [hero(), sections(), tour(), tiles(), leanSec(), closing()]);
     main.appendChild(w);
     if (footer) main.appendChild(footer);
-    window.scrollTo(0, 0);
+    if (!/^#w-/.test(location.hash)) window.scrollTo(0, 0);
   };
   window.leaveWelcome = clearAll;
 })();
