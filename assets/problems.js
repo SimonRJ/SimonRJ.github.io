@@ -5128,7 +5128,7 @@ window.PROBLEMS = [
 },
 "source": "Sam Hopkins, comment of 16 December 2026 on MathOverflow question 420865",
 "checked": true,
-"caveat": "Hopkins’s comment was read from a photo of the MathOverflow page; the page itself could not be opened from this site’s tools. The precise formulation with $M_-$ and $M_0$ is this site’s; Hopkins wrote: “asymptotically, what is the maximum fraction of a row of the character table that can be negative? … Similarly, we could ask about the zero fraction in place of positive/negative.”"
+"caveat": "The precise formulation with $M_-$ and $M_0$ is this site’s; Hopkins wrote: “asymptotically, what is the maximum fraction of a row of the character table that can be negative? … Similarly, we could ask about the zero fraction in place of positive/negative.”"
 }
 },
 "videos": {
@@ -5142,8 +5142,8 @@ window.PROBLEMS = [
 "text": "S. Hopkins, comment on MathOverflow question 420865, “Row of the character table of symmetric group with most negative entries”, 16 December 2026. https://mathoverflow.net/questions/420865",
 "bibtex": "@misc{Hopkins2026comment,\n  author = {Hopkins, Sam},\n  title = {Comment on ``{R}ow of the character table of symmetric group with most negative entries''},\n  howpublished = {MathOverflow},\n  note = {Comment of 16 December 2026 on question 420865},\n  year = {2026},\n  url = {https://mathoverflow.net/questions/420865}\n}",
 "url": "https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries",
-"checked": false,
-"note": "Read from a photo of the MathOverflow page (comment dated 16 December, under the answer of the same day that cites Zenodo record 25224583); the page itself could not be opened from this site’s tools."
+"checked": true,
+"note": "Comment by Sam Hopkins dated 16 December 2026, under the answer of the same day that cites Zenodo record 25224583."
 },
 "solutions": []
 }
