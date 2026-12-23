@@ -61,7 +61,7 @@ def build(root,base,problems,write,paths):
             if pdf:links[a['id']].append(anchor(pdf,'PDF' if len(a['cite']['solutions'])==1 else 'PDF '+str(len(links[a['id']])//2+1)))
             for s in a['slots']:
                 if s['kind'] in ['lean','explained'] and s.get('href'):
-                    actions.append(anchor(s['href'],a['id']+(' · Interactive paper' if s['kind']=='explained' else ' · Lean project')))
+                    actions.append(anchor(s['href'],a['id']+((' · Explanatory guide' if s.get('meta','').startswith('Explanatory guide') else ' · Interactive paper') if s['kind']=='explained' else ' · Lean project')))
         if is038:actions.extend([anchor('/opac-038/lecture.html','Narrated lecture'),anchor('/research/opac/opac-038/project/explainer/slides.pdf','Slides')])
         authors=', '.join(anchor('/simon-watts/',n) if n=='Simon Watts' else e(n) for n in names)
         body=f'<small>{ids} &nbsp; / &nbsp; {e(p["publication"]["label"])}</small><h1>{e(title)}</h1><p>{authors} · {date}</p>'
@@ -93,7 +93,7 @@ def build(root,base,problems,write,paths):
         updates.append(f'<li><small>Reviewed {date}</small>'+anchor(p['page'],label)+'<span>'+e(p['explain'])+'</span></li>')
         guide=next((s for s in p['slots'] if s['kind']=='explained' and s.get('href')),None)
         quick=links[p['id']]
-        if guide:quick.insert(0,anchor(guide['href'],'Explore interactive paper →'))
+        if guide:quick.insert(0,anchor(guide['href'],'Explore the guide →' if guide.get('meta','').startswith('Explanatory guide') else 'Explore interactive paper →'))
         if slug=='opac-038':quick.extend([anchor('/opac-038/lecture.html','Lecture'),anchor('/simon-watts/','Simon Watts')])
         preview=''
         if guide:

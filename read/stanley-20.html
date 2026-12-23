@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STANLEY-20 · From a shuffle to a complex root</title>
+
+<meta name="description" content="Interleave two ordered lists. A simple count of downward steps leads to a question about the zeros of a polynomial.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css?v=20261221r">
+<link rel="stylesheet" href="../assets/formula.css?v=3">
+<script src="../assets/formula.js?v=3" defer></script>
+<link rel="stylesheet" href="../assets/visual-guide.css?v=1">
+<script src="../assets/visual-lessons.js?v=1" defer></script>
+<script src="../assets/visual-guide.js?v=1" defer></script>
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<script src="../assets/papers/stanley-20.js?v=lab1" defer></script>
+<script src="../assets/papers/stanley-20-data.js?v=20261219a" defer></script>
+<link rel="stylesheet" href="../assets/papers/native.css?v=20261221r">
+<script src="../assets/papers/purify.min.js" defer></script>
+<script src="../assets/reader.js?v=formula1" defer></script>
+<style>
+ #paper .lab{margin:1.8em 0 2.2em}#paper .lab h2{margin:.7em 0;font:650 1.32em/1.23 var(--sans);text-align:left}
+ #paper .lab p{text-align:left;text-indent:0;margin:0 0 .9em}
+ #paper .exercise{display:block;border:1px solid #c9dcd9;border-radius:10px;padding:12px 14px;margin:7px 0;font:550 .91em/1.45 var(--sans);cursor:pointer;text-align:left}
+ #paper .exercise:hover,#paper .exercise:focus-visible{background:#e7f6f2;outline:2px solid #087868}
+ #paper .exercise b{font-size:.8em;color:#08665a;margin-right:.8em;font-variant-numeric:tabular-nums}
+ </style></head>
+<body>
+<a class="skip" href="#paper">Skip to the guide</a>
+<header class="top">
+ <a class="brand" href="../#stanley-20"><img src="../assets/mark.svg" alt="" width="22" height="22"><span>OPAC and Stanley Problems</span></a>
+ <span class="crumb">Stanley-20 · Interactive guide</span>
+</header>
+
+<section class="intro">
+ <p class="kicker">Explore the mathematics</p>
+ <h1>From a shuffle to a complex root</h1><p class="lede">Interleave two ordered lists. A simple count of downward steps leads to a question about the zeros of a polynomial.</p><div class="tools">
+  <a class="btn ghost" href="https://arxiv.org/abs/math/0408312v2" target="_blank" rel="noopener">Original on arXiv ↗</a>
+  
+  <button type="button" class="btn primary" id="start">Start exploring</button>
+  <button type="button" class="btn" id="labels" aria-pressed="false">Show the parts</button>
+  <button type="button" class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
+  
+ </div>
+ <nav class="roadmap" aria-label="Explore the guide" id="roadmap"></nav>
+ <div class="progress" aria-live="polite"><span class="bar"><i id="pbar"></i></span><span id="ptext">0 of 0 parts explored</span></div>
+</section>
+
+<aside class="gloss" id="gloss" hidden aria-label="Symbols in this guide"><div class="gloss-in" id="glossList"></div></aside>
+
+<div class="reader">
+ <article class="sheet" id="paper" tabindex="-1"><p class="copynote">Independent activities from the Combinatorics Library. For the proof, see <a href="https://arxiv.org/abs/math/0408312v2">Petter Brändén, <i>Counterexamples to the Neggers–Stanley conjecture</i></a>.</p><section class="lab"><h2>Make six shuffles</h2><p>Keep 1 before 2 and 3 before 4. In the order 3, 1, 4, 2 there are two descents, from 3 to 1 and from 4 to 2. In 1, 3, 2, 4 there is just one. Choosing two slots for the first list gives six possible shuffles.</p><div class="r exercise" role="button" data-r="shuffles22" aria-label="Find all six orders without breaking either chain."><b>01</b>Find all six orders without breaking either chain.</div>
+<div class="r exercise" role="button" data-r="descent" aria-label="Where does each order step down?"><b>02</b>Where does each order step down?</div>
+<div class="r exercise" role="button" data-r="hasse" aria-label="Which pairs can swap places?"><b>03</b>Which pairs can swap places?</div>
+</section><section class="lab"><h2>Turn counts into a polynomial</h2><p>Give a shuffle with $d$ descents the weight $t^d$. One shuffle has no drops, four have one, and one has two. Their sum is $1+4t+t^2$. Its zeros are $-2\pm\sqrt{3}$, both real. Substituting $t=1$ gives six, a check on our count.</p><div class="r exercise" role="button" data-r="eulerian3" aria-label="Compare with three labels free of restrictions."><b>04</b>Compare with three labels free of restrictions.</div>
+<div class="r exercise" role="button" data-r="tops" aria-label="Lengthen the two lists."><b>05</b>Lengthen the two lists.</div>
+<div class="r exercise" role="button" data-r="lower" aria-label="What changes when one more comparison is required?"><b>06</b>What changes when one more comparison is required?</div>
+</section><section class="lab"><h2>Hunt for a counterexample</h2><p>A partial order specifies which items must precede others. The Neggers–Stanley conjecture asked whether the descent polynomial for the permitted orders always has only real zeros. Petter Brändén found labelled examples with nonreal zeros. Real coefficients force those zeros to occur in conjugate pairs, one above and one below the real axis.</p><div class="r exercise" role="button" data-r="grid" aria-label="Find a cell with a nonzero count of nonreal roots."><b>07</b>Find a cell with a nonzero count of nonreal roots.</div>
+<div class="r exercise" role="button" data-r="motion" aria-label="Watch a conjugate pair as the chain lengths change."><b>08</b>Watch a conjugate pair as the chain lengths change.</div>
+</section><section class="lab"><h2>Separate evidence from proof</h2><p>The diagrams show finite computations. A limiting argument can say more. After rescaling the variable, compare a family of polynomials with a function whose zeros are better understood. A zero separated from the real axis can force nearby nonreal zeros in sufficiently large members of the family. The original paper supplies the convergence argument.</p><div class="r exercise" role="button" data-r="limit" aria-label="Trace the passage from finite examples to a limit."><b>09</b>Trace the passage from finite examples to a limit.</div>
+<div class="r exercise" role="button" data-r="bessel" aria-label="Explore the oscillations of a Bessel function."><b>10</b>Explore the oscillations of a Bessel function.</div>
+</section></article><aside class="panel" id="panel" aria-label="Explanation" aria-live="polite"><div class="panel-in" id="panelIn"></div></aside></div>
+ <footer class="foot"><a href="../problems/stanley-20.html">Back to STANLEY-20</a> · <a href="https://arxiv.org/abs/math/0408312v2">Original research</a> · <a href="/rights/">Rights and credits</a> · <a href="/privacy/">Privacy</a></footer></body></html>

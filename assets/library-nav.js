@@ -36,7 +36,14 @@ window.libraryProblemId = query => {
   rights.href = '/rights/';
   rights.textContent = 'Rights & credits';
   rights.style.cssText = 'display:block;width:fit-content;margin:20px auto 48px;color:#08665a;font:13px system-ui';
-  document.body.append(rights);
+  const privacy = document.createElement('a');
+  privacy.href = '/privacy/';
+  privacy.textContent = 'Privacy';
+  const links = document.createElement('footer');
+  links.style.cssText = rights.style.cssText;
+  rights.style.cssText = privacy.style.cssText = 'color:inherit';
+  links.append(rights, ' · ', privacy);
+  document.body.append(links);
   const menu = bar.querySelector('nav'), btn = bar.querySelector('button');
   function open(state) {
     btn.setAttribute('aria-expanded', String(state));

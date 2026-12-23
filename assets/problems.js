@@ -556,8 +556,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Klivans and Liscio’s paper, explained",
-"meta": "Every sentence, formula and proof step in plain words, with 31 chip games, pictures and animations",
+"title": "The chip that stays behind",
+"meta": "Explanatory guide · 31 activities on three-chip moves and sorting",
 "href": "read/opac-006.html",
 "state": "available",
 "kind": "explained",
@@ -676,8 +676,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Klivans and Liscio’s paper, explained",
-"meta": "Every sentence, formula and proof step in plain words, with 46 interactive pictures, games and animations",
+"title": "Can eight chips sort themselves?",
+"meta": "Explanatory guide · 46 activities on paired moves and sorting",
 "href": "read/opac-007.html",
 "state": "available",
 "kind": "explained",
@@ -5441,8 +5441,8 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "Brändén’s paper, explained",
-"meta": "Every sentence, formula and proof step in plain words, with 10 interactive pictures",
+"title": "From a shuffle to a complex root",
+"meta": "Explanatory guide · 10 activities on descents and polynomial roots",
 "href": "read/stanley-20.html",
 "state": "available",
 "kind": "explained",

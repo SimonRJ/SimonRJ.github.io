@@ -70,7 +70,7 @@ def build(problems):
         return '/assets/'+name+'?v='+digest
     styles = '\n'.join(f'<link rel="stylesheet" href="{ref(n)}">' for n in assets if n.endswith('.css'))
     scripts = '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in assets if n.endswith('.js'))
-    paths = ['/', '/problems/', '/lean/']
+    paths = ['/', '/problems/', '/lean/', '/rights/', '/privacy/']
     def write(path, view, title, desc, body, schema=None, tags='', card='library'):
         if view=='detail':
             card=Path(path).stem

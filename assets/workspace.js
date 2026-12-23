@@ -140,7 +140,7 @@
   }
   function slotCard(s, guided) {
     var on = !!s.href;
-    var body = el('div', { class: 'body' }, [el('span', { class: 'k', text: SLOT_NAME[s.kind] }), el('h3', { text: s.title }), el('p', { text: s.meta })]);
+    var body = el('div', { class: 'body' }, [el('span', { class: 'k', text: s.kind==='explained' && /^Explanatory guide/.test(s.meta) ? 'Explanatory guide' : SLOT_NAME[s.kind] }), el('h3', { text: s.title }), el('p', { text: s.meta })]);
     const more = s.also || [];
     if (guided && more.length) {
       const section = el('details', {class:'more-links'}, [el('summary', {text: (s.kind === 'paper' ? 'Related sources' : s.kind === 'explained' ? 'Companion readers' : 'Project links') + ' (' + more.length + ')'})]);
@@ -149,7 +149,7 @@
     } else {
       more.forEach(function (a) { body.appendChild(link(a.href, { class: 'also' }, ['Also: ' + a.title])); });
     }
-    const action = guided ? {lean:'Open Lean project',paper:'Open original paper',explained:'Read it explained'}[s.kind] : CTA[s.kind];
+    const action = s.kind==='explained' && /^Explanatory guide/.test(s.meta) ? 'Explore the guide' : guided ? {lean:'Open Lean project',paper:'Open original paper',explained:'Read it explained'}[s.kind] : CTA[s.kind];
     if (on) body.appendChild(link(s.href, { class: 'go', 'aria-label': action + ' · ' + s.title }, [action]));
     return el('article', { class: 'slot ' + (on ? 'on' : 'off'), 'aria-disabled':String(!on) }, [
       el('div', { class: 'art k-' + s.kind }, [svg(s.kind), el('span', { class: 'state', text: s.badge || STATE_LABEL[s.state] || 'Available' })]),

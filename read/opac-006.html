@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-006 · The chip that stays behind</title>
+
+<meta name="description" content="Choose three chips from one pile. Send the smallest left and the largest right. Can choosing a different middle chip change the outcome?">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css?v=20261221r">
+<link rel="stylesheet" href="../assets/formula.css?v=3">
+<script src="../assets/formula.js?v=3" defer></script>
+<style>
+/* OPAC-006 page extras: redrawn posets, chips and lists */
+.sheet h4{font:italic 600 17px var(--serif);margin:22px 0 10px}
+.sheet ol.cases{margin:6px 0 14px;padding-left:30px}
+.sheet ol.cases li{margin:4px 0}
+.fig.poset .fps,.fig.chipsfig .fps,.fig.dfig .fps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px}
+.fig.poset .fp{flex:1 1 240px;max-width:340px}.fig.poset.four .fp{flex:1 1 150px;max-width:240px}
+.fig.poset svg,.fig.dfig svg,.fig.chipsfig svg{max-width:100%}
+.fig.dfig .fp{flex:1 1 300px;max-width:400px}.fig.chipsfig .fp{flex:1 1 320px;max-width:420px}
+.fig .pe line{stroke:#b9b9b1;stroke-width:1}.fig .pe line.d{stroke:#16171a;stroke-width:1.4}.fig .pe line.o{stroke:var(--orange);stroke-width:1.3}
+.fig .pn circle{fill:#fff;stroke:#8a8a84;stroke-width:1.2}.fig .pn circle.d{fill:#16171a;stroke:#16171a}
+.fig .pc{font:italic 13px var(--serif);text-anchor:middle;fill:#3a3c42}
+.fig .g{stroke:#b9b9b1;stroke-width:1.2}.fig .k{stroke:#16171a;stroke-width:2.4}.fig .new{stroke:var(--orange);stroke-width:2.6}
+.fig .n{fill:#fff;stroke:#16171a;stroke-width:1.4}
+.fig .bl{font:12px var(--sans);fill:#5f6670;text-anchor:end}.fig .br{font:12px var(--sans);fill:#1d4ed8;text-anchor:start}
+.fig .ax{font:12px var(--serif);text-anchor:middle;fill:#5f6670}.fig .tag{font:italic 12px var(--serif);fill:#16171a}
+.fig .base{stroke:#d4d4cc;stroke-width:1}.fig .st{font:11px var(--sans);fill:#5f6670}
+.fig .c{stroke:#16171a;stroke-width:1}.fig .cn{font:600 10px var(--sans);text-anchor:middle;fill:#111}
+.c1{fill:#bfdbfe}.c2{fill:#c7d2fe}.c3{fill:#fed7aa}.c4{fill:#fecaca}
+.viz .chipbtn{font:600 12px var(--sans)}
+.viz .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.viz .stat{font:13px var(--sans);color:var(--ink2)}
+.viz .ok{color:#15803d;font-weight:600}.viz .bad{color:#b91c1c;font-weight:600}
+.viz table.mini{border-collapse:collapse;font:12.5px var(--sans);width:100%}
+.viz table.mini td,.viz table.mini th{border-top:1px solid var(--line);padding:4px 6px;text-align:center}
+</style>
+<link rel="stylesheet" href="../assets/visual-guide.css?v=1">
+<script src="../assets/visual-lessons.js?v=1" defer></script>
+<script src="../assets/visual-guide.js?v=1" defer></script>
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<script src="../assets/papers/opac-006.js?v=lab1" defer></script>
+<script src="../assets/papers/opac-006-data.js?v=20261219q" defer></script>
+<script src="../assets/papers/opac-006-viz.js?v=20261221visual" defer></script>
+<link rel="stylesheet" href="../assets/papers/native.css?v=20261221r">
+<script src="../assets/papers/purify.min.js" defer></script>
+<script src="../assets/reader.js?v=formula1" defer></script>
+<style>
+ #paper .lab{margin:1.8em 0 2.2em}#paper .lab h2{margin:.7em 0;font:650 1.32em/1.23 var(--sans);text-align:left}
+ #paper .lab p{text-align:left;text-indent:0;margin:0 0 .9em}
+ #paper .exercise{display:block;border:1px solid #c9dcd9;border-radius:10px;padding:12px 14px;margin:7px 0;font:550 .91em/1.45 var(--sans);cursor:pointer;text-align:left}
+ #paper .exercise:hover,#paper .exercise:focus-visible{background:#e7f6f2;outline:2px solid #087868}
+ #paper .exercise b{font-size:.8em;color:#08665a;margin-right:.8em;font-variant-numeric:tabular-nums}
+ </style></head>
+<body class="long">
+<a class="skip" href="#paper">Skip to the guide</a>
+<header class="top">
+ <a class="brand" href="../#opac-006"><img src="../assets/mark.svg" alt="" width="22" height="22"><span>OPAC and Stanley Problems</span></a>
+ <span class="crumb">OPAC-006 · Interactive guide</span>
+</header>
+
+<section class="intro">
+ <p class="kicker">Explore the mathematics</p>
+ <h1>The chip that stays behind</h1><p class="lede">Choose three chips from one pile. Send the smallest left and the largest right. Can choosing a different middle chip change the outcome?</p><div class="tools">
+  <a class="btn ghost" href="https://arxiv.org/abs/2006.12324v1" target="_blank" rel="noopener">Original on arXiv ↗</a>
+  
+  <button type="button" class="btn primary" id="start">Start exploring</button>
+  <button type="button" class="btn" id="labels" aria-pressed="false">Show the parts</button>
+  <button type="button" class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
+  
+ </div>
+ <nav class="roadmap" aria-label="Explore the guide" id="roadmap"></nav>
+ <div class="progress" aria-live="polite"><span class="bar"><i id="pbar"></i></span><span id="ptext">0 of 0 parts explored</span></div>
+</section>
+
+<aside class="gloss" id="gloss" hidden aria-label="Symbols in this guide"><div class="gloss-in" id="glossList"></div></aside>
+
+<div class="reader">
+ <article class="sheet" id="paper" tabindex="-1"><p class="copynote">Independent activities from the Combinatorics Library. For the proof, see <a href="https://arxiv.org/abs/2006.12324v1">Caroline Klivans and Patrick Liscio, <i>Confluence in labeled chip-firing</i></a>.</p><section class="lab"><h2>Play with seven</h2><p>Start with seven numbered chips at zero. Pick 1, 4 and 7. Now replay with 1, 3 and 7. Both moves send the same two chips away. The choice between 3 and 4 made no difference this time. Try changing one of the two extremes instead.</p><div class="r exercise" role="button" data-r="chips3" aria-label="Can you keep 4 at the centre?"><b>01</b>Can you keep 4 at the centre?</div>
+<div class="r exercise" role="button" data-r="thm313" aria-label="Compare two complete runs."><b>02</b>Compare two complete runs.</div>
+<div class="r exercise" role="button" data-r="story" aria-label="Watch how a crowded pile clears."><b>03</b>Watch how a crowded pile clears.</div>
+<div class="r exercise" role="button" data-r="labels" aria-label="Which sites can share a label group?"><b>04</b>Which sites can share a label group?</div>
+<div class="r exercise" role="button" data-r="stage38" aria-label="Predict the last pile sizes without reading the labels."><b>05</b>Predict the last pile sizes without reading the labels.</div>
+</section><section class="lab"><h2>Find a constraint</h2><p>A move sends one chip across each neighbouring edge. Add up the positions of all chips before and after a move. The two changes cancel. This check catches impossible endings, although it cannot distinguish two endings with different labels on the same piles.</p><div class="r exercise" role="button" data-r="balance39" aria-label="How many moves are needed to supply one side?"><b>06</b>How many moves are needed to supply one side?</div>
+<div class="r exercise" role="button" data-r="bounds310" aria-label="Which labels can reach the edge?"><b>07</b>Which labels can reach the edge?</div>
+<div class="r exercise" role="button" data-r="dcfg311" aria-label="Locate a chip just before the final wave."><b>08</b>Locate a chip just before the final wave.</div>
+<div class="r exercise" role="button" data-r="fig6" aria-label="Follow the smaller labels to the left."><b>09</b>Follow the smaller labels to the left.</div>
+<div class="r exercise" role="button" data-r="counts" aria-label="Count the remaining moves at one site."><b>10</b>Count the remaining moves at one site.</div>
+</section><section class="lab"><h2>Change the rules</h2><p>Repeat the experiment with two chips per move. With three chips in the starting pile you can send 2 and 3 away, stranding 1 between them. That gives an immediate example of an unsorted finish. A theorem about one move rule and pile size needs both conditions.</p><div class="r exercise" role="button" data-r="chips2" aria-label="Make an unsorted row with three chips."><b>11</b>Make an unsorted row with three chips.</div>
+<div class="r exercise" role="button" data-r="odd41" aria-label="What fails with an odd pile?"><b>12</b>What fails with an odd pile?</div>
+<div class="r exercise" role="button" data-r="stuck" aria-label="Find a frozen inversion."><b>13</b>Find a frozen inversion.</div>
+<div class="r exercise" role="button" data-r="mod42" aria-label="Try a three-chip game with one extra pair."><b>14</b>Try a three-chip game with one extra pair.</div>
+<div class="r exercise" role="button" data-r="local" aria-label="Can two different openings meet again?"><b>15</b>Can two different openings meet again?</div>
+<div class="r exercise" role="button" data-r="newman" aria-label="Separate a local repair from a common ending."><b>16</b>Separate a local repair from a common ending.</div>
+<div class="r exercise" role="button" data-r="unlab" aria-label="Hide the labels and compare the piles."><b>17</b>Hide the labels and compare the piles.</div>
+</section><section class="lab"><h2>Read the last moves</h2><p>Imagine recording only which site fires. Some moves must wait for a neighbour to deliver a chip. Draw an arrow for each forced wait. Near the finish, the arrows form a diamond. The order along its sides limits where a label can still go.</p><div class="r exercise" role="button" data-r="ex21" aria-label="Replay a short firing log."><b>18</b>Replay a short firing log.</div>
+<div class="r exercise" role="button" data-r="poset" aria-label="Swap moves with no forced order."><b>19</b>Swap moves with no forced order.</div>
+<div class="r exercise" role="button" data-r="diamond" aria-label="Find two paths through the last moves."><b>20</b>Find two paths through the last moves.</div>
+<div class="r exercise" role="button" data-r="base26" aria-label="Work backwards from the last central move."><b>21</b>Work backwards from the last central move.</div>
+<div class="r exercise" role="button" data-r="step26" aria-label="Extend the pattern to the next row."><b>22</b>Extend the pattern to the next row.</div>
+<div class="r exercise" role="button" data-r="bounds28" aria-label="Predict the furthest reachable site."><b>23</b>Predict the furthest reachable site.</div>
+<div class="r exercise" role="button" data-r="fig5" aria-label="Trace one label through the diagram."><b>24</b>Trace one label through the diagram.</div>
+<div class="r exercise" role="button" data-r="final210" aria-label="Compare labels with their finishing slots."><b>25</b>Compare labels with their finishing slots.</div>
+</section><section class="lab"><h2>Test the boundary</h2><p>Klivans and Liscio proved that starting with $4k+3$ chips at zero under the three-chip rule gives one weakly sorted finish. Read from left to right, every label in an earlier pile is smaller than every label in a later one. Explore how changing the board changes what needs proving.</p><div class="r exercise" role="button" data-r="start31" aria-label="Move the starting piles apart."><b>26</b>Move the starting piles apart.</div>
+<div class="r exercise" role="button" data-r="loops33" aria-label="Keep extra chips at the origin."><b>27</b>Keep extra chips at the origin.</div>
+<div class="r exercise" role="button" data-r="multi32" aria-label="Double each connection."><b>28</b>Double each connection.</div>
+<div class="r exercise" role="button" data-r="scale36" aria-label="Combine loops with repeated edges."><b>29</b>Combine loops with repeated edges.</div>
+<div class="r exercise" role="button" data-r="exp34" aria-label="Vary the edge counts with distance."><b>30</b>Vary the edge counts with distance.</div>
+<div class="r exercise" role="button" data-r="discuss5" aria-label="Which constraints survived your changes?"><b>31</b>Which constraints survived your changes?</div>
+</section></article><aside class="panel" id="panel" aria-label="Explanation" aria-live="polite"><div class="panel-in" id="panelIn"></div></aside></div>
+ <footer class="foot"><a href="../problems/opac-006.html">Back to OPAC-006</a> · <a href="https://arxiv.org/abs/2006.12324v1">Original research</a> · <a href="/rights/">Rights and credits</a> · <a href="/privacy/">Privacy</a></footer></body></html>

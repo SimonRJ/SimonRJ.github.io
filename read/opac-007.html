@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-007 · Can eight chips sort themselves?</title>
+
+<meta name="description" content="Choose four chips from one site and split them into two pairs by size. Send the smaller pair left and the larger pair right. Try to defeat the sorting rule.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css?v=20261221r">
+<link rel="stylesheet" href="../assets/formula.css?v=3">
+<script src="../assets/formula.js?v=3" defer></script>
+<link rel="stylesheet" href="../assets/papers/opac-007.css?v=20261219p">
+<link rel="stylesheet" href="../assets/visual-guide.css?v=1">
+<script src="../assets/visual-lessons.js?v=1" defer></script>
+<script src="../assets/visual-guide.js?v=1" defer></script>
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<script src="../assets/papers/opac-007.js?v=lab1" defer></script>
+<script src="../assets/papers/opac-007-data.js?v=20261219p" defer></script>
+<script src="../assets/papers/opac-007-viz.js?v=20261221visual" defer></script>
+<link rel="stylesheet" href="../assets/papers/native.css?v=20261221r">
+<script src="../assets/papers/purify.min.js" defer></script>
+<script src="../assets/reader.js?v=formula1" defer></script>
+<style>
+ #paper .lab{margin:1.8em 0 2.2em}#paper .lab h2{margin:.7em 0;font:650 1.32em/1.23 var(--sans);text-align:left}
+ #paper .lab p{text-align:left;text-indent:0;margin:0 0 .9em}
+ #paper .exercise{display:block;border:1px solid #c9dcd9;border-radius:10px;padding:12px 14px;margin:7px 0;font:550 .91em/1.45 var(--sans);cursor:pointer;text-align:left}
+ #paper .exercise:hover,#paper .exercise:focus-visible{background:#e7f6f2;outline:2px solid #087868}
+ #paper .exercise b{font-size:.8em;color:#08665a;margin-right:.8em;font-variant-numeric:tabular-nums}
+ </style></head>
+<body class="long">
+<a class="skip" href="#paper">Skip to the guide</a>
+<header class="top">
+ <a class="brand" href="../#opac-007"><img src="../assets/mark.svg" alt="" width="22" height="22"><span>OPAC and Stanley Problems</span></a>
+ <span class="crumb">OPAC-007 · Interactive guide</span>
+</header>
+
+<section class="intro">
+ <p class="kicker">Explore the mathematics</p>
+ <h1>Can eight chips sort themselves?</h1><p class="lede">Choose four chips from one site and split them into two pairs by size. Send the smaller pair left and the larger pair right. Try to defeat the sorting rule.</p><div class="tools">
+  <a class="btn ghost" href="https://arxiv.org/abs/2006.12324v1" target="_blank" rel="noopener">Original on arXiv ↗</a>
+  
+  <button type="button" class="btn primary" id="start">Start exploring</button>
+  <button type="button" class="btn" id="labels" aria-pressed="false">Show the parts</button>
+  <button type="button" class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
+  
+ </div>
+ <nav class="roadmap" aria-label="Explore the guide" id="roadmap"></nav>
+ <div class="progress" aria-live="polite"><span class="bar"><i id="pbar"></i></span><span id="ptext">0 of 0 parts explored</span></div>
+</section>
+
+<aside class="gloss" id="gloss" hidden aria-label="Symbols in this guide"><div class="gloss-in" id="glossList"></div></aside>
+
+<div class="reader">
+ <article class="sheet" id="paper" tabindex="-1"><p class="copynote">Independent activities from the Combinatorics Library. For the proof, see <a href="https://arxiv.org/abs/2006.12324v1">Caroline Klivans and Patrick Liscio, <i>Confluence in labeled chip-firing</i></a>.</p><section class="lab"><h2>Try to break the sort</h2><p>First choose 1, 2, 7 and 8. Then fire the four remaining chips. The left pile now holds 1 through 4 and the right holds 5 through 8. After both sides fire, which four chips return to the middle? Try a messier opening and compare the two finishes.</p><div class="r exercise" role="button" data-r="sandbox4" aria-label="Play the eight-chip challenge."><b>01</b>Play the eight-chip challenge.</div>
+<div class="r exercise" role="button" data-r="endings" aria-label="Inspect the left and right pairs."><b>02</b>Inspect the left and right pairs.</div>
+<div class="r exercise" role="button" data-r="film-intro" aria-label="Watch the labels move."><b>03</b>Watch the labels move.</div>
+<div class="r exercise" role="button" data-r="redges" aria-label="What if each outgoing group has size three?"><b>04</b>What if each outgoing group has size three?</div>
+<div class="r exercise" role="button" data-r="groups" aria-label="Colour consecutive labels in pairs."><b>05</b>Colour consecutive labels in pairs.</div>
+<div class="r exercise" role="button" data-r="divide" aria-label="Compare the paired puzzle with an ordinary move."><b>06</b>Compare the paired puzzle with an ordinary move.</div>
+</section><section class="lab"><h2>Keep two records</h2><p>Record the size of each pile on one sheet and its labels on another. Changing your choice can leave the first sheet untouched and rewrite the second. This is why getting the pile sizes right still leaves a sorting problem.</p><div class="r exercise" role="button" data-r="unlabeled" aria-label="Follow only the number of chips."><b>07</b>Follow only the number of chips.</div>
+<div class="r exercise" role="button" data-r="sandbox2" aria-label="Test the ordinary two-chip rule."><b>08</b>Test the ordinary two-chip rule.</div>
+<div class="r exercise" role="button" data-r="nolocal" aria-label="Find incompatible first moves."><b>09</b>Find incompatible first moves.</div>
+<div class="r exercise" role="button" data-r="abelian" aria-label="Try the same moves without labels."><b>10</b>Try the same moves without labels.</div>
+<div class="r exercise" role="button" data-r="newman" aria-label="Can short branches rejoin?"><b>11</b>Can short branches rejoin?</div>
+<div class="r exercise" role="button" data-r="ex21" aria-label="Step through a four-chip example."><b>12</b>Step through a four-chip example.</div>
+<div class="r exercise" role="button" data-r="spread" aria-label="Forecast the outermost occupied sites."><b>13</b>Forecast the outermost occupied sites.</div>
+<div class="r exercise" role="button" data-r="counts" aria-label="Compare move totals at neighbouring sites."><b>14</b>Compare move totals at neighbouring sites.</div>
+</section><section class="lab"><h2>Rewind the game</h2><p>Read a completed two-chip game backwards. For the final firing at zero to be legal, two chips had to arrive. Trace their deliveries. A diagram of these dependencies leaves room for several play orders while fixing the moves that must come first.</p><div class="r exercise" role="button" data-r="poset" aria-label="Find a pair of independent moves."><b>15</b>Find a pair of independent moves.</div>
+<div class="r exercise" role="button" data-r="bigposet" aria-label="Double the starting pile and compare."><b>16</b>Double the starting pile and compare.</div>
+<div class="r exercise" role="button" data-r="kj" aria-label="Count visits to a site from the end."><b>17</b>Count visits to a site from the end.</div>
+<div class="r exercise" role="button" data-r="bottom10" aria-label="Locate the final ten-chip pattern."><b>18</b>Locate the final ten-chip pattern.</div>
+<div class="r exercise" role="button" data-r="coords" aria-label="Read a position on the tilted grid."><b>19</b>Read a position on the tilted grid.</div>
+<div class="r exercise" role="button" data-r="diamondrun" aria-label="Animate a legal order through the grid."><b>20</b>Animate a legal order through the grid.</div>
+<div class="r exercise" role="button" data-r="ledger0" aria-label="Account for the last two central chips."><b>21</b>Account for the last two central chips.</div>
+<div class="r exercise" role="button" data-r="ledgerx" aria-label="Follow a delivery from a neighbour."><b>22</b>Follow a delivery from a neighbour.</div>
+<div class="r exercise" role="button" data-r="induction" aria-label="Repeat the argument one layer out."><b>23</b>Repeat the argument one layer out.</div>
+<div class="r exercise" role="button" data-r="corner" aria-label="Where does the grid stop?"><b>24</b>Where does the grid stop?</div>
+</section><section class="lab"><h2>Follow the outsiders</h2><p>The smallest chip in any selected group must go left. The largest must go right. A middle label can travel either way. The trick is to use the remaining moves to shrink the set of possible destinations, starting with the easiest labels to track.</p><div class="r exercise" role="button" data-r="smallest" aria-label="Can the smallest chip ever move right?"><b>25</b>Can the smallest chip ever move right?</div>
+<div class="r exercise" role="button" data-r="reach" aria-label="Mark a limit on one chip’s travel."><b>26</b>Mark a limit on one chip’s travel.</div>
+<div class="r exercise" role="button" data-r="bounds10" aria-label="Trace a label through the late moves."><b>27</b>Trace a label through the late moves.</div>
+<div class="r exercise" role="button" data-r="slot" aria-label="Compare a possible destination with the actual one."><b>28</b>Compare a possible destination with the actual one.</div>
+<div class="r exercise" role="button" data-r="exptrack" aria-label="Follow a large chip on a weighted board."><b>29</b>Follow a large chip on a weighted board.</div>
+</section><section class="lab"><h2>Change the traffic</h2><p>A loop keeps some chips at the firing site. Parallel edges send extra chips to a neighbour. These changes affect both the minimum pile size and the number of times a site can fire. Change one feature at a time.</p><div class="r exercise" role="button" data-r="loops0" aria-label="Add a loop at the starting point."><b>30</b>Add a loop at the starting point.</div>
+<div class="r exercise" role="button" data-r="subtract" aria-label="Set aside chips that remain in the centre."><b>31</b>Set aside chips that remain in the centre.</div>
+<div class="r exercise" role="button" data-r="expgraph" aria-label="Compare edge counts along the line."><b>32</b>Compare edge counts along the line.</div>
+<div class="r exercise" role="button" data-r="expcount" aria-label="Track how the firing totals change."><b>33</b>Track how the firing totals change.</div>
+<div class="r exercise" role="button" data-r="expposet" aria-label="Look for a grid spanning the whole run."><b>34</b>Look for a grid spanning the whole run.</div>
+<div class="r exercise" role="button" data-r="loopgame" aria-label="Leave one of three chips behind."><b>35</b>Leave one of three chips behind.</div>
+<div class="r exercise" role="button" data-r="pattern" aria-label="Inspect a three-chip finish."><b>36</b>Inspect a three-chip finish.</div>
+<div class="r exercise" role="button" data-r="squares" aria-label="Compare the totals with square numbers."><b>37</b>Compare the totals with square numbers.</div>
+<div class="r exercise" role="button" data-r="loopposets" aria-label="Find the late diamond with loops."><b>38</b>Find the late diamond with loops.</div>
+<div class="r exercise" role="button" data-r="labels38" aria-label="Match groups of labels to pile sizes."><b>39</b>Match groups of labels to pile sizes.</div>
+<div class="r exercise" role="button" data-r="diamondconf" aria-label="Locate the chips in the final wave."><b>40</b>Locate the chips in the final wave.</div>
+<div class="r exercise" role="button" data-r="loopbounds" aria-label="Follow a small chip’s last possible moves."><b>41</b>Follow a small chip’s last possible moves.</div>
+<div class="r exercise" role="button" data-r="r2loops" aria-label="Combine both changes."><b>42</b>Combine both changes.</div>
+</section><section class="lab"><h2>State the guarantee</h2><p>For $4k$ distinct labels starting at zero, Klivans and Liscio proved that the four-chip rule has a unique weakly sorted finish. Two labels may share a site. A larger label cannot finish strictly left of a smaller one. A changed rule or starting count requires its own argument.</p><div class="r exercise" role="button" data-r="twoconds" aria-label="Which two features force the finish?"><b>43</b>Which two features force the finish?</div>
+<div class="r exercise" role="button" data-r="oddfail" aria-label="Test an odd pile under the two-chip rule."><b>44</b>Test an odd pile under the two-chip rule.</div>
+<div class="r exercise" role="button" data-r="loopendings" aria-label="Compare endings with one loop per site."><b>45</b>Compare endings with one loop per site.</div>
+<div class="r exercise" role="button" data-r="loopfail" aria-label="Construct an inversion for a different starting size."><b>46</b>Construct an inversion for a different starting size.</div>
+</section></article><aside class="panel" id="panel" aria-label="Explanation" aria-live="polite"><div class="panel-in" id="panelIn"></div></aside></div>
+ <footer class="foot"><a href="../problems/opac-007.html">Back to OPAC-007</a> · <a href="https://arxiv.org/abs/2006.12324v1">Original research</a> · <a href="/rights/">Rights and credits</a> · <a href="/privacy/">Privacy</a></footer></body></html>
