@@ -376,7 +376,7 @@
     old.replaceWith(panel);
     // Cite and Research differ in height. Near the end of the page the shorter one gets room below it, or the page would slide down.
     const short = at + Math.max(innerHeight, document.documentElement.clientHeight) - document.documentElement.scrollHeight;
-    if (short > 0) panel.style.minHeight = Math.ceil(panel.offsetHeight + short) + 'px';
+    if (short > -1) panel.style.minHeight = Math.ceil(panel.getBoundingClientRect().height + short + 1) + 'px';   // 1 for rounding
     if (Math.abs(scrollY - at) > .5) scrollTo({ top: at, behavior: 'instant' });
     if (inside) document.getElementById(tab).focus({ preventScroll: true });
   }
