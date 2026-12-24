@@ -481,8 +481,10 @@ try {
   try{katex.render(tex.replace(/\\label\{[^}]*\}/g,'').replace(/\\(?:toprule|bottomrule|midrule)/g,'\\hline ').replace(/\\multicolumn\{1\}\{c\}/g,''),span,{displayMode:display,strict:'ignore',throwOnError:true,trust:false})}
   catch{span.textContent=tex;span.classList.add('tex-source')}
  }
+ // Notes written for single sentences come first. They also cover the formulas inside each sentence.
+ if(window.sentenceNotes)window.sentenceNotes.apply(P,body,mark);
  // Keep complete inline markup inside the sentence it belongs to.
- for(const p of P.written?[]:body.querySelectorAll('p[data-r]')){
+ for(const p of P.written||window.sentenceNotes?.done?[]:body.querySelectorAll('p[data-r]')){
   if(p.querySelector((P.guide&&!P.source?'':'.display-math,')+'table,pre,[data-r]:not([data-tex])'))continue;
   const nodes=Array.from(p.childNodes);
   const groups=[[]];

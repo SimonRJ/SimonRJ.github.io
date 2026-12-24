@@ -300,7 +300,7 @@ function expression(el){
  }
  return {root,row,focus,sources};
 }
-const cache=new Map();
+const cache=new Map(),gaps=[];
 function glyph(tex){
  if(!cache.has(tex)){
   const div=document.createElement('div');
@@ -420,6 +420,7 @@ function makeSteps(row,x,P,local,el){
   const key=glyph(tex);
   if(key&&!P.study)exact.set(key,description);
  }
+ for(const [tex,description] of [...(P.letters||[]),...(P.symbols||[])])exact.set(glyph(tex),description);
  const whole=normal(plain(row));
  function add(key,head,text,node,rich=false){
   if(groups.has(key)){groups.get(key).nodes.push(node);return}
@@ -452,7 +453,9 @@ function makeSteps(row,x,P,local,el){
     detail='This names a family of objects. The index '+short(voice(children(parent)[1],false),45)+' selects the member used here. The author’s description is under In this paper.';
    if(!detail&&node.nextElementSibling&&['=','≔',':='].includes(plain(node.nextElementSibling)))
     detail='This is the quantity being specified. Follow the expression after the sign to see how it is calculated.';
-   if(!detail)detail=variables[v]||(nameOf(v)!==v?'The Greek letter '+nameOf(v)+'. ':'')+'Its precise meaning depends on the local notation. See the passage below for how the author uses '+v+'.';
+   if(!detail)detail=variables[v];
+   // A letter that nobody has explained gets no step of its own. The checker lists it as a gap to fill.
+   if(!detail){if(!/[\p{L}\p{S}]/u.test(v))return;gaps.push(v);if(nameOf(v)!==v)detail='The Greek letter '+nameOf(v)+', used here as a name.';else return}
    add('atom'+t+v+(variable?'bound':index?'sub':''),head,detail,node,rich);return;
   }
   for(const child of parts)visit(child);
@@ -662,7 +665,8 @@ function mount(el,panel,x,P,math){
    if(interpretation)append('div',interpretation,rich);
    else if(sign)append('div',ops[sign[0]]?.[1]||purpose);
    else if(steps.length===1)append('div',steps[0].text,steps[0].rich);
-   else append('div','This expression names a quantity. The surrounding sentence supplies the claim being made about it.');
+   else if(!P.study&&x.head)append('div','Used here for this point: '+x.head+'.',true);
+   else append('div',purpose);
   }else{
    append('h3',role);
    append('div',why||purpose,!!why&&whyRich);
@@ -688,6 +692,9 @@ function mount(el,panel,x,P,math){
 
 }
 window.formulaGuide={
+ gaps,
+ // Every symbol without an explanation, with the number of formulas that use it.
+ survey(P){const out={};for(const el of document.querySelectorAll('#paper .fw-target,#paper [data-tex]')){const x=P.x[el.dataset.r];if(!x)continue;gaps.length=0;const {row}=expression(el);if(!row.textContent)continue;makeSteps(row,x,P,nearby(el),el);for(const v of new Set(gaps))out[v]=(out[v]||0)+1}return out},
  prepare(P){
   if(document.querySelector('#transcript'))return;
   let j=0;

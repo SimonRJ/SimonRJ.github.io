@@ -1,0 +1,521 @@
+@l a | The larger number of a pair $(a,b)$: the top end of a bar.
+@l b | The smaller number of a pair $(a,b)$: the bottom end of a bar.
+@l c | A single number in a collection: the position of the dot. As a weight $c_A$ or $c_B$ it is how much of a product goes into a mixture.
+@l d | In $d(k)$ it is the logarithm of the growth rate at step $k$. In a pair $(d,e)$ it is the top of the second bar.
+@l e | In a pair $(d,e)$ it is the bottom of the second bar. With an exponent it is the number $2.718\ldots$
+@l p | A shorthand that this passage fixes: a part of a polynomial in Section 4, and how far the lower bottoms moved up in Section 9.
+@l q | A shorthand that this passage fixes: a part of a polynomial in Section 4, and how far the upper tops moved down in Section 9.
+@l B | A rival collection, different from $A$, that might appear in a mixture.
+@l A | The collection of bars and dots we are studying.
+@l \mu | A partition: a list of row lengths, largest first.
+@l \lambda | Another partition, used for comparison.
+@l \rho | The list of indices of a product of $h$’s, largest first.
+@l x | The left end of the interval, or window.
+@l y | The right end of the interval, or window.
+@l I | An interval of whole numbers, used as a window for counting bars.
+@l J | A smaller interval inside the big window.
+@l t | A tiny positive number that controls how strong the nudge is.
+@l m | The number of bars of $A$ in the window. In Sections 8 and 9 it counts all bars of $A$.
+@l D | The bars of $A$, without the dot.
+@l M | The bars of a rival collection.
+@l w | The left end of the big window that holds all the bars.
+@l u | The right end of the big window that holds all the bars.
+@l G | Together with $L$ it forms $GL_n$, the group of invertible $n\times n$ matrices.
+@l \varphi | The rule that lists all numbers of a collection from largest to smallest.
+@l \trianglerighteq | “Dominates or equals”: sums of the largest entries are always at least as big.
+@l n | The number of entries in $\varphi(A)$. With $GL_n$ it is the size of the matrices.
+@l r | A count that this passage fixes: the smallest bar count among rivals in Section 6, and the number of upper ends in Section 9.
+@l s | With an index, a Schur function. Alone in Section 9, the number of ends in the lower group.
+@l z | The largest number among the lower ends and the dot of the rival.
+@l k | A position or step in the list.
+@s h_k | The $k$-th number in the list, or a variable standing for it. We set $h_0=1$.
+@s s_{(a,b)} | The test $h_ah_b-h_{a+1}h_{b-1}$. In pictures it is a bar from $b$ to $a$.
+@s s_A | The product of all the tests and single terms in the collection $A$.
+@s s_B | The product of all the tests and single terms in the collection $B$.
+@s \mathcal C_N | The cone: every mixture, with weights 0 or more, of the products of total size $N$.
+@s n_I(B) | How many bars of $B$ lie completely inside the interval $I$.
+@s \varphi(A) | All the numbers used in $A$, written from largest to smallest.
+@s \varphi(B) | All the numbers used in $B$, written from largest to smallest.
+@s \delta_k | A small nudge given to the growth rate at step $k$.
+@s P_B | The product of the brackets $\delta_b-\delta_{a+1}$, one for each bar of $B$ inside $I$.
+@s P_A | The same product of brackets for the bars of $A$ inside $I$.
+@s P_D | The same product of brackets for the bar collection $D$.
+@s P_M | The same product of brackets for the bar collection $M$.
+@s d(k) | The logarithm of the growth rate at step $k$.
+@s N | The total size: the sum of every number used in a collection.
+@s \alpha_B | The positive weight of $P_B$ in the equation between fingerprints.
+@s c_B | The weight of the product $s_B$ in a mixture.
+@s K_B | The size of $s_B$ apart from the tiny nudges. It is always positive.
+@s M_B | The bars of the rival collection $B$.
+@s D_- | The bars of $A$ that lie wholly below the dot $c$.
+@s D_+ | The bars of $A$ that lie wholly above the dot $c$.
+@s D_0 | The length-0 bars $(c,c)$ that sit on the dot.
+@s M_- | The bars of $B$ that lie wholly below $c$.
+@s M_+ | The bars of $B$ that lie wholly above $c$.
+@s s_\mu | The Schur function whose shape is the partition $\mu$.
+@s K_{\mu\rho} | The number of fillings of the shape $\mu$ with $\rho_1$ ones, $\rho_2$ twos and so on.
+@s h_\rho | The product $h_{\rho_1}h_{\rho_2}\cdots$ of list terms.
+= 1yq61mr1v | The two-row Schur functions, evaluated at a log-concave sequence, are 
+A test that never goes negative | A list of positive numbers is <b>log-concave</b> when each number squared is at least the product of its two neighbours. A two-row Schur function is the calculation $h_ah_b-h_{a+1}h_{b-1}$. On a log-concave list its answer is always 0 or more. Try $1,4,6,4,1$ with $a=2$, $b=1$: you get $6\cdot4-4\cdot1=20$. | This is why the products are useful. They are ready-made certificates that some quantity cannot be negative. | tests
+= o9lbxoz | Products of them span a cone in each degree.
+All mixtures form a cone | Multiply several tests together, then add such products with weights 0 or more. Everything you can reach this way is the <b>cone</b>. “In each degree” means that we keep the total of all the index numbers fixed, so only expressions of the same size are mixed. | The rest of the paper asks which products are truly needed to build this cone. | cone
+= 1peth3x22 | White conjectured that its extreme rays are the products indexed by ne
+Which products are the edges? | An <b>extreme ray</b> is a sharp edge of the cone: a product that cannot be made by mixing different ones. White’s guess is that you can see these edges in a drawing. A collection is <b>nested</b> when none of its bars and dots clash. | It is the statement the whole paper proves. | bars
+= tj76hf4n | We prove both directions: products with an interlacing pair split by e
+Two halves, two methods | First half: if two members clash, an exact identity rewrites the product as a sum of two others, so it is not an edge. Second half: if nothing clashes, suppose it could be a mixture. Test that mixture on special lists that grow at a steady rate for a while (<b>constant growth on an interval</b>). The mixture is forced to be the product itself. | Sections 4 and 5 to 9 carry out these two halves in turn. | flat
+= rrb8kti | block 1. Introduction
+Where the tests come from | Test scores, rainfall through a year and rows of Pascal’s triangle all tend to climb to one hill and then fall. This section turns that shape into inequalities, and the inequalities into Schur functions. | The products studied in the paper are exactly these inequalities multiplied together. | tests
+= dxm96917 | Take a list of positive numbers h_0,h_1,h_2,\dots with h_0=1 .
+The list we work with | We have one positive number for each position $0,1,2,\dots$ and the first is 1. Starting at 1 is only a choice of scale: dividing a whole list by its first number does not change its shape. For example $2,8,12,8,2$ becomes $1,4,6,4,1$. | Every formula later on is built from these $h$’s. | tests
+= fc8pso17 | It is called log-concave if h_k^2\geq h_{k-1}h_{k+1} for every k .
+The rule for a single hill | Pick any number in the list. Multiply it by itself. The answer must be at least the product of the numbers on its left and right. In $1,4,6,4,1$ the middle number gives $36\ge16$. In $1,1,5$ the middle number gives $1\ge5$, which is false, so that list has a dent. | This is the one assumption about the list. All other inequalities follow from it. | try-1
+= f0g4bv26 | The rows of Pascal’s triangle have this property: in 1,4,6,4,1 we have
+Check it on Pascal’s triangle | The row $1,4,6,4,1$ is tested at 6 and at 4. At 6: $6\cdot6=36$ against $4\cdot4=16$. At 4: $4\cdot4=16$ against $1\cdot6=6$. Both pass with room to spare, and the second 4 passes by symmetry. | A familiar example shows that the rule is easy to meet. | try-1
+= 1xx68n2t | Such a list has one hill and no dents.
+One hill, no dents | Suppose the list fell and then rose again. At the lowest point $m$ between two larger neighbours, $m\cdot m$ would be less than their product, and the rule would fail. So once the list starts to fall it can never climb again. | This turns an inequality into a picture you can recognise at a glance. | tests
+= 10go7pqw | Another way to say it uses growth rates.
+From sizes to growth | Instead of looking at the numbers, look at how fast they change from one step to the next. The same rule becomes much simpler in this language. | The main proof in Section 6 works entirely with growth rates. | flat
+= 1ppo9761d | The rate at step k is h_k/h_{k-1} , the factor by which the list grows
+What a growth rate is | Divide each number by the one before it. In $1,4,6,4,1$ the rates are $4/1=4$, $6/4=1.5$, $4/6\approx0.67$ and $1/4=0.25$. A rate above 1 means that the list rises, and a rate below 1 means that it falls. | Knowing all the rates tells you the whole list, because each $h_k$ is the product of the first $k$ rates. | flat
+= 1q0x1v16 | Log-concave means that the growth rates never go up.
+The rule in four words: growth never speeds up | Take $h_k^2\ge h_{k-1}h_{k+1}$ and divide both sides by $h_kh_{k-1}$. The result is $h_k/h_{k-1}\ge h_{k+1}/h_k$: this step’s rate is at least the next one. In the example, $4\ge1.5\ge0.67\ge0.25$. | It is an exact translation, so we may use either version. | flat
+= 1j1y9v7x | If the rates never go up, then more is true.
+More comparisons for free | The rule only mentions neighbours. If growth never speeds up, we can also compare positions that are far apart, because the comparisons can be chained together. | This is where the two-row Schur functions come from. | tests
+= 1awwglzf | For all a\geq b\geq1 ,
+Which pairs are allowed | Choose two positions in the list, the larger one called $a$ and the smaller one $b$. They may be equal, and $b$ is at least 1 so that position $b-1$ still exists. For instance $(3,1)$ and $(2,2)$ are allowed. | These pairs will soon be drawn as bars. | tests
+= ox0y9mh | s_{(a,b)}=h_ah_b-h_{a+1}h_{b-1}\geq0.
+Push the ends apart and the product drops | Start with $h_ah_b$. Move the larger index up by one and the smaller index down by one. The new product $h_{a+1}h_{b-1}$ is never larger. The reason: going from $b-1$ to $b$ grows by the rate at step $b$, going from $a$ to $a+1$ grows by the rate at step $a+1$, and the later rate is never the bigger one. With $1,4,6,4,1$, $a=2$, $b=1$: $24-4=20$. | This expression is the basic test. The paper multiplies such tests and asks which products matter. | tests
+= 1uig6uf1b | These expressions are the Schur functions with two rows.
+Name for the tests | A <b>Schur function</b> is a polynomial attached to a list of row lengths. With two rows of lengths $a\ge b$ it is exactly $h_ah_b-h_{a+1}h_{b-1}$. For example $s_{(1,1)}=h_1^2-h_2$. | The name lets the paper use a rich toolbox, such as the multiplication rule quoted as Fact 5. | tests
+= 1xuhp6110 | Those with one row are the single terms, s_{(c)}=h_c .
+One row means one term | If there is only a single row of length $c$, the Schur function is simply the number $h_c$. In pictures this will be a dot rather than a bar. | So collections can contain both bars and dots, and the proof has to treat a dot separately in Section 9. | bars
+= 1589nkh1s | Schur functions appear all over mathematics and in the physics of part
+Why these polynomials are famous | Schur functions describe how symmetric systems break into basic pieces. They count tableaux in combinatorics, label symmetries of vector spaces in algebra and appear in models of identical particles in physics. | You need none of this for the proof. It explains why the question interested people beyond this one inequality. | try-3
+= 1pt8mww2b | Multiply several of them and you get another expression that is never 
+Products of tests are tests | A product of numbers that are 0 or more is also 0 or more. On $1,4,6,4,1$ we have $s_{(2,1)}=20$ and $s_{(1,1)}=10$, so $s_{(2,1)}s_{(1,1)}=200$. | It gives a huge family of guaranteed inequalities. The next section asks which of them are redundant. | tests
+= 1reyd1hr | block 2. The cone of log-concavity
+Which tests are really needed? | We now gather all products of one size and ask for the shortest list that generates the others by mixing. It is like asking which paints you must buy when all the rest can be mixed. | The answer will be Theorem 2. | cone
+= 17uqegce | Fix a total size N .
+Choose one size and stay there | $N$ is the sum of all the index numbers in a product. For example $s_{(2,1)}h_3$ has size $2+1+3=6$. Only products with the same $N$ are compared. | A mixture can only contain expressions of one size, so nothing is lost by treating each size alone. | cone
+= 1m79vti27 | Take any collection A of pairs (a,b) with a\geq b\geq1 and of single n
+What a collection is | A <b>collection</b> is a bag of pairs and single numbers. For $N=5$ one choice is the pair $(2,1)$ with the single number $(2)$, since $2+1+2=5$. The pair stands for the test $s_{(2,1)}$ and the single number stands for $h_2$. | Each collection gives one product, so comparing products becomes comparing collections. | bars
+= 74rad1h | Repeats are allowed.
+The same member can appear twice | The collection may contain $(1,1)$ twice, for instance. Its product is then $s_{(1,1)}^2$. Order does not matter, only how many times each member occurs. | Mathematicians call this a multiset. Squares such as $s_{(1,1)}^2$ turn out to be extreme, so they must be included. | bars
+= 9g8pg516 | Write s_A for the product of all its Schur functions.
+One product per collection | Multiply everything in the bag. If $A$ holds $(3,1)$ and the single number $2$, then $s_A=s_{(3,1)}\,h_2$. On the list $1,4,6,4,1$ this is $15\cdot6=90$. | The notation $s_A$ is used from here to the end. | bars
+= 13qvxdp23 | The cone \mathcal C_N contains all mixtures of these products, with we
+What the cone contains | Pick any products of size $N$, give each a weight that is 0 or more, and add. Negative weights are banned: subtracting could turn a guaranteed inequality into a false one. The displayed line writes this in symbols. | The cone is the set of inequalities you can prove by mixing these tests. | cone
+= 1te5nud12 | \mathcal C_N=\Big\{\textstyle\sum_A c_A\,s_A\ :\ c_A\geq0\Big\}.
+All possible mixtures | Read it as: the cone is the set of all sums, where each product $s_A$ of size $N$ gets a weight $c_A$, and every weight is at least 0. The colon means “such that”. For $N=2$ the products are $h_2$, $h_1^2$ and $s_{(1,1)}$, so a typical member is $3h_2+0.5\,s_{(1,1)}$. | It is the central object of the paper. The theorem describes its sharp edges. | cone
+= 198tdf631 | A product spans an extreme ray if it is a basic colour: whenever it is
+What “extreme” means | Compare with paints. Orange can be mixed from red and yellow, so you need not buy it. Red cannot be mixed from others. A product is <b>extreme</b> if the only way to write it as a mixture is the silly way, using multiples of itself. | Finding every extreme product means finding the shortest possible shopping list. | cone
+= 1euvqy31h | For N=3 there are five products, and just three of them are extreme:
+The first interesting size | The five products of size 3 come from the collections $\{3\}$, $\{(2,1)\}$, $\{(1,1),1\}$, $\{2,1\}$ and $\{1,1,1\}$. Three are basic. The next line shows how the other two are mixed. | A case this small can be checked by hand and shows what the theorem will say in general. | cone
+= 1ksd17er | h_2h_1=h_3+s_{(2,1)},\qquad h_1^3=h_3+s_{(2,1)}+s_{(1,1)}h_1.
+Two products that are mixtures | Check the first with $1,4,6,4,1$: the left side is $6\cdot4=24$, and the right side is $4+20=24$. Check the second: $4^3=64$ and $4+20+10\cdot4=64$. The equations are true for every list, not only this one: replace each $s$ by its definition and the extra terms cancel. | So $h_2h_1$ and $h_1^3$ are not extreme. The basic three are $h_3$, $s_{(2,1)}$ and $s_{(1,1)}h_1$. | cone
+= 3waurk14 | block 3. Nested collections and the main theorem
+From formulas to pictures | The answer to an algebra question will be a rule about drawings on a number line. This section gives the drawing rules, then states the theorem. | From here on, “extreme” can be checked by eye. | bars
+= j8sex616 | Draw the pair (a,b) as a bar on the number line from b to a .
+A pair becomes a bar | Draw a number line. The test $s_{(5,2)}$ is a bar that starts at 2 and ends at 5. The longer the bar, the further apart the two compared positions are. | It replaces a formula by something you can see. | bars
+= dnwx4ro | Call b its bottom and a its top.
+Names for the two ends | For $(5,2)$ the bottom is 2 and the top is 5. The bottom is always the smaller number. | The last part of the proof recovers a collection from its bottoms and tops alone. | match
+= 18qkub4r | Draw a single number (c) as a dot at c .
+A single number becomes a dot | The factor $h_3$ is drawn as one dot at position 3. It has no length because it is one term rather than a comparison of two. | Dots behave differently from bars. That is why Section 9 needs its own argument. | bars
+= 1169znzm | A pair (p,p) is a bar of length 0.
+A bar can have no length | When both ends agree, as in $(3,3)$, the bar shrinks to a point. It still stands for a test, $h_3^2-h_4h_2$, which is the original log-concave rule at position 3. | Do not mix it up with a dot. A dot stands for $h_3$, while the bar $(3,3)$ stands for a comparison. | bars
+= ebg9b2v | Two members interlace in these cases:
+What counts as a clash | “Interlace” means that two members get in each other’s way. The list that follows gives the only three ways it can happen: bar with bar, dot with bar, dot with dot. | The theorem says that a clash is exactly what makes a product unnecessary. | bars
+= 1wkce942g | two bars overlap and each sticks out beyond the other, on opposite sid
+Clash 1: bars that partly overlap | Reading the inequalities from right to left: bar two starts first ($e$), bar one starts next ($b$), bar two ends ($d$), then bar one ends ($a$). They overlap, and each sticks out on its own side. Bars $(4,2)$ and $(3,1)$ do this. Bars $(4,1)$ and $(3,2)$ do not, since the second sits inside the first. | Notice that touching counts: $d=b$ is allowed in the condition. | bars
+= icds5w1c | a dot lies on a bar that is longer than 0: a\geq c\geq b with a\gt b ;
+Clash 2: a dot on a bar | The dot at $c$ lies anywhere on the bar, ends included, and the bar has some length. For the bar $(4,2)$ the dots at 2, 3 and 4 all clash. A dot on a length-0 bar such as $(3,3)$ is allowed. | It explains the later sentence “no longer bar touches $c$”. | bars
+= 18jyzxsb | both are dots.
+Clash 3: two dots | Any two dots clash, wherever they are. So a tidy collection has at most one dot. For instance $h_2h_1$ has two dots, and we saw that it is a mixture. | It keeps the proof short: there are only two cases, no dot or exactly one dot. | bars
+= 145r8as1b | A collection is nested if no two of its members interlace.
+Tidy pictures | A <b>nested</b> collection has no clash of any kind. Bars may sit far apart or one inside the other, like boxes within boxes, and there is at most one dot, away from every longer bar. | This is the whole condition in White’s conjecture. | bars
+= 1rimvy9o | Theorem 2 (White’s conjecture).
+Who guessed this | Dennis White proposed the rule after studying small cases. It was listed among the Open Problems in Algebraic Combinatorics as number 9. | The rest of the paper turns the guess into a theorem. | film
+= d9xakq1o | The product s_A spans an extreme ray of \mathcal C_N if and only if A 
+The main theorem | “If and only if” makes two promises. If the picture has a clash, the product can be mixed from others. If the picture is tidy, it cannot be mixed at all. So $s_{(4,1)}s_{(3,2)}$ is extreme, while $s_{(4,2)}s_{(3,1)}$ is not. | It replaces a hard question about polynomials by a quick look at a drawing. | bars
+= 1pz87k6z | block 4. Interlacing pairs are not extreme
+The easy half | We show that any clash lets us split the product. The method is to write down one exact identity for each type of clash. | After this section only tidy collections can still be extreme. | bars
+= 1c7c85e29 | Every interlacing pair of members has a product that is a sum of two p
+Every clash has a recipe | Whenever two members clash, their product equals the sum of two other products. The four lines below cover all cases. A dot on a bar needs two versions, one for the top end and one for the rest. | Two positive pieces that are different from the original: exactly what “not extreme” means. | bars
+= u13k8zo | With s_{(a,0)} and h_0 read as h_a and 1:
+What to do at the edge | Some recipes can produce a pair whose smaller number is 0. Then there is nothing to subtract, so $s_{(a,0)}$ just means $h_a$, and the factor $h_0$ is 1 and disappears. | It saves writing extra special cases. | bars
+= 1eawajc16 | two bars with a\gt d\geq b\gt e : \ s_{(a,b)}s_{(d,e)}=s_{(b-1,e)}s_{(
+Recipe for two overlapping bars | Try $(a,b)=(3,2)$ and $(d,e)=(2,1)$ on $1,4,6,4,1$. The left side is $s_{(3,2)}s_{(2,1)}=20\cdot20=400$. The right side is $s_{(1,1)}s_{(3,3)}+s_{(3,1)}s_{(2,2)}=10\cdot10+15\cdot20=400$. In the picture, two overlapping bars turn into two separate ones plus two nested ones. | Overlapping bars are replaced by tidier pictures. | bars
+= xejp3ox | a dot with b\leq c\lt a : \ s_{(a,b)}h_c=h_as_{(c,b)}+h_{b-1}s_{(a,c+1
+Recipe for a dot on the bar, below its top | Try the bar $(3,1)$ with a dot at 2, on $1,4,6,4,1$. Left side: $15\cdot6=90$. Right side: $h_3s_{(2,1)}+h_0s_{(3,3)}=4\cdot20+10=90$. The dot jumps to one end of the bar and the bar becomes shorter. | It removes the second type of clash except when the dot sits exactly at the top. | bars
+= 1mz7daxu | a dot with c=a\gt b : \ s_{(a,b)}h_a=s_{(a,a)}h_b+h_{a+1}s_{(a-1,b)} ;
+Recipe for a dot at the top end | Try the bar $(3,1)$ with a dot at 3. Left side: $15\cdot4=60$. Right side: $s_{(3,3)}h_1+h_4s_{(2,1)}=10\cdot4+1\cdot20=60$. | It is the one position that the previous recipe leaves out. | bars
+= 1bc15xzt | two dots with c\geq d : \ h_ch_d=s_{(c,d)}+h_{c+1}h_{d-1} .
+Recipe for two dots | This is the definition of a two-row test, rearranged. For the dots 3 and 2: $h_3h_2=24$, and $s_{(3,2)}+h_4h_1=20+4=24$. Two dots become one bar, plus two dots that lie further apart. | So a product with two dots is always a mixture. | bars
+= 1ocvqey1i | For the third line, the right side is (h_ah_a-h_{a+1}h_{a-1})h_b+h_{a+
+Checking the third recipe | Replace each $s$ on the right by its definition. The first bracket is $s_{(a,a)}$ and the second is $s_{(a-1,b)}$. Nothing has been simplified yet. | A claimed identity is proved by expanding it and watching the terms. | bars
+= 3fdy3y1l | The two terms with h_{a+1}h_{a-1}h_b cancel, and h_ah_ah_b-h_{a+1}h_ah
+The middle terms vanish | The first bracket gives $-h_{a+1}h_{a-1}h_b$ and the second gives $+h_{a+1}h_{a-1}h_b$. They cancel. What remains has a common factor $h_a$, and taking it out leaves $h_a(h_ah_b-h_{a+1}h_{b-1})$, which is the left side. | The identity holds for every list, because we never used any property of the numbers. | bars
+= 367o3nt | The other lines work in the same way.
+The rest is the same kind of checking | For each of the other lines, replace every $s$ by its definition and multiply out. The unwanted terms cancel in pairs. You can test this with any numbers you like, as we did with $1,4,6,4,1$ above. | No cleverness is needed: these are identities between polynomials. | try-1
+= 1n79hue1x | In every line the two collections on the right are different from the 
+The pieces are new | Suppose a recipe gave back the same collection. Then it would only say that a product equals itself plus something. Comparing the numbers involved shows this never happens: at least one end has moved in every new collection. | Without it, the splitting would prove nothing about being extreme. | bars
+= 1w92pep1f | So a collection with a clash is a mixture of other collections.
+What the recipes tell us | Keep the other members of the collection as they are and replace the clashing pair by its recipe. The whole product becomes a sum of two products from other collections. | One gap remains, and the next sentence names it. | bars
+= 18hi9ne2i | To conclude that it is not extreme we must know that different collect
+The gap to close | A product is only a real mixture if the pieces are not just multiples of it. For numbers, $6=2+4$ is no surprise, because 2 and 4 are multiples of 6 by fractions. We need to rule that out for these polynomials. | Lemma 4 does this. | cone
+= fh917ov | If A\neq B , then s_A is not a multiple of s_B .
+Different collections, different products | If $s_A$ were, say, $3s_B$ for two different collections, then the drawing would not be determined by the product. The lemma says that this cannot happen. | It completes the easy half of the theorem. | bars
+= ht5ugjz | Look at h_ah_b-h_{a+1}h_{b-1} as an expression in h_{a+1} .
+Treat one variable as special | Think of the $h$’s as letters rather than numbers. In $h_ah_b-h_{a+1}h_{b-1}$ the letter with the largest index, $h_{a+1}$, occurs only once, and only to the first power. | A polynomial that is so simple in one letter is easy to study. | tests
+= 16p4z6s1g | It has the form p-h_{a+1}q , where p=h_ah_b and q=h_{b-1} have no comm
+A straight line in that letter | It is like $p-xq$ with $x=h_{a+1}$. Here $p=h_ah_b$ and $q=h_{b-1}$. They are built from different letters, so nothing divides both. When $b=1$, $q=h_0=1$ and the same is true. | “No common factor” is just what the next sentence needs. | tests
+= 12v2f8nw | Such an expression cannot be factored.
+It cannot be broken up | If $p-xq$ were a product of two factors, only one of them could contain $x$. The other would divide both $p$ and $q$, but those share no factor. So the other factor is just a number. Such a polynomial is called <b>irreducible</b>. | Irreducible polynomials play the role of prime numbers. | tests
+= inax4cx | The single h_c cannot be factored either.
+A single letter is prime too | $h_c$ is one letter. You cannot write a letter as a product of two smaller polynomials. | Now every member of a collection, bar or dot, is a “prime”. | tests
+= 4jaz3m2h | Two different pairs give different expressions: the largest index that
+You can read the pair from the expression | In $h_ah_b-h_{a+1}h_{b-1}$ look for the largest index. It is $a+1$, which tells you $a$. The letter multiplied with it is $h_{b-1}$, which tells you $b$. From $h_3h_1-h_4$, for example, we read off $a=3$, and no partner means $h_0$, so $b=1$. | So different bars are different primes. | tests
+= 1kjvqg32d | Factorisation of polynomials into primes is unique, so the collection 
+Like factorising 60 | The number 60 is $2\cdot2\cdot3\cdot5$ in only one way. Polynomials obey the same law. The product $s_A$ therefore has only one factorisation into its prime tests, and that list of factors is the collection $A$. | It proves Lemma 4: if two products are multiples of each other, their collections are equal. | match
+= 1ynlnh71a | This proves that a product with a clash is never extreme.
+First half finished | A clash gives a splitting (Lemma 3). The pieces are not multiples of the original (Lemma 4). So the product is a true mixture and not an extreme ray. | One direction of Theorem 2 is done. | bars
+= 1m5rog8l | From now on let A be nested.
+Now the hard direction | From here $A$ has no clashes. We must show that there is no way at all to write $s_A$ as a mixture of other products. | “No way at all” is harder than finding one splitting. That is why it takes five sections. | bars
+= 129sni41e | We assume that s_A is not extreme and look for a contradiction.
+Proof by contradiction | We pretend that $s_A$ can be mixed from others. We then follow the consequences until something impossible appears. The impossible ending shows that the pretence was wrong. | This assumption stays in force until the end of Section 9. | film
+= n65egv10 | block 5. Reduction to a dominance condition
+First filter on the rivals | If $s_A$ is a mixture of rivals $s_B$, which rivals are possible? This section compares the numbers used in $A$ and in $B$ and rules many out. | The condition found here returns at the very end, where it deals with the dot. | try-2
+= uem4t1d | Write \varphi(A) for the list of all numbers in A , largest first.
+Collect every number used | For the bars $(5,4)$, $(2,1)$ and a dot at 3, the list is $5,4,3,2,1$. We forget how the numbers were paired and simply sort them. | Sorting gives a <b>partition</b> of $N$, and partitions can be compared. | match
+= 1whadvd3e | For two lists with the same sum, say that \mu dominates \lambda if for
+What dominance means | Compare the largest numbers first, then the two largest together, then the three largest, and so on. $\mu$ must be ahead or level every time. For example $(4,1)$ dominates $(3,2)$, since $4\ge3$ and $5\ge5$. | It measures how much a list is concentrated in its biggest entries. | try-2
+= 12c4jzgn | Fact 5 (quoted without proof).
+A result we borrow | This fact about multiplying Schur functions is standard, and it is quoted at this point. Section 11 later proves the part about which shapes appear. | Good practice: say clearly what is borrowed and what is proved. | try-3
+= ukwjgs1v | The product s_A is a sum of Schur functions s_\mu with coefficients th
+A product breaks into basic shapes | Any product of tests can be rewritten as a sum of Schur functions, and no minus signs occur. For example $h_2h_1=h_3+s_{(2,1)}$. The coefficients count certain tableaux, so they are never negative. | With no minus signs, terms can never cancel. The next proof relies on that. | try-3
+= 1ogq5kd1t | Only \mu that dominate \varphi(A) appear, and \varphi(A) itself appear
+Which shapes can appear | Every shape in the expansion is at least as concentrated as the sorted list of the collection, and that list itself appears once. For $h_2h_1$ the sorted list is $(2,1)$. The shapes are $(2,1)$, once, and $(3)$, which dominates it. | So $\varphi(A)$ is a fingerprint that is always present in the expansion of $s_A$. | try-2
+= zrxwrn29 | If A is nested and s_A is not extreme, then there are nested collectio
+What a mixture must look like | If $s_A$ is not extreme, we get an equation with $s_A$ on the left and a sum over other tidy collections on the right. Every weight is strictly positive. The next line adds one more condition on the rivals. | All later work studies this single equation. | cone
+= wgoped1i | s_A=\sum_Bc_B\,s_B,\qquad\varphi(B)\text{ dominates }\varphi(A)\text{ 
+The equation to contradict | Left: the product we are interested in. Right: rivals $s_B$ with positive weights. Extra information: the sorted list of each rival dominates that of $A$. So the numbers in $B$ are at least as spread out. | We will squeeze information from this line until $B=A$, which is forbidden. | cone
+= 1ysn4cf2f | The cone has finitely many generators, and by Fact 5 it never contains
+The cone has a proper tip | There are only finitely many collections of size $N$. And if an expression and its negative were both mixtures, adding them would give 0 as a sum of shapes without minus signs. That is only possible if everything is 0. | It rules out cones that contain a whole line and so have no edges. | cone
+= 1d0w5nl10 | Such a cone is generated by its extreme rays.
+Edges generate everything | Think of an ice-cream cone with flat sides, such as a pyramid without a base. Every point inside is a mixture of points on its edges. This is a general theorem about cones with finitely many generators and a proper tip. | So we may assume that the mixture uses extreme products only. | cone
+= q6gevp11 | The extreme products are nested, by Section 4.
+Only tidy rivals remain | Section 4 showed that a clash makes a product non-extreme. So anything extreme has no clash. | From now on both $A$ and every rival $B$ are tidy pictures. | bars
+= 1jqlt3h10 | Write s_A as a mixture of extreme products s_B .
+Write down the mixture | Because the extreme products generate the cone, $s_A$ is a sum of some of them with positive weights. | It is the equation of the lemma. Its conditions are checked next. | cone
+= 1t075pgt | None of them is s_A or a multiple of it.
+The rivals are really different | $s_A$ is assumed not to be extreme, while each $s_B$ is extreme. So $s_B$ cannot be $s_A$ or a multiple of it. | This gives $B\ne A$. At the end of the proof we reach $B=A$, and that is the contradiction. | cone
+= 1pt68zv19 | In Fact 5 nothing can cancel, because all signs are plus.
+Nothing can hide | All coefficients in the expansions are 0 or more, and so are the weights. When you add positive amounts, no term can disappear. | It lets us compare the two sides shape by shape. | try-3
+= bnrdhq2l | So each s_{\varphi(B)} that appears on the right must appear on the le
+Why dominance follows | Each rival’s fingerprint $s_{\varphi(B)}$ occurs on the right and cannot cancel. So it must also occur on the left, in the expansion of $s_A$. But by Fact 5 only shapes that dominate $\varphi(A)$ occur there. | This proves Lemma 6. | try-2
+= 18t5akku | block 6. Degeneration to flat growth
+Test the equation on special lists | An equation between polynomials holds for every list of numbers. We may therefore choose lists that make the equation easy to read. The good choice is a list whose growth is steady for a while. | This is the main idea of the paper. | flat
+= p1sgwwu | Choose growth rates that never go up.
+Any sensible growth pattern is allowed | Choose any rates you like, as long as they never go up. They determine a log-concave list. For example the rates $3,2,2,1$ give the list $1,3,6,12,12$. | It gives us many free choices to test the equation with. | flat
+= 10gpojy15 | Write the rate at step k as e^{d(k)} , so that h_k=e^{d(1)+\dots+d(k)}
+Write rates as powers of e | Every positive rate is $e$ to some power. The rate at step $k$ is $e^{d(k)}$. Multiplying rates then becomes adding exponents, so $h_k$ is $e$ to the sum of the first $k$ values of $d$. For the constant rate 2, $d(k)=\ln2\approx0.69$. | Sums are easier to handle than products. | flat
+= 18yf4sq | Then a short calculation gives
+A two-line calculation | In $h_ah_b-h_{a+1}h_{b-1}$ replace $h_{a+1}$ by $h_ae^{d(a+1)}$ and $h_{b-1}$ by $h_be^{-d(b)}$. Then take out the common factor $h_ah_b$. | It leads directly to the next formula. | flat
+= dwvq6tn | s_{(a,b)}=h_ah_b\left(1-e^{\,d(a+1)-d(b)}\right).
+A test compares two growth rates | The value of a test is a positive number times $1-e^{d(a+1)-d(b)}$. If the rates at steps $b$ and $a+1$ are equal, the exponent is 0, $e^0=1$, and the test is 0. If the later rate is smaller, the test is positive. With $1,4,6,4,1$ and $(2,1)$: $24\,(1-0.667/4)=20$. | So a test becomes 0 exactly when growth is steady from step $b$ to step $a+1$. | flat
+= d11e06x | Now fix an interval I=[x,y] of whole numbers.
+Choose a window | An interval is a stretch of positions, such as $I=[2,5]$, which contains 2, 3, 4 and 5. It works as a window through which we look at the collections. | We will slide and stretch this window to locate the bars. | flat
+= 1bj727r1w | Make the growth flat on the steps x,x+1,\dots,y+1 , and strictly falli
+Steady inside, slowing outside | Inside the window the list keeps multiplying by the same rate, such as $\times2,\times2,\times2$. Outside the window every step grows by strictly less than the one before. The flat part runs one step further, to $y+1$, because a test also looks at position $a+1$. | It makes tests inside the window vanish and leaves all others positive. | flat
+= 17yo6741j | Then s_{(a,b)}=0 exactly for bars that lie inside I , that is x\leq b\
+Bars inside the window switch off | By the last formula a test is 0 when the rates at steps $b$ and $a+1$ agree. That happens just when both steps belong to the flat stretch, so $b\ge x$ and $a\le y$. The whole bar is then inside the window. | The number of zeros tells us how many bars are in the window. | flat
+= 5et4xfq | All other factors are positive.
+Everything else stays alive | A bar that sticks out of the window compares two different rates, so its test is positive. A dot is a single term $h_c$, and that is always positive. | So the only zeros come from bars inside the window. | flat
+= 10jn9vzx | Let n_I(B) be the number of bars of B inside I .
+Count the bars in the window | For the window $[2,5]$ and the bars $(4,3)$, $(5,2)$ and $(6,3)$, the count is 2. The bar $(6,3)$ sticks out. | These counts are the information we extract from the equation. | flat
+= xjhcbg2b | Next we nudge the flat stretch a little: replace d(k) by d(k)+t\,\delt
+Nudge the flat part | With exactly steady growth both sides may be 0, and $0=0$ says nothing. So we change the flat rates a tiny bit. The number $t$ controls the size and the numbers $\delta_k$ control the pattern. | Comparing how fast things go to 0 gives much more than comparing zeros. | flat
+= s1peow1h | A bar inside I now gives a tiny number, which for small t is close to
+How small does a test become? | For a tiny number $u$, $1-e^{-u}$ is almost $u$. After the nudge, the test for a bar inside the window is therefore almost proportional to $t$. | The next line gives the exact first-order size. | flat
+= 14reoq6i | t\,h_ah_b\,(\delta_b-\delta_{a+1}).
+The leading size of a switched-off bar | It has three parts: the tiny number $t$, the positive number $h_ah_b$, and the difference of the nudges at the two ends of the bar. If $\delta_b=0.3$ and $\delta_{a+1}=0.1$, the last part is $0.2$. | Each bar in the window contributes one factor $t$. A collection with three such bars is about $t^3$. | flat
+= 142ou601k | In the equation of Lemma 6, n_I(B)\geq n_I(A) for every interval I and
+Rivals have at least as many bars in every window | Whatever window you choose, each rival $B$ has at least as many bars inside it as $A$ does. If $A$ has 2 bars in $[2,5]$, no rival can have only 1. | This strong condition holds for all windows at once. It nearly pins down the bars. | flat
+= 1kjtawbi | Moreover, let m=n_I(A) and
+Name the number of bars of A | $m$ is how many bars of $A$ lie in the window. The next line attaches a polynomial to each collection. | It prepares the second statement of the lemma. | flat
+= 1vd2t43w | P_B=\prod_{(a,b)\text{ inside }I}(\delta_b-\delta_{a+1}).
+A fingerprint of the bars | For every bar in the window write the bracket (nudge at the bottom) minus (nudge just past the top). Then multiply the brackets. For the bars $(2,1)$ and $(1,1)$ this is $(\delta_1-\delta_3)(\delta_1-\delta_2)$. | This polynomial remembers where the ends of the bars are. | match
+= 105raih2j | Then there are numbers \alpha_B\gt0 with P_A=\sum\alpha_BP_B , where t
+A new equation, much simpler | The original equation between products of $h$’s becomes an equation between fingerprints. The weights $\alpha_B$ are still positive, and only rivals with exactly $m$ bars in the window take part. | Everything in Section 7 is about reading ends of bars from this equation. | match
+= yqcgvz2g | For small t the product s_B is about t^{\,n_I(B)}K_BP_B , where K_B is
+Size of each product | Each bar in the window contributes a factor $t$ and a bracket. All other factors settle to a positive number, which we collect in $K_B$. So a rival with 3 bars in the window behaves like $t^3$ times a constant times its fingerprint. | Now we can compare the speed at which the terms go to 0. | flat
+= 1kvy6zn1n | Let r be the smallest value of n_I(B) on the right side, and suppose t
+Suppose a rival has too few bars | $r$ is the smallest count among the rivals. We suppose it is less than $m$ and look for a contradiction. | It is a small proof by contradiction inside the larger one. | flat
+= 1ar3kkc1h | Choose nudges that strictly go down, so that every P_B is positive.
+Nudges that go down | If $\delta_k$ gets smaller as $k$ grows, then every bracket $\delta_b-\delta_{a+1}$ is positive, because $b<a+1$. So every fingerprint is a positive number. | Positive numbers cannot cancel when we add them. | flat
+= 1xvzl55x | Divide the equation by t^r and let t go to 0.
+Zoom in on the largest terms | When $t$ is tiny, $t^r$ with the smallest exponent is by far the largest power. Dividing by $t^r$ makes these terms a normal size, and letting $t\to0$ removes the rest. | It is the usual way to compare quantities that all go to 0. | flat
+= iqh057i | The left side goes to 0.
+The left side disappears | The left side is about $t^m$, and $m$ is larger than $r$. After dividing we still have $t^{m-r}$, and this goes to 0. For example $t^3/t^2=t$. | One side of the contradiction. | flat
+= 19hmx6013 | The right side goes to a sum of positive numbers.
+The right side does not | The rivals with exactly $r$ bars give $c_BK_BP_B$, where all three factors are positive. All other terms go to 0. So the limit is a sum of positive numbers. | The other side of the contradiction. | flat
+= oh6ug5n | That is impossible, so r\geq m .
+Zero is not positive | The two sides are equal for every $t$, so their limits are equal. But one limit is 0 and the other is greater than 0. So the assumption $r<m$ was wrong. | It proves the first statement: every rival has at least $m$ bars in the window. | flat
+= 178f95y12 | Now take any nudges, divide by t^m and let t go to 0.
+Repeat with the right power | Since no rival has fewer than $m$ bars in the window, $t^m$ is now the largest power on both sides. Dividing by it is safe for any nudges, not only for those that go down. | It gives an exact equation instead of an inequality. | flat
+= 732avl1q | Only the parts with exactly m bars inside I remain, and we get K_AP_A=
+What survives the limit | Rivals with more than $m$ bars still have a spare factor $t$ and vanish. The others leave their constant times their fingerprint. Dividing by $K_A$ gives the weights $\alpha_B=c_BK_B/K_A$, and these are positive. | This is the equation $P_A=\sum\alpha_BP_B$ of the lemma. | match
+= 1qgr5q61j | This holds for all nudges, so it is an equation between polynomials.
+From numbers to polynomials | Two polynomials that give the same value for every choice of the variables are the same polynomial. We may therefore compare them term by term. | Section 7 picks out single terms, so this step is needed. | match
+= 1x276r4s | block 7. Recovering the endpoints
+Read the ends from the fingerprints | We know that rivals have enough bars in every window and that the fingerprints satisfy an equation. This section turns that into statements about bottoms and tops. | The aim is to show that a rival has exactly the bars of $A$. | match
+= xbrpjy2m | For a collection of m bars, list the bottoms in increasing order as b_
+Sort the ends | Take the bars $(5,4)$ and $(2,1)$. The bottoms in order are $1,4$ and the tops in order are $2,5$. We sort the two lists separately and forget which top belongs to which bottom. | Sorted lists can be compared place by place. | match
+= w2abbf20 | Let D and M both consist of m bars inside [w,u] , with n_J(M)\geq n_J(
+The setting | $D$ is the set of bars we start from, and $M$ is a rival with the same number of bars, all inside one big window from $w$ to $u$. In every smaller window $M$ has at least as many bars as $D$. | It is exactly the information Lemma 7 gives us. | flat
+= 1988y7bw | Then b_i(M)\geq b_i(D) and a_i(M)\leq a_i(D) for all i .
+Rivals are squeezed inwards | Place by place, the bottoms of $M$ are at the same position or higher, and the tops are at the same position or lower. If the bottoms of $D$ are $1,4$, those of $M$ could be $1,4$ or $2,4$, but not $1,3$. | So the bars of $M$ can only be shorter in total, never longer. | match
+= hczzh9m | All bars have tops at most u .
+Nothing sticks out on the right | Both collections lie in the window $[w,u]$, so no top is beyond $u$. | It allows windows that reach all the way to the right end $u$. | flat
+= 1gztvhg10 | So n_{[x,u]} counts the bottoms that are at least x .
+A window that counts bottoms | Use the window from $x$ to $u$. A bar lies in it exactly when its bottom is at least $x$, as its top is fine automatically. So this count is the number of bottoms from $x$ on. | It turns counts of bars into information about bottoms only. | flat
+= 17jprr72e | Since M has at least as many of these for each x , its sorted list of 
+More large bottoms means larger sorted lists | Suppose that for every $x$, $M$ has at least as many bottoms $\ge x$ as $D$. Then the largest bottom of $M$ is at least that of $D$, the second largest likewise, and so on. For example $\{2,4\}$ against $\{1,4\}$. | The first half of the lemma is done. | match
+= nxeulqx | The intervals [w,y] do the same for the tops.
+The mirror image | Windows that start at $w$ count tops that are at most $y$. The same argument, read from right to left, shows that the tops of $M$ are at most those of $D$. | The second half of the lemma. | match
+= rrw7iol | Let D and M have m bars each.
+Same number of bars | Both collections have $m$ bars, so both fingerprints are products of $m$ brackets. Every term of either has exactly $m$ factors. | It makes the terms of the two fingerprints comparable. | match
+= jrt2v541 | If the bottoms of M add up to at least as much as those of D , then th
+One special term identifies the bottoms | Multiply out a fingerprint: from every bracket you choose either $\delta_b$ or $-\delta_{a+1}$. The term in which you always choose $\delta_b$ lists all the bottoms. The lemma says that a rival whose bottoms add up to at least as much can contain this term only if its bottoms are the same. | Finding this term in $P_M$ tells us the bottoms of $M$. | match
+= o4gqoi3t | If the tops of M add up to at most as much as those of D , then the te
+Another special term identifies the tops | Always choose $-\delta_{a+1}$ instead. The term then lists all tops, shifted by one, and $m$ minus signs multiply to $(-1)^m$. The same conclusion holds for tops. | It is the mirror image of the first statement and is needed in Section 9. | match
+= azznya1q | In each bracket \delta_b-\delta_{a+1} the second choice is heavier, be
+Weigh each choice | Give $\delta_k$ the weight $k$. In each bracket the first choice weighs $b$ and the second weighs $a+1$, which is more. | Weights show which terms can be equal to which. | match
+= 1k9dbbi1q | So exactly one term of P_M has the least weight: the one that takes al
+One lightest term | To make a term as light as possible, choose the lighter part in every bracket. There is only one way to do that: take all the bottoms. | Being unique matters, since the term cannot be hit in two ways. | match
+= vlpqwiv | Every other term is strictly heavier.
+All others are heavier | As soon as you choose a top in at least one bracket, the total weight goes up. | So the lightest term stands alone. | match
+= 1m1ngs21q | The term we look for has weight at most that minimum, so it can only b
+The only possible match | The term for the bottoms of $D$ weighs the sum of the bottoms of $D$. That is at most the sum of the bottoms of $M$, the lightest weight in $P_M$. So if it occurs in $P_M$ at all, it is the lightest term. Then the bottoms agree, and the coefficient is 1. | It proves the first statement of the lemma. | match
+= k19wmwu | For the tops, turn the argument round.
+The same for tops | Now look for the heaviest term. It takes $-\delta_{a+1}$ in every bracket. Each of the $m$ brackets gives a minus sign, and this explains $(-1)^m$. | The second statement of the lemma. | match
+= fdudln2a | Two collections of bars without interlacing that have the same tops an
+Tidy bars can be rebuilt from their ends | Suppose someone tells you only the bottoms $1,3$ and the tops $4,5$. The pairs could be $(4,1),(5,3)$ or $(5,1),(4,3)$. The first two bars overlap and stick out, so they clash. Only the second pairing is tidy. | Once bottoms and tops agree, the collections agree. | match
+= 1km8cbml | Take the largest bottom b .
+Start with the highest bottom | We rebuild the bars one group at a time, starting with the bottom furthest to the right. | A fixed order leaves no freedom, and this is what uniqueness means. | match
+= 1o7tykh2s | Suppose that a bar with this bottom has top a^* , and that some other 
+Suppose a nearer top was skipped | The bar starting at $b$ ends at $a^*$. Suppose that a closer top $a$ was available but belongs to a bar that starts further left, at $d$. | We show that this leads to a clash. | match
+= 19fk9c51h | Then a^*\gt a\geq b\gt d , so the two bars interlace, which is not all
+Skipping causes a clash | One bar runs from $d$ to $a$, the other from $b$ to $a^*$. The order is $d<b\le a<a^*$. They overlap and each sticks out on its own side: a clash of the first type. | Tidy collections have no clashes, so nothing was skipped. | bars
+= q7nxkc1j | So the bars with bottom b take the smallest tops available from b on.
+The rule for pairing | Each highest bottom is joined with the nearest top on its right. With bottoms $1,3$ and tops $4,5$, the bottom 3 takes the top 4. | It leaves no choice, so the pairing is unique. | match
+= 1ubuu5217 | Remove them and repeat with the next largest bottom.
+Repeat until nothing is left | Remove the bars just built and do the same for the next bottom. In the example the bottom 1 then takes the top 5. It works like matching brackets in a formula. | It proves Lemma 10. | match
+= 19nfrbd12 | block 8. Proof of Theorem 2 without a singleton
+Finish the case without a dot | Now we put the pieces together for collections that consist of bars only. | The case with a dot follows in Section 9. | film
+= tnqhltv | Let D be the bars of A and m their number.
+Name the bars of A | $D$ is what remains of $A$ when a dot, if there is one, is left out. There are $m$ bars. | Lemmas 8 to 10 speak about collections of bars only. | bars
+= p3miwo | Let n be the length of \varphi(A) .
+Count the numbers | $n$ is how many numbers $A$ uses in total. For the bars $(5,4)$, $(2,1)$ and the dot 3 we have $n=5$. | The length of the list will restrict the number of bars in a rival. | match
+= 1earelo | It is 2m , or 2m+1 if there is a dot.
+Even or odd | Every bar uses two numbers and a dot uses one. A tidy collection has at most one dot. So $n$ is even without a dot and odd with one. | The parity tells us whether there is a dot. | bars
+= 1a74fvt2e | Take for I the interval from the smallest to the largest number in \va
+Take the widest window | Choose the window from the smallest number of $A$ to the largest. All bars of $A$ are then inside, so $n_I(A)=m$. | With all bars in view, the fingerprint contains every bar of $A$. | flat
+= kja8m31e | A list that dominates \varphi(A) cannot be longer than \varphi(A) .
+Dominance limits the length | Both lists add up to $N$. The $n$ largest numbers of the dominating list must reach all of $N$, so nothing is left for a further entry. For example, $(4,1)$ dominates $(3,1,1)$ and is shorter. | So rivals cannot use more numbers than $A$. | try-2
+= 1s8mz6912 | And by Lemma 7 each B has at least m bars inside I .
+At least as many bars | The window contains all $m$ bars of $A$, so Lemma 7 says each rival has at least $m$ bars in it. | A lower bound to set against the upper bound just found. | flat
+= 1728esp15 | 2m\leq 2\,n_I(B)\leq\text{length of }\varphi(B)\leq n\leq 2m+1.
+Squeezed between two bounds | Read from left to right: twice $m$, at most twice the number of bars of $B$ in the window, at most the number of entries of $B$, at most $n$, at most $2m+1$. So twice the number of bars lies between $2m$ and $2m+1$, and it is even. It must be $2m$. | Each rival has exactly $m$ bars in the window, and at most one dot besides. | match
+= o22kf0q | Proof of Theorem 2 without a dot.
+First case: bars only | We now prove the hard direction when the collection contains no dot. | It uses every lemma so far, one after the other. | film
+= anx37ok | Suppose that A has no dot.
+The assumption for this case | All members of $A$ are bars, as in $s_{(4,1)}s_{(3,2)}$. | The number of entries is then even. | bars
+= 38fp81p | Then n=2m , so no B has a dot either.
+Rivals have no dot either | $A$ uses $2m$ numbers. A rival has $m$ bars, which already use $2m$ numbers, and cannot be longer. There is no room for a dot. | So both sides of the equation are about bars only. | bars
+= 137kn1q2g | By Lemmas 7 and 8 the bottoms of each M_B are at least those of D , pl
+Bars of rivals are squeezed inwards | Lemma 7 supplies the counts in every window, and Lemma 8 turns them into statements about ends. Bottoms may only move up, and tops may only move down. | The next step shows that for one rival nothing moves at all. | match
+= 1ie638c2d | In the equation P_D=\sum\alpha_BP_{M_B} , the term \prod\delta_b over 
+Look for the lightest term on the left | In $P_D$ the term that takes the bottom from every bracket appears once, with coefficient 1. | The other side of the equation must contain it as well. | match
+= 1aolfvr1u | So some B on the right must contain it, and by Lemma 9 this B has the 
+Some rival has the same bottoms | If no rival contained this term, the right side could not equal the left. So at least one does. Its bottoms add up to at least as much as those of $D$, so Lemma 9 applies and the bottoms are equal. | Half of the information about that rival is now known. | match
+= fluipsv | All collections have the same total N .
+Everything has the same total | Every product in the equation has size $N$, so all numbers used in each collection add up to $N$. | The total links tops and bottoms. | cone
+= twyjvc17 | So the tops of this M_B have the same sum as the tops of D .
+So the tops have the same sum | The total is the sum of the bottoms plus the sum of the tops. Totals agree and bottoms agree, so the sums of the tops agree. | It is simple subtraction. | match
+= jpaps71a | Place by place they are at most as large, so they are equal.
+Equal sum and never larger means equal | Suppose each number in one list is at most the matching number in another. If the sums are the same, no entry can be smaller, or the sum would drop. For example, if $x\le4$, $y\le5$ and $x+y=9$, then $x=4$ and $y=5$. | So all tops agree one by one. | match
+= ll6k54q | By Lemma 10, M_B=D and therefore B=A .
+The rival is A itself | The bars of $B$ and of $A$ have the same tops and the same bottoms, and both pictures are tidy. By Lemma 10 they are the same bars. | It is the conclusion we were not supposed to reach. | match
+= 100cbk0i | But B\neq A was assumed.
+But that was forbidden | In Lemma 6 all rivals are different from $A$. | The contradiction is complete. | film
+= 1465zjj11 | This contradiction shows that s_A is extreme.
+The case is proved | Assuming that $s_A$ was a mixture led to an impossible result. So $s_A$ cannot be mixed from others, and that is the meaning of extreme. | Theorem 2 now holds for every tidy collection without a dot. | film
+= wynddaz | block 9. Proof of Theorem 2 with a singleton
+Now with one dot | A dot is invisible in the window counts, since $h_c$ never becomes 0. We need another way to find where the dot of a rival sits. | Dominance, found in Section 5, gives the missing information. | bars
+= 1k7w8ww10 | Now let A consist of the bars D and one dot at c .
+The setting for this section | $A$ has some bars, together called $D$, and one dot at position $c$. An example is $(5,4)$, $(2,1)$ and the dot 3. | A tidy collection cannot have more than one dot, so this is the only case left. | bars
+= 1268glyx | Since A is nested, no longer bar touches c .
+The dot stands clear | A dot on a bar of positive length is a clash. So each such bar is either entirely below $c$ or entirely above it. Bars $(c,c)$ of length 0 are allowed to sit on the dot. | The dot cuts the picture into separate parts. | bars
+= 19ov7lu2l | So the bars split into three groups: D_- with everything below c , D_0
+Three groups of bars | With the dot at 3 and the bars $(2,1)$, $(3,3)$, $(5,4)$: the lower group is $(2,1)$, the middle is $(3,3)$ and the upper group is $(5,4)$. | Each group can be studied alone. | bars
+= 99gxwj1c | Apply Lemma 7 to the three intervals below c , at c , and above c .
+Use three windows | Choose one window that ends just below $c$, one that contains only $c$, and one that starts just above $c$. | Lemma 7 works for every window, so it works for each of these. | flat
+= 1fgjnnz15 | Every B has at least as many bars in each of them as A .
+At least as many in each | A rival cannot have fewer bars than $A$ in the lower, middle or upper window. | Three inequalities, one for each group. | flat
+= 17v253412 | As the total is exactly m , the numbers are equal.
+No room to spare | The rival has exactly $m$ bars in total. If each of the three counts is at least that of $A$ and the totals agree, then each count is equal. | So the rival has bars in the same three groups. | flat
+= 1g2y3h9z | So the bars of B split into M_- , the same D_0 , and M_+ .
+The rival splits in the same way | The middle group consists only of bars $(c,c)$, and the rival has just as many of them. The lower group $M_-$ has as many bars as $D_-$, and $M_+$ has as many as $D_+$. | We can now compare group with group. | bars
+= xn53rj22 | By Lemma 8, inside each group the bottoms can only be higher and the t
+Squeezing within each group | Apply Lemma 8 to the lower group and to the upper group separately. In each, bottoms can only move up and tops can only move down. | How far they move will be measured by two numbers $p$ and $q$. | match
+= ad0l816 | In P_D=\sum\alpha_BP_{M_B} cancel the common factor for D_0 .
+Remove what is the same | The bars $(c,c)$ give the same bracket $\delta_c-\delta_{c+1}$ in every fingerprint. We may divide it out on both sides. | Only the lower and upper groups remain. | match
+= yzeqm726 | This time look at a mixed term: take all tops in the lower group and a
+A clever choice of term | In the case without a dot we took all bottoms. Here we take the tops from the lower group and the bottoms from the upper group. These are the ends nearest to the dot. | It tells us most about where the dot can go. | match
+= 1q1h6pvx | The two groups use different variables.
+They do not interfere | The lower group involves nudges with index at most $c$. The upper group involves nudges with index at least $c+1$. No variable occurs in both. | So the polynomial splits into two independent parts. | match
+= 16l48z41y | So Lemma 9 applies to each, and all parts that contain this term do so
+All signs agree | Apply the “tops” part of Lemma 9 below and the “bottoms” part above. Any rival that contains the chosen term does so with the same sign, $(-1)$ to the number of lower bars. | Terms with the same sign cannot cancel. | match
+= 1g0e3qv29 | Therefore some B has the same tops as D in the lower group and the sam
+One rival matches near the dot | Because the term appears on the left, it appears for at least one rival. That rival has the same lower tops and the same upper bottoms as $A$. | Only the lower bottoms and the upper tops can still differ. | match
+= 1ng2z9h2o | For this B let p\geq0 be how much the lower bottoms have gone up in to
+Measure what is left | $p$ is the total distance by which the lower bottoms have moved up. $q$ is the total distance by which the upper tops have moved down. Both are 0 or more. We want to show that both are 0. | Two numbers now describe everything that could be different. | match
+= 140dz3214 | The total N is fixed, so the dot of B must sit at c'=c-p+q .
+Where the rival’s dot must be | The total must stay at $N$. The lower bottoms added $p$ and the upper tops removed $q$. The dot has to make up for it, so it sits at $c-p+q$. For $c=3$, $p=0$ and $q=1$ it is at 4. | The dot’s position is forced by $p$ and $q$. | bars
+= c9258hg | If c'=0 there is no dot.
+A dot at 0 is no dot | $h_0=1$, so a dot at position 0 contributes nothing. The argument covers this case too. | It closes a small gap: the rival might have no dot at all. | bars
+= 5kpshz22 | Proof of Theorem 2 with a dot. **The upper group: q=0 .** Let r be the
+First show that q is 0 | $r$ counts the ends of all the bars in the upper group, two for each bar. We use dominance on the $r$ largest numbers. | It handles everything above the dot. | try-2
+= 1px346s1b | The r largest numbers in \varphi(A) are exactly the ends of D_+ .
+The largest numbers of A | Everything in the upper group is above $c$, and everything else is at most $c$. So the $r$ largest numbers used by $A$ are the ends of the upper bars. In our example these are 5 and 4. | We know the exact sum that a rival must reach. | try-2
+= kcmlqsf | Suppose that c'\gt c .
+Suppose the dot moved up | We look at the case where the rival’s dot is above $c$ and show that it is impossible. | A short contradiction again. | bars
+= 1ogm1p911 | Then q\gt p\geq0 , so the upper group is not empty.
+Then the upper tops moved | $c'=c-p+q$ is above $c$, so $q$ must be larger than $p$. As $p\ge0$, $q$ is positive. Some upper top moved down, so there are upper bars. | It makes sure that the next step makes sense. | bars
+= c5yaj112 | The r+1 numbers above c in B are the ends of M_+ and c' .
+One extra number above c | In the rival the numbers above $c$ are the $r$ ends of the upper bars and the dot. That is one more than in $A$. | To get the $r$ largest we must drop one of them. | try-2
+= 1rturr015 | Leave out the smallest of them, which is at least c+1 .
+Drop the smallest | All these numbers are above $c$, so even the smallest is at least $c+1$. | It gives an upper bound for the sum of the others. | try-2
+= shsafuv | The sum of the r largest is then at most
+Add up what is left | Start with the upper ends of $A$, take away $q$, add the dot $c'$, and take away the dropped number, which is at least $c+1$. | The next line simplifies this. | try-2
+= lnwrsms | (\text{ends of }D_+)-q+c'-(c+1)=(\text{ends of }D_+)-p-1.
+The sum is too small | Put in $c'=c-p+q$. The $q$’s cancel and the $c$’s cancel, which leaves the upper ends of $A$ minus $p$ minus 1. So it is smaller than the sum for $A$ by at least 1. | A rival’s list must dominate, so its sum should be at least that of $A$. | try-2
+= 1lehhn6v | That is less than dominance requires.
+Dominance is violated | The rival’s $r$ largest numbers should add up to at least as much as those of $A$. They add up to less. So the dot cannot have moved up, and $c'\le c$. | It rules out rivals such as the one in the remark after the proof. | try-2
+= aujrs21t | Now the r largest numbers of B are the ends of M_+ , and their sum is 
+Now compare again | With the dot not above $c$, the $r$ largest numbers of the rival are just the ends of its upper bars. Their sum is that of $A$ minus $q$. Dominance demands at least the sum of $A$, so $q=0$. | The upper group is settled: nothing moved. | try-2
+= 1p4kdsk1j | **The lower group: p=0 .** If the lower group is empty there is nothin
+Then show that p is 0 | $p$ measures movement in the lower group. If there are no lower bars, nothing can move, so $p=0$ at once. | The rest of the argument mirrors the upper group. | bars
+= 16mz1ion | Otherwise let it have s ends.
+Count the lower ends | $s$ is the number of ends of lower bars, two for each bar. Here $s$ is a count and not a Schur function. | We will compare the $s$ smallest numbers. | try-2
+= 9d36lu2o | Dominance also says that the s smallest numbers of B add up to at most
+Dominance seen from below | If the largest numbers of $B$ add up to more, the smallest ones must add up to less, because the totals are equal. For $A$ the $s$ smallest are the ends of the lower bars. | It is the same condition, read from the other end. | try-2
+= xn8srj14 | In B the s+1 smallest numbers are the ends of M_- and c' .
+Again one number extra | At the low end the rival has the $s$ ends of its lower bars and also its dot $c'$. | To get the $s$ smallest we leave out the largest of them. | try-2
+= 1ei4b04p | Let z be the largest of these s+1 .
+Name the largest one | $z$ is the largest among the lower ends and the dot of the rival. | This is the number to leave out. | try-2
+= raq51rq | The s smallest then have the sum
+Add up the others | Take the lower ends of the rival, which are those of $A$ plus $p$. Add the dot $c'$ and take away $z$. | The next line simplifies the sum. | try-2
+= mftqxxr | (\text{ends of }D_-)+p+c'-z=(\text{ends of }D_-)+c-z.
+The sum for the lower end | Since $q=0$, the dot is at $c'=c-p$. So $p+c'=c$ and the sum becomes the lower ends of $A$ plus $c-z$. Dominance says this is at most the lower ends of $A$, so $z\ge c$. | It forces $z$ to be large. | try-2
+= 1a1a8c610 | The ends of M_- are all smaller than c , and c'\leq c .
+But z cannot be large | Every lower end is below $c$, and the dot is at $c$ or lower. So $z$ is at most $c$. | Two opposite bounds on the same number. | try-2
+= 1c2vq93x | The only possibility is z=c'=c , and hence p=0 .
+Only one possibility | $z$ is at least $c$ and at most $c$, so $z=c$. The lower ends are below $c$, so the number equal to $c$ must be the dot. Then $c'=c$, and from $c'=c-p$ we get $p=0$. | The lower group is settled too. | match
+= r7h7q91b | With p=q=0 , both the tops and the bottoms agree in each group.
+Nothing moved | $p=0$ means that the lower bottoms agree, and $q=0$ means that the upper tops agree. The other ends agreed already. | All ends of the rival are those of $A$. | match
+= 100eqhd18 | By Lemma 10 the bars are the same, and the dot is the same.
+Same bars, same dot | Lemma 10 rebuilds each group uniquely from its ends. The dot is at $c'=c$. | So the whole picture is the same. | match
+= ve9a36k | So B=A , which was excluded.
+The contradiction | The rival $B$ is $A$, although rivals were required to be different from $A$. | So the mixture never existed. | film
+= dx8e15z | Hence s_A is extreme, and Theorem 2 is proved.
+The theorem is proved | Products with a clash are mixtures (Section 4). Tidy products are extreme, without a dot (Section 8) and with one (this section). Together this is White’s conjecture. | OPAC-009 is solved by this argument. | film
+= fbex4bp | Is the last part really needed?
+Could we have stopped earlier? | One may ask whether the window counts and fingerprints alone would be enough. The example in the next lines shows that they are not. | It shows that dominance does real work in the proof. | match
+= y80ksg1h | Take A with bars (5,4) , (2,1) and a dot at 3, and B with bars (4,4) ,
+Two very similar collections | Both have total 15: $5+4+2+1+3$ and $4+4+2+1+4$. In $B$ the top of the upper bar has moved from 5 to 4, and the dot has moved from 3 to 4. So $q=1$ and $p=0$. | It is exactly the situation excluded by the step “$q=0$”. | bars
+= 15dumbn1j | Both are nested, and B passes all the tests on bars and fingerprints.
+B passes the earlier tests | In $B$ the dot at 4 sits on the bar $(4,4)$ of length 0, which is allowed, so $B$ is tidy. In each window it has at least as many bars as $A$, and it contains the special mixed term. | So Lemmas 7 to 9 cannot tell that $B$ is not a rival. | flat
+= 2s72ds27 | Only dominance rules it out, because \varphi(B)=(4,4,4,2,1) starts wit
+Dominance catches it | The first step of dominance compares the largest numbers. $B$ has 4 and $A$ has 5. Since $4<5$, $\varphi(B)$ does not dominate $\varphi(A)$. | One quick comparison removes the false rival. | try-2
+= vwvhyz16 | What about Schur functions with three or more rows?
+What comes next | A Schur function with three rows compares three positions at a time and is a $3\times3$ determinant. One could ask the same question about products of those. | It points to work that this theorem does not cover. | try-3
+= 1nbkazq20 | The formula in Section 6 is special to two rows, so the trick does not
+Why the method stops here | For two rows, a test is a positive number times $1$ minus one exponential, so it is 0 exactly when two rates agree. With three rows there is no such simple formula. | It tells a reader which step would need a new idea. | flat
+= 1ve0knil | The question is open here.
+An honest gap | This page does not know an answer for three or more rows. Theorem 2 is only about one-row and two-row functions. | It marks the limit of the result. | film
+= 11zsxd5l | block 10. Example: degree 4
+A full example | For total size 4 everything can be listed. The section names all extreme products and writes the others as mixtures. | It lets you check the theorem with your own hands. | count
+= rgxf7q1c | For N=4 there are 11 collections, and five of them are nested.
+Eleven pictures, five tidy | You can form 11 bags of pairs and single numbers with total 4. Drawing each and looking for clashes leaves five. For example $\{(2,1),1\}$ has a dot at 1 on the bar from 1 to 2, so it clashes. | By the theorem these five are exactly the extreme products. | count
+= 5uejdml | The extreme products are
+Here they are | The next line lists the five tidy collections as products. | Every other test of size 4 is a mixture of these. | count
+= 1b0o5g7x | h_4,\quad s_{(3,1)},\quad s_{(2,2)},\quad h_2\,s_{(1,1)},\quad s_{(1,1
+The five basic products of size 4 | In order: one dot at 4, one bar from 1 to 3, one bar $(2,2)$ of length 0, a dot at 2 with the bar $(1,1)$, and two copies of the bar $(1,1)$. None has a clash. On $1,4,6,4,1$ their values are $1$, $15$, $20$, $60$ and $100$. | These are the edges of the cone $\mathcal C_4$. | count
+= nv2qj01p | The other six products are sums of these, with the following coefficie
+How the others are mixed | Each row of the table is one of the six remaining products. The numbers in the row say how much of each basic product it contains. All of them are 0 or more. | It is the shopping list of recipes for size 4. | count
+= go76vps | The table has a practical meaning.
+What it is good for | The table is more than a curiosity. It gives a method for proving inequalities, explained in the next sentences. | It connects the theorem with practice. | count
+= 1l9cewb2i | Suppose that a linear combination of products of size 4 is to be shown
+A typical problem | Someone writes down an expression such as $h_1^4-h_4$ and wants to know whether it is never negative on log-concave lists. All terms have size 4. | Such questions come up whenever lists with one hill are studied. | try-1
+= fd4bvb1v | It suffices that its coefficients in the five extreme products are non
+A quick certificate | Write the expression as a mixture of the five basic products. If all five coefficients are 0 or more, the expression is a sum of non-negative things, so it is never negative. | Five numbers to check instead of all possible lists. | count
+= ubhnn11e | For N=4 the cone is a simplex, so these coefficients are unique.
+Only one way to write it | There are five partitions of 4, so expressions of size 4 form a space of dimension 5. The cone has exactly five edges, like a triangle in the plane with three corners. Every point is a mixture in only one way. Such a cone is called a <b>simplex</b>. | So the five coefficients are found by solving equations, with no searching. | cone
+= n2v0j02c | For N\geq6 the number of extreme rays exceeds the dimension, and the c
+Larger sizes are less simple | When there are more edges than dimensions, the shape is like a square seen in the plane: the centre is a mixture of corners in several ways. So there may be several recipes for the same expression. | You then need to search for a good recipe, for example by linear programming. | cone
+= s1jg3z14 | The counts for small sizes show how much is saved:
+How much shorter the list becomes | The table compares the number of all products with the number of extreme ones for each size $N$. The share of extreme products gets smaller and smaller. | It measures what the theorem saves in practice. | count
+= 10zvd3iy | block 11. Dominance and Schur positivity
+The borrowed fact, explained | Fact 5 was quoted in Section 5. Here we explain where it comes from and prove the part that the argument uses most. | It makes the page nearly self-contained. | try-3
+= 106ytupq | Fact 5 contains two statements.
+Two separate claims | One claim says that no minus signs occur. The other says which shapes occur. They have different proofs. | Only the second is proved on this page. | try-3
+= 1vyj29j50 | The first, that all coefficients are non-negative, holds because a pro
+Why no minus signs occur | A <b>representation</b> of $GL_n$ is a way for invertible matrices to act on a space. Schur functions record the basic ones. Multiplying Schur functions means combining two such spaces, and the result breaks up into basic ones. You can contain a piece 0, 1, 2 or more times, but never a negative number of times. | It explains the positivity in Fact 5. | try-3
+= 1v7cvf21y | The Littlewood–Richardson rule even gives the coefficients as numbers 
+The numbers can be counted | The rule tells you to fill a shape with numbers according to a few conditions. The coefficient is the number of correct fillings. A count is never negative. | It is the hands-on version of the previous sentence. | try-3
+= jxu48el | We use this without proof.
+What we take for granted | Both the representation theory and the Littlewood–Richardson rule are standard and can be found in textbooks. | It states openly what is not proved here. | try-3
+= 2dt6ki11 | The second statement says which \mu can occur.
+The second claim | We know that the coefficients are not negative. Now we want to know for which shapes they can be positive at all. | The dominance condition of Lemma 6 depends on it. | try-2
+= nfojhgc | Here is a proof.
+A proof on this page | The next lemma settles it using only the definition of the tests and a count of fillings. | No outside result is needed for this part except one standard expansion. | try-2
+= 1ppn14s2d | Every s_\mu in the expansion of s_A satisfies \mu\trianglerighteq\varp
+What the lemma says | The sign $\trianglerighteq$ means “dominates or equals”. Every shape in the expansion dominates the sorted list of $A$, and the sorted list itself occurs exactly once. For $s_{(1,1)}h_1$ the sorted list is $(1,1,1)$. | It is the second statement of Fact 5. | try-2
+= hbk7fvo | Write h_\rho=h_{\rho_1}h_{\rho_2}\cdots .
+A short name for products of h’s | For $\rho=(3,1)$, $h_\rho$ means $h_3h_1$. | Every product of tests can be multiplied out into such terms. | tests
+= hcz1hc3m | Multiplying out all factors h_ah_b-h_{a+1}h_{b-1} of s_A gives h_{\var
+Multiply everything out | From each bracket $h_ah_b-h_{a+1}h_{b-1}$ choose the first or the second part. Always choosing the first gives $h_{\varphi(A)}$. Any other choice replaces some pairs $(a,b)$ by $(a+1,b-1)$ and gives a plus or a minus sign. | It shows exactly which lists $\rho$ can occur. | tests
+= 17yp4nq2t | Each replacement makes the list strictly larger in dominance order, si
+Each change makes the list more concentrated | Replacing $(3,2)$ by $(4,1)$ takes one from the smaller number and gives it to the larger. Think of moving a box from a short row of a diagram up to a long row. The sums of the largest entries can only go up. | So every other $\rho$ strictly dominates $\varphi(A)$. | try-2
+= 132s0jq3f | Next, h_\rho=\sum_\mu K_{\mu\rho}s_\mu , where K_{\mu\rho} counts the 
+Turn h’s into shapes | A standard formula writes $h_\rho$ as a sum of Schur functions. The coefficient of $s_\mu$ counts the ways to fill the shape $\mu$: numbers do not decrease along rows, and they increase down columns. For $\rho=(1,1)$ there are two shapes, $(2)$ and $(1,1)$, each with one filling. | These counts are called <b>Kostka numbers</b>. | try-3
+= 1c4e1x21c | In such a filling the numbers 1,\dots,k lie in the first k rows.
+Small numbers stay near the top | Numbers increase strictly down each column. So a number in row 3 is at least 3. A 1 can only be in the first row, and a 2 only in the first two rows. | It limits which shapes can be filled. | try-3
+= 340sfdr | So \rho_1+\dots+\rho_k\leq\mu_1+\dots+\mu_k .
+So the shape must dominate | The numbers $1$ to $k$ occupy $\rho_1+\dots+\rho_k$ boxes, and all of these lie in the first $k$ rows. So the first $k$ rows must have at least that many boxes. | It is precisely the statement that $\mu$ dominates $\rho$. | try-2
+= 1waelry1h | For \mu=\rho there is exactly one filling, with i in every box of row 
+The tightest case | If the shape has just the right number of boxes in each row, there is no freedom: row 1 is all 1s, row 2 is all 2s, and so on. So $K_{\rho\rho}=1$. | It explains why the fingerprint appears exactly once. | try-3
+= 84t23l2p | So the terms with \rho\neq\varphi(A) contribute only \mu strictly abov
+Put the two steps together | Terms with $\rho\ne\varphi(A)$ only give shapes that dominate $\rho$, and $\rho$ is already strictly above $\varphi(A)$. So $s_{\varphi(A)}$ can only come from the first term, where it has coefficient 1. | The lemma is proved, and with it the second half of Fact 5. | try-2
+= zm3acq12 | Two remarks put the theorem into perspective.
+Two closing comments | They explain why the proof had to be as long as it is, and how this cone relates to a more famous one. | Useful if you want to go further. | film
+= 66j23n13 | First, \varphi forgets which numbers are paired.
+Sorting forgets the pairs | $\varphi(A)$ lists all the numbers but not who was paired with whom. From $4,3,2,1$ you cannot tell which numbers formed a bar. | So $\varphi$ alone cannot identify a collection. | match
+= 1bbdwis1z | The collections with bars (4,1),(3,2) and (4,3),(2,1) are both nested 
+Two tidy pictures with the same numbers | Both use $4,3,2,1$. In the first, the bar from 2 to 3 sits inside the bar from 1 to 4. In the second, the bars are side by side. Neither has a clash. | It is a concrete example of the loss of information. | bars
+= vk5n852f | So triangularity alone cannot prove the theorem, and the ends of the b
+Why a simple ordering is not enough | If all fingerprints were different, one could order the products and read off extremeness quickly. Since two extreme products can share a fingerprint, the pairs must be found by other means. | It motivates the new idea of the paper. | match
+= 1abl40dv | This is the purpose of Sections 6 and 7.
+What Sections 6 and 7 are for | Steady growth switches off the bars in a window. That reveals where the bars start and end. | It gives back the information that sorting loses. | flat
+= 894wr21x | Second, the cone \mathcal C_N is smaller than the cone of all Schur-po
+Not the usual cone | A sum of Schur functions with weights 0 or more is called <b>Schur-positive</b>. Every member of $\mathcal C_N$ is Schur-positive by Fact 5. The reverse fails: some Schur-positive functions are not mixtures of our products. | A product can therefore be extreme here even though it breaks up in the larger cone. | cone
+= 1rbnw9y3o | For example s_{(1,1)}^2=s_{(2,2)}+s_{(2,1,1)}+s_{(1,1,1,1)} is a sum o
+An example of the difference | $s_{(1,1)}^2$ splits into three Schur functions. Two of them have three and four rows, such as $s_{(1,1,1,1)}$, and they cannot be built from bars and dots. So the splitting is not available inside $\mathcal C_4$, and the product stays extreme. | It shows why “extreme” depends on which cone you are in. | count
+= 1lypq3be | block Reference
+Where the original can be found | The page is our own explanation. The links lead to the manuscript itself. | Read the original for the authors’ own wording. | film
+= 16i4kba48 | [1] “Extreme rays of the cone of log-concavity”, a manuscript dated 9 
+About the manuscript | It was written by AI systems in a project directed by a mathematician, David E. Anderson, and names those systems on page one. As far as we know, no journal has refereed it yet. | It tells you how much checking the source has had. | film
+= 8yrpf81y | It proves a conjecture of Dennis White and builds on White’s own paper
+The question and its author | Dennis White asked the question and had already proved some of it. His paper can be read on arXiv under the number 0903.2831. | It credits the person who saw the pattern first. | film

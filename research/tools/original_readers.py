@@ -402,6 +402,8 @@ def main(slugs):
     for slug in slugs:
         r = Reader(slug)
         (ROOT/'read'/(slug+'.html')).write_text(r.page(), encoding='utf-8')
+        if (ROOT/f'research/tools/notes/{slug}.txt').is_file():
+            import sentence_notes; sentence_notes.build(slug)
         tex[slug] = sorted(set(r.tex))
         regions = len(r.notes)
         register(slug, r.meta, len(set(r.figures)))
