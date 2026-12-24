@@ -247,10 +247,16 @@
     if (!isOwn(q)) list.push(el('a', { class: 'ln-btn alt', href: '/rights/#' + q.slug + '-code', text: 'Licence and credits' }));
     return el('div', { class: 'ln-btns' }, list);
   }
-  function proofBox(s, q) {
+  // Further sources that the problem's record marks for this page (leanPage in problems/materials.json).
+  function moreSources(p) {
+    const lean = p.slots.find(x => x.kind === 'lean'), more = (lean && lean.also || []).filter(a => a.leanPage);
+    return more.length ? el('p', { class: 'ln-sources' }, [el('b', { text: 'More to read' }), ...more.map(a => out(a.href, a.title + ' ↗'))]) : null;
+  }
+  function proofBox(p, s, q) {
     if (linkOnly(q)) return box('proof', 'Files and proof', [
       el('p', { class: 'ln-lead', text: 'This library links to the project and keeps no copy of its files. Read the source and its terms at the original host.' }), facts(q),
-      el('div', { class: 'ln-btns' }, [out(q.browse, 'Open the original Lean source ↗', 'ln-btn'), el('a', { class: 'ln-btn alt', href: '/rights/#' + q.slug + '-code', text: 'Licence and credits' })])
+      el('div', { class: 'ln-btns' }, [out(q.browse, 'Open the original Lean source ↗', 'ln-btn'), el('a', { class: 'ln-btn alt', href: '/rights/#' + q.slug + '-code', text: 'Licence and credits' })]),
+      moreSources(p)
     ]);
     const host = el('div', { id: 'ln-viewer' });
     const instance = viewer = new LV.Viewer(host, { root: '', assets: '../assets/lean/', wordList: false, full: true });
@@ -270,7 +276,7 @@
     return box('proof', 'Files and proof', [
       facts(q),
       q.slug === 'opac-038' ? el('p', { class: 'ln-note', text: 'The release lists 726 proof modules. Three more files handle checks, scans and replay.' }) : null,
-      downloads(q),
+      downloads(q), moreSources(p),
       el('p', { class: 'ln-note', html: 'Press <b>Play</b> to follow the proof step by step, or <b>Show all</b> to read the whole file. The notes explain the steps. Lean is not running in this page.' }),
       work
     ]);
@@ -352,7 +358,7 @@
       ...top(p, metric('Build checked', window.leanChecked(q) || 'Not by this library', '#record'),
         [['What was proved', '#proved'], ['Complete and assumed', '#scope'], ['Files and proof', '#proof'], ['Build record', '#record'], ['Problem page', p.page]],
         el('p', { class: 'record-summary', html: words })),
-      provedBox(s), scopeBox(p, s, q), proofBox(s, q), recordBox(id, q)
+      provedBox(s), scopeBox(p, s, q), proofBox(p, s, q), recordBox(id, q)
     ];
   }
   const WAITING = {

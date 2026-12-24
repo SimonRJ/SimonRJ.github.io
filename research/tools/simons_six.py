@@ -80,8 +80,8 @@ def build():
         sid=f'SS-{i+1:02d}'
         title=r['title']
         art,answer,caption=samples[i]
-        deck+=f'''<a class="card" href="{problem(i)}"><div class="art" aria-hidden="true">{art}</div>
-<div class="inside"><div class="id">{sid} · {r['topic']}</div><h2>{title}</h2><p>{r['question']}</p><b>Explore the problem →</b></div></a>'''
+        deck+=f'''<article class="card"><div class="art" aria-hidden="true">{art}</div>
+<div class="inside"><div class="id">{sid} · {r['topic']}</div><h2>{title}</h2><p>{r['question']}</p><div class="go"><a class="whole" href="{problem(i)}" aria-label="Explore the problem · {e(title)}">Explore the problem →</a><a class="try" href="{path(r)}" aria-label="Try the example · {e(title)}">Try the example</a></div></div></article>'''
         reviewbody+=f'''<section id="{r['slug']}"><div class="id">{sid} · {r['topic']}</div><h2>{link(path(r),title)}</h2><p>{r['scope']}</p>
 <p><strong>Search terms included</strong> {r['terms']}.</p>{references(r)}</section>'''
         opt=''.join('<option>'+e(v)+'</option>' for v in r['variants'])

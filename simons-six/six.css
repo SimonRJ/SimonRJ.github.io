@@ -28,7 +28,7 @@ button:hover,select:hover{background:#eaf5ef}
 .intro .by{font-size:14px;color:var(--muted)}
 .links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 21px;font-size:14px;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.card{border:1px solid var(--line2);background:white;border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
+.card{border:1px solid var(--line2);background:white;border-radius:14px;overflow:hidden;color:var(--ink);position:relative;display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
 .card:hover{border-color:var(--accent);box-shadow:0 6px 25px #173b2f0e}
 .card .art{background:#f0f5f0;border-bottom:1px solid var(--line);padding:12px 8px}
 .card:nth-child(2n) .art{background:#f8f3e8}
@@ -37,7 +37,12 @@ button:hover,select:hover{background:#eaf5ef}
 .card .inside{padding:23px;display:flex;flex-direction:column;flex:1}
 .card h2{font-size:28px;margin-top:10px}
 .card p{color:var(--ink2);font-size:15px}
-.card b{margin-top:auto;font-size:14px;color:var(--accent)}
+/* The whole card opens the problem. The button opens its interactive example. */
+.card .go{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;font-size:14px;font-weight:600}
+.card .whole{text-decoration:none}.card .whole:after{content:"";position:absolute;inset:0;border-radius:14px}
+.card .whole:focus-visible{outline:none}.card .whole:focus-visible:after{outline:3px solid #bc6224;outline-offset:-3px}
+.card .try{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #a5bbb5;border-radius:7px;background:white;color:var(--accent-ink);text-decoration:none}
+.card .try:hover{background:#eaf5ef}
 .note{border-top:1px solid var(--line2);padding:36px 0;margin-top:48px;max-width:820px}
 .crumbs{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 32px;font-size:14px}
 .crumbs a{text-decoration:none;font-weight:600}
