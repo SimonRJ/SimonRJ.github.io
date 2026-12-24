@@ -108,6 +108,43 @@
 @l X | an endpoint of an interval
 @l \nu | the number of a row
 @l \ell | the number of parts
+@s A_r | class of all partitions at hour r
+@s A_{r+1} | class of all partitions at the next hour
+@s \Phi_r | the wires of Theorem 1.2: ports at hour r to ports at hour r + 1
+@s A',B' | shapes that are still without a partner
+@s F' | the wires that remain after one round
+@s g_r | the rule from hour r to the next hour after all ports are removed
+@s m_i | number of shapes that are left after i rounds
+@s B_j | the rule from hour 0 to hour j
+@s B_r | the rule from hour 0 to hour r
+@s s(N) | number of partitions of N that do not change when flipped
+@s P(N) | number of all partitions of N
+@s T_{rt} | the direct boundary rule from hour r to hour t
+@s \varepsilon | the empty word, with no signs yet
+@s C(a,b,s,e) | number of ways to finish from this state
+@s C_r(u) | number of diagrams at hour r whose word begins with u
+@s M(u,v) | number of pairs whose source begins with u and whose target begins with v
+@s F_k | k hours on, always through hour 0
+@s a_i | number of columns of height i to the right of the Durfee square
+@s b_i | number of rows of length i below the Durfee square
+@s s_i | a_i + b_i
+@s N_m(n,u) | number of diagrams that are narrow in the first u positions
+@s \rho | a positive real exponent
+@s d(\lambda,\mu) | number of squares that must be moved to get from λ to μ
+@s \mathbb E | average over all partitions of n
+@s \mathcal{Y}(n) | set of all partitions of n
+@l y | a shape on the right side
+@l j | number of a port, or a step counter
+@l F | a rule between ports, or the action in steps
+@l J | flip the diagram over its diagonal
+@l D | side of the Durfee square
+@l T | the map made of strip moves; with two hours as index a direct transfer
+@l U | the diagrams that have a selected block; in the bead picture a list of numbers
+@l O | growth up to a constant factor
+@l P | number of all partitions of n
+@l W | an area; in Section 8 the squares outside the Durfee square, or a width
+@l \beta | a limit for a size
+@l K | a constant
 = 1sprmi72v | For partitions of 5k+4 and 7k+5 we construct permu
 A map that turns the clock | A <b>permutation</b> is a map that sends every partition to exactly one partition and misses none. The paper builds one that raises Dyson’s rank by one hour, on a clock with $5$ or $7$ hours. The sizes $5k+4$ are $4,9,14,\dots$ and the sizes $7k+5$ are $5,12,19,\dots$ | | laws
 + This answers problem 1 on a list of open problems in algebraic combinatorics (OPAC).
@@ -1549,3 +1586,999 @@ From mark 0 to mark 3 | Port $0$ of $(2,2)$ is wired to port $3$ of $(3,1)$. The
 No lower layers here | The next switched-on layer costs $6$, but the energy is only $5$. | | layers
 = 1ysnon0w | There is no smaller-size layer to visit.
 So the walk stays in one size | No smaller problem had to be used. At size $9$ this is different: see the activity. | | wirewalk
+= 7hct2n16 | block 6 Removing the labels and closing the cycles
+Section 6: one partner for each shape | The signed walks give five or fourteen wires for every shape. Now the ports are removed, and one partner remains. | | rounds6
+= 1asxgj8j | Take A=A_r , B=A_{r+1} and F=\Phi_r .
+Three names | $A$ is the left side, $B$ the right side, $F$ the wires between their ports. | | rounds6
+= 93kie0o | Call a label at a vertex a port.
+Port | A <b>port</b> is one numbered connection of a shape, like a socket. | | labels@1
+= 1ylt5ub1v | Regard F:A\times[d]\to B\times[d] as wires between
+Wires in both directions | $F$ leads from left to right, $F^{-1}$ from right to left. | | rounds6
+= csoez61m | The support consists of the pairs of shapes joined
+Which shapes are connected | The <b>support</b> only says: is there at least one wire between two shapes? | | rounds6
+= 14thtef1i | The following reduction works for any two finite s
+It works for any wires | Nothing about partitions is used. The left and the right side may be any finite sets. | | swapports
+= pcxali10 | Each left vertex x proposes along port zero.
+Step 1: offers | Every shape on the left follows its wire number $0$. | | rounds6@1
+= wct0nb1a | At a right vertex y inspect the ports j=0,\ldots,d
+Step 2: look at the ports | A shape on the right checks its ports in order. | | firstoffer@1
+= 1ni1m4f15 | Accept the first for which the port of F^{-1}(y,j)
+Accept the first offer | Take the first port that is reached from a port $0$. | | rounds6@2
+= gulbqos | If none qualifies, accept nothing.
+No offer | Then this shape waits for the next round. | | rounds6@2
+= 1srw4do1c | For a left input, compute F(x,0)=(y,j) and test wh
+Seen from the left | Follow the wire and ask: does the other side accept exactly this port? | | firstoffer@2
+= 1683bd220 | For a right input, the accepting port itself ident
+Seen from the right | The accepted port leads back to the partner. | | firstoffer@2
+= 1my5rzv2y | Acceptance is mutual, the accepted pairs are disjo
+Lemma 6.1 | “Yes” is always mutual, nobody gets two partners, and each round makes at least one pair. | | rounds6@2
+= 14u40nel | The port map is bijective.
+No two wires meet | At each port on the right only one wire ends. | | rounds6
+= yi954c2e | Each left vertex sends one proposal and each right
+One offer, one answer | Each left shape makes one offer. Each right shape with offers accepts exactly one. | | fewrounds
+= 1q3twlk1f | The two tests agree because the wires have two-sid
+Both tests agree | Going there and back along a wire ends where you started. | | | -
+= 18r37mv2y | In Lean an unsuccessful right search defaults to p
+A detail in Lean | In the program a search without success gives port $0$. This does no harm, because the check in the other direction fails then. | | | -
+= 13w0gqv18 | If either side is nonempty, so is the left side si
+At least one offer | If there are shapes on the right, there are wires, so there are shapes on the left too. | | fewrounds
+= 1788nbxp | Write M for the accepted pairs.
+The accepted pairs | They are collected in the set $M$. | | rounds6@2
+= 186c5fs17 | Remove their vertices from the two sides, leaving 
+Take them away | The other shapes remain on both sides. | | rounds6@3
+= 1a2i9yj15 | For each (x,y)\in M connect (y,i) back to (x,i) fo
+Return wires | Each accepted pair gets $d$ wires from right to left, port $i$ to port $i$. | | rounds6@3
+= qwsl5s2a | These return wires preserve the port number even w
+Same numbers | The number stays the same, even if the offer went from port $0$ to port $2$. | | rounds6@3
+= 13gs0s71u | Alternating forward and return wires induces a bij
+Proposition 6.2, first part | Go forward, back, forward, back … until you reach a free shape. This gives new wires between the remaining shapes. | | rounds6@4
+= 1icjqky2w | Repeating the round with this new map defines a bi
+Second part | Repeat until nobody is left. The result is one partner for each shape. | | rounds6@5
++ We tested this on $300$ random wirings with up to $12$ shapes and $6$ ports: it always gave a one-to-one rule.
+= 1i718pdp | Start at a remaining left port.
+Start | Take a free shape on the left and one of its ports. | | rounds6@4
+= 1gcsr1326 | Follow F , returning along the equal-numbered wire
+The path | Forward. If the shape there is taken, go back along the wire with the same number, and forward again. | | rounds6@4
+= 74mdka1i | The initial port has no predecessor and every port
+No way into the start | A return wire never ends at a free shape. So nothing leads to the start. | | noloop
+= 1mpdpe425 | A first repetition would therefore give a predeces
+No loop | The first port that is visited twice would need two wires coming in. | | noloop
+= 19v83yx1h | Finiteness forces a stop, necessarily at a remaini
+The path ends | The number of ports is finite. The end can only be a free port on the right. | | noloop@1
+= 1qowdlu12 | Reversal, beginning with F^{-1} , gives the invers
+Backwards | Use all wires in the other direction. | | | -
+= 3cyxya14 | Disjoint closed circuits need never be visited.
+Loops elsewhere do not matter | There may be closed loops between accepted shapes. No path goes into them. | | noloop@1
+= tz9uhfy | This is the path cancellation of Lemma 3.1.
+An old friend | It is the same walk as in Lemma 3.1. | | pairwalk@3
+= 1dtbfg021 | By Lemma 6.1 the number of remaining vertices stri
+Every round makes progress | At least one pair is found. | | fewrounds@1
+= pqwzxww | Every vertex is accepted exactly once.
+Everyone gets a partner | After the last round nobody is left. | | rounds6@5
+= 10vx51g1q | Its partner is accepted at the same round, which p
+Both directions fit | Partners are found in the same round, seen from both sides. | | | -
+= qblmnh1g | For evaluation, start with the given vertex and th
+For one shape only | You need not work out the whole table. | | wirewalk
+= 72158411 | If the vertex is accepted, return its partner.
+Is it accepted now? | Then the answer is found. | | firstoffer@2
+= 1yrhohd1j | Otherwise repeat the test at the same vertex with 
+Otherwise the next round | Ask the same question with the new wires. | | rounds6@4
+= 19cbh8x1v | A query to that map uses only earlier queries and 
+Questions inside questions | One new wire is a path of old wires. So the program asks for the older ones. | | rounds6@4
+= pt6oza1o | Induction on the depth gives the same answer as si
+Same answer | Asking for one shape gives the same partner as working out all shapes together. | | | -
+= y878qk1a | The size bound proves termination and is never que
+The size is only for the proof | It shows that the program stops. The program never uses it. | | | -
+= py7tk513 | Figure 2: Removing labels after the signed walk.
+Figure 2 | The picture shows one round: an accepted pair and a path through it. | | rounds6@4
+= cxtg1y16 | At the accepted pair (u,v) the return wire keeps p
+In the picture | The return wire keeps the port number. | | rounds6@3
+= 10y67d915 | Following F again reaches a remaining right port.
+Forward again | The path goes on to a free shape. | | rounds6@4
+= 18a4xgs1a | Reading the path backwards inverts this residual e
+Reading backwards | That gives the inverse. | | | -
+= 69vqtt1h | The acceptance rule ultimately selects one partner
+In the end | One partner for each shape. | | rounds6@5
+= 1vu4fbqm | How many rounds are needed?
+How long does it take? | The next statement gives a bound for the number of rounds. | | fewrounds
+= ixusvh25 | Consider simultaneous reduction of a finite labell
+The setting | All shapes are treated at the same time, with $d$ ports each. | | fewrounds
+= s05a5026 | Let m_i be the number of remaining left vertices a
+Count the rest | $m_0$ is the number at the start, $m_1$ after one round, and so on. | | fewrounds@1
+= 1mhxka3g | Then, for every k\ge0 ,
+For every number of rounds | The two bounds of the next line hold. | | | -
+= fmw7f8w | d^k m_k\le (d-1)^k m_0,\qquad \sum_{i=0}^{k-1}m_i\
+Proposition 6.3 | The rest shrinks at least by the factor $\frac{d-1}d$ in each round. The second bound counts all offers together. | | fewrounds@2
+> d=5:\ m_1\le\tfrac45\cdot315=252 | the bound; in reality $m_1=84$
+= 1llvclg1g | Indeed, each of the m_i proposals uses a distinct 
+Different ports | Two offers never arrive at the same port. | | fewrounds
+= 150ioz6k | Group them by recipient.
+Sort them by receiver | Offers to the same shape form a group. | | fewrounds
+= 1oz3s4r1z | Each nonempty group contains at most d proposals a
+At most d in a group | There are only $d$ ports, and one offer is accepted. | | fewrounds
+= 36gi22x | Equivalently, record for each proposal the accepte
+The same as a code | Write for each offer: who was accepted in its group, and at which port it arrived. | | | -
+= e93biq1q | These data recover the recipient and then the prop
+The code can be read back | So there are at most as many offers as codes. | | | -
+= umqqpna | m_i\le d(m_i-m_{i+1}).
+The count | Offers are at most $d$ times the accepted pairs. | | fewrounds
+> m_i-m_{i+1}\ge m_i/d | the same, written for the accepted pairs
+= 1yswfnut | Summation proves the second bound.
+Second bound | Add this up over all rounds. The differences collapse. | | | -
+> (m_0-m_1)+(m_1-m_2)+\dots=m_0-m_k | everything in between cancels
+= 1klendv1k | Rearranging gives d m_{i+1}\le(d-1)m_i , which pro
+First bound | Solve for $m_{i+1}$ and use it again and again. | | fewrounds@2
+= 12kklyy1h | For d>1 and m_0>0 , any integer k>\log(m_0)/\log(d
+When is nobody left? | When the bound is smaller than $1$. A whole number below $1$ is $0$. | | fewrounds@2
+> m_0=315,\ d=5:\ \log315/\log1.25\approx25.8 | so $26$ rounds are surely enough; in reality it takes $6$
+= w1i0yxv | With one port a single round suffices.
+Only one port | Then every offer is accepted at once. | | | -
+= edpbf1k | The one-round fraction 1/d is sharp for general la
+Can the bound be better? | Not for wires in general. The next example shows it. | | fewrounds@3
+= 1rwd3r11c | Give each side d vertices numbered from zero and u
+The example | Shape $x$, port $i$ leads to shape $i$, port $x$. | | fewrounds@3
+= ljfgcq1z | All proposals arrive at vertex zero, which accepts
+Only one yes | All offers go to shape $0$. | | fewrounds@3
+= uwe7rb1r | This example does not assert sharpness for the par
+Not a statement about partitions | The real wires behave much better. | | fewrounds@1
+= 1jixxkt2a | Thus for fixed d the number of simultaneous rounds
+Slow growth | If the class is $100$ times larger, only a fixed number of rounds is added. | | fewrounds@2
+= 1tty5et1j | The sum counts proposals once per surviving left v
+What the second bound counts | Only the offers. | | | -
+= 1kdta3e2o | It does not count the cost of tracing a residual w
+What it does not count | The length of the paths is not included. | | rounds6@5
+= 171gkhm | What depends on the labels.
+Does the numbering matter? | Yes. This paragraph gives an example. | | swapports
+= s5nx7a39 | Identifying the ports of accepted pairs gives the 
+Known idea | Doyle and Conway used such paths to divide by three without choices. | | | -
+= 1f0msvu1f | For constructive cardinal division see also Doyle 
+Division by a number | From $5$ copies of $A$ and $5$ copies of $B$ we get back to $A$ and $B$. This is “dividing by five”. | | rounds6
+= ue0vph14 | Here the ports have the fixed orders of Section 5.
+Here the numbers are fixed | Section 5 says exactly which port has which number. | | wirewalk
+= fkgqqj14 | Independent renumbering can change the result.
+Other numbers, other map | The result may change. | | swapports
+= onm0fm3k | For example, with two vertices on each side and on
+The example | Two shapes on each side, all four wires present. | | swapports
+= 149yu93k | Both proposals succeed.
+Both offers succeed | They go to different shapes. | | swapports
+= 2roki21n | Swapping the two ports at each left vertex switche
+After the exchange | Both offers go the other way. | | swapports@1
+= 18axn5w19 | No perfect matching of the original support is sou
+We do not search for a matching along wires | The final pairs need not be joined by an original wire. | | rounds6@5
+= 1nzbmfa2c | Such a matching exists by Hall’s theorem [15], sin
+Though one exists | Hall’s theorem says: if every group of left shapes has enough neighbours, a perfect matching along wires exists. | | | -
+> 5\,|S|\ \text{wires leave }S,\ \text{at most }5\ \text{arrive at each neighbour} | so there are at least $|S|$ neighbours
+= 8gib6a1d | Rerouting can instead produce pairs outside that s
+New pairs may appear | The path goes over several shapes and may end far away. | | rounds6@5
+= yc740f1j | At n=9 and p=5 the following table gives the multi
+Example 6.3 | Size $9$, five hours, from hour $0$ to hour $1$. | | roundlab
+= 1747zihh | We write 1^j for j ones.
+A short form | $1^4$ means $1,1,1,1$. | | | -
+= 1ltjpha11 | The column headings a,\ldots,f denote, in order,
+Names of the columns | The six shapes of hour $1$ get the letters $a$ to $f$. | | rounds6
+= 127d9fg14 | (8,1),\quad (5,2,1,1),\quad(4,3,2),\quad(4,4,1),\q
+The six shapes of hour 1 | Their ranks are $6,1,1,1,-4,-4$. All of them have remainder $1$ modulo $5$. | | thirty@1
+= lp5022k | Number the rows from one.
+Names of the rows | The six shapes of hour $0$ are rows $1$ to $6$. | | rounds6
+= 1s2cthtv | The entries count the original wires.
+What is in the table | How many of the five wires go from this row to this column. | | rounds6
+= 1v3779e2v | \begin{array}{lrrrrrr} \hline x &a&b&c&d&e&f\\ \hl
+The table | For example, two of the wires of $(7,2)$ go to $(8,1)$. Our own program gives the same table. | | rounds6
+= q2l2b91i | For example, the labels 0,1,2,3,4 on (7,2) give (a
+The five wires of the first row | Written with the port on the right side. | | rounds6
+= ao7ek2r | Every row and column sums to five.
+Five in each row and column | Every shape has five ports, and all are used. | | rounds6
+= 1w2rqd943 | Among the 6! possible bijections, exactly 16 use o
+Sixteen direct matchings | There are $720$ ways to pair rows and columns. Only $16$ of them use wires for all six pairs. We counted them again: $16$. | | rounds6
+= 2lbbv11c | These multiplicities alone do not specify the prop
+The table is not enough | For the rounds one must know the port numbers. | | swapports
+= u4jhlp17 | Write a_j for port j at column a , and i_j for por
+Short names for ports | A letter for the column or a number for the row, with the port as index. | | rounds6@1
+= 1ffgquir | The zero ports reach, in row order,
+The offers | Follow port $0$ of each row. | | rounds6@1
+= 1yirknw | a_2,\quad e_0,\quad c_1,\quad f_1,\quad c_3,\quad 
+Where they arrive | Column $c$ gets two offers, column $f$ too. | | rounds6@1
+= izse4bp | Rows one through four succeed.
+First round | Rows $1$ to $4$ are accepted. | | rounds6@2
+= u2qcn31m | In the second round the zero ports of the last two
+Second round | Two rows are left. They follow longer paths. | | rounds6@4
+= dq28sw22 | \begin{aligned} 5_0&\to c_3\to 3_3\to d_4,\\ 6_0&\
+The two paths | Read them from left to right: forward to a letter, back to a number. | | rounds6@5
+= 3v4nd10 | Their destinations differ, so both succeed.
+Both succeed | One ends at $d$, the other at $b$. | | rounds6@5
+= 149cqlqr | Thus g_0 gives (a,e,c,f,d,b) in row order.
+The result | Row $1$ to $a$, row $2$ to $e$, and so on. | | rounds6@5
+= 1qwy0dm1c | The last pair has multiplicity zero in the origina
+A new connection | Row $6$ and column $b$ had no wire. | | rounds6@5
+= 1vjeba413 | The inverse follows the second path backwards.
+The way back | Follow the second path from its end. | | rounds6@5
+= 1n1t6fyl | Scale of the computation.
+What does this cost? | Some measured numbers follow. | | fewrounds@1
+= 1hqg6382m | At p=5 and n=4,9,14,19,24 each original adjacent s
+Connected wires | For these five sizes you can get from every shape to every other along wires. | | rounds6
+= 1xahwu31f | For n=24 and r=0 the successive rounds accept 231,
+Rounds at size 24 | Six rounds. Together $315$ pairs. | | fewrounds@1
+> 231+55+19+7+2+1=315 | everyone has a partner
+= fpapxq13 | These are finite checks on the labelled tables.
+Finite checks | They are true for these sizes. They prove nothing about larger sizes. | | | -
+= oidw1k1o | The checks in Networks and RecordedRounds use the 
+Where the numbers come from | The programs read stored tables of wires. | | | -
+= 1qxetgv1g | Section 20 states how the stored wires were compar
+Are the tables right? | Section 20 explains how they were compared with the rule. | | | -
+= bwhfln1s | The recursion need not construct a component, but 
+No overview is needed | The program follows paths. But it may ask the same question several times. | | wirewalk
+= 1rnmc0s15 | We give no bound independent of size on its radius
+An open point | We do not know how far such a path can go for large sizes. | | | -
+= gvciguo | How much of a class is visited?
+How many other shapes are used? | To answer one question, only a few shapes may be needed. | | | -
+= 1jr6f4r41 | The reference evaluator counts distinct shapes in 
+What is counted | All different shapes of the input class that appear during one question. | | | -
+= 1fd9bzv1d | It caches wire queries and scans ports in increasi
+No question twice | Wire questions are stored and not counted again. | | | -
+= 1bgubwf25 | For the full successor it follows the seed formula
+The rule as it is written | Nothing is shortened on the way through hour $0$. | | hub@1
+= iaypb1z | We pool every input at each size, across all resid
+All inputs together | Every shape of the size is tried once. | | | -
+= 1maya8l | Entries are percentages.
+In percent | $100\%$ would mean the whole class. | | | -
+= 12xrz6u1t | The final column is the maximum attained separatel
+The last column | The worst case of each test. | | | -
+= 1bd6kgo1o | At size 24 the median successor query touches two 
+Very few for the middle case | Half of all questions need at most two of the $315$ shapes. | | | -
+= 1nexp47s | Some calls visit the entire class.
+But not always | Some questions need the whole class. | | | -
+= 24pf7q1i | These counts exclude other classes and work inside
+What is not counted | Shapes of other classes, and the inside of the signed walks. | | wirewalk
+= 5c8zq61e | We use stored wire tables to measure access, not e
+No time was measured | Only the number of shapes. | | | -
+= 3mpl1e1a | The singleton case for seven gives no scaling evid
+A tiny case | With one shape in each class nothing can be learnt. | | | -
+= w2admw26 | The checks in AccessSummary verify the medians, ma
+Checked in Lean | The table is calculated from the recorded counts and proved right. | | | -
+= z97fph2y | For a stored table that agrees with \Phi_r , the t
+Two theorems about the program | If the stored wires are right, the answers are right. | | | -
+= 12yi0ak2o | At sizes 4, 5, 9 and 14 AccessTrace proves that th
+Four sizes proved completely | Here Lean proves that the counts belong to the real questions. | | | -
+= 4h7zag1l | At sizes 19 and 24 the same comparison was made by
+Two sizes only computed | Here a program did the comparison, without a formal proof. | | | -
+= 6amx2v | Set B_0=\mathrm{id}_{A_0} , and for 1\le j\le h pu
+Back to the circle | Now we build $f$ from the rules $g_0,g_1,\dots$ of the first half of the clock. | | closing
+= 11513b7v | B_j=g_{j-1}\circ\cdots\circ g_0,\qquad B_{-j}=J B_
+The rules out of hour 0 | $B_j$ uses the first $j$ rules one after the other. The negative ones are mirrored. | | closing@1
+= 1irigxa1m | These give bijections B_r:A_0\to A_r for all resid
+Every hour is reached | The numbers $-h,\dots,h$ are all $p$ hours. | | closing@1
+> p=5,\ h=2:\ -2,-1,0,1,2 | five hours
+= 1g2gwaob | For x\in A_r set
+Take any shape | Say it is at hour $r$. | | | -
+= mvmb239 | f(x)=B_{r+1}B_r^{-1}(x).
+The successor | First go home to hour $0$, then out to hour $r+1$. | | closing@2
+= rpa9av1c | Equivalently, the coordinates of x are (r,s) where
+New coordinates | Each shape is described by its hour $r$ and its seed $s$. | | closing@2
+= 1c9dyxv11 | On these coordinates the two operations are
+In these coordinates everything is easy | The hour changes, the seed stays. | | closing@2
+= 4k8ugih | f(r,s)=(r+1,s),\qquad J(r,s)=(-r,Js).
+The two operations | $f$ goes one hour on. $J$ mirrors the hour and flips the seed. | | closing@1
+= 1csh27a20 | This proves the rank increment, exact period and r
+Theorem 1.1 is proved | All three laws can be read off from the last line. | | laws
+> f^p(r,s)=(r+p,s)=(r,s) | exact period
+> JfJ(r,s)=J(-r+1,Js)=(r-1,s) | reversal
+= j7nvvw1s | For instance, one cycle at size nine, beginning at
+Example: one circle | It starts at $(7,2)$. | | laws@1
+= 17colkns | (7,2)\to (8,1)\to (6,1^3)\to (3,2^2,1^2)\to (4,2,1
+The circle | Five shapes and back. We calculated it again from the text of the paper and got the same. | | threemaps
+= 4jyj5411 | The integer ranks along this cycle are 5,6,2,-2,-1
+Its ranks | Hour $0,1,2,3,4$ in turn. | | laws@1
+> 5\equiv0,\ 6\equiv1,\ 2\equiv2,\ -2\equiv3,\ -1\equiv4 | remainders modulo $5$
+= 483gdj1c | The proof of signedNine checks all five arrows for
+Checked in Lean | All five arrows, in the theorem <code>signedNine</code>. | | | -
+= 14vxryj1o | For the second round it uses the labelled table ab
+How the check is fast | It uses the table of stored wires. | | | -
+= u7pfd010 | Each reverse wire follows by involutivity.
+Backwards for free | A wire read backwards is the reverse wire. | | | -
+= 19uv4x92e | The lookup agrees with the original wire function 
+The table changes nothing | It is proved that the table and the rule give the same answers. | | | -
+= s2hvco20 | Thus this acceleration preserves the matching even
+So the result is the same | Also on the long path of row six. | | rounds6@5
+= 1wknrdn15 | At size five the seven-cycle, in cyclic notation, 
+Size five, seven hours | All seven partitions of $5$ form one circle. | | threemaps
+= 1uhrr9pp | \bigl((3,1,1),\ (3,2),\ (4,1),\ (1^5),\ (5),\ (2,1
+The circle of seven | Ranks: $0,1,2,-4,4,-2,-1$. On the clock $0,1,2,3,4,5,6$. | | threemaps
+= 17b4qnk19 | The first h transitions from rank zero use g_0,\ld
+First half of the circle | Uses the rules $g_0,g_1,\dots$ | | closing
+= hpyi1i1g | The remaining transitions use reflection and the c
+Second half | Uses the mirror and the same seed. | | closing@1
+= 1anjkhf2e | Applying the independently constructed g_r at ever
+Why not use all rules g_r? | Going round with $p$ separate rules, you might not come back to the start. | | hub
+= mlyqum1b | Figure 3: The signed cycle f at size nine and its 
+Figure 3 | A circle and its mirror circle. | | mirrorcircles
+= h2zvns1s | Read the top row rightwards and the bottom row lef
+How to read it | Above to the right, below to the left. | | mirrorcircles
+= 1djsvpsx | Vertical pairs transpose the diagrams.
+The vertical pairs | They are flipped versions of each other. | | flip
+= 9bmxsd15 | Labels give integer rank and residue modulo five.
+The numbers | Rank and hour of each shape. | | | -
+= 1w3hy03l | block 6.1 Reflection axes
+Section 6.1: axes | Each circle can be mirrored, like a regular pentagon or heptagon. | | axesclip
+= 1kcmwkf1b | Write s(N) for the number of self-conjugate partit
+Shapes that do not change | <b>Self-conjugate</b> means: flipping gives the same diagram. $s(N)$ counts them. | | axesclip@1
+> N=9:\ (5,1^4),\ (3,3,3) | so $s(9)=2$
+= 14l8ypqq | Let f be as in Theorem 1.1, at size N .
+Proposition 6.4: the setting | $f$ is the map of Theorem 1.1. | | axesclip
+= cegxog1b | For any integer t , put u=3t\bmod 5 or u=4t\bmod 7
+Which hour | $u$ is half of $t$ on the clock. | | axesclip@2
+> p=5,\ t=1:\ u=3,\ 2\cdot3=6\equiv1 | an example
+= ing5hu2e | The map \lambda\mapsto f^u\lambda is a bijection f
+The claim | Every mirror $f^tJ$ keeps exactly as many shapes as there are self-conjugate ones. | | axesclip@2
++ Tested by our program for size $9$ and size $5$, for all $t$.
+= ixkjq01r | The orbits under f,J consist of s(N) orbits of siz
+Two kinds of orbits | A circle that is its own mirror image has $p$ shapes. The others come in pairs with $2p$ shapes. | | axesclip
+> N=9:\ 2\text{ circles alone, and }(30/5-2)/2=2\text{ pairs} | together $2+4=6$ circles
+= 1nheate1l | In the coordinates (r,x) from the proof of Theorem
+In coordinates | Mirror, then go $t$ hours on. | | axesclip@2
+= freedp13 | Its fixed points have r=u and Jx=x , since 2u=t\bm
+When is a shape kept? | Hour and seed must both stay the same. | | axesclip@2
+= 1otvdzh2v | Each fixed seed gives one rotation cycle, and each
+One seed, one circle | A self-conjugate seed gives one circle. Two different mirror seeds give two. | | axesclip@1
+= 11rdxka15 | This also exhibits the inverse f^{-u} on fixed poi
+The way back | Turn by $-u$ to get to the seed. | | | -
+= 66pfky55 | More generally, on any finite set with equal resid
+How many such maps are there? | A lot. The paper’s map is one of them, singled out by its rule. | | | -
+> p=5,\ w=6:\ (6!)^2=518400 | that many maps with the three laws for size $9$
+= y89ugs1d | Choose the first h bijections between successive c
+Free choices | For each of the first $h$ steps any pairing is possible. | | closing
+= qkha3g1z | Reflection and the identity after p steps determin
+The rest is forced | The mirror fixes the other half. | | closing@1
+= 1eru4rp1i | Conversely those choices can be recovered from the
+Different choices, different maps | You can read the choices from the map. | | | -
+= i5nudc10 | This count imposes no support restriction.
+All pairings are counted | Every arrangement is allowed here. We do not ask for original wires between partners. | | | -
+= 1k9ulvov | block 7 Ferrers boundary bijections
+Section 7: another way | A second construction. It uses counting instead of signed walks. | | tworoutes@1
+= 1m01fk8h | We return to OPAC-001.
+Back to the main problem | We want circles of partitions again. | | laws
+= v0fdza19 | In this section d denotes the length of a boundary
+Attention: d has a new meaning | Here it is the length of a word of zeros and ones. | | boundaryword
+= v27skfv | No copy of a partition carries a label.
+No ports here | Each partition appears only once. | | tworoutes@1
+= ou63v31v | The input to the rule is the list of row lengths, 
+Input and output | A list of rows goes in, a list of rows comes out. | | transferlab
+= 1xh6ej11n | The table stores only the number of completions of
+Only counts are stored | The table does not list any partitions. | | completions@2
+= 1jdalhi10 | For every integer k\geq 0 , take (p,n)=(5,5k+4) or
+Theorem 7.1: the sizes | The same two progressions as before. | | clock
+= 1yl8g3d2q | The boundary rule below computes a permutation g o
+The claim | There is a rule $g$ that works directly on the boundary. | | transferlab
+= 28c43j1f | R(g\lambda)\equiv R(\lambda)+1\pmod p,\qquad g^p=\
+The three laws | One hour on, exact period, mirror. | | laws
++ Our own program of this rule was tested for sizes $4,9,14$ and $5,12$: all three laws hold for every partition.
+= 1qc79by1j | Every orbit has exactly p distinct diagrams, one i
+All circles are complete | Each has one shape at every hour. | | twoorbits
+= 1wkafex29 | For any r,t , the same boundary calculation also g
+Direct transfers | There is also a rule between any two hours. | | hub
+= 14we9l01m | The two actions obey the same cycle laws but can g
+f and g are different | Both obey the laws, but their circles differ. | | tworoutes@2
+= 91rb3p1b | The bounds on port reduction in Section 6 concern 
+Do not mix the bounds | The bounds with ports belong to $f$. | | | -
+= 1wgeei6x | Below we give separate cost bounds for g .
+New bounds | For $g$ they come at the end of this section. | | | -
+= z3nd3710 | block 7.1 Counting completions of a diagram
+Section 7.1: counting | How many diagrams can still be finished in a given way? | | completions
+= 1loeu5yk | Start with a row bound b=n .
+Start with full width | The first row can have at most $n$ squares. | | boundaryword
+= lvp6iy1p | Write a zero to decrease the bound by one when the
+Sign 0 | The width gets smaller by one. | | boundaryword@1
+= m6hxj219 | Write a one to take a row of length b , leaving b 
+Sign 1 | Take a row of the present width. | | boundaryword@1
+= j7oda710 | After the last row, pad with zeros to length d .
+Fill up | Add zeros so that all words are equally long. | | boundaryword@1
+= x9tsesw | For instance, at n=9 the boundary of (7,2) is
+The example | The word of $(7,2)$ follows. | | boundaryword@1
+= 1xerhdv9 | 00\,1\,0^5\,1\,0^{10}.
+The word | Two zeros, one, five zeros, one, ten zeros: nineteen signs. | | boundaryword@1
+> 2+1+5+1+10=19=2\cdot9+1 | the length
+= 180309k13 | Here superscripts on bits denote repetitions.
+Short form | $0^5$ means five zeros. | | | -
+= 1kqqnbe1f | There are at most n rows and at most n decreases b
+Long enough | At most $n$ rows and $n$ steps down fit into the word. | | | -
+= 1m2yjbv1d | Reading the ones at their current widths recovers 
+Reading back | Each $1$ tells the length of a row. | | boundaryword@2
+= 142fcft22 | Lean stores the word in reverse order to make each
+In Lean the word is reversed | This is only for convenience. | | | -
+= gz59ro10 | All words here are printed in reading order.
+On paper it is not | We read from left to right. | | | -
+= gxogi8q | A table shared by every residue.
+One table for all hours | It works for every remainder at the same time. | | | -
+= 1s87kgf40 | To count completions in A_r , keep the remaining a
+What must be remembered | Four numbers: squares still to place, present width, missing rank, and whether the first row is already there. | | completions
+= 1if43gf1c | With positive area and bound, the allowed transiti
+When a move is allowed | There must still be squares to place, and the width must not be zero. | | boundaryword@1
+= qdmmbd23 | \begin{array}{cll} 0 & (a,b-1,s,e) & \text{lower t
+The two moves | Sign $0$ lowers the width. Sign $1$ takes away $b$ squares and corrects the rank. | | boundaryword@1
+> (9,7,0,1)\xrightarrow{1}(2,7,0+1-7,0)=(2,7,-6,0) | the first row of $(7,2)$
+= 18r154911 | Each row adds one to the outstanding residue.
+Rows count minus one in the rank | So each row changes the missing rank by one. | | | -
+= 7ohpgtx | Only the first row subtracts its length.
+The first row counts with its length | It is the largest part. | | | -
+= liq8xu11 | Consequently the final residue is r-R(\lambda) .
+At the end | The missing rank must be $0$ on the clock. | | | -
+= 78bf6v13 | A completed diagram permits only zero padding.
+Then only zeros | Nothing more to place. | | boundaryword@1
+= dhliedy | All illegal transitions have count zero.
+Forbidden moves | They count as $0$ ways. | | | -
+= 14bqrs1v | Let C(a,b,s,e) count valid continuations.
+The count C | How many ways lead to a finished diagram? | | completions
+= 1uwpckf1s | A zero area contributes [s=0] and a zero bound at 
+Two simple cases | Nothing left to place: one way, if the rank fits. No width but squares left: no way. | | | -
+= 1dyps0tm | At positive area and bound,
+The general case | Add the two possible next signs. | | completions@2
+= la4lfl1a | C(a,b,s,e)=C(a,b-1,s,e) + \begin{cases} C(a-b,b,s+
+The recurrence | Ways with $0$ plus ways with $1$. | | completions@2
+= j7cc3i12 | Compute by increasing a and then increasing b .
+Order of the calculation | Small areas first. Then all needed numbers are there already. | | | -
+= 1fgtr4l28 | Each active step decreases a+b , so every legal pr
+The word is long enough | Each sign lowers $a+b$ by at least one. | | | -
+= pp6q01r | Write C_r(u) for the table value reached after pre
+By prefixes | A <b>prefix</b> is the beginning of a word. $C_r(u)$ counts the diagrams at hour $r$ that begin with $u$. | | completions@1
+= 1ghp3hbu | Thus C_r(u0)+C_r(u1)=C_r(u) at lengths below d .
+Always a sum | Next sign $0$ or next sign $1$. | | completions@2
+= whfrfn1e | At length d the value is the indicator of a valid 
+At the end | A complete word counts $1$ if it is a diagram of the class, otherwise $0$. | | | -
+= gh2vcrj | Where equality enters.
+Where equal size is needed | This is the difference to the first construction. | | tworoutes@1
+= 1l48mgz15 | The empty prefix \varepsilon has C_r(\varepsilon)=
+The empty word | All diagrams of the class are still possible. | | completions
+= tsttee1t | For these progressions the equality of all |A_r| i
+A known theorem | All classes are equally big, by Atkin and Swinnerton-Dyer. | | thirty@1
+= 16lf80t2t | In the Lean derivation the coefficient ordinaryRan
+How Lean proves it | A certain coefficient is the difference of two class sizes. | | | -
+= 4bjsui1s | Since 2n\equiv3\pmod p in both cases, the correspo
+For these sizes it is zero | Because the number $2n$ has remainder $3$. | | | -
+> 2\cdot9=18\equiv3\pmod5,\qquad2\cdot12=24\equiv3\pmod7 | two examples
+= 1jw312s15 | This argument is independent of the boundary map.
+No circle in the argument | The proof of the equality does not use the new rule. | | | -
+= 795zsi1r | Alternatively, taking cardinalities in Theorem 1.2
+Another way to know it | Theorem 1.2 gives it as well. | | wires
+= a97fua1g | Thus this second construction depends on a countin
+The price | This construction needs the equality from outside. | | tworoutes@1
+= 1q7w1qb13 | It gives no independent proof of that identity.
+So it does not prove it | Only the first construction does. | | tworoutes
+= g4na3c12 | block 7.2 How one boundary determines another
+Section 7.2: the rule | How to go from one word to another. | | forkclip
+= 1olhr1rw | Fix residues r,t and abbreviate A=C_r , B=C_t .
+Two classes | $A$ counts at hour $r$, $B$ at hour $t$. | | forkclip
+= 1nsfqt5w | For prefixes u,v of lengths at most d , set
+Two beginnings | $u$ is the beginning of the source word, $v$ of the target word. | | forkclip
+= 2bl8wkx | M(u,\varepsilon)=A(u),\qquad M(\varepsilon,v)=B(v)
+The edges of the table | If one word is empty, use the simple counts. | | completions
+= ssbp1tw | These agree at (\varepsilon,\varepsilon) .
+They fit in the corner | Both classes are equally big. | | completions
+= 1a2t17610 | For steps i,j\in\{0,1\} put m=M(u,v) , X_i=M(ui,v)
+One step further | Put the next sign to $u$ or to $v$. | | forkclip
+= v99sk026 | The following rule determines every remaining entr
+The rule fills the whole table | From short words to long ones. | | | -
+= 1a4mtyh2d | \boxed{\displaystyle M(ui,vj)= \begin{cases} 0,&m=
+The boxed rule | Take the fair share $X_iY_j/m$. If both signs are equal, round down. If they differ, round up. | | roundtable
+= ajhqo4v | Why the rounded entries fit together.
+Does it fit together? | We must check that the sums are right. | | roundtable
+= eqz8yd1m | At the outer edges the prefix counts split into th
+At the edges | It is true there, because of the count. | | completions@2
+= 1ob5qb210 | Suppose the two splits at (u,v) give X_0+X_1=Y_0+Y
+One box | Suppose both splits have the sum $m$. | | forkclip
+= xygiae28 | For m>0 , row i of the new two-by-two array sums t
+Add a row | One number is rounded down, the other up. | | forkclip@2
+= vr3i6p13 | \lfloor z\rfloor+\lceil X_i-z\rceil=X_i,\qquad z=X
+The sum is right | What is lost by rounding down is won by rounding up. | | roundtable
+> \lfloor4.17\rfloor+\lceil0.83\rceil=4+1=5 | the example of the film
+= l3u0gbr | The columns sum to Y_j by symmetry.
+Columns too | The same calculation. | | roundtable
+= 1wxgj29o | For m=0 every margin vanishes.
+If m is zero | All numbers are zero. | | | -
+= 19qan4n18 | This proves both splitting identities by induction
+Step by step for the whole table | Each box uses the ones before. | | | -
+= w2g2cdo | It also gives M(u,v)\leq\min(A(u),B(v)) .
+Never too many | No box is larger than the two counts at the edges. | | roundtable
+= 1lucoex2i | Interchanging A and B transposes the array, becaus
+Exchange source and target | Then rows and columns change places, nothing else. So the way back uses the same rule. | | onerow@2
+= 1t2lkrgm | Why there is a unique image.
+Exactly one image | Now it is shown that each diagram gets one partner. | | onerow
+= 33e0e3v | Take a complete source word w with A(w)=1 .
+Take a finished diagram | Its count is $1$. | | onerow
+= eoeab1i | Start at v=\varepsilon .
+Begin with the empty target | No sign is written yet. | | transferlab
+= wojuniy | Since M(w,v)=1 , exactly one of M(w,v0),M(w,v1) is
+Split a one | $1$ is $1+0$ or $0+1$. | | onerow@1
+= 1wfaxahf | Follow that child.
+Follow the one | It gives the next sign. | | onerow@1
+= 1vtyaop17 | After d steps the resulting word z has M(w,z)=1 , 
+At the end | The target word is complete and is a diagram of the other class. | | onerow@1
+= e297fji | Decode z to obtain T_{rt} .
+Read the diagram | Turn the word back into rows. | | boundaryword@2
+= 111thn21e | Transposition shows that the reverse procedure sen
+And back | The same table leads from the target to the source. | | onerow@2
+= h742kup | This proves both inverse laws.
+So the rule is one-to-one | Both inverse laws hold. | | onerow@2
+= 1rvj5mp2q | Summing the complete pairs below any two prefixes 
+The meaning of M | It counts real pairs with these two beginnings. | | forkclip@2
+= 1vjk5z01d | The prescription therefore forces the map on valid
+No freedom left | The rule fixes every pair. | | | -
+= 1isewxo1x | This uniqueness is relative to the specified encod
+Other rules are possible | With another code or another rounding one gets another map. | | | -
+= 119krkyo | How to compute just one image.
+For one partition | You need only one column of the table. | | transferlab
+= 14xowhd1t | Keep one column of d+1 entries M(u,v) , where u ra
+What is stored | One number for each beginning of the source word. | | | -
+= md1lpli | Initialise it with A(u) .
+The first column | The simple counts. | | completions
+= 1mioxsi2j | To try vj , start a new column with B(vj) and swee
+Try the next sign | Build a new column from the old one. | | transferlab
+= 1v17l8a11 | If the last entry is zero, use the column for j=0 
+Look at the last number | If it is $0$, the other sign is right. | | onerow@1
+= lsza3wh | Continue for d steps.
+Repeat | Once for each sign of the target. | | transferlab
+= 1vrddpc1q | This computes only the columns needed along the se
+Little work | All other columns are never needed. | | | -
+= hgwszxz | block 7.3 Making the transfers into cycles
+Section 7.3: circles | From transfers to a rule of period $p$. | | hub
+= u1n8tj1w | The individual transfers need not compose consiste
+The problem | Direct ways need not fit together. | | hub
+= tgfsse18 | To obtain cycles, choose one map B_i from A_0 onto
+The solution | One seed class, and one rule from it to each hour. | | hub@1
+= khq288k | For 1\leq i\leq(p-1)/2 , define
+Choose half of them | Only the hours $1$ to $h$. | | hub@2
+= 1b0s476x | B_0=\mathrm{id}_{A_0},\qquad B_i=T_{0i},\qquad B_{
+The other half | Mirror them. | | hub@2
+= 1tj08me1n | Conjugation negates the rank, so these maps have t
+It ends at the right hour | Flipping changes the sign of the rank. | | flip
+= 189rlxx1w | Each inverse is computed by reversing the transfer
+All are reversible | The way back is known for each. | | | -
+= 1r47h0og | For \lambda\in A_r , put
+Take a shape at hour r | Now define the steps. | | | -
+= 69tonb19 | F_k(\lambda)=B_{r+k}\bigl(B_r^{-1}(\lambda)\bigr),
+k hours on | Go home to hour $0$ and out to hour $r+k$. | | hub@1
+= lc18ghu | This requires at most two transfers.
+Little work | At most two transfers for one step. | | hub@1
+= 15qnve61c | The intermediate diagram in A_0 is computed from t
+Nothing is remembered | The shape at hour $0$ is calculated again each time. | | | -
+= 1adwf191d | No information is carried from one application to 
+Each step stands alone | No hidden information. | | | -
+= 4d4tvwv | Completion of the proof of Theorem 7.1.
+The proof | All parts are ready now. | | hub@1
+= 1jkencrh | The image lies in A_{r+k} .
+Right hour | As required. | | | -
+= pcqhc21u | In F_h F_k the two middle factors are inverse maps
+Steps add up | On the way the two trips to the hub cancel. | | hub@1
+= ckfac118 | Since F_0=\mathrm{id} , it follows that b=g^{-1} a
+So the laws follow | The inverse is $p-1$ steps on. | | laws@2
+= 1grpln11m | A return after j steps forces r+j\equiv r\pmod p ,
+Not shorter | After $j$ steps the hour has changed by $j$. | | laws@2
+= qi1la41f | As j ranges from 0 to p-1 , the residues r+j occur
+Each hour once | One shape for each hour. | | twoorbits
+= dzq60yv | The definition gives J B_i=B_{-i}J for all i .
+The mirror law | From the definition. | | hub@2
+= 37u9p8n | Writing \lambda=B_r(\mu) yields
+Take any shape | Write it with its seed. | | | -
+= 1xvg5c4s | J g J \lambda=J B_{-r+1}(J\mu)=B_{r-1}(\mu)=b(\lam
+The calculation | Flip, one step on, flip: this is one step back. | | laws@3
+= 1und52s14 | This completes the proof for both progressions.
+Done | For five and for seven hours. | | | -
+= 1dno3l51v | No step restricts the Durfee square, the number of
+No exceptions | Every partition is allowed. | | | -
+= u9x7m122 | For every admissible n\ge9 , there exist x,y\in A_
+Proposition 7.2 | For $n\ge9$ the rule does not keep the order of the dictionary. | | inversion@1
+= 1g1076k1j | For every admissible n\geq9 there are at least two
+Two shapes of rank 0 | They are given explicitly. | | | -
+= h2ox74r | Set a=\lfloor (n-1)/2\rfloor and c=n-2a+2 .
+The numbers a and c | They depend on $n$ only. | | | -
+> n=9:\ a=4,\ c=3 | the smallest case
+= xw8y4yh | Then a\geq4 , c\in\{3,4\} , and
+Their size | $c$ is $3$ or $4$. | | | -
+= 3ac2rph | (a,c,1^{a-2}),\qquad (a,c-1,2,1^{a-3})
+The two shapes | First row $a$, and $a$ rows. So the rank is $0$. | | | -
+> n=9:\ (4,3,1,1),\ (4,2,2,1) | both have size $9$
+= ayeprzr | both have area n , width a and a rows.
+Check | Same area, same width, same number of rows. | | | -
+= w1rkum2m | By equidistribution, the two classes A_0,A_1 there
+Both classes split somewhere | A class with two shapes must have a first fork. | | forkclip
+= yls2w824 | All leaves pass through their respective first for
+Nothing is lost before | Up to the fork all shapes go the same way. | | completions@1
+= hl75z4u | All four margins there are positive.
+Four positive counts | On both sides both signs are possible. | | forkclip
+= 11ofi1n17 | Both off-diagonal entries round up and are positiv
+Rounded up | Beside the diagonal a positive number is never rounded to $0$. | | forkclip@2
+= 1t33bq8v | Each contains an actual matched pair.
+So there are real pairs | One with signs $0,1$ and one with $1,0$. | | forkclip@2
+= 1a7khib2o | The pair entering source child 0 precedes the one 
+They cross | The smaller source gets the larger target. | | inversion@1
+= 12v4s6k2n | Boundary order agrees with lexicographic row order
+Dictionary order | Compare the first row, then the second, and so on. $0$ means a shorter row. | | inversion
+= 1ipuydb19 | As g|_{A_0}=T_{01} , this is an inversion of the s
+It is true for g itself | From hour $0$ to hour $1$ the rule $g$ is the transfer. | | inversion
+= 77s9r8t | A further test of the pairwise rule.
+One more question | Could a simple key explain all transfers? | | | -
+= 1wqj7af2l | Could all transfers T_{ab} between distinct residu
+Keys | One would give each source and each target a number and pair equal numbers. | | | -
+= grlkgt13 | Suppose S_a(x)=D_b(T_{ab}x) with each D_b injectiv
+Suppose it works | $S$ and $D$ are the keys. | | | -
+= 1jw108n1j | For distinct a,b,c , whenever T_{ab}x=T_{cb}z and 
+Then two ways must agree | Going through a third class would give fixed results. | | | -
+= 8pmnx419 | Exchanging b and c would have to give the same end
+Exchange two classes | It must give the same end again. | | | -
+= 1lkte9j1p | The kernel-checked examples in GridCases.lean give
+But it does not | Two examples, checked in Lean. | | | -
+= 1jvjfdu1p | This obstruction concerns the family of raw transf
+What this says | Only something about the direct transfers at these two sizes. | | hub
+= 1w2evd01o | The coherent action F_k deliberately uses a common
+The circles are fine | They always use the seed class. | | hub@1
+= 132r0nez | Thus the obstruction does not extend to F_k .
+No contradiction | The example does not touch $F_k$. | | hub@1
+= y4r1e3o | block 7.4 Two complete orbits
+Section 7.4: two examples | Two complete circles. | | twoorbits
+= i74f94g | Figure 4: Orbits of g .
+Figure 4 | Two circles of $g$. | | twoorbits
+= yoevluw | Each last diagram returns to the first.
+Closed | After the last shape comes the first. | | twoorbits
+= 1ehomq0o | Dark cells mark the first row.
+Dark row | It shows the largest part. | | | -
+= ithnpq1k | Labels give integer rank and residue modulo the in
+Labels | Rank and hour. | | | -
+= 1vzpeynr | Modulus 5, area 9 Modulus 7, area 12
+The two cases | Size $9$ with five hours, size $12$ with seven. | | twoorbits@1
+= 1sk2mhyv | Figure 5: The first genuine fork for (7,2) .
+Figure 5 | The first real choice for $(7,2)$. | | forkclip
+= tg6njw1n | Rows extend 00 on the source side and columns exte
+Rows and columns | Rows: source. Columns: target. | | forkclip
+= 7mk8xi15 | The unit in the shaded cell forces the target left
+The shaded box | The $1$ stands on the left. So the next target sign is $0$. | | forkclip@3
+= 1qv593y19 | Repeating the test isolates the target at seven ze
+Go on like this | After seven zeros only one target is left. | | transferlab
+= 1td1a4dv | We compute the first arrow of Figure 4.
+The first arrow by hand | Now the whole calculation. | | transferlab
+= h3wavqq | For p=5 and \lambda=(7,2) , the rank is 5 .
+The start | $(7,2)$ has rank $5$, that is hour $0$. | | laws
+= uvfjo8x | The successor therefore uses T_{01} alone.
+Only one transfer | We are already at the hub. | | hub@1
+= qh6a9jy | The source begins 001 , with A(00)=6 and A(001)=1 
+The source word | $00$ is common to all six, $001$ belongs only to $(7,2)$. | | completions@1
+= 1xjlbrku | The target starts with a forced zero.
+The target begins with 0 | No shape at hour $1$ has a first row of $9$. | | transferlab
+= 1h0c8yet | The recurrence in Section 7.1 gives
+The counts | From the recurrence. | | completions@2
+= 1n1l9vw1g | \begin{array}{c|rrrrrrrr} k&0&1&2&3&4&5&6&7\\ \hli
+The row of counts | After $k$ zeros so many targets are possible. We calculated them again: the same. | | transferlab
+= 8wa41m10 | At the first pair of genuine forks, u=00 and v=0 .
+The first fork | Both sides can choose now. | | forkclip
+= 7nqi92s | In the order 0,1 , both margins are (5,1) .
+Both split 6 = 5 + 1 | Five with $0$, one with $1$. | | forkclip
+= brllsoc | The rule gives
+Use the rule | Down on the diagonal, up beside it. | | forkclip@2
+= 3dnyxz2t | \begin{pmatrix} \lfloor 25/6\rfloor&\lceil 5/6\rce
+The four numbers | $4,1,1,0$. | | forkclip@2
+= eqa3e0j | The source takes step 1 .
+Our row | The source has the sign $1$. | | forkclip@3
+= qjt14ut | The bottom row forces target step 0 .
+The answer | The $1$ stands under the target sign $0$. | | forkclip@3
+= 1v65kku1k | All accepted source words start with 00 , and 001 
+Why so early | Only $(7,2)$ begins with $001$. | | completions@1
+= 13n8d27 | As long as B(v0)>0 , the row of mass one at this s
+It goes on with zeros | As long as another zero is possible, it is written. | | transferlab
+= ttwjms1u | In particular, at v=0^6 both margins are (1,1) and
+The last fork | One target with $0$, one with $1$. The $1$ of our row is again under $0$. | | transferlab
+> \lceil1\cdot1/2\rceil=1,\qquad\lfloor1\cdot1/2\rfloor=0 | the two boxes of our row
+= 10rosxi14 | The prefix 0^7 now has just one target completion.
+Only one target is left | After seven zeros. | | | -
+= 18v9zwur | 0^7\,111\,0\,111\,0^5,\qquad T_{01}(7,2)=(2,2,2,1,
+The result | Seven zeros: width $2$. Three rows of $2$, then three rows of $1$. | | boundaryword@2
+= 1l1d15ok | Its rank is -4 , as required.
+Check the rank | $2-6=-4$, and $-4\equiv1$ modulo $5$. | | tworoutes@2
+= ge6c8tv | The transpose rule takes it back to (7,2) .
+And back | The same rule leads to $(7,2)$. | | onerow@2
+= 16f8xdy | The two rows of Figure 4 start at (7,2) and (4,4,4
+The two starts | One for each case. | | twoorbits
+= 1pe9ag01l | Their successive integer ranks are 5,-4,-8,-2,-6 a
+All ranks | Take the remainders and you see the clock run. Our program gives the same lists. | | twoorbits@1
+= 5vlqe2r | block 7.5 Size of the calculation
+Section 7.5: the cost | How much must be calculated? | | | -
+= 1a9milm2d | With d=2n+1 , the verified table dimensions and th
+The numbers | The next table shows them. | | | -
+= 1939o81v | The table includes one spare area row.
+One extra row | It makes the program simpler. | | | -
+= x11dr618 | Each step of g shares one table between its transf
+One table for both transfers | It need not be built twice. | | | -
+= 1nasw4618 | A word of length d has at most 2^d possible bit pa
+A rough bound | There are $2^d$ words of length $d$. | | | -
+= 12ox4na19 | Thus each completion count is at most 2^d , and X_
+Numbers are not too long | So they fit into about $2d$ binary digits. | | | -
+= 1m5fuh117 | The counts above concern mathematical operations.
+What is counted | Additions, multiplications and so on. | | | -
+= 2e6jpg2g | They exclude allocation, row encoding and decoding
+What is not | Reading, writing and storing. | | | -
+= 1d3ppye1h | The counts depend on the entire permitted set of c
+A remark | The rule looks at all possible ways to finish, not only at one shape. | | completions
+= 6siqom2c | The construction therefore does not imply that onl
+The change need not stay small | We do not claim that only a small part of the diagram changes. | | tworoutes@1
+= 12l26xgz | block 8 A strip move on almost all diagrams
+Section 8: easy for almost all | The most visual part: whole strips of squares are moved. | | stripslide
+= wwv0030 | There is a way to retain the count-free property o
+Best of both | No counting, and nearly always a simple move. | | mostall
+= 7aqb3x3b | Measure the change from \lambda to \mu of equal si
+How far is a move? | Lay both diagrams on top of each other and count the squares that are only in the first. | | striplab
+> d((5,1^4),(3,1^6))=2 | two squares leave the first row
+= z9xtv91a | This counts cells removed, or equivalently cells a
+Lost equals won | Both diagrams have the same size. | | stripslide@2
+= lvbwlj2t | For either progression of Theorem 1.1 there is a p
+Theorem 8.1 | There is a map $T$ with the three laws that needs no counting. | | threemaps
+= 9ivd853g | On the conjugation-stable set of diagrams with a s
+How far it moves | For a diagram with a block it moves $hi$ or $(h+1)i$ squares. | | stripsteps@1
+> p=5:\ 2i\text{ or }3i;\qquad p=7:\ 3i\text{ or }4i | with $i$ the length of the strips
++ We tested the strip move for all partitions of $4,9,14,19,24$ and of $5,12,19,26$: rank, period, mirror and number of squares are as stated.
+= 1pme1x2r | Let the Durfee square have side D .
+Durfee square | The largest square in the corner of the diagram. Its side is $D$. | | durfeeclip
+= xgw3nh1x | For 1\le i\le D let a_i count columns of height i 
+Columns and rows | Right of the square: columns. Below: rows. Count them by their length. | | durfeeclip@1
+= cohnw8q | n=D^2+\sum_i i(a_i+b_i),\qquad R=\sum_i(a_i-b_i).
+Size and rank | Both can be read from these numbers. | | durfeeclip@2
+> 9+1\cdot2+2\cdot4+3\cdot4=31 | the size of the diagram in the film
+= 1106jkqv | Conjugation exchanges the two lists.
+Flipping | Columns and rows change places. | | flip
+= b6xiye1f | With L=a_i+b_i+1 , the possible a_i ’s occupy the 
+Fix the sum | If $a_i+b_i$ stays the same, $a_i$ can be $0,1,\dots,L-1$. | | blocksclip
+= 10lfwwf1h | Take \lfloor L/(2p)\rfloor disjoint blocks of leng
+Blocks from both ends | Equally many on each side. | | blocksclip@1
+= 17bia1p24 | If the remaining interval has odd length at least 
+Maybe one in the middle | If the rest has odd length and is long enough. | | blocksclip@2
+= 1h8fp7p1j | The selected blocks are carried to selected blocks
+Good for the mirror | Flipping sends $a$ to $L-1-a$. So blocks go to blocks. | | blocksclip@2
+= 12a4cla16 | Use the least i for which a_i lies in a selected b
+Which i? | The smallest one whose $a_i$ lies in a block. | | striplab
+= 1ny7977u | If the block starts at j , replace a_i by
+The new value | Count inside the block. | | stripsteps
+= 17d0peoh | j+\big((a_i-j+h+1)\bmod p\big)
+The formula | Go $h+1$ places on, round and round inside the block. | | stripsteps
+> a=4,\ j=2,\ p=5:\ 2+((4-2+3)\bmod5)=2+0=2 | the hook $(5,1^4)$
+= 1wqfpzgu | and change b_i by the opposite amount.
+b goes the other way | So the sum stays. | | stripslide@2
+= gxjdys | Denote this map on its domain U by S .
+Name of the map | $S$ is defined on the set $U$ of all diagrams with a block. | | striplab
+= 1i85xue18 | This moves h+1 strips in one direction or h in the
+Forward or back | $h+1$ strips one way or $h$ strips the other way. | | stripsteps
+= m26wpiy | The set of eligible indices is unchanged.
+The same i again | The sums do not change, so the choice of $i$ stays. | | striplab
+= 1mqbogo1j | As 2(h+1)\equiv1\pmod p , the rank advances by one
+Rank and period | Moving $h+1$ strips changes the rank by $2(h+1)=p+1$, that is one hour. | | stripsteps
+> p=5:\ 2\cdot3=6\equiv1;\qquad2\cdot(-2)=-4\equiv1 | both directions
+= 1nl1i6d1b | Reflection of a block reverses the translation, so
+Mirror | Read the block backwards, and the steps go backwards. | | blocksclip@2
+= jnsolly | The inverse uses the negative increment.
+The way back | Go $h+1$ places back. | | stripslide@4
+= bwzev71g | For example, at size nine and modulus five the hoo
+Example | The hook with arm $4$ and leg $4$. | | stripslide
+= 19qtmh718 | Its block is [2,6] and the output is (3,1^6) , wit
+The result | Two squares go round the corner. | | stripslide@2
+= o16eijk | Closing the complement.
+The other diagrams | Now the diagrams without a block. | | sidestep
+= 1vum0ug2k | For 0\le j<h , restrict the signed construction’s 
+Use the first construction | But it may lead into the wrong part. | | sidestep
+= 15adqhcp | Starting at x\notin U , take y=g_j(x) .
+First try | Take the partner of the old map. | | sidestep
+= 1195ax1o | While y\in U , replace y by g_j(S^{-1}y) .
+If it has a block | Go one strip step back and use the old map again. | | sidestep@1
+= iibnuj2o | The partial successor on the target side is inject
+No loop | Different diagrams have different successors, and the start has none before it. | | noloop
+= 1ms8krv11 | Thus no target repeats and the process stops.
+So it ends | There are only finitely many diagrams. | | sidestep@1
+= 724i9n17 | The inverse starts with g_j^{-1} and alternates S 
+Backwards | Use the inverse steps. | | sidestep@1
+= tfzop72t | These bijections on the complements give the refle
+Then build circles | Again with a seed and the mirror. | | closing@1
+= 8mgmdnp | Use that action there and S on U .
+Put both parts together | Strips on $U$, the other rule on the rest. | | threemaps
+= q4hieyr | All tests are on single diagrams.
+Everything can be seen on one diagram | No list of all diagrams is needed. | | striplab
+= 1bs1pt417 | The complement still uses signed ports internally.
+But the rest needs walks | Only for the few diagrams without a block. | | wirewalk
+= vi45kn19 | Figure 6: A whole orbit outside the strip domain a
+Figure 6 | For size $4$ no diagram has a block. | | mostall
+= 1rxgmb319 | For the hooks L=4 and for the square both lengths 
+Why | The intervals have length $4$ or $1$, too short for a block of five. | | | -
+= 1vjzwj3b | No block fits.
+No strips here | So the walks decide. | | | -
+= 1x2hrcb1h | Each residue occurs once, so the complementary act
+No choice | One diagram for each hour: only one circle is possible. | | closing
+= hs7akdy | Labels give rank and residue modulo five.
+Labels | Rank and hour. | | | -
+= oiabk626 | For the permutation of Theorem 8.1, let n tend to 
+Theorem 8.2: large sizes | What happens when $n$ grows? | | mostall@1
+= 7vdj4o42 | Outside a conjugation-stable union of complete orb
+Nearly always a strip move | The exceptions become extremely rare. | | mostall@1
+= 1qxwtwzx | For fixed r>0 and a uniform partition of n ,
+Pick a partition at random | All partitions of $n$ equally likely. | | | -
+= 23i1fe1p | \lim_{n\to\infty}\mathbb E\big[d(\lambda,T\lambda)
+The average distance | It tends to a fixed number, although the diagrams become huge. | | stripsteps@2
+> p=5,\ r=1:\ \frac{2\cdot3+3\cdot2}5=\frac{12}5 | two steps with $3$ squares, three with $2$
+= ymcned1t | In particular the mean numbers of cells moved tend
+Two or three squares | $2.4$ for five hours and about $3.43$ for seven. | | stripsteps@2
+= 5a0w13q | Write P=P(n)=|\mathcal Y(n)| and s_i=a_i+b_i .
+Names for the proof | $P$ is the number of all partitions, $s_i$ the sum of the pair. | | | -
+= 1iwmf9a21 | Let N_m(n,u) count diagrams satisfying |a_i-b_i|<m
+Narrow diagrams | <b>Narrow</b> means: $a_i$ and $b_i$ differ by less than $m$. | | squeeze
+= 1q2cp2n17 | For positive integers m,B,k put R_*=8m+1 , C=R_*^4
+Three constants | They only make the estimate exact. | | | -
+= 1wzltngo | B^kN_m(n,4k)\le P\qquad(n\ge4(A(m,B)k)^2).
+Lemma 8.3 | Narrow diagrams are at most a fraction $1/B^k$ of all diagrams. | | squeeze@2
+= 10kduua16 | We encode a diagram and k independent digits 0\le 
+The idea | Turn each narrow diagram into $B^k$ different diagrams. | | squeeze@2
+= 1eea22112 | Pad missing positions through 4k with blanks.
+Missing pairs | Mark them as blank. | | | -
+= 1ov9lha1n | For each group of four positions, write e_i=0 for 
+Work in groups of four | Four neighbouring pairs at a time. | | squeeze
+= quq8kih | e_i=1+(s_i\bmod 4)+4(m+a_i-b_i)<R_*.
+The digit | It stores the remainder of the sum and the difference. | | squeeze@1
+> s=13,\ a-b=1,\ m=2:\ e=1+1+4\cdot3=14<17 | the first pair of the film
+= 1ajqpyz16 | Numbering locally, replace the four pairs by three
+Four become three | The next line shows how. | | squeeze@2
+= dwy99n1g | (e_1+R_*(e_2+R_*(e_3+R_*(e_4+R_*r))),0),\quad (q_1
+The three new pairs | The first stores all digits and the extra digit $r$. The other two store the quotients. | | squeeze@2
+= 1vnighbr | using zero quotients for blanks.
+Blanks | Their quotients count as $0$. | | | -
+= 1fmm3ebs | Keep the remaining pairs in order.
+The other pairs | They move closer. | | | -
+= 4tx9ifm | The new side is E=3k+\max(D-4k,0) .
+Smaller square | The new diagram has fewer positions, so a smaller Durfee square. | | durfeeclip
+= go9b5e1v | Fill any unused area by increasing the second comp
+Fill the free space | Put the missing squares into one place. | | | -
+= iyxpalq | Clear that component to decode.
+When decoding | Ignore this place. | | | -
+= 1njf8jg1w | The base- R_* digits distinguish blanks and recove
+Read the digits | As in the decimal system, only with another base. | | | -
+= 1n15trz1t | Together with the quotients these recover the orig
+So nothing is lost | The old diagram and all extra digits can be found again. | | squeeze@2
+= 1rdx92n2k | Indeed, a present position satisfies 1\le m+a_i-b_
+A blank looks different | Its digit is $0$, all others are at least $5$. | | | -
+= 1echudsr | For e_i>0 , divide e_i-1=4u+t with 0\le t<4 .
+Remainder and difference | Divide $e_i-1$ by $4$. | | | -
+> 13=4\cdot3+1 | difference $3-2=1$ and remainder $1$
+= mgx2261n | On the image these are nonnegative integers by the
+No negative numbers | The equations take care of that. | | | -
+= btm5w01e | The number of nonblank digits plus E-3k recovers D
+The size of the square | It can be found again too. | | | -
+= 1fpu232v | The cleared component has weight one, so filling i
+The filling costs nothing | One square for each unit. So the size becomes exactly $n$. | | | -
+= 18mrdle2d | To check that the area fits, let W,W' be the nonsq
+Is there enough space? | This must be checked. | | | -
+= tbpohy1s | Write V for the tail area in the output and T_* fo
+More names | For the part that is not changed. | | | -
+= 1fzoc8to | The original tail weighs V+kT_* .
+Moving closer saves space | Each pair moves by $k$ positions. | | | -
+= 1n5s7y12d | Each quotient is stored at an index at most twice 
+The quotients are cheap | A quarter of the number, at most at twice the position. | | | -
+> \tfrac14\cdot2=\tfrac12 | so they cost at most half
+= 1xf5faiv | The k signatures each cost at most 4kC .
+The digits cost a fixed amount | It depends on $m,B,k$, not on $n$. | | | -
+= 1lpgx1or | 2W'\le W+V+8Ck^2,\qquad E^2+kD\le D^2+13k^2,
+Two estimates | One for the outer parts, one for the squares. | | | -
+= 18742a41x | since for D\ge4k we have E=D-k and E^2+kD-D^2=k^2-
+Check of the second one | Two cases: large $D$ and small $D$. | | | -
+= g20h1q28 | In group j (starting at zero), the first two quoti
+Positions of the quotients | Never more than twice the old position. | | | -
+= s35jdvq | The signature is at most R_*^4B-1=C-1 .
+Size of the digit number | Five digits in base $R_*$ and $B$. | | | -
+= yx8op7x | If E^2+W'>n , then W-V+2kD<(26+8C)k^2<Ak^2 , where
+Suppose it does not fit | Then the old diagram must be small. | | | -
+= 1svni02v | Since kT_*\le W-V , both D and T_* are at most Ak 
+All parts are small | Square and number of pairs. | | | -
+= p94w5rl | Also E\le Ak , whence V\le (Ak)^2 .
+The rest too | It has few pairs at low positions. | | | -
+= 1pmdpgyz | This gives n=D^2+(W-V)+V\le3(Ak)^2 , a contradicti
+But n is large | This is the contradiction. So it fits. | | | -
+= 1na4fu523 | An unselected position has |a_i-b_i|<2p\le14 , sin
+Without a block means narrow | If no block fits at $a_i$, then $a_i$ and $b_i$ are close. | | blocksclip@3
+= 1fvu6a3w | Take B=2 and k=\lfloor\sqrt n/(4A(14,1))\rfloor .
+Choose B = 2 | And $k$ about as large as $\sqrt n$. | | | -
+= 1385e271q | As A(14,2)\le2A(14,1) , the complement has proport
+So the rest is tiny | At most $2^{-k}$ of all. | | mostall@1
+= k8rdre1u | In particular 2^{-k}\le2\exp(-\sqrt n\log(2)/(4A(1
+Written with e | That is the bound of the theorem. | | mostall@1
+= 17tdpmu1m | The construction preserves that complement and so 
+It fits with the circles | Neither the map nor the flip leaves this part. | | sidestep
+= z41up81m | Next fix an integer r\ge0 , set k=2r+1 and take B=
+Now the averages | Choose $B$ large this time. | | | -
+= avvpd111 | For large n this is positive and A(14,B)\le BA(14,
+For large n this works | $B$ grows with $n$. | | | -
+= 17bf3m4m | Thus n^r N_{14}(n,4k)/P\le n^r/B^k\to0 .
+Even times a power of n | The product still tends to $0$. | | | -
+= ozc1p91p | Finally the first position alone fails with probab
+The first position | We must show that nearly always $i=1$ is used. | | striplab
+= 13owivak | Fix any B\ge1 and put Q=84B .
+Choose a number B | As large as you like. | | | -
+= yfx43b21 | At most P/B diagrams are narrow through four posit
+Narrow ones are rare | By the lemma. | | squeeze@2
+= 16repe01e | For any other first failure take the first j\in\{2
+The others | They have a large difference at position $2$, $3$ or $4$. | | | -
+= 1rllb3l1o | Remove Q from the larger multiplicity there, prese
+Move something | Take $Q$ away from the larger number there. | | | -
+= 14l4683l | Increase s_1 by jQ , setting
+Put it at position 1 | The total size stays. | | | -
+= o7uy89o | a'_1=(j-2)+3(14+a_1-b_1+28r'),\qquad 0\le r'<B.
+Store three things | The place $j$, the old difference and an extra digit. | | | -
+= 1bp788810 | Here 1\le14+a_1-b_1\le27 , so 0\le a'_1\le 2+3(27+
+The numbers fit | Between $0$ and $Q-1$. | | | -
+> 2+3(27+28(B-1))=84B-1=Q-1 | the largest value
+= 17uod121f | At j the larger entry still exceeds its partner by
+Still larger | So one can see which number was reduced. | | | -
+= 1b9r90g18 | The loss of jQ cells there equals the gain at inde
+Same size | Loss and gain are equal. | | | -
+= hlw06o1g | Division by three and then by 28 recovers j , the 
+Read it back | Divide by $3$, then by $28$. | | | -
+= 9w1s1y10 | Undoing the transfer recovers the diagram.
+Undo the move | The old diagram returns. | | | -
+= 1cfc6j314 | These failures therefore also number at most P/B .
+So these are rare too | At most a fraction $1/B$. | | | -
+= m9ml391z | More explicitly, the sign of the new difference at
+More exactly | The sign tells what to restore. | | | -
+= wzp17v2g | Subtracting jQ from the new first sum and using th
+And at position 1 | The old sum and difference give both numbers. | | | -
+= yr4k4u2e | Missing positions cannot witness a large differenc
+Very small squares | They belong to the narrow case. | | | -
+= 1ol605y1n | The limiting upper proportion is at most 2/B for e
+Since B is free | The fraction tends to $0$. | | | -
+= vrqwe318 | When index one is selected, the width changes by h
+If i = 1 | Then single squares move, $h+1$ or $h$ of them. | | stripslide
+= 1pl20m9u | The changes sum to zero on each orbit.
+Round the circle | All changes add up to $0$. | | stripsteps
+= 1u1vhr31d | Hence exactly h steps move h+1 cells and h+1 steps
+So the numbers are fixed | $h$ steps with $h+1$ squares and $h+1$ steps with $h$ squares. | | stripsteps@2
+> 2\cdot3-3\cdot2=0 | five hours
+= 1lpxzdx1o | For an integer r\ge0 and k=2r+1 , selection throug
+Other small i | At most $16k$ squares. | | | -
+= bqpgbp | Elsewhere at most n cells move.
+All others | At most all $n$ squares. | | | -
+= 102z3fz2a | In particular for any integer M\ge1 , eventually, 
+A general statement | It holds for every way to weigh the distance, if it does not grow too fast. | | | -
+= 9oun0x1i | M\left|p\sum_\lambda f(d(\lambda,T\lambda))- P\big
+The estimate in whole numbers | The average is as close as you like to the expected value. | | stripsteps@2
+= 15xz5863x | Indeed after cancelling the first-position orbits,
+Why it is true | Two kinds of exceptions, both rare. | | | -
+= qm21vsk | The case S=0 is immediate.
+A trivial case | If all weights are $0$. | | | -
+= 1h8y6d11n | For clarity, the following gives the rational form
+For Lean | There one works with fractions instead of real powers. | | | -
+= 1cgh0la1m | For a positive real \rho take all positive rationa
+Replace the real exponent | By all fractions below it. | | | -
+= 7i2ek924 | For precision t\ge1 let f(i) be the greatest integ
+Choose a precision | $1/t$. | | | -
+= 19oky6bq | Then f(i)\le t i^{\lceil\rho\rceil} and
+Not too large | So the general statement can be used. | | | -
+= xn126qf | f(i)/t\le i^\rho\le(f(i)+1)/t .
+Very close | The power lies between two neighbouring fractions. | | | -
+= 1rkhjte29 | For i>1 this follows by taking the supremum over r
+Why | The fractions come as close as you like. | | | -
+= 79xrbu16 | Put X=p\sum_\lambda f(d(\lambda,T\lambda)) and Y=P
+Two short names | The sum of all distances and the expected value. | | | -
+= tm1x2p16 | Using 2M in the preceding estimate and t\ge2M give
+Use the estimate | With a doubled $M$. | | | -
+= 1bwlr7rr | M(X+pP)\le MY+tpP,\qquad M(Y+pP)\le MX+tpP .
+Two inequalities | One in each direction. | | | -
+= 5lyfkg2l | After division by MtpP these compare the upper end
+Read them | The difference is at most $1/M$. | | | -
+= pqes3u | This proves the limit for every \rho>0 .
+The limit is proved | For every exponent. | | | -
+= 10v1hg4s | At exponent one the value is 2h(h+1)/p .
+The simplest case | Exponent $1$ is the ordinary average. | | stripsteps@2
+> 2\cdot2\cdot3/5=12/5,\qquad2\cdot3\cdot4/7=24/7 | the two averages
+= 1dl9a4tj | What locality can mean.
+What “local” can mean | Is there a move that only looks at one small place? | | nopatch
+= bp280tw | A single bounded patch cannot suffice.
+No | The next sentences show why. | | nopatch
+= tclrda2e | In a rectangle of height H and width W , any diffe
+Take a rectangle | It must lose its corner and gain a square at one of the far ends. | | nopatch@1
+= krrews1k | The changed cells therefore have sup-norm diameter
+Far apart | The distance is almost the smaller side. | | nopatch@1
+= qnavya2f | Both dimensions can grow on either progression by 
+Such rectangles exist | As large as you like, for both kinds of sizes. | | | -
+> 11\times9=99=5\cdot19+4 | height $11\equiv1$ and width $9\equiv4$
+= hs5aes11 | This obstruction allows separated patches.
+Several places are allowed | The strip move changes two places far apart. | | stripslide@2
+= 1b2ikjn1f | A strip-only construction on every diagram remains
+An open question | Can strips alone do it for <b>every</b> diagram? This is not known. | | mostall
+= hv0rqf2f | Appendix F gives the residual counting series and 
+Appendix F | There the diagrams without a block are counted in more detail. | | mostall
