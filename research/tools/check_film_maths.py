@@ -974,6 +974,141 @@ def _(f):
         M = [[list(l), int(Fraction(sum(v*chi(l, m) for m, v in fixed.items()), 720)), chi(l, (1,)*6)] for l in parts(6)]; assert [r for r in M if r[1]] == f[got]
     assert f['inPairs'] == [[[6], 1, 1], [[4, 2], 1, 9], [[2, 2, 2], 1, 5]] and f['inTriples'] == [[[6], 1, 1], [[4, 2], 1, 9]]
 
+def class_size(mu): n = sum(mu); return math.factorial(n)//math.prod(i**c*math.factorial(c) for i, c in Counter(mu).items())
+def kronecker(a, b, c): n = sum(a); return Fraction(sum(class_size(m)*chi(a, m)*chi(b, m)*chi(c, m) for m in parts(n)), math.factorial(n))
+def swaps(w): return sum(a > b for a, b in combinations(w, 2))
+def layered(n):
+    """All orders with a line for every swap of two numbers that adds exactly one to the count of pairs in the wrong order."""
+    P = list(permutations(range(1, n+1))); up = {w: [] for w in P}
+    for w in P:
+        for i, j in combinations(range(n), 2):
+            v = list(w); v[i], v[j] = v[j], v[i]; v = tuple(v)
+            if swaps(v) == swaps(w)+1: up[w].append(v)
+    return P, up
+def kl_polynomials(n):
+    """Kazhdan–Lusztig polynomials for the orders of 1 … n by the usual induction, as lists of numbers for 1, q, q², …"""
+    P, up = layered(n); P.sort(key=swaps); below = {w: {w} for w in P}
+    for w in P:
+        for v in up[w]: below[v] |= below[w]
+    turn = lambda w, i: w[:i]+(w[i+1], w[i])+w[i+2:]; K = {}; add = lambda a, b, c=1, s=0: [(a[i] if i < len(a) else 0)+c*(b[i-s] if 0 <= i-s < len(b) else 0) for i in range(max(len(a), len(b)+s))]
+    get = lambda x, w: K.get((x, w), [])
+    for w in P:
+        if swaps(w) == 0: K[w, w] = [1]; continue
+        i = next(i for i in range(n-1) if w[i] > w[i+1]); v = turn(w, i)
+        for x in below[w]:
+            y = turn(x, i); lo, hi = (y, x) if swaps(y) < swaps(x) else (x, y); p = add(get(lo, v), get(hi, v), 1, 1)
+            for z in below[v]:
+                d = swaps(v)-swaps(z)
+                if d % 2 and swaps(turn(z, i)) < swaps(z) and x in below[z]:
+                    m = get(z, v); m = m[(d-1)//2] if len(m) > (d-1)//2 else 0
+                    if m: p = add(p, get(x, z), -m, (d+1)//2)
+            while p and p[-1] == 0: p.pop()
+            K[x, w] = p
+    return K, below
+def moved_type(w): return tuple(loops([x+1 for x in w]))
+
+@check('stanley-10')
+def _(f):
+    rows = [[1, 1, 1], [1, -1, 1], [3-1, 1-1, 0-1]]; assert f['rows'] == rows == [[chi(l, m) for m in ((1, 1, 1), (2, 1), (3,))] for l in ((3,), (1, 1, 1), (2, 1))]
+    L = [(3,), (1, 1, 1), (2, 1)]; assert f['ss'] == [[1, 1, 1], [int(kronecker(L[1], L[1], c)) for c in L]] == [[1, 1, 1], [1, 0, 0]] and f['tt'] == [[4, 0, 1], [int(kronecker(L[2], L[2], c)) for c in L]] == [[4, 0, 1], [1, 1, 1]]
+    assert max(kronecker(a, b, c) for a in parts(6) for b in parts(6) for c in parts(6)) == f['six']
+    for n in range(3, 8):
+        for l in parts(n): assert kronecker(l, (n-1, 1), l) == len(set(l))-1
+    assert f['corners'] == [[3, 2, 1], 3, 2] and all(kronecker(a, b, c).denominator == 1 and kronecker(a, b, c) >= 0 for a in parts(6) for b in parts(6) for c in parts(6))
+
+@check('stanley-11')
+def _(f):
+    from sympy import symbols, cancel, expand, sympify
+    x, y, z = v = symbols('x y z'); read = lambda s: sympify(s.replace('x²y', 'x**2*y').replace('x²', 'x**2').replace('xy', 'x*y'), locals={'x': x, 'y': y, 'z': z}); G = {w: read(p) for w, p in f['all']}
+    assert len(G) == 6 and G['321'] == x**2*y and G['123'] == 1 and expand(G['213']*G['132']-G['312']-G['231']) == 0 and expand(read(f['product'])-G['312']-G['231']) == 0
+    for a, b, i in f['ways']: s = {v[i]: v[i+1], v[i+1]: v[i]}; assert b == a[:i]+a[i+1]+a[i]+a[i+2:] and a[i] > a[i+1] and cancel((G[a]-G[a].subs(s, simultaneous=True))/(v[i]-v[i+1])-G[b]) == 0
+    for w, c in f['smaller']: assert c == [sum(q < p for q in w[i+1:]) for i, p in enumerate(w)] and G[w] == math.prod(v[i]**k for i, k in enumerate(c))
+    assert {(a, b) for a, b, _ in f['ways']} == {(a, a[:i]+a[i+1]+a[i]+a[i+2:]) for a in map(''.join, permutations('123')) for i in (0, 1) if a[i] > a[i+1]} and len(f['ways']) == 6
+
+@check('stanley-12')
+def _(f):
+    assert f['three'] == [[1, 1, 1], [1, -1, 1], [2, 0, -1]] and f['sums3'] == [sum(r) for r in f['three']] == [3, 1, 1]
+    P = list(parts(4)); assert f['four'] == [[chi(l, m) for m in P[::-1]] for l in P] and f['sums4'] == [sum(r) for r in f['four']] == [5, 2, 3, 2, 1]
+    for w, u in f['renamed']: t = [1, 0, 2]; assert [t[w[t[i]]] for i in range(3)] == u
+    for n in (3, 4, 5):                                      # how often each row is in the moving around of the shuffles
+        S = list(permutations(range(n))); same = Counter()
+        for w in S: same[moved_type(w)] += sum(all(w[u[i]] == u[w[i]] for i in range(n)) for u in S)
+        for l in parts(n): assert Fraction(sum(v*chi(l, m) for m, v in same.items()), math.factorial(n)) == sum(chi(l, m) for m in parts(n))
+
+@check('stanley-13')
+def _(f):
+    def blocks(rows):                                        # weights of Schur's blocks, from fillings: take off the biggest shapes first
+        n = sum(rows); W = {}
+        for l in parts(n):
+            entries = [i+1 for i, v in enumerate(l) for _ in range(v)]; C = Counter()
+            for w in set(permutations(entries)): it = iter(w); C[tuple(fill_scores([[next(it) for _ in range(v)] for v in rows[::-1]]))] += 1
+            for m in W:
+                k = len([1 for _ in fillings_of(m, l)])
+                for e, c in W[m].items(): C[e] -= k*c
+            W[l] = {e: c for e, c in C.items() if c}
+        return W
+    def fillings_of(shape, content):                         # rows never go down, columns go up
+        cells = [(i, j) for i, v in enumerate(shape) for j in range(v)]
+        def go(T, left):
+            if len(T) == len(cells): yield T; return
+            i, j = cells[len(T)]
+            for v, c in enumerate(left, 1):
+                if c and (j == 0 or T[i, j-1] <= v) and (i == 0 or T[i-1, j] < v): yield from go({**T, (i, j): v}, left[:v-1]+(c-1,)+left[v:])
+        yield from go({}, tuple(content))
+    for rows, got in (((2, 1), f['corner']), ((2, 2), f['square'])):
+        W = blocks(rows); assert [tuple(l) for l, _ in got] == list(parts(sum(rows))) and all(Counter(map(tuple, w)) == W[tuple(l)] for l, w in got)
+    assert f['values'] == [1, 5, 6] and f['sizes'] == [len(list(tableaux(l))) for l in parts(3)] == [1, 2, 1]
+    from sympy import symbols, Matrix, Poly, diff, expand
+    X, Y = symbols('x1:4'), symbols('y1:4'); D = expand(Matrix(3, 3, lambda i, j: (1, X[i], Y[i])[j]).det()); space, new = [D], [D]   # all slopes, again and again
+    while new: new = [d for p in new for v in X+Y for d in [diff(p, v)] if d != 0]; space += new
+    def degree(p): m = Poly(p, *X, *Y).monoms()[0]; return sum(m[:3]), sum(m[3:])
+    size = {}
+    for d in {degree(p) for p in space}:
+        P = [Poly(p, *X, *Y).as_dict() for p in space if degree(p) == d]; M = sorted({m for p in P for m in p}); size[d] = Matrix([[p.get(m, 0) for m in M] for p in P]).rank()
+    assert size == Counter(map(tuple, f['pieces'])) and sum(size.values()) == 6
+
+@check('stanley-14')
+def _(f):
+    # Fill the square's four cells with two dominoes in every way, then number them by the rules.
+    cells = [(0, 0), (0, 1), (1, 0), (1, 1)]; ways = [(a, b) for a, b in combinations([frozenset(c) for c in combinations(cells, 2) if sum(abs(p-q) for p, q in zip(*c)) == 1], 2) if not a & b]; assert len(ways) == 2
+    def score(top):
+        out = []
+        for w in ways:
+            for l in product(range(1, top+1), repeat=2):
+                at = {c: l[i] for i, d in enumerate(w) for c in d}; tile = {c: i for i, d in enumerate(w) for c in d}
+                if all(tile[0, j] == tile[1, j] or at[0, j] < at[1, j] for j in (0, 1)) and all(tile[i, 0] == tile[i, 1] or at[i, 0] <= at[i, 1] for i in (0, 1)): out.append([sum(Fraction(len({c[0] for c in d})-1, 2) for d in w)]+[l.count(v) for v in range(1, top+1)])
+        return out
+    two = score(2); assert sorted(two) == sorted(f['scores']) and len(two) == 4 and sorted([q, b, a] for q, a, b in two) == sorted(two)
+    assert [t for t in f['tiles']] == [['flat', [1, 2]], ['tall', [1, 1]], ['tall', [1, 2]], ['tall', [2, 2]]]
+    three = score(3); assert [sum(s[0] == q for s in three) for q in (0, 1)] == f['many'] == [3, 6] and all(Counter(map(tuple, three)) == Counter((s[0],)+tuple(s[i] for i in p) for s in three) for p in permutations((1, 2, 3)))
+
+@check('stanley-15')
+def _(f):
+    P, up = layered(4); K, below = kl_polynomials(4); t = lambda w: tuple(map(int, w)); assert f['layers'] == [sum(swaps(w) == h for w in P) for h in range(7)] and f['links'] == sum(map(len, up.values()))
+    way = [t(w) for w in f['way']]; assert [swaps(w) for w in way] == [0, 1, 2, 3, 4] and all(sum(a != b for a, b in zip(u, v)) == 2 and any(v == u[:i]+(u[i+1], u[i])+u[i+2:] for i in range(3)) for u, v in zip(way, way[1:]))
+    values = Counter(tuple(p) for p in K.values()); assert set(values) == {(1,), (1, 1)} and values[1, 1] == f['special'] == 6 and values[1,] > 100 and K[t(f['pair'][0]), t(f['pair'][1])] == f['pair'][2]
+    five, _ = kl_polynomials(5); assert all(c >= 0 for p in five.values() for c in p) and max(max(p) for p in five.values()) > 1
+
+@check('stanley-16')
+def _(f):
+    t = lambda w: tuple(map(int, w))
+    for n, a, b in ((3, '123', '231'), (4, '1234', '3412')):
+        P, up = layered(n); K, below = kl_polynomials(n); mid = {w for w in P if t(a) in below[w] and w in below[t(b)]}
+        if n == 3: assert f['layers'] == [sum(swaps(w) == h for w in P) for h in range(4)] == [1, 2, 2, 1] and mid == set(map(t, f['diamond'])) and {(t(p), t(q)) for p, q in f['routes']} == {(p, q) for p in mid for q in up[p] if q in mid} and len(mid) == 4
+        else: assert len(mid)-2 == f['middle'] == 12
+        assert [a, b, K[t(a), t(b)]] in f['polys']
+    assert all(p[0] == 1 for p in kl_polynomials(4)[0].values())
+
+@check('stanley-17')
+def _(f):
+    def det(M): return M[0][0] if len(M) == 1 else sum((-1)**j*M[0][j]*det([r[:j]+r[j+1:] for r in M[1:]]) for j in range(len(M)))
+    M = f['three']; small = [[list(r), list(c), det([[M[i][j] for j in c] for i in r])] for k in (1, 2, 3) for r in combinations(range(3), k) for c in combinations(range(3), k)]; assert small == f['subs'] and len(small) == 19 and min(s[2] for s in small) >= 0 and det(f['two']) == 3
+    # The weights: write the sum of all x_i² x_j (or x_i²) with power sums. m21 = p2 p1 − p3 and m2 = p2. The weight on a type is its number times the size of its centre.
+    centre = lambda mu: math.prod(i**c*math.factorial(c) for i, c in Counter(mu).items()); w3 = {(1, 1, 1): 0, (2, 1): centre((2, 1)), (3,): -centre((3,))}; assert w3 == {(1, 1, 1): 0, (2, 1): 2, (3,): -3} and centre((2,)) == 2
+    x = (2, 5, 11); p = lambda k: sum(v**k for v in x); assert p(2)*p(1)-p(3) == sum(a*a*b for a, b in permutations(x, 2))
+    for w, v, k in f['products']: assert v == math.prod(M[i][j] for i, j in enumerate(w)) and k == w3[moved_type(w)]
+    assert len(f['products']) == 6 and f['swaps'] == 17 and f['turns'] == 6 and f['total'] == sum(v*k for _, v, k in f['products']) == 16
+
 if __name__ == '__main__':
     js = r'''const fs=require('fs'),vm=require('vm'),d=process.argv[1],window={},page=vm.createContext({window});vm.runInContext(fs.readFileSync(d+'kit.js','utf8'),page);page.films=window.films;
     for(const n of fs.readdirSync(d))if(!['kit.js','list.js'].includes(n))vm.runInContext(fs.readFileSync(d+n,'utf8'),page,{filename:n});

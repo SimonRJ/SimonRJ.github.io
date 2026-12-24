@@ -188,7 +188,17 @@ function layers(g, counts, {x = 70, w = 440, y = 180, z = 42, k = () => 1, link 
   for (let i = 0; i < (counts.length - 1) / 2; i++) span(counts[i]).forEach(a => g.grow([[X(i), Y(i, a)], [X(i + 1), Y(i + 1, a)]], link * 2 - i, C.rust, 4));
   counts.forEach((v, i) => span(v).forEach(a => g.fade(k(i), () => g.disc(X(i), Y(i, a), z * .38, C.mint, C.teal, 2.5)))); return X;
 }
-const K = {project, CUBE, OCTAHEDRON, solid, tower, drawTower, layers, shortcuts, rewire, quiver, character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, tally, partitionCounts, cutRuns, piles, HUES, wheel};
+// A shuffle: coloured dots on top, each one sent to its place below. w[i] is the place of dot i, counted from 0.
+function shuffle(g, w, x, y, {dx = 44, dy = 70, r = 13, k = 1, names = 0} = {}) { const X = i => x + (i - (w.length - 1) / 2) * dx; w.forEach((v, i) => g.grow([[X(i), y], [X(v), y + dy]], k, HUES[i % 6][1], r / 3.2)); w.forEach((v, i) => { chip(g, X(i), y, r, names ? i + 1 : '', ...HUES[i % 6]); if (k >= 1) chip(g, X(v), y + dy, r, names ? i + 1 : '', ...HUES[i % 6]); }); }
+// All orders of 1 … n in layers, by the number of neighbour swaps from 12…n. Lines join orders one layer apart that differ by swapping two numbers.
+function orders(n) {
+  const all = permutations(span(n).map(i => i + 1)).map(w => ({w: w.join(''), h: w.flatMap((a, i) => w.slice(i + 1).filter(b => b < a)).length})), LINKS = [];
+  all.forEach(a => all.forEach(b => { if (b.h === a.h + 1 && [...a.w].filter((c, i) => c !== b.w[i]).length === 2) LINKS.push([a.w, b.w]); }));
+  const above = {}, reach = w => above[w] ??= new Set([w, ...LINKS.filter(l => l[0] === w).flatMap(l => [...reach(l[1])])]);
+  const place = (x, y, w, h) => { const top = Math.max(...all.map(a => a.h)), at = {}; for (let r = 0; r <= top; r++) { const row = all.filter(a => a.h === r).sort((a, b) => a.w < b.w ? -1 : 1); row.forEach((a, i) => { at[a.w] = [x + w * (i + .5) / row.length, y - h * r / top]; }); } return at; };
+  return {all, links: LINKS, place, between: (a, b) => all.map(v => v.w).filter(v => reach(a).has(v) && reach(v).has(b))};
+}
+const K = {orders, shuffle, project, CUBE, OCTAHEDRON, solid, tower, drawTower, layers, shortcuts, rewire, quiver, character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, tally, partitionCounts, cutRuns, piles, HUES, wheel};
 
 /* ---------- the player ---------- */
 const PARTS = {p: 'Problem', s: 'Solution', k: 'What’s known', o: 'Still open', l: 'Left to do', d: 'Proposed proof', a: 'Announced'};
