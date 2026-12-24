@@ -1,31 +1,4 @@
-films.add('opac-038', ({minus, sum, span, partitions, C, go, mix, centred, shape: shapeAt}) => {
-// Murnaghan–Nakayama rule: slide one bead k places down and look at how many beads it passes.
-function character(shape, mu) {
-  if (!mu.length) return 1;
-  const [k, ...rest] = mu, L = shape.length, beads = shape.map((v, i) => v + L - 1 - i);
-  let total = 0;
-  for (const x of beads) {
-    if (x < k || beads.includes(x - k)) continue;
-    const passed = beads.filter(y => y > x - k && y < x).length;
-    const next = beads.map(y => y === x ? x - k : y).sort((a, b) => b - a).map((v, i) => v - (L - 1 - i)).filter(v => v);
-    total += (passed % 2 ? -1 : 1) * character(next, rest);
-  }
-  return total;
-}
-// Every way to peel strips of the given lengths, one after another, off the edge of a shape. A strip runs along the edge
-// from its lowest square to its highest, and each row after its first flips its sign.
-function peels(shape, lengths) {
-  if (!lengths.length) return [[]];
-  const [k, ...rest] = lengths, L = shape.length, beads = shape.map((v, i) => v + L - 1 - i), all = [];
-  for (const x of beads) if (x >= k && !beads.includes(x - k)) {
-    const next = beads.map(y => y === x ? x - k : y).sort((a, b) => b - a).map((v, i) => v - (L - 1 - i));
-    const cells = shape.flatMap((v, i) => span(v - next[i]).map(j => [i, next[i] + j])).sort((a, b) => a[1] - a[0] - b[1] + b[0]);
-    const strip = {cells, sign: new Set(cells.map(c => c[0])).size % 2 ? 1 : -1};
-    for (const way of peels(next.filter(v => v), rest)) all.push([strip, ...way]);
-  }
-  return all;
-}
-const signOf = way => way.reduce((v, s) => v * s.sign, 1);
+films.add('opac-038', ({character, peels, signOf, strip, minus, sum, span, partitions, C, go, mix, centred, shape: shapeAt}) => {
 // Share of the partitions of n with exactly j ones, for j = 0, 1, ..., top.
 function onesShare(n, top) {
   const p = [1, ...Array(n).fill(0)];
@@ -47,11 +20,6 @@ function smallRow(g, done, now = -1, k = 0) {
     g.box(x, 306, 90, 62, C.paper, i === now ? C.red : C.line, 7, i === now ? 2.5 : 1.4);
     if (known) g.fade(known, () => { g.box(x, 306, 90, 62, fill, edge, 7, 2); g.text(x + 45, 337, minus(ENTRY[i]), 32); }); else g.text(x + 45, 337, '?', 28, C.line);
   });
-}
-function strip(g, {cells, sign}, x, y, z, k, label) {
-  const at = ([i, j]) => [x + (j + .5) * z, y + (i + .5) * z], [fill, edge] = sign < 0 ? [C.gold, C.brown] : [C.teal, '#fff'], far = (cells.length - 1) * k, whole = Math.floor(far);
-  const line = cells.slice(0, whole + 1).map(at); if (whole < cells.length - 1) { const [a, b] = [at(cells[whole]), at(cells[whole + 1])]; line.push([mix(a[0], b[0], far - whole), mix(a[1], b[1], far - whole)]); }
-  g.line(line, fill, z * .52); g.disc(...line[0], z * .26, fill); g.text(...line[0], label, z * .42, sign < 0 ? C.ink : '#fff', 'center', 700);
 }
 // A shape with its strips coming off in turn. k counts the strips taken so far.
 function peeling(g, shape, way, x, y, z, k, label) {

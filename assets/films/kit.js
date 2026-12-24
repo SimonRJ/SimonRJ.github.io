@@ -14,6 +14,33 @@ function partitions(n, m = n) {
   for (let k = Math.min(n, m); k; k--) for (const rest of partitions(n - k, k)) all.push([k, ...rest]);
   return all;
 }
+// Murnaghan–Nakayama rule: slide one bead k places down and look at how many beads it passes.
+function character(shape, mu) {
+  if (!mu.length) return 1;
+  const [k, ...rest] = mu, L = shape.length, beads = shape.map((v, i) => v + L - 1 - i);
+  let total = 0;
+  for (const x of beads) {
+    if (x < k || beads.includes(x - k)) continue;
+    const passed = beads.filter(y => y > x - k && y < x).length;
+    const next = beads.map(y => y === x ? x - k : y).sort((a, b) => b - a).map((v, i) => v - (L - 1 - i)).filter(v => v);
+    total += (passed % 2 ? -1 : 1) * character(next, rest);
+  }
+  return total;
+}
+// Every way to peel strips of the given lengths, one after another, off the edge of a shape. A strip runs along the edge
+// from its lowest square to its highest, and each row after its first flips its sign.
+function peels(shape, lengths) {
+  if (!lengths.length) return [[]];
+  const [k, ...rest] = lengths, L = shape.length, beads = shape.map((v, i) => v + L - 1 - i), all = [];
+  for (const x of beads) if (x >= k && !beads.includes(x - k)) {
+    const next = beads.map(y => y === x ? x - k : y).sort((a, b) => b - a).map((v, i) => v - (L - 1 - i));
+    const cells = shape.flatMap((v, i) => span(v - next[i]).map(j => [i, next[i] + j])).sort((a, b) => a[1] - a[0] - b[1] + b[0]);
+    const strip = {cells, sign: new Set(cells.map(c => c[0])).size % 2 ? 1 : -1};
+    for (const way of peels(next.filter(v => v), rest)) all.push([strip, ...way]);
+  }
+  return all;
+}
+const signOf = way => way.reduce((v, s) => v * s.sign, 1);
 const permutations = a => a.length < 2 ? [a.slice()] : a.flatMap((x, i) => permutations([...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r]));
 const choose = (a, k) => k ? a.flatMap((x, i) => choose(a.slice(i + 1), k - 1).map(r => [x, ...r])) : [[]];
 const times = (p, q) => { const r = Array(p.length + q.length - 1).fill(0); p.forEach((a, i) => q.forEach((b, j) => { r[i + j] += a * b; })); return r; };
@@ -58,6 +85,12 @@ class Pen {
 // Small shapes are drawn as plain tiles in their edge colour, because outlines would blur.
 function shape(g, rows, x, y, z, fill = C.mint, edge = C.teal) { const big = z > 9; rows.forEach((v, i) => { for (let j = 0; j < v; j++) g.box(x + j * z + .5, y + i * z + .5, z - 1, z - 1, big ? fill : edge, big ? edge : null, big ? 3 : 0); }); }
 const centred = (g, rows, cx, cy, z, fill, edge) => shape(g, rows, cx - (rows[0] || 0) * z / 2, cy - rows.length * z / 2, z, fill, edge);
+// A strip that is peeled off a shape, drawn from its first square to its last. Gold counts −1.
+function strip(g, {cells, sign}, x, y, z, k, label) {
+  const at = ([i, j]) => [x + (j + .5) * z, y + (i + .5) * z], [fill, edge] = sign < 0 ? [C.gold, C.brown] : [C.teal, '#fff'], far = (cells.length - 1) * k, whole = Math.floor(far);
+  const line = cells.slice(0, whole + 1).map(at); if (whole < cells.length - 1) { const [a, b] = [at(cells[whole]), at(cells[whole + 1])]; line.push([mix(a[0], b[0], far - whole), mix(a[1], b[1], far - whole)]); }
+  g.line(line, fill, z * .52); g.disc(...line[0], z * .26, fill); g.text(...line[0], label, z * .42, sign < 0 ? C.ink : '#fff', 'center', 700);
+}
 const spot = (cx, cy, r, h, p) => [cx + r * Math.sin(2 * Math.PI * h / p), cy - r * Math.cos(2 * Math.PI * h / p)];
 const ring = (cx, cy, r, n, turn = 0) => span(n).map(i => spot(cx, cy, r, i + turn, n));
 // A round chip with a number or a word on it.
@@ -93,7 +126,7 @@ function unsolved(g, s, lines, foot = 'No solution yet') {
   lines.forEach((t, i) => g.fade(go(s, .6 + i * .5, 1.1 + i * .5), () => g.text(290, 206 + i * 36, t, 25)));
   g.fade(go(s, 1.4 + lines.length * .5, 2 + lines.length * .5), () => { g.box(170, 330, 240, 48, C.sand, C.rust, 24, 2.5); g.text(290, 354, foot, 23, C.brown, 'center', 700); });
 }
-const K = {mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved};
+const K = {character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved};
 
 /* ---------- the player ---------- */
 const PARTS = {p: 'Problem', s: 'Solution', k: 'What’s known', o: 'Still open', l: 'Left to do', d: 'Proposed proof', a: 'Announced'};
