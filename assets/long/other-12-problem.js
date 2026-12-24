@@ -28,8 +28,8 @@ return {name: 'Squares in equal steps: the problem', poster: 60, logic: {square,
   /* 4 */ [19, 'Squares in equal steps', (g, s) => {
     list(1, 24, 4).forEach((v, i) => g.fade(go(s, 1 + i * .8, 1.4 + i * .8), () => { tile(g, 118 + i * 132, 150, 94, v, square(v), 32); if (i === 3) g.fade(go(s, 4.4, 4.8), () => g.cross(118 + i * 132, 222, 11)); else g.tick(118 + i * 132, 222, 11); }));
     g.say(on(s, .3), 320, 38, 'Could every number in the list be a square?', {w: 600, size: 20.5, tone: 'bare'});
-    g.say(on(s, 2.4), 180, 290, 'Three squares in a row are possible: $1, 25, 49$.', {w: 290, tone: 'green'}); g.say(on(s, 6), 486, 290, 'Four in a row never happen. **Pierre de Fermat** already knew that.', {w: 270, tone: 'red'});
-    g.say(on(s, 11.4), 320, 378, 'So a list must have gaps. But how many squares can it hold in the long run?', {w: 580, tone: 'gold', size: 19});
+    g.say(on(s, 2.4), 180, 298, 'Three squares in a row are possible: $1, 25, 49$.', {w: 290, tone: 'green'}); g.say(on(s, 6), 486, 298, 'Four in a row never happen. **Pierre de Fermat** already knew that.', {w: 270, tone: 'red'});
+    g.say(on(s, 11.4), 320, 386, 'So a list must have gaps. But how many squares can it hold in the long run?', {w: 580, tone: 'gold', size: 19});
   }],
   /* 5 */ [23, 'Where it comes from', (g, s) => {
     years(g, on(s, .2), YEARS, 0); const wave = (f, y, h, c, k, w = 3) => g.grow(span(181).map(i => [34 + i * 1.86, y - h * f(i / 180 * 2 * Math.PI)]), k, c, w); [1, 2, 3].forEach((n, i) => { wave(t => Math.cos(n * n * t), 104 + i * 58, 20, HUES[[0, 2, 3][i]][1], go(s, 1.2 + i * .8, 2.4 + i * .8)); g.fade(go(s, 1.2 + i * .8, 1.8 + i * .8), () => g.text(392, 104 + i * 58, 'cos ' + (n * n > 1 ? n * n : '') + 't', 17, C.soft)); }); wave(t => sum([1, 2, 3].map(n => Math.cos(n * n * t))), 306, 17, C.rust, go(s, 5, 7), 4); g.fade(go(s, 5, 5.6), () => g.text(392, 306, 'sum', 17, C.brown));
@@ -37,12 +37,12 @@ return {name: 'Squares in equal steps: the problem', poster: 60, logic: {square,
     g.stack(s, [[2, 'Here the waves have the speeds $1, 4, 9$: the **squares**.'], [7, 'Lists of speeds with equal steps are special for such sums.', {tone: 'blue'}], [12, 'So Rudin asked how many squares can lie in **one** list with equal steps.', {tone: 'gold'}]], {x: 534, top: 72, w: 192, gap: 12, bottom: 374});
   }],
   /* 6 */ [20, 'Where it comes from', (g, s) => {
-    SHARE.forEach(([n, c], i) => g.fade(go(s, 1.4 + i * 1.2, 1.8 + i * 1.2), () => { const y = 100 + i * 52, w = 300 * go(s, 1.6 + i * 1.2, 2.4 + i * 1.2); g.text(104, y, 'N = ' + thin(n), 18, C.ink, 'right'); g.box(116, y - 16, w, 32, C.paper, C.line, 4); g.box(116, y - 16, w * c / n, 32, C.gold, C.brown, 4); g.text(w + 126, y, (100 * c / n).toFixed(1) + ' %', 18, C.brown, 'left'); }));
+    SHARE.forEach(([n, c], i) => g.fade(go(s, 1.4 + i * 1.2, 1.8 + i * 1.2), () => { const y = 100 + i * 52, w = 276 * go(s, 1.6 + i * 1.2, 2.4 + i * 1.2); g.text(104, y, 'N = ' + thin(n), 18, C.ink, 'right'); g.box(116, y - 16, w, 32, C.paper, C.line, 4); g.box(116, y - 16, w * c / n, 32, C.gold, C.brown, 4); g.text(w + 126, y, (100 * c / n).toFixed(1) + ' %', 18, C.brown, 'left'); }));
     g.say(on(s, .3), 320, 38, 'Longer lists have a smaller share of squares.', {w: 600, size: 20.5, tone: 'bare'}); g.text(250, 300, 'the lists 1, 25, 49, 73, …', 17, C.soft, 'center', 500);
     g.say(on(s, 6.4), 562, 178, 'Paul Erdős guessed: in **every** such list the share sinks to 0.', {w: 146, size: 17.5, tone: 'blue'}); g.say(on(s, 11), 320, 344, 'In the 1970s **Endre Szemerédi** proved it.', {w: 560, tone: 'green', size: 19}); g.say(on(s, 14.4), 320, 396, 'Rudin’s question is sharper: exactly **how fast** does it sink?', {w: 580, size: 19, tone: 'gold'});
   }],
   /* 7 */ [21, 'How fast?', (g, s) => {
-    axes(g, on(s, .3)); stairs(g, A, go(s, 1.4, 4.4), C.teal); stairs(g, B, go(s, 6, 9), C.rust); g.fade(go(s, 4, 4.5), () => g.text(X(51), Y(A.at(-1)) + 26, 'step 1', 19, C.deep)); g.fade(go(s, 8.6, 9.1), () => g.text(X(28), Y(11), 'step 24', 19, C.brown));
+    axes(g, on(s, .3)); stairs(g, A, go(s, 1.4, 4.4), C.teal); stairs(g, B, go(s, 6, 9), C.rust); g.fade(go(s, 4, 4.5), () => g.text(X(55), Y(A.at(-1)) + 30, 'step 1', 19, C.deep)); g.fade(go(s, 8.6, 9.1), () => g.text(X(28), Y(11), 'step 24', 19, C.brown));
     curve(g, 1, go(s, 11, 13), C.blue, 3); curve(g, 1.633, go(s, 12, 14), C.blue, 3);
     g.say(on(s, .3), 320, 36, 'Count the squares while the list grows.', {w: 600, size: 20.5, tone: 'bare'});
     g.stack(s, [[1.6, 'The list $1,2,3,\\dots$ climbs one stair at each square.'], [6, 'The list $1,25,49,\\dots$ climbs faster: ' + B.at(-1) + ' against ' + A.at(-1) + '.', {tone: 'gold'}], [11, 'Both stairs follow a curve like $\\sqrt N$, the **square root** of $N$.', {tone: 'blue'}]], {x: 520, top: 80, w: 216, gap: 14});
@@ -62,8 +62,8 @@ return {name: 'Squares in equal steps: the problem', poster: 60, logic: {square,
     g.say(on(s, .3), 320, 40, '**Rudin’s conjecture** (1960)', {tone: 'big', size: 24, w: 560});
     g.say(on(s, 1.4), 320, 94, 'There is one fixed number $C$ so that always', {w: 600, size: 19.5, tone: 'bare'});
     g.say(on(s, 3.6), 320, 158, '$Q(N;q,a)\\ \\le\\ C\\,\\sqrt N$', {w: 420, size: 28, tone: 'green'});
-    g.say(on(s, 6.4), 136, 270, 'the number of squares in the list', {w: 220, to: [250, 194], bend: 10, tone: 'blue'}); g.say(on(s, 9.4), 498, 270, 'a constant times the square root of the length', {w: 240, to: [400, 194], bend: -10, tone: 'gold'});
-    g.say(on(s, 13.4), 320, 350, 'The same $C$ must work for **every** length $N\\ge1$, every start $a$ and every step $q\\ne0$.', {w: 570, size: 19}); g.say(on(s, 19), 320, 406, 'Even for steps with a million digits.', {w: 500, size: 18.5, tone: 'bare'});
+    g.say(on(s, 6.4), 136, 266, 'the number of squares in the list', {w: 220, to: [250, 194], bend: 10, tone: 'blue'}); g.say(on(s, 9.4), 498, 266, 'a constant times the square root of the length', {w: 240, to: [400, 194], bend: -10, tone: 'gold'});
+    g.say(on(s, 13.4), 320, 356, 'The same $C$ must work for **every** length $N\\ge1$, every start $a$ and every step $q\\ne0$.', {w: 570, size: 19}); g.say(on(s, 19), 320, 411, 'Even for steps with a million digits.', {w: 500, size: 18.5, tone: 'bare'});
   }],
   /* 11 */ [20, 'The question', (g, s) => {
     axes(g); stairs(g, A, 1, C.teal); stairs(g, B, 1, C.rust); const c = s < 6.5 ? 1 : mix(1, 1.86, go(s, 7, 9.5)); curve(g, c, go(s, 1.6, 3.2), C.plum, 5); g.fade(go(s, 3, 3.5), () => g.text(X(17), Y(12), 'C = ' + c.toFixed(2), 22, C.plum));

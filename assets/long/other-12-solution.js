@@ -18,8 +18,8 @@ return {name: 'Squares in equal steps: the solution', poster: 96, logic: {TRIPLE
   /* 1 */ [19, 'The answer', (g, s) => {
     g.say(on(s, .2), 320, 36, 'Yes, one roof covers them all', {tone: 'big', size: 24, w: 560});
     g.say(on(s, 1.2), 320, 94, '$Q(N;q,a)\\ \\le\\ C\\,\\sqrt N$', {w: 380, size: 25, tone: 'green'});
-    [[3, 116, 'abc', 'OpenAI, December 2026', C.sky, C.blue], [6, 320, 'abc  ⇒  Rudin', 'Alexey Kravatskiy, 2026', C.sand, C.rust]].forEach(([t, x, a, b, f, e], i) => g.fade(on(s, t), () => { const X = i ? 330 : 128, W = i ? 214 : 186; g.box(X - W / 2 + (i ? 12 : 0), 160, W, 92, f, e, 12, 2.4); g.text(X + (i ? 12 : 0), 192, a, 25, C.ink); g.text(X + (i ? 12 : 0), 228, b, 15.5, C.soft, 'center', 500); if (i) g.text(228, 206, '+', 30, C.soft); }));
-    g.fade(on(s, 9), () => { g.arrow([458, 206], [492, 206], C.line, 5); g.box(500, 160, 118, 92, ...TEAL, 12, 2.4); g.text(559, 207, 'Rudin', 24, C.deep); });
+    [[3, 116, 'abc', 'OpenAI, December 2026', C.sky, C.blue], [6, 320, 'abc  ⇒  Rudin', 'Alexey Kravatskiy, 2026', C.sand, C.rust]].forEach(([t, x, a, b, f, e], i) => g.fade(on(s, t), () => { const X = i ? 366 : 126, W = i ? 206 : 204; g.box(X - W / 2, 160, W, 92, f, e, 12, 2.4); g.text(X, 192, a, 25, C.ink); g.text(X, 228, b, 16, C.soft, 'center', 500); if (i) g.text(245, 206, '+', 28, C.soft); }));
+    g.fade(on(s, 9), () => { g.arrow([476, 206], [510, 206], C.soft, 4); g.box(516, 160, 106, 92, ...TEAL, 12, 2.4); g.text(569, 207, 'Rudin', 24, C.deep); });
     g.say(on(s, 10), 320, 312, 'The proof has two parts. The first is a rule about primes. The second shows that this rule limits the squares.', {w: 580}); g.say(on(s, 15), 320, 384, 'This film is about the second part, step by step.', {w: 520, tone: 'gold'});
   }],
   /* 2 */ [23, 'The rule abc', (g, s) => {
@@ -40,13 +40,13 @@ return {name: 'Squares in equal steps: the solution', poster: 96, logic: {TRIPLE
     g.stack(s, [[2.4, 'Suppose a list has far too many squares.', {tone: 'gold'}], [5.4, 'Then the squares themselves force an equation of fourth powers.', {tone: 'blue'}], [10, 'In the end there can’t be many squares at all.', {tone: 'green'}]], {x: 508, top: 82, w: 228, gap: 18});
   }],
   /* 5 */ [24, 'Step 1: a circle', (g, s) => {
-    ROW.forEach((v, i) => g.fade(go(s, .6 + i * .12, 1 + i * .12), () => { card(g, 46 + i * 78, 168, 70, v, ...(square(v) ? G : DRY), C.ink, 23); g.text(46 + i * 78, 214, i, 16, C.soft); })); [[0, 7, C.rust, 40], [2, 5, C.blue, 22]].forEach(([a, b, c, h], q) => g.hop([46 + a * 78, 130], [46 + b * 78, 130], h * (q ? .5 : .5), go(s, 3 + q * 2, 4 + q * 2), c, 4));
+    ROW.forEach((v, i) => g.fade(go(s, .6 + i * .12, 1 + i * .12), () => { card(g, 46 + i * 78, 168, 70, v, ...(square(v) ? G : DRY), C.ink, 23); g.text(46 + i * 78, 214, i, 16, C.soft); })); [[0, 7, C.rust, 108], [2, 5, C.blue, 60]].forEach(([a, b, c, h], q) => g.hop([46 + a * 78, 130], [46 + b * 78, 130], h * (q ? .5 : .5), go(s, 3 + q * 2, 4 + q * 2), c, 4));
     g.say(on(s, .3), 320, 36, 'Pair up squares. Places with the same sum give equal totals.', {w: 620, size: 19.5, tone: 'bare'});
     g.say(on(s, 5.4), 320, 262, '$1^2+13^2\\ =\\ 7^2+11^2\\ =\\ 170\\qquad$ places $\\ 0+7=2+5$', {w: 560, size: 20, tone: 'blue'});
     g.say(on(s, 10), 166, 346, 'With $m$ squares there are $\\frac{m(m-1)}{2}$ pairs. But there are fewer than $2N$ sums of places.', {w: 290}); g.say(on(s, 16), 484, 346, 'If $m>5\\sqrt N$, some sum gets **five** pairs or more.', {w: 270, size: 19, tone: 'gold'});
   }],
   /* 6 */ [22, 'Step 1: a circle', (g, s) => {
-    quarter(g, go(s, .8, 2.6)); POINTS.forEach((p, i) => { const k = go(s, 4 + i * .7, 4.4 + i * .7); g.fade(k * .5, () => g.line([o, P(p)], C.line, 2)); g.fade(k, () => { g.disc(...P(p), 9, ...G, 2.6); g.text(P(p)[0] + 42, P(p)[1] - 4, '(' + p.join(', ') + ')', 15.5, C.brown); }); });
+    quarter(g, go(s, .8, 2.6)); POINTS.forEach((p, i) => { const k = go(s, 4 + i * .7, 4.4 + i * .7); g.fade(k * .5, () => g.line([o, P(p)], C.line, 2)); g.fade(k, () => { g.disc(...P(p), 9, ...G, 2.6); g.text(P(p)[0] + 42, P(p)[1] + [-4, -4, 9, -13, -4][i], '(' + p.join(', ') + ')', 15.5, C.brown); }); });
     g.say(on(s, .3), 320, 36, 'Every pair is a point $(x,y)$ on one circle: $x^2+y^2=S$.', {w: 610, size: 20, tone: 'bare'});
     g.stack(s, [[2, 'A real example: the list $1+24j$ with $' + (SUM) + '$ numbers'], [4, 'Five pairs have places that add up to $' + SUM + '$. All of them make $S=' + thin(S).replace(' ', '\\,') + '$.', {tone: 'gold'}], [10.5, 'For instance $127^2+11^2$ and $125^2+25^2$ are equal.', {tone: 'blue'}], [15, 'Five points with whole numbers, close together on one circle', {tone: 'green'}]], {x: 526, top: 72, w: 210, gap: 12});
   }],
@@ -60,20 +60,20 @@ return {name: 'Squares in equal steps: the solution', poster: 96, logic: {TRIPLE
   /* 8 */ [24, 'Step 2: fourth powers', (g, s) => {
     const T = QUARTIC, col = [C.blue, C.teal, C.rust]; g.say(on(s, .3), 320, 36, 'Now put in four of our real points.', {w: 600, size: 20.5, tone: 'bare'});
     g.say(on(s, 1.6), 320, 92, 'Two points $z_i$ and $z_j$ share a factor. Its **square** divides $D_{ij}$. What is left over is small.', {w: 590, tone: 'blue'});
-    T.forEach(([c, p], i) => g.fade(on(s, 6 + i * 1.6), () => { const x = 112 + i * 208; g.box(x - 92, 146, 184, 92, C.paper, col[i], 10, 2.6); g.text(x, 174, thin(c), 20, C.soft); g.text(x, 212, '× ' + p + '²', 26, col[i], 'center', 700); if (i) g.text(x - 104, 192, i === 1 ? '+' : '=', 26, C.ink); }));
+    T.forEach(([c, p], i) => g.fade(on(s, 6 + i * 1.6), () => { const x = 112 + i * 208; g.box(x - 86, 146, 172, 92, C.paper, col[i], 10, 2.6); g.text(x, 174, thin(c), 20, C.soft); g.text(x, 212, '× ' + p + '²', 26, col[i], 'center', 700); if (i) g.text(x - 104, 192, i === 1 ? '+' : '=', 26, C.ink); }));
     g.say(on(s, 12), 320, 286, '$' + T.map(([c, p]) => thin(c).replace(/ /g, '\\,') + '\\cdot' + Math.round(Math.sqrt(p)) + '^4').join(' + ').replace(/ \+ (?=[^+]*$)/, ' = ') + '$', {w: 580, size: 22, tone: 'gold'}); g.say(on(s, 15), 320, 344, 'Even these squares are squares again: $25^4$ and $13^4$!', {w: 560, size: 19, tone: 'bare'});
     g.say(on(s, 18.6), 320, 394, 'In general: $\\ c_1P_1^4+c_2P_2^4=c_3P_3^4\\ $ with small $c$, at most $N^{20}$', {w: 590, size: 19, tone: 'green'});
   }],
   /* 9 */ [24, 'Step 3: use abc', (g, s) => {
     g.say(on(s, .3), 320, 36, 'Let $M$ be the biggest of $P_1,P_2,P_3$. Compare the two sides of abc.', {w: 620, size: 19, tone: 'bare'});
     const a = go(s, 2, 4), b = go(s, 6, 8); g.box(200, 88, 380 * a, 44, ...G, 6, 2.4); g.box(200, 170, 285 * b, 44, C.sky, C.blue, 6, 2.4); g.fade(go(s, 9, 9.6), () => { g.box(200 + 285, 170, 71, 44, null, C.blue, 6, 2.4); g.text(520, 192, '+ ¼', 18, C.blue); }); g.fade(a, () => { g.text(188, 110, 'biggest term', 18, C.soft, 'right', 500); g.text(390, 110, 'about M⁴', 22); }); g.fade(b, () => { g.text(188, 192, 'radical', 18, C.soft, 'right', 500); g.text(342, 192, 'at most M · M · M', 20); }); span(5).forEach(i => g.fade(.5 * go(s, 4, 4.6), () => g.line([[200 + i * 95, 80], [200 + i * 95, 224]], C.soft, 1.5, [4, 6])));
-    g.say(on(s, 9), 320, 266, 'With $\\varepsilon=\\frac14$ the rule allows $\\ (M^3)^{5/4}=M^{15/4}$. That is less than $M^4$.', {w: 590, tone: 'blue'});
-    g.say(on(s, 13.4), 320, 332, 'The small numbers $c$ fill the difference: they only bring powers of $N$.', {w: 580}); g.say(on(s, 17.6), 320, 396, 'So $M$ can’t be huge. It is at most a fixed power of $N$.', {w: 560, size: 19.5, tone: 'gold'});
+    g.say(on(s, 9), 320, 266, 'With $\\varepsilon=1/4$ the rule allows $\\ (M^3)^{5/4}=M^{15/4}$. That is less than $M^4$.', {w: 590, tone: 'blue'});
+    g.say(on(s, 13.4), 320, 338, 'The small numbers $c$ fill the difference: they only bring powers of $N$.', {w: 580}); g.say(on(s, 17.6), 320, 402, 'So $M$ can’t be huge. It is at most a fixed power of $N$.', {w: 560, size: 19.5, tone: 'gold'});
   }],
   /* 10 */ [29, 'Step 3: use abc', (g, s) => {
-    const F = [[126, [0]], [346, [1, 3]]]; F.forEach(([x, set], q) => g.fade(go(s, 6 + q * 3.4, 6.6 + q * 3.4), () => { const at = five(x, 168, 62); let k = 0; span(5).forEach(i => span(5).forEach(j => { if (i < j && set.includes(i) !== set.includes(j)) { g.grow([at[i], at[j]], go(s, 7 + q * 3.4 + k * .2, 7.4 + q * 3.4 + k * .2), C.rust, 3.5); k++; } })); at.forEach((p, i) => g.disc(...p, 13, ...(set.includes(i) ? G : [C.sky, C.blue]), 2.6)); g.text(x, 256, (q ? '2 | 3' : '1 | 4') + ': ' + k + ' pairs split', 18, C.brown); }));
+    const F = [[98, [0]], [288, [1, 3]]]; F.forEach(([x, set], q) => g.fade(go(s, 6 + q * 3.4, 6.6 + q * 3.4), () => { const at = five(x, 168, 62); let k = 0; span(5).forEach(i => span(5).forEach(j => { if (i < j && set.includes(i) !== set.includes(j)) { g.grow([at[i], at[j]], go(s, 7 + q * 3.4 + k * .2, 7.4 + q * 3.4 + k * .2), C.rust, 3.5); k++; } })); at.forEach((p, i) => g.disc(...p, 13, ...(set.includes(i) ? G : [C.sky, C.blue]), 2.6)); g.text(x, 256, (q ? '2 | 3' : '1 | 4') + ': ' + k + ' pairs split', 18, C.brown); }));
     g.say(on(s, .3), 320, 36, 'One question is left: can the circle itself be huge?', {w: 610, size: 20.5, tone: 'bare'});
-    g.stack(s, [[2, 'Take a prime in $S$, like $13=(3+2i)(3-2i)$. Every point holds one of its two halves.', {size: 18}], [6, 'So each prime **splits** our five points into two groups.', {tone: 'gold', size: 18}], [13, 'The points are far apart. So $S$ needs many primes that split $2\\,|\\,3$.', {tone: 'blue', size: 18}]], {x: 530, top: 66, w: 204, gap: 10});
+    g.stack(s, [[2, 'Take a prime in $S$, like $13=(3+2i)(3-2i)$. Every point holds one of its two halves.', {size: 18}], [6, 'So each prime **splits** our five points into two groups.', {tone: 'gold', size: 18}], [13, 'The points are far apart. So $S$ needs many primes that split $2\\,|\\,3$.', {tone: 'blue', size: 18}]], {x: 508, top: 68, w: 248, gap: 12});
     g.say(on(s, 17.6), 236, 330, 'But those are the primes inside $P_1$, $P_2$ and $P_3$, and abc keeps them small.', {w: 400, tone: 'green', size: 18}); g.say(on(s, 21.5), 320, 398, 'So $S$ is at most a power of $N$. And $q<S$, so $q\\le N^B$.', {w: 600, size: 19, tone: 'gold'});
   }],
   /* 11 */ [23.5, 'Step 4: count', (g, s) => {
@@ -88,9 +88,9 @@ return {name: 'Squares in equal steps: the solution', poster: 96, logic: {TRIPLE
     g.say(on(s, 5.6), 166, 246, '**Small step,** $q\\le N$: the doubling costs less than a constant times $\\sqrt q$.', {w: 288, tone: 'blue'}); g.say(on(s, 10.6), 478, 246, '**Big step,** $N<q\\le N^B$: it costs less than any tiny power of $q$, so less than $\\sqrt N$.', {w: 300, tone: 'gold'});
     g.say(on(s, 16), 320, 336, 'Both times: $\\ m\\le C\\sqrt N$', {w: 400, size: 23, tone: 'green'}); g.say(on(s, 18.6), 320, 396, 'And the $C$ never depends on $a$ or $q$. That is Rudin’s conjecture.', {w: 580, size: 19, tone: 'bare'});
   }],
-  /* 13 */ [22, 'What is certain', (g, s) => {
+  /* 13 */ [24, 'What is certain', (g, s) => {
     g.say(on(s, .3), 320, 36, 'All of this rests on abc. Is abc proved?', {w: 600, size: 20.5, tone: 'bare'});
-    [[1.4, '1985', 'David Masser and Joseph Oesterlé find the rule.', ''], [5, '2012', 'Shinichi Mochizuki claims a proof. Most experts don’t accept it.', 'red'], [10, '2026', 'OpenAI posts a new proof, written by an AI, with a version for the proof checker Lean.', 'blue'], [15.4, '2026', 'Andrew Sutherland runs the check again: the usual abc passes.', 'green']].forEach(([t, y, w, tone], i) => { const Y = 96 + i * 80; g.fade(on(s, t), () => { if (i) g.line([[60, Y - 58], [60, Y - 22]], C.line, 4); g.disc(60, Y, 21, i > 1 ? C.gold : C.paper, i > 1 ? C.brown : C.teal, 2.6); g.text(60, Y, y, 15.5); }); g.say(on(s, t), 356, Y, w, {w: 520, size: 18.5, tone}); });
+    [[1.4, '1985', 'David Masser and Joseph Oesterlé find the rule.', ''], [5, '2012', 'Shinichi Mochizuki claims a proof. Most experts don’t accept it.', 'red'], [10, '2026', 'OpenAI posts a new proof, written by an AI, with a version for the proof checker Lean.', 'blue'], [15.4, '2026', 'Andrew Sutherland runs the check again: the usual abc passes.', 'green']].forEach(([t, y, w, tone], i) => { const Y = 96 + i * 80; g.fade(on(s, t), () => { if (i) g.line([[60, Y - 58], [60, Y - 22]], C.line, 4); g.disc(60, Y, 21, i > 1 ? C.gold : C.paper, i > 1 ? C.brown : C.teal, 2.6); g.text(60, Y, y, 15.5); }); g.say(on(s, t), 356, Y, w, {w: 520, size: 18.5, tone}); }); g.say(on(s, 19.6), 320, 404, 'So today the answer rests on proofs checked by computer.', {w: 580, size: 19, tone: 'gold'});
   }],
   /* 14 */ [25, 'What is certain', (g, s) => {
     g.say(on(s, .2), 320, 34, 'What is certain, and what isn’t', {tone: 'big', size: 23, w: 560});
