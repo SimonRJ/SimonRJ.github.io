@@ -1,0 +1,12 @@
+// SS-02: every cut of the trees in the film, and the number of trees from Otter's formula.
+const fs = require('fs');
+module.exports = ({film, ok, J, sum}) => {
+const P = film('ss-02-problem'), sizes = (E, keep) => { const n = E.length + 1, g = Array.from({length: n}, () => []); E.forEach(([a, b], i) => { if (keep >> i & 1) { g[a].push(b); g[b].push(a); } }); const seen = Array(n).fill(false), out = []; for (let v = 0; v < n; v++) if (!seen[v]) { let c = 0; const q = [v]; seen[v] = true; while (q.length) { const x = q.pop(); c++; for (const y of g[x]) if (!seen[y]) { seen[y] = true; q.push(y); } } out.push(c); } return out.sort((a, b) => a - b).join(' + '); };
+const bits = x => { let c = 0; while (x) { c += x & 1; x >>= 1; } return c; }, deck = (E, k) => { const o = {}; for (let m = 0; m < 2 ** E.length; m++) if (bits(m) === E.length - k) { const s = sizes(E, m); o[s] = (o[s] || 0) + 1; } return o; }, tidy = o => Object.entries(o).sort((a, b) => a[0] < b[0] ? -1 : 1);
+const [A, B] = [J(P.A), J(P.B)]; for (const E of [A, B, ...J(P.one)]) ok.equal(sizes(E, 2 ** E.length - 1), String(E.length + 1)); const a3 = deck(A, 3), b3 = deck(B, 3); ok.deepEqual([a3[P.KEY], b3[P.KEY]], [21, 20]); ok.deepEqual(J(P.three), [21, 20]); ok.deepEqual(J(P.ways), [84, 126]); ok.deepEqual(J(P.A4), tidy(deck(A, 4))); ok.deepEqual(J(P.B4), tidy(deck(B, 4))); ok.deepEqual(J(P.A4), J(P.B4)); ok.equal(sum(P.A4.map(x => x[1])), 126);
+ok.deepEqual(P.top.map(x => x[1]), Object.values(a3).sort((x, y) => y - x).slice(0, 7)); for (const [k, v] of P.top) ok.equal(a3[k], v);
+const deg = E => { const d = []; E.flat().forEach(v => { d[v] = (d[v] || 0) + 1; }); return d.sort().join(''); }; ok.notEqual(deg(P.one[0]), deg(P.one[1])); ok.deepEqual(J(P.ONE), J(P.one).map(E => tidy(deck(E, 1)))); ok.deepEqual(J(P.ONE)[0], [['1 + 6', 4], ['2 + 5', 1], ['3 + 4', 1]]); ok.deepEqual(J(P.ONE)[0], J(P.ONE)[1]);
+// Rooted trees r(n), then free trees t(n).
+const N = 22, r = [0, 1]; for (let n = 1; n < N; n++) { let s = 0; for (let k = 1; k <= n; k++) { let d = 0; for (let j = 1; j <= k; j++) if (k % j === 0) d += j * r[j]; s += d * r[n - k + 1]; } r[n + 1] = s / n; } const t = n => r[n] - (sum(Array.from({length: n - 1}, (_, i) => r[i + 1] * r[n - i - 1])) - (n % 2 ? 0 : r[n / 2])) / 2; for (const [n, v] of P.TREES) ok.equal(t(n), v); ok.equal(sum(Array.from({length: 19}, (_, i) => t(i + 4))), 9114282);
+const log = fs.readFileSync('simons-six/experiments/results/algtree.txt', 'utf8'); ok.equal((log.match(/ 0 duplicated/g) || []).length, 19);
+};
