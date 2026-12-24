@@ -51,6 +51,33 @@
   var SET_SHORT = { opac: 'OPAC', stanley: 'Stanley', other: 'Other', six: 'Simon’s Six' };
   function setName(p) { return SET_SHORT[p.set] || p.set; }
 
+  // ----- links that show only some of the problems, such as /problems/?status=unresolved -----
+  // The address keeps the choice, so the list stays narrowed while the reader goes through it.
+  const asked = new URLSearchParams(location.search);
+  const RESOLVED = ['solved', 'disproved'], UNRESOLVED = ['open', 'partial'];
+  const NARROW = {
+    set: { names: { six: 'Simon’s Six', opac: 'OPAC', stanley: 'Stanley', other: 'Other problems' }, test: (p, v) => p.set === v },
+    status: {
+      names: { resolved: 'Solved or disproved', unresolved: 'Open or partly solved', open: 'Open', partial: 'Partly solved', solved: 'Solved', disproved: 'Disproved', pending: 'Announced or proposed' },
+      test: (p, v) => p.status === v || v === 'resolved' && RESOLVED.includes(p.status) || v === 'unresolved' && UNRESOLVED.includes(p.status)
+    },
+    lean: {
+      names: { linked: 'With Lean material', full: 'Lean complete', conditional: 'Lean conditional', progress: 'Lean in progress', external: 'External Lean project', files: 'External Lean files', none: 'No Lean project' },
+      test: (p, v) => (p.leanSupplement ? 'files' : p.leanStatus) === v || v === 'linked' && (p.leanStatus !== 'none' || p.leanSupplement)
+    },
+    resource: {
+      names: { films: 'With short films', solution: 'With a solution film', partial: 'With a partial solution film', explained: 'With an explained paper', paper: 'With a research paper' },
+      test: (p, v) => v === 'films' ? Object.keys(p.videos).length : v === 'solution' || v === 'partial' ? p.videos[v] : p.slots.some(s => s.kind === v && s.href)
+    },
+    publication: { names: Object.fromEntries(P.map(p => [p.publication.label, p.publication.label])), test: (p, v) => p.publication.label === v },
+    date: { names: Object.fromEntries(P.map(p => [p.reviewed, 'Reviewed ' + pretty(p.reviewed)])), test: (p, v) => p.reviewed === v }
+  };
+  const narrowed = Object.keys(NARROW).filter(k => Object.hasOwn(NARROW[k].names, asked.get(k) || ''));
+  const kept = narrowed.length ? '?' + new URLSearchParams(narrowed.map(k => [k, asked.get(k)])) : '';
+  const wanted = p => narrowed.every(k => NARROW[k].test(p, asked.get(k)));
+  // The problems in the order of the list. The Problems tab opens the first one (library-nav.js has its address).
+  const LISTED = SETS.flatMap(c => P.filter(p => p.set === c[0]));
+
   // ----- sidebar -----
   var tree = document.getElementById('tree');
   var searchBox = document.getElementById('q');
@@ -65,7 +92,13 @@
     tree.textContent = '';
     var q = query.trim().toLowerCase();
     var shown = 0, closed = closedSets();
-    tree.appendChild(link('/problems/',{class:'navlink'},['All problems →']));
+    if (kept) {
+      const n = new Set(P.filter(wanted).map(p => p.crossListOf || p.id)).size;
+      tree.appendChild(el('div', { class: 'nav-kept' }, [
+        el('p', {}, [el('b', { text: narrowed.map(k => NARROW[k].names[asked.get(k)]).join(' · ') }), ' ' + n + (n === 1 ? ' problem' : ' problems')]),
+        link((current || LISTED[0]).page + '#list', {}, ['Show all ' + problemCount])
+      ]));
+    }
     if(narrow.matches){
       const close=el('button',{class:'navlink',type:'button',text:'Close index'});
       close.onclick=()=>{setSidebar(false);document.getElementById('index-toggle').focus()};
@@ -73,17 +106,17 @@
     }
     SETS.forEach(function (c) {
       var items = P.filter(function (p) {
-        return p.set === c[0] && (!q || contains(p,q));
+        return p.set === c[0] && wanted(p) && (!q || contains(p,q));
       });
       if (!items.length) return;
       shown += items.length;
       // A section starts open unless the reader closed it; it always opens while searching
       // or when it holds the problem on screen.
-      var open = !!q || (current && current.set === c[0]) || closed.indexOf(c[0]) < 0;
+      var open = !!q || !!kept || (current && current.set === c[0]) || closed.indexOf(c[0]) < 0;
       var listId = 'nav-' + c[0];
       var list = el('div', { class: 'items', id: listId, hidden: open ? null : '' });
       items.forEach(function (p) {
-        list.appendChild(link(p.page, { class: 'navlink', title:p.id+' · '+p.title+' · '+p.label, 'aria-current': current === p ? 'page' : null }, [
+        list.appendChild(link(p.page + kept, { class: 'navlink', title:p.id+' · '+p.title+' · '+p.label, 'aria-current': current === p ? 'page' : null }, [
           el('span', { class: 'dot s-' + p.status }), el('span', { class: 'mono', text: p.num }), el('span', { class: 't', text: p.title })
         ]));
       });
@@ -96,7 +129,7 @@
         var nowOpen = list.hidden;
         list.hidden = !nowOpen;
         head.setAttribute('aria-expanded', String(nowOpen));
-        if (!q) setClosed(c[0], !nowOpen);
+        if (!q && !kept) setClosed(c[0], !nowOpen);
       });
       tree.appendChild(el('section', { class: 'navsec set-' + c[0], 'aria-label': c[1] }, [head, list]));
     });
@@ -111,9 +144,7 @@
     if (e.key==='Escape' && currentProblem() && !nav.hidden) {setSidebar(false);document.getElementById('index-toggle').focus();return}
     if (e.key!=='/' || e.ctrlKey || e.altKey || e.metaKey || /input|textarea|select/i.test(e.target.tagName))return;
     e.preventDefault();
-    const search=document.getElementById('catalogue-search');
-    if(search)search.focus();
-    else if(currentProblem()){setSidebar(true);searchBox.focus()}
+    if(currentProblem()){setSidebar(true);searchBox.focus()}
     else location.href='/problems/?focus=1';
   });
   var main = document.getElementById('main');
@@ -315,7 +346,7 @@
   function renderProblem(p, tab) {
     var idx = P.indexOf(p);
     var same = P.filter(function (x) { return x.set === p.set; });
-    var base = p.page;
+    var base = p.page + location.search;
 
     var strip = el('div', { class: 'strip', role: 'list', 'aria-label': 'Problems in ' + setName(p) });
     same.forEach(function (x) {
@@ -348,7 +379,7 @@
     const film = window.films && window.films.section(p.id.toLowerCase());
     main.textContent = '';
     [
-      el('div', { class: 'crumbs' }, [link('/problems/', null, ['All problems']), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
+      el('div', { class: 'crumbs' }, [el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
       el('section', { class: 'hero' }, [
 
         el('h1', { text: p.title }),
@@ -389,77 +420,6 @@
     const norm = s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-–—’']/g,' ').toLowerCase();
     const field=norm([p.id,p.title,p.topic,p.history.posed_by,p.history.solved_by,...p.cite.solutions.map(s=>s.text)].join(' '));
     return norm(q).trim().split(/\s+/).every(word=>field.includes(word));
-  }
-  function catalogue(){
-    document.title='Problem catalogue · Combinatorics Library';
-    const params = new URLSearchParams(location.search);
-    const input=el('input',{type:'search',id:'catalogue-search',placeholder:'Title, ID, topic or name','aria-label':'Search problems',value:params.get('q')||'',autocomplete:'off'});
-    const result=el('div',{class:'results'}), count=el('div',{class:'result-count',role:'status'});
-    const reset=el('button',{type:'button',id:'reset-filters',text:'Clear filters'});
-    const fields={};
-    const filter=(key,title,items)=>{
-      const s=el('select',{id:'filter-'+key,'aria-label':title},items.map(([value,name])=>el('option',{value,text:name})));
-      if(items.some(([v])=>v===params.get(key)))s.value=params.get(key);
-      fields[key]=s;s.addEventListener('change',update);
-      return el('label',{},[el('span',{text:title}),s]);
-    };
-    const unique=values=>[...new Set(values)].sort().map(x=>[x,x]);
-    const filters=el('div',{class:'filters'},[
-      filter('set','Collection',[['','All collections'],['six','Simon’s Six'],['opac','OPAC'],['stanley','Stanley'],['other','Other problems']]),
-      filter('status','Mathematical status',[['','All statuses'],['resolved','Solved or disproved'],['unresolved','Open or partial'],['open','Open'],['partial','Partial'],['solved','Solved'],['disproved','Disproved'],['pending','Announced or proposed']]),
-      filter('lean','Lean coverage',[['','All coverage'],['linked','With Lean material'],['full','Complete'],['conditional','Conditional'],['progress','In progress'],['external','External project'],['files','External files'],['none','No project listed']]),
-      filter('publication','Publication record',[['','All records'],...unique(P.map(p=>p.publication.label))]),
-      filter('resource','Resource',[['','Any resource'],['films','Short films'],['solution','Solution film'],['partial','Partial solution film'],['explained','Explained paper'],['paper','Research paper']])
-    ]);
-    const sort=filter('sort','Order',[['','Collection order'],['recent','Recent reviews'],['oldest','Earliest questions'],['title','Title A–Z']]);
-    const date=el('button',{class:'date-filter',type:'button',hidden:''});
-    const controls=el('section',{class:'catalogue-tools','aria-label':'Filter problems'},[input,filters,el('div',{class:'filter-bottom'},[count,date,reset,sort])]);
-    const page=el('section',{class:'home'},[el('h1',{text:'Problem catalogue'}),controls,result]);
-    main.replaceChildren(page,siteFooter());
-    function update(){
-      for (const key of ['q',...Object.keys(fields)]){
-        const v=key==='q'?input.value:fields[key].value;
-        if(v)params.set(key,v);else params.delete(key);
-      }
-      const d=params.get('date');
-      date.hidden=!d;
-      if(d)date.textContent=pretty(d)+' ×';
-      const list=P.filter(p=>{
-        const status=fields.status.value, lean=fields.lean.value, resource=fields.resource.value;
-        return (!d || p.reviewed===d) && (!input.value || contains(p,input.value)) &&
-          (!fields.set.value || p.set===fields.set.value) &&
-          (!status || p.status===status || status==='resolved' && ['solved','disproved'].includes(p.status) || status==='unresolved' && ['open','partial'].includes(p.status)) &&
-          (!lean || (p.leanSupplement?'files':p.leanStatus)===lean || lean==='linked' && (p.leanStatus!=='none'||p.leanSupplement)) &&
-          (!fields.publication.value || fields.publication.value===p.publication.label) &&
-          (!resource || resource==='films' && Object.keys(p.videos).length || resource==='solution' && p.videos.solution || resource==='partial' && p.videos.partial || p.slots.some(s=>s.kind===resource && s.href));
-      });
-      if(fields.sort.value==='recent')list.sort((a,b)=>b.reviewed.localeCompare(a.reviewed));
-      if(fields.sort.value==='oldest')list.sort((a,b)=>a.history.posed_year-b.history.posed_year);
-      if(fields.sort.value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'en'));
-      const distinct=new Set(list.map(p=>p.crossListOf||p.id)).size;
-      count.textContent=distinct+' of '+problemCount+' problems'+(distinct<list.length?' · one cross-listing':'');
-      result.replaceChildren();
-      let key='';
-      for(const p of list){
-        const group=fields.sort.value==='recent'?pretty(p.reviewed):!fields.sort.value?setName(p):'';
-        if(group!==key){key=group;result.append(el('h2',{class:'set',text:key}));}
-        const h=p.history;
-        const desc=(p.crossListOf?'Also '+p.crossListOf+' · ':'')+(h.origin_label?h.origin_label+' · ':'Posed by ')+h.posed_by+' ('+h.posed_year+')'+(h.solved_by?' · '+(SOLVED_LABEL[p.status]||p.label+' by')+' '+h.solved_by+' ('+h.solved_year+')':'')+(h.checked?'':' · Historical details unconfirmed');
-        result.append(link(p.page,{class:'prow'},[
-          el('span',{class:'mono id',text:p.id}),
-          el('span',{class:'main'},[el('b',{text:p.title}),el('span',{class:'sub',text:desc}),el('span',{class:'coverage',text:'Lean · '+p.leanLabel+'    /    '+p.publication.label})]),
-          el('span',{class:'st'},[el('span',{class:'dot s-'+p.status}),el('span',{class:'t-'+p.status,text:p.label})])
-        ]));
-      }
-      if(!list.length) result.append(el('p',{class:'empty',text:'No matching problems. Change your search or clear the filters.'}));
-      const url='/problems/'+(params.size?'?'+params:'');
-      if(location.pathname+location.search!==url)history.replaceState(null,'',url);
-    }
-    date.onclick=()=>{params.delete('date');update()};
-    reset.onclick=()=>{input.value='';params.delete('date');Object.values(fields).forEach(f=>f.value='');update();input.focus()};
-    input.addEventListener('input',update);
-    if(params.has('focus')){input.focus();params.delete('focus')}
-    update();
   }
   function scopeBlock(p) {
     const l=p.leanStatus, pub=p.publication;
@@ -505,6 +465,7 @@
   function setSidebar(open) {
     const toggle=document.getElementById('index-toggle');
     nav.hidden=!open;
+    if(!open && history.state?.list)history.replaceState(null,'');
     if(!toggle)return;
     toggle.setAttribute('aria-expanded',String(open));
     toggle.textContent=open?'Hide index':'Show index';
@@ -518,21 +479,37 @@
       if(!narrow.matches){hiddenIndex=nav.hidden;try{localStorage.setItem('indexHidden',hiddenIndex?'1':'0')}catch(e){}}
       if(narrow.matches && !nav.hidden){searchBox.focus();nav.scrollIntoView({block:'start'})}
     };
-    setSidebar(!narrow.matches && !hiddenIndex);
+    // The Problems tab always shows the list, also on a phone and also after the reader has hidden it.
+    const list=!!history.state?.list;
+    if(list && hiddenIndex){hiddenIndex=false;try{localStorage.setItem('indexHidden','0')}catch(e){}}
+    setSidebar(list || !narrow.matches && !hiddenIndex);
     const a=tree.querySelector('[aria-current="page"]');
-    if(a&&!nav.hidden){const node=nav.querySelector('.nav-inner');node.scrollTop=Math.max(0,a.getBoundingClientRect().top-node.getBoundingClientRect().top-node.clientHeight/2)}
+    if(a&&!nav.hidden){const node=nav.querySelector('.nav-inner');const down=a.getBoundingClientRect().bottom-node.getBoundingClientRect().top;node.scrollTop=down<node.clientHeight?0:down-node.clientHeight/2}
   }
-  narrow.addEventListener('change',()=>{if(currentProblem()){renderTree(currentProblem());setSidebar(!narrow.matches&&!hiddenIndex)}});
+  narrow.addEventListener('change',()=>{if(currentProblem()){renderTree(currentProblem());setSidebar(!!history.state?.list||!narrow.matches&&!hiddenIndex)}});
+  // /problems/ has no page of its own. It opens the first problem beside the list, or the first of those asked for.
+  function openList() {
+    if(asked.get('sort')==='recent' && !kept){location.replace('/updates/');return;}
+    const q=(asked.get('q')||'').trim().toLowerCase();
+    const p=LISTED.find(p=>wanted(p) && (!q || contains(p,q))) || LISTED[0];
+    const extra=new URLSearchParams(kept);
+    if(q)extra.set('q',q);
+    if(asked.has('focus'))extra.set('focus','1');
+    location.replace(p.page+(extra.size?'?'+extra:'')+'#list');
+  }
   function route() {
     const legacy=location.hash.slice(1).toLowerCase().split('/');
     if(Object.hasOwn(byId,legacy[0])) {location.replace(byId[legacy[0]].page+(legacy[1]==='cite'?'#cite':''));return;}
-    if(legacy[0]==='problems'){location.replace('/problems/');return;}
+    if(legacy[0]==='problems'){location.replace(LISTED[0].page+'#list');return;}
     if(legacy[0]==='main' && !main.querySelector('.static-record')){main.focus();return;}
     if(window.leaveWelcome)window.leaveWelcome();
     const p=currentProblem();
     let section='problems';
     if(p){
       const tab=legacy[0]==='cite'?'cite':'research';
+      const list=legacy[0]==='list';
+      // The address loses #list, so that the tab works again on this page. The history entry remembers the open list.
+      if(list){history.replaceState({list:true},'',location.pathname+location.search);scrollTo(0,0)}
       renderProblem(p,tab);
       renderTree(p);sidebar();
       const box=main.querySelector('.problem-box:not(.film-box)');
@@ -546,7 +523,7 @@
         main.querySelector('.tabs').scrollIntoView({block:'start'});
         main.querySelector('.tab[aria-current]').focus({preventScroll:true});
       }
-    }else if(document.body.dataset.view==='problems'){catalogue()}
+    }else if(document.body.dataset.view==='problems'){openList();return}
     else{
       section=/^#(guide|w-)/.test(location.hash)?'guide':'home';
       window.renderWelcome(main,siteFooter());
@@ -556,5 +533,7 @@
   }
   document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};
   window.addEventListener('hashchange',route);
+  if(asked.get('q') && currentProblem())searchBox.value=query=asked.get('q');
   route();
+  if(asked.has('focus') && currentProblem())searchBox.focus();
 })();

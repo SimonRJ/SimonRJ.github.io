@@ -7,6 +7,9 @@ window.libraryProblemId = query => {
   return collection + '-' + String(+match[2]).padStart(collection === 'opac' ? 3 : 2, '0');
 };
 
+// The first problem in the list, with the list open. check_library.py compares it with the list.
+window.firstProblem = '/problems/ss-01.html#list';
+
 (() => {
   const bar = document.getElementById('library-header');
   if (!bar) return;
@@ -14,7 +17,7 @@ window.libraryProblemId = query => {
     <a class="wordmark" href="/"><img src="/assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a>
     <nav id="library-menu" aria-label="Library">
       <a href="/" data-section="home">Overview</a>
-      <a href="/problems/" data-section="problems">Problems</a>
+      <a href="${window.firstProblem}" data-section="problems">Problems</a>
       <a href="/lean/" data-section="lean">Lean projects</a>
       <a href="/publications/" data-section="publications">Publications</a>
       <a href="/simons-six/" data-section="six">Simon’s Six</a>

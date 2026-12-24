@@ -43,7 +43,7 @@ def save(url,title,summary,main,lab=False):
 </head><body data-view="six"><a class="skip" href="#main">Skip to content</a>
 <header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="/assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="{home}">Simon’s Six</a></div></header>
 <main id="main" tabindex="-1">{main}</main>
-<footer>{link(home,'Simon’s Six')}{link(review,'Literature review')}{link('/simon-watts/','Simon Watts')}{link('/problems/','Problem catalogue')}</footer>
+<footer>{link(home,'Simon’s Six')}{link(review,'Literature review')}{link('/simon-watts/','Simon Watts')}{link('/problems/','All problems')}</footer>
 </body></html>''')
 # Citations. The commit holds the statements as posted, so later edits cannot change what was cited.
 FIXED='https://github.com/SimonRJ/SimonRJ.github.io/blob/8251596a8919c7560f7caa7a9df137c5369c5242/simons-six/'

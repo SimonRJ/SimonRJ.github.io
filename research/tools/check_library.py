@@ -224,7 +224,8 @@ def static_checks(problems, projects, six):
     check(len(urls) == len(set(urls)), "Duplicate sitemap entries")
     titles = set()
     for path in ["/", "/problems/", "/lean/", *paths]:
-        check(ORIGIN + path in urls, f"{path}: missing sitemap entry")
+        # /problems/ only leads on to the first problem, so it stays out of the sitemap.
+        check((ORIGIN + path in urls) == (path != "/problems/"), f"{path}: missing or needless sitemap entry")
         html = ROOT / path.lstrip("/")
         if path.endswith("/"):
             html /= "index.html"
@@ -240,7 +241,11 @@ def static_checks(problems, projects, six):
             if PROBLEM.fullmatch(link):
                 check(link in paths, f"{path}: unregistered link {link}")
         if path == "/problems/":
-            check(paths.keys() <= doc.links, f"Static catalogue missing {len(paths.keys() - doc.links)} links")
+            check(paths.keys() <= doc.links, f"Static list missing {len(paths.keys() - doc.links)} links")
+            tab = f"{next(iter(paths))}#list"
+            check(f"window.firstProblem = '{tab}';" in (ROOT / "assets/library-nav.js").read_text(encoding="utf-8"),
+                  f"library-nav.js: the Problems tab should open {tab}")
+            check(f'location.replace("{tab}")' in html.read_text(encoding="utf-8"), f"/problems/ should lead to {tab}")
         if path in paths:
             pid = paths[path]
             check(pid.lower() in doc.title.lower(), f"{path}: title lacks identifier")
@@ -256,7 +261,7 @@ def check_six(six):
     for pid, p in six.items():
         for page in (ROOT / p["page"].strip("/"), ROOT / p["original"].strip("/") / "index.html"):
             check(page.is_file() and pid in page.read_text(encoding="utf-8"), f"{pid}: page missing")
-        check(p["page"] in listing.links, f"Static catalogue missing {pid}")
+        check(p["page"] in listing.links, f"Static list missing {pid}")
         check(p["status"] == "open" and not {"partial", "solution"} & p["videos"].keys(), f"{pid}: should be open, with no solution film")
 
 
@@ -338,40 +343,46 @@ def browser_checks(problems, everything, executable):
                 page.on("pageerror", lambda e: errors.append(f"{page.url}: {e}"))
                 page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base + "/")
                            and r.request.resource_type != "media" else r.abort())
-                for path in ["/", "/lean/", "/problems/", *[f"/problems/{pid.lower()}.html" for pid in problems]]:
+                for path in ["/", "/lean/", *[f"/problems/{pid.lower()}.html" for pid in problems]]:
                     response = page.goto(base + path)
                     check(response and response.ok, f"{path}: load failure")
                     page.evaluate("() => document.fonts.ready.then(() => true)")
                     extra = page.evaluate("document.documentElement.scrollWidth - innerWidth")
                     check(extra <= 1, f"{path} at {width}px: horizontal overflow of {extra}px")
-                    if path == "/problems/":
-                        test_filters(page, everything)
                     if PROBLEM.fullmatch(path):
                         check(page.locator(".slot .k").all_text_contents()==["Lean project","Research source","Explained paper"], f"{path}: inconsistent research tiles")
                         check(not page.locator(".slot.off a").count(), f"{path}: unavailable tile is clickable")
                         check(page.locator(".problem-box .stmt").count(), f"{path}: statement missing")
                         check(page.locator(".problem-box .katex").count(), f"{path}: formulae not typeset")
                         check(not page.locator(".katex-error").count(), f"{path}: KaTeX error")
+                test_list(page, everything, base)
                 page.close()
         finally:
             browser.close()
             server.shutdown()
 
 
-def test_filters(page, problems):
-    rows = page.locator(".prow:visible")
-    reset = page.locator("#reset-filters")
-    check(rows.count() == len(problems), "Catalogue missing rows")
+def test_list(page, problems, base):
+    """The Problems tab and the old catalogue address open the first problem beside the list, on a phone too."""
+    first = next(iter(problems.values()))
+    rows = page.locator("#tree .items .navlink")
+    def opens(address, chosen):
+        page.goto("about:blank")
+        page.goto(base + address)
+        page.locator("#nav").wait_for(state="visible")
+        check(page.url.split("?")[0] == base + chosen[0]["page"], f"{address}: opened {page.url}")
+        check(page.locator(".hero h1").inner_text() == chosen[0]["title"], f"{address}: wrong problem on screen")
+        check(rows.count() == len(chosen), f"{address}: {rows.count()} of {len(chosen)} problems listed")
+    everything = list(problems.values())
+    opens("/problems/", everything)
+    opens(first["page"] + "#list", everything)
     for pid in problems:
         for query in (pid, pid.lower().replace("-", " ")):
-            page.locator("#catalogue-search").fill(query)
-            check(rows.count() == 1 and pid in rows.first.inner_text(), f"Identifier search failed for {query}")
-    reset.click()
-    for selector, key, value in (("#filter-status", "status", "open"), ("#filter-lean", "leanStatus", "full")):
-        page.locator(selector).select_option(value)
-        check(rows.count() == sum(p[key] == value for p in problems.values()), f"Incorrect count for {selector}")
-        reset.click()
-    check(rows.count() == len(problems), "Reset did not restore all rows")
+            page.locator("#q").fill(query)
+            check(rows.count() == 1 and rows.first.get_attribute("href") == problems[pid]["page"], f"Identifier search failed for {query}")
+    opens("/problems/?status=unresolved", [p for p in everything if p["status"] in ("open", "partial")])
+    opens("/problems/?status=resolved", [p for p in everything if p["status"] in ("solved", "disproved")])
+    opens("/problems/?set=stanley", [p for p in everything if p["set"] == "stanley"])
 
 
 if __name__ == "__main__":

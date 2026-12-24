@@ -1,6 +1,6 @@
 # Combinatorics Library · OPAC and Stanley problems
 
-[Overview](https://simonrj.github.io/) · [Catalogue](https://simonrj.github.io/problems/) · [Lean projects](https://simonrj.github.io/lean/) · [Guide](https://simonrj.github.io/#guide)
+[Overview](https://simonrj.github.io/) · [Problems](https://simonrj.github.io/problems/) · [Lean projects](https://simonrj.github.io/lean/) · [Guide](https://simonrj.github.io/#guide)
 
 GitHub Pages serves the root of main. The generated HTML and JavaScript are committed alongside their sources. To test the media locally, serve the repository over HTTP. The site uses local fonts and media.
 

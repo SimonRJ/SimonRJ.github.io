@@ -45,13 +45,13 @@
           el('a',{href:'/problems/?status=unresolved',text:'open problem'}),' and see if you and your AI can solve it.'
         ]),
         el('div',{class:'actions'},[
-          el('a',{class:'action',href:'/problems/',html:'Browse problems <span aria-hidden="true">→</span>'}),
+          el('a',{class:'action',href:window.firstProblem,html:'Browse problems <span aria-hidden="true">→</span>'}),
           el('a',{class:'action outline',href:'/lean/',text:'Explore Lean projects'})
         ])
       ])
     ]);
     const stats=el('div',{class:'library-stats'},[
-      [uniqueProblems.length,'Problems','/problems/'],[solved,'Solved or disproved','/problems/?status=resolved'],
+      [uniqueProblems.length,'Problems',window.firstProblem],[solved,'Solved or disproved','/problems/?status=resolved'],
       [projects.length,'Lean projects','/lean/'],[videos,'Short films','/problems/?resource=films'],
       [explained,'Explained papers','/problems/?resource=explained']
     ].map(([number,label,href])=>el('a',{href},[el('strong',{text:String(number)}),el('span',{text:label})])));
@@ -68,7 +68,7 @@
       el('span',{class:'collection-n',text:P.filter(p=>p.set==='six').length+' problems'}),el('span',{'aria-hidden':'true',class:'arr',text:'→'})
     ]));
     const recent=el('section',{class:'recent'},[
-      el('div',{class:'sec-top'},[el('h2',{text:'Recent reviews'}),el('a',{href:'/problems/?sort=recent',text:'View all →'})])
+      el('div',{class:'sec-top'},[el('h2',{text:'Recent reviews'}),el('a',{href:'/updates/',text:'View all →'})])
     ]);
     const dates=[...new Set(P.map(p=>p.reviewed))].sort().reverse();
     for(const date of dates.slice(0,3)){
@@ -132,7 +132,7 @@
         ex ? el('a', { href: '#' + ex.id.toLowerCase(), text: 'Try one: ' + ex.id + ', ' + ex.title + ' →' }) : null
       ]));
     });
-    return wrap('sections', 'What is on the site', 'The problems come in three sections. Use the catalogue filters to narrow the list. Each square below represents one problem.', [g, legend()]);
+    return wrap('sections', 'What is on the site', 'The problems come in three sections. Use the search above the list to find one. Each square below represents one problem.', [g, legend()]);
   }
   function legend() {
     var items = [['solved', 'Solved'], ['disproved', 'Disproved (shown false)'], ['partial', 'Partly solved'], ['pending', 'Announced or proposed answer'], ['open', 'Still open']];
@@ -156,7 +156,7 @@
   function mock() {
     var d = el('div', { class: 'wm', 'aria-hidden': 'true' });
     d.innerHTML = '' +
-      '<div class="wm-crumbs">All problems / Stanley / Graphs / Stanley-22</div>' +
+      '<div class="wm-crumbs">Stanley / Graphs / Stanley-22</div>' +
       '<div class="wm-badges" data-spot="badges"><span class="wm-badge"><i class="dot s-disproved"></i>Disproved</span><span class="wm-badge dark">Lean · Complete</span></div>' +
       '<div class="wm-title">Are claw-free graphs Schur-positive?</div>' +
       '<div class="wm-history" data-spot="history"><div><small>FIRST POSED</small><b>…</b></div><div class="wm-gap"><b>yrs</b><small>to answer</small></div><div><small>DISPROVED BY</small><b class="t-disproved">…</b></div></div>' +
@@ -178,7 +178,7 @@
       m.querySelector('.wm-history div:last-child b').textContent = h.solved_by || '…';
       m.querySelector('.wm-gap b').textContent = (h.solved_year - h.posed_year) + ' yrs';
       m.querySelector('.wm-title').textContent = p.title;
-      m.querySelector('.wm-crumbs').textContent = 'All problems / Stanley / ' + p.topic + ' / Stanley-22';
+      m.querySelector('.wm-crumbs').textContent = 'Stanley / ' + p.topic + ' / Stanley-22';
     }
     var cap = el('div', { class: 'wt-cap', 'aria-live': 'polite' }, [el('b'), el('p')]);
     var nums = el('div', { class: 'wt-nums', role: 'tablist', 'aria-label': 'Parts of a problem page' });
@@ -402,7 +402,7 @@
       start('#stanley-22', 'A surprise answer', 'Stanley-22: a 12-vertex graph that answers a ' + yrs + ' with a surprise, and a Lean proof you can watch.'),
       start('#opac-006', 'A game with chips', 'OPAC-006: fire chips on a number line and they always end up sorted.'),
       start('#other-01', 'Folding paper', 'Other-01: how many flips can it take to turn one Miura-ori fold into another?'),
-      start('#problems', 'Everything', 'The full list of all ' + uniqueProblems.length + ' problems.')
+      start(window.firstProblem, 'Everything', 'The full list of all ' + uniqueProblems.length + ' problems.')
     ])]);
   }
   function start(href, t, d) { return el('a', { class: 'w-start', href: href }, [el('b', { text: t }), el('span', { text: d })]); }

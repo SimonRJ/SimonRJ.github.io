@@ -88,7 +88,7 @@ def build(problems):
         return '/assets/'+name+'?v='+digest
     styles = '\n'.join(f'<link rel="stylesheet" href="{ref(n)}">' for n in assets if n.endswith('.css'))
     scripts = '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in assets if n.endswith('.js'))
-    paths = ['/', '/problems/', '/lean/', '/rights/', '/privacy/']
+    paths = ['/', '/lean/', '/rights/', '/privacy/']
     def write(path, view, title, desc, body, schema=None, tags='', card='library'):
         if view=='detail':
             card=Path(path).stem
@@ -166,9 +166,14 @@ def build(problems):
     total = sum(not p.get('crossListOf') for p in problems)
     write('/','home','OPAC, Stanley and other problems · '+NAME,desc,
           '<h1>Combinatorics Library</h1><p>'+desc+'</p><p>'+link('/problems/',f'Browse all {total} problems')+'</p><h2>Simon’s Six, OPAC, Stanley and other problems</h2><ul>'+listing+'</ul>')
-    write('/problems/','problems','Problem catalogue · '+NAME,
-          'Search Simon’s Six, OPAC, Stanley and other combinatorics problems by topic, contributor, mathematical status, publication and Lean coverage.',
-          '<h1>Problem catalogue</h1><ul>'+listing+'</ul>')
+    # This address only leads on: to the first problem beside the list, or to the first one that the link asks for
+    # (workspace.js, openList). Readers without JavaScript see the plain list. It is not in the sitemap.
+    go = ('<script>if(!location.search&&location.hash.length<2)location.replace("'+problems[0]['page']+'#list");'
+          'else{document.documentElement.style.visibility="hidden";'
+          'setTimeout(function(){document.documentElement.style.visibility=""},4000)}</script>\n')
+    write('/problems/','problems','All problems · '+NAME,
+          'Simon’s Six, OPAC, Stanley and other combinatorics problems, with the status of each one.',
+          '<h1>All problems</h1><ul>'+listing+'</ul>',tags=go)
     for p in problems:
         paths.append(p['page'])
         write(p['page'],'detail',p['id']+' · '+p['title']+' · '+NAME,
