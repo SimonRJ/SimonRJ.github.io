@@ -751,7 +751,19 @@ window.PROBLEMS = [
 "caveat": "A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification."
 }
 },
-"videos": {},
+"videos": {
+"problem": {
+"long": {
+"id": "ss-05-problem",
+"src": "/assets/long/ss-05-problem.js?v=2f6d41eea438",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
+}
+},
 "cite": {
 "original": {
 "text": "S. Watts, “Giant components in Latin squares,” Problem SS-05 in Simon’s Six: Six conjectures in combinatorics, Combinatorics Library, 21 December 2026. https://simonrj.github.io/simons-six/latin-squares/",
@@ -890,7 +902,19 @@ window.PROBLEMS = [
 "caveat": "A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification."
 }
 },
-"videos": {},
+"videos": {
+"problem": {
+"long": {
+"id": "ss-06-problem",
+"src": "/assets/long/ss-06-problem.js?v=1633ed1c355f",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
+}
+},
 "cite": {
 "original": {
 "text": "S. Watts, “Local statistics of nonattacking queens,” Problem SS-06 in Simon’s Six: Six conjectures in combinatorics, Combinatorics Library, 21 December 2026. https://simonrj.github.io/simons-six/queens/",
