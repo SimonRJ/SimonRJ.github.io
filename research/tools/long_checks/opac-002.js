@@ -17,4 +17,7 @@ for (const [m, v] of Object.entries(S.START)) ok.equal(S.START[-4 - m], v);
 // The rebuilt problem film: six teams of five real partitions, one rank up each step, and all six piles that are cut.
 ok.equal(P.TEAMS.length, 6); const T = J(P.TEAMS), key = l => l.join(), rk = l => { const r = l[0] - l.length; return Math.abs(r) === 8 ? r / 8 * 7 : r; }; ok.equal(new Set(T.flat().map(key)).size, 30); ok.ok(T.flat().every(l => sum(l) === 9)); ok.ok(T.every(t => t.length === 5 && t.every((l, i) => rk(l) === rk(t[0]) + i)));
 for (const [n, m, t, r] of P.SEVERAL) { same(t, fix(n)); const c = divide(fix(n), m, n); ok.ok(Object.values(c).every(v => v > 0)); ok.equal(sum(Object.values(c)), r); ok.equal(r * m, parts(n).length); }
+// The rebuilt solution film: the dents from size 14 to 45, and the loudness round the circle, from the series itself.
+for (const [n, d] of J(S.DENTS)) { const t = N(n); ok.deepEqual(d, Array.from({length: n - 2}, (_, m) => m).filter(m => (t[m] || 0) < (t[m + 1] || 0))); if (n > 38) ok.equal(d.length, 0); } ok.equal(S.DENTS.length, 32); ok.equal(J(S.DENTS).filter(v => v[1].length).at(-1)[0], 38);
+const pp = [1, ...Array(400).fill(0)]; for (let k = 1; k <= 400; k++) for (let i = k; i <= 400; i++) pp[i] += pp[i - k]; [0, 180, 120].forEach((deg, i) => { let re = 0, im = 0; pp.forEach((v, n) => { const a = n * deg * Math.PI / 180, r = v * .8 ** n; re += r * Math.cos(a); im += r * Math.sin(a); }); ok.ok(Math.abs(Math.log(Math.hypot(re, im)) - S.ROUND[i]) < .01); });
 };
