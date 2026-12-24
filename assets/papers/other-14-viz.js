@@ -1,6 +1,7 @@
 // Pictures and activities beside the published Other-14 paper. All are additions by this library.
 (()=>{
 'use strict';
+const raise=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
 const {scene,steps,widget,lesson}=W,PI=Math.PI,phi=(Math.sqrt(5)-1)/2;
 const H=x=>x<=0||x>=1?0:-x*Math.log(x)-(1-x)*Math.log(1-x),G=x=>phi*H(x*x)-x*H(x);
 const name=s=>s?[0,1,2].filter(i=>s>>i&1).map(i=>'abc'[i]).join(''):'∅';
@@ -42,7 +43,7 @@ steps('zeros','Counting zeros down the ladder',['If G had an extra zero, it woul
 },166);
 const lb=(n,k)=>{let s=0;for(let i=1;i<=k;i++)s+=Math.log10((n-k+i)/i);return s};
 widget('sizes','Sets of each size',t=>{
- const c=t.canvas(160);let n=40,out;const go=()=>{const g=c.clear(),k=Math.round(n*(1-phi)),M=lb(n,Math.floor(n/2));g.line(24,132,300,132,'ink',1.4);for(let j=0;j<=n;j++){const w=276/(n+1),h=112*lb(n,j)/M;g.rect(24+j*w,132-h,Math.max(1.5,w-1),h,j===k?'gold':j===n-k?'purple':'mint','none')}g.text(24+276*(k+.5)/(n+1),148,k,'gold',13);g.text(24+276*(n-k+.5)/(n+1),148,n-k,'purple',13);const v=lb(n,k),e=Math.floor(v);out('Out of '+n+' elements: about '+(10**(v-e)).toFixed(2)+' × 10^'+e+' sets of size '+k+', and exactly as many of size '+(n-k)+'. (The bars show the number of digits.)')};
+ const c=t.canvas(160);let n=40,out;const go=()=>{const g=c.clear(),k=Math.round(n*(1-phi)),M=lb(n,Math.floor(n/2));g.line(24,132,300,132,'ink',1.4);for(let j=0;j<=n;j++){const w=276/(n+1),h=112*lb(n,j)/M;g.rect(24+j*w,132-h,Math.max(1.5,w-1),h,j===k?'gold':j===n-k?'purple':'mint','none')}g.text(24+276*(k+.5)/(n+1),148,k,'gold',13);g.text(24+276*(n-k+.5)/(n+1),148,n-k,'purple',13);const v=lb(n,k),e=Math.floor(v);out('Out of '+n+' elements: about '+(10**(v-e)).toFixed(2)+' × 10'+raise(e)+' sets of size '+k+', and exactly as many of size '+(n-k)+'. (The bars show the number of digits.)')};
  t.slider('Elements',8,90,40,v=>{n=v;go()});out=t.say();go();
 });
 widget('threshold','Which averages pass the test?',t=>{

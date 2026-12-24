@@ -1,5 +1,5 @@
 """Publication records, topic links and RSS from the curated register."""
-import json,re,paper_pages
+import json,re,paper_pages,titles
 from html import escape as e
 from urllib.parse import urljoin
 from datetime import datetime,timezone
@@ -9,7 +9,7 @@ from collections import defaultdict
 PDF="/publications/opac-038.pdf"
 ABSTRACT="""For every sufficiently large n, an irreducible character of Sₙ is negative on at least 55.9% of its conjugacy classes. This disproves Hopkins's OPAC-038. We construct rows of length asymptotic to (4/5)n¹ᐟ⁴ for which the fraction of zeros tends to zero and the fraction of negatives tends to 1−exp(−16π/(25√6)) = 0.55993458…. The same limit holds after zero entries are removed. Lean 4 verifies these statements, the comparison with sign for Miller's statistic and a strict parity imbalance. A separate argument for a family of rows depending on 0 < γ < 1 would raise the lower bound for the lower limits of both maxima to 1−1/e. That improvement depends on the full comparison in Proposition 2."""
 def anchor(url,text):
-    return f'<a href="{e(urljoin("/",url))}">{e(text)}</a>'
+    return f'<a href="{e(urljoin("/",url))}">{titles.html(text)}</a>'
 
 def fields(bib):
     return {k:v.replace(r'\"a','ä').replace(r"\'e",'é').replace(r"\'o",'ó').translate(str.maketrans('','','{}$')).replace('--','–')
@@ -94,7 +94,7 @@ def build(root,base,problems,write,paths):
         stamp=format_datetime(datetime.fromisoformat(date).replace(tzinfo=timezone.utc),usegmt=True)
         label=p['id']+' · '+p['label']+' · '+p['title']
         url=base+p['page']
-        items.append(f'<item><title>{e(label)}</title><link>{url}</link><guid isPermaLink="false">{slug}-{date}</guid><pubDate>{stamp}</pubDate><description>{e(p["explain"])}</description></item>')
+        items.append(f'<item><title>{e(titles.text(label))}</title><link>{url}</link><guid isPermaLink="false">{slug}-{date}</guid><pubDate>{stamp}</pubDate><description>{e(p["explain"])}</description></item>')
         updates.append(f'<li><small>Reviewed {date}</small>'+anchor(p['page'],label)+'<span>'+e(p['explain'])+'</span></li>')
         quick=links[p['id']]
         if slug=='opac-038':quick.extend([anchor('/opac-038/lecture.html','Lecture'),anchor('/simon-watts/','Simon Watts')])

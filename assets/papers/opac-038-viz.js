@@ -21,7 +21,7 @@ H.seg = function (el, label, options, value, onpick) {
 /* a labelled range input; labelHtml may contain <b class="v"></b> which shows the value */
 H.slider = function (el, labelHtml, min, max, step, value, oninput, fmtv) {
  var lab = h('label', { 'class': 'slider' }, '<span>' + labelHtml + '</span>');
- var r = h('input', { type: 'range', min: String(min), max: String(max), step: String(step), value: String(value), 'aria-label': labelHtml.replace(/<[^>]+>|\$/g, '') });
+ var r = h('input', { type: 'range', min: String(min), max: String(max), step: String(step), value: String(value), 'aria-label': window.plainMath(labelHtml) });
  lab.appendChild(r); el.appendChild(lab); H.math(lab);
  var out = lab.querySelector('.v');
  function show() { if (out) out.textContent = fmtv ? fmtv(+r.value) : r.value; }
@@ -1090,7 +1090,7 @@ VIZ['gamma'] = function (el) {
 VIZ['window'] = function (el) {
  var data = H.D.window || [], W = 340, HH = 220, xr = [1, 4.45], yr = [0.3, 0.6];
  var list = [10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 750, 1000].concat(data.filter(function (r) { return r[0] > 1000; }).map(function (r) { return r[0]; }));
- var svg = H.svgBox(el, W, HH, 'Exact share of columns with 1 to d_n ones, approaching theta'), F = H.frame(svg, W, HH - 10, xr, yr, 32);
+ var svg = H.svgBox(el, W, HH, 'Exact share of columns with 1 to dₙ ones, approaching θ'), F = H.frame(svg, W, HH - 10, xr, yr, 32);
  H.axes(svg, F, xr, yr, logTicks(1, 4.45), [[0.3, '0.3'], [0.4, '0.4'], [0.5, '0.5'], [0.6, '0.6']], 'n (log scale)', 'share');
  H.line(svg, F.X(1), F.Y(THETA), F.X(4.45), F.Y(THETA), 'band'); H.text(svg, F.X(1.05), F.Y(THETA) - 5, 'θ ≈ 0.5599', 'lab small acc', 'start');
  var live = [], sg = [];
@@ -1490,7 +1490,7 @@ VIZ['circles'] = function (el) {
 /* ---------- scales: the ladder of scales on a logarithmic ruler ---------- */
 VIZ['scales'] = function (el) {
  var L = 4, lgM = 12;
- var svg = H.svgBox(el, 340, 170, 'Logarithmic ruler with the depths d_l and widths tau_l');
+ var svg = H.svgBox(el, 340, 170, 'Logarithmic ruler with the depths d and widths τ of the blocks');
  var g = s('g', {}, svg);
  var sl = H.slider(el, '$M=10^{k}$ with $k=$ <b class="v"></b>', 3, 200, 1, lgM, function (v) { lgM = v; draw(); });
  var c = H.cap(el, '');
@@ -1682,7 +1682,7 @@ VIZ['centre'] = function (el) {
   return wrap((lo + hi) / 2);
  }
  H.seg(el, 'Spread of the top angles', [['narrow', 'Narrow: 90% in a short arc'], ['wide', 'Wide: spread out']], mode, function (v) { mode = v; make(); sl.value = String(v === 'narrow' ? 0.6 * b : 0); sl.show(); draw(); });
- var svg = H.svgBox(el, 340, 314, 'Points on a circle, the centre P_b and the clipped function psi');
+ var svg = H.svgBox(el, 340, 314, 'Points on a circle, the centre P and the clipped function ψ');
  var g = s('g', {}, svg), cx = 170, cy = 106, R = 70;
  var sl = H.slider(el, 'Move the highlighted point: offset <b class="v"></b> rad', -3.1, 3.1, 0.01, 0.6 * b, function (v) { th[sel] = wrap(c0 + v); draw(); }, function (v) { return H.fmt(v, 2); });
  var c = H.cap(el, '');
@@ -1744,7 +1744,7 @@ VIZ['centre'] = function (el) {
 /* ---------- chord: D(u) and the two profiles ---------- */
 VIZ['chord'] = function (el) {
  var u = 1.0, a = 0.3;
- var svg = H.svgBox(el, 340, 280, 'The chord from 1 to e^{iu} and the profiles U_a and V_a');
+ var svg = H.svgBox(el, 340, 280, 'The chord from 1 to a point on the circle and the profiles U and V');
  var g = s('g', {}, svg), cx = 72, cy = 78, R = 56;
  var su = H.slider(el, 'Angle $u=$ <b class="v"></b>', -3.14, 3.14, 0.01, u, function (v) { u = v; draw(); }, function (v) { return H.fmt(v, 2); });
  H.slider(el, 'Scale $a=$ <b class="v"></b>', 0.05, 1.5, 0.01, a, function (v) { a = v; draw(); }, function (v) { return H.fmt(v, 2); });
@@ -1886,7 +1886,7 @@ VIZ['exterior'] = function (el) {
    st.ref.setAttribute('y', st.Y(0)); st.ref.setAttribute('height', ((bot - st.Y(0)) * refOn).toFixed(1));
    var U = 8 * H.phase(t, 10, 13) + 8 * H.phase(t, 20, 23), on = H.phase(t, 9, 10);
    st.act.setAttribute('y', st.Y(U)); st.act.setAttribute('height', ((bot - st.Y(U)) * on).toFixed(1));
-   st.ut.textContent = on > 0.5 ? '|F| ≤ e^−' + Math.round(U) + ' |F°|' : '';
+   H.label(st.ut, on > 0.5 ? '|F| ≤ e^−' + Math.round(U) + ' |F°|' : '');
   }
  });
 };

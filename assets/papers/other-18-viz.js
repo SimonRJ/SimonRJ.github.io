@@ -1,6 +1,7 @@
 // Pictures for the Other-18 explanation.
 (()=>{
 'use strict';
+const raise=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
 const {scene,steps,widget,lesson}=W,PI=Math.PI,POLY={2:7,3:11,5:37,7:131};
 const seq=p=>{let x=1;const o=[];for(let i=0;i<2**p-1;i++){o.push(x>>(p-1)&1);x<<=1;if(x>>p&1)x^=POLY[p]}return o},C={};[2,3,5,7].forEach(p=>C[p]=seq(p));
 const colour=(P,n)=>P.reduce((s,p)=>s^C[p][n%C[p].length],0),size=P=>P.reduce((q,p)=>q*(2**p-1),1),hue=['gold','teal'];
@@ -13,7 +14,7 @@ scene('register','Three switches and one rule',14,(i,g)=>{
  let x=1,o=[];for(let j=0;j<i;j++){const b=x>>2&1;o.push(b);x<<=1;if(b)x^=11}const d=[x>>2&1,x>>1&1,x&1];
  d.forEach((b,j)=>{g.rect(70+j*62,40,46,46,b?'teal':'mist',j===0?'gold':'line',8);g.text(93+j*62,63,b,b?'white':'ink',22)});[1,0].forEach(j=>g.arrow(130+j*62,63,118+j*62,63,'muted',2));g.arrow(68,63,38,63,'gold',2.6);if(d[0])g.path('M93 38 C93 4 217 4 217 36','red',2.4,'none');if(d[0])g.path('M93 38 C93 14 155 14 155 36','red',2.4,'none');
  o.forEach((b,j)=>{g.rect(16+j*21,122,18,24,hue[b],'none',3);g.text(25+j*21,134,b,'white',12)});g.text(16,106,'colours','muted',11,'start');
- return 'State '+d.join('')+' = α^'+(i%7)+'. '+(i===7?'Back at the start: the pattern repeats after 7 steps.':i===14?'Twice around: the same seven colours again.':d[0]?'A 1 falls out next, so the rule adds 011.':'A 0 falls out next: only shift.');
+ return 'State '+d.join('')+' = α'+raise(i%7)+'. '+(i===7?'Back at the start: the pattern repeats after 7 steps.':i===14?'Twice around: the same seven colours again.':d[0]?'A 1 falls out next, so the rule adds 011.':'A 0 falls out next: only shift.');
 },158);
 steps('wall','Differences fill the space',['Four elements of a run, drawn as points in space. All have colour 1: they lie on the upper level, outside the wall.','Subtract neighbours. The three differences lie in the wall, drawn as a floor.','But the algebra says: the three differences point in independent directions.','Three independent directions cannot lie on a floor. So the run cannot have one colour.'],(i,g)=>{
  const P=[[92,46],[150,66],[206,38],[256,60]],o=[150,130];g.poly([[60,104],[250,104],[292,158],[20,158]],i===3?'rose':'mint',i===3?'red':'teal',1.8);g.text(40,168,'wall (first digit 0)','muted',11,'start');
@@ -30,7 +31,7 @@ widget('explore','Follow a run',t=>{
 });
 const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
 widget('split','Split k − 1 into primes',t=>{
- const c=t.canvas(120);let k=25,out;const go=()=>{const g=c.clear();let n=k-1;const L=[];while(n>1){let p=n;while(!isP(p))p--;L.push(p);n-=p}let x=12,f=1;const w=296/(k-1);L.forEach((p,j)=>{g.rect(x,34,p*w-2,42,['teal','purple','gold','blue','red'][j%5],'none',4);if(p*w>16)g.text(x+p*w/2-1,56,p,'white',14);x+=p*w;f*=1-2**-p});if(n)g.rect(x,34,w-2,42,'mist','none',3);g.text(12,96,'total '+(k-1),'muted',12,'start');out('k = '+k+': '+(k-1)+' = '+L.join(' + ')+(n?' + 1 (the 1 is not used)':'')+'. So w('+k+') is more than '+((k-1)/k*f/(n?4:2)).toFixed(3)+' · k · 2^k.')};
+ const c=t.canvas(120);let k=25,out;const go=()=>{const g=c.clear();let n=k-1;const L=[];while(n>1){let p=n;while(!isP(p))p--;L.push(p);n-=p}let x=12,f=1;const w=296/(k-1);L.forEach((p,j)=>{g.rect(x,34,p*w-2,42,['teal','purple','gold','blue','red'][j%5],'none',4);if(p*w>16)g.text(x+p*w/2-1,56,p,'white',14);x+=p*w;f*=1-2**-p});if(n)g.rect(x,34,w-2,42,'mist','none',3);g.text(12,96,'total '+(k-1),'muted',12,'start');out('k = '+k+': '+(k-1)+' = '+L.join(' + ')+(n?' + 1 (the 1 is not used)':'')+'. So w('+k+') is more than '+((k-1)/k*f/(n?4:2)).toFixed(3)+' · k · 2ᵏ.')};
  t.slider('k',3,120,25,v=>{k=v;go()});out=t.say();go();
 });
 lesson({scene:'register',frames:[0,3,5,7],title:'A pattern made by switches',question:'When does the rule add 011?',options:['When a 1 falls out on the left','At every step','When all switches are off'],correct:0,link:'Shifting multiplies by α. If a 1 falls out, α³ is replaced by α + 1, which is 011.',next:['wrap','mix','explore']});

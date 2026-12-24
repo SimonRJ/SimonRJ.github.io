@@ -117,8 +117,8 @@
       var listId = 'nav-' + c[0];
       var list = el('div', { class: 'items', id: listId, hidden: open ? null : '' });
       items.forEach(function (p) {
-        list.appendChild(link(view ? view.href(p) : p.page + kept, { class: 'navlink', title:p.id+' · '+p.title+' · '+(view ? view.note(p) : p.label), 'aria-current': current === p ? 'page' : null }, [
-          el('span', { class: 'dot ' + (view ? view.dot(p) : 's-' + p.status) }), el('span', { class: 'mono', text: p.num }), el('span', { class: 't', text: p.title })
+        list.appendChild(link(view ? view.href(p) : p.page + kept, { class: 'navlink', title:p.id+' · '+window.titleText(p.title)+' · '+(view ? view.note(p) : p.label), 'aria-current': current === p ? 'page' : null }, [
+          el('span', { class: 'dot ' + (view ? view.dot(p) : 's-' + p.status) }), el('span', { class: 'mono', text: p.num }), el('span', { class: 't', html: window.titleHtml(p.title) })
         ]));
       });
       var head = el('button', { type: 'button', class: 'sec-head', 'aria-expanded': String(open), 'aria-controls': listId }, [
@@ -177,7 +177,7 @@
   function sourceCard(p) {
     const s = p.slots.find(s => s.kind === 'paper' && s.href);
     const body = el('div', { class: 'body' }, [
-      el('span', { class: 'k', text: s?.name || 'Research source' }), el('h3', { text: s ? s.title : 'Not available yet' }),
+      el('span', { class: 'k', text: s?.name || 'Research source' }), el('h3', { html: s ? window.titleHtml(s.title) : 'Not available yet' }),
       el('p', { text: s ? s.meta : 'No solution or partial result is listed.' })
     ]);
     if (s?.also?.length) {
@@ -187,7 +187,7 @@
     }
     if (s) {
       const action = s.action || 'Open original paper';
-      body.append(link(s.href, { class: 'go', 'aria-label': action + ' · ' + s.title }, [action]));
+      body.append(link(s.href, { class: 'go', 'aria-label': action + ' · ' + window.titleText(s.title) }, [action]));
     }
     return el('article', { class: 'slot ' + (s ? 'on' : 'off'), 'aria-disabled': String(!s) }, [
       el('div', { class: 'art k-paper' }, [
@@ -358,7 +358,7 @@
 
     var strip = el('div', { class: 'strip', role: 'list', 'aria-label': 'Problems in ' + setName(p) });
     same.forEach(function (x) {
-      strip.appendChild(link(x.page, { class: 'dot s-' + x.status, role: 'listitem', 'aria-label': x.id + ' · ' + x.label, title: x.id + ' · ' + x.title, 'aria-current': x === p ? 'page' : null }));
+      strip.appendChild(link(x.page, { class: 'dot s-' + x.status, role: 'listitem', 'aria-label': x.id + ' · ' + x.label, title: x.id + ' · ' + window.titleText(x.title), 'aria-current': x === p ? 'page' : null }));
     });
     var tabs = el('nav', { class: 'tabs', 'aria-label': 'Sections' });
     TABS.forEach(function (t) {
@@ -385,7 +385,7 @@
       el('div', { class: 'crumbs' }, [el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
       el('section', { class: 'hero' }, [
 
-        el('h1', { text: p.title }),
+        el('h1', { html: window.titleHtml(p.title) }),
         scopeBlock(p),
         el('nav',{class:'record-links','aria-label':'Jump to'},[
           film && link(base+'#film',{},['Animation']),
@@ -421,7 +421,7 @@
     const id=window.libraryProblemId(q);
     if(id)return p.id.toLowerCase()===id;
     const norm = s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-–—’']/g,' ').toLowerCase();
-    const field=norm([p.id,p.title,p.topic,p.history.posed_by,p.history.solved_by,...p.cite.solutions.map(s=>s.text),view?view.text(p):''].join(' '));
+    const field=norm([p.id,p.title,window.titleText(p.title),p.topic,p.history.posed_by,p.history.solved_by,...p.cite.solutions.map(s=>s.text),view?view.text(p):''].join(' '));
     return norm(q).trim().split(/\s+/).every(word=>field.includes(word));
   }
   function scopeBlock(p) {

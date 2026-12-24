@@ -239,7 +239,7 @@ VIZ.timeline = function (el) {
  tx(svg, 150, 64, '//', 13, '#5f6670', 600);
  [[1995, '1995'], [1999, '1999'], [2025, '2025'], [2026.55, 'Jul 2026'], [2026.64, 'Aug']].forEach(function (t) { tx(svg, X(t[0]), 100, t[1], 10, '#5f6670', 500); });
  ev.forEach(function (e, i) {
-  var gg = g(svg); gg.setAttribute('tabindex', '0'); gg.setAttribute('role', 'button'); gg.setAttribute('aria-label', e[1].replace(/\$|\[\d\]/g, ''));
+  var gg = g(svg); gg.setAttribute('tabindex', '0'); gg.setAttribute('role', 'button'); gg.setAttribute('aria-label', window.plainMath(e[1]).replace(/ \[\d\]/g, ''));
   var cc = circ(gg, X(e[0]), 60 - (i >= 5 ? (i - 5) * 0 : 0), i >= 5 ? 7 : 6, i >= 5 ? ORANGE : ACCENT, '#fff', 1.5);
   gg.style.cursor = 'pointer';
   gg.onclick = gg.onfocus = gg.onmouseenter = function () { c.innerHTML = '<b>' + (e[0] > 2026 ? '2026' : e[0]) + '.</b> ' + e[1]; H.math(c); };

@@ -56,7 +56,7 @@
     return [
       el('div', { class: 'crumbs' }, [el('span', { text: 'Explained papers' }), slash(), el('span', { text: p.topic }), slash(), el('span', { class: 'mono', text: p.id })]),
       el('section', { class: 'hero' }, [
-        el('h1', { text: p.title }),
+        el('h1', { html: window.titleHtml(p.title) }),
         el('section', { class: 'evidence-line', 'aria-label': 'Status' }, [
           metric('Problem', p.label, 't-' + p.status), metric('Explained paper', 'None yet'), metric(p.history.origin_label || 'First posed', String(p.history.posed_year))])
       ]),

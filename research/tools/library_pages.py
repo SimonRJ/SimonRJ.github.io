@@ -3,7 +3,7 @@ from html import escape as esc
 from pathlib import Path
 from urllib.parse import urljoin
 from hashlib import sha256
-import json, discovery, paper_pages
+import json, discovery, paper_pages, titles
 from share_cards import cards
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,13 +18,13 @@ def ref(name):
 
 
 def link(path, text):
-    return '<a href="{}">{}</a>'.format(esc(urljoin('/', path)), esc(text))
+    return '<a href="{}">{}</a>'.format(esc(urljoin('/', path)), titles.html(text))
 
 
 def render_record(p):
     h = p['history']
     lean = next((s['href'] for s in p['slots'] if s['kind']=='lean' and s['href']), '')
-    out = [link('/problems/', 'All problems'), f'<h1>{esc(p["id"])} · {esc(p["title"])}</h1>',
+    out = [link('/problems/', 'All problems'), f'<h1>{esc(p["id"])} · {titles.html(p["title"])}</h1>',
            f'<p>{esc(p["label"])} · Lean 4 — {link(lean,p["leanLabel"]) if lean else esc(p["leanLabel"])} · {esc(p["publication"]["label"])}</p>',
            f'<p>{esc(h.get("origin_label") or "Posed by")} · {esc(h["posed_by"])} ({h["posed_year"]})</p>']
     if h['solved_by']:
@@ -106,6 +106,7 @@ def build(problems):
     scripts = '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in assets if n.endswith('.js'))
     paths = ['/', '/lean/', '/rights/', '/privacy/']
     def write(path, view, title, desc, body, schema=None, tags='', card='library'):
+        title=titles.text(title)
         if view=='detail':
             card=Path(path).stem
             if card=='opac-038':
@@ -207,13 +208,13 @@ def build(problems):
     write('/read/','papers','Explained Papers · '+NAME,
           'Read the papers behind the problems. Every passage and formula opens a plain explanation, with pictures and activities.',
           f'<h1>Explained Papers</h1><p>{len(explained)} of the {total} problems have a paper to read here with a plain explanation of every step.</p><ul>'+
-          ''.join('<li>'+esc(p['id'])+' · '+esc(p['title'])+' — '+' · '.join(link(href,title) for href,title in paper_pages.papers(p))+'</li>\n' for p in explained)+'</ul>',tags=go)
+          ''.join('<li>'+esc(p['id'])+' · '+titles.html(p['title'])+' — '+' · '.join(link(href,title) for href,title in paper_pages.papers(p))+'</li>\n' for p in explained)+'</ul>',tags=go)
     (ROOT/'lean').mkdir(exist_ok=True)
     proofs = [p for p in problems if p['leanStatus']!='none']
     write('/lean/','lean','Lean projects · '+NAME,
           'What has been proved in Lean 4 for each problem, in words and in maths, with the assumptions, the files and the proof itself.',
           f'<h1>Lean projects</h1><p>{len(proofs)} of the {total} problems have a Lean proof or a Lean project to read. The page needs JavaScript to show them. The source is in <a href="https://github.com/SimonRJ/lean-proofs">lean-proofs</a> and in the projects linked from each problem.</p><ul>'+
-          ''.join(f'<li><a href="/lean/#{p["id"].lower()}">{esc(p["id"])} · {esc(p["title"])}</a> — {esc(p["leanLabel"])}</li>\n' for p in proofs)+'</ul>')
+          ''.join(f'<li><a href="/lean/#{p["id"].lower()}">{esc(p["id"])} · {titles.html(p["title"])}</a> — {esc(p["leanLabel"])}</li>\n' for p in proofs)+'</ul>')
     for p in problems:
         paths.append(p['page'])
         write(p['page'],'detail',p['id']+' · '+p['title']+' · '+NAME,

@@ -75,7 +75,7 @@
       const batch=uniqueProblems.filter(p=>p.reviewed===date);
       recent.append(el('div',{class:'entry'},[
         el('time',{dateTime:date,text:pretty(date)}),
-        el('div',{},[el('a',{href:batch[0].page,text:batch[0].title}),
+        el('div',{},[el('a',{href:batch[0].page,html:window.titleHtml(batch[0].title)}),
           el('p',{},[batch[0].id+' · '+batch[0].label,
             batch.length>1?el('a',{class:'batch',href:'/problems/?date='+date,text:'+'+(batch.length-1)+' more'}):null])])
       ]));

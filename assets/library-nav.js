@@ -7,6 +7,10 @@ window.libraryProblemId = query => {
   return collection + '-' + String(+match[2]).padStart(collection === 'opac' ? 3 : 2, '0');
 };
 
+// A title like "over F_q" shows a small low q on the page, and plain Fq where only plain text fits.
+window.titleHtml = t => t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]).replace(/\b([A-Z])_(\w)\b/g, '$1<sub>$2</sub>');
+window.titleText = t => t.replace(/\b([A-Z])_(\w)\b/g, '$1$2');
+
 // The first problem in the list, with the list open. check_library.py compares it with the list.
 window.firstProblem = '/problems/ss-01.html#list';
 // The first explained paper, beside the same list. paper_pages.py compares it with the list.

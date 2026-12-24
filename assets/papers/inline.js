@@ -5,7 +5,7 @@
 const slug=location.pathname.split('/').pop().replace('.html','');
 const words=s=>{const n=document.createElement('div');n.innerHTML=s||'';return n.textContent};
 // A menu can only show plain text, so $c_\lambda$ becomes cλ and $n^2$ becomes n² there.
-const UP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹','+':'⁺','−':'⁻','-':'⁻','(':'⁽',')':'⁾',a:'ᵃ',b:'ᵇ',d:'ᵈ',i:'ⁱ',j:'ʲ',k:'ᵏ',l:'ˡ',m:'ᵐ',n:'ⁿ',p:'ᵖ',r:'ʳ',s:'ˢ',t:'ᵗ',x:'ˣ'};
+const UP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹','+':'⁺','−':'⁻','-':'⁻','(':'⁽',')':'⁾',a:'ᵃ',b:'ᵇ',d:'ᵈ',i:'ⁱ',j:'ʲ',k:'ᵏ',l:'ˡ',m:'ᵐ',n:'ⁿ',p:'ᵖ',r:'ʳ',s:'ˢ',t:'ᵗ',x:'ˣ',L:'ᴸ',M:'ᴹ',N:'ᴺ',T:'ᵀ'};
 const LOW={0:'₀',1:'₁',2:'₂',3:'₃',4:'₄',5:'₅',6:'₆',7:'₇',8:'₈',9:'₉','+':'₊','−':'₋','(':'₍',')':'₎',i:'ᵢ',j:'ⱼ',k:'ₖ',l:'ₗ',m:'ₘ',n:'ₙ',p:'ₚ',r:'ᵣ',s:'ₛ',t:'ₜ',x:'ₓ'};
 function flat(n){
  if(n.nodeType===3)return n.data;

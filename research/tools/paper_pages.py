@@ -3,7 +3,7 @@
 build_site.py runs this. The paper builders (full_editions, original_readers, published_reader, opac001_text) write
 pages with a short bar of their own. Run build_site.py after them: the frame replaces that bar and anything it added
 before, and changes nothing between them, so the words of a paper stay as they are."""
-import json, re
+import json, re, titles
 from html import escape as esc
 from pathlib import Path
 
@@ -66,7 +66,7 @@ def frame(text, slug, p, records, around, ref, header, nav):
 <script>if(document.documentElement.classList.contains('list-beside'))document.getElementById('nav').hidden=false</script>
 <main id="main" tabindex="-1">
 <div class="paper-bar">
-<div class="crumbs"><span class="mono">{esc(p["id"])}</span><b>{esc(p["title"])}</b></div>
+<div class="crumbs"><span class="mono">{esc(p["id"])}</span><b>{titles.html(p["title"])}</b></div>
 <nav class="paper-links" aria-label="About this problem"><a href="{p["page"]}">Problem page</a>{"".join(cite)}</nav>
 </div>
 '''+'\n'.join(f'<script src="{ref(n)}"></script>' for n in SCRIPTS)

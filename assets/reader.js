@@ -281,7 +281,20 @@ function svgBox(el, w, hgt, label) {
  el.appendChild(svg); return svg;
 }
 function line(svg, x1, y1, x2, y2, cls) { return s('line', { x1: x1, y1: y1, x2: x2, y2: y2, 'class': cls || '' }, svg); }
-function text(svg, x, y, str, cls, anchor) { var t = s('text', { x: x, y: y, 'class': cls || '', 'text-anchor': anchor || 'middle' }, svg); t.textContent = str; return t; }
+function text(svg, x, y, str, cls, anchor) { var t = s('text', { x: x, y: y, 'class': cls || '', 'text-anchor': anchor || 'middle' }, svg); return label(t, str); }
+/* A drawn label: d_l gets a small low l, and e^(−x) a small raised −x. */
+function label(t, str) {
+ t.textContent = '';
+ var low = 0;
+ String(str == null ? '' : str).split(/([_^])(?:\(((?:[^()]|\([^()]*\))*)\)|([−-]?[A-Za-z0-9]+))/).forEach(function (part, i, all) {
+  var k = i % 4;
+  if (k === 1 || !part) return;
+  if (!k) { if (low) s('tspan', { dy: -low }, t).textContent = part; else t.append(part); low = 0; return; }
+  var next = all[i - (k === 2 ? 1 : 2)] === '_' ? 3 : -5;
+  s('tspan', { dy: next - low, 'font-size': '75%' }, t).textContent = part; low = next;
+ });
+ return t;
+}
 function playButton(label) { return h('button', { type: 'button', 'class': 'btn play' }, '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>' + (label || 'Play')); }
 function sleep(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
 var runToken = 0; /* cancels an animation when the panel changes */
@@ -659,7 +672,7 @@ VIZ.grid = function (el) {
 /* ---------- pictures supplied by the paper's own files ----------
    A paper can add pictures with window.READER_VIZ = [function (VIZ, H) { VIZ.name = function (el) {...}; }].
    H holds the drawing helpers above, so each paper's pictures look the same. */
-var H = { h: h, s: s, esc: esc, math: math, tex: tex, svgBox: svgBox, line: line, text: text, playButton: playButton,
+var H = { h: h, s: s, esc: esc, math: math, tex: tex, svgBox: svgBox, line: line, text: text, label: label, playButton: playButton,
  sleep: sleep, token: token, alive: alive, cap: cap, frame: frame, pathOf: pathOf, fmt: fmt, binom: binom,
  reduce: reduce, P: P, VIZ: VIZ, select: function (id) { if (byId[id]) select(byId[id], true); }, show: function (el) { select(el, true); } };
 (window.READER_VIZ || []).forEach(function (fn) { try { fn(VIZ, H); } catch (e) { if (window.console) console.error(e); } });
