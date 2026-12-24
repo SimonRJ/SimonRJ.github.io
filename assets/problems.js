@@ -2528,7 +2528,16 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/opac-013-problem.mp4",
-"poster": "problems/videos/opac-013-problem.jpg"
+"poster": "problems/videos/opac-013-problem.jpg",
+"long": {
+"id": "opac-013-problem",
+"src": "/assets/long/opac-013-problem.js?v=37f0011299f0",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 }
 },
 "cite": {
