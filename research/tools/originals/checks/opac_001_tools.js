@@ -14,4 +14,8 @@ for(const p of [5,7]){for(let L=1;L<=60;L++)ok(t.leftOver(p,L).length===t.rest(p
 for(const p of [5,7,9,11,13]){const h=(p-1)/2,O=t.twoOrbits(p),w=O.map(o=>o.map(([a,b])=>a+b));ok(O.length===h&&O.every(o=>o.length===p),'orbits');const big=w.filter(o=>o.includes(p-2));ok(big.length===1&&big[0].includes(2-p),'both ends')}
 ok(t.inCut(2,1,2,7,5)&&!t.inCut(2,1,2,3,2),'cut');for(let y=1;y<40;y++)for(let x=0;x<80;x++)ok(t.inCut(2,1,2,x,y)===(x/y<Math.SQRT2),'root');
 {let N=2;const cost=N=>18*N**11;while(Number(R.P(N))<=cost(N))N++;ok(N===1240,['cross',N])}
+// Lemma 13.2: the stored partition has the right size and shape, and the hooks can be read back.
+{const seen=new Set();for(const N of [16000,16001,16004,20009])for(let l=1;l<=60;l++)for(let s=1;s<=40;s++){const h=t.hooks(l,N,s*7919+l);if(!h)continue;for(const T0 of [Math.ceil(N/2)-12,Math.ceil(N/2)]){const o=t.store(h,T0),w=[N,l,s,T0];ok(!!o,['room',w]);if(!o)continue;const k=Object.keys(o.P).map(Number),top=Math.max(...k);
+ ok(h.reduce((a,b)=>a+b)===N&&h.every((x,i)=>x%2===1&&x>0&&(!i||x<h[i-1])),['hooks',w]);ok(k.reduce((a,v)=>a+v*o.P[v],0)===T0,['size',w]);ok(Math.min(...k)>1&&o.P[top]>1&&top===o.top&&top>=28,['shape',w]);ok(J(t.unstore(o.P,N))===J(h),['back',w]);
+ const id=N+'/'+T0+'/'+J(Object.entries(o.P));const hh=J(h);seen[id]??=hh;ok(seen[id]===hh,['different',w])}}}
 console.log(n+' checks',bad.length?bad:'all right');process.exit(bad.length?1:0);

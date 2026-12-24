@@ -158,7 +158,7 @@
 @s \mathcal M_r | the mock term number r | @3067
 @s \Theta_r | a theta series with its sign and its power of q | @3067
 @s j_r | the theta series j at the point x^r | @3067
-@s j(y;t) | the theta series: sum of (−1)^n y^n t^T(n) | @3067
+@s j(y;t) | the theta series: the sum of (−1)ⁿ yⁿ t^(n(n−1)/2) over all whole numbers n | @3067
 @s [G]_i | the terms of G on shelf i | @3067
 @l I | the interval of rows that belongs to a charge | @409
 @l h | the number of parts | @409
@@ -4403,7 +4403,7 @@ Section 13.1: an estimate | It will also be used for the crank. |  | repeatclip
 = 19i5u3dh | Let P(n)=0 for n<0 and P(0)=1 .
 Convention | No partitions of negative numbers. | |  | repeatclip
 = 1itjxyez | For integers N\ge16000 and t\ge N/2-12 we have
-Lemma 13.2 | For large sizes a certain number beats $s(N)$. |  | repeatclip@1
+Lemma 13.2 | For large sizes a certain number beats $s(N)$. |  | storeclip
 > t=20:\ P(20)-2P(19)+P(18)=627-980+385=32 | an example of such a number
 = mrcewad | g(t):=P(t)-2P(t-1)+P(t-2)>s(N).
 The estimate | The second difference of $P$ is larger than the number of self-mirrored partitions. |  | repeatclip@1
@@ -4418,7 +4418,7 @@ Largest part occurs once | Make it smaller by one and you get all of $t-1$. |  |
 So g(t) counts repeated largest parts | The rest after both subtractions. |  | repeatclip@1
 > t=8:\ (4,4),\ (3,3,2),\ (2,2,2,2)\ \Rightarrow\ g(8)=3 | all partitions of 8 without ones whose largest part is repeated
 = 1i9n3if1c | We inject the self-conjugate shapes of size N into
-The plan | Send each self-mirrored diagram to a different partition of this kind. |  | hooksclip
+The plan | Send each self-mirrored diagram to a different partition of this kind. |  | storeclip@0
 + If you can send every object of one kind to a <b>different</b> object of a second kind, then the second kind has at least as many. This is called an injection.
 = ugep3v2d | The diagonal hook lengths h_1>\cdots>h_\ell of a s
 Hooks along the diagonal | Different odd numbers. |  | hooksclip
@@ -4427,71 +4427,72 @@ Hooks along the diagonal | Different odd numbers. |  | hooksclip
 And back | From the numbers to the diagram. |  | hooksclip@1
 > 9:\ \tfrac{9-1}2=4\ \text{to the right and }4\text{ below} | the first hook
 = 1bxqclg1t | Subtract (2\ell-1,2\ell-3,\ldots,1) from the hook 
-Make the numbers small | Subtract the smallest possible hooks and halve. | |  | hooksclip@1
+Make the numbers small | Subtract the smallest possible hooks and halve. | |  | storeclip@0
 > (9,5,1)-(5,3,1)=(4,2,0)\to(2,1,0) | the example of the film
 = ayytng19 | The multiplicities d_i of the resulting parts sati
-Multiplicities | Flip the small partition and count equal parts. | |  | hooksclip@1
+Multiplicities | Flip the small partition and count equal parts. | |  | storeclip@0
 = 1lvmvxbi | \sum_{i=1}^{\ell}i d_i=u=(N-\ell^2)/2.
-Their weighted sum | It is known from $N$ and the number of hooks. | |  | hooksclip@1
+Their weighted sum | It is known from $N$ and the number of hooks. | |  | storeclip@0
 > N=15,\ \ell=3:\ u=(15-9)/2=3 | the example: $2+1=3$
 = 1uqzjrk1u | In either construction below the filler for a rema
-Fill up | The free squares are put into parts of medium size. | |  | hooksclip@1
+Fill up | The free squares are put into parts of medium size. | |  | storeclip@1
 = 17iyp1318 | Write r=qa+b with 0\le b<a and take q-1 copies of 
-How to fill | Many parts $a$ and one larger one. | |  | hooksclip@1
+How to fill | Many parts $a$ and one larger one. | |  | storeclip@1
 > r=23,\ a=7:\ 7+7+9 | $q=3$, $b=2$
 = d587oqs | At least thirteen diagonal cells.
-Case 1: many hooks | At least thirteen. | |  | hooksclip@1
+Case 1: many hooks | At least thirteen. | |  | storeclip@1
 + The proof needs two different ways, because a diagram with many hooks and one with few hooks look very different.
 = 1mybydtq | Use d_i copies of i for 2\le i\le\ell .
-Store the numbers d | As numbers of small parts. | |  | hooksclip@1
+Store the numbers d | As numbers of small parts. | |  | storeclip@1
 > d_2=3,\ d_3=1\ \to\ 2,2,2,3 | an example of storing
 = 1d28oh618 | Add two parts 2\ell+2 and fill the remainder with 
-Two equal largest parts | They make the partition one of the right kind. |  | repeatclip@1
+Two equal largest parts | They make the partition one of the right kind. |  | storeclip@1
 = q5md921c | The remainder is at least \ell^2/2-4\ell-16\ge \el
-Is there enough room? | Yes, from thirteen hooks on. | |  | repeatclip@1
+Is there enough room? | Yes, from thirteen hooks on. | |  | storeclip@1
 > \ell=13:\ 84.5-52-16=16.5\ge14 | the first case
 = 2ga7oqy | The largest part is even and recovers \ell .
-Read ℓ | From the largest part. | |  | repeatclip@1
+Read ℓ | From the largest part. | |  | storeclip@3
 > 2\ell+2=30\ \Rightarrow\ \ell=14 | an example
 = 1llogum1s | Discard the filler and the two largest parts, then
-Read the rest | The missing number follows from the sum. | |  | hooksclip@1
+Read the rest | The missing number follows from the sum. | |  | storelab
 = ukt41ap | At most twelve diagonal cells.
-Case 2: few hooks | Then some $d_j$ is very large. | |  | hooksclip@1
+Case 2: few hooks | Then some $d_j$ is very large. | |  | storeclip@2
 + If a sum has few terms, one of them must be large. This large one is not written down, and so room is saved.
 = woswies | Choose the least j maximising j d_j .
-Choose it | The one that takes the most squares. | |  | hooksclip@1
+Choose it | The one that takes the most squares. | |  | storeclip@2
 = 1xkrnc31f | Add two parts L=51+2(\ell(\ell-1)/2+j-1) , an odd 
-Again two largest parts | An odd number tells $\ell$ and $j$. | |  | hooksclip@1
+Again two largest parts | An odd number tells $\ell$ and $j$. | |  | storeclip@2
 > \ell=2,\ j=1:\ 51+2\,(1+0)=53 | an example
 = 1bnnd4ct | For i\ne j write d_i=2q_i+b_i with b_i=0 or 1 .
-Halve the other numbers | Quotient and remainder. | |  | hooksclip@1
+Halve the other numbers | Quotient and remainder. | |  | storeclip@2
 > 13=2\cdot6+1:\ q=6,\ b=1 | an example
 = 1s8k1c9s | Insert q_i parts 2i and b_i parts 2i+1 .
-Store both | As even and odd parts. | |  | hooksclip@1
+Store both | As even and odd parts. | |  | storeclip@2
 = 9ekhr617 | Their total excess over u-jd_j is at most \sum_{i=
-A small loss | At most $90$ squares. | |  | hooksclip@1
+A small loss | At most $90$ squares. | |  | storeclip@2
 > 2+3+\cdots+13=90 | the sum
 = 1m9nvt319 | Since jd_j\ge u/\ell , the stored parts weigh at m
-Much is saved | The largest one is not stored. | |  | hooksclip@1
+Much is saved | The largest one is not stored. | |  | storeclip@2
 = 5g7rqf16 | Including the two parts L , the remainder is at le
-The room that remains | At least the following. | |  | hooksclip@1
+The room that remains | At least the following. | |  | storeclip@2
 = 15h235p16 | t-(u-jd_j+90)-2L \ge -12+\frac{16000-144}{24}-90-4
-Enough | More than $26$ squares, so filling is possible. | |  | hooksclip@1
+Enough | More than $26$ squares, so filling is possible. | |  | storelab
 > \tfrac{15856}{24}=660\tfrac23,\quad660\tfrac23-12-90-410=148\tfrac23=\tfrac{446}3 | the calculation step by step
 = xrx9n0y | Here t-u\ge-12 , jd_j\ge (16000-144)/24 and L\le20
-The numbers used | Each one is a simple estimate. | |  | hooksclip@1
+The numbers used | Each one is a simple estimate. | |  | storelab
 = 1u30d8u1i | The largest part decodes (\ell,j) by the disjoint 
-Read ℓ and j | Each pair has its own number. | |  | hooksclip@1
+Read ℓ and j | Each pair has its own number. | |  | storeclip@3
 = 7ks5li19 | Parts below 26 recover all d_i except d_j , determ
-Read the rest | The missing number follows from $u$. | |  | hooksclip@1
+Read the rest | The missing number follows from $u$. | |  | storeclip@3
 = 1bj043t1a | Thus the map is injective and its two cases are di
-So no two are equal | Even and odd largest parts separate the cases. | |  | hooksclip@1
+So no two are equal | Even and odd largest parts separate the cases. | |  | storelab
++ We programmed both cases from the text and tested them on 4800 self-mirrored diagrams with $16000$ to $20009$ squares and up to $60$ hooks. Every one was read back correctly, and no two got the same partition.
 = 1m8kkg1f | A filler part may equal L=51 , which does not affe
-A harmless case | A filling part may be as large as $L$. | |  | hooksclip@1
+A harmless case | A filling part may be as large as $L$. | |  | storelab
 = 1dolv6gx | Every image has largest part at least 28.
-At least 28 | So small largest parts are never used. | |  | hooksclip@1
+At least 28 | So small largest parts are never used. | |  | storelab
 = gg4q0m2v | For even t the all-twos partition is missed, and f
-One more partition remains | Therefore the number is really <b>larger</b>. | |  | hooksclip@1
+One more partition remains | Therefore the number is really <b>larger</b>. | |  | storeclip@3
 > t\ \text{even}:\ 2+2+\cdots+2;\qquad t\ \text{odd}:\ 3+3+3+2+\cdots+2 | these two have a repeated largest part, but are never used
 = 17zwkskp | block 13.2 Proof of Theorem 13.1
 Section 13.2: the proof | Now everything is put together. |  | dropsclip

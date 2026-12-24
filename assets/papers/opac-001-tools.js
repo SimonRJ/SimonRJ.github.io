@@ -37,6 +37,22 @@ const rest=(p,L)=>{const u=mod(L,2*p);return u-(u>=p&&u%2?p:0)};
 const residual=(p,n)=>X.partitions(n).filter(l=>!M.strip(p,l)).length;
 // Appendix G: words with two ones, turned by the inverse of two
 function twoOrbits(p){const h=(p-1)/2,i2=(p+1)/2,turn=x=>mod(x+i2+h,p)-h,seen=new Set(),O=[];for(let a=-h;a<=h;a++)for(let b=a+1;b<=h;b++){let w=[a,b];if(seen.has(w.join()))continue;const o=[];while(!seen.has(w.join())){seen.add(w.join());o.push(w);w=w.map(turn).sort((x,y)=>x-y)}O.push(o)}return O}
-const E={mass,encode,decode,padded,rowsOf,frob,rounding,inCut,triples,added,mixedLeft,mixedRight,series,lattice,classes,quint,leftOver,rest,residual,twoOrbits,T,sg};
+// Lemma 13.2: the hooks of a self-mirrored diagram are stored in a partition of t with a repeated largest part. The result is a map size -> how often.
+const pieces=h=>{const l=h.length,m=h.map((x,i)=>(x-(2*(l-i)-1))/2);return m.map((x,i)=>x-(m[i+1]||0))};
+function store(h,t){
+ const N=sum(h),l=h.length,d=pieces(h),P={},put=(v,k)=>{if(k)P[v]=(P[v]||0)+k};let top,a,j=0;
+ if(l>=13){d.forEach((k,i)=>i&&put(i+1,k));top=2*l+2;a=l+1}
+ else{const w=d.map((k,i)=>k*(i+1)),mx=Math.max(...w);j=w.indexOf(mx)+1;top=51+2*(l*(l-1)/2+j-1);a=26;d.forEach((k,i)=>{if(i+1!==j){put(2*(i+1),k>>1);put(2*(i+1)+1,k&1)}})}
+ put(top,2);const r=t-sum(Object.entries(P).map(([v,k])=>v*k)),q=Math.floor(r/a);if(r<a)return null;put(a,q-1);put(a+r%a,1);return{P,top,j,d,l,u:(N-l*l)/2,rest:r};
+}
+function unstore(P,N){
+ const top=Math.max(...Object.keys(P).map(Number)),d=[];let l,j;
+ if(top%2===0){l=(top-2)/2;j=1;for(let i=2;i<=l;i++)d[i-1]=P[i]||0}
+ else{const e=(top-51)/2;l=1;while(l*(l+1)/2<=e)l++;j=e-l*(l-1)/2+1;for(let i=1;i<=l;i++)if(i!==j)d[i-1]=2*(P[2*i]||0)+(P[2*i+1]||0)}
+ const u=(N-l*l)/2;d[j-1]=0;d[j-1]=(u-sum(d.map((k,i)=>k*(i+1))))/j;const m=[];for(let i=l;i--;)m[i]=(m[i+1]||0)+d[i];return m.map((x,i)=>2*x+2*(l-i)-1);
+}
+// a list of l different odd numbers with sum N, chosen by a repeatable rule
+function hooks(l,N,seed=1){let u=(N-l*l)/2;if(u<0||u%1)return null;const d=Array(l).fill(0);let r=seed;for(let i=l;i>1;i--){r=(r*1103515245+12345)%2147483648;d[i-1]=Math.floor(r/2147483648*(Math.floor(u/i)/(i>2?2:1)+1));d[i-1]=Math.min(d[i-1],Math.floor(u/i));u-=i*d[i-1]}d[0]=u;const m=[];for(let i=l;i--;)m[i]=(m[i+1]||0)+d[i];return m.map((x,i)=>2*x+2*(l-i)-1)}
+const E={pieces,store,unstore,hooks,mass,encode,decode,padded,rowsOf,frob,rounding,inCut,triples,added,mixedLeft,mixedRight,series,lattice,classes,quint,leftOver,rest,residual,twoOrbits,T,sg};
 if(cm)module.exports=E;else root.OPACTOOLS=E;
 })(typeof window!=='undefined'?window:globalThis);
