@@ -45,9 +45,10 @@
   var SETS = [
     ['opac', 'OPAC problems', 'Open Problems in Algebraic Combinatorics'],
     ['stanley', 'Stanley problems', 'From Richard Stanley’s list'],
-    ['other', 'Other problems', 'Folding, set systems, graphs and more']
+    ['other', 'Other problems', 'Folding, set systems, graphs and more'],
+    ['six', 'Simon’s Six', 'Conjectures by Simon Watts']
   ];
-  var SET_SHORT = { opac: 'OPAC', stanley: 'Stanley', other: 'Other' };
+  var SET_SHORT = { opac: 'OPAC', stanley: 'Stanley', other: 'Other', six: 'Simon’s Six' };
   function setName(p) { return SET_SHORT[p.set] || p.set; }
 
   // ----- sidebar -----
@@ -388,7 +389,7 @@
     };
     const unique=values=>[...new Set(values)].sort().map(x=>[x,x]);
     const filters=el('div',{class:'filters'},[
-      filter('set','Collection',[['','All collections'],['opac','OPAC'],['stanley','Stanley'],['other','Other problems']]),
+      filter('set','Collection',[['','All collections'],['opac','OPAC'],['stanley','Stanley'],['other','Other problems'],['six','Simon’s Six']]),
       filter('status','Mathematical status',[['','All statuses'],['resolved','Solved or disproved'],['unresolved','Open or partial'],['open','Open'],['partial','Partial'],['solved','Solved'],['disproved','Disproved'],['pending','Announced or proposed']]),
       filter('lean','Lean coverage',[['','All coverage'],['linked','With Lean material'],['full','Complete'],['conditional','Conditional'],['progress','In progress'],['external','External project'],['files','External files'],['none','No project listed']]),
       filter('publication','Publication record',[['','All records'],...unique(P.map(p=>p.publication.label))]),

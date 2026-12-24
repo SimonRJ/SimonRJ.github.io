@@ -41,7 +41,7 @@
       el('div',{class:'intro-copy'},[
         el('h1',{class:'sr-only',text:'Combinatorics Library'}),
         el('p',{class:'summary'},[
-          'A library of '+uniqueProblems.length+' combinatorics problems, some solved and some still open. Each one has a short film and the research behind it. Pick an ',
+          'A library of '+uniqueProblems.length+' combinatorics problems, some solved and some still open. Each one has a short animation and the research behind it. Pick an ',
           el('a',{href:'/problems/?status=unresolved',text:'open problem'}),' and see if you and your AI can solve it.'
         ]),
         el('div',{class:'actions'},[
@@ -65,7 +65,7 @@
     }
     collections.append(el('a',{class:'collection',href:'/simons-six/'},[
       el('div',{},[el('h3',{text:'Simon’s Six'}),el('p',{text:'Six new conjectures by Simon Watts'})]),
-      el('span',{class:'collection-n',text:'6 problems'}),el('span',{'aria-hidden':'true',class:'arr',text:'→'})
+      el('span',{class:'collection-n',text:P.filter(p=>p.set==='six').length+' problems'}),el('span',{'aria-hidden':'true',class:'arr',text:'→'})
     ]));
     const recent=el('section',{class:'recent'},[
       el('div',{class:'sec-top'},[el('h2',{text:'Recent reviews'}),el('a',{href:'/problems/?sort=recent',text:'View all →'})])
