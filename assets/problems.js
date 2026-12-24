@@ -941,7 +941,8 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/opac-001/tree/main/solution/construction/anc/signed"
+"href": "https://github.com/SimonRJ/opac-001/tree/main/solution/construction/anc/signed",
+"leanPage": true
 }
 ],
 "kind": "lean"
@@ -8930,7 +8931,8 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "The formal statement PropositionTwo",
-"href": "https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllComparison.lean"
+"href": "https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllComparison.lean",
+"leanPage": true
 }
 ],
 "kind": "lean"
@@ -9564,7 +9566,8 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "The two transversal conjectures",
-"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L60-L96"
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L60-L96",
+"leanPage": true
 }
 ],
 "kind": "lean"
@@ -10298,7 +10301,8 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Construction and upper bound for five stamps",
-"href": "https://leapsinbounds.org/constants/stamp-folding-5/"
+"href": "https://leapsinbounds.org/constants/stamp-folding-5/",
+"leanPage": true
 }
 ],
 "kind": "lean"
@@ -10529,7 +10533,8 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Open statements for large grids",
-"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L101-L116"
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L101-L116",
+"leanPage": true
 }
 ],
 "kind": "lean"
@@ -11482,7 +11487,8 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Unfinished formal statements",
-"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L123-L143"
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L123-L143",
+"leanPage": true
 }
 ],
 "kind": "lean"
@@ -11656,7 +11662,8 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Small cases through M(3)",
-"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L84-L105"
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L84-L105",
+"leanPage": true
 }
 ],
 "kind": "lean"
@@ -11828,11 +11835,13 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Small Ramsey numbers in Lean",
-"href": "https://arxiv.org/abs/2612.04412"
+"href": "https://arxiv.org/abs/2612.04412",
+"leanPage": true
 },
 {
 "title": "Formal statements for R(5,5) · proof gaps",
-"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/RamseyNumbers.lean#L90-L119"
+"href": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/RamseyNumbers.lean#L90-L119",
+"leanPage": true
 }
 ],
 "kind": "lean"
@@ -12001,7 +12010,8 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Theorem scope",
-"href": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/160.md"
+"href": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/160.md",
+"leanPage": true
 }
 ],
 "kind": "lean"
