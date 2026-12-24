@@ -28,8 +28,8 @@ return {name: 'The Dittert conjecture: the solution', poster: 246, logic: {phi, 
     g.say(on(s, 7.6), 320, 376, 'The proof is by **Xinan Dai, Wenhao Deng, Yingdong Shi, Tailin Wu and Yuchen Yang**. It is a preprint from 2026.', {w: 580, size: 19});
   }],
   /* 2 */ [22, 'Move a little weight', (g, s) => {
-    const t = .2 * go(s, 14, 17), A = [[.8 - t, .4], [.2 + t, .6]]; square(g, A, 40, 92, 108, {name: v => v.toFixed(2), size: 26, look: (i, j) => s > 9.5 && !j && (i ? G : B)}); g.fade(go(s, 3, 3.6), () => span(2).forEach(i => span(2).forEach(j => g.text(40 + (j + .5) * 108, 92 + i * 108 + 90, 'slope ' + slope(START, i, j).toFixed(1), 16.5, C.brown))));
-    g.hop([54, 150], [54, 246], 8, go(s, 10, 11), C.rust, 5); g.fade(on(s, .6), () => g.text(148, 344, 'score ' + phi(A).toFixed(3), 26, C.deep, 'center', 700));
+    const t = .2 * go(s, 14, 17), A = [[.8 - t, .4], [.2 + t, .6]]; square(g, A, 40, 92, 108, {name: v => v.toFixed(2), size: 26, look: (i, j) => s > 9.5 && !j && (i ? G : B)}); g.fade(go(s, 3, 3.6), () => span(2).forEach(i => span(2).forEach(j => g.text(48 + (j + .5) * 108, 92 + i * 108 + 90, 'slope ' + slope(START, i, j).toFixed(1), 16.5, C.brown))));
+    g.hop([50, 150], [50, 246], 4, go(s, 10, 11), C.rust, 5); g.fade(on(s, .6), () => g.text(148, 344, 'score ' + phi(A).toFixed(3), 26, C.deep, 'center', 700));
     g.say(on(s, .3), 320, 38, 'First tool: move a tiny bit of weight between two cells.', {w: 610, size: 20, tone: 'bare'});
     g.stack(s, [[1.6, 'The total stays the same. Does the score go up?'], [4, 'The **slope** $\\dfrac{\\partial\\Phi}{\\partial a_{ij}}$ says how fast the score grows when this cell grows.', {tone: 'blue'}], [9.5, 'So take from the cell with slope $1.2$ and give to the cell with slope $1.8$.', {tone: 'gold'}], [14, 'The score rises.', {tone: 'green'}], [17, 'A **winner** has no such move left.']], {x: 474, top: 68, w: 302, gap: 11});
   }],
