@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-10 · Map and stamp folding · Enumerative combinatorics</title>
+<meta name="description" content="Partial · Enumerative combinatorics. Computer searches count legal stacks for many small maps. For strips, the exponential growth rate exists, but its exact value and the finer asymptotics remain unsettled.">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-10.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-10 · Map and stamp folding · Enumerative combinatorics"><meta property="og:url" content="https://simonrj.github.io/problems/other-10.html">
+<meta property="og:description" content="Partial · Enumerative combinatorics. Computer searches count legal stacks for many small maps. For strips, the exponential growth rate exists, but its exact value and the finer asymptotics remain unsettled.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-10 · Map and stamp folding · Enumerative combinatorics", "url": "https://simonrj.github.io/problems/other-10.html", "description": "Partial · Enumerative combinatorics. Computer searches count legal stacks for many small maps. For strips, the exponential growth rate exists, but its exact value and the finer asymptotics remain unsettled.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-10.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-10 · Map and stamp folding · Enumerative combinatorics"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=35d6cab417c8">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1ab5149943b2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=eb76df414453">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=afa02abcb0b4" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=5b76f5fb2d62" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-10 · Map and stamp folding</h1><div class="paper-actions"><a href="../read/other-10.html">Explore interactive paper →</a></div><div class="paper-preview"><strong>Folding stamps, crossing rivers</strong><span>How stamp strips, winding rivers and old mazes count the same things · Our own full explanation with 8 pictures and activities</span></div>
+<p>Partial · Lean 4 — External files · Partial results</p>
+<p>Early work · Émile Lemoine and Édouard Lucas (1891)</p>
+<p>Computer searches count legal stacks for many small maps. For strips, the exponential growth rate exists, but its exact value and the finer asymptotics remain unsettled.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>Label all $mn$ panels of a rectangular $m\times n$ sheet. Fold along the grid lines until the panels lie in one flat stack, without tearing the paper or allowing it to pass through itself.</p>
+<p>Let $F(m,n)$ count the possible orders of the labels from top to bottom. Two folding sequences giving the same order count once. Reversing an order gives a different order when there is more than one panel. A strip of $n$ stamps has $T(n)=F(1,n)$.</p>
+<p>Find a general counting formula for $F(m,n)$ beyond enumeration of the possible layer orders. Even for strips, what is the exact growth constant $\lambda=\lim_{n\to\infty} T(n)^{1/n}$, and does $T(n+1)/T(n)$ converge to it?</p>
+<p>For a strip, draw the labels down the stack. Connect $1$ to $2$, $3$ to $4$, and so on along one side. On the other side connect $2$ to $3$, $4$ to $5$, and so on. A legal order has no crossings on either side. In $1324$ the pairs $(1,2)$ and $(3,4)$ alternate in height, forcing a crossing.</p>
+<p>For $n=1,2,3,4,5,6$ the strip counts are $1,2,6,16,50,144$. The first square map counts $F(n,n)$ are $1,8,1368,300608$.</p>
+<p>Legendre, §7, explains why the $n$th-root limit exists. This alone does not imply convergence of the successive ratios.</p>
+<p>These are labelled stacks. Identifying reflected stacks, using blank stamps or prescribing the direction of each crease changes the counting problem.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Exact counts for many strips and small maps, by clever search. (Lunnon 1971, and later tables)</li><li>Strip counts have one steady long-term growth rate, somewhere between 2.9 and 4 per stamp. (Explained by Legendre, 2013)</li></ul>
+<h3>Still open</h3><ul><li>The exact value of that growth rate, and whether the step-by-step ratios settle down to it.</li><li>A formula for strips or for maps of any size.</li></ul>
+<h2>References and resources</h2>
+<p><a href="https://fr.wikisource.org/wiki/Page:Lucas_-_Th%C3%A9orie_des_nombres,_1891.pdf/154">É. Lucas, Théorie des nombres, vol. I, Gauthier-Villars, Paris (1891), p. 120. Problem suggested by É. Lemoine.</a></p>
+<p><a href="../lean/#other-10">Counting short strips</a> · Leaps in Bounds uses noncrossing permutations to prove upper bounds for strips of four to seven stamps.</p>
+<p><a href="https://leapsinbounds.org/constants/stamp-folding-5/">Construction and upper bound for five stamps</a></p>
+<p><a href="https://arxiv.org/pdf/1302.2025">Foldings and Meanders</a> · Stéphane Legendre · arXiv preprint · 2013</p>
+<p><a href="https://doi.org/10.1093/comjnl/14.1.75">Multi-dimensional map-folding</a></p>
+<p><a href="https://oeis.org/A000136">Labelled strips · OEIS A000136</a></p>
+<p><a href="https://oeis.org/A001418">Square maps · OEIS A001418</a></p>
+<p><a href="../read/other-10.html">Folding stamps, crossing rivers</a> · How stamp strips, winding rivers and old mazes count the same things · Our own full explanation with 8 pictures and activities</p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-10-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Imagine a strip of four stamps. Give each one a number so you can tell them apart.</p><p>0:06 · Fold along the joins until the stamps sit in a single stack.</p><p>0:13 · Look from the side. The first fold goes right, the next goes left, then right again.</p><p>0:19 · What if the middle two stamps swap places? The same neighbours must still be joined.</p><p>0:25 · Now two folds cross on the right. The paper would have to pass through itself.</p><p>0:31 · Of the 24 possible orders, just 16 work. Count each stack once, from top to bottom.</p><p>0:39 · Arrange the same four stamps in a square. Now they join in two directions.</p><p>0:45 · You can start at any corner and go either way round. That gives eight stacks.</p><p>0:52 · The counts grow quickly. Can we predict them for any strip or rectangular map?</p></details>
+<p><a href="../problems/videos/other-10-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Fold a strip of numbered stamps into one stack. For 12 stamps there are 146,376 different stacks.</p><p>0:09 · These counts come from careful searching. Each new stamp takes far more work.</p><p>0:15 · Divide each count by the one before it. The answers wobble up and down, near 3.</p><p>0:23 · In the long run there is a steady growth rate per stamp. That is proved. Its exact value is not known.</p><p>0:31 · Maps fold in two directions, which is harder still. The 4 by 4 map already has 300,608 stacks.</p><p>0:42 · Solved: many exact counts, and the fact that strips have a growth rate.</p><p>0:51 · Still open: the exact rate, whether the wobble dies out, and any formula for the counts.</p></details><div class="paper-more"><strong>Related problems</strong><a href="../problems/ss-06.html">SS-06 · Local statistics of nonattacking queens</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

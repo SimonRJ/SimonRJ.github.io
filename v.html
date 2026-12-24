@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>frames</title><style>body{margin:0;background:#888;display:flex;gap:12px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}</style><body><script>
+// #w|h|page|selector to click;;...   (loads after 5 s)
+setTimeout(()=>decodeURIComponent(location.hash.slice(1)).split(';;').forEach(x=>{const [w,h,u,c]=x.split('|');const f=document.createElement('iframe');f.width=w;f.height=h;f.src=u;document.body.append(f);let ran=false;
+f.onload=()=>{if(ran||!c)return;ran=true;setTimeout(()=>f.contentDocument.querySelector(c).click(),2500)}}),5000)</script>

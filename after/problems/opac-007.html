@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-007 · Four-chip firing and n ≡ 0 (mod 4) · Discrete dynamics</title>
+<meta name="description" content="Solved · Discrete dynamics. Klivans and Liscio proved that four-chip moves give a unique weakly sorted arrangement whenever the number of chips is divisible by four.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-007.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-007 · Four-chip firing and n ≡ 0 (mod 4) · Discrete dynamics"><meta property="og:url" content="https://simonrj.github.io/problems/opac-007.html">
+<meta property="og:description" content="Solved · Discrete dynamics. Klivans and Liscio proved that four-chip moves give a unique weakly sorted arrangement whenever the number of chips is divisible by four.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-007 · Four-chip firing and n ≡ 0 (mod 4) · Discrete dynamics", "url": "https://simonrj.github.io/problems/opac-007.html", "description": "Solved · Discrete dynamics. Klivans and Liscio proved that four-chip moves give a unique weakly sorted arrangement whenever the number of chips is divisible by four.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-007.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-007 · Four-chip firing and n ≡ 0 (mod 4) · Discrete dynamics"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=35d6cab417c8">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1ab5149943b2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=eb76df414453">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=afa02abcb0b4" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=5b76f5fb2d62" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-007 · Four-chip firing and n ≡ 0 (mod 4)</h1><div class="paper-actions"><a href="../read/opac-007.html">Explore interactive paper →</a><a href="../publications/opac-006.html">Publication</a><a href="https://arxiv.org/pdf/2006.12324">PDF</a></div><div class="paper-preview"><strong>Four at a time, and always in order</strong><span>Do chips that move two left and two right always end up sorted? · Our own full explanation with 6 pictures and activities</span></div>
+<p>Solved · Lean 4 — Complete · Journal article</p>
+<p>Posed by · Hopkins, McConville and Propp (2016)</p>
+<p>Result by Klivans and Liscio (2020)</p>
+<p>Klivans and Liscio proved that four-chip moves give a unique weakly sorted arrangement whenever the number of chips is divisible by four.</p>
+<p>Catalogue review · 2026-12-18</p>
+<h2 id="question">Question</h2>
+<p>Place $n$ chips labelled $1,\dots,n$ at site $0$ of $\mathbb Z$; chips at the same site are unordered.</p>
+<p>A move chooses four chips $a&lt;b&lt;c&lt;d$ at a common site $k$ and moves $a,b$ to $k-1$ and $c,d$ to $k+1$. Moves are made until no site holds four chips.</p>
+<p>A configuration is weakly sorted if $a&lt;b$ implies that chip $a$ is not to the right of chip $b$.</p>
+<p>Conjecture. If $n\equiv0\pmod 4$, then the final configuration is independent of the choice of moves, and it is weakly sorted. (A special case of Conjecture 25 of Hopkins–McConville–Propp.)</p>
+<h2>Result</h2>
+<p>Theorem. Consider labeled chip-firing on $\mathbb Z$ with $r$ parallel edges between neighbouring sites, where a move takes $2r$ chips at one site and sends the $r$ smallest labels to the left neighbour and the $r$ largest to the right neighbour. Starting from $2rm$ chips at the origin, the final configuration is weakly sorted: if $a&lt;b$ then chip $a$ ends at or to the left of chip $b$. For $r=2$ (four-chip moves) and $n=4m$ chips, the ending has two chips at each of the sites $\pm1,\dots,\pm m$, so the final labeled configuration does not depend on the moves.</p>
+<p>The paper presents this case as Conjecture 24 of Hopkins–McConville–Propp, and the two-chips-per-site description follows from its scaling argument.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.37236/6823">S. Hopkins, T. McConville and J. Propp, Sorting via chip-firing, Electron. J. Combin. 24(3) (2017), #P3.13. arXiv:1612.06816.</a></p>
+<p><a href="https://doi.org/10.1016/j.jcta.2021.105542">C. Klivans and P. Liscio, Confluence in labeled chip-firing, J. Combin. Theory Ser. A 186 (2022), 105542. arXiv:2006.12324.</a></p>
+<p><a href="../lean/#opac-007">Klivans–Liscio confluence, four-chip moves</a> · 7 Lean files · Complete</p>
+<p><a href="https://github.com/SimonRJ/lean-proofs/tree/main/opac-007">Source on GitHub</a></p>
+<p><a href="https://arxiv.org/abs/2006.12324">Solution by Klivans and Liscio</a> · Journal of Combinatorial Theory, Series A 186, 105542 (2022)</p>
+<p><a href="https://doi.org/10.1016/j.jcta.2021.105542">Journal article (DOI)</a></p>
+<p><a href="../read/opac-007.html">Four at a time, and always in order</a> · Do chips that move two left and two right always end up sorted? · Our own full explanation with 6 pictures and activities</p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-007-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/opac-007-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-006.html">OPAC-006 · Sorting by chip-firing, three at a time</a><a href="../problems/opac-021.html">OPAC-021 · A direct proof of the localized Greene theorem</a><a href="../problems/opac-022.html">OPAC-022 · Localized Greene–Kleitman invariants for posets</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-13 · Macdonald positivity · Representations &amp; symmetric functions</title>
+<meta name="description" content="Solved · Representations &amp; symmetric functions. Mark Haiman proved that every coefficient in the Schur expansion of a modified Macdonald polynomial is a polynomial in q and t with nonnegative integer coefficients.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-13.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-13 · Macdonald positivity · Representations &amp; symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-13.html">
+<meta property="og:description" content="Solved · Representations &amp; symmetric functions. Mark Haiman proved that every coefficient in the Schur expansion of a modified Macdonald polynomial is a polynomial in q and t with nonnegative integer coefficients.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-13 · Macdonald positivity · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-13.html", "description": "Solved · Representations & symmetric functions. Mark Haiman proved that every coefficient in the Schur expansion of a modified Macdonald polynomial is a polynomial in q and t with nonnegative integer coefficients.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-13.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stanley-13 · Macdonald positivity · Representations &amp; symmetric functions"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=35d6cab417c8">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1ab5149943b2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=eb76df414453">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=afa02abcb0b4" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=5b76f5fb2d62" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Stanley-13 · Macdonald positivity</h1><div class="paper-actions"><a href="../read/stanley-13.html">Explore interactive paper →</a><a href="../publications/stanley-13.html">Publication</a><a href="https://arxiv.org/pdf/math/0010246">PDF</a></div><div class="paper-preview"><strong>One polynomial with exactly n! derivatives</strong><span>Why Macdonald’s numbers are never negative · Our own full explanation with 8 pictures and activities</span></div>
+<p>Solved · Lean 4 — No project listed · Journal article</p>
+<p>Posed by · Ian Macdonald (1988)</p>
+<p>Result by Mark Haiman (2000)</p>
+<p>Historical attribution or date awaits confirmation.</p>
+<p>Mark Haiman proved that every coefficient in the Schur expansion of a modified Macdonald polynomial is a polynomial in q and t with nonnegative integer coefficients.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>Let $P_\mu(x;q,t)$ be Macdonald&#x27;s symmetric functions and $J_\mu(x;q,t)=c_\mu(q,t)P_\mu(x;q,t)$ the integral form, where $c_\mu(q,t)=\prod_{s\in\mu}\big(1-q^{a(s)}t^{l(s)+1}\big)$ with $a(s),l(s)$ the arm and leg of the cell $s$.</p>
+<p>The $(q,t)$-Kostka polynomials are defined by $J_\mu(x;q,t)=\sum_{\lambda\vdash|\mu|}K_{\lambda\mu}(q,t)\,s_\lambda[X(1-t)]$, where $s_\lambda[X(1-t)]$ denotes plethystic substitution.</p>
+<p>Equivalently, the modified Macdonald polynomial $\tilde H_\mu(x;q,t)=t^{n(\mu)}J_\mu\big[\tfrac{X}{1-t^{-1}};q,t^{-1}\big]$ expands as $\sum_\lambda\tilde K_{\lambda\mu}(q,t)s_\lambda$ with $\tilde K_{\lambda\mu}(q,t)=t^{n(\mu)}K_{\lambda\mu}(q,t^{-1})$.</p>
+<p>Conjecture (Macdonald). For all partitions $\lambda,\mu$ of $n$, $K_{\lambda\mu}(q,t)$ is a polynomial in $q,t$ with nonnegative integer coefficients: $K_{\lambda\mu}(q,t)\in\mathbb{N}[q,t]$.</p>
+<h2>Result</h2>
+<p>For $\mu\vdash n$ with cells $(r_1,c_1),\dots,(r_n,c_n)$ (row and column indices starting from $0$), let $\Delta_\mu=\det\big[x_i^{r_j}y_i^{c_j}\big]_{i,j=1}^n$ and let $D_\mu$ be the space spanned by all partial derivatives of $\Delta_\mu$, a doubly graded $S_n$-module (the Garsia–Haiman module).</p>
+<p>Theorem. For every $\mu\vdash n$, $\dim D_\mu=n!$ (the $n!$ conjecture), and the doubly graded Frobenius series of $D_\mu$ is the modified Macdonald polynomial $\tilde H_\mu(x;q,t)$. Consequently $\tilde K_{\lambda\mu}(q,t)$ is the bigraded multiplicity of the irreducible character $\chi^\lambda$ in $D_\mu$, and the Macdonald positivity conjecture holds: $K_{\lambda\mu}(q,t)\in\mathbb{N}[q,t]$ for all $\lambda,\mu\vdash n$. The proof shows that the isospectral Hilbert scheme $X_n$ is normal, Cohen–Macaulay and Gorenstein, hence flat over the Hilbert scheme $H_n$ of $n$ points in the plane.</p>
+<h2>References and resources</h2>
+<p><a href="https://www.mat.univie.ac.at/~slc/opapers/s20macdonald.html">I. G. Macdonald, A new class of symmetric functions, Publ. I.R.M.A. Strasbourg 372/S-20, Actes 20e Séminaire Lotharingien (1988), 131–171.</a></p>
+<p><a href="https://doi.org/10.1090/S0894-0347-01-00373-3">M. Haiman, Hilbert schemes, polygraphs, and the Macdonald positivity conjecture, J. Amer. Math. Soc. 14 (2001), 941–1006. arXiv:math/0010246.</a></p>
+<p><a href="https://arxiv.org/abs/math/0010246">Solution by Haiman</a> · Journal of the American Mathematical Society 14 (2001), 941–1006</p>
+<p><a href="https://doi.org/10.1090/S0894-0347-01-00373-3">Journal article (DOI)</a></p>
+<p><a href="../read/stanley-13.html">One polynomial with exactly n! derivatives</a> · Why Macdonald’s numbers are never negative · Our own full explanation with 8 pictures and activities</p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/stanley-13-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/stanley-13-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/stanley-09.html">Stanley-09 · Plethysm coefficients and Foulkes’ conjecture</a><a href="../problems/stanley-10.html">Stanley-10 · Kronecker coefficients</a><a href="../problems/stanley-11.html">Stanley-11 · Schubert structure constants</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

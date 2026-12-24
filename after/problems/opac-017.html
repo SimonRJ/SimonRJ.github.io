@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-017 · Making cyclic descents on conjugacy classes explicit · Permutations &amp; tableaux</title>
+<meta name="description" content="Partial · Permutations &amp; tableaux. The cycle types that admit a rotation are known. An explicit construction works for eligible involutions, but the general rule remains open.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-017.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-017 · Making cyclic descents on conjugacy classes explicit · Permutations &amp; tableaux"><meta property="og:url" content="https://simonrj.github.io/problems/opac-017.html">
+<meta property="og:description" content="Partial · Permutations &amp; tableaux. The cycle types that admit a rotation are known. An explicit construction works for eligible involutions, but the general rule remains open.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-017 · Making cyclic descents on conjugacy classes explicit · Permutations & tableaux", "url": "https://simonrj.github.io/problems/opac-017.html", "description": "Partial · Permutations & tableaux. The cycle types that admit a rotation are known. An explicit construction works for eligible involutions, but the general rule remains open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-017.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-017 · Making cyclic descents on conjugacy classes explicit · Permutations &amp; tableaux"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=35d6cab417c8">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1ab5149943b2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=eb76df414453">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=afa02abcb0b4" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=5b76f5fb2d62" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-017 · Making cyclic descents on conjugacy classes explicit</h1><div class="paper-actions"><a href="../read/opac-017.html">Explore interactive paper →</a></div><div class="paper-preview"><strong>Rotate the last position back to the first</strong><span>Construction for involutions</span></div>
+<p>Partial · Lean 4 — No project listed · Partial results</p>
+<p>Posed by · Adin and Roichman (2019)</p>
+<p>The cycle types that admit a rotation are known. An explicit construction works for eligible involutions, but the general rule remains open.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>For $\pi\in\mathfrak S_n$, $\operatorname{Des}(\pi)=\{i\in[n-1]:\pi_i&gt;\pi_{i+1}\}$ and $\operatorname{cDes}(\pi)=\{i\in[n]:\pi_i&gt;\pi_{i+1}\}$ with $\pi_{n+1}:=\pi_1$. For a standard Young tableau $T$, $\operatorname{Des}(T)$ is the set of $i\in[n-1]$ such that $i+1$ lies in a lower row than $i$.</p>
+<p>A cyclic extension of $\operatorname{Des}$ on a set $\mathcal T\subseteq\mathfrak S_n$ is a pair $(\operatorname{cDes},p)$, with $p:\mathcal T\to\mathcal T$ a bijection, such that for all $T\in\mathcal T$: $\operatorname{cDes}(T)\cap[n-1]=\operatorname{Des}(T)$ (extension); $\operatorname{cDes}(p(T))=1+\operatorname{cDes}(T)\pmod n$ (equivariance); $\varnothing\ne\operatorname{cDes}(T)\subsetneq[n]$ (non-Escher).</p>
+<p>Hegedüs–Roichman: $\operatorname{Des}$ on the conjugacy class $C_\mu$ has a cyclic extension if and only if $\mu$ is not of the form $(r^s)$ with $r$ square-free.</p>
+<p>Problem. Find an explicit combinatorial description of the cyclic extension of $\operatorname{Des}$ on a conjugacy class $C_\mu$ of $\mathfrak S_n$, whenever such an extension exists.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>We know exactly which families can turn. (Adin, Hegedüs and Roichman, 2023)</li><li>A clear recipe for the swap families: some cards swap in pairs, and at least one stays put. (Adin and Roichman, 2023)</li></ul>
+<h3>Still open</h3><ul><li>A clear recipe for every other family that can turn, such as those with a loop of three or more.</li><li>For those families we only have a proof that marks exist. It does not say where to put them.</li></ul>
+<h2>References and resources</h2>
+<p><a href="https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/">R. M. Adin and Y. Roichman, Descents and cyclic descents, Open Problems in Algebraic Combinatorics (blog), 6 October 2019. https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/</a></p>
+<p><a href="https://arxiv.org/abs/2210.14839">Making cyclic descents on conjugacy classes explicit</a> · The cited construction covers involutions.</p>
+<p><a href="https://arxiv.org/abs/1909.04460">Cycle types and existence</a></p>
+<p><a href="../read/opac-017.html">Rotate the last position back to the first</a> · Construction for involutions</p>
+<p><a href="../read/opac-017b.html">Which cycle types admit cyclic descents?</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-017-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/opac-017-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · OPAC-017 asks where to put marks on a family of shuffles, so that the whole family can turn like a wheel.</p><p>0:08 · Step one is done. We know exactly which families can turn. With four cards, three of the five families work.</p><p>0:15 · Step two: say where the marks go. Take shuffles made of swaps. Join the spots that swap and leave the others free.</p><p>0:22 · Adin and Roichman’s three rules place the marks. Turn the picture one step and every mark moves one step too.</p><p>0:30 · These are the six ways to swap two of four cards. Their marks match the real drops, if you count each pattern.</p><p>0:37 · The paper gives a matching between pictures and shuffles, so the recipe works for the shuffles themselves.</p><p>0:42 · Solved: which families can turn, and a clear recipe for swaps when at least one card stays put.</p><p>0:51 · Still open: a clear recipe for all the other families that can turn. Loops of three or more are where it gets hard.</p></details><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-013.html">OPAC-013 · A cyclic Robinson–Schensted identity</a><a href="../problems/opac-014.html">OPAC-014 · A bijection for cyclic descents</a><a href="../problems/opac-015.html">OPAC-015 · Descents on a conjugacy class, bijectively</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

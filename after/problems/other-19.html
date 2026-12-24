@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-19 · Counting self-avoiding walks · Lattice paths &amp; enumeration</title>
+<meta name="description" content="Open · Lattice paths &amp; enumeration. On the square lattice, a walk can never return to a vertex it has already visited. Exact counts are available for many lengths. The precise growth law and the exact value of its exponential factor remain open.">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-19.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-19 · Counting self-avoiding walks · Lattice paths &amp; enumeration"><meta property="og:url" content="https://simonrj.github.io/problems/other-19.html">
+<meta property="og:description" content="Open · Lattice paths &amp; enumeration. On the square lattice, a walk can never return to a vertex it has already visited. Exact counts are available for many lengths. The precise growth law and the exact value of its exponential factor remain open.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-19 · Counting self-avoiding walks · Lattice paths & enumeration", "url": "https://simonrj.github.io/problems/other-19.html", "description": "Open · Lattice paths & enumeration. On the square lattice, a walk can never return to a vertex it has already visited. Exact counts are available for many lengths. The precise growth law and the exact value of its exponential factor remain open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-19.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-19 · Counting self-avoiding walks · Lattice paths &amp; enumeration"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=35d6cab417c8">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1ab5149943b2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=eb76df414453">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=afa02abcb0b4" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=5b76f5fb2d62" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-19 · Counting self-avoiding walks</h1><div class="paper-actions"><a href="../read/other-19.html">Explore interactive paper →</a></div><div class="paper-preview"><strong>Counting ten million billion billion billion walks</strong><span>How a line that knows the future counts walks nobody could list · Our own full explanation with 7 pictures and activities</span></div>
+<p>Open · Lean 4 — External files · Partial results</p>
+<p>Early work · W. J. C. Orr (1947)</p>
+<p>On the square lattice, a walk can never return to a vertex it has already visited. Exact counts are available for many lengths. The precise growth law and the exact value of its exponential factor remain open.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>Start at $v_0=(0,0)$ in the square lattice $\mathbb Z^2$. At each step move one unit north, south, east or west. A walk $v_0,\dots,v_n$ is self-avoiding if all $n+1$ vertices are distinct.</p>
+<p>Let $c_n$ count these walks. Rotations and reflections count separately whenever they give different step sequences. The first counts are $1,4,12,36,100$ for $n=0,1,2,3,4$.</p>
+<p>Splitting a walk after $m$ steps and translating its tail to the origin gives $c_{m+n}\le c_m c_n$. Subadditivity of $\log c_n$ then gives the connective constant $\mu=\lim_{n\to\infty}c_n^{1/n}$.</p>
+<p>Find an effective formula for $c_n$ and determine its asymptotic growth. In particular, find $\mu$ exactly and decide whether there is a constant $A&gt;0$ such that $$c_n\sim A\mu^n n^{11/32}.$$</p>
+<p>At four steps there are $4\cdot3^3=108$ walks that avoid immediate reversals. Eight trace a unit square back to the starting vertex, leaving $c_4=100$.</p>
+<p>Jensen computed the counts through $79$ steps. In a 2026 preprint, Tomar reports $\mu\le 2.6586513$ with accompanying Lean files. Those files address this upper bound only.</p>
+<p>Lu’s December 2026 preprint gives $0\le\log(c_n/\mu^n)\le\exp(C\sqrt{\log n})$ for some constant $C$ and all $n\ge2$. The predicted power $11/32$ would give a much sharper logarithmic correction.</p>
+<p>The question concerns the square lattice. Changing the permitted steps or the lattice changes the counting sequence.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1039/TF9474300012">W. J. C. Orr, Statistical treatment of polymer solutions at infinite dilution, Transactions of the Faraday Society 43 (1947), 12–27.</a></p>
+<p><a href="../lean/#other-19">Bounding the growth constant</a> · Tomar’s project bounds the growth constant. Its axiom report includes 181 native computation checks. Jensen’s paper counts walks of fixed lengths.</p>
+<p><a href="https://github.com/tejasvi/connective-constant-bound/tree/v8">Supporting data and certificates</a></p>
+<p><a href="https://arxiv.org/abs/1309.6709">A new transfer-matrix algorithm for exact enumerations: self-avoiding walks on the square lattice</a> · Iwan Jensen · arXiv preprint · 2013</p>
+<p><a href="https://arxiv.org/pdf/1309.6709">Full text (PDF)</a></p>
+<p><a href="https://doi.org/10.1103/PhysRevLett.49.1062">Nienhuis’s critical exponent prediction</a></p>
+<p><a href="https://arxiv.org/abs/2612.12470v2">Lu on the error in the exponential approximation</a></p>
+<p><a href="https://hexagonmath.org/2611.00474v2">Tomar’s upper bound on the connective constant</a></p>
+<p><a href="../read/other-19.html">Counting ten million billion billion billion walks</a> · How a line that knows the future counts walks nobody could list · Our own full explanation with 7 pictures and activities</p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-19-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Start at the gold dot. Move one step at a time along the grid lines.</p><p>0:07 · Never visit a point twice. This red arrow leads to a point we already used.</p><p>0:14 · How many walks can you make? The first step has four possible directions.</p><p>0:19 · Going straight back is forbidden. That leaves three choices for the second step.</p><p>0:24 · The third step also has three choices. So there are 36 walks of three steps.</p><p>0:29 · A fourth step suggests 108 walks. But watch these eight paths close a square.</p><p>0:34 · Each lands back on its starting point. Take away those eight and 100 remain.</p><p>0:40 · Here are all 100. We count different directions separately, even when the shapes match.</p><p>0:46 · As walks get longer, more of the old path can get in the way.</p><p>0:52 · Can we find a formula for the count and predict how fast it grows?</p></details><div class="paper-more"><strong>From the same collection</strong><a href="../problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="../problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="../problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

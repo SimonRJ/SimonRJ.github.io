@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-17 · Ramsey numbers and their growth · Graph theory &amp; Ramsey theory</title>
+<meta name="description" content="Open · Graph theory &amp; Ramsey theory. How large a complete graph forces a single-colour clique? Exoo’s construction and the upper bound of Angeltveit and McKay leave four possible values for R(5,5). The exponential growth rate of the diagonal…">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-17.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-17 · Ramsey numbers and their growth · Graph theory &amp; Ramsey theory"><meta property="og:url" content="https://simonrj.github.io/problems/other-17.html">
+<meta property="og:description" content="Open · Graph theory &amp; Ramsey theory. How large a complete graph forces a single-colour clique? Exoo’s construction and the upper bound of Angeltveit and McKay leave four possible values for R(5,5). The exponential growth rate of the diagonal…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-17 · Ramsey numbers and their growth · Graph theory & Ramsey theory", "url": "https://simonrj.github.io/problems/other-17.html", "description": "Open · Graph theory & Ramsey theory. How large a complete graph forces a single-colour clique? Exoo’s construction and the upper bound of Angeltveit and McKay leave four possible values for R(5,5). The exponential growth rate of the diagonal…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-17.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-17 · Ramsey numbers and their growth · Graph theory &amp; Ramsey theory"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=35d6cab417c8">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1ab5149943b2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=eb76df414453">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=afa02abcb0b4" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=5b76f5fb2d62" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-17 · Ramsey numbers and their growth</h1><div class="paper-actions"><a href="../read/other-17.html">Explore interactive paper →</a></div><div class="paper-preview"><strong>The full Other-17 paper, explained</strong><span>The published paper word for word. Every passage and formula opens an explanation, with 11 interactive pictures and activities</span></div>
+<p>Open · Lean 4 — External files · Partial results</p>
+<p>Founding theorem · Frank P. Ramsey (1930)</p>
+<p>How large a complete graph forces a single-colour clique? Exoo’s construction and the upper bound of Angeltveit and McKay leave four possible values for R(5,5). The exponential growth rate of the diagonal numbers also remains open.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>In the complete graph $K_N$ every pair of vertices is joined by an edge. Colour each edge red or blue. A red clique on $s$ vertices has all $\binom{s}{2}$ internal edges red, and similarly for blue.</p>
+<p>The Ramsey number $R(s,t)$ is the least $N$ for which every such colouring contains a red clique on $s$ vertices or a blue clique on $t$ vertices.</p>
+<p>Determine $R(5,5)$. More generally, find the growth of $R(n,n)$ as $n\to\infty$. In particular, does $R(n,n)^{1/n}$ have a limit, and if so what is it?</p>
+<p>A red pentagon with blue diagonals avoids both colours of triangle. On six vertices, pick one vertex. At least three of its five incident edges share a colour, say red. A red edge among the three neighbours completes a red triangle. Otherwise those neighbours form a blue triangle. Hence $R(3,3)=6$.</p>
+<p>Exoo gave a colouring on $42$ vertices avoiding both colours of five-clique. Angeltveit and McKay proved the upper bound by combining linear programming with computer searches. Thus $43\le R(5,5)\le46$.</p>
+<p>A random colouring gives $R(n,n)\ge 2^{n/2}$ for large $n$. In December 2026, Chen, Fan and Wang reported an upper bound of $3.4451^n$. A later preprint by Mack Grenfell reports $R(n,n)\le 3.1049885226^n$ for all sufficiently large $n$. The exponential growth rate remains unknown.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1112/plms/s2-30.1.264">F. P. Ramsey, On a problem of formal logic, Proceedings of the London Mathematical Society (2) 30 (1930), 264–286.</a></p>
+<p><a href="../lean/#other-17">The six-vertex theorem</a> · Mayank Kejriwal proves R(3,3) = 6, the example in the film. The paper’s upper bound of 46 concerns R(5,5).</p>
+<p><a href="https://arxiv.org/abs/2612.04412">Small Ramsey numbers in Lean</a></p>
+<p><a href="https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/RamseyNumbers.lean#L90-L119">Formal statements for R(5,5) · proof gaps</a></p>
+<p><a href="https://doi.org/10.1002/jgt.70029">R(5, 5) ≤ 46</a> · Vigleik Angeltveit and Brendan D. McKay · Journal of Graph Theory · 2026</p>
+<p><a href="https://arxiv.org/abs/2409.15709">Open preprint of the bound</a></p>
+<p><a href="https://arxiv.org/abs/2612.04894">Chen, Fan and Wang on the diagonal growth rate (preprint)</a></p>
+<p><a href="https://doi.org/10.1002/jgt.3190130113">Exoo · a 42-vertex colouring</a></p>
+<p><a href="https://hexagonmath.org/pdf/2612.03629v1#page=1">Grenfell · a diagonal bound below 3.105 to the power n</a></p>
+<p><a href="../read/other-17.html">The full Other-17 paper, explained</a> · The published paper word for word. Every passage and formula opens an explanation, with 11 interactive pictures and activities</p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-17-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Put five points in a ring. Join every pair, using red around the edge and blue inside.</p><p>0:07 · Look for a triangle with all three sides the same colour. Neither colour has one.</p><p>0:14 · Now take six points. Pick any one of them and look at its five connections.</p><p>0:20 · At least three must share a colour. Say they are red. Look at their three far ends.</p><p>0:28 · If even one edge between those ends is red, it completes a red triangle.</p><p>0:33 · Otherwise all three edges between them are blue, so they form a blue triangle.</p><p>0:40 · Six points always work. Five can fail. We write this as R(3, 3) = 6.</p><p>0:46 · Now ask for five points with all ten edges the same colour.</p><p>0:52 · The answer lies between 43 and 46. Which is it? How fast does the answer grow for larger groups?</p></details><div class="paper-more"><strong>From the same collection</strong><a href="../problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="../problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="../problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

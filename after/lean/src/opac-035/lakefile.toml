@@ -1,0 +1,22 @@
+name = "opac-035"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["OPAC035"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+# The shared Banff development (it proves both OPAC-034 and OPAC-035) lives in the
+# sibling folder ../opac-034 of SimonRJ/lean-proofs. This project re-exports
+# the OPAC-035 theorem.
+[[require]]
+name = "opac-034"
+path = "../opac-034"
+
+[[lean_lib]]
+name = "OPAC035"

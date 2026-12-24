@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>measure</title><style>body{font:12px monospace;margin:8px}iframe{border:0;position:absolute;left:0;top:3000px}</style><pre id=o>running</pre><script>
+// ?s=before|after&w=1280,1440&p=problems/ss-01.html,...&h=900
+const q=new URLSearchParams(location.search),o=document.getElementById('o'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const P=(q.get('p')||'problems/ss-01.html,problems/opac-018.html,lean/index.html,lean/index.html#opac-018,read/opac-001.html,read/opac-018.html,read/index.html#opac-010').split(',');
+const W=(q.get('w')||'1280,1440,1920').split(',').map(Number),S=(q.get('s')||'after').split(','),H=+(q.get('h')||900);
+const r=n=>n===undefined||n===null?'-':String(Math.round(n*10)/10);
+async function one(s,w,p){const f=document.createElement('iframe');f.width=w;f.height=H;f.src=s+'/'+p;document.body.append(f);
+ let d,t=0;for(;t<60;t++){await wait(250);d=f.contentDocument;if(d&&d.querySelector('#nav #tree .navlink')&&d.querySelector('#main .crumbs'))break}
+ await wait(700);if(d.fonts)await Promise.race([d.fonts.ready,wait(3000)]);await wait(300);
+ const b=x=>{const e=typeof x==='string'?d.querySelector(x):x;return e&&e.getClientRects().length?e.getBoundingClientRect():{}};
+ const n=b('#nav'),i=d.querySelector('.nav-inner'),y=i?i.scrollTop:0,se=b('#nav .search'),g=[...d.querySelectorAll('#nav .navsec')],g0=b(g[0]),g1=b(g[1]),l=b('#nav .navlink'),tl=b('#nav .list-tools,#nav .ln-tools,#nav .pp-tools'),de=d.documentElement,rows=[...d.querySelectorAll('#nav .navlink')],sum=rows.reduce((a,e)=>a+e.getBoundingClientRect().height,0);
+ const c=b('#main .crumbs'),lo=b('.wordmark img'),m=b('#library-menu a');
+ const out=[s,w,p.replace('index.html',''),'bar'+(f.contentWindow.innerWidth-de.clientWidth),r(lo.left)+','+r(lo.top),r(m.left),r(b('#library-header').height),r(se.left),r(se.top),r(se.width),r(n.right),r(c.left-n.right),r(tl.height),r(g0.left),r(g0.top+y),r(g0.width),r(l.left)+','+r(l.top+y),r(g1.top+y),rows.length+':'+r(sum),de.scrollWidth>de.clientWidth?'OVERFLOW '+de.scrollWidth:'ok','sheet '+r(b('#paper').width||b('#main').width),'y'+r(y)];
+ f.remove();return out}
+(async()=>{const J=[];for(const s of S)for(const w of W)for(const p of P)J.push([s,w,p]);const R=[];let k=0;
+ await Promise.all([0,1,2,3].map(async()=>{while(k<J.length){const j=k++;try{R[j]=await one(...J[j])}catch(e){R[j]=[...J[j],'ERR '+e.message]}}}));
+ const head='set win page bar logo menu headH searchL searchT searchW lineX gap toolsH grpL grpT grpW row1 grp2T rows overflow content scroll'.split(' ');
+ o.textContent='DONE\n'+[head,...R].map(x=>x.join(' | ')).join('\n');document.title='DONE'})();
+</script>

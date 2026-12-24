@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read a real paper: The degree-eight case of the Miura-ori flip-graph degree bound</title>
+<meta name="description" content="Click along through Simon Watts’s eight-page paper that proved the degree-eight case of Gupta’s Miura-ori degree bound, with every sentence, formula, table and proof step explained in plain words, plus interactive pictures.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- library frame -->
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<!-- /library frame -->
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css?v=e0e04fa8e9">
+<link rel="stylesheet" href="../assets/formula.css?v=3">
+<link rel="stylesheet" href="../assets/papers/labs.css?v=37c40be5b5">
+<script src="../assets/papers/labs.js?v=145ee9a1c8" defer></script>
+<script src="../assets/papers/labs-plan.js?v=b27e233d35" defer></script>
+<script src="../assets/papers/inline.js?v=17f16d1212" defer></script>
+<script src="../assets/formula.js?v=cd16465b03" defer></script>
+<link rel="stylesheet" href="../assets/papers/miura.css?v=20261221m">
+<link rel="stylesheet" href="../assets/visual-guide.css?v=1">
+<script src="../assets/visual-lessons.js?v=1" defer></script>
+<script src="../assets/visual-guide.js?v=1" defer></script>
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<script src="../assets/papers/other-02.js?v=20261221m" defer></script>
+<script src="../assets/papers/miura-data.js?v=20261220o1" defer></script>
+<script src="../assets/papers/miura-viz.js?v=aed42eec2b" defer></script>
+<script src="../assets/reader.js?v=12014e1825" defer></script>
+<!-- library frame -->
+<link rel="stylesheet" href="../assets/list.css?v=eb76df414453">
+<link rel="stylesheet" href="../assets/papers/page.css?v=1c1ddc69b6ef">
+<script src="../assets/papers/frame.js?v=158edb5a5810"></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/papers/list.js?v=c852804a401d" defer></script>
+<script src="../assets/papers/page.js?v=f51caef6679d" defer></script>
+<script src="../assets/workspace.js?v=5b76f5fb2d62" defer></script>
+<!-- /library frame -->
+</head>
+<body data-view="papers" data-problem="other-02">
+<a class="skip" href="#paper">Skip to the paper</a>
+
+<!-- library frame -->
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<script>if(document.documentElement.classList.contains('list-beside'))document.getElementById('nav').hidden=false</script>
+<main id="main" tabindex="-1">
+<div class="paper-bar">
+<div class="crumbs"><span class="mono">Other-02</span><b>How many Miura-ori patterns allow exactly 8 flips?</b></div>
+<nav class="paper-links" aria-label="About this problem"><a href="../problems/other-02.html">Problem page</a><a href="../publications/other-02.html">Citation</a></nav>
+</div>
+<!-- /library frame -->
+<section class="intro">
+ <p class="kicker">Read a real paper</p>
+ <h1>The degree-eight case of the Miura-ori flip-graph degree bound</h1>
+ <p class="lede">Simon Watts’s eight-page paper from 2026 that settled the first open case of Chakshu Gupta’s degree conjecture: how fast the number of Miura-ori patterns with exactly 8 possible flips grows. Tap or hover any sentence, formula, table or proof and the panel explains it in everyday words, with pictures to play with. Tap again to zoom out.</p>
+ <div class="tools">
+  <button type="button" class="btn primary" id="start">Walk me through it</button>
+  <button type="button" class="btn" id="labels" aria-pressed="false">Show the parts</button>
+  <button type="button" class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
+  <a class="btn ghost" href="https://doi.org/10.5281/zenodo.22073084" rel="noopener">Original on Zenodo</a>
+ </div>
+ <nav class="roadmap" aria-label="How the paper is built" id="roadmap"></nav>
+ <div class="progress" aria-live="polite"><span class="bar"><i id="pbar"></i></span><span id="ptext">0 of 0 parts explored</span></div>
+</section>
+
+<aside class="gloss" id="gloss" hidden aria-label="Symbols used in the paper"><div class="gloss-in" id="glossList"></div></aside>
+
+<div class="reader">
+ <article class="sheet" id="paper" tabindex="-1">
+  <p class="copynote">The paper’s own text, formulas, numbering, tables and references, reproduced under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> from the Zenodo record, version 1.0 (18 August 2026). Changes: the paper is set as a web page, so line breaks and page breaks differ, the list of certificate steps in Section 8 is set as a list, and the verifier’s file name is shown as plain text. The citable original is on <a href="https://doi.org/10.5281/zenodo.22073084" rel="noopener">Zenodo</a>, and a Lean 4 check of its argument, from Gupta’s results taken as stated inputs, is on <a href="https://github.com/SimonRJ/lean-proofs/tree/main/other-02" rel="noopener">GitHub</a>. This is a preprint and has not been peer reviewed.</p>
+
+  <header class="r front" data-r="front">
+   <p class="r journal" data-r="kind">Zenodo preprint · doi:10.5281/zenodo.22073084 · Version 1.0 · 18 August 2026 · Contributor: Chakshu Gupta · License: CC BY 4.0</p>
+   <h2 class="r ptitle" data-r="title">The degree-eight case of the Miura-ori<br>flip-graph degree bound</h2>
+   <p class="r pauthor" data-r="author">Simon Watts</p>
+   <div class="r abstract" data-r="abstract"><p class="abs-h">Abstract.</p><p><span class="r" data-r="abs1">Gupta recently gave a uniform construction for the degree sequence of the $m\times n$ Miura-ori flip graph.</span> <span class="r" data-r="abs2">On the high region $m,n\ge d-1$, the number $E_d(m,n)$ of degree-$d$ vertices is unconditionally a symmetric polynomial of degree at most $d-2$ in each variable.</span> <span class="r" data-r="abs3">Its conjectured total-degree bound rests on showing that every non-single-side remainder $R_{(a,b)}$ has degree at most $d-3$; this is proved for separable families and was left open for non-separable families from $d=8$ onward.</span></p>
+    <p><span class="r" data-r="abs4">We prove the degree-$8$ bound.</span> <span class="r" data-r="abs5">First, the column transfer argument is refined with separate markers for strict minima and strict maxima. This shows that every split count $N_{(a,b)}$, and hence every remainder $R_{(a,b)}$, is itself a single polynomial on $m,n\ge d-1$, with degree at most $d-2$ in each variable.</span> <span class="r" data-r="abs6">Second, Gupta’s envelope parameter count gives the unconditional growth bound $E_8(m,n)=O((m+n)^{11})$.</span> <span class="r" data-r="abs7">Exact transfer-matrix counts at $42$ high-region points then identify Gupta’s displayed formula for $p_8$ without assuming the conjectured total-degree bound.</span> <span class="r" data-r="abs8">Subtracting the single-side contribution leaves an aggregate remainder polynomial of total degree $5$; positivity therefore forces each split remainder polynomial on the high quadrant to have degree at most $5$.</span> <span class="r" data-r="abs9">Five additional exact boundary-row certificates, together with the split-refined polynomiality theorem and symmetry, give the same bound on every unbounded boundary strip.</span> <span class="r" data-r="abs10">Thus the degree-$8$ instance of Gupta’s remainder degree conjecture holds.</span></p></div>
+   <p class="r msc" data-r="msc"><small>Date: 18 August 2026. DOI: 10.5281/zenodo.22073084. 2020 <em>Mathematics Subject Classification.</em> Primary 05A15; Secondary 05C07, 05C30, 52C07. <em>Key words and phrases.</em> Miura-ori, origami flip graph, degree sequence, transfer matrix, computer-assisted proof, quasi-polynomial.</small></p>
+  </header>
+
+  <section class="r sec" data-r="s1">
+   <h3>1. Introduction</h3>
+   <p class="r" data-r="s1-p1"><span class="r" data-r="intro1">The vertices of the Miura-ori flip graph may be represented by integer height functions on an $m\times n$ grid, and the degree of a vertex is the number of strict local extrema of the corresponding height function; see [2, 3].</span> <span class="r" data-r="intro2">Write $E_d(m,n)$ for the number of height functions with exactly $d$ extrema. If $a$ of the extrema are minima and $b$ are maxima, write $N_{(a,b)}(m,n)$ for the corresponding split count.</span> <span class="r" data-r="intro3">Negation exchanges minima and maxima, and therefore
+    <span class="eq tagged"><span class="tag">(1)</span>$$E_d(m,n)=\sum_{\substack{a+b=d\\1\le a\le b}}(2-\delta_{ab})N_{(a,b)}(m,n).$$</span></span></p>
+   <p class="r" data-r="s1-p2"><span class="r" data-r="env1">Gupta’s envelope construction shows that for every fixed $d$, $E_d$ is piecewise quasi-polynomial on the whole parameter space and, more strongly, agrees on
+    $$H_d:=\{(m,n):m,n\ge\max(d-1,2)\}$$
+    with a single symmetric polynomial $p_d(m,n)$ of degree exactly $d-2$ in each variable [3, Theorem 8.9].</span> <span class="r" data-r="env2">The existence, symmetry, high region and per-axis degree are unconditional.</span> <span class="r" data-r="env3">For $d\ge5$, however, the assertion that the <em>total</em> degree is $d-2$ depends on the following degree bound [3, Conjecture 7.2]:
+    <span class="eq tagged"><span class="tag">(2)</span>$$\deg R_{(a,b)}\le d-3,$$</span>
+    where $R_{(a,b)}$ counts the configurations whose apexes do not all lie on one boundary side.</span> <span class="r" data-r="env4">Gupta proves (2) for separable families and verifies every family through $d=7$ by exact enumeration; the non-separable residual is left open for $d\ge8$ [3, Section 10.2].</span></p>
+   <p class="r" data-r="s1-p3"><span class="r" data-r="purpose">The purpose of this note is to settle $d=8$.</span> <span class="r" data-r="ing0">The proof has three ingredients.</span> <span class="r" data-r="ing1">First, Gupta’s transfer-matrix polynomiality argument admits a split refinement that tracks minima and maxima separately.</span> <span class="r" data-r="ing2">Second, the envelope parameter count supplies a coarse but unconditional total-degree bound of $11$, after which only $42$ exact transfer-matrix values are needed to identify the high-region polynomial uniquely.</span> <span class="r" data-r="ing3">Third, positivity transfers the resulting aggregate degree drop to each split; a short boundary certificate rules out a degree-$6$ strip below the high region.</span></p>
+   <div class="r thm" data-r="thm11"><span class="r" data-r="thm11-a"><b>Theorem 1.1.</b> <em>For every split $(a,b)$ with $a+b=8$ and $1\le a\le b$, the remainder $R_{(a,b)}$ is piecewise polynomial on $\{m,n\ge2\}$ with every polynomial piece of total degree at most $5$.</em></span> <span class="r" data-r="thm11-b"><em>On the high region $m,n\ge7$, it agrees with a single polynomial of total degree at most $5$.</em></span> <span class="r" data-r="thm11-c"><em>Consequently the degree-$8$ instance of Gupta’s Conjecture 7.2 holds, including the previously open non-separable residual.</em></span></div>
+  </section>
+
+  <section class="r sec" data-r="s2">
+   <h3>2. Preliminaries from the envelope construction</h3>
+   <p class="r" data-r="pre1">We use three results of [3]. First, a height function with $d$ extrema is determined by at most
+    <span class="eq tagged"><span class="tag">(3)</span>$$3\left\lfloor\frac d2\right\rfloor-1$$</span>
+    integer parameters [3, Corollary 3.7]. If the smaller extremum class has $k$ cells, these parameters may be taken to be the $2k$ apex coordinates together with $k-1$ relative offsets.</p>
+   <p class="r" data-r="pre2">Second, for $d=8$ the high-region count is a symmetric polynomial $P_8(m,n)$ satisfying
+    <span class="eq tagged"><span class="tag">(4)</span>$$\deg_mP_8\le6,\qquad\deg_nP_8\le6,$$</span>
+    and $P_8(m,n)=E_8(m,n)$ for all $m,n\ge7$ [3, Theorem 8.9]. We write $P_8$ here rather than $p_8$ to emphasize that no total-degree conclusion is being assumed.</p>
+   <p class="r" data-r="pre3">Third, on the domain $m,n\ge2$, Gupta’s single-side decomposition states
+    <span class="eq tagged"><span class="tag">(5)</span>$$N_{(a,b)}(m,n)=2f_{(a,b)}(n)+2f_{(a,b)}(m)+R_{(a,b)}(m,n),$$</span>
+    where $R_{(a,b)}\ge0$ and
+    <span class="eq tagged"><span class="tag">(6)</span>$$f_{(a,b)}(x)=\begin{cases}(1+\delta_{ab})\binom{x-2}{d-2},&|a-b|\le1,\\0,&|a-b|&gt;1.\end{cases}$$</span>
+    See [3, Lemmas 6.2–6.3].</p>
+   <p class="r" data-r="pre4">At $d=8$ only the balanced split $(4,4)$ contributes a single-side term, and hence the total single-side contribution to $E_8$ is
+    <span class="eq tagged"><span class="tag">(7)</span>$$S_8(m,n)=4\binom{m-2}6+4\binom{n-2}6.$$</span></p>
+  </section>
+
+  <section class="r sec" data-r="s3">
+   <h3>3. Split-refined polynomiality on the high region</h3>
+   <p class="r" data-r="s3-intro">The high-region theorem in [3, Section 8] marks all extrema with one variable. For the remainder argument we need the corresponding statement for a fixed split. The refinement is coefficientwise, but the sharp onset $d-1$ requires one observation about the boundary term.</p>
+   <p class="r" data-r="munu">For a height function $h$, let $\mu(h)$ and $\nu(h)$ denote its numbers of strict minima and strict maxima.</p>
+   <div class="r thm" data-r="thm31"><span class="r" data-r="thm31-a"><b>Theorem 3.1</b> (split-refined polynomiality)<b>.</b> <em>Let $a,b\ge1$ and $d=a+b\ge3$. For every fixed $m\ge2$, the function</em>
+    $$n\longmapsto N_{(a,b)}(m,n)$$
+    <em>agrees on $n\ge d-1$ with a polynomial of degree at most $d-2$. The analogous statement holds with $m$ and $n$ interchanged.</em></span> <span class="r" data-r="thm31-b"><em>Consequently $N_{(a,b)}$ agrees on $m,n\ge d-1$ with a single symmetric polynomial $P_{(a,b)}(m,n)$ satisfying</em>
+    $$\deg_mP_{(a,b)},\ \deg_nP_{(a,b)}\le d-2.$$</span>
+    <span class="r" data-r="thm31-c"><em>For every fixed $m\ge2$, the same row-polynomial statement holds for the remainder $R_{(a,b)}(m,n)$ on $n\ge d-1$, and similarly with the variables interchanged. On $m,n\ge d-1$ the remainder is a single bivariate polynomial, obtained by subtracting the explicit single-side polynomials of Lemma 6.3 of [3].</em></span></div>
+   <div class="r proof" data-r="thm31-pf">
+    <p><span class="r" data-r="t31-1"><em>Proof.</em> Fix $m$. Replace Gupta’s one-variable extremum enumerator by
+    $$c_{m,n}(x,y)=\sum_hx^{\mu(h)}y^{\nu(h)}.$$</span> <span class="r" data-r="t31-2">For three consecutive columns (prev, cur, next), the middle-column minima and maxima are determined locally. In the mod-$3$ colouring model, if the common neighbour colour is $c$ and the cell colour is $c'$, then $c\equiv c'+1\pmod3$ gives a minimum and $c\equiv c'-1\pmod3$ a maximum; Gupta uses this same colour-rotation-invariant rule in the split-refined computation described in Section 9.2 of [3].</span> <span class="r" data-r="t31-3">Weighting a transfer by $x^{\#\min}y^{\#\max}$ gives a finite matrix $T_m(x,y)$ and boundary vectors $u(x,y),v(x,y)$ with
+    $$\sum_{n\ge2}c_{m,n}(x,y)z^n=z^2u(x,y)^\top\bigl(I-zT_m(x,y)\bigr)^{-1}v(x,y).$$
+    Thus $\sum_{n\ge2}N_{(a,b)}(m,n)z^n$ is the coefficient $[x^ay^b]$ of this rational function.</span></p>
+    <p><span class="r" data-r="t31-4">At $(x,y)=(0,0)$ the transfer matrix is exactly Gupta’s extremum-free matrix $T_0$. Write
+    $$T_m(x,y)=T_0+\sum_{r+s\ge1}x^ry^sB_{r,s}.$$
+    The Neumann-series proof of [3, Lemma 8.2] therefore applies coefficientwise: a term contributing to $[x^ay^b]$ contains only finitely many perturbation factors and has no pole except those already present in the resolvent of $T_0$.</span> <span class="r" data-r="t31-5">Global colour rotation preserves not only the number of extrema but their types, so Gupta’s rotation-quotient argument [3, Lemma 8.5] again leaves $z=1$ as the sole pole. Hence every fixed-split row count is eventually polynomial.</span></p>
+    <p><span class="r" data-r="t31-6">The per-axis degree bound is unchanged. Gupta’s contraction in [3, Lemma 8.7] collapses maximal frozen runs and preserves the entire extremum set, hence separately preserves the minima and maxima. A configuration with $d=a+b$ extrema has at most $d-1$ frozen runs, so every fixed-split row polynomial has degree at most $d-2$.</span></p>
+    <p><span class="r" data-r="t31-7">It remains to retain the sharp onset $n\ge d-1$. Decompose the boundary vectors by type,
+    $$u=\sum_{r,s\ge0}x^ry^su_{r,s},\qquad v=\sum_{r,s\ge0}x^ry^sv_{r,s},$$
+    where $r+s\ge1$ for a boundary column by [3, Lemma 8.4]. Let $\Pi$ and $Q=I-\Pi$ be Gupta’s extremum-free count-block projection. The boundary-shaving identity of [3, Lemma 8.6] refines by sign:
+    <span class="eq tagged"><span class="tag">(8)</span>$$u_{1,0}^\top Q=u_{0,1}^\top Q=0,\qquad Qv_{1,0}=Qv_{0,1}=0.$$</span></span> <span class="r" data-r="t31-8">Indeed, Gupta’s proof shows more than the untyped identity. If the sole boundary extremum of the relevant column is a maximum, its unique valid extremum-free predecessor is the uniform shift one level above and itself has one maximum; for a sole minimum the unique shift is one level below and itself has one minimum. Thus the fixed-point correspondence preserves the extremum type, proving (8); the left-boundary identities follow by reflection.</span></p>
+    <p><span class="r" data-r="t31-9">Now repeat the numerator-degree estimate of [3, Lemma 8.7]. In a term contributing to $[x^ay^b]$, let $i,i'\ge1$ be the <em>total</em> numbers of extrema in the two boundary factors and let $j_1,\dots,j_k\ge1$ be the total marker degrees of the $k$ bulk perturbations. Then
+    $$i+i'+j_1+\cdots+j_k=d.$$
+    Only these total marker degrees enter Gupta’s estimate. Whenever $i=1$ or $i'=1$, (8) removes the same factor $I-zQ$ as in the unrefined proof. Consequently the numerator again has degree at most $2d-3$ over a denominator $(1-z)^{d-1}$, so the coefficients agree with a polynomial for $n\ge d-1$. This proves the row statement with degree at most $d-2$.</span></p>
+    <p><span class="r" data-r="t31-10">Transposition of the grid fixes the normalized corner and preserves minima and maxima, so the same statement holds in the other variable. Applying Gupta’s bivariate interpolation lemma [3, Lemma 8.8] yields a single bivariate polynomial on $m,n\ge d-1$, and transposition makes it symmetric. Finally, Lemma 6.3 of [3] expresses $R_{(a,b)}$ as this split count minus explicit one-variable polynomials, proving the last assertion. $\square$</span></p></div>
+  </section>
+
+  <section class="r sec" data-r="s4">
+   <h3>4. An unconditional total-degree bound</h3>
+   <p class="r" data-r="s4-intro">The parameter count is stronger than is needed for existence of $P_8$, but it removes the only possible degree-$12$ ambiguity left by the bidegree bound (4).</p>
+   <div class="r thm" data-r="lem41"><b>Lemma 4.1.</b> <em>On the high region,</em>
+    $$E_8(m,n)=O\bigl((m+n)^{11}\bigr).$$
+    <em>Consequently the polynomial $P_8$ has total degree at most $11$.</em></div>
+   <div class="r proof" data-r="lem41-pf"><p><span class="r" data-r="l41-1"><em>Proof.</em> Let a height function have $a$ minima and $b$ maxima, $a+b=8$, and put $k=\min(a,b)\le4$. If necessary negate the height function, so that it is encoded by the smaller extremum class. Its $k$ apexes contribute $2k$ coordinates. Each row coordinate lies in $[1,m]$ and each column coordinate in $[1,n]$, so there are at most $(mn)^k$ coordinate choices.</span></p>
+    <p><span class="r" data-r="l41-2">Normalize by $h(1,1)=0$. Instead of the $k$ offsets themselves, use the $k-1$ differences from one distinguished offset. Since a height function changes by exactly $1$ along every grid edge, it is $1$-Lipschitz in the grid distance. Hence every offset difference has absolute value at most
+    $$(m-1)+(n-1)=m+n-2.$$</span></p>
+    <p><span class="r" data-r="l41-3">Thus the number of possible parameter tuples is
+    $$O\bigl((mn)^k(m+n)^{k-1}\bigr)=O\bigl((m+n)^{3k-1}\bigr)=O\bigl((m+n)^{11}\bigr).$$
+    The envelope correspondence is injective, so the same bound holds for the number of height functions. Summing over the finitely many splits preserves it.</span></p>
+    <p><span class="r" data-r="l41-4">Now $P_8$ agrees with $E_8$ on the infinite quadrant $m,n\ge7$. If $P_8$ had total degree $r&gt;11$, its highest homogeneous part would be a nonzero homogeneous polynomial $H_r$. Some positive direction $(\alpha,\beta)$ has $H_r(\alpha,\beta)\ne0$, and then $P_8(\lfloor\alpha t\rfloor,\lfloor\beta t\rfloor)$ would have order $t^r$, contradicting the preceding growth bound. Therefore $\deg P_8\le11$. $\square$</span></p></div>
+  </section>
+
+  <section class="r sec" data-r="s5">
+   <h3>5. A six-row uniqueness certificate</h3>
+   <p class="r" data-r="disp9">Gupta displays the following candidate polynomial in [3, Section 9]:
+    <span class="eq tagged"><span class="tag">(9)</span>$$\hat p_8\left(m,n\right)=\tfrac1{180}\left(m^6+n^6\right)-\tfrac1{60}\left(m^5+n^5\right)+3\left(m^4n+mn^4\right)+\tfrac{14}3\left(m^3n^2+m^2n^3\right)+\tfrac{95}{36}\left(m^4+n^4\right)+\tfrac{91}3\left(m^3n+mn^3\right)+210m^2n^2-\tfrac{1399}{12}\left(m^3+n^3\right)-\tfrac{2780}3\left(m^2n+mn^2\right)-\tfrac{41609}{45}\left(m^2+n^2\right)-\tfrac{11822}3mn+{\tfrac{125353}5\left(m+n\right)-56788}.$$</span></p>
+   <p class="r" data-r="circ">The interpolation used to display this formula restricts to total degree at most $6$, so (9) alone does not establish the open degree bound. The following observation removes that circularity.</p>
+   <div class="r thm" data-r="lem51"><b>Lemma 5.1</b> (six-row uniqueness)<b>.</b> <em>Let $P,Q\in\mathbb Q[m,n]$ be symmetric polynomials of degree at most $6$ in each variable, and suppose</em>
+    $$\deg_{\mathrm{tot}}(P-Q)\le11.$$
+    <em>If</em>
+    $$P(r,s)=Q(r,s)$$
+    <em>for every $r\in\{7,8,9,10,11,12\}$ and every $s\in\{7,8,9,10,11,12,13\}$, then $P=Q$.</em></div>
+   <div class="r proof" data-r="lem51-pf"><p><span class="r" data-r="l51-1"><em>Proof.</em> Put $D=P-Q$. For each fixed $r\in\{7,\dots,12\}$, the polynomial $D(r,n)$ has degree at most $6$ in $n$ and vanishes at the seven distinct points $n=7,\dots,13$. Hence $D(r,n)$ is identically zero.</span> <span class="r" data-r="l51-2">Therefore
+    $$q(m):=\prod_{r=7}^{12}(m-r)$$
+    divides $D$ in $\mathbb Q[m,n]$. Symmetry of $D$ similarly gives $q(n)\mid D$. Since $q(m)$ and $q(n)$ are coprime, $q(m)q(n)\mid D$.</span> <span class="r" data-r="l51-3">Any nonzero such $D$ has total degree at least $12$, contradicting $\deg_{\mathrm{tot}}D\le11$. Thus $D=0$. $\square$</span></p></div>
+  </section>
+
+  <section class="r sec" data-r="s6">
+   <h3>6. Exact transfer-matrix certificate</h3>
+   <p class="r" data-r="s6-p1"><span class="r" data-r="s6-1">The values in Table 1 were computed by exact integer dynamic programming using the column transfer recurrence of [3, Lemma 8.1].</span> <span class="r" data-r="s6-2">A column is a proper $3$-colouring of the path $P_m$; consecutive columns are admissible when they differ entrywise. States are admissible ordered pairs of consecutive columns. A transition $(a,b)\to(b,c)$ adds the exact number of extrema carried by the middle column $b$ in the triple $(a,b,c)$, while the initial and final vectors add boundary-column extrema.</span> <span class="r" data-r="s6-3">Global colour rotation has three elements, so fixing the normalized corner is equivalent to taking one third of the colour-orbit count. All arithmetic in the dynamic program is integral.</span></p>
+   <div class="r ptab" data-r="tab1"><table><caption><span class="sc">Table 1.</span> Exact values of $E_8(m,n)$ used in the certificate. Columns are $n=7,\dots,13$.</caption>
+    <thead><tr><th>$m\backslash n$</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th></tr></thead>
+    <tbody>
+     <tr><th>7</th><td>215820</td><td>348128</td><td>523690</td><td>749616</td><td>1033728</td><td>1384596</td><td>1811578</td></tr>
+     <tr><th>8</th><td>348128</td><td>540028</td><td>788332</td><td>1101364</td><td>1488232</td><td>1958864</td><td>2524048</td></tr>
+     <tr><th>9</th><td>523690</td><td>788332</td><td>1124264</td><td>1541080</td><td>2049230</td><td>2660056</td><td>3385832</td></tr>
+     <tr><th>10</th><td>749616</td><td>1101364</td><td>1541080</td><td>2079684</td><td>2729024</td><td>3501912</td><td>4412164</td></tr>
+     <tr><th>11</th><td>1033728</td><td>1488232</td><td>2049230</td><td>2729024</td><td>3540916</td><td>4499244</td><td>5619422</td></tr>
+     <tr><th>12</th><td>1384596</td><td>1958864</td><td>2660056</td><td>3501912</td><td>4499244</td><td>5667972</td><td>7025164</td></tr>
+    </tbody></table></div>
+   <p class="r" data-r="hold">Direct substitution shows that every one of the $42$ integers in Table 1 equals $\hat p_8(m,n)$. As a nonessential hold-out check, the same computation at $n=14$ gives</p>
+   <div class="r ptab" data-r="tab14"><table><thead><tr><th>$m$</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead>
+    <tbody><tr><th>$E_8(m,14)$</th><td>2324864</td><td>3195476</td><td>4239808</td><td>5474644</td><td>6917984</td><td>8589080,</td></tr></tbody></table></div>
+   <p class="r" data-r="hold2">and these six values also agree with (9).</p>
+   <div class="r thm" data-r="prop61"><b>Proposition 6.1.</b> <em>On $m,n\ge7$ one has</em>
+    $$E_8(m,n)=P_8(m,n)=\hat p_8(m,n).$$
+    <em>In particular, $P_8$ has total degree $6$, and its degree-$6$ homogeneous part is</em>
+    $$\tfrac1{180}(m^6+n^6).$$</div>
+   <div class="r proof" data-r="prop61-pf"><p><em>Proof.</em> By (4) and Lemma 4.1, $P_8$ is symmetric, has degree at most $6$ in each variable and total degree at most $11$. The polynomial $\hat p_8$ is symmetric of total degree $6$, so $\deg_{\mathrm{tot}}(P_8-\hat p_8)\le11$. Table 1 supplies the hypotheses of Lemma 5.1, hence $P_8=\hat p_8$. $\square$</p></div>
+  </section>
+
+  <section class="r sec" data-r="s7">
+   <h3>7. The degree-eight remainder bound</h3>
+   <p class="r" data-r="eq10">Define the aggregate non-single-side count
+    <span class="eq tagged"><span class="tag">(10)</span>$$A_8(m,n):=E_8(m,n)-4\binom{m-2}6-4\binom{n-2}6.$$</span>
+    By (1), (5) and (6), for $m,n\ge2$ this is exactly
+    <span class="eq tagged"><span class="tag">(11)</span>$$A_8=2R_{(1,7)}+2R_{(2,6)}+2R_{(3,5)}+R_{(4,4)}.$$</span>
+    Each summand is nonnegative.</p>
+   <div class="r thm" data-r="prop71"><b>Proposition 7.1.</b> <em>The function $A_8$ agrees on $m,n\ge7$ with a polynomial of total degree exactly $5$.</em></div>
+   <div class="r proof" data-r="prop71-pf"><p><span class="r" data-r="p71-1"><em>Proof.</em> By Proposition 6.1, substitute (9) into (10). The only degree-$6$ terms of $\hat p_8$ are $\frac1{180}(m^6+n^6)$. The degree-$6$ part of $4\binom{m-2}6+4\binom{n-2}6$ is the same, since $4/6!=1/180$. Hence all degree-$6$ terms cancel and $\deg A_8\le5$.</span> <span class="r" data-r="p71-2">The degree-$5$ homogeneous part is
+    $$\frac{m+n}{15}\left(2m^4+43m^3n+27m^2n^2+43mn^3+2n^4\right),$$
+    which is nonzero, so the degree is exactly $5$. $\square$</span></p></div>
+
+   <section class="r sub" data-r="s71">
+    <h4>7.1. High-region split bound.</h4>
+    <div class="r thm" data-r="lem72"><b>Lemma 7.2</b> (polynomial growth on a quadrant)<b>.</b> <em>Let $F\in\mathbb Q[m,n]$ be nonnegative on all integer points of a cofinal positive quadrant. If</em>
+     $$F(m,n)=O\bigl((m+n)^k\bigr)$$
+     <em>on that quadrant, then $\deg_{\mathrm{tot}}F\le k$.</em></div>
+    <div class="r proof" data-r="lem72-pf"><p><em>Proof.</em> If $F$ had total degree $r&gt;k$, let $H_r$ be its nonzero leading homogeneous part. A nonzero polynomial cannot vanish on the whole open positive quadrant, so choose positive rational $\alpha,\beta$ with $H_r(\alpha,\beta)\ne0$. After clearing denominators, the integer ray $(m,n)=t(\alpha,\beta)$ lies in the quadrant for all large integral $t$. Along it,
+     $$F(t\alpha,t\beta)=H_r(\alpha,\beta)t^r+O(t^{r-1}).$$
+     Nonnegativity forces the leading coefficient on this ray to be positive, contradicting the assumed $O(t^k)$ bound. Thus $r\le k$. $\square$</p></div>
+    <p class="r" data-r="hi-bound"><span class="r" data-r="hb-1">By Theorem 3.1, every $R_{(a,b)}$ with $a+b=8$ is a genuine polynomial on $m,n\ge7$. From (11) and nonnegativity, $0\le R_{(a,b)}(m,n)\le A_8(m,n)$ for the balanced split, and $0\le R_{(a,b)}\le A_8/2$ for the other three folded splits. Proposition 7.1 gives $A_8=O((m+n)^5)$ there. Lemma 7.2 therefore yields
+     <span class="eq tagged"><span class="tag">(12)</span>$$\deg_{\mathrm{tot}}R_{(a,b)}\le5\qquad(m,n\ge7).$$</span></span>
+     <span class="r" data-r="hb-2">This is precisely where split-refined polynomiality removes the strip-chamber loophole: each remainder is one polynomial on the entire quadrant, not an unrelated polynomial representative on a thin Presburger cell.</span></p>
+   </section>
+
+   <section class="r sub" data-r="s72">
+    <h4>7.2. Boundary-strip completion.</h4>
+    <p class="r" data-r="strip1">To obtain the degree statement for the full piecewise-polynomial remainder, it remains to control the finitely many vertical strips $m=2,\dots,6$; horizontal strips then follow by symmetry. For fixed $m\ge2$, Theorem 3.1 makes each $R_{(a,b)}(m,n)$ a polynomial in $n$ of degree at most $6$ for $n\ge7$. The same is true of $A_8(m,n)$ by Gupta’s Lemma 8.7 and the explicit single-side subtraction.</p>
+    <p class="r" data-r="strip2">Table 2 gives exact values of $A_8(m,n)$ for $m=2,\dots,6$ and $n=7,\dots,13$, computed by the same integral transfer recurrence as Table 1. In every row the sixth forward difference is zero.</p>
+    <div class="r ptab" data-r="tab2"><table><caption><span class="sc">Table 2.</span> Boundary-strip certificate for $A_8(m,n)$. The final column is the sixth forward difference in $n$ across the seven displayed values.</caption>
+     <thead><tr><th>$m\backslash n$</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>$\Delta^6_n$</th></tr></thead>
+     <tbody>
+      <tr><th>2</th><td>292</td><td>920</td><td>2400</td><td>5396</td><td>10836</td><td>19952</td><td>34320</td><td>0</td></tr>
+      <tr><th>3</th><td>4548</td><td>10672</td><td>21686</td><td>39818</td><td>67776</td><td>108764</td><td>166498</td><td>0</td></tr>
+      <tr><th>4</th><td>20356</td><td>41308</td><td>74776</td><td>124644</td><td>195252</td><td>291412</td><td>418424</td><td>0</td></tr>
+      <tr><th>5</th><td>56850</td><td>104108</td><td>173028</td><td>268420</td><td>395622</td><td>560516</td><td>769544</td><td>0</td></tr>
+      <tr><th>6</th><td>120336</td><td>204688</td><td>320804</td><td>474596</td><td>672576</td><td>921872</td><td>1230244</td><td>0</td></tr>
+     </tbody></table></div>
+    <p class="r" data-r="strip3"><span class="r" data-r="st3-1">A polynomial of degree at most $6$ has zero sixth forward difference iff its degree is at most $5$. Hence
+     <span class="eq tagged"><span class="tag">(13)</span>$$\deg_nA_8(m,n)\le5\qquad(m=2,\dots,6,\ n\ge7).$$</span></span>
+     <span class="r" data-r="st3-2">For each fixed such $m$, (11) and nonnegativity again give $0\le R_{(a,b)}(m,n)\le A_8(m,n)$ up to the positive folded weight. Since $R_{(a,b)}(m,\cdot)$ is a genuine polynomial on $n\ge7$, the one-variable version of Lemma 7.2, together with (13), gives
+     $$\deg_nR_{(a,b)}(m,n)\le5\qquad(m=2,\dots,6).$$</span>
+     <span class="r" data-r="st3-3">Transposition gives the corresponding result for $n=2,\dots,6$. The remaining square $2\le m,n\le6$ is finite and may be refined into singleton pieces, which have degree zero.</span> <span class="r" data-r="st3-4">Together with (12), these regions form a finite piecewise-polynomial description of every $R_{(a,b)}$ on $m,n\ge2$, all of whose pieces have total degree at most $5$. This proves Theorem 1.1.</span></p>
+   </section>
+  </section>
+
+  <section class="r sec" data-r="s8">
+   <h3>8. Reproducibility and scope</h3>
+   <p class="r" data-r="s8-1">The computer-assisted part consists only of exact integer transfer counts. No floating-point arithmetic and no numerical polynomial fitting are used. The logical certificate is</p>
+   <ul class="r cert" data-r="cert">
+    <li>split-refined transfer polynomiality for each $N_{(a,b)}$,</li>
+    <li>Gupta’s unconditional bidegree bound $(6,6)$,</li>
+    <li>the parameter-count bound $\deg_{\mathrm{tot}}P_8\le11$,</li>
+    <li>$42$ exact high-region values,</li>
+    <li>symmetry and divisibility $\Longrightarrow P_8=\hat p_8$,</li>
+    <li>single-side subtraction and positivity $\Longrightarrow\deg R_{(a,b)}\le5$ on $m,n\ge7$,</li>
+    <li>$35$ exact boundary values with $\Delta^6_nA_8=0$,</li>
+    <li>split polynomiality and positivity on the boundary strips $\Longrightarrow\deg R_{(a,b)}\le5$ there.</li>
+   </ul>
+   <p class="r" data-r="s8-2"><span class="r" data-r="s8-2a">The six values at $n=14$ following Table 1 are hold-out checks only and are not used in the proof.</span> <span class="r" data-r="s8-2b">The ancillary verifier <code>miura_d8_verifier.py</code> implements the column-pair transfer recurrence with a cap of eight extrema, using integer arrays; it checks for negative entries after every transfer step to detect signed $64$-bit overflow. All evaluations of (9) are performed with exact rational arithmetic. The verifier also recomputes Table 2 and checks its sixth differences. The SHA-256 digest of the version accompanying this manuscript is recorded in the ancillary README.</span> <span class="r" data-r="s8-2c">Gupta’s public codebase supplies an independently developed implementation of the same transfer framework, and the split-refined min/max marker used in Theorem 3.1 is also noted computationally in Section 9.2 of [3].</span></p>
+  </section>
+
+  <section class="r sec" data-r="ack">
+   <h3>Acknowledgements and computational disclosure</h3>
+   <p class="r" data-r="ack-p">The argument was developed with substantial assistance from generative-AI systems in exploratory proof search, code drafting, symbolic checking and exposition. The mathematical certificate has therefore been written to expose all nontrivial logical reductions and all finite numerical data needed for independent checking. The author remains responsible for independently verifying the proof, code, references and novelty before submission.</p>
+  </section>
+
+  <section class="r refs" data-r="refs">
+   <h3>References</h3>
+   <ol>
+    <li class="r" data-r="ref1">L. Christensen, T. C. Hull, E. O’Neil, V. Pappano, N. Ter-Saakov, and K. Yang, <em>The origami flip graph of the $2\times n$ Miura-ori</em>, arXiv:2506.19700, 2025.</li>
+    <li class="r" data-r="ref2">C. Gupta, <em>Height functions on the $m\times n$ Miura-ori flip graph: degree sequence and diameter</em>, arXiv:2606.22614, 2026.</li>
+    <li class="r" data-r="ref3">C. Gupta, <em>One construction for the Miura-ori flip-graph degree sequence</em>, arXiv:2607.05567v2, 2026.</li>
+   </ol>
+  </section>
+
+  <section class="r sec" data-r="appA">
+   <h3>Appendix A. Expanded aggregate remainder</h3>
+   <p class="r" data-r="appA-p">For reference, exact subtraction in Proposition 7.1 gives
+    $$15A_8(m,n)=2m^5+45m^4n+15m^4+70m^3n^2+455m^3n-1610m^3+70m^2n^3+3150m^2n^2-13900m^2n-14295m^2+45mn^4+455mn^3-13900mn^2-59110mn+376728m+2n^5+15n^4-1610n^3-14295n^2+376728n-852660.$$
+    This expression is not needed for the degree argument; it is included to facilitate independent symbolic verification.</p>
+  </section>
+ </article>
+
+ <aside class="panel" id="panel" aria-label="Explanation" aria-live="polite">
+  <div class="panel-in" id="panelIn"></div>
+ </aside>
+</div>
+
+<!-- library frame -->
+<nav class="paper-pager" aria-label="Next and previous papers"><a href="../read/other-01.html"><span>← Previous paper</span>Other-01</a><a href="../read/other-05.html"><span>Next paper →</span>Other-05</a></nav>
+<!-- /library frame -->
+<footer class="foot">
+ <p>Paper: Simon Watts, <em>The degree-eight case of the Miura-ori flip-graph degree bound</em>, Zenodo preprint (2026), <a href="https://doi.org/10.5281/zenodo.22073084" rel="noopener">doi:10.5281/zenodo.22073084</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Explanations, pictures and checks on this page are by this site; every number in them was computed by computer.</p>
+ <p><a href="../#other-02">Back to Other-02</a></p>
+</footer>
+<!-- library frame -->
+</main>
+</div>
+<!-- /library frame -->
+</body></html>

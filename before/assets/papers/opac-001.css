@@ -1,0 +1,23 @@
+/* The word for word edition of OPAC-001. */
+#transcript h2.part{text-align:center;font-size:1.4em;margin:2.6em 0 1em;padding-top:1.2em;border-top:2px solid var(--line)}
+#transcript h2.part small{display:block;font:600 .56em/1.6 var(--sans);letter-spacing:.06em;color:var(--ink2)}
+#transcript .num{margin-right:.35em;font-variant-numeric:tabular-nums}
+#transcript .paper-contents a.part{margin-top:.7em;border-bottom:0}
+#transcript .paper-contents a.part b{font-weight:700}
+/* Wide tables and formulas scroll inside their own frame. */
+#transcript .ptable{overflow-x:auto;margin:1em 0;-webkit-overflow-scrolling:touch}
+#transcript .ptable table{display:table;margin:0 auto;font-size:.92em;line-height:1.4}
+#transcript .ptable :is(td,th){padding:.38em .65em;vertical-align:top;text-align:left}
+#transcript .ptable tr.rule>*{border-top:1px solid var(--ink2)}
+#transcript .ptable table{border-bottom:1px solid var(--ink2)}
+#paper #transcript .display-math{overflow-x:auto;overflow-y:hidden;padding:.35em 0;-webkit-overflow-scrolling:touch}
+#transcript .display-math .katex-display{margin:.3em 0}
+#paper #transcript pre{overflow-x:auto;white-space:pre;font-size:.82em;line-height:1.5;padding:.7em .8em;background:#f4f7f6;border-radius:6px}
+#transcript code{font-size:.86em;overflow-wrap:anywhere}
+#transcript figure img{display:block;margin:.4em auto}
+#transcript .ltx_bibitem{font-size:.94em;line-height:1.5}
+/* The hidden copy of each formula for screen readers must not widen the page. */
+#transcript .inline-math .katex{position:relative}
+#transcript .katex-mathml{left:0;max-width:1px}
+#paper{overflow-x:clip}
+#transcript .display-math .katex-html>.base{margin:.22em 0}

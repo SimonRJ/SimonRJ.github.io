@@ -1,0 +1,82 @@
+/* The problem list beside a problem, a Lean project and an explained paper.
+   This is the only place that says where the list stands, how wide it is and how it is spaced, so the list stays
+   still when the reader goes from one of these pages to another. Loaded by every page that shows the list
+   (research/tools/library_pages.py and paper_pages.py). Colours come from the page; papers/page.css sets them there. */
+html{
+ --list-left:24px;     /* from the edge of the window, or of the layout on a very wide window */
+ --list-width:296px;   /* up to the dividing line */
+ --list-top:24px;      /* from the top bar */
+ --list-gap:clamp(20px,2.4vw,40px);   /* from the dividing line to the problem, the project or the paper */
+ --list-tools:137px;   /* the switch and the key to the dots, above the first group */
+ --content:946px;      /* the widest text beside the list; lean/page.css has its own */
+ --page:calc(var(--list-left) + var(--list-width) + 1320px)   /* a paper is at most 1320px wide */
+}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jbmono-latin.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---------- the place ---------- */
+body .shell{display:flex;align-items:flex-start;gap:0;max-width:var(--page);min-height:70vh;margin-inline:auto;padding:0 0 0 var(--list-left)}
+#nav{flex:0 0 var(--list-width);width:var(--list-width);min-width:0;align-self:stretch;padding:var(--list-top) 12px 0 0;border-right:1px solid var(--line);background:var(--paper);font:15px/1.55 var(--sans)}
+#nav .nav-inner{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:hidden auto;padding:0 8px 24px 0;scroll-padding-top:54px;scrollbar-width:thin;scrollbar-gutter:stable}
+@media(min-width:961px){body .shell:has(>#nav[hidden]){padding-left:0}}
+body .shell>#main{flex:1 1 0;min-width:0}
+/* a paper has its own margins (papers/page.css) */
+body:not([data-problem]) .shell>#main{max-width:calc(var(--content) + 2*var(--list-gap));margin-inline:0;padding-inline:var(--list-gap);overflow-wrap:anywhere}
+body:not([data-problem]) #nav[hidden]~#main{margin-inline:auto}
+
+/* ---------- the list ---------- */
+#nav .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#nav .mono{font-family:var(--mono)}
+#nav .search{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;margin-bottom:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 5px 0 var(--paper)}
+#nav .search:focus-within{outline:2px solid var(--accent)}
+#nav #q{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px}
+#nav kbd{font:500 11px var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:1px 6px}
+#nav .navlink{display:flex;align-items:baseline;gap:7px;width:100%;min-height:36px;padding:9px 6px;border:0;border-radius:8px;background:none;color:var(--ink2);font-size:13px;font-weight:500;text-decoration:none;text-align:left;cursor:pointer}
+#nav .navlink:has(.l-none,.p-none){color:var(--muted)}
+#nav :is(.navlink,.sec-head):hover{background:var(--soft);color:var(--ink)}
+#nav .navlink[aria-current=page]{background:var(--accent);color:#fff}
+#nav .navlink .mono{font-size:11px;opacity:.7;flex:none}
+#nav .navlink .t{min-width:0;line-height:1.45;overflow-wrap:anywhere}
+#nav .dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+#nav .navlink[aria-current=page] .dot{box-shadow:0 0 0 1px #fff}
+#nav .navlink[aria-current=page] :is(.l-none,.p-none){box-shadow:inset 0 0 0 1.5px #fff}
+#nav .navsec{margin-top:12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden}
+#nav .items{display:flex;flex-direction:column;gap:2px;margin:0 6px 8px 4px;padding-left:4px;border-left:1px solid var(--line)}
+#nav .sec-head{display:flex;align-items:center;gap:10px;width:100%;padding:12px 10px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
+#nav .sec-name{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+#nav .sec-name b{font:700 14px var(--sans)}
+#nav .sec-name small{font-size:11.5px;line-height:1.45;color:var(--muted)}
+#nav .sec-count{font-size:11px;font-weight:600;color:var(--ink2);background:var(--paper);border:1px solid var(--line2);border-radius:999px;padding:1px 8px}
+#nav .chev{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .2s}
+#nav .sec-head[aria-expanded=false] .chev{transform:rotate(-45deg);margin-bottom:0}
+#nav .nomatch{padding:10px;font-size:13px;color:var(--muted)}
+/* the choice that an address such as ?status=open keeps */
+#nav .nav-kept{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:6px;font-size:13px;line-height:1.45;color:var(--ink2)}
+.nav-kept p{margin:0;min-width:0}.nav-kept b{display:block;color:var(--ink)}
+.nav-kept a{flex:none;display:flex;align-items:center;min-height:38px;font-weight:600;color:var(--accent)}
+
+/* Above the first group: a switch and a key to the dots (Lean projects, papers), or the key alone (problems).
+   They have the same height, so the first group starts at the same place in all three lists. */
+#nav .list-tools{margin-top:12px;min-height:var(--list-tools)}
+#nav .list-tools .seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px}
+#nav .list-tools .seg button{flex:1;min-height:38px;padding:0 8px;border:0;border-radius:6px;background:none;color:var(--ink2);font-size:13px;font-weight:600;cursor:pointer}
+#nav .list-tools .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+#nav .list-key{list-style:none;margin:10px 2px 0;padding:0;display:grid;gap:3px;font-size:12px;line-height:1.5;color:var(--muted)}
+#nav .list-key li{display:flex;align-items:center;gap:8px}
+#nav .list-tools-key p{margin:0 2px;padding:5px 0 9px;font-size:12px;line-height:1.5;font-weight:600;color:var(--ink2)}
+#nav .list-tools-key .list-key{margin-top:0}
+
+/* ---------- phones: the list opens above the page ---------- */
+@media(max-width:960px){
+ html{--side:clamp(20px,4vw,64px)}
+ body .shell{display:block;padding:0 var(--side)}
+ body:not([data-problem]) .shell>#main{max-width:var(--content);margin-inline:auto;padding-inline:0}
+ #nav{width:100%;padding:12px 0;border:0}
+ #nav .nav-inner{position:relative;top:0;max-height:56vh}
+ #nav .list-tools{min-height:0}
+ #nav .list-tools-key{display:none}
+ body[data-problem] .shell{padding:0}
+ body[data-problem] #nav{padding-inline:var(--side);border-bottom:1px solid var(--line)}
+}
+@media(max-width:760px){#nav .list-key{grid-template-columns:1fr 1fr}}
+@media print{#nav{display:none!important}body .shell{display:block;max-width:100%;padding:0}}
+@media(prefers-reduced-motion:reduce){#nav .chev{transition:none}}

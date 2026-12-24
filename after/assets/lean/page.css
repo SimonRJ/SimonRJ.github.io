@@ -1,0 +1,109 @@
+/* The Lean page (lean/index.html). The list is in list.css. Headings, boxes and formulas come from the problem
+   pages (workspace.css, library.css). This file adds the parts that only this page has. */
+html{--content:1180px}   /* list.css */
+body[data-view=lean] #main{overflow-wrap:anywhere;outline:0}
+body[data-view=lean] .hero{margin-bottom:24px}
+body[data-view=lean] .record-summary{max-width:70ch}
+
+/* the list: a dot says what Lean has for the problem */
+.l-full{background:#128a5b}.l-conditional{background:#d08700}.l-external{background:#4a6fa5}.l-none{box-shadow:inset 0 0 0 1.5px #9aa5ad}
+
+/* boxes */
+.ln-box{scroll-margin-top:16px;margin:0 0 24px;outline:0}
+.ln-box:focus-visible{outline:0}
+.ln-box .pb-body>*+*{margin-top:16px}
+.ln-lead{font-size:16px;line-height:1.6;color:var(--ink);max-width:75ch}
+.ln-note{font-size:14px;line-height:1.6;color:var(--muted);max-width:80ch}
+.ln-warn{font-size:14px;color:#833d0c}
+.ln-is-full{color:#0f6b48}.ln-is-conditional{color:#8a5200}.ln-is-external{color:#365a8f}.ln-is-none{color:var(--muted)}
+.ln-box code{font:500 .9em var(--mono);background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.ln-box .stmt{font-size:18px}
+.ln-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 36px;margin:14px 0}
+.ln-row:last-child{margin-bottom:2px}
+.ln-row>span{min-width:0;max-width:100%}
+.ln-row .katex-display{margin:0;padding:4px 2px}
+.ln-box .src{gap:4px 8px;line-height:1.6}
+.ln-link{border:0;background:none;padding:0;min-height:36px;cursor:pointer;color:var(--accent);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ln-code{margin:0;padding:16px 18px;border-radius:10px;background:#14161c;color:#e6e6e0;font:500 13.5px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:70vh;overflow:auto}
+
+/* complete and assumed */
+.ln-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.ln-group{border:1px solid var(--line);border-top:3px solid var(--mark);border-radius:8px;padding:14px 16px 16px;min-width:0}
+.ln-group h3{font:600 15px/1.4 var(--sans);color:var(--mark);margin-bottom:8px}
+.ln-group ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px;line-height:1.55;color:var(--ink2)}
+.ln-group li{position:relative;padding-left:24px;min-width:0}
+.ln-group li:before{position:absolute;left:0;top:0;content:var(--sign);color:var(--mark);font-weight:700}
+.is-proved{--mark:#0f6b48;--sign:'✓'}
+.is-clear{--mark:#0f6b48;--sign:'✓'}
+.is-assumed{--mark:#8a5200;--sign:'!';background:#fffaf0}
+.is-outside{--mark:#5b6b78;--sign:'–'}
+
+/* files and proof */
+.ln-facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin:0}
+.ln-facts dt{font-size:12px;font-weight:500;color:var(--muted)}
+.ln-facts dd{margin:2px 0 0;font-size:16px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.ln-btns{display:flex;flex-wrap:wrap;gap:10px}
+.ln-btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--accent);border:1px solid var(--accent);color:#fff!important;text-decoration:none;font:600 14px/1.35 var(--sans)}
+.ln-btn:hover{background:var(--accent-ink)}
+.ln-btn.alt{background:var(--panel);border-color:var(--line2);color:var(--accent-ink)!important}
+.ln-btn.alt:hover{background:var(--soft);border-color:var(--accent)}
+.ln-work{outline:0;scroll-margin-top:12px;border-top:1px solid var(--line);padding-top:16px}
+.ln-theorems{display:flex;flex-wrap:wrap;gap:8px}
+.ln-chip,.ln-more{min-height:40px;max-width:100%;padding:7px 12px;border:1px solid var(--line2);border-radius:7px;background:var(--panel);color:var(--ink);font:500 12.5px/1.4 var(--mono);text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.ln-chip.main{background:var(--soft);border-color:#8bb6ac;color:var(--accent-ink)}
+.ln-chip:hover,.ln-more:hover{border-color:var(--accent);color:var(--accent)}
+.ln-more{font-family:var(--sans);font-weight:600}
+.ln-picker{position:relative;margin:12px 0}
+.ln-file-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 14px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer}
+.ln-file-toggle:hover:not(:disabled){border-color:var(--accent)}
+.ln-file-text{flex:1;min-width:0;display:grid;gap:1px}
+.ln-file-toggle small{font-size:12px;color:var(--muted);white-space:nowrap}
+.ln-file-name{font:500 14px/1.4 var(--mono);overflow-wrap:anywhere}
+.ln-file-toggle[aria-expanded=false] .chev{transform:rotate(45deg)}
+.ln-file-toggle[aria-expanded=true] .chev{transform:rotate(225deg);margin:4px 4px 0 2px}
+.ln-files{border:1px solid var(--line2);border-top:0;border-radius:0 0 8px 8px;background:var(--panel);padding:12px;margin-top:-4px}
+.ln-files input{width:100%;min-height:44px;border:1px solid var(--line2);border-radius:7px;padding:0 12px;font-size:16px;margin-bottom:8px;background:var(--panel)}
+.ln-file-list{position:relative;max-height:min(46vh,420px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ln-folder{font:600 12px var(--mono);color:var(--muted);padding:10px 8px 4px;overflow-wrap:anywhere}
+.ln-file{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:40px;padding:6px 10px;border:0;border-radius:6px;background:none;color:var(--ink2);font:500 13px/1.4 var(--mono);text-align:left;cursor:pointer}
+.ln-file:hover{background:var(--soft)}
+.ln-file[aria-current=true]{background:var(--accent);color:#fff}
+.ln-file span{min-width:0;overflow-wrap:anywhere}
+.ln-file small{flex:none;font:500 12px var(--sans);opacity:.85}
+/* The code and its notes sit side by side when the box itself is wide enough. */
+#ln-viewer{container-type:inline-size}
+#ln-viewer .lv-work{grid-template-columns:minmax(0,1fr)}
+#ln-viewer .lv-explain{position:static;max-height:none}
+#ln-viewer:not(.lv-full) .lv-code{height:clamp(320px,62vh,820px)}
+#ln-viewer .lv-editor{box-shadow:none;border-radius:10px}
+#ln-viewer .lv-explain{border-radius:10px}
+@container (min-width:800px){
+ #ln-viewer .lv-work{grid-template-columns:minmax(0,2.1fr) minmax(270px,1fr)}
+ #ln-viewer:not(.lv-full) .lv-explain{max-height:calc(clamp(320px,62vh,820px) + 98px)}
+}
+
+/* build record */
+.ln-check{border-top:1px solid var(--line)}
+.ln-check>summary{cursor:pointer;padding:14px 0 0;font-weight:600;color:var(--accent);font-size:15px}
+.ln-check[open]>summary{padding-bottom:12px}
+.ln-check p{font-size:15px;line-height:1.6;color:var(--ink2);margin-top:8px}
+.ln-steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid}
+.ln-steps>li{counter-increment:s;position:relative;padding:18px 0 18px 46px;border-top:1px solid var(--line);min-width:0}
+.ln-steps>li:before{content:counter(s);position:absolute;left:0;top:16px;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--accent-ink);display:grid;place-items:center;font:600 14px var(--sans)}
+.ln-steps h3{font:600 16px/1.5 var(--sans)}
+.ln-pre{position:relative;margin-top:10px}
+.ln-pre pre{margin:0;padding:12px 76px 12px 14px;background:#14161c;color:#e6e6e0;border-radius:8px;font:500 13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;min-height:48px}
+.ln-copy{position:absolute;right:7px;top:7px;min-height:34px;padding:0 12px;border:1px solid #454b59;border-radius:6px;background:#262a35;color:#f1f1ee;font:600 12px var(--sans);cursor:pointer}
+body[data-view=lean] .sitefoot{margin-top:40px}
+
+@media(max-width:760px){
+ .ln-box .stmt{font-size:16px}
+ .ln-box{margin-bottom:18px}
+ .ln-facts{gap:10px 26px}
+ .ln-code{padding:14px 12px;font-size:12.5px}
+ .ln-steps>li{padding-left:0}
+ .ln-steps>li:before{position:static;margin-bottom:8px}
+ .ln-btns .ln-btn{flex:1 1 100%;justify-content:center;text-align:center}
+ #ln-viewer .lv-controls{gap:6px;padding:8px}
+ #ln-viewer .lv-steplabel{order:9}
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SS-05 · Giant components in Latin squares · Random structures</title>
+<meta name="description" content="Open · Random structures. Why might adding one row and one column split a giant network in two?">
+<link rel="canonical" href="https://simonrj.github.io/problems/ss-05.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="SS-05 · Giant components in Latin squares · Random structures"><meta property="og:url" content="https://simonrj.github.io/problems/ss-05.html">
+<meta property="og:description" content="Open · Random structures. Why might adding one row and one column split a giant network in two?">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SS-05 · Giant components in Latin squares · Random structures", "url": "https://simonrj.github.io/problems/ss-05.html", "description": "Open · Random structures. Why might adding one row and one column split a giant network in two?", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/ss-05.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SS-05 · Giant components in Latin squares · Random structures"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=35d6cab417c8">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1ab5149943b2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=eb76df414453">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=afa02abcb0b4" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=5b76f5fb2d62" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>SS-05 · Giant components in Latin squares</h1><div class="paper-actions"><a href="../simons-six/latin-squares/">Try the interactive example →</a></div><div class="paper-preview"><strong>Try it yourself</strong><span>From rows to a network · step through real examples, then see the evidence and where to start</span></div>
+<p>Open · Lean 4 — No project listed · No solution listed</p>
+<p>Posed by · Simon Watts (2026)</p>
+<p>Why might adding one row and one column split a giant network in two?</p>
+<p>Catalogue review · 2026-12-21</p>
+<h2 id="question">Question</h2>
+<p>Choose a labelled Latin square uniformly among all squares of order $n$. View its rows as permutations $\sigma_i$ from columns to symbols. Join $i,j$ when $\sigma_j\sigma_i^{-1}$ is an $n$-cycle. Let $C_1\ge C_2\ge C_3$ be the three largest component sizes, padding with zeros. Let $\rho$ be the positive solution of $\rho=1-\exp(-e\rho)$, where $e$ is Euler’s number.</p>
+<p>As $n\to\infty$, $$\frac{(C_1,C_2,C_3)}{n}\xrightarrow{\mathbb P}\begin{cases}(\rho,0,0)&amp;n\text{ even},\\[3pt](\rho/2,\rho/2,0)&amp;n\text{ odd}.\end{cases}$$</p>
+<p>A component is a group reachable by following edges. The prediction is about typical large squares. An n-cycle has sign (−1)ⁿ⁻¹. For even n edges cross parity classes. For odd n they stay inside a class. The conjectured giant fractions are about 91.74% or twice 45.87%.</p>
+<p>The table shows mean component fractions from a walk that switches cycles in Latin squares. There were 1,000 recorded states per order below 160 and 400 at each of 160 and 161. Successive observations are dependent. No mixing bound certifies uniformity.</p>
+<p>A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification.</p>
+<p><a href="https://simonrj.github.io/simons-six/latin-squares/">Simon’s Six, SS-05, posted 21 December 2026</a></p>
+<h2>References and resources</h2>
+<p><a href="https://simonrj.github.io/simons-six/latin-squares/">S. Watts, “Giant components in Latin squares,” Problem SS-05 in Simon’s Six: Six conjectures in combinatorics, Combinatorics Library, 21 December 2026. https://simonrj.github.io/simons-six/latin-squares/</a></p>
+<p><a href="../simons-six/literature/#latin-squares">What is already known?</a> · The closest results found, and what this question adds to them</p>
+<p><a href="https://arxiv.org/abs/1811.06389">Behague · Semi-perfect 1-Factorizations of the Hypercube</a></p>
+<p><a href="https://arxiv.org/abs/2402.06205">Gill, Mammoliti &amp; Wanless · Canonical labelling of Latin squares</a></p>
+<p><a href="https://arxiv.org/abs/2509.13125">Kwan, Petrova &amp; Sawhney · Parities in random Latin squares</a></p>
+<p><a href="https://arxiv.org/abs/2611.24564">Kopfová, Kwan, Montgomery &amp; Petrova · Asymptotic probabilities in random Latin squares</a></p>
+<p><a href="https://hexagonmath.org/pdf/2612.04133v1">Le · Hamiltonian Row Cycles in Almost Every Random Latin Square</a></p>
+<p><a href="https://arxiv.org/abs/math/0504589">Bollobás, Janson &amp; Riordan · Inhomogeneous random graphs</a></p>
+<p><a href="../simons-six/latin-squares/">Try it yourself</a> · From rows to a network · step through real examples, then see the evidence and where to start</p>
+<h2 id="video">Films</h2>
+<p>Problem video · it is drawn live on this page</p><div class="paper-more"><strong>From the same collection</strong><a href="../problems/ss-01.html">SS-01 · Character sign independence</a><a href="../problems/ss-02.html">SS-02 · Single-cut tree reconstruction</a><a href="../problems/ss-03.html">SS-03 · Disjoint balanced pairs</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

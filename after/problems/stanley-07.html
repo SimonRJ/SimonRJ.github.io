@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-07 · Nonnegativity of the cd-index · Face numbers</title>
+<meta name="description" content="Solved · Face numbers. Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-07.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-07 · Nonnegativity of the cd-index · Face numbers"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-07.html">
+<meta property="og:description" content="Solved · Face numbers. Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-07 · Nonnegativity of the cd-index · Face numbers", "url": "https://simonrj.github.io/problems/stanley-07.html", "description": "Solved · Face numbers. Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-07.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stanley-07 · Nonnegativity of the cd-index · Face numbers"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=35d6cab417c8">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1ab5149943b2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=eb76df414453">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=afa02abcb0b4" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=5b76f5fb2d62" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Stanley-07 · Nonnegativity of the cd-index</h1><div class="paper-actions"><a href="../read/stanley-07.html">Explore interactive paper →</a><a href="../publications/stanley-07.html">Publication</a><a href="https://arxiv.org/pdf/math/0410513">PDF</a></div><div class="paper-preview"><strong>Counting staircases on a solid with two letters</strong><span>Why the cd-index of a polytope is never negative · Our own full explanation with 5 pictures and activities</span></div>
+<p>Solved · Lean 4 — No project listed · Journal article</p>
+<p>Posed by · Richard Stanley (1994)</p>
+<p>Result by Kalle Karu (2004)</p>
+<p>Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>Let $P$ be a finite graded poset of rank $n+1$ with $\hat0$ and $\hat1$. For $S\subseteq[n]$ let $\alpha_P(S)$ be the number of chains of $P$ whose ranks (other than $0$ and $n+1$) are exactly $S$, and $\beta_P(S)=\sum_{T\subseteq S}(-1)^{|S-T|}\alpha_P(T)$.</p>
+<p>The $ab$-index is $\Phi_P(a,b)=\sum_{S\subseteq[n]}\beta_P(S)\,u_S$ in noncommuting variables, where $u_S=u_1\cdots u_n$ with $u_i=b$ if $i\in S$ and $u_i=a$ otherwise.</p>
+<p>If $P$ is Eulerian (every interval $[x,y]$ with $x&lt;y$ has equally many elements of even and odd rank), there is a unique polynomial $\Psi_P(c,d)$ in noncommuting $c,d$ with $\Phi_P(a,b)=\Psi_P(a+b,\ ab+ba)$: the $cd$-index.</p>
+<p>$P$ is Gorenstein* if it is Eulerian and its proper part $P-\{\hat0,\hat1\}$ is Cohen–Macaulay (equivalently, its order complex is a homology sphere); face lattices of convex polytopes are examples.</p>
+<p>Question. If $P$ is a Gorenstein* poset, are all coefficients of the $cd$-index $\Psi_P(c,d)$ nonnegative?</p>
+<h2>Result</h2>
+<p>Theorem. The $cd$-index $\Psi_P(c,d)$ of every Gorenstein* poset $P$ has nonnegative coefficients. More generally, nonnegativity holds for complete fans and regular CW-spheres.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1007/BF02572336">R. P. Stanley, Flag f-vectors and the cd-index, Math. Z. 216 (1994), 483–499.</a></p>
+<p><a href="https://doi.org/10.1112/S0010437X06001928">K. Karu, The cd-index of fans and posets, Compos. Math. 142 (2006), 701–718. arXiv:math/0410513.</a></p>
+<p><a href="https://arxiv.org/abs/math/0410513">Solution by Karu</a> · Compositio Mathematica 142 (2006), 701–718</p>
+<p><a href="https://doi.org/10.1112/S0010437X06001928">Journal article (DOI)</a></p>
+<p><a href="../read/stanley-07.html">Counting staircases on a solid with two letters</a> · Why the cd-index of a polytope is never negative · Our own full explanation with 5 pictures and activities</p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/stanley-07-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/stanley-07-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/stanley-01.html">Stanley-01 · The g-theorem for spheres</a><a href="../problems/stanley-02.html">Stanley-02 · Toric h-vectors of all polytopes</a><a href="../problems/stanley-03.html">Stanley-03 · Kalai’s 3ᵈ conjecture</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

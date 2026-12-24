@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-08 · The lonely runner conjecture · Diophantine approximation</title>
+<meta name="description" content="Partial · Diophantine approximation. All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of…">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-08.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-08 · The lonely runner conjecture · Diophantine approximation"><meta property="og:url" content="https://simonrj.github.io/problems/other-08.html">
+<meta property="og:description" content="Partial · Diophantine approximation. All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-08 · The lonely runner conjecture · Diophantine approximation", "url": "https://simonrj.github.io/problems/other-08.html", "description": "Partial · Diophantine approximation. All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-08.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-08 · The lonely runner conjecture · Diophantine approximation"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=6ea6d5f54b47">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=5976c33dd284">
+<link rel="stylesheet" href="../assets/library.css?v=2f209557b9a2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=27236b7041ca" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=454d54a96d96" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-08 · The lonely runner conjecture</h1><div class="paper-actions"><a href="../read/other-08.html">Explore interactive paper →</a></div><div class="paper-preview"><strong>The prime sieve on a circular track</strong><span>Explore the lattice estimates, prime sieve and calculations for both runner counts.</span></div>
+<p>Partial · Lean 4 — External files · Partial results</p>
+<p>Posed by · Jörg Wills (1967)</p>
+<p>All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of runners.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>Let $k\ge 2$ runners start together on a circular track of circumference $1$ at pairwise distinct constant speeds $v_1,\ldots,v_k$. At time $t$, runner $i$ is at $tv_i$ modulo $1$.</p>
+<p>Write $\lVert u\rVert=\min_{m\in\mathbb Z}|u-m|$. The shorter distance around the track between runners $i$ and $j$ is $\lVert t(v_i-v_j)\rVert$.</p>
+<p>For each runner $i$, is there a time $t_i\gt0$ such that $$\lVert t_i(v_i-v_j)\rVert\ge\frac1k\qquad\text{for every }j\ne i\,?$$ Different runners may have different lonely times.</p>
+<p>With speeds $1,2,3$ and $t=1/3$, the runners are at $1/3$, $2/3$ and $0$. All three are lonely at this instant.</p>
+<p>Allikvere’s revised 2026 preprint treats $14$ and $15$ runners by computer-assisted arguments, building on results for smaller groups.</p>
+<p>Later, unrefereed reports by Allikvere and Toner claim the sixteen-runner case and a deduction of the seventeen-runner case from it, respectively. The latter depends on the former.</p>
+<p>In the equivalent integer-speed problem, fix one runner at the origin and let $m=k-1$ others move. Dumitru and Nacu, and separately Peng, report that sufficiently large $m$ works when the $m$ distinct positive integer speeds are at most $(2+\varepsilon)m$ for some absolute $\varepsilon\gt0$.</p>
+<p>The linked Lean record concerns the bounded-speed result only. Arbitrary starting positions give a different problem.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Up to 15 runners. The last two cases are in a 2026 preprint. (Many authors, latest Allikvere)</li><li>Any large number of runners, if the speeds are whole numbers up to a little over twice that number. (December 2026 preprints)</li></ul>
+<h3>Still open</h3><ul><li>Any number of runners at any speeds.</li><li>The new reports for 16 and 17 runners need checking. 18 is open.</li></ul>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1006/jctb.1997.1770">W. Bienia, L. Goddyn, P. Gvozdjak, A. Sebő and M. Tarsi, Flows, View Obstructions, and the Lonely Runner, Journal of Combinatorial Theory, Series B 72 (1998), 1–9.</a></p>
+<p><a href="../lean/#other-08">Small cases and sieve checks</a> · David Silver’s separate project includes Lean proofs through ten runners. Larger cases also use external computations.</p>
+<p><a href="https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41">Silver’s scope and computational inputs</a></p>
+<p><a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&amp;version=1">Bounded speeds · Palomar proof</a></p>
+<p><a href="https://arxiv.org/abs/2609.02604v2">Fourteen and fifteen lonely runners</a> · Jaan Allikvere · arXiv preprint, version 2 · 2026</p>
+<p><a href="https://arxiv.org/pdf/2609.02604v2">Full text (PDF)</a></p>
+<p><a href="https://hexagonmath.org/2612.01658v1">Dumitru and Nacu on bounded integer speeds</a></p>
+<p><a href="https://arxiv.org/html/2612.20846v1">Peng’s reflection method for bounded speeds</a></p>
+<p><a href="https://doi.org/10.1007/BF01298332">Wills’s original approximation paper</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.23304361">Allikvere · sixteen runners, unrefereed</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.23552885">Toner · seventeen runners assuming sixteen, unrefereed</a></p>
+<p><a href="https://github.com/munimtechnologies/lonely-runner-16">Literature correction on the two deposits</a></p>
+<p><a href="https://doi.org/10.1006/jctb.1997.1770">Related article · DOI jctb.1997.1770</a></p>
+<p><a href="../read/other-08.html">The prime sieve on a circular track</a> · Explore the lattice estimates, prime sieve and calculations for both runner counts.</p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-08-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Three runners start together on a circular track. They run 1, 2 and 4 laps per minute.</p><p>0:08 · Pick the fastest runner. Mark a third of a lap on either side of her.</p><p>0:15 · At 10 seconds the nearest runner is exactly a third of a lap away. She is lonely.</p><p>0:21 · Keep going. Now watch the orange runner who runs two laps per minute.</p><p>0:27 · At 20 seconds the other two meet. Orange is a third of a lap from both.</p><p>0:32 · One runner left. Can the slowest runner get far enough away too?</p><p>0:38 · Yes. At 30 seconds both faster runners are half a lap away.</p><p>0:46 · Each had a lonely moment. They did not need to be lonely together.</p><p>0:52 · For k runners with distinct constant speeds, will each get a gap of at least 1/k of a lap?</p></details>
+<p><a href="../problems/videos/other-08-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Five runners start together at different steady speeds. Will each one get a fifth of a lap to herself at some time?</p><p>0:08 · Here the white runner does. But we need this for every choice of speeds.</p><p>0:14 · Proofs for small groups set a trap. A counterexample would need speeds whose product is not too big.</p><p>0:20 · A computer then shows that many primes divide that product. With enough primes, it becomes too big after all.</p><p>0:28 · Case by case, this now reaches 15 runners. Each extra runner makes the computer search much longer.</p><p>0:42 · Solved: small groups, and very large groups when the speeds stay in a narrow range.</p><p>0:51 · Still open: the conjecture for every group, whatever their speeds.</p></details><div class="paper-more"><strong>From the same collection</strong><a href="../problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="../problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="../problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

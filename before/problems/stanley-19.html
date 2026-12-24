@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-19 · Hecke monomial characters on the Kazhdan–Lusztig basis · Representations &amp; symmetric functions</title>
+<meta name="description" content="Partial · Representations &amp; symmetric functions. Keith McNulty’s preprints cover every partition through n = 10 and hook partitions of every size. The general case remains open.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-19.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-19 · Hecke monomial characters on the Kazhdan–Lusztig basis · Representations &amp; symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-19.html">
+<meta property="og:description" content="Partial · Representations &amp; symmetric functions. Keith McNulty’s preprints cover every partition through n = 10 and hook partitions of every size. The general case remains open.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-19 · Hecke monomial characters on the Kazhdan–Lusztig basis · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-19.html", "description": "Partial · Representations & symmetric functions. Keith McNulty’s preprints cover every partition through n = 10 and hook partitions of every size. The general case remains open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-19.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stanley-19 · Hecke monomial characters on the Kazhdan–Lusztig basis · Representations &amp; symmetric functions"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=6ea6d5f54b47">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=5976c33dd284">
+<link rel="stylesheet" href="../assets/library.css?v=2f209557b9a2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=27236b7041ca" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=454d54a96d96" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Stanley-19 · Hecke monomial characters on the Kazhdan–Lusztig basis</h1><div class="paper-actions"><a href="../read/stanley-19.html">Explore interactive paper →</a></div><div class="paper-preview"><strong>A billion pairs and no minus sign</strong><span>Haiman’s positivity checked up to size ten · Our own full explanation with 7 pictures and activities</span></div>
+<p>Partial · Lean 4 — No project listed · Partial results</p>
+<p>Posed by · Mark Haiman (1993)</p>
+<p>Keith McNulty’s preprints cover every partition through n = 10 and hook partitions of every size. The general case remains open.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>Let $H_n(q)$ be the Hecke algebra of $S_n$ (basis $T_w$, $(T_s-q)(T_s+1)=0$) and $C&#x27;_w=q^{-\ell(w)/2}\sum_{u\le w}P_{u,w}(q)T_u$ its Kazhdan–Lusztig basis.</p>
+<p>Let $\chi^\mu_q$ be the irreducible characters of $H_n(q)$. For $\lambda\vdash n$ the monomial character is the virtual character $\phi^\lambda_q=\sum_{\mu\vdash n}(K^{-1})_{\lambda\mu}\chi^\mu_q$ (with $K$ the Kostka matrix), the $q$-analogue of the $S_n$ class function with Frobenius characteristic $m_\lambda$.</p>
+<p>A polynomial $a_0+a_1q+\cdots+a_mq^m$ is symmetric if $a_i=a_{m-i}$ and unimodal if $a_0\le\cdots\le a_j\ge\cdots\ge a_m$ for some $j$.</p>
+<p>Conjecture (Haiman). For every $\lambda\vdash n$ and every $w\in S_n$, $q^{\ell(w)/2}\,\phi^\lambda_q(C&#x27;_w)$ is a polynomial in $q$ with nonnegative integer coefficients that is symmetric about $q^{\ell(w)/2}$ and unimodal.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Every shape and every shuffle of up to 10 cards. (McNulty, 2026 preprint, by computer)</li><li>Every hook shape, for any number of cards. (McNulty, December 2026 preprint)</li></ul>
+<h3>Still open</h3><ul><li>Shapes that are not hooks, from 11 cards on. That is 45 of the 56 shapes for 11 cards.</li><li>One proof that covers every shape at every size.</li></ul>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1090/S0894-0347-1993-1186961-9">M. Haiman, Hecke algebra characters and immanant conjectures, J. Amer. Math. Soc. 6 (1993), 569–595.</a></p>
+<p><a href="https://arxiv.org/abs/2610.41555">Hecke monomial characters on the Kazhdan–Lusztig basis</a> · The linked preprint reports a computational check through n = 10.</p>
+<p><a href="https://arxiv.org/pdf/2612.11330">Hook shapes in every size</a></p>
+<p><a href="../read/stanley-19.html">A billion pairs and no minus sign</a> · Haiman’s positivity checked up to size ten · Our own full explanation with 7 pictures and activities</p>
+<p><a href="../read/stanley-19b.html">Hooks: one hill for every rearrangement</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/stanley-19-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/stanley-19-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Pick a shape and a shuffle. A long calculation gives a row of whole numbers, drawn here as bars.</p><p>0:09 · Haiman predicted three things about the bars. Here are three examples where they hold.</p><p>0:16 · How far can a computer check? The list explodes: with 10 cards there are over 152 million cases.</p><p>0:24 · Keith McNulty found shortcuts that made it possible. Every case up to 10 cards agrees with the prediction.</p><p>0:30 · A computer cannot check every size. For hooks, McNulty’s second preprint gives a proof for all of them.</p><p>0:42 · Solved, in two preprints that are not yet refereed: everything up to 10 cards, and hooks of every size.</p><p>0:51 · Still open: shapes that are not hooks, as soon as there are 11 cards or more.</p></details><div class="paper-more"><strong>Related problems</strong><a href="../problems/stanley-09.html">Stanley-09 · Plethysm coefficients and Foulkes’ conjecture</a><a href="../problems/stanley-10.html">Stanley-10 · Kronecker coefficients</a><a href="../problems/stanley-11.html">Stanley-11 · Schubert structure constants</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

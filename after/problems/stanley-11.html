@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-11 · Schubert structure constants · Representations &amp; symmetric functions</title>
+<meta name="description" content="Solved · Representations &amp; symmetric functions. Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-11.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-11 · Schubert structure constants · Representations &amp; symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-11.html">
+<meta property="og:description" content="Solved · Representations &amp; symmetric functions. Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-11 · Schubert structure constants · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-11.html", "description": "Solved · Representations & symmetric functions. Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-11.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stanley-11 · Schubert structure constants · Representations &amp; symmetric functions"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=35d6cab417c8">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1ab5149943b2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=eb76df414453">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=afa02abcb0b4" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=5b76f5fb2d62" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Stanley-11 · Schubert structure constants</h1><div class="paper-actions"><a href="../read/stanley-11.html">Explore interactive paper →</a><a href="../publications/stanley-11.html">Publication 1</a><a href="https://arxiv.org/pdf/2612.22673">PDF 1</a><a href="../publications/stanley-11-2.html">Publication 2</a><a href="https://arxiv.org/pdf/2612.18835">PDF 2</a></div><div class="paper-preview"><strong>Multiply Schubert polynomials by moving boxes</strong><span>A counting rule for the numbers in a product · Our own full explanation with 6 pictures and activities</span></div>
+<p>Solved · Lean 4 — External files · Preprint</p>
+<p>Posed by · Richard Stanley (1999)</p>
+<p>Result by Thomas Lam and, independently, Hunter Spink and Vasu Tewari (2026)</p>
+<p>Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>For $w\in S_n$ the Schubert polynomial $\mathfrak{S}_w\in\mathbb{Z}[x_1,\dots,x_{n-1}]$ is defined by $\mathfrak{S}_{w_0}=x_1^{n-1}x_2^{n-2}\cdots x_{n-1}$ for the longest permutation $w_0$, and $\mathfrak{S}_{ws_i}=\partial_i\mathfrak{S}_w$ whenever $\ell(ws_i)&lt;\ell(w)$, where $\partial_if=\dfrac{f-s_if}{x_i-x_{i+1}}$ and $s_i$ swaps $x_i,x_{i+1}$.</p>
+<p>The Schubert polynomials (over $S_\infty=\bigcup_n S_n$) form a $\mathbb{Z}$-basis of $\mathbb{Z}[x_1,x_2,\dots]$; the structure constants $c^w_{uv}$ are defined by $\mathfrak{S}_u\mathfrak{S}_v=\sum_w c^w_{uv}\,\mathfrak{S}_w$. Geometrically they are intersection numbers on the flag variety, hence nonnegative integers.</p>
+<p>Problem. Find a combinatorial interpretation of the Schubert structure constants $c^w_{uv}$, thereby proving combinatorially that $c^w_{uv}\ge0$.</p>
+<h2>Result</h2>
+<p>Lam counts odd source words associated with the inversion diagrams of the permutations. This count equals the Schubert structure constant $c^w_{uv}$. Spink and Tewari express the structure constant as a sum of integer squares with positive rational weights. Both formulas give $c^w_{uv}\ge 0$.</p>
+<p>Both papers are preprints. Neither claims to settle the stronger computational complexity question.</p>
+<h2>References and resources</h2>
+<p><a href="https://math.mit.edu/~rstan/papers/problems.pdf">R. P. Stanley, Positivity problems and conjectures in algebraic combinatorics, in Mathematics: Frontiers and Perspectives (V. Arnold, M. Atiyah, P. Lax and B. Mazur, eds.), Amer. Math. Soc., Providence, RI, 2000, pp. 295–319.</a></p>
+<p><a href="https://arxiv.org/abs/2612.22673">T. Lam, A combinatorial rule for Schubert multiplication, preprint (2026). arXiv:2612.22673.</a></p>
+<p><a href="https://arxiv.org/abs/2612.18835">H. Spink and V. Tewari, A nonnegative formula for Schubert structure constants, preprint (2026). arXiv:2612.18835.</a></p>
+<p><a href="../lean/#stanley-11">Product.lean</a> · Thomas Lam’s inversion rule computes the coefficient of each Schubert polynomial in a product. The proof pads both inputs with fixed points to work in one common rank.</p>
+<p><a href="https://arxiv.org/abs/2612.22673">Separate proofs by Lam and by Spink and Tewari</a> · Two arXiv preprints · 2026</p>
+<p><a href="https://arxiv.org/abs/2612.18835">Spink and Tewari preprint</a></p>
+<p><a href="https://websites.umich.edu/~tfylam/SchubertLean.zip">Lam’s external Lean files (ZIP)</a></p>
+<p><a href="../read/stanley-11.html">Multiply Schubert polynomials by moving boxes</a> · A counting rule for the numbers in a product · Our own full explanation with 6 pictures and activities</p>
+<p><a href="../read/stanley-11b.html">A sum of squares that cannot be negative</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/stanley-11-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/stanley-11-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/stanley-09.html">Stanley-09 · Plethysm coefficients and Foulkes’ conjecture</a><a href="../problems/stanley-10.html">Stanley-10 · Kronecker coefficients</a><a href="../problems/stanley-12.html">Stanley-12 · Row sums of the character table</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

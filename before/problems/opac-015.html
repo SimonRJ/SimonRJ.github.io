@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-015 · Descents on a conjugacy class, bijectively · Permutations &amp; tableaux</title>
+<meta name="description" content="Open · Permutations &amp; tableaux. Gessel and Reutenauer proved the counting identity in 1993. A bijection preserving descents for every cycle type and its cyclic analogue remain open.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-015.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-015 · Descents on a conjugacy class, bijectively · Permutations &amp; tableaux"><meta property="og:url" content="https://simonrj.github.io/problems/opac-015.html">
+<meta property="og:description" content="Open · Permutations &amp; tableaux. Gessel and Reutenauer proved the counting identity in 1993. A bijection preserving descents for every cycle type and its cyclic analogue remain open.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-015 · Descents on a conjugacy class, bijectively · Permutations & tableaux", "url": "https://simonrj.github.io/problems/opac-015.html", "description": "Open · Permutations & tableaux. Gessel and Reutenauer proved the counting identity in 1993. A bijection preserving descents for every cycle type and its cyclic analogue remain open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-015.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-015 · Descents on a conjugacy class, bijectively · Permutations &amp; tableaux"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=6ea6d5f54b47">
+<link rel="stylesheet" href="../assets/welcome.css?v=b5a55d9b2275">
+<link rel="stylesheet" href="../assets/library-nav.css?v=5976c33dd284">
+<link rel="stylesheet" href="../assets/library.css?v=2f209557b9a2">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=27236b7041ca" defer></script>
+<script src="../assets/welcome.js?v=2ca657d99ee4" defer></script>
+<script src="../assets/workspace.js?v=454d54a96d96" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-015 · Descents on a conjugacy class, bijectively</h1>
+<p>Open · Lean 4 — No project listed · No solution listed</p>
+<p>Posed by · Adin and Roichman (2019)</p>
+<p>Gessel and Reutenauer proved the counting identity in 1993. A bijection preserving descents for every cycle type and its cyclic analogue remain open.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>For $\pi\in\mathfrak S_n$, $\operatorname{Des}(\pi)=\{i\in[n-1]:\pi_i&gt;\pi_{i+1}\}$ and $\operatorname{cDes}(\pi)=\{i\in[n]:\pi_i&gt;\pi_{i+1}\}$ with $\pi_{n+1}:=\pi_1$. For a standard Young tableau $T$, $\operatorname{Des}(T)$ is the set of $i\in[n-1]$ such that $i+1$ lies in a lower row than $i$.</p>
+<p>$C_\mu\subseteq\mathfrak S_n$ is the conjugacy class of permutations of cycle type $\mu\vdash n$.</p>
+<p>Gessel–Reutenauer: there are nonnegative integers $m_{\lambda,\mu}$ (the multiplicities $\langle\psi^\mu,\chi^\lambda\rangle$ of irreducible characters in the higher Lie characters $\psi^\mu$) such that, for every $\mu\vdash n$, (†) $\displaystyle\sum_{\pi\in C_\mu}\mathbf x^{\operatorname{Des}(\pi)}=\sum_{\lambda\vdash n}m_{\lambda,\mu}\sum_{T\in\operatorname{SYT}(\lambda)}\mathbf x^{\operatorname{Des}(T)}$.</p>
+<p>Problem. Find a bijective proof of the Gessel–Reutenauer identity (†) $$\sum_{\pi\in C_\mu}\mathbf x^{\operatorname{Des}(\pi)}=\sum_{\lambda\vdash n}m_{\lambda,\mu}\sum_{T\in\operatorname{SYT}(\lambda)}\mathbf x^{\operatorname{Des}(T)},$$ and, ideally, an analogue for cyclic descent extensions on conjugacy classes.</p>
+<h2>References and resources</h2>
+<p><a href="https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/">R. M. Adin and Y. Roichman, Descents and cyclic descents, Open Problems in Algebraic Combinatorics (blog), 6 October 2019. https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-015-problem.mp4">Problem video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-013.html">OPAC-013 · A cyclic Robinson–Schensted identity</a><a href="../problems/opac-014.html">OPAC-014 · A bijection for cyclic descents</a><a href="../problems/opac-016.html">OPAC-016 · Unimodal hooks in higher Lie characters</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>
