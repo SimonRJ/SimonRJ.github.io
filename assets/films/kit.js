@@ -120,7 +120,7 @@ function player(panel, f, o = {}) {
   function run(yes) { cancelAnimationFrame(frame); on = yes; if (yes) { if (t >= long) t = 0; last = performance.now(); frame = requestAnimationFrame(tick); } play.textContent = yes ? 'Pause' : t >= long ? 'Again' : 'Play'; }
   play.onclick = () => { touch(); run(!on); };
   bar.oninput = () => { touch(); run(false); seek(+bar.value); };
-  const rest = () => show(!touched && !t && o.still ? f.scenes[0][0] : t);     // before the first press: a finished picture, not an empty one
+  const rest = () => show(!touched && !t && o.still ? f.scenes[0][0] - .001 : t);     // before the first press: a finished picture, not an empty one
   document.fonts?.ready.then(() => { if (!on) rest(); });
   run(false); rest();
   return {seek, run, long, get on() { return on; }, get touched() { return touched; }};
