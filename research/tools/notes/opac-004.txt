@@ -45,385 +45,695 @@
 @l \Phi | With index $\ell$, the bucket factor $1+\zeta+\dots+\zeta^{\ell-1}$.
 = 1t2yhuwd | block Abstract
 The page in four sentences | The abstract says what Stanton changed, what he guessed about the result and which two facts prove it. | Come back to it at the end, when every word will be familiar. | film
++ In one line: buckets are equal, the list is a hill, and so the quotient is positive.
 = 8ggfol4m | Stanton proposed to modify the crank polynomial by moving its two extr
 Move two terms and the minus signs go | Each size has a <b>crank polynomial</b> that stores how many partitions have each score. Dividing it by $1+\zeta+\dots+\zeta^{\ell-1}$ comes out exactly but gives some minus signs. Stanton moved the lowest and the highest term a little towards the middle. He guessed that all minus signs then disappear, for the three primes 5, 7 and 11. | This guess is problem OPAC-004. | repair
++ Without Stanton’s move the claim is false already for size 4. So the small change is necessary.
+~ longdiv
 = 15gn5yh1p | We prove this from the equidistribution of the crank and its unimodali
 The two facts behind the proof | <b>Equidistribution</b> means that the scores fill the $\ell$ buckets equally. It makes the division exact. <b>Unimodality</b> means that the counts rise to a peak and then fall, like one hill. It keeps the quotient free of minus signs. | Sections 3 and 4 treat one fact each. | hill
++ The first fact is about sums, the second about shape. The proof needs both.
+~ needhill
 = 1qaabig1o | Equidistribution is proved for all three moduli by completing squares.
 An old school trick does the work | Completing the square turns a question about sums of triangular numbers into a question about sums of squares. Squares leave only a few remainders when divided by 5, 7 or 11, and that settles the matter. | It is the method of Sections 3 and 8. | squares
++ You know the method from solving quadratic equations. Here it is used with remainders.
+~ eight
 = i5mhz41x | We also discuss the analogous statements for the rank and for coloured
 Where else the idea works | The <b>rank</b> is an older score for partitions. In <b>coloured partitions</b> each part also gets one of several colours. The same two facts, equal buckets and one hill, lead to similar results there. | It shows that the method is general. | film
++ That the same proof works in several places shows that it has found the real reason.
+~ rankhill
 = rrb8kti | block 1. Introduction
 Three patterns and a score that explains them | We meet Ramanujan’s three patterns, the crank that sorts partitions into equal buckets, and a simple test for equal buckets. | Everything here is used later. | buckets
++ The prime numbers 5, 7 and 11 are special. No equally simple pattern exists for other primes.
+~ columns
 = 8a63id1s | A partition of n splits n into whole-number parts, and p(n) counts the
 Splitting a number into parts | The order of the parts does not matter, so $3+1$ and $1+3$ are the same. For $n=4$ there are five ways: $4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$. So $p(4)=5$. | All numbers in this paper count such partitions. | try-1
++ The numbers grow fast: $p(10)=42$, $p(50)=204{,}226$.
+~ columns
 = 1dkvgsq19 | Ramanujan discovered three patterns that never stop:
 Patterns with no exceptions | Ramanujan studied a table of $p(n)$ and saw regular multiples of 5, 7 and 11. He proved that they continue for ever. The next line states them. | They are the reason why these three primes are special. | buckets
++ In the picture the dark column contains only multiples of the row length.
+~ columns
 = tibuqi10 | 5\mid p(5n+4),\qquad 7\mid p(7n+5),\qquad 11\mid p(11n+6).
 Read the three statements | The upright bar means “divides”. So 5 divides $p(4),p(9),p(14),\dots$, that is $5,30,135,\dots$ Likewise 7 divides $p(5)=7$ and $p(12)=77$, and 11 divides $p(6)=11$ and $p(17)=297$. | The remainders 4, 5 and 6 are called $\beta$ later on. | buckets
+> 7\mid p(5)=7,\ p(12)=77,\ p(19)=490 | the first numbers for 7
+> 11\mid p(6)=11,\ p(17)=297,\ p(28)=3718 | the first numbers for 11
+~ columns
 = 183vxc421 | To see why, we would like to drop the partitions into \ell equal bucke
 Look for a reason, not only a proof | If all partitions of a size can be shared equally among 5 buckets by a natural rule, their number must be a multiple of 5. The rule would show us where the 5 comes from. | This is the wish that led to the crank. | buckets
++ $\ell$ is a script letter l. It stands for one of the three primes throughout the page.
+~ buckets
 = todg5m19 | The crank of a partition does this for all three primes.
 One score for three primes | Dyson’s older score, the rank, works for 5 and 7 but not for 11. The crank, found by Andrews and Garvan in 1988, works for all three. | The rest of the page uses this score. | buckets
++ That one simple score works for all three is remarkable. Dyson had predicted it in 1944.
 = 1g4992v1b | If the partition has no ones, its crank is its largest part.
 First case: no part equal to 1 | Then the score is simply the biggest part. The partition $2+2$ has crank 2, and $4$ has crank 4. | It is the easy half of the definition. | try-0
+> 5+2+2:\ \text{crank }5 | no ones, largest part 5
 = d4ffjb1j | If it has w ones, its crank is the number of parts larger than w , min
 Second case: some parts equal to 1 | Count the parts bigger than $w$ and take away $w$. For $3+1$ we have $w=1$ and one bigger part, so $1-1=0$. For $1+1+1+1$ we have $w=4$ and no bigger part, so $0-4=-4$. | Scores can be negative, and this makes the list symmetric. | try-0
+> 4+3+1+1:\quad2-2=0 | two parts above 2, two ones
 = vthjxd1f | The bucket is the remainder of the crank when you divide by \ell .
 From score to bucket | Divide the crank by $\ell$ and keep the remainder. For $\ell=5$ the cranks $-4,-2,0,2,4$ of size 4 have remainders $1,3,0,2,4$. Every bucket gets exactly one partition. | It shows the equal buckets in the smallest case. | buckets
+> -4=-1\cdot5+1 | so crank $-4$ goes to bucket 1
+~ jump
 = 15xhbont | We store the counts in a polynomial.
 A polynomial as a list | The list “2 partitions with score 3, 1 partition with score 5” becomes $2\zeta^3+\zeta^5$. The letter $\zeta$ is only a label. | Now we can divide whole lists by one another. | buckets
++ The order of the terms does not matter, because each exponent says where its number belongs.
 = 9r92e2a | Let M(m,N) be the number of partitions of N with crank m , and set \op
 The crank polynomial | For every score $m$ write $\zeta^m$ with the number of partitions that have this score. For size 4 this gives $\zeta^{-4}+\zeta^{-2}+1+\zeta^2+\zeta^4$. Setting $\zeta=1$ gives back $p(N)$. | It is the main object of the paper. | repair
+> \operatorname{crank}_4(\zeta)=\zeta^{-4}+\zeta^{-2}+1+\zeta^{2}+\zeta^{4} | five partitions, five scores
+~ longdiv
 = 1sr2v241c | Then “equal buckets” turns into a statement about dividing.
 Equal buckets means exact division | If the buckets hold the same amount, a certain polynomial divides without remainder. The next lemma says which one and why. | It turns counting into algebra. | buckets
++ Now rules for polynomials can be used for partitions.
 = riw0pru | Let \Phi_\ell(\zeta)=1+\zeta+\dots+\zeta^{\ell-1} .
 The bucket factor | It has one term for each bucket. For $\ell=5$ it is $1+\zeta+\zeta^2+\zeta^3+\zeta^4$, and for $\ell=7$ it goes up to $\zeta^6$. | We will divide by this expression all the time. | buckets
+> \Phi_5(1)=5,\quad\Phi_7(1)=7,\quad\Phi_{11}(1)=11 | for $\zeta=1$ the factor just counts the buckets
++ $\Phi$ is the Greek letter phi.
+~ complete
 = 1lwyv3n2h | It divides f(\zeta)=\sum_m c_m\zeta^m exactly when the \ell sums of c_
 The bucket test | Add the coefficients whose exponents have the same remainder on division by $\ell$. If all $\ell$ sums are the same, the factor divides exactly. If they are not, it does not. | You can decide divisibility by adding a few numbers. | buckets
++ You only have to add up. No division is needed to know whether it works.
+~ buckets
 = pylfgd1l | Since \zeta^\ell-1=(\zeta-1)\Phi_\ell(\zeta) , the factor divides \zet
 Exponents may move in jumps of ℓ | Multiplying out $(\zeta-1)(1+\zeta+\dots+\zeta^{\ell-1})$ gives $\zeta^\ell-1$. So $\zeta^{m+\ell}-\zeta^m=\zeta^m(\zeta^\ell-1)$ is a multiple of $\Phi_\ell(\zeta)$. | Moving a term by $\ell$ places does not disturb divisibility. Stanton’s two moves use the same fact. | repair
+> \zeta^{m+\ell}-\zeta^m=\zeta^m(\zeta-1)\Phi_\ell(\zeta) | the factor is visible
+~ jump
 = a8tzte23 | So we may move every power to the range 0,\dots,\ell-1 without changin
 Gather everything in one short stretch | Replace each power by the one with the same remainder between 0 and $\ell-1$. For $\ell=5$, $\zeta^7$ becomes $\zeta^2$ and $\zeta^{-1}$ becomes $\zeta^4$. | A long polynomial becomes a short one with the same answer. | buckets
++ Think of clearing up: every number is carried to its bucket.
+~ jump
 = m347zf1p | This leaves t_0+t_1\zeta+\dots+t_{\ell-1}\zeta^{\ell-1} , where t_r is
 The bucket totals appear | After the move, all terms with the same remainder stand on the same power. Their sum is $t_r$. | Now only $\ell$ numbers are left to compare. | buckets
+> \zeta^{-4}+\zeta^{-2}+1+\zeta^2+\zeta^4\to\zeta+\zeta^3+1+\zeta^2+\zeta^4 | size 4: each bucket gets 1
 = ptpn7h1x | It has the same length as \Phi_\ell , so it is divisible only if it is
 Same length leaves little choice | The highest power is $\zeta^{\ell-1}$ in both. If one divides the other, the quotient can only be a plain number, for example $3$. | So the short polynomial must look like $3+3\zeta+3\zeta^2+\cdots$ | buckets
++ For numbers it is the same: a two-digit multiple of a two-digit number has only a few possibilities.
 = w9v8flt | That means that all the t_r are equal.
 All totals agree | A number times $1+\zeta+\dots+\zeta^{\ell-1}$ has the same coefficient everywhere. So $t_0=t_1=\dots=t_{\ell-1}$. The argument also works backwards. | The lemma is proved. | buckets
++ Read backwards, it gives the other half of the lemma.
 = 1dlhhy3m | block 2. The modified crank
 Stanton’s repair | The smallest example shows what goes wrong and why moving two terms puts it right. | After this section you can state the theorem yourself. | repair
++ The dividing is exact, but the result has minus signs. Two partitions are responsible.
+~ longdiv
 = vgdgwoi | Try the smallest case.
 Start with size 4 | It has only five partitions, so nothing is hidden. | The trouble already shows up here. | repair
++ Go through the division in the picture, one step at a time.
+~ longdiv
 = 15e2c6oz | The five partitions of 4 have cranks -4,-2,0,2,4 .
 Their five scores | One partition for each of the scores $-4,-2,0,2,4$. Notice the gaps at $-3,-1,1,3$. | The gaps cause the minus signs. | repair
+> 4\to4,\ 3+1\to0,\ 2+2\to2,\ 2+1+1\to-2,\ 1^4\to-4 | the five scores
 = 2ogqlpn | Divide by the bucket factor:
 Do the division | On top is the list of scores, below is the factor for $\ell=5$. | The result is in the next line. | repair
++ Press “Next step” and you see how the minus signs come about.
+~ longdiv
 = 1qix5431u | \frac{\zeta^{-4}+\zeta^{-2}+1+\zeta^2+\zeta^4}{1+\zeta+\zeta^2+\zeta^3
 Exact, but with minus signs | Multiply the right side by the bottom and you get the top back: for example, the coefficient of $\zeta^{-3}$ is $1-1=0$. Two of the five terms in the quotient are negative. | A number of things cannot be negative, so this quotient cannot count anything. | repair
+> 1,\ -1,\ 1,\ -1,\ 1 | the quotient as a list
+> 1-1+1-1+1=1=\tfrac55 | the numbers add up to one fifth of all partitions
+~ longdiv
 = 1xegxooo | Which partitions cause this?
 Find the culprits | Not all partitions are to blame. We look for those that spoil the hill shape. | The next sentences identify them. | repair
++ A list with holes, like $1,0,1,0,1$, is the opposite of a hill.
+~ needhill
 = nk6vee1y | In every size N one partition has crank N , namely N itself, and no pa
 A lonely partition at the top | The partition with the single part $N$ has score $N$. The next highest score is $N-2$, from $(N-2)+2$. So there is an empty place just before the end. | The list goes $\dots,1,0,1$ at its right end, and that is not one hill. | repair
+> \operatorname{crank}((N-2)+2)=N-2 | the next highest score
+~ topend
 = f6g1xux | At the other end, only 1+1+\dots+1 has crank -N .
 And one at the bottom | The partition into $N$ ones has $w=N$ and no larger part, so its score is $-N$. | The left end has the same problem. | repair
++ The two partitions are mirror images: one single row and one single column.
 = fzgb81x | These two sit alone, cut off from the rest.
 Two loners | On both sides there is a gap of one place between the loner and the others. | Removing the gaps should make the list a proper hill. | hill
++ The gap forces the quotient to go down below zero right at the start.
 = swdam918 | Stanton’s idea was to slide them inwards by \ell places.
 Slide them in | The term $\zeta^N$ becomes $\zeta^{N-\ell}$, and $\zeta^{-N}$ becomes $\zeta^{-N+\ell}$. | It is a very small change: only two partitions get a new score. | repair
+> 9\to9-5=4,\quad-9\to-9+5=-4 | size 9 with 5 buckets
+~ jump
 = 83q89g1d | They stay in the same buckets, so the division is still exact.
 Why exactly ℓ places | Moving by $\ell$ does not change the remainder on division by $\ell$. So the loners stay in their old buckets, and all buckets remain equal. | A move of any other length would spoil the exact division. | buckets
++ In the picture press “Inwards by 5”: the hand goes round once and points to the same bucket.
+~ jump
 = 12o13we1e | Let \ell be 5, 7 or 11, let \beta be 4, 5 or 6 to match, and let N=\el
 Which sizes we study | For $\ell=5$ the sizes are $4,9,14,\dots$ For $\ell=7$ they are $5,12,19,\dots$ For $\ell=11$ they are $6,17,28,\dots$ | These are Ramanujan’s sizes. | sizes
++ $\beta$ is the Greek letter beta. It is the remainder that belongs to the prime.
+> 24\cdot4-1=95=5\cdot19,\quad24\cdot5-1=119=7\cdot17,\quad24\cdot6-1=143=11\cdot13 | the hidden rule behind 4, 5 and 6
+~ columns
 = epyeh4s | The modified crank polynomial is
 The new polynomial | The star reminds us that two terms have been moved. The next line writes the move as a formula. | It is the subject of the main theorem. | repair
++ The list keeps its total. Only two partitions have a new address.
 = 15t48ad1y | \operatorname{crank}^*_N(\zeta)=\operatorname{crank}_N(\zeta)-\zeta^{N
 Two terms out, two terms in | $-\zeta^N+\zeta^{N-\ell}$ takes away the highest term and puts it $\ell$ places lower. $-\zeta^{-N}+\zeta^{\ell-N}$ does the same at the other end. For $N=4$ and $\ell=5$: $-\zeta^4+\zeta^{-1}-\zeta^{-4}+\zeta^{1}$. | The number of terms stays the same, so the total is still $p(N)$. | repair
++ Each pair is a multiple of the bucket factor by itself. This will be used in Section 6.
+~ repair
 = 1hbtsrs12 | For size 4 the outer cranks 4 and -4 become -1 and 1 .
 The move for size 4 | $4-5=-1$ and $-4+5=1$. The two loners jump across the middle and fill the gaps there. | It is the smallest complete example. | repair
++ They pass each other: the upper one lands below the middle and the lower one above it.
+~ longdiv
 = clk0q31b | The cranks are now -2,-1,0,1,2 , and the quotient is simply \zeta^{-2}
 A perfect block | Five neighbouring scores with one partition each: $\zeta^{-2}(1+\zeta+\zeta^2+\zeta^3+\zeta^4)$. Dividing by the factor leaves $\zeta^{-2}$. | The quotient is one term with coefficient $+1$. | repair
+> \frac{\zeta^{-2}+\zeta^{-1}+1+\zeta+\zeta^2}{1+\zeta+\zeta^2+\zeta^3+\zeta^4}=\zeta^{-2} | one single term
+~ longdiv
 = 4ifvr2h | No minus sign is left.
 The repair works | Before there were two minus signs. Now there are none. | The theorem says that this happens for every size on the list. | repair
++ Choose “with Stanton’s two moves” in the picture and divide again.
+~ longdiv
 = 1psq0581h | The same thing happens at size 5 with \ell=7 and at size 6 with \ell=1
 The other two smallest cases | Size 5 has seven partitions and $\ell=7$. After the move their scores are seven neighbours. Size 6 has eleven partitions and becomes a block of eleven. | The pattern is the same for all three primes. | sizes
+> 11\text{ scores }-5,-4,\dots,5 | size 6 after the move
 = sgzwph3f | For \ell=5,7,11 and every n\geq 0 , the quotient \operatorname{crank}^
 The main theorem | For each of the three primes and for each of its sizes, dividing the repaired polynomial by the bucket factor leaves nothing over and produces no negative number. | It is Stanton’s conjecture, and the rest of the page proves it. | sizes
++ “In $\zeta$ and $\zeta^{-1}$” means: negative exponents are allowed, but only finitely many terms.
+~ sizes
 = 88905wx | block 3. Equidistribution modulo 5 and 7
 Equal buckets for 5 and 7 | We prove that the crank fills the buckets equally, using a product formula and remainders of squares. | It gives the exact division in Theorem 3. | squares
++ The plan is always the same: complete the set of roots, look at the exponents, complete the squares.
+~ complete
 = 1072f1j2b | The number of partitions with each crank can be read off from one prod
 One product for all sizes | Instead of studying one size after another, we use a single product that contains the answers for all sizes. The coefficient of $q^N$ is the crank polynomial of size $N$. | It is the starting point of every proof about the crank. | try-2
++ George Andrews and Frank Garvan published it in 1988 together with the definition of the crank.
 = 15m6iqy1r | \sum_{N\geq 0}\operatorname{crank}_N(\zeta)\,q^N=\prod_{k\geq 1}\frac{
 The crank product | For each $k$ there is one fraction. Below are two factors, one with $\zeta$ and one with $\zeta^{-1}$. That they appear together is the reason why cranks $m$ and $-m$ are equally common. | The buckets are studied by putting special numbers in place of $\zeta$. | try-2
++ The proof of this formula is in the explained paper of OPAC-003.
 = m6rhy82l | We also need Jacobi’s expansion of a threefold product, which is prove
 A second expansion | It says that a certain product has very few terms. The proof is given on another page of this library. | It tells us which powers of $q$ can occur. | try-2
++ Jacobi found it in 1829, long before cranks were known.
 = dpnx0yq | Here S_j(z)=z^{-j}+\dots+z^{j} has 2j+1 terms.
 The sums S | $S_1(z)=z^{-1}+1+z$ and $S_2(z)=z^{-2}+z^{-1}+1+z+z^2$. There are $j$ terms on either side of the middle one. | They are 0 at just the right moments. | squares
+> S_3(z)=z^{-3}+z^{-2}+z^{-1}+1+z+z^2+z^3 | $j=3$: seven terms
+~ complete
 = 106yfqc16 | T(z;q)=\prod_{k\geq 1}(1-q^k)(1-zq^k)(1-z^{-1}q^k)=\sum_{j\geq 0}(-1)^
 Jacobi’s expansion | The only exponents of $q$ are the triangular numbers $0,1,3,6,10,15,\dots$, and the signs alternate. The beginning is $1-S_1(z)q+S_2(z)q^3-\cdots$ | With so few exponents we can check all remainders by hand. | squares
++ Most powers of $q$ do not occur at all. These gaps make the proof possible.
+~ table7
 = 1me44f91y | For \ell=5,7,11 and N=\ell n+\beta , the factor \Phi_\ell(\zeta) divid
 Equal buckets, as a theorem | By the bucket test, “the factor divides” is the same as “the buckets are equal”. The theorem claims this for all special sizes of 5, 7 and 11. | It is due to Garvan, and to Andrews and Garvan. | buckets
++ This is not new, but the authors want the whole argument on the table.
 = ok0kae11 | (We prove the cases 5 and 7 and quote the case 11.)
 What is proved here | The proofs for 5 and 7 come next. The case 11 is longer and has its own section at the end of the page. | It tells you where each case is treated. | squares
++ We start with 7, because it is the easiest of the three.
 = 17nl847y | Let \zeta be a seventh root of 1 other than 1.
 Start with seven | A <b>seventh root of 1</b> is a complex number with $\zeta^7=1$. Apart from 1 there are six of them, spread evenly around a circle. They are the zeros of $1+\zeta+\dots+\zeta^6$. | A polynomial that is 0 at all six can be divided by the factor. | buckets
++ $\zeta$ is now a number and no longer a label.
+~ complete
 = klkw4g13 | We must show that \operatorname{crank}_{7n+5}(\zeta)=0 .
 The goal | We show that the crank polynomial of each size $7n+5$ is 0 when we put in such a root. | This is the same as saying that 7 buckets are equal. | buckets
++ If this holds for each of the six roots, the factor $\Phi_7$ divides the polynomial.
 = 1wwspy31i | Under the line of the crank product we see the roots \zeta and \zeta^{
 Two of the seven roots | The bottom has the factors $1-\zeta q^k$ and $1-\zeta^{-1}q^k$. So two of the seven roots are already there. | We will add the others to get something simple. | try-2
++ In the picture these are the two green dots.
+~ complete
 = 1fxbwyw21 | Multiply top and bottom by the five missing factors, those with 1,\zet
 Add the missing five | We multiply top and bottom by the same factors, so the value does not change. Since $\zeta^{-3}=\zeta^4$ and so on, the seven numbers $1,\zeta^{\pm1},\zeta^{\pm2},\zeta^{\pm3}$ are all the seventh roots of 1. | A full set of roots collapses to one short factor. | try-2
++ Press the button in the picture: first the 1 comes, then the pairs.
+~ complete
 = qdmk3d14 | The bottom becomes \prod(1-q^{7k}) , and the top becomes
 The bottom becomes simple | The product of $1-\rho y$ over all seven roots $\rho$ is $1-y^7$. With $y=q^k$ we get $1-q^{7k}$. So below there are only powers of $q^7$. | The interesting part is now on top. | try-2
+> \prod_{\rho^7=1}(1-\rho y)=1-y^7 | seven factors become two terms
+~ complete
 = 19pgug31n | \prod_{k\geq1}(1-q^k)^2(1-\zeta^2q^k)(1-\zeta^{-2}q^k)(1-\zeta^3q^k)(1
 The top is two copies of T | One factor $1-q^k$ was there, and one was added. Sharing them out gives two complete triples: one with $\zeta^2$ and one with $\zeta^3$. | Both can be expanded with Jacobi’s formula. | squares
+> 1+1+2+2=6 | factors for each $k$ on top: six of them
+> 3+3=6 | the two triples of $T$
 = px25lj13 | A typical power of q on top is \frac{i(i+1)}2+\frac{j(j+1)}2 .
 The exponents we can get | Each copy of $T$ contributes one triangular number. So the exponents on top are sums of two triangular numbers, such as $3+6=9$. | We ask which of them leave remainder 5 on division by 7. | squares
+> 6+6=12,\quad3+10=13 | two such sums
+~ table7
 = fqaf69x | Suppose that it leaves remainder 5 mod 7.
 Assume the bad remainder | We want to show that nothing with remainder 5 survives. So we look at such an exponent and see what it forces. | It is the only remainder that matters for the sizes $7n+5$. | squares
++ In the picture this is the gold cell.
+~ table7
 = diphjmi | Multiply by 8 and add 2:
 Completing the squares | $8\cdot\frac{i(i+1)}2+1=4i^2+4i+1=(2i+1)^2$. Doing this for $i$ and for $j$ uses the factor 8 and two extra ones. | Sums of squares are much easier to analyse than sums of triangular numbers. | squares
+> 8\cdot\frac{i(i+1)}2+1=(2i+1)^2 | eight triangles and one square
+~ eight
 = ywaiwux | (2i+1)^2+(2j+1)^2\equiv 8\cdot5+2=42\equiv 0\pmod 7.
 A sum of two squares divisible by 7 | From remainder 5 we get $8\cdot5+2=42$, and $42=6\cdot7$. So the sum of the two squares is a multiple of 7. | The next sentence shows how rarely that can happen. | squares
+> i=j=3:\quad7^2+7^2=98=14\cdot7 | the first case
+~ table7
 = h04k6ol | The squares mod 7 are 0,1,2,4 .
 Remainders of squares | Try $0,1,2,3$: the squares $0,1,4,9$ leave $0,1,4,2$ on division by 7. The numbers $4,5,6$ give the same again. So 3, 5 and 6 never occur. | We have a complete list, so nothing can be missed. | squares
+> 3^2=9\equiv2,\quad4^2=16\equiv2,\quad5^2=25\equiv4,\quad6^2=36\equiv1\pmod7 | the rest
+~ minusone
 = pntge6w | Two of them add to 0 or 7 only if both are 0.
 Only 0 + 0 works | Check the sums of two numbers from $\{0,1,2,4\}$: $1+1=2$, $1+2=3$, $2+4=6$, $4+4=8$ and so on. None is 7 except when both numbers are 0. | It is the trap that catches every unwanted term. | squares
++ Choose 7 in the picture. There is only one gold cell.
+~ minusone
 = 1wolaf519 | So 7 divides 2i+1 and 2j+1 , and then S_i(\zeta^2)=0 and S_j(\zeta^3)=
 So both sums S vanish | 7 divides $2i+1$, the number of terms in $S_i$. The terms fall into full groups of seven, and each group of seven neighbouring powers of a seventh root adds up to 0. | The coefficient of this exponent is 0 times something. | squares
+> i=3:\ 2i+1=7,\quad i=10:\ 21 | the values that occur
+~ table7
 = 1a1miyml | Every such term vanishes.
 Nothing is left | Every combination with remainder 5 has the factor $S_i\cdot S_j=0\cdot0$. | So $q^{7n+5}$ does not appear on top. | squares
++ Even one zero would have been enough.
+~ table7
 = 1r1ky1z1l | So no power q^{7n+5} survives, and dividing by \prod(1-q^{7k}) cannot 
 The bottom does not change this | $\frac1{1-q^{7k}}=1+q^{7k}+q^{14k}+\cdots$ moves exponents by multiples of 7 only. An exponent with remainder 5 can only come from another with remainder 5, and there is none. | The case $\ell=7$ is proved. | squares
+> 5\to12\to19\to26 | exponents that move by 7 keep their remainder
+~ jump
 = 1ktb3ho1v | For a fifth root \zeta\neq1 , multiply top and bottom by the factors f
 The same plan for five | Two of the five fifth roots of 1 are already below. We add the other three on top and bottom, so that the bottom becomes $\prod(1-q^{5k})$. | Only the details differ from the case 7. | try-2
+> \zeta,\ \zeta^{-1}\ \text{and}\ 1,\ \zeta^2,\ \zeta^{-2} | two were there, three are added
+~ complete
 = nflmukv | The top becomes \prod(1-q^k)\cdot T(\zeta^2;q) .
 The new top | It consists of Euler’s product and one copy of $T$. | Both have few exponents. | squares
++ With five roots there is room for only one triple. So Euler’s product is left alone.
 = 1a07vgc1c | Euler showed that \prod(1-q^k) only uses the powers \frac{i(3i-1)}2 .
 Euler’s exponents | For $i=0,1,-1,2,-2$ they are $0,1,2,5,7$. They are called pentagonal numbers: $\prod(1-q^k)=1-q-q^2+q^5+q^7-\cdots$ | It limits what the first factor can contribute. | squares
+> i=1:\ 1,\quad i=-1:\ 2,\quad i=2:\ 5,\quad i=-2:\ 7 | insert the numbers
 = 9ddm741m | If \frac{i(3i-1)}2+\frac{j(j+1)}2 leaves remainder 4 mod 5, multiply b
 Completing squares again | $24\cdot\frac{i(3i-1)}2+1=(6i-1)^2$ and $24\cdot\frac{j(j+1)}2+3=3(2j+1)^2$. Together we add 4. | The factor 24 suits both kinds of numbers. | squares
+> 24\cdot\frac{i(3i-1)}2+1=36i^2-12i+1=(6i-1)^2 | the first square
+> 24\cdot\frac{j(j+1)}2+3=12j^2+12j+3=3(2j+1)^2 | the second one
 = 2iu0ll10 | (6i-1)^2+3(2j+1)^2\equiv 24\cdot4+4=100\equiv0\pmod5.
 A sum divisible by 5 | Remainder 4 gives $24\cdot4+4=100$, a multiple of 5. So one square plus three times another is a multiple of 5. | Again there will be only one way. | squares
++ The number 24 appears in many places in this theory. It is the common multiple that clears all fractions.
 = wz9nbg14 | Squares leave 0,1,4 and tripled squares leave 0,3,2 .
 The possible remainders | Squares leave $0,1,4$ on division by 5. Three times these gives $0,3,12$, with remainders $0,3,2$. | Two short lists are left to combine. | squares
+> 1^2=1,\ 2^2=4,\ 3^2=9\equiv4,\ 4^2=16\equiv1\pmod5 | the squares
 = 128h5z1m | The only way to reach 0 is 0+0 .
 Only 0 + 0 again | $1+3=4$, $1+2=3$, $4+3=7$ and $4+2=6$. None of them is a multiple of 5. | The trap closes in the same way. | squares
++ With 5 one can’t simply use two squares: $1+4=5$. The factor 3 in front saves the argument.
+~ minusone
 = 1hkk5gho | So 5 divides 2j+1 , and S_j(\zeta^2)=0 .
 The coefficient is 0 | $S_j$ has $2j+1$ terms, a multiple of 5. They fall into groups of five, and each adds up to 0. | So the exponents with remainder 4 disappear. | squares
+> j=2:\ 5,\quad j=7:\ 15,\quad j=12:\ 25 | the numbers of terms
 = wjij1nk | Again nothing survives.
 The case 5 is proved | As before, dividing by $\prod(1-q^{5k})$ moves exponents by multiples of 5 only. | Theorem 4 holds for 5 and 7. | squares
++ Two primes are done. The third one needs a stronger tool.
+~ complete
 = 1bhbs6t10 | block 4. Quotients of unimodal polynomials
 Why a hill gives no minus signs | We leave partitions for a moment and prove a general fact about lists of numbers. | It is the new idea of the paper. | hill
++ This section can be read alone. It is about lists of numbers and nothing else.
+~ needhill
 = 1b0amtgu | Look at the counts from left to right.
 A list seen as a landscape | Think of the coefficients as heights above the points $\dots,-2,-1,0,1,2,\dots$ | The shape will decide the signs. | hill
++ The picture is helpful, because “going up” and “going down” are easier to see than inequalities.
+~ hill@0
 = 1ama1bb1m | If they climb to the middle and then go down, the list is called unimo
 One hill | <b>Unimodal</b> means one peak: heights such as $1,2,4,4,2,1$. The list $1,0,1$ is not unimodal, since it has a valley. | The unrepaired crank list fails just because of its two loners. | hill
++ Flat parts are allowed. Only a second climb is forbidden.
+~ needhill
 = 16yitox29 | The authors’ insight was that this shape, together with left-right sym
 Shape controls signs | If the list is one hill and the same on both sides, then dividing by the bucket factor never produces a negative number. | The next lemma makes this precise. | hill
++ Symmetry is needed because the simple argument works only for the left half.
+~ needhill
 = 11ry8z616 | Let f(\zeta)=\sum_m c_m\zeta^m be divisible by \Phi_\ell(\zeta) .
 The setting | We have a list that the bucket factor divides. We know this for the crank from Theorem 4. | The lemma itself does not mention partitions. | hill
++ The lemma holds for each $\ell$, not only for primes.
 = b2sk0917 | Suppose that c_{-m}=c_m , and that c_m\geq c_{m+1} for every m\geq0 .
 Symmetric and falling | The first condition says that left and right agree. The second says that the heights never go up as you walk away from the middle. | Together they describe a symmetric hill. | hill
++ For the original crank list this fails at the very end: $c_{N-1}=0$ but $c_N=1$.
+~ repair
 = 1x8shjy18 | Then no coefficient of f(\zeta)/\Phi_\ell(\zeta) is negative.
 The conclusion | Every number in the quotient is 0 or more. | It is what Theorem 3 claims for the repaired crank. | hill
++ Play with the sliders: whenever the list is one hill, the quotient is gold and never red.
+~ needhill
 = 1uu8zr0v | Call the quotient g(\zeta)=\sum_m b_m\zeta^m .
 Name the unknown numbers | $b_m$ is the coefficient we want to understand. | We now find a formula for it. | hill
++ The coefficients exist, because we assumed that the division is exact.
 = 1g074m41n | Because \Phi_\ell(\zeta)(1-\zeta)=1-\zeta^\ell , we have g(\zeta)(1-\z
 Trade a long factor for two short ones | $\Phi_\ell(\zeta)=\frac{1-\zeta^\ell}{1-\zeta}$. So instead of dividing by $\ell$ terms we multiply by $1-\zeta$ and divide by $1-\zeta^\ell$. | Both can be read off on the coefficients. | hill
+> (1+\zeta+\zeta^2+\zeta^3+\zeta^4)(1-\zeta)=1-\zeta^5 | the case $\ell=5$
 = p9bzq2x | With a_m=c_m-c_{m-1} this says b_m-b_{m-\ell}=a_m , and so
 Heights become steps | Multiplying by $1-\zeta$ replaces heights by steps $a_m=c_m-c_{m-1}$. Multiplying $g$ by $1-\zeta^\ell$ gives $b_m-b_{m-\ell}$. | A climb has positive steps. | hill
+> \text{heights }1,2,4,5,6\ \to\ \text{steps }1,1,2,1,1 | an example
+~ hill@1
 = 1cqgh21k | b_m=a_m+a_{m-\ell}+a_{m-2\ell}+\cdots.
 Add every ℓ-th step | To get $b_m$ add the step at $m$, the step $\ell$ places to the left, and so on until the list ends. The heights $1,2,3,3,2,1$ with $\ell=3$ have steps $1,1,1,0,-1,-1$ and then $-1$. | If all steps in the sum are 0 or more, so is $b_m$. | hill
++ Because the steps are $\ell$ places apart, this is a short sum.
+~ hill@2
 = 3sis9b1r | If m\leq0 , all these steps lie on the left side of the hill, where th
 The left half is easy | To the left of the peak we only climb, so all steps are 0 or more. The indices $m,m-\ell,m-2\ell,\dots$ stay on this side. | It proves $b_m\ge0$ for $m\le0$. | hill
++ Nothing is subtracted, so nothing can become negative.
+~ hill@3
 = 1vj3n31i | For m\gt0 use symmetry.
 For the right half use a mirror | On the right the steps are negative, and adding them directly would be harder. | Symmetry saves us the work. | hill
++ One could also argue from the right end. The mirror does it in one line.
 = 15gtzju20 | Swapping \zeta and \zeta^{-1} leaves f alone and turns \Phi_\ell(\zeta
 Look at the list backwards | Exchanging $\zeta$ and $1/\zeta$ reverses the order of the coefficients. $f$ is symmetric and does not change. The factor becomes $1+\zeta^{-1}+\dots+\zeta^{1-\ell}$, the old factor times $\zeta^{1-\ell}$. | It tells us how the quotient behaves when reversed. | hill
+> \zeta^{-4}(1+\zeta+\zeta^2+\zeta^3+\zeta^4)=1+\zeta^{-1}+\dots+\zeta^{-4} | the factor backwards, $\ell=5$
 = agj5exy | So the quotient has a mirror too: b_m=b_{-m-\ell+1} .
 The quotient is symmetric too | Its centre is at $-\frac{\ell-1}2$ and not at 0. For $\ell=5$ the partner of $m$ is $-m-4$. | The right half is a copy of the left half. | hill
+> \ell=7:\quad m\leftrightarrow-m-6 | the centre is at $-3$, as in the picture
+~ hill@4
 = 339zn41c | For m\gt0 the number -m-\ell+1 is negative, and that case is done.
 The right half is done | If $m>0$, its partner lies on the left, where we know that the numbers are 0 or more. | Lemma 5 is proved. | hill
+> m=1,\ \ell=7:\quad-1-7+1=-7<0 | an example
+~ hill@4
 = 191v3phw | block 5. The extreme values of the crank
 How the crank counts end | To use the lemma we must check that the repaired crank list is a hill. The delicate places are near the ends. | It prepares the final proof. | ending
++ The middle of the list is harmless. The trouble sits at the edge.
+~ ending
 = gaymgvx | So the crank counts should form one hill.
 What we need | The counts should rise to the middle and fall afterwards. | It is a fact about partitions, not about algebra. | hill
++ For small sizes this is not quite true. They are checked separately.
 = p0x38kw | Ji and Zang proved almost exactly that.
 Almost ready-made | Their theorem gives the hill for large sizes, except at the very end of the list. | The end is just where Stanton made his moves. | hill
++ “Almost” is an important word here. The last place is the exception that Stanton’s move repairs.
 = mvrg73z | Theorem 6 (Ji and Zang; quoted without proof).
 A borrowed theorem | Kathy Ji and Wenston Zang proved it in a separate paper. It is quoted here without proof. | It is one of the two large results that the page relies on. | hill
++ It is the same theorem that is used for OPAC-003.
 = 59ujpuz | If N\geq44 and 1\leq m\leq N-1 , then M(m-1,N)\geq M(m,N) .
 One long staircase | From size 44 on: $M(0,N)\ge M(1,N)\ge\dots\ge M(N-1,N)$. The place $N$ is left out because $M(N-1,N)=0$ but $M(N,N)=1$. | That exception is the loner from Section 2. | hill
+> M(N-1,N)=0<1=M(N,N) | why the last place must be left out
 = mrwdwt19 | Now slide the last partition from crank N to crank N-\ell .
 Apply the repair | The loner moves from place $N$ to place $N-\ell$. | We check what this does to the staircase. | ending
++ Press the button in the picture and follow the purple block.
+~ ending
 = 18rtzt0d | The blip is gone.
 The end is smooth now | The list ends with $\dots,1,0,0$ instead of $\dots,1,0,1$. | One problem is solved. | ending
++ After the last partition has moved, the list ends quietly with zeros.
 = 1ns4jlp25 | But position N-\ell has grown by 1, so we must be sure that its inner 
 But one step has become higher | At the place $N-\ell$ there is now one partition more. If the neighbour nearer the middle had the same height, the list would go up there. | So we need a gap of at least 1 at this place. | ending
++ That is the price of the move. We have to show that we can afford it.
+~ ending
 = 1ouhna011 | For this we need the exact counts near the end.
 Count exactly | Near the ends the crank counts are small and can be computed with a formula. | The next lemma gives it. | ending
++ Usually exact formulas for such counts are rare. Near the end they are simple.
+~ topend
 = 1ao4jq0t | If k\geq1 and N\geq 2k , then M(N-k,N)=p(k)-p(k-1) .
 The counts near the top | $k$ is the distance from the end. For $k=2$: $p(2)-p(1)=2-1=1$, the partition $(N-2)+2$. For $k=4$: $5-3=2$, namely $(N-4)+4$ and $(N-4)+2+2$. | The formula holds for every size that is large enough. | ending
+> k=6:\quad p(6)-p(5)=11-7=4 | the picture shows these four
+~ topend
 = eav63e11 | Can a partition with w\geq1 ones have crank N-k ?
 Can ones occur so near the top? | We ask whether a partition with ones can have such a high score. | If not, only the simple case of the definition remains. | try-0
++ We test the opposite case first and show that it is impossible.
 = 1pvzibhy | It would have N-k+w parts of size at least w+1 .
 It would need many large parts | The score is (number of parts larger than $w$) minus $w$. To reach $N-k$ there must be $N-k+w$ such parts, and each is at least $w+1$. | So the partition would be very big. | try-0
+> \text{crank}=N-k\ \Rightarrow\ \#\{\text{parts}>w\}=N-k+w | from the definition
+~ toobig
 = 158zz9h1a | Together with the ones, its size would be at least (N-k+w)(w+1)+w .
 Add up the sizes | Many large parts plus $w$ ones give at least $(N-k+w)(w+1)+w$. | We compare this with $N$. | try-0
++ In the picture the purple boxes are the large parts and the gold ones are the ones.
+~ toobig
 = 80l8daz | For w=1 this is 2(N-k+1)+1 , and it only grows with w .
 The smallest case | With one part equal to 1 we get $(N-k+1)\cdot2+1$. More ones make the total even larger. | It is enough to check $w=1$. | try-0
+> N=20,\ k=6:\quad2\cdot15+1=31 | the example in the picture
+~ toobig
 = 7p2nloo | But 2(N-k+1)+1\gt N because N\geq2k .
 Too big | $2(N-k+1)+1=2N-2k+3$. As $2k\le N$, this is at least $N+3$. | The partition would be larger than the number it splits. | try-0
+> 2k\leq N\ \Rightarrow\ 2N-2k+3\geq N+3 | always too much
+~ toobig
 = 4janlai | So this is impossible.
 So there are no ones | A partition with a score so near the top cannot contain a 1. | The definition becomes simple. | try-0
++ Change all three sliders: the lower bar is always longer.
+~ toobig
 = 1mrdmtj18 | So the partition has no ones, and its largest part is N-k .
 The largest part is known | Without ones the crank is the largest part. So the largest part is $N-k$. | What is left has size $k$. | try-1
++ Then the definition is simple, and the partition splits into its largest part and the rest.
+~ topend
 = 1vq9ua215 | The other parts form a partition of k without ones.
 The rest is a small partition | The remaining parts add up to $k$, and none of them is 1. | So we only have to count these. | try-1
+> (N-6)+4+2 | an example with rest $4+2$
+~ topend
 = ofel91n | Any such partition will do, because k\leq N-k keeps the parts small en
 No extra condition | The other parts must not be larger than $N-k$. They add up to $k$, and $k\le N-k$, so this is automatic. | All partitions of $k$ without ones are allowed. | try-1
++ This is the second place where $N\geq2k$ is used.
 = 19c5ozr1w | Finally, partitions of k that do contain a 1 match partitions of k-1 :
 Match those that contain a 1 | Take a partition of $k$ with a 1 in it and remove one 1: you get a partition of $k-1$. Adding a 1 brings you back. | So exactly $p(k-1)$ of them contain a 1. | try-1
+> 4+1+1\to4+1 | remove one 1
+~ topend
 = 1o7qrxu | So p(k)-p(k-1) partitions of k have no ones.
 Subtract | All partitions of $k$ minus those with a 1 leaves $p(k)-p(k-1)$. For $k=5$: $7-5=2$, namely $5$ and $3+2$. | Lemma 7 is proved. | try-1
+> 11-7=4:\quad6,\ 4+2,\ 3+3,\ 2+2+2 | the partitions of 6 without a 1
+~ topend
 = rbm6ail | block 6. Proof of Theorem 3
 The final proof | We join exact division, the hill and the count near the end. | The theorem follows in a few lines. | ending
++ Three tools lie ready. Now each is used once.
 = 1x1pw5pf | Proof of Theorem 3.
 What has to be shown | The quotient has no remainder and no negative coefficient, for each of the three primes. | We treat the two claims one after the other. | film
++ First the remainder, then the signs.
 = rrmj7o1d | By Theorem 4, \Phi_\ell(\zeta) divides \operatorname{crank}_N(\zeta) .
 The original polynomial divides | It is Theorem 4: the crank fills the buckets equally. | First ingredient for exact division. | buckets
++ So nothing would be left over even without the move.
 = i55he128 | It also divides \zeta^{N-\ell}-\zeta^N and \zeta^{\ell-N}-\zeta^{-N} ,
 The moves do no harm | $\zeta^{N-\ell}-\zeta^N=\zeta^{N-\ell}(1-\zeta^\ell)$, and $1-\zeta^\ell$ is a multiple of $\Phi_\ell(\zeta)$. The same holds at the other end. | So the correction terms divide too. | repair
+> 1-\zeta^5=(1-\zeta)(1+\zeta+\zeta^2+\zeta^3+\zeta^4) | the factor is contained
+~ jump
 = 15cs7ryx | So it divides \operatorname{crank}^*_N(\zeta) .
 So the repaired polynomial divides | A sum of multiples is a multiple. | The first claim is proved. | buckets
++ The buckets have not changed, as we saw in Section 2.
 = grjtpfv | Let N\geq44 , and let c_m be the new counts.
 Now the signs, for large sizes | We look at the new list of counts $c_m$ for sizes from 44 on, where the staircase theorem applies. | Small sizes are checked separately at the end. | hill
++ The number 44 comes from the theorem of Ji and Zang.
 = gvvmqag | They are symmetric.
 Left and right agree | The original counts are symmetric, and we made the same move on both sides. | It is the first condition of Lemma 5. | repair
++ What leaves on the right also leaves on the left.
 = fwus401k | For 0\leq m\leq N they agree with M(m,N) , except that c_N=0 and c_{N-
 What changed on the right side | Only two places: the count at $N$ dropped from 1 to 0, and the count at $N-\ell$ went up by 1. | All other steps are those of the theorem of Ji and Zang. | repair
+> c_N=1-1=0,\quad c_{N-\ell}=M(N-\ell,N)+1 | the two new values
+~ ending
 = 1k6lmp52j | By Theorem 6 every step outwards goes down or stays level, with one st
 One step to check | Going outwards, all steps are fine except possibly the one into the place that grew. | We need the old gap there to be at least 1. | ending
++ All other steps are the old ones or have become even larger.
+~ ending
 = 1don3vgh | M(N-\ell-1,N)-M(N-\ell,N)\geq 1.
 The gap that must be there | On the left is the drop from place $N-\ell-1$ to place $N-\ell$ before the move. If it is at least 1, the list still does not rise after we add 1. | Lemma 7 lets us compute it exactly. | ending
++ In words: before the move there must be a real drop at this place.
+~ ending
 = 7zuei11g | By Lemma 7 with k=\ell+1 and k=\ell , the left side is p(\ell+1)-2p(\e
 Use the formula twice | The two counts are $p(\ell+1)-p(\ell)$ and $p(\ell)-p(\ell-1)$. Their difference is the given expression. | Only a few values of $p$ are needed. | ending
+> \left(p(\ell+1)-p(\ell)\right)-\left(p(\ell)-p(\ell-1)\right) | the difference of the two counts
 = 1ozsgdo1k | This is 11-14+5=2 for \ell=5 , then 22-30+11=3 for \ell=7 , and 77-112
 The three numbers | With $p(4)=5$, $p(5)=7$, $p(6)=11$ we get $11-14+5=2$. The other two cases use $p(6),p(7),p(8)=11,15,22$ and $p(10),p(11),p(12)=42,56,77$. | They do not depend on $N$ at all. | ending
+> 11-2\cdot7+5=2 | $\ell=5$
+> 22-2\cdot15+11=3 | $\ell=7$
+> 77-2\cdot56+42=7 | $\ell=11$
+~ ending
 = 1pfj7wve | All are at least 1.
 There is room to spare | The gaps are 2, 3 and 7, and we only needed 1. | So the repaired list is one symmetric hill. | ending
++ So even after adding 1 the inner step is still higher, by 1, 2 and 6.
+~ ending
 = lw0w0r1i | So Lemma 5 applies, and no coefficient of the quotient is negative.
 Large sizes are done | All conditions of Lemma 5 hold: divisible, symmetric, one hill. | The quotient has no negative numbers. | hill
++ One general lemma replaces infinitely many calculations.
+~ needhill
 = 10jr1721e | For N\leq43 there are 8 sizes for \ell=5 , 6 for \ell=7 and 4 for \ell
 The sizes that remain | For $\ell=5$: $4,9,\dots,39$. For $\ell=7$: $5,12,\dots,40$. For $\ell=11$: $6,17,28,39$. That makes 18 cases. | A finite list can be checked completely. | sizes
+> 8+6+4=18 | the cases for the computer
+~ sizes
 = 1mornjh1j | Our program divided each one exactly and found no negative number.
 Checked one by one | The program worked with exact whole numbers, not with rounding. All 18 quotients had no negative coefficient. | With this, Theorem 3 is proved for every size. | sizes
++ Try some of them yourself in the picture.
+~ sizes
 = 1vdl9y3y | block 7. The rank and coloured partitions
 The same idea elsewhere | Two related problems are described, one about an older score and one about partitions in several colours. | It shows how far the method reaches. | film
++ A good method is tested by using it on relatives of the problem.
 = w1x0ff1o | Dyson’s first score is the rank: the largest part minus the number of 
 Dyson’s first score | For $3+1$ the largest part is 3 and there are 2 parts, so the rank is $3-2=1$. For $2+2$ it is $2-2=0$. | It is simpler than the crank. | try-0
+> \operatorname{rank}(5+2+2)=5-3=2 | largest part 5, three parts
 = 11l4ytrr | It gives level buckets for 5 and 7.
 It works for two primes | The rank fills 5 buckets and 7 buckets equally. For 11 it fails. | So Stanton’s question makes sense for 5 and 7. | try-3
++ For size 6 with 11 buckets, two partitions have rank 1: $3+3$ and $4+1+1$.
 = 1antxnz1u | Stanton made the same guess for it, after moving the two end scores in
 A smaller move | The end scores are $N-1$ and $1-N$, and they are moved by one place in Stanton’s version. | The moved list is studied in OPAC-002. | repair
++ The reason is the same: no partition has rank $N-2$, so the top score stands alone.
+~ rankhill
 = t4qwqol | Theorem 8 (proof sketched).
 A theorem with a condition | The page gives only the main steps of its proof. | The condition is stated in the next sentence. | film
++ “If … then …” is an honest form for a result that still depends on something.
 = qwjhk12b | Suppose that, for all n\geq39 and 0\leq m\leq n-3 , at least as many p
 The condition: a staircase for the rank | For sizes from 39 on, the counts by rank should never rise as the rank goes from 0 to $n-2$. | When the paper was written this was not yet proved. | hill
++ In the picture red bars show where the staircase fails for small sizes.
+~ rankhill
 = uk181g1t | Then the modified rank quotients for 5 and 7 also have no negative coe
 What would follow | With this staircase the same argument works, and the rank quotients are free of minus signs. | Section 10 says how the condition was later proved. | hill
++ So the new lemma reduces one conjecture to another that looks simpler.
+~ needhill
 = 1f9v6tg20 | Let each part be painted in one of k colours, and let p_k(n) count the
 Partitions in colours | Each part may be painted red, blue and so on, with $k$ colours to choose from. For $k=2$ and $n=1$ there are two possibilities, so $p_2(1)=2$. | Such counts appear in many parts of mathematics. | try-1
++ A red 1 and a blue 1 count as different parts.
+> k=2,\ n=2:\quad5 | $2$ in two colours, $1+1$ in three ways
+~ paint
 = 1eo582fy | Many patterns like Ramanujan’s are known.
 More multiples | For many pairs of a colour number and a prime, all sizes in some pattern give multiples of the prime. | Each pattern invites the question of equal buckets. | try-3
++ Change the number of colours in the picture and look for dark columns.
+~ paint
 = jvo269t | For example, 5 always divides p_7(5n+3) .
 One example | With seven colours and size 3 there are 140 painted partitions, and $140=5\cdot28$. | It is proved in Section 9. | try-3
+> 140=5\cdot28,\quad80465=5\cdot16093 | seven colours, sizes 3 and 9
+~ paint
 = x1yqzc1c | The paper proposes two families of scores, called A_k and B_k .
 New scores for coloured partitions | The two families are scores for painted partitions that should create equal buckets. | The authors want the same positivity here. | film
++ A and B are just names. The index $k$ says how many colours there are.
 = 1qyqeph30 | Each is made by multiplying several copies of the crank product, in wh
 How they are built | Take several copies of the crank product and use different powers of $\zeta$ in them. Then multiply. | The powers are chosen so that complete sets of roots appear. | try-2
++ The choice of powers decides which roots appear below the line.
+~ complete
 = 1acfgek2j | For every k\geq7 , the coefficients of A_k at each size n\geq15 form o
 A guess about hills | From some size on, the lists of coefficients should be one hill each. The numbers 15 and 24 come from computer experiments. | It is a conjecture, not a theorem. | hill
++ A conjecture is an open claim. Here it is supported by many tested sizes.
 = 1mxjovdm | Theorem 10 (proof sketched).
 Again a theorem with a condition | The proof is only sketched on this page. | It depends on the guess just stated. | film
++ This time the assumption is the authors’ own conjecture.
 = 1y9qc8i46 | If Conjecture 9 is true, then for most of the known patterns the quoti
 What would follow from the guess | If the hills are there, Lemma 5 gives quotients without minus signs, for the larger sizes. | One lemma serves many different problems. | hill
++ The structure is the same as before: hill plus exact division gives positivity.
+~ needhill
 = sbz9fm2p | In our tests, A_7 at sizes 18, 23 and 28 divides exactly by \Phi_5(\ze
 A small experiment | We divided three of these polynomials with a computer. The divisions were exact, and every coefficient that was not 0 was at least 1. | It supports the guess but does not prove it. | sizes
++ Three tests prove nothing in general, but they fit the picture.
 = 1qt3jtp16 | Nobody yet knows what any of these quotients count.
 The open question | The numbers in the quotients are 0 or more, so they might count something. What it is, nobody knows. | It is the main mystery that remains. | film
++ For the crank itself this is also unknown, as the page on OPAC-003 explains.
 = yw8cmt1w | A direct answer would let us match one bucket with the next, partition
 The dream | A <b>matching</b> would take each partition in one bucket to a partner in the next. Then you could see the equality without any algebra. | It would explain Ramanujan’s patterns completely. | buckets
++ For the rank and the crank such rules were found in December 2026. They are explained on the pages for OPAC-001.
 = 1sbw6hwu | block 8. Equidistribution modulo 11
 Equal buckets for 11 | The last missing case of Theorem 4 needs a larger identity. | It completes the first half of the main theorem. | squares
++ The idea stays the same. Only the identity is bigger.
+~ complete
 = wwtgx0p | Theorem 4 was proved for 5 and 7.
 What is still missing | The case 11 was postponed in Section 3. | We now give its main steps. | squares
++ Ten roots, five pairs, and an identity with a double sum.
 = 1dtka0t13 | Let now \zeta be an eleventh root of 1 other than 1.
 The same start | There are ten eleventh roots of 1 other than 1. We want the crank polynomial to be 0 at each of them. | The plan is the one used for 5 and 7. | buckets
++ They are $\zeta,\zeta^2,\dots,\zeta^{10}$.
+~ complete
 = b1bgcl1j | Complete the denominator of the crank product to all eleven roots.
 Add nine factors | Two roots, $\zeta$ and $\zeta^{-1}$, are below. We put in the other nine on top and bottom. | The bottom becomes $\prod(1-q^{11k})$. | try-2
++ Choose 11 in the picture and press the button until the circle is complete.
+~ complete
 = 87umtwi | The numerator is then
 What is on top now | The next line shows it. | We need to know its exponents. | try-2
++ With more factors, one copy of $T$ is no longer enough.
 = 6omx5410 | \prod_{k\geq1}(1-q^k)^2\prod_{r=2}^5(1-\zeta^rq^k)(1-\zeta^{-r}q^k).
 Ten factors for each k | Two factors $1-q^k$ and four pairs with the powers $\zeta^{\pm2},\zeta^{\pm3},\zeta^{\pm4},\zeta^{\pm5}$. Jacobi’s formula handles only three factors at a time. | We need a stronger tool. | try-2
+> 2+4\cdot2=10 | factors for each $k$
 = 1j768cs2t | In 1969 Lasse Winquist found an expansion of a product with ten factor
 Winquist’s discovery | He was looking for a simple proof of Ramanujan’s statement for 11 and found an identity for exactly this kind of product. | His identity fits our numerator perfectly. | try-2
++ The paper appeared in the <i>Journal of Combinatorial Theory</i>. Such identities are now part of a large theory by Ian Macdonald.
 = 1nh318u9 | We quote it.
 We use it without proof | Its proof would take several pages. | It is stated openly as borrowed. | film
++ If you want to see a proof, look for “Winquist’s identity”.
 = 3tivz215 | Fact 11 (Winquist’s identity; quoted without proof).
 A second borrowed result | After the staircase theorem, this is the other result that is quoted. | You can see precisely what the page depends on. | film
++ It can be checked by a computer for as many terms as you like, but that is not a proof.
 = 1or61dh2b | Let W(a,b) be the product over k\geq1 of (1-q^k)^2 , of (1-xq^{k-1})(1
 The product on the left | $a$ and $b$ are free numbers. For each $k$ there are two factors $1-q^k$ and four pairs, built from $a$, $b$, $ab$ and $a/b$. | We will choose $a$ and $b$ to match our numerator. | try-2
+> xq^{k-1}\text{ and }x^{-1}q^k | the two factors that belong to one $x$
 = 1paoa5v38 | W(a,b)=\sum_{i\geq0}\sum_{j\in\mathbb Z}(-1)^{i+j}q^{\frac{3i(i+1)}2+\
 The sum on the right | A double sum over $i$ and $j$. The exponent of $q$ is three times a triangular number plus a pentagonal number. The square bracket contains two products of differences. | We need only two things: the exponents, and when the bracket is 0. | squares
++ Do not try to remember it. Two things matter: the exponents of $q$, and that each part is a difference.
+> i=0,j=0:\ q^0;\quad i=0,j=-1:\ q^1;\quad i=0,j=1:\ q^2 | the first exponents
 = tvlk43i | Put a=\zeta^2 and b=\zeta^5 .
 Choose the free numbers | We take two powers of our root. | The next sentence checks that all needed powers appear. | try-2
++ The two numbers are chosen so that the four $x$-values give the four missing pairs.
 = m6kpxer | Then ab=\zeta^7=\zeta^{-4} and ab^{-1}=\zeta^{-3} .
 The other two follow | $\zeta^7=\zeta^{7-11}=\zeta^{-4}$, and $\zeta^2/\zeta^5=\zeta^{-3}$. So we get the exponents $2,5,4,3$ up to sign. | They are the four pairs in our numerator. | buckets
+> 2+5=7=11-4,\quad2-5=-3 | the exponents of $ab$ and $ab^{-1}$
+~ complete
 = 169ddcn2d | So W(\zeta^2,\zeta^5) is our numerator, multiplied by the constant (1-
 The same up to a constant | Winquist’s factors start with $q^0$, so there are four extra factors without $q$. They are fixed non-zero numbers. | A non-zero constant does not affect which powers of $q$ occur. | try-2
++ A constant that is not 0 can’t turn a zero into something else, or the other way round.
 = 1k6v8xu18 | Let E be an exponent of q in the sum with E\equiv6\pmod{11} .
 Look at the dangerous exponents | We want to show that no exponent with remainder 6 on division by 11 survives. | It is the remainder in $11n+6$. | squares
++ $E$ is the exponent. The size is $11n+6$, so the remainder is 6.
 = ppe2b3k | Multiply by 24 and add 10:
 Complete the squares once more | $24\cdot\frac{3i(i+1)}2+9=9(2i+1)^2$ and $24\cdot\frac{j(3j+1)}2+1=(6j+1)^2$. Together we add 10. | Both parts become squares. | squares
+> 9(2i+1)^2=36i^2+36i+9,\quad(6j+1)^2=36j^2+12j+1 | multiply out and compare
+~ eight
 = chw4r217 | 9(2i+1)^2+(6j+1)^2=24E+10\equiv24\cdot6+10=154\equiv0\pmod{11}.
 A sum of two squares divisible by 11 | $24\cdot6+10=154=14\cdot11$. Note that $9(2i+1)^2=(6i+3)^2$ is a square itself. | Only one possibility will remain. | squares
+> 154=11\cdot14 | so the sum of the two squares is a multiple of 11
+~ minusone
 = 1gdt8g61b | Since -1 is not a square modulo 11, both squares must vanish.
 Why both must be 0 | If $x^2+y^2$ is a multiple of 11 and $y$ is not, then $(x/y)^2$ would leave the remainder of $-1$, which is 10. The squares leave only $0,1,3,4,5,9$. | It is the trap for 11. | squares
++ In the picture choose 11: only one gold cell. With 13 there are many.
+~ minusone
 = 84f1jnk | So 11 divides 2i+1 and 6j+1 .
 What that means | 11 divides $3(2i+1)$, hence $2i+1$, and it divides $6j+1$. | We put this into the bracket. | squares
++ 9 is not a multiple of 11, so the factor $2i+1$ must be one.
 = riovz526 | But then a^{-3i}=a^{3i+3} , because the exponents differ by 3(2i+1) , 
 Two differences vanish | Powers of $\zeta$ agree when their exponents differ by a multiple of 11. The exponents $-3i$ and $3i+3$ differ by $3(2i+1)$, and $-3j+1$ and $3j+2$ differ by $6j+1$. | So one factor in each product is 0. | squares
+> i=5:\quad\zeta^{-15}=\zeta^{18}\text{ since }18+15=33 | an example
 = kwpn9es | Both products in the bracket are 0.
 The bracket is 0 | Each of its two products contains one of the vanishing differences. | The term contributes nothing. | squares
++ That is why it was useful that Winquist’s sum is made of differences.
 = 1o59xm410 | So no power q^{11n+6} survives in the numerator.
 No dangerous exponent is left | All terms with remainder 6 have coefficient 0. | The numerator is clean. | squares
++ The three cases of Theorem 4 now stand side by side.
 = 1fqwm3u10 | Dividing by \prod(1-q^{11k}) does not change this.
 The denominator keeps it clean | It only moves exponents by multiples of 11. | The same final step as for 5 and 7. | squares
+> 6\to17\to28 | exponents move by 11
+~ jump
 = vx975j1n | Hence \operatorname{crank}_{11n+6}(\zeta)=0 , and \Phi_{11} divides th
 Theorem 4 is complete | The crank polynomial is 0 at all ten roots, so $1+\zeta+\dots+\zeta^{10}$ divides it. | All three primes are covered. | buckets
++ With this the only results that are quoted are the staircase of Ji and Zang and Winquist’s identity.
+~ buckets
 = 1hq53p4w | block 9. A congruence for seven colours
 An example with colours | We prove the pattern for seven colours that was mentioned in Section 7. | It is a short and pretty application of the same tools. | try-3
++ This section is an extra. It shows how short such a proof can be.
 = ryqzazx | Section 7 mentions that 5 divides p_7(5n+3) .
 The claim | For the sizes $3,8,13,\dots$ the number of partitions in seven colours is a multiple of 5. | The first case is $p_7(3)=140$. | try-3
++ In the picture set seven colours and rows of five. The column for $5n+3$ is dark.
+~ paint
 = nytpc91m | This follows from the cube of Euler’s product, which Jacobi expanded a
 The tool | Jacobi’s expansion with $z=1$ gives the cube of Euler’s product. | It has very few terms. | try-2
++ The same expansion as in Section 3, with 1 in place of $z$.
 = 14wz88zv | \prod_{k\geq1}(1-q^k)^3=\sum_{j\geq0}(-1)^j(2j+1)\,q^{j(j+1)/2}.
 The cube of Euler’s product | It begins $1-3q+5q^3-7q^6+9q^{10}-\cdots$ The exponents are triangular numbers and the coefficients are the odd numbers with alternating signs. | The odd number $2j+1$ will supply the factor 5. | try-2
+> j=2:\ 5q^3,\quad j=7:\ -15q^{28} | the terms with exponents of remainder 3
 = c2qb8m15 | For every n\geq0 the number p_7(5n+3) is a multiple of 5.
 The statement to prove | It holds for all $n$ with no exception. | It is an analogue of Ramanujan’s first pattern. | try-3
++ The columns $5n+2$ and $5n+4$ are dark as well. The paper lists many such cases.
+~ paint
 = ke1bz71f | The generating function is \prod(1-q^k)^{-7}=\prod(1-q^k)^3\big/\prod(
 Write 7 as 10 minus 3 | With seven colours every factor of Euler’s formula appears seven times: $\prod(1-q^k)^{-7}$. Multiplying top and bottom by the cube gives a power 10 below. | Now both parts are easy modulo 5. | try-2
+> -7=3-10 | the exponents of Euler’s product
 = 1ubyln917 | Modulo 5 the denominator is \prod(1-q^{5k})^2 , a series in q^5 .
 Fifth powers modulo 5 | $(1-y)^5=1-5y+10y^2-10y^3+5y^4-y^5$. Modulo 5 only $1-y^5$ is left. So $(1-q^k)^{10}$ behaves like $(1-q^{5k})^2$. | The bottom moves exponents by multiples of 5 only. | try-2
++ In the picture row 5 of Pascal’s triangle has only its two ends left.
+~ pascal
 = 1d2786q1l | So it is enough to look at exponents \frac{j(j+1)}2\equiv3 in the nume
 Only the top matters | An exponent with remainder 3 must come from a triangular number with remainder 3. | We check which $j$ give one. | squares
+> 3=3+0,\ 3+5,\ 3+10,\dots | the denominator adds multiples of 5
 = 16z3d881y | By the table of remainders they occur only for j\equiv2 modulo 5, and 
 The factor 5 appears | The triangular numbers $0,1,3,6,10$ leave $0,1,3,1,0$. Remainder 3 occurs only for $j=2,7,12,\dots$, and then $2j+1=5,15,25,\dots$ | So every coefficient we care about is a multiple of 5. | squares
+> j=2:\ 2\cdot2+1=5 | the coefficient is a multiple of 5
 = cgxkzw2x | The same proof shows that a score with equal buckets should exist here
 A score should exist | The 5 comes from $2j+1$ terms falling into groups of five, just as for the crank. With $\zeta$ kept in the formula, the same groups would give equal buckets. | It explains why the authors searched for such scores. | buckets
++ This connects the short proof with the search for a score.
+~ complete
 = 10ftr6024 | The paper’s families A_k and B_k are built so that this happens for ma
 Built for many cases | The powers of $\zeta$ in these families are chosen so that one construction covers many colour numbers and primes. | It links back to Section 7. | try-2
++ One construction for many cases is worth more than many constructions for one case each.
 = 1c7a62nj | block 10. Later results
 What happened afterwards | Later work removed a condition from one of the theorems. | It brings the story up to date. | film
++ Mathematics goes on: what was a condition in one paper is a theorem in the next.
 = 1qttykl11 | Theorem 8 depends on a staircase for the rank.
 The missing staircase | The rank part was only proved under an assumption. | The next sentence reports the proof of that assumption. | hill
++ In the picture you can see it for sizes up to 60.
+~ rankhill
 = 1qrcr0e49 | In 2022 Bringmann, Man and Rolen proved this staircase, N(m,n)\geq N(m
 It was proved in 2022 | The <b>circle method</b> estimates such counts with explicit error bounds. That settles all large sizes, and a computer checked the rest. | So the assumption is now a theorem. | hill
++ Move the slider from 38 to 39 and beyond.
+~ rankhill
 = n7zsh619 | So the rank part of Stanton’s conjecture is true as well.
 One condition fewer | With the staircase in hand, Theorem 8 holds without any assumption. | Stanton’s guess is true for the rank too. | film
++ This is problem OPAC-002 in the collection.
 = 1rdw78g1e | Their paper is explained word for word in the OPAC-002 reader.
 Read more | Another page of this library goes through that paper in the same way. | You can follow the proof there. | film
++ That paper has a free licence, so the page shows its full text.
 = 1v9fkur19 | The proof of Lemma 5 gives slightly more than it states.
 A closer look at the lemma | The proof contains more information than the statement. | It is worth a short remark. | hill
++ It pays to read a proof twice and ask what it really uses.
 = 172k9yx1e | The coefficient b_m for m\leq0 is a sum of steps c_{m-i\ell}-c_{m-i\el
 The exact condition | $b_m$ is not a single step but a sum of steps that are $\ell$ places apart. | A sum can be positive even if one of its members is negative. | hill
+> b_m=(c_m-c_{m-1})+(c_{m-\ell}-c_{m-\ell-1})+\cdots | the sum written out
+~ hill@2
 = vuyvrm2g | So positivity is equivalent to the non-negativity of these sums, and a
 Sufficient but not necessary | A hill guarantees that all sums are 0 or more. But some lists that are not hills also have non-negative sums. | So the condition in Lemma 5 could be weakened. | hill
++ In the picture set outer to 2 and the others to 0: the list has a valley, and yet no number of the quotient is negative.
+~ needhill
 = 1o2l7s2m | This explains why the quotient can be positive for small N although th
 Why small sizes behave well | For small $N$ the crank counts wobble a little. The wobbles cancel in the sums, and the quotient is still free of minus signs. | It explains the result of the computer check. | sizes
++ For size 9 the crank counts are $2,3,2,3,\dots$ from the middle. That is not a hill.
+~ sizes
 = 1lypq3be | block Reference
 Where the original can be found | This page is our own explanation of the paper. | Read the original for the authors’ own wording. | film
++ The original treats both problems, OPAC-003 and OPAC-004, in one paper.
 = ffhc8f52 | [1] “Infinite families of crank functions, Stanton-type conjectures, a
 The paper itself | Four authors, published in 2022. The same paper also contains the result explained in OPAC-003. | It is the source of the theorem on this page. | film
++ Its title names all three topics of this page: families of cranks, Stanton’s conjectures and hills.
