@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Checks the mathematics in the films on the overview page (assets/play.js).
+"""Checks the mathematics in the five films on the overview page (assets/films: OPAC-001, 018, 038, Other-01, 13).
+check_film_maths.py does the same for the films of the other problems.
 
 Everything here is worked out from the definitions, without using the page's own code.
 Then the page's code is run in Node and compared with these answers.
@@ -263,8 +264,9 @@ out['sets'] = [sorted([round(float(x)-float(y)*k/2, 6)+0.0, round(float(y)*q, 6)
 
 # ---- The page's own code gives the same answers.
 js = r'''
-const fs=require('fs'),vm=require('vm');const window={};vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),{window});
-const L=window.playground.logic,T=JSON.parse(fs.readFileSync(0,'utf8')),same=(a,b,m)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(m+' '+JSON.stringify([a,b]).slice(0,300));k++};let k=0;
+const fs=require('fs'),vm=require('vm');const window={},page=vm.createContext({window}),read=f=>vm.runInContext(fs.readFileSync(process.argv[1]+f+'.js','utf8'),page);read('kit');page.films=window.films;
+const five=['opac-001','opac-038','other-01','other-13','opac-018'];five.forEach(read);
+const L=Object.assign({},...five.map(id=>window.films.FILMS[id].logic)),T=JSON.parse(fs.readFileSync(0,'utf8')),same=(a,b,m)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(m+' '+JSON.stringify([a,b]).slice(0,300));k++};let k=0;
 const rule=new Map(T.rule.map(([a,b])=>[String(a),b]));for(const c of L.CIRCLES)c.forEach((s,i)=>{same(c[(i+1)%5],rule.get(String(s)),'circle');same(L.hour(c[(i+1)%5]),(L.hour(s)+1)%5,'hour')});same(new Set(L.CIRCLES.flat().map(String)).size,30,'shapes');
 for(const n in T.rows)for(const s in T.rows[n])same(L.partitions(+n).map(m=>L.character(s.split('-').map(Number),m)),T.rows[n][s],'row '+s);
 for(const [s,m,w] of T.ways){const mine=L.peels(s.split('-').map(Number),m);same(mine.map(x=>x.map(q=>[q.cells.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),q.sign])).map(x=>JSON.stringify(x)).sort(),w.map(x=>JSON.stringify(x)).sort(),'ways '+s+' '+m);same(mine.reduce((a,x)=>a+L.signOf(x),0),L.character(s.split('-').map(Number),m),'peeling '+s)}
@@ -278,8 +280,8 @@ const near=(a,b,m)=>{if(!(Math.abs(a-b)<1e-9))throw Error(m+' '+a+' '+b);k++};
 [L.SMALL_SET,L.BIG_SET].forEach((S,i)=>same(S.map(x=>x.v.map(v=>Math.round(v*1e6)/1e6+0)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),T.sets[i],'arrows '+i));
 for(const S of [L.SMALL_SET,L.BIG_SET])for(const x of S)if(x.from){const v=L.flip(x.from,x.mirror);near(v[0],x.v[0],'flip');near(v[1],x.v[1],'flip')}
 [[1.5,1,1.5],[.5,2,1],[.5,3,1.5]].forEach((r,i)=>{const c=L.CASES[i];near(L.stretchOf(...c),r[0],'stretch');near(L.stepsOf(...c),r[1],'steps');near(L.doubled(...c),r[2],'doubled');const f=L.flip(...c);near(f[0]+r[1]*c[1][0],c[0][0],'whole steps');near(f[1]+r[1]*c[1][1],c[0][1],'whole steps')});
-near(Math.max(...L.BIG_SET.map(x=>L.stretchOf([1,0],x.v))),1.5,'longest shadow');near(L.size(L.BETA)**2,3,'length');near(L.E8,T.e8,'E8');same(L.FILMS.length,5,'films');
+near(Math.max(...L.BIG_SET.map(x=>L.stretchOf([1,0],x.v))),1.5,'longest shadow');near(L.size(L.BETA)**2,3,'length');near(L.E8,T.e8,'E8');
 console.log('page code agrees in '+k+' comparisons');
 '''
-r = subprocess.run(['node', '-e', js, str(ROOT/'assets/play.js')], input=json.dumps(out), text=True, capture_output=True)
+r = subprocess.run(['node', '-e', js, str(ROOT/'assets/films')+'/'], input=json.dumps(out), text=True, capture_output=True)
 print(r.stdout, r.stderr[-900:]); assert r.returncode == 0

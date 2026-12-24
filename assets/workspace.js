@@ -314,6 +314,8 @@
     panel.classList.add('panel');
     math(panel);
     var prev = P[(idx + P.length - 1) % P.length], next = P[(idx + 1) % P.length];
+    // The animation of this problem, from assets/films. It is only there when the page has loaded one.
+    const film = window.films && window.films.section(p.id.toLowerCase());
     main.textContent = '';
     [
       el('div', { class: 'crumbs' }, [link('/problems/', null, ['All problems']), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: setName(p) }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: p.topic }), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { class: 'mono', text: p.id })]),
@@ -322,11 +324,12 @@
         el('h1', { text: p.title }),
         scopeBlock(p),
         el('nav',{class:'record-links','aria-label':'Jump to'},[
+          film && link(base+'#film',{},['Animation']),
           link(base+'#question',{},['Statement']),
           link(base+'#video',{},['Video']),
           link(base+'#research',{},['Research']),
           link(base+'#cite',{},['Cite'])
-        ]),
+        ].filter(Boolean)),
         el('p',{class:'record-summary',text:p.explain}),
         quickLinks || document.createTextNode(""),
         preview || document.createTextNode(""),
@@ -335,6 +338,7 @@
         el('span', { class: 'strip-label', text: 'Where it sits among the ' + same.length + ' ' + setName(p) + ' problems' }),
         strip
       ]),
+      film,
       statementBlock(p),
       solutionBlock(p),
       tabs, panel, more,
@@ -500,9 +504,10 @@
       const tab=legacy[0]==='cite'?'cite':'research';
       renderProblem(p,tab);
       renderTree(p);sidebar();
-      const box=main.querySelector('.problem-box');
+      const box=main.querySelector('.problem-box:not(.film-box)');
       box.id='question';
-      if(legacy[0]==='question'||legacy[0]==='video'){
+      if(legacy[0]==='film')main.querySelector('.film-box')?.scrollIntoView({block:'start'});
+      else if(legacy[0]==='question'||legacy[0]==='video'){
         box.tabIndex=-1;
         box.scrollIntoView({block:'start'});
         box.focus({preventScroll:true});

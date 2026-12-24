@@ -62,6 +62,10 @@ def render_record(p):
     return '\n'.join(out)
 
 
+# The films that the overview page shows in turn (the list in assets/play.js).
+OVERVIEW_FILMS = ['opac-001','opac-038','other-01','other-13','opac-018']
+
+
 def build(problems):
     assets = ['workspace.css','welcome.css','library-nav.css','library.css','discovery.css','discovery.js','library-nav.js','lean/catalog.js',
               'problems.js','welcome.js','workspace.js']
@@ -90,10 +94,12 @@ def build(problems):
             ensure_ascii=False).replace('<',r'\u003c')
         if schema:
             meta=json.dumps({'@context':'https://schema.org',**schema},ensure_ascii=False).replace('<',r'\u003c')
-        css=styles+('\n<link rel="stylesheet" href="'+ref('play.css')+'">' if view=='home' else '')
+        film='films/'+Path(path).stem+'.js' if view=='detail' else ''
+        moving=[n for n in ['films/kit.js']+([film] if film else ['films/'+n+'.js' for n in OVERVIEW_FILMS]) if view=='home' or film and (ROOT/'assets'/film).exists()]
+        css=styles+('\n<link rel="stylesheet" href="'+ref('play.css')+'">' if moving else '')
         js=scripts if view!='publications' else '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in ['library-nav.js','discovery.js'])
-        if view=='home':  # the activities are only on the overview page, and welcome.js needs them first
-            js=js.replace('<script src="/assets/welcome.js','<script src="'+ref('play.js')+'" defer></script>\n<script src="/assets/welcome.js')
+        if moving:  # a problem page loads the shared kit and its own film. They come first, because welcome.js and workspace.js place them.
+            js=''.join(f'<script src="{ref(n)}" defer></script>\n' for n in moving+(['play.js'] if view=='home' else []))+js
         target = ROOT / path.lstrip('/')
         if path.endswith('/'):
             target /= 'index.html'

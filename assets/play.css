@@ -1,4 +1,4 @@
-/* The moving pictures on the overview page (assets/play.js). */
+/* The moving pictures on the overview page (assets/play.js) and on the problem pages (assets/films). */
 .play{min-width:0}
 .play-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;text-align:center}
 .overview-page .play-head h2{font:400 23px/1.2 var(--serif);letter-spacing:-.035em;margin:0}
@@ -34,3 +34,7 @@
 }
 @media(max-width:520px){.play-words{min-height:6em}}
 @media print{.play-turn,.play-dots,.play-row,.play-panel:not(.on){display:none}}
+/* The film on a problem's own page. */
+.film-box{scroll-margin-top:16px}
+.film-box .play{width:100%;max-width:720px;margin:auto}
+.film-box .graph{border-radius:14px}

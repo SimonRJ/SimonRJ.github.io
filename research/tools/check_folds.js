@@ -67,9 +67,9 @@ let good = true;
   good = explore('Other-01 reader, 3 x 4', () => svg.all('polygon').slice(0, 12), () => svg.all('line').map(line(l => l.a.stroke === '#ea580c')), 6, 374) && good;
 }
 { // the film on the overview page: solid is a mountain, dashed a valley. Every moment of it is tested.
-  const window = {}; vm.runInNewContext(read('assets/play.js'), {window});
-  const {FILMS} = window.playground.logic, wrong = {}, patterns = new Set(); let tested = 0, frames = 0;
-  for (const [seconds, , , paint] of FILMS.find(f => f.id === 'folds').scenes) for (let s = 0; s <= seconds; s += .05) {
+  const window = {}, page = vm.createContext({window}); vm.runInContext(read('assets/films/kit.js'), page); page.films = window.films; vm.runInContext(read('assets/films/other-01.js'), page);
+  const FILMS = Object.values(window.films.FILMS), wrong = {}, patterns = new Set(); let tested = 0, frames = 0;
+  for (const [seconds, , , paint] of FILMS.find(f => f.id === 'other-01').scenes) for (let s = 0; s <= seconds; s += .05) {
     const drawn = [], off = () => {};
     paint({text: off, box: off, disc: off, area: off, fade(a, f) { if (a > 0) f(); }, line(q, colour, width, dash) { if (q.length === 2 && ['#a9691a', '#0a645a'].includes(colour)) drawn.push({p: q[0], q: q[1], mountain: !dash}); }}, s);
     if (!drawn.length || drawn.length % 12) continue;            // creases that are just being swapped have no width
