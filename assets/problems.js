@@ -3560,7 +3560,7 @@ window.PROBLEMS = [
 },
 {
 "title": "A disproof of OPAC-038 by blocks of equal parts",
-"meta": "Simon Watts · Zenodo preprint · 35 pages",
+"meta": "Simon Watts · Zenodo preprint, also hexagon:2612.06810 · 35 pages",
 "href": "https://doi.org/10.5281/zenodo.25224583",
 "state": "available",
 "also": [
