@@ -33,10 +33,10 @@ return {name: 'The Dittert conjecture: the problem', poster: 80, logic: {phi, pe
     g.stack(s, [[2, 'There are two ways. Multiply the picked cells, and add.', {until: 14}], [9, 'The sum is the **permanent**: $\\operatorname{per}A=' + n2(per(START)) + '$', {tone: 'blue'}], [14.5, '$\\displaystyle\\operatorname{per}A=\\sum_{\\sigma\\in S_n}\\prod_{i=1}^{n}a_{i\\sigma(i)}$ for any size $n$', {size: 18}], [17.6, '$\\sigma$ (sigma) is one way to pick: in row $i$ it takes column $\\sigma(i)$.', {tone: 'gold'}]], {x: 500, top: 72, w: 252, gap: 14});
   }],
   /* 4 */ [18, 'A score for a grid', (g, s) => {
-    square(g, START, 46, 96, 104); g.say(on(s, .3), 320, 38, 'The three numbers make one score.', {w: 600, size: 20.5, tone: 'bare'});
+    square(g, START, 60, 78, 90); g.say(on(s, .3), 320, 38, 'The three numbers make one score.', {w: 600, size: 20.5, tone: 'bare'});
     line(g, 104, 'row product', n2(prod(rows(START))), go(s, 1, 1.5), C.brown, 330); line(g, 146, '+ column product', n2(prod(cols(START))), go(s, 2, 2.5), C.blue, 330); line(g, 188, '− permanent', n2(per(START)), go(s, 3, 3.5), C.plum, 330);
     g.fade(go(s, 4, 4.5), () => { g.line([[330, 212], [606, 212]], C.ink, 2.4); g.text(330, 246, 'score', 23, C.ink, 'left'); g.text(606, 246, n2(phi(START)), 38, C.deep, 'right', 700); });
-    g.say(on(s, 6), 320, 334, '$\\Phi(A)=\\displaystyle\\prod_{i}r_i+\\prod_{j}c_j-\\operatorname{per}A$', {w: 420, size: 22, tone: 'green'}); g.say(on(s, 8.6, 13), 320, 396, 'We say “phi of $A$”. The sign $\\prod$ means: multiply them all.', {w: 560, size: 18.5, tone: 'bare'});
+    g.say(on(s, 6), 320, 330, '$\\Phi(A)=\\displaystyle\\prod_{i}r_i+\\prod_{j}c_j-\\operatorname{per}A$', {w: 420, size: 22, tone: 'green'}); g.say(on(s, 8.6, 13), 320, 396, 'We say “phi of $A$”. The sign $\\prod$ means: multiply them all.', {w: 560, size: 18.5, tone: 'bare'});
     g.say(on(s, 13.6), 320, 396, '**Which grid gets the highest score?**', {w: 460, tone: 'gold', size: 20});
   }],
   /* 5 */ [23, 'Where it comes from', (g, s) => {
@@ -83,10 +83,10 @@ return {name: 'The Dittert conjecture: the problem', poster: 80, logic: {phi, pe
   /* 12 */ [22, 'The question', (g, s) => {
     g.say(on(s, .3), 320, 40, 'The **Dittert conjecture**', {tone: 'big', size: 24, w: 560});
     g.say(on(s, 1.4), 320, 96, 'Let $A$ be an $n\\times n$ grid of numbers $a_{ij}\\ge0$ that sum to $n$. Then', {w: 600, size: 19.5, tone: 'bare'});
-    g.say(on(s, 4.4), 320, 156, '$\\Phi(A)\\ \\le\\ 2-\\dfrac{n!}{n^n}$', {w: 420, size: 27, tone: 'green'});
-    g.say(on(s, 7), 142, 262, '$1+1$: both products are at most 1.', {w: 230, to: [316, 176], bend: 14, tone: 'gold'}); g.say(on(s, 10.6), 486, 262, 'the permanent of the even grid', {w: 230, to: [392, 184], bend: -12, tone: 'blue'});
-    g.say(on(s, 14), 320, 330, 'And only one grid gets this score: $a_{ij}=\\frac1n$ in **every** cell.', {w: 560, size: 20, tone: 'gold'});
-    g.say(on(s, 17.6), 320, 392, 'For $n=3$ the best score would be $2-\\frac{6}{27}=\\frac{16}{9}\\approx' + phi(even(3)).toFixed(3) + '$.', {w: 560, size: 19, tone: 'bare'});
+    g.say(on(s, 4.4), 320, 150, '$\\Phi(A)\\ \\le\\ 2-\\dfrac{n!}{n^n}$', {w: 420, size: 27, tone: 'green'});
+    g.say(on(s, 7), 142, 288, '$1+1$: both products are at most 1.', {w: 230, to: [304, 198], bend: 12, tone: 'gold'}); g.say(on(s, 10.6), 486, 288, 'the permanent of the even grid', {w: 230, to: [398, 198], bend: -10, tone: 'blue'});
+    g.say(on(s, 14), 320, 350, 'And only one grid gets this score: $a_{ij}=\\frac1n$ in **every** cell.', {w: 560, size: 20, tone: 'gold'});
+    g.say(on(s, 17.6), 320, 402, 'For $n=3$ the best score would be $2-\\frac{6}{27}=\\frac{16}{9}\\approx' + phi(even(3)).toFixed(3) + '$.', {w: 560, size: 19, tone: 'bare'});
   }],
   /* 13 */ [18.5, 'Why it is hard', (g, s) => {
     g.say(on(s, .3), 320, 38, 'Every cell is a dial that you can turn.', {w: 600, size: 20.5, tone: 'bare'});
@@ -95,23 +95,23 @@ return {name: 'The Dittert conjecture: the problem', poster: 80, logic: {phi, pe
     g.say(on(s, 13), 320, 376, 'And $n$ isn’t fixed. A computer can’t test **every** size.', {w: 560, size: 19.5, tone: 'gold'});
   }],
   /* 14 */ [21, 'Why it is hard', (g, s) => {
-    const X = u => 60 + u * 230, f1 = u => 260 - 130 * (1 - 4 * (u - .5) ** 2), f2 = u => 260 - 130 * (1 - .9 * u - .1 * u * u); [f1, f2].forEach((f, q) => { const dx = q * 296, k = go(s, 1.2 + q * 6, 3 + q * 6); g.fade(go(s, .8 + q * 6, 1.3 + q * 6), () => { g.line([[60 + dx, 80], [60 + dx, 270], [290 + dx, 270]], C.line, 3); g.text(175 + dx, 290, 'one number in the grid', 17, C.soft, 'center', 500); g.text(52 + dx, 290, '0', 18, C.ink); }); g.grow(span(41).map(i => [X(i / 40) + dx, f(i / 40)]), k, C.teal, 5); const top = q ? 0 : .5; g.halo(on(s, 3 + q * 6), X(top) + dx, f(top), 9, s); if (!q) g.grow([[X(.5) - 60, 130], [X(.5) + 60, 130]], go(s, 3.6, 4.4), C.rust, 4); else g.grow([[X(0) + dx, f(0)], [X(0) + dx + 100, f(0) + 130 * .9 * 100 / 230]], go(s, 9.6, 10.4), C.rust, 4); });
+    const X = u => 60 + u * 230, f1 = u => 240 - 122 * (1 - 4 * (u - .5) ** 2), f2 = u => 240 - 122 * (1 - .9 * u - .1 * u * u); [f1, f2].forEach((f, q) => { const dx = q * 296, k = go(s, 1.2 + q * 6, 3 + q * 6); g.fade(go(s, .8 + q * 6, 1.3 + q * 6), () => { g.line([[60 + dx, 70], [60 + dx, 248], [290 + dx, 248]], C.line, 3); g.text(175 + dx, 266, 'one number in the grid', 17, C.soft, 'center', 500); g.text(52 + dx, 266, '0', 18, C.ink); }); g.grow(span(41).map(i => [X(i / 40) + dx, f(i / 40)]), k, C.teal, 5); const top = q ? 0 : .5; g.halo(on(s, 3 + q * 6), X(top) + dx, f(top), 9, s); if (!q) g.grow([[X(.5) - 60, 118], [X(.5) + 60, 118]], go(s, 3.6, 4.4), C.rust, 4); else g.grow([[X(0) + dx, f(0)], [X(0) + dx + 100, f(0) + 122 * .9 * 100 / 230]], go(s, 9.6, 10.4), C.rust, 4); });
     g.say(on(s, .3), 320, 38, 'The real trouble is the **edge**: cells that are empty.', {w: 610, size: 20.5, tone: 'bare'});
-    g.say(on(s, 3.6), 175, 332, 'A top in the middle is **flat**. That gives equations to solve.', {w: 270, tone: 'green'}); g.say(on(s, 9.6), 470, 332, 'A top at 0 can still be steep. The number just can’t go lower.', {w: 270, tone: 'red'});
+    g.say(on(s, 3.6), 175, 328, 'A top in the middle is **flat**. That gives equations to solve.', {w: 270, tone: 'green'}); g.say(on(s, 9.6), 470, 328, 'A top at 0 can still be steep. The number just can’t go lower.', {w: 270, tone: 'red'});
     g.say(on(s, 15.5), 320, 404, 'So a grid with empty cells might be a hidden winner.', {w: 560, size: 19.5, tone: 'gold'});
   }],
   /* 15 */ [24, 'How far people came', (g, s) => {
     g.say(on(s, .3), 320, 36, 'Many people worked on it, one size at a time.', {w: 600, size: 20.5, tone: 'bare'});
     span(17).forEach(i => { const n = i + 2, a = n === 2 ? 1.6 : n === 3 ? 4 : n === 4 ? 12 : n === 16 ? 14.5 : n > 16 ? 14.5 : 0, old = n < 4, x = 38 + i * 35, lit = a && s > a; g.box(x - 15, 74, 30, 46, lit ? old ? C.mint : C.gold : C.paper, lit ? old ? C.teal : C.brown : C.line, 6, 2); g.text(x, 97, n === 18 ? '…' : n, 17, C.ink); }); g.text(320, 140, 'the size n of the grid', 17, C.soft, 'center', 500);
-    g.say(on(s, 1.6), 112, 196, '$n=2$: **Richard Sinkhorn**', {w: 180, tone: 'green'}); g.say(on(s, 4), 112, 284, '$n=3$: **Suk-Geun Hwang**', {w: 180, tone: 'green'});
+    g.say(on(s, 1.6), 112, 196, '$n=2$:\n**Richard Sinkhorn**', {w: 180, tone: 'green'}); g.say(on(s, 4), 112, 284, '$n=3$:\n**Suk-Geun Hwang**', {w: 180, tone: 'green'});
     g.say(on(s, 7), 420, 218, 'Hwang also proved for **every** size: a winner without empty cells must be the even grid.', {w: 360, tone: 'gold'});
     g.say(on(s, 12), 420, 316, '2026: $n=4$ by Li, Xiong and Yang, $n=16$ by Kafidov, and all $n\\ge17$ by Zhekai Pang', {w: 360, tone: 'blue'});
     g.say(on(s, 18), 320, 392, 'Still wanted: **one proof for all sizes**, empty cells included', {w: 580, size: 19.5});
   }],
   /* 16 */ [18, 'How far people came', (g, s) => {
     g.say(on(s, .2), 320, 36, 'The problem in one picture', {tone: 'big', size: 23, w: 500});
-    const A = [[.7, 0, .3], [.2, .8, .1], [0, .3, .6]], u = go(s, 5, 6); square(g, A, 36, 86, 62, {size: 19, look: (i, j) => A[i][j] ? null : [C.paper, C.red], name: v => v || '0'}); g.text(129, 296, 'score ' + phi(A).toFixed(3), 21, C.ink); g.fade(u, () => { g.text(272, 178, '<', 40, C.rust); square(g, even(3), 314, 86, 62, {size: 23, name: () => '⅓', look: () => [C.gold, C.brown]}); g.text(407, 296, 'score ' + phi(even(3)).toFixed(3), 21, C.deep); });
-    g.say(on(s, 1.6), 562, 108, 'rows plus columns minus permanent', {w: 144, size: 18}); g.say(on(s, 6.4), 562, 232, 'Does the even grid **always** win?', {w: 144, size: 18.5, tone: 'gold'});
+    const A = [[.7, 0, .3], [.2, .8, .1], [0, .3, .6]], u = go(s, 5, 6); square(g, A, 22, 86, 58, {size: 19, look: (i, j) => A[i][j] ? null : [C.paper, C.red], name: v => v || '0'}); g.text(109, 284, 'score ' + phi(A).toFixed(3), 21, C.ink); g.fade(u, () => { g.text(218, 173, '<', 40, C.rust); square(g, even(3), 242, 86, 58, {size: 23, name: () => '⅓', look: () => [C.gold, C.brown]}); g.text(329, 284, 'score ' + phi(even(3)).toFixed(3), 21, C.deep); });
+    g.say(on(s, 1.6), 528, 120, '$\\Phi$: row product plus column product minus permanent', {w: 196, size: 18}); g.say(on(s, 6.4), 528, 236, 'Does the even grid **always** win?', {w: 196, size: 19, tone: 'gold'});
     g.say(on(s, 10), 320, 374, 'In 2026 Xinan Dai and four co-authors posted a proof for every size. **The next film shows the idea.**', {w: 580, size: 19, tone: 'green'});
   }]
 ]};
