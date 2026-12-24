@@ -39,7 +39,11 @@
     const explained=count(p=>slot(p,'explained'));
     const hero=el('section',{class:'library-hero'},[
       el('div',{class:'intro-copy'},[
-        el('h1',{text:'Problems and proofs'}),
+        el('h1',{class:'sr-only',text:'Combinatorics Library'}),
+        el('p',{class:'summary'},[
+          'A library of '+uniqueProblems.length+' combinatorics problems, some solved and some still open. Each one has a short film and the research behind it. Pick an ',
+          el('a',{href:'/problems/?status=unresolved',text:'open problem'}),' and see if you and your AI can solve it.'
+        ]),
         el('div',{class:'actions'},[
           el('a',{class:'action',href:'/problems/',html:'Browse problems <span aria-hidden="true">→</span>'}),
           el('a',{class:'action outline',href:'/lean/',text:'Explore Lean projects'})

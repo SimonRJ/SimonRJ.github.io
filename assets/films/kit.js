@@ -198,7 +198,14 @@ function orders(n) {
   const place = (x, y, w, h) => { const top = Math.max(...all.map(a => a.h)), at = {}; for (let r = 0; r <= top; r++) { const row = all.filter(a => a.h === r).sort((a, b) => a.w < b.w ? -1 : 1); row.forEach((a, i) => { at[a.w] = [x + w * (i + .5) / row.length, y - h * r / top]; }); } return at; };
   return {all, links: LINKS, place, between: (a, b) => all.map(v => v.w).filter(v => reach(a).has(v) && reach(v).has(b))};
 }
-const K = {orders, shuffle, project, CUBE, OCTAHEDRON, solid, tower, drawTower, layers, shortcuts, rewire, quiver, character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, tally, partitionCounts, cutRuns, piles, HUES, wheel};
+// The curve of f from x = a to x = b in a frame, drawn as k goes from 0 to 1, with its zero line. low and high: what the top and bottom of the frame stand for.
+function curve(g, f, {a, b, low, high, x = 60, y = 40, w = 460, h = 280, k = 1, colour = C.blue, width = 5, zero = 1, marks = [], roots = []}) {
+  const X = v => x + (v - a) / (b - a) * w, Y = v => y + h - (Math.min(high, Math.max(low, v)) - low) / (high - low) * h, pts = [];
+  if (zero) { g.line([[x, Y(0)], [x + w, Y(0)]], C.soft, 2.5); marks.forEach(m => { g.line([[X(m), Y(0) - 5], [X(m), Y(0) + 5]], C.soft, 2.5); g.text(X(m), Y(0) + 20, minus(m), 18, C.soft); }); }
+  for (let i = 0; i <= 160; i++) { const v = a + (b - a) * i / 160, u = f(v); if (u >= low && u <= high) pts.push([X(v), Y(u)]); } g.grow(pts, k, colour, width);
+  roots.forEach(r => g.disc(X(r), Y(0), 9, C.gold, C.brown, 3)); return {X, Y};
+}
+const K = {curve, orders, shuffle, project, CUBE, OCTAHEDRON, solid, tower, drawTower, layers, shortcuts, rewire, quiver, character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, tally, partitionCounts, cutRuns, piles, HUES, wheel};
 
 /* ---------- the player ---------- */
 const PARTS = {p: 'Problem', s: 'Solution', k: 'What’s known', o: 'Still open', l: 'Left to do', d: 'Proposed proof', a: 'Announced'};

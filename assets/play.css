@@ -33,7 +33,7 @@ button.dot:hover{outline-color:#6f8a86}
 .overview-page h2{letter-spacing:-.028em}.overview-page h3{letter-spacing:-.018em}
 .overview-page .library-hero{display:block;padding:clamp(18px,3vh,34px) 0 clamp(14px,2.4vh,28px)}
 .overview-page .intro-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 32px}
-.overview-page .library-hero h1{font-size:clamp(34px,min(4.4vw,6.6vh),54px);line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.overview-page .library-hero .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .overview-page .library-hero .summary{max-width:690px;margin:0;text-wrap:balance}
 .overview-page .library-hero .actions{margin:0}
 .play-stage{display:grid;grid-template-columns:minmax(0,1fr) 372px;align-items:start;gap:clamp(28px,3.4vw,44px);margin-bottom:clamp(44px,5vw,68px)}
@@ -73,7 +73,6 @@ button.dot{width:44px;height:44px;padding:0;font:600 15px/1 var(--sans);font-var
 @media(max-width:740px){
  .overview-page .intro-copy{grid-template-columns:minmax(0,1fr);gap:16px}
  .overview-page .library-hero{padding:26px 0 30px}
- .overview-page .library-hero h1{font-size:clamp(31px,9.6vw,52px)}
  .overview-page .library-hero .actions{margin-top:6px}
  .play-stage{gap:30px;margin-bottom:40px}
  .play-stage .graph{margin-inline:calc(50% - 50vw);border-width:1px 0;border-radius:0}
@@ -110,7 +109,7 @@ button.dot{width:44px;height:44px;padding:0;font:600 15px/1 var(--sans);font-var
  .play-map .play-key{margin-top:16px;padding-top:14px;gap:7px 8px}
 }
 @media(min-width:1061px) and (max-height:780px){
- .overview-page .library-hero{padding:14px 0 14px}.overview-page .library-hero h1{font-size:36px}
+ .overview-page .library-hero{padding:14px 0 14px}
  .overview-page .action{min-height:42px}
  .play-stage{row-gap:10px}
  .play-stage .graph canvas{height:clamp(270px,calc(100vh - 336px),540px)}
