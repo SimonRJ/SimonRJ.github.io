@@ -269,10 +269,11 @@ def check_papers(everything):
     for pid, p in everything.items():
         for href, _ in papers(p):
             text = (ROOT / href).read_text(encoding="utf-8")
-            check(text.count(START) == (5 if len(papers(p)) < 2 else 6) and text.count('id="library-header"') == 1 and '<header class="top">' not in text, f"{href}: run build_site.py to frame it")
+            check(text.count(START) == (6 if len(papers(p)) < 2 else 7) and text.count('id="library-header"') == 1 and '<header class="top">' not in text, f"{href}: run build_site.py to frame it")
             check(f'data-problem="{pid.lower()}"' in text and text.count("<main ") == text.count("</main>") == 1, f"{href}: wrong frame")
             for name in names:
                 check(f'"{ref(name)}"' in text, f"{href}: old version of {name}")
+            check(text.index('</nav>\n</div>\n<script src="/assets/library-nav.js') < text.index('id="list-drawn"') < text.index('class="reader"'), f"{href}: the list should be drawn before the paper")
             for other, _ in papers(p):
                 check(len(papers(p)) < 2 or f'<a href="/{other}"' in text, f"{href}: no way to {other}")
 

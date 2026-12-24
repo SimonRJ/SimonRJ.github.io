@@ -139,6 +139,11 @@ def build(problems):
         math = '' if view not in ('detail','lean','papers') else '''<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>'''
+        last = ''
+        if view=='papers':
+            # A note opens from the list, as the papers do (paper_pages.py): the last page stays until the new one is drawn.
+            last = '\n'+'\n'.join(l for l in (math+'\n'+js).split('\n') if l.startswith('<script')).replace(' defer>','>')+'\n<i id="list-drawn" hidden></i>'
+            math, js = '\n'.join(l for l in math.split('\n') if not l.startswith('<script')), '<link rel="expect" href="#list-drawn" blocking="render">'
         target.write_text(f'''<!doctype html>
 <!-- Generated with research/tools/build_site.py -->
 <html lang="en-AU"><head>
@@ -168,7 +173,7 @@ def build(problems):
 <main id="main" tabindex="-1"><article class="static-record">
 {body}
 </article></main>
-</div>
+</div>{last}
 </body></html>
 ''',encoding='utf-8')
     by_page={p['page']:p for p in problems}

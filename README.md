@@ -42,7 +42,7 @@ The logo, Twenty Tilings, is a hexagon filled with twelve diamonds. There are ex
 The Explained Papers tab opens the first explained paper beside the list of the problem pages. Each paper is a page of its own, `read/<id>.html`, with its old address and anchors. A problem with two papers has a choice above the paper. A problem without one has a short note at `read/#<id>`. The old Publications address leads to the same place. Every paper links its citation record in `publications/`, and research updates and the RSS feed are in the footer of every page.
 
 * `research/tools/paper_pages.py`, which build_site.py runs, puts the top bar and the list on every paper and writes `assets/papers/list.js`. Run build_site.py after any of the paper builders below. It replaces only the parts between `<!-- library frame -->` marks and never the text of a paper.
-* `assets/workspace.js` draws the list and asks `assets/papers/page.js` where each row leads. `assets/papers/page.css` styles the frame.
+* `assets/workspace.js` draws the list and asks `assets/papers/page.js` where each row leads. `assets/papers/page.css` styles the frame. A paper draws the top bar and the list before anything else, and the browser keeps showing the last page until they are there (`#list-drawn`). So a click in the list changes the right side only.
 * `assets/papers/frame.js` switches a paper to its narrow layout below 1240px while the list is open beside it. It looks for the exact media query `(max-width:959px)` in the paper’s styles, and `reader.js` asks it for the same width.
 
 ## Annotated papers and reuse

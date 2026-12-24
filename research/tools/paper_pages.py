@@ -10,6 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 START, END = '<!-- library frame -->', '<!-- /library frame -->'
 BLOCK = re.compile(re.escape(START)+r'.*?'+re.escape(END)+r'\n?', re.S)
+# These run in the page, right after its first row, and not after the paper as the scripts of the reader do. The browser keeps
+# showing the last page until the marker #list-drawn under the title is there. So a click in the list changes the right side
+# only: the top bar and the list are in the new page from its first moment, at the same place.
 SCRIPTS = ['library-nav.js', 'papers/list.js', 'papers/page.js', 'workspace.js']
 
 
@@ -53,8 +56,8 @@ def frame(text, slug, p, records, around, ref, header, nav):
     text = re.sub(r'(<body\b[^>]*?) data-view="papers" data-problem="[^"]*"', r'\1', text, count=1)
     # library-nav.css comes before reader.css, so that the paper keeps the colours of reader.css.
     text = once(r'<link rel="stylesheet"', lambda m: block(f'<link rel="stylesheet" href="{ref("library-nav.css")}">')+m[0], text, slug)
-    text = once(r'</head>', lambda m: block(f'<link rel="stylesheet" href="{ref("list.css")}">\n<link rel="stylesheet" href="{ref("papers/page.css")}">\n<script src="{ref("papers/frame.js")}"></script>\n'
-                +'\n'.join(f'<script src="{ref(n)}" defer></script>' for n in SCRIPTS))+m[0], text, slug)
+    text = once(r'</head>', lambda m: block(f'<link rel="stylesheet" href="{ref("list.css")}">\n<link rel="stylesheet" href="{ref("papers/page.css")}">\n<link rel="expect" href="#list-drawn" blocking="render">\n'
+                +'\n'.join(f'<link rel="preload" as="script" href="{ref(n)}">' for n in SCRIPTS)+f'\n<script src="{ref("papers/frame.js")}"></script>')+m[0], text, slug)
     text = once(r'(<body\b[^>]*)>', lambda m: f'{m[1]} data-view="papers" data-problem="{p["id"].lower()}">', text, slug)
     cite = [f'<a href="{r}">Citation{" "+str(i) if len(records) > 1 else ""}</a>' for i, r in enumerate(records, 1)] or [f'<a href="{p["page"]}#cite">Citation</a>']
     top = f'''{header}
@@ -65,7 +68,8 @@ def frame(text, slug, p, records, around, ref, header, nav):
 <div class="paper-bar">
 <div class="crumbs"><span class="mono">{esc(p["id"])}</span><b>{esc(p["title"])}</b></div>
 <nav class="paper-links" aria-label="About this problem"><a href="{p["page"]}">Problem page</a>{"".join(cite)}</nav>
-</div>'''
+</div>
+'''+'\n'.join(f'<script src="{ref(n)}"></script>' for n in SCRIPTS)
     mine = papers(p)
     if len(mine) > 1:
         # under the title and the lead, so that the title has the same place on every paper
@@ -74,6 +78,7 @@ def frame(text, slug, p, records, around, ref, header, nav):
             for i, (href, title) in enumerate(mine, 1))+'</div></nav>'
         text = once(r'<p class="lede">.*?</p>\n', lambda m: m[0]+block(choice), text, slug)
     text = once(r'<section class="intro">', lambda m: block(top)+m[0], text, slug)
+    text = once(r'<div class="reader">', lambda m: block('<i id="list-drawn" hidden></i>')+m[0], text, slug)
     before, after = around
     pager = f'''<nav class="paper-pager" aria-label="Next and previous papers"><a href="/{reader(before)["href"]}"><span>← Previous paper</span>{esc(before["id"])}</a><a href="/{reader(after)["href"]}"><span>Next paper →</span>{esc(after["id"])}</a></nav>'''
     text = once(r'<footer class="foot">.*?</footer>\n?', lambda m: block(pager)+m[0].rstrip('\n')+'\n'+block('</main>\n</div>'), text, slug)
