@@ -57,7 +57,7 @@ def build(root,base,problems,write,paths):
         actions=[anchor(src,'DOI record' if 'doi.org' in src else 'Original source')]
         if pdf:actions.insert(0,anchor(pdf,'Paper PDF'))
         for a in group:
-            links[a['id']].append(anchor(path,'Publication'+(' '+str(len(links[a['id']])+1) if len(a['cite']['solutions'])>1 else '')))
+            links[a['id']].append(anchor(path,'Publication'+(' '+str(sum('>Publication' in x for x in links[a['id']])+1) if len(a['cite']['solutions'])>1 else '')))
             if pdf:links[a['id']].append(anchor(pdf,'PDF' if len(a['cite']['solutions'])==1 else 'PDF '+str(len(links[a['id']])//2+1)))
             for s in a['slots']:
                 if s['kind'] in ['lean','explained'] and s.get('href'):
