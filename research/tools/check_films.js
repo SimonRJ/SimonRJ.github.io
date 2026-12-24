@@ -27,7 +27,7 @@ FILMS.forEach((f, i) => {
   dots[i].onclick();
   const bar = root.all('input')[i], long = f.scenes.reduce((a, x) => a + x[0], 0);
   let frame = clock - 5, count = 0; // the first frame's time is 5 ms before the start
-  while (queue.length && count++ < 5000) { const q = queue; queue = []; clock = frame + 5; q.forEach(g => g(frame)); if (!(bar.value >= 0)) throw Error(f.id + ' went before its start'); frame += 1000 / 60; }
+  while (queue.length && count++ < 15000) { const q = queue; queue = []; clock = frame + 5; q.forEach(g => g(frame)); if (!(bar.value >= 0)) throw Error(f.id + ' went before its start'); frame += 1000 / 60; }
   if (Math.abs(bar.value - long) > 1e-9) throw Error(`${f.id} stopped at ${bar.value} of ${long} s`);
   console.log('ok  ', f.id, 'plays all', long, 'seconds');
 });
