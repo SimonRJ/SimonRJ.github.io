@@ -44,7 +44,7 @@ return {name: 'One hill for every solid: the solution', poster: 60, logic: {flat
   /* 5 */ [27, 'Repairing the square', (g, s) => {
     const q = go(s, 8.6, 11), h = ALT.map(v => v * q); g.say(on(s, .3), 320, 32, 'One dimension up, a square side makes trouble.', {tone: 'bare', size: 20.5, w: 600});
     const at = (p, z = 0) => [160 + p[0] * 128, 228 + p[1] * 54 - z * 56]; g.fade(on(s, 1), () => { g.line([...FOUR, FOUR[0]].map(p => at(p)), C.line, 3.5); if (s < 15.6) g.area(FOUR.map((p, i) => at(p, h[i])), C.mint, C.teal, 3.5); else [2, 3, 1, 0].sort((a, b) => FOUR[a][1] + FOUR[(a + 1) % 4][1] - FOUR[b][1] - FOUR[(b + 1) % 4][1]).forEach(i => { const j = (i + 1) % 4; g.fade(.92, () => g.area([at([0, 0]), at(FOUR[i], h[i]), at(FOUR[j], h[j])], HUES[i % 2][0], C.teal, 3)); }); FOUR.forEach((p, i) => { g.line([at(p), at(p, h[i])], C.rust, 3, [4, 4]); g.disc(...at(p, h[i]), 8, C.gold, C.brown, 2.6); if (q > .6) g.text(at(p, h[i])[0], at(p, h[i])[1] + (h[i] > 0 ? -20 : 20), h[i] > 0 ? '+1' : '−1', 20, C.brown); }); if (s > 15.6) g.disc(...at([0, 0]), 8, C.sand, C.rust, 3); });
-    g.say(on(s, 1.6), 492, 90, 'Over a triangle: 3 free heights.', {w: 276}); g.say(on(s, 5), 492, 162, 'A square has 4 corners. A flat piece knows only 3 numbers.', {w: 276, tone: 'red', size: 18});
+    g.say(on(s, 1.6), 492, 86, 'Over a triangle: 3 free heights.', {w: 276}); g.say(on(s, 5), 492, 162, 'A square has 4 corners. A flat piece knows only 3 numbers.', {w: 276, tone: 'red', size: 18});
     g.say(on(s, 9), 492, 240, 'Heights $+1,-1,+1,-1$ can never be flat.', {w: 270, tone: 'gold'}); g.say(on(s, 15.6), 492, 320, 'So **one extra roof** is allowed: folded at a new ray in the middle.', {w: 270, tone: 'green'});
     g.say(on(s, 21), 320, 402, 'A side with $n$ corners gets $n-3$ extras, just like $g=1+(n-3)\\,x$.', {w: 624, size: 18, tone: 'blue'});
   }],
@@ -62,7 +62,7 @@ return {name: 'One hill for every solid: the solution', poster: 60, logic: {flat
   }],
   /* 8 */ [26, 'The sign rule', (g, s) => {
     const cx = 146, cy = 212, u = 104, Q = [['x+y', 1, -1, 1], ['y-x', -1, -1, -1], ['-x-y', -1, 1, 1], ['x-y', 1, 1, -1]]; g.fade(on(s, .6), () => { Q.forEach(([, a, b], i) => g.box(a > 0 ? cx : cx - u, b > 0 ? cy : cy - u, u, u, HUES[i][0], C.paper, 2, 1)); g.area([[cx + 74, cy], [cx, cy - 74], [cx - 74, cy], [cx, cy + 74]], null, C.teal, 4); fan(g, cx, cy, u + 10, CROSS, 1, C.rust); });
-    Q.forEach(([t, a, b], i) => g.say(on(s, 3.4 + i * .5), cx + a * 58, cy + b * 72, '$' + t + '$', {tone: 'bare', size: 18, w: 90}));
+    Q.forEach(([t, a, b], i) => g.fade(on(s, 3.4 + i * .5), () => g.text(cx + a * 66, cy + b * 82, minus(t.replace(/-/g, ' − ').replace('+', ' + ').trim()), 17.5)));
     g.say(on(s, .3), 320, 32, 'Is anything ever lost? Karu tests it with a number.', {tone: 'bare', size: 20.5, w: 600});
     g.say(on(s, 2), 474, 88, 'A small shape with 4 rays, and its bowl $\\ell$.', {w: 310}); g.say(on(s, 6), 474, 170, '$\\displaystyle\\langle f\\rangle=\\sum_{\\sigma}\\frac{f_\\sigma}{\\Phi_\\sigma}$', {w: 300, size: 22, tone: 'gold'});
     g.say(on(s, 8.4, 19.6), 474, 268, 'Add one fraction for every slice $\\sigma$. On top is the formula of $f$ there. Below, $\\Phi_\\sigma$ is 0 on both edges: here $\\pm xy$.', {w: 318, size: 17.5, tone: 'blue'});

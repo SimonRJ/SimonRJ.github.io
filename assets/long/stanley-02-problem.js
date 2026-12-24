@@ -28,7 +28,7 @@ return {name: 'One hill for every solid: the problem', poster: 108, logic: {CUBE
     drawTower(g, COUNTS, 190, 86, {dx: 74, dy: 66, size: 24, k: (i, j) => go(s, when(i, j), when(i, j) + .4)});
     g.say(on(s, .3), 320, 32, 'The trick: subtract, row by row.', {tone: 'bare', size: 21, w: 560});
     g.say(on(s, 1.2), 505, 100, '1s down the left side. The counts $8,12,6$ down the right side.', {w: 236}); g.say(on(s, 5), 505, 192, 'Inside: the number **up right minus the number up left**.', {w: 236, tone: 'blue'});
-    g.halo(on(s, 12.6), 190 , 86 + 4 * 66, 25, s, C.red); g.say(on(s, 12.6), 505, 294, 'The last row has a **minus one**. A count can’t be negative!', {w: 236, tone: 'red', to: [222, 348], bend: 12});
+    g.halo(on(s, 12.6), 190 , 86 + 4 * 66, 25, s, C.red); g.say(on(s, 12.6), 505, 294, 'The last row has a **minus one**. A count can’t be negative!', {w: 236, tone: 'red', to: [208, 325], bend: 0});
     g.say(on(s, 17), 505, 384, 'And $1,5,-1,1$ has no mirror.', {w: 262, tone: 'red', size: 18});
   }],
   /* 3 */ [21, 'Not only triangles', (g, s) => {
@@ -41,15 +41,15 @@ return {name: 'One hill for every solid: the problem', poster: 108, logic: {CUBE
     g.say(on(s, .3), 320, 32, 'Give each face $F$ a helper formula, $g_F$.', {tone: 'bare', size: 21, w: 580});
     [['corner', '$g=1$'], ['edge', '$g=1$'], ['triangle', '$g=1$'], ['square', '$g=1+x$'], ['pentagon', '$g=1+2x$']].forEach(([t, f], i) => { const x = 70 + i * 125, a = 1.4 + i * 1.1; g.fade(on(s, a), () => { if (!i) g.disc(x, 94, 9, C.mint, C.teal, 3); else if (i === 1) { g.line([[x - 28, 94], [x + 28, 94]], C.teal, 5); [-28, 28].forEach(d => g.disc(x + d, 94, 6, C.paper, C.teal, 2.4)); } else gon(g, i + 1, x, 96, 27, C.mint, C.teal, 4); }); g.say(on(s, a + .2), x, 146, f, {size: 18.5, w: 200 + i, tone: i > 2 ? 'gold' : ''}); });
     g.say(on(s, 7), 320, 192, 'The 1 is for the shape. Each $x$ is for one extra corner.', {tone: 'bare', size: 18.5, w: 560});
-    g.say(on(s, 10), 320, 254, '$\\displaystyle\\sum_{k} h_k\\,x^{d-k}=\\sum_{F} g_F\\,(x-1)^{\\,d-1-\\dim F}$', {size: 23, tone: 'green', w: 540});
-    g.say(on(s, 13), 150, 340, '$\\sum_F$ adds over **all faces**: the empty face, corners, edges, sides.', {w: 262, to: [318, 278], bend: -8}); g.say(on(s, 17.6), 478, 340, '$\\dim F$ is the dimension: 0 for a corner, 1 for an edge, 2 for a side.', {w: 280, to: [452, 268], bend: 8, tone: 'blue'});
-    g.say(on(s, 22), 320, 406, '$d$ is the dimension of the whole shape. A cube has $d=3$.', {w: 580, tone: 'bare', size: 18});
+    g.say(on(s, 10), 320, 246, '$\\displaystyle\\sum_{k} h_k\\,x^{d-k}=\\sum_{F} g_F\\,(x-1)^{\\,d-1-\\dim F}$', {size: 23, tone: 'green', w: 540});
+    g.say(on(s, 13), 150, 348, '$\\sum_F$ adds over **all faces**: the empty face, corners, edges, sides.', {w: 262, to: [300, 286], bend: 0}); g.say(on(s, 17.6), 478, 348, '$\\dim F$ is the dimension: 0 for a corner, 1 for an edge, 2 for a side.', {w: 280, to: [462, 286], bend: 0, tone: 'blue'});
+    g.say(on(s, 22), 320, 413, '$d$ is the dimension of the whole shape. A cube has $d=3$.', {w: 580, tone: 'bare', size: 18});
   }],
   /* 5 */ [25, 'Stanley’s repair', (g, s) => {
     g.say(on(s, .3), 320, 32, 'Try it on the cube.', {tone: 'big', size: 22, w: 500});
     const X = [318, 404, 490, 576], LAB = ['empty face: $(x-1)^3$', '8 corners: $8(x-1)^2$', '12 edges: $12(x-1)$', '6 squares: $6(1+x)$'];
     ['x³', 'x²', 'x', '1'].forEach((t, j) => g.fade(on(s, 1), () => g.text(X[j], 80, t, 20, C.soft)));
-    ROWS.forEach((q, i) => { const a = 1.6 + i * 2.6, y = 118 + i * 44; if (i === 3) g.fade(on(s, a), () => g.box(30, y - 20, 586, 40, C.sand, C.rust, 8, 1.8)); g.say(on(s, a), 152, y, LAB[i], {tone: 'bare', size: 18.5, w: 280}); q.forEach((v, j) => v !== null && g.fade(on(s, a + .6 + j * .15), () => g.text(X[j], y, (v > 0 && i + j ? '+' : '') + minus(v), 21, v < 0 ? C.red : C.deep))); });
+    ROWS.forEach((q, i) => { const a = 1.6 + i * 2.6, y = 118 + i * 44; if (i === 3) g.fade(on(s, a), () => g.box(30, y - 20, 586, 40, null, C.rust, 8, 2.4)); g.say(on(s, a), 152, y, LAB[i], {tone: 'bare', size: 18.5, w: 280}); q.forEach((v, j) => v !== null && g.fade(on(s, a + .6 + j * .15), () => g.text(X[j], y, (v > 0 && i + j ? '+' : '') + minus(v), 21, v < 0 ? C.red : C.deep))); });
     g.fade(on(s, 12.4), () => g.line([[36, 278], [610, 278]], C.line, 2.5)); H3.forEach((v, j) => { g.glow(on(s, 12.8 + j, 13.7 + j, .3), X[j] - 27, 98, 54, 172, s); g.fade(on(s, 13 + j), () => card(g, X[j], 308, 44, v, C.gold, C.brown, C.ink, 25)); }); g.say(on(s, 12.4), 152, 308, 'Add each column.', {tone: 'bare', size: 18.5});
     g.say(on(s, 17.6), 320, 370, '$(1,5,5,1)$: **the minus is gone, and the mirror is back.** This is the **toric h-vector** of the cube.', {w: 580, size: 19.5, tone: 'green'});
   }],
