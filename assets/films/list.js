@@ -12,6 +12,15 @@ films.LIST = [
  {"id": "other-06", "source": "Other-06", "name": "The fairest square wins", "kind": "Solved or disproved", "file": "/assets/films/other-06.js?v=1a9500d948a3"},
  {"id": "other-07", "source": "Other-07", "name": "One from every row, column and number", "kind": "Partly solved", "file": "/assets/films/other-07.js?v=b1437a386f03"},
  {"id": "other-08", "source": "Other-08", "name": "The lonely runner", "kind": "Partly solved", "file": "/assets/films/other-08.js?v=038297315924"},
+ {"id": "other-09", "source": "Other-09", "name": "One string for every order", "kind": "Partly solved", "file": "/assets/films/other-09.js?v=7a75b0be3e81"},
+ {"id": "other-10", "source": "Other-10", "name": "How many ways to fold it?", "kind": "Partly solved", "file": "/assets/films/other-10.js?v=cf04478771ef"},
+ {"id": "other-11", "source": "Other-11", "name": "No three in a line", "kind": "Partly solved", "file": "/assets/films/other-11.js?v=c7c0d45dc3c4"},
+ {"id": "other-12", "source": "Other-12", "name": "How many squares in equal jumps?", "kind": "Solved or disproved", "file": "/assets/films/other-12.js?v=f38ea70ecdde"},
  {"id": "other-13", "source": "Other-13", "name": "Sets without a sunflower", "kind": "Solved or disproved", "file": "/assets/films/other-13.js?v=9d6348600431"},
- {"id": "other-17", "source": "Other-17", "name": "How big before a pattern must appear?", "kind": "Still open", "file": "/assets/films/other-17.js?v=a8cba85c4f3e"}
+ {"id": "other-14", "source": "Other-14", "name": "The most popular letter", "kind": "Partly solved", "file": "/assets/films/other-14.js?v=45363662c025"},
+ {"id": "other-15", "source": "Other-15", "name": "Two colours in every set", "kind": "Still open", "file": "/assets/films/other-15.js?v=13951682ef2b"},
+ {"id": "other-16", "source": "Other-16", "name": "Sets that never hold each other", "kind": "Still open", "file": "/assets/films/other-16.js?v=c75c8af382bd"},
+ {"id": "other-17", "source": "Other-17", "name": "How big before a pattern must appear?", "kind": "Still open", "file": "/assets/films/other-17.js?v=a8cba85c4f3e"},
+ {"id": "other-18", "source": "Other-18", "name": "Equal steps in one colour", "kind": "Still open", "file": "/assets/films/other-18.js?v=87bc4892a23b"},
+ {"id": "other-19", "source": "Other-19", "name": "Walks that never cross themselves", "kind": "Still open", "file": "/assets/films/other-19.js?v=3ec85e1b134a"}
 ];

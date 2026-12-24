@@ -152,6 +152,80 @@ def _(f):
     for L, c in ((four, f['near']), (five, f['best'])): assert len({i for i, _ in c}) == len({j for _, j in c}) == len({L[i][j] for i, j in c}) == len(c)
     assert len(f['near']) == 3 and len(f['best']) == 5
 
+@check('other-09')
+def _(f):
+    def orders(w, n): return {w[i:i+n] for i in range(len(w)-n+1) if len(set(w[i:i+n])) == n}
+    assert len(orders(f['short'], 3)) == 6 and len(f['short']) == 9 and len(orders(f['four'], 4)) == 24 and len(f['four']) == 33 == f['recipe'][3]
+    best = {n: next(L for L in range(1, 12) if any(len(orders(''.join(w), n)) == math.factorial(n) for w in product('123'[:n], repeat=L))) for n in (1, 2, 3)}
+    assert f['lengths'][:3] == [best[1], best[2], best[3]] and f['old'] == [sum(math.factorial(j) for j in range(1, n+1)) for n in range(1, 7)] and f['old'][:5] == f['lengths'][:5] == f['recipe'] and f['lengths'][5] == 872 == f['old'][5]-1
+
+@check('other-10')
+def _(f):
+    def fine(o, joins):
+        at = {v: i for i, v in enumerate(o)}
+        for (a, b, s), (c, d, t) in combinations(joins, 2):
+            if s == t:
+                u, v = sorted((at[a], at[b])); x, y = sorted((at[c], at[d]))
+                if u < x < v < y or x < u < y < v: return False
+        return True
+    strip = lambda n: [(i, i+1, i % 2) for i in range(1, n)]; four = [''.join(map(str, o)) for o in permutations(range(1, 5)) if fine(o, strip(4))]
+    assert f['all'] == 24 and sorted(f['legal']) == sorted(four) and len(four) == 16 and f['bad'] not in four
+    square = [''.join(map(str, o)) for o in permutations(range(1, 5)) if fine(o, [(1, 2, 'x'), (3, 4, 'x'), (1, 3, 'y'), (2, 4, 'y')])]; assert sorted(f['map']) == sorted(square) and len(square) == 8
+    assert f['counts'] == [sum(fine(o, strip(n)) for o in permutations(range(1, n+1))) for n in range(1, 9)] == [1, 2, 6, 16, 50, 144, 462, 1392]
+
+@check('other-11')
+def _(f):
+    flat = lambda a, b, c: (b[0]-a[0])*(c[1]-a[1]) == (c[0]-a[0])*(b[1]-a[1])
+    for n, p in ((5, f['five']), (8, f['eight'])): assert len({tuple(q) for q in p}) == 2*n and all(0 <= x < n and 0 <= y < n for x, y in p) and not any(flat(*t) for t in combinations(p, 3))
+    assert flat(*f['bad']) and f['done'] == [n for n in range(2, 81) if n not in (75, 77, 79)]
+
+@check('other-12')
+def _(f):
+    sq = {k*k for k in range(1, 200)}; assert f['jump'] == [1, 25, 49, 121] and f['a'] == sum(v in sq for v in range(1, 37)) == 6 and f['b'] == sum(1+24*i in sq for i in range(36)) == 10
+    for q in range(1, 200): assert max(sum(a+q*i in sq for i in range(6)) for a in range(1, 200)) <= 4                      # nobody beats 4 of 6 here
+    c1 = [sum(1+i in sq for i in range(n)) for n in range(1, 37)]; c2 = [sum(1+24*i in sq for i in range(n)) for n in range(1, 37)]; assert all(max(a, b) < 1.86*math.sqrt(n) for n, a, b in zip(range(1, 37), c1, c2))
+    assert f['pairs'] == [[0, 7, 1, 169], [2, 5, 49, 121]] and 1+169 == 49+121 == 170 and 32+49 == 81
+    assert sorted(map(tuple, f['dots'])) == [(x, y) for x in range(1, 106) for y in range(1, 106) if x*x+y*y == f['circle']] and len(f['dots']) == 12
+
+@check('other-14')
+def _(f):
+    for F, t in ((f['four'], f['times'][0]), (f['eight'], f['times'][1])):
+        S = {frozenset(w) for w in F}; assert all(a | b in S for a in S for b in S) and t == [sum(l in s for s in S) for l in 'abc']
+    assert f['closed'] == [True, True] and f['times'] == [[2, 3, 2], [4, 4, 4]] and [round(100*b, 1) for b in f['bounds']] == [1, 38.2, 40.4]
+    for F in (c for r in range(1, 9) for c in combinations([frozenset(c) for k in range(4) for c in combinations('abc', k)], r)):  # the claim itself, for three letters
+        S = set(F)
+        if S != {frozenset()} and all(a | b in S for a in S for b in S): assert max(sum(l in s for s in S) for l in 'abc')*2 >= len(S)
+
+@check('other-15')
+def _(f):
+    stuck = lambda E, n: min(sum(len({c[i] for i in e}) == 1 for e in E) for c in product((0, 1), repeat=n))
+    assert stuck(f['tri'], 3) == f['triFew'] == 1 and stuck(f['fano'], 7) == f['few'] == 1 and f['tests'] == 128 and len({frozenset(e) for e in f['fano']}) == 7 and all(len(set(e)) == 3 for e in f['fano'])
+    assert all(sum({a, b} <= set(e) for e in f['fano']) == 1 for a, b in combinations(range(7), 2)) and f['known'] == [1, 3, 7, 23]
+    assert all(stuck(p, 4) == 0 for p in combinations(list(combinations(range(4), 2)), 2)) and 2*Fraction(1, 2)**5 == Fraction(1, 16)
+
+@check('other-16')
+def _(f):
+    @lru_cache(None)
+    def ups(n): return [0, 1] if n == 0 else [a | b << 2**(n-1) for a in ups(n-1) for b in ups(n-1) if a & ~b == 0]     # rules that never drop when a number is added
+    assert [len(ups(n)) for n in range(6)] == f['first']+[7581] and len(f['two']) == 6 and f['three'] == 20 and f['list'][:5] == f['first'] and f['list'][5:] == [7581, 7828354]
+    top = ups(4); below = {b: sum(a & ~b == 0 for a in top) for b in top}; above = {a: sum(a & ~b == 0 for b in top) for a in top}
+    assert sum(below[a & b]*above[a | b] for a in top for b in top) == 7828354                                                # the sixth one, from the fourth
+    assert len(f['ninth']) == 42 and f['ninth'] == '286386577668298411128469151667598498812366' and f['middle'] == 252 and f['least'] == len(str(2**252)) == 76
+
+@check('other-18')
+def _(f):
+    def hit(c, k=3): return [[a, a+d, a+2*d] for d in range(1, len(c)) for a in range(len(c)-2*d) if c[a] == c[a+d] == c[a+2*d]]
+    assert not hit(f['good']) and [1, 4, 7] in f['bad'] and sorted(f['bad']) == sorted(hit(f['bad8']))
+    assert f['left'] == sum(not hit(c) for c in product((0, 1), repeat=8)) == 6 and f['nine'] == sum(not hit(c) for c in product((0, 1), repeat=9)) == 0 and f['total'] == 256 and f['w'] == [3, 9, 35, 178, 1132]
+
+@check('other-19')
+def _(f):
+    walks = {((0, 0),)}; n = []
+    for _k in range(9):
+        walks = {w+(p,) for w in walks for p in ((w[-1][0]+a, w[-1][1]+b) for a, b in ((0, 1), (0, -1), (1, 0), (-1, 0))) if p not in w}; n.append(len(walks))
+        if _k == 2: assert sum(abs(w[3][0])+abs(w[3][1]) == 1 for w in walks) == f['loops'] == 8
+    assert n == f['counts'] and f['four'] == 100 and len({tuple(p) for p in f['long']}) == len(f['long']) == 21 and all(abs(a[0]-b[0])+abs(a[1]-b[1]) == 1 for a, b in zip(f['long'], f['long'][1:]))
+
 if __name__ == '__main__':
     js = r'''const fs=require('fs'),vm=require('vm'),d=process.argv[1],window={},page=vm.createContext({window});vm.runInContext(fs.readFileSync(d+'kit.js','utf8'),page);page.films=window.films;
     for(const n of fs.readdirSync(d))if(!['kit.js','list.js'].includes(n))vm.runInContext(fs.readFileSync(d+n,'utf8'),page,{filename:n});

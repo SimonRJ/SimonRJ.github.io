@@ -13,7 +13,7 @@ class El {
   get children() { return this.kids; }
   setAttribute(k, v) { this.at[k] = v; } removeAttribute(k) { delete this.at[k]; }
   append(...x) { for (const e of x) { this.kids.push(e); if (e instanceof El) e.up = this; } }
-  replaceChildren() { this.kids = []; }
+  replaceChildren() { this.kids = []; } getBoundingClientRect() { return {top: -1}; } scrollIntoView() {}
   addEventListener(k, f) { this.on[k] = f; } dispatchEvent(e) { for (let n = this; n; n = n.up) n.on[e.type]?.(e); }
   querySelector() { return new El('x'); } getContext() { return strict; }
   all(tag) { return this.kids.flatMap(e => e instanceof El ? [...(e.tag === tag ? [e] : []), ...e.all(tag)] : []); }
@@ -44,10 +44,10 @@ for (const id of names) {
   console.log('ok  ', id.padEnd(11), status[id].padEnd(15), parts.padEnd(14), long, 's');
 }
 async function overview() {     // the section on the overview page: every film in the list can be chosen, and the next one follows by itself
-  const {LIST} = window.films, root = window.playground(), left = Object.keys(status).filter(id => !names.includes(id)), pick = root.all('select')[0]; await root.ready;
+  const {LIST} = window.films, root = window.playground(), left = Object.keys(status).filter(id => !names.includes(id)), dots = root.all('button').filter(b => b.at.class?.startsWith('dot ')); await root.ready;
   if (LIST.map(f => f.id).sort().join() !== names.slice().sort().join()) throw Error('assets/films/list.js is out of date: run stamp_films.py');
-  for (const f of LIST) { if (FILMS[f.id].name !== f.name) throw Error('name of ' + f.id); pick.value = f.id; await pick.onchange(); if (root.all('h2')[0].textContent !== f.name) throw Error('title of ' + f.id); play(root, root.all('input')[0], 'overview ' + f.id, root.all('input')[0].at.max); }
-  if (!root.all('label').length || root.all('option').length !== LIST.length) throw Error('the picker does not show every film');
-  console.log(names.length, 'films,', Math.round(seconds / 60), 'minutes, all in the overview picker;', left.length, 'problems without a film', left.length < 20 ? left.join(' ') : '');
+  for (const f of LIST) { const look = {S: 'done', D: 'done', O: status[f.id] === 'Open' ? 'open' : 'part', P: 'claim', A: 'claim'}[status[f.id][0]], dot = dots.find(b => b.at['aria-label'].startsWith(f.source + ',')); if (dot?.at.class !== 'dot ' + look) throw Error('circle of ' + f.id); if (FILMS[f.id].name !== f.name) throw Error('name of ' + f.id); await dot.onclick(); if (dots.filter(b => b.at['aria-pressed'] === true).length !== 1) throw Error('chosen circle'); if (root.all('h2')[0].textContent !== f.name) throw Error('title of ' + f.id); play(root, root.all('input')[0], 'overview ' + f.id, root.all('input')[0].at.max); }
+  if (dots.length !== LIST.length) throw Error('the circles do not show every film');
+  console.log(names.length, 'films,', Math.round(seconds / 60), 'minutes, all in the overview circles;', left.length, 'problems without a film', left.length < 20 ? left.join(' ') : '');
 }
 (only.length ? Promise.resolve() : overview()).then(() => console.log(drawn, 'drawing steps, no errors'), e => { console.error(e); process.exit(1); });
