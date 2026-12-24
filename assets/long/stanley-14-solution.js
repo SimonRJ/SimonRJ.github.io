@@ -9,7 +9,7 @@ const LINE = [0, .3, .62, .86], sees = (P, i, j) => Math.abs(P[i] - P[j]) < 1, c
 const table = P => { const o = {}; all(P.length).forEach(w => { const k = w.filter(v => v === 1).length, c = count(P, w); (o[k] ??= {})[c] = (o[k][c] || 0) + 1; }); return o; };
 const YEARS = ['1995', '1997', '2004', '2007', '2010'], pw = v => v ? 'q' + (v > 1 ? up(v) : '') : '1';
 const letters = (g, w, x, y, z, hue) => [...w].forEach((d, i) => card(g, x + i * (z + 3), y, z, d, ...(hue || HUES[d - 1]), C.ink, z * .55));
-return {name: 'Dominoes that hide a mirror: the solution', poster: 208, logic: {inOrder, SPIN, partner, WEBS, LINE, count, table}, scenes: [
+return {name: 'Dominoes that hide a mirror: the solution', poster: 161, logic: {inOrder, SPIN, partner, WEBS, LINE, count, table}, scenes: [
   /* 1 */ [20, 'Two answers', (g, s) => {
     years(g, on(s, .2), YEARS, s < 8 ? 4 : 3); g.say(on(s, .3), 320, 40, 'Both questions have the answer yes.', {tone: 'bare', size: 21, w: 600}); g.say(on(s, 2), 320, 118, '**(a) The mirror.** In 2010 **Sami Assaf** showed it just by counting and pairing up pictures.', {w: 580, size: 19.5, tone: 'gold'});
     g.say(on(s, 8), 320, 216, '**(b) Never a minus.** In 2007 **Ian Grojnowski** and **Mark Haiman** proved it for every shape and every length $k$.', {w: 580, size: 19.5, tone: 'blue'}); g.say(on(s, 14), 320, 316, 'Both papers can be read online. We’ll say at the end what has been refereed.', {w: 580, size: 18.5});
