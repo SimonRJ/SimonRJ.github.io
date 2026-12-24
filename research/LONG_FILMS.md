@@ -46,6 +46,7 @@ The picture is **640 × 430** units. A scene is drawn afresh for every moment `s
 
 - `on(s, a, b)`: fades in at `a` and out at `b` (leave out `b` to stay). `go(s, a, b)`: 0 to 1 from `a` to `b`, for movement; `mix(x, y, k)` lies between.
 - `g.say(k, x, y, 'words with $x^2$ and **bold**', {w, size, tone, to, bend})`: a note centred on (x, y). `w` widest (default 250), `size` default 18.5 and never under 16.5. `tone`: `''` white box, `'gold'` key point or question, `'green'` result or formula, `'blue'` definition or aside, `'red'` obstacle, `'bare'` no box, `'big'` heading. `to: [x, y]` draws an arrow to that point.
+- `g.stack(s, [[from, 'words', {tone, size, until}], …], {x, top, w, gap})`: notes one under another that never overlap; when the column is full the oldest leave. The easiest way to fill the right-hand column (`x` 526, `top` 20, `w` 206 are the defaults).
 - `g.glow(k, x, y, w, h, s)` pulsing frame, `g.halo(k, x, y, r, s)` pulsing ring, `g.span(k, [x, y], [x, y])` measuring bracket, `years(g, k, ['1919', …], lit)` timeline.
 - Drawing: `g.box`, `g.disc`, `g.line`, `g.grow`, `g.area`, `g.arrow`, `g.hop`, `g.text`, `g.fade(k, () => …)`, and everything in `K` from `assets/films/kit.js`. The short film `assets/films/<id>.js` often has a picture worth building on.
 
