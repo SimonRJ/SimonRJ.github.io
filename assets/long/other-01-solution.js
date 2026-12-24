@@ -11,7 +11,7 @@ const puddle = L => L.flatMap((v, j) => span(v).map(i => [i, j])), SIXES = (func
 const SHAPE = [4, 2, 2, 0], CHAIN = [2, 6, 12, 18];
 /* ---- drawing ---- */
 const WET = [C.blue, '#254a7d', '#fff'], NEXT = ['#a9c6ea', C.blue, C.ink], DRY = [C.paper, C.line, C.ink];
-const grid = (g, x, y, z, look, word = () => '', size = z * .46, m = M, n = N) => cells(m, n).forEach(c => card(g, x + (c[0] + .5) * z, y + (c[1] + .5) * z, z - 4, word(c), ...(look(c) || DRY), size)), at = (x, y, z, [i, j]) => [x + (i + .5) * z, y + (j + .5) * z];
+const grid = (g, x, y, z, look, word = () => '', size = z * .46, m = M, n = N) => cells(m, n).forEach(c => card(g, x + (c[0] + .5) * z, y + (c[1] + .5) * z, z - 4, word(c), ...[...(look(c) || DRY), C.ink].slice(0, 3), size)), at = (x, y, z, [i, j]) => [x + (i + .5) * z, y + (j + .5) * z];
 const G = [36, 84, 66];
 /* ---- a sheet of paper, to fold inside out ---- */
 const beside = (h, i, j) => [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]].filter(([a, b]) => h[a]?.[b] !== undefined).map(([a, b]) => h[a][b]), flip = (h, i, j) => { const d = new Set(beside(h, i, j).map(v => v - h[i][j])); return d.size === 1 ? 2 * [...d][0] : 0; };
@@ -60,10 +60,10 @@ return {name: 'Turning a fold inside out: the solution', poster: 178, logic: {M,
     g.say(on(s, 20.6), 320, 392, 'And the diagonal order spreads by at most $q$ at every such size.', {w: 590, size: 19, tone: 'blue'});
   }],
   /* 6 */ [20, 'The slowest flood', (g, s) => {
-    const n = SIXES.length, per = 5, z = 17; SIXES.forEach(([L, v], k) => { const c = k % per, r = Math.floor(k / per), x = 32 + c * 118, y = 78 + r * 118; g.fade(go(s, .8 + k * .5, 1.3 + k * .5), () => { const A = puddle(L).map(key), nx = spread(puddle(L)).map(key); grid(g, x, y, z, c => A.includes(key(c)) ? WET : nx.includes(key(c)) ? NEXT : null); g.text(x + 42, y + 84, '+' + v, 22, v === 4 ? C.deep : C.soft); }); });
+    const n = SIXES.length, per = 4, z = 20; SIXES.forEach(([L, v], k) => { const c = k % per, r = Math.floor(k / per), x = 34 + c * 156, y = 70 + r * 124; g.fade(go(s, .8 + k * .5, 1.3 + k * .5), () => { const A = puddle(L).map(key), nx = spread(puddle(L)).map(key); grid(g, x, y, z, c => A.includes(key(c)) ? WET : nx.includes(key(c)) ? NEXT : null); g.text(x + 50, y + 96, '+' + v, 22, v === 4 ? C.deep : C.soft); }); });
     g.say(on(s, .3), 320, 38, 'Here is every puddle with 6 tiles, and how many get wet next.', {w: 610, size: 19.5, tone: 'bare'});
-    g.glow(on(s, 7.4), 26, 72, 96, 100, s); g.say(on(s, 7.6), 178, 322, 'Nothing beats $+4$. The staircase gets it.', {w: 290, tone: 'gold'}); g.say(on(s, 10), 478, 322, 'It starts the diagonal order.', {w: 290});
-    g.say(on(s, 13), 320, 388, 'Proved for every size: $\\ \\nu(s)=F(s)$, where $F(s)$ is what follows $I(s)$.', {w: 590, size: 18.5, tone: 'green'});
+    g.glow(on(s, 7.4), 26, 64, 116, 114, s); g.say(on(s, 7.6), 174, 336, 'Nothing beats $+4$. The staircase gets it.', {w: 290, tone: 'gold'}); g.say(on(s, 10), 478, 336, 'It starts the diagonal order.', {w: 290});
+    g.say(on(s, 13), 320, 396, 'Proved for every size: $\\ \\nu(s)=F(s)$, where $F(s)$ is what follows $I(s)$.', {w: 590, size: 18.5, tone: 'green'});
   }],
   /* 7 */ [21, 'A price on every tile', (g, s) => {
     const k = c => on(s, 3.6 + (c[0] + c[1]) * .9); grid(g, ...G, c => c[0] + c[1] <= MID ? HUES[0] : HUES[5]); cells(M, N).forEach(c => g.fade(k(c), () => g.text(...at(...G, c), price(c), 30)));
@@ -97,15 +97,15 @@ return {name: 'Turning a fold inside out: the solution', poster: 178, logic: {M,
   /* 11 */ [20, 'A price on every tile', (g, s) => {
     const k = s < 4 ? 0 : Math.min(3, Math.floor((s - 4) / 2.6)), n = 10 + k, A = first(n).map(key), nx = spread(first(n)); grid(g, ...G, c => A.includes(key(c)) ? WET : nx.some(o => key(o) === key(c)) ? HUES[1] : null, price, 28);
     g.say(on(s, .3), 320, 38, 'At the middle diagonal the prices change. Check it by hand.', {w: 610, size: 19.5, tone: 'bare'});
-    g.say(on(s, 2), 512, 106, 'Let $k$ tiles of the middle diagonal be wet.', {w: 240, tone: 'blue'}); span(4).forEach(i => g.fade(on(s, 4 + i * 2.6), () => { const y = 160 + i * 34, hot = i === k; g.text(406, y, 'k = ' + i, 18, hot ? C.ink : C.soft, 'left'); g.text(512, y, 'cost ' + pay(spread(first(10 + i))), 18, hot ? C.brown : C.soft); g.text(618, y, 'score ' + few(10 + i), 18, hot ? C.deep : C.soft, 'right'); }));
+    g.say(on(s, 2), 512, 106, 'Let $k$ tiles of the middle diagonal be wet.', {w: 240, tone: 'blue'}); span(4).forEach(i => g.fade(on(s, 4 + i * 2.6), () => { const y = 160 + i * 34, hot = i === k; g.text(398, y, 'k = ' + i, 18, hot ? C.ink : C.soft, 'left'); g.text(494, y, 'cost ' + pay(spread(first(10 + i))), 18, hot ? C.brown : C.soft); g.text(626, y, 'score ' + few(10 + i), 18, hot ? C.deep : C.soft, 'right'); }));
     g.say(on(s, 14), 512, 334, 'The surplus is $k(4-k)$: $0,3,4,3$. It is **never below 0**.', {w: 240, tone: 'green'}); 
   }],
   /* 12 */ [25, 'Nobody pays twice', (g, s) => {
     const q = s < 3 ? -1 : Math.min(3, Math.floor((s - 3) / 2.6)), z = 60, set = CHAIN.map(c => spread(first(c)).map(key)), hue = [HUES[1], HUES[2], HUES[3], HUES[4]]; grid(g, 36, 78, z, c => { const i = set.findIndex((S, i) => i <= q && S.includes(key(c))); return i >= 0 ? hue[i] : null; }, price, 25);
     g.say(on(s, .3), 320, 38, 'Third step: take **any** chain, for example $2,6,12,18$.', {w: 600, size: 20.5, tone: 'bare'});
-    CHAIN.forEach((c, i) => g.fade(on(s, 3 + i * 2.6), () => { const y = 92 + i * 36; g.box(384, y - 13, 26, 26, ...hue[i], 5, 2); g.text(420, y, 'after ' + c + ':', 18, C.ink, 'left'); g.text(622, y, 'cost ' + pay(spread(first(c))) + ' ≥ ' + few(c), 18, C.ink, 'right'); }));
-    g.say(on(s, 13.6), 506, 246, 'The next size is at least $\\nu(c)$. So these sets **never overlap**.', {w: 250, tone: 'gold'});
-    g.say(on(s, 17.2), 506, 330, 'So they cost at most the whole grid.', {w: 250}); g.say(on(s, 20.4), 320, 402, '$\\text{score}\\ \\le\\ \\text{price of the new tiles}\\ \\le\\ \\text{price of the grid}=D(m,n)$', {w: 596, size: 17.5, tone: 'green'});
+    CHAIN.forEach((c, i) => g.fade(on(s, 3 + i * 2.6), () => { const y = 82 + i * 33; g.box(384, y - 13, 26, 26, ...hue[i], 5, 2); g.text(420, y, 'after ' + c + ':', 18, C.ink, 'left'); g.text(622, y, 'cost ' + pay(spread(first(c))) + ' ≥ ' + few(c), 18, C.ink, 'right'); }));
+    g.say(on(s, 13.6), 506, 254, 'The next size is at least $\\nu(c)$. So these sets **never overlap**.', {w: 250, tone: 'gold'});
+    g.say(on(s, 17.2), 506, 338, 'So they cost at most the whole grid.', {w: 250}); g.say(on(s, 20.4), 320, 402, '$\\text{score}\\ \\le\\ \\text{price of the new tiles}\\ \\le\\ \\text{price of the grid}=D(m,n)$', {w: 596, size: 17.5, tone: 'green'});
   }],
   /* 13 */ [21, 'The exact distance', (g, s) => {
     g.say(on(s, .3), 320, 38, 'So the two slopes really are the farthest folds.', {w: 600, size: 20.5, tone: 'bare'});

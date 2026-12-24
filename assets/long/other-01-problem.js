@@ -106,7 +106,7 @@ return {name: 'Turning a fold inside out: the problem', poster: 172, logic: {bes
     g.say(on(s, 8.8), 516, 196, 'One dot for each tile. Adding the same number to every tile changes nothing.', {w: 236, size: 17.5});
     if (s > 12) { const x = X(K0 < 1 ? 0 : K0 < 2 ? mix(0, 1, go(s, 15.6, 16.4)) : mix(1, 2, go(s, 18.6, 19.4))); g.line([[x, 236], [x, 356]], C.rust, 3, [6, 6]); g.text(x, 222, 'K', 19, C.brown); }
     [0, 1, 2].forEach(q => g.say(on(s, [12, 15.6, 18.6][q], [15.3, 18.3, undefined][q], .3), 516, 316, 'Bring all dots to $K=' + (q - 2) + '$:\n**' + cost(p, q) + ' steps**', {w: 236, tone: q === 2 ? 'gold' : ''}));
-    g.say(on(s, 21.6), 320, 410, 'Gupta’s rule: $\\ \\operatorname{disp}(\\varphi)=\\min_K\\sum_v|\\varphi(v)-K|\\ $ is the distance.', {w: 610, tone: 'green', size: 18.5});
+    g.say(on(s, 21.6), 320, 407, 'Gupta’s rule: $\\ \\operatorname{disp}(\\varphi)=\\min_K\\sum_v|\\varphi(v)-K|\\ $ is the distance.', {w: 610, tone: 'green', size: 18.5});
   }],
   /* 10 */ [22, 'The farthest folds', (g, s) => {
     const each = 1.45, from = 5, q = Math.max(0, Math.min(8, (s - from) / each)), i = Math.min(7, Math.floor(q)); sheet(g, after(DOWN, FAR.slice(0, q >= 8 ? 8 : i)), {...BIG, nums: 1, tile: s > from && q < 8 ? [...FAR[i], go(q - i, .1, .85)] : null});
