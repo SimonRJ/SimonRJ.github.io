@@ -351,6 +351,49 @@
   const quickLinks=main.querySelector('.static-record .paper-actions');
   const preview=main.querySelector('.static-record .paper-preview');
   const more=main.querySelector('.static-record .paper-more');
+  // The part under the Research and Cite tabs.
+  function tabPanel(p, tab) {
+    var panel;
+    if (tab === 'cite') {
+      panel = el('div', { class: 'cite' }, [
+        el('h2', { text: 'Original question' }),
+        citeBlock(p.cite.original),
+        el('h2', { text: p.status === 'pending' ? (p.label === 'Announced' ? 'Announcement' : 'Proposed proof') : p.cite.solutions.length > 1 ? 'Solution papers' : 'Solution paper' })
+      ].concat(p.cite.solutions.length ? p.cite.solutions.map(citeBlock) : [el('p', { class: 'small', text: 'No complete solution citation is listed for ' + p.id + '.' })]));
+    } else {
+      panel = el('div', {class:'slots'}, [sourceCard(p)]);
+    }
+    panel.classList.add('panel');
+    return math(panel);
+  }
+  // Changes only the part under the tabs. The rest of the page, a playing film too, stays as it is, and so does the reader's place.
+  function showTab(p, tab) {
+    const tabs = main.querySelector('.tabs'), old = tabs.nextElementSibling, now = tabs.querySelector('.tab[aria-current]');
+    if (now.id === tab) return;
+    const at = scrollY, inside = old.contains(document.activeElement), panel = tabPanel(p, tab);
+    now.removeAttribute('aria-current');
+    document.getElementById(tab).setAttribute('aria-current', 'page');
+    old.replaceWith(panel);
+    // Cite and Research differ in height. Near the end of the page the shorter one gets room below it, or the page would slide down.
+    const short = at + Math.max(innerHeight, document.documentElement.clientHeight) - document.documentElement.scrollHeight;
+    if (short > -1) panel.style.minHeight = Math.ceil(panel.getBoundingClientRect().height + short + 1) + 'px';   // 1 for rounding
+    if (Math.abs(scrollY - at) > .5) scrollTo({ top: at, behavior: 'instant' });
+    if (inside) document.getElementById(tab).focus({ preventScroll: true });
+  }
+  // A click on a tab makes a new address without the browser's own jump to it. Both entries are marked, so that Back and Forward
+  // between them change the tab and nothing else. Links to #research and #cite from elsewhere still move to the tabs.
+  let tabEntry = !!history.state?.tabs, tabsAt = null;
+  function chooseTab(e, p, tab) {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const a = e.currentTarget, state = { ...history.state, tabs: true };
+    tabEntry = true;
+    a.focus({ preventScroll: true });
+    if (a.getAttribute('aria-current')) { history.replaceState(state, '', a.href); return; }
+    history.replaceState(state, '');
+    history.pushState(state, '', a.href);
+    showTab(p, tab);
+  }
   function renderProblem(p, tab) {
     var idx = P.indexOf(p);
     var same = P.filter(function (x) { return x.set === p.set; });
@@ -363,20 +406,10 @@
     var tabs = el('nav', { class: 'tabs', 'aria-label': 'Sections' });
     TABS.forEach(function (t) {
       var a = link(base + '#' + t[0], { id:t[0], class: 'tab', 'aria-current': tab === t[0] ? 'page' : null }, [t[1]]);
+      a.addEventListener('click', e => chooseTab(e, p, t[0]));
       tabs.appendChild(a);
     });
-    var panel;
-    if (tab === 'cite') {
-      panel = el('div', { class: 'cite' }, [
-        el('h2', { text: 'Original question' }),
-        citeBlock(p.cite.original),
-        el('h2', { text: p.status === 'pending' ? (p.label === 'Announced' ? 'Announcement' : 'Proposed proof') : p.cite.solutions.length > 1 ? 'Solution papers' : 'Solution paper' })
-      ].concat(p.cite.solutions.length ? p.cite.solutions.map(citeBlock) : [el('p', { class: 'small', text: 'No complete solution citation is listed for ' + p.id + '.' })]));
-    } else {
-      panel = el('div', {class:'slots'}, [sourceCard(p)]);
-    }
-    panel.classList.add('panel');
-    math(panel);
+    var panel = tabPanel(p, tab);
     var prev = P[(idx + P.length - 1) % P.length], next = P[(idx + 1) % P.length];
     // The animation of this problem, from assets/films. It is only there when the page has loaded one.
     const film = window.films && window.films.section(p.id.toLowerCase());
@@ -475,7 +508,7 @@
   function setSidebar(open) {
     const toggle=document.getElementById('index-toggle');
     nav.hidden=!open;
-    if(!open && history.state?.list)history.replaceState(null,'');
+    if(!open && history.state?.list)history.replaceState(history.state.tabs?{tabs:true}:null,'');
     if(!toggle)return;
     toggle.setAttribute('aria-expanded',String(open));
     toggle.textContent=open?'Hide index':'Show index';
@@ -529,6 +562,10 @@
     keepList(top);
     if(!/[/]/.test(location.hash)){scrollTo(0,0);main.focus({preventScroll:true})}
   }
+  function toTabs() {
+    main.querySelector('.tabs').scrollIntoView({block:'start'});
+    main.querySelector('.tab[aria-current]').focus({preventScroll:true});
+  }
   function route() {
     if(view){routeView();return}
     const legacy=location.hash.slice(1).toLowerCase().split('/');
@@ -541,6 +578,18 @@
     if(p){
       const tab=legacy[0]==='cite'?'cite':'research';
       const list=legacy[0]==='list';
+      if(main.querySelector('.tabs') && (history.state?.tabs || ['','research','cite'].includes(legacy[0]))){
+        showTab(p,tab);
+        if(history.state?.tabs){
+          if(history.state.list && nav.hidden)setSidebar(true);
+          if(tabsAt!==null)scrollBy({top:main.querySelector('.tabs').getBoundingClientRect().top-tabsAt,behavior:'instant'});
+          tabsAt=null;
+          return;
+        }
+        setSidebar(!!history.state?.list || !narrow.matches && !hiddenIndex);
+        if(legacy[0])toTabs();
+        return;
+      }
       // The address loses #list, so that the tab works again on this page. The history entry remembers the open list.
       if(list){history.replaceState({list:true},'',location.pathname+location.search);scrollTo(0,0)}
       renderProblem(p,tab);
@@ -553,8 +602,7 @@
         box.scrollIntoView({block:'start'});
         box.focus({preventScroll:true});
       }else if(['cite','research'].includes(legacy[0])){
-        main.querySelector('.tabs').scrollIntoView({block:'start'});
-        main.querySelector('.tab[aria-current]').focus({preventScroll:true});
+        toTabs();
       }
     }else if(document.body.dataset.view==='problems'){openList();return}
     else{
@@ -566,6 +614,16 @@
   }
   if(!view?.page)document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};
   window.addEventListener('hashchange',route);
+  // Back and Forward between the tabs. The part under them changes before the browser goes to the place it remembers. That place is
+  // old when a film above has been opened or closed since, so tabs that are in sight are put back where they were (in route).
+  window.addEventListener('popstate',()=>{
+    const from=tabEntry, tabs=main.querySelector('.tabs');
+    tabEntry=!!history.state?.tabs;tabsAt=null;
+    if(!tabEntry || view || !tabs)return;
+    const at=tabs.getBoundingClientRect();
+    if(from && at.bottom>0 && at.top<innerHeight)tabsAt=at.top;
+    showTab(currentProblem(),location.hash==='#cite'?'cite':'research');
+  });
   if(asked.get('q') && currentProblem())searchBox.value=query=asked.get('q');
   route();
   if(asked.has('focus') && currentProblem())searchBox.focus();
