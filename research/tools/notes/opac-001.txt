@@ -1,4 +1,3 @@
-@partial
 @s \mathcal{Y}(n) | all partitions of n
 @s \ell(\lambda) | number of parts of λ, the number of rows of its diagram
 @s \lambda_1 | the largest part of λ, the length of the first row
@@ -208,6 +207,29 @@
 @s \binom | number of ways to choose
 @l Y | another box of objects; earlier the objects of a family
 @l G | an energy form, Q or D
+@s \rho | one turn: go to the next place of the same circle
+@s U | the map from a diagram to its place in a circle
+@s L_X | length of the path of a diagram, the depth of its tree
+@s L_Y | length of the path of a place, the depth of its tree
+@s 2^d | number of all words of length d
+@l M | the size measure in which all costs are counted
+@s \Sigma | the translation between two ways of numbering
+@s \mathcal E | Euler’s product of all factors 1 − tⁿ
+@l E | cost of preparing and of the two translations of a diagram
+@s G_k(z,q) | the rank series times a theta product, k = 1 or 2
+@s \mathcal R(z,q) | the rank series: every partition gives z^rank q^size
+@s Z_m | the vertex of the empty partition with index m
+@s W_m | its partner vertex, two powers higher
+@s \zeta | a root of unity: 7 or 5 equal turns make a full circle
+@s c_r | ζ^r + ζ^(−r), a real number
+@s d_r | ζ^r − ζ^(−r)
+@s \mathcal M_r | the mock term number r
+@s \Theta_r | a theta series with its sign and its power of q
+@s j_r | the theta series j at the point x^r
+@s j(y;t) | the theta series: sum of (−1)^n y^n t^T(n)
+@s A_r | the cone sum over one class of points
+@s B_r | half of the definite sum over one class of points
+@s [G]_i | the terms of G on shelf i
 = 1sprmi72v | For partitions of 5k+4 and 7k+5 we construct permu
 A map that turns the clock | A <b>permutation</b> is a map that sends every partition to exactly one partition and misses none. The paper builds one that raises Dyson’s rank by one hour, on a clock with $5$ or $7$ hours. The sizes $5k+4$ are $4,9,14,\dots$ and the sizes $7k+5$ are $5,12,19,\dots$ | | laws
 + This answers problem 1 on a list of open problems in algebraic combinatorics (OPAC).
@@ -4396,3 +4418,1742 @@ Its cores have size 24 | Eight runs are there, four are needed. | | | -
 So the bound is reached | Eight circles, sixteen steps. | | corethirtyfour@1
 = 1b8fqd22u | At all other BG-ranks and all smaller admissible s
 Everywhere else | Circles inside the boxes. | | | -
+= 1hpyj011b | block Part VIAlgorithms and computational complexi
+Part VI: how quickly can one find a neighbour? | Until now the paper showed that good maps exist. Now it asks how much work one step costs, for a single diagram. | | costs
+= merur01v | The slot algorithm takes its multiplicities from t
+What comes from Part III | The list of circles, the **deck**, is known: how many circles of each kind, and where their middles are. | | slotsnine@1
++ “Slot” means one place in one of these circles. Every diagram gets one slot.
+= mtpho61s | Its evaluation bounds also require the continuatio
+What must be added | We must also count how many ways there are to **finish** a half-built diagram. This replaces a list of all diagrams. | | dpclip
+= esw6mr1c | block 18 Computing optimal successors and predeces
+Section 18: the next one and the one before | “Successor” is the next diagram on the circle, “predecessor” the one before. The section shows how to compute both. | | twotrees@1
+= 13qwfsez | The existence proof uses finite matching.
+How existence was proved | In Part III one had to match finitely many objects with finitely many slots. Such a matching exists because the numbers agree. | | mirrordecks
+= 1uudtas22 | Its computational content can be separated from th
+No list is needed | To use the matching for **one** object one need not write down all objects. | | rankunrank
++ That is the main point. For size $1000$ the list would have about $2.4\cdot10^{31}$ entries.
+= 1u158421n | Here we give a precise interface in which the eval
+An interface | An interface is an agreement: if somebody supplies functions with these properties, then the method works. | | twotrees
++ So the theorem can be used for ranks, for cranks and for other objects too.
+= 7p0obq1x | The method uses ordered prefix blocks, a classical
+Ranking and unranking | **Ranking** finds the number of an object, **unranking** finds the object with a given number. Both walk down a tree. | | rankunrank@2
+= 1edks4zz | It does not need the two-tree rounding rule.
+Without rounding | The paper also knows a second way to join two trees, by rounding. It is not needed here and comes at the end of Section 20.2. | | roundclip
+= awitmr2w | Suppose the test of Theorem 10.1 passes and its de
+What is assumed | The test of Part III is passed, and we know how many circles of each kind there are. | | histlab
+= 1szfyw82o | Suppose the object and slot representations below 
+Two trees with equal counts | Diagrams and slots are both written as paths. For each key the two trees contain the same number of paths. | | twotrees
++ $L_X$ and $L_Y$ are the lengths of these paths.
+= y44u0o1y | Then one optimal successor can be evaluated with a
+The result | One step needs at most $2(L_X+L_Y)$ questions of the kind “how many paths are below this point?” | | rankunrank@1
+> L_X=L_Y=20:\quad2\cdot(20+20)=80 | an example with paths of length 20
+= pn9crzy | The same bound holds for the predecessor.
+The way back costs the same | For the predecessor one turns the circle the other way. Nothing else changes. | | twotrees@2
+= h5qlki10 | No table indexed by all objects is required.
+No big table | A table with one line for each diagram would be hopelessly long. The method never needs it. | | costs
+= wo0cc61p | A key specifies a positive absolute weight, a fixe
+What a key says | The key tells us the absolute value of the weight. For weight $0$ it also says whether the object is its own mirror image. | | oriented@1
+> \text{keys}:\ 1,\ 2,\ 3,\dots,\ 0\text{ fixed},\ 0\text{ free} | all kinds of keys
+= 1femdki1w | Each object carries an orientation bit and the bin
+One bit and one path | The path describes the object or its mirror image. The extra bit says which of the two we have. | | oriented
+= 19ccf0h25 | Positive weights are representatives and one of ea
+Who represents the pair? | Of an object and its mirror image, the one with positive weight is chosen. For weight $0$ one needs another rule, and it must always be the same. | | oriented
+= 1czlq8s12 | A fixed zero has only one allowed orientation.
+Fixed zeros | An object that is its own mirror image has no second side. So its bit has only one value. | | oriented@1
+= 1nb3hek23 | Reflection leaves the key and path unchanged and f
+The mirror is easy here | It changes the bit and leaves everything else alone. | | oriented
++ That is why the finished map respects the mirror without any extra work.
+= 16mm39j16 | The key and orientation must determine the weight.
+No doubt about the weight | Key and bit together must tell us the weight, with its sign. | | oriented
+= 1adkrzjs | Use the same conventions on slots.
+The same for slots | The places in the circles are described in exactly the same way. | | twotrees
+= nwneb2w | For each allowed orientation the encoding and deco
+Two maps that undo each other | Writing an object as a path and reading the path must be inverse to each other, for each key and each bit. | | froblab
++ This is the promise that the supplier of the functions has to keep.
+= suu5htt | Use forced padding to a fixed depth.
+All paths equally long | Short paths are filled up with forced steps. A forced step has only one possibility, so it adds nothing. | | rankunrank
+= 1prhkls22 | For each prefix the mass is the sum of its two chi
+Mass | The **mass** of a point is the number of allowed paths below it. At the bottom it is $1$ (allowed) or $0$ (not allowed). | | rankunrank@1
+> 5=3+2 | the mass at the top in the picture
+= 10b5xpk13 | Encode an accepted path by its zero-based index.
+The number of a path | We count from $0$. So the first allowed path has the number $0$. | | treelab
+= 1j02ae215 | At each right branch add the mass of the left chil
+At a step to the right | Everything on the left comes first. So its mass is added. | | rankunrank@2
+> 110:\ 3+1+0=4 | the example in the film
+= 1kkaetd1r | To decode, compare the index to the left mass and 
+The way back | Is the number smaller than the left mass? Then go left. Otherwise go right and take the left mass away. | | rankunrank@3
+> 2\ge1:\ 2-1=1 | the second step in the film
+= 1jzj04d2s | Induction on the remaining depth gives both invers
+Why this works | By induction on the steps that remain. The number always stays below the mass of the point where we stand. So we never run into an empty branch. | | treelab
+= r8xvpgz | Every subtree of depth d has mass at most 2^d .
+An upper limit | With $d$ steps left there are at most $2^d$ paths. | | treelab
+> d=3:\ 2\cdot2\cdot2=8 | two choices at each step
+= tfeylm3b | Read the input key, orientation and path, then enc
+From the diagram to the slot | Read key, bit and path. Turn the path into a number. Look for the path with this number in the other tree. | | twotrees@1
+= m0uzmo1s | This defines a bijection U preserving weights and 
+The map $U$ | It joins each diagram with one slot. It keeps the weight, and it fits together with the mirror. | | twotrees
+= u4n3hn27 | Rotate the slot by one residue, recompute its key 
+Turn and go back | Move one place on in the circle. The new place has a new key and a new bit. Then use the same method in the other direction. | | twotrees@1
+= 5gw04h1h | The result is U^{-1}\rho U , where \rho denotes ro
+The formula | Read it from right to left: $U$, then a turn $\rho$, then $U$ backwards. | | twotrees@2
+= hpma4l2p | For an exceptional copy the offsets in residue ord
+The order in an exceptional circle | These are the members of a circle with gaps, sorted by the clock. They are given as distances from the middle. | | ringcost@3
+> p=5,\ h=2:\quad3,\,-1,\,0,\,1,\,-3 | the example with five hours
+= g3pjjk1n | The action therefore has exactly the objectives pr
+All the good properties | The circles are those of Theorem 10.1. So spread, largest jump and total way are as small as possible. | | slotsnine@3
+= cnql3wx | Replacing \rho by \rho^{-1} gives its inverse.
+The inverse | Turn the other way round, and everything else stays. | | twotrees@2
+= pthh5oz | Each transfer visits one path in each tree.
+Counting the questions | One transfer walks down one path in each tree. A step needs two transfers. | | twotrees@1
+> 2\cdot(L_X+L_Y) | the number of questions in the theorem
+= arbp6jv | block 19 Polynomial-time complexity
+Section 19: is it really fast? | A question to the tree must itself be answered. The section counts this work too. | | costs@1
+= 1fqcbilw | The preceding theorem counts queries.
+So far only questions | Theorem 18.1 says how many questions are asked. It does not say how long an answer takes. | | rankunrank@1
+= 1ydk4ct44 | To turn that count into a time bound we must accou
+Three things to add | How is a prefix stored? How does one count its completions? And how long are the numbers? | | digitsclip
+= 12ge0w11y | We first give the abstract charge and then special
+First in general, then for partitions | The first part works for all kinds of objects. The second part uses the real diagrams. | | dpclip
+= 1ib71by1w | Section 20.2 records the bounds established for th
+What was checked | Section 20.2 tells which of these bounds were proved in Lean. | | finder
+= 82rh181j | Charge Q per level, including a prefix query, bran
+The price of a level | On each level we ask a question, choose left or right, and calculate. Together this costs at most $Q$. | | treelab
+= azbogy3g | Allow R each for preprocessing, two conversions to
+The price of the rest | Preparing, writing two paths and reading two paths costs at most $R$ each. | | twotrees@1
+= 10105rt29 | Equivalently the five charges can be grouped as fo
+Another way to sort the five prices | Four translations and one preparation with the move: also five times $R$. | | twotrees@1
+> 1+2+2=5=4+1 | both ways to count
+= 1mdlk8gr | If M\ge1 , L_X,L_Y\le M^d and Q,R\le M^t , then
+All sizes small | We assume that the paths are not longer than $M^d$ and that the prices are at most $M^t$. | | growthlab
++ Such a bound is called **polynomial**. $M$ is the size, and $d$ and $t$ are fixed numbers.
+= 1qt8ire | 2(L_X+L_Y)Q+5R\le9M^{d+t}.
+The total | Four levels’ worth and five prices: together at most nine terms of the size $M^{d+t}$. | | twotrees@1
+> 2(M^d+M^d)M^t+5M^t\le4M^{d+t}+5M^{d+t} | here $M\ge1$ is used
+= 9ksou61s | These bounds are hypotheses on the supplied repres
+These are conditions | The bound holds **if** the supplied functions are fast. That has to be shown for each kind of object. | | machinelab
+= f9o4ru1g | In particular an arbitrary count oracle need not b
+A counting function can be slow | If someone answers “how many?” only by listing everything, the method is slow as well. | | costs
+= r88urpt | Building the slot representation.
+Now the slots | First the easier tree: the places in the circles. | | padclip
+= 1ysq6r31h | Store each centre and type once with its multiplic
+Store equal circles once | Circles with the same middle and the same kind are stored as one block with a number: how many copies. | | slotsnine@1
+> \text{size }9:\ 6\text{ blocks},\ 1\text{ copy each} | the example of Figure 10
+= 17hkkhn38 | Use the pairing in the proof of Theorem 10.1, rese
+The pairs in the middle | Some copies in the middle are their own mirror image. They get the first numbers. The others stand in pairs, $k$ and $k+1$. | | mirrordecks@1
+= 1lijti21m | At a free zero choose the positive centre or the f
+Weight 0 that is not fixed | Of the two mirrored places, take the one in the circle with positive middle, or the first of the pair. | | oriented
+= zbil3c2t | A prefix in a padded binary index specifies a cont
+A prefix is an interval | All numbers that begin in the same way stand next to each other. So one only has to see how much of the interval is used. | | padclip@1
+= oh7c7028 | More explicitly, for indices 0,\ldots,N-1 with N\l
+In formulas | $N$ numbers, written with $L$ digits. A prefix of length $a$ with the value $v$ leaves $L-a$ digits free. | | padlab
+> L=4,\ a=2:\ b=2^2=4 | each prefix of length 2 stands for four numbers
+= 1pfiraz14 | Its mass is \min(N-vb,b) with truncated subtractio
+The mass of a prefix | One multiplication, one subtraction, one comparison. A negative result counts as $0$ (“truncated”). | | padclip@1
+> \min(11-2\cdot4,\,4)=3 | the example in the film
+= 1fk84isk | This counts [vb,(v+1)b)\cap[0,N) .
+What is counted | The numbers from $vb$ up to $(v+1)b-1$ that are below $N$. | | padlab
+= 1ui2f10 | Splitting the interval proves additivity.
+The sum rule holds | The interval is cut into two halves. So the mass of the whole is the sum of the two masses. | | padclip
+= a1q8tx2s | At the leaves the accepted words are precisely the
+At the bottom | An allowed path is just a number below $N$ in binary. So its place in the list is the number itself. | | padlab
+> 1010_2=10 | the path 1010 has the number 10
+= 1buuo2h1s | A fresh query costs L+4 units when one prefix upda
+The price of one question | It is $L+4$, if one digit costs one unit. | | padlab
+= wetbeq38 | There are a prefix updates, L-a doublings and four
+Where this comes from | $a$ steps to read the prefix, $L-a$ doublings to get $b$, and four more operations. | | padlab
+> a+(L-a)+4=L+4 | the length of the prefix cancels
+= 18gjnbx1v | Conversion between block indices and slots uses pr
+From block numbers to slots | Which block contains the slot number $17$? Add the sizes of the blocks until $17$ is passed. | | addressclip
++ These sums are called prefix sums.
+= 1muej0c3m | For polynomial weight range and period, compute th
+How the deck is found | Count how many objects have each weight. Then divide this histogram, starting at the low end, as in Section 10. | | packing@1
++ For free zeros only one of each pair was counted, so this number is doubled.
+= 1hvkjfp2m | Each coefficient of the quotient is a difference o
+One number of the quotient | It is a difference of two sums. So it cannot become very large. | | histlab
+= 1hfwapd28 | All multiplicities therefore have polynomial bit l
+The numbers stay short | “Polynomial bit length” means: the number of digits is bounded by a power of the size. | | digitsclip@1
+= 18s7hlh1k | The histogram identity and fixed count ensure the 
+Equal counts at the top | The histogram is the sum of all circles. So diagrams and slots agree for each weight, and also for the fixed zeros. | | packing
+= sa35u111 | This supplies the slot side of the interface.
+One side is done | The slots now have all functions that Section 18 asks for. | | twotrees
+= 9vmqt618 | A finite-state implementation of the prefix querie
+Now the diagrams | Their tree is not as regular. A small machine helps to count. | | stateclip
+= q5awzd29 | Suppose a deterministic binary machine with S stat
+The machine | It reads a path digit by digit and remembers only its state. At the end it says yes or no. “Deterministic” means: the next state is always clear. | | stateclip
+= 19cbhv711 | Start a list with its final-state indicators.
+The first row | Length $0$: a state counts $1$ if the machine may stop there, and $0$ if not. | | stateclip@1
+= 1ftz9w81t | Replace each entry by the sum of the two successor
+The next row | Each new number is the sum of two numbers in the old row: one for the digit $0$ and one for the digit $1$. | | machinelab
+> 3=2+1 | an entry of the table in the film
+= 1zoge81w | By induction, row j counts accepted suffixes of le
+What the rows mean | Row $j$ tells how many words of length $j$ lead to a yes, from every state. | | machinelab
+= 1ro90qg1k | After following a prefix of length a , read the cu
+How to use the table | After $a$ digits there are $L-a$ left. So look into row $L-a$, at the state where the machine is now. | | stateclip@1
+= 5vco5y1t | The two child counts add to the parent count and t
+The rules hold again | Parent equals the sum of both children, and at the bottom stands $0$ or $1$. So Section 18 can use this table. | | rankunrank@1
+= 1sb8muo4o | Charge one unit per initial entry, prefix transiti
+Count every small action | Reading one digit, looking at one entry, adding two numbers: each costs a fixed small amount. | | machinelab
+= ovkbhf2f | Even rebuilding every table and scanning from the 
+Even in a clumsy way | We may build the table again and again and search it from the beginning. The bound is still polynomial. | | machinelab
+= wbyfqqg | L\big(2S+LS(2S+3)+L+1\big).
+The bound | $S$ is the number of states and $L$ the length. The worst term is $2L^2S^2$. | | machinelab
+> L=6,\ S=3:\ 6\,(6+6\cdot3\cdot9+7)=1050 | the machine in the picture
+= 1f4m6gz1v | Indeed, each update reads at most 2S positions, an
+Where the terms come from | Each update looks at most $2S$ entries far, and the last look-up at most $S$. | | machinelab
+= 1rmgba51b | This is a polynomial bound in the stated operation
+In this model | One operation counts as one unit, no matter how long the numbers are. The paper corrects this in Section 20.2. | | digitsclip
+= 1oqtxq42m | The number of states and the cost of constructing 
+Two open points | How many states are needed for partitions? And how long does it take to build the machine? The next lines answer this. | | dpclip
+= pdfiexo | Using a slot number directly.
+A shortcut | For slots the number **is** the path. So one need not walk through this tree. | | padlab
+= ndjpkk2p | When the slots for each key form an initial segmen
+When it works | The allowed slot numbers must be $0,1,2,\dots$ without gaps. | | padclip
+= o8vjxh36 | Take the index returned by the object machine, acc
+What is left to do | Number of the diagram, slot with this number, turn, number of the new slot, diagram with this number. | | twotrees@1
+= 1nj90vd2j | Indeed the decoded padded index has its original n
+Why nothing is lost | Reading the binary digits of a number and writing them down again gives the same number. | | padlab
+= 1m941vj3n | Thus if direct access agrees with the slot decoder
+The same result | The shortcut and the long way agree, forwards and backwards. | | twotrees@2
+= e285xb30 | With common object depth L and S states per machin
+The price for both walks | Twice the bound from above. | | machinelab
+= 1ti8r7324 | Setup, object conversions, direct slot access, num
+Not included here | Preparing the tables, translating the diagram and the turn itself are counted separately. | | twotrees@1
+= 14wjb2e1x | For rank use the paired Frobenius arms and legs, d
+Diagrams as pairs | Read the diagram along its diagonal. The arms get strictly shorter, and so do the legs. These are the **Frobenius coordinates**. | | frobclip
+> (6,5,3,1,1):\ (5,4),(3,1),(0,0) | the example in the film
+= 17uaaie2c | A pair (a,b) costs a+b+1 , the first difference is
+Size, rank and mirror | All three can be read from the pairs. | | frobclip@1
+> 5+4+1=10,\quad5-4=1,\quad(5,4)\leftrightarrow(4,5) | for the first pair
+= hizs7y10 | For crank use the coordinates of Section 15.
+For the crank | Other coordinates are used here: those with two lists that the mirror exchanges. | | pseudoclip
+= 1jp8r0f2h | At positive crank with u=0 , remove the largest pa
+Crank with no ones | If the diagram has no part $1$, its largest part is the crank. Take it out and keep the rest. | | pseudolab
+= 4jk5w437 | For v\ge u>0 read paired multiplicities of \alpha,
+Crank with ones | $u$ is the number of ones and $v$ the number of parts larger than $u$. Read how often each part size occurs in $\alpha$ and in $\beta$, from $v$ down to $2$. | | pseudolab
++ What is left over at the end is the number $e$.
+= 14d2f3f2x | At zero require equal columns for fixed objects, o
+Weight 0 | If both columns are equal, the diagram is its own mirror image. Otherwise the first difference decides which of the two is the representative. | | froblab
+= ou8frd2g | The state records remaining area, current bounds, 
+What the machine remembers | How many squares are left, how large the next numbers may be, and whether the two columns were equal so far. | | dpclip
+= vl5eud1w | Each coordinate is bounded by the area N and the n
+Few states | Every number in the state is at most $N$, and there are only a few of them. | | dpclip
+= peedsf1k | This gives polynomially many states and polynomial
+So the machine is small | The number of states is at most a power of $N$. | | costs@1
+> 3\cdot(N+1)^4:\quad N=9\Rightarrow30{,}000 | the number of states used below
+= de1s15x | Counting and selecting continuations.
+How to count the completions | Here the method is written out with all costs. | | dpclip
+= 75d1sw1j | Here is an explicit cost bound after the first pai
+After the first pair | The first pair fixes the rank. The table then counts the ways to go on. | | dpclip
+= wtoce5s | For area N , let m=(N+1)^2 , S=3(N+1)^4 and C=m(S+
+Three short names | $m$ is the number of candidates for the next pair, $S$ the number of states, $C$ the price for one row of candidates. | | dpclip@1
+> N=9:\ m=100,\ S=30{,}000,\ C=3{,}000{,}301 | the values for size nine
+= 1u70pew2e | Use a table of S rows indexed by the three compari
+The rows of the table | Three modes times four numbers between $0$ and $N$. | | dpclip
+> 3\cdot(N+1)\cdot(N+1)\cdot(N+1)\cdot(N+1)=S | all combinations
+= 1bveqxp26 | For rank the registers are the remaining area and 
+The numbers for the rank | Squares left, limit for the arm, limit for the leg. The fourth place is not used. | | dpclip
+= ok1pdo1j | For crank they are the remaining area, u,v and the
+The numbers for the crank | Squares left, $u$, $v$, and the part size that is being read. | | pseudolab
+= 1mfptja2w | A mode requires equality, requires a first strict 
+The three modes | “Equal so far”, “must differ in the right direction”, “no condition any more”. | | froblab
+= 1vd2pxkw | Ending in the second mode is forbidden.
+No end while waiting | If a difference is still required, one may not stop. | | froblab
+= 7rsc22e | Try all m pairs (i,j) .
+Try everything | For the next pair there are at most $m$ candidates. Each is tested. | | dpclip@1
+= 13588ou1q | Rank consumes 1+i+j , requires both strict bounds 
+Rules for the rank | The pair must fit under both limits. It uses $1+i+j$ squares and becomes the new limit. | | dpclip@1
+> (2,1):\ 1+2+1=4\text{ squares} | one candidate in the film
+= wdb2pa1i | Crank requires k\ge2 , consumes k(i+j) , forces i=
+Rules for the crank | $i$ and $j$ say how often the part $k$ occurs in the two lists. Then $k$ goes down by one. | | pseudolab
+= 3kdzkkw | In either case disallow overspending.
+Never too much | A candidate that needs more squares than there are is thrown away. | | dpclip@1
+= hlyd28u | Rank may stop at zero remaining area.
+Stop for the rank | When no square is left. | | dpclip
+= 1423ojg2u | Crank stops below part size two, with any remainin
+Stop for the crank | Below part size $2$. Squares that are left become the number $e$, if there are ones. | | pseudolab
+= 1sszcuw2v | No accepted continuation has length greater than N
+At most $N$ steps | Each step uses up squares or lowers the part size. So the process ends. | | dpclip
+= 50d9jt17 | Initialize each entry with its terminal indicator.
+Fill the first row | One asks for each state: may one stop here? | | stateclip@1
+= tg0zb322 | At the next depth add to this indicator the previo
+Fill the next rows | Add the numbers of all allowed next states. Add $1$ if one may also stop. | | dpclip@1
+= 198fuloy | Even linear scans of a full table suffice.
+No clever search | It is enough to read the table from the beginning each time. | | costs@2
+= 14tv5yn3i | Charge one for a terminal indicator, two per candi
+The price list | One unit for each small action. Nothing is hidden. | | machinelab
+= 7rfl5917 | Initialization and N updates then cost at most S+N
+The price of the whole table | $S$ for the first row, and $S\cdot C$ for each of the $N$ updates. | | costs@1
+> S+N\cdot S\cdot C | first row plus $N$ updates
+= ibushiv | At depth d every count is at most 2^{(2N+1)d} .
+How large can a number be? | At each step there are fewer than $2^{2N+1}$ possibilities. After $d$ steps at most $2^{(2N+1)d}$. | | digitsclip@1
+= ac9fwa2z | A path traversal using the last table, allowing on
+The price of one walk | At most $N$ levels with $m$ candidates each. | | dpclip@1
+= jz7fth2x | The charges describe the mathematical algorithm, i
+What is counted | The steps of the method as written here, not the time of a real computer. | | costs@2
+= sdt2ry2h | They exclude the construction of the initial keys,
+What is not counted | The first keys, the deck and the translation of diagrams. They come in Section 20.2. | | addressclip
+= 1myqwss3p | By Theorems 14.1 and 15.3 the cap is feasible for 
+The limit $p+1$ can be reached | For the ordinary rank at all sizes in question, and for the ordinary crank from $k=1$ on. | | lonelyends
+= op1o1h1j | The corresponding exceptional counts are therefore
+How many exceptional circles? | Exactly $D$, the number from Part III. | | histlab
+= 1dxvpv9i | For rank at N=9,p=5 , s=2 and
+An example | Size $9$ with five hours. Two diagrams are their own mirror images. | | slotsnine
+= 1vz030k | B=z^{-6}-z^{-5}+z^{-4}+z^{-2}+z^{-1}+z+z^2+z^4-z^5
+The quotient for size nine | Two numbers are negative, at $-5$ and at $5$. They force two exceptional circles. | | negative
+> B_{-5}=B_5=-1,\qquad B_0=0,\ s=2 | the numbers that matter
+= nt0dyj24 | The exceptional centres are -5,0,5 and the interva
+The six circles | Middles $-5,0,5$ with gaps and $-2,0,2$ without. The total way is $72$. | | slotsnine@3
+> 3\cdot16+3\cdot8=48+24=72 | three of each kind
+= 1dm26fs11 | Figure 10: Optimal slots for rank at size nine.
+Figure 10 | It shows the six circles as rows of dots. | | slotsnine@1
+= 79wdiq15 | Each dot uses one partition of the indicated rank.
+One dot, one diagram | The column is the rank. Together there are $30$ dots. | | slotsnine
+= e7h8j518 | Pair rows at opposite centres by negating the colu
+Mirrored rows | Turn the picture from left to right. Rows with opposite middles change places. | | slotsnine@2
+= 132tedh1o | The two central rows are invariant, accounting for
+The two rows in the middle | They are their own mirror images. Each contains one of the two self-mirrored partitions. | | slotsnine@2
+= up9z4lt | The variation is 3\cdot8+3\cdot16=72 .
+The total way | Three circles with $8$ and three with $16$. | | slotsnine@3
+= srima0v | Modified rank gives D=0 by Theorem 13.1.
+The modified rank | Here all circles are perfect, so $D=0$. | | ninecircles
+= yd3xje1o | For ordinary crank at k=0 the single orbit has spr
+The first crank sizes | For $k=0$ there is only one circle, and it is wide. | | smallest
+> 8,\ 10,\ 12\quad\text{for }p=5,\,7,\,11 | the spreads
+= 8ccdlo1m | The first two exceed the cap and are treated separ
+Two of them are too wide | The limits are $6$ and $8$. So these cases are treated by hand. | | smallest
+> 8\gt6,\qquad10\gt8,\qquad12=12 | spread compared with $p+1$
+= wc1pnm18 | block Part VIIFormal verification and conclusions
+Part VII: what did a computer check? | The proofs were also written in the language **Lean**. A program checked every step. This part says exactly what was checked and what was not. | | kernelclip
+= 6wswue1f | The formal record follows the mathematical argumen
+The same arguments | The Lean files follow the proofs in this paper. | | kernelclip
+= 77i5yn1u | Finite tests of stored outputs are independent of 
+Tables are something else | For some sizes all wires were stored and checked. The general theorem does not need them. | | sorts@1
+= 1jcgm7rv | block 20 Formal verification in Lean
+Section 20: the proofs in Lean | If you only want the mathematics, you can skip this section. If you want to know how much you may trust, read it. | | kernelclip
+= oyjy6y2q | The accompanying archive keeps two Lean source tre
+Two separate folders | **construction** has the maps of Part II. **optimization** has the best circles of Parts III to V. Both have their own file names, so they are kept apart. | | finder
+= 11pnvdo16 | All paths below are relative to the indicated tree
+How to read file names | Each name is meant inside one of these two folders. | | finder
+= 1uwli62v | Some modules occur in several builds.
+Some files occur twice | Several smaller projects use the same basic files. | | finder
+= w8gw3x28 | A declaration count therefore cannot measure the n
+Do not count the lines | A large number of statements does not mean a large number of different results. | | sorts
+= habw211p | The evidence supplied with the two developments re
+Old records | The archive also contains the reports of earlier checks. | | finder
+= kkhyvw12 | The stored-wire supplement has its own ledger.
+The tables have their own list | The stored wires are recorded in a separate file. | | sorts@1
+= 1doj7wy1f | block 20.1 Rank cycles, boundary matching and stri
+Section 20.1: the circles of Part II | Signed walks, the boundary rule and the strip rule. | | roadmap@1
+= 104kvjyi | Work in construction.
+First folder | All names in Section 20.1 belong to **construction**. | | finder
+= 18easkr1k | The accompanying Lean 4.37.1 sources use the stand
+The version | Lean 4.37.1, without additional libraries of mathematics. So everything needed is proved in the files themselves. | | kernelclip
+= yur691y | They represent a partition by a weakly decreasing 
+How a partition is stored | As a list of positive numbers that never goes up, such as $[7,2]$. | | gaps
+= 10s9jl12t | The lemma partsEq identifies membership in the fin
+Nothing is missing in the list | <code>partsEq</code> proves: the list of all partitions of $n$ contains exactly the lists with sum $n$ that do not go up. | | thirty
+= grwdsrn | The empty list has rank zero.
+The empty partition | Its rank is set to $0$. This is a convention. | | | -
++ The rule “largest part minus number of parts” has no largest part here, so one has to say what is meant.
+= 15ysnqd1w | To avoid fractions the coefficient code stores twi
+No halves | Some energies contain $\frac12$. The code stores twice the value, and that is always a whole number. | | coneclip
+> T(m)=\tfrac{m(m-1)}2\ \to\ 2T(m)=m(m-1) | an example
+= 157nokqy | Signs are stored as exponents modulo two.
+Signs as even and odd | Instead of $+1$ and $-1$ the code stores an exponent, $0$ or $1$. | | pairwalk
+> (-1)^0=+1,\qquad(-1)^1=-1 | the two signs
+= 12qt3d2z | Table 4: Entry points in the formalisation.
+Table 4 | It lists the main files with the names of the main statements. | | finder
+= 1stshy11s | Names are relative to OPAC in the first two data r
+Long names | Every statement has a full name, like a path to a file. The table leaves out the first part. | | finder
+= pqgol022 | The signed matches store the map together with its
+A match is stored with its proof | The rule itself, and proofs that it stays in the set, undoes itself and changes the sign. | | listpair
+= 34iev92f | The recursion that follows an alternating path use
+Why the walk may be programmed | Lean accepts a repeated process only if it certainly ends. Here this follows because the set is finite. | | noloop
+= 15u209f26 | The residue checks in Tables and EndTable evaluate
+Finite checks | Some facts depend only on remainders. Then a finite list of cases is enough, and the kernel goes through all of them. | | balance
+= 16lwi1o27 | The passage to all integer indices and the inducti
+Infinitely many cases | For all whole numbers and all sizes one needs real proofs, by induction. They are in other files. | | basecase
+= xk81id1m | The concluding theorems have no rank-count or asym
+No hidden assumptions | The final theorems do not assume that the rank classes are equally big. They also do not use statements like “for large $n$”. | | labels
+= 3w24882c | Their reported axioms are propositional extensiona
+The three basic rules | Every Lean proof in the usual style may use these three axioms. They are standard and harmless: equal statements are the same, one may choose, and one may work with classes. | | kernelclip
++ Important is what is **not** in the list: no <code>sorry</code> (a gap) and no new axiom.
+= 122otxk1g | In Direct.lean, OPAC.Strip.pair and progress estab
+Lemma 6.1 in Lean | The rounds of offers and answers always make progress. | | rounds6
+= 1q6f52d1k | The function shrink uses removeMatched to splice e
+Taking off a port | <code>shrink</code> joins the loose ends when a pair of equal ports is removed. | | swapports
+= 1bd7md72e | The file RoundRate.lean proves the one-round capac
+How many rounds? | The estimate for one round and the two bounds that follow. | | fewrounds
+= t4ry651c | The transposition example is checked in RoundSharp
+The example with exchanged ports | It shows that the names of the ports matter. | | swapports
+= 4qmzufx | The measure in less is erased from solve.
+Proof parts disappear | The proof that the process ends is needed for checking, but not for running. “Erased” means: the program does not carry it along. | | noloop
+= b2c0h42b | The proof in DirectNine.lean checks the proposal l
+Example 6.3 | Lean checked all offers and the complete paths of the example. | | roundlab
+= a5o5oa2r | The file SmallFigures.lean proves the displayed ho
+Three small examples | The hook, the circle of size four and the circle of size five. | | stripslide
+= teketf1c | The theorem signedNine verifies the full orbit of 
+Size nine | The whole circle that starts with a partition of $9$. | | explorer
+= 2chezn1x | The six round sizes at n=24 are checked on the rec
+Six numbers | The sizes of the rounds for $n=24$. | | roundtable
+= 12hctpch | Reading the sources.
+How to read the files | Some help for people who want to look inside. | | finder
+= 1f0fmf41v | The file anc/signed/EntryPoints.lean checks the fu
+A test of the names | This file checks that all names in Table 4 really exist. | | finder
+= bym61l2s | The file DirectMain.lean gives the final assertion
+What the main theorem says | <code>Statement</code> is a sentence about an ordinary function that turns lists into lists. | | laws
+= hgd4le3w | It includes preservation of membership in the part
+Five claims in one | The result is a partition of the same size. The rank goes on by one each time. There is a way back. The circle has exactly $p$ members. The flip reverses it. | | laws
+= cdoh5a40 | To examine just the lifted map, Main.lean provides
+One point of the labelled map | <code>point</code> takes a size, a rank and a shape with a port number, and gives the partner. | | wirewalk
+= 10bo2rh10 | The flag is false for five and true for seven.
+A switch for the two cases | “False” means five hours, “true” means seven. | | | -
++ The names are arbitrary. One could also have used the numbers 5 and 7.
+= esh1rz2f | Its specification requires the input to belong to 
+What the input must be | The shape must belong to one of the two rank classes, and the port number must exist. | | labels
+= 12g0ry02o | The reflection and orbit results for the ordered-p
+The mirrors of a circle | These files belong to Section 6.1. | | axesclip
+= yexd6ik | The main Lean statement.
+The main theorem as Lean text | Here you see the original lines. | | kernelclip
+= 1c3351a16 | In the namespace OPAC.Port.Direct the source reads
+Where it stands | A namespace is like a folder for names. | | finder
+= 14d5uirv | Here Statement has the meaning above.
+The word Statement | It stands for the five claims from above. | | laws
+= 1763gl3v | The theorem OPAC7 uses 7*k+5 and turn7 k.
+The second theorem | The same for sizes $7k+5$. | | clock
+= 1fp1cd110 | The kernel checks the formal propositions.
+What the kernel does | It checks that each step follows from the ones before. | | kernelclip@1
+= vmp9k13d | It does not certify the translation of every prose
+What the kernel cannot do | It cannot say whether the text means the same as the code, whether the result is new, or how fast a program is. | | kernelclip@2
+= 1jfe75lg | The Ferrers action.
+The boundary rule | Its Lean files are a separate project. | | twoorbits
+= 409gvov | Section 7 has its own build in anc/grid.
+Where to find it | In the folder <code>anc/grid</code>. | | finder
+= cs3vpuv | Its files use the namespace OPAC.Grid.
+Its names | All start with <code>OPAC.Grid</code>. | | finder
+= s1h4ix11 | The theorem signatures in GridMain.lean are
+The main statements | The next lines are copied from the file. | | finder
+= z9btln1p | The predicate Laws concerns forward and backward, 
+What <code>Laws</code> says | It speaks about the map $g$ and its inverse. | | laws
+= 1xukxz5u | Theorem 7.1 uses ferrers and between.
+Theorem 7.1 | <code>ferrers</code> is the cycle law. <code>between</code> is the map between two rank classes. | | transferlab
+= 18e4kiw1c | The equality of the root counts follows from pureB
+Equal numbers | Here the equality of the rank classes is used. It was proved with the walks. | | thirty@1
+= qlz82k16 | The declaration notSorted proves Proposition 7.2.
+The order is not kept | A small example shows it. | | inversion
+= 136cdfu1l | The two examples of incompatible keys are checked 
+Two forks that do not fit | Lean checked the two examples of Section 7. | | forkclip
+= 1ubbjue23 | The file SmallOrbit.lean checks both orbits of Fig
+Figure 4 | Both circles, and the counts of the example. | | twoorbits
+= 1qcrvop1k | The operation and bit bounds are in GridCost.lean 
+The costs | How many operations and how many digits. | | completions
+= 18ffw0z18 | The proof uses finite presentations of rank classe
+Lists instead of sets | A rank class is given as a finite list. | | completions
+= 127bgwq18 | The program computing an image uses a table of cou
+What the program uses | It looks up numbers of completions in a table. | | hub
+= xqqi8u3b | Run bash verify.sh in anc/grid to replay the 68 mo
+How to repeat the check | One command checks all $68$ files again. | | kernelclip@1
+= 15g2g8b19 | This audit checks Lean declarations and their bodi
+What the audit looks at | The statements and their proofs. | | kernelclip
+= mapmfar | It does not inspect machine code.
+What it does not look at | The program that the computer finally runs is made by a compiler. This step is not checked. | | kernelclip@2
+= esis98s | The signed files are in anc/signed.
+The signed walks | Their files are in <code>anc/signed</code>. | | finder
+= 1hbv8nk1o | Use bash verify.sh in each of the signed and grid 
+Two checks | Each project has its own command. | | kernelclip@1
+= xy28ak1p | For the strip construction run bash check.sh in an
+The strip rule | It needs the first project, so it is checked after it. | | stripsteps
+= mr0gq02b | The entry points five and seven in OPAC.Port.Hybri
+The same final statement | The strip rule with its help for the rest also gives circles with all five properties. | | threemaps
+= 1yp0h2k1h | Coordinates.lean removes the first row and column 
+Peel the diagram | Take away the first row and the first column. Then do the same with the rest. | | frobclip
+= zeb58o1w | If the remainder has width w and length l , the or
+The size after one step | $w$ and $l$ are width and length of the rest. | | durfeeclip
+= 13lkvzd1s | The successive pairs therefore record precisely th
+Squares in the hook | The pairs $(a_i,b_i)$ tell how many squares lie to the right and below. | | durfeeclip
+= 1sc5wso14 | The file proves inversion, rank and conjugation.
+Three facts | One can go back, the rank is right, and the flip exchanges the two columns. | | frobclip@2
+= unw4sb19 | SelectStrip.lean checks the block choice and its l
+The choice of the hook | It takes the first hook that has a block. | | mostall
+= dbyn3y35 | Residual.lean and Extension.lean restrict adjacent
+Help for the rest | The signed map is restricted to the diagrams that remain, by joining loose ends. | | sidestep
+= sxexy822 | Movement.lean counts deleted cells in successive d
+How many squares move | It counts the squares that leave a hook. | | stripsteps
+= 1cna1wa1k | Patch.lean proves the rectangle corner and dimensi
+No small window | The proof for the obstruction at the corner. | | nopatch
+= 3yyc2y28 | The hybrid definition uses classical choice of uni
+A definition without a recipe | “Choice” means: take the one object with this property. For a proof this is enough, but it does not tell how to compute it. | | noloop
+= 5mlpsgz | The kernel verifies the permutation laws.
+The laws hold | Lean checked that the result is a permutation with the right properties. | | laws
+= 1jjgouo3u | The ten files from Measure.lean through Corollary.
+The numbers of Section 8 | Ten files prove that the rest is small and how many squares move. | | mostall
+= tzpli52t | The declarations corollary, brackets, endpoint and
+Without real numbers | First everything is written with whole numbers and fractions. | | cutclip
+= 10eya9w1l | The file RealCuts.lean then gives a self-contained
+Then with real numbers | A file of its own makes real numbers from fractions. | | cutclip
+= 1hue77f2f | A nonnegative real is a bounded, downward closed, 
+A real number as a set | It is the set of all fractions below it. The set has no largest element (“rounded”), and with each fraction it contains all smaller ones. | | cutclip
+= 5uu0gp | The empty set represents zero.
+The number zero | No fraction $\ge0$ is smaller than $0$. So the set is empty. | | cutclip
+= ajo1341u | For d\ge1 , take d^\rho to be the supremum of the 
+Powers with real exponents | $d^\rho$ is the smallest number that is not below any $d^r$ with a fraction $r<\rho$. | | cutlab
++ “Supremum” is the name for this smallest upper bound.
+= kupfis1o | The cut for d^{a/b} contains x/y precisely when x/
+Test a fraction | Is $\frac xy$ below $d^{a/b}$? It is enough to find a fraction $\frac jt$ in between whose $b$-th power is at most $d^a$. | | cutclip@1
+> \Bigl(\tfrac jt\Bigr)^b\le d^a\iff j^b\le t^bd^a | only whole numbers on the right
+= eak9vpu | The same rule gives zero for d=0 and a>0 .
+The case zero | $0$ to a positive power is $0$. The same rule gives this result. | | cutlab
+= g03gt31p | The proof represents a cut by the supremum of A(t)
+Another description | $A(t)$ is a whole number that belongs to the denominator $t$. The fractions $\frac{A(t)}t$ come closer and closer to the number. | | cutclip@2
+> A(t)=\lfloor t\sqrt2\rfloor:\ \tfrac11,\ \tfrac22,\ \tfrac43,\ \tfrac54,\ \tfrac75 | an example for $\sqrt2$
+= 1jvk6sv3v | The lemma sumCut shows that pointwise addition of 
+Adding | The numerators are added, place by place. To compare two fractions one uses a common multiple of the denominators. | | cutclip@2
+= daj4hi1b | The lemma powerSup gives the least-upper-bound pro
+The smallest upper bound | It proves that the power is really this bound. | | cutlab
+= q3hd5e1r | The declaration positiveRealLimit takes every posi
+Every exponent is allowed | The theorem holds for each positive real exponent and not only for fractions. | | mostall
+= 15peeis55 | It proves that the average and the stated limit ar
+What it proves | The averages come as close to the limit as one likes, from both sides. | | mostall
++ $\frac1M$ is the allowed error. $M$ can be chosen as large as one wants.
+= 1fhgprc11 | This is the two-sided convergence assertion.
+“Two-sided” | Not too large and not too small in the end. That is what a limit means. | | mostall
+= lgdf0q1r | No external library of real powers or Python execu
+All by itself | No other library and no Python program is used in this proof. | | kernelclip
+= 1gpf0jh2i | Files strips.py, check_strips.py and density.py su
+The Python files | They compute examples and the table with percentages. They are not part of the proof. | | coverlab
+= 1cmhq59q | An executable strip extension.
+A program for the rest | The definition by choice can be replaced by a real computation. | | norepeat
+= ohxln51u | For either direction, each cancellation walk needs
+The walk is short enough | $|\mathcal Y(n)|$ is the number of partitions of $n$. More steps are never needed. | | norepeat@2
+= a9crkm1r | Indeed, record the partition on the starting side 
+Write down the way | Before every step note the diagram on the side where the walk started. | | norepeat
+= 1sycs6l1l | The first is outside the strip domain and every la
+The first one is special | It has no block, so the strip rule does not work there. All later diagrams of the walk have a block. | | norepeat
+= 17da0qu1b | A repeated state would therefore have two predeces
+Suppose one comes twice | Then two different steps would lead to the same diagram. | | norepeat@1
+= 1wnoxgg2x | Undoing the strip and signed maps gives the same p
+That is impossible | Both rules can be undone, so there is only one step that leads there. The earlier diagram would then already have come twice. | | norepeat@1
++ “First repetition” is a common trick: something earlier cannot happen, because we took the first case.
+= h114qq1e | This argument applies separately at each rung of t
+On each level | The argument is used for each pair of neighbouring rank classes. | | basecase
+= 1dh372u1j | The evaluator in HybridTotal.lean uses 2^{n-1} as 
+A safe number of steps | The program stops after at most $2^{n-1}$ steps. | | gapclip@1
+= 1y916jg2q | Every partition is a composition, and a compositio
+Why this number is enough | Each partition is one way to cut a row of $n$ squares. There are $n-1$ places to cut. | | gapclip
+> n=9:\ 30\le2^8=256 | partitions and cuts
+= 1k7683n14 | No list of partitions is needed to set this limit.
+No list needed | The bound comes from the size alone. | | gapclip@1
+= 6vaazt2l | Peeling recovers the hook coordinates by induction
+The hooks are found correctly | One row and one column after another is removed. So the check inside the program never fails. | | froblab
+= 1x192r73c | The theorems executableLaws and inverseLaws establ
+The program obeys the laws | Two theorems: the circles are right, and the two directions undo each other. | | laws
+= 1rzcx7q1z | The bound counts calls to a signed transfer, witho
+What is counted here | Only how often a signed step is used, not how long one step takes. | | norepeat@2
+= 1rttjp4w | The program strips.py is separate code.
+A second program | It was written independently in Python. | | sorts@2
+= vm3hf2h | It agreed with this evaluator in both directions o
+They agree | On all $2{,}242$ partitions that were tried, in both directions. | | sorts@2
+> 5+30+135+490+1575=2235,\quad+7=2242 | the partitions of 4, 9, 14, 19, 24 and of 5
+= p2y9qn15 | That is a test, not a proof about the Python progr
+Only a test | It shows that no mistake was found. It does not prove that there is none. | | sorts@2
+= qqdtzio | Agreement with stored wires.
+The stored wires | For a few sizes the complete answer is written down in tables. | | thirty@2
+= e70qi31b | The tables store labelled maps for selected small 
+What the tables contain | For each shape with a port number, its partner. | | labels@2
+= 19n8vuz2i | For each source port the assertion checks the orig
+Three things agree | The walk, the table read forwards and the table read backwards. | | wirewalk
+= p3mrxe12 | A wire counts once, including both directions.
+How the wires are counted | One wire is one connection. Forwards and backwards count together as one. | | labels@2
+> n=9:\ 5\text{ hours}\cdot6\text{ shapes}\cdot5\text{ ports}=150 | the wires of size nine
+= 9n75vu1t | The general cycle theorem and the total evaluator 
+Not needed for the theorem | The general proof would stand without any table. | | sorts
+= nq9gr222 | In particular, a run of the compiled comparison pr
+Program and proof | Running a comparison is quick, but it is not a proof. The kernel check is one. | | sorts@2
+= 1eu671t1r | The original development checks the 850 wires at s
+The first tables | Sizes $4$, $9$ and $14$ with five hours. | | sorts@1
+> 5\cdot5\cdot(1+6+27)=850 | hours times ports times shapes in one class
+= 1yllzzw1g | A second development covers the further 10,423 wir
+The second tables | $10{,}423$ more wires, listed in Table 5. | | sorts@1
+> 98+2450+7875=10{,}423 | the three rows of the table
+= 1lehsnop | Every entry has a kernel proof.
+All of them checked | None was left out. | | sorts@1
+= 1mjnbe7s | Table 5: Stored-wire verification.
+Table 5 | Size, hours, number of wires, checked, still open. | | sorts@1
++ The first row: $7$ hours, $14$ ports and $1$ shape in each class, so $7\cdot14\cdot1=98$.
+= 8pzsv914 | The original 850 wires are outside these totals.
+Not counted twice | The $850$ wires from before are not in this table. | | sorts@1
+= j2x2d43p | In Whole.lean, confirmed5, confirmed19 and confirm
+What the theorems say | For every hour, every shape and every port both tables give the same partner as the walk. | | wirewalk
+= yujt392h | The declaration current lists all 10,423 addresses
+Nothing forgotten | Each address stands exactly once in the list. | | sorts@1
+= 1a5v4ev14 | These statements have no remaining hypotheses.
+No open assumption | The statements are complete theorems. | | kernelclip
+= 18e3gkj26 | They depend only on propositional extensionality, 
+The usual three rules | The same axioms as before. | | kernelclip
+= 19dx3jtn | How the tables were checked.
+How could so much be checked? | The next lines explain a trick that saved much time. | | shareclip
+= ob0g7l2a | The walks for different wires pass through many of
+The same steps again | Different walks often use the same small steps. | | shareclip
+= qu79ox30 | In Shared.lean a recorded alternating walk is prov
+A recorded walk | Someone writes down the walk. Lean only has to check that each step is right and that the steps fit together. | | shareclip@1
+= 1ul6ygc1k | The 51,270 distinct steps needed are then proved o
+Prove each step once | There are $51{,}270$ different steps. Later proofs only refer to them. | | shareclip@1
+= wu2jm71g | Ladder.lean treats the descent to smaller sizes in
+The ladder | The way down to smaller sizes is recorded in the same way. | | ladder
+= 52a00g1q | The recorded walks are untrusted input, since the 
+A wrong record would be found | The record comes from a program that need not be trusted. If it had a mistake, the check would fail. | | kernelclip@1
+= 15a0mn91i | A clean build compiled and replayed all 2,117 modu
+All from the beginning | In a fresh copy all $2{,}117$ files were built and checked again. | | kernelclip@1
+= 2emzf614 | block 20.2 Optimal actions and their algorithms
+Section 20.2: the best circles | Now the files for Parts III to VI. | | slotsnine
+= 1c77nkei | Work in optimization.
+Second folder | All names now belong to **optimization**. | | finder
+= a2fmax1w | The separate directory anc/optimal contains a stan
+A part that stands alone | It can be checked without the other files. | | finder
+= lyxet41d | Run bash verify.sh there for a clean build and ker
+The command | It builds everything new and checks it. | | kernelclip@1
+= 1c1vzozv | It adapts earlier modules to allow p=3 .
+Also three hours | The earlier files began at $p=5$. Here $p=3$ is allowed too. | | histlab
+= zo02192a | Its 51 modules overlap the earlier project and sho
+Do not add the numbers | Many of the $51$ files occur in the earlier project as well. | | sorts
+= r70o2v2l | In OPAC.Variation.Perm, Laws specifies residue adv
+The three laws again | <code>Laws</code> says what a good map on a finite set must do. | | laws
+= a2equo17 | Closure.lean proves quotient existence and parity.
+The quotient exists | And the number in the middle is even or odd as it should be. | | packing@2
+= 54eunh47 | The declaration universal in Universal.lean gives 
+The main theorem | Lower bounds, the test, and one map that reaches all bounds at the same time. | | defects@3
+= 1oq8krz3y | The declaration complete in Closure.lean also hand
+The other direction | If a good map exists, the quotient must exist. In the middle one divides by two and rounds up. The parity lemma shows that nothing is rounded. | | zeroprice
+= 16jt9ow2t | The reported dependencies of both main declaration
+The same three rules | No other axioms. | | kernelclip
+= m4fmi12r | In Ceiling.lean, spectrum and ceilingAttained pres
+Another mirror | The weights stay, only the mirror is changed. So one sees which numbers of fixed zeros are possible. | | zeroprice@1
+= 1bzlwa22a | The declaration slackIdentity in Slack.lean uses t
+No fractions | The formula is multiplied by two. | | halfway
+= 10csbuo20 | In EqualityB.lean, largeWindow and noOuter justify
+Only finitely many terms | Outside a certain range all numbers are zero. | | negative
+= 1dx4paf3j | For Proposition 11.2, restore reconstructs a deck 
+The best maps from their inventory | First rebuild the list of circles, then see that it is forced, then count the ways to name the members. | | mirrordecks
+= 10zatl52h | The result leastEnumeration counts the subtype of 
+The number of best maps | It counts all maps that reach the minimum. | | histlab
+= 10mkl242m | Its numerator and denominator use factorAt on the 
+Numerator and denominator | Both are products of factorials, taken over the histograms. | | histlab
+= ahxk7z27 | In PrefixRoute.lean, the namespace OPAC.Route cont
+The method of Section 18 | Write, read, a proof that they fit together, and one best step. | | rankunrank
+= cs59km6k | The last theorem identifies the returned successor
+The theorem behind it | If the supplied trees are right, the step belongs to a best map. The number of questions is bounded as promised. | | twotrees@1
+= 5hud8p3d | For a supplied deterministic machine, Table.lean p
+Machines | The table, its rules and its costs. <code>roundTrip</code> says: number and back again gives the same path. | | stateclip@1
+= 10soyjw2v | For a single padded block, IndexRange.lean proves 
+One padded block | The interval rule and its price. | | padclip@1
+= 1efiu773j | In DirectStep.lean, Direct.computed proves agreeme
+The shortcut | It gives the same result as the long way. | | padlab
+= 6u325h4t | The files PartitionDP.lean, PathCount.lean and Ord
+Partitions | The two counting rules, and the proof that they count the right words. | | dpclip@1
+= pkc7u22b | The inverse identities for the abstract predecesso
+The step back | The same for the predecessor. | | twotrees@2
+= 1560nkcs | Connecting the representations.
+From diagrams to words | Now the translation between diagrams and paths is checked. | | frobclip
+= 1r623pn1c | Run bash verify.sh in anc/codecs after the partiti
+Another command | It is used after the partition files. | | kernelclip@1
+= 1n7xrsv2g | The rank files identify a row and a column removed
+One pair at a time | Taking away a row and a column gives the next pair. | | frobclip
+= 2squ1c22 | The crank files use CrankCoords.lean and prove inv
+The crank | Here the two lists are used, and the way back is proved. | | pseudolab
+= 15pf60x54 | The two directions in FibrePaths.lean check that a
+Both directions | Every allowed word gives a diagram, and every diagram gives an allowed word. | | froblab
+= 1nno3hn1t | The lemmas fixedRank and fixedCrank test equality 
+Own mirror image | The test compares the diagram with its flipped version. | | oriented@1
+= dybha29 | Orientation.lean separates equality from the two p
+Equal, or which side? | It separates the three cases at the first difference. | | froblab
+= 1fz9u8425 | The cost functions in Conversion.lean charge by th
+What the translation costs | One pays for each entry that is read or written. | | machinelab
+= qvyyf81w | With N cells, reading and reconstructing the rank 
+Rank | The bound is quadratic in $N$. | | frobclip
+> N=9:\ 2+9\cdot53=479 | the value for size nine
+= 1u02fi73d | For the two crank multiplicity lists together the 
+Crank | Also quadratic, for both lists together. | | pseudolab
+> N=9:\ 2\,(2+9\cdot42)=760 | the value for size nine
+= 1s3ah0e1y | In Roots.lean, evaluation of all N+2 keys after th
+All keys at once | When the table is ready, the counts for all weights cost little. | | dpclip
+= 1f5nz2u1f | The file RootRoute.lean includes selection of the 
+The first pair | It decides the weight, so it is treated on its own. | | dpclip
+= ah09qq31 | For a given key the ordered path-to-index and inde
+Number and path | They undo each other, and the price is bounded. | | treelab
+= gijcso1h | The first pair adds at most C+m charges to the con
+A small extra | One more row of candidates. | | dpclip@1
+= 1jtt6u11q | The two keys at zero count fixed objects and repre
+Weight 0 again | Two keys: one for fixed objects, one for representatives of pairs. | | oriented@1
+= letdav3h | For a known quotient support bound [-R,R] , Quotie
+Find the quotient step by step | Each number of $B$ comes from two numbers of the histogram and one earlier number of $B$. | | packing@1
+> B_i=P_{i-h}-P_{i-h-1}+B_{i-p} | the rule
+= 16dkyzdr | This uses 2(2R+1)^2 histogram reads.
+Clumsy but safe | Every number is computed from the beginning again. The bound is still small. | | histlab
+> R=9:\ 2\cdot19^2=722 | reads of the histogram
+= ba8e4k1s | If 0\le P_j\le M , the absolute value of every com
+No explosion | Differences do not become larger than the number of steps times the largest entry. | | histlab
+= 1doys2q2d | Testing c_i\ge0 on [-R-1,R+1] and the central cond
+Where one may stop | Outside this range all numbers are zero. So the test needs only finitely many places. | | negative
+= 1w4eavwn | These are component bounds.
+These are only parts | The sum of all costs follows further down. | | costs@1
+= e8nhx03v | The file Blocks.lean verifies that scanning a list
+Block and position | From a number to its block and back. | | addressclip
+= gc0s1mx | There is a labelling difference at zero.
+A difference in the numbering | Two ways to number the copies in the middle are used. | | sigmaclip
+= 1ch3tro2c | The abstract construction reverses the remaining i
+The first way | The fixed copies first, and the others in reversed order. | | mirrordecks@1
+= 17ux76x1h | The adjacent pairing used in the implementation is
+The second way | The partners stand next to each other. Both are equally good. | | mirrordecks@1
+= 1mcfapo1z | If there are m copies, send s'+2j to s'+j and s'+2
+The translation | Numbers with an even distance go to the front, the others to the back. | | sigmaclip@1
+> s'=0,\ m=4:\ 0,1,2,3\to0,3,1,2 | an example with four copies
+= 6fj5jb2c | The declaration equivalent checks the intertwining
+Lean checked it | The mirror fits, and nothing is left out. | | sigmaclip@1
+= yjfx1d3b | The file Worked.lean checks the two central exampl
+Examples from the paper | Lean checked the two examples in the middle. The total way in Figure 7 is $32$. | | negative@2
+= 16vbh2f11 | A complete charge for the ordered evaluator.
+The whole price | Now all parts are added up. | | costs@1
+= 1qi0t3z2h | For ordinary rank and crank the Lean evaluator tak
+What the program takes | A partition, half of the clock and a direction. | | twotrees
+= 6dttyr14 | It returns a partition or signals a missing slot.
+What it returns | The next partition, or a sign that there is no place for it. | | twotrees@1
+= 1k4a2tw2a | \begin{aligned} E&=1+N(2N+2)+9N+10+2(2+N(4N+6))+2+
+Three partial sums | $E$: preparing and translating. $U$: the walks in the trees. $D_{\rm build}$: making the deck. | | costs@1
+> N=9:\ E=181+91+760+479=1511 | the four parts of $E$ for size nine
+= 12btqk5z | The charge for either direction is at most
+Forwards or backwards | The bound is the same for both. | | twotrees@2
+= 61t3yqp | N+1+2(S+NSC)+(N+2)C+D_{\rm build}+2U+4(2N+3)+3.
+The complete bound | The largest part is $2NSC$: the two tables. | | costs@1
+= en5p0q1l | Expanding gives a degree-eleven polynomial with le
+How it grows | $S$ has the degree $4$, $C$ the degree $6$, and there is one more $N$: together $11$. | | costs@1
+> 2\cdot N\cdot3N^4\cdot3N^6=18N^{11} | the largest terms multiplied
+= f7u6z420 | The declaration OPAC.Engine.polynomial checks the 
+Checked in Lean | The whole polynomial was multiplied out and compared. | | finder
+= 10987891t | The bound counts two table builds, one for the his
+Why the table is built twice | Once to count the weights, once to walk. One could save this, but the bound is simple. | | costs@2
+= 1wngtou2h | Each of the 2N+3 centres uses at most three coeffi
+The price of the deck | $2N+3$ middles, three numbers each, and for each number a few looks at the histogram. | | histlab
+= h1g04v19 | The charge allows two scans of the histogram per p
+Each look twice | The program reads the list twice for one look. | | machinelab
+= rfi4ww13 | The two block scans use at most 2(2N+3) blocks eac
+Two more readings | The list of blocks is read twice. | | addressclip
+= 13wuhna2t | The term E allows both encoding costs and the spli
+What belongs to $E$ | Writing the diagram as pairs, and cutting rows and columns for this. | | frobclip
+= y2vc5e3d | The units here are the table operations above, lis
+What one unit is | One entry of a table, one entry of a list, or a small fixed group of calculations. | | machinelab
+= d2rlme1k | These are mathematical charges, with no conversion
+No seconds | A unit is not a time. | | costs@2
+= 1zcl6x12 | Bit operations are counted separately below.
+Digits come later | Long numbers cost more. This is counted separately. | | digitsclip
+= 1108m9d2y | In anc/engine, endToEnd proves this bound even on 
+The bound always holds | Even if the program finds no place. And whatever it returns is a partition of the right size. | | costs@1
+= 1sivvtw1m | A stronger statement in anc/alignment/Runtime.lean
+A stronger theorem | Under the right conditions the program always finds a place. | | twotrees@1
+= 22mjn34k | Suppose h>0 , the histogram P computed from the ac
+The conditions | The histogram is divisible, the quotient is short enough, and the test of Part III is passed. | | histlab
+= ngo9ap2g | Then for either direction OPAC.Engine.runtime prod
+Then it works | A partition of size $N$ is returned, within the price. | | costs@1
+= 1nvl9dn27 | Its statistic advances by one modulo p in the forw
+And it is the right one | The weight goes one hour on, or one hour back. | | laws
+= 605elv41 | The proof of advance reads the difference from the
+How this is proved | One reads the weight from the first pair and looks at the two unusual steps in circles with gaps. | | ringcost@3
+= 1qi55xlz | Here is how the hypotheses enter the proof.
+Where the conditions are used | The next sentences go through the proof. | | histlab
+= 1wmkcvf1l | The recurrence recovers the two multiplicities c_i
+The numbers of circles | For each middle: $c_i$ perfect ones and $d_i$ with gaps. | | histlab
+= 1mw7uhb3d | At zero, rowsProper uses the parity of B_0 and the
+In the middle | There must be room for the fixed ones, and the rest must form pairs. | | mirrordecks@1
+= 23rmaz1h | Away from zero the reflected blocks have equal mul
+Elsewhere | At $i$ and $-i$ there are equally many circles. | | slotsnine@2
+= 6i4ish3i | To count all slots at weight w , correctTotals wri
+Count the slots of one weight | A set with gaps is the sum of two runs minus one run. So one only has to count runs. | | negative@1
+> E(0)=L_{-1}+L_1-L_0 | the rule at the middle 0
+= g0szbqw | Summing over centres gives exactly P_w .
+The numbers fit | The slots of weight $w$ are as many as the objects of weight $w$. | | packing
+= vob4sk20 | At zero, zeroSplit separates the fixed slots and t
+Weight 0 in detail | Fixed slots and the two sides of the free slots are counted one by one. | | oriented@1
+= ylbuzwt | Thus the input index lies in a block.
+So every number has a place | The number of the diagram is smaller than the number of slots. | | padclip
+= icxyq524 | The proof of safeMove checks the output index afte
+After the turn | The new place may belong to the other side of the mirror. Then the new number must still be in range. | | oriented
+= 9onp091d | The output path decodes to a partition of the requ
+A real diagram comes out | It has the right size. | | froblab
+= 14t1h8ds | From a diagram to an optimal orbit.
+All together | From a diagram to a best circle. | | slotsnine
+= nbx7cn2g | For rank on N=5k+4,7k+5 with k\ge0 , and for crank
+Which sizes | The rank at $5k+4$ and $7k+5$. The crank at these sizes and at $11k+6$, from $k=1$ on. | | ranklab
+= tdca8143 | The declarations rankEndToEnd and crankEndToEnd in
+The two directions | They undo each other, and both stay within the price. | | twotrees@2
+= 1k1kmms3i | The forward map has exact period p , advances the 
+All properties | $p$ members in every circle, one hour at a time, reversed by the mirror, and all three costs as small as possible. | | defects@3
+= tvc6z71m | These two declarations exclude the initial crank s
+Two exceptions | The first sizes of the crank are treated below. | | smallest
+= 1uqh17a15 | The charge applies to the ordered Lean evaluator.
+Which program is meant | The one written in Lean, with the ordered numbering. | | sigmaclip
+= 7ijdbz3e | The path bijection identifies the entries of the p
+Why the conditions are true | The numbers in the table are really the numbers of partitions. | | dpclip
+= ahbhnu2d | Thus the partition coefficient identities and capa
+Results from Part IV | There it was shown that the rank and the crank pass the test. | | ranklab
+= 1yiylcc1r | For the stronger conclusion, index each diagram by
+Block, copy, position | Every diagram gets such an address. | | addressclip
+= 17bfg7w2m | Encoding and decoding are inverse, including at we
+Address and diagram | They undo each other. For weight $0$ one must also remember the side. | | addressclip
+= 10a0jeu1i | Rotation preserves the block and copy and adds one
+One step in the address | Only the position changes. | | addressclip@1
+= 15eiqod2s | Reflection negates the position and exchanges the 
+The mirror in the address | The position changes its sign, and the circle is exchanged with its partner. So the direction is reversed. | | addressclip@1
+= u6sd1510 | The residue distinguishes all p positions.
+All members are different | They have different remainders. So the circle has exactly $p$ members. | | addressclip@1
+= 1y9bilx21 | These are the coordinate and permutation checks in
+Where it stands | In several files, from the coordinates to the laws. | | finder
+= 328aetq | Each block has spread at most p+1 .
+The width | At most $p+1$. | | ringcost@2
+= 7276xqq | The only signed jumps are 1-p,1,p+1 .
+Three kinds of steps | One down by $p-1$, one up by $1$ and one up by $p+1$. | | jumptypes
+= 1qihnyn2t | If L and U count the first and last types, summing
+Up and down | All steps of a circle add up to zero. This gives one equation for all circles together. | | jumptypes@1
+> 5\,(9-3)=30 | size nine: $L=9$, $U=3$
+= 8almqr12 | Consequently total variation equals 2(p-1)(|X|/p+U
+The total way | It depends only on $U$, the number of long jumps. | | jumptypes@2
+> 2\cdot4\cdot(6+3)=72 | size nine
+= 1y89t1v2r | A jump of p+1 can occur only at the bottom of an e
+One long jump for each circle with gaps | It starts at the lowest member. So $U$ is at most the number of these circles. | | ringcost@3
+= dwngr62s | For the coefficient witness with ordinary and exce
+Count the circles by their middles | $C_i$ perfect ones and $T_i$ with gaps. | | negative@1
+> B_0=C_0+T_{-1}-T_0+T_1 | the equation at the middle 0
+= 1449si6m | Hence -B_i\le T_i and (s-B_0)/2\le T_0 .
+So $T$ cannot be small | All other terms are at least $0$. | | negative@2
+= 1ol7wdbw | Thus d_i\le T_i , even at zero, and U\le\sum_i T_i
+The best number is reached | $d_i$ is the smallest possible number, so it is at most $T_i$. | | histlab
+= 1qr6ura10 | The variation lower bound forces equality.
+Equality | The way cannot be shorter than the lower bound. So all inequalities are equalities. | | jumptypes@2
+= 793ckf2z | The exceptional-orbit lower bound under the spread
+Also the number of circles with gaps | It is as small as possible. | | tailclip@2
+= rfgn7yv | See Price, BoundExec and OptimalExec.
+The files | Three files contain this last part. | | finder
+= ubczwjk | The initial crank sizes.
+The small crank sizes | For $k=0$ there are only $5$, $7$ or $11$ partitions. | | smallest
+= 1ympn9c24 | At k=0 the spread is 8 , 10 or 12 , so the cap p+1
+Too wide | The one circle has spread $8$, $10$ or $12$. For five and seven hours this is more than $p+1$. | | smallest
+= 57fi8v3b | The declaration undispatched in alignment/InitialC
+The program says no | For example, it finds no place for $(4)$. | | smallest
++ This is not a mistake. The general method simply does not apply there.
+= uzan7l1g | At p=11 it already returns the correct cycle in bo
+Eleven hours | Here the spread $12$ is allowed, and the program works. | | smallest
+= g7o2061b | We therefore define dispatch in alignment/Initial.
+A small addition | <code>dispatch</code> first looks whether it has one of these cases. | | smallest
+= 1cpb6zj25 | For crank with (p,N)=(5,4),(7,5),(11,6) it reads t
+Three stored circles | For these sizes the neighbour is read from a list. | | smallest
+= 1gr8dwrv | For all other inputs it calls execute.
+Otherwise | The general program is used. | | twotrees@1
+= 19bxmav1y | The kernel checks the three stored cycles against 
+Checked completely | The three circles contain all partitions of these sizes. | | smallest
+= 1bdg83i1v | The declarations initialFive, initialSeven and ini
+Three theorems | One for each clock. | | | -
++ Each speaks about a single circle, so it can be checked by going through all members.
+= js2x2j5o | Each proves that both directions of dispatch give 
+What they prove | Both directions, the length, the law, the mirror, and the three costs from the table. | | smallest
+= 5kiag1f | They also prove that every admissible action equal
+No choice | For these sizes there is only one map with the three laws. | | smallest
+= 1ait2zm2h | The declaration crankDispatched combines these cas
+Both cases together | One theorem for all $k\ge0$. | | ranklab
+= q6o4qw1i | For all k\ge0 , rankBest and crankBest state the c
+The final result | For the rank and for the crank, for all sizes. | | ranklab
+= 1do39eq4h | One action, computed in both directions by dispatc
+One map with all minima | It has the smallest spread, the smallest largest jump and the smallest total way at the same time. | | defects@3
+= 13mrxzc1o | The dispatched evaluator is charged at most N+8 mo
+The price of the addition | At most $N+8$ more. | | costs@1
+= ryeec01q | This covers one further pass to sum the input and 
+What it pays for | Adding up the parts once and a few tests. | | machinelab
+= 1q8yofs32 | In the table branch the comparisons, the output an
+Reading from the list | It is cheaper than the general method. | | smallest
+= qkm99j29 | The total is a polynomial of degree eleven with le
+Nothing changes for large sizes | The leading term is still $18N^{11}$. | | growthlab
+= 1ej6gtt1m | The unit charges treat numbers of growing length a
+A fairer count | So far a number with a thousand digits counted like a number with one. That is not realistic. | | digitsclip
+= 1rnpe91o | To remove this convention, let |x| be the number o
+The length of a number | $|x|$ counts binary digits. | | digitsclip
+> |5|=|101_2|=3,\qquad|8|=|1000_2|=4 | two examples
+= 14es05a39 | Charge |x| for reading, copying or testing x , cha
+The new prices | Reading costs the length, adding costs both lengths, multiplying costs the product of the lengths. | | digitsclip
+> |x|=12,\ |y|=7:\ 19\ \text{and}\ 84 | adding and multiplying in the film
+= dkh44l26 | With schoolbook arithmetic one unit stands for a b
+As in school | This is how much work the methods from school need. | | digitsclip
+= 1b08uf45o | The functions in BitTable to BitTotal follow the r
+Counted at the real numbers | Each operation is charged with the numbers that really occur. | | digitsclip
+= 1gf3rc5r | The operand sizes are as follows.
+How long are the numbers? | The next sentences find a bound for each kind. | | digitsclip@1
+= 172a4m3s | Every table entry is at most 2^{(2N+1)N} .
+Entries of the table | At most $2^{(2N+1)N}$, as seen in Section 19. | | digitsclip@1
+> N=10:\ (2\cdot10+1)\cdot10=210 | about 210 binary digits
+= 14i9x7q1q | Hence a root count and each partial sum of a row a
+Sums of a row | At most $(N+1)^2$ entries are added. | | dpclip@1
+= buq9p53f | The computed coefficients of B are at most 6(N+1)^
+Numbers for the deck | A few more additions make them a little larger. | | histlab
+= 1r4cpfcs | All these numbers have O(N^2) digits.
+Not longer than $N^2$ | $O(N^2)$ means: at most a fixed multiple of $N^2$. | | digitsclip@1
+= 9u9cfk2l | States, parts and path symbols have O(\log N) digi
+Short numbers | Sizes and parts are at most $N$. They have only about $\log N$ digits. | | digitsclip
+> N=1000:\ |N|=10 | ten binary digits are enough
+= 17ooso5j | Put L=|h| and \omega=(2N+L+16)^2 .
+A common limit | $\omega$ is larger than the price of any single operation, up to a fixed factor. | | digitsclip@1
+> N=10,\ L=2:\ \omega=38^2=1444 | an example
+= dsoztj1k | Every scalar operation then costs at most a fixed 
+One price for all | So one may multiply the number of operations by $\omega$. | | digitsclip@1
+= ikzfk7m | Two table builds dominate.
+The largest part | As before: building the table twice. | | costs@1
+= dcati5z | They scan O(N\cdot N^4\cdot N^2\cdot N^4) entries.
+Four factors | $N$ rows, $N^4$ states, $N^2$ candidates, and $N^4$ entries to read for each look-up. | | dpclip@1
+> 1+4+2+4=11 | the exponents added
+= 12gi4y43e | The declaration OPAC.Bits.dispatchLe proves that f
+The bound for bits | Proved in Lean for every partition and both directions. | | digitsclip@1
+= eaffjgc | 36(N+1)^{11}(2N+L+16)^2 .
+The formula | The first factor counts the operations, the second is $\omega$. | | digitsclip@1
+= 79o8z819 | For fixed h this is a polynomial of degree thirtee
+Degree thirteen | $11$ from the first factor and $2$ from the second. | | growthlab
+= 1cbhz36t | The bound is not claimed to be sharp.
+Not the best bound | A better program or a better estimate would give less. | | costs@2
+= 1afi3qa1b | It concerns the stated bit costs of the Lean defin
+What it speaks about | The definitions in Lean. | | costs@2
+= 5qkrl61v | Allocation, pointer moves and the running time of 
+What is left out | Memory, and the time of a real machine. | | costs@2
+= 1k2i47py | Other numberings and the Python program.
+Other numberings | The Python program numbers the objects differently. Is it still right? | | sigmaclip
+= 1oj5my318 | The program optimal.py is a separate implementatio
+A second program | <code>optimal.py</code> was written separately. | | sigmaclip
+= bvcbg318 | It differs from the ordered evaluator in two choic
+Two differences | They are explained in the next two sentences. | | sigmaclip
+= 1l2hd5i1b | By default it numbers the paths of a key by a roun
+First difference | The Python program joins two trees by rounding. | | roundclip
+= 1ic0qf82g | It also lists all interval blocks of a key before 
+Second difference | It puts all perfect circles before those with gaps. | | addressclip
+= 1cltfzyy | Neither choice affects the conclusions.
+No harm | All results stay true. | | sigmaclip@2
+= 8w2nva2v | To see this, let c be any bijective numbering of t
+The reason | Take any numbering of the paths and any order of the blocks. | | sigmaclip@1
+= 1npon0b38 | Write G for the map that reads a diagram’s number,
+Two maps | $G$ uses the new numbers, $F$ the old ones. | | sigmaclip@1
+= 1okotlx3a | Let \Sigma send a diagram to the one whose ordered
+The translation | $\Sigma$ sends each diagram to the one that has the same place in the other system. | | sigmaclip@1
+= 1mpqyuh2t | The key and orientation are unchanged, so \Sigma p
+Rename, move, rename back | $\Sigma$ keeps the weight and fits together with the mirror. | | sigmaclip@1
+> G=\Sigma^{-1}F\Sigma\ \Rightarrow\ G^p=\Sigma^{-1}F^p\Sigma=\mathrm{id} | for example, the length stays the same
+= 90781k35 | Period, residue law, reversal, spread, largest jum
+Everything stays | The circles of $G$ are renamed circles of $F$, with the same weights. | | sigmaclip@2
+= h7dde01j | The file Codings.lean proves this in evaluated and
+In Lean | The file is called <code>Codings.lean</code>. | | finder
+= ozhanp38 | For the rounding rule take the binary prefix tree 
+The rounding rule | Both sides are cut into halves again and again. | | roundclip
+= 1u5u96917 | Give the pair of roots the common size as joint co
+At the top | All pairs together: the common size. | | roundclip
+= liax5j35 | When a node pair has joint count m , and r_b,c_j a
+At the next level | A fair share would be $\frac{r_bc_j}m$. But we need whole numbers. | | roundclip@1
+= 1vd1k481x | \left\lfloor\frac{r_bc_j}m\right\rfloor\ (b=j),\qq
+Round down or up | Down on the diagonal, up beside it. | | roundclip@1
+> r=4,\ c=3,\ m=7:\ \lfloor\tfrac{12}7\rfloor=1,\quad\lceil\tfrac{4\cdot4}7\rceil=3 | the first row in the film
+= 14oluxoa | or zero if m=0 .
+The empty case | Nothing to share. | | treejoin
+= 1gff8ba1v | Rows and columns still add up, since \lfloor x\rfl
+Rows and columns stay right | One number is rounded down and its neighbour up. So their sum does not change. | | roundclip@1
+> 1+3=4,\qquad1+2=3 | row and column in the film
+= x100mv13 | At the leaves this leaves a permutation matrix.
+At the bottom | Each group is one word. So each row and column has one $1$. | | roundclip@2
+= rab0vo2h | Descending the second tree along the nonzero count
+Follow the ones | On the way down go where the number is not zero. Exchange the trees for the way back. | | treejoin
+= efra5fq | This is paired in Rounding.lean.
+In Lean | The file is <code>Rounding.lean</code>. | | finder
+= cc1qq310 | It uses two-way rounding [26] on a pair of trees.
+A known idea | Such rounding is known from tables. Here it is used for two trees. | | roundclip
+= 1u4jxqm5b | In Variants.lean the four combinations are defined
+Four programs | Two numberings times two orders. All four are proved to be best. | | sigmaclip@2
+= ocye8x2f | The definitions transcribe the Python functions by
+Written over by hand | The theorem speaks about the Lean version, not about the Python file. | | kernelclip@2
+= 14pthqs34 | As a test of the transcription, both programs were
+So both were compared | On all partitions of certain sizes, in both directions. | | sorts@2
+= sjxhtn16 | For rank these are 4\le N\le24 at p=5 and 5\le N\l
+Sizes for the rank | Those with $N=5k+4$ or $7k+5$ in these ranges. | | sorts@2
+= vons31f | For crank they are 9\le N\le24 , 12\le N\le26 and 
+Sizes for the crank | From $k=1$ on. | | sorts@2
+= a83a4x1n | For each of the four combinations all 28,986 direc
+They always agree | $28{,}986$ results for each of the four versions. | | sorts@2
+= 1m7j5831j | The option centre_order of optimal.py selects the 
+A switch | With this option the Python program uses the order of Lean. | | addressclip
+= 1cxb5ma3r | With it and rounded=False the program follows the 
+Then both are the same method | A list version of the Lean program is proved to be equal to it. | | sigmaclip
+= keftz635 | The declaration OPAC.Words.binaryWords in BinaryWo
+Words with three ones | The theorem of Section 12 for real triples of places. | | fourwords
+= 2qu8mp11 | It supplies both inputs to WordProfile.lean.
+Two numbers | How many triples have each sum, and how many are their own mirror image. | | spinwords
+= cj4avt1f | For clarity, the kernel proof uses an independent 
+Another way to count | Lean uses a rule that goes from $n$ to $n+1$ places. | | tripleclip
+= z45n9my | Let H_n(t) count triples of sum t in 0,\ldots,n-1 
+A name | $H_n(t)$: triples from $0$ to $n-1$ with sum $t$. | | triplelab
+= p5knpe1p | Removing the initial position or subtracting one f
+Two cases | The place $0$ is used or not. If not, lower all three by one. | | tripleclip@1
+= 7wpn7uy | H_{n+1}(t)=H_n(t-3)+ \max\{0,\lfloor(t-1)/2\rfloor
+The rule | First part: place $0$ is empty. Second part: place $0$ is used. | | tripleclip@1
+> n=7,\ t=10:\ H_8(10)=H_7(7)+2=4+2=6 | the example of the activity
+= wkxflis | Indeed the added triples are (0,b,t-b) .
+Triples with a zero | Only $b$ can be chosen, the third number is then fixed. | | triplelab
+= 10wacbc33 | For 2t\le3(n-1) the first difference H_n(t)-H_n(t-
+Compare neighbours | Subtract the number for $t-1$ from the number for $t$. What remains is a simple count. | | triplelab
+= 1bf498m21 | Taking the first difference of the proposed convol
+The formula fits | The same difference of the proposed formula has only two terms left. | | telescope
+= ugqhr91x | The two expressions agree by residue classes, and 
+Both agree | For each remainder of $t$. The other half follows from the mirror. | | tripleclip@1
+= 21rf3310 | The fixed triples are enumerated directly.
+The fixed triples | They have the form $-b,0,b$. So they can be listed at once. | | fourwords
+= d0czo2k | WordSize.lean proves the cardinality and converts 
+The size | It proves how many triples there are and turns the cost into the polynomial of the theorem. | | spinwords
+= 95z8hi27 | The script triples.py checks every three-element s
+One more test | A script tried every triple for $21$ lengths. | | sorts@2
+= 1u8of98k | Further formal results.
+More results in Lean | The rest of this section is a list. | | finder
+= 1t229im2j | The earlier development in anc/partition uses star
+Start or middle | A run can be named by its first number or by its middle. The files use both. | | packing@2
+= 142ilq4y | For a step b the conversion is j\mapsto j+bh .
+How to translate | From the start go half the length of the run. | | packing@2
+> b=1,\ h=2:\ j=-7\to-5 | the run from $-7$ to $-3$ has the middle $-5$
+= ck90fh14 | CountFormula.lean counts actual permutations.
+Real permutations | The formula for the number of best maps counts maps, not only types. | | histlab
+= mgss492t | RankConclusion.lean proves the modified-rank bound
+Rank | Modified rank and the best values for both statistics. | | rankbars
+= 1nd8apl1j | VariationProgression.lean treats the exceptional c
+Crank | The circles with gaps are treated here. | | widecircle
+= 1pw8sgw2j | In rankSharp and crankSharp the lower bounds for u
+Which maps are compared | All maps that the mirror reverses. | | laws
+= 3kmdzq15 | For the crank this is the full scope of Theorem 15
+For the crank this is everything | Theorem 15.3 speaks only about such maps. | | finder
+= bt66s3c | The first assertion of Theorem 14.1 also covers ra
+For the rank there is more | One lower bound holds even without the mirror. This part is proved in the text only. | | sorts
+= rp6j1u1f | The proofs include the rank and crank comparisons 
+The comparisons | Lean also contains the estimates between numbers of partitions. | | dysonstep
+= 1ipz661u | For rank a partial-fraction calculation starts an 
+For the rank | It starts with fractions and goes on by the size of the Durfee square. | | durfeeclip
+= pztxdj1i | For crank the comparison starts at m=2 , the least
+For the crank | The comparison begins at $m=2$. | | crankclip
+= p25w9l3x | For the five-core crank, CoreAllPowers.lean establ
+The five-core crank | Three files: when the numbers are positive, the maps, and size $34$. | | corethirtyfour
+= 1fcco3q1k | These conclusions take no external positivity theo
+Nothing borrowed | Xiong’s theorem is not assumed. The needed part is proved. | | sorts
+= 2wjdbl1e | The mixed products are signed matches in MixedProd
+Appendix C | The new expansions as signed matches. | | mixedclip
+= 1pfhiz51u | The formal product proof can splice directly in th
+A small shortcut | The products are matched directly with beads. | | beads
+= 1cwav8m1d | The dissections in MixedResidue.lean hold at every
+Appendices D and E | The dissections hold for each power of $q$. | | shelves
+= 1gitj6r28 | They use integer vectors modulo the constant vecto
+No complex numbers | A sum of roots is stored as a list of $p$ whole numbers. Two lists are the same if they differ by a constant. | | closelab
+> (1,1,1,1,1,1,1)\sim(0,0,0,0,0,0,0) | the seven arrows close
+= 1mvfmag1y | The file MixedRoot.lean gives the corresponding sp
+With real roots | A second file puts in the roots of unity. | | closeup
+= blzduo1f | The Python comparisons through q^{700} are indepen
+Python again | A test up to $q^{700}$. | | sorts@2
+= 1bvvfdt27 | Run verifyUniversal.sh, replay.sh and verifyExtras
+Three commands | They repeat the checks. | | kernelclip@1
+= 1u89uto14 | The smaller displays also have Lean statements.
+Small formulas too | Even the short lines in the text have proofs. | | finder
+= 19t8tmk5c | In anc/optimal, fromCounts is the second proof of 
+Some names | Each belongs to one small statement of Parts III and V and of Appendix G. | | finder
+= 1qhairu1k | The drop identity (11.2) is fallsQuotient and the 
+Two formulas of Section 11 | The rule with the drops, and the test at the start. | | dropsclip
+= 13qgoov49 | In RankTables.lean the kernel checks the table for
+Tables and one trick | The table of Section 13, Figure 10, and the step where everything but the ends cancels. | | telescope
+= 1u1ip052h | See the build notes in anc/README.md for the scope
+Which records are new | A file in the archive says what was built again and what comes from earlier checks. | | finder
+= arq8tgw | block 21 Discussion and open problems
+Section 21: looking back and forward | What the three maps have in common, and what nobody knows yet. | | threegoals
+= 1a7pntm1v | At size nine the signed and boundary maps already 
+Two maps, two answers | $f$ sends $(7,2)$ to $(8,1)$, and $g$ sends it to $(2^3,1^3)$. | | tworoutes@2
+= 1wvg9lhz | Both satisfy the rank and reflection laws.
+Both are right | They obey the same three laws. | | tworoutes@2
+= k6c3ja26 | The minimum-variation deck in Figure 10 answers a 
+A third map | The best circles of Figure 10 use the same $30$ diagrams once more. | | slotsnine
+= 1v67tyf1f | Its three exceptional orbits are forced under the 
+Three gaps are necessary | If the spread may be at most $6$, there must be three circles with gaps. | | slotsnine@1
+= 1ww9dm12w | Thus producing a successor, evaluating it economic
+Three different tasks | To have a map, to compute it quickly, and to keep the steps small. | | threegoals
+= 161wlv2w | Can a rule on Ferrers diagrams advance the rank wi
+First question: a rule by hand? | A rule that looks at the diagram and moves squares, always in the same way. | | openq
+= mnc6wt26 | The obstruction in Section 8 specifies a restricti
+What we know already | A small window at the corner is not enough. Any new idea must get around this. | | nopatch
+= a3cry629 | A small change in integer rank alone gives no boun
+A warning | The rank may change by only $1$ while many squares move. So a small step on the clock can be a large change of the diagram. | | twoorbits
+= 1syvv0ei | Beyond the spread cap.
+Second question: wider circles | The theorem of Part III stops at the spread $p+1$. | | openq@1
+= 1padqhw1s | When the test in Theorem 10.1 fails, the lower bou
+One bound is left | The total way is at least $2(p-1)(\frac{|X|}p+D)$, also when the test fails. | | halfway
+= vd9iaj1x | What additional orbit types are needed to compute 
+What is needed? | Nobody knows yet which wider circles one should use. | | openq@1
+= 1igmff2u | The two-one words in Appendix G show why quotient 
+It is not only the quotient | Words with two ones have a good quotient. Still the mirror forces a wide circle. | | twoonesclip
+= 6yyw2gn | Restrictions on the arrows.
+Third question: allowed neighbours | So far any two diagrams could be neighbours. | | openq@2
+= 1bngf4q1f | A cycle inventory specifies the integer values to 
+What the inventory says | It says which weights occur in a circle, but not which diagrams. | | addressclip
+= 1j0qj6o2c | A restriction on which two objects may be neighbou
+A restriction | If only certain neighbours are allowed, one must choose the diagrams so that all fit together. | | openq@2
+= 3kwl252t | The size-nine obstruction in Section 13.3 and the 
+Two examples in this paper | At size nine for the wires, and at size $34$ for the quotients. | | corethirtyfour
+= 1k5k67i2y | A useful algorithmic question is whether a restric
+A question about programs | Even if such a map exists, can one find a single neighbour quickly? | | openq@2
+= bnaky910 | Authorship and computational assistance.
+Who did what | The paper says openly which programs helped. | | | -
+= g90o2f3x | Simon Watts directed the research and used ChatGPT
+The author | Simon Watts led the research. He used ChatGPT and Codex for many parts of the work. | | | -
++ Many journals now ask authors to state this. It helps readers to judge the work.
+= s34o272 | Claude commented on earlier work and assisted with
+The part of Claude | The sentence lists the tasks in detail. | | | -
++ This library was also built with the help of Claude.
+= 1n4lg0p25 | The signed and optimization developments were prep
+Two developments | Parts II and III were first written separately and then joined. | | roadmap
+= 1ht7w121h | Formal verification applies only to the indicated 
+A limit | “Checked in Lean” is true only for the statements that are named. | | kernelclip@2
+= 8d92dk2j | The paper, its source and the accompanying archive
+Everything is public | Text, programs and proofs are in one place. | | | -
+= syfu5i1l | The text is available under CC BY 4.0 and the code
+Free to use | You may copy and change the text if you name the author. The programs may be used freely. | | | -
+= b8j2riu | This preprint has not been refereed.
+Not yet refereed | No independent expert has checked it for a journal so far. The Lean check does not replace this. | | kernelclip@2
+= aqc5vn15 | block A Signed-set conventions and path reversal
+Appendix A: the walks once more | A short summary of the rules for a program that follows a signed walk. | | cards
+= zmtesdx | The path convention is fixed by Lemma 3.1.
+The rule | It is the splicing lemma from Section 3. | | pairwalk
+= rpor5e1v | For an implementation, retain the summand and ever
+Keep every label | A vertex is more than its partition. One must also remember from which summand it comes and the number of its copy. | | copies
+= 1eppnk412 | A change of sign does not change those indices.
+Only the sign changes | When the sign turns, all labels stay the same. | | cards
+= bhfjlu1b | Starting at a retained vertex, apply the full matc
+Start | Begin at an object that will stay. First use the rule for the whole set. | | pairwalk
+= wcsa82o | If the image is retained, stop.
+Stop | Is the new object one that stays? Then it is the partner. | | pairwalk
+= i2y3k518 | Otherwise apply the complementary match and repeat
+Otherwise go on | Use the rule for the extra objects, and then the first rule again. | | pairwalk@1
+= imnrvr1w | In this description the full match is used once mo
+Count the steps | The first and the last step use the first rule. So it is used once more than the other. | | telescope
+> f,g,f,g,f:\ 3=2+1 | an example with five steps
+= gw43u81x | Reading the traversed edges backwards therefore st
+Backwards | Read the way from the end. It begins with the same rule again. | | pairwalk@2
+= 1o9z61a2j | This is the reason the inverse needs neither a sto
+So the inverse is free | The same program finds the way back. It needs no list of earlier steps and no arrow that shows the direction. | | wirewalk
+= 19e72dv1p | In the labelled calculation a sign is represented 
+Sign as 0 or 1 | Even means plus and odd means minus. | | cards
+= 1cmku2120 | The projection to a partition discards auxiliary d
+Forget the labels only at the end | On the way they are needed. At the end only the partition counts. | | labels@3
+= 12vyxph28 | During cancellation two vertices with the same par
+Same partition, other port | During the walk these are two different objects. If one mixed them up, the walk would go wrong. | | labels@1
+= ezguwg19 | See Sections 5 and 6 for the two uses of this conv
+Where it is used | In Section 5 for the labelled maps and in Section 6 for removing the ports. | | rounds6
+= 9td36718 | block B Coefficient input for the signed expansion
+Appendix B: what the next appendices need | A list of the results that will be used again. | | roadmap
+= mvmjs31v | Appendices C–E use the same T,\sigma , coefficient
+The same letters | $T$, $\sigma$, the coefficient sets and the tags mean the same as in Section 4. | | groups
+= c6oflf1w | The partition component is given by (4.1) and the 
+Two components | One comes from the partitions, the other from points in the plane. | | interval
+= 1g3wam014 | The coefficient matching theorem is Theorem 4.6.
+The main tool | The matching theorem for the three families. | | wedge
+= 18ayok51b | For the definite lattice correspondence we use Lem
+A second tool | Triples and points in the cone. | | bridge
+= 74v8xr23 | We use the coefficient matching theorem of Theorem
+A match for each coefficient | For each power $i$ and each energy $N$ everything cancels. | | cards
+= xflor311 | Its construction uses neighbouring powers.
+How it was built | The power $i$ was compared with the powers beside it. | | slideout
+= 1l9swdv35 | In the mixed-base calculation the intermediate ver
+What changes in Appendix C | One group of vertices now contains all partitions, without a condition on the rank. | | mixedclip
+= 21zox51a | Pair them first with equal partitions of rank at m
+First pairs | Join a partition with the same partition on the other side, if its rank is small enough. | | interval
+= 1gitsg3z | For the remaining pairs remove the first column of
+Then column out, row in | Take away the first column and put a new first row on top. This is Dyson’s move. | | colrowclip
+> \ell(\lambda)+c-1 | the length of the new row
+= 10dkbsa1x | This changes the size by c-1 and leaves the two bo
+What it costs | The size changes by $c-1$. Only two empty partitions have no partner. | | dyson
+= 5ghv3t15 | See Section 4 for the inverse and boundary checks.
+The checks | They were made in Section 4. | | colrowclip
+= 177uftu2t | For passage to generating functions the scalar cal
+Before the remainder | First all powers of $z$ are kept. Only later are they sorted by their remainder modulo $p$. | | grouptrick
+= g4l1qy11 | The mixed-base proof uses the actual matches.
+Appendix C uses the pairs | There we need to know who belongs to whom. | | slidelattice
+= 1wxo94z14 | The dissections only require their signed sums.
+Appendices D and E use sums | There it is enough that the totals agree. | | shelves
+= 14p52z713 | block C Two mixed-base Hecke–Rogers expansions
+Appendix C: two new expansions | The paper uses its method for two more formulas from the literature. They come from a question of Garvan. | | mixedlab
+= z9jr1j2i | Garvan asks for combinatorial proofs of the four e
+Garvan’s question | He asked for proofs that show pairs of objects. There are four formulas. | | cards
+= k3ad2411 | Theorem 4.6 treats the products in (2.18) and (2.2
+Two are done | Theorem 4.6 already covers them. | | wedge
+= 16mbvqtw | We now treat the products in (2.19) and (2.21).
+Two are left | They are the topic of this appendix. | | mixedclip
+= 169w59l33 | In each case the translation decreases the power b
+Why it is shorter here | Each move lowers the power by exactly one. So only two old ideas are needed. | | slidelattice
+= 4rhzy4k | For k=1,2 , set d=3-k and write
+Two cases | $k=1$ goes with $d=2$, and $k=2$ with $d=1$. | | mixedclip
+= yyga3f1c | G_k(z,q)=\mathcal R(z,q^d)\,\frac{1-z^k}{1-z} \pro
+The function | The rank series, with steps of size $d$, times a product with steps of size $k$. | | mixedclip
+> k=1:\ \mathcal R(z,q^2)\prod_{j\ge1}(1-q^j)(1-zq^j)(1-z^{-1}q^j) | written out for $k=1$
+= ibzxbz2z | The following identities admit coefficientwise sig
+The claim | Both formulas can be proved by pairs with opposite signs, for each power of $z$ and $q$. A “bilateral” sum runs from $-\infty$ to $\infty$. | | mixedlab
+= xamb4g2z | \begin{align} G_1(z,q) &=\sum_{b\ge0}\sum_{i=-b}^b
+Formulas (C.1) and (C.2) | On the left: all partitions. On the right: only a few points $(b,i)$. The activity computes both sides from the definitions. | | mixedlab
++ We also checked both formulas by computer for all powers up to $q^{24}$.
+= o4ul7a1t | To compare (C.2) with (2.21) in Garvan’s preprint 
+Compare with the older form | Garvan wrote the second formula a little differently. Join the terms at $-m$ and $m+1$. | | slidelattice
+> T(-m)=T(m+1)=\tfrac{m(m+1)}2 | that is why these two belong together
+= 1sqphs9i | U_j=\sum_{m=0}^j (z^{-m}+z^{m+1})q^{-m(m+1)/2}.
+A name for the partial sum | It runs from $0$ to $j$. | | | -
++ For $j=0$ it is $U_0=1+z$.
+> U_1=1+z+(z^{-1}+z^2)q^{-1} | the next one
+= 1hkz6ldj | The right side becomes
+The two halves | The factor $1+q^{2b+1}$ has two terms. They give the two sums. | | mixedlab
+= 1hpagr219 | \sum_{n\ge0}\sigma(n)q^{3n^2+2n}U_{2n} -\sum_{n\ge
+The older form | Now one can compare term by term. | | | -
++ In the second sum the index was moved by one: $n=b+1$.
+> 3b^2+2b+(2b+1)=3(b+1)^2-2(b+1) | the energy of the second half
+= 1oeecrt1t | In particular the second upper limit is 2n-2 , sin
+Look at the upper limit | It is $2n-2$ and not $2n$. | | | -
++ The reason is again $n=b+1$: then $2b=2n-2$.
+= 423euy16 | This agrees with the second upper limit in (2.21) 
+It agrees | Garvan’s formula has the same limit. | | | -
++ Such small checks are worth the effort. A wrong limit would make the formula false.
+= 1t3qaya1b | As a check, extending it to 2n would introduce z^{
+What would go wrong | With the limit $2n$ there would be a term with a negative power of $q$. The left side has no such term. | | | -
+> n=1,\ m=2:\ q^{3-2}\cdot q^{-3}=q^{-2} | the term that must not exist
+= 1vvqz35r | The Jacobi triple product gives
+Jacobi’s triple product | The three-factor product is a simple sum with alternating signs. | | beads
+= nxy6re17 | (1-z)G_k(z,q)= \mathcal R(z,q^d)\sum_{m\in\mathbb 
+The left side as a sum | Each partition now stands beside a whole number $m$. | | mixedlab
+= 17z2ruh2c | Pairing m and 1-m gives the reduced interval (4.1)
+Pairs again | The numbers $m$ and $1-m$ have opposite signs. So most of the partitions cancel, and one copy with a bounded rank remains. | | interval
+= o6wc9w10 | Denote the resulting signed set at z^i q^N by F .
+A name | $F$ is the set of all remaining objects with this power and this energy. | | cards
+= 19ba67o1s | Write H for the lattice terms on the corresponding
+The whole signed set | $H$ are the points of the right side. If $F$ and $-H$ cancel completely, the formula is proved. | | listpair
+= 1y70nav1h | Tag the first and second terms of 1\mp q^{2b+1} by
+Two tags | $A$ is the term without $q^{2b+1}$, $B$ the term with it. | | slidelattice
+= 1erslrm1f | At fixed b the least lattice energy is b(b+1)/2 fo
+Only finitely many points | For each energy $b$ cannot be large. So every sum is finite. | | coneclip
+> k=1:\ \tfrac{b(3b+1)}2-b^2=\tfrac{b(b+1)}2 | the smallest energy, at $i=\pm b$
+= 1obvvy71n | Thus each coefficient is finite and negative energ
+So all sums are finite | An energy below zero belongs to no point and to no partition. The sets are then empty. | | coneclip
+= 1ptwll4v | Y(i,N)\sqcup \sigma(d)Y(i-1,N'),\qquad N'=N+d(i-1)
+Two neighbouring powers together | The set at the power $i$ is compared with the one at $i-1$. The energy $N'$ is chosen so that everything fits. | | slidelattice
+= ev2i7x1p | As in Section 4, first retain only the lower bound
+The first cut | Keep only the lower limit for the rank on both sides. | | interval
+= 1blqdf51e | The second side uses index m+d , so its rank bound
+The second side | Its index is $m+d$. So its limit is lower by $kd+1=3$. | | interval
+= 1awadua10 | The two partition signs are both \sigma(m) , and
+Both signs agree | The change by $d$ and the factor in front cancel each other. | | | -
+> \sigma(d)\,\sigma(m+d)=\sigma(m) | the two factors
+= 1endrq1c | N'-kT(m+d)=N-kT(m)+d(c-1).
+The energies fit | The partitions on the two sides differ by exactly $d(c-1)$, as Dyson’s move needs. | | mixedclip@1
+= iqg7co2d | Consequently the same intermediate vertices M_m an
+So the old move works | The same pairs as in Section 4. | | colrowclip
+= 1yojx3tp | The only exposed vertices are
+What is left over | Two empty partitions for each $m$. | | slideout
+= ozxbax1t | \begin{array}{c|ccc} &i&N&\text{sign}\\ \hline Z_m
+The table of the rest | $Z_m$ and $W_m$ with their power, energy and sign. | | slidelattice@2
+= wk8sd216 | from the empty partition at c=0 and c=2 , respecti
+Where they come from | From the empty partition, which has rank $0$. At the limits $c=0$ and $c=2$ it finds no partner. | | slideout
+= 2jsshf20 | For the lattice terms keep b and the tag fixed and
+Now the points | Keep $b$ and the tag, and lower the power by one. | | slidelattice@1
+= 1a70apt18 | For k=1 the energy changes by 2i-1 and the sign re
+The case $k=1$ | Neighbours have opposite signs, so they cancel. | | slidelattice@1
+> i^2-(i-1)^2=2i-1 | the change of the energy
+= 2lebeo1e | For k=2 the energy changes by i-1 and \sigma(d)=-1
+The case $k=2$ | The sign depends only on $b$. But the factor $\sigma(1)=-1$ in front changes it. | | slidelattice@1
+> T(i)-T(i-1)=i-1 | the change of the energy
+= 1nfi9ay1w | The table lists all exposed lattice terms, using t
+Both ends | In every row two ends are left over. The table lists them. | | slidelattice@2
+= fjcdti1f | Each column gives the partition partner of the ind
+Their partners | Each end belongs to one of the two empty partitions. | | slidelattice@2
+= 1gxf2cf25 | \begin{array}{ccr|cc} k&\text{side}&i&A&B\\ \hline
+The table of partners | Example: $k=1$, $b=3$. The end at $-3$ with tag $A$ belongs to $Z_{-3}$, the end at $4$ to $W_2$. | | slidelattice@2
+= qzng8w1s | Indeed, on side 0 the two energies are the minimum
+Check side 0 | Put $i=-b$ or $i=-2b$ into the energy. | | slidelattice@2
+= j1zcb51i | On side 1 subtract 2b+1=N'-N from each to recover 
+Check side 1 | Here the energy is higher by $2b+1$. Take this away again. | | slidelattice@2
+= 1tqzi8j1w | These values and the signs of -H , including the s
+Energy, power and sign | All three agree. So the pairs are correct. | | slidelattice@2
+= 1lwk8xz20 | For each k , every Z_m and W_m occurs exactly once
+Nothing is left | Each $Z_m$ and each $W_m$ stands once in the table. | | | -
++ For $b=0,1,2,\dots$ the indices $-b$ and $b+1$ run through all whole numbers.
+= 9scm2i1m | Reflect m to 1-m on L_m and to 1-m-2d on U_m,M_m ,
+The extra vertices | Those that were added at the beginning are removed by a mirror $m\leftrightarrow1-m$. | | basecase
+= 1g0rk1bw | On M_m the reflection is always allowed.
+No condition here | The group $M_m$ contains all partitions. So the mirror always works. | | mixedclip
+= 7i2n0n1a | Lemma 3.1 then removes the extra vertices as in Se
+Splice | The lemma of Section 3 joins the pieces to one rule. | | pairwalk@1
+= t0ivlat | After t translations the energy is
+Go down again and again | Each step lowers the power by one and changes the energy. | | ladder
+= 12ejjouj | N+t\bigl(d(i-1)+kT(d)\bigr)-dT(t).
+The energy after $t$ steps | $T(t)$ grows like $\frac{t^2}2$. It is subtracted, so it wins in the end. | | ladder
+> d=1,\ i=1,\ k=2:\ N-T(t):\ N,\ N,\ N-1,\ N-3,\ N-6,\dots | an example
+= 1l6fu3bo | This is eventually negative.
+Below zero nothing exists | An empty set needs no pairs. | | basecase
+= 74apzb24 | Starting at that empty coefficient and splicing ba
+Then back up | From the empty set one climbs up again. On each level the match of the lower level is used. | | basecase
++ This ends the proof of both formulas.
+= s1si6tt | Matching the products themselves.
+Match the products too | So far Jacobi’s formula was only quoted. It can also be proved with pairs. | | beads
+= 1t21zck2n | For completeness the substitution of the Jacobi pr
+For all four formulas | The same small argument is enough. | | beads
+= 1tvacx91h | For a monomial y=z^k and a base v equal to a posit
+Two letters | $y$ is a power of $z$, and $v$ is a power of $q$. | | | -
++ So one proof covers all cases at once.
+= xp8csal | \prod_{i\ge1}(1-v^i)(1-yv^{i-1})(1-y^{-1}v^i).
+The product | The first factor has no $y$. The other two are mirror images of each other. | | beads
+= e7vq7s29 | The last two factors specify strict lists P,B of n
+Two strict lists | “Strict” means: no number twice. $P$ may contain $0$, $B$ may not. | | maya
+= 3nkffd3p | The charge coordinates in the proof of Lemma 4.3, 
+A number and a partition | The two lists together are the same as a charge $t$ and a partition $\lambda$. This is the picture with the beads. | | maya
+= udc4t913 | The first factor gives a strict positive list U .
+The third list | It comes from the factor $\prod(1-v^i)$. | | toggleclip
+= 1czivew2n | Toggle the largest part of U\cup\lambda , moving o
+The rule | Look at the largest number in $U$ and $\lambda$. If it is in $U$, move it to $\lambda$. Otherwise move one copy to $U$. | | toggleclip
+= 1bsx2p11q | This reverses sign and leaves only empty U,\lambda
+What stays | Only the case where both lists are empty. Then the sum over $t$ is left. | | toggleclip@1
+= 1j5r18d1i | Multiplication by 1-z is reversible at the level o
+The factor $1-z$ | On both sides we multiplied by $1-z$. Can we take it away again with pairs? | | toggle0
+= 1ya32bi2i | Indeed, for a difference of two finite signed Laur
+Two neighbours in one set | The power $i$ of the product contains $A_i$ and, with a minus, $A_{i-1}$. | | slidelattice
+= gbl3tn18 | Start below the support and splice upward by Lemma
+Climb up | Far below everything is empty. Then $A_i$ follows from $A_{i-1}$, step by step. | | basecase
+= 11jb6trx | Finiteness holds at every fixed energy.
+Only finitely many | For each energy there are finitely many powers. So one can start below all of them. | | coneclip
+= ryjzch13 | This justifies the cancellation in both bases.
+So the step is allowed | For both cases, $k=1$ and $k=2$. | | mixedclip
+= 1k02jcn2z | For the averaged version of (2.18) clear the facto
+One more detail | A formula with the factor $\frac12$ becomes one with two copies. In the second copy $a$ and $b$ change places. | | copies
+= 1o58doo13 | block D The seven-dissection of the rank series
+Appendix D: the seven-dissection | The rank series is sorted by the remainder of the power modulo $7$. The result is a beautiful list of formulas. | | shelves
+= 12w2z8d34 | Garvan [10, preprint, Sections 5–6] asks for a Hec
+Garvan asks again | He wants a proof of Dyson’s theorem for $7$ that starts from the points in the plane. | | bridge
+= zzmbcb14 | We derive the entire dissection from Theorem 4.6.
+What is new here | The complete list of formulas follows from Theorem 4.6. | | shelves@2
+= mo4uy41l | The third family supplies the third row of an inve
+Three equations | There are three unknown pieces. The third family gives the third equation. | | sineclip
+= 16h8hi621 | On three of the projections the inverse matrix lea
+Little is left to compute | After the mixing most points cancel. In three cases two sums are left. | | lostline@2
+= 8953xc11 | Let \zeta be a primitive seventh root of unity.
+The seventh root | $\zeta$ is a complex number with $\zeta^7=1$ and $\zeta\ne1$. Its powers are the corners of a regular heptagon. | | closeup
+> 1+\zeta+\zeta^2+\cdots+\zeta^6=0 | the arrows close
+= 1x6id813v | Write [G]_i for the part of G supported on powers 
+Shelf $i$ | Keep the terms $q^n$ with $n\equiv i$ modulo $7$. | | shelves
+> R_5=0q^5+0q^{12}+0q^{19}+\cdots | the statement of Dyson’s theorem
+= 1se8i7227 | x=q^7,\qquad t=q^{49},\qquad \mathcal E=\prod_{n\g
+Short names | $x$ and $t$ are powers of $q$. $\mathcal E$ is Euler’s product, and $j_r$ is a theta series. | | | -
+> j(y;t)=1-y-y^{-1}t+y^2t+y^{-2}t^3-\cdots | the first terms of the theta series
+= 1lh73uex | Define c_r=\zeta^r+\zeta^{-r} , d_r=\zeta^r-\zeta^
+Two kinds of numbers | $c_r$ is twice a cosine, $d_r$ is twice a sine times $i$. | | sineclip
+= qtmb1y1g | \mathcal M_r=\frac{\mathcal R(x^r,t)}{1-x^r} -\beg
+The mock terms | They look like the rank series again, but at the point $x^r$ and with $t$ in the place of $q$. | | shelves@2
+= 1wibq618 | These are the mock terms in the classical dissecti
+Why “mock” | They are close relatives of Ramanujan’s mock theta functions: they look like theta series but are something else. | | shelves@2
+= kq9tkj1t | Indeed, separating the Durfee square and the two p
+Another form | Every partition has a largest square in its corner. Beside and below it lie two smaller partitions. | | durfeeclip
+= 3nheiu1k | \frac{\mathcal R(x^r,t)}{1-x^r} =\sum_{n\ge0}\frac
+The sum over the squares | $t^{n^2}$ is the square. The two products in the denominator are the two partitions. | | durfeeclip
+= 1ykhrht15 | In this notation the dissection in [34, Chapter 2]
+The theorem | The formulas are known. New is the way to prove them. | | shelves@2
+= zspz1k5n | \begin{aligned} R_0&=(c_1-1)\frac{\mathcal E^2j_3}
+Theorem D.1 | Seven formulas, one for each shelf. The fifth shelf is empty. The shelves $1$, $3$ and $4$ hold simple products. | | shelves@2
++ We tested all seven formulas by computer, modulo two large prime numbers, for the powers up to $q^{290}$.
+= x4ntl5r | See also [35, preprint, (1.5), (1.6) and (1.16)].
+Another source | The same formulas in a different notation. | | | -
++ It is good practice to name several sources for a known formula.
+= 1tjdpoyv | We first invert the three identities.
+First step | Solve the three equations for the three unknown pieces. | | sineclip
+= 1u1zmqm37 | Write H_k(z,q) for the signed generating function 
+Names for the sums | $H_k$ belongs to family $k$. $U$ and $V$ are the sums without any power of $z$. | | groups
+= 1al035m11 | At z=1 , the three identities of Theorem 4.6 give
+Put $z=1$ | The three equations become simple. | | sineclip
+= 7xd32ew | H_1(1,q)=U=\prod_{n\ge1}(1-q^n)^2,\qquad H_3(1,q)=
+Two results | The first family gives $U$, the third $2U+4V$, and both are known products. | | | -
++ $\prod(1-q^n)^2$ comes from the theta product at $z=1$.
+> H_3(1,q)=6\,\prod_{n\ge1}(1-q^n)^2=6U | from the third family
+= 1b6qnfl7 | U=V . \tag{D.1}
+So $U=V$ | From $2U+4V=6U$. The sum over the cone equals the sum over all points of the other form. | | bridge
+> 4V=4U\ \Rightarrow\ V=U | the last step
+= zvbxgik | Set b_1=b_2=1,\ b_3=2 , and define
+Remove a common factor | The third family has the factor $2$. The other factors make the powers symmetric. | | sineclip
+= 1fb8x1q1r | K_k=\frac{\zeta^{-4k}(1-\zeta)}{b_k}H_k(\zeta,q),\
+The knowns and the unknowns | $K_k$ can be computed from the points. $\Theta_r\mathcal R$ is what we want to know. | | sineclip
+= zkqwf7p | Pair the theta indices m and 1-m .
+Pairs once more | The terms at $m$ and $1-m$ belong together. | | reflect3
+= 1v1yps0m | The class m\equiv4 cancels.
+One class cancels | For $m\equiv4$ also $1-m\equiv4$, and the two terms have opposite signs. | | reflect3
+> 1-4=-3\equiv4\pmod7 | why this class is its own partner
+= 1m84igbe | For m=7n+r-3 we have
+Three classes are left | $m=7n+r-3$ for $r=1,2,3$, and their partners. | | | -
++ Six classes form three pairs, so there are three unknown pieces.
+= srd0xo1a | T(m)=49T(n)+7rn+T(4-r),\quad \zeta^{-4k}\bigl(\zet
+The energy and the root | The first formula splits the energy, the second gives the number $d_{kr}$. | | sineclip
+= 1duebfpu | The remaining six classes thus give
+Three equations | One for each family. | | sineclip
+= m25s2024 | K_k=\sum_{r=1}^3 d_{kr}\Theta_r\mathcal R(\zeta,q)
+Formula (D.2) | On the left the mixtures, on the right the solution. | | sineclip@2
+= bpq42j2b | Indeed \sum_{k=1}^3d_{kr}d_{ks}=-7 for r=s and van
+Why this is the solution | The table times itself gives $-7$ on the diagonal and $0$ beside it. | | sineclip@1
+> d_1^2+d_2^2+d_3^2=-(1.56^2+1.95^2+0.87^2)=-7 | the first entry of the diagonal
+= 86d0jyo | The weights after inversion.
+Second step: the weights | Now every point $(a,b)$ gets a number. We write $a=u-1$ and $b=v-1$ for one form and use similar letters for the other. | | differences
+= 1lnm66qx | 2(Q-4)\equiv u^2+4uv+v^2,\qquad 2(D-4)\equiv3(u^2+
+The energies modulo 7 | Complete the square, and the energies become short formulas in $u$ and $v$. | | layers
+= 1wyxyqv1h | In the inverse formula average each summand with i
+Take the average | A point and its mirror point $(b,a)$ get the same weight. | | copies
+= 1vffh4523 | The multiplier of a signed point of either form be
+The multiplier | A common factor times the weight in the next line. | | differences
+= 10fp0kh1w | \begin{aligned} W_Q&=d_r c_{u-v} +d_{2r}(c_{u+2v}+
+The two weights | $W_Q$ for points in the cone, $W_D$ for the other form. | | differences
+= xeyi7w1m | For instance, the two second-family powers become 
+Where a term comes from | The two powers of the second family lie on both sides of $4$. | | wedge
+= e86xhx1d | Multiplying by \zeta^{-8}(1-\zeta) gives d_3c_{u+2
+From two powers to one cosine | $\zeta^{s}+\zeta^{-s}=c_s$. | | sineclip
+= 1sm07pl15 | The factor 1/2 for the third family accounts for b
+The factor one half | It is the $2$ that was removed at the beginning. | | | -
++ So all three families are treated in the same way.
+= 15crpfby | The product terms and the zero component.
+Third step: the shelf 4 | Here the points can be found at once. | | layers
+= gmgnse2b | At energy 4 modulo seven both forms require u=v=0 
+Only zero is possible | $u^2+4uv+v^2\equiv0$ would need a square root of $3$ modulo $7$. There is none. | | layers
+> 1,\,2,\,4\ \text{are the squares modulo }7,\quad3\ \text{and }6\ \text{are not} | and $-1\equiv6$
+= b4qtg8x | For the definite form D(1+7a,1+7b)=4+49D(a,b) , so
+All points of a finer grid | The points with $u\equiv v\equiv0$ form the same picture, seven times larger. | | coneclip
+= 158uhf8f | [V]_4=[U]_4=q^4\mathcal E^2.
+Both sums again | So this shelf has $q^4$ times Euler’s product squared. | | | -
++ $\mathcal E^2$ is the series $U$ with $t=q^{49}$ in the place of $q$.
+= 1bo8xux11 | The weights are constant on this projection.
+One weight for all | All these points have $u\equiv v\equiv0$, so their weights are equal. | | differences
+= 1dhl0rx1f | Each \Theta_r R_{4-T(4-r)} is therefore a constant
+Three shelves at once | For each $r$ one shelf of the rank series is a number times $q^4\mathcal E^2$, divided by $\Theta_r$. | | shelves@2
+= q1f643i | Reading the leading coefficient from the partition
+Find the number | Look at the first coefficient. The partitions of $1$, $3$ and $4$ are few enough to count by hand. | | closelab
+> n=3:\ \text{ranks }2,0,-2\ \Rightarrow\ 1+\zeta^2+\zeta^{-2}=1+c_2 | an example
+= 183avaew | For R_5 take r=1 and energy 1 modulo seven.
+The empty shelf | Now $r=1$ and energy $1$ modulo $7$. | | shelves@1
+= nchh2b23 | Up to transposition and simultaneous negation, the
+Few classes of points | Up to exchange and change of sign there are two for each form. | | balance
+= 1bwvp2w1e | Their weights are d_2 on both Q -classes and -d_2 
+Opposite weights | $d_2$ for the cone and $-d_2$ for the other form. | | balance
+= s8xlguk | Thus (D.1) gives \Theta_1R_5=0 .
+So the sum is zero | Both forms have the same sum by (D.1). With opposite weights they cancel. This is Dyson’s theorem for $7$. | | closeup@1
+= mx35cas | The three remaining projections.
+Fourth step: the last three shelves | They are harder, because the mock terms appear. | | shelves@2
+= swqgvq1e | Project the inverse formula for r to energy 4-r^2 
+Choose the shelf | For each $r$ look at the energy $4-r^2$ modulo $7$. | | layers
+= 1he8nob1e | It selects \Theta_rR_{\nu_r} , where \nu_r=4-r^2-T
+Which shelf it is | $\nu_r$ is the remainder of the power in the rank series. | | shelves
+> \nu_1=0,\quad\nu_2=-1\equiv6,\quad\nu_3=-5\equiv2 | the shelves 0, 6 and 2
+= 7z6yil | Divide u,v by r in \mathbb F_7 .
+Make all three cases equal | Dividing by $r$ modulo $7$ turns them into one case. | | layers
++ $\mathbb F_7$ is the number system with the seven remainders. There one can divide by every number except $0$.
+= 1nc8p4p2o | The following table lists all solutions up to tran
+All solutions | The table lists them, up to exchange and signs. | | layers
+= r87vwn1s | The column headed by size counts the distinct orde
+The size | How many ordered pairs belong to one row. | | | -
++ Points in the same row have the same weight, so they can be treated together.
+= 11q1flk31 | \begin{array}{cccl} \text{form}&(u/r,v/r)&\text{si
+The table | Five rows: three for the cone and two for the other form. | | layers
+= 10eipl2p | To verify the table, put s=u/r,\ w=v/r .
+Check it yourself | Use $s$ and $w$ for the two quotients. | | layers
+= 5tzluf17 | The equations are (s+2w)^2=3w^2-2 and s^2=4-w^2 , 
+Two equations | One for each form, after completing the square. | | layers
+= s2u4x011 | Testing w=0,\pm1,\pm2,\pm3 gives the listed pairs.
+Try all remainders | Seven values for $w$. For each see whether the right side is a square. | | layers
+> w=0:\ s^2=4\Rightarrow s=\pm2;\quad w=\pm3:\ s^2=-5\equiv2\Rightarrow s=\pm3 | two cases of the second equation
+= 5koh9ku | The weights follow from d_i c_j=d_{i+j}+d_{i-j} .
+Products of sines and cosines | The rule is a well-known formula from trigonometry. | | sineclip
+> 2\sin\alpha\cos\beta=\sin(\alpha+\beta)+\sin(\alpha-\beta) | the same formula in school notation
+= 1xjeudd2t | Let A_r denote the signed Q -sum for the single or
+Two sums remain | $A_r$ over one class of the cone, $B_r$ over one class of the other form. | | lostline
+= 1348idr1n | Subtract the common weight d_r-2d_{3r} from the Q 
+A useful trick | Take the same number away from all cone weights and add it to all the others. | | balance
+= jcxsch12 | Equation (D.1) shows that the total is unchanged.
+Nothing changes | Because $U=V$, what is lost on one side is won on the other. | | balance
+= 1duhfjmo | Only two rows survive, giving
+Three rows vanish | Their new weight is $0$. | | balance
+> (d_r-2d_{3r})-(d_r-2d_{3r})=0 | for two rows of the cone
+= e7n5q515 | \Theta_rR_{\nu_r}=-d_3d_{3r} A_r -\frac{d_3}{7}(d_
+Formula (D.3) | Everything depends on only two sums. | | lostline
+= thyh8ya | The cone sum.
+The first sum | Points of the cone in one class. | | lostline
+= d5bha4f | Q(a,b)=4-r^2+49Q(m,n)-7r(m-n).
+Substitute | Write $a$ and $b$ as $7$ times something plus a remainder. Then the energy splits into three parts. | | lostline@1
+= uu44jz1e | For r=1 we have a=2+7m , b=7n , so the cone and it
+The case $r=1$ | The new points form the same cone. | | lostline
+= 12ayox21x | For r=2,3 the positive part requires m\ge0,\ n\ge1
+The cases $r=2,3$ | The borders have moved by one line. | | lostline@1
+= ixjcaf27 | Thus the positive part loses the points with n=0,\
+What is lost and what is won | Points on the line $n=0$ only. | | lostline@1
+= 8vlf7w1l | Together these changes subtract the entire line n=
+One whole line | A lost plus and a new minus are the same thing. So the line is subtracted from end to end. | | lostline@2
+= 1mks3u31b | Its series after removing q^{4-r^2} is \sum_m\sigm
+The sum over a line | It is a theta series, by Jacobi’s formula. | | lostline@2
+= 17aawm51e | Using the symmetry of H_1 and its first-family ide
+The first family again | The sum over the full cone is known from Theorem 4.6. | | bridge
+= 1cg8rvu19 | A_r=q^{4-r^2}\bigl(H_1(x^r,t)-\mathbf1_{r>1}j_r\bi
+The result for $A_r$ | A power of $q$, a theta series and a mock term. | | lostline@2
+= g0ef4ze | The definite sum.
+The second sum | Points of the other form in one class. | | coneclip
+= 10rswd419 | Write S(a)=a(3a+1)/2 and L_u=\sum_{m\in\mathbb Z}\
+It falls into two factors | The energy is a sum of a part with $a$ and a part with $b$. So the double sum is a product of two simple sums. | | | -
+> D(a,b)=S(a)+S(b) | why the sum splits
+= y6asr6t | The axial classes give B_r=L_0(L_{2r}+L_{-2r}) .
+Two axes | The points lie on the lines $u\equiv0$ and $v\equiv0$. | | layers
+= rdzena1b | Here L_0=-q^2\mathcal E by Euler’s pentagonal numb
+Euler’s series | One factor is the famous series with the pentagonal numbers. | | franklinclip
+> \prod_{n\ge1}(1-t^n)=1-t-t^2+t^5+t^7-t^{12}-\cdots | the pentagonal number theorem
+= 1bmbwcp1a | For u=2r expand the squares in L_{\pm u} and repla
+Join the other two | In one of them change the sign of $m$. | | ladder4
+= gogjmv1a | L_u+L_{-u}=-q^{2+(3u^2-7u)/2} \sum_{m\in\mathbb Z}
+One sum with two terms | It has exactly the form of the quintuple product. | | quintlab
+= 1s843b1a | The quintuple product identity in the required for
+The quintuple product identity | A classical formula. The paper proves it here in a few lines. | | quintlab
+= 1i1oodn1k | \sum_{m\in\mathbb Z}\sigma(m)t^{m(3m-1)/2}y^{3m}(1
+Formula (D.4) | Left: a sum with two terms for each $m$. Right: a product and a quotient of theta series. | | quintlab
+= zy4h4317 | For a short verification, multiply both sides by j
+Get rid of the fraction | Multiply both sides by the denominator. | | ladder4
+= vfomt81r | Both resulting series F satisfy F(ty)=t^{-1}y^{-4}
+Both sides obey one rule | Replace $y$ by $ty$ and rename the index. | | ladder4
+= 1tps04mw | It suffices to compare powers 0,1,2,3 of y .
+Four coefficients are enough | All others follow from the rule. | | ladder4@1
+= tupf35t | On the left the coefficient of y^i is
+Compute the left side | Multiply the two sums and collect the terms with $y^i$. | | quintlab
+= yj83cj14 | \sigma(i)\sum_m\left( t^{6m^2+(1-3i)m+T(i)}-t^{6m^
+The coefficient | A difference of two simple sums. | | quintlab
+= eq6coq1m | The odd coefficients vanish by m\mapsto-m and m\ma
+Odd powers | The two sums become equal after renaming the index. So the difference is $0$. | | ladder4@2
+= 1wv6dxz2d | The even ones are \mathcal E,-\mathcal E by separa
+Even powers | They give Euler’s series, once with plus and once with minus. | | ladder4@2
++ The activity shows both sides for each power of $y$.
+= tqnpz7d | It follows that
+Put it in | Now $B_r$ is known. | | quintlab
+= 1utfxqj2f | B_r=q^{4+6r^2-7r}\mathcal E^2\frac{j_{4r}}{j_{2r}}
+The three values | Each is $\mathcal E^2$ times a quotient of two theta series. | | | -
++ On the right side only $j_1,j_2,j_3$ occur, because $j_{7-r}=j_r$ and a shift by $7$ gives a simple factor.
+= 1s1x7n119 | The coefficients of A_r,B_r in (D.3) simplify by 1
+Simplify the numbers | Use that all seven roots add up to $0$. | | closeup
+> 1+c_1+c_2+c_3=0 | the same statement with cosines
+= 1tqcph91h | \begin{array}{c|cc} r&A_r&B_r\\ \hline 1&2-c_1&c_1
+The table of coefficients | Two numbers for each $r$. | | sineclip@2
+= 1putk9g1w | Dividing by \Theta_1=q^3j_1,\ \Theta_2=-qj_2,\ \Th
+Divide | Each formula is divided by $\Theta_r$. Then the last three formulas of the theorem stand there. | | shelves@2
+= hq5hhm16 | block E The five-dissection by the same projection
+Appendix E: the same for five | The method also gives Ramanujan’s formulas for $5$. | | shelves
+= 6k1jbh2e | The same argument recovers Ramanujan’s five-dissec
+Two families are enough | There are two unknown pieces, so two equations. | | sineclip
+= a9wp1a2g | Use the notation of Section D with \zeta now a pri
+New meaning of the letters | $\zeta$ is now a fifth root of one, and $t=q^{25}$. | | closelab
+= 157k8r12 | Here \mathcal M_r=\mathcal R(x^r,t)/(1-x^r)-1 for 
+The mock terms | The same formula for both. | | shelves@2
+= wuoj711n | Writing R_i=[\mathcal R(\zeta,q)]_i with the actua
+The theorem | Five shelves. | | closelab
+= 17ovj7j3b | \begin{aligned} R_0&=\mathcal E^2j_2/j_1^2+d_2^2\m
+Theorem E.1 | The fourth shelf is empty: this is Dyson’s theorem for $5$. | | closelab
++ We tested these five formulas in the same way, up to $q^{250}$.
+= jbfej51d | Set K_k=\zeta^{-3k}(1-\zeta)H_k(\zeta,q) for k=1,2
+Knowns and unknowns | As before, but with $\zeta^{-3k}$. | | sineclip
+= 1vq55oz1x | Group the triangular indices of \sum_m\sigma(m)\ze
+Group the terms | The classes $3+r$ and $3-r$ belong together. | | reflect3
+= 8kt87g2i | The class 3 cancels under m\mapsto1-m , and the su
+One class cancels | $1-3=-2\equiv3$ modulo $5$. So the class $3$ is its own partner. | | reflect3
+= 14x8lwg1z | K_k=\sum_{r=1}^2 d_{kr}\Theta_r\mathcal R(\zeta,q)
+Two equations and their solution | The factor is now $-\frac15$. | | sineclip@2
+= m70vlps | since the matrix (d_{kr}) squares to -5I .
+The table times itself | It gives $-5$ on the diagonal. | | sineclip@1
+> d_1^2+d_2^2=-(1.90^2+1.18^2)=-5 | with $2\sin72^\circ$ and $2\sin144^\circ$
+= 11vlg1132 | By Table 1, averaging the weights at (a,b) and (b,
+The weights | Take the average of a point and its mirror point again. | | differences
+= 69ijeai | W_r=d_r c_{u-v}+d_{2r}(c_{u+2v}+c_{2u+v}).
+The weight $W_r$ | Two kinds of terms, one from each family. | | differences
+= 1yeqz6as | The cone sign here is the sign in H_1 .
+The sign | It is the sign of the cone. | | coneclip
+= r7y61u1c | We have 2Q\equiv4+u^2+4uv+v^2 and 2D\equiv4+3u^2+3
+Energies modulo 5 | Formulas in $u$ and $v$, as before. | | layers
+= 1v26vnw26 | At Q\equiv0 the residue pairs (u,v) up to exchange
+Energy 0 | Two classes, and both have weight $0$ for $r=1$. This empties the shelf $4$. | | closelab
+= 4mml6ly | At Q\equiv2 only (0,0) occurs, with W_r=2(d_r+2d_{
+Energy 2 | Only $u\equiv v\equiv0$. | | layers
+> W_r=2d_r+4d_{2r} | since $c_0=2$
+= vcpy8t1i | Substituting a=-1-5s , b=-1-5w reverses the cone s
+Substitute | The points form the same cone, turned round. So the sign changes. | | coneclip
+= wrw0s719 | The unweighted sum is -q^2H_1(1,t)=-q^2\mathcal E^
+Two simple shelves | They give the formulas for $R_1$ and $R_2$. | | closelab
+= jbpp8017 | It remains to project \Theta_r\mathcal R at 2-r^2 
+The two harder shelves | They contain the mock terms. | | shelves@2
+= var1sb2k | Substitution modulo five gives the following compl
+All solutions | The table lists them. | | layers
+= 1eyrimo1k | \begin{array}{c|cc} & (u,v) & W_r \\ \hline Q &(r,
+The table | Two rows for the cone, one for the other form. | | layers
+= exiutg2u | Write U_r for the full signed cone sum in this pro
+Two sums | $U_r$ over the whole shelf, $V_r$ over the second row only. | | lostline
+= 1g4l689v | By (D.1) the full sum can be evaluated on D .
+Change the form | The full sum can be computed with the other form, where it is easier. | | bridge
+= xvyn6d1w | The axis a=-1+5s contributes -q\mathcal E by Euler
+The two axes | One gives Euler’s series, the other the sum of the quintuple product. | | franklinclip
+= 1vmhfpt1c | -\sigma(r)q^{1+(3r^2-5r)/2} \sum_{w\in\mathbb Z}\s
+The second axis | The same kind of sum as in Appendix D. | | quintlab
+= xpfvat | Here we negated w in the minus class.
+A small step | In one class the sign of $w$ was changed. | | ladder4
+= 1awe6n1x | Counting both orders and using (D.4) gives
+Both orders | $(u,v)$ and $(v,u)$ both count. That gives the factor $2$. | | copies
+= iuif1v | U_r=2\sigma(r)q^{2+(3r^2-5r)/2}\mathcal E^2 j_{2r}
+The result for $U_r$ | Again $\mathcal E^2$ and a quotient of theta series. | | quintlab
+= 1bwlnwdx | For V_r use a=-1+r-5s , b=-1-r-5w and the transpos
+The sum $V_r$ | Substitute, and count the mirrored points as well. | | lostline
+= 176p2aen | The weight is q^{2-r^2}t^{Q(s,w)}x^{r(s-w)} .
+The weight splits | Into three factors. | | lostline@1
+= 1rrk5zl1h | The positive region is s\le0,w<0 and the negative 
+The new cone | Its borders have moved by one line. | | lostline@1
+= odp6j522 | Relative to the reversed cone in (s,w) , the corre
+One line again | This time the line $s=0$. | | lostline@2
+= 1jbmbkeh | It contributes j_r , so
+Its sum | A theta series. So $V_r$ is known. | | lostline@2
+= 7iiyh12 | V_r=2q^{2-r^2}\bigl(j_r-H_1(x^r,t)\bigr) =-2q^{2-r
+The result for $V_r$ | A theta series times a mock term. | | lostline@2
+= pd9epx1c | Finally [\Theta_r\mathcal R]_{2-r^2}= -d_2\big((d_
+Put the two rows together | The second row has the weight $W_r-5d_{2r}$. | | | -
+> d_r-3d_{2r}=(d_r+2d_{2r})-5d_{2r} | so it is written as the first weight and a correction
+= vgczim19 | Using j_4=j_1 , d_2^2=c_1-2 and d_1d_2=c_2-c_1 yie
+Simplify | With two small rules for the numbers $c$ and $d$ the stated formulas appear. | | sineclip
+> d_2^2=\zeta^4+\zeta^{-4}-2=c_1-2 | the first rule, since $c_4=c_1$
+= fov3g312 | block F Finite residual counts and hook lists
+Appendix F: how many diagrams need help? | Section 8 had a table with percentages. Here is how it was computed and checked. | | coverlab
+= csjtt01h | Here the symbols L,p and the strip coordinates ref
+The letters | As in Section 8: $L$ is the length of a hook. | | leftclip
+= hlzo2dz | We count the diagrams that need a fallback.
+The question | For how many diagrams of size $n$ has no hook a block? | | mostall
+= pzpfxti | For L\ge1 put u=L\bmod 2p .
+The remainder counts | Blocks take away multiples of $2p$ from both ends. So only $u$ is left in the middle. | | leftclip
+= r2ag701h | The number of unselected positions is r(L)=u-p\mat
+The formula for the leftover | If $u$ is odd and at least $p$, one more block fits exactly in the middle. | | leftlab
+> p=5:\ r=0,1,2,3,4,0,6,2,8,4 | for $L\equiv0,1,\dots,9$
+= fn0vm336 | To enumerate them, start at the left of the middle
+How to list them | Go through the middle part and leave out the middle block, if there is one. | | leftlab
+= wz13p720 | The file ResidualCount.lean proves that this enume
+Checked | Lean proved that each position appears exactly once. | | finder
+= 1wvfmzo2a | Since r has period 2p , summing over s_i=L-1 indep
+Put the hooks together | The hooks of a diagram can be chosen one by one. The pattern repeats after $2p$. | | durfeeclip
+= e5y6bl21 | Thus the exact generating function of the residual
+A series for the rest | One formula for all sizes. | | mostall
+= jfusk414 | \sum_{D\ge0}q^{D^2} \prod_{i=1}^D\frac{\sum_{j=0}^
+The formula | $q^{D^2}$ is the square in the corner. For each diagonal place there is one factor, and only bad positions are counted. | | durfeeclip
++ We compared this series with a direct count for all sizes up to $26$.
+= 1qt6n0a2e | For the table, truncate at D=\lfloor\sqrt n\rfloor
+Make it finite | For sizes up to $n$ the square is at most $\sqrt n$. And each endless factor is replaced by ten short ones. | | doubling
+= 1wjkgr62b | The lemma binaryExpansion gives exactly the terms 
+Nothing is lost | Ten factors reach the exponent $1023$. The table needs at most $705$. | | doubling@1
+= 13ilyat1w | For the total use the ordinary Durfee product with
+The total | The same method gives the number of all partitions. | | durfeeclip
+= 15ucvir2f | To check both finite polynomials, evaluate at b=2^
+A trick for the computer | Put one very large number in the place of $q$. Then the coefficients can be read as digits. | | bigbase
+= jlgmu51o | The sum of the coefficients is less than b in each
+No carry | The sum of all coefficients is smaller than the base. So the digits cannot mix. | | bigbase@1
+= wtm5p619 | The lemma Strip.Series.extract proves this digit r
+Checked | Lean proved that this way of reading is correct. | | digitlab
+= y48yzr22 | The six checks in TableShares include the size bou
+Six entries of the table | Each percentage is rounded to four places. | | coverlab
+= 1d0nzg41w | These are coverage figures and give no bound on th
+What it does not say | How long the program needs for the rest. | | norepeat@2
+= 1qrlonmr | From coefficients to hook lists.
+From numbers to diagrams | The series counts something. Now it is proved that it really counts diagrams. | | durfeeclip
+= o9qp2zl | Write s_i=j+2p b with 0\le j<2p .
+Split the length | Every number is a remainder below $2p$ plus a multiple of $2p$. | | | -
+> p=5,\ s_i=27:\ 27=7+10\cdot2 | an example: $j=7$, $b=2$
+= 10zgi4j22 | A code (j,t,b) records the index 0\le t<r(j+1) in 
+A code with three numbers | Remainder, number of the bad position, and the multiple. | | leftlab
+= 1unx9hp20 | For n<1024 , every hook in a diagram of size n has
+The limit is large enough | For sizes below $1024$ no larger multiple is needed. | | doubling@1
+= b3gfdv21 | The numerator supplies the choices of t and the bi
+Two factors of the formula | One chooses the position, the other the multiple. | | doubling
+= 1dak0h2q | Their combined exponent is i s_i .
+The exponent | A hook at the place $i$ adds $i\,s_i$ squares. | | durfeeclip
+= 11rod0u1d | Read the hooks in decreasing order of i and add th
+Read the code | From the largest $i$ down, and then add the square. | | durfeeclip
+= 1v12xrz3m | In HookCodes.lean, exactCount identifies the resid
+Each code once | The coefficient is the number of codes, and no code is counted twice. | | finder
+= eluvc44c | In ResidualDeck.lean, censusIff and censusUnique s
+Each list once | The codes give exactly the lists of hooks that have no block. | | finder
+= 12svwg1p | From hook lists to partitions.
+The last step | From lists of hooks to partitions. | | frobclip
+= 1eh5usu1f | A hook with s_i and first coordinate a_i is the pa
+Length and position | A hook is given by its length $L$ and by the place $a_i$ where it turns. | | stripslide
+= 2t500j2m | Reversing the list gives the coordinates used for 
+Back and forth | The list and the diagram determine each other. | | froblab
+= 1644lmk3r | For n<1024 and n<(d+1)^2 the theorem residualPopul
+The first theorem | The coefficient is the number of diagrams without a block. | | mostall
+= 1v6kbki3c | The theorem totalPopulation identifies the coeffic
+The second theorem | The other coefficient is the number of all partitions. | | durfeeclip
+= 1qy42es2j | The theorem coverage deduces that the difference c
+The difference | It counts the diagrams on which the strip rule works directly. | | coverlab
+= 19e037j2w | The six theorems partitions54 to partitions705 sta
+The table | Six theorems, one for each entry. | | coverlab
+= 17o6h8110 | These Lean statements are bounded by n<1024 .
+A limit | The Lean statements hold for sizes below $1024$. | | doubling@1
+= m0okye1c | The series above for all degrees is proved in the 
+Only in the text | The formula for all sizes is proved on paper, not in Lean. | | sorts
+= ty3c1kv | block G A comparison for binary words
+Appendix G: words with two ones | A small example that shows why the test needs two conditions. | | twoonesclip
+= 9kl1af1a | Use the centred position set and reversal of Secti
+The setting | Places from $-h$ to $h$. The mirror turns the word round. | | twoonesclip
+= 15ph0dl1u | For example, the word supported on the two rightmo
+The largest weight | Two ones at the right end. | | twoonesclip
+> p=7:\ 3+2=5=7-2 | the example in the film
+= ox4wgx14 | Reversal sends it to the two leftmost positions.
+Its mirror image | Two ones at the left end, with the smallest weight. | | twoonesclip
+= w28unv20 | For words with two ones and any odd p=2h+1\ge5 , t
+Count | There are $h$ circles, and also $h$ words that are their own mirror images. | | twolab
+> p=7:\ \tfrac{\binom72}7=\tfrac{21}7=3 | circles and fixed words
+= 1g8b9w7x | All orbits must therefore be invariant.
+Every circle is mirrored | A circle can contain only one fixed word, and all of them need a place. So each circle is its own mirror image. | | twoonesclip@1
+= 10d9hs9y | The triple argument is unnecessary here.
+Simpler than with three ones | There one needed a longer argument. | | fourwords
+= eiigal2b | The orbit containing the maximum p-2 also contains
+So one circle is wide | It contains the largest and the smallest weight. No map can avoid this. | | twoonesclip@2
+= 1vp9er016 | Rotation by the inverse of two gives such an actio
+A map that does it | Turn the word by $\frac{p+1}2$ places. | | twoonesclip@1
+> p=7:\ 2\cdot4=8\equiv1 | two ones move four places each
+= abik0k1w | Indeed the only weight divisible by p is zero, and
+Why the circles are the right ones | In each circle there is one weight divisible by $p$. It can only be $0$, and such a word is its own mirror image. | | twolab
+= 1tne5xu2e | Thus the cap fails for every odd p\ge7 , even thou
+The lesson | All numbers of the quotient are $0$ or more, and still perfect circles are impossible. The fixed words are the reason. | | twoonesclip@2
+= 3drtqox | block H Theorem and verification index
+Appendix H: where is what? | A list of all theorems with their Lean files. | | finder
+= 1vasrma1d | The following index uses the numbering of this man
+The numbers | They are those of this version of the paper. | | finder
+= 1njgf9b1k | The source file and a selected declaration identif
+File and name | With both you can find the statement in the archive. | | finder
+= 15nh4jw35 | The accompanying declarations.tsv gives the comple
+The complete list | A table in the archive also contains the small statements. | | finder
+= 17jfyzb18 | A related declaration can formalize a step of a pr
+Only a step | A Lean statement may cover one part of a proof. | | sorts
+= r5iz4r26 | Its precise hypotheses, together with the scope in
+Read the conditions | What was checked is exactly what stands in the Lean statement. | | kernelclip@2
+= srpja01z | The separate construction ledger also identifies i
+Two kinds of claims | A separate list says which claims are proved in words only and which are finite tests. | | sorts
+= 18efp1k2f | The letters in parentheses refer to the guide to t
+The letters | (D), (P), (H), (C) and (W) are explained at the beginning, in the guide. | | sorts
+= 18501jc3v | In particular, the finite enumeration in Section 1
+Two examples | One count was made by a computer program (C). One limit is argued in words (W). | | sorts@2
+= 1n328781i | The verification command produces a file for each 
+The report | The check writes a file for each project. | | kernelclip@1
+= 1eqixw83g | Search its -types.txt file for the qualified name 
+How to search | Look for the full name of the statement. You find its text and its axioms. | | finder
+= 1933l6h2i | The names unpack, fitsBudget, density, exponential
+Five names | They belong to the five steps of the estimate in Section 8. | | mostall
+= pthsxl17 | Run bash verify.sh at the archive root with Lean 4
+Do it yourself | With Lean 4.37.1 anyone can repeat the check. | | kernelclip@1
+= yw26cp27 | The two source trees contain their own build notes
+Keep the folders apart | They use the same file names. | | finder
+= 1tftn3j2c | Build the signed project before the strip extensio
+The order | First the signed walks, then the strip rule. | | finder
+= uok2oh1b | For the optimization project use its top-level ver
+The second folder | It has its own command. | | finder
+= fv7n6d26 | For the independent stored-wire supplement run pyt
+The stored wires | A separate package with a Python script that starts the checks. | | shareclip
+= 1r622tr1k | It resumes after an interruption and needs about 7
+How much memory | About 7 GB. If it stops, it can go on where it was. | | | -
++ This is more than many phones have, but a normal computer is enough.
+= ez4eyk1q | Inspect the declaration types and axiom reports as
+Look at the text too | It is not enough that the check ends without an error. One must also read what was proved. | | kernelclip@2
+= f71wi917 | The tests of Python output are recorded separately
+Tests of the program | The results of the Python program are kept in another file. | | sorts@2
