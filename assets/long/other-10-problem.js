@@ -56,12 +56,12 @@ return {name: 'Folding stamps and maps: the problem', poster: 57, logic: {legal,
   /* 8 */ [23, 'Maps', (g, s) => {
     const z = 62, x0 = 40, y0 = 104; span(4).forEach(i => { const x = x0 + (i % 2) * z, y = y0 + Math.floor(i / 2) * z; g.box(x, y, z - 2, z - 2, ...HUE[i], 3, 2.5); g.text(x + z / 2, y + z / 2, i + 1, 24, C.ink); }); g.fade(go(s, 2, 2.5), () => { g.line([[x0 + z - 1, y0 - 12], [x0 + z - 1, y0 + 2 * z + 10]], C.red, 3, [6, 5]); g.line([[x0 - 12, y0 + z - 1], [x0 + 2 * z + 10, y0 + z - 1]], C.red, 3, [6, 5]); }); MAP.forEach((o, i) => g.fade(go(s, 8 + i * .5, 8.4 + i * .5), () => tiny(g, o, 242 + (i % 2) * 82, 110 + Math.floor(i / 2) * 46, 1))); g.fade(go(s, 14, 14.5), () => g.text(284, 296, '8 piles', 22, C.deep));
     g.say(on(s, .3), 320, 36, 'A map has folds in two directions.', {w: 610, size: 20.5, tone: 'bare'});
-    g.stack(s, [[1.6, 'The smallest map has $2\times2$ squares.', {tone: 'blue'}], [5.5, 'Now all folds have to fit together: left and right, top and bottom.', {tone: 'gold'}], [13.5, 'Only $8$ of the $24$ orders work.', {tone: 'green'}], [18, 'We write $F(2,2)=8$.', {tone: 'blue'}]], {x: 524, top: 82, w: 218, gap: 14});
+    g.stack(s, [[1.6, 'The smallest map has $2\\times2$ squares.', {tone: 'blue'}], [5.5, 'Now all folds have to fit together: left and right, top and bottom.', {tone: 'gold'}], [13.5, 'Only $8$ of the $24$ orders work.', {tone: 'green'}], [18, 'We write $F(2,2)=8$.', {tone: 'blue'}]], {x: 524, top: 82, w: 218, gap: 14});
   }],
   /* 9 */ [22, 'Maps', (g, s) => {
     SQUARES.forEach((t, i) => g.fade(go(s, 1.6 + i * .9, 2.1 + i * .9), () => { const y = 100 + i * 42, n = i + 1, z = 28 / n; span(n * n).forEach(j => g.box(40 + (j % n) * z, y - 14 + Math.floor(j / n) * z, z, z, C.sky, C.blue, 0, 1)); g.text(118, y, n + ' × ' + n, 18, C.blue); g.text(380, y, t, 20, C.ink, 'right'); }));
     g.say(on(s, .3), 320, 36, 'Square maps', {w: 610, size: 21, tone: 'bare'});
-    g.stack(s, [[1.6, 'These are the numbers $F(1,1)$ to $F(6,6)$.', {tone: 'blue'}], [7.5, 'From $5\\times5$ on you need a clever computer search.', {tone: 'gold'}], [11, 'The numbers for $8\times8$ and $9\times9$ were found only in 2026.', {tone: 'green'}], [16, 'A real road map has many more squares.', {tone: 'red'}]], {x: 524, top: 82, w: 218, gap: 14});
+    g.stack(s, [[1.6, 'These are the numbers $F(1,1)$ to $F(6,6)$.', {tone: 'blue'}], [7.5, 'From $5\\times5$ on you need a clever computer search.', {tone: 'gold'}], [11, 'The numbers for $8\\times8$ and $9\\times9$ were found only in 2026.', {tone: 'green'}], [16, 'A real road map has many more squares.', {tone: 'red'}]], {x: 524, top: 82, w: 218, gap: 14});
   }],
   /* 10 */ [25, 'The question', (g, s) => {
     g.say(on(s, .3), 320, 42, 'What we want to know', {tone: 'big', size: 23, w: 460});

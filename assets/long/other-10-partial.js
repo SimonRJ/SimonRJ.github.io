@@ -78,7 +78,7 @@ return {name: 'Folding stamps and maps: what is known', poster: 58, logic: {lega
   /* 13 */ [22, 'What is still open', (g, s) => {
     const z = 40; span(16).forEach(i => g.fade(go(s, 1.4 + i * .06, 1.8 + i * .06), () => { const x = 46 + (i % 4) * z, y = 100 + Math.floor(i / 4) * z; g.box(x, y, z - 2, z - 2, ...HUE[i % 8], 3, 2); g.text(x + z / 2 - 1, y + z / 2, i + 1, 16.5, C.ink); })); g.fade(go(s, 4, 4.6), () => { g.text(306, 146, '300 608', 27, C.deep); g.text(306, 180, 'piles', 18, C.soft); }); g.fade(go(s, 12, 12.6), () => { g.text(206, 306, '9 × 9 squares:', 18, C.soft); g.text(206, 340, '273 677 784 249 838 069 080', 22, C.ink); });
     g.say(on(s, .3), 320, 36, 'Maps are even harder.', {w: 610, size: 20.5, tone: 'bare'});
-    g.stack(s, [[1.6, 'Four families of folds must fit together at the same time.', {tone: 'gold'}], [7.5, 'Each larger size needs clever programs and a lot of computing.', {tone: 'blue'}], [12, 'The number for $9\times9$ is from December 2026.', {tone: 'green'}], [16.5, 'A formula for maps is far away.', {tone: 'red'}]], {x: 526, top: 80, w: 220, gap: 14});
+    g.stack(s, [[1.6, 'Four families of folds must fit together at the same time.', {tone: 'gold'}], [7.5, 'Each larger size needs clever programs and a lot of computing.', {tone: 'blue'}], [12, 'The number for $9\\times9$ is from December 2026.', {tone: 'green'}], [16.5, 'A formula for maps is far away.', {tone: 'red'}]], {x: 526, top: 80, w: 220, gap: 14});
   }],
   /* 14 */ [19, 'What is still open', (g, s) => {
     g.say(on(s, .2), 320, 36, 'The idea and the gap', {tone: 'big', size: 23, w: 500});
