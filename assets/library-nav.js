@@ -11,7 +11,7 @@ window.libraryProblemId = query => {
   const bar = document.getElementById('library-header');
   if (!bar) return;
   bar.innerHTML = `<div class="library-inner">
-    <a class="wordmark" href="/"><img src="/assets/mark.svg" alt="" width="34" height="34">Combinatorics Library</a>
+    <a class="wordmark" href="/"><img src="/assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a>
     <nav id="library-menu" aria-label="Library">
       <a href="/" data-section="home">Overview</a>
       <a href="/problems/" data-section="problems">Problems</a>
