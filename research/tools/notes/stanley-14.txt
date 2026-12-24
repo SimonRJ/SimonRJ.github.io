@@ -103,7 +103,6 @@ Points for a descent | One point for the box itself and one for each box above i
 = 1ncpvgrm | The sum is \mathrm{maj}(\sigma) .
 The sum | Add the points of all descents. | It is the first score. | try-0
 + If a shape has several columns, their values are added. So maj does not notice how the columns are arranged next to each other.
-? A column holds, from bottom to top, 1, 2, 3. What is maj? | 3 | 2 | 6 | 2 is a descent with 2 boxes from it upwards, 3 is one with 1 box: $2+1=3$.
 = 13xmt1je | The second count.
 The second score | It counts special triples of boxes. | It is less obvious than the first. | try-0
 + The first count compares numbers above each other. The second one mostly compares numbers next to each other, but it also looks at the row below. That is what makes it surprising.
@@ -166,7 +165,6 @@ A new description | We introduce a relation between boxes. | It replaces the tri
 Attacks | A box attacks the others in its row, and those in the row below that lie further left. | So only near boxes attack each other. | line
 + In the picture you can choose a box and see its “field of view”. It contains the boxes that follow in reading order, up to just before the box directly below.
 ~ attack
-? In the shape (3,2), which boxes does the upper left box attack? | Only the upper right box | The box below it | All lower boxes | It attacks the rest of its row. In the row below only boxes further left count, and there are none.
 = 1ff2j6z1g | Read the boxes row by row from the top, each row from left to right.
 Reading order | From left to right and from top to bottom, as in a book. | It decides which box of a pair comes first. | line
 + So the order begins at the top left and ends at the bottom right, as on a printed page. “First” and “last” always refer to this order.
@@ -262,7 +260,6 @@ A notation | The small letter in brackets tells which variable is used. | It is 
 Comparing shapes | $(2,1,1)\le(2,2)\le(3,1)\le(4)$: the first rows get longer. | It tells which shapes are “flatter”. | try-2
 + This is called the dominance order. Two shapes can also be incomparable, for example $(3,1,1,1)$ and $(2,2,2)$: after one row the first has more boxes, after three rows the second.
 ~ dominate
-? Which of these shapes is the smallest in this order? | (1,1,1,1) | (4) | (2,2) | Its first rows always contain the fewest boxes.
 = pthcfx16 | The reflected shape \mu' has the columns of \mu as rows.
 The reflected shape | $(3,1)$ becomes $(2,1,1)$. | It is needed for one of the properties. | try-2
 + Reflecting $(3,2)$ gives $(2,2,1)$: two columns of height 2 and one of height 1.
@@ -779,7 +776,6 @@ The rule | Choose $d$ different labels (not the corner), multiply, and add over 
 > $\widetilde K_{\lambda\mu}=q+q^2+t+qt$ | add them
 > $\lambda=(3,1,1)$ has $d=2$ | now add the products of two different labels: six terms
 ~ hook
-? What is the Macdonald number for $\mu=(2,1)$ and the hook $\lambda=(2,1)$? | q + t | qt | 1 + q + t | The labels are $1,q,t$. Without the corner, one of them is chosen: $q+t$.
 = gd1b9md.2 | Sketch of proof.
 The steps | We use only two letters. | It is enough for hooks. | hook
 + The trick is to restrict the formula to very few letters. For hooks this loses no information.
@@ -954,7 +950,6 @@ An example | Three boxes: the shapes $(3)$, $(2,1)$ and $(1,1,1)$. | The middle 
 > first row $1\,3$, below $2$ | 2 stands lower than 1: score 1
 > $t+t^2$ | the number for $\lambda=(2,1)$
 ~ tabmaj@2,1
-? How many standard fillings does the shape (3,1) have? | 3 | 4 | 6 | The number in the lower box can be 2, 3 or 4.
 = 1qvy35b2e | For general \mu and q=1 the product of such sums is again Schur-positi
 Other shapes | A product of positive sums is positive, by a classical rule. | So the case $q=1$ is settled. | hook
 + The rule says how a product of two Schur polynomials is written as a sum of Schur polynomials, and only non-negative numbers occur in it.

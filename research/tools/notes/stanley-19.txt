@@ -115,7 +115,6 @@ Only the cycle type counts | A cycle says how things move around: in $2,1,3$ the
 + Draw an arrow from each place to the number that stands there. The arrows always form closed circles, the cycles. For $w=23145$ they have the lengths 3, 1 and 1. The type is the list of these lengths; it is a partition of $n$.
 + For $n=4$ there are 24 rearrangements but only 5 types. So a class function is given by 5 numbers.
 ~ cycles
-? What are the cycle lengths of $w=2\,1\,4\,3$? | 2, 2 | 4 | 2, 1, 1 | 1 and 2 exchange places, and so do 3 and 4.
 = 1199inl1m | Such a function is called a class function, and d_f is called an imman
 The names | “Class function” because the types are classes of the group. “Immanant” is a word made up in imitation of determinant and permanent. | These sums have been studied since 1934. | imm
 + Determinant and permanent are the two best known immanants. The sign of a rearrangement depends only on its cycle lengths, so the determinant really belongs to this family.
@@ -162,7 +161,6 @@ The table for n = 3 | For $\lambda=(2,1)$ the values are: 0 for the identity, 2 
 = 1gjjkvl26 | You can check the averages by hand: there are one identity, three exch
 Check it | Average over blocks $(2,1)$: $\frac{0+2}2=1$. Average over all six: $\frac{0+3\cdot2+2\cdot(-3)}6=0$. | It works. | coef
 + These numbers 1, 3 and 2 add up to 6, the number of all rearrangements of three things. They are needed in every average over the full group.
-? Suppose a class function on three things has the values 1 (identity), 1 (exchange), 1 (three-cycle). What is its average over all six? | 1 | 6 | 1/3 | $(1+3\cdot1+2\cdot1)/6=1$.
 = z0f17d27 | The immanant with the weights \varphi^\lambda is non-negative on each 
 Conjecture 2 (Stembridge) | For size 3: $2(A+B+C)-3(D+E)\ge0$, where $A,\dots,E$ are products of entries. Section 12 proves this case by hand. | For general sizes it is open. | cones
 + Although the weights contain $-3$, the sum should never be negative if the table is totally non-negative. You can test this in the picture with the sliders, and see that it fails for a table which only has positive entries.
@@ -339,7 +337,6 @@ Corollary 8: what we gain | The verification settles Stembridge’s conjecture f
 = 2h57pf2s | And an immanant is non-negative on all totally non-negative tables of 
 A finite test | To decide about infinitely many tables it is enough to calculate on a few tables with zeros and ones: for size 10 there are 42. | It is a very useful result. | cones
 + In practice: somebody gives you a weight system for size 6 and asks whether its immanant can ever be negative on a good table. You evaluate it on 11 tables of zeros and ones, and you know the answer.
-? For size 4, how many tables must be tested to decide about an immanant? | 5 | 24 | infinitely many | There is one table $J_\mu$ for each partition of 4, and there are five partitions.
 = m6x1kxf | block 4. Stability
 Small sizes come for free | If the largest size is checked, all smaller ones are too. | It saves work and gives a test. | size
 + “Stability” means here: if we add things that do not move, the numbers do not change. So everything that happens at size 7 can also be seen at size 10.
@@ -382,7 +379,6 @@ Nothing changes | The number is the same. | So it occurs again at every larger s
 = 1tsu03t1n | So if the conjecture holds for size N , then it holds for all smaller 
 So one size is enough | A counterexample at size 7 would also be one at size 10. | Checking size 10 checks everything below. | size
 + This is the reason why the paper needs to check only size 10. Turn it around: if the conjecture is false somewhere, it stays false for every larger size.
-? The conjecture is true for size 10. What follows for size 8? | It is true for size 8 | Nothing | It must be checked again | Two fixed points turn each case of size 8 into a case of size 10 with the same number.
 = 1g8honev | The second part is the identity e of S_k .
 The added part | It does nothing: every point stays. | We calculate its numbers. | try-0
 + $e$ means that nothing is moved. It is the smallest element of the order.
@@ -773,7 +769,6 @@ Two lists of fractions | Each entry is a Kostka number divided by 3 or by 2. | W
 Neither is larger | $\frac13>0$, but $\frac13<\frac12$. | So the two shapes cannot be compared. | order
 + So there are good tables on which $N_{(3,1)}$ is larger, and others on which $N_{(2,2)}$ is larger. In the usual dominance order $(3,1)$ stands above $(2,2)$. Here they are not comparable.
 ~ fractions
-? For which test table is $N_{(2,2)}$ larger than $N_{(3,1)}$? | $J_{(2,2)}$ | $J_{(3,1)}$ | $J_{(4)}$ | There the fractions are $\frac12$ and $\frac13$.
 = 1fldqv6h | This order is subtle.
 More complicated than expected | One might expect the usual order of partitions. | The next lines show the differences. | order
 + In the dominance order one shape is larger if its first rows together always contain at least as many boxes. One might think that this also decides about immanants.
@@ -902,7 +897,6 @@ Only one block survives | The corner belongs to $w$ only. | So the others vanish
 = 11vbqflv | Then d_f\geq0 gives a_w\geq0 in the limit.
 The coefficient is not negative | In the limit the sum is $a_w$ times a positive number. | The first direction is done. | newton
 + $d_f$ tends to $a_w$ times a positive number. If $d_f$ is never negative, its limit is not negative either.
-? Why must the corner belong to $w$ alone? | Otherwise the limit would mix several coefficients | Otherwise it would not be a corner | Because $a_w$ is positive | If $\mathrm{Imm}_v$ contained the corner too, the limit would be a combination of $a_w$ and $a_v$, and nothing would follow for $a_w$ alone.
 = 1bpc42ti | The converse (outline).
 The other direction | It is only outlined. | It needs an argument about limits. | newton
 + Here one starts with an isolated $w$ and has to find a corner. This is harder, since one only knows something about inequalities.
@@ -924,7 +918,6 @@ Size 3 | All six are isolated. | So here the simple criterion is right. | newton
 = 1r4zdbw2j | For n=4 and n=5 the isolated w are exactly those that do not contain t
 Sizes 4 and 5 | An element contains the pattern $3412$ if four of its entries are in this relative order. Such elements, and those with $4231$, are not isolated. | The same two patterns decide in geometry whether a space is smooth. | newton
 + In $w=53412$ the entries 3, 4, 1, 2 have the order 3412, so this $w$ contains the pattern. For size 4 only the two patterns themselves are excluded: $24-2=22$.
-? Is $w=4\,2\,3\,1$ isolated? | No, it is itself one of the two patterns | Yes | Only for size 5 | The two excluded elements of size 4 are 3412 and 4231.
 = 7fswpy22 | Use three factors with parameters t_1,t_2,t_3 below the diagonal and t
 Size 3 in detail | Six parameters are enough. | We can calculate everything. | newton
 + Below the diagonal means: a road going down, above: a road going up. Three and three are enough for size 3.

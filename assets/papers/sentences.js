@@ -68,7 +68,7 @@ function apply(P,body,mark){
   const tex=[...el.querySelectorAll(math),...(el.matches(math)?[el]:[])].map(m=>m.dataset.tex).join(' ; ');
   const old=X[id]||{},n={kind:x[4]||kind||old.kind||'Sentence',head:x[0],say:x[1],why:x[2]||undefined,sym:symbols(tex)};
   if(x[3]&&x[3]!=='-'){const [v,at]=x[3].split('@');n.viz=v;if(at!=null)n.at=at}
-  const more=x[5];if(more){if(more.p)n.say='<p>'+n.say+'</p>'+more.p.map(t=>'<p class="more">'+t+'</p>').join('');n.work=more.w;n.check=more.q}
+  const more=x[5];if(more){if(more.p)n.say='<p>'+n.say+'</p>'+more.p.map(t=>'<p class="more">'+t+'</p>').join('');n.work=more.w}
   if(old.note)n.note=old.note;
   X[id]=n;made.add(id);
   for(const f of el.querySelectorAll(math+'[data-r]'))X[f.dataset.r]={...n,kind:'Formula',note:undefined};

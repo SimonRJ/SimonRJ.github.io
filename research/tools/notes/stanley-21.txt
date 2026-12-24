@@ -91,7 +91,6 @@ The name | Each talk is an interval of time, and all have the length 1. | These 
 Proper colourings | Rooms become colours. Joined points never have the same colour. | You can try it in the activity. | try-0
 + Joined points are called neighbours. For a triangle you need three colours. For a path $1$–$2$–$3$ two colours are enough: red, blue, red.
 + A colour may be used many times, as long as no two of its points are joined. In the picture you can try to break the rule; it will tell you where.
-? A path has the points 1–2–3. How many proper colourings are there with exactly 2 colours available? | 2 | 6 | 8 | Point 1 has 2 choices, and after that each neighbour must take the other colour.
 = fit5b41c | We can store the whole timetable in a short list of numbers.
 A short description | Instead of a picture we want a list of numbers. | It will control the falling boxes later. | stairs
 + A drawing is good for the eye but bad for a proof. A list of numbers can be compared, sorted and changed step by step. In Section 5 we will change one entry of the list by 1 and watch what happens.
@@ -110,7 +109,6 @@ Read off the conflicts | With $e(5)=2$ talk 5 overlaps the talks 3 and 4. | The 
 A staircase | The numbers rise or stay the same, because a later talk cannot have fewer finished ones. For three talks there are five lists: $000,001,002,011,012$. | You can change the steps in the activity. | try-1
 + The first condition says that a talk cannot be over before it has begun. The second says that finished talks stay finished. Every list with these two properties really comes from a timetable, so we may work with lists only.
 + The number of such lists is $1,2,5,14,42,\dots$, the famous Catalan numbers.
-? Which of these lists is a timetable? | 0,0,1,1 | 0,1,0,2 | 0,0,3,1 | The list must never go down, and $e(j)$ must be smaller than $j$.
 = wlkp9nl | Now count more precisely.
 More than the number | We also record which colours are used, and how often. | So we get a polynomial instead of a number. | try-0
 + The plain number of colourings with 3 colours is only one number. We want to see <b>how often each colour is used</b>, because that information will show a pattern that the plain number hides.
@@ -132,7 +130,6 @@ The simplest network | All talks overlap, so each needs its own room. | We calcu
 = 1ubopqy1c | The sum of all products of k different variables is called
 The simple pieces | For $k=2$: $x_1x_2+x_1x_3+x_2x_3+\cdots$ | They are called elementary symmetric functions. | coef
 + Here order plays no role: $x_1x_2$ and $x_2x_1$ are the same product and are written once. With only three variables, $e_1=x_1+x_2+x_3$, $e_2=x_1x_2+x_1x_3+x_2x_3$ and $e_3=x_1x_2x_3$.
-? What is $e_2$ at $x_1=1$, $x_2=2$, $x_3=3$? | 11 | 6 | 12 | $1\cdot2+1\cdot3+2\cdot3=2+3+6=11$.
 = 12gfthe1o | e_k=x_1x_2\cdots x_k+\cdots,\qquad\text{so}\quad X=k!\,e_k\ \text{ for
 The function of the complete network | Each choice of $k$ colours can be distributed in $k!$ ways. So we get $k!$ times the simple piece. | It is the first example of the conjecture: the coefficient is positive. | coef
 + Take $k=3$ and the colours 1, 2, 5. The product $x_1x_2x_5$ appears once in $e_3$. But the three talks can receive these colours in $3!=6$ orders. So it appears 6 times in $X$.
@@ -170,7 +167,6 @@ A condition is needed | The claim is not true for all networks. | The next examp
 = 1oga1mh15 | Take a star with one centre and three outer points.
 A star | One talk overlaps three others that do not overlap each other. This picture is called a claw. | It cannot come from talks of equal length. | try-2
 + The centre is a long talk, say from 9 to 12. The outer points are three short talks that follow each other within this time. Each short one overlaps the long one, but no two short ones overlap. This needs different lengths.
-? Why can talks of equal length never form a claw? | A talk of one hour cannot overlap three separate talks of one hour | Four talks always need four rooms | A claw has too many lines | The middle talk lies between the first and the last. So a talk that overlaps both the first and the last must be longer than the middle one, which takes one hour.
 = 1mk9hj9f | Our program finds
 Calculated | The coefficients can be found by hand or by computer. | Look at the signs. | try-3
 + You can do it with the same method as for the path: count how often $x_1^3x_2$, $x_1^2x_2x_3$ and $x_1x_2x_3x_4$ occur, and then remove one building block after the other.
@@ -236,7 +232,6 @@ Colours are numbers | Room 1, room 2, room 3, and so on. | Now one can say which
 = 1on4nlz1d | A line between talks i\lt j is a rise if j has the larger colour.
 Rises | Talk 2 overlaps talk 1 and has the larger room number: a rise. | Each line is a rise or not. | try-0
 + Example: talk 1 has colour 3 and talk 2 has colour 5: a rise. If talk 1 has colour 5 and talk 2 has colour 3, it is not a rise. Equal colours cannot occur on a line.
-? The path 1–2–3 has the colours 2, 5, 1. How many rises are there? | 1 | 0 | 2 | From talk 1 to 2 the colour goes from 2 up to 5: a rise. From talk 2 to 3 it goes down.
 = j1dbd3z | A colouring with r rises gets the weight q^r .
 The weight | With 3 rises the weight is $q^3$. | So the colourings are sorted by rises. | try-0
 + So colourings are sorted into drawers: no rise, one rise, two rises, and so on. The exponent of $q$ is the label of the drawer.
@@ -332,7 +327,6 @@ Hikita’s fractions | Above: distances from $c$ to all red starts. Below: dista
 > top: $(4-2)(4-5)=2\cdot(-1)=-2$ | distances to the red starts
 > bottom: $(4-1)(4-6)=3\cdot(-2)=-6$ | distances to the other white starts
 > $\varphi_4=\dfrac{-2}{-6}=\dfrac13$ | the signs cancel
-? White starts at 1 and 3, red at 2, and $q=1$. What is $\varphi_1$? | 1/2 | 1/3 | 2/3 | Top: $1-2=-1$. Bottom: $1-3=-2$. The quotient is $\frac12$.
 ~ pairs@1
 = 14lqc2hi | Box 1 falls on column 1.
 Example 4: three talks in a row | $e=(0,0,1)$. The first box has only one place. | We follow the process. | drop
@@ -379,7 +373,6 @@ Equal numbers | After a white start $w_i$ there follow as many red starts as whi
 = hl1nhw18 | So above and below there are equally many minus signs.
 The fraction is positive | An even number of minus signs. | The first claim is proved. | share
 + Two minus signs cancel in a fraction if one is on top and one below. Because they come in pairs, all of them cancel. Paint your own columns in the picture and watch the count.
-? In which case would $\varphi_c$ be negative? | Never, for $q>0$ | When $c$ is the last white start | When there are many red columns | To the right of $c$ there are always equally many red and white starts.
 = rq4p91h | Write u_c=q^{-c} (for q\neq1 ).
 A change of variables | Each column gets the number $q^{-c}$. | The brackets become simple differences. | share
 + For $q=2$ the columns 1, 2, 3 get the numbers $\frac12,\frac14,\frac18$. The numbers are different for different columns, and that is all we need. The case $q=1$ must be excluded here, since then all $u_c$ would be 1.
@@ -439,7 +432,6 @@ The formula | Coefficient = probability times a positive number. For the example
 > shape $(3,1)$: $\frac13\cdot3!\cdot1!=2$ | the coefficient of $e_3e_1$
 > shape $(4)$: $\frac16\cdot4!=4$ | the coefficient of $e_4$
 ~ tree@5
-? A shape $(3)$ is reached with probability $\frac12$, and $q=1$. What is the coefficient of $e_3$? | 3 | 1/2 | 6 | Multiply by $3!=6$: $\frac12\cdot6=3$.
 = 1cd5ycmj | block 5. The modular law
 How to prove an equality | We do not calculate both sides. We show that both obey the same law. | It is an efficient strategy. | twins
 + Both sides of the theorem are hard to calculate for large timetables. A direct comparison would be hopeless. So we compare how both sides <b>change</b> when the timetable changes a little.
@@ -594,7 +586,6 @@ The fraction | For $q=1$: $h(c,d)=\frac{c-d-1}{c-d}$, for example $h(4,1)=\frac2
 > $h(5,2)=\dfrac{[5-2-1]}{[5-2]}=\dfrac{[2]}{[3]}$ | at $q=1$ this is $\frac23$
 > $h(2,5)=\dfrac{[2-5-1]}{[2-5]}=\dfrac{[-4]}{[-3]}$ | at $q=1$ this is $\frac43$
 > $\frac23+\frac43=2$ | the first hint at identity (A)
-? What is $h(4,3)$ at $q=1$? | 0 | 1/2 | 1 | $\frac{4-3-1}{4-3}=0$. Directly to the right of a new white column no box can fall any more.
 = qiub3y1o | If column d turns from red to white, then \Psi(z) gets the factor \fra
 Lemma 9 | The helper function gets a simple factor. | From this the change of the chances follows. | share
 + The function $\Psi$ contains all chances. So instead of following each chance we follow this one function, and we find that it is simply multiplied by a fraction.
@@ -994,7 +985,6 @@ Count the columns | Large groups reach further to the right. | The order of the 
 = 1aasxwo1k | This is the shape whose rows are the group sizes in decreasing order.
 The final shape | Its rows are the sizes of the groups. | The lemma is proved. | shapes
 + So the order of the groups in time plays no role for the final shape. This fits Lemma 3, where the product $e_{\alpha_1}e_{\alpha_2}\cdots$ does not depend on the order either.
-? Three groups have the sizes 1, 3, 3. Which rows does the final pile have? | 3, 3, 1 | 1, 3, 3 | 7 | The rows are the group sizes, sorted from large to small.
 = 1vnrvouf | Proof of Theorem 6.
 The proof of the main theorem | All three tasks are done. | We put them together. | drop
 + Every piece has been prepared. What remains is to put them side by side.

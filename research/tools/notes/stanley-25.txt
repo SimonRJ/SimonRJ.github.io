@@ -85,7 +85,6 @@ First example: arrows | Vectors are arrows from one point, such as $(1,0)$, $(0,
 = bpqau01o | A subset is independent if none of its vectors can be made from the ot
 Independent arrows | $(1,0)$ and $(0,1)$ are independent. If you add $(1,1)$, the set is no longer independent, because $(1,1)=(1,0)+(0,1)$. | An independent set contains nothing superfluous. | span
 + “Made from the others” means: stretched, turned around and added. For arrows on one line, two are already dependent, because one is a multiple of the other.
-? Which set of arrows is independent? | $(1,0)$ and $(1,1)$ | $(1,0)$, $(0,1)$ and $(1,1)$ | $(1,2)$ and $(2,4)$ | $(2,4)$ is twice $(1,2)$, and in the plane three arrows are always dependent.
 = 15qsq3ev | Or let E be the set of lines of a network.
 Second example: roads | Think of towns joined by roads. The elements are now the roads, not the towns. | It looks quite different from arrows, but the same rules will hold. | span
 + In the pictures there are four towns and six roads, numbered 1 to 6. This network will be our example through the whole page.
@@ -156,7 +155,6 @@ The main theorem | Named after the three authors. | It is Theorem 1. | hill
 Both sequences are log-concave | Test it with $1,6,15,16$: $6^2=36\ge1\cdot15$ and $15^2=225\ge6\cdot16=96$. | It excludes valleys: such a sequence can never go down and up again. | hill
 + An equivalent way to say it: the growth factors $\frac{a_{k+1}}{a_k}$ become smaller and smaller. As long as they are above 1 the sequence rises, afterwards it falls. So there is only one peak.
 ~ ratio
-? Is the sequence 1, 4, 3, 4 log-concave? | No | Yes | Only if one ignores signs | $3^2=9$ is smaller than $4\cdot4=16$: there is a valley.
 = 1qgrhc0v | Since \chi(1)=0 , one can divide by \lambda-1 .
 One factor can be removed | With one colour you cannot colour a network that has a road, so the polynomial is 0 at $\lambda=1$. Therefore $\lambda-1$ is a factor. | The remaining polynomial has smaller coefficients. | hill
 + For matroids in general it follows from the formula: at $\lambda=1$ the sets with and without a fixed element cancel in pairs.
@@ -208,7 +206,6 @@ Two rules | The first makes many products zero, the second identifies certain su
 = t7p0ae19 | x_F\,x_G=0 if neither of the flats F and G contains the other.
 Rule 1: only nested flats | A product is 0 unless one flat lies inside the other. Two different points give 0. A point and a line give something only if the point lies on the line. | Only chains of flats survive. | table
 + $x_1x_2=0$, because the roads 1 and 2 are different points. $x_1x_{124}$ is not 0, because road 1 lies in the triangle 124. In the picture you can multiply any two flats.
-? Which product is 0? | $x_{124}\,x_{135}$ | $x_1\,x_{124}$ | $x_6\,x_{16}$ | Neither of the two triangles contains the other.
 = 11yylfu1f | The sum \displaystyle\sum_{F\ni i}x_F is the same for all elements i .
 Rule 2: equal sums | Take all flats through the element $i$ and add their variables. For another element you add other variables, but the result counts as the same. | It allows us to replace one element by another: the main trick of all proofs here. | light
 + For $i=1$ the sum is $x_1+x_{124}+x_{135}+x_{16}$, for $i=2$ it is $x_2+x_{124}+x_{236}+x_{25}$. These are different symbols, but in the ring they count as equal.
@@ -372,7 +369,6 @@ Lemma 7: one plus sign gives an inequality | In ordinary geometry $(a\cdot b)^2\
 = r132snx | Then (a\cdot b)^2\geq(a\cdot a)(b\cdot b) for all a .
 The inequality | If $a\cdot a$, $a\cdot b$, $b\cdot b$ are three neighbouring numbers, it says: middle squared is at least the product of the outer ones. | Compare with $m_k^2\ge m_{k-1}m_{k+1}$. | light
 + In ordinary geometry both sides would be compared the other way round. The single minus sign changes everything.
-? For ordinary arrows $a=(1,0)$, $b=(0,1)$: is $(a\cdot b)^2\ge(a\cdot a)(b\cdot b)$? | No, $0\lt1$ | Yes | Both sides are equal | In ordinary geometry all signs are plus, so the lemma does not apply.
 = i39496o | If b\cdot b=0 , the right side is 0.
 An easy case | The left side is a square and never negative. | Nothing to show. | light
 + $0\cdot(a\cdot a)=0$, and a square is never negative.
@@ -889,7 +885,6 @@ The two tests | $36\ge15$ and $225\ge96$. | Both hold with a large reserve. | tr
 A stronger form | Divide by the number of all sets of the same size: $\frac11,\frac66,\frac{15}{15},\frac{16}{20}$, so $1,1,1,0.8$. This sequence is log-concave too. | It is Mason’s strongest conjecture, proved around 2018. | try-2
 + In the picture the grey bars are all sets of a given size, the green part is the share of independent ones.
 ~ mason
-? For the network, what is the share of independent sets among all sets with 3 roads? | 16/20 | 16/15 | 1 | There are $\binom63=20$ sets, and 4 of them are triangles.
 = y5k9t1t | block 11. Deletion and contraction
 Remove a road or shrink it | There is an old method for calculating $\chi$ step by step. We see why it does not prove the theorem. | It shows what the new method adds. | flips
 + Such step-by-step methods are the first thing one tries. It is instructive to see where they stop.

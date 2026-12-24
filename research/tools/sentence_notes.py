@@ -10,7 +10,6 @@ head | say | why | viz [| kind]       its note. viz is a key of the reader's own
                                       viz@state opens a picture at a frame or in a given state
 + text                                a further paragraph of the explanation
 > step | reason                       one line of a small calculation that the reader plays step by step
-? question | right | wrong ... | why  a question to try
 ~ viz@state                           another picture for this part
 
 python3 research/tools/sentence_notes.py [slug ...]
@@ -45,16 +44,13 @@ def read(slug):
         elif l.startswith('@s '): a, b = l[3:].split(' | ', 1); symbols.append([a.strip(), safe(b.strip())])
         elif l.startswith('@l '): a, b = l[3:].split(' | ', 1); letters.append([a.strip(), safe(b.strip())])
         elif l.startswith('= '): key, row = l[2:].split(' | ')[0].strip(), None
-        elif l[:2] in ('+ ', '> ', '? ', '~ ') and row:
+        elif l[:2] in ('+ ', '> ', '~ ') and row:
             c = [safe(x) for x in cells(l[2:])]
             if l[0] == '~': row[3] = c[0]; continue
             while len(row) < 5: row.append('')
             if len(row) < 6: row.append({})
             if l[0] == '+': row[5].setdefault('p', []).append(' | '.join(c))
-            elif l[0] == '>': row[5].setdefault('w', []).append([c[0], ' '.join(c[1:])])
-            else:
-                if len(c) < 4: raise SystemExit(f'{slug}: a question needs two answers and a reason: {l[:80]}')
-                row[5]['q'] = [c[0], c[1:-1], c[-1]]
+            else: row[5].setdefault('w', []).append([c[0], ' '.join(c[1:])])
         else:
             row = [safe(c) for c in cells(l)]
             if key is None or key in notes or len(row) < 3: raise SystemExit(f'{slug}: bad line {l[:100]}')

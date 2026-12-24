@@ -165,7 +165,6 @@ function render(el, isPreview) {
  if (x.detail) out += '<div class="p-detail"><h3>In plain terms</h3>' + x.detail + '</div>';
  if (x.deep) out += '<div class="p-deep"><h3>In more depth</h3><p>' + x.deep + '</p></div>';
  if (x.why) out += '<div class="p-why"><h3>Why it is here</h3><p>' + x.why + '</p></div>';
- if (x.check) out += '<div class="p-check" id="pcheck"></div>';
  if (x.flow && (x.flow.from || x.flow.to)) out += '<div class="p-flow"><h3>The thread of the argument</h3><ol>' +
   [['from', 'Just before'], ['here', 'You are here'], ['to', 'This leads to']].map(function (w) {
    var id = x.flow[w[0]]; if (w[0] === 'here') return '<li class="now"><span>' + w[1] + '</span><b>' + x.head + '</b></li>';
@@ -183,7 +182,6 @@ function render(el, isPreview) {
  }
  if (show) mountPicture($('#pshow'), show);
  if (x.work) worked($('#pwork'), x.work);
- if (x.check) checkYourself($('#pcheck'), x.check);
  doc.body.classList.add('has-sel');
  doc.body.classList.remove('sheet-min');
  if (typeof P.selected === 'function') P.selected(id, i, walk.length, !!isPreview);
@@ -219,7 +217,7 @@ window.smoothSvg = function (svg, before, time) {
   if (u < 1) requestAnimationFrame(step);
  })(t0);
 };
-/* A small calculation that appears line by line, and a question to try. Both come from the notes of the paper. */
+/* A small calculation that appears line by line. It comes from the notes of the paper. */
 var workTimer;
 function worked(box, lines) {
  clearTimeout(workTimer);
@@ -242,18 +240,6 @@ function worked(box, lines) {
  next.onclick = function () { stop(); if (at >= lines.length) { ol.innerHTML = ''; at = 0; } add(); };
  play.onclick = function () { if (going) stop(); else { going = true; run(); } };
  add();
-}
-function checkYourself(box, q) {
- var opts = q[1].map(function (t, i) { return [t, !i]; }), n = q[0].length % opts.length;
- opts = opts.slice(n).concat(opts.slice(0, n));
- box.innerHTML = '<h3>Check yourself</h3><p>' + q[0] + '</p><div class="p-opts">' + opts.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + o[0] + '</button>'; }).join('') + '</div><p class="p-ans" aria-live="polite"></p>';
- math(box);
- $$('button', box).forEach(function (b) { b.onclick = function () {
-  var right = opts[+b.dataset.i][1];
-  $$('button', box).forEach(function (c) { c.classList.remove('yes', 'no'); });
-  b.classList.add(right ? 'yes' : 'no');
-  var a = $('.p-ans', box); a.innerHTML = right ? '<b>Right.</b> ' + q[2] : '<b>Not this one.</b> Look at the explanation above and try again.'; math(a);
- }; });
 }
 function stripTags(s) { return s.replace(/<[^>]+>/g, ''); }
 function kindClass(k) {
