@@ -2,7 +2,7 @@ longFilms.add('other-08-partial', K => {
 const {span, mod, C, go, mix, on, card} = K;
 /* ---- runners against one who stands still ---- */
 const TURN = 2 * Math.PI, gap = x => { const f = mod(x, 1); return Math.min(f, 1 - f); }, near = (v, t) => Math.min(...v.map(w => gap(w * t))), gcd = (a, b) => b ? gcd(b, a % b) : a;
-const LIMIT = 12 ** 3, FORCED = [12, 5, 7, 11], DIGITS = [[14, 291, 149], [15, 352, 181]], SMALL = [[1, 1, 1], [1, 1, 2], [1, 2, 2], [2, 2, 2]].map(v => [v, [1, 2].map(a => Math.round(5 * near(v, a / 5)))]);
+const LIMIT = 12 ** 3, FORCED = [12, 5, 7, 11], DIGITS = [[14, 292, 149], [15, 352, 181]], SMALL = [[1, 1, 1], [1, 1, 2], [1, 2, 2], [2, 2, 2]].map(v => [v, [1, 2].map(a => Math.round(5 * near(v, a / 5)))]);
 // All lists of three remainders modulo 5·m, none divisible by 5: 'time' if some time a/(5m) works, 'shared' if two of them share a factor with m.
 const sort = (p, m) => { const N = p * m, fit = span(N).map(r => span(N).map(a => 4 * Math.min(r * a % N, N - r * a % N) >= N)), out = []; for (let a = 1; a <= N / 2; a++) if (a % p) for (let b = a; b <= N / 2; b++) if (b % p) for (let c = b; c <= N / 2; c++) if (c % p) out.push(span(N).some(t => fit[a][t] && fit[b][t] && fit[c][t]) ? 'time' : [[a, b], [a, c], [b, c]].some(([x, y]) => gcd(gcd(x, y), m) > 1) ? 'shared' : 'bad'); return out; };
 const ALL = sort(5, 8), TIME = ALL.filter(x => x === 'time').length, SHARED = ALL.filter(x => x === 'shared').length, EXAMPLE = [1, 3, 4], WHEN = span(40).find(a => near(EXAMPLE, a / 40) >= 1 / 4), PAIR = [8, 16, 1], T0 = 1 / 24;
@@ -79,8 +79,8 @@ return {name: 'The lonely runner: what is known', poster: 207, logic: {near, LIM
   /* 13 */ [24, 'What is still open', (g, s) => {
     [['up to 13', 'solved in papers', C.mint, C.teal], ['14 and 15', 'preprint, 2026', C.mint, C.teal], ['16 and 17', 'reported, not confirmed', C.gold, C.brown], ['18 and more', 'open', C.blush, C.red]].forEach(([k, t, a, b], i) => g.fade(go(s, 1.6 + i * 2.2, 2.2 + i * 2.2), () => { const y = 100 + i * 56; g.box(32, y - 22, 124, 44, a, b, 7, 2.5); g.text(94, y, k, 18.5, C.ink); g.text(172, y, t, 18, C.ink, 'left'); }));
     g.say(on(s, .3), 320, 36, 'Where do we stand?', {w: 610, size: 21, tone: 'bare'});
-    g.stack(s, [[1.6, 'The proofs for 14 and 15 runners need large computer searches.', {tone: 'blue'}], [6, 'Reports for 16 and 17 are new. They still need checking.', {tone: 'gold'}], [10, 'Each new number needs a longer search.', {tone: 'red'}]], {x: 522, top: 64, w: 226, gap: 10});
-    g.say(on(s, 14), 320, 376, 'Another way, in two preprints from December 2026: for large $n$ it is always true when all speeds are whole numbers up to a bit more than $2n$.', {w: 590, tone: 'green'});
+    g.stack(s, [[1.6, 'The proofs for 14 and 15 runners need large computer searches.', {tone: 'blue'}], [6, 'Reports for 16 and 17 are new. They still need checking.', {tone: 'gold'}], [10, 'Each new number needs a longer search.', {tone: 'red'}]], {x: 522, top: 62, w: 226, gap: 8});
+    g.say(on(s, 14), 320, 384, 'Another way, in two preprints from December 2026: for large $n$ it is always true when all speeds are whole numbers up to a bit more than $2n$.', {w: 590, tone: 'green'});
   }],
   /* 14 */ [19, 'What is still open', (g, s) => {
     g.say(on(s, .2), 320, 36, 'The idea and the gap', {tone: 'big', size: 23, w: 500});
