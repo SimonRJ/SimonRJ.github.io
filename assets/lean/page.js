@@ -244,13 +244,13 @@
     if (q.zip) list.push(el('a', { class: 'ln-btn', href: q.zip, download: '', text: 'Download all files (' + LV.kb(q.zipBytes) + ')' }));
     else if (q.slug === 'opac-018') list.push(el('a', { class: 'ln-btn', href: q.archive, download: '', text: 'Download Li’s project · v1.0.0' }));
     list.push(out(q.browse, 'This version on GitHub ↗', 'ln-btn alt'));
-    if (!isOwn(q)) list.push(el('a', { class: 'ln-btn alt', href: '/rights/#' + q.slug + '-code', text: 'Licence and credits' }));
+    if (!isOwn(q)) list.push(el('a', { class: 'ln-btn alt', href: '../rights/#' + q.slug + '-code', text: 'Licence and credits' }));
     return el('div', { class: 'ln-btns' }, list);
   }
   function proofBox(s, q) {
     if (linkOnly(q)) return box('proof', 'Files and proof', [
       el('p', { class: 'ln-lead', text: 'This library links to the project and keeps no copy of its files. Read the source and its terms at the original host.' }), facts(q),
-      el('div', { class: 'ln-btns' }, [out(q.browse, 'Open the original Lean source ↗', 'ln-btn'), el('a', { class: 'ln-btn alt', href: '/rights/#' + q.slug + '-code', text: 'Licence and credits' })])
+      el('div', { class: 'ln-btns' }, [out(q.browse, 'Open the original Lean source ↗', 'ln-btn'), el('a', { class: 'ln-btn alt', href: '../rights/#' + q.slug + '-code', text: 'Licence and credits' })])
     ]);
     const host = el('div', { id: 'ln-viewer' });
     const instance = viewer = new LV.Viewer(host, { root: '', assets: '../assets/lean/', wordList: false, full: true });
@@ -305,7 +305,7 @@
       step('Get the files', get),
       step('Install Lean', [para('Follow the <a href="https://lean-lang.org/install/" target="_blank" rel="noopener">Lean installation guide</a>. The tool <b>elan</b> reads <code>lean-toolchain</code> and picks the right version. In the project folder your terminal should report Lean ' + esc(version) + '.'), pre('lean --version')]),
       step('Build the project', build), step('Check the axioms', axioms),
-      step('Compare the claim', [para('Compare the definitions, the wording and the assumptions with the <a href="/problems/' + id + '.html">problem</a>. An axiom report leaves out assumptions that a theorem takes as inputs.')])
+      step('Compare the claim', [para('Compare the definitions, the wording and the assumptions with the <a href="../problems/' + id + '.html">problem</a>. An axiom report leaves out assumptions that a theorem takes as inputs.')])
     ];
     if (q.slug === 'opac-001') steps.push(step('Replay the kernel checks', [para('Use the Git checkout above. This script builds the files without Lake and replays every module with leanchecker.'), pre('bash verify.sh')]));
     if (q.slug === 'opac-038' || q.slug === 'stanley-22') steps.push(step('Replay the kernel checks', [

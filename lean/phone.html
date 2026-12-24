@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><title>phone</title><style>body{margin:0;background:#888;display:flex;gap:20px}iframe{width:390px;height:844px;border:0;background:#fff}</style>
+<iframe id=f></iframe><iframe id=g></iframe><script>const [a,b]=location.hash.slice(1).split('|');f.src='index.html#'+a;g.src='index.html#'+(b||a)
+addEventListener('message',()=>{})
+const out=document.createElement('pre');document.body.append(out)
+setInterval(()=>{let s='';for(const x of [f,g]){const d=x.contentDocument;if(!d.body)continue;const w=d.documentElement.clientWidth;s+=x.contentWindow.location.hash+' page '+d.documentElement.scrollWidth+'/'+w+'\n';d.querySelectorAll('main *').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>w+1&&r.width&&!e.closest('.katex-mathml'))s+=e.className+' '+Math.round(r.right)+'\n'});d.querySelectorAll('.katex-display').forEach(e=>{if(e.scrollWidth>e.clientWidth+1||e.style.fontSize)s+='math '+e.style.fontSize+' '+e.scrollWidth+'/'+e.clientWidth+'\n'})}out.textContent=s.slice(0,1500)},1500)</script>

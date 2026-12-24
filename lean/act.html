@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>act</title><style>body{margin:0;background:#bbb;display:flex;gap:10px;align-items:flex-start}iframe{border:0;background:#fff}</style><body><script>
+// #width:height:address:script , several separated by ;;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+setTimeout(()=>decodeURIComponent(location.hash.slice(1)).split(';;').forEach(x=>{const [w,h,u,name]=x.split('|');const f=document.createElement('iframe');f.width=w;f.height=h;f.src=(/^\.\./.test(u)?'':'index.html')+u;document.body.append(f);
+f.onload=async()=>{const W=f.contentWindow,d=f.contentDocument,q=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)];await wait(1800);
+const A={none(){},lean(){all('#proved .seg button')[1].click()},files(){q('.ln-file-toggle').click();const i=q('.ln-files input');if(i&&!i.hidden){i.value='limit';i.dispatchEvent(new W.Event('input'))}q('.ln-picker').scrollIntoView()},
+full(){all('.lv-ctl,.lv-controls button').find(b=>/Full/.test(b.textContent)).click()},only(){all('.ln-tools button')[1].click()},search(){const i=q('#q');i.value='pfaff';i.dispatchEvent(new W.Event('input',{bubbles:true}))},
+record(){q('#record').scrollIntoView();all('#record details').forEach(e=>e.open=true)},scope(){q('#scope').scrollIntoView()},proof(){q('#proof').scrollIntoView()},proved(){q('#proved').scrollIntoView()},see(){all('.ln-link').find(b=>/proof/.test(b.textContent)).click()},
+async next(){all('.pager a')[1].click();await wait(700);all('.pager a')[1].click()},index(){q('#index-toggle').click()},async back(){for(const i of [30,60,85]){all('#tree .navlink')[i].click();await wait(900)}W.history.back()},
+async play(){all('.lv-controls button').find(b=>/Play/.test(b.textContent)).click()},showall(){all('.lv-controls button').find(b=>/Show all/.test(b.textContent)).click();q('#ln-viewer').scrollIntoView()}};
+for(const n of (name||'none').split('+')){await A[n]();await wait(500)}}}),6500)</script>

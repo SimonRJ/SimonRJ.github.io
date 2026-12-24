@@ -8,18 +8,18 @@ window.libraryProblemId = query => {
 };
 
 // The first problem in the list, with the list open. check_library.py compares it with the list.
-window.firstProblem = '/problems/ss-01.html#list';
+window.firstProblem = '../problems/ss-01.html#list';
 
 (() => {
   const bar = document.getElementById('library-header');
   if (!bar) return;
   bar.innerHTML = `<div class="library-inner">
-    <a class="wordmark" href="/"><img src="/assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a>
+    <a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a>
     <nav id="library-menu" aria-label="Library">
       <a href="/" data-section="home">Overview</a>
       <a href="${window.firstProblem}" data-section="problems">Problems</a>
-      <a href="/lean/" data-section="lean">Lean projects</a>
-      <a href="/publications/" data-section="publications">Publications</a>
+      <a href="../lean/" data-section="lean">Lean projects</a>
+      <a href="../publications/" data-section="publications">Publications</a>
       <a href="/simons-six/" data-section="six">Simon’s Six</a>
       <a href="/#guide" data-section="guide">Guide</a>
     </nav>
@@ -27,7 +27,7 @@ window.firstProblem = '/problems/ss-01.html#list';
     <button id="library-toggle" type="button" aria-controls="library-menu" aria-expanded="false">Menu <span aria-hidden="true"></span></button>
   </div>`;
   const rights = document.createElement('a');
-  rights.href = '/rights/';
+  rights.href = '../rights/';
   rights.textContent = 'Rights & credits';
   rights.style.cssText = 'display:block;width:fit-content;margin:20px auto 48px;color:#08665a;font:13px system-ui';
   const privacy = document.createElement('a');
