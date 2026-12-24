@@ -23,8 +23,8 @@ return {name: 'Counting the faces of a sphere: the problem', poster: 152, logic:
     g.say(on(s, 11.4), 490, 324, 'We call it a **triangulated sphere**. Every edge belongs to exactly two triangles.', {w: 250, tone: 'blue'});
   }],
   /* 2 */ [20, 'Wrapping a ball', (g, s) => {
-    g.say(on(s, .3), 320, 32, 'There are many ways to do it. Count each one.', {tone: 'bare', size: 21, w: 560});
-    [[TETRA, 'tetra', 74], [OCTAHEDRON, 'octa', 82], [ICOSA, 'icosa', 84]].forEach(([S, key, u], i) => { const x = 116 + i * 204, a = .8 + i * 1.6; g.fade(on(s, a), () => solid(g, S, x, 126, u, s * .4 + i, {dots: 5})); const [v, e, t] = LISTS[key]; [[v, 'corners'], [e, 'edges'], [t, 'triangles']].forEach(([n, w], j) => g.fade(on(s, a + .5 + j * .25), () => { g.text(x - 10, 226 + j * 25, n, 20, s > 11.6 && j === 0 ? C.rust : C.deep, 'right', 700); g.text(x - 2, 226 + j * 25, w, 18, C.soft, 'left', 500); })); });
+    g.say(on(s, .3), 320, 26, 'There are many ways to do it. Count each one.', {tone: 'bare', size: 21, w: 560});
+    [[TETRA, 'tetra', 70], [OCTAHEDRON, 'octa', 74], [ICOSA, 'icosa', 76]].forEach(([S, key, u], i) => { const x = 116 + i * 204, a = .8 + i * 1.6; g.fade(on(s, a), () => solid(g, S, x, 130, u, s * .4 + i, {dots: 5})); const [v, e, t] = LISTS[key]; [[v, 'corners'], [e, 'edges'], [t, 'triangles']].forEach(([n, w], j) => g.fade(on(s, a + .5 + j * .25), () => { g.text(x - 10, 226 + j * 25, n, 20, s > 11.6 && j === 0 ? C.rust : C.deep, 'right', 700); g.text(x - 2, 226 + j * 25, w, 18, C.soft, 'left', 500); })); });
     g.say(on(s, 7), 320, 322, 'With $n$ corners you always get $3n-6$ edges and $2n-4$ triangles.', {w: 634, size: 18.5, tone: 'green'});
     g.say(on(s, 11.6), 320, 366, 'Test it with $n=12$: $\\ 3\\cdot 12-6=30\\ $ and $\\ 2\\cdot 12-4=20$.', {w: 560, tone: 'bare'});
     g.say(on(s, 15), 320, 404, 'So **one number decides the rest**. In higher dimensions it doesn’t.', {w: 600, tone: 'bare', size: 19});
@@ -54,13 +54,13 @@ return {name: 'Counting the faces of a sphere: the problem', poster: 152, logic:
     const T = tower(LISTS.octa), when = (i, j) => i < 4 && (j === 0 || j === i) ? 1 + (j ? .5 + i * .35 : 0) : 6 + [0, 0, 0, 2.6, 7.4][i] + (i === 2 ? 0 : (j || 0) * [0, 0, 0, 1.3, 1.1][i]);
     drawTower(g, LISTS.octa, 190, 82, {dx: 74, dy: 68, size: 24, k: (i, j) => go(s, when(i, j), when(i, j) + .4)});
     g.say(on(s, .3), 320, 32, 'The lists look wild. One trick makes them tidy.', {tone: 'bare', size: 21, w: 560});
-    g.say(on(s, 1.4, 17.8), 505, 88, 'Put 1s down the left side, and $f_0,f_1,f_2$ down the right side.', {w: 236});
-    g.say(on(s, 4.8), 505, 180, 'Each number inside is the one **up right minus the one up left**.', {w: 236, tone: 'gold'});
-    g.halo(on(s, 6, 8.2), 190, 82 + 136, 25, s); g.say(on(s, 6, 8.4), 505, 270, '$6-1=5$', {size: 24, tone: 'green'});
-    g.say(on(s, 8.8, 13), 505, 270, '$5-1=4$ and $12-5=7$', {size: 21, tone: 'green', w: 260});
-    g.say(on(s, 13.6, 18), 505, 278, '$4-1=3$\n$7-4=3$\n$8-7=1$', {size: 19, tone: 'green', w: 200});
-    g.glow(on(s, 18.4), 14, 326, 280, 56, s); g.say(on(s, 18.4), 505, 280, 'The bottom row, **h-vector**\n$(h_0,h_1,h_2,h_3)$\n$=(1,3,3,1)$', {w: 250, tone: 'blue'});
-    g.say(on(s, 22), 505, 376, 'Same facts as $6, 12, 8$, but tidier.', {w: 236});
+    g.say(on(s, 1.4, 17.8), 505, 94, 'Put 1s down the left side, and $f_0,f_1,f_2$ down the right side.', {w: 236});
+    g.say(on(s, 4.8, 17.8), 505, 188, 'Each number inside is the one **up right minus the one up left**.', {w: 236, tone: 'gold'});
+    g.halo(on(s, 6, 8.2), 190, 82 + 136, 25, s); g.say(on(s, 6, 8.4), 505, 276, '$6-1=5$', {size: 24, tone: 'green'});
+    g.say(on(s, 8.8, 13), 505, 276, '$5-1=4$ and $12-5=7$', {size: 21, tone: 'green', w: 260});
+    g.say(on(s, 13.6, 18), 505, 288, '$4-1=3$\n$7-4=3$\n$8-7=1$', {size: 19, tone: 'green', w: 200});
+    g.glow(on(s, 18.4), 14, 326, 280, 56, s); g.say(on(s, 18.4), 505, 170, 'The bottom row is called the **h-vector**:\n$(h_0,h_1,h_2,h_3)$\n$=(1,3,3,1)$', {w: 250, tone: 'blue'});
+    g.say(on(s, 22), 505, 296, 'Same facts as $6, 12, 8$, but tidier.', {w: 236, tone: 'gold'});
   }],
   /* 6 */ [24, 'A subtraction trick', (g, s) => {
     g.say(on(s, .3), 320, 26, 'Mathematicians write the same trick with powers of $x-1$.', {tone: 'bare', size: 20.5, w: 590});
@@ -112,7 +112,7 @@ return {name: 'Counting the faces of a sphere: the problem', poster: 152, logic:
     g.say(on(s, 2), 320, 84, 'Example: the step $g_2$ is $4$. How big can $g_3$ be?', {tone: 'bare', size: 20, w: 560});
     g.say(on(s, 4.4), 180, 156, '$\\displaystyle 4=\\binom{3}{2}+\\binom{1}{1}$', {size: 24, tone: 'blue'}); g.say(on(s, 4.4), 490, 156, 'Write $4$ with choosing numbers, the biggest one first.', {w: 260});
     g.say(on(s, 7.4), 490, 230, '$\\binom{3}{2}=3$ counts the ways to choose 2 things out of 3', {w: 270, tone: 'bare', size: 17.5});
-    const k = go(s, 10.4, 11.4); g.hop([180, 200], [180, 240], 0, k, C.rust, 4); g.say(k, 256, 220, '$+1$ everywhere', {tone: 'bare', size: 17.5});
+    const k = go(s, 10.4, 11.4); k > 0 && g.arrow([180, 198], [180, mix(200, 246, k)], C.rust, 4); g.say(k, 256, 220, '$+1$ everywhere', {tone: 'bare', size: 17.5});
     g.say(on(s, 11), 180, 292, '$\\displaystyle \\binom{4}{3}+\\binom{2}{2}=5$', {size: 24, tone: 'green'}); g.say(on(s, 13), 490, 298, 'So after a step of $4$ comes a step of at most $5$.', {w: 260, tone: 'gold'});
     g.say(on(s, 16), 320, 378, 'In symbols: $\\ g_{i+1}\\le g_i^{\\langle i\\rangle}$, where $g_i^{\\langle i\\rangle}$ means: write $g_i$ like this, then add 1 everywhere.', {w: 560, size: 19});
   }],

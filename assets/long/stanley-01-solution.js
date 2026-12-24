@@ -79,7 +79,7 @@ return {name: 'Counting the faces of a sphere: the solution', poster: 118, logic
   /* 9 */ [22, 'Finding a good mix', (g, s) => {
     g.say(on(s, .3), 320, 36, 'So everything rests on one question: is there always a **good mix** $\\ell$?', {tone: 'bare', size: 20, w: 610});
     PART.forEach(([m, why, lost], i) => { const a = 2.4 + i * 4, y = 112 + i * 66, ok = i === 2; g.fade(on(s, a), () => { g.box(30, y - 25, 150, 50, ok ? C.mint : C.paper, ok ? C.teal : C.line, 10, 2.4); g.text(105, y, 'ℓ = ' + m.replace(/\+/g, ' + '), 20); g.arrow([186, y], [222, y], C.rust, 4); if (ok) g.tick(428, y, 14); else g.cross(426, y, 11); }); g.say(on(s, a + .7), 314, y, why, {tone: ok ? 'green' : 'red', size: 18.5, w: 190}); });
-    g.say(on(s, 3.4), 544, 112, 'This mix loses $a$.', {w: 180}); g.say(on(s, 7.4), 544, 178, 'This one: $a-b$.', {w: 180}); g.say(on(s, 11.4), 544, 244, 'This one is good.', {w: 180, tone: 'green'});
+    g.say(on(s, 3.4), 544, 112, 'This mix loses $a$.', {w: 180}); g.say(on(s, 7.4), 544, 178, 'It loses $a-b$.', {w: 180}); g.say(on(s, 11.4), 544, 244, 'This one is good.', {w: 180, tone: 'green'});
     g.say(on(s, 14.4), 176, 344, 'For a bulging shape, geometry hands you a good mix.', {w: 290}); g.say(on(s, 17.4), 474, 344, 'Adiprasito’s claim: for **every** sphere, almost any random choice of places and mix is good.', {w: 304, tone: 'gold'});
   }],
   /* 10 */ [18, 'Finding a good mix', (g, s) => {
@@ -103,8 +103,8 @@ return {name: 'Counting the faces of a sphere: the solution', poster: 118, logic
   /* 12 */ [22, 'Finding a good mix', (g, s) => {
     const k = go(s, 3, 4.6), P = [0, 1, 2, 3].map(i => project([Math.cos(i * Math.PI / 2 + .5), 0, Math.sin(i * Math.PI / 2 + .5)], 0, .42)), at = i => [150 + P[i][0] * 104, 212 + P[i][1] * 104], N = [150, 212 - 118 * k], S = [150, 212 + 118 * k];
     if (k > .05) g.fade(k, () => span(4).forEach(i => { g.line([N, at(i)], C.rust, 3); g.line([S, at(i)], C.rust, 3); })); g.line([...span(4).map(at), at(0)], C.teal, 4.5); span(4).forEach(i => chip(g, ...at(i), 13, '', ...HUES[0])); if (k > .4) { chip(g, ...N, 17, 'N', ...HUES[1]); chip(g, ...S, 17, 'S', ...HUES[1]); }
-    g.say(on(s, .3), 320, 34, 'Why does that help? Add two poles, and join them to everything.', {tone: 'bare', size: 20.5, w: 600});
-    g.say(on(s, 5), 470, 92, 'The poles don’t share a face, so $x_N\\cdot x_S=0$.', {w: 320}); g.say(on(s, 8), 470, 180, 'One of the sums $\\theta$ is $\\ x_N+c\\,x_S+\\ell$, and it is 0. Multiply it by $x_N$:', {w: 330, tone: 'blue'});
+    g.say(on(s, .3), 320, 28, 'Why does that help? Add two poles, and join them to everything.', {tone: 'bare', size: 20.5, w: 600});
+    g.say(on(s, 5), 470, 96, 'The poles don’t share a face, so $x_N\\cdot x_S=0$.', {w: 320}); g.say(on(s, 8), 470, 180, 'One of the sums $\\theta$ is $\\ x_N+c\\,x_S+\\ell$, and it is 0. Multiply it by $x_N$:', {w: 330, tone: 'blue'});
     g.say(on(s, 11.4), 470, 260, '$x_N\\cdot x_N=-\\ell\\cdot x_N$', {size: 24, tone: 'green', w: 320});
     g.say(on(s, 14.6), 470, 336, 'So pairing with the pole **above** is the same as climbing with $\\ell$ **below**.', {w: 330, tone: 'gold'}); g.say(on(s, 18), 320, 404, 'That lets the proof go up one dimension at a time.', {w: 560, tone: 'bare', size: 19});
   }],
