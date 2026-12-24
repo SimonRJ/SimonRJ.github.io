@@ -168,7 +168,7 @@ const SEVEN = partitions(7), LISTS = [...SEVEN].reverse(), TABLE = SEVEN.map(s =
 const ONES = onesShare(1000, 90), STOP = LIMIT(1000);
 // The small example: the shape 2 + 1, and the three numbers in its row.
 const SMALL = [2, 1], COLUMNS = [[1, 1, 1], [2, 1], [3]], ENTRY = COLUMNS.map(m => sum(peels(SMALL, m).map(signOf)));
-const EXAMPLE = {shape: [4, 3], list: [3, 2, 2]}; EXAMPLE.ways = peels(EXAMPLE.shape, EXAMPLE.list);
+const EXAMPLE = {shape: [4, 3], list: [3, 2, 2]}; EXAMPLE.ways = peels(EXAMPLE.shape, EXAMPLE.list).reverse();
 const signed = v => (v < 0 ? '−' : '+') + Math.abs(v), tint = v => v < 0 ? [C.gold, C.brown] : v ? [C.mint, C.teal] : [C.paper, C.line];
 // The row at the bottom. done: how many numbers are filled in. now: the column at work, from its progress k.
 function smallRow(g, done, now = -1, k = 0) {
@@ -213,7 +213,7 @@ const signFilm = {id: 'signs', name: 'The most minus signs', href: '/problems/op
   [9.5, 0, 'Column 2 + 1: first peel a strip of 2. Both tries leave a square out of place. There are no ways, so the number is 0.', (g, s) => {
     [[[0, 0], [0, 1]], [[0, 0], [1, 0]]].forEach((off, i) => g.fade(go(s, .3 + i * 3, .8 + i * 3), () => {
       const x = 96 + i * 254, k = go(s, 1.4 + i * 3, 2.4 + i * 3), dx = i ? -38 * k : 0, dy = i ? 0 : -38 * k, z = 67;
-      for (const [a, b] of [[0, 0], [0, 1], [1, 0]]) { const out = off.some(c => c[0] === a && c[1] === b); g.fade(out ? 1 - .72 * k : 1, () => g.box(x + b * z + 1 + (out ? dx : 0), 60 + a * z + 1 + (out ? dy : 0), z - 2, z - 2, out ? C.sand : C.mint, out ? C.rust : C.teal, 4)); }
+      for (const [a, b] of [[0, 0], [0, 1], [1, 0]]) { const out = off.some(c => c[0] === a && c[1] === b); g.fade(out ? 1 - .4 * k : 1, () => g.box(x + b * z + 1 + (out ? dx : 0), 60 + a * z + 1 + (out ? dy : 0), z - 2, z - 2, out ? C.sand : C.mint, out ? C.rust : C.teal, 4)); }
       g.fade(go(s, 2.5 + i * 3, 2.9 + i * 3), () => { const [a, b] = i ? [0, 1] : [1, 0], u = x + (b + .5) * z, v = 60 + (a + .5) * z; g.line([[u - 15, v - 15], [u + 15, v + 15]], C.red, 6); g.line([[u + 15, v - 15], [u - 15, v + 15]], C.red, 6); g.text(x + 67, 226, i ? 'gap on its left' : 'gap above it', 20, C.red); });
     }));
     smallRow(g, 1, 1, go(s, 7, 7.5));
@@ -228,7 +228,7 @@ const signFilm = {id: 'signs', name: 'The most minus signs', href: '/problems/op
       g.fade(go(s, .3 + i * 1.3, .7 + i * 1.3), () => { cells.forEach(([a, b]) => g.box(x + b * z + .5, 80 + a * z + .5, z - 1, z - 1, C.paper, C.line, 3)); strip(g, one, x, 80, z, go(s, .5 + i * 1.3, 1.4 + i * 1.3), ''); g.text(x + w / 2, 262, i ? i + 1 + ' rows' : '1 row', 21, C.soft); g.text(x + w / 2, 306, signed(one.sign), 40, i % 2 ? C.brown : C.deep, 'center', 700); }); });
   }],
   [11.5, 0, 'Try 7 squares in rows of 4 and 3, with column 3 + 2 + 2. There are 3 ways, and they add up to −1.', (g, s) => {
-    const {shape, ways} = EXAMPLE, z = 42;
+    const {shape, list, ways} = EXAMPLE, z = 42; g.text(290, 30, 'strips of ' + list[0] + ', then ' + list[1] + ', then ' + list[2], 21, C.soft);
     ways.forEach((way, i) => { const x = 8 + i * 198, from = .4 + i * 2.7, total = signOf(way); g.fade(go(s, from, from + .4), () => { peeling(g, shape, way, x, 60, z, (s - from - .4) / .65, v => v.sign < 0 ? '−' : '+'); g.fade(go(s, from + 2.3, from + 2.6), () => { g.text(x + 84, 178, way.map(v => v.sign < 0 ? '(−1)' : '(+1)').join(' × '), 18, C.soft, 'center', 500); g.text(x + 84, 218, signed(total), 34, total < 0 ? C.brown : C.deep, 'center', 700); }); }); });
     const total = sum(ways.map(signOf)); g.fade(go(s, 8.7, 9.2), () => { g.text(268, 318, ways.map((v, i) => { const n = signOf(v); return i ? (n < 0 ? '− ' : '+ ') + 1 : minus(n); }).join(' ') + '  =', 34, C.ink, 'right'); g.box(290, 286, 90, 62, ...tint(total), 7, 2); g.text(335, 317, minus(total), 34); });
   }],
