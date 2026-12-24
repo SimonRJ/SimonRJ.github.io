@@ -67,14 +67,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "Character table of S₄ · step through real examples, then see the evidence and where to start",
 "href": "simons-six/signs/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
@@ -210,14 +205,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "Two trees on ten vertices · step through real examples, then see the evidence and where to start",
 "href": "simons-six/trees/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
@@ -358,14 +348,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "Six jobs, 36 schedules · step through real examples, then see the evidence and where to start",
 "href": "simons-six/balanced-pairs/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
@@ -526,14 +511,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "One repeating board · step through real examples, then see the evidence and where to start",
 "href": "simons-six/hat/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
@@ -689,14 +669,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "From rows to a network · step through real examples, then see the evidence and where to start",
 "href": "simons-six/latin-squares/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
@@ -842,14 +817,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "Eight nonattacking queens · step through real examples, then see the evidence and where to start",
 "href": "simons-six/queens/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
@@ -2229,7 +2199,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-010-problem.jpg",
 "long": {
 "id": "opac-010-problem",
-"src": "../assets/long/opac-010-problem.js?v=fc8eb4da03fc",
+"src": "../assets/long/opac-010-problem.js?v=4a136a126c70",
 "kit": [
 "../assets/long/kit.css?v=8fe7ab507002",
 "../assets/films/kit.js?v=b9ea33100987",
@@ -2317,7 +2287,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-011-problem.jpg",
 "long": {
 "id": "opac-011-problem",
-"src": "../assets/long/opac-011-problem.js?v=3783663eab90",
+"src": "../assets/long/opac-011-problem.js?v=1d9d7701281a",
 "kit": [
 "../assets/long/kit.css?v=8fe7ab507002",
 "../assets/films/kit.js?v=b9ea33100987",
@@ -2438,7 +2408,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-012-problem.jpg",
 "long": {
 "id": "opac-012-problem",
-"src": "../assets/long/opac-012-problem.js?v=76f71c2dca97",
+"src": "../assets/long/opac-012-problem.js?v=b30cc06b8e09",
 "kit": [
 "../assets/long/kit.css?v=8fe7ab507002",
 "../assets/films/kit.js?v=b9ea33100987",
@@ -2531,7 +2501,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-013-problem.jpg",
 "long": {
 "id": "opac-013-problem",
-"src": "../assets/long/opac-013-problem.js?v=37f0011299f0",
+"src": "../assets/long/opac-013-problem.js?v=0efa62c8c54e",
 "kit": [
 "../assets/long/kit.css?v=8fe7ab507002",
 "../assets/films/kit.js?v=b9ea33100987",
