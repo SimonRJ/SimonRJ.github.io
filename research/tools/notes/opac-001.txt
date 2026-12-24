@@ -145,6 +145,37 @@
 @l W | an area; in Section 8 the squares outside the Durfee square, or a width
 @l \beta | a limit for a size
 @l K | a constant
+@s w(x) | weight of the object x, a whole number
+@s \Delta | largest single step
+@s d_i | how many exceptional circles with middle i are needed
+@s c_i | how many perfect circles with middle i are used
+@s B_i | coefficient of the quotient B at the power i
+@s B_0 | middle coefficient of the quotient B
+@s B_1 | coefficient of the quotient B next to the middle
+@s L_i | the p neighbours with middle i
+@s E(i) | the set L_i with both ends pushed one place out
+@s \mathrm{Fix}(I) | the objects that the mirror I does not move
+@s u_O(t) | 1 if the member of the circle O with the remainder of t is at least t, otherwise 0
+@s q_O(i) | share of the circle O in the coefficient B_i
+@s N_i | number of circles whose share at i is −1
+@s A_O | number of extra turns of the circle O
+@s D_* | the value of D when no zero is fixed
+@s P_0 | number of objects of weight 0
+@s P_j | number of objects of weight j
+@s a_i | in Section 10: number of perfect circles before the price of fixed zeros
+@s b_i | in Section 10: the negative part of B_i
+@s \uplus | put two sets together and count multiple members
+@s [p]_{z^b} | the polynomial 1 + z^b + z^(2b) + … with p terms
+@s c_j | in Section 11: number of circles that start at the weight j
+@s a_m | in Section 11: number of objects with weight m
+@s \delta_m | number of drops that start at weight m
+@s d(x) | number of drops on the first half of the way from x
+@l I | the mirror: an involution that changes the sign of every weight
+@l V | total way: the sum of all step lengths
+@l X | a finite set of objects; in Section 5 an endpoint
+@l O | one circle (orbit); in estimates: growth up to a constant factor
+@l H | the polynomial of p neighbours with middle 0; in Section 5 a step of the walk
+@l C | in Section 11 the quotient by starting weights; elsewhere a count or a tag
 = 1sprmi72v | For partitions of 5k+4 and 7k+5 we construct permu
 A map that turns the clock | A <b>permutation</b> is a map that sends every partition to exactly one partition and misses none. The paper builds one that raises Dyson’s rank by one hour, on a clock with $5$ or $7$ hours. The sizes $5k+4$ are $4,9,14,\dots$ and the sizes $7k+5$ are $5,12,19,\dots$ | | laws
 + This answers problem 1 on a list of open problems in algebraic combinatorics (OPAC).
@@ -2582,3 +2613,797 @@ Several places are allowed | The strip move changes two places far apart. | | st
 An open question | Can strips alone do it for <b>every</b> diagram? This is not known. | | mostall
 = hv0rqf2f | Appendix F gives the residual counting series and 
 Appendix F | There the diagrams without a block are counted in more detail. | | mostall
+= 1cyineh1d | block Part IIIGeneral theory of optimal reflected 
+Part III: a general theorem | Now forget partitions for a while. We look at any objects with whole-number weights and a mirror. | | defects
+= no0ers19 | block 9 Optimal reflected cycles for integer weigh
+Section 9: the question | How close together can the weights in each circle stay? | | ringcost
+= 1nq35kn1d | Consider the cost of visiting all residues in cycl
+What does it cost to visit all hours? | We go from remainder to remainder and measure the steps. | | ringcost@1
+= 19rzzcr1k | Equidistribution permits many choices of the indiv
+Many choices | The hours must be right, but which object is taken at each hour is free. | | defects
+= 1m3zbzy1o | Their integer weights can differ substantially wit
+Same hour, far apart | For example $-6$, $-1$, $4$ and $9$ have the same remainder modulo $5$. | | ringcost
+= axiiis1y | We prescribe reflection as well and ask how tightl
+Mirror and closeness | We want the mirror law and close circles at the same time. | | zeroprice
+= 1kka2p41l | Section 12 illustrates the extra cost of reflectio
+A preview | For words with three ones the mirror costs something. | | fourwords
+= 1d7k93gr | Sections 13–17 treat partitions.
+And later | Then we come back to partitions. | | | -
+= 1wepylb23 | The main theorem and the word application do not d
+Independent of Part II | Nothing about signed walks is used here. | | roadmap@2
+= 6f6i5q1n | Let X be finite and nonempty, w:X\to\mathbb Z , an
+The setting | A finite set $X$, a weight for each object, and a mirror $I$ that turns the sign of the weight. | | zeroprice
+= 1vfsbkro | Put s=|\mathrm{Fix}(I)| and p=2h+1\ge3 .
+Two numbers | $s$ counts the objects that the mirror does not move. They all have weight $0$. The number of hours $p$ is odd. | | mirrordecks@1
+= 1oh6fmax | An admissible permutation F satisfies
+Admissible | So we call a permutation with the three laws. | | laws
+= 1oikfz4y | F^p=1,\qquad w(Fx)\equiv w(x)+1\pmod p,\qquad IFI=
+The three laws again | Back after $p$ steps, one hour on each time, and the mirror turns the direction round. | | laws
+= 8e4oecr.2 | Every orbit has length exactly p .
+Exact length | Each step changes the hour, so no circle can close early. | | laws@2
+= evh20e24 | Let W be the greatest difference of two weights on
+Three costs | $W$: widest circle. $\Delta$: longest step. $V$: sum of all steps. | | defects@1
+= 5c46oq16 | An exceptional orbit has nonconsecutive weights.
+Exceptional circle | A circle that is not made of $p$ neighbours. | | ringcost@2
+= m96t1e29 | Use midpoint indices, so the quotient here is shif
+We name a run by its middle | For $p=5$ the run $-2,\dots,2$ has the name $0$. | | packing@2
+= 13p8qg5x | H=\sum_{j=-h}^h z^j,\qquad P=\sum_{x\in X}z^{w(x)}
+The three polynomials | $H$ stands for one run, $P$ for all weights, and $B=P/H$ tells how many runs there are. | | packing@2
+> P=2z^{-1}+\dots\ \Rightarrow\ [z^{-1}]P=2 | the coefficient counts the objects of weight $-1$
+= 1lkkytek | Require B\in\mathbb Z[z,z^{-1}] .
+The division must work | There may be no remainder. | | histlab
+= yqvkbz2a | Equivalently all residue counts are equal, by redu
+What this means | Every hour occurs equally often. | | histlab
+= 1mxheow15 | Every admissible action meets this requirement.
+It is always necessary | Each circle has one member at each hour. | | | -
+= ajnmq712 | We have B_i=[z^i]B=B_{-i} and B_0\equiv B(1)=|X|/p
+B is symmetric | $B_i=B_{-i}$, because the mirror exchanges the weights $j$ and $-j$. The middle number has the parity of $s$. | | packing@2
+= 1ussx3923 | \begin{align} d_i&=\max(0,-B_i)\quad(i\ne0),& d_0&
+The definitions (9.1) and (9.2) | $d_i$ is the number of exceptional circles that are surely needed at $i$. $c_i$ is the number of perfect circles that remain then. $D$ is the sum of all $d_i$. | | negative
+> B_{\pm1}=2,\ B_0=-2,\ s=0:\ d_0=\max(0,2,1)=2 | the example of the film
+> c_1=2+0-2-0=0 | no perfect circle remains
+= snns1a12 | block 10 The optimal reflected-cycle theorem
+Section 10: the main theorem | It says exactly when close circles exist and how close they are. | | histlab
+= 1ak2t1n16 | We use the centred quotient and the defects in (9.
+Tools | The numbers from the last section. | | | -
+= kbr86u1b | The exceptional-orbit minimum has a spread restric
+A limit for one of the statements | The minimum for the number of exceptional circles is taken among maps with spread at most $p+1$. | | | -
+= 1n8xl6un | The three cost minima do not.
+No limit for the others | They are best among all maps. | | | -
+= 32h38b19 | There is an admissible action with W\le p+1 if and
+Theorem 10.1 | It gives a simple test with a few numbers. | | histlab
+= 2gkrb411 | c_i\ge0\quad(i\in\mathbb Z),\qquad c_0+d_0\ge s. \
+The test (10.1) | No $c_i$ may be negative, and there must be enough circles in the middle for the fixed objects. | | histlab
+= u4tgsd12 | When these tests pass, a single action attains
+One map does it all | The same map makes all three costs as small as possible. | | | -
+= 1b2bekz1h | \min W=\min\Delta=\begin{cases}p-1&D=0,\\p+1&D>0,\
+The best values | Without exceptional circles: spread and longest step $p-1$. Otherwise $p+1$. Every exceptional circle adds $2(p-1)$ to the total way. | | ringcost@3
+> p=5:\ 8\text{ for a perfect circle, }16\text{ for an exceptional one} | the two costs
++ We compared this with complete lists of all maps for $573$ small cases, as the paper does in Section 11: every value agreed.
+= 8r8dd519 | These three minima range over all admissible actio
+Among all maps | No map with the three laws is better, however wild. | | | -
+= 1fpm8xp28 | Among those with W\le p+1 , the minimum number of 
+Fewest exceptions | It is $D$. | | negative@2
+= 1bwp7t513 | The lower bound on V holds even if the tests fail.
+One bound is always true | The bound for the total way does not need the test. | | halfway@1
+= efjacp | The two central obstructions.
+Why the test has two parts | Two examples show that both are needed. | | negative
+= nnutxu1v | For p=5 take two copies of \{-3,-1,0,1,3\} with I 
+First example | Two copies of five weights. The mirror exchanges the copies. | | negative
+= 1ju4my1m | Residue succession works.
+It is an admissible map | All five remainders occur in each copy. | | | -
+= 11qzyje2i | The fixed-point term in (9.1) gives just one, wher
+The negative number decides | $B_0=-2$ asks for two exceptional circles. The other term would ask only for one. | | negative@1
+= 1stnk1dq | In fact d_0=\max(0,2,1)=2 , all c_i=0 and D=2 .
+The calculation | Put the numbers into (9.1). | | negative
+= ts6kwe1u | Each copy in residue order has absolute jumps 1,4,
+The steps | In the order of the clock. | | negative@2
+= u5dx191a | Thus W=\Delta=6 and V=2(1+4+6+4+1)=32 , attaining 
+All three bounds are reached | $2\cdot16=32$. | | negative@2
+= 1nxdd8s11 | Figure 7: Two copies exchanged by reflection.
+Figure 7 | The two circles of the first example. | | negative@2
+= 1u99wlb1t | Read the top row to the right and the bottom row t
+How to read it | One row to the right, the other to the left. | | | -
+= n89oshs | Even the two zeroes are exchanged.
+Even the zeros are exchanged | So nothing is fixed here. | | | -
+= 1088x2q1k | With no fixed objects, it is B_0=-2 that forces bo
+The reason | Only the negative coefficient forces the exceptions. | | negative@1
+= 15cnf5k1i | The polynomial HB comes from two exceptional sets 
+Second example | Two exceptional sets with middles $-1$ and $1$. | | histlab
+= 1w0zxoh1i | Declare both zeroes fixed and pair all opposite no
+Now fix both zeros | The mirror keeps them. | | | -
+= 1etwk7cz | Now d_{-1}=d_1=1 and all other d_i and all c_i van
+All numbers are fine | No $c_i$ is negative. | | | -
+= 17byc6a1m | The central capacity test fails despite coefficien
+But the middle is too small | $c_0+d_0=0$ is less than $s=2$. There is no circle in the middle for the fixed zeros. | | mirrordecks@1
+= 616t0nq | block 10.1 A proof by upper tails
+Section 10.1: necessity | First we show that the test must hold. | | tailclip
+= a9axcn1q | For an orbit O write r_O(t) for its unique weight 
+Notation for one circle | A circle has one weight for each remainder. We ask on which side of $t$ it lies. | | tailclip
+= 165i4trx | u_O(t)=\mathbf1_{\{r_O(t)\ge t\}},\qquad q_O(i)=u_
+The two formulas | $u$ is $1$ or $0$. $q$ is a difference of two such numbers. | | tailclip@1
+= 1woadwep | Indeed, u_O(t)-u_O(t+p)=\mathbf1_{\{t\in w(O)\}} .
+Why it works | $u$ changes from $1$ to $0$ exactly behind the member. | | tailclip
+= 1gec4561z | Taking consecutive differences gives the coefficie
+The same recurrence | $q$ obeys the same equation as the coefficients of $P/H$. | | tailclip@1
+= 81fw2fv | Explicitly, writing Q_i=\sum_O q_O(i) gives
+Add over all circles | Then you get $B$ itself. | | tailclip@1
+= 1j8bua0j | Q_i-Q_{i+p}=[z^{i+h}]P-[z^{i+h+1}]P=B_i-B_{i+p}.
+The equation | Both sides count the weights $i+h$ and $i+h+1$. | | | -
+= 180yqdb18 | Both sequences vanish sufficiently far to the righ
+So they are equal | Far to the right both are $0$, and the equation leads step by step to the left. | | | -
+= vqce92z | Equivalently, each edge a\to b contributes
+Another way to see it | Look at each step of a circle. | | | -
+= plhy62e | z^h\frac{z^b-z^{a+1}}{1-z^p}
+The share of one step | A step from $a$ to $b$ gives a short geometric series. | | | -
+> b=a+1:\ 0 | a normal step of $1$ gives nothing
+> b=a+1-p:\ z^h\,\frac{z^{a+1-p}-z^{a+1}}{1-z^p}=z^{h+a+1-p} | a normal step back gives one monomial
+= 1yvaiw4i | to the orbit quotient.
+Together | These shares add up to the share of the circle. | | | -
+= che52s11 | Summing the numerators proves the identity.
+Check | The upper parts add up to the right polynomial. | | | -
+= dobpo31u | At any given exponent only the edge from residue i
+No mixing | Different steps of a circle touch different exponents. | | | -
+= igttpi1t | If b\ge a+2 then u_O(a)\ge u_O(b) , since a violat
+A rule for u | With spread at most $p+1$ the value $u$ cannot be $0$ first and $1$ two or more places later. | | tailclip@2
+= 1e1sq5n1r | Consequently every consecutive pair and triple of 
+What follows for B | Any two or three neighbouring coefficients together are not negative. | | | -
+> B=(2,-2,2):\ 2-2+2=2\ge0 | the first example
+= 10aihep1h | An invariant orbit has all weights in [-h-1,h+1] b
+A circle that is its own mirror image | Its weights lie symmetrically, and its spread is at most $p+1$. | | axesclip@1
+= 1glzqbrr | Hence u_O(a)=1 for a<h and u_O(b)=0 for b>h+1 .
+So u is known | Almost everywhere. | | | -
+= 17ztlx2u | There are exactly s invariant orbits, since each c
+How many are there? | Exactly one for each fixed object. | | mirrordecks@1
+= 3pzd5do | B_0+2B_1\ge s,\qquad B_0+2B_1+2B_2\ge s.
+Two inequalities in the middle | They compare $B$ with the number $s$ of fixed objects. | | | -
+= 18bxy662k | For |i|\ge2 , the pair and triple inequalities giv
+Away from the middle | Use the inequalities for two and three neighbours. | | | -
+= dpcd3jm | At i=1 we need \max(0,B_1)\ge d_0+d_2 .
+Next to the middle | One more case. | | | -
+= yy5md419 | If B_1<0 , then B_0\ge s-2B_1>s and B_2\ge-B_1>0 ,
+Case B₁ negative | Then both neighbours are large enough. | | | -
+= xz88v924 | Otherwise B_1 and B_1+B_2 are each at least 0,-B_0
+The other case | All three terms of $d_0$ are controlled. | | | -
+= 65zni0q | This proves the required bound.
+So c is not negative | The first part of the test. | | | -
+= 1q0l45ih | If B_1<0 , then B_0\ge s+2d_1 .
+The second part | It concerns the middle. | | | -
+= 18r0ob91f | Otherwise d_1=0 and the definition gives B_0+d_0\g
+The remaining case | Follows from the definition of $d_0$. | | | -
+= 1h8xlo6w | block 10.2 Construction and sharpness
+Section 10.2: construction | Now we build a map when the test is passed. | | mirrordecks
+= 10rk2ba14 | For each i use c_i copies of L_i=[i-h,i+h] and d_i
+Two kinds of circles | $c_i$ perfect ones and $d_i$ exceptional ones for each middle $i$. | | ringcost@2
+= tzif1hh | E(i)=\{i-h-1,i+h+1\}\cup[i-h+1,i+h-1].
+The exceptional set | Take the run, and push both ends one place out. | | ringcost@2
+> p=5:\ E(0)=\{-3,-1,0,1,3\} | the example
+= xzze44s | Each contains every residue once.
+Still one for each hour | $-h$ becomes $h+1$ and $h$ becomes $-h-1$. The remainders stay. | | ringcost@2
+= 1vspqb4z | Its quotient is respectively z^i or z^i(z^{-1}-1+z
+Their shares | A perfect circle gives $z^i$. An exceptional one gives three terms. | | negative@1
+= 1c3b7ku11 | Equation (9.2) gives the prescribed histogram.
+All weights are used | (9.2) was made for this. | | packing@1
+= hxdmb1s | Pair opposite noncentral copies.
+Mirror partners | Circles with middle $i$ and $-i$ belong together. | | mirrordecks
+= ks1f6s1s | At the centre choose exactly s invariant copies an
+In the middle | $s$ circles are their own mirror image. The others form pairs. | | mirrordecks
+= hch2ltm | Here are explicit choices.
+Which ones? | The next lines decide. | | | -
+= 15o0wjm | If d_0=0 , reserve s intervals.
+Case 1 | Only perfect circles in the middle. | | | -
+= igwg3ru | If c_0=0 , reserve s exceptional copies.
+Case 2 | Only exceptional ones. | | | -
+= lj95y3r | In either case c_0+d_0\equiv s\pmod2 .
+The parity is right | So the rest can be paired. | | | -
+= 1exywyo21 | If both counts are positive, then d_0>-B_0 , so c_
+Case 3 | If both kinds occur, there are exactly $s$ of them. | | | -
+= 1s4tlddx | Reserve every central copy in this case.
+Take all | Every circle in the middle holds one fixed object. | | | -
+= 19xbzgkv | Figure 8: One copy at centre zero for p=5 .
+Figure 8 | Both kinds of circles, for $p=5$. | | ringcost@3
+= qnk77qs | Blank cells mark missing weights.
+Empty cells | Here a weight is missing. | | ringcost@2
+= t4yyya2b | Replacing \pm2 by \pm3 preserves the residue multi
+Ends pushed out | $\pm2$ becomes $\pm3$. | | ringcost@2
+= 12ojeiaz | Variation is calculated in residue order.
+Order | The steps follow the clock, not the size. | | ringcost@3
+= hk84hs2o | Reflect positions by negating the weight and passi
+The mirror on the empty places | Weight $j$ goes to $-j$ in the partner circle. | | mirrordecks
+= ku5a5m2p | Match fixed objects to fixed positions, free pairs
+Fill the places | Fixed objects first, then pairs, then all positive weights. | | mirrordecks@1
+= u3l3liu | Use reflection for negative fibres.
+The negative ones | The mirror decides. | | mirrordecks@1
+= 5dcvol1r | The resulting weight-preserving bijection commutes
+Everything fits | Weights and mirror agree. | | mirrordecks@1
+= vgbyv119 | Transport residue succession on each copy to obtai
+Turn the circles | Each circle goes one hour on. This is $F$. | | ringcost@1
+= 1bcik6a18 | For the lower bounds, let N_i count the orbits wit
+Now the lower bounds | $N_i$ counts circles with a $-1$ at $i$. | | tailclip@2
+= b5sk6we | Then N_i\ge\max(0,-B_i) .
+Enough of them | A negative $B_i$ needs at least that many. | | tailclip@2
+= kdr8et1s | On an invariant orbit the representatives of h and
+Own mirror images | They give $+1$ or $-1$ in the middle. | | | -
+= 1oxmk5pp | Thus B_0+2N_0\ge s , proving N_0\ge d_0 .
+So the middle needs d₀ | The second term of (9.1). | | | -
+= 18w2nze1o | Under the spread cap a negative value at i forces 
+A −1 means a gap | With small spread the set must be $E(i)$. | | tailclip@2
+= oj5qja1m | An orbit can contribute at most one such index and
+One circle, one gap | It cannot repair two places. | | | -
+= 1zvsl6y | This proves the exceptional count bound.
+So D is the minimum | For the number of exceptional circles. | | negative@2
+= ijuipwc | Remove the cap.
+Without a limit for the spread | Now all maps are allowed. | | | -
+= kge6kc1a | Write each jump as 1+pj , and let A_O=\sum_{\text{
+Every step is 1 plus a multiple of p | $A_O$ counts the extra turns to the right. | | halfway@1
+= 1qyhshm21 | The edge expression above has precisely j negative
+Extra turns give the −1 | $j$ extra turns give $j$ negative terms. | | | -
+= jcpdw9m | Hence \sum_O A_O\ge\sum_i N_i\ge D .
+So there are at least D | Added over all circles. | | | -
+= l0fbq21a | Since \sum j=-1 on each orbit, at most A_O+1 jumps
+Steps to the left | The turns add up to $-1$. | | | -
+= 191fvet1p | Half the variation is the sum of the positive jump
+Half the way | It is enough to add the steps to the right. | | halfway
+= 1vj4oo9u | This proves the claimed lower bound.
+The bound follows | Each extra turn costs $2(p-1)$. | | halfway@1
+= biozt0v | An interval has one descent of size p-1 .
+A perfect circle | One step back of length $p-1$. | | ringcost@1
+= 1gs543h1h | An exceptional copy has one jump p+1 , two jumps 1
+An exceptional circle | One long step, two steps back, the others are $1$. | | ringcost@3
+> p=5:\ 6,\ -4,-4,\ 1,1 | sum $0$, total way $16$
+= x7n6ymx | These achieve equality, including at p=3 .
+The bound is reached | So it is the best possible. | | halfway@1
+= 1yzpyrj12 | Every orbit needs a descent of size at least p-1 .
+The longest step | At some point a circle must go back. | | halfway
+= 5mu6mn1j | If \Delta\le p , all jumps are 1 or 1-p , with exa
+If all steps are at most p | Then there is exactly one step back. | | | -
+= 1nrnp3mo | This forces intervals and D=0 .
+Then all is perfect | And $D=0$. | | | -
+= 1yfyxgov | Since W\ge\Delta , the proof is complete.
+End of the proof | The spread is at least the longest step. | | | -
+= 1iwsgacn | A second proof of necessity.
+A second proof | It uses only the shape of the circles. | | | -
+= 3zcm2324 | At width p+1 the endpoints exclude their inner nei
+Spread p + 1 | Then the set must be $E(i)$. | | ringcost@2
+= 85fc4gi | Width p is impossible.
+Spread p | The two ends would have the same remainder. That is impossible. | | | -
+= o6slvq1s | If a capped action uses a_i intervals and e_i exce
+Count the circles | $a_i$ perfect, $e_i$ exceptional. | | | -
+= 1lhpd0e13 | B_i=a_i+e_{i-1}-e_i+e_{i+1},\qquad e_{-i}=e_i,\qqu
+The equations (10.2) | The shares add up to $B$. | | | -
+= 149eafp18 | These relations with a_i,e_i\ge0 already imply the
+Enough for the test | No upper tails needed. | | | -
+= 1f9nrl31n | First -B_i\le e_i and B_0+2e_0=a_0+e_0+2e_1\ge s ,
+Compare e with d | There are at least as many exceptions as needed. | | | -
+= 9rku4913 | c_i=a_i-\varepsilon_i+\varepsilon_{i-1}+\varepsilo
+The difference | It tells how $c$ and $a$ are related. | | | -
+= 11qntea18 | If d_j>0 , then \varepsilon_j\ge e_{j-1} and \vare
+At a needed place | The surplus is large there. | | | -
+= 1isf5dn1e | For j\ne0 and for d_0=-B_0 this holds since \varep
+First case | Direct from the equation. | | | -
+= 51dpj016 | For d_0=(s-B_0)/2 we have 2\varepsilon_0=(a_0+e_0-
+Second case | The middle with fixed objects. | | | -
+= 62qhd021 | Hence c_i\ge0 when a neighbour j of i has d_j>0 , 
+So c is not negative | Next to such a place. | | | -
+= 5mn6etu | Otherwise c_i=B_i+d_i\ge0 by definition.
+Elsewhere | By definition. | | | -
+= 18jjuun19 | If d_1>0 this is at least a_0+e_0\ge s , and if d_
+The middle | Both cases are fine. | | | -
+= cngj7911 | This gives the same test without upper tails.
+Done | The same test by another way. | | | -
+= u4vkv8u | Varying the number of fixed objects.
+Change the mirror | Now the weights stay, but the mirror changes. | | zeroprice
+= w12cb11n | Suppose the weights stay fixed while the reversing
+The question | How does the number of fixed objects matter? | | zeroprice
+= 1w9ahctx | Only objects of weight zero can be fixed.
+Only zeros | If $w=-w$, then $w=0$. | | zeroprice@1
+= 14606zf26 | We ask how many of them can be fixed while preserv
+How many may be fixed? | And what does it cost? | | zeroprice@2
+= dt8jhw11 | b_i=\max(0,-B_i),\qquad a_i=B_i+b_i-b_{i-1}-b_{i+1
+New numbers | The same as before, but with $s=0$. | | | -
+= k8bfry1a | These are the values of d_i,c_i,D at the formal pa
+Only a calculation | Put $s=0$ into the formulas. | | | -
+= c5vdkv1y | This substitution is algebraic even when the numbe
+It need not be possible | With an odd number of zeros at least one is fixed. | | | -
+= taniilr | Assume B is a Laurent polynomial.
+Corollary 10.2 | $B$ must have no remainder, as before. | | | -
+= su0sxg2x | For a given weight-negating involution with s fixe
+Up to a limit S | You may fix at most $S$ zeros. | | zeroprice@1
+= co56tpg | s\le S:=B_0+2B_1-2\max(0,-B_2).
+The limit S | Calculated from three coefficients. | | | -
+> B=z^{-1}+z:\ S=0+2-0=2 | the example of the film
+= zeharh1p | Whenever feasible, the minimum variation over all 
+The price | The next formula gives the total way. | | zeroprice@2
+= 14fy3hmf | 2(p-1)(|X|/p+D_*)+(p-1)\max(0,s-|B_0|).
+The formula | A basic price, and an extra price for each fixed zero above $|B_0|$. | | zeroprice@2
+> p=5:\ 8\cdot(2+0)+4\cdot2=24 | the example of the film
+= 1f34jj114 | By parity the integer t=\max(0,s-|B_0|)/2 is nonne
+Half the surplus | It is a whole number, because the parity fits. | | | -
+= 1rbkqexi | Only d_0 changes, to b_0+t .
+Only the middle changes | The number of exceptional circles there grows by $t$. | | zeroprice@1
+= 7hg8pm10 | Thus c_0=a_0+t , c_{\pm1}=a_1-t , and all other c_
+The others | Each exchange uses one perfect circle on the left and one on the right. | | zeroprice@1
+= 1ckmhp1p | a_0=\max(B_0,0)-2b_1,\qquad S=|B_0|-2b_1+2a_1
+Two formulas | They follow from the definitions. | | | -
+= 82xxfzv | follow by substitution and symmetry.
+By putting in | And because $B$ is symmetric. | | | -
+= 1bbisbqs | If b_1=0 , then a_0\ge0 and c_0+d_0=|B_0|+2t\ge s 
+First case | The middle has enough places. | | | -
+= sqfv851o | The remaining central restriction a_1\ge t says pr
+The limit | Enough circles at $\pm1$ must be there to be exchanged. | | | -
+= 1sx9sdji | If b_1>0 , then a_1=-b_0-b_2\le0 .
+Second case | A negative coefficient at $\pm1$. | | | -
+= 1ne53fqt | Either set of tests forces a_1=b_0=b_2=0 .
+Then many are zero | There is no freedom. | | | -
+= 198q6tvu | The original tests force t=0 and s\le S .
+So nothing extra | $t=0$. | | | -
+= sebh5x1c | Conversely s\le S forces t=0 and gives the central
+And backwards | The limit gives the test. | | | -
+= 11owuj3o | This proves the equivalence.
+Proved | Test and limit say the same. | | | -
+= 1xbmg1v17 | Substitute D=D_*+t in Theorem 10.1 to obtain the f
+The cost | Use the main theorem. | | | -
+= 1085hq8n | For example, take p=5 and B=z^{-1}+z .
+An example | It is the one in the film. | | zeroprice
+= j8m71v1o | There are two intervals centred at -1 and 1 , with
+Two perfect runs | $-3,\dots,1$ and $-1,\dots,3$. | | zeroprice
+= 1ipdsa21n | An involution exchanging the zeroes gives s=0 and 
+Zeros exchanged | Cheap: $16$. | | zeroprice
+= 1u99dyb19 | Fixing both zeroes gives s=S=2 and minimum variati
+Zeros fixed | More expensive: $24$. | | zeroprice@2
+= 1txofh7r | The latter optimum uses L_0 and E(0) .
+The new circles | One perfect, one exceptional, both in the middle. | | zeroprice@2
+= 1i6xin8w | The histogram is the same in both cases.
+Same weights | Only the mirror is different. | | zeroprice@1
+= 12xpdpz1j | The declaration twinExample checks the numerical s
+Checked in Lean | The numbers of this example. | | | -
+= 1r9408f2i | The declarations fixedOptimum and fixedPrice in Fi
+And in general | The test and the price formula are proved there as well. | | | -
+= tpappit | Failure just beyond the threshold.
+One step too far | What happens if more than $S$ zeros are fixed? | | | -
+= 8un27q1d | For p=5 take B=z^{-2}-z^{-1}+2-z+z^2 as in the sec
+The second example again | Two exceptional sets with middles $\pm1$. | | | -
+= jyv7ccp | Here b_1=1 , a_i=0 for all i , S=0 and P_0=2 .
+The numbers | $S=0$, but there are two zeros. | | | -
+= 193jkus2d | Exchanging the zeroes attains the threshold with t
+Exchange them | Possible, with total way $32$. | | | -
+= zw7y351b | Fixing both zeroes is the next parity-compatible c
+Fix them | The next possible number is $2$. | | | -
+= 1wkztk01h | It keeps the coefficient tests unchanged but viola
+The test fails | There is no place in the middle. | | mirrordecks@1
+= vzn35n22 | This distinguishes failure of the spread cap from 
+Still a map | Maps with the three laws exist, but every one has a wider circle. | | | -
+= 1pe87n019 | Suppose B is a Laurent polynomial and a_i\ge0 for 
+Corollary 10.3 | Which numbers of fixed zeros are possible? | | | -
+= 1eeldc53z | Among weight-negating involutions for which the sp
+All up to S | With the right parity. | | | -
+= 6t8mjin | In particular S is attained.
+The limit is reached | $S$ itself is possible. | | | -
+= m57k3ap | By symmetry and substitution,
+A formula for S | By putting in. | | | -
+= 17qs98r8 | S=a_0+b_0+2a_1.
+What it counts | All circles that contain a zero in a useful way. | | | -
+= adi1z721 | The baseline decomposition consists of a_i copies 
+Start with s = 0 | Take the circles for this case. | | | -
+= 1jsbvgv1m | Each central copy and each interval centred at 1 o
+Which contain a zero | Middle circles and the perfect ones next to the middle. | | | -
+= 1fnkb3f1a | These copies account for S distinct zeroes, so 0\l
+So there are at least S zeros | One in each of these circles. | | | -
+= 1v8bxv3y | Moreover S\equiv B_0\equiv |X|\equiv P_0\pmod2 .
+The parity | Number of objects and number of zeros are both even or both odd. | | | -
+= 1p2jl0j2d | Fix any s zeroes of the indicated parity, pair the
+Build the mirror | Fix $s$ zeros and pair the others. | | mirrordecks@1
+= 1fkiapn1b | Corollary 10.2 gives feasibility and the converse 
+Use the corollary | It says yes for all these $s$. | | | -
+= 1ovwyawx | Every nonfixed object belongs to a pair.
+All others in pairs | So the parity is needed. | | | -
+= 17qs2n014 | When b_1=0 , there are |B_0| central copies at bas
+Where the extra price comes from | A picture of the exchange. | | zeroprice@1
+= 15h1ner1y | Each additional pair of fixed objects can be accom
+Two become two | A left and a right run turn into two circles in the middle. | | zeroprice@1
+= 1oe6w4i | L_{-1}\uplus L_1=L_0\uplus E(0).
+The exchange formula | Both sides contain the same ten weights (for $p=5$). | | zeroprice@1
+= 1ppkcmp16 | There are a_1 available exchanges, each costing 2(
+Price per exchange | One exceptional circle more. | | zeroprice@2
+= uxdqoi24 | When b_1>0 , the proof of Corollary 10.2 gives S<|
+The other case | Then no exchange is possible and no extra price is paid. | | | -
+= ydwib51e | For any admissible action write each edge incremen
+Proposition 10.4 | An exact formula for how far a map is from the best. | | | -
+= u6xxk4z | Let N_i be the number of orbits on which q_O(i)=-1
+Notation | As in the proof. | | tailclip@2
+= l1rfa7g | With m=|X|/p and x_+=\max(x,0) ,
+More notation | $m$ is the number of circles, $x_+$ the positive part. | | | -
+= 1o9aq5ir | \frac{V}{2}-(p-1)(m+D) =(p-1)\sum_i(N_i-d_i)+\sum_
+The formula | Half the extra way is a sum of terms that are never negative. | | | -
+= xtmn951r | Equality in the lower bound holds exactly when N_i
+When is a map best? | Exactly when all these terms are $0$. | | | -
+= 14zomnmq | On one orbit the sum of the j_e is -1 .
+The proof: one circle | All turns together are $-1$. | | | -
+= 1a639i21i | Thus the number of descents is 1+A_O-\sum_{e\in O}
+Count the steps back | One more than the extra turns, with a correction. | | halfway@1
+= 1ycim78o | Every other edge is positive.
+The rest goes forward | All other steps are positive. | | | -
+= 19tjdfi1h | The positive jumps sum to p minus the number of de
+Length of the way forward | Add them up. | | halfway
+= 1r9tai9u | This sum is half the orbit variation.
+Half the way | Because up and down are equal. | | halfway
+= 1b3e1qc35 | In the edge expansion of the quotient, distinct ed
+Compare with the −1s | Extra turns and negative terms are equally many. | | | -
+= 1ieem4zo | Summing proves the identity.
+Add all circles | This gives the formula. | | | -
+= aeqxpr25 | The proof of Theorem 10.1 gives N_i\ge d_i without
+No negative terms | $N_i\ge d_i$ was shown before. | | | -
+= z9wn9it | block 10.3 Relation to earlier work
+Section 10.3: who did what before | Where the ideas come from. | | history
+= 1q2f5121w | Propp’s question on rank advancement modulo five [
+Propp’s question | He asked for a map with one hour on each time. | | | -
+= 18ikcop1t | Stanton’s problems [3] and the positivity results 
+Stanton’s conjectures | They ask if certain quotients have no negative coefficients. | | | -
+= 1uqymk82v | Alexandersson and Amini [18] give existence criter
+Cyclic sieving | A related theory that counts fixed objects of rotations. | | | -
+= 4larn231 | Here the weight of each object and the reversing i
+What is different here | Weights and mirror are given, and real distances are measured. | | ringcost@1
+= 1rcc86f3h | Chao and Liang [20] arrange distinct numbers on a 
+Numbers on a circle | Others looked for the longest or shortest total way. | | | -
+= 1cmkcnx27 | There the numbers are placed freely, with no condi
+There without remainders | The numbers could be placed freely. | | | -
+= npgcyv2j | Armstrong’s standard sets [22, Section 9] give a d
+Armstrong’s sets | A closely related construction without a mirror. | | packing@1
+= 6ao2tk1j | His greedy argument uses only the number of object
+A greedy method | Take what is there, step by step. | | packing@1
+= 32im202s | With a common translation of weights and [p]_z=z^h
+It gives the runs | If no coefficient is negative. | | packing@1
+= 1x4e0q32w | The issue here is how to accommodate a prescribed 
+What is new here | The mirror, and the exact price of gaps. | | zeroprice@2
+= 1ooo5a42h | For the connection between quotient positivity and
+More literature | On quotients and maps between classes. | | | -
+= 15wj4u81c | The tail argument has a finite transport interpret
+Another view | The best way to move piles of sand. | | fourends
+= o33e9831 | In the absence of a reversal constraint, list each
+Without a mirror | Write the objects of each hour in the order of their weight. | | fourends
+= 20i68r25 | Match equal positions across each successive pair 
+First with first | Join equal places of the lists. | | fourends
+= c38sdo21 | The position stays constant around the cycle, so t
+Period p | The place in the list never changes. | | | -
+= 1m0fj5h16 | Each matching minimises total absolute distance.
+Shortest way | This is best for each step. | | fourends
+= 1a702rwq | Indeed, for a\le b and c\le d one has
+Reason | The next inequality. | | fourends@1
+= 16pyoeaa | |a-c|+|b-d|\le |a-d|+|b-c|.
+Crossing does not help | Uncrossed is never longer. | | fourends@1
+> a=-4,\ b=1,\ c=-1,\ d=4:\ 3+3\le8+2 | the numbers of the film
+= lfvq0024 | Exchange partners to give the first left entry a l
+Uncross step by step | Until all is in order. | | fourends@1
+= 1obli7x22 | Summing over the edges proves optimality even agai
+For the whole circle | Even if every step could be chosen alone. | | | -
+= me3bsk1u | This is the finite equal-mass case of the line tra
+A known formula | For moving mass on a line. | | | -
+= gw9gm61y | The list assertions are sortedMinimum, aligned and
+In Lean | Three theorems contain this. | | | -
+= 1i8favl1k | Equal positions alone need not implement a prescri
+But the mirror | Sorted lists need not respect it. | | zeroprice
+= qu7xth1o | Corollary 10.2 quantifies its effect under the fea
+The price of the mirror | Given by the corollary. | | zeroprice@2
+= 1vkkm4y1m | Prefix enumeration and rounding have independent a
+Also known before | Counting by prefixes and rounding, as in Section 7. | | completions
+= 6bvkm025 | The contribution proposed here is the joint criter
+What this paper adds | The test, and one map that is best for all costs at once. | | | -
+= tm6c0e1a | We make no priority claim for the component techni
+Honest remark | The paper does not claim to be first with the single tools. | | | -
+= jsmf5d12 | block 11 Reflected interval decompositions
+Section 11: only perfect circles | Now no exceptions are allowed. We also count the maps. | | packing@1
+= 1ppe5i9s | Throughout this section p=2h+1\ge3 .
+p is odd | As always. | | | -
+= 15ei5al21 | We allow positive integer step b and give a counti
+Two extensions | Longer steps, and the exact number of maps. | | stepb
+= 8gulro12 | block 11.1 A criterion for consecutive values
+Section 11.1: neighbours | When can everything be cut into runs? | | packing@1
+= 1skhai41w | Let X be a finite set with an integer statistic w 
+The setting | As before: weights and a mirror. | | | -
+= 1oyiu8vt | Let s=|\operatorname{Fix} I| and a_j=|\{x:w(x)=j\}
+Two counts | Fixed objects and objects of each weight. | | | -
+= wqe6hv29 | For a positive integer b we ask for cycles whose w
+The wish | Each circle consists of weights with equal distance $b$. | | stepb
+= 18ibjzho | j,\quad j+b,\quad\ldots,\quad j+(p-1)b .
+Such a circle | Start at $j$ and add $b$ again and again. | | stepb
+= 1uix865u | Call these interval cycles of step b .
+Name | Interval circle with step $b$. | | stepb
+= 1jad1ywq | Put [p]_{z^b}=\sum_{i=0}^{p-1}z^{bi} and suppose
+The quotient | Divide by the polynomial of one such circle. | | packing@2
+= s1puptp | C(z)=\frac{\sum_m a_m z^m}{[p]_{z^b}}=\sum_j c_j z
+The coefficients | $c_j$ is the number of circles that start at $j$. | | packing@2
+= qo1a6bk | is a Laurent polynomial.
+No remainder | As before. | | | -
+= pd1hma1o | If it is not, even an unrestricted interval decomp
+Otherwise impossible | Even without a mirror. | | | -
+= 1pqwk29z | The indices of c_j record starting weights.
+Starts, not middles | Here a circle is named by its lowest weight. | | | -
+= pzlyulk | Symmetry gives c_j=c_{-2bh-j} .
+Symmetry | The mirror sends the start of a circle to its end. | | | -
+> b=1,\ p=5:\ c_j=c_{-4-j} | the start $-3$ belongs to the start $-1$
+= uolyr43p | The unrestricted existence argument below is the s
+Known without mirror | By Armstrong. | | | -
+= 6ues2r23 | A permutation F of X consisting of interval cycles
+Theorem 11.1 | When does such a map with mirror exist? | | | -
+= bi8ldvr | c_j\ge0 \ \text{for all }j,\qquad c_{-bh}\ge s.
+The test | No negative number, and enough circles in the middle. | | mirrordecks@1
+= m88bsh2d | In that case all such permutations are conjugate b
+Essentially only one | Any two such maps differ only by exchanging objects of equal weight. | | | -
+= 1e0azvud | Their number is
+How many | The next formula counts them. | | | -
+= k1eikt1h | \frac{2^{u-v} u!\prod_{m>0}a_m!}{v!\prod_{j>-bh}c_
+Formula (11.1) | A quotient of products of factorials. | | | -
+= 1ozyu2429 | Without the reversal condition, nonnegativity alon
+Without a mirror | The formula is simpler. | | | -
+> p=5,\ \text{two runs }L_{-1},L_1:\ 1!^2\,2!^3\,1!^2/(1!\,1!)=8 | eight maps without the mirror condition
+= 2lavttz | Each orbit contributes z^j to the quotient.
+Proof: one circle, one term | So no coefficient can be negative. | | packing@2
+= 187ijsm2o | An I -fixed object belongs to an invariant interva
+Fixed objects | They need circles in the middle, one each. | | mirrordecks@1
+= 1cja967j | This proves necessity.
+So the test is necessary | First half done. | | | -
+= 1fgiy1k10 | Conversely, make c_j copies of each interval.
+Now build | Take empty circles. | | mirrordecks
+= 1wd1w1412 | Pair noncentred copies with their negatives.
+Pair them | Left with right. | | mirrordecks
+= 1s32cnm1v | Reserve s centred copies for the fixed objects and
+In the middle | $s$ alone, the others in pairs. | | mirrordecks
+= 1c1gtgoj | This is possible since
+This is possible | The parity fits. | | | -
+= bypgtvt | c_{-bh}\equiv C(1)\equiv pC(1)\equiv s\pmod2,
+The parity | $p$ is odd, so it may be left out. | | | -
+= 6oxh4717 | using oddness, reflection of starts and pairing by
+Three reasons | Odd number, symmetry and pairs. | | | -
+= vzpyjl2c | Reflect positions by negating their weights, movin
+The mirror on places | As in Section 10. | | mirrordecks
+= qi1ktg1s | Fill the reserved zeroes with the fixed objects an
+Fill the zeros | Fixed ones first. | | mirrordecks@1
+= 3ue7q61n | Fill positive positions by weight and the negative
+Fill the rest | Positive by weight, negative by the mirror. | | mirrordecks@1
+= 1rvdalx13 | The product [p]_{z^b}C(z) guarantees the exact cou
+The numbers fit | By definition of $C$. | | | -
+= cob7vz1d | Turning forward within each copy gives the desired
+Turn | One step forward in each circle. | | | -
+= ofp8pk27 | Any two such decompositions can be identified copy
+Counting: one map from another | Copy by copy. | | | -
+= gb9pm21w | This proves transitivity under the indicated group
+All relabellings | So many ways to exchange equal objects. | | | -
+= gqf4cf3p | The stabiliser can permute the s invariant copies,
+Those that change nothing | Exchange whole equal circles. | | | -
+= qg2y5g1z | A weight-preserving identification between two int
+No other ones | Inside a circle every weight occurs once. | | | -
+= awdu8c2u | Without reflection one fills all positions indepen
+Without mirror | The same count is simpler. | | | -
+= x54pyqo | Counting capped minimizers.
+The same for the best maps | Now with exceptional circles. | | histlab
+= 15azov51l | Return to the unit step and the midpoint notation 
+Back to step 1 | And to middles. | | | -
+= 1t2ou61v | The next formula extends the reflected count to mi
+Two shapes | Perfect and exceptional. | | ringcost@2
+= 1at6civu | Assume the tests of Theorem 10.1 pass.
+Proposition 11.2 | If the test is passed, count the best maps. | | histlab
+= rdd1lbn | Write P_j=[z^j]P , f=\min(s,c_0) , g=s-f and
+Three numbers | $f$ perfect and $g$ exceptional circles hold the fixed objects. | | | -
+= 1h2lx1fp | u=(P_0-s)/2,\qquad v=(c_0-f)/2,\qquad r=(d_0-g)/2.
+Three more | Pairs of zeros, pairs of perfect and pairs of exceptional circles in the middle. | | | -
+= 1sigvoy2h | The number of permutations of the labelled objects
+What is counted | Maps with spread at most $p+1$ and the smallest total way. | | | -
+= 1rtyq61x | \frac{s!\,2^u u!\prod_{j>0}P_j!} {f!\,g!\,2^{v+r}v
+The formula | Upper part: ways to fill the places. Lower part: fillings that give the same map. The activity shows the number for your own weights. | | histlab
+= us0ks81l | A capped action consists of intervals and exceptio
+Proof | Every such map consists of the two kinds of circles. | | | -
+= 7ucbth2f | Each exceptional orbit centred at i contributes on
+Their shares | A gap gives one $-1$. | | negative@1
+= 1ol1kwb2b | Theorem 10.1 and Proposition 10.4 force exactly d_
+So the numbers are forced | $d_i$ exceptional circles at each $i$. | | | -
+= ithvtr11 | Equation (10.2) then forces c_i interval copies.
+The others too | $c_i$ perfect ones. | | | -
+= mi9r6q1h | Conversely these counts give the minimum by the tw
+And backwards | These numbers give the smallest cost. | | | -
+= 1l6zjoc1p | If both central types occur then c_0+d_0=s by the 
+Both kinds in the middle | Then all of them hold a fixed object. | | | -
+= 1v8px4s15 | If only one occurs, all fixed objects use that typ
+One kind | It takes all fixed objects. | | | -
+= ljcvlm1b | Thus f intervals and g exceptional copies are inva
+So f and g are right | They count own mirror images. | | | -
+= 14usm8115 | The others at zero form v and r pairs respectively
+The rest in pairs | $v$ and $r$ of them. | | | -
+= 13g85a71i | Fix a deck with these multiplicities and prescribe
+Take empty circles | With these numbers. | | mirrordecks
+= 194awe836 | There are s! assignments of fixed objects to fixed
+Fill them | Three kinds of choices. | | mirrordecks@1
+= vl8i7r | Reflection determines the rest.
+The rest follows | By the mirror. | | | -
+= 1rxtz0x3s | Two assignments give the same permutation exactly 
+When is the map the same? | If only whole circles were exchanged. | | | -
+= 1441fin3j | Such a relabelling must match whole copies of equa
+Why whole circles | A weight has only one place in a circle. | | | -
+= 1cmdroh2y | Invariant copies give f!g! choices, central pairs 
+Count the exchanges | One factor for each kind. | | | -
+= e2nen419 | Dividing by this common fibre size proves the form
+Divide | This gives the formula. | | | -
+= 1fa4vt323 | We tested Corollary 10.2 and Proposition 11.2 by l
+A computer test | All small cases were listed completely. | | histlab
+= zkloql2m | For (p,q_{\max},L) equal to (3,4,5),(5,3,6),(7,2,7
+Which cases | Three, five and seven hours, with small numbers of objects. | | | -
++ We wrote our own second program for the same cases, only from the text. It finds the same numbers of cases and agrees with every formula.
+= cuzhxr2r | For each possible s one involution suffices, since
+One mirror is enough | Objects of equal weight are interchangeable. | | | -
+= 1gu5p8411 | Fix the row order of the residue-zero objects.
+A fixed start | Otherwise maps would be counted several times. | | | -
+= 153vn8c46 | Every possible permutation satisfying period and a
+All maps | Choose an order for each other hour. | | | -
+= kppnk21d | This avoids any division by an orbit stabiliser in
+No division needed | Each map appears once. | | | -
+= 9ps40m16 | Of 284,826 candidates, 10,662 satisfied reflection
+The numbers | Only a small part obeys the mirror law. | | | -
+= 1wbup8t1h | Among 573 systems (215 with no fixed objects), 144
+The systems | $573$ cases, and $144$ of them pass the test. Our program finds exactly the same two numbers. | | | -
+= 1g2ylex3f | In each feasible case the unrestricted minimum var
+Everything agreed | Costs and numbers of maps. | | | -
+= k8vzgk1g | The script enumerate_actions.py checks all these c
+The program | It belongs to the files of the paper. | | | -
+= 1x0sqco12 | The finite test supplements the proofs above.
+Only a support | The proof is above. | | | -
+= ii0hidy | block 11.2 What an individual edge must do
+Section 11.2: step by step | What must each single step look like? | | dropcheck
+= 1k0kcke18 | Suppose a permutation on X has all increments in \
+Only two steps | $b$ forward, or $b(p-1)$ back. | | stepb
+= yt6un615 | Let \delta_m count its downward jumps from weight 
+Count the drops | From each weight. | | | -
+= 14ie09c1a | Conservation at weight m+b gives a_{m+b}=a_m-\delt
+In equals out | As many arrive at a weight as leave it. | | | -
+= 1slvflcz | \delta_m=\sum_{i\ge0}(a_{m+ibp}-a_{m+b+ibp})=c_{m+
+Formula (11.2) | The number of drops from each weight is fixed. | | | -
+= 18iv56e1k | The last equality follows by multiplying C by 1-z^
+Why | A telescoping sum. | | | -
+= elaxg42m | Thus the quotient determines the exact number of d
+The quotient decides | Even without the period. | | | -
+= 1w90d8t2f | Conversely such a permutation exists whenever C is
+And backwards | Such maps exist if nothing is negative. | | | -
+= 19o5muh20 | On a p -cycle the two permitted increments force e
+One drop per circle | Because the steps add up to $0$. | | stepb
+= vvvjvn23 | For the reflected construction with b=1 one can te
+A practical test | Look only at the first half of the way. | | dropcheck
+= klsqmh1v | Let x be a residue-zero seed and let d(x) count dr
+Count the drops | From the seed on. | | dropcheck
+= 1bb5l4p1i | For every seed require the two allowed increments 
+A condition | Only the two allowed steps. | | dropcheck
+= c7nalv1y | Then the assembled permutation has consecutive wei
+The claim | A simple condition for the whole circle. | | dropcheck
+= hd876r10 | d(x)+d(Ix)\le1\qquad\text{for every seed }x. \tag{
+Formula (11.3) | At most one drop for $x$ and its mirror image together. | | dropcheck
+= t0ulv91v | Indeed the reflected steps have the same increment
+Why | The second half is the mirror image of the first half. | | closing@1
+= u7kjff10 | The remaining step has increment 1-p+p(d(x)+d(Ix))
+The last step | It depends only on the number of drops. | | dropcheck
+> p=5,\ \text{no drop}:\ 1-5+0=-4 | then the closing step is the drop
+= 17i9af16 | For a fixed seed, both counts must therefore be ze
+Fixed seeds | Both counts are equal, so both are $0$. | | | -
+= 1ut9dby2p | This gives a test on any proposed family of forwar
+Useful in practice | Each proposal can be tested at once. | | dropcheck
+= 1swbkkx1x | Write P(N) for the number of partitions of N , and
+Two names | For later sections. | | axesclip@1
+= xd8xriv | block 12 Binary words with three ones
+Section 12: words with three ones | An example without partitions. | | fourwords
+= 3zcztj1e | An example separates the two sources of exceptiona
+Two reasons for exceptions | Negative numbers and the mirror. Here only one is present. | | zeroprice
+= o4l06r15 | Here all quotient coefficients are nonnegative.
+No negative number | In this example. | | | -
+= t304yw16 | Every exception is forced by the given reflection.
+The mirror is the reason | It fixes many words. | | fourwords
+= 3z4d6un | Let p=6m\pm1\ge5 , m\ge1 , and h=(p-1)/2 .
+Which lengths | Numbers that are not divisible by $2$ or $3$, from $5$ on: $5,7,11,13,17,\dots$ | | spinwords
+= boswhy13 | Index the positions of a binary word by -h,\ldots,
+Numbers for the places | The middle is $0$. | | fourwords
+= ko010f1z | On words with three ones take w to be the sum of t
+Weight and mirror | Sum of the filled places, and reading the word backwards. | | fourwords
+= aetxblm | Among admissible actions,
+Theorem 12.1 | The best costs are the following. | | spinwords
+= iwqx0z19 | \min W=\min\Delta=p+1,\qquad \min V=2(p-1)\left(\f
+The values | Spread and longest step $p+1$. | | fourwords@2
+> p=5,\ m=1:\ 2\cdot4\,(2+1)=24 | the example of the film
+= 1msppwh13 | Under W\le p+1 the fewest exceptional cycles is m 
+Fewest exceptions | Exactly $m$ circles. | | spinwords
+= 1evzxndv | One action realizes all these minima.
+One map for all | As in the main theorem. | | | -
+= c5lwjam | Primality is unnecessary.
+p need not be prime | $25$ is allowed too. | | | -
++ We recalculated the numbers for $p=5,7,11,13,17,19,23,25$: all agree.
+= 16zuct72y | For comparison, rotation of positions by the inver
+A simple map | Turn all ones by a fixed number of places. | | fourwords@1
+> p=5:\ 3\cdot2=6\equiv1,\qquad p=7:\ 3\cdot5=15\equiv1 | turn by $2$ or by $5$ places
+= 18sier9o | This proves residue balance.
+So all hours are equal | Every circle has one word at each hour. | | fourwords@1
+= 16n4wt61x | The metric problem concerns the integer representa
+The real question | How close can the sums stay? | | spinwords
+= d7lwbz18 | The subset expansion of the Gaussian binomial give
+A counting formula | It gives the number of words for each sum. | | | -
+= 1cffwg41b | P(z)=z^{-3(h-1)}\genfrac{[}{]}{0pt}{}{p}{3}_{\!z},
+The two polynomials | The first counts words by weight. The second is the quotient. | | | -
+= 160lq4w32 | Indeed, sorting the three positions and subtractin
+Why | Three different places become three numbers in weak order. | | | -
+= 17bogte2s | The unshifted quotient is the rational q -Catalan 
+A known family | Rational Catalan polynomials. | | | -
+= 1h56c5c17 | An elementary coefficient argument suffices here.
+Here it is simpler | One needs only a count. | | | -
+= 1d0dda1m | Up to its middle degree p-4 , neither numerator co
+Only half is needed | The other half follows by symmetry. | | | -
+= 28irg1o | B_i=\#\{(a,b)\in\mathbb Z_{\ge0}^2:2a+3b=p-4-|i|\}
+B counts small solutions | In how many ways is a number made of $2$s and $3$s? | | | -
+> p=11,\ i=0:\ 2a+3b=7:\ (2,1)\ \text{only},\ B_0=1 | the case $m=2$
+= 1kxmmpsh | In particular B_i\ge0 .
+Never negative | It is a number of solutions. | | | -
+= 1ildjvfz | Each fixed triple is (-a,0,a) with 1\le a\le h , s
+Words that read the same backwards | The middle place and two mirror places. There are $h$ of them. | | fourwords@2
+= 1agu8sly | Counting b ’s of the required parity gives
+Count | The numbers near the middle. | | | -
+= 1u7y2yp1d | \begin{array}{c|ccc} p&s&B_0&B_1\\ \hline 6m-1&3m-
+The little table | One line for each kind of $p$. | | | -
+= aqd3rmh | In both rows S=B_0+2B_1=h .
+The limit is just reached | As many fixed words as possible. | | | -
+= 1po0ndl1v | Thus word reversal attains the largest feasible fi
+A tight case | One more would be too many. | | | -
+= 1y48jsnn | Thus d_0=m and every other d_i=0 .
+The needed exceptions | $m$ in the middle, none elsewhere. | | | -
+= 1w4wh76u | We have c_{\pm1}=0 , c_0=B_0+m , and c_i=B_i for |
+The perfect circles | All others. | | | -
+= 2b2evrx | The capacity inequality is tight, c_0+d_0=s .
+Exactly full | Each circle in the middle holds one fixed word. | | mirrordecks@1
+= 19uw5xot | Theorem 10.1 proves the assertions.
+Done | By the main theorem. | | | -
+= 1ieqfs6x | Why ordinary rotation is insufficient.
+Is turning not good enough? | For longer words it is not. | | spinwords
+= 14f4g9g1s | For m\ge2 compare the optimal jump p+1 with the ro
+Compare | From $p=11$ on. | | spinwords
+= 1qzapyzy | Choose three positions among the final t .
+A bad word | Three ones at the end. | | spinwords
+= 1y25tehv | All three wrap and the jump is 3t-3p=1-2p .
+All wrap round | The sum falls by a lot. | | | -
+> p=11,\ t=4:\ 12-33=-21=1-22 | the best map never needs more than $12$
+= 1pj55d211 | Choose three positions among the first p-t=2m .
+Another bad word | For the other kind of $p$. | | | -
+= 1gfj3teo | None wraps, giving jump 3t=2p+1 .
+None wraps | The sum grows by $3t$. | | | -
+= 1sn4lt925 | The rotation satisfies the group laws but cannot m
+So turning is not best | Though it obeys all laws. | | spinwords
+= 1isn3bfh | Evaluating one word.
+How to calculate one word | No list of all words is needed. | | | -
+= 4a4pp421 | For a fixed weight w and leftmost position a , the
+Which middle places | For given sum and first place. | | | -
+= 13csz5by | \max(a+1,w-a-h)\le b\le\min(h-1,\lfloor(w-a-1)/2\r
+The bounds | The three places must be in order and inside the word. | | | -
+= 1126zlbk | The last position is w-a-b .
+The last place | It is what is missing to the sum. | | | -
+= 1i80l9b1k | At zero use b=0 for fixed points and b>0 for free 
+Sum zero | Fixed words have a one in the middle place. | | fourwords@2
+= zqj9oq3o | Match each list in lexicographic order to its bloc
+Match in order | First word with first circle. | | | -
+= 12mv5g41t | At positive weights list all intervals first and t
+Positive sums | Perfect circles first. | | | -
+= kqhfyq10 | At zero a free pair uses the positive centre.
+Pairs of zeros | They follow the positive middle. | | | -
+= 1kzrikbs | The inverse scans the same counts.
+Backwards | The same counts. | | | -
+= 14tgsci34 | For t\ge0 , computing the number of solutions of 2
+A quick count | How many numbers of the right parity are there? | | | -
+= udec1mh | There are none for t<0 .
+Negative numbers | No solutions. | | | -
+= gcvkhk1h | Thus a scan uses O(p) arithmetic operations and O(
+Little work | Grows only like $p$. | | | -
+= janmlr1j | The supplied triples.py uses a direct parity sum f
+The program | It belongs to the files of the paper. | | | -
+= nuhsed17 | Figure 9: The exceptional orbit from triples.py at
+Figure 9 | The exceptional circle for five places. | | fourwords@2
+= 1hk85fv13 | A filled position contributes its coordinate.
+How to read it | Add the numbers of the filled places. | | fourwords
+= 12ifdo1t | The final word returns to the first.
+Closed | After the last word comes the first. | | | -
+= 1r3khk4l | Reversal negates the sum.
+Backwards | Changes the sign of the sum. | | fourwords
+= 1eeykia1s | The other five words have consecutive weights, giv
+The other five words | They form a perfect circle. | | fourwords@2
+= 318xh01i | For two ones, reversal instead forces every orbit 
+With two ones | There every circle is its own mirror image. | | | -
+= 19r34rp1f | Appendix G gives the comparison and the obstructio
+Appendix G | It treats this case. | | | -
