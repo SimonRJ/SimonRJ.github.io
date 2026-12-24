@@ -11788,6 +11788,15 @@ window.PROBLEMS = [
 "problem": {
 "src": "problems/videos/other-17-problem.mp4",
 "poster": "problems/videos/other-17-problem.jpg",
+"long": {
+"id": "other-17-problem",
+"src": "/assets/long/other-17-problem.js?v=27b9c4d9dbb1",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+},
 "captions": [
 [
 0,
