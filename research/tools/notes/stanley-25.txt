@@ -1,0 +1,550 @@
+@l \ni | The flat on the left contains the element on the right.
+@l \not\ni | The flat on the left does not contain the element on the right.
+@s \chi(\lambda) | The characteristic polynomial: for a network it counts colourings with $\lambda$ colours, divided by a power of $\lambda$.
+@s \chi_M | The characteristic polynomial of $M$.
+@s w_k | The size of the $k$th coefficient of $\chi$, without its sign.
+@s m_k | The size of the $k$th coefficient after dividing $\chi$ by $\lambda-1$.
+@s f_k | How many independent sets have exactly $k$ elements.
+@s x_F | A variable for the flat $F$. It has no numerical value; it only has to obey the two rules.
+@s \alpha | The sum of the variables of all flats that contain $i$. It is the same for every $i$.
+@s \beta | The sum of the variables of all flats that do not contain $i$. It is the same for every $i$.
+@s \deg | The rule that turns a product of $r$ variables into a number, with the value 1 on a full chain.
+@s \ell_t | A mixture of two ample elements: at $t=0$ the first, at $t=1$ the second.
+@s \ell | An ample element: a sum of all $x_F$ with suitable weights.
+@s A^q | All sums of products of $q$ variables, after applying the rules.
+@s A_e | What is left of the ring $A$ if everything that $x_e$ turns into 0 is treated as 0.
+@s \deg_e | Multiply by $x_e$ first, then take the number.
+@s d_i | How many lines go through the point $i$.
+@s c_F | The weight of the flat $F$.
+@s \mathrm{rank}(S) | The size of the largest independent part of $S$.
+@s |S| | The number of elements of $S$.
+@s |L| | The number of points on the line $L$.
+@s \binom nk | The number of ways to choose $k$ out of $n$ elements.
+@s M\setminus e | The matroid without the element $e$.
+@s M/e | The matroid after contracting $e$: in a network the two ends of the line $e$ are glued together.
+@s M' | The enlarged matroid with one new element.
+@l E | The set of all elements.
+@l S | A set of elements.
+@l T | A set of elements without $e$.
+@l F | A flat.
+@l G | Another flat.
+@l L | A flat of rank 2, called a line.
+@l Z | The flat that is added in this step.
+@l M | A matroid.
+@l D | A circuit: a smallest dependent set.
+@l C | A circuit of the enlarged matroid.
+@l A | The ring built from the variables. With an exponent $q$, its part made of products of $q$ variables.
+@l \lambda | The variable of the polynomial: the number of colours.
+@l \chi | The characteristic polynomial.
+@l \alpha | The sum of the variables of the flats that contain a chosen element.
+@l \beta | The sum of the variables of the flats that do not contain it.
+@l \ell | An ample element.
+@l r | One less than the rank of the matroid.
+@l k | A position in the sequence, or a number of elements.
+@l q | The number of variables that are multiplied.
+@l p | The number of points.
+@l s | The number in front of $\alpha$, or the rank of a flat or matroid.
+@l t | A number that moves from 0 to 1, or with an index the number in front of $x_L$.
+@l i | An element, or a point.
+@l j | An element, or a point.
+@l e | An element, or the new element.
+@l n | The number of elements.
+@l w | With an index, a coefficient of the characteristic polynomial.
+@l m | With an index, a coefficient after dividing by $\lambda-1$.
+@l f | With an index, a number of independent sets.
+@l a | An element of the ring, or with an index a number of a sequence.
+@l b | A second element of the ring.
+@l c | The part perpendicular to $b$, or an element, or with an index a weight.
+@l d | With an index, the number of lines through a point.
+@l x | With an index, the variable of a flat.
+@l \emptyset | The empty set.
+@l deg | Turn a product of $r$ variables into a number.
+@l min | The smallest element of a flat.
+= 1t2yhuwd | block Abstract
+The page in four sentences | The abstract names the result, the people who proved it and the tool they used. | Come back to it at the end. | span
+= 16orpuy3g | The coefficients of the characteristic polynomial of a matroid form a 
+A hill without valleys | <b>Log-concave</b> means that the square of each number is at least the product of its two neighbours, as in $1,6,11,6$: $36\ge11$ and $121\ge36$. Such a sequence goes up and then down, with one peak only. Three mathematicians had guessed around 1970 that this holds for every matroid. | It is the statement we want to prove. | hill
+= 1p7lt2y13 | We explain the proof by Adiprasito, Huh and Katz.
+The proof of 2015 | Karim Adiprasito, June Huh and Eric Katz found the proof; it appeared in the Annals of Mathematics in 2018. June Huh received the Fields Medal in 2022, partly for this work. | You are going to see how it works. | hill
+= 4b0j6r3f | The coefficients are intersection numbers in the Chow ring of the matr
+The idea in one line | Each coefficient is written as the result of a multiplication in a special number system, the Chow ring. In this system there is a law about plus and minus signs, and the law forces the inequality. | It moves the problem from counting to geometry. | table
+= 1spdsyoo | Rank three is treated in full.
+One case without gaps | For rank three, that is for points and lines, everything is proved on this page. For higher ranks some steps are only sketched, and it always says so. | So you can check the main idea completely. | light
+= rrb8kti | block 1. Introduction
+What is a matroid? | We collect examples in which “independent” has a meaning, and then keep only the common rules. | You will need three words: independent, rank and flat. | span
+= imb2e8o | Take a finite set E of vectors.
+First example: arrows | Vectors are arrows from one point, such as $(1,0)$, $(0,1)$ and $(1,1)$ in the plane. We take finitely many. | It is the example from which the words come. | span
+= bpqau01o | A subset is independent if none of its vectors can be made from the ot
+Independent arrows | $(1,0)$ and $(0,1)$ are independent. If you add $(1,1)$, the set is no longer independent, because $(1,1)=(1,0)+(0,1)$. | An independent set contains nothing superfluous. | span
+= 15qsq3ev | Or let E be the set of lines of a network.
+Second example: roads | Think of towns joined by roads. The elements are now the roads, not the towns. | It looks quite different from arrows, but the same rules will hold. | span
+= 1y7xc4z1x | Call a set of lines independent if it contains no closed loop, that is
+Independent roads | A set of roads is independent if you cannot drive in a circle. In a triangle any two roads are independent, all three are not: one of them is superfluous for reaching every town. | A set without circles is called a forest. | try-1
+= tbmdmtx | Both notions obey the same simple rules.
+What both have in common | Parts of independent sets are independent. And if one independent set is larger than another, some element of the larger can be added to the smaller. | Only these rules will be used from now on. | try-1
+= 1b1566i32 | In 1935 Hassler Whitney made these rules into a definition: a matroid 
+The definition | Whitney forgot arrows and roads and kept only the rules. Everything that obeys them is a matroid. | One proof for matroids then covers all examples at once. | span
+= lb7aas15 | How large is the largest independent part of a set?
+Measure the size of a set | Remove superfluous elements until the rest is independent. How many remain? The answer does not depend on the order in which you remove. | This number is the next definition. | try-0
+= 1hn0ok2v | This size is called the rank of the set.
+The rank | For the three arrows $(1,0),(0,1),(1,1)$ the rank is 2. For all six roads between four towns it is 3, because three roads already connect everything. | It plays the role of the dimension. | try-0
+= 1fq4tq71i | A set is called a flat if every further element increases the rank.
+Flats | A set is a flat if nothing can be added for free. In a triangle with a further road, two roads of the triangle are not a flat, because the third could be added without raising the rank. | Flats are the main objects of the whole proof. | try-0
+= hm3k871k | For vectors the flats are the points, lines and planes that they span.
+Flats of arrows | One arrow spans a line, two spans a plane. The flat contains all given arrows that lie on this line or in this plane. | The name “flat” comes from this picture. | span
+= 1uk3usp11 | Each set S lies in a smallest flat, its closure.
+The closure | Add everything that is free. The closure of two roads of a triangle is the whole triangle. | In the activity you can close up sets yourself. | try-0
+= 5blhnf11 | Most matroids do not come from vectors at all.
+Most matroids have no picture | There are matroids that do not come from arrows in any number system. Peter Nelson proved in 2018 that this is even the usual case. | So a proof with arrows would miss nearly all of them. | falling
+= jncnr81c | A famous example is the Vámos matroid with eight elements.
+The Vámos matroid | It has 8 elements and rank 4. Its rules contradict a fact that is true for all arrows. | It is the smallest standard example, and our program tested it. | falling
+= 1fqmonhs | So a proof cannot use coordinates.
+What this means for the proof | We may use only the rules, not lengths, angles or equations. | That made the problem so hard. | falling
+= zpckfhy | block 2. The two log-concavity statements
+What will be proved | Two sequences of numbers are attached to each matroid. Both have one peak. | We define them and state the theorem. | hill
+= 15vto2i1a | Let f_k be the number of independent sets with k elements.
+The first sequence | For the network with four towns and all six roads: 1 empty set, 6 single roads, 15 pairs, and 16 forests with three roads. | It will be treated in Section 8. | hill
+= wct98qz | The second sequence comes from colouring.
+The second sequence | In how many ways can you colour a map so that neighbours differ? The answer is a polynomial in the number of colours. | Its coefficients are the second sequence. | hill
+= xj6emh1b | The characteristic polynomial of a matroid of rank r+1 is
+The characteristic polynomial | It generalises the colouring polynomial from networks to all matroids. | The formula follows. | hill
+= 154iq3z25 | \chi(\lambda)=\sum_{S\subseteq E}(-1)^{¦S¦}\,\lambda^{\,r+1-\mathrm{ra
+The formula | Go through all sets $S$. Each contributes a power of $\lambda$, with a plus sign if $S$ has an even number of elements and a minus sign otherwise. Then collect equal powers: the numbers $w_0,w_1,w_2,\dots$ appear with alternating signs. | For four towns: $\lambda^3-6\lambda^2+11\lambda-6$. | hill
+= dfvg9us | Theorem 1 (Adiprasito, Huh and Katz).
+The main theorem | Named after the three authors. | It is Theorem 1. | hill
+= puri982i | For every matroid the sequences w_0,w_1,\dots and f_0,f_1,\dots are lo
+Both sequences are log-concave | Test it with $1,6,15,16$: $6^2=36\ge1\cdot15$ and $15^2=225\ge6\cdot16=96$. | It excludes valleys: such a sequence can never go down and up again. | hill
+= 1qgrhc0v | Since \chi(1)=0 , one can divide by \lambda-1 .
+One factor can be removed | With one colour you cannot colour a network that has a road, so the polynomial is 0 at $\lambda=1$. Therefore $\lambda-1$ is a factor. | The remaining polynomial has smaller coefficients. | hill
+= 1kgk5y01j | Write \chi(\lambda)/(\lambda-1)=m_0\lambda^r-m_1\lambda^{r-1}+m_2\lamb
+The reduced numbers | In the example: $(\lambda^3-6\lambda^2+11\lambda-6)/(\lambda-1)=\lambda^2-5\lambda+6$. So $m$ is $1,5,6$, and $w$ is $1,\ 5+1,\ 6+5,\ 6$. | The proof works with the $m$’s, which have a direct meaning in the ring. | hill
+= 1q8824e1x | If the positive numbers m_0,m_1,\dots,m_r are log-concave, then so are
+Lemma 2: from m to w | If the $m$’s have the property, the $w$’s have it too. | So we may concentrate on the $m$’s. | hill
+= 107ecazw | We have to show (m_k+m_{k-1})^2\geq(m_{k-1}+m_{k-2})(m_{k+1}+m_k) .
+What must be shown | We replace each $w$ by the sum of two $m$’s. | It is now an inequality between products. | hill
+= 1bvqlce28 | After multiplying out and removing equal terms this says m_k^2+m_{k-1}
+Multiply out | Terms that occur on both sides are removed. Three products are left on each side. | We compare them one by one. | hill
+= 5iyb7v1w | The first two terms on the left are at least the first two on the righ
+The first two | $m_k^2\ge m_{k-1}m_{k+1}$ and $m_{k-1}^2\ge m_{k-2}m_k$ are the assumption, for $k$ and for $k-1$. | Only the third pair remains. | hill
+= nl400e1m | For the last ones: the quotients decrease, so \frac{m_{k-1}}{m_{k-2}}\
+The third pair | Log-concave means that the growth factors fall: for $1,5,6$ they are $5$ and $1.2$. The factor from $k-2$ to $k-1$ is at least the one from $k$ to $k+1$. Multiplying crosswise gives $m_{k-1}m_k\ge m_{k-2}m_{k+1}$. | The lemma is proved. | hill
+= vdgkdhr | block 3. The Chow ring of a matroid
+A new number system | We invent symbols for the flats and rules for multiplying them. It is called the Chow ring. | It is the most important idea of the proof. | table
+= 1091z6lu | Now comes the central construction.
+The construction begins | We need only variables and two rules. | It is simpler than it sounds. | table
+= 17wzral1c | For each flat F , except the empty set and E , take a variable x_F .
+A variable for each flat | In the network with four towns there are 6 roads, 4 triangles and 3 pairs of opposite roads: 13 variables. The two trivial flats get none. | We will add and multiply these symbols. | table
+= 1yoijpr1h | (We assume that single elements are flats; doubles can be left out.)
+A harmless assumption | Two parallel roads between the same towns behave alike. One of them is left out; this does not change the flats. | It avoids special cases. | table
+= 8270v8g | There are two rules:
+Two rules | The first makes many products zero, the second identifies certain sums. | Everything else follows from them. | table
+= t7p0ae19 | x_F\,x_G=0 if neither of the flats F and G contains the other.
+Rule 1: only nested flats | A product is 0 unless one flat lies inside the other. Two different points give 0. A point and a line give something only if the point lies on the line. | Only chains of flats survive. | table
+= 11yylfu1f | The sum \displaystyle\sum_{F\ni i}x_F is the same for all elements i .
+Rule 2: equal sums | Take all flats through the element $i$ and add their variables. For another element you add other variables, but the result counts as the same. | It allows us to replace one element by another: the main trick of all proofs here. | light
+= izo8b0d | We call it \alpha .
+The first special element | This common sum gets the name $\alpha$. | You may choose the element $i$ each time as you like. | light
+= r6823226 | Then also \beta=\sum_{F\not\ni i}x_F is the same for all i , because \
+The second special element | All variables together are a fixed sum. If the part with $i$ is always $\alpha$, the part without $i$ is always the same too. | $\alpha$ and $\beta$ will produce all the numbers $m_k$. | light
+= 1ughovd1g | Let F_1\subset F_2\subset\cdots\subset F_r be flats of rank 1,2,\dots,
+A full chain | A flat of rank 1 inside one of rank 2 inside one of rank 3, and so on. For example: a road, a triangle that contains it. | No rank is left out. | flips
+= 938yt0o | Then x_{F_1}x_{F_2}\cdots x_{F_r}=\alpha^r .
+Lemma 3: all full chains are equal | Whatever full chain you multiply, you get the same element $\alpha^r$. | So a full chain is a natural unit, like “1”. | flips
+= kozk5p21 | If a chain of k flats skips a rank below its largest one, then its pro
+Chains with a gap | If a rank is missing in the chain, multiplying by $\alpha$ until there are $r$ factors gives 0. | So only chains without gaps count. | flips
+= a1b18721 | If i is not in F , then x_F\,\alpha=\sum_Gx_Fx_G with the sum over the
+Multiply a flat by α | Choose $i$ outside $F$. By rule 1 only flats $G$ comparable with $F$ matter; since $G$ contains $i$, it cannot lie inside $F$. So $G$ is larger than $F$. | The free choice of $i$ is used here. | flips
+= 1wqlalu19 | So multiplying by \alpha adds a larger flat to the chain.
+The chain grows upwards | From a chain you get a sum of chains with one more flat on top. | Each multiplication climbs at least one rank. | flips
+= 1f7znq31h | A flat of rank r has no larger flat below E , so there the product is 
+The end of the climb | Above rank $r$ there is only $E$ itself, and it has no variable. | Then the product is 0. | flips
+= 180adca1o | A chain with k flats that skips a rank has a largest flat of rank more
+Chains with a gap start too high | Three flats without a gap reach rank 3. With a gap the third one has rank 4 or more. | So it has fewer steps left. | flips
+= zvpgl61r | After fewer than r-k steps the largest flat has rank r , and the next 
+Count the steps | It reaches the top too early, and one multiplication is still to be done. | That one gives 0. | flips
+= 9s6yd3o | This proves the second claim.
+The second claim | Chains with gaps disappear. | We use it now for the first claim. | flips
+= ro77tpv | For the first claim start with \alpha^r .
+Build a full chain | We begin with the power $\alpha^r$ and replace one factor after another by a flat. | Each time we choose $i$ cleverly. | flips
+= 1p8he5dx | Choose i in F_1 : \alpha^r=\sum_{G\ni i}x_G\,\alpha^{r-1} .
+The first factor | Write one $\alpha$ as the sum over all flats that contain an element of $F_1$. | Most of these terms will vanish. | flips
+= o61kbu23 | By the second claim only flats of rank 1 give something, and F_1 is th
+Only one term survives | A flat of higher rank as the lowest one would leave a gap. So only rank 1 counts, and the only such flat with $i$ in it is $F_1$. | The sum shrinks to one term. | flips
+= 4v89iji | So \alpha^r=x_{F_1}\alpha^{r-1} .
+The result of the first step | One factor $\alpha$ has become $x_{F_1}$. | We go on in the same way. | flips
+= qcep0227 | Next choose i in F_2 but not in F_1 : only the flat of rank 2 that con
+The second factor | Now choose $i$ in $F_2$ but outside $F_1$. Together they determine the flat $F_2$. | Again only one term survives. | flips
+= 6pneyx7 | And so on.
+Continue | After $r$ steps all factors are flats of the given chain. | Lemma 3 is proved: every full chain equals $\alpha^r$. | flips
+= 1abjneoi | Fact 4 (proof sketched).
+A fact with a sketched proof | It gives a number to each product of $r$ variables. | Only the idea is explained here. | table
+= r3l2ze29 | There is exactly one linear rule \deg on products of r variables with 
+From products to numbers | $\deg$ gives 1 to every full chain. Since every product can be reduced to full chains, all other values follow, and some are negative. | Now the ring produces numbers, and we can compare them with $m_k$. | table
+= 1ci15o8e | Idea of the proof.
+The idea | One must show that the definition contains no contradiction. | Rule 2 is the critical point. | table
+= o3w4ha1y | One has to check that the value 1 on all full chains is compatible wit
+What could go wrong | Rule 2 says that two sums are equal. Then their numbers must be equal as well. | We check this for chains. | flips
+= 1wph0u8x | Take a chain in which one rank is missing.
+A chain with one gap | For example a flat of rank 1 and one of rank 3, with rank 2 missing. | We look at the ways to fill the gap. | flips
+= flh3sc1t | The flats that fill the gap split the remaining elements into separate
+Filling the gap | Each element between the two flats lies in exactly one flat that fits into the gap. It is like planes through a fixed line: each further point lies on exactly one of them. | So the elements are divided into groups. | flips
+= 19owco31o | So each element is in exactly one of them, and the value does not depe
+No contradiction | Whichever element $i$ you choose, exactly one flat contains it, and the sum is 1. | So both sides of rule 2 have the same number. | flips
+= ezuzosf | block 4. Rank three
+Points and lines | Now everything is worked out for rank 3. Here only products of two variables have to be known. | It is the complete proof in a small case. | light
+= fulo4th | Let the rank be 3, so r=2 .
+The setting | Rank 3 means $r=2$. | Products of two variables become numbers. | light
+= y2nng31f | The flats are the elements themselves (“points” i ) and the “lines” L 
+Two kinds of flats | Rank 1: single elements, called points. Rank 2: larger sets, called lines. For the four towns the “points” are the roads, and the “lines” are triangles and opposite pairs. | The words come from ordinary geometry. | table
+= 1ya7wt6y | Two points lie on exactly one common line.
+One line through two points | It is as in school geometry. A line may have only two points. | It is the only fact that we need. | table
+= 6jxk2l15 | We need numbers for all products of two variables.
+A multiplication table | For each pair of variables we want one number. | Then every product can be calculated. | table
+= h2mzgz13 | Let d_i be the number of lines through the point i .
+Lines through a point | In the network with four towns each road lies in two triangles and one opposite pair, so $d_i=3$. | It will appear in the table. | table
+= 1op6rcoa | The table is:
+The table | A point on a line: 1. Two different points or two different lines: 0. A line with itself: $-1$. A point with itself: $1-d_i$, so $-2$ for the four towns. | Test it in the activity by choosing two flats. | table
+= 1sskwte1v | With these values the product of \sum_{F\ni i}x_F with any variable do
+Lemma 5: the table fits rule 2 | Multiplying the sum over all flats through $i$ by any variable gives the same number for every $i$. | So the table is allowed. | light
+= ckivi0w | It is 1 for each point and 0 for each line.
+The common value | $\alpha\cdot x_j=1$ for a point and $\alpha\cdot x_L=0$ for a line. | These numbers will be used several times. | light
+= 1ck7uhyf | Take a point j\neq i .
+A point different from i | We multiply the sum for $i$ by $x_j$. | Three cases are needed; this is the first. | light
+= q1jwof1b | The only non-zero products come from lines through i and j .
+Which terms count | A line through $i$ gives something only if $j$ lies on it. | So we count lines through both points. | light
+= g6vu3cs | There is exactly one, so the sum is 1.
+The first case | Exactly one line goes through two points. | The result is 1. | light
+= 58qprpt | For the point i itself we get (1-d_i)+d_i=1 .
+The point i itself | The product with itself is $1-d_i$, and each of the $d_i$ lines gives 1. | Together 1 again: this explains the strange number $1-d_i$. | light
+= 1hib9wg11 | Take a line L with i on L : the sum is x_ix_L+x_Lx_L=1-1=0 .
+A line through i | The point gives 1, the line with itself $-1$. | Together 0. | light
+= 4ol524z | If i is not on L , no term is left, and the sum is 0.
+A line not through i | No flat in the sum is comparable with it. | 0 again. Lemma 5 is proved. | light
+= x5xzdn2g | Every sum of variables can be written as a=s\,\alpha+\sum_Lt_L\,x_L wi
+Theorem 6: sum and difference of squares | Every element is a multiple of $\alpha$ plus multiples of lines. Its product with itself is one square <b>minus</b> several squares. For $3\alpha+x_{L}+2x_{L'}$ it is $9-1-4=4$. | Exactly one plus sign: this is the law that forces the inequality. | light
+= x0jxl318 | By the definition of \alpha we have x_i=\alpha-\sum_{L\ni i}x_L .
+Points can be expressed | Rule 2 for the point $i$ says $\alpha=x_i+\sum x_L$. Solve for $x_i$. | So we do not need the variables of points. | light
+= 1eha00j17 | So all variables can be written with \alpha and the x_L .
+Few building blocks | Only $\alpha$ and one variable for each line. | They are perpendicular to each other, as we see now. | light
+= 1qg5gi82q | The products of these are: \alpha\cdot\alpha=1 (Lemma 3), \alpha\cdot 
+Their products | All mixed products are 0, $\alpha$ with itself is 1, each line with itself $-1$. | So in the square of a sum all mixed terms disappear. Theorem 6 is proved. | light
+= 17e40uz1j | Suppose a quadratic form has only one plus sign, and let b\cdot b\geq0
+Lemma 7: one plus sign gives an inequality | In ordinary geometry $(a\cdot b)^2\le(a\cdot a)(b\cdot b)$. With only one plus sign the inequality is turned around. The same happens in Einstein’s theory of relativity with time and space. | It is exactly the form of log-concavity. | light
+= r132snx | Then (a\cdot b)^2\geq(a\cdot a)(b\cdot b) for all a .
+The inequality | If $a\cdot a$, $a\cdot b$, $b\cdot b$ are three neighbouring numbers, it says: middle squared is at least the product of the outer ones. | Compare with $m_k^2\ge m_{k-1}m_{k+1}$. | light
+= i39496o | If b\cdot b=0 , the right side is 0.
+An easy case | The left side is a square and never negative. | Nothing to show. | light
+= a11cnh13 | Otherwise write a=t\,b+c with t=\frac{a\cdot b}{b\cdot b} .
+Split a into two parts | One part goes in the direction of $b$, the other is perpendicular to it. Check: $c\cdot b=a\cdot b-t\,b\cdot b=0$. | It is the usual decomposition of an arrow. | light
+= zmvi8t25 | If c\cdot c were positive, then b and c would give two perpendicular d
+Suppose the second part is positive | Then there would be two independent directions with plus signs. | We compare with the assumption. | light
+= 52dyvhg | That is impossible.
+Impossible | Only one plus sign was allowed. | So the second part is not positive. | light
+= 11jk81q1a | So c\cdot c\leq0 , and a\cdot a=t^2(b\cdot b)+c\cdot c\leq t^2(b\cdot 
+The estimate | Without the perpendicular part $a\cdot a$ can only become larger. | We are nearly done. | light
+= k0tfokg | Multiply by b\cdot b .
+The end of the proof | $(a\cdot a)(b\cdot b)\le t^2(b\cdot b)^2=(a\cdot b)^2$. | Lemma 7 is proved. Change the arrows in the activity to see it. | light
+= eqdcjen | In rank 3 we have m_1^2\geq m_0m_2 .
+Corollary 8: the case of rank 3 | For four towns: $5^2=25\ge1\cdot6$. | It is Theorem 1 for points and lines. | light
+= 1lba9ush | Let there be p points.
+Count the points | $p$ is their number; in the example $p=6$. | We calculate three products. | light
+= 6wp618n | We know \alpha\cdot\alpha=1=m_0 .
+The first number | $\alpha\cdot\alpha=1$, and the leading coefficient $m_0$ is 1. | The first of three. | light
+= 1kgckzl1m | By Lemma 5, \alpha\cdot\beta counts the points different from i : it i
+The second number | $\beta$ contains all points except $i$ and all lines that miss $i$. Multiplied by $\alpha$ each point gives 1 and each line 0. So the result is $p-1$. | In the example $5=m_1$. | light
+= 4hznd2m | For \beta\cdot\beta first note \beta x_j=0 : choose i=j , then no flat
+A useful fact | For the calculation of $\beta x_j$ choose the element $i=j$. Then no flat of the sum contains $j$, so rule 1 kills everything except possible flats inside, and a point has none. | So only lines contribute to $\beta\cdot\beta$. | light
+= te7jn31o | For a line L choose i on L : \beta x_L is the number of other points o
+A line with β | Take $i$ on $L$. Then the points of $L$ other than $i$ belong to the sum, and each gives 1. | A triangle gives $3-1=2$. | light
+= 1i9ssbmq | So \beta\cdot\beta=\sum_{L\not\ni i}(¦L¦-1) .
+The third number | Add over all lines that miss $i$. In the example a road is missed by 2 triangles and 2 opposite pairs: $2\cdot2+2\cdot1=6$. | It is $m_2=6$. | light
+= 1wi6l1d1c | This number is m_2 , as we see in the next section for all ranks.
+It is the right number | The general proof is Theorem 10. | In the example we have just seen it. | light
+= xjiybif | It is not negative.
+It is not negative | Each line has at least two points. | It is the condition of Lemma 7. | light
+= 15tpmzj13 | So Lemma 7 with a=\alpha and b=\beta gives the claim.
+Finish | Lemma 7 now says $(p-1)^2\ge1\cdot m_2$. | Rank 3 is proved completely. | light
+= rup1kep | block 5. Intersection numbers
+Coefficients as products | Now for all ranks: we show that $m_k$ is a product of $\alpha$’s and $\beta$’s. Geometers call such products intersection numbers. | It is the bridge between counting and the ring. | flips
+= 10j99kl3n | Number the elements of E by 0,1,2,\dots Call a chain of flats F_1\subs
+Falling chains | Number the elements from 0. In a chain the smallest element of each flat must become smaller at every step, but never 0. Example: $\{5\}\subset\{2,5,7\}$ has the smallest elements $5>2>0$. | These chains will be counted by $m_k$. | falling
+= ts5amc1y | \beta^k is the sum of the products x_{F_1}x_{F_2}\cdots x_{F_k} over a
+Lemma 9: powers of β | $\beta^k$ is a sum with one term for each falling chain of $k$ flats. | So a power turns into a list that can be counted. | falling
+= 1eya630y | For k=1 choose i=0 in the definition of \beta .
+The start | For $k=1$ take the element 0: $\beta$ is the sum over all flats without 0, that is, with smallest element larger than 0. | It is the claim for one flat. | falling
+= es0mw3o | Suppose the claim holds for k .
+One step further | We go from $k$ to $k+1$. | It is an induction. | falling
+= tvsw3g18 | Take a falling chain and multiply its product by \beta .
+Multiply a chain by β | We may choose the element $i$ anew for each chain. We take the smallest element of its first flat. | The clever choice makes the calculation short. | falling
+= 1ig1s0e18 | Then \beta contains only flats G without the element i .
+What β contains now | Only flats without this $i$. | We check which of them fit the chain. | falling
+= b1nm7g1i | The product is 0 unless G is comparable with all flats of the chain.
+Rule 1 again | A flat that is not nested with the others gives 0. | So $G$ lies below or above each flat of the chain. | falling
+= 2ismvs1s | Since i lies in F_1 and thus in all flats of the chain, G cannot conta
+Not above | $i$ is in every flat of the chain but not in $G$. | So $G$ contains none of them. | falling
+= 1vt14zoq | So G is properly contained in F_1 .
+So below | $G$ is a new first flat of the chain. | The chain grows downwards. | falling
+= luycczv | Its smallest element is larger than i .
+Its smallest element | $G$ lies in $F_1$ and misses its smallest element $i$. So its own smallest element is larger. | It is precisely the falling condition. | falling
+= 137q4ar19 | So we get exactly the falling chains with one more flat.
+Every falling chain once | Each longer falling chain arises in exactly one way: remove its first flat. | Lemma 9 is proved. | falling
+= nmdq7ws | m_k=\deg(\alpha^{r-k}\beta^k) for k=0,1,\dots,r .
+Theorem 10: the coefficients are products | $m_k$ is what you get from $r-k$ factors $\alpha$ and $k$ factors $\beta$. For four towns: $\alpha^2=1$, $\alpha\beta=5$, $\beta^2=6$. | The sequence $m_0,m_1,\dots$ now lives inside the ring. | falling
+= 155ibqm1i | This is also the number of falling chains of flats of rank 1,2,\dots,k
+It is also a count | Falling chains that start with rank 1 and leave no rank out. | So $m_k$ is never negative. | falling
+= dgav9j27 | Multiply Lemma 9 by \alpha^{r-k} and use Lemma 3: a chain with the ran
+The first step | Write $\beta^k$ as a sum over falling chains and multiply by $\alpha^{r-k}$. By Lemma 3 a chain with a gap gives 0. | Only special chains remain. | falling
+= 1p5jdjj1b | So the product counts the falling chains of ranks 1,\dots,k .
+What is counted | Each remaining chain gives 1. | The first half is done. | falling
+= ed0qxbl | For the second step let k=r .
+The second step | We compare with the coefficients of the polynomial and begin with the last one. | The others are reduced to it. | falling
+= 1c95ryoz | The last coefficient of \chi is m_r , up to sign.
+The last coefficient | For four towns it is 6. | We need a rule for calculating it from smaller matroids. | falling
+= 1nfxvlh36 | By Weisner’s theorem it is the sum of the corresponding numbers for th
+A borrowed theorem | Weisner’s theorem from 1935: the last coefficient is the sum of the last coefficients of certain smaller matroids, one for each flat of rank $r$ that misses the element 0. | The problem becomes smaller. | falling
+= 1vfzrwj16 | Do the same with F and its smallest element, and so on.
+Repeat | In each flat take its smallest element in the place of 0. | The flats become smaller and smaller. | falling
+= gs6d1iw | This lists exactly the falling chains.
+A falling chain appears | Reading the chosen flats from small to large gives a falling chain, and each occurs once. | So the last coefficient counts falling chains. | falling
+= 1iab7ig1l | For k\lt r one leaves out all flats of rank larger than k and lower th
+The other coefficients | Cut off the upper floors: keep only flats up to rank $k$, and the whole set. | It is called truncation. | falling
+= t3afh1s | This gives a new matroid of rank k+1 .
+The new matroid | It has a smaller rank. For four towns and $k=1$: 6 points on a single line. | Its last coefficient is the one we want. | falling
+= 4bxw717 | It has the same m_0,\dots,m_k and the same falling chains.
+Nothing else changes | The lower coefficients and chains are the same as before. | So Theorem 10 holds for every $k$. | falling
+= ysg001m | block 6. The Kähler package
+The law about signs | For higher ranks we need three properties that belong together. They are named after the mathematician Erich Kähler. | They are the general version of “exactly one plus sign”. | light
+= 1bnn8q22h | Now take weights c_F for the flats that satisfy c_F+c_G>c_{F\cap G}+c_
+Suitable weights | A strictly submodular function: the two flats together weigh more than their intersection and the closure of their union. An example is $c_F=\lvert F\rvert\cdot(n-\lvert F\rvert)$, with $n$ elements in total. | They correspond to positivity in geometry. | light
+= aospnz1d | (They come from a function on all subsets with c_\emptyset=c_E=0 .)
+Where they come from | The weights are defined for all subsets, with 0 for the empty and for the full set. | Such weights always exist. | light
+= do6ggzy | The element \ell=\sum_Fc_Fx_F is called ample.
+Ample elements | The sum of all variables with these weights. | Such an element plays the role of a size or a length. | light
+= 1i5d5tf1m | Let A^q be the space of sums of products of q variables, with the two 
+Layers of the ring | $A^0$ consists of numbers, $A^1$ of sums of variables, $A^r$ can be identified with numbers by $\deg$. | The next theorem speaks about these layers. | walk
+= 1yfbtck5d | Theorem 11 (Adiprasito, Huh and Katz; proof sketched). (a) Hard Lefsch
+Theorem 11: two statements | (a) Multiplying by $\ell$ often enough makes the lower layers into the upper ones without loss: the ring is symmetric around its middle. (b) On certain parts the product has a fixed sign, plus for $q=0$, minus for $q=1$, and so on. In rank 3, $q=1$ this is our “one plus, all others minus”. | It is the main theorem of the original paper. | light
+= 1hrieai23 | If Theorem 11 holds, then m_k^2\geq m_{k-1}m_{k+1} for all 0\lt k\lt r
+Corollary 12: log-concavity | From the law about signs follows the inequality for all $m_k$, and with Lemma 2 for all $w_k$. | It is Theorem 1 for the second sequence. | light
+= 1rt1sh2q | By truncation we may assume k=r-1 .
+Only the last three numbers | By cutting off upper floors any three neighbours become the last three of a smaller matroid. | So one case is enough. | light
+= qmaqna1c | For ample \ell consider the form (a,b)\mapsto\deg(\ell^{r-2}ab) on A^1
+A product for two elements | Multiply $a$ and $b$ and fill up with $\ell$ until there are $r$ factors. | In rank 3 nothing needs to be filled up. | light
+= 1xtxvnmz | By Theorem 11 with q=0 it is positive at a=\ell .
+One plus sign | $\deg(\ell^r)$ is positive. | It is the direction of $\ell$ itself. | light
+= 1jlc43z1i | With q=1 it is negative for all a\neq0 that are perpendicular to \ell 
+All others are minus | Everything perpendicular to $\ell$ has a negative square. | It is part (b) for $q=1$. | light
+= 554bvk28 | So it has exactly one plus sign, and Lemma 7 gives \deg(\ell^{r-2}ab)^
+Use Lemma 7 | With one plus sign we get the inequality for each $a$ and for $b=\ell$. | Now we insert $\alpha$ and $\beta$. | light
+= 1tib3yf4i | Now \beta is a limit of ample elements: for each chain of flats choose
+β is at the border | $\beta$ is not ample itself, but there are ample elements arbitrarily close to it, just as $0$ is the limit of positive numbers. | Inequalities with $\ge$ remain true for limits. | walk
+= 1kos8m8r | So we may put \ell=b=\beta and a=\alpha .
+Insert | Take $\ell$ and $b$ equal to $\beta$, and $a=\alpha$. | The three products become coefficients. | light
+= 1kh5dzh14 | By Theorem 10 the three numbers are m_{r-1} , m_{r-2} and m_r .
+The three coefficients | $\beta^{r-1}\alpha$, $\beta^{r-2}\alpha^2$ and $\beta^r$ are $m_{r-1}$, $m_{r-2}$ and $m_r$. | So $m_{r-1}^2\ge m_{r-2}m_r$. The corollary is proved. | light
+= 1m7e4v71g | Our program tested the signs for q=1 with random ample elements.
+A test by computer | We chose ample elements at random and let a program count plus and minus signs. | A test is no proof, but it would discover a mistake. | light
+= 1owvw7s1z | For the Vámos matroid the space A^1 has dimension 70, and we found one
+The Vámos matroid | One plus and 69 minuses, exactly as predicted, although this matroid has no geometric picture. | It shows that the law does not depend on geometry. | light
+= rr6huip | block 7. Structure of the proof
+How is the theorem proved? | We look at the construction of the proof of Theorem 11. Two of its steps are explained completely. | It is the hardest part of the original paper. | flips
+= 9vepxc1a | The authors do not go directly to the ring of the matroid.
+A detour | The full ring is too complicated for a direct attack. | One takes many small steps. | flips
+= 1nrjw5pd | They build it up.
+Step by step | Each step adds one flat. | It is like building a crystal by cutting off one corner after the other. | flips
+= rry5kv28 | Start with no flats at all: then the ring is that of 1,x,x^2,\dots,x^r
+The simple start | One variable $x$ with $x^{r+1}=0$. Every layer has dimension 1, and all signs are plus or as they should be. | Here nothing has to be proved. | flips
+= k6oyta14 | Then add the flats one by one, the large ones first.
+Add the flats | From large to small. For points and lines: first the lines, then the points. | After each step the theorem must still hold. | flips
+= d2ifxz1l | For each set of flats that is closed upwards there is a ring in betwee
+The rings in between | If a flat has been added, all larger ones must have been added before. | So each stage has a well-defined ring. | flips
+= 12fcxx2k | Lemma 13 (proof sketched).
+A lemma with a sketched proof | It describes what one step does. | Only the idea is given. | flips
+= 1asi97l3f | If a flat Z of rank s is added, then the new ring is the old ring plus
+What is new | The old ring remains, and $s-1$ copies of a smaller ring are added. “Contracting $Z$” means: everything in $Z$ counts as 0. For a line of rank 2 one copy is added. | The new parts are smaller, so the theorem is known for them. | flips
+= 1yc5qwb16 | In each ring the product pairs A^q and A^{r-q} perfectly.
+Poincaré duality | For each element $a\ne0$ of a layer there is a partner in the opposite layer such that the product is not 0. | It is the first of the three properties. | flips
+= 17dr2z3z | The old variables x_i with i in Z become x_i+x_Z .
+How old variables change | The variable of a point in $Z$ gets the new variable added. | So the old ring sits inside the new one. | flips
+= 1l4ueqn1i | The new pieces are x_Z,x_Z^2,\dots,x_Z^{s-1} times products of larger 
+The new pieces | Powers of the new variable, multiplied by flats above $Z$. | They are the copies mentioned in the lemma. | flips
+= 1nsionq15 | Higher powers of x_Z can be expressed by the others.
+No higher powers | The two rules allow us to replace $x_Z^s$ by lower powers. | So there are only $s-1$ copies. | flips
+= 1vdjlkq2p | If one orders everything well, the table of all products has a triangu
+A staircase table | All numbers above the diagonal blocks are 0. Such a table can be inverted if its blocks can. | It is a standard trick in linear algebra. | flips
+= nfdw9ho | So the pairing stays perfect.
+The pairing survives | The blocks belong to smaller rings, for which the property is known. | The first property is settled. | flips
+= 1cyva7l3d | The proof of Theorem 11 then goes round in a circle that climbs like a
+A spiral staircase | Property (a) for a matroid follows from (b) for smaller ones; (b) follows from (a) and from the previous stage. So one goes round and always a bit higher. | It is an unusual form of induction. | walk
+= g7qwrx1b | Two steps of this staircase can be explained completely.
+Two complete steps | We look at the step from signs to symmetry and at the step from one ample element to all. | Both proofs are short and beautiful. | walk
+= ry9ge1o | Let \ell=\sum_ec_ex_e with all c_e>0 .
+Positive weights | $\ell$ is a sum of variables with weights larger than 0. | Positivity is essential here. | walk
+= 8hhlql2h | For each variable x_e let A_e be the ring A after dividing out everyth
+A small ring for each variable | In $A_e$ we look only at what is still visible after multiplication by $x_e$. | For these smaller rings the theorem is known. | walk
+= 1ji511u2a | If Hodge–Riemann holds in all rings A_e (with \ell , and with r-1 in p
+Lemma 14: from small rings to the large one | If (b) holds in all small rings, then (a) holds in the large one. | It is the first of the two steps. | walk
+= ss6a1f1u | Let q\lt\frac r2 (for q=\frac r2 there is nothing to show), and let \e
+Suppose something is lost | Let $a$ be an element that is turned into 0. We show that $a$ itself is 0. | Then the map loses nothing. | walk
+= awylris | In each ring A_e we have \ell^{(r-1)-2q+1}a=0 .
+Look at it in the small rings | There one factor $\ell$ fewer is needed, because $x_e$ counts as a factor. So $a$ satisfies the condition of (b). | We may use the law about signs. | walk
+= 1wykezl1x | So Hodge–Riemann says that (-1)^q\deg_e(\ell^{r-1-2q}a\cdot a)\geq0 , 
+A sign for each small ring | Every one of these numbers is 0 or positive, and it is 0 only if $a$ is invisible there. | We now add them. | walk
+= 1uvopwbv | Add these numbers with the weights c_e :
+Add with weights | The weights are positive, so nothing can cancel. | The sum can be calculated. | walk
+= 48ac4n18 | \sum_ec_e\,(-1)^q\deg(x_e\,\ell^{r-1-2q}a\cdot a)=(-1)^q\deg(\ell^{r-2
+The sum is zero | $\sum c_ex_e$ is $\ell$. So the sum contains $\ell^{r-2q}a$, which is 0 by assumption. | A sum of numbers $\ge0$ is 0 only if each is 0. | walk
+= 1sgu421r | So all terms are 0, and a=0 in each A_e .
+Every term is zero | So $a$ is invisible in every small ring. | It is what (b) tells us. | walk
+= 17i7trxk | That means x_ea=0 for all e .
+In other words | Multiplying $a$ by any variable gives 0. | Can such an $a$ exist? | walk
+= 1wiclfe1r | By Poincaré duality a=0 , because every product of degree r-q>0 contai
+No, by duality | If $a\ne0$, it would have a partner with non-zero product. But the partner consists of variables, and each gives 0. | So $a=0$. | walk
+= lkuqjvi | So the map is one-to-one.
+Nothing is lost | Different elements stay different. | It is the first half of (a). | walk
+= 1bmp1ql19 | Since A^q and A^{r-q} have the same dimension, it is also onto.
+Everything is reached | Two spaces of the same finite dimension: a map that loses nothing reaches everything. | Lemma 14 is proved. | walk
+= mnccnp18 | Suppose Hard Lefschetz holds for all ample elements.
+The second step: the assumption | (a) is known for all ample elements. | We want (b). | walk
+= 1t4pizf1i | If Hodge–Riemann holds for one ample element, then it holds for all.
+One is enough | If the signs are right for a single ample element, they are right for all. | It is Lemma 15. | walk
+= 1e6cfi3i | Let \ell_t=(1-t)\ell_0+t\ell_1 .
+A path between two elements | Mix the two like colours: $t$ goes from 0 to 1. | We watch the signs along the path. | walk
+= osdb19o | All these elements are ample.
+The path stays inside | A mixture of suitable weights is suitable again. | So (a) holds at every point of the path. | walk
+= peiymf1d | The forms (-1)^q\deg(\ell_t^{\,r-2q}ab) on A^q change continuously wit
+Everything moves continuously | The numbers in the table change without jumps. | So the eigenvalues move without jumps too. | walk
+= vml8us1o | By Hard Lefschetz and Poincaré duality none of them has the eigenvalue
+Zero is never touched | An eigenvalue 0 would mean that some element is lost, against (a). | It is a wall that nothing can cross. | walk
+= 1c0q0r51l | So the numbers of positive and of negative eigenvalues stay the same.
+No sign can change | To go from plus to minus an eigenvalue must pass through 0. | So the number of plus and minus signs is constant. | walk
+= 1ekrlbq4o | These numbers decide whether Hodge–Riemann holds, because by Hard Lefs
+The numbers of signs decide | The layer splits into perpendicular parts whose sizes are known. In each part the sign is prescribed. If the total numbers are right, each part is right. | Lemma 15 is proved. See it in the picture: no point crosses the zero line. | walk
+= htg1zh1s | What remains is to find one ample element with the right signs after e
+What is still missing | After adding a flat we need one ample element for which the signs are right. | The rest follows from Lemma 15. | walk
+= 1gwbr9o1h | Take \ell from the old ring and subtract a very small multiple t\,x_Z 
+A tiny change | Use the old element and subtract a very small multiple of the new variable. | It is ample in the new ring. | walk
+= 1cxp38o2l | After a clever rescaling the form tends for t\to0 to a sum of two form
+In the limit two separate parts | After rescaling, the old ring and the new pieces no longer influence each other. | So the signs can be counted separately. | walk
+= x9r7dp22 | Both have the right signs by induction, and for small t the signs are 
+Both parts are known | They are smaller cases. A small change of the numbers does not change a sign. | So the signs are right for small $t$. | walk
+= fa346t2r | The new pieces are products of two rings, and one shows that a product
+Products of rings | The new pieces are combined from two rings. If both have the right signs, so has the product. | The staircase goes on to the end. | walk
+= ezla59l | block 8. Independent sets
+The first sequence | We still have to treat the numbers $f_k$ of independent sets. There is a surprising trick. | Every such sequence is the $m$-sequence of a larger matroid. | try-2
+= 1pt5wsto | Let M be a matroid of rank s on E .
+The setting | $M$ is any matroid, and $s$ its rank. | We add one element. | try-1
+= 13067ym3t | On E\cup\{e\} call a set S\cup\{e\} independent if S is independent in
+Add one element | The new element $e$ stands for “one free place”. Sets without $e$ may have one element too many. For a network: sets of roads that become a forest after removing one road. | The rank grows by 1. | try-1
+= 1ouzowey | This is a matroid M' , and m_k(M')=f_k(M) for k=0,\dots,s .
+Theorem 16: the trick | The numbers of independent sets of $M$ are the reduced coefficients of $M'$. | So the inequality for $m_k$ applies to them too. | hill
+= r8vsqm1o | A circuit is a dependent set all of whose proper subsets are independe
+Circuits | For a network they are the closed loops: if you remove any road, the loop is broken. | They are the smallest dependent sets. | try-1
+= 1j3ols92b | Order the elements and remove the smallest element from each circuit: 
+Broken circuits | Take a loop with the roads $2,5,7$. Remove the smallest: the broken circuit is $\{5,7\}$. | They tell us which sets are not counted. | falling
+= q0txpf29 | Whitney’s theorem says that w_k is the number of sets with k elements 
+Whitney’s theorem | For a triangle with the roads 1, 2, 3 the only broken circuit is $\{2,3\}$. Sets that do not contain it: 1 empty, 3 single roads, 2 pairs. And indeed $\chi=\lambda^2-3\lambda+2$. | Coefficients become numbers of sets. | falling
+= m72ftn3r | If e is the smallest element of all, then e is in no broken circuit, s
+The new element comes first | If $e$ is the smallest, it is removed from each circuit in which it occurs. So it never matters whether $e$ is in a set. Dividing by $\lambda-1$ corresponds to leaving it out. | So $m_k(M')$ counts sets without $e$. | falling
+= 19025je13 | If S is dependent in M , it contains a circuit D of M .
+A dependent set | It contains a circuit of $M$. | We show that it is not counted. | falling
+= 3zcmwo18 | Then D\cup\{e\} is a circuit of M' , and D is its broken circuit.
+Its circuit in the new matroid | $D$ alone has one element too many, which is allowed. Only together with $e$ it is a circuit. Then $e$ is the smallest and is removed. | So $D$ is a broken circuit. | falling
+= v8fh6df | So S is not counted.
+Not counted | $S$ contains a broken circuit. | One direction is done. | falling
+= qkjq6l1r | If S is independent in M , suppose it contains a broken circuit C\setm
+An independent set | Suppose that it is not counted. | We look for a contradiction. | falling
+= 1hclav01l | If c=e , then C\subseteq S\cup\{e\} would be independent in M' , a con
+First case | If $e$ was removed, the circuit lies in $S\cup\{e\}$. But this is independent by definition. | A circuit cannot be independent. | falling
+= 17paalu23 | If c\neq e , then C does not contain e , and after removing the one el
+Second case | Another element was removed. Then $C$ consists of independent elements and one more. | That is allowed in the new matroid. | falling
+= o9f2n812 | So C is independent in M' , again a contradiction.
+Contradiction again | So $C$ would be independent. | No broken circuit exists in $S$. | falling
+= oxxvq617 | Hence exactly the independent sets of M are counted.
+The numbers agree | Exactly the independent sets are counted. Theorem 16 is proved. | With it both halves of Theorem 1 follow. | hill
+= 1oasbcy16 | For a network the independent sets are the forests.
+Forests in networks | It is the example of the beginning. | Now the theorem can be applied. | try-1
+= 173py641c | So the numbers of forests with 0,1,2,\dots lines have one peak.
+One peak | For no network can the numbers go down and later up again. | Try it with your own numbers in the activity. | try-2
+= i7b3dt1c | For the complete network with four points they are 1,6,15,16 .
+Four towns | 1 empty set, 6 roads, 15 pairs, and $20-4=16$ triples: the four triangles are not forests. | There is no fall yet, since forests cannot have more than three roads. | try-1
+= iwgpl72x | The same holds for the chromatic polynomial: its coefficients are log-
+Colourings | A power of $\lambda$ only shifts the coefficients. | So the theorem covers the colouring polynomial of every network. | hill
+= 1amzrom12 | Ronald Read had asked for a single peak in 1968.
+An old question | Read observed it in examples and asked whether it is always so. | It took more than 40 years to answer. | hill
+= tv7xxk1h | June Huh proved this case first, in 2012, with algebraic geometry.
+The first breakthrough | Huh used curves and surfaces. It worked for networks and for arrows, but not for all matroids. | It opened the way to the general proof. | hill
+= 1b66y5wn | block 9. Concluding remarks
+Looking back | What is the reason for the success, and what is still open? | The answer to the last question is on another page of this library. | hill
+= 1e7zj7d41 | If a matroid comes from vectors over the complex numbers, then the rin
+When there is geometry | For arrows over the complex numbers one can build a smooth space whose properties are described by $A$. For such spaces Hodge proved the law about signs in the 1930s. | It was the model for the new proof. | light
+= 6stdoq11 | But for most matroids there is no such object.
+When there is none | For the Vámos matroid no such space exists. | Hodge’s theorem cannot be used there. | falling
+= 92isox2j | The authors showed that the theorem is still true, because its proof c
+The achievement | The law is true without the space for which it was discovered. It rests on the rules of a matroid alone. | It is a surprising insight. | light
+= 1ooq7tj4q | Since then shorter proofs of the inequalities have been found, for exa
+Shorter proofs | Lorentzian polynomials are polynomials with the “one plus sign” property built in. | The inequalities can now be proved on few pages. | hill
+= mqjezhw | They show even stronger inequalities.
+Stronger results | One of them is Mason’s strongest conjecture; see Section 10. | New proofs often show more. | hill
+= 1ymhpef28 | Richard Stanley had asked a third question: are the numbers of flats o
+A third question | Count the flats: for four towns 1 of rank 0, 6 of rank 1, 7 of rank 2, 1 of rank 3. Is this always log-concave? | It is a problem on Stanley’s list as well. | hill
+= zxu8xau | In 2026 the answer turned out to be no.
+The answer is no | A counterexample was announced; this library has its own page about it. | So one has to be careful with patterns. | hill
+= 1jfv3ft23 | Give every flat a variable, invent the right multiplication, and count
+The recipe | Variables for flats, a multiplication, and counting signs. | You can take it with you as a summary of the whole page. | table
+= lfwvl022 | Then an inequality about numbers becomes a statement about the shape o
+A change of view | The inequality is no longer about counting but about the shape of a surface: like a saddle that goes up in one direction and down in all others. | That is the deep reason for the single peak. | light
+= 1uebucv29 | Ideas of this kind are now used in computer science, for example to sa
+A use | To choose a random spanning tree one changes one road after another. The new theory shows that a good mixture is reached quickly. | Pure mathematics helps with a practical task. | try-1
+= 1lvmi3e13 | block 10. The complete network with four points
+A complete example | We calculate everything for four towns with all six roads. | Follow it with pencil and paper. | span
+= clirr11e | Let M be the matroid of the complete network with four points.
+The network | Four towns, each joined to every other. | It is our example $M$. | span
+= 5gb5kje | It has 6 elements.
+Its elements | The roads: $\frac{4\cdot3}2=6$. | They are the points. | span
+= 8kls0j27 | Its flats of rank 2 are the 4 triangles, with three elements each, and
+Its flats of rank 2 | A triangle is closed. Two roads without a common town are closed too: no third road is free. | They are the lines. | span
+= 1ce4akfn | So there are 7 flats of rank 2.
+How many | $4+3=7$. | We need this number for the table. | span
+= 18g430m3b | The colouring polynomial of the network is \lambda(\lambda-1)(\lambda-
+Its colourings | The first town has $\lambda$ choices, the second $\lambda-1$, and so on. Leave out the factor $\lambda$ and multiply. | So $w=1,6,11,6$. | hill
+= xnishv11 | Dividing by \lambda-1 gives \lambda^2-5\lambda+6 .
+Divide | $(\lambda-2)(\lambda-3)=\lambda^2-5\lambda+6$. | So $m=1,5,6$. | hill
+= 1f163661d | \alpha^2=1,\qquad\alpha\beta=5,\qquad\beta^2=6,\qquad5^2\geq1\cdot6.
+The three products | They agree with $1,5,6$, and $25\ge6$. | Theorem 10 and Corollary 8 are confirmed. | light
+= 1jlwwqb1r | The space A^1 is spanned by 6+7 variables with 5 relations, so it has 
+How large is the space? | $13-5=8$ dimensions: one for $\alpha$ and one for each of the 7 lines. | It agrees with Theorem 6. | light
+= 1ujcsh31s | By Theorem 6 the form has the matrix with 1 for \alpha and -1 for each
+One plus and seven minuses | The table has only these numbers on its diagonal and 0 elsewhere. | It is the law about signs in a concrete case. | light
+= fb20yp1r | Writing \beta=s\alpha+\sum t_Lx_L we find s=\alpha\cdot\beta=5 and \su
+β in these coordinates | $\beta^2=25-19=6$. | You can also calculate the single $t_L$: for a line it is $-\beta\cdot x_L=-(\lvert L\rvert-1)$, so $4\cdot2^2+3\cdot1^2=19$. | light
+= rywb5iy | For the independent sets one has f=(1,6,15,16) .
+The forests | We counted them above. | It is the first sequence. | try-1
+= 1clyz1m10 | Theorem 1 gives 6^2\geq15 and 15^2\geq6\cdot16 .
+The two tests | $36\ge15$ and $225\ge96$. | Both hold with a large reserve. | try-2
+= 7cebxq58 | In general the inequality for f can be strengthened: Mason conjectured
+A stronger form | Divide by the number of all sets of the same size: $\frac11,\frac66,\frac{15}{15},\frac{16}{20}$, so $1,1,1,0.8$. This sequence is log-concave too. | It is Mason’s strongest conjecture, proved around 2018. | try-2
+= y5k9t1t | block 11. Deletion and contraction
+Remove a road or shrink it | There is an old method for calculating $\chi$ step by step. We see why it does not prove the theorem. | It shows what the new method adds. | flips
+= pkly0v1x | Let e be an element that is independent and whose removal does not low
+Which element | It must not be a loop, and the rest must still have the full rank. For a network: removing the road does not disconnect anything. | It excludes trivial cases. | flips
+= 1o2gknu1f | Then \chi_M=\chi_{M\setminus e}-\chi_{M/e} , and so w_k(M)=w_k(M\setmi
+The recursion | Colourings without the road, minus those in which its two ends have the same colour. For the triangle: $(\lambda-1)^2-(\lambda-1)=\lambda^2-3\lambda+2$. | Every coefficient is a sum of two smaller ones. | flips
+= 1u13dq81x | In \chi_M(\lambda)=\sum_S(-1)^{¦S¦}\lambda^{r+1-\mathrm{rank}(S)} the 
+Sets without the road | They are exactly the sets of the smaller matroid. | It is the first part. | flips
+= 7a582j1u | For a set S=T\cup e the rank in M is one more than the rank of T in M/
+Sets with the road | Leave $e$ out. The rank falls by 1, and so does the full rank. | So the power of $\lambda$ is the same. | flips
+= dcpq5yk | So these sets give -\chi_{M/e} .
+The minus sign | These sets have one element more than $T$. | It is the second part. | flips
+= op6pmg1x | Comparing coefficients, with their alternating signs, gives the second
+Compare the coefficients | The signs alternate, so the minus becomes a plus. | The lemma is proved. | flips
+= 1a6qv4w1b | The recursion shows that the numbers w_k are non-negative.
+What it gives | By induction all coefficients $w_k$ are at least 0. | It is a quick and simple result. | hill
+= rd4uok2i | It does not show that they are log-concave, because the sum of two log
+What it does not give | $1,3,9$ and $1,1,0$ are both log-concave, but the sum $2,4,9$ is not: $16\lt18$. | So induction with numbers alone fails. | try-2
+= nzksj335 | This is the reason why an elementary induction fails and why the proof
+Why more structure is needed | The ring remembers how the flats fit together. From this information the inequality follows; from the numbers alone it does not. | It is the reason for the whole construction. | light
+= 1lypq3be | block Reference
+The source | This page is our own explanation of the paper named here. | Read the original for the authors’ own wording. | hill
+= 1qyfjwj2f | [1] Karim Adiprasito, June Huh and Eric Katz, “Hodge theory for combin
+The original paper | It has about 60 pages. The final version appeared in the Annals of Mathematics, volume 188, in 2018. | It contains the full proof of Theorem 11. | hill
