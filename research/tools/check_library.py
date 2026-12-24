@@ -269,7 +269,7 @@ def check_papers(everything):
     for pid, p in everything.items():
         for href, _ in papers(p):
             text = (ROOT / href).read_text(encoding="utf-8")
-            check(text.count(START) == 5 and text.count('id="library-header"') == 1 and '<header class="top">' not in text, f"{href}: run build_site.py to frame it")
+            check(text.count(START) == (5 if len(papers(p)) < 2 else 6) and text.count('id="library-header"') == 1 and '<header class="top">' not in text, f"{href}: run build_site.py to frame it")
             check(f'data-problem="{pid.lower()}"' in text and text.count("<main ") == text.count("</main>") == 1, f"{href}: wrong frame")
             for name in names:
                 check(f'"{ref(name)}"' in text, f"{href}: old version of {name}")
