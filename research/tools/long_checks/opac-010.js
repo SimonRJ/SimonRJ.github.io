@@ -14,4 +14,5 @@ const corners = N => { const L = [...Array(N).keys()].flatMap(n => parts(n + 1))
 const srt = n => n.split('×').sort().join('×');
 for (const [N, a, c] of P.TABLE.filter(r => r[0] < 7)) { const [G, E] = corners(N); T('corners for ' + N + ': ' + G.length + ', ' + E.length, G.length === a && E.length === c); if (N === 6) T('the six', S(E.filter(n => n.includes('×')).map(srt).sort()) === S(P.SIX.map(srt).sort())); if (N === 4) T('new one', S(E.filter(n => n.includes('×')).map(srt)) === S(['1×111'])); }
 T('terms', S(P.TERMS) === '[2,6]' && S(P.TABLE.at(-1)) === '[7,88,18]');
+T('bags', Object.entries(P.HOLD).every(([n, h]) => same(value(n), Object.fromEntries(h.map(t => [t, 1])))) && same(value('21×1'), {31: 1, 22: 1, 211: 1}));
 };
