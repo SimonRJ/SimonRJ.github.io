@@ -6261,16 +6261,7 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/stanley-10-problem.mp4",
-"poster": "problems/videos/stanley-10-problem.jpg",
-"long": {
-"id": "stanley-10-problem",
-"src": "/assets/long/stanley-10-problem.js?v=60a61e1e28dd",
-"kit": [
-"/assets/long/kit.css?v=f3441d47f456",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=902e6dfab2e7"
-]
-}
+"poster": "problems/videos/stanley-10-problem.jpg"
 }
 },
 "cite": {
@@ -9071,6 +9062,15 @@ window.PROBLEMS = [
 "problem": {
 "src": "problems/videos/other-05-problem.mp4",
 "poster": "problems/videos/other-05-problem.jpg",
+"long": {
+"id": "other-05-problem",
+"src": "/assets/long/other-05-problem.js?v=fde822db99a1",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+},
 "captions": [
 [
 0,
@@ -11425,6 +11425,15 @@ window.PROBLEMS = [
 "problem": {
 "src": "problems/videos/other-15-problem.mp4",
 "poster": "problems/videos/other-15-problem.jpg",
+"long": {
+"id": "other-15-problem",
+"src": "/assets/long/other-15-problem.js?v=be512905c963",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+},
 "captions": [
 [
 0,
