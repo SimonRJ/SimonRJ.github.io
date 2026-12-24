@@ -16,4 +16,6 @@ ok.deepEqual(J(S.LEFT), [0, 0, 1, 1, 2, 3, 4, 4, 7, 8, 12, 14]); const L = J(S.L
 // The rebuilt problem film: the seesaw shapes, the rolling wheels, the roller, and the jump of 4 that spoils the colours.
 for (const [l, c] of P.SCALE) { ok.equal(sum(l), 9); ok.equal(c, crank(l)); } for (const [m, n, q] of P.ROLL) { ok.equal(parts(n).length, q); ok.equal(q % m, 0); }
 { const h = {}; for (const [v, a] of P.WALK) for (let i = 0; i < 5; i++) h[a + i] = (h[a + i] || 0) + v; ok.deepEqual(tidy(h), M(4)); const c = Array(5).fill(0), t = M(9); for (const k in t) c[mod(+k === 9 ? 5 : +k, 5)] += t[k]; ok.deepEqual(c, [7, 6, 6, 6, 5]); }
+// The rebuilt solution film: the red fields among the pairs, and the relay on the left end of size 44.
+ok.deepEqual(J(S.HIT), [[3, 3], [3, 10], [10, 3], [10, 10]]); { const st = Array(12).fill(0), h = Array(12).fill(0); for (const a of J(S.LANES)) a.forEach((x, q) => { st[x]++; if (q) ok.equal(x - a[q - 1], 5); for (let i = x; i < Math.min(12, x + 5); i++) h[i]++; }); ok.deepEqual(st, J(S.B)); ok.deepEqual(h, J(S.LEFT)); }
 };
