@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Checks the numbers and pictures in the films on the problem pages (assets/films).
+"""Checks the numbers and pictures in the films (assets/films).
 
 Each film hands out the facts that it shows. For every one of them, this file works out the answer again
 from the definitions, in its own way, and compares. Usage: check_film_maths.py [id ...]
-The five films of the overview page have their own check, check_play.py.
+The first five films (OPAC-001, 018, 038, Other-01, 13) have their own check, check_play.py.
 """
 import json, math, subprocess, sys
 from collections import Counter, defaultdict, deque
@@ -78,7 +78,7 @@ def _(f):
 
 if __name__ == '__main__':
     js = r'''const fs=require('fs'),vm=require('vm'),d=process.argv[1],window={},page=vm.createContext({window});vm.runInContext(fs.readFileSync(d+'kit.js','utf8'),page);page.films=window.films;
-    for(const n of fs.readdirSync(d))if(n!=='kit.js')vm.runInContext(fs.readFileSync(d+n,'utf8'),page,{filename:n});
+    for(const n of fs.readdirSync(d))if(!['kit.js','list.js'].includes(n))vm.runInContext(fs.readFileSync(d+n,'utf8'),page,{filename:n});
     console.log(JSON.stringify(Object.fromEntries(Object.entries(window.films.FILMS).filter(([,f])=>!f.logic).map(([k,f])=>[k,f.facts??null]))))'''
     r = subprocess.run(['node', '-e', js, str(ROOT/'assets/films')+'/'], text=True, capture_output=True); assert r.returncode == 0, r.stderr[-900:]
     facts = json.loads(r.stdout); wanted = sys.argv[1:] or sorted(facts); left = []

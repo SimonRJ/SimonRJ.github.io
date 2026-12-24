@@ -23,9 +23,9 @@ const window = {matchMedia: () => ({matches: false})};
 const page = vm.createContext({window, console, document: {createElement: t => new El(t)}, location: {search: ''}, URLSearchParams,
   performance: {now: () => clock}, requestAnimationFrame: f => queue.push(f), cancelAnimationFrame: () => { queue = []; }, setTimeout: () => 0, clearTimeout() {}, Event: class { constructor(t) { this.type = t; } }});
 vm.runInContext(read('films/kit.js'), page); page.films = window.films;
-const names = fs.readdirSync(assets + 'films').filter(f => f !== 'kit.js').map(f => f.slice(0, -3));
+const names = fs.readdirSync(assets + 'films').filter(f => !['kit.js', 'list.js'].includes(f)).map(f => f.slice(0, -3));
 for (const id of names) vm.runInContext(read('films/' + id + '.js'), page, {filename: id});
-vm.runInContext(read('play.js'), page);
+vm.runInContext(read('films/list.js'), page); vm.runInContext(read('play.js'), page);
 const {FILMS, K: {Pen}} = window.films, pen = new Pen(new El('canvas'));
 // The parts that a film may have, by the first word of the problem's status in problems/register.csv.
 const status = Object.fromEntries(fs.readFileSync(path.join(__dirname, '../../problems/register.csv'), 'utf8').split('\n').map(l => l.match(/^((?:OPAC|Stanley|Other)-\d+),([^,]+),/)).filter(Boolean).map(m => [m[1].toLowerCase(), m[2]]));
@@ -43,10 +43,11 @@ for (const id of names) {
   const long = f.scenes.reduce((a, x) => a + x[0], 0), root = window.films.section(id); queue = []; root.all('button')[0].onclick(); play(root, root.all('input')[0], id, long); seconds += long;
   console.log('ok  ', id.padEnd(11), status[id].padEnd(15), parts.padEnd(14), long, 's');
 }
-if (!only.length) {
-  const root = window.playground(), dots = root.all('button').filter(b => / of 5$/.test(b.at['aria-label'])), left = Object.keys(status).filter(id => !names.includes(id));
-  if (dots.length !== 5) throw Error('overview films');
-  dots.forEach((dot, i) => { dot.onclick(); play(root, root.all('input')[i], 'overview ' + i, root.all('input')[i].at.max); });
-  console.log(names.length, 'films,', Math.round(seconds / 60), 'minutes; the 5 overview films play in turn;', left.length, 'problems without a film', left.length < 20 ? left.join(' ') : '');
+async function overview() {     // the section on the overview page: every film in the list can be chosen, and the next one follows by itself
+  const {LIST} = window.films, root = window.playground(), left = Object.keys(status).filter(id => !names.includes(id)), pick = root.all('select')[0]; await root.ready;
+  if (LIST.map(f => f.id).sort().join() !== names.slice().sort().join()) throw Error('assets/films/list.js is out of date: run stamp_films.py');
+  for (const f of LIST) { if (FILMS[f.id].name !== f.name) throw Error('name of ' + f.id); pick.value = f.id; await pick.onchange(); if (root.all('h2')[0].textContent !== f.name) throw Error('title of ' + f.id); play(root, root.all('input')[0], 'overview ' + f.id, root.all('input')[0].at.max); }
+  if (root.all('option').length !== LIST.length) throw Error('the picker does not show every film');
+  console.log(names.length, 'films,', Math.round(seconds / 60), 'minutes, all in the overview picker;', left.length, 'problems without a film', left.length < 20 ? left.join(' ') : '');
 }
-console.log(drawn, 'drawing steps, no errors');
+(only.length ? Promise.resolve() : overview()).then(() => console.log(drawn, 'drawing steps, no errors'), e => { console.error(e); process.exit(1); });

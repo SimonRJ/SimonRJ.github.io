@@ -109,13 +109,14 @@ The second command renders static examples and rebuilds the experiment archive f
 
 Each problem page has a Cite section, built by the same script along with simons-six/simons-six.bib. Do not reuse a problem number for a different problem, because published papers may cite it. If a statement changes, add a dated note and keep the earlier wording available.
 
-## Films on the problem pages and the overview page
+## Films on the overview page
 
 A film shows a problem and then its solution. For a partly solved problem it shows what is known and what is left to do, and for an open one it says that there is no solution yet. The films are drawn live from calculated numbers, so there are no video files.
 
-- `assets/films/kit.js` holds the drawing kit and the player. Every other file in `assets/films/` is one film, named after its problem. A problem page loads the kit and its own film only.
-- The overview page shows five of the films in turn: OPAC-001, OPAC-038, Other-01, Other-13 and OPAC-018. A different one opens first each day. They follow each other until a visitor uses a control, and they wait for a press on Play when the visitor’s device asks for reduced motion. `assets/play.js` does this, and `assets/play.css` styles all the films.
-- To open the overview page on one film, add `?play=clock`, `signs`, `folds`, `sunflowers` or `shadows` to its address. Add `&t=12` to stop it at 12 seconds. On a problem page, `?t=12` does the same.
+- `assets/films/kit.js` holds the drawing kit and the player. `list.js` is the list of all films, written by `stamp_films.py`. Every other file in `assets/films/` is one film, named after its problem.
+- The overview page has a picker that sorts the films by where each problem stands. It loads a film only when it is chosen. A different one opens first each day. They follow each other until a visitor uses a control, and they wait for a press on Play when the visitor’s device asks for reduced motion. `assets/play.js` does this, and `assets/play.css` holds the styles.
+- To open the overview page on one film, add its problem to the address, as in `?play=opac-006`. Add `&t=12` to stop it at 12 seconds.
+- The problem pages do not show the films yet. `FILMS_ON_PROBLEM_PAGES` in `research/tools/library_pages.py` turns that on.
 - After adding or changing a film, run `python3 research/tools/stamp_films.py`. It writes the same tags as a full build.
 - `node research/tools/check_films.js` plays every film from start to end, draws every moment of it, and tests that its parts match the problem’s status in the register.
 - `python3 research/tools/check_film_maths.py` and `check_play.py` work out the mathematics separately and compare it with the films.

@@ -62,8 +62,16 @@ def render_record(p):
     return '\n'.join(out)
 
 
-# The films that the overview page shows in turn (the list in assets/play.js).
-OVERVIEW_FILMS = ['opac-001','opac-038','other-01','other-13','opac-018']
+# All the films are on the overview page, which loads each one when it is chosen. Set this to True to put every
+# film on its own problem's page as well.
+FILMS_ON_PROBLEM_PAGES = False
+
+
+def films_for(view, stem):
+    """The film scripts that a page loads, in order."""
+    if view=='home':return ['films/kit.js','films/list.js','play.js']
+    own='films/'+stem+'.js'
+    return ['films/kit.js',own] if FILMS_ON_PROBLEM_PAGES and view=='detail' and (ROOT/'assets'/own).exists() else []
 
 
 def build(problems):
@@ -94,12 +102,11 @@ def build(problems):
             ensure_ascii=False).replace('<',r'\u003c')
         if schema:
             meta=json.dumps({'@context':'https://schema.org',**schema},ensure_ascii=False).replace('<',r'\u003c')
-        film='films/'+Path(path).stem+'.js' if view=='detail' else ''
-        moving=[n for n in ['films/kit.js']+([film] if film else ['films/'+n+'.js' for n in OVERVIEW_FILMS]) if view=='home' or film and (ROOT/'assets'/film).exists()]
+        moving=films_for(view, Path(path).stem)
         css=styles+('\n<link rel="stylesheet" href="'+ref('play.css')+'">' if moving else '')
         js=scripts if view!='publications' else '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in ['library-nav.js','discovery.js'])
-        if moving:  # a problem page loads the shared kit and its own film. They come first, because welcome.js and workspace.js place them.
-            js=''.join(f'<script src="{ref(n)}" defer></script>\n' for n in moving+(['play.js'] if view=='home' else []))+js
+        if moving:  # they come first, because welcome.js and workspace.js place them
+            js=''.join(f'<script src="{ref(n)}" defer></script>\n' for n in moving)+js
         target = ROOT / path.lstrip('/')
         if path.endswith('/'):
             target /= 'index.html'
