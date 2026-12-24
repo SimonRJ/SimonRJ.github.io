@@ -105,7 +105,7 @@ The site build also runs discovery.py and share_cards.py. Install Pillow and the
 
 ### Long films
 
-`assets/long/` holds the five-minute films on the problem pages. They are drawn live in the browser, with notes, arrows and mathematics inside the picture. A file named `<id>-problem.js`, `<id>-partial.js` or `<id>-solution.js` takes the place of the MP4 of that name; without one the page shows the MP4. After a change run `node research/tools/check_long_maths.js`, `python3 research/tools/check_long.py` (add `--sheet DIR` for pictures to look at) and `python3 research/tools/build_site.py`.
+`assets/long/` holds the five-minute films on the problem pages. They are drawn live in the browser, with notes, arrows and mathematics inside the picture. How to make, check and publish one, and who makes which: [research/LONG_FILMS.md](research/LONG_FILMS.md).
 
 ### Simon’s Six
 
