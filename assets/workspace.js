@@ -193,8 +193,23 @@
     }
     return node;
   }
-  // A box with two views: the full statement and a one-minute video (when there is one).
+  // A box with two views: the full statement and a film (when there is one).
+  // The long films (assets/long) are drawn live. Their scripts are loaded the first time one is wanted.
+  let longKit;
+  const load = src => new Promise((ok, no) => {
+    const css = src.includes('.css'), n = css ? el('link', { rel: 'stylesheet', href: src }) : el('script', { src });
+    n.onload = ok; n.onerror = no; document.head.append(n);
+  });
+  function longView(v) {
+    const panel = el('div', { class: 'long-panel panel' }, []), [css, films, kit] = v.long.kit;
+    longKit ??= load(css).then(() => window.films ? 0 : load(films)).then(() => load(kit));
+    longKit.then(() => window.longFilms.open(panel, v.long.id, v.long.src), () => {
+      longKit = undefined; panel.append(el('p', { text: 'This film did not load. Please reload the page.' }));
+    });
+    return panel;
+  }
   function videoView(v, label) {
+    if (v.long) return longView(v);
     var vid = el('video', { controls: '', preload: 'none', playsinline: '', poster: '/'+v.poster, 'aria-label': label });
     vid.appendChild(el('source', { src: '/'+v.src, type: 'video/mp4' }));
     vid.appendChild(el('p', null, ['Your browser cannot play this video. ', link(v.src, null, ['Download it'])]));

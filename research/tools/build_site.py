@@ -18,6 +18,7 @@ import six_text
 import paper_guides
 import json
 from pathlib import Path
+from hashlib import sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTER = ROOT / "problems" / "register.csv"
@@ -66,6 +67,9 @@ def main():
     problems = []
     other_views = []
 
+    def stamped(name):
+        return '/assets/' + name + '?v=' + sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:12]
+
     def films(pid):
         found = dict(previous.get(pid, {}).get("videos", {}))
         for kind in ("problem", "partial", "solution"):
@@ -77,7 +81,10 @@ def main():
                 found[kind] = {"src": "problems/videos/" + src.name,
                                "poster": "problems/videos/" + poster.name}
             if kind in found:
-                found[kind].pop('captions', None)
+                found[kind] = {k: v for k, v in found[kind].items() if k not in ('captions', 'long')}
+                if (ROOT / ('assets/long/' + name + '.js')).is_file():   # a long film, drawn live, takes the video's place
+                    found[kind]['long'] = {"id": name, "src": stamped('long/' + name + '.js'),
+                                           "kit": [stamped(n) for n in ('long/kit.css', 'films/kit.js', 'long/kit.js')]}
                 if name in cues:
                     found[kind]['captions'] = cues.pop(name)
         if "problem" not in found:

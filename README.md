@@ -103,6 +103,10 @@ The site build also runs discovery.py and share_cards.py. Install Pillow and the
 
 [Search traffic report](https://simonrj.github.io/search-report.html) processes a Search Console Pages.csv export locally. It does not collect individual visits or upload the export. [Research updates](https://simonrj.github.io/updates/) and [RSS](https://simonrj.github.io/feed.xml) follow catalogue review dates.
 
+### Long films
+
+`assets/long/` holds the five-minute films on the problem pages. They are drawn live in the browser, with notes, arrows and mathematics inside the picture. A file named `<id>-problem.js`, `<id>-partial.js` or `<id>-solution.js` takes the place of the MP4 of that name; without one the page shows the MP4. After a change run `node research/tools/check_long_maths.js`, `python3 research/tools/check_long.py` (add `--sheet DIR` for pictures to look at) and `python3 research/tools/build_site.py`.
+
 ### Simon’s Six
 
 [Simon’s Six](https://simonrj.github.io/simons-six/) has its own index and literature review. Its problems count towards the 88 in the catalogue and are listed there as open, but they are not in problems/register.csv. Update research/tools/six_text.py and simons-six/lab.js, then run the following from the repository root with Python 3 and Node.js.
