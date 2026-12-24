@@ -84,7 +84,7 @@ return {name: 'The no-three-in-line problem', poster: 104, logic: {inLine, tripl
   /* 13 */ [24, 'Why it is hard', (g, s) => {
     const X = n => 58 + n * 3, Y = v => 372 - v * 1.4; g.line([[X(0), Y(0)], [X(105), Y(0)]], C.soft, 2.5); g.line([[X(0), Y(0)], [X(0), Y(212)]], C.soft, 2.5); g.grow([[X(0), Y(0)], [X(100), Y(200)]], go(s, 1.4, 3), C.teal, 4); g.grow([[X(0), Y(0)], [X(100), Y(100 * Math.PI / Math.sqrt(3))]], go(s, 8, 9.6), C.rust, 4); g.fade(go(s, 3, 3.5), () => { g.text(X(80), Y(192), '2n', 20, C.deep); }); g.fade(go(s, 9.6, 10.2), () => g.text(X(86), Y(124), '1.814 n', 20, C.rust)); g.text(X(56), 394, 'side n', 17, C.soft); g.text(X(16), Y(204), 'points', 17, C.soft);
     g.say(on(s, .3), 320, 36, 'What do experts expect?', {w: 610, size: 21, tone: 'bare'});
-    g.stack(s, [[1.6, 'Full grids lie on the green line: $2n$ points.', {tone: 'green'}], [7, 'Guy and Kelly estimated the chances. Corrected in 2004, they give about $1.814\\,n$ for huge $n$.', {tone: 'gold'}], [14.5, 'That would mean: only finitely many grids can be full.', {tone: 'blue'}], [19.5, 'This is a guess, not a proof.', {tone: 'red'}]], {x: 516, top: 74, w: 234, gap: 12});
+    g.stack(s, [[1.6, 'Full grids lie on the green line: $2n$ points.', {tone: 'green'}], [7, 'Guy and Kelly estimated the chances. Corrected in 2004, this gives about $1.814\\,n$ for huge $n$.', {tone: 'gold'}], [14.5, 'That would mean: only finitely many grids can be full.', {tone: 'blue'}], [19.5, 'This is a guess, not a proof.', {tone: 'red'}]], {x: 516, top: 74, w: 234, gap: 12});
   }],
   /* 14 */ [20, 'Why it is hard', (g, s) => {
     const at = board(g, 10, 70, 96, 270, go(s, .3, .8)); dots(g, at, TEN, 11, i => go(s, 1 + i * .15, 1.3 + i * .15));
