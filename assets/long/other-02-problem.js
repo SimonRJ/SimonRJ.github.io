@@ -5,7 +5,7 @@ const beside = (h, i, j) => [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]].fil
 const all = (m, n) => { let out = [[0]]; for (let k = 1; k < m * n; k++) out = out.flatMap(h => { const i = Math.floor(k / n), j = k % n, a = j ? h[k - 1] : h[k - n]; return [a - 1, a + 1].filter(v => !(i && j) || Math.abs(v - h[k - n]) === 1).map(v => [...h, v]); }); return out.map(h => span(m).map(i => h.slice(i * n, i * n + n))); };
 const count = (m, n) => { const out = {}; all(m, n).forEach(h => { const d = degree(h); out[d] = (out[d] || 0) + 1; }); return out; };
 const PIC = [[4, 3, 2, 1, 0], [3, 2, 1, 2, 1], [2, 1, 2, 1, 2], [1, 0, 1, 2, 3]], SMALL = count(3, 3), SIX = [[0, 1, 1, 0], [1, 0, 0, 1], [0, 1, 1, 2], [2, 1, 1, 0], [1, 0, 2, 1], [1, 2, 0, 1]].map(v => [[v[0], v[1]], [v[2], v[3]]]);
-const p3 = (m, n) => 4 * (m + n) - 16, p4 = (m, n) => 2 * (m * m + n * n) + 6 * m * n - 10 * (m + n) - 4, SIZES = [[3, 3], [3, 4], [4, 4], [5, 7]], E3 = [8, 12, 16, 32], E4 = [26, 48, 76, 156];
+const p3 = (m, n) => 4 * (m + n) - 16, p4 = (m, n) => 2 * (m * m + n * n) + 6 * m * n - 10 * (m + n) - 4, SIZES = [[3, 3], [3, 4], [4, 4], [5, 7]], E3 = [8, 12, 16, 32], E4 = [26, 48, 76, 234];
 const choose = (n, k) => k < 0 || k > n ? 0 : span(k).reduce((a, i) => a * (n - i) / (i + 1), 1);
 // A pattern that is decided by its top row alone: a zigzag, and below it the same zigzag, one higher each time.
 const WALK = [0, 1, 2, 1, 0, 1, 2, 3], ROLL = span(4).map(i => WALK.map(v => v + i)), TURNS = span(6).map(i => i + 1).filter(i => WALK[i - 1] === WALK[i + 1]);
