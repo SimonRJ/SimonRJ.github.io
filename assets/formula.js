@@ -426,7 +426,7 @@ function makeSteps(row,x,P,local,el){
   const key=glyph(tex);
   if(key&&!P.study)exact.set(key,description);
  }
- for(const [tex,description] of [...(P.letters||[]),...(P.symbols||[])])exact.set(glyph(tex),description);
+ for(const [tex,description] of (P.scope||(r=>r))([...(P.letters||[]),...(P.symbols||[])],el))exact.set(glyph(tex),description);
  const whole=normal(plain(row));
  function add(key,head,text,node,rich=false){
   if(groups.has(key)){groups.get(key).nodes.push(node);return}

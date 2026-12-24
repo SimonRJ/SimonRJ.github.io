@@ -54,10 +54,17 @@ function holder(b){ // Statements are often one long run of italics.
 function apply(P,body,mark){
  const data=window.SENTENCE_NOTES,book=data?.n||{},X=P.x,seen=new Map(),list=[],made=new Set();
  let serial=0;
- if(data){P.symbols=data.s;P.letters=data.l}
+ // A paper may use one letter for several things. A meaning with a third entry holds from that place in the paper on, until the next one.
+ const scope=(rows,at)=>{
+  if(!rows.some(r=>r[2]!=null))return rows;
+  const best=new Map();
+  for(const r of rows){const o=best.get(r[0]),a=r[2]||0,b=o?.[2]||0;if(!o||(b>at?a<b:a<=at&&a>=b))best.set(r[0],r)}
+  return [...best.values()];
+ };
+ if(data){P.symbols=data.s;P.letters=data.l;P.scope=(rows,el)=>scope(rows,+(el?.closest?.('[data-n]')?.dataset.n||0))}
  const symbols=(tex,given)=>{
   const t=tex.replace(/\s+/g,''),got=[];
-  for(const [s,say] of data.s){
+  for(const [s,say] of scope(data.s,list.length-1)){
    const w=s.replace(/\s+/g,''),simple=/^(?:[a-zA-Z]|\\[a-zA-Z]+)$/.test(w);
    if(simple?new RegExp('(?<![\\\\a-zA-Z])'+w.replace('\\','\\\\')+'(?![a-zA-Z])').test(t):t.includes(w))got.push([s,say]);
   }
@@ -65,6 +72,7 @@ function apply(P,body,mark){
   return got.filter(([s],i)=>!got.slice(0,i).some(([b])=>b.length>4&&b.includes(s)&&s.length>1)).slice(0,6);
  };
  const place=(el,x,id,kind)=>{
+  el.dataset.n=list.length-1;
   const tex=[...el.querySelectorAll(math),...(el.matches(math)?[el]:[])].map(m=>m.dataset.tex).join(' ; ');
   const old=X[id]||{},n={kind:x[4]||kind||old.kind||'Sentence',head:x[0],say:x[1],why:x[2]||undefined,sym:symbols(tex)};
   if(x[3]&&x[3]!=='-'){const [v,at]=x[3].split('@');n.viz=v;if(at!=null)n.at=at}
