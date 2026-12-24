@@ -1,4 +1,4 @@
-<!doctype html><meta name="robots" content="noindex"><meta charset="utf-8"><style>body{margin:0;display:flex;gap:12px;background:#999}iframe{border:0;background:#fff;flex:none}</style><script>
+<!doctype html><meta name="robots" content="noindex"><meta charset="utf-8"><style>body{margin:0;display:flex;gap:12px;background:#999}iframe{border:0;background:#fff;flex:none}</style><body><script>
 // ?p=ss-01,opac-002&w=390&h=900&at=research|top
 const q=new URLSearchParams(location.search),w=q.get('w')||390,h=q.get('h')||900,at=q.get('at')||'';
 for(const p of q.get('p').split(',')){const f=document.createElement('iframe');f.width=w;f.height=h;f.src='problems/'+p+'.html'+(at&&at!='top'?'#'+at:'');document.body.append(f)}
