@@ -23,7 +23,7 @@
 
 Simon Watts’s December 2026 preprint gives a row with more negative entries than the sign row in every sufficiently large degree. Theorem A concerns the comparison with sign. The exact maximum remains open.
 
-Sources: [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) · [github.com/SimonRJ/lean-proofs/tree/main/opac-038](https://github.com/SimonRJ/lean-proofs/tree/main/opac-038) · [mathoverflow.net](https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries)
+Sources: [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) · [hexagonmath.org](https://hexagonmath.org/2612.06810v1) · [github.com/SimonRJ/lean-proofs/tree/main/opac-038](https://github.com/SimonRJ/lean-proofs/tree/main/opac-038) · [mathoverflow.net](https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries)
 
 ## Work in this folder
 

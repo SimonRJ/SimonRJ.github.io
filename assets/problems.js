@@ -3530,6 +3530,7 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://doi.org/10.5281/zenodo.25224583",
+"https://hexagonmath.org/2612.06810v1",
 "https://github.com/SimonRJ/lean-proofs/tree/main/opac-038",
 "https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries"
 ],
@@ -3563,6 +3564,10 @@ window.PROBLEMS = [
 "href": "https://doi.org/10.5281/zenodo.25224583",
 "state": "available",
 "also": [
+{
+"title": "Hexagon preprint · hexagon:2612.06810",
+"href": "https://hexagonmath.org/2612.06810v1"
+},
 {
 "title": "Narrated lecture · 26:48",
 "href": "opac-038/lecture.html"
@@ -3626,11 +3631,11 @@ window.PROBLEMS = [
 },
 "solutions": [
 {
-"text": "S. Watts, A disproof of OPAC-038 by blocks of equal parts, preprint, Zenodo (2026), version 1.0.0. doi:10.5281/zenodo.25224583.",
-"bibtex": "@misc{Watts2026disproof,\n  author = {Watts, Simon},\n  title = {A disproof of {OPAC}-038 by blocks of equal parts},\n  howpublished = {Zenodo preprint},\n  version = {1.0.0},\n  year = {2026},\n  doi = {10.5281/zenodo.25224583},\n  url = {https://doi.org/10.5281/zenodo.25224583}\n}",
+"text": "S. Watts, A disproof of OPAC-038 by blocks of equal parts, preprint, Zenodo (2026), version 1.0.0. doi:10.5281/zenodo.25224583. Also Hexagon preprint hexagon:2612.06810v1.",
+"bibtex": "@misc{Watts2026disproof,\n  author = {Watts, Simon},\n  title = {A disproof of {OPAC}-038 by blocks of equal parts},\n  howpublished = {Zenodo preprint},\n  version = {1.0.0},\n  note = {Also Hexagon preprint hexagon:2612.06810v1, https://hexagonmath.org/2612.06810v1},\n  year = {2026},\n  doi = {10.5281/zenodo.25224583},\n  url = {https://doi.org/10.5281/zenodo.25224583}\n}",
 "url": "https://doi.org/10.5281/zenodo.25224583",
 "checked": true,
-"note": "Published on Zenodo 15 December 2026; not refereed."
+"note": "Zenodo 15 Dec 2026; Hexagon version 1, 23 Dec 2026. Not refereed."
 }
 ]
 }
