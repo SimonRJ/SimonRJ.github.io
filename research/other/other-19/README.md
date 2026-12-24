@@ -12,8 +12,6 @@ Other problems · Lattice paths & enumeration
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-19.html) · [Film](https://simonrj.github.io/problems/videos/other-19-problem.mp4) |
 | Original question | [doi:10.1039/TF9474300012](https://doi.org/10.1039/TF9474300012) |
 | External files | [github.com/tejasvi/connective-constant-bound/tree/v8/lean](https://github.com/tejasvi/connective-constant-bound/tree/v8/lean) |
-| Research source | [A new transfer-matrix algorithm for exact enumerations: self-avoiding walks on the square lattice](https://arxiv.org/abs/1309.6709) |
-| Explained paper | [Counting ten million billion billion billion walks](https://simonrj.github.io/read/other-19.html) |
 
 ## Status
 
@@ -27,4 +25,4 @@ Sources: [arXiv 1309.6709](https://arxiv.org/abs/1309.6709) · [doi:10.1103/Phys
 
 ## Work in this folder
 
-The Lean project is maintained externally. The library links to its source and describes the scope above.
+No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).

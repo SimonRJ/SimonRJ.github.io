@@ -12,6 +12,7 @@ Other problems · Discrete geometry
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-11.html) · [Film](https://simonrj.github.io/problems/videos/other-11-problem.mp4) |
 | Original question | [gutenberg.org](https://www.gutenberg.org/files/16713/16713-h/16713-h.htm) |
 | External files | [github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81) |
+| Partial solution film | [What is solved and what is still open](https://simonrj.github.io/problems/videos/other-11-partial.mp4) |
 | Research source | [Constraint Satisfaction Programming for the No-three-in-line Problem](https://arxiv.org/abs/2602.07751) |
 | Explained paper | [How to place 120 points](https://simonrj.github.io/read/other-11.html) |
 

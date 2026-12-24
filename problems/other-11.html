@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
-<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/workspace.css?v=5b0b4d36e694">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=5f337aefc18d">
 <link rel="stylesheet" href="/assets/library.css?v=660fce454c66">
@@ -26,9 +26,9 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=b8fb65c2928a" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=22ebc11c90e9" defer></script>
-<script src="/assets/welcome.js?v=c10e091fdc2b" defer></script>
-<script src="/assets/workspace.js?v=7b1b431a4c87" defer></script>
+<script src="/assets/problems.js?v=77020ebcb1cb" defer></script>
+<script src="/assets/welcome.js?v=6017eb355e94" defer></script>
+<script src="/assets/workspace.js?v=fe8235dbaec7" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -53,6 +53,9 @@
 <p>Prellberg’s February 2026 preprint gives constructions for $2\le n\le60$. By 14 December, Flammenkamp’s database included examples through $74$ and for $76,78,80$. Harrison Green found the configuration for $n=80$.</p>
 <p>A December 2026 preprint by Prellberg reports the computer-assisted lower bound $D(n)\ge (1.5050371-o(1))n$. Here the error in the coefficient tends to zero as $n$ grows.</p>
 <p>The grid has $n$ points along each side. Counting the corners of $n\times n$ unit squares instead would give $n+1$ points per side.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Twice the side length works for every grid from 2 to 74, and for 76, 78 and 80. (Flammenkamp’s database, December 2026)</li><li>In very large grids you can place about 1.505 points for each row. (Prellberg, December 2026 preprint)</li></ul>
+<h3>Still open</h3><ul><li>Does every grid allow two points in each row? 75, 77 and 79 are the first gaps.</li><li>If it fails at some size, how many points fit in large grids?</li></ul>
 <h2>References and resources</h2>
 <p><a href="https://www.gutenberg.org/files/16713/16713-h/16713-h.htm">H. E. Dudeney, Amusements in Mathematics, Thomas Nelson and Sons (1917), puzzle 317, A Puzzle with Pawns.</a></p>
 <p><a href="/lean/#other-11">The 2n upper bound</a> · Formal Conjectures proves the general column bound. Setting k = 3 gives 2n. Whether every grid attains it is open.</p>
@@ -64,7 +67,9 @@
 <p><a href="/read/other-11.html">How to place 120 points</a> · Build the constraint model and check the grid constructions through side 60.</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-11-problem.mp4">Problem video</a></p>
-<details><summary>Read the captions</summary><p>0:00 · Pick points on a square grid. Three on the same straight line spoil your arrangement.</p><p>0:06 · Watch out for diagonals, too. Even a line that goes two across and one down counts.</p><p>0:13 · A row can hold at most two points. With five rows, that gives a ceiling of ten.</p><p>0:20 · To reach ten, we also need exactly two points in each column. Is that enough?</p><p>0:26 · Look along the long diagonal. Three of the points still line up.</p><p>0:32 · Move these two gold points across their rows. Each column still has two points.</p><p>0:37 · Try every pair. This time, none of their lines hits a third point. Ten works!</p><p>0:45 · On a chessboard we can even fit sixteen. Again, every row has two.</p><p>0:52 · For an n by n grid with n at least 2, can we always fit twice the side length?</p></details><div class="paper-more"><strong>From the same collection</strong><a href="/problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="/problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="/problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+<details><summary>Read the captions</summary><p>0:00 · Pick points on a square grid. Three on the same straight line spoil your arrangement.</p><p>0:06 · Watch out for diagonals, too. Even a line that goes two across and one down counts.</p><p>0:13 · A row can hold at most two points. With five rows, that gives a ceiling of ten.</p><p>0:20 · To reach ten, we also need exactly two points in each column. Is that enough?</p><p>0:26 · Look along the long diagonal. Three of the points still line up.</p><p>0:32 · Move these two gold points across their rows. Each column still has two points.</p><p>0:37 · Try every pair. This time, none of their lines hits a third point. Ten works!</p><p>0:45 · On a chessboard we can even fit sixteen. Again, every row has two.</p><p>0:52 · For an n by n grid with n at least 2, can we always fit twice the side length?</p></details>
+<p><a href="/problems/videos/other-11-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Place points on a grid with no three in a straight line. Two per row is the limit. Here a 10 by 10 grid reaches it.</p><p>0:08 · There are 190 pairs of points. No line through a pair hits a third point.</p><p>0:16 · Computers have found such patterns for many sizes. Each green number is a solved grid.</p><p>0:28 · What about huge grids? A computer-assisted preprint shows that about one and a half points per row always fit.</p><p>0:33 · Two per row is the ceiling. The truth for large grids lies somewhere in the gold part.</p><p>0:42 · Solved: every grid up to 74, a few beyond that, and a guaranteed amount for very large grids.</p><p>0:51 · Still open: whether two per row works for every size. The first size without a known answer is 75.</p></details><div class="paper-more"><strong>From the same collection</strong><a href="/problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="/problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="/problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
 </article></main>
 </div>
 </body></html>

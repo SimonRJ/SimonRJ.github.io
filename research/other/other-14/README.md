@@ -12,8 +12,7 @@ Other problems · Extremal set theory
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-14.html) · [Film](https://simonrj.github.io/problems/videos/other-14-problem.mp4) |
 | Original question | [arXiv 1309.3297](https://arxiv.org/pdf/1309.3297#page=2) |
 | External files | [github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29](https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29) |
-| Research source | [Improved Lower Bound for Frankl’s Union-Closed Sets Conjecture](https://doi.org/10.37236/12232) |
-| Explained paper | [The full Other-14 paper, explained](https://simonrj.github.io/read/other-14.html) |
+| Partial solution film | [What is solved and what is still open](https://simonrj.github.io/problems/videos/other-14-partial.mp4) |
 
 ## Status
 
@@ -25,4 +24,4 @@ Sources: [doi:10.37236/12232](https://doi.org/10.37236/12232) · [arXiv 2211.090
 
 ## Work in this folder
 
-The Lean project is maintained externally. The library links to its source and describes the scope above.
+No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).

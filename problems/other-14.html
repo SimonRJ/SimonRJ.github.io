@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
-<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/workspace.css?v=5b0b4d36e694">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=5f337aefc18d">
 <link rel="stylesheet" href="/assets/library.css?v=660fce454c66">
@@ -26,9 +26,9 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=b8fb65c2928a" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=22ebc11c90e9" defer></script>
-<script src="/assets/welcome.js?v=c10e091fdc2b" defer></script>
-<script src="/assets/workspace.js?v=7b1b431a4c87" defer></script>
+<script src="/assets/problems.js?v=77020ebcb1cb" defer></script>
+<script src="/assets/welcome.js?v=6017eb355e94" defer></script>
+<script src="/assets/workspace.js?v=fe8235dbaec7" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -52,6 +52,9 @@
 <p>Half would be sharp. In the family $\{\varnothing,\{1\},\{2\},\{1,2\}\}$, each element occurs twice. More generally, in a power set, toggling one element pairs every set containing it with one omitting it.</p>
 <p>Gilmer introduced an entropy argument for a universal constant bound. Alweiss, Huang and Sellke proved that some element occurs in at least a $(3-\sqrt{5})/2\approx0.382$ fraction of the family.</p>
 <p>A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990&gt;0.4042$. This remains below $1/2$.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Some element is always in at least 38.2% of the sets. Newer preprints reach just over 40.4%. (Alweiss, Huang and Sellke 2024; Shao and Zhou)</li><li>The full 50% for families with at most 78 sets. (December 2026 preprint, checked in Lean)</li></ul>
+<h3>Still open</h3><ul><li>The full half for every family. About ten points of percentage are missing.</li><li>The first method cannot pass 38.2% alone, so new ideas are needed.</li></ul>
 <h2>References and resources</h2>
 <p><a href="https://arxiv.org/pdf/1309.3297#page=2">P. Frankl, union-closed sets conjecture (1979), recorded in H. Bruhn and O. Schaudt, The journey of the union-closed sets conjecture, arXiv:1309.3297 (2013), pp. 1–2.</a></p>
 <p><a href="/lean/#other-14">A frequency above 40.02%</a> · This separate project proves a stronger lower bound than the paper below. The conjecture asks for at least 50%.</p>
@@ -63,7 +66,9 @@
 <p><a href="/read/other-14.html">The full Other-14 paper, explained</a> · The published paper word for word. Every passage and formula opens a plain explanation, with 13 interactive pictures and activities</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-14-problem.mp4">Problem video</a></p>
-<details><summary>Read the captions</summary><p>0:00 · Take two sets of letters. Their union contains every letter that appears in either set.</p><p>0:06 · The letter b appears on both sides. In the union we write it only once.</p><p>0:13 · Keep these three sets and add the empty set. We now have a family of four sets.</p><p>0:19 · Take the union of any two. The result is already here. Our family is union-closed.</p><p>0:26 · How often does each letter appear? The letter b turns up in three of the four sets.</p><p>0:33 · Now take all eight subsets of three letters. This family is union-closed too.</p><p>0:39 · Pair each set missing a with the same set plus a. Exactly half contain a.</p><p>0:45 · The same pairing works for b and c. So half is the most we could guarantee.</p><p>0:52 · In every finite union-closed family containing a nonempty set, must some element reach half?</p></details><div class="paper-more"><strong>Related problems</strong><a href="/problems/other-13.html">Other-13 · The Erdős–Rado sunflower conjecture</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+<details><summary>Read the captions</summary><p>0:00 · Take two sets of letters. Their union contains every letter that appears in either set.</p><p>0:06 · The letter b appears on both sides. In the union we write it only once.</p><p>0:13 · Keep these three sets and add the empty set. We now have a family of four sets.</p><p>0:19 · Take the union of any two. The result is already here. Our family is union-closed.</p><p>0:26 · How often does each letter appear? The letter b turns up in three of the four sets.</p><p>0:33 · Now take all eight subsets of three letters. This family is union-closed too.</p><p>0:39 · Pair each set missing a with the same set plus a. Exactly half contain a.</p><p>0:45 · The same pairing works for b and c. So half is the most we could guarantee.</p><p>0:52 · In every finite union-closed family containing a nonempty set, must some element reach half?</p></details>
+<p><a href="/problems/videos/other-14-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · In this family, joining two sets always gives a set that is already there.</p><p>0:09 · Count how often each letter appears. Frankl’s conjecture: some letter is always in at least half the sets.</p><p>0:16 · For over forty years nobody could prove even 1% for all families. Then in 2022 Justin Gilmer did, by counting information.</p><p>0:22 · Within weeks his idea was pushed to 38.2%. That proof is published and refereed.</p><p>0:28 · In 2026, newer preprints passed 40% with the help of computers.</p><p>0:35 · The last stretch to 50% is still missing.</p><p>0:42 · Solved: a fixed share for every family, and the full half for small families.</p><p>0:51 · Still open: the full half for every family, which is what Frankl asked for.</p></details><div class="paper-more"><strong>Related problems</strong><a href="/problems/other-13.html">Other-13 · The Erdős–Rado sunflower conjecture</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
 </article></main>
 </div>
 </body></html>

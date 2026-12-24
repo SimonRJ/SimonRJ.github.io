@@ -61,12 +61,13 @@ def main():
     citations = json.loads(CITATIONS.read_text(encoding="utf-8"))
     statements = json.loads(STATEMENTS.read_text(encoding="utf-8"))
     cues = json.loads((ROOT / 'problems/film-captions.json').read_text(encoding='utf-8'))
+    boards = json.loads((ROOT / 'problems/partial-results.json').read_text(encoding='utf-8'))
     problems = []
     other_views = []
 
     def films(pid):
         found = dict(previous.get(pid, {}).get("videos", {}))
-        for kind in ("problem", "solution"):
+        for kind in ("problem", "partial", "solution"):
             name = pid.lower() + "-" + kind
             src, poster = VIDEOS / (name + ".mp4"), VIDEOS / (name + ".jpg")
             if src.is_file():
@@ -142,6 +143,10 @@ def main():
         statement = {"formal": st["formal"]}
         if st.get("solution"):
             statement["solution"] = {"formal": st["solution"]["formal"]}
+        if pid.lower() in boards:
+            if key != "partial":
+                raise SystemExit("Partial results listed for "+pid+", which is "+label)
+            statement["partial"] = boards.pop(pid.lower())
         videos = films(pid)
         problems.append({
             "id": pid,

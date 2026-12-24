@@ -34,6 +34,16 @@ Previews go to the temporary directory. The full render writes to `problems/vide
 Each entry in `scripts` has a title, a list of caption times in seconds and a drawing function. The drawing function uses the helpers in `film.py` with coordinates measured from the top left. The caption band starts at y = 900. The title occupies the first 3.2 seconds. Captions in the video and the expandable text view come from the same list. After editing a caption, render that film again and export the captions before rebuilding the site.
 
 
+## Partial solution films
+
+`partial.py` renders one film of 60 seconds for each problem with the status Partial. Each one ends with the same board: Solved so far, and Still open. The scenes are in `partial_a.py`, `partial_b.py` and `partial_c.py`, and the files are named `<id>-partial.mp4`. `film.py --captions` exports the captions and also writes the boards to `problems/partial-results.json`, which the problem pages show as text. `partial_check.py` recalculates the examples and numbers. When a result changes, edit its board and captions, render that film again and export.
+
+```sh
+python3 research/tools/films/partial.py --preview other-08
+python3 research/tools/films/partial.py other-08
+python3 research/tools/films/film.py --captions
+```
+
 ## OPAC-001 solution
 
 `opac001.py` draws the OPAC-001 solution film with the same helpers. Run it without options to render, or with `--preview`. `--ending OLD.mp4` repaints the last scene of the question film. `film.py --captions` keeps its caption list. The film is two minutes long: the three constructions, the general theory, its uses and what is still open. `opac001_check.py` recalculates the numbers it shows and needs only Python.

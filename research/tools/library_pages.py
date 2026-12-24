@@ -42,6 +42,11 @@ def render_record(p):
                 out.append('<p>Statement awaits confirmation against the original source.</p>')
             if f.get('sourceURL'):
                 out.append('<p>'+link(f['sourceURL'],f['source'])+'</p>')
+    part = p['statement'].get('partial')
+    if part:
+        out.append('<h2>Partial solution</h2>')
+        for title, items in (('Solved so far',part['solved']),('Still open',part['open'])):
+            out.append('<h3>'+title+'</h3><ul>'+''.join('<li>'+esc(s)+(' ('+esc(who)+')' if who else '')+'</li>' for s,who in items)+'</ul>')
     out += ['<h2>References and resources</h2>']
     for ref in [p['cite']['original'],*p['cite']['solutions']]:
         out.append('<p>'+link(ref['url'],ref['text'])+('' if ref['checked'] else ' (unconfirmed)')+'</p>')
@@ -55,7 +60,7 @@ def render_record(p):
         out.append('<p>'+link(p['leanSupplement'],'Supplementary Lean files')+' · '+esc(scope)+'</p>')
     out.append('<h2 id="video">Films</h2>')
     for kind, video in p['videos'].items():
-        out.append('<p>'+link(video['src'], kind.title()+' video')+'</p>')
+        out.append('<p>'+link(video['src'], {'partial':'Partial solution'}.get(kind,kind.title())+' video')+'</p>')
         if video.get('captions'):
             out.append('<details><summary>Read the captions</summary>'+''.join(
                 '<p>0:%02d · %s</p>' % (int(t),esc(line)) for t,line in video['captions'])+'</details>')

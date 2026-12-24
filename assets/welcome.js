@@ -207,7 +207,7 @@
   function tiles() {
     var leanEx = P.filter(function (p) { return p.id === 'OPAC-006'; })[0];
     var items = [
-      ['video', 'One-minute videos', 'Every problem has an animated video of about a minute, and solved problems have a second one for the answer. Switch to them with the “Video” button in the problem box.', '#stanley-05', 'See one'],
+      ['video', 'One-minute videos', 'Every problem has an animated video of about a minute, and solved or partly solved problems have a second one for the answer so far. Switch to them with the “Video” button in the problem box.', '#stanley-05', 'See one'],
       ['paper', 'Solution paper', 'Open the cited paper on its own host. Check the publication record for the journal or preprint details.', '#opac-002', 'See one'],
       ['explained', 'Explained paper', 'A reading copy of a real research paper. Tap any sentence, formula or proof and a panel explains it in plain words, with interactive pictures.', 'read/stanley-20.html', 'Try one'],
       ['lean', 'Lean proof', 'The proof written in Lean 4 and checked by computer. It opens a code window where the proof is typed out step by step, with an explanation beside every step.', leanEx ? 'lean/#opac-006' : 'lean/', 'Watch one']

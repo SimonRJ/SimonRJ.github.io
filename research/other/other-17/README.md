@@ -12,8 +12,6 @@ Other problems · Graph theory & Ramsey theory
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-17.html) · [Film](https://simonrj.github.io/problems/videos/other-17-problem.mp4) |
 | Original question | [doi:10.1112/plms/s2-30.1.264](https://doi.org/10.1112/plms/s2-30.1.264) |
 | External files | [github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136) |
-| Research source | [R(5, 5) ≤ 46](https://doi.org/10.1002/jgt.70029) |
-| Explained paper | [Forty-six guests and no escape](https://simonrj.github.io/read/other-17.html) |
 
 ## Status
 
@@ -27,4 +25,4 @@ Sources: [doi:10.1002/jgt.70029](https://doi.org/10.1002/jgt.70029) · [arXiv 24
 
 ## Work in this folder
 
-The Lean project is maintained externally. The library links to its source and describes the scope above.
+No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).

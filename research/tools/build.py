@@ -104,6 +104,8 @@ def card(row, project):
                                                row["Proof repository"])))
     if row.get("Solution film"):
         facts.append(("Solution film", link("Watch the solution", row["Solution film"])))
+    if row.get("Partial film"):
+        facts.append(("Partial solution film", link("What is solved and what is still open", row["Partial film"])))
     if row.get("Reader"):
         facts.append(("Research source", link(row["Paper"]["title"], row["Paper"]["href"])))
         facts.append(("Explained paper", link(row["Reader"]["title"], SITE + "/" + row["Reader"]["href"])))
@@ -169,6 +171,8 @@ def main():
             row["Origin label"] = "Year recorded"
         if pid.lower() + "-solution" in captions:
             row["Solution film"] = row["Film"].replace("-problem.mp4","-solution.mp4")
+        if pid.lower() + "-partial" in captions:
+            row["Partial film"] = row["Film"].replace("-problem.mp4","-partial.mp4")
         alt = materials.get(pid, {}).get("alternate")
         if alt:
             key = alt["id"]

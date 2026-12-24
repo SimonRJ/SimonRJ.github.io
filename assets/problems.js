@@ -1689,12 +1689,72 @@ window.PROBLEMS = [
 "statement": "Problem. Find an explicit combinatorial description of the cyclic extension of $\\operatorname{Des}$ on a conjugacy class $C_\\mu$ of $\\mathfrak S_n$, whenever such an extension exists.",
 "source": "OPAC post (R. M. Adin, Y. Roichman), 6 Oct 2019, OPAC-017",
 "checked": true
+},
+"partial": {
+"open": [
+[
+"A clear recipe for every other family that can turn, such as those with a loop of three or more.",
+""
+],
+[
+"For those families we only have a proof that marks exist. It does not say where to put them.",
+""
+]
+],
+"solved": [
+[
+"We know exactly which families can turn.",
+"Adin, Hegedüs and Roichman, 2023"
+],
+[
+"A clear recipe for the swap families: some cards swap in pairs, and at least one stays put.",
+"Adin and Roichman, 2023"
+]
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/opac-017-problem.mp4",
 "poster": "problems/videos/opac-017-problem.jpg"
+},
+"partial": {
+"src": "problems/videos/opac-017-partial.mp4",
+"poster": "problems/videos/opac-017-partial.jpg",
+"captions": [
+[
+0,
+"OPAC-017 asks where to put marks on a family of shuffles, so that the whole family can turn like a wheel."
+],
+[
+8,
+"Step one is done. We know exactly which families can turn. With four cards, three of the five families work."
+],
+[
+15.5,
+"Step two: say where the marks go. Take shuffles made of swaps. Join the spots that swap and leave the others free."
+],
+[
+22.5,
+"Adin and Roichman’s three rules place the marks. Turn the picture one step and every mark moves one step too."
+],
+[
+30.5,
+"These are the six ways to swap two of four cards. Their marks match the real drops, if you count each pattern."
+],
+[
+37,
+"The paper gives a matching between pictures and shuffles, so the recipe works for the shuffles themselves."
+],
+[
+42,
+"Solved: which families can turn, and a clear recipe for swaps when at least one card stays put."
+],
+[
+51,
+"Still open: a clear recipe for all the other families that can turn. Loops of three or more are where it gets hard."
+]
+]
 }
 },
 "cite": {
@@ -1973,12 +2033,68 @@ window.PROBLEMS = [
 "statement": "Problem (the restriction problem). Find a combinatorial description of the decomposition of $W^\\lambda$ into irreducible $\\mathfrak S_n$-modules, i.e. a set of combinatorial objects, depending on $\\lambda$ and $\\mu$, counted by the restriction coefficient $A_{\\lambda,\\mu}$ (a manifestly nonnegative formula, for all $\\lambda$ and $\\mu\\vdash n$).",
 "source": "OPAC post (M. Zabrocki), 17 Nov 2019, OPAC-020",
 "checked": true
+},
+"partial": {
+"open": [
+[
+"Shapes with four or more columns that are not hooks, such as two rows of four.",
+""
+],
+[
+"One counting rule that covers every shape at once.",
+""
+]
+],
+"solved": [
+[
+"A rule for every hook shape: one row and one column that share a corner.",
+"Narayanan, 2024"
+],
+[
+"A rule for every shape with at most three columns.",
+"Lee, 2025"
+]
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/opac-020-problem.mp4",
 "poster": "problems/videos/opac-020-problem.jpg"
+},
+"partial": {
+"src": "problems/videos/opac-020-partial.mp4",
+"poster": "problems/videos/opac-020-partial.jpg",
+"captions": [
+[
+0,
+"Shuffle x, y and z. The six products of two letters shuffle too, in two separate rings of three."
+],
+[
+12.5,
+"Each ring splits again: its sum never changes, and its two differences mix. Two kinds of piece, twice each."
+],
+[
+20,
+"OPAC-020 asks for things to list, so that the length of the list is the number of pieces of each kind."
+],
+[
+27,
+"For this family a list is known: fill boxes with numbers by set rules. Two pictures for one kind, two for the other."
+],
+[
+33,
+"Big families are labelled by shapes made of boxes. The rules we have cover two sorts of shape."
+],
+[
+42,
+"Solved: hook shapes, and every shape with at most three columns. In both, the answer is a count with nothing to subtract."
+],
+[
+51,
+"Still open: the wider shapes that are not hooks, and one rule that works for all of them."
+]
+]
 }
 },
 "cite": {
@@ -2918,12 +3034,72 @@ window.PROBLEMS = [
 "statement": "Problem. Describe the structure of $C^W_{k,\\ell}$ as completely as possible: its dimension, graded Hilbert series and graded character, ring structure, decomposition into $W$-irreducibles, a Gröbner basis of $I^+_W$, resolutions and geometric interpretations, with the main focus on $W=\\mathfrak S_n$ as $k$ and $\\ell$ vary. (Known or conjectured dimensions for $\\mathfrak S_n$ include $n!$ for $(k,\\ell)=(1,0)$, $(n+1)^{n-1}$ for $(2,0)$ and the ordered set partition numbers for $(1,1)$.)",
 "source": "OPAC post, 26 Jan 2020 (OPAC-031)",
 "checked": true
+},
+"partial": {
+"open": [
+[
+"Two sets of x’s with one set of θ’s. Zabrocki made a precise guess in 2019, still unproved.",
+""
+],
+[
+"The full picture for more sets, and for symmetry groups in general.",
+""
+]
+],
+"solved": [
+[
+"One set of x’s with one set of θ’s: the number of pieces for any number of letters, sorted by degree.",
+"Rhoades and Wilson, 2024"
+],
+[
+"In that case we also know how shuffles move the pieces around.",
+"Murai, Rhoades and Wilson, 2025"
+]
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/opac-031-problem.mp4",
 "poster": "problems/videos/opac-031-problem.jpg"
+},
+"partial": {
+"src": "problems/videos/opac-031-partial.mp4",
+"poster": "problems/videos/opac-031-partial.jpg",
+"captions": [
+[
+0,
+"Two kinds of letters. Ordinary ones swap freely. The others change sign whenever they swap."
+],
+[
+8,
+"Call an expression zero if shuffling the labels never changes it. With two of each letter, three pieces are left."
+],
+[
+14,
+"Three is also the number of ways two runners can finish, if ties are allowed. Is that luck?"
+],
+[
+21,
+"No. Three runners can finish in 13 ways, and 13 pieces are left when there are three of each letter."
+],
+[
+28,
+"Rhoades and Wilson proved this for any number of letters. They even count the pieces of each degree."
+],
+[
+35,
+"Here is the count for three: pieces sorted by how many x’s and how many θ’s they use."
+],
+[
+42,
+"Solved: one set of ordinary letters with one that changes sign. We know the pieces, and how shuffles move them."
+],
+[
+51,
+"Still open: what happens with more sets of letters, and with other kinds of symmetry in general."
+]
+]
 }
 },
 "cite": {
@@ -3080,12 +3256,68 @@ window.PROBLEMS = [
 "statement": "Problem. Find a Banff quiver that is not Louise, or prove that none exists, i.e. decide whether $\\mathcal B\\setminus\\mathcal L=\\varnothing$.",
 "source": "OPAC post, 10 Jan 2021 (OPAC-033)",
 "checked": true
+},
+"partial": {
+"open": [
+[
+"Is there a network that passes the Banff test and fails the Louise test?",
+""
+],
+[
+"Nobody has found one, and nobody has proved that none exists.",
+""
+]
+],
+"solved": [
+[
+"Both tests can skip most arrows. Trying the ones at a source or a sink is enough.",
+"Ervin and Jackson, 2024"
+],
+[
+"Two sister questions, OPAC-034 and OPAC-035, are fully answered.",
+"Ervin and Jackson, 2024"
+]
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/opac-033-problem.mp4",
 "poster": "problems/videos/opac-033-problem.jpg"
+},
+"partial": {
+"src": "problems/videos/opac-033-partial.mp4",
+"poster": "problems/videos/opac-033-partial.jpg",
+"captions": [
+[
+0,
+"A network of one-way arrows. We may test an arrow if no endless trip runs through it, like C to D here."
+],
+[
+13,
+"Banff test: delete each end of the arrow in turn. Both smaller networks have to pass as well."
+],
+[
+19.5,
+"Louise test: the network without both ends must pass too. So everything that passes Louise passes Banff."
+],
+[
+28,
+"Networks can also be rewired by set rules, so there may be endlessly many arrows to try. That makes the tests hard to use."
+],
+[
+33,
+"Ervin and Jackson cut the list down. Only arrows at a source or a sink matter, in both tests."
+],
+[
+42,
+"Solved: a much simpler version of both tests. It also settled two neighbouring problems."
+],
+[
+51,
+"Still open: the main question. Can a network pass Banff and fail Louise?"
+]
+]
 }
 },
 "cite": {
@@ -3995,12 +4227,72 @@ window.PROBLEMS = [
 "statement": "Problem 4 (Charney–Davis). Let $\\Delta$ be a $(2e-1)$-dimensional Gorenstein* flag complex with $h$-vector $(h_0,\\dots,h_{2e})$. Is it true that $$(-1)^e\\,(h_0-h_1+h_2-\\cdots+h_{2e})\\ \\ge\\ 0\\,?$$",
 "source": "Stanley survey, Problem 4",
 "checked": true
+},
+"partial": {
+"open": [
+[
+"Stanley’s full question: flag meshes that look like spheres only when holes are counted with fractions.",
+""
+],
+[
+"Other mathematicians still have to check the preprint.",
+""
+]
+],
+"solved": [
+[
+"The score is never negative for flag meshes of real spheres, in every odd dimension.",
+"Choi, December 2026 preprint"
+],
+[
+"The same for every flag mesh that looks like a sphere when holes are counted with 0 and 1.",
+"Not yet peer reviewed"
+]
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/stanley-04-problem.mp4",
 "poster": "problems/videos/stanley-04-problem.jpg"
+},
+"partial": {
+"src": "problems/videos/stanley-04-partial.mp4",
+"poster": "problems/videos/stanley-04-partial.jpg",
+"captions": [
+[
+0,
+"Give a mesh a score from its corners, edges and faces. For a loop, the score is the number of corners minus 4."
+],
+[
+9.5,
+"In an allowed mesh, nothing that looks filled in is missing. So the shortest loop has 4 corners, and no score is negative."
+],
+[
+15,
+"Higher meshes are harder. Join every corner of one loop to every corner of another, and fill in."
+],
+[
+21,
+"This mesh has dimension 3. Its score is 1 times 2. But most meshes do not come from loops like this."
+],
+[
+27,
+"A December 2026 preprint by Choi covers all real spheres, and more: everything inside the green ring."
+],
+[
+34,
+"Stanley asked about the bigger orange ring. The new method does not reach all of it."
+],
+[
+42,
+"Solved, if the preprint holds up: every flag mesh of a sphere, in every odd dimension, has a score of zero or more."
+],
+[
+51,
+"Still open: shapes that only look like spheres when their holes are counted with fractions."
+]
+]
 }
 },
 "cite": {
@@ -5385,12 +5677,68 @@ window.PROBLEMS = [
 "statement": "Question (Stembridge). Let $\\mu\\subseteq\\lambda$ with $\\ell(\\lambda)\\le n$ and let $\\nu\\vdash n$. Is $\\operatorname{Imm}_\\nu(H_{\\lambda/\\mu})$ $s$-positive?",
 "source": "Stanley survey, Problem 18",
 "checked": true
+},
+"partial": {
+"open": [
+[
+"The weights of all other shapes. The smallest is two rows of three.",
+""
+],
+[
+"Stembridge’s full question: is every weight zero or more, for every grid and every immanant?",
+""
+]
+],
+"solved": [
+[
+"Hook shapes: their weights are never negative, in every grid.",
+"Lesnevich, with Hikita’s theorem"
+],
+[
+"Every shape whose second row has at most two boxes.",
+"arXiv 2611.33966, a November 2026 preprint"
+]
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/stanley-18-problem.mp4",
 "poster": "problems/videos/stanley-18-problem.jpg"
+},
+"partial": {
+"src": "problems/videos/stanley-18-partial.mp4",
+"poster": "problems/videos/stanley-18-partial.jpg",
+"captions": [
+[
+0,
+"A shape gives a grid of sums. Mix the grid with weights, some of them negative, and you get an immanant."
+],
+[
+14.5,
+"Yet the result here has no minus sign. It uses 1, 3, 4, 2 and 2 copies of five shapes."
+],
+[
+21.5,
+"For hooks we know why. Lesnevich turned each of these weights into sums that Hikita proved are never negative."
+],
+[
+28,
+"A November 2026 preprint takes the same idea further: any shape with at most two boxes in its second row."
+],
+[
+35,
+"Two rows of three is the first shape left out. In this example its weight is 2, but no proof covers every grid."
+],
+[
+42,
+"Solved: every hook, and with a new preprint every shape whose second row is short."
+],
+[
+51,
+"Still open: all the other shapes, and so the question as Stembridge asked it."
+]
+]
 }
 },
 "cite": {
@@ -5477,12 +5825,68 @@ window.PROBLEMS = [
 "statement": "Conjecture (Haiman). For every $\\lambda\\vdash n$ and every $w\\in S_n$, $q^{\\ell(w)/2}\\,\\phi^\\lambda_q(C'_w)$ is a polynomial in $q$ with nonnegative integer coefficients that is symmetric about $q^{\\ell(w)/2}$ and unimodal.",
 "source": "Haiman (1993), Conjecture 2.1, and McNulty, arXiv:2610.41555v2, Conjecture 1.1",
 "checked": true
+},
+"partial": {
+"open": [
+[
+"Shapes that are not hooks, from 11 cards on. That is 45 of the 56 shapes for 11 cards.",
+""
+],
+[
+"One proof that covers every shape at every size.",
+""
+]
+],
+"solved": [
+[
+"Every shape and every shuffle of up to 10 cards.",
+"McNulty, 2026 preprint, by computer"
+],
+[
+"Every hook shape, for any number of cards.",
+"McNulty, December 2026 preprint"
+]
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/stanley-19-problem.mp4",
 "poster": "problems/videos/stanley-19-problem.jpg"
+},
+"partial": {
+"src": "problems/videos/stanley-19-partial.mp4",
+"poster": "problems/videos/stanley-19-partial.jpg",
+"captions": [
+[
+0,
+"Pick a shape and a shuffle. A long calculation gives a row of whole numbers, drawn here as bars."
+],
+[
+9,
+"Haiman predicted three things about the bars. Here are three examples where they hold."
+],
+[
+16,
+"How far can a computer check? The list explodes: with 10 cards there are over 152 million cases."
+],
+[
+24,
+"Keith McNulty found shortcuts that made it possible. Every case up to 10 cards agrees with the prediction."
+],
+[
+30,
+"A computer cannot check every size. For hooks, McNulty’s second preprint gives a proof for all of them."
+],
+[
+42,
+"Solved, in two preprints that are not yet refereed: everything up to 10 cards, and hooks of every size."
+],
+[
+51,
+"Still open: shapes that are not hooks, as soon as there are 11 cards or more."
+]
+]
 }
 },
 "cite": {
@@ -6640,12 +7044,68 @@ window.PROBLEMS = [
 "source": "Sam Hopkins, comment of 16 December 2026 on MathOverflow question 420865",
 "checked": true,
 "caveat": "The precise formulation with $M_-$ and $M_0$ is this site’s; Hopkins wrote: “asymptotically, what is the maximum fraction of a row of the character table that can be negative? … Similarly, we could ask about the zero fraction in place of positive/negative.”"
+},
+"partial": {
+"open": [
+[
+"The true limit for negatives. It is at least 56% and nobody has a cap below 100%.",
+""
+],
+[
+"Can block rows reach 63.2%? That is Other-04.",
+""
+]
+],
+"solved": [
+[
+"Zeros: some row is almost all zeros. Its share goes to 100% as the tables grow.",
+"From known results on cores"
+],
+[
+"Negatives: some row is about 56% negative in every large table.",
+"Watts, 2026 preprint, checked in Lean"
+]
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/other-03-problem.mp4",
 "poster": "problems/videos/other-03-problem.jpg"
+},
+"partial": {
+"src": "problems/videos/other-03-partial.mp4",
+"poster": "problems/videos/other-03-partial.jpg",
+"captions": [
+[
+0,
+"Every shape gives a row in a table of whole numbers. Put a number in each box and look for multiples of 4."
+],
+[
+9.5,
+"If there are none, a known rule gives zero in every column whose loops include a multiple of 4."
+],
+[
+20,
+"In big tables, almost every column has such a loop, and every size has such a shape. So a row can be nearly all zeros."
+],
+[
+31,
+"Negatives are harder. Simon Watts found rows that are about 56% negative, however large the table gets."
+],
+[
+36.5,
+"Could a row be 70% negative, or 99%? Nobody knows."
+],
+[
+42,
+"Solved: the zeros. The best share goes to 100%. For negatives, 56% is certain in large tables."
+],
+[
+51,
+"Still open: how far above 56% the negatives can go."
+]
+]
 }
 },
 "cite": {
@@ -6742,12 +7202,68 @@ window.PROBLEMS = [
 "source": "Simon Watts, A disproof of OPAC-038 by blocks of equal parts, Zenodo preprint (15 December 2026), Proposition 2 with equations (1)–(3), Section 2 and Lemma 3",
 "checked": true,
 "caveat": "The paper states this as Proposition 2 and gives a written argument for it; this site lists it as a conjecture because the paper says the improvement to 1 − 1/e depends on it and that it remains open in the full parameter range. The construction of the rows is summarised here; the exact rounding rules are in Section 2 of the paper. Preprint, not peer reviewed."
+},
+"partial": {
+"open": [
+[
+"The comparison itself, for these block rows, at every dial setting between 0 and 1.",
+""
+],
+[
+"So nobody yet knows whether 63.2% is reached.",
+""
+]
+],
+"solved": [
+[
+"Rows that are about 56.0% negative, from a closely related family at one dial setting.",
+"Watts, 2026 preprint, checked in Lean"
+],
+[
+"If the comparison holds as the dial nears 1, then 63.2% follows.",
+"Also checked in Lean"
+]
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/other-04-problem.mp4",
 "poster": "problems/videos/other-04-problem.jpg"
+},
+"partial": {
+"src": "problems/videos/other-04-partial.mp4",
+"poster": "problems/videos/other-04-partial.jpg",
+"captions": [
+[
+0,
+"Simon Watts builds rows with a dial, γ. Turn it up and more of the row should become negative."
+],
+[
+8.5,
+"For a closely related family, the dial setting 0.82 is proved. Those rows are about 56% negative."
+],
+[
+15,
+"Turn the dial towards 1, and the share should climb to 1 − 1/e, which is about 63.2%."
+],
+[
+24,
+"The argument is a chain. Lean has checked that the rows exist, that typical columns behave, and what follows at the end."
+],
+[
+29.5,
+"One link is missing. It compares two large numbers, A and B, that together decide the sign of each entry."
+],
+[
+42,
+"Solved: 56% with related rows, and a checked proof that the missing link would give 63.2%."
+],
+[
+51,
+"Still open: the missing link itself. Without it, 63.2% is only a prediction."
+]
+]
 }
 },
 "cite": {
@@ -7287,6 +7803,28 @@ window.PROBLEMS = [
 "Tang and Zhao’s 2026 preprint also estimates how many such near-transversals exist for large $n$."
 ],
 "caveat": "This entry focuses on two linked questions within the wider family of problems about Latin squares."
+},
+"partial": {
+"open": [
+[
+"Ryser, 1967: in every square of odd size, can you choose a cell in every row?",
+""
+],
+[
+"The sizes that are not “large enough”. The proof does not name a starting size.",
+""
+]
+],
+"solved": [
+[
+"Every large enough Latin square lets you choose all but one row, with no repeats.",
+"Montgomery, 2023 preprint"
+],
+[
+"For even sizes, one missing cell cannot always be avoided.",
+"Known since Euler"
+]
+]
 }
 },
 "videos": {
@@ -7329,6 +7867,40 @@ window.PROBLEMS = [
 [
 52,
 "Can we always get all but one, and all of them when the size is odd?"
+]
+]
+},
+"partial": {
+"src": "problems/videos/other-07-partial.mp4",
+"poster": "problems/videos/other-07-partial.jpg",
+"captions": [
+[
+0,
+"Choose cells with no row, column or number repeated. In this 7 by 7 square you can use all seven rows."
+],
+[
+9,
+"In this 6 by 6 square, five is the best possible. Even sizes can always have this trouble."
+],
+[
+17,
+"So can we always choose all but one? For decades, proofs left more and more cells out as squares grew."
+],
+[
+24,
+"In 2023 Richard Montgomery got it down to one missing cell, for every square above some size."
+],
+[
+30,
+"For large even squares that is the best possible. For odd squares, people expect a perfect choice."
+],
+[
+42,
+"Solved: all but one cell, in every large square, whether its size is odd or even."
+],
+[
+51,
+"Still open: the last cell for odd sizes, and squares below the unnamed size."
 ]
 ]
 }
@@ -7474,6 +8046,28 @@ window.PROBLEMS = [
 "In the equivalent integer-speed problem, fix one runner at the origin and let $m=k-1$ others move. Dumitru and Nacu, and separately Peng, report that sufficiently large $m$ works when the $m$ distinct positive integer speeds are at most $(2+\\varepsilon)m$ for some absolute $\\varepsilon\\gt0$."
 ],
 "caveat": "The linked Lean record concerns the bounded-speed result only. Arbitrary starting positions give a different problem."
+},
+"partial": {
+"open": [
+[
+"Any number of runners at any speeds.",
+""
+],
+[
+"The new reports for 16 and 17 runners need checking. 18 is open.",
+""
+]
+],
+"solved": [
+[
+"Up to 15 runners. The last two cases are in a 2026 preprint.",
+"Many authors, latest Allikvere"
+],
+[
+"Any large number of runners, if the speeds are whole numbers up to a little over twice that number.",
+"December 2026 preprints"
+]
+]
 }
 },
 "videos": {
@@ -7516,6 +8110,40 @@ window.PROBLEMS = [
 [
 52,
 "For k runners with distinct constant speeds, will each get a gap of at least 1/k of a lap?"
+]
+]
+},
+"partial": {
+"src": "problems/videos/other-08-partial.mp4",
+"poster": "problems/videos/other-08-partial.jpg",
+"captions": [
+[
+0,
+"Five runners start together at different steady speeds. Will each one get a fifth of a lap to herself at some time?"
+],
+[
+8.5,
+"Here the white runner does. But we need this for every choice of speeds."
+],
+[
+14,
+"Proofs for small groups set a trap. A counterexample would need speeds whose product is not too big."
+],
+[
+20.5,
+"A computer then shows that many primes divide that product. With enough primes, it becomes too big after all."
+],
+[
+28,
+"Case by case, this now reaches 15 runners. Each extra runner makes the computer search much longer."
+],
+[
+42,
+"Solved: small groups, and very large groups when the speeds stay in a narrow range."
+],
+[
+51,
+"Still open: the conjecture for every group, whatever their speeds."
 ]
 ]
 }
@@ -7637,6 +8265,28 @@ window.PROBLEMS = [
 "source": "Ashlock and Tillotson (1993), as presented in Engen and Vatter, Containing All Permutations, §2",
 "checked": true,
 "caveat": "The Almanac records an external kernel check of Halfar’s six-symbol lower bound. Its seven-symbol lower bound uses native computation in Lean. Neither result establishes a general formula."
+},
+"partial": {
+"open": [
+[
+"The exact length for seven symbols.",
+""
+],
+[
+"The shortest length for eight or more, and a rule that gives it for any number.",
+""
+]
+],
+"solved": [
+[
+"The shortest lengths for one to six symbols: 1, 3, 9, 33, 153 and 872.",
+"872: Houston and Halfar"
+],
+[
+"For seven symbols, the answer lies between 5,900 and 5,905.",
+"Superpermutation Almanac, December 2026"
+]
+]
 }
 },
 "videos": {
@@ -7679,6 +8329,44 @@ window.PROBLEMS = [
 [
 52,
 "For seven symbols, six lengths remain possible. Which is the shortest that works?"
+]
+]
+},
+"partial": {
+"src": "problems/videos/other-09-partial.mp4",
+"poster": "problems/videos/other-09-partial.jpg",
+"captions": [
+[
+0,
+"A superpermutation contains every order of its symbols. This recipe turns the word for two into a word for three."
+],
+[
+9.5,
+"Slide the two parts together until they overlap. The result is as short as possible, with nine symbols."
+],
+[
+14.5,
+"The recipe is perfect up to five symbols. People guessed that it always would be."
+],
+[
+20,
+"Then in 2014 Robin Houston found a word for six symbols that is one shorter: 872 instead of 873."
+],
+[
+26,
+"Now we also know that 872 cannot be beaten. Six symbols are finished."
+],
+[
+32,
+"For seven symbols, only six lengths are left. The best word so far has 5,905 symbols."
+],
+[
+42,
+"Solved: every size up to six symbols, and seven is down to six possible lengths."
+],
+[
+51,
+"Still open: seven symbols exactly, and any general rule for larger sizes."
 ]
 ]
 }
@@ -7794,6 +8482,28 @@ window.PROBLEMS = [
 "source": "Lucas (1891), p. 120, Lunnon (1971) and Legendre, Foldings and Meanders, §§2 and 7",
 "checked": true,
 "caveat": "These are labelled stacks. Identifying reflected stacks, using blank stamps or prescribing the direction of each crease changes the counting problem."
+},
+"partial": {
+"open": [
+[
+"The exact value of that growth rate, and whether the step-by-step ratios settle down to it.",
+""
+],
+[
+"A formula for strips or for maps of any size.",
+""
+]
+],
+"solved": [
+[
+"Exact counts for many strips and small maps, by clever search.",
+"Lunnon 1971, and later tables"
+],
+[
+"Strip counts have one steady long-term growth rate, somewhere between 2.9 and 4 per stamp.",
+"Explained by Legendre, 2013"
+]
+]
 }
 },
 "videos": {
@@ -7836,6 +8546,40 @@ window.PROBLEMS = [
 [
 52,
 "The counts grow quickly. Can we predict them for any strip or rectangular map?"
+]
+]
+},
+"partial": {
+"src": "problems/videos/other-10-partial.mp4",
+"poster": "problems/videos/other-10-partial.jpg",
+"captions": [
+[
+0,
+"Fold a strip of numbered stamps into one stack. For 12 stamps there are 146,376 different stacks."
+],
+[
+9.5,
+"These counts come from careful searching. Each new stamp takes far more work."
+],
+[
+15,
+"Divide each count by the one before it. The answers wobble up and down, near 3."
+],
+[
+23,
+"In the long run there is a steady growth rate per stamp. That is proved. Its exact value is not known."
+],
+[
+31,
+"Maps fold in two directions, which is harder still. The 4 by 4 map already has 300,608 stacks."
+],
+[
+42,
+"Solved: many exact counts, and the fact that strips have a growth rate."
+],
+[
+51,
+"Still open: the exact rate, whether the wobble dies out, and any formula for the counts."
 ]
 ]
 }
@@ -7952,6 +8696,28 @@ window.PROBLEMS = [
 "source": "Dudeney, puzzle 317, and Prellberg, Constraint Satisfaction Programming for the No-three-in-line Problem, §1",
 "checked": true,
 "caveat": "The grid has $n$ points along each side. Counting the corners of $n\\times n$ unit squares instead would give $n+1$ points per side."
+},
+"partial": {
+"open": [
+[
+"Does every grid allow two points in each row? 75, 77 and 79 are the first gaps.",
+""
+],
+[
+"If it fails at some size, how many points fit in large grids?",
+""
+]
+],
+"solved": [
+[
+"Twice the side length works for every grid from 2 to 74, and for 76, 78 and 80.",
+"Flammenkamp’s database, December 2026"
+],
+[
+"In very large grids you can place about 1.505 points for each row.",
+"Prellberg, December 2026 preprint"
+]
+]
 }
 },
 "videos": {
@@ -7994,6 +8760,40 @@ window.PROBLEMS = [
 [
 52,
 "For an n by n grid with n at least 2, can we always fit twice the side length?"
+]
+]
+},
+"partial": {
+"src": "problems/videos/other-11-partial.mp4",
+"poster": "problems/videos/other-11-partial.jpg",
+"captions": [
+[
+0,
+"Place points on a grid with no three in a straight line. Two per row is the limit. Here a 10 by 10 grid reaches it."
+],
+[
+8.5,
+"There are 190 pairs of points. No line through a pair hits a third point."
+],
+[
+16,
+"Computers have found such patterns for many sizes. Each green number is a solved grid."
+],
+[
+28,
+"What about huge grids? A computer-assisted preprint shows that about one and a half points per row always fit."
+],
+[
+33.5,
+"Two per row is the ceiling. The truth for large grids lies somewhere in the gold part."
+],
+[
+42,
+"Solved: every grid up to 74, a few beyond that, and a guaranteed amount for very large grids."
+],
+[
+51,
+"Still open: whether two per row works for every size. The first size without a known answer is 75."
 ]
 ]
 }
@@ -8552,6 +9352,28 @@ window.PROBLEMS = [
 ],
 "source": "Frankl’s conjecture as recorded by Bruhn and Schaudt, pp. 1–2",
 "checked": true
+},
+"partial": {
+"open": [
+[
+"The full half for every family. About ten points of percentage are missing.",
+""
+],
+[
+"The first method cannot pass 38.2% alone, so new ideas are needed.",
+""
+]
+],
+"solved": [
+[
+"Some element is always in at least 38.2% of the sets. Newer preprints reach just over 40.4%.",
+"Alweiss, Huang and Sellke 2024; Shao and Zhou"
+],
+[
+"The full 50% for families with at most 78 sets.",
+"December 2026 preprint, checked in Lean"
+]
+]
 }
 },
 "videos": {
@@ -8594,6 +9416,44 @@ window.PROBLEMS = [
 [
 52,
 "In every finite union-closed family containing a nonempty set, must some element reach half?"
+]
+]
+},
+"partial": {
+"src": "problems/videos/other-14-partial.mp4",
+"poster": "problems/videos/other-14-partial.jpg",
+"captions": [
+[
+0,
+"In this family, joining two sets always gives a set that is already there."
+],
+[
+9.5,
+"Count how often each letter appears. Frankl’s conjecture: some letter is always in at least half the sets."
+],
+[
+16,
+"For over forty years nobody could prove even 1% for all families. Then in 2022 Justin Gilmer did, by counting information."
+],
+[
+22.5,
+"Within weeks his idea was pushed to 38.2%. That proof is published and refereed."
+],
+[
+28.5,
+"In 2026, newer preprints passed 40% with the help of computers."
+],
+[
+35.5,
+"The last stretch to 50% is still missing."
+],
+[
+42,
+"Solved: a fixed share for every family, and the full half for small families."
+],
+[
+51,
+"Still open: the full half for every family, which is what Frankl asked for."
 ]
 ]
 }

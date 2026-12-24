@@ -12,6 +12,7 @@ Other problems · Diophantine approximation
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-08.html) · [Film](https://simonrj.github.io/problems/videos/other-08-problem.mp4) |
 | Original question | [doi:10.1006/jctb.1997.1770](https://doi.org/10.1006/jctb.1997.1770) |
 | External files | [github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20](https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20) |
+| Partial solution film | [What is solved and what is still open](https://simonrj.github.io/problems/videos/other-08-partial.mp4) |
 | Research source | [Fourteen and fifteen lonely runners](https://arxiv.org/abs/2609.02604v2) |
 | Explained paper | [The prime sieve on a circular track](https://simonrj.github.io/read/other-08.html) |
 

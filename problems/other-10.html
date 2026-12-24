@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
-<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/workspace.css?v=5b0b4d36e694">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=5f337aefc18d">
 <link rel="stylesheet" href="/assets/library.css?v=660fce454c66">
@@ -26,9 +26,9 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=b8fb65c2928a" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=22ebc11c90e9" defer></script>
-<script src="/assets/welcome.js?v=c10e091fdc2b" defer></script>
-<script src="/assets/workspace.js?v=7b1b431a4c87" defer></script>
+<script src="/assets/problems.js?v=77020ebcb1cb" defer></script>
+<script src="/assets/welcome.js?v=6017eb355e94" defer></script>
+<script src="/assets/workspace.js?v=fe8235dbaec7" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -53,6 +53,9 @@
 <p>For $n=1,2,3,4,5,6$ the strip counts are $1,2,6,16,50,144$. The first square map counts $F(n,n)$ are $1,8,1368,300608$.</p>
 <p>Legendre, §7, explains why the $n$th-root limit exists. This alone does not imply convergence of the successive ratios.</p>
 <p>These are labelled stacks. Identifying reflected stacks, using blank stamps or prescribing the direction of each crease changes the counting problem.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Exact counts for many strips and small maps, by clever search. (Lunnon 1971, and later tables)</li><li>Strip counts have one steady long-term growth rate, somewhere between 2.9 and 4 per stamp. (Explained by Legendre, 2013)</li></ul>
+<h3>Still open</h3><ul><li>The exact value of that growth rate, and whether the step-by-step ratios settle down to it.</li><li>A formula for strips or for maps of any size.</li></ul>
 <h2>References and resources</h2>
 <p><a href="https://fr.wikisource.org/wiki/Page:Lucas_-_Th%C3%A9orie_des_nombres,_1891.pdf/154">É. Lucas, Théorie des nombres, vol. I, Gauthier-Villars, Paris (1891), p. 120. Problem suggested by É. Lemoine.</a></p>
 <p><a href="/lean/#other-10">Counting short strips</a> · Leaps in Bounds uses noncrossing permutations to prove upper bounds for strips of four to seven stamps.</p>
@@ -64,7 +67,9 @@
 <p><a href="/read/other-10.html">Folding stamps, crossing rivers</a> · How stamp strips, winding rivers and old mazes count the same things · Our own full explanation with 8 pictures and activities</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-10-problem.mp4">Problem video</a></p>
-<details><summary>Read the captions</summary><p>0:00 · Imagine a strip of four stamps. Give each one a number so you can tell them apart.</p><p>0:06 · Fold along the joins until the stamps sit in a single stack.</p><p>0:13 · Look from the side. The first fold goes right, the next goes left, then right again.</p><p>0:19 · What if the middle two stamps swap places? The same neighbours must still be joined.</p><p>0:25 · Now two folds cross on the right. The paper would have to pass through itself.</p><p>0:31 · Of the 24 possible orders, just 16 work. Count each stack once, from top to bottom.</p><p>0:39 · Arrange the same four stamps in a square. Now they join in two directions.</p><p>0:45 · You can start at any corner and go either way round. That gives eight stacks.</p><p>0:52 · The counts grow quickly. Can we predict them for any strip or rectangular map?</p></details><div class="paper-more"><strong>From the same collection</strong><a href="/problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="/problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="/problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+<details><summary>Read the captions</summary><p>0:00 · Imagine a strip of four stamps. Give each one a number so you can tell them apart.</p><p>0:06 · Fold along the joins until the stamps sit in a single stack.</p><p>0:13 · Look from the side. The first fold goes right, the next goes left, then right again.</p><p>0:19 · What if the middle two stamps swap places? The same neighbours must still be joined.</p><p>0:25 · Now two folds cross on the right. The paper would have to pass through itself.</p><p>0:31 · Of the 24 possible orders, just 16 work. Count each stack once, from top to bottom.</p><p>0:39 · Arrange the same four stamps in a square. Now they join in two directions.</p><p>0:45 · You can start at any corner and go either way round. That gives eight stacks.</p><p>0:52 · The counts grow quickly. Can we predict them for any strip or rectangular map?</p></details>
+<p><a href="/problems/videos/other-10-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Fold a strip of numbered stamps into one stack. For 12 stamps there are 146,376 different stacks.</p><p>0:09 · These counts come from careful searching. Each new stamp takes far more work.</p><p>0:15 · Divide each count by the one before it. The answers wobble up and down, near 3.</p><p>0:23 · In the long run there is a steady growth rate per stamp. That is proved. Its exact value is not known.</p><p>0:31 · Maps fold in two directions, which is harder still. The 4 by 4 map already has 300,608 stacks.</p><p>0:42 · Solved: many exact counts, and the fact that strips have a growth rate.</p><p>0:51 · Still open: the exact rate, whether the wobble dies out, and any formula for the counts.</p></details><div class="paper-more"><strong>From the same collection</strong><a href="/problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="/problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="/problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
 </article></main>
 </div>
 </body></html>

@@ -19,7 +19,7 @@ Other problems · Partially ordered sets
 
 Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best possible guarantee.
 
-Lean sources and finite certificates for the second proposed proof. Independent review is pending.
+The NOTT project proves the balanced-pair conclusion assuming Kahn and Saks’s rank-difference log-concavity theorem. The finite certificate uses native_decide. This is a separate development from Aguilera’s proof.
 
 Sources: [doi:10.1007/BF01111312](https://doi.org/10.1007/BF01111312) · [hexagonmath.org](https://hexagonmath.org/2612.02085v2) · [arXiv 2612.27594](https://arxiv.org/abs/2612.27594v1) · [arXiv 2609.30888](https://arxiv.org/abs/2609.30888v2) · [doi:10.5281/zenodo.25307968](https://doi.org/10.5281/zenodo.25307968)
 

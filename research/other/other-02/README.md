@@ -2,7 +2,7 @@
 
 # Other-02 · How many Miura-ori patterns allow exactly 8 flips?
 
-*How many Miura-ori patterns allow exactly 8 flips?* · Other problems · Origami & flip graphs
+Other problems · Origami & flip graphs
 
 | | |
 | --- | --- |
@@ -10,14 +10,14 @@
 | Year posed (earliest) | 2026-07 |
 | Year solved/disproved | 2026-08 (preprint) |
 | Lean 4 in this project | Published conditional Lean formalisation |
-| Introduction | [Problem page](https://simonrj.github.io/#other-02) · [Film](https://simonrj.github.io/problems/videos/other-02-problem.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/problems/other-02.html) · [Film](https://simonrj.github.io/problems/videos/other-02-problem.mp4) |
 | Original question | [arXiv 2607.05567](https://arxiv.org/abs/2607.05567) |
 | Preprint | [doi:10.5281/zenodo.22073084](https://doi.org/10.5281/zenodo.22073084) |
 | Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/other-02](https://github.com/SimonRJ/lean-proofs/tree/main/other-02) |
 
 ## Status
 
-Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. A Lean 4 check in this project verifies the paper’s argument, taking Gupta’s results and two computed tables as stated hypotheses. The solution is currently preprint/manuscript only, not journal-published.
+Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. A Lean 4 check in this project verifies the paper’s argument, taking Gupta’s results and two computed tables as stated hypotheses.
 
 Sources: [doi:10.5281/zenodo.22073084](https://doi.org/10.5281/zenodo.22073084) · [arXiv 2607.05567](https://arxiv.org/abs/2607.05567)
 

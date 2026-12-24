@@ -255,6 +255,16 @@ def captions():
             if stem in data or not times or times[0]!=0 or times!=sorted(set(times)) or times[-1]>=60:
                 raise ValueError('Invalid cue list: '+stem)
             data[stem]=[[t, s.replace('\n',' ')] for t,s in cues]
+    # The partly solved films, with their closing boards as text for the problem pages.
+    partial = importlib.import_module('partial')
+    boards = {}
+    for key, (_, cues, draw) in partial.scripts().items():
+        data[key+'-partial'] = [[t, s.replace('\n',' ')] for t,s in cues]
+        module = importlib.import_module(draw.__module__)
+        keep, module.board = module.board, lambda t, done, todo: boards.__setitem__(key, {'solved':done, 'open':todo})
+        draw(43); module.board = keep
+    (OUT.parent/'partial-results.json').write_text(
+        json.dumps(boards,ensure_ascii=False,sort_keys=True,indent=1)+'\n',encoding='utf-8')
     (OUT.parent/'film-captions.json').write_text(
         json.dumps(data,ensure_ascii=False,sort_keys=True,indent=1)+'\n',encoding='utf-8')
 def preview(n):

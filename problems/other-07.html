@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
-<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/workspace.css?v=5b0b4d36e694">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=5f337aefc18d">
 <link rel="stylesheet" href="/assets/library.css?v=660fce454c66">
@@ -26,9 +26,9 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=b8fb65c2928a" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=22ebc11c90e9" defer></script>
-<script src="/assets/welcome.js?v=c10e091fdc2b" defer></script>
-<script src="/assets/workspace.js?v=7b1b431a4c87" defer></script>
+<script src="/assets/problems.js?v=77020ebcb1cb" defer></script>
+<script src="/assets/welcome.js?v=6017eb355e94" defer></script>
+<script src="/assets/workspace.js?v=fe8235dbaec7" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -54,6 +54,9 @@
 <p>Montgomery proves that every sufficiently large Latin square has a partial transversal of size $n-1$. This covers both parities. The result leaves the extra cell required by Ryser’s question unresolved.</p>
 <p>Tang and Zhao’s 2026 preprint also estimates how many such near-transversals exist for large $n$.</p>
 <p>This entry focuses on two linked questions within the wider family of problems about Latin squares.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Every large enough Latin square lets you choose all but one row, with no repeats. (Montgomery, 2023 preprint)</li><li>For even sizes, one missing cell cannot always be avoided. (Known since Euler)</li></ul>
+<h3>Still open</h3><ul><li>Ryser, 1967: in every square of odd size, can you choose a cell in every row?</li><li>The sizes that are not “large enough”. The proof does not name a starting size.</li></ul>
 <h2>References and resources</h2>
 <p><a href="https://arxiv.org/html/1801.02893v1">H. J. Ryser, Neuere Probleme in der Kombinatorik, Vorträge über Kombinatorik, Oberwolfach (1967), 69–91. English translation in D. Best and I. M. Wanless, What did Ryser Conjecture?, arXiv:1801.02893 (2018).</a></p>
 <p><a href="/lean/#other-07">Cyclic Latin squares</a> · Formal Conjectures proves the even cyclic case has no transversal. The two general conjectures appear as statements with proof gaps.</p>
@@ -65,7 +68,9 @@
 <p><a href="/read/other-07.html">One short of perfect</a> · Why every large Latin square has an almost perfect choice of cells · Our own full explanation with 12 pictures and activities</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-07-problem.mp4">Problem video</a></p>
-<details><summary>Read the captions</summary><p>0:00 · Write 1, 2 and 3 in a square so that each number appears once in every row.</p><p>0:07 · Each column must contain all three numbers too. That makes this a Latin square.</p><p>0:12 · Pick one cell in each row and column. These three all show the same number.</p><p>0:19 · Try the other diagonal. Every number appears exactly once. This is a full transversal.</p><p>0:26 · Ryser asked whether every Latin square of odd size has a full transversal.</p><p>0:32 · Even sizes can fail. In this two-by-two square, both ways to choose two cells repeat a number.</p><p>0:39 · What if we allow one fewer cell? Here we can choose three cells out of four rows.</p><p>0:46 · One row, one column and one symbol go unused. Brualdi asked whether this always works.</p><p>0:52 · Can we always get all but one, and all of them when the size is odd?</p></details><div class="paper-more"><strong>From the same collection</strong><a href="/problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="/problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="/problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+<details><summary>Read the captions</summary><p>0:00 · Write 1, 2 and 3 in a square so that each number appears once in every row.</p><p>0:07 · Each column must contain all three numbers too. That makes this a Latin square.</p><p>0:12 · Pick one cell in each row and column. These three all show the same number.</p><p>0:19 · Try the other diagonal. Every number appears exactly once. This is a full transversal.</p><p>0:26 · Ryser asked whether every Latin square of odd size has a full transversal.</p><p>0:32 · Even sizes can fail. In this two-by-two square, both ways to choose two cells repeat a number.</p><p>0:39 · What if we allow one fewer cell? Here we can choose three cells out of four rows.</p><p>0:46 · One row, one column and one symbol go unused. Brualdi asked whether this always works.</p><p>0:52 · Can we always get all but one, and all of them when the size is odd?</p></details>
+<p><a href="/problems/videos/other-07-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Choose cells with no row, column or number repeated. In this 7 by 7 square you can use all seven rows.</p><p>0:09 · In this 6 by 6 square, five is the best possible. Even sizes can always have this trouble.</p><p>0:17 · So can we always choose all but one? For decades, proofs left more and more cells out as squares grew.</p><p>0:24 · In 2023 Richard Montgomery got it down to one missing cell, for every square above some size.</p><p>0:30 · For large even squares that is the best possible. For odd squares, people expect a perfect choice.</p><p>0:42 · Solved: all but one cell, in every large square, whether its size is odd or even.</p><p>0:51 · Still open: the last cell for odd sizes, and squares below the unnamed size.</p></details><div class="paper-more"><strong>From the same collection</strong><a href="/problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="/problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="/problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
 </article></main>
 </div>
 </body></html>

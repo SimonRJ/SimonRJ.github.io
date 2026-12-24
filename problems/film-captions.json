@@ -65,6 +65,194 @@
    "Still open: one slide that works for every partition, and the exact cost when the test says no."
   ]
  ],
+ "opac-017-partial": [
+  [
+   0,
+   "OPAC-017 asks where to put marks on a family of shuffles, so that the whole family can turn like a wheel."
+  ],
+  [
+   8,
+   "Step one is done. We know exactly which families can turn. With four cards, three of the five families work."
+  ],
+  [
+   15.5,
+   "Step two: say where the marks go. Take shuffles made of swaps. Join the spots that swap and leave the others free."
+  ],
+  [
+   22.5,
+   "Adin and Roichman’s three rules place the marks. Turn the picture one step and every mark moves one step too."
+  ],
+  [
+   30.5,
+   "These are the six ways to swap two of four cards. Their marks match the real drops, if you count each pattern."
+  ],
+  [
+   37,
+   "The paper gives a matching between pictures and shuffles, so the recipe works for the shuffles themselves."
+  ],
+  [
+   42,
+   "Solved: which families can turn, and a clear recipe for swaps when at least one card stays put."
+  ],
+  [
+   51,
+   "Still open: a clear recipe for all the other families that can turn. Loops of three or more are where it gets hard."
+  ]
+ ],
+ "opac-020-partial": [
+  [
+   0,
+   "Shuffle x, y and z. The six products of two letters shuffle too, in two separate rings of three."
+  ],
+  [
+   12.5,
+   "Each ring splits again: its sum never changes, and its two differences mix. Two kinds of piece, twice each."
+  ],
+  [
+   20,
+   "OPAC-020 asks for things to list, so that the length of the list is the number of pieces of each kind."
+  ],
+  [
+   27,
+   "For this family a list is known: fill boxes with numbers by set rules. Two pictures for one kind, two for the other."
+  ],
+  [
+   33,
+   "Big families are labelled by shapes made of boxes. The rules we have cover two sorts of shape."
+  ],
+  [
+   42,
+   "Solved: hook shapes, and every shape with at most three columns. In both, the answer is a count with nothing to subtract."
+  ],
+  [
+   51,
+   "Still open: the wider shapes that are not hooks, and one rule that works for all of them."
+  ]
+ ],
+ "opac-031-partial": [
+  [
+   0,
+   "Two kinds of letters. Ordinary ones swap freely. The others change sign whenever they swap."
+  ],
+  [
+   8,
+   "Call an expression zero if shuffling the labels never changes it. With two of each letter, three pieces are left."
+  ],
+  [
+   14,
+   "Three is also the number of ways two runners can finish, if ties are allowed. Is that luck?"
+  ],
+  [
+   21,
+   "No. Three runners can finish in 13 ways, and 13 pieces are left when there are three of each letter."
+  ],
+  [
+   28,
+   "Rhoades and Wilson proved this for any number of letters. They even count the pieces of each degree."
+  ],
+  [
+   35,
+   "Here is the count for three: pieces sorted by how many x’s and how many θ’s they use."
+  ],
+  [
+   42,
+   "Solved: one set of ordinary letters with one that changes sign. We know the pieces, and how shuffles move them."
+  ],
+  [
+   51,
+   "Still open: what happens with more sets of letters, and with other kinds of symmetry in general."
+  ]
+ ],
+ "opac-033-partial": [
+  [
+   0,
+   "A network of one-way arrows. We may test an arrow if no endless trip runs through it, like C to D here."
+  ],
+  [
+   13,
+   "Banff test: delete each end of the arrow in turn. Both smaller networks have to pass as well."
+  ],
+  [
+   19.5,
+   "Louise test: the network without both ends must pass too. So everything that passes Louise passes Banff."
+  ],
+  [
+   28,
+   "Networks can also be rewired by set rules, so there may be endlessly many arrows to try. That makes the tests hard to use."
+  ],
+  [
+   33,
+   "Ervin and Jackson cut the list down. Only arrows at a source or a sink matter, in both tests."
+  ],
+  [
+   42,
+   "Solved: a much simpler version of both tests. It also settled two neighbouring problems."
+  ],
+  [
+   51,
+   "Still open: the main question. Can a network pass Banff and fail Louise?"
+  ]
+ ],
+ "other-03-partial": [
+  [
+   0,
+   "Every shape gives a row in a table of whole numbers. Put a number in each box and look for multiples of 4."
+  ],
+  [
+   9.5,
+   "If there are none, a known rule gives zero in every column whose loops include a multiple of 4."
+  ],
+  [
+   20,
+   "In big tables, almost every column has such a loop, and every size has such a shape. So a row can be nearly all zeros."
+  ],
+  [
+   31,
+   "Negatives are harder. Simon Watts found rows that are about 56% negative, however large the table gets."
+  ],
+  [
+   36.5,
+   "Could a row be 70% negative, or 99%? Nobody knows."
+  ],
+  [
+   42,
+   "Solved: the zeros. The best share goes to 100%. For negatives, 56% is certain in large tables."
+  ],
+  [
+   51,
+   "Still open: how far above 56% the negatives can go."
+  ]
+ ],
+ "other-04-partial": [
+  [
+   0,
+   "Simon Watts builds rows with a dial, γ. Turn it up and more of the row should become negative."
+  ],
+  [
+   8.5,
+   "For a closely related family, the dial setting 0.82 is proved. Those rows are about 56% negative."
+  ],
+  [
+   15,
+   "Turn the dial towards 1, and the share should climb to 1 − 1/e, which is about 63.2%."
+  ],
+  [
+   24,
+   "The argument is a chain. Lean has checked that the rows exist, that typical columns behave, and what follows at the end."
+  ],
+  [
+   29.5,
+   "One link is missing. It compares two large numbers, A and B, that together decide the sign of each entry."
+  ],
+  [
+   42,
+   "Solved: 56% with related rows, and a checked proof that the missing link would give 63.2%."
+  ],
+  [
+   51,
+   "Still open: the missing link itself. Without it, 63.2% is only a prediction."
+  ]
+ ],
  "other-05-problem": [
   [
    0,
@@ -179,6 +367,36 @@
    "So the equal split wins for every size. A separate Lean proof reaches the same result."
   ]
  ],
+ "other-07-partial": [
+  [
+   0,
+   "Choose cells with no row, column or number repeated. In this 7 by 7 square you can use all seven rows."
+  ],
+  [
+   9,
+   "In this 6 by 6 square, five is the best possible. Even sizes can always have this trouble."
+  ],
+  [
+   17,
+   "So can we always choose all but one? For decades, proofs left more and more cells out as squares grew."
+  ],
+  [
+   24,
+   "In 2023 Richard Montgomery got it down to one missing cell, for every square above some size."
+  ],
+  [
+   30,
+   "For large even squares that is the best possible. For odd squares, people expect a perfect choice."
+  ],
+  [
+   42,
+   "Solved: all but one cell, in every large square, whether its size is odd or even."
+  ],
+  [
+   51,
+   "Still open: the last cell for odd sizes, and squares below the unnamed size."
+  ]
+ ],
  "other-07-problem": [
   [
    0,
@@ -215,6 +433,36 @@
   [
    52,
    "Can we always get all but one, and all of them when the size is odd?"
+  ]
+ ],
+ "other-08-partial": [
+  [
+   0,
+   "Five runners start together at different steady speeds. Will each one get a fifth of a lap to herself at some time?"
+  ],
+  [
+   8.5,
+   "Here the white runner does. But we need this for every choice of speeds."
+  ],
+  [
+   14,
+   "Proofs for small groups set a trap. A counterexample would need speeds whose product is not too big."
+  ],
+  [
+   20.5,
+   "A computer then shows that many primes divide that product. With enough primes, it becomes too big after all."
+  ],
+  [
+   28,
+   "Case by case, this now reaches 15 runners. Each extra runner makes the computer search much longer."
+  ],
+  [
+   42,
+   "Solved: small groups, and very large groups when the speeds stay in a narrow range."
+  ],
+  [
+   51,
+   "Still open: the conjecture for every group, whatever their speeds."
   ]
  ],
  "other-08-problem": [
@@ -255,6 +503,40 @@
    "For k runners with distinct constant speeds, will each get a gap of at least 1/k of a lap?"
   ]
  ],
+ "other-09-partial": [
+  [
+   0,
+   "A superpermutation contains every order of its symbols. This recipe turns the word for two into a word for three."
+  ],
+  [
+   9.5,
+   "Slide the two parts together until they overlap. The result is as short as possible, with nine symbols."
+  ],
+  [
+   14.5,
+   "The recipe is perfect up to five symbols. People guessed that it always would be."
+  ],
+  [
+   20,
+   "Then in 2014 Robin Houston found a word for six symbols that is one shorter: 872 instead of 873."
+  ],
+  [
+   26,
+   "Now we also know that 872 cannot be beaten. Six symbols are finished."
+  ],
+  [
+   32,
+   "For seven symbols, only six lengths are left. The best word so far has 5,905 symbols."
+  ],
+  [
+   42,
+   "Solved: every size up to six symbols, and seven is down to six possible lengths."
+  ],
+  [
+   51,
+   "Still open: seven symbols exactly, and any general rule for larger sizes."
+  ]
+ ],
  "other-09-problem": [
   [
    0,
@@ -293,6 +575,36 @@
    "For seven symbols, six lengths remain possible. Which is the shortest that works?"
   ]
  ],
+ "other-10-partial": [
+  [
+   0,
+   "Fold a strip of numbered stamps into one stack. For 12 stamps there are 146,376 different stacks."
+  ],
+  [
+   9.5,
+   "These counts come from careful searching. Each new stamp takes far more work."
+  ],
+  [
+   15,
+   "Divide each count by the one before it. The answers wobble up and down, near 3."
+  ],
+  [
+   23,
+   "In the long run there is a steady growth rate per stamp. That is proved. Its exact value is not known."
+  ],
+  [
+   31,
+   "Maps fold in two directions, which is harder still. The 4 by 4 map already has 300,608 stacks."
+  ],
+  [
+   42,
+   "Solved: many exact counts, and the fact that strips have a growth rate."
+  ],
+  [
+   51,
+   "Still open: the exact rate, whether the wobble dies out, and any formula for the counts."
+  ]
+ ],
  "other-10-problem": [
   [
    0,
@@ -329,6 +641,36 @@
   [
    52,
    "The counts grow quickly. Can we predict them for any strip or rectangular map?"
+  ]
+ ],
+ "other-11-partial": [
+  [
+   0,
+   "Place points on a grid with no three in a straight line. Two per row is the limit. Here a 10 by 10 grid reaches it."
+  ],
+  [
+   8.5,
+   "There are 190 pairs of points. No line through a pair hits a third point."
+  ],
+  [
+   16,
+   "Computers have found such patterns for many sizes. Each green number is a solved grid."
+  ],
+  [
+   28,
+   "What about huge grids? A computer-assisted preprint shows that about one and a half points per row always fit."
+  ],
+  [
+   33.5,
+   "Two per row is the ceiling. The truth for large grids lies somewhere in the gold part."
+  ],
+  [
+   42,
+   "Solved: every grid up to 74, a few beyond that, and a guaranteed amount for very large grids."
+  ],
+  [
+   51,
+   "Still open: whether two per row works for every size. The first size without a known answer is 75."
   ]
  ],
  "other-11-problem": [
@@ -519,6 +861,40 @@
   [
    52,
    "Undoing the colouring still gives a constant raised to k. The conjecture is true."
+  ]
+ ],
+ "other-14-partial": [
+  [
+   0,
+   "In this family, joining two sets always gives a set that is already there."
+  ],
+  [
+   9.5,
+   "Count how often each letter appears. Frankl’s conjecture: some letter is always in at least half the sets."
+  ],
+  [
+   16,
+   "For over forty years nobody could prove even 1% for all families. Then in 2022 Justin Gilmer did, by counting information."
+  ],
+  [
+   22.5,
+   "Within weeks his idea was pushed to 38.2%. That proof is published and refereed."
+  ],
+  [
+   28.5,
+   "In 2026, newer preprints passed 40% with the help of computers."
+  ],
+  [
+   35.5,
+   "The last stretch to 50% is still missing."
+  ],
+  [
+   42,
+   "Solved: a fixed share for every family, and the full half for small families."
+  ],
+  [
+   51,
+   "Still open: the full half for every family, which is what Frankl asked for."
   ]
  ],
  "other-14-problem": [
@@ -751,6 +1127,100 @@
   [
    52,
    "Can we find a formula for the count and predict how fast it grows?"
+  ]
+ ],
+ "stanley-04-partial": [
+  [
+   0,
+   "Give a mesh a score from its corners, edges and faces. For a loop, the score is the number of corners minus 4."
+  ],
+  [
+   9.5,
+   "In an allowed mesh, nothing that looks filled in is missing. So the shortest loop has 4 corners, and no score is negative."
+  ],
+  [
+   15,
+   "Higher meshes are harder. Join every corner of one loop to every corner of another, and fill in."
+  ],
+  [
+   21,
+   "This mesh has dimension 3. Its score is 1 times 2. But most meshes do not come from loops like this."
+  ],
+  [
+   27,
+   "A December 2026 preprint by Choi covers all real spheres, and more: everything inside the green ring."
+  ],
+  [
+   34,
+   "Stanley asked about the bigger orange ring. The new method does not reach all of it."
+  ],
+  [
+   42,
+   "Solved, if the preprint holds up: every flag mesh of a sphere, in every odd dimension, has a score of zero or more."
+  ],
+  [
+   51,
+   "Still open: shapes that only look like spheres when their holes are counted with fractions."
+  ]
+ ],
+ "stanley-18-partial": [
+  [
+   0,
+   "A shape gives a grid of sums. Mix the grid with weights, some of them negative, and you get an immanant."
+  ],
+  [
+   14.5,
+   "Yet the result here has no minus sign. It uses 1, 3, 4, 2 and 2 copies of five shapes."
+  ],
+  [
+   21.5,
+   "For hooks we know why. Lesnevich turned each of these weights into sums that Hikita proved are never negative."
+  ],
+  [
+   28,
+   "A November 2026 preprint takes the same idea further: any shape with at most two boxes in its second row."
+  ],
+  [
+   35,
+   "Two rows of three is the first shape left out. In this example its weight is 2, but no proof covers every grid."
+  ],
+  [
+   42,
+   "Solved: every hook, and with a new preprint every shape whose second row is short."
+  ],
+  [
+   51,
+   "Still open: all the other shapes, and so the question as Stembridge asked it."
+  ]
+ ],
+ "stanley-19-partial": [
+  [
+   0,
+   "Pick a shape and a shuffle. A long calculation gives a row of whole numbers, drawn here as bars."
+  ],
+  [
+   9,
+   "Haiman predicted three things about the bars. Here are three examples where they hold."
+  ],
+  [
+   16,
+   "How far can a computer check? The list explodes: with 10 cards there are over 152 million cases."
+  ],
+  [
+   24,
+   "Keith McNulty found shortcuts that made it possible. Every case up to 10 cards agrees with the prediction."
+  ],
+  [
+   30,
+   "A computer cannot check every size. For hooks, McNulty’s second preprint gives a proof for all of them."
+  ],
+  [
+   42,
+   "Solved, in two preprints that are not yet refereed: everything up to 10 cards, and hooks of every size."
+  ],
+  [
+   51,
+   "Still open: shapes that are not hooks, as soon as there are 11 cards or more."
   ]
  ]
 }

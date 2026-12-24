@@ -2,7 +2,7 @@
 
 # Other-01 · How far apart can two Miura-ori folds be?
 
-*How far apart can two Miura-ori folds be?* · Other problems · Origami & flip graphs
+Other problems · Origami & flip graphs
 
 | | |
 | --- | --- |
@@ -10,14 +10,14 @@
 | Year posed (earliest) | 2026-06 |
 | Year solved/disproved | 2026-08 (preprint) |
 | Lean 4 in this project | Published Lean formalisation |
-| Introduction | [Problem page](https://simonrj.github.io/#other-01) · [Film](https://simonrj.github.io/problems/videos/other-01-problem.mp4) |
+| Introduction | [Problem page](https://simonrj.github.io/problems/other-01.html) · [Film](https://simonrj.github.io/problems/videos/other-01-problem.mp4) |
 | Original question | [arXiv 2606.22614](https://arxiv.org/abs/2606.22614) |
 | Preprint | [doi:10.5281/zenodo.22019186](https://doi.org/10.5281/zenodo.22019186) |
 | Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/other-01](https://github.com/SimonRJ/lean-proofs/tree/main/other-01) |
 
 ## Status
 
-Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The result is also verified in Lean 4 in this project, in Gupta’s height-function model. The solution is currently preprint/manuscript only, not journal-published.
+Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The result is also verified in Lean 4 in this project, in Gupta’s height-function model.
 
 Sources: [doi:10.5281/zenodo.22019186](https://doi.org/10.5281/zenodo.22019186) · [arXiv 2606.22614](https://arxiv.org/abs/2606.22614)
 

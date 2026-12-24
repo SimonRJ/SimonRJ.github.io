@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
-<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/workspace.css?v=5b0b4d36e694">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=5f337aefc18d">
 <link rel="stylesheet" href="/assets/library.css?v=660fce454c66">
@@ -26,9 +26,9 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=b8fb65c2928a" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=22ebc11c90e9" defer></script>
-<script src="/assets/welcome.js?v=c10e091fdc2b" defer></script>
-<script src="/assets/workspace.js?v=7b1b431a4c87" defer></script>
+<script src="/assets/problems.js?v=77020ebcb1cb" defer></script>
+<script src="/assets/welcome.js?v=6017eb355e94" defer></script>
+<script src="/assets/workspace.js?v=fe8235dbaec7" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -51,13 +51,18 @@
 <p>Banff quivers $\mathcal B$: the smallest class containing all acyclic quivers, closed under mutation equivalence, and containing $Q$ whenever $Q$ has a covering pair $(i,j)$ with $Q\setminus\{i\},Q\setminus\{j\}\in\mathcal B$.</p>
 <p>Louise quivers $\mathcal L$: defined the same way, except the last condition also requires $Q\setminus\{i,j\}\in\mathcal L$.</p>
 <p>Problem. Find a Banff quiver that is not Louise, or prove that none exists, i.e. decide whether $\mathcal B\setminus\mathcal L=\varnothing$.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Both tests can skip most arrows. Trying the ones at a source or a sink is enough. (Ervin and Jackson, 2024)</li><li>Two sister questions, OPAC-034 and OPAC-035, are fully answered. (Ervin and Jackson, 2024)</li></ul>
+<h3>Still open</h3><ul><li>Is there a network that passes the Banff test and fails the Louise test?</li><li>Nobody has found one, and nobody has proved that none exists.</li></ul>
 <h2>References and resources</h2>
 <p><a href="https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/">E. Bucher and J. Machacek, Banff, Louise, and class P quivers, Open Problems in Algebraic Combinatorics (blog), 10 January 2021. https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/</a></p>
 <p><a href="https://doi.org/10.5802/alco.352">Banff quivers that are not Louise?</a> · Ervin and Jackson simplify the tests for the two classes of quivers.</p>
 <p><a href="https://arxiv.org/abs/2305.17194v1">Banff quivers that are not Louise?</a></p>
 <p><a href="/read/opac-033.html">Where do the two tests diverge?</a> · Banff quivers that are not Louise?</p>
 <h2 id="video">Films</h2>
-<p><a href="/problems/videos/opac-033-problem.mp4">Problem video</a></p><div class="paper-more"><strong>Related problems</strong><a href="/problems/opac-034.html">OPAC-034 · Do sources and sinks suffice for Banff?</a><a href="/problems/opac-035.html">OPAC-035 · Are Banff quivers in class P?</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+<p><a href="/problems/videos/opac-033-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/opac-033-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · A network of one-way arrows. We may test an arrow if no endless trip runs through it, like C to D here.</p><p>0:13 · Banff test: delete each end of the arrow in turn. Both smaller networks have to pass as well.</p><p>0:19 · Louise test: the network without both ends must pass too. So everything that passes Louise passes Banff.</p><p>0:28 · Networks can also be rewired by set rules, so there may be endlessly many arrows to try. That makes the tests hard to use.</p><p>0:33 · Ervin and Jackson cut the list down. Only arrows at a source or a sink matter, in both tests.</p><p>0:42 · Solved: a much simpler version of both tests. It also settled two neighbouring problems.</p><p>0:51 · Still open: the main question. Can a network pass Banff and fail Louise?</p></details><div class="paper-more"><strong>Related problems</strong><a href="/problems/opac-034.html">OPAC-034 · Do sources and sinks suffice for Banff?</a><a href="/problems/opac-035.html">OPAC-035 · Are Banff quivers in class P?</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
 </article></main>
 </div>
 </body></html>

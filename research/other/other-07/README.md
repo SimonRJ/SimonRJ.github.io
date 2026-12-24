@@ -12,8 +12,7 @@ Other problems · Latin squares and transversals
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-07.html) · [Film](https://simonrj.github.io/problems/videos/other-07-problem.mp4) |
 | Original question | [arxiv.org](https://arxiv.org/html/1801.02893v1) |
 | External files | [github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172) |
-| Research source | [A proof of the Ryser-Brualdi-Stein conjecture for large even n](https://arxiv.org/abs/2310.19779) |
-| Explained paper | [One short of perfect](https://simonrj.github.io/read/other-07.html) |
+| Partial solution film | [What is solved and what is still open](https://simonrj.github.io/problems/videos/other-07-partial.mp4) |
 
 ## Status
 
@@ -25,4 +24,4 @@ Sources: [arxiv.org](https://arxiv.org/html/1801.02893v1) · [arXiv 2310.19779](
 
 ## Work in this folder
 
-The Lean project is maintained externally. The library links to its source and describes the scope above.
+No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).

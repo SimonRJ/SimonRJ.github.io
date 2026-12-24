@@ -12,8 +12,7 @@ Other problems · Enumerative combinatorics
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-10.html) · [Film](https://simonrj.github.io/problems/videos/other-10-problem.mp4) |
 | Original question | [fr.wikisource.org](https://fr.wikisource.org/wiki/Page:Lucas_-_Th%C3%A9orie_des_nombres,_1891.pdf/154) |
 | External files | [github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149](https://github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149) |
-| Research source | [Foldings and Meanders](https://arxiv.org/pdf/1302.2025) |
-| Explained paper | [Folding stamps, crossing rivers](https://simonrj.github.io/read/other-10.html) |
+| Partial solution film | [What is solved and what is still open](https://simonrj.github.io/problems/videos/other-10-partial.mp4) |
 
 ## Status
 
@@ -27,4 +26,4 @@ Sources: [arXiv 1302.2025](https://arxiv.org/pdf/1302.2025) · [doi:10.1093/comj
 
 ## Work in this folder
 
-The Lean project is maintained externally. The library links to its source and describes the scope above.
+No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).

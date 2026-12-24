@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
-<link rel="stylesheet" href="/assets/workspace.css?v=a65832b3fe4b">
+<link rel="stylesheet" href="/assets/workspace.css?v=5b0b4d36e694">
 <link rel="stylesheet" href="/assets/welcome.css?v=b5a55d9b2275">
 <link rel="stylesheet" href="/assets/library-nav.css?v=5f337aefc18d">
 <link rel="stylesheet" href="/assets/library.css?v=660fce454c66">
@@ -26,9 +26,9 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=b8fb65c2928a" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=22ebc11c90e9" defer></script>
-<script src="/assets/welcome.js?v=c10e091fdc2b" defer></script>
-<script src="/assets/workspace.js?v=7b1b431a4c87" defer></script>
+<script src="/assets/problems.js?v=77020ebcb1cb" defer></script>
+<script src="/assets/welcome.js?v=6017eb355e94" defer></script>
+<script src="/assets/workspace.js?v=fe8235dbaec7" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -56,6 +56,9 @@
 <p>Status of the argument. Sections 2 to 12 of the preprint give a written argument for every $0\lt\gamma\lt1$, labelled “paper argument”. The paper itself treats the statement as not established: its abstract says the $1-1/e$ improvement “depends on the full comparison in Proposition 2”, and its closing section says the premise of the formal criterion that would imply it “remains open in the full parameter range”. The argument has not been checked in Lean or by referees. The Lean estimate behind Theorem A cannot simply be reused above $\gamma=129\alpha/200\approx0.827$ (formal example at $\gamma=9/10$), which the paper notes is no counterexample.</p>
 <p>Checked for this site. The identity $\mathcal D\,\chi^\lambda(\mu)=f_1A-B$ was checked against the Murnaghan–Nakayama rule for every row $(H_0^{N_0},\ldots,H_L^{N_L},1)$ and every column with $f_1\ge1$ for $n\le12$ ($1{,}815$ cases, all equal). For $\lambda=(n-1,1)$ it reads $\chi=f_1-1$. Small rows do not yet show the pattern ($A$ is often zero or negative), as expected for an asymptotic statement with no explicit threshold for $n$.</p>
 <p>The paper states this as Proposition 2 and gives a written argument for it; this site lists it as a conjecture because the paper says the improvement to 1 − 1/e depends on it and that it remains open in the full parameter range. The construction of the rows is summarised here; the exact rounding rules are in Section 2 of the paper. Preprint, not peer reviewed.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Rows that are about 56.0% negative, from a closely related family at one dial setting. (Watts, 2026 preprint, checked in Lean)</li><li>If the comparison holds as the dial nears 1, then 63.2% follows. (Also checked in Lean)</li></ul>
+<h3>Still open</h3><ul><li>The comparison itself, for these block rows, at every dial setting between 0 and 1.</li><li>So nobody yet knows whether 63.2% is reached.</li></ul>
 <h2>References and resources</h2>
 <p><a href="https://doi.org/10.5281/zenodo.25224583">S. Watts, A disproof of OPAC-038 by blocks of equal parts, preprint, Zenodo (2026), version 1.0.0, Proposition 2. doi:10.5281/zenodo.25224583.</a></p>
 <p><a href="/lean/#opac-038/Proof/AllParameters.lean:L28">What follows from it, in Lean 4</a> · PropositionTwo as a hypothesis · the conjecture itself is not proved</p>
@@ -64,7 +67,9 @@
 <p><a href="/read/opac-038.html#prop2">Proposition 2, explained sentence by sentence</a></p>
 <p><a href="https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other/other-04">Checks for this site</a></p>
 <h2 id="video">Films</h2>
-<p><a href="/problems/videos/other-04-problem.mp4">Problem video</a></p><div class="paper-more"><strong>Related problems</strong><a href="/problems/opac-038.html">OPAC-038 · Which row of the character table is most negative?</a><a href="/problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+<p><a href="/problems/videos/other-04-problem.mp4">Problem video</a></p>
+<p><a href="/problems/videos/other-04-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Simon Watts builds rows with a dial, γ. Turn it up and more of the row should become negative.</p><p>0:08 · For a closely related family, the dial setting 0.82 is proved. Those rows are about 56% negative.</p><p>0:15 · Turn the dial towards 1, and the share should climb to 1 − 1/e, which is about 63.2%.</p><p>0:24 · The argument is a chain. Lean has checked that the rows exist, that typical columns behave, and what follows at the end.</p><p>0:29 · One link is missing. It compares two large numbers, A and B, that together decide the sign of each entry.</p><p>0:42 · Solved: 56% with related rows, and a checked proof that the missing link would give 63.2%.</p><p>0:51 · Still open: the missing link itself. Without it, 63.2% is only a prediction.</p></details><div class="paper-more"><strong>Related problems</strong><a href="/problems/opac-038.html">OPAC-038 · Which row of the character table is most negative?</a><a href="/problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
 </article></main>
 </div>
 </body></html>
