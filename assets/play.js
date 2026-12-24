@@ -17,8 +17,8 @@ window.playground = function () {
   const next = node('button', {type: 'button', class: 'play-turn', 'aria-label': 'Next animation'}, turns, '→');
   const panel = node('div', {class: 'play-panel'}, view), still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   // One numbered circle for every film, with a tab for each collection. The colour says where the problem stands today.
+  node('h3', {class: 'play-choose'}, root, 'Choose a problem');
   const map = node('nav', {class: 'play-map', 'aria-label': 'All animations'}, root), dots = {}, here = LIST.map(f => f.kind), rows = {}, tabs = {};
-  node('h3', {}, map, 'Choose a problem');
   const bar = node('div', {class: 'play-tabs', role: 'group', 'aria-label': 'Collection'}, map), setOf = f => f.source.split('-')[0];
   const open = set => { for (const s in rows) { rows[s].hidden = s !== set; tabs[s].setAttribute('aria-pressed', String(s === set)); } };
   for (const set of new Set(LIST.map(setOf))) {

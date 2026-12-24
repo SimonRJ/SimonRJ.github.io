@@ -40,7 +40,6 @@
     const hero=el('section',{class:'library-hero'},[
       el('div',{class:'intro-copy'},[
         el('h1',{text:'Problems and proofs'}),
-        el('p',{class:'summary',text:'Explore OPAC, Richard Stanley’s list and other problems in combinatorics. Watch one-minute films, read the original sources and inspect formal proofs in Lean 4.'}),
         el('div',{class:'actions'},[
           el('a',{class:'action',href:'/problems/',html:'Browse problems <span aria-hidden="true">→</span>'}),
           el('a',{class:'action outline',href:'/lean/',text:'Explore Lean projects'})
