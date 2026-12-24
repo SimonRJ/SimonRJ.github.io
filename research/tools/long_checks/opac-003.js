@@ -13,4 +13,6 @@ ok.deepEqual(J(S.EULER), [0, 1, -1, 2, -2, 3, -3].map(i => i * (3 * i - 1) / 2).
 { const p = [1]; for (let i = 1; i < 60; i++) p[i] = 0; for (let k = 1; k < 45; k++) for (let i = k; i < 60; i++) p[i] += p[i - k]; ok.equal(sum(Object.values(S.BIG)), p[44]); for (let m = 0; m <= 42; m++) ok.ok(S.BIG[m] >= S.BIG[m + 1]); ok.equal(S.BIG[44], 1); ok.equal(S.BIG[43], 0); }
 // The rebuilt problem film: equal bowls, the parade of shapes, the four sizes for the comb.
 for (const [m, n, p] of P.DEAL) { ok.equal(parts(n).length, p); ok.equal(p % m, 0); } for (const [l, c] of P.PARADE) { ok.equal(sum(l), 9); ok.equal(c, crank(l)); } for (const [n, r] of P.SIZES) ok.equal(5 * r, parts(n).length);
+// The rebuilt solution film: the hill of the even cranks of 19 and the starts of its runs.
+{ const t = M(19), e = {}; for (const [m, v] of Object.entries(t)) if (mod(+m, 2) === 0) e[m / 2] = v; ok.deepEqual(J(S.EVEN), e); for (let m = 0; m < 9; m++) ok.ok((e[m] || 0) >= (e[m + 1] || 0)); ok.deepEqual(count(J(S.E19)), divide(e, 1, 5, 9)); const b = count(J(S.E19)); for (const m of Object.keys(b)) ok.equal(b[m], b[-4 - m]); }
 };
