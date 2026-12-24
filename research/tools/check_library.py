@@ -22,7 +22,7 @@ from urllib.parse import urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://simonrj.github.io"
-PROBLEM = re.compile(r"/problems/(?:opac-\d+|stanley-\d+|other-\d+)\.html$")
+PROBLEM = re.compile(r"/problems/(?:opac-\d+|stanley-\d+|other-\d+|ss-\d+)\.html$")
 errors = []
 
 
@@ -153,7 +153,7 @@ def check_guide(p, urls):
           pid + ': missing demo script')
 
 
-def static_checks(problems, projects):
+def static_checks(problems, projects, six):
     with (ROOT / "problems/register.csv").open(encoding="utf-8", newline="") as f:
         register = list(csv.DictReader(f))
     main = [pid for pid,p in problems.items() if not p.get('crossListOf')]
@@ -167,7 +167,7 @@ def static_checks(problems, projects):
     pub = json.loads((ROOT / "problems/publication.json").read_text(encoding="utf-8"))
     check(pub.keys() == set(main), "Publication records and problem IDs differ")
     check(projects.keys() <= problems.keys(), "Orphan Lean project")
-    paths = {"/problems/" + pid.lower() + ".html": pid for pid in problems}
+    paths = {"/problems/" + pid.lower() + ".html": pid for pid in [*six, *problems]}
     statuses = {"Solved": "solved", "Disproved": "disproved", "Open": "open",
                 "Open · partial": "partial", "Announced": "pending", "Proof proposed": "pending"}
     for row in register:
@@ -248,16 +248,16 @@ def static_checks(problems, projects):
 
 
 def check_six(six):
-    """Simon's Six are open problems in the catalogue. They have their own pages, with no entry in the register."""
+    """Simon's Six are open problems in the catalogue. They have no entry in the register."""
     from six_text import catalogue
     check(list(six.values()) == catalogue(), "Simon's Six differ from research/tools/six_text.py")
     listing = Document("/problems/")
     listing.feed((ROOT / "problems/index.html").read_text(encoding="utf-8"))
     for pid, p in six.items():
-        page = ROOT / p["page"].strip("/") / "index.html"
-        check(page.is_file() and pid in page.read_text(encoding="utf-8"), f"{pid}: page missing")
+        for page in (ROOT / p["page"].strip("/"), ROOT / p["original"].strip("/") / "index.html"):
+            check(page.is_file() and pid in page.read_text(encoding="utf-8"), f"{pid}: page missing")
         check(p["page"] in listing.links, f"Static catalogue missing {pid}")
-        check(p["status"] == "open" and not p["videos"] and not p["slots"], f"{pid}: should be open, with no film or paper listed")
+        check(p["status"] == "open" and not {"partial", "solution"} & p["videos"].keys(), f"{pid}: should be open, with no solution film")
 
 
 def check_math(problems):
@@ -388,10 +388,11 @@ if __name__ == "__main__":
     everything = problems
     six = {pid: p for pid, p in problems.items() if p["set"] == "six"}
     problems = {pid: p for pid, p in problems.items() if pid not in six}
-    static_checks(problems, projects)
+    check(list(everything)[:6] == list(six), "Simon's Six should come first")
+    static_checks(problems, projects, six)
     check_six(six)
     if args.math:
-        check_math(problems)
+        check_math(everything)
     if not errors and (args.browser or args.chromium):
         browser_checks(problems, everything, args.chromium)
     if errors:

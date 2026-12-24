@@ -43,10 +43,10 @@
   }
   // The problem collections, in the order they appear in the sidebar and on the home page.
   var SETS = [
+    ['six', 'Simon’s Six', 'Conjectures by Simon Watts'],
     ['opac', 'OPAC problems', 'Open Problems in Algebraic Combinatorics'],
     ['stanley', 'Stanley problems', 'From Richard Stanley’s list'],
-    ['other', 'Other problems', 'Folding, set systems, graphs and more'],
-    ['six', 'Simon’s Six', 'Conjectures by Simon Watts']
+    ['other', 'Other problems', 'Folding, set systems, graphs and more']
   ];
   var SET_SHORT = { opac: 'OPAC', stanley: 'Stanley', other: 'Other', six: 'Simon’s Six' };
   function setName(p) { return SET_SHORT[p.set] || p.set; }
@@ -141,16 +141,16 @@
   }
   function slotCard(s, guided) {
     var on = !!s.href;
-    var body = el('div', { class: 'body' }, [el('span', { class: 'k', text: SLOT_NAME[s.kind] }), el('h3', { text: s.title }), el('p', { text: s.meta })]);
+    var body = el('div', { class: 'body' }, [el('span', { class: 'k', text: s.name || SLOT_NAME[s.kind] }), el('h3', { text: s.title }), el('p', { text: s.meta })]);
     const more = s.also || [];
     if (guided && more.length) {
-      const section = el('details', {class:'more-links'}, [el('summary', {text: (s.kind === 'paper' ? 'Related sources' : s.kind === 'explained' ? 'Companion readers' : 'Project links') + ' (' + more.length + ')'})]);
+      const section = el('details', {class:'more-links'}, [el('summary', {text: (s.kind === 'paper' ? (s.moreName || 'Related sources') : s.kind === 'explained' ? 'Companion readers' : 'Project links') + ' (' + more.length + ')'})]);
       more.forEach(a => section.append(link(a.href,{class:'also'},[a.title])));
       body.append(section);
     } else {
       more.forEach(function (a) { body.appendChild(link(a.href, { class: 'also' }, ['Also: ' + a.title])); });
     }
-    const action = guided ? {lean:'Open Lean project',paper:'Open original paper',explained:'Read it explained'}[s.kind] : CTA[s.kind];
+    const action = s.action || (guided ? {lean:'Open Lean project',paper:'Open original paper',explained:'Read it explained'}[s.kind] : CTA[s.kind]);
     if (on) body.appendChild(link(s.href, { class: 'go', 'aria-label': action + ' · ' + s.title }, [action]));
     return el('article', { class: 'slot ' + (on ? 'on' : 'off'), 'aria-disabled':String(!on) }, [
       el('div', { class: 'art k-' + s.kind }, [svg(s.kind), el('span', { class: 'state', text: s.badge || STATE_LABEL[s.state] || 'Available' })]),
@@ -265,6 +265,7 @@
     var src = el('p', { class: 'src' }, ['Source · ' + f.source.replace(/[.]$/,'') + '. ', link(f.sourceURL || url, null, ['Open the source'])]);
     if (!f.checked) src.appendChild(el('span', { class: 'unsure', text: 'Not yet confirmed' }));
     var kids = [defs, el('div', { class: 'stmt', text: f.statement })];
+    if (f.note) kids.push(el('div', { class: 'defs' }, [el('p', { text: f.note })]));
     if (f.known) kids.push(el('div', { class: 'known' }, [el('h3', { text: 'What is known' })].concat(f.known.map(function (k) { return el('p', { text: k }); }))));
     if (f.table) {
       var t = f.table;
@@ -364,7 +365,7 @@
         preview || document.createTextNode(""),
         literature(p),
         historyBlock(p),
-        el('span', { class: 'strip-label', text: 'Where it sits among the ' + same.length + ' ' + setName(p) + ' problems' }),
+        el('span', { class: 'strip-label', text: p.set === 'six' ? 'Where it sits in Simon’s Six' : 'Where it sits among the ' + same.length + ' ' + setName(p) + ' problems' }),
         strip
       ]),
       film,
@@ -404,7 +405,7 @@
     };
     const unique=values=>[...new Set(values)].sort().map(x=>[x,x]);
     const filters=el('div',{class:'filters'},[
-      filter('set','Collection',[['','All collections'],['opac','OPAC'],['stanley','Stanley'],['other','Other problems'],['six','Simon’s Six']]),
+      filter('set','Collection',[['','All collections'],['six','Simon’s Six'],['opac','OPAC'],['stanley','Stanley'],['other','Other problems']]),
       filter('status','Mathematical status',[['','All statuses'],['resolved','Solved or disproved'],['unresolved','Open or partial'],['open','Open'],['partial','Partial'],['solved','Solved'],['disproved','Disproved'],['pending','Announced or proposed']]),
       filter('lean','Lean coverage',[['','All coverage'],['linked','With Lean material'],['full','Complete'],['conditional','Conditional'],['progress','In progress'],['external','External project'],['files','External files'],['none','No project listed']]),
       filter('publication','Publication record',[['','All records'],...unique(P.map(p=>p.publication.label))]),

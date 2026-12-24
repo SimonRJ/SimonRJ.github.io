@@ -2,7 +2,7 @@
 import hashlib,json,subprocess,zipfile
 from html import escape as e
 from pathlib import Path
-from six_text import records
+from six_text import records, cite_text as text_of, cite_bib as bib_of
 
 root=Path(__file__).resolve().parents[2]
 site=root/'simons-six'
@@ -11,6 +11,7 @@ home='/simons-six/'
 review=home+'literature/'
 archive=home+'Simons-Six-Experiments.zip'
 def path(r):return home+r['slug']+'/'
+def problem(i):return f'/problems/ss-{i+1:02d}.html'
 def ref(s):
     return '/'+s+'?v='+hashlib.sha256((root/s).read_bytes()).hexdigest()[:12]
 def link(url,text):
@@ -48,16 +49,8 @@ def save(url,title,summary,main,lab=False):
 FIXED='https://github.com/SimonRJ/SimonRJ.github.io/blob/8251596a8919c7560f7caa7a9df137c5369c5242/simons-six/'
 SET='Simon’s Six: Six conjectures in combinatorics'
 def key(i):return f'Watts2026SS{i+1:02d}'
-def cite_text(i,r):
-    return f"S. Watts, “{r['title']},” Problem SS-{i+1:02d} in {SET}, Combinatorics Library, 21 December 2026. {base}{path(r)}"
-def cite_bib(i,r):
-    return f"""@misc{{{key(i)},
-  author       = {{Watts, Simon}},
-  title        = {{{r['title'].replace('Latin','{Latin}').replace('The Price of Repetition','{The Price of Repetition}')}}},
-  howpublished = {{Problem SS-{i+1:02d} in \\emph{{Simon's Six: Six conjectures in combinatorics}}, Combinatorics Library, \\url{{{base}{path(r)}}}}},
-  year         = {{2026}},
-  note         = {{Conjecture posted 21 December 2026}}
-}}"""
+cite_text=lambda i,r:text_of(i+1,r)
+cite_bib=lambda i,r:bib_of(i+1,r)
 SET_TEXT=f'S. Watts, {SET}, Combinatorics Library, 21 December 2026. {base}{home}'
 SET_BIB=f"""@misc{{Watts2026SimonsSix,
   author       = {{Watts, Simon}},
@@ -87,7 +80,7 @@ def build():
         sid=f'SS-{i+1:02d}'
         title=r['title']
         art,answer,caption=samples[i]
-        deck+=f'''<a class="card" href="{path(r)}"><div class="art" aria-hidden="true">{art}</div>
+        deck+=f'''<a class="card" href="{problem(i)}"><div class="art" aria-hidden="true">{art}</div>
 <div class="inside"><div class="id">{sid} · {r['topic']}</div><h2>{title}</h2><p>{r['question']}</p><b>Explore the problem →</b></div></a>'''
         reviewbody+=f'''<section id="{r['slug']}"><div class="id">{sid} · {r['topic']}</div><h2>{link(path(r),title)}</h2><p>{r['scope']}</p>
 <p><strong>Search terms included</strong> {r['terms']}.</p>{references(r)}</section>'''
@@ -110,10 +103,10 @@ def build():
 <p>For n = 4Fₖ, the identity 4/u = 1 + (1 − ξ)/φ² gives n/u = Fₖ + (1 − ξ)Fₖ/φ². Since Fₖ/φ² − Fₖ₋₂ tends to zero, both n and nξ approach zero modulo uL.</p>
 <p>Choose x uniformly. Repeat one n × n block of instructions. Only O(n) kites near its seams can have coverage other than one. Each reads a bounded number of nearby instructions. Any change compares colours separated by a bounded integer combination of the two period vectors. The probability of disagreement tends uniformly to zero since the partition boundaries have area zero.</p>
 <p>By the union bound and linearity of expectation some phase gives o(n) incorrectly covered kites. Delete every hat touching a multiply covered kite. At most 16 hats can touch any kite and each deletion uncovers at most eight kites. The resulting packing has o(n) gaps. This deduction uses the cited preprint and has not been peer reviewed or formally verified.</p></details></section>"""
-        body=f'''<nav class="crumbs" aria-label="Section">{link(home,'← Simon’s Six')}<span>Problem {i+1} of 6</span></nav>
+        body=f'''<nav class="crumbs" aria-label="Section">{link(problem(i),'← '+sid+' problem page')}<span>Interactive example</span></nav>
 <div class="feature"><article><div class="id">{sid} · {r['topic']}</div><h1>{title}</h1>
 <p class="lead">{r['question']}</p><p>{r['intro']}</p><p>{r['tryit']}</p>
-<div class="links"><a class="primary" href="#statement">Read the conjecture ↓</a>{link('#evidence','Evidence')}{link('#references','Prior work')}{link('#cite','Cite')}</div></article>
+<div class="links"><a class="primary" href="#statement">Read the conjecture ↓</a>{link('#evidence','Evidence')}{link('#references','Prior work')}{link(problem(i)+'#video','Film')}{link('#cite','Cite')}</div></article>
 <figure id="lab" data-index="{i}" aria-labelledby="example"><figcaption><span id="example" class="kicker">{r['label']}</span><span id="counter"></span></figcaption>
 <div id="scene">{art}</div><div id="feedback" aria-live="polite" aria-atomic="true"><strong id="result">{answer}</strong><span id="caption">{caption}</span></div>
 <div id="controls" hidden>{toggles}<select id="variant" aria-label="Choose example">{opt}</select>
@@ -132,7 +125,6 @@ def build():
 <div><h3>Research status</h3><p>Part of Simon Watts’s AI-assisted collection. No matching proof or counterexample was found in this review. Priority is unconfirmed. The experiments have no formal verification.</p>{link(*r['related'])}</div></aside></div>
 <nav class="crumbs" aria-label="Next problem">{link(home,'All six')}{link(path(nextone),nextone['title']+' →')}</nav>'''
         save(path(r),title+' · Simon’s Six',r['question']+' Explore an animated example, the mathematical statement and its antecedents.',body,True)
-    citelist=''.join(f'''<div class="citeone"><h3>SS-{i+1:02d} · {link(path(r),r['title'])}</h3><pre id="cite-{i+1}">{e(cite_text(i,r))}</pre><div class="copies">{copy(f'cite-{i+1}','Copy reference')}{copy(f'bib-{i+1}','Copy BibTeX')}</div><pre id="bib-{i+1}" hidden>{e(cite_bib(i,r))}</pre></div>''' for i,r in enumerate(records))
     (site/'simons-six.bib').write_text('\n\n'.join([*(cite_bib(i,r) for i,r in enumerate(records)),SET_BIB])+'\n')
     save(home,'Simon’s Six · Six conjectures in combinatorics','Six proposed combinatorics conjectures with animated examples, formal statements, reproducible experiments and a review of prior work.',f'''
 <section class="intro"><div><div class="id">Six conjectures in combinatorics</div><h1>Simon’s <em>Six</em></h1>
@@ -140,10 +132,10 @@ def build():
 <div><p>How many gaps does it take to make impossible wallpaper repeat? Can the pieces of a tree tell you how it grew? Try a small example, then take on the general question.</p>
 <div class="links">{link(review,'Literature review →')}{link(archive,'Download experiments ↓')}{link('#cite','Cite the problems')}</div></div></section>
 <div class="grid">{deck}</div>
-<section class="note"><h2>About the six</h2><p>These are proposed conjectures. Several extend earlier questions. Each page identifies the closest work found and separates finite checks from predictions. The review found no exact match for the six full statements, but cannot establish priority or rule out a proof elsewhere.</p><p>{link(review,'Read the source notes and search limits →')}</p></section>
-<section class="note" id="cite"><h2>Cite the problems</h2><p>If you solve or use one problem, cite that problem rather than the whole set.</p>{citelist}
-<h3>All six together</h3><pre id="cite-set">{e(SET_TEXT)}</pre><div class="copies">{copy('cite-set','Copy reference')}{copy('bib-set','Copy BibTeX')}</div><pre id="bib-set" hidden>{e(SET_BIB)}</pre>
-<p>{link(home+'simons-six.bib','Download every BibTeX entry ↓')}</p></section>''')
+<section class="note"><h2>About the six</h2><p>These are proposed conjectures. Several extend earlier questions. Each problem page identifies the closest work found and separates finite checks from predictions. The review found no exact match for the six full statements, but cannot establish priority or rule out a proof elsewhere.</p><p>{link(review,'Read the source notes and search limits →')}</p></section>
+<section class="note" id="cite"><details><summary>Cite the six</summary><p>If you solve or use one problem, cite that problem. Its page has a Cite tab. For the whole set:</p>
+<pre id="cite-set">{e(SET_TEXT)}</pre><div class="copies">{copy('cite-set','Copy reference')}{copy('bib-set','Copy BibTeX')}</div><pre id="bib-set" hidden>{e(SET_BIB)}</pre>
+<p>{link(home+'simons-six.bib','Download every BibTeX entry ↓')}</p></details></section>''')
     save(review,'Literature review · Simon’s Six','Earlier results, search terms and remaining questions for six candidate conjectures in combinatorics.',f'''
 <article class="review"><nav class="crumbs">{link(home,'← Simon’s Six')}<span>21 December 2026</span></nav>
 <h1>Literature review</h1><p class="lead">What each conjecture adds to earlier work</p>

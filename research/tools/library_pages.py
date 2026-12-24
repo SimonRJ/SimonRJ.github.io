@@ -3,7 +3,7 @@ from html import escape as esc
 from pathlib import Path
 from urllib.parse import urljoin
 from hashlib import sha256
-import json, discovery, six_text
+import json, discovery
 from share_cards import cards
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,7 +35,7 @@ def render_record(p):
         if section:
             f = section['formal']
             out.append('<h2'+(' id="question"' if title=='Question' else '')+'>'+title+'</h2>')
-            for text in [*f.get('definitions', []), f['statement'], *f.get('known', []), f.get('caveat','')]:
+            for text in [*f.get('definitions', []), f['statement'], f.get('note',''), *f.get('known', []), f.get('caveat','')]:
                 if text:
                     out.append('<p>'+esc(text)+'</p>')
             if not f['checked']:
@@ -60,7 +60,8 @@ def render_record(p):
         out.append('<p>'+link(p['leanSupplement'],'Supplementary Lean files')+' · '+esc(scope)+'</p>')
     out.append('<h2 id="video">Films</h2>')
     for kind, video in p['videos'].items():
-        out.append('<p>'+link(video['src'], {'partial':'Partial solution'}.get(kind,kind.title())+' video')+'</p>')
+        name={'partial':'Partial solution'}.get(kind,kind.title())+' video'
+        out.append('<p>'+(link(video['src'],name) if video.get('src') else name+' · it is drawn live on this page')+'</p>')
         if video.get('captions'):
             out.append('<details><summary>Read the captions</summary>'+''.join(
                 '<p>0:%02d · %s</p>' % (int(t),esc(line)) for t,line in video['captions'])+'</details>')
@@ -161,12 +162,12 @@ def build(problems):
     paths.append(discovery.PDF)
     desc = 'Explore open problems, solutions and Lean 4 formalisations in combinatorics, with original sources, short films and interactive papers.'
     listing = ''.join('<li>'+link(p['page'],p['id']+' · '+p['title'])+' — '+esc(p['label'])+
-                      (' (also '+esc(p['crossListOf'])+')' if p.get('crossListOf') else '')+'</li>\n' for p in problems+six_text.catalogue())
-    total = sum(not p.get('crossListOf') for p in problems+six_text.catalogue())
+                      (' (also '+esc(p['crossListOf'])+')' if p.get('crossListOf') else '')+'</li>\n' for p in problems)
+    total = sum(not p.get('crossListOf') for p in problems)
     write('/','home','OPAC, Stanley and other problems · '+NAME,desc,
-          '<h1>Combinatorics Library</h1><p>'+desc+'</p><p>'+link('/problems/',f'Browse all {total} problems')+'</p><h2>OPAC, Stanley, Simon’s Six and other problems</h2><ul>'+listing+'</ul>')
+          '<h1>Combinatorics Library</h1><p>'+desc+'</p><p>'+link('/problems/',f'Browse all {total} problems')+'</p><h2>Simon’s Six, OPAC, Stanley and other problems</h2><ul>'+listing+'</ul>')
     write('/problems/','problems','Problem catalogue · '+NAME,
-          'Search OPAC, Stanley, Simon’s Six and other combinatorics problems by topic, contributor, mathematical status, publication and Lean coverage.',
+          'Search Simon’s Six, OPAC, Stanley and other combinatorics problems by topic, contributor, mathematical status, publication and Lean coverage.',
           '<h1>Problem catalogue</h1><ul>'+listing+'</ul>')
     for p in problems:
         paths.append(p['page'])

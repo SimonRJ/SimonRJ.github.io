@@ -7,6 +7,7 @@ Each problem page has a film of the problem, and one of its solution or of its p
 | Session | Problems | Films |
 |---|---|---|
 | Claude (chat) | OPAC-002 to OPAC-038 | 57 |
+| Claude (chat) | Simon’s Six, SS-01 to SS-06 (all open: a problem film each) | 6 |
 | Claude Duet | Stanley-01 to Stanley-25, Other-01 to Other-19 | 75 |
 
 Order inside each share: solved or disproved first, then partly solved, then the rest. A film is needed for every kind listed in the `videos` of the problem in `assets/problems.js` (`problem`, and `partial` or `solution`). What is still to do: compare with `ls assets/long`.

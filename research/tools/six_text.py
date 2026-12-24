@@ -1,4 +1,6 @@
 """Editorial content for Simon's Six. Source links describe precedents, not endorsements."""
+import re
+import long_films
 records=[
 dict(slug='signs',title='Character sign independence',topic='Representation theory',
 question='Do four signs in a character table eventually behave like four independent coin flips?',
@@ -121,12 +123,56 @@ refs=[
 related=('/problems/other-11.html','Another grid problem · No three in a line'),files=['queen_exact','queen_walk'])
 ]
 
+BASE = 'https://simonrj.github.io'
+SET = 'Simon’s Six: Six conjectures in combinatorics'
+
+def home(r):
+    """The interactive page of a problem. Its address is the one in every citation."""
+    return '/simons-six/'+r['slug']+'/'
+
+def cite_text(k, r):
+    return f"S. Watts, “{r['title']},” Problem SS-{k:02d} in {SET}, Combinatorics Library, 21 December 2026. {BASE}{home(r)}"
+
+def cite_bib(k, r):
+    title = r['title'].replace('Latin','{Latin}').replace('The Price of Repetition','{The Price of Repetition}')
+    return f"""@misc{{Watts2026SS{k:02d},
+  author       = {{Watts, Simon}},
+  title        = {{{title}}},
+  howpublished = {{Problem SS-{k:02d} in \\emph{{Simon's Six: Six conjectures in combinatorics}}, Combinatorics Library, \\url{{{BASE}{home(r)}}}}},
+  year         = {{2026}},
+  note         = {{Conjecture posted 21 December 2026}}
+}}"""
+
+def source(u):
+    return u if u.startswith('http') else 'https://arxiv.org/abs/'+u
+
 def catalogue():
-    """The six as open problems for the problem catalogue, in the format of assets/problems.js. Each opens its own page."""
-    return [dict(
-        id=f'SS-{k:02d}', set='six', num=f'{k:02d}', title=r['title'], topic=r['topic'], status='open', label='Open',
-        explain=r['question'], reviewed='2026-12-21', lean=False, leanStatus='none', leanLabel='No project listed', leanSupplement='',
-        publication=dict(label='No solution listed', note='', url=''), sources=[], page='/simons-six/'+r['slug']+'/',
-        original='/simons-six/'+r['slug']+'/',
-        history=dict(posed_by='Simon Watts', posed_year=2026, solved_by=None, solved_year=None, checked=True, note='Proposed conjecture, posted 21 December 2026'),
-        slots=[], statement={}, videos={}, cite=dict(solutions=[])) for k, r in enumerate(records, 1)]
+    """The six as open problems, in the format of assets/problems.js, so that they get the same pages as all the others."""
+    here = lambda t: ' '.join(s for s in re.split(r'(?<=\.) (?=[A-Z])', t) if not re.search('examples? above', s))  # the examples are on the interactive page
+    dollars = lambda t: t.replace('\\(', '$').replace('\\)', '$')
+    out = []
+    for k, r in enumerate(records, 1):
+        pid = f'SS-{k:02d}'
+        *setting, claim = re.split(r'(?<=\.) (?=[A-Z])', dollars(r['before']))
+        film = long_films.entry(pid.lower()+'-problem')
+        cite = dict(text=cite_text(k, r), bibtex=cite_bib(k, r), url=BASE+home(r), checked=True, note='')
+        out.append(dict(
+            id=pid, set='six', num=f'{k:02d}', title=r['title'], topic=r['topic'], status='open', label='Open',
+            explain=r['question'], reviewed='2026-12-21', lean=False, leanStatus='none', leanLabel='No project listed', leanSupplement='',
+            publication=dict(label='No solution listed', note='', url=''), sources=[source(u) for _, u, _ in r['refs']],
+            page='/problems/'+pid.lower()+'.html', original=home(r),
+            history=dict(posed_by='Simon Watts', posed_year=2026, solved_by=None, solved_year=None, checked=True, note='Proposed conjecture, posted 21 December 2026'),
+            slots=[
+                dict(kind='paper', name='Earlier work', title='What is already known?', meta='The closest results found, and what this question adds to them',
+                     href='simons-six/literature/#'+r['slug'], state='available', badge='Review', action='Read the review', moreName='Papers and sources',
+                     also=[dict(title=t, href=source(u)) for t, u, _ in r['refs']]),
+                dict(kind='explained', name='Interactive example', title='Try it yourself', meta=r['label']+' · step through real examples, then see the evidence and where to start',
+                     href=home(r)[1:], state='available', badge='Interactive', action='Open the example', quick='Try the interactive example →', also=[])],
+            statement=dict(formal=dict(
+                definitions=[' '.join(setting)] if setting else [], statement=claim+' $$'+r['formula']+'$$', note=here(r['after']), known=[here(r['introdata'])],
+                table=dict(headers=[str(c) for c in r['table'][0]], rows=[[str(c) for c in row] for row in r['table'][1:]], caption=r['evidence']+'.'),
+                source='Simon’s Six, '+pid+', posted 21 December 2026', sourceURL=BASE+home(r), checked=True,
+                caveat='A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification.')),
+            videos=dict(problem=dict(long=film)) if film else {},
+            cite=dict(original=cite, solutions=[])))
+    return out

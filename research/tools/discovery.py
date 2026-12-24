@@ -93,7 +93,7 @@ def build(root,base,problems,write,paths):
         updates.append(f'<li><small>Reviewed {date}</small>'+anchor(p['page'],label)+'<span>'+e(p['explain'])+'</span></li>')
         guide=next((s for s in p['slots'] if s['kind']=='explained' and s.get('href')),None)
         quick=links[p['id']]
-        if guide:quick.insert(0,anchor(guide['href'],'Explore the guide →' if guide.get('meta','').startswith('Explanatory guide') else 'Explore interactive paper →'))
+        if guide:quick.insert(0,anchor(guide['href'],guide['quick'] if guide.get('quick') else 'Explore the guide →' if guide.get('meta','').startswith('Explanatory guide') else 'Explore interactive paper →'))
         if slug=='opac-038':quick.extend([anchor('/opac-038/lecture.html','Lecture'),anchor('/simon-watts/','Simon Watts')])
         preview=''
         if guide:
@@ -101,6 +101,7 @@ def build(root,base,problems,write,paths):
         if slug=='opac-038':
             preview='<div class="paper-preview"><strong>Fraction of negative entries as n grows</strong><span>Sign row · 50%</span><meter min="0" max="100" value="50">50%</meter><span>Watts’s construction · 55.99%</span><meter min="0" max="100" value="55.993458">55.99%</meter></div>'
         related=[a for a in problems if a!=p and a['topic']==p['topic']]
+        related.sort(key=lambda a:a['set']=='six')  # the problems from the literature first
         if not related:related=[a for a in problems if a!=p and a['set']==p['set']]
         extra='<div class="paper-actions">'+''.join(quick)+'</div>'+preview if quick else ''
         more='<div class="paper-more"><strong>'+('Related problems' if related[0]['topic']==p['topic'] else 'From the same collection')+'</strong>'+''.join(anchor(a['page'],a['id']+' · '+a['title']) for a in related[:3])+'</div>'
