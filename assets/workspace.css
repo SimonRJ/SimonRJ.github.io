@@ -23,37 +23,10 @@ button,input{font:inherit;color:inherit}
 
 /* layout */
 .shell{display:flex;align-items:flex-start;min-height:100vh}
-.nav{flex:0 0 300px;align-self:stretch;padding:20px 14px 48px;border-right:1px solid var(--line);background:var(--paper)}
-.nav-inner{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding:0 2px 24px}
 main{flex:1 1 0;min-width:0;padding:36px clamp(20px,4.5vw,72px) 72px}
 
-/* sidebar */
-.search{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;margin-bottom:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line2)}
-.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px}
-.search kbd{font:500 11px var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:1px 6px}
-.navlink,.topic{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--ink2);font-size:13px;font-weight:500;text-decoration:none;text-align:left;cursor:pointer}
-.navlink:hover,.topic:hover{background:#ecece7;color:var(--ink)}
-.navlink[aria-current=page]{background:var(--ink);color:#fff}
-.navlink .mono{font-size:11px;opacity:.7;flex:none}
-.navlink .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.topic{justify-content:space-between;font-weight:600;color:var(--ink)}
-.topic .mono{font-size:11px;color:var(--muted)}
-.group-head{display:flex;justify-content:space-between;padding:14px 10px 6px;font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.items{display:flex;flex-direction:column;gap:2px;margin:2px 0 6px 8px;padding-left:8px;border-left:1px solid var(--line)}
-.nomatch{padding:10px;font-size:13px;color:var(--muted)}
-/* sidebar sections: OPAC, Stanley, Other */
-.navsec{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
-.navsec .items{margin:0 6px 8px 10px}
-.navsec .items[hidden]{display:none}
-.sec-head{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
-.sec-head:hover{background:#ecece7}
-.sec-name{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
-.sec-name b{font:700 14px var(--sans)}
-.sec-name small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sec-count{font-size:11px;font-weight:600;color:var(--ink2);background:var(--paper);border:1px solid var(--line2);border-radius:999px;padding:1px 8px}
+/* the arrow of a list or a file picker. The problem list itself is in list.css */
 .chev{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .2s}
-.sec-head[aria-expanded=false] .chev{transform:rotate(-45deg);margin-bottom:0}
-.set-opac .sec-head{box-shadow:inset 3px 0 0 #2f3bff}.set-stanley .sec-head{box-shadow:inset 3px 0 0 #0f766e}.set-other .sec-head{box-shadow:inset 3px 0 0 #ea580c}.set-six .sec-head{box-shadow:inset 3px 0 0 #08665a}
 
 /* status colours */
 .dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
@@ -176,7 +149,6 @@ main{flex:1 1 0;min-width:0;padding:36px clamp(20px,4.5vw,72px) 72px}
 .prow .sub{font-size:13px;color:var(--muted)}
 .prow .st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap}
 @media (max-width:960px){
- .nav{display:none}
  .shell{display:block}
  main{padding:28px 20px 56px}
  .ghost{top:-20px}

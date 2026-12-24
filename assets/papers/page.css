@@ -1,20 +1,12 @@
 /* Explained Papers. The first part is for every page of the section, the second for the papers themselves
    (read/<id>.html, body[data-problem]). The papers keep their own look from reader.css. This file gives the
-   top bar and the list the look they have on the problem pages, and fits the paper beside the list. */
+   top bar and the list the colours they have on the problem pages, and fits the paper beside the list (list.css). */
 
 /* the list: a dot says what the explained paper covers */
 .p-answer{background:#128a5b}.p-proposed{background:#7c3aed}.p-progress{background:#d08700}.p-none{box-shadow:inset 0 0 0 1.5px #9aa5ad}
-#nav .navlink:has(.p-none):not([aria-current]){color:var(--muted)}
-#nav .navlink[aria-current=page] .p-none{box-shadow:inset 0 0 0 1.5px #fff}
-.pp-tools{margin-top:12px}
-#nav .pp-tools .seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px}
-#nav .pp-tools .seg button{flex:1;padding:0 8px;font-size:13px;border-radius:6px;min-height:38px}
-.pp-legend{list-style:none;margin:10px 2px 0;padding:0;display:grid;gap:3px;font-size:12px;line-height:1.5;color:var(--muted)}
-.pp-legend li{display:flex;align-items:center;gap:8px}
 
 /* a problem without an explained paper (read/index.html) */
-body[data-view=papers]:not([data-problem]) .shell{max-width:1440px;padding:0 clamp(20px,4vw,64px)}
-body[data-view=papers]:not([data-problem]) #main{max-width:946px;margin-inline:auto;overflow-wrap:anywhere;outline:0}
+body[data-view=papers]:not([data-problem]) #main{overflow-wrap:anywhere;outline:0}
 .pp-lead{font-size:16px;line-height:1.6;color:var(--ink);max-width:70ch}
 .pp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .pp-btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--accent);border:1px solid var(--accent);color:#fff!important;text-decoration:none;font:600 14px/1.35 var(--sans)}
@@ -26,39 +18,9 @@ body[data-view=papers]:not([data-problem]) #main{max-width:946px;margin-inline:a
 /* reader.css sets its own colours for the paper. The library's colours hold in the bar, the list and the frame. */
 body[data-problem] :is(#library-header,#nav,.paper-bar,.paper-choice,.paper-pager){--ink:#17283c;--ink2:#354657;--muted:#546675;--line:#dce1de;--line2:#c9d2cf;--paper:#fcfcf8;--panel:#fff;--soft:#f1f5f1;--accent:#086659;--accent-ink:#05483f;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
 body[data-problem] #library-header{z-index:25}
-body[data-problem] .shell{display:flex;align-items:flex-start;min-height:70vh}
-html{--list:clamp(262px,23vw,312px)}
-body[data-problem] #main{flex:1 1 0;min-width:0;outline:0}
-
-/* the list, as on the problem pages (workspace.css and library.css) */
-#nav .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#nav .mono,.paper-bar .mono{font-family:var(--mono)}
-body[data-problem] #nav{flex:0 0 var(--list);width:var(--list);align-self:stretch;padding:24px 12px 0 18px;border-right:1px solid var(--line);background:var(--paper);font:15px/1.55 var(--sans)}
-body[data-problem] .nav-inner{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:hidden auto;padding:0 8px 24px 2px;scroll-padding-top:54px;scrollbar-width:thin}
-body[data-problem] #nav .search{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;margin-bottom:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 5px 0 var(--paper)}
-body[data-problem] #nav .search:focus-within{outline:2px solid var(--accent)}
-body[data-problem] #q{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px}
-body[data-problem] #nav kbd{font:500 11px var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:1px 6px}
-body[data-problem] #nav .navlink{display:flex;align-items:baseline;gap:7px;width:100%;min-height:36px;padding:9px 6px;border:0;border-radius:8px;background:none;color:var(--ink2);font-size:13px;font-weight:500;text-decoration:none;text-align:left;cursor:pointer}
-body[data-problem] #nav .navlink:hover,body[data-problem] #nav .sec-head:hover{background:var(--soft);color:var(--ink)}
-body[data-problem] #nav .navlink[aria-current=page]{background:var(--accent);color:#fff}
-body[data-problem] #nav .navlink:has(.p-none):not([aria-current]){color:var(--muted)}
-body[data-problem] #nav .navlink .mono{font-size:11px;opacity:.7;flex:none}
-body[data-problem] #nav .navlink .t{line-height:1.45;overflow-wrap:anywhere}
-#nav .dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
-body[data-problem] #nav .navlink[aria-current=page] .dot:not(.p-none){box-shadow:0 0 0 1px #fff}
-body[data-problem] #nav .navsec{margin-top:12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden}
-body[data-problem] #nav .items{display:flex;flex-direction:column;gap:2px;margin:0 6px 8px 4px;padding-left:4px;border-left:1px solid var(--line)}
-body[data-problem] #nav .sec-head{display:flex;align-items:center;gap:10px;width:100%;padding:12px 10px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
-body[data-problem] #nav .sec-name{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
-body[data-problem] #nav .sec-name b{font:700 14px var(--sans)}
-body[data-problem] #nav .sec-name small{font-size:11.5px;line-height:1.45;color:var(--muted)}
-body[data-problem] #nav .sec-count{font-size:11px;font-weight:600;color:var(--ink2);background:var(--paper);border:1px solid var(--line2);border-radius:999px;padding:1px 8px}
-body[data-problem] #nav .chev{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .2s}
-body[data-problem] #nav .sec-head[aria-expanded=false] .chev{transform:rotate(-45deg);margin-bottom:0}
-body[data-problem] #nav .nomatch{padding:10px;font-size:13px;color:var(--muted)}
-body[data-problem] #nav .seg button{border:0;background:none;color:var(--ink2);font-weight:600}
-body[data-problem] #nav .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* The place of the list, its width and the gap beside it are in list.css, for all the pages with the list. */
+body[data-problem] #main{outline:0}
+.paper-bar .mono{font-family:var(--mono)}
 
 /* above the paper: which problem this is, and the way to its records */
 .paper-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;max-width:1320px;margin:0 auto;padding:22px clamp(16px,4vw,48px) 0;font:13px/1.5 var(--sans)}
@@ -84,26 +46,20 @@ body[data-problem] .intro{padding-top:22px}
 .paper-pager a span{font-size:12px;font-weight:400;color:var(--muted)}
 .paper-pager a:last-child{text-align:right}
 
-/* the paper beside the open list (frame.js sets list-beside from 961px, and the bottom panel up to 1239px) */
-.list-beside :is(.paper-bar,.paper-choice,.paper-pager,.intro,.gloss,.foot){padding-inline:clamp(20px,2.4vw,40px)}
+/* the paper beside the open list (frame.js sets list-beside from 961px, and the bottom panel up to 1279px) */
+.list-beside :is(.paper-bar,.paper-choice,.paper-pager,.intro,.gloss,.foot){padding-inline:var(--list-gap)}
 .list-beside .intro h1{font-size:clamp(30px,3.3vw,46px)}
-@media(min-width:1240px){
- .list-beside .reader{padding-inline:clamp(20px,2vw,32px);gap:clamp(18px,1.8vw,28px);grid-template-columns:minmax(0,1fr) clamp(320px,27vw,440px)}
+.list-beside .reader{padding-inline:var(--list-gap) clamp(16px,2vw,32px)}
+@media(min-width:1280px){
+ .list-beside .reader{gap:clamp(18px,1.8vw,28px);grid-template-columns:minmax(0,1fr) clamp(320px,27vw,440px)}
  .list-beside #paper{padding-inline:clamp(26px,2.8vw,56px)}
 }
-@media(min-width:961px) and (max-width:1239px){
- .list-beside .reader{padding-inline:clamp(16px,2vw,24px)}
- .list-beside .panel{left:var(--list)}
-}
-/* phones: the list opens above the paper, as on the problem pages */
-@media(max-width:960px){
- body[data-problem] .shell{display:block}
- body[data-problem] #nav{width:100%;padding:12px 5.5vw;border:0;border-bottom:1px solid var(--line)}
- body[data-problem] .nav-inner{position:relative;top:0;max-height:56vh}
+@media(min-width:961px) and (max-width:1279px){
+ .list-beside .panel{left:calc(var(--list-left) + var(--list-width))}
 }
 @media(max-width:600px){
  .paper-bar{padding-top:14px}
  body[data-problem] .intro{padding-top:18px}
  .paper-links{width:100%}.paper-links a{min-height:40px}
 }
-@media print{#nav,.paper-bar,.paper-choice,.paper-pager{display:none!important}body[data-problem] .shell{display:block}}
+@media print{.paper-bar,.paper-choice,.paper-pager{display:none!important}}

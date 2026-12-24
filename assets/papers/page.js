@@ -85,9 +85,9 @@
         try { sessionStorage.setItem(KEY, value ? '1' : '0'); } catch (e) { /* private mode */ }
         redraw();
       } });
-      return el('div', { class: 'pp-tools' }, [
+      return el('div', { class: 'list-tools' }, [
         el('div', { class: 'seg', role: 'group', 'aria-label': 'Which problems to list' }, [button('All ' + PROBLEMS.length, false), button('With a paper ' + withPaper.length, true)]),
-        el('ul', { class: 'pp-legend', 'aria-label': 'What the dots mean' }, Object.keys(LEGEND).map(k => el('li', null, [el('span', { class: 'dot p-' + k }), LEGEND[k]])))
+        el('ul', { class: 'list-key', 'aria-label': 'What the dots mean' }, Object.keys(LEGEND).map(k => el('li', null, [el('span', { class: 'dot p-' + k }), LEGEND[k]])))
       ]);
     },
     current() {

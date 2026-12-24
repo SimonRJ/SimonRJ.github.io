@@ -265,7 +265,7 @@ def check_papers(everything):
           f"library-nav.js: the Explained Papers tab should open {tab}")
     for page in ("read/index.html", "publications/index.html"):
         check(f'location.replace("{tab}")' in (ROOT / page).read_text(encoding="utf-8"), f"/{page} should lead to {tab}")
-    names = ("library-nav.css", "library-nav.js", "papers/page.css", "papers/frame.js", "papers/list.js", "papers/page.js", "workspace.js")
+    names = ("library-nav.css", "library-nav.js", "list.css", "papers/page.css", "papers/frame.js", "papers/list.js", "papers/page.js", "workspace.js")
     for pid, p in everything.items():
         for href, _ in papers(p):
             text = (ROOT / href).read_text(encoding="utf-8")

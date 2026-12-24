@@ -1,7 +1,7 @@
 // Explained papers beside the problem list (read/*.html). This runs in the head, before the paper is drawn.
 // A paper has two columns on a wide screen, and its explanations open at the bottom on a narrow one.
 // The style sheets and reader.js decide that from the width of the window. While the list stands beside the
-// paper, the paper has less room, so the narrow layout starts at 1240px and not at 960px.
+// paper, the paper has less room, so the narrow layout starts at 1280px and not at 960px.
 (function () {
   'use strict';
   const root = document.documentElement, broad = matchMedia('(min-width:961px)');
@@ -14,7 +14,7 @@
     try { all = sheet.cssRules; } catch (e) { continue; }
     for (const rule of all) {
       const text = rule.media ? rule.media.mediaText.replace(/\s/g, '') : '';
-      if (text === NARROW) rules.push([rule.media, '(max-width: 959px)', '(max-width: 1239px)']);
+      if (text === NARROW) rules.push([rule.media, '(max-width: 959px)', '(max-width: 1279px)']);
       else if (text === BETWEEN) rules.push([rule.media, rule.media.mediaText, 'not all']);
     }
   }
@@ -25,7 +25,7 @@
     if (now === beside) return;
     beside = now;
     root.classList.toggle('list-beside', now);
-    window.paperNarrowBelow = now ? 1240 : 960;
+    window.paperNarrowBelow = now ? 1280 : 960;
     rules.forEach(([media, alone, shared]) => { media.mediaText = now ? shared : alone; });
     if (!first) dispatchEvent(new Event('resize'));
   };

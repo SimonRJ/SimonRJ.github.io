@@ -89,10 +89,11 @@ def build(problems):
     assets = ['workspace.css','welcome.css','library-nav.css','library.css','discovery.css','discovery.js','library-nav.js','lean/catalog.js',
               'problems.js','welcome.js','workspace.js']
     # The Lean page has the same frame and list. Its own scripts come before workspace.js, which asks them what to show.
-    lean = ['workspace.css','library-nav.css','library.css','discovery.css','lean/viewer.css','lean/evidence.css','lean/page.css',
+    lean = ['workspace.css','library-nav.css','library.css','discovery.css','list.css','lean/viewer.css','lean/evidence.css','lean/page.css',
             'library-nav.js','lean/catalog.js','problems.js','lean/summaries.js','lean/guide.js','lean/viewer.js','lean/evidence.js','lean/page.js','workspace.js']
     # A problem without an explained paper has a note at /read/#<id>. The papers themselves get their frame from paper_pages.py.
-    papers = ['workspace.css','library-nav.css','library.css','discovery.css','papers/page.css',
+    # list.css holds the place, the width and the look of the problem list, for every page that shows it.
+    papers = ['workspace.css','library-nav.css','library.css','discovery.css','list.css','papers/page.css',
               'library-nav.js','problems.js','papers/page.js','workspace.js']
     header = f'''<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="/assets/logo.svg" alt="{NAME}" width="217" height="40"></a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/read/">Explained Papers</a><a href="/simons-six/">Simon’s Six</a></div></header>'''
     nav = '''<nav class="nav" id="nav" hidden aria-label="Problem index">
@@ -123,6 +124,7 @@ def build(problems):
             meta=json.dumps({'@context':'https://schema.org',**schema},ensure_ascii=False).replace('<',r'\u003c')
         moving=films_for(view, Path(path).stem)
         css=styles+('\n<link rel="stylesheet" href="'+ref('play.css')+'">' if moving else '')
+        if view=='detail':css+='\n<link rel="stylesheet" href="'+ref('list.css')+'">'
         js=scripts if view!='publications' else '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in ['library-nav.js','discovery.js'])
         own={'lean':lean,'papers':papers}.get(view)
         if own:

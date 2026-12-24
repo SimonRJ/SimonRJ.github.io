@@ -22,7 +22,7 @@ for k, r in enumerate(SIX, 1):
     if f.exists():
         rows.append({'id': i, 'source': i.upper(), 'name': re.search(r"return \{name: '([^']+)'", f.read_text(encoding='utf-8'))[1], 'kind': KIND['Open'], 'file': ref('films/'+i+'.js')})
 (ROOT/'assets/films/list.js').write_text('// Written by research/tools/stamp_films.py. All the films, in the order of the register, then Simon’s Six.\nfilms.LIST = [\n'+',\n'.join(' '+json.dumps(r, ensure_ascii=False) for r in rows)+'\n];\n', encoding='utf-8')
-SHARED = ['workspace.css','welcome.css','library-nav.css','library.css','discovery.css','discovery.js','library-nav.js','lean/catalog.js','problems.js','welcome.js','workspace.js']
+SHARED = ['workspace.css','welcome.css','library-nav.css','library.css','discovery.css','list.css','discovery.js','library-nav.js','lean/catalog.js','problems.js','welcome.js','workspace.js']
 REFS = {n: ref(n) for n in SHARED}
 pages = changed = 0
 for f in sorted(ROOT.rglob('*.html')):

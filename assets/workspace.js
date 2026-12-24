@@ -91,6 +91,14 @@
     if (closed) c.push(key);
     try { localStorage.setItem(NAV_KEY, JSON.stringify(c)); } catch (e) { /* private mode */ }
   }
+  // The key to the dots. The other two lists have a switch and a key in this place (list.css keeps the same height).
+  function statusKey() {
+    const row = k => el('li', {}, [el('span', { class: 'dot s-' + k }), NARROW.status.names[k]]);
+    return el('div', { class: 'list-tools list-tools-key' }, [
+      el('p', { text: 'What the dots mean' }),
+      el('ul', { class: 'list-key', 'aria-label': 'What the dots mean' }, ['solved', 'disproved', 'partial', 'pending', 'open'].map(row))
+    ]);
+  }
   function renderTree(current) {
     tree.textContent = '';
     var q = query.trim().toLowerCase();
@@ -107,7 +115,7 @@
       close.onclick=()=>{setSidebar(false);document.getElementById('index-toggle').focus()};
       tree.prepend(close);
     }
-    if(view)tree.append(view.tools(()=>renderTree(currentProblem())));
+    tree.append(view ? view.tools(()=>renderTree(currentProblem())) : statusKey());
     SETS.forEach(function (c) {
       var items = P.filter(function (p) {
         return p.set === c[0] && wanted(p) && (!view || view.wanted(p)) && (!q || contains(p,q));

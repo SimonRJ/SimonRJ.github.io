@@ -53,7 +53,7 @@ def frame(text, slug, p, records, around, ref, header, nav):
     text = re.sub(r'(<body\b[^>]*?) data-view="papers" data-problem="[^"]*"', r'\1', text, count=1)
     # library-nav.css comes before reader.css, so that the paper keeps the colours of reader.css.
     text = once(r'<link rel="stylesheet"', lambda m: block(f'<link rel="stylesheet" href="{ref("library-nav.css")}">')+m[0], text, slug)
-    text = once(r'</head>', lambda m: block(f'<link rel="stylesheet" href="{ref("papers/page.css")}">\n<script src="{ref("papers/frame.js")}"></script>\n'
+    text = once(r'</head>', lambda m: block(f'<link rel="stylesheet" href="{ref("list.css")}">\n<link rel="stylesheet" href="{ref("papers/page.css")}">\n<script src="{ref("papers/frame.js")}"></script>\n'
                 +'\n'.join(f'<script src="{ref(n)}" defer></script>' for n in SCRIPTS))+m[0], text, slug)
     text = once(r'(<body\b[^>]*)>', lambda m: f'{m[1]} data-view="papers" data-problem="{p["id"].lower()}">', text, slug)
     cite = [f'<a href="{r}">Citation{" "+str(i) if len(records) > 1 else ""}</a>' for i, r in enumerate(records, 1)] or [f'<a href="{p["page"]}#cite">Citation</a>']

@@ -84,20 +84,7 @@ body:not([data-view=home]) #main,.methods{padding-top:clamp(32px,4vw,56px)}
 .prow .st{justify-self:end}
 .prow .coverage{font-size:13px;color:var(--ink2);white-space:pre-wrap}
 .empty{margin-top:30px;padding:40px;background:var(--soft);text-align:center}
-/* Reading view */
-body[data-view=detail] .shell{max-width:1440px;padding:0 clamp(20px,4vw,64px)}
-body[data-view=detail] #main{max-width:946px;margin-inline:auto;overflow-wrap:anywhere}
-.nav{width:clamp(245px,23vw,308px);min-width:0;flex:0 0 clamp(245px,23vw,308px);padding:32px 16px 0 0}
-.nav-inner{overflow-x:hidden;scrollbar-width:thin;padding-right:8px}
-.nav-inner .search{position:sticky;top:0;z-index:2;box-shadow:0 5px 0 var(--paper)}
-.nav-inner{scroll-padding-top:54px}
-.navlink .t,.sec-name small{white-space:normal;line-height:1.45}
-.navlink .t{overflow-wrap:anywhere}.navlink{padding:9px 6px;align-items:baseline;gap:7px}
-.navsec{border-radius:6px}.navsec .items{padding-left:4px;margin-left:4px}
-.navsec .sec-head{box-shadow:none;padding:12px 10px}.navlink:hover,.sec-head:hover{background:var(--soft)}
-.navlink[aria-current=page]{background:var(--accent);color:#fff}
-.navlink[aria-current=page] .dot{box-shadow:0 0 0 1px white}
-#q{font-size:16px}.search:focus-within{outline:2px solid var(--accent)}
+/* Reading view. The place of the list and the room for the problem are in list.css. */
 #main .crumbs{align-items:center;gap:10px}
 .record-links{display:flex;flex-wrap:wrap;gap:0 22px;margin:-8px 0}
 .record-links a{display:flex;align-items:center;min-height:42px;font:500 14px var(--sans);text-underline-offset:4px}
@@ -137,9 +124,6 @@ body[data-view=detail] #main{max-width:946px;margin-inline:auto;overflow-wrap:an
 .slot .k-explained{background:#e9edf1;color:#344a69}
 .slot .body{gap:10px}.body h3{line-height:1.3}.body p{font-size:14px}.body .go{margin-top:auto}
 .tabs{scroll-margin-top:24px}.manual-copy{width:100%;min-height:160px}.small{color:var(--muted)}
-.nav-kept{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:6px;font-size:13px;line-height:1.45;color:var(--ink2)}
-.nav-kept p{margin:0;min-width:0}.nav-kept b{display:block;color:var(--ink)}
-.nav-kept a{flex:none;display:flex;align-items:center;min-height:38px;font-weight:600;color:var(--accent)}
 @media(max-width:1060px){
  .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
  .library-hero{gap:3%}.action{font-size:14px;padding:0 16px}
@@ -149,8 +133,6 @@ body[data-view=detail] #main{max-width:946px;margin-inline:auto;overflow-wrap:an
  .shell{display:block}.library-hero h1{font-size:clamp(52px,7vw,70px)}
  .library-hero{gap:2%}.action{min-height:46px;font-size:13px;padding:0 11px;gap:6px}
  .library-stats span{font-size:13px}.library-stats strong{font-size:32px}
- .nav:not([hidden]){display:block;width:100%;padding:12px 0;border:0}
- .nav-inner{position:relative;top:0;max-height:56vh}
  .overview-columns{gap:4%}.criteria,.paths>div{gap:12px}.criteria div,.paths a{padding:18px}
  .entry{display:block}.entry time{display:block;margin-bottom:6px}
 }

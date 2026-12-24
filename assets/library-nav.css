@@ -24,6 +24,8 @@
  #library-menu a[aria-current]{font-weight:700}#library-menu a[aria-current]:after{display:none}
 }
 @media(max-width:340px){.wordmark img{height:34px}}
+/* The bar and the pages keep their place on a page that is too short to scroll. Full-screen views use the whole window. */
+@media(min-width:961px){html{scrollbar-gutter:stable}html:is(.lv-lock,.vg-lock){scrollbar-gutter:auto}}
 @media print{#library-header{display:none}}
 
 @media(min-width:841px) and (max-width:1180px){

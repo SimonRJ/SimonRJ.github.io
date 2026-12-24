@@ -432,9 +432,9 @@
     },
     tools(redraw) {
       const button = (text, value) => el('button', { type: 'button', text, 'aria-pressed': String(onlyLean === value), onclick() { onlyLean = value; redraw(); } });
-      return el('div', { class: 'ln-tools' }, [
+      return el('div', { class: 'list-tools' }, [
         el('div', { class: 'seg', role: 'group', 'aria-label': 'Which problems to list' }, [button('All ' + PROBLEMS.length, false), button('With Lean ' + withLean.length, true)]),
-        el('ul', { class: 'ln-legend', 'aria-label': 'What the dots mean' }, Object.keys(LEGEND).map(k => el('li', null, [el('span', { class: 'dot l-' + k }), LEGEND[k]])))
+        el('ul', { class: 'list-key', 'aria-label': 'What the dots mean' }, Object.keys(LEGEND).map(k => el('li', null, [el('span', { class: 'dot l-' + k }), LEGEND[k]])))
       ]);
     },
     // The problem in the address. Without one, the first problem that has a Lean proof.
