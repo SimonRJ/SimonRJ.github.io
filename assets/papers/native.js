@@ -4,7 +4,7 @@
 const edition=document.getElementById('edition');
 const P=window.PAPER=edition?window.PAPER:JSON.parse(document.getElementById('paper-data').textContent);
 function startReader(){
- const reader=document.createElement('script');reader.src='../assets/reader.js?v=087f268325';document.head.append(reader);
+ const reader=document.createElement('script');reader.src='../assets/reader.js?v=09b6db9c46';document.head.append(reader);
 }
 if(edition && new URLSearchParams(location.search).get('edition')==='guide'){
  edition.textContent='Original paper';edition.href=location.pathname;
@@ -67,7 +67,7 @@ const scenes=window.paperScenes;
       }
     }
   }
-  function mount(box,scene) {
+  function mount(box,scene,start) {
     box.classList.add('demo','motion');
     box.innerHTML='<h3></h3><div class="frames"><button type="button" class="run">Play</button>'+
       '<button type="button" aria-label="Previous frame">‹</button><input type="range" min="0" step="1" aria-label="Animation frame">'+
@@ -92,8 +92,10 @@ const scenes=window.paperScenes;
     }
     function draw(frame) {
       at=Math.max(0,Math.min(frame,last));
+      const before=[...svg.children];
       svg.replaceChildren();
       out.textContent=scene.draw(at,g);
+      window.smoothSvg?.(svg,before);
       svg.setAttribute('aria-label',scene.title+'. '+out.textContent);
       out.setAttribute('aria-live',timer?'off':'polite');
       fit(svg);
@@ -125,12 +127,12 @@ const scenes=window.paperScenes;
         e.preventDefault();e.stopPropagation();move(at+(e.key==='ArrowRight'?1:-1));
       }
     });
-    draw(0);
+    draw(+start||0);
   }
 
   if(!edition)window.READER_VIZ=[...((P.guide||P.written||P.pictures)&&window.READER_VIZ||[]),(viz,H)=>{
     viz.example=box=>{box.classList.add('demo');window.paperExample(box)};
-    Object.entries(scenes).forEach(([name,scene])=>{viz[name]=box=>mount(box,scene)});
+    Object.entries(scenes).forEach(([name,scene])=>{viz[name]=(box,at)=>mount(box,scene,at)});
   }];
 
 // Set the front matter as a printed title page: title, one line of names, then the abstract.

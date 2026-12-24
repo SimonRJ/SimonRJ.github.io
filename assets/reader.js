@@ -132,14 +132,14 @@ function narrow() { return innerWidth < (window.paperNarrowBelow || 960); }
 /* ---------- the panel ---------- */
 /* Only a picture made for this very part is shown beside its explanation. */
 var shown = null;
-function picture(x) { return x.viz && VIZ[x.viz] ? { key: x.viz } : null; }
+function picture(x) { return x.viz && VIZ[x.viz] ? { key: x.viz, at: x.at } : null; }
 function mountPicture(slot, show) {
  // Keep a running animation when the pointer moves to a part with the same picture.
- if (!shown || shown.key !== show.key) {
+ if (!shown || shown.key !== show.key || shown.at !== show.at) {
   var box = doc.createElement('div'), v = doc.createElement('div');
   v.className = 'viz'; v.id = 'viz'; box.className = 'p-show'; box.append(v); slot.replaceWith(box);
-  shown = { key: show.key, box: box };
-  VIZ[show.key](v); math(v); window.visualGuide?.decorate(v, show.key);
+  shown = { key: show.key, at: show.at, box: box };
+  VIZ[show.key](v, show.at); math(v); window.visualGuide?.decorate(v, show.key);
  } else slot.replaceWith(shown.box);
  shown.box.querySelectorAll('.p-cap').forEach(function (n) { n.remove(); });
  var info = (P.pics || {})[show.key];
@@ -161,9 +161,11 @@ function render(el, isPreview) {
  if (x.sym && x.sym.length) out += '<div class="p-sym"><h3>The symbols</h3><dl>' + x.sym.map(function (s) { return '<div><dt>' + tex(s[0]) + '</dt><dd>' + s[1] + '</dd></div>'; }).join('') + '</dl></div>';
  var show = picture(x);
  if (show) out += '<div id="pshow"></div>';
+ if (x.work) out += '<div class="p-work" id="pwork"></div>';
  if (x.detail) out += '<div class="p-detail"><h3>In plain terms</h3>' + x.detail + '</div>';
  if (x.deep) out += '<div class="p-deep"><h3>In more depth</h3><p>' + x.deep + '</p></div>';
  if (x.why) out += '<div class="p-why"><h3>Why it is here</h3><p>' + x.why + '</p></div>';
+ if (x.check) out += '<div class="p-check" id="pcheck"></div>';
  if (x.flow && (x.flow.from || x.flow.to)) out += '<div class="p-flow"><h3>The thread of the argument</h3><ol>' +
   [['from', 'Just before'], ['here', 'You are here'], ['to', 'This leads to']].map(function (w) {
    var id = x.flow[w[0]]; if (w[0] === 'here') return '<li class="now"><span>' + w[1] + '</span><b>' + x.head + '</b></li>';
@@ -180,10 +182,78 @@ function render(el, isPreview) {
   catch (error) { console.error('Formula walkthrough',error); }
  }
  if (show) mountPicture($('#pshow'), show);
+ if (x.work) worked($('#pwork'), x.work);
+ if (x.check) checkYourself($('#pcheck'), x.check);
  doc.body.classList.add('has-sel');
  doc.body.classList.remove('sheet-min');
  if (typeof P.selected === 'function') P.selected(id, i, walk.length, !!isPreview);
  $('#panel').scrollTop = 0;
+}
+/* Between two states of a picture, shapes glide to their new places and new ones fade in. */
+var MOVES = { rect: ['x', 'y', 'width', 'height'], circle: ['cx', 'cy', 'r'], line: ['x1', 'y1', 'x2', 'y2'], text: ['x', 'y'], polygon: ['points'] };
+window.smoothSvg = function (svg, before, time) {
+ var now = Array.prototype.slice.call(svg.children), run = svg.run = (svg.run || 0) + 1;
+ if (reduce || !before.length || now.length > 420 || before.length > 420) return;
+ function look(n) { return n.tagName + (n.tagName === 'text' ? n.textContent : '') + '|' + n.getAttribute('fill') + '|' + n.getAttribute('stroke'); }
+ function nums(n) { return MOVES[n.tagName].map(function (a) { return n.getAttribute(a) || '0'; }).join(' ').split(/[ ,]+/).map(Number); }
+ var pool = {}, jobs = [], fresh = [];
+ before.forEach(function (n) { if (MOVES[n.tagName]) (pool[look(n)] = pool[look(n)] || []).push(n.goal || nums(n)); });
+ now.forEach(function (n) {
+  if (!MOVES[n.tagName]) return;
+  var a = (pool[look(n)] || []).shift(), b = nums(n);
+  if (!a || a.length !== b.length) fresh.push(n);
+  else if (a.some(function (v, i) { return Math.abs(v - b[i]) > .5; })) { n.goal = b; jobs.push([n, a, b]); }
+ });
+ function put(n, v) {
+  if (n.tagName === 'polygon') { var p = []; for (var i = 0; i < v.length; i += 2) p.push(v[i].toFixed(1) + ',' + v[i + 1].toFixed(1)); n.setAttribute('points', p.join(' ')); }
+  else MOVES[n.tagName].forEach(function (a, i) { n.setAttribute(a, v[i]); });
+ }
+ fresh.forEach(function (n) { if (n.animate) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: (time || 420), easing: 'ease-out' }); });
+ if (!jobs.length) return;
+ var t0 = performance.now(), T = time || 420;
+ jobs.forEach(function (j) { put(j[0], j[1]); });
+ (function step(t) {
+  if (svg.run !== run) return;
+  var u = Math.min(1, Math.max(0, (t - t0) / T)), e = 1 - Math.pow(1 - u, 3);
+  jobs.forEach(function (j) { put(j[0], j[1].map(function (v, i) { return v + (j[2][i] - v) * e; })); });
+  if (u < 1) requestAnimationFrame(step);
+ })(t0);
+};
+/* A small calculation that appears line by line, and a question to try. Both come from the notes of the paper. */
+var workTimer;
+function worked(box, lines) {
+ clearTimeout(workTimer);
+ var at = 0, going = false;
+ box.innerHTML = '<h3>Work it out, step by step</h3><ol></ol><div class="p-row"><button type="button" class="btn" data-w="next">Next step</button><button type="button" class="btn" data-w="play">Play</button><span aria-live="polite"></span></div>';
+ var ol = $('ol', box), next = $('[data-w=next]', box), play = $('[data-w=play]', box);
+ function add() {
+  var l = lines[at++], li = h('li', at === lines.length ? { 'class': 'end' } : null, '<div class="w-tex">' + l[0] + '</div>' + (l[1] ? '<div class="w-why">' + l[1] + '</div>' : ''));
+  ol.append(li); math(li);
+  if (!reduce && li.animate && at > 1) li.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'ease-out' });
+  buttons();
+ }
+ function buttons() {
+  next.textContent = at < lines.length ? 'Next step' : 'Start again';
+  play.textContent = going ? 'Pause' : 'Play'; play.hidden = at >= lines.length;
+  $('.p-row span', box).textContent = 'Step ' + at + ' of ' + lines.length;
+ }
+ function stop() { going = false; clearTimeout(workTimer); buttons(); }
+ function run() { if (!going || !doc.body.contains(box)) return; add(); if (at >= lines.length) stop(); else workTimer = setTimeout(run, 1900); }
+ next.onclick = function () { stop(); if (at >= lines.length) { ol.innerHTML = ''; at = 0; } add(); };
+ play.onclick = function () { if (going) stop(); else { going = true; run(); } };
+ add();
+}
+function checkYourself(box, q) {
+ var opts = q[1].map(function (t, i) { return [t, !i]; }), n = q[0].length % opts.length;
+ opts = opts.slice(n).concat(opts.slice(0, n));
+ box.innerHTML = '<h3>Check yourself</h3><p>' + q[0] + '</p><div class="p-opts">' + opts.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + o[0] + '</button>'; }).join('') + '</div><p class="p-ans" aria-live="polite"></p>';
+ math(box);
+ $$('button', box).forEach(function (b) { b.onclick = function () {
+  var right = opts[+b.dataset.i][1];
+  $$('button', box).forEach(function (c) { c.classList.remove('yes', 'no'); });
+  b.classList.add(right ? 'yes' : 'no');
+  var a = $('.p-ans', box); a.innerHTML = right ? '<b>Right.</b> ' + q[2] : '<b>Not this one.</b> Look at the explanation above and try again.'; math(a);
+ }; });
 }
 function stripTags(s) { return s.replace(/<[^>]+>/g, ''); }
 function kindClass(k) {

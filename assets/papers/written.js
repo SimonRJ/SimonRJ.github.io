@@ -45,12 +45,12 @@ function lesson(o){
   next:o.next,labels:o.next.map(k=>scenes[k]?.title||(widgets.find(w=>w[0]===k)||[])[1]),art};
 }
 window.READER_VIZ=[(viz,H)=>{
- for(const [name,title,build] of widgets)viz[name]=box=>{
+ for(const [name,title,build] of widgets)viz[name]=(box,arg)=>{
   box.classList.add('demo');box.innerHTML='';
   const el=(t,text,cls)=>{const n=document.createElement(t);if(text!=null)n.textContent=text;if(cls)n.className=cls;box.append(n);return n};
   el('h3',title);
-  const tools={box,H,el,
-   canvas(h=186,label=title){const svg=make('svg',{viewBox:'0 0 320 '+h,role:'img','aria-label':label});box.append(svg);return {clear(){svg.replaceChildren();return painter(svg)},svg}},
+  const tools={box,H,el,arg, // arg is the starting state a note asks for, written viz@arg
+   canvas(h=186,label=title){const svg=make('svg',{viewBox:'0 0 320 '+h,role:'img','aria-label':label});box.append(svg);return {clear(){const before=[...svg.children];svg.replaceChildren();queueMicrotask(()=>window.smoothSvg?.(svg,before,260));return painter(svg)},svg}},
    slider(label,min,max,value,go,step=1){const w=el('label',label+' '),n=document.createElement('input'),b=document.createElement('b');n.type='range';n.min=min;n.max=max;n.step=step;n.value=value;b.textContent=value;w.append(b,n);
     n.oninput=()=>{b.textContent=n.value;go(+n.value)};n.set=v=>{n.value=v;b.textContent=v};return n},
    pick(label,opts,go){const w=el('label',label+' '),n=document.createElement('select');opts.forEach(o=>{const [v,t]=Array.isArray(o)?o:[o,o];n.add(new Option(t,v))});w.append(n);n.onchange=()=>go(n.value);return n},

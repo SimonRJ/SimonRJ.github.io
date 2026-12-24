@@ -55,573 +55,1101 @@
 @l K | With indices, a number of tableaux.
 = 1t2yhuwd | block Abstract
 The page in three sentences | The abstract names the conjecture, the author of the proof (Tatsuyuki Hikita) and the idea. | Come back to it at the end. | coef
++ The four sentences follow the order of the page. First the objects: a timetable of talks becomes a network, and colourings of the network become a polynomial. Then the claim: written with the right building blocks, this polynomial has no minus signs. Then the reason: the numbers in front are chances in a game with falling boxes.
 = rcqor340 | The Stanley–Stembridge conjecture states that the chromatic symmetric 
 The conjecture | It is about colourings of certain networks. A long sum over colourings is written with simple pieces, and the numbers in front should not be negative. | It was open for more than 30 years. | try-0
++ Three words need a first idea. A <b>unit interval graph</b> is the network of talks of equal length that overlap. The <b>chromatic symmetric function</b> is a list of all allowed colourings, written as one long sum. The <b>elementary symmetric functions</b> are the simplest building blocks of such sums.
++ “Non-negative combination” means: when the long sum is taken apart into these blocks, every block is added and none is subtracted.
+~ coef@path with 3 points
 = 1xgsq4xl | We explain Hikita’s proof.
 The proof | Hikita posted it in October 2024. | You are going to see a complete explanation, with two borrowed theorems. | drop
++ Two theorems of other authors are quoted and marked as such: one by Abreu and Nigro, one by Guay-Paquet. Everything else, including all calculations with probabilities, is proved here.
 = dsip1b2t | The coefficients are, up to an explicit factor, probabilities in a ran
 The trick | The numbers are probabilities, up to a known positive factor. A probability cannot be negative. | It is one of the most elegant ideas on this site. | drop
++ The “explicit factor” is a product of factorials, for example $3!\cdot2!$ for a pile with rows of length 3 and 2. A product of factorials is never negative, and neither is a probability. So their product is not negative either.
++ A <b>standard tableau</b> is a pile of boxes numbered $1,2,3,\dots$ in the order in which they fell.
+~ tree@4
 = rrb8kti | block 1. Introduction
 Talks, rooms and colours | We translate a timetable into a network and count colourings. | You need no knowledge of symmetric functions. | stairs
++ First we see where the network comes from. Then we count its colourings, first with plain numbers and then with variables. At the end of the section stands the conjecture, and an example which shows that it would be false for other networks.
 = 1b5td3l1h | Imagine n talks of equal length, numbered by their starting time.
 A conference | All talks last equally long, but they start at different times. | It is the model for the whole page. | stairs
++ Think of a conference where every talk lasts one hour. Talk 1 begins first, talk 2 second, and so on. The times may be arbitrary, for example 9:00, 9:20, 9:50, 10:10. Only one thing will matter in the end: which talks overlap.
++ The number $n$ stays general, so everything we prove holds for 4 talks and for 4,000.
 = h7gco114 | Two talks that overlap cannot be in the same room.
 One room, one talk | Whoever overlaps needs different rooms. | It is the condition for the colouring. | try-0
++ With the times 9:00, 9:20, 9:50 and 10:10 talk 1 ends at 10:00. So it overlaps the talks 2 and 3 but not talk 4. The talks 1 and 4 may share a room, the talks 1 and 2 may not.
 = 8q0a9317 | Draw a point for each talk and a line for each overlap.
 From timetable to network | Points are talks, lines are conflicts. | Now the question becomes one about networks. | stairs
++ In the example the lines are 1–2, 1–3, 2–3, 2–4 and 3–4. The clock times are now forgotten; the picture keeps only the conflicts.
++ This is how mathematicians treat many planning problems, from exam timetables to radio frequencies: things become points, conflicts become lines.
 = 10uo9bg12 | Such a picture is called a unit interval graph.
 The name | Each talk is an interval of time, and all have the length 1. | These are special networks: not every network can arise in this way. | stairs
++ “Unit” stands for the equal length, “interval” for a piece of time. If talks could have different lengths, one very long talk could overlap three short ones that do not overlap each other. With equal lengths this is impossible, and Section 1 ends by showing that this matters.
+~ try-2
 = 1vhb4gx28 | A proper colouring gives each point a colour (a room) so that joined p
 Proper colourings | Rooms become colours. Joined points never have the same colour. | You can try it in the activity. | try-0
++ Joined points are called neighbours. For a triangle you need three colours. For a path $1$–$2$–$3$ two colours are enough: red, blue, red.
++ A colour may be used many times, as long as no two of its points are joined. In the picture you can try to break the rule; it will tell you where.
+? A path has the points 1–2–3. How many proper colourings are there with exactly 2 colours available? | 2 | 6 | 8 | Point 1 has 2 choices, and after that each neighbour must take the other colour.
 = fit5b41c | We can store the whole timetable in a short list of numbers.
 A short description | Instead of a picture we want a list of numbers. | It will control the falling boxes later. | stairs
++ A drawing is good for the eye but bad for a proof. A list of numbers can be compared, sorted and changed step by step. In Section 5 we will change one entry of the list by 1 and watch what happens.
 = ug0oar1h | For talk j let e(j) be the number of talks that are over when j starts
 The number e(j) | If talk 5 starts when talks 1 and 2 are over, $e(5)=2$. | So each talk gets one number. | stairs
++ In the example with the times 9:00, 9:20, 9:50, 10:10 nothing is over when talks 1, 2 and 3 start, and talk 1 is over when talk 4 starts. So the list is $0,0,0,1$.
+> talk 1 starts at 9:00 | nothing is over: $e(1)=0$
+> talk 2 starts at 9:20 | talk 1 runs until 10:00: $e(2)=0$
+> talk 3 starts at 9:50 | still nothing is over: $e(3)=0$
+> talk 4 starts at 10:10 | talk 1 is over: $e(4)=1$
 = 1oyg4u318 | Then j overlaps exactly the earlier talks e(j)+1,\dots,j-1 .
 Read off the conflicts | With $e(5)=2$ talk 5 overlaps the talks 3 and 4. | The list contains the whole network. | stairs
++ Why are the finished ones exactly the first ones? All talks have the same length, so they end in the same order in which they start. If two talks are over, they must be the talks 1 and 2.
++ So the single number $e(j)$ tells everything about the earlier neighbours of talk $j$.
 = 1ml4mop15 | The list satisfies 0\leq e(j)\lt j and never goes down.
 A staircase | The numbers rise or stay the same, because a later talk cannot have fewer finished ones. For three talks there are five lists: $000,001,002,011,012$. | You can change the steps in the activity. | try-1
++ The first condition says that a talk cannot be over before it has begun. The second says that finished talks stay finished. Every list with these two properties really comes from a timetable, so we may work with lists only.
++ The number of such lists is $1,2,5,14,42,\dots$, the famous Catalan numbers.
+? Which of these lists is a timetable? | 0,0,1,1 | 0,1,0,2 | 0,0,3,1 | The list must never go down, and $e(j)$ must be smaller than $j$.
 = wlkp9nl | Now count more precisely.
 More than the number | We also record which colours are used, and how often. | So we get a polynomial instead of a number. | try-0
++ The plain number of colourings with 3 colours is only one number. We want to see <b>how often each colour is used</b>, because that information will show a pattern that the plain number hides.
 = j29i3tv | Give each colour a variable x_1,x_2,\dots .
 Colours become variables | Colour 1 is $x_1$, colour 2 is $x_2$, and so on. | A product tells which colours occur. | try-0
++ These variables are not unknowns to be solved for. They are labels that can be multiplied. In algebra $x_1\cdot x_1=x_1^2$ then records automatically that colour 1 was used twice.
++ There is no limit to the number of colours, so the list of variables never ends.
 = vsi1gl1l | A colouring contributes the product of the variables of its colours.
 The contribution of a colouring | If two talks are in room 1 and one in room 3, it is $x_1^2x_3$. | Colourings with the same use of rooms give the same product. | try-0
++ For the path $1$–$2$–$3$ with the colours red, blue, red and the names $x_1$ for red and $x_2$ for blue the product is $x_1x_2x_1=x_1^2x_2$. The colouring blue, red, blue gives $x_1x_2^2$.
++ Different colourings can give the same product. Then the product is counted several times, and the number in front of it grows.
 = 1eioy3o2e | The sum over all proper colourings is the chromatic symmetric function
 Stanley’s function | It contains the chromatic polynomial as a special case but much more information. “Symmetric” means that renaming the colours changes nothing. | It is the main object of the problem. | try-0
++ If you put $x_1=x_2=x_3=1$ and all other variables 0, every colouring with the three colours counts 1. So you get back the ordinary number of colourings. The function therefore contains the answers for all numbers of colours at once.
++ It is symmetric because the names of the colours are arbitrary: exchanging red and blue everywhere turns proper colourings into proper colourings.
 = earik51e | For a complete graph with k points all colours are different.
 The simplest network | All talks overlap, so each needs its own room. | We calculate its function. | coef
++ “Complete” means that every two points are joined. In the timetable all talks begin before the first one ends. Nobody can share a room, so $k$ talks need $k$ different rooms.
 = 1ubopqy1c | The sum of all products of k different variables is called
 The simple pieces | For $k=2$: $x_1x_2+x_1x_3+x_2x_3+\cdots$ | They are called elementary symmetric functions. | coef
++ Here order plays no role: $x_1x_2$ and $x_2x_1$ are the same product and are written once. With only three variables, $e_1=x_1+x_2+x_3$, $e_2=x_1x_2+x_1x_3+x_2x_3$ and $e_3=x_1x_2x_3$.
+? What is $e_2$ at $x_1=1$, $x_2=2$, $x_3=3$? | 11 | 6 | 12 | $1\cdot2+1\cdot3+2\cdot3=2+3+6=11$.
 = 12gfthe1o | e_k=x_1x_2\cdots x_k+\cdots,\qquad\text{so}\quad X=k!\,e_k\ \text{ for
 The function of the complete network | Each choice of $k$ colours can be distributed in $k!$ ways. So we get $k!$ times the simple piece. | It is the first example of the conjecture: the coefficient is positive. | coef
++ Take $k=3$ and the colours 1, 2, 5. The product $x_1x_2x_5$ appears once in $e_3$. But the three talks can receive these colours in $3!=6$ orders. So it appears 6 times in $X$.
+> X=\text{sum over all colourings} | every colouring uses 3 different colours
+> \text{colours } \{1,2,5\}:\ 6 \text{ orders} | each gives the same product $x_1x_2x_5$
+> $X=6\,e_3=3!\,e_3$ | the same happens for every choice of three colours
 = tiidzr21 | For a general graph X can be written in exactly one way as a sum of pr
 Everything can be built | Each symmetric function is a unique combination of products of simple pieces. | It is a classical theorem. | coef
++ An example of such a sum: $x_1^2x_2+x_1x_2^2+3x_1x_2x_3+\cdots$ is equal to $e_2e_1$, and nothing else in these building blocks gives it. “In exactly one way” is important: only then can we speak of <b>the</b> coefficients.
++ This is like writing a number with powers of ten: there is one way to do it, so the digits have a meaning.
 = 1mqwrgf24 | We write e_\lambda=e_{\lambda_1}e_{\lambda_2}\cdots for a list \lambda
 Notation for products | $e_{(2,1)}=e_2e_1$. | The lists $\lambda$ are partitions of $n$. | coef
++ The list $\lambda$ is a way of writing $n$ as a sum, with the largest part first. For $n=4$ there are five: $4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$. So for four talks $X$ has at most five coefficients.
 = 1ga84m51f | For example, for three talks of which only neighbours overlap,
 Three talks in a row | Talk 1 overlaps 2, and 2 overlaps 3, but 1 and 3 do not overlap. | It is the smallest interesting example. | coef
++ This is the path $1$–$2$–$3$, or in list form $0,0,1$. Two kinds of colourings exist: with three different colours, or with the outer talks in the same room.
+~ coef@path with 3 points
 = 594vkt8 | X=3\,e_3+e_2e_1.
 Its function | $3e_3+e_2e_1$: both numbers are positive. | We will return to this example several times. | coef
++ You can check this by counting two products.
+> $x_1^2x_2$ | only one colouring: colour 1 outside, colour 2 in the middle. So it occurs once.
+> $x_1x_2x_3$ | all $3!=6$ orders are proper. So it occurs 6 times.
+> $e_2e_1$ contains $x_1^2x_2$ once and $x_1x_2x_3$ three times | choose which variable comes from $e_1$
+> $X=e_2e_1+3\,e_3$ | one $e_2e_1$ is needed, and $6-3=3$ products are left for $e_3$
 = 1gb4dnxz | Conjecture 1 (Stanley and Stembridge, 1993).
 The conjecture | It is the subject of the page. | Its history began in 1993. | coef
++ Richard Stanley worked at MIT, John Stembridge at the University of Michigan. They met the question while studying certain sums of products from a table, the subject of Problem 19 on this site.
 = 1hsida32u | For a graph of overlapping talks of equal length, all coefficients c_\
 No negative number | For every timetable each coefficient is at least 0. | It is a statement about infinitely many networks. | coef
++ With a computer one can test millions of timetables, and no negative number ever appears. But there are infinitely many timetables. So one needs a reason, not a test.
++ The formula says: every $c_\lambda$ is $0$ or a positive number, whatever the timetable and whatever $\lambda$.
 = 1n2910gn | For other graphs it can fail.
 A condition is needed | The claim is not true for all networks. | The next example shows it. | try-3
++ A good theorem uses every one of its assumptions. If “equal length” could be dropped, the proof would not have to use it. The next lines show that it cannot be dropped.
 = 1oga1mh15 | Take a star with one centre and three outer points.
 A star | One talk overlaps three others that do not overlap each other. This picture is called a claw. | It cannot come from talks of equal length. | try-2
++ The centre is a long talk, say from 9 to 12. The outer points are three short talks that follow each other within this time. Each short one overlaps the long one, but no two short ones overlap. This needs different lengths.
+? Why can talks of equal length never form a claw? | A talk of one hour cannot overlap three separate talks of one hour | Four talks always need four rooms | A claw has too many lines | The middle talk lies between the first and the last. So a talk that overlaps both the first and the last must be longer than the middle one, which takes one hour.
 = 1mk9hj9f | Our program finds
 Calculated | The coefficients can be found by hand or by computer. | Look at the signs. | try-3
++ You can do it with the same method as for the path: count how often $x_1^3x_2$, $x_1^2x_2x_3$ and $x_1x_2x_3x_4$ occur, and then remove one building block after the other.
 = shpdxyk | X=4\,e_4+5\,e_3e_1-2\,e_2e_2+e_2e_1e_1.
 A negative number | In front of $e_2e_2$ stands $-2$. | So the condition on the talks is essential. | try-3
++ How can a coefficient be negative if colourings are only added? Because the building blocks overlap in what they contain. After taking the right amount of $e_2e_1e_1$ there are too many products of the type $x_1^2x_2^2$, and two copies of $e_2e_2$ must be taken away again.
+> $x_1^3x_2$ occurs once | centre colour 2, the three others colour 1. Only $e_2e_1e_1$ contains it, so its coefficient is 1.
+> $x_1^2x_2^2$ occurs 0 times | two colours each used twice are impossible in a claw
+> $e_2e_1e_1$ contains $x_1^2x_2^2$ twice | so two copies too many have appeared
+> coefficient of $e_2e_2$: $0-2=-2$ | a subtraction is unavoidable
 = ja9c8vj | block 2. Probabilities
 From coefficients to shares | We divide each coefficient by a natural number and find something surprising. | It is the beginning of the proof. | coef
++ The step from “never negative” to “probability” sounds bold. The next lines make it natural: after a small change the numbers do not only stay positive, they also add up to 1.
 = 18lu90v16 | Divide each coefficient by \lambda_1!\lambda_2!\cdots .
 The right divisor | For $\lambda=(2,1)$ divide by $2!\cdot1!=2$. | It is the number that belongs to separate groups. | coef
++ This number is what you get for a timetable with separate groups of sizes $\lambda_1,\lambda_2,\dots$ In that case the conjecture is obvious, and the share is exactly 1. So we measure every timetable against the simplest ones.
 = 1am4q9212 | In the example: \frac3{3!}+\frac1{2!\,1!}=\frac12+\frac12=1 .
 In the example | One half and one half. | Together exactly 1. | coef
++ The first fraction belongs to $e_3$, the second to $e_2e_1$. For the path with four talks the same calculation gives $\frac4{24}+\frac2{6}+\frac2{4}=\frac16+\frac13+\frac12=1$.
+> $\dfrac{3}{3!}=\dfrac36=\dfrac12$ | the share of $e_3$
+> $\dfrac{1}{2!\cdot1!}=\dfrac12$ | the share of $e_2e_1$
+> $\dfrac12+\dfrac12=1$ | the bar is full
+~ allshares@path with 3 points
 = 11vrdp7g | This is no accident.
 Not by chance | It holds for every network, even for the star. | The lemma follows. | coef
++ Try other graphs in the picture. The bar is always filled exactly. For the claw one share is negative, and the others make up for it; there the shares cannot be probabilities.
+~ allshares@claw
 = 1myzpu423 | For each graph with n points \displaystyle\sum_\lambda\frac{c_\lambda}
 Lemma 2: the shares add up to 1 | Like the chances of all results of a die. | So it is natural to think of probabilities. | coef
++ The lemma holds for <b>every</b> graph, also for the claw. So it does not prove the conjecture. But it tells us what kind of numbers we are dealing with: numbers that add up to 1. If they are also not negative, they are probabilities.
+~ allshares@path with 4 points
 = ob60ao2g | In X the product x_1x_2\cdots x_n occurs n! times, because if all colo
 Count one special product | Each of the $n$ talks has its own colour; there are $n!$ ways, and all are allowed. | We count the same product in the pieces. | coef
++ Among all products we choose the one in which every colour from 1 to $n$ is used exactly once. Then there is no danger of a conflict, whatever the graph looks like. That is why the answer does not depend on the graph.
 = 1vvh2mu2c | In e_\lambda it occurs \frac{n!}{\lambda_1!\lambda_2!\cdots} times: di
 On the other side | For $e_2e_1$ and three variables: choose which two go into the first factor, 3 ways, that is $\frac{3!}{2!\,1!}$. | So each piece contributes a known number. | coef
++ In general: we have $n$ different variables and boxes of sizes $\lambda_1,\lambda_2,\dots$ to put them into. The order inside a box does not matter, so $n!$ is divided by the factorial of each box size.
+> $e_2e_1$ and the variables $x_1,x_2,x_3$ | one variable must come from $e_1$, two from $e_2$
+> $x_1$ from $e_1$, or $x_2$, or $x_3$ | 3 ways
+> $\dfrac{3!}{2!\,1!}=\dfrac62=3$ | the formula agrees
 = 1un1bql17 | So n!=\sum_\lambda c_\lambda\,\frac{n!}{\lambda_1!\lambda_2!\cdots} .
 Compare | Divide by $n!$ and you have the lemma. | It is proved. | coef
++ Both sides count the same thing: how often $x_1x_2\cdots x_n$ occurs in $X$. On the left directly, on the right through the building blocks. Now divide both sides by $n!$, and the statement of the lemma stands there.
 = 157tb21a | If the shares are probabilities, what is the experiment?
 Which experiment? | If the shares are chances, chances of what? | Finding the experiment was the great step. | drop
++ To speak of probabilities one needs an experiment: a die, a card, a queue at a counter. Until 2024 nobody knew one that fits these numbers. The conjecture had been attacked with geometry, algebra and long case distinctions.
 = 1x4tt0b2c | Hikita found one: boxes fall into columns, one for each talk, and \lam
 Falling boxes | For each talk one box falls. At the end the pile has a shape, and $\lambda$ tells how long its rows are. | You can let the boxes fall in the picture. | drop
++ After the last box we look only at the shape of the pile, not at the numbers. If the rows have the lengths 3 and 1, the result is $\lambda=(3,1)$. The chance of this result is supposed to be the share of $e_3e_1$.
+~ drop
 = ha5kta25 | If one can prove this, the conjecture follows at once, because probabi
 Why this proves the conjecture | Chances are never negative, so neither are the coefficients. | Everything else on this page is the proof that the experiment is the right one. | drop
++ The logic is short. A chance lies between 0 and 1. The coefficient is the chance times a product of factorials. So it is not negative. But first one must prove that chance and share are really equal, and that takes the rest of the page.
 = mse6cbi | block 3. The q -analogue
 A dial for finer counting | We introduce a number $q$. For $q=1$ nothing changes. | With $q$ the proof becomes easier, not harder. | coef
++ Why make things more complicated? Because a finer statement can be easier to prove. With $q$ one sees more structure: some equalities that look accidental at $q=1$ become visible as a pattern.
 = 83x73j19 | John Shareshian and Michelle Wachs refined the count.
 A refined count | It was introduced in 2012 and 2016. | It contains more information than Stanley’s function. | coef
++ Their idea appeared in a long paper of 2016. It connected colourings with the geometry of Hessenberg varieties, which is mentioned at the end of this page.
 = xpklnsg | Number the colours.
 Colours are numbers | Room 1, room 2, room 3, and so on. | Now one can say which colour is larger. | try-0
++ Until now colours were just names. Now they have an order: $1<2<3<\cdots$. The talks have an order too, by their starting time. So for each line we can compare the two orders.
 = 1on4nlz1d | A line between talks i\lt j is a rise if j has the larger colour.
 Rises | Talk 2 overlaps talk 1 and has the larger room number: a rise. | Each line is a rise or not. | try-0
++ Example: talk 1 has colour 3 and talk 2 has colour 5: a rise. If talk 1 has colour 5 and talk 2 has colour 3, it is not a rise. Equal colours cannot occur on a line.
+? The path 1–2–3 has the colours 2, 5, 1. How many rises are there? | 1 | 0 | 2 | From talk 1 to 2 the colour goes from 2 up to 5: a rise. From talk 2 to 3 it goes down.
 = j1dbd3z | A colouring with r rises gets the weight q^r .
 The weight | With 3 rises the weight is $q^3$. | So the colourings are sorted by rises. | try-0
++ So colourings are sorted into drawers: no rise, one rise, two rises, and so on. The exponent of $q$ is the label of the drawer.
 = 1birxdl2o | X(q)=\sum_{\text{proper colourings}}q^{\text{number of rises}}\cdot(\t
 The refined function | For $q=1$ all weights are 1, and we have Stanley’s function again. | The coefficients are now polynomials in $q$. | coef
++ For the path with three talks the result is $X(q)=(1+q+q^2)\,e_3+q\,e_2e_1$. At $q=1$ this is $3e_3+e_2e_1$, as before. The coefficient of $e_3$ now says more than “3”: one part in each of three drawers.
 = a77cz41f | Numbers also get a dial: [k]=1+q+\cdots+q^{k-1}=\frac{q^k-1}{q-1} and 
 Numbers with a dial | $[3]=1+q+q^2$. For $q=1$ this is 3, for $q=2$ it is 7. | They replace ordinary numbers in all formulas. | coef
++ These “$q$-numbers” behave much like ordinary numbers. The two forms are equal because $(q-1)(1+q+\dots+q^{k-1})=q^k-1$: when you multiply out, everything in the middle cancels.
+> $[4]=1+q+q^2+q^3$ | four terms
+> at $q=1$: $1+1+1+1=4$ | the usual number
+> at $q=2$: $1+2+4+8=15$ | and $\frac{2^4-1}{2-1}=15$
+> $[3]!=[1][2][3]=1\cdot(1+q)(1+q+q^2)$ | the $q$-version of $3!=6$
+~ dial@4
 = atepu11i | The fraction also makes sense for negative k : for example [-1]=-\frac
 Negative numbers too | $[-1]=\frac{q^{-1}-1}{q-1}=-\frac1q$. For $q=1$ this is $-1$. | We will need them for the probabilities. | share
++ Try it in the picture: a number and its $q$-version always have the same sign. That will be used in Lemma 5.
+> $[-1]=\dfrac{q^{-1}-1}{q-1}$ | put $k=-1$ into the fraction
+> $=\dfrac{(1-q)/q}{q-1}$ | write the top over the denominator $q$
+> $=-\dfrac1q$ | because $1-q=-(q-1)$
+~ dial@-1
 = ghbvge3q | If the talks form separate groups of sizes \alpha_1,\alpha_2,\dots , o
 Lemma 3: separate groups | If the conference has breaks in which everything is over, the function is a product with one factor for each group. | These are the simplest cases, and the proof will be reduced to them. | coef
++ Such a timetable has pauses during which no talk is running, for example a coffee break. The graph falls apart into complete pieces. Every coefficient except one is 0: only the product of the group sizes occurs.
++ These timetables are the starting points of the proof in Section 5: there the answer is known without any theory.
 = ria01i12 | In a group of k talks all colours are different.
 One group | Everybody overlaps everybody. | $k$ different colours are needed. | coef
++ As in Section 1, but now each order of the colours has its own weight.
 = 1q39kjj11 | We must sum q^{\text{rises}} over all their orders.
 Which sum | For each order of the colours count the rises. | We need a trick to add them all. | coef
++ For two talks the orders are 1,2 (one rise) and 2,1 (no rise). Together $1+q=[2]$. For three talks there are six orders, and the sum is $1+2q+2q^2+q^3$.
+~ insert@4
 = 1qep31p2q | Insert the colours from the smallest to the largest: the i th colour c
 Insert one after the other | The smallest colour first, then the next. | Each new one has more places to choose from. | coef
++ The trick is to build an order step by step instead of looking at finished orders. Each new colour is larger than all that are already there. Follow it in the picture with three talks.
+~ insert@2
 = 10n4fjk1j | The number of earlier talks with a smaller colour is then 0,1,\dots,i-
 New rises | The new colour is larger than all before. It makes a rise with each earlier talk that already has a colour: from 0 to $i-1$. | Every number occurs once. | coef
++ Suppose that talks 1 and 4 already have colours and the new one goes to talk 3. It makes a rise with talk 1, because that talk is earlier and has a smaller colour. With talk 4 it makes none, because there the later talk has the smaller colour.
++ So the number of new rises is the number of coloured talks before it, and each number from 0 to $i-1$ occurs for exactly one place.
+~ insert@3
 = 1m932xut | This gives the factor 1+q+\cdots+q^{i-1}=[i] .
 One factor | $1+q+\dots+q^{i-1}$. | Multiply all: $[1][2]\cdots[k]=[k]!$. | coef
++ Choices that are made one after the other are multiplied. So the total is $[1]\cdot[2]\cdots[k]$, and this was called $[k]!$.
+~ insert@4
 = 18424u61m | Separate groups have no lines between them, so the sums are multiplied
 Several groups | They do not influence each other. | The lemma is proved. | coef
++ A colouring of the whole conference is a free choice of a colouring for each group. A rise needs a line, and there are no lines between groups. So both the products and the rises simply combine. This completes the proof of the lemma.
 = jbvnt9s | block 4. A Markov chain on tableaux
 The experiment | We describe exactly how the boxes fall. | It is a chain of random steps. | drop
++ A <b>Markov chain</b> is a process in which the next step depends only on the present state, not on how one got there. Here the state is the pile, and the step is the next box. Board games with dice work in the same way.
 = 1w379sgr | We build a pile of numbered boxes.
 A pile of numbered boxes | At the beginning it is empty. | The boxes $1,2,3,\dots$ stand for the talks. | drop
++ The columns are numbered from left to right, and there are always further empty columns on the right. Later the numbers in the boxes will tell the boxes apart, but at the very end only the shape counts.
 = 1q5pwlp1d | At step n the box with the number n falls on top of some column.
 One box after the other | Box $n$ falls on top of one of the columns. | On which one is decided by chance. | drop
++ After $n$ steps there are $n$ boxes, one for each talk. Boxes never move again once they have fallen.
 = lzrng21h | To decide where, look at the pile from above and use the number r=e(n)
 Look from above | You see only the top box of each column. The number $r=e(n)$ decides how it is judged. | So the timetable enters the experiment. | share
++ Think of box $n$ as talk $n$. The number $r=e(n)$ says that talks 1 to $r$ are over when it starts. So boxes with the numbers $1$ to $r$ belong to finished talks, and boxes with larger numbers to talks that still run.
++ This is the only way in which the timetable influences the game.
 = kl7mcdz | red if its top box has a number larger than r .
 Red columns | The top box belongs to a talk that is not over yet. | On red columns nothing may fall. | share
++ In words of the conference: the talk on top still runs, so it is in conflict with the new talk. A box may not fall on a talk that is in conflict with it.
 = zobzec10 | The place 0 to the left of the pile is also red.
 The left border | It counts as red. | So the first column can be a start of white. | share
++ This is only a convention, but a useful one. If column 1 is white, then white starts there, because its left neighbour, the imaginary column 0, is red.
 = odcxur1a | white if it is empty or if its top box has a number at most r .
 White columns | Empty, or the talk of the top box is already over. | A box may fall here only if red is directly to the left. | share
++ Being white is necessary but not sufficient. Among several white columns side by side only the leftmost one can receive the box. This keeps the left columns at least as high as the right ones.
 = 1lcn1jt19 | Going from left to right the colour changes some times.
 The colour changes | Reading from left to right you see red parts and white parts. | We give names to the changes. | share
++ Example: columns 1 white, 2 red, 3 red, 4 white, 5 red, 6 and further white. The colours change at 2, 4, 5 and 6, and at 1 because of the red border.
 = fgzrao3b | Write w_1\lt w_2\lt\cdots\lt w_{k+1} for the places where white starts
 Where white and red start | $w$ for the beginning of white, $b$ for the beginning of red. | They are the only places that matter. | share
++ In the example just given white starts at $w_1=1$, $w_2=4$, $w_3=6$ and red starts at $b_1=2$, $b_2=5$. The index only counts from left to right.
+~ pairs
 = dlnqup13 | They alternate: w_1\lt b_1\lt w_2\lt b_2\lt\cdots\lt w_{k+1} .
 They alternate | White, red, white, red, and finally white, because far to the right everything is empty. | There is one more white start than red ones. | share
++ After a white part comes a red part, and after a red part a white part; there is no other possibility. The last part is always white, because far to the right the columns are empty. That is why there is one $w$ more than there are $b$’s.
+~ pairs@1
 = qrf2klx | The new box falls on one of the columns w_i .
 Where the box can fall | Only where white starts. | It keeps the pile in the form of a staircase. | drop
++ If there is only one white start, there is no choice at all. With two or more the game becomes random. In the picture you can paint the columns and see where the box may fall.
 = 1v5izmvm | The probability for c=w_i is
 Which probability | It is given by a formula. | It uses only the positions of the changes. | share
++ A formula for the chances must do two things: give positive numbers, and give numbers that add up to 1. Neither is obvious for the fraction that follows, and both are proved in Lemma 5.
++ The fraction uses nothing but distances between columns. The height of the pile and the numbers on the boxes do not enter.
 = 1cq99jyv | \varphi_c=\frac{\prod_j[c-b_j]}{\prod_{j\neq i}[c-w_j]}.
 Hikita’s fractions | Above: distances from $c$ to all red starts. Below: distances from $c$ to all other white starts. | It is the heart of the experiment. | share
++ Read it as a recipe. Stand on column $c$. Measure the distance to every red start and multiply these numbers; that is the top. Measure the distance to every <b>other</b> white start and multiply; that is the bottom. Distances to the right count as negative.
+> white starts at 1, 4, 6 and red at 2, 5 | we want the chance of column 4, with $q=1$
+> top: $(4-2)(4-5)=2\cdot(-1)=-2$ | distances to the red starts
+> bottom: $(4-1)(4-6)=3\cdot(-2)=-6$ | distances to the other white starts
+> $\varphi_4=\dfrac{-2}{-6}=\dfrac13$ | the signs cancel
+? White starts at 1 and 3, red at 2, and $q=1$. What is $\varphi_1$? | 1/2 | 1/3 | 2/3 | Top: $1-2=-1$. Bottom: $1-3=-2$. The quotient is $\frac12$.
+~ pairs@1
 = 14lqc2hi | Box 1 falls on column 1.
 Example 4: three talks in a row | $e=(0,0,1)$. The first box has only one place. | We follow the process. | drop
++ At the beginning all columns are empty and therefore white. White starts only at column 1, because the border is red. So the first box never has a choice, whatever the timetable.
 = ckcm2v1e | At step 2 we have r=0 , so column 1 is red, and box 2 falls on column 
 The second box | Level 0: every box counts as red. White starts at column 2. | No choice again. | drop
++ $r=e(2)=0$ means that no talk is over yet. Box 1 has the number 1, which is larger than 0, so it is red. Column 2 is empty, so white starts there.
 = 1s6qd7e1q | At step 3 we have r=1 : column 1 is white (top box 1), column 2 is red
 The third box | Level 1: box 1 counts as white, box 2 as red. | Now there are two possible places. | share
++ $r=e(3)=1$: now talk 1 is over but talk 2 still runs. So box 1 turns white, and box 2 stays red. The empty column 3 is white as always.
+~ share
 = 1l1f7rlq | So white starts at 1 and 3, red at 2.
 The changes | White, red, white. | We put the numbers into the formula. | share
++ Between them lies the single red column 2. So the recipe has one red start and two white starts, the smallest case with a real choice.
+~ pairs
 = py7cws1c | We get \varphi_1=\frac{[-1]}{[-2]}=\frac q{1+q} and \varphi_3=\frac{[1
 The two probabilities | For $q=1$ both are $\tfrac12$. For $q=2$ they are $\tfrac23$ and $\tfrac13$. They always add up to 1. | The dial shifts the chances. | share
++ Both numbers come from the recipe, with one factor on top and one below.
+> $\varphi_1=\dfrac{[1-2]}{[1-3]}=\dfrac{[-1]}{[-2]}$ | distances from column 1
+> $[-1]=-\dfrac1q,\quad[-2]=-\dfrac1q-\dfrac1{q^2}$ | from Section 3
+> $\varphi_1=\dfrac{1/q}{(q+1)/q^2}=\dfrac q{1+q}$ | the minus signs cancel
+> $\varphi_3=\dfrac{[3-2]}{[3-1]}=\dfrac{[1]}{[2]}=\dfrac1{1+q}$ | distances from column 3
+> $\varphi_1+\varphi_3=\dfrac{q+1}{1+q}=1$ | together they are certain
 = 11ksuju1d | The final shapes are (2,1) and (3) , given by the lengths of the rows.
 The final shapes | On column 1: rows of length 2 and 1. On column 3: one row of length 3. | With the shares of Section 2 this fits: $\tfrac12$ and $\tfrac12$. | drop
++ If box 3 falls on column 1, the columns have the heights 2 and 1, so the rows have the lengths 2 and 1. If it falls on column 3, there is one row of length 3. Compare with $X(q)$: $\frac1{1+q}\cdot[3]!=[3]$ and $\frac q{1+q}\cdot[2]!=q$. Both agree with $X(q)=[3]e_3+q\,e_2e_1$.
+~ drop
 = i5qtfb14 | For q>0 all \varphi_c are positive and their sum is 1.
 Lemma 5: they are really probabilities | Positive, and with the sum 1. | Without this lemma the word “probability” would be empty. | share
++ Two statements must be proved: no $\varphi_c$ is negative or zero, and all of them together give 1. The first is a matter of counting minus signs. The second needs a small trick with a function.
+~ pairs
 = q0l9z3i | [k] has the same sign as k .
 The sign | $[3]>0$, $[-2]<0$. | So we only count negative factors. | share
++ For $k>0$ it is a sum of positive terms. For $k<0$ it is minus such a sum, as the picture shows. So for the question of the sign we may forget the brackets and look at $k$ itself.
+~ dial@-2
 = 75cfau1g | For c=w_i the starts to the right of c are b_i,\dots,b_k and w_{i+1},\
 Negative factors | They come from the changes to the right of $c$. | We count them above and below. | share
++ A distance $c-b$ is negative exactly when $b$ lies to the right of $c$. So we only have to look to the right.
+~ pairs@1
 = trxtgvn | Both lists have k+1-i members.
 Equal numbers | After a white start $w_i$ there follow as many red starts as white ones. | So minus signs come in pairs. | share
++ To the right of $w_i$ the sequence goes on: red, white, red, white, and it ends with white. So the starts to the right can be put into pairs (red, white), and none is left over.
+~ pairs@0
 = hl1nhw18 | So above and below there are equally many minus signs.
 The fraction is positive | An even number of minus signs. | The first claim is proved. | share
++ Two minus signs cancel in a fraction if one is on top and one below. Because they come in pairs, all of them cancel. Paint your own columns in the picture and watch the count.
+? In which case would $\varphi_c$ be negative? | Never, for $q>0$ | When $c$ is the last white start | When there are many red columns | To the right of $c$ there are always equally many red and white starts.
 = rq4p91h | Write u_c=q^{-c} (for q\neq1 ).
 A change of variables | Each column gets the number $q^{-c}$. | The brackets become simple differences. | share
++ For $q=2$ the columns 1, 2, 3 get the numbers $\frac12,\frac14,\frac18$. The numbers are different for different columns, and that is all we need. The case $q=1$ must be excluded here, since then all $u_c$ would be 1.
+~ psi
 = 8f7luc27 | Then u_c-u_d=u_c(1-q)\,[c-d] , so the bracket [c-d] is an ordinary dif
 Brackets are differences | The factor in front depends only on $c$. | It will cancel in the end. | share
++ Then a complicated product of brackets becomes a product of simple differences, and with these one can use school algebra.
+> $u_c-u_d=q^{-c}-q^{-d}$ | the definition
+> $=q^{-c}\,(1-q^{\,c-d})$ | take out $q^{-c}$
+> $=u_c\,(1-q)\,[c-d]$ | because $1-q^k=(1-q)[k]$
 = 1w5sfl6h | Look at the function
 A helper function | We hide all probabilities in one function. | It is a frequent trick in mathematics. | share
++ Many numbers that belong together can be stored in one function, the way a sound contains many tones. Later we ask the function questions, and it answers for all columns at once.
+~ psi
 = 150xd7qq | \Psi(z)=\frac{\prod_j(z-u_{b_j})}{\prod_j(z-u_{w_j})}.
 Its definition | Red starts above, white starts below. There is one factor more below. | Its parts will be the probabilities. | share
++ On top there is one factor for each red start. The function is 0 there. Below there is one factor for each white start. There the function becomes infinite. In the picture you can move along the curve and see both.
+~ psi
 = 3h0u8n2g | Split it into partial fractions: \Psi(z)=\sum_c\frac{\varphi_c}{z-u_c}
 Partial fractions | Like $\frac{1}{z(z-1)}=\frac1{z-1}-\frac1z$: a complicated fraction becomes a sum of simple ones. | The numbers above are what we look for. | share
++ A fraction with several factors below can be split into fractions with one factor each. The number on top of each small fraction is found by covering up its own factor and putting $z=u_c$ into the rest.
+> $\Psi(z)=\dfrac{z-u_2}{(z-u_1)(z-u_3)}$ | the example: red at 2, white at 1 and 3
+> $=\dfrac{A}{z-u_1}+\dfrac{B}{z-u_3}$ | split it
+> $A=\dfrac{u_1-u_2}{u_1-u_3}$ | cover up $z-u_1$ and put $z=u_1$
+> $A=\dfrac{[1-2]}{[1-3]}=\varphi_1$ | the factors $u_1(1-q)$ cancel
+~ psi
 = 4z80w72i | This is the same \varphi_c as before: the extra factors u_c(1-q) appea
 They are the probabilities | The additional factors cancel. | So the function contains all $\varphi_c$. | share
++ There are $k$ red starts on top and $k$ other white starts below. Each difference brings one factor $u_c(1-q)$. Equally many on both sides, so nothing of it remains. That is why the number of red and white starts had to differ by exactly one.
 = gcof42x | Multiply by z and let z become very large.
 Look from far away | For very large $z$ each factor $z-u$ is practically $z$. | Then everything becomes simple. | share
++ Imagine standing very far away from a group of trees: the distances to all of them are practically the same. In the same way $z-u_1$ and $z-u_3$ are practically $z$ when $z$ is huge.
+~ psi@far
 = 80lojd1b | The left side tends to 1 and the right side to \sum_c\varphi_c .
 The sum is 1 | On the left there is one $z$ more below than above, and it is cancelled by the factor $z$. | The second claim is proved. | share
++ Move the slider in the picture to large $z$ and watch $z\cdot\Psi(z)$ approach 1.
+> $z\,\Psi(z)=\dfrac{z\,(z-u_2)}{(z-u_1)(z-u_3)}$ | two factors with $z$ on top, two below
+> $\longrightarrow1$ | for very large $z$
+> $z\,\Psi(z)=\dfrac{z\,\varphi_1}{z-u_1}+\dfrac{z\,\varphi_3}{z-u_3}\longrightarrow\varphi_1+\varphi_3$ | the same function, split up
+> $\varphi_1+\varphi_3=1$ | both limits must agree
+~ psi@far
 = 15gwcixg | For q=1 let q tend to 1.
 The case q = 1 | It follows by letting $q$ come closer to 1. | The lemma holds for all $q>0$. | share
++ The formula for $\varphi_c$ makes sense at $q=1$, and its value changes smoothly with $q$. The sum is 1 for all $q$ near 1, so it is 1 at $q=1$ as well.
 = 1tjgb7mm | Theorem 6 (Hikita’s formula).
 The main theorem | It is the result of Hikita. | Its proof fills Sections 5 to 9. | drop
++ Hikita’s paper contains this formula together with several further results. The proof on this page follows his plan, but the calculations are arranged differently: they are reduced to three short identities.
 = rkby3l2l | Let P_\lambda(e) be the probability that the pile for the timetable e 
 The probability of a shape | Run the experiment to the end and look at the rows. | It depends on the timetable. | drop
++ Several ways of falling can lead to the same shape. Then their chances are added. For the path with four talks the shape $(3,1)$ has the chance $\frac13$.
+~ tree@4
 = 1g6enoh17 | Then c_\lambda(q)=P_\lambda(e)\cdot[\lambda_1]!\,[\lambda_2]!\cdots
 The formula | Coefficient = probability times a positive number. For the example with $q=1$: $\tfrac12\cdot3!=3$ and $\tfrac12\cdot2!\cdot1!=1$. | So no coefficient can be negative. | drop
++ The factor $[\lambda_1]!\,[\lambda_2]!\cdots$ is the value for separate groups from Lemma 3. So the formula says: the coefficient is the chance, measured in units of the simplest case.
+> shape $(2,2)$: chance $\frac12$ | from the tree
+> $\frac12\cdot2!\cdot2!=2$ | the coefficient of $e_2e_2$
+> shape $(3,1)$: $\frac13\cdot3!\cdot1!=2$ | the coefficient of $e_3e_1$
+> shape $(4)$: $\frac16\cdot4!=4$ | the coefficient of $e_4$
+~ tree@5
+? A shape $(3)$ is reached with probability $\frac12$, and $q=1$. What is the coefficient of $e_3$? | 3 | 1/2 | 6 | Multiply by $3!=6$: $\frac12\cdot6=3$.
 = 1cd5ycmj | block 5. The modular law
 How to prove an equality | We do not calculate both sides. We show that both obey the same law. | It is an efficient strategy. | twins
++ Both sides of the theorem are hard to calculate for large timetables. A direct comparison would be hopeless. So we compare how both sides <b>change</b> when the timetable changes a little.
 = avsaut31 | To prove that two complicated quantities are equal, one can show that 
 Same law, same start | Two trains that start at the same place and always move in the same way stay together. | It is the idea of the proof. | twins
++ This is the idea behind many proofs. Two sequences that both double at every step and both start with 5 must be equal, even if you do not know a formula for them.
 = 19u6aj01r | The rule here is a balance between three timetables that differ very l
 A balance | Three neighbouring timetables, one in the middle. | The law connects their values. | twins
++ Changing one entry of the list by one step gives a neighbour. We look at a timetable in the middle and its neighbours on two opposite sides.
 = 1srhj10t | Let f be any function of timetables.
 Functions of timetables | For each timetable a value. Examples: a coefficient, or a probability. | We will use both. | twins
++ Examples: “the coefficient of $e_3e_1$” is such a function, and “the chance of the shape $(3,1)$” is another. The law will be stated for all functions, so that we can test both with the same words.
 = bylisrq | It satisfies the balance law if
 The law | The next line gives it. | It is called the modular law. | twins
++ In the literature it is called the <b>modular law</b>. It was found around 2013 by Mathieu Guay-Paquet and studied further by Abreu and Nigro.
 = dln7cn9 | (1+q)\,f(e)=f(e')+q\,f(e'')
 The formula of the law | The middle value is a weighted average of the two outer ones: weight 1 and weight $q$, divided by $1+q$. For $q=1$ it is the ordinary average. | So the middle is known if the ends are. | triple
++ Divide by $1+q$ and read it as an average: $f(e)=\frac{1}{1+q}f(e')+\frac{q}{1+q}f(e'')$. At $q=1$ the middle is exactly halfway between the two sides. For $q=3$ the third timetable counts three times as much as the second.
+~ triple
 = 6wrk4sz | for all triples of the following two types.
 Two types of triples | One number changes, or two neighbouring ones. | They are described next. | twins
++ The law is not claimed for every three neighbours. Only when the change concerns two talks that nobody else can tell apart does it work.
 = dmiexx1b | Type I. Two talks i,i+1 with e(i)=r and e(i+1)=r+1 , and no talk j has
 Type I | Two consecutive talks with consecutive numbers, and nobody starts exactly between their ends. | They will be called twins. | twins
++ Example: $e=(0,0,1,2)$ with $i=3$: $e(3)=1$ and $e(4)=2$. The last condition says that no talk has its limit exactly between the twins. Otherwise that talk could tell them apart: one twin would be over for it and the other not.
+~ twins@1
 = 104qn18u | In e' both numbers are r , in e'' both are r+1 .
 The outer timetables | The two numbers become equal, once the smaller and once the larger. | So the middle lies between them. | twins
++ For $e=(0,0,1,2)$ and $r=1$ this gives $e'=(0,0,1,1)$ and $e''=(0,0,2,2)$. In $e'$ there is one more conflict than in $e$, in $e''$ one fewer.
+~ twins@2
 = 1pg2elfl | A talk i with e(i)=r and e(r)=e(r+1) .
 Type II | One talk whose number points to two similar talks. | It is the mirror image of type I. | twins
++ Example: $e=(0,0,1,2)$ with $i=3$ and $r=1$: $e(3)=1$, and $e(1)=e(2)=0$. Here the talks $r=1$ and $r+1=2$ are the twins, and the later talk 3 is the one that distinguishes them.
+~ twins@1
 = 1veh8jkr | In e' the number e(i) is r-1 , in e'' it is r+1 .
 The outer timetables | The number is once one smaller and once one larger. | Again the middle lies between them. | twins
++ For the example: $e'=(0,0,0,2)$ and $e''=(0,0,2,2)$. The third talk loses or gains exactly one of the twins as a neighbour.
 = 3vovvl1o | (The new lists must again be timetables, that is, non-decreasing with 
 They must be allowed | Otherwise the law says nothing. | It is a condition on the triple. | twins
++ For instance $e(i)$ may not become as large as $i$. If a new list breaks a rule, there is no such triple, and nothing has to be proved for it.
 = 1gi8hkp13 | Theorem 7 (Abreu and Nigro; quoted without proof).
 A borrowed theorem | It is by Alex Abreu and Antonio Nigro. | It is quoted without proof. | twins
++ It is used like a tool from a toolbox: we trust its proof, but we also tested its consequence. For all timetables with up to seven talks our program confirmed the final formula.
 = 99ywvr31 | If two functions satisfy the balance law and agree on all timetables w
 The law determines everything | If two functions agree on the simplest timetables and obey the law, they agree everywhere. | So only two things have to be checked. | twins
++ Why is this plausible? Each use of the law replaces a timetable by two others that are closer to separate groups. After finitely many steps only separate groups are left. Abreu and Nigro prove that this always succeeds.
 = 16si66jw | For three talks one can see it directly.
 Three talks | We see the theorem at work. | It is a complete calculation. | triple
++ For three talks one single use of the law is enough. So we can see the whole mechanism in one line.
 = 1fb2v3lm | There are five timetables.
 Five timetables | $000,001,002,011,012$. | We compute the value for each. | triple
++ They are $000$ (all overlap), $001$ (a path), $002$, $011$ and $012$ (no overlap at all). Draw them with the activity “Raise the steps, add the lines”.
+~ try-1
 = 117ouv4r | Four consist of separate groups.
 Four are simple | Separate groups: their values are known from Lemma 3. | One is left. | triple
++ $000$ is one group of three. $002$ is a group of two followed by a single talk, $011$ a single talk followed by a group of two, $012$ three single talks. For all of these Lemma 3 gives the value.
 = 12t9a5k1f | The fifth, 001 , is the middle of a triple with the ends 000 and 002 .
 The fifth | It is the middle of a triple. | So the law gives its value. | triple
++ It is the path $1$–$2$–$3$, which has no pause but is not complete either. The change concerns talk 3 alone: its limit is 0, 1 or 2.
+~ triple
 = 1g8boqjr | So its value is \frac{f(000)+q\,f(002)}{1+q} .
 Its value | The weighted average of the two ends. | We insert the colourings. | triple
++ This works for <b>any</b> function that obeys the law, for coefficients as well as for chances. If both functions agree at the two ends, they must agree in the middle.
 = 1pm2vv319 | For colourings this gives \frac{[3]!\,e_3+q\,[2]!\,e_2e_1}{1+q}=[3]\,e
 The calculation | $\frac{[3]!}{1+q}=[3]$ and $\frac{q[2]!}{1+q}=q$, because $[2]!=1+q$. | The result is $[3]e_3+q\,e_2e_1$. | triple
++ We put in the values of Lemma 3 for the two ends.
+> $f(000)=[3]!\,e_3$ and $f(002)=[2]!\,e_2e_1$ | known from Lemma 3
+> $\dfrac{[3]!}{1+q}=\dfrac{[2]\,[3]}{[2]}=[3]$ | because $1+q=[2]$
+> $\dfrac{q\,[2]!}{1+q}=q$ | because $[2]!=1+q$
+> $[3]\,e_3+q\,e_2e_1$ | the value for the path
 = 1nnb24er | With q=1 this is 3e_3+e_2e_1 , as before.
 Compare | For $q=1$ it is the function of Section 1. | The law gives the right answer. | triple
++ We found the same function in Section 1 by counting colourings. This time not a single colouring of the path was counted: the answer came from the two neighbours alone.
 = 16cu00s3p | So the plan is: show that the colourings satisfy the balance law (Sect
 The plan | Three tasks. The first is short, the second long, the third easy. | Then the theorem follows. | twins
++ Section 6 is about colourings, Sections 7 to 9 about the falling boxes. The two worlds never meet during the proof. Only at the end are they compared, and only for separate groups.
 = dq0k84m | block 6. The chromatic side
 The first task | The colourings obey the law. | Only two talks have to be watched. | twins
++ We will see that most of the graph plays no role: only three talks matter, two twins and one more.
+~ twincol
 = w4534qx | For each triple of type I or II, (1+q)X_e=X_{e'}+qX_{e''} .
 Theorem 8 | It holds for the whole function, so also for each coefficient. | The proof compares colourings one by one. | twins
++ The law holds even more precisely: for each fixed choice of the colours of all other talks the balance is already right. So we do not need any cancellation between different colourings.
+~ twincol
 = oisgtu14 | Let the twins be s and s+1 , and let v be the third talk.
 The people involved | Two twins and one third talk. | Everybody else is a spectator. | twins
++ In type I the twins are the talks $i,i+1$ and the third talk is $r+1$. In type II the twins are $r,r+1$ and the third talk is $i$. To treat both at once we use the letters $s,s+1$ and $v$.
 = 1bldluo1i | The twins overlap each other, and all other talks treat them alike.
 Twins look alike | Exchanging them changes nothing for the others. | So we may exchange their colours. | twins
++ For every other talk either both twins are neighbours or neither is. That was the purpose of the extra conditions in the definition of the two types.
 = 1rd2axo27 | So fix the colours of all other talks, including v , and the two diffe
 Fix everything else | Only the order of two colours on the twins is free. | There are just two colourings to compare. | twins
++ We freeze the whole picture except for one decision: which twin gets the smaller colour. If the balance holds for each frozen picture, it holds for the sum of all.
 = 1ey3ka610 | There are two ways to give a and b to the twins.
 Two ways | $a,b$ or $b,a$. | We count rises in both. | twins
++ Either the earlier twin has $a$ and the later $b$, or the other way round. Both give the same product of variables, because the same colours are used. So only the rises can differ.
 = 1og71xi2o | The lines from the twins to talks other than v then have the same numb
 The spectators | Their rises are the same in both ways. | They give a common factor. | twins
++ Take a talk that is joined to both twins and has colour $d$. It sees the two colours $a$ and $b$, in one order or the other. The number of rises with it is the same in both orders. So this part can be taken out as a common factor.
 = 1d42asx1b | The line between the twins has a rise in one of the two ways.
 The line between the twins | In one way it is a rise, in the other not: factor $1+q$ in total. | It explains the $1+q$ of the law. | twins
++ The earlier twin with the smaller colour: one rise, factor $q$. The earlier twin with the larger colour: no rise, factor 1. So without the third talk the sum would be $1+q$ for all three graphs.
 = 1tzfh41p | What remains are the lines to v .
 The third talk | Here the three graphs differ. | We make a small table. | twins
++ The third talk is joined to one twin, to both, or to none. Everything that distinguishes the three timetables is contained in these few lines of the graph.
+~ twins@2
 = 1nssc52i | Let c be the colour of v .
 Its colour | It can be smaller than, equal to, or between, or larger than the two colours. | Each case is one row. | twins
++ There are five possible positions: below $a$, equal to $a$, between $a$ and $b$, equal to $b$, above $b$. In the picture you can try each of them.
+~ twincol
 = 1eat06r1s | In type I, v=r+1 comes earlier than the twins, and in e it is joined t
 Type I in detail | The third talk is before the twins. In the middle graph it is joined to one of them. | We add both ways for each graph. | twins
++ “Earlier” matters for the rises: a line from the third talk to a twin is a rise if the twin has the larger colour.
+~ twincol
 = 1ocnzsho | The sums over the two ways are:
 The table | In each row the balance can be checked with a line of algebra. | Try the row in which $c$ lies between $a$ and $b$. | twins
++ Read a row of the table like this: the first column is the position of $c$; the others are the sums of $q^{\text{rises}}$ over both ways for the three graphs. Let us check the first row.
+> $c<a$: in $e$ the sum is $q\cdot q+1\cdot q=q+q^2$ | the joined twin has the larger colour in both ways
+> in $e'$: $q\cdot q^2+1\cdot q^2=q^2+q^3$ | now both lines are rises
+> in $e''$: $q+1$ | no line to the third talk
+> $(1+q)(q+q^2)=q+2q^2+q^3$ | the left side of the law
+> $(q^2+q^3)+q(1+q)=q+2q^2+q^3$ | the right side: equal
+~ twincol
 = 11xojls1x | In type II, v=i comes later than the twins r and r+1 , and in e it is 
 Type II | Now the third talk comes after the twins. | Everything is reversed. | twins
++ Now a line from a twin to the third talk is a rise if the <b>third</b> talk has the larger colour. So the roles of large and small are exchanged.
+~ twincol@II
 = eglb0v1l | The same calculation gives the same table with c\lt a and c>b exchange
 The same table | Only “smaller” and “larger” are exchanged. | No new calculation is needed. | twins
++ A mirror argument like this saves work, but it must be justified: turn the order of the talks and the order of the colours around at the same time. Then rises stay rises.
+~ twincol@II
 = 75oxjx1v | So the balance law holds for each choice of the fixed colours, and hen
 Add up | If the balance is right for each choice of the other colours, it is right for the sum. | The first task is done. | twins
++ An equation that is true for every single term is true for the sum. It is also true for each coefficient $c_\lambda(q)$, because the building blocks $e_\lambda$ are independent of each other.
 = p1r2aot | block 7. An interpolation identity
 The second task begins | We study how probabilities change if one column changes its colour. | It leads to one simple fraction. | share
++ Until now the chances were given for one fixed colouring of the columns. To compare neighbouring timetables we must know how they react to a small change.
+~ flip
 = d57b4a1o | In a balance triple the colours of the columns differ in one or two pl
 A small difference | The three timetables judge only one or two boxes differently. | So we must compare very similar situations. | share
++ In type I and type II the limit of a talk changes by one. So exactly one box changes from “still running” to “over”, that is, one column changes from red to white.
 = wu0p0p1y | So we need to know how the probabilities change if one column d turns 
 One column changes | From red to white. | What happens to the chances of the other columns? | share
++ When a red column turns white, a new place can appear, and the old places lose some of their chance. By how much? The surprising answer: each old chance is multiplied by a simple factor that depends only on the distance to column $d$.
+~ flip
 = q2ygrvq | The answer is a single fraction:
 A simple answer | Each chance is multiplied by a fraction. | It depends only on the two columns. | share
++ That the change can be described by one fraction is the reason why the whole proof is short. If each chance changed in its own complicated way, there would be no hope.
 = upls6p | h(c,d)=\frac{[c-d-1]}{[c-d]}=\frac{u_c-u_d/q}{u_c-u_d}.
 The fraction | For $q=1$: $h(c,d)=\frac{c-d-1}{c-d}$, for example $h(4,1)=\frac23$. | It appears in all further calculations. | share
++ At $q=1$ and distance 3 to the right it is $\frac23$: the chance goes down. At distance 3 to the left it is $\frac{-4}{-3}=\frac43$: the chance goes up.
+> $h(5,2)=\dfrac{[5-2-1]}{[5-2]}=\dfrac{[2]}{[3]}$ | at $q=1$ this is $\frac23$
+> $h(2,5)=\dfrac{[2-5-1]}{[2-5]}=\dfrac{[-4]}{[-3]}$ | at $q=1$ this is $\frac43$
+> $\frac23+\frac43=2$ | the first hint at identity (A)
+? What is $h(4,3)$ at $q=1$? | 0 | 1/2 | 1 | $\frac{4-3-1}{4-3}=0$. Directly to the right of a new white column no box can fall any more.
 = qiub3y1o | If column d turns from red to white, then \Psi(z) gets the factor \fra
 Lemma 9 | The helper function gets a simple factor. | From this the change of the chances follows. | share
++ The function $\Psi$ contains all chances. So instead of following each chance we follow this one function, and we find that it is simply multiplied by a fraction.
 = 1ow46pn18 | For each c\neq d the new \varphi_c is the old one times h(c,d) .
 The new chances | Old chance times $h(c,d)$. | The chances of all columns are changed at once. | share
++ In the picture you can compare the old bars with the new ones. The number under each bar is the factor $h(c,d)$. The missing part of the total goes to column $d$ itself.
+~ flip
 = 1ogb1veb | We claim that
 Another form | We write the helper function with one factor for each red column. | Then a change of colour is a change of one factor. | share
++ The old formula used the places where the colour changes. If one column changes its colour, several of these places can appear or disappear, and one would need many cases. The new formula has one factor for each red column, so that the change of one column is the change of one factor.
+~ tele
 = lppemm14 | \Psi(z)=\frac1{z-u_1}\prod_{d\text{ red},\ d\geq1}\frac{z-u_d}{z-u_{d+
 The product over red columns | Each red column $d$ contributes one fraction. | It is easier to handle than the starts. | share
++ Each red column $d$ brings the fraction $\frac{z-u_d}{z-u_{d+1}}$. The separate factor in front stands for the imaginary red column 0.
+~ tele@0
 = 1dgec8a1x | Indeed, for a red part from s to t almost everything cancels, and \fra
 Why it is the same | In a row of red columns all inner factors cancel, as in $\frac12\cdot\frac23\cdot\frac34=\frac14$. | Only the ends remain. | share
++ Follow the picture: the lower part of one fraction is the upper part of the next. In a chain of red columns only the first top and the last bottom survive.
+> $\dfrac{z-u_2}{z-u_3}\cdot\dfrac{z-u_3}{z-u_4}\cdot\dfrac{z-u_4}{z-u_5}$ | columns 2, 3, 4 are red
+> $z-u_3$ and $z-u_4$ cancel | each stands once below and once on top
+> $=\dfrac{z-u_2}{z-u_5}$ | red starts at 2, white starts again at 5
+~ tele@1
 = fm6gob1a | Here s is a red start and t+1 is a white start, as it should be.
 The ends | They are the red start and the next white start. | It is the old formula. | share
++ So the product over red columns gives one factor on top for each red start and one factor below for each white start. That was the definition of $\Psi$.
+~ tele@3
 = k1wayb1z | If the first red part begins at column 1, then its factor z-u_1 cancel
 The first column | If it is red, one more factor cancels. | It is a special case. | share
++ White starts at column 1 only if column 1 is white. If it is red, the factor $\frac1{z-u_1}$ must disappear, and it does.
 = 1tlrsu817 | That is right too, since then white does not start at 1.
 It fits | Then white does not begin at column 1. | Both forms agree. | share
++ So the new formula handles this case by itself. A formula without special cases is always welcome in a proof.
 = 17s3wba11 | If column d turns white, its factor is removed.
 Turn one column white | It no longer contributes. | So its factor is removed. | share
++ All other red columns keep their factors, wherever they are. That is exactly the advantage of the new form.
 = 19e6bybx | This means multiplying by \frac{z-u_{d+1}}{z-u_d} .
 The change | Dividing by the factor. | It is the fraction of the lemma. | share
++ Removing the factor $\frac{z-u_d}{z-u_{d+1}}$ from a product is the same as multiplying by its reciprocal. With $u_{d+1}=u_d/q$ this becomes $\frac{z-u_d/q}{z-u_d}$.
 = ce8o6j2f | In the partial fractions the number above z-u_c is multiplied by the v
 Read off the chances | Put $z=u_c$ into the factor. | It gives $h(c,d)$. The lemma is proved. | share
++ The chance of column $c$ is what stands above $z-u_c$ after splitting. If the whole function is multiplied by a factor, this number is multiplied by the value of the factor at $z=u_c$.
+> $\dfrac{u_c-u_d/q}{u_c-u_d}$ | the factor at $z=u_c$
+> $=\dfrac{u_c-u_{d+1}}{u_c-u_d}$ | because $u_d/q=u_{d+1}$
+> $=\dfrac{[c-d-1]}{[c-d]}=h(c,d)$ | the common factor $u_c(1-q)$ cancels
 = 1c3457g10 | For different numbers a,b,z : (A) h(a,b)+h(b,a)=\frac{1+q}q .
 Lemma 10: three identities | (A), (B) and (C) are equations between such fractions. For $q=1$, (A) says $h(a,b)+h(b,a)=2$: for example $\frac23+\frac43$. | They are the tools for the next section. | share
++ These three equations are the only algebra needed for the rest of the proof. Each of them will be used at one decisive moment: (B) in Lemma 12, (C) in Lemma 13, and (A) in both.
++ In the picture you can choose the numbers yourself. The two bars are always equally long.
+~ ident@A
 = 1whnsr4y | (A) The sum is \frac{(u_a-u_b/q)-(u_b-u_a/q)}{u_a-u_b}=1+\frac1q .
 The first identity | Put both fractions over the same denominator. | One line. | share
++ Both fractions have the same denominator up to the sign: $u_b-u_a=-(u_a-u_b)$.
+> $h(a,b)=\dfrac{u_a-u_b/q}{u_a-u_b}$, $\ h(b,a)=\dfrac{u_b-u_a/q}{u_b-u_a}$ | the definition
+> $h(a,b)+h(b,a)=\dfrac{(u_a-u_b/q)-(u_b-u_a/q)}{u_a-u_b}$ | same denominator
+> $=\dfrac{(u_a-u_b)+(u_a-u_b)/q}{u_a-u_b}$ | sort the top
+> $=1+\dfrac1q$ | divide
+~ ident@A
 = nlxpdyv | (B) Regard both sides as functions of u_z .
 The second identity | We regard both sides as functions of one variable. | Then we compare where they become infinite. | share
++ The numbers $a$ and $b$ stay fixed, and $u_z$ moves. If two functions of $u_z$ have the same poles with the same strength and the same limit far away, they are equal. That is easier to check than multiplying everything out.
+~ ident@B
 = 8n5dkl1w | Since h(z,a)=1+\left(1-\frac1q\right)\frac{u_a}{u_z-u_a} , both sides 
 Simple poles | At two places the functions become infinite like $\frac1x$. | We compare how strongly. | share
++ A simple pole is a place where the function behaves like $\frac1{x}$ near 0. Here this happens when $u_z$ comes close to $u_a$ or $u_b$, because then a denominator becomes 0.
 = 1fowymc2i | At u_a the first term on the left and the product on the right have th
 At the first place | Both sides behave in the same way. | So the difference stays finite. | share
++ Near $u_a$ only the terms with $h(z,a)$ become large. On the left it is multiplied by $h(a,b)$, on the right by $h(z,b)$, and at $z=a$ this is $h(a,b)$ too. So both sides blow up in exactly the same way.
 = 1u25xp6h | In the same way for u_b .
 At the second place | The same. | The difference has no poles. | share
++ The roles of $a$ and $b$ are exchanged. After subtracting both sides nothing becomes infinite any more.
 = iyvin01z | If u_z becomes large, the left side tends to h(a,b)+h(b,a)=\frac{1+q}q
 Far away | Both sides tend to the same number by (A). | So the difference tends to 0. | share
++ For very large $u_z$ the fraction $h(z,a)$ comes close to 1, because $u_a$ is then negligible. So the left side becomes $h(a,b)+h(b,a)$ and the right side $\frac1q+1$. By (A) these are equal.
 = nwl03j1a | So the difference has no poles and tends to 0, hence it is 0.
 It is 0 | A rational function without poles is a polynomial, and if it tends to 0 it is 0. | (B) is proved. | share
++ A fraction of polynomials that never becomes infinite is a polynomial. A polynomial that goes to 0 far away can only be the zero polynomial. So the difference is 0 everywhere, not only near the poles.
 = 1fvrntz1h | (C) By (A) we may replace h(z,a) by \frac{1+q}q-h(a,z) in (B), and in 
 The third identity | It follows from the first two by replacing. | No new idea is needed. | share
++ Identity (A) tells how to turn $h(z,a)$ around into $h(a,z)$: one is $\frac{1+q}q$ minus the other. So (C) is (B) seen from the other side.
+~ ident@C
 = 1ydlljs15 | After multiplying out, using (A) once more, one gets (C).
 Multiply out | It is a short calculation. | The lemma is proved. | share
++ Write $k=\frac{1+q}q$ for short, so that $h(a,b)+h(b,a)=k$.
+> $h(a,b)\,(k-h(a,z))+h(b,a)\,(k-h(b,z))=\frac1q+(k-h(a,z))(k-h(b,z))$ | (B) after replacing
+> $k^2-h(a,b)h(a,z)-h(b,a)h(b,z)=\frac1q+k^2-k\,h(a,z)-k\,h(b,z)+h(a,z)h(b,z)$ | multiply out and use (A) on the left
+> $\bigl(k-h(a,b)\bigr)h(a,z)+\bigl(k-h(b,a)\bigr)h(b,z)=\frac1q+h(a,z)h(b,z)$ | bring terms to the other side
+> $h(b,a)h(a,z)+h(a,b)h(b,z)=\frac1q+h(a,z)h(b,z)$ | by (A) again: this is (C)
+~ ident@C
 = vmhyl014 | block 8. Transition probabilities for two boxes
 Two boxes in a row | We ask whether two boxes could be exchanged, and compare the chances. | It is the core of the proof. | two
++ The law compares three timetables. The difference between them concerns two talks, so two boxes. We therefore ask: what if these two boxes had fallen in the other order?
 = 10mkb8j2k | It is convenient to let the boxes fall on any columns, without asking 
 Any pile | For the calculation the form of the pile does not matter. | That makes the statements simpler. | two
++ In the real game only staircase-shaped piles occur. For a calculation it is easier to allow all piles, even strange ones, and to return to real ones at the end.
 = 11qkyo61g | The rules for red and white still make sense, and so does \varphi_c .
 The rules still work | Colours and fractions are defined for every pile. | So we may calculate freely. | two
++ The colour of a column depends only on its top box and the level. The chances depend only on the colours. Neither needs a staircase.
 = e924ek2t | If one starts with an empty pile, only proper shapes occur: a box fall
 In reality only staircases | Starting from the empty pile the form is kept. | The next line says why. | drop
++ This remark is important for honesty: our enlarged game must contain the original game as a special case. It does, because the original one never leaves the staircases.
 = 1lo9o4a1j | So the top box on the left has a larger number, and column c-1 is high
 The reason | The left column is red, so its top box is newer. | Therefore it is higher. | drop
++ Every box on a red column has a larger number than the level, and every top box on a white column a smaller or equal one. If the two columns were equally high, the left top box would be the older one, because in such a pile the numbers grow from left to right in each row. Here it is the newer one, so the left column must be higher.
 = 1vz16hp2b | A mixture of piles is a list of piles with weights, such as “pile S wi
 Mixtures | We do not know the result, only the chances. So we work with a list of piles and weights. | It is like a weather forecast with several possibilities. | flip
++ For example after box 3 in the path: the first pile with weight $\frac12$ and the second with weight $\frac12$. The game then continues from both piles at the same time.
+~ tree@1
 = 71y9k4p | The weights can be any numbers.
 Any weights | They may even be negative. | We will subtract mixtures. | flip
++ Negative weights have no meaning as chances. But the law contains a difference: $(1+q)$ times one result minus two others. Such a difference is again a list of piles with weights, some of them negative.
 = a42jlj13 | Letting a box fall turns a mixture into a new one.
 One more box | Each pile is replaced by its possible successors. | A mixture becomes a new mixture. | flip
++ If the weights are added or subtracted before the box falls, the result is the same as doing it afterwards. This is called linearity. It lets us calculate with whole mixtures as if they were single piles.
 = 6qretq10 | Let the boxes n and n+1 fall with the same r\lt n .
 Lemma 11: same level | Two boxes that see the same colours. | We compare the two orders. | two
++ The same level means: both boxes look at the pile with the same eyes. The first of them changes the pile only by turning its own column red.
 = cbzyu72d | Compare the result “ n on column c and n+1 on column d ” with the resu
 Exchange the two boxes | First $c$, then $d$, or first $d$, then $c$. | The final form of the pile is the same, only the numbers differ. | two
++ We want to know how much more likely one order is than the other. The picture shows an example with the distance 3.
+~ two@2
 = 19uw51m10 | Their probabilities have the ratio h(c,d):h(d,c) .
 The ratio | It is given by the fractions of the last section. For $q=1$, $c=4,d=1$: $\frac23:\frac43=1:2$. | So the two orders are not equally likely. | two
++ If $c$ lies to the left of $d$ by 3 columns and $q=1$, the ratio is $h(c,d):h(d,c)=\frac43:\frac23=2:1$. So it is twice as likely that the first box takes the left column.
+~ two@3
 = rgr6gz1q | Both columns must be white at the start, and c\neq d , since box n is 
 Two different columns | After the first box its column is red. | So the second box must fall elsewhere. | two
++ The new box has the largest number so far, so it is larger than the level, and its column counts as red. The next box cannot fall on it.
 = 1kl58gj26 | Let \varphi_c^{d} be the probability of c if column d is painted red, 
 A notation | The index above tells which column is painted red. | We need it for the calculation. | two
++ These two auxiliary chances belong to a situation in which one of the two columns is blocked. They are the same in both orders of falling, and that is why they are useful.
 = d3y79n1o | The first box falls on c with probability \varphi_c=h(c,d)\,\varphi_c^
 The first box | Its chance, written with the fraction. | It is Lemma 9. | two
++ In reality column $d$ is white when the first box falls. So the real chance is the auxiliary one, corrected by the factor for turning $d$ from red to white. That is Lemma 9.
+~ flip
 = 546g671p | Then column c is red, so the second box falls on d with probability \v
 The second box | Now column $c$ is red. | So we know its chance. | two
++ Now the first box lies on $c$, so $c$ really is red. The auxiliary chance is the true one, without a correction.
 = 14mmy4kv | Together: h(c,d)\cdot\varphi_c^{d}\varphi_d^{c} .
 Both together | Multiply. | Only the first factor is not symmetric. | two
++ For the other order the same calculation gives $h(d,c)\cdot\varphi_d^{c}\varphi_c^{d}$.
+> first box on $c$: $h(c,d)\,\varphi_c^{d}$ | corrected by Lemma 9
+> second box on $d$: $\varphi_d^{c}$ | column $c$ is red now
+> product: $h(c,d)\cdot\varphi_c^{d}\varphi_d^{c}$ | one order
+> other order: $h(d,c)\cdot\varphi_c^{d}\varphi_d^{c}$ | exchange $c$ and $d$
+> ratio $h(c,d):h(d,c)$ | the common product cancels
 = yy59si1e | The product at the end does not change if c and d are exchanged.
 The ratio | The symmetric part cancels. | The lemma is proved. | two
++ So everything that is complicated is common to both orders. What distinguishes them is only the simple fraction $h$.
 = 1dws9ql4g | Call a mixture r -tuned if for each pile with r on top of column a and
 Tuned mixtures | The pairs of piles have exactly the ratio of Lemma 11. | It is like an instrument whose strings are in tune. | flip
++ The number $r$ here is the number of the older box. After Lemma 11 with the boxes $n$ and $n+1$ we have an $n$-tuned mixture. The word “tuned” is our own; the idea is that partners have exactly the right ratio.
+~ two@3
 = bh5zv21v | Call a mixture r -cancelling if exchanging r and r+1 changes the sign 
 Cancelling mixtures | The pairs have opposite weights. | If the numbers are ignored, everything cancels. | flip
++ If two partners have the weights $0.2$ and $-0.2$, they cancel as soon as we stop reading the numbers on the boxes. Since we only ask for the final shape, that is allowed at the end.
+~ cancel@0
 = dpc5371s | Lemma 11 says: after two boxes n,n+1 with the same level we have an n 
 Where tuned mixtures come from | Two boxes with the same level produce them. | It is what Lemma 11 says. | flip
++ So the first kind of mixture appears by itself in the game. The next two lemmas show how it is turned into the second kind.
 = d9j9j8o | Start with an r -tuned mixture.
 Lemma 12: a tuned mixture | We let one more box fall. | It may fall with three different levels. | flip
++ This is the situation of type II: first the twins fall with the same level, then the third talk comes and tells them apart, or not.
 = 92j1li1n | Let one box fall in three ways: with level r , with level r-1 , and wi
 Three levels | Between them the colours of the two boxes differ. | It is the situation of type II. | flip
++ With level $r-1$ both twins still run. With level $r$ the first is over and the second still runs. With level $r+1$ both are over. These are the three timetables $e'$, $e$ and $e''$.
+~ twins@2
 = rdkwaa1z | Then (1+q) times the first result minus the second minus q times the t
 The balance cancels | The combination of the law gives a cancelling mixture. | So it disappears as soon as numbers are ignored. | flip
++ The combination $(1+q)\cdot\text{first}-\text{second}-q\cdot\text{third}$ is the law, written as a difference. If the difference cancels, the law is right.
 = 13g1m8z2b | Take one pair: pile S with r on column a and r+1 on column b and weigh
 One pair is enough | The mixture consists of such pairs. | We calculate for one of them. | flip
++ Weights may be multiplied by a common factor, so we take the simplest numbers with the right ratio: $h(a,b)$ and $h(b,a)$.
 = wgxtt7s | With level r-1 both columns are red.
 The lower level | Both boxes are newer than the level. | Both columns are red. | flip
++ Both boxes have numbers larger than $r-1$. So the two partner piles look exactly alike to the new box.
 = cqn02dy | Let p_c be the probability of c in this case.
 A reference | All chances are compared with this one. | It is the simplest situation. | flip
++ We choose this situation as the reference, because it is the same for both partners. All other chances are expressed with it.
 = 1y01gdnj | It is the same for S and S' .
 The same for both piles | Only the colours matter, not the numbers. | So the partner has the same chance. | flip
++ The two piles differ only in which of the red columns carries $r$ and which $r+1$. For a box that sees only red and white there is no difference.
 = pd2t5b1r | With level r+1 both columns are white, so the probability is h(c,a)h(c
 The upper level | Two columns turn white: two fractions. | It is Lemma 9, used twice. | flip
++ Going from “both red” to “both white” means turning column $a$ and then column $b$. Each step brings its factor $h$. The order of the two steps does not matter.
+~ flip
 = 1ifmip41o | With level r only the box r is white: for S this is column a , for S' 
 The middle level | Only the older of the two boxes counts as white. | It lies on different columns in the two piles. | flip
++ Box $r$ is over, box $r+1$ still runs. So only the column with $r$ is white. In pile $S$ that is column $a$, in its partner $S'$ column $b$. Here for the first time the partners behave differently.
 = ipexxly | So the probabilities are h(c,a)\,p_c and h(c,b)\,p_c .
 The chances | One fraction each. | Now everything is known. | flip
++ From “both red” only one column is turned white, so there is only one factor.
 = dyih5y1r | We have to show that the weights of “ c on S ” and “ c on S' ” in the 
 What must be shown | The weights of the two partners add up to 0. | We put in all chances. | flip
++ If they add up to 0 for each column $c$, then after the new box has fallen the partners again have opposite weights. That is what “cancelling” means.
 = f99n5xn | Divided by (1+q)\,p_c , their sum is
 Divide by the common factor | It simplifies the formula. | Only fractions $h$ remain. | flip
++ Let us see how this sum arises.
+> pile $S$: $h(a,b)\,\bigl[(1+q)h(c,a)-1-q\,h(c,a)h(c,b)\bigr]p_c$ | the law for the weight of $S$
+> pile $S'$: $h(b,a)\,\bigl[(1+q)h(c,b)-1-q\,h(c,a)h(c,b)\bigr]p_c$ | the same for its partner
+> add both and divide by $(1+q)\,p_c$ | the common factor disappears
 = qh6fvt14 | h(a,b)h(c,a)+h(b,a)h(c,b)-\bigl(h(a,b)+h(b,a)\bigr)\frac{1+q\,h(c,a)h(
 The sum | It consists of the two identities (A) and (B). | We compare. | flip
++ The first two terms come from the middle timetable, the last one from the two outer timetables together. It has the form “left side of (B) minus something”, and that something is what we now simplify.
+~ ident@B
 = 17sfvr2e | By (A) and (B) this is 0.
 It is 0 | By (B) the first part is equal to the second. | The main case is done. | flip
++ Use (A) in the last term: $\bigl(h(a,b)+h(b,a)\bigr)\frac{1}{1+q}=\frac1q$.
+> $\frac{1+q}{q}\cdot\dfrac{1+q\,h(c,a)h(c,b)}{1+q}$ | the last term after (A)
+> $=\frac1q+h(c,a)h(c,b)$ | multiply out
+> $h(a,b)h(c,a)+h(b,a)h(c,b)-\frac1q-h(c,a)h(c,b)=0$ | identity (B) with $z=c$
+~ ident@B
 = 1snzvtl4f | For c=a or c=b one uses the function \Psi in place of p_c : by the sam
 The special columns | If the box falls on one of the two columns themselves, the same calculation works with the helper function. | The lemma is proved. | flip
++ On column $a$ or $b$ the reference chance $p_c$ is 0, since these columns are red there. So one cannot divide by it. The function $\Psi$ avoids this problem, because it treats all columns at once.
 = ys6w6b15 | Take any pile with the boxes 1,\dots,n-1 and let r\lt n-1 .
 Lemma 13: two boxes | Now two boxes fall, with neighbouring levels. | It is the situation of type I. | flip
++ This is the situation of type I: here the two twins themselves have different levels in the three timetables.
 = w17thz1f | Let two boxes n,n+1 fall with the levels (r,r+1) , with (r,r) , and wi
 Three pairs of levels | They belong to the three timetables. | We compare the results. | flip
++ The first pair of levels belongs to $e$, the second to $e'$, the third to $e''$. The boxes before them have fallen in the same way in all three cases.
+~ twins@2
 = 9qsfke1z | Then (1+q) times the first result minus the second minus q times the t
 The balance cancels again | This time with respect to the two new boxes. | It is the counterpart of Lemma 12. | flip
++ In Lemma 12 the partners were piles that differ by exchanging $r$ and $r+1$. Now they are piles that differ by exchanging the two <b>new</b> boxes $n$ and $n+1$.
 = 1o9ytj62k | If the box r+1 is not on top of a column, then the levels r and r+1 gi
 A trivial case | Nobody sees a difference between the levels. | All three results are the same. | flip
++ The levels $r$ and $r+1$ differ only in how they judge the box $r+1$. If this box is covered by another one, nobody can see it from above, and the levels give the same colours.
 = 1o69o2r19 | By Lemma 11 the combination is (1+q)-1-q=0 times this result.
 Then it is Lemma 11 | $(1+q)-1-q=0$. | Nothing remains. | flip
++ Then all three results are the same mixture. By Lemma 11 it is tuned, and the combination has the factor $(1+q)-1-q=0$. Zero times anything is certainly cancelling.
 = 1b71ad2p | Now let r+1 lie on top of column b .
 The interesting case | The box $r+1$ lies on top of a column. | We call this column $b$. | flip
++ This is the only case in which the levels matter. There is exactly one column whose colour differs, and we follow what it does.
 = ncrrbt19 | With level r this column is red, with level r+1 it is white.
 Its colour | It depends on the level. | So the chances differ. | flip
++ So the three pairs of levels differ only in this: is $b$ red or white for the first box, and is it red or white for the second?
 = 6vdi6nu | Both boxes on columns c,d other than b .
 First possibility | None of the two boxes falls on $b$. | We calculate as in Lemma 11. | flip
++ Then $b$ is only a spectator, but one whose colour influences the chances of the others through the factor $h$.
 = 1eojkjz1q | As in Lemma 11 put M=\varphi_c^d\varphi_d^c , where all colours are th
 The common part | It does not change if both columns are exchanged. | It can be factored out. | flip
++ $M$ contains everything that is common to all cases. As in Lemma 11, exchanging $c$ and $d$ does not change it.
 = fni5zf2m | By Lemma 9 the result “ n on c , n+1 on d ” has the probability h(c,d)
 Three chances | Each is $M$ times some fractions. | They come from Lemma 9. | flip
++ Count how often column $b$ is white: with the levels $(r,r+1)$ only for the second box, which gives $h(d,b)$. With $(r,r)$ never. With $(r+1,r+1)$ for both boxes, which gives $h(c,b)h(d,b)$. The factor $h(c,d)$ is always there, by Lemma 11.
+> levels $(r,r+1)$: $h(c,d)\cdot h(d,b)\cdot M$ | only the second box sees $b$ white
+> levels $(r,r)$: $h(c,d)\cdot M$ | $b$ is red for both
+> levels $(r+1,r+1)$: $h(c,d)\cdot h(c,b)h(d,b)\cdot M$ | $b$ is white for both
 = 1p25h58s | Add the same with c and d exchanged.
 Add the partner | The same with $c$ and $d$ exchanged. | We want 0. | flip
++ The partner is the result in which $n$ fell on $d$ and $n+1$ on $c$. Its chances are found by exchanging the letters.
 = 1pln6iws | The combination, divided by (1+q)M , is
 Divide by the common factor | Only fractions remain. | It is an identity. | flip
++ As in Lemma 12 we divide by what is common. Only the fractions remain.
 = nj4sg515 | h(c,d)h(d,b)+h(d,c)h(c,b)-\bigl(h(c,d)+h(d,c)\bigr)\frac{1+q\,h(c,b)h(
 It is identity (C) | The third tool is used here. | The first possibility is done. | flip
++ Simplify the last term with (A) as before: it becomes $\frac1q+h(c,b)h(d,b)$. Then the equation is identity (C) with $a,b,z$ replaced by $c,d,b$.
+~ ident@C
 = 15xb81ff | One box on column b .
 Second possibility | One of the boxes falls on $b$. | We go through the levels. | flip
++ Then $b$ is no longer a spectator, and the calculation above does not apply. But this case is even simpler.
 = snxkbl16 | With the levels (r,r) this is impossible, since b is red.
 Not with the lower levels | $b$ is red for both boxes. | The chance is 0. | flip
++ A box never falls on a red column. So this order has the chance 0 for both boxes.
 = 13tvav1z | With (r,r+1) only the second box can fall there.
 With mixed levels | Only the second box sees $b$ as white. | One order is possible. | flip
++ For the first box $b$ is red, for the second it is white. So $n+1$ can fall on $b$, but $n$ cannot.
 = 33ii551p | Let p be the probability of c at level r , and s that of b if b is whi
 Two chances | We give them names. | All others are expressed by them. | flip
++ These two numbers contain everything that we do not need to know in detail. In the end they will be a common factor.
 = kjlo1e22 | Then “ n on c , n+1 on b ” has the probability ps for (r,r+1) and h(c,
 All chances | For the two orders and the three pairs of levels. | We combine them. | flip
++ Put the four results next to each other. The two zeros come from the red column.
+> $n$ on $c$, $n+1$ on $b$, levels $(r,r+1)$: $p\,s$ | reference case
+> the same with levels $(r+1,r+1)$: $h(c,b)\,p\,s$ | $b$ is white already for the first box
+> $n$ on $b$, $n+1$ on $c$, levels $(r,r+1)$: $0$ | $b$ is red for the first box
+> the same with levels $(r+1,r+1)$: $h(b,c)\,p\,s$ | by Lemma 11
 = 1uado061e | The sum of the combinations is (1+q)ps-q\bigl(h(c,b)+h(b,c)\bigr)ps=0 
 It is 0 | Here identity (A) is enough. | The lemma is proved. | flip
++ By (A) the bracket is $\frac{1+q}q$. Multiplied by $q$ it is $1+q$, and the two terms cancel.
+> $(1+q)\,ps-q\bigl(h(c,b)+h(b,c)\bigr)ps$ | the law for this case
+> $=(1+q)\,ps-q\cdot\dfrac{1+q}q\,ps$ | identity (A)
+> $=0$ | nothing remains
+~ ident@A
 = 1o7mvh0k | block 9. The general case
 To the end of the experiment | After the critical boxes many others fall. We show that the balance survives. | Then the second task is done. | flip
++ So far we know that the law holds directly after the critical boxes. But the pile is finished only after the last box. Could later boxes destroy the balance? This section shows that they cannot.
 = 1vh024x4k | Lemma 14. (i) If a box with level different from r falls on an r -canc
 Lemma 14: properties are kept | Cancelling stays cancelling, tuned stays tuned, as long as the level is not the critical one. | It connects the critical moment with the end. | flip
++ Part (i) will be used after the critical moment, part (ii) in the waiting time before it. The excluded level $r$ is precisely the one at which the partners look different.
+~ cancel@1
 = 18jjvb12i | Proof. (i) Exchanging r and r+1 could change the colours only if one o
 The first part | Partners differ only in two consecutive numbers. | When can this matter? | flip
++ A box with the number $r$ is white if $r\le$ level, and the box $r+1$ is white if $r+1\le$ level. These two answers differ only if the level is exactly $r$.
 = 79vtcyr | This happens only for the level r .
 Only for one level | If the level is exactly $r$, one of the boxes is red and the other white. | This level is excluded. | flip
++ For a smaller level both are red, for a larger one both are white. So a box with another level cannot tell the partners apart.
+~ cancel@1
 = 129q5b62l | So partners have the same colours and pass on the same shares. (ii) If
 Same colours, same chances | So partners remain partners with opposite weights. The second part: for small levels both columns are red. | We go on with the second part. | flip
++ “Pass on the same shares” means: if one partner gives 30 percent of its weight to a certain column, so does the other. So equal and opposite weights remain equal and opposite.
+~ cancel@2
 = 1cw12qrx | No box falls on them, so r and r+1 stay on top.
 Nothing covers them | Boxes fall only on white columns. | So the two boxes stay visible. | flip
++ If something fell on top of $r$ or $r+1$, one could no longer see them, and the comparison of the ratio would lose its meaning. For small levels this cannot happen.
 = hadgp019 | The ratio depends only on the columns, so it stays right.
 The ratio stays | It depends only on the two columns. | The lemma is proved. | flip
++ The boxes stay on their columns $a$ and $b$. So $h(a,b):h(b,a)$ is still the right ratio, whatever happened on the other columns.
 = b5jw0p27 | For each \lambda the function P_\lambda(e) satisfies the balance law f
 Theorem 15: the experiment obeys the law | It is the second task. | Both types are treated. | drop
++ We go through the life of a pile: the boxes before the critical ones, the critical boxes, and the boxes after them. In each phase one of the lemmas is responsible.
 = 1o8p3pz1l | Type I. The boxes 1,\dots,i-1 fall in the same way for all three timet
 Type I, before the twins | The timetables are equal up to this point. | So the piles have the same chances. | drop
++ $e$, $e'$ and $e''$ have the same first $i-1$ entries. The same game gives the same mixture.
 = chrhce11 | Then the boxes i,i+1 have the levels (r,r+1) , (r,r) , (r+1,r+1) .
 The twins | They fall with the three pairs of levels of Lemma 13. | The critical moment. | flip
++ In $e$ the twins have the levels $r$ and $r+1$, in $e'$ both $r$, in $e''$ both $r+1$. That is exactly how Lemma 13 was formulated.
+~ twins@2
 = 1t7e2awt | Here r+1\lt i , because e'' is a timetable.
 A condition is satisfied | It is needed for the lemma. | It follows from the definition of a timetable. | flip
++ Lemma 13 needs $r<n-1$ with $n=i$. In $e''$ the entry $e''(i)=r+1$ must be smaller than $i$. So the condition is automatically satisfied.
 = 1httoxv10 | By Lemma 13 the combination is i -cancelling.
 Cancelling | The combination of the law is a cancelling mixture. | Now the rest must not disturb it. | flip
++ “$i$-cancelling” means: piles that differ by exchanging the boxes $i$ and $i+1$ have opposite weights.
+~ cancel@0
 = j2dawv2s | No later box has the level i : this is the condition in type I. So by 
 No later box has the critical level | It was a condition of type I. | So the property is kept to the end. | flip
++ Here you see why this strange condition was put into the definition of type I. A later talk with the limit $i$ would see one twin finished and the other running, and the balance would be lost.
+~ cancel@2
 = 24o7a11z | Partners have the same shape and opposite weights, so for each shape \
 Ignore the numbers | We ask only for the shape. Partners have the same shape and cancel. | So the law holds for each shape. | flip
++ Two partners differ only in the numbers on two boxes. If we erase the numbers, they become the same pile, once with $+$ and once with $-$. So for every shape the total is 0, and that is the balance law.
+~ cancel@3
 = bocjbg1a | The boxes r and r+1 fall with the same level, because e(r)=e(r+1) .
 Type II, the two boxes | They fall with the same level. | Lemma 11 applies. | flip
++ This is why type II demands $e(r)=e(r+1)$: the twins must see the same colours when they fall.
 = 11o0dbcv | By Lemma 11 the mixture is then r -tuned.
 Tuned | The ratio is right. | We wait for the critical box. | flip
++ The number $n$ of Lemma 11 is now $r$. The two orders of the twins have the ratio $h(a,b):h(b,a)$.
+~ two@3
 = 1qfy79m12 | The boxes r+2,\dots,i-1 have levels of at most e'(i)=r-1 .
 The boxes in between | Their levels are small. | They do not disturb. | flip
++ The list never goes down, and box $i$ has at least the level $r-1$ in all three timetables. So all boxes before it have levels of at most $r-1$.
 = i45uygp | So by Lemma 14 (ii) it stays tuned.
 Still tuned | It is the second part of Lemma 14. | Now box $i$ comes. | flip
++ Both twins still run at this time. Nothing falls on them, and their ratio does not change.
 = ciit6rv | Now box i falls with the level r , r-1 or r+1 .
 The critical box | Its level is different in the three timetables. | It is the situation of Lemma 12. | flip
++ In $e$ the level is $r$, in $e'$ it is $r-1$, in $e''$ it is $r+1$. The third talk decides whether it sees none, one or both of the twins as finished.
+~ twins@2
 = 3nnzuv10 | By Lemma 12 the combination is r -cancelling.
 Cancelling | The combination of the law is cancelling. | Only the rest is left. | flip
++ A tuned mixture becomes a cancelling one at this moment. From now on part (i) of Lemma 14 protects it.
+~ cancel@0
 = 1he8ylo10 | The later boxes have levels of at least e''(i)=r+1 .
 The later boxes | Their levels are large enough. | They do not disturb. | flip
++ Again the reason is that the list never goes down. For these boxes both twins are over, and so they cannot be told apart.
 = k1tybh1h | So by Lemma 14 (i) it stays cancelling, and for each shape the sum is 
 The end | Again partners cancel for each shape. | The second task is done. | flip
++ As in type I we erase the numbers, and the partners cancel. So the falling boxes obey the balance law for each shape, and the second task is finished.
+~ cancel@3
 = amctj93z | If the timetable consists of separate groups of sizes \alpha_1,\alpha_
 Lemma 16: separate groups | It is the third task. Here nothing is random. | We compare with Lemma 3. | shapes
++ With pauses between the groups the game has no freedom at all: there is always exactly one possible column. So one shape has the chance 1 and all others 0.
+~ groups
 = 1q5i6a1h | Let a new group begin.
 A new group | After a break everything before is over. | So the pile looks new. | shapes
++ “New” means: when its first talk starts, all talks of the earlier groups are over.
 = 1c6uuhw1j | For its boxes the level is the number of all boxes in earlier groups.
 The level | It is the number of all earlier boxes. | All of them count as white. | shapes
++ With groups of sizes 2 and 4 the boxes 3 to 6 have the level 2. The level stays the same during the whole group.
 = 96518c1a | So all old boxes count as white, and all columns are white.
 All columns are white | White starts only at column 1. | So there is only one place. | shapes
++ The whole old pile looks like empty ground. Compare: a wall that has dried can be built upon again from the left.
+~ groups@2
 = 18diz1wz | The first box of the group falls on column 1.
 The first box | Column 1. | It becomes red. | shapes
++ It lands on top of the highest column, so a new row begins.
+~ groups@3
 = 1ng04mb2y | Then column 1 is red, and the second box falls on column 2, and so on:
 The others follow | Each box finds exactly one white start. | No chance is involved. | shapes
++ All boxes of the group overlap each other, so those that have fallen are red. They form a red part at the left, and white starts directly after it.
+~ groups@4
 = 1yiz3xw1c | So the group puts one box on each of the columns 1,\dots,\alpha .
 A complete row | One box on each of the first $\alpha$ columns. | It is like a new layer. | shapes
++ So the group adds one box to each of the first $\alpha$ columns. In the picture each group has its own colour.
+~ groups@6
 = sfz6521n | In the end column j has as many boxes as there are groups of size at l
 Count the columns | Large groups reach further to the right. | The order of the groups does not matter. | shapes
++ Example with the sizes 2, 4, 1: column 1 receives a box from every group, so 3 boxes; column 2 from two groups; columns 3 and 4 from one group each.
+> group sizes $2,\ 4,\ 1$ | three groups
+> column 1: $3$ boxes | all groups have at least 1 member
+> column 2: $2$ boxes | two groups have at least 2 members
+> columns 3 and 4: $1$ box each | only one group is that large
+> rows: $4,\ 2,\ 1$ | the group sizes in decreasing order
+~ groups@7
 = 1aasxwo1k | This is the shape whose rows are the group sizes in decreasing order.
 The final shape | Its rows are the sizes of the groups. | The lemma is proved. | shapes
++ So the order of the groups in time plays no role for the final shape. This fits Lemma 3, where the product $e_{\alpha_1}e_{\alpha_2}\cdots$ does not depend on the order either.
+? Three groups have the sizes 1, 3, 3. Which rows does the final pile have? | 3, 3, 1 | 1, 3, 3 | 7 | The rows are the group sizes, sorted from large to small.
 = 1vnrvouf | Proof of Theorem 6.
 The proof of the main theorem | All three tasks are done. | We put them together. | drop
++ Every piece has been prepared. What remains is to put them side by side.
 = 1jmlp7x2m | The functions \frac{c_\lambda(q)}{[\lambda_1]!\,[\lambda_2]!\cdots} an
 Both obey the law | Theorem 8 for colourings, Theorem 15 for the experiment. A fixed factor does not matter. | It is the first condition. | twins
++ The first function is the coefficient divided by a fixed number that does not depend on the timetable. If a function obeys the law, a fixed multiple of it does too.
 = 1sttfvb2q | On separate groups both are 1 if the group sizes are the members of \l
 Both start with the same values | 1 for one shape and 0 for the others. | It is the second condition. | shapes
++ On separate groups the coefficient of $e_\lambda$ is $[\lambda_1]!\,[\lambda_2]!\cdots$ if $\lambda$ lists the group sizes, so after dividing it is 1. The chance is 1 for the same $\lambda$.
 = j2ku1v12 | By Theorem 7 they are equal for all timetables.
 So they are equal | It is the borrowed Theorem 7. | The coefficient is a probability times a positive number. The conjecture is proved for all timetables. | drop
++ Same law, same start, so the same everywhere. For $q=1$ this gives the conjecture of 1993 for all timetables: each coefficient is a chance times factorials.
+~ tree@5
 = q83halt | block 10. Remarks and open problems
 What else can be said | The original conjecture is a little more general, and a finer question is open. | We look at both. | try-2
++ Two questions are treated: is this really the original conjecture, and does the finer version with $q$ hold as well?
 = 18f5tk330 | The original conjecture speaks about partially ordered sets in which n
 The original form | It speaks about partial orders without a certain pattern. | It is more general than talks of equal length. | try-2
++ Stanley and Stembridge spoke about <b>partially ordered sets</b>: things of which some can be compared and others not, like tasks where one must be finished before the other. “Unrelated” corresponds to “overlapping”.
 = r4rdtx1c | (That is the claw again: the graph joins unrelated elements.)
 The claw again | Three talks in a row and one that overlaps all of them. | It is the excluded picture of the beginning. | try-2
++ Three elements in a chain are three talks one after the other. A fourth element unrelated to all of them overlaps all three. That is the claw.
+~ try-2
 = l6m6n311 | Talks of equal length are only a special case.
 A special case | Talks of equal length avoid further patterns too. | So something is still to be shown. | try-2
++ There are ordered sets without a claw that do not come from talks of equal length, because they contain two separate chains of two elements. For these the theorem does not say anything directly.
 = tdf2rl15 | Theorem 17 (Guay-Paquet, 2013; quoted without proof).
 A borrowed theorem | It is by Mathieu Guay-Paquet. | It closes the gap. | twins
++ Mathieu Guay-Paquet proved it in 2013 with the same balance law that we used in Section 5.
 = 1gjh0or1x | For each such poset, X is a sum of functions X of timetables with non-
 Reduction to timetables | Every general case is an average of our cases. | Averages of non-negative numbers are non-negative. | twins
++ “Average” means: a sum with weights that are 0 or positive. If each member of the sum has only non-negative coefficients, so has the whole.
 = r4pjof27 | Together with Theorem 6 this proves the conjecture of Stanley and Stem
 The conjecture is proved | In the full form of 1993. | Together with Hikita’s theorem. | coef
++ The conjecture was one of the best known open problems of algebraic combinatorics. Its proof needed neither geometry nor a computer.
 = 1atzzfnw | Question 18 (Shareshian and Wachs; open).
 An open question | It concerns the refined version. | It is not answered by the proof. | coef
++ Shareshian and Wachs asked it together with their refinement, and it is still open.
 = 1rue2lb1z | Is each c_\lambda(q) a polynomial in q whose coefficients are non-nega
 Polynomials with whole coefficients | Hikita’s formula shows only that the values are positive for $q>0$. The polynomial $1-q+q^2$ is positive too, but has a negative coefficient. | So more is needed. | coef
++ For special timetables it is known. But in general the formula of Theorem 6 contains fractions such as $\frac q{1+q}$, and after adding them up one cannot see directly why no minus sign is left.
+> $1-q+q^2$ | a polynomial with a negative coefficient
+> at $q=1$: $1$; at $q=2$: $3$; at $q=\frac12$: $\frac34$ | but all its values are positive
+> positive values $\not\Rightarrow$ positive coefficients | so Theorem 6 does not answer the question
 = tqc4m1n | What did our computer check?
 Our own test | We did not only read the proof. | We calculated both sides. | drop
++ A proof should be read critically. An independent calculation finds mistakes that the eye overlooks, for instance a wrong sign in a definition.
 = 2hsyr24f | For all 625 timetables with up to seven talks and for q=1 and q=2 (up 
 How many cases | 625 is $1+2+5+14+42+132+429$: all timetables for one to seven talks. | Exact fractions exclude rounding errors. | drop
++ “Exact fractions” means that the computer does not round: $\frac13$ stays $\frac13$ and does not become $0.333$. So equality can really be tested.
 = dzfvc7w | The formula was right in all 1,314 cases.
 The result | No exception. | It is no proof, but a good confirmation. | drop
++ With 1,314 agreements and no exception a misprint in the formula is practically excluded. The proof itself, of course, does not rest on this test.
 = md6scl1s | A hard positivity question became easy after the right experiment was 
 What one can learn | The right question was: which experiment has these chances? | Afterwards the answer was short. | drop
++ The numbers had been known for 30 years, and many people had looked for a set of objects that they count. Hikita asked a slightly different question: not “what do they count?” but “of what are they the chances?”
 = 1q5vmp33p | The search for such an experiment is typical of modern mathematics, an
 A general method | Look for a process behind a formula. | It works in many sciences. | drop
++ Example from another field: the bell-shaped curve looks mysterious as a formula. As the result of many small random steps it is easy to understand.
 = 5hmqm22x | Random processes with exact formulas are used to plan networks, to tes
 Uses of random processes | Engineers simulate failures and traffic with them. | Exact formulas save long simulations. | drop
++ For instance one simulates a power network with random failures a million times. Where an exact formula exists, one can check the simulation against it, or save it altogether.
 = 13axgp3r | block 11. The path with four talks
 One more example | Four talks in a row. All chances can be calculated by hand. | It is a good exercise. | drop
++ The path with four talks is just large enough to show everything: a forced step, a fair choice, and a choice with unequal chances.
+~ tree
 = 1mftyis1d | Let four talks overlap only with their neighbours, so e=(0,0,1,2) .
 The timetable | Each talk overlaps the one before and the one after. | $e=(0,0,1,2)$. | stairs
++ The conflicts are 1–2, 2–3 and 3–4. When talk 3 starts, talk 1 is over; when talk 4 starts, talks 1 and 2 are over.
+~ stairs
 = 1t7jqu214 | We follow the process of Section 4 for q=1 , where [k]=k .
 Without the dial | $[k]$ is simply $k$. | The fractions become ordinary. | share
++ At $q=1$ the recipe uses ordinary distances between columns, so you can do everything in your head.
 = 14lqc2hi.2 | Box 1 falls on column 1.
 Box 1 | No choice. | Column 1. | drop
++ As always the first box falls at the left border.
+~ tree@0
 = 3lipk51c | Box 2 has level 0, so column 1 is red and box 2 falls on column 2.
 Box 2 | Column 1 is red. | Column 2. | drop
++ Talk 1 still runs when talk 2 starts. So its box is red, and the new one must go next to it.
 = ozsqswd | Box 3 has level 1.
 Box 3 | Level 1: box 1 is white, box 2 is red. | Two places are possible. | share
++ Talk 1 is over, talk 2 still runs. Column 1 is white, column 2 red, column 3 empty and white.
 = 1dtgvgm1g | It falls on column 1 or on column 3, each with probability \frac12 .
 Half and half | $\frac{1-2}{1-3}=\frac12$ and $\frac{3-2}{3-1}=\frac12$. | The process branches. | share
++ Use the recipe with white starts 1 and 3 and red start 2. It is the same situation as in Example 4.
+~ tree@1
 = ujdui6t | In the first case the tops are 3 and 2.
 The first branch | Box 3 lies on box 1. | We look from above. | share
++ “Tops” are the numbers you see from above: 3 on column 1 and 2 on column 2.
 = 1j9hkzi26 | For box 4 with level 2 only column 2 is a possible place, and the pile
 Box 4 in the first branch | Level 2: 3 is red, 2 is white. White starts only at column 2. | The shape is $(2,2)$ with the chance $\frac12$. | drop
++ For level 2 the box 3 is red and the box 2 is white. White starts at column 2 and nowhere else, since column 3 is white as well and has a white neighbour on its left. So the chance is 1.
+~ tree@2
 = titlnqs | In the second case the tops are 1,2,3 .
 The second branch | Three columns with one box each. | Level 2: 1 and 2 are white, 3 is red. | share
++ Every column has exactly one box, and we see 1, 2 and 3.
 = 1kayeor20 | Box 4 falls on column 1 with probability \frac23 and on column 4 with 
 Box 4 in the second branch | $\frac{1-3}{1-4}=\frac23$ and $\frac{4-3}{4-1}=\frac13$. So $(3,1)$ has the chance $\frac12\cdot\frac23=\frac13$ and $(4)$ the chance $\frac16$. | Multiplying by the factorials: $X=2e_{(2,2)}+2e_{(3,1)}+4e_{(4)}$. | share
++ White starts at columns 1 and 4, red at column 3. The distances give $\frac23$ and $\frac13$.
+> $\varphi_1=\dfrac{1-3}{1-4}=\dfrac{-2}{-3}=\dfrac23$ | red start 3, other white start 4
+> $\varphi_4=\dfrac{4-3}{4-1}=\dfrac13$ | red start 3, other white start 1
+> shape $(3,1)$: $\frac12\cdot\frac23=\frac13$ | multiply along the branch
+> shape $(4)$: $\frac12\cdot\frac13=\frac16$ | the other end of the branch
+> $\frac12+\frac13+\frac16=1$ | all three shapes together
+~ tree@4
 = o2tnk515 | One can check the result with a theorem of Stanley.
 A check | There is an independent theorem for sums of coefficients. | We compare. | coef
++ Two independent theorems that give the same numbers are a good sign that no mistake was made.
+~ sinks
 = qvm61e2s | The sum of all c_\lambda for which \lambda has j parts is the number o
 Stanley’s theorem | Give each line a direction without creating a circle. A sink is a point where all lines arrive. | It counts the coefficients with $j$ factors. | coef
++ “Orientation” means that each line becomes an arrow. “Acyclic” means that you cannot walk along the arrows in a circle. A <b>sink</b> is a point which you cannot leave. In the picture you can turn the arrows and count.
+~ sinks
 = 19fbdkj1b | A path with four points has 2^3=8 orientations, all acyclic.
 Eight orientations | Three lines with two directions each. | In a path no circle is possible. | coef
++ Each of the three lines can point to the left or to the right. A path has no circle, so all choices are allowed.
+~ sinks
 = 1v3i8s414 | Four of them have one sink, and four have two sinks.
 It fits | One sink: 4, the coefficient of $e_4$. Two sinks: $2+2=4$. | The example is confirmed. | coef
++ One sink: all arrows point towards one point. There are four points, so four pictures. The remaining four have two sinks.
+~ sinks
 = 10089c6v | block 12. Consequences of positivity
 What follows | Positivity in simple pieces has consequences. | We mention two. | coef
++ A strong statement usually brings weaker ones with it, without further work.
 = 1drl03g3f | If X is a combination of the e_\lambda with non-negative coefficients,
 Schur functions | They are another important set of building blocks. | Positivity carries over. | coef
++ <b>Schur functions</b> are the building blocks that correspond to the smallest pieces of symmetry. To be a positive combination of them means that a real symmetry with these pieces could stand behind the function.
 = 1nr0bqb26 | We have e_\lambda=\sum_\mu K_{\mu',\lambda}\,s_\mu , where the K are n
 The reason | Each product of simple pieces is a sum of Schur functions without minus signs. | It is a classical formula. | coef
++ $K_{\mu',\lambda}$ counts fillings of a shape with numbers, the so-called Kostka numbers. For example $e_2e_1=s_{21}+s_{111}$.
 = xlx9u7w | Insert this into X=\sum c_\lambda e_\lambda .
 Insert | Sums and products of non-negative numbers. | The corollary is proved. | coef
++ Replace each $e_\lambda$ by its sum of Schur functions and collect. Only additions occur.
+> $X=3e_3+e_2e_1$ | the path with three talks
+> $e_3=s_{111},\quad e_2e_1=s_{21}+s_{111}$ | known expansions
+> $X=4\,s_{111}+s_{21}$ | again no minus sign
 = xvlz3d14 | In terms of representations, Theorem 6 says more.
 A deeper meaning | Behind such numbers there are often spaces with symmetry. | Here it is known which ones. | coef
++ A <b>representation</b> is a space on which a group of symmetries acts. Its character is a list of numbers that describes it completely. Here $X(q)$ is such a list in disguise.
 = h4c84j2f | The refined function X(q) is, up to a sign twist, the character of S_n
 Hessenberg varieties | They are geometric spaces that belong to a timetable. | Their symmetry is described by $X(q)$. | coef
++ A Hessenberg variety is a space made of nested lines, planes and so on that satisfy a condition given by the timetable. Its “cohomology” describes its holes, sorted by dimension; the exponent of $q$ is the dimension.
 = o53agf26 | This was conjectured by Shareshian and Wachs and proved by Brosnan and
 Conjectured and proved | Two groups found proofs at about the same time, around 2015. | It connects colourings with geometry. | coef
++ So the colourings of a graph and the holes of a geometric space carry the same information. That was one of the great surprises around this conjecture.
 = 1p6z7ca3j | Positivity in the basis e_\lambda means that this representation has t
 What positivity says | The symmetry behaves like a shuffling of finitely many objects. | At least as far as its character is concerned. | coef
++ A permutation representation arises when a group merely shuffles finitely many objects, like the 24 arrangements of four cards. Characters of this kind are the simplest of all.
 = uuuwpy1r | A permutation basis that explains it geometrically is not known in gen
 Still unknown | Nobody can name these objects in general. | It is a beautiful open question. | coef
++ One would like to point to concrete objects in the cohomology that are shuffled. For some families of timetables this has been done, in general not.
 = 1lypq3be | block Reference
 The source | This page is our own explanation of the paper named here. | Read the original for the author’s own wording. | drop
++ All explanations and pictures on this page are our own. If you want to cite the theorem, cite the paper of the author.
 = uvzx9p24 | [1] Tatsuyuki Hikita, “A proof of the Stanley–Stembridge conjecture”, 
 The original paper | It is short and well readable. | It contains the proof that is explained here. | drop
++ After this page you will recognise most of its steps, although the calculations are arranged differently there.
