@@ -18,7 +18,7 @@ const ball = (g, cx, cy, u, turn) => { const P = ICO.map(p => project(p, turn));
 return {name: 'Never a minus, in any world of mirrors: the problem', poster: 172, logic: {SIX, SHUFFLES, BEFORE, TAKEN, AFTER, TOP, GOLD, BELOW, EXAMPLES, EDGES: EDGES.length}, scenes: [
   /* 1 */ [20, 'A world of mirrors', (g, s) => {
     const cx = 186, cy = 226; g.say(on(s, .3), 320, 32, 'Stand two mirrors together, at an angle of 60°.', {tone: 'bare', size: 21, w: 600}); fan(g, 3, cx, cy, 160, go(s, 5, 6), 0); [[0, C.blue], [2, C.rust]].forEach(([j, c]) => { const p = spot(cx, cy, 160, j ? -.5 : .5, 6); g.grow([[cx, cy], p], go(s, .8, 1.8), c, 6); }); g.fade(on(s, 2.4), () => flag(g, 3, cx, cy, 118, 0, HUES[1])); span(5).forEach(i => g.fade(on(s, 6 + i * .8), () => flag(g, 3, cx, cy, 118, i + 1, HUES[i % 2 ? 1 : 2])));
-    g.say(on(s, 2.6), 500, 104, 'Here is a little flag between them.', {w: 240, size: 19}); g.say(on(s, 6.4), 500, 194, 'You see **6 flags**. Some are turned over, like your left hand in a mirror.', {w: 250, size: 19, tone: 'gold'}); g.say(on(s, 13), 500, 318, 'The pictures look like 6 rooms round a point. Let’s walk through them!', {w: 250, size: 19, tone: 'green'});
+    g.say(on(s, 2.6), 500, 90, 'Here is a little flag between them.', {w: 240, size: 19}); g.say(on(s, 6.4), 500, 194, 'You see **6 flags**. Some are turned over, like your left hand in a mirror.', {w: 250, size: 19, tone: 'gold'}); g.say(on(s, 13), 500, 318, 'The pictures look like 6 rooms round a point. Let’s walk through them!', {w: 250, size: 19, tone: 'green'});
   }],
   /* 2 */ [24, 'A world of mirrors', (g, s) => {
     const cx = 186, cy = 226, order = [0, 1, 5, 2, 4, 3]; g.say(on(s, .3), 320, 32, 'Give every room a name: the mirrors you cross.', {tone: 'bare', size: 21, w: 600}); fan(g, 3, cx, cy, 160); rooms(g, SIX, cx, cy, 116, i => HUES[len(i, 3) % 6], i => on(s, 1 + order.indexOf(i) * 2.2)); [[.5, 's', C.blue, 3], [-.5, 't', C.rust, 5.2]].forEach(([a, t, c, at]) => g.fade(on(s, at), () => g.text(...spot(cx, cy, 176, a, 6), t, 24, c)));
@@ -29,7 +29,7 @@ return {name: 'Never a minus, in any world of mirrors: the problem', poster: 172
     g.say(on(s, 3.4), 500, 124, '$s$ swaps the first two numbers, and $t$ swaps the last two.', {w: 250, size: 19, tone: 'blue'}); g.say(on(s, 10.6), 500, 240, 'Shuffling is a world of mirrors as well. For $n$ things there are $n-1$ mirrors to start with.', {w: 250, size: 19, tone: 'green'});
   }],
   /* 4 */ [22, 'A world of mirrors', (g, s) => {
-    g.say(on(s, .3), 320, 32, 'Other angles give other worlds.', {tone: 'bare', size: 21, w: 600}); [[4, 108, '45°', '8 rooms'], [5, 320, '36°', '10 rooms'], [0, 532, 'more mirrors', '120 rooms']].forEach(([m, x, a, b], i) => g.fade(on(s, 1 + i * 2.4), () => { if (m) { fan(g, m, x, 144, 78); span(2 * m).forEach(j => chip(g, ...spot(x, 144, 56, j, 2 * m), 10, '', ...HUES[len(j, m) % 6])); } else ball(g, x, 144, 74, s * .5); g.text(x, 240, a + ', ' + b, 18.5, C.brown); }));
+    g.say(on(s, .3), 320, 32, 'Other angles give other worlds.', {tone: 'bare', size: 21, w: 600}); [[4, 108, '45°', '8 rooms'], [5, 320, '36°', '10 rooms'], [0, 526, 'icosahedron', '120 rooms']].forEach(([m, x, a, b], i) => g.fade(on(s, 1 + i * 2.4), () => { if (m) { fan(g, m, x, 144, 78); span(2 * m).forEach(j => chip(g, ...spot(x, 144, 56, j, 2 * m), 10, '', ...HUES[len(j, m) % 6])); } else ball(g, x, 144, 74, s * .5); g.text(x, 240, a + ', ' + b, 17.5, C.brown); }));
     g.say(on(s, 9), 320, 298, 'The angle must be $180^\\circ/m$, with a whole number $m$. Then the rooms fit together.', {w: 600, size: 19}); g.say(on(s, 14.4), 320, 378, 'The crossings of all mirrors form a **Coxeter group** $W$. It may even be infinite, like a floor tiled with triangles.', {w: 610, size: 19, tone: 'green'});
   }],
   /* 5 */ [22, 'A dial called q', (g, s) => {
@@ -57,7 +57,7 @@ return {name: 'Never a minus, in any world of mirrors: the problem', poster: 172
     g.say(on(s, 5), 506, 104, 'Take $y=3412$. The green rooms are the $x\\le y$.', {w: 240, size: 19, tone: 'blue'}); g.say(on(s, 9), 506, 200, 'For the two golden rooms, $P_{x,y}=1+q$. For all others it is 1.', {w: 240, size: 19, tone: 'gold'}); g.say(on(s, 15), 506, 310, 'Over all pairs of the 24 rooms you only ever meet 1 and $1+q$.', {w: 240, size: 19, tone: 'green'});
   }],
   /* 11 */ [22, 'Only plus so far', (g, s) => {
-    g.say(on(s, .3), 320, 32, 'Bigger worlds give longer polynomials.', {tone: 'bare', size: 21, w: 600}); EXAMPLES.forEach(([t, l], i) => g.fade(on(s, 1.4 + i * 2.6), () => { const x = 84 + i * 156 - (i === 3 ? 2 : 0); pile(g, x, 212, l, 28); g.text(x, 234, pol(l), 19, C.brown); g.text(x, 266, t, 17.5, C.soft); })); g.fade(on(s, 1.4), () => g.line([[20, 216], [620, 216]], C.line, 2.5));
+    g.say(on(s, .3), 320, 32, 'Bigger worlds give longer polynomials.', {tone: 'bare', size: 21, w: 600}); EXAMPLES.forEach(([t, l], i) => g.fade(on(s, 1.4 + i * 2.6), () => { const x = [80, 218, 362, 528][i]; pile(g, x, 212, l, 28); g.text(x, 234, pol(l), 19, C.brown); g.text(x, 266, t, 17.5, C.soft); })); g.fade(on(s, 1.4), () => g.line([[20, 216], [620, 216]], C.line, 2.5));
     g.say(on(s, 12), 320, 318, 'One polynomial from each world. Every little box is a $+1$.', {w: 580, size: 19.5, tone: 'blue'}); g.say(on(s, 16.4), 320, 388, 'Nobody ever met a minus.', {w: 420, size: 21, tone: 'gold'});
   }],
   /* 12 */ [25, 'Where is the space?', (g, s) => {
@@ -66,10 +66,10 @@ return {name: 'Never a minus, in any world of mirrors: the problem', poster: 172
   }],
   /* 13 */ [23, 'The question', (g, s) => {
     years(g, on(s, .2), YEARS, 2); g.say(on(s, .3), 320, 42, 'Kazhdan and Lusztig’s guess became Problem 15 on **Richard Stanley’s** list in 1999.', {tone: 'bare', size: 20, w: 600}); g.say(on(s, 3), 320, 134, 'Let $W$ be **any** Coxeter group and $x\\le y$ in $W$. Are all numbers in $P_{x,y}(q)$ at least 0?', {w: 590, size: 21, tone: 'gold'});
-    g.say(on(s, 10), 162, 262, '**No space to measure**\nThe reason from 1980 is missing.', {w: 290, size: 19, tone: 'red'}); g.say(on(s, 14), 478, 262, '**Endlessly many worlds**\nSome have infinitely many rooms.', {w: 290, size: 19, tone: 'blue'}); g.say(on(s, 18), 320, 344, 'Computers can check examples, but never all of them.', {w: 580, size: 19});
+    g.say(on(s, 10), 162, 262, '**No space to measure**\nThe 1980 reason does not work.', {w: 290, size: 19, tone: 'red'}); g.say(on(s, 14), 478, 262, '**Endlessly many worlds**\nSome never end.', {w: 290, size: 19, tone: 'blue'}); g.say(on(s, 18), 320, 344, 'Computers can check examples, but never all of them.', {w: 580, size: 19});
   }],
   /* 14 */ [19, 'The question', (g, s) => {
-    g.say(on(s, .2), 320, 32, 'The problem in one picture', {tone: 'big', size: 23, w: 500}); g.fade(on(s, .8), () => { fan(g, 5, 116, 158, 92); span(10).forEach(j => chip(g, ...spot(116, 158, 66, j, 10), 11, '', ...HUES[len(j, 5) % 6])); }); g.fade(on(s, 2), () => g.arrow([222, 158], [288, 158], C.rust, 5)); g.fade(on(s, 2.6), () => { g.text(376, 158, '1 + 2q + 3q² + q³', 20, C.brown); }); g.fade(on(s, 4.6), () => { g.arrow([474, 158], [524, 158], C.rust, 5); g.text(572, 158, '≥ 0 ?', 27, C.rust); });
+    g.say(on(s, .2), 320, 32, 'The problem in one picture', {tone: 'big', size: 23, w: 500}); g.fade(on(s, .8), () => ball(g, 116, 158, 84, s * .4)); g.fade(on(s, 2), () => g.arrow([222, 158], [288, 158], C.rust, 5)); g.fade(on(s, 2.6), () => { g.text(376, 158, '1 + 2q + 3q² + q³', 20, C.brown); }); g.fade(on(s, 4.6), () => { g.arrow([474, 158], [524, 158], C.rust, 5); g.text(572, 158, '≥ 0 ?', 27, C.rust); });
     g.say(on(s, 7), 320, 294, 'Two rooms in a world of mirrors give a polynomial. Is it **always** free of minus signs?', {w: 590, size: 20, tone: 'gold'}); g.say(on(s, 12), 320, 374, 'The answer came in 2012. It works without any space. **See the next film!**', {w: 590, size: 19.5, tone: 'green'});
   }]
 ]};
