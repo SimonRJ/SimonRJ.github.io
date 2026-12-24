@@ -10,6 +10,7 @@ FILMS=""; for id in "$@"; do for k in problem partial solution; do [ -f assets/l
 clean() { git checkout -q -- assets/share 2>/dev/null || true; git ls-files -z '*__pycache__*' | xargs -0 -r git checkout -q -- 2>/dev/null || true; }
 node research/tools/check_long_maths.js "$@"
 python3 research/tools/check_long.py $FILMS
+python3 research/tools/review_long.py $FILMS || { echo 'Not published: this film looks like slides. See the standard in research/LONG_FILMS.md'; exit 1; }
 clean
 for f in $FILMS; do git add assets/long/$f.js; done
 for id in "$@"; do git add research/tools/long_checks/$id.js; done
