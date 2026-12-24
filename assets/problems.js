@@ -955,7 +955,7 @@ window.PROBLEMS = [
 "state": "available",
 "also": [
 {
-"title": "Paper source and complete verification",
+"title": "Version 2 of the paper (24 December), source and complete verification",
 "href": "https://github.com/SimonRJ/opac-001/tree/main/solution"
 },
 {

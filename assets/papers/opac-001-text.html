@@ -1,6 +1,6 @@
 <h1 class="title">OPAC-001 and Ramanujan’s Partition Congruences:<br>Explicit Bijections, Optimal Rank and Crank Cycles,<br>and Formal Verification</h1>
 <p class="author">Simon Watts</p>
-<p class="date">Preprint · 23 December 2026</p>
+<p class="date">Preprint, version 2 · 24 December 2026<br>First version 23 December 2026</p>
 <div class="ltx_abstract r" data-r="abstract"><h6 class="ltx_title ltx_title_abstract">Abstract</h6><p class="r" data-r="abs.1">For partitions of <span class="math inline">\(5k+4\)</span> and <span class="math inline">\(7k+5\)</span> we construct permutations that
 advance Dyson’s rank by one modulo five and seven, respectively. Every
 orbit has the prescribed length and conjugation reverses the permutation.
@@ -239,7 +239,17 @@ that the cycles it preserves are precisely those whose seed in
 residue zero is self-conjugate. 
 The action depends on the port order, so the construction does
 not single out a unique symmetry of Ferrers diagrams.</p>
-<p class="r" data-r="2.7"><strong>What can be reused?</strong> 
+<p class="r" data-r="2.7"><strong>Independent work.</strong> 
+Li, Lin and Zang&nbsp;[<a href="#bib.9">9</a>] solved the same problem independently, in a
+preprint submitted to arXiv on 23 December 2026. The first version of
+this paper has the same date and was completed without knowledge of
+theirs. Their cycles satisfy the three laws of Theorem&nbsp;<a href="#T1.1">1.1</a>
+and come from a threshold form of Dyson’s row and column symmetry with
+a matching on even cycles. At size nine theirs sends <span class="math inline">\((7,2)\)</span> to
+<span class="math inline">\((3,1^6)\)</span>, whereas <span class="math inline">\(f(7,2)=(8,1)\)</span>. They also construct explicit
+crank cycles modulo five, seven and eleven without assuming equal class
+sizes, and deduce congruences for spt-functions. Neither is done here.</p>
+<p class="r" data-r="2.8"><strong>What can be reused?</strong> 
 The signed walks use the specific rank identities and triangular
 weights of Sections&nbsp;<a href="#S4">4</a>–<a href="#S5">5</a>. The reduction in
 Section&nbsp;<a href="#S6">6</a> needs only a two-sided map on equally
@@ -248,24 +258,24 @@ implement finite subtraction&nbsp;[<a href="#bib.4">4</a>]. The round bound prov
 there therefore applies to other finite labelled bijections as
 well. Applying it to a different statistic still requires a suitable
 labelled map.</p>
-<p class="r" data-r="2.8">The second route separates the rank calculation from a general
+<p class="r" data-r="2.9">The second route separates the rank calculation from a general
 observation about binary trees. Given equally many accepted leaves at
 a common depth, the rounding rule of Section&nbsp;<a href="#S7">7</a> pairs
 the leaves using only prefix counts. For partitions, the area and
 width give a small table for computing these counts. Extending this
 approach to another statistic would require an efficient way to count
 its boundary completions.</p>
-<p class="r" data-r="2.9">The coefficient sets in Section&nbsp;<a href="#S4">4</a> are motivated by
+<p class="r" data-r="2.10">The coefficient sets in Section&nbsp;<a href="#S4">4</a> are motivated by
 Hecke–Rogers expansions of the rank generating function. The first two
 scalar identities recover equations (2.18) and (2.20) of the preprint version of
-Garvan&nbsp;[<a href="#bib.9">9</a>] after a change of variables. See also
-Bradley-Thrush&nbsp;[<a href="#bib.10">10</a>] for related expansions. Garvan discusses
+Garvan&nbsp;[<a href="#bib.10">10</a>] after a change of variables. See also
+Bradley-Thrush&nbsp;[<a href="#bib.11">11</a>] for related expansions. Garvan discusses
 the difficulty of extending this approach to seven in Sections&nbsp;5–6
 of his paper. We use a third family with both a definite quadratic
 form and a form restricted to a cone. The feature needed here is an
 involution at each individual coefficient. Scalar identities alone
 would give no instructions for moving a labelled partition.</p>
-<p class="r" data-r="2.10">Parts&nbsp;<a href="#part3">III</a>–<a href="#part5">V</a> treat displacement optima, crank
+<p class="r" data-r="2.11">Parts&nbsp;<a href="#part3">III</a>–<a href="#part5">V</a> treat displacement optima, crank
 statistics and core restrictions. Appendices&nbsp;<a href="#SC">C</a>–<a href="#SE">E</a>
 return to the signed coefficient identities.</p>
 </section>
@@ -293,7 +303,7 @@ the first colour. Its length is odd and its signs alternate. Reversing
 the path gives the same rule from its other endpoint.</p>
 <p class="qed" aria-label="End of proof">□</p></div>
 <p class="r" data-r="3.4">This is the form of the involution principle of Garsia and
-Milne&nbsp;[<a href="#bib.11">11</a>] used throughout. We also need a convention for small
+Milne&nbsp;[<a href="#bib.12">12</a>] used throughout. We also need a convention for small
 ordered lists of distinct decorations with signed sum zero. Retain
 the list order within each sign and pair the <span class="math inline">\(j\)</span>-th positive entry
 with the <span class="math inline">\(j\)</span>-th negative entry. A common change of sign does not
@@ -545,7 +555,7 @@ sign reverses.</p>
 the sign is <span class="math inline">\(\sigma(u)=(-1)^{\ell(A)+\ell(B)}\)</span>. Whenever we alter <span class="math inline">\(A,B\)</span>
 below, we recompute this unique state before applying the inverse
 change of coordinates.</p>
-<p class="r" data-r="4.51"><em>Franklin’s involution&nbsp;[<a href="#bib.12">12</a>].</em>
+<p class="r" data-r="4.51"><em>Franklin’s involution&nbsp;[<a href="#bib.13">13</a>].</em>
 For a nonempty strict partition with <span class="math inline">\(h\)</span> parts let <span class="math inline">\(s\)</span> be its smallest
 part and <span class="math inline">\(v\)</span> the length of the initial run of consecutive decreasing parts.
 If <span class="math inline">\(s\le v\)</span> and <span class="math inline">\(s&lt;h\)</span>, remove the last part and increase the first <span class="math inline">\(s\)</span>
@@ -1057,14 +1067,14 @@ during evaluation on one input.</p>
 <p class="r" data-r="6.17"><strong>What depends on the labels.</strong> 
 Identifying the ports of accepted pairs gives the common finite
 summand in Doyle and Conway’s cancellation argument&nbsp;[<a href="#bib.4">4</a>, Subtraction Theorem].
-For constructive cardinal division see also Doyle and Qiu&nbsp;[<a href="#bib.13">13</a>]. Here the ports have the fixed orders
+For constructive cardinal division see also Doyle and Qiu&nbsp;[<a href="#bib.14">14</a>]. Here the ports have the fixed orders
 of Section&nbsp;<a href="#S5">5</a>. Independent renumbering can change
 the result. For example, with two vertices on each side and one
 wire between every left and right vertex, assign port zero at the
 left vertices to opposite destinations. Both proposals succeed.
 Swapping the two ports at each left vertex switches both destinations.
 No perfect matching of the original support is sought. Such a
-matching exists by Hall’s theorem&nbsp;[<a href="#bib.14">14</a>], since <span class="math inline">\(d|S|\le
+matching exists by Hall’s theorem&nbsp;[<a href="#bib.15">15</a>], since <span class="math inline">\(d|S|\le
 d|N(S)|\)</span> by counting wires incident to a left subset <span class="math inline">\(S\)</span>.
 Rerouting can instead produce pairs outside that support.</p>
 <div class="ltx_theorem r" id="T6.3" data-r="Example 6.3"><h6 class="ltx_title ltx_title_theorem">Example 6.3.</h6>
@@ -1805,23 +1815,23 @@ without the cap, so each term on the right is nonnegative.</p>
 </section>
 <section id="S10.3" class="r" data-r="§10.3"><h4><span class="num">10.3</span> Relation to earlier work</h4>
 <p class="r" data-r="10.53">Propp’s question on rank advancement modulo five&nbsp;[<a href="#bib.6">6</a>] predates the OPAC formulation. Stanton’s problems&nbsp;[<a href="#bib.3">3</a>] and the positivity results
-of&nbsp;[<a href="#bib.15">15</a>, <a href="#bib.16">16</a>] motivate the quotient. Alexandersson and
-Amini&nbsp;[<a href="#bib.17">17</a>] give existence criteria for cyclic sieving,
-and Rao and Suk&nbsp;[<a href="#bib.18">18</a>] study sieving for dihedral groups.
+of&nbsp;[<a href="#bib.16">16</a>, <a href="#bib.17">17</a>] motivate the quotient. Alexandersson and
+Amini&nbsp;[<a href="#bib.18">18</a>] give existence criteria for cyclic sieving,
+and Rao and Suk&nbsp;[<a href="#bib.19">19</a>] study sieving for dihedral groups.
 Here the weight of each object and the reversing involution are prescribed,
 and the objectives depend on integer lifts of residues.
-Chao and Liang&nbsp;[<a href="#bib.19">19</a>] arrange distinct numbers on a line or
+Chao and Liang&nbsp;[<a href="#bib.20">20</a>] arrange distinct numbers on a line or
 circle with extreme total variation, and Liao, Shieh and
-Tsai&nbsp;[<a href="#bib.20">20</a>] maximise it over several circles. There the numbers are
+Tsai&nbsp;[<a href="#bib.21">21</a>] maximise it over several circles. There the numbers are
 placed freely, with no condition on residues and no reversing involution.</p>
-<p class="r" data-r="10.54">Armstrong’s standard sets&nbsp;[<a href="#bib.21">21</a>, Section&nbsp;9] give a direct
+<p class="r" data-r="10.54">Armstrong’s standard sets&nbsp;[<a href="#bib.22">22</a>, Section&nbsp;9] give a direct
 antecedent for the unrestricted interval construction. His greedy
 argument uses only the number of objects at each height. With a common
 translation of weights and <span class="math inline">\([p]_z=z^hH\)</span>, it produces the consecutive
 blocks when <span class="math inline">\(B\)</span> has nonnegative coefficients. The issue here is how to
 accommodate a prescribed reversal and how to measure the cost of departures
 from consecutive blocks. For the connection between quotient positivity
-and maps between congruence classes, see also&nbsp;[<a href="#bib.22">22</a>, Section&nbsp;1].</p>
+and maps between congruence classes, see also&nbsp;[<a href="#bib.23">23</a>, Section&nbsp;1].</p>
 <p class="r" data-r="10.55">The tail argument has a finite transport interpretation. In the absence
 of a reversal constraint, list each residue fibre by increasing weight,
 breaking ties arbitrarily but consistently. Match equal positions across
@@ -1833,13 +1843,13 @@ distance. Indeed, for <span class="math inline">\(a\le b\)</span> and <span clas
 <p class="r" data-r="10.57">Exchange partners to give the first left entry a least right entry
 and proceed by induction. Summing over the edges proves optimality
 even against independently chosen matchings. This is the finite
-equal-mass case of the line transport formula of Vallender&nbsp;[<a href="#bib.23">23</a>].
+equal-mass case of the line transport formula of Vallender&nbsp;[<a href="#bib.24">24</a>].
 The list assertions are <code>sortedMinimum</code>, <code>aligned</code> and
 <code>routeMinimum</code> in <code>Transport.lean</code>. Equal positions
 alone need not implement a prescribed reflection. Corollary&nbsp;<a href="#T10.2">10.2</a>
 quantifies its effect under the feasibility hypothesis.</p>
 <p class="r" data-r="10.58">Prefix enumeration and rounding have independent antecedents
-[<a href="#bib.24">24</a>, <a href="#bib.25">25</a>]. The contribution proposed here is the joint
+[<a href="#bib.25">25</a>, <a href="#bib.26">26</a>]. The contribution proposed here is the joint
 criterion and sharp simultaneous realization. We make no priority
 claim for the component techniques.</p>
 </section>
@@ -1860,7 +1870,7 @@ whose weights, read cyclically from the least weight, are</p>
 decomposition is impossible. The indices of <span class="math inline">\(c_j\)</span> record starting
 weights. Symmetry gives <span class="math inline">\(c_j=c_{-2bh-j}\)</span>.</p>
 <p class="r" data-r="11.7">The unrestricted existence argument below is the standard-set
-construction of&nbsp;[<a href="#bib.21">21</a>, Section&nbsp;9], applied separately in each
+construction of&nbsp;[<a href="#bib.22">22</a>, Section&nbsp;9], applied separately in each
 residue class modulo <span class="math inline">\(b\)</span> after rescaling.</p>
 <div class="ltx_theorem ltx_plain r" id="T11.1" data-r="Theorem 11.1"><h6 class="ltx_title ltx_title_theorem">Theorem 11.1 (Interval criterion).</h6>
 <p class="r" data-r="11.8">A permutation <span class="math inline">\(F\)</span> of <span class="math inline">\(X\)</span> consisting of interval cycles of step <span class="math inline">\(b\)</span>
@@ -2010,7 +2020,7 @@ representatives in the indicated window.</p>
 <span class="math inline">\((-h,1-h,2-h)\)</span> gives three weakly increasing entries from zero
 to <span class="math inline">\(p-3\)</span>. The unshifted quotient is the rational <span class="math inline">\(q\)</span>-Catalan
 polynomial for <span class="math inline">\((3,p-3)\)</span>, a special case of the broader theory
-discussed in&nbsp;[<a href="#bib.21">21</a>]. An elementary coefficient argument
+discussed in&nbsp;[<a href="#bib.22">22</a>]. An elementary coefficient argument
 suffices here. Up to its middle degree <span class="math inline">\(p-4\)</span>, neither numerator
 correction contributes. By symmetry,</p>
 <div role="group" class="r" data-r="12.9"><span class="math display">\[B_i=\#\{(a,b)\in\mathbb Z_{\ge0}^2:2a+3b=p-4-|i|\}.\]</span></div>
@@ -2091,7 +2101,7 @@ period and conjugation reversal. The declarations <code>modified5</code> and
 <span class="math inline">\(\sum a_jz^j\)</span> is divisible by <span class="math inline">\([p]_z=1+z+\cdots+z^{p-1}\)</span>, since each orbit
 contributes <span class="math inline">\([p]_z\)</span> modulo <span class="math inline">\(z^p-1\)</span>.</p>
 <p class="r" data-r="13.6">The transfer gives the residue law directly. To obtain consecutive
-<em>integer</em> values we shall use the rank inequalities of&nbsp;[<a href="#bib.16">16</a>]
+<em>integer</em> values we shall use the rank inequalities of&nbsp;[<a href="#bib.17">17</a>]
 and assign partitions to positions globally.</p>
 <section id="S13.1" class="r" data-r="§13.1"><h4><span class="num">13.1</span> A common estimate for ranks and cranks</h4>
 <p class="r" data-r="13.7">Let <span class="math inline">\(P(n)=0\)</span> for <span class="math inline">\(n&lt;0\)</span> and <span class="math inline">\(P(0)=1\)</span>.</p>
@@ -2146,7 +2156,7 @@ and all remaining parts two is missed.</p>
 </section>
 <section id="S13.2" class="r" data-r="§13.2"><h4><span class="num">13.2</span> Proof of Theorem&nbsp;<a href="#T13.1">13.1</a></h4>
 <div class="ltx_proof r" data-r="pf Lemma 13.2+"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
-<p class="r" data-r="13.19">By&nbsp;[<a href="#bib.16">16</a>, Theorem 1.6], <span class="math inline">\(c_j\ge0\)</span> at every admissible size.
+<p class="r" data-r="13.19">By&nbsp;[<a href="#bib.17">17</a>, Theorem 1.6], <span class="math inline">\(c_j\ge0\)</span> at every admissible size.
 For <span class="math inline">\(N\ge39\)</span> the ordinary count at <span class="math inline">\(m\)</span> is at least the count at
 <span class="math inline">\(m+1\)</span> for <span class="math inline">\(0\le m\le N-3\)</span>.
 There is one ordinary partition at rank <span class="math inline">\(N-3\)</span>, namely <span class="math inline">\((N-1,1)\)</span>,
@@ -2184,7 +2194,7 @@ In the program each odd factor is applied in descending order of
 degree, so it can be used at most once.</p>
 <p class="r" data-r="13.27"><strong>Computing exact ranks.</strong> 
 Let <span class="math inline">\(B_m(n)\)</span> count partitions of <span class="math inline">\(n\)</span> of ordinary rank at least <span class="math inline">\(m\)</span>.
-For <span class="math inline">\(m\ge0\)</span> and <span class="math inline">\(n&gt;0\)</span> Dyson’s map&nbsp;[<a href="#bib.26">26</a>] gives</p>
+For <span class="math inline">\(m\ge0\)</span> and <span class="math inline">\(n&gt;0\)</span> Dyson’s map&nbsp;[<a href="#bib.27">27</a>] gives</p>
 <div role="group" class="r" data-r="13.28"><span class="math display">\[B_m(n)= P(n-m-1)-B_{m+3}(n-m-1).\]</span></div>
 <p class="r" data-r="13.29">Indeed, delete the largest part <span class="math inline">\(w\)</span> of a partition on the left, add one
 to every remaining part and pad with ones to length <span class="math inline">\(w-m-1\)</span>.
@@ -2409,7 +2419,7 @@ orbit this proves the required inequality.</p>
 <p class="r" data-r="15.1">The interval criterion also distinguishes the four crank quotients in
 Stanton’s OPAC-003 and OPAC-004 from their refinements with a prescribed
 reflection. Here that reflection is Berkovich and Garvan’s
-pseudo-conjugation <span class="math inline">\(I\)</span>&nbsp;[<a href="#bib.27">27</a>, Appendix A].</p>
+pseudo-conjugation <span class="math inline">\(I\)</span>&nbsp;[<a href="#bib.28">28</a>, Appendix A].</p>
 <p class="r" data-r="15.2">For a partition of <span class="math inline">\(N\ge2\)</span>, let <span class="math inline">\(u\)</span> be the number of ones.
 The Andrews–Garvan crank&nbsp;[<a href="#bib.5">5</a>] equals the largest part if <span class="math inline">\(u=0\)</span>.
 If <span class="math inline">\(u&gt;0\)</span>, it equals <span class="math inline">\(v-u\)</span>, where <span class="math inline">\(v\)</span> counts parts greater than <span class="math inline">\(u\)</span>.
@@ -2428,7 +2438,7 @@ diagram of these differences. Write the result as <span class="math inline">\((\
 retains <span class="math inline">\(e\)</span>. It negates both crank statistics, since it also
 interchanges the two extreme partitions. Its fixed points have
 <span class="math inline">\(u=v,\ \alpha=\beta\)</span>. Thus their number is <span class="math inline">\(s(N)\)</span>, by the
-Berkovich–Garvan identity&nbsp;[<a href="#bib.27">27</a>, (A.2)–(A.4)]</p>
+Berkovich–Garvan identity&nbsp;[<a href="#bib.28">28</a>, (A.2)–(A.4)]</p>
 <span id="E15.1" class="eq-anchor"></span><div role="group" class="r" data-r="15.6"><span class="math display">\[1+q+\sum_{u\ge1}
  \frac{q^{u(u+2)}}{(1-q)\prod_{j=2}^u(1-q^{2j})}
  =\prod_{j\ge0}(1+q^{2j+1}).
@@ -2454,7 +2464,7 @@ equality. At all other sizes <span class="math inline">\(c_{-bh}&gt;s(N)\)</span
 <div class="ltx_proof r" data-r="pf Theorem 15.1"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
 <p class="r" data-r="15.10">Write <span class="math inline">\(M(m,N)\)</span> for the ordinary crank counts and <span class="math inline">\(a_m\)</span> for the
 counts in the relevant row. The required quotient is a nonnegative
-Laurent polynomial by Bringmann, Gomez, Rolen and Tripp&nbsp;[<a href="#bib.15">15</a>, Theorem 1.3].
+Laurent polynomial by Bringmann, Gomez, Rolen and Tripp&nbsp;[<a href="#bib.16">16</a>, Theorem 1.3].
 By Theorem&nbsp;<a href="#T11.1">11.1</a> it remains to compare <span class="math inline">\(s(N)\)</span> with</p>
 <span id="E15.2" class="eq-anchor"></span><div role="group" class="r" data-r="15.11"><span class="math display">\[c_{-bh}=\sum_{j\ge0}
    \bigl(a_{bh+jbp}-a_{bh+jbp+b}\bigr).
@@ -2463,7 +2473,7 @@ By Theorem&nbsp;<a href="#T11.1">11.1</a> it remains to compare <span class="mat
 positive end gives this formula.</p>
 <p class="r" data-r="15.13">Assume <span class="math inline">\(N\ge130\)</span>. We need only the range <span class="math inline">\(2\le m\le N-2\)</span>
 of <span class="math inline">\(M(m,N)\ge M(m+1,N)\)</span> for <span class="math inline">\(N\ge44\)</span>
-from Ji and Zang&nbsp;[<a href="#bib.28">28</a>, Theorem 1.7].
+from Ji and Zang&nbsp;[<a href="#bib.29">29</a>, Theorem 1.7].
 For <span class="math inline">\(N/2\le m\le N\)</span> we have</p>
 <span id="E15.3" class="eq-anchor"></span><div role="group" class="r" data-r="15.14"><span class="math display">\[M(m,N)=P(N-m)-P(N-m-1),
 \tag{15.3}\]</span></div>
@@ -2489,7 +2499,7 @@ Lemma&nbsp;<a href="#T13.2">13.2</a>.</p>
 <p class="r" data-r="15.22">For reproducibility we give the remaining integer checks.
 For <span class="math inline">\(130\le N&lt;16000\)</span> the same strict inequality holds at the
 specified <span class="math inline">\(t\)</span> in each row. For <span class="math inline">\(N&lt;130\)</span> evaluate
-(<a href="#E15.2">15.2</a>) directly using&nbsp;[<a href="#bib.27">27</a>, (3.1)]</p>
+(<a href="#E15.2">15.2</a>) directly using&nbsp;[<a href="#bib.28">28</a>, (3.1)]</p>
 <div role="group" class="r" data-r="15.23"><span class="math display">\[M(m,N)=\sum_{j\ge1}(-1)^{j-1}
  \left(P(N-mj-\tbinom{j}{2})-P(N-mj-\tbinom{j}{2}-j)\right),
  \qquad m\ge0,\ N\ge2,\]</span></div>
@@ -2622,7 +2632,7 @@ Every jump has absolute value at most <span class="math inline">\(p+1\)</span>, 
 </section>
 </section>
 <section id="S16" class="r" data-r="§16"><h3><span class="num">16</span> Rank-to-crank bijections respecting reflection</h3>
-<p class="r" data-r="16.1">In Question&nbsp;1 of&nbsp;[<a href="#bib.16">16</a>] the authors ask about the meaning of the
+<p class="r" data-r="16.1">In Question&nbsp;1 of&nbsp;[<a href="#bib.17">17</a>] the authors ask about the meaning of the
 quotient coefficients and about bijections between ranks and cranks.
 Theorem&nbsp;<a href="#T11.1">11.1</a> interprets each coefficient as a forced
 orbit count. One can also count the bijections respecting the two
@@ -2639,7 +2649,7 @@ rank to crank modulo <span class="math inline">\(p\)</span> and satisfying <span
 <div class="ltx_proof r" data-r="pf Proposition 16.1"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
 <p class="r" data-r="16.5">Both statistics have <span class="math inline">\(w\)</span> objects in each residue. For rank use
 Theorem&nbsp;<a href="#T1.1">1.1</a> and its transfer, and for crank use the
-divisibility in&nbsp;[<a href="#bib.15">15</a>] and the fact that its modification changes
+divisibility in&nbsp;[<a href="#bib.16">16</a>] and the fact that its modification changes
 the two extreme values by multiples of <span class="math inline">\(p\)</span>. Choose the <span class="math inline">\(h\)</span>
 bijections at residues <span class="math inline">\(1,\ldots,h\)</span> freely. Reflection then determines
 them at their negatives. At zero, match the <span class="math inline">\(s\)</span> fixed points by
@@ -2660,7 +2670,7 @@ Write <span class="math inline">\(j(\lambda)=\sum_{(a,b)\in\lambda}(-1)^{a+b}\)<
 Let <span class="math inline">\(r_i\)</span> count the cells with column minus row congruent to <span class="math inline">\(i\)</span>
 modulo five and put <span class="math inline">\(n_i=r_i-r_{i+1}\)</span>, with cyclic subscripts.
 For <span class="math inline">\(|\lambda|=5n+4\)</span> the five-core coordinates
-of Berkovich and Garvan&nbsp;[<a href="#bib.29">29</a>, (4.9)–(4.16)] satisfy</p>
+of Berkovich and Garvan&nbsp;[<a href="#bib.30">30</a>, (4.9)–(4.16)] satisfy</p>
 <div role="group" class="r" data-r="17.2"><span class="math display">\[\begin{aligned}
  &amp;\textstyle\sum_{i=0}^4\alpha_i=1,\quad
  n_0=\alpha_0+\alpha_4,\quad n_1=-\alpha_0+\alpha_1+\alpha_4,\\
@@ -2670,7 +2680,7 @@ of Berkovich and Garvan&nbsp;[<a href="#bib.29">29</a>, (4.9)–(4.16)] satisfy<
 <p class="r" data-r="17.3">Use the full integer <span class="math inline">\(\kappa=\sum_{i=0}^4 i\alpha_i\)</span>.
 We seek cycles of five on consecutive <span class="math inline">\(\kappa\)</span>-values, in cyclically
 increasing order, preserving size and BG-rank.</p>
-<p class="r" data-r="17.4">Recall the core and quotient decomposition&nbsp;[<a href="#bib.30">30</a>]. The 10-core
+<p class="r" data-r="17.4">Recall the core and quotient decomposition&nbsp;[<a href="#bib.31">31</a>]. The 10-core
 and the ten component partitions of the 10-quotient determine the
 partition uniquely. Use the abacus with a multiple of ten beads,
 so that the numbering of runners is fixed. Each box of the quotient
@@ -2690,7 +2700,7 @@ with replacing them by arbitrary partitions if and only if <span class="math inl
  E_2(q)=\prod_{d\ge1}(1-q^{2d}).\]</span></div>
 <p class="r" data-r="17.8">The generating function for the specified components empty is
 <span class="math inline">\(E_2(q)^m\Psi\)</span>, since each unrestricted component contributes
-<span class="math inline">\(E_2(q)^{-1}\)</span>. Xiong&nbsp;[<a href="#bib.31">31</a>] proves nonnegativity of
+<span class="math inline">\(E_2(q)^{-1}\)</span>. Xiong&nbsp;[<a href="#bib.32">32</a>] proves nonnegativity of
 <span class="math inline">\(E_2(q)^m\Psi/[5]_z\)</span> exactly up to <span class="math inline">\(m=9\)</span>. The Lean proof
 establishes this threshold by explicit injections on the
 charge coordinates. By the unrestricted
@@ -2784,7 +2794,7 @@ quotients permit cycles within individual fibres.</p>
 can be separated from the enumeration of the underlying sets. Here
 we give a precise interface in which the evaluator can be verified.
 The method uses ordered prefix blocks, a classical ranking and unranking
-idea&nbsp;[<a href="#bib.24">24</a>, <a href="#bib.32">32</a>]. It does not need the two-tree rounding rule.</p>
+idea&nbsp;[<a href="#bib.25">25</a>, <a href="#bib.33">33</a>]. It does not need the two-tree rounding rule.</p>
 <div class="ltx_theorem ltx_plain r" id="T18.1" data-r="Theorem 18.1"><h6 class="ltx_title ltx_title_theorem">Theorem 18.1 (Evaluation with prefix counts).</h6>
 <p class="r" data-r="18.2">Suppose the test of Theorem&nbsp;<a href="#T10.1">10.1</a> passes and its deck
 of interval and exceptional copies is available by block multiplicities.
@@ -3431,7 +3441,7 @@ child <span class="math inline">\(b\)</span> or <span class="math inline">\(j\)<
 leaves a permutation matrix. Descending the second tree along the
 nonzero counts gives a bijection, and exchanging the trees inverts it.
 This is <code>paired</code> in <code>Rounding.lean</code>. It uses two-way
-rounding&nbsp;[<a href="#bib.25">25</a>] on a pair of trees.</p>
+rounding&nbsp;[<a href="#bib.26">26</a>] on a pair of trees.</p>
 <p class="r" data-r="20.56">In <code>Variants.lean</code> the four combinations are defined on
 partitions, and <code>rankVariant</code> and <code>crankVariant</code> prove
 the conjugation and the simultaneous optimality for each of them at all sizes
@@ -3601,7 +3611,7 @@ dissections only require their signed sums.</p>
 </section>
 <section id="SC" class="r" data-r="§C"><h3><span class="num">C</span> Two mixed-base Hecke–Rogers expansions</h3>
 <p class="r" data-r="C.1">Garvan asks for combinatorial proofs of the four expansions in
-Theorem&nbsp;2.4 of&nbsp;[<a href="#bib.9">9</a>] (preprint, Section&nbsp;6, Problem&nbsp;2).
+Theorem&nbsp;2.4 of&nbsp;[<a href="#bib.10">10</a>] (preprint, Section&nbsp;6, Problem&nbsp;2).
 Theorem&nbsp;<a href="#T4.6">4.6</a> treats the products in (2.18) and (2.20).
 We now treat the products in (2.19) and (2.21). In each case the
 translation decreases the power by one, so the proof needs only
@@ -3622,7 +3632,7 @@ involutions with the theta factors written as bilateral sums.</p>
    \sigma(b) z^i q^{3b^2+2b-T(i)}(1+q^{2b+1}).
 \tag{C.2}\end{align}\]</span></div>
 </div>
-<p class="r" data-r="C.6">To compare (<a href="#EC.2">C.2</a>) with (2.21) in Garvan’s preprint&nbsp;[<a href="#bib.9">9</a>],
+<p class="r" data-r="C.6">To compare (<a href="#EC.2">C.2</a>) with (2.21) in Garvan’s preprint&nbsp;[<a href="#bib.10">10</a>],
 pair the terms at <span class="math inline">\(i=-m\)</span> and <span class="math inline">\(i=m+1\)</span> and put</p>
 <div role="group" class="r" data-r="C.7"><span class="math display">\[U_j=\sum_{m=0}^j (z^{-m}+z^{m+1})q^{-m(m+1)/2}.\]</span></div>
 <p class="r" data-r="C.8">The right side becomes</p>
@@ -3630,7 +3640,7 @@ pair the terms at <span class="math inline">\(i=-m\)</span> and <span class="mat
  -\sum_{n\ge1}\sigma(n)q^{3n^2-2n}U_{2n-2}.\]</span></div>
 <p class="r" data-r="C.10">In particular the second upper limit is <span class="math inline">\(2n-2\)</span>, since <span class="math inline">\(n=b+1\)</span>
 in the term carrying <span class="math inline">\(q^{2b+1}\)</span>. This agrees with the second
-upper limit in (2.21) of&nbsp;[<a href="#bib.9">9</a>]. As a check, extending it to
+upper limit in (2.21) of&nbsp;[<a href="#bib.10">10</a>]. As a check, extending it to
 <span class="math inline">\(2n\)</span> would introduce <span class="math inline">\(z^{-2}q^{-2}\)</span> at <span class="math inline">\(n=1,m=2\)</span>.</p>
 <div class="ltx_proof r" data-r="pf Theorem C.1"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
 <p class="r" data-r="C.11">The Jacobi triple product gives</p>
@@ -3713,7 +3723,7 @@ version of (2.18) clear the factor <span class="math inline">\(1/2\)</span> by t
 transpose the lattice coordinates in the second copy.</p>
 </section>
 <section id="SD" class="r" data-r="§D"><h3><span class="num">D</span> The seven-dissection of the rank series</h3>
-<p class="r" data-r="D.1">Garvan&nbsp;[<a href="#bib.9">9</a>, preprint, Sections&nbsp;5–6] asks for a
+<p class="r" data-r="D.1">Garvan&nbsp;[<a href="#bib.10">10</a>, preprint, Sections&nbsp;5–6] asks for a
 Hecke–Rogers proof of Dyson’s rank theorem at seven and of the
 corresponding seven-dissection. We derive the entire dissection
 from Theorem&nbsp;<a href="#T4.6">4.6</a>. The third family supplies the
@@ -3735,7 +3745,7 @@ separating the Durfee square and the two partitions on its sides gives</p>
  {\prod_{h=0}^{n}(1-x^r t^h)\prod_{h=1}^{n}(1-x^{-r}t^h)} .\]</span></div>
 <div class="ltx_theorem ltx_plain r" id="TD.1" data-r="Theorem D.1"><h6 class="ltx_title ltx_title_theorem">Theorem D.1 (Seven-dissection).</h6>
 <p class="r" data-r="D.8">In this notation the dissection in
-[<a href="#bib.33">33</a>, Chapter&nbsp;2] is</p>
+[<a href="#bib.34">34</a>, Chapter&nbsp;2] is</p>
 <div role="group" class="r" data-r="D.9"><span class="math display">\[\begin{aligned}
  R_0&amp;=(c_1-1)\frac{\mathcal E^2j_3}{j_1j_2}+(2-c_1)\mathcal M_1,
  &amp; R_1&amp;=q\frac{\mathcal E^2}{j_1},\\
@@ -3746,7 +3756,7 @@ separating the Durfee square and the two partitions on its sides gives</p>
  R_6&amp;=-(1+c_3)q^6\frac{\mathcal E^2j_1}{j_2j_3}
        +(c_2-c_3)q^{-1}\mathcal M_2 .
 \end{aligned}\]</span></div>
-<p class="r" data-r="D.10">See also [<a href="#bib.34">34</a>, preprint, (1.5), (1.6) and (1.16)].</p>
+<p class="r" data-r="D.10">See also [<a href="#bib.35">35</a>, preprint, (1.5), (1.6) and (1.16)].</p>
 </div>
 <div class="ltx_proof r" data-r="pf Theorem D.1"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
 <p class="r" data-r="D.11">We first invert the three identities.
@@ -3890,7 +3900,7 @@ remaining three formulas.</p>
 </section>
 <section id="SE" class="r" data-r="§E"><h3><span class="num">E</span> The five-dissection by the same projection</h3>
 <p class="r" data-r="E.1">The same argument recovers Ramanujan’s five-dissection
-[<a href="#bib.9">9</a>, Section&nbsp;4] using only <span class="math inline">\(H_1,H_2\)</span> at the common base <span class="math inline">\(q\)</span>.
+[<a href="#bib.10">10</a>, Section&nbsp;4] using only <span class="math inline">\(H_1,H_2\)</span> at the common base <span class="math inline">\(q\)</span>.
 Use the notation of Section&nbsp;<a href="#SD">D</a> with <span class="math inline">\(\zeta\)</span> now a primitive
 fifth root, <span class="math inline">\(x=q^5\)</span>, <span class="math inline">\(t=q^{25}\)</span>, and all projections modulo five.
 Here <span class="math inline">\(\mathcal M_r=\mathcal R(x^r,t)/(1-x^r)-1\)</span> for both <span class="math inline">\(r=1,2\)</span>.</p>
@@ -4086,99 +4096,102 @@ Some properties of partitions,
 Polyhedral geometry, supercranks, and combinatorial witnesses of
 congruences for partitions into three parts,
 <a href="https://arxiv.org/abs/1508.00397" rel="noopener">arXiv:1508.00397</a>.</li>
-<li class="ltx_bibitem r" id="bib.9" data-r="ref9">[9] F.&nbsp;G. Garvan, A new approach to the Dyson rank conjectures,
+<li class="ltx_bibitem r" id="bib.9" data-r="ref9">[9] M. Li, H. Lin and W. J. T. Zang,
+<em>Explicit bijections of Ramanujan congruences based on rank and
+crank</em>, preprint, <a href="https://arxiv.org/abs/2612.39290v1" rel="noopener">arXiv:2612.39290v1</a>, 2026.</li>
+<li class="ltx_bibitem r" id="bib.10" data-r="ref10">[10] F.&nbsp;G. Garvan, A new approach to the Dyson rank conjectures,
 <em>Ramanujan J.</em> <strong>61</strong> (2023), 545–566.
 <a href="https://doi.org/10.1007/s11139-021-00530-8" rel="noopener">doi:10.1007/s11139-021-00530-8</a>.
 See also <a href="https://arxiv.org/abs/2012.06676" rel="noopener">arXiv:2012.06676</a>.</li>
-<li class="ltx_bibitem r" id="bib.10" data-r="ref10">[10] J.&nbsp;G. Bradley-Thrush,
+<li class="ltx_bibitem r" id="bib.11" data-r="ref11">[11] J.&nbsp;G. Bradley-Thrush,
 Evaluation of Hecke–Rogers series and expansions of the rank function,
 <em>Ramanujan J.</em> <strong>65</strong> (2024), 1949–1970.
 <a href="https://doi.org/10.1007/s11139-024-00842-5" rel="noopener">doi:10.1007/s11139-024-00842-5</a>.</li>
-<li class="ltx_bibitem r" id="bib.11" data-r="ref11">[11] A.&nbsp;M. Garsia and S.&nbsp;C. Milne, A Rogers–Ramanujan bijection,
+<li class="ltx_bibitem r" id="bib.12" data-r="ref12">[12] A.&nbsp;M. Garsia and S.&nbsp;C. Milne, A Rogers–Ramanujan bijection,
 <em>J. Combin. Theory Ser. A</em> <strong>31</strong> (1981), 289–339.
 <a href="https://doi.org/10.1016/0097-3165(81)90062-5" rel="noopener">doi:10.1016/0097-3165(81)90062-5</a>.</li>
-<li class="ltx_bibitem r" id="bib.12" data-r="ref12">[12] F. Franklin, Sur le développement du produit infini
+<li class="ltx_bibitem r" id="bib.13" data-r="ref13">[13] F. Franklin, Sur le développement du produit infini
 <span class="math inline">\((1-x)(1-x^2)(1-x^3)(1-x^4)\cdots\)</span>,
 <em>C. R. Acad. Sci. Paris</em> <strong>92</strong> (1881), 448–450.</li>
-<li class="ltx_bibitem r" id="bib.13" data-r="ref13">[13] P.&nbsp;G. Doyle and C. Qiu, Division by four,
+<li class="ltx_bibitem r" id="bib.14" data-r="ref14">[14] P.&nbsp;G. Doyle and C. Qiu, Division by four,
 <a href="https://math.dartmouth.edu/~doyle/docs/four/four.pdf">https://math.dartmouth.edu/~doyle/docs/four/four.pdf</a>.</li>
-<li class="ltx_bibitem r" id="bib.14" data-r="ref14">[14] P. Hall, On representatives of subsets,
+<li class="ltx_bibitem r" id="bib.15" data-r="ref15">[15] P. Hall, On representatives of subsets,
 <em>J. London Math. Soc.</em> <strong>10</strong> (1935), 26–30.
 <a href="https://doi.org/10.1112/jlms/s1-10.37.26" rel="noopener">doi:10.1112/jlms/s1-10.37.26</a>.</li>
-<li class="ltx_bibitem r" id="bib.15" data-r="ref15">[15] K. Bringmann, K. Gomez, L. Rolen and Z. Tripp,
+<li class="ltx_bibitem r" id="bib.16" data-r="ref16">[16] K. Bringmann, K. Gomez, L. Rolen and Z. Tripp,
 Infinite families of crank functions, Stanton-type conjectures, and unimodality,
 <em>Res. Math. Sci.</em> <strong>9</strong> (2022), article 37.
 <a href="https://doi.org/10.1007/s40687-022-00333-3" rel="noopener">doi:10.1007/s40687-022-00333-3</a>.
 See also <a href="https://arxiv.org/abs/2108.12979" rel="noopener">arXiv:2108.12979</a>.</li>
-<li class="ltx_bibitem r" id="bib.16" data-r="ref16">[16] K. Bringmann, S.&nbsp;H. Man and L. Rolen,
+<li class="ltx_bibitem r" id="bib.17" data-r="ref17">[17] K. Bringmann, S.&nbsp;H. Man and L. Rolen,
 Unimodality of ranks and a proof of Stanton’s conjecture,
 <a href="https://arxiv.org/abs/2209.12239" rel="noopener">arXiv:2209.12239</a> (2022).</li>
-<li class="ltx_bibitem r" id="bib.17" data-r="ref17">[17] P. Alexandersson and N. Amini,
+<li class="ltx_bibitem r" id="bib.18" data-r="ref18">[18] P. Alexandersson and N. Amini,
 The cone of cyclic sieving phenomena,
 <em>Discrete Math.</em> <strong>342</strong> (2019), 1581–1601.
 <a href="https://doi.org/10.1016/j.disc.2019.01.037" rel="noopener">doi:10.1016/j.disc.2019.01.037</a>.
 See also <a href="https://arxiv.org/abs/1804.01447" rel="noopener">arXiv:1804.01447</a>.</li>
-<li class="ltx_bibitem r" id="bib.18" data-r="ref18">[18] S. Rao and J. Suk, Dihedral sieving phenomena,
+<li class="ltx_bibitem r" id="bib.19" data-r="ref19">[19] S. Rao and J. Suk, Dihedral sieving phenomena,
 <em>Discrete Math.</em> <strong>343</strong> (2020), article 111849.
 <a href="https://doi.org/10.1016/j.disc.2020.111849" rel="noopener">doi:10.1016/j.disc.2020.111849</a>.
 See also <a href="https://arxiv.org/abs/1710.06517" rel="noopener">arXiv:1710.06517</a>.</li>
-<li class="ltx_bibitem r" id="bib.19" data-r="ref19">[19] C.-C. Chao and W.-Q. Liang, Arranging <span class="math inline">\(n\)</span> distinct numbers on a line
+<li class="ltx_bibitem r" id="bib.20" data-r="ref20">[20] C.-C. Chao and W.-Q. Liang, Arranging <span class="math inline">\(n\)</span> distinct numbers on a line
 or a circle to reach extreme total variations,
 <em>European J. Combin.</em> <strong>13</strong> (1992), 325–334.
 <a href="https://doi.org/10.1016/S0195-6698(05)80011-3" rel="noopener">doi:10.1016/S0195-6698(05)80011-3</a>.</li>
-<li class="ltx_bibitem r" id="bib.20" data-r="ref20">[20] Y.-J. Liao, M.-Z. Shieh and S.-C. Tsai, Arranging numbers on circles to
+<li class="ltx_bibitem r" id="bib.21" data-r="ref21">[21] Y.-J. Liao, M.-Z. Shieh and S.-C. Tsai, Arranging numbers on circles to
 reach maximum total variations, <em>Electron. J. Combin.</em>
 <strong>14</strong> (2007), article R47.
 <a href="https://doi.org/10.37236/965" rel="noopener">doi:10.37236/965</a>.</li>
-<li class="ltx_bibitem r" id="bib.21" data-r="ref21">[21] D. Armstrong, Lattice points and rational <span class="math inline">\(q\)</span>-Catalan numbers,
+<li class="ltx_bibitem r" id="bib.22" data-r="ref22">[22] D. Armstrong, Lattice points and rational <span class="math inline">\(q\)</span>-Catalan numbers,
 <em>Ann. Comb.</em> (2026).
 <a href="https://doi.org/10.1007/s00026-026-00819-9" rel="noopener">doi:10.1007/s00026-026-00819-9</a>.</li>
-<li class="ltx_bibitem r" id="bib.22" data-r="ref22">[22] A. Folsom, J. Males and L. Rolen, Equidistribution and partition
+<li class="ltx_bibitem r" id="bib.23" data-r="ref23">[23] A. Folsom, J. Males and L. Rolen, Equidistribution and partition
 polynomials, <a href="https://arxiv.org/abs/2209.15114" rel="noopener">arXiv:2209.15114</a>.</li>
-<li class="ltx_bibitem r" id="bib.23" data-r="ref23">[23] S. S. Vallender, Calculation of the Wasserstein distance between
+<li class="ltx_bibitem r" id="bib.24" data-r="ref24">[24] S. S. Vallender, Calculation of the Wasserstein distance between
 probability distributions on the line, <em>Theory Probab. Appl.</em>
 <strong>18</strong> (1974), 784–786.
 <a href="https://doi.org/10.1137/1118101" rel="noopener">doi:10.1137/1118101</a>.</li>
-<li class="ltx_bibitem r" id="bib.24" data-r="ref24">[24] A. Nijenhuis and H. S. Wilf,
+<li class="ltx_bibitem r" id="bib.25" data-r="ref25">[25] A. Nijenhuis and H. S. Wilf,
 <em>Combinatorial Algorithms for Computers and Calculators</em>,
 2nd ed., Academic Press, 1978.</li>
-<li class="ltx_bibitem r" id="bib.25" data-r="ref25">[25] D. E. Knuth, Two-way rounding,
+<li class="ltx_bibitem r" id="bib.26" data-r="ref26">[26] D. E. Knuth, Two-way rounding,
 <em>SIAM J. Discrete Math.</em> <strong>8</strong> (1995), 281–290.
 <a href="https://doi.org/10.1137/S0895480194264757" rel="noopener">doi:10.1137/S0895480194264757</a>.
 See also <a href="https://arxiv.org/abs/math/9504228" rel="noopener">arXiv:math/9504228</a>.</li>
-<li class="ltx_bibitem r" id="bib.26" data-r="ref26">[26] F.&nbsp;J. Dyson, A new symmetry of partitions,
+<li class="ltx_bibitem r" id="bib.27" data-r="ref27">[27] F.&nbsp;J. Dyson, A new symmetry of partitions,
 <em>J. Combin. Theory</em> <strong>7</strong> (1969), 56–61.
 <a href="https://doi.org/10.1016/S0021-9800(69)80006-2" rel="noopener">doi:10.1016/S0021-9800(69)80006-2</a>.</li>
-<li class="ltx_bibitem r" id="bib.27" data-r="ref27">[27] A. Berkovich and F.&nbsp;G. Garvan, Some observations on Dyson’s new
+<li class="ltx_bibitem r" id="bib.28" data-r="ref28">[28] A. Berkovich and F.&nbsp;G. Garvan, Some observations on Dyson’s new
 symmetries of partitions,
 <em>J. Combin. Theory Ser. A</em> <strong>100</strong> (2002), 61–93.
 <a href="https://doi.org/10.1006/jcta.2002.3281" rel="noopener">doi:10.1006/jcta.2002.3281</a>.
 See also <a href="https://arxiv.org/abs/math/0203111" rel="noopener">arXiv:math/0203111</a>.</li>
-<li class="ltx_bibitem r" id="bib.28" data-r="ref28">[28] K.&nbsp;Q. Ji and W.&nbsp;J.&nbsp;T. Zang,
+<li class="ltx_bibitem r" id="bib.29" data-r="ref29">[29] K.&nbsp;Q. Ji and W.&nbsp;J.&nbsp;T. Zang,
 Unimodality of the Andrews–Garvan–Dyson cranks of partitions,
 <em>Adv. Math.</em> <strong>393</strong> (2021), article 108053.
 <a href="https://doi.org/10.1016/j.aim.2021.108053" rel="noopener">doi:10.1016/j.aim.2021.108053</a>.
 See also <a href="https://arxiv.org/abs/1811.07321" rel="noopener">arXiv:1811.07321</a>.</li>
-<li class="ltx_bibitem r" id="bib.29" data-r="ref29">[29] A. Berkovich and F.&nbsp;G. Garvan, The BG-rank of a partition and its
+<li class="ltx_bibitem r" id="bib.30" data-r="ref30">[30] A. Berkovich and F.&nbsp;G. Garvan, The BG-rank of a partition and its
 applications,
 <em>Adv. in Appl. Math.</em> <strong>40</strong> (2008), 377–400.
 <a href="https://doi.org/10.1016/j.aam.2007.04.002" rel="noopener">doi:10.1016/j.aam.2007.04.002</a>.
 See also <a href="https://arxiv.org/abs/math/0602362" rel="noopener">arXiv:math/0602362</a>,
 whose equation numbers are cited here.</li>
-<li class="ltx_bibitem r" id="bib.30" data-r="ref30">[30] F. Garvan, D. Kim and D. Stanton, Cranks and <span class="math inline">\(t\)</span>-cores,
+<li class="ltx_bibitem r" id="bib.31" data-r="ref31">[31] F. Garvan, D. Kim and D. Stanton, Cranks and <span class="math inline">\(t\)</span>-cores,
 <em>Invent. Math.</em> <strong>101</strong> (1990), 1–17.
 <a href="https://doi.org/10.1007/BF01231493" rel="noopener">doi:10.1007/BF01231493</a>.</li>
-<li class="ltx_bibitem r" id="bib.31" data-r="ref31">[31] H. Xiong, Sharp Euler-factor positivity for the BG-rank-refined five-core crank,
+<li class="ltx_bibitem r" id="bib.32" data-r="ref32">[32] H. Xiong, Sharp Euler-factor positivity for the BG-rank-refined five-core crank,
 <a href="https://arxiv.org/abs/2610.28186" rel="noopener">arXiv:2610.28186</a> (2026).</li>
-<li class="ltx_bibitem r" id="bib.32" data-r="ref32">[32] H. S. Wilf, A unified setting for sequencing, ranking,
+<li class="ltx_bibitem r" id="bib.33" data-r="ref33">[33] H. S. Wilf, A unified setting for sequencing, ranking,
 and selection algorithms for combinatorial objects,
 <em>Adv. Math.</em> <strong>24</strong> (1977), 281–291.
 <a href="https://doi.org/10.1016/0001-8708(77)90059-7" rel="noopener">doi:10.1016/0001-8708(77)90059-7</a>.</li>
-<li class="ltx_bibitem r" id="bib.33" data-r="ref33">[33] G.&nbsp;E. Andrews and B.&nbsp;C. Berndt,
+<li class="ltx_bibitem r" id="bib.34" data-r="ref34">[34] G.&nbsp;E. Andrews and B.&nbsp;C. Berndt,
 <em>Ramanujan’s Lost Notebook, Part III</em>,
 Springer, New York, 2012.
 <a href="https://doi.org/10.1007/978-1-4614-3810-6" rel="noopener">doi:10.1007/978-1-4614-3810-6</a>.</li>
-<li class="ltx_bibitem r" id="bib.34" data-r="ref34">[34] F.&nbsp;G. Garvan and R. Sarma,
+<li class="ltx_bibitem r" id="bib.35" data-r="ref35">[35] F.&nbsp;G. Garvan and R. Sarma,
 New symmetries for Dyson’s rank function,
 <a href="https://arxiv.org/abs/2301.08960" rel="noopener">arXiv:2301.08960</a> (2023).</li>
 </ul></section>

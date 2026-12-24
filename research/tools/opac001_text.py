@@ -272,7 +272,7 @@ def main(folder):
     # The contents list follows the opening "Two questions".
     i = body.index('<section id="guide"'); body = body[:i]+contents(d)+body[i:]
     refs = ''.join(f'<li class="ltx_bibitem r" id="bib.{n}" data-r="ref{n}">[{n}] {d.inline(re.sub(r"%.*", "", x))}</li>\n' for n, x in enumerate(d.bib, 1))
-    out = (f'<h1 class="title">{d.title}</h1>\n<p class="author">Simon Watts</p>\n<p class="date">Preprint · 23 December 2026</p>\n{body}'
+    out = (f'<h1 class="title">{d.title}</h1>\n<p class="author">Simon Watts</p>\n<p class="date">Preprint, version 2 · 24 December 2026<br>First version 23 December 2026</p>\n{body}'
            f'<section class="ltx_bibliography r" id="bib" data-r="refs"><h3>References</h3><ul class="ltx_biblist">{refs}</ul></section>\n')
     if d.after.strip(): print('AFTER BIB', d.after.strip()[:200])
     (ROOT/'assets/papers/opac-001-text.html').write_text(out)
@@ -405,7 +405,7 @@ def page(folder):
 
 <div class="reader">
  <article class="sheet" id="paper" tabindex="-1">
-  <p class="copynote">The full text of the paper by Simon Watts, reproduced from <a href="https://github.com/SimonRJ/opac-001/tree/main/solution/manuscript" target="_blank" rel="noopener">the published source</a> (preprint, 23 December 2026, <a href="https://hexagonmath.org/2612.06793v1" target="_blank" rel="noopener">hexagon:2612.06793</a>) under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: the paper is set as a web page, so line breaks and page breaks differ and figures stand where they are placed in the source. The explanations, pictures and activities beside it belong to this library and are not part of the paper. It has not been peer reviewed. The author also runs this library.</p>
+  <p class="copynote">The full text of the paper by Simon Watts, reproduced from <a href="https://github.com/SimonRJ/opac-001/tree/main/solution/manuscript" target="_blank" rel="noopener">the published source</a> (preprint, version 2, 24 December 2026; version 1 is <a href="https://hexagonmath.org/2612.06793v1" target="_blank" rel="noopener">hexagon:2612.06793v1</a>) under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: the paper is set as a web page, so line breaks and page breaks differ and figures stand where they are placed in the source. The explanations, pictures and activities beside it belong to this library and are not part of the paper. It has not been peer reviewed. The author also runs this library.</p>
   <p id="loading" role="status">Preparing the paper…</p>
   <div id="transcript">{out}</div>
  </article>
