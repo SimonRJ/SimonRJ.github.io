@@ -54,13 +54,13 @@ return {name: 'Counting the faces of a sphere: the problem', poster: 152, logic:
     const T = tower(LISTS.octa), when = (i, j) => i < 4 && (j === 0 || j === i) ? 1 + (j ? .5 + i * .35 : 0) : 6 + [0, 0, 0, 2.6, 7.4][i] + (i === 2 ? 0 : (j || 0) * [0, 0, 0, 1.3, 1.1][i]);
     drawTower(g, LISTS.octa, 190, 82, {dx: 74, dy: 68, size: 24, k: (i, j) => go(s, when(i, j), when(i, j) + .4)});
     g.say(on(s, .3), 320, 32, 'The lists look wild. One trick makes them tidy.', {tone: 'bare', size: 21, w: 560});
-    g.say(on(s, 1.4, 17.8), 505, 92, 'Put 1s down the left side, and $f_0,f_1,f_2$ down the right side.', {w: 236});
-    g.say(on(s, 4.8), 505, 184, 'Each number inside is the one **up right minus the one up left**.', {w: 236, tone: 'gold'});
+    g.say(on(s, 1.4, 17.8), 505, 88, 'Put 1s down the left side, and $f_0,f_1,f_2$ down the right side.', {w: 236});
+    g.say(on(s, 4.8), 505, 180, 'Each number inside is the one **up right minus the one up left**.', {w: 236, tone: 'gold'});
     g.halo(on(s, 6, 8.2), 190, 82 + 136, 25, s); g.say(on(s, 6, 8.4), 505, 270, '$6-1=5$', {size: 24, tone: 'green'});
     g.say(on(s, 8.8, 13), 505, 270, '$5-1=4$ and $12-5=7$', {size: 21, tone: 'green', w: 260});
     g.say(on(s, 13.6, 18), 505, 278, '$4-1=3$\n$7-4=3$\n$8-7=1$', {size: 19, tone: 'green', w: 200});
-    g.glow(on(s, 18.4), 14, 326, 280, 56, s); g.say(on(s, 18.4), 505, 284, 'The bottom row is the **h-vector**\n$(h_0,h_1,h_2,h_3)$\n$=(1,3,3,1)$', {w: 250, tone: 'blue'});
-    g.say(on(s, 22), 505, 384, 'It holds the same facts as $6, 12, 8$, just sorted better.', {w: 236});
+    g.glow(on(s, 18.4), 14, 326, 280, 56, s); g.say(on(s, 18.4), 505, 280, 'The bottom row, **h-vector**\n$(h_0,h_1,h_2,h_3)$\n$=(1,3,3,1)$', {w: 250, tone: 'blue'});
+    g.say(on(s, 22), 505, 376, 'Same facts as $6, 12, 8$, but tidier.', {w: 236});
   }],
   /* 6 */ [24, 'A subtraction trick', (g, s) => {
     g.say(on(s, .3), 320, 26, 'Mathematicians write the same trick with powers of $x-1$.', {tone: 'bare', size: 20.5, w: 590});
@@ -75,8 +75,8 @@ return {name: 'Counting the faces of a sphere: the problem', poster: 152, logic:
   /* 7 */ [20, 'The mirror and the hill', (g, s) => {
     g.say(on(s, .3), 320, 34, 'Look at the tidy lists of three spheres.', {tone: 'bare', size: 21, w: 560});
     [[H.octa, 'octa', 110, 46, 15], [H.icosa, 'icosa', 318, 46, 15], [H.cross, 'cross', 528, 40, 15]].forEach(([v, key, cx, st, z], q) => { const a = .9 + q * 1.5; hill(g, v, cx - (v.length - 1) / 2 * st, 232, st, z, {k: i => on(s, a + i * .15), look: i => HUES[Math.min(i, v.length - 1 - i)]}); g.say(on(s, a), cx, 276, '$f=(' + LISTS[key].join(',') + ')$', {tone: 'bare', size: 17, w: 210}); const k = go(s, 7 + q * .3, 7.8 + q * .3); g.grow([[cx, 78], [cx, 236]], k, C.rust, 3); });
-    g.say(on(s, 7), 320, 318, 'Each one reads the same backwards: $\\ h_i=h_{d-i}$', {size: 21, tone: 'green', w: 520});
-    g.say(on(s, 11), 320, 382, 'Max **Dehn** found these mirror rules in small dimensions in 1905. Duncan **Sommerville** did every dimension in 1927. They hold for **every** triangulated sphere.', {w: 560, size: 18.5});
+    g.say(on(s, 7), 320, 312, 'Each one reads the same backwards: $\\ h_i=h_{d-i}$', {size: 21, tone: 'green', w: 520});
+    g.say(on(s, 11), 320, 380, 'Max **Dehn** (1905) found these mirror rules in small dimensions, and Duncan **Sommerville** (1927) in all. They hold for **every** triangulated sphere.', {w: 590, size: 18});
   }],
   /* 8 */ [20, 'The mirror and the hill', (g, s) => {
     const v = H.cross, x = 66, st = 66, y = 290, z = 30; hill(g, v, x, y, st, z, {k: i => on(s, .3 + i * .2), look: (i, j) => i && i < 3 && j >= v[i - 1] && s > 6 + i * 1.6 ? HUES[1] : HUES[0]});
