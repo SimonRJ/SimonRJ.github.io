@@ -64,7 +64,7 @@ def render_record(p):
 
 def build(problems):
     assets = ['workspace.css','welcome.css','library-nav.css','library.css','discovery.css','discovery.js','library-nav.js','lean/catalog.js',
-              'problems.js','lattice.js','welcome.js','workspace.js']
+              'problems.js','welcome.js','workspace.js']
     def ref(name):
         digest = sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12]
         return '/assets/'+name+'?v='+digest

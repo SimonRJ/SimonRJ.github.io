@@ -17,7 +17,7 @@ class El {
   querySelector() { return new El('x'); } getContext() { return strict; }
   all(tag) { return this.kids.flatMap(e => e instanceof El ? [...(e.tag === tag ? [e] : []), ...e.all(tag)] : []); }
 }
-const window = {matchMedia: () => ({matches: false}), youngLattice: () => new El('figure')};
+const window = {matchMedia: () => ({matches: false})};
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../assets/play.js'), 'utf8'), {window, document: {createElement: t => new El(t)}, location: {search: ''}, URLSearchParams,
   performance: {now: () => clock}, requestAnimationFrame: f => queue.push(f), cancelAnimationFrame: () => { queue = []; }, setTimeout: () => 0, clearTimeout() {}, Event: class { constructor(t) { this.type = t; } }});
 const {FILMS, Pen} = window.playground.logic, pen = new Pen(new El('canvas'));

@@ -111,10 +111,10 @@ Each problem page has a Cite section, built by the same script along with simons
 
 ## Films on the overview page
 
-The overview page shows four short films in turn. Each one shows a problem and then its solution: OPAC-001, OPAC-038, Other-01 and Other-13. Young’s lattice comes last and can be explored by tapping. A different film opens first each day. The films follow each other until a visitor uses a control, and they wait for a press on Play when the visitor’s device asks for reduced motion.
+The overview page shows five short films in turn. Each one shows a problem and then its solution: OPAC-001, OPAC-038, Other-01, Other-13 and OPAC-018. A different film opens first each day. The films follow each other until a visitor uses a control, and they wait for a press on Play when the visitor’s device asks for reduced motion.
 
-- `assets/play.js` and `assets/play.css` hold the section. The films are drawn live from calculated numbers, so there are no video files. `assets/lattice.js` draws Young’s lattice.
-- To open the page on one film, add `?play=clock`, `signs`, `folds`, `sunflowers` or `lattice` to its address. Add `&t=12` to stop it at 12 seconds.
+- `assets/play.js` and `assets/play.css` hold the section. The films are drawn live from calculated numbers, so there are no video files.
+- To open the page on one film, add `?play=clock`, `signs`, `folds`, `sunflowers` or `shadows` to its address. Add `&t=12` to stop it at 12 seconds.
 - `python3 research/tools/check_play.py` works out the mathematics separately and compares it with the page’s own code.
 - `node research/tools/check_films.js` plays every film from start to end and draws every moment of it.
 - `node research/tools/check_folds.js` tests that every fold shown, in the film and in the Other-01 reader, folds flat at each corner.
