@@ -43,7 +43,7 @@ return {name: 'Choosing cells in a Latin square: the problem', poster: 55, logic
     g.say(on(s, .3), 320, 36, 'Suppose a clock table with 6 hours had a full transversal.', {w: 610, size: 20, tone: 'bare'});
     const line = (y, a, t, col) => g.fade(go(s, a, a + .6), () => g.text(46, y, t, 19.5, col, 'left')); line(104, 2, 'rows:       0 + 1 + 2 + 3 + 4 + 5 = 15', C.ink); line(146, 3.4, 'columns:  0 + 1 + 2 + 3 + 4 + 5 = 15', C.ink); line(204, 8, 'row + column, all cells:  15 + 15 = 30', C.deep); line(262, 13, 'symbols:  0 + 1 + 2 + 3 + 4 + 5 = 15', C.red);
     [[424, 366, 0, 10, C.deep], [562, 366, 3, 15, C.red]].forEach(([x, y, h, a, c]) => g.fade(go(s, a, a + .6), () => { g.disc(x, y, 46, C.paper, c, 3); span(6).forEach(i => { const p = spot(x, y, 34, i, 6); g.text(...p, i, 16.5, C.soft); }); const q = spot(x, y, 24, h, 6); g.arrow([x, y], q, c, 4); }));
-    g.stack(s, [[2, 'Each row and each column is used once.', {tone: 'blue'}], [8, 'Symbol = row + column. So they add up to 30.', {tone: 'green'}]], {x: 530, top: 60, w: 212, gap: 8});
+    g.stack(s, [[2, 'All rows and all columns are used once.', {tone: 'blue'}], [8, 'Symbol = row + column. So they add up to 30.', {tone: 'green'}]], {x: 530, top: 60, w: 212, gap: 8});
     g.say(on(s, 10.4), 190, 316, '30 is hour $0$ on this clock.', {w: 270, tone: 'green'}); g.say(on(s, 13.4), 530, 279, 'But each symbol is used once: 15!', {w: 212, tone: 'red'}); g.say(on(s, 18), 190, 382, '15 is hour $3$, not $0$. So it is **impossible**. The same works for every even $n$.', {w: 340, tone: 'gold'});
   }],
   /* 7 */ [21, 'An obstacle for even sizes', (g, s) => {
@@ -59,11 +59,11 @@ return {name: 'Choosing cells in a Latin square: the problem', poster: 55, logic
   /* 9 */ [25, 'The questions', (g, s) => {
     g.say(on(s, .3), 320, 40, 'Two questions, for **every** Latin square of order $n$', {tone: 'big', size: 22, w: 600});
     g.say(on(s, 1.8), 166, 124, '**Ryser:** if $n$ is odd, is there a transversal with $n$ cells?', {w: 290, size: 19, tone: 'green'}); g.say(on(s, 6), 476, 124, '**Brualdi:** is there always a partial transversal with $n-1$ cells?', {w: 290, size: 19, tone: 'gold'});
-    const draw = (x, L, p, a) => square(g, L, x, 198, 34, {lit: p, show: q => go(s, a + q * .3, a + .3 + q * .3)}); g.fade(go(s, 2.4, 3), () => draw(82, MIXED, MBEST, 3)); g.fade(go(s, 6.6, 7.2), () => draw(408, FOUR, NEAR, 7.4));
+    const draw = (x, L, p, a) => square(g, L, x, 184, 31, {lit: p, show: q => go(s, a + q * .3, a + .3 + q * .3)}); g.fade(go(s, 2.4, 3), () => draw(90, MIXED, MBEST, 3)); g.fade(go(s, 6.6, 7.2), () => draw(414, FOUR, NEAR, 7.4));
     g.say(on(s, 11), 320, 306 + 82, 'Together they are called the **Ryser–Brualdi–Stein conjecture**. For even $n$, one missing cell can’t always be avoided.', {w: 590, tone: 'blue'});
   }],
   /* 10 */ [22, 'The questions', (g, s) => {
-    TESTED.forEach(([n, all, no], i) => g.fade(go(s, 1.6 + i * .8, 2.1 + i * .8), () => { const y = 116 + i * 44; g.text(56, y, n, 20, C.blue); g.text(160, y, all === 9408 ? '9 408' : all, 20, C.ink); g.text(300, y, no === 2100 ? '2 100' : no, 20, no ? C.red : C.deep); })); g.fade(go(s, 1, 1.5), () => { g.text(56, 82, 'n', 18, C.soft); g.text(160, 82, 'squares', 17, C.soft); g.text(300, 74, 'without a full', 16.5, C.soft); g.text(300, 92, 'transversal', 16.5, C.soft); }); g.line([[26, 102], [380, 102]], C.line, 2.5);
+    TESTED.forEach(([n, all, no], i) => g.fade(go(s, 1.6 + i * .8, 2.1 + i * .8), () => { const y = 126 + i * 43; g.text(56, y, n, 20, C.blue); g.text(160, y, all === 9408 ? '9 408' : all, 20, C.ink); g.text(300, y, no === 2100 ? '2 100' : no, 20, no ? C.red : C.deep); })); g.fade(go(s, 1, 1.5), () => { g.text(56, 82, 'n', 18, C.soft); g.text(160, 82, 'squares', 17, C.soft); g.text(300, 74, 'without a full', 16.5, C.soft); g.text(300, 92, 'transversal', 16.5, C.soft); }); g.line([[26, 102], [380, 102]], C.line, 2.5);
     g.say(on(s, .3), 320, 36, 'What do small squares say? (First row and column in order.)', {w: 610, size: 19.5, tone: 'bare'});
     g.stack(s, [[1.8, 'For this film all squares up to order 6 were tried.', {tone: 'blue'}], [6.5, 'The odd orders never fail. And $n-1$ cells were **always** possible.', {tone: 'green'}], [12, 'Computers have confirmed Ryser’s claim for the odd orders up to $9$.', {tone: 'gold'}]], {x: 516, top: 82, w: 232, gap: 15});
     g.say(on(s, 16.5), 214, 372, 'But a check of small cases is not a proof for all.', {w: 350, tone: 'red'});
