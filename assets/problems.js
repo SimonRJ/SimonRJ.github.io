@@ -6921,11 +6921,29 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/other-01-problem.mp4",
-"poster": "problems/videos/other-01-problem.jpg"
+"poster": "problems/videos/other-01-problem.jpg",
+"long": {
+"id": "other-01-problem",
+"src": "/assets/long/other-01-problem.js?v=140d5996c2e4",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 },
 "solution": {
 "src": "problems/videos/other-01-solution.mp4",
-"poster": "problems/videos/other-01-solution.jpg"
+"poster": "problems/videos/other-01-solution.jpg",
+"long": {
+"id": "other-01-solution",
+"src": "/assets/long/other-01-solution.js?v=0a289f61e90c",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 }
 },
 "cite": {
