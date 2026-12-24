@@ -18,4 +18,8 @@ for (const q of [2, 3]) { const n = a => (q ** a - 1) / (q - 1), f = a => a > 0 
 ok.deepEqual(J(S.CLEAR).slice(0, 5), mul([0, 0, 1], [1, 1, 1])); ok.deepEqual(J(S.SHORT), mul([0, 0, 0, 1], [2, 1, 1])); ok.deepEqual(J(S.REST), J(S.CLEAR).map((v, i) => v + S.SHORT[i]));
 ok.deepEqual(J(S.E3), [[1, 3, 5, 5, 3, 1], [0, 0, 3, 5, 3, 1], [0, 3, 1], [1]]); ok.deepEqual(J(S.LEFT), [0, 0, 1, 0, 0, 0]); ok.deepEqual(J(S.E2), [[1, 2, 1], [0, 2, 1], [1]]);
 ok.deepEqual(J(S.CURVE), [0, 1, 2, 3].map(u => [C(u + 1, 2), C(5 - u, 2)])); for (let N = 1; N < 14; N++) for (let D = 1; D <= N; D++) for (let u = 0; u <= N - D; u++) ok.ok(C(u + D - 1, D) + C(N - u, D) <= C(N, D));
+ok.deepEqual(J(P.RUN), [0, 14, -13, 2, 0]); ok.deepEqual(J(P.ALLN), [1, 2, 3, 4, 5].map(n => W(2 * n, n))); ok.equal(P.SEATS, 14);
+ok.deepEqual(J(S.VAL), [0, 1, 2, 3, 4, 5, 6, 7, 8].map(u => [C(u + 1, 2), C(10 - u, 2)])); ok.ok(J(S.VAL).every(v => sum(v) <= C(10, 2)));
+// F for k = 3: the rest after the common factorial [a]! is pulled out of the sum with m = a + 3.
+J(S.GROWN).forEach((v, i) => ok.deepEqual(mul(v, F[i + 2]), W(i + 5, 3)));
 };
