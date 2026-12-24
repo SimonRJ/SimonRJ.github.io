@@ -172,14 +172,14 @@ def build(SLUG):
 <meta name="description" content="{e["about"]} Every passage and formula opens a plain explanation, and many open a picture you can move.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://simonrj.github.io/read/{SLUG}.html">
-<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 {css}{js}</head>
 <body class="long published">
 <a class="skip" href="#paper">Skip to the paper</a>
 <header class="top">
- <a class="brand" href="../problems/{SLUG}.html"><img src="../assets/mark.svg" alt="" width="22" height="22"><span>OPAC and Stanley Problems</span></a>
+ <a class="brand" href="../problems/{SLUG}.html"><img src="../assets/logo.svg" alt="Combinatorics Library" width="163" height="30"></a>
  <span class="crumb">{PID} · Research paper, explained</span>
 </header>
 

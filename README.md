@@ -26,6 +26,14 @@ The overview, catalogue and individual records use shared navigation. The guide 
 * The plain-words tour of each project’s main theorem and the glossary of Lean words and symbols are in `assets/lean/guide.js`. Every other step is explained automatically from what kind of Lean command it is and the author’s own doc comment.
 * Lean’s goals are shown only where they were recorded from a real run of Lean: OPAC-001 and Stanley-22 so far. `research/tools/lean-goals/Goals.lean` prints them for a built project (`LEAN_PATH=.lake/build/lib/lean lean --run Goals.lean File.lean > raw.jsonl`) and `filter_goals.py` keeps one entry per visible tactic, stored in `assets/lean/goals/<id>.json`.
 
+## Logo
+
+The logo, Twenty Tilings, is a hexagon filled with twelve diamonds. There are exactly 20 ways to fill it, the plane partitions that fit in a 2 by 2 by 2 box. This is the only one of them that is totally symmetric and equal to its own complement.
+
+* `assets/logo.svg` is the hexagon with the title. It is in the top bar of every page. The letters are outlines drawn from Outfit, which has the SIL Open Font License.
+* `assets/icon.svg` is the hexagon alone for browser tabs, with lighter colours for a dark browser.
+* `research/tools/logo.png` is the same logo for the pictures shown when a page is shared, which `share_cards.py` draws.
+
 ## Annotated papers and reuse
 
 [Rights and credits](rights/index.html) records the edition or guide for all 64 reader routes, and source and licence details for the Lean projects. The catalogue build preserves reviewed editions. To add an edition, verify the rights for that exact version and any third-party figures, include author, source, licence and change notices, and update the register. The native reader only imports reviewed arXiv versions. Otherwise publish original commentary with an ordinary source link. Do not regenerate local transcripts from unlicensed sources.

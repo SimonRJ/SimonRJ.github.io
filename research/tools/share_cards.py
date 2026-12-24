@@ -2,6 +2,7 @@
 from PIL import Image,ImageDraw,ImageFont
 from pathlib import Path
 import hashlib
+LOGO=Path(__file__).with_name('logo.png')  # assets/logo.svg drawn 1056 pixels wide
 def cards(root,problems):
     folder=root/'assets/share'
     folder.mkdir(exist_ok=True)
@@ -15,7 +16,15 @@ def cards(root,problems):
         def font(n,serif=False):
             return ImageFont.truetype('DejaVuSerif.ttf' if serif else 'DejaVuSans-Bold.ttf',n)
         d.rectangle((0,0,19,630),fill=teal)
-        d.text((72,60),'COMBINATORICS LIBRARY',font=font(24),fill=teal)
+        logo=Image.open(LOGO)
+        if p['id']=='Library':  # the site's own card: the logo and nothing else above the line
+            im.paste(logo,(72,175),logo)
+            d.line((72,521,1128,521),fill='#a5bcb5',width=2)
+            d.text((72,550),p['topic'],font=font(24),fill=teal)
+            im.quantize(48).save(file,optimize=True)
+            continue
+        logo=logo.resize((326,60),Image.LANCZOS)
+        im.paste(logo,(72,44),logo)
         d.text((72,140),p['id'],font=font(36),fill=ink)
         for size in range(60,21,-2):
             f=font(size,True)
@@ -32,4 +41,4 @@ def cards(root,problems):
             for j in range(7):
                 x,y=875+j*37,151+i*37
                 d.rounded_rectangle((x,y,x+30,y+30),5,fill=[teal,ink,'#acd7c5','#ddae60'][(seed[i]>>j&1)+2*(i+j>=7)])
-        im.quantize(32).save(file,optimize=True)
+        im.quantize(48).save(file,optimize=True)

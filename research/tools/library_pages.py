@@ -132,7 +132,7 @@ def build(problems):
 {tags}<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(title)}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
 {math}
@@ -141,7 +141,7 @@ def build(problems):
 </head>
 <body data-view="{view}">
 <a class="skip" href="#main">Skip to content</a>
-<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">{NAME}</a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/publications/">Publications</a><a href="/simons-six/">Simon’s Six</a></div></header>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="/assets/logo.svg" alt="{NAME}" width="217" height="40"></a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/publications/">Publications</a><a href="/simons-six/">Simon’s Six</a></div></header>
 <div class="shell">
 <nav class="nav" id="nav" hidden aria-label="Problem index">
 <div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>

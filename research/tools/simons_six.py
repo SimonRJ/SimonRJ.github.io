@@ -36,11 +36,11 @@ def save(url,title,summary,main,lab=False):
 <meta property="og:url" content="{base+url}"><meta property="og:image" content="{base}/assets/share/library.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fcfcf8">
 <script type="application/ld+json">{meta}</script>
-<link rel="icon" href="/assets/mark.svg"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Research updates">
+<link rel="icon" href="/assets/icon.svg"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Research updates">
 <link rel="stylesheet" href="{ref('assets/library-nav.css')}"><link rel="stylesheet" href="{ref('simons-six/six.css')}">
 <script defer src="{ref('assets/library-nav.js')}"></script><script defer src="{ref('simons-six/cite.js')}"></script>{script}
 </head><body data-view="six"><a class="skip" href="#main">Skip to content</a>
-<header id="library-header"><div class="library-inner"><a class="wordmark" href="/">Combinatorics Library</a><a href="{home}">Simon’s Six</a></div></header>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="/assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="{home}">Simon’s Six</a></div></header>
 <main id="main" tabindex="-1">{main}</main>
 <footer>{link(home,'Simon’s Six')}{link(review,'Literature review')}{link('/simon-watts/','Simon Watts')}{link('/problems/','Problem catalogue')}</footer>
 </body></html>''')

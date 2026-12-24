@@ -375,14 +375,14 @@ def page(folder):
 <title>{title} · OPAC-001 paper, explained</title>
 <meta name="description" content="The full OPAC-001 paper by Simon Watts, word for word. Every passage and formula opens a plain explanation, and many open an interactive picture.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 {css}{js}</head>
 <body class="long">
 <a class="skip" href="#paper">Skip to the paper</a>
 <header class="top">
- <a class="brand" href="../problems/opac-001.html"><img src="../assets/mark.svg" alt="" width="22" height="22"><span>OPAC and Stanley Problems</span></a>
+ <a class="brand" href="../problems/opac-001.html"><img src="../assets/logo.svg" alt="Combinatorics Library" width="163" height="30"></a>
  <span class="crumb">OPAC-001 · Research paper, explained</span>
 </header>
 
