@@ -67,14 +67,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "Character table of S₄ · step through real examples, then see the evidence and where to start",
 "href": "simons-six/signs/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
@@ -210,14 +205,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "Two trees on ten vertices · step through real examples, then see the evidence and where to start",
 "href": "simons-six/trees/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
@@ -358,14 +348,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "Six jobs, 36 schedules · step through real examples, then see the evidence and where to start",
 "href": "simons-six/balanced-pairs/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
@@ -526,14 +511,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "One repeating board · step through real examples, then see the evidence and where to start",
 "href": "simons-six/hat/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
@@ -689,14 +669,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "From rows to a network · step through real examples, then see the evidence and where to start",
 "href": "simons-six/latin-squares/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
@@ -842,14 +817,9 @@ window.PROBLEMS = [
 },
 {
 "kind": "explained",
-"name": "Interactive example",
 "title": "Try it yourself",
-"meta": "Eight nonattacking queens · step through real examples, then see the evidence and where to start",
 "href": "simons-six/queens/",
 "state": "available",
-"badge": "Interactive",
-"action": "Open the example",
-"quick": "Try the interactive example →",
 "also": []
 }
 ],
