@@ -1,6 +1,6 @@
 // The moving pictures on the overview page: five short films, each showing a problem and then its solution.
-// The films play in turn until the visitor uses a control. They are drawn live,
-// so every picture is calculated here. research/tools/check_play.py and check_folds.js check them.
+// The films play in turn until the visitor uses a control. They are drawn live, so every picture is
+// calculated here. research/tools/check_play.py, check_films.js and check_folds.js check them.
 (() => {
 'use strict';
 /* ---------- mathematics, without any drawing ---------- */
@@ -408,7 +408,7 @@ const shadowFilm = {id: 'shadows', name: 'Shadows that never double', href: '/pr
     const o = [290, 200], u = 160; g.fade(go(s, 6.4, 7.2), () => g.area(tips(SMALL_SET).map(v => place(o, u, v)), C.mint, C.teal, 2)); grow(g, SMALL_SET, o, u, s - .3, 1.15, 7);
     g.fade(go(s, 1.6, 2) * (1 - go(s, 6, 6.3)), () => g.text(18, 24, 'mirror', 20, C.plum, 'left')); g.fade(go(s, 7.2, 7.7), () => g.text(18, 24, '6 arrows', 22, C.ink, 'left'));
   }],
-  [9.5, 0, 'A short and a long arrow make a bigger set of 12 arrows, called G₂. Sets made this way are called root systems.', (g, s) => {
+  [9.5, 0, 'A short and a long arrow make a bigger set of 12 arrows, called G₂. Sets like these are called root systems.', (g, s) => {
     const o = [290, 200], u = 104; g.fade(go(s, 7, 7.7), () => g.area(tips(BIG_SET).map(v => place(o, u, v)), C.mint, C.teal, 2)); grow(g, BIG_SET, o, u, s - .3, .5, 6);
     g.fade(go(s, 7.6, 8.1), () => g.text(18, 24, '12 arrows', 22, C.ink, 'left'));
   }],
@@ -416,7 +416,7 @@ const shadowFilm = {id: 'shadows', name: 'Shadows that never double', href: '/pr
     const o = [290, 160], u = 84, y = 340, far = go(s, 2.6, 4.2); g.area(tips(BIG_SET).map(v => place(o, u, v)), C.mint, C.teal, 2);
     BIG_SET.forEach(({v}) => arrow(g, o, place(o, u, v), v[1] ** 2 < 1e-9 && size(v) < 1.2 ? ALPHA : hue(v), 5));
     for (const x of [-1.5, 0, 1.5]) if (x) g.line([place(o, u, [x, 0]), [o[0] + x * u, mix(160, y, far)]], C.rust, 2.5, [3, 9]);
-    g.line([[90, y + 7], [490, y + 7]], C.line, 2);
+    g.line([[140, y + 7], [424, y + 7]], C.line, 2);
     const k = go(s, 4, 5.2); if (k > 0) bar(g, 290 - 1.5 * u * k, y, 3 * u * k, 15, C.gold, C.brown); g.fade(go(s, 5, 5.5), () => g.text(290 + 1.5 * u + 12, y + 8, 'shadow', 20, C.brown, 'left'));
     const b = go(s, 5.8, 6.8); if (b > 0) { bar(g, 290 - u * b, y - 24, 2 * u * b, 15, ALPHA, ALPHA); g.fade(go(s, 6.7, 7.1), () => g.text(290 + 1.5 * u + 12, y - 16, 'blue arrows', 20, ALPHA, 'left')); }
   }],
@@ -440,7 +440,7 @@ const shadowFilm = {id: 'shadows', name: 'Shadows that never double', href: '/pr
   [9.5, 1, 'In 2026 Alex Chengyu Li found one. Compare an arrow’s shadow with its length. An arrow that leaves the line always has a shorter shadow.', (g, s) => {
     const o = [50, 250], u = 190, P = v => place(o, u, v), a = go(s, .3, 1.1), y = 275;
     g.line([[30, 250], [380, 250]], C.line, 2); arrow(g, P([0, 0]), P([BETA[0] * a, BETA[1] * a]), C.rust, 7); g.fade(go(s, 1.2, 1.7), () => g.line([P(BETA), P([1.5, 0])], C.rust, 2.5, [3, 9]));
-    const b = go(s, 1.8, 2.6); if (b > 0) bar(g, 50, y, 1.5 * u * b, 18, C.gold, C.brown); g.fade(go(s, 2.5, 2.9), () => g.text(50 + .75 * u, y + 44, 'shadow 1.5', 22, C.brown)); g.fade(go(s, 1.2, 1.7), () => g.text(150, 150, 'length 1.73', 22, C.rust));
+    const b = go(s, 1.8, 2.6); if (b > 0) bar(g, 50, y, 1.5 * u * b, 18, C.gold, C.brown); g.fade(go(s, 2.5, 2.9), () => g.text(50 + .75 * u, y + 44, 'shadow 1.5', 22, C.brown)); g.fade(go(s, 1.2, 1.7), () => g.text(120, 130, 'length √3 ≈ 1.73', 22, C.rust));
     g.fade(go(s, 4, 4.5), () => { g.text(465, 130, 'shadow ÷ length', 20, C.soft, 'center', 500); g.text(465, 172, '1.5 ÷ 1.73', 27); }); g.fade(go(s, 5.2, 5.7), () => { g.text(465, 222, '= ' + (1.5 / size(BETA)).toFixed(2), 34, C.deep, 'center', 700); g.text(465, 264, 'less than 1', 20, C.soft, 'center', 500); });
   }],
   [10.5, 1, 'Square that fraction and double it. A fraction below 1 has a square below 1, so the doubled square is always below 2.', (g, s) => {
@@ -449,8 +449,8 @@ const shadowFilm = {id: 'shadows', name: 'Shadows that never double', href: '/pr
     g.text(425, 80, 'shadow ÷ length', 20, C.soft, 'center', 500); g.text(425, 115, r.toFixed(2), 32); g.text(425, 165, 'squared, then doubled', 20, C.soft, 'center', 500); g.text(425, 202, v.toFixed(2), 40, C.brown, 'center', 700);
     bar(g, 40, 312, 480, 24, C.paper, C.line); bar(g, 40, 312, 240 * v, 24, C.gold, C.brown); g.line([[520, 298], [520, 350]], C.red, 6); g.text(520, 374, '2', 24, C.red); g.text(280, 374, '1', 22, C.soft); g.text(40, 374, '0', 22, C.soft);
   }],
-  [9.5, 1, 'Why does that cover the stretch? Flip blue across another arrow’s mirror. It always moves by whole arrows: 1, 2 or 3 of them.', (g, s) => {
-    CASES.forEach((c, i) => g.fade(go(s, .3 + i * 2, .7 + i * 2), () => { const x = [92, 290, 484][i], n = Math.round(stepsOf(...c)); steps(g, c, x, 150, 62, s - .3 - i * 2); g.fade(go(s, 3.4 + i * 2, 3.8 + i * 2), () => g.text(x, 292, n + (n > 1 ? ' steps' : ' step'), 24, C.brown)); }));
+  [9.5, 1, 'Why does that cover the stretch? Flip blue in another arrow’s mirror. In a root system, it always moves by whole copies of that arrow, such as 1, 2 or 3.', (g, s) => {
+    CASES.forEach((c, i) => g.fade(go(s, .3 + i * 2, .7 + i * 2), () => { const x = [92, 290, 484][i], n = Math.round(stepsOf(...c)); steps(g, c, x, 150, 70, s - .3 - i * 2); g.fade(go(s, 3.4 + i * 2, 3.8 + i * 2), () => g.text(x, 300, n + (n > 1 ? ' steps' : ' step'), 24, C.brown)); }));
   }],
   [10.5, 1, 'The stretch times those steps is exactly the doubled square. So the stretch can’t be bigger, and it stays below 2.', (g, s) => {
     CASES.forEach((c, i) => { const [a, b] = c, x = [92, 290, 484][i], n = Math.round(stepsOf(a, b)), t = stretchOf(a, b), f = i * 1.6;
