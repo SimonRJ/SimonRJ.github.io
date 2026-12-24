@@ -41,10 +41,10 @@ return {name: 'Choosing cells in a Latin square: the problem', poster: 55, logic
   }],
   /* 6 */ [25, 'An obstacle for even sizes', (g, s) => {
     g.say(on(s, .3), 320, 36, 'Suppose a clock table with 6 hours had a full transversal.', {w: 610, size: 20, tone: 'bare'});
-    const line = (y, a, t, col) => g.fade(go(s, a, a + .6), () => g.text(46, y, t, 19.5, col, 'left')); line(104, 2, 'rows:       0 + 1 + 2 + 3 + 4 + 5 = 15', C.ink); line(146, 3.4, 'columns:  0 + 1 + 2 + 3 + 4 + 5 = 15', C.ink); line(204, 8, 'row + column, all cells:  15 + 15 = 30', C.deep); line(262, 13, 'symbols:  0 + 1 + 2 + 3 + 4 + 5 = 15', C.red);
+    const line = (y, a, t, col) => g.fade(go(s, a, a + .6), () => g.text(46, y, t, 19.5, col, 'left')); line(94, 2, 'rows:       0 + 1 + 2 + 3 + 4 + 5 = 15', C.ink); line(130, 3.4, 'columns:  0 + 1 + 2 + 3 + 4 + 5 = 15', C.ink); line(180, 8, 'row + column, all cells:  15 + 15 = 30', C.deep); line(230, 13, 'symbols:  0 + 1 + 2 + 3 + 4 + 5 = 15', C.red);
     [[424, 366, 0, 10, C.deep], [562, 366, 3, 15, C.red]].forEach(([x, y, h, a, c]) => g.fade(go(s, a, a + .6), () => { g.disc(x, y, 46, C.paper, c, 3); span(6).forEach(i => { const p = spot(x, y, 34, i, 6); g.text(...p, i, 16.5, C.soft); }); const q = spot(x, y, 24, h, 6); g.arrow([x, y], q, c, 4); }));
-    g.stack(s, [[2, 'All rows and all columns are used once.', {tone: 'blue'}], [8, 'Symbol = row + column. So they add up to 30.', {tone: 'green'}]], {x: 530, top: 60, w: 212, gap: 8});
-    g.say(on(s, 10.4), 190, 316, '30 is hour $0$ on this clock.', {w: 270, tone: 'green'}); g.say(on(s, 13.4), 530, 279, 'But each symbol is used once: 15!', {w: 212, tone: 'red'}); g.say(on(s, 18), 190, 382, '15 is hour $3$, not $0$. So it is **impossible**. The same works for every even $n$.', {w: 340, tone: 'gold'});
+    g.stack(s, [[2, 'Rows and columns: each used once.', {tone: 'blue'}], [8, 'Symbol = row + column. So they add up to 30.', {tone: 'green'}]], {x: 530, top: 60, w: 212, gap: 8});
+    g.say(on(s, 10.4), 190, 284, '30 is hour $0$ on this clock.', {w: 270, tone: 'green'}); g.say(on(s, 13.4), 530, 279, 'But each symbol is used once: 15!', {w: 212, tone: 'red'}); g.say(on(s, 18), 190, 366, '15 is hour $3$, not $0$. So it is **impossible**. The same works for every even $n$.', {w: 340, tone: 'gold'});
   }],
   /* 7 */ [21, 'An obstacle for even sizes', (g, s) => {
     const z = 58; square(g, clock(5), 60, 88, z, {name: v => v, lit: BEST5, show: q => go(s, 2 + q * .6, 2.4 + q * .6)}); const X = i => 60 + (i + .5) * z;
