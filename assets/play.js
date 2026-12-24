@@ -459,7 +459,7 @@ const shadowFilm = {id: 'shadows', name: 'Shadows that never double', href: '/pr
       g.fade(go(s, .8 + f, 1.2 + f), () => { g.text(x, 172, 'stretch ' + tidy(t), 22, C.brown); }); g.fade(go(s, 1.2 + f, 1.6 + f), () => g.text(x, 206, '× ' + n + (n > 1 ? ' steps' : ' step'), 22, C.soft)); g.fade(go(s, 1.7 + f, 2.1 + f), () => { g.box(x - 62, 230, 124, 50, C.sand, C.brown, 8, 2); g.text(x, 256, '= ' + tidy(doubled(a, b)), 28); }); });
     g.fade(go(s, 6.2, 6.7), () => g.text(290, 318, 'doubled square', 20, C.soft, 'center', 500)); g.fade(go(s, 7, 7.5), () => g.text(290, 360, 'stretch ≤ doubled square < 2', 28, C.deep, 'center', 700));
   }],
-  [9.5, 1, 'Li uses whole numbers in a similar way for bigger slices of every root system. Lean has checked the proof, and it awaits peer review.', (g, s) => {
+  [9.5, 1, 'Li uses whole numbers in a similar way for bigger slices of every root system. Li reports a Lean check of the proof, and it awaits peer review.', (g, s) => {
     TYPES.forEach((n, i) => { const k = go(s, .8, 2.4), x = mix(18 + i * 61, 263, k), y = mix(60, 120, k); g.fade(1 - go(s, 2, 2.6), () => { g.box(x, y, 54, 54, C.mint, C.teal, 8, 2); g.text(x + 27, y + 28, n, 23); }); });
     g.fade(go(s, 2.3, 3), () => { g.text(290, 150, 'stretch < 2', 66, C.brown, 'center', 700); g.text(290, 220, 'for every root system, by one argument', 23, C.soft, 'center', 500); }); g.fade(go(s, 3.6, 4.1), () => stretches(g, 320, [[E8, '', 1]]));
   }]
