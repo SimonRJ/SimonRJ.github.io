@@ -59,545 +59,1079 @@
 @l dim | The dimension.
 = 1t2yhuwd | block Abstract
 The page in five sentences | The abstract tells which list of numbers forms a hill, what was known and how Karu’s proof avoids an earlier detour. | Come back at the end, when each word will be familiar. | hill
++ Three characters appear: a list of numbers made from counting faces, functions made of flat pieces, and a rule about plus and minus signs. The proof shows that the rule about signs forces the list to have the shape of a hill.
+~ recipe
 = 1shbuyw1i | The toric h -vector of a convex polytope is symmetric and unimodal.
 The hill | From the numbers of corners, edges and faces of a solid one computes a new list. It reads the same from both ends (<b>symmetric</b>) and rises to the middle (<b>unimodal</b>). For the cube it is $1,5,5,1$. | It is the statement of Stanley’s problem 2. | hill
++ <b>Unimodal</b> means: the list goes up, reaches its top, and goes down again. It never has a valley. The word <b>toric</b> only recalls where the list came from: the geometry of toric varieties. You do not need that geometry here.
+~ recipe
 = mwuon123 | For rational polytopes this follows from the hard Lefschetz theorem fo
 What was known | For solids with <b>rational</b> corner coordinates (fractions), one can build a curved space. A deep theorem about that space gives the hill. | Not every solid has such coordinates, and this was the gap. | chain
++ A rational number is a fraction such as $\frac37$. With fractions for coordinates one can use the machinery of algebraic geometry. The theorem from that machinery says that a certain multiplication loses nothing, and this is where the hill comes from.
 = y5z6ob2u | We explain Karu’s proof for all polytopes, which replaces the variety 
 The new way | A <b>fan</b> is a collection of cones that fill all directions. Instead of a curved space Karu uses functions on the cones. These exist for each solid, rational or not. | It is the main idea of the page. | square
++ A “sheaf” is a rule that tells which functions are allowed on each cone and how they must fit together where cones meet. You can think of a tent roof: flat on each piece of cloth, without gaps along the seams.
+~ folds@tent
 = 7busfg1x | The stronger Hodge–Riemann relations are proved by induction, by cutti
 A stronger statement is easier | One proves something about the signs of certain numbers, which implies the hill. Cutting off a corner of the solid leads from a complicated solid to simpler ones. | It is a common experience: for an induction a stronger claim can be better. | cut
++ This is a common experience in mathematics. A stronger statement gives a stronger assumption for the induction step. Here the hill alone would not carry over from one step to the next, but the signs do.
 = rrb8kti | block 1. Introduction
 A list with a hill | We see examples, the theorem and the difficulty. | No knowledge is needed yet. | hill
++ First come numbers you can check with a cube on the table. Then we see why the known proof stops at some solids of dimension 4 and what has to replace it.
 = 1a44v2hw | A cube has 8 corners, 12 edges and 6 faces.
 The cube | Count: 8 corners, 12 edges, 6 squares. | It is our first example. | try-0
++ Check with Euler’s formula: corners minus edges plus faces is always 2. Here $8-12+6=2$. The new list will contain the same information, but arranged so that its symmetry becomes visible.
+~ recipe
 = u4yldtm | An octahedron has 6, 12 and 8.
 The octahedron | It consists of 8 triangles, like two pyramids glued together. The numbers of corners and faces are exchanged compared with the cube. | It is the second example. | try-0
++ This exchange is called <b>duality</b>: put a point in the middle of each face of a cube and connect neighbours, and you get an octahedron. The new list will not simply be exchanged, however. It treats the two solids differently.
+~ recipe
 = 13rci9617 | From such numbers one can make a new list h_0,h_1,\dots,h_n .
 A new list | The rule is given in Section 2. It is a clever combination with plus and minus signs. | The new numbers have more structure than the old ones. | hill
++ Why make a new list at all? The numbers $8,12,6$ obey hidden laws that you cannot see. In the list $h$ the laws become simple: symmetry, and a rise up to the middle.
 = 1hzad2bo | For the octahedron it is 1,3,3,1 .
 The octahedron’s list | Computed from $1,6,12,8$. | It is a small hill with a flat top. | hill
++ We do the calculation in Section 2. Notice what the list tells you: 1 and 1 at the ends always, and in the middle the number of corners minus 3.
+> (x-1)^3+6(x-1)^2+12(x-1)+8 | the numbers of faces are the coefficients
+> =x^3+(-3+6)x^2+(3-12+12)x+(-1+6-12+8) | sort by powers of $x$
+> =x^3+3x^2+3x+1 | the list is $1,3,3,1$
 = jeutr7i | For the cube it is 1,5,5,1 .
 The cube’s list | It is also symmetric, though the cube is made of squares and not of triangles. | For the cube a more general rule is needed. | hill
++ To get this list one must treat squares with care. A naive calculation gives $1,-1,5,1$, which is not symmetric. In the activity you can switch the correction off and on.
+~ recipe@naive
 = heca5u10 | In four dimensions the cube gives 1,12,14,12,1 .
 Four dimensions | The four-dimensional cube has 16 corners, 32 edges, 24 squares and 8 cubes. Its list has a clear peak in the middle. | In higher dimensions the hill becomes visible. | hill
++ Nobody can see a four-dimensional cube, but one can count its parts: each corner is a list of four numbers, each 0 or 1. So there are $2^4=16$ corners. The list $1,12,14,12,1$ is symmetric and has its top in the middle.
 = 1et04co33 | For every convex polytope of dimension n the list is symmetric, h_k=h_
 The theorem | Two claims: the list is a mirror image of itself, and it never goes down before the middle. $\lfloor n/2\rfloor$ is half of $n$, rounded down. | It holds for each convex solid in each dimension. | hill
++ The middle is the important half. Because of the symmetry the list then goes down in the same way. For $n=4$ the theorem says $1\le h_1\le h_2$ and $h_3=h_1$, $h_4=1$. No solid of dimension 4 can have the list $1,8,5,8,1$.
 = 1olog884r | For solids whose corners have rational coordinates Stanley had a proof
 The old proof | It leads from the solid to geometry and back. The theorems used are called <b>hard Lefschetz theorems</b>. | It works only if the corners have rational coordinates. | chain
++ The detour is remarkable: a question about counting corners is answered by a theorem about curved spaces with complex coordinates. Richard Stanley saw this connection. It works only when the solid has fractions as coordinates.
 = 1hpvb092d | But from dimension 4 on there are polytopes whose shape cannot be real
 Not always possible | Some solids in four or more dimensions need numbers like $\sqrt5$. If you move the corners to nearby fractions, some faces are no longer flat. | So the old proof does not cover all solids. | chain
++ In dimension 3 one can always move the corners a little to fractions without changing the type of the solid. In dimension 4 and higher there are solids where every such attempt breaks a face. So this is not a matter of being careful enough.
 = 19s306bx | For them the curved space does not exist.
 The gap | Without the space there is nothing to apply the theorem to. | A new idea was needed. | chain
++ The hill was expected for these solids too, because it is a statement about counting. But a new reason was needed. This is the gap that Karu closed.
 = 1049c6125 | Karu’s idea is to forget the curved space and to work with functions o
 Karu’s idea | He keeps only what is needed for the calculation: functions on cones. | The curved space was only a tool, and it can be replaced. | square
++ In the rational case these functions were already known to describe the important part of the curved space. Karu starts directly with the functions. Then one does not need the space any more.
+~ folds@tent
 = mhctxm11 | All steps then make sense for every polytope.
 No restriction | Nothing in the construction asks for fractions. | So all solids are treated in the same way. | chain
++ Cones, piecewise functions, areas and signs make sense for any real numbers, also for $\sqrt5$. This is why the method covers all convex solids at once.
 = 393gjl | block 2. The toric h-vector
 The list in detail | The section gives the rule, first for simple solids and then in general. | You can compute examples yourself. | hill
++ Two recipes follow. The first is for solids whose faces are all triangles (or simplices in higher dimensions). The second repairs it for all other faces.
+~ recipe
 = uef0p8t | Let the polytope Q have dimension n .
 The solid | $n$ is its dimension: 2 for polygons, 3 for ordinary solids. | It is fixed from now on. | try-0
++ <b>Convex</b> means: the straight line between two points of the solid stays inside. So there are no dents and no holes. A <b>polytope</b> is a convex solid with finitely many corners.
+~ recipe
 = 1bs2ik21j | If all its faces are simplices (triangles, tetrahedra and so on), then
 The easy case | All sides are triangles, or their relatives in higher dimensions. | For such solids the rule is simple. | try-0
++ A <b>simplex</b> is the simplest solid of its dimension: a point, a line segment, a triangle, a tetrahedron and so on. It has one corner more than its dimension. The octahedron and the icosahedron have only triangles as faces.
+~ recipe
 = zojrscm | \sum_kh_kx^k=\sum_{j=-1}^{n-1}f_j\,(x-1)^{n-1-j}.
 The rule for the easy case | Test with the octahedron: $(x-1)^3+6(x-1)^2+12(x-1)+8$. Multiply out: $x^3+3x^2+3x+1$. So the list is $1,3,3,1$. | It is a short way to write several formulas at once. | hill
++ In words: $f_j$ counts the faces of dimension $j$, and the empty face counts once as $f_{-1}=1$. Each kind of face gets a power of $(x-1)$. Then multiply out and read off the coefficients.
+> n=3,\quad f_{-1}=1,\ f_0=6,\ f_1=12,\ f_2=8 | the octahedron
+> (x-1)^3+6(x-1)^2+12(x-1)+8 | one term for each dimension
+> =x^3+3x^2+3x+1 | multiplied out: $1,3,3,1$
+~ recipe
 = ganu8o20 | For the cube this recipe would give the odd list 1,-1,5,1 , because sq
 It fails for the cube | $(x-1)^3+8(x-1)^2+12(x-1)+6=x^3+5x^2-x+1$. A negative number appears, and there is no symmetry. | The rule has to be corrected for faces that are not triangles. | hill
++ A negative number cannot be the size of a space, so the recipe itself must be changed for squares. The reason will become clear in Section 3: a square has one corner too many for a linear function.
+> (x-1)^3+8(x-1)^2+12(x-1)+6 | the easy recipe for the cube
+> =x^3+(-3+8)x^2+(3-16+12)x+(-1+8-12+6) | sort by powers
+> =x^3+5x^2-x+1 | the $-x$ spoils the symmetry
+~ recipe@naive
 = a8j0sj1e | Stanley’s correction gives each face F its own polynomial g_F .
 A correction for each face | The number 1 in front of each face is replaced by a small polynomial. | For triangles it is still 1. | square
++ For triangles this polynomial is just 1, so nothing changes there. For a square it is $1+x$, for a pentagon $1+2x$. The more corners, the larger the correction.
+~ recipe
 = ikcwwl3d | In general take the list h of the boundary of F and write down the ste
 How to find it | For a square: its boundary has the list $1,2,1$. The step from 1 to 2 is 1. So $g=1+x$. For a polygon with $k$ corners it is $1+(k-3)x$. | The polynomial of a face comes from the lists of smaller solids. | square
++ The definition is <b>recursive</b>: to find the correction for a face you need the list of its boundary, which has one dimension less. So one starts with small dimensions and climbs up.
+> \text{pentagon: boundary list }1,3,1 | $h_1=r-2$ with $r=5$
+> h_0=1,\quad h_1-h_0=3-1=2 | the steps up to the middle
+> g=1+2x | in general $1+(k-3)x$ for $k$ corners
+~ recipe
 = 1yfl3fnn | \sum_kh_kx^k=\sum_{F}g_F(x)\,(x-1)^{n-1-\dim F}.
 The general rule | For the cube the six squares now contribute $6(1+x)$. The sum becomes $x^3+5x^2+5x+1$. | It is called the toric $h$-vector. | hill
++ The sum runs over all faces, also the empty face and the corners. Those of dimension at most 1 have $g=1$. Only from squares upwards does the correction matter.
+> (x-1)^3+8(x-1)^2+12(x-1)+6(1+x) | now each square gives $1+x$
+> =(x^3+5x^2-x+1)+6x | the old result plus the correction
+> =x^3+5x^2+5x+1 | the list $1,5,5,1$ is symmetric
+~ recipe
 = 10j1jw41u | In three dimensions the result is always 1,v-3,v-3,1 , where v is the 
 Ordinary solids | In three dimensions only the number of corners matters: $v-3$. | For the cube $8-3=5$ and for the octahedron $6-3=3$. | hill
++ This follows from the rule together with Euler’s formula. Try all seven solids in the activity: 8 corners give 5, 20 corners give 17. The number of faces or edges is not needed.
+~ recipe
 = 1xz78gmy | block 3. Piecewise polynomial functions
 Functions on cones | We build spaces of functions whose sizes are the numbers of the list. | So the numbers get a meaning. | square
++ So far $h_k$ is just the result of a calculation. Now it becomes the size of something: the number of independent functions of degree $k$. That is the reason why it cannot be negative.
+~ folds@tent
 = 17jew2g1d | Put the origin inside Q and draw a cone from it over each face.
 From a solid to cones | Imagine a lamp inside the solid. Each face, seen from the lamp, fills a cone of directions. | It turns the solid into a picture of directions. | star
++ A <b>cone</b> consists of all half-lines that start at the origin and pass through the face. The cone over an edge is a flat wedge, the cone over a corner is a single ray.
 = bkhxohn | These cones form a fan \Sigma .
 The fan | All these cones together. | It contains the information we need about the solid. | star
++ In the plane a fan is a cake cut into slices. In space the cones are like the beams of light that pass through the windows of a lantern.
 = 1ku8cl11e | They fit together along their walls and fill all directions.
 No gaps and no overlaps | Each direction belongs to some face. Neighbouring cones share a wall. | So functions can be defined piece by piece. | star
++ This is where convexity helps: a half-line from the origin leaves the solid in exactly one point. So it belongs to exactly one face, or to the edge between two faces.
 = 1pttgap1r | Look at functions that are continuous and given by a polynomial on eac
 Allowed functions | On each cone the function is a polynomial, and at the walls the values fit together. An example is a tent: flat pieces that meet along ridges. | These functions replace the curved space. | polygon
++ In the activity you choose five values, one for each ray. Between the rays the function is linear. The number outside tells how much the function bends at that ray.
+~ folds@tent
 = wbx5mt11 | The polynomials may change from cone to cone.
 Different formulas | Only the values at the walls must agree. | It makes the functions flexible. | polygon
++ Example on a line: $|x|$ is $x$ on the right and $-x$ on the left. Two different formulas, but at 0 both give 0. So the function is allowed.
+~ folds@tent
 = fsbgzbw | Two things are done to these functions.
 Two steps | They make the infinite collection of functions finite. | The result will be the spaces $H_k$. | square
++ Without these steps there would be infinitely many functions in every calculation. Afterwards only a few numbers describe a function completely.
+~ folds
 = 1hyqhmel | First, sort them by degree.
 Sort by degree | Linear pieces have degree 1, quadratic pieces degree 2 and so on. | Each degree is treated separately. | square
++ The degree is the highest power that occurs. We use only functions where all terms have the same degree: $3x+y$ or $x^2-5xy$, but not $x^2+x$. Such functions are called <b>homogeneous</b>.
 = aqeooi2z | Secondly, treat functions as 0 if they come from one linear function o
 Forget global linear functions | A function that has the same linear formula everywhere is regarded as 0. | It removes what does not depend on the solid. | square
++ This is like measuring heights from sea level: two functions count as the same if they differ by a function with one formula everywhere. What we keep is the information about the folds. In the activity, press the button: all bends become 0.
+~ folds
 = 115u19f1g | What remains in degree k is a finite-dimensional space H_k(\Sigma) .
 Finite spaces | After these steps each degree has only finitely many independent functions. | We can count them. | square
++ The dimension of a space is the number of values you need to describe one of its elements. The claim to come is that this number equals $h_k$ from the counting recipe.
+~ columns
 = 9hlhkn13 | A plane fan has r rays with directions u_1,\dots,u_r .
 An example in the plane | A plane fan looks like a cake cut into slices. | We compute the list for it. | polygon
++ The rays are the cuts, the slices are the cones. The plane fan of a pentagon has five rays, one through each corner.
+~ folds
 = eqci3a1y | A function that is linear on each slice is known when its values at u_
 Values at the rays | On a slice a linear function is determined by its values at the two edges. | So we only have to choose $r$ numbers. | polygon
++ On a slice every point is $c_1u_1+c_2u_2$. A linear function has there the value $c_1f(u_1)+c_2f(u_2)$. So two numbers fix it on the slice, and neighbouring slices share one of them.
+~ folds
 = d02aid12 | So these functions form a space of dimension r .
 Count them | One number for each ray. | The space has dimension $r$. | polygon
++ For five rays you may choose five numbers, as with the five sliders in the activity. Each choice gives exactly one function.
+~ folds
 = 3bfa5bx | The global linear ones have dimension 2.
 Subtract the global ones | They have the form $ax+by$ with two numbers. | They are set to 0. | polygon
++ The functions $ax+by$ look the same on every slice. They use up two of the $r$ dimensions. All bends are 0 for them.
+~ folds
 = 1nppc3pp | Hence h_1=r-2 , and the list is 1,r-2,1 .
 The result | $r-2$ in the middle. For a hexagon: $1,4,1$. | It agrees with the rule of Section 2. | hill
++ So the middle number counts the ways to fold the plane along $r$ given rays. With three rays there is only one way, up to a factor; with four rays there are two.
+> \dim=r | one value for each ray
+> r-2 | subtract the two-dimensional space of $ax+by$
+> r=6:\ 1,4,1 | the hexagon; symmetric, with a hill
 = xu6jvju | In dimension 3 a new problem appears.
 A difficulty in space | It concerns faces with more than three corners. | The cube is the simplest example. | square
++ In the plane every slice has two edges, and two values are what a linear function needs. In space a cone can have four or more edges, and this is too many.
 = 19xt3a624 | A function that is linear on the cone over a triangle can have any val
 Triangles are fine | Three values at three corners determine a linear function, and any values are possible. | So nothing is missing there. | square
++ The function is $ax+by+cz$ with three free numbers. Three conditions at three independent corners fix them. There is always exactly one solution.
 = it3l8z20 | But over a square there are four corners, and a linear function knows 
 Squares are not | If three corners have the values 0, 0 and 0, the fourth must be 0 too. We cannot choose it freely. | There are too few functions. | square
++ Look at a square with corners $A,B,C,D$ in this order. The middle is half of $A+C$ and also half of $B+D$. So a linear function must satisfy $f(A)+f(C)=f(B)+f(D)$. This is the condition that takes away the freedom.
+> A+C=B+D | both are twice the middle point
+> f(A)+f(C)=f(B)+f(D) | because $f$ is linear
+> 1+1\neq-1-1 | so $1,-1,1,-1$ is impossible
+~ square@2
 = 755zhe1a | The repair is to allow a few more functions on such cones.
 The repair | We add functions of a slightly more general kind. | It must be done carefully to get the right numbers. | square
++ One could also cut every square into triangles. But then one would get too many functions, and the sizes would no longer be the numbers $h_k$. So the repair must be economical.
+~ square@3
 = nxnlyq2i | For the cone over a square, add a new ray v in the middle and take one
 For a square | Cut it by its diagonals into four triangles. The new function goes up and down around the square and is 0 in the middle. | It is exactly the one function that was missing. | square
++ On each of the four triangles the function is linear, because a triangle allows any three values: 0 in the middle and $\pm1$ at the corners. This one extra function is exactly the $x$ in the correction $1+x$.
+~ square@3
 = 1wt6dj33k | In general the extra functions on a cone \sigma are chosen as sparingl
 As few as possible | Each function on the boundary must have a continuation to the inside, but nothing superfluous is added. | It is the principle for all cones. | square
++ If a boundary function could not be continued, there would be a hole in the theory. If there were superfluous functions, the sizes would be too large. The right choice is the smallest one without holes.
 = 11okn1yn | Fact 3 (quoted without proof).
 A borrowed result | It collects the properties of these spaces. | The page quotes them without proof. | square
++ We say plainly what is used without proof. The fact goes back to work of several authors and contains a good part of the technical effort. The page then concentrates on what is new in Karu’s proof.
 = 1fb3k8j24 | For every complete fan in dimension n this construction is possible in
 It always works | The construction can be done for each fan. | So we have spaces for each solid. | square
++ “Complete” means that the cones fill all directions. “Essentially one way” means that two people who follow the rule may write down different functions, but their spaces can be translated into each other.
 = e8u37w18 | The dimension of H_k(\Sigma) is the number h_k of Section 2.
 The right numbers | The sizes of the spaces are the numbers of the list. | It gives the list a meaning. | hill
++ This is the bridge between counting and functions. A negative number, as in the naive recipe for the cube, is impossible now, because a dimension is never negative.
+~ columns
 = ghjbpd2i | The allowed functions can be written as ordinary piecewise polynomials
 Nothing exotic | The new functions are ordinary ones on a finer division into cones. | So we can calculate with them. | square
++ So all calculations that follow can be done with ordinary polynomials on simplex cones. This is important for the total in Section 4, which needs exactly that.
+~ square@3
 = cc71a42o | And there is a product H_k\times H_{n-k}\to\mathbb R in which every no
 Partners | Multiply a function of degree $k$ by one of degree $n-k$ and take the total. For each function there is a partner with a result that is not 0. | It implies $h_k=h_{n-k}$, the symmetry. | signs
++ The product has degree $n$, and for such functions a “total” is defined, a single number. The statement about partners has a useful consequence: the spaces of degree $k$ and $n-k$ have the same size. That is the symmetry $h_k=h_{n-k}$.
 = 15vbi1v28 | Now let \ell be the function that is linear on each cone and has the v
 A special function | It has the value 1 on the surface of the solid and grows linearly outwards. | It will play the main role. | polygon
++ On each cone $\ell$ is linear and equals 1 on the face. So twice as far from the origin its value is 2. The set where $\ell\le1$ is exactly the solid $Q$.
+~ folds
 = hbsso16 | Because Q is convex, \ell bends upwards at every wall.
 Convex | Like a bowl with flat sides. At each wall between two cones it bends upwards. | It comes from the convexity of the solid. | polygon
++ Imagine the graph over a plane fan: a pyramid standing on its tip. Every ray is an edge of this pyramid, and along each edge it bends upwards. In the activity all five values are 1, and all bends are green.
+~ folds
 = 1unjcilt | We call such an \ell strictly convex.
 A name for the property | It holds for each function that bends upwards at every wall, not only for this one. | The theorems are proved for all of them. | polygon
++ The word “strictly” excludes walls where the function goes straight on. If you lower one value in the activity far enough, its bend becomes 0 and then red. Then the function is no longer strictly convex.
+~ folds
 = 18123vxy | Multiplying by \ell raises the degree by 1.
 Multiplying | A function of degree 1 times one of degree $k$ has degree $k+1$. | So $\ell$ leads from one space to the next. | hill
++ Multiplication by $\ell$ is a map from one space to the next: $H_0\to H_1\to H_2\to\dots$ The whole proof is about what this map keeps and what it loses.
+~ columns@1
 = gujsfx1q | For k\lt n/2 the map H_k(\Sigma)\to H_{n-k}(\Sigma) , f\mapsto\ell^{\,
 The Lefschetz theorem | Multiplying $n-2k$ times by $\ell$ leads from degree $k$ to degree $n-k$ without losing anything. So the first steps do not lose anything either, and the numbers cannot go down before the middle. | It is Theorem 4 and implies the hill. | hill
++ “One-to-one” means: different functions go to different functions. If a space fits into the next one without loss, the next one is at least as large. This gives $h_0\le h_1\le\dots$ up to the middle.
+> k=1,\ n=3:\ H_1\xrightarrow{\ \ell\ }H_2 | for the cube both spaces have dimension 5
+> H_0\xrightarrow{\ \ell\ }H_1\xrightarrow{\ \ell\ }H_2\xrightarrow{\ \ell\ }H_3 | together these three steps lose nothing
+> \Rightarrow\ \ell:H_0\to H_1\text{ loses nothing, so }h_0\le h_1 | $1\le5$
+~ columns@1
 = 1hz21ibm | block 4. The evaluation map
 One number for a function | We define the total of a function. It works like an integral. | It is the tool for the sign rule. | polygon
++ We want to speak about signs, and for this we need numbers, not functions. The evaluation map turns a function of degree $n$ into one real number.
+~ total
 = amcj6ew | Let \sigma be a cone with n rays u_1,\dots,u_n .
 A simplex cone | It has as many rays as the dimension: two in the plane, three in space. | For such cones the formula is simple. | polygon
++ The word simplex cone means: the rays are independent, none of them is superfluous. The cone over a triangle is one, the cone over a square is not.
 = ptrv91z | A point in it is x=c_1u_1+\dots+c_nu_n with c_i\geq0 .
 Coordinates in the cone | Each point is a mixture of the rays with positive weights. | It is a natural system of coordinates. | polygon
++ The numbers $c_i$ are coordinates that fit the cone. On the ray $u_1$ we have $c_1>0$ and all others 0. On the wall opposite $u_1$ we have $c_1=0$.
+> u_1=(1,0),\ u_2=(1,2),\ x=(3,2) | an example in the plane
+> (3,2)=2\cdot(1,0)+1\cdot(1,2) | so $c_1=2$ and $c_2=1$
 = 3pn8ezy | Put \Phi_\sigma(x)=¦\det(u_1,\dots,u_n)¦\,c_1c_2\cdots c_n .
 The denominator | Multiply all coordinates and the volume spanned by the rays. | In the plane with $u_1=(1,0)$, $u_2=(0,1)$ it is $xy$. | polygon
++ The determinant is the area or volume of the box spanned by the rays. It makes sure that the result does not depend on the lengths that we chose for the rays.
+> \det\begin{pmatrix}1&1\\0&2\end{pmatrix}=2 | for $u_1=(1,0)$, $u_2=(1,2)$
+> \Phi=2\cdot c_1c_2=2\cdot2\cdot1=4 | at the point $x=(3,2)$
 = glo600y | This polynomial is 0 on all walls of \sigma .
 Zero on the walls | On a wall one of the coordinates is 0. | So the denominator vanishes there. | polygon
++ This means that a fraction with $\Phi_\sigma$ below becomes infinite when $x$ comes near a wall. The surprise is that these infinities cancel when we add all cones.
+~ total
 = 19svu7wx | The total of a piecewise polynomial f is
 The total | We divide on each cone and add. | The next line gives the formula. | polygon
++ In this sum we use all the polynomials $f_\sigma$ at the same point $x$, also outside their own cones. That may look strange, but a polynomial can be calculated everywhere.
+~ total
 = 1a1vfks13 | \langle f\rangle=\sum_{\sigma}\frac{f_\sigma}{\Phi_\sigma}.
 A sum of fractions | Each cone contributes the polynomial of $f$ divided by its $\Phi$. | At first sight the sum looks dangerous because of the zeros. | polygon
++ Turn the direction of $x$ in the activity. The three fractions jump about and become huge near the rays. The gold sum does not move at all.
+~ total
 = ic0fe91z | In the plane, \langle f\rangle is a polynomial, and its degree is 2 le
 The denominators cancel | In the plane the sum is always a polynomial again. For a function of degree 2 it is just a number. | It is Lemma 5. | polygon
++ Why 2 less? Below stands a product of two coordinates, so each fraction has degree “degree of $f$ minus 2”. If the sum is a polynomial and has degree 0, it is a constant.
+~ total
 = o80vnf1m | If L is linear on the whole plane, then \langle Lf\rangle=L\langle f\r
 Global functions come out | A factor that is the same everywhere can be taken in front of the sum. | It is like taking a constant out of an integral. | polygon
++ Compare with ordinary fractions: $\frac{3a}{5}+\frac{3b}{7}=3\left(\frac a5+\frac b7\right)$. The factor $L$ is the same for every cone, so it may be taken out.
 = 1v5b6md14 | In particular \langle Lf\rangle=0 if f has degree 1.
 They count as 0 | $\langle f\rangle$ would have degree $-1$ and must be 0. | So the total respects the rule that global linear functions are 0. | polygon
++ This makes the definition fit together with Section 3: there we set global linear functions and their products to 0. Now we see that their totals are 0 anyway. So nothing goes wrong.
+> \deg f=1\ \Rightarrow\ \deg\langle f\rangle=1-2=-1 | a polynomial cannot have degree $-1$
+> \langle f\rangle=0\ \Rightarrow\ \langle Lf\rangle=L\cdot0=0 | so $L$ times anything counts as 0
 = xl7gjw14 | The slices \sigma=(u_{i-1},u_i) and \sigma'=(u_i,u_{i+1}) meet at u_i 
 Two neighbouring slices | They share the ray $u_i$. | Only there a problem could occur. | polygon
++ Only these two slices have a denominator that is 0 on the ray $u_i$. So it is enough to examine their two fractions.
+~ opposite
 = 77kbjd1n | Cramer’s rule gives \Phi_\sigma=\det(x,u_i)\cdot c_i and \Phi_{\sigma'
 Compute the denominators | The coordinate that is 0 on the common ray can be written as a determinant. It has opposite signs on the two sides. | It prepares the cancellation. | polygon
++ Cramer’s rule calculates coordinates with determinants. The number $\det(x,u_i)$ is positive on one side of the ray and negative on the other. This is where the opposite signs come from.
+~ opposite@2
 = tx8lnk1p | On the line through u_i we have c_i=c_i' and, since f is continuous, f
 On the common ray | There the other coordinate is the same for both, and so are the values of $f$. | The two numerators agree. | polygon
++ “Continuous” means that the two formulas agree on the common ray. This is the only point where the tent-like fitting together is used, and it is essential.
 = 1pq6l2b27 | \frac{f_\sigma}{\Phi_\sigma}+\frac{f_{\sigma'}}{\Phi_{\sigma'}}=\frac1
 Add the two fractions | The dangerous factor is taken out. | We look at what is left in the bracket. | polygon
++ Think of $\frac1{x}\left(A-B\right)$ where $A$ and $B$ become equal as $x$ goes to 0. The bracket then contains a factor $x$ that cancels the one below.
+~ total
 = 15346jrv | and the bracket vanishes on this line.
 The bracket is 0 on the ray | So it can be divided by the dangerous factor. | It cancels. | polygon
++ A polynomial that is 0 on a line contains the equation of that line as a factor. For example, $x^2-y^2$ is 0 on the line $x=y$ and has the factor $x-y$.
 = 194pcgv19 | So no denominator survives, and the sum is a polynomial.
 No problem remains | It happens at each ray. | The sum has no denominators any more. | polygon
++ We have shown it for one ray, and all rays are treated in the same way. In the end every factor in the denominators has been cancelled.
+~ total
 = 14lt9ss1h | The other claims are clear, since L is a common factor of all terms.
 The rest | A common factor of all terms can be taken out. | The lemma is proved. | polygon
++ The degree of the sum follows by counting: each fraction has the degree of $f$ minus 2, and adding does not change it.
 = 16kqnbzt | Fact 6 (Volume; quoted without proof).
 A link with volume | It explains why the total is interesting. | A proof is sketched in Section 11. | polygon
++ Section 11 gives a sketch of the reason. For the moment the fact is a guide: whenever you see $\langle\ell^n\rangle$, think of the volume of a solid, which is positive.
+~ tilt
 = 1ms2gsn18 | Let P be the set of all y with y\cdot x\leq\ell(x) for every x .
 The solid P | Each ray gives one side. The value of $\ell$ tells how far this side is from the origin. | It is the solid described by the function. | polygon
++ Example: the square with sides at distance 1 from the origin belongs to four rays, each with value 1. If you add a global linear function to $\ell$, the solid only moves to another place. Try it in the activity.
+~ tilt
 = 1kmh2gbz | Then \langle\ell^n\rangle=n!\cdot\mathrm{vol}(P) .
 The total is a volume | In the plane $\langle\ell^2\rangle$ is twice the area. | So the total of this function is positive. | polygon
++ Check with this square: its area is 4, and the formula at the end of the page gives $\langle\ell^2\rangle=2(1+1)(1+1)=8$. That is twice 4.
+> \langle\ell^2\rangle=2\cdot\text{area} | dimension $n=2$, and $2!=2$
+> \langle\ell^3\rangle=6\cdot\text{volume} | dimension $n=3$, and $3!=6$
+~ polygon
 = 1kj12efz | block 5. Hodge–Riemann bilinear relations
 A rule about signs | It is the stronger statement that will be proved. | It is the heart of the whole proof. | signs
++ The names come from William Hodge and Bernhard Riemann. In geometry such rules describe curved spaces. Here the same rule holds for folded functions.
+~ columns@3
 = 9gftka1k | For f,g\in H_k with k\leq n/2 consider the number \langle\ell^{\,n-2k}
 Multiply two functions | For two functions of degree $k$ the product with $\ell^{n-2k}$ has degree $n$. So its total is a number. | It is a kind of scalar product. | signs
++ A <b>form</b> takes two functions and gives a number, like the scalar product of two vectors. But here the square of a function may be negative. Which signs occur is the whole question.
+~ mink
 = 1m42wzgt | Call f\in H_k primitive if \ell^{\,n-2k+1}f=0 .
 Primitive | A function that is destroyed by one multiplication more than usual. | It is the counterpart of a vector at right angles to all old ones. | signs
++ In the plane, for $k=1$, this means $\ell f=0$ in $H_2$, or $\langle\ell f\rangle=0$. So “primitive” means “at right angles to $\ell$”.
+~ columns@2
 = fu8nbj12 | These are the elements that are new in degree k .
 New elements | Each function of degree $k$ is a sum of a primitive one and $\ell$ times one of degree $k-1$. | So primitive ones are what is really new. | signs
++ The picture shows this for the cube. In degree 1 there are five functions. One of them is $\ell$ itself, which came from degree 0. The other four are new.
+~ columns@2
 = fioe0m1n | If f\in H_k(\Sigma) is primitive and not 0, then (-1)^k\langle\ell^{\,
 The sign rule | The “square” of a primitive function is positive for even degree and negative for odd degree, and never 0. | It is Theorem 7, named after Hodge and Riemann. | signs
++ The factor $(-1)^k$ is $+1$ for even $k$ and $-1$ for odd $k$. So the squares of the new functions are positive in degree 0, negative in degree 1, positive in degree 2, and so on.
+~ columns@3
 = cy4froq | The sign rule implies Theorem 4.
 What we gain | The rule is stronger than the theorem we want. | The next sentences show it. | signs
++ This is the reason for the change of strategy. We forget the hill for a while and prove only the sign rule. The hill then comes for free.
 = 1injmf418 | Then f is primitive and \langle\ell^{\,n-2k}f^2\rangle=0 , so f=0 .
 No function is lost | Suppose $\ell^{n-2k}f=0$. Then $f$ is primitive and its square is 0. The rule says that $f$ itself is 0. | It means one-to-one. | signs
++ The argument uses the word “strict”: the square of a function that is not 0 is never 0. A function that was lost would have the square 0, so it must be 0 itself.
+> \ell^{\,n-2k}f=0 | suppose $f$ gets lost
+> \ell^{\,n-2k+1}f=0 | multiply once more: $f$ is primitive
+> \langle\ell^{\,n-2k}f\cdot f\rangle=0 | the first factor is already 0
+> f=0 | by the strict sign rule
 = 1sou4rz22 | By the pairing of Fact 3 the spaces H_k and H_{n-k} have the same dime
 And everything is reached | Two spaces of the same size: a one-to-one map reaches everything. | Theorem 4 follows. | signs
++ Compare with chairs and people: 5 people sit on different chairs and there are 5 chairs. Then no chair is empty.
 = 1su24xa43 | The sign rule holds exactly if, for each k\leq n/2 , the form \langle\
 Count the signs | One can choose a basis in which the form has only plus and minus signs. The lemma says how many of each there are. | It turns the rule into a statement about numbers. | signs
++ For a symmetric form one can always find directions that do not disturb each other. In each direction the square is plus, minus or 0. The numbers of plus and minus signs do not depend on the choice; this is called <b>Sylvester’s law of inertia</b>.
+> \text{cube, }k=1:\ h_0=1\text{ plus} | from the function $\ell$
+> h_1-h_0=5-1=4\text{ minus} | the four new functions
+~ columns@3
 = gc0d3w1h | In both cases multiplying by \ell loses nothing below the middle.
 Both versions imply the same | In both cases no function is lost below the middle. | So we can use this in the proof. | signs
++ So in the proof of the lemma we may use that $\ell$ is one-to-one below the middle, whichever version we start from.
+~ columns@1
 = 1kas22p2b | If f=\ell g with g\in H_{k-1} , then \langle\ell^{\,n-2k}f^2\rangle=\l
 Old elements | For them the form is the one from the degree before. | So their signs are known. | signs
++ Count the powers: $f^2=\ell^2g^2$, so two more factors $\ell$ appear. The new power $n-2k+2$ is exactly the one that belongs to degree $k-1$.
+> \ell^{\,n-2k}(\ell g)^2=\ell^{\,n-2k+2}g^2 | two extra factors
+> =\ell^{\,n-2(k-1)}g^2 | the form in degree $k-1$
 = ujkfe81a | If f is primitive, then \langle\ell^{\,n-2k}f\cdot\ell g\rangle=0 .
 No interaction | The product of an old and a new element is 0. | So the two parts can be treated separately. | signs
++ The reason is short: the product contains $\ell^{n-2k+1}f$, and this is 0 because $f$ is primitive. In geometry one would say that the old and the new part are at right angles.
+~ columns@2
 = pe0gcs1s | So H_k is a sum of \ell H_{k-1} and the primitive part, and the two pa
 Two separate parts | Old elements and new elements together give everything. | It is like two directions at right angles. | signs
++ So we can count signs separately in both parts and add the results. This is what the picture with the columns shows.
+~ columns@2
 = 1lsh0pi2r | The signs in degree k are the signs in degree k-1 together with h_k-h_
 The new signs | In degree $k$ there are $h_k-h_{k-1}$ new elements. The rule says that all of them have the same sign. | It explains the numbers in the lemma. | signs
++ If all new signs are right, the count is as claimed. If the count is right, all new signs must be right. So the lemma goes in both directions.
+~ columns@3
 = 19jharfd | Now go up from k=0 .
 Step by step | From degree 0 upwards the signs are determined. | The lemma is proved. | signs
++ For the plane this is short: degree 0 gives one plus sign, degree 1 adds $h_1-h_0=(r-2)-1=r-3$ minus signs. This number appears again in the next section.
+~ eigen
 = 1q80wu0r | block 6. The two-dimensional case
 The plane | In dimension 2 everything can be proved directly. | It is the base of the induction and shows the ideas. | slide
++ This is the base of the whole induction. Everything later is reduced to it. It is also the case that you can draw and test by hand.
+~ eigen
 = ym01rj2s | In the plane the sign rule says: \langle\ell^2\rangle\gt0 , and if \la
 The rule in the plane | The function $\ell$ has a positive square, and everything at right angles to it has a negative square. | It has the signs $+,-,-,\dots$ | slide
++ Here $n=2$, so only the degrees 0 and 1 matter. The condition $\langle\ell f\rangle=0$ says that $f$ is primitive.
+~ eigen
 = 1he89ix16 | The first part is clear, because an area is positive.
 The plus sign | Twice an area. | One half is trivial. | polygon
++ By Fact 6 it is twice the area of the polygon $P$. Because $\ell$ is strictly convex, $P$ is a real polygon with one side for each ray, so its area is not 0.
 = 1hlryef1j | Let \lambda_i be the function with value 1 at u_i and 0 at the other r
 Tent functions | $\lambda_i$ is a tent whose pole stands on the ray $u_i$. | Each function is a sum of such tents. | polygon
++ Draw five rays and pull the cloth up at one of them. The two neighbouring slices rise, all others stay flat. In the activity one value is 1 and the others are 0.
+~ folds@tent
 = xgaytw2m | Subtract from f the linear function that agrees with f on the slice (u
 Look at one ray | We may change $f$ by a global linear function. So we make it 0 on one side of the ray. | Then the number $s$ tells how strongly it bends. | polygon
++ After this step the function is 0 before the ray, and $s$ tells how much it has gone up when it reaches the next ray. So $s$ measures the fold.
+~ folds
 = 1cx16s9x | Then \langle\lambda_if\rangle=s/¦\det(u_i,u_{i+1})¦ .
 The ray rule | The product with the tent measures the bend at this ray. | It is Lemma 9. | polygon
++ In the activity the coloured numbers outside are exactly these products. Change one value and see that only the bend at this ray and at its two neighbours changes.
+~ folds
 = 1qzdv9ou | So it is 0 exactly if f has no fold at u_i .
 No bend, no contribution | If $f$ has the same formula on both sides, the product is 0. | It will be used twice. | polygon
++ So tents are test functions: each of them listens only to what happens at its own ray.
+~ folds
 = 1xpvwcn1w | After subtracting, f is 0 on the slice before u_i and equals c_{i+1}s 
 After subtracting | On one side there is nothing left. | The calculation becomes short. | polygon
++ On the slice after the ray a linear function that is 0 at $u_i$ and $s$ at $u_{i+1}$ must be $s$ times the second coordinate.
 = w664u015 | So only one fraction is left, c_ic_{i+1}s/\Phi=s/¦\det(u_i,u_{i+1})¦ .
 One fraction | $\Phi$ is the product of the two coordinates and the determinant. The coordinates cancel. | The lemma is proved. | polygon
++ The tent $\lambda_i$ equals $c_i$ on this slice. All other slices give 0, because there one of the two factors is 0.
+> \lambda_if=c_i\cdot s\,c_{i+1} | on the only slice that counts
+> \Phi=|\det(u_i,u_{i+1})|\,c_ic_{i+1} | the denominator
+> \frac{c_ic_{i+1}s}{|\det|\,c_ic_{i+1}}=\frac{s}{|\det|} | a number, as it should be
 = 113zvfu2h | On H_1 of a plane fan with r rays the form \langle fg\rangle has no ze
 The theorem for the plane | For a pentagon ($r=5$): one plus and two minus signs. | It is Theorem 10. | slide
++ The space has dimension $r-2$, and $1+(r-3)=r-2$. So the signs fill the whole space. In the activity you can move the rays and count.
+~ eigen
 = 1ug2i7hs | So the sign rule holds in the plane.
 It is what we need | One plus for $\ell$ and only minus signs for the rest. | The rule is proved in dimension 2 if the theorem is. | slide
++ The function $\ell$ takes the only plus sign. Everything at right angles to it must then live in the minus part. This is the sign rule.
+~ eigen
 = 6mvjkpf | No zero direction.
 First claim | A zero direction would be a function whose product with everything is 0. | We show that there is none. | slide
++ This is the property that later makes the moving argument possible. If a zero direction could exist, a plus could turn into a minus.
+~ eigen
 = 1ykeepd1h | If \langle fg\rangle=0 for all g , then in particular for all \lambda_
 Test with tents | The product must be 0 for each of them. | The ray rule applies. | polygon
++ There are $r$ tents, one for each ray, and every function is a sum of tents. So testing with tents is as good as testing with all functions.
+~ folds
 = 1wlufnyu | By the ray rule f has no fold at any ray.
 No bend anywhere | At each ray both sides have the same formula. | So there is one formula everywhere. | polygon
++ No bend at the first ray, none at the second, and so on. If you walk once around the origin, the formula never changes.
+~ folds
 = zpxyctj | So f is linear, and 0 in H_1 .
 It counts as 0 | Global linear functions were set to 0. | The first claim is proved. | slide
++ A function with one formula on the whole plane is a global linear function. We decided to count these as 0. So there is no zero direction except 0 itself.
+~ folds
 = 6y9zjw1k | Move the rays slowly, so that all slices stay thinner than a half-turn
 Move the rays | Turn them slowly like the hands of a clock, but without making a slice too wide. | We watch the signs while we move. | slide
++ If a slice were a half-turn or wider, its two rays would lie on one line, and the determinant in the denominator would be 0. So the condition keeps all formulas alive.
+~ eigen
 = 1py2mar15 | Any two fans with r rays can be connected like this.
 From one fan to another | With the same number of rays this is always possible. | So all such fans are connected. | slide
++ One can, for example, let the angles change evenly from the first position to the second. If all slices are thinner than a half-turn at the start and at the end, they are so all the time.
+~ slide
 = 7sdz2gv | The numbers in the form change slowly.
 Everything changes smoothly | The entries of the form are given by formulas in the directions. | There are no jumps. | slide
++ They are fractions whose denominators are determinants of neighbouring rays, and these are never 0 on the way.
+~ slide
 = 1k3bc4s1i | A sign can only change by passing through 0, and this never happens.
 No sign can change | To change from plus to minus a number has to pass 0. That would be a zero direction, and there is none. | It is a beautiful and simple argument. | slide
++ It is like a lift: to come from the 3rd floor to the 2nd cellar it must pass the ground floor. If it never passes the ground floor, it stays above. This argument is called <b>continuity</b>.
+~ eigen
 = swalt9n | So the signs depend only on r .
 Only the number of rays matters | So it is enough to know one example for each $r$. | The next step finds the signs. | slide
++ This is a strong simplification. Infinitely many different fans are replaced by one example for each number of rays.
+~ eigen
 = 1bk0wpyd | One ray at a time.
 Add rays | We start with three rays and insert new ones. | We count the signs. | slide
++ This gives the example that we need for each $r$: take a fan with three rays and put in more, one after the other.
+~ eigen@3
 = 1893px320 | For r=3 the space H_1 has dimension 1 and contains \ell with \langle\e
 Three rays | The space has dimension $3-2=1$ and contains $\ell$. | One plus and no minus. | slide
++ Every polygon with three sides is a triangle, and all triangles with the same directions of the sides differ only by size and position. This is why the space has only one dimension.
+~ eigen@3
 = jk35z714 | Now add a ray u=\alpha u_1+\beta u_2 inside a slice (u_1,u_2) .
 A new ray | It lies between two old ones. | The number of rays goes up by one. | slide
++ The numbers $\alpha$ and $\beta$ are positive, since the ray lies inside the slice. The slice is now cut into two.
+~ eigen@4
 = py2nafs | Every old function stays allowed.
 Old functions remain | They simply have the same formula on both sides of the new ray. | The old signs stay. | polygon
++ In the language of folds: the cloth may be folded along the new ray, but it does not have to be.
+~ folds
 = 169ud41i | The one new function is \lambda , with value 1 at u and 0 at all old r
 One new function | A tent on the new ray. | It gives one new sign. | polygon
++ The space grows by one dimension, from $r-2$ to $r-1$, and the tent fills this new dimension.
+~ folds@tent
 = 1vmdmxo1q | By the ray rule \langle\lambda g\rangle=0 for every old g , since g ha
 At right angles to the old ones | The old functions have no bend at the new ray. | So the new sign is independent. | polygon
++ So the new direction does not mix with the old ones. We can add its sign to the old count.
 = liikhf1w | And \langle\lambda^2\rangle\lt0 : subtract the linear function that is
 Compute its square | We use the ray rule for the tent itself. | We need its bend. | polygon
++ We move the tent by a linear function so that it is 0 on one side, and then measure how far down it goes on the other side.
+~ folds@tent
 = zlgdm21b | It is 1/\beta at u_2 , so what is left has the value s=-1/\beta there.
 The bend is negative | A tent goes down on both sides of its pole. | So the number $s$ is negative. | polygon
++ The number is negative because $\beta$ is positive. In the activity the bend at the pole of the tent is red.
+> L(u)=\alpha L(u_1)+\beta L(u_2) | $L$ is linear
+> 1=0+\beta L(u_2)\ \Rightarrow\ L(u_2)=\tfrac1\beta | $L(u_1)=0$ and $L(u)=1$
+> s=\lambda(u_2)-L(u_2)=0-\tfrac1\beta=-\tfrac1\beta | what is left at $u_2$
+~ folds@tent
 = 107h38ps | So each new ray adds one minus sign.
 One more minus | Each new ray gives one. After $r-3$ of them the count is as claimed. | The theorem is proved. | slide
++ Start with 1 plus. Four rays: 1 plus, 1 minus. Five rays: 1 plus, 2 minus. And so on.
+~ eigen@4
 = 112mwxev | Corollary 11 (Minkowski’s inequality).
 A famous inequality | It is about areas of polygons. | It follows from the signs. | slide
++ Hermann Minkowski studied how areas behave when two shapes are combined. Here the inequality appears as a by-product of the sign count. For rectangles you can test it with four sliders.
+~ mink
 = 163nwo81o | Let \ell be strictly convex and f any function that is linear on each 
 The assumptions | One function must be convex, the other can be anything. | It is a kind of reversed Cauchy–Schwarz inequality. | slide
++ The function $f$ may even belong to no polygon at all, for example if some of its “widths” are negative. In the activity you can choose negative values.
+~ mink
 = 1avx8vt1i | Then \langle\ell f\rangle^2\geq\langle\ell^2\rangle\langle f^2\rangle 
 The inequality | For usual scalar products the sign would be the other way round. | The reason is the single plus sign. | slide
++ For ordinary vectors we have $(a\cdot b)^2\le(a\cdot a)(b\cdot b)$. Here there is only one plus direction, and therefore the sign turns round.
+> \ell:\ 3\times1,\quad f:\ 1\times2 | two rectangles
+> \langle\ell f\rangle=3\cdot2+1\cdot1=7 | width times height, crosswise
+> \langle\ell^2\rangle\langle f^2\rangle=6\cdot4=24 | twice the areas
+> 49\ge24 | the inequality holds
+~ mink
 = 1xyxahb10 | Put c=\langle\ell f\rangle/\langle\ell^2\rangle .
 Subtract the right multiple | As in geometry: remove the part in the direction of $\ell$. | What is left is at right angles to $\ell$. | slide
++ The number $c$ tells how much of $\ell$ is contained in $f$. It is well defined because $\langle\ell^2\rangle$ is positive and so not 0.
+~ mink
 = 10lm9qlk | Then f-c\,\ell is primitive.
 It is primitive | Its product with $\ell$ is 0. | So its square is 0 or negative. | slide
++ Calculate: $\langle\ell(f-c\ell)\rangle=\langle\ell f\rangle-c\langle\ell^2\rangle$. By the choice of $c$ this is 0.
 = 1dobcro1z | So 0\geq\langle(f-c\ell)^2\rangle=\langle f^2\rangle-\langle\ell f\ran
 Multiply out | It gives the inequality directly. | The corollary is proved. | slide
++ The minus sign from the sign rule is all we need. Multiply by the positive number $\langle\ell^2\rangle$ and the inequality stands there.
+> (f-c\ell)^2=f^2-2c\,\ell f+c^2\ell^2 | multiply out
+> \langle f^2\rangle-2\frac{\langle\ell f\rangle^2}{\langle\ell^2\rangle}+\frac{\langle\ell f\rangle^2}{\langle\ell^2\rangle} | put in $c$
+> \langle f^2\rangle-\frac{\langle\ell f\rangle^2}{\langle\ell^2\rangle}\le0 | this is the claim
+~ mink
 = 1bvjgefn | block 7. Restriction to a ray
 One dimension less | We learn how to reduce a question about a fan to smaller fans. | It is needed for the induction. | star
++ Induction on the dimension needs a way down. If you look along a ray of a three-dimensional fan, you see a plane fan. For that we already know the sign rule.
 = 6s6u5ar | Take a ray u in a fan of dimension n .
 Choose a ray | We look at the neighbourhood of this ray. | It is like looking along a needle. | star
++ In space a ray is, for example, the direction to one corner of the solid. Around it there are the cones over all faces that meet in this corner.
+~ star@1
 = 1kdkt5iv | The cones that contain u form its star.
 The star | All cones that touch the ray. | Only these matter for the next steps. | star
++ On the cube, three square cones meet at each corner ray. On the octahedron there are four triangular cones.
+~ star@1
 = 63bzvh18 | Look at the star along the ray, so that u becomes a point.
 Look along the ray | The ray becomes a point and the cones around it become slices. | A dimension disappears. | star
++ Hold a half-open umbrella and look exactly along its stick. The stick is a point, and the ribs become rays in all directions.
+~ star@2
 = 17v94om11 | You see a complete fan \Sigma_u of dimension n-1 .
 A smaller fan | In space one sees a plane fan. | For it the theorem is already known by induction. | star
++ It is complete because the ray lies inside the space, not at an edge of it: all the way round it there are cones.
+~ star@2
 = ehcn9j3e | A function f on \Sigma gives a function f¦_u on \Sigma_u : near the ra
 Functions become smaller too | Change the function so that it does not vary along the ray. Then it is a function on the smaller fan. | So functions can be restricted. | star
++ Example: if $f$ has the value 3 at $u$, subtract a linear function that is also 3 there. What is left is 0 at $u$ and does not change if you move along $u$. So it depends only on the picture that you see.
+~ star@2
 = zh5q5y1v | Let \lambda_u be the function that is linear on each cone, 1 at u and 
 The tent on the ray | It is 1 at this ray and 0 at all the others. | It selects the neighbourhood of the ray. | star
++ In the plane we have seen it as a tent. In space it is a tent with more than two slopes: it falls to 0 along all neighbouring rays.
+~ star@1
 = 1cukbnr38 | If all cones at u are simplex cones, then \langle\lambda_uf\rangle_\Si
 The formula | Multiplying by the tent and taking the total is the same as restricting and taking the total there. | It is Lemma 12. | star
++ So multiplying by a tent is a kind of looking glass: it shows only the neighbourhood of one ray, in one dimension less. This is the main tool of the section.
 = 1jeo7gw1h | Only the cones that contain u count, since \lambda_u=0 on the others.
 Only the star counts | Outside the tent is 0. | Most terms disappear. | star
++ On every other cone all its rays have the value 0, so the tent is 0 there. The fractions of these cones disappear.
+~ star@1
 = 92jb515 | We may assume that f is constant in the direction u .
 Simplify the function | It may be changed by global linear functions. | Now it is constant along the ray. | star
++ By Section 4 the total does not change if we add a product with a global linear function. So we may choose the most convenient version of $f$.
 = 1ll46xa1x | On a cone \sigma with rays u,u_2,\dots,u_n we have \lambda_u=c_1 and \
 On one cone | The tent is the first coordinate. | It cancels with a factor of the denominator. | star
++ Below stands the product of all coordinates, above the first coordinate. So the first coordinate cancels.
+> \frac{\lambda_uf}{\Phi_\sigma}=\frac{c_1f}{|\det|\,c_1c_2\cdots c_n} | on a cone of the star
+> =\frac{f}{|\det|\,c_2\cdots c_n} | one coordinate less: one dimension less
 = 1bzm6dn3m | What remains is f divided by ¦\det¦\,c_2\cdots c_n , and this is \Phi 
 What remains | It is the fraction for the smaller fan. | The lemma is proved. | star
++ A factor that is the same for all cones and positive does not change any sign. As we only want to know signs, we need not calculate it.
+~ star@2
 = 11fdceb1u | Let all cones of \Sigma be simplex cones, and let the sign rule hold i
 The simplicial case | We assume the sign rule for one dimension less. | We want the Lefschetz property in the present dimension. | star
++ Simplicial fans are the easy case because every cone has just enough rays. All functions are determined by their values at the rays, and no extra functions are needed.
 = 1c5ty071v | Then multiplication by \ell^{\,n-2k} from H_k(\Sigma) to H_{n-k}(\Sigm
 The claim | No function is lost. | It is Proposition 13, an idea of McMullen. | star
++ This is half of what we want. It says that the form has no zero direction. The signs themselves come later.
+~ columns@1
 = r1p35az | Tilt \ell so that it is positive everywhere.
 Make the function positive | Add a global linear function. It changes nothing in our spaces. | It is needed for the signs below. | star
++ In the activity you see what tilting does: the values at the rays change, but the polygon only moves. If the origin lies inside, all values are positive.
+~ tilt
 = hkej9a19 | Then \ell=\sum_u\ell(u)\lambda_u with positive numbers \ell(u) .
 A sum of tents | A piecewise linear function is determined by its values at the rays. | All weights are positive. | star
++ Both sides have the same values at all rays, and both are linear on every cone. So they are equal everywhere.
+~ folds
 = dvda4r1b | On each \Sigma_u the restriction satisfies (\ell¦_u)^{(n-1)-2k+1}f¦_u=
 Restrict | If $\ell^{n-2k}f=0$, the same is true for the restrictions. | It is the condition for “primitive” one dimension lower. | star
++ Multiplying first and restricting afterwards gives the same result as the other way round. So an equation on the large fan becomes an equation on every small fan.
+~ star@2
 = rcl36629 | So f¦_u is primitive there, and the sign rule in dimension n-1 gives (
 Use the rule there | Each restriction has a square with the right sign. | It holds for each ray. | star
++ Compare the numbers: the small fan has dimension $n-1$. Being primitive there needs the power $(n-1)-2k+1=n-2k$, and this is exactly the power that gives 0.
+> (n-1)-2k+1=n-2k | the power for “primitive” in dimension $n-1$
+> \ell^{\,n-2k}f=0\ \Rightarrow\ (\ell|_u)^{\,n-2k}f|_u=0 | restrict to the ray
 = 1ee1th61t | 0=(-1)^k\langle\ell^{\,n-2k}f^2\rangle=\sum_u\ell(u)\cdot(-1)^k\langle
 Add over all rays | Left: 0 by assumption. Right: a sum of terms, one for each ray. | It is the key equation. | star
++ One factor $\ell$ has been written as a sum of tents. This is the trick: one number that is 0 becomes a sum of many numbers whose signs we know.
+~ star@2
 = 8c1p20y | where all terms on the right are at least 0.
 All terms have the same sign | None is negative. | A sum of such numbers can be 0 only if each is 0. | star
++ Two things work together: the numbers $\ell(u)$ are positive because we tilted, and the totals have the right sign by the induction.
+~ tilt
 = illh601l | So all are 0, and the strict part of the sign rule gives f¦_u=0 for ev
 So each term is 0 | By the strict rule each restriction is 0. | The function vanishes near every ray. | star
++ If you add amounts of money that are all at least 0 and get 0, then each amount was 0. The same happens here.
 = 9zlase12 | Hence \langle\lambda_ufg\rangle=0 for all u and g .
 Products with tents vanish | It follows from Lemma 12. | We now use all functions. | star
++ By Lemma 12 the total of $\lambda_ufg$ on the large fan is a total on the small fan with the factor $f|_u$, and this factor is 0.
+~ star@1
 = 1sjjcdz2s | In a simplicial fan every function of positive degree is a sum of prod
 Tents generate everything | Each function of positive degree is a sum of products with tents. | It is true if all cones are simple. | star
++ On a simplicial fan the tents are like coordinates. Every allowed polynomial can be written with them, as every number can be written with digits.
+~ folds@tent
 = ebzg7w19 | So f has product 0 with everything, and by the pairing f=0 .
 So f is 0 | It has no partner. | The proposition is proved. | star
++ The pairing says that each function except 0 has a partner with a product that is not 0. We found none, so $f$ is 0.
 = 14fwk2j1h | From here McMullen proved the sign rule for all simplicial fans.
 The result of McMullen | In 1993 he proved the sign rule for simple solids in this way. | It is the starting point for the general case. | star
++ Peter McMullen’s proof was the first that worked without any geometry of curved spaces. But it needed solids where all cones are simple. Karu’s work continues from there.
+~ chain@1
 = 1cjkk23l | We quote this, as Karu does.
 Quoted | The page does not repeat his proof. | It is stated openly. | star
++ A quoted result is a fixed point: the page says exactly where it relies on others. Everything that follows builds on it.
+~ chain@1
 = b4f3yo | block 8. Subdivision of a cone
 Splitting cones | Now we go from simple solids to all solids. | It is Karu’s own contribution. | cut
++ The plan is to connect any fan with a simplicial one by a chain of small changes, and to carry the sign rule along this chain.
+~ chain
 = 1isuefq2z | Any fan can be turned into a simplicial one by splitting its cones: pu
 Put in a new ray | For the cone over a square: a ray through the middle gives four simple cones. | Complicated cones become simple. | cut
++ Joining the new ray to the walls is like putting a tent pole under a flat roof: a square roof becomes four triangles that meet at the pole.
+~ square@3
 = ej54o4x | Begin with the largest cones and go down.
 In which order | First the largest cones, then the smaller ones. | At the end all cones are simple. | chain
++ If one starts with the small cones, the large ones would be cut again in an uncontrolled way. In the right order each cone has to be split at most once.
 = 1ymkqoyv | Karu goes along this chain backwards.
 Go backwards | Karu starts at the simple end. | There the rule is known. | chain
++ The end of the chain is known, the beginning is wanted. So one walks from the known to the unknown.
+~ chain@2
 = 1l6c6xny | The sign rule holds at the simplicial end.
 The start | It is McMullen’s theorem. | The induction can begin. | chain
++ All cones are simplex cones there, and for such fans McMullen’s theorem applies without any extra condition.
+~ chain@1
 = 1kjrkor1l | He shows: if it holds for the split fan \hat\Sigma , then it holds for
 One step | If the rule holds after the splitting, it holds before it. | It is what remains to be shown. | chain
++ This one step is the heart of the paper. The rest of Section 8 translates it into a formula: whole equals rest plus piece.
+~ chain@2
 = hou3yt10 | What does the splitting mean for the solid P ?
 A picture for the solid | We translate the splitting into geometry. | It becomes very simple. | cut
++ By Fact 6 a function $\ell$ on the fan is a solid $P$, and the total is its volume. So we can see with our eyes what a new ray does.
 = hm2xnpm | The new ray is a new side of P .
 A new side | Each ray of the fan belongs to a side of $P$. | One more ray means one more side. | cut
++ In the plane: a pentagon has five rays. If you add a sixth, the polygon can get a sixth side with this direction.
 = mt9gg212 | We choose \hat\ell a little smaller than \ell at v .
 A little closer | The new side is moved slightly inwards. | So it really cuts something off. | cut
++ If $\hat\ell(v)=\ell(v)$, the new side would only touch the corner. Choose the value a little smaller and the side cuts a piece off. “A little” makes sure that nothing else is cut.
 = 1y7fbyks | So \hat P is P with one corner cut off.
 Cut off a corner | Like cutting a corner from a piece of cheese. | $\hat P$ is what remains. | cut
++ Move the knife in the activity. The numbers for the whole, the rest and the piece always fit together.
 = vzw9ufv | The piece that was cut off has a fan too.
 The small piece | It is a solid too, with its own fan. | We have to understand all three fans. | cut
++ In the plane the piece is a triangle: two of its sides belong to $P$, and the third is the cut.
 = s4x052k | It consists of the star \Delta of \sigma together with cones on the ot
 Its fan | One part is the old neighbourhood of the corner. The cut surface gives the opposite direction. | It describes the piece that was cut off. | cut
++ The rest looks at the cut from one side, the piece from the other. So the same cut has the direction $v$ for the rest and $-v$ for the piece. This is where the opposite ray comes from.
+~ opposite
 = 162t37mj | Call it \overline\Delta .
 A name | The bar reminds us that the star has been completed to a full fan. | It is used in the next lemmas. | cut
++ For the triangle this fan has three rays: the two old ones and $-v$.
 = 1f3mo9kx | Its function \bar\ell equals \ell on \Delta .
 Its function | On the old part nothing changes. | It is again convex. | cut
++ On the old cones the piece and the whole solid have the same sides, at the same distances.
 = 52tu4613 | On the other side it uses the formulas of \hat\ell .
 On the other side | There it comes from the new side. | So both pieces fit together. | cut
++ The two solids share the cut surface. So the same formula describes it for both; only the direction is turned round.
+~ opposite@1
 = 1mdnq9p1t | Let s be an allowed function on \Sigma and t one on \overline\Delta wi
 Two functions | One on the large fan and one on the small one. They agree where the fans agree. | We want to combine them. | cut
++ The aim is a formula like “whole equals rest plus piece”, not only for volumes but for products of functions. For this we must know which functions belong together.
 = 1j3vyij2n | Define b on \hat\Sigma : outside the star take s ; on a split cone \ta
 A function on the split fan | Outside we take one, inside the other, transported to the opposite side. | It is a natural construction. | cut
++ The opposite cones $\tau+v$ and $\tau-v$ share the wall $\tau$. A polynomial can be calculated on both sides of the wall, so we may carry its formula over.
+~ opposite@1
 = x7i02u29 | Then b is allowed on \hat\Sigma , the rule is compatible with multiply
 It fits | The new function is allowed and works well with multiplication. | The next line gives the main formula. | cut
++ “Compatible” means: if we multiply $s$ and $t$ by their functions $\ell$ and $\bar\ell$, then $b$ is multiplied by $\hat\ell$. So the construction can be used again and again.
 = 17pvofx2k | \langle\ell^{\,n-2k}s^2\rangle_\Sigma=\langle\hat\ell^{\,n-2k}b^2\rang
 The cutting formula | The total for the whole is the sum of the totals for the two pieces. For volumes this is obvious: whole = rest + corner. | It is Lemma 14. | cut
++ With $k=0$ and $s=t=b=1$ this is the statement about volumes, apart from the factor $n!$. The lemma says that the same addition works with other functions in place of 1.
+> \langle\ell^{\,n}\rangle_\Sigma=\langle\hat\ell^{\,n}\rangle_{\hat\Sigma}+\langle\bar\ell^{\,n}\rangle_{\overline\Delta} | the case $k=0$
+> n!\operatorname{vol}(P)=n!\operatorname{vol}(\hat P)+n!\operatorname{vol}(\text{piece}) | by Fact 6
 = muq7wr1t | Take \langle\ell^{\,n-2k}s^2\rangle_\Sigma-\langle\bar\ell^{\,n-2k}t^2
 Compute the difference | We subtract the small total from the large one. | Many terms cancel. | cut
++ Each total is a sum of fractions, one for each cone. So we only need to compare which cones appear with which sign.
 = 1u83nv1b | The terms of the star \Delta appear in both sums and cancel.
 The star cancels | There both functions and both denominators agree. | Only the other cones remain. | cut
++ The star belongs to both fans, and there $s=t$ and $\ell=\bar\ell$. The same fraction once with plus and once with minus gives 0.
 = 1oo40mr23 | What remains are the cones of \Sigma outside the star, with plus, and 
 What is left | Two groups of cones. | We compare them with the split fan. | cut
++ The first group is already part of the split fan. The second group has the wrong sign and the wrong direction. The next sentence repairs both at once.
 = 12d3oa724 | If we pass from \tau-v to \tau+v , the coordinate in the direction v c
 Change the side | Replacing $-v$ by $v$ changes the sign of one coordinate. | The denominator changes its sign. | cut
++ The point $x$ stays the same. We only describe it with $v$ instead of $-v$, and then this coordinate changes from $c$ to $-c$. It appears once in the product $\Phi$.
+~ opposite@2
 = 16nozx01x | So minus the fraction of \tau-v is the fraction of \tau+v with the sam
 Minus becomes plus | So the subtracted terms become terms of the split fan. | It is a neat trick. | cut
++ Two minus signs cancel: one from the subtraction, one from the turned direction.
+> -\frac{F}{\Phi_{\tau-v}}=-\frac{F}{-\Phi_{\tau+v}} | $\Phi$ changes its sign
+> =\frac{F}{\Phi_{\tau+v}} | a term of the split fan
+~ opposite@3
 = 10qjykn1l | Together these are exactly the cones of \hat\Sigma with the function b
 All cones of the split fan | Nothing is missing and nothing is left over. | The formula is proved. | cut
++ The split fan consists of the cones outside the star and the new cones $\tau+v$. Exactly these two groups are left. So the difference is the total of the split fan.
 = 1rvqqz43a | The function fits together at the walls: on \partial\Delta both s and 
 Check the walls | The function must be continuous. | It is, because the hyperplanes are the same. | cut
++ If two polynomials agree on the wall between $\tau-v$ and $\tau'-v$, they agree on the whole plane that contains this wall. And the wall between $\tau+v$ and $\tau'+v$ lies in the same plane.
+~ opposite@1
 = 1q0a1k0k | Lemma 15 (proof sketched).
 A lemma with a sketched proof | Only the main steps are given. | The details are in the paper. | cut
++ We say openly that some steps are left out. The full argument is in Karu’s paper. The idea, however, can be followed completely.
 = 7z4dww2a | If s\in H_k(\Sigma) is primitive, then there is a t on \overline\Delta
 A suitable partner | For each primitive function on the large fan there is a primitive one on the small fan that fits. | It lets us apply the sign rule to both. | cut
++ The cutting formula needs functions on both fans that agree on the star. If one is primitive, we want the other to be primitive as well, so that the sign rule can be applied to it.
 = gd1b9md | Sketch of proof.
 The steps | They follow now. | You may skip them on a first reading. | cut
++ First any function is taken, then its error is measured, then the error is removed. This is a frequent pattern in proofs.
 = frczov1e | Continue s from the star to the other side in the simplest way.
 Continue the function | Any continuation is a start. | It may not be primitive. | cut
++ This is possible because of the way the allowed functions were chosen: every function on the boundary of a cone can be continued to the inside.
 = 6lmmkv25 | Then \bar\ell^{\,n-2k+1} times this function may fail to be 0, but the
 An error | It can only occur on the other side. | We will correct it. | cut
++ On the star the function agrees with $s$, and $s$ is primitive. So nothing can go wrong there.
 = 17flucml | There all cones contain -v .
 One common ray | All cones there contain the direction $-v$. | So we can look along this ray. | star
++ A common ray means that we can look along it, as in Section 7, and lose one dimension.
+~ star@1
 = k8po532a | Looking along this ray we see the fan \Theta of dimension n-1 , for wh
 A smaller fan | In one dimension less the theorem is known. | It is the induction. | star
++ This is the induction again: for dimension $n-1$ the sign rule, and with it the Lefschetz theorem, are assumed to be known.
+~ star@2
 = 16iixui19 | It says that multiplication by the power of \ell is onto.
 Everything is reached | So the error is a multiple of the power of $\ell$. | We can subtract it. | star
++ “Onto” means: every function in the target can be written as a product with this power of $\ell$. The error is such a function, so it can be written like this too.
 = 16iqk441m | So the error can be written as \bar\ell^{\,n-2k+1}t_0 , and t minus t_
 Correct it | The corrected function is primitive. | The sketch is complete. | cut
++ Subtracting $t_0$ takes the error away. On the star nothing changes, so the new function still agrees with $s$ there.
+> \bar\ell^{\,n-2k+1}t=\text{error} | after the simplest continuation
+> \text{error}=\bar\ell^{\,n-2k+1}t_0 | because the map is onto
+> \bar\ell^{\,n-2k+1}(t-t_0)=0 | so $t-t_0$ is primitive
 = ij2d8f1v | If the sign rule holds for \hat\Sigma and for \overline\Delta , then i
 The induction step | If the rule holds for the two pieces, it holds for the whole. | It is Proposition 16. | cut
++ Look at the shape of the formula: whole equals rest plus piece. If the rest and the piece have the right sign, the whole has it as well.
+~ chain@2
 = v4phvuo | Let s\in H_k(\Sigma) be primitive.
 Take a primitive function | We must find the sign of its square. | It lives on the large fan. | cut
++ The wanted sign is $(-1)^k$, and the value must not be 0 unless $s$ is 0.
 = u6tqdqv | Take t from Lemma 15 and b from Lemma 14.
 Use both lemmas | They give functions on the two pieces. | We compare the three. | cut
++ So we have three functions that belong together: $s$ on the whole, $b$ on the rest, $t$ on the piece.
 = 1tfhzui1z | Since \hat\ell^{\,n-2k+1}b is made from \ell^{\,n-2k+1}s and \bar\ell^
 All are primitive | The property is inherited. | So the sign rule applies to both pieces. | cut
++ The function $b$ is made of the formulas of $s$ and $t$. If both become 0 after multiplication, $b$ becomes 0 as well.
 = 13igxd31r | In the cutting formula, multiplied by (-1)^k , both terms on the right
 Two terms with the right sign | Both are 0 or positive after multiplying by $(-1)^k$. | We add them. | cut
++ Here the assumptions are used: the sign rule for the split fan and for the piece.
+> (-1)^k\langle\hat\ell^{\,n-2k}b^2\rangle\ge0 | the rest
+> (-1)^k\langle\bar\ell^{\,n-2k}t^2\rangle\ge0 | the piece
+> (-1)^k\langle\ell^{\,n-2k}s^2\rangle\ge0 | add both: the whole
 = 1v0iaa6n | So the left side is at least 0.
 So the whole has the right sign | A sum of such numbers is one too. | It is the first half of the rule. | cut
++ This is only the weak form of the rule, with “at least”. The strict form needs one more look.
 = 1a91xil1k | If it is 0, then both terms are 0, and the strict sign rule gives b=0 
 When is it 0? | Only if both functions are 0. | We check what this means. | cut
++ Again: a sum of two numbers that are at least 0 is 0 only if both are 0.
 = p4srlo1m | Then s is 0 on the star and outside it, up to global linear functions,
 Then the function is 0 | It is 0 everywhere. | The strict part of the rule holds. The proposition is proved. | cut
++ The star is covered by $t$, everything outside it by $b$. So no part of the fan is left where $s$ could be different from 0.
 = 1vygws4h | block 9. The local fan
 The small piece | One gap is left: the rule for the piece that was cut off. | It needs its own argument. | chain
++ We know how to go from the split fan to the original one, provided the small piece obeys the sign rule. This section deals with the piece.
 = 1a13q7d17 | It remains to prove the sign rule for \overline\Delta .
 What is missing | The split fan is covered by induction, but the small fan is not. | We treat it now. | cut
++ The piece cannot be handled by the same trick, because cutting it again would lead round in circles. So a new argument is needed.
+~ chain@3
 = 57jmp4i | First, nothing is lost:
 First step | We show that no function is lost. | Then the signs can be found by moving. | star
++ This is the same order as in the plane: first show that there is no zero direction, then count the signs by moving.
 = 13guqa2k | Lemma 17 (proof sketched).
 A lemma with a sketched proof | Again only the main steps. | It is Lemma 17. | star
++ The complete proof needs some algebra with modules. The sketch shows which two ideas are combined.
 = vs21x12a | For k\lt n/2 , multiplication by \bar\ell^{\,n-2k} from H_k(\overline\
 No function is lost | It is the Lefschetz property for the small fan. | It is similar to Proposition 13. | star
++ “Loses nothing” means that only the function 0 is sent to 0. This is the property that prevents a sign from changing during a motion.
+~ columns@1
 = gd1b9md.2 | Sketch of proof.
 The steps | They combine two earlier ideas. | You may skip them at first. | star
++ One idea is the sum of tents from Section 7. The other is that the star of a cone looks like a product.
 = 6hx7h9e | Let \bar\ell^{\,n-2k}f=0 .
 Suppose something is lost | We want to show that $f$ is 0. | As before. | star
++ As before we start with a function that gets lost and show, step by step, that it is 0 everywhere.
+~ columns@1
 = 1uew48u1c | Tilt \bar\ell so that it is 0 on \sigma and positive elsewhere.
 A different tilt | The function cannot be made positive everywhere, but it can be made 0 on one cone. | So some rays give no information. | star
++ In the plane this means moving the polygon so that the origin lies at one of its corners. Then the two sides through this corner have the value 0 and all others are positive.
+~ tilt
 = de4a152g | The argument of Proposition 13 works with the rays outside \sigma and 
 Vanishing near most rays | The old argument works for the rays outside this cone. | The rest needs another idea. | star
++ The rays of $\sigma$ have the value 0, so they do not appear in the sum of tents. All other rays do, with positive weight. So near them the function must be 0.
+~ star@1
 = 1ap7vq81d | So f comes from functions on \Delta that are 0 on its boundary.
 Only the star is left | The function lives on a small part of the fan. | We look at this part closely. | star
++ Such functions are 0 at the edge of the star. We can treat them separately from everything outside.
+~ star@1
 = jmrfp62y | Seen along \sigma , the star \Delta is a complete fan \Lambda of small
 A product structure | Along the cone the star looks like a smaller fan, with a copy of the cone at each place. | It allows us to calculate. | star
++ Think of a book standing open: the back of the book is the cone $\sigma$, and the pages are arranged around it. Seen from above, the pages are the rays of a plane fan.
+~ star@2
 = 1qy9byl1e | The function \bar\ell comes from \Lambda , where Theorem 4 holds.
 A known theorem | The smaller fan has smaller dimension. | Induction applies. | star
++ Since $\bar\ell$ is 0 on $\sigma$, it does not depend on the direction along $\sigma$. So it is really a function on the smaller fan.
+~ star@2
 = 166xu6l1s | After dividing by \bar\ell^{\,p} nothing is left of \Lambda in degrees
 High degrees disappear | After dividing by powers of the function nothing is left from a certain degree on. | It is a consequence of the theorem. | star
++ By the Lefschetz theorem multiplication reaches everything in high degrees. So after dividing by the products nothing is left there.
+~ columns@1
 = t5v61w1l | And the extra functions on \sigma have degrees below \frac12\dim\sigma
 The extra functions are of low degree | They were chosen as sparingly as possible. | It gives a second limit. | square
++ For the cone over a square ($\dim\sigma=3$) the extra function has degree 1, and $1<\frac32$. This is no accident: the correction polynomial $g_F$ only uses the steps before the middle.
+~ square@3
 = cb1b516 | Together: nothing is left in degrees (n+p)/2 and higher.
 Add the limits | The two degrees together give the bound. | We now choose the power. | star
++ Degrees add when functions are multiplied. So the limits add as well.
+> \tfrac{m+p}2+\tfrac{\dim\sigma}2 | the two limits
+> =\tfrac{m+\dim\sigma+p}2=\tfrac{n+p}2 | since $m+\dim\sigma=n$
 = 18ht4fy1i | With p=n-2k this says that \bar\ell^{\,n-2k} is onto in degree n-k on 
 Everything is reached | It is the statement “onto” in the right degree. | We need “one-to-one”. | star
++ Put in the number: $\frac{n+p}2=\frac{n+(n-2k)}2=n-k$. So the limit is exactly the degree that we need.
+> p=n-2k | the power that we multiply with
+> \tfrac{n+p}2=\tfrac{2n-2k}2=n-k | the target degree
 = 1ylfvim1v | By the pairing it loses nothing on the functions that vanish on the bo
 Use partners | “Onto” on one side means “one-to-one” on the other. | So $f=0$, and the sketch is complete. | star
++ If $f$ had a partner, this partner could be written as a product with the power of $\bar\ell$. But this power makes $f$ to 0. So $f$ has no partner and is 0.
 = oqypihq | Proposition 18 (proof sketched).
 The rule for the small piece | It is the last missing part. | Again only a sketch. | cut
++ With this proposition the chain is closed. Everything else has been prepared.
+~ chain@3
 = 1705y8ww | The sign rule holds for \overline\Delta .
 The claim | The small fan satisfies the sign rule. | It completes the induction step. | cut
++ Then both terms on the right side of the cutting formula have the right sign.
 = gd1b9md.3 | Sketch of proof.
 Two cases | They depend on the dimension of the cone that was split. | We treat them separately. | cut
++ Is the split cone as large as the space, or smaller? In the first case one corner is cut off, in the second case an edge or a larger face.
 = wjugrwp | The cone \sigma has dimension n .
 Case 1 | The cone is as large as possible. | It belongs to a corner of the solid. | cut
++ In space this is the cone over a whole face, for example over a square.
 = 17jaf0ih | Then P loses a corner.
 A corner is cut off | It is the picture we had before. | The small piece is a pyramid. | cut
++ In the activity you see it in the plane: one corner, one cut, one triangle.
 = bhqlxk22 | The primitive elements of \overline\Delta turn out to be just the extr
 Few primitive elements | They are exactly the extra functions of the cone. | We know where these come from. | square
++ Elements that are new in the piece can only come from the special functions of the cone. For a simplex cone there are none, and for a square cone there is one.
+~ square@3
 = 12rvpy421 | These were chosen to be the primitive elements of the flat fan \Theta 
 They come from a smaller fan | The extra functions were built from it. | It has one dimension less. | star
++ So nothing about these functions is new. They have been carried over from a fan with one dimension less.
+~ star@2
 = 14hz0fbn | The totals agree by Lemma 12.
 The same totals | By the restriction lemma. | So the signs can be compared. | star
++ Lemma 12 says that a total with a tent is a total on the smaller fan, up to a positive factor. So the signs agree.
+~ star@2
 = 1o3yd0618 | So the signs are those of \Theta , which has dimension n-1 .
 Known signs | By induction the rule holds in dimension $n-1$. | The first case is done. | star
++ This is the point where the induction on the dimension is used for the piece.
+~ chain@3
 = hol632l | The cone \sigma is smaller.
 Case 2 | The cone is smaller, for example an edge of the solid. | Then more than a corner is cut off. | cut
++ If you cut an edge off a cube, the piece is a long prism with a triangle as its end. It is almost a product of a triangle and a line segment.
+~ stack
 = 146pqis35 | Then \overline\Delta looks like a product of two fans of smaller dimen
 Almost a product | It is like a stack of cards that has been pushed to the side. | A straight stack would be easy. | slide
++ In a real product every copy would stand at the same height. Here each copy is shifted by an amount that depends on the place. This is what “sheared” means.
+~ stack
 = hvgeh81g | Multiply the shift by a number \tau and let it go slowly from 1 to 0.
 Push it straight | Slowly reduce the shift. | We watch the signs, as in the plane. | slide
++ Move the slider in the activity from 1 to 0. The cards become a straight stack, and no card is added or lost.
+~ stack
 = 1pcfccd22 | For each \tau the piece is a fan of the same kind, so by Lemma 17 ther
 No zero direction | The lemma holds at each moment. | So nothing can happen to the signs. | slide
++ This is why Lemma 17 was proved for all fans of this kind and not only for the piece that we started with.
+~ stack
 = 1tzgwyus | The signs cannot change on the way.
 The signs stay | It is the argument with the moving rays again. | We only need the end position. | slide
++ As in the plane: a sign could only change by passing 0, and this is excluded at every moment.
+~ eigen
 = ufkoh3r | At \tau=0 we have an honest product.
 A real product | At the end the stack is straight. | Products are easier. | slide
++ And products can be calculated: each function on the product is a sum of products of functions on the two factors.
+~ stack
 = 1c08vdp19 | If two fans satisfy the sign rule, so does their product.
 Products are fine | If both factors satisfy the rule, the product does. | It is the last ingredient. | signs
++ Two rules about signs are combined into one. That this works is not obvious, because old and new functions of the factors mix in the product.
+~ signs
 = 1xbiwcu2h | This last claim can be reduced to one standard example, a product of t
 One example is enough | By another motion each product can be changed into a standard one. | There the rule can be checked. The sketch is complete. | signs
++ For products of simplices everything is explicit: the spaces have a simple basis, and the numbers in the form are known. So the claim can be checked once and for all.
+~ stack
 = wmx2vak | block 10. End of the proof
 The end | We put all the pieces together. | The theorem follows. | chain
++ All tools are ready: the plane case, McMullen’s theorem, the cutting formula and the rule for the piece.
+~ chain
 = 1p68nlan | Sketch of proof of Theorem 7.
 The plan | The next sentences go through it once more. | It is a good place for a second reading. | chain
++ Follow the picture frame by frame while you read. Each sentence belongs to one arrow.
+~ chain
 = 18yfkofr | Use induction on the dimension n .
 Induction on the dimension | Dimension 2 was done in Section 6. | We may use the theorem in smaller dimensions. | chain
++ So we may assume that the sign rule holds for all fans of dimension $n-1$. This was used for the restriction to rays and for the piece.
+~ chain
 = c530bk2d | Split the cones of \Sigma until all are simplex cones, choosing strict
 Split everything | After finitely many steps all cones are simple. | It is a chain of fans. | chain
++ At each new ray the function is lowered a little, so that the fold there points in the right direction. This keeps it strictly convex.
+~ folds
 = 1fgye2m16 | For the last fan the sign rule is McMullen’s theorem.
 The end of the chain | There the rule is known. | We start here. | chain
++ This is the known end from which we start to walk back.
+~ chain@1
 = worhg0p | Undo the splittings one by one.
 Go back | One splitting after the other is undone. | In each step a corner is glued back. | chain
++ Every splitting has a cutting formula, and so every splitting can be undone.
+~ chain@2
 = tnba252u | In each step the piece satisfies the sign rule by Proposition 18, so b
 Each step keeps the rule | The two propositions guarantee it. | So the rule travels along the chain. | chain
++ Rest and piece obey the rule, so the whole obeys it. This is Proposition 16.
+~ chain@3
 = 1b0acz19 | After the last step it holds for the fan we started with.
 We arrive | The rule holds for the original solid. | Theorem 7 is proved. | chain
++ There are only finitely many steps, so we do arrive.
+~ chain@4
 = 1hs6tc61i | With the sign rule comes Theorem 4, and with it the hill of Theorem 1.
 The hill | The rule implies the Lefschetz theorem, and that implies the hill. | Theorem 1 is proved for all convex solids. | hill
++ Theorem 4 says that the multiplications lose nothing. So each space up to the middle fits into the next one, and its size cannot go down.
+> \text{sign rule}\Rightarrow\text{Theorem 4} | shown in Section 5
+> \text{Theorem 4}\Rightarrow h_0\le h_1\le\dots | each space fits into the next
 = 14j1rsd12 | No coordinates had to be rational at any point.
 No fractions needed | Everything was done with real numbers. | It is the progress compared with the old proof. | chain
++ This is the difference to the older proof. The solid may have corners with $\sqrt5$ in their coordinates, and every step still works.
+~ chain@4
 = 1wfp3511s | A question for further thought: the numbers h_k-h_{k-1} are now known 
 What next? | We know that the steps up to the middle are not negative. | Which lists of steps are possible? | hill
++ These differences are the sizes of the primitive parts. For the cube they are $1$ and $4$.
+~ columns@2
 = 1lq9v9c1j | For simplicial polytopes one knows exactly which lists can occur.
 The simple case is complete | For solids made of triangles there is an exact description. | It is called the $g$-theorem. | hill
++ This is the famous $g$-theorem of Billera, Lee and Stanley: the differences must obey certain further inequalities, and every list that obeys them really occurs.
 = 13bvhh512 | For general polytopes this is still not known.
 The general case is open | Nobody knows all conditions. | It is a problem for the future. | hill
++ So the theorem gives necessary conditions, but we do not know whether they are sufficient. We do not present a solution here, because none is known.
 = 1acml1zu | block 11. Volumes and Brion’s formula
 Volumes | We explain why the total is a volume. | It is the proof of Fact 6. | polygon
++ This section explains Fact 6, which we used as a guide. It is a beautiful piece of mathematics in its own right: an integral over a solid is calculated from its corners alone.
+~ brion
 = vdlysv14 | Let P be the polytope of all y with y\cdot x\leq\ell(x) .
 The solid again | It is described by its sides. | We compute an integral over it. | polygon
++ Each ray $u$ of the fan gives one condition: $y\cdot u\le\ell(u)$. All conditions together cut the solid out of the space.
+~ tilt
 = 1vctg8v16 | We assume that all cones of \Sigma are simplex cones.
 A simplification | At each corner exactly $n$ sides meet. | The formulas become short. | polygon
++ This is so for a cube: three faces meet at every corner. At the tips of an octahedron four faces meet, so it is excluded here.
 = ouh24y2b | On a cone \sigma the function \ell is linear, \ell(x)=v_\sigma\cdot x 
 Corners and cones | Each cone of the fan belongs to one corner of the solid. | It links the two pictures. | polygon
++ The condition with the largest value of $y\cdot x$ is fulfilled at a corner. If $x$ moves inside one cone, this corner stays the same.
+~ polygon
 = 2642n8q | Proposition 19 (proof sketched).
 A formula with a sketched proof | It goes back to Michel Brion. | It is a surprising identity. | polygon
++ Brion found the formula in 1988. In dimension 1 you can check it with school calculus.
+~ brion
 = geqglg18 | \int_Pe^{\,y\cdot x}\,dy=\sum_\sigma\frac{e^{\,\ell_\sigma(x)}}{\Phi_\
 Brion’s formula | Left: an integral over the whole solid. Right: a sum over the corners only. In dimension 1, for the interval from $a$ to $b$: $\int_a^be^{yx}dy=\frac{e^{bx}-e^{ax}}x$. | It shows that the corners know everything. | polygon
++ Each fraction on the right becomes infinite if $x$ comes near 0, but the sum on the left does not. The activity shows it for an interval.
+> \int_a^be^{yx}\,dy=\Bigl[\tfrac{e^{yx}}x\Bigr]_a^b | the integral in dimension 1
+> =\frac{e^{bx}}{x}+\frac{e^{ax}}{-x} | one fraction for each end point
+~ brion
 = gd1b9md.4 | Sketch of proof.
 The steps | We look at one corner after the other. | The integrals are easy there. | polygon
++ First the solid is replaced by an infinite cone at each corner. Then the integrals over the cones are calculated. In the end they are added.
+~ conesum
 = 1y5q9691e | Let u_1,\dots,u_n be the rays of \sigma and u_1^*,\dots,u_n^* the dual
 The dual basis | It gives the directions of the edges at the corner. | We use it as a coordinate system. | polygon
++ The dual basis is defined by $u_i^*\cdot u_i=1$ and $u_i^*\cdot u_j=0$ for $i\ne j$. If you go along $-u_i^*$, you leave only the $i$-th side and stay on all others. So you walk along an edge.
 = g9qx131t | Near v_\sigma the polytope looks like the cone of all v_\sigma-\sum s_
 Near a corner | The solid looks like an infinite cone. | We integrate over this cone. | polygon
++ It is as if you looked at the corner through a magnifying glass: you see only the sides that meet there, and they go on for ever.
+~ conesum
 = 11it4i4y | The integral of e^{\,y\cdot x} over this cone is
 The integral over a cone | It splits into $n$ simple integrals. | The next line shows them. | polygon
++ The product $y\cdot x$ becomes $v_\sigma\cdot x$ minus a sum of terms $s_ic_i$. An exponential of a sum is a product, so each variable can be integrated separately.
 = 14lv9hk20 | \frac{e^{\,v_\sigma\cdot x}}{¦\det(u_1,\dots,u_n)¦}\prod_i\int_0^\inft
 The result | Each factor is $\int_0^\infty e^{-sc}ds=\frac1c$. | It is exactly one fraction of our total. | polygon
++ The determinant below comes from the volume of the box spanned by the edges. Together with the coordinates it gives exactly the $\Phi$ of Section 4.
+> \int_0^\infty e^{-sc}\,ds=\frac1c | for $c>0$
+> \frac{e^{v_\sigma\cdot x}}{|\det|}\cdot\frac1{c_1}\cdots\frac1{c_n} | one factor for each edge
+> =\frac{e^{\ell_\sigma(x)}}{\Phi_\sigma(x)} | the term of this corner
 = sf72g339 | Brion’s theorem says that the integrals over the cones at all corners 
 Add the corners | Although the cones overlap and are infinite, the sum gives the solid. | It is Brion’s theorem. | polygon
++ For a fixed $x$ not all of these integrals are finite. “Extended to a rational expression” means: we use the formula also where the integral itself would be infinite.
+~ brion
 = mtrqsq3p | The reason is that the indicator function of P equals the sum of the i
 Why | Cones that contain a whole line count as 0. Up to such cones the sum is right. | It is a clever way of bookkeeping. | polygon
++ The picture shows this for an interval. Both half-lines together cover the whole line once and the interval once more. The whole line counts as 0.
+~ conesum@3
 = 116yqpar | Now expand both sides for small x .
 Compare small terms | Both sides are power series in $x$. | We compare them degree by degree. | polygon
++ Use $e^z=1+z+\frac{z^2}2+\frac{z^3}6+\dots$ on both sides and sort by degree in $x$.
+~ brion
 = 19z2t0v16 | On the left the constant term is \operatorname{vol}(P) .
 The constant term on the left | For $x=0$ the integral is the volume. | One side is known. | polygon
++ For $x=0$ we integrate the number 1 over the solid. This gives its volume. In the activity move $x$ to the left: the green area comes close to the length of the interval.
+~ brion
 = 1r8e10a19 | On the right the terms of degree 0 come from \ell_\sigma^n/n! .
 The constant term on the right | $\Phi$ has degree $n$, so we need the term of degree $n$ in the exponential. | It is the other side. | polygon
++ The term of degree $n$ in $e^{\ell_\sigma}$ is $\ell_\sigma^n/n!$. Divided by $\Phi_\sigma$, which has degree $n$ too, it gives degree 0.
 = y4wn0i1g | So \operatorname{vol}(P)=\frac1{n!}\langle\ell^n\rangle , which is Fac
 They are equal | $n!\operatorname{vol}(P)=\langle\ell^n\rangle$. | Fact 6 is proved. | polygon
++ Multiply by $n!$ and the fact is explained.
+> \operatorname{vol}(P)=\sum_\sigma\frac{\ell_\sigma^{\,n}}{n!\,\Phi_\sigma} | compare the constant terms
+> =\frac1{n!}\langle\ell^n\rangle | the definition of the total
+~ polygon
 = e58c921d | The terms of lower degree give \langle\ell^k\rangle=0 for k\lt n .
 A by-product | The left side has no negative powers. So the totals of lower powers must be 0. | It agrees with Lemma 5. | polygon
++ On the right such terms would look like $\frac{\ell^k}{\Phi}$ with a negative degree. As nothing on the left fits to them, their sum must be 0. This agrees with Section 4.
+~ total
 = 10ihvhl2v | Take the plane fan with the rays e_1,e_2,-e_1,-e_2 and let \lambda_1,\
 A complete example | Four rays in the directions right, up, left and down. | It belongs to rectangles. | polygon
++ This is the fan of a rectangle. We calculate everything we have talked about: products, the form, the signs and a primitive element.
+~ mink
 = lm786b2d | Then \langle\lambda_i^2\rangle=0 , \langle\lambda_i\lambda_{i+1}\rangl
 All products | Neighbouring tents have the product 1. Opposite tents do not meet. | It is easy to check with the ray rule. | polygon
++ On a slice such as “right, up” we have $\lambda_1=x$, $\lambda_2=y$ and $\Phi=xy$. So $\langle\lambda_1\lambda_2\rangle=\frac{xy}{xy}=1$.
+> \langle\lambda_1^2\rangle=\frac{x^2}{xy}+\frac{x^2}{x(-y)} | the two slices that touch the ray “right”
+> =\frac xy-\frac xy=0 | they cancel
 = bskvsf1a | For \ell=a\lambda_1+b\lambda_2+c\lambda_3+d\lambda_4 one finds
 A general function | $a,b,c,d$ are the distances of the four sides from the origin. | We compute its square. | polygon
++ The rectangle reaches $a$ to the right, $b$ upwards, $c$ to the left and $d$ downwards.
+~ mink
 = a183uiu | \langle\ell^2\rangle=2(ab+bc+cd+da)=2(a+c)(b+d).
 Twice an area | The rectangle has the sides $a+c$ and $b+d$. | It confirms Fact 6. | polygon
++ Multiply $\ell$ by itself. Only products of neighbouring tents count, and each appears twice.
+> a=2,\ b=1,\ c=1,\ d=1 | an example
+> 2(2+1)(1+1)=12 | the formula
+> \text{width }3,\ \text{height }2,\ \text{area }6 | twice the area is 12
+~ mink
 = svwba2s | In H_1 we have \lambda_1=\lambda_3 and \lambda_2=\lambda_4 , since the
 Two tents are equal | Their difference is a coordinate, a global linear function. | So the space becomes smaller. | polygon
++ The function $\lambda_1-\lambda_3$ is 1 on the right and $-1$ on the left: this is simply the coordinate $x$. In the same way $\lambda_2-\lambda_4=y$.
 = j0wnfu1j | So H_1 has dimension 2, and the form is \begin{pmatrix}0&1\\1&0\end{pm
 The form | Two dimensions and a small table. | We read off the signs. | signs
++ The table lists the products of $\lambda_1$ and $\lambda_2$: with themselves 0, with each other 1. The dimension is $r-2=4-2=2$.
+~ mink
 = lxd9yy1b | It has one plus and one minus sign, as Theorem 10 says for r=4 .
 One plus, one minus | The values are $1$ and $-1$ for the directions $(1,1)$ and $(1,-1)$. | It agrees with Theorem 10: $r-3=1$. | slide
++ Test it: for $\lambda_1+\lambda_2$ the square is $0+2\cdot1+0=2$, for $\lambda_1-\lambda_2$ it is $-2$. So one direction is positive and one is negative.
+~ eigen@4
 = 1k5aux1x | A primitive element for \ell is f=(a+c)\lambda_1-(b+d)\lambda_2 , and 
 The sign rule in numbers | The primitive element has a negative square. | You can see the whole theorem in this small case. | signs
++ Check that it is primitive: $\ell=(a+c)\lambda_1+(b+d)\lambda_2$ in $H_1$. Multiply by $f$ and the two mixed terms cancel.
+> \langle\ell f\rangle=-(a+c)(b+d)+(b+d)(a+c)=0 | so $f$ is primitive
+> \langle f^2\rangle=2\cdot(a+c)\cdot\bigl(-(b+d)\bigr)\lt0 | the sign that the rule asks for
+~ mink
 = 1lypq3be | block Reference
 Where the original can be found | This page is our own explanation of the paper. | Read the original for the author’s own wording. | hill
++ The mathematics belongs to its authors; the words, pictures and activities on this page are ours. If you want all details, read the original.
+~ chain@4
 = 1gebumq3d | [1] Kalle Karu, “Hard Lefschetz theorem for nonrational polytopes”, ve
 The paper itself | Written by Kalle Karu. The journal version appeared in 2004. | It is the source of the proof explained here. | hill
++ The paper is written for specialists. With the pictures from this page (cones, folds, totals, cutting a corner) you can recognise its steps.
+~ chain@4
