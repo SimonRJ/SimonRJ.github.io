@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Layout check</title><base href="../"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/theme.css"><link rel=stylesheet href="assets/katex/katex.min.css"><link rel=stylesheet href="assets/long/kit.css"><script src="assets/katex/katex.min.js"></script><script src="assets/films/kit.js"></script><script src="assets/long/kit.js"></script></head><body style="margin:0;background:#fff"><script>
+// Runs the same look as research/tools/check_long.py (its LOOK is pasted here unchanged), then draws contact sheets.
+const LOOK = v => { const f = F.film; f.seek(v); const box = document.querySelector('.long-stage').getBoundingClientRect(), u = box.width / 640, out = [];
+ const ns = [...document.querySelectorAll('.fn')].filter(e => e.style.display !== 'none' && +e.style.opacity > .6).map(e => { const r = e.getBoundingClientRect(), b = e.classList.contains('bare') || e.classList.contains('big') ? 2 : 0; return {t: e.textContent.slice(0, 34), l: r.left - box.left + b, r: r.right - box.left - b, a: r.top - box.top + b, b: r.bottom - box.top - b}; });
+ for (const n of ns) if (n.l < 1 || n.a < 1 || n.r > box.width - 1 || n.b > box.height - 1) out.push('outside: ' + n.t + ' ' + [n.l, n.a, n.r, n.b].map(q => Math.round(q / u)));
+ ns.forEach((n, i) => ns.slice(i + 1).forEach(m => { const w = Math.min(n.r, m.r) - Math.max(n.l, m.l), h = Math.min(n.b, m.b) - Math.max(n.a, m.a); if (w > 1 && h > 1) out.push('overlap: ' + n.t + ' / ' + m.t); }));
+ const c = f.pen.canvas, z = c.width / box.width, x = c.getContext('2d');
+ for (const n of ns) { const w = Math.floor((n.r - n.l - 4) * z), h = Math.floor((n.b - n.a - 4) * z); if (w < 2 || h < 2) continue; const d = x.getImageData(Math.floor((n.l + 2) * z), Math.floor((n.a + 2) * z), w, h).data; let k = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 90) k++; if (k > d.length / 16 * .012) out.push('covers a drawing: ' + n.t); }
+ if (document.querySelector('.katex-error')) out.push('bad mathematics: ' + document.querySelector('.katex-error').textContent); return out; };
+const q = new URLSearchParams(location.search), film = q.get('film'), errors = [];
+addEventListener('error', e => errors.push(e.message || 'load error ' + (e.target.src || e.target.href)), true); const ce = console.error; console.error = (...a) => { errors.push(a.join(' ')); ce(...a); };
+const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+(async () => {
+  await add('assets/long/' + film + '.js');
+  const f = longFilms.LONG[film], out = document.createElement('pre'); out.id = 'report';
+  const make = w => { const d = document.createElement('div'); d.style.cssText = 'width:' + w + 'px'; document.body.append(d); return d; };
+  if (q.has('sheet')) {
+    const n = +q.get('sheet'), W = +(q.get('w') || 480), cols = +(q.get('cols') || 4), per = +(q.get('per') || 12), st = f.scenes.map((_, i) => f.scenes.slice(0, i).reduce((a, x) => a + x[0], 0)), total = f.scenes.reduce((a, x) => a + x[0], 0);
+    const times = q.get('at') ? q.get('at').split(',').map(Number) : st.flatMap((a, i) => { const d = (st.concat(total))[i + 1] - a; return [a + d * .36, a + d * .68, a + d - .6]; });
+    const grid = document.createElement('div'); grid.style.cssText = 'display:grid;grid-template-columns:repeat(' + cols + ',' + W + 'px)'; document.body.append(grid);
+    await document.fonts.ready;
+    for (const t of times.slice(n * per, n * per + per)) { const cell = document.createElement('div'); cell.style.cssText = 'position:relative;overflow:hidden;width:' + W + 'px;height:' + Math.ceil(W * 430 / 640) + 'px'; grid.append(cell); const x = longFilms.play(cell, f); cell.t = t; cell.film = x; const m = document.createElement('b'); m.textContent = t.toFixed(1) + ' (' + (st.filter(a => a <= t).length) + ')'; m.style.cssText = 'position:absolute;left:3px;top:0;color:red;font:12px sans-serif;z-index:9'; cell.append(m); }
+    await Promise.all([...document.fonts].map(x => x.load().catch(() => 0)));
+    const go = () => [...grid.children].forEach(c => { c.film.pen.fit(); c.film.seek(c.t); }); go(); setTimeout(go, 300); document.title = 'sheet ready'; return;
+  }
+  const d = make(640); window.F = {film: longFilms.play(d, f)};
+  await document.fonts.ready; await Promise.all([...document.fonts].map(x => x.load().catch(() => 0))); F.film.seek(0); dispatchEvent(new Event('resize')); F.film.pen.fit();
+  const total = F.film.total, starts = F.film.starts, seen = new Map(), lines = [];
+  for (let v = 0; v <= total; v += .5) for (const x of LOOK(v)) if (!seen.has(x)) seen.set(x, v);
+  for (const e of new Set(errors)) lines.push(film + ' ERROR ' + e);
+  for (const [x, v] of seen) { const i = starts.filter(a => a <= v).length - 1; lines.push(film + ' scene ' + (i + 1) + ' at ' + (v - starts[i]).toFixed(1) + ' s (' + v.toFixed(1) + '): ' + x); }
+  if (!(270 <= total && total <= 345)) { seen.set('length', 0); lines.push(film + ' lasts ' + total + ' seconds, not about five minutes'); }
+  const text = await (await fetch('assets/long/' + film + '.js')).arrayBuffer(), sha = [...new Uint8Array(await crypto.subtle.digest('SHA-256', text))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+  lines.push(film + ' ' + Math.floor(total / 60) + ':' + String(Math.floor(total % 60)).padStart(2, '0') + ' ' + starts.length + ' scenes ' + (seen.size || errors.length ? 'PROBLEMS' : 'ok') + ' sha ' + sha);
+  d.remove(); out.textContent = lines.join('\n'); document.body.append(out); document.title = 'check done';
+})().catch(e => { const p = document.createElement('pre'); p.textContent = 'FAILED ' + (e.stack || e); document.body.append(p); });
+</script></body></html>
