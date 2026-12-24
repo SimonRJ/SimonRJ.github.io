@@ -1109,6 +1109,105 @@ def _(f):
     for w, v, k in f['products']: assert v == math.prod(M[i][j] for i, j in enumerate(w)) and k == w3[moved_type(w)]
     assert len(f['products']) == 6 and f['swaps'] == 17 and f['turns'] == 6 and f['total'] == sum(v*k for _, v, k in f['products']) == 16
 
+def kostka(l, mu):
+    """Fillings of the shape l with mu[0] ones, mu[1] twos …: take the biggest number off, never two in one column."""
+    l = [v for v in l if v]; mu = [v for v in mu if v]
+    if not mu: return int(not l)
+    low = l[1:]+[0]; return sum(kostka([a-t for a, t in zip(l, take)], mu[:-1]) for take in product(*(range(a-b+1) for a, b in zip(l, low))) if sum(take) == mu[-1])
+def real_roots(c):
+    """How many different real roots, by Sturm's rule. c: the numbers for 1, x, x² …"""
+    def cut(p):
+        while p and p[-1] == 0: p.pop()
+        return p
+    def rest(a, b):
+        a = a[:]
+        while len(a) >= len(b): t = a[-1]/b[-1]; a = [v-t*b[i-len(a)+len(b)] if i >= len(a)-len(b) else v for i, v in enumerate(a)][:-1]
+        return cut(a)
+    p = cut([Fraction(v) for v in c]); row = [p, cut([i*v for i, v in enumerate(p)][1:])]
+    while row[-1]: row.append([-v for v in rest(row[-2], row[-1])])
+    row.pop(); turns = lambda s: sum(a*b < 0 for a, b in zip(s, s[1:])); return turns([q[-1]*(-1)**(len(q)-1) for q in row])-turns([q[-1] for q in row])
+def colour_sum(n, edges, x):
+    """Add the product of the letters over all colourings where joined dots differ."""
+    total = 0
+    for c in product(range(len(x)), repeat=n):
+        if all(c[a] != c[b] for a, b in edges): total += math.prod(x[i] for i in c)
+    return total
+def blocks_e(x): return [sum(math.prod(c) for c in combinations(x, k)) for k in range(len(x)+1)]
+
+@check('stanley-18')
+def _(f):
+    def mixed(l, weight):
+        out = Counter()
+        for w in permutations(range(len(l))):
+            mu = [l[i]-i+w[i] for i in range(len(l))]; k = weight[moved_type(w)]
+            if min(mu) >= 0 and k:
+                for s in parts(sum(l)): out[s] += k*kostka(s, mu)
+        return {s: k for s, k in out.items() if k}
+    assert f['two'] == [[1, 2], [0, 1]] and mixed((1, 1), {(1, 1): 1, (2,): -1}) == {(1, 1): 1} and f['grid'] == [[3, 4, 5], [1, 2, 3], [-1, 0, 1]]
+    assert mixed((3, 2, 1), {(1, 1, 1): 0, (2, 1): 2, (3,): -3}) == {tuple(s): k for s, k in f['result']}
+    for l in parts(5): assert mixed(l, {t: (-1)**(len(l)-len(t)) for t in parts(len(l))}) == {l: 1}      # signs give back the shape itself
+
+@check('stanley-19')
+def _(f):
+    # The shuffles with a dial q act on words, such as aab. Mixing the sums of their diagonals gives the 'monomial' recipe for a shape.
+    def diagonal(w, q, mu):
+        w = list(w); word = []; start = sorted(set(permutations([i for i, v in enumerate(mu) for _ in range(v)]))); total = 0
+        while falls(w): i = falls(w)[0]-1; w[i], w[i+1] = w[i+1], w[i]; word.append(i)
+        for b in start:
+            v = {b: 1}
+            for i in word:
+                new = Counter()
+                for c, x in v.items():
+                    s = c[:i]+(c[i+1], c[i])+c[i+2:]
+                    if c[i] == c[i+1]: new[c] += q*x
+                    elif c[i] < c[i+1]: new[s] += x
+                    else: new[s] += q*x; new[c] += (q-1)*x
+                v = new
+            total += v.get(b, 0)
+        return total
+    for l, name, row, first in f['examples']:
+        w = tuple(map(int, name)); K, below = kl_polynomials(len(w)); n = len(w)
+        for q in (1, 2, 3, 4):
+            whole = lru_cache(None)(lambda mu: sum(sum(c*q**i for i, c in enumerate(K[u, w]))*diagonal(u, q, mu) for u in below[w]))
+            def pure(s):
+                out = 0
+                for p in permutations(range(len(s))):
+                    mu = [s[i]-i+p[i] for i in range(len(s))]
+                    if min(mu) >= 0: out += (-1)**swaps(p)*whole(tuple(sorted((v for v in mu if v), reverse=True)))
+                return out
+            monomial = lru_cache(None)(lambda s: pure(s)-sum(kostka(s, m)*monomial(m) for m in parts(n) if m < s and kostka(s, m)))
+            assert monomial(tuple(l)) == sum(c*q**(i+first) for i, c in enumerate(row)), name
+        assert row == row[::-1]
+    assert f['counts'] == [[n, len(list(parts(n))), math.factorial(n)] for n in range(2, 11)] and f['cases'] == 42*math.factorial(10) == 152409600 and f['eleven'] == [56, 11]
+
+@check('stanley-20')
+def _(f):
+    A = [w for w in permutations(range(1, 5)) if w.index(1) < w.index(2) and w.index(3) < w.index(4)]; assert sorted(map(tuple, f['orders'])) == sorted(A) and f['drops'] == [len(falls(w)) for w in f['orders']] and f['piles'] == [1, 4, 1]
+    @lru_cache(None)
+    def merge(a, b, last, rule):                               # drops when two lines of 11 jobs are put together; rule: job 12 before job 11
+        if a == b == 11: return (1,)
+        out = Counter()
+        if a < 11 and not (rule and a == 10 and b == 0):
+            for d, c in enumerate(merge(a+1, b, 0, rule)): out[d+last] += c
+        if b < 11:
+            for d, c in enumerate(merge(a, b+1, 1, rule)): out[d] += c
+        return tuple(out[d] for d in range(max(out)+1))
+    big, less = merge(0, 0, 0, 0), merge(0, 0, 0, 1); assert list(big) == f['big'] and less == (0,)+big[1:] and real_roots([1, 4, 1]) == real_roots([0, 4, 1]) == 2
+    assert real_roots(big) == 11 and real_roots(less) == 9 and [w for w in A if w.index(3) > w.index(2)] == [(1, 2, 3, 4)]
+    at = lambda c, x: sum(v*x**i for i, v in enumerate(c)); x, top = f['hill']; assert abs(at(big, x)-top) < 1e-9 and round(top, 2) == .92 and round(x, 3) == -.109 and abs(at(less, x)-f['less']) < 1e-9 and f['less'] < 0 and at(big, x-.001) < top > at(big, x+.001)
+    assert all(abs(at([1, 4, 1], r)) < 1e-9 for r in f['roots']) and at(big, -.17) < 0 and max(at(less, -.17+i*.0001) for i in range(1040)) < 0
+
+@check('stanley-21')
+def _(f):
+    path, claw = [(0, 1), (1, 2)], [(0, 1), (0, 2), (0, 3)]; C = [c for c in product(range(3), repeat=3) if c[0] != c[1] != c[2]]
+    assert len(C) == f['colourings'] == 12 and [sum(len(set(c)) == k for c in C) for k in (3, 2)] == [f['all'], f['two']]
+    for x in product((1, 2, 5), (3, 7), (4, 11), (6, 13)):
+        e = blocks_e(x); assert colour_sum(3, path, x) == f['path']['2,1']*e[2]*e[1]+f['path']['3']*e[3]
+        assert colour_sum(4, claw, x) == e[2]*e[1]**2+f['claw']['2,2']*e[2]**2+5*e[3]*e[1]+4*e[4]
+    S = f['sticks']; assert f['joins'] == [[i, j] for i, j in combinations(range(len(S)), 2) if S[j] < S[i]+f['length']] == [[0, 1], [1, 2], [2, 3], [3, 4]]
+    # The pictures from rules: join two things that no rule compares.
+    assert {frozenset(p) for p in combinations('abc', 2)}-{frozenset('ac')} == {frozenset('ab'), frozenset('bc')} and {frozenset(p) for p in combinations('abcd', 2)}-{frozenset(p) for p in combinations('abc', 2)} == {frozenset('ad'), frozenset('bd'), frozenset('cd')}
+
 # ---------------------------------------------------------------- Simon's Six
 from six_text import records as SIX
 def six_table(k): return [[float(str(x).strip('%').replace(',', '')) if str(x).strip('%').replace(',', '').replace('.', '').isdigit() else x for x in r] for r in SIX[k]['table'][1:]]
