@@ -7349,11 +7349,29 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/stanley-20-problem.mp4",
-"poster": "problems/videos/stanley-20-problem.jpg"
+"poster": "problems/videos/stanley-20-problem.jpg",
+"long": {
+"id": "stanley-20-problem",
+"src": "/assets/long/stanley-20-problem.js?v=49b293e649f1",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 },
 "solution": {
 "src": "problems/videos/stanley-20-solution.mp4",
-"poster": "problems/videos/stanley-20-solution.jpg"
+"poster": "problems/videos/stanley-20-solution.jpg",
+"long": {
+"id": "stanley-20-solution",
+"src": "/assets/long/stanley-20-solution.js?v=9a59220fb5cd",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 }
 },
 "cite": {
