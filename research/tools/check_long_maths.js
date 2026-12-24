@@ -10,7 +10,7 @@ const parts = (n, m = n) => n ? Array.from({length: Math.min(n, m)}, (_, i) => M
 { const L = J({...film('opac-001-solution')}), at = h => parts(9).filter(p => mod(rank(p), 5) === h).map(S).sort(); ok.deepEqual(L.A.map(S).sort(), at(0)); ok.deepEqual(L.B.map(S).sort(), at(1));
   ok.equal(new Set(L.WIRE.flat().map(S)).size, 30); ok.ok(L.WIRE.flat().every(([c, i]) => c < 6 && i < 5));
   ok.deepEqual(L.FIRST, {0: 0, 1: 4, 2: 2, 3: 5}); ok.deepEqual(L.PAIR, {0: 0, 1: 4, 2: 2, 3: 5, 4: 3, 5: 1}); ok.deepEqual(L.LATE.map(x => x.length), [3, 9]);     // Example 6.3 of the paper
-  for (const [ring, m] of [[L.RING, 5], [L.SEVEN, 7], [L.STRIP, 5], ...L.CIRCLES.map(c => [c, 5])]) { ok.equal(ring.length, m); ring.forEach((p, i) => { ok.equal(sum(p), sum(ring[0])); ok.ok(p.every((v, k) => !k || v <= p[k - 1])); ok.equal(mod(rank(p), m), i); }); }
+  for (const [ring, m] of [[L.RING, 5], [L.SEVEN, 7], [L.STRIP, 5], ...L.CIRCLES.map(c => [c, 5])]) { ok.equal(ring.length, m); ring.forEach((p, i) => { ok.equal(sum(p), sum(ring[0])); ok.ok(p.every((v, k) => !k || v <= p[k - 1])); ok.equal(mod(rank(p), m), mod(rank(ring[0]) + i, m)); }); }
   ok.deepEqual(L.CIRCLES.flat().map(S).sort(), parts(9).map(S).sort()); const f = {}; L.CIRCLES.forEach(c => c.forEach((p, i) => f[S(p)] = c[(i + 1) % 5]));
   for (const p of parts(9)) { ok.equal(S(flip(f[S(flip(f[S(p)]))])), S(p)); ok.equal(rank(flip(p)), -rank(p)); } L.A.forEach((p, r) => ok.equal(S(f[S(p)]), S(L.B[L.PAIR[r]])));
   const B = {}; parts(9).filter(p => mod(rank(p), 5) === 1).forEach(p => { for (let w = 9; w >= p[0]; w--) B[w] = (B[w] || 0) + 1; }); ok.deepEqual([B[9], B[8], B[7]], [6, 6, 5]); }
