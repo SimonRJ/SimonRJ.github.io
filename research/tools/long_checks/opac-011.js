@@ -1,0 +1,17 @@
+// OPAC-011: grids over small fields counted one by one, the rook numbers, and the minus sign for 2 1 4 3 6 5 9 8 7.
+module.exports = ({film, ok, S, sum}) => {
+const P = film('opac-011-problem'), T = (n, c) => ok.ok(c, n), span = n => [...Array(n).keys()];
+const zeros = w => w.flatMap((a, i) => w.slice(i + 1).filter(b => b < a).map(b => [i, b - 1]));
+T('zeros', S(P.FORCED) === S([[2, 1], [2, 1, 4, 3], [3, 1, 2]].map(zeros)) && S(zeros([2, 1, 4, 3])) === '[[0,0],[2,2]]');
+const count = (w, q) => { const n = w.length, Z = zeros(w), c = Array(n + 1).fill(0), inv = v => span(q).find(u => u * v % q === 1), memo = new Map(); const rec = (i, B) => { const kk = i + S(B); if (memo.has(kk)) return memo.get(kk); const out = Array(n + 1).fill(0); if (i === n) { out[B.length] = 1; memo.set(kk, out); return out; } const sup = span(n).filter(c => !Z.some(([a, b]) => a === i && b === c)); for (let t = 0; t < q ** sup.length; t++) { const v = Array(n).fill(0); let u = t; sup.forEach(c => { v[c] = u % q; u = Math.floor(u / q); }); B.forEach(b => { const p = b.findIndex(x => x), f = v[p]; if (f) b.forEach((x, c) => v[c] = (v[c] + (q - f) * x) % q); }); const p = v.findIndex(x => x); let D = B; if (p >= 0) { const f = inv(v[p]), r = v.map(x => x * f % q); D = [...B.map(b => b.map((x, c) => (x + (q - b[p]) * r[c]) % q)), r].sort((a, b) => a.findIndex(x => x) - b.findIndex(x => x)); } rec(i + 1, D).forEach((x, j) => out[j] += x); } memo.set(kk, out); return out; }; return rec(0, []); };
+const val = (L, q) => L.reduce((a, v) => a * q + v, 0);
+P.QS.forEach((q, i) => T('2 x 2 with q = ' + q, S(count([2, 1], q)) === S(P.COUNTS[i]) && P.COUNTS[i][1] / (q - 1) === 2 * q + 1 && P.COUNTS[i][2] / (q - 1) ** 2 === q));
+[2, 3].forEach(q => { const c = count([2, 1, 4, 3], q); T('2143, q = ' + q, c[1] / (q - 1) === val(P.ONE, q) && c[4] / (q - 1) ** 4 === q ** 6 * val(P.GOOD, q)); });
+const rooks = (w, r) => { const n = w.length, Z = zeros(w); const f = (i, used, k) => i === n ? +(k === r) : f(i + 1, used, k) + sum(span(n).filter(c => !used.includes(c) && !Z.some(([a, b]) => a === i && b === c)).map(c => f(i + 1, [...used, c], k + 1))); return f(0, [], 0); };
+T('rooks', rooks([2, 1], 1) === 3 && rooks([2, 1], 2) === 1 && rooks([2, 1, 4, 3], 4) === val(P.GOOD, 1) && rooks([2, 1, 4, 3], 1) === val(P.ONE, 1));
+const add = (a, b) => span(Math.max(a.length, b.length)).map(i => (a[i] || 0) + (b[i] || 0)), mul = (a, b) => { const r = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => r[i + j] += x * y)); return r; };
+const one = w => { const n = w.length, Z = zeros(w), sup = span(n).map(i => span(n).filter(c => !Z.some(([a, b]) => a === i && b === c))); let R = [0]; for (let m = 1; m < 2 ** n; m++) { const A = span(n).filter(i => m >> i & 1), N = span(n).filter(c => A.every(i => sup[i].includes(c))); if (!N.length) continue; let t = [1]; A.slice(1).forEach(() => t = mul(t, [-1, 1])); R = add(R, mul(t, N.map(() => 1))); } while (!R.at(-1)) R.pop(); return R.reverse(); };
+T('a minus', S(one(P.BAD)) === S(P.BADP) && P.BADP[1] === -4 && S(one([2, 1, 4, 3])) === S(P.ONE));
+const perms = n => n ? perms(n - 1).flatMap(p => span(n).map(i => [...p.slice(0, i), n, ...p.slice(i)])) : [[]], down = w => w.some((a, i) => w.some((b, j) => j > i && b < a && w.some((c, k) => k > j && c < b)));
+T('small orders, rank 1', [3, 4, 5, 6].every(n => perms(n).filter(w => !down(w)).every(w => one(w).every(v => v >= 0))) && down(P.BAD) && down([4, 2, 3, 1]) && !down([2, 1, 4, 3]) && !down([3, 1, 2, 5, 4]));
+};
