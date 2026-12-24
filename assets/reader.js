@@ -164,6 +164,10 @@ function render(el, isPreview) {
  if (x.detail) out += '<div class="p-detail"><h3>In plain terms</h3>' + x.detail + '</div>';
  if (x.deep) out += '<div class="p-deep"><h3>In more depth</h3><p>' + x.deep + '</p></div>';
  if (x.why) out += '<div class="p-why"><h3>Why it is here</h3><p>' + x.why + '</p></div>';
+ if (x.flow && (x.flow.from || x.flow.to)) out += '<div class="p-flow"><h3>The thread of the argument</h3><ol>' +
+  [['from', 'Just before'], ['here', 'You are here'], ['to', 'This leads to']].map(function (w) {
+   var id = x.flow[w[0]]; if (w[0] === 'here') return '<li class="now"><span>' + w[1] + '</span><b>' + x.head + '</b></li>';
+   return id && X[id] ? '<li><span>' + w[1] + '</span><button type="button" data-go="' + id + '">' + X[id].head + '</button></li>' : ''; }).join('') + '</ol></div>';
  if (x.note) out += '<div class="p-note">' + x.note + '</div>';
  out += '<div class="p-nav">' +
   '<button type="button" class="btn" data-step="-1"' + (i === 0 || i < 0 && !P.pictures ? ' disabled' : '') + '>Previous</button>' +

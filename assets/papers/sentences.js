@@ -52,7 +52,7 @@ function holder(b){ // Statements are often one long run of italics.
  for(;;){const kids=[...n.childNodes].filter(c=>c.nodeType!==3||c.data.trim());if(kids.length===1&&kids[0].nodeType===1&&kids[0].matches('i,em,span:not([data-tex])')&&!kids[0].dataset.r)n=kids[0];else return n}
 }
 function apply(P,body,mark){
- const data=window.SENTENCE_NOTES,book=data?.n||{},X=P.x,seen=new Map(),list=[];
+ const data=window.SENTENCE_NOTES,book=data?.n||{},X=P.x,seen=new Map(),list=[],made=new Set();
  let serial=0;
  if(data){P.symbols=data.s;P.letters=data.l}
  const symbols=(tex,given)=>{
@@ -69,7 +69,7 @@ function apply(P,body,mark){
   const old=X[id]||{},n={kind:x[4]||kind||old.kind||'Sentence',head:x[0],say:x[1],why:x[2]||undefined,sym:symbols(tex)};
   if(x[3]&&x[3]!=='-')n.viz=x[3];
   if(old.note)n.note=old.note;
-  X[id]=n;
+  X[id]=n;made.add(id);
   for(const f of el.querySelectorAll(math+'[data-r]'))X[f.dataset.r]={...n,kind:'Formula',note:undefined};
  };
  const find=(text,at)=>{const k=key(text),c=(seen.get(k)||0)+1;seen.set(k,c);const id=c>1?k+'.'+c:k;list.push({key:id,text:words(text),...at});return book[id]};
@@ -84,23 +84,32 @@ function apply(P,body,mark){
   const whole=find('block '+plain(b),{type:b.matches('h2,h3,h4')?'heading':'block',id:own,head:up.head,say:up.say,viz:up.viz,kind:up.kind,mine:!!b.dataset.r,n:gs.length});
   if(whole&&b.dataset.r)place(b,whole,b.dataset.r,up.kind);
   if(b.matches('h2,h3,h4'))continue;
-  const made=[];
+  const parts=[];let last=null;
   for(const g of gs){
    const text=g.map(plain).join('');
-   if((text.match(/[\p{L}]{2,}/gu)||[]).length<3){made.push(...g);continue}
+   if((text.match(/[\p{L}]{2,}/gu)||[]).length<3){ // Too short to stand alone: it belongs to the sentence before it.
+    if(last&&text.trim()){last.append(...g);for(const f of g.flatMap(n=>n.nodeType===1?[n,...n.querySelectorAll(math)]:[]))if(f.matches(math)&&f.dataset.r)X[f.dataset.r]={...X[last.dataset.r],kind:'Formula',note:undefined,sym:symbols(f.dataset.tex)}}
+    else parts.push(...g);
+    continue}
    const inner=g.length===1&&g[0].nodeType===1&&g[0].dataset?.r&&!g[0].matches(math)?g[0]:g.find(n=>n.nodeType===1&&n.dataset?.r&&!n.matches(math));
    const x=find(text,{type:'sentence',id:own,only:gs.length===1});
-   if(!x){made.push(...g);continue}
-   if(inner&&words(inner.textContent).length>.8*words(g.map(n=>n.textContent).join('')).length){place(inner,x,inner.dataset.r);made.push(...g);continue}
+   if(!x){parts.push(...g);last=null;continue}
+   if(inner&&words(inner.textContent).length>.8*words(g.map(n=>n.textContent).join('')).length){place(inner,x,inner.dataset.r);parts.push(...g);continue}
    const span=document.createElement('span'),id='note'+(++serial),lead=g[0].nodeType===3?g[0].data.match(/^\s+/):null;
-   if(lead){made.push(document.createTextNode(' '));g[0].data=g[0].data.slice(lead[0].length)}
+   if(lead){parts.push(document.createTextNode(' '));g[0].data=g[0].data.slice(lead[0].length)}
    span.append(...g);place(span,x,id,up.kind==='Section'?'Sentence':up.kind&&!/^(Text|Front page|Paper|Block)$/.test(up.kind)?up.kind:'Sentence');
-   mark(span,id);made.push(span);
+   mark(span,id);parts.push(span);last=span;
   }
-  box.replaceChildren(...made);
+  box.replaceChildren(...parts);
   const heads=[...box.querySelectorAll('[data-r]')].filter(e=>!e.matches(math)).map(e=>X[e.dataset.r]?.head).filter(Boolean);
   if(heads.length>1&&heads.length<9&&b.dataset.r&&!up.detail)X[own]={...up,detail:'<ol class="p-steps"><li>'+heads.join('</li><li>')+'</li></ol>'};
  }
+ // Link each step to the one before and after it, within its section.
+ const steps=[...body.querySelectorAll('[data-r]')].filter(e=>made.has(e.dataset.r)&&!e.matches('h2,h3,h4'));
+ steps.forEach((e,i)=>{
+  const near=n=>n&&n.closest('section')===e.closest('section')?n.dataset.r:undefined;
+  X[e.dataset.r].flow={from:near(steps[i-1]),to:near(steps[i+1])};
+ });
  window.sentenceList=list;
  window.sentenceNotes.used=new Set(list.map(l=>l.key));
  window.sentenceNotes.done=!!data?.done;

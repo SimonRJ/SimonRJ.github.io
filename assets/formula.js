@@ -26,6 +26,7 @@ const ops={
  '±':['plus or minus','Consider the two possible signs.'],
  '×':['times','For numbers, multiply. For sets, choose one element from each. For dimensions, read “by”.'],
  '⋅':['times','A centred dot often indicates multiplication. Between vectors it can denote a dot product.'],
+ '÷':['divided by','Share the left number into as many equal parts as the right number says.'],
  '/':['divided by','For numbers divide the left quantity by the right. For spaces or groups this can form a quotient.'],
  '!':['factorial','For a positive integer, multiply every integer from one up to it. For example, 4! = 24. The empty product 0! is one.'],
  '∑':['sum','Make one copy of the term for each allowed choice of the index and add them.'],
@@ -216,7 +217,7 @@ Object.assign(contexts['other-19'],{'𝒞':'In 𝒞(x), the generating function 
 Object.assign(contexts['stanley-20'],{W:'In W(P,t), collect the linear extensions of P according to their numbers of descents.',des:'Count positions where the next label is smaller than the current one.'});
 contexts['stanley-04']={...contexts['stanley-04'],χ:'When applied to the space in the face-sum identity, this denotes its Euler characteristic.'};
 contexts['stanley-15'].H='With a group-element subscript this is a Hecke algebra basis element. The underline distinguishes the Kazhdan–Lusztig basis.';
-const variables={i:'An index picking a position or term.',j:'An index often used alongside i to distinguish a second position.',n:size,k:'An integer parameter or running index. Check its range in this expression.',x:'A variable. When it occurs in a generating function its exponent records the size or statistic being counted.'};
+const variables={'π':'The number pi, about 3.14159.',cosh:'The hyperbolic cosine: $\\cosh x=(e^x+e^{-x})/2$, a curve shaped like a hanging chain.'.replace(/\$|\\/g,''),sinh:'The hyperbolic sine, the average of e to the x and minus e to the −x.',log:'The logarithm: the power to which e must be raised to give the input.',ln:'The natural logarithm: the power to which e must be raised to give the input.',exp:'The exponential function: e raised to the input.',max:'The largest of the listed values.',min:'The smallest of the listed values.',gcd:'The greatest common divisor: the largest whole number dividing all the inputs.',det:'The determinant of a square matrix.',mod:'Compare remainders: two numbers agree when their difference is a multiple of the modulus.',lim:'The value that the expression approaches.',sup:'The least upper bound: the smallest number that no value exceeds.',inf:'The greatest lower bound: the largest number that no value goes below.',dim:'The dimension: how many independent directions there are.',rank:'The rank of a matrix: how many of its rows are independent.',i:'An index picking a position or term.',j:'An index often used alongside i to distinguish a second position.',n:size,k:'An integer parameter or running index. Check its range in this expression.',x:'A variable. When it occurs in a generating function its exponent records the size or statistic being counted.'};
 const types='mi,mo,mn,mtext,ms';
 const label=n=>n?.localName;
 const children=n=>Array.from(n?.children||[]).filter(c=>!['annotation','annotation-xml','mspace','mphantom'].includes(label(c)));
