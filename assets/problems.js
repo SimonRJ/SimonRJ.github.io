@@ -904,19 +904,20 @@ window.PROBLEMS = [
 "topic": "Partitions & q-series",
 "status": "solved",
 "label": "Solved",
-"explain": "Simon Watts’s December 2026 preprint constructs an explicit permutation for every size in both progressions. It raises the rank by one modulo 5 or 7 and every orbit has length 5 or 7. Lean 4 checks these laws for all sizes. The preprint has not been refereed. A single geometric move for every diagram remains open.",
-"reviewed": "2026-12-23",
+"explain": "Simon Watts’s December 2026 preprint constructs an explicit permutation for every size in both progressions. It raises the rank by one modulo 5 or 7 and every orbit has length 5 or 7. Lean 4 checks these laws for all sizes. Mohan Li, Hongshu Lin and Wenston Zang solved the problem independently in an arXiv preprint dated the same day. Neither preprint has been refereed. A single geometric move for every diagram remains open.",
+"reviewed": "2026-12-24",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
 "leanSupplement": "",
 "publication": {
 "label": "Preprint",
-"note": "Watts, Hexagon (2026), version 1. The cycles are Theorem 1.1.",
+"note": "Watts, Hexagon (2026), version 1. The cycles are Theorem 1.1. Li, Lin and Zang gave an independent solution on arXiv on the same day.",
 "url": "https://hexagonmath.org/2612.06793v1"
 },
 "sources": [
 "https://hexagonmath.org/2612.06793v1",
+"https://arxiv.org/abs/2612.39290",
 "https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf",
 "https://github.com/SimonRJ/opac-001/tree/main/solution",
 "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
@@ -927,10 +928,10 @@ window.PROBLEMS = [
 "history": {
 "posed_by": "Dennis Stanton",
 "posed_year": 2019,
-"solved_by": "Simon Watts",
+"solved_by": "Simon Watts; Li, Lin and Zang",
 "solved_year": 2026,
 "checked": true,
-"note": "Builds on Dyson’s 1944 work on ranks. The OPAC post is titled “The rank and cranks”"
+"note": "Builds on Dyson’s 1944 work on ranks. The OPAC post is titled “The rank and cranks”. Watts and Li, Lin and Zang solved it independently, in papers dated 23 December 2026"
 },
 "slots": [
 {
@@ -956,6 +957,10 @@ window.PROBLEMS = [
 {
 "title": "Paper source and complete verification",
 "href": "https://github.com/SimonRJ/opac-001/tree/main/solution"
+},
+{
+"title": "Independent solution by Li, Lin and Zang (arXiv, same day)",
+"href": "https://arxiv.org/abs/2612.39290"
 }
 ],
 "kind": "paper"
@@ -987,9 +992,9 @@ window.PROBLEMS = [
 "Write $Y(n)$ for the partitions of $n$, $R(\\lambda)$ for Dyson’s rank and $J$ for conjugation, so that $R(J\\lambda)=-R(\\lambda)$."
 ],
 "statement": "Theorem (Watts). Let $p=5$ and $n\\equiv4\\pmod 5$, or $p=7$ and $n\\equiv5\\pmod 7$, with $n\\ge0$. An explicit algorithm defines a permutation $f$ of $Y(n)$ with $R(f\\lambda)\\equiv R(\\lambda)+1\\pmod p$, $f^{\\,p}=\\mathrm{id}$ and $JfJ=f^{-1}$. Every orbit has length exactly $p$. The construction does not assume that the rank classes have equal size.",
-"source": "S. Watts, preprint, 23 December 2026, Theorem 1.1",
+"source": "S. Watts, preprint, 23 December 2026, Theorem 1.1; M. Li, H. Lin and W. J. T. Zang, arXiv:2612.39290, 23 December 2026, Theorem 1.1 (independent)",
 "checked": true,
-"caveat": "Unrefereed preprint. The three laws are proved in Lean 4 for every size."
+"caveat": "Both are unrefereed preprints. The three laws are proved in Lean 4 for every size for the construction by Watts."
 }
 }
 },
@@ -1103,6 +1108,13 @@ window.PROBLEMS = [
 "pdf": "https://raw.githubusercontent.com/SimonRJ/opac-001/main/solution/manuscript/main.pdf",
 "checked": true,
 "note": "Version 1, 23 Dec 2026; no DOI. Also on GitHub. Not refereed."
+},
+{
+"text": "M. Li, H. Lin and W. J. T. Zang, Explicit bijections of Ramanujan congruences based on rank and crank, preprint (2026). arXiv:2612.39290.",
+"bibtex": "@misc{LiLinZang2026explicit,\n  author = {Li, Mohan and Lin, Hongshu and Zang, Wenston J. T.},\n  title = {Explicit bijections of {R}amanujan congruences based on rank and crank},\n  year = {2026},\n  eprint = {2612.39290},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO},\n  url = {https://arxiv.org/abs/2612.39290}\n}",
+"url": "https://arxiv.org/abs/2612.39290",
+"checked": true,
+"note": "Independent solution, submitted 23 December 2026; not yet refereed."
 }
 ]
 }

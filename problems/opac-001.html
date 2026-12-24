@@ -27,7 +27,7 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=8827b0de465c" defer></script>
+<script src="/assets/problems.js?v=5bdf487dd61e" defer></script>
 <script src="/assets/welcome.js?v=ccaaf1a95bc0" defer></script>
 <script src="/assets/workspace.js?v=1d8bf6fe4c10" defer></script>
 </head>
@@ -41,12 +41,12 @@
 </nav>
 <main id="main" tabindex="-1"><article class="static-record">
 <a href="/problems/">All problems</a>
-<h1>OPAC-001 · Ranks and cranks: the missing bijections</h1><div class="paper-actions"><a href="/publications/opac-001.html">Publication</a><a href="https://raw.githubusercontent.com/SimonRJ/opac-001/main/solution/manuscript/main.pdf">PDF</a></div>
+<h1>OPAC-001 · Ranks and cranks: the missing bijections</h1><div class="paper-actions"><a href="/publications/opac-001.html">Publication 1</a><a href="https://raw.githubusercontent.com/SimonRJ/opac-001/main/solution/manuscript/main.pdf">PDF 1</a><a href="/publications/opac-001-2.html">Publication 2</a><a href="https://arxiv.org/pdf/2612.39290">PDF 2</a></div>
 <p>Solved · Lean 4 — <a href="/lean/#opac-001">Complete</a> · Preprint</p>
 <p>Posed by · Dennis Stanton (2019)</p>
-<p>Result by Simon Watts (2026)</p>
-<p>Simon Watts’s December 2026 preprint constructs an explicit permutation for every size in both progressions. It raises the rank by one modulo 5 or 7 and every orbit has length 5 or 7. Lean 4 checks these laws for all sizes. The preprint has not been refereed. A single geometric move for every diagram remains open.</p>
-<p>Catalogue review · 2026-12-23</p>
+<p>Result by Simon Watts; Li, Lin and Zang (2026)</p>
+<p>Simon Watts’s December 2026 preprint constructs an explicit permutation for every size in both progressions. It raises the rank by one modulo 5 or 7 and every orbit has length 5 or 7. Lean 4 checks these laws for all sizes. Mohan Li, Hongshu Lin and Wenston Zang solved the problem independently in an arXiv preprint dated the same day. Neither preprint has been refereed. A single geometric move for every diagram remains open.</p>
+<p>Catalogue review · 2026-12-24</p>
 <h2 id="question">Question</h2>
 <p>A partition $\lambda=(\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_\ell&gt;0)$ of $n$ (written $\lambda\vdash n$) has length $\ell(\lambda)=\ell$; its Dyson rank is $\operatorname{rank}(\lambda)=\lambda_1-\ell(\lambda)$.</p>
 <p>$\operatorname{rank}_n(z)=\sum_{\lambda\vdash n}z^{\operatorname{rank}(\lambda)}$, so that $\displaystyle\sum_{n\ge0}\operatorname{rank}_n(z)\,q^n=\sum_{n\ge0}\frac{q^{n^2}}{(zq;q)_n\,(q/z;q)_n}$.</p>
@@ -55,12 +55,14 @@
 <h2>Result</h2>
 <p>Write $Y(n)$ for the partitions of $n$, $R(\lambda)$ for Dyson’s rank and $J$ for conjugation, so that $R(J\lambda)=-R(\lambda)$.</p>
 <p>Theorem (Watts). Let $p=5$ and $n\equiv4\pmod 5$, or $p=7$ and $n\equiv5\pmod 7$, with $n\ge0$. An explicit algorithm defines a permutation $f$ of $Y(n)$ with $R(f\lambda)\equiv R(\lambda)+1\pmod p$, $f^{\,p}=\mathrm{id}$ and $JfJ=f^{-1}$. Every orbit has length exactly $p$. The construction does not assume that the rank classes have equal size.</p>
-<p>Unrefereed preprint. The three laws are proved in Lean 4 for every size.</p>
+<p>Both are unrefereed preprints. The three laws are proved in Lean 4 for every size for the construction by Watts.</p>
 <h2>References and resources</h2>
 <p><a href="https://realopacblog.wordpress.com/2019/09/02/rankcrank/">D. Stanton, The rank and cranks, Open Problems in Algebraic Combinatorics (blog), 2 September 2019. https://realopacblog.wordpress.com/2019/09/02/rankcrank/</a></p>
 <p><a href="https://hexagonmath.org/2612.06793v1">S. Watts, OPAC-001 and Ramanujan’s partition congruences: explicit bijections, optimal rank and crank cycles, and formal verification, Hexagon preprint hexagon:2612.06793v1 (2026). https://hexagonmath.org/2612.06793v1</a></p>
+<p><a href="https://arxiv.org/abs/2612.39290">M. Li, H. Lin and W. J. T. Zang, Explicit bijections of Ramanujan congruences based on rank and crank, preprint (2026). arXiv:2612.39290.</a></p>
 <p><a href="https://hexagonmath.org/2612.06793v1">OPAC-001 and Ramanujan’s partition congruences</a> · Simon Watts · Hexagon preprint hexagon:2612.06793 · 87 pages</p>
 <p><a href="https://github.com/SimonRJ/opac-001/tree/main/solution">Paper source and complete verification</a></p>
+<p><a href="https://arxiv.org/abs/2612.39290">Independent solution by Li, Lin and Zang (arXiv, same day)</a></p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/opac-001-problem.mp4">Problem video</a></p>
 <p><a href="/problems/videos/opac-001-solution.mp4">Solution video</a></p>

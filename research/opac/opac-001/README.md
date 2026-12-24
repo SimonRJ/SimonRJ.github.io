@@ -6,7 +6,7 @@ OPAC · Partitions & q-series
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 23 December 2026) |
+| Mathematical status | Solved (reviewed 24 December 2026) |
 | Year posed (earliest) | 1944 antecedent; explicit by 2002; 5/7-cycle 2019 |
 | Year solved/disproved | 2026-12 GitHub (preprint) |
 | Lean 4 in this project | Proof published with replay log |
@@ -18,9 +18,9 @@ OPAC · Partitions & q-series
 
 ## Status
 
-Simon Watts’s December 2026 preprint constructs an explicit permutation for every size in both progressions. It raises the rank by one modulo 5 or 7 and every orbit has length 5 or 7. Lean 4 checks these laws for all sizes. The preprint has not been refereed. A single geometric move for every diagram remains open.
+Simon Watts’s December 2026 preprint constructs an explicit permutation for every size in both progressions. It raises the rank by one modulo 5 or 7 and every orbit has length 5 or 7. Lean 4 checks these laws for all sizes. Mohan Li, Hongshu Lin and Wenston Zang solved the problem independently in an arXiv preprint dated the same day. Neither preprint has been refereed. A single geometric move for every diagram remains open.
 
-Sources: [hexagonmath.org](https://hexagonmath.org/2612.06793v1) · [github.com/SimonRJ/opac-001](https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf) · [github.com/SimonRJ/opac-001](https://github.com/SimonRJ/opac-001/tree/main/solution) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/02/rankcrank/) · [arXiv 2209.12239](https://arxiv.org/abs/2209.12239)
+Sources: [hexagonmath.org](https://hexagonmath.org/2612.06793v1) · [arXiv 2612.39290](https://arxiv.org/abs/2612.39290) · [github.com/SimonRJ/opac-001](https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf) · [github.com/SimonRJ/opac-001](https://github.com/SimonRJ/opac-001/tree/main/solution) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/02/rankcrank/) · [arXiv 2209.12239](https://arxiv.org/abs/2209.12239)
 
 ## Work in this folder
 

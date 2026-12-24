@@ -22,7 +22,7 @@ The register holds 82 of the site’s 88 problems, in 82 listings. The other six
 | [OPAC-008](opac/opac-008/) | Filtering the cohomology of the Grassmannian | Geometry & algebra | Solved | Planned |  |
 | [OPAC-009](opac/opac-009/) | The Schur cone: are nested collections extreme? | Symmetric functions | Solved | Published Lean formalisation | Project files |
 | [OPAC-010](opac/opac-010/) | The three-row Schur cone | Symmetric functions | Open | Planned |  |
-| [OPAC-011](opac/opac-011/) | Counting matrices over F_q with forced zeros | Matrices & orders | Open | Planned |  |
+| [OPAC-011](opac/opac-011/) | Counting matrices over Fq with forced zeros | Matrices & orders | Open | Planned |  |
 | [OPAC-012](opac/opac-012/) | An alternating sum of q-factorials | Partitions & q-series | Solved | External Lean formalisation |  |
 | [OPAC-013](opac/opac-013/) | A cyclic Robinson–Schensted identity | Permutations & tableaux | Open | Planned |  |
 | [OPAC-014](opac/opac-014/) | A bijection for cyclic descents | Permutations & tableaux | Open | Planned |  |
