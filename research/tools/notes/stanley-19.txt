@@ -1,0 +1,627 @@
+@s d_f(x) | The immanant: the sum over all rearrangements of weight times product of entries.
+@s d_f | The immanant with the weights $f$.
+@s \varphi^\lambda_q | The version of $\varphi^\lambda$ with the variable $q$, defined on the Hecke algebra.
+@s \varphi^\lambda | The monomial character of $\lambda$: a weight for each rearrangement, fixed by averages over blocks.
+@s S_\mu | The rearrangements that stay inside the blocks of sizes $\mu_1,\mu_2,\dots$
+@s S_n | All $n!$ rearrangements of $1,\dots,n$.
+@s P_{v,w} | The Kazhdan–Lusztig polynomial of the pair $v\le w$. Its coefficients are never negative.
+@s C_w | The Kazhdan–Lusztig element: all $v\le w$ together, each with the weight $P_{v,w}$.
+@s \mathrm{Imm}_w | A special sum of products that is never negative on a totally non-negative table.
+@s c_{\lambda,w} | The number that should not be negative: add $\varphi^\lambda(v)$ over all $v\le w$, weighted with $P_{v,w}(1)$.
+@s J_\mu | The table with blocks of ones of sizes $\mu_1,\mu_2,\dots$ on the diagonal and zeros elsewhere.
+@s T_{ab} | How many entries lead from place block $a$ to value block $b$.
+@s T_v | The basis element of the Hecke algebra that belongs to $v$.
+@s r_v(i,j) | How many of the first $i$ entries of $v$ are at least $j$.
+@s K_{a,\mu} | The Kostka number: how many fillings of the shape $a$ use $\mu_1$ ones, $\mu_2$ twos and so on, with rows not falling and columns rising.
+@s N_a | The normalized immanant of $a$: the immanant of $\chi^a$ divided by $f^a$.
+@s f^a | The value of the character $\chi^a$ at the identity.
+@s \chi^a | The irreducible character of the shape $a$.
+@s \mu! | The product $\mu_1!\,\mu_2!\cdots$.
+@s \ell(w) | The number of pairs that $w$ puts in the wrong order.
+@s m_\lambda | The sum of all different products of powers with the exponents $\lambda_1,\lambda_2,\dots$
+@s h_\mu | The product of the sums of all products of $\mu_1$, of $\mu_2,\dots$ variables, repetition allowed.
+@l \lambda | A partition of $n$.
+@l \mu | Another partition of $n$, or a list of block sizes.
+@l \nu | The second part of a divided partition.
+@l \sigma | A rearrangement.
+@l \varphi | With an exponent, a monomial character.
+@l \chi | With an exponent, an irreducible character.
+@l \alpha | A list of block sizes, a vector of exponents, or a positive number.
+@l \beta | A second list of block sizes, or another vector of exponents.
+@l \tau | A trace: a function that does not notice the order of two factors.
+@l x | The table, or with two indices the entry in this row and column. In Sections 5 and 6 a rearrangement.
+@l n | The size: the number of rows, columns and things.
+@l f | A weight for each rearrangement.
+@l d | With an index, the immanant with these weights.
+@l v | A rearrangement below $w$.
+@l w | The rearrangement for which we calculate.
+@l u | The rearrangement $sw$, one step shorter. With an index, a positive number.
+@l z | A rearrangement in the correction.
+@l s | An exchange of two neighbours. In Section 9, a large number.
+@l e | The identity: nothing is moved. With an index, a sum of products of different variables.
+@l q | The variable of the refined version. For $q=1$ the simple numbers return.
+@l P | With indices, a Kazhdan–Lusztig polynomial.
+@l C | With an index, a Kazhdan–Lusztig element. In Section 12, one of the six products.
+@l J | With an index, a table with blocks of ones.
+@l T | With two indices, an entry of the small table; with one, a basis element of the Hecke algebra.
+@l S | With an index, a group of rearrangements.
+@l K | With indices, a Kostka number.
+@l N | With an index, a normalized immanant. Alone, a size.
+@l r | A count of large entries.
+@l i | A place.
+@l j | A value.
+@l k | A number that counts.
+@l m | The size of the first part. With an index, a monomial symmetric function.
+@l a | A block of places, or a shape. With an index, a coefficient.
+@l b | A block of values, or a second shape.
+@l c | With indices, the number that should not be negative; with one index in Section 9, a coordinate of a direction.
+@l t | With an index, a positive parameter of a factor.
+@l p | With an index, a power sum.
+@l h | With an index, a complete symmetric function.
+@l A | The product for exchanging 1 and 2.
+@l B | The product for exchanging 2 and 3.
+@l D | The product for one of the two three-cycles.
+@l E | The product for the other three-cycle.
+@l per | The permanent: all products added with a plus sign.
+@l det | The determinant: products with plus and minus signs.
+@l ch | Frobenius’ translation from class functions into symmetric functions.
+@l Imm | With an index, a special sum that is never negative on the tables considered.
+@l min | The smaller of the numbers.
+= 1t2yhuwd | block Abstract
+The page in four sentences | The abstract says what was conjectured, how far it is now verified, and by which method. | It is a verification by computer up to size 10, not a proof for all sizes. | size
+= wm1nh12m | Haiman conjectured that monomial immanants of Kazhdan–Lusztig basis el
+The conjecture | Mark Haiman guessed in 1993 that certain numbers, defined with plus and minus signs, are never negative. | It is Stanley’s problem 19. | cones
+= ybbth51i | We explain how the conjecture is verified by computer for n\leq10 .
+Checked up to size 10 | For $n=10$ there are 3,628,800 rearrangements and 42 partitions: more than 150 million numbers. | No exception was found. | size
+= 1orkpb420 | A stability argument and a reduction to extremal pairs make the calcul
+Why it was possible | The direct calculation is far too large. Two ideas make it small: small sizes follow from large ones, and many polynomials are equal. | They are the subject of Sections 4 and 5. | size
+= 1hecvoq1z | We also discuss an order on partitions and related questions beyond cl
+More questions | The method also tells which of two such sums is always larger, and what happens with general weights. | It is the second half of the page. | order
+= rrb8kti | block 1. Introduction
+Sums over rearrangements | We begin with something you know, the determinant, and generalise it. | You need only a square table of numbers. | imm
+= 9frm7q | Take a square table x of numbers.
+A square table | For example 3 rows and 3 columns. | All sums are made from its entries. | imm
+= 1iciuck1n | Choose one entry in each row so that no column is used twice, and mult
+Choose like peaceful rooks | One entry in each row and in each column, as if placing rooks on a chessboard so that none attacks another. Then multiply. | Each choice belongs to one rearrangement. | imm
+= 14kmqe21d | There are n! such products, one for each rearrangement \sigma .
+How many products | For size 3 there are $3\cdot2\cdot1=6$. $\sigma(i)$ is the column that is chosen in row $i$. | You see all six in the picture. | imm
+= qiibyb10 | Give each product a weight f(\sigma) and add up:
+Weights | Each product may be counted with a different factor, also with a negative one. | The choice of weights gives different sums. | imm
+= 2t0uh41e | d_f(x)=\sum_{\sigma\in S_n}f(\sigma)\,x_{1,\sigma(1)}\,x_{2,\sigma(2)}
+The general sum | All weights 1: the permanent. Weights $+1$ and $-1$ according to the sign of $\sigma$: the determinant. Everything else lies between or beyond. | It is the main definition of the page. | imm
+= 1yyclzp1n | We look at weights that depend only on the lengths of the cycles of \s
+Only the cycle type counts | A cycle says how things move around: in $2,1,3$ the first two exchange and the third stays, so the cycle lengths are 2 and 1. All rearrangements of the same type get the same weight. | It reduces the choice from $n!$ to a few numbers. | coef
+= 1199inl1m | Such a function is called a class function, and d_f is called an imman
+The names | “Class function” because the types are classes of the group. “Immanant” is a word made up in imitation of determinant and permanent. | These sums have been studied since 1934. | imm
+= anlcgk2f | A table is totally non-negative if every smaller square determinant th
+A strong condition on the table | Cut out some rows and equally many columns and take the determinant: it must never be negative. This is demanded for all choices. | Such tables occur in physics, statistics and approximation theory. | try-1
+= 1fq1cdq17 | This is much stronger than having no negative entry.
+Much more than positive entries | The table with the rows $1,2$ and $2,1$ has positive entries, but its determinant is $1-4=-3$. | So it is not totally non-negative. | try-1
+= cc8wky1l | Which immanants are non-negative on all totally non-negative tables?
+The question | For the determinant and the permanent it is clear that they are not negative. For which other weights is it so? | It is the question behind the whole page. | cones
+= 9ygz2m13 | John Stembridge found a candidate list in 1992.
+Stembridge’s list | He looked for the simplest weights from which all others can be combined. | The definition follows. | coef
+= tjxkjd32 | To describe it, cut 1,\dots,n into consecutive blocks of sizes \mu_1,\
+Rearrangements inside blocks | For $\mu=(2,1)$: 1 and 2 may be exchanged, 3 stays. | We need this for averages. | coef
+= 1vfonwur | There are \mu!=\mu_1!\,\mu_2!\cdots of them.
+How many there are | For $\mu=(2,1)$: $2!\cdot1!=2$. | It is the number by which we divide for the average. | coef
+= 1i90vyy1k | For a partition \lambda let \varphi^\lambda be the class function with
+Definition 1: the monomial characters | One weight function for each partition $\lambda$. It is fixed by its averages. | It looks indirect, but it determines all values. | coef
+= pm6r632g | \frac1{\mu!}\sum_{\sigma\in S_\mu}\varphi^\lambda(\sigma)=\begin{cases
+The averages | The average over the rearrangements in blocks of type $\mu$ is 1 for $\mu=\lambda$ and 0 for all others. | So $\varphi^\lambda$ reacts to exactly one kind of block. | coef
+= 1sncwmzr | For n=3 the solution is this table.
+The table for n = 3 | For $\lambda=(2,1)$ the values are: 0 for the identity, 2 for an exchange, $-3$ for a three-cycle. | Note the negative number: positivity of the sums is not obvious. | coef
+= 1gjjkvl26 | You can check the averages by hand: there are one identity, three exch
+Check it | Average over blocks $(2,1)$: $\frac{0+2}2=1$. Average over all six: $\frac{0+3\cdot2+2\cdot(-3)}6=0$. | It works. | coef
+= z0f17d27 | The immanant with the weights \varphi^\lambda is non-negative on each 
+Conjecture 2 (Stembridge) | For size 3: $2(A+B+C)-3(D+E)\ge0$, where $A,\dots,E$ are products of entries. Section 12 proves this case by hand. | For general sizes it is open. | cones
+= lexvgsn | block 2. Monomial immanants
+A finer test | The conjecture speaks about infinitely many tables. Haiman replaced it by finitely many numbers. | These can be calculated. | cones
+= 1y8z81w2q | For two rearrangements write v\leq w if one gets from w down to v by e
+An order between rearrangements | From $321$ one gets down to $231$ or $312$, then to $213$ or $132$, then to $123$. | It is the ladder in the activity. | try-2
+= 1fo1jho1m | In 1979 Kazhdan and Lusztig found a polynomial P_{v,w}(q) for each suc
+Kazhdan–Lusztig polynomials | One polynomial in $q$ for each pair. Up to size 3 all of them are 1; at size 4 the first ones with $1+q$ appear. | They contain the deep information. | try-2
+= q65ui917 | (Our page on Problem 15 explains where they come from.)
+Where they come from | They belong to a deformation of the group. | Here we may treat them as given. | table
+= xbjorpv | We need only their values at q=1 for now.
+Put in q = 1 | $1+q$ becomes 2. | It simplifies the first part. | table
+= 1ymayyi15 | Fact 3 (Rhoades and Skandera; quoted without proof).
+A fact that we borrow | It is due to Brendon Rhoades and Mark Skandera. | It connects the numbers with the tables. | cones
+= 1uhgjq72g | There are n! special sums \mathrm{Imm}_w , one for each w , that are n
+Good building blocks | For each rearrangement $w$ there is a sum of products that is never negative on our tables. | They are the “safe” sums. | cones
+= 1bgjr7lh | And for all weights f
+Every sum can be built from them | Whatever weights we choose, we get a combination of these blocks. | The coefficients decide about the sign. | cones
+= 1rfjgos1l | d_f=\sum_{w\in S_n}f(C_w)\,\mathrm{Imm}_w\qquad\text{with}\quad f(C_w)
+The coefficients | The coefficient of block $w$ is the sum of the weights of all $v$ below $w$, each multiplied by a Kazhdan–Lusztig number. If all are $\ge0$, the whole sum is $\ge0$. | So infinitely many tables are replaced by $n!$ numbers. | cones
+= m93kmc14 | So we want the numbers c_{\lambda,w}=\varphi^\lambda(C_w) .
+The numbers in question | One number for each partition $\lambda$ and each rearrangement $w$. | They are calculated in this work. | table
+= j8bphs19 | Haiman’s conjecture says that they are never negative.
+Haiman’s conjecture | None of them is negative. It implies Stembridge’s conjecture. | It is Conjecture 4 for $q=1$. | cones
+= 16kpz5xe | It says even more.
+The full conjecture | There is a refined version. | It contains more information. | size
+= 43g1myt | There is a version with a variable q .
+With a variable | The numbers become polynomials. | For $q=1$ we get the numbers back. | size
+= 1ar086y2i | The group is replaced by the Hecke algebra, a deformation in which eac
+The deformed group | Products of basis elements follow slightly changed rules. | You need no details here. | table
+= 1jg3z9o19 | The characters \varphi^\lambda have versions there too.
+Deformed characters | The weights now depend on $q$. | They are harder to calculate. | table
+= 11nj2ah10 | c_{\lambda,w}(q)=\sum_{v\leq w}P_{v,w}(q)\,\varphi^\lambda_q(T_v).
+The refined numbers | The same sum as before, with $q$ in both factors. | It is the quantity of the main theorem. | table
+= 158isce1c | All coefficients of c_{\lambda,w}(q) are non-negative integers.
+Conjecture 4 (Haiman), part one | All coefficients are $0,1,2,\dots$ | An example follows in Section 6: $1+2q+2q^2+q^3$. | cones
+= fqs4hj2p | Read from left to right they are the same as from right to left, and t
+Part two: a symmetric hill | In $1,2,2,1$ you see it: the same from both sides, rising up to the middle. | It suggests a geometric reason. | cones
+= 1cxnzfh1t | Haiman’s conjecture is true for all n\leq10 , all partitions \lambda a
+Theorem 5: verified up to size 10 | Every single case was calculated. | It is the main result of the paper. | size
+= fcr47uj | block 3. The three cones
+Three kinds of positivity | We compare three conditions for weights and see that they are the same if the conjecture is true. | It shows what the verification is good for. | cones
+= at8ld2a | Let J_\mu be the table with blocks of ones along the diagonal, of size
+Tables with blocks of ones | For $\mu=(2,1)$: the rows $1,1,0$, then $1,1,0$, then $0,0,1$. | They are the simplest test tables. | try-1
+= 1nfixbsn | J_\mu is totally non-negative.
+Lemma 6, part one | These tables belong to the ones we consider. | So they may be used as tests. | try-1
+= ik3fxe1m | For each class function f the immanant is d_f(J_\mu)=\sum_{\sigma\in S
+Part two: a simple formula | The immanant adds up the weights of all rearrangements inside the blocks. | It is the sum in Definition 1. | coef
+= 1sp428p27 | In particular the immanant of \varphi^\lambda is \mu! on J_\lambda (wi
+They detect one λ each | $\varphi^\lambda$ gives a positive number on its own table and 0 on all others. | So these tables work like detectors. | coef
+= wpprz21f | A product is 1 if \sigma stays inside the blocks, and 0 otherwise.
+Why the formula holds | A product with a 0 disappears; a product of ones is 1. | So only rearrangements inside the blocks count. | imm
+= w404j6j | This gives the formula.
+The formula is proved | Each remaining product contributes its weight. | Now the determinants. | imm
+= 17ujkx5n | Now cut out a smaller square.
+Choose rows and columns | We must show that no such determinant is negative. | We compare how many rows and columns come from each block. | try-1
+= tj0cks38 | If from some block it takes more rows than columns, then these rows ha
+Too many rows from one block | For example two rows from a block but only one column: the two rows are equal or multiples. | The determinant is 0. | try-1
+= gb7p83n | The same holds with columns.
+Too many columns | The same argument with columns. | Again 0. | try-1
+= 1xhve212s | Otherwise the square again consists of blocks of ones, and its determi
+Equal numbers | The cut-out table has square blocks of ones. | Its determinant is a product. | try-1
+= 1o3vmjm18 | Each of these is 1 (for a single entry) or 0 (for equal rows).
+0 or 1 | A block of size 1 has determinant 1. A larger block of ones has equal rows and determinant 0. | Never negative. The lemma is proved. | try-1
+= 2d1kne16 | Now compare three conditions on a class function f .
+Three conditions | We put them in order from the strongest to the weakest. | The picture shows them as nested sets. | cones
+= t8oyyjs | (A) All numbers f(C_w) are non-negative.
+Condition A | It can be checked with a finite calculation. | It is the inner set. | cones
+= j6bd9919 | (B) d_f is non-negative on all totally non-negative tables.
+Condition B | It is what one really wants to know. | It speaks about infinitely many tables. | cones
+= 1w6q91li | (C) d_f(J_\mu)\geq0 for all \mu .
+Condition C | It needs only a few tests: one for each partition. | It is the outer set. | cones
+= 1mw827ml | (A) implies (B), and (B) implies (C).
+Theorem 7: A implies B implies C | So B lies between two sets that can be calculated. | If A and C are equal, B is known. | cones
+= 1jd23b029 | The functions with (C) are exactly the combinations of the \varphi^\la
+The outer set is easy | Its corners are the monomial characters. | That is why these are the right candidates. | cones
+= fodn7c1j | So if all c_{\lambda,w}\geq0 for some n , then (A), (B) and (C) are th
+If Haiman is right | Then all three conditions are the same. | So one gets a complete answer for this size. | cones
+= 1splwdvg | (A) implies (B) by Fact 3.
+First step | The building blocks are not negative, and the coefficients are not negative. | So the sum is not negative. | cones
+= 14zlejn15 | (B) implies (C) since the J_\mu are totally non-negative.
+Second step | Whoever is good on all tables is good on special ones. | Nothing to calculate. | cones
+= 1mhhtnd35 | Write f=\sum_\lambda a_\lambda\varphi^\lambda , which is possible sinc
+Write f with the characters | There are as many characters as types of cycles, and they are independent. | So each $f$ has unique coordinates $a_\lambda$. | coef
+= 150nv9zi | By Lemma 6 d_f(J_\mu)=\mu!\,a_\mu .
+Read off the coordinates | The test table $J_\mu$ gives a multiple of $a_\mu$. | It is the detector of Lemma 6. | coef
+= 74v7t8l | So (C) says that all a_\mu\geq0 .
+Condition C in coordinates | All coordinates are at least 0. | The second claim is proved. | cones
+= 1wf41b724 | If all c_{\lambda,w}\geq0 , then such an f satisfies f(C_w)=\sum_\lamb
+Back to A | A sum of products of non-negative numbers is non-negative. | The theorem is proved. | cones
+= jkseki10 | For n\leq10 Stembridge’s conjecture is true.
+Corollary 8: what we gain | The verification settles Stembridge’s conjecture for these sizes. | The two conjectures are different, but the first implies the second. | cones
+= 2h57pf2s | And an immanant is non-negative on all totally non-negative tables of 
+A finite test | To decide about infinitely many tables it is enough to calculate on a few tables with zeros and ones: for size 10 there are 42. | It is a very useful result. | cones
+= m6x1kxf | block 4. Stability
+Small sizes come for free | If the largest size is checked, all smaller ones are too. | It saves work and gives a test. | size
+= 1t2x77xj | Lemma 9 (proof sketched).
+A lemma with a sketched proof | It says what happens if a rearrangement splits into two independent ones. | Only the main steps are given. | try-0
+= 7sk4681l | Suppose w rearranges 1,\dots,m among themselves by w_1 and the rest by
+Two independent parts | For example $2,1,5,4,3$: the first two among themselves, the last three among themselves. | We compare the numbers. | try-0
+= y3hr40p | Then c_{\lambda,w}=\sum c_{\mu,w_1}\,c_{\nu,w_2} .
+A product rule | The numbers of the whole are sums of products of the numbers of the parts. | So one can calculate them from smaller sizes. | table
+= 1uo54au22 | The sum is over all ways to divide the parts of \lambda into two parti
+Which products | For $\lambda=(2,2,1)$ and $m=2$: only $\mu=(2)$ with $\nu=(2,1)$. | One divides the parts into two groups. | table
+= gd1b9md | Sketch of proof.
+The two ingredients | Polynomials and characters. | Both behave well. | table
+= fp5yd928 | Everything below w is again a pair v_1,v_2 , and P_{v,w} is the produc
+The polynomials multiply | What lies below $w$ also splits. | It is borrowed. | table
+= 1orl7uek | This is a known property.
+It is well known | It goes back to the original definition. | It is quoted. | table
+= 1b9pega4m | For the characters one checks the averages of Definition 1: on a block
+The characters fit | Two weight functions with the same averages are equal. | So the lemma follows. | coef
+= 1hpgbxu17 | Add k fixed points to w and k parts equal to 1 to \lambda .
+Corollary 10: add fixed points | Example: from $w=321$ to $w=32145$ and from $\lambda=(3)$ to $\lambda=(3,1,1)$. | One goes from size 3 to size 5. | try-0
+= 1lm952mo | Then c_{\lambda,w} stays the same.
+Nothing changes | The number is the same. | So it occurs again at every larger size. | size
+= 1tsu03t1n | So if the conjecture holds for size N , then it holds for all smaller 
+So one size is enough | A counterexample at size 7 would also be one at size 10. | Checking size 10 checks everything below. | size
+= 1g8honev | The second part is the identity e of S_k .
+The added part | It does nothing: every point stays. | We calculate its numbers. | try-0
+= 1vxs8kn17 | Nothing is below it except itself, so c_{\nu,e}=\varphi^\nu(e) .
+Only one term | The identity is the smallest element of the order. | The number is just a value of the character. | coef
+= kw7e3i1j | By Definition 1 with \mu=(1,\dots,1) this is 1 if \nu=(1,\dots,1) and 
+1 or 0 | The average over the identity alone is its value. | It is 1 only for $\nu=(1,\dots,1)$. | coef
+= 18qjvw910 | So in the sum of Lemma 9 only one term remains.
+One way remains | All other divisions of $\lambda$ give 0. | The sum has one term. | coef
+= 1b6me80i | It is c_{\lambda,w} itself.
+The result | It is the claim. | The corollary is proved. | size
+= spdxihv | block 5. Reduction of the computation
+From trillions to a billion | For size 10 there are far too many pairs $v\le w$ to store each of them. We put equal cases together. | It is the most ingenious part of the program. | size
+= ca8xtuo | The polynomials repeat a lot.
+Many equal polynomials | Neighbouring rearrangements often have the same polynomial. | There is a rule for it. | table
+= 13j3fcg12 | Suppose w goes down between the places i and i+1 .
+Going down | $w=3,1,2$ goes down between the first and second place. | At such places we may exchange. | table
+= hyi4dk1r | Then P_{v,w} does not change if one exchanges the entries of v at thes
+Exchange in v | The polynomial stays the same. | So $v$ and the changed $v$ belong together. | table
+= 1ogv8542a | The same holds with values: if in w the value k+1 stands before k , on
+The same for values | For $w=3,1,2$: the value 3 stands before 2, so 2 and 3 may be exchanged in $v$. | We have two kinds of moves. | table
+= ol3lsl15 | This is a basic rule, proved by Kazhdan and Lusztig.
+A basic rule | It is in the first paper of 1979. | It is quoted here. | table
+= 1vyxc2q1t | So for given w cut the places into blocks, such that w goes down insid
+Blocks of places | For $w=4,2,5,3,1$ the place blocks are $\{1,2\}$ and $\{3,4,5\}$. | Inside a block everything may be rearranged. | table
+= 1ffa1zvy | Cut the values into blocks in the same way.
+Blocks of values | The same with rows and columns exchanged. | Now the $v$’s fall into groups. | table
+= 1o50dx31s | All v that differ only by rearranging inside blocks have the same poly
+One polynomial for all | All members of a group share it. | We need to store it only once. | table
+= jsmsjuh | We call them a family.
+Families | It is the name for such a group. | The program calculates with families. | table
+= 1y1iyif1f | It is enough to store one member, the one with the most disorder.
+One representative | The member that is most mixed up. | It stands for all others. | table
+= 1kgyhh4o | What characterizes a family?
+A short description | We look for a label for each family. | It should be easy to calculate. | table
+= 132ufdv2n | Count for each block a of places and each block b of values how many e
+Count from block to block | How many entries go from the first place block into the first value block, and so on? | The answer is a small table. | table
+= tw1z4611 | This gives a small table T_{ab} of whole numbers.
+A small table | For example two rows and two columns of numbers. | It is the label of the family. | table
+= 1cyjfx422 | The row sums are the sizes of the place blocks and the column sums tho
+Its sums are known | Each place is used once and each value once. | So there are only few possible tables. | table
+= 13klo7t1s | Two rearrangements are in the same family exactly if they have the sam
+Theorem 11: tables and families | Each family has its own table. | So one can work with tables instead of rearrangements. | table
+= 1htu3n51t | Every table of non-negative integers with the right row and column sum
+Every table occurs | Any whole numbers $\ge0$ with the right sums will do. | So all families can be listed easily. | table
+= 1rbo43w1t | Let the place blocks have the sizes \alpha_a and the value blocks the 
+Names for the sizes | $\alpha$ for places, $\beta$ for values. | They appear in the formula. | table
+= ou30ar15 | Then the family with table T has this many members:
+How large is a family? | It follows from the table. | The formula is given next. | table
+= 1edfxywy | \frac{\prod_a\alpha_a!\;\prod_b\beta_b!}{\prod_{a,b}T_{ab}!}.
+The formula | Example: place blocks $2,1$, value blocks $2,1$, table with the rows $1,1$ and $1,0$. Then $\frac{2!\,1!\,2!\,1!}{1}=4$ members. | So one can add over a family without listing it. | table
+= hyr7dy10 | Moves inside blocks do not change the table.
+One direction | Moves inside blocks do not change the counts. | So a family has only one table. | table
+= ep7yff1y | Now build a member: for each a decide which of the \alpha_a places go 
+Build a member | First decide which places go to which value block. | We count the possibilities. | table
+= 1appr815 | There are \prod_a\alpha_a!/\prod_{a,b}T_{ab}! possibilities.
+First choice | It is the usual number of ways of dividing into groups. | For each place block separately. | table
+= 1g98de029 | For each b decide which of its values go to which place block: \prod_b
+Second choice | The same for the values. | For each value block separately. | table
+= kvbky01o | Finally match the T_{ab} places with the T_{ab} values: \prod T_{ab}! 
+Third choice | In each group any matching is allowed. | $T!$ ways for each entry of the table. | table
+= squ83om | The product is the formula.
+Multiply | One factor $\prod T_{ab}!$ cancels. | It is the formula. | table
+= jnzfy11s | And any two such choices differ by moves inside place blocks and value
+They form one family | Any two members can be transformed into each other by the allowed moves. | The theorem is proved. | table
+= sfofemm | Which families lie below w ?
+Which families are needed? | Only those below $w$. | We need a quick test. | try-2
+= 1w7igqa2p | The order v\leq w can be tested by counting: for all i,j let r_v(i,j) 
+Compare by counting | For $v=2,3,1$: among the first two entries there are 2 that are at least 2. | These counts measure the disorder. | try-2
+= 1k4bnj811 | Then v\leq w exactly if r_v(i,j)\leq r_w(i,j) for all i,j .
+The test | $v$ lies below $w$ if none of its counts is larger. | For size 10 these are up to 100 comparisons. | try-2
+= qmcxknk | This is a classical fact.
+A borrowed criterion | It is found in every textbook on the subject. | It is quoted. | try-2
+= lcmle51m | Let x and w both be the members with the most disorder in their famili
+Lemma 12: two representatives | We compare only the most mixed-up members. | It makes the test shorter. | table
+= z2mqvz1y | Then x\leq w exactly if the inequality r_x(i,j)\leq r_w(i,j) holds at 
+Only the corners | It is enough to compare where blocks end. | Instead of 100 numbers perhaps 9. | table
+= 1x07hjl1b | There the numbers are sums of entries of the small tables.
+From the small tables | At the corners the counts are sums of entries $T_{ab}$. | So the rearrangements are not needed at all. | table
+= 1xypz1n1s | In a member with the most disorder the entries go down inside each pla
+Order inside a block | Most mixed up means: from large to small. | We calculate the counts in between. | table
+= ev3pe41f | Let the block have the places i_0+1,\dots,i_1 and let i be one of them
+Look at one block | It begins after place $i_0$ and ends at $i_1$. | We go through it. | table
+= wog1o1y | The entries \geq j in this block come first.
+Large entries first | So the count grows by 1 at each place, until all large ones have been seen. | It gives a simple formula. | table
+= 1itp4vhp | r(i,j)=\min\bigl(r(i_0,j)+(i-i_0),\;r(i_1,j)\bigr).
+The formula inside a block | The count grows with slope 1 and then stays constant. | It depends only on the two corners. | table
+= gyzmel24 | Similarly, a member with the most disorder uses in each value block th
+The same for values | In each block of values the largest are used first. | We get a second formula. | table
+= jildle2g | So for a block with the values j_0,\dots,j_1 we get at the end of a pl
+The formula for values | It again depends only on the corners. | Together both formulas give all counts. | table
+= 36kyy318 | Both formulas grow if the numbers at the corners grow.
+Larger corners, larger counts | Both formulas are built from sums and minima. | So inequalities are inherited. | table
+= e8vo8h1a | So the inequalities at the corners imply all the others.
+The conclusion | If the corners are in order, everything is. | The lemma is proved. | table
+= yspsz6y | For n=10 exactly 1,252,173,030 pairs remain.
+What remains | About 1.25 billion pairs instead of trillions. | One polynomial must be stored for each. | size
+= 12a5z3f11 | This fits into the memory of a large computer.
+It fits | A few bytes per pair give a few gigabytes up to some tens. | A large computer, but no supercomputer. | size
+= cg1lqz3p | Our own program counted the pairs for smaller sizes: for n=4 there are
+Our check | A small program of our own, for sizes 4 to 6. | The saving grows with the size: from 7 times to 33 times. | size
+= 2a0u2zf | block 6. An example
+One number from start to end | We calculate for $w=3412$, the first interesting case. | You can follow each step. | table
+= 1elh64sj | Step 1: the polynomials.
+Three steps | Polynomials, characters, sum. | We begin with the polynomials. | table
+= 1v22ubc18 | One calculates them from shorter to longer elements.
+From short to long | Each one is calculated from earlier ones. | It is like Pascal’s triangle. | try-2
+= 1o8fawc1o | Pick an exchange s of two neighbouring values that shortens w , and le
+One step back | An exchange that makes $w$ less mixed up. | For the shorter element everything is known. | try-2
+= 1g9gao81j | P_{x,w}=P_{sx,u}+q\,P_{x,u}-(\text{a correction from elements }z\lt u\
+The recursion | Two old polynomials are added, one of them multiplied by $q$, and a correction is subtracted. | It is the rule of Kazhdan and Lusztig. | table
+= 1adt078j | For w=3412 we have u=2413 .
+In the example | $w=3412$; exchange the values 2 and 3 and get $u=2413$. | For $u$ all polynomials are 1. | table
+= 5em4awy | The families of u show which x lie below it.
+What lies below u | We must know for which $x$ the terms are not 0. | Two cases occur. | table
+= 1ef8m3jx | For x=1324 both P_{sx,u} and P_{x,u} are 1, so P_{x,w}=1+q .
+The first case | Both terms are present: $1+q$. | It is the first polynomial that is not 1. | table
+= 16ne4ee25 | For x=1432 , 3214 and 3412 the element x does not lie below u , so onl
+The other cases | Only one term is present: 1. | All polynomials for $w$ are known. | table
+= 17w215ei | Step 2: the characters.
+The second step | We need the values of the characters. | They depend only on the cycle type. | coef
+= kp114xv | Add up \varphi^\lambda over each family.
+Add over a family | All members have the same polynomial. | So one adds first and multiplies afterwards. | table
+= 16v5wmjz | Step 3: add up with the numbers P(1) as weights.
+The third step | Multiply each sum by 1 or 2 and add. | It gives one number for each $\lambda$. | table
+= rurci7g | The result is (8,4,4,0,0) .
+The result | Five partitions of 4, five numbers. | They are listed from $(4)$ to $(1,1,1,1)$. | table
+= 4mogvt1d | All are non-negative, although single entries are negative.
+No negative result | The negative terms are balanced. | It is what the conjecture says. | table
+= 1oqvbo028 | For (2,1,1) we get 2\cdot2-2-2=0 : without the factor 2 from the polyn
+A close call | $2\cdot2-2-2=0$. Without the factor 2 it would be $2-2-2=-2$. | So the Kazhdan–Lusztig polynomials are really needed. | table
+= 108i5y2e | With the variable q one needs the traces \varphi^\lambda_q(T_v) , whic
+With q it is harder | In the deformed version two rearrangements of the same cycle type can have different values. | One needs new rules. | table
+= ux9d7cz | Here one uses a method of Geck and Pfeiffer.
+A known method | It was developed for calculating character tables by computer. | It uses the next property. | table
+= 1fhufq2p | A trace satisfies \tau(ab)=\tau(ba) .
+Exchange two factors | As with the trace of matrices: $AB$ and $BA$ have the same trace. | From this rule everything follows. | table
+= x5k4g911 | From this one gets two rules for an exchange s :
+Two rules | One leaves the length, one makes it shorter. | With them one reaches the simplest elements. | try-0
+= 1quq6ci14 | If svs has the same length as v , then \tau(T_v)=\tau(T_{svs}) .
+First rule | The value stays the same. | One may walk between elements of equal length. | try-0
+= 16a7sav16 | If svs is shorter by 2, then \tau(T_v)=(q-1)\,\tau(T_{sv})+q\,\tau(T_{
+Second rule | The value is expressed by two shorter elements. | For $q=1$ the first term vanishes. | try-0
+= 19fv4oi16 | For the shortest elements there is a known formula.
+At the end | For the shortest elements of each type the values are known. | The calculation stops there. | coef
+= 11vyurb1x | For n=3 one gets, for example, \varphi^{(3)}_q(T_{321})=q^3-1 and \var
+The example of size 3 | At $q=1$: $q^3-1=0$ and $1+q+q^2=3$, as in the table of Section 1. | A good check. | coef
+= 1viowpbk | Adding up for w=321 gives
+Take w = 321 | All six rearrangements lie below it, and all polynomials are 1. | We add the values; only three of them are not 0. | coef
+= 10izfqtm | c_{(3),321}(q)=2(1+q+q^2)+(q^3-1)=1+2q+2q^2+q^3.
+The refined number | $1+2q+2q^2+q^3$: whole numbers, symmetric, one hill. For $q=1$ it is 6. | It confirms Conjecture 4 in a small case. | coef
+= ogg50j11 | Our program used these rules for sizes up to 6.
+Our check with q | Up to size 6 our own program found the same properties. | It is independent of the author’s program. | size
+= 14vkib22p | As a test we also built the matrices of the Hecke algebra directly for
+A second way | We calculated the traces directly from matrices. | Both ways agree. | table
+= cx64h4i | block 7. Verification
+Can one trust the computer? | A proof by computer is only as good as its tests. The author describes them carefully. | It is worth learning how this is done. | size
+= 10mifa121 | The big run for the numbers took 279 seconds, the one for the polynomi
+The time | The main work took less than two hours. | Good ideas matter more than fast machines. | size
+= q4kf41p | No coefficient is negative, each polynomial is symmetric and has one h
+The answer | All three parts of the conjecture hold for size 10. | Theorem 5 is established. | size
+= 1fdjjm0v | The largest coefficient is 35,419,702.
+Large numbers | Some coefficients have eight digits, and still none is negative. | It is not a matter of chance. | size
+= 1pc9ichv | The author reports 13 kinds of checks.
+Many tests | A mistake would have to escape all of them. | Four kinds are described. | size
+= y6myw3j | The most important are:
+Which tests | Another program, known special cases, symmetries, and another way of counting. | We look at them one by one. | size
+= 10mnmpp23 | All 1,252,173,030 stored polynomials were compared with Coxeter3, writ
+Another program | It was written by a different person many years earlier. | A common mistake is very unlikely. | size
+= wguzv2k | There was no difference.
+They agree | More than a billion comparisons. | It is the strongest test. | size
+= lqjbkz15 | For blocks of sizes \alpha let w reverse each block.
+Special cases | If each block is simply reversed, the answer is known. | It follows from Definition 1. | coef
+= 18jc4bh1o | Then c_{\lambda,w} must be \alpha! if \lambda has the parts \alpha , a
+The known answer | All polynomials are 1, and the sum is the sum over the blocks. | The program must reproduce it. | coef
+= t220pz2k | Symmetries that the method does not know: reading w backwards, or taki
+Hidden symmetries | The program does not know that the results must be symmetric. | If they are, this speaks for it. | table
+= 174a01si | Colourings of graphs.
+A quite different meaning | In some cases the numbers count colourings. | It connects this problem with Problem 21. | size
+= 1hz3fgl26 | For 16,796 special elements w the polynomials also count proper colour
+16,796 cases | It is a Catalan number: the number of rearrangements of 10 things of a certain simple kind. | For these a second calculation is possible. | size
+= 1a5qla61s | They were computed again in this way, without any Kazhdan–Lusztig poly
+Calculated in another way | No step is shared with the main program. | So it is a real check. | size
+= pfjzbyh | Room for the numbers.
+Overflow | If a number becomes too large, the computer silently gives a wrong result. | This must be excluded. | size
+= 1ybqhp2f | One proves beforehand that no intermediate result exceeds 2^{63} , the
+A bound | $2^{63}$ is about $9\cdot10^{18}$. | All numbers stay far enough below. | size
+= 1uszrej3x | The weakest point, says the author openly, is the last step for the po
+An honest remark | One part of the calculation has been tested less than the others. | Good work names its weak points. | size
+= 30l6xnq | block 8. Dominance and averages
+Which immanant is larger? | Now that the test is finite, one can also compare two sums. | It leads to a new order between shapes. | order
+= 1olw9xa1h | For each partition a of n there is an irreducible character \chi^a .
+Irreducible characters | They are the basic building blocks of representation theory. | Determinant and permanent belong to them. | order
+= fi5ddf19 | It is \sum_\mu K_{a,\mu}\,\varphi^\mu with the Kostka numbers K_{a,\mu
+Expressed by our characters | The coefficients are Kostka numbers, which count fillings. | So they are never negative. | order
+= 7wliqi13 | Divide by the value at the identity, f^a=K_{a,(1,\dots,1)} .
+Make them comparable | Divide so that the value at the identity is 1. | Otherwise the comparison would be unfair. | order
+= iamp73y | The result is the normalized immanant N_a .
+The normalized immanant | On the table with ones on the diagonal and zeros elsewhere all of them are 1. | We compare them on other tables. | order
+= 1lhttbv19 | For a=(n) it is the permanent, for a=(1,\dots,1) the determinant.
+The two extremes | One row gives the permanent, one column the determinant. | All others lie between them. | order
+= 1nqoyqw2d | Then N_a\geq N_b on all totally non-negative tables exactly if K_{a,\m
+Theorem 13: a finite comparison | One must compare only a few fractions, one for each $\mu$. | So the order can be calculated. | order
+= 1pyhuv51w | N_a-N_b is the immanant of the class function \sum_\mu\bigl(K_{a,\mu}/
+The difference | It is again an immanant, with known coordinates. | We can apply the finite test. | order
+= 1plhi7224 | By Corollary 8 it is non-negative on all these tables exactly if it is
+The finite test | It is enough to check the tables with blocks. | It holds up to size 10. | cones
+= mu2a11f | By Lemma 6 its value there is \mu! times the number in the bracket.
+The value | The sign is the sign of the bracket. | The theorem is proved. | order
+= 1jdwxif | We have f^a=3 and f^b=2 .
+An example with two shapes | $a=(3,1)$ and $b=(2,2)$. | We compare their lists. | order
+= cize1m24 | For \mu=(4),(3,1),(2,2),(2,1,1),(1^4) the fractions are 0,\frac13,\fra
+Two lists of fractions | Each entry is a Kostka number divided by 3 or by 2. | We compare them place by place. | order
+= h3kpc814 | At (3,1) the first list is larger, at (2,2) the second one.
+Neither is larger | $\frac13>0$, but $\frac13<\frac12$. | So the two shapes cannot be compared. | order
+= 1fldqv6h | This order is subtle.
+More complicated than expected | One might expect the usual order of partitions. | The next lines show the differences. | order
+= zlst9n1y | We recomputed it with Kostka numbers up to n=10 and found the same res
+Our check | Kostka numbers are easy to calculate. | Our results agree with the paper. | order
+= 1w9r64by | For n\leq3 it is the usual dominance order.
+Small sizes | Nothing new happens. | The difference begins at 4. | order
+= 1li0u5h1d | For n\leq5 any two partitions have a best common lower bound.
+Up to size 5 | For any two shapes there is one best shape below both. | It is a good property of an order. | order
+= 1d4bn3p21 | For n=6 this fails: (4,2) and (3,3) have the two different maximal com
+At size 6 it fails | Two shapes compete, and none is better. | So the order has no simple structure. | order
+= s9y9811p | For n=10 there are 723 comparable pairs, against 776 in the dominance 
+Fewer comparisons | 723 instead of 776. | So the new order is a little weaker. | order
+= 1vpparl | One can also compare sums.
+Sums of several | One can ask for more than comparing two. | A new phenomenon appears. | order
+= y01dx61k | The permanent is the largest of the N_a , but can it beat several at o
+One against several | The permanent is larger than each single one. | Is it larger than a sum? | order
+= 16tekj61k | On the unit table all are 1, so one has to measure from the determinan
+Where to measure from | On the unit table every one is 1. So one adds determinants to balance. | Then both sides start equal. | order
+= 1demxq3v | \mathrm{per}+2\det\;\geq\;N_{(3,1,1,1)}+N_{(2,2,2)}+N_{(2,1,1,1,1)}.
+An inequality for size 6 | Both sides have the value 3 on the unit table. | It is true, but it cannot be explained simply. | order
+= 133v7ju1v | This inequality cannot be obtained by adding inequalities between two 
+Not a sum of simple ones | One would like to match each term on the left with one on the right. | It is impossible, as the next lines show. | order
+= 20wwrg2p | For at the unit table both sides are equal, so each such inequality in
+Balance at the unit table | In each simple inequality both sides would have the same factor. | Now look at the determinants. | order
+= cqn53916 | The term 2\det would have to come from some \det\geq N_b .
+The determinant on the larger side | It would have to beat one of the others. | Is that possible? | order
+= o72h4k1j | But that is false on J_b , where the determinant is 0 and N_b is posit
+No | On a table with a block of ones the determinant is 0, but the other sum is positive. | So the inequality is really new. | order
+= 12i5f5bq | block 9. Beyond class functions
+All weights | Until now the weights depended only on the type of the cycles. We drop this. | The picture becomes richer. | newton
+= 5lcurqj | Now allow all weights f .
+Any weight | Each rearrangement gets its own number. | There are $n!$ free choices. | newton
+= 16ihakn17 | Each sum d_f is still a combination \sum a_w\mathrm{Imm}_w .
+Building blocks again | Every such sum has unique coefficients $a_w$. | We ask about their signs. | cones
+= h8b5fr1j | If all a_w\geq0 , it is non-negative on all totally non-negative table
+One direction is clear | Safe blocks with positive factors. | The sum is safe. | cones
+= 1ck18klj | Is this also necessary?
+The other direction | Must every coefficient be at least 0? | It would be a simple criterion. | cones
+= 13de49ld | No. For n=4 the sum
+No | A coefficient may be negative if others balance it. | Here is an example of size 4. | newton
+= c1uz9z1h | \tfrac12\,\mathrm{Imm}_{1432}+\tfrac12\,\mathrm{Imm}_{3214}-\mathrm{Im
+The example | The block of $3412$ occurs with the factor $-1$. | It is balanced by two others. | newton
+= ufp7ozs | is non-negative on all such tables.
+Never negative all the same | On our tables twice the last block is at most the sum of the two others. | So negative coefficients are possible. | newton
+= 1b7in5831 | So call w isolated if the coefficient a_w has to be non-negative in ev
+Isolated elements | For these the coefficient can never be negative. | Which ones are they? | newton
+= ysca583t | Almost all totally non-negative tables can be made by multiplying simp
+A recipe for the tables | Multiply simple tables, each with one parameter $t_k>0$. | Every other table is a limit of such products. | try-1
+= 1tpv87c1x | (One also needs a diagonal table, but this only multiplies all sums by
+The diagonal | It multiplies everything by the same factor. | So it can be left out. | try-1
+= wxsvzr1w | So each \mathrm{Imm}_w becomes a polynomial in the t_k , with non-nega
+Tables become parameters | Each block is a polynomial in the parameters, without minus signs. | So the question becomes one about polynomials. | newton
+= 1yo0use1v | Collect all exponent vectors (\alpha_1,\alpha_2,\dots) that appear in 
+Exponents become points | $t_1t_3^2$ becomes the point $(1,0,2,\dots)$. | We get finitely many points in space. | newton
+= 7xfu6u17 | Their convex hull is a polytope, the Newton polytope.
+A polytope | Stretch a rubber skin around the points. | Its corners will be decisive. | newton
+= 1quz0p4m | Theorem 15 (proof sketched).
+A theorem with a sketched proof | It gives a geometric test. | One direction is easy. | newton
+= vk34np2y | w is isolated exactly if the Newton polytope has a corner \alpha whose
+The test | $w$ is isolated if some corner belongs to $w$ alone. | You can turn the direction in the picture. | newton
+= gd1b9md.2 | Sketch of proof.
+The two directions | First the easy one. | Then the outline of the other. | newton
+= 119jbzfk | Such a corner isolates w .
+A corner of its own | We show that the coefficient cannot be negative. | We go to a limit. | newton
+= 1jpz8mb1x | Choose numbers c_k such that \sum c_k\beta_k is largest exactly at the
+A direction | For each corner there is a direction in which it is the farthest point. | We follow this direction. | newton
+= 8nzd5uj | Put t_k=s^{c_k} and let s grow.
+Let the parameters grow | They grow with different speeds. | One product will win. | newton
+= 1g1ps0hq | Divide by the largest power of s .
+Compare | We divide by the largest term. | Everything else becomes small. | newton
+= wl63it1a | In the limit all terms vanish except the monomial \alpha .
+Only the corner survives | All other terms tend to 0. | It is the reason for choosing a corner. | newton
+= 8bhmsq1q | So \mathrm{Imm}_w tends to a positive number and all other \mathrm{Imm
+Only one block survives | The corner belongs to $w$ only. | So the others vanish. | newton
+= 11vbqflv | Then d_f\geq0 gives a_w\geq0 in the limit.
+The coefficient is not negative | In the limit the sum is $a_w$ times a positive number. | The first direction is done. | newton
+= 1bpc42ti | The converse (outline).
+The other direction | It is only outlined. | It needs an argument about limits. | newton
+= 1b9tp7b3b | If w is isolated, then by the separation of convex sets there is a seq
+A sequence of tables | If the coefficient cannot be negative, there are tables on which only this block counts. | One follows them. | newton
+= 5j0bk33d | One studies where the monomials can go in such a limit: always to one 
+Where such a limit goes | Always to a side of the polytope. | All monomials of this side remain visible. | newton
+= fxmy7m1h | So all of them belong to w only, in particular a corner of this side.
+A corner of this side | It belongs to $w$ alone. | It is what we wanted. | newton
+= 15ndx5bm | Theorem 16 (proof sketched).
+A theorem with a sketched proof | It lists the isolated elements up to size 5. | It rests on calculation. | newton
+= iq0pdan | For n\leq3 all w are isolated.
+Size 3 | All six are isolated. | So here the simple criterion is right. | newton
+= 1r4zdbw2j | For n=4 and n=5 the isolated w are exactly those that do not contain t
+Sizes 4 and 5 | An element contains the pattern $3412$ if four of its entries are in this relative order. Such elements, and those with $4231$, are not isolated. | The same two patterns decide in geometry whether a space is smooth. | newton
+= 7fswpy22 | Use three factors with parameters t_1,t_2,t_3 below the diagonal and t
+Size 3 in detail | Six parameters are enough. | We can calculate everything. | newton
+= 7kcaaar | We computed the six polynomials.
+Six polynomials | One for each rearrangement. | We list their monomials. | newton
+= cldxw6v | They contain 14 different monomials.
+14 points | In a space of six dimensions. | We look for corners. | newton
+= 1kiqa3d4l | For each w the following monomial appears only in \mathrm{Imm}_w , and
+One corner for each | Each of the six has a monomial that no other has. | So all are isolated. | newton
+= f3pi8c1e | Our program confirmed the six directions given in the paper.
+Our check | We calculated the polynomials and tested the directions. | They are right. | newton
+= 15uaz1n1e | For n=4,5 the paper stores such directions for each isolated w .
+Larger sizes | A stored direction can be checked quickly. | So the proof is a list of certificates. | newton
+= ye44aq2n | For the others it shows that each candidate is the midpoint between tw
+The non-isolated ones | A point in the middle between two others is never a corner. | So also the negative answers can be checked. | newton
+= w80ca2y | The author proves in a companion paper that this pattern continues: fo
+For all sizes | It is announced in a further paper by the same author. | “Smooth” means: without the two patterns. | newton
+= 1h9nvdx17 | One half of this was known from work of Mark Skandera.
+One half was known | Skandera had shown one direction before. | The new paper adds the other. | newton
+= 1q4zi87j | block 10. Open problems
+What is still open? | A verification up to size 10 is not a proof. | We say what is known beyond it. | size
+= 1von1rt15 | Haiman’s conjecture is open for n\geq11 in general.
+Size 11 and more | Nobody knows whether the conjecture is always true. | A counterexample could exist. | size
+= 1iw6tk42q | For the special partitions with one long row and all other parts 1, ca
+Hooks | For shapes with one long row there is a proof for all sizes. | It gives hope for the rest. | size
+= 3kgpw616 | That is the subject of the second page on Problem 19.
+The second page | There you find this proof explained. | It uses quite different ideas. | size
+= 1gfw1wv1b | For size 11 one would have to store about 5\cdot10^{10} pairs.
+The next size | Forty times as many pairs. | It is beyond the present program, but not absurd. | size
+= 1uy3k66q | What can we learn from this work?
+What one can learn | Three lessons that are useful far beyond this problem. | They hold for engineering too. | size
+= 1olybyo | Compress before you compute.
+First lesson | Look for repetitions before you start the machine. | Here it saved a factor of many thousands. | size
+= 78m1z8r | Test with independent programs.
+Second lesson | Do not trust one program. | Two independent ways should agree. | size
+= us34lw17 | And say clearly what has been tested and what has not.
+Third lesson | Honesty about gaps makes a result more valuable. | Others can then continue the work. | size
+= uwd8op1a | block 11. Monomial characters and symmetric functions
+The connection with symmetric functions | It explains the name “monomial character”. | For readers who know the basic facts. | coef
+= 1c0pf3r4l | Frobenius attached to a class function f on S_n the symmetric function
+Frobenius’ translation | Each cycle of length $k$ becomes a power sum $p_k$. | Functions on rearrangements become symmetric polynomials. | coef
+= 3lysvw1g | This map is an isomorphism, and it respects the scalar products.
+Nothing is lost | It is one-to-one and respects scalar products. | So one may calculate on either side. | coef
+= 1vifl7er | \mathrm{ch}(\varphi^\lambda)=m_\lambda .
+Proposition 17 | The monomial characters correspond to the monomial symmetric functions. | It explains the name. | coef
+= 1mdr8kq2p | In particular \varphi^{(1^n)} is the sign character, \varphi^{(n)} is 
+Three special cases | The sign character, the function on the longest cycles, and the irreducible characters. | You can compare with the table for $n=3$. | coef
+= vsshhf2k | The average of f over S_\mu is the scalar product of f with the charac
+Averages are scalar products | It is Frobenius reciprocity. | So Definition 1 is a statement about scalar products. | coef
+= 1i2bm5j1l | The characteristic of this induced character is h_\mu=h_{\mu_1}h_{\mu_
+The induced character | It corresponds to the complete symmetric functions. | It is a standard fact. | coef
+= 10ktzqa25 | So Definition 1 says \langle\mathrm{ch}(\varphi^\lambda),h_\mu\rangle=
+The definition translated | Scalar product 1 with one of them, 0 with the others. | It determines the function. | coef
+= 7652j41e | The monomial functions are exactly the dual basis of the h_\mu .
+The dual basis | It is the classical relation between $m$ and $h$. | The first claim is proved. | coef
+= b251qa1f | The special cases follow from m_{(1^n)}=e_n , m_{(n)}=p_n and s_a=\sum
+The special cases | They are three well-known identities. | Each gives one statement. | coef
+= 5eu06w2u | The class function with characteristic p_n is supported on the n -cycl
+The longest cycles | There are $(n-1)!$ of them among $n!$ rearrangements. | So the value is $n!/(n-1)!=n$. | coef
+= b2frnf18 | Two cases of Stembridge’s conjecture are now obvious.
+Two easy cases | For these partitions one needs no theory. | They are tests for the general statement. | cones
+= a0ip0i12 | For \lambda=(1^n) the immanant is the determinant.
+One column | The determinant is not negative by assumption. | It is one of the conditions on the table. | imm
+= 1t91gaf2h | For \lambda=(n) it is n times the sum of the products for the n -cycle
+One row | A sum of products of non-negative numbers. | Nothing can be negative. | imm
+= 1q35xcew | block 12. Size three without a computer
+A proof by hand | For size 3 the first interesting case can be proved with a few lines. | It shows what positivity means here. | imm
+= 1we124l1i | Write the six products of a totally non-negative table of size 3 as
+Names for five products | The sixth, $x_{11}x_{22}x_{33}$, is not needed: its weight is 0. | $A,B,C$ belong to exchanges, $D,E$ to three-cycles. | imm
+= 1uox37k1u | A=x_{12}x_{21}x_{33},\quad B=x_{11}x_{23}x_{32},\quad C=x_{13}x_{22}x_
+The five products | Compare with the picture. | Each contains one entry from each row and column. | imm
+= 1a83kn41d | On totally non-negative tables of size 3 we have 2(A+B+C)\geq3(D+E) .
+Proposition 18 | It is the case $\lambda=(2,1)$ of Conjecture 2. | We prove it with three inequalities. | imm
+= 13xlgpx1j | From x_{23}x_{31}\leq x_{21}x_{33} and x_{13}x_{21}\leq x_{11}x_{23} w
+The first inequality | Two small determinants give $D\le A$ and $E\le B$. | Together: $D+E\le A+B$. | imm
+= 1c7toou2s | For a totally non-negative table the determinant is at most the produc
+A borrowed inequality | The determinant is at most the product of a diagonal entry and the determinant of the rest. | It gives two more inequalities. | imm
+= jw61hl17 | Expanding x_{11}(x_{22}x_{33}-x_{23}x_{32})-\det\geq0 gives A+C\geq D+
+The second inequality | We multiply out and cancel. | $D+E\le A+C$. | imm
+= 1mcn5cw17 | Expanding x_{33}(x_{11}x_{22}-x_{12}x_{21})-\det\geq0 gives B+C\geq D+
+The third inequality | The same with the other corner. | $D+E\le B+C$. | imm
+= 23l2nt12 | The sum of the three inequalities is the claim.
+Add up | On the left each of $A,B,C$ occurs twice, on the right $D+E$ three times. | The proposition is proved. | imm
+= oyzazx1r | For n=4 such direct arguments become long, and for larger n they seem 
+It does not go on like this | Already size 4 has 24 products. | A general method is needed. | size
+= 15slcah1y | The use of Kazhdan–Lusztig elements replaces them by a finite calculat
+The value of the method | Infinitely many inequalities become a finite calculation. | It is the idea of the whole page. | cones
+= 1lypq3be | block Reference
+The source | This page is our own explanation of the paper named here. | Read the original for the author’s own wording. | size
+= kd70v62s | [1] Keith McNulty, “Haiman’s conjecture for n ≤ 10: Kazhdan–Lusztig po
+The original paper | It is a preprint from 2026 and has not been refereed as far as we know. | The data and programs are described there. | size
