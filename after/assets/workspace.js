@@ -382,10 +382,12 @@
   }
   // A click on a tab makes a new address without the browser's own jump to it. Both entries are marked, so that Back and Forward
   // between them change the tab and nothing else. Links to #research and #cite from elsewhere still move to the tabs.
+  let tabEntry = !!history.state?.tabs, tabsAt = null;
   function chooseTab(e, p, tab) {
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const a = e.currentTarget, state = { ...history.state, tabs: true };
+    tabEntry = true;
     a.focus({ preventScroll: true });
     if (a.getAttribute('aria-current')) { history.replaceState(state, '', a.href); return; }
     history.replaceState(state, '');
@@ -578,7 +580,12 @@
       const list=legacy[0]==='list';
       if(main.querySelector('.tabs') && (history.state?.tabs || ['','research','cite'].includes(legacy[0]))){
         showTab(p,tab);
-        if(history.state?.tabs){if(history.state.list && nav.hidden)setSidebar(true);return}
+        if(history.state?.tabs){
+          if(history.state.list && nav.hidden)setSidebar(true);
+          if(tabsAt!==null)scrollBy({top:main.querySelector('.tabs').getBoundingClientRect().top-tabsAt,behavior:'instant'});
+          tabsAt=null;
+          return;
+        }
         setSidebar(!!history.state?.list || !narrow.matches && !hiddenIndex);
         if(legacy[0])toTabs();
         return;
@@ -607,8 +614,16 @@
   }
   if(!view?.page)document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};
   window.addEventListener('hashchange',route);
-  // Back and Forward between the tabs: the part under them changes before the browser goes back to the old place on the page.
-  window.addEventListener('popstate',()=>{if(history.state?.tabs && !view && main.querySelector('.tabs'))showTab(currentProblem(),location.hash==='#cite'?'cite':'research')});
+  // Back and Forward between the tabs. The part under them changes before the browser goes to the place it remembers. That place is
+  // old when a film above has been opened or closed since, so tabs that are in sight are put back where they were (in route).
+  window.addEventListener('popstate',()=>{
+    const from=tabEntry, tabs=main.querySelector('.tabs');
+    tabEntry=!!history.state?.tabs;tabsAt=null;
+    if(!tabEntry || view || !tabs)return;
+    const at=tabs.getBoundingClientRect();
+    if(from && at.bottom>0 && at.top<innerHeight)tabsAt=at.top;
+    showTab(currentProblem(),location.hash==='#cite'?'cite':'research');
+  });
   if(asked.get('q') && currentProblem())searchBox.value=query=asked.get('q');
   route();
   if(asked.has('focus') && currentProblem())searchBox.focus();

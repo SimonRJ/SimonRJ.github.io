@@ -22,6 +22,9 @@ const S=(q.get('s')||'after').split(','),W=(q.get('w')||'390,1366').split(',').m
   t.W.scrollTo(0,t.W.scrollY+t.top()-t.h*.4);await say('start');
   await go('click cite',()=>t.d.getElementById('cite').click());await go('back',()=>t.W.history.back());await go('forward',()=>t.W.history.forward());
   await go('click research',()=>t.d.getElementById('research').click());await go('click research again',()=>t.d.getElementById('research').click());await go('back',()=>t.W.history.back());await go('back',()=>t.W.history.back());
+  await go('click cite',()=>t.d.getElementById('cite').click());await go('scroll 100',()=>t.W.scrollBy(0,100));await go('back',()=>t.W.history.back());
+  await go('click cite',()=>t.d.getElementById('cite').click());const V=t.d.querySelectorAll('.seg button');await go('open the films',()=>{const a=t.top();V[1].click();if(V[3])V[3].click()});await wait(2500);
+  t.W.scrollBy(0,t.top()-300);await say('scrolled to tabs');await go('back',()=>t.W.history.back());await go('forward',()=>t.W.history.forward());
   t.W.scrollTo(0,mx(t));await say('end of page');await go('click cite',()=>t.d.getElementById('cite').click());await go('back',()=>t.W.history.back());await go('forward',()=>t.W.history.forward());
   const J=x=>[...t.d.querySelectorAll('.record-links a')].find(a=>a.hash==='#'+x);
   for(const x of ['cite','research','question','video','cite']){t.W.scrollTo(0,0);await wait(60);await go('jump to '+x,()=>J(x).click())}
