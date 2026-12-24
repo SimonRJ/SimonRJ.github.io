@@ -68,9 +68,11 @@ def frame(text, slug, p, records, around, ref, header, nav):
 </div>'''
     mine = papers(p)
     if len(mine) > 1:
-        top += f'\n<nav class="paper-choice" aria-label="Explained papers for {esc(p["id"])}"><p>{len(mine)} explained papers for this problem</p><div>'+''.join(
+        # under the title and the lead, so that the title has the same place on every paper
+        choice = f'<nav class="paper-choice" aria-label="Explained papers for {esc(p["id"])}"><p>{len(mine)} explained papers for this problem</p><div>'+''.join(
             f'<a href="/{href}"{" aria-current="+chr(34)+"page"+chr(34) if href == "read/"+slug+".html" else ""}><b>{i}</b><span>{esc(title)}</span></a>'
             for i, (href, title) in enumerate(mine, 1))+'</div></nav>'
+        text = once(r'<p class="lede">.*?</p>\n', lambda m: m[0]+block(choice), text, slug)
     text = once(r'<section class="intro">', lambda m: block(top)+m[0], text, slug)
     before, after = around
     pager = f'''<nav class="paper-pager" aria-label="Next and previous papers"><a href="/{reader(before)["href"]}"><span>← Previous paper</span>{esc(before["id"])}</a><a href="/{reader(after)["href"]}"><span>Next paper →</span>{esc(after["id"])}</a></nav>'''

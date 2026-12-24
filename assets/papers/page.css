@@ -18,7 +18,7 @@ body[data-view=papers]:not([data-problem]) #main{overflow-wrap:anywhere;outline:
 /* reader.css sets its own colours for the paper. The library's colours hold in the bar, the list and the frame. */
 body[data-problem] :is(#library-header,#nav,.paper-bar,.paper-choice,.paper-pager){--ink:#17283c;--ink2:#354657;--muted:#546675;--line:#dce1de;--line2:#c9d2cf;--paper:#fcfcf8;--panel:#fff;--soft:#f1f5f1;--accent:#086659;--accent-ink:#05483f;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
 body[data-problem] #library-header{z-index:25}
-/* The place of the list, its width and the gap beside it are in list.css, for all the pages with the list. */
+/* The place of the list and of the paper, their widths and the gaps are in list.css, for all the pages with the list. */
 body[data-problem] #main{outline:0}
 .paper-bar .mono{font-family:var(--mono)}
 
@@ -27,11 +27,11 @@ body[data-problem] #main{outline:0}
 .paper-bar .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;color:var(--muted)}
 .paper-bar .crumbs b{font-weight:600;color:var(--ink)}
 #index-toggle{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 11px;font:500 13px var(--sans);min-height:38px;cursor:pointer;color:var(--ink)}
-body[data-problem] #index-toggle{margin-right:4px;min-height:40px}
+body[data-problem] #index-toggle{min-height:40px}
 .paper-links{display:flex;flex-wrap:wrap;gap:4px 18px}
 .paper-links a{display:inline-flex;align-items:center;min-height:36px;font-weight:600;color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
-/* a problem with more than one explained paper */
-.paper-choice{max-width:1320px;margin:0 auto;padding:16px clamp(16px,4vw,48px) 0;font:14px/1.4 var(--sans)}
+/* a problem with more than one explained paper: the choice stands under the title and its lead */
+.paper-choice{margin:4px 0;font:14px/1.4 var(--sans)}
 .paper-choice p{font-weight:600;font-size:13px;color:var(--muted);margin-bottom:8px}
 .paper-choice div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;max-width:900px}
 .paper-choice a{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none}
@@ -47,9 +47,7 @@ body[data-problem] .intro{padding-top:22px}
 .paper-pager a:last-child{text-align:right}
 
 /* the paper beside the open list (frame.js sets list-beside from 961px, and the bottom panel up to 1279px) */
-.list-beside :is(.paper-bar,.paper-choice,.paper-pager,.intro,.gloss,.foot){padding-inline:var(--list-gap)}
 .list-beside .intro h1{font-size:clamp(30px,3.3vw,46px)}
-.list-beside .reader{padding-inline:var(--list-gap) clamp(16px,2vw,32px)}
 @media(min-width:1280px){
  .list-beside .reader{gap:clamp(18px,1.8vw,28px);grid-template-columns:minmax(0,1fr) clamp(320px,27vw,440px)}
  .list-beside #paper{padding-inline:clamp(26px,2.8vw,56px)}

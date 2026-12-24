@@ -1,15 +1,18 @@
-/* The problem list beside a problem, a Lean project and an explained paper.
-   This is the only place that says where the list stands, how wide it is and how it is spaced, so the list stays
-   still when the reader goes from one of these pages to another. Loaded by every page that shows the list
+/* The problem list, and the page beside it: a problem, a Lean project or an explained paper.
+   This is the only place that says where the list and the page stand, how wide they are and how they are spaced, so
+   both sides stay in place when the reader goes from one of these pages to another. Loaded by every page that shows the list
    (research/tools/library_pages.py and paper_pages.py). Colours come from the page; papers/page.css sets them there. */
 html{
  --list-left:24px;     /* from the edge of the window, or of the layout on a very wide window */
  --list-width:296px;   /* up to the dividing line */
- --list-top:24px;      /* from the top bar */
- --list-gap:clamp(20px,2.4vw,40px);   /* from the dividing line to the problem, the project or the paper */
+ --list-top:24px;      /* from the top bar, for the search box and for the first row of the page */
+ --list-gap:clamp(20px,2.4vw,40px);   /* from the dividing line to the page, and from the page to the right edge */
  --list-tools:137px;   /* the switch and the key to the dots, above the first group */
- --content:946px;      /* the widest text beside the list; lean/page.css has its own */
- --page:calc(var(--list-left) + var(--list-width) + 1320px)   /* a paper is at most 1320px wide */
+ --content:1240px;     /* the page: its boxes, films, Lean code, and a paper with its explanations */
+ --text:880px;         /* the longest line of text in the boxes */
+ --row:44px;           /* the first row of the page, as high as the search box */
+ --title:22px;         /* from that row to the title */
+ --page:calc(var(--list-left) + var(--list-width) + var(--content) + 2*var(--list-gap))
 }
 @font-face{font-family:'JetBrains Mono';src:url(fonts/jbmono-latin.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
@@ -19,9 +22,24 @@ body .shell{display:flex;align-items:flex-start;gap:0;max-width:var(--page);min-
 #nav .nav-inner{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:hidden auto;padding:0 8px 24px 0;scroll-padding-top:54px;scrollbar-width:thin;scrollbar-gutter:stable}
 @media(min-width:961px){body .shell:has(>#nav[hidden]){padding-left:0}}
 body .shell>#main{flex:1 1 0;min-width:0}
-/* a paper has its own margins (papers/page.css) */
+/* a paper is made of several bands, which get the same margins further down */
 body:not([data-problem]) .shell>#main{max-width:calc(var(--content) + 2*var(--list-gap));margin-inline:0;padding-inline:var(--list-gap);overflow-wrap:anywhere}
 body:not([data-problem]) #nav[hidden]~#main{margin-inline:auto}
+
+/* The right side: the same edges, first row and place of the title on all three pages. */
+@media(min-width:961px){
+ body[data-problem] #main :is(.paper-bar,.paper-pager,.intro,.gloss,.reader,.foot){max-width:calc(var(--content) + 2*var(--list-gap));margin-inline:auto;padding-inline:var(--list-gap)}
+ body:not([data-problem]) .shell>#main{padding-top:var(--list-top)}
+ body[data-problem] .paper-bar{flex-wrap:nowrap;padding-top:var(--list-top)}
+ body .paper-bar .paper-links{flex:none;flex-wrap:nowrap}
+ body #main #index-toggle{flex:none;min-height:var(--row);margin-right:0}
+ body #main .crumbs{flex-wrap:nowrap;gap:10px;min-width:0;min-height:var(--row);margin-bottom:0;white-space:nowrap}
+ body #main .crumbs>:is(span,b){flex:none}
+ body #main .crumbs>:is(b,span:nth-last-child(3)){flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ body #main>.hero{margin-top:var(--title)}
+ body[data-problem] .intro{padding-top:var(--title)}
+ body[data-problem] .intro h1{order:-1}   /* the title comes first, as on the other two pages */
+}
 
 /* ---------- the list ---------- */
 #nav .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
