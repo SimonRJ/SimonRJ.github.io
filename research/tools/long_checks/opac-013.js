@@ -10,4 +10,5 @@ T('turning', [3, 4, 5].every(n => perms(n).every(w => S(cyc([w.at(-1), ...w.slic
 T('circle drops of the 2 x 2 grids', P.SQ.every(([X, d], i) => S(d.filter(v => v < 4)) === S(des(X)) && S(d.map(v => v % 4 + 1).sort()) === S(P.SQ[1 - i][1])));
 const all = perms(4); T('table', P.KEYS.length === 14 && sum(P.TABLE.map(sum)) === 24 && P.KEYS.every((a, i) => P.KEYS.every((b, j) => P.TABLE[i][j] === all.filter(w => cyc(w).join('') === a && cyc(inv(w)).join('') === b).length)));
 T('turning changes the shape', S(P.R) === '[3,2,4,1]' && S(rs(P.R)[0]) === S(P.RP) && P.RP.length === 3 && P.P.length === 2);
+T('where each shuffle lands', P.LAND.length === 24 && new Set(P.LAND.map(v => S(v[0]))).size === 24 && P.LAND.every(([w, [r, c]]) => P.KEYS[r] === cyc(w).join('') && P.KEYS[c] === cyc(inv(w)).join('')));
 };
