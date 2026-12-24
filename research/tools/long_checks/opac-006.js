@@ -11,5 +11,8 @@ S.HOME.forEach((v, i) => ok.ok(v >= 1 + i)); ok.equal(S.HOME[2], 3);
 // The rebuilt problem film: the tower of 31, the rainbows, and the map of every position.
 for (const G of P.more) { const {f, w} = replay(ok, G); square((G[0] + 1) / 4, f); ok.ok(sorted(w)); } ok.equal(P.more[0][3].length, 344);
 ok.deepEqual(P.web, [[1, 6, 3], [1, 15, 36, 10, 14, 3, 1]]);
+// The rebuilt solution film: the diamond order, exactly three chips at each of its moves, the fence and the clock of last moves.
+ok.deepEqual(S.ALONE, [-1, 0, 1]); { const w = sweep[2].slice(); for (const m of sweep[3]) { const p = w[m[0] - 1]; ok.equal(w.filter(q => q === p).length, 3); w[m[0] - 1]--; w[m[2] - 1]++; } const v = Array(11).fill(0); for (const m of wait[3]) { v[m[0] - 1]--; v[m[2] - 1]++; ok.ok(v.slice(0, 3).every(p => p <= 1)); }
+const place = {}; S.RANK.forEach(([p, r], i) => { const left = 3 - Math.abs(p) - 1 - r; ok.ok(left >= 0); place[[left + Math.max(0, p), left + Math.max(0, -p)]] = i; }); ok.equal(Object.keys(place).length, 9); for (const k in place) { const [a, b] = k.split(',').map(Number); for (const n of [[a + 1, b], [a, b + 1]]) if (n in place) ok.ok(place[n] < place[k]); } }
 };
 Object.assign(module.exports, {replay, pile, sorted, endings});
