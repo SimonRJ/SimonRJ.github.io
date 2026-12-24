@@ -836,6 +836,144 @@ def _(f):
     F = math.factorial; assert f['plain'] == [math.prod(F(3*k+1) for k in range(n))//math.prod(F(n+k) for k in range(n)) for n in range(1, 7)] and F(4)*F(7)*F(10) == 42*F(4)*F(5)*F(6)*F(7)
     assert all(math.prod(p) == n and all(q % d for q in p for d in range(2, q)) for n, p in f['primes']) and dict((n, p) for n, p in f['primes'])[4824] == [2, 2, 2, 3, 3, 67]
 
+def h_row(counts):
+    """h-vector of a mesh from its counts, by expanding sum f(i-1) (x-1)^(d-i)."""
+    d = len(counts); out = [0]*(d+1)
+    for i, f in enumerate([1]+list(counts)):
+        for k in range(d-i+1): out[d-k] += f*math.comb(d-i, k)*(-1)**(d-i-k)   # coefficient of x^k goes to h(d-k)
+    return out
+def counted(top):
+    """How many pieces of each size a mesh has, from its biggest pieces ('nothing' first)."""
+    F = {s for t in top for k in range(len(t)+1) for s in combinations(sorted(t), k)}; return F, [n for _, n in sorted(Counter(map(len, F)).items())]
+def hull(points):
+    """Corners, edges and sides of a solid that bulges out, from its corners."""
+    sides = set()
+    for a, b, c in combinations(points, 3):
+        u, v = [y-x for x, y in zip(a, b)], [y-x for x, y in zip(a, c)]; n = (u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0])
+        if not any(n): continue
+        s = [sum(x*(y-z) for x, y, z in zip(n, p, a)) for p in points]
+        if all(x >= 0 for x in s) or all(x <= 0 for x in s): sides.add(frozenset(p for p, x in zip(points, s) if x == 0))
+    edges = {a & b for a, b in combinations(sides, 2) if len(a & b) == 2}; return len(points), len(edges), len(sides), sides
+CUBE, OCTA = list(product((-1, 1), repeat=3)), [tuple(s*(i == j) for j in range(3)) for i in range(3) for s in (1, -1)]
+def holes(F):
+    """Reduced holes of a mesh with fractions: how many in each dimension."""
+    P = 1000003; by = {}
+    for s in F: by.setdefault(len(s), []).append(tuple(sorted(s)))
+    def rank_of(k):
+        at = {s: i for i, s in enumerate(by.get(k-1, []))}; piv = {}
+        for s in by.get(k, []):
+            row = {at[s[:i]+s[i+1:]]: (-1)**i % P for i in range(k)}
+            while row:
+                i = min(row)
+                if i not in piv: q = pow(row[i], -1, P); piv[i] = {j: v*q % P for j, v in row.items()}; break
+                c = row[i]
+                for j, v in piv[i].items():
+                    w = (row.get(j, 0)-c*v) % P
+                    if w: row[j] = w
+                    else: row.pop(j, None)
+        return len(piv)
+    r = {k: rank_of(k) if k else 0 for k in range(max(by)+2)}; return {k-1: len(by[k])-r[k]-r[k+1] for k in by}
+def around(F, p): return {tuple(x for x in s if x not in p) for s in F if set(p) <= set(s)}
+def lean_lists(path, start, stop, brackets):
+    import re
+    t = (Path(__file__).resolve().parents[2]/path).read_text(); t = t[t.index(start):]; t = t[:t.index(stop)]
+    return [tuple(map(int, x.split(','))) for x in re.findall(brackets, t)], t
+
+@check('stanley-01')
+def _(f):
+    c, e, s, sides = hull(OCTA); assert [c, e, s] == f['octa'] and all(len(x) == 3 for x in sides) and h_row(f['octa']) == f['tower'][-1] == [1, 3, 3, 1]
+    T = f['tower']; assert all(T[i][j] == T[i-1][j]-T[i-1][j-1] for i in range(2, len(T)) for j in range(1, len(T[i-1])))
+    cross = [t for t in product((1, -1), repeat=4)]; top = [tuple(i+1 if v > 0 else -i-1 for i, v in enumerate(t)) for t in cross]; assert counted(top)[1][1:] == f['cross'] and h_row(f['cross']) == f['h4'] == [1, 4, 6, 4, 1]
+    assert sorted(f['pairs']) == sorted(a+b for a, b in product('abc', repeat=2) if a <= b); assert len(f['pairs']) == 6 and f['range'] == [4, 10]
+
+@check('stanley-02')
+def _(f):
+    c, e, s, sides = hull(CUBE); assert [c, e, s] == f['counts'] and all(len(x) == 4 for x in sides) and h_row(f['counts']) == f['bad'] == f['tower'][-1] == [1, 5, -1, 1]
+    # Toric h-vector of a solid: 1, corners - 3, corners - 3, 1. The repair adds (corners - 3) for each side.
+    assert f['good'] == [1, c-3, c-3, 1] == [1, 5, 5, 1] and f['bad'][2]+sum(len(x)-3 for x in sides) == f['good'][2] and all(h == [1, n-2, 1] == h_row([n, n]) for n, h in f['polygons'])
+    pent = [(1, 5), (4, 5), (6, 2), (3, 0), (0, 2)]; turn = [(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]) for a, b, c in zip(pent, pent[1:]+pent[:1], pent[2:]+pent[:2])]; assert len({x > 0 for x in turn}) == 1 and 0 not in turn
+
+@check('stanley-03')
+def _(f):
+    q = f['sums']; assert q['cube'] == list(hull(CUBE)[:3])+[1] and q['octahedron'] == list(hull(OCTA)[:3])+[1] and [sum(q[k]) for k in ('square', 'cube', 'hexagon', 'octahedron', 'triangle')] == [9, 27, 13, 27, 7]
+    assert f['grid2'][::-1] == q['square'] and f['grid3'][::-1] == q['cube'] and [3**d for d in range(1, 6)] == [3, 9, 27, 81, 243]
+
+@check('stanley-04')
+def _(f):
+    score = lambda h: (-1)**((len(h)-1)//2)*sum((-1)**i*v for i, v in enumerate(h))
+    loop = lambda n, m=0: [(m+i, m+(i+1) % n) for i in range(n)]
+    for n, h, s in f['loops']: assert h == h_row(counted(loop(n))[1][1:]) and s == score(h) == n-4
+    assert f['hollow'] == [[1, 1, 1], -1]
+    F, c = counted([a+b for a in loop(5) for b in loop(6, 10)]); assert h_row(c[1:]) == f['join'] and score(f['join']) == f['joinScore'] == 2 and len(c) == 5 and holes(F) == {-1: 0, 0: 0, 1: 0, 2: 0, 3: 1}
+    V = sorted({v for s in F for v in s}); E = {s for s in F if len(s) == 2}; assert not any(all(p in E for p in combinations(t, 2)) and t not in F for k in (3, 4, 5) for t in combinations(V, k))
+
+@check('stanley-05')
+def _(f):
+    F, _ = counted(['ABC']); assert sorted(''.join(s) for s in F) == sorted(f['faces']) and sorted(sum(f['groups'], [])) == sorted(f['faces']) and all(sorted(g) == sorted(g[0]+x for x in ('', 'A', 'B', 'AB')) or sorted(map(sorted, g)) == sorted(sorted(g[0]+x) for x in ('', 'A', 'B', 'AB')) for g in f['groups'])
+    data = 'research/stanley/stanley-05/project/Stanley05/Data.lean'; top, _ = lean_lists(data, 'def omegaL', '\n\n', r'\[(\d+(?:, *\d+)*)\]'); _, t = lean_lists(data, 'def posCodes', ']\n', r'\[(\d+)\]')
+    import re
+    plus = set(map(int, re.findall(r'\d+', t[t.index(':='):]))); F, c = counted(top); w = {s: 1 if sum(1 << v for v in s) in plus else -1 for s in F}
+    assert c == f['shape'] == [1, 20, 136, 216, 99] and sum(c) == f['total'] == 472 == 4*118 and [sum(v > 0 for v in w.values()), sum(v < 0 for v in w.values())] == f['weights'] == [235, 237]
+    groups = [w[s]+sum(w[tuple(x for x in s if x not in d)] for d in ((a,), (b,), (a, b))) for s in F for a, b in combinations(s, 2)]; assert min(groups) == 0 and set(groups) >= {0, 2, 4}
+    assert not any(holes(F).values()) and not any(v for p in range(20) for v in holes(around(F, (p,))).values())
+
+@check('stanley-06')
+def _(f):
+    F, _ = counted(['AB', 'BC']); assert sorted(''.join(s) for s in F) == sorted(sum(f['path']['groups'], [])) and [g[-1] for g in f['path']['groups']] == f['path']['edges']
+    top, _ = lean_lists('research/stanley/stanley-06/project/Stanley06/Example.lean', 'def facets', 'def C3', r'\{(\d+(?:, *\d+)*)\}'); F, c = counted(top); assert c == f['shape'] == [1, 16, 71, 98, 42]
+    for p in F:                                              # no bad holes, in the shape or around any piece
+        H = holes(around(F, p)); assert all(v == 0 for k, v in H.items() if k < 3-len(p))
+    copies = [top[14*i:14*i+14] for i in range(3)]; A = counted(copies[0])[0] & counted(copies[1])[0] & counted(copies[2])[0]
+    # One copy without A cannot be shared out: try all starts, always for the piece with the fewest groups left.
+    X = counted(copies[0])[0]-A; opts = [[frozenset(s for s in X if set(r) <= set(s) <= set(t)) for k in range(5) for r in combinations(t, k) if r in X] for t in copies[0]]
+    def share(left, used):
+        if not left: return len(used) == 14
+        best = min(((s, [(i, o) for i in range(14) if i not in used for o in opts[i] if s in o and o <= left]) for s in left), key=lambda x: len(x[1])); return any(share(left-o, used | {i}) for i, o in best[1])
+    assert not share(frozenset(X), frozenset())
+
+@check('stanley-07')
+def _(f):
+    def words(levels, on):                                   # levels: pieces of each dimension, on(a, b): a lies on b. Gives the number for each word.
+        n = len(levels); many = {}
+        for S in product((0, 1), repeat=n):
+            chains = [()]
+            for i in range(n):
+                if S[i]: chains = [c+(x,) for c in chains for x in levels[i] if not c or on(c[-1], x)]
+            many[S] = len(chains)
+        return many, {S: sum((-1)**(sum(S)-sum(T))*v for T, v in many.items() if all(a <= b for a, b in zip(T, S))) for S in many}
+    def expand(code):                                        # write c = a + b and d = ab + ba back out
+        out = Counter()
+        for w, k in code.items():
+            for way in product(*[[(0,), (1,)] if x == 'c' else [(0, 1), (1, 0)] for x in w]): out[sum(way, ())] += k
+        return out
+    for n, k in f['polygons']:
+        many, w = words([[(i,) for i in range(n)], [tuple(sorted((i, (i+1) % n))) for i in range(n)]], lambda a, b: set(a) <= set(b)); assert w == expand({'cc': 1, 'd': k}) and k == n-2
+        if n == 4: assert [many[S] for S in ((0, 0), (1, 0), (0, 1), (1, 1))] == f['flags'] and [w[S] for S in ((0, 0), (1, 0), (0, 1), (1, 1))] == f['tidy'] and f['words'] == ['aa', 'ba', 'ab', 'bb']
+    sides = hull(CUBE)[3]; edges = {a & b for a, b in combinations(sides, 2) if len(a & b) == 2}
+    _, w = words([[frozenset([p]) for p in CUBE], edges, sides], lambda a, b: a <= b); assert w == expand({'ccc': 1, 'dc': f['cube'][0], 'cd': f['cube'][1]}) and f['cube'] == [6, 4]
+
+@check('stanley-08')
+def _(f):
+    def adin(corners):                                       # (1+x) h(x) = 4 + x (sum of the corner rows) + 4 x^4 for a sphere made of squares
+        mid = [sum(m*h_row([n, n])[i] for m, n in corners) for i in range(3)]; run = [4]+mid+[4]; out = []
+        for v in run: out.append(v-(out[-1] if out else 0))
+        assert out.pop() == 0; return mid, run, out
+    for g, corners in (('one', [(8, 3)]), ('two', [(8, 3), (4, 4)])): mid, run, out = adin(corners); assert [f[g]['mid'], f[g]['run'], f[g]['out'], f[g]['end']] == [mid, run, out, 0]
+    assert f['one']['out'] == [4]*4 and f['two']['out'] == [4, 8, 8, 4] and f['two']['out'][1] == f['points']-4 == 8 and f['faces'] == 10
+    P = list(product((-1, 0, 1), (0, 1), (0, 1))); squares = [s for d in range(3) for s in combinations(P, 4) if len({p[d] for p in s}) == 1 and all(max(p[e] for p in s)-min(p[e] for p in s) == 1 for e in range(3) if e != d) and (d != 0 or s[0][0] != 0)]
+    assert len(squares) == 10 and Counter(sum(p in s for s in squares) for p in P) == {3: 8, 4: 4}
+
+@check('stanley-09')
+def _(f):
+    def splits(P, k):
+        if not P: yield frozenset(); return
+        for q in combinations(P[1:], k-1): yield from (r | {frozenset((P[0],)+q)} for r in splits([x for x in P[1:] if x not in q], k))
+    for k, n, got in ((2, 'pairs', 'inPairs'), (3, 'triples', 'inTriples')):
+        X = list(splits(list(range(6)), k)); fixed = Counter(); assert len(X) == f[n]
+        for w in permutations(range(6)): fixed[tuple(loops([x+1 for x in w]))] += sum(frozenset(frozenset(w[v] for v in b) for b in q) == q for q in X)
+        M = [[list(l), int(Fraction(sum(v*chi(l, m) for m, v in fixed.items()), 720)), chi(l, (1,)*6)] for l in parts(6)]; assert [r for r in M if r[1]] == f[got]
+    assert f['inPairs'] == [[[6], 1, 1], [[4, 2], 1, 9], [[2, 2, 2], 1, 5]] and f['inTriples'] == [[[6], 1, 1], [[4, 2], 1, 9]]
+
 if __name__ == '__main__':
     js = r'''const fs=require('fs'),vm=require('vm'),d=process.argv[1],window={},page=vm.createContext({window});vm.runInContext(fs.readFileSync(d+'kit.js','utf8'),page);page.films=window.films;
     for(const n of fs.readdirSync(d))if(!['kit.js','list.js'].includes(n))vm.runInContext(fs.readFileSync(d+n,'utf8'),page,{filename:n});

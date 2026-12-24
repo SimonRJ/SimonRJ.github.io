@@ -166,7 +166,29 @@ function quiver(g, at, arrows, o = {}) {
   for (const e of arrows) { const l = o.arrow ? o.arrow(e) : [C.teal, 6, 1]; if (!l) continue; const p = at[e[0]], q = at[e[1]], m = between(p, q, .5), d = Math.hypot(q[0] - p[0], q[1] - p[1]), h = d / 2 - r - 7, twin = arrows.includes(e[1] + e[0]) ? 11 : 0, a = Math.atan2(q[1] - p[1], q[0] - p[0]) + Math.PI * (l[3] ?? 0), v = [h * Math.cos(a), h * Math.sin(a)]; m[0] -= (q[1] - p[1]) / d * twin; m[1] += (q[0] - p[0]) / d * twin; g.fade(l[2] ?? 1, () => g.arrow([m[0] - v[0], m[1] - v[1]], [m[0] + v[0], m[1] + v[1]], l[0], l[1] ?? 6)); }
   for (const d in at) { const l = o.dot ? o.dot(d) : [C.mint, C.teal]; if (l) chip(g, ...at[d], r, d, l[0], l[1]); }
 }
-const K = {shortcuts, rewire, quiver, character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, tally, partitionCounts, cutRuns, piles, HUES, wheel};
+// A point in space, turned around the upright axis and seen from a little above: [x, y, nearness].
+function project([x, y, z], turn, tilt = .42) { const a = x * Math.cos(turn) + z * Math.sin(turn), b = z * Math.cos(turn) - x * Math.sin(turn); return [a, -y * Math.cos(tilt) + b * Math.sin(tilt), b * Math.cos(tilt) + y * Math.sin(tilt)]; }
+const CUBE = {points: [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x, y, z]))), faces: [[0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]]};
+const OCTAHEDRON = {points: [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], faces: [0, 1].flatMap(a => [2, 3].flatMap(b => [4, 5].map(c => [a, b, c])))};
+// A solid that bulges out everywhere, with the middle of space inside it. look: {fill, edge, dots, tilt}
+function solid(g, {points, faces}, cx, cy, u, turn, {fill = C.mint, edge = C.teal, dots = 6, tilt} = {}) {
+  const P = points.map(p => project(p, turn, tilt)), at = i => [cx + P[i][0] * u, cy + P[i][1] * u], near = f => { const [a, b, c] = [f[0], f[1], f[2]].map(i => P[i]), u = b.map((v, i) => v - a[i]), v = c.map((w, i) => w - a[i]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; return n[2] * Math.sign(n[0] * a[0] + n[1] * a[1] + n[2] * a[2]); };
+  faces.filter(f => near(f) <= 0).forEach(f => g.area(f.map(at), null, C.line, 3)); faces.filter(f => near(f) > 0).sort((a, b) => near(a) - near(b)).forEach(f => g.fade(.86, () => g.area(f.map(at), fill, edge, 3.5)));
+  if (dots) points.forEach((_, i) => { if (faces.some(f => f.includes(i) && near(f) > 0)) g.disc(...at(i), dots, edge); });
+}
+// The subtraction trick: 1s down the left side, the counts down the right side, and each number inside is the one up right minus the one up left.
+function tower(counts) { const T = [[1]]; for (let i = 1; i <= counts.length + 1; i++) { const a = T[i - 1], r = [1]; for (let j = 1; j < a.length; j++) r.push(a[j] - a[j - 1]); if (i <= counts.length) r.push(counts[i - 1]); T.push(r); } return T; }
+function drawTower(g, counts, cx, y, {dx = 76, dy = 56, size = 27, k = () => 1, look = () => null} = {}) {
+  const T = tower(counts), last = T.length - 1;
+  T.forEach((r, i) => r.forEach((v, j) => g.fade(k(i, j), () => { const l = look(i, j) || (i === last ? [C.gold, C.brown] : j === 0 || j === i ? [C.sky, C.blue] : [C.paper, C.line]); g.disc(cx + (j - i / 2) * dx, y + i * dy, size * .95, v < 0 ? C.blush : l[0], v < 0 ? C.red : l[1], 2); g.text(cx + (j - i / 2) * dx, y + i * dy, minus(v), size, v < 0 ? C.red : C.ink); })));
+}
+// Columns of pieces, each piece sent to its own piece in the next column, up to the middle.
+function layers(g, counts, {x = 70, w = 440, y = 180, z = 42, k = () => 1, link = 0} = {}) {
+  const X = i => x + i * w / (counts.length - 1), Y = (i, a) => y + (a - (counts[i] - 1) / 2) * z;
+  for (let i = 0; i < (counts.length - 1) / 2; i++) span(counts[i]).forEach(a => g.grow([[X(i), Y(i, a)], [X(i + 1), Y(i + 1, a)]], link * 2 - i, C.rust, 4));
+  counts.forEach((v, i) => span(v).forEach(a => g.fade(k(i), () => g.disc(X(i), Y(i, a), z * .38, C.mint, C.teal, 2.5)))); return X;
+}
+const K = {project, CUBE, OCTAHEDRON, solid, tower, drawTower, layers, shortcuts, rewire, quiver, character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, tally, partitionCounts, cutRuns, piles, HUES, wheel};
 
 /* ---------- the player ---------- */
 const PARTS = {p: 'Problem', s: 'Solution', k: 'What’s known', o: 'Still open', l: 'Left to do', d: 'Proposed proof', a: 'Announced'};
