@@ -47,7 +47,7 @@ async function overview() {     // the section on the overview page: every film 
   const {LIST} = window.films, root = window.playground(), left = Object.keys(status).filter(id => !names.includes(id)), pick = root.all('select')[0]; await root.ready;
   if (LIST.map(f => f.id).sort().join() !== names.slice().sort().join()) throw Error('assets/films/list.js is out of date: run stamp_films.py');
   for (const f of LIST) { if (FILMS[f.id].name !== f.name) throw Error('name of ' + f.id); pick.value = f.id; await pick.onchange(); if (root.all('h2')[0].textContent !== f.name) throw Error('title of ' + f.id); play(root, root.all('input')[0], 'overview ' + f.id, root.all('input')[0].at.max); }
-  if (root.all('option').length !== LIST.length) throw Error('the picker does not show every film');
+  if (!root.all('label').length || root.all('option').length !== LIST.length) throw Error('the picker does not show every film');
   console.log(names.length, 'films,', Math.round(seconds / 60), 'minutes, all in the overview picker;', left.length, 'problems without a film', left.length < 20 ? left.join(' ') : '');
 }
 (only.length ? Promise.resolve() : overview()).then(() => console.log(drawn, 'drawing steps, no errors'), e => { console.error(e); process.exit(1); });
