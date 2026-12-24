@@ -19,7 +19,8 @@ window.LEAN_SUMMARIES = {
 "proved": [
 "The rule works for every size $n=5k+4$ and every size $n=7k+5$.",
 "Each step raises the rank by one modulo $p$, and every partition returns after exactly $p$ steps.",
-"Repeating the rule $p-1$ times undoes one step."
+"Repeating the rule $p-1$ times undoes one step.",
+"Swapping rows and columns reverses the rule: $f\\big(f(\\lambda)^{\\mathsf T}\\big)=\\lambda^{\\mathsf T}$."
 ],
 "outside": [
 "The files shown are the signed construction. The boundary rule, the strip rule and the optimality results have separate projects in the repository."

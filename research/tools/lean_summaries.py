@@ -38,7 +38,8 @@ add('opac-001', theorem='OPAC5', quote=['Statement', 'OPAC5', 'OPAC7'], also=['O
     maths=r'For every partition $\lambda$ of $n$: $$\operatorname{rank}\big(f^{\,j}(\lambda)\big)\equiv\operatorname{rank}(\lambda)+j\pmod p\quad(j\ge0),$$ $$f^{\,p}(\lambda)=\lambda,\qquad f^{\,j}(\lambda)\ne\lambda\quad(0<j<p),\qquad f\big(f(\lambda)^{\mathsf T}\big)=\lambda^{\mathsf T}.$$',
     proved=[r'The rule works for every size $n=5k+4$ and every size $n=7k+5$.',
             r'Each step raises the rank by one modulo $p$, and every partition returns after exactly $p$ steps.',
-            r'Repeating the rule $p-1$ times undoes one step.'],
+            r'Repeating the rule $p-1$ times undoes one step.',
+            r'Swapping rows and columns reverses the rule: $f\big(f(\lambda)^{\mathsf T}\big)=\lambda^{\mathsf T}$.'],
     outside=['The files shown are the signed construction. The boundary rule, the strip rule and the optimality results have separate projects in the repository.'])
 
 add('opac-005', theorem='opac005_fixed_bg_rank', also=['opac005_unrestricted'], file='Opac005/Main.lean', label='Main theorem, one BG-rank at a time',
