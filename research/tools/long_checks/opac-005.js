@@ -16,4 +16,6 @@ for (const a of box) { const b = [a[4], ...a.slice(0, 4)]; ok.equal(Q(a), Q(b));
 ok.deepEqual(J(S.SC), [-2, -1, 5, 6, 2]); ok.deepEqual(J(S.Q), [2, 2, 2, 2, 2]); ok.deepEqual(J(S.ONES), [0, 1, 2, 3, 4].map(i => [1, i])); S.CORES.forEach((l, i) => { ok.equal(cc(l), S.SC[i]); ok.equal(sum(l), 9); ok.deepEqual(core(J(l), 5), J(l)); }); ok.deepEqual(divide(count(S.SC)), {'-2': 1, 0: -1, 2: 1});
 const by = n => parts(n).filter(l => sum(core(l, 5)) === 4).length; ok.equal(by(9), 25); let c = [1, 0, 0, 0, 0]; for (let r = 0; r < 5; r++) for (let k = 1; k < 5; k++) for (let i = k; i < 5; i++) c[i] += c[i - k]; ok.deepEqual(J(S.GROW), c); ok.equal(by(14), 5 * c[2]);
 for (const [l, n, b] of S.STAIRS) { ok.equal(sum(l), n); ok.equal(bg(l), b); ok.equal(n, b * (2 * b - 1)); }
+// The rebuilt problem film: the boxes, the walk of the ball, the lift, and the pile that cheats.
+ok.deepEqual(J(P.GROUPS), [6, 6, 6, 6, 6]); ok.deepEqual(J(P.P), [5, 30, 135, 490]); ok.deepEqual(J(P.SNAKE), [0, 1, 2, 3, 4]); ok.deepEqual(J(P.LIFT), [2, 4, 5, 5, 4, 2]); ok.equal(cc([3, 1]), 2); ok.equal(cc([5, 4]), 2); { const W = [2, 1, 0, -1, -2], w = [1]; for (const [i, j] of cells([4, 3, 2])) w.push(w.at(-1) + W[mod(j - i, 5)]); ok.deepEqual(J(P.WALK), w); ok.equal(w.at(-1), cc([4, 3, 2])); } ok.deepEqual(divide(J(P.HOLE)), {0: 1, 4: -1, 5: 1});
 };
