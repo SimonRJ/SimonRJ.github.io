@@ -119,7 +119,19 @@ window.PROBLEMS = [
 "caveat": "A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification."
 }
 },
-"videos": {},
+"videos": {
+"problem": {
+"long": {
+"id": "ss-01-problem",
+"src": "/assets/long/ss-01-problem.js?v=241678a08aa4",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
+}
+},
 "cite": {
 "original": {
 "text": "S. Watts, “Character sign independence,” Problem SS-01 in Simon’s Six: Six conjectures in combinatorics, Combinatorics Library, 21 December 2026. https://simonrj.github.io/simons-six/signs/",
@@ -255,7 +267,19 @@ window.PROBLEMS = [
 "caveat": "A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification."
 }
 },
-"videos": {},
+"videos": {
+"problem": {
+"long": {
+"id": "ss-02-problem",
+"src": "/assets/long/ss-02-problem.js?v=0acb56884e88",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
+}
+},
 "cite": {
 "original": {
 "text": "S. Watts, “Single-cut tree reconstruction,” Problem SS-02 in Simon’s Six: Six conjectures in combinatorics, Combinatorics Library, 21 December 2026. https://simonrj.github.io/simons-six/trees/",
