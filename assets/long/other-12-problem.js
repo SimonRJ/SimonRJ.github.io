@@ -8,7 +8,7 @@ const roots = (a, q) => span(q).filter(x => x * x % q === a % q), CLOCK = roots(
 const G = [C.gold, C.brown], DRY = [C.paper, C.line], thin = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' '), tile = (g, x, y, z, v, lit, size = z * .38) => card(g, x, y, z, v, ...(lit ? G : DRY), C.ink, size);
 const X0 = 58, Y0 = 356, X = n => X0 + n * 5.2, Y = v => Y0 - v * 20, stairs = (g, c, k, colour) => { const n = Math.floor(c.length * k), p = []; c.slice(0, n).forEach((v, i) => p.push([X(i + 1), Y(v)], [X(i + 2), Y(v)])); if (n) g.line(p, colour, 5); }, axes = (g, k = 1) => g.fade(k, () => { g.arrow([X0, Y0 + 6], [X0, 84], C.line, 3); g.arrow([X0 - 6, Y0], [X(LONG) + 26, Y0], C.line, 3); g.text(X(30), Y0 + 20, 'length of the list, N', 17, C.soft, 'center', 500); g.text(X0 - 26, 92, 'Q', 19, C.soft); }), curve = (g, c, k, colour, w = 4) => g.grow(span(61).map(i => i * LONG / 60).filter(n => c * Math.sqrt(n) < 13.6).map(n => [X(n), Y(c * Math.sqrt(n))]), k, colour, w);
 const YEARS = ['1960', '1992', '2002', '2026'];
-return {name: 'Squares in equal steps: the problem', poster: 60, logic: {square, count, JUMP, ROWS, SHARE, UPS, CLOCK, CLOCKS, PAST, A, B}, scenes: [
+return {name: 'Squares in equal steps: the problem', poster: 139, logic: {square, count, JUMP, ROWS, SHARE, UPS, CLOCK, CLOCKS, PAST, A, B}, scenes: [
   /* 1 */ [19, 'Squares in equal steps', (g, s) => {
     const z = 37, x = 40, y = 92; span(50).forEach(i => { const v = i + 1, lit = square(v) && s > 1.4 + v * .06; tile(g, x + (i % 10 + .5) * z, y + (Math.floor(i / 10) + .5) * z, z - 3, v, lit, 15.5); });
     g.say(on(s, .3), 320, 38, 'Square numbers: $1, 4, 9, 16, 25, \\dots$', {w: 600, size: 21, tone: 'bare'});

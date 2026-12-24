@@ -12,7 +12,7 @@ const n2 = v => v.toFixed(2), n1 = v => v.toFixed(1), R = [C.sand, C.rust], B = 
 const square = (g, A, x, y, z, o = {}) => A.forEach((r, i) => r.forEach((v, j) => g.fade(o.k ? o.k(i, j) : 1, () => card(g, x + (j + .5) * z, y + (i + .5) * z, z - 5, o.name ? o.name(v, i, j) : n1(v), ...[...(o.look?.(i, j) || DRY), C.ink].slice(0, 3), o.size ?? z * .28))));
 const line = (g, y, words, v, k, colour, x = 420, to = 606) => g.fade(k, () => { g.text(x, y, words, 19, C.soft, 'left', 500); g.text(to, y, v, 23, colour, 'right', 700); });
 const YEARS = ['1926', '1981', '1983', '2026'];
-return {name: 'The Dittert conjecture: the problem', poster: 80, logic: {phi, per, rows, cols, START, EQUAL, TRY, least, win, THROWS, covers, HARD}, scenes: [
+return {name: 'The Dittert conjecture: the problem', poster: 78, logic: {phi, per, rows, cols, START, EQUAL, TRY, least, win, THROWS, covers, HARD}, scenes: [
   /* 1 */ [20, 'A score for a grid', (g, s) => {
     const x = 50, y = 92, z = 116, hot = s > 7 && s < 13.6 ? (s < 10 ? 0 : 1) : -1; square(g, START, x, y, z, {k: (i, j) => go(s, .6 + (2 * i + j) * .4, 1 + (2 * i + j) * .4), look: i => i === hot && R});
     rows(START).forEach((v, i) => g.fade(go(s, 7.4 + i * 3, 7.9 + i * 3), () => { g.arrow([x + 2 * z + 4, y + (i + .5) * z], [x + 2 * z + 40, y + (i + .5) * z], C.rust, 4); g.text(x + 2 * z + 74, y + (i + .5) * z, n1(v), 28, C.brown); }));
