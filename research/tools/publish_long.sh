@@ -5,15 +5,16 @@ set -eo pipefail
 cd "$(dirname "$0")/../.."
 [ $# -gt 0 ] || { echo "Name the problems, such as opac-002"; exit 1; }
 [ "$(git branch --show-current)" = main ] || { echo "Work on main"; exit 1; }
-FILMS=""; for id in "$@"; do for k in problem partial solution; do [ -f assets/long/$id-$k.js ] && FILMS="$FILMS $id-$k"; done; done
+# A single film works too: opac-002-problem
+FILMS=""; IDS=""; for a in "$@"; do id=${a%-problem}; id=${id%-partial}; id=${id%-solution}; IDS="$IDS $id"; if [ "$id" != "$a" ]; then [ -f assets/long/$a.js ] && FILMS="$FILMS $a"; else for k in problem partial solution; do [ -f assets/long/$id-$k.js ] && FILMS="$FILMS $id-$k"; done; fi; done
 [ -n "$FILMS" ] || { echo "No long films for $*"; exit 1; }
 clean() { git checkout -q -- assets/share 2>/dev/null || true; git ls-files -z '*__pycache__*' | xargs -0 -r git checkout -q -- 2>/dev/null || true; }
-node research/tools/check_long_maths.js "$@"
+node research/tools/check_long_maths.js $IDS
 python3 research/tools/check_long.py $FILMS
 python3 research/tools/review_long.py $FILMS || { echo 'Not published: this film looks like slides. See the standard in research/LONG_FILMS.md'; exit 1; }
 clean
 for f in $FILMS; do git add assets/long/$f.js; done
-for id in "$@"; do git add research/tools/long_checks/$id.js; done
+for id in $IDS; do git add research/tools/long_checks/$id.js; done
 git commit -qm "Long films: $(echo "$*" | tr a-z A-Z)" || echo "Nothing new to commit"
 for try in 1 2 3 4 5; do
   git fetch -q origin main
