@@ -1,0 +1,15 @@
+<!doctype html><meta name="robots" content="noindex"><meta charset=utf-8><title>measure</title><pre id=o style="font:12px monospace;position:relative;z-index:9;background:#fff">running</pre><div id=b></div><script>
+// ?s=before,after&z=390x664,...&n=3&q=play=opac-006&sec=6 : opens the home page in frames on the screen, one after another, touches nothing
+const q=new URLSearchParams(location.search),o=document.getElementById('o'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const out=[];
+for(const s of (q.get('s')||'after').split(','))for(const z of (q.get('z')||'390x664').split(','))for(let k=0;k<+(q.get('n')||1);k++){
+ const [w,h]=z.split('x').map(Number),f=document.createElement('iframe');f.width=w;f.height=h;f.style.cssText='position:fixed;left:0;top:0;border:0;transform-origin:0 0;transform:scale('+Math.min(1,innerWidth/w,innerHeight/h)+')';
+ document.getElementById('b').append(f);f.src=s+'/index.html?'+(q.get('q')||'')+'&r='+Math.random();const t0=performance.now();await new Promise(r=>f.onload=r);const d=f.contentDocument;
+ let i=0;for(;i<100&&!d.querySelector('.play-panel canvas');i++)await wait(100);
+ const p=d.querySelector('.play-panel'),c=p.querySelector('canvas').getBoundingClientRect(),r=p.getBoundingClientRect(),bar=()=>+d.querySelector('.play-row input').value,vis=a=>Math.max(0,Math.min(h,a.bottom)-Math.max(0,a.top))/a.height;
+ const v=[];for(let j=0;j<4;j++){await wait(+(q.get('sec')||4)*250);v.push(bar().toFixed(1))}
+ const pressed=[...d.querySelectorAll('.play-map [aria-pressed=true]')].map(e=>e.getAttribute('aria-label')||e.textContent).join(' | ');
+ out.push(`${s} ${z} #${k+1}  ${d.querySelector('.play-tag').textContent} · ${d.querySelector('.play-head h2').textContent}  bar ${v.join(' ')}  ${d.querySelector('.play-go').textContent==='Pause'?'PLAYING':'STOPPED'}  panel top ${r.top.toFixed(0)} shown ${(vis(r)*100).toFixed(0)}%  picture shown ${(vis(c)*100).toFixed(0)}%  scroll ${f.contentWindow.scrollY}  [${pressed}]`);
+ f.remove();o.textContent='working\n'+out.join('\n')}
+ o.textContent='DONE\n'+out.join('\n')})()
+</script>
