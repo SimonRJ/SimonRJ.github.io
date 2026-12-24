@@ -456,7 +456,7 @@ function makeSteps(row,x,P,local,el){
     detail='This is the quantity being specified. Follow the expression after the sign to see how it is calculated.';
    if(!detail)detail=variables[v];
    // A letter that nobody has explained gets no step of its own. The checker lists it as a gap to fill.
-   if(!detail){if(!/[\p{L}\p{S}]/u.test(v))return;gaps.push(v);if(nameOf(v)!==v)detail='The Greek letter '+nameOf(v)+', used here as a name.';else return}
+   if(!detail){if(!/[\p{Lu}\p{Ll}\p{Lo}\p{Sm}\p{So}]/u.test(v))return;gaps.push(v);if(nameOf(v)!==v)detail='The Greek letter '+nameOf(v)+', used here as a name.';else return}
    add('atom'+t+v+(variable?'bound':index?'sub':''),head,detail,node,rich);return;
   }
   for(const child of parts)visit(child);
