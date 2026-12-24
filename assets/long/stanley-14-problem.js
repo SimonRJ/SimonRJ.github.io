@@ -38,11 +38,11 @@ return {name: 'Dominoes that hide a mirror: the problem', poster: 126, logic: {T
     g.say(on(s, .3), 320, 30, 'A 3 by 3 square with three 3-ribbons. Use each of 1, 2, 3 once.', {tone: 'bare', size: 19.5, w: 626}); NINE.forEach((w, i) => g.fade(on(s, 1.4 + i * 1.1), () => { const x = 34 + (i % 3) * 138, y = 64 + Math.floor(i / 3) * 142; nine(g, w, x, y, 34); g.text(x + 51, y + 119, SPINS[i] ? 'q' + (SPINS[i] > 1 ? up(SPINS[i]) : '') : '1', 22, C.brown); }));
     g.say(on(s, 2), 528, 92, 'There are six pictures.', {w: 190}); g.say(on(s, 9), 528, 180, 'Together: $\\ 1+2q+2q^2+q^3$', {w: 196, tone: 'gold'}); g.say(on(s, 13), 528, 282, 'This is the number in front of $x_1x_2x_3$.', {w: 196, tone: 'blue'}); g.say(on(s, 17), 320, 380, 'With repeated numbers there are 27 pictures. Swap any two letters: again the sum stays the same!', {w: 600, size: 19, tone: 'green'});
   }],
-  /* 8 */ [21, 'The hidden mirror', (g, s) => {
+  /* 8 */ [21, 'LLT polynomials', (g, s) => {
     years(g, on(s, .2), YEARS, 0); g.say(on(s, .3), 320, 48, '**Alain Lascoux**, **Bernard Leclerc** and **Jean-Yves Thibon** found these polynomials in 1997.', {w: 590, size: 20, tone: 'bare'}); g.say(on(s, 4.6), 320, 138, '$\\displaystyle H^{(k)}_{\\lambda/\\mu}(x;q)=\\sum_T q^{\\,\\mathrm{spin}(T)}\\,x^T$', {w: 480, size: 25, tone: 'gold'});
     g.say(on(s, 7), 170, 244, '$T$ runs over all pictures with $k$-ribbons, numbered by the rules.', {w: 290}); g.say(on(s, 11), 478, 244, '$\\lambda/\\mu$ is the shape: a stack of rows $\\lambda$, perhaps with a corner $\\mu$ cut out.', {w: 300, tone: 'blue', size: 18}); g.say(on(s, 16), 320, 336, 'After their names they are called **LLT polynomials**.', {w: 540, size: 19.5, tone: 'green'});
   }],
-  /* 9 */ [23, 'Two questions', (g, s) => {
+  /* 9 */ [23, 'LLT polynomials', (g, s) => {
     g.say(on(s, .3), 320, 32, 'Symmetric polynomials are mixes of **Schur’s building blocks**.', {tone: 'bare', size: 20.5, w: 610}); g.fade(on(s, 1.6), () => { nine(g, '123123123', 38, 82, 34, 0); g.text(166, 134, '=', 30, C.soft); }); [['1', [1, 1, 1]], ['(q + q²)', [2, 1]], ['q³', [3]]].forEach(([t, l], i) => g.fade(on(s, 2.6 + i * 1.6), () => { const x = [214, 344, 508][i]; g.text(x - 6, 134, (i ? '+ ' : '') + t, 24, C.brown); centred(g, l, x + [34, 78, 62][i], 134, 24, ...HUES[i]); }));
     g.say(on(s, 7.6), 320, 230, 'The 3 by 3 square uses the column once, the corner with weight $q+q^2$, and the row with weight $q^3$.', {w: 600, size: 19}); g.say(on(s, 13), 320, 306, 'Only plus signs, and whole numbers in front.', {w: 540, size: 20, tone: 'green'}); g.say(on(s, 17), 320, 374, 'Is that always so, for every shape and every length $k$?', {w: 560, size: 20, tone: 'gold'});
   }],
