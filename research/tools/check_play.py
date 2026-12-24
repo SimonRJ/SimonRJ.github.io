@@ -80,6 +80,33 @@ for n in (4, 5, 7):
     out['rows'][n] = {'-'.join(map(str, l)): [chi(l, m) for m in P] for l in P}
 
 
+# Where the numbers come from: peel strips off the edge, straight from the definition. A strip is connected, holds no
+# 2 x 2 block and leaves a proper shape. It counts +1 or -1 by its number of rows; signs multiply, ways add.
+cells = lambda s: {(i, j) for i, v in enumerate(s) for j in range(v)}
+@lru_cache(None)
+def strips(s, k):
+    found = []
+    for t in parts(sum(s)-k):
+        if len(t) > len(s) or any(a > b for a, b in zip(t, s)): continue
+        d = cells(s)-cells(t); todo = [min(d)]; seen = set(todo)
+        while todo:
+            i, j = todo.pop()
+            for q in {(i+1, j), (i-1, j), (i, j+1), (i, j-1)} & d - seen: seen.add(q); todo.append(q)
+        if seen == d and not any({(i, j), (i+1, j), (i, j+1), (i+1, j+1)} <= d for i, j in d):
+            found.append((t, sorted(d), (-1)**(len({i for i, _ in d})-1)))
+    return found
+def ways(s, mu): return [[(d, g)]+w for t, d, g in strips(s, mu[0]) for w in ways(t, mu[1:])] if mu else [[]]
+value = lambda s, mu: sum(math.prod(g for _, g in w) for w in ways(s, mu))
+for n in range(1, 8):
+    for s in parts(n):
+        for mu in parts(n): assert value(s, mu) == value(s, mu[::-1]) == chi(s, mu)      # in either order of the strips
+assert [value((2, 1), m) for m in ((1, 1, 1), (2, 1), (3,))] == [2, 0, -1] and len(ways((2, 1), (1, 1, 1))) == 2 and not strips((2, 1), 2)
+assert [math.prod(g for _, g in w) for w in ways((4, 3), (3, 2, 2))].count(-1) == 2 and value((4, 3), (3, 2, 2)) == -1
+for n in range(1, 41): assert 2*sum((n-len(m)) % 2 for m in parts(n)) <= len(list(parts(n)))    # the single column: at most half are -1
+print('peeling strips gives the same table as the bead rule for 1 to 7 squares; examples 2, 0, -1 and -1')
+out['ways'] = [['-'.join(map(str, s)), list(m), sorted([[[list(c) for c in d], g] for d, g in w] for w in ways(s, m))] for n in (3, 7) for s in parts(n) for m in parts(n)]
+
+
 # Share of the ways to split 1,000 squares that hold 1 to 20 ones, and the limit of the paper.
 N = 1000; cnt = [1]+[0]*N
 for k in range(1, N+1):
@@ -185,6 +212,8 @@ const fs=require('fs'),vm=require('vm');const window={};vm.runInNewContext(fs.re
 const L=window.playground.logic,T=JSON.parse(fs.readFileSync(0,'utf8')),same=(a,b,m)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(m+' '+JSON.stringify([a,b]).slice(0,300));k++};let k=0;
 const rule=new Map(T.rule.map(([a,b])=>[String(a),b]));for(const c of L.CIRCLES)c.forEach((s,i)=>{same(c[(i+1)%5],rule.get(String(s)),'circle');same(L.hour(c[(i+1)%5]),(L.hour(s)+1)%5,'hour')});same(new Set(L.CIRCLES.flat().map(String)).size,30,'shapes');
 for(const n in T.rows)for(const s in T.rows[n])same(L.partitions(+n).map(m=>L.character(s.split('-').map(Number),m)),T.rows[n][s],'row '+s);
+for(const [s,m,w] of T.ways){const mine=L.peels(s.split('-').map(Number),m);same(mine.map(x=>x.map(q=>[q.cells.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),q.sign])).map(x=>JSON.stringify(x)).sort(),w.map(x=>JSON.stringify(x)).sort(),'ways '+s+' '+m);same(mine.reduce((a,x)=>a+L.signOf(x),0),L.character(s.split('-').map(Number),m),'peeling '+s)}
+same(L.ENTRY,[2,0,-1],'small row');same(L.EXAMPLE.ways.map(L.signOf).sort(),[-1,-1,1],'example');same(L.TABLE,L.partitions(7).map(s=>T.rows[7][s.join('-')].slice().reverse()),'table on screen');
 same(L.LIMIT(1000),T.ones[0],'limit');const o=L.onesShare(1000,20).slice(1).reduce((a,b)=>a+b);if(Math.abs(o-T.ones[1])>1e-9||Math.abs(L.THETA-T.ones[2])>1e-12)throw Error('ones '+o);
 for(const s in T.folds){const [m,n]=s.split('x').map(Number);for(const [h,d] of T.folds[s])same(L.flipsLeft(Array.from({length:m},(_,i)=>h.slice(i*n,i*n+n))),d,'fold '+s);same(L.insideOut(m,n).length,L.farthest(m,n),'plan '+s)}
 same([L.farthest(3,3),L.farthest(3,4),L.farthest(10,10)],[8,14,330],'answers');same([L.reached(L.STAIRS).length,L.reached(L.BLOCK).length],[4,5],'flood');
