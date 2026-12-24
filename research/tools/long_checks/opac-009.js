@@ -16,4 +16,5 @@ const F = J(S.FLAT); ok.deepEqual(F, [1, 4, 8, 16, 32, 32]); ok.ok(J(S.inside).e
 for (const [t, a, b] of S.NEAR) { const l = [1, 2 + t, 2 * (2 + t), 2 * (2 + t) * (2 - t)]; ok.ok(Math.abs(a - (4 * t * (2 + t)) ** 2) < 1e-9); ok.ok(Math.abs(b - 4 * t * (2 + t) * l[3]) < 1e-9); } ok.ok(S.NEAR[2][2] / S.NEAR[2][1] > 90);
 for (const A of [S.DOT, S.RIVAL]) { ok.ok(nest(J(A))); ok.equal(sum(J(A).flat()), 15); } for (let x = 1; x < 6; x++) for (let y = x; y < 6; y++) { const n = A => J(A).filter(m => m.length === 2 && m[1] >= x && m[0] <= y).length; ok.ok(n(S.RIVAL) >= n(S.DOT)); }
 ok.deepEqual([0, 1, 2, 3, 4].map(v => J(P.LAND).filter(x => x === v).length), J(P.PAS));
+ok.deepEqual(J(S.ADD), [[5, 9, 12, 14, 15], [4, 8, 12, 14, 15]]);
 };
