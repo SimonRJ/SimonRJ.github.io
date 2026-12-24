@@ -12,7 +12,7 @@ const edgesOf = S => [...new Set(S.faces.flatMap(f => f.map((v, i) => [v, f[(i +
 // A hill of blocks for a list of numbers.
 const hill = (g, list, x, y, step, z, {k = () => 1, look = () => HUES[0], label = 1, size = 21} = {}) => list.forEach((v, i) => g.fade(k(i), () => { span(v).forEach(j => g.box(x + i * step - step * .4, y - (j + 1) * z, step * .8, z - 1.5, ...look(i, j), 3)); if (label) g.text(x + i * step, y + 17, v, size); }));
 const DENT = (cx, cy, r, k) => span(9).map(i => { const a = i * 2 * Math.PI / 9 + .3, q = i % 4 === 1 ? r * mix(1, .45, k) : r; return [cx + q * Math.cos(a), cy + q * Math.sin(a)]; });
-return {name: 'Counting the faces of a sphere: the problem', poster: 152, logic: {LISTS, H, G: Object.fromEntries(Object.entries(H).map(([k, v]) => [k, gsteps(v)])), BRUCKNER, EXPAND, TETRA, ICOSA, OCTAHEDRON, SPHERES: [39, 37, 2]}, scenes: [
+return {name: 'Counting the faces of a sphere: the problem', poster: 166, logic: {LISTS, H, G: Object.fromEntries(Object.entries(H).map(([k, v]) => [k, gsteps(v)])), BRUCKNER, EXPAND, TETRA, ICOSA, OCTAHEDRON, SPHERES: [39, 37, 2]}, scenes: [
   /* 1 */ [16, 'Wrapping a ball', (g, s) => {
     const turn = s * .35, P = OCTAHEDRON.points.map(p => project(p, turn)), at = i => [175 + P[i][0] * 128, 232 + P[i][1] * 128];
     solid(g, OCTAHEDRON, 175, 232, 128, turn, {dots: 0, ...(s > 8.4 && s < 11.2 ? {fill: C.gold, edge: C.brown} : {})});
