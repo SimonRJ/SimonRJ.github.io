@@ -269,6 +269,7 @@ $('#glossBtn').addEventListener('click', function () { toggleGloss(); });
 
 /* roadmap and glossary */
 $('#roadmap').innerHTML = P.roadmap.map(function (r, i) { return '<button type="button" data-go="' + r[0] + '"><b>' + (i + 1) + '</b><span>' + esc(r[1]) + '</span><small>' + esc(r[2]) + '</small></button>'; }).join('');
+math($('#roadmap'));
 $('#glossList').innerHTML = '<h2>Symbols in this paper</h2><dl>' + P.glossary.map(function (g) {
  return '<div><dt>' + tex(g[0]) + '</dt><dd>' + g[1] + ' <button type="button" class="see" data-go="' + g[2] + '">See it</button></dd></div>';
 }).join('') + '</dl>';

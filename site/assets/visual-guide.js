@@ -91,7 +91,7 @@ function related(){
  const label=document.createElement('h3');label.textContent='Explore the paper';more.append(label);
  for(const key of lesson.next){
   if(key===active||!items.has(key))continue;
-  const b=button(lesson.labels[lesson.next.indexOf(key)]+'  →',()=>watch(key));more.append(b);
+  const b=button(items.get(key).title+'  →',()=>watch(key));more.append(b);
  }
  if(active)more.append(button('Back to the opening example',()=>openIntro(at)));
 }
@@ -166,8 +166,7 @@ window.visualGuide={
   api={select,reveal};
   for(const [id,x] of Object.entries(h.P.x)){
    if(!x?.viz||items.has(x.viz)||!h.VIZ[x.viz])continue;
-   const t=document.createElement('div');t.innerHTML=x.head;h.math(t);t.querySelectorAll('.katex-mathml').forEach(n=>n.remove());
-   const title=lesson.labels[lesson.next.indexOf(x.viz)]||window.paperScenes?.[x.viz]?.title||t.textContent.replace(/\$/g,'');
+   const title=window.plainMath(lesson.labels[lesson.next.indexOf(x.viz)]||window.paperScenes?.[x.viz]?.title||x.head);
    items.set(x.viz,{id,title});menu.add(new Option(title,x.viz))
   }
   menu.options[0].textContent='Introduction + '+items.size+' illustrations';
