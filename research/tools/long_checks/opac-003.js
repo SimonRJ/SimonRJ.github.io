@@ -11,4 +11,6 @@ for (const n of [6, 17, 28]) ok.equal(parts(n).length, {6: 11, 17: 297, 28: 3718
 const C = [1, 1, 1, 1, 1], D = [1, -1, 1, -1, 1], q = Array(9).fill(0); C.forEach((a, i) => D.forEach((b, j) => { q[i + j] += a * b; })); ok.deepEqual(q, [1, 0, 1, 0, 1, 0, 1, 0, 1]);
 ok.deepEqual(J(S.EULER), [0, 1, -1, 2, -2, 3, -3].map(i => i * (3 * i - 1) / 2).sort((a, b) => a - b)); for (let i = -20; i < 20; i++) ok.ok(mod(i * (3 * i - 1) / 2, 5) < 3); for (let j = 0; j < 40; j++) { const r = j * (j + 1) / 2 % 5; ok.ok([0, 1, 3].includes(r)); ok.equal(r === 3, j % 5 === 2); }
 { const p = [1]; for (let i = 1; i < 60; i++) p[i] = 0; for (let k = 1; k < 45; k++) for (let i = k; i < 60; i++) p[i] += p[i - k]; ok.equal(sum(Object.values(S.BIG)), p[44]); for (let m = 0; m <= 42; m++) ok.ok(S.BIG[m] >= S.BIG[m + 1]); ok.equal(S.BIG[44], 1); ok.equal(S.BIG[43], 0); }
+// The rebuilt problem film: equal bowls, the parade of shapes, the four sizes for the comb.
+for (const [m, n, p] of P.DEAL) { ok.equal(parts(n).length, p); ok.equal(p % m, 0); } for (const [l, c] of P.PARADE) { ok.equal(sum(l), 9); ok.equal(c, crank(l)); } for (const [n, r] of P.SIZES) ok.equal(5 * r, parts(n).length);
 };
