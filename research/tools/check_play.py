@@ -206,6 +206,61 @@ assert Fraction(rainbow, 27) == Fraction(2, 9)                  # so some colour
 out['old'] = [math.factorial(k)*2**k for k in range(1, 10)]
 print('sunflowers: the column test is right for all', math.comb(27, 3), 'trios; 1960 limits', out['old'][:5])
 
+# ---- OPAC-018: arrows in exact numbers, as combinations of two starting arrows a and b with the given products.
+def arrows(aa, bb, ab):
+    ip = lambda v, w: v[0]*w[0]*aa+v[1]*w[1]*bb+(v[0]*w[1]+v[1]*w[0])*ab
+    def mirror(v, m):
+        c = 2*ip(v, m)/ip(m, m); return (v[0]-c*m[0], v[1]-c*m[1])
+    S = {(Fraction(1), Fraction(0)), (Fraction(0), Fraction(1))}
+    while True:
+        more = {mirror(v, m) for v in S for m in S}-S
+        if not more: return S, ip
+        S |= more
+kappa = {}
+for name, g, count in (('A2', (1, 1, Fraction(-1, 2)), 6), ('B2', (1, 2, -1), 8), ('G2', (1, 3, Fraction(-3, 2)), 12)):
+    S, ip = arrows(*map(Fraction, g)); assert len(S) == count
+    top = Fraction(0)
+    for v in S:                                                # v spans the line, w casts the shadow
+        for w in S:
+            stretch, steps, doubled = abs(ip(v, w)/ip(v, v)), abs(2*ip(v, w)/ip(w, w)), 2*ip(v, w)**2/ip(v, v)/ip(w, w)
+            assert steps.denominator == 1 and stretch*steps == doubled <= 2
+            if v not in (w, (-w[0], -w[1])): assert steps in (0, 1, 2, 3) and doubled < 2 and stretch <= max(doubled, 0); top = max(top, stretch)
+    kappa[name] = max(top, Fraction(1))
+assert kappa == {'A2': 1, 'B2': 1, 'G2': Fraction(3, 2)}
+# E8 from its diagram: take out one simple arrow, and cast its shadow on the slice of the other seven.
+edges8 = {(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (4, 7)}
+C8 = [[2 if i == j else -((i, j) in edges8 or (j, i) in edges8) for j in range(8)] for i in range(8)]
+ip8 = lambda v, w: sum(v[i]*C8[i][j]*w[j] for i in range(8) for j in range(8) if C8[i][j])
+unit = lambda i: tuple(int(i == j) for j in range(8))
+E = {unit(i) for i in range(8)}; new_roots = set(E)
+while new_roots:
+    new_roots = {tuple(x-(ip8(v, unit(i)) if j == i else 0) for j, x in enumerate(v)) for v in new_roots for i in range(8)}-E; E |= new_roots
+assert len(E) == 240
+def solve(M, y):
+    M = [[Fraction(x) for x in r]+[Fraction(b)] for r, b in zip(M, y)]; n = len(M)
+    for i in range(n):
+        k = next(k for k in range(i, n) if M[k][i]); M[i], M[k] = M[k], M[i]; M[i] = [x/M[i][i] for x in M[i]]
+        for k in range(n):
+            if k != i and M[k][i]: M[k] = [x-M[k][i]*z for x, z in zip(M[k], M[i])]
+    return [r[-1] for r in M]
+best8 = []
+for j in range(8):
+    I = [i for i in range(8) if i != j]; c = dict(zip(I, solve([[C8[a][b] for b in I] for a in I], [-C8[a][j] for a in I])))
+    parts8, left = [], set(I)                                  # c: minus the shadow, in the seven simple arrows
+    while left:
+        part = {min(left)}
+        while (grow := {b for b in left for a in part if C8[a][b]}-part): part |= grow
+        parts8.append(part); left -= part
+    f = {}
+    for part in parts8:
+        high = max((r for r in E if all(r[i] == 0 for i in range(8) if i not in part)), key=sum); k = max(part, key=lambda i: c[i]/high[i]); f[k] = Fraction(1, high[k])
+    assert max(sum(r[k]*v for k, v in f.items()) for r in E if r[j] == 0) == 1      # so the slice's own shape lies on one side
+    best8.append(sum(c[k]*v for k, v in f.items()))
+assert max(best8) == Fraction(59, 30) < 2
+print('shadows: 6, 8 and 12 arrows need', *(str(v) for v in kappa.values()), '; E8 with 240 arrows needs', max(best8))
+out['e8'] = float(Fraction(59, 30)); q = math.sqrt(3)/2
+out['sets'] = [sorted([round(float(x)-float(y)*k/2, 6)+0.0, round(float(y)*q, 6)+0.0] for x, y in arrows(*map(Fraction, g))[0]) for k, g in ((1, (1, 1, Fraction(-1, 2))), (3, (1, 3, Fraction(-3, 2))))]
+
 # ---- The page's own code gives the same answers.
 js = r'''
 const fs=require('fs'),vm=require('vm');const window={};vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),{window});
@@ -219,6 +274,11 @@ for(const s in T.folds){const [m,n]=s.split('x').map(Number);for(const [h,d] of 
 same([L.farthest(3,3),L.farthest(3,4),L.farthest(10,10)],[8,14,330],'answers');same([L.reached(L.STAIRS).length,L.reached(L.BLOCK).length],[4,5],'flood');
 same(L.after(3,3,L.PLAN),[[4,5,6],[5,6,7],[6,7,8]].map(r=>r.map(v=>v+L.after(3,3,L.PLAN)[0][0]-4)),'inside out');
 same(T.old.map((_,i)=>L.oldLimit(i+1)),T.old,'1960');same(L.COLOURING.filter(c=>new Set(c).size===3).length,2,'colouring');
+const near=(a,b,m)=>{if(!(Math.abs(a-b)<1e-9))throw Error(m+' '+a+' '+b);k++};
+[L.SMALL_SET,L.BIG_SET].forEach((S,i)=>same(S.map(x=>x.v.map(v=>Math.round(v*1e6)/1e6+0)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),T.sets[i],'arrows '+i));
+for(const S of [L.SMALL_SET,L.BIG_SET])for(const x of S)if(x.from){const v=L.flip(x.from,x.mirror);near(v[0],x.v[0],'flip');near(v[1],x.v[1],'flip')}
+[[1.5,1,1.5],[.5,2,1],[.5,3,1.5]].forEach((r,i)=>{const c=L.CASES[i];near(L.stretchOf(...c),r[0],'stretch');near(L.stepsOf(...c),r[1],'steps');near(L.doubled(...c),r[2],'doubled');const f=L.flip(...c);near(f[0]+r[1]*c[1][0],c[0][0],'whole steps');near(f[1]+r[1]*c[1][1],c[0][1],'whole steps')});
+near(Math.max(...L.BIG_SET.map(x=>L.stretchOf([1,0],x.v))),1.5,'longest shadow');near(L.size(L.BETA)**2,3,'length');near(L.E8,T.e8,'E8');same(L.FILMS.length,5,'films');
 console.log('page code agrees in '+k+' comparisons');
 '''
 r = subprocess.run(['node', '-e', js, str(ROOT/'assets/play.js')], input=json.dumps(out), text=True, capture_output=True)
