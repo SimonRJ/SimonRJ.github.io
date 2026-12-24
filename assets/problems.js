@@ -5204,11 +5204,29 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/stanley-11-problem.mp4",
-"poster": "problems/videos/stanley-11-problem.jpg"
+"poster": "problems/videos/stanley-11-problem.jpg",
+"long": {
+"id": "stanley-11-problem",
+"src": "/assets/long/stanley-11-problem.js?v=e1adc30b0f3f",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 },
 "solution": {
 "src": "problems/videos/stanley-11-solution.mp4",
-"poster": "problems/videos/stanley-11-solution.jpg"
+"poster": "problems/videos/stanley-11-solution.jpg",
+"long": {
+"id": "stanley-11-solution",
+"src": "/assets/long/stanley-11-solution.js?v=0a5799ee7891",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 }
 },
 "cite": {
