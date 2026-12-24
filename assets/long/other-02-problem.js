@@ -36,7 +36,7 @@ return {name: 'Counting folds with 8 flips: the problem', poster: 116, logic: {k
     g.say(on(s, 4.6), 514, 116, 'This is the **flip graph**: a map of all patterns.', {w: 230, tone: 'blue'}); g.say(on(s, 8), 514, 206, 'The top one has 4 lines. Its degree is $4$.', {w: 230, tone: 'gold'}); g.say(on(s, 12.4), 514, 286, 'This one has 2. Its degree is $2$.', {w: 230, tone: 'gold'}); g.say(on(s, 16.4), 514, 370, 'So the degree is the number of **ways out**.', {w: 230, tone: 'green'});
   }],
   /* 4 */ [22, 'Sort and count', (g, s) => {
-    const D = Object.keys(SMALL).map(Number); bars(g, D.map(d => SMALL[d]), {x: 30, y: 318, w: 350, h: 190, k: i => go(s, 1.4 + i * .5, 2 + i * .5), name: i => D[i], size: 19, look: i => s > 9 && i === 2 ? [C.gold, C.brown] : [C.mint, C.teal]}); g.say(on(s, 1), 204, 370, 'the degree: how many flips the pattern allows', {tone: 'bare', size: 17.5, w: 370});
+    const D = Object.keys(SMALL).map(Number); bars(g, D.map(d => SMALL[d]), {x: 30, y: 318, w: 350, h: 190, k: i => go(s, 1.4 + i * .5, 2 + i * .5), name: i => D[i], size: 19, look: i => s > 9 && i === 2 ? [C.gold, C.brown] : [C.mint, C.teal]}); g.say(on(s, 1), 204, 380, 'the degree: how many flips the pattern allows', {tone: 'bare', size: 17.5, w: 370});
     g.say(on(s, .3), 320, 38, 'A 3 × 3 sheet has ' + sum(Object.values(SMALL)) + ' patterns. Sort them by degree.', {w: 600, size: 20.5, tone: 'bare'});
     g.stack(s, [[6, 'Each bar shows how many patterns allow that many flips.'], [9, '$E_d(m,n)$: the number of patterns with $d$ flips on $m\\times n$ tiles', {tone: 'blue'}], [13.4, 'For example $E_4(3,3)=' + SMALL[4] + '$.', {tone: 'gold'}], [16.5, 'Can we find **a formula** for each bar, for every sheet?', {tone: 'green'}]], {x: 512, top: 78, w: 234, gap: 12});
   }],
@@ -98,14 +98,14 @@ return {name: 'Counting folds with 8 flips: the problem', poster: 116, logic: {k
   /* 14 */ [20, 'The question', (g, s) => {
     g.say(on(s, .3), 320, 40, 'Gupta’s **degree conjecture** for 8 flips', {tone: 'big', size: 23, w: 560});
     g.say(on(s, 1.8), 320, 112, '$\\deg R_{(a,b)}\\le 5\\qquad$ for every split $\\ a+b=8$', {w: 520, size: 24, tone: 'green'});
-    g.say(on(s, 4.4), 160, 210, '$a$ dips and $b$ peaks make $8$ flips', {w: 240, to: [434, 132], bend: -10, tone: 'blue'}); g.say(on(s, 8), 478, 210, '$R_{(a,b)}$ counts the patterns that are not of the easy kind.', {w: 270, to: [196, 134], bend: 12});
+    g.say(on(s, 4.4), 494, 210, '$a$ dips and $b$ peaks make $8$ flips', {w: 240, to: [470, 134], bend: 8, tone: 'blue'}); g.say(on(s, 8), 160, 210, '$R_{(a,b)}$ counts the patterns that are not of the easy kind.', {w: 270, to: [132, 134], bend: -8});
     g.say(on(s, 12), 320, 302, 'If it is true, the count $p_8$ has total degree $6$, and not $12$.', {w: 540, size: 19.5, tone: 'gold'}); g.say(on(s, 15.4), 320, 372, 'No red dot appears in the picture of its terms.', {w: 540, size: 19, tone: 'bare'});
   }],
   /* 15 */ [19, 'The question', (g, s) => {
     g.say(on(s, .2), 320, 36, 'The problem in one picture', {tone: 'big', size: 23, w: 500});
     const x = 74, y = 318, z = 34; axes(g, x, y, z, 6); powers(g, x, y, z, 6, (a, b) => [...(a + b <= 6 ? IN : OUT), go(s, .6 + (a + b) * .1, 1 + (a + b) * .1), 8]); g.grow([[x - 18, y - 6.5 * z - 6], [x + 6.5 * z + 6, y + 18]], go(s, 2.6, 3.6), C.rust, 4);
     g.stack(s, [[2, 'Folds are grids of numbers.'], [4.4, 'Flips are peaks and dips.'], [6.8, 'The count for 8 flips is a polynomial in $m$ and $n$.'], [9.8, '**Are all the red terms zero?**', {tone: 'gold', size: 20}]], {x: 500, top: 66, w: 262, gap: 9});
-    g.say(on(s, 13), 478, 366, 'Simon Watts answered it in a preprint in August 2026. **The next film shows how.**', {w: 296, size: 18.5, tone: 'green'});
+    g.say(on(s, 13), 320, 393, 'Simon Watts answered it in a preprint in August 2026. **The next film shows how.**', {w: 580, size: 18.5, tone: 'green'});
   }]
 ]};
 });

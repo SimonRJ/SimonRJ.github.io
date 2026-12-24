@@ -20,7 +20,7 @@ return {name: 'Counting folds with 8 flips: the solution', poster: 146, logic: {
   }],
   /* 2 */ [16, 'The answer', (g, s) => {
     g.say(on(s, .3), 320, 40, 'The proof has three steps.', {w: 600, size: 21, tone: 'bare'});
-    steps.forEach(([a, b], i) => g.fade(on(s, 1.4 + i * 3), () => { const y = 118 + i * 88; g.box(70, y - 34, 500, 68, HUES[i][0], HUES[i][1], 12, 2.4); g.disc(112, y, 21, '#fff', HUES[i][1], 2.6); g.text(112, y, i + 1, 23); g.text(150, y - 12, a, 21, C.ink, 'left'); g.text(150, y + 14, b, 18, C.soft, 'left', 500); if (i) g.arrow([320, y - 52], [320, y - 36], C.line, 4); }));
+    steps.forEach(([a, b], i) => g.fade(on(s, 1.4 + i * 3), () => { const y = 118 + i * 88; g.box(70, y - 34, 500, 68, ...HUES[[0, 5, 2][i]], 12, 2.4); g.disc(112, y, 21, '#fff', HUES[[0, 5, 2][i]][1], 2.6); g.text(112, y, i + 1, 23); g.text(150, y - 12, a, 21, C.ink, 'left'); g.text(150, y + 14, b, 18, C.soft, 'left', 500); if (i) g.arrow([320, y - 52], [320, y - 36], C.line, 4); }));
     g.say(on(s, 10), 320, 378, 'Gupta’s formula was found by fitting numbers. **The proof shows that it had to come out like that.**', {w: 560, size: 18.5, tone: 'gold'});
   }],
   /* 3 */ [23, 'A few numbers fix a formula', (g, s) => {
@@ -34,7 +34,7 @@ return {name: 'Counting folds with 8 flips: the solution', poster: 146, logic: {
   /* 4 */ [26, 'Step 1: a limit', (g, s) => {
     const Z = 64, x = 34, y = 84, at = ([i, j]) => [x + (j + .5) * Z, y + (i + .5) * Z], path = [[3, 4], [2, 4], [1, 4], [0, 4]], walk = go(s, 7.4, 11);
     PIC.forEach((r, i) => r.forEach((v, j) => { const dip = kind(PIC, i, j) < 0, shown = s < 14 || dip ? 1 : go(s, 14 + envelope([i, j]) * .5 + .8, 14.6 + envelope([i, j]) * .5 + .8); card(g, ...at([i, j]), Z - 4, shown > .5 ? v : '', ...(dip ? [C.sky, C.blue] : HUES[0]), C.ink, 27); }));
-    if (s > 7.4 && s < 13.6) { g.grow(path.map(at), walk, C.rust, 6); g.halo(1, ...at(path[0]), 24, s); }
+    if (s > 7.4 && s < 13.6) { g.grow(path.map(at).map(([a, b]) => [a + 19, b]), walk, C.rust, 6); g.halo(1, ...at(path[0]), 24, s); }
     g.say(on(s, .3), 320, 38, 'The key fact from Gupta: **the dips decide the whole pattern**.', {w: 610, size: 20, tone: 'bare'});
     g.stack(s, [[2.6, 'The dips are blue. This pattern has ' + DIPS.length + ' of them.', {tone: 'blue'}], [6.6, 'From any tile you can walk downhill, 1 at a time, until you reach a dip.'], [14, 'So rub out all other numbers. You can work them out again.', {tone: 'gold'}], [18.5, '$h(v)$ is the smallest value of “height of a dip + steps to it”.', {tone: 'green'}]], {x: 514, top: 72, w: 234, gap: 11});
   }],
@@ -70,7 +70,7 @@ return {name: 'Counting folds with 8 flips: the solution', poster: 146, logic: {
     g.say(on(s, .3), 320, 38, 'If $D$ is zero whenever $m=7$, then $m-7$ is a factor of $D$.', {w: 610, size: 19.5, tone: 'bare'});
     span(6).forEach(i => { g.fade(go(s, 2 + i * .4, 2.4 + i * .4), () => { g.box(42 + i * 94, 74, 86, 42, ...HUES[0], 8, 2); g.text(85 + i * 94, 95, 'm − ' + (i + 7), 18); }); g.fade(go(s, 7.4 + i * .4, 7.8 + i * .4), () => { g.box(42 + i * 94, 130, 86, 42, ...HUES[2], 8, 2); g.text(85 + i * 94, 151, 'n − ' + (i + 7), 18); }); });
     g.say(on(s, 4.8), 168, 208, 'Six rows give six factors.', {w: 280}); g.say(on(s, 10), 474, 208, 'Swapping $m$ and $n$ gives six more.', {w: 310});
-    g.say(on(s, 13), 320, 276, 'Multiply all twelve: the biggest term is $m^6n^6$, with total degree **12**.', {w: 590, size: 19, tone: 'gold'}); g.say(on(s, 17), 320, 330, 'But step 1 says that the total degree of $D$ is at most **11**.', {w: 590, size: 19, tone: 'red'}); g.say(on(s, 20.6), 320, 390, 'Only one way out: $\\ D=0$. **No other polynomial fits.**', {w: 590, size: 20, tone: 'green'});
+    g.say(on(s, 13), 320, 272, 'Multiply all twelve: the biggest term is $m^6n^6$, with total degree **12**.', {w: 590, size: 19, tone: 'gold'}); g.say(on(s, 17), 320, 332, 'But step 1 says that the total degree of $D$ is at most **11**.', {w: 590, size: 19, tone: 'red'}); g.say(on(s, 20.6), 320, 390, 'Only one way out: $\\ D=0$. **No other polynomial fits.**', {w: 590, size: 20, tone: 'green'});
   }],
   /* 11 */ [20, 'Step 2: 42 exact counts', (g, s) => {
     g.say(on(s, .3), 320, 38, 'So the formula is right for **all** sheets from 7 × 7 up.', {w: 600, size: 20.5, tone: 'bare'});
