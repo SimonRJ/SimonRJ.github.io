@@ -1,0 +1,622 @@
+@s \Delta_\mu | The determinant of the shape $\mu$: one column for each box, one row for each point.
+@s \Delta_D | The determinant of any set $D$ of $n$ boxes.
+@s \Delta_{21} | The determinant of the shape with two boxes below and one above.
+@s D_\mu | All combinations of $\Delta_\mu$ and its derivatives.
+@s I_\mu | The most special collision of shape $\mu$: all combinations of powers $x^iy^j$ whose box lies outside $\mu$.
+@s H_{n-1,n} | All pairs: a collision of $n$ points together with a smaller collision of $n-1$ of them.
+@s X_{n-1,n} | The same pairs, with the points listed in order.
+@s X_{n-1} | The ordered collisions of $n-1$ points.
+@s H_n | The Hilbert scheme: all collisions of $n$ points in the plane, including the case that all points are different.
+@s X_n | The same collisions together with an ordered list of the points.
+@s Z(n,l) | The polygraph: $n$ free points $P_j$ and $l$ points $Q_i$, each sitting on one of the $P_j$.
+@s R(n,l) | All polynomial functions on the polygraph $Z(n,l)$.
+@s W_f | The piece of the polygraph on which $Q_i$ sits on $P_{f(i)}$ for each $i$.
+@s \widetilde H_\mu | Macdonald’s symmetric polynomial for the shape $\mu$.
+@s \widetilde K_{\lambda\mu} | The number (a polynomial in $q$ and $t$) in front of $s_\lambda$ in $\widetilde H_\mu$.
+@s s_\lambda | The Schur polynomial of the shape $\lambda$.
+@s \mathrm{Alt}(h) | Add up $h$ over all renamings of the points, with a minus sign for the odd ones.
+@s \langle p,g\rangle_\mu | The coefficient of $\Delta_\mu$ in $\mathrm{Alt}(pg)$.
+@s \lambda\geq\mu | The first rows of $\lambda$ together have at least as many boxes as those of $\mu$.
+@s F_\mu | The list of all pieces of $D_\mu$, written as a symmetric polynomial.
+@s f^\lambda | The dimension of the piece of type $\lambda$. It is also the number of standard tableaux of this shape.
+@s J^d | All sums of products of $d$ elements of $J$.
+@s \lambda' | The shape $\lambda$ reflected at the diagonal.
+@s \binom{d+2}2 | The number $\frac{(d+2)(d+1)}2$, that is $1+2+\dots+(d+1)$.
+@s Y_t | The part of $Z(n,l)$ with $x_1=0$ on which $Q_1,\dots,Q_t$ do not use the point $P_1$.
+@s \varepsilon | A small number that shrinks to 0. It brings the points together.
+@s \tbinom{d+2}2 | The number $\frac{(d+2)(d+1)}2$, that is $1+2+\dots+(d+1)$.
+@l \mu | A shape made of $n$ boxes.
+@l \lambda | Another shape. It names a type of smallest piece.
+@l \Delta | A determinant.
+@l \partial | Differentiate instead of multiplying by the variable.
+@l \varepsilon | A small number that shrinks to 0.
+@l \alpha | With an index, a chosen number: the position of a row.
+@l \beta | With an index, a chosen number: the position of a column.
+@l n | The number of points and of boxes.
+@l l | The number of the points $Q_i$.
+@l i | A row, or a number that counts points.
+@l j | A column, or a number that counts points.
+@l x | The first coordinate, or with an index that of one point.
+@l y | The second coordinate, or with an index that of one point.
+@l z | The third coordinate in space.
+@l q | A parameter that records the degree in the $y$’s. As an index, a point number.
+@l t | A parameter that records the degree in the $x$’s. As an index, a step number.
+@l r | A degree in the $x$’s, or a number of points that have collided.
+@l s | A degree in the $y$’s, or a number of corners. With an index, a Schur polynomial.
+@l d | A dimension, or a number of factors.
+@l a | An exponent. With an index, the first coordinate of $Q_i$.
+@l b | An exponent or a basis element. With an index, the second coordinate of $Q_i$.
+@l c | A number.
+@l p | A polynomial. With an index, a power sum, a coefficient or a point number.
+@l g | A polynomial or function.
+@l h | A polynomial or function.
+@l f | A polynomial, or the rule that says which $P_j$ each $Q_i$ sits on.
+@l w | A renaming of the points.
+@l m | An element of the module.
+@l k | A whole number that counts.
+@l D | A set of boxes, or with an index the space of derivatives.
+@l I | The set of all polynomials that vanish on the collision.
+@l H | With an index, a space of collisions, or Macdonald’s polynomial.
+@l X | With an index, the space of ordered collisions.
+@l P | A point. With an index, one of the $n$ points.
+@l Q | A point that must sit on one of the $P$’s.
+@l J | All sums of products of a polynomial and an alternating one.
+@l K | With indices, one of Macdonald’s numbers.
+@l F | With an index, the list of pieces as a polynomial.
+@l M | A module: things that can be added and multiplied by polynomials.
+@l B | A set that will turn out to be a basis.
+@l R | A ring of functions.
+@l S | With an index, the group of all renamings.
+@l W | One piece of the polygraph.
+@l Y | With an index, a part of the polygraph.
+@l Z | The polygraph, or the union of some of its pieces.
+@l dim | The dimension: the number of independent elements.
+@l det | The determinant of the table.
+@l sign | $+1$ for an even renaming, $-1$ for an odd one.
+@l Alt | The alternating sum over all renamings.
+= 1t2yhuwd | block Abstract
+The page in three sentences | The abstract names the object, the theorem and the tools. | Come back to it at the end. | triangle
+= 1b5o6wt1o | To a partition \mu of n one attaches a determinant \Delta_\mu in 2n va
+One polynomial for each shape | Take $n$ boxes in a corner, and $n$ points in the plane with $2n$ coordinates in total. A determinant turns the shape into a polynomial in these coordinates. | Everything on this page starts from this polynomial. | grid
+= 1yefqg537 | The n! theorem states that the partial derivatives of \Delta_\mu span 
+Two statements | First: differentiating this polynomial in all possible ways gives exactly $n!$ independent polynomials. Second: from this one can conclude that certain numbers of Macdonald are never negative. | The first statement sounds like a simple exercise, but nobody could solve it for years. | try-2
+= 1bby7h92n | We explain Haiman’s proof through the isospectral Hilbert scheme of po
+The way to the proof | Mark Haiman translated the question into geometry: the space of all collisions of $n$ points. The polygraph theorem is the hard technical core. | The paper appeared in 2001 and is regarded as a masterpiece. | stages
+= rrb8kti | block 1. Introduction
+From a triangle to a theorem | We see the smallest interesting example, count its derivatives, and formulate the theorem. | You need only determinants and derivatives. | triangle
+= 4hug6jx | Take n points (x_1,y_1),\dots,(x_n,y_n) in the plane.
+The points | Points with letters instead of fixed numbers: each has two coordinates that may vary. | They are the variables of all polynomials here. | triangle
+= 12qn2991p | Take a shape \mu made of n boxes in the corner, with rows that do not 
+A shape | For example two boxes below and one above. The number of boxes equals the number of points. | The shape decides which powers are used. | grid
+= 8du1op1b | Each box has a position: row i=0,1,2,\dots and column j=0,1,2,\dots .
+Coordinates of a box | Counting starts at 0. The corner box is $(0,0)$, the one to its right $(0,1)$, the one above $(1,0)$. | The coordinates will become exponents. | grid
+= 2eez4y1h | Write one column of a table for each box and one row for each point.
+A square table | $n$ boxes and $n$ points give an $n\times n$ table. | A square table has a determinant. | grid
+= 1j3tqm1y | In it we put the number x^iy^j for this point.
+What stands in the table | For the box $(1,0)$ and the point $(x_2,y_2)$ it is $x_2^1y_2^0=x_2$. The corner box always gives 1. | Each box is a power product. | grid
+= 1oco3ptx | The determinant of the table is \Delta_\mu .
+The determinant | One number for the whole table, here a polynomial in all coordinates. It is 0 if two points coincide, because then two rows are equal. | It knows about collisions. That is why it is so useful. | grid
+= venh0kk | For \mu=(2,1) we get, up to sign,
+The smallest interesting example | The shape $(2,1)$ has the boxes $(0,0),(0,1),(1,0)$, so the powers are $1,\ y,\ x$. | We calculate everything for it. | triangle
+= 1mxpqyq29 | \Delta_{21}=\det\begin{pmatrix}1&x_1&y_1\\1&x_2&y_2\\1&x_3&y_3\end{pma
+It is an area | For the points $(0,0),(1,0),(0,1)$ the determinant is $\pm1$ and the area is $\tfrac12$. If the points lie on one line, both are 0. | So this polynomial has a simple meaning. | triangle
+= okyphx13 | Differentiating with respect to x_1 gives y_2-y_3 .
+Differentiate once | $x_1$ occurs only in the terms $x_1(y_2-y_3)$ (up to sign). So the derivative is the factor in the bracket. | Each derivative takes away one variable. | triangle
+= 1nsich7q | In this way we get y_2-y_3 , y_3-y_1 , y_1-y_2 .
+Three derivatives | One for each point. | They are not independent, as the next line shows. | triangle
+= x2hsba18 | These three have the sum 0, so only two are independent.
+One is superfluous | $(y_2-y_3)+(y_3-y_1)+(y_1-y_2)=0$. So the third is minus the sum of the first two. | We count only independent polynomials. | triangle
+= umfptvb | The same for x .
+The other variable | The derivatives with respect to the $y$’s give differences of the $x$’s, again two independent ones. | Together four polynomials of degree 1. | triangle
+= 1bv0ag912 | Differentiate once more, and we get constants.
+Differentiate twice | From $y_2-y_3$ we get $1$ or $-1$. | One more: the constant 1. | triangle
+= c9icwz10 | Together: 1+2+2+1=6=3! independent polynomials.
+Count | 1 of degree two, $2+2$ of degree one, 1 constant. Together 6, and $3!=3\cdot2\cdot1=6$. | Is this a coincidence? The theorem says no. | try-2
+= 85pa6q1z | Let D_\mu be the space of all combinations of \Delta_\mu and its deriv
+The space of derivatives | “Combinations” means that we may multiply by numbers and add. The dimension is the number of independent elements. | It is the object of the theorem. | triangle
+= ryfx5kj | Theorem 2 (The n! theorem).
+The theorem | It is named after the number it contains. | It was a conjecture for almost ten years. | try-2
+= etbcalw | \dim D_\mu=n! for every shape \mu with n boxes.
+Always n factorial | For 4 boxes there are five shapes, and each gives $4!=24$. The polynomials are quite different, but the count is always the same. | You can add up the counts by degree in the activity. | try-2
+= 1yum3ap22 | Adriano Garsia and Mark Haiman noticed this in the early 1990s and exp
+It looked easy | They had computed many examples and thought that a short argument would be enough. Many people tried in vain. | Simple statements can be deep. | try-2
+= 1sxj6v0x | In three dimensions the pattern breaks.
+Not in space | With three coordinates for each point the corresponding statement is false. | So a proof must use a special property of the plane. | two
+= a2pnb2o | For four points in space and the determinant with columns 1,x,y,z one 
+The counterexample | $4!=24$, but only 20 independent derivatives. The determinant is the volume of a tetrahedron (times 6). | It warns us: there is no general principle behind it. | try-2
+= msjlgyq | block 2. Macdonald polynomials
+Where the question comes from | Symmetric polynomials have been studied for 200 years. Macdonald found a family that unites many others. | His conjecture about positive numbers is the goal. | grid
+= hi5r1m1s | A polynomial is symmetric if it stays the same when we exchange its va
+Symmetric | $x_1x_2+x_1x_3+x_2x_3$ is symmetric, $x_1-x_2$ is not. | It is the world in which Macdonald worked. | grid
+= n79h0a2e | The most important symmetric polynomials are the Schur polynomials s_\
+Schur polynomials | For the shape $(2)$ and two variables: $x_1^2+x_1x_2+x_2^2$. Every symmetric polynomial is a combination of them. | They correspond to the smallest pieces of symmetric spaces. | grid
+= 13spgb20 | In 1988 Ian Macdonald found a new family \widetilde H_\mu with two ext
+Macdonald’s family | Think of two sliders, $q$ and $t$. For each position you get a family of symmetric polynomials. | We use a slightly changed version that is better suited to positivity. | try-0
+= 1ar3a4y1u | For special values of q and t it gives almost all families that were k
+One family for all | Move the sliders to special positions, and well-known families appear. | It explains why the discovery was so important. | try-0
+= qiwe1a17 | Written with Schur polynomials, they look like this:
+The question about the coefficients | Which numbers stand in front of the Schur polynomials? | They depend on $q$ and $t$. | try-0
+= 1835kas1c | \widetilde H_\mu=\sum_\lambda\widetilde K_{\lambda\mu}(q,t)\,s_\lambda
+The expansion | A sum over all shapes $\lambda$ with $n$ boxes. The coefficient is Macdonald’s number for the two shapes. | They can be printed in a table. | try-0
+= ni14bgv | For three boxes the coefficients are:
+A table for three boxes | For the shape $(2,1)$ the coefficients are $1$, $q+t$ and $qt$. | All of them have only plus signs. | try-0
+= 1bs7nhh2f | Each \widetilde K_{\lambda\mu}(q,t) is a polynomial in q and t whose c
+Macdonald’s positivity conjecture | By definition these numbers are fractions with complicated denominators. Yet in all examples they are polynomials with coefficients like $0,1,2,\dots$ | It is Theorem 4 and Stanley’s problem 13. | try-0
+= f5nhn3f | What do they count?
+Positive numbers should count something | If a number is always a whole number from 0 upwards, there is probably a set with this many elements. | Finding it is the way to a proof. | try-2
+= 16mhq7e | Here D_\mu comes in.
+The answer | The space of derivatives has the right size and the right structure. | Garsia and Haiman had this idea. | triangle
+= pziya61a | If we rename the points, \Delta_\mu at most changes its sign.
+Exchange two points | Two rows of the table are exchanged, so the determinant changes its sign. | The space of derivatives is therefore mapped to itself. | grid
+= qd0z50z | So the group S_n of all renamings acts on D_\mu .
+A symmetry group | For three points there are 6 renamings. Each one moves the elements of $D_\mu$ around. | Spaces with symmetry can be taken apart. | try-0
+= 1e17cug10 | Such a space can be cut into smallest pieces.
+Smallest pieces | A piece is smallest if it contains no smaller part that is mapped to itself. | They are the atoms of representation theory. | try-0
+= qskkdb1b | There is one type of smallest piece for each shape \lambda .
+Types of pieces | For three points there are three types: $(3)$, where nothing changes; $(1,1,1)$, where the sign changes; and $(2,1)$ of dimension 2. | The same shapes appear again. | try-0
+= 9iaole1n | Moreover, we can sort D_\mu by the degree r in the x_i and the degree 
+Sort by degree | Differentiating lowers the degrees separately. So each element is a sum of parts with fixed degrees in $x$ and in $y$. | We get two numbers for each piece, $r$ and $s$. | triangle
+= gfe97a30 | The coefficient of t^rq^s in \widetilde K_{\lambda\mu}(q,t) is the num
+Theorem 4: what the numbers count | In the example the area is of type $(1,1,1)$; its derivatives of degree 1 form two pieces of type $(2,1)$: one in $x$, one in $y$. That gives $t+q$. | A number of pieces is never negative. So the conjecture follows. | triangle
+= z078x6j | block 3. The upper bound
+One half is easy | We prove completely that there are at most $n!$ independent derivatives. | The other half is the hard one. | collide
+= 1dta1n622 | Let us call a polynomial alternating if it changes its sign when two p
+Alternating polynomials | $x_1-x_2$ is alternating. All determinants $\Delta_D$ are alternating. | They are the natural surroundings of $\Delta_\mu$. | grid
+= 8xmkfn1x | For a polynomial h let \mathrm{Alt}(h)=\sum_w\mathrm{sign}(w)\,w h , s
+Make a polynomial alternating | For two points: $\mathrm{Alt}(x_1)=x_1-x_2$, and $\mathrm{Alt}(x_1+x_2)=0$. | It is a machine that produces alternating polynomials. | grid
+= 1ed49kt3o | For each set D of n different boxes, in the corner or not, there is a 
+The building blocks | The determinants $\Delta_D$ form a basis of all alternating polynomials, one for each set of $n$ boxes. The set need not have the form of a shape. | So we can speak of the coefficient of $\Delta_\mu$. | grid
+= 1sckrw51l | Let \langle p,g\rangle_\mu be the coefficient of \Delta_\mu in \mathrm
+A pairing | From two polynomials we make one number. Multiply, alternate, and read off one coefficient. | It turns the problem into a question about the rank of a table. | grid
+= 1nyplbts | The rank of this pairing is \dim D_\mu .
+Lemma 5: the rank is what we look for | The number of independent derivatives is equal to the rank of this pairing. | The rank can be estimated. | collide
+= 14bpeqw1d | For polynomials f,h let (f,h) be the constant term of f(\partial)h .
+Differentiate instead of multiply | $f(\partial)$ means: replace each variable by the derivative. For $f=x$, $h=x$ the result is 1. | It is a classical trick for comparing polynomials. | triangle
+= 13d1t427 | Two different products of powers have the value 0, and a product with 
+Products of powers are perpendicular | $x^2$ against $x^2$ gives $2$, against $xy$ or $x^3$ it gives $0$ as constant term. | So the product behaves like the usual scalar product. | triangle
+= 1ew45cc20 | So the coefficient of \Delta_\mu in \mathrm{Alt}(h) is a fixed positiv
+Read off a coefficient | The coefficient of $\Delta_\mu$ can be found by this product. | Coefficients become derivatives. | grid
+= 15910v12g | With h=pg we see that \langle p,g\rangle_\mu is, up to this number, th
+The pairing with derivatives | Differentiate $\Delta_\mu$ with $p$ and then with $g$, and take the constant term. | Now the derivatives of $\Delta_\mu$ appear. | triangle
+= 10vpv6zy | It is 0 for all g only if p(\partial)\Delta_\mu=0 .
+When p does not count | If the polynomial $p(\partial)\Delta_\mu$ is not 0, some further derivative turns it into a constant different from 0. | So $p$ is invisible only if its derivative is 0. | triangle
+= 1kh6hyg1z | So the rank is the number of independent polynomials p(\partial)\Delta
+The rank is the dimension | Independent rows of the pairing correspond to independent derivatives. | The lemma is proved. | triangle
+= 1qyflnla | \dim D_\mu\leq n! .
+Theorem 6: at most n factorial | The bound holds for every shape. The proof lets $n$ points collide. | It has three steps. | collide
+= ip74ppg | Points in the shape.
+Step 1: a picture of the shape | We place the points where the boxes are. | Then we shrink the picture. | collide
+= jer4sw1j | Choose different numbers \alpha_0,\alpha_1,\dots and \beta_0,\beta_1,\
+Free choices | Any numbers will do, as long as they are different. | They make the lines crooked but keep the pattern. | collide
+= 135cdlc23 | For \varepsilon\gt0 and each box (i,j) of \mu take the point (\varepsi
+One point for each box | Boxes in the same row get the same first coordinate, boxes in the same column the same second. | So the points form a grid pattern in the form of the shape. | collide
+= 1cajzjo1l | These are n different points that form a crooked picture of the shape.
+All different | Different boxes give different points. | As long as $\varepsilon\ne0$ there is no collision. | collide
+= 1kiqtpl13 | For \varepsilon\to0 they all run into the origin.
+The collision | Halve $\varepsilon$ again and again: the picture shrinks to one point but keeps its form. | It is the most important idea: the collision remembers the shape. | collide
+= xg6pzuj | Powers on these points.
+Step 2: which powers are needed? | On finitely many points many polynomials take the same values. | We choose the powers that belong to the shape. | collide
+= 1xcdk1a2m | On these points each product x^ay^b can be written in exactly one way 
+The powers of the shape suffice | $n$ points and $n$ powers: every list of values can be produced in exactly one way. | So every other power can be replaced. | collide
+= 1bbsf4i4f | To see this, use the products (x-\varepsilon\alpha_0)\cdots(x-\varepsi
+Helpful products | Such a product is 0 on whole rows and columns of points. With these one can fix the values one after the other. | It is like the interpolation of a curve through given points. | collide
+= 16ckied2r | If (a,b) is not in \mu , only smaller powers are needed, and each time
+A power of ε is left over | The degrees on both sides must fit. If only smaller powers appear, factors $\varepsilon$ must fill the gap. | It will tell us what happens in the limit. | collide
+= 3cf9rgo | So all coefficients tend to 0.
+In the limit they vanish | $\varepsilon\to0$ makes all these coefficients 0. | So powers outside the shape disappear. | collide
+= k7eh3fn | The pairing on these points.
+Step 3: compare determinants | We insert the colliding points into the alternating polynomials. | Then we divide by $\Delta_\mu$. | collide
+= mz17e11d | Let \Delta_D(\varepsilon) be the value of \Delta_D at our n points.
+Numbers instead of polynomials | For each $\varepsilon$ the determinant is a number. | We let $\varepsilon$ go to 0. | collide
+= 3lfyre21 | By what we have just seen, \Delta_D(\varepsilon)/\Delta_\mu(\varepsilo
+All other determinants become negligible | They contain a column with a power outside the shape, and such columns become small. | Compared with $\Delta_\mu$ they disappear. | collide
+= 1i86i46b | For D=\mu it is 1.
+The one that remains | The quotient of a number with itself. | Only the coefficient of $\Delta_\mu$ survives. | collide
+= 1bb56ep3d | Therefore the value of \mathrm{Alt}(pg) at our points, divided by \Del
+The pairing as a limit | We can read off the pairing from the values at the colliding points. | At the points the rank is easy to see. | collide
+= 7d2kb1o | The value of \mathrm{Alt}(pg) at a list P of points is \sum_w\mathrm{s
+A sum with n factorial terms | One term for each renaming of the points. | We count the terms. | collide
+= izcilz1s | This is a sum of n! tables of the form “number of the row times number
+Each term is a simple table | A multiplication table like $1\times1,1\times2,\dots$ has rank 1, because all rows are multiples of one row. | The rank of a sum is at most the sum of the ranks. | collide
+= 6alklzi | So its rank is at most n! .
+At most n factorial | $n!$ tables of rank 1. | It holds for every $\varepsilon$. | collide
+= 1ooae0pw | In a limit the rank can drop, but not rise.
+What happens in the limit | The table $\begin{pmatrix}1&0\\0&\varepsilon\end{pmatrix}$ has rank 2, and in the limit rank 1. The rank can fall but never jump up. | So the bound remains true. | collide
+= 15dd5g8f | Hence \dim D_\mu\leq n! .
+The easy half is proved | At most $n!$ independent derivatives. | Now we understand what the hard half means. | collide
+= 1dc0uow10 | So Theorem 2 says that the rank does not drop.
+What is left to show | During the collision nothing may be lost. | It is a statement about the behaviour in the limit. | collide
+= 1ojea6013 | For a single family of points this is hard to see.
+One collision alone does not tell us | The shapes behave differently, and no common reason is visible. | So one needs a new point of view. | two
+= 1z0onng1r | Haiman therefore looks at all collisions together, as one geometric ob
+Look at all collisions at once | All possible collisions form a smooth space with many symmetries. | There one can use the tools of geometry. | two
+= 1g0767su | block 4. The Hilbert scheme of points
+The space of all collisions | It is called the Hilbert scheme. We see what one of its points is. | It is the stage of the whole proof. | two
+= 1h6yhwsp | How do we describe a collision?
+What remains after a collision? | If two points meet, “one point, counted twice” is not enough: one also wants to know from which direction they came. | Polynomials can remember this. | two
+= 1li4yxou | By the polynomials that vanish on it.
+Use the equations | Instead of the points we take all polynomials that are 0 there. | This makes sense even in the limit. | two
+= h75f8u1z | For n different points let I be the set of all polynomials f(x,y) that
+The ideal of n points | It is closed under addition and under multiplication by any polynomial. Such a set is called an ideal. | The ideal determines the points. | two
+= 6bqe3f1g | Then among all polynomials modulo I exactly n are independent.
+How much is left | Two polynomials count as equal if they agree on the $n$ points. A list of $n$ values can be chosen freely. | So $n$ is the “size” of the ideal. | two
+= 3hkhwq2n | In general the Hilbert scheme H_n is the set of all ideals I for which
+The definition | All ideals of size $n$, whether they come from different points or from a collision. | It is the space $H_n$. | two
+= cj2scn3o | For two points that collide, I remembers the direction in which they m
+Two points | Think of two cars that crash: afterwards you see the place and the direction. Here the direction is a line through the point. | You can turn the line in the picture. | two
+= 10hrihb19 | For three and more points there are richer collisions.
+More points | Three points can collide along a curve, or from all sides. | The collisions become a rich world. | corners
+= efmv52d | The most special ones belong to shapes: I_\mu contains all combination
+The special collisions | For the shape $(2,1)$: all polynomials without the terms $1,x,y$. Only the shape matters, no direction is preferred. | There is one for each shape. | corners
+= 1dx6ijc13 | The points in the proof of Theorem 6 run into I_\mu .
+Our crooked pictures | They end exactly at the special collision of the same shape. | So the collision of Section 3 is a path in $H_n$. | collide
+= 1wg6etun | Fact 7 (quoted without proof).
+A fact that we borrow | It was proved by John Fogarty in 1968. | It is quoted without proof. | two
+= 128sxpj16 | H_n is smooth and connected and has the dimension 2n .
+A smooth space | $n$ points have $2n$ coordinates, so the dimension is $2n$. Smooth means: no corners or creases, although collisions look so complicated. In three-dimensional space this fails. | It is the reason why the plane is special. | two
+= 1th8qdu1k | Each point of H_n can be moved to one of the I_\mu by stretching the p
+Every collision can be simplified | Stretch both axes differently and more and more. Every collision then moves to one of the special ones. | So it is enough to understand the special ones. | corners
+= 6jmxgds | We need the points in a fixed order.
+Points with names | The numbers of derivatives have to do with renamings, so the points need names. | We pass from $H_n$ to a larger space. | collide
+= gbefrg3f | The isospectral Hilbert scheme X_n consists of all pairs of an ideal I
+The larger space | A point of $X_n$ is a collision together with an ordered list. A point where two have met occurs twice in the list. | It is the second main object. | collide
+= 9s4y891c | If all points are different, there are n! lists for the same I .
+Many lists | Three different points can be ordered in 6 ways. | So above such a collision there are $n!$ points. | collide
+= 1s3wjn810 | If all points collide, there is only one list.
+Only one list | If all points are equal, the order cannot be seen. | $n!$ lists have become a single one. | collide
+= twcmf71y | But this one should count n! times, just as the number 0 counts twice 
+It should count n factorial times | $x^2=0$ has one solution, but it counts twice, because it is the limit of two solutions. | Multiplicity makes the count constant. | collide
+= jq8ojac | Does it really?
+The critical question | For complicated spaces the multiplicity can be wrong. | It is exactly the question of the theorem. | collide
+= 1p5xabvk | This is the key question.
+The heart of the matter | If the count is right everywhere, the $n!$ theorem follows. | The next theorem says this precisely. | collide
+= t4qwqol | Theorem 8 (proof sketched).
+A theorem with a sketched proof | It connects derivatives with geometry. | Only the main steps are given. | stages
+= o18wpv26 | For a shape \mu the following are equivalent: \dim D_\mu=n! ; and X_n 
+Two ways of saying the same thing | Gorenstein is a word for a good kind of singularity: a point may be sharp, but its functions still have a perfect pairing. The count is then $n!$. | So one has to prove a property of the space $X_n$. | collide
+= gd1b9md | Sketch of proof.
+The two directions | First from the number to the geometry, then back. | It is an “if and only if”. | collide
+= 11wwh282t | The pairing can be defined for every I in H_n : replace the coefficien
+A pairing at every collision | Until now it belonged to a shape. Now every collision has one. | So we can move from one to the next. | collide
+= 1wwa0dcw | Its image is the ring of functions on X_n .
+What the pairing sees | Two functions are the same for the pairing if they agree on $X_n$. | The rank is the number of independent functions. | collide
+= gqadqzs | For different points the rank is n! .
+The easy places | For different points there are $n!$ lists, and a function can have any values on them. | Here the rank is full. | collide
+= cupsit1g | If the rank is still n! at I_\mu , then it is n! in a whole neighbourh
+Full rank is stable | If a determinant is not 0, it stays so after a small change. | So the property spreads to the neighbours. | collide
+= ka14hf2c | Then the functions on X_n form a bundle of spaces of the constant dime
+A bundle | At each place of $H_n$ there is a space of the same dimension, like the threads of a brush. | Nothing jumps. | collide
+= 1psg8x9r | This is the Gorenstein property.
+The name for this | A perfect pairing on the functions is what Gorenstein means here. | The first direction is done. | collide
+= 7jxn09z | Conversely, let X_n be Gorenstein above I_\mu .
+The other direction | Now the geometry is given, and we want the number. | We look at the special collision. | collide
+= 113v62l1s | Then the fibre has the dimension n! , and each renaming acts on it as 
+The right dimension | The functions above the collision form a space of dimension $n!$, with the same symmetry as the $n!$ lists. | It is the count with multiplicity. | collide
+= d1kfya24 | In a Gorenstein fibre there is one element, up to factors, that lies i
+A bottom element | In a Gorenstein situation there is one smallest ideal that is not 0. | It is a test: whatever is lost must contain this element. | collide
+= wykjzm15 | It changes its sign at each exchange, like \Delta_\mu .
+Its symmetry | It has the same kind of sign change as our determinant. | So it is connected with $\Delta_\mu$. | collide
+= p8r3qa1w | If the pairing had a kernel, this element would be in it, and \Delta_\
+Suppose something is lost | Then the bottom element would be lost too. | We look at the consequence. | collide
+= 1wb8f8tc | That is absurd.
+A contradiction | $\Delta_\mu$ is certainly not 0. So nothing is lost, and the rank is $n!$. | The equivalence is explained. | collide
+= 1ccm7zkr | block 5. The geometric induction
+From n − 1 to n | The property is proved step by step, one point at a time. | There is a space that connects both levels. | bridge
+= i8lz5d21 | For every n the space X_n is Gorenstein (and normal, which is another 
+Theorem 9: the space is good | It is the geometric form of the $n!$ theorem. | With Theorem 8 it gives Theorem 2. | bridge
+= 1j1zvui | The idea is induction.
+One point more each time | For one point everything is trivial. | The question is how to get from $n-1$ to $n$. | stages
+= 1ohqqqly | Suppose we know the theorem for n-1 points.
+The assumption | The spaces with fewer points are good. | We build a bridge to the next one. | stages
+= kibbls27 | Let H_{n-1,n} be the space of all pairs of a collision of n points and
+The bridge | A point of the bridge is a collision together with a smaller one inside it, as if one point had been removed. | It lies above both levels. | bridge
+= zkruvi1i | There are two maps: forget the larger one, or forget the smaller one.
+Two ways down | From the bridge one can go to the smaller or to the larger collision. | First up from $n-1$, then down to $n$. | bridge
+= ftnfk9w | The bridge space is smooth (Tikhomirov).
+The bridge has no corners | It is a borrowed result. | Smooth spaces are the best surroundings for such arguments. | bridge
+= o11nv51z | So the space X_{n-1,n} of ordered lists above it inherits the Gorenste
+Going up is easy | The good property of $X_{n-1}$ passes to the ordered bridge. | Half of the way is done. | bridge
+= 1dgmqct14 | The map X_{n-1,n}\to X_n forgets the smaller collision.
+Going down | We forget which smaller collision was chosen. | Can the good property be lost? | bridge
+= 197nk351t | For different points nothing is forgotten, since the removed point P_n
+Usually nothing is forgotten | If the points are different, the removed one is known from the list. | So for most points the map is one-to-one. | bridge
+= 1cdazyz1c | Only above rich collisions many choices become one point.
+Where it becomes difficult | A rich collision contains many smaller ones; they are pressed together to one point. | How many are there? | corners
+= 1annt2j1d | One has to show that no information about functions is lost.
+What must be shown | Every function above must come from a function below. | Three facts are needed. | bridge
+= 1ic3jghy | For the step down three things are needed.
+Three facts | A count of corners, a separation into groups, and an independence statement. | The third is the hard one. | corners
+= 146ypq9k | Lemma 10 (proof sketched).
+A lemma with a sketched proof | It bounds the number of choices. | Only the idea is given. | corners
+= 81xxcq32 | If the choices of the smaller collision form a space of dimension d at
+Lemma 10: many choices need many points | One free parameter needs at least 3 points, two need 6, three need 10. | So bad places are rare. | corners
+= gd1b9md.2 | Sketch of proof.
+The idea | Look at the special collisions only. | There one can count boxes. | corners
+= pjwwtf1b | The dimension d is largest at the special collisions I_\mu .
+The worst cases | Every collision can be moved to a special one, and the number of choices does not fall on the way. | So shapes are enough. | corners
+= 1gg03my2c | There the smaller collisions correspond to removing a box from a corne
+Remove a corner | A box can be taken away only if it is at a corner. For $(2,1)$ there are two corners. Mixtures of both are possible too: one free parameter. | With $s$ corners there are $s-1$ parameters. | corners
+= fnxvx91e | A shape with s corners has at least 1+2+\cdots+s=\tbinom{s+1}2 boxes.
+Corners cost boxes | A staircase with $s$ steps has $1+2+\dots+s$ boxes, and no shape with $s$ corners is smaller. For $s=2$: 3 boxes. | With $s=d+1$ this is the lemma. | corners
+= 3bc7bb2z | The second thing: away from the locus where all y -coordinates are equ
+The second fact | If two points have different heights $y$, they are not all together. The points fall into two groups that do not influence each other. | So a large problem becomes two smaller ones. | two
+= 1hivcyf10 | There the statement follows from smaller n .
+Smaller n | For each group the theorem is known. | Nothing new has to be shown there. | stages
+= 2acgrc1g | The third thing is what remains: near the points with y_1=\cdots=y_n .
+The third fact | There remains the place where all points have the same height. | The difficulty is concentrated here. | sit
+= 9tbfwm25 | There one needs to know that the coordinates y_1,\dots,y_n are indepen
+Independent heights | “Free” means: every function can be written in exactly one way with basis functions and polynomials in the $y$’s as coefficients. | It is stronger than ordinary independence. | sit
+= 18rjwsi3b | Let J be the set of all sums of products of a polynomial and an altern
+Two sets of polynomials | $J$ contains everything that has an alternating polynomial as a factor, and sums of such products. | They describe the collisions. | sit
+= 1dlqooj1b | Then J^d is a free module over the polynomials in y_1,\dots,y_n .
+Theorem 11: these sets are free | Each element has unique coordinates, which are polynomials in the heights. | It follows from the polygraph theorem in Section 6. | sit
+= medi963s | The space X_n arises from the space of all lists of n points by blowin
+Blowing up | At a collision all alternating polynomials are 0, but their quotients can have limits. These limits tell from which direction the points came. | So $X_n$ can be built from $J$. | two
+= ozaov0v | So the J^d contain everything about X_n .
+Nothing else is needed | Whoever knows all $J^d$ knows $X_n$. | A geometric question becomes algebra. | sit
+= u26pvw32 | If Theorem 11 is granted, a general criterion about functions with sma
+Finish the step | The first and the third fact together make the criterion work for more than three points. | It is quoted from the paper. | stages
+= 1s1vmooo | For n\leq3 one checks n! by hand.
+Small cases | For one, two and three points the number $n!$ can be checked directly; we did it for the triangle. | So the induction has its start. | triangle
+= 1tdrvw3g | block 6. Polygraphs
+The technical core | A new and simple object: points that must sit on other points. | Its functions are free, and everything follows from this. | sit
+= v70xlh1i | Take n points P_1,\dots,P_n in the plane and l further points Q_1,\dot
+Two kinds of points | The $P$’s are like chairs that may be moved, the $Q$’s like people. | There are $n$ chairs and $l$ people. | sit
+= 533dcz12 | The only rule is: each Q_i must lie on one of the P_j .
+The only rule | Everybody must sit. Several people may share a chair, and chairs may stand on top of each other. | From this simple rule a rich space arises. | sit
+= 14yhfid1c | All such configurations together form the polygraph Z(n,l) .
+The polygraph | All possible situations together. | We study functions on this space. | sit
+= 1cubrit17 | For each of the n^l choices f there is one flat piece W_f .
+Its pieces | A choice says who sits where. With 2 chairs and 3 people there are $2^3=8$ choices. | So the space consists of $n^l$ flat pieces. | sit
+= w3rjpiz | The P_j can be moved freely, and the Q_i follow.
+Each piece is simple | When the chairs move, the people move with them. So the piece is just the space of all positions of the chairs. | Complicated is only how the pieces meet. | sit
+= 1g253jj15 | Let R(n,l) be the ring of polynomial functions on Z(n,l) .
+The functions | A function on the polygraph is one polynomial for all pieces. | They form a ring. | sit
+= 1wbqthe1f | We write (x_j,y_j) for the coordinates of P_j and (a_i,b_i) for those 
+Names for the coordinates | $x,y$ for the chairs, $a,b$ for the people. On a piece $a_i=x_{f(i)}$ and $b_i=y_{f(i)}$. | We need them for the basis. | sit
+= cw9ycep | Theorem 12 (Polygraph theorem).
+The theorem | It is the main technical result of the paper. | Its proof is the longest part of the paper. | stages
+= cj41ll1j | R(n,l) is a free module over the polynomials in y_1,\dots,y_n , for al
+The functions are free | Every function on the polygraph is a unique combination of basis functions, with polynomials in the heights as coefficients. | No hidden relation exists between the heights. | sit
+= 1mmd9sxt | Proof of Theorem 11 from Theorem 12.
+What it gives | We prove the third fact from it. | It is a complete proof. | sit
+= 7sgyobu | The renamings of Q_1,\dots,Q_n act on R(n,n) .
+n people, n chairs | People may exchange their names. | So a symmetry group acts. | sit
+= rdiceh1v | Let R' be the part of all functions that change their sign when two Q 
+The alternating part | Functions that change their sign if two people are exchanged. | We compare them with $J$. | sit
+= 1pu7zw52s | By averaging with signs, R(n,n) splits into R' and a rest, so R' is fr
+A part of a free module | The average with signs splits every function into an alternating part and a rest. A direct part of a free graded module is free. | So $R'$ is free. | sit
+= 957fqe9 | Let p be in R' .
+Take one such function | We ask by how many values it is determined. | It turns out: by its values on one piece. | sit
+= 1pxc4en17 | If f(i)=f(j) for two different i,j , then Q_i=Q_j on the piece W_f .
+Two people on one chair | On this piece they are always at the same place. | We exchange them. | sit
+= 1jmigs819 | Exchanging them changes nothing, but also the sign of p .
+The function is 0 there | It equals its own negative. | So such pieces do not count. | sit
+= 1xgemv52e | The remaining pieces belong to the n! permutations f , and the renamin
+The remaining pieces | Everybody has a chair of his own. There are $n!$ such ways, and exchanging names leads from one to the other. | One of them is enough. | sit
+= 11hp29o1g | So p is known if we know it on the single piece where Q_i=P_i for all 
+One piece knows everything | Person $i$ on chair $i$. | We restrict the function to this piece. | sit
+= 17h8ngo13 | On this piece p becomes a polynomial in the x_j,y_j .
+It becomes a polynomial | People and chairs have the same coordinates there. | We ask which polynomials occur. | sit
+= x019tyf | Which ones appear?
+The question | We compare with the definition of $J$. | It fits exactly. | sit
+= jisbv31x | A function in R' is a sum of polynomials in x,y times alternating poly
+The form of such functions | Any polynomial in the chairs times an alternating one in the people. | It is what alternating means here. | sit
+= bvg2d511 | If we put Q_i=P_i , we get exactly the elements of J .
+Put people and chairs together | We get sums of products of a polynomial and an alternating one: the definition of $J$. | So both sets are the same. | sit
+= v8h3vx10 | So R' and J are the same as modules, and J is free.
+J is free | For $d=1$ Theorem 11 is proved. | Now the powers. | sit
+= 532gjj1u | For J^d take l=nd , divide the Q ’s into d blocks of n points, and do 
+The powers | $d$ groups of $n$ people each. Every group gives one factor from $J$. | Theorem 11 is proved completely. | sit
+= 11bed46w | block 7. Freeness of the polygraph ring
+Why is it free? | We prove the case of one person completely and then explain the plan for the general case. | It shows the typical method. | sit
+= 1siwswk11 | R(n,1) is free over the polynomials in y_1,\dots,y_n .
+Lemma 13: one person | For $l=1$ and any number of chairs. | The proof is an induction on the number of chairs. | sit
+= 1b4hr641e | Let W be the piece Q=P_n , and let Z' be the union of the other pieces
+Cut the space in two | Either the person sits on the last chair, or on one of the others. | We compare functions on both parts. | sit
+= 1asgcio1c | Functions on Z' are R(n-1,1) with the free extra variables x_n,y_n .
+The second part | It is a smaller polygraph, together with the last chair, which moves freely. | It is known by induction. | sit
+= 8i847k17 | The piece W meets Z' where Q=P_n lies on one of P_1,\dots,P_{n-1} .
+Where the parts meet | The person sits on the last chair, and this stands at the place of another chair. | It is the common border. | sit
+= 3kcioy17 | This is again a polygraph Z(n-1,1) , with P_n in the role of Q .
+A familiar space | The last chair plays the role of the person. | So the border is a smaller polygraph too. | sit
+= ow3wud3e | (The equations also fit: after moving Q to the origin, the pieces are 
+A technical point | One must check that the border counts only once, not doubly. | The equations confirm this. | sit
+= 1xqu0cn28 | So a function on Z(n,1) is a pair of a function g on W and a function 
+Functions that fit together | A function on the whole is a function on each part, with the same values on the border. | It is like sewing two pieces of cloth. | sit
+= 1f632m41g | In other words, R(n,1) is the kernel of the map (g,h)\mapsto g-h onto 
+In formulas | The difference of both on the border must be 0. The set of all pairs with this property is called the kernel. | So we study a kernel. | sit
+= 1uc8b1z17 | Here g comes from a free module and h too, by induction.
+Both parts are free | One is a simple polynomial ring, the other is known by induction. | Only the border must be examined. | sit
+= klq24o18 | The target is free over the polynomials in y_1,\dots,y_{n-1} .
+The border | It is free over one variable fewer. | The last height is missing. | sit
+= 1orjgxbz | On it y_n acts like a further coordinate of Q .
+The last height | On the border it equals the height of the chair on which the person sits. | So it is not independent there. | sit
+= 128atzu20 | Over all n variables it needs only one step of relations (“ y_n times 
+Only one step of relations | Each relation expresses the last height by the others, and there are no relations between these relations. | It is the mildest form of not being free. | sit
+= 86m89s27 | For graded modules this is enough: the kernel of a map from a free mod
+The kernel is free | It is a general rule: one step of relations below gives none above. | Lemma 13 is proved. | sit
+= 149lkodz | For general n and l this trick is not enough.
+More people | The border becomes complicated. | A new idea is needed. | stages
+= baj7q42m | Haiman uses a principle that reduces everything to the case in which a
+Reduce to two chairs | It is enough to look at places where at most two chairs have the same height. | That is a great simplification. | stages
+= v9o5j62z | Let M be a module over the polynomials in y_1,\dots,y_n in which no no
+Lemma 14: the assumption | No element is destroyed by multiplication. | It holds for functions on the polygraph. | stages
+= 1thon5mg | Let B be a subset of M .
+A candidate | We have a set that might be a basis. | We need a test. | stages
+= 1ipvyah2b | If B is a basis near each point (y_1,\dots,y_n) with at most one pair 
+Test only the easy places | If it is a basis wherever at most two heights agree, it is a basis everywhere. | The difficult places need not be examined. | stages
+= ibiqj7i | Let m be an element of M .
+Take any element | We must write it with the candidates. | Near easy places this is possible. | stages
+= jyplep17 | Near each allowed point m=\sum_bp_b\,b with fractions p_b .
+With fractions | The coefficients may have denominators that are not 0 near this place. | We show that there are no denominators. | stages
+= h9fkvs1w | The fractions are uniquely determined, so they are the same for all al
+Always the same fractions | A basis gives unique coefficients. | So they do not depend on the place. | stages
+= 1v8ioka1m | Suppose that p_b , in lowest terms, has a denominator that is not cons
+Suppose a denominator exists | It is a polynomial that is not constant. | We look at where it is 0. | stages
+= 3x2xfe15 | The denominator is 0 on a set given by one equation.
+One equation | For three heights the zero set is a surface in space. | It is large. | stages
+= 184cfui1l | In lowest terms the fraction is not defined at most points of this set
+The fraction fails there | Numerator and denominator have no common factor, so both are 0 only on a smaller set. | At most points of the surface the fraction is infinite. | stages
+= 1xbfva91m | But the forbidden points satisfy at least two independent equations.
+The forbidden places are smaller | For instance $y_1=y_2=y_3$: two equations, a line in space. | A line cannot cover a surface. | stages
+= 1ezg4941s | So the set contains allowed points at which p_b is not defined, a cont
+Contradiction | On the surface there are allowed places where the fraction must be finite but is not. | So there is no denominator. | stages
+= 10353oxl | So all p_b are polynomials.
+Polynomials | So the candidates are a basis everywhere. | The lemma is proved. | stages
+= 131lgh515 | If only y_p=y_q , then only the points P_p and P_q can meet.
+Two chairs of the same height | Chairs of different height cannot be at the same place. | So only one pair is interesting. | two
+= 1fnuy5wo | All other points play no role.
+The others stay apart | They are free factors. | The problem has become small. | two
+= z5ed1312 | So one needs to know the case n=2 very precisely.
+The case of two chairs | It must be known exactly, for any number of people. | It is the foundation of the whole building. | stages
+= 1bp896s19 | For it Haiman writes down an explicit basis for every l .
+An explicit basis | It is a complicated but concrete list. | It can be checked by calculation. | stages
+= 1a78il31z | (Our program confirmed the size of the basis for n=2 , l\leq3 and for 
+Our test | The computer counted the independent functions in each degree. | The numbers agree with the prediction. | stages
+= 12emn5914 | The basis for general n is then built step by step.
+The plan for all cases | Several intermediate spaces lead from the smaller case to the larger. | Each step adds a few pieces. | stages
+= 1bxx8sn1p | Let Y_t be the part of Z(n,l) in which x_1=0 and the point P_1 is not 
+The intermediate spaces | Chair 1 stands on the line $x=0$, and the first $t$ people avoid it. For $t=l$ nobody uses it. | We let $t$ go down to 0. | stages
+= 1quz0p4m | Theorem 15 (proof sketched).
+A theorem with a sketched proof | It is the step of the induction. | Only the main ideas are given. | stages
+= yc5an513 | Suppose the theorem is known for (n-1,l) and for (n,l-1) .
+What is assumed | The case with one chair fewer and the case with one person fewer. | So the induction runs in two directions. | stages
+= 75nm4m29 | Then the functions on Y_l , then on Y_{l-1},\dots,Y_0 , and finally on
+What is shown | One space after the other is good, and at the end the full polygraph. | In the picture you can follow the loop. | stages
+= gd1b9md.3 | Sketch of proof.
+The steps | Start, one step, end. | They follow now. | stages
+= 134bxjhs | On Y_l the point P_1 is not used at all.
+The start | If nobody uses the first chair, we may forget it. | So one chair fewer. | sit
+= mi459dt | Its coordinate x_1 is 0, and y_1 is free.
+What is left of the chair | It can only move up and down. | One free variable. | sit
+= vt3kfdu | So we have Z(n-1,l) and one free variable.
+Known by assumption | It is the first of the two assumptions. | The start is done. | stages
+= ijb75820 | To go from Y_t to Y_{t-1} , one adds the pieces with x_1=0 on which Q_
+One step | We allow person $t$ to use the first chair. | New pieces are added. | stages
+= wtxszh2q | The functions that are 0 on Y_t are compared with functions on a speci
+Compare | Functions that vanish on the old pieces are compared with functions on a simpler space with one person fewer. | The second assumption is used here. | stages
+= 18wjdv13m | A basis there is lifted: for each basis element below one takes the pr
+Lift the basis | Each basis function is multiplied by powers of the height of person $t$. How many powers are needed depends on the number of free chairs. | So a new basis arises. | stages
+= 1cs3mwf1f | That both sides agree is checked where at most two y ’s are equal.
+Check only the easy places | It is the principle of Lemma 14. | So the check is possible. | stages
+= 674x6ri | Y_0 is the part with x_1=0 .
+The end of the chain | All people may sit anywhere, but the first chair still has $x=0$. | One restriction is left. | stages
+= t5ezuo21 | Multiplication by x_1 never makes a non-zero function 0, since x_1 is 
+Remove the restriction | On every piece the first chair can move, so $x_1$ is not always 0. | We can divide by it if possible. | stages
+= 87fcaa30 | So the functions of degree d in the x ’s and a ’s consist of x_1 times
+Go by degree | A function of degree $d$ is either divisible by $x_1$ or visible on $Y_0$. | So we build from low to high degree. | stages
+= dvfp02b | Both are free.
+Two free parts | One is known by the lower degree, the other from $Y_0$. | Together they are free. | stages
+= 1om20af1b | Going up degree by degree we get a basis for all functions.
+All functions | The loop is closed, and the next case can begin. | The polygraph theorem is explained. | stages
+= mdcgjlp | block 8. Macdonald positivity
+Back to Macdonald | Now we know that $D_\mu$ has $n!$ dimensions. We show that its pieces are counted by Macdonald’s numbers. | It is the goal of the whole work. | try-0
+= ydrsxb2n | Collect the pieces of D_\mu in a symmetric polynomial: a piece of type
+Make a list of the pieces | Each piece contributes a power of $t$, a power of $q$ and a Schur polynomial. For the triangle: $s_3+(q+t)s_{21}+qt\,s_{111}$. | A list of pieces becomes a polynomial. | triangle
+= 2pj0c9d | Call the sum F_\mu .
+Its name | $F_\mu$. | It is by definition without minus signs. | try-0
+= 1ajmo2ar | We have to show F_\mu=\widetilde H_\mu .
+The aim | This polynomial is Macdonald’s. | Then his numbers count pieces. | try-0
+= nemeueo | Fact 16 (quoted without proof).
+Three properties | They are a borrowed characterisation of Macdonald’s polynomials. | It is the usual way to recognise them. | try-0
+= spn1re1n | \widetilde H_\mu is the only symmetric polynomial with these propertie
+Only one polynomial fits | So we need only check the three properties. | It is like identifying a person by fingerprints. | try-0
+= 87m4nv1z | If we multiply each p_k by 1-q^k , only Schur polynomials s_\lambda wi
+Property 1 | $p_k$ is the power sum $x_1^k+x_2^k+\cdots$. After this change only certain shapes may appear. | It is a condition for $q$. | try-0
+= 3mk6o81l | The same with t instead of q and the shape \mu reflected at the diagon
+Property 2 | The same for the other parameter. | Flip the shape and exchange $q$ and $t$. | try-0
+= rum0pz16 | The coefficient of s_n , for the shape with one row, is 1.
+Property 3 | It fixes the common factor. | It is the simplest. | try-0
+= 1ow91wbn | Sketch of proof of Theorem 4.
+Check all three | We begin with the easiest. | Only the main steps are given. | try-0
+= 1epndn01v | The third property says that only constants are unchanged by all renam
+What the third says | The shape with one row stands for “nothing changes”. | Exactly one piece of this kind may occur in degree 0. | triangle
+= ruuxhxh | This is clear for D_\mu .
+It is true | The constants are the last derivatives. | One property is checked. | triangle
+= 1dfsvcx1b | For the first property look at X_n near the point above I_\mu .
+The first property | Here the geometry is needed. | We use Theorem 9 and Theorem 11. | collide
+= 1t9x2rv3i | Since the y_i are independent there, setting y_1=\cdots=y_n=0 has a si
+Set all heights to 0 | Because the heights are independent, this has a simple effect on the list of pieces. | It is exactly the change in property 1. | collide
+= 6tqpe91j | On the other hand, after setting y=0 we have only one set of variables
+Only the x’s are left | A much simpler situation. | It was already known. | collide
+= klsmfj2u | This case was known: the ring that is left is the cohomology ring of a
+A known case | These rings come from classical geometry. De Concini and Procesi, and Garsia and Procesi had studied them. | So the first property holds. | collide
+= 168ptxu15 | The second property follows by exchanging x and y .
+The second property | The two coordinates play the same role. | Nothing new must be proved. | try-0
+= 6ms2ij18 | So F_\mu has all three properties, and F_\mu=\widetilde H_\mu .
+All three hold | So $F_\mu$ is Macdonald’s polynomial. | The main step is done. | try-0
+= c22rs1k | Hence the coefficients of \widetilde K_{\lambda\mu} count pieces of D_
+The numbers count | $\widetilde K_{\lambda\mu}$ tells how many pieces of type $\lambda$ there are in each degree. | It is Theorem 4. | try-0
+= 1pz3uyfi | They are not negative.
+The conjecture is proved | A number of pieces is never negative. | After more than ten years. | try-0
+= itctoae | What is left to do?
+An open wish | We know what is counted, but not how to list it. | It is typical for proofs with geometry. | try-0
+= 1xgc9dx1e | The proof tells us what the numbers count, but it gives no list.
+A list is missing | The proof shows that a basis exists, but it does not show one. | For people who calculate this is unsatisfying. | try-0
+= 42g7e01v | Haiman asks for a basis of D_\mu that can be read off from pictures of
+Haiman’s wish | One would like to read off a basis from numbered boxes, as is possible for the Schur polynomials. | It would explain the numbers directly. | try-1
+= axzzp2b | For \widetilde H_\mu itself Haglund, Haiman and Loehr found in 2004 a 
+A formula from 2004 | It gives the whole polynomial as a sum over fillings; it is the subject of Problem 14. | It is a great step, but it uses other building blocks. | try-1
+= qdcuz924 | A simple rule of this kind for each single \widetilde K_{\lambda\mu} i
+Still open | For special shapes rules are known, for all shapes not. | It is a famous open problem. | try-1
+= nazt05l | block 9. The case of one row
+A case with a complete proof | If all boxes lie in one row, everything can be done by hand. | You see what one would like to have in general. | grid
+= 14i1iqa22 | If \mu has a single row, then \Delta_\mu is the Vandermonde determinan
+The Vandermonde determinant | Only powers of $y$ occur, and the determinant is the product of all differences. For three points: $(y_2-y_1)(y_3-y_1)(y_3-y_2)$. | It is one of the best known determinants. | grid
+= 1r6c88t10 | In this case one can write down a basis of D_\mu .
+A basis can be given | So we do not need geometry here. | It is Proposition 17. | try-2
+= 1h67p2a19 | Let \Delta be the Vandermonde determinant in y_1,\dots,y_n .
+The polynomial | It has the degree $0+1+\dots+(n-1)$. | We differentiate it. | grid
+= 1bjhfbl2t | The derivatives \partial_1^{a_1}\cdots\partial_n^{a_n}\Delta with 0\le
+The basis | Differentiate at most 0 times with respect to $y_1$, at most once with respect to $y_2$, at most twice with respect to $y_3$, and so on. | The next line counts them. | try-2
+= 1nyye77o | So this space has dimension n! .
+Count | $1\cdot2\cdot3\cdots n=n!$ choices. | It fits the theorem. | try-2
+= 1jev3jh1v | Order monomials by comparing first the exponents of y_n , then those o
+An order for products of powers | It is like the order of words in a dictionary. | Each polynomial then has a largest term. | grid
+= 70cyd317 | The largest monomial of \Delta is y_n^{n-1}y_{n-1}^{n-2}\cdots y_2 .
+The largest term | For three points: $y_3^2y_2$. | We follow what happens to it. | grid
+= ezfcgex | This order is compatible with division.
+A good order | If one term is larger than another, this remains so after dividing both by the same product. | So differentiating keeps the largest term the largest. | grid
+= q6mq5v2t | So the largest monomial of the derivative with exponents a is \prod y_
+The largest term of a derivative | Each derivative lowers one exponent. Since we never differentiate too often, nothing becomes 0. | So we know the largest term exactly. | grid
+= 1nxsbgp13 | Different a have different largest monomials.
+All different | From the exponents you can read off $a$. | No two derivatives have the same largest term. | grid
+= 1770iwt16 | Hence the n! derivatives are linearly independent.
+Independent | In a combination that gives 0 the largest of all these terms could not cancel. | So there are at least $n!$. | try-2
+= 1g8vdxz11 | By Theorem 6 the space has at most dimension n! .
+Not more | It is the easy half that we proved for all shapes. | Both bounds agree. | collide
+= 1bs0n5dq | So the derivatives form a basis.
+It is a basis | The proposition is proved. | The case of one row is completely clear. | try-2
+= 1xef3dby | For a general shape no such basis is known.
+In general nobody knows one | For other shapes no simple list of derivatives is known. | It is an open question. | try-1
+= 1iyaz912g | The leading monomials of the derivatives of \Delta_\mu depend on both 
+Why it is difficult | The terms contain $x$’s and $y$’s, and no order fits both. | The simple trick fails. | grid
+= 1crldop1i | This is why Haiman had to find a proof that does not produce a basis.
+Another way was necessary | Haiman proves the number without giving the elements. | It explains the detour through geometry. | stages
+= 1bzyd5o18 | block 10. Why the space is the regular representation
+More about the pieces | We know the total dimension. Now we count how often each type occurs, without regard to degree. | It gives another check of the table. | try-1
+= t3f80i2h | If \dim D_\mu=n! , then D_\mu contains the piece of type \lambda exact
+Proposition 18: how often each type occurs | For three points: type $(3)$ once, $(2,1)$ twice, $(1,1,1)$ once. | It is the same as for the space of all functions on the renamings. | try-1
+= v9phqz3g | In the proof of Theorem 6 the pairing on the list of points P(\varepsi
+The colliding points again | We use the pairing of Section 3 before the limit. | There everything is visible. | collide
+= 14rjk4p17 | The orbit has n! elements, and S_n permutes them freely.
+The lists | Each renaming gives another list, and no list stays fixed. | So the lists look like the group itself. | collide
+= 4od8112d | So the functions on it form the regular representation, in which each 
+The regular representation | It is a basic theorem: the functions on a group contain each type as often as its dimension. | So the numbers are known before the limit. | collide
+= 1clzvb43k | For \varepsilon\to0 the multiplicity of each type in the image can onl
+In the limit | For each type the number can fall but not rise. | It is the argument about ranks again. | collide
+= 1wa7lp51f | If the total dimension is still n! , no multiplicity has dropped.
+Nothing has fallen | If one number fell, the sum would be smaller than $n!$. | So all numbers stay the same. | collide
+= jyueou2j | The limit is isomorphic to D_\mu , possibly with the type \lambda repl
+The limit is our space | The sign of $\Delta_\mu$ may reflect the shapes. | It is a small technical point. | try-0
+= 1vo9xzn12 | Since f^\lambda=f^{\lambda'} , the statement follows.
+The reflection does no harm | A shape and its reflection have the same dimension. | The proposition is proved. | try-0
+= y2sghn12 | For \mu=(2,1) the table in Section 2 gives 1+(q+t)\,s_{21}+qt .
+The triangle again | The list of pieces: 1 for $(3)$, $q+t$ for $(2,1)$, $qt$ for $(1,1,1)$. | We insert the dimensions. | triangle
+= 1ffspzs15 | With f^{21}=2 the dimensions are 1+2+2+1=6 , as in Example 1.
+Everything fits | $1+2\cdot2+1=6$, written as $1+2+2+1$ by degree. | The example of the beginning is explained completely. | triangle
+= 1lypq3be | block Reference
+The source | This page is our own explanation of the paper named here. | Read the original for the author’s own wording. | stages
+= 10hf0so2j | [1] Mark Haiman, “Hilbert schemes, polygraphs, and the Macdonald posit
+The original paper | It has about 70 pages and appeared in the Journal of the American Mathematical Society in 2001. | It contains the full proof of the polygraph theorem. | stages

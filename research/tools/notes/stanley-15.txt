@@ -1,0 +1,623 @@
+@s \ell(x) | The length of $x$: the smallest number of mirror reflections that together give $x$.
+@s H_x | The basis element of the Hecke algebra that belongs to $x$.
+@s C_x | The Kazhdan–Lusztig element of $x$: the version of $H_x$ that the bar symmetry does not change.
+@s h_{y,x} | The Kazhdan–Lusztig polynomial: the coefficient of $H_y$ in $C_x$.
+@s B_{xs} | The smallest building block for the element $xs$.
+@s B_xB_s | The product of two building blocks.
+@s B_x | Soergel’s smallest building block for $x$.
+@s B_s | The basic block of the mirror $s$, with the two basis elements $c$ and $d$.
+@s B_y | The smallest building block for the shorter element $y$.
+@s \alpha_s | A linear function that is 0 on the mirror $s$.
+@s r(s) | The number that tells how much the reflection $s$ changes the linear function $r$.
+@s m_y | How often the block of $y$ occurs in the product.
+@s \zeta | A slider from 0 upwards. For large values the signs are easy to see; the value 0 is the one we want.
+@s L_\zeta | The Lefschetz operator with the slider at $\zeta$.
+@s \rho | A linear function that is positive in every mirror direction. Multiplying by it climbs the floors.
+@s \overline{B_xB_s} | The product $B_xB_s$ after all positive powers on the right have been set to 0: an ordinary vector space with floors.
+@s \overline{B_y} | The block $B_y$ after all positive powers on the right have been set to 0.
+@s H^{-i} | The floor at depth $i$ below the middle.
+@s H^i | The floor at height $i$ above the middle.
+@s f^* | The mirror image of the map $f$: it goes in the opposite direction.
+@s \gamma_i | The positive number that belongs to the $i$th letter.
+@s \varphi_i | The map that deletes the $i$th letter.
+@s C_s | The Kazhdan–Lusztig element of one mirror: $H_s+v$.
+@s C_{sts} | The Kazhdan–Lusztig element of the longest element for three things.
+@s Q_\zeta | The part of the table that belongs to the primitive elements.
+@s y\leq x | A word for $y$ can be made from a shortest word for $x$ by deleting letters.
+@l \ell | The length of an element or word.
+@l \rho | A linear function that is positive in all mirror directions.
+@l \alpha | With an index, the linear function that is 0 on this mirror.
+@l \zeta | The slider from 0 upwards.
+@l \gamma | With an index, a positive number for one letter.
+@l \varphi | A map to a simpler space. With an index, deleting one letter.
+@l W | The group made of all combinations of the mirrors.
+@l V | The space in which the mirrors stand.
+@l R | All polynomials on $V$.
+@l H | With an index from the group, a basis element of the Hecke algebra; otherwise a space with floors.
+@l C | With an index, a Kazhdan–Lusztig element.
+@l B | A bimodule: a building block, or with an index the one of this element.
+@l S | With an index, the group of all rearrangements.
+@l L | The operator that climbs two floors.
+@l U | A part of $H$.
+@l G | A simpler space whose signs are known.
+@l N | A positive number.
+@l J | A block of the table that can be inverted.
+@l Q | With an index, the interesting block of the table.
+@l x | An element of the group. In Section 8, an element of the space.
+@l y | An element of the group, usually shorter than $x$. In Section 8, an element of the space.
+@l z | A further element of the group or of a block.
+@l s | One mirror.
+@l t | Another mirror.
+@l u | The last letter of a word, or the lowest basis element.
+@l v | The parameter of the Hecke algebra. It records the degree.
+@l m | A number: how often a rotation must be repeated, or with an index a multiplicity.
+@l n | The number of things that are rearranged.
+@l h | With indices, a Kazhdan–Lusztig polynomial.
+@l r | A linear function.
+@l a | An element of the space, or the number $\rho(s)$.
+@l b | An element of the space, or the number $\rho(t)$.
+@l c | The lower basis element of a block, of degree $-1$.
+@l d | The upper basis element of a block, of degree $+1$.
+@l f | A map or a polynomial.
+@l g | A map or a polynomial.
+@l i | A floor number, or the place of a letter.
+@l k | The number $2\cos(180^\circ/m)$ for the angle between the mirrors.
+@l p | A primitive element, or with an index a coefficient.
+= 1t2yhuwd | block Abstract
+The page in four sentences | The abstract names the conjecture, the people who proved it, and the method. | Come back to it at the end. | kl
+= sx9gq72t | Kazhdan and Lusztig conjectured in 1979 that their polynomials have no
+A pattern found in 1979 | David Kazhdan and George Lusztig defined certain polynomials by a recipe that contains subtractions. In every example the result had no minus sign. | Why? This question remained open in general for more than 30 years. | kl
+= 1hennj011 | We explain the proof of Elias and Williamson.
+The proof | Ben Elias and Geordie Williamson solved it in 2012; the paper appeared in 2014. | You are going to see the plan of their proof. | wheel
+= rfq6au42 | Soergel bimodules replace the intersection cohomology of Schubert vari
+Algebra instead of geometry | In known cases the numbers come from geometric spaces. In general there is no space, only an algebraic object that behaves as if there were one. | The task is to prove that it really behaves this way. | signs
+= s0mh8bw | The dihedral case is worked out in full.
+One case in full | For two mirrors all calculations can be done by hand. | So you can check the main idea yourself. | two
+= rrb8kti | block 1. Introduction
+Mirrors, words and polynomials | We meet the group, the algebra and the statement of the conjecture. | No knowledge about groups is needed. | mirror
+= 1gf4mty10 | Take a few mirrors that meet at fixed angles.
+Mirrors | Imagine a kaleidoscope: two mirrors at an angle of $60^\circ$ show six pieces. | The whole theory grows out of this toy. | mirror
+= 3znuzl1p | A reflection in a mirror is called a generator, and we write s,t,\dots
+Reflections have names | $s$ means: reflect in the first mirror, $t$: in the second. Doing the same reflection twice changes nothing. | We will write words with these letters. | mirror
+= 128fita1a | All combinations of reflections form a Coxeter group W .
+The group | All positions that you can reach. A word such as $st$ means one reflection after the other. | It is called a Coxeter group. | mirror
+= 127878j37 | If two mirrors meet at the angle 180^\circ/m , then the two reflection
+Two reflections make a rotation | With $60^\circ$ between the mirrors ($m=3$) the rotation is by $120^\circ$. After three rotations everything is as before. So $ststst=1$, and therefore $sts=tst$. | The angle between the mirrors decides which words are equal. | mirror
+= 32fh1817 | The rearrangements of n things are also such a group.
+Another example | Arrange $n$ books on a shelf in all possible ways. | This has nothing to do with mirrors at first sight, but the rules are the same. | try-0
+= 1vlraqrv | The generators exchange neighbours.
+Exchange neighbours | Swapping two neighbouring books is a “reflection”. By such swaps every order can be reached. | So the books form a Coxeter group. | try-0
+= qwmlou1u | The length \ell(x) of an element is the smallest number of generators 
+The length | For the order $3,2,1$ three swaps are needed. $st$ has the length 2. In the picture it is the number of crossings of the strings. | It measures how far an element is from the start. | try-0
+= zwakh821 | We write y\leq x if one can obtain a word for y by deleting letters fr
+An order between elements | From $sts$ you can delete a letter: $st$, $ts$ or $ss=1$. So these are smaller than $sts$. | It is called the Bruhat order. | try-1
+= bn5gto1c | Now replace the group by a richer system, the Hecke algebra.
+From the group to an algebra | An algebra is a set in which one can add and multiply. This one is a deformed version of the group. | The deformation makes hidden numbers visible. | kl
+= yfj36a19 | It has a basis element H_x for each x in W and a parameter v .
+One element for each x | $v$ is a variable. For $v=1$ we get the group back. | The elements $H_x$ are like the axes of a coordinate system. | kl
+= 3kooq2z | The products are almost those of the group:
+How to multiply | If the word becomes longer, nothing special happens. | Otherwise there is an extra term. | kl
+= xla07c27 | H_xH_s=\begin{cases}H_{xs}&\text{if }xs\text{ is longer than }x,\\H_{x
+The rule | $H_s\cdot H_t=H_{st}$. But $H_s\cdot H_s=1+(v^{-1}-v)H_s$; for $v=1$ the extra term is 0, and we get $ss=1$ as in the group. | All further calculations use only this rule. | kl
+= 1ivwv4c11 | There is a symmetry of this system, called bar.
+A hidden symmetry | A symmetry that can be applied to every element. Applying it twice gives the element back. | It is the key to a better coordinate system. | kl
+= 11dt6ci13 | It exchanges v and v^{-1} and sends H_s to its inverse.
+What bar does | It turns $v^2$ into $v^{-2}$ and $H_s$ into $H_s^{-1}=H_s+v-v^{-1}$. | Most elements are changed by it. | kl
+= li7cg81r | Kazhdan and Lusztig looked for elements that this symmetry does not ch
+Unchanged elements | For example $H_s+v$ is not changed. | Such elements are the natural building blocks. | kl
+= 7tkfo317 | Fact 1 (Kazhdan and Lusztig; proved in a later section).
+A fact with a proof later | It is proved completely in the last section. | First we need the statement. | kl
+= 19rogvz3c | For each x there is exactly one element C_x=H_x+\sum_{y\lt x}h_{y,x}\,
+The new basis | $C_x$ is $H_x$ plus smaller elements, corrected by polynomials in $v$. For one mirror: $C_s=H_s+v$, so $h_{1,s}=v$. | These corrections are the famous Kazhdan–Lusztig polynomials. | kl
+= tth5set | One can calculate them step by step.
+A recipe | Multiply by one letter at a time. | After each step a small correction may be needed. | kl
+= kenm5b1t | If a constant term appears in front of some H_y , subtract the right m
+Remove constant terms | Example: $C_{st}C_s$ contains $1\cdot H_s$. Subtract $C_s$, and the constant term is gone. | The full calculation is in the last section. | kl
+= 15tj3ky11 | There is a subtraction in this recipe, and yet:
+Subtractions, but no minus signs | If you subtract, negative numbers can appear. Here this never happens. | It is the mystery of the whole theory. | kl
+= 1nwvl9p11 | All coefficients of all h_{y,x} are non-negative.
+Theorem 2: no minus signs | For every group of mirrors and every pair of elements. | It is the first conjecture of Kazhdan and Lusztig. | kl
+= 66bh9c1o | The same holds for the coefficients in front of C_z if one multiplies 
+Products too | For example $C_sC_s=(v+v^{-1})C_s$. | Both statements follow from the same proof. | kl
+= fmu04g15 | block 2. Kazhdan–Lusztig theory without geometry
+What was known before | In some cases geometry gives the answer. We see why this is not enough. | It explains what had to be invented. | kl
+= 155jwzb2z | If the group belongs to a crystal pattern, for example the rearrangeme
+A geometric space | For the rearrangements the space consists of nested lines, planes and so on, whose position to a fixed one is limited by $x$. | It exists only for special groups. | try-0
+= yv3jya2r | Kazhdan and Lusztig showed in 1980 that the coefficients of h_{y,x} ar
+Numbers become dimensions | The coefficients tell how large certain spaces are that measure the singularities of the Schubert variety. | It is called intersection cohomology. | kl
+= rpntm0o | Dimensions are not negative.
+So they cannot be negative | A space cannot have $-2$ dimensions. | For these groups the theorem is proved. | kl
+= 1anvdguw | But the angles in crystals are special.
+Crystals allow few angles | In a crystal only the angles $90^\circ,60^\circ,45^\circ,30^\circ$ between mirrors are possible. | But the conjecture is about all angles. | mirror
+= 1dspobw2c | For two mirrors at 180^\circ/5 , or for the symmetries of the icosahed
+No space is known | A regular pentagon has mirrors at $36^\circ$. The icosahedron has such mirrors too. | Here geometry has nothing to offer. | mirror
+= lkryfcu | Still the polynomials are positive.
+And yet | Computers calculated all polynomials for these groups: no minus sign. | So there must be a deeper reason. | kl
+= g0rbdu2u | Wolfgang Soergel had an idea around 1990: replace the space by somethi
+Soergel’s idea | Do not look for a space; take directly the algebra that would come from it. | This algebra can be defined for each group. | signs
+= 1s1vr07i | He found such objects.
+The new objects | They are called Soergel bimodules. | The next section builds them. | signs
+= zyvotg1m | But to prove that they give the right numbers he needed geometry again
+A gap | That they give the right numbers was known only where there is geometry. | So the circle was not yet closed. | signs
+= 1phnzv21a | In general this remained a conjecture for twenty years.
+Soergel’s conjecture | From about 1990 until 2012. | Its proof is the subject of this page. | wheel
+= mzfohom | block 3. Soergel bimodules
+The building blocks | We build a small block for each mirror and multiply blocks. Everything is concrete: two letters $c$ and $d$ and two rules. | With these rules we will calculate. | two
+= pyruk51y | Let V be the space in which the mirrors live, and let R be the ring of
+Polynomials on the space | In the plane: all polynomials in two variables. | They are the “numbers” with which we multiply. | mirror
+= q0jhsz | The group acts on R by moving the variables.
+Reflections act on polynomials | Reflecting in the diagonal exchanges $x$ and $y$: $x^2+3y$ becomes $y^2+3x$. | So mirrors and polynomials are connected. | mirror
+= 1bpoftl11 | A linear function has degree 2, by convention.
+A convention | Degrees are doubled. | It makes the floors symmetric around 0 later. | signs
+= 1qly5df2s | For each mirror s let \alpha_s be a linear function that is 0 on the m
+One function for each mirror | For the diagonal mirror take $\alpha=x-y$: it is 0 exactly on the diagonal. | It measures the distance from the mirror. | mirror
+= wlsig0b | s(r)=r-r(s)\,\alpha_s.
+How a reflection changes r | The change is always a multiple of $\alpha_s$. Example: $r=x$ becomes $y=x-1\cdot(x-y)$, so $r(s)=1$. | The number $r(s)$ will appear in every calculation. | mirror
+= 1hc7dp71l | The basic block B_s has two basis elements, c of degree -1 and d of de
+The smallest block | Two basis elements, one below and one above the middle. | It is like a house with two floors. | two
+= 1adxr201c | Each element of B_s is c\,f+d\,g with polynomials f,g on the right.
+Its elements | Polynomials may stand on the right as coefficients. | They may also be multiplied from the left; that is the interesting part. | two
+= 1gn9hl01o | If one multiplies by a linear r from the left, one has to move it to t
+From left to right | A block is a <b>bi</b>module: polynomials act from both sides, and the two actions are different. | We need rules for passing through. | two
+= bumx0mk | This is done by the rules
+Two rules | One for $c$ and one for $d$. | They are all that we need. | two
+= ucapkdx | r\cdot c=c\cdot s(r)+r(s)\,d,\qquad r\cdot d=d\cdot r.
+Passing through c and d | At $c$ the function is reflected, and in addition we get the number $r(s)$ times $d$. At $d$ it passes unchanged. | The arrow from $c$ to $d$ will be the way up. | two
+= 10564nf1h | For a word st\cdots u let B_sB_t\cdots B_u be the product of the block
+Multiply blocks | A word gives a row of blocks. | Longer words give larger objects. | two
+= 1dbnqpj1b | Its basis consists of all words in c and d with \ell letters.
+The basis | For two letters: $cc$, $cd$, $dc$, $dd$. | Each letter chooses one of two floors. | two
+= 1k9mrd1r | So there are 2^\ell basis elements.
+Their number | $2\cdot2\cdots2$. | For three letters there are 8. | two
+= lwxyjx2f | If we set all polynomials of positive degree on the right to 0, we get
+Make it finite | Everything with a positive power on the right is set to 0. | An ordinary space of finite dimension remains. | signs
+= 1jf3h4vm | We mark this by a line above.
+The notation | The line above means “after setting to 0”. | We will study these spaces. | signs
+= 40623d1b | Such a product can often be split into smaller bimodules.
+Blocks can be split | Like a number into prime factors. | We look for the smallest parts. | signs
+= 1x0of5pp | For each x take a shortest word.
+One word for each element | Several shortest words may exist, for example $sts=tst$. | The result does not depend on the choice. | try-1
+= 146wiza1u | In its product there is exactly one piece that does not appear for sho
+One new part | All other parts are known from shorter words. | So each element has its own part. | signs
+= 5oi9suj | This piece is called B_x .
+The block of x | $B_x$ is the counterpart of $C_x$. | The question is whether they fit together. | signs
+= 11okn1yn | Fact 3 (quoted without proof).
+Three facts by Soergel | They are quoted here without proof. | They connect blocks and algebra. | signs
+= 6jn2ec1a | The B_x are all smallest pieces, up to a shift of the degree.
+First fact | There are no other smallest pieces. | So each block is a sum of blocks $B_x$. | signs
+= 1ch4d8x28 | Each such bimodule B has a character, a combination of the H_y whose c
+Second fact: the character | A block consists of layers, one kind for each $y$. Counting them gives an element of the Hecke algebra. | So blocks get names in the algebra. | kl
+= 16site7z | So these coefficients are never negative.
+Counting gives no minus signs | A number of layers is at least 0. | If the character of $B_x$ is $C_x$, the conjecture follows at once. | kl
+= s3h83p20 | The character of B_s is C_s , and the character of a product is the pr
+Products fit | The character of $B_sB_t$ is $C_sC_t$. | So calculations with blocks and with algebra run in parallel. | kl
+= on5uv42h | The space of all maps between two such bimodules has a dimension that 
+Third fact: counting maps | The number of independent maps between two blocks can be calculated in the algebra. | It is Soergel’s formula. We use it in the next section. | kl
+= 1u7tqylq | Theorem 4 (Soergel’s conjecture).
+Soergel’s conjecture | It is the statement that remains to be proved. | From it both parts of Theorem 2 follow. | wheel
+= 178sce81a | The character of B_x is C_x , for each x in each Coxeter group.
+Block and algebra agree | The smallest piece has the character that Kazhdan and Lusztig calculated. | In general one knows only that the character is $C_x$ or larger. | kl
+= 1dr7rkzs | block 4. Local intersection forms
+Does the right piece split off? | We reduce the conjecture to a property of small tables of numbers. | It is the first big step. | signs
+= 54bl4p1j | Suppose that the theorem is known for all elements shorter than xs .
+Go from shorter to longer | It is an induction on the length. | We add one letter $s$. | wheel
+= exrlrn1t | The character of B_xB_s is C_xC_s=C_{xs}+\sum_ym_y\,C_y with numbers m
+What the algebra says | The product $C_xC_s$ is the new element plus some shorter ones. | The block should split in the same way. | kl
+= 1v3mmz614 | We have to show that B_y really splits off m_y times.
+The task | For each shorter $y$ the right number of copies must split off. | If fewer split off, the rest is too large. | signs
+= jdfmxt | Then the rest has the character C_{xs} .
+Then we are done | What remains is $B_{xs}$, with the right character. | So everything depends on the splitting. | signs
+= 1tbht892c | By Soergel’s formula there is an m_y -dimensional space of maps B_y\to
+Maps in both directions | There are exactly $m_y$ independent maps into the product and as many back. | We combine them. | signs
+= a6lk2h2d | A piece splits off if a map there and a map back together give the ide
+How to recognise a splitting | Go into the large space and come back. If you arrive where you started, there is a copy of the small space inside. | So we look at the composition of two maps. | signs
+= hgrr3h10 | Each map f has a mirror image f^* that goes back.
+A mirror image | Each block has a scalar product, and with it every map can be turned around. | So one kind of map is enough. | signs
+= sjc94217 | (f,g)=\text{the number with }\;g^*f=(f,g)\cdot\text{identity of }B_y.
+A table of numbers | Go in with $f$, come back with the mirror image of $g$. The result is a multiple of the identity; this number is $(f,g)$. | It is called the local intersection form. | signs
+= 1xanbnn15 | Lemma 5 (Soergel’s criterion; quoted without proof).
+A criterion | It is due to Soergel. | It is quoted without proof. | signs
+= 1p99rv2h | Theorem 4 holds for xs exactly if for each y this form is non-degenera
+The table must not be degenerate | No $f\ne0$ may give 0 with all $g$. For one map: the number must not be 0. | Then each copy splits off. | signs
+= ymhsswh | Now the crucial idea.
+A clever detour | We try to prove a stronger statement. | Sometimes the stronger one is easier. | signs
+= agh5na13 | It is hard to show that a table is not degenerate.
+The difficulty | “Not 0” is hard to control: a number can be 0 by accident. | One needs a reason. | signs
+= 1gcy67b1b | It is easier to prove more: that (f,f) always has the same sign.
+Ask for the sign | If a number is always positive, it cannot be 0. | Positivity is inherited; “not 0” is not. | signs
+= rm7vgj1f | A form is definite if (f,f)\gt0 for all f\neq0 , or (f,f)\lt0 for all 
+Lemma 6: definite tables | Definite means: every vector has a “length squared” of the same sign. An example is $a^2+b^2$; not definite is $a^2-b^2$. | It is the usual scalar product, up to sign. | signs
+= un9uxt1v | A definite form is non-degenerate, and it stays definite on each small
+Two advantages | The form $a^2-b^2$ is not degenerate, but on the line $a=b$ it is 0. That cannot happen with a definite form. | So definite forms may be restricted. | signs
+= 11lxxnqx | If (f,f)\neq0 , then g=f shows that f is not lost.
+The first advantage | The partner of $f$ is $f$ itself. | One line of proof. | signs
+= sv7ov016 | And a condition on all f holds for all f in a subspace.
+The second advantage | A smaller space has fewer vectors to check. | The lemma is proved. | signs
+= a26x6y1t | So the plan is: find the local form inside a larger form of which we k
+The plan | The local form is hidden in the scalar product of a larger space. If we know the signs there, we know them here. | Now we need the laws about signs. | signs
+= ju3gn91d | block 5. Lefschetz properties and Hodge–Riemann relations
+Two laws from geometry | They are known for spaces that come from geometry. Here they are defined by pure linear algebra. | They are the engine of the whole proof. | signs
+= 199yn6n26 | Let H be a vector space with a part H^i for each degree i , with a sym
+A house with floors | The floors are numbered from $-n$ to $n$. The scalar product connects floor $-i$ with floor $i$. | For example the space $\overline{B_sB_t}$ with the floors $-2,0,2$. | signs
+= 14ykh6a2f | Let L be an operator that raises the degree by 2 and can be moved from
+An elevator | $L$ goes two floors up. It does not matter on which side of the scalar product it is applied. | It connects the lower half with the upper half. | signs
+= 19um3971o | Hard Lefschetz (hL) means: L^i is a one-to-one map from H^{-i} onto H^
+Hard Lefschetz | From floor $-3$ three rides lead to floor 3. On the way nothing is lost and at the end everything is reached. | So the house is symmetric. | signs
+= 1hqusl521 | An element a of H^{-i} is primitive if L^{i+1}a=0 : it gets as far as 
+Primitive elements | One ride more, and they vanish. Every element consists of primitive ones and of others that came up from below. | They are the beginnings of columns. | signs
+= tcxeweq | The Lefschetz form on H^{-i} is (a,L^ib) .
+A form on one floor | Send $b$ up to the opposite floor, and multiply there with $a$. | So each floor gets its own scalar product. | signs
+= ev00ih3t | The Hodge–Riemann relations (HR) say: on the primitive elements it is 
+Hodge–Riemann | On the primitive part of the lowest floor the sign is plus, on the next floor minus, then plus again. | It is the strong law about signs that we wanted. | signs
+= 14mktw62l | Let L_\zeta be operators that depend continuously on a number \zeta , 
+Lemma 7: the assumption | A whole family of operators, without a gap in hard Lefschetz. | We move the slider. | zeta
+= l9wsqx1d | If HR holds for one of these \zeta , then HR holds for all of them.
+One value is enough | If the signs are right at one position of the slider, they are right at all. | So we may choose the most convenient position. | zeta
+= bo4yeo1e | By hL the Lefschetz form on H^{-i} is non-degenerate for each \zeta .
+Nothing is lost | Hard Lefschetz says that the table can be inverted. | This holds for each $\zeta$. | zeta
+= 4y452v26 | So none of its eigenvalues is ever 0, and the number of positive and o
+Signs cannot change | An eigenvalue would have to pass through 0. That is forbidden. | So the number of plus signs is constant. | zeta
+= 3chhtd3p | HR can be read off from these numbers: if the dimensions of the H^{-i}
+The numbers decide | The dimensions of the floors tell how many plus and minus signs there must be. | So the law can be checked by counting. | signs
+= 5q1yxx2b | (Conversely, if the numbers are right, then each primitive part must h
+The other direction | If one primitive part had a wrong sign, the count on this floor would be wrong. | The lemma is proved. | signs
+= vnnd5kh | Let H and L satisfy HR.
+Lemma 8: the large house | The laws hold in $H$. | We look at a part. | signs
+= 1e2va4020 | Let U be a part of H with LU\subseteq U and with as many dimensions in
+A symmetric part | The elevator does not lead out of it, and opposite floors have the same size. | Pieces that split off have this property. | signs
+= 1yeequ41h | Then U also satisfies HR (floor by floor with the same signs as in H )
+The laws are inherited | The part satisfies them as well. | So we get them for $B_{xs}$ from the product. | signs
+= tdhpzi1t | On U the map L^i from degree -i to degree i loses nothing, since it lo
+Nothing is lost | What is not lost in the large house is not lost in the part. | It is the first half of hard Lefschetz. | signs
+= xf28vqv | As the dimensions are equal, it is onto.
+Equal sizes | A map between spaces of the same dimension that loses nothing reaches everything. | It is the second half. | signs
+= a15g09d | So hL holds for U .
+Hard Lefschetz | It holds for the part. | Now the signs. | signs
+= txuonfy | A primitive element of U is primitive in H .
+Primitive stays primitive | The definition uses only the elevator. | So we can compare. | signs
+= 58q4gzk | So the signs are the same.
+The same signs | They are the same numbers. | The lemma is proved. | signs
+= o3bujg2o | Let \varphi be a map from H to a space G that raises the degree by 1, 
+Lemma 9: a map to a simpler house | It goes one floor up and forgets nothing in the lower half. In geometry it is the cut with a plane. | It lets us prove hard Lefschetz. | signs
+= 1pkghnh1i | Suppose (\varphi a,\varphi b)=(a,Lb) for all a,b , and suppose G satis
+How the products fit | The scalar product in $G$ is the one in $H$ with an elevator ride in between. | So information from $G$ can be used in $H$. | signs
+= 1te05101i | If H has equal dimensions in opposite degrees, then H satisfies hL.
+The claim | The laws in the smaller house give hard Lefschetz in the larger. | It is the method for the induction. | signs
+= 12p2w5pn | Let a\neq0 be in H^{-i} with i\geq1 .
+Take an element of the lower half | We must show that it is not lost on the way up. | We send it to $G$. | signs
+= 1lh29gvt | Then \varphi a\neq0 lies in degree -(i-1) .
+Its image is not 0 | It is one floor nearer to the middle. | There we know the laws. | signs
+= op7yu418 | If L^i\varphi a\neq0 , then \varphi(L^ia)\neq0 and so L^ia\neq0 .
+First case | If the image survives $i$ rides, so does the element itself. | Nothing is lost. | signs
+= s6xbq7y | If L^i\varphi a=0 , then \varphi a is primitive.
+Second case | Otherwise the image is primitive. | Then the law about signs helps. | signs
+= j5h98kp | By HR (\varphi a,L^{i-1}\varphi a)\neq0 .
+The number is not 0 | For primitive elements the form is definite. | It is the decisive use of Hodge–Riemann. | signs
+= vukjy2j | But this number is (a,L^ia) .
+Translate back | The number is a scalar product in $H$. | It contains $L^ia$. | signs
+= 17pwndxe | So again L^ia\neq0 .
+So it is not lost | If $L^ia$ were 0, the number would be 0. | Both cases are done. | signs
+= 121v94b1l | Hence L^i loses nothing, and because of the equal dimensions it is ont
+The end | Nothing is lost and the floors have equal size. | The lemma is proved. | signs
+= 2fl8y8l | block 6. The dihedral case
+Two mirrors in full | We calculate the elevator for two letters. All numbers can be checked by hand. | It shows why shortest words are important. | two
+= 170e4qz23 | Fix a linear function \rho that is positive in all mirror directions: 
+The numbers a and b | They tell how strongly $\rho$ increases in the two mirror directions. Both are positive. | Positivity is the only assumption. | two
+= 1h1r9sq1k | Let k=2\cos(180^\circ/m) , where 180^\circ/m is the angle between the 
+The angle enters | For $60^\circ$: $k=1$. For $90^\circ$: $k=0$. For smaller angles $k$ comes closer to 2. | It is a number between 0 and 2. | two
+= w333jgh | So \alpha_s(t)=\alpha_t(s)=-k .
+How the mirrors see each other | The function of one mirror decreases in the direction of the other. | It gives the minus sign. | two
+= 1mlpshs18 | The operator L is multiplication by \rho from the left.
+The elevator | We multiply by $\rho$ and move it to the right with the rules. | At the end positive powers become 0. | two
+= 1k403roq | On \overline{B_sB_t} the rule gives
+Start on the lowest floor | The lowest element is $cc$. | We apply the rule twice. | two
+= 1d26n81q | \rho\cdot cc=a\,dc+c\,s(\rho)\,c=a\,dc+(b+ka)\,cd.
+The first ride | Passing the first $c$ gives $a\,dc$, and $\rho$ is reflected to $\rho-a\alpha_s$. At the second letter this has the value $b+ka$. | Two arrows lead upwards. | two
+= 1owd0c013 | In the same way \rho\cdot dc=b\,dd and \rho\cdot cd=a\,dd .
+The second ride | From $dc$ and from $cd$ to the top. | We combine the two ways. | two
+= 1or4l1rx | \rho^2\cdot cc=\bigl(ab+(b+ka)a\bigr)dd=a\,(2b+ka)\,dd.
+From bottom to top | $ab+(b+ka)a=a(2b+ka)$. All numbers are positive, so the result is not 0. | Hard Lefschetz holds for $st$. Follow the arrows in the picture. | two
+= 1l1mn0mx | What happens with the same mirror twice?
+The same letter twice | The word $ss$ is not a shortest word. | We repeat the calculation. | two
+= 857oft13 | Then k is replaced by -2 and b by a , and we get a(2a-2a)=0 .
+The result is 0 | A mirror sees itself with the number 2, so $k$ becomes $-2$. Then $a(2a-2a)=0$. | The elevator does not reach the top. | two
+= 62mn9gx | Hard Lefschetz fails for \overline{B_sB_s} .
+The law fails | So hard Lefschetz is not automatic. | It depends on the word. | two
+= v8xamj2k | This is not a mistake: B_sB_s splits into two copies of B_s with shift
+There is a reason | The house falls apart into two houses that are not at the right height: one too low, one too high. | So one must be careful with words that are not shortest. | two
+= 1mjrtln1i | Elias and Williamson therefore use a family of operators on B_xB_s .
+A second elevator | To repair this, $\rho$ is also inserted in the middle. | The slider $\zeta$ controls how strongly. | zeta
+= pj37r4e | For \zeta\geq0 let
+The family | $\zeta$ runs from 0 upwards. | At 0 we have the old elevator. | zeta
+= 1ap0uqy2c | L_\zeta=(\text{multiply by }\rho\text{ from the left})+\zeta\cdot(\tex
+Its definition | Multiply from the left, and add $\zeta$ times the multiplication in the middle. | Both can be calculated with the same rules. | zeta
+= 1jfoep31z | In our example an extra term \zeta b appears at the arrows that change
+In the example | Only the arrows of the second letter change. | We repeat the calculation. | two
+= 1ni62az24 | L_\zeta^2\,cc=a\,\bigl(2b(1+\zeta)+ka\bigr)\,dd\quad\text{for }st,\qqu
+Both words | For $st$ the number is positive for all $\zeta\ge0$. For $ss$ it is 0 at $\zeta=0$ and positive for $\zeta>0$. | So with $\zeta>0$ the law holds in both cases. Move the slider in the picture. | zeta
+= gvwx8tt | block 7. Embedding of the local form
+The small table in the large house | We connect the local form of Section 4 with the scalar products of Section 5. | It is the second big step. | signs
+= 1mxjovdm | Theorem 10 (proof sketched).
+A theorem with a sketched proof | It says where the maps can be found. | One step is only indicated. | signs
+= vz1z8b1e | Let y be shorter than xs , and suppose Theorem 4 and HR hold for y .
+The assumption | $y$ is shorter, so everything is known for it. | It is the induction. | wheel
+= hihu1e1f | Let u be the lowest basis element of \overline{B_y} , in degree -\ell(
+The lowest element | Each block has exactly one basis element on its lowest floor. | It will represent the whole block. | signs
+= n017bq2j | Then f\mapsto f(u) sends the maps B_y\to B_xB_s one-to-one into the pr
+Maps become vectors | A map is replaced by the image of the lowest element. Different maps give different vectors, and these are primitive. | So the space of maps sits inside one floor of the house. | signs
+= 1kkikg91i | The local form becomes the Lefschetz form, up to a positive factor.
+The forms agree | Up to a positive factor the local form is the form on this floor. | Now signs can be carried over. | signs
+= gd1b9md | Sketch of proof.
+Three steps | Primitive, same form, one-to-one. | They follow now. | signs
+= 1jhlu12 | Nothing in \overline{B_y} has a degree above \ell(y) .
+The block is not higher | Its top floor has the number $\ell(y)$. | One more ride leads out of the house. | signs
+= 1vtfev414 | So \rho^{\ell(y)+1}u=0 , and then \rho^{\ell(y)+1}f(u)=f(\rho^{\ell(y)
+The image is primitive | Maps commute with the elevator. So what is 0 before is 0 afterwards. | It is the first step. | signs
+= r0kvt8b | The same form.
+The second step | We compare the numbers. | It is one line. | signs
+= we590w11 | By HR for y the number N=(u,\rho^{\ell(y)}u) is positive.
+A positive number | The law about signs for the block of $y$ says plus on the lowest floor. | It is the positive factor. | signs
+= ykgkcjx | Then (f(u),\rho^{\ell(y)}g(u))=(g^*f(u),\rho^{\ell(y)}u)=(f,g)\cdot N 
+The calculation | Move $g$ to the other side as $g^*$. Then $g^*f$ is a number times the identity, and this number is $(f,g)$. | The second step is done. | signs
+= lwpq428 | One-to-one.
+The third step | Different maps must give different vectors. | Otherwise information would be lost. | signs
+= 12jmu0vu | This uses Soergel’s formula for maps.
+A count is needed | Soergel’s formula tells how large the space of maps is. | It is used in the next line. | signs
+= g56uum1p | Maps out of B_y are determined by what they do with the innermost laye
+The innermost layer | It is like the foundation of a building: what happens there decides about the rest. | So we need to look only at this layer. | signs
+= 5qje611r | This layer sits in degree \ell(y) , and \rho^{\ell(y)}u is a generator
+Reached from below | Riding from the lowest element to the top we meet this layer. | It connects the two. | signs
+= aknl03v | So if f(u)=0 , then f is 0 on this layer and f=0 .
+So nothing is lost | If the lowest element goes to 0, so does the layer, and then the whole map. | The third step is explained. | signs
+= scwap6q | (This step is only sketched here.)
+An honest remark | The full argument is in the paper. | You know which part is missing here. | signs
+= 1ksts3m2h | If HR holds for \overline{B_xB_s} and Theorem 4 holds for all elements
+Corollary 11: the conjecture for xs | If the law about signs holds for the product, Soergel’s conjecture follows for the longer element. | It is the main link of the chain. | wheel
+= 1re8kgoo | And HR holds for \overline{B_{xs}} .
+And the signs | The new block satisfies the law itself. | So the induction can continue. | wheel
+= 9fgj2m1s | By HR the Lefschetz form is definite on the primitive elements of degr
+Known signs | Primitive elements of one floor all have the same sign. | It is Hodge–Riemann. | signs
+= 1qmf49t2c | By Theorem 10 the local form is a restriction of it, so by Lemma 6 it 
+Restrict | The maps form a part of this floor. A definite form stays definite. | So the local table is not degenerate. | signs
+= ni4ho7q | By Lemma 5 Theorem 4 holds for xs .
+Soergel’s criterion | All copies split off. | The conjecture holds for $xs$. | signs
+= 19b7f831r | Finally, \overline{B_{xs}} is a piece of \overline{B_xB_s} , and by Le
+The laws are inherited | It is Lemma 8. | The corollary is proved. | signs
+= dnlztdw | block 8. The deformation for large \zeta
+Start with a large slider | We need one position of the slider at which the signs are known. For very large $\zeta$ they can be calculated. | Afterwards we slide back to 0. | zeta
+= 10eo5rt2q | If \overline{B} satisfies hL and HR, then for all sufficiently large \
+Theorem 12 | If the laws hold for $B$, they hold for $BB_s$ when $\zeta$ is large enough. | It is proved here completely. | zeta
+= e90xjv27 | Each element of \overline{BB_s} in degree -i is xc+yd with x of degree
+Two copies of the old house | Each element has a $c$-part and a $d$-part. The $c$-part is one floor lower, the $d$-part one floor higher. | So the new house is built from two copies of the old one. | signs
+= ujripx1r | By hL for B each x is a sum of a primitive p and an element \rho y' wi
+Split the c-part | An element is a primitive one plus something that came up from below. | It is a consequence of hard Lefschetz. | signs
+= 1j2polju | We need the numbers (\cdot,L_\zeta^i\,\cdot) .
+What must be calculated | The form on the floor $-i$ for the new elevator. | We calculate block by block. | zeta
+= 11v4zbd1v | Two elements yd , y'd give 0, because d\cdot d=d\,\alpha_s has a posit
+Two d’s give 0 | $d\cdot d$ contains the factor $\alpha_s$ on the right, and this has been set to 0. | One block of the table is empty. | zeta
+= 7wuxlt16 | And xc with yd gives (x,\rho^iy) in B , independent of \zeta .
+c with d | The slider does not appear. | So this block stays fixed while $\zeta$ grows. | zeta
+= 1oewpkfl | For primitive x=p this is 0.
+Primitive with d gives 0 | $\rho^ip=0$ on this floor, by the definition of primitive. | Another empty block. | zeta
+= 1tnedrjk | So the table has the form
+The form of the table | We arrange the elements in three groups: from below, $d$-part, primitive. | Many entries are 0. | zeta
+= 14xnqjcw | \begin{pmatrix}*&J&*\\J&0&0\\ *&0&Q_\zeta\end{pmatrix}.
+A table with blocks | $J$ can be inverted, the zeros are the empty blocks, and the stars do not matter. | Only $Q_\zeta$ is interesting. | zeta
+= lpvzh21e | The part with J has as many positive as negative eigenvalues.
+The part with J | A table $\begin{pmatrix}*&J\\J&0\end{pmatrix}$ always has equally many plus and minus signs, like $2ab$. | So it contributes nothing to the difference. | zeta
+= 1jveiys1m | So the signature is that of Q_\zeta , the part with the primitive elem
+What is left | The signs of $Q_\zeta$. | We calculate them. | zeta
+= 1e6wxbbn | For two of them we calculate
+Two primitive elements | We follow the slider. | The result is simple. | zeta
+= 1v2v3n71g | (pc,L_\zeta^i\,p'c)=(\text{a number without }\zeta)+\zeta\,i\,\rho(s)\
+A fixed number plus ζ times something | The factor $\zeta$ appears because the middle elevator can be used at one of the $i$ rides. Higher powers of $\zeta$ vanish. | For large $\zeta$ the second part wins. | zeta
+= 13lbv2537 | So for large \zeta the table Q_\zeta has the same signs as the Lefsche
+The signs are known | They are those of the old house, where the law holds. $\rho(s)$ is positive. | So $Q_\zeta$ is definite for large $\zeta$. | zeta
+= 1yam3hd13 | In particular nothing degenerates, so hL holds.
+Hard Lefschetz | No eigenvalue is 0. | It is the first law. | zeta
+= 1d1ai0226 | The number of positive and negative eigenvalues on each floor is then 
+The right number of signs | We compare with what the second law demands. | They agree. | zeta
+= 16wym8e14 | This is a small calculation with the dimensions.
+Only counting | The dimensions of the floors are known. | The theorem is proved. | signs
+= ozhzvz13 | block 9. Hard Lefschetz and Rouquier complexes
+No gap on the way back | To slide from large $\zeta$ to 0 we need hard Lefschetz at every position. | It is the most difficult part. | zeta
+= 3hxqea2a | In geometry one would now cut the space with a general plane and use t
+How geometry does it | One cuts the space with a plane; the slice is smaller, so the laws are known there. | It is the classical proof. | signs
+= 1rlmbi7w | Here there is no space that could be cut.
+No space, no cut | For general mirrors there is nothing to cut. | A substitute is needed. | mirror
+= 1pb1h5iq | The authors find a replacement.
+The substitute | It is made of words with one letter deleted. | It was a great surprise that this works. | try-1
+= 1cmawy52o | For a word s_1\cdots s_m there are maps \varphi_i that delete the i th
+Delete a letter | $c$ becomes 1 and $d$ becomes $\alpha_s$. So a word with $m$ letters gives $m$ shorter words. | These shorter words play the role of the slice. | try-1
+= 1cwv2xw1f | One can also insert a letter again, by putting d at the i th place.
+Insert a letter | The way back. | Together the two are the arrow from $c$ to $d$. | two
+= 5yfg3c3f | On \overline{B_{s_1}\cdots B_{s_m}} multiplication by \rho is \sum_i\g
+Lemma 13: the elevator is a sum | Riding up means: delete one letter, insert it again, and add over all places with the weights $\gamma_i$. | So the elevator is composed of simple steps. | try-1
+= 1tnhq1i17 | If the word is a shortest one, all \gamma_i are positive.
+Positive weights | For $st$ they are $a$ and $b+ka$: the numbers from the example. | Shortest words give positive weights. | two
+= 13emt1v2a | And (\varphi a,\varphi b)=(a,\rho b) , if one weights the forms on the
+It fits Lemma 9 | The map to all shorter words has exactly the property that was needed there. | So this is the substitute for the slice. | signs
+= 1x0620b24 | In each block one can write the rule of Section 3 as r\cdot z=z\cdot s
+Another form of the rule | Passing through a letter means: reflect, plus a number times “delete and insert”. | We check it for both letters. | two
+= 117mrp3o | For z=c this is the rule itself.
+For c | Deleting gives 1, inserting gives $d$. | It is the rule for $c$. | two
+= m1rqa217 | For z=d inserting gives d\,\alpha_s , and d\,s(r)+r(s)\,d\,\alpha_s=d\
+For d | $s(r)+r(s)\alpha_s=r$. | It is the rule for $d$. | two
+= tiayh0t | Now let \rho move through all blocks.
+Through all blocks | $\rho$ starts on the left. | At each letter one term is left behind. | two
+= 15mbvti18 | In front of the i th block it has become s_{i-1}\cdots s_1(\rho) .
+Reflected again and again | After $i-1$ letters it has been reflected $i-1$ times. | It explains the formula for $\gamma_i$. | two
+= 16n8gov11 | In the end it stands on the right and becomes 0.
+At the end | On the right every positive power is 0. | Only the sum remains. | two
+= jz2pbn17 | The numbers \gamma_i are positive for a shortest word.
+Why the weights are positive | It needs a shortest word. | The next line gives the reason. | mirror
+= 15ecazg3o | This is a basic fact about mirrors: \rho corresponds to a point in the
+A walk through the mirrors | Think of the plane cut into chambers by the mirrors. A shortest way never crosses the same mirror twice. $\gamma_i$ is the distance from the $i$th mirror, measured from the near side. | A detour would give a negative weight. | mirror
+= 7jdfb22w | The last claim holds since deleting and inserting are adjoint: (a,\tex
+Deleting and inserting are partners | One can be moved to the other side of the scalar product as the other. | The lemma is proved. | two
+= 12xh4co1m | But the target, the sum of all products with one letter less, is too l
+The substitute is too large | The sum of all shorter words contains more than we want. | In some parts the laws fail. | try-1
+= v1pvv524 | Some of its pieces do not satisfy HR, because words with a deleted let
+Bad words | From $sts$ you get $ss$ by deleting $t$, and for $ss$ the law fails, as we have seen. | So we must remove such parts. | try-1
+= 1hiuorsy | One has to throw away superfluous pieces.
+Throw away | Some pieces occur twice and cancel. | A systematic method is needed. | try-1
+= 1sh1vcql | Rouquier’s complex helps.
+A borrowed tool | Raphaël Rouquier had introduced it for another purpose. | It organises the cancelling. | try-1
+= 1axpcg91o | For one letter it is the chain B_s\to R , with the map c\mapsto1 , d\m
+The chain of one letter | Two objects and a map: the block, and the block without the letter. | It is the simplest chain. | try-1
+= 19yubaiw | For a word one multiplies these chains.
+The chain of a word | Multiply the chains of its letters. | It becomes longer with each letter. | try-1
+= yl5uqo2g | This gives a chain that begins with B_{s_1}\cdots B_{s_m} and continue
+All ways of deleting | At the first place nothing is deleted, then one letter, then two, and so on. | For three letters the numbers are $1,3,3,1$. | try-1
+= 17xhxiv18 | From it one can remove all pairs of pieces that cancel.
+Cancel pairs | If the same piece stands at two neighbouring places and the map between them is the identity, both can be removed. | A smallest chain remains. | try-1
+= aaw37hm | Theorem 14 (proof sketched).
+A theorem with a sketched proof | It describes the smallest chain. | Only the idea is given. | try-1
+= pvo4lo3x | If Theorem 4 is known up to x , then the smallest chain for x begins w
+Everything is in its place | The chain starts with the block we want. All later pieces belong to shorter elements, and their degree fits the place exactly. | It is as orderly as in geometry. | try-1
+= usox471w | If moreover HR is known for smaller cases, then each place of the chai
+The laws hold there | So the second place of the chain is a good substitute for the slice. | It is what Lemma 9 needs. | signs
+= gd1b9md.2 | Sketch of proof.
+The idea | Suppose that a piece has the wrong degree, and follow it. | It leads to a contradiction. | try-1
+= 11iqhyn1s | Suppose at place i there is a piece B_z with a shift that is too small
+A piece in the wrong place | We assume that there is one. | We look at its layers. | try-1
+= 3lylqo15 | The chain is exact in a strong sense, layer by layer.
+Exact layer by layer | Most layers must cancel. | It is a property of the chain. | try-1
+= z1y0oj1k | So the layer of z in this piece must cancel with a layer of a neighbou
+It needs a partner | The layer must cancel against a neighbour. | We ask where this neighbour stands. | try-1
+= n3cubi2i | Counting degrees shows that this neighbour is at place i-1 , belongs t
+One place to the left | The neighbour is larger and has an even more wrong degree. | We repeat the argument. | try-1
+= r771us1e | After i steps one arrives at place 0, where only B_x itself sits.
+At the start | After some steps we are at the first place, and there is only $B_x$. | This has the right degree. | try-1
+= 7pw4ftn | This leaves only the shift i .
+Contradiction | So no piece is in the wrong place. | The first claim is explained. | try-1
+= zxbt032z | HR for each place is proved by induction on the length of the word, wi
+The laws | They follow from smaller cases. | It is an induction within the induction. | wheel
+= 1quz0p4m | Theorem 15 (proof sketched).
+A theorem with a sketched proof | It closes the gap on the way of the slider. | Three cases are considered. | zeta
+= 1jp2xkk15 | Assume everything is known for shorter elements.
+The assumption | All shorter elements are done. | It is the usual induction. | wheel
+= 1gb9x8524 | Then hL holds for \overline{B_xB_s} with L_\zeta if \zeta\gt0 , and al
+No gap | Hard Lefschetz holds at every position $\zeta>0$, and at $\zeta=0$ if the word gets longer. | The example $ss$ shows that this condition is needed. | zeta
+= 17w2e8ft | Sketch of proof. xs shorter, \zeta\gt0 .
+First case | The letter makes the word shorter. | It is like the example $ss$. | zeta
+= 1x4eut71e | Then B_xB_s is two copies of B_x with the degree shifted by +1 and -1 
+Two shifted copies | One is one floor too high, the other one floor too low. | It is the situation of $B_sB_s$. | signs
+= 2qc1s824 | In this form L_\zeta is \rho on each copy plus \zeta\rho(s) times the 
+Two motions | The elevator moves inside each copy, and in addition from one copy to the other. | The second part has the factor $\zeta$. | zeta
+= 4io8ep28 | This is like two independent motions at once, and hL for B_x gives hL 
+They work together | As long as the second motion is present, the house is symmetric again. | It explains $2\zeta a^2$ in the example. | zeta
+= 165lx78f | xs longer, \zeta\gt0 .
+Second case | The word gets longer, and the slider is not at 0. | We use the chain. | try-1
+= 6ytged1e | Take the smallest chain for x and multiply it by the chain of s .
+A chain for the product | The chain of $x$ and the chain of the letter $s$ are multiplied. | Its first map is what we need. | try-1
+= 1yg65r11r | Its first map goes from B_xB_s to a sum of B_x and pieces B_zB_s with 
+The target | It consists of pieces for shorter elements. | There everything is known. | try-1
+= 1bnerib17 | By assumption this target satisfies HR for \zeta\gt0 .
+The laws hold in the target | For $\zeta>0$ without exception. | It is one condition of Lemma 9. | signs
+= 1bi8ndj1p | The map loses nothing on negative degrees, and by Lemma 13 it fits the
+The map fits | It loses nothing in the lower half, and the scalar products agree. | The other conditions hold too. | signs
+= 1hsh81uf | So Lemma 9 gives hL.
+Done | Hard Lefschetz holds for the product. | The second case is complete. | signs
+= iov09xd | xs longer, \zeta=0 .
+Third case | The slider is at 0. It is the case we finally need. | One difficulty is left. | zeta
+= wu6y281s | Now the pieces B_zB_s with zs shorter than z make trouble, since HR fa
+Bad pieces | If the letter $s$ makes $z$ shorter, the law fails at $\zeta=0$, as for $ss$. | We treat them separately. | zeta
+= hlzfnd2i | For each such piece one half can be cancelled in the chain, and the ot
+Half of them cancels | What remains is a simple copy, for which hard Lefschetz is known. | So they do no harm. | try-1
+= k8vs2a23 | If the image of an element has a part in these copies, then hL for the
+Not lost there | If an element is visible in such a copy, it survives. | One possibility is done. | signs
+= b26yqmw | If not, one argues with Lemma 9 as before.
+Otherwise | It is visible in the good pieces, and Lemma 9 applies. | The theorem is explained. | signs
+= 1lszq3zu | block 10. Structure of the induction
+The whole wheel | We put the parts into the right order. | You can follow it in the picture. | wheel
+= usu2na1b | Take a shortest element xs for which nothing is known yet.
+The next element | Think of a list ordered by length. We stand at the first unproved one. | We go once around the wheel. | wheel
+= 1mliuzzy | For all shorter ones everything is known.
+Everything before is known | Laws, characters and chains. | We need all of it. | wheel
+= 1feek71b | By Theorem 15 hL holds for \overline{B_xB_s} for all \zeta\geq0 .
+Station 1: no gap | Hard Lefschetz holds for all positions of the slider. | So signs cannot change on the way. | zeta
+= d0a16g23 | By Theorem 12 HR holds for large \zeta , and by Lemma 7 for all \zeta\
+Station 2: signs | For a large slider the signs are right, so they are right at 0. | It is the elegant part of the proof. | zeta
+= xf7vonz | By Corollary 11 Theorem 4 and HR hold for xs .
+Station 3: the new element | Soergel’s conjecture and the laws hold for $xs$. | Then the wheel turns on to the next element. | wheel
+= 1f1f9gj2r | So Theorem 4 holds for all elements of all Coxeter groups, and with it
+The end | Every element is reached after finitely many turns. | Theorem 2 is proved: no polynomial has a minus sign. | kl
+= bi3nudl | The proof gives even more.
+There is more | The method gives results beyond the original question. | Three are mentioned. | wheel
+= 1l47cbh32 | It is a new, purely algebraic proof of a famous formula about represen
+A famous formula | It describes how certain infinite spaces with symmetry are built from simple ones. It had been proved in 1981 with heavy geometry. | Now there is a proof with algebra only. | kl
+= 6149uz29 | And it shows that a deep pattern of geometry, the pyramid of signs, ex
+Signs without space | The laws of Hodge theory are true in places where no space exists. | It is a new insight about what these laws really are. | signs
+= 19hw71v2d | Similar ideas later led to the solution of old questions about matroid
+Matroids | There too the geometric space is missing, and the signs are right all the same. | You can compare the two proofs. | signs
+= 17ufdkwt | block 11. The Kazhdan–Lusztig basis
+The basis in detail | Here is the promised proof of Fact 1, and a full example with three books. | You can check every line by hand. | kl
+= en5ox41b | From the multiplication rule H_s^2=1+(v^{-1}-v)H_s we get H_s^{-1}=H_s
+The inverse | Multiply: $H_s(H_s+v-v^{-1})=1+(v^{-1}-v)H_s+(v-v^{-1})H_s=1$. | So bar can be calculated. | kl
+= z4pdfq1j | So bar sends H_s to H_s+v-v^{-1} , and C_s=H_s+v is unchanged: its ima
+An unchanged element | The added $v$ becomes $v^{-1}$, and this cancels the $-v^{-1}$. | So $H_s+v$ is the first member of the new basis. | kl
+= pf5y54r | The rule for multiplying by C_s is
+A useful rule | We multiply $H_y$ by $H_s+v$. | Two cases, as before. | kl
+= 9wvvz529 | H_yC_s=\begin{cases}H_{ys}+v\,H_y&\text{if }ys\text{ is longer than }y
+The rule for C | In the second case $H_{ys}+(v^{-1}-v)H_y+vH_y=H_{ys}+v^{-1}H_y$. | There is no minus sign any more. | kl
+= qhi7a9c | Proof of Fact 1.
+The proof | First: only one candidate. Then: how to find it. | It is complete. | kl
+= 1ptafsx2a | Writing H_y as a product of generators shows that bar sends H_y to H_y
+Bar changes only lower terms | Each inverse adds only terms with letters left out. | So the leading term stays. | kl
+= 1ie1e8u2b | Suppose that \sum_yp_yH_y is unchanged by bar and that all p_y are pol
+Compare two candidates | Their difference is unchanged by bar and has no constant terms. | We show that it is 0. | kl
+= 1i2fgean | Let y be maximal with p_y\neq0 .
+The highest term | We look at the largest $y$ that occurs. | Nothing above it can disturb. | kl
+= 1hvpj5x14 | Comparing the coefficients of H_y gives p_y(v)=p_y(v^{-1}) .
+A symmetric polynomial | The coefficient must equal its own mirror image, in which $v$ becomes $v^{-1}$. | But it contains only positive powers. | kl
+= nkj8okg | This is impossible.
+Not possible | $v^2+3v$ is not equal to $v^{-2}+3v^{-1}$. | So there is no such term. | kl
+= 1lvw1o012 | So the difference of two candidates for C_x is 0.
+Only one candidate | The difference is 0. | It is the first half. | kl
+= 1m9i4y5n | Use induction on the length.
+Existence | We build the element letter by letter. | It is the recipe of Section 1. | wheel
+= zutqn4i | Let xs be longer than x .
+One more letter | $C_x$ is already known. | We multiply by $C_s$. | kl
+= 195vpti1g | The element C_xC_s is unchanged by bar, and its largest term is H_{xs}
+The product | Unchanged elements multiply to unchanged elements. The largest term is right. | Only constant terms can disturb. | kl
+= soq3tr2c | By the rule above, the coefficient of H_y is h_{ys,x}+v\,h_{y,x} if ys
+The new coefficients | Each comes from two old ones by the rule above. | We look for constant terms. | kl
+= 1yvscugm | These are polynomials in v .
+No negative powers | $v^{-1}$ times a polynomial without constant term is still a polynomial. | So only constants are a problem. | kl
+= 14uj5ac20 | A constant term m_y can appear only in the second case, and it is the 
+Where constants come from | The term $\mu v$ in $h_{y,x}$ becomes the constant $\mu$. | So we know what must be subtracted. | kl
+= axbk71k | Subtract m_yC_y for the largest such y , then continue with the next o
+Subtract | From the largest $y$ down. | Each step removes one constant. | kl
+= 5vlj5t1h | The result is unchanged by bar and has no constant terms below xs .
+The result | It has all required properties. | Nothing else could be the element. | kl
+= p526yg7 | It is C_{xs} .
+It is the new element | Fact 1 is proved. | And we have a recipe for computers. | kl
+= lvag4d2d | So C_xC_s=C_{xs}+\sum_ym_yC_y , where m_y is the coefficient of v in h
+Corollary 16: the product formula | The numbers $m_y$ can be read off from the polynomials. | They are the multiplicities of Section 4. | kl
+= 1a612r514 | This is the formula at the beginning of Section 4.
+Back to Section 4 | There the formula was used without proof. | The gap is closed. | signs
+= 15kza4415 | Let s and t be the two exchanges of neighbours in S_3 .
+Three books | $s$ exchanges the first two places, $t$ the last two. | The group has 6 elements. | try-0
+= 1gs8g7tl | Then C_sC_t=H_{st}+v(H_s+H_t)+v^2=C_{st} .
+Two letters | $(H_s+v)(H_t+v)$: multiply out. No constant term except below the powers of $v$. | So nothing must be subtracted. | kl
+= kvjl4ik | Multiplying by C_s gives
+Three letters | Now the rule is used for each of the four terms. | A constant appears. | kl
+= 1pl5kp4s | C_{st}C_s=H_{sts}+v(H_{st}+H_{ts})+(1+v^2)H_s+v^2H_t+(v+v^3).
+The product | In front of $H_s$ stands $1+v^2$. The 1 is the forbidden constant. | So $m_s=1$. | kl
+= orh2rz19 | Subtracting C_s=H_s+v leaves C_{sts}=H_{sts}+v(H_{st}+H_{ts})+v^2(H_s+
+Subtract once | The 1 and one $v$ disappear. All coefficients are powers of $v$ with a plus sign. | It is the longest element of the group. | kl
+= 1i0elye1e | On the side of bimodules this means B_sB_tB_s\cong B_{sts}\oplus B_s .
+The blocks | The product of three blocks has 8 basis elements: 6 in $B_{sts}$ and 2 in $B_s$. | The subtraction in the algebra is a splitting of the block. | signs
+= 14gzwim1d | The local intersection form for y=s is a table with one entry.
+A table with one entry | There is only one map in each direction. | The number must not be 0. | signs
+= fn76yn1b | A calculation shows that this entry is \pm2\cos60^\circ=\pm1 .
+The number | $2\cos60^\circ=1$. | So $B_s$ really splits off. | two
+= 4zf1a10 | For two mirrors at a right angle it would be 0.
+A right angle | $2\cos90^\circ=0$. | Then nothing would split off. | mirror
+= 16ld02k18 | In that case s and t commute, and sts is not a new element.
+No contradiction | For a right angle $sts=t$, so the word is not a shortest one. | The theory makes no claim for it. | mirror
+= 1lypq3be | block Reference
+The source | This page is our own explanation of the paper named here. | Read the original for the authors’ own wording. | wheel
+= qhkmw42b | [1] Ben Elias and Geordie Williamson, “The Hodge theory of Soergel bim
+The original paper | It has about 45 pages and appeared in the Annals of Mathematics in 2014. | It contains all the details that are only sketched here. | wheel
