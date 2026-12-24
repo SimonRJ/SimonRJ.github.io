@@ -1,0 +1,28 @@
+// Stanley-14: ribbon tableaux found by taking ribbons off shapes, in every possible way, with spins, the mirror and the Schur weights worked out again.
+module.exports = ({film, ok, J, S, sum}) => {
+// All k-ribbons that can be taken off a shape (rows from the top): the rest, the height and the boxes.
+const off = (L, k) => { const out = [], n = L.length; for (let i = 0; i < n; i++) for (let j = i; j < n; j++) { const m = [...L]; for (let r = i; r < j; r++) m[r] = L[r + 1] - 1; m[j] = L[i] + j - i - k; if (m.some((v, r) => v < 0 || v > L[r] || (r && v > m[r - 1])) || m.slice(i, j + 1).some((v, r) => v >= L[i + r])) continue; const c = []; for (let r = i; r <= j; r++) for (let x = m[r]; x < L[r]; x++) c.push([r, x]); if (c.length === k) out.push({m, cells: c, h: j - i + 1}); } return out; };
+// A numbered tiling is right when, for each number, its ribbons can be taken off one after the other and every ribbon has its top right box free above within this number.
+const tableaux = (L, k, N) => { const found = new Map(), rec = (l, v, now, all) => { if (!l.some(x => x)) { const id = all.concat(now).map(r => v0(r)).sort().join('|'); found.set(id, all.concat(now)); return; } if (v < 1) return; rec(l, v - 1, [], all.concat(now)); for (const r of off(l, k)) { const T = [...now, {...r, v}], strip = new Set(T.flatMap(x => x.cells.map(String))); if (T.every(x => { const head = x.cells.reduce((a, b) => b[1] - b[0] > a[1] - a[0] ? b : a); return !strip.has(String([head[0] - 1, head[1]])); })) rec(r.m, v, T, all); } }, v0 = r => r.v + ':' + r.cells.map(String).sort().join(';'); rec(L, N, [], []); return [...found.values()]; };
+const spin = T => sum(T.map(r => (r.h - 1) / 2)), gen = (L, k, N) => { const o = {}; for (const T of tableaux(L, k, N)) { const w = Array(N).fill(0); T.forEach(r => w[r.v - 1]++); (o[w] ??= []).push(spin(T)); } for (const x in o) o[x].sort((a, b) => a - b); return o; };
+const mirror = o => Object.keys(o).every(w => S(o[w]) === S(o[w.split(',').map(Number).sort((a, b) => b - a)])), perms = a => a.length < 2 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r]));
+{
+  const L = film('stanley-14-problem'), T = gen([2, 2], 2, 2); ok.equal(sum(Object.values(T).map(x => x.length)), 4); const mine = {}; J(L.SCORE).forEach(([q, a, b]) => (mine[[a, b]] ??= []).push(q)); for (const x in mine) mine[x].sort(); ok.deepEqual(mine, T); ok.ok(mirror(T));
+  const N = tableaux([3, 3, 3], 3, 3); ok.equal(N.length, 27); const plain = N.filter(t => new Set(t.map(r => r.v)).size === 3).map(t => { const w = Array(9); t.forEach(r => r.cells.forEach(([a, b]) => { w[3 * a + b] = r.v; })); return [w.join(''), spin(t)]; }); ok.deepEqual(plain.map(S).sort(), J(L.NINE).map((w, i) => S([w, L.SPINS[i]])).sort()); ok.deepEqual(J(L.SPINS), [0, 1, 1, 2, 2, 3]); ok.ok(mirror(gen([3, 3, 3], 3, 3)));
+  // Weights of the building blocks for three equal-looking places: q^3 s3 + (q + q^2) s21 + s111, compared in all products of letters.
+  const G = gen([3, 3, 3], 3, 3), K = {3: {'3,0,0': 1, '2,1,0': 1, '1,1,1': 1}, 21: {'3,0,0': 0, '2,1,0': 1, '1,1,1': 2}, 111: {'3,0,0': 0, '2,1,0': 0, '1,1,1': 1}}; for (const w of ['3,0,0', '2,1,0', '1,1,1']) ok.deepEqual(Object.entries(J(L.MIX)).flatMap(([l, p]) => p.flatMap(e => Array(K[l][w]).fill(e))).sort((a, b) => a - b), G[w]);
+  for (const [l, k, n] of [[[4, 4], 2, 3], [[3, 3, 2], 2, 4], [[4, 4, 2, 2], 2, 3], [[4, 4, 4], 3, 4], [[5, 4], 3, 3], [[4, 4, 4], 4, 3]]) ok.ok(mirror(gen(l, k, n)));
+  ok.ok(!tableaux([2, 2], 2, 2).some(t => t.every(r => r.h === 2) && t.find(r => r.cells[0][1] === 0).v > t.find(r => r.cells[0][1] === 1).v));
+}
+{
+  const L = film('stanley-14-solution'), pairs = w => { let c = 0; for (let j = 0; j < w.length; j++) for (let i = 0; i < j; i++) if (w[i] <= w[j]) c++; return c; };
+  // Words of three letters carry the same sum as the 27 tilings.
+  const G = gen([3, 3, 3], 3, 3), W = {}; for (const a of [1, 2, 3]) for (const b of [1, 2, 3]) for (const c of [1, 2, 3]) { const w = [a, b, c]; (W[[1, 2, 3].map(v => w.filter(x => x === v).length)] ??= []).push(pairs(w)); } for (const x in W) W[x].sort((a, b) => a - b); ok.deepEqual(W, G);
+  for (const w of perms([1, 2, 3]).map(p => p.join(''))) { ok.equal(L.SPIN[w], pairs([...w].map(Number))); const p = L.partner(w), i = w.indexOf('2'); ok.equal(L.partner(p), w); ok.equal(p === w, i === 1); ok.equal(L.SPIN[p], L.SPIN[w]); } ok.deepEqual(J(L.WEBS).map(x => x.length), [1, 2, 2, 1]);
+  // Points on a line: the sum has the mirror for many positions, and the change at a moment of losing sight is what the film says.
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, gen2 = P => { const n = P.length, o = {}; for (let m = 0; m < 2 ** n; m++) { const w = P.map((_, i) => m >> i & 1 ? 2 : 1); let c = 0; for (let j = 0; j < n; j++) for (let i = 0; i < j; i++) if (P[j] - P[i] < 1 && w[i] === 2 && w[j] === 1) c++; const k = w.filter(x => x === 1).length; (o[k] ??= []).push(c); } for (const k in o) o[k].sort((a, b) => a - b); return o; };
+  for (let t = 0; t < 60; t++) { const P = Array.from({length: 6}, () => rnd() * 2.6).sort((a, b) => a - b), g = gen2(P); for (let k = 0; k <= 6; k++) ok.deepEqual(g[k], g[6 - k]); }
+  const P = J(L.LINE), g = gen2(P), f = J(L.table(P)); for (const k in g) { const o = {}; g[k].forEach(c => { o[c] = (o[c] || 0) + 1; }); ok.deepEqual(f[k], o); }
+  for (const m of [0, 1, 2, 3]) for (let b = 0; b < 2 ** m; b++) { const mid = Array.from({length: m}, (_, i) => b >> i & 1 ? 2 : 1), w = [2, ...mid, 1], inv = (i, j) => w[i] === 2 && w[j] === 1; ok.equal(sum(mid.map((_, i) => inv(0, i + 1) + inv(i + 1, m + 1))), m); }
+}
+};
