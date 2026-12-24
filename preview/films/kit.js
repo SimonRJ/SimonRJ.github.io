@@ -1,0 +1,145 @@
+// Shared by all the films: small maths helpers, the drawing kit and the player.
+// One file in this folder holds one film, and a problem page loads only this file and its own film.
+// Nothing here is a recording. Every picture is worked out and drawn while the film plays.
+(() => {
+'use strict';
+/* ---------- mathematics, without any drawing ---------- */
+const mod = (a, p) => (a % p + p) % p;
+const minus = v => String(v).replace('-', '−');
+const sum = a => a.reduce((x, y) => x + y, 0);
+const span = n => Array.from({length: n}, (_, i) => i);
+function partitions(n, m = n) {
+  if (!n) return [[]];
+  const all = [];
+  for (let k = Math.min(n, m); k; k--) for (const rest of partitions(n - k, k)) all.push([k, ...rest]);
+  return all;
+}
+const permutations = a => a.length < 2 ? [a.slice()] : a.flatMap((x, i) => permutations([...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r]));
+const choose = (a, k) => k ? a.flatMap((x, i) => choose(a.slice(i + 1), k - 1).map(r => [x, ...r])) : [[]];
+const times = (p, q) => { const r = Array(p.length + q.length - 1).fill(0); p.forEach((a, i) => q.forEach((b, j) => { r[i + j] += a * b; })); return r; };
+// Always the same shuffled numbers from the same seed, so a film looks the same each time.
+const dice = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const RAISED = '⁰¹²³⁴⁵⁶⁷⁸⁹', LOWERED = '₀₁₂₃₄₅₆₇₈₉';
+const up = n => String(n).replace(/\d/g, d => RAISED[d]).replace('-', '⁻'), down = n => String(n).replace(/\d/g, d => LOWERED[d]);
+// 1 + 2q + q³ from [1, 2, 0, 1]
+function poly(c, x = 'q') {
+  const out = [];
+  c.forEach((v, i) => { if (!v) return; const a = Math.abs(v), body = i ? (a > 1 ? a : '') + x + (i > 1 ? up(i) : '') : String(a); out.push(out.length ? (v < 0 ? ' − ' : ' + ') + body : (v < 0 ? '−' : '') + body); });
+  return out.join('') || '0';
+}
+
+/* ---------- drawing ---------- */
+const C = {ink: '#17283c', soft: '#546675', line: '#94b5ae', faint: '#cbdad5', paper: '#fcfcf8', mint: '#dcece6', teal: '#36776e', deep: '#0a645a', gold: '#eab45f', brown: '#89561a', rust: '#c17f25', sand: '#fdf0d6', red: '#c0501f', blush: '#fde8dc', blue: '#3b6fb5', sky: '#dbe7f6', plum: '#7d5a9e', lilac: '#ece2f3'};
+const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const go = (s, from, to) => ease((s - from) / (to - from));
+const mix = (a, b, k) => a + (b - a) * k;
+const between = (p, q, k) => [mix(p[0], q[0], k), mix(p[1], q[1], k)];
+class Pen {
+  constructor(canvas, fine = 2) { this.canvas = canvas; this.fine = fine; this.c = canvas.getContext('2d'); canvas.width = 580 * fine; canvas.height = 400 * fine; }
+  start() { const c = this.c; c.setTransform(this.fine, 0, 0, this.fine, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, 580, 400); }
+  fade(a, f) { if (a <= 0) return; const c = this.c, was = c.globalAlpha; c.globalAlpha = was * Math.min(1, a); f(); c.globalAlpha = was; }
+  box(x, y, w, h, fill, edge, r = 2, width = 1.4) { const c = this.c; c.beginPath(); if (r && c.roundRect) c.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); else c.rect(x, y, w, h); if (fill) { c.fillStyle = fill; c.fill(); } if (edge) { c.strokeStyle = edge; c.lineWidth = width; c.stroke(); } }
+  disc(x, y, r, fill, edge, width = 1.6) { const c = this.c; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); if (fill) { c.fillStyle = fill; c.fill(); } if (edge) { c.strokeStyle = edge; c.lineWidth = width; c.stroke(); } }
+  arc(x, y, r, from, to, colour, width = 4) { const c = this.c; if (to <= from) return; c.beginPath(); c.arc(x, y, r, from, to); c.strokeStyle = colour; c.lineWidth = width; c.lineCap = 'butt'; c.stroke(); }
+  line(points, colour, width = 2, dash) { const c = this.c; c.beginPath(); points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.strokeStyle = colour; c.lineWidth = width; c.lineCap = c.lineJoin = 'round'; c.setLineDash(dash || []); c.stroke(); c.setLineDash([]); }
+  // A line that is drawn as k goes from 0 to 1.
+  grow(points, k, colour, width = 2) { if (k <= 0) return; const long = points.slice(1).map((p, i) => Math.hypot(p[0] - points[i][0], p[1] - points[i][1])); let left = sum(long) * Math.min(1, k); const out = [points[0]]; for (let i = 0; i < long.length && left > 0; i++) { out.push(between(points[i], points[i + 1], long[i] ? Math.min(1, left / long[i]) : 1)); left -= long[i]; } this.line(out, colour, width); }
+  area(points, fill, edge, width = 2) { const c = this.c; c.beginPath(); points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (edge) { c.strokeStyle = edge; c.lineWidth = width; c.lineJoin = 'round'; c.stroke(); } }
+  arrow(a, b, colour, w = 4) { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d < 1) return; const x = (b[0] - a[0]) / d, y = (b[1] - a[1]) / d, h = Math.min(w * 3, d), p = [b[0] - x * h, b[1] - y * h]; this.line([a, [b[0] - x * h * .8, b[1] - y * h * .8]], colour, w); this.area([b, [p[0] - y * h * .5, p[1] + x * h * .5], [p[0] + y * h * .5, p[1] - x * h * .5]], colour); }
+  // A curved arrow. bend: how far its middle is pushed out, to the left of the way from a to b.
+  hop(a, b, bend, k, colour, w = 3) { if (k <= 0) return; const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, m = [(a[0] + b[0]) / 2 + (b[1] - a[1]) / d * bend * 2, (a[1] + b[1]) / 2 - (b[0] - a[0]) / d * bend * 2], at = t => [(1 - t) ** 2 * a[0] + 2 * t * (1 - t) * m[0] + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * m[1] + t * t * b[1]]; const n = 20, pts = span(n + 1).map(i => at(i / n * k * .97)); this.line(pts, colour, w); this.arrow(pts[n - 2], at(k), colour, w); }
+  tick(x, y, r = 12, colour = C.deep, width = 5) { this.line([[x - r, y], [x - r * .3, y + r * .7], [x + r, y - r * .8]], colour, width); }
+  cross(x, y, r = 11, colour = C.red, width = 5) { this.line([[x - r, y - r], [x + r, y + r]], colour, width); this.line([[x + r, y - r], [x - r, y + r]], colour, width); }
+  text(x, y, words, size = 20, colour = C.ink, align = 'center', weight = 600) { const c = this.c; c.font = weight + ' ' + size + 'px Inter, system-ui, sans-serif'; c.fillStyle = colour; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(words, x, y + size * .04); }
+  // Words of different colours in one line, centred on x: [[words, colour], ...]
+  words(x, y, parts, size = 20, weight = 600, align = 'center') { const c = this.c; c.font = weight + ' ' + size + 'px Inter, system-ui, sans-serif'; const w = parts.map(p => c.measureText ? c.measureText(p[0]).width : 0); let at = align === 'left' ? x : x - sum(w) / 2; parts.forEach(([t, colour], i) => { this.text(at, y, t, size, colour || C.ink, 'left', weight); at += w[i]; }); }
+}
+/* ---------- things that many films draw ---------- */
+// Small shapes are drawn as plain tiles in their edge colour, because outlines would blur.
+function shape(g, rows, x, y, z, fill = C.mint, edge = C.teal) { const big = z > 9; rows.forEach((v, i) => { for (let j = 0; j < v; j++) g.box(x + j * z + .5, y + i * z + .5, z - 1, z - 1, big ? fill : edge, big ? edge : null, big ? 3 : 0); }); }
+const centred = (g, rows, cx, cy, z, fill, edge) => shape(g, rows, cx - (rows[0] || 0) * z / 2, cy - rows.length * z / 2, z, fill, edge);
+const spot = (cx, cy, r, h, p) => [cx + r * Math.sin(2 * Math.PI * h / p), cy - r * Math.cos(2 * Math.PI * h / p)];
+const ring = (cx, cy, r, n, turn = 0) => span(n).map(i => spot(cx, cy, r, i + turn, n));
+// A round chip with a number or a word on it.
+function chip(g, x, y, r, words = '', fill = C.mint, edge = C.teal, ink = C.ink) { g.disc(x, y, r, fill, edge, Math.max(1.6, r / 9)); if (words !== '') g.text(x, y, words, r * (String(words).length > 2 ? .8 : 1.05), ink); }
+// A square card with a number or a word on it.
+function card(g, x, y, z, words = '', fill = C.mint, edge = C.teal, ink = C.ink, size = z * .52) { g.box(x - z / 2, y - z / 2, z, z, fill, edge, z / 8, Math.max(1.4, z / 24)); if (words !== '') g.text(x, y, words, size, ink); }
+// Rows of boxes with entries, like a tableau. look(i, j, entry) may give [fill, edge, ink], or null for no box.
+function boxes(g, rows, x, y, z, look = () => [], size = z * .5) { rows.forEach((row, i) => row.forEach((v, j) => { const l = look(i, j, v); if (l) card(g, x + (j + .5) * z, y + (i + .5) * z, z - 2, v ?? '', l[0] || C.mint, l[1] || C.teal, l[2] || C.ink, size); })); }
+// Dots joined by lines. look: {r, name(i), dot(i): [fill, edge, ink], edge([a, b]): [colour, width, how much is drawn] or null}
+function graph(g, at, edges, look = {}) {
+  for (const e of edges) { const l = look.edge ? look.edge(e) : [C.line, 3, 1]; if (l) g.grow([at[e[0]], at[e[1]]], l[2] ?? 1, l[0], l[1] ?? 3); }
+  at.forEach((p, i) => { const l = look.dot ? look.dot(i) : [C.mint, C.teal]; if (l) chip(g, ...p, look.r ?? 14, look.name ? look.name(i) : '', l[0], l[1], l[2]); });
+}
+// Upright bars for a list of numbers. Negative numbers hang below the line. o: {x, y, w, h, top, k(i), look(i, v), name(i), values}
+function bars(g, list, o) {
+  const {x, y, w, h, k = () => 1, look = (i, v) => v < 0 ? [C.gold, C.brown] : [C.mint, C.teal], name, values = true} = o, top = o.top ?? Math.max(...list.map(Math.abs), 1), step = w / list.length, size = o.size ?? Math.min(20, Math.max(17, step * .5));
+  list.forEach((v, i) => { const a = k(i), tall = h * Math.abs(v) / top * a, [fill, edge] = look(i, v), wide = Math.min(step * .78, 64), left = x + (i + .5) * step - wide / 2;
+    if (tall > .3) g.box(left, v < 0 ? y : y - tall, wide, tall, fill, edge, 3); if (values) g.fade(a, () => g.text(x + (i + .5) * step, v < 0 ? y + tall + size * .8 : y - tall - size * .8, minus(v), size)); if (name) g.text(x + (i + .5) * step, v < 0 ? y - size * .8 : y + size, name(i), size, C.soft, 'center', 500); });
+  g.line([[x, y], [x + w, y]], C.line, 2.5);
+}
+// Ticks for what is done and empty rings for what is left. items: [[words, done], ...]
+function list(g, s, items, {x = 60, y = 90, gap = 62, from = .3, each = .9, size = 21} = {}) {
+  items.forEach(([words, done], i) => g.fade(go(s, from + i * each, from + .5 + i * each), () => {
+    const at = y + i * gap, lines = [].concat(words);
+    g.disc(x, at, 17, done ? C.mint : C.sand, done ? C.teal : C.rust, 2.5); if (done) g.tick(x, at, 8, C.deep, 4); else g.text(x, at, '?', 22, C.brown, 'center', 700);
+    lines.forEach((t, q) => g.text(x + 34, at + (q - (lines.length - 1) / 2) * size * 1.25, t, size, C.ink, 'left', 600));
+  }));
+}
+// The last picture of a film about an open question: the question mark, the question, and that nobody knows yet.
+function unsolved(g, s, lines, foot = 'No solution yet') {
+  const beat = 1 + .03 * Math.sin(s * 2.4);
+  g.fade(go(s, 0, .5), () => { g.disc(290, 96, 62 * beat, C.sand, C.rust, 4); g.text(290, 98, '?', 78, C.brown, 'center', 700); });
+  lines.forEach((t, i) => g.fade(go(s, .6 + i * .5, 1.1 + i * .5), () => g.text(290, 206 + i * 36, t, 25)));
+  g.fade(go(s, 1.4 + lines.length * .5, 2 + lines.length * .5), () => { g.box(170, 330, 240, 48, C.sand, C.rust, 24, 2.5); g.text(290, 354, foot, 23, C.brown, 'center', 700); });
+}
+const K = {mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved};
+
+/* ---------- the player ---------- */
+const PARTS = {p: 'Problem', s: 'Solution', k: 'What’s known', o: 'Still open', l: 'Left to do', d: 'Proposed proof', a: 'Announced'};
+function node(tag, attrs = {}, parent, text) { const el = document.createElement(tag); for (const k in attrs) el.setAttribute(k, attrs[k]); if (text !== undefined) el.textContent = text; parent?.append(el); return el; }
+// f: {name, scenes: [[seconds, part, caption, paint], ...]}. o: {href, source, fine, still, ended}
+function player(panel, f, o = {}) {
+  const long = sum(f.scenes.map(x => x[0])), starts = f.scenes.map((_, i) => sum(f.scenes.slice(0, i).map(x => x[0]))), used = [...new Set(f.scenes.map(x => x[1]))];
+  const holder = node('div', {class: 'graph'}, panel), canvas = node('canvas', {role: 'img', 'aria-label': used.map(p => PARTS[p] + ': ' + f.scenes.filter(x => x[1] === p).map(x => x[2]).join(' ')).join(' ')}, holder), pen = new Pen(canvas, o.fine);
+  const words = node('p', {class: 'play-words', 'aria-hidden': 'true'}, panel), row = node('div', {class: 'play-row'}, panel);
+  const play = node('button', {type: 'button', class: 'play-go'}, row);
+  const parts = node('div', {class: 'play-pick', role: 'group', 'aria-label': 'Part of the film'}, row), picks = used.map(p => { const b = node('button', {type: 'button'}, parts, PARTS[p]); b.onclick = () => { touch(); seek(starts[f.scenes.findIndex(x => x[1] === p)]); run(true); }; return b; });
+  const bar = node('input', {type: 'range', min: 0, max: long, step: .1, value: 0, 'aria-label': 'Place in the film'}, row);
+  if (o.href) node('a', {href: o.href}, row, o.source + ' →');
+  let t = 0, on = false, last = 0, frame = 0, scene = -1, touched = false;
+  const touch = () => { touched = true; panel.dispatchEvent(new Event('touched', {bubbles: true})); };
+  function show(at = t) {
+    const i = Math.max(0, starts.filter(a => a <= at).length - 1), [, part, say, paint] = f.scenes[i];
+    pen.start(); paint(pen, Math.min(at - starts[i], f.scenes[i][0]));
+    if (i !== scene) { scene = i; words.replaceChildren(); node('b', {}, words, PARTS[part] + ' '); words.append(say); picks.forEach((b, k) => b.setAttribute('aria-pressed', String(used[k] === part))); }
+    bar.value = t; bar.setAttribute('aria-valuetext', PARTS[part] + ', ' + Math.round(t) + ' of ' + Math.round(long) + ' seconds');
+  }
+  function seek(v) { t = Math.min(long, Math.max(0, v)); show(); }
+  function tick(now) { if (!on) return; t += Math.min(.1, Math.max(0, now - last) / 1000); last = now; if (t >= long) { t = long; show(); run(false); o.ended?.(); return; } show(); frame = requestAnimationFrame(tick); }
+  function run(yes) { cancelAnimationFrame(frame); on = yes; if (yes) { if (t >= long) t = 0; last = performance.now(); frame = requestAnimationFrame(tick); } play.textContent = yes ? 'Pause' : t >= long ? 'Again' : 'Play'; }
+  play.onclick = () => { touch(); run(!on); };
+  bar.oninput = () => { touch(); run(false); seek(+bar.value); };
+  const rest = () => show(!touched && !t && o.still ? f.scenes[0][0] - .001 : t);     // before the first press: a finished picture, not an empty one
+  document.fonts?.ready.then(() => { if (!on) rest(); });
+  run(false); rest();
+  return {seek, run, long, get on() { return on; }, get touched() { return touched; }};
+}
+
+/* ---------- one film per file ---------- */
+const FILMS = {};
+window.films = {
+  K, PARTS, FILMS, player, node,
+  add(id, make) { FILMS[id] = {id, ...make(K)}; },
+  // The section on a problem's own page. It stays still until it is played.
+  section(id) {
+    const f = FILMS[id]; if (!f) return null;
+    const root = node('section', {class: 'problem-box film-box', id: 'film', 'aria-label': 'Animation'}), head = node('div', {class: 'pb-head'}, root);
+    node('h2', {}, head, f.name);
+    const panel = node('div', {class: 'play'}, node('div', {class: 'pb-body'}, root)), p = player(panel, f, {fine: 3, still: true}), t = new URLSearchParams(location.search).get('t');
+    if (t) p.seek(+t);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) p.run(false); }).observe(root);
+    return root;
+  }
+};
+})();

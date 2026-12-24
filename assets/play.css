@@ -1,0 +1,40 @@
+/* The moving pictures on the overview page (assets/play.js) and on the problem pages (assets/films). */
+.play{min-width:0}
+.play-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;text-align:center}
+.overview-page .play-head h2{font:400 23px/1.2 var(--serif);letter-spacing:-.035em;margin:0}
+.play-turn,.play-row button{cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--accent);touch-action:manipulation}
+.play-turn{flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-size:19px}
+.play-dots{display:flex;justify-content:center}
+.play-dots button{width:26px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.play-dots button:before{content:'';width:9px;height:9px;border-radius:9px;border:1.5px solid var(--accent)}
+.play-dots button[aria-current]:before{width:18px;background:var(--accent)}
+/* All panels share one place, so the page never jumps when the picture changes. */
+.play-deck{display:grid}
+.play-panel{grid-area:1/1;min-width:0;visibility:hidden}
+.play-panel.on{visibility:visible}
+.play .graph canvas{display:block;width:100%}
+.play-words{font-size:15px;line-height:1.5;color:var(--ink2);margin-top:12px;min-height:4.5em}
+.play-words b{color:var(--accent);margin-right:2px}
+.play-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.play-row button{min-height:40px;min-width:40px;padding:0 13px;border-radius:20px;font:600 13px var(--sans)}
+.play-row>a{font-size:14px;font-weight:600;margin-left:auto;padding:9px 0;text-decoration:none}
+.play-row>a:hover{text-decoration:underline}
+.play-pick{display:flex}
+.play-pick button{border-radius:0;margin-left:-1px}
+.play-pick button:first-child{border-radius:20px 0 0 20px;margin:0}.play-pick button:last-child{border-radius:0 20px 20px 0}
+.play-turn:hover,.play-row button:hover,.play-pick button[aria-pressed=true]{background:var(--accent);color:#fff}
+.play-go{min-width:76px!important}
+.play-row input{flex:1 1 90px;min-width:80px;height:40px;margin:0;accent-color:var(--accent);cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+ .play-panel.on{animation:play-in .25s ease-out}
+ @keyframes play-in{from{opacity:0}}
+}
+@media(max-width:760px){
+ .play{width:100%;max-width:460px;margin:auto}
+}
+@media(max-width:520px){.play-words{min-height:6em}}
+@media print{.play-turn,.play-dots,.play-row,.play-panel:not(.on){display:none}}
+/* The film on a problem's own page. */
+.film-box{scroll-margin-top:16px}
+.film-box .play{width:100%;max-width:720px;margin:auto}
+.film-box .graph{border-radius:14px}

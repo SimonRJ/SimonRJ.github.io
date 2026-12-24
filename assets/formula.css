@@ -1,0 +1,34 @@
+.fw-target{cursor:pointer;border-radius:3px}
+.fw-target:is(.sel,:focus-visible){outline:2px solid var(--accent);background:var(--hl)}
+.fw-target.hov{background:var(--hl)}
+.fw{border:1px solid #d4daf2;border-radius:16px;overflow-wrap:anywhere;background:#f7f9ff;min-width:0}
+.fw-top,.fw-controls,.fw-tabs{display:flex;gap:5px;align-items:center;padding:10px 12px}
+.fw-top{justify-content:space-between;color:var(--accent-ink);font-size:13px}
+.fw-top span{font-size:11px;font-variant-numeric:tabular-nums}
+.fw-equation{margin:0 10px;min-height:58px;background:white;border:1px solid #e3e6f5;border-radius:10px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-color:#7786cb #edf0fb}
+.fw-strip{display:flex;align-items:center;justify-content:center;gap:.25em;width:max-content;min-width:100%;min-height:56px;padding:12px;white-space:nowrap;overflow-wrap:normal;cursor:pointer}
+.fw-part{display:block;flex:none;margin:0;padding:0}
+#panelIn .fw-strip :is(.katex,.katex-html,math){white-space:nowrap}
+.fw-strip .katex-html>.tag{position:static;display:inline-block;margin-left:1em}
+.fw-pan{display:block;box-sizing:border-box;width:calc(100% - 24px);height:24px;margin:2px 12px 0;cursor:ew-resize;accent-color:#495bd5}
+.fw-pan[hidden]{display:none}
+.fw-equation .fw-lit{background:#ffdc87;color:#371f03;box-shadow:0 0 0 2px #ffdc87;border-radius:2px}
+.fw :is(button,select){font:600 12px/1.25 var(--sans);color:var(--ink);padding:6px;border-radius:9px;border:1px solid var(--line2);cursor:pointer;background:white;min-height:38px}
+.fw-tabs{padding:9px 9px 0}
+.fw-tabs button{flex:auto;font-size:11.5px;border-color:transparent;background:transparent}
+.fw-tabs button[aria-pressed=true]{background:var(--accent);color:white}
+.fw-controls{padding:7px 10px 10px}
+.fw-controls select{flex:1;width:0;text-overflow:ellipsis}
+.fw-controls button{width:39px;font:22px/1 var(--sans)}
+.fw button:disabled{opacity:.4;cursor:default}
+.fw button:not(:disabled):hover{border-color:var(--accent)}
+.fw-info{background:#fff;border-top:1px solid #e0e4f1;padding:13px 14px 15px;border-radius:0 0 16px 16px;font:14px/1.56 var(--sans)}
+.fw-info h3{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font:700 15px/1.35 var(--sans);margin:0 0 7px;color:var(--accent-ink)}
+.fw-info h3 math{font-size:19px;max-width:100%;overflow:auto;color:var(--ink);padding:4px 6px;background:#fff1cb;border-radius:6px}
+.fw-info blockquote{margin:10px 0;padding:2px 10px;border-left:3px solid #adb4f8;font:16px/1.45 var(--serif)}
+.fw-info p{margin:6px 0 9px}
+.fw-info>:last-child{margin-bottom:0}
+@media(max-width:959px){.fw-top{padding:6px 10px}.fw-tabs button{padding:4px 3px}.fw-info{padding:10px 12px}.fw-controls button{min-height:42px}.fw-controls select{font-size:14px;min-height:42px}}
+/* Only the formula viewport gets a horizontal scrollbar. */
+.panel:has(.fw),.fw-info math{scrollbar-width:none}
+.panel:has(.fw)::-webkit-scrollbar,.fw-info math::-webkit-scrollbar{display:none}

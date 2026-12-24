@@ -1,0 +1,71 @@
+/* Extra styles for read/opac-007.html (chip-firing pictures and figures). Loaded after reader.css. */
+.chiptab{border-collapse:separate;border-spacing:4px 3px;margin:8px auto 4px;font:600 14px var(--sans)}
+.chiptab td{width:34px;height:30px;text-align:center;vertical-align:middle;background:var(--soft);border-radius:6px}
+.chiptab tr.sites td{background:none;height:18px;font:12px var(--sans);color:var(--muted)}
+.chiptab .chip{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid #8a8378;background:#f4f1ea;font:600 13px var(--sans)}
+.chiptab .chip.c1{background:#ffedd5;border-color:#ea580c}.chiptab .chip.c2{background:#fbe6d4;border-color:#b45309}
+.chiptab .chip.c3{background:#e8e9f9;border-color:#5560d8}.chiptab .chip.c4{background:#e0e7ff;border-color:#2f3bff}
+.numtab{border-collapse:collapse;margin:8px auto;font:14px var(--sans)}
+.numtab td{min-width:26px;height:24px;text-align:center;padding:0 3px}
+.pgrid{overflow-x:auto}
+.plist{margin:6px 0 10px 1.2em;padding-left:1em}
+.plist li{margin:4px 0}
+.lead{margin:0 0 4px}
+.pfig{margin:18px 0;padding:10px 6px;border-radius:10px}
+.pfig figcaption{font:14px/1.5 var(--serif);color:#2b2d31;margin-top:8px}
+.pfig-art{min-height:40px}
+.pfig-art svg{width:100%;height:auto;display:block}
+.pfig-art .twofig{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pfig-art .fourfig{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pfig-art .figlab{font:12px var(--sans);color:var(--muted);text-align:center;margin:2px 0}
+.display{margin:10px 0}
+
+/* boards */
+.viz .cf-board,.pfig .cf-board{touch-action:manipulation}
+.cf-col{fill:transparent;stroke:none}
+.cf-site.ok .cf-col{fill:#eef1ff;stroke:#c7cdfa;stroke-width:1}
+.cf-site.on .cf-col{fill:#e0e7ff;stroke:var(--accent);stroke-width:1.5}
+.cf-site[role=button]{cursor:pointer}
+.cf-site[role=button]:focus-visible .cf-col{stroke:var(--accent);stroke-width:2}
+.cf-base{stroke:var(--line2);stroke-width:2;stroke-linecap:round}
+.cf-zero{font-weight:700;fill:var(--ink)}
+.cf-chip{transition:transform .38s cubic-bezier(.3,.7,.3,1)}
+.cf-chip[role=button]{cursor:pointer}
+.cf-chip.pick circle{stroke:var(--ink)!important;stroke-width:3!important}
+.cf-chip.dim{opacity:.28}
+.cf-num{font:600 12px var(--sans);fill:var(--ink);text-anchor:middle;pointer-events:none}
+.cf-top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.cf-count{font:13px var(--sans);color:var(--muted);align-self:center;margin-left:4px}
+@media (prefers-reduced-motion:reduce){.cf-chip{transition:none}}
+
+/* bars */
+.cf-bar{fill:#c7cdfa}
+.cf-barg.hot .cf-bar{fill:var(--accent)}
+.cf-barg[role=button]:focus-visible .cf-bar{stroke:var(--ink);stroke-width:2}
+.cf-val{transition:opacity .3s}
+
+/* posets */
+.cf-edge{stroke:#c9c9c0;stroke-width:1}
+.cf-edge.dia{stroke:#111216;stroke-width:1.3}
+.cf-edge.red{stroke:var(--orange);stroke-width:1.6}
+.cf-edge.hot{stroke:var(--accent);stroke-width:2}
+.cf-node circle{fill:#fff;stroke:#8a8378;stroke-width:1.3}
+.cf-node.dia circle{fill:#111216;stroke:#111216}
+.cf-node.before circle{fill:#16a34a;stroke:#15803d}
+.cf-node.after circle{fill:#2f3bff;stroke:#1b23b8}
+.cf-node.on circle{fill:var(--orange);stroke:#9a3412;stroke-width:2}
+.cf-node:focus-visible circle{stroke:var(--accent);stroke-width:3}
+.cf-node circle.heat.h0{fill:#fff}.cf-node circle.heat.h1{fill:#e0e7ff}.cf-node circle.heat.h2{fill:#111216}
+.cf-node circle.heat.h3{fill:#fb923c}.cf-node circle.heat.h4{fill:#c2410c}
+.cf-tiny{font:8px var(--sans);fill:#fff;text-anchor:middle;pointer-events:none}
+.cf-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:13px var(--sans);color:var(--muted);margin:4px 0}
+.cf-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #8a8378}
+.cf-tbl{border-collapse:collapse;font:13px var(--sans);margin:6px 0;width:100%}
+.cf-tbl th,.cf-tbl td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right}
+.cf-tbl th:first-child,.cf-tbl td:first-child{text-align:left}
+.cf-tbl tr.hi td{background:var(--hl);font-weight:600}
+.cf-ledger{font:14px/1.5 var(--sans);display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:6px 0;padding:10px 12px;background:var(--soft);border-radius:10px}
+.cf-ledger .tot{border-top:1px solid var(--line2);padding-top:4px;font-weight:700}
+.cf-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:600px){.cf-two{grid-template-columns:1fr}}
+.cf-scroll{overflow-x:auto}
