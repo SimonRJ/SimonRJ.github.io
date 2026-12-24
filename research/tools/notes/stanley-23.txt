@@ -50,385 +50,731 @@
 @l Re | The real part.
 = 1t2yhuwd | block Abstract
 The page in three sentences | The abstract names the formulas that are proved and the famous theorem that follows from them. | Read it again at the end. | overlay
++ Two ideas carry the page: put two sets on top of each other, and swap the colours in one connected piece. From this alone follows an exact formula, and from the formula a famous theorem.
 = 1u5los425 | We prove identities of Christoffel–Darboux type for the independence p
 Two kinds of identity | The <b>independence polynomial</b> counts sets of points that have no lines between them. The new formulas compare the values of such polynomials at two places, $x$ and $y$. Christoffel and Darboux found formulas of this type in the 19th century for other polynomials. | They are the tool with which the theorem is proved. | overlay
++ An <b>identity</b> is an equation that is always true, for every graph and every number. It is more than an estimate. The names Christoffel and Darboux recall a similar formula from the 19th century for another family of polynomials.
 = 1ql8wkw21 | They express a two-variable difference as a sum over paths and cycles 
 What the formulas say | A difference of two products equals a sum with one term for each path or ring in the graph. A <b>claw</b> is one point joined to three points that are not joined to each other. If the graph has no claw, the sum becomes especially simple. | Then one can see at a glance that the sum is positive. | terms
++ “Two-variable” means: the polynomial is taken at two different places $x$ and $y$. A <b>path</b> is a row of points, a <b>cycle</b> is a ring. In graphs without a claw no other shapes can occur.
 = 1tccc0t37 | As a consequence we obtain the theorem of Chudnovsky and Seymour that 
 The theorem | For a graph without a claw, solving $I(G,x)=0$ gives only real numbers. Chudnovsky and Seymour proved it in 2007 with a different and longer argument. | It was one of Stanley’s problems, number 23. The page gives a short proof. | zeros
++ “Consequence” means that the theorem follows from the formula in a few lines. So the formula contains more than the theorem: it also tells how far away from 0 the value is.
 = rrb8kti | block 1. Introduction
 Guests at a party | The section explains the polynomial, the question about its zeros and why the answer is useful. | It needs only counting. | choose
++ We start with a party, count possible guest lists and look at the polynomial that stores these counts. Then we ask where this polynomial is 0.
 = 1uy3yh41q | Draw a point for each guest and a line between two guests who do not g
 A party with quarrels | The points are guests, and a line means “these two must not be invited together”. Such a picture of points and lines is called a <b>graph</b>. | It gives a concrete meaning to all later statements. | choose
++ In mathematics such a picture is called a <b>graph</b>. The position of the points on the paper does not matter, only which points are joined. The same picture can describe radio stations that disturb each other or exams that must not take place at the same time.
 = 19jf0b91k | A set of points without any line between them is called independent.
 Independent sets | It is a group of guests in which everybody gets along with everybody else. For a triangle of enemies only groups of at most one guest are possible. | These groups are what we count. | choose
++ In the activity tap on points. If two chosen points are joined, they turn red, and the set is not independent.
 = 1gjsllgl | The empty set also counts.
 Nobody counts too | Inviting no one causes no quarrel. So there is always exactly one group of size 0. | It makes the polynomial start with 1. | choose
++ This is not a joke but a useful convention, like $x^0=1$. Without it the formulas later would need extra cases.
 = xxptkx18 | Let a_k be the number of independent sets with k points.
 Count by size | $a_0=1$, $a_1$ is the number of guests, $a_2$ the number of pairs that get along, and so on. For three guests in a row with quarrels between neighbours: $1,3,1$. | The list contains a lot of information about the graph. | choose
++ For three guests in a row, 1–2–3: the groups are nobody, $\{1\},\{2\},\{3\}$ and $\{1,3\}$. So the list is $1,3,1$.
 = ufxl2ww | We put these numbers into a polynomial:
 Pack the list into a polynomial | It is the usual trick: a list of numbers becomes one expression. | Then questions about the list become questions about a curve. | choose
++ The power of $x$ remembers the size of the group, the coefficient remembers how many groups there are. Adding and multiplying such polynomials then does the counting for us.
+~ split
 = yu4k8tl | I(G,x)=a_0+a_1x+a_2x^2+a_3x^3+\cdots
 The independence polynomial | For the example with three guests: $1+3x+x^2$. If you put in $x=1$ you get the number of all possible groups, here 5. | It is the main object of the page. | choose
++ The polynomial is short: it ends with the size of the largest possible group. For the example the highest power is $x^2$, because at most two guests can come.
+> \{\},\ \{1\},\{2\},\{3\},\ \{1,3\} | all groups for three guests in a row
+> I=1+3x+x^2 | sorted by size
+> I(1)=1+3+1=5 | putting in 1 counts them all
 = wn7l3bg | Where are its zeros?
 The question | A zero is a number that makes the polynomial 0. For $1+3x+x^2$ the zeros are about $-2.618$ and $-0.382$. | Their position says something about the shape of the list. | zeros
++ Why should one ask for zeros of a counting polynomial? Because their position controls the coefficients: if all zeros are real, the list of counts must be a hill.
+> 1+3x+x^2=0 | the example
+> x=\tfrac{-3\pm\sqrt{9-4}}2 | the quadratic formula
+> x\approx-0.382\ \text{or}\ -2.618 | both are real and negative
 = 1qylu4h1p | A positive number cannot be a zero, because all coefficients are posit
 Never on the right side | For $x>0$ all terms are positive, and so is the sum. | So we look only at negative or complex numbers. | zeros
++ For example $1+3x+x^2$ at $x=2$ is $1+6+4=11$. So all real zeros lie to the left of 0.
 = 1h6z9lm1j | But the zeros can be complex numbers, points beside the number line.
 Complex numbers | Some equations, such as $x^2+1=0$, have no solution on the number line. Their solutions lie beside it, in a plane. | The theorem says when this does not happen. | zeros
++ A <b>complex number</b> has two coordinates, $a+bi$ with $i^2=-1$. The real numbers are those with $b=0$. In the picture gold points are zeros beside the line.
+~ conj
 = 188sfqk2q | The smallest graph for which this happens is the claw: one point joine
 The claw | It is the smallest graph with a zero beside the number line. It looks like a bird’s foot: a centre and three toes. | It is the forbidden pattern in the theorem. | claw
++ In the language of the party: one guest has a quarrel with three others, and these three get along with each other. With three points or fewer no such example exists.
 = 15eo9nur | Its polynomial is (1+x)^3+x=1+4x+3x^2+x^3 .
 Its polynomial | Without the centre each of the three toes may be chosen freely: $(1+x)^3$. With the centre no toe is allowed: this adds $x$. Together $1+4x+3x^2+x^3$. | It is easy to compute for such a small graph. | choose
++ In the activity choose the claw: one group with nobody, four with one guest, three with two and one with three.
+> (1+x)^3=1+3x+3x^2+x^3 | choose among the three toes
+> +\,x | or the centre alone
+> 1+4x+3x^2+x^3 | together
+~ split
 = 7f5r1ck | It has only one real zero.
 Only one crossing | A polynomial of degree 3 has three zeros. Here one is real, about $-0.318$, and the other two are complex. | So claws are bad. The theorem says that nothing else is. | zeros
++ The curve crosses the axis only once. The two missing zeros form a pair of mirror images above and below the line.
+~ zeros
 = 17yamnvs | Theorem 1 (Chudnovsky and Seymour).
 Theorem 1 | Named after Maria Chudnovsky and Paul Seymour. | It is the goal of the page. | zeros
++ The two authors developed a detailed theory of graphs without claws. Their original proof of this theorem is longer than the one shown here.
 = 1t8zm9o1e | If no four points of G form a claw, then all zeros of I(G,x) are real.
 No claw, only real zeros | It is enough that the pattern of four points does not occur anywhere in the graph. The size of the graph does not matter. | A simple condition on small parts controls the zeros of a large polynomial. | try-1
++ The arrow goes only in one direction. Some graphs with a claw also have only real zeros. But without a claw one can be sure.
+~ zeros
 = t7t6yk29 | The condition is easy to say with guests: nobody has three enemies who
 In terms of guests | If a guest has three enemies, at least two of these must be enemies of each other. | It is easy to check for a given party. | try-1
++ A claw needs four points: the centre and three toes. It must appear exactly, that is, without lines between the toes. If two toes are joined, it is not a claw.
 = 1x1gxna13 | If G has no claw, then a_k^2\geq a_{k-1}a_{k+1} for all k\geq1 .
 A consequence for the list | Each number squared is at least the product of its neighbours. For $1,3,1$: $9\ge1$. For $1,6,9,2$: $36\ge9$ and $81\ge12$. | Such a list is called log-concave. | try-2
++ This property is called <b>log-concave</b>. In the activity you can compare each number with its neighbours. A list that has a dip fails the test.
+~ square
 = wbisqp1h | So the numbers a_0,a_1,a_2,\dots first rise and then fall, with one pe
 One hill | A list with this property cannot go down and then up again. | It is what many people wanted to know about such counts. | try-2
++ Suppose the list goes down and later up again. Then at the lowest place the number is smaller than both neighbours, and its square is smaller than their product. That is forbidden.
+> 6,\ 3,\ 5:\quad3^2=9 | a dip in the middle
+> 6\cdot5=30\gt9 | the condition fails
+~ square
 = 4w0nmf40 | If a polynomial has only real zeros, then so has its derivative, becau
 Derivatives keep real zeros | Between two places where a curve crosses the axis it has a highest or lowest point, and there the derivative is 0. So the derivative has enough real zeros. | It is the first tool of the proof. | try-3
++ In the activity move the three zeros of the green curve. The purple zeros of the derivative always stay between them. This is <b>Rolle’s theorem</b>, known since the 17th century.
+~ slope
 = 1xiw9c11n | The same is true if one reads the coefficients backwards (replace x by
 Reading backwards | If $x$ is a zero, then $\frac1x$ is a zero of the polynomial with reversed coefficients. A real number stays real. | It is the second tool. | try-3
++ Example: $1+3x+x^2$ is the same in both directions. For $1+6x+9x^2+2x^3$ the reversed polynomial is $2+9x+6x^2+x^3$.
+> x^3\Bigl(1+\tfrac6x+\tfrac9{x^2}+\tfrac2{x^3}\Bigr) | replace $x$ by $\frac1x$ and multiply by $x^3$
+> =x^3+6x^2+9x+2 | the coefficients in reverse order
 = r1a9ib1z | Differentiate k-1 times, read backwards, and differentiate again until
 Cut down to three terms | Each derivative removes a coefficient at one end. Reversing lets us do the same at the other end. So only three neighbouring coefficients are left. | We want to compare just these three. | try-3
++ It is like cutting a long board at both ends until only the interesting piece is left. After each cut the zeros are still real.
+~ slope
 = 1qy2rsv37 | If n is the degree at the start, one gets a multiple of \frac{a_{k-1}}
 The remaining polynomial | The binomial numbers come from the factors that appear when we differentiate. | It is a quadratic polynomial, and for these we know everything. | try-2
++ The binomial numbers appear because differentiating $x^k$ gives factors $k$, $k-1$ and so on. If you collect all factors, they form exactly $\frac1{\binom nk}$, up to a common number.
+~ square
 = 1723s3d24 | Real zeros mean \left(\frac{a_k}{\tbinom nk}\right)^2\geq\frac{a_{k-1}
 Use the quadratic formula | $A+2Bx+Cx^2$ has real zeros exactly if $B^2\ge AC$. | It is an inequality for our three numbers, even a stronger one than we need. | try-2
++ A quadratic polynomial $A+2Bx+Cx^2$ has the zeros $\frac{-B\pm\sqrt{B^2-AC}}C$. They are real exactly if there is no negative number under the root.
+> A=\tfrac{a_{k-1}}{\binom n{k-1}},\ B=\tfrac{a_k}{\binom nk},\ C=\tfrac{a_{k+1}}{\binom n{k+1}} | the three coefficients
+> B^2\ge AC | the condition for real zeros
+~ square
 = 14f94ex1e | Since \tbinom nk^2\geq\tbinom n{k-1}\tbinom n{k+1} , the claim follows
 Remove the binomials | The binomial numbers satisfy the same kind of inequality. Multiplying both gives the claim. | The corollary is proved. | try-2
++ The inequality with the binomials is even a little stronger than the claim. This is known as <b>Newton’s inequality</b>.
+> n=4,\ k=2:\ \tbinom42^2=36 | a test
+> \tbinom41\tbinom43=16\le36 | the binomials form a hill themselves
+~ square
 = 1vafbevs | block 2. Pairs of independent sets
 Two groups at once | We put two independent sets on top of each other and look at the picture. This simple idea is the key to everything. | All later proofs use it. | overlay
++ Products such as $I(G,x)\cdot I(G,y)$ count pairs of groups. So instead of multiplying polynomials we can look at pictures with two colours.
 = vw557h15 | Take two independent sets A and B of the same graph.
 Two groups of guests | Each group gets along inside. Between the groups there may be quarrels. | A product $I\cdot I$ counts such pairs. | overlay
++ The two sets may overlap, and each may be empty. For three guests in a row there are $5\cdot5=25$ pairs.
 = e0unp017 | Paint the points of A green and the points of B purple.
 Two colours | Green for the first group, purple for the second. | Colours make the argument visible. | overlay
++ In the activity you see two sets on a grid. The strong lines join points of different colours.
 = 182vq12v | A point in both sets gets both colours.
 Both colours at once | A guest who belongs to both groups is painted twice. | Such points need separate attention. | overlay
++ In the picture such a point is half green and half purple. It counts for both sets, so it gives two factors.
 = e01twb1f | Now look only at the painted points and the lines between them.
 Forget the rest | Guests in neither group are ignored for the moment. | The remaining picture has a very simple structure. | overlay
++ What remains usually falls into several connected pieces. Each piece will be treated on its own.
 = 6xyn3v1p | Lemma 3. (a) Each line between painted points joins a green and a purp
 Lines join different colours | A line between two green points would be a quarrel inside the first group. So each line has a green and a purple end. | The picture is like a chessboard: neighbours have different colours. | overlay
++ So walking along lines you see green, purple, green, purple. This is all the structure there is, and it is very rigid.
+~ paint
 = 14mtl975r | A point with both colours has no line to a painted point. (b) If one e
 Swapping one piece | A doubly painted point stands alone. If we exchange green and purple in just one connected piece, both groups are still free of quarrels, and nobody was added or removed. | It is the famous swap that all later proofs use. | overlay
++ This is the main tool of the page. Swapping colours in one piece gives a new pair of sets with the same total weight. So pairs can be matched with each other.
+> |A|+|B| | the total number of painted points
+> =\sum_{H}|H| | each piece keeps its points when the colours are exchanged
 = g9no6u1q | Proof. (a) Two green points are not joined, and two purple points are 
 Proof of the first part | It is just the definition of independent sets, for each colour. | One line is enough. | overlay
++ The definition of an independent set says: no line between two of its points. This is used once for green and once for purple.
 = 12sdr9s3d | A point with both colours would have the same colour as its neighbour,
 Doubly painted points | If such a point had a painted neighbour, the two would share a colour. That is impossible. | So the first part is proved, and we go on to the swap. | overlay
++ Its neighbour would be green or purple, and the point itself is both. So one of the two colours would appear at both ends of the line.
 = 1efocmu1i | Between the piece and the other painted points there are no lines.
 Pieces do not touch | Different connected pieces have no lines between them. Otherwise they would be one piece. | So a swap in one piece cannot disturb the others. | overlay
++ If there were a line, the point at its other end would belong to the piece as well. That is what “connected piece” means.
 = y5gc2q1h | So no line joins two points of the same colour after the exchange.
 Still alternating | After the swap every line still joins green and purple. | The lemma is proved. | overlay
++ Inside the piece the colours alternate as before, only the other way round. Outside nothing has changed. Between inside and outside there are no lines.
 = 19ok29s2s | A connected piece H with at least one point, which can be painted with
 Only two paintings | Choose the colour of one point, and all others are forced, step by step. So there are exactly two ways to paint a piece. | It tells us how often a given piece can occur. | overlay
++ Step through the frames: after the first point there is no more choice. If a ring has an odd number of points, no painting is possible at all.
+~ paint
 = 1373qnz1y | If H is a piece of the picture, then the rest of A and B must avoid H 
 The rest stays away | A painted point next to $H$ would belong to $H$. So the other painted points avoid $H$ and its neighbours. | The rest lives in a smaller graph. | overlay
++ This is the reason why the neighbours of $H$ appear in all formulas. They are not in the picture, but they must stay empty.
+~ zone
 = 1mo745qu | These points together are called N[H] .
 A name for the forbidden zone | $N[H]$ contains $H$ and everything directly joined to it. | It appears in all formulas below. | overlay
++ In the activity the points of $H$ are green and purple, and the forbidden neighbours are red. Let $H$ grow and count what is left.
+~ zone
 = 1asvv5n1l | So the rest consists of two independent sets of the smaller graph G-N[
 The rest is free | Outside the forbidden zone any pair of independent sets is allowed. | So the rest contributes a product of two polynomials of a smaller graph. | overlay
++ So a pair $(A,B)$ consists of three independent choices: the piece $H$, one of its two paintings, and any pair on the rest.
+~ zone
 = hlc6j1s | For later we note two simple rules.
 Two small tools | They are used to combine the formulas later. | Both are proved by a short count. | choose
++ They are called deletion rules: they lead from a graph to smaller graphs. With them you can calculate every independence polynomial by hand.
+~ split
 = 2baagwd | For each point u ,
 For any point | We choose one guest and look at the two cases. | It is the usual way to reduce a graph. | choose
++ It does not matter which point is chosen. A clever choice makes the calculation shorter, for example a point with many neighbours.
+~ split
 = 10hgv6eu | I(G,x)=I(G-u,x)+x\,I(G-N[u],x),\qquad I'(G,x)=\sum_uI(G-N[u],x).
 Two rules | First: either $u$ is not chosen, or it is chosen (factor $x$) and its neighbours are excluded. Second: the derivative counts sets with one marked member. For one single point: $I=1+x=1+x\cdot1$. | They will be used in Section 4. | choose
++ In the activity choose a guest: on the left he stays at home, on the right he comes and his neighbours are crossed out. The two polynomials add up to the whole one.
+> P_3,\ u=\text{middle}:\ I(G-u)=(1+x)^2 | the two ends are free
+> x\cdot I(G-N[u])=x\cdot1 | with the middle nobody else can come
+> 1+2x+x^2+x=1+3x+x^2 | the sum
+~ split
 = 1a7uuoum | block 3. The first identity
 Does one choice help the other? | We compare the chances of two points. The answer is an exact formula. | It is the simplest of the new identities. | parity
++ In statistical language: are the events “$u$ is in the group” and “$v$ is in the group” helpful to each other or not? The sign of a difference answers this.
 = 6fq2vps | Let u and v be two different points.
 Two points | They may be neighbours or far apart. | We want to know how they influence each other. | parity
++ In the activity you can choose both points with sliders. The bars show the two products that are compared.
 = 1yklwpqw | Is it easier to choose u if v is not there?
 The question | If $v$ is excluded, is there more or less room for $u$? For neighbours the answer is “more”, because $v$ can no longer block $u$. | It is a question about dependence. | parity
++ If two guests are neighbours, they exclude each other. If they are two steps apart, they have a common enemy; when one of them comes, the enemy stays away, and that helps the other one.
 = 1h7zf9zm | One compares two products.
 Two products | $I(G-u)\,I(G-v)$ is compared with $I(G)\,I(G-u-v)$. | If the points did not influence each other, both would be equal. | parity
++ Written with probabilities this compares “$u$ and $v$ together” with “$u$ alone times $v$ alone”. If the products were equal, the two guests would not influence each other.
 = zf6an4z | Their difference has a beautiful formula.
 An exact formula | The difference is not only estimated but computed. | It is Theorem 4. | parity
++ With an exact formula one can read off the sign and also the size. An estimate would tell only which side is larger.
 = 1v90rvo1m | The sum is over all connected two-coloured pieces H that contain u and
 What is added up | One term for each connected two-coloured piece that contains both points. | So only connections between the two points matter. | parity
++ Each $H$ is a piece of the overlay picture that joins $u$ and $v$. So influence travels only along connected two-coloured pieces.
+~ cases@3
 = 1a9vbqy1t | The sign is + if u and v have different colours in H , and - if they h
 The signs | Different colours give plus, equal colours give minus. On a path the colours alternate, so the distance decides. | It explains when the influence is positive. | parity
++ On a path from $u$ to $v$ with $d$ steps the colours change $d$ times. For odd $d$ the ends have different colours, for even $d$ equal ones.
+~ cases@3
 = 1kb5xr11b | The first product counts pairs with u\notin A and v\notin B .
 The first product | It counts pairs of independent sets. The first avoids $u$ and the second avoids $v$. | We translate polynomials into pairs. | overlay
++ The product of two polynomials is a sum over pairs. The factor $I(G-u)$ allows only sets $A$ without $u$, the factor $I(G-v)$ only sets $B$ without $v$.
 = 6iyguez | The second one counts pairs with u,v\notin B .
 The second product | Here the second set avoids both points and the first is free. | We compare the two lists of pairs. | overlay
++ So we have two lists of pairs. We want to know which list is longer, if every pair is weighted with $x^{|A|+|B|}$.
 = 1gfhcw019 | We look for partners with the same weight in both lists.
 Look for partners | Pairs with the same total number of points have the same weight. If we can match them, they cancel. | It is the usual bijective method. | overlay
++ This is like comparing two crowds without counting: let everybody take a partner from the other side and see who is left.
+~ cases
 = 1l4w4e1n | Not both points are painted.
 Case 1 | At most one of the two points is painted. | It turns out that all these pairs cancel. | overlay
++ This includes the case that neither of them is painted. Then the pair is in both lists.
+~ cases
 = y2rv9b2d | If u\notin B in the first list, then the pair also belongs to the seco
 Easy partners | Some pairs are in both lists already. | They cancel with themselves. | overlay
++ These pairs need no change. Each is its own partner.
 = yarmwd11 | If u\in B in the first list, then v is not painted.
 The other pairs | $u$ is purple, so it is not green in the first list, and $v$ is not painted at all. | We need a change. | overlay
++ In the first list $u\notin A$ is required, so a painted $u$ must be purple. And $v$ is not painted, by the assumption of this case.
 = 1ycmxcu23 | Exchange A and B completely: now u is in the first set only, so the ne
 Exchange everything | Green becomes purple and purple becomes green. Then $u$ is green only, as the second list demands. | It gives a partner with the same weight. | overlay
++ The exchange keeps the total number of points, so the weight is the same. This is frame 1 of the picture.
+~ cases
 = 13qna7s2d | In this way the pairs of both lists in which u and v are not both pain
 A perfect match | It can be undone by the same exchange. | Case 1 contributes nothing. | overlay
++ A matching that can be undone shows that both sides are equally large. So all these pairs cancel in the difference.
 = 1tbsk7gv | Both are painted, in different pieces.
 Case 2 | Both points are painted but lie in different pieces. | Here the swap of one piece is used. | overlay
++ Now a complete exchange is no longer enough, because it would change both points. We need the finer tool, the swap of one piece.
+~ cases@1
 = 12feszy16 | In the first list v is green only and u is purple only.
 Colours in the first list | The conditions force $u$ to be purple and $v$ to be green. | Compare with the second list. | overlay
++ First list: $u\notin A$ and $v\notin B$. If both are painted, $u$ can only be in $B$ and $v$ only in $A$.
 = 17p2c5pv | In the second list both are green only.
 Colours in the second list | There both must be green. | Only the colour of $u$ is different. | overlay
++ Second list: neither of them is in $B$. So both must be in $A$.
 = no5t3cv | Exchange the colours in the piece of u .
 Swap the piece of u | It changes the colour of $u$ but not that of $v$, because $v$ lies in another piece. | It is Lemma 3 at work. | overlay
++ Look at frame 2: the left piece changes its colours, the right one does not. Afterwards both points have the same colour.
+~ cases@1
 = 15cqzpc11 | This leads from one list to the other and back.
 There and back | The same swap undoes itself. | So we have a perfect match. | overlay
++ To swap twice changes nothing. So again we have a perfect matching between the two lists.
+~ cases@1
 = 1fv6rll | So these pairs cancel too.
 They cancel | Case 2 contributes nothing either. | Only one case is left. | overlay
++ So everything has cancelled except the pairs in which $u$ and $v$ are connected by painted points.
 = mr6tytt | Both are painted, in the same piece H .
 Case 3 | Both points lie in one piece. Now a swap changes both of them. | So these pairs do not cancel. | overlay
++ If you swap this piece, $u$ and $v$ both change. A pair of the first list with different colours stays one with different colours. So it never reaches the second list.
+~ cases@2
 = 1y461s71x | In the first list they have different colours in H , in the second lis
 Which list? | It depends on whether the two colours in $H$ are different or equal. | This gives the sign. | parity
++ First list: $u$ purple and $v$ green, so different. Second list: both green, so equal.
+~ cases@3
 = 1cb777j1u | So for a given H only one of the lists can occur, and the colouring of
 One painting only | The colour of $u$ is prescribed, and then all others follow. | So each piece is counted once. | overlay
++ By Lemma 3 there are only two paintings of $H$, and the prescribed colour of $u$ chooses one of them.
+~ paint
 = y9iy1g12 | The rest is any pair of independent sets of G-N[H] .
 The rest is free | Outside the forbidden zone we may choose two independent sets of any kind. | It gives the square of a polynomial. | overlay
++ There are no more conditions, since $u$ and $v$ are already in $H$.
+~ zone
 = 1ccnmce1f | This gives x^{¦H¦}I(G-N[H],x)^2 , with + for the first list and - for 
 The contribution of H | The points of $H$ give $x^{|H|}$, the rest gives the square. | Adding over all pieces proves the theorem. | parity
++ Example: a graph that is only one line between $u$ and $v$. There is one piece $H$ with two points and different colours.
+> I(G-u)\,I(G-v)=(1+x)^2 | one point is left each time
+> I(G)\,I(G-u-v)=(1+2x)\cdot1 | the whole line, and the empty graph
+> (1+x)^2-(1+2x)=x^2 | exactly $+x^{|H|}$ with $|H|=2$
 = 1j3lgsc1l | Let all points of G be painted with two alternating colours, and let x
 Graphs with two colours | We assume that the whole graph can be painted like a chessboard, for example a tree or a grid. | Then the signs are especially simple. | parity
++ Such graphs are called <b>bipartite</b>. All trees and all grids are bipartite. A triangle is not, because three points cannot alternate between two colours.
+~ paint
 = l56ruz2u | The difference in Theorem 4 is positive if the distance of u and v is 
 Only the distance counts | Neighbours (distance 1) have a positive difference, points at distance 2 a negative one. | It is a clear rule about mutual influence. | parity
++ Choose the path with 6 points in the activity and move $v$: the sign changes with every step. This is the rule of the chessboard.
 = 13szt301g | In every piece H the colours are those of G or exactly exchanged.
 Colours fit | The painting of a piece agrees with that of the graph, or is its exact opposite. | So equal or different is the same for all pieces. | parity
++ The reason is Lemma 3 again: a connected piece has only two paintings. The painting of the whole graph restricted to $H$ is one of them.
+~ paint
 = wudmc51t | So the sign is the same for all H : plus if the distance is odd, and m
 One sign for all | Therefore all terms have the same sign. | Nothing can cancel. | parity
++ In a general sum plus and minus can cancel. Here all terms point in the same direction, so nothing can cancel.
 = a5lpjfu | All polynomials are positive for x>0 .
 Positive factors | For positive $x$ every polynomial is positive. | The sign of the sum is the sign of its terms. | parity
++ They have only positive coefficients and start with 1. So they are even larger than 1.
 = 1fmqcbu1z | A shortest path from u to v is one possible H , so the sum is not empt
 At least one term | A shortest path is a connected two-coloured piece. | So the difference is not 0. The corollary is proved. | parity
++ On a shortest path there are no lines between points that are not neighbours on the path; otherwise there would be a shorter way. So it can be painted.
 = g4m8tz2c | Russell Merrifield and Howard Simmons, who studied molecules, had clai
 A claim from chemistry | Two chemists used independent sets to describe molecules. They believed that the rule holds for all graphs. | It seemed to be confirmed by many examples. | parity
++ In chemistry the number of independent sets of a molecule is called its Merrifield–Simmons index. It is related to properties such as the boiling point.
 = x5t6zbb | That is false.
 It is not true in general | For graphs that cannot be painted with two colours the signs can be mixed. | Counterexamples exist. | parity
++ If the graph contains a triangle or a pentagon, there can be pieces with equal colours and others with different colours. Then the sum has terms of both signs.
+~ cases@3
 = b3eqpm1s | Our program looked at all small graphs: up to four points there is no 
 We searched | A computer went through all small graphs. | It is easy because there are few of them. | parity
++ Such a search does not prove anything for larger graphs. But for a claim about all graphs a single counterexample is enough.
 = 1s5hkprx | With five points the difference can be 0.
 Five points | Here plus and minus terms can cancel exactly. | It is the first sign of trouble. | parity
++ So with five points the rule is not yet broken, but it is no longer strict.
 = 9ta8kq1b | The first exceptions with the wrong sign have six points.
 Six points | Here the sign can be wrong. | So the claim is refuted by a small example. | parity
++ In a paper such an example is worth a lot: it shows exactly where the assumption “two colours” is needed.
 = 1x30qo61s | One of them is the last graph in the activity above: distance 2, but d
 You can see it | It is among the examples in the picture. | Try it yourself. | parity
++ Choose “six points with triangles” in the activity and try all pairs of points. The text tells you when the rule is not followed.
 = 1qyr8k7n | block 4. The second identity
 Two variables | Now each of the two sets gets its own variable. It contains much more information. | It leads to the proof of the main theorem. | terms
++ The first identity compared two points. The second one uses only one point, but two variables. For $x=y$ it would only say $0=0$; its content lies in the difference between $x$ and $y$.
 = 1ko20g211 | Now we give the two sets different variables.
 Two weights | A green point counts $x$ and a purple one counts $y$. | So we can tell the two sets apart. | terms
++ Then pairs of the same total size can still have different weights. The matching must now respect both colours, and this makes the formula finer.
+~ weight
 = mg5dqg2g | For a piece H that contains u let a(H) be the number of points with th
 Count the two colours | For a path of three points with $u$ at the end: $a(H)=2$, $b(H)=1$. | These numbers appear as exponents. | terms
++ On a path that starts at $u$, the colour of $u$ appears at the places 1, 3, 5 and so on. In the picture these points carry an $x$.
+~ weight
 = 12nu2ot1c | I(G,x)\,I(G-u,y)-I(G-u,x)\,I(G,y)=\sum_H\bigl(x^{a(H)}y^{b(H)}-x^{b(H)
 The second identity | Left: a difference in which $u$ is excluded once from the second set and once from the first. Right: one term for each piece around $u$. Check with a single point: $(1+x)-(1+y)=x-y$. | It is Theorem 6. | terms
++ Test it with a graph that has only the point $u$. Then $I(G)=1+x$ and $I(G-u)=1$.
+> (1+x)\cdot1-1\cdot(1+y)=x-y | the left side
+> H=\{u\}:\ a=1,\ b=0 | the only piece
+> x^1y^0-x^0y^1=x-y | the right side: the same
+~ weight
 = kv6ttd1i | The sum is over all connected two-coloured pieces H that contain u .
 Which pieces | All connected two-coloured ones that contain the chosen point. | The single point $u$ is one of them. | overlay
++ For a path with $u$ at one end these are the paths that start at $u$: one for each length. For a richer graph there are many more.
+~ zone
 = 1kcajyx1g | The first product counts pairs (A,B) with u\notin B and weight x^{¦A¦}
 The first product as pairs | The second set avoids $u$. | We use the same method as before. | overlay
++ Again a product of two polynomials is read as a sum over pairs. The only new thing is that green counts $x$ and purple counts $y$.
 = 1u062rxy | The second one counts pairs with u\notin A .
 The second product as pairs | Here the first set avoids $u$. | Now compare. | overlay
++ So the condition has moved from purple to green.
 = pxpguk19 | Pairs in which u is not painted occur in both and cancel.
 Equal pairs cancel | If $u$ is not painted, the pair satisfies both conditions. | Only pairs with painted $u$ remain. | overlay
++ They have the same weight in both sums, because nothing has to be exchanged.
 = 1qsrlj918 | In the first product there remain the pairs with u\in A .
 What remains | In the first product $u$ is green. | We look at its piece. | overlay
++ $u\notin B$ is required, and $u$ is painted. So $u$ is in $A$.
 = mabg7gh | Let H be the piece of u .
 The piece of u | It is a connected two-coloured piece. | We compute its weight. | overlay
++ As before the pair is determined by the piece $H$ and by what happens far away from it.
+~ zone
 = q8l8bu1g | Its green points are those with the colour of u , and they give x^{a(H
 Its green points | They have the same colour as $u$. | Each gives a factor $x$. | terms
++ Because $u$ is green, all points of $H$ with the same colour as $u$ are green. There are $a(H)$ of them.
+~ weight
 = 1uz01t6m | Its purple points give y^{b(H)} .
 Its purple points | They have the other colour. | Each gives a factor $y$. | terms
++ The other colour of $H$ is purple, and each purple point gives a factor $y$.
+~ weight
 = 109t2jfm | The rest gives I(G-N[H],x)\,I(G-N[H],y) .
 The rest | Two independent sets outside the forbidden zone, one for each variable. | It is the last factor. | terms
++ The forbidden zone separates the rest from $H$. So the sums can be multiplied.
+~ zone
 = h7m90d1g | In the second product u is purple, so x and y exchange their roles.
 The second product | Everything is the same with green and purple exchanged. | So $x$ and $y$ change places. The theorem is proved. | terms
++ Then $a(H)$ points are purple and $b(H)$ points are green. This gives the term with the minus sign.
+~ weight
 = 13e01o122 | For a two-coloured piece H let p and r be the numbers of points of its
 A more symmetric version | Now no point is chosen. $p$ and $r$ count the two colours. | It is the formula that proves the main theorem. | terms
++ A piece can be painted in two ways, so there is no natural first colour. The formula will not change if $p$ and $r$ are exchanged, because both factors change their sign.
 = x8n4mh1e | Then x\,I'(G,x)\,I(G,y)-y\,I(G,x)\,I'(G,y)=\sum_H(p-r)\bigl(x^py^r-x^r
 The third identity | Left: a combination of the polynomial and its derivative at two places. Right: a sum over all pieces, each multiplied by the difference of the colour counts. | Pieces with equally many points of both colours disappear. | terms
++ The left side compares the slopes at two places. For $y=x$ both sides are 0. Later we divide by $x-y$ first and then let $y$ approach $x$.
+~ weight
 = 1fhz6iz19 | The sum is over all connected two-coloured pieces H of G .
 All pieces | They need not contain a special point. | It is what makes the formula so useful. | overlay
++ Single points are pieces too. They have $p=1$, $r=0$ and give the term $x-y$ times the square of the rest.
+~ zone
 = 1voyeub1z | From the two rules in Section 2 we get \sum_uI(G-u,x)=n\,I(G,x)-x\,I'(
 Combine the two rules | Removing each point in turn and adding gives a simple expression with the derivative. For one point: $I(G-u)=1=1\cdot(1+x)-x\cdot1$. | It prepares the next step. | terms
++ Take the first rule for each point $u$ and add. The sum of the terms $x\,I(G-N[u])$ is $x\,I'(G)$ by the second rule.
+> I(G-u)=I(G)-x\,I(G-N[u]) | the first rule, solved for $I(G-u)$
+> \sum_uI(G-u)=n\,I(G)-x\sum_uI(G-N[u]) | add over all $n$ points
+> =n\,I(G)-x\,I'(G) | the second rule
+~ split
 = xyy8jiw | Add the identity of Theorem 6 over all u .
 Add over all points | We write down Theorem 6 for each $u$ and add. | Both sides become simpler. | terms
++ Adding many equations is a standard step to get rid of a special choice. Afterwards no point plays a special role.
 = 1o617vh1g | On the left the terms with n cancel, and x\,I'(G,x)\,I(G,y)-y\,I(G,x)\
 The left side | The terms with $n$ appear twice with opposite signs. | What remains is the left side of the theorem. | terms
++ $n\,I(G,x)I(G,y)$ appears once with plus and once with minus.
+> I(x)\bigl[nI(y)-yI'(y)\bigr]-\bigl[nI(x)-xI'(x)\bigr]I(y) | insert the sum
+> =x\,I'(x)\,I(y)-y\,I(x)\,I'(y) | the terms with $n$ cancel
 = 1l0tv0s2h | On the right each H occurs once for each of its points: p times with x
 The right side | A piece with $p+r$ points is counted once for each of them. Points of the second colour give the opposite sign. | So the total factor is $p-r$. | terms
++ If $u$ has the first colour, $a=p$ and $b=r$. If it has the second colour, it is the other way round, and the bracket changes its sign.
 = 1m7twzbs | Together this gives the factor p-r .
 Done | $p-r$ times the common expression. | Theorem 7 is proved. | terms
++ Check: $p$ times a bracket minus $r$ times the same bracket is $(p-r)$ times the bracket.
+~ weight
 = c03hnyf | A slip in the paper.
 A misprint | One formula in the introduction of the paper has a wrong sign. | It matters if you want to use it. | terms
++ Such slips happen in almost every paper. It is good practice to test a formula with the smallest possible example.
 = ek6gn71x | In its introduction the left side of this formula is printed with the 
 Where it is | Only in the introduction. | Later the formula is correct. | terms
++ The value of the mistake is small, but somebody who uses the formula from the introduction would get a wrong sign.
 = o91hkx1n | Test it with a single point: I=1+x , so the left side as we wrote it i
 A quick test | Take a graph with a single point. The left side is easy to compute. | Such tests find sign errors. | terms
++ The derivative of $1+x$ is 1, so the calculation is short.
+> I=1+x,\ I'=1 | a single point
+> x\cdot1\cdot(1+y)-y\cdot(1+x)\cdot1 | insert into the left side
+> =x+xy-y-xy=x-y | simplify
 = 1y63vfa16 | On the right we have H=G with p=1 , r=0 , which also gives x-y .
 The other side | There is just one piece, the point itself. | Both sides agree, so our version is right. | terms
++ $(p-r)(x^py^r-x^ry^p)=1\cdot(x-y)$, and the rest $G-N[H]$ is empty with the polynomial 1.
+~ weight
 = wi84wwz | The proof in the paper has the correct sign.
 The proof is fine | The mistake is only in the printed statement. | The results are not affected. | terms
++ So everything that follows uses the correct formula, and the theorem is not affected.
 = qrisho2j | Corollary 8. (a) x\,I'(G-u,x)\,I(G,x)-x\,I(G-u,x)\,I'(G,x)=\sum_{H\ni 
 What happens when y meets x | Two formulas for one variable. The second contains the first and second derivative. | They describe how the curve bends. | try-3
++ In (b) the right side is a sum of squares with a minus sign in front. So for positive $x$ the left side can never be positive. This is a strong inequality for every graph.
+~ meet
 = 1vgx8t5z | We have \frac{x^ay^b-x^by^a}{x-y}\to(a-b)\,x^{a+b-1} for y\to x .
 A limit | It is the definition of a derivative in disguise. For $a=2$, $b=1$: $\frac{x^2y-xy^2}{x-y}=xy\to x^2$. | It is applied to the right side. | try-3
++ In the activity move $y$ towards $x$. The gold line becomes the tangent, and its slope approaches the number in the formula.
+> \tfrac{x^2y-xy^2}{x-y}=\tfrac{xy(x-y)}{x-y}=xy | for $a=2$, $b=1$
+> y\to x:\ x^2 | and $(a-b)x^{a+b-1}=1\cdot x^2$
+~ meet
 = sxqoyvx | Similarly, \frac{f(x)g(y)-g(x)f(y)}{x-y}\to f'(x)g(x)-g'(x)f(x) .
 A second limit | The same for two functions. | It is applied to the left side. | try-3
++ Add and subtract $f(x)g(x)$ on top, and two difference quotients appear, one for $f$ and one for $g$.
+> f(x)g(y)-g(x)f(y) | the numerator
+> =f(x)\bigl[g(y)-g(x)\bigr]-g(x)\bigl[f(y)-f(x)\bigr] | insert $f(x)g(x)$ twice
+> \div(x-y),\ y\to x:\ -f\,g'+g\,f' | the two slopes
+~ meet
 = 96xwa51d | Apply this to Theorem 6 with f=I(G,x) and g=I(G-u,x) , and multiply by
 First formula | Divide Theorem 6 by $x-y$ and let $y$ approach $x$. | It gives part (a). | try-3
++ The factor $-x$ only makes the result look nicer: the powers become $x^{|H|}$, because $a(H)+b(H)=|H|$.
+~ meet
 = 1ruwq7i1b | Apply it to Theorem 7 with f=x\,I'(G,x) and g=I(G,x) , and multiply by
 Second formula | The same with Theorem 7. | It gives part (b). The corollary is proved. | try-3
++ Here the derivative of $x\,I'(x)$ is needed, and the product rule gives $I'(x)+x\,I''(x)$. This is where the second derivative comes from.
+~ meet
 = 12burm5k | block 5. Claw-free graphs
 What changes without claws | We look at the shape of the pieces. | They become very simple. | claw
++ Until now the formulas were true for all graphs. The assumption “no claw” enters only here, and it makes the list of possible pieces very short.
 = 19xepb32d | If G has no claw, then each connected two-coloured piece H is a path o
 Only paths and rings | Without a claw no piece can branch. | It is the only place where the condition is used. | try-1
++ Go through the frames: a point with three neighbours in the piece would be the centre of a claw. So the piece cannot branch like a tree.
 = 1lktcgyb | So p-r is 0, 1 or -1 .
 The colour difference is small | On a path or ring the colours alternate. So their numbers differ by at most 1. | It makes the third identity simple. | claw
++ Without this fact the factor $(p-r)(x^py^r-x^ry^p)$ could be complicated. Now there are only three possible values.
+~ weight
 = 1u5urz91c | It is not 0 exactly if H is a path with an odd number of points.
 Only odd paths matter | A path with 3 points has 2 of one colour and 1 of the other. A path with 4 points has 2 and 2. | All other pieces have the factor 0. | claw
++ In the activity change the number of points: for even paths both bars are equally long, and the difference is 0.
+~ weight
 = 7y3nd212 | Suppose a point w of H has three neighbours in H .
 Suppose a piece branches | One of its points has three neighbours. | We show that this gives a claw. | claw
++ We argue by contradiction: we assume what should not happen and look for the consequence.
 = 124xlfd1h | They all have the other colour, so there are no lines between them.
 The three neighbours | They have the same colour, so there is no line between them. | It is the alternating painting. | claw
++ In a two-coloured piece every line joins different colours. The three neighbours of $w$ have the same colour, so they are not joined.
 = vd2mnsq | Together with w they form a claw.
 A claw appears | One centre and three toes without lines between them. | It was excluded. | claw
++ Four points, three lines, and no other lines between them: that is the definition of a claw. But the graph has none.
 = 1yr9h8510 | So each point has at most two neighbours in H .
 At most two neighbours | So no point of a piece branches. | We know what such graphs look like. | claw
++ So the assumption was wrong. This holds for every point of every piece.
 = 1l00p0w14 | A connected graph of this kind is a path or a cycle.
 Path or ring | Start at a point and follow the lines: either you reach two ends or you come back. | No other shape is possible. | try-1
++ Think of beads on a string: each bead has at most two neighbours. The string is either open or closed.
+~ claw@3
 = 103vwoa1d | In a cycle the colours alternate, so its length is even and p=r .
 Rings | Colours can alternate around a ring only if its length is even. | Then both colours occur equally often. | claw
++ With 5 points in a ring the colours green, purple, green, purple, green would put two green points next to each other.
+~ claw@3
 = 7oobk711 | In a path with an even number of points also p=r .
 Even paths | Two, four, six points: half of each colour. | They do not count either. | claw
++ So these pieces contribute 0 to the sum, because of the factor $p-r$.
+~ weight
 = i6ux221h | In a path with an odd number of points one colour occurs once more.
 Odd paths | The two ends have the same colour, which therefore wins by one. | The lemma is proved. | claw
++ With 5 points: green, purple, green, purple, green. Three against two.
+~ weight
 = lbkve1r | block 6. Proof of the main theorem
 The main proof | Everything is ready. The proof fits on half a page. | It is a proof by contradiction. | terms
++ The proof uses a trick with a complex number and its mirror image. Then all terms become squares, and squares are never negative.
 = 1whqorrf | Proof of Theorem 1.
 What we want | All zeros are real if there is no claw. | We assume the opposite. | terms
++ The method is called <b>proof by the smallest counterexample</b>. It is a form of induction.
 = rueese1w | Suppose there is a graph without a claw whose polynomial has a zero th
 Suppose it is false | There is a graph without a claw and with a complex zero. | We look for the smallest one. | terms
++ If the theorem were false, such a graph would exist. We show that it cannot.
 = 480ahi1g | Take one with the smallest number of points, and call the zero \xi .
 The smallest example | All smaller graphs without a claw satisfy the theorem. | This will be used at the decisive moment. | terms
++ Among all counterexamples there is one with the fewest points, just as in every collection of whole numbers there is a smallest one. The letter $\xi$ is the Greek “xi”.
 = 103vs5a1t | The mirror image \bar\xi is a zero too, because the coefficients are r
 Zeros come in pairs | If $2+3i$ is a zero, so is $2-3i$. | We use both at the same time. | terms
++ If you take mirror images of all numbers in a calculation, the result is mirrored too. The coefficients lie on the axis and do not change. So $I(\bar\xi)=\overline{I(\xi)}=\bar0=0$.
+~ conj
 = 1u6f7kmr | Put x=\xi and y=\bar\xi into Theorem 7.
 A clever choice | Put the zero for $x$ and its mirror image for $y$. | Both sides of the identity become simple. | terms
++ The formula is true for all numbers, also for complex ones. We are free to choose the two places where it helps us most.
+~ conj
 = 15162p61c | The left side is 0, since each term contains I(G,\xi) or I(G,\bar\xi) 
 The left side is 0 | One factor in each term is 0. | So the right side must be 0 too. | terms
++ $x\,I'(x)\,I(y)-y\,I(x)\,I'(y)$ contains $I(y)=0$ in the first term and $I(x)=0$ in the second.
 = 16mss6c1d | On the right only paths H with an odd number of points remain.
 The right side | By the lemma only odd paths contribute. | We compute one such term. | claw
++ Rings and even paths have $p=r$ and disappear. So only paths with 1, 3, 5, … points are left.
 = 1dzxqkmh | Then x^py^r-x^ry^p=(xy)^r(x-y) .
 A common factor | For an odd path $p=r+1$. So $x^{r+1}y^r-x^ry^{r+1}=(xy)^r(x-y)$. | $x-y$ is not 0 and can be divided out. | terms
++ Take $(xy)^r$ out of both terms. What is left is $x-y$, the same factor for every path. The other sign of $p-r$ changes nothing, since both factors change.
+> p=r+1:\ x^{r+1}y^r-x^ry^{r+1} | an odd path
+> =x^ry^r(x-y) | common factor
+> (p-r)=1 | so each term is $(xy)^r(x-y)$ times the rest
+~ weight
 = mc81ix7 | So we get
 After dividing | $xy=\xi\bar\xi=|\xi|^2$ is a positive number, and the product of a value and its mirror image is a square. | The next line shows the result. | terms
++ We may divide by $x-y=\xi-\bar\xi$, because $\xi$ is not real and so this is not 0.
+> xy=\xi\bar\xi=|\xi|^2 | the square of the distance from 0
+> I(\xi)\,I(\bar\xi)=I(\xi)\,\overline{I(\xi)}=|I(\xi)|^2 | for each smaller graph
+~ conj
 = 1r1jxkdz | 0=\sum_{H\text{ odd path}}¦\xi¦^{2r}\,\bigl¦I(G-N[H],\xi)\bigr¦^2.
 A sum of squares | The sum of many squares must be 0. | We show that this is impossible. | terms
++ In the activity you may put $\xi$ anywhere in the plane. All bars stay above the line, whatever you choose.
 = 13tgrjut | Every term on the right is at least 0.
 No negative term | Squares of absolute values are never negative. | So each term would have to be 0. | terms
++ In the claw-free case there is no minus sign at all in the sum. Everything has been arranged for this moment.
 = 1eoahr4p | Moreover, \xi\neq0 because I(G,0)=1 .
 The first factor is not 0 | The polynomial starts with 1, so 0 is not a zero. | One factor is safe. | terms
++ And because 0 is excluded, the powers $|\xi|^{2r}$ are positive.
 = 1ic1gqk1u | And G-N[H] is a smaller graph without a claw: leaving out points canno
 A smaller graph | Removing points cannot create the forbidden pattern. | So the graph has the same property. | terms
++ If four of the remaining points formed a claw, they would have formed one before as well.
 = 13l1cexx | So all its zeros are real, and I(G-N[H],\xi)\neq0 .
 The second factor is not 0 | The smaller graph has only real zeros, and $\xi$ is not real. | Here we use that our example was the smallest. | terms
++ Here the choice of the smallest counterexample pays off: for smaller graphs the theorem is true. So their polynomials are not 0 at a number that is not real.
 = 1achva2o | Hence every term is positive.
 Every term is positive | Both factors are different from 0. | The sum cannot be 0. | terms
++ So the sum consists of positive numbers only.
 = 1ean9b41j | There is at least one term: each single point is a path with one point
 There is a term | Even a single point is a path with an odd number of points. | So the sum is not empty. | terms
++ Even in the smallest graph there is one such term. In general there are at least as many as there are points.
 = sxr5mkp | So the sum is positive and not 0.
 A positive sum | It cannot be 0. | It contradicts the identity. | terms
++ On the other side of the equation stands 0. Both cannot be true.
 = f02mscx | This contradiction proves the theorem.
 The theorem is proved | No counterexample exists. | Problem 23 is solved by a short argument. | terms
++ So there is no smallest counterexample, and therefore there is none at all.
 = q1j5swo | Which step fails for the claw?
 Where claws matter | It is interesting to see what goes wrong for the claw. | It shows that the condition is needed. | claw
++ A good way to understand a proof is to try it on a case where the theorem is false, and to look for the place where it breaks.
+~ cancel
 = qc5peuy | There H can be the whole claw, with p=3 and r=1 .
 A piece with a branch | Three points of one colour and one of the other. | The colour difference is now 2. | claw
++ The centre has one colour and the three toes the other. This piece is neither a path nor a ring.
+~ cancel
 = 1idrxzrr | Then (p-r)\bigl(x^3y-xy^3\bigr)=2xy(x-y)(x+y) .
 Its term | An additional factor $x+y$ appears. | For odd paths it was not there. | terms
++ With $p-r=2$ and one more factor, the term is no longer a square times something positive.
+> x^3y-xy^3=xy(x^2-y^2) | take out $xy$
+> =xy(x-y)(x+y) | the third binomial formula
+> (3-1)\cdot xy(x-y)(x+y) | with the factor $p-r=2$
+~ cancel
 = 19fmuxm1b | For x=\xi , y=\bar\xi the factor x+y=2\,\mathrm{Re}\,\xi can be negati
 It can be negative | $\xi+\bar\xi$ is twice the real part, and zeros usually lie on the left side. | So the sign is no longer certain. | terms
++ The picture shows $\xi$ and its mirror image. Their sum lies on the real axis, and it is negative if both lie on the left.
+~ conj
 = nkwjfgy | So this term can cancel the positive ones.
 Cancelling is possible | Positive and negative terms can add up to 0. | So the proof breaks down, as it must. | terms
++ Press the button in the activity: at the complex zero of the claw the red bar cancels the others exactly. So the formula is right, and the theorem fails for a good reason.
+~ cancel
 = 1u7v7p5f | block 7. Matchings
 Dancing couples | An older theorem follows from the new one. | It is about pairs instead of single points. | lines
++ In this section lines take over the role of points. The new theorem gives an older one as a special case.
 = 1sv6uvn1w | A matching is a set of lines of a graph without common ends: people wh
 Matchings | Choose lines so that nobody is in two pairs. In a triangle at most one couple can dance. | It is a well-known kind of set of lines. | lines
++ Here everybody can be in at most one couple, and a couple needs a line. In the activity choose lines; people in two couples turn red.
+~ couples
 = a89fru11 | Let m_k be the number of matchings with k lines.
 Count them | $m_0=1$, $m_1$ is the number of lines, and so on. For a square of four points: $1,4,2$. | It gives another polynomial. | lines
++ For a square with four lines there are two matchings with two lines: the two pairs of opposite sides.
+~ couples
 = 1phbzb227 | Make a new graph: one point for each line, and two new points are join
 A new graph | Each line becomes a point. Two new points are enemies if they compete for the same person. | So matchings become independent sets. | lines
++ So a conflict between two couples becomes a line of the new graph. We have translated the problem into the language of guests and quarrels.
 = vuccvum | It is called the line graph.
 Its name | The line graph of a triangle is again a triangle. | It translates one problem into the other. | lines
++ The square becomes a square, and a star with three rays becomes a triangle, because all its lines share the centre.
 = u0t47gs | Theorem 10 (Heilmann and Lieb, 1972).
 An older theorem | It was proved in physics, for models of molecules on a surface. | It was known 35 years before the theorem about claws. | lines
++ Ole Heilmann and Elliott Lieb studied molecules of two atoms on a crystal. Real zeros mean, in physics, that no sudden change of state happens.
+~ couples
 = 1uxzqkv18 | For every graph all zeros of m_0+m_1x+m_2x^2+\cdots are real.
 The statement | For the square: $1+4x+2x^2$ has the zeros $-1\pm\frac1{\sqrt2}$, both real. | It holds for each graph, without any condition. | lines
++ Notice the words “for every graph”. There is no condition like “no claw”, because the line graph has none automatically.
+> 1+4x+2x^2=0 | the square
+> x=\tfrac{-4\pm\sqrt{16-8}}4 | the quadratic formula
+> x\approx-0.293\ \text{or}\ -1.707 | both real
+~ couples
 = apri41y | The polynomial is I(L,x) for the line graph L .
 Translate | Matchings of the old graph are independent sets of the line graph. | We only have to show that there is no claw. | lines
++ $k$ lines without common ends are $k$ new points without a line between them. So $m_k$ is the number $a_k$ of the line graph.
+~ lines@3
 = 13d2vs1g | Suppose L had a claw.
 Suppose there is a claw | Its centre is a line of the old graph. | We look at the old graph. | lines
++ Once more we argue by contradiction and translate the claw back into the old graph.
 = 1k0kp621p | Then an old line would touch three other lines that do not touch each 
 Three lines | Each touches the central line, but no two touch each other. | It is what a claw means. | lines
++ The centre of the claw is the line in the middle. The toes are three lines that touch it, but not each other.
 = 6zj3s119 | Each of them contains one of the two ends of the old line.
 Only two ends | A line has just two ends where others can touch it. | We have three others. | lines
++ Each of the three lines shares an end with the middle one, and it has only a left end and a right end.
 = hy8xfq16 | So two of them share an end, which is a contradiction.
 Two share an end | So they touch each other, against the assumption. | Line graphs never contain claws. | lines
++ This is the <b>pigeonhole principle</b>: three pigeons in two holes, so two sit in the same hole.
+> 3\text{ lines},\ 2\text{ ends} | more lines than ends
+> \Rightarrow\text{two lines share an end} | so they touch: no claw
 = 5q9ompe | Now use Theorem 1.
 Finish | The main theorem applies. | The old theorem is now a special case. | lines
++ The line graph has no claw, so all its zeros are real. And its polynomial counts the matchings.
+~ couples
 = 1km8ei1x | For matchings the identities are older.
 The history of the formulas | Similar identities were known for matchings. | The new ones generalise them. | lines
++ So the new identities of the paper extend something known from lines to points.
 = 15zc7io1s | Ole Heilmann and Elliott Lieb proved, with the polynomial \mu(G,x)=\su
 The usual form | The matching polynomial is written with alternating signs. | It has the same information as the other one. | lines
++ The letter $\mu$ is the Greek “mu”. In this form a zero $x$ corresponds to $-\frac1{x^2}$ in our form. So real zeros here mean real negative zeros there.
+> \text{square: }\mu=x^4-4x^2+2 | $m_0=1$, $m_1=4$, $m_2=2$, $n=4$
+> x^2=2\pm\sqrt2 | the zeros are real
 = puusqgy | \mu(G,x)\,\mu(G-u,y)-\mu(G-u,x)\,\mu(G,y)=(x-y)\sum_P\mu(G-P,x)\,\mu(G
 The old identity | The sum runs over all paths that start at $u$. The factor $x-y$ is in front. | Compare it with Theorem 6. | lines
++ For lines the pieces of the overlay are paths that start at $u$, or rings. Rings cancel. So only paths are left, even without any assumption on the graph.
 = i02xzg1x | Put two objects on top of each other, look at the connected pieces and
 The common idea | Overlay two objects, find the pieces and swap one. | You have seen it three times on this page. | overlay
++ You can now use this recipe yourself: whenever two products of counts are compared, draw both objects in one picture.
+~ cases@1
 = 1bn86xl1i | This “swap a piece” trick is one of the most useful ideas in counting.
 A useful trick | It appears in many proofs about graphs. | It is worth remembering. | overlay
++ The proof is not a calculation but a rearrangement of pictures. This makes it easy to remember.
+~ cases@1
 = 19nbht82d | It is used in the study of phone networks, in the theory of magnets, a
 Applications | In all these areas certain things must not be used at the same time. | So independent sets are a natural model. | choose
++ Phones in neighbouring cells must not use the same frequency, and neighbouring atoms cannot both be occupied. Both are independent sets.
 = h8abx0s | block 8. Paths and cycles of guests
 Two complete examples | For rows and rings of guests one can compute all zeros. | It is a good test of the theorem. | try-3
++ General theorems are easier to believe when one can check them completely in a family of examples. For paths and rings all zeros can be written down.
+~ angles
 = n66y74p | Let P_n be the path with n points.
 Guests in a row | Each quarrels only with the neighbours. | It is the simplest infinite family. | choose
++ Picture a row of cinema seats where nobody wants to sit next to anybody else. The groups are the possible seatings.
 = a2qwd613 | Its connected pieces are paths, so it has no claw.
 No claw | No guest has more than two enemies. | The theorem applies. | try-1
++ So the theorem already tells us that all zeros are real. Now we calculate them exactly.
 = o3fyus1y | Leaving out an end point gives the recursion I(P_n,x)=I(P_{n-1},x)+x\,
 A rule for the polynomials | Either the last guest stays at home, or he comes and his neighbour does not. $I(P_2)=1+2x$ and $I(P_3)=1+3x+x^2$. | It determines all of them. | choose
++ This is the first rule of Section 2, used for the last guest.
+> I(P_2)=(1+x)+x\cdot1=1+2x | $n=2$
+> I(P_3)=(1+2x)+x(1+x)=1+3x+x^2 | $n=3$
+> I(P_4)=(1+3x+x^2)+x(1+2x)=1+4x+3x^2 | $n=4$
+~ split
 = np0esyt | For x=1 these are Fibonacci numbers.
 Fibonacci numbers | At $x=1$: $1,2,3,5,8,\dots$ | A famous sequence appears. | choose
++ For $x=1$ the rule becomes: each number is the sum of the two before it. That is the rule of Fibonacci.
 = 115pvc1t | The zeros of I(P_n,x) are the numbers -\dfrac1{4\cos^2\frac{k\pi}{n+2}
 All zeros | For $n=3$: $k=1,2$ give $-\frac1{4\cos^236^\circ}\approx-0.382$ and $-\frac1{4\cos^272^\circ}\approx-2.618$. | All are real, as the theorem says. | try-3
++ The activity shows where these numbers come from: divide a quarter circle evenly, go down to the axis, and take $-\frac1{4\cos^2\theta}$.
+~ angles
 = dv146314 | Put x=-\frac1{4\cos^2\theta} with 0\lt\theta\lt\frac\pi2 .
 A clever substitution | Instead of $x$ we use an angle. | It turns the recursion into a formula for sines. | try-3
++ When $\theta$ runs from $0$ to a right angle, $x$ runs from $-\frac14$ to $-\infty$. So all numbers left of $-\frac14$ are reached.
+~ angles
 = 1ogb1veb | We claim that
 A claim | The polynomial has a closed form in this language. | We check it. | try-3
++ Formulas for sines and cosines often fit to rules in which each term depends on the two before it.
 = mw769m19 | I(P_n,x)=\frac{\sin\bigl((n+2)\theta\bigr)}{(2\cos\theta)^{n+1}\sin\th
 The closed form | For $n=0$: $\frac{\sin2\theta}{2\cos\theta\sin\theta}=1$. | It is the start of the induction. | try-3
++ Test $n=1$: the formula must give $1+x$.
+> \sin3\theta=\sin\theta\,(4\cos^2\theta-1) | a known formula
+> \frac{\sin3\theta}{4\cos^2\theta\sin\theta}=1-\frac1{4\cos^2\theta} | divide
+> =1+x | with $x=-\frac1{4\cos^2\theta}$
+~ angles
 = 1ihmoyr2m | The recursion for the right side says \sin((n+2)\theta)=2\cos\theta\,\
 The recursion | It becomes a well-known formula for sines. | Nothing else has to be checked. | try-3
++ The addition formula says $\sin(\alpha+\theta)+\sin(\alpha-\theta)=2\sin\alpha\cos\theta$. Here $\alpha=(n+1)\theta$.
 = 5hr6swm | So the claim holds for all n .
 The claim is proved | By induction for all lengths. | Now the zeros can be read off. | try-3
++ Two starting values are right and each step follows the same rule. So all values agree.
 = 4q1f5gw | The right side is 0 for \theta=\frac{k\pi}{n+2} .
 When is it 0? | When the sine on top is 0. | It gives the angles. | try-3
++ The sine is 0 at all multiples of $180^\circ$. So $(n+2)\theta$ must be such a multiple.
+~ angles
 = 1p4drlk36 | The values of k between 1 and \frac{n+1}2 give different x , and their
 Count them | For $n=3$ there are 2 values, and at most 2 guests can come. | So the number of zeros fits. | try-3
++ In a row of 5 guests at most 3 can come: the first, the third and the fifth. In the activity you see 3 angles for $n=5$.
+~ angles
 = 4uqoilm | So there are no other zeros.
 No others | A polynomial has no more zeros than its degree. | The proposition is proved. | try-3
++ We have found as many zeros as there can be. So the list is complete, and all of them are real. This confirms the theorem without using it.
+~ angles
 = 7t7igc2q | For the cycle C_n with n\geq4 one has I(C_n,x)=I(P_{n-1},x)+x\,I(P_{n-
 Guests around a table | One guest is chosen or not, and the ring becomes a row. | The same angle works. | try-1
++ If guest 1 stays away, a row of $n-1$ is left. If guest 1 comes, both neighbours stay away, and a row of $n-3$ is left.
+> I(C_4)=I(P_3)+x\,I(P_1) | the smallest case
+> =(1+3x+x^2)+x(1+x)=1+4x+2x^2 | the counts for four guests at a round table
+~ angles@ring
 = 19qx40d12 | The zeros are again real, at \theta=\frac{(2k-1)\pi}{2n} .
 Its zeros | They are the zeros of a cosine. | All are real again. | try-3
++ Choose “ring” in the activity. The angles are now odd multiples of the same small angle.
+~ angles@ring
 = 178432w | These examples show that no bound of the form “all zeros are smaller t
 How close to 0? | For long rows the largest zero approaches $-\frac14$. | It cannot be pushed further away in general. | zeros
++ In the activity make the row longer: the purple points come closer and closer to the red mark at $-\frac14$, but never pass it.
+~ angles
 = 15o3ndx1q | For the complete graph with n points I=1+nx , and the zero -\frac1n ev
 All enemies of each other | Only one guest can come. The polynomial is $1+nx$. | For large $n$ the zero is very close to 0. | zeros
++ So if everybody quarrels with everybody, the zero moves close to 0. The size of the neighbourhoods decides how close it can come.
+> 1+nx=0\ \Rightarrow\ x=-\tfrac1n | one zero only
+> n=10:\ x=-0.1 | already closer to 0 than $-\frac14$
 = 1upddc13f | The position of the largest zero is important in probability theory: t
 Why it matters | The local lemma is a tool to show that something is possible although many bad things could happen. The largest zero says how far it works. | It connects this page with probability theory. | zeros
++ The Lovász local lemma says roughly: if bad events are rare and each depends on only a few others, then with some luck none of them happens. The graph records which events depend on each other.
 = 1lypq3be | block Reference
 Where the original can be found | This page is our own explanation of the paper. | Read the original for the author’s own wording. | overlay
++ The mathematics belongs to its author; the words, pictures and activities on this page are ours.
 = cwu1ng2j | [1] Ferenc Bencs, “Christoffel–Darboux type identities for independenc
 The paper itself | Written by Ferenc Bencs and posted on arXiv in 2014. | It is the source of the identities explained here. | overlay
++ The paper is short and can be read after this page: the same overlay argument appears there in the language of graph theory.
