@@ -122,11 +122,6 @@ body:not([data-view=home]) #main,.methods{padding-top:clamp(32px,4vw,56px)}
 .stmt{padding-right:max(20px,100% - var(--text,880px))}.caveat{padding-right:max(14px,100% - var(--text,880px))}
 .video :is(video,.film-script){margin-inline:auto}
 .katex-display{max-width:100%;font-size:1.02em}
-.slots{grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));gap:16px}
-.slot .art{height:80px;justify-content:flex-end;padding:0 18px}.art svg{height:40px;width:40px}
-.slot .k-lean{background:#e0eee8;color:var(--accent)}.slot .k-paper{background:#f6edda;color:#8b560f}
-.slot .k-explained{background:#e9edf1;color:#344a69}
-.slot .body{gap:10px}.body h3{line-height:1.3}.body p{font-size:14px}.body .go{margin-top:auto}
 .tabs{scroll-margin-top:24px}.manual-copy{width:100%;min-height:160px}.small{color:var(--muted)}
 @media(max-width:1060px){
  .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -186,31 +181,33 @@ body:not([data-view=home]) #main,.methods{padding-top:clamp(32px,4vw,56px)}
  .panel{animation:none}.problem-box{overflow:visible}.hero,.problem-box,.slots,.ref{break-inside:avoid}
 }
 
-/* The three primary actions stay together, even when a bibliography is long. */
-.with-guide {container-type:inline-size;grid-template-columns:repeat(3,minmax(0,1fr))}
-.with-guide .slot {position:relative;overflow-wrap:anywhere}
-.with-guide .slot .body {padding:clamp(14px,2cqw,21px);gap:12px}
-.with-guide .slot .body .k {font-size:11px;letter-spacing:.075em;color:var(--muted)}
-.with-guide .body h3 {font:400 clamp(21px,2.6cqw,26px)/1.17 var(--serif);letter-spacing:-.025em}
-.with-guide .body p {line-height:1.55;color:var(--ink2)}
-.with-guide .slot .art {height:70px;padding:0 15px}
-.with-guide .slot .art .state {top:50%;transform:translateY(-50%);color:var(--ink)}
-.with-guide .slot .go {text-align:center;padding:8px;border-radius:7px}
-.with-guide .go:after {content:"";position:absolute;inset:0}
-.with-guide .go:focus-visible:after {outline:3px solid var(--accent);outline-offset:-4px;border-radius:10px}
-.with-guide .more-links {position:relative;z-index:1;font-size:13px;line-height:1.5}
-.with-guide summary {color:var(--accent);font-weight:600;cursor:pointer;padding:8px 0}
-.with-guide .also {display:block;padding:9px 0;border-top:1px solid var(--line);font-weight:500}
-@media (max-width:710px), (min-width:961px) and (max-width:1119px){
- .with-guide {grid-template-columns:1fr}
- .with-guide .slot .art {height:55px}
- .with-guide .slot .art svg {height:34px;width:34px}
+/* The tile of the Research section. It is as wide as the boxes above it, with its picture on the left where there is room. */
+.slots {container-type:inline-size}
+.slot {position:relative;overflow-wrap:anywhere}
+.slot .art {height:55px;padding:0 15px;justify-content:flex-end;background:#f6edda;color:#8b560f}
+.slot .art svg {display:block;height:34px;width:34px}
+.slot .art .state {top:50%;transform:translateY(-50%);color:var(--ink)}
+.slot .body {padding:clamp(14px,2cqw,21px);gap:12px}
+.slot .body .k {font-size:11px;letter-spacing:.075em;color:var(--muted)}
+.slot .body h3 {font:400 clamp(21px,2.6cqw,26px)/1.17 var(--serif);letter-spacing:-.025em}
+.slot .body p {font-size:14px;line-height:1.55;color:var(--ink2)}
+.slot .go {margin-top:auto;text-align:center;padding:8px;border-radius:7px}
+.slot .go:after {content:"";position:absolute;inset:0}
+.slot .go:focus-visible:after {outline:3px solid var(--accent);outline-offset:-4px;border-radius:10px}
+.slot .more-links {position:relative;z-index:1;font-size:13px;line-height:1.5}
+.slot summary {list-style:none;display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:600;cursor:pointer;padding:8px 0}
+.slot summary::-webkit-details-marker {display:none}
+.slot summary:before {content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+.slot [open]>summary:before {transform:translateY(-1px) rotate(45deg)}
+.slot .also {display:block;padding:9px 0;border-top:1px solid var(--line);font-weight:500}
+@container (min-width:560px) {
+ .slot {flex-direction:row}
+ .slot .art {flex:none;width:168px;height:auto;min-height:132px;padding:18px 12px;flex-direction:column;justify-content:center;gap:12px}
+ .slot .art svg {height:46px;width:46px}
+ .slot .art .state {position:static;transform:none;text-align:center}
+ .slot .body {padding:20px 24px;max-width:var(--text,880px)}
+ .slot .go {align-self:flex-start;margin-top:4px;padding:8px 22px}
 }
-.with-guide .more-links summary {list-style:none;display:flex;align-items:center;gap:9px}
-.with-guide .more-links summary::-webkit-details-marker {display:none}
-.with-guide .more-links summary:before {content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
-.with-guide .more-links[open] summary:before {transform:translateY(-1px) rotate(45deg)}
-
-.with-guide .slot.off{filter:grayscale(1);border:1px dashed #c6c8cc;background:#f5f6f7}
-.with-guide .slot.off :is(.art,.state,h3,p,.k){color:#626972}
-.with-guide .slot.off .art{background:#e6e8eb}
+.slot.off{border:1px dashed #c6c8cc;background:#f5f6f7}
+.slot.off :is(.art,.state,h3,p,.k){color:#626972}
+.slot.off .art{background:#e6e8eb}

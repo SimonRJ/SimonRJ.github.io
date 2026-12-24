@@ -17,7 +17,7 @@ SCRIPTS = ['library-nav.js', 'papers/list.js', 'papers/page.js', 'workspace.js']
 
 
 def reader(p):
-    """The explained-paper tile of a problem. Simon's Six link an interactive page there, which is not a paper."""
+    """The explained paper of a problem. Simon's Six link an interactive page there, which is not a paper."""
     return next((s for s in p['slots'] if s['kind'] == 'explained' and s['href'].startswith('read/')), None)
 
 

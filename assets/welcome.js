@@ -143,13 +143,13 @@
 
   // ---------- 3. a guided tour of a problem page ----------
   var SPOTS = [
-    ['badges', 'Status', 'Every problem shows whether it is solved, disproved (shown to be false), partly solved, has an announced or proposed answer, or is still open. The Lean coverage and publication record appear separately.'],
+    ['badges', 'Status', 'Every problem shows whether it is solved, disproved (shown to be false), partly solved, has an announced or proposed answer, or is still open. The Lean coverage and publication record appear separately. Tap the Lean coverage to open the proof.'],
     ['history', 'History', 'Who first asked the question and when, who answered it, and how many years that took.'],
     ['strip', 'Where it sits', 'Each little square is one problem from the same section. Tap any square to jump straight to it.'],
     ['problem', 'The problem', 'The exact question. The switch at the top changes between the full mathematical statement and a one-minute video that explains it with animations.'],
     ['solution', 'The solution', 'For solved problems, the answer, again as a full statement or a video.'],
-    ['tabs', 'Research and Cite', 'Research shows the tiles below. Cite gives a ready-made reference, with BibTeX, for the original question and for each solution paper.'],
-    ['tiles', 'The tiles', 'Each tile opens something: the Lean proof, the solution paper on its own website, and an explained reading of the paper.'],
+    ['tabs', 'Research and Cite', 'Research shows the tile below. Cite gives a ready-made reference, with BibTeX, for the original question and for each solution paper.'],
+    ['tiles', 'The source', 'This tile opens the solution paper, or the best result so far, on its own website. Lean proofs and explained papers have their own tabs at the top of the site.'],
     ['pager', 'Next and previous', 'Step through the problems one by one.']
   ];
   function mock() {
@@ -163,7 +163,7 @@
       '<div class="wm-box" data-spot="problem"><div class="wm-boxhead"><b>The problem</b><span class="wm-seg"><span>Full statement</span><span class="on">Video</span></span></div><div class="wm-video"><span>▶</span></div></div>' +
       '<div class="wm-box" data-spot="solution"><div class="wm-boxhead"><b>The answer: disproved</b><span class="wm-seg"><span class="on">Full statement</span><span>Video</span></span></div><div class="wm-lines"><i></i><i></i><i class="short"></i></div></div>' +
       '<div class="wm-tabs" data-spot="tabs"><span class="on">Research</span><span>Cite</span></div>' +
-      '<div class="wm-tiles" data-spot="tiles"><div><i class="k-lean"></i><small>LEAN PROOF</small><b>Open Lean project</b></div><div><i class="k-paper"></i><small>SOLUTION PAPER</small><b>Read the paper</b></div><div><i class="k-explained"></i><small>EXPLAINED PAPER</small><b>Read it explained</b></div></div>' +
+      '<div class="wm-tiles" data-spot="tiles"><i class="k-paper"></i><div><small>RESEARCH SOURCE</small><b>Open original paper</b></div></div>' +
       '<div class="wm-pager" data-spot="pager"><span>← Previous</span><span>Next →</span></div>';
     return d;
   }
@@ -221,7 +221,7 @@
     items.forEach(function (t) {
       g.appendChild(el('article', null, [svg(t[0]), el('h3', { text: t[1] }), el('p', { text: t[2] }), el('a', { href: t[3], text: t[4] + ' →' })]));
     });
-    return wrap('tiles', 'What each tile and video shows', null, [g]);
+    return wrap('tiles', 'What you can open', null, [g]);
   }
 
   // ---------- 5. Lean ----------
@@ -304,7 +304,7 @@
   // An animated walk-through of opening a Lean proof
   var SCENES = [
     ['Open a problem', 'Pick a problem with complete Lean coverage, such as Stanley-22.'],
-    ['Tap the Lean proof tile', 'On the Research tab, choose “Open Lean project”.'],
+    ['Tap the Lean coverage', 'It is near the top of the page and opens the proof. The Lean projects tab lists every proof too.'],
     ['Choose a file', 'The file marked ★ holds the main theorem. You can open any other file too.'],
     ['Press Play', 'The real code is typed out one step at a time, highlighted in the window.'],
     ['Read what is happening', 'Beside each step: what it means in plain words and, where recorded, what Lean still has to prove (the line starting ⊢).'],
@@ -314,7 +314,7 @@
     var phone = el('div', { class: 'ww-phone', 'aria-hidden': 'true' });
     phone.innerHTML = '' +
       '<div class="ww-scr" data-s="0"><div class="ww-h">All problems</div><div class="ww-row"><b>Stanley-21</b><i class="dot s-solved"></i></div><div class="ww-row ww-tap"><b>Stanley-22</b><span class="ww-pill">Lean · Complete</span><i class="dot s-disproved"></i></div><div class="ww-row"><b>Stanley-23</b><i class="dot s-solved"></i></div><div class="ww-row"><b>Stanley-24</b><span class="ww-pill">Lean · Complete</span><i class="dot s-solved"></i></div></div>' +
-      '<div class="ww-scr" data-s="1"><div class="ww-h">Research · Cite</div><div class="ww-tile ww-tap"><i class="k-lean"></i><small>LEAN PROOF</small><b>Open Lean project</b></div><div class="ww-tile"><i class="k-paper"></i><small>SOLUTION PAPER</small><b>Read the paper</b></div></div>' +
+      '<div class="ww-scr" data-s="1"><div class="ww-h">Stanley-22</div><div class="ww-tile"><small>PROBLEM</small><b>Disproved</b></div><div class="ww-tile ww-tap"><small>LEAN COVERAGE</small><b>Complete</b></div><div class="ww-tile"><small>PUBLICATION RECORD</small><b>Preprint</b></div></div>' +
       '<div class="ww-scr" data-s="2"><div class="ww-h">Files</div><div class="ww-file">README.md</div><div class="ww-file">Colourings.lean</div><div class="ww-file">Schur.lean</div><div class="ww-file ww-tap">★ Stanley22.lean</div><div class="ww-file">Totals.lean</div></div>' +
       '<div class="ww-scr dark" data-s="3"><div class="ww-bar"><span class="ww-play ww-tap">▶ Play</span><small>Step 10 of 16</small></div><pre class="ww-code"></pre></div>' +
       '<div class="ww-scr" data-s="4"><div class="ww-h">What’s happening</div><p class="ww-ex">“Not positive” means “positive leads to a contradiction”, so assume it is positive and call that h.</p><div class="ww-goal"><small>AFTER THIS STEP</small><pre></pre></div></div>' +

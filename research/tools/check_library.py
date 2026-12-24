@@ -122,10 +122,10 @@ def check_native(slug, guide, html, config):
 
 
 def check_guide(p, urls):
-    """Check that all three tiles and every interactive step belong to the same record."""
+    """Check that the Lean proof, the source, the guide and every interactive step belong to the same record."""
     pid, slug = p['id'], p['id'].lower()
     slots = p['slots']
-    check([s['kind'] for s in slots] == ['lean','paper','explained'], pid + ': wrong research tiles')
+    check([s['kind'] for s in slots] == ['lean','paper','explained'], pid + ': wrong research entries')
     lean, source, reader = slots
     check(lean['href'] == 'lean/#'+slug and p['leanSupplement'].startswith('https://'),
           pid + ': missing external Lean source')
@@ -221,7 +221,7 @@ def static_checks(problems, projects, six):
                       for f in files),
                   pid+': source differs from pinned revision')
     check(guides == {p['id'].lower() for p in problems.values() if any(s.get('guide') for s in p['slots'])},
-          'Guide sources and research tiles differ')
+          'Guide sources and research entries differ')
     for p in problems.values():
         if p['id'].lower() in guides:
             check_guide(p, urls)
@@ -253,6 +253,10 @@ def static_checks(problems, projects, six):
         if path in paths:
             pid = paths[path]
             check(pid.lower() in doc.title.lower(), f"{path}: title lacks identifier")
+            # Explained papers and the examples of Simon's Six have their own tabs, and no tile or button here.
+            own = [s for s in {**six, **problems}[pid]["slots"] if s["kind"] == "explained" and s["href"]]
+            check(not any("/" + s["href"] in doc.links for s in own if s["href"].startswith("read/")), f"{path}: links its explained paper")
+            check("Try it yourself" not in doc.text and "Try the interactive" not in doc.text, f"{path}: shows an interactive example")
             check(pid.lower() in doc.text.lower() and len(doc.text.strip()) > 100, f"{path}: missing static content")
 
 
@@ -377,7 +381,7 @@ def browser_checks(problems, everything, executable):
                     extra = page.evaluate("document.documentElement.scrollWidth - innerWidth")
                     check(extra <= 1, f"{path} at {width}px: horizontal overflow of {extra}px")
                     if PROBLEM.fullmatch(path):
-                        check(page.locator(".slot .k").all_text_contents()==["Lean project","Research source","Explained paper"], f"{path}: inconsistent research tiles")
+                        check(page.locator(".slot .k").all_text_contents()==["Research source"], f"{path}: the Research section should have one tile")
                         check(not page.locator(".slot.off a").count(), f"{path}: unavailable tile is clickable")
                         check(page.locator(".problem-box .stmt").count(), f"{path}: statement missing")
                         check(page.locator(".problem-box .katex").count(), f"{path}: formulae not typeset")

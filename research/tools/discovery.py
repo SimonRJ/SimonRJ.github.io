@@ -96,13 +96,9 @@ def build(root,base,problems,write,paths):
         url=base+p['page']
         items.append(f'<item><title>{e(label)}</title><link>{url}</link><guid isPermaLink="false">{slug}-{date}</guid><pubDate>{stamp}</pubDate><description>{e(p["explain"])}</description></item>')
         updates.append(f'<li><small>Reviewed {date}</small>'+anchor(p['page'],label)+'<span>'+e(p['explain'])+'</span></li>')
-        guide=next((s for s in p['slots'] if s['kind']=='explained' and s.get('href')),None)
         quick=links[p['id']]
-        if guide:quick.insert(0,anchor(guide['href'],guide['quick'] if guide.get('quick') else 'Explore the guide →' if guide.get('meta','').startswith('Explanatory guide') else 'Explore interactive paper →'))
         if slug=='opac-038':quick.extend([anchor('/opac-038/lecture.html','Lecture'),anchor('/simon-watts/','Simon Watts')])
         preview=''
-        if guide:
-            preview='<div class="paper-preview"><strong>'+e(guide['title'])+'</strong><span>'+e(guide.get('meta',''))+'</span></div>'
         if slug=='opac-038':
             preview='<div class="paper-preview"><strong>Fraction of negative entries as n grows</strong><span>Sign row · 50%</span><meter min="0" max="100" value="50">50%</meter><span>Watts’s construction · 55.99%</span><meter min="0" max="100" value="55.993458">55.99%</meter></div>'
         related=[a for a in problems if a!=p and a['topic']==p['topic']]

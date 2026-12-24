@@ -166,8 +166,8 @@ def catalogue():
                 dict(kind='paper', name='Earlier work', title='What is already known?', meta='The closest results found, and what this question adds to them',
                      href='simons-six/literature/#'+r['slug'], state='available', badge='Review', action='Read the review', moreName='Papers and sources',
                      also=[dict(title=t, href=source(u)) for t, u, _ in r['refs']]),
-                dict(kind='explained', name='Interactive example', title='Try it yourself', meta=r['label']+' · step through real examples, then see the evidence and where to start',
-                     href=home(r)[1:], state='available', badge='Interactive', action='Open the example', quick='Try the interactive example →', also=[])],
+                # Not shown on the problem page. The note at /read/#ss-01 leads to the examples with it.
+                dict(kind='explained', title='Try it yourself', href=home(r)[1:], state='available', also=[])],
             statement=dict(formal=dict(
                 definitions=[' '.join(setting)] if setting else [], statement=claim+' $$'+r['formula']+'$$', note=here(r['after']), known=[here(r['introdata'])],
                 table=dict(headers=[str(c) for c in r['table'][0]], rows=[[str(c) for c in row] for row in r['table'][1:]], caption=r['evidence']+'.'),

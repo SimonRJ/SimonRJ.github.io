@@ -23,8 +23,9 @@ def link(path, text):
 
 def render_record(p):
     h = p['history']
+    lean = next((s['href'] for s in p['slots'] if s['kind']=='lean' and s['href']), '')
     out = [link('/problems/', 'All problems'), f'<h1>{esc(p["id"])} · {esc(p["title"])}</h1>',
-           f'<p>{esc(p["label"])} · Lean 4 — {esc(p["leanLabel"])} · {esc(p["publication"]["label"])}</p>',
+           f'<p>{esc(p["label"])} · Lean 4 — {link(lean,p["leanLabel"]) if lean else esc(p["leanLabel"])} · {esc(p["publication"]["label"])}</p>',
            f'<p>{esc(h.get("origin_label") or "Posed by")} · {esc(h["posed_by"])} ({h["posed_year"]})</p>']
     if h['solved_by']:
         label = {'Proposed':'Proof proposed by', 'Announced':'Announced by'}.get(p['label'],'Result by')
@@ -56,11 +57,12 @@ def render_record(p):
     for ref in [p['cite']['original'],*p['cite']['solutions']]:
         out.append('<p>'+link(ref['url'],ref['text'])+('' if ref['checked'] else ' (unconfirmed)')+'</p>')
     for s in p['slots']:
-        if s['href']:
+        # Lean proofs and explained papers have pages of their own, /lean/ and /read/, and no tile here.
+        if s['kind']=='paper' and s['href']:
             out.append('<p>'+link(s['href'],s['title'])+' · '+esc(s['meta'])+'</p>')
             for ref in s.get('also', []):
                 out.append('<p>'+link(ref['href'],ref['title'])+'</p>')
-    if p['leanSupplement'] and not any(s['kind']=='lean' and s['href'] for s in p['slots']):
+    if p['leanSupplement'] and not lean:
         scope=p['publication'].get('leanScope','External files outside the library’s build checks.')
         out.append('<p>'+link(p['leanSupplement'],'Supplementary Lean files')+' · '+esc(scope)+'</p>')
     out.append('<h2 id="video">Films</h2>')

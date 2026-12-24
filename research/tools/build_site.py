@@ -104,13 +104,14 @@ def main():
         supplement = row["Proof repository"] if row["Lean 4 status in this project"] == "External source linked with the paper" else ""
         if solved and not m.get("paper"):
             raise SystemExit(pid + " is marked solved but has no paper in problems/materials.json")
-        # A contributor's source can have its own tile without a local viewer snapshot.
+        # A contributor's source can have its own entry without a local viewer snapshot.
         linked = bool(supplement and m.get("lean", {}).get("href"))
         if linked and m["lean"]["href"] != supplement:
             raise SystemExit(pid + " has conflicting external Lean links")
         slots = [s for s in slots if s.get("href")]
-        # Every solved problem gets an explained-paper tile: an interactive reading of the
-        # solution paper (read/<id>.html). Until one is written the tile shows as planned.
+        # Every solved problem gets an entry for its explained paper: an interactive reading of the
+        # solution paper (read/<id>.html). Until one is written the entry is planned. The Explained Papers
+        # and Lean pages use these entries. The problem page has a tile for the paper itself only.
         if solved or m.get("explained"):
             slots.append(slot("explained", m.get("explained"), {
                 "title": "Explained paper coming", "meta": "A click-along reading of the solution paper, with every step explained",

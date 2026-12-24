@@ -9,15 +9,7 @@
   var YEAR = new Date().getFullYear();
   var TABS = [['research', 'Research'], ['cite', 'Cite']];
   var STATE_LABEL = { available: 'Available', planned: 'Planned', progress: 'In progress', none: 'Not solved yet', announced: 'Announced', proposed: 'Proposed' };
-  var SLOT_NAME = { video: 'Explainer video', interactive: 'Interactive explainer', lean: 'Lean project', paper: 'Research source', explained: 'Explained paper' };
-  var CTA = { video: 'Watch', interactive: 'Open the explainer', lean: 'Open Lean project', paper: 'Open source', explained: 'Read it explained' };
-  var ICON = {
-    video: '<circle cx="32" cy="32" r="22"/><path d="M27 22v20l16-10z" fill="currentColor"/>',
-    interactive: '<rect x="10" y="12" width="44" height="32" rx="4"/><path d="M30 30l14 6-6 2-2 6z" fill="currentColor"/><path d="M24 52h16"/>',
-    lean: '<path d="M24 18 10 32l14 14M40 18l14 14-14 14"/><path d="M28 34l4 4 8-12"/>',
-    paper: '<rect x="14" y="8" width="36" height="48" rx="3"/><path d="M22 20h20M22 28h20M22 36h14"/>',
-    explained: '<rect x="8" y="8" width="32" height="48" rx="3"/><path d="M15 18h18M15 44h14"/><rect x="12" y="25" width="24" height="12" rx="2" stroke-width="2.5"/><path d="M36 31h6"/><rect x="42" y="22" width="16" height="18" rx="3" fill="currentColor"/>'
-  };
+  var PAPER_ICON = '<rect x="14" y="8" width="36" height="48" rx="3"/><path d="M22 20h20M22 28h20M22 36h14"/>';
   var SOLVED_LABEL = { solved: 'Solved by', disproved: 'Disproved by' };
   var query = '';
 
@@ -37,9 +29,6 @@
     attrs.href = href && !/^(?:https?:|#|\/)/.test(href) ? '/'+href : href;
     if (ext(href)) { attrs.target = '_blank'; attrs.rel = 'noopener'; }
     return el('a', attrs, kids);
-  }
-  function svg(kind) {
-    return el('span', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">' + ICON[kind] + '</svg>' });
   }
   // The problem collections, in the order they appear in the sidebar and on the home page.
   var SETS = [
@@ -183,21 +172,27 @@
     if (h.note) box.appendChild(el('div', { class: 'note', text: h.note }));
     return box;
   }
-  function slotCard(s, guided) {
-    var on = !!s.href;
-    var body = el('div', { class: 'body' }, [el('span', { class: 'k', text: s.name || SLOT_NAME[s.kind] }), el('h3', { text: s.title }), el('p', { text: s.meta })]);
-    const more = s.also || [];
-    if (guided && more.length) {
-      const section = el('details', {class:'more-links'}, [el('summary', {text: (s.kind === 'paper' ? (s.moreName || 'Related sources') : s.kind === 'explained' ? 'Companion readers' : 'Project links') + ' (' + more.length + ')'})]);
-      more.forEach(a => section.append(link(a.href,{class:'also'},[a.title])));
+  // The tile of the Research section: the solution paper, or the best result so far. Lean proofs and explained papers
+  // have pages of their own (/lean/ and /read/), so they have no tile here.
+  function sourceCard(p) {
+    const s = p.slots.find(s => s.kind === 'paper' && s.href);
+    const body = el('div', { class: 'body' }, [
+      el('span', { class: 'k', text: s?.name || 'Research source' }), el('h3', { text: s ? s.title : 'Not available yet' }),
+      el('p', { text: s ? s.meta : 'No solution or partial result is listed.' })
+    ]);
+    if (s?.also?.length) {
+      const section = el('details', {class:'more-links'}, [el('summary', {text: (s.moreName || 'Related sources') + ' (' + s.also.length + ')'})]);
+      s.also.forEach(a => section.append(link(a.href,{class:'also'},[a.title])));
       body.append(section);
-    } else {
-      more.forEach(function (a) { body.appendChild(link(a.href, { class: 'also' }, ['Also: ' + a.title])); });
     }
-    const action = s.action || (guided ? {lean:'Open Lean project',paper:'Open original paper',explained:'Read it explained'}[s.kind] : CTA[s.kind]);
-    if (on) body.appendChild(link(s.href, { class: 'go', 'aria-label': action + ' · ' + s.title }, [action]));
-    return el('article', { class: 'slot ' + (on ? 'on' : 'off'), 'aria-disabled':String(!on) }, [
-      el('div', { class: 'art k-' + s.kind }, [svg(s.kind), el('span', { class: 'state', text: s.badge || STATE_LABEL[s.state] || 'Available' })]),
+    if (s) {
+      const action = s.action || 'Open original paper';
+      body.append(link(s.href, { class: 'go', 'aria-label': action + ' · ' + s.title }, [action]));
+    }
+    return el('article', { class: 'slot ' + (s ? 'on' : 'off'), 'aria-disabled': String(!s) }, [
+      el('div', { class: 'art k-paper' }, [
+        el('span', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">' + PAPER_ICON + '</svg>' }),
+        el('span', { class: 'state', text: s ? s.badge || STATE_LABEL[s.state] || 'Available' : 'Unavailable' })]),
       body
     ]);
   }
@@ -378,12 +373,7 @@
         el('h2', { text: p.status === 'pending' ? (p.label === 'Announced' ? 'Announcement' : 'Proposed proof') : p.cite.solutions.length > 1 ? 'Solution papers' : 'Solution paper' })
       ].concat(p.cite.solutions.length ? p.cite.solutions.map(citeBlock) : [el('p', { class: 'small', text: 'No complete solution citation is listed for ' + p.id + '.' })]));
     } else {
-      const cards = ['lean','paper','explained'].map(kind => {
-        const item = p.slots.find(s => s.kind === kind && s.href);
-        return slotCard(item || {kind, title:'Not available yet', badge:'Unavailable',
-          meta:{lean:'No Lean source is available in the viewer.',paper:'No solution or partial result is listed.',explained:'No full interactive edition is available.'}[kind]}, true);
-      });
-      panel = el('div', {class:'slots with-guide'}, cards);
+      panel = el('div', {class:'slots'}, [sourceCard(p)]);
     }
     panel.classList.add('panel');
     math(panel);
