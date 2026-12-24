@@ -45,8 +45,8 @@ window.playground = function () {
   const choose = i => { free = false; return turn(i, !still); };
   back.onclick = () => choose(index - 1); next.onclick = () => choose(index + 1);
   root.ready = turn(index, false, +ask.get('t') || 0);
-  // Play only while the film is on the screen.
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (free) film?.run(seen); else if (!seen) film?.run(false); }, {threshold: .35}).observe(panel);
+  // Play only while a tenth of the film box or more is on the screen. On a small phone no more than that may show when the page opens.
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].intersectionRatio >= .1; if (free) film?.run(seen); else if (!seen) film?.run(false); }, {threshold: .1}).observe(panel);
   return root;
 };
 })();

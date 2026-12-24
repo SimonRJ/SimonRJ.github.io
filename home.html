@@ -2,7 +2,7 @@
 // ?s=before,after&z=390x664,...&n=3&q=play=opac-006&sec=6 : opens the home page in frames on the screen, one after another, touches nothing
 const q=new URLSearchParams(location.search),o=document.getElementById('o'),wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const out=[];
-for(const s of (q.get('s')||'after').split(','))for(const z of (q.get('z')||'390x664').split(','))for(let k=0;k<+(q.get('n')||1);k++){
+if(!q.get('acts'))for(const s of (q.get('s')||'after').split(','))for(const z of (q.get('z')||'390x664').split(','))for(let k=0;k<+(q.get('n')||1);k++){
  const [w,h]=z.split('x').map(Number),f=document.createElement('iframe');f.width=w;f.height=h;f.style.cssText='position:fixed;left:0;top:0;border:0;transform-origin:0 0;transform:scale('+Math.min(1,innerWidth/w,innerHeight/h)+')';
  document.getElementById('b').append(f);f.src=s+'/index.html?'+(q.get('q')||'')+'&r='+Math.random();const t0=performance.now();await new Promise(r=>f.onload=r);const d=f.contentDocument;
  let i=0;for(;i<100&&!d.querySelector('.play-panel canvas');i++)await wait(100);
@@ -11,5 +11,15 @@ for(const s of (q.get('s')||'after').split(','))for(const z of (q.get('z')||'390
  const pressed=[...d.querySelectorAll('.play-map [aria-pressed=true]')].map(e=>e.getAttribute('aria-label')||e.textContent).join(' | ');
  out.push(`${s} ${z} #${k+1}  ${d.querySelector('.play-tag').textContent} · ${d.querySelector('.play-head h2').textContent}  bar ${v.join(' ')}  ${d.querySelector('.play-go').textContent==='Pause'?'PLAYING':'STOPPED'}  panel top ${r.top.toFixed(0)} shown ${(vis(r)*100).toFixed(0)}%  picture shown ${(vis(c)*100).toFixed(0)}%  scroll ${f.contentWindow.scrollY}  [${pressed}]`);
  f.remove();o.textContent='working\n'+out.join('\n')}
+ if(q.get('acts')){ // the controls, at each size
+ for(const z of (q.get('z')||'390x664').split(',')){const [w,h]=z.split('x').map(Number);
+  const open=async x=>{document.getElementById('b').replaceChildren();const f=document.createElement('iframe');f.width=w;f.height=h;f.style.cssText='position:fixed;left:0;top:0;border:0';document.getElementById('b').append(f);f.src='after/index.html?'+x+'&r='+Math.random();await new Promise(r=>f.onload=r);const d=f.contentDocument;for(let i=0;i<100&&!d.querySelector('.play-panel canvas');i++)await wait(100);await wait(700);return {d,W:f.contentWindow}};
+  const say=(x,{d})=>{out.push(z+' '+x+': '+d.querySelector('.play-tag').textContent.split(' ·')[0]+' bar '+(+d.querySelector('.play-row input').value).toFixed(1)+' '+(d.querySelector('.play-go').textContent)+' ['+[...d.querySelectorAll('.play-map [aria-pressed=true]')].map(e=>(e.getAttribute('aria-label')||e.textContent).split(',')[0]).join(' ')+']');o.textContent='working\n'+out.join('\n')};
+  let p=await open('');say('opened',p);const top=p.d.querySelector('.play-panel').getBoundingClientRect();
+  for(const y of [top.bottom-top.height*.5,top.bottom-top.height*.2,top.bottom-top.height*.05,3000,0]){p.W.scrollTo({top:Math.max(0,y),behavior:'instant'});await wait(400);say('scrolled to '+Math.round(p.W.scrollY),p);await wait(500);say('   half a second later',p)}
+  p.d.querySelectorAll('.play-turn')[1].click();await wait(700);say('next arrow',p);p.d.querySelectorAll('.play-turn')[0].click();await wait(700);say('back arrow',p);p.d.querySelectorAll('.play-tabs button')[1].click();await wait(100);say('Stanley tab',p);p.d.querySelector('.play-dots:not([hidden]) button:nth-child(6)').click();await wait(900);say('circle 6',p);p.d.querySelector('.play-go').click();await wait(200);say('Pause pressed',p);
+  for(const x of ['play=opac-006','play=signs','play=nothing','play=opac-006&t=12','still','still&play=stanley-06']){p=await open(x);say('?'+x,p)}
+  p=await open('fast');for(let i=0;i<24;i++){await wait(1000);if(i%2)say('10x speed, '+(i+1)+' s',p)}
+ }}
  o.textContent='DONE\n'+out.join('\n')})()
 </script>
