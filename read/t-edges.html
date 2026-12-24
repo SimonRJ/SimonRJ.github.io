@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><title>edges</title><style>body{margin:0;background:#ccc}pre{font:12px/1.35 monospace;white-space:pre;margin:8px}iframe{position:absolute;top:0;left:0;border:0;background:#fff;opacity:.01;pointer-events:none;height:900px}</style><pre id=out>working</pre><script>
 // #widths(,)|hide : measures the edges of the three kinds of pages
 const [ws,hide]=location.hash.slice(1).split('|');const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const P=[["problems/opac-001.html", "prob"], ["problems/opac-005.html", "prob"], ["problems/opac-017.html", "prob"], ["problems/opac-038.html", "prob"], ["problems/stanley-22.html", "prob"], ["problems/other-03.html", "prob"], ["problems/ss-01.html", "prob"], ["problems/opac-010.html", "prob"], ["lean/index.html#opac-001", "lean"], ["lean/index.html#opac-005", "lean"], ["lean/index.html#opac-038", "lean"], ["lean/index.html#other-02", "lean"], ["lean/index.html#ss-01", "lean"], ["read/opac-001.html", "read"], ["read/opac-005.html", "read"], ["read/opac-017.html", "read"], ["read/opac-030b.html", "read"], ["read/other-14.html", "read"], ["read/stanley-01b.html", "read"], ["read/opac-038.html", "read"], ["read/index.html#opac-036", "note"]];
+const P=[["problems/opac-001.html", "prob"], ["problems/opac-005.html", "prob"], ["problems/opac-017.html", "prob"], ["problems/stanley-22.html", "prob"], ["problems/other-03.html", "prob"], ["problems/ss-01.html", "prob"], ["lean/index.html#opac-005", "lean"], ["lean/index.html#other-02", "lean"], ["lean/index.html#ss-01", "lean"], ["read/opac-005.html", "read"], ["read/opac-017.html", "read"], ["read/opac-030b.html", "read"], ["read/other-14.html", "read"], ["read/stanley-01b.html", "read"], ["read/index.html#opac-036", "note"]];
 try{hide==='1'?localStorage.setItem('indexHidden','1'):localStorage.removeItem('indexHidden')}catch(e){}
 const rows=[];let done=0,total=0;
 async function one(w,u,k){const f=document.createElement('iframe');f.style.width=w+'px';document.body.append(f);
@@ -18,5 +18,5 @@ async function one(w,u,k){const f=document.createElement('iframe');f.style.width
 function show(){const by={};rows.forEach(r=>{const key=r[0]+' '+r[1]+' :: '+r[3];(by[key]=by[key]||[]).push(r[2].replace(/.*[\/#]/,'').replace('.html','')+r[4])});
  out.textContent=done+'/'+total+'\nwidth kind :: listRight toggleLeft top height crumbsH h1Left h1Top boxRight statusRight linksRight pagerRight\n'+Object.keys(by).sort().map(k=>k+'  ['+by[k].length+'] '+(by[k].length>6&&!by[k].some(x=>/ /.test(x)||/OVER/.test(x))?by[k].slice(0,3)+'…':by[k].join(', '))).join('\n')}
 const jobs=[];for(const w of ws.split(','))for(const [u,k] of P)jobs.push([+w,u,k]);total=jobs.length;
-Promise.all([0,1,2,3,4,5].map(async()=>{while(jobs.length)await one(...jobs.shift())})).then(()=>out.textContent+='\nFINISHED');
+Promise.all([0,1].map(async()=>{while(jobs.length)await one(...jobs.shift())})).then(()=>out.textContent+='\nFINISHED');
 </script>
