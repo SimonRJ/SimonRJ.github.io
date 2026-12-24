@@ -37,7 +37,7 @@ return {name: 'The lonely runner: the problem', poster: 41, logic: {gap, near, T
     g.stack(s, [[1.6, 'With $k$ runners the zone is $1/k$ of a lap. Here $k=4$, with speeds $0,1,2,3$.', {tone: 'blue'}], [9.5, 'At time $1/4$ they stand evenly around the track. Runner 0 is just lonely.', {tone: 'green'}], [15.5, 'For these speeds more than $1/4$ never happens. So $1/k$ is the most one can ask for.', {tone: 'gold'}]], {x: 516, top: 74, w: 234, gap: 14});
   }],
   /* 5 */ [21, 'Being lonely', (g, s) => {
-    const [who, T] = TENMOMENT, t = mix(0, T, go(s, 1.6, 10)); race(g, TEN, t, {who, d: 1 / 10, show: go(s, 1, 1.5), size: 11, ink: [C.soft, C.soft, C.soft, C.soft, C.rust]}); g.text(205, 224, 'time ' + t.toFixed(2), 21, C.soft); if (s > 10) g.text(205, 254, 'lonely!', 23, C.deep);
+    const [who, T] = TENMOMENT, t = mix(0, T, go(s, 1.6, 10)); race(g, TEN, t, {who, d: 1 / 10, show: go(s, 1, 1.5), size: 11, ink: TEN.map((_, i) => i === who ? C.rust : C.soft)}); g.text(205, 224, 'time ' + t.toFixed(2), 21, C.soft); if (s > 10) g.text(205, 254, 'lonely!', 23, C.deep);
     g.say(on(s, .3), 320, 36, 'Now a crowd: ten runners with ten speeds.', {w: 610, size: 20.5, tone: 'bare'});
     g.stack(s, [[1.6, 'The zone is now $1/10$ of a lap on each side of the orange runner.', {tone: 'blue'}], [6, 'Others keep running through it.', {tone: 'red'}], [10.5, 'And still a free moment comes, at time $0.11$.', {tone: 'green'}], [15, 'Does it **always** come, for all speeds?', {tone: 'gold'}]], {x: 516, top: 82, w: 230, gap: 14});
   }],
@@ -62,7 +62,7 @@ return {name: 'The lonely runner: the problem', poster: 41, logic: {gap, near, T
     g.say(on(s, .3), 320, 44, 'The lonely runner conjecture', {tone: 'big', size: 24, w: 520});
     g.say(on(s, 1.6), 320, 112, 'Let $k$ runners start together, with different fixed speeds $v_1,\\dots,v_k$.', {w: 590, size: 19.5, tone: 'blue'});
     g.say(on(s, 6), 320, 202, 'For each runner $i$, is there a time $t_i>0$ with\n$\\lVert t_i\\,(v_i-v_j)\\rVert\\ \\ge\\ 1/k\\quad$ for every other runner $j$ ?', {w: 590, size: 21, tone: 'green'});
-    g.say(on(s, 12), 172, 314, '$v_i-v_j$: how fast runner $j$ falls back, seen from runner $i$.', {w: 280}); g.say(on(s, 16), 478, 314, 'Each runner may have an own time $t_i$.', {w: 260, tone: 'gold'}); g.say(on(s, 19.5), 320, 392, 'It is proved for small groups. For every $k$ it is **open**.', {w: 560, tone: 'red'});
+    g.say(on(s, 12), 172, 314, '$v_i-v_j$: how fast runner $j$ falls back, seen from runner $i$.', {w: 280}); g.say(on(s, 16), 478, 314, 'Each runner may have its own time $t_i$.', {w: 260, tone: 'gold'}); g.say(on(s, 19.5), 320, 392, 'It is proved for small groups. For every $k$ it is **open**.', {w: 560, tone: 'red'});
   }],
   /* 10 */ [23, 'The question', (g, s) => {
     BEST.forEach(([v, b], i) => g.fade(go(s, 1.6 + i * .9, 2.1 + i * .9), () => { const y = 96 + i * 47, w = b * 460; g.text(38, y, v.join(', '), 19, C.ink, 'left'); g.box(118, y - 15, w, 30, i ? C.mint : C.gold, i ? C.teal : C.brown, 4, 2); g.text(128 + w, y, b.toFixed(2), 18, C.ink, 'left'); })); g.fade(go(s, 8, 8.6), () => { g.line([[118 + 115, 70], [118 + 115, 352]], C.red, 3, [7, 6]); g.text(233, 370, 'needed: 1/4', 18, C.red); });
@@ -70,10 +70,10 @@ return {name: 'The lonely runner: the problem', poster: 41, logic: {gap, near, T
     g.stack(s, [[1.6, 'Bars show the largest gap that all three reach at one time.', {tone: 'blue'}], [8, 'Four runners need $1/4$. Every bar gets there.', {tone: 'green'}], [13, 'But the speeds $1,2,3$ reach it with **nothing** to spare.', {tone: 'gold'}]], {x: 524, top: 82, w: 218, gap: 16});
   }],
   /* 11 */ [25, 'Why it is hard', (g, s) => {
-    const X = 78, W = 296; REL.forEach((v, i) => g.fade(go(s, 1.6 + i * 1.2, 2 + i * 1.2), () => { const y = 92 + i * 48; g.disc(48, y + 14, 15, INK[i], '#fff', 2); g.text(48, y + 14, v, 17, '#fff', 'center', 700); strip(g, X, y, W, 28, BUSY[i], '#f6dccb', C.red, go(s, 1.8 + i * 1.2, 3 + i * 1.2)); })); g.fade(go(s, 9, 9.6), () => { LEFT.forEach(t => g.line([[X + t * W, 86], [X + t * W, 316]], C.teal, 3)); LEFT.forEach(t => g.text(X + t * W, 332, t.toFixed(1), 17, C.deep)); g.text(48, 332, 'time', 16.5, C.soft); });
+    const X = 78, W = 296; REL.forEach((v, i) => g.fade(go(s, 1.6 + i * 1.2, 2 + i * 1.2), () => { const y = 92 + i * 48; g.disc(48, y + 14, 15, INK[i], '#fff', 2); g.text(48, y + 14, v, 17, '#fff', 'center', 700); strip(g, X, y, W, 28, BUSY[i], '#f6dccb', C.red, go(s, 1.8 + i * 1.2, 3 + i * 1.2)); })); g.fade(go(s, 9, 9.6), () => { LEFT.forEach(t => g.line([[X + t * W, 86], [X + t * W, 312]], C.teal, 3)); LEFT.forEach(t => g.text(X + t * W, 326, t.toFixed(1), 17, C.deep)); g.text(48, 326, 'time', 16.5, C.soft); });
     g.say(on(s, .3), 320, 36, 'Red: times when one runner is too close to you.', {w: 610, size: 20, tone: 'bare'});
     g.stack(s, [[1.6, 'You stand still. Four others have speeds $1,3,4,7$. The zone is $1/5$.', {tone: 'blue'}], [6.5, 'Each one blocks $2/5$ of the time.', {tone: 'red'}], [9.5, 'Only single **instants** are left.', {tone: 'green'}], [14, 'Four times $2/5$ is more than $1$. So counting alone can’t save you.', {tone: 'gold'}]], {x: 520, top: 74, w: 226, gap: 13});
-    g.say(on(s, 19.5), 210, 378, 'The red parts must **overlap** enough. Why should they?', {w: 340, tone: 'red'});
+    g.say(on(s, 19.5), 210, 382, 'The red parts must **overlap** enough. Why should they?', {w: 340, tone: 'red'});
   }],
   /* 12 */ [22, 'Why it is hard', (g, s) => {
     TIGHT.forEach((v, i) => g.fade(go(s, 1.6 + i * 1.1, 2.1 + i * 1.1), () => { const y = 108 + i * 62, last = i % 2; v.forEach((w, j) => { g.disc(56 + j * 48, y, 18, last ? C.gold : C.mint, last ? C.brown : C.teal, 2); g.text(56 + j * 48, y, w, 18, C.ink); }); g.text(330, y, 'exactly 1/' + (v.length + 1), 18, C.deep); }));
