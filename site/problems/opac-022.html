@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-022 · Localized Greene–Kleitman invariants for posets · Discrete dynamics</title>
+<meta name="description" content="Solved · Discrete dynamics. Frank Lu’s Theorem 2.1 defines a common generalisation for partially ordered sets with extra ordering data. It recovers both the permutation scores and classical Greene–Kleitman duality.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-022.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-022 · Localized Greene–Kleitman invariants for posets · Discrete dynamics"><meta property="og:url" content="https://simonrj.github.io/problems/opac-022.html">
+<meta property="og:description" content="Solved · Discrete dynamics. Frank Lu’s Theorem 2.1 defines a common generalisation for partially ordered sets with extra ordering data. It recovers both the permutation scores and classical Greene–Kleitman duality.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-022 · Localized Greene–Kleitman invariants for posets · Discrete dynamics", "url": "https://simonrj.github.io/problems/opac-022.html", "description": "Solved · Discrete dynamics. Frank Lu’s Theorem 2.1 defines a common generalisation for partially ordered sets with extra ordering data. It recovers both the permutation scores and classical Greene–Kleitman duality.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-022.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-022 · Localized Greene–Kleitman invariants for posets · Discrete dynamics"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=1a1aa371e347">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=2287783de538" defer></script>
+<script src="../assets/welcome.js?v=d2fec3dcc814" defer></script>
+<script src="../assets/workspace.js?v=da875c543dd7" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-022 · Localized Greene–Kleitman invariants for posets</h1><div class="paper-actions"><a href="../publications/opac-021.html">Publication</a><a href="https://arxiv.org/pdf/2101.11078">PDF</a></div>
+<p>Solved · Lean 4 — <a href="../lean/#opac-022">Complete</a> · Preprint</p>
+<p>Posed by · Joel Brewster Lewis (2019)</p>
+<p>Result by Frank Lu (2021)</p>
+<p>Frank Lu’s Theorem 2.1 defines a common generalisation for partially ordered sets with extra ordering data. It recovers both the permutation scores and classical Greene–Kleitman duality.</p>
+<p>Catalogue review · 2026-12-19</p>
+<h2 id="question">Question</h2>
+<p>For a finite poset $P$ and $k\ge 1$, let $a_k(P)$ be the largest size of a union of $k$ chains and $d_k(P)$ the largest size of a union of $k$ antichains. Greene–Kleitman: $\lambda_k=a_k-a_{k-1}$ and $\mu_k=d_k-d_{k-1}$ define conjugate partitions of $|P|$.</p>
+<p>For a word $u$, let $\operatorname{asc}(u)=\#\{i: u_i&lt;u_{i+1}\}$, and set $\operatorname{asc}^*(u)=0$ if $u$ is empty and $1+\operatorname{asc}(u)$ otherwise; let $d(u)$ be the length of a longest decreasing subsequence of $u$.</p>
+<p>For $w\in\mathfrak S_n$: $A&#x27;_k(w)=\max\sum_{i=1}^k\operatorname{asc}^*(u_i)$ over $k$ disjoint subsequences $u_1,\dots,u_k$ of $w$, and $D&#x27;_k(w)=\max\sum_{i=1}^k d(u_i)$ over factorizations $w=u_1|u_2|\cdots|u_k$ into consecutive pieces.</p>
+<p>Localized Greene theorem (as stated in the post): $\lambda&#x27;_k=A&#x27;_k-A&#x27;_{k-1}$ and $\mu&#x27;_k=D&#x27;_k-D&#x27;_{k-1}$ are conjugate partitions of $n$, and $\mu&#x27;$ is the soliton partition of the multicolor box-ball system started from $w$.</p>
+<p>Question. Is there a localized version of the Greene–Kleitman invariants of a finite poset that specializes to $A&#x27;_k(w)$ and $D&#x27;_k(w)$ for some poset naturally associated with the permutation $w$ (generalizing the way $a_k,d_k$ of the dimension-two poset of $w$ give Greene&#x27;s $A_k(w),D_k(w)$)?</p>
+<h2>Result</h2>
+<p>Let $P$ be a poset on $n$ elements with a bijection $h:P\to\{1,\dots,n\}$, and let $C_P$ be a transitive relation contained in $\{(x,y):h(x)&lt;h(y)\}$ that contains every pair with $x&lt;_P y$ and $h(x)&lt;h(y)$. A sequence is adjacentable if each consecutive pair lies in $C_P$, and $h$-ordered if $h$ increases along it.</p>
+<p>For an adjacentable sequence $S=(s_1,\dots,s_m)$ put $\operatorname{asc}(S)=0$ if $m=0$ and $\operatorname{asc}(S)=1+\#\{i:s_i&lt;_P s_{i+1}\}$ otherwise; for an $h$-ordered $S$, $\operatorname{desc}(S)$ is the largest length of a subsequence in which no earlier element lies below a later one in $P$.</p>
+<p>$A&#x27;_k$ is the maximum of $\sum_{i=1}^k\operatorname{asc}(S_i)$ over $k$ disjoint adjacentable sequences, and $D&#x27;_k$ the maximum of $\sum_{i=1}^k\operatorname{desc}(S_i)$ over $k$ disjoint $h$-ordered sequences, no two of which are semi-overlapping (a crossing condition with respect to $C_P$ defined in the paper).</p>
+<p>Theorem. With $A&#x27;_0=D&#x27;_0=0$, set $\lambda_k=A&#x27;_k-A&#x27;_{k-1}$ and $\mu_k=D&#x27;_k-D&#x27;_{k-1}$. Then $\lambda=(\lambda_1,\lambda_2,\dots)$ and $\mu=(\mu_1,\mu_2,\dots)$ are partitions of $n$, and they are conjugate. Taking $P$ to be the chain $1&lt;\cdots&lt;n$ with $h$ given by a permutation $w$ and $C_P=\{(x,y):h(x)&lt;h(y)\}$ recovers the localized Greene theorem of Lewis, Lyu, Pylyavskyy and Sen (Corollary 7.1); taking $h$ to be a linear extension and $C_P={&lt;_P}$ recovers Greene–Kleitman duality (Corollary 7.2).</p>
+<p>The source cited here is an arXiv preprint.</p>
+<h2>References and resources</h2>
+<p><a href="https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/">J. B. Lewis, A localized version of Greene’s theorem, Open Problems in Algebraic Combinatorics (blog), 24 November 2019. https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/</a></p>
+<p><a href="https://arxiv.org/abs/2101.11078">F. Y. Lu, A generalization of the Greene–Kleitman duality theorem, preprint (2021). arXiv:2101.11078.</a></p>
+<p><a href="https://arxiv.org/abs/2101.11078">Solution by Frank Lu</a> · arXiv preprint · 2021</p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-022-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/opac-022-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-006.html">OPAC-006 · Sorting by chip-firing, three at a time</a><a href="../problems/opac-007.html">OPAC-007 · Four-chip firing and n ≡ 0 (mod 4)</a><a href="../problems/opac-021.html">OPAC-021 · A direct proof of the localized Greene theorem</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

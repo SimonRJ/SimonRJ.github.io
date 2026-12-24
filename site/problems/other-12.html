@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-12 · Rudin’s conjecture on squares in arithmetic progressions · Additive number theory</title>
+<meta name="description" content="Solved · Additive number theory. Alexey Kravatskiy reduced the square-root bound to the abc conjecture. In December 2026 his external Lean project combined that argument with OpenAI’s proof of abc. The exact maximising progression is a…">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-12.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-12 · Rudin’s conjecture on squares in arithmetic progressions · Additive number theory"><meta property="og:url" content="https://simonrj.github.io/problems/other-12.html">
+<meta property="og:description" content="Solved · Additive number theory. Alexey Kravatskiy reduced the square-root bound to the abc conjecture. In December 2026 his external Lean project combined that argument with OpenAI’s proof of abc. The exact maximising progression is a…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-12 · Rudin’s conjecture on squares in arithmetic progressions · Additive number theory", "url": "https://simonrj.github.io/problems/other-12.html", "description": "Solved · Additive number theory. Alexey Kravatskiy reduced the square-root bound to the abc conjecture. In December 2026 his external Lean project combined that argument with OpenAI’s proof of abc. The exact maximising progression is a…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-12.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-12 · Rudin’s conjecture on squares in arithmetic progressions · Additive number theory"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=1a1aa371e347">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=2287783de538" defer></script>
+<script src="../assets/welcome.js?v=d2fec3dcc814" defer></script>
+<script src="../assets/workspace.js?v=da875c543dd7" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-12 · Rudin’s conjecture on squares in arithmetic progressions</h1><div class="paper-actions"><a href="../publications/other-12.html">Publication 1</a><a href="https://arxiv.org/pdf/2611.37753">PDF 1</a><a href="../publications/other-12-2.html">Publication 2</a><a href="https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf">PDF 2</a></div>
+<p>Solved · Lean 4 — <a href="../lean/#other-12">External files</a> · Preprint</p>
+<p>Posed by · Walter Rudin (1960)</p>
+<p>Result by Alexey Kravatskiy and OpenAI (2026)</p>
+<p>Alexey Kravatskiy reduced the square-root bound to the abc conjecture. In December 2026 his external Lean project combined that argument with OpenAI’s proof of abc. The exact maximising progression is a separate question.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>Choose integers $a$ and $q\ne0$. The $N$ terms are $a,a+q,\ldots,a+(N-1)q$. Let $Q(N;q,a)$ count the terms equal to $m^2$ for some integer $m$.</p>
+<p>For example, $1,25,49,73,97,121$ has step $24$ and contains four squares, with square roots $1,5,7,11$.</p>
+<p>Does an absolute constant $C$ exist such that, for every $N\ge1$, every starting term $a$ and every nonzero step $q$, $$Q(N;q,a)\le C\sqrt N\,?$$</p>
+<p>The progression $1,2,\ldots,N$ contains $\lfloor\sqrt N\rfloor$ squares. A uniform bound of strictly smaller order is therefore impossible.</p>
+<p>The step must be nonzero. Otherwise repeating the same square $N$ times would defeat the bound.</p>
+<h2>Result</h2>
+<p>For a positive integer $b$, let $\operatorname{rad}(b)$ be the product of its distinct prime divisors. The classical $abc$ bound says that for each $\varepsilon\gt0$ a constant $K_\varepsilon$ bounds $z$ by $K_\varepsilon\operatorname{rad}(xyz)^{1+\varepsilon}$ whenever $x+y=z$ are coprime positive integers.</p>
+<p>Yes. The maximum square count over all such progressions grows on the order of $\sqrt N$. Kravatskiy’s reduction and the integer $abc$ bound together prove the required upper estimate.</p>
+<p>If many terms are squares, many pairs share the same index sum. Since $(a+iq)+(a+jq)=2a+(i+j)q$, this gives several representations of one number as a sum of two squares.</p>
+<p>Kravatskiy converts these representations into equations involving fourth powers. Applying $abc$ and combining the resulting estimates bounds the step in a reduced progression. Counting square roots modulo the step then gives the uniform bound.</p>
+<p>The external Lean build at revision 4c3aa6ce801a reports only propext, Classical.choice and Quot.sound for both RudinABC.uniformIntegerRudin and RudinABC.formalConjectures_rudin.</p>
+<p>This proves a bound up to a constant. It does not determine the exact maximum or prove the stronger conjecture about the progression $24j+1$.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1512/iumj.1960.9.59013">W. Rudin, Trigonometric series with gaps, Journal of Mathematics and Mechanics 9 (1960), 203–227.</a></p>
+<p><a href="https://arxiv.org/abs/2611.37753">A. Kravatskiy, Rudin’s Conjecture on Squares in Arithmetic Progressions from the abc Conjecture, arXiv:2611.37753 (2026), Theorem 1. See the linked Lean integration for the unconditional conclusion.</a></p>
+<p><a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf">OpenAI, The abc conjecture, preprint (11 December 2026). The combined proof uses the classical integer case.</a></p>
+<p><a href="https://arxiv.org/abs/2611.37753">Rudin’s Conjecture on Squares in Arithmetic Progressions from the abc Conjecture</a> · Alexey Kravatskiy · arXiv:2611.37753 · 27 November 2026</p>
+<p><a href="https://arxiv.org/pdf/2611.37753">Full text (PDF)</a></p>
+<p><a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf">OpenAI · The abc conjecture (11 December 2026)</a></p>
+<p><a href="https://doi.org/10.1112/S1461157013000259">González-Jiménez and Xarles · the strong version</a></p>
+<p><a href="https://github.com/alexlegeartis/RudinConjecture">Publication record</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-12-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Count from 1 to 16. Which numbers can you make by multiplying a whole number by itself?</p><p>0:06 · There are four squares. Each new border of tiles turns one square into the next.</p><p>0:13 · Now start at 1 and take equal jumps of 24. This is an arithmetic progression.</p><p>0:19 · Four of the first six terms are squares. Look at their side lengths.</p><p>0:26 · Compare longer lists. Counting by ones, we get six squares in 36 terms.</p><p>0:32 · Keep the length the same, but count by 24. Now ten numbers are squares.</p><p>0:39 · Each rise marks another square. Watch the gold staircase climb faster.</p><p>0:46 · Both examples stay below twice the square root of the list length. Other steps may differ.</p><p>0:52 · Rudin asked if one multiple of the square root works for every progression of N terms.</p></details>
+<p><a href="../problems/videos/other-12-solution.mp4">Solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · In 2026 a Lean proof settled the square-root bound. Here is one idea behind it.</p><p>0:06 · Pick the square terms at the two ends of this list. They add up to 170.</p><p>0:11 · Another pair makes the same total. That works because the spacing is constant.</p><p>0:17 · In a longer list, six pairs can even share a sum. Their square roots lie on one circle.</p><p>0:25 · The number of pairs grows quickly, but there are fewer than twice as many totals as terms.</p><p>0:31 · With enough squares, at least five pairs must share one total. That is the key to the proof.</p><p>0:38 · Kravatskiy used equations with fourth powers and the abc theorem to bound the reduced step.</p><p>0:45 · Counting the possible remainders of the square roots gives the final bound.</p><p>0:52 · The combined proof uses OpenAI’s abc result. The exact maximum is a separate question.</p></details><div class="paper-more"><strong>From the same collection</strong><a href="../problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="../problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="../problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

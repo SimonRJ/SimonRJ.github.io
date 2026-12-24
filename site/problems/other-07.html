@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-07 · Problems in Latin squares · Latin squares and transversals</title>
+<meta name="description" content="Partial · Latin squares and transversals. How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order.">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-07.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-07 · Problems in Latin squares · Latin squares and transversals"><meta property="og:url" content="https://simonrj.github.io/problems/other-07.html">
+<meta property="og:description" content="Partial · Latin squares and transversals. How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-07 · Problems in Latin squares · Latin squares and transversals", "url": "https://simonrj.github.io/problems/other-07.html", "description": "Partial · Latin squares and transversals. How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-07.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-07 · Problems in Latin squares · Latin squares and transversals"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=1a1aa371e347">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=2287783de538" defer></script>
+<script src="../assets/welcome.js?v=d2fec3dcc814" defer></script>
+<script src="../assets/workspace.js?v=da875c543dd7" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-07 · Problems in Latin squares</h1>
+<p>Partial · Lean 4 — <a href="../lean/#other-07">External files</a> · Partial results</p>
+<p>Posed by · Herbert Ryser (1967)</p>
+<p>How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>A Latin square of order $n$ is an $n\times n$ array of $n$ symbols, each appearing once in every row and every column.</p>
+<p>A partial transversal is a collection of cells with distinct rows, distinct columns and distinct symbols. With $n$ cells it is a full transversal.</p>
+<p>For example, the main diagonal in $$\begin{pmatrix}1&amp;2&amp;3\\2&amp;3&amp;1\\3&amp;1&amp;2\end{pmatrix}$$ reads $1,3,2$, so it gives a full transversal.</p>
+<p>Ryser’s question asks whether every Latin square of odd order $n$ has a full transversal. Brualdi’s question asks whether every Latin square of any order $n$ has a partial transversal of size $n-1$.</p>
+<p>Even orders need a different target. In the order-two square with rows $1,2$ and $2,1$, either way of using both rows and columns repeats a symbol.</p>
+<p>Montgomery proves that every sufficiently large Latin square has a partial transversal of size $n-1$. This covers both parities. The result leaves the extra cell required by Ryser’s question unresolved.</p>
+<p>Tang and Zhao’s 2026 preprint also estimates how many such near-transversals exist for large $n$.</p>
+<p>This entry focuses on two linked questions within the wider family of problems about Latin squares.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Every large enough Latin square lets you choose all but one row, with no repeats. (Montgomery, 2023 preprint)</li><li>For even sizes, one missing cell cannot always be avoided. (Known since Euler)</li></ul>
+<h3>Still open</h3><ul><li>Ryser, 1967: in every square of odd size, can you choose a cell in every row?</li><li>The sizes that are not “large enough”. The proof does not name a starting size.</li></ul>
+<h2>References and resources</h2>
+<p><a href="https://arxiv.org/html/1801.02893v1">H. J. Ryser, Neuere Probleme in der Kombinatorik, Vorträge über Kombinatorik, Oberwolfach (1967), 69–91. English translation in D. Best and I. M. Wanless, What did Ryser Conjecture?, arXiv:1801.02893 (2018).</a></p>
+<p><a href="https://arxiv.org/abs/2310.19779">A proof of the Ryser-Brualdi-Stein conjecture for large even n</a> · Richard Montgomery · arXiv preprint · 2023</p>
+<p><a href="https://arxiv.org/pdf/2310.19779">Full text (PDF)</a></p>
+<p><a href="https://arxiv.org/html/1801.02893v1">Ryser’s question in translation by Best and Wanless</a></p>
+<p><a href="https://arxiv.org/abs/2609.11006">Counting near-transversals by Tang and Zhao</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-07-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Write 1, 2 and 3 in a square so that each number appears once in every row.</p><p>0:07 · Each column must contain all three numbers too. That makes this a Latin square.</p><p>0:12 · Pick one cell in each row and column. These three all show the same number.</p><p>0:19 · Try the other diagonal. Every number appears exactly once. This is a full transversal.</p><p>0:26 · Ryser asked whether every Latin square of odd size has a full transversal.</p><p>0:32 · Even sizes can fail. In this two-by-two square, both ways to choose two cells repeat a number.</p><p>0:39 · What if we allow one fewer cell? Here we can choose three cells out of four rows.</p><p>0:46 · One row, one column and one symbol go unused. Brualdi asked whether this always works.</p><p>0:52 · Can we always get all but one, and all of them when the size is odd?</p></details>
+<p><a href="../problems/videos/other-07-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Choose cells with no row, column or number repeated. In this 7 by 7 square you can use all seven rows.</p><p>0:09 · In this 6 by 6 square, five is the best possible. Even sizes can always have this trouble.</p><p>0:17 · So can we always choose all but one? For decades, proofs left more and more cells out as squares grew.</p><p>0:24 · In 2023 Richard Montgomery got it down to one missing cell, for every square above some size.</p><p>0:30 · For large even squares that is the best possible. For odd squares, people expect a perfect choice.</p><p>0:42 · Solved: all but one cell, in every large square, whether its size is odd or even.</p><p>0:51 · Still open: the last cell for odd sizes, and squares below the unnamed size.</p></details><div class="paper-more"><strong>From the same collection</strong><a href="../problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="../problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="../problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

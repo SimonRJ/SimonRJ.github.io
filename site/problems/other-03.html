@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-03 · How negative, or how zero, can a row of the character table be? · Characters of Sₙ</title>
+<meta name="description" content="Partial · Characters of Sₙ. The zero half is answered by known results: a row indexed by a 4-core vanishes on every class with a part divisible by 4, which is almost every class, and every n has a 4-core, so the largest share of zeros in…">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-03.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-03 · How negative, or how zero, can a row of the character table be? · Characters of Sₙ"><meta property="og:url" content="https://simonrj.github.io/problems/other-03.html">
+<meta property="og:description" content="Partial · Characters of Sₙ. The zero half is answered by known results: a row indexed by a 4-core vanishes on every class with a part divisible by 4, which is almost every class, and every n has a 4-core, so the largest share of zeros in…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-03 · How negative, or how zero, can a row of the character table be? · Characters of Sₙ", "url": "https://simonrj.github.io/problems/other-03.html", "description": "Partial · Characters of Sₙ. The zero half is answered by known results: a row indexed by a 4-core vanishes on every class with a part divisible by 4, which is almost every class, and every n has a 4-core, so the largest share of zeros in…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-03.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-03 · How negative, or how zero, can a row of the character table be? · Characters of Sₙ"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=1a1aa371e347">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=2287783de538" defer></script>
+<script src="../assets/welcome.js?v=d2fec3dcc814" defer></script>
+<script src="../assets/workspace.js?v=da875c543dd7" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-03 · How negative, or how zero, can a row of the character table be?</h1>
+<p>Partial · Lean 4 — No project listed · Partial results</p>
+<p>Posed by · Sam Hopkins (2026)</p>
+<p>The zero half is answered by known results: a row indexed by a 4-core vanishes on every class with a part divisible by 4, which is almost every class, and every n has a 4-core, so the largest share of zeros in a row tends to 100%. The negative half is open: Simon Watts’s OPAC-038 preprint gives rows that are about 56% negative for every large n, no upper bound below 100% is known, for every n up to 44 the sign row has the most negative entries, and at n = 112 a hook row is already 50.05% negative (exact computations for this site).</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>The character table of $\mathfrak S_n$ has one row for each irreducible character $\chi^\lambda$ ($\lambda\vdash n$) and one column for each conjugacy class, that is each cycle type $\mu\vdash n$. It is a $p(n)\times p(n)$ table of integers, and each class counts once, whatever its size.</p>
+<p>For $\lambda\vdash n$ put $N_-(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)\lt0\}$ and $N_0(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)=0\}$, and $$M_-(n)=\max_{\lambda\vdash n}\frac{N_-(\lambda)}{p(n)},\qquad M_0(n)=\max_{\lambda\vdash n}\frac{N_0(\lambda)}{p(n)}.$$</p>
+<p>The sign row has $N_-(1^n)=\tfrac12\bigl(p(n)-q(n)\bigr)$, where $q(n)$ counts partitions into distinct odd parts, so it is about half negative. The trivial row $(n)$ is $1$ everywhere: no negatives and no zeros.</p>
+<p>Question (Hopkins, 2026). Asymptotically, what is the largest fraction of a row of the character table of $\mathfrak S_n$ that can be negative? That is, what are $\liminf_{n\to\infty}M_-(n)$ and $\limsup_{n\to\infty}M_-(n)$, and can they be close to $1$? Similarly, how large can the fraction of zero entries be: what is the asymptotic behaviour of $M_0(n)$?</p>
+<p>Negative entries (open). Watts’s OPAC-038 preprint (2026, Theorem A, checked in Lean 4) gives rows with $N_-(\lambda_n)/p(n)\to1-e^{-16\pi/(25\sqrt6)}\approx0.5599$, so $\liminf_{n\to\infty}M_-(n)\ge0.5599$. The same preprint shows that $1-1/e\approx0.632$ would follow from its Proposition 2, which is not yet proved. No upper bound below $1$ is known to us.</p>
+<p>More than half negative already at $n=112$. Watts’s October 2026 preprint (record 23100887) found hook rows $(n-a,1^a)$ with $a/n\approx0.65$ beating the sign row at fifteen values of $n$, the first being $n=112$, and none among hooks for $n\le111$. This site recomputed the row $(39,1^{73})$ of $\mathfrak S_{112}$ exactly: it is negative on $380{,}871{,}566$ of the $761{,}002{,}156$ classes, which is $50.05\%$, while the sign row has $380{,}498{,}578$. So $M_-(112)\gt\tfrac12$. The preprint’s sampling up to $n=601$ suggests that hook rows stay very close to one half, so they do not explain the $56\%$ rows.</p>
+<p>Other preprints by Watts (2026, not peer reviewed) report that self-conjugate rows never beat the sign row (record 22112094), that rows close to the sign row never beat it for large $n$ (record 22704516), and that in Miller’s version, which counts negatives only among the nonzero entries, the row $(2,1^{n-2})$ beats the sign row for every large $n$ (record 22123664). That last row has the exact formula $\chi(\mu)=\operatorname{sgn}(\mu)\,(m_1(\mu)-1)$, and this site checked that it beats the sign row in Miller’s version for every $n$ from $27$ to $5000$ and not for $n=26$.</p>
+<p>Zero entries (answered by known results). If $\lambda$ is a $t$-core (no hook length divisible by $t$), then $\chi^\lambda(\mu)=0$ whenever $\mu$ has a part divisible by $t$, a standard consequence of the Murnaghan–Nakayama rule (McSpirit and Ono 2023, Lemma 2.1; Barman and Mahatab 2025, Lemma 3.2; checked here for a $4$-core of every $n\le44$). Every $n$ has a $4$-core (the $t$-core partition conjecture for $t\ge4$; Granville and Ono 1996, with earlier work), and the share of partitions of $n$ with no part divisible by $4$ tends to $0$. Hence $M_0(n)\to1$. For triangular $n$ the staircase $(k,k-1,\dots,1)$ is a $2$-core and vanishes on every class with an even part. We did not find this short argument written down as an answer to Hopkins’s comment.</p>
+<p>The precise formulation with $M_-$ and $M_0$ is this site’s; Hopkins wrote: “asymptotically, what is the maximum fraction of a row of the character table that can be negative? … Similarly, we could ask about the zero fraction in place of positive/negative.”</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Zeros: some row is almost all zeros. Its share goes to 100% as the tables grow. (From known results on cores)</li><li>Negatives: some row is about 56% negative in every large table. (Watts, 2026 preprint, checked in Lean)</li></ul>
+<h3>Still open</h3><ul><li>The true limit for negatives. It is at least 56% and nobody has a cap below 100%.</li><li>Can block rows reach 63.2%? That is Other-04.</li></ul>
+<h2>References and resources</h2>
+<p><a href="https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries">S. Hopkins, comment on MathOverflow question 420865, “Row of the character table of symmetric group with most negative entries”, 16 December 2026. https://mathoverflow.net/questions/420865</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.25224583">Best known lower bound: about 56% negative</a> · Simon Watts · OPAC-038 Zenodo preprint · Theorem A</p>
+<p><a href="https://doi.org/10.5281/zenodo.23100887">Hook rows that beat the sign row from n = 112 (Watts, Zenodo preprint)</a></p>
+<p><a href="https://doi.org/10.4153/S0008439522000443">Zeros in rows indexed by cores (McSpirit and Ono)</a></p>
+<p><a href="https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other/other-03">Exact counts for n ≤ 44 and the program</a></p>
+<p><a href="https://doi.org/10.1090/S0002-9947-96-01481-X">Related article · DOI S0002-9947-96-01481-X</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-03-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/other-03-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Every shape gives a row in a table of whole numbers. Put a number in each box and look for multiples of 4.</p><p>0:09 · If there are none, a known rule gives zero in every column whose loops include a multiple of 4.</p><p>0:20 · In big tables, almost every column has such a loop, and every size has such a shape. So a row can be nearly all zeros.</p><p>0:31 · Negatives are harder. Simon Watts found rows that are about 56% negative, however large the table gets.</p><p>0:36 · Could a row be 70% negative, or 99%? Nobody knows.</p><p>0:42 · Solved: the zeros. The best share goes to 100%. For negatives, 56% is certain in large tables.</p><p>0:51 · Still open: how far above 56% the negatives can go.</p></details><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-038.html">OPAC-038 · Which row of the character table is most negative?</a><a href="../problems/other-04.html">Other-04 · Do Watts’ block rows reach 1 − 1/e negative?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

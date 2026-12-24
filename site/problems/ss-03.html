@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SS-03 · Disjoint balanced pairs · Order theory</title>
+<meta name="description" content="Open · Order theory. How many separate pairs of tasks can go either way in a random schedule?">
+<link rel="canonical" href="https://simonrj.github.io/problems/ss-03.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="SS-03 · Disjoint balanced pairs · Order theory"><meta property="og:url" content="https://simonrj.github.io/problems/ss-03.html">
+<meta property="og:description" content="Open · Order theory. How many separate pairs of tasks can go either way in a random schedule?">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SS-03 · Disjoint balanced pairs · Order theory", "url": "https://simonrj.github.io/problems/ss-03.html", "description": "Open · Order theory. How many separate pairs of tasks can go either way in a random schedule?", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/ss-03.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SS-03 · Disjoint balanced pairs · Order theory"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=1a1aa371e347">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=2287783de538" defer></script>
+<script src="../assets/welcome.js?v=d2fec3dcc814" defer></script>
+<script src="../assets/workspace.js?v=da875c543dd7" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>SS-03 · Disjoint balanced pairs</h1>
+<p>Open · Lean 4 — No project listed · No solution listed</p>
+<p>Posed by · Simon Watts (2026)</p>
+<p>How many separate pairs of tasks can go either way in a random schedule?</p>
+<p>Catalogue review · 2026-12-21</p>
+<h2 id="question">Question</h2>
+<p>Let $P$ be a finite partially ordered set with $m$ minimal elements, meaning elements with no predecessors. Choose a linear extension $L$ uniformly from all total orders respecting $P$.</p>
+<p>There exist at least $\lfloor m/2\rfloor$ pairwise vertex-disjoint pairs $\{x_i,y_i\}$ of distinct elements of $P$ such that for every pair $$\frac13\leq\Pr(x_i&lt;_L y_i)\leq\frac23.$$</p>
+<p>The pairs may use any elements. All probabilities refer to the original set of schedules. No element may belong to two selected pairs. Reversing the order gives the corresponding statement for maximal elements.</p>
+<p>All posets through nine elements passed. The nine-element check used 2,119,104 predecessor-mask representations, with possible repetitions. Dynamic programming counts extensions through each intermediate set of completed jobs. A matching search finds the most disjoint balanced pairs.</p>
+<p>A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification.</p>
+<p><a href="https://simonrj.github.io/simons-six/balanced-pairs/">Simon’s Six, SS-03, posted 21 December 2026</a></p>
+<h2>References and resources</h2>
+<p><a href="https://simonrj.github.io/simons-six/balanced-pairs/">S. Watts, “Disjoint balanced pairs,” Problem SS-03 in Simon’s Six: Six conjectures in combinatorics, Combinatorics Library, 21 December 2026. https://simonrj.github.io/simons-six/balanced-pairs/</a></p>
+<p><a href="../simons-six/literature/#balanced-pairs">What is already known?</a> · The closest results found, and what this question adds to them</p>
+<p><a href="https://arxiv.org/abs/2509.11549">Aires &amp; Kahn · Balancing Extensions in Posets of Large Width</a></p>
+<p><a href="https://arxiv.org/abs/2609.30895">Aires · Proof of the Kahn Saks Conjecture</a></p>
+<p><a href="https://arxiv.org/abs/2612.27594">Aguilera · A gap above one third</a></p>
+<p><a href="https://arxiv.org/abs/2607.23926">Gupta · Balance Constants, Majority Cycles, and the Gold Partition Conjecture</a></p>
+<h2 id="video">Films</h2>
+<p>Problem video · it is drawn live on this page</p><div class="paper-more"><strong>From the same collection</strong><a href="../problems/ss-01.html">SS-01 · Character sign independence</a><a href="../problems/ss-02.html">SS-02 · Single-cut tree reconstruction</a><a href="../problems/ss-04.html">SS-04 · The Price of Repetition</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

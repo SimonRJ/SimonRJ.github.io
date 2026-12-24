@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-011 · Counting matrices over F_q with forced zeros · Matrices &amp; orders</title>
+<meta name="description" content="Open · Matrices &amp; orders. The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. The question…">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-011.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-011 · Counting matrices over F_q with forced zeros · Matrices &amp; orders"><meta property="og:url" content="https://simonrj.github.io/problems/opac-011.html">
+<meta property="og:description" content="Open · Matrices &amp; orders. The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. The question…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-011 · Counting matrices over F_q with forced zeros · Matrices & orders", "url": "https://simonrj.github.io/problems/opac-011.html", "description": "Open · Matrices & orders. The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. The question…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-011.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-011 · Counting matrices over F_q with forced zeros · Matrices &amp; orders"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=1a1aa371e347">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=2287783de538" defer></script>
+<script src="../assets/welcome.js?v=d2fec3dcc814" defer></script>
+<script src="../assets/workspace.js?v=da875c543dd7" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-011 · Counting matrices over F_q with forced zeros</h1>
+<p>Open · Lean 4 — No project listed · Partial results</p>
+<p>Posed by · Lewis and Morales (2017)</p>
+<p>The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. The question for all ranks and all 321-avoiding permutations remains open.</p>
+<p>Catalogue review · 2026-12-17</p>
+<h2 id="question">Question</h2>
+<p>For $S\subseteq[m]\times[n]$, a prime power $q$ and $r\le m\le n$, $m_r(S;q)$ is the number of $m\times n$ matrices of rank $r$ over $\mathbb F_q$ whose entries in the positions of $S$ are $0$. It is divisible by $(q-1)^r$; the reduced count is $M_r(S;q)=m_r(S;q)/(q-1)^r$.</p>
+<p>The inversion diagram of $w\in\mathfrak S_n$ is $I_w=\{(i,w_j):\ i&lt;j,\ w_j&lt;w_i\}\subseteq[n]\times[n]$.</p>
+<p>$w$ is 321-avoiding if there are no $i&lt;j&lt;k$ with $w_i&gt;w_j&gt;w_k$. For every $w$, $M_r(I_w;q)$ is a polynomial in $q$ with integer coefficients, but in general some coefficients can be negative.</p>
+<p>Conjecture (Lewis–Morales). If $w\in\mathfrak S_n$ is 321-avoiding, then for every $r$ the reduced count $M_r(I_w;q)$ is a polynomial in $q$ with nonnegative integer coefficients. (Checked for all 321-avoiding $w$ with $n\le14$.)</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1080/10586458.2018.1470045">J. B. Lewis and A. H. Morales, Rook theory of the finite general linear group, Exp. Math. 29(3) (2020), 328–346. arXiv:1707.08192.</a></p>
+<p><a href="https://hexagonmath.org/2609.00140v1">Counting matrices over F_q with forced zeros</a> · A special case follows from the q-factorial identity in OPAC-012.</p>
+<p><a href="https://arxiv.org/abs/1707.08192">Related preprint · arXiv 1707.08192</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-011-problem.mp4">Problem video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-036.html">OPAC-036 · Completing type B Bruhat order</a><a href="../problems/opac-037.html">OPAC-037 · How big is the type B completion?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>
