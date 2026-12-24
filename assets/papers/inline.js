@@ -3,7 +3,24 @@
 (() => {
 'use strict';
 const slug=location.pathname.split('/').pop().replace('.html','');
-const plain=s=>{const n=document.createElement('div');n.innerHTML=s||'';return n.textContent.replace(/\$/g,'')};
+const words=s=>{const n=document.createElement('div');n.innerHTML=s||'';return n.textContent};
+// A menu can only show plain text, so $c_\lambda$ becomes cλ and $n^2$ becomes n² there.
+const UP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹','+':'⁺','−':'⁻','-':'⁻','(':'⁽',')':'⁾',a:'ᵃ',b:'ᵇ',d:'ᵈ',i:'ⁱ',j:'ʲ',k:'ᵏ',l:'ˡ',m:'ᵐ',n:'ⁿ',p:'ᵖ',r:'ʳ',s:'ˢ',t:'ᵗ',x:'ˣ'};
+function flat(n){
+ if(n.nodeType===3)return n.data;
+ const k=[...n.childNodes].map(flat),up=s=>/^[′*∗]+$/.test(s)?s:[...s].every(c=>UP[c])?[...s].map(c=>UP[c]).join(''):'^'+s;
+ switch(n.localName){
+  case 'annotation':return '';
+  case 'msup':return k[0]+up(k[1]);
+  case 'msubsup':return k[0]+k[1]+up(k[2]);
+  case 'mfrac':return k[0]+'/'+k[1];
+  case 'msqrt':return '√'+k.join('');
+  default:return k.join('');
+ }
+}
+window.plainMath=s=>words(s).replace(/\$([^$]+)\$/g,(all,tex)=>{
+ try{const n=document.createElement('div');window.katex.render(tex,n,{output:'mathml',throwOnError:true});return flat(n).replace(/[\u200b\u2061]/g,'')}catch{return tex}
+});
 window.inlinePictures=(H,X,regions,VIZ)=>{
  const P=H.P,info=P.pics||={},id=r=>r.dataset.r,skip=P.skip||[];
  if(P.film)VIZ.film=box=>{const v=document.createElement('video');Object.assign(v,{controls:true,playsInline:true,preload:'none',poster:'../problems/videos/'+P.film+'.jpg',src:'../problems/videos/'+P.film+'.mp4'});v.style.cssText='display:block;width:100%;border-radius:12px;background:#000';box.append(v)};
@@ -40,8 +57,8 @@ window.inlinePictures=(H,X,regions,VIZ)=>{
  b.textContent=jobs.size+' pictures and activities, shown beside the text';top.append(b);nav.append(top,row);
  for(const [v,r] of jobs){
   let t=v==='film'?'Watch the short film':window.paperScenes?.[v]?.title||window.pictureTitles?.[v]||info[v]?.head||X[id(r)].head;
-  t=plain(t);if(/^(the )?front page$/i.test(t))t='Watch the one-minute film';
-  const n=document.createElement('button');n.type='button';n.className=info[v]?.lab?'try':'';n.textContent=t;n.onclick=()=>H.show(r);row.append(n);
+  t=words(t);if(/^(the )?front page$/i.test(t))t='Watch the one-minute film';
+  const n=document.createElement('button');n.type='button';n.className=info[v]?.lab?'try':'';n.textContent=t;H.math(n);n.onclick=()=>H.show(r);row.append(n);
  }
  const spot=document.getElementById('roadmap')||document.querySelector('.tools');(spot?.closest('.roadmap')||spot)?.after(nav);
  document.documentElement.dataset.ready='1';
