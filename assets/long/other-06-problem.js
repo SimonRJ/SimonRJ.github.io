@@ -82,7 +82,7 @@ return {name: 'The Dittert conjecture: the problem', poster: 80, logic: {phi, pe
   }],
   /* 12 */ [22, 'The question', (g, s) => {
     g.say(on(s, .3), 320, 40, 'The **Dittert conjecture**', {tone: 'big', size: 24, w: 560});
-    g.say(on(s, 1.4), 320, 96, 'Let $A$ be an $n\\times n$ grid of numbers $a_{ij}\\ge0$ that sum to $n$. Then', {w: 600, size: 19.5, tone: 'bare'});
+    g.say(on(s, 1.4), 320, 90, 'Let $A$ be an $n\\times n$ grid of numbers $a_{ij}\\ge0$ that sum to $n$. Then', {w: 600, size: 19.5, tone: 'bare'});
     g.say(on(s, 4.4), 320, 150, '$\\Phi(A)\\ \\le\\ 2-\\dfrac{n!}{n^n}$', {w: 420, size: 27, tone: 'green'});
     g.say(on(s, 7), 142, 288, '$1+1$: both products are at most 1.', {w: 230, to: [304, 198], bend: 12, tone: 'gold'}); g.say(on(s, 10.6), 486, 288, 'the permanent of the even grid', {w: 230, to: [398, 198], bend: -10, tone: 'blue'});
     g.say(on(s, 14), 320, 350, 'And only one grid gets this score: $a_{ij}=\\frac1n$ in **every** cell.', {w: 560, size: 20, tone: 'gold'});
@@ -103,7 +103,7 @@ return {name: 'The Dittert conjecture: the problem', poster: 80, logic: {phi, pe
   /* 15 */ [24, 'How far people came', (g, s) => {
     g.say(on(s, .3), 320, 36, 'Many people worked on it, one size at a time.', {w: 600, size: 20.5, tone: 'bare'});
     span(17).forEach(i => { const n = i + 2, a = n === 2 ? 1.6 : n === 3 ? 4 : n === 4 ? 12 : n === 16 ? 14.5 : n > 16 ? 14.5 : 0, old = n < 4, x = 38 + i * 35, lit = a && s > a; g.box(x - 15, 74, 30, 46, lit ? old ? C.mint : C.gold : C.paper, lit ? old ? C.teal : C.brown : C.line, 6, 2); g.text(x, 97, n === 18 ? '…' : n, 17, C.ink); }); g.text(320, 140, 'the size n of the grid', 17, C.soft, 'center', 500);
-    g.say(on(s, 1.6), 112, 196, '$n=2$:\n**Richard Sinkhorn**', {w: 180, tone: 'green'}); g.say(on(s, 4), 112, 284, '$n=3$:\n**Suk-Geun Hwang**', {w: 180, tone: 'green'});
+    g.say(on(s, 1.6), 112, 196, '$n=2$:\n**Richard Sinkhorn**', {w: 180, tone: 'green'}); g.say(on(s, 4), 112, 292, '$n=3$:\n**Suk-Geun Hwang**', {w: 180, tone: 'green'});
     g.say(on(s, 7), 420, 218, 'Hwang also proved for **every** size: a winner without empty cells must be the even grid.', {w: 360, tone: 'gold'});
     g.say(on(s, 12), 420, 316, '2026: $n=4$ by Li, Xiong and Yang, $n=16$ by Kafidov, and all $n\\ge17$ by Zhekai Pang', {w: 360, tone: 'blue'});
     g.say(on(s, 18), 320, 392, 'Still wanted: **one proof for all sizes**, empty cells included', {w: 580, size: 19.5});
