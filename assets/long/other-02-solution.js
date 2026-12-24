@@ -61,15 +61,15 @@ return {name: 'Counting folds with 8 flips: the solution', poster: 146, logic: {
     g.say(on(s, 9), 168, 370, 'Six rows, $m=7,\\dots,12$, with seven numbers each', {w: 270, tone: 'blue'}); g.say(on(s, 12.4), 478, 370, 'Gupta’s formula gives **every one** of them.', {w: 270, tone: 'green'});
   }],
   /* 9 */ [24, 'Step 2: 42 exact counts', (g, s) => {
-    const X = v => 40 + v * 41, f = v => { const u = v - 1.1; return 190 - 5.4 * [.4, 1.3, 2.6, 4, 5.3, 6.1].reduce((p, r) => p * (u + .6 - r), .25); }, flat = go(s, 14, 16); g.line([[30, 190], [390, 190]], C.line, 3); span(7).forEach(i => g.fade(go(s, 5 + i * .3, 5.4 + i * .3), () => { g.disc(X(i + 1), 190, 8, C.gold, C.brown, 2.6); g.text(X(i + 1), 216, i + 7, 16, C.soft); }));
-    if (s > 9) g.fade(1 - go(s, 13.6, 14.4), () => g.grow(span(90).map(i => { const v = .55 + i * .083; return [X(v), Math.max(92, Math.min(300, f(v)))]; }), go(s, 9, 11), C.red, 4)); g.fade(flat, () => g.line([[34, 190], [386, 190]], C.deep, 6));
+    const X = v => 40 + v * 41, f = v => 190 - 3.4 * [1, 2, 3, 4, 5, 6].reduce((p, r) => p * (v - r), 1), flat = go(s, 14, 16); g.line([[30, 190], [390, 190]], C.line, 3); span(7).forEach(i => g.fade(go(s, 5 + i * .3, 5.4 + i * .3), () => { g.disc(X(i + 1), 190, 8, i === 6 && s > 10.8 && s < 14 ? C.red : C.gold, C.brown, 2.6); g.text(X(i + 1), 216, i + 7, 16, C.soft); }));
+    if (s > 9) g.fade(1 - go(s, 13.6, 14.4), () => g.grow(span(80).map(i => { const v = .87 + i * .0665; return [X(v), f(v)]; }), go(s, 9, 11), C.red, 4)); g.fade(flat, () => g.line([[34, 190], [386, 190]], C.deep, 6));
     g.say(on(s, .3), 320, 38, 'Could a different polynomial fit the same 42 numbers?', {w: 600, size: 20.5, tone: 'bare'});
     g.stack(s, [[2, 'Suppose $P$ and $Q$ both fit. Look at the difference $D=P-Q$.'], [5, 'Along one row, $D$ is zero at **seven** places.', {tone: 'gold'}], [9, 'But its degree in $n$ is at most 6. Such a curve can cross zero only **six** times.', {tone: 'red'}], [14.5, 'So $D$ is zero along the whole row.', {tone: 'green'}]], {x: 514, top: 74, w: 238, gap: 11}); g.say(on(s, 18), 210, 344, 'This happens in all six rows, $m=7,\\dots,12$.', {w: 340, tone: 'blue'});
   }],
   /* 10 */ [26, 'Step 2: 42 exact counts', (g, s) => {
     g.say(on(s, .3), 320, 38, 'If $D$ is zero whenever $m=7$, then $m-7$ is a factor of $D$.', {w: 610, size: 19.5, tone: 'bare'});
     span(6).forEach(i => { g.fade(go(s, 2 + i * .4, 2.4 + i * .4), () => { g.box(42 + i * 94, 74, 86, 42, ...HUES[0], 8, 2); g.text(85 + i * 94, 95, 'm − ' + (i + 7), 18); }); g.fade(go(s, 7.4 + i * .4, 7.8 + i * .4), () => { g.box(42 + i * 94, 130, 86, 42, ...HUES[2], 8, 2); g.text(85 + i * 94, 151, 'n − ' + (i + 7), 18); }); });
-    g.say(on(s, 4.8), 168, 208, 'Six rows give six factors.', {w: 280}); g.say(on(s, 10), 474, 208, 'Swapping $m$ and $n$ gives six more.', {w: 310});
+    g.say(on(s, 4.8), 168, 208, 'Six rows give six factors.', {w: 280}); g.say(on(s, 10), 474, 208, 'Swap $m$ and $n$: six more.', {w: 310});
     g.say(on(s, 13), 320, 272, 'Multiply all twelve: the biggest term is $m^6n^6$, with total degree **12**.', {w: 590, size: 19, tone: 'gold'}); g.say(on(s, 17), 320, 332, 'But step 1 says that the total degree of $D$ is at most **11**.', {w: 590, size: 19, tone: 'red'}); g.say(on(s, 20.6), 320, 390, 'Only one way out: $\\ D=0$. **No other polynomial fits.**', {w: 590, size: 20, tone: 'green'});
   }],
   /* 11 */ [20, 'Step 2: 42 exact counts', (g, s) => {
