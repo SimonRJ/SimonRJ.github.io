@@ -23,13 +23,13 @@ const ROOM = (g, s, x, y, u, k1, k2) => { const [, , yy, ww] = HEAVY; g.arrow([x
 return {name: 'The Dittert conjecture: the solution', poster: 246, logic: {phi, per, slope, START, LOOSE, MEAN, POUR, proof, HEAVY, Q, gain, compare, TABLE, KINDS}, scenes: [
   /* 1 */ [17, 'The answer', (g, s) => {
     g.say(on(s, .2), 320, 36, 'The even grid always wins', {tone: 'big', size: 24, w: 560});
-    [2, 3, 4].forEach((n, q) => g.fade(go(s, .5 + q * .6, 1 + q * .6), () => { const x = 60 + q * 186, z = 132 / n; square(g, even(n), x, 74, z, {name: () => ['½', '⅓', '¼'][q], look: () => G, size: Math.min(30, z * .5)}); g.text(x + 66, 228, 'score ' + phi(even(n)).toFixed(3), 20, C.deep); })); g.fade(go(s, 2.4, 2.8), () => g.text(608, 140, '…', 34, C.soft));
-    g.say(on(s, 3), 320, 280, 'For every $n\\ge2$: $\\ \\Phi(A)\\le2-\\dfrac{n!}{n^n}$, and only the even grid reaches it.', {w: 560, size: 20, tone: 'green'});
-    g.say(on(s, 7.6), 320, 366, 'The proof is by **Xinan Dai, Wenhao Deng, Yingdong Shi, Tailin Wu and Yuchen Yang**. It is a preprint from 2026.', {w: 580, size: 19});
+    [2, 3, 4].forEach((n, q) => g.fade(go(s, .5 + q * .6, 1 + q * .6), () => { const x = 60 + q * 186, z = 132 / n; square(g, even(n), x, 74, z, {name: () => ['½', '⅓', '¼'][q], look: () => G, size: Math.min(30, z * .5)}); g.text(x + 66, 224, 'score ' + phi(even(n)).toFixed(3), 20, C.deep); })); g.fade(go(s, 2.4, 2.8), () => g.text(608, 140, '…', 34, C.soft));
+    g.say(on(s, 3), 320, 290, 'For every $n\\ge2$: $\\ \\Phi(A)\\le2-\\dfrac{n!}{n^n}$, and only the even grid reaches it.', {w: 560, size: 20, tone: 'green'});
+    g.say(on(s, 7.6), 320, 376, 'The proof is by **Xinan Dai, Wenhao Deng, Yingdong Shi, Tailin Wu and Yuchen Yang**. It is a preprint from 2026.', {w: 580, size: 19});
   }],
   /* 2 */ [22, 'Move a little weight', (g, s) => {
     const t = .2 * go(s, 14, 17), A = [[.8 - t, .4], [.2 + t, .6]]; square(g, A, 40, 92, 108, {name: v => v.toFixed(2), size: 26, look: (i, j) => s > 9.5 && !j && (i ? G : B)}); g.fade(go(s, 3, 3.6), () => span(2).forEach(i => span(2).forEach(j => g.text(40 + (j + .5) * 108, 92 + i * 108 + 90, 'slope ' + slope(START, i, j).toFixed(1), 16.5, C.brown))));
-    g.hop([84, 176], [84, 226], -14, go(s, 10, 11), C.rust, 5); g.fade(on(s, .6), () => g.text(148, 344, 'score ' + phi(A).toFixed(3), 26, C.deep, 'center', 700));
+    g.hop([54, 150], [54, 246], 8, go(s, 10, 11), C.rust, 5); g.fade(on(s, .6), () => g.text(148, 344, 'score ' + phi(A).toFixed(3), 26, C.deep, 'center', 700));
     g.say(on(s, .3), 320, 38, 'First tool: move a tiny bit of weight between two cells.', {w: 610, size: 20, tone: 'bare'});
     g.stack(s, [[1.6, 'The total stays the same. Does the score go up?'], [4, 'The **slope** $\\dfrac{\\partial\\Phi}{\\partial a_{ij}}$ says how fast the score grows when this cell grows.', {tone: 'blue'}], [9.5, 'So take from the cell with slope $1.2$ and give to the cell with slope $1.8$.', {tone: 'gold'}], [14, 'The score rises.', {tone: 'green'}], [17, 'A **winner** has no such move left.']], {x: 474, top: 68, w: 302, gap: 11});
   }],
@@ -40,7 +40,7 @@ return {name: 'The Dittert conjecture: the solution', poster: 246, logic: {phi, 
     g.stack(s, [[2, 'All cells with weight have the **same** slope. Otherwise we could move weight.'], [8.6, 'An **empty cell** can only receive. Its slope may be lower, but never higher.', {tone: 'red'}], [14.5, 'Call the difference $Z$: slope of the empty cell minus the common slope. A winner needs $Z\\le0$.', {tone: 'gold'}]], {x: 492, top: 72, w: 270, gap: 14});
   }],
   /* 4 */ [18, 'Move a little weight', (g, s) => {
-    [[0, 58], [1, 368]].forEach(([q, x]) => g.fade(go(s, .8 + q * 5, 1.4 + q * 5), () => square(g, even(3), x, 78, 70, {name: (_, i, j) => q ? [1, 5].includes(i * 3 + j) ? '0' : '?' : s > 3.4 ? '⅓' : '?', look: (i, j) => q ? ([1, 5].includes(i * 3 + j) ? E : DRY) : s > 3.4 ? G : DRY, size: 27})));
+    [[0, 73], [1, 383]].forEach(([q, x]) => g.fade(go(s, .8 + q * 5, 1.4 + q * 5), () => square(g, even(3), x, 74, 60, {name: (_, i, j) => q ? [1, 5].includes(i * 3 + j) ? '0' : '?' : s > 3.4 ? '⅓' : '?', look: (i, j) => q ? ([1, 5].includes(i * 3 + j) ? E : DRY) : s > 3.4 ? G : DRY, size: 25})));
     g.say(on(s, .3), 320, 38, 'Two kinds of grids could win.', {w: 600, size: 20.5, tone: 'bare'});
     g.say(on(s, 2), 163, 326, '**No empty cell.** Hwang proved long ago: then it is the even grid.', {w: 280, tone: 'green'}); g.say(on(s, 6), 473, 326, '**Some empty cells.** Nobody could rule this out for all sizes.', {w: 280, tone: 'red'});
     g.say(on(s, 11), 320, 402, 'Plan: suppose one exists, and find a move that beats it.', {w: 610, size: 19, tone: 'gold'});
@@ -63,7 +63,7 @@ return {name: 'The Dittert conjecture: the solution', poster: 246, logic: {phi, 
     g.say(on(s, 13), 455, 356, '$x,y,w$: middles\nImbalances: $\\xi$ (xi), $\\eta$ (eta), $\\zeta$ (zeta)\nThey never change the total.', {w: 340, tone: 'gold', size: 18});
   }],
   /* 8 */ [23, 'The empty cells want weight', (g, s) => {
-    const t = .2 * go(s, 9, 14), A = POUR(t); square(g, A, 36, 78, 54, {name: v => v.toFixed(2), look: (i, j) => i < 2 && j < 2 ? (i === j ? t > 0 ? G : E : B) : DRY, size: 17.5}); g.hop([120, 108], [66, 108], 14, go(s, 8, 8.8) * (1 - go(s, 14, 14.5)), C.rust, 4); g.hop([66, 162], [120, 162], 14, go(s, 8, 8.8) * (1 - go(s, 14, 14.5)), C.rust, 4);
+    const t = .2 * go(s, 9, 14), A = POUR(t); square(g, A, 36, 78, 54, {name: v => v.toFixed(2), look: (i, j) => i < 2 && j < 2 ? (i === j ? t > 0 ? G : E : B) : DRY, size: 17.5}); g.hop([118, 76], [64, 76], -6, go(s, 8, 8.8) * (1 - go(s, 14, 14.5)), C.rust, 4); g.hop([64, 184], [118, 184], -3, go(s, 8, 8.8) * (1 - go(s, 14, 14.5)), C.rust, 4);
     g.fade(on(s, 3), () => g.text(171, 378, 'score ' + phi(A).toFixed(4), 27, C.deep, 'center', 700));
     g.say(on(s, .3), 320, 38, 'Try it with no imbalance at all. This grid has $n=5$.', {w: 610, size: 20.5, tone: 'bare'});
     g.stack(s, [[2, 'Every row and column makes 1. Two corner cells are empty.'], [7, 'Pour weight along the rows into the empty cells.', {tone: 'gold'}], [10.6, 'The totals stay 1. Only the permanent changes. It drops, so the score **rises**.', {tone: 'blue'}], [16, 'This grid was no winner. Here the pouring even ends at the even grid.', {tone: 'green'}]], {x: 490, top: 72, w: 272, gap: 13});
@@ -71,7 +71,7 @@ return {name: 'The Dittert conjecture: the solution', poster: 246, logic: {phi, 
   /* 9 */ [22, 'The empty cells want weight', (g, s) => {
     g.say(on(s, .3), 320, 38, 'The same works for every size. Add the two values of $Z$.', {w: 610, size: 20, tone: 'bare'});
     g.say(on(s, 1.8), 320, 104, '$Z_{11}+Z_{22}=2\\,m!\\,g^{m-1}\\,(\\,g\\,x-2m\\,\\eta\\,\\zeta\\,)$', {w: 540, size: 24, tone: 'green'});
-    g.say(on(s, 5), 120, 196, 'positive', {w: 160, to: [330, 128], bend: -10, tone: 'blue'}); g.say(on(s, 7), 330, 196, 'positive', {w: 160, to: [410, 128], bend: 8, tone: 'blue'}); g.say(on(s, 9), 530, 196, 'the product of two imbalances', {w: 180, to: [508, 128], bend: 8, tone: 'gold'});
+    g.say(on(s, 5), 120, 196, 'positive', {w: 160, to: [330, 128], bend: -10, tone: 'blue'}); g.say(on(s, 7), 330, 196, 'positive too', {w: 160, to: [410, 128], bend: 8, tone: 'blue'}); g.say(on(s, 9), 530, 196, 'the product of two imbalances', {w: 180, to: [508, 128], bend: 8, tone: 'gold'});
     g.say(on(s, 12.4), 168, 306, 'If $\\eta\\zeta\\le0$, the sum is **positive**. Then an empty cell has the higher slope. No winner!', {w: 280, tone: 'green'}); g.say(on(s, 17), 476, 306, 'A winner needs $\\eta\\zeta\\ge\\dfrac{g\\,x}{2m}$. The imbalance must be **strong**.', {w: 280, tone: 'red'});
   }],
   /* 10 */ [24, 'How strong can it be?', (g, s) => {
@@ -92,7 +92,7 @@ return {name: 'The Dittert conjecture: the solution', poster: 246, logic: {phi, 
   /* 12 */ [23, 'How strong can it be?', (g, s) => {
     const x = 70, y = 366, u = 47; ROOM(g, s, x, y, u, go(s, 3, 3.6), go(s, 11, 13)); g.say(on(s, .3), 320, 36, 'But no cell can go below zero. That gives an **upper limit**.', {w: 620, size: 20, tone: 'bare'});
     g.stack(s, [[2, '$b=y+\\eta$ and $d=y-\\eta$ are positive, so $|\\eta|\\lt y$.'], [5, 'In the same way $|\\zeta|\\lt w$. The imbalances must stay in the green square.', {tone: 'green'}], [11, 'On the red curve $\\eta\\zeta$ is exactly the lower limit. A winner must be on it or beyond.', {tone: 'red'}], [17, 'In the square, $\\eta\\zeta$ stays below $' + Q.room.toFixed(4) + '$. We need $' + Q.need.toFixed(4) + '$.', {tone: 'gold'}]], {x: 490, top: 66, w: 272, gap: 12});
-    g.fade(go(s, 20, 20.5), () => { g.cross(x + 2.3 * u, y - 1.6 * u, 14); });
+    g.fade(go(s, 3.2, 3.8), () => { g.text(x + u, y + 18, 'y', 18, C.deep); g.text(x - 16, y - u, 'w', 18, C.deep); }); const far = Math.sqrt(Q.need / HEAVY[2] / HEAVY[3]); g.fade(go(s, 17.5, 18.2), () => { g.line([[x + 1.12 * u, y - 1.12 * u], [x + (far - .12) * u, y - (far - .12) * u]], C.rust, 3, [9, 8]); g.text(x + 2.9 * u + 22, y - 2.3 * u, 'the gap', 19, C.brown); });
   }],
   /* 13 */ [22, 'Why it never fits', (g, s) => {
     const X = t => 50 + t * 74, Y = v => 352 - v * 8.6, F = [t => (2 + 3 * t) ** 3 / (6 * t), t => t * t + 6, t => (t - 1) ** 2 + 3], S = [C.deep, C.rust, C.plum]; g.arrow([44, 352], [336, 352], C.line, 3); g.arrow([50, 358], [50, 74], C.line, 3); g.text(330, 370, 't', 19);
@@ -102,10 +102,10 @@ return {name: 'The Dittert conjecture: the solution', poster: 246, logic: {phi, 
     g.text(176, 392, 'the curves for m = 3', 16.5, C.soft, 'center', 500);
   }],
   /* 14 */ [21, 'Why it never fits', (g, s) => {
-    const KS = span(5).map(i => i + 1), JS = span(8); KS.forEach((k, r) => JS.forEach(j => { const v = TABLE[k + ',' + j]; if (!v) return; g.fade(go(s, 3 + (r + j) * .25, 3.4 + (r + j) * .25), () => { g.box(54 + j * 49, 84 + r * 42, 46, 38, ...DRY, 5, 1.6); g.text(77 + j * 49, 103 + r * 42, v, v > 9999 ? 14.5 : 16); }); })); KS.forEach((k, r) => g.text(32, 103 + r * 42, 'v' + '¹²³⁴⁵'[r], 18, C.blue)); JS.forEach(j => g.text(77 + j * 49, 308, 't' + '⁰¹²³⁴⁵⁶⁷'[j], 17, C.brown));
+    const KS = span(5).map(i => i + 1), JS = span(7); KS.forEach((k, r) => JS.forEach(j => { const v = TABLE[k + ',' + j]; if (!v) return; g.fade(go(s, 3 + (r + j) * .25, 3.4 + (r + j) * .25), () => { g.box(54 + j * 49, 84 + r * 42, 46, 38, ...DRY, 5, 1.6); g.text(77 + j * 49, 103 + r * 42, v, v > 9999 ? 14.5 : 16); }); })); KS.forEach((k, r) => g.text(32, 103 + r * 42, 'v' + '¹²³⁴⁵'[r], 18, C.blue)); JS.forEach(j => g.text(77 + j * 49, 308, 't' + '⁰¹²³⁴⁵⁶⁷'[j], 17, C.brown));
     g.say(on(s, .3), 320, 38, 'The second claim compares the two directions, $y$ and $w$.', {w: 620, size: 20, tone: 'bare'});
-    g.say(on(s, 1.4), 546, 130, 'Write $\\dfrac wy=1+v$ with $v\\ge0$.', {w: 170, size: 18, tone: 'blue'}); g.say(on(s, 6), 546, 240, 'The table is the whole polynomial for $m=3$. **No minus sign!**', {w: 170, size: 18, tone: 'green'});
-    g.say(on(s, 11), 320, 350, 'A sum of positive terms can’t be negative. The authors show the same for **every** $m\\ge3$.', {w: 580}); g.say(on(s, 16.2), 320, 408, 'The limits never meet. **No winner has an empty cell.**', {w: 600, size: 19, tone: 'gold'});
+    g.say(on(s, 1.4), 534, 116, 'Write $\\dfrac wy=1+v$ with $v\\ge0$.', {w: 196, size: 18, tone: 'blue'}); g.say(on(s, 6), 534, 232, 'The table is the whole polynomial for $m=3$. **No minus sign!**', {w: 196, size: 18, tone: 'green'});
+    g.say(on(s, 11), 320, 350, 'A sum of positive terms can’t be negative. The authors show the same for **every** $m\\ge3$.', {w: 580}); g.say(on(s, 16.2), 320, 408, 'No grid fits both limits. **No winner has an empty cell.**', {w: 600, size: 19, tone: 'gold'});
   }],
   /* 15 */ [20, 'What is certain', (g, s) => {
     KINDS.forEach((mask, q) => g.fade(go(s, 1.4 + q * .16, 1.8 + q * .16), () => { const r = q < 12 ? 0 : 1, x = 30 + (r ? q - 12 : q) * 49 + r * 24, y = 82 + r * 58; span(16).forEach(k => g.box(x + (k & 3) * 10.4, y + (k >> 2) * 10.4, 9.4, 9.4, mask >> k & 1 ? C.red : C.mint, mask >> k & 1 ? null : C.teal, 1.5, .8)); }));
