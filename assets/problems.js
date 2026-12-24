@@ -2006,7 +2006,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-008-solution.jpg",
 "long": {
 "id": "opac-008-solution",
-"src": "/assets/long/opac-008-solution.js?v=bc8a93de9980",
+"src": "/assets/long/opac-008-solution.js?v=412233b7114e",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
