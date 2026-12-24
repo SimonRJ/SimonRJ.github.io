@@ -14,4 +14,7 @@ const p = [1]; for (let i = 1; i <= 99; i++) p[i] = 0; for (let k = 1; k <= 99; 
 const bend = (a, r) => p[a] - 2 * p[a + r] + p[a + 2 * r], drop = (m, n) => { let v = 0; for (let r = 1; ; r++) { const at = i => i < 0 ? 0 : p[i], w = n - 3 * r * r / 2 - (m + 1.5) * r; if (w + 2 * r < 0) return v; v += (r % 2 ? 1 : -1) * (at(w) - 2 * at(w + r) + at(w + 2 * r)); } };
 ok.deepEqual([bend(6, 1), bend(0, 2)], [3, 2]); for (const n of [9, 14, 20]) { const t = N(n); for (let m = 0; m < n; m++) ok.equal(drop(m, n), (t[m] || 0) - (t[m + 1] || 0)); }
 for (const [m, v] of Object.entries(S.START)) ok.equal(S.START[-4 - m], v);
+// The rebuilt problem film: six teams of five real partitions, one rank up each step, and all six piles that are cut.
+ok.equal(P.TEAMS.length, 6); const T = J(P.TEAMS), key = l => l.join(), rk = l => { const r = l[0] - l.length; return Math.abs(r) === 8 ? r / 8 * 7 : r; }; ok.equal(new Set(T.flat().map(key)).size, 30); ok.ok(T.flat().every(l => sum(l) === 9)); ok.ok(T.every(t => t.length === 5 && t.every((l, i) => rk(l) === rk(t[0]) + i)));
+for (const [n, m, t, r] of P.SEVERAL) { same(t, fix(n)); const c = divide(fix(n), m, n); ok.ok(Object.values(c).every(v => v > 0)); ok.equal(sum(Object.values(c)), r); ok.equal(r * m, parts(n).length); }
 };
