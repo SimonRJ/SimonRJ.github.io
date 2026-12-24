@@ -10221,7 +10221,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-10-problem.jpg",
 "long": {
 "id": "other-10-problem",
-"src": "/assets/long/other-10-problem.js?v=a9417fd634ea",
+"src": "/assets/long/other-10-problem.js?v=7b06522822fa",
 "kit": [
 "/assets/long/kit.css?v=f3441d47f456",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -10451,6 +10451,15 @@ window.PROBLEMS = [
 "problem": {
 "src": "problems/videos/other-11-problem.mp4",
 "poster": "problems/videos/other-11-problem.jpg",
+"long": {
+"id": "other-11-problem",
+"src": "/assets/long/other-11-problem.js?v=8267b10607a5",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+},
 "captions": [
 [
 0,
@@ -10493,6 +10502,15 @@ window.PROBLEMS = [
 "partial": {
 "src": "problems/videos/other-11-partial.mp4",
 "poster": "problems/videos/other-11-partial.jpg",
+"long": {
+"id": "other-11-partial",
+"src": "/assets/long/other-11-partial.js?v=0bc06a252769",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+},
 "captions": [
 [
 0,
