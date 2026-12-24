@@ -7048,7 +7048,16 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/stanley-17-problem.mp4",
-"poster": "problems/videos/stanley-17-problem.jpg"
+"poster": "problems/videos/stanley-17-problem.jpg",
+"long": {
+"id": "stanley-17-problem",
+"src": "/assets/long/stanley-17-problem.js?v=899ce15387db",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 }
 },
 "cite": {
