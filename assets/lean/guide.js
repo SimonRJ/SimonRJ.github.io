@@ -196,7 +196,7 @@
     notes: {
       opac009: { title: 'The main theorem', parts: [
         { at: 'theorem opac009', text: 'For a total size N ≥ 1 and a collection A of partitions with at most two parts whose sizes add to N…' },
-        { at: 'ExtremeRay N A ↔ Nested A', text: '…the product s_A lies on an edge of the cone (it cannot be split as a positive mix of other products) <b>if and only if</b> A is nested.' },
+        { at: 'ExtremeRay N A ↔ Nested A', text: '…the product s<sub>A</sub> lies on an edge of the cone (it cannot be split as a positive mix of other products) <b>if and only if</b> A is nested.' },
         { at: 'rw', text: 'The proof rewrites the goal using White’s own formulation (proved just above) and then shows the two formulations agree.' }
       ] },
       opac009_whiteExtreme_iff_nested: { title: 'White’s formulation', text: 'The same result in White’s words. <code>constructor</code> splits the “if and only if” into two directions, each proved by a big result from earlier files.' }
@@ -367,7 +367,7 @@
     lead: 'For a real matrix whose columns only go up, the polynomial per(xJ + A) has only real roots, with leading coefficient n!.',
     start: 'stanley24',
     notes: {
-      columnPoly: { title: 'The column permanent', text: 'The permanent of the matrix with entries z_j + a_ij, a polynomial in n variables. A permanent is like a determinant but with every sign +.' },
+      columnPoly: { title: 'The column permanent', text: 'The permanent of the matrix with entries zⱼ + aᵢⱼ, a polynomial in n variables. A permanent is like a determinant but with every sign +.' },
       stanley24: { title: 'Stanley’s Problem 24', parts: [
         { at: 'theorem stanley24', text: 'A is any real n × n matrix…' },
         { at: '(hA', text: '…whose columns are weakly increasing: going down a column, entries never get smaller.' },
