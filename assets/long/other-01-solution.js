@@ -60,10 +60,10 @@ return {name: 'Turning a fold inside out: the solution', poster: 178, logic: {M,
     g.say(on(s, 20.6), 320, 392, 'And the diagonal order spreads by at most $q$ at every such size.', {w: 590, size: 19, tone: 'blue'});
   }],
   /* 6 */ [20, 'The slowest flood', (g, s) => {
-    const n = SIXES.length, per = 4, z = 20; SIXES.forEach(([L, v], k) => { const c = k % per, r = Math.floor(k / per), x = 34 + c * 156, y = 70 + r * 124; g.fade(go(s, .8 + k * .5, 1.3 + k * .5), () => { const A = puddle(L).map(key), nx = spread(puddle(L)).map(key); grid(g, x, y, z, c => A.includes(key(c)) ? WET : nx.includes(key(c)) ? NEXT : null); g.text(x + 50, y + 96, '+' + v, 22, v === 4 ? C.deep : C.soft); }); });
+    const n = SIXES.length, per = 4, z = 18; SIXES.forEach(([L, v], k) => { const c = k % per, r = Math.floor(k / per), x = 40 + c * 156, y = 70 + r * 112; g.fade(go(s, .8 + k * .5, 1.3 + k * .5), () => { const A = puddle(L).map(key), nx = spread(puddle(L)).map(key); grid(g, x, y, z, c => A.includes(key(c)) ? WET : nx.includes(key(c)) ? NEXT : null); g.text(x + 45, y + 86, '+' + v, 22, v === 4 ? C.deep : C.soft); }); });
     g.say(on(s, .3), 320, 38, 'Here is every puddle with 6 tiles, and how many get wet next.', {w: 610, size: 19.5, tone: 'bare'});
-    g.glow(on(s, 7.4), 26, 64, 116, 114, s); g.say(on(s, 7.6), 174, 331, 'Nothing beats $+4$. The staircase gets it.', {w: 290, tone: 'gold'}); g.say(on(s, 10), 478, 331, 'It starts the diagonal order.', {w: 290});
-    g.say(on(s, 13), 320, 397, 'Proved for every size: $\\ \\nu(s)=F(s)$, where $F(s)$ is what follows $I(s)$.', {w: 590, size: 18.5, tone: 'green'});
+    g.glow(on(s, 7.4), 32, 64, 106, 104, s); g.say(on(s, 7.6), 174, 322, 'Nothing beats $+4$. The staircase gets it.', {w: 290, tone: 'gold'}); g.say(on(s, 10), 478, 322, 'It starts the diagonal order.', {w: 290});
+    g.say(on(s, 13), 320, 388, 'Proved for every size: $\\ \\nu(s)=F(s)$, where $F(s)$ is what follows $I(s)$.', {w: 590, size: 18.5, tone: 'green'});
   }],
   /* 7 */ [21, 'A price on every tile', (g, s) => {
     const k = c => on(s, 3.6 + (c[0] + c[1]) * .9); grid(g, ...G, c => c[0] + c[1] <= MID ? HUES[0] : HUES[5]); cells(M, N).forEach(c => g.fade(k(c), () => g.text(...at(...G, c), price(c), 30)));
