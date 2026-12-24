@@ -12147,6 +12147,15 @@ window.PROBLEMS = [
 "problem": {
 "src": "problems/videos/other-19-problem.mp4",
 "poster": "problems/videos/other-19-problem.jpg",
+"long": {
+"id": "other-19-problem",
+"src": "/assets/long/other-19-problem.js?v=aeb53e5ceae8",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+},
 "captions": [
 [
 0,
