@@ -39,14 +39,13 @@
     const explained=count(p=>slot(p,'explained'));
     const hero=el('section',{class:'library-hero'},[
       el('div',{class:'intro-copy'},[
-        el('p',{class:'overline',text:'Combinatorics'}),
-        el('h1',{html:'Problems<br><em>and proofs</em>'}),
+        el('h1',{text:'Problems and proofs'}),
         el('p',{class:'summary',text:'Explore OPAC, Richard Stanley’s list and other problems in combinatorics. Watch one-minute films, read the original sources and inspect formal proofs in Lean 4.'}),
         el('div',{class:'actions'},[
           el('a',{class:'action',href:'/problems/',html:'Browse problems <span aria-hidden="true">→</span>'}),
           el('a',{class:'action outline',href:'/lean/',text:'Explore Lean projects'})
         ])
-      ]), window.playground()
+      ])
     ]);
     const stats=el('div',{class:'library-stats'},[
       [uniqueProblems.length,'Problems','/problems/'],[solved,'Solved or disproved','/problems/?status=resolved'],
@@ -83,7 +82,7 @@
         ['/#guide','Learn how Lean works','Follow a proof from its definitions to the final check.']
       ].map(([href,title,desc])=>el('a',{href},[el('h3',{text:title+' →'}),el('p',{text:desc})])))
     ]);
-    return el('div',{class:'overview-page'},[hero,stats,el('div',{class:'overview-columns'},[collections,recent]),start,el('div',{class:'paper-actions'},[el('a',{href:'/simons-six/',text:'Simon’s Six'}),el('a',{href:'/updates/',text:'Research updates'}),el('a',{href:'/feed.xml',text:'RSS feed'}),el('a',{href:'/simon-watts/',text:'Simon Watts'})])]);
+    return el('div',{class:'overview-page'},[hero,window.playground(),stats,el('div',{class:'overview-columns'},[collections,recent]),start,el('div',{class:'paper-actions'},[el('a',{href:'/simons-six/',text:'Simon’s Six'}),el('a',{href:'/updates/',text:'Research updates'}),el('a',{href:'/feed.xml',text:'RSS feed'}),el('a',{href:'/simon-watts/',text:'Simon Watts'})])]);
   }
   function pretty(date) {
     return new Date(date+'T12:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
