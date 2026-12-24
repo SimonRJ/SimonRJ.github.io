@@ -15,4 +15,5 @@ let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) % 23 - 11; fo
 const F = J(S.FLAT); ok.deepEqual(F, [1, 4, 8, 16, 32, 32]); ok.ok(J(S.inside).every(v => v === 0)); for (const [m, v] of S.outside) { ok.equal(v, val([...F, 32], m)); ok.ok(v > 0); } ok.equal(S.IN[1], 0); ok.equal(S.OUT[1], 4096); ok.equal(val(F, [4, 1]), 96); ok.deepEqual([val(F, [4, 3]), val(F, [2, 1])], [256, 16]);
 for (const [t, a, b] of S.NEAR) { const l = [1, 2 + t, 2 * (2 + t), 2 * (2 + t) * (2 - t)]; ok.ok(Math.abs(a - (4 * t * (2 + t)) ** 2) < 1e-9); ok.ok(Math.abs(b - 4 * t * (2 + t) * l[3]) < 1e-9); } ok.ok(S.NEAR[2][2] / S.NEAR[2][1] > 90);
 for (const A of [S.DOT, S.RIVAL]) { ok.ok(nest(J(A))); ok.equal(sum(J(A).flat()), 15); } for (let x = 1; x < 6; x++) for (let y = x; y < 6; y++) { const n = A => J(A).filter(m => m.length === 2 && m[1] >= x && m[0] <= y).length; ok.ok(n(S.RIVAL) >= n(S.DOT)); }
+ok.deepEqual([0, 1, 2, 3, 4].map(v => J(P.LAND).filter(x => x === v).length), J(P.PAS));
 };
