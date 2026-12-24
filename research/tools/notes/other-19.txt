@@ -1,0 +1,410 @@
+@s c_n | The number of self-avoiding walks with $n$ steps from a fixed start: $4,12,36,100,284,780,\dots$
+@s \mu | The growth factor: each extra step multiplies the number of walks by about $2.638$.
+@s c_{79} | The number of self-avoiding walks with 79 steps, a number with 35 digits.
+@s c_n^{1/n} | The $n$-th root of the count: the average growth factor per step.
+@s n^{\gamma-1} | A slowly growing correction factor.
+@s \gamma | A number that corrects the simple growth. It is believed to be $\frac{43}{32}$.
+@s \langle R_e^2\rangle_n | The mean of the squared distance between start and end, over all walks with $n$ steps.
+@s b_n | The number of bridges with $n$ steps: walks that keep strictly to the right of their start and end furthest to the right.
+@s m_0 | The first modulus, $2^{62}$.
+@s m_1 | The second modulus, $2^{62}-1$.
+@l n | The number of steps.
+@l m | Another number of steps. With an index, a modulus.
+@l W | The shorter side of the rectangle around a walk, in steps.
+@l L | The longer side of the rectangle.
+@l N | The longest walks that we want to count.
+@l w | Half of the longest length, rounded down: the largest width that is needed. In Section 10, the width of a box.
+@l r | How many more steps are certainly needed.
+@l i | The lower of two rows, or a running index.
+@l j | The upper of two rows, or a running index.
+@l l | The number of pairs nested one inside the other below an arc.
+@l A | The constant in front of the growth formula, about $1.177$.
+@l C | The constant for the distance between the two ends.
+@l D | The constant for the distance between any two places.
+@l E | The constant for the distance of a place from the ends.
+@l R | With an index, a distance.
+@l e | As an index: “end to end”.
+@l k | How many bridges are put one after another.
+@l b | With an index, a number of bridges.
+@l c | With an index, a number of walks.
+@l 0 | The label for a street that is not used.
+= 1t2yhuwd | block Abstract
+The page in five sentences | The abstract says what is counted, how the new method differs from older ones and what is proved here. | Read it again at the end. | walk
+= 18vu8we2i | We describe a transfer-matrix algorithm that counts self-avoiding walk
+A record count | A <b>self-avoiding walk</b> goes from crossing to crossing in a square grid and never visits a crossing twice. A <b>transfer-matrix algorithm</b> counts such walks without listing them, by moving a line over the grid. With it all walks up to 79 steps were counted. | It is the topic of the whole page. | sweep
+= 1f2c9pc2i | The states record how the open ends must be connected in the future an
+Look forward instead of backward | While the line moves, the program must remember something about the part already seen. Older programs remembered how the pieces are joined on the left. The new one remembers how they still have to be joined on the right. | This change of view is the main idea. | sweep
+= 1kx5pjb20 | We prove that the updating rules count every walk once and that the pr
+What we prove | The rules of the program are simple but not obvious. We show that no walk is forgotten or counted twice. We also show that the shortcut called pruning never removes a good walk. | A count with 35 digits is only worth something if the method is correct. | insert
+= 1867jix19 | We also discuss the asymptotic analysis of the series.
+What the numbers tell us | From a long list of counts one can estimate how fast they grow. | It connects the calculation with physics. | growth
+= rrb8kti | block 1. Introduction
+The question | The section explains the rule, where it comes from and the final number. | No knowledge is needed. | walk
+= 9k9qte1d | Start at a crossing in a city where all streets form squares.
+The city | Think of an endless city map with streets running north–south and east–west. A step is the way from one crossing to the next. | It is the square lattice. | walk
+= iv9mkx14 | In each step go one block north, south, east or west.
+One step | At each crossing there are four directions. | Without any rule there would be $4^n$ walks. | walk
+= 1c3wix011 | The only rule is: never visit a crossing twice.
+The rule | A crossing that has been visited is closed for ever. Going straight back is not allowed either. | It makes the problem hard, because the whole past matters. | walk
+= qgck0ot | Such a walk is called self-avoiding.
+The name | The walk avoids its own track. | It can get stuck in a dead end. Then it simply cannot be continued. | walk
+= szs03f12 | Let c_n be the number of these walks with n steps.
+The numbers we want | $c_1=4$, $c_2=4\cdot3=12$, $c_3=36$. At $n=4$ something new happens: $4\cdot27=108$, but 8 of these return to the start, so $c_4=100$. | There is no simple formula for these numbers. | walk
+= 198qo6sx | Chemists met this question in the 1940s.
+From chemistry | The question was asked by people who studied plastics. | It shows that the puzzle has a practical background. | walk
+= 1l4jvcm2g | A long molecule such as a plastic or a protein is a chain, and two par
+Long molecules | The links of the chain are like the steps of the walk. Two links cannot occupy the same place. | It is exactly the rule of the walk. | walk
+= 1qtw98k1e | A self-avoiding walk is the simplest model of such a molecule.
+A simple model | Real molecules do not live on a grid. But many of their properties do not depend on such details. | So the simple model gives useful predictions. | walk
+= c7028dn | How many walks have 79 steps?
+A concrete question | 79 steps are not many. Still nobody could list the walks. | The answer is a very large number. | boxes
+= 10chbflm | The paper gives the answer:
+The answer exists | It was computed in 2013. | The next line shows it. | boxes
+= 1y80q9n12 | c_{79}=10{,}194{,}710{,}293{,}557{,}466{,}193{,}787{,}900{,}071{,}923{
+A number with 35 digits | If a computer could list a billion walks every second, it would need about $3\cdot10^{17}$ years. The universe is about $1.4\cdot10^{10}$ years old. | So the number was found by a clever method and not by listing. | boxes
+= 18leimnr | block 2. The connective constant
+How fast do the numbers grow? | We compare the counts with powers of a fixed number. | It explains why listing is hopeless. | growth
+= 1rl421x1i | The numbers c_n^{1/n} approach a limit \mu , and 2\leq\mu\leq c_{79}^{
+A growth factor exists | Take the $n$-th root of $c_n$. For $n=1,2,3,4$ this gives $4$, $3.46$, $3.30$, $3.16$. The values go down and approach a number $\mu$. The theorem says that it lies between 2 and 2.695. | Its best known value is about 2.638. | growth
+= 105hwexu | Cut a walk with m+n steps after m steps.
+Cut a walk in two | A long walk is cut into a first and a second part. | We compare long walks with pairs of short ones. | walk
+= 1qmslk61c | We get a self-avoiding walk with m steps and one with n steps.
+Both parts are good walks | A part of a walk that never meets itself does not meet itself either. | So each long walk gives a pair. | walk
+= 11wdrnbw | Different walks give different pairs.
+Nothing is lost | From the pair you can put the walk together again. | So there are at least as many pairs as long walks. | walk
+= 1kwxg9wa | c_{m+n}\leq c_m\,c_n.
+The inequality | Example: $c_4=100\le c_2\cdot c_2=144$. Some pairs do not give a good walk, as the second part may run into the first. | It is the only property of the numbers that is needed. | growth
+= 4s88p42n | By a lemma of Michael Fekete, a list with this property has a limit \m
+A useful lemma | If numbers satisfy such an inequality, their $n$-th roots have a limit, and no single root is below it. | So each computed value gives an upper bound for $\mu$. | growth
+= 1cc9cnup | With n=79 we get the upper bound.
+The best upper bound of this kind | The 79th root of the big number is just below $2.695$. | The more steps we can count, the better the bound. | growth
+= pxbak21a | Walks that only go north and east never meet themselves.
+Walks that are always good | If you only go up or right, you can never return. | They give a lower bound. | walk
+= 1hxlvyxo | There are 2^n of them, so \mu\geq2 .
+The lower bound | Two choices in each step make $2^n$ walks. So $c_n\ge2^n$ and $\mu\ge2$. | The proposition is proved. | growth
+= aeettl1n | So listing all walks takes 2.638 times longer for every additional ste
+Listing is slow | Ten more steps mean a factor of about $2.638^{10}\approx16{,}000$. | A method that lists walks cannot get far. | growth
+= 5fkksw1b | The new method needs only about 1.42 times longer per step.
+The new method is faster | Ten more steps mean a factor of about $1.42^{10}\approx33$. | The difference is enormous. | growth
+= 25m5eb1a | This makes the difference between 40 steps and 79 steps.
+What this means in practice | With the same effort one reaches about twice as many steps. | It explains the title of the original paper. | growth
+= 1e7e173o | block 3. Spanning rectangles
+Sort the walks by size | We put each walk into a box that fits exactly. | Then we can treat one box after another. | boxes
+= y3fnx1z | Draw the smallest rectangle around a walk.
+The box around a walk | It is the smallest rectangle with streets as sides that contains the whole walk. | Every walk has exactly one such box. | boxes
+= gjaju91f | It has sides of W and L steps, and the walk touches all four sides.
+It fits exactly | If the walk did not touch one of the sides, the box could be smaller. | “Touches all four sides” is what we have to check later. | boxes
+= fglbrj1e | Two walks with the same shape at different places count once.
+The place does not matter | We only count shapes. A walk that starts elsewhere is not a new one. | So the start may be anywhere in the box. | boxes
+= xu6yrs1r | So c_n is the sum over all rectangles of the walks with n steps that f
+Add the boxes | Each walk is counted in exactly one box. | We can count each box separately and add up. | boxes
+= 11jm40x2a | To count all walks with up to N=2w+1 steps it is enough to study recta
+Only a few boxes are needed | For $N=79$ we have $w=39$. So boxes with a short side of at most 39 are enough. | It limits the work, since wide boxes are very expensive. | boxes
+= 1utl6y2f | A walk that touches all four sides makes at least L steps along one di
+A walk needs enough steps | To get from the left side to the right side it takes at least $L$ steps, and from bottom to top at least $W$. | So $W+L$ is at most the number of steps. | boxes
+= wrmn3c1p | By turning the picture we may take W\leq L and count each box with W\l
+Turn the picture | A box that is higher than wide becomes one that is wider than high. Both contain the same number of walks. | We only treat one of the two and double the result. | boxes
+= 12j1sohr | From 2W\leq W+L\leq2w+1 we get W\leq w .
+The short side is short | If $W\le L$, then $2W\le W+L\le N$. | The lemma is proved. | boxes
+= 1acy03at | block 4. The transfer-matrix method
+A moving line | Now we count the walks in one box without listing them. | It is the heart of the method. | sweep
+= 1rgz90ma | Now fix a box.
+One box at a time | Its size is fixed from now on. | We need the number of walks that fit exactly. | sweep
+= 1nfw89o1i | A line moves over it from left to right, one crossing after another.
+The line | It separates the crossings that have been treated (on the left) from the others. It moves past one crossing in each step. | Think of a scanner. | sweep
+= 1m8pkwi11 | It cuts some of the streets that the walk uses.
+Cut streets | A walk that is partly on the left and partly on the right must cross the line somewhere. | These places connect past and future. | sweep
+= 1710lzp13 | What must we remember about the part on the left?
+The key question | We cannot remember every detail, since there are too many possibilities. | What is really needed to continue? | sweep
+= 1f7xu2pb | Not its shape!
+Forget the shape | How the left part winds is irrelevant for the right part. | It is the reason why the method is fast. | sweep
+= 3g9o0t1a | We only need to know how the cut streets belong together.
+Remember the connections | We must not close a loop, and at the end there must be a single walk. For this we need to know which cut streets belong together. | It is a very small amount of information. | sweep
+= 1be4f0z1w | The older programs noted the past: which cut streets are already joine
+The old way | One notes which cut streets are ends of the same piece on the left. | It is natural, but has a disadvantage that appears in Section 6. | sweep
+= 1if7zjj1p | Nathan Clisby and Iwan Jensen turned this around in 2012 for closed lo
+A new idea from 2012 | First it was used for closed loops, which have no ends. | It is a small change with a large effect. | sweep
+= hvsfw81i | They note the future: which cut streets will be joined on the right.
+Note the future | One decides already now which cut streets will be joined on the right. | It is like making promises that have to be kept. | sweep
+= e6ekhc11 | The paper extends this to walks with two ends.
+What the paper adds | A walk has two ends, and these need a label of their own. | It is the step from loops to walks. | sweep
+= 4iru80w | Each cut street gets one of four labels:
+Four labels | The state of a cut street is described by one digit. | The next lines explain them. | sweep
+= 1x3b5yps | 0: the walk does not use this street.
+Label 0 | Nothing happens on this street. | Most streets have this label. | sweep
+= 1jskqp414 | 1 and 2: the two streets will be joined on the right.
+Labels 1 and 2 | They always come in pairs, like an opening and a closing bracket. | A pair is a promise: these two will be joined. | sweep
+= umppe1q | 1 is the lower end, 2 the upper end.
+Which is which | The lower street of the pair gets 1, the upper one 2. | So the pairs can be read off from the order of the labels. | sweep
+= 3c94c3z | 3: this street will lead to an end of the walk.
+Label 3 | On the right this street leads to a place where the walk stops. | There can be at most two such streets. | sweep
+= 1jxi09e16 | A list of labels from bottom to top is called a state.
+A state | For example $0,1,0,2,3$: a pair at streets 2 and 4, and a free street at the top. | It contains everything that the program remembers. | sweep
+= 19pjwqy2h | For each state the program keeps only a short table: how many left par
+A table for each state | Many different left parts lead to the same state. We only keep their number, sorted by the number of steps. | It replaces millions of walks by a few numbers. | sweep
+= 1wtgtamj | block 5. Updating rules
+The rules | When the line passes a crossing, the state changes. We list all possibilities. | It is a complete description of the program. | insert
+= 5dmzzym | The line passes a crossing.
+One crossing | The line jumps over a single crossing. | Only the streets at this crossing are affected. | insert
+= xfuxpp14 | One street comes from below and one from the left.
+Two old streets | They were cut by the line before the jump. | Their labels are known. | insert
+= fr7oelv | One leaves to the right and one goes up.
+Two new streets | They are cut after the jump. | Their labels have to be decided. | insert
+= 1wwxrhd2h | A crossing in the middle of a walk uses two of its four streets, an en
+How a walk uses a crossing | It passes through (two streets), begins or ends there (one street), or does not come there at all. | No other case exists, because each crossing is visited at most once. | insert
+= cnosifi | Two arriving streets.
+Case 1: two old streets are used | The walk comes in from below and from the left. | Both streets end at this crossing. | insert
+= 1mhxxai27 | They may be used together only if they were promised to each other: la
+Only a promised pair | The crossing joins the two streets. This is right only if they were promised to each other. | It keeps the promise. | insert
+= 5lzsxzl | Then the pair is finished.
+The promise is kept | Both labels disappear. | One connection has become real. | insert
+= xf96ztw | All other combinations are forbidden.
+Everything else is forbidden | For example 1 and 1: each was promised to somebody else. | It would close a loop or break a promise. | insert
+= 15w39coh | One arriving street.
+Case 2: one old street is used | The walk passes through the crossing. | It can leave by either of the two new streets. | insert
+= d8lu4812 | It goes on to the right or up and keeps its label.
+It carries its label along | The promise stays the same, only the street changes. | So nothing new has to be decided. | insert
+= 1h5f0bay | If its label is 3, the walk may also end here.
+Or the walk stops | A street with label 3 was promised an end. | Here the promise can be kept. | insert
+= 1xwdxclg | No arriving street.
+Case 3: no old street is used | The crossing has not been reached from the left or from below. | There are several possibilities. | insert
+= 16wwr4q | We can leave the crossing empty.
+Nothing happens | The walk never comes to this crossing. | The state stays the same. | insert
+= 1g3osfj16 | Or the walk visits this crossing for the first time.
+A first visit | The walk comes here later, from the right or from above. | We must fit this into the existing promises. | insert
+= rnkux31o | Then a new end or a new bend begins here, and old promises have to be 
+Old promises change | The new visit lies somewhere on the walk, so on one of the promised connections. | It is where the new labels need care. | insert
+= 16pvdi6m | This is the difficult case.
+The hard part | For the old labels this case was easy, and another one was hard. | One cannot have everything. | insert
+= 1w2bjdt1b | Suppose a new bend starts here with two streets going out.
+A new bend | The walk uses both new streets of this crossing. | It passes through the crossing from one to the other. | insert
+= 1dq1hee1b | In the finished walk it lies on some promised connection.
+It belongs to some connection | The final walk is one piece. So the bend must lie on a connection that has been promised already. | We have to choose which one. | insert
+= 10cm0ra21 | So we choose an old pair or a free street and lead its connection thro
+Choose and redirect | If a pair $1,2$ is chosen, its lower street is now joined with one new street, and its upper street with the other. | Only choices without crossing are allowed. | insert
+= 9f76051g | If the new crossing is an end of the walk, only one street goes out.
+A new end | Only one new street is used. | The walk begins or ends at this crossing. | insert
+= 17rth4521 | Then it must be joined to an old free street: the labels 3 and the new
+It keeps an old promise | A street with label 3 was promised an end. The new crossing is this end, so the two streets become a pair. | The label 3 disappears. | insert
+= 47n7igm | Start with the empty state.
+The beginning | Before the first crossing nothing is used. | There is one state with one left part without steps. | sweep
+= 1shvn1j1r | In the first column a crossing may begin the walk, with one or two fre
+The first column | The walk may begin here, since each walk must touch the left side. | It creates the first labels. | insert
+= gvpfop1h | Then apply the rules to all crossings of the box, column by column.
+All crossings in order | From bottom to top and column by column. | After the last crossing we read off the result. | sweep
+= t692kj34 | The number of ways to reach a finished walk that touches all four side
+The theorem | The method counts each walk in the box exactly once. | It is the statement that must be proved. | insert
+= 11jddsci | From a walk to choices.
+First direction | We start with a walk and look for its choices. | It shows that no walk is forgotten. | sweep
+= weytrbh | Take a walk in the box.
+A given walk | Everything about it is known, also its future. | So we can label correctly. | sweep
+= 1tp43sv23 | At every position of the line, label each cut street by what the walk 
+The true labels | For each position of the line look at what the walk really does on the right. | It gives a sequence of states. | sweep
+= nngeqj1r | Since the walk does not cross itself, the connections on the right are
+Pairs are nested | Two connections on the right that do not cross lie side by side or one inside the other. | So the labels form correct brackets. | insert
+= 1c7vii033 | Moving over one crossing changes the labels as in one of the rules, be
+Each change follows a rule | The rules contain all possible cases for a crossing. | The sequence can be produced by the program. | insert
+= 7l5pxt15 | So the walk gives exactly one sequence of choices.
+Exactly one sequence | The labels are forced by the walk. | So no walk is counted twice in this way. | sweep
+= u5tjgci | From choices to a walk.
+Second direction | Now we start with choices and look for a walk. | It shows that nothing wrong is counted. | insert
+= 1c0n9bu18 | A sequence of choices tells us which streets are used.
+The choices give streets | At each crossing we know which streets are used. | They form some figure. | insert
+= 1vwxq2h16 | So different walks belong to different sequences.
+Different walks, different choices | The streets determine the walk. | It is the reverse of the last step. | insert
+= 2tyok19 | We must show that the used streets really form one walk.
+Is it really one walk? | The figure could consist of several pieces or contain a loop. | It has to be excluded. | insert
+= 1044bp72v | We claim: if we draw the promised connections on the right of the line
+The claim | Take the streets on the left and add the promised connections on the right. The result is always one single path. | If this is true at every moment, it is true at the end. | insert
+= 1l69fv1k | This is true at the start.
+The start | A single point with free streets is a path. | The induction can begin. | insert
+= 28m9glj | Each rule keeps it true.
+Each step | We check that no rule destroys the property. | There are only three kinds of changes. | insert
+= 1c3959d34 | A new crossing is put on one of the promised connections, or a promise
+Three harmless changes | Putting a point on a line does not change its shape. Shortening does not either. And a promised connection of length 0 becomes a real one. | The path remains one path. | insert
+= ww9ugm1f | At the end no promise is left, and the picture is the walk itself.
+The end | Without promises only the real streets remain, and they are one path. | The theorem is proved. | insert
+= y75wav15 | We wrote a short program with exactly these rules.
+A test | We programmed the rules ourselves. | A test finds mistakes in the description. | boxes
+= vijxa027 | Up to 12 steps it agrees with a direct count, and up to 17 steps with 
+It agrees | For small numbers we listed all walks. For larger ones we compared with published numbers. | It confirms the rules. | boxes
+= y3zl7jd | block 6. Pruning
+Do not follow hopeless cases | Many states can never lead to a short walk. We remove them early. | It makes the method much faster. | prune
+= m0y4guv | We only want walks with at most N steps.
+The limit | We are interested only in walks with up to 79 steps. | Longer ones are not needed. | prune
+= 1f989kq1y | Suppose a state was reached with n steps, and at least r more steps ar
+How many steps are still needed? | Even in the best case some steps are necessary to keep all promises. $r$ is their number. | It can be estimated from the state. | prune
+= 1i0vd3tt | If n+r\gt N , we can throw the state away.
+Too long | If the steps already made and those still needed exceed the limit, the state is useless. | It can be deleted. | prune
+= 1ckq15l1f | This is called pruning, like cutting dead branches from a tree.
+The name | Removing dead branches early saves work later. | The more is removed, the faster the program. | prune
+= oiv0pgm | Here the new labels pay off.
+The advantage of the new labels | Now we see why it was good to note the future. | It is the reason for the success. | prune
+= 19u0wat27 | If one only knows the past, it is hard to find r : one would have to t
+With the old labels | One knows what is joined on the left but not what has to be joined on the right. So one has to try all possibilities. | It takes too long. | prune
+= re3doq13 | If the future is fixed, one can simply read it off.
+With the new labels | The promises tell us directly which connections must still be built. | Their lengths can be estimated. | prune
+= socqk036 | Let two cut streets in rows i\lt j be promised to each other, and let 
+The estimate for one pair | For rows 2 and 7 with one pair nested inside: at least $5+2=7$ steps. | It is Lemma 4. | prune
+= l5vne018 | Then their connection needs at least j-i+2l more steps.
+The formula | $j-i$ steps up and $2l$ steps to the side. | A simple number for each pair. | prune
+= sjvyjtt | The path must go up from row i to row j .
+Going up | The two streets are in different rows. | The path must cover the difference. | prune
+= 1xk5ewxn | This takes at least j-i steps.
+Counted in steps | Each step changes the row by at most 1. | It gives the first part of the formula. | prune
+= 1q3gw8k18 | The innermost pair may turn at once in the next column.
+The innermost pair | Nothing is in its way. | It needs no extra column. | prune
+= dxd5vw1h | The pair around it has to pass outside, so it needs one more column.
+The next pair | It must not cross the inner connection. | So it goes one column further. | prune
+= 396b6gy | Each further level needs one column more.
+Like onion skins | Each pair around another needs one more column. | The outermost goes furthest. | prune
+= l3vith1v | With l levels inside, the path goes l columns further right and comes 
+There and back | $l$ columns to the right and $l$ back. | The lemma is proved. | prune
+= oldob73v | The rest of the estimate is about the edges of the box: steps to reach
+The box must be filled | A walk counts only if it touches all sides. If the top has not been reached, more steps are needed. | These steps are added to the estimate. | prune
+= hhxdv427 | The steps to the right that an outer pair needs may be the same steps 
+A trap | The same step can serve two purposes: to go around an inner pair and to make the box long enough. | It must not be counted twice. | prune
+= npnk7k21 | If one simply adds both numbers, the estimate can become too large, an
+Too strict | If the estimate is larger than the truth, some good states are deleted. | The result would be too small. | prune
+= to80pgm | Our first program did this.
+We fell into it | It happened in our own first version. | We report it because others may do the same. | prune
+= 1pzi8r820 | It was right up to 14 steps and then found 6{,}416{,}384 walks with 15
+How we noticed | Up to 14 steps everything was right. For 15 steps 212 walks were missing. | Small tests are not always enough. | prune
+= 1umplp9x | After the correction all numbers agree.
+Repaired | We count shared steps only once. | Now everything agrees. | prune
+= 168msbm16 | We do not know how the author's program handles this.
+We do not know | The original paper does not describe this detail. | We do not claim that there is an error in it. | prune
+= kex9kmz | Its results agree with all earlier counts.
+Its numbers are right | They agree with all counts known before. | So the author must have solved the problem in some way. | prune
+= 1xp9sii19 | block 7. Modular arithmetic and parallel computation
+Huge numbers and many computers | Two practical tricks make the calculation possible. | They are useful in many other programs. | clock
+= 10m91ol10 | The counts are too large for one memory cell.
+Too large for one cell | A memory cell of 64 bits holds numbers up to about $1.8\cdot10^{19}$. | The final number is far larger. | clock
+= 1mkjeca20 | The program calculates only with remainders: once modulo m_0=2^{62} an
+Calculate with remainders | Like hours on a clock: after the largest value one starts again at 0. Two clocks of different sizes run at the same time. | Each remainder fits into one cell. | clock
+= 11qf2vnx | These two numbers have no common factor.
+No common factor | One is a power of 2, and the other is odd. | It is the condition for the next step. | clock
+= kozuou2g | By the Chinese remainder theorem the two remainders determine every nu
+Two remainders are enough | Example with small clocks: a number below 15 with remainder 2 on division by 3 and 3 on division by 5 must be 8. | Our number is below the product of the two clocks. | clock
+= d8n5e93e | We tested this with the printed c_{79} : its two remainders are 415518
+A check | We computed the two remainders and put them together again. | It confirms that the printed number is free of misprints. | clock
+= 1gkw56h14 | The work is shared among hundreds of processors.
+Share the work | One computer would need too long. | The states are divided among many. | sweep
+= 13hmiv92h | The trick: when the line passes a crossing, only the two streets at th
+Most things stay the same | In each step only two streets can change between “empty” and “used”. | It allows a clean division. | sweep
+= 1cy4g8n19 | For all others the pattern “empty or used” stays the same.
+A fixed pattern | All other streets keep this property. | So states can be sorted by their pattern. | sweep
+= 1cvxy472f | So states with different patterns elsewhere never meet, and they can b
+Independent groups | States of different groups cannot become equal in this step. | Each processor can work alone for a while. | sweep
+= 19axfk1p | block 8. Analysis of the series
+What the numbers tell | From the counts one tries to find the law of growth. | It is a kind of detective work. | growth
+= yr8accs | For long walks physicists expect
+The expected law | Physicists have good reasons for it, but no proof. | The next line gives the formula. | growth
+= 9qbh2411 | c_n\approx A\,\mu^n\,n^{\gamma-1},\qquad\gamma=\frac{43}{32}.
+The formula | Three parts: a constant $A$, the growth $\mu^n$ and a slow correction $n^{11/32}$. For $n=79$ the correction is about 4.5. | It is believed to be exact in the limit. | growth
+= 1i1raaex | Such a formula is only right in the limit.
+Only in the limit | For real $n$ there are small deviations. | They must be taken into account. | growth
+= 1js9mpr1x | For real data one has to add smaller terms, some of which change sign 
+Smaller terms | Some of them are positive for even $n$ and negative for odd $n$. | They come from the structure of the square grid. | growth
+= yk3xi82b | The paper fits long lists of numbers and gets \gamma=1.343745 with an 
+The fit | The uncertainty is in the sixth decimal. | It is a very precise test. | growth
+= uj2idsp | The prediction is 43/32=1.34375 .
+Compare | $1.343745$ and $1.34375$ agree within the uncertainty. | It supports the prediction. | growth
+= n596sm1p | The constant is A=1.17704242 , also with an uncertainty of 5 in the la
+The constant | Unlike $\gamma$ there is no prediction for it. | It has to be measured. | growth
+= 1bzwdjqp | We repeated a part of this test.
+Our own test | We wanted to see whether the published numbers can be trusted. | A small calculation is enough. | growth
+= qfl4kt3s | From only the eight new numbers c_{72},\dots,c_{79} , and with \mu and
+Eight numbers, eight unknowns | We assumed the law and determined the constants from the largest counts only. | The result can be compared with the paper. | growth
+= 9i8n3vm | This agrees with the paper.
+It agrees | Seven digits are the same. | It is a good sign. | growth
+= no1am81n | A wrong digit in one of the large numbers would have destroyed the mat
+A sensitive test | A single wrong digit would have changed the result a lot. | So it also confirms the printed numbers. | growth
+= 16fag7mp | The paper also measures sizes.
+Not only counting | One can also ask how large the walks are. | It matters for real molecules. | walk
+= 1xoz5js1u | Let \langle R_e^2\rangle_n be the mean of the squared distance between
+The size of a walk | Measure the straight line from start to end, square it and take the average. | It is the usual measure of size. | walk
+= kd7s9nk | It should grow like C\,n^{3/2} .
+How it grows | For 100 times more steps the squared distance grows by a factor of 1000. | The power $\frac32$ is a famous prediction. | growth
+= fn90bdy | For a walk without the rule it grows like n .
+Compare with a drunkard’s walk | If crossings may be visited again, the squared distance grows only like the number of steps. | The walk often comes back. | growth
+= ut36uk1m | So a self-avoiding walk spreads out more: it has to keep out of its ow
+Why it spreads | It is pushed away from the places it has visited. | So real molecules are larger than a random tangle. | walk
+= qinwty3b | Two other sizes are the mean distance between all pairs of places, wit
+Two more sizes | They measure how compact the walk is. | Each has its own constant. | growth
+= 1bs7re61j | A theory predicts the relation \frac{246}{91}\frac DC-2\frac EC+\frac1
+A prediction | A theory from physics connects the three constants. | It can be tested with the data. | growth
+= 1g5yy4c1x | With the measured values C=0.771182 , D=0.1081975 and E=0.339043 the l
+The test | The result should be 0 and is 0.000007 below it. | An excellent agreement. | growth
+= 1p8biifs | block 9. Remarks and open problems
+Remarks | Some small slips in the paper and open questions. | They help careful readers. | walk
+= 5uw5mt2d | In the first table the entry for the terms of the new method with N=41
+A slip in a table | One number was printed twice by mistake. | We noticed it by comparing with the other lines. | sweep
+= 8rf4h61i | In all other lines there are about 3.6 times as many terms as states.
+How we noticed | The quotient of the two columns is nearly constant, except in this line. | A simple check finds such errors. | sweep
+= 1swo7l224 | The text says that three times the listed number of terms was stored, 
+Three or two? | The text speaks of three sets. | It does not fit the description of the method. | clock
+= 145p0arv | But the count of walks uses two moduli.
+It should be two | Two clocks were used for the count. Perhaps the third set was for the sizes. | We cannot decide it. | clock
+= jn46um23 | In the formula for the mean distance from the ends the sum runs over i
+Two letters mixed up | A formula uses $i$ in one place and $j$ in another. | It is only a misprint. | walk
+= 18vu6l9p | Both should be the same letter.
+The correction | With one letter the formula makes sense. | The results are not affected. | walk
+= d5mr9ba | What is open.
+Open questions | The simplest questions are unanswered. | They follow now. | growth
+= 4qbjt81c | There is no formula for c_n , and no proof that \gamma=\frac{43}{32} .
+No formula and no proof | We have very precise numbers, but no reason. | It is typical for this subject. | growth
+= 4uuz0g2d | For the honeycomb pattern Hugo Duminil-Copin and Stanislav Smirnov pro
+A success on another grid | For streets that form hexagons the growth factor is known exactly: about 1.848. Smirnov received a Fields medal in 2010. | It shows that exact answers are possible. | growth
+= 1e9lnqc12 | For the square pattern no exact value is known.
+Not for squares | The number 2.638 has no known formula. | It may be that there is none. | growth
+= 18qfl9sd | What we checked.
+Our tests | We checked the statements of this page by computer. | You can repeat them. | boxes
+= 1p8c96in | All tests take a few seconds.
+Quick to repeat | No large computer is needed. | It makes the page trustworthy. | boxes
+= 76o5ag | block 10. Two bounds
+Two more estimates | One gives lower bounds for the growth factor, the other limits the number of states. | They complete the picture. | growth
+= 153942n3z | Let b_n be the number of self-avoiding walks with n steps whose starti
+Bridges | A bridge starts at its leftmost point and ends at a rightmost point. For example a straight line to the east. | Bridges can be put one after another. | walk
+= gzozvaz | Then b_mb_n\leq b_{m+n} , and b_n^{1/n}\leq\mu for every n .
+The claim | Bridges satisfy the opposite inequality to walks. So each of their roots is a lower bound for $\mu$. | Together with the upper bound we can enclose $\mu$. | growth
+= 1p01cwr1b | Attach the second bridge to the end point of the first one.
+Join two bridges | The second begins where the first ends. | We must check that they do not meet. | walk
+= iwhbx92a | All its other points lie strictly to the right of this point, and the 
+They do not meet | The first bridge is on the left of the joint, the second strictly on the right. | So there is no collision. | walk
+= v0r3h418 | So the result is self-avoiding, and it is again a bridge.
+It is a bridge again | It starts at the leftmost and ends at a rightmost point. | So we can go on in the same way. | walk
+= w1u5bzy | Different pairs give different bridges.
+Nothing is lost | Cut the long bridge after $m$ steps and you get the two parts back. | Different pairs give different results. | walk
+= 41y5oin | This proves the inequality.
+The inequality | There are at least as many long bridges as pairs. | The first claim is proved. | growth
+= sqvpx510 | Applying it k times gives b_n^k\leq b_{nk}\leq c_{nk} .
+Repeat it | $k$ bridges of $n$ steps give one of $nk$ steps, and a bridge is a self-avoiding walk. | It links bridges with walks. | growth
+= wgfnckt | Take the nk -th root and let k\to\infty .
+Take the root | The left side becomes $b_n^{1/n}$, and the right side tends to $\mu$. | The proposition is proved. | growth
+= evlxki15 | In a box of width w there are at most 4\,(w+3)^2\,3^{\,w+2} states.
+How many states? | For a box of width 10 the bound is about $4\cdot169\cdot3^{12}\approx3.6\cdot10^8$. | It shows that wide boxes are expensive. | sweep
+= gwe6f0q | The line cuts at most w+2 streets.
+Cut streets | One for each row, and one more at the crossing where the line bends. | Each has a label. | sweep
+= kois68s | Replace the labels 3 in a state by 0.
+First ignore the ends | We count the patterns with 0, 1 and 2. | Then we put the ends back. | sweep
+= nsb0in2d | The labels 1 and 2 then form a correct system of brackets, because the
+Brackets | Promised connections do not cross, so 1 and 2 are like opening and closing brackets. | Not every word is allowed. | insert
+= 1afrgcx17 | Such words are among the 3^{w+2} words in the letters 0, 1, 2.
+A simple upper bound | Three letters at $w+2$ places. | We ignore the bracket rule, so the bound is generous. | sweep
+= 17k0q6m2i | A walk has only two ends, so at most two labels 3 have to be put back,
+Put the ends back | At most two of them, each at one of at most $w+3$ places (or not at all). | It gives a small factor. | sweep
+= 10eh4ic22 | The factor 4 records whether the walk has already touched the bottom a
+Two more facts | Bottom touched or not, top touched or not: four combinations. | The proposition is proved. | sweep
+= 1t0p0dfs | Pruning reduces the base further.
+Pruning helps | The number of states that really occur is much smaller. | It makes 79 steps possible. | prune
+= 1aknqup2d | A state with many nested pairs needs many additional steps, by Lemma 4
+Why | Nested pairs are expensive in steps. | So complicated states are deleted early. | prune
+= 1iqw4lr1i | The measured growth is about 1.42^N for the time of the calculation.
+Measured, not proved | The author measured the running time for different $N$. | It is the source of the number 1.42. | prune
+= bcuzvs | No proof of this rate is known to us.
+An open question | One would like to have a proof of this rate. | It is a problem about algorithms. | prune
+= 1lypq3be | block Reference
+Where the original can be found | This page is our own explanation of the paper. | Read the original for the author’s own wording. | walk
+= g3l8gy3l | [1] Iwan Jensen, “A new transfer-matrix algorithm for exact enumeratio
+The paper itself | It was written by Iwan Jensen in 2013 and is a preprint on arXiv. | It is the source of the method explained here. | walk
