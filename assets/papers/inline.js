@@ -6,13 +6,16 @@ const slug=location.pathname.split('/').pop().replace('.html','');
 const words=s=>{const n=document.createElement('div');n.innerHTML=s||'';return n.textContent};
 // A menu can only show plain text, so $c_\lambda$ becomes cλ and $n^2$ becomes n² there.
 const UP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹','+':'⁺','−':'⁻','-':'⁻','(':'⁽',')':'⁾',a:'ᵃ',b:'ᵇ',d:'ᵈ',i:'ⁱ',j:'ʲ',k:'ᵏ',l:'ˡ',m:'ᵐ',n:'ⁿ',p:'ᵖ',r:'ʳ',s:'ˢ',t:'ᵗ',x:'ˣ'};
+const LOW={0:'₀',1:'₁',2:'₂',3:'₃',4:'₄',5:'₅',6:'₆',7:'₇',8:'₈',9:'₉','+':'₊','−':'₋','(':'₍',')':'₎',i:'ᵢ',j:'ⱼ',k:'ₖ',l:'ₗ',m:'ₘ',n:'ₙ',p:'ₚ',r:'ᵣ',s:'ₛ',t:'ₜ',x:'ₓ'};
 function flat(n){
  if(n.nodeType===3)return n.data;
  const k=[...n.childNodes].map(flat),up=s=>/^[′*∗]+$/.test(s)?s:[...s].every(c=>UP[c])?[...s].map(c=>UP[c]).join(''):'^'+s;
+ const down=s=>[...s].every(c=>LOW[c])?[...s].map(c=>LOW[c]).join(''):s;
  switch(n.localName){
   case 'annotation':return '';
+  case 'msub':return k[0]+down(k[1]);
   case 'msup':return k[0]+up(k[1]);
-  case 'msubsup':return k[0]+k[1]+up(k[2]);
+  case 'msubsup':return k[0]+down(k[1])+up(k[2]);
   case 'mfrac':return k[0]+'/'+k[1];
   case 'msqrt':return '√'+k.join('');
   default:return k.join('');
