@@ -103,7 +103,7 @@ body:not([data-view=home]) #main,.methods{padding-top:clamp(32px,4vw,56px)}
 .metric-label{color:var(--muted);font-size:12px;font-weight:500}
 .metric-value{font-size:16px;font-weight:600}
 .scope-conditional a,.scope-progress a{color:#884b12}
-.record-summary{font-size:17px;color:var(--ink2);line-height:1.65}
+.record-summary{max-width:70ch;font-size:17px;color:var(--ink2);line-height:1.65}
 .sources{font-size:14px;line-height:1.6;display:grid;gap:10px;color:var(--muted);min-width:0}
 .scope-note{padding:12px 16px;background:#f6f2e6;border-left:3px solid #ba8d3d;color:#5d481c}
 .related{display:flex;gap:8px 20px;flex-wrap:wrap}.sources summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px}
@@ -117,6 +117,10 @@ body:not([data-view=home]) #main,.methods{padding-top:clamp(32px,4vw,56px)}
 .formal{max-width:none}.stmt{background:#eff6f2;border-radius:0;line-height:1.75}.defs,.known{font-size:16px;line-height:1.65}
 .formal>*,.defs>*,.known>*,.src,.cite,.ref,.ref pre,.slot,.body{min-width:0;max-width:100%}
 .defs p,.known p,.caveat{overflow-x:auto;padding-bottom:3px}
+/* The boxes are wide, but a line of text in them is not (--text is in list.css). */
+.defs>*,.known>*,.caveat,.ref-text,.formal .stable figcaption{max-width:min(100%,var(--text,880px))}
+.stmt{padding-right:max(20px,100% - var(--text,880px))}
+.video :is(video,.film-script){margin-inline:auto}
 .katex-display{max-width:100%;font-size:1.02em}
 .slots{grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));gap:16px}
 .slot .art{height:80px;justify-content:flex-end;padding:0 18px}.art svg{height:40px;width:40px}

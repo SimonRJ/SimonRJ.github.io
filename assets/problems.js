@@ -25,8 +25,8 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2603.28510",
 "https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/"
 ],
-"page": "/problems/ss-01.html",
-"original": "/simons-six/signs/",
+"page": "../problems/ss-01.html",
+"original": "../simons-six/signs/",
 "history": {
 "posed_by": "Simon Watts",
 "posed_year": 2026,
@@ -123,11 +123,11 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-01-problem",
-"src": "/assets/long/ss-01-problem.js?v=241678a08aa4",
+"src": "../assets/long/ss-01-problem.js?v=241678a08aa4",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -168,8 +168,8 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/1801.07363",
 "https://arxiv.org/abs/2611.18940"
 ],
-"page": "/problems/ss-02.html",
-"original": "/simons-six/trees/",
+"page": "../problems/ss-02.html",
+"original": "../simons-six/trees/",
 "history": {
 "posed_by": "Simon Watts",
 "posed_year": 2026,
@@ -271,11 +271,11 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-02-problem",
-"src": "/assets/long/ss-02-problem.js?v=0acb56884e88",
+"src": "../assets/long/ss-02-problem.js?v=0acb56884e88",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -316,8 +316,8 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2612.27594",
 "https://arxiv.org/abs/2607.23926"
 ],
-"page": "/problems/ss-03.html",
-"original": "/simons-six/balanced-pairs/",
+"page": "../problems/ss-03.html",
+"original": "../simons-six/balanced-pairs/",
 "history": {
 "posed_by": "Simon Watts",
 "posed_year": 2026,
@@ -424,11 +424,11 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-03-problem",
-"src": "/assets/long/ss-03-problem.js?v=3b1dc3d90ccf",
+"src": "../assets/long/ss-03-problem.js?v=3b1dc3d90ccf",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -472,8 +472,8 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2510.00409",
 "https://arxiv.org/abs/2308.07701"
 ],
-"page": "/problems/ss-04.html",
-"original": "/simons-six/hat/",
+"page": "../problems/ss-04.html",
+"original": "../simons-six/hat/",
 "history": {
 "posed_by": "Simon Watts",
 "posed_year": 2026,
@@ -592,11 +592,11 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-04-problem",
-"src": "/assets/long/ss-04-problem.js?v=be33d54f87bb",
+"src": "../assets/long/ss-04-problem.js?v=be33d54f87bb",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -639,8 +639,8 @@ window.PROBLEMS = [
 "https://hexagonmath.org/pdf/2612.04133v1",
 "https://arxiv.org/abs/math/0504589"
 ],
-"page": "/problems/ss-05.html",
-"original": "/simons-six/latin-squares/",
+"page": "../problems/ss-05.html",
+"original": "../simons-six/latin-squares/",
 "history": {
 "posed_by": "Simon Watts",
 "posed_year": 2026,
@@ -755,11 +755,11 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-05-problem",
-"src": "/assets/long/ss-05-problem.js?v=2f6d41eea438",
+"src": "../assets/long/ss-05-problem.js?v=2f6d41eea438",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -800,8 +800,8 @@ window.PROBLEMS = [
 "https://pieceofdiy.com/queens/7-solution-structure/",
 "https://arxiv.org/abs/1509.04552"
 ],
-"page": "/problems/ss-06.html",
-"original": "/simons-six/queens/",
+"page": "../problems/ss-06.html",
+"original": "../simons-six/queens/",
 "history": {
 "posed_by": "Simon Watts",
 "posed_year": 2026,
@@ -906,11 +906,11 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-06-problem",
-"src": "/assets/long/ss-06-problem.js?v=1633ed1c355f",
+"src": "../assets/long/ss-06-problem.js?v=1633ed1c355f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -952,7 +952,7 @@ window.PROBLEMS = [
 "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "https://arxiv.org/abs/2209.12239"
 ],
-"page": "/problems/opac-001.html",
+"page": "../problems/opac-001.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "history": {
 "posed_by": "Dennis Stanton",
@@ -1028,11 +1028,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-001-problem.jpg",
 "long": {
 "id": "opac-001-problem",
-"src": "/assets/long/opac-001-problem.js?v=6a84a252b7cc",
+"src": "../assets/long/opac-001-problem.js?v=6a84a252b7cc",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -1041,11 +1041,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-001-solution.jpg",
 "long": {
 "id": "opac-001-solution",
-"src": "/assets/long/opac-001-solution.js?v=4f2ad3943e26",
+"src": "../assets/long/opac-001-solution.js?v=4f2ad3943e26",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -1158,7 +1158,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/2209.12239"
 ],
-"page": "/problems/opac-002.html",
+"page": "../problems/opac-002.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "history": {
 "posed_by": "Dennis Stanton",
@@ -1215,11 +1215,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-002-problem.jpg",
 "long": {
 "id": "opac-002-problem",
-"src": "/assets/long/opac-002-problem.js?v=7c26a9ad4ef7",
+"src": "../assets/long/opac-002-problem.js?v=7c26a9ad4ef7",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -1228,11 +1228,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-002-solution.jpg",
 "long": {
 "id": "opac-002-solution",
-"src": "/assets/long/opac-002-solution.js?v=cb1353849b19",
+"src": "../assets/long/opac-002-solution.js?v=cb1353849b19",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -1279,7 +1279,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2108.12979",
 "https://doi.org/10.1007/s40687-022-00333-3"
 ],
-"page": "/problems/opac-003.html",
+"page": "../problems/opac-003.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "history": {
 "posed_by": "Dennis Stanton",
@@ -1339,11 +1339,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-003-problem.jpg",
 "long": {
 "id": "opac-003-problem",
-"src": "/assets/long/opac-003-problem.js?v=ab12a4d2e77f",
+"src": "../assets/long/opac-003-problem.js?v=ab12a4d2e77f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -1352,11 +1352,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-003-solution.jpg",
 "long": {
 "id": "opac-003-solution",
-"src": "/assets/long/opac-003-solution.js?v=65e709fb8998",
+"src": "../assets/long/opac-003-solution.js?v=65e709fb8998",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -1403,7 +1403,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2108.12979",
 "https://doi.org/10.1007/s40687-022-00333-3"
 ],
-"page": "/problems/opac-004.html",
+"page": "../problems/opac-004.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "history": {
 "posed_by": "Dennis Stanton",
@@ -1463,11 +1463,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-004-problem.jpg",
 "long": {
 "id": "opac-004-problem",
-"src": "/assets/long/opac-004-problem.js?v=406780ebeb19",
+"src": "../assets/long/opac-004-problem.js?v=406780ebeb19",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -1476,11 +1476,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-004-solution.jpg",
 "long": {
 "id": "opac-004-solution",
-"src": "/assets/long/opac-004-solution.js?v=e25e9fc188e0",
+"src": "../assets/long/opac-004-solution.js?v=e25e9fc188e0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -1527,7 +1527,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2610.28186",
 "https://github.com/SimonRJ/lean-proofs/tree/main/opac-005"
 ],
-"page": "/problems/opac-005.html",
+"page": "../problems/opac-005.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "history": {
 "posed_by": "Dennis Stanton",
@@ -1598,11 +1598,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-005-problem.jpg",
 "long": {
 "id": "opac-005-problem",
-"src": "/assets/long/opac-005-problem.js?v=0339124ffbb5",
+"src": "../assets/long/opac-005-problem.js?v=0339124ffbb5",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -1611,11 +1611,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-005-solution.jpg",
 "long": {
 "id": "opac-005-solution",
-"src": "/assets/long/opac-005-solution.js?v=211aee3b06d0",
+"src": "../assets/long/opac-005-solution.js?v=211aee3b06d0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -1663,7 +1663,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2006.12324",
 "https://github.com/SimonRJ/lean-proofs/tree/main/opac-006"
 ],
-"page": "/problems/opac-006.html",
+"page": "../problems/opac-006.html",
 "original": "https://realopacblog.wordpress.com/2019/09/08/sorting-via-chip-firing/",
 "history": {
 "posed_by": "Hopkins, McConville and Propp",
@@ -1736,11 +1736,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-006-problem.jpg",
 "long": {
 "id": "opac-006-problem",
-"src": "/assets/long/opac-006-problem.js?v=4c47a403b374",
+"src": "../assets/long/opac-006-problem.js?v=4c47a403b374",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -1749,11 +1749,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-006-solution.jpg",
 "long": {
 "id": "opac-006-solution",
-"src": "/assets/long/opac-006-solution.js?v=c70360bad8c4",
+"src": "../assets/long/opac-006-solution.js?v=c70360bad8c4",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -1801,7 +1801,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2006.12324",
 "https://github.com/SimonRJ/lean-proofs/tree/main/opac-007"
 ],
-"page": "/problems/opac-007.html",
+"page": "../problems/opac-007.html",
 "original": "https://realopacblog.wordpress.com/2019/09/08/sorting-via-chip-firing/",
 "history": {
 "posed_by": "Hopkins, McConville and Propp",
@@ -1874,11 +1874,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-007-problem.jpg",
 "long": {
 "id": "opac-007-problem",
-"src": "/assets/long/opac-007-problem.js?v=8fc90897b8bc",
+"src": "../assets/long/opac-007-problem.js?v=8fc90897b8bc",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -1887,11 +1887,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-007-solution.jpg",
 "long": {
 "id": "opac-007-solution",
-"src": "/assets/long/opac-007-solution.js?v=4e7bff5a6f50",
+"src": "../assets/long/opac-007-solution.js?v=4e7bff5a6f50",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -1937,7 +1937,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/2610.28780"
 ],
-"page": "/problems/opac-008.html",
+"page": "../problems/opac-008.html",
 "original": "https://realopacblog.wordpress.com/2019/09/15/on-the-cohomology-of-the-grassmannian/",
 "history": {
 "posed_by": "Reiner and Tudose",
@@ -1993,11 +1993,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-008-problem.jpg",
 "long": {
 "id": "opac-008-problem",
-"src": "/assets/long/opac-008-problem.js?v=475b22a7e9ce",
+"src": "../assets/long/opac-008-problem.js?v=475b22a7e9ce",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -2006,11 +2006,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-008-solution.jpg",
 "long": {
 "id": "opac-008-solution",
-"src": "/assets/long/opac-008-solution.js?v=bc8a93de9980",
+"src": "../assets/long/opac-008-solution.js?v=bc8a93de9980",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -2061,7 +2061,7 @@ window.PROBLEMS = [
 "https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/opac/opac-009/check-opac-009.py",
 "https://github.com/SimonRJ/lean-proofs/tree/main/opac-009"
 ],
-"page": "/problems/opac-009.html",
+"page": "../problems/opac-009.html",
 "original": "https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/",
 "history": {
 "posed_by": "Dennis White",
@@ -2135,11 +2135,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-009-problem.jpg",
 "long": {
 "id": "opac-009-problem",
-"src": "/assets/long/opac-009-problem.js?v=7afb6fb6a3e0",
+"src": "../assets/long/opac-009-problem.js?v=7afb6fb6a3e0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -2148,11 +2148,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-009-solution.jpg",
 "long": {
 "id": "opac-009-solution",
-"src": "/assets/long/opac-009-solution.js?v=d9128914db69",
+"src": "../assets/long/opac-009-solution.js?v=d9128914db69",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -2200,7 +2200,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/0903.2831v2",
 "https://github.com/pseudoeffective/opac009/blob/025e6b2cf33ea457083ef755143e17dda5eef5d1/solution/opac009-solution.pdf"
 ],
-"page": "/problems/opac-010.html",
+"page": "../problems/opac-010.html",
 "original": "https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/",
 "history": {
 "posed_by": "Dennis White",
@@ -2229,11 +2229,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-010-problem.jpg",
 "long": {
 "id": "opac-010-problem",
-"src": "/assets/long/opac-010-problem.js?v=fc8eb4da03fc",
+"src": "../assets/long/opac-010-problem.js?v=fc8eb4da03fc",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -2273,7 +2273,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/1707.08192",
 "https://hexagonmath.org/2609.00140v1"
 ],
-"page": "/problems/opac-011.html",
+"page": "../problems/opac-011.html",
 "original": "https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/",
 "history": {
 "posed_by": "Lewis and Morales",
@@ -2317,11 +2317,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-011-problem.jpg",
 "long": {
 "id": "opac-011-problem",
-"src": "/assets/long/opac-011-problem.js?v=3783663eab90",
+"src": "../assets/long/opac-011-problem.js?v=3783663eab90",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -2365,7 +2365,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/1707.08192",
 "https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/"
 ],
-"page": "/problems/opac-012.html",
+"page": "../problems/opac-012.html",
 "original": "https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/",
 "history": {
 "posed_by": "Lewis and Morales",
@@ -2438,11 +2438,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-012-problem.jpg",
 "long": {
 "id": "opac-012-problem",
-"src": "/assets/long/opac-012-problem.js?v=76f71c2dca97",
+"src": "../assets/long/opac-012-problem.js?v=76f71c2dca97",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -2451,11 +2451,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-012-solution.jpg",
 "long": {
 "id": "opac-012-solution",
-"src": "/assets/long/opac-012-solution.js?v=fc4ae2822900",
+"src": "../assets/long/opac-012-solution.js?v=fc4ae2822900",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -2502,7 +2502,7 @@ window.PROBLEMS = [
 "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "https://arxiv.org/abs/1710.06664"
 ],
-"page": "/problems/opac-013.html",
+"page": "../problems/opac-013.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
 "posed_by": "Adin and Roichman",
@@ -2531,11 +2531,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-013-problem.jpg",
 "long": {
 "id": "opac-013-problem",
-"src": "/assets/long/opac-013-problem.js?v=37f0011299f0",
+"src": "../assets/long/opac-013-problem.js?v=37f0011299f0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -2573,7 +2573,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/1710.06664"
 ],
-"page": "/problems/opac-014.html",
+"page": "../problems/opac-014.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
 "posed_by": "Adin, Reiner and Roichman",
@@ -2636,7 +2636,7 @@ window.PROBLEMS = [
 "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "https://arxiv.org/abs/1909.04460"
 ],
-"page": "/problems/opac-015.html",
+"page": "../problems/opac-015.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
 "posed_by": "Adin and Roichman",
@@ -2698,7 +2698,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/pdf/1909.04460#page=39"
 ],
-"page": "/problems/opac-016.html",
+"page": "../problems/opac-016.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
 "posed_by": "Hegedüs and Roichman",
@@ -2772,7 +2772,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/1909.04460",
 "https://arxiv.org/abs/2210.14839"
 ],
-"page": "/problems/opac-017.html",
+"page": "../problems/opac-017.html",
 "original": "https://realopacblog.wordpress.com/2019/10/06/descents-and-cyclic-descents/",
 "history": {
 "posed_by": "Adin and Roichman",
@@ -2852,11 +2852,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-017-problem.jpg",
 "long": {
 "id": "opac-017-problem",
-"src": "/assets/long/opac-017-problem.js?v=988243dee02b",
+"src": "../assets/long/opac-017-problem.js?v=988243dee02b",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -2865,11 +2865,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-017-partial.jpg",
 "long": {
 "id": "opac-017-partial",
-"src": "/assets/long/opac-017-partial.js?v=01ed3574ee85",
+"src": "../assets/long/opac-017-partial.js?v=01ed3574ee85",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -2942,7 +2942,7 @@ window.PROBLEMS = [
 "https://doi.org/10.2139/ssrn.7413938",
 "https://doi.org/10.5281/zenodo.22313850"
 ],
-"page": "/problems/opac-018.html",
+"page": "../problems/opac-018.html",
 "original": "https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/",
 "history": {
 "posed_by": "Hopkins and Postnikov",
@@ -3015,11 +3015,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-018-problem.jpg",
 "long": {
 "id": "opac-018-problem",
-"src": "/assets/long/opac-018-problem.js?v=08debb578858",
+"src": "../assets/long/opac-018-problem.js?v=08debb578858",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -3028,11 +3028,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-018-solution.jpg",
 "long": {
 "id": "opac-018-solution",
-"src": "/assets/long/opac-018-solution.js?v=46f16fb996f3",
+"src": "../assets/long/opac-018-solution.js?v=46f16fb996f3",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -3079,7 +3079,7 @@ window.PROBLEMS = [
 "https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/",
 "https://doi.org/10.5802/alco.79"
 ],
-"page": "/problems/opac-019.html",
+"page": "../problems/opac-019.html",
 "original": "https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/",
 "history": {
 "posed_by": "Sam Hopkins",
@@ -3152,7 +3152,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2403.03443",
 "https://arxiv.org/abs/2506.11837"
 ],
-"page": "/problems/opac-020.html",
+"page": "../problems/opac-020.html",
 "original": "https://realopacblog.wordpress.com/2019/11/17/the-restriction-problem/",
 "history": {
 "posed_by": "Mike Zabrocki",
@@ -3232,11 +3232,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-020-problem.jpg",
 "long": {
 "id": "opac-020-problem",
-"src": "/assets/long/opac-020-problem.js?v=8bb5982470ba",
+"src": "../assets/long/opac-020-problem.js?v=8bb5982470ba",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -3245,11 +3245,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-020-partial.jpg",
 "long": {
 "id": "opac-020-partial",
-"src": "/assets/long/opac-020-partial.js?v=adbbdcb593d2",
+"src": "../assets/long/opac-020-partial.js?v=adbbdcb593d2",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -3319,7 +3319,7 @@ window.PROBLEMS = [
 "https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
 "https://github.com/SimonRJ/lean-proofs/tree/main/opac-021"
 ],
-"page": "/problems/opac-021.html",
+"page": "../problems/opac-021.html",
 "original": "https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
 "history": {
 "posed_by": "Joel Brewster Lewis",
@@ -3391,11 +3391,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-021-problem.jpg",
 "long": {
 "id": "opac-021-problem",
-"src": "/assets/long/opac-021-problem.js?v=db58ff20b371",
+"src": "../assets/long/opac-021-problem.js?v=db58ff20b371",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -3404,11 +3404,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-021-solution.jpg",
 "long": {
 "id": "opac-021-solution",
-"src": "/assets/long/opac-021-solution.js?v=7a02d4588007",
+"src": "../assets/long/opac-021-solution.js?v=7a02d4588007",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -3456,7 +3456,7 @@ window.PROBLEMS = [
 "https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
 "https://github.com/SimonRJ/lean-proofs/tree/main/opac-022"
 ],
-"page": "/problems/opac-022.html",
+"page": "../problems/opac-022.html",
 "original": "https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
 "history": {
 "posed_by": "Joel Brewster Lewis",
@@ -3530,11 +3530,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-022-problem.jpg",
 "long": {
 "id": "opac-022-problem",
-"src": "/assets/long/opac-022-problem.js?v=4076c066aaea",
+"src": "../assets/long/opac-022-problem.js?v=4076c066aaea",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -3543,11 +3543,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-022-solution.jpg",
 "long": {
 "id": "opac-022-solution",
-"src": "/assets/long/opac-022-solution.js?v=a0701050a2c4",
+"src": "../assets/long/opac-022-solution.js?v=a0701050a2c4",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -3594,7 +3594,7 @@ window.PROBLEMS = [
 "https://realopacblog.wordpress.com/2019/12/01/descent-sets-for-tensor-powers/",
 "https://doi.org/10.1007/s10801-013-0483-4"
 ],
-"page": "/problems/opac-023.html",
+"page": "../problems/opac-023.html",
 "original": "https://realopacblog.wordpress.com/2019/12/01/descent-sets-for-tensor-powers/",
 "history": {
 "posed_by": "Bruce Westbury",
@@ -3668,7 +3668,7 @@ window.PROBLEMS = [
 "https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
 "https://realopacblog.wordpress.com/2019/12/15/from-schensted-to-polya/"
 ],
-"page": "/problems/opac-024.html",
+"page": "../problems/opac-024.html",
 "original": "https://realopacblog.wordpress.com/2019/12/15/from-schensted-to-polya/",
 "history": {
 "posed_by": "Reiner and White",
@@ -3741,7 +3741,7 @@ window.PROBLEMS = [
 "https://www-users.cse.umn.edu/~reiner/Papers/UnfinishedPolya.pdf",
 "https://realopacblog.wordpress.com/2019/12/15/from-schensted-to-polya/"
 ],
-"page": "/problems/opac-025.html",
+"page": "../problems/opac-025.html",
 "original": "https://realopacblog.wordpress.com/2019/12/15/from-schensted-to-polya/",
 "history": {
 "posed_by": "Reiner and White",
@@ -3814,7 +3814,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2309.13870",
 "https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/"
 ],
-"page": "/problems/opac-026.html",
+"page": "../problems/opac-026.html",
 "original": "https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/",
 "history": {
 "posed_by": "Richard Stanley",
@@ -3887,7 +3887,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/1912.05203",
 "https://arxiv.org/abs/2403.02490"
 ],
-"page": "/problems/opac-027.html",
+"page": "../problems/opac-027.html",
 "original": "https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/",
 "history": {
 "posed_by": "Alexandersson and Féray",
@@ -3950,7 +3950,7 @@ window.PROBLEMS = [
 "https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/",
 "https://arxiv.org/abs/1912.05203"
 ],
-"page": "/problems/opac-028.html",
+"page": "../problems/opac-028.html",
 "original": "https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/",
 "history": {
 "posed_by": "Alexandersson and Féray",
@@ -4023,7 +4023,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2612.06069",
 "https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/"
 ],
-"page": "/problems/opac-029.html",
+"page": "../problems/opac-029.html",
 "original": "https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/",
 "history": {
 "posed_by": "Maria Gillespie",
@@ -4097,7 +4097,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2612.15646",
 "https://arxiv.org/abs/2612.15693"
 ],
-"page": "/problems/opac-030.html",
+"page": "../problems/opac-030.html",
 "original": "https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/",
 "history": {
 "posed_by": "Maria Gillespie",
@@ -4164,11 +4164,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-030-problem.jpg",
 "long": {
 "id": "opac-030-problem",
-"src": "/assets/long/opac-030-problem.js?v=6b9a69b1172a",
+"src": "../assets/long/opac-030-problem.js?v=6b9a69b1172a",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -4177,11 +4177,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-030-solution.jpg",
 "long": {
 "id": "opac-030-solution",
-"src": "/assets/long/opac-030-solution.js?v=c8ddfae7eaff",
+"src": "../assets/long/opac-030-solution.js?v=c8ddfae7eaff",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -4237,7 +4237,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2505.24027",
 "https://arxiv.org/abs/2610.38875"
 ],
-"page": "/problems/opac-031.html",
+"page": "../problems/opac-031.html",
 "original": "https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/",
 "history": {
 "posed_by": "Mike Zabrocki",
@@ -4322,11 +4322,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-031-problem.jpg",
 "long": {
 "id": "opac-031-problem",
-"src": "/assets/long/opac-031-problem.js?v=76a4a385ed02",
+"src": "../assets/long/opac-031-problem.js?v=76a4a385ed02",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -4335,11 +4335,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-031-partial.jpg",
 "long": {
 "id": "opac-031-partial",
-"src": "/assets/long/opac-031-partial.js?v=8deae6ca88f4",
+"src": "../assets/long/opac-031-partial.js?v=8deae6ca88f4",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -4412,7 +4412,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/1803.09966",
 "https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/"
 ],
-"page": "/problems/opac-032.html",
+"page": "../problems/opac-032.html",
 "original": "https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/",
 "history": {
 "posed_by": "Gleb Nenashev",
@@ -4486,7 +4486,7 @@ window.PROBLEMS = [
 "https://doi.org/10.5802/alco.352",
 "https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/"
 ],
-"page": "/problems/opac-033.html",
+"page": "../problems/opac-033.html",
 "original": "https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/",
 "history": {
 "posed_by": "Bucher and Machacek",
@@ -4562,11 +4562,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-033-problem.jpg",
 "long": {
 "id": "opac-033-problem",
-"src": "/assets/long/opac-033-problem.js?v=9e5d6bc9b591",
+"src": "../assets/long/opac-033-problem.js?v=9e5d6bc9b591",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -4575,11 +4575,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-033-partial.jpg",
 "long": {
 "id": "opac-033-partial",
-"src": "/assets/long/opac-033-partial.js?v=dbc35982b69a",
+"src": "../assets/long/opac-033-partial.js?v=dbc35982b69a",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -4649,7 +4649,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2305.17194",
 "https://github.com/SimonRJ/lean-proofs/tree/main/opac-034"
 ],
-"page": "/problems/opac-034.html",
+"page": "../problems/opac-034.html",
 "original": "https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/",
 "history": {
 "posed_by": "Bucher and Machacek",
@@ -4725,11 +4725,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-034-problem.jpg",
 "long": {
 "id": "opac-034-problem",
-"src": "/assets/long/opac-034-problem.js?v=88836ed78bd9",
+"src": "../assets/long/opac-034-problem.js?v=88836ed78bd9",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -4738,11 +4738,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-034-solution.jpg",
 "long": {
 "id": "opac-034-solution",
-"src": "/assets/long/opac-034-solution.js?v=94bf137f1e2c",
+"src": "../assets/long/opac-034-solution.js?v=94bf137f1e2c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -4790,7 +4790,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2305.17194",
 "https://github.com/SimonRJ/lean-proofs/tree/main/opac-035"
 ],
-"page": "/problems/opac-035.html",
+"page": "../problems/opac-035.html",
 "original": "https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/",
 "history": {
 "posed_by": "Bucher and Machacek",
@@ -4864,11 +4864,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-035-problem.jpg",
 "long": {
 "id": "opac-035-problem",
-"src": "/assets/long/opac-035-problem.js?v=0a0b4ad2c53c",
+"src": "../assets/long/opac-035-problem.js?v=0a0b4ad2c53c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -4877,11 +4877,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-035-solution.jpg",
 "long": {
 "id": "opac-035-solution",
-"src": "/assets/long/opac-035-solution.js?v=85eceb19e2e0",
+"src": "../assets/long/opac-035-solution.js?v=85eceb19e2e0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -4928,7 +4928,7 @@ window.PROBLEMS = [
 "https://realopacblog.wordpress.com/2022/08/02/the-dedekind-macneille-completion-of-type-b-bruhat-order/",
 "https://www.ipam.ucla.edu/abstract/?pcode=GSIWS2&tid=19598"
 ],
-"page": "/problems/opac-036.html",
+"page": "../problems/opac-036.html",
 "original": "https://realopacblog.wordpress.com/2022/08/02/the-dedekind-macneille-completion-of-type-b-bruhat-order/",
 "history": {
 "posed_by": "Sam Hopkins",
@@ -5031,7 +5031,7 @@ window.PROBLEMS = [
 "https://oeis.org/A378072",
 "https://realopacblog.wordpress.com/2022/08/02/the-dedekind-macneille-completion-of-type-b-bruhat-order/"
 ],
-"page": "/problems/opac-037.html",
+"page": "../problems/opac-037.html",
 "original": "https://realopacblog.wordpress.com/2022/08/02/the-dedekind-macneille-completion-of-type-b-bruhat-order/",
 "history": {
 "posed_by": "Sam Hopkins",
@@ -5096,7 +5096,7 @@ window.PROBLEMS = [
 "https://github.com/SimonRJ/lean-proofs/tree/main/opac-038",
 "https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries"
 ],
-"page": "/problems/opac-038.html",
+"page": "../problems/opac-038.html",
 "original": "https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/",
 "history": {
 "posed_by": "Sam Hopkins",
@@ -5179,11 +5179,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-038-problem.jpg",
 "long": {
 "id": "opac-038-problem",
-"src": "/assets/long/opac-038-problem.js?v=d3b89dced203",
+"src": "../assets/long/opac-038-problem.js?v=d3b89dced203",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -5192,11 +5192,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-038-solution.jpg",
 "long": {
 "id": "opac-038-solution",
-"src": "/assets/long/opac-038-solution.js?v=33c25fd9eba3",
+"src": "../assets/long/opac-038-solution.js?v=33c25fd9eba3",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -5243,7 +5243,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2101.07245",
 "https://arxiv.org/abs/1812.10454"
 ],
-"page": "/problems/stanley-01.html",
+"page": "../problems/stanley-01.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=3",
 "history": {
 "posed_by": "Peter McMullen",
@@ -5310,11 +5310,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-01-problem.jpg",
 "long": {
 "id": "stanley-01-problem",
-"src": "/assets/long/stanley-01-problem.js?v=d20c20a809dc",
+"src": "../assets/long/stanley-01-problem.js?v=d20c20a809dc",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -5323,11 +5323,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-01-solution.jpg",
 "long": {
 "id": "stanley-01-solution",
-"src": "/assets/long/stanley-01-solution.js?v=66c143070113",
+"src": "../assets/long/stanley-01-solution.js?v=66c143070113",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -5374,7 +5374,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/math/0112087",
 "https://math.mit.edu/~rstan/papers/problems_update.html"
 ],
-"page": "/problems/stanley-02.html",
+"page": "../problems/stanley-02.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=4",
 "history": {
 "posed_by": "Richard Stanley",
@@ -5435,11 +5435,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-02-problem.jpg",
 "long": {
 "id": "stanley-02-problem",
-"src": "/assets/long/stanley-02-problem.js?v=94fa512c6174",
+"src": "../assets/long/stanley-02-problem.js?v=94fa512c6174",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -5448,11 +5448,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-02-solution.jpg",
 "long": {
 "id": "stanley-02-solution",
-"src": "/assets/long/stanley-02-solution.js?v=a00a941ba3d6",
+"src": "../assets/long/stanley-02-solution.js?v=a00a941ba3d6",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -5499,7 +5499,7 @@ window.PROBLEMS = [
 "https://doi.org/10.37236/13956",
 "https://mathworld.wolfram.com/Kalais3dConjecture.html"
 ],
-"page": "/problems/stanley-03.html",
+"page": "../problems/stanley-03.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=5",
 "history": {
 "posed_by": "Gil Kalai",
@@ -5537,11 +5537,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-03-problem.jpg",
 "long": {
 "id": "stanley-03-problem",
-"src": "/assets/long/stanley-03-problem.js?v=afdf4228f8df",
+"src": "../assets/long/stanley-03-problem.js?v=afdf4228f8df",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -5580,7 +5580,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2612.19833",
 "https://math.mit.edu/~rstan/papers/problems.pdf#page=3"
 ],
-"page": "/problems/stanley-04.html",
+"page": "../problems/stanley-04.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=5",
 "history": {
 "posed_by": "Charney and Davis",
@@ -5650,11 +5650,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-04-problem.jpg",
 "long": {
 "id": "stanley-04-problem",
-"src": "/assets/long/stanley-04-problem.js?v=2d926099cd4a",
+"src": "../assets/long/stanley-04-problem.js?v=2d926099cd4a",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -5663,11 +5663,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-04-partial.jpg",
 "long": {
 "id": "stanley-04-partial",
-"src": "/assets/long/stanley-04-partial.js?v=2b9401d09913",
+"src": "../assets/long/stanley-04-partial.js?v=2b9401d09913",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -5739,7 +5739,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/1811.08518"
 ],
-"page": "/problems/stanley-05.html",
+"page": "../problems/stanley-05.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=6",
 "history": {
 "posed_by": "Richard Stanley",
@@ -5813,11 +5813,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-05-problem.jpg",
 "long": {
 "id": "stanley-05-problem",
-"src": "/assets/long/stanley-05-problem.js?v=e0c7a2c5b738",
+"src": "../assets/long/stanley-05-problem.js?v=e0c7a2c5b738",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -5826,11 +5826,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-05-solution.jpg",
 "long": {
 "id": "stanley-05-solution",
-"src": "/assets/long/stanley-05-solution.js?v=37ec8143233f",
+"src": "../assets/long/stanley-05-solution.js?v=37ec8143233f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -5877,7 +5877,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/1504.04279",
 "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-06"
 ],
-"page": "/problems/stanley-06.html",
+"page": "../problems/stanley-06.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=7",
 "history": {
 "posed_by": "Richard Stanley",
@@ -5953,11 +5953,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-06-problem.jpg",
 "long": {
 "id": "stanley-06-problem",
-"src": "/assets/long/stanley-06-problem.js?v=5ae14830c419",
+"src": "../assets/long/stanley-06-problem.js?v=5ae14830c419",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -5966,11 +5966,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-06-solution.jpg",
 "long": {
 "id": "stanley-06-solution",
-"src": "/assets/long/stanley-06-solution.js?v=6a72e099c3d9",
+"src": "../assets/long/stanley-06-solution.js?v=6a72e099c3d9",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -6016,7 +6016,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/math/0410513"
 ],
-"page": "/problems/stanley-07.html",
+"page": "../problems/stanley-07.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=9",
 "history": {
 "posed_by": "Richard Stanley",
@@ -6078,11 +6078,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-07-problem.jpg",
 "long": {
 "id": "stanley-07-problem",
-"src": "/assets/long/stanley-07-problem.js?v=289ac58e59f0",
+"src": "../assets/long/stanley-07-problem.js?v=289ac58e59f0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -6091,11 +6091,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-07-solution.jpg",
 "long": {
 "id": "stanley-07-solution",
-"src": "/assets/long/stanley-07-solution.js?v=6dbd4d2e81e8",
+"src": "../assets/long/stanley-07-solution.js?v=6dbd4d2e81e8",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -6141,7 +6141,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/1105.3148"
 ],
-"page": "/problems/stanley-08.html",
+"page": "../problems/stanley-08.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=10",
 "history": {
 "posed_by": "Ron Adin",
@@ -6181,11 +6181,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-08-problem.jpg",
 "long": {
 "id": "stanley-08-problem",
-"src": "/assets/long/stanley-08-problem.js?v=2e2b4a4a0c71",
+"src": "../assets/long/stanley-08-problem.js?v=2e2b4a4a0c71",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -6224,7 +6224,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2511.02312",
 "https://arxiv.org/abs/1509.03944"
 ],
-"page": "/problems/stanley-09.html",
+"page": "../problems/stanley-09.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=12",
 "history": {
 "posed_by": "H. O. Foulkes",
@@ -6268,11 +6268,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-09-problem.jpg",
 "long": {
 "id": "stanley-09-problem",
-"src": "/assets/long/stanley-09-problem.js?v=a24e2213d34e",
+"src": "../assets/long/stanley-09-problem.js?v=a24e2213d34e",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -6315,7 +6315,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2507.14026",
 "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
 ],
-"page": "/problems/stanley-10.html",
+"page": "../problems/stanley-10.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14",
 "history": {
 "posed_by": "Francis Murnaghan",
@@ -6381,11 +6381,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-10-problem.jpg",
 "long": {
 "id": "stanley-10-problem",
-"src": "/assets/long/stanley-10-problem.js?v=23ce638b47b4",
+"src": "../assets/long/stanley-10-problem.js?v=23ce638b47b4",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -6424,7 +6424,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2612.22673",
 "https://arxiv.org/abs/2612.18835"
 ],
-"page": "/problems/stanley-11.html",
+"page": "../problems/stanley-11.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14",
 "history": {
 "posed_by": "Richard Stanley",
@@ -6502,11 +6502,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-11-problem.jpg",
 "long": {
 "id": "stanley-11-problem",
-"src": "/assets/long/stanley-11-problem.js?v=e1adc30b0f3f",
+"src": "../assets/long/stanley-11-problem.js?v=e1adc30b0f3f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -6515,11 +6515,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-11-solution.jpg",
 "long": {
 "id": "stanley-11-solution",
-"src": "/assets/long/stanley-11-solution.js?v=0a5799ee7891",
+"src": "../assets/long/stanley-11-solution.js?v=0a5799ee7891",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -6573,7 +6573,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/1603.05898",
 "https://arxiv.org/pdf/2611.33966#page=7"
 ],
-"page": "/problems/stanley-12.html",
+"page": "../problems/stanley-12.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=15",
 "history": {
 "posed_by": "Richard Stanley",
@@ -6602,11 +6602,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-12-problem.jpg",
 "long": {
 "id": "stanley-12-problem",
-"src": "/assets/long/stanley-12-problem.js?v=bb6a2f73285c",
+"src": "../assets/long/stanley-12-problem.js?v=bb6a2f73285c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -6644,7 +6644,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/math/0010246"
 ],
-"page": "/problems/stanley-13.html",
+"page": "../problems/stanley-13.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=16",
 "history": {
 "posed_by": "Ian Macdonald",
@@ -6707,11 +6707,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-13-problem.jpg",
 "long": {
 "id": "stanley-13-problem",
-"src": "/assets/long/stanley-13-problem.js?v=a558033fd299",
+"src": "../assets/long/stanley-13-problem.js?v=a558033fd299",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -6720,11 +6720,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-13-solution.jpg",
 "long": {
 "id": "stanley-13-solution",
-"src": "/assets/long/stanley-13-solution.js?v=43ce8e1b97e8",
+"src": "../assets/long/stanley-13-solution.js?v=43ce8e1b97e8",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -6771,7 +6771,7 @@ window.PROBLEMS = [
 "https://arxiv.org/pdf/math/0409538#page=24",
 "https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf"
 ],
-"page": "/problems/stanley-14.html",
+"page": "../problems/stanley-14.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=18",
 "history": {
 "posed_by": "Lascoux, Leclerc and Thibon",
@@ -6838,11 +6838,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-14-problem.jpg",
 "long": {
 "id": "stanley-14-problem",
-"src": "/assets/long/stanley-14-problem.js?v=56dd1cda1627",
+"src": "../assets/long/stanley-14-problem.js?v=56dd1cda1627",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -6851,11 +6851,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-14-solution.jpg",
 "long": {
 "id": "stanley-14-solution",
-"src": "/assets/long/stanley-14-solution.js?v=edcf268d7433",
+"src": "../assets/long/stanley-14-solution.js?v=edcf268d7433",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -6901,7 +6901,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/1212.0791"
 ],
-"page": "/problems/stanley-15.html",
+"page": "../problems/stanley-15.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=18",
 "history": {
 "posed_by": "Kazhdan and Lusztig",
@@ -6963,11 +6963,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-15-problem.jpg",
 "long": {
 "id": "stanley-15-problem",
-"src": "/assets/long/stanley-15-problem.js?v=7ddd92136d42",
+"src": "../assets/long/stanley-15-problem.js?v=7ddd92136d42",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -6976,11 +6976,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-15-solution.jpg",
 "long": {
 "id": "stanley-15-solution",
-"src": "/assets/long/stanley-15-solution.js?v=4f33d5fa01db",
+"src": "../assets/long/stanley-15-solution.js?v=4f33d5fa01db",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -7026,7 +7026,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/1811.08184"
 ],
-"page": "/problems/stanley-16.html",
+"page": "../problems/stanley-16.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=18",
 "history": {
 "posed_by": "Richard Stanley",
@@ -7064,11 +7064,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-16-problem.jpg",
 "long": {
 "id": "stanley-16-problem",
-"src": "/assets/long/stanley-16-problem.js?v=0f4d34473678",
+"src": "../assets/long/stanley-16-problem.js?v=0f4d34473678",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -7107,7 +7107,7 @@ window.PROBLEMS = [
 "https://hexagonmath.org/2611.00219v3",
 "https://arxiv.org/pdf/2612.21372#page=6"
 ],
-"page": "/problems/stanley-17.html",
+"page": "../problems/stanley-17.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=19",
 "history": {
 "posed_by": "John Stembridge",
@@ -7168,11 +7168,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-17-problem.jpg",
 "long": {
 "id": "stanley-17-problem",
-"src": "/assets/long/stanley-17-problem.js?v=899ce15387db",
+"src": "../assets/long/stanley-17-problem.js?v=899ce15387db",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -7220,7 +7220,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2410.12758",
 "https://arxiv.org/abs/2611.33966"
 ],
-"page": "/problems/stanley-18.html",
+"page": "../problems/stanley-18.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=20",
 "history": {
 "posed_by": "John Stembridge",
@@ -7308,11 +7308,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-18-problem.jpg",
 "long": {
 "id": "stanley-18-problem",
-"src": "/assets/long/stanley-18-problem.js?v=531635c95c66",
+"src": "../assets/long/stanley-18-problem.js?v=531635c95c66",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -7321,11 +7321,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-18-partial.jpg",
 "long": {
 "id": "stanley-18-partial",
-"src": "/assets/long/stanley-18-partial.js?v=b87a1bb6e3f0",
+"src": "../assets/long/stanley-18-partial.js?v=b87a1bb6e3f0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -7394,7 +7394,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2610.41555",
 "https://arxiv.org/pdf/2612.11330"
 ],
-"page": "/problems/stanley-19.html",
+"page": "../problems/stanley-19.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=20",
 "history": {
 "posed_by": "Mark Haiman",
@@ -7474,11 +7474,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-19-problem.jpg",
 "long": {
 "id": "stanley-19-problem",
-"src": "/assets/long/stanley-19-problem.js?v=6c0984ffbc45",
+"src": "../assets/long/stanley-19-problem.js?v=6c0984ffbc45",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -7487,11 +7487,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-19-partial.jpg",
 "long": {
 "id": "stanley-19-partial",
-"src": "/assets/long/stanley-19-partial.js?v=cd2b1f099ce0",
+"src": "../assets/long/stanley-19-partial.js?v=cd2b1f099ce0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -7561,7 +7561,7 @@ window.PROBLEMS = [
 "https://dept.math.lsa.umich.edu/~jrs/papers/pocon.pdf",
 "https://websites.umich.edu/~jrs/data/pocon/"
 ],
-"page": "/problems/stanley-20.html",
+"page": "../problems/stanley-20.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=23",
 "history": {
 "posed_by": "Joseph Neggers",
@@ -7640,11 +7640,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-20-problem.jpg",
 "long": {
 "id": "stanley-20-problem",
-"src": "/assets/long/stanley-20-problem.js?v=49b293e649f1",
+"src": "../assets/long/stanley-20-problem.js?v=49b293e649f1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -7653,11 +7653,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-20-solution.jpg",
 "long": {
 "id": "stanley-20-solution",
-"src": "/assets/long/stanley-20-solution.js?v=9a59220fb5cd",
+"src": "../assets/long/stanley-20-solution.js?v=9a59220fb5cd",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -7704,7 +7704,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2410.12758",
 "https://doi.org/10.1090/jams/1090"
 ],
-"page": "/problems/stanley-21.html",
+"page": "../problems/stanley-21.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=25",
 "history": {
 "posed_by": "Stanley and Stembridge",
@@ -7765,11 +7765,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-21-problem.jpg",
 "long": {
 "id": "stanley-21-problem",
-"src": "/assets/long/stanley-21-problem.js?v=21d1ef2d1f6e",
+"src": "../assets/long/stanley-21-problem.js?v=21d1ef2d1f6e",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -7778,11 +7778,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-21-solution.jpg",
 "long": {
 "id": "stanley-21-solution",
-"src": "/assets/long/stanley-21-solution.js?v=dc2c8344e0d0",
+"src": "../assets/long/stanley-21-solution.js?v=dc2c8344e0d0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -7829,7 +7829,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2607.26364",
 "https://arxiv.org/abs/2607.21508"
 ],
-"page": "/problems/stanley-22.html",
+"page": "../problems/stanley-22.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=25",
 "history": {
 "posed_by": "Vesselin Gasharov",
@@ -7906,11 +7906,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-22-problem.jpg",
 "long": {
 "id": "stanley-22-problem",
-"src": "/assets/long/stanley-22-problem.js?v=3bc465d9f235",
+"src": "../assets/long/stanley-22-problem.js?v=3bc465d9f235",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -7919,11 +7919,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-22-solution.jpg",
 "long": {
 "id": "stanley-22-solution",
-"src": "/assets/long/stanley-22-solution.js?v=64f799aefe10",
+"src": "../assets/long/stanley-22-solution.js?v=64f799aefe10",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -7976,7 +7976,7 @@ window.PROBLEMS = [
 "sources": [
 "https://web.math.princeton.edu/~mchudnov/roots.pdf"
 ],
-"page": "/problems/stanley-23.html",
+"page": "../problems/stanley-23.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=25",
 "history": {
 "posed_by": "Yahya Ould Hamidoune",
@@ -8041,11 +8041,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-23-problem.jpg",
 "long": {
 "id": "stanley-23-problem",
-"src": "/assets/long/stanley-23-problem.js?v=7e5cd4af0b5f",
+"src": "../assets/long/stanley-23-problem.js?v=7e5cd4af0b5f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -8054,11 +8054,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-23-solution.jpg",
 "long": {
 "id": "stanley-23-solution",
-"src": "/assets/long/stanley-23-solution.js?v=649ac26edea1",
+"src": "../assets/long/stanley-23-solution.js?v=649ac26edea1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -8105,7 +8105,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/1010.2565",
 "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-24"
 ],
-"page": "/problems/stanley-24.html",
+"page": "../problems/stanley-24.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=26",
 "history": {
 "posed_by": "Haglund, Ono and Wagner",
@@ -8180,11 +8180,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-24-problem.jpg",
 "long": {
 "id": "stanley-24-problem",
-"src": "/assets/long/stanley-24-problem.js?v=281bccd622fc",
+"src": "../assets/long/stanley-24-problem.js?v=281bccd622fc",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -8193,11 +8193,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-24-solution.jpg",
 "long": {
 "id": "stanley-24-solution",
-"src": "/assets/long/stanley-24-solution.js?v=668324d7fcb3",
+"src": "../assets/long/stanley-24-solution.js?v=668324d7fcb3",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -8244,7 +8244,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/1511.02888",
 "https://arxiv.org/abs/2607.22515"
 ],
-"page": "/problems/stanley-25.html",
+"page": "../problems/stanley-25.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=26",
 "history": {
 "posed_by": "Read, Rota, Welsh and Mason",
@@ -8314,11 +8314,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-25-problem.jpg",
 "long": {
 "id": "stanley-25-problem",
-"src": "/assets/long/stanley-25-problem.js?v=d75e9dee2783",
+"src": "../assets/long/stanley-25-problem.js?v=d75e9dee2783",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -8327,11 +8327,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-25-solution.jpg",
 "long": {
 "id": "stanley-25-solution",
-"src": "/assets/long/stanley-25-solution.js?v=5d6561940c87",
+"src": "../assets/long/stanley-25-solution.js?v=5d6561940c87",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -8385,7 +8385,7 @@ window.PROBLEMS = [
 "https://doi.org/10.5281/zenodo.22019186",
 "https://arxiv.org/abs/2606.22614"
 ],
-"page": "/problems/other-01.html",
+"page": "../problems/other-01.html",
 "original": "https://arxiv.org/abs/2606.22614",
 "history": {
 "posed_by": "Chakshu Gupta",
@@ -8462,11 +8462,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-01-problem.jpg",
 "long": {
 "id": "other-01-problem",
-"src": "/assets/long/other-01-problem.js?v=140d5996c2e4",
+"src": "../assets/long/other-01-problem.js?v=140d5996c2e4",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -8475,11 +8475,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-01-solution.jpg",
 "long": {
 "id": "other-01-solution",
-"src": "/assets/long/other-01-solution.js?v=0a289f61e90c",
+"src": "../assets/long/other-01-solution.js?v=0a289f61e90c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -8526,7 +8526,7 @@ window.PROBLEMS = [
 "https://doi.org/10.5281/zenodo.22073084",
 "https://arxiv.org/abs/2607.05567"
 ],
-"page": "/problems/other-02.html",
+"page": "../problems/other-02.html",
 "original": "https://arxiv.org/abs/2607.05567",
 "history": {
 "posed_by": "Chakshu Gupta",
@@ -8600,11 +8600,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-02-problem.jpg",
 "long": {
 "id": "other-02-problem",
-"src": "/assets/long/other-02-problem.js?v=c509d01e9885",
+"src": "../assets/long/other-02-problem.js?v=c509d01e9885",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -8613,11 +8613,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-02-solution.jpg",
 "long": {
 "id": "other-02-solution",
-"src": "/assets/long/other-02-solution.js?v=7794c59f57dd",
+"src": "../assets/long/other-02-solution.js?v=7794c59f57dd",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 }
@@ -8667,7 +8667,7 @@ window.PROBLEMS = [
 "https://doi.org/10.1090/S0002-9947-96-01481-X",
 "https://doi.org/10.5281/zenodo.23100887"
 ],
-"page": "/problems/other-03.html",
+"page": "../problems/other-03.html",
 "original": "https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries",
 "history": {
 "posed_by": "Sam Hopkins",
@@ -8855,11 +8855,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-03-problem.jpg",
 "long": {
 "id": "other-03-problem",
-"src": "/assets/long/other-03-problem.js?v=7cc59edf69ef",
+"src": "../assets/long/other-03-problem.js?v=7cc59edf69ef",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -8868,11 +8868,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-03-partial.jpg",
 "long": {
 "id": "other-03-partial",
-"src": "/assets/long/other-03-partial.js?v=049e56060d9c",
+"src": "../assets/long/other-03-partial.js?v=049e56060d9c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -8941,7 +8941,7 @@ window.PROBLEMS = [
 "https://doi.org/10.5281/zenodo.25224583",
 "https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllParameters.lean"
 ],
-"page": "/problems/other-04.html",
+"page": "../problems/other-04.html",
 "original": "https://doi.org/10.5281/zenodo.25224583",
 "history": {
 "posed_by": "Simon Watts",
@@ -9031,11 +9031,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-04-problem.jpg",
 "long": {
 "id": "other-04-problem",
-"src": "/assets/long/other-04-problem.js?v=e8c9ad80d77f",
+"src": "../assets/long/other-04-problem.js?v=e8c9ad80d77f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 }
 },
@@ -9044,11 +9044,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-04-partial.jpg",
 "long": {
 "id": "other-04-partial",
-"src": "/assets/long/other-04-partial.js?v=52f1417969bf",
+"src": "../assets/long/other-04-partial.js?v=52f1417969bf",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -9121,7 +9121,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2609.30888v2",
 "https://doi.org/10.5281/zenodo.25307968"
 ],
-"page": "/problems/other-05.html",
+"page": "../problems/other-05.html",
 "original": "https://doi.org/10.1007/BF01111312",
 "history": {
 "posed_by": "Sergey Kislitsyn",
@@ -9217,11 +9217,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-05-problem.jpg",
 "long": {
 "id": "other-05-problem",
-"src": "/assets/long/other-05-problem.js?v=fde822db99a1",
+"src": "../assets/long/other-05-problem.js?v=fde822db99a1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -9321,7 +9321,7 @@ window.PROBLEMS = [
 "https://github.com/tadamcz/dittert/blob/24f99443fb899c486fe3eca36c4bf2c55a93569a/Dittert/Proof.lean#L9128",
 "https://hexagonmath.org/pdf/2611.00197v1#page=1"
 ],
-"page": "/problems/other-06.html",
+"page": "../problems/other-06.html",
 "original": "https://doi.org/10.1080/03081088308817488",
 "history": {
 "posed_by": "Henry Minc",
@@ -9424,11 +9424,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-06-problem.jpg",
 "long": {
 "id": "other-06-problem",
-"src": "/assets/long/other-06-problem.js?v=877764aa117b",
+"src": "../assets/long/other-06-problem.js?v=877764aa117b",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -9475,11 +9475,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-06-solution.jpg",
 "long": {
 "id": "other-06-solution",
-"src": "/assets/long/other-06-solution.js?v=326f9663ee2b",
+"src": "../assets/long/other-06-solution.js?v=326f9663ee2b",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -9574,7 +9574,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2609.11006",
 "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172"
 ],
-"page": "/problems/other-07.html",
+"page": "../problems/other-07.html",
 "original": "https://arxiv.org/html/1801.02893v1",
 "history": {
 "posed_by": "Herbert Ryser",
@@ -9677,11 +9677,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-07-problem.jpg",
 "long": {
 "id": "other-07-problem",
-"src": "/assets/long/other-07-problem.js?v=cb287cca80f3",
+"src": "../assets/long/other-07-problem.js?v=cb287cca80f3",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -9728,11 +9728,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-07-partial.jpg",
 "long": {
 "id": "other-07-partial",
-"src": "/assets/long/other-07-partial.js?v=0eaa2c138571",
+"src": "../assets/long/other-07-partial.js?v=0eaa2c138571",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -9810,7 +9810,7 @@ window.PROBLEMS = [
 "https://github.com/munimtechnologies/lonely-runner-16",
 "https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20"
 ],
-"page": "/problems/other-08.html",
+"page": "../problems/other-08.html",
 "original": "https://doi.org/10.1006/jctb.1997.1770",
 "history": {
 "posed_by": "Jörg Wills",
@@ -9938,11 +9938,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-08-problem.jpg",
 "long": {
 "id": "other-08-problem",
-"src": "/assets/long/other-08-problem.js?v=dab1f4f9576f",
+"src": "../assets/long/other-08-problem.js?v=dab1f4f9576f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -9989,11 +9989,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-08-partial.jpg",
 "long": {
 "id": "other-08-partial",
-"src": "/assets/long/other-08-partial.js?v=d93fcc53fdce",
+"src": "../assets/long/other-08-partial.js?v=d93fcc53fdce",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -10067,7 +10067,7 @@ window.PROBLEMS = [
 "https://superpermutations.com/b/63",
 "https://github.com/jhalfar/superpermutation-almanac-lean/blob/7b7b96dd3c8c9b83cb517e370deaec58cff5b6f6/AlmanacSolution.lean#L9"
 ],
-"page": "/problems/other-09.html",
+"page": "../problems/other-09.html",
 "original": "https://arxiv.org/html/1810.08252v4",
 "history": {
 "posed_by": "Daniel Ashlock and Jenett Tillotson",
@@ -10175,11 +10175,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-09-problem.jpg",
 "long": {
 "id": "other-09-problem",
-"src": "/assets/long/other-09-problem.js?v=b793483e9c30",
+"src": "../assets/long/other-09-problem.js?v=b793483e9c30",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -10226,11 +10226,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-09-partial.jpg",
 "long": {
 "id": "other-09-partial",
-"src": "/assets/long/other-09-partial.js?v=91d38de24d31",
+"src": "../assets/long/other-09-partial.js?v=91d38de24d31",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -10307,7 +10307,7 @@ window.PROBLEMS = [
 "https://oeis.org/A001418",
 "https://github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/formal/LeapsInBounds/Proofs/StampFoldingCount.lean#L124-L149"
 ],
-"page": "/problems/other-10.html",
+"page": "../problems/other-10.html",
 "original": "https://fr.wikisource.org/wiki/Page:Lucas_-_Th%C3%A9orie_des_nombres,_1891.pdf/154",
 "history": {
 "posed_by": "Émile Lemoine and Édouard Lucas",
@@ -10410,11 +10410,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-10-problem.jpg",
 "long": {
 "id": "other-10-problem",
-"src": "/assets/long/other-10-problem.js?v=7b06522822fa",
+"src": "../assets/long/other-10-problem.js?v=7b06522822fa",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -10461,11 +10461,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-10-partial.jpg",
 "long": {
 "id": "other-10-partial",
-"src": "/assets/long/other-10-partial.js?v=b4440379f541",
+"src": "../assets/long/other-10-partial.js?v=b4440379f541",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -10538,7 +10538,7 @@ window.PROBLEMS = [
 "https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html",
 "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81"
 ],
-"page": "/problems/other-11.html",
+"page": "../problems/other-11.html",
 "original": "https://www.gutenberg.org/files/16713/16713-h/16713-h.htm",
 "history": {
 "posed_by": "Henry Ernest Dudeney",
@@ -10642,11 +10642,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-11-problem.jpg",
 "long": {
 "id": "other-11-problem",
-"src": "/assets/long/other-11-problem.js?v=8267b10607a5",
+"src": "../assets/long/other-11-problem.js?v=8267b10607a5",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -10693,11 +10693,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-11-partial.jpg",
 "long": {
 "id": "other-11-partial",
-"src": "/assets/long/other-11-partial.js?v=0bc06a252769",
+"src": "../assets/long/other-11-partial.js?v=0bc06a252769",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -10772,7 +10772,7 @@ window.PROBLEMS = [
 "https://doi.org/10.1112/S1461157013000259",
 "https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean#L13-L33"
 ],
-"page": "/problems/other-12.html",
+"page": "../problems/other-12.html",
 "original": "https://doi.org/10.1512/iumj.1960.9.59013",
 "history": {
 "posed_by": "Walter Rudin",
@@ -10871,11 +10871,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-12-problem.jpg",
 "long": {
 "id": "other-12-problem",
-"src": "/assets/long/other-12-problem.js?v=d9849088ef4a",
+"src": "../assets/long/other-12-problem.js?v=d9849088ef4a",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -10922,11 +10922,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-12-solution.jpg",
 "long": {
 "id": "other-12-solution",
-"src": "/assets/long/other-12-solution.js?v=dcf195efe99c",
+"src": "../assets/long/other-12-solution.js?v=dcf195efe99c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -11022,7 +11022,7 @@ window.PROBLEMS = [
 "https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean",
 "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/Sunflower/FixedBase.lean#L41"
 ],
-"page": "/problems/other-13.html",
+"page": "../problems/other-13.html",
 "original": "https://www.renyi.hu/~p_erdos/1960-04.pdf",
 "history": {
 "posed_by": "Paul Erdős and Richard Rado",
@@ -11108,11 +11108,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-13-problem.jpg",
 "long": {
 "id": "other-13-problem",
-"src": "/assets/long/other-13-problem.js?v=0fd8ddb22b14",
+"src": "../assets/long/other-13-problem.js?v=0fd8ddb22b14",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -11159,11 +11159,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-13-solution.jpg",
 "long": {
 "id": "other-13-solution",
-"src": "/assets/long/other-13-solution.js?v=1d19d3c09693",
+"src": "../assets/long/other-13-solution.js?v=1d19d3c09693",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -11253,7 +11253,7 @@ window.PROBLEMS = [
 "https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29",
 "https://doi.org/10.5281/zenodo.25165886"
 ],
-"page": "/problems/other-14.html",
+"page": "../problems/other-14.html",
 "original": "https://arxiv.org/pdf/1309.3297#page=2",
 "history": {
 "posed_by": "Péter Frankl",
@@ -11358,11 +11358,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-14-problem.jpg",
 "long": {
 "id": "other-14-problem",
-"src": "/assets/long/other-14-problem.js?v=6f3e06a89741",
+"src": "../assets/long/other-14-problem.js?v=6f3e06a89741",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -11409,11 +11409,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-14-partial.jpg",
 "long": {
 "id": "other-14-partial",
-"src": "/assets/long/other-14-partial.js?v=5a6be5dc037e",
+"src": "../assets/long/other-14-partial.js?v=5a6be5dc037e",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -11491,7 +11491,7 @@ window.PROBLEMS = [
 "https://www.sii.edu.cn/2026/1113/c27a1357/page.htm",
 "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L54-L123"
 ],
-"page": "/problems/other-15.html",
+"page": "../problems/other-15.html",
 "original": "https://www.renyi.hu/~p_erdos/1961-11.pdf#page=33",
 "history": {
 "posed_by": "Paul Erdős and András Hajnal",
@@ -11580,11 +11580,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-15-problem.jpg",
 "long": {
 "id": "other-15-problem",
-"src": "/assets/long/other-15-problem.js?v=46be0233ccc6",
+"src": "../assets/long/other-15-problem.js?v=46be0233ccc6",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -11665,7 +11665,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2611.13887",
 "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/DedekindNumber.lean#L228"
 ],
-"page": "/problems/other-16.html",
+"page": "../problems/other-16.html",
 "original": "https://doi.org/10.1007/978-3-663-07224-9_1",
 "history": {
 "posed_by": "Richard Dedekind",
@@ -11751,11 +11751,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-16-problem.jpg",
 "long": {
 "id": "other-16-problem",
-"src": "/assets/long/other-16-problem.js?v=85cdfa257d90",
+"src": "../assets/long/other-16-problem.js?v=85cdfa257d90",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -11837,7 +11837,7 @@ window.PROBLEMS = [
 "https://hexagonmath.org/pdf/2612.03629v1#page=1",
 "https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136"
 ],
-"page": "/problems/other-17.html",
+"page": "../problems/other-17.html",
 "original": "https://doi.org/10.1112/plms/s2-30.1.264",
 "history": {
 "posed_by": "Frank P. Ramsey",
@@ -11925,11 +11925,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-17-problem.jpg",
 "long": {
 "id": "other-17-problem",
-"src": "/assets/long/other-17-problem.js?v=27b9c4d9dbb1",
+"src": "../assets/long/other-17-problem.js?v=27b9c4d9dbb1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -12010,7 +12010,7 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2608.20824",
 "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41"
 ],
-"page": "/problems/other-18.html",
+"page": "../problems/other-18.html",
 "original": "https://cir.nii.ac.jp/crid/1573387449045250304?lang=en",
 "history": {
 "posed_by": "B. L. van der Waerden",
@@ -12094,11 +12094,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-18-problem.jpg",
 "long": {
 "id": "other-18-problem",
-"src": "/assets/long/other-18-problem.js?v=f27bc2de7d50",
+"src": "../assets/long/other-18-problem.js?v=f27bc2de7d50",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [
@@ -12180,7 +12180,7 @@ window.PROBLEMS = [
 "https://github.com/tejasvi/connective-constant-bound/tree/v8",
 "https://github.com/tejasvi/connective-constant-bound/tree/v8/lean"
 ],
-"page": "/problems/other-19.html",
+"page": "../problems/other-19.html",
 "original": "https://doi.org/10.1039/TF9474300012",
 "history": {
 "posed_by": "W. J. C. Orr",
@@ -12266,11 +12266,11 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-19-problem.jpg",
 "long": {
 "id": "other-19-problem",
-"src": "/assets/long/other-19-problem.js?v=aeb53e5ceae8",
+"src": "../assets/long/other-19-problem.js?v=aeb53e5ceae8",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
-"/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"../assets/long/kit.css?v=8fe7ab507002",
+"../assets/films/kit.js?v=b9ea33100987",
+"../assets/long/kit.js?v=e011449eb9d8"
 ]
 },
 "captions": [

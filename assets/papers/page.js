@@ -11,7 +11,7 @@
   const withPaper = PROBLEMS.filter(reader);
   const LEGEND = { answer: 'Explains the answer', proposed: 'Explains a proposed answer', progress: 'Explains progress so far', none: 'No explained paper yet' };
   const kindOf = p => !reader(p) ? 'none' : p.status === 'solved' || p.status === 'disproved' ? 'answer' : p.status === 'pending' ? 'proposed' : 'progress';
-  const address = p => reader(p) ? '/' + reader(p).href : '/read/#' + p.id.toLowerCase();
+  const address = p => reader(p) ? '../' + reader(p).href : '../read/#' + p.id.toLowerCase();
 
   function el(tag, attrs, kids) {
     const n = document.createElement(tag);
@@ -63,7 +63,7 @@
       box('waiting', 'No explained paper yet', [
         el('p', { class: 'pp-lead', text: six ? 'This is one of Simon Watts’s own conjectures. It is still open, so there is no paper to explain yet. You can try it out with real examples.' : WAITING[p.status] || WAITING.open }),
         el('div', { class: 'pp-btns' }, [
-          six ? el('a', { class: 'pp-btn', href: '/' + six.href, text: 'Try the conjecture' }) : null,
+          six ? el('a', { class: 'pp-btn', href: '../' + six.href, text: 'Try the conjecture' }) : null,
           el('a', { class: 'pp-btn' + (six ? ' alt' : ''), href: p.page, text: 'Open the problem page' }),
           source ? out(source.url, 'Open the source ↗', 'pp-btn alt') : null,
           el('a', { class: 'pp-btn alt', href: address(next), text: 'Next explained paper · ' + next.id })])]),

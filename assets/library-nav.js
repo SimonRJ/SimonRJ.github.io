@@ -8,37 +8,37 @@ window.libraryProblemId = query => {
 };
 
 // The first problem in the list, with the list open. check_library.py compares it with the list.
-window.firstProblem = '/problems/ss-01.html#list';
+window.firstProblem = '../problems/ss-01.html#list';
 // The first explained paper, beside the same list. paper_pages.py compares it with the list.
-window.firstPaper = '/read/opac-001.html#list';
+window.firstPaper = '../read/opac-001.html#list';
 
 (() => {
   const bar = document.getElementById('library-header');
   if (!bar) return;
   bar.innerHTML = `<div class="library-inner">
-    <a class="wordmark" href="/"><img src="/assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a>
+    <a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a>
     <nav id="library-menu" aria-label="Library">
       <a href="/" data-section="home">Overview</a>
       <a href="${window.firstProblem}" data-section="problems">Problems</a>
-      <a href="/lean/" data-section="lean">Lean projects</a>
+      <a href="../lean/" data-section="lean">Lean projects</a>
       <a href="${window.firstPaper}" data-section="papers">Explained Papers</a>
-      <a href="/simons-six/" data-section="six">Simon’s Six</a>
+      <a href="../simons-six/" data-section="six">Simon’s Six</a>
       <a href="/#guide" data-section="guide">Guide</a>
     </nav>
     <a class="repository" href="https://github.com/SimonRJ/SimonRJ.github.io" aria-label="Website source on GitHub">GitHub <span aria-hidden="true">↗</span></a>
     <button id="library-toggle" type="button" aria-controls="library-menu" aria-expanded="false">Menu <span aria-hidden="true"></span></button>
   </div>`;
   const rights = document.createElement('a');
-  rights.href = '/rights/';
+  rights.href = '../rights/';
   rights.textContent = 'Rights & credits';
   rights.style.cssText = 'display:block;width:fit-content;margin:20px auto 48px;color:#08665a;font:13px system-ui';
   const privacy = document.createElement('a');
-  privacy.href = '/privacy/';
+  privacy.href = '../privacy/';
   privacy.textContent = 'Privacy';
   const links = document.createElement('footer');
   links.style.cssText = rights.style.cssText;
   rights.style.cssText = privacy.style.cssText = 'color:inherit';
-  const more = [['/updates/', 'Research updates'], ['/feed.xml', 'RSS feed']].map(([href, text]) => {
+  const more = [['../updates/', 'Research updates'], ['../feed.xml', 'RSS feed']].map(([href, text]) => {
     const a = document.createElement('a');
     a.href = href; a.textContent = text; a.style.color = 'inherit';
     return a;

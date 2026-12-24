@@ -6,7 +6,7 @@
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- library frame -->
-<link rel="stylesheet" href="/assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
 <!-- /library frame -->
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/reader.css?v=e0e04fa8e9">
@@ -27,20 +27,20 @@
 <script src="../assets/papers/other-13-viz.js?v=87e92b9ace59" defer></script>
 <script src="../assets/papers/native.js?v=47d4c113b1" defer></script>
 <!-- library frame -->
-<link rel="stylesheet" href="/assets/list.css?v=eb76df414453">
-<link rel="stylesheet" href="/assets/papers/page.css?v=1c1ddc69b6ef">
-<script src="/assets/papers/frame.js?v=158edb5a5810"></script>
-<script src="/assets/library-nav.js?v=f61e65647097" defer></script>
-<script src="/assets/papers/list.js?v=c852804a401d" defer></script>
-<script src="/assets/papers/page.js?v=f51caef6679d" defer></script>
-<script src="/assets/workspace.js?v=5b76f5fb2d62" defer></script>
+<link rel="stylesheet" href="../assets/list.css?v=d4470c91879c">
+<link rel="stylesheet" href="../assets/papers/page.css?v=bd8de79cf77d">
+<script src="../assets/papers/frame.js?v=158edb5a5810"></script>
+<script src="../assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="../assets/papers/list.js?v=c852804a401d" defer></script>
+<script src="../assets/papers/page.js?v=f51caef6679d" defer></script>
+<script src="../assets/workspace.js?v=5b76f5fb2d62" defer></script>
 <!-- /library frame -->
 </head>
 <body class="long" data-view="papers" data-problem="other-13">
 <a class="skip" href="#paper">Skip to the paper</a>
 
 <!-- library frame -->
-<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="/assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/read/">Explained Papers</a><a href="/simons-six/">Simon’s Six</a></div></header>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
 <div class="shell">
 <nav class="nav" id="nav" hidden aria-label="Problem index">
 <div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
@@ -50,7 +50,7 @@
 <main id="main" tabindex="-1">
 <div class="paper-bar">
 <div class="crumbs"><span class="mono">Other-13</span><b>The Erdős–Rado sunflower conjecture</b></div>
-<nav class="paper-links" aria-label="About this problem"><a href="/problems/other-13.html">Problem page</a><a href="/publications/other-13.html">Citation</a></nav>
+<nav class="paper-links" aria-label="About this problem"><a href="../problems/other-13.html">Problem page</a><a href="../publications/other-13.html">Citation</a></nav>
 </div>
 <!-- /library frame -->
 <section class="intro">
@@ -72,7 +72,7 @@
 
 <div class="reader">
  <article class="sheet" id="paper" tabindex="-1">
-  <p class="copynote">The full text of the paper by OpenAI, reproduced from <a href="https://github.com/openai/math/tree/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026" target="_blank" rel="noopener">OpenAI preprint, 24 November 2026</a> under <a href="/rights/openai-LICENSE.txt" rel="noopener">Apache License 2.0</a>. Changes: the paper is set as a web page, so line breaks and page breaks differ. The explanations, pictures and activities are by this library, not by the authors. The source repository describes its manuscripts as raw research data, some of which may contain errors. This one has not been peer reviewed.</p>
+  <p class="copynote">The full text of the paper by OpenAI, reproduced from <a href="https://github.com/openai/math/tree/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026" target="_blank" rel="noopener">OpenAI preprint, 24 November 2026</a> under <a href="../rights/openai-LICENSE.txt" rel="noopener">Apache License 2.0</a>. Changes: the paper is set as a web page, so line breaks and page breaks differ. The explanations, pictures and activities are by this library, not by the authors. The source repository describes its manuscripts as raw research data, some of which may contain errors. This one has not been peer reviewed.</p>
   <p id="loading" role="status">Preparing the paper…</p>
   <div id="transcript"><h1 class="title">An exponential bound for sunflowers</h1><p class="author">OpenAI</p><p class="date">November 24, 2026</p><section class="abstract r" data-r="r1"><h2 class="unnumbered" id="abstract">Abstract</h2><p class="r" data-r="para1"><span class="r" data-r="r1-1">We prove the fixed-petal sunflower conjecture of Erdős and Rado. For every <span class="math inline">\(r\ge3\)</span>, a family of more than <span class="math inline">\(B_r^k\)</span> distinct sets of size at most <span class="math inline">\(k\)</span> contains <span class="math inline">\(r\)</span> sets whose pairwise intersections are all the same.</span><span class="r" data-r="r1-2"> The base depends only on <span class="math inline">\(r\)</span> and satisfies <span class="math inline">\(\log B_r=O((\log r)^4(\log\log(2r))^{5/2})\)</span>.</span></p>
 </section><section class="r" data-r="r2"><h2 id="sec:intro">1 The sunflower bound</h2><p class="r" data-r="r2-1">How many sets can a family contain before some <span class="math inline">\(r\)</span> of them meet in exactly the same core? Such a configuration is a <em>sunflower</em>. More precisely, distinct sets <span class="math inline">\(A_1,\ldots,A_r\)</span> form an <span class="math inline">\(r\)</span>-sunflower if <span class="math inline">\(A_i\cap A_j=C\)</span> for every <span class="math inline">\(i\ne j\)</span>. Removing the core <span class="math inline">\(C\)</span> leaves pairwise disjoint petals. The core can be empty, as it is for any <span class="math inline">\(r\)</span> disjoint sets.</p>
@@ -402,7 +402,7 @@ f_s(b,n) \le g_0+\max\Big\{&amp;
  <aside class="panel" id="panel" aria-label="Explanation" aria-live="polite"><div class="panel-in" id="panelIn"></div></aside>
 </div>
 <!-- library frame -->
-<nav class="paper-pager" aria-label="Next and previous papers"><a href="/read/other-12.html"><span>← Previous paper</span>Other-12</a><a href="/read/other-14.html"><span>Next paper →</span>Other-14</a></nav>
+<nav class="paper-pager" aria-label="Next and previous papers"><a href="../read/other-12.html"><span>← Previous paper</span>Other-12</a><a href="../read/other-14.html"><span>Next paper →</span>Other-14</a></nav>
 <!-- /library frame -->
 <footer class="foot"><a href="../problems/other-13.html#research">Back to Other-13</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf">Original paper ↗</a></footer>
 <!-- library frame -->

@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>frames</title><style>body{margin:0;background:#888;display:flex;gap:16px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}</style><body aria-hidden=true><script>
+// #w|h|page|actions;;...   actions: joined with +
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+decodeURIComponent(location.hash.slice(1)).split(';;').forEach(x=>{const [w,h,u,acts]=x.split('|');const f=document.createElement('iframe');f.width=w;f.height=h;f.src=u;document.body.append(f);let ran=false;
+f.onload=async()=>{if(ran)return;ran=true;await wait(2600);
+const A={start:q=>q('#start').click(),toggle:q=>q('#index-toggle').click(),menu:q=>q('#library-toggle').click(),only:q=>[...f.contentDocument.querySelectorAll('.pp-tools button')][1].click(),end:q=>q('.paper-pager').scrollIntoView(),paper:q=>q('.reader').scrollIntoView(),pic:q=>q('.picnav button').click(),search:q=>{const i=q('#q');i.value='pfaff';i.dispatchEvent(new f.contentWindow.Event('input',{bubbles:true}))},big:q=>q('.vg-open,.vg-preview')?.click(),
+row:q=>[...f.contentDocument.querySelectorAll('#tree .navlink')].find(a=>/OPAC-020/.test(a.title)).click(),none:q=>[...f.contentDocument.querySelectorAll('#tree .navlink')].find(a=>/OPAC-010/.test(a.title)).click(),tab:q=>q('#library-menu [data-section=papers]').click()};
+for(const n of (acts||'').split('+').filter(Boolean)){if(/^\d+$/.test(n)){await wait(+n);continue}A[n](s=>f.contentDocument.querySelector(s));await wait(700)}}})</script>

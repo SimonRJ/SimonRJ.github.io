@@ -34,7 +34,7 @@
   function ext(href) { return /^https?:/.test(href); }
   function link(href, attrs, kids) {
     attrs = attrs || {};
-    attrs.href = href && !/^(?:https?:|#|\/)/.test(href) ? '/'+href : href;
+    attrs.href = href && !/^(?:https?:|#|\/|\.\.)/.test(href) ? '/'+href : href;
     if (ext(href)) { attrs.target = '_blank'; attrs.rel = 'noopener'; }
     return el('a', attrs, kids);
   }
@@ -157,7 +157,7 @@
     if (e.key!=='/' || e.ctrlKey || e.altKey || e.metaKey || /input|textarea|select/i.test(e.target.tagName))return;
     e.preventDefault();
     if(currentProblem()){setSidebar(true);searchBox.focus()}
-    else location.href='/problems/?focus=1';
+    else location.href='../problems/?focus=1';
   });
   var main = document.getElementById('main');
   function currentProblem() {
@@ -458,7 +458,7 @@
     if(p.leanSupplement)list.append(el('p',{class:'scope-note'},[link(p.leanSupplement,{},['External Lean evidence']), ' · ',p.publication.leanScope||'The library has not run its own build and axiom checks on these files.']));
     if(heading[p.id])list.append(el('p',{class:'scope-note',text:heading[p.id]}));
     if(p.id==='OPAC-038')list.append(el('p',{class:'related'},[
-      link('/lean/#opac-038/Proof/AllDegrees.lean:L19',{},['Theorem A in Lean']),link('/problems/other-03.html',{},['Extremal question']),link('/problems/other-04.html',{},['Proposition 2'])
+      link('../lean/#opac-038/Proof/AllDegrees.lean:L19',{},['Theorem A in Lean']),link('../problems/other-03.html',{},['Extremal question']),link('../problems/other-04.html',{},['Proposition 2'])
     ]));
     if(pub.note)list.append(el('p',{class:'pub-note'},[pub.url?link(pub.url,{},[pub.note]):pub.note]));
     const details=el('details',{},[el('summary',{text:'Sources and review · '+pretty(p.reviewed)})]);
@@ -503,7 +503,7 @@
   narrow.addEventListener('change',()=>{if(currentProblem()){renderTree(currentProblem());setSidebar(!!history.state?.list||!narrow.matches&&!hiddenIndex)}});
   // /problems/ has no page of its own. It opens the first problem beside the list, or the first of those asked for.
   function openList() {
-    if(asked.get('sort')==='recent' && !kept){location.replace('/updates/');return;}
+    if(asked.get('sort')==='recent' && !kept){location.replace('../updates/');return;}
     const q=(asked.get('q')||'').trim().toLowerCase();
     const p=LISTED.find(p=>wanted(p) && (!q || contains(p,q))) || LISTED[0];
     const extra=new URLSearchParams(kept);
