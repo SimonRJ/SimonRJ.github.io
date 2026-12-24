@@ -301,7 +301,7 @@ function film(panel, f, ended) {
     bar.value = t; bar.setAttribute('aria-valuetext', PART[part] + ', ' + Math.round(t) + ' of ' + Math.round(long) + ' seconds');
   }
   function seek(v) { t = Math.min(long, Math.max(0, v)); show(); }
-  function tick(now) { if (!on) return; t += Math.min(.1, (now - last) / 1000); last = now; if (t >= long) { t = long; show(); run(false); ended(); return; } show(); frame = requestAnimationFrame(tick); }
+  function tick(now) { if (!on) return; t += Math.min(.1, Math.max(0, now - last) / 1000); last = now; if (t >= long) { t = long; show(); run(false); ended(); return; } show(); frame = requestAnimationFrame(tick); }
   function run(yes) { cancelAnimationFrame(frame); on = yes; if (yes) { if (t >= long) t = 0; last = performance.now(); frame = requestAnimationFrame(tick); } play.textContent = yes ? 'Pause' : 'Play'; }
   play.onclick = () => { touch(); run(!on); };
   bar.oninput = () => { touch(); run(false); seek(+bar.value); };
