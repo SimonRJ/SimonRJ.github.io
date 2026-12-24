@@ -1,0 +1,491 @@
+@s \mathcal{B}' | The Banff prime class: like Banff, but only arrows at a source or a sink may be used to take a quiver apart.
+@s \mathcal{L}' | The Louise prime class: like Louise, but only arrows at a source or a sink may be used.
+@s \mathcal{P}' | The class of quivers that can be built by adding one dot at a time, with mutations in between.
+@s \mathcal{B} | The class of all Banff quivers.
+@s \mathcal{L} | The class of all Louise quivers.
+@s \mathcal{P} | The class of quivers that can be built by gluing smaller ones together one way, with mutations in between.
+@s Q_0 | The set of dots (vertices) of the quiver $Q$.
+@s Q_1 | The collection of arrows of the quiver $Q$.
+@s \mu_i | Mutation at the dot $i$: the basic move that rearranges the arrows around $i$.
+@s \mu_{\boldsymbol{w}} | The mutations of the list $\boldsymbol w$, carried out one after the other.
+@s \setminus | “Without”: the quiver that is left when a dot and all its arrows are removed.
+@s \boldsymbol{w} | A list of dots at which we mutate, one after the other.
+@s \boldsymbol{v} | A second list of dots at which we mutate.
+@s (i,j) | A pair of dots joined by an arrow from $i$ to $j$, usually a covering pair.
+@s \prec | “Comes before” in the chosen order of the dots.
+@s \sqcup | Union of two sets that have nothing in common.
+@s A_0 | The dots of the quiver $A$.
+@s B_0 | The dots of the quiver $B$.
+@l Q | A quiver: dots joined by arrows.
+@l P | The quiver obtained from $Q$ by mutating. The script letter $\mathcal P$ is a class of quivers.
+@l i | A dot of the quiver, often the start of a covering pair.
+@l j | A dot of the quiver, often the end of a covering pair.
+@l k | A dot, or the length of a list.
+@l n | The number of dots.
+@l A | A set of dots, or the quiver on them: all dots from which $i$ can be reached.
+@l B | A set of dots, or the quiver on them: all dots that can be reached from $j$.
+@l C | A set of dots: usually all those that are not in $A$.
+@l D | A set of dots: all those that are not in $B$.
+@l E | The new arrows between the two parts.
+@l a | A dot of the set $A$. With an index, a place in an order.
+@l b | A dot of the set $B$.
+@l c | A dot of the set $C$.
+@l d | A dot of the set $D$.
+@l w | A list of dots to mutate at. With an index, one member of the list.
+@l v | Another list of dots. With an index, one member of it.
+@l \mathcal T | Any one of the classes.
+@l \mu | With an index, mutation at that dot.
+@l p | The length of the list $\boldsymbol w$.
+@l q | The length of the list $\boldsymbol v$.
+@l m | The number of dots in $A$.
+@l s | Part of an ordinal number.
+@l t | Part of an ordinal number.
+@l h | Part of an ordinal number.
+@l Z | The whole numbers, negative ones included.
+@l \mathbb Z | The whole numbers, negative ones included.
+= npiu083d | In a post on the Open Problems in Algebraic Combinatorics (OPAC) blog,
+Three questions at once | The paper starts from three problems on a list of open questions. They have the numbers 33, 34 and 35 and were asked together because they are closely related. | It settles two of them and makes progress on the third. | quiver
+= qwauv532 | These three problems deal with the relationships between three infinit
+What they are about | A <b>quiver</b> is a set of dots joined by arrows. A <b>class</b> is a collection of quivers with a common property. The three classes in question are all described by ways to take a quiver apart into smaller ones. | The questions ask whether one class is contained in another. | quiver
+= j2weqf4k | OPAC-034 asks whether or not every Banff quiver can be verified to be 
+The two questions that are answered | Problem 34: to show that a quiver is Banff one uses certain arrows. Is it enough to use arrows at the edge, where everything flows out (a <b>source</b>) or in (a <b>sink</b>)? Problem 35: does every Banff quiver belong to the class $\mathcal P$? | These are the two main results of the paper. | peel
+= 19ouq5c4j | We answer both questions in the affirmative, showing that every Banff 
+Both answers are yes | Arrows at sources and sinks are always enough. And because of this, each Banff quiver can also be built by gluing pieces together one way, which is what $\mathcal P$ means. | The second answer follows from the first. | peel
+= z7jl3a2e | We also make some progress on OPAC-033, showing a result similar to ou
+Part of the third question | Problem 33 asks whether each Banff quiver is Louise. The paper does not decide this. It proves for Louise quivers what it proved for Banff quivers: sources and sinks are enough. | It makes the search for an answer simpler. | try-0
+= rrb8kti | block 1. Introduction
+Where the questions come from | The section tells the history of the classes and states the three problems. | You do not need the history for the proofs. | quiver
+= p8xrpq4e | Open Problems in Algebraic Combinatorics (OPAC) is a conference that h
+The conference | OPAC is a series of meetings about combinatorics and algebra. | The three questions were collected there. | quiver
+= 6e6iuc2z | In 2019, the conference created a running document containing some cur
+A shared list of questions | After a meeting the participants wrote down problems they could not solve, with a short introduction to each. | Such lists help young researchers to find topics. | quiver
+= rgtts72w | Last updated in 2022, the document and the associated blog host 37 ope
+How long the list is | It has 37 entries according to this paper. This library covers them too. | It shows that the questions here are only a small part. | quiver
+= trmtby2h | In January 2021, Bucher and Machacek submitted three new problems to t
+Who asked | Eric Bucher and John Machacek sent in three problems together. | They had worked on these classes before. | quiver
+= l6033377 | These three problems deal with combinatorial objects called quivers; s
+The classes in the problems | Banff and Louise are named after places in Canada. There are also “prime” versions of Banff and $\mathcal P$, which allow fewer moves. | The paper has to compare all of them. | try-0
+= 11g19ob2v | The first of these classes of quivers to be introduced was the class \
+The oldest class | It was introduced by two mathematical physicists for a question about geometry. | It explains why the letter $\mathcal P$ has no simple meaning. | try-1
+= c5j6e432 | For the authors of this paper, the class \mathcal{P} has the property 
+Why they wanted it | A certain large structure belonging to the quiver cannot be bent or changed a little: it is <b>rigid</b>. For quivers in $\mathcal P$ this is guaranteed. | You do not need these words later. They show that the class has uses elsewhere. | try-1
+= 3zhlac2c | Banff quivers were introduced by Muller [9] in 2012 in order to study 
+Banff quivers | They were invented to study <b>cluster algebras</b>, number systems that grow out of a quiver by repeated mutation. | It is the class at the centre of this paper. | try-0
+= e4ctpc2f | The class of Banff quivers is a large class of quivers associated with
+Many examples | A great number of quivers that occur in practice are Banff. | So a theorem about all Banff quivers has many applications. | try-0
+= 1k2dujb2q | Building on the work of Konsevich and Soibelman, Ladkani [7] proposed 
+A smaller relative of 𝒫 | Here only one dot may be added at a time. | It is easier to work with, since adding one dot makes a source or a sink. | try-1
+= iktpdq40 | In 2016, Lam and Speyer [8] introduced a new class of quivers–the Loui
+Louise quivers | They came up in the study of holes in geometric spaces (cohomology). The definition looks almost like that of Banff quivers but asks for one more thing. | It is the class in problem 33. | try-0
+= 18bzcsk2z | In 2018, Bucher and Machacek [3] showed that Banff quivers admit redde
+A link between the classes | A <b>reddening sequence</b> is a special list of mutations. Bucher and Machacek showed that Banff quivers have one, and they introduced the class $\mathcal B'$. | Their method of proof is used again here. | try-2
+= 1uls9vy34 | They also raised some questions about the relationships between the cl
+Open relationships | They asked which classes contain which others. | Two of these questions are answered below. | try-0
+= 1p7ach82d | Eventually, the conjectures in these papers would be condensed into th
+From papers to the list | The questions became problems 33, 34 and 35. | It closes the short history. | quiver
+= 1mc99vp22 | OPAC-033: Find an example of a Banff quiver that is not Louise or prov
+Problem 33 | Either show one quiver that is Banff but not Louise, or prove that all Banff quivers are Louise. | It is still open after this paper. | try-3
+= s285w928 | OPAC-034: Find an example of a quiver in \mathcal{B} \setminus \mathca
+Problem 34 | The sign $\setminus$ means “but not in”. So we look for a quiver that can be taken apart by general covering pairs but not by those at sources and sinks. | The paper shows that there is none. | peel
+= qnxgh22e | OPAC-035: Find an example of a Banff quiver that is not in the class \
+Problem 35 | Either show one Banff quiver that cannot be built by one-way gluing, or prove that each one can. | The paper proves that each one can. | try-1
+= jprr48x | This paper answers OPAC-034 and OPAC-035.
+What is achieved | Two of the three questions are settled. | The proofs are in Section 3. | peel
+= tpmxhd27 | Specifically, we show that \mathcal{B} = \mathcal{B}' and that, conseq
+The two results in symbols | $\mathcal B=\mathcal B'$ says that the general and the restricted definition give the same quivers. $\mathcal B\subset\mathcal P$ says that all Banff quivers lie in $\mathcal P$. | The first is the main theorem. | peel
+= b12xbt40 | Due to the work of Muller [10, Lemma 8.13], we know that the class \ma
+Why the first result is useful | Each quiver gives two algebras, the cluster algebra and the upper cluster algebra. For quivers in $\mathcal B'$ it was known that they are the same, also in a quantum version. | The next sentence uses this. | try-2
+= 1ntv59d1n | Therefore, Muller’s results extend to the entire class of Banff quiver
+An immediate application | Since both classes are the same, what was known for $\mathcal B'$ now holds for all Banff quivers. | A theorem about dots and arrows has consequences in algebra. | try-2
+= qqn1h14b | We also define a new class of quiver \mathcal{L}' which is the counter
+A new class | $\mathcal L'$ is made from Louise quivers in the same way as $\mathcal B'$ from Banff quivers. The same proof shows $\mathcal L=\mathcal L'$. | It is the partial result on problem 33. | try-0
+= 1rr3cpj1o | The definitions of all of the classes of quivers can be found in Secti
+Section 2 | It explains quivers, mutation, one-way gluing, covering pairs and the six classes. | You can look things up there. | quiver
+= rcy01w26 | The proofs of OPAC-034 and OPAC-035 and the partial result dealing wit
+Section 3 | It has the lemmas and the proofs. | The main theorem needs just two lemmas. | peel
+= l110v018 | Future work will attempt to make progress on OPAC-033.
+What comes next | The authors want to go on with the open question. | It is an honest statement about what is missing. | try-3
+= 1ttwmokg | block 2. Background
+The words we need | All definitions are collected here, with small results that will be used later. | Take your time with covering pairs: they are the key. | quiver
+= 1rrz5b62o | All six of the classes listed in the introduction are infinite familie
+Six infinite families | $\mathcal B,\mathcal B',\mathcal L,\mathcal L',\mathcal P,\mathcal P'$. | All of them consist of quivers. | quiver
+= 11k4lfx2q | Quivers were first introduced by Gabriel [5], but the definition of qu
+Where quivers come from | Peter Gabriel used them around 1970 to describe systems of linear maps. The word means a case for arrows. | Different authors allow different things, so a definition is needed. | quiver
+= 25z3tvw | Our definition of quiver is as follows.
+Our definition | The next lines say what is allowed in this paper. | It prevents misunderstandings. | quiver
+= 1cnfmyf31 | A quiver Q = (Q_0, Q_1) is a finite multidigraph without loops and dir
+What a quiver is | A finite set of dots and a finite collection of arrows. Several arrows between two dots are allowed. An arrow from a dot to itself is not, and neither is a pair of arrows in opposite directions between two dots. | It is the object of the whole paper. | quiver
+= q4cgqx19 | The elements of Q_0 are indexed by the numbers 1, 2, \ldots, n .
+Names for the dots | We simply number them. | It lets us speak of “mutation at 3”. | quiver
+= 15m6stp1k | A quiver Q is acyclic if it contains no directed cycles of any length.
+Acyclic | You can never return to your starting point by following arrows. For example $1\to2\to3$ is acyclic, and $1\to2\to3\to1$ is not. | Acyclic quivers are the simplest members of all classes. | try-5
+= szuax21z | A vertex i \in Q_0 is a source (resp. sink) if there are no arrows in 
+Sources and sinks | At a source all arrows go out. At a sink all arrows come in. In $1\to2\to3$ the dot 1 is a source and 3 is a sink. | They are the dots at the edge of the flow, and the main theorem is about them. | try-4
+= nh0grj43 | If C \subseteq Q_0 is a subset of vertices of Q , then Q_C = (C, Q_1')
+Part of a quiver | Choose some dots and keep all arrows between them. Everything else is erased. | The classes are defined by looking at such parts. | try-0
+= tp5fb121 | When there is no risk of confusion, we abuse notation and call C the s
+A short way of speaking | We use the same letter for the set of dots and for the quiver on them. | It keeps the sentences short. | try-0
+= w1jzpg3z | The most fundamental operation on these objects is called mutation, wh
+The basic move | Mutation turns one quiver into another with the same dots. It has been known in a special form for fifty years. | All classes in the paper are closed under this move. | try-2
+= 11n5617k | Let i \in Q_0 be a vertex in Q .
+Choose a dot | Any dot can be chosen. | The arrows near this dot will change. | try-2
+= 1knw26b25 | Then \mu_i (Q) is the mutation of Q at vertex i and is the quiver obta
+The rule has three steps | They are listed in the next lines. | Try them in the picture on the right. | try-2
+= pc00dm1t | for each path j \to i \to k in Q of length 2 passing through i , add a
+Step 1: shortcuts | For each way through $i$, from $j$ to $k$, draw a new arrow from $j$ directly to $k$. With $1\to2\to3$ and $i=2$ we add $1\to3$. | It is the only step that creates arrows. | try-2
+= lvf0eg14 | reverse all arrows which begin or end at vertex i
+Step 2: turn around | All arrows at $i$ change their direction. In the example $1\to2\to3$ becomes $1\leftarrow2\leftarrow3$. | It affects only arrows that touch $i$. | try-2
+= ms283q1k | delete any oriented 2-cycles that have appeared as a result of step 1.
+Step 3: cancel | If there is now an arrow from $j$ to $k$ and one back, remove both. | The result is again a quiver as defined above. | try-2
+= 177zkdn3u | A quiver Q' is mutation-equivalent to Q if there is a finite sequence 
+Mutation-equivalent | $Q'$ can be reached from $Q$ by finitely many mutations. The order matters: $i_1$ comes first. | Quivers that can be reached from each other are treated as relatives. | try-6
+= imsjkf1b | The sequence {\boldsymbol{w}} is called a mutation sequence.
+A name for the list | $\boldsymbol w=[1,3,1]$ means: mutate at 1, then at 3, then at 1 again. | The proofs will build such lists. | try-6
+= 188ij0m26 | Any vertex i that can be mutated at is called mutable, and in this pap
+Every dot may be used | In other papers some dots are frozen, and no mutation takes place there. Here nothing is frozen. | It keeps the setting simple. | try-2
+= 18vtnj429 | Mutation is an involutive operation that allows us to produce new quiv
+Doing it twice changes nothing | <b>Involutive</b> means: two mutations at the same dot bring back the original quiver. So every move can be undone. | It makes “mutation-equivalent” a relation that works in both directions. | try-2
+= 1jqcxwa3o | By starting with a quiver Q (or a set of quivers), we can mutate (some
+A whole family | From one quiver you can reach many others. Sometimes there are finitely many, often infinitely many. | The picture lets you collect them for small examples. | try-6
+= qohj6z4a | Mutating a general quiver Q at an arbitrary vertex i will often cause 
+Usually arrows appear | Each way through the chosen dot creates a shortcut. So the quiver may become more and more complicated. | It is what makes mutation hard to control. | try-2
+= fxtm1227 | However, if the chosen vertex i is a source or a sink, then there can 
+Sources and sinks are different | At a source nothing comes in, and at a sink nothing goes out. So there is no way through. | Step 1 has nothing to do. | try-4
+= qsoxe71u | In this case, we can be assured that mutation at i will never introduc
+Only the direction changes | Mutation at a source just turns all its arrows around, and it becomes a sink. No arrow is added or removed. | Such mutations are easy to control. The whole proof uses only these. | try-4
+= 18sf1pu1a | This motivates the following definitions and results.
+Why the next definitions are useful | We want to use many harmless mutations one after the other. | It leads to source and sink sequences. | try-4
+= h009uy1i | Let Q be a quiver and {\boldsymbol{w}} = [w_1, w_2, \dots, w_k] a muta
+The setting | A quiver and a list of dots. | The next sentence says when the list is harmless. | try-4
+= 1j20coz33 | We say that {\boldsymbol{w}} is a source (sink) mutation-sequence if w
+Source and sink sequences | At the moment when it is its turn, each dot of the list must be a source. (For a sink sequence: a sink.) It need not be one at the beginning. | With such a list no arrow is ever created or lost. | try-4
+= 1up171o | Let Q be a quiver on n vertices.
+The setting | A quiver with $n$ dots. | We want to put the dots in a row. | try-5
+= 9ctj2y36 | An ordering a_1 \prec a_2 \prec \dots \prec a_n on the vertices is an 
+An acyclic ordering | Put the dots in a row so that every arrow points from left to right. For $3\to1\to2$ the order $3,1,2$ works. | It is possible only if there is no cycle. | try-5
+= z6hijjl | Let Q be an acyclic quiver.
+Without cycles | It is an assumption for the next small result. | Such quivers have a clear start and end. | try-5
+= bv1ol415 | Then Q has at least one source and at least one sink.
+There is an edge | Walk along arrows. You can never come back to a dot, and there are only finitely many. So you must get stuck, at a sink. Walking backwards you find a source. | It is the first step towards an ordering. | try-5
+= z6hijjl.2 | Let Q be an acyclic quiver.
+The same assumption | Again no cycles. | The next sentence draws a conclusion. | try-5
+= 81thvt19 | Then there exists an acyclic ordering of its vertices.
+The row exists | Take a source and put it first. Remove it, take a source of what is left, and so on. | So acyclic quivers can always be drawn with all arrows pointing to the right. | try-5
+= ozw9ir1r | The following is a well-known result, but we include it for completene
+A known result | Experts know it. The authors prove it anyway, so that the paper is complete. | It is good service for readers. | try-4
+= db2tqzw | Let Q be an acyclic quiver on n vertices.
+The setting | An acyclic quiver with $n$ dots. | The next result finds harmless sequences in it. | try-4
+= 1qb9lta4d | If a_1 \prec a_2 \prec \dots \prec a_n is an acyclic ordering of the v
+Follow the row | Mutating at the dots from left to right is a source sequence. From right to left it is a sink sequence. For $1\to2\to3$: the list $[1,2,3]$ uses sources only. | It gives long harmless sequences for free. | try-4
+= 11xd7tr3l | Furthermore, if {\boldsymbol{w}}_i = [a_1, a_2, \dots, a_{i-1}] and {\
+No cycles on the way | Also in between, after some of the mutations, the quiver stays acyclic. | We never lose control. | try-4
+= 1vxydfx2f | We prove only that {\boldsymbol{w}} is a source mutation sequence, as 
+One half is enough | If you turn all arrows around, sources and sinks change places. So the second claim follows from the first. | It saves half of the work. | try-4
+= 1modob522 | First, note that \mu_{a_1}(Q) is acyclic with a_2 a source, as there i
+The first step | After the mutation at $a_1$ its arrows come in. So the only dot that could have sent an arrow to $a_2$ no longer does. | $a_2$ is the next source. | try-4
+= ob91k21w | Additionally, an acyclic ordering for \mu_{a_1}(Q) is given by a_2 \pr
+The new row | The first dot moves to the end of the row. Then all arrows point to the right again. | It is like moving a card from the top to the bottom of a pile. | try-4
+= 4j0s0f3a | We can then repeat the process for all of {\boldsymbol{w}} , proving t
+Repeat | The new quiver is of the same kind, so we can go on until all dots have had their turn. | The proposition is proved. | try-4
+= 1ifiks4b | Given the results listed previously and their relationship with source
+Gluing | We now join two quivers to a larger one, but with one-way traffic between them. | It is used in the definition of $\mathcal P$. | try-1
+= 1xsyrq0h | Let A and B be quivers.
+The setting | Two separate quivers. | They are the parts to be joined. | try-1
+= 1r2x9qt5y | A triangular extension of A and B is a quiver Q with Q_0 = A_0 \cup B_
+Triangular extension | Take all dots and arrows of both and add new arrows between them. All the new ones must go from $A$ to $B$, or all from $B$ to $A$. | “One-way gluing” is a good way to remember it. | try-1
+= h8pufqo | i \to j \in E \implies i \in A_0, j \in B_0
+First possibility | Each new arrow starts in $A$ and ends in $B$. | It is one of the two directions. | try-1
+= h8vjvoo | i \to j \in E \implies i \in B_0, j \in A_0,
+Second possibility | Each new arrow starts in $B$ and ends in $A$. | It is the other direction. | try-1
+= 1vqvt2g4c | If, for example, A = \{a_1\} is the trivial quiver on one vertex and B
+Gluing on a single dot | If $A$ is one dot, all new arrows leave it or all arrive there. So it is a source or a sink. | It connects gluing with sources and sinks. | try-1
+= 1wkk26e3u | Moreover, if a_i \in A_0 is a source (resp. sink) in A , then any tria
+Sources survive | If a dot is a source in $A$ and all new arrows go from $A$ to $B$, nothing new arrives there. So it is a source of the whole quiver too. | It will be the main argument in Lemma 3.1. | try-1
+= 15kqlld1a | These ideas will be at the core of our proofs in Section 3.
+Remember this | The proofs in Section 3 repeat this observation several times. | It is the basic idea of the paper. | try-1
+= opjo9e1t | The next definition is crucial to the definitions of Banff and Louise 
+The next idea | We need a special kind of arrow. | Banff and Louise quivers are defined with it. | cycle
+= 19dw1yc2u | A bi-infinite path in Q is a sequence (i_a)_{a \in \mathbb{Z}} of muta
+A path without beginning and end | You follow arrows for ever in both directions. In a finite quiver this is possible only by going around cycles. | It is used to say which arrows are allowed. | cycle
+= 16exav62b | A pair of vertices (i,j) is a covering pair if i \to j is an arrow in 
+Covering pair | An arrow $i\to j$ that does not lie on such an endless path. So either you cannot go back for ever from $i$, or you cannot go on for ever from $j$. | It is the place where a quiver may be taken apart. | cycle
+= uoeqph1z | Note that any arrow that is part of a directed cycle is always part of
+Arrows in cycles do not count | You can go around the cycle again and again. | So an arrow of a cycle is never a covering pair. | cycle
+= l7622628 | We now provide some results on the nature of covering pairs which will
+Some simple facts | They make covering pairs easier to recognise. | Section 3 uses all of them. | cycle
+= vcj1ei3c | An arrow i \to j is in a bi-infinite path if and only if there is a cy
+How to recognise an endless path | The arrow $i\to j$ is on one if there is a cycle “upstream”, from which $i$ can be reached, and a cycle “downstream”, which can be reached from $j$. | It replaces infinity by two cycles. | cycle
+= wgp4g33s | Equivalently, an arrow i \to j is a covering pair if and only if there
+How to recognise a covering pair | At least one side has no cycle: nothing cyclic upstream of $i$, or nothing cyclic downstream of $j$. | The proof of the main lemma has these two cases. | cycle
+= 14nz5ft5c | If (i,j) is a covering pair, then the subquiver induced by the set of 
+One side is acyclic | Collect all dots from which $i$ can be reached (set $A$), and all dots that can be reached from $j$ (set $B$). For a covering pair, $A$ or $B$ has no cycle. | An acyclic part has an ordering, and we know how to mutate there. | cycle
+= 1ja0daf1c | The following lemma comes from the proof of Theorem 3.2 in [3].
+Where the next lemma comes from | Its idea is hidden in a proof by Bucher and Machacek. | The authors state it separately. | try-1
+= y9esyxu | Let (i,j) be a covering pair in a quiver Q .
+The setting | A quiver with a covering pair. | We divide the dots into groups. | cycle
+= 1ydqv5s1v | A be the set of vertices a such that there is an oriented path from a 
+Everything upstream | $A$ contains $i$ and each dot from which you can walk to $i$. | It is the first group. | cycle
+= 1cz42m91v | B be the set of vertices b such that there is an oriented path from j 
+Everything downstream | $B$ contains $j$ and each dot to which you can walk from $j$. | It is the second group. | cycle
+= ndxsub19 | C \supseteq B be the set of vertices such that Q_0 = A \sqcup C ;
+The rest, seen from A | $C$ is everything outside $A$. The sign $\sqcup$ means that the two sets have no dot in common and together are everything. | It contains $B$. | cycle
+= 828ga119 | D \supseteq A be the set of vertices such that Q_0 = B \sqcup D .
+The rest, seen from B | $D$ is everything outside $B$. | It contains $A$. | cycle
+= x8q9xf3x | Then Q is a triangular extension of A and C where every arrow between 
+The quiver is glued one way | Between upstream and the rest, all arrows leave the upstream part. Between downstream and the rest, all arrows enter the downstream part. | So each covering pair shows us how the quiver is glued together. | try-1
+= 1mmvq09m | Let a \in A , b \in B , c \in C , and d \in D .
+Take one dot from each set | The proof looks at possible arrows between them. | We must exclude the wrong direction. | try-1
+= 9tuw5z1e | Then c \to a would imply that there is a directed path from c to i .
+Suppose an arrow goes into A | If $c\to a$, then from $c$ you can walk to $a$ and on to $i$. | So $c$ would be upstream. | try-1
+= 18thv0o | Thus c \in A is a contradiction.
+A contradiction | $c$ was chosen outside $A$. | So such an arrow does not exist. | try-1
+= 19zjcku11 | Hence, either a \to c or a and c are not neighbors.
+What remains | An arrow from $a$ to $c$, or no arrow at all. | It is what one-way gluing means. | try-1
+= 1reu7nk1h | A similar argument shows either d \to b or d and b are not neighbors.
+The other side | The same thought with walks that start at $j$. | No arrow leaves $B$. | try-1
+= 3d5yx4f | Therefore, the quiver Q is a triangular extension of A and C where eve
+Conclusion | Both descriptions of $Q$ as a glued quiver are correct. | The lemma is proved. | try-1
+= 1qwmfn41q | Finally, we define the classes of quivers that this paper is concerned
+The six classes | Now the definitions follow, one after the other. | Compare them: they differ only in small details. | try-0
+= hfi67x49 | Each of the classes of Banff, \mathcal{B}' , Louise, and \mathcal{L}' 
+Recursive definitions | To decide about a large quiver you look at smaller ones, then at still smaller ones, until you reach something trivial. | It is why the proofs use induction. | try-0
+= 1lt03gu2o | As far as we know, there are no “constructive” definitions of the clas
+A difficulty | The definitions tell you how to take a quiver apart. They do not tell you how to build all members of the class. | It makes the classes hard to survey. | try-0
+= 1esnv5w1w | An example of a constructive definition of \mathcal{P}' is given below
+An exception | For $\mathcal P'$ there is a way to build all members step by step. | It is described at the end of the section. | try-1
+= y7muh73s | The existence of a constructive definition of these classes would almo
+Why that would help | With lists of all Banff and all Louise quivers one could compare them directly. | It is a possible way to attack problem 33. | try-3
+= 14qrb0f1t | The class \mathcal{B} of Banff quivers is the smallest class of quiver
+Banff quivers | The class is defined by three rules. “Smallest” means: only quivers that are forced by the rules belong to it. | The next three lines give the rules. | try-0
+= 138r2pin | any acyclic quiver is Banff,
+Rule 1 | A quiver without cycles is Banff. | It is the starting point. | try-0
+= erpil01c | any quiver mutation equivalent to a Banff quiver is Banff,
+Rule 2 | If you can reach a Banff quiver by mutations, your quiver is Banff too. | It allows you to simplify first. | try-2
+= 1d8w3wn2e | and any quiver Q with a covering pair (i,j) where both Q\setminus \{i\
+Rule 3 | Find a covering pair. Remove $i$ and look at the rest. Remove $j$ instead and look at the rest. If both are Banff, so is $Q$. | It is the step that takes a quiver apart. | try-0
+= zq9uyw1y | The class \mathcal{B}' of Banff prime quivers is the smallest class of
+Banff prime quivers | Again three rules, but with a stricter third one. | The main theorem says that nothing is lost. | peel
+= bf2kocy | any quiver without arrows is in \mathcal{B}' ,
+Rule 1, prime version | Only separate dots without any arrows are given for free. | It is an even simpler start. | peel
+= 12c0j961m | any quiver mutation equivalent to a quiver in \mathcal{B}' is in \math
+Rule 2, prime version | As before, mutations are allowed. | It is the same in all classes. | try-2
+= pg317e30 | and any quiver Q with an arrow i \to j where i is a source or j is a s
+Rule 3, prime version | The arrow must start at a source or end at a sink. Such an arrow is always a covering pair. | It is the easy kind of covering pair. | peel
+= 1qxepdp1u | The class \mathcal{L} of Louise quivers is the smallest class of quive
+Louise quivers | Three rules again. | Compare the third one with Banff. | try-0
+= 18von5eo | any acyclic quiver is Louise,
+Rule 1 | The same as for Banff. | The two classes start in the same way. | try-0
+= 52h6621e | any quiver mutation equivalent to a Louise quiver is Louise,
+Rule 2 | The same as for Banff. | Still no difference. | try-2
+= 1rz07ia2n | and any quiver Q with a covering pair (i,j) where Q\setminus \{i\} , Q
+Rule 3 | Here the quiver without both dots must be Louise as well. | It is the only difference between Banff and Louise, and problem 33 asks whether it matters. | try-0
+= hln4d21z | The class \mathcal{L}' of Louise prime quivers is the smallest class o
+Louise prime quivers | It is the new class of this paper. | It combines the two changes. | peel
+= d306u6y | any quiver without arrows is in \mathcal{L}' ,
+Rule 1 | Dots without arrows. | As for Banff prime. | peel
+= bixrwa1m | any quiver mutation equivalent to a quiver in \mathcal{L}' is in \math
+Rule 2 | Mutations are allowed. | As always. | try-2
+= 1pqd2853d | and any quiver Q with an arrow i \to j where i is a source or j is a s
+Rule 3 | An arrow at a source or sink, and three smaller quivers to check. | It is the restricted version of the Louise rule. | peel
+= b2hg1e1f | The class \mathcal{P} is the smallest class of quivers such that
+The class 𝒫 | It is built by gluing and not by taking apart. | It is the class in problem 35. | try-1
+= 17am8481g | the trivial quiver with one vertex and no arrows is in \mathcal{P} ,
+Rule 1 | One single dot. | It is the smallest building block. | try-1
+= 5so0ma1m | any quiver mutation equivalent to a quiver in \mathcal{P} is in \mathc
+Rule 2 | Mutations are allowed. | As always. | try-2
+= 1dmkze1n | and any triangular extension of two quivers in \mathcal{P} is in \math
+Rule 3 | Any two members may be glued together one way. | So large pieces can be joined at once. | try-1
+= b2hg1e1f.2 | The class \mathcal{P}' is the smallest class of quivers such that
+The class 𝒫′ | It is the restricted version of $\mathcal P$. | It will be the bridge between Banff and $\mathcal P$. | try-1
+= 17am8481g.2 | the trivial quiver with one vertex and no arrows is in \mathcal{P}' ,
+Rule 1 | One single dot. | The same start. | try-1
+= 5so0ma1m.2 | any quiver mutation equivalent to a quiver in \mathcal{P}' is in \math
+Rule 2 | Mutations are allowed. | As always. | try-2
+= 1wex5l624 | and any triangular extension of a quiver in \mathcal{P}' with the triv
+Rule 3 | Only one dot at a time may be glued on, as a source or a sink. | It is stricter than the rule for $\mathcal P$. | try-1
+= vxew62b | This is an example of an alternative and “constructive” definition for
+A way to build the class | For $\mathcal P'$ one can list all members, sorted by size. | It is what is missing for the other classes. | try-6
+= mirchx1r | This gives a gradation of this class by the number of vertices of each
+Level by level | Level $n$ contains the members with $n$ dots. | The next lines say how to go from one level to the next. | try-6
+= lbahsw26 | Start with the trivial quiver on one vertex, this is the only quiver w
+Level 1 | One dot, no arrows. | There is nothing else with one dot. | try-6
+= esusp84r | To form the (n+1)^{st} level of \mathcal{P}' , take the entirety of th
+From level n to level n + 1 | Take each member of the last level, add one dot in every one-way manner, and then collect everything that can be reached by mutations. | In principle a computer could do it, although the levels are infinite. | try-6
+= 16fy4dz37 | Finding constructive definitions for Banff, \mathcal{B}' , Louise, and
+If only we had this for the others | Then one could compare the lists. | The authors return to this at the end. | try-3
+= 1dha4pp2l | We naturally get that \mathcal{L}' \subseteq \mathcal{L} , \mathcal{B}
+Simple inclusions | The prime classes allow fewer moves, so they are contained in the others. Louise asks for more than Banff, so Louise quivers are Banff. | These facts need no proof. | try-0
+= sb3yaw1r | However, there is strict containment \mathcal{P}' \subset \mathcal{P} 
+One inclusion is strict | Some quivers in $\mathcal P$ are not in $\mathcal P'$. So gluing large pieces really gives more than adding single dots. | It shows that a prime version can be smaller. For Banff this does not happen. | try-1
+= uq4hmd2r | Finally, we state a proposition of Bucher and Machacek that allows us 
+A borrowed result | It will give problem 35 almost for free. | Its proof is in the paper of Bucher and Machacek. | try-1
+= ybvw7r13 | If a quiver is in \mathcal{B}' , then it is in \mathcal{P}' .
+Banff prime implies 𝒫′ | If a quiver can be taken apart at sources and sinks, it can be built by adding single dots. | It links taking apart with building up. | try-1
+= 80np7g15 | block 3. Answering two problems and a Louise lemma
+The proofs | Two lemmas, then the main theorem and its consequences. | It is the heart of the paper. | peel
+= 13ihq582b | Let Q be a triangular extension of two quivers A and B such that every
+Two parts with one-way traffic | All arrows between them lead from $A$ to $B$. | It is the situation given by a covering pair. | try-1
+= oy2fzf34 | If {\boldsymbol{w}} = [w_1, w_2, \dots, w_p] is a source mutation sequ
+Source sequences carry over | If a list of dots is harmless in $A$, it is also harmless in the whole quiver. Each dot is used only once. | So we may work in the small part and get a result for the large quiver. | try-4
+= 1vo224839 | Similarly, if {\boldsymbol{v}} = [v_1, v_2, \dots, v_q] is a sink muta
+Sink sequences in B carry over | It is the mirror image. | It is used in the second case of the main lemma. | try-4
+= zx5utn2r | We prove only the case for the source mutation {\boldsymbol{w}} , as t
+One half is enough | Turn all arrows around to get the other half. | It saves work. | try-4
+= 1hoeg3d5i | Suppose that w_i is a source in \mu_{{\boldsymbol{w}}_i}(Q) for {\bold
+What we assume so far | The first dots of the list have been used, and each was a source at its turn. The unused part of $A$ still sends all its arrows to $B$. | It is the induction assumption. | try-4
+= 96dg1q2v | Then w_{i+1} is a source in \mu_{{\boldsymbol{w}}_{i+1}}(Q) , as mutat
+The next dot is a source too | Mutating at a source only turns its own arrows around. The arrows between the other dots of $A$ and $B$ stay as they are. | So nothing new can arrive at the next dot from $B$. | try-4
+= 1rpoqys4c | Additionally, the quiver \mu_{{\boldsymbol{w}}_{i+1}}(Q) \setminus \{w
+The picture stays the same | Without the used dots we still have one-way traffic from the rest of $A$ to $B$. | The assumption holds for the next step. | try-4
+= ptcrm140 | As w_1 must be a source in Q , induction proves that {\boldsymbol{w}} 
+Start and finish | The first dot is a source in $A$, and nothing from $B$ comes in. So the induction can begin. | Lemma 3.1 is proved. | try-4
+= 95w8m2w | Let Q be a quiver with a covering pair (i,j) .
+The main lemma | We start with any covering pair, which may lie deep inside the quiver. | The lemma moves it to the edge. | peel
+= bio5m73i | Then there exists a source or sink mutation sequence {\boldsymbol{w}} 
+It can be moved to the edge | By harmless mutations at other dots we can reach a quiver in which $i$ is a source or $j$ is a sink. The dots $i$ and $j$ themselves are never used. | It is the key to problem 34. | peel
+= 7tu7ir3i | In particular, this forces Q \setminus \{i\} , Q \setminus \{j\} , and
+The smaller quivers are related too | Since we never mutate at $i$ or $j$, we could just as well remove them first and then mutate. So the parts stay mutation-equivalent. | It is needed for the third rule of the definitions. | peel
+= c0p37l1u | If i is a source or j a sink in Q , then setting {\boldsymbol{w}} = []
+The trivial case | If the pair is at the edge already, take the empty list $[\,]$. | Nothing has to be done. | peel
+= ho6jkj16 | We may assume that i is not a source and j is not a sink.
+The interesting case | Something arrives at $i$, and something leaves $j$. | We must use the structure of the quiver. | peel
+= gukvbv3h | As (i,j) is a covering pair in Q , we know that either there is no cyc
+Two possibilities | By the description of covering pairs, one side has no cycle. | The proof treats both cases. | cycle
+= xezq7913 | Case 1: no cycle along a directed path ending at i
+Case 1: upstream is acyclic | No cycle leads to $i$. | We will use sources. | cycle
+= 1cu6nf32a | Let A be the set of all vertices a such that there exists a directed p
+Collect everything upstream | $A$ contains all dots from which $i$ can be reached, and $i$. | It is the set from Lemma 2.12. | cycle
+= 1g7ra9ps | Then A is acyclic by Corollary 2.11.
+It has no cycle | A cycle in $A$ would lead to $i$, which was excluded. | So we can put the dots of $A$ in a row. | try-5
+= dl20rzm | Let C be the complement of A .
+The rest | $C$ contains all other dots, and $j$ is among them. | It is the second part. | cycle
+= 469in629 | Then Q is a triangular extension of A and C where every arrow between 
+One-way traffic | All arrows between the two parts lead out of $A$. | Lemma 3.1 can be used. | try-1
+= 3f5pe22l | As A is acyclic, there exists an acyclic ordering a_1 \prec a_2 \prec 
+Put A in a row | All arrows inside $A$ point from left to right, and $i$ stands at the end. $m$ is the number of dots in $A$. | It is the order in which we will mutate. | try-5
+= 1ptmuzl26 | Since i is a sink of A from the construction of A , we can always put 
+Why i can be last | From each dot of $A$ one can walk to $i$, but no arrow inside $A$ leaves $i$, since that would make a cycle. | So $i$ is a sink inside $A$. | try-5
+= c4ufe41s | Then {\boldsymbol{v}} = [a_1,a_{2},\dots,a_{m-1},i] is a source mutati
+A harmless list inside A | Mutating along the row uses sources only. | It is Lemma 2.7. | try-4
+= 1oc48fn1g | Thus {\boldsymbol{v}} is a source mutation sequence of Q by Lemma 3.1.
+Harmless in the whole quiver | By Lemma 3.1 it does not matter that $A$ is only a part. | No arrow of $Q$ is created or lost. | try-4
+= 1ljdeox1t | Therefore i must be a source in P = \mu_{{\boldsymbol{w}}}(Q) for {\bo
+Stop just before i | After all the others have had their turn, it would be the turn of $i$, so at this moment $i$ is a source. We stop here. | The first claim of the lemma is reached. | peel
+= 1d4174821 | Additionally, as j \notin A and i \notin {\boldsymbol{w}} , we know th
+The two dots were not touched | $j$ is not in $A$, and we stopped before $i$. | It is what “avoiding $i$ and $j$” means. | peel
+= lne98b3t | More importantly, since a sequence of source or sink mutations does no
+The arrow is still there | Harmless mutations only turn around arrows at the dots that are used. So $i\to j$ has survived, and since $i$ is a source it is a covering pair. | We can use it to take $P$ apart. | peel
+= 16dc61v3a | Thus Q \setminus \{i\} , Q \setminus \{j\} , and Q \setminus \{i,j\} a
+Removing dots before or after | Mutating at other dots does not care whether $i$ or $j$ is still there, since no shortcuts are created. | The second claim is proved. | peel
+= 1pvjlgn16 | Case 2: no cycle along a directed path beginning at j
+Case 2: downstream is acyclic | No cycle can be reached from $j$. | We will use sinks. | cycle
+= 5oe2k61u | Repeat the above argument using sinks and the sets B and D described i
+The mirror image | Use the set $B$ instead of $A$, sinks instead of sources, and stop just before $j$. | The argument is word for word the same. | try-4
+= r7ktphu | The result then holds for both cases.
+The lemma is proved | In each case the pair has been moved to the edge. | Now the main theorem is easy. | peel
+= 1fsfyhm2y | We now arrive at our main result: a proof of OPAC-034 which shows that
+The main result | It is the answer to problem 34. | The proof uses the lemma and induction. | peel
+= 12udl7721 | Every Banff quiver is mutation-equivalent to a quiver in \mathcal{B}' 
+Theorem 3.3 | Each Banff quiver belongs to the restricted class. So both classes are equal. | You never need a covering pair in the middle of a quiver. | peel
+= 121nrh61c | We argue by induction on the number of vertices in a quiver.
+Induction on the size | We show it for one dot and then go from $n$ dots to $n+1$. | It fits the recursive definitions. | peel
+= xzrd652f | The single vertex quiver is acyclic, and thus it is in both \mathcal{B
+One dot | A single dot has no arrows and belongs to both classes. | The induction can start. | peel
+= 1v4y78q1r | Suppose then that every Banff quiver on n vertices is contained in \ma
+The assumption | For quivers with $n$ dots the theorem is already known. | We may use it for the parts. | peel
+= 7lqf11u | Let Q be a Banff quiver on n+1 vertices.
+One dot more | We take any Banff quiver of the next size. | We must show that it is in $\mathcal B'$. | peel
+= 14m8o9q3c | As both \mathcal{B} and \mathcal{B}' are closed under mutation, we can
+Use the third rule | We may mutate first, since it changes nothing in either class. Then there is a covering pair such that both parts are Banff. | The parts have $n$ dots, so the assumption applies to them. | try-0
+= 6sxgs51v | If either i is a source or j is a sink, then Q \in \mathcal{B}' by the
+The easy case | If the pair is already at the edge, the third rule of $\mathcal B'$ can be used directly. | Nothing more to do. | peel
+= aafxnp2i | We can then assume that i is not a source and j is not a sink and spli
+The other case | The pair lies in the middle. | Here the lemma is needed. | cycle
+= 1xnn02q31 | Then Lemma 3.2 gives us a source or sink mutation-sequence {\boldsymbo
+Move the pair to the edge | The lemma gives a harmless list that turns $Q$ into $P$. | In $P$ the pair is at a source or a sink. | peel
+= qn9kiy2i | Additionally, we get that P \setminus \{i\} and P \setminus \{j\} are 
+The parts are related | Removing $i$ from $P$ gives a relative of the quiver we get by removing $i$ from $Q$. The same holds for $j$. | So the parts of $P$ are Banff as well. | peel
+= 16vwzxh24 | Both P \setminus \{i\} and P \setminus \{j\} are then Banff and in \ma
+Use the assumption | The parts have $n$ dots, so they lie in $\mathcal B'$. | All conditions of the third rule are met. | peel
+= 1aa0dhq18 | This implies that P \in \mathcal{B}' , forcing Q \in \mathcal{B}' .
+P and Q belong to the class | The third rule gives $P\in\mathcal B'$. As $Q$ is a relative of $P$, it is in $\mathcal B'$ too. | It is what we wanted. | peel
+= 1i8y8sn1u | As Q was an arbitrary member of \mathcal{B} , we have \mathcal{B} = \m
+The end of the proof | $Q$ was any Banff quiver with $n+1$ dots. So the theorem holds for each size. | Problem 34 is solved. | peel
+= n0ndoz16 | Every Banff quiver is contained in class \mathcal{P} .
+The answer to problem 35 | Each Banff quiver can be built by one-way gluing and mutations. | It follows from the main theorem in one line. | try-1
+= 9l50i31 | As \mathcal{B}' \subseteq \mathcal{P}' from Proposition 2.21, we have 
+The chain of classes | Banff is the same as Banff prime, this is contained in $\mathcal P'$, and that in $\mathcal P$. | Problem 35 is solved. | try-1
+= 1cxdyxz1a | \mathcal{B} = \mathcal{B}' \subseteq \mathcal{P}' \subset \mathcal{P}
+The chain in symbols | The first sign is the new theorem. The second is the borrowed proposition. The third is clear from the definitions. | One small theorem closes the gap. | try-1
+= 14fv22b2f | Finally, we make partial progress on OPAC-033 by proving a similar res
+Now Louise quivers | The same method works for them. | It is progress on problem 33. | peel
+= 196bef22 | Every Louise quiver is mutation-equivalent to a quiver in \mathcal{L}'
+Corollary 3.5 | Also for Louise quivers it is enough to look at sources and sinks. | It is the exact counterpart of the main theorem. | peel
+= siqaif3b | Repeat the argument of Theorem 3.3 with a Louise quiver Q that has a c
+What is different | We also have to follow the quiver without both dots. | The lemma has prepared this. | peel
+= 1xnn02q31.2 | Then Lemma 3.2 gives us a source or sink mutation-sequence {\boldsymbo
+The same lemma | The pair can be moved to the edge. | Nothing changes here. | peel
+= 7rogzg30 | Hence Q \setminus \{i\} , Q \setminus \{j\} , and Q \setminus \{i,j\} 
+Three related parts | All three smaller quivers of $P$ are relatives of those of $Q$. | So the assumption applies to them. | peel
+= 1o08m911n | This forces Q \in \mathcal{L}' , proving that \mathcal{L} = \mathcal{L
+The conclusion | $Q$ lies in the restricted class, and by induction this holds for all sizes. | The corollary is proved. | peel
+= 1lp81wz1y | \mathcal{L}' = \mathcal{L} \subseteq \mathcal{B} = \mathcal{B}' \subse
+All classes in one line | Louise and Louise prime agree and lie in Banff, which agrees with Banff prime and lies in $\mathcal P'$ and in $\mathcal P$. | Only one question mark is left: are Louise and Banff the same? | try-0
+= 8ckeqa3j | The consequence of Theorem 3.3 and Corollary 3.5 in light of the remai
+What this means for problem 33 | Someone who looks for a counterexample can ignore covering pairs in the middle. | The search becomes smaller. | peel
+= 1ijp1x74f | Due to Lemma 3.2, if there exists a covering pair (i,j) in a quiver Q 
+What a counterexample must look like | There is a pair at the edge, each of the two single removals gives a Louise quiver, and removing both gives a quiver that is not even Banff. | It is a precise description of what to look for. | try-3
+= znkljb3g | A possible approach to solving OPAC-033 would be to give constructive 
+An idea for the future | One could try to build all Banff and all Louise quivers level by level. | It would allow a direct comparison. | try-6
+= 1896oek3h | While this would make the proof of OPAC-033 almost trivial (as mention
+A cautious remark | At the moment nobody knows how to do it. | The authors do not promise too much. | try-3
+= 4nlmch44 | Note that being a member of any of the four classes \mathcal{B} , \mat
+A property that fails | One might think that each part of a Banff quiver is Banff. This is not true. | It explains why problem 33 is not trivial. | try-3
+= o8z3jr11 | For example, take the quiver given in Figure 1.
+An example | It has six dots. | You find it in Figure 1. | try-3
+= cxx7mzt | This quiver is Louise [9, Remark 11.15].
+It is Louise | It was shown by Muller. | So it also belongs to all the larger classes. | try-3
+= kvb8dz45 | However, the subquiver on the vertices 1,2,3, and 4 is not mutation-eq
+But a part of it is not | The dots 1 to 4 form a quiver that looks the same after each mutation. It never has a source or a sink, so it can never be glued one way. | So this part is in none of the classes. | try-2
+= 6nyqsv1p | As such, it is a counterexample of any of the four classes being hered
+So the property fails | The whole is in the class, and a part is not. | “Hereditary” would mean that all parts are included. | try-3
+= r8wbu33l | It also gives an example of a covering pair that fails for testing bot
+Not every covering pair works | In this quiver there is a covering pair for which one of the parts is bad. One has to choose the right pair. | It shows that taking apart needs care. | cycle
+= gkg6u133 | This gives a way to show \mathcal{B} \neq \mathcal{L} if \mathcal{B} =
+A conditional remark | If equality of the two classes forced the property to be hereditary, this example would show that they are different. | It is a thought and not a proof. | try-3
+= 1e9n1rt1f | A Counter-Example to Any of the Four Classes Being Hereditary
+The figure | Two arrows run side by side from 1 to 2. The other arrows are single ones. The dot 6 only sends an arrow to 5, so it is a source. | It illustrates the example above. | try-3
+= od7puv10 | Let Q be a Banff quiver on 5 or fewer vertices.
+Small quivers | We look at quivers with at most five dots. | For these problem 33 can be decided. | try-0
+= tb4uz9h | Then Q is also Louise.
+No counterexample here | Each small Banff quiver is Louise. | It is the last result of the paper. | try-0
+= 1ucrex01y | Consequently, any counterexample to \mathcal{B} = \mathcal{L} must hav
+Where to look | A counterexample needs six dots or more. | It gives a starting point for a search. | try-3
+= 1vf04y41q | All quivers on 3 or fewer vertices that are Banff are also trivially L
+Up to three dots | Here the two classes agree at once. | The next sentence says why. | try-0
+= 4dl7sq5k | This is because any quiver on 3 vertices that is mutation-equivalent t
+The reason | If a quiver with three dots has a source or a sink, it has no cycle. | And quivers without cycles are Louise by the first rule. | try-5
+= 11qu8t0z | We may then assume that Q has 4 or 5 vertices.
+Four or five dots | These are the cases that need an argument. | We use the third rule. | try-0
+= nudnxj3g | This forces Q \setminus\{i,j\} to be mutation-acyclic for any pair of 
+Without both dots | Two or three dots are left. As Banff quivers and their parts have reddening sequences, the rest can be made acyclic by mutations. | It is the extra condition for Louise quivers. | try-0
+= yup80d1c | Hence, the subquiver Q \setminus \{i,j\} is both Banff and Louise.
+It is fine | The remaining quiver is Banff and Louise. | One of the three conditions holds automatically. | try-0
+= 1481wu91t | Let (i,j) be any covering pair such that Q \setminus \{i\} and Q \setm
+Take a suitable pair | It exists because $Q$ is Banff (perhaps after some mutations). | Two parts are Banff. | cycle
+= 7376jz2g | If Q has 4 vertices, then Q \setminus \{i\} and Q \setminus \{j\} are 
+Four dots | The parts have three dots, and these cases are done. | So the parts are Louise. | try-0
+= 1g0c4fd | Thus Q is Louise.
+All three conditions hold | So $Q$ is Louise by the third rule. | The case of four dots is finished. | try-0
+= 1ymar1d2q | If Q has 5 vertices, then Q \setminus \{i\} and Q \setminus \{j\} are 
+Five dots | The parts have four dots, and we have just treated these. | Again the parts are Louise. | try-0
+= 15b2qbzs | Again, this proves that Q is Louise.
+All three conditions hold again | So $Q$ is Louise. | The proposition is proved. | try-0
+= 4nzhwx47 | However, this argument cannot be extended to quivers on 6 vertices, as
+Why it stops at five | With six dots four remain after removing two. A quiver with four dots can have a source and still contain a cycle that cannot be removed. | The easy argument fails here. | try-3
+= 1p76bab23 | Thus, the quiver Q \setminus \{i,j\} is not guaranteed to belong to \m
+The gap | So the third condition for Louise quivers is no longer automatic. | It is exactly where problem 33 becomes difficult. | try-3
+= l8wqgrl | block Acknowledgements
+Thanks | The authors thank people who helped. | It is a custom at the end of a paper. | quiver
+= 16sm0ka4u | We would like to thank Eric Bucher and John Machacek for their discuss
+Who helped | The two people who asked the questions read an early version. Kyungyong Lee advised the authors, and unknown reviewers checked the paper. | It shows that mathematics is teamwork. | quiver
