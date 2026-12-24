@@ -98,3 +98,5 @@ body:not([data-problem]) #nav[hidden]~#main{margin-inline:auto}
 @media(max-width:760px){#nav .list-key{grid-template-columns:1fr 1fr}}
 @media print{#nav{display:none!important}body .shell{display:block;max-width:100%;padding:0}}
 @media(prefers-reduced-motion:reduce){#nav .chev{transition:none}}
+/* A small low letter, as in F_q, must not push the lines of a title apart. */
+#nav .t sub,.hero h1 sub,.paper-bar sub{font-size:.7em;line-height:0}

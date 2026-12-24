@@ -332,7 +332,7 @@
     return [
       el('div', { class: 'crumbs' }, [el('span', { text: 'Lean projects' }), slash(), el('span', { text: p.topic }), slash(), el('span', { class: 'mono', text: p.id })]),
       el('section', { class: 'hero' }, [
-        el('h1', { text: p.title }),
+        el('h1', { html: window.titleHtml(p.title) }),
         el('section', { class: 'evidence-line', 'aria-label': 'Status' }, [
           metric('Problem', p.label, null, 't-' + p.status), metric('Lean proof', stateLabel(p), null, 'ln-is-' + stateOf(p)), third
         ]),

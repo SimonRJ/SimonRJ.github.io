@@ -919,7 +919,7 @@ NOTES({
  sym: [[R`a=d_l`, R`the depth of block $l$`], [R`\xi`, R`the Greek letter xi: a fixed positive damping strength`], [R`\ll_{\xi}`, R`at most a constant times; the constant may depend on $\xi$`], [R`D_k^h`, R`$D_k$ to the power $h$`]],
  why: R`Later sections bound Taylor-expansion error terms in block $l$ by sums like these. (12) gives them all at once.` },
 
-'s3-p9.6': { kind: 'Proof step', head: 'Why dividing by D_k is harmless',
+'s3-p9.6': { kind: 'Proof step', head: 'Why dividing by $D_k$ is harmless',
  say: R`Every node in the blocks before $l$ has depth at most $d_{l-1}$, so contributes at least $e^{-kd_{l-1}}$ to $D_k$, and there are $R_l$ of them. Hence $D_k\ge R_le^{-kd_{l-1}}$, and dividing by $D_k^h$ costs at most $R_l^{-h}e^{hkd_{l-1}}$.<br><br>Since $d_{l-1}$ is negligible compared with $a=d_l$, the growing factor $e^{hkd_{l-1}}$ is at most $e^{\xi ka/2}$ once $M$ is large. It eats at most half of the damping $e^{-\xi ka}$, and the half that is left is still enough.`,
  why: R`The separation of depths from Section 2 is used here in a very concrete way.` },
 
@@ -990,19 +990,19 @@ NOTES({
 GLOSS([
  [R`M`, 'M = √n, the basic large scale of the construction.', 's2-p1.1'],
  [R`T`, 'T = log M, a very slowly growing scale; powers of T count as small change next to powers of M.', 's2-p1.1'],
- [R`v`, 'v = T^(−1/3), the growth rate of the block sizes.', 's2-p1.1'],
- [R`K`, 'K = ⌊M^(17/20)⌋, the cut-off between small and large parts of a column.', 's2-p1.1'],
- [R`N_l`, 'The number of rows in block l; N = N_0 is the first block, a power of two.', 's2-p1.2'],
- [R`R_l`, 'The number of rows in all blocks before block l.', 's2-p1.3'],
- [R`p_l`, 'p_l = N_l/R_l, the growth fraction of block l, close to v.', 's2-p1.7'],
- [R`d_l`, 'The depth of block l; later its nodes sit on the circle of radius e^(−d_l).', 's2-p2.1'],
- [R`H_l`, 'The height of block l: the common length of its rows.', 's2-d2'],
+ [R`v`, '$v=T^{-1/3}$, the growth rate of the block sizes.', 's2-p1.1'],
+ [R`K`, '$K=\\lfloor M^{17/20}\\rfloor$, the cut-off between small and large parts of a column.', 's2-p1.1'],
+ [R`N_l`, 'The number of rows in block $l$; $N=N_0$ is the first block, a power of two.', 's2-p1.2'],
+ [R`R_l`, 'The number of rows in all blocks before block $l$.', 's2-p1.3'],
+ [R`p_l`, '$p_l=N_l/R_l$, the growth fraction of block $l$, close to $v$.', 's2-p1.7'],
+ [R`d_l`, 'The depth of block $l$; later its nodes sit on the circle of radius $e^{-d_l}$.', 's2-p2.1'],
+ [R`H_l`, 'The height of block $l$: the common length of its rows.', 's2-d2'],
  [R`\mathcal E_T`, 'Any error smaller than every fixed power of 1/T: negligible.', 's2-p3.1'],
  [R`\asymp`, 'Same order of size: bounded above and below by constant multiples.', 's2-p3'],
- [R`D(u)`, 'D(u) = |1 − e^(iu)|, the chord length for angle u on the unit circle.', 's3-p1.2'],
+ [R`D(u)`, '$D(u)=|1-e^{iu}|$, the chord length for angle $u$ on the unit circle.', 's3-p1.2'],
  [R`U_a(u),\ V_a(u)`, 'Profiles min(1, D(u)²/a²) and log(1 + D(u)²/a²) measuring angular separation on the scale a.', 's3-p1.2'],
- [R`Y_k`, 'Y_k = k f_k/s: boxes in parts of size k, in units of s.', 's3-p4.1'],
- [R`D_k`, 'D_k = Σ N_l e^(−k d_l): the power sum S_k when every node sits at angle zero.', 's3-p9.2']
+ [R`Y_k`, '$Y_k=kf_k/s$: boxes in parts of size $k$, in units of $s$.', 's3-p4.1'],
+ [R`D_k`, '$D_k=\\sum_lN_le^{-kd_l}$: the power sum $S_k$ when every node sits at angle zero.', 's3-p9.2']
 ]);
 })();
 
@@ -1353,7 +1353,7 @@ NOTES({
 's5-p6': { kind: 'Proof step', head: 'Turning sums into integrals',
  say: R`Steps:<br>1. Write $g_l(t)=t\,h(t)$, with $h$ decaying like $e^{-t/4}$.<br>2. In the sum $\sum_kb_kg_l(kd_l)=a\sum_kkb_k\,h(ka)$ with $a=d_l$, replace $kb_k$ by its average value $s$. The prefix-sum estimate (6) says $kb_k$ is $s$ on average, and <b>Abel summation</b> (summation by parts) turns that into a bound on the error.<br>3. Replace the Riemann sum $a\sum_kh(ka)$ by the integral $\int h(t)\,dt$.<br>4. Approximate the cross-block logarithm by $\log(1-i\sigma_ly)$, and show the same-block sine terms are tiny.`,
  why: R`Integrals are much easier to compute than sums over the column's parts, and the result no longer depends on the column's fine details.` },
-'s5-p6.3': { kind: 'Proof step', head: 'Replace kb_k by its average s',
+'s5-p6.3': { kind: 'Proof step', head: 'Replace $kb_k$ by its average $s$',
  say: R`For a typical partition, the number of parts of size $k$ is about $s/k$ (from the geometric model of Section 3), so $kb_k$ is about $s$ on average. Replacing each $kb_k$ by $s$ turns the sum into $s\cdot a\sum_kh(ka)$, which is a <b>Riemann sum</b>: rectangles of width $a$ approximating the area under $h$.`,
  why: R`This is how the constant $s=\sqrt n/\alpha$ enters the coefficients.` },
 's5-p6.7': { kind: 'Estimate', head: 'The cross-block logarithm simplifies',

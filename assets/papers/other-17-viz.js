@@ -1,6 +1,7 @@
 // Pictures and activities beside the published Other-17 paper. All are additions by this library.
 (()=>{
 'use strict';
+const raise=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
 const {scene,steps,widget,lesson}=W;
 const TAU=2*Math.PI;
 widget('ring','Record circles',t=>{
@@ -18,7 +19,7 @@ steps('triples','Four kinds of groups of three',['No friendship. Nobody counts t
 },186);
 const NN=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],CC=[1,2,4,10,28,114,627,5588,81321,1915582,67445833,3215449959,184701427544,1.113e13,5.96e14,2.32e16,5.176e17,4.98e18,1.47e19,8.57e18,5.6e17,1.8e15,9e10,352366];
 widget('census','The mountain of graphs',t=>{
- const c=t.canvas(210);let n=22,out;const SP={21:31,22:31109,23:340699,24:4428},f=v=>v<1e10?v.toLocaleString('en'):'about '+(v/10**Math.floor(Math.log10(v))).toFixed(1)+' · 10^'+Math.floor(Math.log10(v));
+ const c=t.canvas(210);let n=22,out;const SP={21:31,22:31109,23:340699,24:4428},f=v=>v<1e10?v.toLocaleString('en'):'about '+(v/10**Math.floor(Math.log10(v))).toFixed(1)+' · 10'+raise(Math.floor(Math.log10(v)));
  const go=()=>{const g=c.clear(),X=k=>22+(k-1)*12.2,H=v=>Math.max(2,Math.log10(v)*8.6);NN.forEach((k,i)=>{g.rect(X(k),180-H(CC[i]),10,H(CC[i]),k===n?'purple':'mint','teal',1);if(SP[k])g.rect(X(k)+2,180-H(SP[k]),6,H(SP[k]),'gold',undefined,1);if(k%4===0||k===1)g.text(X(k)+5,196,k,'ink',11)});g.line(18,180,316,180,'ink',1.2);out(n+' people: '+f(CC[n-1])+' graph'+(n===1?'':'s')+'.'+(SP[n]?' Special ones (gold): '+SP[n].toLocaleString('en')+'.':'')+' The heights show the number of digits.')};
  t.slider('People',1,24,22,v=>{n=v;go()});out=t.say();go();
 });
