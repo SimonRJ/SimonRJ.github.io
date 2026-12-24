@@ -3,12 +3,12 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stanley-18 · Immanants of Jacobi–Trudi matrices · Representations &amp; symmetric functions</title>
-<meta name="description" content="Partial · Representations &amp; symmetric functions. Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. The case of arbitrary Schur coefficients remains open.">
+<meta name="description" content="Partial · Representations &amp; symmetric functions. Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. A November 2026 preprint by Zeng, Hasan, Yang, Meng and Kvinge extends this to every shape whose second…">
 <link rel="canonical" href="https://simonrj.github.io/problems/stanley-18.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
 <meta property="og:title" content="Stanley-18 · Immanants of Jacobi–Trudi matrices · Representations &amp; symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-18.html">
-<meta property="og:description" content="Partial · Representations &amp; symmetric functions. Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. The case of arbitrary Schur coefficients remains open.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-18 · Immanants of Jacobi–Trudi matrices · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-18.html", "description": "Partial · Representations & symmetric functions. Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. The case of arbitrary Schur coefficients remains open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta property="og:description" content="Partial · Representations &amp; symmetric functions. Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. A November 2026 preprint by Zeng, Hasan, Yang, Meng and Kvinge extends this to every shape whose second…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-18 · Immanants of Jacobi–Trudi matrices · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-18.html", "description": "Partial · Representations & symmetric functions. Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. A November 2026 preprint by Zeng, Hasan, Yang, Meng and Kvinge extends this to every shape whose second…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-18.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Stanley-18 · Immanants of Jacobi–Trudi matrices · Representations &amp; symmetric functions"><meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,7 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=b8fb65c2928a" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=77020ebcb1cb" defer></script>
+<script src="/assets/problems.js?v=013e5a058a33" defer></script>
 <script src="/assets/welcome.js?v=6017eb355e94" defer></script>
 <script src="/assets/workspace.js?v=fe8235dbaec7" defer></script>
 </head>
@@ -43,21 +43,25 @@
 <h1>Stanley-18 · Immanants of Jacobi–Trudi matrices</h1><div class="paper-actions"><a href="/read/stanley-18.html">Explore interactive paper →</a></div><div class="paper-preview"><strong>Follow the hook case</strong><span>Reduction for hook shapes</span></div>
 <p>Partial · Lean 4 — No project listed · Partial results</p>
 <p>Posed by · John Stembridge (1992)</p>
-<p>Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. The case of arbitrary Schur coefficients remains open.</p>
-<p>Catalogue review · 2026-12-16</p>
+<p>Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. A November 2026 preprint by Zeng, Hasan, Yang, Meng and Kvinge extends this to every shape whose second row has at most two boxes. The case of arbitrary Schur coefficients remains open.</p>
+<p>Catalogue review · 2026-12-24</p>
 <h2 id="question">Question</h2>
 <p>For partitions $\mu\subseteq\lambda$ with $\ell(\lambda)\le n$, the Jacobi–Trudi matrix is $H_{\lambda/\mu}=\big(h_{\lambda_i-\mu_j-i+j}\big)_{i,j=1}^{n}$, where $h_k$ is the complete homogeneous symmetric function, $h_0=1$ and $h_k=0$ for $k&lt;0$; then $\det H_{\lambda/\mu}=s_{\lambda/\mu}$.</p>
 <p>For $\nu\vdash n$, $\operatorname{Imm}_\nu(A)=\sum_{w\in S_n}\phi^\nu(w)\,a_{1,w(1)}\cdots a_{n,w(n)}$ is the monomial immanant, where $\phi^\nu$ is the monomial virtual character of $S_n$ (Frobenius characteristic $m_\nu$).</p>
 <p>A symmetric function is $s$-positive if its Schur expansion has nonnegative coefficients.</p>
 <p>Question (Stembridge). Let $\mu\subseteq\lambda$ with $\ell(\lambda)\le n$ and let $\nu\vdash n$. Is $\operatorname{Imm}_\nu(H_{\lambda/\mu})$ $s$-positive?</p>
+<p>Hook shapes. Lesnevich (2024) wrote each immanant character indexed by a hook as a nonnegative integer sum of Stanley–Stembridge characters. With Hikita’s theorem, the coefficient of $s_\theta$ is nonnegative for every hook $\theta$.</p>
+<p>Second row at most two. Zeng, Hasan, Yang, Meng and Kvinge (arXiv preprint, November 2026, §4.5) report the same for every $\theta$ with $\theta_2\le2$ and every skew shape, again by a decomposition into Stanley–Stembridge characters. The preprint has not been refereed.</p>
+<p>Shapes with $\theta_2\ge3$ are not covered by these results. The smallest is $\theta=(3,3)$.</p>
 <h2>Partial solution</h2>
 <h3>Solved so far</h3><ul><li>Hook shapes: their weights are never negative, in every grid. (Lesnevich, with Hikita’s theorem)</li><li>Every shape whose second row has at most two boxes. (arXiv 2611.33966, a November 2026 preprint)</li></ul>
 <h3>Still open</h3><ul><li>The weights of all other shapes. The smallest is two rows of three.</li><li>Stembridge’s full question: is every weight zero or more, for every grid and every immanant?</li></ul>
 <h2>References and resources</h2>
 <p><a href="https://doi.org/10.4153/CJM-1992-066-1">J. R. Stembridge, Some conjectures for immanants, Canad. J. Math. 44 (1992), 1079–1099.</a></p>
-<p><a href="https://www.numdam.org/item/10.5802/alco.331.pdf">Immanants of Jacobi–Trudi matrices</a> · Lesnevich gives a reduction for hook shapes.</p>
+<p><a href="https://www.numdam.org/item/10.5802/alco.331.pdf">Immanants of Jacobi–Trudi matrices</a> · Lesnevich gives a reduction for hook shapes. A November 2026 preprint extends it to second rows of at most two boxes.</p>
 <p><a href="https://arxiv.org/abs/2410.12758">Stanley–Stembridge theorem</a></p>
 <p><a href="https://arxiv.org/abs/2304.05285v1">Reduction for hook shapes</a></p>
+<p><a href="https://arxiv.org/abs/2611.33966">Shapes with second row at most two (preprint, §4.5)</a></p>
 <p><a href="/read/stanley-18.html">Follow the hook case</a> · Reduction for hook shapes</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/stanley-18-problem.mp4">Problem video</a></p>

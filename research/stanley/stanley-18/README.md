@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 16 December 2026) |
+| Mathematical status | Open · partial (reviewed 24 December 2026) |
 | Year posed (earliest) | 1992 |
 | Year solved/disproved | 2026-12-15 claim (preprint) |
 | Lean 4 in this project | Planned |
@@ -17,9 +17,9 @@ Stanley’s list · Representations & symmetric functions
 
 ## Status
 
-Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. The case of arbitrary Schur coefficients remains open.
+Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. A November 2026 preprint by Zeng, Hasan, Yang, Meng and Kvinge extends this to every shape whose second row has at most two boxes. The case of arbitrary Schur coefficients remains open.
 
-Sources: [numdam.org](https://www.numdam.org/item/10.5802/alco.331.pdf) · [arXiv 2410.12758](https://arxiv.org/abs/2410.12758)
+Sources: [numdam.org](https://www.numdam.org/item/10.5802/alco.331.pdf) · [arXiv 2410.12758](https://arxiv.org/abs/2410.12758) · [arXiv 2611.33966](https://arxiv.org/abs/2611.33966)
 
 ## Work in this folder
 

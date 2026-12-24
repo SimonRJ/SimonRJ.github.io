@@ -6,7 +6,7 @@ Other problems · Extremal set theory
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 20 December 2026) |
+| Mathematical status | Open · partial (reviewed 24 December 2026) |
 | Year posed (earliest) | 1979 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-14.html) · [Film](https://simonrj.github.io/problems/videos/other-14-problem.mp4) |
@@ -16,11 +16,11 @@ Other problems · Extremal set theory
 
 ## Status
 
-In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family, but the full half remains open.
+In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half for families of at most 78 sets, with a Lean proof. The general case remains open.
 
 This separate project proves a stronger lower bound than the paper below. The conjecture asks for at least 50%.
 
-Sources: [doi:10.37236/12232](https://doi.org/10.37236/12232) · [arXiv 2211.09055](https://arxiv.org/abs/2211.09055) · [arXiv 2609.08291](https://arxiv.org/abs/2609.08291) · [aixiv.online](https://aixiv.online/abs/2612.04396) · [github.com/lukeivers/frankl-union-closed-4002-lean4](https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29)
+Sources: [doi:10.37236/12232](https://doi.org/10.37236/12232) · [arXiv 2211.09055](https://arxiv.org/abs/2211.09055) · [arXiv 2609.08291](https://arxiv.org/abs/2609.08291) · [aixiv.online](https://aixiv.online/abs/2612.04396) · [github.com/lukeivers/frankl-union-closed-4002-lean4](https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29) · [doi:10.5281/zenodo.25165886](https://doi.org/10.5281/zenodo.25165886)
 
 ## Work in this folder
 

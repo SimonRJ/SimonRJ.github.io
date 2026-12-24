@@ -3,12 +3,12 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Other-14 · Frankl’s union-closed sets conjecture · Extremal set theory</title>
-<meta name="description" content="Partial · Extremal set theory. In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family, but the full half remains open.">
+<meta name="description" content="Partial · Extremal set theory. In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half…">
 <link rel="canonical" href="https://simonrj.github.io/problems/other-14.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
 <meta property="og:title" content="Other-14 · Frankl’s union-closed sets conjecture · Extremal set theory"><meta property="og:url" content="https://simonrj.github.io/problems/other-14.html">
-<meta property="og:description" content="Partial · Extremal set theory. In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family, but the full half remains open.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-14 · Frankl’s union-closed sets conjecture · Extremal set theory", "url": "https://simonrj.github.io/problems/other-14.html", "description": "Partial · Extremal set theory. In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family, but the full half remains open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta property="og:description" content="Partial · Extremal set theory. In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-14 · Frankl’s union-closed sets conjecture · Extremal set theory", "url": "https://simonrj.github.io/problems/other-14.html", "description": "Partial · Extremal set theory. In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="https://simonrj.github.io/assets/share/other-14.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Other-14 · Frankl’s union-closed sets conjecture · Extremal set theory"><meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,7 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=b8fb65c2928a" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=77020ebcb1cb" defer></script>
+<script src="/assets/problems.js?v=013e5a058a33" defer></script>
 <script src="/assets/welcome.js?v=6017eb355e94" defer></script>
 <script src="/assets/workspace.js?v=fe8235dbaec7" defer></script>
 </head>
@@ -43,8 +43,8 @@
 <h1>Other-14 · Frankl’s union-closed sets conjecture</h1><div class="paper-actions"><a href="/read/other-14.html">Explore interactive paper →</a></div><div class="paper-preview"><strong>The full Other-14 paper, explained</strong><span>The published paper word for word. Every passage and formula opens a plain explanation, with 13 interactive pictures and activities</span></div>
 <p>Partial · Lean 4 — External files · Partial results</p>
 <p>Posed by · Péter Frankl (1979)</p>
-<p>In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family, but the full half remains open.</p>
-<p>Catalogue review · 2026-12-20</p>
+<p>In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half for families of at most 78 sets, with a Lean proof. The general case remains open.</p>
+<p>Catalogue review · 2026-12-24</p>
 <h2 id="question">Question</h2>
 <p>Take a finite family $\mathcal{F}$ of distinct finite sets. At least one member must be nonempty. The family is union-closed if $A\cup B\in\mathcal{F}$ whenever $A,B\in\mathcal{F}$.</p>
 <p>For an element $x$ in the union of the family, let $d(x)$ count how many members contain $x$.</p>
@@ -52,6 +52,7 @@
 <p>Half would be sharp. In the family $\{\varnothing,\{1\},\{2\},\{1,2\}\}$, each element occurs twice. More generally, in a power set, toggling one element pairs every set containing it with one omitting it.</p>
 <p>Gilmer introduced an entropy argument for a universal constant bound. Alweiss, Huang and Sellke proved that some element occurs in at least a $(3-\sqrt{5})/2\approx0.382$ fraction of the family.</p>
 <p>A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990&gt;0.4042$. This remains below $1/2$.</p>
+<p>Small families. A December 2026 preprint by Kaibo Wang reports the full conjecture for every family of at most 78 sets, with no limit on the number of elements. Its author reports a complete Lean 4 proof, made with substantial AI assistance. It has not been refereed, and this site has not rerun the proof.</p>
 <h2>Partial solution</h2>
 <h3>Solved so far</h3><ul><li>Some element is always in at least 38.2% of the sets. Newer preprints reach just over 40.4%. (Alweiss, Huang and Sellke 2024; Shao and Zhou)</li><li>The full 50% for families with at most 78 sets. (December 2026 preprint, checked in Lean)</li></ul>
 <h3>Still open</h3><ul><li>The full half for every family. About ten points of percentage are missing.</li><li>The first method cannot pass 38.2% alone, so new ideas are needed.</li></ul>
@@ -63,6 +64,7 @@
 <p><a href="https://arxiv.org/abs/2211.09055">Gilmer’s first constant bound</a></p>
 <p><a href="https://aixiv.online/abs/2612.04396">Shao and Zhou’s computer-assisted bound (preprint)</a></p>
 <p><a href="https://arxiv.org/abs/2609.08291">Related preprint · arXiv 2609.08291</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.25165886">Families of at most 78 sets (preprint with Lean proof)</a></p>
 <p><a href="/read/other-14.html">The full Other-14 paper, explained</a> · The published paper word for word. Every passage and formula opens a plain explanation, with 13 interactive pictures and activities</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-14-problem.mp4">Problem video</a></p>

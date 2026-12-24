@@ -1527,7 +1527,13 @@
    ],
    "statement": "Problem. Describe the structure of $C^W_{k,\\ell}$ as completely as possible: its dimension, graded Hilbert series and graded character, ring structure, decomposition into $W$-irreducibles, a Gröbner basis of $I^+_W$, resolutions and geometric interpretations, with the main focus on $W=\\mathfrak S_n$ as $k$ and $\\ell$ vary. (Known or conjectured dimensions for $\\mathfrak S_n$ include $n!$ for $(k,\\ell)=(1,0)$, $(n+1)^{n-1}$ for $(2,0)$ and the ordered set partition numbers for $(1,1)$.)",
    "source": "OPAC post, 26 Jan 2020 (OPAC-031)",
-   "checked": true
+   "checked": true,
+   "known": [
+    "One set of each kind, $(k,\\ell)=(1,1)$ and $W=\\mathfrak S_n$. Rhoades and Wilson (2024) computed the bigraded Hilbert series. The total dimension is the number of ordered set partitions of $\\{1,\\ldots,n\\}$.",
+    "Murai, Rhoades and Wilson (arXiv preprint, 2025, revised August 2026) proved that $C^{\\mathfrak S_n}_{1,1}$ is, without its grading, the sign-twisted permutation module on ordered set partitions. They also determined the bigraded $\\mathfrak S_n$-module structure, which settles the Fields Conjectures.",
+    "An October 2026 preprint (arXiv 2610.38875) gives the bigraded Frobenius series for the wreath products $\\mathbb Z_r\\wr\\mathfrak S_n$, again with one set of each kind.",
+    "Zabrocki’s conjecture for $(k,\\ell)=(2,1)$ is still open in general. So are most cases with more sets of variables or other groups."
+   ]
   },
   "illustrated": {
    "steps": [
@@ -2899,7 +2905,12 @@
    ],
    "statement": "Question (Stembridge). Let $\\mu\\subseteq\\lambda$ with $\\ell(\\lambda)\\le n$ and let $\\nu\\vdash n$. Is $\\operatorname{Imm}_\\nu(H_{\\lambda/\\mu})$ $s$-positive?",
    "source": "Stanley survey, Problem 18",
-   "checked": true
+   "checked": true,
+   "known": [
+    "Hook shapes. Lesnevich (2024) wrote each immanant character indexed by a hook as a nonnegative integer sum of Stanley–Stembridge characters. With Hikita’s theorem, the coefficient of $s_\\theta$ is nonnegative for every hook $\\theta$.",
+    "Second row at most two. Zeng, Hasan, Yang, Meng and Kvinge (arXiv preprint, November 2026, §4.5) report the same for every $\\theta$ with $\\theta_2\\le2$ and every skew shape, again by a decomposition into Stanley–Stembridge characters. The preprint has not been refereed.",
+    "Shapes with $\\theta_2\\ge3$ are not covered by these results. The smallest is $\\theta=(3,3)$."
+   ]
   },
   "illustrated": {
    "steps": [
@@ -3771,7 +3782,8 @@
    "known": [
     "Half would be sharp. In the family $\\{\\varnothing,\\{1\\},\\{2\\},\\{1,2\\}\\}$, each element occurs twice. More generally, in a power set, toggling one element pairs every set containing it with one omitting it.",
     "Gilmer introduced an entropy argument for a universal constant bound. Alweiss, Huang and Sellke proved that some element occurs in at least a $(3-\\sqrt{5})/2\\approx0.382$ fraction of the family.",
-    "A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990>0.4042$. This remains below $1/2$."
+    "A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990>0.4042$. This remains below $1/2$.",
+    "Small families. A December 2026 preprint by Kaibo Wang reports the full conjecture for every family of at most 78 sets, with no limit on the number of elements. Its author reports a complete Lean 4 proof, made with substantial AI assistance. It has not been refereed, and this site has not rerun the proof."
    ],
    "source": "Frankl’s conjecture as recorded by Bruhn and Schaudt, pp. 1–2",
    "checked": true

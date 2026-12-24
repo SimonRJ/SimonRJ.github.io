@@ -3,12 +3,12 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OPAC-031 · Coinvariants in commuting and anticommuting variables · Geometry &amp; algebra</title>
-<meta name="description" content="Partial · Geometry &amp; algebra. Rhoades and Wilson computed the Hilbert series for the symmetric group with one commuting and one anticommuting set of variables. The full structure for general groups and numbers of sets remains open.">
+<meta name="description" content="Partial · Geometry &amp; algebra. With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in…">
 <link rel="canonical" href="https://simonrj.github.io/problems/opac-031.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
 <meta property="og:title" content="OPAC-031 · Coinvariants in commuting and anticommuting variables · Geometry &amp; algebra"><meta property="og:url" content="https://simonrj.github.io/problems/opac-031.html">
-<meta property="og:description" content="Partial · Geometry &amp; algebra. Rhoades and Wilson computed the Hilbert series for the symmetric group with one commuting and one anticommuting set of variables. The full structure for general groups and numbers of sets remains open.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-031 · Coinvariants in commuting and anticommuting variables · Geometry & algebra", "url": "https://simonrj.github.io/problems/opac-031.html", "description": "Partial · Geometry & algebra. Rhoades and Wilson computed the Hilbert series for the symmetric group with one commuting and one anticommuting set of variables. The full structure for general groups and numbers of sets remains open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta property="og:description" content="Partial · Geometry &amp; algebra. With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-031 · Coinvariants in commuting and anticommuting variables · Geometry & algebra", "url": "https://simonrj.github.io/problems/opac-031.html", "description": "Partial · Geometry & algebra. With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="https://simonrj.github.io/assets/share/opac-031.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OPAC-031 · Coinvariants in commuting and anticommuting variables · Geometry &amp; algebra"><meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,7 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=b8fb65c2928a" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=77020ebcb1cb" defer></script>
+<script src="/assets/problems.js?v=013e5a058a33" defer></script>
 <script src="/assets/welcome.js?v=6017eb355e94" defer></script>
 <script src="/assets/workspace.js?v=fe8235dbaec7" defer></script>
 </head>
@@ -43,19 +43,25 @@
 <h1>OPAC-031 · Coinvariants in commuting and anticommuting variables</h1><div class="paper-actions"><a href="/read/opac-031.html">Explore interactive paper →</a></div><div class="paper-preview"><strong>What if changing order changes the sign?</strong><span>Coinvariants in commuting and anticommuting variables</span></div>
 <p>Partial · Lean 4 — No project listed · Partial results</p>
 <p>Posed by · Mike Zabrocki (2020)</p>
-<p>Rhoades and Wilson computed the Hilbert series for the symmetric group with one commuting and one anticommuting set of variables. The full structure for general groups and numbers of sets remains open.</p>
-<p>Catalogue review · 2026-12-16</p>
+<p>With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in every degree. The full structure for general groups and more sets of variables remains open.</p>
+<p>Catalogue review · 2026-12-24</p>
 <h2 id="question">Question</h2>
 <p>For $n,k,\ell\ge1$ let $\mathbb C[X_{n\times k};\Theta_{n\times\ell}]$ be generated by commuting variables $x_{i,j}$ ($1\le i\le n$, $1\le j\le k$) and anticommuting variables $\theta_{i,j&#x27;}$ ($1\le j&#x27;\le\ell$): $x$&#x27;s commute with everything and $\theta_{a,b}\theta_{c,d}=-\theta_{c,d}\theta_{a,b}$.</p>
 <p>A finite group $W\subseteq\mathrm{GL}_n$ acts on the first index: $w(x_{i,b})=\sum_j a_{i,j}x_{j,b}$ and $w(\theta_{i,b&#x27;})=\sum_j a_{i,j}\theta_{j,b&#x27;}$ (for $W=\mathfrak S_n$, permutation of the first index).</p>
 <p>$I^+_W$ is the ideal generated by $W$-invariants with zero constant term, and $C^W_{k,\ell}:=\mathbb C[X_{n\times k};\Theta_{n\times\ell}]/I^+_W$ is the coinvariant ring; it is isomorphic as a $W$-module to the corresponding space of harmonics.</p>
 <p>Problem. Describe the structure of $C^W_{k,\ell}$ as completely as possible: its dimension, graded Hilbert series and graded character, ring structure, decomposition into $W$-irreducibles, a Gröbner basis of $I^+_W$, resolutions and geometric interpretations, with the main focus on $W=\mathfrak S_n$ as $k$ and $\ell$ vary. (Known or conjectured dimensions for $\mathfrak S_n$ include $n!$ for $(k,\ell)=(1,0)$, $(n+1)^{n-1}$ for $(2,0)$ and the ordered set partition numbers for $(1,1)$.)</p>
+<p>One set of each kind, $(k,\ell)=(1,1)$ and $W=\mathfrak S_n$. Rhoades and Wilson (2024) computed the bigraded Hilbert series. The total dimension is the number of ordered set partitions of $\{1,\ldots,n\}$.</p>
+<p>Murai, Rhoades and Wilson (arXiv preprint, 2025, revised August 2026) proved that $C^{\mathfrak S_n}_{1,1}$ is, without its grading, the sign-twisted permutation module on ordered set partitions. They also determined the bigraded $\mathfrak S_n$-module structure, which settles the Fields Conjectures.</p>
+<p>An October 2026 preprint (arXiv 2610.38875) gives the bigraded Frobenius series for the wreath products $\mathbb Z_r\wr\mathfrak S_n$, again with one set of each kind.</p>
+<p>Zabrocki’s conjecture for $(k,\ell)=(2,1)$ is still open in general. So are most cases with more sets of variables or other groups.</p>
 <h2>Partial solution</h2>
 <h3>Solved so far</h3><ul><li>One set of x’s with one set of θ’s: the number of pieces for any number of letters, sorted by degree. (Rhoades and Wilson, 2024)</li><li>In that case we also know how shuffles move the pieces around. (Murai, Rhoades and Wilson, 2025)</li></ul>
 <h3>Still open</h3><ul><li>Two sets of x’s with one set of θ’s. Zabrocki made a precise guess in 2019, still unproved.</li><li>The full picture for more sets, and for symmetry groups in general.</li></ul>
 <h2>References and resources</h2>
 <p><a href="https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/">M. Zabrocki, Coinvariants and harmonics, Open Problems in Algebraic Combinatorics (blog), 26 January 2020. https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/</a></p>
-<p><a href="https://arxiv.org/abs/2301.09763">Coinvariants in commuting and anticommuting variables</a> · The cited paper treats the Hilbert series for one set of each kind of variable.</p>
+<p><a href="https://arxiv.org/abs/2301.09763">Coinvariants in commuting and anticommuting variables</a> · The cited paper gives the Hilbert series for one set of each kind of variable. A 2025 preprint gives the module structure.</p>
+<p><a href="https://arxiv.org/abs/2505.24027">Module structure for one set of each kind (preprint)</a></p>
+<p><a href="https://arxiv.org/abs/2610.38875">Wreath products (preprint)</a></p>
 <p><a href="/read/opac-031.html">What if changing order changes the sign?</a> · Coinvariants in commuting and anticommuting variables</p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/opac-031-problem.mp4">Problem video</a></p>

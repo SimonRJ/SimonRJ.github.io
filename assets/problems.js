@@ -2979,20 +2979,22 @@ window.PROBLEMS = [
 "topic": "Geometry & algebra",
 "status": "partial",
 "label": "Partial",
-"explain": "Rhoades and Wilson computed the Hilbert series for the symmetric group with one commuting and one anticommuting set of variables. The full structure for general groups and numbers of sets remains open.",
-"reviewed": "2026-12-16",
+"explain": "With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in every degree. The full structure for general groups and more sets of variables remains open.",
+"reviewed": "2026-12-24",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
 "leanSupplement": "",
 "publication": {
 "label": "Partial results",
-"note": "The cited paper treats the Hilbert series for one set of each kind of variable.",
+"note": "The cited paper gives the Hilbert series for one set of each kind of variable. A 2025 preprint gives the module structure.",
 "url": "https://arxiv.org/abs/2301.09763"
 },
 "sources": [
 "https://arxiv.org/abs/2301.09763",
-"https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/"
+"https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/",
+"https://arxiv.org/abs/2505.24027",
+"https://arxiv.org/abs/2610.38875"
 ],
 "page": "/problems/opac-031.html",
 "original": "https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/",
@@ -3007,12 +3009,21 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Coinvariants in commuting and anticommuting variables",
-"meta": "The cited paper treats the Hilbert series for one set of each kind of variable.",
+"meta": "The cited paper gives the Hilbert series for one set of each kind of variable. A 2025 preprint gives the module structure.",
 "href": "https://arxiv.org/abs/2301.09763",
 "state": "available",
 "badge": "Partial result",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Module structure for one set of each kind (preprint)",
+"href": "https://arxiv.org/abs/2505.24027"
+},
+{
+"title": "Wreath products (preprint)",
+"href": "https://arxiv.org/abs/2610.38875"
+}
+],
+"kind": "paper"
 },
 {
 "title": "What if changing order changes the sign?",
@@ -3033,7 +3044,13 @@ window.PROBLEMS = [
 ],
 "statement": "Problem. Describe the structure of $C^W_{k,\\ell}$ as completely as possible: its dimension, graded Hilbert series and graded character, ring structure, decomposition into $W$-irreducibles, a Gröbner basis of $I^+_W$, resolutions and geometric interpretations, with the main focus on $W=\\mathfrak S_n$ as $k$ and $\\ell$ vary. (Known or conjectured dimensions for $\\mathfrak S_n$ include $n!$ for $(k,\\ell)=(1,0)$, $(n+1)^{n-1}$ for $(2,0)$ and the ordered set partition numbers for $(1,1)$.)",
 "source": "OPAC post, 26 Jan 2020 (OPAC-031)",
-"checked": true
+"checked": true,
+"known": [
+"One set of each kind, $(k,\\ell)=(1,1)$ and $W=\\mathfrak S_n$. Rhoades and Wilson (2024) computed the bigraded Hilbert series. The total dimension is the number of ordered set partitions of $\\{1,\\ldots,n\\}$.",
+"Murai, Rhoades and Wilson (arXiv preprint, 2025, revised August 2026) proved that $C^{\\mathfrak S_n}_{1,1}$ is, without its grading, the sign-twisted permutation module on ordered set partitions. They also determined the bigraded $\\mathfrak S_n$-module structure, which settles the Fields Conjectures.",
+"An October 2026 preprint (arXiv 2610.38875) gives the bigraded Frobenius series for the wreath products $\\mathbb Z_r\\wr\\mathfrak S_n$, again with one set of each kind.",
+"Zabrocki’s conjecture for $(k,\\ell)=(2,1)$ is still open in general. So are most cases with more sets of variables or other groups."
+]
 },
 "partial": {
 "open": [
@@ -5613,20 +5630,21 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "partial",
 "label": "Partial",
-"explain": "Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. The case of arbitrary Schur coefficients remains open.",
-"reviewed": "2026-12-16",
+"explain": "Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. A November 2026 preprint by Zeng, Hasan, Yang, Meng and Kvinge extends this to every shape whose second row has at most two boxes. The case of arbitrary Schur coefficients remains open.",
+"reviewed": "2026-12-24",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
 "leanSupplement": "",
 "publication": {
 "label": "Partial results",
-"note": "Lesnevich gives a reduction for hook shapes.",
+"note": "Lesnevich gives a reduction for hook shapes. A November 2026 preprint extends it to second rows of at most two boxes.",
 "url": "https://www.numdam.org/item/10.5802/alco.331.pdf"
 },
 "sources": [
 "https://www.numdam.org/item/10.5802/alco.331.pdf",
-"https://arxiv.org/abs/2410.12758"
+"https://arxiv.org/abs/2410.12758",
+"https://arxiv.org/abs/2611.33966"
 ],
 "page": "/problems/stanley-18.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=20",
@@ -5641,7 +5659,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Immanants of Jacobi–Trudi matrices",
-"meta": "Lesnevich gives a reduction for hook shapes.",
+"meta": "Lesnevich gives a reduction for hook shapes. A November 2026 preprint extends it to second rows of at most two boxes.",
 "href": "https://www.numdam.org/item/10.5802/alco.331.pdf",
 "state": "available",
 "badge": "Partial result",
@@ -5653,6 +5671,10 @@ window.PROBLEMS = [
 {
 "title": "Reduction for hook shapes",
 "href": "https://arxiv.org/abs/2304.05285v1"
+},
+{
+"title": "Shapes with second row at most two (preprint, §4.5)",
+"href": "https://arxiv.org/abs/2611.33966"
 }
 ],
 "kind": "paper"
@@ -5676,7 +5698,12 @@ window.PROBLEMS = [
 ],
 "statement": "Question (Stembridge). Let $\\mu\\subseteq\\lambda$ with $\\ell(\\lambda)\\le n$ and let $\\nu\\vdash n$. Is $\\operatorname{Imm}_\\nu(H_{\\lambda/\\mu})$ $s$-positive?",
 "source": "Stanley survey, Problem 18",
-"checked": true
+"checked": true,
+"known": [
+"Hook shapes. Lesnevich (2024) wrote each immanant character indexed by a hook as a nonnegative integer sum of Stanley–Stembridge characters. With Hikita’s theorem, the coefficient of $s_\\theta$ is nonnegative for every hook $\\theta$.",
+"Second row at most two. Zeng, Hasan, Yang, Meng and Kvinge (arXiv preprint, November 2026, §4.5) report the same for every $\\theta$ with $\\theta_2\\le2$ and every skew shape, again by a decomposition into Stanley–Stembridge characters. The preprint has not been refereed.",
+"Shapes with $\\theta_2\\ge3$ are not covered by these results. The smallest is $\\theta=(3,3)$."
+]
 },
 "partial": {
 "open": [
@@ -9263,8 +9290,8 @@ window.PROBLEMS = [
 "topic": "Extremal set theory",
 "status": "partial",
 "label": "Partial",
-"explain": "In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family, but the full half remains open.",
-"reviewed": "2026-12-20",
+"explain": "In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half for families of at most 78 sets, with a Lean proof. The general case remains open.",
+"reviewed": "2026-12-24",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -9280,7 +9307,8 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2211.09055",
 "https://arxiv.org/abs/2609.08291",
 "https://aixiv.online/abs/2612.04396",
-"https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29"
+"https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29",
+"https://doi.org/10.5281/zenodo.25165886"
 ],
 "page": "/problems/other-14.html",
 "original": "https://arxiv.org/pdf/1309.3297#page=2",
@@ -9324,6 +9352,10 @@ window.PROBLEMS = [
 {
 "title": "Related preprint · arXiv 2609.08291",
 "href": "https://arxiv.org/abs/2609.08291"
+},
+{
+"title": "Families of at most 78 sets (preprint with Lean proof)",
+"href": "https://doi.org/10.5281/zenodo.25165886"
 }
 ],
 "kind": "paper"
@@ -9348,7 +9380,8 @@ window.PROBLEMS = [
 "known": [
 "Half would be sharp. In the family $\\{\\varnothing,\\{1\\},\\{2\\},\\{1,2\\}\\}$, each element occurs twice. More generally, in a power set, toggling one element pairs every set containing it with one omitting it.",
 "Gilmer introduced an entropy argument for a universal constant bound. Alweiss, Huang and Sellke proved that some element occurs in at least a $(3-\\sqrt{5})/2\\approx0.382$ fraction of the family.",
-"A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990>0.4042$. This remains below $1/2$."
+"A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990>0.4042$. This remains below $1/2$.",
+"Small families. A December 2026 preprint by Kaibo Wang reports the full conjecture for every family of at most 78 sets, with no limit on the number of elements. Its author reports a complete Lean 4 proof, made with substantial AI assistance. It has not been refereed, and this site has not rerun the proof."
 ],
 "source": "Frankl’s conjecture as recorded by Bruhn and Schaudt, pp. 1–2",
 "checked": true
