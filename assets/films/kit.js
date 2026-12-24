@@ -55,6 +55,19 @@ function poly(c, x = 'q') {
   return out.join('') || '0';
 }
 
+// How many partitions of n have each score from −n to n: the crank (kind 1) or the rank (kind 3), from their known formulas.
+const partitionCounts = n => { const w = [1, ...Array(n).fill(0)]; for (let k = 1; k <= n; k++) for (let i = k; i <= n; i++) w[i] += w[i - k]; return w; };
+function tally(n, kind) {
+  const w = partitionCounts(n), P = i => i < 0 ? 0 : w[i], out = {};
+  for (let m = -n; m <= n; m++) { let v = 0; for (let k = 1; k <= n; k++) { const e = k * (kind * k - 1) / 2 + Math.abs(m) * k; v += (k % 2 ? 1 : -1) * (P(n - e) - P(n - e - k)); } out[m] = v; }
+  return out;
+}
+// Cut piles of blocks into runs: each run takes one block from len piles, gap apart, starting at the lowest pile left. Null if that fails.
+function cutRuns(counts, len, gap = 1) {
+  const left = {...counts}, level = {}, runs = [];
+  for (;;) { const from = Object.keys(left).map(Number).filter(s => left[s] > 0).sort((a, b) => a - b)[0]; if (from === undefined) return runs; const run = span(len).map(i => from + i * gap); for (const s of run) if (!(left[s]-- > 0)) return null; runs.push(run.map(s => [s, (level[s] = (level[s] ?? -1) + 1)])); }
+}
+
 /* ---------- drawing ---------- */
 const C = {ink: '#17283c', soft: '#546675', line: '#94b5ae', faint: '#cbdad5', paper: '#fcfcf8', mint: '#dcece6', teal: '#36776e', deep: '#0a645a', gold: '#eab45f', brown: '#89561a', rust: '#c17f25', sand: '#fdf0d6', red: '#c0501f', blush: '#fde8dc', blue: '#3b6fb5', sky: '#dbe7f6', plum: '#7d5a9e', lilac: '#ece2f3'};
 const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -111,6 +124,20 @@ function bars(g, list, o) {
     if (tall > .3) g.box(left, v < 0 ? y : y - tall, wide, tall, fill, edge, 3); if (values) g.fade(a, () => g.text(x + (i + .5) * step, v < 0 ? y + tall + size * .8 : y - tall - size * .8, minus(v), size)); if (name) g.text(x + (i + .5) * step, v < 0 ? y - size * .8 : y + size, name(i), size, C.soft, 'center', 500); });
   g.line([[x, y], [x + w, y]], C.line, 2.5);
 }
+const HUES = [[C.mint, C.teal], [C.gold, C.brown], [C.sky, C.blue], [C.lilac, C.plum], [C.blush, C.red], [C.sand, C.rust]];
+// Blocks piled up by their score. With runs, each run gets its own colour, and split (0 to 1) pulls the runs apart into rows.
+function piles(g, counts, {cx = 290, y = 330, dx = 26, h = 22, k = () => 1, look, runs, split = 0, top = 40, rowGap = 40, axis = 1, every = 1, size = 17} = {}) {
+  const scores = Object.keys(counts).map(Number).filter(s => counts[s]).sort((a, b) => a - b), X = s => cx + s * dx, draw = (s, l, yy, [fill, edge]) => g.box(X(s) - dx / 2 + 1, yy - h + 1, dx - 2, h - 2, fill, edge, Math.min(4, h / 4), h > 9 ? 1.6 : .8);
+  if (runs) runs.forEach((run, r) => run.forEach(([s, l]) => g.fade(k(s, l), () => draw(s, l, mix(y - l * h, top + r * rowGap + h, split), HUES[r % 6]))));
+  else for (const s of scores) span(counts[s]).forEach(l => g.fade(k(s, l), () => draw(s, l, y - l * h, look ? look(s, l) : HUES[0])));
+  if (axis) { const lo = scores[0], hi = scores.at(-1); g.line([[X(lo) - dx * .6, y + 1], [X(hi) + dx * .6, y + 1]], C.line, 2.5); for (let s = lo; s <= hi; s++) if (s % every === 0) g.text(X(s), y + 17, minus(s), size, C.soft, 'center', 500); }
+}
+// Places on a circle with words in them, joined clockwise. Joins listed in marks (1 for the first place) are red, up to the join number shown.
+function wheel(g, cx, cy, r, words, marks = [], {size = 24, z = 21, shown = 99, names = false} = {}) {
+  const n = words.length, gap = (z + 5) / r;
+  span(n).forEach(i => { const a = 2 * Math.PI * i / n - Math.PI / 2, b = a + 2 * Math.PI / n, on = marks.includes(i + 1) && i < shown; g.arc(cx, cy, r, a + gap, b - gap, on ? C.red : C.line, on ? 6 : 3); const e = b - gap, tip = [cx + r * Math.cos(e), cy + r * Math.sin(e)], d = on ? 9 : 6, u = [-Math.sin(e), Math.cos(e)], v = [Math.cos(e), Math.sin(e)]; g.area([[tip[0] + u[0] * d, tip[1] + u[1] * d], [tip[0] + v[0] * d * .7, tip[1] + v[1] * d * .7], [tip[0] - v[0] * d * .7, tip[1] - v[1] * d * .7]], on ? C.red : C.line); });
+  words.forEach((w, i) => { const [x, y] = spot(cx, cy, r, i, n); chip(g, x, y, z, w); if (names) { const q = spot(cx, cy, r + z + 15, i, n); g.text(...q, i + 1, 17, C.soft, 'center', 500); } });
+}
 // Ticks for what is done and empty rings for what is left. items: [[words, done], ...]
 function list(g, s, items, {x = 60, y = 90, gap = 62, from = .3, each = .9, size = 21} = {}) {
   items.forEach(([words, done], i) => g.fade(go(s, from + i * each, from + .5 + i * each), () => {
@@ -126,7 +153,7 @@ function unsolved(g, s, lines, foot = 'No solution yet') {
   lines.forEach((t, i) => g.fade(go(s, .6 + i * .5, 1.1 + i * .5), () => g.text(290, 206 + i * 36, t, 25)));
   g.fade(go(s, 1.4 + lines.length * .5, 2 + lines.length * .5), () => { g.box(170, 330, 240, 48, C.sand, C.rust, 24, 2.5); g.text(290, 354, foot, 23, C.brown, 'center', 700); });
 }
-const K = {character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved};
+const K = {character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, tally, partitionCounts, cutRuns, piles, HUES, wheel};
 
 /* ---------- the player ---------- */
 const PARTS = {p: 'Problem', s: 'Solution', k: 'What’s known', o: 'Still open', l: 'Left to do', d: 'Proposed proof', a: 'Announced'};

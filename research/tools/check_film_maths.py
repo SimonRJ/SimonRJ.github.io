@@ -226,6 +226,176 @@ def _(f):
         if _k == 2: assert sum(abs(w[3][0])+abs(w[3][1]) == 1 for w in walks) == f['loops'] == 8
     assert n == f['counts'] and f['four'] == 100 and len({tuple(p) for p in f['long']}) == len(f['long']) == 21 and all(abs(a[0]-b[0])+abs(a[1]-b[1]) == 1 for a, b in zip(f['long'], f['long'][1:]))
 
+# ---------------------------------------------------------------- scores of partitions
+def rank(l): return l[0]-len(l)
+def crank(l):
+    w = l.count(1); return sum(v > w for v in l)-w if w else l[0]
+def score_counts(n, f): return {str(k): v for k, v in Counter(map(f, parts(n))).items()}
+def tidy(d): return {k: v for k, v in d.items() if v}
+def starts(c, run, gap=1):
+    c = Counter({int(k): v for k, v in c.items()}); out = []
+    while +c:
+        s = min(+c); out.append(s)
+        for i in range(run): assert c[s+i*gap] > 0; c[s+i*gap] -= 1
+    return out
+def hill(c, step=1):                                        # never up on the way out from the middle
+    c = Counter({int(k): v for k, v in c.items()}); m = max(map(abs, c)); return all(c[d*k] >= c[d*(k+step)] for d in (1, -1) for k in range(m+1))
+
+@check('opac-002')
+def _(f):
+    def nudge(n):
+        c = Counter({int(k): v for k, v in score_counts(n, rank).items()})
+        for s in (1, -1): c[s*(n-1)] -= 1; c[s*(n-2)] += 1
+        return tidy({str(k): v for k, v in c.items()})
+    assert f['raw'] == score_counts(9, rank) and tidy(f['fix']) == nudge(9) and [r[0] for r in f['runs']] == starts(f['fix'], 5) == [-7, -4, -2, -2, 0, 3] and hill(f['fix'])
+    assert tidy(f['twelve']) == nudge(12) and f['seven'] == starts(f['twelve'], 7) and len(f['seven']) == 11
+    assert tidy(f['big']) == score_counts(39, rank) and f['count'] == sum(f['big'].values()) == 31185 and all(f['big'][str(m)] >= f['big'][str(m+1)] for m in range(0, 37)) and f['show'] == [[5, 2, 1, 1], 1]
+    for n in range(4, 45, 5): starts(nudge(n), 5)
+    for n in range(5, 45, 7): starts(nudge(n), 7)
+    assert set(Counter(int(k) % 5 for k, v in f['fix'].items() for _ in range(v)).values()) == {6}
+
+@check('opac-003')
+def _(f):
+    assert tidy(f['nine']) == score_counts(9, crank) and [r[0] for r in f['runs']] == starts(f['nine'], 5, 2) == [-9, -6, -5, -3, -2, 1] and tidy(f['fourteen']) == score_counts(14, crank) and f['more'] == len(starts(f['fourteen'], 5, 2)) == 27
+    assert f['five'] == [[list(l), crank(l)] for l in parts(4)] and f['show'] == [[4, 2, 1, 1, 1], -2] and tidy(f['big']) == score_counts(44, crank) and sum(f['big'].values()) == 75175
+    assert hill(f['even'], 2) and hill(f['odd'], 2) and all(f['big'][str(m)] >= f['big'][str(m+1)] for m in range(0, 42))
+    assert set(Counter(int(k) % 5 for k, v in f['nine'].items() for _ in range(v)).values()) == {6}
+    for n in range(4, 45, 5): starts(score_counts(n, crank), 5, 2)
+
+@check('opac-004')
+def _(f):
+    def move(n, t):
+        c = Counter({int(k): v for k, v in score_counts(n, crank).items()})
+        for s in (1, -1): c[s*n] -= 1; c[s*(n-t)] += 1
+        return tidy({str(k): v for k, v in c.items()})
+    for t, row in f['ways'].items(): assert all(w == ways(n) and w % int(t) == 0 for n, w in row)
+    assert f['five'] == [[list(l), crank(l)] for l in parts(4)] and tidy(f['nine']) == score_counts(9, crank) and tidy(f['moved']) == move(9, 5) and f['runs'] == starts(f['moved'], 5) == [-7, -5, -3, -1, 1, 3]
+    assert starts(f['six'], 11) == [-5] and tidy(f['six']) == move(6, 11) and tidy(f['twelve']) == move(12, 7) and f['sevens'] == starts(f['twelve'], 7) and len(f['sevens']) == 11 and f['big'] == 75175 and crank((2, 1, 1)) == -2 and crank((3, 1)) == 0
+    for t, r in ((5, 4), (7, 5), (11, 6)):
+        for n in range(r, 42, t): starts(move(n, t), t)
+
+@check('opac-005')
+def _(f):
+    def look(l):
+        at = [(i, j) for i, v in enumerate(l) for j in range(v)]; r = [sum((j-i) % 5 == k for i, j in at) for k in range(5)]; return sum((-1)**i*(v % 2) for i, v in enumerate(l)), r, 1+2*(r[0]-r[4])+r[1]-r[3]
+    def teams(n):
+        t = defaultdict(Counter)
+        for l in parts(n): b, _r, c = look(l); t[str(b)][str(c)] += 1
+        return {b: dict(c) for b, c in t.items()}
+    b, r, c = look((4, 3, 2)); assert f['show'] == [[4, 3, 2], b, r, c] and (b, c) == (-1, 1) and f['nine'] == teams(9) and f['fourteen'] == teams(14)
+    for b, s in f['runs'].items(): assert s == starts(f['nine'][b], 5)
+    assert f['runs']['-1'] == [0, 0] and f['runs']['1'] == [-2, 0, 0, 2] and f['more'] == {b: len(starts(c, 5)) for b, c in f['fourteen'].items()} and {b: sum(c.values()) for b, c in f['fourteen'].items()} == {'-2': 5, '0': 110, '2': 20}
+    assert f['four'] == [[list(l), 0, look(l)[2]] for l in parts(4)] and sorted(x[2] for x in f['four']) == [0, 1, 2, 3, 4]
+    for n in (19, 24, 29):
+        for c in teams(n).values(): starts(c, 5)
+
+@check('opac-007')
+def _(f):
+    def endings(n, r):
+        todo = {(0,)*n}; seen = set(); ends = set()
+        while todo:
+            c = todo.pop(); seen.add(c); stuck = True
+            for p in set(c):
+                for pick in combinations([i for i in range(n) if c[i] == p], 2*r):
+                    stuck = False; d = list(c)
+                    for q, i in enumerate(pick): d[i] += -1 if q < r else 1
+                    if tuple(d) not in seen: todo.add(tuple(d))
+            if stuck: ends.add(c)
+        return ends
+    for n, r, moves, end in f['games']:
+        c = [0]*n
+        for m in moves:
+            m = [x-1 for x in m]; assert len({c[i] for i in m}) == 1 and m == sorted(m) and len(m) == 2*r
+            for q, i in enumerate(m): c[i] += -1 if q < r else 1
+        assert c == end and max(Counter(c).values()) < 2*r
+        if n % (2*r) == 0: assert c == sorted(c) and set(Counter(c).values()) == {r}
+    assert len(endings(6, 2)) == f['endings'] == 15 and endings(8, 2) == {tuple(f['games'][0][3])} and endings(4, 1) == {(-2, -1, 1, 2)} and f['games'][0][3] == f['games'][1][3] and f['games'][2][3] != f['games'][3][3]
+
+@check('opac-008')
+def _(f):
+    def size(rows):                                          # rank of a matrix, by elimination with fractions
+        rows = [[Fraction(v) for v in r] for r in rows]; n = 0
+        for c in range(len(rows[0]) if rows else 0):
+            p = next((i for i in range(n, len(rows)) if rows[i][c]), None)
+            if p is None: continue
+            rows[n], rows[p] = rows[p], rows[n]
+            for i in range(n+1, len(rows)):
+                if rows[i][c]: q = rows[i][c]/rows[n][c]; rows[i] = [a-q*b for a, b in zip(rows[i], rows[n])]
+            n += 1
+        return n
+    for g in f['grids']:
+        k, l = g['k'], g['l']; box = [t for t in product(range(l, -1, -1), repeat=k) if list(t) == sorted(t, reverse=True)]
+        def times(v, r):                                     # Pieri: add r squares, at most one to each row
+            out = Counter()
+            for t, c in v.items():
+                for rows in combinations(range(k), r):
+                    u = tuple(x+(i in rows) for i, x in enumerate(t))
+                    if max(u) <= l and all(a >= b for a, b in zip(u, u[1:])): out[u] += c
+            return out
+        assert g['size'] == [sum(sum(t) == d for t in box) for d in range(k*l+1)]
+        def dims(m):
+            out = []
+            for d in range(k*l+1):
+                basis = [t for t in box if sum(t) == d]; rows = []
+                for p in parts(d):
+                    if not p or p[0] <= m:
+                        v = Counter({(0,)*k: 1})
+                        for r in p: v = times(v, r)
+                        rows.append([v[t] for t in basis])
+                out.append(size(rows))
+            return out
+        d = [dims(m) for m in range(k+1)]; assert g['layers'] == [[a-b for a, b in zip(d[m], d[m-1])] for m in range(1, k+1)] and d[k] == g['size'] and d[0] == [1]+[0]*(k*l)
+    assert [sum(g['size']) for g in f['grids']] == [6, 10, 20]
+
+def schur(shape, n):
+    """The Schur polynomial in n letters, from fillings that never fall along a row and rise down a column."""
+    cells = [(i, j) for i, v in enumerate(shape) for j in range(v)]; out = Counter()
+    def put(k, t):
+        if k == len(cells): e = [0]*n; [e.__setitem__(v, e[v]+1) for v in t.values()]; out[tuple(e)] += 1; return
+        i, j = cells[k]
+        for v in range(max(t.get((i, j-1), 0), t.get((i-1, j), -1)+1), n): t[i, j] = v; put(k+1, t); del t[i, j]
+    put(0, {}); return out
+def poly_times(a, b):
+    out = Counter()
+    for x, c in a.items():
+        for y, d in b.items(): out[tuple(p+q for p, q in zip(x, y))] += c*d
+    return out
+def in_shapes(p, n):
+    """Write a symmetric polynomial with Schur polynomials."""
+    p = Counter(p); out = Counter()
+    while +p or any(p.values()):
+        top = max(k for k, v in p.items() if v); c = p[top]; s = tuple(v for v in top if v); out[s] += c
+        for k, v in schur(s, n).items(): p[k] -= c*v
+    return out
+def product_of(name, n):
+    p = Counter({(0,)*n: 1})
+    for t in name.split('×'): p = poly_times(p, schur(tuple(map(int, t)), n))
+    return in_shapes(p, n)
+
+@check('opac-009')
+def _(f):
+    h = f['numbers']; assert h[:4] == [1, 2, 4, 8] and all(b == 2*a for a, b in zip(h, h[1:])) and f['zero'] == h[2]*h[1]-h[3]*h[0] == 0 and all(v >= 0 for _, v in f['values'])
+    assert schur((2,), 2) == Counter({(2, 0): 1, (1, 1): 1, (0, 2): 1}) and schur((1, 1), 2) == Counter({(1, 1): 1}) and product_of('1×1', 2) == Counter({(2,): 1, (1, 1): 1})
+    assert product_of('2×1', 3)-schur((), 3) and product_of('2×1', 3) == Counter({(3,): 1, (2, 1): 1})                      # so 21 = 2×1 − 3
+    assert f['cross'] == [[4, 2], [3, 1]] and f['crossed'] == [True, False, False]
+
+@check('opac-010')
+def _(f):
+    three = [(3,), (2, 1), (1, 1, 1)]
+    for name, v in f['products']: assert [product_of(name, 4)[s] for s in three] == v
+    keys = [(4,), (3, 1), (2, 2), (2, 1, 1), (1, 1, 1, 1)]; vec = lambda name: [product_of(name, 4)[k] for k in keys]; top = f['four']['top']
+    assert [vec(t) for t in top] == [[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 1, 1]]
+    def every(n, low=(9,)):                                  # all products of shapes with at most three rows
+        if n == 0: yield (); return
+        for k in range(1, n+1):
+            for s in parts(k):
+                if len(s) <= 3 and (len(s), s) <= low:
+                    for r in every(n-k, (len(s), s)): yield (s,)+r
+    seen = 0
+    for p in every(4): v = vec('×'.join(''.join(map(str, s)) for s in p)); assert v[3] >= v[4] >= 0 and min(v) >= 0; seen += 1   # each is a mix of the five corners
+    assert seen > 10 and f['terms'] == [2, 6]
+    for name, m in f['four']['inside']: assert vec(name) == [sum(c*vec(t)[i] for t, c in m.items()) for i in range(5)]
+
 if __name__ == '__main__':
     js = r'''const fs=require('fs'),vm=require('vm'),d=process.argv[1],window={},page=vm.createContext({window});vm.runInContext(fs.readFileSync(d+'kit.js','utf8'),page);page.films=window.films;
     for(const n of fs.readdirSync(d))if(!['kit.js','list.js'].includes(n))vm.runInContext(fs.readFileSync(d+n,'utf8'),page,{filename:n});

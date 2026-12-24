@@ -1,7 +1,15 @@
 // Written by research/tools/stamp_films.py. All the films, in the order of the register.
 films.LIST = [
  {"id": "opac-001", "source": "OPAC-001", "name": "Ranks on a clock", "kind": "Solved or disproved", "file": "/assets/films/opac-001.js?v=87c6e00d238f"},
+ {"id": "opac-002", "source": "OPAC-002", "name": "Runs of five in a hill", "kind": "Solved or disproved", "file": "/assets/films/opac-002.js?v=94773c5d0bad"},
+ {"id": "opac-003", "source": "OPAC-003", "name": "Runs with every second step", "kind": "Solved or disproved", "file": "/assets/films/opac-003.js?v=d96cdb4d3dca"},
+ {"id": "opac-004", "source": "OPAC-004", "name": "The numbers 5, 7 and 11", "kind": "Solved or disproved", "file": "/assets/films/opac-004.js?v=021a38c0b496"},
+ {"id": "opac-005", "source": "OPAC-005", "name": "Chessboard teams", "kind": "Solved or disproved", "file": "/assets/films/opac-005.js?v=9cc4b2500886"},
  {"id": "opac-006", "source": "OPAC-006", "name": "The pile that sorts itself", "kind": "Solved or disproved", "file": "/assets/films/opac-006.js?v=167997bbdb76"},
+ {"id": "opac-007", "source": "OPAC-007", "name": "Sorting four at a time", "kind": "Solved or disproved", "file": "/assets/films/opac-007.js?v=4066ecc94843"},
+ {"id": "opac-008", "source": "OPAC-008", "name": "Building shapes layer by layer", "kind": "Solved or disproved", "file": "/assets/films/opac-008.js?v=1a83c477017f"},
+ {"id": "opac-009", "source": "OPAC-009", "name": "Products that nothing can replace", "kind": "Solved or disproved", "file": "/assets/films/opac-009.js?v=15f8a08cf4dd"},
+ {"id": "opac-010", "source": "OPAC-010", "name": "Corners with three rows", "kind": "Still open", "file": "/assets/films/opac-010.js?v=3f57b8fb3781"},
  {"id": "opac-018", "source": "OPAC-018", "name": "Shadows that never double", "kind": "Solved or disproved", "file": "/assets/films/opac-018.js?v=23f77f2b6d75"},
  {"id": "opac-038", "source": "OPAC-038", "name": "The most minus signs", "kind": "Solved or disproved", "file": "/assets/films/opac-038.js?v=98e580cf5c3f"},
  {"id": "other-01", "source": "Other-01", "name": "Turning a fold inside out", "kind": "Solved or disproved", "file": "/assets/films/other-01.js?v=86e20d9f5409"},

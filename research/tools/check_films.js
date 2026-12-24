@@ -4,7 +4,7 @@
 // 3. every problem's film says what it should: an open problem never shows a solution, and a solved one does.
 const fs = require('fs'), vm = require('vm'), path = require('path');
 let clock = 1000, queue = [], drawn = 0;
-const strict = new Proxy({}, {get: (o, k) => k in o ? o[k] : (...a) => {
+const strict = new Proxy({measureText: t => ({width: 10 * t.length})}, {get: (o, k) => k in o ? o[k] : (...a) => {
   if (a.some(x => typeof x === 'number' && !Number.isFinite(x)) || k === 'arc' && a[2] < 0) throw Error(String(k) + ' ' + a);
   drawn++;
 }, set: (o, k, v) => (o[k] = v, true)});
@@ -36,7 +36,10 @@ function play(root, bar, id, long) {
   if (Math.abs(bar.value - long) > 1e-9) throw Error(`${id} stopped at ${bar.value} of ${long} s`);
 }
 let seconds = 0;
-for (const id of names) {
+const spread = !only.length && Array.from({length: 4}, (_, k) => names.filter((_, i) => i % 4 === k)).filter(x => x.length)     // all films: four at a time, each part in its own process
+  .map(ids => new Promise((done, fail) => require('child_process').execFile(process.execPath, [__filename, ...ids], (e, out, err) => { process.stdout.write(out.split('\n').filter(l => l.startsWith('ok')).join('\n') + '\n'); e ? fail(Error(err)) : done(); })));
+if (spread) for (const id of names) seconds += FILMS[id].scenes.reduce((a, x) => a + x[0], 0);
+for (const id of spread ? [] : names) {
   const f = FILMS[id]; if (!f || !status[id]) throw Error('no film or no problem ' + id); if (only.length && !only.includes(id)) continue;
   const parts = f.scenes.map(x => x[1]).join(''); if (!MAY[status[id]].test(parts)) throw Error(`${id} is ${status[id]}, but its film has the parts ${parts}`);
   f.scenes.forEach(([d, , say, paint], i) => { if (say.length > 155) throw Error(`${id}, scene ${i + 1}: caption of ${say.length} letters`); for (let k = 0; k <= d * 20; k++) try { pen.start(); paint(pen, k / 20); } catch (e) { throw Error(`${id}, scene ${i + 1}, ${k / 20} s: ${e.message}`); } });
@@ -50,4 +53,4 @@ async function overview() {     // the section on the overview page: every film 
   if (dots.length !== LIST.length) throw Error('the circles do not show every film');
   console.log(names.length, 'films,', Math.round(seconds / 60), 'minutes, all in the overview circles;', left.length, 'problems without a film', left.length < 20 ? left.join(' ') : '');
 }
-(only.length ? Promise.resolve() : overview()).then(() => console.log(drawn, 'drawing steps, no errors'), e => { console.error(e); process.exit(1); });
+(spread ? Promise.all([...spread, overview()]) : Promise.resolve()).then(() => console.log(drawn, 'drawing steps, no errors'), e => { console.error(e); process.exit(1); });
