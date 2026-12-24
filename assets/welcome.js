@@ -59,6 +59,10 @@
         el('span',{class:'collection-n',text:items.length+' problems'}),el('span',{'aria-hidden':'true',class:'arr',text:'→'})
       ]));
     }
+    collections.append(el('a',{class:'collection',href:'/simons-six/'},[
+      el('div',{},[el('h3',{text:'Simon’s Six'}),el('p',{text:'Six new conjectures by Simon Watts'})]),
+      el('span',{class:'collection-n',text:'6 problems'}),el('span',{'aria-hidden':'true',class:'arr',text:'→'})
+    ]));
     const recent=el('section',{class:'recent'},[
       el('div',{class:'sec-top'},[el('h2',{text:'Recent reviews'}),el('a',{href:'/problems/?sort=recent',text:'View all →'})])
     ]);

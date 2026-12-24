@@ -19,10 +19,10 @@ window.playground = function () {
   // One numbered circle for every film, with a tab for each collection. The colour says where the problem stands today.
   node('h3', {class: 'play-choose'}, root, 'Choose a problem');
   const map = node('nav', {class: 'play-map', 'aria-label': 'All animations'}, root), dots = {}, here = LIST.map(f => f.kind), rows = {}, tabs = {};
-  const bar = node('div', {class: 'play-tabs', role: 'group', 'aria-label': 'Collection'}, map), setOf = f => f.source.split('-')[0];
+  const bar = node('div', {class: 'play-tabs', role: 'group', 'aria-label': 'Collection'}, map), setOf = f => f.source.split('-')[0], SETS = {SS: 'Simon’s Six'};
   const open = set => { for (const s in rows) { rows[s].hidden = s !== set; tabs[s].setAttribute('aria-pressed', String(s === set)); } };
   for (const set of new Set(LIST.map(setOf))) {
-    const row = rows[set] = node('div', {class: 'play-dots', role: 'group', 'aria-label': set + ' problems'}, map), tab = tabs[set] = node('button', {type: 'button'}, bar, set);
+    const row = rows[set] = node('div', {class: 'play-dots', role: 'group', 'aria-label': (SETS[set] || set) + ' problems'}, map), tab = tabs[set] = node('button', {type: 'button'}, bar, SETS[set] || set);
     node('small', {}, tab, String(LIST.filter(f => setOf(f) === set).length)); tab.onclick = () => open(set);
     LIST.forEach((f, i) => { const [a, n] = f.source.split('-'); if (a === set) (dots[f.id] = node('button', {type: 'button', class: 'dot ' + LOOK[f.kind], title: f.source + ' · ' + f.name, 'aria-label': f.source + ', ' + f.name + ', ' + f.kind}, row, String(+n))).onclick = () => { if (panel.getBoundingClientRect().top < 0) root.scrollIntoView({behavior: still ? 'auto' : 'smooth'}); return choose(i); }; });
   }
@@ -36,7 +36,7 @@ window.playground = function () {
     title.textContent = f.name; tag.replaceChildren(); node('i', {class: 'dot ' + LOOK[f.kind]}, tag); node('span', {}, tag, f.source + ' · ' + f.kind); open(setOf(f)); for (const id in dots) dots[id].setAttribute('aria-pressed', id === f.id); panel.setAttribute('aria-label', f.name);
     return load(f).then(() => {
       if (mine !== call) return;
-      panel.replaceChildren(); film = player(panel, FILMS[f.id], {href: '/problems/' + f.id + '.html', source: 'Open ' + f.source, fine: 3, ended: () => { if (free) wait = setTimeout(() => { if (free && seen) turn(index + 1, true); }, 2500); }});
+      panel.replaceChildren(); film = player(panel, FILMS[f.id], {href: f.page || '/problems/' + f.id + '.html', source: 'Open ' + f.source, fine: 3, ended: () => { if (free) wait = setTimeout(() => { if (free && seen) turn(index + 1, true); }, 2500); }});
       if (at) film.seek(at); if (start || free && seen) film.run(true);
       if (free) load(LIST[mod(index + 1, LIST.length)]).catch(() => {});       // the next one in the row is ready in time
     }, () => { if (mine === call) { panel.replaceChildren(); node('p', {class: 'play-words'}, panel, 'This animation did not load. Please try another one.'); } });

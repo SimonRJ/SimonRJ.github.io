@@ -6,6 +6,7 @@ import csv, json, re
 from hashlib import sha256
 from pathlib import Path
 from library_pages import films_for
+from six_text import records as SIX
 ROOT = Path(__file__).resolve().parents[2]
 ref = lambda n: '/assets/'+n+'?v='+sha256((ROOT/'assets'/n).read_bytes()).hexdigest()[:12]
 KIND = {'Solved': 'Solved or disproved', 'Disproved': 'Solved or disproved', 'Open': 'Still open', 'Open · partial': 'Partly solved', 'Proof proposed': 'Proof not yet confirmed', 'Announced': 'Proof not yet confirmed'}
@@ -15,7 +16,12 @@ for r in csv.DictReader((ROOT/'problems/register.csv').open(encoding='utf-8')):
     if f.exists():
         name = re.search(r"return \{name: '([^']+)'", f.read_text(encoding='utf-8'))
         rows.append({'id': i, 'source': r['Problem'], 'name': name[1], 'kind': KIND[r['Mathematical status']], 'file': ref('films/'+i+'.js')})
-(ROOT/'assets/films/list.js').write_text('// Written by research/tools/stamp_films.py. All the films, in the order of the register.\nfilms.LIST = [\n'+',\n'.join(' '+json.dumps(r, ensure_ascii=False) for r in rows)+'\n];\n', encoding='utf-8')
+# Simon's Six: his own conjectures, SS-01 to SS-06, which have their own pages and are all open.
+for k, r in enumerate(SIX, 1):
+    i = f'ss-{k:02d}'; f = ROOT/'assets/films'/(i+'.js')
+    if f.exists():
+        rows.append({'id': i, 'source': i.upper(), 'name': re.search(r"return \{name: '([^']+)'", f.read_text(encoding='utf-8'))[1], 'kind': KIND['Open'], 'page': '/simons-six/'+r['slug']+'/', 'file': ref('films/'+i+'.js')})
+(ROOT/'assets/films/list.js').write_text('// Written by research/tools/stamp_films.py. All the films, in the order of the register, then Simon’s Six.\nfilms.LIST = [\n'+',\n'.join(' '+json.dumps(r, ensure_ascii=False) for r in rows)+'\n];\n', encoding='utf-8')
 SHARED = ['workspace.css','welcome.css','library-nav.css','library.css','discovery.css','discovery.js','library-nav.js','lean/catalog.js','problems.js','welcome.js','workspace.js']
 REFS = {n: ref(n) for n in SHARED}
 pages = changed = 0

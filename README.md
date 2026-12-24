@@ -115,6 +115,7 @@ A film shows a problem and then its solution. For a partly solved problem it sho
 
 - `assets/films/kit.js` holds the drawing kit and the player. `list.js` is the list of all films, written by `stamp_films.py`. Every other file in `assets/films/` is one film, named after its problem.
 - The overview page shows the film on the left and the problems to choose from on the right, or below it on a phone. There is a tab for each collection, and a numbered circle for every film. Green means solved or disproved, orange partly solved, no colour open, and a dashed edge a proof that is not yet confirmed. It loads a film only when it is chosen. A different one opens first each day. They follow each other until a visitor uses a control, and they wait for a press on Play when the visitor’s device asks for reduced motion. `assets/play.js` does this, and `assets/play.css` holds the styles.
+- Simon’s Six are `ss-01.js` to `ss-06.js`. They are not in the register, so `stamp_films.py` takes their pages from `six_text.py` and lists them as open. If one is solved, change its status there and in `check_films.js`.
 - To open the overview page on one film, add its problem to the address, as in `?play=opac-006`. Add `&t=12` to stop it at 12 seconds.
 - The problem pages do not show the films yet. `FILMS_ON_PROBLEM_PAGES` in `research/tools/library_pages.py` turns that on.
 - After adding or changing a film, run `python3 research/tools/stamp_films.py`. It writes the same tags as a full build.

@@ -1,4 +1,4 @@
-// Written by research/tools/stamp_films.py. All the films, in the order of the register.
+// Written by research/tools/stamp_films.py. All the films, in the order of the register, then Simon’s Six.
 films.LIST = [
  {"id": "opac-001", "source": "OPAC-001", "name": "Ranks on a clock", "kind": "Solved or disproved", "file": "/assets/films/opac-001.js?v=87c6e00d238f"},
  {"id": "opac-002", "source": "OPAC-002", "name": "Runs of five in a hill", "kind": "Solved or disproved", "file": "/assets/films/opac-002.js?v=94773c5d0bad"},
@@ -73,5 +73,11 @@ films.LIST = [
  {"id": "other-16", "source": "Other-16", "name": "Sets that never hold each other", "kind": "Still open", "file": "/assets/films/other-16.js?v=c75c8af382bd"},
  {"id": "other-17", "source": "Other-17", "name": "How big before a pattern must appear?", "kind": "Still open", "file": "/assets/films/other-17.js?v=a8cba85c4f3e"},
  {"id": "other-18", "source": "Other-18", "name": "Equal steps in one colour", "kind": "Still open", "file": "/assets/films/other-18.js?v=87bc4892a23b"},
- {"id": "other-19", "source": "Other-19", "name": "Walks that never cross themselves", "kind": "Still open", "file": "/assets/films/other-19.js?v=3ec85e1b134a"}
+ {"id": "other-19", "source": "Other-19", "name": "Walks that never cross themselves", "kind": "Still open", "file": "/assets/films/other-19.js?v=3ec85e1b134a"},
+ {"id": "ss-01", "source": "SS-01", "name": "Four signs, four coins", "kind": "Still open", "page": "/simons-six/signs/", "file": "/assets/films/ss-01.js?v=aedd43400fb3"},
+ {"id": "ss-02", "source": "SS-02", "name": "Guess the tree from its pieces", "kind": "Still open", "page": "/simons-six/trees/", "file": "/assets/films/ss-02.js?v=bc9dc375e915"},
+ {"id": "ss-03", "source": "SS-03", "name": "Jobs that can go either way", "kind": "Still open", "page": "/simons-six/balanced-pairs/", "file": "/assets/films/ss-03.js?v=d8a9418e76f5"},
+ {"id": "ss-04", "source": "SS-04", "name": "Wallpaper made of hats", "kind": "Still open", "page": "/simons-six/hat/", "file": "/assets/films/ss-04.js?v=36ef5f4bb204"},
+ {"id": "ss-05", "source": "SS-05", "name": "One more row splits the giant", "kind": "Still open", "page": "/simons-six/latin-squares/", "file": "/assets/films/ss-05.js?v=8e627e4767b0"},
+ {"id": "ss-06", "source": "SS-06", "name": "Queens a knight’s move apart", "kind": "Still open", "page": "/simons-six/queens/", "file": "/assets/films/ss-06.js?v=ad5aafad1666"}
 ];

@@ -29,6 +29,7 @@ vm.runInContext(read('films/list.js'), page); vm.runInContext(read('play.js'), p
 const {FILMS, K: {Pen}} = window.films, pen = new Pen(new El('canvas'));
 // The parts that a film may have, by the first word of the problem's status in problems/register.csv.
 const status = Object.fromEntries(fs.readFileSync(path.join(__dirname, '../../problems/register.csv'), 'utf8').split('\n').map(l => l.match(/^((?:OPAC|Stanley|Other)-\d+),([^,]+),/)).filter(Boolean).map(m => [m[1].toLowerCase(), m[2]]));
+for (let k = 1; k < 7; k++) status['ss-0' + k] = 'Open';     // Simon’s Six: his own conjectures, all open
 const MAY = {Solved: /^p+s+$/, Disproved: /^p+s+$/, Open: /^p+k*o+$/, 'Open · partial': /^p+k+l+$/, 'Proof proposed': /^p+k*d+$/, Announced: /^p+k*a+$/};
 function play(root, bar, id, long) {
   let frame = clock - 5, count = 0; // the first frame's time is 5 ms before the start

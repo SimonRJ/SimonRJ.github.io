@@ -1109,6 +1109,84 @@ def _(f):
     for w, v, k in f['products']: assert v == math.prod(M[i][j] for i, j in enumerate(w)) and k == w3[moved_type(w)]
     assert len(f['products']) == 6 and f['swaps'] == 17 and f['turns'] == 6 and f['total'] == sum(v*k for _, v, k in f['products']) == 16
 
+# ---------------------------------------------------------------- Simon's Six
+from six_text import records as SIX
+def six_table(k): return [[float(str(x).strip('%').replace(',', '')) if str(x).strip('%').replace(',', '').replace('.', '').isdigit() else x for x in r] for r in SIX[k]['table'][1:]]
+
+@check('ss-01')
+def _(f):
+    # The table again, from fixed points: characters of S4 as products and sums of permutation characters.
+    mus = [(1, 1, 1, 1), (2, 1, 1), (2, 2), (3, 1), (4,)]; size = [1, 6, 3, 8, 6]; T = f['table']
+    fix = [m.count(1) for m in mus]; sign = [(-1)**sum(k-1 for k in m) for m in mus]; two = [m.count(1)*(m.count(1)-1)//2+m.count(2) for m in mus]
+    assert T[0] == [1]*5 and T[1] == [a-1 for a in fix] and T[2] == [a-b for a, b in zip(two, fix)] and T[3] == [(a-1)*b for a, b in zip(fix, sign)] and T[4] == sign
+    assert all(sum(s*a*b for s, a, b in zip(size, T[i], T[j])) == 24*(i == j) for i in range(5) for j in range(5))
+    kept = sum(all(T[i][j] for i in r for j in c) for r in combinations(range(5), 2) for c in combinations(range(5), 2))
+    assert kept == f['kept'] == 48 and f['all'] == 100 and [any(T[i][j] == 0 for i in r for j in c) for r, c in f['picks']] == [True, False]
+    assert f['runs'] == six_table(0) and f['total'] in SIX[0]['introdata']
+
+@check('ss-02')
+def _(f):
+    def sizes(E, cut):
+        G = defaultdict(list); [(G[a].append(b), G[b].append(a)) for i, (a, b) in enumerate(E) if i not in cut]; seen = set(); out = []
+        for v in range(10):
+            if v not in seen:
+                todo = [v]; seen.add(v); n = 0
+                while todo: u = todo.pop(); n += 1; new = [w for w in G[u] if w not in seen]; seen.update(new); todo += new
+                out.append(n)
+        return ' + '.join(map(str, sorted(out)))
+    deck = lambda E, k: Counter(sizes(E, c) for c in combinations(range(9), k)); a, b = f['a'], f['b']
+    assert sizes(a, ()) == sizes(b, ()) == '10'
+    assert [deck(a, 3)[f['key']], deck(b, 3)[f['key']]] == f['three'] == [21, 20] and deck(a, 3) != deck(b, 3) and deck(a, 4) == deck(b, 4) and f['same']
+    assert sorted(deck(a, 4).items()) == [tuple(x) for x in f['four']] and f['ways'] == [84, 126] and f'{f["tested"]:,}' in SIX[1]['introdata']
+
+@check('ss-03')
+def _(f):
+    ok = [''.join(p) for p in permutations('ABCDEX') if max(p.index(x) for x in 'ABC') < p.index('D') < p.index('E')]
+    assert sorted(ok) == sorted(f['orders']) and len(ok) == 36 and sum(o.index('X') < o.index('A') for o in ok) == f['xa'] == 12 and sum(o.index('B') < o.index('C') for o in ok) == f['bc'] == 18
+    assert [[int(x) for x in r] for r in six_table(2)] == f['rows'] and all(b == a//2 for a, b, _ in f['rows']) and f['rows'][-1][1:] == [4, 4]
+
+@check('ss-04')
+def _(f):
+    base = [(0, 0, 0), (0, 0, 1), (0, 0, 4), (0, 0, 5), (1, -1, 1), (1, -1, 2), (1, 0, 3), (1, 0, 4)]; data = json.loads((ROOT/'simons-six/experiments/hats.json').read_text())
+    for n in (4, 6, 8):
+        assert f['pack'][str(n)] == data[str(n)]; used = []
+        for q in f['pack'][str(n)]:
+            w, r = divmod(q, n*n); a, b = divmod(r, n)
+            for i, j, k in base:
+                if w >= 6: i, j, k = i, -i-j, -k
+                for _ in range(w % 6): i, j, k = -j, i+j, k+1
+                used.append(((i+a) % n, (j+b) % n, k % 6))
+        assert len(set(used)) == len(used) and [len(used)//8, len(used), 6*n*n-len(used)] == f['num'][str(n)]
+    assert [[n, h, 6*n*n-8*h] for n, h, _ in f['known']] == f['known'] and len(data['12']) == 106 and [r[2] for r in SIX[3]['table'][1:]] == [h for _, h, _ in f['known']]
+    F = [1, 1]
+    while len(F) < 7: F.append(F[-1]+F[-2])
+    assert f['sides'] == [4*x for x in F[1:7]] and all(6*n*n % 8 == 0 for n in range(2, 60, 2))
+
+@check('ss-05')
+def _(f):
+    for R, L, odd in ((f['six'], f['links6'], f['odd6']), (f['seven'], f['links7'], f['odd7'])):
+        n = len(R); assert all(len(set(r)) == n for r in R) and all(len(set(c)) == n for c in zip(*R)); links = []
+        def loops(p):
+            seen = set(); k = 0
+            for v in range(n):
+                k += v not in seen
+                while v not in seen: seen.add(v); v = p[v]
+            return k
+        for i, j in combinations(range(n), 2):
+            p = [0]*n
+            for a, b in zip(R[i], R[j]): p[int(a)-1] = int(b)-1
+            if loops(p) == 1: links.append([i, j])
+        assert links == L and [(n-loops([int(x)-1 for x in r])) % 2 for r in R] == odd and all((odd[a] != odd[b]) == (n == 6) for a, b in L)
+    a, b = (f['six'][i] for i in f['pair']); t = f['trip']; assert len(set(t)) == 6 and all(b[a.index(t[i])] == t[(i+1) % 6] for i in range(6))
+    assert abs(f['rho']-(1-math.exp(-math.e*f['rho']))) < 1e-9 and round(100*f['rho']) == 92 and round(50*f['rho']) == 46 and f['sim'] == six_table(4)[2:]
+
+@check('ss-06')
+def _(f):
+    W = [p for p in permutations(range(8)) if len({p[i]+i for i in range(8)}) == len({p[i]-i for i in range(8)}) == 8]; near = lambda p: [[i, j] for i, j in combinations(range(8), 2) if {j-i, abs(p[i]-p[j])} == {1, 2}]
+    H = Counter(len(near(p)) for p in W); assert len(W) == f['ways'] == 92 and [H[i] for i in range(max(H)+1)] == f['hist'] and abs(sum(k*v for k, v in H.items())/92-f['mean']) < 1e-9 and tuple(f['best']) in W and near(f['best']) == f['bestLinks']
+    T = six_table(5); assert T[0][1:] == f['at16'] and T[2][1:] == f['at240'] and f'{f["ways16"]:,}' in SIX[5]['introdata'] and all(abs(v-math.exp(-4)*4**k/math.factorial(k)) < 1e-12 for k, v in enumerate(f['rain']))
+
+
 if __name__ == '__main__':
     js = r'''const fs=require('fs'),vm=require('vm'),d=process.argv[1],window={},page=vm.createContext({window});vm.runInContext(fs.readFileSync(d+'kit.js','utf8'),page);page.films=window.films;
     for(const n of fs.readdirSync(d))if(!['kit.js','list.js'].includes(n))vm.runInContext(fs.readFileSync(d+n,'utf8'),page,{filename:n});
