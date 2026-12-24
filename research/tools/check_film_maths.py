@@ -396,6 +396,118 @@ def _(f):
     assert seen > 10 and f['terms'] == [2, 6]
     for name, m in f['four']['inside']: assert vec(name) == [sum(c*vec(t)[i] for t, c in m.items()) for i in range(5)]
 
+# ---------------------------------------------------------------- shuffles, drops and tableaux
+def falls(w): return [i+1 for i in range(len(w)-1) if w[i] > w[i+1]]
+def ring_falls(w): return [i+1 for i in range(len(w)) if w[i] > w[(i+1) % len(w)]]
+def undo(w): return [w.index(i+1)+1 for i in range(len(w))]
+def loops(w):
+    left = set(range(1, len(w)+1)); out = []
+    while left:
+        i = min(left); n = 0
+        while i in left: left.discard(i); i = w[i-1]; n += 1
+        out.append(n)
+    return sorted(out, reverse=True)
+def tableaux(shape):
+    n = sum(shape)
+    if n == 0: yield []; return
+    for i in range(len(shape)):
+        if shape[i] > (shape[i+1] if i+1 < len(shape) else 0):
+            s = list(shape); s[i] -= 1
+            for t in tableaux([v for v in s if v]):
+                t = [list(r) for r in t]
+                if i == len(t): t.append([n])
+                else: t[i].append(n)
+                yield t
+def grid_falls(t):
+    row = {v: i for i, r in enumerate(t) for v in r}; return [i for i in range(1, len(row)) if row[i+1] > row[i]]
+
+@check('opac-011')
+def _(f):
+    for q, c in zip(f['qs'], f['counts']):
+        n = Counter(0 if not any(m) else 2 if (-m[1]*m[2]) % q else 1 for m in ((0, a, b, d) for a, b, d in product(range(q), repeat=3)))
+        assert c == [n[0], n[1], n[2]] and c[1] == (q-1)*(2*q+1) and c[2] == (q-1)**2*q
+    inv = lambda w: [[i, w[j]-1] for i in range(len(w)) for j in range(i+1, len(w)) if w[j] < w[i]]; assert f['forced'] == [inv([2, 1]), inv([2, 1, 4, 3])] == [[[0, 0]], [[0, 0], [2, 2]]]
+    def full(q):                                             # invertible 4 x 4 grids with zeros at (0,0) and (2,2)
+        rows = list(product(range(q), repeat=4)); total = 0
+        minor = lambda a, b, c, k: (lambda x: x[0][0]*(x[1][1]*x[2][2]-x[1][2]*x[2][1])-x[0][1]*(x[1][0]*x[2][2]-x[1][2]*x[2][0])+x[0][2]*(x[1][0]*x[2][1]-x[1][1]*x[2][0]))([[r[j] for j in range(4) if j != k] for r in (a, b, c)]) % q
+        for a in rows:
+            if a[0]: continue
+            for b in rows:
+                for d in rows:
+                    m = [minor(a, b, d, k) for k in range(4)]
+                    if any(m): total += q**3-(q**3 if not any(m[k] for k in (0, 1, 3)) else q**2)
+        return total
+    value = lambda q: sum(c*q**i for i, c in enumerate(f['four']))
+    k = [round(math.log(full(q)/(q-1)**4/value(q), q), 9) for q in (2, 3)]; assert k[0] == k[1] == int(k[0]) and f['four'] == [0, 0, 1, 4, 5, 3, 1]
+
+@check('opac-012')
+def _(f):
+    from sympy import Poly, symbols, binomial, prod
+    q = symbols('q'); fac = lambda n: prod([sum(q**i for i in range(k)) for k in range(1, n+1)]+[Poly(1, q).as_expr()]); co = lambda e: [int(v) for v in reversed(Poly(e, q).all_coeffs())]
+    wave = lambda m, k: co(sum((-1)**i*binomial(k, i)*fac(m-i) for i in range(k+1))); pad = lambda a, b: a == b+[0]*(len(a)-len(b))
+    assert f['facts'] == [co(fac(n)) for n in (2, 3, 4)] and pad(f['two'], wave(4, 2)) and pad(f['three'], wave(6, 3)) and pad(f['five'], wave(5, 3)) and pad(f['four'], wave(4, 3)) and sum(f['facts'][1]) == 6 and sum(f['facts'][2]) == 24
+    for k, row in enumerate(f['map'], 1):
+        for m, ok in enumerate(row, 1):
+            if m < k: assert ok is None
+            else: assert ok == (min(wave(m, k)) >= 0) and (ok or m < 2*k-1) and (k < 3 or ok == (m >= 2*k-1))
+    assert pad(f['rest'], co(Poly(sum((-1)**i*binomial(2, i)*fac(4-i) for i in range(3)), q).div(Poly(1+q, q))[0].as_expr())) and all(min(wave(2*n, n)) >= 0 for n in range(1, 9))
+
+@check('opac-013')
+def _(f):
+    w = f['w']; u = undo(w); assert f['undo'] == u == [3, 1, 4, 2] and f['drops'] == [falls(w), ring_falls(w), falls(u), ring_falls(u)] == [[2], [2, 4], [1, 3], [1, 3]]
+    P, Q = [], []                                            # row insertion
+    for t, v in enumerate(w, 1):
+        i = 0
+        while True:
+            if i == len(P): P.append([v]); Q.append([t]); break
+            big = [x for x in P[i] if x > v]
+            if not big: P[i].append(v); Q[i].append(t); break
+            j = P[i].index(min(big)); P[i][j], v = v, P[i][j]; i += 1
+    assert (P, Q) == (f['P'], f['Q']) and f['tableaux'] == [grid_falls(Q), grid_falls(P)] == [falls(w), falls(u)]
+    key = lambda a: ''.join(map(str, a)); c = Counter((key(ring_falls(p)), key(ring_falls(undo(p)))) for p in permutations(range(1, 5)))
+    assert len(f['keys']) == 14 and f['table'] == [[c[a, b] for b in f['keys']] for a in f['keys']] and sum(map(sum, f['table'])) == 24
+
+@check('opac-014')
+def _(f):
+    key = lambda a: ''.join(map(str, a)); c = Counter(key(ring_falls(p)) for p in permutations(range(1, 5)))
+    assert f['count'] == [c[k] for k in f['keys']] and sum(f['count']) == 24 and f['count'] == [a+b for a, b in zip(f['grid'], f['side'])] and f['hit'] == [key(p) for p in permutations(range(1, 5)) if ring_falls(p) == [2, 4]]
+    for t, k in f['square']: assert t in list(tableaux((2, 2))) and [i for i in map(int, k) if i < 4] == grid_falls(t)
+    turn = lambda k: key(sorted(int(v) % 4+1 for v in k)); assert {turn(k) for _, k in f['square']} == {k for _, k in f['square']}      # the marks turn into each other
+    col, row = f['beside']; assert sorted(col+row) == [1, 2, 3, 4] and [i for i in (1, 2, 3, 4) if i % 4+1 in col] == [2, 4]
+    assert sum(f['side'][i] for i, k in enumerate(f['keys']) if len(k) == 2) == 12
+
+@check('opac-015')
+def _(f):
+    for (fam, grids), (kind, shapes) in zip(zip(f['families'], f['grids']), (([3], [(2, 1)]), ([2, 2], [(2, 2), (1, 1, 1, 1)]), ([4], [(3, 1), (2, 1, 1)]))):
+        n = sum(kind); assert sorted(w for w, _ in fam) == sorted(''.join(map(str, p)) for p in permutations(range(1, n+1)) if loops(p) == kind) and all(falls(list(map(int, w))) == d for w, d in fam)
+        assert sorted(t for t, _ in grids) == sorted(t for s in shapes for t in tableaux(s)) and all(grid_falls(t) == d for t, d in grids) and sorted(d for _, d in fam) == sorted(d for _, d in grids)
+    assert f['same'] == [True]*3
+
+@check('opac-016')
+def _(f):
+    def valley(p): t = p.index(1); return all(p[i] > p[i+1] for i in range(t)) and all(p[i] < p[i+1] for i in range(t, len(p)-1))
+    def counts(n):
+        out = {' + '.join(map(str, p)): [0]*n for p in parts(n)}
+        for p in permutations(range(1, n+1)):
+            if valley(p): out[' + '.join(map(str, loops(p)))][p.index(1)] += 1
+        return out
+    assert sorted(map(tuple, f['four'])) == sorted((''.join(map(str, p)), valley(p)) for p in permutations(range(1, 5)) if loops(p) == [4]) and f['c4'] == counts(4)['4'] == [0, 1, 1, 0] and f['c41'] == counts(5)['4 + 1'] == [0, 1, 2, 1, 0]
+    assert f['eight'] == counts(8) and len(f['eight']) == 22 and f['nine'] == [0, 1, 3, 6, 8, 6, 3, 1, 0] and f['hills']
+    for a in f['eight'].values(): t = a.index(max(a)); assert a[:t+1] == sorted(a[:t+1]) and a[t:] == sorted(a[t:], reverse=True)
+    nine = Counter(len(L) for r in range(9) for L in combinations(range(2, 10), r) if loops(list(reversed(L))+[1]+[v for v in range(2, 10) if v not in L]) == [9]); assert f['nine'] == [nine[i] for i in range(9)]
+
+@check('opac-017')
+def _(f):
+    for fam, kind in ((f['three'], [2, 1]), (f['six'], [2, 1, 1])):
+        n = sum(kind); assert sorted(w for w, _, _ in fam) == sorted(''.join(map(str, p)) for p in permutations(range(1, n+1)) if loops(p) == kind)
+        for w, d, m in fam: assert falls(list(map(int, w))) == d == [v for v in m if v < n] and 0 < len(m) < n
+        turn = lambda m: tuple(sorted(v % n+1 for v in m)); assert Counter(tuple(m) for _, _, m in fam) == Counter(turn(m) for _, _, m in fam)
+    marks = [m for _, _, m in f['six']]; nxt = lambda m: sorted(v % 4+1 for v in m); assert [nxt(m) for m in marks[:4]] == marks[1:4]+marks[:1] and [nxt(m) for m in marks[4:]] == marks[5:]+marks[4:5]
+    assert [nxt3 for nxt3 in (sorted(v % 3+1 for v in m) for _, _, m in f['three'])] == [m for _, _, m in f['three'][1:]]+[f['three'][0][2]]
+    for a in ([2], [2, 3]):                                  # one loop of three: no marks turn
+        for b in ([1], [1, 3]): assert Counter(map(tuple, (a, b))) != Counter(tuple(sorted(v % 3+1 for v in m)) for m in (a, b))
+    assert f['square'] == [[n, all(n % (p*p) for p in range(2, n+1))] for n in range(1, 13)]
+
 if __name__ == '__main__':
     js = r'''const fs=require('fs'),vm=require('vm'),d=process.argv[1],window={},page=vm.createContext({window});vm.runInContext(fs.readFileSync(d+'kit.js','utf8'),page);page.films=window.films;
     for(const n of fs.readdirSync(d))if(!['kit.js','list.js'].includes(n))vm.runInContext(fs.readFileSync(d+n,'utf8'),page,{filename:n});
