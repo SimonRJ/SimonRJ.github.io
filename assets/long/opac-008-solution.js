@@ -1,0 +1,66 @@
+longFilms.add('opac-008-solution', K => {
+const {span, sum, times, centred, C, go, mix, on, HUES} = K;
+const fit = (k, l) => { const out = []; (function f(a) { if (a.length === k) { out.push(a.filter(v => v)); return; } for (let v = a.length ? a.at(-1) : l; v >= 0; v--) f([...a, v]); })([]); return out.sort((a, b) => sum(a) - sum(b)); };
+const big = l => { let r = 0; while (l[r] >= r + 1) r++; return r; }, ALL = fit(3, 3), GROUPS = span(4).map(r => ALL.filter(l => big(l) === r)), count = list => span(10).map(n => list.filter(l => sum(l) === n).length);
+// H[s]: shapes whose largest square is smaller than s. The layers follow from the top one down.
+const H = span(4).map(s => count(ALL.filter(l => big(l) < s))), T = []; for (let m = 3; m; m--) { const left = H[4 - m].map((v, i) => v - sum(span(3 - m).map(j => T[m + 1 + j][i]))); T[m] = span(10).map(i => i < m ? 0 : left[i - m]); }
+const SIZE = count(ALL), HUE = [HUES[0], HUES[1], HUES[2]];
+const tile = (g, l, cx, cy, z, hue = HUE[0]) => l.length ? centred(g, l, cx, cy, z, ...hue) : g.box(cx - z / 2, cy - z / 2, z, z, null, C.line, 3, 2);
+const tower = (g, x, y, dx, h, show) => { SIZE.forEach((n, i) => { let up = 0; const put = (hue, a) => { const yy = y - up++ * h; g.box(x + i * dx - dx * .36, yy - h + 2, dx * .72, h - 4, null, C.line, 4, 1.4); g.fade(a, () => g.box(x + i * dx - dx * .36, yy - h + 2, dx * .72, h - 4, ...hue, 4, 2)); }; if (!i) put([C.faint, C.soft], 1); [1, 2, 3].forEach(m => span(T[m][i]).forEach(() => put(HUE[m - 1], show(m, i)))); g.text(x + i * dx, y + 17, i, 17, C.soft, 'center', 500); }); g.line([[x - dx * .5, y + 2], [x + 9.5 * dx, y + 2]], C.line, 2.5); };
+const row = (g, k, y, name, vals, hue, shift = 0, x0 = 168, dx = 45) => g.fade(k, () => { g.text(140, y, name, 17, C.ink, 'right'); vals.forEach((v, i) => { if (i + shift > 9.01) return; const x = x0 + (i + shift) * dx; if (v) g.box(x - 19, y - 17, 38, 34, ...hue, 6, 1.8); g.text(x, y, v, 18, v ? C.ink : C.line); }); });
+const pair = (g, k, y, a, b, x = 116) => g.fade(k, () => { g.say(1, x, y, '$' + a + '$', {tone: 'blue', size: 21, w: 150}); g.say(1, x + 188, y, '$' + b + '$', {tone: b === '0' ? '' : 'gold', size: 21, w: 150}); g.arrow([x + 54, y], [x + 134, y], C.rust, 3.6); });
+return {name: 'Building shapes layer by layer: the solution', poster: 14, logic: {H, T: T.slice(1), SIZE, groups: GROUPS.map(g => g.length)}, scenes: [
+  /* 1 */ [18, 'The answer', (g, s) => {
+    tower(g, 48, 318, 38, 72, (m, i) => go(s, .6 + m * 1.2 + i * .1, 1.1 + m * 1.2 + i * .1)); g.say(on(s, .2), 212, 34, 'Does the formula give every layer?', {tone: 'bare', size: 19.5, w: 400}); g.text(212, 360, 'number of squares', 17, C.soft, 'center', 500);
+    g.stack(s, [[2.4, '**Yes**, for every box and every layer.', {tone: 'green', size: 20}], [5.6, 'Huan Xiong posted a proof in October 2026. It is a preprint: nobody has refereed it yet.', {tone: 'red'}], [11, 'Its main trick comes from school calculus: **differentiate**.', {tone: 'gold'}]]);
+  }],
+  /* 2 */ [26, 'Tools and rules', (g, s) => {
+    g.say(on(s, .2), 320, 30, 'Turn the $2\\times2$ box into algebra with two letters.', {tone: 'bare', size: 20.5, w: 600}); g.fade(on(s, 1.4), () => { g.text(74, 92, 'a  =', 26, C.deep); tile(g, [1], 126, 92, 30); }); g.fade(on(s, 3), () => { g.text(214, 92, 'b  =', 26, C.brown); tile(g, [1, 1], 266, 92, 30, HUE[1]); });
+    g.say(on(s, 1.4), 470, 74, 'one square: size $1$', {w: 280, tone: 'green', size: 17.5}); g.say(on(s, 3), 470, 118, 'two squares: size $2$', {w: 280, tone: 'gold', size: 17.5}); g.say(on(s, 5.6), 320, 180, '$a\\cdot a$ is the row plus the column. So the row of two is $a^2-b$.', {w: 580});
+    g.say(on(s, 10), 320, 236, 'A row of three or of four sticks out of the box. So it counts as $0$:', {w: 610, tone: 'red', size: 18}); g.say(on(s, 13.4), 176, 296, '$a^3-2ab=0$', {size: 22, w: 260}); g.say(on(s, 15.4), 456, 296, '$b^2-3a^2b+a^4=0$', {size: 22, w: 300}); g.say(on(s, 19), 320, 368, 'Tools and rules: that is everything. Six different things are left to build.', {w: 560, tone: 'gold'});
+  }],
+  /* 3 */ [23, 'The trick', (g, s) => {
+    g.say(on(s, .2), 205, 30, 'Change $b$ a little. What changes?', {tone: 'bare', size: 20, w: 390}); [['a^2', '0'], ['b', '1'], ['a\\,b', 'a'], ['a^2b', 'a^2'], ['b^2', '2b']].forEach(([a, b], i) => pair(g, on(s, 1.6 + i * 1.6), 92 + i * 58, a, b));
+    g.stack(s, [[1, 'This is the **derivative** in $b$. Write it $\\partial_b$.', {tone: 'blue'}], [5.6, 'The letter $a$ stays still, like a number.'], [10.4, 'Anything built without $b$ gives $0$.', {tone: 'gold'}], [14, 'So the derivative forgets layer 1. It sees only what is **new** in layer 2!', {tone: 'green'}]]);
+  }],
+  /* 4 */ [27, 'The trick', (g, s) => {
+    g.say(on(s, .2), 320, 30, 'The rules must be differentiated too.', {tone: 'bare', size: 21, w: 600}); [['a^3-2ab', '-2a'], ['b^2-3a^2b+a^4', '2b-3a^2']].forEach(([a, b], i) => { const y = 92 + i * 60, k = on(s, 1.4 + i * 2.6); g.say(k, 170, y, '$' + a + '$', {tone: 'blue', size: 21, w: 260}); g.fade(k, () => g.arrow([284, y], [378, y], C.rust, 4)); g.fade(k, () => g.text(330, y - 18, '∂', 20, C.brown)); g.say(on(s, 2.2 + i * 2.6), 474, y, '$' + b + '$', {tone: 'red', size: 21, w: 200}); });
+    g.say(on(s, 7), 320, 212, 'A rule is $0$. So its derivative has to count as $0$ as well.', {w: 580, tone: 'red'}); g.say(on(s, 11), 170, 272, 'First rule: $a$ counts as $0$.', {w: 290}); g.say(on(s, 13.4), 478, 272, 'Second: then so does $b$.', {w: 290}); g.say(on(s, 16.4), 320, 326, 'Only plain numbers are left: **one** new piece, of size $0$.', {w: 580, tone: 'gold'}); g.say(on(s, 20.4), 320, 384, 'Differentiating took away $2$. Put it back: layer 2 is $q^2$. That is right!', {w: 610, tone: 'green'});
+  }],
+  /* 5 */ [21, 'The trick', (g, s) => {
+    g.say(on(s, .2), 320, 32, 'The same works for every tool.', {tone: 'bare', size: 21, w: 600}); g.say(on(s, 1.4), 320, 104, '$\\text{layer }m\\;=\\;q^m\\times\\dfrac{\\text{everything made from tools }c_1,\\dots,c_m}{\\text{derivatives of the rules}}$', {w: 620, size: 20, tone: 'green'});
+    g.say(on(s, 5), 160, 208, 'The tool $c_m$ has $m$ squares. Differentiate in $c_m$.', {w: 260, tone: 'blue'}); g.say(on(s, 8.6), 474, 208, 'The bar means: things below it count as $0$.', {w: 270, tone: 'blue', to: [474, 142]}); g.say(on(s, 12), 320, 298, 'Now the question is: how much becomes $0$?', {w: 480, tone: 'gold', size: 19.5}); g.say(on(s, 15.4), 320, 364, 'For big boxes there are far too many rules to write down one by one.', {w: 560, tone: 'red'});
+  }],
+  /* 6 */ [27, 'Counting by squares', (g, s) => {
+    g.say(on(s, .2), 320, 28, 'Xiong found a collection $J$ that holds all those derivatives. It has a simple size.', {tone: 'bare', size: 18.5, w: 620}); GROUPS.forEach((list, r) => { const y = [84, 144, 258, 372][r], a = 2 + r * 3.4; g.fade(on(s, a), () => { list.forEach((l, i) => { const x = 58 + i * 41; tile(g, l, x, y, 11, HUES[r]); if (r) { const w = l[0] * 11, h = l.length * 11; g.box(x - w / 2, y - h / 2, r * 11, r * 11, null, C.red, 1, 2.2); } }); }); g.say(on(s, a), 528, y, ['no square: $1$ shape', 'largest square $1\\times1$: $9$ shapes', 'largest square $2\\times2$: $9$ shapes', 'the full $3\\times3$: $1$ shape'][r], {w: 190, size: 17, tone: ['', 'gold', 'blue', ''][r]}); });
+    g.say(on(s, 16), 218, 200, 'Sort the shapes by the largest square in their corner.', {w: 380, tone: 'green', size: 17.5}); g.say(on(s, 20.4), 218, 314, 'For layer $m$, count the shapes with a corner square smaller than $4-m$.', {w: 390, tone: 'gold', size: 17.5});
+  }],
+  /* 7 */ [27, 'Counting by squares', (g, s) => {
+    g.say(on(s, .2), 320, 28, 'Work from the top layer down, in the $3\\times3$ box.', {tone: 'bare', size: 20, w: 600}); g.fade(on(s, .6), () => { g.text(140, 66, 'size', 16, C.soft, 'right'); span(10).forEach(i => g.text(168 + i * 45, 66, i, 16, C.soft, 'center', 500)); });
+    row(g, on(s, 1.4), 100, 'no square', [1], HUES[0]); row(g, on(s, 3.6), 144, 'layer 3', [1], HUE[2], 3 * go(s, 4.2, 5.6)); g.line([[20, 170], [620, 170]], C.line, 1.6);
+    row(g, on(s, 8), 198, 'square under 2', H[2].slice(0, 6), HUES[0]); row(g, on(s, 11), 242, 'minus layer 3', T[3].slice(0, 6).map(v => -v || 0).map(v => v ? '−1' : 0), HUES[4]); const L = H[2].map((v, i) => v - T[3][i]).slice(0, 6); row(g, on(s, 14), 286, 'layer 2', L, HUE[1], 2 * go(s, 17, 18.6));
+    g.say(on(s, 4.2), 500, 122, 'Move by $3$, the size of the tool.', {w: 230, size: 17, tone: 'blue'}); g.say(on(s, 17), 320, 336, 'Move by $2$: the heights are $1,1,2,2,2,1$ from size $2$ on.', {w: 560, tone: 'gold'}); g.say(on(s, 21.4), 320, 390, 'Just as the formula says. Layer 1 comes out right in the same way.', {w: 580, tone: 'green'});
+  }],
+  /* 8 */ [20, 'Counting by squares', (g, s) => {
+    g.say(on(s, .2), 320, 32, 'The recipe as a formula', {tone: 'big', size: 22, w: 560}); g.say(on(s, 1.2), 320, 104, '$L_m=q^m\\left(H_{k-m+1}-L_{m+1}-L_{m+2}-\\cdots-L_k\\right)$', {w: 620, size: 22, tone: 'green'}); g.say(on(s, 4.6), 160, 202, '$L_m$ counts layer $m$, size by size.', {w: 250, to: [150, 136], tone: 'blue'}); g.say(on(s, 8), 478, 202, '$H_r$ counts shapes with a corner square smaller than $r$.', {w: 270, to: [300, 136], tone: 'blue'});
+    g.say(on(s, 11.6), 320, 292, 'In a box with $\\ell>k$ the squares become rectangles, wider by $\\ell-k$.', {w: 580}); g.say(on(s, 15), 320, 360, 'A short calculation shows: this recipe always gives the formula of Reiner and Tudose.', {w: 560, tone: 'gold'});
+  }],
+  /* 9 */ [20, 'No room for extras', (g, s) => {
+    g.say(on(s, .2), 320, 32, 'One worry is left.', {tone: 'big', size: 22, w: 560}); const k = go(s, 1.6, 3); g.fade(k, () => { g.disc(170, 196, 108, C.lilac, C.plum, 3); g.text(170, 122, 'J', 24, C.plum); }); g.fade(on(s, 5), () => { g.disc(178, 218, 66, C.blush, C.red, 3); g.text(178, 210, 'derivatives', 17, C.red); g.text(178, 232, 'of the rules', 17, C.red); });
+    g.stack(s, [[1.6, 'The size of $J$ is known.', {tone: 'blue'}], [5, 'All derivatives lie inside $J$. That part is proved directly.'], [9, 'But do they fill it?', {tone: 'gold', size: 20}], [12, 'If not, fewer things become $0$. Then a layer would have **extra** pieces.', {tone: 'red'}]], {x: 474, w: 290, top: 72});
+  }],
+  /* 10 */ [27, 'No room for extras', (g, s) => {
+    const X = i => 50 + i * 38; tower(g, 50, 300, 38, 56, () => 1); const put = (i, a, words, hue) => g.fade(on(s, a), () => { const y = 300 - SIZE[i] * 56 - 34; g.box(X(i) - 14, y, 28, 28, ...hue, 4, 2.4); g.text(X(i), y + 14, words, 19); }); put(5, 6, '+', HUES[4]); put(6, 10, '−', HUES[2]); g.halo(on(s, 14.6), X(5), 118, 24, s);
+    g.say(on(s, .2), 212, 30, 'Suppose there were extra pieces.', {tone: 'bare', size: 20, w: 400}); g.say(on(s, 19), 212, 370, 'So there are no extras, in any layer.', {w: 390, tone: 'green', size: 19.5});
+    g.stack(s, [[1.4, 'All layers together must give exactly these heights.', {tone: 'blue'}], [5.4, 'Take the **smallest** size with an extra.', {tone: 'red'}], [9.4, 'An extra in one layer lowers the layers under it. But only at **larger** sizes.'], [14.4, 'So at the smallest size nothing makes up for it. The column is too high!', {tone: 'gold'}]]);
+  }],
+  /* 11 */ [22, 'What we know now', (g, s) => {
+    g.say(on(s, .2), 320, 30, 'A lovely way to see the totals', {tone: 'big', size: 22, w: 560}); [['2 × 2', [1, 4, 1], '6'], ['2 × 3', [1, 6, 3], '10'], ['3 × 3', [1, 9, 9, 1], '20']].forEach(([n, v, t], r) => g.fade(on(s, 1.4 + r * 2), () => { const y = 92 + r * 54; g.text(78, y, n, 20, C.soft); v.forEach((w, m) => { const x = 178 + m * 78; g.box(x - 25, y - 20, 50, 40, ...(m ? HUE[m - 1] : [C.faint, C.soft]), 6, 2); g.text(x, y, w, 20); if (m) g.text(x - 39, y, '+', 19); }); g.text(500, y, '=  ' + t, 22, C.deep); }));
+    g.say(on(s, 8.6), 320, 266, 'Forget the sizes. Then layer $m$ has $\\dbinom km\\dbinom\\ell m$ pieces.', {w: 560, tone: 'green', size: 19.5}); g.say(on(s, 12.6), 320, 326, 'Choose $m$ of the $k$ rows, and $m$ of the $\\ell$ columns.', {w: 560, tone: 'blue'}); g.say(on(s, 16.4), 320, 384, '$3\\times3$: $\\binom31\\binom31=9$, $\\binom32\\binom32=9$ and $\\binom33\\binom33=1$.', {w: 580});
+  }],
+  /* 12 */ [26, 'What we know now', (g, s) => {
+    g.say(on(s, .2), 320, 34, 'What is certain, and what isn’t', {tone: 'big', size: 23, w: 560}); [['The first and the last layer were known before.', 'green', 1], ['Every layer of every box: proved in Xiong’s preprint. It hasn’t been refereed, and we know of no computer-checked version.', 'blue', 0], ['The paper also treats a relative of this space, the Lagrangian Grassmannian.', '', 0]].forEach(([t, tone, ok], i) => { const y = 100 + i * 84, a = 1 + i * 4.4; g.fade(on(s, a), () => { g.disc(62, y, 23, ok ? C.mint : C.sand, ok ? C.teal : C.rust, 2.8); if (ok) g.tick(62, y, 10); else g.text(62, y, i === 1 ? '!' : '+', 24, C.brown); }); g.say(on(s, a), 354, y, t, {w: 500, tone, size: 18}); });
+    g.say(on(s, 15), 320, 340, 'If it holds up, Hoffman’s long proof about these spaces gets much shorter.', {w: 560, tone: 'gold'}); g.say(on(s, 20), 320, 396, 'Differentiate once, and only the new layer is left.', {tone: 'bare', size: 20, w: 600});
+  }]
+]};
+});
