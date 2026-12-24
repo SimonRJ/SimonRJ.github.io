@@ -1208,6 +1208,71 @@ def _(f):
     # The pictures from rules: join two things that no rule compares.
     assert {frozenset(p) for p in combinations('abc', 2)}-{frozenset('ac')} == {frozenset('ab'), frozenset('bc')} and {frozenset(p) for p in combinations('abcd', 2)}-{frozenset(p) for p in combinations('abc', 2)} == {frozenset('ad'), frozenset('bd'), frozenset('cd')}
 
+def ups(l):
+    """All fillings of a shape with 1, 2, 3 that never fall along a row and rise down a column, for a shape with at most 3 rows."""
+    cells = [(i, j) for i, v in enumerate(l) for j in range(v)]; return [t for t in (dict(zip(cells, c)) for c in product((1, 2, 3), repeat=len(cells))) if all((i, j-1) not in t or t[i, j-1] <= t[i, j] for i, j in cells) and all((i-1, j) not in t or t[i-1, j] < t[i, j] for i, j in cells)]
+def permanent(M): return sum(math.prod(M[i][j] for i, j in enumerate(w)) for w in permutations(range(len(M))))
+def with_x(M):
+    """The numbers for 1, x, x² … in the permanent after x is added everywhere: pick the places that keep their number."""
+    n = len(M); out = [0]*(n+1)
+    for w in permutations(range(n)):
+        for k in range(n+1): out[n-k] += sum(math.prod(M[i][w[i]] for i in c) for c in combinations(range(n), k))
+    return out
+
+@check('stanley-22')
+def _(f):
+    path, claw = [(0, 1), (1, 2)], [(0, 1), (0, 2), (0, 3)]; assert f['colourings'] == 12 and sorted(map(tuple, f['fillings'])) == sorted((t[0, 0], t[0, 1], t[1, 0]) for t in ups((2, 1))) and len(f['fillings']) == 8 and len(ups((1, 1, 1))) == 1
+    def sum_of(n, E, k):                                        # colourings with k colours, sorted by how often each colour comes
+        return Counter(tuple(c.count(i) for i in range(k)) for c in product(range(k), repeat=n) if all(c[a] != c[b] for a, b in E))
+    assert in_shapes(sum_of(3, path, 3), 3) == {(2, 1): 1, (1, 1, 1): 4} == {tuple(map(int, s.split(','))): k for s, k in f['path'].items()} and in_shapes(sum_of(4, claw, 4), 4)[2, 2] == f['claw']['2,2'] == -1
+    H = [tuple(e) for e in f['start']]; deg = Counter(v for e in H for v in e); assert len(H) == 12 and len(deg) == 10 and sorted(deg.values()) == [1, 1, 2, 2, 2, 2, 3, 3, 4, 4]
+    J = {(i, j) for i, j in combinations(range(12), 2) if set(H[i]) & set(H[j])}; assert J == set(map(tuple, f['joins'])); near = [{j for j in range(12) if (min(i, j), max(i, j)) in J} for i in range(12)]
+    assert not any(all((a, b) not in J for a, b in combinations(t, 2)) for i in range(12) for t in combinations(sorted(near[i]), 3))      # no claw
+    free = [set(c) for k in range(1, 6) for c in combinations(range(12), k) if all(p not in J for p in combinations(c, 2))]
+    @lru_cache(None)
+    def ways_to(left, c): return int(not left) if not c else sum(ways_to(left-frozenset(S), c[1:]) for S in free if len(S) == c[0] and S <= left)
+    terms = {}
+    for w in permutations(range(4)):
+        c = tuple(3-i+v for i, v in enumerate(w)); n = ways_to(frozenset(range(12)), tuple(v for v in c if v)) if min(c) >= 0 else 0
+        if n: terms[c] = (-1)**swaps(w)*n
+    assert max(map(len, free)) == 4 and terms == {tuple(c): n for c, n in f['terms']} and f['total'] == sum(terms.values()) == -64 and terms[3, 3, 3, 3] == 768 and len(terms) == 5
+    e = f['example']; assert Counter(e) == {0: 3, 1: 3, 2: 3, 3: 3} and all(e[a] != e[b] for a, b in J)
+
+@check('stanley-23')
+def _(f):
+    def apart(n, E): c = [sum(all(p not in E and p[::-1] not in E for p in combinations(s, 2)) for s in combinations(range(n), k)) for k in range(n+1)]; return c[:max(i for i, v in enumerate(c) if v)+1]
+    path, claw, ring = {(0, 1), (1, 2)}, {(0, 1), (0, 2), (0, 3)}, {(i, (i+1) % 6) for i in range(6)}
+    assert [apart(3, path), apart(4, claw), apart(6, ring)] == [f['path'], f['claw'], f['ring']] == [[1, 3, 1], [1, 4, 3, 1], [1, 6, 9, 2]] and [real_roots(c) for c in (f['path'], f['claw'], f['ring'])] == [2, 1, 3] == [len(r) for r in f['roots']]
+    at = lambda c, x: sum(v*x**i for i, v in enumerate(c)); assert all(abs(at(f[k], x)) < 1e-6 for k, r in zip(('path', 'claw', 'ring'), f['roots']) for x in r) and [round(x, 2) for x in f['roots'][0]] == [-2.62, -.38]
+    a, b = f['split']; assert [x+y for x, y in zip(a+[0], b)] == f['path'] and a == apart(2, {(0, 1)}) and b == [0]+apart(1, set()) and all(real_roots([x+t*y for x, y in zip(a+[0], b)]) == 2 for t in (Fraction(1, 9), 1, 2, 4, 50))
+    p, q = f['risky']; assert p == [2, -3, 1] and q == [2, 3, 1] and real_roots(p) == real_roots(q) == 2 and real_roots([x+y for x, y in zip(p, q)]) == 0
+
+@check('stanley-24')
+def _(f):
+    A, B, D = f['two'], f['bad'], f['big']; climbs = lambda M: all(x <= y for r, s in zip(M, M[1:]) for x, y in zip(r, s)); assert climbs(A) and climbs(D) and not climbs(B) and [with_x(M) for M in (A, B, D)] == f['polys'] and f['polys'][:2] == [[2, 6, 2], [6, 6, 2]]
+    assert permanent(A) == 2 and sum(f['products']) == permanent(D) == permanent(D[::-1]) == 11 and len(f['products']) == 6 and [real_roots(c) for c in f['polys']] == [2, 0, 3] and [len(r) for r in f['roots']] == [2, 3]
+    at = lambda c, x: sum(v*x**i for i, v in enumerate(c)); assert all(abs(at(c, x)) < 1e-6 for c, r in zip((f['polys'][0], f['polys'][2]), f['roots']) for x in r)
+    for z, w in f['dials']:
+        z, w = complex(*z), complex(*w); assert abs(permanent([[2+w, 3+z], [w, 1+z]])) < 1e-9 and z.imag > 0 > w.imag
+    for i in range(60): z = complex(-1.6+.5*math.sin(i*.2), .3+i/60); w = -(z+1)/(z+2); assert w.imag < 0
+
+@check('stanley-25')
+def _(f):
+    def pieces(n, E):
+        r = list(range(n))
+        for a, b in E: x, y = r[a], r[b]; r = [y if v == x else v for v in r]
+        return r
+    def three(n):
+        E = list(combinations(range(n), 2)); S = [c for k in range(len(E)+1) for c in combinations(E, k)]; rank = lambda c: n-len(set(pieces(n, c)))
+        no_loop = [sum(len(c) == rank(c) == k for c in S) for k in range(n)]; full = [sum(rank(c) == k and all(rank(c+(e,)) > k for e in E if e not in c) for c in S) for k in range(n)]
+        colours = [0]*(n+1)
+        for c in S: colours[len(set(pieces(n, c)))] += (-1)**len(c)      # count all colourings, take away the ones with a wrong line, and so on
+        for t in range(6): assert sum(v*t**i for i, v in enumerate(colours)) == sum(len(set(c)) == n for c in product(range(t), repeat=n))
+        return [no_loop, colours[:0:-1], full]
+    assert three(3) == f['lists']['triangle'] == [[1, 3, 3], [1, -3, 2], [1, 3, 1]] and three(4) == f['lists']['four'] == [[1, 6, 15, 16], [1, -6, 11, -6], [1, 6, 7, 1]]
+    smooth = lambda l: all(b*b >= abs(a*c) for a, b, c in zip(l, l[1:], l[2:])); peak = lambda l: not any(l[i] > l[j] < l[k] for i, j, k in combinations(range(len(l)), 3))
+    assert all(smooth(l) for v in f['lists'].values() for l in v) and [smooth(l) for l in f['smooth']] == [True, False] and all(map(peak, f['smooth'])) and not peak(f['sketch'])
+
 # ---------------------------------------------------------------- Simon's Six
 from six_text import records as SIX
 def six_table(k): return [[float(str(x).strip('%').replace(',', '')) if str(x).strip('%').replace(',', '').replace('.', '').isdigit() else x for x in r] for r in SIX[k]['table'][1:]]
