@@ -420,7 +420,7 @@ const shadowFilm = {id: 'shadows', name: 'Shadows that never double', href: '/pr
     const k = go(s, 4, 5.2); if (k > 0) bar(g, 290 - 1.5 * u * k, y, 3 * u * k, 15, C.gold, C.brown); g.fade(go(s, 5, 5.5), () => g.text(290 + 1.5 * u + 12, y + 8, 'shadow', 20, C.brown, 'left'));
     const b = go(s, 5.8, 6.8); if (b > 0) { bar(g, 290 - u * b, y - 24, 2 * u * b, 15, ALPHA, ALPHA); g.fade(go(s, 6.7, 7.1), () => g.text(290 + 1.5 * u + 12, y - 16, 'blue arrows', 20, ALPHA, 'left')); }
   }],
-  [9.5, 0, 'How far? The long arrow is two short arrows, one after the other. One has shadow 1. The other is a side of an equal triangle, so its shadow is ½.', (g, s) => {
+  [9.5, 0, 'How far? The long arrow is two short arrows in a row. One has shadow 1. The other is a side of an equal-sided triangle, so it has shadow ½.', (g, s) => {
     const o = [70, 250], u = 215, P = v => place(o, u, v), one = go(s, .4, 1.2), two = go(s, 1.6, 2.4);
     g.fade(go(s, 2.8, 3.4), () => { g.area([P([1, 0]), P([2, 0]), P(BETA)], C.sand); g.line([P([1, 0]), P([2, 0]), P(BETA)], C.line, 2.5, [3, 9]); });
     g.line([[50, 250], [530, 250]], C.line, 2); g.fade(go(s, 3.4, 3.9), () => g.line([P(BETA), P([1.5, 0])], C.rust, 2.5, [3, 9]));
@@ -433,7 +433,7 @@ const shadowFilm = {id: 'shadows', name: 'Shadows that never double', href: '/pr
     g.fade(go(s, 3, 3.4), () => stretches(g, 270, [[1, '6 arrows', go(s, 3.4, 3.8)], [stretchOf([1, 0], BETA), 'G₂', go(s, 4.2, 4.6)], [E8, 'E₈', go(s, 5.8, 6.2)]]));
     g.fade(go(s, 6.8, 7.3), () => g.text(290, 366, 'E₈’s shadow falls on a bigger slice, not only a line', 18, C.soft, 'center', 500));
   }],
-  [9, 0, 'Does it ever reach 2? In 2018 Sam Hopkins and Alexander Postnikov proved it never does, by checking type after type. Is there one reason for all?', (g, s) => {
+  [9, 0, 'Does it ever reach 2? Sam Hopkins and Alexander Postnikov proved in 2018 that it never does, type by type. Is there one reason for all?', (g, s) => {
     TYPES.forEach((n, i) => g.fade(go(s, .3 + i * .1, .7 + i * .1), () => { const x = 18 + i * 61, on = s > 1.8 + i * .4; g.box(x, 60, 54, 54, on ? C.mint : C.paper, on ? C.teal : C.line, 8, 2); g.text(x + 27, 88, n, 23); if (on) g.text(x + 27, 138, '✓', 24, C.deep); }));
     g.fade(go(s, 6, 6.5), () => { g.text(290, 235, 'stretch < 2', 50, C.brown, 'center', 700); g.text(290, 315, 'why?', 44, C.red, 'center', 700); });
   }],
@@ -459,7 +459,7 @@ const shadowFilm = {id: 'shadows', name: 'Shadows that never double', href: '/pr
       g.fade(go(s, .8 + f, 1.2 + f), () => { g.text(x, 172, 'stretch ' + tidy(t), 22, C.brown); }); g.fade(go(s, 1.2 + f, 1.6 + f), () => g.text(x, 206, '× ' + n + (n > 1 ? ' steps' : ' step'), 22, C.soft)); g.fade(go(s, 1.7 + f, 2.1 + f), () => { g.box(x - 62, 230, 124, 50, C.sand, C.brown, 8, 2); g.text(x, 256, '= ' + tidy(doubled(a, b)), 28); }); });
     g.fade(go(s, 6.2, 6.7), () => g.text(290, 318, 'doubled square', 20, C.soft, 'center', 500)); g.fade(go(s, 7, 7.5), () => g.text(290, 360, 'stretch ≤ doubled square < 2', 28, C.deep, 'center', 700));
   }],
-  [9.5, 1, 'For bigger slices, Li uses whole numbers in a similar way, for every root system at once. Lean has checked the proof, and it awaits peer review.', (g, s) => {
+  [9.5, 1, 'Li uses whole numbers in a similar way for bigger slices of every root system. Lean has checked the proof, and it awaits peer review.', (g, s) => {
     TYPES.forEach((n, i) => { const k = go(s, .8, 2.4), x = mix(18 + i * 61, 263, k), y = mix(60, 120, k); g.fade(1 - go(s, 2, 2.6), () => { g.box(x, y, 54, 54, C.mint, C.teal, 8, 2); g.text(x + 27, y + 28, n, 23); }); });
     g.fade(go(s, 2.3, 3), () => { g.text(290, 150, 'stretch < 2', 66, C.brown, 'center', 700); g.text(290, 220, 'for every root system, by one argument', 23, C.soft, 'center', 500); }); g.fade(go(s, 3.6, 4.1), () => stretches(g, 320, [[E8, '', 1]]));
   }]
