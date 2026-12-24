@@ -32,6 +32,82 @@
 @l W | largest spread of any circle
 @l I | a mirror on the objects that turns the weight into its negative
 @l w | the weight, a whole number given to each object
+@s \sqcup | put two sets together and keep every object apart, even equal ones
+@s S\setminus E | the objects of S that are not in E
+@s \mathcal C | the cone: both coordinates at least 0, or both negative
+@s \mathbb Z | the whole numbers …, −2, −1, 0, 1, 2, …
+@s \sigma(m) | the sign (−1)^m: plus for even m, minus for odd m
+@s T(m) | triangular number m(m − 1)/2
+@s Q(a,b) | first energy of a grid point, used only on the cone
+@s D(a,b) | second energy of a grid point, used on the whole grid
+@s F_k(i,N) | partition terms of family k with power i and energy N
+@s H_k(i,N) | grid terms of family k with power i and energy N
+@s Y_k(i,N) | partition terms together with the grid terms, whose signs are turned round
+@s Y_k | all objects of family k
+@s |\lambda| | number of squares of λ
+@s \mu | another partition, the result of a move
+@s |A| | sum of the numbers in the list A
+@s E_a | the special partitions that Franklin’s move cannot change
+@s W_k(i,N) | weighted group: one power step of k costs one unit of energy
+@s V_k(i,N) | flat group: all members have the same energy
+@s W_{-1} | an exposed empty partition of the kind W, see Table 2
+@s \Omega_p(z) | multiplier polynomial for p hours
+@s L_p | the chosen mixture of the three families
+@s \gamma | the triangular number T(h): 1 for five hours, 3 for seven
+@s \tau | the power that we look at, r + γ
+@s \delta(u) | +1, −1 or 0: says in which layers something is left over
+@s \epsilon_Q | sign of a grid point for the form Q
+@s \epsilon_D | sign of a grid point for the form D
+@s z^ | a power of the letter z that keeps track of the rank
+@s X_k(u) | difference of the two end powers of an interval in family k
+@s \eta | sign of one occurrence in the mixture
+@s \alpha | one of the four terms of the multiplier
+@l m | number of the layer, at most 0
+@l i | the power that belongs to an object
+@l N | the energy
+@l E | the total energy n + γ in Section 5
+@l u | a coordinate
+@l a | a whole number, first coordinate of a grid point
+@l b | a whole number, second coordinate of a grid point
+@l c | the limit i − km for the rank
+@l s | a + b, or the smallest part
+@l e | 0 or 1, the two terms of 1 − z
+@l F | partition terms
+@s R(\lambda) | rank of λ: largest part minus number of parts
+@s C_b(u) | the energy shift 3u² + bu after u big steps of the third family
+@s \equiv | same remainder after division
+@s B(a,b) | what one order of a grid point contributes, before the factor 1 − z
+@s B_Q(a,b) | contribution of one order of a point of form Q, for seven hours
+@s B_D(a,b) | contribution of one order of a point of form D, for seven hours
+@s U_p(u) | signed sum of the interval ends for one layer
+@s S_p | the full clock polynomial 1 + z + … + z^(p−1)
+@s u_\alpha | exponent of the term number α of the multiplier
+@s M_j | mark number j, one for each port
+@s m_0 | the first layer that keeps marks, 1 − h
+@s Y_1 | all objects of the first family
+@s \mathbf 1 | 1 if the condition in the index is true, otherwise 0
+@l h | power of an object; in Section 5 the half (p − 1)/2: 2 or 3
+@l r | a remainder or hour
+@l v | the power on the clock that is still needed
+@l w | shift by a power of z in the mixture
+@l d | number of a copy, or the number of ports
+@l u | a coordinate or a counter
+@l k | number of the family: 1, 2 or 3
+@l z | a letter whose powers keep track of the rank; in Section 4.2 the entry that is 0 or 1
+@l q | a letter whose powers keep track of the size
+@l S | a finite set of objects with signs
+@l C | tag of a grid term of the third family; it exists in two copies
+@l L | lower partition objects; in Section 5 the local step of the walk
+@l U | upper partition objects; in the bead picture the list of the upper rows
+@l M | middle partition objects, used as helpers; later the accepted pairs
+@l B | an energy, or a list of different numbers, or the second class
+@l A | a list of different numbers, or the first class
+@l Q | an energy form that is used only on the cone
+@l R | the rank of the partition in question
+@l H | the step of the walk that pairs endpoints
+@l X | an endpoint of an interval
+@l \nu | the number of a row
+@l \ell | the number of parts
 = 1sprmi72v | For partitions of 5k+4 and 7k+5 we construct permu
 A map that turns the clock | A <b>permutation</b> is a map that sends every partition to exactly one partition and misses none. The paper builds one that raises Dyson’s rank by one hour, on a clock with $5$ or $7$ hours. The sizes $5k+4$ are $4,9,14,\dots$ and the sizes $7k+5$ are $5,12,19,\dots$ | | laws
 + This answers problem 1 on a list of open problems in algebraic combinatorics (OPAC).
@@ -139,7 +215,7 @@ The open problem | Dennis Stanton asked for a <b>rule</b> that carries each part
 = 10f2qu7j | We use p for the modulus.
 One letter for both cases | $p$ is $5$ or $7$, the number of hours. | | dihedral
 = z81xxo1b | Let p=5 and n\equiv4\pmod5 , or p=7 and n\equiv5\p
-Theorem 1.1: which sizes | For five hours the size leaves the remainder $4$ when divided by $5$. For seven hours it leaves the remainder $5$ when divided by $7$. For other sizes the piles are in general not equally big. We checked all sizes up to $150$: there such a map is never possible. | | classes
+Theorem 1.1: which sizes | For five hours the size leaves the remainder $4$ when divided by $5$. For seven hours it leaves the remainder $5$ when divided by $7$. For other sizes the piles are usually not equally big, and then no such map exists. There are lucky exceptions, such as sizes $7$ and $27$ with five hours, but no general law. | | classes
 > n=10:\ 42\text{ partitions, and }42/5\text{ is not whole} | a size where it must fail
 = 15aj1pr1s | The algorithm in Section 1.1 defines a permutation
 Theorem 1.1: the map | The rule described in the next section really is a permutation of all partitions of $n$, with the three laws on the next line. | | laws
@@ -447,3 +523,1029 @@ The rest of the paper | Best circles, the crank and scores with restrictions fol
 The appendices | They contain the calculations behind the signed walks. | | | -
 = 1a6ads811 | block Part IIExplicit solutions to OPAC-001
 Part II: the solutions | Here the three constructions are carried out in detail. | | roadmap
+= kabulr34 | The signed construction supplies the residue count
+What the first route gives to the others | Section 7 needs only that the classes are equally big. Section 8 needs a ready map for the few shapes that its strips cannot handle. Both come from the signed walks. | | roadmap@1
+= aqdmyd18 | Neither construction needs the optimality theorem.
+No link to the best circles | You can understand Part II without Theorem 10.1. | | roadmap@2
+= 1srruvgz | block 3 Signed sets and alternating paths
+Section 3: plus, minus and a walk | One simple idea is used again and again: pair objects in two ways and walk along the pairs. | | pairwalk
+= o4nlzbm | A signed set has signs in \{1,-1\} .
+Signed set | Every object carries a plus or a minus, like a red or black number in a bank account. | | pairwalk
+> \{+,+,-,+,-,-\}:\quad3-3=0 | the signs add up to $0$
+= mkdhea23 | Write -S for reversal of every sign and \sqcup for
+Two short signs | $-S$ is the set $S$ with all signs turned round. $S\sqcup T$ puts two sets together. If an object is in both, it is there twice, as two separate copies. | | pairwalk
+= fttwak1f | A match on S is a sign-reversing involution of all
+A match | A <b>match</b> joins every object with exactly one partner of the opposite sign. Asking for the partner of the partner leads back. | | pairwalk@1
++ If there is a match, the signs must add up to $0$. The other way round is also true for finite sets. But here we want an explicit rule.
+= 1e0wngc1d | A match on S\sqcup(-T) may pair two elements of th
+Partners inside one set | Suppose we compare $S$ and $T$. A plus from $S$ may also be paired with a minus from $S$ itself. It need not find someone in $T$. | | listpair
+= f26nml15 | This freedom will be used when changing lattices.
+Why this is useful | It gives more freedom when one set of grid points is replaced by another. | | coneclip
+= 16qpnn3z | Let S be a finite signed set and E\subseteq S .
+Lemma 3.1: the setting | $S$ is the big set with helpers. $E$ is the part that we really want to pair. | | pairwalk
+= kn8a21o | Given a match on S and a match on S\setminus E , t
+Lemma 3.1: the claim | If you can pair all of $S$, and also all helpers alone, then you get a rule that pairs $E$. | | pairwalk@3
++ This lemma is the engine of the whole construction. It is used on every level.
+= 19l5mkx1q | Use the two matches as edges of different colours,
+Draw the pairs as lines | Colour the lines of the first match blue and those of the second orange. Two objects may be joined by both colours. | | pairwalk@2
+= 7psp6o1s | Start at x\in E and take the first colour, then al
+How to walk | From an object of $E$ go along blue, then orange, then blue … Stop when you are in $E$ again. | | pairwalk@3
+= wcoagd15 | Every vertex outside E has one edge of each colour
+One way on | A helper is paired by both matches, so it has one blue and one orange line. You arrive on one and leave on the other. | | pairwalk@3
+= sp87yw24 | A finite component with an endpoint is a path, so 
+The walk ends | An object of $E$ has only one line, so it is an end. A path that starts at one end cannot close up. As there are finitely many objects, it must reach another end. | | pairwalk@4
+= r2ndmi12 | The path starts and ends with the first colour.
+First and last line | Both ends lie in $E$, and objects of $E$ have only a blue line. | | pairwalk@4
+= wvj0kfy | Its length is odd and its signs alternate.
+Odd length | Blue, orange, …, blue is an odd number of lines. Every line changes the sign. So the two ends have opposite signs, as a match needs. | | pairwalk@4
+> +\,-\,+\,-:\ 3\text{ lines} | plus at the start, minus at the end
+= 1dvt19y1g | Reversing the path gives the same rule from its ot
+The way back | Start at the other end and you walk the same path in the other direction. So the rule undoes itself. | | walk@4
+= 1rk7zfo1x | This is the form of the involution principle of Ga
+Who found it | Adriano Garsia and Stephen Milne used this idea in 1981 to find a rule for another famous identity, by Rogers and Ramanujan. | | pairwalk
+= 1mfxziv27 | We also need a convention for small ordered lists 
+One more small rule | Sometimes we have a short list of labels with signs, whose sum is $0$. We need one fixed way to pair them. | | listpair
+= q4ky8n29 | Retain the list order within each sign and pair th
+First with first | The first plus goes with the first minus, the second with the second. | | listpair@1
+> +_1,-_1,-_2,+_2,+_3,-_3 | the numbers show who goes with whom
+= 1a9tiav14 | A common change of sign does not change this rule.
+Turning all signs | If all signs are changed, first plus and first minus change places. The pairs stay the same. | | listpair@1
+= sip2qv24 | We apply it only with the underlying partition or 
+Only for equal objects | The labels belong to one and the same partition or point. So such a step never moves a square. | | listpair
+= tpftf41n | T(m)=\frac{m(m-1)}2,\qquad \sigma(m)=(-1)^m,\qquad
+Three short names | $T(m)$ is a triangular number. $\sigma(m)$ is a sign. $\mathcal C$ is the <b>cone</b>: all grid points with both coordinates $\ge0$, or both negative. | | coneclip
+> T(-2)=\frac{(-2)(-3)}2=3,\quad T(-1)=1,\quad T(0)=T(1)=0,\quad T(2)=1 | the first values
+> \sigma(-3)=-1,\quad\sigma(4)=+1 | the sign depends on odd and even
+= pikld71i | where the two quadrants of integer points form the
+Two quarters of the plane | The upper right quarter and the lower left one together look like an hourglass. | | coneclip
+= 10mu949w | The energies of the lattice points are
+Energy | Every grid point gets a number, its energy. Only objects of equal energy will be compared. | | coneclip@1
+= 1twlznh12 | Q(a,b)=\frac{a^2+4ab+b^2+a+b}{2},\qquad D(a,b)=\fr
+The two energies | $Q$ has a mixed term $4ab$, $D$ has none. | | coneclip@2
+> Q(1,1)=\frac{1+4+1+1+1}2=4 | an example
+> D(1,1)=\frac{3+3+1+1}2=4 | the same point with the other form
+= 1f2qrcgf | Both are integral.
+Always whole numbers | The top of both fractions is even. For $Q$ it is $a(a+1)+b(b+1)+4ab$, and $a(a+1)$ is always even. | | coneclip@1
+= uwuas3o | We will use Q only on \mathcal C .
+Q only on the cone | Outside the cone $Q$ can be negative, and infinitely many points can have the same energy. | | coneclip
+> Q(3,-1)=\frac{9-12+1+3-1}2=0,\quad Q(4,-1)=\frac{16-16+1+4-1}2=2 | outside the cone the values do not grow properly
+= 49n32b1d | block 4 Signed rank identities and lattice constru
+Section 4: matching coefficients | Now the real objects appear: partitions with a layer number, and grid points. | | coneclip
+= 3so4jn28 | For each k\in\{1,2,3\} we shall match a signed set
+Three families | For $k=1,2,3$ there is a set $Y_k(i,N)$ for each power $i$ and each energy $N$. We want a match on each of them. | | cards
+= 4zz9ek1d | The same local construction works for all three va
+One trick for all | The same construction works for the three families. Only a few numbers change. | | cards
+= 171chlf10 | It relates two neighbouring coefficients.
+It joins neighbours | It links the set at one place $(i,N)$ with the set at another place. | | ladder
+= 1h3ivzi11 | For k=1 this already gives a descent in energy.
+k = 1 is the easiest case | Here each step leads to less energy, so we end at an empty set. | | ladder@2
+= 1fvtb6cp | block 4.1 The coefficient sets
+Section 4.1: what is in the sets | The two kinds of objects are described exactly. | | interval
+= 1dvegur1y | A partition term of F_k(i,N) consists of an intege
+First kind: partition terms | Such an object has three data: a layer number $m$, a partition $\lambda$ and a copy number $d$. | | interval
+= 1cc09dvp | Take d=0 for k=1,2 and d\in\{0,1\} for k=3 .
+How many copies | One copy for $k=1$ and $k=2$, two copies for $k=3$. | | copies
+= 1dub22u1j | The sign is \sigma(m) , the energy is N=T(m)+|\lam
+Its sign, energy and power | The sign depends only on $m$. The energy is the triangular number of $m$ plus the size of $\lambda$. The power $i$ must lie in a certain interval. | | interval
+> m=-1,\ \lambda=(3,1):\ \sigma=-1,\ N=1+4=5 | an example
+= 16tb3ofr | R(\lambda)+km\ \le i <\ R(\lambda)+k(1-m). \tag{4.
+Condition (4.1) | For fixed $m$ and $\lambda$ the power $i$ runs from $R(\lambda)+km$ up to just below $R(\lambda)+k(1-m)$. | | interval
+> k=1,\ m=-1,\ R=2:\ 1\le i<4\ \Rightarrow\ i=1,2,3 | three powers
+= 1bufklxg | In particular m\le 0 .
+m is not positive | For $m\ge1$ the interval would be empty. | | interval
+= 12xuu5fs | We call this the reduced interval.
+A name | “Reduced”, because some pairs have already been cancelled, as the next sentence explains. | | interval@1
+= t3h1qg2e | To obtain it from just the lower bound on i , pair
+Where the interval comes from | Allow every $m$ with $R+km\le i$. If both $m$ and $1-m$ are allowed, they cancel. What remains is the interval. | | interval@1
+= 15gua941i | The two indices have equal triangular weight and o
+Why they cancel | $T(m)=T(1-m)$, so the energy is equal. One of $m$ and $1-m$ is odd and the other even, so the signs are opposite. | | interval@1
+> T(-2)=3=T(3) | an example
+= sid3oz1u | A lattice term of H_k(i,N) is an ordered integer p
+Second kind: grid terms | These are points $(a,b)$ with a tag. The tag says which formula gives the power. | | coneclip
+= zq60i | Write s=a+b in the table.
+Short name s | $s$ is the sum of the coordinates. | | coneclip@3
+= 14gci9b1m | A term of energy D(a,b) has sign \sigma(s) and is 
+Grid terms with energy D | All points of the grid are allowed. The sign is plus for even $a+b$. | | coneclip@2
+= 7uqp4z | A term of energy Q(a,b) is confined to the cone.
+Grid terms with energy Q | Only points of the cone are allowed. | | coneclip@1
+= arkgy512 | Its sign is \sigma(s) for a,b\ge0 and -\sigma(s) f
+Their sign | In the lower left half the signs are turned round. | | coneclip@3
+= 1yuvsun14 | Only the tag C occurs in two copies, indexed by d=
+Only C is doubled | For $k=3$ the tag $C$ exists in two copies, like the partition terms. | | copies@1
+= 1vjtjp6p | Y_k(i,N)=F_k(i,N)\ \sqcup\ \bigl(-H_k(i,N)\bigr).
+The set we want to match | Take the partition terms, and the grid terms with all signs turned round. A match shows that both have the same signed total. | | cards
+= 1mpevbm1s | In particular the lattice signs in Y_k are the neg
+Mind the sign | Because of the minus sign before $H_k$, the sign of a grid term in $Y_k$ is the opposite of the one described above. | | coneclip@3
+= hag8asv | Both parts are finite and empty for N<0 .
+Finite sets | For each place there are only finitely many objects, and none for negative energy. | | ladder@2
+= 6ykmon21 | Indeed T(m) grows quadratically, and both 2D on th
+Why finite | Far out all energies are large. So only finitely many objects can have energy $N$. | | coneclip@1
+= 770q3k26 | For the negative part of the cone the mixed term 4
+A detail for the negative half | Here $a$ and $b$ are negative, so $a+b$ makes $2Q$ smaller. But $4ab$ is larger than that loss. | | coneclip@1
+> a=b=-1:\ 2Q=1+4+1-2=4\ge2 | an example: $|a|+|b|=2$
+= 1jluof41f | Table 1: Lattice terms and the translation from si
+Table 1 | For each tag it lists the energy, the power and the step to the neighbouring place. | | slideout
+= 5l84zrp | Each energy is evaluated at (a,b) .
+How to read it | Put $a$ and $b$ into the formulas of the row. | | slideout
+= 1qrxyyqj | The scalar identities.
+A look at formulas | The next lines connect the sets with formulas between series. You may skip them. | | | -
+= 690x8k21 | For clarity, we record how to recognise these coef
+Generating functions | A <b>generating function</b> is a series whose coefficients count things. Here the exponent of $z$ is the power and that of $q$ the energy. | | | -
+= 1woof1w1l | This calculation is independent of the constructio
+Not needed for the proof | The matches are built without these formulas. | | | -
+= 1m3t0w11h | Here we work in \mathbb Z[z,z^{-1}][[q]] , before 
+Where we calculate | With series in $q$ whose coefficients may contain positive and negative powers of $z$. | | | -
+= 1qxgl1r2a | Write \mathcal R(z,q)= \sum_\lambda z^{R(\lambda)}
+The series of all ranks | $\mathcal R(z,q)$ has one term for each partition: $z$ to the rank times $q$ to the size. $b_k$ is the number of copies. | | rankLab
+> \mathcal R=1+q+(z+z^{-1})q^2+(z^2+1+z^{-2})q^3+\cdots | the start of the series
+= 1uleh7hk | The interval in (4.1) gives
+Multiply by 1 − z | Then a whole interval of powers shrinks to its two ends. | | telescope
+= dqq1fu32 | \begin{aligned} (1-z)\sum_{i,N}s(F_k(i,N))z^i q^N 
+The formula for the partition terms | First line: only the two ends of each interval are left. Second line: the ends for all $m\le0$ together are the terms for <b>all</b> $m$. | | telescope@2
+> (1-z)(z^2+z^3+z^4)=z^2-z^5 | an interval of three powers and its two ends
+= 19civj11s | The Jacobi triple product writes the last sum as (
+A famous product | The Jacobi triple product turns the sum over $m$ into a product. | | | -
+= 10xvu5928 | Thus the scalar form of the match replaces the ser
+What the match means for series | The series of the partition terms may be replaced by the series of the grid terms. | | | -
+= 519jld22 | To see the first two Hecke–Rogers sums explicitly,
+New coordinates | They show the first two families as known sums by Hecke and Rogers. | | wedge
+= ijmals1m | Then u\ge2|j| , the energy is (u^2+u-3j^2-j)/2 , a
+The new energy | In the new coordinates the energy is a difference of two squares, up to small terms. The region is $u\ge2|j|$. | | wedge
+= n5qipck | For H_2 the powers are u+1,-u .
+Powers for k = 2 | Each point gives two powers, $u+1$ and $-u$. | | wedge
+= 137zcln10 | For H_1 they are u-3j when j\ge0 and -u-3j-1 when 
+Powers for k = 1 | One power for each point, given by two formulas. | | wedge
+= 18fm37v2i | Averaging the first-family expression with its ima
+Use the symmetry | The series does not change if $z$ is replaced by $1/z$. So one may take the average of both forms. | | flip
+= j8j4fz1w | In the negative half, replacing j by -j gives the 
+The second pair of powers | It comes from the negative half of the cone. | | | -
+= jkx1dx13 | These are the two expansions cited in Section 1.
+The known identities | These two series were found by Garvan and are named in Section 1. | | | -
+= 1asqhjp12 | We next give the combinatorial construction.
+Back to moving objects | From here on we need rules and not formulas. | | cards
+= 11riwrw16 | There is an explicit sign-reversing involution on
+Proposition 4.1 | It is the main tool of Section 4: a match on the sets of two neighbouring places together. | | cards
+= 1splc1do | Y_k(i,N)\ \sqcup\ \sigma(k)Y_k(i',N'). \tag{4.2}
+The two places | The first set stands at $(i,N)$, the second at $(i',N')$ with $i'=i+k^2-3$ and $N'=N+i-1+T(k)$. | | ladder
+> k=1:\ (i-2,\ N+i-1) | the neighbour for the first family
+> k=2:\ (i+1,\ N+i),\qquad k=3:\ (i+6,\ N+i+2) | for the other two
++ We have programmed this rule again from the text of the paper and tested it for all three families, powers from $-6$ to $6$ and energies up to $6$. It pairs everything with opposite signs.
+= 4c4yhy1m | Consequently a match on either coefficient gives a
+What it is good for | If one of the two sets can be matched, the other can be matched too. | | ladder
+= 1m5fcnms | Call the two summands sides 0 and 1 .
+Side 0 and side 1 | Short names for the two places. | | slideout
+= twkav016 | All signs below include the factor \sigma(k) on si
+Signs on side 1 | They include one more factor, which is $-1$ for $k=1$ and $k=3$. | | | -
+= 14q19591t | We first enlarge the partition terms and construct
+A bigger set first | We add extra objects, because the bigger set is easier to pair. | | pairwalk
+= 3l2wgz12 | A second matching will remove the extra terms.
+Then remove the extras | The second matching pairs the extras among themselves. Then Lemma 3.1 does the rest. | | pairwalk@2
+= 1v1zy8kt | Three kinds of partition vertices.
+Three kinds of partition objects | They are called L, U and M: lower, upper and middle. | | cards
+= u6650b15 | Fix m,d , put c=i-km , and introduce vertices as f
+Fix the layer | $m$ and the copy stay the same during this step. $c=i-km$ is the largest rank allowed on side $0$. | | colrowclip
+= y32bb44h | \begin{array}{cclc} \text{vertex}& \text{rank cond
+The three kinds in a table | L stands for side $0$, U for side $1$. M is a pool of helpers with <b>no</b> condition on the rank. M has the opposite sign, so it can be paired with both. | | cards
+= i8bkp41h | The suppressed copy index is preserved until the b
+The copy waits | The copy number does not change until the border step. | | | -
+= 13rmiu31r | The vertices L,U use just the lower power bound of
+L and U use half of the condition | Only the lower bound for the power is asked. The upper bound comes back with the second matching. | | interval@1
+= 1hx7jrm1y | Indeed, the actual partition index on side 1 is m+
+Check for side 1 | The layer on side $1$ is really $m+k$. The limit then becomes $c-3$, and the sign is again $\sigma(m)$. | | | -
+> i'-k(m+k)=i+k^2-3-km-k^2=c-3 | the calculation
+= a2tnc91j | The middle vertices M allow every partition of the
+M takes everybody | All partitions of the right size are allowed. | | cards
+= 1wqdbsb1o | The enlarged set is finite by the same triangular 
+Still finite | The energy again limits $m$ and the sizes. | | | -
+= d029t9k | The partition matching.
+Pair the partitions | First U with M, then the rest of M with L. | | cards
+= 95ibhhg | Pair U_m(\mu) with M_m(\mu) .
+U with M | If a partition has rank at most $c-3$, it exists as U and as M. Pair these two. | | cards
+= h39btp11 | The remaining middle vertices have R(\mu)\ge c-2 .
+Who is left in M | The partitions with rank at least $c-2$. | | colrowclip
+= 1d4av4y2h | To match these with L_m(\lambda) , delete the firs
+Column out, row in | Take a partition from L. Remove its first column. Then put a new row on top. | | colrowclip@1
+= m3t0gac | w=\ell(\lambda)+c-1,
+How long is the new row? | The old column had $\ell(\lambda)$ squares. The new row has $c-1$ squares more than that. | | colrowclip@1
+> \lambda=(4,3,1),\ c=2:\ w=3+2-1=4 | the example in the film
+= 1ovaimoj | omitting this row if w=0 .
+Nothing to put on | If $w=0$, no row is added. | | dyson
+= 103ul9lj | Write \mu for the result.
+A name for the result | It is called $\mu$. | | colrowclip@2
+= 1pd2p2az | The case \lambda=\varnothing,\ c=0 is set aside.
+One exception | The empty partition with $c=0$ would give a row of length $-1$. It is kept for later. | | slideout@2
+= 1qfx7xe20 | In all other cases w\ge0 and the largest remaining
+It always fits | The rank condition says $\lambda_1\le\ell+c$. After losing a column the first row has at most $\ell+c-1=w$ squares. So the new row is the longest. | | colrowclip@2
+> \lambda_1-1\le\ell+c-1=w | why the new row may lie on top
+= 1uerjtg1u | Thus the largest part of \mu is w , using zero as 
+The largest part | So the largest part of the result is exactly $w$. | | colrowclip@2
+= 1fjxywnx | R(\mu)\ge w-\ell(\lambda)-1=c-2,\qquad |\mu|=|\lam
+The new rank and size | The result has at most $\ell+1$ rows, so its rank is at least $w-(\ell+1)=c-2$. Lost: $\ell$ squares. Won: $\ell+c-1$. | | colrowclip@2
+> 8-3+4=9=8+c-1 | the example with $c=2$
+= 12ixdrsy | The energy is correct because T(m+k)=T(m)+km+T(k) 
+The energies agree | The triangular numbers of two layers differ by exactly the right amount. | | | -
+> T(m+k)-T(m)=km+T(k) | so the change of size $c-1$ is balanced
+= eo857fy | Conversely, let w be the largest part of \mu .
+Now backwards | Start with $\mu$ and look at its first row. | | colrowclip@3
+= 35ldeo1v | Remove it if present, add one to every remaining r
+Row out, column in | Remove the first row, add one square to each other row, and add rows of one square until the column has the right height. | | colrowclip@3
+= sud8cc12 | For nonempty \mu this length is at least \ell(\mu)
+The height is enough | There are at least as many rows needed as there are rows left. | | colrowclip@3
+= 116ic5v1y | For empty \mu the rank bound gives c\le2 , so prec
+The other exception | The empty partition with $c=2$ is also kept for later. | | slideout@2
+= 1g34s0d1n | In every allowed case the result has width at most
+The result is allowed | Its rank is at most $c$, as L demands. | | colrowclip@3
+= 1t6ypil2m | These two operations undo each other, including th
+They undo each other | Column out and row in, then row out and column in: you are back, also in extreme cases. | | dyson
+= 1n7reqd1l | The two exposed vertices, with their required indi
+Two empty partitions are left | For each layer there is one exception of each kind, called $Z_m$ and $W_m$. | | slideout@2
+= 1jjoaos2q | \begin{array}{cclcc} &\text{vertex}& i & N &\text{
+Their data | The table says at which power and energy they stand and which sign they have. | | slideout@2
+> Z_{-1}:\ i=-k,\ N=1,\ \text{sign}\ - | an example
+= 1w6rhkwu | Translation and boundary matching.
+Now the grid points | They are moved by a fixed step, and some of them leave the cone. | | slideout
+= pwe9k51n | Translate the lattice terms of side 0 by Table 1, 
+The step on side 0 | Table 1 gives the step for each tag. The tag and the copy stay. | | slideout
+= 1eouszws | Use inverse translation on side 1 .
+The step on side 1 | It is the same step backwards. | | slideout
+= dffdax1j | For a Q -term require the endpoints to lie in the 
+Stay in your half | A point of the cone may not jump into the other half. | | slideout@1
+= 1wllxtvy | In table order, the energy increments are
+How the energy changes | The list gives the change of energy for the six rows of Table 1. | | slideout
+> Q(a-1,b+1)-Q(a,b)=a-b-1 | the first one
+= hxdd2i14 | a-b-1,\quad a+2b+1,\quad -a-2b,\quad 3(a-b)+3,\qua
+The six changes | They look different, but the next sentence shows one pattern. | | slideout
+= hcjwjly | Each is i-1+T(k) for the corresponding power.
+One pattern | Each of them equals power minus one plus $T(k)$. This is exactly the difference between the two places. | | ladder
+= u40lp91d | The power increment is k^2-3 , and the change in a
+Power and parity | The power changes by $k^2-3$, that is by $-2$, $1$ or $6$. The parity of $a+b$ changes only for $k=2$. | | slideout
+= 1gsampj1a | The extra sign of side 1 therefore gives opposite 
+So the signs are right | Together with the extra factor on side $1$ the partners have opposite signs. | | coneclip@3
+= z7j5e529 | The unmatched lattice terms occur precisely where 
+Points at the border | A point cannot be moved if a coordinate would go from $0$ to $-1$ or back. | | slideout@1
+= to32ws1a | Table 2 pairs them with the exposed partition vert
+They meet the empty partitions | Each border point is paired with one of the exceptions $Z_m$, $W_m$. | | slideout@2
+= 1tgfmjp17 | In the table [j]B(a,b) denotes the term with tag B
+How Table 2 is written | $[0]$ or $[1]$ is the side, then come the tag and the point. | | slideout@2
+= zu53z61u | For k=3 , copy d=0 uses the displayed order and d=
+Two copies for k = 3 | Copy $0$ takes the point as written, copy $1$ takes the point with its coordinates exchanged. | | slideout@2
+= 1v7jnka1e | In the equality cases the two entries are given in
+The special rows | If both coordinates are at the border, the two copies take the two entries of the row. | | | -
+= wjrcs9o | Table 2: All exposed partners.
+Table 2 | All exceptions and their partners. | | slideout@2
+= 199q7m12 | On the first line Z_1 and W_{-1} are paired direct
+One pair without a grid point | For $k=1$ the two empty partitions $Z_1$ and $W_{-1}$ are partners of each other. | | | -
+= el2lw7z | For completeness, the boundary checks use
+Test the table | Partners must have the same power and energy and opposite signs. | | slideout@2
+= 1a3a7oln | Q(0,t)=Q(t,0)=T(-t),\qquad Q(-1,t)=Q(t,-1)=T(t-1)-
+Energies at the border | On the border the energy $Q$ is a triangular number. | | coneclip@1
+> Q(0,3)=\frac{9+3}2=6=T(-3) | an example
+= 1rwq7xt35 | Substituting in the table and subtracting j(k^2-3)
+It fits | Put the points of the table into the formulas, and you get exactly the data of $Z_m$ and $W_m$. | | slideout@2
+= lq3bh818 | For example, [1]Q_-(-1,-m-1) has power 3m+6 and en
+One case in detail | For $k=3$ and $m>0$: the point $(-1,-m-1)$ on side $1$. | | slideout@2
+> -3(-1-m-1)=3m+6 | its power. The power of $Z_m$ is $3m$, and side $1$ adds $6$
+= qtnkbf2d | The sign of each lattice entry is -\sigma(a+b+jk) 
+The sign of a border point | It depends on the half, on $a+b$ and on the side. | | coneclip@3
+= 171xk8z1k | This gives -\sigma(m) for the Z_m partners and \si
+Opposite to the exceptions | $Z_m$ has sign $\sigma(m)$, its partner $-\sigma(m)$. For $W_m$ it is the other way round. | | | -
+= 4lzbc415 | The direct pair for k=1 has (i,N)=(1,0) and opposi
+The direct pair | Both stand at power $1$ and energy $0$, one with plus and one with minus. | | | -
+= 4pobdu1u | To invert the table, the tag and side determine th
+The table backwards | Given a border point, its tag tells which coordinate is at the border. | | slideout@1
+= d0r4n81r | At each boundary the stationary or other coordinat
+Find m | The other coordinate tells the layer $m$. | | slideout@2
+= s39bxl2o | Only the double crossings for k=3 allow both coord
+Both at the border | This happens only for $k=3$, and the copy number decides. | | | -
+= wnxsk7t | This completes the first matching.
+The first matching is ready | Every object of the bigger set has a partner now. | | pairwalk@1
+= 5d0f3eo | Removing the extra vertices.
+Second matching | Now the extra objects must cancel each other. | | pairwalk@2
+= 7oxbw11i | On L use m\mapsto1-m whenever the partner satisfie
+Mirror the layer on L | Replace $m$ by $1-m$ if the partner is allowed too. | | interval@1
+= e3z71j1i | On U and M the reflection of the actual index m+k 
+On U and M | There the real layer number is $m+k$. Mirroring it gives another formula for $m$. | | interval@1
+> 1-(m+k)-k=1-m-2k | the new $m$
+= 1fcoxta1i | Apply it on U when the partner is allowed and on M
+When it is allowed | For U the partner must also satisfy the rank condition. For M there is no condition, so it always works. | | interval@1
+= 6cbkko1w | These reflections preserve weight, reverse sign an
+Good partners | Equal energy, opposite sign, and nobody is its own partner, because $m=1-m$ has no whole solution. | | interval@1
+= 1c7t6232h | Their unmatched vertices are exactly the two reduc
+Who is left | Exactly the partition terms with the full condition (4.1) on both sides, and all grid points. | | interval
+= ywqcaqp | Lemma 3.1 now gives a match on (4.2).
+Put both matchings together | The walk of Lemma 3.1 now pairs what we wanted. | | cards
+= 10faduc3l | A second application removes either summand for wh
+One side is enough | If one of the two sets has its own match, a second walk gives a match on the other set. | | pairwalk@3
+= 56ymgl12 | There is a match on Y_1(i,N) for every i,N\in\math
+Corollary 4.2: the first family | For $k=1$ every set $Y_1(i,N)$ has a match. | | cards
+= 15pzajg12 | For negative energy the coefficient is empty.
+Nothing below zero | With negative energy there are no objects. | | ladder@2
+= 1o04vap13 | If i\le0 , use the match at (i-2,N+i-1) in Proposi
+Powers up to 0 | Go to $(i-2,N+i-1)$. | | ladder
+> (0,6)\to(-2,5)\to(-4,2)\to(-6,-3) | the energy falls below $0$
+= 1wg0zly1n | If i>0 , use the proposition in the other directio
+Positive powers | Go to $(i+2,N-i-1)$. | | ladder@1
+= rjszvg2a | In both cases the required energy is strictly smal
+Always downwards | The energy falls with every step, so the chain ends. This is a proof by <b>induction</b>. | | ladder@2
+= 1ukenul19 | block 4.2 From the first family to the definite la
+Section 4.2: from partitions to the whole grid | Here the first family is compared with the points of energy $D$. | | bridge
+= 172027g24 | For the next specialisation we need to retain the 
+What is needed next | The energy must stay, but the power may change. | | bridge
+= vec2cd1j | On the reduced partition side of the first family 
+A new coordinate | $j$ says how far the power is above the rank. | | interval
+= 1ho8b0iu | Forgetting i then gives the triples
+Forget the power | Then an object is given by $m$, $j$ and $\lambda$. | | bridge
+= 1m1ovsd1h | (m,j,\lambda),\qquad m\le j\le -m, \qquad N=T(m)+|
+The triples | $j$ runs from $m$ to $-m$. | | interval
+> m=-2:\ j\in\{-2,-1,0,1,2\} | five values
+= 1gumtgq1b | The coordinate j is retained, so i can always be r
+Nothing is lost | $i=R(\lambda)+j$ gives the power back. | | | -
+= hizwkj44 | At each weight N there is an explicit sign-reversi
+Lemma 4.3 | For every weight $N$ the triples and the grid points with $D(a,b)=N$ can be paired with opposite signs. | | bridge
++ We tested our own program of this rule for all weights up to $12$.
+= 1v25yvi1f | We first change coordinates, then perform two canc
+The plan | First describe a triple by two lists of numbers. Then cancel twice. | | beads
+= 1pzj7h71t | Only the exceptions to both cancellations will be 
+Who meets the grid points | Only the triples that survive both cancellations. | | franklinclip@3
+= 1eps1ras | Charge and two strict partitions.
+Step A: beads | A partition together with a charge is turned into two lists. | | beads
+= 1xmpyqf1j | t=\begin{cases}m& j<0,\\1-m&j\ge0,\end{cases} \qqu
+Charge | For negative $j$ the charge is $m$, otherwise $1-m$. The interval $I(t)$ holds the allowed values of $j$. | | toggle0@1
+> t=3:\ I=\{0,1,2\},\qquad t=-2:\ I=\{-2,-1\} | two examples
+= jmeltp19 | The new constraint is j\in I(t) , and the inverse 
+Back again | From $t$ you find $m$ as the smaller of $t$ and $1-t$. | | | -
+= 1rutzn630 | Pad \lambda by zeros and let d be the number of no
+Count the rows | Take row $\nu$, add the charge and subtract $\nu$. Count how many results are not negative. | | maya
+> \lambda=(4,2,1),\ t=0:\ 3,\,0,\,-2,\dots\ \Rightarrow\ d=2 | an example
+= 10cszcz25 | Since d\ge\max(t,0) we have c\ge0 , and the tail \
+The rest fits | There are at least $t$ such rows. The remaining rows are at most $c=d-t$ squares long. | | maya
+= 1qzdyv3i | Form two strict lists
+Two lists | One list for the upper rows, one for the rest. | | beads@1
+= 21zaqi1j | U_\nu=\lambda_\nu+t-\nu\quad(1\le \nu\le d),\qquad
+The formulas | $U$ comes from the first $d$ rows, $B$ from the columns of the rest. In both lists all numbers are different. | | maya
+> (4,2,1),\ t=0:\ U=\{3,0\},\ B=\{3,1\} | the example of the film
+= 174elsjr | where J\mu is also padded by zeros.
+Fill up with zeros | Missing rows count as rows of length $0$. | | | -
+= 12hj5xu1a | The entries of U are nonnegative and those of B po
+Which numbers can occur | $U$ may contain a $0$, $B$ may not. | | beads@1
+= jlw5d41v | Write z\in\{0,1\} for the indicator that 0 occurs 
+Take the zero out | $z$ says whether $U$ contains the zero. $A$ is $U$ without it. | | toggle0
+= pgf6y213 | Thus A and B are partitions into distinct parts.
+Different parts | So $A$ and $B$ are partitions in which no number appears twice. | | maya
+= 1b837cg12 | Conversely, append a zero to A if z=1 to recover U
+Backwards, part 1 | Put the zero back if $z=1$. | | toggle0
+= 1abqjm9k | Set d=\ell(A)+z , c=\ell(B) and t=d-c .
+Backwards, part 2 | Count the entries. Their difference is the charge. | | maya
+= 15j10nn1u | Subtract the staircase (c,c-1,\ldots,1) from B and
+Backwards, part 3 | A <b>staircase</b> is $c,c-1,\dots,1$. Subtract it from $B$ and flip what remains. | | maya
+= 18jplcs1l | Strict decrease gives a weakly decreasing nonnegat
+Why this works | Numbers that strictly decrease stay weakly decreasing after the staircase is taken away. | | | -
+> (5,3,2)-(3,2,1)=(2,1,1) | an example
+= 1jzeksn16 | The first d rows of \lambda are U_\nu+\nu-t , foll
+The upper rows | Add $\nu$ and subtract the charge. | | maya
+= nzr7bn1i | They are weakly decreasing, and when d>0 their las
+They fit on top | Their last row is at least $c$ long. | | maya
+= 1knroyrn | Hence the rows fit together.
+Together a partition | The lower rows are at most $c$ long. So all rows are in the right order. | | maya
+= 1vsoqkzk | Zero rows are discarded.
+Remove empty rows | They mean nothing. | | | -
+= 3h4cpx31 | The next position \lambda_{d+1}+t-d-1 is negative,
+No mistake is possible | The next row would give a negative number. So going forwards again finds the same $d$. | | | -
+= 1br9qzar | The weight follows by summation,
+The weight | Add up all numbers of both lists. | | maya
+= 10wjyfcy | |A|+|B|=|\lambda|+dt-\frac{d(d+1)}2+\frac{c(c+1)}2
+The formula for the weight | The sum of both lists is the size of the partition plus the triangular number of the charge. So the weight does not change. | | maya
+> 3+0+3+1=7=|(4,2,1)|+T(0) | the example
+= 3zi4mon | Toggling the zero position.
+First cancellation: the zero | Put the zero in or take it out. | | toggle0
+= wh6pcjt | For fixed A,B write u=\ell(A)-\ell(B) , so t=u+z .
+The charge moves by one | With the zero the charge is one larger. | | toggle0
+= s018z611 | The two intervals I(u) and I(u+1) differ only at j
+Which j are allowed | The two intervals differ in exactly one number, $j=u$. | | toggle0@1
+= 1qfgli7q | For j\ne u toggle z and retain A,B,j .
+All other j cancel | There the two states are partners. | | toggle0@1
+= 1xtjh4c16 | If j<0 both charges are negative and m=t in both c
+Check for negative j | Then $m$ is the charge itself. | | | -
+= hq0y1r15 | Otherwise both are positive and m=1-t in both case
+Check for the others | Then $m$ is one minus the charge. | | | -
+= ili7tx1c | Thus the two values of m differ by one and the sig
+Opposite signs | $m$ changes by one, so an odd $m$ becomes even. | | toggle0
+= odxciw14 | There is exactly one remaining state per pair A,B 
+One state survives | For each pair of lists $A,B$ exactly one. | | toggle0@1
+= 1tophmnq | It has j=u and z=0 for u<0 , z=1 for u\ge0 .
+Which one | $j=u$. The zero is there if $u\ge0$. | | | -
+= n30sh719 | In this state m=-|u| , and hence the sign is \sigm
+Its sign | Count the numbers in both lists: even means plus. | | | -
+= 1nok48v2j | Whenever we alter A,B below, we recompute this uni
+A practical rule | If $A$ or $B$ is changed later, look again for this one state. | | | -
+= 101ca8836 | For a nonempty strict partition with h parts let s
+Second cancellation: Franklin’s move | Look at the smallest part $s$ and at the run of neighbours at the top, such as $7,6$ in $(7,6,4,2)$. | | franklinclip
+> (7,6,4,2):\ s=2,\ v=2 | the run stops, because $6-4=2$
+= 1qi5lgx1q | If s\le v and s<h , remove the last part and incre
+Case 1: last row onto the edge | If the last row is not longer than the edge, take it away and give one square to each of the first $s$ rows. | | franklinclip@1
+> (7,6,4,2)\to(8,7,4) | the example
+= o4zcbc1q | The new initial run has length exactly s and the n
+The new edge | It now has exactly $s$ rows, and the new last row is longer than $s$. | | franklinclip@1
+= c755ct1i | If the run fills the new partition, the smallest p
+If all rows are in the run | Then the smallest part grew as well, so there is still room. | | | -
+= ozv01e1u | If s>v and either v<h or s>v+1 , decrease the firs
+Case 2: edge becomes last row | If the last row is longer than the edge, take one square from each of the first $v$ rows and make a new last row. | | franklinclip@2
+= 1o2cd3214 | When v<h , the gap following the run was at least 
+It stays allowed | After the run there was a gap, so no two rows become equal. | | franklinclip@2
+= 1cr5ppv22 | When v=h , the condition s>v+1 keeps the decreased
+The tight case | If the run fills everything, the extra condition keeps the parts different. | | | -
+= 1aj8bjk1i | The result has smallest part v and initial run of 
+Then case 1 applies | The new last row is not longer than the new edge. So the way back is case 1. | | franklin
+= 1h2h35q1x | These two rules therefore undo each other, preserv
+A good match | The two cases undo each other, keep the weight and change the number of parts by one. | | franklin
+= 1inkamzp | The exceptions, left fixed, are
+Who cannot move | Three kinds of partitions stay fixed. | | franklinclip@3
+= bpure51h | E_0=\varnothing,\qquad E_{-h}=(2h-1,\ldots,h),\qqu
+The exceptions | In these shapes the last row and the slanted edge share a square. | | franklinclip@3
+> E_{-2}=(3,2),\quad E_2=(4,3),\quad E_{-3}=(5,4,3) | three of them
+= 1041fxsr | They satisfy |E_a|=(3a^2+a)/2 and \ell(E_a)=|a| .
+Their sizes | They are the pentagonal numbers $0,1,2,5,7,12,15,\dots$ | | franklinclip@3
+> a=2:\ \frac{12+2}2=7=4+3 | an example
+= 1l7ezzu1e | Apply the rule to A if possible, and otherwise to 
+First A, then B | Use Franklin’s move on $A$. If $A$ cannot move, use it on $B$. | | bridge
+= 1oxuck415 | The same component is selected on the return step.
+The way back is clear | The same list is chosen again. | | | -
+= dqhvkl1k | If both are exceptional, pair (E_a,E_b) with the o
+Both stuck | Then $A=E_a$ and $B=E_b$. This pair belongs to the grid point $(a,b)$. | | bridge
+= fjao371a | Their common weight is D(a,b) and their signs are 
+Weight and sign fit | The two pentagonal numbers add up to $D(a,b)$. | | coneclip@2
+> \frac{3a^2+a}2+\frac{3b^2+b}2=D(a,b) | the definition of $D$
+= 1j21m9n2b | From a lattice point the inverse constructs these 
+From the point back | Write down $E_a$ and $E_b$, choose the surviving state, and you have the triple. | | bridge
+= k1uozv1o | This accounts for every object, including the two 
+Nobody is forgotten | Also the two objects of weight $0$: the empty triple and the point $(0,0)$. | | | -
+= tjm6gq1k | block 4.3 Specialisations and descent for the high
+Section 4.3: the harder families | For $k=2$ and $k=3$ the ladder does not always go down. New groups help. | | groups
+= 11adupt2m | For k=2 the translation in Proposition 4.1 changes
+k = 2 | The power moves by one. So if one power is done, all others follow. | | basecase
+= 1dfjzhdh | For k=3 the step is six.
+k = 3 | The power moves by six. So six starting powers are needed. | | twobases
+= 1odlepd22 | We shall use two different ways of grouping the po
+Two kinds of groups | They collect places on a slanted or on a level line. | | groups
+= 1r4bkx41q | W_k(i,N)=\bigsqcup_{t\in\mathbb Z} Y_k(i+kt,N-t), 
+The definitions | In $W_k$ the energy falls by one when the power rises by $k$. In $V_k$ the energy stays. | | groups
+= mtd4g01u | In either group every object retains its power h=i
+Everyone keeps their place | An object remembers its own power $h$ and energy $M$. | | | -
+= c1ak2w1f | Thus W_k fixes M+h/k=N+i/k and V_k fixes M=N , bot
+What is constant | In $W_k$ the number $M+h/k$, in $V_k$ the number $M$. | | groups
+> k=2:\ (h,M)=(0,5),(2,4),(4,3):\ M+\tfrac h2=5 | three places of one group
+= 1q6z2z7j | Both groups are finite.
+The groups are finite | This must be shown, because the group has infinitely many places. | | groups
+= hmu1zoq | For a partition term, M=T(m)+|\lambda| .
+Energy of a partition term | Layer number plus size. | | | -
+= ebfewg14 | By the reduced interval (4.1) and R(\lambda)\ge-|\
+Use the interval | The power is not much smaller than the rank, and the rank is at least minus the size. | | | -
+= euumqfh | M+h/k \ \ge\ T(m)+m+(1-1/k)|\lambda|.
+A lower bound | Large $|m|$ or large $\lambda$ makes $M+h/k$ large. | | | -
+= ikmqag1u | The right side bounds both |m| and |\lambda| when 
+So m and λ are limited | A fixed value of $M+h/k$ allows only finitely many. | | | -
+> T(m)+m=\frac{m(m+1)}2:\ m=-3\ \to\ 3 | it grows like a triangular number
+= i6h11b1h | Fixing M also bounds these quantities, and the int
+The flat group is easier | A fixed energy limits everything at once. | | | -
+= 19hs8mnn | For a lattice term, write L=|a|+|b| .
+Now the grid terms | $L$ measures the distance from the middle of the grid. | | | -
+= 1tt2vxm1q | The bounds M\ge(a^2+b^2-L)/2 and |h|\le 3L+2 follo
+Energy wins | The energy grows like $L^2$, the power only like $L$. | | | -
+= q71datz | Hence both M and M+h/k tend to infinity with L .
+So these are finite too | Far out both numbers are too large. | | | -
+= mqesh51f | We will repeatedly use the following consequence o
+The trick with groups | It is Lemma 3.1 once more, used for one part of a group. | | grouptrick
+= 1f2in0w27 | Given a matching of an entire group and a matching
+What it says | If the whole group has a match, and all parts except one have their own, then this one gets a match. | | grouptrick
+= 1a0g8dk10 | Starting in the t=0 summand, take a group edge.
+Start in the middle | Take a line of the group. | | grouptrick@1
+= 1nmv0id2p | If the result has t\ne0 , take that summand’s edge
+Change over and over | In another part use its own line, then a line of the group again. | | grouptrick@1
+= 1wdm3wo1t | Finiteness and reversibility give a terminating, s
+It ends | For the same reason as in Lemma 3.1. | | grouptrick@1
+= 82nb10o | block 4.4 The weighted groups
+Section 4.4: the slanted groups | Here the groups $W_2$ and $W_3$ get their own matches. The rules are short and need no walk. | | groups
+= 1xuuc9y2a | There are explicit sign-reversing involutions on W
+Lemma 4.4: the claim | Every group of the second family, and every group of the third family whose power is not divisible by $3$, can be paired. | | wedge
+= 9l4rm81e | For the partition terms keep \lambda and any copy 
+First the partition terms | The partition and its copy number stay. Only the layer $m$ and the power $h$ change. | | wedge
+= 1g6qucy14 | Write R=R(\lambda) and change the power and index 
+Compare the power with the rank | The rule asks one question: is the power smaller than the rank, or not? | | interval
+= vz28bt1b | (h,m)\longmapsto \begin{cases} (h-km,m+1),&h<R,\\ 
+The rule in two lines | Smaller: go one layer up and raise the power. Not smaller: go one layer down and lower the power. | | interval
+> R=2,\ k=2,\ m=-1,\ h=1\ \longmapsto\ h=1+2=3,\ m=0 | the first line, because $1<2$
+> h=3,\ m=0\ \longmapsto\ h=3-2=1,\ m=-1 | the second line leads back
+= 8ph6bq1a | Indeed, in the first case m<0 and the new power li
+Where the new power lands | It is now at least the rank, so the second line will be used on the way back. | | interval
+= 6ba0cm1f | This is exactly the portion at or above R of the i
+Nothing is missed | The upper part of one interval fits exactly onto the lower part of the next one. | | interval
+= 1y7db3op | The second line is its inverse.
+Back again | Do the two lines one after the other and you are at the start. | | interval
+= 5u5z671d | The parity of m changes, and T(m+1)-T(m)=m proves 
+Sign and group are right | One layer more or less changes odd to even, so the sign changes. The loss of energy fits the change of the power, so both objects belong to the same group. | | interval
+> T(m+1)-T(m)=m,\qquad \frac{-km}{k}=-m | the two changes cancel
+= 1umt0o5v | For the k=2 lattice terms use j=b and set
+New coordinates | For the grid points of the second family the letter $j$ is just $b$. A second letter $u$ is defined next. | | wedge
+= irzvnhw | u=\begin{cases}a+2b,&b\ge0,\\-a-2b-1,&b<0.\end{cas
+The coordinate u | It has one formula for the positive half of the cone and one for the negative half. | | wedge
+> (a,b)=(1,2):\ u=1+4=5,\ j=2 | a point of the positive half
+> (a,b)=(-1,-1):\ u=1+2-1=2,\ j=-1 | a point of the negative half
+= diz4ag21 | The cone condition is equivalent to u\ge2|j| , wit
+The hourglass becomes one wedge | All points of the cone now lie in one region, $u\ge2|j|$. From $u$ and $j$ you can find $a$ again. | | wedge
+= aej7x31s | Call the two entries at (u,j) plus and minus accor
+Two entries at each place | Each point gives two powers. The one with power $u+1$ is called <b>plus</b>, the one with $-u$ <b>minus</b>. | | wedge
+= 1kkvofrt | Thus plus is Q_1 for j\ge0 and Q_2 for j<0 .
+Which old name is which | In the upper half plus is $Q_1$, in the lower half it is $Q_2$. | | wedge
+= s1pkdiu | These names specify the powers only.
+Only a name | Here plus and minus do not mean the sign. They only tell us which power is used. | | | -
+= ivdv8413 | Both entries have energy and sign in Y_2 given by
+Same energy, same sign | Both entries of one place have equal energy and equal sign. | | wedge
+= ckgi27s | E(u,j)=\frac{u^2+u-3j^2-j}{2},\qquad \sigma(u+j+1)
+Energy and sign in the new letters | Large $u$ costs energy, large $j$ gives some back. Inside the wedge the result is never negative. | | wedge
+> E(4,2)=\frac{16+4-12-2}2=3 | an example at the edge of the wedge
+= 1gqkdd8q | Pair plus at (u,j) with minus at (u+1,j) .
+Pair along the row | The plus at $u$ goes with the minus at $u+1$. | | wedge@1
+= 1slb8a7z | Their powers are congruent modulo two and
+Why they are in one group | Their powers are $u+1$ and $-(u+1)$. These differ by an even number, as $W_2$ demands. | | wedge@1
+= 1aoaj64d | E(u+1,j)-(u+1)/2=E(u,j)+(u+1)/2.
+Equal weighted energy | This calculation shows that energy plus half the power is equal for both. | | wedge@1
+> E(u+1,j)-E(u,j)=u+1 | one step to the right costs $u+1$
+= 5kqpqqw | This leaves just minus at (2|j|,j) for each j .
+The leftovers | In each row the first minus has no plus to its left. | | wedge@2
+= zchxek1n | Its power is even, its weighted energy is E(2|j|,j
+Data of the leftovers | Their weighted energy is a triangular number of $j$. | | wedge@2
+> E(4,2)-2=3-2=1=T(2) | the example of the row $j=2$
+= xvma3915 | Pair this entry with the corresponding one for 1-j
+Pair the leftovers | $T(j)=T(1-j)$, and one of $j$, $1-j$ is odd, the other even. So they are perfect partners. | | wedge@2
+= 143b9f619 | For k=3 only C,D_+,Q_+ occur in the indicated resi
+Now the third family | Powers not divisible by $3$ occur only for three of the five tags. | | reflect3
+= 7wjgdl11 | On either copy of C and on D_+ send a to -1-a , fi
+Mirror a | Replace $a$ by $-1-a$ and keep $b$. | | reflect3
+> a=2\mapsto-3,\qquad a=-3\mapsto2 | twice brings you back
+= xiawxo1e | The energy D increases by 2a+1 and the power decre
+Energy and power balance | The change of energy is one third of the change of power, with opposite signs. So the group stays the same. | | reflect3
+= 1t4er7py | The sign reverses since a changes parity.
+The sign changes | $a$ and $-1-a$ are never both even. | | reflect3
+= a5m95if | On Q_+ send (a,b) to (-1-a,-1-b) .
+Mirror both | For the tag $Q_+$ both coordinates are mirrored. | | reflect3@1
+= mtqo8e1f | The energy Q increases by 2(a+b+1) and the power d
+Balance again | $2(a+b+1)$ is one third of $6(a+b+1)$. | | reflect3@1
+= s1fw2q2b | This exchanges the two regions of the cone while p
+The halves change places | $a+b$ keeps its parity, but the two halves of the cone have opposite sign rules. So the sign changes. | | reflect3@1
+= 6h0z341l | All three rules preserve the power modulo three an
+All three rules are good | Doing any of them twice brings you back, and the power keeps its remainder for $3$. | | reflect3
+= cjq58918 | block 4.5 The fixed-energy groups for the third fa
+Section 4.5: the level groups | Now the groups $V_3$, in which all members have the same energy. | | groups
+= 925r561i | For v=1,2 the group V_3(v,N) has an explicit sign-
+Lemma 4.5: the claim | For the powers with remainder $1$ or $2$ for $3$ the whole level can be paired. | | copies
+= awirdt2u | In the reduced interval for a partition term put R
+Use every third power | From the interval of a partition term we need only the powers with the right remainder. $\delta$ says how far the first one is from the rank. | | interval
+> R=1,\ v=2:\ \delta=1 | because $2-1=1$
+= o1pihg11 | The powers in this residue class are exactly
+Count them | We list the powers that are used. | | interval
+= hmycigl | h=R+3j+\delta,\qquad m\le j\le -m .
+The powers in the list | They are $R+\delta$ plus multiples of $3$. The counter $j$ runs from $m$ to $-m$. | | interval
+> m=-1,\ R=1,\ \delta=1:\ h=-1,\,2,\,5 | three powers for $j=-1,0,1$
+= 1mwvqda11 | Indeed, j=\lfloor(h-R)/3\rfloor gives the inverse.
+Get j back | Divide $h-R$ by $3$ and round down. | | interval
+= h136mqz | Keep the label d\in\{0,1\} of the partition copy.
+The copy stays a label | There are two copies of each partition term, called $0$ and $1$. | | copies
+= hunbzz2p | Each copy has now been identified with one full se
+We know these objects | Each copy is exactly the set of triples from Lemma 4.3. | | copies
+= 166u59b15 | If v=1 , assign lattice copy d of C to partition c
+Remainder 1 | Each partition copy meets its own copy of the tag $C$. | | copies@1
+= 1fjg4rhy | If v=2 , assign D_+ to copy zero and Q_+ to copy o
+Remainder 2 | Copy $0$ meets $D_+$, copy $1$ meets $Q_+$. | | copies@2
+= 2jly2v1o | In each case retain (a,b) and forget the power, wh
+The point is enough | If you know the tag and the point, you can calculate the power. | | | -
+= 1j5briw1a | These assignments exhaust the lattice terms by Tab
+Nobody is left over | Table 1 has no other tags with these remainders. | | copies
+= yb8shz2o | For C and D_+ the lattice side consists of all def
+Two of the three cases | $C$ and $D_+$ are the full grid with energy $D$. So Lemma 4.3 does the work. | | bridge
+= 1iu9qmo10 | For Q_+ use Lemma 4.2 over all powers at energy N 
+The third case | $Q_+$ lives on the cone, like the first family. So its match is used. | | cards
+= 1xo6nf2j | In this identification a partition triple has firs
+The dictionary | A triple gets the power $R+j$ of the first family, a cone point gets $a-b$. | | | -
+= 1fg3j4h2l | After applying the corresponding matching, restore
+Translate back | After the match write the old powers and copy numbers again. | | copies@2
+= 1w8decsz | block 4.6 From groups to individual powers
+Section 4.6: from groups to one place | Now the pieces are put together. The result is a match at <b>every</b> single place. | | basecase
+= jjltv11x | For k=1,2,3 and all integers i,N there is an expli
+Theorem 4.6 | For all three families, all powers and all energies there is a rule that pairs the objects of one place. | | cards
++ Our own program of this rule was tested for all three families, all powers from $-6$ to $6$ and energies up to $5$: every object got exactly one partner with the opposite sign.
+= 1b7e4v430 | For the other two families, a matching at either e
+Moving a match | Proposition 4.1 joins two places. If one is done, the other can be done by a walk. | | ladder
+= 11ceqve1g | A uniform change of sign on a summand leaves its m
+Turning all signs does no harm | Partners have opposite signs before and after. | | listpair@1
+= 1nnjeat14 | We use only finite chains of these translations.
+Always a finite number of steps | No chain goes on for ever. | | ladder@2
+= pgdzzsf | The second family.
+k = 2 | The second family comes first. | | basecase
+= v8ljjkr | The translation takes (i,N) to (i+1,N+i) .
+One step | The power grows by one and the energy grows by the old power. | | ladder@1
+= 1simuqf1l | Thus for any j a matching at (0,B) gives one at (j
+Many steps | From the power $0$ you reach any power $j$. The energy grows by a triangular number. | | ladder@1
+> (0,B)\to(1,B)\to(2,B+1)\to(3,B+3) | the first three steps
+= 1nky2ap1t | Construct the base matchings by induction on B , u
+Start from below | Only the places $(0,B)$ remain. Do them for $B=0,1,2,\dots$ in this order. | | basecase
+= lkm3wxl | At (0,B) use W_2(0,B) and Lemma 4.4.
+Use the slanted group | The whole group of $(0,B)$ has a match by Lemma 4.4. | | basecase
+= lvv15c1n | The summand at t\ne0 has coordinates (2t,B-t) and 
+The other members | They stand at the even powers $2t$ and have energy $B-t$. | | basecase
+= bei5o5a | B-t-T(2t)=B-2t^2<B .
+They need less energy | Carried back to the power $0$, their energy is smaller than $B$. So they are done already. | | basecase
+> B=9:\ t=\pm1\to7,\quad t=\pm2\to1 | the numbers in the film
+= 5ol9tt17 | Splicing therefore solves the base case at energy 
+The last member | The group trick now gives the match at $(0,B)$. | | basecase@1
+= 1bmuxtdp | For arbitrary (i,N) start at B=N-T(i) .
+Any other place | Begin at the right base place and carry the match over. | | ladder@1
+> (3,8):\ B=8-T(3)=5 | an example
+= 1q3rd6pe | The third family.
+k = 3 | The third family is harder, because one step changes the power by $6$. | | twobases
+= kagm1as | First deal with i\not\equiv0\pmod3 .
+Powers not divisible by 3 | The others follow at the end by a mirror. | | mirrorpower
+= 16cd489m | Set r\in\{0,1\} equal to i-1\bmod3 .
+Two cases | $r$ is $0$ for powers with remainder $1$, and $1$ for powers with remainder $2$. | | twobases
+= 1sqq5j1t | There are two possible base powers
+Two starting powers | Steps of $6$ cannot reach every power from one start. | | twobases
+= a88nxoc | i_-=1+(r-3),\qquad i_+=1+r .
+The two starts | One is negative or zero side, one positive. | | twobases
+> r=0:\ i_-=-2,\ i_+=1;\qquad r=1:\ i_-=-1,\ i_+=2 | the four starting powers
+= 1arud3615 | Write i=1+b+6u with b\in\{r-3,r\} and u\in\mathbb 
+Every power has one start | Subtract $1$ and a multiple of $6$. What remains is one of the two values of $b$. | | twobases
+> i=11=1+(-2)+6\cdot2 | an example with $r=1$: $b=-2$, $u=2$
+= 4yuex5s | The translation takes (i,N) to (i+6,N+i+2) .
+One big step | The power grows by $6$, the energy by $i+2$. | | ladder
+= 1tc8b6ob | C_b(u+1)-C_b(u)=6u+b+3 ,
+Total energy after u steps | $C_b(u)=3u^2+bu$ collects all single gains. | | ladder
+> 3(u+1)^2+b(u+1)-3u^2-bu=6u+3+b | the difference
+= 6ad3219 | we can transfer a matching at (1+b,B) to (1+b+6u,B
+Carry the match over | $|u|$ big steps are enough. | | ladder
+= tvn8jl13 | It remains to construct the two base matchings.
+Only the starts are missing | Both starting powers must now be done for every energy. | | twobases
+= 1qo6ert1e | Again start with empty matchings at negative base 
+Below zero nothing | There the sets are empty. | | twobases
+= hlrshl1c | At each B\ge0 , construct the matching for i_- fir
+First the negative start | At each energy do $i_-$ first, with the slanted group. | | twobases
+= 1bnee64z | The summand at t\ne0 has coordinates (i_-+3t,B-t) 
+The other members | They stand at powers $3t$ away. | | twobases
+= 1s4n7ig2h | The following table gives the base power it needs 
+What each member needs | The table tells which start it belongs to and how much less energy that start has. | | twobases
+= belllv2m | \begin{array}{ccc} \hline t & \text{base power} & 
+The table | Even $t$ leads to $i_-$, odd $t$ to $i_+$. | | twobases
+> r=1,\ u=1:\ 3+0=3;\qquad r=1,\ u=0:\ 0+0+1=1 | the energy falls by $3$ and by $1$
+= 1vqo0l2x | The first decrease is positive for u\ne0 .
+First row: less energy | $3u^2+(r-1)u$ is positive as soon as $u\ne0$. | | twobases
+= z8mzlv18 | The second is positive for all integers u since r+
+Second row: less energy too | $3u^2$ beats $(r+2)u$, also for negative $u$. | | twobases
+> r=1,\ u=-1:\ 3-3+1=1>0 | the closest case
+= lj9dv318 | Thus Lemma 4.4 and the earlier base matchings suff
+So the negative start is ready | All other members were done before. | | twobases
+= 1j9iezrl | Next use V_3(i_+,B) and Lemma 4.5.
+Then the positive start | Now the level group is used. | | twobases@1
+= 1rbyxqr1b | Here i_+=1 or 2 , and the other summands have coor
+Its members | All have the same energy $B$. | | twobases@1
+= nwi2c3x | For t=2u\ne0 we need base i_+ at energy B-C_r(u)<B
+Even t | They need the same start at a smaller energy. | | twobases@1
+= yg8kiwv | For t=2u-1 we need base i_- at energy B-C_{r-3}(u)
+Odd t | They need the other start. | | twobases@1
+= b94qwtd | C_{r-3}(u)=3u(u-1)+ru\ge0
+Never more energy | The decrease is at least $0$. It can be exactly $0$. | | twobases@1
+= 1xnchel14 | for integral u , with equality just at u=0 or at r
+When it is zero | Only for two values of $u$. | | twobases@1
+> r=0,\ u=1:\ 3\cdot1\cdot0+0=0 | the second tie
+= fdeflz1b | Both ties use the matching already constructed for
+No circle | In a tie we need $i_-$ at the same energy. This was done a moment ago. | | twobases@1
+= jiobk62g | This completes the induction, including the cases 
+All starts are done | So all powers not divisible by $3$ are done as well. | | twobases@1
+= 16krg3o1t | Finally, for i\equiv0\pmod3 use the sign-preservin
+Now the powers 0, 3, 6, … | A mirror sends the power $i$ to $2-i$. | | mirrorpower
+> i=6\mapsto-4,\qquad i=0\mapsto2,\qquad i=-3\mapsto5 | none of the images is divisible by $3$
+= 13gi0eg1r | On partition terms apply J and replace i by 2-i , 
+Mirror the partitions | $J$ turns the picture over its diagonal, so the rank changes its sign. | | flip
+= kz6xiw2l | Negating the rank in (4.1) verifies the new interv
+The interval fits | The interval is also turned round. The $2$ in $2-i$ is needed because the upper end does not belong to it. | | mirrorpower
+> 1\le i<4\ \longleftrightarrow\ -2<2-i\le1 | the powers $1,2,3$ become $1,0,-1$
+= 1wyb4lqx | On C interchange a,b , retaining the label.
+Mirror the tag C | Exchange the two coordinates. | | mirrorpower
+= erihsj1w | On the other lattice terms exchange D_+ with D_- a
+Mirror the other tags | Plus tags become minus tags and back. | | mirrorpower
+= 93p32j1b | These rules are involutive and give the indicated 
+It is a good mirror | Twice is the same as nothing. | | mirrorpower@1
+= 1s4m4zj1s | Transport the matching at 2-i\equiv2\pmod3 back th
+Use it | Go over to $2-i$, take the partner there, and come back. | | mirrorpower@1
+= 15jrcae11 | block 5 Extracting the labelled bijections
+Section 5: now the wires | The matches of Section 4 are used to build the promised wires between the ports. | | outerwalk
+= 184ot4l1c | We now work with a fixed admissible pair p,n as in
+Fix the case | Five hours with sizes $4,9,14,\dots$ or seven hours with sizes $5,12,19,\dots$ | | clock
+= 3uiuohu | To locate the rank classes A_r,A_{r+1} , put
+Four short names | They depend only on $p$, $n$ and the hour $r$. | | layers
+= 1y34z7u16 | h=(p-1)/2,\qquad \gamma=T(h),\qquad E=n+\gamma,\qq
+Their values | $h$ is half of $p-1$, $\gamma$ a triangular number, $E$ the energy, $\tau$ the power we look at. | | layers
+> p=5:\ h=2,\ \gamma=1,\ E=n+1,\ \tau=r+1 | five hours
+> p=7:\ h=3,\ \gamma=3,\ E=n+3,\ \tau=r+3 | seven hours
+= f0p93320 | We shall compare the two powers contributed by the
+Look at the ends | Each interval of powers has a lower and an upper end. They carry all the information. | | telescope
+= 1d4ynnk24 | The choice of E shifts the desired partition size 
+Why the energy is larger than n | The first layer that keeps marks costs $\gamma$. So exactly $n$ squares remain for the partition. | | layers
+= a590epp | The energy in this section is E .
+One energy for all | In this section every object has energy $E$. | | layers
+= wmh23v | Powers are taken in \mathbb Z/p\mathbb Z .
+Powers on a clock | Only the remainder of the power modulo $p$ counts. | | clock
+= 15vmc6927 | A polynomial in \mathbb Z[z]/(z^p-1) will be writt
+A polynomial as a list | Write only the coefficients, for the powers $0$ to $p-1$. | | differences
+> -1+z^2+2z^3-2z^4\ =\ (-1,0,1,2,-2) | an example
+= 1nyd311t | block 5.1 A signed set at one residue
+Section 5.1: the big set | All three families are mixed with fixed multipliers. | | outerwalk
+= 1jojq4o1b | Write Y_k=\bigsqcup_iY_k(i,E) , retaining the powe
+All powers together | $Y_k$ collects the places of all powers. Each object remembers its power. | | | -
+= 5v9izxt | The monomial z^w adds w to that power.
+Multiply by a power of z | This shifts the power. | | | -
+= 1kers0926 | A negative coefficient reverses signs and an absol
+Multiply by a number | $3$ means three copies, $-3$ means three copies with turned signs. | | listpair
+= 1kjiq3yi | In this notation form
+The mixture | The next formula says how many copies of each family are used, and with which shift. | | differences
+= 6kvyeo2m | \Omega_p(z)(1-z)L_p,\qquad \begin{array}{ccl} p & 
+Formula (5.1) | The multipliers look strange, but they are chosen so that almost everything cancels at the end. | | differences
+> -z+2z^2-z^3=-z(1-z)^2 | the multiplier for five hours
+= uvo0vm1f | The third family already has two copies on its par
+Already doubled | So $Y_3$ stands there with the factor $1$. | | copies
+= 11kdnitw | Retain only terms of power \tau modulo p .
+Look at one power only | Keep the objects whose final power is $\tau$ on the clock. | | clock
+= 1baqwwx30 | All sets are finite since the energy bounds the pa
+Everything is finite | Energy limits the sizes, and each interval is finite. | | | -
+= 1i411v8v | Here are the decoration conventions.
+Decorations | To tell the copies apart, each gets some labels. This paragraph lists them. | | wirewalk
+= rd37nl28 | The four occurrences of \Omega_p are indexed in or
+The four terms of the multiplier | The term with factor $2$ counts as two terms. | | | -
+> -z+z^2+z^2-z^3:\ \text{exponents }1,2,2,3 | five hours
+= 1we0l0a1g | Write \alpha for such an occurrence and u_\alpha f
+Label α | It tells which of the four terms is used. | | | -
+= 1xo6duk | Its sign is \sigma(u_\alpha) .
+Its sign | Odd exponents have a minus. | | | -
+= 1w4b72r1s | Each occurrence in L_p specifies a family k , a sh
+Labels in the mixture | They say which family it is, by how much it is shifted, and which copy it is. $\eta$ is its sign. | | | -
+= djxzpa2d | Order the occurrences by k , then w , then copy nu
+A fixed order | The copies are numbered in one agreed order. Without it the rule would not be exact. | | listpair
+= zxmfslq | Write e=0,1 for the two terms of 1-z .
+Label e | $e=0$ for the $1$ and $e=1$ for the $-z$. | | telescope
+= lpiybc1f | A term of original power i has final power and sig
+Final power and sign | The next formula adds up all shifts and multiplies all signs. | | | -
+= bazj2613 | i+u_\alpha+w+e,\qquad \sigma(u_\alpha)\eta\,\sigma
+Formula (5.2) | Power: the original one plus three shifts. Sign: three factors, and later the object’s own sign. | | | -
+> i=1,\ u_\alpha=2,\ w=0,\ e=1:\ 1+2+0+1=4 | an example of a final power
+= 11rr099z | Keep \alpha , the occurrence in L_p , and e fixed.
+The first match | Keep the three outer labels. | | wirewalk
+= 964qsl2c | The internal copy index d of the third family belo
+One label may change | The inner copy number of the third family belongs to the match of Section 4. | | copies
+= 1yvza3mx | Apply Theorem 4.6 at the original power i .
+Use Theorem 4.6 | Pair the objects at their original place. | | cards
+= 56rqf0v | This matches the entire retained set.
+So everything is paired | This is the first of the matchings that we need for the walk. | | pairwalk@1
+= hd9vqo1y | For a fixed partition term and fixed \alpha,k,w an
+The second match | Fix a partition term and its copies. Its interval goes from $l$ to just below $b$. | | telescope
+= 18j512c11 | For l<i<b pair (i,0) with (i-1,1) in the coordinat
+Neighbours cancel | The power $i$ with $e=0$ is paired with the power $i-1$ with $e=1$. | | telescope@1
+> l=1,\ b=4:\ (2,0)\leftrightarrow(1,1),\quad(3,0)\leftrightarrow(2,1) | the interval $1,2,3$
+= 1q5r65c18 | This preserves the final power and reverses the si
+They fit | Both have the same final power, and $e$ changes the sign. | | telescope@1
+= vsxh65o | The only remaining terms are
+Two are left | Only the lowest and the highest one have no neighbour. | | telescope@2
+= c7x3by9 | (l,0),\quad (b-1,1).
+The two endpoints | These objects are called <b>endpoints</b> from now on. | | telescope@2
+> l=1,\ b=4:\ (1,0),\ (3,1) | the two that remain in the example
+= 1r5jcl1z | Their powers before adding u_\alpha+w are l,b .
+Their powers | They are the two ends $l$ and $b$ of the interval. | | telescope@2
+= 17s68na21 | By Lemma 3.1 we have a match on the union of these
+Walk number one | Now the endpoints and the grid terms together have a match. | | pairwalk@3
+= f6hisx1k | We must next remove the lattice terms without losi
+Next goal | The grid terms must go, and the endpoints must stay. | | balance
+= tpxgwou | block 5.2 Matching the lattice terms
+Section 5.2: remove the grid terms | We show that the grid terms can be paired among themselves. | | balance
+= 1h8yves16 | For a fixed occurrence \alpha , let v=\tau-u_\alph
+The power that is still needed | For each term $\alpha$ we know what is missing to $\tau$. | | balance
+= 12yfeaz1o | Hold fixed the form Q or D and an unordered pair o
+A point and its mirror point | Take $(a,b)$ and $(b,a)$ together. Both have the same energy. | | balance
+= kxfd0wo | Take all its distinct orders.
+One or two orders | If $a=b$ there is only one order. | | balance
+= 14xuyi91h | The sign in -H_k is common to these orders and tag
+A common sign | The original sign is the same for both orders. | | coneclip@3
+= 1s2eydc1e | Denote it by \epsilon_Q(a,b) or \epsilon_D(a,b) , 
+Names for it | One name for each form. | | coneclip@3
+= 183ldjo20 | \epsilon_Q(a,b)= \begin{cases}-\sigma(a+b)&a,b\ge0
+The common signs | They are the signs of the grid terms, turned round, because the grid terms stand with a minus in $Y_k$. | | coneclip@3
+= pmzlio15 | Temporarily suppress this sign and \sigma(u_\alpha
+Forget it for a moment | A common sign does not matter when we check a balance. | | | -
+= bfba8rg | Here E\equiv0\pmod5 .
+Five hours | $E=n+1$ is a multiple of $5$. | | balance
+> n=4:\ E=5,\qquad n=9:\ E=10 | the first two sizes
+= 16xqma318 | Before multiplication by 1-z , each order contribu
+What one order gives | List all powers that come from one point with all its tags. | | balance
+= 1ruou6rh | B(a,b)=(1+z)z^{a-b}-z^{a+2b+1}-z^{-a-2b}.
+The polynomial B | Two powers with plus and two with minus. | | balance
+> (a,b)=(0,4):\ z^{-4}+z^{-3}-z^{9}-z^{-8}\ =\ z+z^2-z^4-z^2=z-z^4 | on the clock of five hours
+= 1fktv9j1j | The unordered residue pairs solving 2Q\equiv0\pmod
+Only four kinds of pairs | Test all pairs of remainders. Only these four fit the energy. You can try them in the activity. | | balance
+> (0,4):\ 0+0+16+0+4=20\equiv0 | the second of them
+= 1gds5gp | For equal residues B=0 already.
+Equal remainders | Then the four terms of $B$ cancel at once. | | balance
+= uomclk13 | For the two other pairs B(a,b)=-B(b,a) by substitu
+Different remainders | What one order gives, the other takes away. | | balance
+> B(4,0)=z^4-z=-B(0,4) | the example
+= 8drc5e1y | Thus at every v the signed list balances, includin
+So all is balanced | For each power there are equally many plus and minus. | | balance
+= vtoflbg | Now 2E\equiv2\pmod7 .
+Seven hours | $E=n+3$, so $2E=2n+6$. With $n\equiv5$ this has remainder $2$. | | balance
+> n=5:\ 2E=16=2\cdot7+2 | the smallest size
+= 1q76jgd1h | The contributions at one order before multiplicati
+Again one order | Now there are two forms, $Q$ and $D$, so two polynomials. | | balance
+= 1kkcajb2a | \begin{aligned} B_Q(a,b)={}&-2(z^4+z^5)z^{a-b} +2(
+The two polynomials | The first one belongs to points of energy $Q$, the second to points of energy $D$. | | balance
+= 1qrbyxg14 | Table 3 gives the complete residue calculation.
+The complete table | It lists all kinds of pairs and the sum of both orders. | | balance
+= 17jv8e92t | For example, for (a,b)=(0,1) the first summand of 
+One entry in detail | It shows how the table was calculated. | | balance
+= q69wfe31 | To reproduce the whole table, for a=0,\ldots,6 and
+Do it yourself | Run through all pairs of remainders and keep those that fit. The activity does this for you. | | balance
++ We did this by computer: with $1-z$ included, both orders of $Q$ always give $2(1-z^3)$, and both orders of $D$ give $-2(1-z^3)$.
+= prwt9e1w | Add each displayed polynomial to its transpose, re
+Add both orders | Transpose means: exchange $a$ and $b$. | | balance
+= xhmf8u1z | Table 3: Unordered residue pairs and the contribut
+Table 3 | The pairs of remainders and what both orders give together. | | balance
+= t0u3ncg | No diagonal occurs.
+a and b are never equal | On a diagonal the energy condition has no solution. | | balance
+= 1vf07el16 | Multiplication by 1-z gives 2(1-z^3) for Q and -2(
+Almost zero | After the factor $1-z$ only the powers $0$ and $3$ are left, with $2$ and $-2$. | | balance
+= 6ojxyp1j | For v=0,3 insert one auxiliary object at each orde
+Add helpers | At these two powers put one helper at each order of the pair. | | balance
+= 1wd0gdy1r | With the suppressed signs restored, the sign of th
+The sign of a helper | It is chosen so that it closes the gap. | | | -
+= 1scanln19 | \sigma(u_\alpha)\epsilon_G(a,b) (-1)^{\mathbf 1_{G
+Formula (5.3) | The exponent counts two things: is the form $D$, and is the power $0$? | | | -
+= uct5uq1i | There are two orders, so the auxiliaries exactly b
+Now it is balanced | Two orders, two helpers, and the gap was $2$. | | balance
+= eaf7eo | Cancelling the auxiliaries.
+Remove the helpers | Helpers may be used only if they can also be paired among themselves. | | pairwalk@2
+= 3wrd1p1o | For either modulus, pair the balanced list by the 
+First the balanced list | Pair first plus with first minus, and so on. | | listpair@1
+= a85nv41r | Take increasing coordinate order first, then decre
+The order, part 1 | The order with the smaller coordinate first comes first. | | listpair
+= 19ybpx63v | Within one order take the auxiliary first if prese
+The order, part 2 | Then helper, copies, $e$, tag and inner copy. This makes the rule unique. | | listpair
+= r3nejrn | The tag order is Q,Q_1,Q_2,C,D_+,Q_+,D_-,Q_- .
+The order of the tags | One fixed list. | | coneclip
+= 12u4uo711 | For five this finishes the lattice matching.
+Five hours: finished | There are no helpers here. | | balance
+= 1iupmfh1e | For seven it remains to match the auxiliaries by t
+Seven hours: one more job | Find a match on the helpers alone. | | bridge
+= 1m30ddi1w | At fixed energy take the union over all powers of 
+Take the first family | Its match pairs partition terms and cone points of the same energy. | | cards
+= 1uc1c3a1c | Its partition terms are precisely the triples of L
+Its partition terms | They are the same triples as in Lemma 4.3. | | bridge
+= 1ypmca91c | Adjoin the match of that lemma with all its signs 
+Take Lemma 4.3 with turned signs | It pairs the same triples with the points of the full grid. | | bridge
+= ak3nxh1g | Pair identical triples in these two copies and spl
+The triples cancel | Each triple is there twice, with opposite signs. Walk through them. | | pairwalk@3
+= 1lkakfz2j | This leaves a match on ordered cone points with si
+Only points are left | So we get a match between cone points and grid points. | | coneclip
+= 1o0xieny | A matched pair can belong to the same form.
+Inside one form is allowed | The partner of a cone point may be another cone point. | | listpair
+= 1l5vgek1l | At fixed \alpha,v these are exactly the signs of (
+The signs fit | They are the signs of the helpers. | | | -
+= 1il77dd2m | The auxiliary set contains every such ordered poin
+There are enough helpers | Every point has one, because $a=b$ does not occur. | | balance
+= 1twpkbl11 | Use this match to splice out the auxiliaries.
+Remove them | One more walk. | | pairwalk@3
+= b1gjex11 | We now have a match on the lattice terms alone.
+Goal reached | The grid terms are paired among themselves. | | pairwalk@2
+= 17a5mv72o | A further application of Lemma 3.1 to the endpoint
+Only endpoints remain | Another walk gives a match on the endpoints alone. This is the step $H$ later. | | outerwalk
+= 1ltp21319 | block 5.3 Endpoints and the leading triangular wei
+Section 5.3: the last reduction | Now the endpoints of one layer and one partition are compared with each other. | | layers
+= 163kpy1t | Fix m\le0 and \lambda with T(m)+|\lambda|=E .
+Fix the layer and the partition | Energy of the layer plus size of the partition is $E$. | | layers
+= q6ss80q | For u=m\bmod p set X_k(u)=z^{ku}-z^{k(1-u)} and
+The two ends | $X_k(u)$ is the lower end minus the upper end, as powers of $z$. | | telescope@2
+= uycg991j | \begin{aligned} U_5(u)&=(1+z)X_1(u)-X_2(u),\\ U_7(
+Mix the families | $U_p(u)$ adds the ends of all families with their multipliers. | | differences
+> X_1(2)=z^2-z^{-1}=z^2-z^4,\qquad X_2(2)=z^4-z^{-2}=z^4-z^3 | for five hours
+> (1+z)(z^2-z^4)-(z^4-z^3)=-1+z^2+2z^3-2z^4 | this is the first list of the film
+= 5av7kbp | Put b=1 for five and b=2 for seven.
+A factor for seven | There every family has two copies. | | copies
+= 1mmimsl2n | By the two endpoints in Section 5, their signed po
+All ends together | The next formula contains all signs, copies and shifts. | | differences
+= jz2hjtp | \sigma(m)z^{R(\lambda)} b \Omega_p(z) U_p(u).
+The total for one layer | The sign of the layer, the rank as a shift, and the product of multiplier and ends. | | differences
+= 10zf3mg1k | The common factor two for seven counts the two cop
+Where the 2 comes from | Two copies of the third family, and the factors $2$ in the mixture. | | copies
+= pq12we18 | The endpoint subtraction is already contained in X
+No second factor 1 − z | It was used already when we went over to the two ends. | | telescope@2
+= inpig715 | Let \delta(u)=1 at h , -1 at 1-h modulo p , and ze
+The switch δ | It is on for two kinds of layers and off for all others. | | layers@1
+> p=5:\ m=-1,-6,\dots\to-1;\quad m=-3,-8,\dots\to+1 | which layers are switched on
+= 1uqtw9bw | b\Omega_p(z)U_p(u)=\delta(u)d z^{\gamma-1}(1-z). \
+Formula (5.4), the heart of the matter | In almost all layers the ends cancel completely. In the others exactly $d$ plus and $d$ minus remain, at two neighbouring powers. | | differences
++ That is the source of the number of ports: $d=5$ for five hours and $d=14$ for seven.
+= 17u0xkg1e | Indeed U_p(1-u)=-U_p(u) , and at the fixed residue
+Half of the check | Exchanging the ends turns the sign, and the middle layer gives zero. So only a few layers must be tested. | | layers@1
+= cv3rck16 | Substituting 0 for five and 0,2 for seven gives ze
+Layers that give zero | Put the numbers in and all terms cancel. | | layers@1
+= 15yy7wxp | The remaining calculation is
+Layers that do not | One line for each number of hours. | | differences
+= 1r00c6r22 | \begin{array}{ccc} \hline p & U_p(h) & b\Omega_p(z
+The two calculations | The last column shows $5(1-z)$ and $14z^2(1-z)$. | | differences
+> 5(1-z):\ \text{five plus at power }0,\ \text{five minus at power }1 | what this means
+= 1ulp5tw14 | where the middle column is in coefficient order.
+How to read the middle column | As lists of coefficients for the powers $0,1,2,\dots$ | | differences
+= 1pnd4oo21 | One can also see why the two multipliers \Omega_p 
+Why the multipliers work | A difference round the clock explains them. | | differences@1
+= 1fjqxg110 | With S_p=1+z+\cdots+z^{p-1} the middle column give
+The first difference | Nearly all numbers become equal. | | differences@1
+= ebm0ip | (1-z)U_5(2)=S_5-5z^4,\qquad (1-z)U_7(3)=7z^2-S_7.
+The first difference as a formula | $S_p$ has the coefficient $1$ everywhere. Only one more term disturbs it. | | differences@1
+> (1,1,1,1,1)-(0,0,0,0,5)=(1,1,1,1,-4) | the case of five hours
+= oac5pfo | A second difference kills S_p .
+The second difference | Equal numbers give zero. Two numbers remain. | | differences@2
+= vihe392o | The extra factor -z in \Omega_5=-z(1-z)^2 brings t
+The remaining shift | The factor $-z$ moves the result to the right place on the clock. | | differences@2
+> -z\,(5-5z^4)=-5z+5z^5=5-5z | because $z^5=1$ on this clock
+= i7q7rm21 | At \tau=r+\gamma , equation (5.4) leaves a nonzero
+Which partitions keep something | The layer must be switched on, and the rank must have remainder $r$ or $r+1$. | | layers@2
+= 1kdxk7o1d | In these cases add d marks numbered 0,\ldots,d-1 ,
+Marks | Add $d$ new objects to such a partition. They stand for its <b>ports</b>. | | outerwalk
+= ifmm251n | \sigma(m)\delta(u) \begin{cases} +1 & R(\lambda)\e
+The sign of the marks | One sign for the class $r$, the other for the class $r+1$. | | outerwalk
+= pwol8s12 | These are the negatives of the residual signs.
+They close the gap | With the marks every partition has equally many plus and minus. | | listpair
+= 6nhwxf3h | Pair opposite entries at this (m,\lambda) , with m
+Step L | Pair the list of one layer and one partition: first plus with first minus. This is the step $L$. | | outerwalk@1
+= 1pg9ysr1l | Splice out the endpoints using their previously co
+Remove the endpoints | Walk: $L$, $H$, $L$, $H$, … until you are at a mark. | | outerwalk@1
+= 1ajkgpr1k | Where no marks are added, the two endpoint lists p
+Layers without marks | There the endpoints pair among themselves. | | layers@1
+= jdxphe13 | The result after splicing matches marks alone.
+Only marks are left | So marks are paired with marks. These are almost the wires. | | outerwalk@2
+= 1hwi72nv | Induct on n in the stated progression.
+Go up in size | Do size $4$ first, then $9$, then $14$, and so on. | | layers@2
+= hbodyv1a | The largest nonpositive m with \delta(m\bmod p)\ne
+The first switched-on layer | It is $m_0=-1$ for five hours and $m_0=-2$ for seven. | | layers@1
+= kh6tou13 | Since T(m_0)=\gamma , its marks have partition siz
+There the size is n | The layer costs exactly $\gamma$. These are the partitions we want. | | layers@2
+= 18f4t6lt | For every other surviving m we have
+All other switched-on layers | Two facts about their energy follow. | | layers@2
+= g5qysbt | T(m)>\gamma,\qquad T(m)\equiv \gamma\pmod p.
+More energy, same remainder | They cost more, and the difference is a multiple of $p$. | | layers@2
+> T(-3)=6=1+5,\quad T(-6)=21=1+20 | five hours
+= jdgg91q | The first assertion uses strict decrease of T on t
+Why more | Going down with $m$ the triangular numbers grow. | | layers
+= or83db1a | The second follows from T(1-h)=T(h) and invertibil
+Why the same remainder | $m$ has the remainder of $h$ or of $1-h$, and both have the same triangular number. | | | -
+= huwyxg1s | Thus n'=E-T(m) is smaller than n and in the same p
+Smaller partitions, same kind | So these marks belong to sizes $n-5$, $n-20$, … (or with $7$). They are solved already. | | layers@2
+> n=9,\ m=-3:\ n'=10-6=4 | the example of the film
+= 1taq5h31s | At each such m , pair the marks by the lift at siz
+Use the old wires | Pair the marks of such a layer by the wires of the smaller size. | | wirewalk
+= u0vmgv1k | This reverses signs because \sigma(m)\delta(m\bmod
+The signs are right | In one layer the two classes have opposite signs. | | outerwalk
+= 1o4nstq17 | At the least admissible size there are no such mar
+The smallest size | There is no smaller one, so no such marks exist. | | outerwalk
+= jp7175p | Splice out these lower layers.
+One more walk | Remove the marks of the lower layers. | | wirewalk
+= s1vcsx28 | The only remaining marks are exactly A_r\times[d] 
+What remains | The ports of the two neighbouring hours, one side plus and the other minus. | | wires
+= hyi0mx1r | The induced involution restricts to the claimed bi
+The wires are ready | A match between plus and minus is a one-to-one rule from one side to the other. This proves Theorem 1.2. | | wirewalk
++ Our own program follows this text. For size $9$ and five hours it gives exactly the same $30$ connections from hour $0$ to hour $1$ as the table that was checked in Lean.
+= 1q60gny16 | Each splicing step follows one path from its input
+How to calculate one wire | You need only follow one path. The other wires need not be known. | | wirewalk
+= 8eyb1l28 | The lists used to pair decorations refer only to t
+Only local lists | No long list of all partitions is needed. | | listpair
+= 1ebn8oj1n | No prior knowledge of the number of partitions in 
+No counting was used | We did not assume that the classes are equally large. It follows from the wires. | | wires
+= 1uqsv1fo | Take p=5 , r=0 , n=4 , so E=5 , \tau=1 and m_0=-1 
+The example: the data | Size $4$, five hours, from hour $0$ to hour $1$. | | outerwalk
+> E=4+1=5,\quad\tau=0+1=1,\quad m_0=1-2=-1 | the three numbers
+= gu2vyc13 | Write M_j(\lambda) for a mark at this leading inde
+Name of a mark | $M_j(\lambda)$ is port number $j$ of $\lambda$. | | outerwalk
+= 1s4hv1y14 | Number the four occurrences of \Omega_5 from zero.
+Number the four terms | They get the numbers $0,1,2,3$. | | | -
+= vncz8l20 | Let X_k(m,\lambda) denote an endpoint with \alpha=
+Name of an endpoint | Family $k$, layer $m$, partition $\lambda$. | | outerwalk
+= 1lo3kxu1e | All endpoints in the following walk have these dec
+The same labels all the way | In this example they never change, so they need not be written. | | outerwalk
+= 1svgdrr1q | At (-1,(2,2)) there is one positive endpoint and t
+The list at the start | One plus and six minus. That is a gap of five. | | listpair
+= i45wtx2r | The five positive marks come before the positive e
+Add the marks | Five plus marks close the gap. Mark $0$ is the first plus and meets the first minus. | | outerwalk
+> 5+1=6 | plus and minus are equally many now
+= 48no9i2d | Use L for the local matching at fixed (m,\lambda) 
+Names of the two steps | <b>L</b> is for local, <b>H</b> is the match of the endpoints. | | outerwalk@1
+= j6pz63y | With these two steps the outer walk reads
+The whole walk | Read it from left to right. | | outerwalk@1
+= 1x6fgsz34 | \begin{aligned} M_0((2,2)) &\xrightarrow{L} X_1(-1
+From mark 0 to mark 3 | Port $0$ of $(2,2)$ is wired to port $3$ of $(3,1)$. The rank goes from $0$ to $1$. | | outerwalk@2
++ Our own program, written only from the text, takes the same six stations in the same order.
+= 1wfrddc1d | The next possible index is -3 , whose triangular w
+No lower layers here | The next switched-on layer costs $6$, but the energy is only $5$. | | layers
+= 1ysnon0w | There is no smaller-size layer to visit.
+So the walk stays in one size | No smaller problem had to be used. At size $9$ this is different: see the activity. | | wirewalk
