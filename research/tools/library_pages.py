@@ -3,7 +3,7 @@ from html import escape as esc
 from pathlib import Path
 from urllib.parse import urljoin
 from hashlib import sha256
-import json, discovery
+import json, discovery, six_text
 from share_cards import cards
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -161,12 +161,12 @@ def build(problems):
     paths.append(discovery.PDF)
     desc = 'Explore open problems, solutions and Lean 4 formalisations in combinatorics, with original sources, short films and interactive papers.'
     listing = ''.join('<li>'+link(p['page'],p['id']+' · '+p['title'])+' — '+esc(p['label'])+
-                      (' (also '+esc(p['crossListOf'])+')' if p.get('crossListOf') else '')+'</li>\n' for p in problems)
-    total = sum(not p.get('crossListOf') for p in problems)
+                      (' (also '+esc(p['crossListOf'])+')' if p.get('crossListOf') else '')+'</li>\n' for p in problems+six_text.catalogue())
+    total = sum(not p.get('crossListOf') for p in problems+six_text.catalogue())
     write('/','home','OPAC, Stanley and other problems · '+NAME,desc,
-          '<h1>Combinatorics Library</h1><p>'+desc+'</p><p>'+link('/problems/',f'Browse all {total} problems')+'</p><h2>OPAC, Stanley and other problems</h2><ul>'+listing+'</ul>')
+          '<h1>Combinatorics Library</h1><p>'+desc+'</p><p>'+link('/problems/',f'Browse all {total} problems')+'</p><h2>OPAC, Stanley, Simon’s Six and other problems</h2><ul>'+listing+'</ul>')
     write('/problems/','problems','Problem catalogue · '+NAME,
-          'Search OPAC, Stanley and other combinatorics problems by topic, contributor, mathematical status, publication and Lean coverage.',
+          'Search OPAC, Stanley, Simon’s Six and other combinatorics problems by topic, contributor, mathematical status, publication and Lean coverage.',
           '<h1>Problem catalogue</h1><ul>'+listing+'</ul>')
     for p in problems:
         paths.append(p['page'])

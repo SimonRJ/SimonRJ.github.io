@@ -6,7 +6,7 @@ GitHub Pages serves the root of main. The generated HTML and JavaScript are comm
 
 ## Research programme
 
-The catalogue covers 82 distinct problems. It has 38 OPAC entries, 25 from Richard Stanley’s list and 19 in [Other problems](https://simonrj.github.io/problems/?set=other). All contributors appear under the same criteria. Each record connects the problem statement and short film with the available research, citation data and formalisation. It gives separate assessments for the mathematical question, the formal proof and the publication record.
+The catalogue covers 88 distinct problems. It has 38 OPAC entries, 25 from Richard Stanley’s list, 19 in [Other problems](https://simonrj.github.io/problems/?set=other) and the six conjectures of [Simon’s Six](https://simonrj.github.io/simons-six/), which are listed as open. All contributors appear under the same criteria. Each record connects the problem statement and short film with the available research, citation data and formalisation. It gives separate assessments for the mathematical question, the formal proof and the publication record.
 
 The [research folders](research/README.md) give every problem its own working folder: `research/opac/opac-001/` to `opac-038/`, `research/stanley/stanley-01/` to `stanley-25/` and `research/other/other-01/` to `other-19/`. Each folder has a status card, plus a `project/` folder once work exists.
 
@@ -97,7 +97,7 @@ The site build also runs discovery.py and share_cards.py. Install Pillow and the
 
 ### Simon’s Six
 
-[Simon’s Six](https://simonrj.github.io/simons-six/) has its own index and literature review. It is separate from the 82-problem register. Update research/tools/six_text.py and simons-six/lab.js, then run the following from the repository root with Python 3 and Node.js.
+[Simon’s Six](https://simonrj.github.io/simons-six/) has its own index and literature review. Its problems count towards the 88 in the catalogue and are listed there as open, but they are not in problems/register.csv. Update research/tools/six_text.py and simons-six/lab.js, then run the following from the repository root with Python 3 and Node.js.
 
 ```sh
 node research/tools/test_six.js

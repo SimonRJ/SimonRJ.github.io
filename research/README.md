@@ -2,7 +2,7 @@
 
 # Research folders
 
-The site covers 82 distinct problems in 82 listings. These include 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 19 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
+The register holds 82 of the site’s 88 problems, in 82 listings. The other six are [Simon’s Six](../simons-six/). The register includes 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 19 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
 
 **Mathematical status:** 32 solved · 5 disproved · 1 announced · 2 proof proposed · 15 open with partial results · 27 open (from [`problems/register.csv`](../problems/register.csv)).
 

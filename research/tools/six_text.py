@@ -120,3 +120,13 @@ refs=[
 ('Mukherjee · Fixed points and cycle structure of random permutations','1509.04552','Poisson results for overlaps under local regularity hypotheses. Diagonal exclusions obstruct direct application to these within-board pair counts.')],
 related=('/problems/other-11.html','Another grid problem · No three in a line'),files=['queen_exact','queen_walk'])
 ]
+
+def catalogue():
+    """The six as open problems for the problem catalogue, in the format of assets/problems.js. Each opens its own page."""
+    return [dict(
+        id=f'SS-{k:02d}', set='six', num=f'{k:02d}', title=r['title'], topic=r['topic'], status='open', label='Open',
+        explain=r['question'], reviewed='2026-12-21', lean=False, leanStatus='none', leanLabel='No project listed', leanSupplement='',
+        publication=dict(label='No solution listed', note='', url=''), sources=[], page='/simons-six/'+r['slug']+'/',
+        original='/simons-six/'+r['slug']+'/',
+        history=dict(posed_by='Simon Watts', posed_year=2026, solved_by=None, solved_year=None, checked=True, note='Proposed conjecture, posted 21 December 2026'),
+        slots=[], statement={}, videos={}, cite=dict(solutions=[])) for k, r in enumerate(records, 1)]

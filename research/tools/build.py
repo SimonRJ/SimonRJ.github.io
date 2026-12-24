@@ -18,6 +18,7 @@ import re
 from collections import Counter
 from datetime import date
 from pathlib import Path
+from six_text import records as SIX
 
 ROOT = Path(__file__).resolve().parents[2]
 RESEARCH = ROOT / "research"
@@ -219,7 +220,8 @@ def main():
     with_files = [r["Problem"] for r in rows if (folder_of(r["Problem"]) / "project").is_dir()]
 
     index = [GENERATED, "", "# Research folders", "",
-             f"The site covers {len(rows)} distinct problems in {len(listings)} listings. These include "
+             f"The register holds {len(rows)} of the site’s {len(rows) + len(SIX)} problems, in {len(listings)} listings. "
+             "The other six are [Simon’s Six](../simons-six/). The register includes "
              f"{sum(r['Problem'].startswith('OPAC') for r in rows)} from "
              "[Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and "
              f"{sum(r['Problem'].startswith('Stanley') for r in rows)} from "

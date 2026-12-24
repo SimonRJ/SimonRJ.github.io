@@ -247,6 +247,19 @@ def static_checks(problems, projects):
             check(pid.lower() in doc.text.lower() and len(doc.text.strip()) > 100, f"{path}: missing static content")
 
 
+def check_six(six):
+    """Simon's Six are open problems in the catalogue. They have their own pages, with no entry in the register."""
+    from six_text import catalogue
+    check(list(six.values()) == catalogue(), "Simon's Six differ from research/tools/six_text.py")
+    listing = Document("/problems/")
+    listing.feed((ROOT / "problems/index.html").read_text(encoding="utf-8"))
+    for pid, p in six.items():
+        page = ROOT / p["page"].strip("/") / "index.html"
+        check(page.is_file() and pid in page.read_text(encoding="utf-8"), f"{pid}: page missing")
+        check(p["page"] in listing.links, f"Static catalogue missing {pid}")
+        check(p["status"] == "open" and not p["videos"] and not p["slots"], f"{pid}: should be open, with no film or paper listed")
+
+
 def check_math(problems):
     """Exercise the bundled KaTeX directly, even when no browser is installed."""
     program = r"""
@@ -311,7 +324,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def browser_checks(problems, executable):
+def browser_checks(problems, everything, executable):
     from playwright.sync_api import sync_playwright
 
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT))) as server, sync_playwright() as pw:
@@ -332,7 +345,7 @@ def browser_checks(problems, executable):
                     extra = page.evaluate("document.documentElement.scrollWidth - innerWidth")
                     check(extra <= 1, f"{path} at {width}px: horizontal overflow of {extra}px")
                     if path == "/problems/":
-                        test_filters(page, problems)
+                        test_filters(page, everything)
                     if PROBLEM.fullmatch(path):
                         check(page.locator(".slot .k").all_text_contents()==["Lean project","Research source","Explained paper"], f"{path}: inconsistent research tiles")
                         check(not page.locator(".slot.off a").count(), f"{path}: unavailable tile is clickable")
@@ -372,11 +385,15 @@ if __name__ == "__main__":
     distinct = [p for p in problems.values() if not p.get("crossListOf")]
     print(f"{len(distinct)} problems in {len(problems)} listings", dict(Counter(p["status"] for p in distinct)))
     print(f"{len(projects)} projects", dict(Counter(p["status"] for p in projects.values())))
+    everything = problems
+    six = {pid: p for pid, p in problems.items() if p["set"] == "six"}
+    problems = {pid: p for pid, p in problems.items() if pid not in six}
     static_checks(problems, projects)
+    check_six(six)
     if args.math:
         check_math(problems)
     if not errors and (args.browser or args.chromium):
-        browser_checks(problems, args.chromium)
+        browser_checks(problems, everything, args.chromium)
     if errors:
         raise SystemExit("\n".join(errors))
     print("Library checks passed" + (" (including Chromium)" if args.browser or args.chromium else " (static)"))

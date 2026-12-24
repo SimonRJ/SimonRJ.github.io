@@ -10321,5 +10321,227 @@ window.PROBLEMS = [
 },
 "solutions": []
 }
+},
+{
+"id": "SS-01",
+"set": "six",
+"num": "01",
+"title": "Character sign independence",
+"topic": "Representation theory",
+"status": "open",
+"label": "Open",
+"explain": "Do four signs in a character table eventually behave like four independent coin flips?",
+"reviewed": "2026-12-21",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [],
+"page": "/simons-six/signs/",
+"original": "/simons-six/signs/",
+"history": {
+"posed_by": "Simon Watts",
+"posed_year": 2026,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Proposed conjecture, posted 21 December 2026"
+},
+"slots": [],
+"statement": {},
+"videos": {},
+"cite": {
+"solutions": []
+}
+},
+{
+"id": "SS-02",
+"set": "six",
+"num": "02",
+"title": "Single-cut tree reconstruction",
+"topic": "Graph theory",
+"status": "open",
+"label": "Open",
+"explain": "If you only know how often each collection of piece sizes occurs, can you recover the tree?",
+"reviewed": "2026-12-21",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [],
+"page": "/simons-six/trees/",
+"original": "/simons-six/trees/",
+"history": {
+"posed_by": "Simon Watts",
+"posed_year": 2026,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Proposed conjecture, posted 21 December 2026"
+},
+"slots": [],
+"statement": {},
+"videos": {},
+"cite": {
+"solutions": []
+}
+},
+{
+"id": "SS-03",
+"set": "six",
+"num": "03",
+"title": "Disjoint balanced pairs",
+"topic": "Order theory",
+"status": "open",
+"label": "Open",
+"explain": "How many separate pairs of tasks can go either way in a random schedule?",
+"reviewed": "2026-12-21",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [],
+"page": "/simons-six/balanced-pairs/",
+"original": "/simons-six/balanced-pairs/",
+"history": {
+"posed_by": "Simon Watts",
+"posed_year": 2026,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Proposed conjecture, posted 21 December 2026"
+},
+"slots": [],
+"statement": {},
+"videos": {},
+"cite": {
+"solutions": []
+}
+},
+{
+"id": "SS-04",
+"set": "six",
+"num": "04",
+"title": "The Price of Repetition",
+"topic": "Combinatorial geometry",
+"status": "open",
+"label": "Open",
+"explain": "Can a fixed handful of gaps make the hat tile repeat on ever larger sheets of wallpaper?",
+"reviewed": "2026-12-21",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [],
+"page": "/simons-six/hat/",
+"original": "/simons-six/hat/",
+"history": {
+"posed_by": "Simon Watts",
+"posed_year": 2026,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Proposed conjecture, posted 21 December 2026"
+},
+"slots": [],
+"statement": {},
+"videos": {},
+"cite": {
+"solutions": []
+}
+},
+{
+"id": "SS-05",
+"set": "six",
+"num": "05",
+"title": "Giant components in Latin squares",
+"topic": "Random structures",
+"status": "open",
+"label": "Open",
+"explain": "Why might adding one row and one column split a giant network in two?",
+"reviewed": "2026-12-21",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [],
+"page": "/simons-six/latin-squares/",
+"original": "/simons-six/latin-squares/",
+"history": {
+"posed_by": "Simon Watts",
+"posed_year": 2026,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Proposed conjecture, posted 21 December 2026"
+},
+"slots": [],
+"statement": {},
+"videos": {},
+"cite": {
+"solutions": []
+}
+},
+{
+"id": "SS-06",
+"set": "six",
+"num": "06",
+"title": "Local statistics of nonattacking queens",
+"topic": "Enumerative combinatorics",
+"status": "open",
+"label": "Open",
+"explain": "In a board full of safe queens, how many pairs are a knight’s move apart?",
+"reviewed": "2026-12-21",
+"lean": false,
+"leanStatus": "none",
+"leanLabel": "No project listed",
+"leanSupplement": "",
+"publication": {
+"label": "No solution listed",
+"note": "",
+"url": ""
+},
+"sources": [],
+"page": "/simons-six/queens/",
+"original": "/simons-six/queens/",
+"history": {
+"posed_by": "Simon Watts",
+"posed_year": 2026,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Proposed conjecture, posted 21 December 2026"
+},
+"slots": [],
+"statement": {},
+"videos": {},
+"cite": {
+"solutions": []
+}
 }
 ];
