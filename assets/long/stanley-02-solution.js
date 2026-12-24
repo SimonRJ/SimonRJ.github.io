@@ -14,7 +14,7 @@ const roof = (g, cx, cy, u, P, h, {H = 60, k = 1, fold = 1, look = () => [C.mint
 const fan = (g, cx, cy, u, P, k = 1, c = C.teal, w = 3.6) => P.forEach(p => k > 0 && g.arrow([cx, cy], [cx + p[0] * u * k, cy + p[1] * u * k], c, w));
 const hill = (g, list, x, y, step, z, {k = () => 1, size = 20, mid = (list.length - 1) / 2} = {}) => list.forEach((v, i) => g.fade(k(i), () => { span(v).forEach(j => g.box(x + i * step - step * .4, y - (j + 1) * z, step * .8, z - 1.2, ...HUES[i && i <= mid && j >= list[i - 1] ? 1 : 0], 3)); g.text(x + i * step, y + 17, v, size); }));
 const pm = (g, x, y, v, r = 15) => chip(g, x, y, r, v > 0 ? '+' : '−', ...HUES[v > 0 ? 1 : 2]);
-return {name: 'One hill for every solid: the solution', poster: 60, logic: {flat, H3, H4, CROSS, ONE, ALT, TOTALS, total, signs, BLOW, NEW, FIVE, ADD: Math.round(total(BLOW, NEW, NEW) * 1e6) / 1e6, SQUARE: [1, -1, 1, -1]}, scenes: [
+return {name: 'One hill for every solid: the solution', poster: 72, logic: {flat, H3, H4, CROSS, ONE, ALT, TOTALS, total, signs, BLOW, NEW, FIVE, ADD: Math.round(total(BLOW, NEW, NEW) * 1e6) / 1e6, SQUARE: [1, -1, 1, -1]}, scenes: [
   /* 1 */ [17, 'The answer', (g, s) => {
     years(g, on(s, .2), ['1987', '1999', '2001', '2004'], 2);
     g.say(on(s, .3), 320, 44, 'In December 2001 **Kalle Karu** proved it for **every** convex polytope, with whole-number corners or without.', {w: 590, size: 20, tone: 'bare'});
