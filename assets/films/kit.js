@@ -55,6 +55,19 @@ function poly(c, x = 'q') {
   return out.join('') || '0';
 }
 
+// How many partitions of n have each score from −n to n: the crank (kind 1) or the rank (kind 3), from their known formulas.
+const partitionCounts = n => { const w = [1, ...Array(n).fill(0)]; for (let k = 1; k <= n; k++) for (let i = k; i <= n; i++) w[i] += w[i - k]; return w; };
+function tally(n, kind) {
+  const w = partitionCounts(n), P = i => i < 0 ? 0 : w[i], out = {};
+  for (let m = -n; m <= n; m++) { let v = 0; for (let k = 1; k <= n; k++) { const e = k * (kind * k - 1) / 2 + Math.abs(m) * k; v += (k % 2 ? 1 : -1) * (P(n - e) - P(n - e - k)); } out[m] = v; }
+  return out;
+}
+// Cut piles of blocks into runs: each run takes one block from len piles, gap apart, starting at the lowest pile left. Null if that fails.
+function cutRuns(counts, len, gap = 1) {
+  const left = {...counts}, level = {}, runs = [];
+  for (;;) { const from = Object.keys(left).map(Number).filter(s => left[s] > 0).sort((a, b) => a - b)[0]; if (from === undefined) return runs; const run = span(len).map(i => from + i * gap); for (const s of run) if (!(left[s]-- > 0)) return null; runs.push(run.map(s => [s, (level[s] = (level[s] ?? -1) + 1)])); }
+}
+
 /* ---------- drawing ---------- */
 const C = {ink: '#17283c', soft: '#546675', line: '#94b5ae', faint: '#cbdad5', paper: '#fcfcf8', mint: '#dcece6', teal: '#36776e', deep: '#0a645a', gold: '#eab45f', brown: '#89561a', rust: '#c17f25', sand: '#fdf0d6', red: '#c0501f', blush: '#fde8dc', blue: '#3b6fb5', sky: '#dbe7f6', plum: '#7d5a9e', lilac: '#ece2f3'};
 const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -111,6 +124,20 @@ function bars(g, list, o) {
     if (tall > .3) g.box(left, v < 0 ? y : y - tall, wide, tall, fill, edge, 3); if (values) g.fade(a, () => g.text(x + (i + .5) * step, v < 0 ? y + tall + size * .8 : y - tall - size * .8, minus(v), size)); if (name) g.text(x + (i + .5) * step, v < 0 ? y - size * .8 : y + size, name(i), size, C.soft, 'center', 500); });
   g.line([[x, y], [x + w, y]], C.line, 2.5);
 }
+const HUES = [[C.mint, C.teal], [C.gold, C.brown], [C.sky, C.blue], [C.lilac, C.plum], [C.blush, C.red], [C.sand, C.rust]];
+// Blocks piled up by their score. With runs, each run gets its own colour, and split (0 to 1) pulls the runs apart into rows.
+function piles(g, counts, {cx = 290, y = 330, dx = 26, h = 22, k = () => 1, look, runs, split = 0, top = 40, rowGap = 40, axis = 1, every = 1, size = 17} = {}) {
+  const scores = Object.keys(counts).map(Number).filter(s => counts[s]).sort((a, b) => a - b), X = s => cx + s * dx, draw = (s, l, yy, [fill, edge]) => g.box(X(s) - dx / 2 + 1, yy - h + 1, dx - 2, h - 2, fill, edge, Math.min(4, h / 4), h > 9 ? 1.6 : .8);
+  if (runs) runs.forEach((run, r) => run.forEach(([s, l]) => g.fade(k(s, l), () => draw(s, l, mix(y - l * h, top + r * rowGap + h, split), HUES[r % 6]))));
+  else for (const s of scores) span(counts[s]).forEach(l => g.fade(k(s, l), () => draw(s, l, y - l * h, look ? look(s, l) : HUES[0])));
+  if (axis) { const lo = scores[0], hi = scores.at(-1); g.line([[X(lo) - dx * .6, y + 1], [X(hi) + dx * .6, y + 1]], C.line, 2.5); for (let s = lo; s <= hi; s++) if (s % every === 0) g.text(X(s), y + 17, minus(s), size, C.soft, 'center', 500); }
+}
+// Places on a circle with words in them, joined clockwise. Joins listed in marks (1 for the first place) are red, up to the join number shown.
+function wheel(g, cx, cy, r, words, marks = [], {size = 24, z = 21, shown = 99, names = false} = {}) {
+  const n = words.length, gap = (z + 5) / r;
+  span(n).forEach(i => { const a = 2 * Math.PI * i / n - Math.PI / 2, b = a + 2 * Math.PI / n, on = marks.includes(i + 1) && i < shown; g.arc(cx, cy, r, a + gap, b - gap, on ? C.red : C.line, on ? 6 : 3); const e = b - gap, tip = [cx + r * Math.cos(e), cy + r * Math.sin(e)], d = on ? 9 : 6, u = [-Math.sin(e), Math.cos(e)], v = [Math.cos(e), Math.sin(e)]; g.area([[tip[0] + u[0] * d, tip[1] + u[1] * d], [tip[0] + v[0] * d * .7, tip[1] + v[1] * d * .7], [tip[0] - v[0] * d * .7, tip[1] - v[1] * d * .7]], on ? C.red : C.line); });
+  words.forEach((w, i) => { const [x, y] = spot(cx, cy, r, i, n); chip(g, x, y, z, w); if (names) { const q = spot(cx, cy, r + z + 15, i, n); g.text(...q, i + 1, 17, C.soft, 'center', 500); } });
+}
 // Ticks for what is done and empty rings for what is left. items: [[words, done], ...]
 function list(g, s, items, {x = 60, y = 90, gap = 62, from = .3, each = .9, size = 21} = {}) {
   items.forEach(([words, done], i) => g.fade(go(s, from + i * each, from + .5 + i * each), () => {
@@ -126,7 +153,59 @@ function unsolved(g, s, lines, foot = 'No solution yet') {
   lines.forEach((t, i) => g.fade(go(s, .6 + i * .5, 1.1 + i * .5), () => g.text(290, 206 + i * 36, t, 25)));
   g.fade(go(s, 1.4 + lines.length * .5, 2 + lines.length * .5), () => { g.box(170, 330, 240, 48, C.sand, C.rust, 24, 2.5); g.text(290, 354, foot, 23, C.brown, 'center', 700); });
 }
-const K = {character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved};
+// One-way arrows between dots. 'AB' is an arrow from A to B. Rewiring at a dot: add a shortcut for each trip through it, turn its arrows round, let opposite arrows cancel.
+const shortcuts = (arrows, d) => arrows.filter(e => e[1] === d).flatMap(e => arrows.filter(f => f[0] === d).map(f => e[0] + f[1]));
+function rewire(arrows, d) {
+  const all = [...arrows.map(e => e.includes(d) ? e[1] + e[0] : e), ...shortcuts(arrows, d)], out = [];
+  for (const e of all) { const i = out.indexOf(e[1] + e[0]); if (i < 0) out.push(e); else out.splice(i, 1); }
+  return out;
+}
+// at: {A: [x, y], …}. o: {r, dot(name): [fill, edge], arrow(e): [colour, width, how strong, how far turned round (0 to 1)] or null}
+function quiver(g, at, arrows, o = {}) {
+  const r = o.r ?? 26;
+  for (const e of arrows) { const l = o.arrow ? o.arrow(e) : [C.teal, 6, 1]; if (!l) continue; const p = at[e[0]], q = at[e[1]], m = between(p, q, .5), d = Math.hypot(q[0] - p[0], q[1] - p[1]), h = d / 2 - r - 7, twin = arrows.includes(e[1] + e[0]) ? 11 : 0, a = Math.atan2(q[1] - p[1], q[0] - p[0]) + Math.PI * (l[3] ?? 0), v = [h * Math.cos(a), h * Math.sin(a)]; m[0] -= (q[1] - p[1]) / d * twin; m[1] += (q[0] - p[0]) / d * twin; g.fade(l[2] ?? 1, () => g.arrow([m[0] - v[0], m[1] - v[1]], [m[0] + v[0], m[1] + v[1]], l[0], l[1] ?? 6)); }
+  for (const d in at) { const l = o.dot ? o.dot(d) : [C.mint, C.teal]; if (l) chip(g, ...at[d], r, d, l[0], l[1]); }
+}
+// A point in space, turned around the upright axis and seen from a little above: [x, y, nearness].
+function project([x, y, z], turn, tilt = .42) { const a = x * Math.cos(turn) + z * Math.sin(turn), b = z * Math.cos(turn) - x * Math.sin(turn); return [a, -y * Math.cos(tilt) + b * Math.sin(tilt), b * Math.cos(tilt) + y * Math.sin(tilt)]; }
+const CUBE = {points: [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x, y, z]))), faces: [[0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]]};
+const OCTAHEDRON = {points: [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], faces: [0, 1].flatMap(a => [2, 3].flatMap(b => [4, 5].map(c => [a, b, c])))};
+// A solid that bulges out everywhere, with the middle of space inside it. look: {fill, edge, dots, tilt}
+function solid(g, {points, faces}, cx, cy, u, turn, {fill = C.mint, edge = C.teal, dots = 6, tilt} = {}) {
+  const P = points.map(p => project(p, turn, tilt)), at = i => [cx + P[i][0] * u, cy + P[i][1] * u], near = f => { const [a, b, c] = [f[0], f[1], f[2]].map(i => P[i]), u = b.map((v, i) => v - a[i]), v = c.map((w, i) => w - a[i]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; return n[2] * Math.sign(n[0] * a[0] + n[1] * a[1] + n[2] * a[2]); };
+  faces.filter(f => near(f) <= 0).forEach(f => g.area(f.map(at), null, C.line, 3)); faces.filter(f => near(f) > 0).sort((a, b) => near(a) - near(b)).forEach(f => g.fade(.86, () => g.area(f.map(at), fill, edge, 3.5)));
+  if (dots) points.forEach((_, i) => { if (faces.some(f => f.includes(i) && near(f) > 0)) g.disc(...at(i), dots, edge); });
+}
+// The subtraction trick: 1s down the left side, the counts down the right side, and each number inside is the one up right minus the one up left.
+function tower(counts) { const T = [[1]]; for (let i = 1; i <= counts.length + 1; i++) { const a = T[i - 1], r = [1]; for (let j = 1; j < a.length; j++) r.push(a[j] - a[j - 1]); if (i <= counts.length) r.push(counts[i - 1]); T.push(r); } return T; }
+function drawTower(g, counts, cx, y, {dx = 76, dy = 56, size = 27, k = () => 1, look = () => null} = {}) {
+  const T = tower(counts), last = T.length - 1;
+  T.forEach((r, i) => r.forEach((v, j) => g.fade(k(i, j), () => { const l = look(i, j) || (i === last ? [C.gold, C.brown] : j === 0 || j === i ? [C.sky, C.blue] : [C.paper, C.line]); g.disc(cx + (j - i / 2) * dx, y + i * dy, size * .95, v < 0 ? C.blush : l[0], v < 0 ? C.red : l[1], 2); g.text(cx + (j - i / 2) * dx, y + i * dy, minus(v), size, v < 0 ? C.red : C.ink); })));
+}
+// Columns of pieces, each piece sent to its own piece in the next column, up to the middle.
+function layers(g, counts, {x = 70, w = 440, y = 180, z = 42, k = () => 1, link = 0} = {}) {
+  const X = i => x + i * w / (counts.length - 1), Y = (i, a) => y + (a - (counts[i] - 1) / 2) * z;
+  for (let i = 0; i < (counts.length - 1) / 2; i++) span(counts[i]).forEach(a => g.grow([[X(i), Y(i, a)], [X(i + 1), Y(i + 1, a)]], link * 2 - i, C.rust, 4));
+  counts.forEach((v, i) => span(v).forEach(a => g.fade(k(i), () => g.disc(X(i), Y(i, a), z * .38, C.mint, C.teal, 2.5)))); return X;
+}
+// A shuffle: coloured dots on top, each one sent to its place below. w[i] is the place of dot i, counted from 0.
+function shuffle(g, w, x, y, {dx = 44, dy = 70, r = 13, k = 1, names = 0} = {}) { const X = i => x + (i - (w.length - 1) / 2) * dx; w.forEach((v, i) => g.grow([[X(i), y], [X(v), y + dy]], k, HUES[i % 6][1], r / 3.2)); w.forEach((v, i) => { chip(g, X(i), y, r, names ? i + 1 : '', ...HUES[i % 6]); if (k >= 1) chip(g, X(v), y + dy, r, names ? i + 1 : '', ...HUES[i % 6]); }); }
+// All orders of 1 … n in layers, by the number of neighbour swaps from 12…n. Lines join orders one layer apart that differ by swapping two numbers.
+function orders(n) {
+  const all = permutations(span(n).map(i => i + 1)).map(w => ({w: w.join(''), h: w.flatMap((a, i) => w.slice(i + 1).filter(b => b < a)).length})), LINKS = [];
+  all.forEach(a => all.forEach(b => { if (b.h === a.h + 1 && [...a.w].filter((c, i) => c !== b.w[i]).length === 2) LINKS.push([a.w, b.w]); }));
+  const above = {}, reach = w => above[w] ??= new Set([w, ...LINKS.filter(l => l[0] === w).flatMap(l => [...reach(l[1])])]);
+  const place = (x, y, w, h) => { const top = Math.max(...all.map(a => a.h)), at = {}; for (let r = 0; r <= top; r++) { const row = all.filter(a => a.h === r).sort((a, b) => a.w < b.w ? -1 : 1); row.forEach((a, i) => { at[a.w] = [x + w * (i + .5) / row.length, y - h * r / top]; }); } return at; };
+  return {all, links: LINKS, place, between: (a, b) => all.map(v => v.w).filter(v => reach(a).has(v) && reach(v).has(b))};
+}
+// The curve of f from x = a to x = b in a frame, drawn as k goes from 0 to 1, with its zero line. low and high: what the top and bottom of the frame stand for.
+function curve(g, f, {a, b, low, high, x = 60, y = 40, w = 460, h = 280, k = 1, colour = C.blue, width = 5, zero = 1, marks = [], roots = []}) {
+  const X = v => x + (v - a) / (b - a) * w, Y = v => y + h - (Math.min(high, Math.max(low, v)) - low) / (high - low) * h, pts = [];
+  if (zero) { g.line([[x, Y(0)], [x + w, Y(0)]], C.soft, 2.5); marks.forEach(m => { g.line([[X(m), Y(0) - 5], [X(m), Y(0) + 5]], C.soft, 2.5); g.text(X(m), Y(0) + 20, minus(m), 18, C.soft); }); }
+  for (let i = 0; i <= 160; i++) { const v = a + (b - a) * i / 160, u = f(v); if (u >= low && u <= high) pts.push([X(v), Y(u)]); } g.grow(pts, k, colour, width);
+  roots.forEach(r => g.disc(X(r), Y(0), 9, C.gold, C.brown, 3)); return {X, Y};
+}
+const K = {curve, orders, shuffle, project, CUBE, OCTAHEDRON, solid, tower, drawTower, layers, shortcuts, rewire, quiver, character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, tally, partitionCounts, cutRuns, piles, HUES, wheel};
 
 /* ---------- the player ---------- */
 const PARTS = {p: 'Problem', s: 'Solution', k: 'What’s known', o: 'Still open', l: 'Left to do', d: 'Proposed proof', a: 'Announced'};

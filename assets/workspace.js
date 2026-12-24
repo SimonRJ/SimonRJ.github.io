@@ -215,11 +215,11 @@
     }
     return panel;
   }
-  function twoWay(title, label, formalNode, video, videoLabel) {
+  function twoWay(title, label, formalNode, video, videoLabel, formalName) {
     var box = el('section', { class: 'problem-box', 'aria-label': title });
     var head = el('div', { class: 'pb-head' }, [el('h2', { text: title })]);
     var body = el('div', { class: 'pb-body' });
-    var views = [['formal', 'Full statement'], ['video', 'Video']];
+    var views = [['formal', formalName || 'Full statement'], ['video', 'Video']];
     var btns = [];
     if (video) {
       var seg = el('div', { class: 'seg', role: 'group', 'aria-label': label });
@@ -269,6 +269,19 @@
     return twoWay('The problem', 'How to show the problem',
       function () { return formalView(st.formal, p.cite.original.url); },
       p.videos.problem, 'One-minute video explaining ' + p.id);
+  }
+  // Partly solved problems: what is known and what is left, as text and as a film.
+  function partialBlock(p) {
+    var part = p.statement.partial;
+    if (!part) return null;
+    function list(title, items) {
+      return el('div', { class: 'known' }, [el('h3', { text: title }), el('ul', {}, items.map(function (x) {
+        return el('li', {}, [x[0]].concat(x[1] ? [el('small', { text: ' ' + x[1] })] : []));
+      }))]);
+    }
+    return twoWay('Partial solution', 'How to show the partial solution',
+      function () { return el('div', { class: 'formal panel partial' }, [list('Solved so far', part.solved), list('Still open', part.open)]); },
+      p.videos.partial, 'Video explaining what is solved and what is open in ' + p.id, 'Summary');
   }
   function solutionBlock(p) {
     var so = p.statement.solution;
@@ -340,6 +353,7 @@
       ]),
       film,
       statementBlock(p),
+      partialBlock(p),
       solutionBlock(p),
       tabs, panel, more,
       el('nav', { class: 'pager', 'aria-label': 'Next and previous problems' }, [
@@ -378,7 +392,7 @@
       filter('status','Mathematical status',[['','All statuses'],['resolved','Solved or disproved'],['unresolved','Open or partial'],['open','Open'],['partial','Partial'],['solved','Solved'],['disproved','Disproved'],['pending','Announced or proposed']]),
       filter('lean','Lean coverage',[['','All coverage'],['linked','With Lean material'],['full','Complete'],['conditional','Conditional'],['progress','In progress'],['external','External project'],['files','External files'],['none','No project listed']]),
       filter('publication','Publication record',[['','All records'],...unique(P.map(p=>p.publication.label))]),
-      filter('resource','Resource',[['','Any resource'],['films','Short films'],['solution','Solution film'],['explained','Explained paper'],['paper','Research paper']])
+      filter('resource','Resource',[['','Any resource'],['films','Short films'],['solution','Solution film'],['partial','Partial solution film'],['explained','Explained paper'],['paper','Research paper']])
     ]);
     const sort=filter('sort','Order',[['','Collection order'],['recent','Recent reviews'],['oldest','Earliest questions'],['title','Title A–Z']]);
     const date=el('button',{class:'date-filter',type:'button',hidden:''});
@@ -400,7 +414,7 @@
           (!status || p.status===status || status==='resolved' && ['solved','disproved'].includes(p.status) || status==='unresolved' && ['open','partial'].includes(p.status)) &&
           (!lean || (p.leanSupplement?'files':p.leanStatus)===lean || lean==='linked' && (p.leanStatus!=='none'||p.leanSupplement)) &&
           (!fields.publication.value || fields.publication.value===p.publication.label) &&
-          (!resource || resource==='films' && Object.keys(p.videos).length || resource==='solution' && p.videos.solution || p.slots.some(s=>s.kind===resource && s.href));
+          (!resource || resource==='films' && Object.keys(p.videos).length || resource==='solution' && p.videos.solution || resource==='partial' && p.videos.partial || p.slots.some(s=>s.kind===resource && s.href));
       });
       if(fields.sort.value==='recent')list.sort((a,b)=>b.reviewed.localeCompare(a.reviewed));
       if(fields.sort.value==='oldest')list.sort((a,b)=>a.history.posed_year-b.history.posed_year);

@@ -39,14 +39,13 @@
     const explained=count(p=>slot(p,'explained'));
     const hero=el('section',{class:'library-hero'},[
       el('div',{class:'intro-copy'},[
-        el('p',{class:'overline',text:'Combinatorics'}),
-        el('h1',{html:'Problems<br><em>and proofs</em>'}),
-        el('p',{class:'summary',text:'Explore OPAC, Richard Stanley’s list and other problems in combinatorics. Watch one-minute films, read the original sources and inspect formal proofs in Lean 4.'}),
+        el('h1',{class:'sr-only',text:'Combinatorics Library'}),
+        el('p',{class:'summary',text:'A library of '+uniqueProblems.length+' combinatorics problems. Some are solved and some are still open. Each one has a short film and the research behind it.'}),
         el('div',{class:'actions'},[
           el('a',{class:'action',href:'/problems/',html:'Browse problems <span aria-hidden="true">→</span>'}),
           el('a',{class:'action outline',href:'/lean/',text:'Explore Lean projects'})
         ])
-      ]), window.playground()
+      ])
     ]);
     const stats=el('div',{class:'library-stats'},[
       [uniqueProblems.length,'Problems','/problems/'],[solved,'Solved or disproved','/problems/?status=resolved'],
@@ -61,6 +60,10 @@
         el('span',{class:'collection-n',text:items.length+' problems'}),el('span',{'aria-hidden':'true',class:'arr',text:'→'})
       ]));
     }
+    collections.append(el('a',{class:'collection',href:'/simons-six/'},[
+      el('div',{},[el('h3',{text:'Simon’s Six'}),el('p',{text:'Six new conjectures by Simon Watts'})]),
+      el('span',{class:'collection-n',text:'6 problems'}),el('span',{'aria-hidden':'true',class:'arr',text:'→'})
+    ]));
     const recent=el('section',{class:'recent'},[
       el('div',{class:'sec-top'},[el('h2',{text:'Recent reviews'}),el('a',{href:'/problems/?sort=recent',text:'View all →'})])
     ]);
@@ -83,7 +86,7 @@
         ['/#guide','Learn how Lean works','Follow a proof from its definitions to the final check.']
       ].map(([href,title,desc])=>el('a',{href},[el('h3',{text:title+' →'}),el('p',{text:desc})])))
     ]);
-    return el('div',{class:'overview-page'},[hero,stats,el('div',{class:'overview-columns'},[collections,recent]),start,el('div',{class:'paper-actions'},[el('a',{href:'/simons-six/',text:'Simon’s Six'}),el('a',{href:'/updates/',text:'Research updates'}),el('a',{href:'/feed.xml',text:'RSS feed'}),el('a',{href:'/simon-watts/',text:'Simon Watts'})])]);
+    return el('div',{class:'overview-page'},[hero,window.playground(),stats,el('div',{class:'overview-columns'},[collections,recent]),start,el('div',{class:'paper-actions'},[el('a',{href:'/simons-six/',text:'Simon’s Six'}),el('a',{href:'/updates/',text:'Research updates'}),el('a',{href:'/feed.xml',text:'RSS feed'}),el('a',{href:'/simon-watts/',text:'Simon Watts'})])]);
   }
   function pretty(date) {
     return new Date(date+'T12:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -207,7 +210,7 @@
   function tiles() {
     var leanEx = P.filter(function (p) { return p.id === 'OPAC-006'; })[0];
     var items = [
-      ['video', 'One-minute videos', 'Every problem has an animated video of about a minute, and solved problems have a second one for the answer. Switch to them with the “Video” button in the problem box.', '#stanley-05', 'See one'],
+      ['video', 'One-minute videos', 'Every problem has an animated video of about a minute, and solved or partly solved problems have a second one for the answer so far. Switch to them with the “Video” button in the problem box.', '#stanley-05', 'See one'],
       ['paper', 'Solution paper', 'Open the cited paper on its own host. Check the publication record for the journal or preprint details.', '#opac-002', 'See one'],
       ['explained', 'Explained paper', 'A reading copy of a real research paper. Tap any sentence, formula or proof and a panel explains it in plain words, with interactive pictures.', 'read/stanley-20.html', 'Try one'],
       ['lean', 'Lean proof', 'The proof written in Lean 4 and checked by computer. It opens a code window where the proof is typed out step by step, with an explanation beside every step.', leanEx ? 'lean/#opac-006' : 'lean/', 'Watch one']
