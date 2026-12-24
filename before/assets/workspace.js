@@ -26,7 +26,7 @@
   function ext(href) { return /^https?:/.test(href); }
   function link(href, attrs, kids) {
     attrs = attrs || {};
-    attrs.href = href && !/^(?:https?:|#|\/)/.test(href) ? '../'+href : href;
+    attrs.href = href && !/^(?:https?:|#|\.\.|\/)/.test(href) ? '../'+href : href;
     if (ext(href)) { attrs.target = '_blank'; attrs.rel = 'noopener'; }
     return el('a', attrs, kids);
   }
