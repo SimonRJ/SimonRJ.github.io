@@ -17,7 +17,7 @@ with sync_playwright() as p:
     for k in sys.argv[2:]:
         key,_,at=k.partition('@'); last=pg.evaluate('k=>window.paperScenes?.[k]?.last??-1',key)
         for f in ([at] if last<0 else [at] if at else [str(i) for i in range(min(last,7)+1)]):
-            pg.evaluate('''([k,a])=>{document.querySelector('#tt')?.remove();const P=PAPER,id=Object.keys(P.x).find(i=>P.x[i].viz===k&&document.querySelector('[data-r="'+i+'"]'));if(!id)throw Error('unused '+k);const x=P.x[id],s=x.at;x.at=a||undefined;document.querySelector('[data-r="'+id+'"]').click();x.at=s}''',[key,f]); pg.wait_for_timeout(250)
+            pg.evaluate('''([k,a])=>{document.querySelector('#tt')?.remove();const P=PAPER,ks=Object.keys(P.x).filter(i=>P.x[i].viz&&document.querySelector('[data-r="'+i+'"]')),id=ks.find(i=>P.x[i].viz===k)||ks[0];const x=P.x[id],s=x.at,o=x.viz;x.viz=k;x.at=a||undefined;document.querySelector('[data-r="'+id+'"]').click();x.at=s;x.viz=o}''',[key,f]); pg.wait_for_timeout(250)
             el=pg.query_selector('#pshow,.p-show'); im=Image.open(io.BytesIO(el.screenshot())); ims.append(im)
             pg.evaluate("document.querySelector('[data-r=front]')?.click()")
     b.close(); print('errors',errs[:5])
