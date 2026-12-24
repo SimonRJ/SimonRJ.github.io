@@ -8632,11 +8632,29 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/other-04-problem.mp4",
-"poster": "problems/videos/other-04-problem.jpg"
+"poster": "problems/videos/other-04-problem.jpg",
+"long": {
+"id": "other-04-problem",
+"src": "/assets/long/other-04-problem.js?v=e8c9ad80d77f",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 },
 "partial": {
 "src": "problems/videos/other-04-partial.mp4",
 "poster": "problems/videos/other-04-partial.jpg",
+"long": {
+"id": "other-04-partial",
+"src": "/assets/long/other-04-partial.js?v=52f1417969bf",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+},
 "captions": [
 [
 0,
