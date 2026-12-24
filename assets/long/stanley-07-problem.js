@@ -53,17 +53,17 @@ return {name: 'Two letters for a solid: the problem', poster: 158, logic: {CUBE,
     g.say(on(s, 8), 320, 292, 'With $n$ corners: $\\ c^2+(n-2)\\,d$', {w: 480, size: 23, tone: 'gold'}); g.say(on(s, 12), 320, 366, 'This short formula is called the **cd-index**. It is written $\\Psi(c,d)$.', {w: 580, size: 20, tone: 'green'});
   }],
   /* 7 */ [26, 'Two new letters', (g, s) => {
-    solid(g, CUBE, 112, 150, 62, .5 + s * .3, {dots: 5}); g.say(on(s, .3), 320, 32, 'And the cube? Its 8 numbers, tidied:', {tone: 'bare', size: 21, w: 600});
+    solid(g, CUBE, 112, 146, 54, .5 + s * .3, {dots: 5}); g.say(on(s, .3), 320, 32, 'And the cube? Its 8 numbers, tidied:', {tone: 'bare', size: 21, w: 600});
     SETS.forEach((S, i) => { const x = 250 + (i % 4) * 100, y = 98 + Math.floor(i / 4) * 90; g.fade(on(s, 1 + i * .5), () => { g.text(x, y - 30, name(S), 17, C.soft); card(g, x, y + 8, 46, H[i], ...HUES[s > 6 && s < 11 ? [0, 1, 3, 2, 2, 3, 1, 0][i] : 0], C.ink, 23); }); });
     g.say(on(s, 6, 11), 320, 270, 'A mirror! A set and the set of all the other levels have the same number.', {w: 540, tone: 'blue', size: 19.5});
     g.say(on(s, 11.4), 320, 276, '$\\Psi=c^3+6\\,dc+4\\,cd$', {w: 420, size: 27, tone: 'gold'}); g.say(on(s, 14.6), 320, 350, 'Eight numbers became three. Each letter $c$ covers one level, each $d$ covers two.', {w: 580, size: 19.5, tone: 'green'});
     g.say(on(s, 19.6), 320, 409, 'A $d$ on levels 1 and 2 is not the same as a $d$ on levels 2 and 3.', {w: 600, tone: 'bare', size: 18});
   }],
   /* 8 */ [23, 'What the numbers count', (g, s) => {
-    const A = at(160, 214, 92, .5), k = go(s, 2, 9); g.say(on(s, .3), 320, 32, 'What do the 6 and the 4 count? Take a trip on the cube!', {tone: 'bare', size: 20.5, w: 610});
+    const A = at(160, 200, 84, .5), k = go(s, 2, 9); g.say(on(s, .3), 320, 32, 'What do the 6 and the 4 count? Take a trip on the cube!', {tone: 'bare', size: 20.5, w: 610});
     EDGES.forEach(e => g.line(e.map(A), C.line, 4)); g.grow([...TRIP, TRIP[0]].map(A), k, C.blue, 7); LEFT.forEach((e, i) => g.fade(on(s, 13 + i * .5), () => g.line(e.map(A), C.rust, 8))); TRIP.forEach((v, i) => g.disc(...A(v), 9, k * 8 >= i ? C.gold : C.paper, C.brown, 2.8));
     g.say(on(s, 2), 494, 94, 'Walk along edges. Visit every corner once, then come home.', {w: 266}); g.say(on(s, 8.6), 494, 186, 'The trip is a ring with 8 corners: that gives $8-2=6$.', {w: 266, tone: 'blue'}); g.say(on(s, 13), 494, 276, '4 edges are left over. That is the other number.', {w: 266, tone: 'gold'});
-    g.say(on(s, 17.4), 320, 384, 'So here both numbers **count something**. They can’t be negative.', {w: 580, size: 20, tone: 'green'});
+    g.say(on(s, 17.4), 320, 388, 'So here both numbers **count something**. They can’t be negative.', {w: 580, size: 20, tone: 'green'});
   }],
   /* 9 */ [21, 'What the numbers count', (g, s) => {
     g.say(on(s, .3), 320, 32, 'How much does the formula save?', {tone: 'bare', size: 21, w: 600});
@@ -79,9 +79,9 @@ return {name: 'Two letters for a solid: the problem', poster: 158, logic: {CUBE,
   /* 11 */ [24, 'Is there ever a minus?', (g, s) => {
     const cx = 130, cy = 190, R = 92; g.say(on(s, .3), 320, 32, 'Stanley asked about even stranger things.', {tone: 'bare', size: 21, w: 600});
     g.fade(on(s, 1), () => { g.disc(cx, cy, R, C.mint, C.teal, 4); const el = span(41).map(i => { const t = Math.PI * i / 40; return [cx - R * Math.cos(t), cy + 26 * Math.sin(t)]; }), bk = el.map(([x, y]) => [x, 2 * cy - y]); g.line(bk, C.line, 3, [6, 7]); g.line(el, C.rust, 5); g.disc(cx - R, cy, 9, C.gold, C.brown, 3); g.disc(cx + R, cy, 9, C.gold, C.brown, 3); });
-    g.say(on(s, 1.4), 438, 88, 'A ball with only 2 corners, 2 edges and 2 halves. No solid with flat sides looks like this.', {w: 366});
-    g.say(on(s, 7), 438, 178, 'Its **net** still tells who lies inside whom. Mathematicians call such a net a **poset**, $P$.', {w: 366, tone: 'blue'});
-    g.say(on(s, 12.4), 438, 262, '$c^3+(2-2)\\,dc+(2-2)\\,cd=c^3$', {w: 366, size: 20, tone: 'gold'});
+    g.say(on(s, 1.4), 438, 96, 'A ball with only 2 corners, 2 edges and 2 halves. No solid with flat sides looks like this.', {w: 366});
+    g.say(on(s, 7), 438, 186, 'Its **net** still tells who lies inside whom. Mathematicians call such a net a **poset**, $P$.', {w: 366, tone: 'blue'});
+    g.say(on(s, 12.4), 438, 268, '$c^3+(2-2)\\,dc+(2-2)\\,cd=c^3$', {w: 366, size: 20, tone: 'gold'});
     g.say(on(s, 16), 320, 362, 'Nets that look like a sphere of some dimension, at least when you count like Euler and check for holes, are called **Gorenstein***.', {w: 600, size: 19, tone: 'green'});
   }],
   /* 12 */ [21, 'Is there ever a minus?', (g, s) => {
