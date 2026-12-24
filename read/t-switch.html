@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><title>switch</title><style>body{margin:0;background:#ccc}pre{font:12px/1.35 monospace;margin:8px;white-space:pre-wrap}iframe{position:absolute;top:300px;left:0;border:0;background:#fff;width:1500px;height:680px}</style><pre id=out>working</pre><iframe id=f></iframe><script>
+// #start|id,id,...  clicks each row in the list and watches the list between the pages. b = back, p = pager
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),[start,ids]=location.hash.slice(1).split('|'),f=document.getElementById('f'),rows=[];
+const D=()=>f.contentDocument,W=()=>f.contentWindow;
+async function ready(old){for(let i=0;i<200;i++){const d=D();if(d&&(d!==old||!old)&&d.querySelector('#index-toggle')&&(d.documentElement.dataset.ready||!d.body.dataset.problem))return;await wait(50)}}
+const show=()=>out.textContent=rows.join('\n');
+(async()=>{f.src=start;await wait(300);await ready();await wait(600);
+D().querySelector('.nav-inner').scrollTop=300;
+for(const id of ids.split(',')){const old=D(),box=D().querySelector('.nav-inner'),top=box.scrollTop,errs=[];const sel=location.search;
+ const row=[...D().querySelectorAll('#tree .navlink')].find(a=>a.title.toLowerCase().startsWith(id+' '));
+ let gone=0,frames=0,run=true;(function tick(){if(!run)return;frames++;const d=D();if(d&&d.readyState&&!d.querySelector('#tree .navlink'))gone++;requestAnimationFrame(tick)})();
+ const t=performance.now();
+ if(id==='b')history.back();else if(id==='p')D().querySelector('.paper-pager a:last-child,.pager a:last-child').click();else row.click();
+ let commit=0;for(let i=0;i<400&&!commit;i++){await wait(10);if(D()!==old)commit=performance.now()-t;if(i>100&&D()===old)break}
+ await ready(commit?old:null);const done=performance.now()-t;run=false;await wait(400);
+ const w=W(),d=D(),paint=w.performance.getEntriesByName('first-contentful-paint')[0]?.startTime,mark=w.performance.getEntriesByName('list')[0]?.startTime;
+ const r=d.querySelector('#tree [aria-current=page]');
+ rows.push([id,w.location.pathname.split('/').pop()+w.location.hash,'commit '+Math.round(commit),'ready '+Math.round(done),'firstPaint '+Math.round(paint),'listDrawn '+Math.round(mark),paint&&mark?(paint>=mark?'LIST FIRST':'PAINT FIRST'):'','list '+Math.round(top)+' > '+Math.round(d.querySelector('.nav-inner').scrollTop),'row '+(r?r.title.split(' ')[0]:'-'),'y '+w.scrollY,'left '+Math.round(d.querySelector('#nav').getBoundingClientRect().right),'title '+d.title.slice(0,40),'vis '+(d.documentElement.style.visibility||'ok')].join(' · '));show()}
+rows.push('FINISHED');show()})();
+</script>

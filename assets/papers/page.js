@@ -120,6 +120,7 @@
       const at = PROBLEMS.indexOf(p), n = PROBLEMS.length;
       const side = (x, text) => el('a', { href: address(x) }, [el('span', { text }), x.id]);
       main.replaceChildren(...note(p), el('nav', { class: 'pager', 'aria-label': 'Next and previous problems' }, [side(PROBLEMS[(at + n - 1) % n], '← Previous'), side(PROBLEMS[(at + 1) % n], 'Next →')]), footer);
+      document.documentElement.style.visibility = '';   // read/index.html hides itself until the note is there
       return true;
     }
   };

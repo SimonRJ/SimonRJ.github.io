@@ -30,7 +30,8 @@ body:not([data-problem]) #nav[hidden]~#main{margin-inline:auto}
 @media(min-width:961px){
  body[data-problem] #main :is(.paper-bar,.paper-pager,.intro,.gloss,.reader,.foot){max-width:calc(var(--content) + 2*var(--list-gap));margin-inline:auto;padding-inline:var(--list-gap)}
  body:not([data-problem]) .shell>#main{padding-top:var(--list-top)}
- body[data-problem] .paper-bar{padding-top:var(--list-top)}
+ body[data-problem] .paper-bar{flex-wrap:nowrap;padding-top:var(--list-top)}
+ body .paper-bar .paper-links{flex:none;flex-wrap:nowrap}
  body #main #index-toggle{flex:none;min-height:var(--row);margin-right:0}
  body #main .crumbs{flex-wrap:nowrap;gap:10px;min-width:0;min-height:var(--row);margin-bottom:0;white-space:nowrap}
  body #main .crumbs>:is(span,b){flex:none}

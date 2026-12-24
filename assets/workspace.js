@@ -474,6 +474,13 @@
   const nav=document.getElementById('nav');
   const narrow=matchMedia('(max-width: 960px)');
   let hiddenIndex=false;
+  // Each explained paper is a page of its own. A click in the list says how far the list was scrolled, for the next page.
+  const LEFT='list-left-at';
+  let leftAt=null;
+  try{const at=sessionStorage.getItem(LEFT);sessionStorage.removeItem(LEFT);if(at!==null&&view)leftAt=+at}catch(e){}
+  if(view)tree.addEventListener('click',e=>{
+    if(e.target.closest('a.navlink'))try{sessionStorage.setItem(LEFT,nav.querySelector('.nav-inner').scrollTop)}catch(e){}
+  });
   try{hiddenIndex=localStorage.getItem('indexHidden')==='1'}catch(e){}
   function setSidebar(open) {
     const toggle=document.getElementById('index-toggle');
@@ -499,6 +506,15 @@
     setSidebar(list || !narrow.matches && !hiddenIndex);
     const a=tree.querySelector('[aria-current="page"]');
     if(a&&!nav.hidden){const node=nav.querySelector('.nav-inner');const down=a.getBoundingClientRect().bottom-node.getBoundingClientRect().top+node.scrollTop;node.scrollTop=down<node.clientHeight?0:down-node.clientHeight/2}
+    keepList(leftAt);leftAt=null;performance.mark("list");
+  }
+  // Keeps the list where the reader left it, as long as the chosen problem is in sight.
+  function keepList(top) {
+    const row=tree.querySelector('[aria-current="page"]'), index=nav.querySelector('.nav-inner');
+    if(top===null||!row||nav.hidden)return;
+    const middle=index.scrollTop;index.scrollTop=top;
+    const a=row.getBoundingClientRect(),b=index.getBoundingClientRect();
+    if(a.top<b.top+60||a.bottom>b.bottom)index.scrollTop=middle;
   }
   narrow.addEventListener('change',()=>{if(currentProblem()){renderTree(currentProblem());setSidebar(!!history.state?.list||!narrow.matches&&!hiddenIndex)}});
   // /problems/ has no page of its own. It opens the first problem beside the list, or the first of those asked for.
@@ -520,13 +536,7 @@
     renderTree(p);sidebar();
     window.setLibrarySection?.(view.section);
     if(!moved||view.page)return;
-    // Keep the list where the reader left it, as long as the chosen problem is in sight.
-    const row=tree.querySelector('[aria-current="page"]');
-    if(row&&!nav.hidden){
-      const middle=index.scrollTop;index.scrollTop=top;
-      const a=row.getBoundingClientRect(),b=index.getBoundingClientRect();
-      if(a.top<b.top+60||a.bottom>b.bottom)index.scrollTop=middle;
-    }
+    keepList(top);
     if(!/[/]/.test(location.hash)){scrollTo(0,0);main.focus({preventScroll:true})}
   }
   function route() {
