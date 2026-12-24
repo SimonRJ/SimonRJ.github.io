@@ -254,8 +254,9 @@ def static_checks(problems, projects, six):
             pid = paths[path]
             check(pid.lower() in doc.title.lower(), f"{path}: title lacks identifier")
             # Explained papers and the examples of Simon's Six have their own tabs, and no tile or button here.
+            # A problem with two solutions side by side links both readers in that comparison.
             own = [s for s in {**six, **problems}[pid]["slots"] if s["kind"] == "explained" and s["href"]]
-            check(not any("/" + s["href"] in doc.links for s in own if s["href"].startswith("read/")), f"{path}: links its explained paper")
+            check({**six, **problems}[pid]["statement"].get("comparison") or not any("/" + s["href"] in doc.links for s in own if s["href"].startswith("read/")), f"{path}: links its explained paper")
             check("Try it yourself" not in doc.text and "Try the interactive" not in doc.text, f"{path}: shows an interactive example")
             check(pid.lower() in doc.text.lower() and len(doc.text.strip()) > 100, f"{path}: missing static content")
 

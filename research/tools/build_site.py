@@ -148,6 +148,8 @@ def main():
         statement = {"formal": st["formal"]}
         if st.get("solution"):
             statement["solution"] = {"formal": st["solution"]["formal"]}
+        if st.get("comparison"):   # two solutions side by side
+            statement["comparison"] = st["comparison"]
         if pid.lower() in boards:
             if key != "partial":
                 raise SystemExit("Partial results listed for "+pid+", which is "+label)

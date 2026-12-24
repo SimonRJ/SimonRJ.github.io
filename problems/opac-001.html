@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
-<link rel="stylesheet" href="/assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="/assets/workspace.css?v=0ec16a2f4468">
 <link rel="stylesheet" href="/assets/welcome.css?v=70e8c4ded460">
 <link rel="stylesheet" href="/assets/library-nav.css?v=8992c4258c9c">
 <link rel="stylesheet" href="/assets/library.css?v=1d921f06dbba">
@@ -27,9 +27,9 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=e1ca854731cd" defer></script>
+<script src="/assets/problems.js?v=d8cdb2ace58a" defer></script>
 <script src="/assets/welcome.js?v=ccaaf1a95bc0" defer></script>
-<script src="/assets/workspace.js?v=1d8bf6fe4c10" defer></script>
+<script src="/assets/workspace.js?v=f69d09e679b7" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -54,8 +54,22 @@
 <p>Problem. For every $n\ge0$, construct an explicit bijection $\phi$ of order $5$ on the set of partitions of $5n+4$ such that $\operatorname{rank}(\phi(\lambda))\equiv\operatorname{rank}(\lambda)+1\pmod 5$ for all $\lambda\vdash 5n+4$, so that $\phi$ permutes the partitions in $5$-cycles through the five rank classes. Likewise, construct an explicit bijection of order $7$ on the partitions of $7n+5$ that raises the rank by $1$ modulo $7$.</p>
 <h2>Result</h2>
 <p>Write $Y(n)$ for the partitions of $n$, $R(\lambda)$ for Dyson’s rank and $J$ for conjugation, so that $R(J\lambda)=-R(\lambda)$.</p>
-<p>Theorem (Watts). Let $p=5$ and $n\equiv4\pmod 5$, or $p=7$ and $n\equiv5\pmod 7$, with $n\ge0$. An explicit algorithm defines a permutation $f$ of $Y(n)$ with $R(f\lambda)\equiv R(\lambda)+1\pmod p$, $f^{\,p}=\mathrm{id}$ and $JfJ=f^{-1}$. Every orbit has length exactly $p$. The construction does not assume that the rank classes have equal size.</p>
+<p>In both papers the rule comes first and the equal class sizes follow from it. The rules themselves are different: for size $9$ the rule by Watts sends $(7,2)$ to $(8,1)$, the rule by Li, Lin and Zang sends it to $(3,1^6)$.</p>
+<p>Theorem (Watts; Li, Lin and Zang, independently). Let $p=5$ and $n\equiv4\pmod 5$, or $p=7$ and $n\equiv5\pmod 7$, with $n\ge0$. An explicit algorithm defines a permutation $f$ of $Y(n)$ with $R(f\lambda)\equiv R(\lambda)+1\pmod p$, $f^{\,p}=\mathrm{id}$ and $JfJ=f^{-1}$. Every orbit has length exactly $p$. The construction does not assume that the rank classes have equal size.</p>
 <p>Both are unrefereed preprints. The three laws are proved in Lean 4 for every size for the construction by Watts.</p>
+<h2 id="compare">Two solutions compared</h2><p>Simon Watts and the team of Mohan Li, Hongshu Lin and Wenston Zang solved this problem independently, on the same day. Both prove the same theorem. They get there in different ways, and they arrive at different circles.</p>
+<h3>Simon Watts</h3><p>87 pages in version 2 · 23 December 2026 · preprint, not refereed</p><ol><li>Give every partition a few numbered tickets: 5 for five hours, 14 for seven hours.</li><li>Join each ticket at one hour to a ticket at the next hour, by a walk through terms with plus and minus signs that cancel in pairs.</li><li>Take the tickets off again. Each partition makes an offer with ticket 0, the lowest ticket wins, and refused partitions walk on. This leaves exactly one partner for each.</li><li>Do this for half of the clock. The mirror image of a partition gives the other half, and the circle closes.</li></ol><p><a href="/read/opac-001.html">Read it explained</a> · <a href="https://hexagonmath.org/2612.06793v1">Original paper</a></p>
+<h3>Li, Lin and Zang</h3><p>29 pages · 23 December 2026 · preprint, not refereed</p><ol><li>Start from a move that Dyson described in 1969: take off the first row of a partition and put a column in its place, or the other way round.</li><li>Let this move take turns with a second map that only changes a few counters. The walk ends at a partition at another hour. No tickets are needed.</li><li>These walks join whole groups of hours. Cancel the hours on both sides, then pair single partitions around rings of even length, by direction or by height.</li><li>Here too, the mirror image gives the other half of the clock.</li></ol><p><a href="/read/opac-001b.html">Read it explained</a> · <a href="https://arxiv.org/abs/2612.39290">Original paper</a></p>
+<h3>What they share</h3><ul><li>Both rules raise the rank by one hour, come home after 5 or 7 steps, and run backwards in the mirror.</li><li>Both walk between plus and minus terms, an idea of Garsia and Milne from 1981.</li><li>Neither uses the known fact that the classes are equally large. It comes out as a result.</li><li>For the sizes 4 and 5 the circles agree, because each hour has only one partition.</li><li>For size 9 the circles are different, but 3 of the 30 moves are the same: $(6,3)\to(5,1^4)$, $(5,1^4)\to(2^3,1^3)$ and $(3,2,1^4)\to(6,2,1)$.</li></ul><h3>What is different</h3>
+<p>What walks. Simon Watts: A partition with a numbered ticket. Li, Lin and Zang: A single partition with a few counters.</p>
+<p>How one partner is chosen. Simon Watts: Offers and refusals; the lowest ticket wins. Li, Lin and Zang: Rings of even length; direction or height decides.</p>
+<p>Where $(7,2)$ goes. Simon Watts: To $(8,1)$. Li, Lin and Zang: To $(3,1^6)$.</p>
+<p>Other rules for the rank. Simon Watts: Two more: one counts how a partition can be completed, one slides boxes for nearly all partitions. Li, Lin and Zang: None.</p>
+<p>Computing time. Simon Watts: The counting rule is proved to grow only like a power of the size. Li, Lin and Zang: No such bound is known for the walks, as the authors say.</p>
+<p>Crank. Simon Watts: Circles with the smallest possible jumps, for 5, 7 and 11 hours, built from known counts. Li, Lin and Zang: Circles for 5, 7 and 11 hours that do not use the known counts, and a rule from the rank to the crank.</p>
+<p>Further results. Simon Watts: When tidy circles exist for any score with a mirror, and the best circles possible. Li, Lin and Zang: Power sums of rank and crank, and divisibility of the count of smallest parts (spt).</p>
+<p>How it was checked. Simon Watts: The circle laws are proved for every size in Lean 4. Li, Lin and Zang: The authors tested many sizes by computer. This library rebuilt both of their machines and got the same examples.</p>
+<h3>Released on the same day</h3><p>The two papers appeared within hours of each other. The problem had been open since 2019, and neither first version mentions the other.</p><ul><li>23 Dec, 00:37 UTC · Watts puts his full manuscript in his public GitHub repository</li><li>23 Dec, 14:26 UTC · Watts publishes the finished paper and its Lean proofs on GitHub</li><li>23 Dec, 15:06 UTC · Li, Lin and Zang submit their paper to arXiv</li><li>23 Dec, 22:32 UTC · Hexagon receives the paper by Watts</li><li>24 Dec · Version 2 of the paper by Watts cites the solution by Li, Lin and Zang</li></ul><p>GitHub times are commit times. The others are the submission times shown by arXiv and Hexagon. This library is run by Simon Watts.</p>
 <h2>References and resources</h2>
 <p><a href="https://realopacblog.wordpress.com/2019/09/02/rankcrank/">D. Stanton, The rank and cranks, Open Problems in Algebraic Combinatorics (blog), 2 September 2019. https://realopacblog.wordpress.com/2019/09/02/rankcrank/</a></p>
 <p><a href="https://hexagonmath.org/2612.06793v1">S. Watts, OPAC-001 and Ramanujan’s partition congruences: explicit bijections, optimal rank and crank cycles, and formal verification, Hexagon preprint hexagon:2612.06793v1 (2026). https://hexagonmath.org/2612.06793v1</a></p>

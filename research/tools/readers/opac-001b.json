@@ -1,0 +1,230 @@
+{
+ "frame": "opac-020b",
+ "problem": "opac-001",
+ "problem_title": "Ranks and cranks: the missing bijections",
+ "name": "Two clocks for partitions: the solution by Li, Lin and Zang",
+ "kicker": "OPAC-001 · Second, independent solution · Partitions",
+ "lede": "Every partition of 9 gets a place on a clock with five hours. Which partition comes next? Mohan Li, Hongshu Lin and Wenston Zang gave a rule for the rank and one for the crank, on the same day on which Simon Watts published his. Here you can run both of their machines step by step.",
+ "paper": "Explicit bijections of Ramanujan congruences based on rank and crank",
+ "authors": "Mohan Li, Hongshu Lin and Wenston J. T. Zang",
+ "url": "https://arxiv.org/abs/2612.39290v1",
+ "credit": "Mohan Li, Hongshu Lin and Wenston J. T. Zang of Northwestern Polytechnical University in Xi’an, arXiv:2612.39290, version 1, 23 December 2026. The results are theirs. The words, pictures and order of explanation on this page are ours.",
+ "copynote": "An independent explanation written by this library. It explains the results of Mohan Li, Hongshu Lin and Wenston J. T. Zang, “Explicit bijections of Ramanujan congruences based on rank and crank”, version 1, 23 December 2026. It does not reproduce the paper, whose authors have not reviewed or endorsed this page. The library is run by Simon Watts, the author of the other solution. Compare this page with <a href=\"https://arxiv.org/abs/2612.39290v1\" target=\"_blank\" rel=\"noopener\">the original ↗</a>.",
+ "reference": "Mohan Li, Hongshu Lin and Wenston J. T. Zang, “Explicit bijections of Ramanujan congruences based on rank and crank”, version 1, 23 December 2026. <a target=\"_blank\" rel=\"noopener\" href=\"https://arxiv.org/abs/2612.39290v1\">Original paper</a>.",
+ "front": {
+  "say": "Read from top to bottom, and tap any sentence or formula for a plain explanation with a picture. You need no knowledge beyond adding whole numbers.",
+  "why": "<b>What this page shows.</b> All constructions of the paper are explained, some in outline. The programs behind the pictures were written by us from the text of the paper, and they reproduce its printed examples. Section 12 compares this solution with the one by Simon Watts, which has <a href=\"/read/opac-001.html\">its own explained paper</a>.",
+  "deep": "The paper gives permutations of $\\mathcal P(mn+d_m)$ that raise Dyson’s rank by 1 modulo $m=5,7$ and the Andrews–Garvan crank by 2 modulo $m=5,7,11$, with all orbits of length $m$. Both come from the Garsia–Milne involution principle and do not assume equidistribution."
+ },
+ "boxes": {
+  "Theorem 1 (ranks)": "The solution of OPAC-001: circles for the rank with 5 and 7 hours.",
+  "Theorem 2 (cranks)": "The same for the crank, with 5, 7 and 11 hours."
+ },
+ "glossary": [
+  [
+   "m",
+   "The number of hours on the clock: 5, 7 or 11."
+  ],
+  [
+   "N",
+   "The size: the number that is split up."
+  ],
+  [
+   "S",
+   "The rule for the rank circles."
+  ],
+  [
+   "T_c",
+   "The rule for the crank circles."
+  ],
+  [
+   "C",
+   "The flip: rows become columns."
+  ],
+  [
+   "\\Theta",
+   "The move that turns a row into a column, or back."
+  ],
+  [
+   "s",
+   "The threshold that belongs to the move."
+  ]
+ ],
+ "symbols": [
+  [
+   "T_c",
+   "The rule that moves the crank on by two hours."
+  ],
+  [
+   "\\Theta",
+   "The move that turns a row into a column, or a column into a row."
+  ],
+  [
+   "\\Pi",
+   "A number that is 0 exactly where the move is impossible."
+  ],
+  [
+   "C\\lambda",
+   "The mirror image of the partition $\\lambda$."
+  ],
+  [
+   "S^{-1}",
+   "The rule $S$ backwards."
+  ],
+  [
+   "A_j",
+   "The list of numbers in colour $j$."
+  ],
+  [
+   "\\operatorname{rank}",
+   "Largest part minus number of parts."
+  ],
+  [
+   "\\operatorname{crank}",
+   "The score of Andrews and Garvan, explained in Section 7."
+  ],
+  [
+   "\\operatorname{spt}",
+   "The number of smallest parts in all partitions of a size."
+  ],
+  [
+   "\\Lambda",
+   "A fixed number: 4 for five hours, 5 for seven hours."
+  ],
+  [
+   "\\beta",
+   "A fixed small number that marks the ends of the walk."
+  ],
+  [
+   "\\equiv",
+   "The same remainder, that is, the same hour on the clock."
+  ]
+ ],
+ "letters": [
+  [
+   "m",
+   "The number of hours on the clock."
+  ],
+  [
+   "N",
+   "The size of the partitions."
+  ],
+  [
+   "n",
+   "A counter: $0,1,2,\\dots$"
+  ],
+  [
+   "\\lambda",
+   "A partition."
+  ],
+  [
+   "\\mu",
+   "The partition after a move."
+  ],
+  [
+   "s",
+   "The threshold."
+  ],
+  [
+   "x",
+   "A counter of the rank machine."
+  ],
+  [
+   "w",
+   "A counter of the rank machine that must stay in a window."
+  ],
+  [
+   "d",
+   "A counter of the rank machine that goes up and down by one."
+  ],
+  [
+   "z",
+   "The shelf of stored numbers."
+  ],
+  [
+   "v",
+   "How many neighbouring hours are treated together."
+  ],
+  [
+   "S",
+   "The rule for the rank circles."
+  ],
+  [
+   "C",
+   "The flip."
+  ],
+  [
+   "e",
+   "The mark of a state: 0 or 1."
+  ],
+  [
+   "h",
+   "The shift of a pattern of beads."
+  ],
+  [
+   "\\tau",
+   "A hidden diagram."
+  ],
+  [
+   "k",
+   "The number of ones."
+  ],
+  [
+   "\\ell",
+   "The number of rows."
+  ],
+  [
+   "a",
+   "The number of colours in which a number lies."
+  ],
+  [
+   "t",
+   "The amount by which colours are shifted."
+  ],
+  [
+   "j",
+   "A colour, or a power."
+  ],
+  [
+   "P",
+   "A list of numbers. Each counts $+1$."
+  ],
+  [
+   "M",
+   "A list of numbers. Each counts $-1$."
+  ],
+  [
+   "D",
+   "A list of different numbers."
+  ],
+  [
+   "H",
+   "A list in which each number counts $m$ times."
+  ],
+  [
+   "R",
+   "The first map of the crank machine."
+  ],
+  [
+   "L",
+   "The second map of the crank machine."
+  ],
+  [
+   "f",
+   "Any function of the hour."
+  ],
+  [
+   "g",
+   "The boundary of the window."
+  ],
+  [
+   "J",
+   "The first map of the rank machine. It moves boxes."
+  ],
+  [
+   "K",
+   "The second map of the rank machine. It moves numbers."
+  ]
+ ],
+ "pics": {}
+}

@@ -53,6 +53,15 @@ def render_record(p):
         out.append('<h2>Partial solution</h2>')
         for title, items in (('Solved so far',part['solved']),('Still open',part['open'])):
             out.append('<h3>'+title+'</h3><ul>'+''.join('<li>'+esc(s)+(' ('+esc(who)+')' if who else '')+'</li>' for s,who in items)+'</ul>')
+    cmp = p['statement'].get('comparison')
+    if cmp:
+        names = [x['name'] for x in cmp['papers']]
+        out.append('<h2 id="compare">'+esc(cmp['title'])+'</h2><p>'+esc(cmp['intro'])+'</p>')
+        for x in cmp['papers']:
+            out.append('<h3>'+esc(x['name'])+'</h3><p>'+esc(x['meta'])+'</p><ol>'+''.join('<li>'+esc(s)+'</li>' for s in x['steps'])+'</ol><p>'+link(x['read'],'Read it explained')+' · '+link(x['source'],'Original paper')+'</p>')
+        out.append('<h3>What they share</h3><ul>'+''.join('<li>'+esc(s)+'</li>' for s in cmp['same'])+'</ul><h3>What is different</h3>')
+        out += [f'<p>{esc(a)}. {esc(names[0])}: {esc(b)}. {esc(names[1])}: {esc(c)}.</p>' for a,b,c in cmp['rows']]
+        out.append('<h3>Released on the same day</h3><p>'+esc(cmp['timing']['text'])+'</p><ul>'+''.join('<li>'+esc(a)+' · '+esc(b)+'</li>' for a,b in cmp['timing']['events'])+'</ul><p>'+esc(cmp['timing']['note'])+'</p>')
     out += ['<h2>References and resources</h2>']
     for ref in [p['cite']['original'],*p['cite']['solutions']]:
         out.append('<p>'+link(ref['url'],ref['text'])+('' if ref['checked'] else ' (unconfirmed)')+'</p>')

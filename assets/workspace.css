@@ -159,3 +159,26 @@ main{flex:1 1 0;min-width:0;padding:36px clamp(20px,4.5vw,72px) 72px}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}.stage [data-step],.bar-fill{transition:none}.stage .now{animation:none}.panel{animation:none}.slot,.prow{transition:none}.slot.on:hover{transform:none}}
 .partial{gap:22px}.partial ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}.partial small{color:var(--ink2);font-size:14px}
 .partial small{margin-left:5px}.partial small::before{content:'· '}
+
+/* Two solutions of one problem */
+.compare{scroll-margin-top:22px}
+.compare .pb-body{display:flex;flex-direction:column;gap:16px;font-size:16px;line-height:1.6}
+.compare .pb-body>p,.compare .pb-body>ul{max-width:min(100%,var(--text,880px));margin:0}
+.compare h3{font:700 17px var(--sans);color:var(--ink);margin:8px 0 0}
+.compare ul,.compare ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.cmp-papers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp-papers article{border:1px solid var(--line);border-top:4px solid #6947ae;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cmp-papers article+article{border-top-color:#007769}
+.cmp-papers h3,.cmp-papers p{margin:0}
+.cmp-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto!important;align-items:center}
+.cmp-read{font-weight:600}
+.cmp-rows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.cmp-row{display:grid;grid-template-columns:190px 1fr 1fr;gap:6px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cmp-row h4{font:600 15px/1.5 var(--sans);margin:0;color:var(--ink)}
+.cmp-row>div{min-width:0}
+.cmp-row b{display:block;font-size:12.5px;font-weight:600;color:#6947ae}
+.cmp-row .b b{color:#007769}
+.compare .cmp-time{list-style:none;padding:0;border-left:3px solid var(--line);gap:10px}
+.cmp-time li{padding-left:14px}
+.cmp-time b{display:block;font-size:14px}
+@media(max-width:700px){.cmp-papers{grid-template-columns:1fr}.cmp-row{grid-template-columns:1fr 1fr}.cmp-row h4{grid-column:1/-1}}

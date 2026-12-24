@@ -348,6 +348,29 @@
       function () { return formalView(so.formal, url); },
       p.videos.solution, 'Video explaining the answer to ' + p.id);
   }
+  // Two independent solutions of one problem, side by side.
+  function comparisonBlock(p) {
+    const c = p.statement.comparison;
+    if (!c) return null;
+    const names = c.papers.map(x => x.name), cell = (cls, name, t) => el('div', { class: cls }, [el('b', { text: name }), el('span', { text: t })]);
+    return math(el('section', { class: 'problem-box compare', id: 'compare', 'aria-label': c.title }, [
+      el('div', { class: 'pb-head' }, [el('h2', { text: c.title })]),
+      el('div', { class: 'pb-body' }, [
+        el('p', { text: c.intro }),
+        el('div', { class: 'cmp-papers' }, c.papers.map(x => el('article', {}, [
+          el('h3', { text: x.name }), el('p', { class: 'small', text: x.meta }),
+          el('ol', {}, x.steps.map(s => el('li', { text: s }))),
+          el('p', { class: 'cmp-links' }, [link(x.read, { class: 'cmp-read' }, ['Read it explained']), link(x.source, {}, ['Original paper'])])
+        ]))),
+        el('h3', { text: 'What they share' }), el('ul', {}, c.same.map(s => el('li', { text: s }))),
+        el('h3', { text: 'What is different' }),
+        el('div', { class: 'cmp-rows' }, c.rows.map(r => el('div', { class: 'cmp-row' }, [el('h4', { text: r[0] }), cell('a', names[0], r[1]), cell('b', names[1], r[2])]))),
+        el('h3', { text: 'Released on the same day' }), el('p', { text: c.timing.text }),
+        el('ol', { class: 'cmp-time' }, c.timing.events.map(e => el('li', {}, [el('b', { text: e[0] }), el('span', { text: e[1] })]))),
+        el('p', { class: 'small', text: c.timing.note })
+      ])
+    ]));
+  }
   const quickLinks=main.querySelector('.static-record .paper-actions');
   const preview=main.querySelector('.static-record .paper-preview');
   const more=main.querySelector('.static-record .paper-more');
@@ -424,6 +447,7 @@
           film && link(base+'#film',{},['Animation']),
           link(base+'#question',{},['Statement']),
           link(base+'#video',{},['Video']),
+          p.statement.comparison && link('#compare',{},['Two solutions']),
           link(base+'#research',{},['Research']),
           link(base+'#cite',{},['Cite'])
         ].filter(Boolean)),
@@ -439,6 +463,7 @@
       statementBlock(p),
       partialBlock(p),
       solutionBlock(p),
+      comparisonBlock(p),
       tabs, panel, more,
       el('nav', { class: 'pager', 'aria-label': 'Next and previous problems' }, [
         link(prev.page, null, [el('span', { text: '← Previous' }), prev.id]),

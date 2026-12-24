@@ -966,13 +966,18 @@ window.PROBLEMS = [
 "kind": "paper"
 },
 {
-"title": "The full OPAC-001 paper, explained",
+"title": "The solution by Simon Watts: the full paper, explained",
 "meta": "The paper word for word. Every passage and formula opens a plain explanation, with 20 interactive pictures and activities",
 "href": "read/opac-001.html",
 "state": "available",
 "badge": "Interactive",
-"kind": "explained",
-"also": []
+"also": [
+{
+"title": "Two clocks for partitions: the solution by Li, Lin and Zang",
+"href": "read/opac-001b.html"
+}
+],
+"kind": "explained"
 }
 ],
 "statement": {
@@ -989,12 +994,118 @@ window.PROBLEMS = [
 "solution": {
 "formal": {
 "definitions": [
-"Write $Y(n)$ for the partitions of $n$, $R(\\lambda)$ for Dyson’s rank and $J$ for conjugation, so that $R(J\\lambda)=-R(\\lambda)$."
+"Write $Y(n)$ for the partitions of $n$, $R(\\lambda)$ for Dyson’s rank and $J$ for conjugation, so that $R(J\\lambda)=-R(\\lambda)$.",
+"In both papers the rule comes first and the equal class sizes follow from it. The rules themselves are different: for size $9$ the rule by Watts sends $(7,2)$ to $(8,1)$, the rule by Li, Lin and Zang sends it to $(3,1^6)$."
 ],
-"statement": "Theorem (Watts). Let $p=5$ and $n\\equiv4\\pmod 5$, or $p=7$ and $n\\equiv5\\pmod 7$, with $n\\ge0$. An explicit algorithm defines a permutation $f$ of $Y(n)$ with $R(f\\lambda)\\equiv R(\\lambda)+1\\pmod p$, $f^{\\,p}=\\mathrm{id}$ and $JfJ=f^{-1}$. Every orbit has length exactly $p$. The construction does not assume that the rank classes have equal size.",
+"statement": "Theorem (Watts; Li, Lin and Zang, independently). Let $p=5$ and $n\\equiv4\\pmod 5$, or $p=7$ and $n\\equiv5\\pmod 7$, with $n\\ge0$. An explicit algorithm defines a permutation $f$ of $Y(n)$ with $R(f\\lambda)\\equiv R(\\lambda)+1\\pmod p$, $f^{\\,p}=\\mathrm{id}$ and $JfJ=f^{-1}$. Every orbit has length exactly $p$. The construction does not assume that the rank classes have equal size.",
 "source": "S. Watts, preprint, 23 December 2026, Theorem 1.1; M. Li, H. Lin and W. J. T. Zang, arXiv:2612.39290, 23 December 2026, Theorem 1.1 (independent)",
 "checked": true,
 "caveat": "Both are unrefereed preprints. The three laws are proved in Lean 4 for every size for the construction by Watts."
+}
+},
+"comparison": {
+"title": "Two solutions compared",
+"intro": "Simon Watts and the team of Mohan Li, Hongshu Lin and Wenston Zang solved this problem independently, on the same day. Both prove the same theorem. They get there in different ways, and they arrive at different circles.",
+"papers": [
+{
+"name": "Simon Watts",
+"meta": "87 pages in version 2 · 23 December 2026 · preprint, not refereed",
+"read": "/read/opac-001.html",
+"source": "https://hexagonmath.org/2612.06793v1",
+"steps": [
+"Give every partition a few numbered tickets: 5 for five hours, 14 for seven hours.",
+"Join each ticket at one hour to a ticket at the next hour, by a walk through terms with plus and minus signs that cancel in pairs.",
+"Take the tickets off again. Each partition makes an offer with ticket 0, the lowest ticket wins, and refused partitions walk on. This leaves exactly one partner for each.",
+"Do this for half of the clock. The mirror image of a partition gives the other half, and the circle closes."
+]
+},
+{
+"name": "Li, Lin and Zang",
+"meta": "29 pages · 23 December 2026 · preprint, not refereed",
+"read": "/read/opac-001b.html",
+"source": "https://arxiv.org/abs/2612.39290",
+"steps": [
+"Start from a move that Dyson described in 1969: take off the first row of a partition and put a column in its place, or the other way round.",
+"Let this move take turns with a second map that only changes a few counters. The walk ends at a partition at another hour. No tickets are needed.",
+"These walks join whole groups of hours. Cancel the hours on both sides, then pair single partitions around rings of even length, by direction or by height.",
+"Here too, the mirror image gives the other half of the clock."
+]
+}
+],
+"same": [
+"Both rules raise the rank by one hour, come home after 5 or 7 steps, and run backwards in the mirror.",
+"Both walk between plus and minus terms, an idea of Garsia and Milne from 1981.",
+"Neither uses the known fact that the classes are equally large. It comes out as a result.",
+"For the sizes 4 and 5 the circles agree, because each hour has only one partition.",
+"For size 9 the circles are different, but 3 of the 30 moves are the same: $(6,3)\\to(5,1^4)$, $(5,1^4)\\to(2^3,1^3)$ and $(3,2,1^4)\\to(6,2,1)$."
+],
+"rows": [
+[
+"What walks",
+"A partition with a numbered ticket",
+"A single partition with a few counters"
+],
+[
+"How one partner is chosen",
+"Offers and refusals; the lowest ticket wins",
+"Rings of even length; direction or height decides"
+],
+[
+"Where $(7,2)$ goes",
+"To $(8,1)$",
+"To $(3,1^6)$"
+],
+[
+"Other rules for the rank",
+"Two more: one counts how a partition can be completed, one slides boxes for nearly all partitions",
+"None"
+],
+[
+"Computing time",
+"The counting rule is proved to grow only like a power of the size",
+"No such bound is known for the walks, as the authors say"
+],
+[
+"Crank",
+"Circles with the smallest possible jumps, for 5, 7 and 11 hours, built from known counts",
+"Circles for 5, 7 and 11 hours that do not use the known counts, and a rule from the rank to the crank"
+],
+[
+"Further results",
+"When tidy circles exist for any score with a mirror, and the best circles possible",
+"Power sums of rank and crank, and divisibility of the count of smallest parts (spt)"
+],
+[
+"How it was checked",
+"The circle laws are proved for every size in Lean 4",
+"The authors tested many sizes by computer. This library rebuilt both of their machines and got the same examples"
+]
+],
+"timing": {
+"text": "The two papers appeared within hours of each other. The problem had been open since 2019, and neither first version mentions the other.",
+"events": [
+[
+"23 Dec, 00:37 UTC",
+"Watts puts his full manuscript in his public GitHub repository"
+],
+[
+"23 Dec, 14:26 UTC",
+"Watts publishes the finished paper and its Lean proofs on GitHub"
+],
+[
+"23 Dec, 15:06 UTC",
+"Li, Lin and Zang submit their paper to arXiv"
+],
+[
+"23 Dec, 22:32 UTC",
+"Hexagon receives the paper by Watts"
+],
+[
+"24 Dec",
+"Version 2 of the paper by Watts cites the solution by Li, Lin and Zang"
+]
+],
+"note": "GitHub times are commit times. The others are the submission times shown by arXiv and Hexagon. This library is run by Simon Watts."
 }
 }
 },
