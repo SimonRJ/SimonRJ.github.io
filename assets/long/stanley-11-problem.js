@@ -27,7 +27,7 @@ return {name: 'Multiplying shuffles: the problem', poster: 118, logic: {ALL, STE
   /* 2 */ [27, 'Shuffles become algebra', (g, s) => {
     g.say(on(s, .3), 320, 32, 'Start with the shuffle that turns everything around.', {tone: 'bare', size: 20.5, w: 600}); g.fade(on(s, 1.2), () => tag(g, '321', 130, 88, HUES[1])); g.fade(on(s, 5), () => { g.arrow([130, 118], [130, 168], C.rust, 5); g.text(148, 142, 'swap 3 and 2', 18, C.rust, 'left'); });
     [['take the algebra', 'x₁²x₂', 6.6], ['swap x₁ and x₂', 'x₂²x₁', 9.4], ['subtract', 'x₁²x₂ − x₂²x₁', 12.2], ['divide by x₁ − x₂', 'x₁x₂', 15]].forEach(([a, b, t], i) => g.fade(on(s, t), () => { g.box(292, 78 + i * 52, 172, 40, C.sky, C.blue, 9, 2.2); g.text(378, 98 + i * 52, a, 18); g.text(548, 98 + i * 52, b, 21, C.brown); }));
-    g.fade(on(s, 17.6), () => tag(g, '231', 130, 196)); g.say(on(s, 18), 180, 268, 'One step down is done!', {tone: 'gold', w: 260});
+    g.fade(on(s, 17.6), () => tag(g, '231', 130, 196)); g.say(on(s, 18), 144, 254, 'One step down is done!', {tone: 'gold', w: 260, size: 17.5});
     g.say(on(s, 20.6), 320, 348, 'In signs: $\\ \\partial_1 f=\\dfrac{f-s_1f}{x_1-x_2}$. Here $s_1$ swaps $x_1$ and $x_2$.', {w: 580, size: 20, tone: 'green'});
   }],
   /* 3 */ [23, 'Shuffles become algebra', (g, s) => {
