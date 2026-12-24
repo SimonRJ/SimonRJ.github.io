@@ -334,7 +334,7 @@ class Reader:
 <section class="intro">
  <p class="kicker">{esc(m['kicker'])}</p>
  <h1>{inline(m['title'], False)}</h1>
- <p class="lede">{inline(m['lede'], False)}</p>
+ <p class="lede">{re.sub(r'[$]([^$]+)[$]', r'<var>\1</var>', inline(m['lede'], False))}</p>
  <div class="tools">
   <button disabled class="btn primary" id="start">Walk me through it</button>
   <button disabled class="btn" id="labels" aria-pressed="false">Show the parts</button>

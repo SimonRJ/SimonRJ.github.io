@@ -167,6 +167,12 @@ window.bindStudy=(P,body,mark)=>{
  const blocks=[...body.querySelectorAll('h1,h2,h3,h4,h5,h6,.ltx_title_abstract,.ltx_authors,p,figure,table,pre,li:not(:has(p)),.ltx_title_theorem,.ltx_title_proof,.ltx_title_lemma,.ltx_title_definition')];
  let section=P.heading,sectionText='',n=0;
  const links=[],excerpt=n=>n.textContent.replace(/\s+/g,' ').trim().slice(0,160);
+ // The section buttons typeset $...$, so a formula in a heading goes in as its TeX.
+ const sectionName=el=>{
+  const copy=el.cloneNode(true);
+  for(const m of copy.querySelectorAll('[data-tex],math[alttext]'))if(copy.contains(m))m.replaceWith('$'+(m.dataset?.tex||m.getAttribute('alttext'))+'$');
+  return excerpt(copy).replace(/\\[()]/g,'');
+ };
  for(const el of blocks){
   const text=excerpt(el);if(!text&&!el.querySelector('math,img'))continue;
   const id='passage'+(++n);
@@ -177,7 +183,7 @@ window.bindStudy=(P,body,mark)=>{
   const heading=el.matches('h1,h2,h3,h4,h5,h6,.ltx_title_abstract')&&!el.closest('.ltx_theorem,.ltx_proof');
   if(heading){
    section=text;sectionText=text.toLowerCase();
-   if(el.matches('h1,h2,.ltx_title_abstract'))P.roadmap.push([id,text.replace(/\\[()]/g,''),el.matches('.ltx_title_abstract,.unnumbered,.ltx_title_bibliography')?'Overview':'Go to section']);
+   if(el.matches('h1,h2,.ltx_title_abstract'))P.roadmap.push([id,sectionName(el),el.matches('.ltx_title_abstract,.unnumbered,.ltx_title_bibliography')?'Overview':'Go to section']);
   }
   const role=el.closest('.ltx_bibitem')||/^(references|bibliography)/i.test(section)?'Source':
    heading?'Section':el.matches('figure')?'Figure':el.matches('table.ltx_eqn_table')?'Equation':el.matches('table')?'Table':

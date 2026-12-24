@@ -11,7 +11,7 @@ def stamp(t, names):
     return t
 native = ROOT/'assets/papers/native.js'
 native.write_text(stamp(native.read_text(), ['reader.js']))
-NAMES = ['reader.js', 'reader.css', 'papers/native.js', 'papers/native.css', 'papers/published.css', 'papers/inline.js', 'papers/labs.js', 'papers/labs-plan.js', 'papers/labs.css']
+NAMES = ['reader.js', 'reader.css', 'visual-guide.js', 'papers/study.js', 'papers/native.js', 'papers/native.css', 'papers/published.css', 'papers/inline.js', 'papers/labs.js', 'papers/labs-plan.js', 'papers/labs.css']
 n = 0
 for f in (ROOT/'read').glob('*.html'):
     t = f.read_text(); u = stamp(t, NAMES)
