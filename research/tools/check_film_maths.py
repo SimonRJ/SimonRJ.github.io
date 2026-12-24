@@ -5,7 +5,7 @@ Each film hands out the facts that it shows. For every one of them, this file wo
 from the definitions, in its own way, and compares. Usage: check_film_maths.py [id ...]
 The first five films (OPAC-001, 018, 038, Other-01, 13) have their own check, check_play.py.
 """
-import json, math, subprocess, sys
+import json, math, multiprocessing, subprocess, sys
 from collections import Counter, defaultdict, deque
 from fractions import Fraction
 from functools import lru_cache
@@ -508,13 +508,150 @@ def _(f):
         for b in ([1], [1, 3]): assert Counter(map(tuple, (a, b))) != Counter(tuple(sorted(v % 3+1 for v in m)) for m in (a, b))
     assert f['square'] == [[n, all(n % (p*p) for p in range(2, n+1))] for n in range(1, 13)]
 
+@check('opac-019')
+def _(f):
+    star = {'A2': [(math.radians(60*i), 1) for i in range(6)], 'B2': [(math.radians(45*i), math.sqrt(2) if i % 2 else 1) for i in range(8)], 'G2': [(math.radians(30*i), math.sqrt(3) if i % 2 else 1) for i in range(12)]}
+    for n, S in star.items():                                # shadows on the lines through one arrow
+        k = max(max(r*math.cos(a-b) for a, r in S)/q for b, q in S); assert abs(k-f['kappa'][n]) < 1e-9 and abs(k-{'A2': 1, 'B2': 1, 'G2': 1.5}[n]) < 1e-9
+    e8 = [v for v in product((-1, 0, 1), repeat=8) if sum(map(abs, v)) == 2]; assert len(e8)+2**7 == 240 and 240 == 30*8 and Fraction(2)-Fraction(59, 30) == Fraction(1, 30)
+    assert sum(1 for v in product((-1, 0, 1), repeat=4) if sum(map(abs, v)) == 2) == 24 and [r[1:3] for r in f['table']] == [[6, 2], [12, 2], [24, 4], [240, 8]] and all(Fraction(r[3])+Fraction(r[4]) == 2 for r in f['table'])
+
+@check('opac-020')
+def _(f):
+    def fixed(n, p): return sum(1 for m in product(range(n), repeat=2) if m[0] <= m[1] and tuple(sorted(p[i] for i in m)) == m)
+    assert [fixed(2, (0, 1)), fixed(2, (1, 0))] == [3, 1] and f['two'] == {'stay': 2, 'flip': 1}
+    t = {'all': fixed(3, (0, 1, 2)), 'swap': fixed(3, (1, 0, 2)), 'turn': fixed(3, (1, 2, 0))}; assert t == f['traces'] and f['three'] == {'stay': 2, 'flat': 2, 'flip': 0} and 2+2*2 == 6
+    assert (t['all']+3*t['swap']+2*t['turn'], 2*t['all']-2*t['turn'], t['all']-3*t['swap']+2*t['turn']) == (12, 12, 0)
+    assert all(len(l) < 2 or l[1] == 1 for l in f['hooks']) and all(l[0] <= 3 for l in f['narrow']) and all(l[0] > 3 and l[1] > 1 for l in f['open'])
+
+def pick_scores(w):
+    """Best total of rises plus one with 1, 2, … disjoint picks, by trying who takes each number."""
+    out = []
+    for k in range(1, len(w)+1):
+        states = {(0,)*k: 0}
+        for v in w:
+            new = {}
+            for ends, s in states.items():
+                for q in range(-1, k):
+                    e = list(ends); t = s
+                    if q >= 0: t += (e[q] == 0 or e[q] < v); e[q] = v
+                    e = tuple(sorted(e)); new[e] = max(new.get(e, -1), t)
+            states = new
+        out.append(max(states.values()))
+        if out[-1] == len(w): return out
+def fall_length(u): return max((len(c) for r in range(len(u)+1) for c in combinations(u, r) if all(a > b for a, b in zip(c, c[1:]))), default=0)
+def block_scores(w):
+    out = []
+    for k in range(1, len(w)+1):
+        out.append(max(sum(fall_length(w[a:b]) for a, b in zip((0,)+c, c+(len(w),))) for c in combinations(range(1, len(w)), k-1)))
+        if out[-1] == len(w): return out
+steps = lambda a: [y-x for x, y in zip([0]+a, a)]
+flip = lambda l: [sum(v > i for v in l) for i in range(l[0])]
+
+@check('opac-021')
+def _(f):
+    assert f['rises'] == pick_scores(f['w']) == [3, 4] and f['blocks'] == block_scores(f['w']) == [2, 3, 4] and f['r7'] == pick_scores(f['big']) and f['b7'] == block_scores(f['big'])
+    for n in range(1, 6):
+        for w in permutations(range(1, n+1)):
+            a, b = pick_scores(w), block_scores(w); assert flip(steps(a)) == steps(b) and all(x+y <= n+v*p for v, x in enumerate(a, 1) for p, y in enumerate(b, 1))
+    assert flip(steps(f['r7'])) == steps(f['b7'])
+    now = set(f['balls'][0])
+    for nxt in f['balls'][1:]:
+        for p in sorted(now):
+            j = p+1
+            while j in now: j += 1
+            now.remove(p); now.add(j)
+        assert sorted(now) == nxt and max(nxt) < 12
+
+@check('opac-022')
+def _(f):
+    p = list(enumerate(f['w'])); up = lambda a, b: a[0] < b[0] and a[1] < b[1]
+    fam = lambda ok: [set(c) for r in range(5) for c in combinations(p, r) if all(ok(a, b) for a, b in combinations(c, 2))]
+    best = lambda F: [max(map(len, F)), max(len(a | b) for a in F for b in F)]
+    assert f['chains'] == best(fam(up)) == [2, 4] and f['antichains'] == best(fam(lambda a, b: not up(a, b))) == [2, 4] and f['ups'] == [[i, j] for i, j in combinations(range(4), 2) if up(p[i], p[j])] and pick_scores(f['w']) == [3, 4]
+
+@check('opac-023')
+def _(f):
+    T = list(tableaux((3, 1))); assert sorted(t for t, _, _ in f['fill']) == sorted(T) and all(grid_falls(t) == m and w == ''.join(str(1+next(i for i, r in enumerate(t) if v in r)) for v in (1, 2, 3, 4)) for t, m, w in f['fill'])
+    # Fixed directions of a swap in the space of (3,1): the character on a swap is 1, so (3 + 1) / 2 = 2.
+    assert (3+chi((3, 1), (2, 1, 1)))//2 == 2 and f['fixed'] == [2, 2, 2]
+    for shape in parts(5):                                   # the fact behind the marks, for every group of blocks and every shape of 5
+        G = [grid_falls(t) for t in tableaux(shape)]
+        for r in range(5):
+            for cuts in combinations(range(1, 5), r):
+                sizes = [b-a for a, b in zip((0,)+cuts, cuts+(5,))]; total = Fraction(0)
+                for ps in product(*[list(permutations(range(s))) for s in sizes]): total += chi(shape, tuple(sorted((c for q in ps for c in loops([x+1 for x in q])), reverse=True)))
+                assert total/math.prod(map(math.factorial, sizes)) == sum(set(g) <= set(cuts) for g in G)
+
+@check('opac-024')
+def _(f):
+    sh = [tuple(l) for l in f['shapes']]; assert sh == list(parts(4))
+    assert f['sums'] == [sorted(sum(grid_falls(t)) for t in tableaux(l)) for l in sh]
+    fix = lambda G, l: sum(Fraction(chi(l, tuple(loops([x+1 for x in g])))) for g in G)/len(G); turn = [[(i+k) % 4 for i in range(4)] for k in range(4)]
+    assert f['turn'] == [fix(turn, l) for l in sh] == [sum(v % 4 == 0 for v in s) for s in f['sums']] and f['flip'] == [fix(turn+[[3-x for x in g] for g in turn], l) for l in sh] and f['pair'] == [fix([[0, 1, 2, 3], [1, 0, 2, 3], [0, 1, 3, 2], [1, 0, 3, 2]], l) for l in sh] == [sum(set(grid_falls(t)) <= {2} for t in tableaux(l)) for l in sh]
+    for n in (3, 5, 6):
+        G = [[(i+k) % n for i in range(n)] for k in range(n)]
+        for l in parts(n): assert fix(G, l) == sum(sum(grid_falls(t)) % n == 0 for t in tableaux(l))
+
+@check('opac-025')
+def _(f):
+    def necks(n, k): return {min(tuple(w[i:]+w[:i]) for i in range(n)) for c in combinations(range(n), k) for w in [tuple(1 if i in c else 2 for i in range(n))]}
+    for n, k, s, N, T in ((4, 2, f['strings'], f['necks'], f['table']), (6, 3, f['strings6'], f['necks6'], f['table6'])):
+        assert s == math.comb(n, k) and sorted(N) == sorted(''.join(map(str, w)) for w in necks(n, k)) and sum(t[1] for t in T) == s and sum(t[2] for t in T) == len(N)
+        assert [t[0] for t in T] == [list(l) for l in parts(n) if len(l) < 3 and (l[1] if len(l) > 1 else 0) <= k] and all(t[1] == len(list(tableaux(t[0]))) and t[2] == sum(sum(grid_falls(x)) % n == 0 for x in tableaux(t[0])) for t in T)
+    w, P, Q = f['rsk']; p, q = [], []
+    for t, v in enumerate(w, 1):
+        i = 0
+        while True:
+            if i == len(p): p.append([v]); q.append([t]); break
+            j = next((j for j, x in enumerate(p[i]) if x > v), None)
+            if j is None: p[i].append(v); q[i].append(t); break
+            p[i][j], v = v, p[i][j]; i += 1
+    assert (p, q) == (P, Q)
+
+@check('opac-026')
+def _(f):
+    from sympy import symbols, Poly, simplify, Rational
+    a = symbols('a')
+    # Jack polynomials of size 2 and 3 in the monomial basis, from their known expansions, checked with the product rule.
+    P2 = {(2,): 1, (1, 1): 2/(1+a)}; P11 = {(1, 1): 1}; P3 = {(3,): 1, (2, 1): 3/(1+2*a), (1, 1, 1): 6/((1+a)*(1+2*a))}; P21 = {(2, 1): 1, (1, 1, 1): 6/(a+2)}; P111 = {(1, 1, 1): 1}
+    def inner(u, v):                                         # power sums are perpendicular, with length z * a^(number of parts): check that the blocks are perpendicular
+        n = sum(next(iter(u))); pow_ = {p: Counter() for p in parts(n)}
+        for p in parts(n):
+            for m in parts(n):
+                if len(m) <= len(p): pow_[p][m] = sum(1 for way in product(range(len(m)), repeat=len(p)) if [sum(x for x, w in zip(p, way) if w == i) for i in range(len(m))] == list(m))
+        from sympy import Matrix
+        ps = list(parts(n)); M = Matrix([[pow_[p][m] for m in ps] for p in ps]).inv(); z = [math.prod(i**c*math.factorial(c) for i, c in Counter(p).items()) for p in ps]
+        coef = lambda w: [sum(w.get(m, 0)*M[ps.index(m), k] for m in ps) for k in range(len(ps))]; x, y = coef(u), coef(v)
+        return simplify(sum(x[k]*y[k]*z[k]*a**len(p) for k, p in enumerate(ps)))
+    assert inner(P2, P11) == 0 and inner(P3, P21) == 0 and inner(P3, P111) == 0 and inner(P21, P111) == 0
+    c11 = simplify(2-P2[1, 1]); assert simplify(c11-2*a/(1+a)) == 0 and all(abs(float(c11.subs(a, v))-w) < 1e-12 and Rational(r) == c11.subs(a, v) for v, w, r in f['weights'])
+    c21 = simplify(1+P2[1, 1]-P3[2, 1])                      # one box times a row of two: the amount of 21
+    hook = lambda l, s: math.prod([a*(l[i]-j-1)+sum(v > j for v in l[i+1:])+(a if s else 1) for i in range(len(l)) for j in range(l[i])])
+    poly = lambda e: [int(v) for v in reversed(Poly(simplify(e), a).all_coeffs())]
+    assert [poly(hook((2,), 1)), poly(hook((1, 1), 1)*c11)] == f['scaled']['two'] and [poly(hook((3,), 1)*hook((2,), 0)), poly(hook((2, 1), 1)*hook((2,), 0)*c21)] == f['scaled']['three']
+
+@check('opac-027')
+def _(f):
+    fits = lambda x, y: all(v <= (y[i] if i < len(y) else 0) for i, v in enumerate(x)); assert f['fits'] == [fits((2,), (1, 1, 1)), fits((2,), (2, 1))] == [False, True]
+    assert all(n == sum(l) and q == n*n == m+n for l, n, q, m in f['rows']) and f['scaled'] == [2, 2, 1]
+
+@check('opac-028')
+def _(f):
+    assert f['fill'] == [list(p) for p in product((1, 2), repeat=2) if p[0] <= p[1]]
+    pad = lambda l: l+[0]*(3-len(l))
+    for (a, b), (c, d) in zip(zip(f['inner'], f['outer']), zip(f['inner'][1:], f['outer'][1:])): assert all(x <= y for x, y in zip(pad(a), pad(b))) and (sum(c)-sum(a), sum(b)-sum(d)) in ((1, 0), (0, 1)) and all(x <= y for x, y in zip(pad(a), pad(c))) and all(x >= y for x, y in zip(pad(b), pad(d)))
+    assert f['inner'][-1] == f['outer'][-1]
+
 if __name__ == '__main__':
     js = r'''const fs=require('fs'),vm=require('vm'),d=process.argv[1],window={},page=vm.createContext({window});vm.runInContext(fs.readFileSync(d+'kit.js','utf8'),page);page.films=window.films;
     for(const n of fs.readdirSync(d))if(!['kit.js','list.js'].includes(n))vm.runInContext(fs.readFileSync(d+n,'utf8'),page,{filename:n});
     console.log(JSON.stringify(Object.fromEntries(Object.entries(window.films.FILMS).filter(([,f])=>!f.logic).map(([k,f])=>[k,f.facts??null]))))'''
     r = subprocess.run(['node', '-e', js, str(ROOT/'assets/films')+'/'], text=True, capture_output=True); assert r.returncode == 0, r.stderr[-900:]
-    facts = json.loads(r.stdout); wanted = sys.argv[1:] or sorted(facts); left = []
-    for name in wanted:
-        if name not in CHECKS or facts[name] is None: left.append(name); continue
-        CHECKS[name](facts[name]); print('ok  ', name)
+    facts = json.loads(r.stdout); wanted = sys.argv[1:] or sorted(facts)
+    left = [n for n in wanted if n not in CHECKS or facts[n] is None]
+    global one
+    def one(name): CHECKS[name](facts[name]); return name
+    with multiprocessing.get_context('fork').Pool(4) as pool:
+        for name in pool.imap(one, [n for n in wanted if n not in left], chunksize=1): print('ok  ', name)
     print(len(wanted)-len(left), 'films agree with their own calculation'); assert not left, 'no check for '+' '.join(left)
