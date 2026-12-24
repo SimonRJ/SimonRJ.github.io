@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-05 · The 1/3–2/3 conjecture · Partially ordered sets</title>
+<meta name="description" content="Proposed · Partially ordered sets. Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best…">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-05.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-05 · The 1/3–2/3 conjecture · Partially ordered sets"><meta property="og:url" content="https://simonrj.github.io/problems/other-05.html">
+<meta property="og:description" content="Proposed · Partially ordered sets. Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-05 · The 1/3–2/3 conjecture · Partially ordered sets", "url": "https://simonrj.github.io/problems/other-05.html", "description": "Proposed · Partially ordered sets. Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-05.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-05 · The 1/3–2/3 conjecture · Partially ordered sets"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=cbb33f144353" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-05 · The 1/3–2/3 conjecture</h1><div class="paper-actions"><a href="../publications/other-05.html">Publication 1</a><a href="../publications/other-05-2.html">Publication 2</a><a href="https://arxiv.org/pdf/2612.27594v1">PDF 2</a></div>
+<p>Proposed · Lean 4 — <a href="../lean/#other-05">External files</a> · Preprint</p>
+<p>Posed by · Sergey Kislitsyn (1968)</p>
+<p>Proof proposed by GPT Astra 6.3 and Andres Aguilera (2026)</p>
+<p>Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best possible guarantee.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>A linear extension of a finite partially ordered set $P$ is a list of its elements that respects every required comparison. Choose uniformly from all such lists. Let $p(x,y)$ be the probability that $x$ appears before $y$.</p>
+<p>Suppose the only rule on $a,b,c$ is $a\lt b$. The lists are $abc$, $acb$ and $cab$. Thus $p(a,c)=2/3$ and $p(b,c)=1/3$. Neither choice can bring the probability closer to one half.</p>
+<p>If $P$ is not totally ordered, must there be distinct elements $x,y$ with $$\frac13\le p(x,y)\le\frac23\,?$$</p>
+<p>Write $\delta(P)=\max_{x\ne y}\min\{p(x,y),p(y,x)\}$. The question asks whether $\delta(P)\ge 1/3$. The example above shows that the constant cannot be increased.</p>
+<p>Aires, Chan, Pak and Panova report a uniform lower bound of $(5-\sqrt5)/10+\varepsilon$ for some fixed $\varepsilon\gt0$ in Theorem 1.2 of their 2026 preprint.</p>
+<h2>Proposed answer</h2>
+<p>The Hexagon submission reports $\delta(P)\ge 1/3$. Aguilera reports equality precisely for orders formed by placing singletons and copies of the three-element example in sequence, with every element of an earlier block below every element of a later one. In all other non-total orders he reports $\delta(P)\gt1/3+10^{-8}$.</p>
+<p>The Hexagon submission declares that no part had been checked and understood by a human at submission. Aguilera supplies separate Lean materials. This catalogue has not independently replayed them.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1007/BF01111312">S. S. Kislitsyn, A finite partially ordered set and its corresponding set of permutations, Mathematical Notes 4 (1968), 798–801.</a></p>
+<p><a href="https://hexagonmath.org/2612.02085v2">The 1/3–2/3 conjecture by early prefixes and conditional insertion, Hexagon 2612.02085v2 (2026). Steven Heilman deposited the manuscript and credits GPT Astra 6.3 with the derivation and Swee Hong Chan with the strategy.</a></p>
+<p><a href="https://arxiv.org/abs/2612.27594v1">A. Aguilera, A gap above one third in the balance constants of finite posets, arXiv:2612.27594v1 (2026), Theorem 1.</a></p>
+<p><a href="https://hexagonmath.org/2612.02085v2">The 1/3–2/3 conjecture by early prefixes and conditional insertion</a> · GPT Astra 6.3 · Strategy suggested by Swee Hong Chan · Deposited by Steven Heilman · Hexagon v2, 2026</p>
+<p><a href="https://arxiv.org/abs/2612.27594v1">Aguilera’s stronger theorem</a></p>
+<p><a href="https://arxiv.org/abs/2609.30888v2">An earlier general bound by Aires, Chan, Pak and Panova</a></p>
+<p><a href="https://doi.org/10.1007/BF01111312">Related article · DOI BF01111312</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-05-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Three jobs need doing. A must come before B. You can do C whenever you like.</p><p>0:07 · Put C last, in the middle or first. Those are all the orders that obey the rule.</p><p>0:13 · Pick one of the three lists at random. How often does A come before C?</p><p>0:20 · Now compare B with C instead. Only the top list puts B first in that pair.</p><p>0:26 · So A beats C two thirds of the time, and B beats C one third of the time.</p><p>0:34 · Both comparisons land on the gold band. But A always comes before B.</p><p>0:41 · Three lists cannot split exactly in half. One against two is as close as we can get.</p><p>0:47 · Now take any finite set of jobs whose before-and-after rules allow several orders.</p><p>0:52 · Must some pair come in each possible order at least one third of the time?</p></details><div class="paper-more"><strong>From the same collection</strong><a href="../problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="../problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="../problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

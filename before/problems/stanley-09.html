@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-09 · Plethysm coefficients and Foulkes’ conjecture · Representations &amp; symmetric functions</title>
+<meta name="description" content="Open · Representations &amp; symmetric functions. Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. A general rule and the full Foulkes inequality remain open.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-09.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-09 · Plethysm coefficients and Foulkes’ conjecture · Representations &amp; symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-09.html">
+<meta property="og:description" content="Open · Representations &amp; symmetric functions. Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. A general rule and the full Foulkes inequality remain open.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-09 · Plethysm coefficients and Foulkes’ conjecture · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-09.html", "description": "Open · Representations & symmetric functions. Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. A general rule and the full Foulkes inequality remain open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-09.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stanley-09 · Plethysm coefficients and Foulkes’ conjecture · Representations &amp; symmetric functions"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=cbb33f144353" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Stanley-09 · Plethysm coefficients and Foulkes’ conjecture</h1>
+<p>Open · Lean 4 — No project listed · Partial results</p>
+<p>Posed by · H. O. Foulkes (1950)</p>
+<p>Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. A general rule and the full Foulkes inequality remain open.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>For symmetric functions $f,g$ with $g$ a sum of monomials $g=\sum_i x^{\alpha_i}$ with coefficient $1$, the plethysm is $f[g]=f(x^{\alpha_1},x^{\alpha_2},\dots)$; in general $f\mapsto f[g]$ is the ring homomorphism with $p_k[g]=g(x_1^k,x_2^k,\dots)$.</p>
+<p>$s_\lambda$ is the Schur function and $\langle\cdot,\cdot\rangle$ the Hall inner product. Here $s_m[s_n]=h_m[h_n]$ is the Frobenius characteristic of the permutation action of $S_{mn}$ on set partitions of $[mn]$ into $m$ blocks of size $n$, so $\langle s_m[s_n],s_\lambda\rangle\in\mathbb{N}$ for $\lambda\vdash mn$.</p>
+<p>A symmetric function is Schur-positive ($s$-positive) if all its coefficients in the Schur basis are nonnegative.</p>
+<p>Problem. Find a combinatorial interpretation of the plethysm coefficients $\langle s_m[s_n],s_\lambda\rangle$, $\lambda\vdash mn$, thereby proving combinatorially that they are nonnegative. Conjecture (Foulkes). If $n\ge m$, then $s_n[s_m]-s_m[s_n]$ is $s$-positive; that is, $\langle s_n[s_m],s_\lambda\rangle\ge\langle s_m[s_n],s_\lambda\rangle$ for all $\lambda\vdash mn$.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1112/jlms/s1-25.3.205">H. O. Foulkes, Concomitants of the quintic and sextic up to degree four in the coefficients of the ground form, J. London Math. Soc. 25 (1950), 205–209.</a></p>
+<p><a href="https://arxiv.org/abs/2511.02312">Plethysm coefficients and Foulkes’ conjecture</a> · The linked preprint gives a counting rule for output partitions with at most two rows.</p>
+<p><a href="https://arxiv.org/abs/1509.03944">Related preprint · arXiv 1509.03944</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/stanley-09-problem.mp4">Problem video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/stanley-10.html">Stanley-10 · Kronecker coefficients</a><a href="../problems/stanley-11.html">Stanley-11 · Schubert structure constants</a><a href="../problems/stanley-12.html">Stanley-12 · Row sums of the character table</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

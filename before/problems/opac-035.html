@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-035 · Are Banff quivers in class P? · Cluster algebras</title>
+<meta name="description" content="Solved · Cluster algebras. Ervin and Jackson proved that every nonempty Banff quiver belongs to class P by reducing the test to sources and sinks.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-035.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-035 · Are Banff quivers in class P? · Cluster algebras"><meta property="og:url" content="https://simonrj.github.io/problems/opac-035.html">
+<meta property="og:description" content="Solved · Cluster algebras. Ervin and Jackson proved that every nonempty Banff quiver belongs to class P by reducing the test to sources and sinks.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-035 · Are Banff quivers in class P? · Cluster algebras", "url": "https://simonrj.github.io/problems/opac-035.html", "description": "Solved · Cluster algebras. Ervin and Jackson proved that every nonempty Banff quiver belongs to class P by reducing the test to sources and sinks.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-035.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-035 · Are Banff quivers in class P? · Cluster algebras"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=cbb33f144353" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-035 · Are Banff quivers in class P?</h1><div class="paper-actions"><a href="../publications/opac-034.html">Publication</a><a href="https://arxiv.org/pdf/2305.17194">PDF</a></div>
+<p>Solved · Lean 4 — <a href="../lean/#opac-035">Complete</a> · Journal article</p>
+<p>Posed by · Bucher and Machacek (2018)</p>
+<p>Result by Ervin and Jackson (2023)</p>
+<p>Ervin and Jackson proved that every nonempty Banff quiver belongs to class P by reducing the test to sources and sinks.</p>
+<p>Catalogue review · 2026-12-18</p>
+<h2 id="question">Question</h2>
+<p>Quivers, mutation, covering pairs and the class $\mathcal B$ of Banff quivers are as in OPAC-033: $\mathcal B$ is the smallest class containing acyclic quivers, closed under mutation equivalence, and containing $Q$ whenever some covering pair $(i,j)$ has $Q\setminus\{i\},Q\setminus\{j\}\in\mathcal B$.</p>
+<p>Triangular extension: for quivers $Q_1,Q_2$, any quiver on $V(Q_1)\sqcup V(Q_2)$ containing $Q_1$ and $Q_2$ in which every additional arrow goes from $Q_1$ to $Q_2$.</p>
+<p>Class $\mathcal P$ (Kontsevich–Soibelman): the smallest class of quivers containing the one-vertex quiver and closed under mutation equivalence and triangular extensions.</p>
+<p>Problem. Find a Banff quiver that is not in $\mathcal P$, or prove that none exists, i.e. decide whether $\mathcal B\setminus\mathcal P=\varnothing$.</p>
+<h2>Result</h2>
+<p>Theorem. Every (nonempty) Banff quiver is contained in class $\mathcal P$; that is, $\mathcal B\setminus\mathcal P=\varnothing$. This is deduced from $\mathcal B=\mathcal B&#x27;$ together with $\mathcal B&#x27;\subseteq\mathcal P&#x27;\subseteq\mathcal P$.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.3842/SIGMA.2020.049">E. Bucher and J. Machacek, Reddening sequences for Banff quivers and the class P, SIGMA Symmetry Integrability Geom. Methods Appl. 16 (2020), Paper 049, 11 pp. arXiv:1807.03359.</a></p>
+<p><a href="https://doi.org/10.5802/alco.352">T. J. Ervin and B. Jackson, Answering two OPAC problems involving Banff quivers, Algebr. Comb. 7 (2024), no. 3, 853–860. arXiv:2305.17194.</a></p>
+<p><a href="https://arxiv.org/abs/2305.17194">Solution by Ervin and Jackson</a> · Algebraic Combinatorics 7 (2024), 853–860</p>
+<p><a href="https://doi.org/10.5802/alco.352">Journal article (DOI)</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-035-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/opac-035-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-033.html">OPAC-033 · Banff quivers that are not Louise?</a><a href="../problems/opac-034.html">OPAC-034 · Do sources and sinks suffice for Banff?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

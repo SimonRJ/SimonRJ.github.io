@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SS-06 · Local statistics of nonattacking queens · Enumerative combinatorics</title>
+<meta name="description" content="Open · Enumerative combinatorics. In a board full of safe queens, how many pairs are a knight’s move apart?">
+<link rel="canonical" href="https://simonrj.github.io/problems/ss-06.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="SS-06 · Local statistics of nonattacking queens · Enumerative combinatorics"><meta property="og:url" content="https://simonrj.github.io/problems/ss-06.html">
+<meta property="og:description" content="Open · Enumerative combinatorics. In a board full of safe queens, how many pairs are a knight’s move apart?">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SS-06 · Local statistics of nonattacking queens · Enumerative combinatorics", "url": "https://simonrj.github.io/problems/ss-06.html", "description": "Open · Enumerative combinatorics. In a board full of safe queens, how many pairs are a knight’s move apart?", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/ss-06.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SS-06 · Local statistics of nonattacking queens · Enumerative combinatorics"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=c0a30cc07661" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>SS-06 · Local statistics of nonattacking queens</h1>
+<p>Open · Lean 4 — No project listed · No solution listed</p>
+<p>Posed by · Simon Watts (2026)</p>
+<p>In a board full of safe queens, how many pairs are a knight’s move apart?</p>
+<p>Catalogue review · 2026-12-21</p>
+<h2 id="question">Question</h2>
+<p>Choose uniformly among placements of $n$ nonattacking queens on an ordinary $n\times n$ board, counting distinct rotations and reflections separately. For fixed integers $1\le a&lt;b$, let $X_{a,b}$ count unordered pairs with absolute coordinate differences $(a,b)$ or $(b,a)$. Let $M_n$ be the expected number of common occupied squares of two independent such placements.</p>
+<p>We predict $M_n\to M&lt;\infty$ and, for any fixed finite list of distinct gap types, $$(X_{a_1,b_1},\ldots,X_{a_k,b_k})\xrightarrow{d}\operatorname{Poisson}(4M)^{\otimes k}.$$</p>
+<p>Each limiting count should have the same Poisson distribution, a model for the number of rare events. The counts should also become independent. The probability of avoiding all k selected types would tend to exp(−4kM).</p>
+<p>All 14,772,512 solutions at order 16 were counted using reflection symmetry. The larger orders use 3,000 recorded states of a walk that permutes two or three rows. The entries are mean pair counts. Dependence, slow mixing and the choice of board sizes could bias the last two rows.</p>
+<p>A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification.</p>
+<p><a href="https://simonrj.github.io/simons-six/queens/">Simon’s Six, SS-06, posted 21 December 2026</a></p>
+<h2>References and resources</h2>
+<p><a href="https://simonrj.github.io/simons-six/queens/">S. Watts, “Local statistics of nonattacking queens,” Problem SS-06 in Simon’s Six: Six conjectures in combinatorics, Combinatorics Library, 21 December 2026. https://simonrj.github.io/simons-six/queens/</a></p>
+<p><a href="../simons-six/literature/#queens">What is already known?</a> · The closest results found, and what this question adds to them</p>
+<p><a href="https://arxiv.org/abs/2107.13460">Simkin · The number of n-queens configurations</a></p>
+<p><a href="https://oeis.org/A051223">OEIS A051223 · Nonattacking superqueens</a></p>
+<p><a href="https://pieceofdiy.com/queens/7-solution-structure/">Piece of DIY · N-queens solution structure</a></p>
+<p><a href="https://arxiv.org/abs/1509.04552">Mukherjee · Fixed points and cycle structure of random permutations</a></p>
+<h2 id="video">Films</h2>
+<p>Problem video · it is drawn live on this page</p><div class="paper-more"><strong>Related problems</strong><a href="../problems/other-10.html">Other-10 · Map and stamp folding</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

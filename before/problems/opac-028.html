@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-028 · A tableau formula for shifted Jack coefficients · Symmetric functions</title>
+<meta name="description" content="Open · Symmetric functions. At α = 1, factorial Schur functions give a positive rule. A positive formula satisfying the shifted Jack recursion for general α remains open.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-028.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-028 · A tableau formula for shifted Jack coefficients · Symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/opac-028.html">
+<meta property="og:description" content="Open · Symmetric functions. At α = 1, factorial Schur functions give a positive rule. A positive formula satisfying the shifted Jack recursion for general α remains open.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-028 · A tableau formula for shifted Jack coefficients · Symmetric functions", "url": "https://simonrj.github.io/problems/opac-028.html", "description": "Open · Symmetric functions. At α = 1, factorial Schur functions give a positive rule. A positive formula satisfying the shifted Jack recursion for general α remains open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-028.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-028 · A tableau formula for shifted Jack coefficients · Symmetric functions"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=cbb33f144353" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-028 · A tableau formula for shifted Jack coefficients</h1>
+<p>Open · Lean 4 — No project listed · Partial results</p>
+<p>Posed by · Alexandersson and Féray (2019)</p>
+<p>At α = 1, factorial Schur functions give a positive rule. A positive formula satisfying the shifted Jack recursion for general α remains open.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>Let $d^\lambda_{\mu\nu}(\alpha)$ be the shifted Jack structure constants of OPAC-027, which vanish unless $\mu,\nu\subseteq\lambda$.</p>
+<p>Sahi&#x27;s recursion: for $\mu,\nu\subseteq\lambda$, $$d^\lambda_{\mu\nu}=\frac{1}{|\lambda|-|\nu|}\Big(\sum_{\nu\to\nu^+}\psi&#x27;_{\nu^+/\nu}\,d^\lambda_{\mu\nu^+}-\sum_{\lambda^-\to\lambda}\psi&#x27;_{\lambda/\lambda^-}\,d^{\lambda^-}_{\mu\nu}\Big),$$ where $\nu^+$ adds one cell to $\nu$, $\lambda^-$ removes one cell from $\lambda$, and $\psi&#x27;_{\lambda/\mu}=\psi_{\lambda&#x27;/\mu&#x27;}$ are Jack Pieri coefficients (Macdonald VI (10.11)).</p>
+<p>Initial conditions: $d^\lambda_{\mu\lambda}=P^\#_\mu(\lambda)$. Together with the recursion these determine all $d^\lambda_{\mu\nu}$, hence all $c^\lambda_{\mu\nu}$.</p>
+<p>Problem. Find a manifestly positive expression in $\alpha$ for $d^\lambda_{\mu\nu}$ (suitably normalized), for example a weighted count of a family of tableaux depending on $\lambda,\mu,\nu$, that satisfies the initial conditions and Sahi&#x27;s recursion. (This works at $\alpha=1$ via factorial Schur functions, by Molev–Sagan and Molev; a solution for general $\alpha$ would prove Stanley&#x27;s conjecture OPAC-026.)</p>
+<h2>References and resources</h2>
+<p><a href="https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/">P. Alexandersson and V. Féray, On the multiplication table of Jack polynomials, Open Problems in Algebraic Combinatorics (blog), 29 December 2019. https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/</a></p>
+<p><a href="https://arxiv.org/abs/1912.05203">A tableau formula for shifted Jack coefficients</a> · The preprint describes the specialisation at α = 1.</p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-028-problem.mp4">Problem video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-009.html">OPAC-009 · The Schur cone: are nested collections extreme?</a><a href="../problems/opac-010.html">OPAC-010 · The three-row Schur cone</a><a href="../problems/opac-020.html">OPAC-020 · The restriction problem</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

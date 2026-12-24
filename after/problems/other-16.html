@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-16 · Dedekind numbers · Antichains &amp; Boolean functions</title>
+<meta name="description" content="Open · Antichains &amp; Boolean functions. The ninth Dedekind number was computed independently by two teams in 2023. For ten variables there are estimates and exact congruences, but the full integer remains unknown.">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-16.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-16 · Dedekind numbers · Antichains &amp; Boolean functions"><meta property="og:url" content="https://simonrj.github.io/problems/other-16.html">
+<meta property="og:description" content="Open · Antichains &amp; Boolean functions. The ninth Dedekind number was computed independently by two teams in 2023. For ten variables there are estimates and exact congruences, but the full integer remains unknown.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-16 · Dedekind numbers · Antichains & Boolean functions", "url": "https://simonrj.github.io/problems/other-16.html", "description": "Open · Antichains & Boolean functions. The ninth Dedekind number was computed independently by two teams in 2023. For ten variables there are estimates and exact congruences, but the full integer remains unknown.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-16.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-16 · Dedekind numbers · Antichains &amp; Boolean functions"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=c0a30cc07661" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-16 · Dedekind numbers</h1>
+<p>Open · Lean 4 — <a href="../lean/#other-16">External files</a> · Partial results</p>
+<p>Early work · Richard Dedekind (1897)</p>
+<p>The ninth Dedekind number was computed independently by two teams in 2023. For ten variables there are estimates and exact congruences, but the full integer remains unknown.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>An antichain is a collection of subsets of $[n]=\{1,\dots,n\}$ in which no two distinct members satisfy $A\subseteq B$. Count the empty collection too. The total is the Dedekind number $M(n)$.</p>
+<p>Equivalently, count functions $f:\{0,1\}^n\to\{0,1\}$ such that increasing any input never lowers the output. Identify each input with its set of ones. The minimal sets producing output $1$ form an antichain and determine the whole function.</p>
+<p>For $n=2$ there are four subsets. Each makes an antichain by itself. The only two-member antichain is $\{\{1\},\{2\}\}$. Including the empty collection gives $M(2)=6$.</p>
+<p>Determine the exact values of $M(n)$ for $n\ge 10$, beginning with $M(10)$.</p>
+<p>Jäkel and, independently, Van Hirtum and co-authors computed $M(9)$ in 2023. The answer has $42$ decimal digits.</p>
+<p>Every collection of five-element subsets of $[10]$ is an antichain, giving the elementary bound $M(10)\ge 2^{\binom{10}{5}}=2^{252}$.</p>
+<p>A 2026 preprint by Fihman, Van Hirtum and Plessl estimates $M(10)$ at about $8.93\times10^{78}$. A separate preprint by Pawelski, A. Szepietowski and B. Szepietowski gives the exact constraint $M(10)\equiv 106\pmod{210}$.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1007/978-3-663-07224-9_1">R. Dedekind, Über Zerlegungen von Zahlen durch ihre grössten gemeinsamen Theiler, Fest-Schrift der Herzoglichen Technischen Hochschule Carolo-Wilhelmina (1897), 1–40.</a></p>
+<p><a href="https://doi.org/10.1145/3674147">A Computation of the Ninth Dedekind Number Using FPGA Supercomputing</a> · Lennart Van Hirtum, Patrick De Causmaecker, Jens Goemaere, Tobias Kenter, Heinrich Riebler, Michael Lass and Christian Plessl · ACM Transactions on Reconfigurable Technology and Systems · 2024</p>
+<p><a href="https://arxiv.org/pdf/2304.03039">Author version · numbering in the guide</a></p>
+<p><a href="https://arxiv.org/abs/2304.00895">Independent matrix calculation by Christian Jäkel</a></p>
+<p><a href="https://arxiv.org/abs/2607.08446">Estimates for ten to fifteen variables</a></p>
+<p><a href="https://arxiv.org/abs/2611.13887">Exact residues for the next three numbers</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-16-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Start with two numbers, 1 and 2. Here are all four subsets, including the empty set.</p><p>0:07 · Choose some of the sets. The rule is that no chosen set can contain another one.</p><p>0:13 · You can choose the two sets in the middle together. A selection like this is an antichain.</p><p>0:18 · Choosing nothing counts. You can also choose any one of the four sets on its own.</p><p>0:25 · Add the one allowed pair. That makes six antichains, the second Dedekind number.</p><p>0:33 · With three numbers there are eight subsets. The gold dots show all twenty antichains.</p><p>0:41 · With nine numbers, even writing down the answer takes forty-two digits.</p><p>0:46 · With ten, there are 252 sets of size five. You can choose or skip each one freely.</p><p>0:52 · That alone gives two to the power 252 choices. How many are there when all sizes are allowed?</p></details><div class="paper-more"><strong>From the same collection</strong><a href="../problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="../problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="../problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

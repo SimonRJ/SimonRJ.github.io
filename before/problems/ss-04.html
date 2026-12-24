@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SS-04 · The Price of Repetition · Combinatorial geometry</title>
+<meta name="description" content="Open · Combinatorial geometry. Can a fixed handful of gaps make the hat tile repeat on ever larger sheets of wallpaper?">
+<link rel="canonical" href="https://simonrj.github.io/problems/ss-04.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="SS-04 · The Price of Repetition · Combinatorial geometry"><meta property="og:url" content="https://simonrj.github.io/problems/ss-04.html">
+<meta property="og:description" content="Open · Combinatorial geometry. Can a fixed handful of gaps make the hat tile repeat on ever larger sheets of wallpaper?">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SS-04 · The Price of Repetition · Combinatorial geometry", "url": "https://simonrj.github.io/problems/ss-04.html", "description": "Open · Combinatorial geometry. Can a fixed handful of gaps make the hat tile repeat on ever larger sheets of wallpaper?", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/ss-04.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SS-04 · The Price of Repetition · Combinatorial geometry"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=cbb33f144353" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>SS-04 · The Price of Repetition</h1>
+<p>Open · Lean 4 — No project listed · No solution listed</p>
+<p>Posed by · Simon Watts (2026)</p>
+<p>Can a fixed handful of gaps make the hat tile repeat on ever larger sheets of wallpaper?</p>
+<p>Catalogue review · 2026-12-21</p>
+<h2 id="question">Question</h2>
+<p>Let $T_n$ be the regular hexagonal grid with centres identified modulo $n$ in each of two unit lattice directions at $60^\circ$. Divide each hexagon into six kites by joining its centre to all side midpoints. A placement is a grid-aligned copy of the eight-kite hat of Smith et al., allowing rotations by multiples of $60^\circ$ and reflections. Let $P(n)$ be the maximum number of placements sharing no kites on $T_n$, and $D(n)=6n^2-8P(n)$.</p>
+<p>For the Fibonacci numbers $F_1=F_2=1$, $F_{k+2}=F_{k+1}+F_k$, we conjecture $$\sup_{k\ge 2} D(4F_k)&lt;\infty.$$</p>
+<p>In other words, one fixed number of empty kites should suffice per repeat on every board of side 4, 8, 12, 20, 32, 52 and so on. The gaps can be scattered. All other kites must belong to whole hats. Even a board with a million times as many cells gets the same allowance.</p>
+<p>A gap-free board would repeat to give a periodic tiling of the plane. The hat theorem rules this out. On an even board the number of empty kites is a multiple of eight, so eight is the smallest possible positive answer. The packings at 4 and 8 attain it. At 6 an exhaustive search also ruled out 26 hats. At 12 the example leaves 16 empty kites and a better packing may exist.</p>
+<p>A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification.</p>
+<p><a href="https://simonrj.github.io/simons-six/hat/">Simon’s Six, SS-04, posted 21 December 2026</a></p>
+<h2>References and resources</h2>
+<p><a href="https://simonrj.github.io/simons-six/hat/">S. Watts, “The Price of Repetition,” Problem SS-04 in Simon’s Six: Six conjectures in combinatorics, Combinatorics Library, 21 December 2026. https://simonrj.github.io/simons-six/hat/</a></p>
+<p><a href="../simons-six/literature/#hat">What is already known?</a> · The closest results found, and what this question adds to them</p>
+<p><a href="https://arxiv.org/abs/2303.10798">Smith, Myers, Kaplan &amp; Goodman-Strauss · An aperiodic monotile</a></p>
+<p><a href="https://arxiv.org/abs/2604.20964">Labbé &amp; Selinger · A construction of the hat tilings by a Markov partition</a></p>
+<p><a href="https://github.com/isohedral/hatviz/blob/main/geometry.js">Kaplan · Hat geometry</a></p>
+<p><a href="https://math.stackexchange.com/questions/4695592/can-a-patch-of-an-aperiodic-tiling-of-the-plane-be-mapped-onto-glued-into-a-cl">Mathematics Stack Exchange · Aperiodic tilings on a torus</a></p>
+<p><a href="https://arxiv.org/abs/2311.13040">Li &amp; Boyle · The Penrose Tiling is a Quantum Error-Correcting Code</a></p>
+<p><a href="https://arxiv.org/abs/2510.00409">de Wit · The hat polykite as an Iterated Function System</a></p>
+<p><a href="https://arxiv.org/abs/2308.07701">Jagannathan &amp; Duneau · Ammann–Beenker approximants</a></p>
+<h2 id="video">Films</h2>
+<p>Problem video · it is drawn live on this page</p><div class="paper-more"><strong>From the same collection</strong><a href="../problems/ss-01.html">SS-01 · Character sign independence</a><a href="../problems/ss-02.html">SS-02 · Single-cut tree reconstruction</a><a href="../problems/ss-03.html">SS-03 · Disjoint balanced pairs</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-20 · The Neggers–Stanley conjecture · Real zeros &amp; total positivity</title>
+<meta name="description" content="Disproved · Real zeros &amp; total positivity. Petter Brändén found counterexamples for labelled posets. John Stembridge then found counterexamples even for naturally labelled posets.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-20.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-20 · The Neggers–Stanley conjecture · Real zeros &amp; total positivity"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-20.html">
+<meta property="og:description" content="Disproved · Real zeros &amp; total positivity. Petter Brändén found counterexamples for labelled posets. John Stembridge then found counterexamples even for naturally labelled posets.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-20 · The Neggers–Stanley conjecture · Real zeros & total positivity", "url": "https://simonrj.github.io/problems/stanley-20.html", "description": "Disproved · Real zeros & total positivity. Petter Brändén found counterexamples for labelled posets. John Stembridge then found counterexamples even for naturally labelled posets.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-20.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stanley-20 · The Neggers–Stanley conjecture · Real zeros &amp; total positivity"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=cbb33f144353" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Stanley-20 · The Neggers–Stanley conjecture</h1><div class="paper-actions"><a href="../publications/stanley-20.html">Publication</a><a href="https://arxiv.org/pdf/math/0408312">PDF</a></div>
+<p>Disproved · Lean 4 — <a href="../lean/#stanley-20">Complete</a> · Journal article</p>
+<p>Posed by · Joseph Neggers (1978)</p>
+<p>Result by Petter Brändén (2004)</p>
+<p>Petter Brändén found counterexamples for labelled posets. John Stembridge then found counterexamples even for naturally labelled posets.</p>
+<p>Catalogue review · 2026-12-18</p>
+<h2 id="question">Question</h2>
+<p>Let $P$ be a partial order on $[p]=\{1,\dots,p\}$ (a labelled poset). A linear extension is a permutation $w=w_1w_2\cdots w_p$ of $[p]$ such that $i&lt;_Pj$ implies $i$ appears before $j$ in $w$; let $\mathcal{L}(P)$ be the set of linear extensions.</p>
+<p>A descent of $w$ is an index $i$ with $w_i&gt;w_{i+1}$; $d(w)$ is the number of descents, and $W(P,x)=\sum_{w\in\mathcal{L}(P)}x^{d(w)}$.</p>
+<p>$P$ is naturally labelled if $i&lt;_Pj$ implies $i&lt;j$.</p>
+<p>Conjecture (Neggers for naturally labelled $P$; Stanley for arbitrary labellings). For every labelled poset $P$, every zero of $W(P,x)$ is real.</p>
+<h2>Result</h2>
+<p>For $m,n\ge1$ let $P_{m,n}$ be the labelled poset on $[m+n]$ with chains $1\prec2\prec\cdots\prec m$ and $m+1\prec\cdots\prec m+n$ and the single extra relation $m+1\prec m$; it is not naturally labelled.</p>
+<p>Counterexample. For every $M&gt;0$ there is $N$ such that $W(P_{m,n},x)$ has more than $M$ non-real zeros whenever $\min(m,n)&gt;N$. Explicitly, $W(P_{11,11},x)$ ($22$ elements) has two non-real zeros, approximately $-0.10902\pm0.01308\,i$, and $W(P_{36,6},x)=216x+9450x^2+142800x^3+883575x^4+2261952x^5+1947792x^6$ has two non-real zeros. Stembridge (2007) later found counterexamples among naturally labelled posets, disproving Neggers&#x27; original conjecture as well.</p>
+<p>Stembridge&#x27;s naturally labelled counterexamples were not read here.</p>
+<h2>References and resources</h2>
+<p><a href="https://math.mit.edu/~rstan/papers/problems.pdf">J. Neggers, Representations of finite partially ordered sets, J. Combin. Inform. System Sci. 3 (1978), 113–133.</a> (unconfirmed)</p>
+<p><a href="https://doi.org/10.1090/S1079-6762-04-00140-4">P. Brändén, Counterexamples to the Neggers–Stanley conjecture, Electron. Res. Announc. Amer. Math. Soc. 10 (2004), 155–158. arXiv:math/0408312.</a></p>
+<p><a href="https://arxiv.org/abs/math/0408312">Solution by Brändén</a> · Electronic Research Announcements of the AMS 10 (2004), 155–158</p>
+<p><a href="https://doi.org/10.1090/S1079-6762-04-00140-4">Journal article (DOI)</a></p>
+<p><a href="https://dept.math.lsa.umich.edu/~jrs/papers/pocon.pdf">Related paper · pocon.pdf</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/stanley-20-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/stanley-20-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/stanley-21.html">Stanley-21 · The Stanley–Stembridge conjecture</a><a href="../problems/stanley-23.html">Stanley-23 · Real roots of stable set polynomials</a><a href="../problems/stanley-24.html">Stanley-24 · The monotone column permanent conjecture</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

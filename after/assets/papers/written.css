@@ -1,0 +1,36 @@
+/* Expositions written by the library, set like a mathematics paper. */
+.written #transcript{line-height:1.62}
+.written .sheet p{margin:0 0 .75em;text-align:justify;hyphens:auto}
+.written .osec{margin-top:1.9em}
+.written #transcript .osec>h2{font-size:1.16em;line-height:1.35;text-align:left;margin:0 0 .7em}
+.written #transcript .date{font-size:.9em;font-style:italic;margin-bottom:1.6em}
+.written #transcript .abstract{font-size:.93em;line-height:1.55}
+.written #transcript .abstract+.tp-foot{margin-top:1.2em}
+.written .tp-foot strong{font-weight:600}
+.written .othm,.written .oproof{margin:1.05em 0}
+.written strong.ohead{font-weight:700;font-style:normal}
+.written em.ohead{font-style:italic}
+.written .oname{font-style:normal}
+.written .ltx_plain :is(p,li){font-style:italic}
+.written .ltx_plain em{font-style:normal}
+.written #transcript .oproof>.qed{margin:-2.1em 0 .8em;text-align:right;text-indent:0;pointer-events:none}
+.written #transcript .oproof>:is(ul,ol,.odisplay,.otable)+.qed{margin-top:-.5em}
+.written .odisplay{margin:.9em 0;text-align:center}
+.written .sheet :is(ul,ol){margin:0 0 .8em;padding-left:1.7em}
+.written .sheet li{margin-bottom:.35em}
+.written .otable{overflow-x:auto;margin:1.1em 0}
+.written #transcript .otable table{display:table;margin:0 auto;font-size:.92em;border-block:1.5px solid var(--ink)}
+.written #transcript .otable :is(td,th){padding:.26em .8em;border:0;text-align:center}
+.written #transcript .otable th{font-weight:600;border-bottom:1px solid var(--ink)}
+.written .viz h3{font:700 15px var(--sans)!important;margin:0 0 2px!important}
+.written .demo svg text{font-family:var(--sans)}
+.written .demo output{min-height:4.7em}
+.written .nb{white-space:nowrap}
+@media(max-width:600px){.written .sheet p{text-align:left}}
+/* One left edge for headings, text and statements. */
+.written #transcript :is(p,div,h2,li).r{padding-inline:0;margin-inline:0;outline-offset:5px}
+.written #transcript .r.hov{box-shadow:0 0 0 5px #fafaf6,0 0 0 7px var(--line2)}
+.written #transcript .r.sel{box-shadow:0 0 0 5px var(--hl),0 0 0 7.5px var(--accent)!important}
+.written #transcript :is(span,tr,tbody).r.hov{box-shadow:0 0 0 2px var(--line2)}
+.written #transcript :is(span,tr,tbody).r.sel{box-shadow:0 0 0 2.5px var(--accent)!important}
+.written #transcript.r:is(.hov,.sel){box-shadow:none!important;background:none!important}

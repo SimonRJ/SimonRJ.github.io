@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-14 · Frankl’s union-closed sets conjecture · Extremal set theory</title>
+<meta name="description" content="Partial · Extremal set theory. In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half…">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-14.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-14 · Frankl’s union-closed sets conjecture · Extremal set theory"><meta property="og:url" content="https://simonrj.github.io/problems/other-14.html">
+<meta property="og:description" content="Partial · Extremal set theory. In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-14 · Frankl’s union-closed sets conjecture · Extremal set theory", "url": "https://simonrj.github.io/problems/other-14.html", "description": "Partial · Extremal set theory. In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-14.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-14 · Frankl’s union-closed sets conjecture · Extremal set theory"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=c0a30cc07661" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-14 · Frankl’s union-closed sets conjecture</h1>
+<p>Partial · Lean 4 — <a href="../lean/#other-14">External files</a> · Partial results</p>
+<p>Posed by · Péter Frankl (1979)</p>
+<p>In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half for families of at most 78 sets, with a Lean proof. The general case remains open.</p>
+<p>Catalogue review · 2026-12-24</p>
+<h2 id="question">Question</h2>
+<p>Take a finite family $\mathcal{F}$ of distinct finite sets. At least one member must be nonempty. The family is union-closed if $A\cup B\in\mathcal{F}$ whenever $A,B\in\mathcal{F}$.</p>
+<p>For an element $x$ in the union of the family, let $d(x)$ count how many members contain $x$.</p>
+<p>Must there always be an element $x$ such that $$2d(x)\ge |\mathcal{F}|\,?$$</p>
+<p>Half would be sharp. In the family $\{\varnothing,\{1\},\{2\},\{1,2\}\}$, each element occurs twice. More generally, in a power set, toggling one element pairs every set containing it with one omitting it.</p>
+<p>Gilmer introduced an entropy argument for a universal constant bound. Alweiss, Huang and Sellke proved that some element occurs in at least a $(3-\sqrt{5})/2\approx0.382$ fraction of the family.</p>
+<p>A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990&gt;0.4042$. This remains below $1/2$.</p>
+<p>Small families. A December 2026 preprint by Kaibo Wang reports the full conjecture for every family of at most 78 sets, with no limit on the number of elements. Its author reports a complete Lean 4 proof, made with substantial AI assistance. It has not been refereed, and this site has not rerun the proof.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>Some element is always in at least 38.2% of the sets. Newer preprints reach just over 40.4%. (Alweiss, Huang and Sellke 2024; Shao and Zhou)</li><li>The full 50% for families with at most 78 sets. (December 2026 preprint, checked in Lean)</li></ul>
+<h3>Still open</h3><ul><li>The full half for every family. About ten points of percentage are missing.</li><li>The first method cannot pass 38.2% alone, so new ideas are needed.</li></ul>
+<h2>References and resources</h2>
+<p><a href="https://arxiv.org/pdf/1309.3297#page=2">P. Frankl, union-closed sets conjecture (1979), recorded in H. Bruhn and O. Schaudt, The journey of the union-closed sets conjecture, arXiv:1309.3297 (2013), pp. 1–2.</a></p>
+<p><a href="https://doi.org/10.37236/12232">Improved Lower Bound for Frankl’s Union-Closed Sets Conjecture</a> · Ryan Alweiss, Brice Huang and Mark Sellke · The Electronic Journal of Combinatorics · 2024</p>
+<p><a href="https://arxiv.org/pdf/2211.11731">Author version · numbering in the guide</a></p>
+<p><a href="https://arxiv.org/abs/2211.09055">Gilmer’s first constant bound</a></p>
+<p><a href="https://aixiv.online/abs/2612.04396">Shao and Zhou’s computer-assisted bound (preprint)</a></p>
+<p><a href="https://arxiv.org/abs/2609.08291">Related preprint · arXiv 2609.08291</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.25165886">Families of at most 78 sets (preprint with Lean proof)</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-14-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Take two sets of letters. Their union contains every letter that appears in either set.</p><p>0:06 · The letter b appears on both sides. In the union we write it only once.</p><p>0:13 · Keep these three sets and add the empty set. We now have a family of four sets.</p><p>0:19 · Take the union of any two. The result is already here. Our family is union-closed.</p><p>0:26 · How often does each letter appear? The letter b turns up in three of the four sets.</p><p>0:33 · Now take all eight subsets of three letters. This family is union-closed too.</p><p>0:39 · Pair each set missing a with the same set plus a. Exactly half contain a.</p><p>0:45 · The same pairing works for b and c. So half is the most we could guarantee.</p><p>0:52 · In every finite union-closed family containing a nonempty set, must some element reach half?</p></details>
+<p><a href="../problems/videos/other-14-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · In this family, joining two sets always gives a set that is already there.</p><p>0:09 · Count how often each letter appears. Frankl’s conjecture: some letter is always in at least half the sets.</p><p>0:16 · For over forty years nobody could prove even 1% for all families. Then in 2022 Justin Gilmer did, by counting information.</p><p>0:22 · Within weeks his idea was pushed to 38.2%. That proof is published and refereed.</p><p>0:28 · In 2026, newer preprints passed 40% with the help of computers.</p><p>0:35 · The last stretch to 50% is still missing.</p><p>0:42 · Solved: a fixed share for every family, and the full half for small families.</p><p>0:51 · Still open: the full half for every family, which is what Frankl asked for.</p></details><div class="paper-more"><strong>Related problems</strong><a href="../problems/other-13.html">Other-13 · The Erdős–Rado sunflower conjecture</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

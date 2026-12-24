@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-021 · A direct proof of the localized Greene theorem · Discrete dynamics</title>
+<meta name="description" content="Solved · Discrete dynamics. Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-021.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-021 · A direct proof of the localized Greene theorem · Discrete dynamics"><meta property="og:url" content="https://simonrj.github.io/problems/opac-021.html">
+<meta property="og:description" content="Solved · Discrete dynamics. Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-021 · A direct proof of the localized Greene theorem · Discrete dynamics", "url": "https://simonrj.github.io/problems/opac-021.html", "description": "Solved · Discrete dynamics. Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-021.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-021 · A direct proof of the localized Greene theorem · Discrete dynamics"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=cbb33f144353" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-021 · A direct proof of the localized Greene theorem</h1><div class="paper-actions"><a href="../publications/opac-021.html">Publication</a><a href="https://arxiv.org/pdf/2101.11078">PDF</a></div>
+<p>Solved · Lean 4 — <a href="../lean/#opac-021">Complete</a> · Preprint</p>
+<p>Posed by · Joel Brewster Lewis (2019)</p>
+<p>Result by Frank Lu (2021)</p>
+<p>Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system.</p>
+<p>Catalogue review · 2026-12-19</p>
+<h2 id="question">Question</h2>
+<p>Greene&#x27;s theorem: for $w\in\mathfrak S_n$ let $A_k$ (resp. $D_k$) be the largest total size of $k$ disjoint increasing (resp. decreasing) subsequences of $w$; then $\lambda_k=A_k-A_{k-1}$ and $\mu_k=D_k-D_{k-1}$ define conjugate partitions of $n$, and $\lambda$ is the Robinson–Schensted shape of $w$.</p>
+<p>For a sequence $u$, $\operatorname{asc}^*(u)=0$ if $u$ is empty and $1+\operatorname{asc}(u)$ otherwise, where $\operatorname{asc}(u)$ is the number of ascents of $u$. Let $A&#x27;_k=\max\sum_{i=1}^k\operatorname{asc}^*(u_i)$ over $k$ disjoint subsequences $u_1,\dots,u_k$ of $w$.</p>
+<p>Let $D&#x27;_k=\max\sum_{i=1}^k d(u_i)$ over factorizations $w=u_1u_2\cdots u_k$ into $k$ consecutive (possibly empty) pieces, where $d(u)$ is the length of the longest decreasing subsequence of $u$. Put $\lambda&#x27;_k=A&#x27;_k-A&#x27;_{k-1}$ and $\mu&#x27;_k=D&#x27;_k-D&#x27;_{k-1}$.</p>
+<p>Localized Greene theorem (Lewis–Lyu–Pylyavskyy–Sen): $\lambda&#x27;$ and $\mu&#x27;$ are conjugate partitions of $n$, and $\mu&#x27;$ is the soliton partition of the multicolour box-ball system started from $w$.</p>
+<p>Problem. Give a direct proof of the localized Greene theorem, staying within the combinatorics of permutations and avoiding the box-ball machinery: for every $w\in\mathfrak S_n$, the sequences $\lambda&#x27;=(A&#x27;_k-A&#x27;_{k-1})_{k\ge1}$ and $\mu&#x27;=(D&#x27;_k-D&#x27;_{k-1})_{k\ge1}$ are partitions of $n$ that are conjugate to each other.</p>
+<h2>Result</h2>
+<p>Lu&#x27;s Theorem 2.1 is a duality theorem for a finite poset with an additional labelling, generalising both the classical Greene–Kleitman theorem and the localized version; Corollary 7.1 specialises it to $P=\{1,\dots,n\}$ with the labelling given by $w^{-1}$.</p>
+<p>Theorem. (The localized Greene theorem, obtained as Corollary 7.1.) For every $w\in\mathfrak S_n$, with $A&#x27;_k$ and $D&#x27;_k$ as defined above, the sequences $\lambda&#x27;=(A&#x27;_k-A&#x27;_{k-1})_{k\ge1}$ and $\mu&#x27;=(D&#x27;_k-D&#x27;_{k-1})_{k\ge1}$ are partitions of $n$, and they are conjugate to each other. The proof runs a minimum-cost network-flow argument in the style of the classical Greene–Kleitman proof, without the box–ball system.</p>
+<p>The source cited here is an arXiv preprint.</p>
+<h2>References and resources</h2>
+<p><a href="https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/">J. B. Lewis, A localized version of Greene’s theorem, Open Problems in Algebraic Combinatorics (blog), 24 November 2019. https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/</a></p>
+<p><a href="https://arxiv.org/abs/2101.11078">F. Y. Lu, A generalization of the Greene–Kleitman duality theorem, preprint (2021). arXiv:2101.11078.</a></p>
+<p><a href="https://arxiv.org/abs/2101.11078">Solution by Frank Lu</a> · arXiv preprint · 2021</p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-021-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/opac-021-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-006.html">OPAC-006 · Sorting by chip-firing, three at a time</a><a href="../problems/opac-007.html">OPAC-007 · Four-chip firing and n ≡ 0 (mod 4)</a><a href="../problems/opac-022.html">OPAC-022 · Localized Greene–Kleitman invariants for posets</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

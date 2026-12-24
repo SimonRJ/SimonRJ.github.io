@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SS-02 · Single-cut tree reconstruction · Graph theory</title>
+<meta name="description" content="Open · Graph theory. If you only know how often each collection of piece sizes occurs, can you recover the tree?">
+<link rel="canonical" href="https://simonrj.github.io/problems/ss-02.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="SS-02 · Single-cut tree reconstruction · Graph theory"><meta property="og:url" content="https://simonrj.github.io/problems/ss-02.html">
+<meta property="og:description" content="Open · Graph theory. If you only know how often each collection of piece sizes occurs, can you recover the tree?">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SS-02 · Single-cut tree reconstruction · Graph theory", "url": "https://simonrj.github.io/problems/ss-02.html", "description": "Open · Graph theory. If you only know how often each collection of piece sizes occurs, can you recover the tree?", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/ss-02.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SS-02 · Single-cut tree reconstruction · Graph theory"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=cbb33f144353" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>SS-02 · Single-cut tree reconstruction</h1>
+<p>Open · Lean 4 — No project listed · No solution listed</p>
+<p>Posed by · Simon Watts (2026)</p>
+<p>If you only know how often each collection of piece sizes occurs, can you recover the tree?</p>
+<p>Catalogue review · 2026-12-21</p>
+<h2 id="question">Question</h2>
+<p>For any tree $T$ on $n\ge4$ vertices, set $k=\lfloor n/3\rfloor$. For each $k$-element subset of its edges, remove exactly those edges and sort the sizes of the resulting components. Let $\mathcal D_k(T)$ be the multiset of these lists, retaining every multiplicity.</p>
+<p>For any two trees of order $n$, $$\mathcal D_k(T_1)=\mathcal D_k(T_2)\quad\Longrightarrow\quad T_1\cong T_2.$$</p>
+<p>Isomorphic trees differ only in the names of their vertices. The input uses one cut size, with no edge labels or data from smaller cuts. The choice of one third is empirical.</p>
+<p>All 9,114,282 unlabelled trees of orders 4 through 22 were tested. For each cut, multiply fixed weights for the sizes of its pieces. Sum over the cuts modulo 2⁶⁴. Identical multisets must give identical sums. Within each order the sums were all distinct. Selected results follow.</p>
+<p>A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification.</p>
+<p><a href="https://simonrj.github.io/simons-six/trees/">Simon’s Six, SS-02, posted 21 December 2026</a></p>
+<h2>References and resources</h2>
+<p><a href="https://simonrj.github.io/simons-six/trees/">S. Watts, “Single-cut tree reconstruction,” Problem SS-02 in Simon’s Six: Six conjectures in combinatorics, Combinatorics Library, 21 December 2026. https://simonrj.github.io/simons-six/trees/</a></p>
+<p><a href="../simons-six/literature/#trees">What is already known?</a> · The closest results found, and what this question adds to them</p>
+<p><a href="https://arxiv.org/abs/1505.01889">Smith, Smith &amp; Tian · Symmetric Chromatic Polynomial of Trees</a></p>
+<p><a href="https://arxiv.org/abs/2002.08186">Aliste-Prieto, de Mier &amp; Zamora · Restricted U-polynomials</a></p>
+<p><a href="https://arxiv.org/abs/1801.07363">Heil &amp; Ji · Comparing chromatic symmetric functions</a></p>
+<p><a href="https://arxiv.org/abs/2611.18940">Orellana &amp; Tomba · Proper implies improper</a></p>
+<h2 id="video">Films</h2>
+<p>Problem video · it is drawn live on this page</p><div class="paper-more"><strong>Related problems</strong><a href="../problems/stanley-22.html">Stanley-22 · Are claw-free graphs Schur-positive?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

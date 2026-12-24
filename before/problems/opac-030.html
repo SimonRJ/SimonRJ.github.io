@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-030 · Combinatorial Macdonald conjugate symmetry · Symmetric functions</title>
+<meta name="description" content="Solved · Symmetric functions. In December 2026 preprints, Graham Hawkes and Nicholas Loehr each give a bijection that transposes the shape, preserves the entries with their multiplicities and swaps inv and maj.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-030.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-030 · Combinatorial Macdonald conjugate symmetry · Symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/opac-030.html">
+<meta property="og:description" content="Solved · Symmetric functions. In December 2026 preprints, Graham Hawkes and Nicholas Loehr each give a bijection that transposes the shape, preserves the entries with their multiplicities and swaps inv and maj.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-030 · Combinatorial Macdonald conjugate symmetry · Symmetric functions", "url": "https://simonrj.github.io/problems/opac-030.html", "description": "Solved · Symmetric functions. In December 2026 preprints, Graham Hawkes and Nicholas Loehr each give a bijection that transposes the shape, preserves the entries with their multiplicities and swaps inv and maj.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-030.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-030 · Combinatorial Macdonald conjugate symmetry · Symmetric functions"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=cbb33f144353" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-030 · Combinatorial Macdonald conjugate symmetry</h1><div class="paper-actions"><a href="../publications/opac-030.html">Publication 1</a><a href="https://arxiv.org/pdf/2612.15646">PDF 1</a><a href="../publications/opac-030-2.html">Publication 2</a><a href="https://arxiv.org/pdf/2612.15693">PDF 2</a></div>
+<p>Solved · Lean 4 — No project listed · Preprint</p>
+<p>Posed by · Maria Gillespie (2020)</p>
+<p>Result by Hawkes and Loehr (2026)</p>
+<p>In December 2026 preprints, Graham Hawkes and Nicholas Loehr each give a bijection that transposes the shape, preserves the entries with their multiplicities and swaps inv and maj.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>For a partition $\mu$ with conjugate $\mu^*$, $\mathcal F(\mu)$ is the set of all fillings $\sigma:\mu\to\mathbb Z_{&gt;0}$ of the diagram of $\mu$ (French convention), and $Z^\sigma=\prod_i z_i^{\#\sigma^{-1}(i)}$.</p>
+<p>A descent is a cell $u$, not in the bottom row, with $\sigma(u)&gt;\sigma(v)$ for the cell $v$ directly below; $\operatorname{maj}(\sigma)=\sum_{u\ \mathrm{descent}}(\operatorname{leg}(u)+1)$.</p>
+<p>$\operatorname{inv}(\sigma)$ is the Haglund–Haiman–Loehr inversion statistic: the number of attacking pairs (two cells in the same row, or a cell together with a cell strictly to its left in the row directly below) with the earlier cell in reading order holding the larger entry, minus $\sum_{u\ \mathrm{descent}}\operatorname{arm}(u)$.</p>
+<p>HHL formula: $\widetilde H_\mu(Z;q,t)=\sum_{\sigma\in\mathcal F(\mu)}q^{\operatorname{inv}(\sigma)}t^{\operatorname{maj}(\sigma)}Z^\sigma$, and $\widetilde H_\mu(Z;q,t)=\widetilde H_{\mu^*}(Z;t,q)$.</p>
+<p>Problem. Give a combinatorial proof of $\widetilde H_\mu(Z;q,t)=\widetilde H_{\mu^*}(Z;t,q)$: a bijection $\Psi:\mathcal F(\mu)\to\mathcal F(\mu^*)$ with $$\operatorname{inv}(\Psi(\sigma))=\operatorname{maj}(\sigma),\qquad\operatorname{maj}(\Psi(\sigma))=\operatorname{inv}(\sigma)$$ (and preserving the content $Z^\sigma$).</p>
+<h2>Result</h2>
+<p>Theorem. Fix a totally ordered alphabet $\mathcal A$. For each $n\ge0$ there is a bijection on fillings of partitions of $n$ with entries in $\mathcal A$ that sends each shape $\mu$ to its transpose $\mu&#x27;$, preserves content and interchanges $\operatorname{inv}$ and $\operatorname{maj}$. Consequently $\widetilde H_\mu(Z;q,t)=\widetilde H_{\mu&#x27;}(Z;t,q)$ follows bijectively from the Haglund–Haiman–Loehr formula. Loehr independently constructs a content-preserving bijection $\mathcal F(\mu)\to\mathcal F(\mu&#x27;)$ sending $(\operatorname{inv}_\mu,\operatorname{maj}_\mu)$ to $(\operatorname{maj}_{\mu&#x27;},\operatorname{inv}_{\mu&#x27;})$.</p>
+<p>Both are unrefereed preprints posted on 11 December 2026.</p>
+<h2>References and resources</h2>
+<p><a href="https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/">M. M. Gillespie, Two q,t-symmetry problems in symmetric function theory, Open Problems in Algebraic Combinatorics (blog), 12 January 2020. https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/</a></p>
+<p><a href="https://arxiv.org/abs/2612.15646">G. Hawkes, The q,t-symmetry of Macdonald polynomials via a bijection on fillings, preprint (2026). arXiv:2612.15646.</a></p>
+<p><a href="https://arxiv.org/abs/2612.15693">N. A. Loehr, An outrageous bijective proof of the q,t-symmetry property of Macdonald polynomials, preprint (2026). arXiv:2612.15693.</a></p>
+<p><a href="https://arxiv.org/abs/2612.15646">Separate proofs by Hawkes and by Loehr</a> · Two arXiv preprints · 2026</p>
+<p><a href="https://arxiv.org/abs/2612.15693">Loehr’s preprint</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-030-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/opac-030-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-009.html">OPAC-009 · The Schur cone: are nested collections extreme?</a><a href="../problems/opac-010.html">OPAC-010 · The three-row Schur cone</a><a href="../problems/opac-020.html">OPAC-020 · The restriction problem</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

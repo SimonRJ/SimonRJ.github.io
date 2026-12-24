@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-18 · Van der Waerden numbers · Arithmetic progressions &amp; Ramsey theory</title>
+<meta name="description" content="Open · Arithmetic progressions &amp; Ramsey theory. Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first…">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-18.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-18 · Van der Waerden numbers · Arithmetic progressions &amp; Ramsey theory"><meta property="og:url" content="https://simonrj.github.io/problems/other-18.html">
+<meta property="og:description" content="Open · Arithmetic progressions &amp; Ramsey theory. Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-18 · Van der Waerden numbers · Arithmetic progressions & Ramsey theory", "url": "https://simonrj.github.io/problems/other-18.html", "description": "Open · Arithmetic progressions & Ramsey theory. Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-18.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-18 · Van der Waerden numbers · Arithmetic progressions &amp; Ramsey theory"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=cbb33f144353" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-18 · Van der Waerden numbers</h1>
+<p>Open · Lean 4 — <a href="../lean/#other-18">External files</a> · Partial results</p>
+<p>Founding theorem · B. L. van der Waerden (1927)</p>
+<p>Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first unresolved length.</p>
+<p>Catalogue review · 2026-12-20</p>
+<h2 id="question">Question</h2>
+<p>An arithmetic progression of length $k$ is a list $a,a+d,\dots,a+(k-1)d$ with positive integers $a,d$. Its terms are equally spaced, and the gap $d$ can be larger than one.</p>
+<p>Write $W(r,k)$ for the least $N$ such that every colouring of $\{1,\dots,N\}$ with $r$ colours contains a length-$k$ arithmetic progression whose terms all have the same colour. Here the number of colours comes first.</p>
+<p>Determine the exact values of $W(r,k)$ for general $r,k\ge 2$. A concrete target is $W(2,7)$.</p>
+<p>The colouring $\mathrm{RRBBRRBB}$ of $1$ to $8$ has no monochromatic three-term progression. Every two-colouring of $1$ to $9$ has one, so $W(2,3)=9$.</p>
+<p>Kouril and Paul proved $W(2,6)=1132$. For seven terms, Rabung’s construction colours $3703$ integers without a monochromatic progression of length seven, giving $W(2,7)\ge3704$.</p>
+<p>For increasing $k$, a 2026 preprint by Campos, Fox and Schildkraut gives $W(2,k)\ge(1-o(1))k2^{k-1}$.</p>
+<h2>References and resources</h2>
+<p><a href="https://cir.nii.ac.jp/crid/1573387449045250304?lang=en">B. L. van der Waerden, Beweis einer Baudetschen Vermutung, Nieuw Archief voor Wiskunde 15 (1927), 212–216.</a></p>
+<p><a href="https://doi.org/10.1080/10586458.2008.10129025">The van der Waerden Number W(2, 6) Is 1132</a> · Michal Kouril and Jerome L. Paul · Experimental Mathematics · 2008</p>
+<p><a href="https://www.cs.umd.edu/~gasarch/TOPICS/vdw/1132.pdf">Full text · University of Maryland</a></p>
+<p><a href="https://doi.org/10.4153/CMB-1979-012-1">Rabung’s progression-free colourings</a></p>
+<p><a href="https://leapsinbounds.org/constants/van-der-waerden-2-7/">A checked construction on 3703 integers</a></p>
+<p><a href="https://arxiv.org/abs/2608.20824">General two-colour lower bound by Campos, Fox and Schildkraut</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-18-problem.mp4">Problem video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Colour the numbers from one to eight red or blue. Can you spot three equally spaced red numbers?</p><p>0:07 · Here they are. From two to five we add three. From five to eight we add three again.</p><p>0:13 · Try a different colouring. Check every triple at gaps of one, two and three. All mix colours.</p><p>0:22 · Each dot now stands for a whole colouring. Remove those with a single-colour triple.</p><p>0:27 · Only six of the 256 choices survive. Can any of them stretch to nine numbers?</p><p>0:33 · Put red at the end of each row. Every time, three equally spaced red numbers appear.</p><p>0:38 · Try blue instead. All six rows now contain a blue triple.</p><p>0:43 · Nine numbers force a triple. Longer patterns can require many more numbers.</p><p>0:52 · For seven terms we need at least 3704 numbers. What is the exact threshold?</p></details><div class="paper-more"><strong>From the same collection</strong><a href="../problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="../problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="../problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

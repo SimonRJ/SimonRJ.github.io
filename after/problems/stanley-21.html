@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanley-21 · The Stanley–Stembridge conjecture · Real zeros &amp; total positivity</title>
+<meta name="description" content="Solved · Real zeros &amp; total positivity. Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients.">
+<link rel="canonical" href="https://simonrj.github.io/problems/stanley-21.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Stanley-21 · The Stanley–Stembridge conjecture · Real zeros &amp; total positivity"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-21.html">
+<meta property="og:description" content="Solved · Real zeros &amp; total positivity. Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-21 · The Stanley–Stembridge conjecture · Real zeros & total positivity", "url": "https://simonrj.github.io/problems/stanley-21.html", "description": "Solved · Real zeros & total positivity. Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-21.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stanley-21 · The Stanley–Stembridge conjecture · Real zeros &amp; total positivity"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=c0a30cc07661" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Stanley-21 · The Stanley–Stembridge conjecture</h1><div class="paper-actions"><a href="../publications/stanley-21.html">Publication</a><a href="https://arxiv.org/pdf/2410.12758">PDF</a></div>
+<p>Solved · Lean 4 — No project listed · Journal article</p>
+<p>Posed by · Stanley and Stembridge (1993)</p>
+<p>Result by Tatsuyuki Hikita (2024)</p>
+<p>Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>For a graph $G$ with vertex set $V$, the chromatic symmetric function is $X_G=\sum_\kappa x_1^{a_1(\kappa)}x_2^{a_2(\kappa)}\cdots$, summed over proper colourings $\kappa:V\to\{1,2,\dots\}$ (adjacent vertices get different colours), where $a_i(\kappa)=\#\kappa^{-1}(i)$.</p>
+<p>A finite poset $P$ is $(3+1)$-free if it has no induced subposet isomorphic to the disjoint union of a $3$-element chain and a $1$-element chain. Its incomparability graph $\operatorname{inc}(P)$ has vertex set $P$, with $x,y$ adjacent when they are incomparable.</p>
+<p>$X_G$ is $e$-positive if all coefficients of its expansion in the elementary symmetric functions $e_\lambda$ are nonnegative.</p>
+<p>Conjecture (Stanley–Stembridge). If $P$ is a finite $(3+1)$-free poset, then $X_{\operatorname{inc}(P)}$ is $e$-positive.</p>
+<h2>Result</h2>
+<p>Theorem. If $P$ is a finite $(3+1)$-free poset, then the chromatic symmetric function $X_{\operatorname{inc}(P)}$ is $e$-positive. Hikita obtains this as a corollary of a probabilistic interpretation of the coefficients of the elementary symmetric function expansion of the chromatic quasisymmetric function of a unit interval graph (the incomparability graph of a poset that is both $(3+1)$-free and $(2+2)$-free); Guay-Paquet&#x27;s earlier reduction extends the unit interval case to all $(3+1)$-free posets.</p>
+<p>The reduction to unit interval graphs uses Guay-Paquet’s earlier result.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.1016/0097-3165(93)90048-D">R. P. Stanley and J. R. Stembridge, On immanants of Jacobi–Trudi matrices and permutations with restricted position, J. Combin. Theory Ser. A 62 (1993), 261–279.</a></p>
+<p><a href="https://doi.org/10.1090/jams/1090">T. Hikita, A proof of the Stanley–Stembridge conjecture, J. Amer. Math. Soc., published online in 2026. doi:10.1090/jams/1090. arXiv:2410.12758.</a></p>
+<p><a href="https://arxiv.org/abs/2410.12758">Solution by Hikita</a> · Journal of the American Mathematical Society, published online in 2026</p>
+<p><a href="https://doi.org/10.1090/jams/1090">Journal article (DOI)</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/stanley-21-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/stanley-21-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/stanley-20.html">Stanley-20 · The Neggers–Stanley conjecture</a><a href="../problems/stanley-23.html">Stanley-23 · Real roots of stable set polynomials</a><a href="../problems/stanley-24.html">Stanley-24 · The monotone column permanent conjecture</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

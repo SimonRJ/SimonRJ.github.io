@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-003 · The crank and a hidden factor · Partitions &amp; q-series</title>
+<meta name="description" content="Solved · Partitions &amp; q-series. Bringmann, Gomez, Rolen and Tripp proved that dividing the crank polynomial by the five-term factor in z² gives nonnegative coefficients.">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-003.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-003 · The crank and a hidden factor · Partitions &amp; q-series"><meta property="og:url" content="https://simonrj.github.io/problems/opac-003.html">
+<meta property="og:description" content="Solved · Partitions &amp; q-series. Bringmann, Gomez, Rolen and Tripp proved that dividing the crank polynomial by the five-term factor in z² gives nonnegative coefficients.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-003 · The crank and a hidden factor · Partitions & q-series", "url": "https://simonrj.github.io/problems/opac-003.html", "description": "Solved · Partitions & q-series. Bringmann, Gomez, Rolen and Tripp proved that dividing the crank polynomial by the five-term factor in z² gives nonnegative coefficients.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-003.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-003 · The crank and a hidden factor · Partitions &amp; q-series"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=cbb33f144353" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-003 · The crank and a hidden factor</h1><div class="paper-actions"><a href="../publications/opac-003.html">Publication</a><a href="https://arxiv.org/pdf/2108.12979">PDF</a></div>
+<p>Solved · Lean 4 — No project listed · Journal article</p>
+<p>Posed by · Dennis Stanton (2019)</p>
+<p>Result by Bringmann, Gomez, Rolen and Tripp (2021)</p>
+<p>Bringmann, Gomez, Rolen and Tripp proved that dividing the crank polynomial by the five-term factor in z² gives nonnegative coefficients.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>For a partition $\lambda$, let $\omega(\lambda)$ be its number of parts equal to $1$ and $\mu(\lambda)$ the number of parts larger than $\omega(\lambda)$. The Andrews–Garvan crank is $\operatorname{crank}(\lambda)=\lambda_1$ if $\omega(\lambda)=0$, and $\operatorname{crank}(\lambda)=\mu(\lambda)-\omega(\lambda)$ if $\omega(\lambda)&gt;0$.</p>
+<p>$\operatorname{AGcrank}_n(z)=\sum_{\lambda\vdash n}z^{\operatorname{crank}(\lambda)}$ (for $n&gt;1$), with $\displaystyle\sum_{n\ge0}\operatorname{AGcrank}_n(z)\,q^n=\frac{(q;q)_\infty}{(zq;q)_\infty\,(q/z;q)_\infty}$.</p>
+<p>Conjecture. For all $n\ge0$, $$\operatorname{AGcrank}_{5n+4}(z)=\left(1+z^2+z^4+z^6+z^8\right)P_n(z)$$ for some Laurent polynomial $P_n(z)$ in $z$ with nonnegative coefficients. (Verified by F. Garvan for $5n+4\le1000$.)</p>
+<h2>Result</h2>
+<p>Theorem. For all $n\ge0$, $$\frac{\operatorname{AGcrank}_{5n+4}(z)}{1+z^2+z^4+z^6+z^8}$$ is a Laurent polynomial in $z$ with nonnegative coefficients. (This is part (2) of Stanton&#x27;s Conjecture 1.2 in the paper, where &quot;positive&quot; is read as &quot;nonnegative&quot;.)</p>
+<h2>References and resources</h2>
+<p><a href="https://realopacblog.wordpress.com/2019/09/02/rankcrank/">D. Stanton, The rank and cranks, Open Problems in Algebraic Combinatorics (blog), 2 September 2019. https://realopacblog.wordpress.com/2019/09/02/rankcrank/</a></p>
+<p><a href="https://doi.org/10.1007/s40687-022-00333-3">K. Bringmann, K. Gomez, L. Rolen and Z. Tripp, Infinite families of crank functions, Stanton-type conjectures, and unimodality, Res. Math. Sci. 9 (2022), no. 3, article 37. arXiv:2108.12979.</a></p>
+<p><a href="https://arxiv.org/abs/2108.12979">Solution by Bringmann, Gomez, Rolen and Tripp</a> · Research in the Mathematical Sciences 9, article 37 (2022)</p>
+<p><a href="https://doi.org/10.1007/s40687-022-00333-3">Journal article (DOI)</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-003-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/opac-003-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-001.html">OPAC-001 · Ranks and cranks: the missing bijections</a><a href="../problems/opac-002.html">OPAC-002 · Stanton’s modified rank is positive</a><a href="../problems/opac-004.html">OPAC-004 · A modified crank for 5, 7 and 11</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

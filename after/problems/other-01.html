@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other-01 · How far apart can two Miura-ori folds be? · Origami &amp; flip graphs</title>
+<meta name="description" content="Solved · Origami &amp; flip graphs. Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The result is also verified in Lean 4 in this project,…">
+<link rel="canonical" href="https://simonrj.github.io/problems/other-01.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="Other-01 · How far apart can two Miura-ori folds be? · Origami &amp; flip graphs"><meta property="og:url" content="https://simonrj.github.io/problems/other-01.html">
+<meta property="og:description" content="Solved · Origami &amp; flip graphs. Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The result is also verified in Lean 4 in this project,…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-01 · How far apart can two Miura-ori folds be? · Origami & flip graphs", "url": "https://simonrj.github.io/problems/other-01.html", "description": "Solved · Origami & flip graphs. Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The result is also verified in Lean 4 in this project,…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/other-01.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Other-01 · How far apart can two Miura-ori folds be? · Origami &amp; flip graphs"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=c0a30cc07661" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>Other-01 · How far apart can two Miura-ori folds be?</h1><div class="paper-actions"><a href="../publications/other-01.html">Publication</a></div>
+<p>Solved · Lean 4 — <a href="../lean/#other-01">Complete</a> · Preprint</p>
+<p>Posed by · Chakshu Gupta (2026)</p>
+<p>Result by Simon Watts (2026)</p>
+<p>Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The result is also verified in Lean 4 in this project, in Gupta’s height-function model.</p>
+<p>Catalogue review · 2026-12-19</p>
+<h2 id="question">Question</h2>
+<p>The $m\times n$ Miura-ori $M_{m,n}$ has $mn$ parallelogram faces. Its locally flat-foldable mountain–valley assignments correspond to integer height functions $h$ on the $m\times n$ grid of faces, with $|h(u)-h(v)|=1$ for neighbouring faces $u,v$, taken up to adding a constant.</p>
+<p>A legal face flip switches every crease around one face. In heights it changes $h(v)$ by $\pm2$ at a strict local extremum $v$. The origami flip graph $\mathrm{OFG}(M_{m,n})$ joins two assignments that differ by one legal flip.</p>
+<p>For an integer 1-Lipschitz function $\phi$ on the grid, $\operatorname{disp}(\phi)=\min_{K\in\mathbb Z}\sum_v|\phi(v)-K|$. Gupta showed that the flip distance between $h$ and $h&#x27;$ is $\operatorname{disp}\big((h&#x27;-h)/2\big)$.</p>
+<p>For $m\ge n$ and $N=mn$, let $\nu(s)$ be the least size of the closed neighbourhood $N[A]$ of a coordinatewise order ideal $A$ of the grid with $|A|=s$, and let $D(m,n)=\min_{K\in\mathbb Z}\sum_{i=1}^m\sum_{j=1}^n|(i+j)-K|$.</p>
+<p>Conjecture (Gupta, slowest-chain conjecture). Let $m\ge n\ge2$ and $N=mn$. Every chain $1\le c_1&lt;c_2&lt;\cdots&lt;c_t\le N-1$ with $c_{j+1}\ge\nu(c_j)$ satisfies $\sum_{j=1}^t\min(c_j,N-c_j)\le D(m,n)$. By Gupta’s reduction this gives $\operatorname{diam}\mathrm{OFG}(M_{m,n})=D(m,n)$, matching his lower bound.</p>
+<p>Gupta’s version 2 itself was not opened for this site; the wording here follows Watts’s paper and Gupta’s version 3.</p>
+<h2>Result</h2>
+<p>Write $r=\min(m,n)$, $s=\max(m,n)$, and $\varepsilon=1$ if $m+n$ is odd, $\varepsilon=0$ if $m+n$ is even.</p>
+<p>Theorem (Watts 2026). The slowest-chain conjecture holds for every rectangle, and for all $m,n\ge2$, $$\operatorname{diam}\mathrm{OFG}(M_{m,n})=\frac{r}{12}\left(3s^2+r^2-4+3\varepsilon\right).$$</p>
+<p>Preprint, not peer reviewed. This site checked the formula against a full computer search of the flip graph on 13 small grids (up to 4 × 5) and checked the paper’s lemmas on many more.</p>
+<h2>References and resources</h2>
+<p><a href="https://arxiv.org/abs/2606.22614">C. Gupta, Height functions on the m × n Miura-ori flip graph: degree sequence and diameter, preprint (2026). arXiv:2606.22614.</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.22019186">S. Watts, The slowest-chain conjecture and the exact diameter of rectangular Miura-ori flip graphs, preprint, Zenodo (2026). doi:10.5281/zenodo.22019186.</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.22019186">The slowest-chain conjecture and the exact diameter of rectangular Miura-ori flip graphs</a> · Simon Watts · Zenodo preprint · 9 pages</p>
+<p><a href="https://arxiv.org/abs/2606.22614">Gupta’s paper that posed it (arXiv)</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/other-01-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/other-01-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

@@ -1,0 +1,64 @@
+/* Explained Papers. The first part is for every page of the section, the second for the papers themselves
+   (read/<id>.html, body[data-problem]). The papers keep their own look from reader.css. This file gives the
+   top bar and the list the colours they have on the problem pages, and fits the paper beside the list (list.css). */
+
+/* the list: a dot says what the explained paper covers */
+.p-answer{background:#128a5b}.p-proposed{background:#7c3aed}.p-progress{background:#d08700}.p-none{box-shadow:inset 0 0 0 1.5px #9aa5ad}
+
+/* a problem without an explained paper (read/index.html) */
+body[data-view=papers]:not([data-problem]) #main{overflow-wrap:anywhere;outline:0}
+.pp-lead{font-size:16px;line-height:1.6;color:var(--ink);max-width:70ch}
+.pp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pp-btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--accent);border:1px solid var(--accent);color:#fff!important;text-decoration:none;font:600 14px/1.35 var(--sans)}
+.pp-btn:hover{background:var(--accent-ink)}
+.pp-btn.alt{background:var(--panel);border-color:var(--line2);color:var(--accent-ink)!important}
+.pp-btn.alt:hover{background:var(--soft);border-color:var(--accent)}
+
+/* ---------- the papers ---------- */
+/* reader.css sets its own colours for the paper. The library's colours hold in the bar, the list and the frame. */
+body[data-problem] :is(#library-header,#nav,.paper-bar,.paper-choice,.paper-pager){--ink:#17283c;--ink2:#354657;--muted:#546675;--line:#dce1de;--line2:#c9d2cf;--paper:#fcfcf8;--panel:#fff;--soft:#f1f5f1;--accent:#086659;--accent-ink:#05483f;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+body[data-problem] #library-header{z-index:25}
+/* The place of the list and of the paper, their widths and the gaps are in list.css, for all the pages with the list. */
+body[data-problem] #main{outline:0}
+.paper-bar .mono{font-family:var(--mono)}
+
+/* above the paper: which problem this is, and the way to its records */
+.paper-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;max-width:1320px;margin:0 auto;padding:22px clamp(16px,4vw,48px) 0;font:13px/1.5 var(--sans)}
+.paper-bar .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;color:var(--muted)}
+.paper-bar .crumbs b{font-weight:600;color:var(--ink)}
+#index-toggle{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 11px;font:500 13px var(--sans);min-height:38px;cursor:pointer;color:var(--ink)}
+body[data-problem] #index-toggle{min-height:40px}
+.paper-links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.paper-links a{display:inline-flex;align-items:center;min-height:36px;font-weight:600;color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+/* a problem with more than one explained paper: the choice stands under the title and its lead */
+.paper-choice{margin:4px 0;font:14px/1.4 var(--sans)}
+.paper-choice p{font-weight:600;font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper-choice div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;max-width:900px}
+.paper-choice a{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none}
+.paper-choice a:hover{border-color:var(--accent)}
+.paper-choice a[aria-current]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
+.paper-choice a b{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);font-size:13px}
+.paper-choice a[aria-current] b{background:var(--accent);color:#fff}
+body[data-problem] .intro{padding-top:22px}
+.paper-pager{display:flex;justify-content:space-between;gap:16px;max-width:1320px;margin:0 auto;padding:20px clamp(16px,4vw,48px) 24px;border-top:1px solid var(--line);font:600 15px/1.4 var(--sans)}
+.paper-pager a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:48px;color:var(--ink);text-decoration:none}
+.paper-pager a:hover{color:var(--accent)}
+.paper-pager a span{font-size:12px;font-weight:400;color:var(--muted)}
+.paper-pager a:last-child{text-align:right}
+
+/* the paper beside the open list (frame.js sets list-beside from 961px, and the bottom panel up to 1279px) */
+.list-beside .intro h1{font-size:clamp(30px,3.3vw,46px)}
+@media(min-width:1280px){
+ .list-beside .reader{gap:clamp(18px,1.8vw,28px);grid-template-columns:minmax(0,1fr) clamp(320px,27vw,440px)}
+ .list-beside #paper{padding-inline:clamp(26px,2.8vw,56px)}
+}
+@media(min-width:961px) and (max-width:1279px){
+ .list-beside .panel{left:calc(var(--list-left) + var(--list-width))}
+}
+@media(max-width:600px){
+ .paper-bar{padding-top:14px}
+ body[data-problem] .intro{padding-top:18px}
+ .paper-links{width:100%}.paper-links a{min-height:40px}
+}
+@media print{.paper-bar,.paper-choice,.paper-pager{display:none!important}}
+.lede var{font:italic 1.12em/1 KaTeX_Math,serif}

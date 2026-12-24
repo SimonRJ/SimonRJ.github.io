@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-018 · Squashed root polytopes never double · Geometry &amp; algebra</title>
+<meta name="description" content="Solved · Geometry &amp; algebra. Hopkins and Postnikov proved the bound by checking the root system types (2018/19). Alex Chengyu Li’s September 2026 preprint gives a uniform proof and reports a Lean 4 formalisation; that preprint is…">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-018.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-018 · Squashed root polytopes never double · Geometry &amp; algebra"><meta property="og:url" content="https://simonrj.github.io/problems/opac-018.html">
+<meta property="og:description" content="Solved · Geometry &amp; algebra. Hopkins and Postnikov proved the bound by checking the root system types (2018/19). Alex Chengyu Li’s September 2026 preprint gives a uniform proof and reports a Lean 4 formalisation; that preprint is…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-018 · Squashed root polytopes never double · Geometry & algebra", "url": "https://simonrj.github.io/problems/opac-018.html", "description": "Solved · Geometry & algebra. Hopkins and Postnikov proved the bound by checking the root system types (2018/19). Alex Chengyu Li’s September 2026 preprint gives a uniform proof and reports a Lean 4 formalisation; that preprint is…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-018.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-018 · Squashed root polytopes never double · Geometry &amp; algebra"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=c0a30cc07661" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-018 · Squashed root polytopes never double</h1><div class="paper-actions"><a href="../publications/opac-018.html">Publication</a></div>
+<p>Solved · Lean 4 — <a href="../lean/#opac-018">External files</a> · Preprint</p>
+<p>Posed by · Hopkins and Postnikov (2018)</p>
+<p>Result by Li (2026)</p>
+<p>Hopkins and Postnikov proved the bound by checking the root system types (2018/19). Alex Chengyu Li’s September 2026 preprint gives a uniform proof and reports a Lean 4 formalisation; that preprint is unrefereed.</p>
+<p>Catalogue review · 2026-12-16</p>
+<h2 id="question">Question</h2>
+<p>$\Phi$ is a crystallographic root system in a Euclidean space $V$. A subspace $\{0\}\ne U\subseteq V$ is a $\Phi$-subspace if $\Phi\cap U$ spans $U$ (then $\Phi\cap U$ is a root system in $U$); $\pi_U$ denotes orthogonal projection onto $U$.</p>
+<p>$\operatorname{ConvHull}(\Phi)$ is the root polytope. For a $\Phi$-subspace $U$, $\kappa(\Phi,U)$ is the least $\kappa\ge1$ with $\pi_U(\operatorname{ConvHull}(\Phi))\subseteq\kappa\cdot\operatorname{ConvHull}(\Phi\cap U)$, and $\kappa(\Phi)=\max_U\kappa(\Phi,U)$.</p>
+<p>Hopkins–Postnikov (Lemma 2.10) proved $\kappa(\Phi,U)&lt;2$ for all $\Phi$ and $U$, by a case-by-case analysis using the classification of root systems.</p>
+<p>Problem. Give a uniform proof, not relying on the classification of root systems, that $\kappa(\Phi,U)&lt;2$ for every crystallographic root system $\Phi$ and every $\Phi$-subspace $U$.</p>
+<h2>Result</h2>
+<p>Theorem. Let $\Phi$ be a finite reduced crystallographic root system and $U$ a $\Phi$-subspace. Then $\pi_U(\operatorname{ConvHull}(\Phi))\subseteq\kappa\cdot\operatorname{ConvHull}(\Phi\cap U)$ for some $\kappa&lt;2$, that is, $\kappa(\Phi,U)&lt;2$, by an argument that does not use the classification of root systems. The key estimate is that for each root $\alpha\notin U$ the gauge of $\pi_U(\alpha)$ with respect to $\operatorname{ConvHull}(\Phi\cap U)$ is at most $2\|\pi_U(\alpha)\|^2/\|\alpha\|^2&lt;2$.</p>
+<p>Unrefereed preprint; the author reports a Lean 4 formalisation.</p>
+<h2>References and resources</h2>
+<p><a href="https://doi.org/10.5802/alco.79">S. Hopkins and A. Postnikov, A positive formula for the Ehrhart-like polynomials from root system chip-firing, Algebr. Comb. 2(6) (2019), 1159–1196. arXiv:1803.08472.</a></p>
+<p><a href="https://doi.org/10.2139/ssrn.7413938">A. C. Li, A classification-free proof of the root-polytope projection theorem, SSRN preprint (2026). doi:10.2139/ssrn.7413938.</a></p>
+<p><a href="https://doi.org/10.2139/ssrn.7413938">Solution by Li</a> · SSRN preprint · 2026</p>
+<p><a href="https://crabresearch.com/research/uniform-root-polytope-projections?lang=en">Li’s project page and formalisation notes</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.22313850">Li’s Lean formalisation on Zenodo</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-018-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/opac-018-solution.mp4">Solution video</a></p><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-008.html">OPAC-008 · Filtering the cohomology of the Grassmannian</a><a href="../problems/opac-019.html">OPAC-019 · What is the constant κ(Φ)?</a><a href="../problems/opac-031.html">OPAC-031 · Coinvariants in commuting and anticommuting variables</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>

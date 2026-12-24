@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Generated with research/tools/build_site.py -->
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPAC-031 · Coinvariants in commuting and anticommuting variables · Geometry &amp; algebra</title>
+<meta name="description" content="Partial · Geometry &amp; algebra. With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in…">
+<link rel="canonical" href="https://simonrj.github.io/problems/opac-031.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
+<meta property="og:title" content="OPAC-031 · Coinvariants in commuting and anticommuting variables · Geometry &amp; algebra"><meta property="og:url" content="https://simonrj.github.io/problems/opac-031.html">
+<meta property="og:description" content="Partial · Geometry &amp; algebra. With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-031 · Coinvariants in commuting and anticommuting variables · Geometry & algebra", "url": "https://simonrj.github.io/problems/opac-031.html", "description": "Partial · Geometry & algebra. With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
+<meta property="og:image" content="https://simonrj.github.io/assets/share/opac-031.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPAC-031 · Coinvariants in commuting and anticommuting variables · Geometry &amp; algebra"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcf8"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/workspace.css?v=a7332da524bd">
+<link rel="stylesheet" href="../assets/welcome.css?v=70e8c4ded460">
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<link rel="stylesheet" href="../assets/library.css?v=1d921f06dbba">
+<link rel="stylesheet" href="../assets/discovery.css?v=c46e39b019eb">
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<script src="../assets/discovery.js?v=087d0eb454a5" defer></script>
+<script src="../assets/library-nav.js?v=774185ca50a8" defer></script>
+<script src="../assets/lean/catalog.js?v=6b9f27aef177" defer></script>
+<script src="../assets/problems.js?v=8827b0de465c" defer></script>
+<script src="../assets/welcome.js?v=ccaaf1a95bc0" defer></script>
+<script src="../assets/workspace.js?v=c0a30cc07661" defer></script>
+</head>
+<body data-view="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="../problems/">Problems</a><a href="../lean/">Lean projects</a><a href="../read/">Explained Papers</a><a href="../simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<main id="main" tabindex="-1"><article class="static-record">
+<a href="../problems/">All problems</a>
+<h1>OPAC-031 · Coinvariants in commuting and anticommuting variables</h1>
+<p>Partial · Lean 4 — No project listed · Partial results</p>
+<p>Posed by · Mike Zabrocki (2020)</p>
+<p>With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in every degree. The full structure for general groups and more sets of variables remains open.</p>
+<p>Catalogue review · 2026-12-24</p>
+<h2 id="question">Question</h2>
+<p>For $n,k,\ell\ge1$ let $\mathbb C[X_{n\times k};\Theta_{n\times\ell}]$ be generated by commuting variables $x_{i,j}$ ($1\le i\le n$, $1\le j\le k$) and anticommuting variables $\theta_{i,j&#x27;}$ ($1\le j&#x27;\le\ell$): $x$&#x27;s commute with everything and $\theta_{a,b}\theta_{c,d}=-\theta_{c,d}\theta_{a,b}$.</p>
+<p>A finite group $W\subseteq\mathrm{GL}_n$ acts on the first index: $w(x_{i,b})=\sum_j a_{i,j}x_{j,b}$ and $w(\theta_{i,b&#x27;})=\sum_j a_{i,j}\theta_{j,b&#x27;}$ (for $W=\mathfrak S_n$, permutation of the first index).</p>
+<p>$I^+_W$ is the ideal generated by $W$-invariants with zero constant term, and $C^W_{k,\ell}:=\mathbb C[X_{n\times k};\Theta_{n\times\ell}]/I^+_W$ is the coinvariant ring; it is isomorphic as a $W$-module to the corresponding space of harmonics.</p>
+<p>Problem. Describe the structure of $C^W_{k,\ell}$ as completely as possible: its dimension, graded Hilbert series and graded character, ring structure, decomposition into $W$-irreducibles, a Gröbner basis of $I^+_W$, resolutions and geometric interpretations, with the main focus on $W=\mathfrak S_n$ as $k$ and $\ell$ vary. (Known or conjectured dimensions for $\mathfrak S_n$ include $n!$ for $(k,\ell)=(1,0)$, $(n+1)^{n-1}$ for $(2,0)$ and the ordered set partition numbers for $(1,1)$.)</p>
+<p>One set of each kind, $(k,\ell)=(1,1)$ and $W=\mathfrak S_n$. Rhoades and Wilson (2024) computed the bigraded Hilbert series. The total dimension is the number of ordered set partitions of $\{1,\ldots,n\}$.</p>
+<p>Murai, Rhoades and Wilson (arXiv preprint, 2025, revised August 2026) proved that $C^{\mathfrak S_n}_{1,1}$ is, without its grading, the sign-twisted permutation module on ordered set partitions. They also determined the bigraded $\mathfrak S_n$-module structure, which settles the Fields Conjectures.</p>
+<p>An October 2026 preprint (arXiv 2610.38875) gives the bigraded Frobenius series for the wreath products $\mathbb Z_r\wr\mathfrak S_n$, again with one set of each kind.</p>
+<p>Zabrocki’s conjecture for $(k,\ell)=(2,1)$ is still open in general. So are most cases with more sets of variables or other groups.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>One set of x’s with one set of θ’s: the number of pieces for any number of letters, sorted by degree. (Rhoades and Wilson, 2024)</li><li>In that case we also know how shuffles move the pieces around. (Murai, Rhoades and Wilson, 2025)</li></ul>
+<h3>Still open</h3><ul><li>Two sets of x’s with one set of θ’s. Zabrocki made a precise guess in 2019, still unproved.</li><li>The full picture for more sets, and for symmetry groups in general.</li></ul>
+<h2>References and resources</h2>
+<p><a href="https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/">M. Zabrocki, Coinvariants and harmonics, Open Problems in Algebraic Combinatorics (blog), 26 January 2020. https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/</a></p>
+<p><a href="https://arxiv.org/abs/2301.09763">Coinvariants in commuting and anticommuting variables</a> · The cited paper gives the Hilbert series for one set of each kind of variable. A 2025 preprint gives the module structure.</p>
+<p><a href="https://arxiv.org/abs/2505.24027">Module structure for one set of each kind (preprint)</a></p>
+<p><a href="https://arxiv.org/abs/2610.38875">Wreath products (preprint)</a></p>
+<h2 id="video">Films</h2>
+<p><a href="../problems/videos/opac-031-problem.mp4">Problem video</a></p>
+<p><a href="../problems/videos/opac-031-partial.mp4">Partial solution video</a></p>
+<details><summary>Read the captions</summary><p>0:00 · Two kinds of letters. Ordinary ones swap freely. The others change sign whenever they swap.</p><p>0:08 · Call an expression zero if shuffling the labels never changes it. With two of each letter, three pieces are left.</p><p>0:14 · Three is also the number of ways two runners can finish, if ties are allowed. Is that luck?</p><p>0:21 · No. Three runners can finish in 13 ways, and 13 pieces are left when there are three of each letter.</p><p>0:28 · Rhoades and Wilson proved this for any number of letters. They even count the pieces of each degree.</p><p>0:35 · Here is the count for three: pieces sorted by how many x’s and how many θ’s they use.</p><p>0:42 · Solved: one set of ordinary letters with one that changes sign. We know the pieces, and how shuffles move them.</p><p>0:51 · Still open: what happens with more sets of letters, and with other kinds of symmetry in general.</p></details><div class="paper-more"><strong>Related problems</strong><a href="../problems/opac-008.html">OPAC-008 · Filtering the cohomology of the Grassmannian</a><a href="../problems/opac-018.html">OPAC-018 · Squashed root polytopes never double</a><a href="../problems/opac-019.html">OPAC-019 · What is the constant κ(Φ)?</a></div><a href="../read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+</article></main>
+</div>
+</body></html>
