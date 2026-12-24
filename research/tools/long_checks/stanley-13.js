@@ -1,0 +1,31 @@
+// Stanley-13: the weights, found again as pieces of the spaces of derivatives. Every space is built by plain linear algebra, and renamings of the points act on it.
+module.exports = ({film, ok, J, S, sum}) => {
+const perms = a => a.length < 2 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r])), sign = p => (-1) ** sum(p.map((a, i) => p.slice(i + 1).filter(b => b < a).length));
+// Polynomials: Map from exponents "x1..xn y1..yn (z1..zn)" to numbers. cells: exponent lists, one for each column.
+const delta = cells => { const n = cells.length, d = cells[0].length, out = new Map(); for (const p of perms([...Array(n).keys()])) { const e = Array(n * d).fill(0); p.forEach((c, i) => cells[c].forEach((v, k) => { e[k * n + i] = v; })); out.set(e.join(), (out.get(e.join()) || 0) + sign(p)); } return out; };
+const diff = (f, i) => { const o = new Map(); for (const [k, c] of f) { const e = k.split(',').map(Number); if (e[i]) { const v = e[i]; e[i]--; o.set(e.join(), (o.get(e.join()) || 0) + c * v); } } return o; };
+const reduce = (f, B) => { f = new Map(f); for (const [k, b] of B) { const c = f.get(k); if (c) for (const [m, v] of b) { const w = (f.get(m) || 0) - c * v; Math.abs(w) < 1e-9 ? f.delete(m) : f.set(m, w); } } return f; };
+const space = cells => { const vars = cells.length * cells[0].length, B = [], list = []; const put = f => { const r = reduce(f, B); if (!r.size) return; const [k, c] = r.entries().next().value; for (const [m, v] of r) r.set(m, v / c); for (const x of B) { const q = x[1].get(k); if (q) for (const [m, v] of r) { const w = (x[1].get(m) || 0) - q * v; Math.abs(w) < 1e-9 ? x[1].delete(m) : x[1].set(m, w); } } B.push([k, r]); list.push(f); for (let i = 0; i < vars; i++) put(diff(f, i)); }; put(delta(cells)); return B; };
+const cellsOf = mu => mu.flatMap((r, i) => Array.from({length: r}, (_, j) => [i, j])), move = (f, p, n) => { const o = new Map(); for (const [k, c] of f) { const e = k.split(',').map(Number), u = e.map((_, i) => 0); e.forEach((v, i) => { u[Math.floor(i / n) * n + p[i % n]] = v; }); o.set(u.join(), c); } return o; };
+const cyc = p => { const seen = new Set(), c = []; p.forEach((_, i) => { let l = 0, j = i; while (!seen.has(j)) { seen.add(j); j = p[j]; l++; } if (l) c.push(l); }); return c.sort((a, b) => b - a).join(''); };
+const CHAR = {3: {classes: {111: 1, 21: 3, 3: 2}, 3: {111: 1, 21: 1, 3: 1}, 21: {111: 2, 21: 0, 3: -1}, 111: {111: 1, 21: -1, 3: 1}}, 4: {classes: {1111: 1, 211: 6, 22: 3, 31: 8, 4: 6}, 4: {1111: 1, 211: 1, 22: 1, 31: 1, 4: 1}, 31: {1111: 3, 211: 1, 22: -1, 31: 0, 4: -1}, 22: {1111: 2, 211: 0, 22: 2, 31: -1, 4: 0}, 211: {1111: 3, 211: -1, 22: -1, 31: 0, 4: 1}, 1111: {1111: 1, 211: -1, 22: 1, 31: 1, 4: -1}}};
+const weights = mu => { const n = sum(mu), B = space(cellsOf(mu)), T = CHAR[n], fact = Object.values(T.classes).reduce((a, b) => a + b); const deg = k => { const e = k.split(',').map(Number); return [sum(e.slice(n)), sum(e.slice(0, n))]; }; const D = [...new Set(B.map(b => S(deg(b[0]))))], reps = {}; perms([...Array(n).keys()]).forEach(p => { reps[cyc(p)] ??= p; }); const out = {};
+  for (const d of D) { const part = B.filter(b => S(deg(b[0])) === d); const tr = {}; for (const c in reps) tr[c] = sum(part.map(([k, b]) => move(b, reps[c], n).get(k) || 0)); for (const l of Object.keys(T).filter(x => x !== 'classes')) { const m = sum(Object.keys(T.classes).map(c => T.classes[c] * tr[c] * T[l][c])) / fact; ok.ok(Math.abs(m - Math.round(m)) < 1e-6 && m > -1e-6); for (let i = 0; i < Math.round(m); i++) (out[l] ??= []).push(JSON.parse(d)); } } return {out, size: B.length}; };
+const same = (a, b) => ok.deepEqual(J(a).map(S).sort(), J(b).map(S).sort());
+{
+  const L = film('stanley-13-problem'); for (const mu of [[3], [2, 1], [1, 1, 1]]) { const w = weights(mu); ok.equal(w.size, 6); [[3], [2, 1], [1, 1, 1]].forEach((l, i) => same(L.TABLE[mu.join('')][i], w.out[l.join('')])); }
+  const q = weights([2, 2]); ok.equal(q.size, 24); for (const [l, w] of J(L.SQUARE)) same(w, q.out[l.join('')]); ok.deepEqual(J(L.PLAIN), [1, 3, 2, 3, 1]); J(L.SQUARE).forEach(([l, w], i) => { ok.equal(w.length, L.PLAIN[i]); ok.equal(L.value(w, 1, 1), L.PLAIN[i]); });
+  // The corner: eight fillings, and their products do not care about names.
+  const F = J(L.CORNER); ok.equal(F.length, 8); const by = {}; F.forEach(([a, b, c]) => { ok.ok(a <= b && a < c); const m = [1, 2, 3].map(v => [a, b, c].filter(x => x === v).length); by[m] = (by[m] || 0) + 1; }); for (const k in by) for (const p of perms([0, 1, 2])) ok.equal(by[p.map(i => k.split(',')[i])], by[k]);
+  // The cube of x1 + x2 + x3 as 1, 2, 1 copies of the three blocks, at a few points.
+  const schur = (l, x) => sum(J(L.fillings(l, 3)).map(T => T.reduce((p, v) => p * x[v - 1], 1))); for (const x of [[1, 2, 3], [2, 5, -1], [.5, 3, 7]]) ok.ok(Math.abs(schur([3], x) + 2 * schur([2, 1], x) + schur([1, 1, 1], x) - sum(x) ** 3) < 1e-9);
+  // The fraction: for q = t it must give the Schur polynomial (2 copies), for t = 1 nothing, for q = 0 the Hall-Littlewood value.
+  for (const t of [.3, .7]) { ok.ok(Math.abs(L.FRACTION(t, t) - 2) < 1e-9); ok.ok(Math.abs(L.FRACTION(0, t) - (2 - t - t * t)) < 1e-9); } ok.equal(L.FRACTION(.4, 1), 0);
+}
+{
+  const L = film('stanley-13-solution'), w = weights([2, 1]); ok.equal(sum(J(L.PIECES).map(p => p[3])), 6); for (const l of ['3', '21', '111']) same(L.PIECES.filter(p => p[2] === l).map(p => [p[0], p[1]]), w.out[l]); ok.deepEqual(J(L.PIECES).map(p => p[3]), [1, 2, 2, 1]);
+  const D = delta(cellsOf([2, 1])), at = (f, P) => sum([...f].map(([k, c]) => c * k.split(',').map(Number).reduce((p, e, i) => p * P[i % 3][Math.floor(i / 3)] ** e, 1))); const T = J(L.BASE); ok.ok(Math.abs(Math.abs(at(D, T)) - Math.abs(L.area2(T))) < 1e-9);
+  const h = 1e-4, slope = (L.area2([[T[0][0] + h, T[0][1]], T[1], T[2]]) - L.area2(T)) / h; ok.ok(Math.abs(slope - (T[1][1] - T[2][1])) < 1e-6);
+  ok.deepEqual(J(L.FACT), [[2, 2], [3, 6], [4, 24], [5, 120]]); for (const m of [[4], [3, 1], [2, 1, 1], [1, 1, 1, 1]]) ok.equal(space(cellsOf(m)).length, 24); ok.equal(space([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]]).length, L.SPACE.found); ok.equal(L.SPACE.found, 20); ok.equal(L.polygraph(3, 2), 9);
+}
+};
