@@ -88,7 +88,7 @@ return {name: 'Do Watts’ block rows reach 63.2% minus signs? The problem', pos
   /* 13 */ [22, 'Why it is hard', (g, s) => {
     TERMS.forEach(([r, t], i) => g.fade(go(s, 1.6 + i * 1, 2.1 + i * 1), () => { const y = 96 + i * 58; g.text(40, y, 'r = ' + r, 20, C.blue, 'left'); const w = [14, 60, 128, 190][i]; g.box(112, y - 16, w, 32, C.mint, C.teal, 5, 2); span(Math.floor(w / 9)).forEach(q => q % 2 && g.box(112 + q * 9, y - 16, 9, 32, C.blush, null, 0)); g.box(112, y - 16, w, 32, null, C.teal, 5, 2); g.text(112 + w + 12, y, thin(t) + ' terms', 19, C.ink, 'left'); })); g.fade(go(s, 5, 5.5), () => g.text(200, 318, 'shape 2+2+⋯+2+1, column 1+1+⋯+1', 17, C.soft, 'center', 500));
     g.say(on(s, .3), 320, 36, 'The products explode.', {w: 610, size: 20.5, tone: 'bare'});
-    g.stack(s, [[1.6, 'Multiplying out gives more and more terms. Plus and minus signs are mixed.', {tone: 'red'}], [7, 'You must find the one constant term in this crowd, and show that it is positive.', {tone: 'blue'}], [12.5, 'And that for almost **all** columns.', {tone: 'gold'}]], {x: 512, top: 66, w: 244, gap: 10});
+    g.stack(s, [[1.6, 'Multiplying out gives more and more terms. Plus and minus signs are mixed.', {tone: 'red', until: 12}], [7, 'You must find the one constant term in this crowd, and show that it is positive.', {tone: 'blue'}], [12.5, 'And that for almost **all** columns.', {tone: 'gold'}]], {x: 512, top: 66, w: 244, gap: 10});
     g.say(on(s, 16.6), 320, 394, 'So a proof has to estimate the sum without ever writing it down.', {w: 580, tone: 'green'});
   }],
   /* 14 */ [20, 'Why it is hard', (g, s) => {
