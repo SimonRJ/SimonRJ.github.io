@@ -1,469 +1,459 @@
-// The Lean page (lean/index.html): pick a project, pick a file, watch it
-// being built, and learn how to check it yourself.
+// The Lean page (lean/index.html). It uses the list of the problem pages: every problem is on the
+// left, and choosing one shows its Lean proof beside the list. workspace.js draws the list and asks
+// window.libraryView, defined at the end of this file, where each row leads and what to show.
+// Addresses: /lean/#opac-001 opens a problem, /lean/#opac-001/DirectMain.lean:L48 a line of its proof.
+// Data: problems.js, catalog.js (projects), summaries.js (what was proved), guide.js (notes on steps).
 (function () {
   'use strict';
-  const linkOnly = p => ["opac-012","other-05","other-09","other-12","stanley-11"].includes(p.slug);
-  var CAT = window.LEAN_CATALOG || [];
-  var GL = window.LEAN_GLOSSARY || {};
-  var TOURS = window.LEAN_TOURS || {};
-  var LV = window.LeanViewer, el = LV.el, esc = LV.esc;
-  var bySlug = {};
-  CAT.forEach(function (p) { bySlug[p.slug] = p; });
-  CAT.filter(p=>p.status==='external' && p.headline).forEach(p=>{
-    const tour=TOURS[p.slug] ||= {};
-    tour.lead ||= esc(p.lead || '');
-    if(p.slug==='other-05') tour.notes={
-      classification:{title:'Which posets clear the threshold?',text:'The equivalence separates the tight ordinal sums from the remaining posets. For every remaining poset, some incomparable pair appears in each order more than 3337 times per 10,000 extensions.'},
-      gap:{title:'Use the forward implication',text:'The assumption nott excludes the tight family. The .mp projection takes the forward direction of classification and returns a pair together with both strict inequalities.'},
-      width_three_or_more:{title:'Three incomparable elements',text:'The width hypothesis rules out the tight family. The theorem uses the same checked certificate to obtain a strict improvement over one third.'},
-      LogConcavity:{title:'The remaining mathematical assumption',text:'The counts of extensions with three consecutive positive rank differences must satisfy the log-concavity inequality. The final proof accepts this statement as the parameter ks.'},
-      checked:{title:'Verify the certificate',text:'The combined check requires both valid entries and complete coverage of the required keys. native_decide runs compiled code, which extends the trust assumptions beyond the Lean kernel.'}
-    };
-    if(p.slug==='stanley-11') tour.notes={
-      admissible_count:{title:'From a count to a coefficient',text:'The rule counts passing words. The equality places that natural number in the integers and identifies it with the coefficient defined independently by divided differences.'},
-      admissible_product:{title:'Working in one rank',text:'The hypotheses bound the support of each input. Once the common rank is large enough, the counting formula expands the product in that ring.'},
-      incidence_rank:{title:'Why a binary matrix works',text:'Each row or column represents a placement choice. The proof uses the rank over the two-element field as an integer, retaining the whole coefficient, including even values.'}
-    };
-    const m=p.mains[0];
-    if(m){
-      tour.start=m.name;
-      tour.notes ||= {};
-      tour.notes[m.name] ||={title:m.name,text:tour.lead};
-    }
-  });
-  var main = document.getElementById('lp-main');
-  var STATUS = {
-    full: ['Complete', 'The register records a complete formalisation of the result described here.'],
-    conditional: ['Conditional', 'The formal proof depends on mathematical inputs stated as hypotheses.'],
-    progress: ['In progress', 'The archived argument leaves proof obligations open.'],
-    external: ['External', 'The viewer reads selected files from the pinned external revision. The library has not verified this build.']
-  };
-  // Scope is specific to the revision displayed. Recorded status is separate from CI.
-  var SCOPE = {
-    'opac-001': 'Theorem 1.1 of the preprint. OPAC5 and OPAC7 cover every size. The files shown are the signed construction. The boundary rule, the strip rule and the optimality results have separate projects in the repository.',
-    'opac-005': 'The proof follows Xiong’s §§2–4. The sharper nine-factor results in §§5–6 lie outside its scope.',
-    'opac-006': 'Klivans–Liscio, Theorem 3.13. The formal statement also specifies each chip’s final position.',
-    'opac-007': 'Klivans–Liscio, Theorem 3.2 with r = 2. The formal statement specifies each chip’s final position.',
-    'opac-009': 'The two-row cone includes repeated parts. The proof establishes both directions of White’s nesting criterion.',
-    'opac-021': 'Lu’s Corollary 7.1 concerns the partitions for permutations. The additional requirement of a direct proof is assessed by reading the argument.',
-    'opac-022': 'Lu’s Theorem 2.1 uses a poset with extra data. Its application to permutations yields Corollary 7.1.',
-    'opac-034': 'Ervin–Jackson, Theorem 3.3. The same project supplies Corollary 3.4 for nonempty Banff quivers.',
-    'opac-035': 'Ervin–Jackson, Corollary 3.4. Nonemptiness is an explicit restriction.',
-    'opac-038': 'Theorem A uses a fixed length constant of 4/5. The extension to the full parameter range in Proposition 2 remains conditional. The earlier disproof only needs arbitrarily large degrees.',
-    'stanley-05': 'Doolittle and Goeckner’s example rules out even a partition without the restriction on lower endpoints.',
-    'stanley-06': 'The witness is the complex C₃ in Duval, Goeckner, Klivans and Martin, Theorem 3.5.',
-    'stanley-20': 'This checks one of Stembridge’s ten-element examples. Brändén found the first counterexamples.',
-    'stanley-22': 'Two examples disprove the universal claim. The proof defines Schur positivity via the bialternant formula and reduces a necessary condition to four variables.',
-    'stanley-24': 'The formalisation includes the stronger multivariate real-stability result of Brändén, Haglund, Visontai and Wagner.',
-    'other-01': 'The proof starts with the height-function graph. The correspondence with physical crease patterns is outside the formalisation.',
-    'other-02': 'Both <code>GuptaInputs</code> and <code>TransferTables</code> are hypotheses of <code>degree_eight_remainder_bound</code>. The paper supplies the supporting arguments separately.'
-  };
-  var viewer, current, files;
-  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function statusBadge(st) { return el('span', { class: 'lp-status ' + st, text: STATUS[st][0] }); }
-  function ghLink(href, text, cls) { return el('a', { href: href, target: '_blank', rel: 'noopener', class: cls || null, text: text }); }
-  function normalise(q) { return q.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  const LV = window.LeanViewer, el = LV.el, esc = LV.esc;
+  const PROBLEMS = window.PROBLEMS || [], SUMMARY = window.LEAN_SUMMARIES || {}, TOURS = window.LEAN_TOURS || {};
+  const bySlug = {}, project = {};
+  PROBLEMS.forEach(p => { bySlug[p.id.toLowerCase()] = p; });
+  (window.LEAN_CATALOG || []).forEach(p => { project[p.slug] = p; });
+  const withLean = PROBLEMS.filter(p => SUMMARY[p.id.toLowerCase()]);
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const STANDARD = '<code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>';
+  // The library links to these projects and keeps no copy of their source.
+  const linkOnly = q => ['opac-012', 'other-05', 'other-09', 'other-12', 'stanley-11'].includes(q.slug);
+  const isOwn = q => q.status !== 'external';
 
-  function grid() {
-    var status = 'all';
-    var buttons = el('div', { class: 'lp-tabs', role: 'group', 'aria-label': 'Formalisation status' });
-    var query = el('input', { type: 'search', placeholder: 'Search projects or theorems', 'aria-label': 'Search projects or theorems', autocomplete: 'off' });
-    var result = el('p', { class: 'lp-count', role: 'status' });
-    var g = el('div', { class: 'lp-grid' });
-    var reset = el('button', { type: 'button', class: 'lp-clear', text: 'Clear filters', onclick: function () { query.value = ''; select('all'); query.focus(); } });
-    var items = CAT.map(function (p) {
-      var t = TOURS[p.slug] || {};
-      var tile = el('a', { class: 'lp-tile', href: '#' + p.slug }, [
-        el('span', { class: 'lp-tile-line' }, [el('span', { class: 'mono id', text: p.id }), statusBadge(p.status)]),
-        el('b', { text: p.title }),
-        el('span', { class: 'lp-tile-lead', html: t.lead || '' }),
-        el('span', { class: 'lp-tile-foot' }, [el('small', { text: p.status === 'external' ? p.repo : LV.plural(p.fileCount, 'Lean file') + ' · Lean ' + p.toolchain.replace(/.*:v?/, '') }), el('span', { 'aria-hidden': 'true', text: '→' })])
-      ]);
-      g.appendChild(tile);
-      return { node: tile, slug: p.slug, status: p.status, index: normalise([p.id, p.title, t.lead, SCOPE[p.slug], (p.mains || []).map(function (m) { return m.name; }).join(' ')].join(' ')) };
-    });
-    function draw() {
-      var n = 0, words = normalise(query.value).split(' '), id = window.libraryProblemId(query.value);
-      items.forEach(function (i) {
-        var matches = id ? id === i.slug : words.every(function (w) { return i.index.includes(w); });
-        i.node.hidden = !(status === 'all' || status === i.status) || !matches;
-        if (!i.node.hidden) n++;
-      });
-      result.textContent = n ? LV.plural(n, 'project') : 'No projects match these filters.';
-      reset.hidden = !query.value && status === 'all';
-    }
-    function select(key) {
-      status = key;
-      Array.from(buttons.children).forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === status)); });
-      draw();
-    }
-    ['all'].concat(Object.keys(STATUS)).forEach(function (key) {
-      var n = items.filter(function (i) { return key === 'all' || key === i.status; }).length;
-      buttons.appendChild(el('button', { type: 'button', value: key, onclick: function () { select(key); } }, [
-        key === 'all' ? 'All' : STATUS[key][0], el('span', { text: String(n) })
-      ]));
-    });
-    query.addEventListener('input', draw);
-    select('all');
-    return el('section', { class: 'lp-directory', id: 'projects', 'aria-label': 'Lean projects' }, [
-      el('div', { class: 'lp-tools' }, [buttons, query]),
-      el('div', { class: 'lp-result' }, [result, reset]), g
-    ]);
+  // Full, conditional, external or none. Each one describes the scope recorded for that project.
+  function stateOf(p) {
+    const s = SUMMARY[p.id.toLowerCase()];
+    return !s ? 'none' : s.hypothesis ? 'conditional' : p.leanStatus;
+  }
+  const LEGEND = { full: 'Complete', conditional: 'Rests on an assumption', external: 'Someone else’s project', none: 'No Lean proof yet' };
+  function stateLabel(p) {
+    const state = stateOf(p);
+    if (state === 'none') return 'None yet';
+    if (state === 'full') return 'Complete';
+    if (state === 'conditional') return p.leanStatus === 'external' ? 'External, conditional' : 'Conditional';
+    return ['open', 'partial'].includes(p.status) ? 'External, covers a part' : 'External project';
   }
 
-  // The highlighted declaration is the one associated with the problem as stated.
-  function keyDeclarations(p) {
-    var t = TOURS[p.slug] || {}, list = (p.mains || []).filter(function (m) { return m.file && m.line; });
-    var key = p.slug === 'opac-038' ? ['every_degree_limits','eventual_trace_limits','eventual_raw_and_miller','disproof'] : [t.start];
-    var selected = key.map(function (name) {
-      return list.find(function (m) { return m.name.split('.').pop() === name; }) ||
-        (name && name === t.start ? { name: name, file: p.headline } : null);
-    }).filter(Boolean);
-    return selected.concat(list.filter(function (m) { return !key.includes(m.name.split('.').pop()); }));
+  // ---------- small helpers ----------
+  function out(href, text, cls) { return el('a', { href, target: '_blank', rel: 'noopener', class: cls || null, text }); }
+  // Text with <code> marks and $maths$. Everything else is plain text, so a < in a formula stays a <.
+  function rich(tag, text, attrs) {
+    return el(tag, attrs, text.split(/(<code>.*?<\/code>)/).map(part =>
+      part.startsWith('<code>') ? el('code', { text: part.slice(6, -7) }) : part));
   }
-  function card(p) {
-    var t = TOURS[p.slug] || {};
-    var note = (p.slug==='opac-018' && p.commit==='fdda2ac67da20bd4fd7d8e775cdd1d85185179002b316371316e8eb7d780cf38' ? 'Li’s release passed a local Lean build, axiom audit and kernel replay on 21 December 2026. See the verification record below.' : STATUS[p.status][1]) + (SCOPE[p.slug] ? ' ' + SCOPE[p.slug] : '') + (p.dependsOn ? ' The shared proof is in <a href="#' + esc(p.dependsOn.toLowerCase()) + '">' + esc(p.dependsOn) + '</a>.' : '') + flagNote(p);
-    var left = el('div', null, [
-      el('div', { class: 'lp-meta' }, [el('span', { class: 'mono', text: p.id }), statusBadge(p.status)]),
-      el('h1', { text: p.title }),
-      el('p', { class: 'lead', html: t.lead || '' }),
-      el('p', { class: 'lp-statusnote', html: note })
-    ]);
-    if (linkOnly(p)) {
-      left.querySelector('.lp-statusnote').textContent = 'External project. Read the source and its terms at the original host.';
-      left.appendChild(ghLink(p.browse,'Open original Lean source ↗','lp-btn'));
-      return left;
+  function typeset(node) {
+    if (window.renderMathInElement) {
+      try {
+        window.renderMathInElement(node, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+      } catch (e) { /* leave the TeX source visible */ }
     }
-    var entries = keyDeclarations(p);
-    if (entries.length) {
-      var m = el('div', { class: 'lp-mains' }, [el('span', { text: 'Declarations' })]);
-      entries.slice(0, 4).forEach(function (x, i) {
-        var name = x.name.split('.').pop();
-        var text = p.slug === 'opac-038' && name === 'every_degree_limits' ? 'Theorem A · ' + name : name;
-        m.appendChild(el('button', { type: 'button', class: 'lp-chip' + (i ? '' : ' primary'), title: x.name + ' · ' + x.file + (x.line ? ', line ' + x.line : ''), text: text, onclick: function () {
-          openFile(x.file, x.line ? x.line - 1 : name, true);
-        } }));
-      });
-      if (entries.length > 4) {
-        var more = el('select', { 'aria-label': 'Jump to any listed declaration', class: 'lp-more', onchange: function () {
-          if (more.value === '') return;
-          var x = entries[Number(more.value)];
-          openFile(x.file, x.line ? x.line - 1 : x.name.split('.').pop(), true);
-          more.value = '';
-        } }, [el('option', { value: '', text: 'All listed (' + entries.length + ')' })].concat(entries.map(function (x, i) {
-          return el('option', { value: String(i), text: x.name });
-        })));
-        m.appendChild(more);
+    return node;
+  }
+  // The parts of a long formula go side by side, or below each other on a narrow screen.
+  function formulaParts(tex) {
+    const parts = tex.split(/(?<=,)\\q?quad\s*|\\qquad(?=\\text)/), count = (x, sign) => x.split(sign).length;
+    const whole = x => [['{', '}'], ['\\begin', '\\end'], ['\\left', '\\right']].every(([a, b]) => count(x, a) === count(x, b));
+    return parts.every(whole) ? parts : [tex];
+  }
+  function displays(text) {
+    return text.split(/(\$\$[^]*?\$\$)/).map(part => part.startsWith('$$')
+      ? el('span', { class: 'ln-row' }, formulaParts(part.slice(2, -2)).map(x => el('span', { text: '$$' + x + '$$' }))) : part);
+  }
+  // The definitions and the statement. A displayed formula that is still too wide gets smaller.
+  function maths(defs, statement) {
+    const node = typeset(el('div', { class: 'formal' }, [
+      el('div', { class: 'defs' }, (defs || []).map(d => el('p', null, displays(d)))), el('div', { class: 'stmt' }, displays(statement))
+    ]));
+    const fit = () => node.querySelectorAll('.katex-display').forEach(f => {
+      f.style.fontSize = '';
+      if (f.scrollWidth > f.clientWidth) f.style.fontSize = Math.max(.6, .97 * f.clientWidth / f.scrollWidth) + 'em';
+    });
+    let width = 0;
+    new ResizeObserver(() => { if (node.clientWidth !== width) { width = node.clientWidth; fit(); document.fonts.ready.then(fit); } }).observe(node);
+    return node;
+  }
+  function box(id, title, body, side) {
+    return el('section', { class: 'problem-box ln-box', id, 'aria-label': title }, [
+      el('div', { class: 'pb-head' }, [el('h2', { text: title }), side]), el('div', { class: 'pb-body' }, body)
+    ]);
+  }
+  function para(html) { return el('p', { html }); }
+  function pre(text) {
+    const p = el('pre', { text });
+    const b = el('button', { type: 'button', class: 'ln-copy', text: 'Copy', onclick() {
+      function manual() {
+        const range = document.createRange(); range.selectNodeContents(p);
+        getSelection().removeAllRanges(); getSelection().addRange(range);
+        b.textContent = 'Selected · copy manually';
       }
-      left.appendChild(m);
-    }
-    var side = el('div', { class: 'lp-side' }, [
-      el('a', { href: '../problems/' + p.slug + '.html', text: 'Problem and references' }),
-      ghLink(p.browse, 'Source · ' + (p.release || p.commit.slice(0, 7)) + ' ↗'),
-      el('a', { href: '#verification-evidence', text: 'Verification record ↓' }),
-      el('a', { href: '#check', text: 'Reproduce the checks ↓' })
-    ]);
-    var facts = el('div', { class: 'facts' }, [
-      el('span', { text: LV.plural(p.fileCount, 'Lean file') }),
-      el('span', { text: p.lineCount.toLocaleString('en-AU') + ' lines' }),
-      el('span', { text: p.scan.theorems.toLocaleString('en-AU') + ' theorem and lemma declarations in source' }),
-      p.toolchain ? el('span', { text: 'Lean ' + p.toolchain.replace(/.*:v?/, '') }) : null,
-      p.mathlib ? el('span', { text: 'Mathlib ' + p.mathlib }) : null
-    ]);
-    if (p.slug === 'opac-038') facts.appendChild(el('span', { text: 'The release lists 726 proof modules. Three additional files handle checks, scans and replay.' }));
-    return el('section', { class: 'lp-card' }, [left, side, facts]);
+      if (!navigator.clipboard) return manual();
+      navigator.clipboard.writeText(text).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); }, manual);
+    } });
+    return el('div', { class: 'ln-pre' }, [p, b]);
   }
-  function flagNote(p) {
-    if (!p.flagged || !p.flagged.length) return '';
-    if (p.flagged.length>3) return ' Source scan of the displayed files: '+['sorry','admit','axiom','native_decide'].map(k=>k+' × '+p.scan[k]).join(', ')+'.';
-    return ' The source scan found ' + p.flagged.map(function (f) { return Object.keys(f).filter(function (k) { return k !== 'path'; }).map(function (k) { return f[k] + ' ' + esc(k); }).join(', ') + ' in <code>' + esc(f.path) + '</code>'; }).join(', ') + '.' +
-      '';
+  function leanCode(text) {
+    const state = { depth: 0, doc: false };
+    return el('pre', { class: 'ln-code', tabindex: '0', 'aria-label': 'Statement in Lean' }, text.split('\n').flatMap((line, i) => {
+      const parts = LV.tokenize(line, state).map(t => t.c ? el('span', { class: t.c.split(' ').map(c => 't-' + c).join(' '), text: t.t }) : t.t);
+      return i ? ['\n', ...parts] : parts;
+    }));
   }
 
-  function fileList(p, list) {
-    var box = el('nav', { class: 'lp-files', 'aria-label': 'Files in ' + p.id });
-    var toggle = el('button', { type: 'button', class: 'lp-files-toggle', 'aria-expanded': 'false', onclick: function () { var c = box.classList.toggle('closed'); toggle.setAttribute('aria-expanded', String(!c)); } }, [el('span', { text: 'Source & notes (' + list.length + ')' }), el('span', { 'aria-hidden': 'true', text: '▾' })]);
-    var filter = el('input', { type: 'search', placeholder: 'Filter files', 'aria-label': 'Filter files' });
-    var holder = el('div', { class: 'lp-filelist' });
-    box.appendChild(toggle);
-    box.appendChild(el('h3', { text: 'Source & notes (' + list.length + ')' }));
-    if (list.length > 12) box.appendChild(filter);
-    box.appendChild(holder);
-    box.classList.add('closed');
+  // ---------- 1. what was proved ----------
+  function provedBox(s) {
+    const lean = () => el('div', { class: 'formal' }, [
+      el('p', { class: 'ln-note', text: 'The same statement as Lean reads it. The proof follows it in the file.' }), leanCode(s.code)
+    ]);
+    const panel = el('div', { class: 'ln-panel' }, [maths(s.setup, s.maths)]);
+    let side = null;
+    if (s.code) {
+      const buttons = [['In maths', () => maths(s.setup, s.maths)], ['In Lean', lean]].map(([text, view], i) =>
+        el('button', { type: 'button', text, 'aria-pressed': String(!i), onclick(e) {
+          buttons.forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+          panel.replaceChildren(view());
+        } }));
+      side = el('div', { class: 'seg', role: 'group', 'aria-label': 'How to show the statement' }, buttons);
+    }
+    const from = el('p', { class: 'src' }, [
+      s.label + ' · ', el('code', { text: s.theorem }),
+      s.line ? el('button', { type: 'button', class: 'ln-link', text: 'See it in the proof ↓', onclick() { openFile(s.file, s.line - 1, true); } }) : null
+    ]);
+    return box('proved', 'What was proved', [panel, from], side);
+  }
+
+  // ---------- 2. what is complete and what is assumed ----------
+  const FLAGS = ['sorry', 'admit', 'axiom', 'native_decide'];
+  function flagNote(q) {
+    if (!q.flagged || !q.flagged.length) return null;
+    const count = from => FLAGS.filter(k => from[k]).map(k => '<code>' + k + '</code> × ' + from[k]).join(', ');
+    return 'A search of the project’s files finds ' + (q.flagged.length > 3 ? count(q.scan) :
+      q.flagged.map(f => count(f) + ' in <code>' + f.path + '</code>').join(', ')) + '.';
+  }
+  function scopeBox(p, s, q) {
+    const state = stateOf(p), checked = window.leanChecked(q);
+    const summary = state === 'full' ? 'This library’s record is a complete Lean proof of the result above.'
+      : isOwn(q) ? 'Lean has checked every step from the assumption to the result. The assumption itself is not proved here.'
+        : checked ? 'This is someone else’s project. This library built it and checked its axioms on ' + checked + '.'
+          : 'This is someone else’s project. This library has not checked its build or its axioms.';
+    const group = (kind, title, items) => items && items.length ? el('div', { class: 'ln-group is-' + kind }, [
+      el('h3', { text: title }), el('ul', null, items.map(x => rich('li', x)))
+    ]) : null;
+    const assumed = s.assumed || (state === 'full'
+      ? ['No mathematical input. Lean’s axiom report lists nothing beyond its three standard axioms, ' + STANDARD + '.']
+      : checked ? ['No mathematical input. For the main theorem, Lean’s axiom report lists only its three standard axioms, ' + STANDARD + '.'] : null);
+    const note = flagNote(q);
+    return box('scope', 'Complete and assumed', [
+      el('p', { class: 'ln-lead', text: summary }),
+      typeset(el('div', { class: 'ln-groups' }, [
+        group('proved', 'Proved in Lean', s.proved),
+        group(s.assumed ? 'assumed' : 'clear', s.hypothesis || !s.assumed ? 'Assumed' : 'Also relies on', assumed),
+        group('outside', 'Not covered', s.outside)
+      ])),
+      s.project ? el('p', { class: 'ln-note' }, ['This theorem is part of the ', el('a', { href: '#' + s.project, text: s.project.toUpperCase() }), ' project, so the files and the build record below are the same.']) : null,
+      q.dependsOn ? el('p', { class: 'ln-note' }, ['The shared proof is in ', el('a', { href: '#' + q.dependsOn.toLowerCase(), text: q.dependsOn }), '.']) : null,
+      note ? rich('p', note, { class: 'ln-note' }) : null
+    ]);
+  }
+
+  // ---------- 3. the files and the proof ----------
+  let viewer = null, current = null, files = null, picker = null;
+  function markCurrent() {
+    if (!picker || !viewer) return;
+    picker.label.textContent = viewer.path || 'Choose a file';
+    picker.list.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', String(b.dataset.path === viewer.path)));
+  }
+  function filePicker() {
+    const label = el('span', { class: 'ln-file-name', text: 'Loading the files…' });
+    const count = el('small');
+    const toggle = el('button', { type: 'button', class: 'ln-file-toggle', 'aria-expanded': 'false', 'aria-controls': 'ln-files', disabled: true, onclick() { reveal(panel.hidden); } },
+      [el('span', { class: 'ln-file-text' }, [el('small', { text: 'File' }), label]), count, el('span', { class: 'chev', 'aria-hidden': 'true' })]);
+    const filter = el('input', { type: 'search', placeholder: 'Find a file', 'aria-label': 'Find a file', autocomplete: 'off' });
+    const list = el('div', { class: 'ln-file-list' });
+    const panel = el('div', { class: 'ln-files', id: 'ln-files', hidden: true }, [filter, list]);
+    function reveal(open) {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      const now = open && list.querySelector('[aria-current=true]');
+      if (now) list.scrollTop = Math.max(0, now.offsetTop - list.clientHeight / 2);
+    }
     function draw() {
-      holder.textContent = '';
-      var q = filter.value.toLowerCase();
-      var lastDir = null, shown = 0;
-      list.forEach(function (f) {
-        if (q && f.path.toLowerCase().indexOf(q) < 0) return;
-        shown++;
-        var dir = f.path.indexOf('/') >= 0 ? f.path.slice(0, f.path.lastIndexOf('/') + 1) : '';
-        if (dir !== lastDir) { if (dir) holder.appendChild(el('div', { class: 'lp-folder', text: dir })); lastDir = dir; }
-        var star = f.path === p.headline;
-        var b = el('button', { type: 'button', class: 'lp-file', 'data-path': f.path, title: f.path, onclick: function () { openFile(f.path, null, true); if (window.matchMedia('(max-width:900px)').matches) { box.classList.add('closed'); toggle.setAttribute('aria-expanded','false'); } } }, [
-          el('span', null, [star ? el('span', { class: 'star', title: 'Start here', text: '★ ' }) : null, f.path.split('/').pop()]),
-          el('small', { text: f.readme ? 'notes' : f.lines + ' lines' })
-        ]);
-        holder.appendChild(b);
+      const words = filter.value.trim().toLowerCase();
+      let folder = null;
+      list.replaceChildren();
+      files.filter(f => !words || f.path.toLowerCase().includes(words)).forEach(f => {
+        const cut = f.path.lastIndexOf('/') + 1, dir = f.path.slice(0, cut);
+        if (dir !== folder) { if (dir) list.append(el('p', { class: 'ln-folder', text: dir })); folder = dir; }
+        list.append(el('button', { type: 'button', class: 'ln-file', 'data-path': f.path, title: f.path, onclick() { reveal(false); openFile(f.path, null, false); toggle.focus({ preventScroll: true }); } }, [
+          el('span', { text: f.path.slice(cut) }), el('small', { text: f.readme ? 'notes' : LV.plural(f.lines, 'line') })
+        ]));
       });
-      if (!shown) holder.appendChild(el('p', { class: 'small', text: 'No file matches that.' }));
+      if (!list.children.length) list.append(el('p', { class: 'ln-folder', text: 'No file matches that.' }));
       markCurrent();
     }
     filter.addEventListener('input', draw);
-    draw();
-    return box;
-  }
-  function markCurrent() {
-    document.querySelectorAll('.lp-file').forEach(function (b) { b.setAttribute('aria-current', String(viewer && b.getAttribute('data-path') === viewer.path)); });
+    const node = el('div', { class: 'ln-picker' }, [toggle, panel]);
+    node.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); reveal(false); toggle.focus(); } });
+    return { node, label, list, ready() {
+      toggle.disabled = false;
+      count.textContent = LV.plural(files.length, 'file');
+      filter.hidden = files.length < 13;
+      draw();
+    } };
   }
   function openFile(path, line, scroll) {
     if (!current || !viewer) return;
-    var proj = current, active = viewer;
-    var h = '#' + current.slug + '/' + path + (typeof line === 'number' ? ':L' + (line + 1) : '');
-    if (location.hash !== h) history.replaceState(null, '', h);
-    if (!files) return; // queued in the URL until the manifest arrives
-    if (!files.some(function (f) { return f.path === path; })) return;
-    document.getElementById('lp-fallback').hidden = true;
-    viewer.open(current, path, line).then(function () {
-      if (active !== viewer || proj !== current || path !== viewer.path) return;
+    const here = current, active = viewer;
+    const hash = '#' + here.id + '/' + path + (typeof line === 'number' ? ':L' + (line + 1) : '');
+    if (location.hash !== hash) history.replaceState(history.state, '', hash);
+    if (!files) return;   // the address keeps the choice until the list of files arrives
+    if (!files.some(f => f.path === path)) return;
+    document.getElementById('ln-fallback').hidden = true;
+    viewer.open(here.q, path, line).then(() => {
+      if (active !== viewer || path !== viewer.path) return;
       markCurrent();
       if (line != null && viewer.steps && viewer.steps.length) {
         viewer.overlay.hidden = true;
         viewer.select(viewer.target, true);
         viewer.scrollToLine(viewer.steps[viewer.target].a, true);
       }
-      if (scroll) document.getElementById('lp-viewer').scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'start' });
+      if (scroll) show('ln-work');
     });
     markCurrent();
   }
-
-  // ---------- how to check it yourself ----------
-  function pre(text) {
-    var p = el('pre', { text: text });
-    var b = el('button', { type: 'button', class: 'lp-copy', text: 'Copy', onclick: function () { function manual() {
-      var range = document.createRange(); range.selectNodeContents(p);
-      window.getSelection().removeAllRanges(); window.getSelection().addRange(range);
-      b.textContent = 'Selected · copy manually';
+  function theoremButtons(s, q) {
+    const shown = [{ name: s.theorem, file: s.file, line: s.line }].concat(s.also || []);
+    const rest = (q.mains || []).filter(m => m.file && m.line && !shown.some(x => x.file === m.file && x.line === m.line));
+    const buttons = shown.map((x, i) => el('button', { type: 'button', class: 'ln-chip' + (i ? '' : ' main'), title: x.file + ', line ' + x.line, text: x.name, onclick() { openFile(x.file, x.line - 1, false); } }));
+    let more = null;
+    if (rest.length) {
+      more = el('select', { class: 'ln-more', 'aria-label': 'Other listed declarations', onchange() {
+        const x = rest[more.value];
+        if (x) openFile(x.file, x.line - 1, false);
+        more.value = '';
+      } }, [el('option', { value: '', text: rest.length + ' more…' })].concat(rest.map((x, i) => el('option', { value: String(i), text: x.name }))));
     }
-    if (!navigator.clipboard) return manual();
-    navigator.clipboard.writeText(text).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }, manual); } });
-    return el('div', null, [b, p]);
+    return el('div', { class: 'ln-theorems', role: 'group', 'aria-label': 'Main declarations' }, [...buttons, more]);
   }
-  function step(title, kids) { return el('li', null, [el('h3', { text: title })].concat(kids)); }
-  function para(html) { return el('p', { html: html }); }
-  function checkSection(p) {
-    var s = el('section', { class: 'lp-sec', id: 'check' });
-    s.appendChild(el('h2', { text: 'Reproduce the checks' }));
-    if (p.slug==='opac-018') {
-      s.appendChild(para('Alex Chengyu Li · MIT licence · Lean 4.32.0-rc1. Compare the SHA-256 digest of the download before extracting it.'));
-      s.appendChild(el('a',{class:'lp-btn',href:p.archive,download:''},['Download Li’s Lean project · v1.0.0']));
-      s.appendChild(ghLink(p.repoUrl,'Author’s archive ↗','lp-btn'));
-      s.appendChild(pre('SHA-256 '+p.commit));
-      s.appendChild(para('The release uses absolute Windows paths. In a working copy, set packagesDir to <code>.lake/packages</code> in both lakefile.lean and lake-manifest.json and buildDir to <code>.lake/build</code> in lakefile.lean. Keep the pinned dependency revisions. Run these commands in the extracted project directory.'));
-      s.appendChild(pre('lake build RootPolytopeProjections.AxiomAudit\nlake env lean --trust=0 RootPolytopeProjections/AxiomAudit.lean\nlake env leanchecker -v RootPolytopeProjections'));
-      s.appendChild(para('Check the last declaration in <a href="#opac-018/RootPolytopeProjections/AxiomAudit.lean">AxiomAudit.lean</a>. Li reports the dependencies propext, Classical.choice and Quot.sound. Compare the output with the verification record above.'));
-      return s;
-    }
-    if (p.slug==='other-05') {
-      s.appendChild(para('Download the NOTT native_decide release from the pinned GitHub revision. Compare the archive digest and follow its README using Lean 4.19.0. The viewer includes the proof files locally and retrieves large certificate files individually from this archive.'));
-      s.appendChild(ghLink(p.archive,'Download NOTT-native-decide.zip','lp-btn'));
-      s.appendChild(pre('SHA-256 '+p.archiveDigest));
-      s.appendChild(pre('lean --run Recheck.lean fresh-build 3'));
-      return s;
-    }
-    if (p.archiveOnly) {
-      s.appendChild(para('Thomas Lam’s archive includes the build instructions, Audit.lean and verification.txt. Compare the SHA-256 digest before reproducing the checks.'));
-      s.appendChild(ghLink(p.archive,'Download the university archive','lp-btn'));
-      s.appendChild(pre('SHA-256 '+p.commit));
-      return s;
-    }
-    if (p.status === 'external') {
-      s.appendChild(para('Use the upstream repository for the complete source, dependencies and build instructions. ' + 'This page links to the exact version the site refers to.'));
-      s.appendChild(el('div', { class: 'btns' }, [ghLink(p.browse, 'This exact version on GitHub', 'lp-btn'), ghLink(p.archive, 'Download it as a zip from GitHub', 'lp-btn alt')]));
-      return s;
-    }
-    var ver = p.toolchain.replace(/.*:v?/, '');
-    var dir = p.slug;
-    var chk = p.check || 'AxiomCheck.lean';
-    var tour = TOURS[p.slug] || {};
-    s.appendChild(para('Use a clean checkout of the pinned revision. Inspect the theorem and its hypotheses alongside the original question, then compare the build log and axiom dependencies. Playback is an annotated reading of the source. It does not run Lean in the browser.'));
-    var ol = el('ol', { class: 'lp-steps' });
-    var dl = [ el('a', { class: 'lp-btn', href: p.zip, download: '' }, ['Download ' + p.zip.split('/').pop() + ' (' + LV.kb(p.zipBytes) + ')']), ghLink(p.browse, 'This exact version on GitHub (' + p.commit.slice(0, 7) + ')', 'lp-btn alt') ];
-    var getKids = [para('The source zip contains Lean files and build configuration for commit <code>' + p.commit.slice(0, 12) + '</code>. Unzip it and open a terminal in the <code>' + dir + '</code> folder.'), el('div', { class: 'btns' }, dl)];
-    if (p.repo && !p.local) {
-      getKids.push(para('Alternatively, clone the repository and check out the same revision.'));
-      getKids.push(pre('git clone https://github.com/' + p.repo + '\ncd ' + p.repo.split('/')[1] + '\ngit checkout --detach ' + p.commit + (p.root ? '\ncd ' + p.root : '')));
-    }
-    ol.appendChild(step('Get the files', getKids));
-    ol.appendChild(step('Install Lean', [
-      para('Follow the <a href="https://lean-lang.org/install/" target="_blank" rel="noopener">Lean installation guide</a> for your platform. The toolchain manager <b>elan</b> reads <code>lean-toolchain</code>. Check that your terminal reports Lean ' + esc(ver) + ' in the project folder.'),
-      pre('lean --version')
-    ]));
-    var build = [];
-    if (p.usesMathlib || p.dependsOn) build.push(para('Fetch the precompiled Mathlib dependencies.'), pre('lake exe cache get'));
-    build.push(para('Build the configured targets and inspect the log, including warnings about placeholders or missing proofs.'), pre('lake build'));
-    ol.appendChild(step('Build the project', build));
-    var checks = [
-      para('Run the dependency checks in <code>' + esc(chk) + '</code>.'),
-      pre(p.checkCmd || ('lake env lean ' + chk)),
-      para('Look for a subset of <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. A dependency on <code>sorryAx</code> indicates a placeholder. Investigate any additional axioms.')
-    ];
-    if (tour.realAxioms) checks.push(para('The project records this output for four of its results.'), pre(tour.realAxioms));
-    ol.appendChild(step('Check the axioms', checks));
-    var stmt = [para('Compare the definitions, quantifiers and premises with the <a href="../problems/' + p.slug + '.html">problem statement</a>. An axiom list can omit assumptions supplied as arguments to a theorem.')];
-    if (SCOPE[p.slug]) stmt.push(para(SCOPE[p.slug]));
-    ol.appendChild(step('Review the claim', stmt));
-    if (p.slug === 'opac-001') ol.appendChild(step('Replay the kernel checks', [para('Use the Git checkout above. This script builds the files without Lake and replays every module with leanchecker.'), pre('bash verify.sh')]));
-    if (p.slug === 'opac-038' || p.slug === 'stanley-22') {
-      ol.appendChild(step('Replay the kernel checks', [
-        para('Use the Git checkout above for <a href="' + esc(p.browse.replace('/tree/','/blob/')) + '/modules.txt" target="_blank" rel="noopener">modules.txt</a>. Replay checks the listed modules against a fresh environment. Review the counts of replayed and skipped declarations.'),
-        pre(p.slug === 'opac-038' ? 'lake env lean ScanAll.lean\nlake env lean --run CheckReplay.lean modules.txt' : 'lake env lean -s131072 --run Replay.lean modules.txt')
-      ]));
-    }
-    ol.appendChild(step('Inspect individual steps', [
-      para('Open a file in VS Code with the Lean 4 extension to inspect live goals and messages. Independent checkers such as <a href="https://github.com/ammkrn/nanoda_lib" target="_blank" rel="noopener">nanoda</a> or <a href="https://arxiv.org/abs/2403.14064" target="_blank" rel="noopener">Lean4Lean</a> provide another route for compatible exported proof terms.')
-    ]));
-    s.appendChild(ol);
-    return s;
+  function facts(q) {
+    const rows = [
+      ['Lean files', q.fileCount.toLocaleString('en-AU')], ['Lines', q.lineCount.toLocaleString('en-AU')],
+      ['Theorems and lemmas', q.scan.theorems.toLocaleString('en-AU')],
+      q.toolchain ? ['Lean', q.toolchain.replace(/.*:v?/, '')] : null, q.mathlib ? ['Mathlib', q.mathlib] : null
+    ].filter(Boolean);
+    return el('dl', { class: 'ln-facts' }, rows.map(([k, v]) => el('div', null, [el('dt', { text: k }), el('dd', { text: v })])));
   }
-
-  // ---------- learn: Lean in a minute ----------
-  function learnSection() {
-    var s = el('section', { class: 'lp-sec', id: 'learn' });
-    s.appendChild(el('h2', { text: 'Lean in a minute' }));
-    s.appendChild(para('Lean checks a formal proof against a precise statement. Reviewers still need to decide whether the definitions and assumptions express the intended mathematics.'));
-    s.appendChild(el('div', { class: 'lp-learn' }, [
-      el('div', { html: '<h3>1. Say what the words mean</h3><code>def</code> and <code>structure</code> lines define the objects: chips on a line, a matrix, a graph. Lean does not know what a “sorted arrangement” is until you tell it.' }),
-      el('div', { html: '<h3>2. State the claim</h3>A <code>theorem</code> names a statement. Its parameters may include mathematical objects and assumptions. Reading the statement is the most important check a person can do.' }),
-      el('div', { html: '<h3>3. Prove it, step by step</h3>After <code>:= by</code> come tactics. Each one changes the <b>goal</b>, what is still left to prove, until no goal is left.' }),
-      el('div', { html: '<h3>4. Check dependencies</h3>A successful build can include placeholders. Use <code>#print axioms</code> to check for <code>sorryAx</code> and other dependencies, then read the theorem’s premises.' })
-    ]));
-    var g = el('div', { class: 'lp-glossary' });
-    var groups = [], byText = {};
-    Object.keys(GL).forEach(function (w) {
-      var e = GL[w];
-      if (e.kind !== 'symbol' && e.kind !== 'tactic') return;
-      if (!byText[e.text]) { byText[e.text] = { words: [], text: e.text }; groups.push(byText[e.text]); }
-      byText[e.text].words.push(w);
-    });
-    groups.forEach(function (gr) {
-      g.appendChild(el('div', { html: gr.words.map(function (w) { return '<code>' + esc(w) + '</code>'; }).join(' ') + '<br>' + gr.text }));
-    });
-    s.appendChild(el('h3', { class: 'lp-gh', text: 'Common symbols and proof steps' }));
-    s.appendChild(g);
-    return s;
+  function downloads(q) {
+    const list = [];
+    if (q.zip) list.push(el('a', { class: 'ln-btn', href: q.zip, download: '', text: 'Download all files (' + LV.kb(q.zipBytes) + ')' }));
+    else if (q.slug === 'opac-018') list.push(el('a', { class: 'ln-btn', href: q.archive, download: '', text: 'Download Li’s project · v1.0.0' }));
+    list.push(out(q.browse, 'This version on GitHub ↗', 'ln-btn alt'));
+    if (!isOwn(q)) list.push(el('a', { class: 'ln-btn alt', href: '/rights/#' + q.slug + '-code', text: 'Licence and credits' }));
+    return el('div', { class: 'ln-btns' }, list);
   }
-
-  // Route only to files in the manifest. A shared :L<number> opens the
-  // declaration containing that line without playing the intervening code.
-  function route() {
-    var hash;
-    try { hash = decodeURIComponent(location.hash.slice(1)); } catch (_) { hash = ''; }
-    var slug = hash.split('/')[0], pos = hash.indexOf('/');
-    var path = pos < 0 ? '' : hash.slice(pos + 1);
-    var line = /:L([1-9]\d*)$/.exec(path);
-    return { slug: slug, path: line ? path.slice(0, -line[0].length) : path, line: line ? Number(line[1]) - 1 : null };
-  }
-  function loadSelection(p) {
-    var r = route(), t = TOURS[p.slug] || {};
-    var f = files.find(function (file) { return file.path === r.path; });
-    var invalid = r.path && (!f || (r.line != null && (!f.lines || r.line >= f.lines)));
-    var fallback = document.getElementById('lp-fallback');
-    fallback.hidden = !invalid;
-    if (invalid) fallback.textContent = 'That file or line is unavailable in this revision. Showing the starting declaration instead.';
-    if (f && !invalid && r.line != null) { openFile(f.path, r.line, true); return; }
-    var start = f && !invalid ? f.path : p.headline;
-    viewer.open(p, start, start === p.headline ? t.start : null).then(markCurrent);
-  }
-  function appendReference(p) {
-    var evidence = el('div', { id: 'verification-evidence' });
-    main.appendChild(evidence);
-    main.appendChild(checkSection(p));
-    main.appendChild(learnSection());
-    main.appendChild(foot());
-    if (window.renderLeanEvidence) window.renderLeanEvidence(evidence, p);
-    else evidence.appendChild(para('The verification record is unavailable. <a href="' + esc(p.browse) + '">Inspect the source for this revision</a>.'));
-  }
-  function scrollToSection(id) {
-    var t = document.getElementById(id);
-    if (!t) return false;
-    t.setAttribute('tabindex', '-1');
-    t.focus({ preventScroll: true });
-    t.scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'start' });
-    return true;
-  }
-  function render() {
-    var r = route();
-    if (['check', 'learn', 'projects', 'verification-evidence', 'lp-main'].includes(r.slug) && scrollToSection(r.slug)) return;
-    var p = Object.prototype.hasOwnProperty.call(bySlug, r.slug) ? bySlug[r.slug] : null;
-    if (viewer) viewer.stop();
-    viewer = files = null;
-    current = p;
-    main.textContent = '';
-    document.title = (p ? p.id + ' · Lean project' : 'Lean projects') + ' · Combinatorics Library';
-    if (!p) {
-      main.appendChild(el('header', { class: 'lp-hero' }, [
-        el('h1', { text: 'Lean projects' }),
-        el('p', { html: 'Explore annotated proofs, check their assumptions and reproduce a build from a pinned revision. Each status describes the scope recorded for that project. <a href="#learn">New to Lean?</a>' })
-      ]));
-      main.appendChild(grid());
-      main.appendChild(learnSection());
-      main.appendChild(foot());
-      if (!['learn','projects'].includes(r.slug) || !scrollToSection(r.slug)) window.scrollTo(0, 0);
-      return;
-    }
-    var pick = el('select', { id: 'lp-select', onchange: function () { location.hash = pick.value; } },
-      CAT.map(function (x) { return el('option', { value: x.slug, text: x.id + ' · ' + x.title, selected: p === x ? '' : null }); }));
-    main.appendChild(el('div', { class: 'lp-pick' }, [
-      el('a', { href: './', text: '← All Lean projects' }),
-      el('label', { for: 'lp-select', class: 'sr', text: 'Choose a project' }), pick
-    ]));
-    main.appendChild(card(p));
-    if(p.status==='external' && !linkOnly(p)) main.appendChild(ghLink('/rights/#'+p.slug+'-code','Source licence and credits','lp-btn alt'));
-    window.scrollTo(0, 0);
-    if (linkOnly(p)) {main.appendChild(foot());return;}
-    if (p.status === 'external' && !p.headline) {
-      appendReference(p);
-      return;
-    }
-    var body = el('div', { class: 'lp-body' });
-    var vhost = el('div', { id: 'lp-viewer' });
-    main.appendChild(el('p', { class: 'lp-cue', html: 'Press <b>Play</b> to follow the source or <b>Show all</b> to read the file. The viewer illustrates proof steps without running Lean.' }));
-    main.appendChild(el('p', { id: 'lp-fallback', hidden: true, role: 'status' }));
-    main.appendChild(body);
-    body.appendChild(el('div', { class: 'lp-files-holder' }));
-    body.appendChild(vhost);
-    var instance = viewer = new LV.Viewer(vhost, { root: '', assets: '../assets/lean/' });
-    appendReference(p);
-    fetch('../assets/lean/projects/' + p.slug + '.json?v=' + p.commit.slice(0, 12)).then(function (res) {
+  function proofBox(s, q) {
+    if (linkOnly(q)) return box('proof', 'Files and proof', [
+      el('p', { class: 'ln-lead', text: 'This library links to the project and keeps no copy of its files. Read the source and its terms at the original host.' }), facts(q),
+      el('div', { class: 'ln-btns' }, [out(q.browse, 'Open the original Lean source ↗', 'ln-btn'), el('a', { class: 'ln-btn alt', href: '/rights/#' + q.slug + '-code', text: 'Licence and credits' })])
+    ]);
+    const host = el('div', { id: 'ln-viewer' });
+    const instance = viewer = new LV.Viewer(host, { root: '', assets: '../assets/lean/', wordList: false, full: true });
+    picker = filePicker();
+    const work = el('div', { class: 'ln-work', id: 'ln-work' }, [theoremButtons(s, q), picker.node, el('p', { id: 'ln-fallback', class: 'ln-warn', hidden: true, role: 'status' }), host]);
+    fetch('../assets/lean/projects/' + q.slug + '.json?v=' + q.commit.slice(0, 12)).then(res => {
       if (!res.ok) throw new Error('Missing manifest');
       return res.json();
-    }).then(function (d) {
+    }).then(d => {
       if (instance !== viewer) return;
-      if (p.archiveDigest) p.entries = new Map(d.files.map(f=>[f.path,f]));
-      files = p.status === 'external' ? d.files : [{ path: 'README.md', readme: true }].concat(d.files);
-      body.replaceChild(fileList(p, files), body.firstChild);
-      loadSelection(p);
-    }).catch(function () {
-      if (instance !== viewer) return;
-      body.replaceChildren(el('p', { class: 'lp-error' }, ['The project files could not be loaded. ', ghLink(p.browse, 'Read the pinned source on GitHub ↗')]));
+      files = isOwn(q) ? [{ path: 'README.md', readme: true }].concat(d.files) : d.files;
+      picker.ready();
+      loadSelection();
+    }).catch(() => {
+      if (instance === viewer) work.replaceChildren(el('p', { class: 'ln-warn' }, ['The project files could not be loaded. ', out(q.browse, 'Read this version on GitHub ↗')]));
     });
-  }
-  function foot() {
-    return el('footer', { class: 'lp-foot' }, [
-      para('The viewer uses source snapshots from the linked repositories. The annotations are editorial explanations. <a href="../problems/">Catalogue</a> · <a href="../#guide">Library guide</a> · <a href="https://github.com/SimonRJ/SimonRJ.github.io/issues">Report an error</a>')
+    return box('proof', 'Files and proof', [
+      facts(q),
+      q.slug === 'opac-038' ? el('p', { class: 'ln-note', text: 'The release lists 726 proof modules. Three more files handle checks, scans and replay.' }) : null,
+      downloads(q),
+      el('p', { class: 'ln-note', html: 'Press <b>Play</b> to follow the proof step by step, or <b>Show all</b> to read the whole file. The notes explain the steps. Lean is not running in this page.' }),
+      work
     ]);
   }
-  // Keep the selected source and line in the address bar when navigating to a section.
-  document.addEventListener('click', function (ev) {
-    if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || ev.defaultPrevented) return;
-    var a = ev.target.closest && ev.target.closest('a[href="#check"],a[href="#learn"],a[href="#projects"],a[href="#verification-evidence"],a[href="#lp-main"]');
-    if (a && scrollToSection(a.hash.slice(1))) ev.preventDefault();
+
+  // ---------- 4. how to check it yourself ----------
+  function step(title, kids) { return el('li', null, [el('h3', { text: title })].concat(kids)); }
+  function checkSteps(id, q) {
+    if (q.slug === 'opac-018') return el('div', null, [
+      para('Alex Chengyu Li · MIT licence · Lean 4.32.0-rc1. Compare the SHA-256 digest of the download before extracting it.'),
+      pre('SHA-256 ' + q.commit),
+      el('p', null, [out(q.repoUrl, 'Author’s archive ↗')]),
+      para('The release uses absolute Windows paths. In a working copy, set packagesDir to <code>.lake/packages</code> in both lakefile.lean and lake-manifest.json and buildDir to <code>.lake/build</code> in lakefile.lean. Keep the pinned dependency revisions. Run these commands in the extracted project directory.'),
+      pre('lake build RootPolytopeProjections.AxiomAudit\nlake env lean --trust=0 RootPolytopeProjections/AxiomAudit.lean\nlake env leanchecker -v RootPolytopeProjections'),
+      para('Check the last declaration in <a href="#opac-018/RootPolytopeProjections/AxiomAudit.lean">AxiomAudit.lean</a>. Li reports the dependencies ' + STANDARD + '. Compare the output with the build record above.')
+    ]);
+    if (!isOwn(q)) return el('div', null, [
+      para('Use the project’s own repository for the complete source, its dependencies and its build instructions. These links open the exact version shown here.'),
+      el('div', { class: 'ln-btns' }, [out(q.browse, 'This version on GitHub ↗', 'ln-btn alt'), out(q.archive, 'Download it as a zip from GitHub ↗', 'ln-btn alt')])
+    ]);
+    const version = q.toolchain.replace(/.*:v?/, ''), check = q.check || 'AxiomCheck.lean', tour = TOURS[q.slug] || {};
+    const get = [para('The zip holds the Lean files and build settings for commit <code>' + q.commit.slice(0, 12) + '</code>. Unzip it and open a terminal in the <code>' + q.slug + '</code> folder.')];
+    if (q.repo && !q.local) get.push(para('Or clone the repository and check out the same version.'),
+      pre('git clone https://github.com/' + q.repo + '\ncd ' + q.repo.split('/')[1] + '\ngit checkout --detach ' + q.commit + (q.root ? '\ncd ' + q.root : '')));
+    const build = [];
+    if (q.usesMathlib || q.dependsOn) build.push(para('Fetch the ready-made parts of Mathlib.'), pre('lake exe cache get'));
+    build.push(para('Build the project and read the log, including any warning about a placeholder or a missing proof.'), pre('lake build'));
+    const axioms = [para('Run the checks in <code>' + esc(check) + '</code>.'), pre(q.checkCmd || 'lake env lean ' + check),
+      para('Look for nothing beyond ' + STANDARD + '. A dependency on <code>sorryAx</code> means that a step is missing. Look into any other axiom.')];
+    if (tour.realAxioms) axioms.push(para('The project records this output for four of its results.'), pre(tour.realAxioms));
+    const steps = [
+      step('Get the files', get),
+      step('Install Lean', [para('Follow the <a href="https://lean-lang.org/install/" target="_blank" rel="noopener">Lean installation guide</a>. The tool <b>elan</b> reads <code>lean-toolchain</code> and picks the right version. In the project folder your terminal should report Lean ' + esc(version) + '.'), pre('lean --version')]),
+      step('Build the project', build), step('Check the axioms', axioms),
+      step('Compare the claim', [para('Compare the definitions, the wording and the assumptions with the <a href="/problems/' + id + '.html">problem</a>. An axiom report leaves out assumptions that a theorem takes as inputs.')])
+    ];
+    if (q.slug === 'opac-001') steps.push(step('Replay the kernel checks', [para('Use the Git checkout above. This script builds the files without Lake and replays every module with leanchecker.'), pre('bash verify.sh')]));
+    if (q.slug === 'opac-038' || q.slug === 'stanley-22') steps.push(step('Replay the kernel checks', [
+      para('Use the Git checkout above for <a href="' + esc(q.browse.replace('/tree/', '/blob/')) + '/modules.txt" target="_blank" rel="noopener">modules.txt</a>. Replay checks the listed modules against a fresh environment. Read how many declarations were replayed and how many were skipped.'),
+      pre(q.slug === 'opac-038' ? 'lake env lean ScanAll.lean\nlake env lean --run CheckReplay.lean modules.txt' : 'lake env lean -s131072 --run Replay.lean modules.txt')
+    ]));
+    steps.push(step('Look at single steps', [para('Open a file in VS Code with the Lean 4 extension to see what is left to prove after each step. Independent checkers such as <a href="https://github.com/ammkrn/nanoda_lib" target="_blank" rel="noopener">nanoda</a> or <a href="https://arxiv.org/abs/2403.14064" target="_blank" rel="noopener">Lean4Lean</a> are another route for compatible exported proofs.')]));
+    return el('ol', { class: 'ln-steps' }, steps);
+  }
+  function recordBox(id, q) {
+    const record = el('div', { id: 'verification-evidence' });
+    window.renderLeanEvidence(record, q);
+    return box('record', 'Build record', [record, linkOnly(q) ? null :
+      el('details', { class: 'ln-check', id: 'check' }, [el('summary', { text: 'Check it on your own computer' }), checkSteps(id, q)])]);
+  }
+
+  // ---------- the page for one problem ----------
+  function metric(label, value, href, cls) {
+    return el('div', { class: 'metric' }, [el('span', { class: 'metric-label', text: label }),
+      href ? el('a', { class: 'metric-value', href, text: value }) : el('b', { class: 'metric-value ' + (cls || ''), text: value })]);
+  }
+  function top(p, third, links, lead) {
+    const slash = () => el('span', { 'aria-hidden': 'true', text: '/' });
+    return [
+      el('div', { class: 'crumbs' }, [el('span', { text: 'Lean projects' }), slash(), el('span', { text: p.topic }), slash(), el('span', { class: 'mono', text: p.id })]),
+      el('section', { class: 'hero' }, [
+        el('h1', { text: p.title }),
+        el('section', { class: 'evidence-line', 'aria-label': 'Status' }, [
+          metric('Problem', p.label, null, 't-' + p.status), metric('Lean proof', stateLabel(p), null, 'ln-is-' + stateOf(p)), third
+        ]),
+        el('nav', { class: 'record-links', 'aria-label': 'Jump to' }, links.map(([text, href]) => el('a', { href, text }))),
+        lead
+      ])
+    ];
+  }
+  function leanPage(p, id, s) {
+    const q = project[s.project || id], tour = TOURS[id] || {};
+    const words = s.plain ? esc(s.plain) : tour.lead || esc(q.lead || '');
+    // The main theorem always has a note in the viewer. Most other steps are explained automatically.
+    const notes = (TOURS[q.slug] = TOURS[q.slug] || {}).notes = TOURS[q.slug].notes || {};
+    if (!notes[s.theorem]) notes[s.theorem] = { title: s.label, text: words };
+    current = { id, s, q };
+    return [
+      ...top(p, metric('Build checked', window.leanChecked(q) || 'Not by this library', '#record'),
+        [['What was proved', '#proved'], ['Complete and assumed', '#scope'], ['Files and proof', '#proof'], ['Build record', '#record'], ['Problem page', p.page]],
+        el('p', { class: 'record-summary', html: words })),
+      provedBox(s), scopeBox(p, s, q), proofBox(s, q), recordBox(id, q)
+    ];
+  }
+  const WAITING = {
+    open: 'The problem is still open, so there is no full solution for Lean to check yet.',
+    partial: 'The problem is partly solved. This library lists no Lean proof of the solved parts.',
+    pending: 'An answer has been put forward. This library lists no Lean proof of it.',
+    solved: 'The problem has been solved on paper. This library lists no Lean proof of the solution.',
+    disproved: 'The problem has been answered on paper. This library lists no Lean proof of the answer.'
+  };
+  function waitingPage(p) {
+    const f = p.statement.formal, at = PROBLEMS.indexOf(p);
+    const next = PROBLEMS.slice(at + 1).concat(PROBLEMS.slice(0, at)).find(x => withLean.includes(x));
+    return [
+      ...top(p, metric('First posed', String(p.history.posed_year)), [['The question', '#question'], ['Problem page', p.page]], null),
+      box('waiting', 'No Lean proof yet', [
+        el('p', { class: 'ln-lead', text: WAITING[p.status] || WAITING.open }),
+        el('div', { class: 'ln-btns' }, [el('a', { class: 'ln-btn', href: p.page, text: 'Open the problem page' }), el('a', { class: 'ln-btn alt', href: '#' + next.id.toLowerCase(), text: 'Next Lean proof · ' + next.id })])
+      ]),
+      box('question', 'The question', [maths(f.definitions, f.statement)])
+    ];
+  }
+  function pager(p) {
+    const at = PROBLEMS.indexOf(p), n = PROBLEMS.length;
+    const side = (x, text) => el('a', { href: '#' + x.id.toLowerCase() }, [el('span', { text }), x.id]);
+    return el('nav', { class: 'pager', 'aria-label': 'Next and previous problems' }, [side(PROBLEMS[(at + n - 1) % n], '← Previous'), side(PROBLEMS[(at + 1) % n], 'Next →')]);
+  }
+
+  // ---------- addresses ----------
+  const SECTIONS = ['proved', 'scope', 'proof', 'record', 'check', 'question', 'waiting', 'verification-evidence', 'main'];
+  function route() {
+    let hash;
+    try { hash = decodeURIComponent(location.hash.slice(1)); } catch (_) { hash = ''; }
+    const cut = hash.indexOf('/'), path = cut < 0 ? '' : hash.slice(cut + 1), line = /:L([1-9]\d*)$/.exec(path);
+    return { id: (cut < 0 ? hash : hash.slice(0, cut)).toLowerCase(), path: line ? path.slice(0, -line[0].length) : path, line: line ? Number(line[1]) - 1 : null };
+  }
+  function show(id) {
+    const node = document.getElementById(id);
+    if (!node) return false;
+    if (node.tagName === 'DETAILS') node.open = true;
+    node.tabIndex = -1;
+    node.focus({ preventScroll: true });
+    node.scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'start' });
+    return true;
+  }
+  // Only files in the project's list can be opened.
+  function loadSelection() {
+    const r = route(), { id, s, q } = current, asked = r.id === id && r.path;
+    const f = asked && files.find(x => x.path === r.path);
+    const wrong = asked && (!f || r.line != null && (!f.lines || r.line >= f.lines));
+    const fallback = document.getElementById('ln-fallback');
+    fallback.hidden = !wrong;
+    if (wrong) fallback.textContent = 'That file or line is not in this version. The main theorem is shown instead.';
+    if (f && !wrong) { openFile(f.path, r.line, true); return; }
+    viewer.open(q, s.file, s.line - 1).then(markCurrent);
+    if (wrong) show('ln-work');
+  }
+  // Moving to a part of the page keeps the problem, the file and the line in the address bar.
+  document.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && SECTIONS.includes(a.hash.slice(1)) && show(a.hash.slice(1))) e.preventDefault();
   });
-  window.addEventListener('hashchange', function () {
-    if (current && viewer && route().slug === current.slug) { if (files) loadSelection(current); return; }
-    render();
-  });
-  render();
+
+  // ---------- the list ----------
+  let onlyLean = false, drawn = null;
+  const first = withLean[0].id.toLowerCase();
+  window.libraryView = {
+    section: 'lean',
+    href: p => '#' + p.id.toLowerCase(),
+    dot: p => 'l-' + stateOf(p),
+    note: p => LEGEND[stateOf(p)],
+    wanted: p => !onlyLean || withLean.includes(p),
+    // Names of theorems and projects can be searched as well.
+    text(p) {
+      const id = p.id.toLowerCase(), s = SUMMARY[id], q = s && project[s.project || id];
+      return s ? [s.label, s.theorem, q.repo, q.lead, (TOURS[id] || {}).lead, ...(q.mains || []).map(m => m.name)].join(' ') : '';
+    },
+    tools(redraw) {
+      const button = (text, value) => el('button', { type: 'button', text, 'aria-pressed': String(onlyLean === value), onclick() { onlyLean = value; redraw(); } });
+      return el('div', { class: 'ln-tools' }, [
+        el('div', { class: 'seg', role: 'group', 'aria-label': 'Which problems to list' }, [button('All ' + PROBLEMS.length, false), button('With Lean ' + withLean.length, true)]),
+        el('ul', { class: 'ln-legend', 'aria-label': 'What the dots mean' }, Object.keys(LEGEND).map(k => el('li', null, [el('span', { class: 'dot l-' + k }), LEGEND[k]])))
+      ]);
+    },
+    // The problem in the address. Without one, the first problem that has a Lean proof.
+    current() { const id = route().id; return bySlug[id] ? id : drawn || first; },
+    // Draws the problem and says whether the page changed.
+    render(main, p, footer) {
+      const id = p.id.toLowerCase();
+      if (id === drawn) {
+        if (SECTIONS.includes(route().id)) show(route().id);
+        else if (files) loadSelection();
+        return false;
+      }
+      if (viewer) viewer.stop();
+      viewer = files = picker = current = null;
+      drawn = id;
+      document.title = p.id + ' · Lean project · Combinatorics Library';
+      const s = SUMMARY[id];
+      main.replaceChildren(...(s ? leanPage(p, id, s) : waitingPage(p)), pager(p), footer);
+      return true;
+    }
+  };
 })();

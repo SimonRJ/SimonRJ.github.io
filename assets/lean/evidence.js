@@ -290,6 +290,20 @@
   function date(utc) {
     return new Date(utc).toLocaleDateString('en-GB', {timeZone:'UTC', day:'numeric', month:'short', year:'numeric'});
   }
+  // The library's own checks of projects that are outside the build series.
+  const LOCAL = {
+    'opac-018': ['fdda2ac67da20bd4fd7d8e775cdd1d85185179002b316371316e8eb7d780cf38', '21 Dec 2026'],
+    'opac-001': ['16fec9500da97ca6621d7e4f16109059cefb4896', '23 Dec 2026']
+  };
+  function recorded(p) {
+    const q = evidence.projects[p.slug];
+    return p.repo === 'SimonRJ/lean-proofs' && q && q.viewer === p.commit && q.root === p.root && q.dependsOn === p.dependsOn ? q : null;
+  }
+  // The date of the record shown for exactly this version of a project, or null.
+  window.leanChecked = function (p) {
+    const own = LOCAL[p.slug], q = recorded(p);
+    return own && own[0] === p.commit ? own[1] : q ? date(q.completed) : null;
+  };
   window.renderLeanEvidence = function (container, p) {
     if (!p) {
       p = container;
@@ -298,28 +312,26 @@
     if (!container || !p) return;
     container.replaceChildren();
     container.classList.add('le-record');
-    const heading = tag('h2', 'Verification record');
-    container.append(heading);
-    if (p.slug === 'opac-018' && p.commit === 'fdda2ac67da20bd4fd7d8e775cdd1d85185179002b316371316e8eb7d780cf38') {
+    if (p.slug === 'opac-018' && p.commit === LOCAL['opac-018'][0]) {
       container.append(tag('p', '21 December 2026 · Local build passed using Lean 4.32.0-rc1 and Mathlib 6f6d267d6dab. Only the two Windows build paths changed in the working copy.'),
         tag('p', 'The audit printed dependencies for 117 declarations. The publication theorem uses only propext, Classical.choice and Quot.sound. Lean’s bundled leanchecker replayed all 28 project modules against their imports.'),
         link('Build log, axiom audit and kernel replay', '../assets/lean/projects/opac-018-verification.txt'));
       return;
     }
-    if (p.slug === 'opac-001' && p.commit === '16fec9500da97ca6621d7e4f16109059cefb4896') {
+    if (p.slug === 'opac-001' && p.commit === LOCAL['opac-001'][0]) {
       container.append(tag('p', '23 December 2026 · Local build and kernel replay passed using Lean 4.37.1. The project does not use Mathlib.'),
         tag('p', 'OPAC5 and OPAC7 use only propext, Classical.choice and Quot.sound. Lean’s bundled leanchecker replayed the modules. The recorded goals in DirectMain, DirectRank, Direct, Unlabel and Main come from the same files.'),
         link('Build log, axiom reports and kernel replay', p.browse.replace('/tree/', '/blob/').replace('/construction/anc/signed', '/run-records/signed.log')));
       return;
     }
-    const q = evidence.projects[p.slug];
+    const q = recorded(p);
     if (p.status === 'external' || p.repo !== 'SimonRJ/lean-proofs') {
       container.append(tag('p', 'This external project maintains its own verification records. The local build series excludes it.'),
         link('Inspect source · ' + (p.release || p.commit.slice(0, 9)), p.browse));
       return;
     }
     const history = link('Build after cleanup', repo + '/actions/runs/51301112983');
-    if (!q || q.viewer !== p.commit || q.root !== p.root || q.dependsOn !== p.dependsOn) {
+    if (!q) {
       container.append(tag('p', 'No matching build record has been archived here for this revision.'), history);
       return;
     }

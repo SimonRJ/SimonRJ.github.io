@@ -8955,7 +8955,7 @@ window.PROBLEMS = [
 {
 "title": "What follows from it, in Lean 4",
 "meta": "PropositionTwo as a hypothesis · the conjecture itself is not proved",
-"href": "lean/#opac-038/Proof/AllParameters.lean:L28",
+"href": "lean/#other-04",
 "state": "available",
 "also": [
 {

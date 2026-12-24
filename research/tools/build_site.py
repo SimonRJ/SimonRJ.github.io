@@ -132,7 +132,7 @@ def main():
             lean["also"].append(dict(title="Separate Aguilera supplement",href=supplement))
             supplement=project["browse"]
         if shared:
-            lean["href"] = "lean/#opac-038/Proof/AllParameters.lean:L28"
+            lean["href"] = "lean/#other-04"
         elif project and coverage != "external":
             lean["meta"] = str(project["fileCount"]) + " Lean files · " + library_pages.LEAN[coverage]
             if project["fileCount"] == 1:

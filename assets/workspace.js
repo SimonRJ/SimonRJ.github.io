@@ -79,6 +79,8 @@
   const LISTED = SETS.flatMap(c => P.filter(p => p.set === c[0]));
 
   // ----- sidebar -----
+  // The Lean page uses this list too (assets/lean/page.js). Its view says where a row leads and draws the problem.
+  const view = window.libraryView;
   var tree = document.getElementById('tree');
   var searchBox = document.getElementById('q');
   var NAV_KEY = 'nav-closed';
@@ -104,9 +106,10 @@
       close.onclick=()=>{setSidebar(false);document.getElementById('index-toggle').focus()};
       tree.prepend(close);
     }
+    if(view)tree.append(view.tools(()=>renderTree(currentProblem())));
     SETS.forEach(function (c) {
       var items = P.filter(function (p) {
-        return p.set === c[0] && wanted(p) && (!q || contains(p,q));
+        return p.set === c[0] && wanted(p) && (!view || view.wanted(p)) && (!q || contains(p,q));
       });
       if (!items.length) return;
       shown += items.length;
@@ -116,8 +119,8 @@
       var listId = 'nav-' + c[0];
       var list = el('div', { class: 'items', id: listId, hidden: open ? null : '' });
       items.forEach(function (p) {
-        list.appendChild(link(p.page + kept, { class: 'navlink', title:p.id+' · '+p.title+' · '+p.label, 'aria-current': current === p ? 'page' : null }, [
-          el('span', { class: 'dot s-' + p.status }), el('span', { class: 'mono', text: p.num }), el('span', { class: 't', text: p.title })
+        list.appendChild(link(view ? view.href(p) : p.page + kept, { class: 'navlink', title:p.id+' · '+p.title+' · '+(view ? view.note(p) : p.label), 'aria-current': current === p ? 'page' : null }, [
+          el('span', { class: 'dot ' + (view ? view.dot(p) : 's-' + p.status) }), el('span', { class: 'mono', text: p.num }), el('span', { class: 't', text: p.title })
         ]));
       });
       var head = el('button', { type: 'button', class: 'sec-head', 'aria-expanded': String(open), 'aria-controls': listId }, [
@@ -149,6 +152,7 @@
   });
   var main = document.getElementById('main');
   function currentProblem() {
+    if(view)return byId[view.current()];
     return byId[location.pathname.split('/').pop().replace(/\.html$/,'')]||null;
   }
   function historyBlock(p) {
@@ -418,7 +422,7 @@
     const id=window.libraryProblemId(q);
     if(id)return p.id.toLowerCase()===id;
     const norm = s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-–—’']/g,' ').toLowerCase();
-    const field=norm([p.id,p.title,p.topic,p.history.posed_by,p.history.solved_by,...p.cite.solutions.map(s=>s.text)].join(' '));
+    const field=norm([p.id,p.title,p.topic,p.history.posed_by,p.history.solved_by,...p.cite.solutions.map(s=>s.text),view?view.text(p):''].join(' '));
     return norm(q).trim().split(/\s+/).every(word=>field.includes(word));
   }
   function scopeBlock(p) {
@@ -484,7 +488,7 @@
     if(list && hiddenIndex){hiddenIndex=false;try{localStorage.setItem('indexHidden','0')}catch(e){}}
     setSidebar(list || !narrow.matches && !hiddenIndex);
     const a=tree.querySelector('[aria-current="page"]');
-    if(a&&!nav.hidden){const node=nav.querySelector('.nav-inner');const down=a.getBoundingClientRect().bottom-node.getBoundingClientRect().top;node.scrollTop=down<node.clientHeight?0:down-node.clientHeight/2}
+    if(a&&!nav.hidden){const node=nav.querySelector('.nav-inner');const down=a.getBoundingClientRect().bottom-node.getBoundingClientRect().top+node.scrollTop;node.scrollTop=down<node.clientHeight?0:down-node.clientHeight/2}
   }
   narrow.addEventListener('change',()=>{if(currentProblem()){renderTree(currentProblem());setSidebar(!!history.state?.list||!narrow.matches&&!hiddenIndex)}});
   // /problems/ has no page of its own. It opens the first problem beside the list, or the first of those asked for.
@@ -497,7 +501,26 @@
     if(asked.has('focus'))extra.set('focus','1');
     location.replace(p.page+(extra.size?'?'+extra:'')+'#list');
   }
+  function routeView() {
+    const p=currentProblem(), index=nav.querySelector('.nav-inner'), top=index.scrollTop;
+    // Without a problem in the address, this is the tab in the top bar: it shows the list, also on a phone.
+    if(!location.hash && !history.state)history.replaceState({list:true},'');
+    const moved=main.childElementCount && !main.querySelector('.static-record');
+    if(!view.render(main,p,siteFooter()))return;
+    renderTree(p);sidebar();
+    window.setLibrarySection?.(view.section);
+    if(!moved)return;
+    // Keep the list where the reader left it, as long as the chosen problem is in sight.
+    const row=tree.querySelector('[aria-current="page"]');
+    if(row&&!nav.hidden){
+      const middle=index.scrollTop;index.scrollTop=top;
+      const a=row.getBoundingClientRect(),b=index.getBoundingClientRect();
+      if(a.top<b.top+60||a.bottom>b.bottom)index.scrollTop=middle;
+    }
+    if(!/[/]/.test(location.hash)){scrollTo(0,0);main.focus({preventScroll:true})}
+  }
   function route() {
+    if(view){routeView();return}
     const legacy=location.hash.slice(1).toLowerCase().split('/');
     if(Object.hasOwn(byId,legacy[0])) {location.replace(byId[legacy[0]].page+(legacy[1]==='cite'?'#cite':''));return;}
     if(legacy[0]==='problems'){location.replace(LISTED[0].page+'#list');return;}

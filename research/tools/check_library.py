@@ -10,6 +10,7 @@ import csv
 import json
 import re
 import subprocess
+import sys
 import threading
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -193,6 +194,9 @@ def static_checks(problems, projects, six):
             check(p["cite"]["solutions"], f"{pid}: missing solution citation")
     sitemap = ET.parse(ROOT / "sitemap.xml")
     urls = [e.text for e in sitemap.iterfind(".//{*}loc")]
+    # Every Lean project has a summary on the Lean page, copied from the source as it stands.
+    summaries = subprocess.run([sys.executable, 'research/tools/lean_summaries.py', '--check'], cwd=ROOT, text=True, capture_output=True)
+    check(summaries.returncode == 0, 'lean_summaries.py: ' + (summaries.stderr.strip().splitlines() or [''])[-1])
     guides = {f.stem for f in (ROOT/'problems/guides').glob('*.json')}
     # Readers written from their own source text have replaced these guides.
     guides -= {'other-14', 'other-17', 'other-18'} | {f.stem for f in (ROOT/'research/tools/originals').glob('*.txt')}
@@ -286,6 +290,7 @@ def check_math(problems):
         }
       }
       render(problem.statement);
+      render(problem.lean);
       if (problem.slots.some(s => s.guide)) {
         const guide = JSON.parse(require('fs').readFileSync('problems/guides/'+id.toLowerCase()+'.json','utf8'));
         render(guide);
@@ -356,6 +361,7 @@ def browser_checks(problems, everything, executable):
                         check(page.locator(".problem-box .katex").count(), f"{path}: formulae not typeset")
                         check(not page.locator(".katex-error").count(), f"{path}: KaTeX error")
                 test_list(page, everything, base)
+                test_lean(page, everything, base)
                 page.close()
         finally:
             browser.close()
@@ -385,6 +391,22 @@ def test_list(page, problems, base):
     opens("/problems/?set=stanley", [p for p in everything if p["set"] == "stanley"])
 
 
+def test_lean(page, problems, base):
+    """Every problem opens on the Lean page, with its proof or a plain note that there is none."""
+    page.goto("about:blank")
+    page.goto(base + "/lean/")
+    page.locator("#nav").wait_for(state="visible")
+    check(page.locator("#tree .items .navlink").count() == len(problems), "/lean/: not every problem is listed")
+    check(page.locator(".crumbs .mono").inner_text() == "OPAC-001", "/lean/: opened another problem first")
+    for pid, p in problems.items():
+        page.evaluate("id => { location.hash = id }", pid.lower())
+        page.locator(f'.crumbs .mono:text-is("{pid}")').wait_for()
+        check(page.locator("#proved, #waiting").get_attribute("id") == ("waiting" if p["leanStatus"] == "none" else "proved"), f"/lean/#{pid.lower()}: wrong view")
+        check(not page.locator(".katex-error").count(), f"/lean/#{pid.lower()}: KaTeX error")
+        extra = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+        check(extra <= 1, f"/lean/#{pid.lower()}: horizontal overflow of {extra}px")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", action="store_true")
@@ -403,7 +425,9 @@ if __name__ == "__main__":
     static_checks(problems, projects, six)
     check_six(six)
     if args.math:
-        check_math(everything)
+        summaries = json.loads((ROOT/'assets/lean/summaries.js').read_text(encoding='utf-8').split('=', 1)[1].strip().rstrip(';'))
+        math = ('setup', 'maths', 'proved', 'assumed', 'outside')
+        check_math({pid: {**p, 'lean': [summaries.get(pid.lower(), {}).get(k) for k in math]} for pid, p in everything.items()})
     if not errors and (args.browser or args.chromium):
         browser_checks(problems, everything, args.chromium)
     if errors:

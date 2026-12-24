@@ -270,6 +270,9 @@
     this.btnPlay = el('button', { type: 'button', class: 'lv-btn lv-play', onclick: function () { self.toggle(); } });
     this.btnNext = el('button', { type: 'button', class: 'lv-btn', 'aria-label': 'Next step', onclick: function () { self.go(self.step + 1); } }, [el('span', { 'aria-hidden': 'true', text: '›' })]);
     this.btnSpeed = el('button', { type: 'button', class: 'lv-btn lv-speed', title: 'Typing speed', onclick: function () { self.speed = self.speed === 1 ? 2 : self.speed === 2 ? 4 : 1; self.btnSpeed.textContent = self.speed + '×'; } }, ['1×']);
+    // The Lean page offers the whole screen. Escape or the same button brings the page back.
+    this.btnFull = this.o.full ? el('button', { type: 'button', class: 'lv-btn lv-fullbtn', 'aria-pressed': 'false', onclick: function () { self.fill(!h.classList.contains('lv-full')); } }, ['Full screen']) : null;
+    if (this.o.full) document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && h.classList.contains('lv-full')) self.fill(false); });
     this.btnAll = el('button', { type: 'button', class: 'lv-btn lv-all', onclick: function () { self.showAll(); } }, ['Show all']);
     this.jump = el('select', { class: 'lv-jump', 'aria-label': 'Jump to a step', onchange: function () { self.go(+self.jump.value); } });
     this.bar = el('div', { class: 'lv-bar', 'aria-hidden': 'true' }, [el('span')]);
@@ -279,7 +282,7 @@
     this.overlay = el('div', { class: 'lv-overlay' }, [this.startBtn, this.fromTop]);
     var editor = el('div', { class: 'lv-editor' }, [
       el('div', { class: 'lv-chrome' }, [el('span', { class: 'lv-dots', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]), this.tabName, this.source]),
-      el('div', { class: 'lv-controls' }, [this.btnPrev, this.btnPlay, this.btnNext, this.stepLabel, el('span', { class: 'lv-grow' }), this.btnSpeed, this.btnAll]),
+      el('div', { class: 'lv-controls' }, [this.btnPrev, this.btnPlay, this.btnNext, this.stepLabel, el('span', { class: 'lv-grow' }), this.btnSpeed, this.btnAll, this.btnFull]),
       this.bar,
       el('div', { class: 'lv-codewrap' }, [this.codeBox, this.overlay])
     ]);
@@ -315,6 +318,14 @@
       if (ev.key === 'ArrowRight') { self.go(self.step + 1); ev.preventDefault(); }
       if (ev.key === 'ArrowLeft') { self.go(self.step - 1); ev.preventDefault(); }
     });
+  };
+  Viewer.prototype.fill = function (on) {
+    this.host.classList.toggle('lv-full', on);
+    document.documentElement.classList.toggle('lv-lock', on);
+    this.btnFull.textContent = on ? 'Close' : 'Full screen';
+    this.btnFull.setAttribute('aria-pressed', String(on));
+    if (this.steps && this.steps[this.step]) this.scrollToLine(this.steps[this.step].a, true);
+    if (!on) this.host.scrollIntoView({ block: 'nearest' });
   };
   Viewer.prototype.enableControls = function (enabled) {
     [this.btnPrev, this.btnPlay, this.btnNext, this.btnAll, this.jump].forEach(function (b) { b.disabled = !enabled; });
@@ -508,7 +519,7 @@
     (stripped.match(WORD_G()) || []).forEach(function (w) { if (GL[w] && GL[w].kind !== 'tactic' && !seen[w] && items.length < 14) { seen[w] = 1; items.push(w); } });
     Object.keys(GL).forEach(function (w) { if (GL[w].kind === 'symbol' && !seen[w] && items.length < 14 && w.length <= 2 && !/[\w]/.test(w) && stripped.indexOf(w) >= 0) { seen[w] = 1; items.push(w); } });
     this.words.textContent = '';
-    if (items.length) {
+    if (items.length && this.o.wordList !== false) {
       this.words.appendChild(el('p', { class: 'lv-words-h', text: 'Words and symbols in this step' }));
       var dl = el('dl');
       items.slice(0, 8).forEach(function (w) {
@@ -542,7 +553,7 @@
       if (!this.goals.length && s.kind === 'decl' && /theorem|lemma/.test(this.lines[s.a] + this.lines[Math.min(s.b, s.a + 3)]) && !this.o.embed && (!this.noGoalNoted || this.noteStep === this.step)) {
         gb.hidden = false;
         this.noGoalNoted = true; this.noteStep = this.step;
-        gb.appendChild(el('p', { class: 'lv-goal-note', html: 'Lean shows what is left to prove after every step when you open this file in VS Code with the Lean extension (see <a href="#check">Check it yourself</a>). This page shows those goals only for Stanley-22, where they were recorded from a real run of Lean.' }));
+        gb.appendChild(el('p', { class: 'lv-goal-note', html: 'Lean shows what is left to prove after every step when you open this file in VS Code with the Lean extension (see <a href="#check">Check it on your own computer</a>). This page shows those goals only for OPAC-001 and Stanley-22, where they were recorded from a real run of Lean.' }));
         return;
       }
       gb.hidden = true; return;
@@ -584,6 +595,7 @@
   Viewer.prototype.scrollToLine = function (n, top) {
     var line = this.lineEls[n], box = this.codeBox;
     if (!line) return;
+    if (line.classList.contains('pending')) { box.scrollTop = box.scrollHeight; return; }   // it is typed after the last line shown
     var y = line.offsetTop, h = box.clientHeight;
     if (top || y < box.scrollTop + 8 || y > box.scrollTop + h - 40) box.scrollTop = Math.max(0, y - (top ? 12 : h * 0.35));
   };

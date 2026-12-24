@@ -86,6 +86,9 @@ def build(problems):
     def ref(name):
         digest = sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12]
         return '/assets/'+name+'?v='+digest
+    # The Lean page has the same frame and list. Its own scripts come before workspace.js, which asks them what to show.
+    lean = ['workspace.css','library-nav.css','library.css','discovery.css','lean/viewer.css','lean/evidence.css','lean/page.css',
+            'library-nav.js','lean/catalog.js','problems.js','lean/summaries.js','lean/guide.js','lean/viewer.js','lean/evidence.js','lean/page.js','workspace.js']
     styles = '\n'.join(f'<link rel="stylesheet" href="{ref(n)}">' for n in assets if n.endswith('.css'))
     scripts = '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in assets if n.endswith('.js'))
     paths = ['/', '/lean/', '/rights/', '/privacy/']
@@ -111,12 +114,15 @@ def build(problems):
         moving=films_for(view, Path(path).stem)
         css=styles+('\n<link rel="stylesheet" href="'+ref('play.css')+'">' if moving else '')
         js=scripts if view!='publications' else '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in ['library-nav.js','discovery.js'])
+        if view=='lean':
+            css='\n'.join(f'<link rel="stylesheet" href="{ref(n)}">' for n in lean if n.endswith('.css'))
+            js='\n'.join(f'<script src="{ref(n)}" defer></script>' for n in lean if n.endswith('.js'))
         if moving:  # they come first, because welcome.js and workspace.js place them
             js=''.join(f'<script src="{ref(n)}" defer></script>\n' for n in moving)+js
         target = ROOT / path.lstrip('/')
         if path.endswith('/'):
             target /= 'index.html'
-        math = '' if view!='detail' else '''<link rel="stylesheet" href="/assets/katex/katex.min.css">
+        math = '' if view not in ('detail','lean') else '''<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>'''
         target.write_text(f'''<!doctype html>
@@ -174,6 +180,12 @@ def build(problems):
     write('/problems/','problems','All problems · '+NAME,
           'Simon’s Six, OPAC, Stanley and other combinatorics problems, with the status of each one.',
           '<h1>All problems</h1><ul>'+listing+'</ul>',tags=go)
+    (ROOT/'lean').mkdir(exist_ok=True)
+    proofs = [p for p in problems if p['leanStatus']!='none']
+    write('/lean/','lean','Lean projects · '+NAME,
+          'What has been proved in Lean 4 for each problem, in words and in maths, with the assumptions, the files and the proof itself.',
+          f'<h1>Lean projects</h1><p>{len(proofs)} of the {total} problems have a Lean proof or a Lean project to read. The page needs JavaScript to show them. The source is in <a href="https://github.com/SimonRJ/lean-proofs">lean-proofs</a> and in the projects linked from each problem.</p><ul>'+
+          ''.join(f'<li><a href="/lean/#{p["id"].lower()}">{esc(p["id"])} · {esc(p["title"])}</a> — {esc(p["leanLabel"])}</li>\n' for p in proofs)+'</ul>')
     for p in problems:
         paths.append(p['page'])
         write(p['page'],'detail',p['id']+' · '+p['title']+' · '+NAME,
