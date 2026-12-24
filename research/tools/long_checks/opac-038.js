@@ -11,3 +11,9 @@ ok.equal(S.HOOK.length, 11); for (const [l, f, v] of S.HOOK) { ok.equal(v, ch([5
 S.ONES.forEach((v, j) => ok.ok(Math.abs(v - share(p[1000 - j] - p[999 - j], p[1000])) < 1e-9)); ok.equal(S.STOP, Math.round(.64 * Math.sqrt(1000))); for (const [n, v] of S.BIGS) { const k = Math.round(.64 * Math.sqrt(n)); ok.ok(Math.abs(v - share(p[n - 1] - p[n - k - 1], p[n])) < 1e-6); } ok.ok(S.BIGS[1][1] > .5 && Math.round(100 * S.BIGS[1][1]) === 53);
 ok.ok(S.THETA > .5599345843 && S.THETA < .5599345845); ok.ok(Math.abs(1 - 1 / Math.E - .632) < .001); ok.equal(Math.round(.8 * 1e12 ** .25), 800);
 };
+// The rebuilt films: the rim strip, the zoom through table sizes, the row with the most zeros, the cuts, the area under the curve, the dots.
+const old = module.exports; module.exports = o => { old(o); const {film, ok, J, sum, parts} = o, P = film('opac-038-problem'), S = film('opac-038-solution');
+const L = J(P.RIMSHAPE), R = J(P.RIM), inside = (i, j) => i >= 0 && j >= 0 && i < L.length && j < L[i]; ok.ok(R.every(([i, j]) => inside(i, j) && !inside(i + 1, j + 1))); ok.equal(R.length, L[0] + L.length - 1); ok.ok(R.slice(1).every(([i, j], q) => Math.abs(i - R[q][0]) + Math.abs(j - R[q][1]) === 1)); ok.equal(new Set(R.map(c => c[0])).size, 4);
+const p = [1n, ...Array(100).fill(0n)]; for (let k = 1; k <= 100; k++) for (let i = k; i <= 100; i++) p[i] += p[i - k]; J(P.BIG).forEach(([n, v]) => ok.equal(BigInt(v), p[n]));
+const z = J(P.TABLE).map(r => r.filter(v => !v).length); ok.equal(z[P.ZEROS], Math.max(...z)); ok.equal(z[14], 0); J(P.CUTS).forEach(l => { ok.equal(sum(l), 7); ok.equal(l.reduce((v, n) => v * (n % 2 ? 1 : -1), 1), (7 - l.length) % 2 ? -1 : 1); });
+ok.ok(Math.abs(1 - Math.exp(-S.GAMMA) - S.THETA) < 1e-12); ok.equal(S.DRAW.length, 240); ok.ok(S.DRAW.every(v => v >= 0 && v <= 90)); const few = S.DRAW.filter(v => v >= 1 && v <= 20).length / 240; ok.ok(Math.abs(few - S.BIGS[1][1]) < .1); };
