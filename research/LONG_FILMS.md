@@ -24,6 +24,19 @@ Touch only your own films and their check files. Do not edit the shared files (`
 - Text stands inside the picture next to what it explains. Never a caption along the bottom. Notes come and go, and move, as the picture changes. Use arrows (`to`), `g.glow`, `g.halo` and `g.span` to point.
 - Plain words and short sentences. The viewer is clever but new to the topic. No jargon without a picture. No hype.
 
+## The standard since 24 December 2026: show it happening
+
+Simon compared the films and found most of them far below OPAC-001: a simple picture on the left, boxes of text on the right, scene after scene. He was right. **Every film is being rebuilt.** `opac-038-problem.js` and `opac-038-solution.js` are the second pair of models.
+
+1. **The mathematics happens on the screen.** Squares fly off, strips creep along an edge, loads tip a balance, dots fall into place, a limit slides. Before you write a scene, finish this sentence: “The viewer sees … turn into …”. If you can't, the scene is a slide.
+2. **No scene of text alone.** History, “why is it hard” and “how sure is this” need a picture that moves as well.
+3. **Every scene looks different** from the one before: a new stage, a new way of moving, sometimes the camera. Never the same layout twice in a row, and don't end every film with the same checklist.
+4. **Point.** Three scenes out of four have an arrow from a note to its object, a pulsing frame or ring, or a bracket.
+5. **Notation where it belongs**: a formula next to the part of the picture it describes, its symbols explained by arrows, its numbers changing with the picture.
+6. The drawing itself moves at least half of the time.
+
+`python3 research/tools/review_long.py <film> --scenes` measures this. Its pass line is the level of OPAC-001. `publish_long.sh` refuses films that fail. Passing is not the aim, only the floor: watch the film.
+
 ## Truth
 
 - The facts come from the problem's record in `assets/problems.js` (`statement`, `history`, `cite`, `explain`, `publication`), `problems/partial-results.json`, its explained paper in `read/`, and the original sources. Look up anything else on the web and check it against a primary source. If a date or a claim can't be confirmed, leave it out.
@@ -47,14 +60,15 @@ The picture is **640 × 430** units. A scene is drawn afresh for every moment `s
 
 - `on(s, a, b)`: fades in at `a` and out at `b` (leave out `b` to stay). `go(s, a, b)`: 0 to 1 from `a` to `b`, for movement; `mix(x, y, k)` lies between.
 - `g.say(k, x, y, 'words with $x^2$ and **bold**', {w, size, tone, to, bend})`: a note centred on (x, y). `w` widest (default 250), `size` default 18.5 and never under 16.5. `tone`: `''` white box, `'gold'` key point or question, `'green'` result or formula, `'blue'` definition or aside, `'red'` obstacle, `'bare'` no box, `'big'` heading. `to: [x, y]` draws an arrow to that point.
-- `g.stack(s, [[from, 'words', {tone, size, until}], …], {x, top, w, gap})`: notes one under another that never overlap; when the column is full the oldest leave. The easiest way to fill the right-hand column (`x` 526, `top` 20, `w` 206 are the defaults).
+- `g.stack(…)` puts notes one under another in a side column. **Do not build scenes on it.** It made the films look like slides; see the new standard below.
+- `g.view(zoom, x, y, () => {…})` is a camera: fly into a detail and back out. `g.dim(k, [x, y, w, h])` is a spotlight. `over: true` on a note lets it lie on top of the picture.
 - `g.glow(k, x, y, w, h, s)` pulsing frame, `g.halo(k, x, y, r, s)` pulsing ring, `g.span(k, [x, y], [x, y])` measuring bracket, `years(g, k, ['1919', …], lit)` timeline.
 - Drawing: `g.box`, `g.disc`, `g.line`, `g.grow`, `g.area`, `g.arrow`, `g.hop`, `g.text`, `g.fade(k, () => …)`, and everything in `K` from `assets/films/kit.js`. The short film `assets/films/<id>.js` often has a picture worth building on.
 
 Practice that worked:
 
 - One idea per scene, 14 to 28 seconds. A new note every 2.5 to 4 seconds, longer after a long note or a formula. Leave at least 2 seconds after the last note.
-- Picture on the left (x under 395), notes on the right (centre x about 515, `w` about 220), or a heading at y 40 with the picture under it. Three lines of note are about 88 units high.
+- Use the whole picture. Put each note next to the thing it talks about, with an arrow to it, and let it go when the picture moves on.
 - An arrow ends at the edge of its target, not inside another note, because notes lie on top of the drawing.
 - Don't start a line of text with `$x$` followed at once by letters or a quote mark; it can break there.
 
