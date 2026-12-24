@@ -5,6 +5,8 @@ const colourings = n => span(1 << n).map(c => span(n).map(i => c >> i & 1)), mon
 const TRI = [[0, 1], [1, 2], [0, 2]], PATH = [[0, 1], [1, 2]], TWO = [[0, 1], [2, 3]], FOUR = [[0, 1, 2], [2, 3, 4], [4, 5, 0], [1, 3, 5]], FANO = [[0, 1, 2], [2, 3, 4], [4, 5, 0], [0, 6, 3], [2, 6, 5], [4, 6, 1], [1, 3, 5]], FINE = good(FOUR, 6), TESTS = colourings(7), FEW = Math.min(...TESTS.map(c => mono(FANO, c).length));
 // Six sets of three on seven points: points 5 and 6 never meet in a set, so they can be glued together.
 const SIX = [[0, 1, 2], [0, 3, 4], [1, 3, 5], [2, 4, 5], [0, 1, 6], [2, 3, 6]], GLUED = SIX.map(e => e.map(i => i === 6 ? 5 : i)), GLUE = good(GLUED, 6), OPENED = [...GLUE, GLUE[5]];
+// Colour the points one after the other: red, unless a set would become all red.
+const LINEUP = [0, 1, 2, 3, 4, 5], greedy = (F, L) => { const c = []; L.forEach(p => { c[p] = 1; if (F.some(e => e.every(i => c[i] === 1))) c[p] = 0; }); return c; }, CAREFUL = greedy(FOUR, LINEUP);
 const TEN = choose(5, 3), KNOWN = [1, 3, 7, 23], LOW = 32, NEWLOW = 35, HIGH = 51, binom = (n, k) => { let r = 1n; for (let i = 1n; i <= BigInt(k); i++) r = r * (BigInt(n) - i + 1n) / i; return r; }, SETS11 = Number(binom(11, 5)), WAYS = binom(SETS11, LOW).toString().length;
 /* ---- drawing ---- */
 const dot = (g, [x, y], c, r = 18, k = 1) => g.fade(k, () => g.disc(x, y, r, c === null || c === undefined ? C.paper : c ? C.red : C.blue, c === null || c === undefined ? C.ink : '#fff', 3));
@@ -14,7 +16,7 @@ const picture = (g, P, F, c, R, [cx, cy], w = 4) => F.forEach(e => { const bad =
 // A blob around a set of points: thick rounded line.
 const blob = (g, pts, col, w = 44) => { g.line([...pts, pts[0]], col, w); if (pts.length > 2) g.area(pts, col); };
 const thin = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
-return {name: 'Property B', poster: 86, logic: {colourings, mono, choose, good, TRI, PATH, TWO, FOUR, FANO, FINE, FEW, SIX, GLUED, GLUE, OPENED, TEN, KNOWN, LOW, NEWLOW, HIGH, SETS11, WAYS}, scenes: [
+return {name: 'Property B', poster: 86, logic: {colourings, mono, choose, good, TRI, PATH, TWO, FOUR, FANO, FINE, FEW, SIX, GLUED, GLUE, OPENED, LINEUP, greedy, CAREFUL, TEN, KNOWN, LOW, NEWLOW, HIGH, SETS11, WAYS}, scenes: [
   /* 1 */ [22, 'Two colours', (g, s) => {
     const P = ring(208, 236, 118, 3), t = Math.floor(s / 1.6), c = [1, 0, t % 2]; TRI.forEach(([a, b], i) => { const bad = s > 6.4 && c[a] === c[b]; g.fade(go(s, 1 + i * .4, 1.4 + i * .4), () => g.line([P[a], P[b]], bad ? c[a] ? C.red : C.blue : C.line, bad ? 11 : 5)); }); P.forEach((p, i) => dot(g, p, s > [3, 4, 6.4][i] ? c[i] : null, 25, go(s, .6, 1))); g.fade(go(s, 9, 9.5), () => g.text(208, 344, 'one line has only one colour', 19, C.red));
     g.say(on(s, .3), 320, 36, 'Colour each point red or blue.', {w: 610, size: 21, tone: 'bare'});
@@ -57,27 +59,32 @@ return {name: 'Property B', poster: 86, logic: {colourings, mono, choose, good, 
     g.say(on(s, .3), 320, 36, 'Few sets? Let a coin decide.', {w: 610, size: 21, tone: 'bare'});
     g.stack(s, [[1.6, 'Throw a coin for every point: red or blue.', {tone: 'blue'}], [7.5, 'A set of $5$ points gets a single colour with chance $\\frac2{32}=\\frac1{16}$.', {tone: 'gold'}], [13, 'With fewer than $16$ sets, the bad chances add up to less than $1$. So some colouring is good!', {tone: 'green'}], [20, 'In general $m(n)\\ge2^{n-1}$.', {tone: 'red'}]], {x: 522, top: 70, w: 226, gap: 11});
   }],
-  /* 9 */ [23, 'Bounds from both sides', (g, s) => {
+  /* 9 */ [22, 'Bounds from both sides', (g, s) => {
+    const c = [208, 246], P = six(...c, 150), t = i => 6 + i * 1.7, now = LINEUP.findLastIndex((_, i) => s >= t(i)); g.fade(go(s, .8, 1.3), () => picture(g, P, FOUR, null, 150, c)); LINEUP.forEach((p, i) => { dot(g, P[p], s > t(i) + .4 ? CAREFUL[p] : null, 21, go(s, .6, 1)); g.fade(go(s, 2 + i * .3, 2.4 + i * .3), () => g.text(...P[p], i + 1, 19, s > t(i) + .4 ? '#fff' : C.ink)); }); if (now >= 0 && s < t(5) + 1.6) g.halo(1, ...P[LINEUP[now]], 30, s, C.rust);
+    g.say(on(s, .3), 320, 36, 'A more careful way than coins', {w: 610, size: 20.5, tone: 'bare'});
+    g.stack(s, [[1.6, 'Put the points in a random order.', {tone: 'blue'}], [5.5, 'Colour each one red. But if a set would become all red, choose blue.', {tone: 'gold'}], [11.5, 'So an all-red set can never appear. All-blue sets are rare too.', {tone: 'green'}], [17, 'The best bounds today use this idea.', {tone: 'red'}]], {x: 522, top: 78, w: 224, gap: 13});
+  }],
+  /* 10 */ [23, 'Bounds from both sides', (g, s) => {
     const P = ring(206, 216, 124, 5), c = [1, 0, 1, 0, 1], bad = TEN.find(e => e.every(i => c[i])), i = Math.floor(Math.max(0, s - 6.5) / .5); if (s > 6.5 && i < 10) blob(g, TEN[i].map(j => P[j]), 'rgba(47,110,170,.22)', 30); if (s > 13) blob(g, bad.map(j => P[j]), 'rgba(190,60,40,.25)', 34); P.forEach((p, j) => dot(g, p, s > 12 ? c[j] : null, 20)); if (s > 6.5) g.text(206, 376, Math.min(10, i + 1) + ' of 10 sets', 19, C.soft);
     g.say(on(s, .3), 320, 36, 'Many sets? Then it fails for sure.', {w: 610, size: 20.5, tone: 'bare'});
     g.stack(s, [[1.6, 'Take $5$ points. With two colours, one colour is used at least $3$ times.', {tone: 'blue'}], [6.5, 'Now take **all** sets of three: there are $10$.', {tone: 'gold'}], [12, 'Then some set has a single colour, whatever you do.', {tone: 'red'}], [16.5, 'The same with $9$ points gives $126$ sets of five. But better examples exist.', {tone: 'green'}]], {x: 522, top: 74, w: 226, gap: 12});
   }],
-  /* 10 */ [24, 'Bounds from both sides', (g, s) => {
+  /* 11 */ [24, 'Bounds from both sides', (g, s) => {
     const X = v => 40 + v * 5.6; g.line([[X(0), 210], [X(60), 210]], C.soft, 3); [0, 10, 20, 30, 40, 50, 60].forEach(v => { g.line([[X(v), 203], [X(v), 217]], C.soft, 2.5); g.text(X(v), 236, v, 17, C.soft); }); const k = go(s, 2, 3.5), k2 = go(s, 6.5, 8); g.box(X(0), 176, (X(LOW) - X(0)) * k, 26, C.blush, C.red, 3, 2); g.box(X(60) - (X(60) - X(HIGH)) * k2, 176, (X(60) - X(HIGH)) * k2, 26, C.blush, C.red, 3, 2); if (s > 11) g.box(X(LOW), 176, X(HIGH) - X(LOW), 26, C.gold, C.brown, 3, 2); g.fade(go(s, 3.5, 4), () => g.text(X(LOW), 156, LOW, 21, C.red)); g.fade(go(s, 8, 8.5), () => g.text(X(HIGH), 156, HIGH, 21, C.red)); g.fade(go(s, 11.5, 12), () => { g.text(206, 104, 'm(5) is in the gold part', 21, C.brown); }); g.fade(go(s, 16, 16.5), () => { g.line([[X(NEWLOW), 172], [X(NEWLOW), 206]], C.blue, 4.5); g.arrow([X(NEWLOW), 300], [X(NEWLOW), 252], C.blue, 4); g.text(X(NEWLOW), 320, '35: announced', 19, C.blue); });
     g.say(on(s, .3), 320, 36, 'Where is $m(5)$?', {w: 610, size: 21, tone: 'bare'});
     g.stack(s, [[1.6, '2024: **Grill** and **Linzmayer** show $m(5)\\ge32$. Up to $31$ sets always work.', {tone: 'green'}], [6.5, 'A known example has $51$ sets and no good colouring.', {tone: 'red'}], [11, 'So $m(5)$ is one of the numbers $32$ to $51$.', {tone: 'gold'}], [16, 'November 2026: a team in Shanghai announces $m(5)\\ge35$. This is still being checked.', {tone: 'blue'}]], {x: 522, top: 70, w: 230, gap: 11});
   }],
-  /* 11 */ [23, 'Why it is hard', (g, s) => {
+  /* 12 */ [23, 'Why it is hard', (g, s) => {
     const r = dice(3), P = ring(130, 190, 92, 11); g.fade(go(s, .8, 1.3), () => { span(Math.min(32, Math.floor(Math.max(0, s - 1.5) * 6))).forEach(j => { const e = []; while (e.length < 5) { const v = Math.floor(r() * 11); if (!e.includes(v)) e.push(v); } if (j > Math.floor((s - 1.5) * 6) - 3) blob(g, e.sort((a, b) => a - b).map(i => P[i]), 'rgba(47,110,170,.16)', 16); }); P.forEach(p => dot(g, p, null, 11)); g.text(130, 310, '11 points', 18, C.soft); }); g.fade(go(s, 3, 3.5), () => { g.text(310, 130, '462', 28, C.blue); g.text(310, 158, 'sets of five', 17.5, C.soft); }); g.fade(go(s, 7.5, 8), () => { g.text(310, 218, WAYS + ' digits', 25, C.red); g.text(310, 246, 'for the number', 17, C.soft); g.text(310, 268, 'of families', 17, C.soft); });
     g.say(on(s, .3), 320, 36, 'Far too many families', {w: 610, size: 21, tone: 'bare'});
     g.stack(s, [[1.6, 'Take only $11$ points. There are $462$ sets of five points.', {tone: 'blue'}], [7.5, 'Choose $32$ of them. The number of ways has $' + WAYS + '$ digits!', {tone: 'red'}], [13, 'And you don’t know how many points you need.', {tone: 'gold'}], [17.5, 'So trying everything is hopeless.', {tone: 'green'}]], {x: 522, top: 84, w: 222, gap: 14});
   }],
-  /* 12 */ [22, 'Why it is hard', (g, s) => {
-    const X = n => 60 + (n - 1) * 62, Y = v => 350 - Math.log2(v) * 32, up = n => n * n * 2 ** n; g.line([[X(1), 350], [X(6), 350]], C.soft, 2.5); g.line([[X(1), 350], [X(1), 78]], C.soft, 2.5); span(6).forEach(i => g.text(X(i + 1), 372, i + 1, 17, C.soft)); g.grow(span(6).map(i => [X(i + 1), Y(2 ** i)]), go(s, 1.6, 3.4), C.teal, 4); g.fade(go(s, 3.4, 3.9), () => g.text(X(5.4), Y(2 ** 4.4) + 26, 'low', 19, C.deep)); KNOWN.forEach((v, i) => g.fade(go(s, 5 + i * .5, 5.4 + i * .5), () => { g.disc(X(i + 1), Y(v), 9, C.gold, C.brown, 2.5); g.text(X(i + 1) - 6, Y(v) - 20, v, 18, C.brown); })); g.fade(go(s, 8.5, 9), () => { g.line([[X(5), Y(LOW)], [X(5), Y(HIGH)]], C.red, 9); g.text(X(5) + 26, Y(41), '?', 26, C.red); }); g.text(140, 78, 'number of sets', 17, C.soft);
+  /* 13 */ [22, 'Why it is hard', (g, s) => {
+    const X = n => 60 + (n - 1) * 62, Y = v => 350 - Math.log2(v) * 32, up = n => n * n * 2 ** n; g.line([[X(1), 350], [X(6), 350]], C.soft, 2.5); g.line([[X(1), 350], [X(1), 78]], C.soft, 2.5); span(6).forEach(i => g.text(X(i + 1), 372, i + 1, 17, C.soft)); g.grow(span(6).map(i => [X(i + 1), Y(2 ** i)]), go(s, 1.6, 3.4), C.teal, 4); g.fade(go(s, 3.4, 3.9), () => g.text(X(5.4), Y(2 ** 4.4) + 26, 'low', 19, C.deep)); KNOWN.forEach((v, i) => g.fade(go(s, 5 + i * .5, 5.4 + i * .5), () => { g.disc(X(i + 1), Y(v), 9, C.gold, C.brown, 2.5); g.text(X(i + 1) + (i ? -6 : 16), Y(v) - 20, v, 18, C.brown); })); g.fade(go(s, 8.5, 9), () => { g.line([[X(5), Y(LOW)], [X(5), Y(HIGH)]], C.red, 9); g.text(X(5) + 26, Y(41), '?', 26, C.red); }); g.text(76, 80, 'sets (each step doubles)', 17, C.soft, 'left');
     g.say(on(s, .3), 320, 36, 'How fast does $m(n)$ grow?', {w: 610, size: 21, tone: 'bare'});
     g.stack(s, [[1.6, 'Green: $2^{n-1}$ from the coins. It doubles at every step.', {tone: 'green'}], [6, 'Gold: the true values we know. They lie higher.', {tone: 'gold'}], [11, 'From above, $m(n)$ is at most about $n^2\\,2^n$. The true growth is unknown too.', {tone: 'red'}]], {x: 522, top: 84, w: 222, gap: 14});
   }],
-  /* 13 */ [20, 'Why it is hard', (g, s) => {
+  /* 14 */ [20, 'Why it is hard', (g, s) => {
     const c = [208, 246], P = six(...c, 158), t = Math.floor(s / 1.2) % 128, col = TESTS[(t * 37 + 21) % 128]; picture(g, P, FANO, s > 1 ? col : null, 158, c); P.forEach((p, j) => dot(g, p, s > 1 ? col[j] : null, 19));
     g.say(on(s, .3), 320, 36, 'The problem in one picture', {tone: 'big', size: 22, w: 610});
     g.stack(s, [[1.4, 'Two colours, and both in every set.', {tone: ''}], [4.5, 'How few sets make this impossible?', {tone: 'gold'}], [8, 'Known: $1$, $3$, $7$, $23$ for sets of size $1$ to $4$.', {tone: 'green'}], [12.5, 'For size $5$ the answer is open.', {tone: 'red'}]], {x: 520, top: 86, w: 224, gap: 15});
