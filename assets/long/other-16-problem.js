@@ -22,7 +22,7 @@ return {name: 'Dedekind numbers', poster: 60, logic: {size, inside, free, antich
     g.stack(s, [[1.6, 'There are four sets. $\\varnothing$ is the **empty set**: there is nothing in it.', {tone: 'blue'}], [7.5, 'A line goes up to a bigger set. For example $\\{1,2\\}$ holds $\\{1\\}$.', {tone: 'gold'}], [13.5, 'We write $\\{1\\}\\subset\\{1,2\\}$.', {tone: 'green'}], [17, 'But $\\{1\\}$ and $\\{2\\}$ don’t hold each other.', {tone: 'red'}]], {x: 516, top: 78, w: 230, gap: 13});
   }],
   /* 2 */ [22, 'Sets that don’t hold each other', (g, s) => {
-    const good = s < 10, P = s < 5 ? [] : good ? [1, 2] : [1, 3]; web(g, 2, 176, 222, 96, a => P.includes(a) ? good ? 1 : 2 : 0, {names: 40}); g.fade(go(s, good ? 6 : 11, good ? 6.5 : 11.5), () => { if (good) { g.tick(336, 210, 18); g.text(336, 252, 'allowed', 20, C.deep); } else { g.cross(336, 210, 16, C.red, 6); g.text(336, 252, 'not allowed', 19, C.red); } });
+    const good = s < 10, P = s < 5 ? [] : good ? [1, 2] : [1, 3]; web(g, 2, 142, 222, 92, a => P.includes(a) ? good ? 1 : 2 : 0, {names: 40}); g.fade(go(s, good ? 6 : 11, good ? 6.5 : 11.5), () => { if (good) { g.tick(338, 210, 18); g.text(338, 252, 'allowed', 20, C.deep); } else { g.cross(338, 210, 16, C.red, 6); g.text(338, 252, 'not allowed', 19, C.red); } });
     g.say(on(s, .3), 320, 36, 'Choose some of the sets.', {w: 610, size: 21, tone: 'bare'});
     g.stack(s, [[1.6, 'One rule: no chosen set may hold another chosen set.', {tone: 'blue'}], [5.5, '$\\{1\\}$ and $\\{2\\}$ together: fine.', {tone: 'green'}], [10.5, '$\\{1\\}$ and $\\{1,2\\}$ together: not allowed.', {tone: 'red'}], [15, 'A choice that obeys the rule is called an **antichain**.', {tone: 'gold'}]], {x: 520, top: 80, w: 222, gap: 14});
   }],
@@ -80,7 +80,7 @@ return {name: 'Dedekind numbers', poster: 60, logic: {size, inside, free, antich
   }],
   /* 13 */ [22, 'Why it is hard', (g, s) => {
     g.line([[36, 350], [386, 350]], C.soft, 2.5); DIGITS.forEach((d, n) => g.fade(go(s, 1.4 + n * .7, 1.8 + n * .7), () => { const x = 42 + n * 31.5, h = d * 3.1 * go(s, 1.4 + n * .7, 2.2 + n * .7), l = n === 10; g.box(x, 350 - h, 25, h, l ? C.blush : C.gold, l ? C.red : C.brown, 2, 2); g.text(x + 12.5, 336 - h, d, 17, l ? C.red : C.ink); g.text(x + 12.5, 368, n, 17, C.soft); })); g.text(100, 84, 'number of digits', 17.5, C.soft);
-    g.say(on(s, .3), 320, 36, 'Every step nearly doubles the length.', {w: 610, size: 20.5, tone: 'bare'});
+    g.say(on(s, .3), 320, 36, 'From $n=5$ on, each step nearly doubles the length.', {w: 610, size: 20.5, tone: 'bare'});
     g.stack(s, [[1.6, 'The bars show how many **digits** $M(n)$ has. Not how big it is!', {tone: 'blue'}], [8, 'Clever tricks use symmetry and skip steps. Even so, $M(9)$ needed a supercomputer.', {tone: 'gold'}], [14.5, 'For $M(10)$ the same way would take far too long. New ideas are needed.', {tone: 'red'}]], {x: 522, top: 84, w: 226, gap: 16});
   }],
   /* 14 */ [20, 'Why it is hard', (g, s) => {
