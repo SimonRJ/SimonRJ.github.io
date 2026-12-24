@@ -106,7 +106,7 @@ window.PROBLEMS = [
 "kit": [
 "/assets/long/kit.css?v=f3441d47f456",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=5a7e86c9108c"
+"/assets/long/kit.js?v=902e6dfab2e7"
 ]
 }
 },
@@ -119,7 +119,7 @@ window.PROBLEMS = [
 "kit": [
 "/assets/long/kit.css?v=f3441d47f456",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=5a7e86c9108c"
+"/assets/long/kit.js?v=902e6dfab2e7"
 ]
 },
 "captions": [
@@ -293,7 +293,7 @@ window.PROBLEMS = [
 "kit": [
 "/assets/long/kit.css?v=f3441d47f456",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=5a7e86c9108c"
+"/assets/long/kit.js?v=902e6dfab2e7"
 ]
 }
 },
@@ -306,7 +306,7 @@ window.PROBLEMS = [
 "kit": [
 "/assets/long/kit.css?v=f3441d47f456",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=5a7e86c9108c"
+"/assets/long/kit.js?v=902e6dfab2e7"
 ]
 }
 }
@@ -410,11 +410,29 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/opac-003-problem.mp4",
-"poster": "problems/videos/opac-003-problem.jpg"
+"poster": "problems/videos/opac-003-problem.jpg",
+"long": {
+"id": "opac-003-problem",
+"src": "/assets/long/opac-003-problem.js?v=315df4668d2b",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 },
 "solution": {
 "src": "problems/videos/opac-003-solution.mp4",
-"poster": "problems/videos/opac-003-solution.jpg"
+"poster": "problems/videos/opac-003-solution.jpg",
+"long": {
+"id": "opac-003-solution",
+"src": "/assets/long/opac-003-solution.js?v=4c1737c600a8",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 }
 },
 "cite": {
@@ -516,11 +534,29 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/opac-004-problem.mp4",
-"poster": "problems/videos/opac-004-problem.jpg"
+"poster": "problems/videos/opac-004-problem.jpg",
+"long": {
+"id": "opac-004-problem",
+"src": "/assets/long/opac-004-problem.js?v=444658a50367",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 },
 "solution": {
 "src": "problems/videos/opac-004-solution.mp4",
-"poster": "problems/videos/opac-004-solution.jpg"
+"poster": "problems/videos/opac-004-solution.jpg",
+"long": {
+"id": "opac-004-solution",
+"src": "/assets/long/opac-004-solution.js?v=fac6a3202c18",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 }
 },
 "cite": {
@@ -4019,7 +4055,7 @@ window.PROBLEMS = [
 "kit": [
 "/assets/long/kit.css?v=f3441d47f456",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=5a7e86c9108c"
+"/assets/long/kit.js?v=902e6dfab2e7"
 ]
 }
 },
@@ -4032,7 +4068,7 @@ window.PROBLEMS = [
 "kit": [
 "/assets/long/kit.css?v=f3441d47f456",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=5a7e86c9108c"
+"/assets/long/kit.js?v=902e6dfab2e7"
 ]
 }
 }
