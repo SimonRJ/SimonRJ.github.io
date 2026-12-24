@@ -14,7 +14,7 @@ const race = (g, v, t, d, {cx = 205, cy = 226, r = 122, z = 24, size = 14, still
 const thin = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
 return {name: 'The lonely runner: what is known', poster: 207, logic: {near, LIMIT, FORCED, DIGITS, SMALL, ALL, TIME, SHARED, EXAMPLE, WHEN, PAIR, T0, PRIMES, EIGHT, HISTORY}, scenes: [
   /* 1 */ [23, 'What is known', (g, s) => {
-    HISTORY.forEach(([k, y, who], i) => g.fade(go(s, 1.6 + i * .9, 2.1 + i * .9), () => { const Y = 106 + i * 42, late = i > 3; g.box(20, Y - 17, 96, 34, late ? C.mint : C.sand, late ? C.teal : C.rust, 5, 2); g.text(68, Y, k, 17.5, C.ink); g.text(142, Y, y, 17, C.blue); g.text(170, Y, who, 16.5, C.ink, 'left'); })); g.fade(go(s, 1.2, 1.7), () => g.text(68, 74, 'runners', 17, C.soft));
+    HISTORY.forEach(([k, y, who], i) => g.fade(go(s, 1.6 + i * .9, 2.1 + i * .9), () => { const Y = 114 + i * 41, late = i > 3; g.box(20, Y - 17, 96, 34, late ? C.mint : C.sand, late ? C.teal : C.rust, 5, 2); g.text(68, Y, k, 17.5, C.ink); g.text(142, Y, y, 17, C.blue); g.text(170, Y, who, 16.5, C.ink, 'left'); })); g.fade(go(s, 1.2, 1.7), () => g.text(68, 80, 'runners', 17, C.soft));
     g.say(on(s, .3), 320, 32, 'How many runners can be handled today?', {w: 610, size: 20.5, tone: 'bare'});
     g.stack(s, [[2, 'For a long time only small groups were known: 7 runners by 2008.', {tone: 'gold'}], [6, 'Then a new method solved many cases in two years.', {tone: 'green'}], [12, 'Up to 15 runners are covered by papers. The newest ones are preprints.', {tone: 'blue'}], [17.5, 'Here is that method.']], {x: 536, top: 66, w: 194, gap: 12});
   }],
@@ -79,8 +79,8 @@ return {name: 'The lonely runner: what is known', poster: 207, logic: {near, LIM
   /* 13 */ [24, 'What is still open', (g, s) => {
     [['up to 13', 'solved in papers', C.mint, C.teal], ['14 and 15', 'preprint, 2026', C.mint, C.teal], ['16 and 17', 'reported, not confirmed', C.gold, C.brown], ['18 and more', 'open', C.blush, C.red]].forEach(([k, t, a, b], i) => g.fade(go(s, 1.6 + i * 2.2, 2.2 + i * 2.2), () => { const y = 100 + i * 56; g.box(32, y - 22, 124, 44, a, b, 7, 2.5); g.text(94, y, k, 18.5, C.ink); g.text(172, y, t, 18, C.ink, 'left'); }));
     g.say(on(s, .3), 320, 36, 'Where do we stand?', {w: 610, size: 21, tone: 'bare'});
-    g.stack(s, [[1.6, 'The proofs for 14 and 15 runners need large computer searches. Each new number needs a longer one.', {tone: 'blue'}], [6, 'Reports for 16 and 17 are new. They still need checking.', {tone: 'gold'}]], {x: 522, top: 76, w: 226, gap: 15});
-    g.say(on(s, 14), 320, 384, 'Another way, in two preprints from December 2026: for large $n$ it is always true when all speeds are whole numbers up to a bit more than $2n$.', {w: 590, tone: 'green'});
+    g.stack(s, [[1.6, 'The proofs for 14 and 15 runners need large computer searches. Each new number needs a longer one.', {tone: 'blue'}], [6, 'Reports for 16 and 17 are new. They still need checking.', {tone: 'gold'}]], {x: 522, top: 66, w: 226, gap: 12});
+    g.say(on(s, 14), 320, 372, 'Another way, in two preprints from December 2026: for large $n$ it is always true when all speeds are whole numbers up to a bit more than $2n$.', {w: 590, tone: 'green'});
   }],
   /* 14 */ [19, 'What is still open', (g, s) => {
     g.say(on(s, .2), 320, 36, 'The idea and the gap', {tone: 'big', size: 23, w: 500});
