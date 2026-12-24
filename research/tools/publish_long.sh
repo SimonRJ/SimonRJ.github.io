@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks and publishes the long films of one or more problems, also while someone else is pushing.
 #   bash research/tools/publish_long.sh opac-002 [opac-003 ...]
-set -e
+set -eo pipefail
 cd "$(dirname "$0")/../.."
 [ $# -gt 0 ] || { echo "Name the problems, such as opac-002"; exit 1; }
 [ "$(git branch --show-current)" = main ] || { echo "Work on main"; exit 1; }
