@@ -37,7 +37,7 @@ return {name: 'Minus signs and zeros in a character table: what is known', poste
   /* 5 */ [24, 'Zeros, step 2: count the columns', (g, s) => {
     WITH4.forEach((v, i) => { const k = go(s, 2 + i * .9, 2.8 + i * .9), x = 40 + i * 70; g.box(x, 92, 54, 236, C.paper, C.line, 5, 2); g.box(x, 328 - 236 * v * k, 54, 236 * v * k, C.sky, C.blue, 5, 2); g.fade(k, () => g.text(x + 27, 308, Math.floor(1000 * v) / 10 + '%', 16.5, C.blue, 'center', 700)); g.text(x + 27, 346, SIZES[i], 18, C.soft); }); g.text(207, 372, 'the number of squares n', 17, C.soft, 'center', 500);
     g.say(on(s, .3), 320, 36, 'How many columns contain a multiple of 4?', {w: 610, size: 20.5, tone: 'bare'});
-    g.stack(s, [[2, 'Blue is the share of columns with at least one part $4, 8, 12, \\dots$', {tone: 'blue'}], [8, 'For $n=200$ only about 1 column in 200 has none.'], [12.5, 'A large number is split into many parts. To avoid **all** multiples of 4 is very rare.', {tone: 'gold'}], [18.5, 'The share goes to $100\\%$.', {tone: 'green'}]], {x: 514, top: 76, w: 236, gap: 13});
+    g.stack(s, [[2, 'Blue is the share of columns with at least one part $4, 8, 12, \\dots$', {tone: 'blue'}], [8, 'For $n=200$ only about 1 column in ' + Math.round(1 / (1 - WITH4[4])) + ' has none.'], [12.5, 'A large number is split into many parts. To avoid **all** multiples of 4 is very rare.', {tone: 'gold'}], [18.5, 'The share goes to $100\\%$.', {tone: 'green'}]], {x: 514, top: 76, w: 236, gap: 13});
   }],
   /* 6 */ [23, 'Zeros, step 2: count the columns', (g, s) => {
     g.say(on(s, .3), 320, 40, 'Put the two steps together', {tone: 'big', size: 24, w: 560});
