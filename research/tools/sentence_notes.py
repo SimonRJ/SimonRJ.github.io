@@ -5,6 +5,7 @@ In the text file:
 
 @s TeX | meaning                      what a symbol means in this paper
 @l TeX | meaning                      a plain letter, explained only in the formula walkthrough
+@s TeX | meaning | @120              the meaning from entry 120 of the paper on, until the same name gets a new one
 = key | first words of the sentence   which sentence the next line explains (the key comes from assets/papers/sentences.js)
 head | say | why | viz [| kind]       its note. viz is a key of the reader's own pictures, or -
                                       viz@state opens a picture at a frame or in a given state
@@ -41,8 +42,10 @@ def read(slug):
         l = l.rstrip()
         if not l or l.startswith('%'): continue
         if l == '@partial': done = False
-        elif l.startswith('@s '): a, b = l[3:].split(' | ', 1); symbols.append([a.strip(), safe(b.strip())])
-        elif l.startswith('@l '): a, b = l[3:].split(' | ', 1); letters.append([a.strip(), safe(b.strip())])
+        elif l[:3] in ('@s ', '@l '):
+            a, b = l[3:].split(' | ', 1)
+            m = re.fullmatch(r'(.*?)(?: \| @(\d+))?', b)
+            (symbols if l[1] == 's' else letters).append([a.strip(), safe(m[1].strip())]+([int(m[2])] if m[2] else []))
         elif l.startswith('= '): key, row = l[2:].split(' | ')[0].strip(), None
         elif l[:2] in ('+ ', '> ', '~ ') and row:
             c = [safe(x) for x in cells(l[2:])]
