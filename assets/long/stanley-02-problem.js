@@ -39,7 +39,7 @@ return {name: 'One hill for every solid: the problem', poster: 108, logic: {CUBE
   }],
   /* 4 */ [28, 'Stanley’s repair', (g, s) => {
     g.say(on(s, .3), 320, 32, 'Give each face $F$ a helper formula, $g_F$.', {tone: 'bare', size: 21, w: 580});
-    [['corner', '$g=1$'], ['edge', '$g=1$'], ['triangle', '$g=1$'], ['square', '$g=1+x$'], ['pentagon', '$g=1+2x$']].forEach(([t, f], i) => { const x = 70 + i * 125, a = 1.4 + i * 1.1; g.fade(on(s, a), () => { if (!i) g.disc(x, 94, 9, C.mint, C.teal, 3); else if (i === 1) { g.line([[x - 28, 94], [x + 28, 94]], C.teal, 5); [-28, 28].forEach(d => g.disc(x + d, 94, 6, C.paper, C.teal, 2.4)); } else gon(g, i + 1, x, 96, 27, C.mint, C.teal, 4); }); g.say(on(s, a + .2), x, 146, f, {size: 18.5, tone: i > 2 ? 'gold' : ''}); });
+    [['corner', '$g=1$'], ['edge', '$g=1$'], ['triangle', '$g=1$'], ['square', '$g=1+x$'], ['pentagon', '$g=1+2x$']].forEach(([t, f], i) => { const x = 70 + i * 125, a = 1.4 + i * 1.1; g.fade(on(s, a), () => { if (!i) g.disc(x, 94, 9, C.mint, C.teal, 3); else if (i === 1) { g.line([[x - 28, 94], [x + 28, 94]], C.teal, 5); [-28, 28].forEach(d => g.disc(x + d, 94, 6, C.paper, C.teal, 2.4)); } else gon(g, i + 1, x, 96, 27, C.mint, C.teal, 4); }); g.say(on(s, a + .2), x, 146, f, {size: 18.5, w: 200 + i, tone: i > 2 ? 'gold' : ''}); });
     g.say(on(s, 7), 320, 192, 'The 1 is for the shape. Each $x$ is for one extra corner.', {tone: 'bare', size: 18.5, w: 560});
     g.say(on(s, 10), 320, 254, '$\\displaystyle\\sum_{k} h_k\\,x^{d-k}=\\sum_{F} g_F\\,(x-1)^{\\,d-1-\\dim F}$', {size: 23, tone: 'green', w: 540});
     g.say(on(s, 13), 150, 340, '$\\sum_F$ adds over **all faces**: the empty face, corners, edges, sides.', {w: 262, to: [318, 278], bend: -8}); g.say(on(s, 17.6), 478, 340, '$\\dim F$ is the dimension: 0 for a corner, 1 for an edge, 2 for a side.', {w: 280, to: [452, 268], bend: 8, tone: 'blue'});
@@ -64,7 +64,7 @@ return {name: 'One hill for every solid: the problem', poster: 108, logic: {CUBE
     g.say(on(s, .3), 320, 32, 'The four-dimensional cube, with 16 corners and 8 cubes as sides:', {tone: 'bare', size: 18.5, w: 632});
     g.fade(on(s, .8), () => { span(16).forEach(m => [1, 2, 4, 8].forEach(b => { if (!(m & b)) g.line([P[m], P[m | b]], b === 8 ? C.line : m & 8 ? C.teal : C.blue, b === 8 ? 2 : 3.2); })); P.forEach(p => g.disc(...p, 5, C.paper, C.teal, 2.2)); }); g.say(on(s, 1.6), 148, 334, 'its shadow in our space', {tone: 'bare', size: 17, w: 260});
     hill(g, H4, 334, 330, 62, 17.5, {k: i => on(s, 3.6 + i * .7), look: (i, j) => i && i < 3 && j >= H4[i - 1] ? HUES[1] : HUES[0]});
-    g.hop([306, 292], [428, 74], 26, go(s, 9, 10.4), C.rust, 4); g.say(on(s, 9), 550, 104, 'Up to the middle, then down.', {w: 160, tone: 'gold'});
+    g.hop([306, 292], [428, 74], 26, go(s, 9, 10.4), C.rust, 4); g.say(on(s, 9), 562, 92, 'Up, then down.', {w: 180, tone: 'gold', size: 17.5});
     g.say(on(s, 13), 320, 396, 'The mirror rule always holds: $\\ h_i=h_{d-i}$. **But is there always a hill?**', {w: 600, size: 19, tone: 'green'});
   }],
   /* 8 */ [22, 'Whole numbers and geometry', (g, s) => {

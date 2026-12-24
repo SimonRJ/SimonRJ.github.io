@@ -1,7 +1,7 @@
 longFilms.add('stanley-02-solution', K => {
 const {span, sum, C, go, mix, on, card, chip, years, HUES, minus} = K;
 /* ---- lists: 1, r − 2, 1 for a polygon; the cube; the four-dimensional cube ---- */
-const flat = r => [1, r - 2, 1], H3 = [1, 5, 5, 1], H4 = [1, 12, 14, 12, 1], T = 2 * Math.PI, ring = (n, a0 = 0) => span(n).map(i => [Math.sin(T * i / n + a0), -Math.cos(T * i / n + a0)]), FIVE = ring(5), FOUR = ring(4, T / 8);
+const flat = r => [1, r - 2, 1], H3 = [1, 5, 5, 1], H4 = [1, 12, 14, 12, 1], T = 2 * Math.PI, ring = (n, a0 = 0) => span(n).map(i => [Math.sin(T * i / n + a0), -Math.cos(T * i / n + a0)]), FIVE = ring(5), FOUR = ring(4, .42);
 /* ---- the total of a function that is quadratic on every slice: the fractions f / Phi added up. Rays go round once. ---- */
 const det = (p, q) => p[0] * q[1] - p[1] * q[0], coords = (x, p, q) => [det(x, q) / det(p, q), det(p, x) / det(p, q)];
 const total = (R, f, h, x = [.37, .81]) => sum(R.map((p, i) => { const j = (i + 1) % R.length, q = R[j], [a, b] = coords(x, p, q); return (a * f[i] + b * f[j]) * (a * h[i] + b * h[j]) / (Math.abs(det(p, q)) * a * b); }));
@@ -10,7 +10,7 @@ const signs = r => [1, r - 3], BLOW = [[1, 0], [1, 1], [0, 1], [-1, -1]], NEW = 
 /* ---- pictures ---- */
 // A roof: heights over the rays, a flat piece over each slice.
 const roof = (g, cx, cy, u, P, h, {H = 60, k = 1, fold = 1, look = () => [C.mint, C.teal], tilt = .46, tag = null, base = 1} = {}) => { const at = (p, z = 0) => [cx + p[0] * u, cy + p[1] * u * tilt - z * H], n = P.length; if (base) g.fade(.8, () => { g.line([...P, P[0]].map(p => at(p)), C.line, 2.5); P.forEach(p => g.line([at([0, 0]), at(p)], C.line, 2)); });
-  g.fade(k, () => { const O = at([0, 0]); span(n).sort((a, b) => P[a][1] + P[(a + 1) % n][1] - P[b][1] - P[(b + 1) % n][1]).forEach(i => { const j = (i + 1) % n; g.fade(.9, () => g.area([O, at(P[i], h[i]), at(P[j], h[j])], ...look(i), 2.6)); }); P.forEach((p, i) => { g.line([at(p), at(p, h[i])], C.rust, 3, [4, 4]); if (fold) g.line([O, at(p, h[i])], C.teal, 3.4); g.disc(...at(p, h[i]), 6.5, C.gold, C.brown, 2.4); if (tag) { const q = at(p, h[i]); g.text(q[0] + (p[0] > .2 ? 16 : p[0] < -.2 ? -16 : 0), q[1] - (h[i] < 0 ? -18 : 14), tag(i), 18, C.brown); } }); g.disc(...O, 5, C.deep); }); return at; };
+  g.fade(k, () => { const O = at([0, 0]); span(n).sort((a, b) => P[a][1] + P[(a + 1) % n][1] - P[b][1] - P[(b + 1) % n][1]).forEach(i => { const j = (i + 1) % n; g.fade(.9, () => g.area([O, at(P[i], h[i]), at(P[j], h[j])], ...look(i), 2.6)); }); P.forEach((p, i) => { g.line([at(p), at(p, h[i])], C.rust, 3, [4, 4]); if (fold) g.line([O, at(p, h[i])], C.teal, 3.4); g.disc(...at(p, h[i]), 6.5, C.gold, C.brown, 2.4); if (tag) { const q = at(p, h[i]); g.text(q[0] + (p[0] > .2 ? 18 : p[0] < -.2 ? -18 : 0), q[1] - (h[i] < 0 ? -20 : Math.abs(p[0]) > .2 ? 8 : 18), tag(i), 18, C.brown); } }); g.disc(...O, 5, C.deep); }); return at; };
 const fan = (g, cx, cy, u, P, k = 1, c = C.teal, w = 3.6) => P.forEach(p => k > 0 && g.arrow([cx, cy], [cx + p[0] * u * k, cy + p[1] * u * k], c, w));
 const hill = (g, list, x, y, step, z, {k = () => 1, size = 20, mid = (list.length - 1) / 2} = {}) => list.forEach((v, i) => g.fade(k(i), () => { span(v).forEach(j => g.box(x + i * step - step * .4, y - (j + 1) * z, step * .8, z - 1.2, ...HUES[i && i <= mid && j >= list[i - 1] ? 1 : 0], 3)); g.text(x + i * step, y + 17, v, size); }));
 const pm = (g, x, y, v, r = 15) => chip(g, x, y, r, v > 0 ? '+' : '−', ...HUES[v > 0 ? 1 : 2]);
@@ -63,14 +63,14 @@ return {name: 'One hill for every solid: the solution', poster: 60, logic: {flat
   /* 8 */ [26, 'The sign rule', (g, s) => {
     const cx = 146, cy = 212, u = 104, Q = [['x+y', 1, -1, 1], ['y-x', -1, -1, -1], ['-x-y', -1, 1, 1], ['x-y', 1, 1, -1]]; g.fade(on(s, .6), () => { Q.forEach(([, a, b], i) => g.box(a > 0 ? cx : cx - u, b > 0 ? cy : cy - u, u, u, HUES[i][0], C.paper, 2, 1)); g.area([[cx + 74, cy], [cx, cy - 74], [cx - 74, cy], [cx, cy + 74]], null, C.teal, 4); fan(g, cx, cy, u + 10, CROSS, 1, C.rust); });
     Q.forEach(([t, a, b], i) => g.say(on(s, 3.4 + i * .5), cx + a * 58, cy + b * 72, '$' + t + '$', {tone: 'bare', size: 18, w: 90}));
-    g.say(on(s, .3), 320, 32, 'Does multiplying ever lose something? Karu measures it with a number.', {tone: 'bare', size: 19, w: 626});
+    g.say(on(s, .3), 320, 32, 'Is anything ever lost? Karu tests it with a number.', {tone: 'bare', size: 20.5, w: 600});
     g.say(on(s, 2), 474, 88, 'A small shape with 4 rays, and its bowl $\\ell$.', {w: 310}); g.say(on(s, 6), 474, 170, '$\\displaystyle\\langle f\\rangle=\\sum_{\\sigma}\\frac{f_\\sigma}{\\Phi_\\sigma}$', {w: 300, size: 22, tone: 'gold'});
-    g.say(on(s, 8.4), 474, 268, 'Add one fraction for every slice $\\sigma$. On top is the formula of $f$ there. Below, $\\Phi_\\sigma$ is 0 on both edges: here $\\pm xy$.', {w: 318, size: 17.5, tone: 'blue'});
+    g.say(on(s, 8.4, 19.6), 474, 268, 'Add one fraction for every slice $\\sigma$. On top is the formula of $f$ there. Below, $\\Phi_\\sigma$ is 0 on both edges: here $\\pm xy$.', {w: 318, size: 17.5, tone: 'blue'});
     g.say(on(s, 15), 320, 372, '$\\langle\\ell^2\\rangle=\\dfrac{(x+y)^2}{xy}-\\dfrac{(y-x)^2}{xy}+\\dfrac{(x+y)^2}{xy}-\\dfrac{(x-y)^2}{xy}=8$', {w: 610, size: 20, tone: 'green'});
-    g.say(on(s, 20.6), 146, 330 - 8, '$x$ and $y$ are gone!', {tone: 'bare', size: 18, w: 250});
+    g.say(on(s, 20.2), 474, 268, 'All the letters cancel. A plain number is left: 8. It is twice the area of the square, 4.', {w: 300, tone: 'red'});
   }],
   /* 9 */ [21, 'The sign rule', (g, s) => {
-    const D = [[0, -1], [1, 0], [0, 1], [-1, 0]].map(p => [p[0] * .92 + p[1] * .3, p[1] * .92 - p[0] * .3]); roof(g, 146, 222, 116, D, ALT.map(v => -v * go(s, 1, 2.6)), {H: 58, tag: s > 2.8 ? i => ALT[i] > 0 ? '−1' : '+1' : null, look: i => [HUES[i % 2 ? 0 : 3][0], C.teal]});
+    const D = [[0, -1], [1, 0], [0, 1], [-1, 0]].map(p => [p[0] * .92 + p[1] * .3, p[1] * .92 - p[0] * .3]); roof(g, 146, 196, 116, D, ALT.map(v => -v * go(s, 1, 2.6)), {H: 48, tag: s > 2.8 ? i => ALT[i] > 0 ? '−1' : '+1' : null, look: i => [HUES[i % 2 ? 0 : 3][0], C.teal]});
     g.say(on(s, .3), 320, 32, 'Take another roof: $f=|x|-|y|$, up at two rays, down at two.', {tone: 'bare', size: 19.5, w: 620});
     g.say(on(s, 3.6), 480, 98, 'Together with the bowl: $\\ \\langle\\ell\\cdot f\\rangle=0$.', {w: 300}); g.say(on(s, 6.4), 480, 166, 'Then $f$ is called **primitive**. It is new in its layer.', {w: 300, tone: 'blue'});
     g.say(on(s, 10), 480, 238, 'With itself: $\\ \\langle f\\cdot f\\rangle=-8$.', {w: 300, tone: 'red', size: 19.5});
@@ -97,7 +97,7 @@ return {name: 'One hill for every solid: the solution', poster: 60, logic: {flat
     g.say(on(s, 14.6), 320, 380, 'The old roofs don’t mix with $\\lambda$: they have no fold there. **In the plane, the sign rule is proved.**', {w: 580, size: 19, tone: 'green'});
   }],
   /* 13 */ [21, 'Every dimension', (g, s) => {
-    const sq = (cx, cy, u) => FOUR.map(p => [cx + p[0] * u, cy + p[1] * u]), A = sq(112, 190, 78), B = sq(314, 190, 78), tri = [[540, 116], [600, 244], [480, 244]];
+    const sq = (cx, cy, u) => ring(4, T / 8).map(p => [cx + p[0] * u, cy + p[1] * u]), A = sq(112, 190, 78), B = sq(314, 190, 78), tri = [[540, 116], [600, 244], [480, 244]];
     g.fade(on(s, .8), () => { g.area(tri, C.mint, C.teal, 4.5); tri.forEach(p => g.disc(...p, 7, C.paper, C.teal, 2.5)); }); g.fade(on(s, 6), () => { g.area(A, C.sand, C.rust, 4.5); A.forEach(p => g.disc(...p, 7, C.paper, C.rust, 2.5)); }); g.fade(on(s, 9.4), () => { g.arrow([184, 190], [184 + 60 * go(s, 9.4, 10.2), 190], C.rust, 4); g.area(B, C.mint, C.teal, 4.5); B.forEach(p => { g.line([[314, 190], [mix(314, p[0], go(s, 10, 11)), mix(190, p[1], go(s, 10, 11))]], C.rust, 3.5); g.disc(...p, 7, C.paper, C.teal, 2.5); }); g.disc(314, 190, 8, C.gold, C.brown, 2.8); });
     g.say(on(s, .3), 320, 34, 'In higher dimensions there are two kinds of sides.', {tone: 'bare', size: 20.5, w: 600});
     g.say(on(s, 1.6), 526, 300, 'Every side like a triangle? **Peter McMullen** had already proved the sign rule.', {w: 216, tone: 'green', size: 17.5}); g.say(on(s, 6), 112, 294, 'Bigger sides, like a square? Not known yet.', {w: 200, tone: 'red', size: 17.5}); g.say(on(s, 10), 314, 294, 'Cut them up, with a new ray in the middle.', {w: 190, tone: 'gold', size: 17.5});
@@ -108,11 +108,11 @@ return {name: 'One hill for every solid: the solution', poster: 60, logic: {flat
     g.fade(on(s, .6), () => { g.area(big, C.mint, C.teal, 4.5); g.area(cap, C.gold, C.brown, 4.5); if (k === 0) { g.area(P, C.mint, C.teal, 4.5); g.line(cut, C.rust, 4 * go(s, 2.6, 3.4), [8, 7]); } });
     g.say(on(s, .3), 320, 32, 'One step backwards, seen as a cut through a solid.', {tone: 'bare', size: 20.5, w: 600});
     g.say(on(s, 2.6), 472, 92, 'A new ray means a new side. It cuts a small piece off the shape.', {w: 316, tone: 'gold'});
-    g.say(on(s, 7), 472, 196, 'Karu shows that the numbers add up like areas:\n**whole = cut shape + small piece**', {w: 316, tone: 'blue', size: 19}); g.say(on(s, 12.6), 472, 296, 'If both parts have the right sign, their sum has it too.', {w: 316, tone: 'green'});
+    g.say(on(s, 7), 472, 196, 'Karu shows that the numbers add up like areas:\n**whole = cut shape + piece**', {w: 316, tone: 'blue', size: 19}); g.say(on(s, 12.6), 472, 296, 'If both parts have the right sign, their sum has it too.', {w: 316, tone: 'green'});
     g.say(on(s, 17), 320, 384, 'And the small piece? It looks like something from **lower dimensions**, where the rule was proved just before. This is called induction.', {w: 610, size: 18.5});
   }],
   /* 15 */ [17, 'Every dimension', (g, s) => {
-    const t = ['simplex sides: McMullen', 'undo the last cut', 'undo the next cut', '…', 'your polytope']; t.forEach((w, i) => { const a = 1 + i * 1.5, y = 332 - i * 62; g.fade(on(s, a), () => { g.box(32 + i * 14, y - 21, 270, 42, i === 4 ? C.gold : i ? C.mint : C.lilac || C.sand, i === 4 ? C.brown : C.teal, 9, 2.8); g.text(167 + i * 14, y, w, 18.5, C.ink); }); if (i) { const q = go(s, a - .5, a); if (q > 0) g.arrow([167 + i * 14, y + 41], [167 + i * 14, y + 41 - 19 * q], C.rust, 3.4); } });
+    const t = ['triangle-like sides: known', 'undo the last cut', 'undo the next cut', '…', 'your polytope']; t.forEach((w, i) => { const a = 1 + i * 1.5, y = 332 - i * 62; g.fade(on(s, a), () => { g.box(32 + i * 14, y - 21, 270, 42, i === 4 ? C.gold : i ? C.mint : C.lilac || C.sand, i === 4 ? C.brown : C.teal, 9, 2.8); g.text(167 + i * 14, y, w, 18.5, C.ink); }); if (i) { const q = go(s, a - .5, a); if (q > 0) g.arrow([167 + i * 14, y + 41], [167 + i * 14, y + 41 - 19 * q], C.rust, 3.4); } });
     g.say(on(s, .3), 494, 76, 'The whole proof is a ladder.', {w: 260}); g.say(on(s, 3), 494, 164, 'On every rung the sign rule still holds.', {w: 260, tone: 'blue'}); g.say(on(s, 8.4), 494, 262, 'Sign rule, so nothing is lost. Nothing lost, so **a hill**.', {w: 260, tone: 'green'}); g.say(on(s, 12.4), 494, 360, 'And no corner ever had to be a whole number.', {w: 260, tone: 'gold'});
   }],
   /* 16 */ [21, 'What is sure, what is open', (g, s) => {
