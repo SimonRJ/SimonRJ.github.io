@@ -148,7 +148,7 @@ A film shows a problem and then its solution. For a partly solved problem it sho
 
 ## Pictures and activities in the readers
 
-Every page in `read/` shows its pictures beside the passage they explain.
+Every page in `read/` shows its pictures beside the passage they explain. A passage without a picture of its own gets only its explanation.
 
 - `assets/papers/labs.js` holds the shared activities. Their numbers are calculated live.
 - `assets/papers/labs-plan.js` says which activities belong to each reader, why, and where.
