@@ -54,499 +54,916 @@
 @l inv | The second count: triples of boxes in a certain circular order.
 = 1t2yhuwd | block Abstract
 The page in three sentences | The abstract says which formula is proved and names the two parts of the proof. | Read it again at the end. | fill
++ The page has one goal: to show that two quite different descriptions belong to the same polynomial. One description is a list of properties found by Macdonald. The other is a recipe: fill boxes with numbers, count two things, add up.
 = a7sau83y | Haglund, Haiman and Loehr express the modified Macdonald polynomial \w
 A formula for mysterious polynomials | <b>Macdonald polynomials</b> were defined indirectly, by a list of properties. Here they get a direct formula: write numbers into boxes in all possible ways, give each filling two scores, and add everything up. | It is the answer to Stanley’s problem 14. | fill
++ The word <b>statistic</b> means here: a rule that assigns a whole number to every filling. There are two of them. One becomes the exponent of $q$, the other the exponent of $t$. So the formula is a kind of table in which all fillings are sorted by two scores.
+~ score@5
 = 1xqiqjuh | We prove the formula.
 A complete proof | The page follows the proof of the three authors. | Only a few standard facts are quoted. | fill
++ Two facts are quoted and marked: the characterisation of Macdonald polynomials (Fact 5) and the meaning of the operation with $q$ and $t$ for fillings (Fact 8). The proof of the symmetry is given in outline, the two cancellations in full.
 = z2pxpe3t | The sum is symmetric because it is a sum of LLT-type polynomials, and 
 How the proof works | The polynomials are characterised by three properties. One checks that the sum over fillings has all of them. <b>Symmetric</b> means that the variables may be exchanged. <b>Sign-reversing involutions</b> cancel terms in pairs. | If a description fits only one object, checking the description is enough. | cancel
++ An <b>involution</b> is a rule that pairs things up: applying it twice leads back to the start. <b>Sign-reversing</b> means that partners have opposite signs, so that they disappear from the sum. That is the most important tool of this page.
+~ cancel
 = rrb8kti | block 1. Introduction
 Fill boxes and count | The section defines the two scores and states the theorem. | You can follow it with pencil and paper. | fill
++ All you need is a shape, some numbers, and patience. At the end of the section a small example is worked out completely, so that you can check your understanding.
 = 1s4wh5mj | Take a shape \mu of boxes.
 A shape | For example $\mu=(3,2)$: five boxes in two rows. | It is the only thing that is given. | fill
++ A shape is given by the lengths of its rows, for example $\mu=(3,2)$: three boxes below, two above. No row may be longer than the one below it.
 = 1fmnd971i | We draw the longest row at the bottom and all rows start at the left.
 How it is drawn | The long row is at the bottom, like a wall that gets narrower towards the top. | “Above” and “below” will matter. | fill
++ Many books draw the longest row at the top. Here it is at the bottom, because “above” and “below” will have a meaning: we will compare each box with the one it stands on.
 = 1bpqnug19 | Write a number 1,2,3,\dots into each box, in any way you like.
 Any numbers | There is no rule at all. The same number may occur many times. | So there are very many fillings. | fill
++ The numbers may be large or small, equal or different. For the shape $(3,2)$ and the numbers 1 to 4 there are already $4^5=1024$ fillings. The formula adds up all of them, without exception.
 = 1kcgqbmj | This is a filling \sigma .
 The name | $\sigma(u)$ is the number in the box $u$. | It is used in all formulas. | fill
++ In the formulas $\sigma(u)$ is the number in the box $u$. The Greek letter is only a name for the whole filling.
 = 1yde20mu | For each filling we count two things.
 Two scores | One looks at columns, the other mostly at rows. | They will be the exponents of $t$ and $q$. | try-0
++ Both counts can be done with pencil and paper. The picture “Score one filling” does it once slowly.
+~ score
 = 18ke2k9d | The first count.
 The first score | It is called the major index. | It generalises an old count for words. | try-0
++ It looks at each column separately. The name “major index” has nothing to do with “large”: it honours Percy MacMahon, who was a major in the British army.
 = tmbfjw2d | A box u that is not in the bottom row is a descent if its number is la
 Descents | Compare a box with the one directly below. If the upper number is larger, it is a descent: going down, the number gets smaller. | Boxes in the bottom row cannot be descents. | try-0
++ Example: in a column with 1 below and 4 above it, the box with 4 is a descent. If both numbers are equal, it is not one.
+~ score@2
 = 1nfpu521 | Each descent contributes the number of boxes from u up to the top of i
 Points for a descent | One point for the box itself and one for each box above it. A descent in the second row of a column with four boxes gives 3 points. | High columns can give many points. | try-0
++ So a descent low down in a high column counts more than one at the top. You can imagine that each descent lifts everything that stands on it.
+> column from bottom to top: $2,\ 5,\ 3,\ 4$ | four boxes
+> $5>2$: descent, with $5,3,4$ from it upwards | 3 points
+> $3\le5$: no descent | 0 points
+> $4>3$: descent at the top | 1 point
+> $\mathrm{maj}=3+1=4$ | the sum for this column
 = 1ncpvgrm | The sum is \mathrm{maj}(\sigma) .
 The sum | Add the points of all descents. | It is the first score. | try-0
++ If a shape has several columns, their values are added. So maj does not notice how the columns are arranged next to each other.
+? A column holds, from bottom to top, 1, 2, 3. What is maj? | 3 | 2 | 6 | 2 is a descent with 2 boxes from it upwards, 3 is one with 1 box: $2+1=3$.
 = 13xmt1je | The second count.
 The second score | It counts special triples of boxes. | It is less obvious than the first. | try-0
++ The first count compares numbers above each other. The second one mostly compares numbers next to each other, but it also looks at the row below. That is what makes it surprising.
+~ score@3
 = rbshme2f | Take a box u with number x , the box below it with number y , and a bo
 Three boxes | One box, the box below it, and another box in the same row as the first, to its right. | They form an L-shaped pattern. | turn
++ In the shape $(3,2)$ there is only one triple: the two upper boxes and the lower left one. In a shape with rows of length 5 and 4 there are $3+2+1=6$ triples.
 = 4boqxcd | This is a triple.
 A triple | Each box above the bottom row belongs to as many triples as there are boxes to its right. | We look at the three numbers. | turn
++ The three boxes form a corner like the letter Γ. We only look at the order of the three numbers, not at how large the differences are.
+~ truth
 = 17uytrz4f | It is an inversion triple if going around it from x to z to y and back
 Going around in a circle | Walk $x\to z\to y\to x$. If the numbers go down all the way, except for one jump back up, the triple counts. For $x=3,z=2,y=1$ it counts, for $x=1,z=2,y=3$ it does not. | Only the direction of the circle matters, not the starting point. | turn
++ The three conditions describe the same thing with three different starting points: walking round $x\to z\to y\to x$ you go down twice and jump up once. If you went up twice and down once, the triple would not count.
+> $x=1,\ z=3,\ y=2$: $1\to3\to2\to1$ | one jump up, then twice down: it counts
+> $x=1,\ z=2,\ y=3$: $1\to2\to3\to1$ | twice up, once down: it does not count
+> $x=3,\ z=2,\ y=1$: $3\to2\to1\to3$ | twice down, one jump up: it counts
+~ truth
 = bzkahf22 | In the bottom row also count each pair in which the left number is lar
 The bottom row | There are no boxes below, so we just count pairs in the wrong order. | It completes the definition. | try-0
++ For the bottom row 2, 1, 3 there is one such pair (2 before 1). This is the ordinary number of inversions of a list.
+~ score@4
 = n9yp3bo | The total is \mathrm{inv}(\sigma) .
 The second score is done | Add the triples and the pairs. | Both scores are whole numbers from 0 upwards. | try-0
++ So inv is the number of inversion triples plus the number of inversions in the bottom row. It is always a whole number from 0 upwards.
 = nnbhyj1b | C_\mu=\sum_\sigma q^{\mathrm{inv}(\sigma)}\,t^{\mathrm{maj}(\sigma)}\,
 The sum over all fillings | Each filling contributes $q$ to the second score, $t$ to the first score and its variables. | It is the right side of the theorem. | fill
++ Each filling gives one term: a power of $q$, a power of $t$, and a product of variables that tells which numbers were used. The filling in the picture gives $q^2t\cdot x_1^2x_2x_3x_4$.
++ The letter $C$ stands for “combinatorial”: it is the candidate that has to be compared with Macdonald’s polynomial.
+~ score@5
 = 7gh9cqu | \widetilde H_\mu=C_\mu for every shape \mu .
 The theorem | The complicated polynomial of Macdonald is exactly this sum. | It is Theorem 1. | fill
++ On the left stands an object that was defined by its properties; for years nobody could write it down directly. On the right stands a sum that a child could calculate for small shapes. The rest of the page proves that they are equal.
 = jg8ekvj | There are six fillings.
 A small example | The shape has two boxes in the bottom row and one above, and the numbers 1, 2, 3 are used once each. There are $3!=6$ ways. | We compute all scores. | six
++ Three boxes, the numbers 1, 2, 3 once each: 3 choices for the top box, 2 for the next, 1 for the last.
+~ six
 = e26sj3n | Their terms are 1 , q , q , t , t and qt .
 The six terms | For example the filling with the bottom row $1,2$ and 3 on top has a descent, so maj is 1. | You can check them in the picture. | six
++ We calculate two of them; the others work in the same way.
+> top 3, below 1 and 2 | $3>1$: descent, maj $=1$; the bottom row $1,2$ is in order, inv $=0$
+> term $t$ | one factor $t$, no $q$
+> top 1, below 3 and 2 | $1\le3$: no descent; in the bottom row 3 stands before 2, inv $=1$
+> term $q$ | one factor $q$, no $t$
+> top 3, below 2 and 1 | a descent and an inversion: term $qt$
+~ six
 = 1e06jqrz | So the number in front of x_1x_2x_3 is 1+2q+2t+qt .
 The coefficient | Add the six terms. | It agrees with Macdonald’s polynomial. | six
++ Equal terms are collected. This number is the same for every choice of three different variables; that is a first sign of symmetry.
 = 1hmjlypw | For q=t=1 this is 6 , the number of fillings.
 A check | If both variables are 1, each filling counts 1. | The sum of the coefficients is $1+2+2+1=6$. | six
++ This holds for every shape: at $q=t=1$ both counts become invisible, and the formula just counts fillings.
 = 1qyy84um | block 2. Inversion triples
 Another view of the second score | For the proof triples are not convenient. We describe the same score with pairs. | It is the first technical step. | line
++ The definition with triples is short but unhandy in proofs. We now describe the same number with <b>pairs</b> of boxes, because pairs are easier to follow when one letter is changed.
 = 1khhgbn10 | For the proofs we need another description.
 A new description | We introduce a relation between boxes. | It replaces the triples. | line
++ In this section nothing is changed. The same score is only counted in another way, as one can count the people in a hall by rows or by columns.
 = 1tvzk7y2p | Two boxes attack each other if they share a row, or if their rows are 
 Attacks | A box attacks the others in its row, and those in the row below that lie further left. | So only near boxes attack each other. | line
++ In the picture you can choose a box and see its “field of view”. It contains the boxes that follow in reading order, up to just before the box directly below.
+~ attack
+? In the shape (3,2), which boxes does the upper left box attack? | Only the upper right box | The box below it | All lower boxes | It attacks the rest of its row. In the row below only boxes further left count, and there are none.
 = 1ff2j6z1g | Read the boxes row by row from the top, each row from left to right.
 Reading order | From left to right and from top to bottom, as in a book. | It decides which box of a pair comes first. | line
++ So the order begins at the top left and ends at the bottom right, as on a printed page. “First” and “last” always refer to this order.
+~ attack
 = 25f7x526 | If of two attacking boxes the first one in this order has the larger n
 Inversions | The first box has the larger number. In the word $3\,1$ there is one inversion. | It is a simple notion. | line
++ An inversion is therefore a pair that sees each other and stands in the wrong order. Two boxes that do not see each other never form one, whatever numbers they hold.
 = 1vryntn12 | For numbers x,y let I(x,y)=1 if x\gt y and 0 otherwise.
 A short notation | $I(3,1)=1$ and $I(1,3)=0$ and $I(2,2)=0$. | It lets us write sums. | line
++ This abbreviation turns statements into numbers: “true” is 1 and “false” is 0. Then one can add statements.
 = 1wovejk1c | The arm of a box is the number of boxes to its right in the row.
 The arm | The leftmost box of a row of length 5 has arm 4. | It appears in the correction below. | line
++ In a row of five boxes the arms are 4, 3, 2, 1, 0 from left to right. The arm tells how many triples begin at this box.
+~ attack
 = 9049r021 | \mathrm{inv}(\sigma) is the number of all inversions minus the sum of 
 The new formula | Count all inversions and subtract the arms of the descents. | It is Lemma 3. | line
++ In short: count too much, then subtract exactly the surplus. The surplus comes from the descents, and that is why both counts are connected.
+> upper row $1,4$, lower row $2,1,3$ | the filling from the picture
+> pairs that see each other in the wrong order | $4$ (upper right) and $2$ (lower left); $2$ and $1$ below: 2 inversions
+> descents: only $4$ above $1$, with arm $0$ | nothing to subtract
+> $\mathrm{inv}=2-0=2$ | the same as with triples
 = 96gsig1g | Take a triple with x on the upper left, y below it and z on the right.
 Look at one triple | $x$ is upper left, $y$ below it and $z$ on the right. | We compare both descriptions. | turn
++ We go through all triples and compare what each of them contributes in the two ways of counting.
+~ truth
 = 1wnr7uy | It contains two attacking pairs, x,z and z,y .
 Two attacking pairs | $x$ attacks $z$ in the same row, and $z$ attacks $y$ in the next row. | $x$ and $y$ do not attack each other. | turn
++ $x$ and $z$ share a row. $z$ lies in the upper row further to the right than $y$, so $z$ attacks $y$. But $x$ stands directly above $y$, and these two do not see each other.
 = 1bleupa1p | Every attacking pair that is not in the bottom row is in exactly one t
 Every pair is in one triple | So we can sort the pairs by triples. | Nothing is counted twice. | turn
++ Take a pair and ask for the third box: for two boxes in the same row it is the one below the left box; for two boxes in neighbouring rows it is the one above the lower box. So the triple is determined.
 = 10jpzer1r | If x is a descent, then it is the upper left box of as many triples as
 Descents and triples | A box with arm 4 is the corner of 4 triples. If it is a descent, we subtract 1 for each of them. | It explains the correction. | turn
++ Therefore subtracting the arm is the same as subtracting 1 in each of these triples. Now everything has been distributed to the triples.
 = jcf0o72d | So the difference consists of two parts: the inversions in the bottom 
 Two parts | The bottom row is the same in both descriptions. | Only the triples have to be compared. | turn
++ If this number is 1 for the inversion triples and 0 for all others, both ways of counting agree.
 = ybnbcg9 | I(x,z)+I(z,y)-I(x,y).
 The contribution of a triple | Two inversions may be present, and 1 is subtracted if $x$ is a descent. | We show that this is 0 or 1. | turn
++ The first two terms are the inversions in the triple, the last one is the correction for a descent. In the picture you can try all combinations; you will only find 0 and 1.
+~ truth
 = j874b922 | If x\gt y , then z cannot satisfy both z\geq x and z\leq y , so at lea
 If x is larger than y | $z$ is below $x$ or above $y$ (or both). | So the number is at least 0 and at most 1. | turn
++ If $x>y$, there is no room for a $z$ that is at least $x$ and at most $y$. So $z<x$ or $z>y$, and that is at least one inversion. One is subtracted for the descent.
+~ truth
 = a7tpha1g | If x\leq y , then x\gt z and z\gt y cannot both be true, so at most on
 If x is not larger than y | Then nothing is subtracted, and at most one inversion is possible. | Again 0 or 1. | turn
++ Now nothing is subtracted. Two inversions would mean $x>z>y$, but $x\le y$ excludes this.
 = 18ttk26k | Hence the number is 0 or 1.
 Always 0 or 1 | So a triple counts once or not at all. | It fits the first definition. | turn
++ So a triple can never contribute 2 or $-1$. That is what makes the count well behaved.
 = 1a782641b | It is 1 exactly for x\gt z\gt y , for x\leq y\lt z and for z\lt x\leq 
 When it is 1 | These are exactly three orders of the numbers. | Compare with the definition. | turn
++ Let us go through the case $x>y$ once.
+> $x=3,\ y=1$, so $1$ is subtracted | a descent
+> $z=2$: $I(3,2)+I(2,1)-1=1+1-1=1$ | $x>z>y$: it counts
+> $z=4$: $I(3,4)+I(4,1)-1=0+1-1=0$ | it does not count
+> $z=1$: $I(3,1)+I(1,1)-1=1+0-1=0$ | equal numbers: it does not count
 = 1oguvmbr | These are the inversion triples.
 The same triples | Both descriptions agree. | The lemma is proved. | turn
++ Compare with the three conditions in Section 1: they are the same, only written in another order. So Lemma 3 is proved.
 = 165dyco18 | block 3. Characterisation of Macdonald polynomials
 How to recognise Macdonald’s polynomials | They are described by three properties. | It is the plan for the rest of the proof. | try-2
++ How can one prove that two polynomials are equal without calculating them? By a list of properties that only one polynomial can have. It is like identifying a person by height, eye colour and fingerprint.
 = 1gr5cez1t | A polynomial in the x_i is symmetric if exchanging variables does not 
 Symmetric polynomials | $x_1+x_2$ and $x_1x_2$ are symmetric, $x_1-x_2$ is not. | Macdonald’s polynomials are symmetric. | line
++ For the sum over all fillings this is not obvious at all: exchanging the numbers 1 and 2 in a filling changes both counts. Section 5 shows why the sum does not change.
 = 5e54mb2d | For a shape \rho let m_\rho be the sum of all different products of po
 The simplest ones | For $\rho=(2,1)$: $x_1^2x_2+x_1x_2^2+\cdots$ | They are the building blocks. | try-2
++ For $\rho=(2,1)$ and three variables: $x_1^2x_2+x_1^2x_3+x_2^2x_1+x_2^2x_3+x_3^2x_1+x_3^2x_2$. So $\rho$ only tells which exponents occur, not where.
 = kg9ny919 | Every symmetric polynomial is a combination of these.
 Everything is a combination | The coefficients of the $m_\rho$ describe a symmetric polynomial completely. | So we can ask which of them occur. | try-2
++ To know a symmetric polynomial it is enough to know one coefficient for each shape $\rho$. So “only these $m_\rho$ occur” is a strong statement.
 = uheq0a1a | It is also a polynomial in the power sums p_k=x_1^k+x_2^k+\cdots .
 Power sums | $x_1x_2+\cdots=\frac12(p_1^2-p_2)$. | They are another set of building blocks. | try-2
++ $p_1=x_1+x_2+\cdots$ and $p_2=x_1^2+x_2^2+\cdots$. We write $x_1x_2+x_1x_3+\cdots$ with them.
+> $p_1^2=(x_1+x_2+\cdots)^2$ | multiply out
+> $=p_2+2\,(x_1x_2+x_1x_3+\cdots)$ | squares and mixed products
+> $x_1x_2+x_1x_3+\cdots=\frac12(p_1^2-p_2)$ | solve for the mixed products
 = fjf6mm17 | We need an unusual operation: multiply each p_k by q^k-1 .
 An unusual operation | First write the polynomial with power sums, then multiply each of them. | It makes many coefficients disappear. | cancel
++ Why would anybody do this? In this operation some coefficients become 0, and which ones do so tells a lot about the polynomial. It is like shining a special light on a banknote: a hidden pattern appears.
+~ powers
 = 1y8eqpf17 | We write f^{(q)} for the result, and f^{(t)} if we use t^k-1 instead.
 A notation | The small letter in brackets tells which variable is used. | It is needed for two of the three properties. | cancel
++ In the picture you see what happens to the coefficients of $x_1^2$ and $x_1x_2$ in two simple examples.
+> $f=\frac12(p_1^2-p_2)$ | the example from above
+> $f^{(q)}=\frac12\bigl((q-1)^2p_1^2-(q^2-1)p_2\bigr)$ | multiply each $p_k$ by $q^k-1$
+> coefficient of $x_1^2$: $\frac12(q-1)\bigl((q-1)-(q+1)\bigr)=1-q$ | it was 0 before
+> coefficient of $x_1x_2$: $(q-1)^2$ | it was 1 before
+~ powers
 = 166siof2y | We compare shapes: \rho\leq\mu means that for each j the first j rows 
 Comparing shapes | $(2,1,1)\le(2,2)\le(3,1)\le(4)$: the first rows get longer. | It tells which shapes are “flatter”. | try-2
++ This is called the dominance order. Two shapes can also be incomparable, for example $(3,1,1,1)$ and $(2,2,2)$: after one row the first has more boxes, after three rows the second.
+~ dominate
+? Which of these shapes is the smallest in this order? | (1,1,1,1) | (4) | (2,2) | Its first rows always contain the fewest boxes.
 = pthcfx16 | The reflected shape \mu' has the columns of \mu as rows.
 The reflected shape | $(3,1)$ becomes $(2,1,1)$. | It is needed for one of the properties. | try-2
++ Reflecting $(3,2)$ gives $(2,2,1)$: two columns of height 2 and one of height 1.
 = 12c4jzgn | Fact 5 (quoted without proof).
 A borrowed characterisation | It is the modern definition of these polynomials. | The page quotes it. | try-2
++ Macdonald’s own definition is a little different, but equivalent. This form with $q$ and $t$ playing equal roles is due to Mark Haiman.
 = spn1re1n | \widetilde H_\mu is the only symmetric polynomial with these propertie
 Only one | No other symmetric polynomial has all three properties. | So it is enough to check them. | try-2
++ So we may forget what $\widetilde H_\mu$ is. We only have to check that our sum $C_\mu$ is symmetric and has the three properties.
 = 18qlfvj14 | in \widetilde H_\mu^{(q)} only m_\rho with \rho\leq\mu' occur,
 Property 1 | After the operation with $q$ only shapes below the reflected shape are left. | It is the first triangularity. | cancel
++ So after the operation with $q$ most of the possible terms are gone; only the flat shapes up to $\mu'$ remain. This is the first test. It will be passed by means of the first cancellation (Section 7).
+~ dominate
 = to4ugm14 | in \widetilde H_\mu^{(t)} only m_\rho with \rho\leq\mu occur,
 Property 2 | After the operation with $t$ only shapes below the shape itself are left. | It is the second triangularity. | cancel
++ It looks like the first test with $q$ replaced by $t$ and rows by columns. But the counts inv and maj are defined quite differently, so it needs its own proof (Section 8).
+~ dominate
 = 1cl3o3am | the coefficient of x_1^n is 1.
 Property 3 | It fixes the scale. | It is the easiest one. | cancel
++ The first two properties would also be satisfied by twice the polynomial. The third one excludes this.
 = 19v26z81i | So we have to show that C_\mu is symmetric and passes the three tests.
 What has to be done | Symmetry and three tests. | Each gets its own section. | cancel
++ Four tasks: the symmetry in Sections 4 and 5, the first test in Section 7, the second in Section 8, and the third in the next line.
 = 1u4rcz92a | The third test is easy: only the filling with 1 in all boxes gives x_1
 The third test | If only ones are used, there are no descents and no inversions. So the term is $x_1^n$ with coefficient 1. | One test is passed already. | fill
++ With only ones no number is larger than another. So there are no descents and no inversions, and the single term is $q^0t^0x_1^n$.
 = 1toz5qpk | block 4. A symmetry lemma
 Points on a line | A little problem that contains the reason for the symmetry. | It is a beautiful argument on its own. | line
++ This section has nothing to do with shapes. It contains a small, beautiful fact about points on a line, which will be the reason for the symmetry.
 = ucfyqd1a | It is enough to exchange neighbours, the numbers k and k+1 .
 Only two numbers | If neighbours can be exchanged, all numbers can, one step after the other. | So we look at $k$ and $k+1$ only. | line
++ Every rearrangement can be made by exchanging neighbours, as one can sort books on a shelf by swapping two adjacent ones. So it is enough to show that $x_k$ and $x_{k+1}$ may be exchanged.
 = y91ucy24 | In the end everything comes down to a pretty statement about two numbe
 The plan | The boxes will become points, and attacks will become short distances. | It simplifies the picture. | line
++ The two numbers will be called 1 and 2, the boxes become points, and “attack” becomes “less than 1 apart”.
+~ line
 = x5s7qgz | Let b_1\lt b_2\lt\cdots\lt b_n be points on a line.
 Points on a line | Their positions can be any real numbers. | They stay fixed for the moment. | line
++ Their distances may be arbitrary. Think of people standing along a street.
 = 1sn52yak | Write 1 or 2 at each point.
 Write 1 or 2 | There are $2^n$ ways. | They are the words that we count. | line
++ So each person holds a card with 1 or 2. There are $2^n$ ways to hand out the cards.
 = zsyuw21c | An inversion is a 2 to the left of a 1 at a distance less than 1.
 Inversions | A 2 on the left and a 1 on the right count only if the points are close. | Think of short-sighted people who see only up to a distance of 1. | line
++ Imagine that everybody can see only up to a distance of less than 1. Then a pair counts only if the two see each other, the left one has 2 and the right one 1.
+~ line
 = ip223u2n | Let G be the sum of q^{\text{number of inversions}}\,x_1^{\text{number
 The sum | Each word contributes $q$ to the number of inversions, and we also record how many ones and twos there are. | We want to show a symmetry. | line
++ For two points that see each other the four ways are 11, 12, 21, 22.
+> $11\to x_1^2$, $\ 12\to x_1x_2$ | no inversion
+> $21\to q\,x_1x_2$ | one inversion
+> $22\to x_2^2$ | no inversion
+> $G=x_1^2+(1+q)\,x_1x_2+x_2^2$ | exchange $x_1$ and $x_2$: nothing changes
 = 44yq0az | G does not change if x_1 and x_2 are exchanged.
 The claim | There are as many words with 3 ones and 5 twos as with 5 ones and 3 twos, for each number of inversions. | It is Lemma 6. | line
++ In the picture each row of the table belongs to a number of ones. The rows for 0 and 5, for 1 and 4, for 2 and 3 are always equal, wherever you put the last point.
+~ line
 = lk6e8ch | We use induction on n .
 Add one point at a time | We assume the claim for fewer points. | The last point is treated separately. | line
++ For one point $G=x_1+x_2$, which is symmetric. Now we assume the claim for all smaller numbers of points.
 = ve0yi11i | If the last point sees no other point, then it causes no inversions.
 A lonely point | Nobody sees it. So it has no influence on the inversions. | It is the simple case. | line
++ It is too far away from everybody. Whether it holds 1 or 2, no inversion arises. This is the easy situation, and we will try to reach it.
 = zmx7cu1d | So G=(x_1+x_2)\,G' , where G' belongs to the other points, and we are 
 A factor | The last point contributes $x_1$ or $x_2$ freely. | A product of symmetric factors is symmetric. | line
++ The last point contributes $x_1$ or $x_2$, the others contribute $G'$. By assumption $G'$ is symmetric, and so is the product.
 = 1hzpg6xz | Otherwise move the last point to the right.
 Push the point away | If it is not alone, move it slowly to the right. | We watch what changes. | line
++ The idea: we do not calculate $G$ itself but only how it changes when the last point is pushed away. If each change is symmetric, and the end is symmetric, then so was the beginning.
+~ push@0
 = 18umnqa1w | Nothing changes until it loses sight of a point b , the leftmost one t
 The first change | At some moment it no longer sees the point furthest to the left. | Until then all inversions are the same. | line
++ While the last point moves, the number of points that it sees changes only at certain moments. Between these moments $G$ stays exactly the same.
+~ push@0
 = 8g4ayx1z | At this moment only those words lose an inversion that have 2 at b and
 Which words change | Only those in which these two points formed an inversion: 2 on the left and 1 on the right. | All others stay as they are. | line
++ In all other words $b$ and the last point do not form an inversion, so nothing is lost when they no longer see each other.
+~ push@1
 = qjjshnx | Let r-1 be the number of points in between.
 The points in between | There are $r-1$ of them. | They matter for the count. | line
++ We give this number the name $r-1$, because together with the pair itself there will be $r$ inversions.
 = 17iax2xr | They see both b and the last point.
 They see both | They are closer to each of the two points than these are to each other. | So they interact with both. | line
++ They lie between $b$ and the last point, and these two are less than 1 apart. So the distances to both are even smaller.
+~ push@2
 = 1xmwz5g24 | Each of them is in exactly one inversion with these two: a 1 with the 
 Exactly one inversion each | If the point holds 1, the 2 on the left forms an inversion with it. If it holds 2, it forms one with the 1 on the right. | It does not matter which letter it holds. | line
++ This is the heart of the lemma: the points in between always contribute the same number, whatever cards they hold. So they do not disturb the symmetry.
+~ push@2
 = 1t3y0ab1z | Points to the left of b do not see the last point, and with the 2 at b
 Points further left | They cannot see the last point, and before a 2 nothing can be an inversion. | They do not matter. | line
++ To the right of them stands the 2 at $b$. An inversion needs a 1 on the right. And the last point is out of their sight.
 = 174uffd1t | So before the change these words contribute q^r\,x_1x_2\,G'' , and aft
 Before and after | The two points contribute $r$ inversions before the change and $r-1$ afterwards. | The rest is the same sum for fewer points. | line
++ Count the inversions in which $b$ or the last point takes part: one for each of the $r-1$ points in between, and one for the pair itself.
+> before: $(r-1)+1=r$ inversions | the pair still sees each other
+> after: $r-1$ inversions | only the points in between are left
+> $q^r\to q^{r-1}$ | for exactly these words
+~ push@4
 = 32fb0f18 | Here G'' belongs to the points without b and the last one.
 The smaller sum | Two points have been removed. | The assumption applies to it. | line
++ These points are free: they may hold any cards, and they form inversions among themselves as usual. That is the same problem with two points fewer.
 = wk29fx19 | The difference (q^r-q^{r-1})\,x_1x_2\,G'' is symmetric by induction.
 The difference is symmetric | It is a symmetric factor times a symmetric polynomial. | It is the key step. | line
++ $x_1x_2$ is symmetric, $G''$ is symmetric by assumption, and $q^r-q^{r-1}$ contains no $x$ at all.
 = 1txwen1p | So G is symmetric before the change exactly if it is symmetric afterwa
 Symmetry is not affected | Adding something symmetric does not change whether a sum is symmetric. | So we can go on pushing. | line
++ Symmetric plus symmetric is symmetric. So the question “is $G$ symmetric?” has the same answer before and after.
 = nvhyasz | Continue until the last point sees nobody.
 In the end | The last point is alone, and there the claim is known. | Lemma 6 is proved. | line
++ After finitely many such moments the last point sees nobody, and there the answer is yes. So it was yes all the time. The lemma is proved.
+~ line
 = xy9owh11 | block 5. Symmetry of the generating function
 The sum over fillings is symmetric | We translate boxes into points. | Then the lemma does the rest. | line
++ We now translate a shape into points on a line. The picture shows how the boxes are unrolled.
+~ unroll
 = 1y3ns2zl | Theorem 7 (proof sketched).
 A theorem with a sketched proof | Only the main steps are given. | The idea is simple. | line
++ The full proof has a few more cases with equal numbers. The main thoughts are all here.
 = 1p37wxcp | C_\mu is a symmetric polynomial.
 The claim | Exchanging two variables does not change the sum. | It is needed for the characterisation. | line
++ So the variables may be exchanged although a single filling is not symmetric at all. Only the whole sum has this property.
 = kjfwfx1e | Even the part of C_\mu with a fixed set of descents is symmetric.
 Even more | It is true for each fixed pattern of descents. | It is important for the proof. | line
++ This is stronger: if one collects only the fillings with descents at certain fixed places, their sum is already symmetric. The proof even needs this, because it treats each set of descents separately.
 = gd1b9md | Sketch of proof.
 The steps | Boxes on a line, two numbers, forced pairs, free boxes. | They follow now. | line
++ Four steps lead from fillings to the lemma about points: unroll, reduce to two numbers, remove forced pairs, use the lemma.
 = bmaqcc | Boxes on a line.
 From boxes to points | We need positions such that attacks become short distances. | It is a neat construction. | line
++ We look for positions such that two boxes attack each other exactly if their points are less than 1 apart.
+~ unroll@0
 = 1iytwmi39 | Put the boxes on a line in reading order, so that the distance from a 
 The positions | Write all rows one after the other on one line, evenly spaced, so that a box and the one below it have distance 1. | It is like unrolling the shape. | line
++ For rows of length at most 3 let neighbouring positions be $\frac13$ apart, and leave a gap where a shorter row has no box. Then the box below is always exactly three steps further on.
+~ unroll@2
 = i0w7u51o | Then two boxes attack each other exactly if their distance is less tha
 It fits | Two boxes in a row have a distance below 1, and so has a box and those in the next row further left. | Attack means distance less than 1. | line
++ In the picture box 2 sees up to just before the box directly below it. These are the rest of its row and, in the next row, the boxes further to the left: exactly the attacked ones.
+~ unroll@3
 = 1jm177be | Only two numbers.
 Reduce to two numbers | All other numbers stay fixed. | It simplifies the problem. | line
++ As in Section 4 it is enough to exchange two neighbouring numbers, for example 3 and 4.
 = 1bbdxaj1b | Fix the set of descents, and fix all numbers except k and k+1 .
 What is fixed | The places of the descents and all numbers except two neighbours. | We only decide where $k$ and $k+1$ stand. | line
++ So all boxes with 1, 2, 5, 6, … stay as they are. We only decide which of the remaining boxes get 3 and which get 4.
 = fy4xvd1c | Pairs with another number contribute the same for k and k+1 .
 Other numbers do not notice | 5 is larger than both 3 and 4, and 2 is smaller than both. | So these comparisons do not change. | line
++ Compared with 2, both 3 and 4 are larger; compared with 5, both are smaller. So the exchange is invisible for all pairs with another number.
 = 2g1v6510 | So we need only look at the boxes with k and k+1 .
 The relevant boxes | Only those that hold one of the two numbers. | All others are ignored. | line
++ The other boxes contribute a constant factor. We may erase them from the line.
 = 23lmwsn | We call these numbers 1 and 2.
 New names | $k$ becomes 1 and $k+1$ becomes 2. | It is the language of the lemma. | line
++ $k$ becomes 1 and $k+1$ becomes 2. Now we have exactly the cards of Section 4, but there may still be conditions because of the descents.
 = iobjtc2i | If one of these boxes stands directly on another and is a descent, the
 Forced pairs | If the upper box must be larger, there is only one possibility. | Such pairs are not free. | line
++ “Descent” means that the upper number is larger. With only two numbers there is just one possibility. Such a pair has no freedom.
 = 1nay74c31 | A third box that sees both of them, or only one, forms with this pair 
 They do not disturb | A third box sees them in the same way, whatever it holds. | It is the same argument as in the lemma. | line
++ This is the same observation as for the points between $b$ and the last point: whatever the third box holds, the number of inversions with the pair stays the same.
+~ push@2
 = mtt5j61m | (If it lies between them, it sees both, and there is exactly one inver
 Why | A box in between always forms one inversion with the pair. | So the number is constant. | line
++ If it holds 1, it forms one with the 2, if it holds 2, one with the 1.
 = xhutxpm | So we can remove such pairs.
 Remove them | They contain one 1 and one 2, which is symmetric anyway. | We can forget them. | line
++ A forced pair always contributes $x_1x_2$ and a fixed power of $q$. Both are symmetric, so we can take them out of the sum.
 = 6vk9xl1j | What is left are runs of boxes on top of each other without descents.
 What is left | Boxes on top of each other without descents. | There can still be conditions. | line
++ A run is a piece of a column in which every box stands on the next one and no descent occurs.
 = 1v3b0ox10 | In them the numbers do not increase upwards.
 Not increasing upwards | It is what “no descent” means. | It is a weaker condition. | line
++ “No descent” only forbids that the upper number is larger. Equal numbers are allowed, and that is inconvenient for the counting.
 = 1t0e9gr2d | A general principle allows us to reverse the order of the numbers and 
 A trick | One can turn the order around and count equal numbers as descents. | It is a known symmetry of such sums. | line
++ The principle is known for so-called quasisymmetric functions: replacing “at most” by “less than” everywhere does not destroy symmetry, if the order of the numbers is reversed at the same time.
 = 6teaat11 | After that all runs are strictly descending.
 Now everything is strict | Each upper number is really different from the lower one. | It is a stronger condition. | line
++ Now each upper number is really different from the one below. With only two numbers that is a very strong condition.
 = hvp5s52d | In a strict run with two numbers there are at most two boxes, again fo
 At most two boxes | With only two different numbers a strict run has at most two boxes. These are forced pairs again. | They are removed too. | line
++ A strict run of three boxes would need three different numbers. So there are at most two boxes in a run, and then they are forced.
 = gxnc0d1a | Now only single boxes are left that may hold 1 or 2 freely.
 Free boxes | Each may hold 1 or 2. | No condition is left. | line
++ All conditions have disappeared. Each remaining box may hold any of the two cards.
 = 1fzd1ejq | This is the situation of Lemma 6.
 Use the lemma | The points on the line are the remaining boxes. | The symmetry is proved. | line
++ Lemma 6 says that the sum over all cards is symmetric. So $C_\mu$ is symmetric, and even each part with a fixed set of descents. The first of the four tasks is done.
+~ line
 = ftnlt1i | block 6. Superization
 Letters with a sign | To pass the tests we need more letters. | It is the second big idea. | cancel
++ The next two tests speak about $C_\mu$ after the operation with $q$ or $t$. We need to know what this operation does to a sum over fillings. The answer: it allows negative letters.
 = w2ko9ov | We allow the letters 1,\bar1,2,\bar2,\dots .
 A larger alphabet | Each number exists in a normal and in a barred version. | The barred ones will bring minus signs. | cancel
++ $\bar1$ is read “one bar”. It is a new letter, not the number $-1$. But it will bring a minus sign into the sum.
+~ orders@0
 = 10uujc319 | The letter \bar a is called negative, and it has the size a .
 Size | $3$ and $\bar3$ have the same size. | The size decides about the variable. | cancel
++ For the variables only the size counts: $\bar3$ and $3$ both give $x_3$.
 = 1aua1rfp | We need an order of the letters.
 Which letter is larger? | We may choose the order as we like. The total does not depend on it. | Different orders are useful for the two tests. | cancel
++ To decide about descents and inversions we must know which of two letters is larger. Any order is allowed, and the sum is always the same. We will use this freedom and choose a different order for each test.
+~ orders
 = 1jo7es41t | Two equal negative letters count as “the first is larger”: I(\bar a,\b
 Equal letters | Two equal barred letters count as an inversion or descent, two equal normal ones do not. | It is the only special rule. | cancel
++ For positive letters equality never counts, for negative letters it always counts. This small asymmetry is exactly what makes the cancellations possible.
+> $I(2,2)=0$ | two equal positive letters: no inversion
+> $I(\bar2,\bar2)=1$ | two equal negative letters: an inversion
+> $I(2,\bar2)$ and $I(\bar2,2)$ | decided by the chosen order
 = 1x3ieew1p | With this rule descents, inversions and both counts are defined as bef
 The same scores | Everything else is defined as before. | So the old theorems still make sense. | cancel
++ So all previous results, for example Lemma 3 with the attacking pairs, remain true for the larger alphabet.
 = 1cuj81bn | Fact 8 (quoted without proof).
 A borrowed fact | It explains what the unusual operation means for fillings. | The page quotes it. | cancel
++ This fact is known as superization. It holds for all sums of this kind, and its proof belongs to the general theory of symmetric functions.
 = shqxez1n | C_\mu^{(q)} is the sum over all fillings with positive and negative le
 The operation with q | We now allow barred letters and add up over all fillings. | The next line gives the weight. | cancel
++ So the strange operation on power sums becomes something concrete: more letters and a sign.
 = wd5qe613 | (-1)^{m}\,q^{\,p+\mathrm{inv}(\sigma)}\,t^{\,\mathrm{maj}(\sigma)}\,x^
 The weight of a filling | A minus sign for each barred letter, an extra $q$ for each normal letter, and the usual scores. | So there are positive and negative terms. | cancel
++ Let us read a small case: one box. Then $C=x_1+x_2+\cdots=p_1$.
+> $C^{(q)}=(q-1)\,p_1$ | the operation
+> positive letter $a$: $m=0,\ p=1$, term $q\,x_a$ | one factor $q$
+> negative letter $\bar a$: $m=1,\ p=0$, term $-x_a$ | one minus sign
+> together $(q-1)(x_1+x_2+\cdots)$ | the formula agrees
 = 16rlzu12a | Here m is the number of negative letters, p the number of positive one
 The letters explained | $m$ and $p$ count barred and normal letters. The bars do not matter for the variables. | It completes the formula. | cancel
++ Every box holds either a positive or a negative letter, so $m+p=n$.
 = m2epndt | For C_\mu^{(t)} replace the factor q^p by t^p .
 The operation with t | The extra factor is now $t$. | It is used for the second test. | cancel
++ So for the second test positive letters bring a factor $t$ instead of $q$. The rest of the term is the same.
 = 1ftbedk14 | Now there are many terms with plus and with minus.
 Many terms cancel | Plus and minus terms with the same weight disappear. | We must find the pairs. | cancel
++ With three sizes and six boxes there are $6^6=46{,}656$ fillings with signs. Nearly all of them will disappear.
 = 18dg1s614 | We look for pairs of fillings whose terms cancel.
 What we want | For almost every filling there should be a partner with the opposite sign. | Then only few fillings remain. | cancel
++ If every filling except a few has a partner with the opposite term, only those few are left. The partners must be found by a rule that works for all shapes.
+~ cancel
 = 678by222 | Such a pairing must change the number of negative letters by one and k
 How a partner must look | One bar is added or removed, and all exponents stay the same. | It is a strong condition. | cancel
++ If one letter changes from $a$ to $\bar a$, the factor $(-1)^m$ changes its sign, but $q^p$ or $t^p$ loses one factor. So one of the counts must grow by exactly 1 to make up for it.
+> $a\to\bar a$: $m\to m+1,\ p\to p-1$ | one letter changes
+> first test: $q^{p+\mathrm{inv}}$ must stay | so inv must grow by 1, maj must not change
+> second test: $t^{p+\mathrm{maj}}$ must stay | so maj must grow by 1, inv must not change
 = 1dhh80br | block 7. The first triangularity
 The first test | We use attacking boxes with letters of the same size. | It proves property 1. | cancel
++ The first test needs a change that creates exactly one inversion and no descent. The idea: look for two boxes of equal size that attack each other.
+~ cancel
 = 1a1kz4a1w | Let \sigma be a filling in which some two attacking boxes have letters
 Which fillings get a partner | Those in which two boxes that attack each other have the same size. | The others will survive. | cancel
++ If all boxes that see each other have different sizes, the rule does not apply; such a filling will survive.
+~ cancel
 = 18u59ngp | Let a be the smallest such size.
 Choose the size | The smallest one for which it happens. | A definite rule is needed. | cancel
++ There may be several attacking pairs of equal size. A rule must always choose the same one, also when it is applied to the partner. So we begin with the smallest size.
 = 1pfuvwx29 | Let v be the last box in reading order that is attacked by a box of th
 Choose the attacked box | The last one in reading order. | It leaves no freedom. | cancel
++ $v$ is the end of the last such pair. “Last” will be used in the proof: after $v$ there is no further attacked box of this size.
 = 1wfrtek1a | Let u be the last box before v that attacks v and has size a .
 Choose the attacker | The last box before it that attacks it and has the same size. | Now the pair is fixed. | cancel
++ Among all boxes of size $a$ that attack $v$ we take the one nearest to it. This too will be used.
 = 1h81pa3r | Change the sign of the letter in u .
 Change one letter | The attacker gets a bar or loses it. | It is a very small change. | cancel
++ From $a$ to $\bar a$ or from $\bar a$ to $a$. The sizes do not change, so in the partner the same boxes $u$ and $v$ are chosen, and applying the rule again leads back.
 = 89l4ee1j | This gives a partner whose term is the negative of the term of \sigma 
 The claim | The term changes only its sign. | It is Lemma 9. | cancel
++ In the picture you can see it for a shape with six boxes: two fillings, two opposite terms.
+~ cancel
 = c9n7iq18 | Let u have the letter a in \sigma and \bar a in the partner.
 Compare both fillings | They differ in one box only. | We check all scores. | cancel
++ It is enough to consider this direction, because partners play equal roles.
 = 1x36yqa1g | The number of negative letters changes by 1, so the sign changes.
 The sign | One more bar means one more factor $-1$. | It is what we want. | cancel
++ One letter more or less is negative: $(-1)^m$ changes its sign.
 = 1mf91qa1b | We need: the same descents, and exactly one inversion more.
 What must be shown | One normal letter is lost, which costs a factor $q$. So exactly one new inversion must appear. The descents must stay. | Then the weight is the same. | cancel
++ The factor $q^p$ loses one $q$. So inv must win one, and maj must stay the same.
 = egaecs2w | In our order a and \bar a are neighbours, and a letter to the left of 
 The two letters are neighbours | For a letter that comes first in a comparison it makes no difference which of them follows. | So many comparisons do not change. | cancel
++ For this test we use the order $1<\bar1<2<\bar2<\cdots$. No other letter fits between $a$ and $\bar a$.
+~ orders@1
 = 15yeh8xt | For x=a both are 0, for x=\bar a both are 1.
 Even for equal sizes | The special rule was chosen so that this works. | It is a small check. | cancel
++ $I(a,a)=0$ since equal positive letters do not count, and $I(a,\bar a)=0$ since $a$ is smaller. $I(\bar a,a)=1$ and $I(\bar a,\bar a)=1$.
+> $x$ smaller than $a$: $I(x,a)=I(x,\bar a)=0$ | both are larger than $x$
+> $x$ larger than $\bar a$: both are $1$ | both are smaller than $x$
+> $x=a$: both are $0$; $x=\bar a$: both are $1$ | the special rule
 = cdeyju10 | So the box above u does not notice the change.
 The box above | It is compared with $u$ as the first letter. | So it does not notice the change. | cancel
++ In the comparison “upper box against lower box” $u$ is the second letter. So whether the upper box is a descent does not change.
 = 1t9tc8j1j | In the other direction I(a,y) and I(\bar a,y) differ only if y has the
 The other direction | If $u$ comes first, a difference is possible, but only for letters of the same size. | We must look at these. | cancel
++ If $u$ comes first, the answers can differ: $I(a,a)=0$ but $I(\bar a,a)=1$. But for a $y$ of another size nothing changes.
 = 1gj3ior1c | The box below u comes after v in reading order and attacks v .
 The box below | It comes later than $v$ and is attacked by $v$. | We ask for its size. | cancel
++ We want to exclude that the box below $u$ has the size $a$. It lies directly beyond the field of view of $u$, while $v$ lies inside it.
+~ attack
 = 1ehi1g91i | (Remember that u sees all boxes between itself and the one below it.)
 Why it is attacked | All boxes between two boxes in a column see both of them. | It is the property of the line. | line
++ On the line of Section 5 the box below is exactly 1 away from $u$. Everything in between is less than 1 away from both.
+~ unroll@2
 = 1d7eu3s1p | If it had the size a , it would be in an attacking pair of size a and 
 Suppose it has the same size | Then it would be an attacked box of this size after $v$. | But $v$ was the last one. | cancel
++ Then $v$ would attack it, and both would have the size $a$. So it would be an attacked box of this size.
 = r879o8r | This contradicts the choice of v .
 Impossible | So the box below has another size. | It does not notice the change either. | cancel
++ $v$ was chosen as the <b>last</b> attacked box of size $a$. So the box below $u$ has another size, and $u$ is a descent before the change exactly if it is one afterwards.
 = dnfwpan | So the descents are the same.
 Descents are unchanged | So the first score is the same. | Half of the work is done. | cancel
++ So maj and the arms that are subtracted in Lemma 3 are the same. Only the number of inversions still has to be examined.
 = cfon4h1t | Only pairs in which u comes first can change, and only if the other bo
 Which inversions can change? | Only pairs in which $u$ comes first and the other box has the same size. | There are few of them. | cancel
++ In a pair in which $u$ comes second, nothing changes, by the first observation. In a pair in which it comes first, only a partner of size $a$ matters.
 = 1xg8tj61x | For w=v there is one new inversion, since I(a,\cdot)=0 and I(\bar a,\c
 The pair with v | With the bar it is an inversion, without it is not. | It is the one new inversion we need. | cancel
++ Before the change $u$ holds $a$, which is never larger than a letter of size $a$. Afterwards it holds $\bar a$, which always counts as larger. So the pair $u,v$ becomes an inversion.
+> before: $I(a,a)=0$ and $I(a,\bar a)=0$ | whatever sign $v$ has
+> after: $I(\bar a,a)=1$ and $I(\bar a,\bar a)=1$ | an inversion in both cases
+> difference $+1$ | exactly the factor $q$ that was lost
 = 1bdt33w1k | Another w of size a attacked by u cannot come after v , by the choice 
 Others after v | They are excluded by the choice of $v$. | One possibility is gone. | cancel
++ $w$ would be an attacked box of size $a$ after $v$. There is none.
 = z7czcm2j | If it came between u and v , it would attack v as well, because all bo
 Others before v | Such a box would attack $v$ too. | It would lie between $u$ and $v$. | cancel
++ All three would lie within one unit on the line, so $w$ would see $v$.
 = u4jtssy | Then w would have been chosen instead of u .
 Excluded as well | It would have been chosen instead of $u$. | So there is no other. | cancel
++ $w$ would be nearer to $v$ than $u$. But $u$ was chosen as the nearest.
 = ioorbov | So there is exactly one new inversion.
 Exactly one | The scores fit perfectly. | The lemma is proved. | cancel
++ So inv grows by exactly 1. The term keeps its powers and changes only its sign: the two partners cancel, and Lemma 9 is proved.
+~ cancel
 = 1e43bd81r | Fillings in which boxes that attack each other always have different s
 The survivors | No two boxes that attack each other have the same size. | We count what they can contain. | cancel
++ The cancellation has removed everything in which two boxes that see each other have the same size. In the activity the button “A survivor” shows such a filling.
+~ cancel
 = 1l5dfwj19 | In particular, in each row each size occurs at most once.
 In each row | All boxes of a row attack each other. So each size occurs at most once in a row. | It limits the numbers. | cancel
++ All boxes of a row see each other. So in a row of length 3 the sizes are three different numbers. This limits how often small sizes can occur.
+~ caps
 = 1wkn3z3v | In C_\mu^{(q)} only m_\rho with \rho\leq\mu' occur.
 Property 1 | Only small shapes occur. | It follows from a count. | cancel
++ The survivors are few, and they obey a rule. From this rule we now read off which exponents are possible.
 = pih1pz18 | Let the size i occur \rho_i times in a surviving filling.
 How often a size occurs | $\rho_i$ is the number of boxes with size $i$. | We want to compare this list with $\mu'$. | cancel
++ So $x_i$ has the exponent $\rho_i$. We may assume $\rho_1\ge\rho_2\ge\cdots$, because the polynomial is symmetric.
 = 6gbxsy17 | The sizes 1,\dots,j occur at most \min(j,\mu_i) times in row i .
 One row | It has $\mu_i$ boxes, and only $j$ different sizes are available. | So the smaller number is the limit. | cancel
++ In a row there are only $j$ different sizes up to $j$, each at most once. And there cannot be more than there are boxes.
+> row of length $5$, $j=2$ | at most the sizes 1 and 2, once each: 2 boxes
+> row of length $1$, $j=2$ | only 1 box
+> $\min(2,5)=2,\ \min(2,1)=1$ | the smaller number is the limit
+~ caps
 = v45d62t | So \rho_1+\cdots+\rho_j\leq\sum_i\min(j,\mu_i) .
 All rows | Add the limits. | It gives an inequality. | cancel
++ Add the limits of all rows. On the left stands how often the sizes 1 to $j$ occur altogether.
 = vgdny71c | The right side counts the boxes in the first j columns of \mu .
 What the right side means | Taking at most $j$ boxes from each row gives the first $j$ columns. | It is a count of columns. | cancel
++ Taking the first $\min(j,\mu_i)$ boxes of each row gives exactly the first $j$ columns. In the picture they are green.
+~ caps
 = 1wndhtah | That is \mu'_1+\cdots+\mu'_j .
 The reflected shape | The columns of $\mu$ are the rows of $\mu'$. | Property 1 is proved. | cancel
++ That is the definition of $\rho\le\mu'$. So the first test is passed.
+~ caps
 = 8m3xjks | block 8. The second triangularity
 The second test | Now we use the height of the rows. | It proves property 2. | cancel
++ The second test needs a change that creates one more point for maj and leaves inv alone. Now the heights of the boxes are decisive.
 = b0nfbyq | Number the rows from the bottom.
 Number the rows | Row 1 is at the bottom. | It is needed for the rule. | cancel
++ The bottom row is row 1. So a box in row 3 has two boxes below it.
 = 6taopf1m | Let \sigma be a filling in which some box in row i has a size smaller 
 Which fillings get a partner | Those with a number that is too small for its row, such as a 1 in row 2. | The others survive. | cancel
++ Think of a rule for a house: on floor $i$ only people of size at least $i$ may live. A filling that breaks the rule will get a partner.
+~ caps@2
 = 4g4yrh2b | Let a be the smallest size for which this happens, and let u be the fi
 Choose the box | The smallest such size, and the first box in reading order. | Again there is no freedom. | cancel
++ Again the rule must be definite and must choose the same box in the partner. As only the sign changes and not the size, it does.
 = 1h81pa3r.2 | Change the sign of the letter in u .
 Change one letter | Add or remove a bar. | The rule is even simpler than before. | cancel
++ A single letter is changed, without regard to any second box. That makes this rule simpler than the first one.
 = 89l4ee1j.2 | This gives a partner whose term is the negative of the term of \sigma 
 The claim | The term changes only its sign. | It is Lemma 11. | cancel
++ In the activity choose “Second test” to see it.
+~ cancel
 = c9n7iq18.2 | Let u have the letter a in \sigma and \bar a in the partner.
 Compare both fillings | They differ in one box. | Now another order of the letters is used. | cancel
++ As before, we follow one of the two directions.
 = 70nm041x | The box u is the first of its size in reading order, so it is in the h
 The box is high up | Reading starts at the top, so it is in the highest row where this size occurs. | It tells us something about its position. | cancel
++ Reading begins at the top. So the first box of a size lies in the highest row in which this size occurs.
 = z8730t1f | Hence it is in a row i\gt a , and in particular not in the bottom row.
 Not in the bottom row | Its row number is larger than its size, which is at least 1. | So there is a box below it. | cancel
++ The rule was broken by some box of size $a$ in a row above $a$. The highest box of this size breaks it as well. Since $a\ge1$, its row is at least 2.
 = 1fmvxydq | The box y below u is in row i-1\geq a .
 The box below | Its row number is at least $a$. | We compare the sizes. | cancel
++ $i>a$ means $i-1\ge a$. We want to know the size of the letter below.
 = 15rawtq1t | A smaller size than a there would be too small for its row, against th
 It is not smaller | Otherwise a smaller size would be too high up, against our choice. | So its size is at least $a$. | cancel
++ If the box below had a size smaller than $a$, it would be too small for its row $i-1\ge a$ and would break the rule with a smaller size. But $a$ was the smallest.
 = g1g04o1k | In the same way the box x above u , if there is one, has a size larger
 The box above | It is larger than $a$. | It follows from the choice of the first box. | cancel
++ It lies in a higher row than $u$. It cannot have the size $a$, because $u$ is the highest box of this size, and not a smaller size, because $a$ was the smallest that breaks the rule.
 = lpkawn1i | In our order every letter of size at least a lies between a and \bar a
 A clever order | All normal letters come first, then the barred ones in reverse. So $a$ is below everything of its size or larger, and $\bar a$ is above. | It is the reason for choosing this order. | cancel
++ For this test we use the order $1<2<3<\cdots<\bar3<\bar2<\bar1$. So by changing its sign $u$ jumps from the very bottom to the very top of all letters in its neighbourhood.
+~ orders@3
 = 18ke2k9d.2 | The first count.
 The first score | We look at the descents. | Only two boxes are involved. | cancel
++ We look at the column of $u$. Only $u$ and the box above it can change their role.
+~ ladder@0
 = 1iqpoz11g | In \sigma the box u is not a descent, since a is as small as possible.
 Before | $u$ has the smallest letter, so it is not larger than the one below. | No descent. | cancel
++ A descent has to be larger than the letter below. The smallest letter cannot be that.
+~ ladder@1
 = 1dpgybbh | The box above u is one.
 The box above | It is larger than the smallest letter. | It is a descent. | cancel
++ Its letter is larger than $a$, whatever it is.
+~ ladder@1
 = khcthmw | In the partner it is the other way round.
 After | Now $u$ has the largest letter. So $u$ is a descent and the box above is not. | The roles are exchanged. | cancel
++ $\bar a$ is larger than everything of size at least $a$. So $u$ becomes a descent, and the box above it is no longer larger than the one below.
+~ ladder@3
 = 1xorzht1c | If h boxes stand above u , the contribution was h and is now h+1 .
 Count the points | The descent has moved down by one box, and there is one more box above it. | So one more point. | cancel
++ The descent has moved down by one box, so there is one more box from it to the top.
+> above $u$ there are $h$ boxes | the first of them was the descent
+> before: $h$ points | from the box above $u$ to the top
+> after: $h+1$ points | now $u$ itself is counted too
+> difference $+1$ | whatever $h$ is
+~ ladder@4
 = 1rs44oy10 | If nothing stands above u , it was 0 and is now 1.
 Without a box above | A new descent with one point appears. | Again one more point. | cancel
++ This is the same rule with $h=0$: a new descent at the top gives one point.
 = 1hfldzf1r | So \mathrm{maj} goes up by 1, while the number p of positive letters g
 It balances | The first score goes up by 1, and one factor $t$ is lost because there is one normal letter fewer. | The weight is the same. | cancel
++ One positive letter fewer means one factor $t$ fewer; one more point for maj means one factor $t$ more. The power of $t$ stays the same.
 = 13xmt1je.2 | The second count.
 The second score | We look at the triples. | Here the circle is helpful. | turn
++ Here we use the original definition with triples and not the one with pairs, because a circle hides the change best.
+~ turn
 = e2illhq | Look at a triple that contains u .
 Triples with this box | Only these can change. | We look at the other two letters. | turn
++ $u$ can be the upper left box, the right one or the lower one of a triple. The argument is the same for all three.
 = 104k9xn11 | Its other two letters have at least the size a .
 They are not smaller | By the choice of $a$. | So $u$ has an extreme letter. | turn
++ By the choice of $a$ and $u$ none of its neighbours in these triples is smaller than $a$.
 = 2ahz7o21 | So for them u is an extreme letter, the smallest one before and the la
 From smallest to largest | Before the change it is the smallest of the three, afterwards the largest. | What does this do to the circle? | turn
++ So in the order of the three letters $u$ moves from one end to the other. What happens to the direction in the circle?
+~ turn@0
 = 1j54qnq3v | If in a circle of three the smallest becomes the largest, the directio
 The direction stays | On a clock face, moving the smallest number past the largest does not change the order around the circle. | It is the most elegant step of the proof. | turn
++ Think of a clock with three marks. If the mark “1” is renamed “4”, the order $1,2,3$ becomes $2,3,4$: walking round, you meet the marks in the same direction as before.
+> before: $a<y<z$ | going up: $a\to y\to z\to a$
+> after: $y<z<\bar a$ | going up: $y\to z\to\bar a\to y$
+> the same circle | only the starting point is different
+~ turn@2
 = 1cu50bi1l | (With the rules for equal letters this also works if y or z has the si
 Equal sizes | The rules for equal letters fit. | No exception occurs. | turn
++ Equal positive letters count as “not larger”, equal negative ones as “larger”. With these rules a tie is always broken in the way that the picture of the circle needs.
 = 1x7dqo7v | So the inversion triples are the same.
 The same triples | So the second score does not change. | Almost done. | turn
++ So the number of inversion triples does not change, and inv keeps its value.
+~ turn@2
 = 1vzdnxvv | In the bottom row nothing has changed.
 The bottom row | $u$ is not there. | The lemma is proved. | turn
++ $u$ lies in row 2 or higher. So the inversions in the bottom row are untouched. The partner has the same powers and the opposite sign, and Lemma 11 is proved.
 = 1lqz71yv | In C_\mu^{(t)} only m_\rho with \rho\leq\mu occur.
 Property 2 | Only shapes up to $\mu$ occur. | It follows from a count. | cancel
++ This is the second test, and it is the last open task.
+~ caps@2
 = 1v2t45b1l | In a surviving filling the sizes 1,\dots,j occur only in the rows 1,\d
 The survivors | No number is too small for its row. So the sizes up to $j$ stay in the first $j$ rows. | It limits how often they occur. | cancel
++ A size $j$ that stood in row $j+1$ or higher would break the rule of the house. So it stays in the lowest $j$ rows.
+~ caps@2
 = 1a2jlrtt | So \rho_1+\cdots+\rho_j\leq\mu_1+\cdots+\mu_j .
 Compare | There are at most as many as boxes in these rows. | All properties are proved, and with them the theorem. | cancel
++ The lowest $j$ rows have $\mu_1+\cdots+\mu_j$ boxes, and there cannot be more small numbers than boxes. That is $\rho\le\mu$. So $C_\mu$ has all properties of Fact 5, and Theorem 1 is proved.
+~ caps@2
 = 2ywj1ri | block 9. Consequences
 What follows | The formula has many consequences. | Some of them solved older questions. | hook
++ A good formula is more than an answer; it answers further questions at a glance. Three examples follow.
 = 1wb4xuh23 | Obviously all coefficients of \widetilde H_\mu are polynomials in q an
 Whole numbers | In Macdonald’s definition fractions appear. The formula shows that they always disappear. | It is now obvious. | fill
++ In Macdonald’s definition one divides by expressions like $1-q^at^b$. That everything divides without remainder was a mystery.
 = f0jwap1l | This had been open for about seven years after Macdonald’s discovery.
 It was open for years | Several people proved it with difficult methods. | A good formula makes hard facts easy. | fill
++ In the 1990s several groups proved it with quite different and heavy tools.
 = uknew9s | Now it can be seen from the formula.
 You can see it | A sum of products of powers has whole coefficients. | No further proof is needed. | fill
++ Every filling contributes $q^{\mathrm{inv}}t^{\mathrm{maj}}$ with whole exponents and the coefficient 1. Adding such terms can only give whole numbers.
 = d2d48d29 | Write \widetilde H_\mu=\sum_\lambda\widetilde K_{\lambda\mu}\,s_\lambd
 Another expansion | Schur polynomials are the most important symmetric polynomials. | Macdonald looked at these coefficients. | hook
++ The products of powers $x^\sigma$ are the simplest building blocks, but the Schur polynomials are the natural ones, because they belong to the smallest pieces of symmetry.
 = 17kybar1v | These numbers \widetilde K_{\lambda\mu} are the ones that interested M
 Macdonald’s numbers | He conjectured that they never contain minus signs. | It is another problem on Stanley’s list. | hook
++ He conjectured in 1988 that they have only non-negative whole coefficients. That is Problem 13 on this site.
 = 1eqtseu23 | For hooks, shapes \lambda with one long row and otherwise single boxes
 Hooks | For these simple shapes the new formula gives the numbers directly. | It is Proposition 13. | hook
++ A hook has the form of the letter L. For example $(3,1,1)$: a row of three boxes and two single boxes above.
 = ym5a5iq | Proposition 13 (proof sketched).
 A proposition with a sketched proof | The result is a very simple rule. | Only the idea is given. | hook
++ The proposition had been known before; with the new formula its proof becomes short.
 = 1ahksx71j | Write q^{\text{column}}\,t^{\text{row}} into each box of \mu , both co
 Label the boxes | The corner has the label 1, the box to its right $q$, the one above $t$, and so on. | Each box of the shape gets a product of powers. | hook
++ For $\mu=(3,2)$ the labels are $1,q,q^2$ in the bottom row and $t,qt$ in the upper one.
+~ hook
 = 1uii7623i | If \lambda is a hook with d boxes above the bottom row, then \widetild
 The rule | Choose $d$ different labels (not the corner), multiply, and add over all choices. For $\mu=(2,1)$ and $d=1$: $q+t$. | You can compare it with a table. | hook
++ We calculate one case with this shape.
+> $\mu=(3,2)$, labels without the corner: $q,\ q^2,\ t,\ qt$ | four labels
+> $\lambda=(4,1)$ is a hook with $d=1$ | choose one label
+> $\widetilde K_{\lambda\mu}=q+q^2+t+qt$ | add them
+> $\lambda=(3,1,1)$ has $d=2$ | now add the products of two different labels: six terms
+~ hook
+? What is the Macdonald number for $\mu=(2,1)$ and the hook $\lambda=(2,1)$? | q + t | qt | 1 + q + t | The labels are $1,q,t$. Without the corner, one of them is chosen: $q+t$.
 = gd1b9md.2 | Sketch of proof.
 The steps | We use only two letters. | It is enough for hooks. | hook
++ The trick is to restrict the formula to very few letters. For hooks this loses no information.
 = a29n9xo | Use only the letters 1\lt\bar1 .
 One normal and one barred letter | Each box holds one of them. | So there are only $2^n$ fillings. | hook
++ With one variable of each kind a Schur polynomial $s_\lambda$ becomes 0 unless $\lambda$ is a hook. So exactly the hooks remain visible.
 = 1xya26x1l | A box that is not in the bottom row is a descent exactly if it holds \
 Descents are simple | A barred letter is larger than or “equal but falling” to everything below. | So the first score is easy. | hook
++ $\bar1$ is the largest letter, and equal negative letters count as descending. So a $\bar1$ is a descent whatever stands below, and a 1 never is.
 = 3xc9792x | Its contribution to both counts depends only on its position: it is q^
 Each box contributes separately | Its contribution depends on its position and not on the others. | It is why products appear. | hook
++ In the picture on the left you see these contributions for a shape with seven boxes.
+~ flipcol@0
 = 15wgyq21d | In the bottom row a \bar1 contributes q to the power of its arm.
 The bottom row | There only the second score matters. | It gives powers of $q$. | hook
++ There are no boxes below, so maj gets nothing. A $\bar1$ forms an inversion with every box to its right, whatever it holds.
+~ flipcol@0
 = 1ilc6x02v | If you turn each column above the bottom row upside down, and the bott
 Rearrange | After turning the columns around these are the labels of the boxes. | The sketch is complete. | hook
++ So both pictures contain the same powers, only in other places. Since each box contributes independently, choosing $d$ boxes for $\bar1$ gives all products of $d$ labels.
+~ flipcol@2
 = 16ugssyp | Three further results follow:
 Three more results | They are only mentioned here. | They show the power of the formula. | two
++ They are quoted briefly. Each of them was a paper of its own before.
 = s4r96y19 | For q=0 only fillings without inversion triples count.
 The case q = 0 | All fillings with inversion triples disappear. | Few are left. | two
++ $q^{\mathrm{inv}}$ is 0 for $q=0$, unless inv is 0. So only the best ordered fillings are left.
 = 16hv52x15 | For given numbers in each row there is exactly one.
 One arrangement for each choice | If you know which numbers are in each row, there is just one way to place them. | So the sum becomes simple. | two
++ If you know which numbers belong to each row, there is one and only one way to place them without an inversion triple, starting from the bottom row.
 = ypo9ko34 | So one gets the charge formula of Lascoux and Schützenberger from 1978
 An old formula | A complicated score from 1978 turns out to be the first score. | It explains the old formula. | two
++ The charge had been a rule with several steps that nobody could explain simply. The new formula shows what it really is: a sum over descents.
 = yk0lep29 | The survivors of the first cancellation give a formula for Macdonald’s
 The original polynomials | The survivors of the first test give a formula for them. | It has fewer terms. | cancel
++ In $J_\mu$, the original form, one uses the operation with $q$ or $t$ from Section 3. So only the survivors of the first cancellation contribute, and there are far fewer of them.
 = 6ckuri1m | In a limit it becomes the formula of Knop and Sahi for Jack polynomial
 Jack polynomials | They are another famous family. | Their formula from the 1990s is a limit of the new one. | cancel
++ Jack polynomials are a family with one parameter, used for example in physics for systems of particles on a circle.
 = zmvzrl1u | We confirmed the formula for J_\mu by computer for all shapes with up 
 Our check | The computer compared both sides. | It confirms the formula. | cancel
++ With four boxes there are at most $4!=24$ arrangements of different numbers for each shape, so this can be checked completely.
 = 1ykjjcw1j | If \mu has at most two columns, one can also find \widetilde K_{\lambd
 Two columns | For narrow shapes one can say more. | It is Proposition 14. | two
++ For such shapes one gets what everybody would like to have for all shapes: a list of fillings for each single number.
+~ two
 = xp13lxq | Proposition 14 (proof sketched).
 A proposition with a sketched proof | It gives a list of fillings for each of Macdonald’s numbers. | It is what one wants in general. | two
++ The proof needs the theory of crystals. We explain what is counted and why two columns are special.
 = is4fq9p | Let \mu have at most two columns.
 The assumption | The shape is at most two boxes wide. | For wider shapes it does not work. | two
++ So all rows have length 1 or 2.
 = u20tkm5u | Then \widetilde K_{\lambda\mu} is the sum of q^{\mathrm{inv}(\sigma)}t
 The rule | Read the numbers backwards like votes. Candidate 1 must never be behind candidate 2, and 2 never behind 3. Count only such fillings. | It turns the numbers into counts. | two
++ Read the filling backwards like the counting of votes: candidate 1 must never be behind candidate 2, and 2 never behind 3. Only fillings with this property are counted.
+> $\mu=(2,1)$, $\lambda=(2,1)$: two ones and one 2 | which fillings have the voting property?
+> read backwards: lower right, lower left, top | the first vote must be 1
+> votes $1,1,2$ and $1,2,1$ | two fillings
+> terms $t$ and $q$ | so $\widetilde K=q+t$, as in the rule for hooks
+~ two
 = gd1b9md.3 | Sketch of proof.
 The steps | One connects the fillings with each other. | The method is common in algebra. | two
++ One wants to sort all fillings into groups, each belonging to one Schur polynomial.
 = 5qx5vy2l | One defines moves that change one k+1 into k (and sometimes shift a fe
 Moves | A move replaces one number by the next smaller one without changing the scores. | It needs some care. | two
++ A move changes the content (one $k+1$ becomes a $k$) but neither inv nor maj. So all fillings that are connected by moves have the same powers of $q$ and $t$.
 = 1cxvq9o13 | The fillings are then connected like crystals.
 Crystals | The fillings become points of a network, joined by moves. | Each connected piece has a known structure. | two
++ Crystals were introduced by Masaki Kashiwara around 1990 in connection with quantum groups. They are networks in which one can walk from one filling to another.
 = 2gk2272h | Each crystal contributes one Schur polynomial and contains exactly one
 One representative | Each piece belongs to one Schur polynomial and has exactly one filling with the voting property. | So counting these is enough. | two
++ From any filling one can walk “upwards” until no move is possible any more. The end point has the voting property and names the Schur polynomial.
+~ two
 = 1hlv7h41b | With two columns the attacking boxes form a single chain.
 Why two columns are easy | The boxes that attack each other are arranged in one line. | So the moves can be defined. | two
++ In a shape with two columns each box attacks only the next one in reading order. So the boxes form a chain, like people in a queue.
+~ attack
 = 1q39my4n | That is why such moves exist.
 It is the reason | With one chain there are no conflicts. | It explains the condition. | two
++ In a chain the usual rule with brackets for finding the right place for a move works without change.
 = 1ibv2oh1d | For three columns nobody has found them in this simple form.
 Three columns | Here the attacks branch. | No simple moves are known. | two
++ With three columns a box attacks two others, and changing one letter disturbs several comparisons at once.
 = 13ftw3f | What is still open?
 Open questions | The formula does not answer everything. | One wish remains. | hook
++ The formula of this paper solved the problem of writing Macdonald polynomials down. The finer question about Schur polynomials is only solved for special shapes.
 = 1x51p31z | The formula writes \widetilde H_\mu with products of powers, not with 
 The wrong building blocks | The formula uses products of powers. One would like Schur polynomials. | The translation brings minus signs. | hook
++ Rewriting products of powers in terms of Schur polynomials needs subtractions. So the positivity cannot be seen from the formula directly.
 = gpsfes2z | That all \widetilde K_{\lambda\mu} have non-negative coefficients had 
 No minus signs | Haiman proved it with geometry in 2001. | It is explained on another page of this library. | hook
++ His proof shows that the numbers are dimensions of certain spaces. It does not give a list of fillings.
 = 1kaurhx1t | A list of fillings for each \widetilde K_{\lambda\mu} , for all shapes
 A list is missing | For all shapes nobody knows which fillings to count. | It is a famous open problem. | hook
++ One would like a rule such as: “count the fillings with this property”. For two columns we have just seen one.
 = 17qm4a4m | block 10. Specialisations
 Special values | Setting one variable to 1 makes everything simpler. | It is a good test of the formula. | hook
++ If one of the two parameters is set to 1, much becomes simpler. This is a good way to test a formula and to understand its parts.
 = l0d21fu | \widetilde H_\mu(x;q,t)=\widetilde H_{\mu'}(x;t,q) .
 A symmetry | Reflecting the shape exchanges the two variables. | It follows from the characterisation. | hook
++ Reflect the shape and exchange the parameters: the polynomial stays the same. From the formula with fillings this is not visible at all, since inv and maj are defined so differently.
 = a5oks81v | By Fact 5 the polynomial \widetilde H_{\mu'}(x;t,q) is characterised b
 Look at the right side | It has three properties too. | We compare them. | try-2
++ Fact 5 holds for every shape and every pair of parameters. So it also describes the right side.
 = 1yi1fe4y | Exchange q with t and \mu with \mu' in the list.
 Exchange everything | Shape and variables change at the same time. | We look at the list of properties. | try-2
++ We carry out the exchange in each of the three properties.
 = i56oxj1c | Property 1 for \mu' becomes property 2 for \mu , and conversely.
 Two properties change places | The first becomes the second and the second the first. | So the list stays the same. | try-2
++ Property 1 speaks about $q$ and $\mu'$, property 2 about $t$ and $\mu$. Exchanging both turns one into the other, because reflecting twice gives the shape back.
 = 2vix8dm | Property 3 does not change.
 The third stays | It does not contain shape or variables. | Nothing to check. | try-2
++ It says only that $x_1^n$ has the coefficient 1.
 = r7wr2y1f | So both sides satisfy the same three properties and are equal.
 So both sides are equal | Only one polynomial has these properties. | Proposition 15 is proved. | try-2
++ Fact 5 says that only one polynomial has these properties. So both sides are equal.
+> $\mu=(2,1)$ is its own reflection | $\mu'=\mu$
+> $1+2q+2t+qt$ from Section 1 | exchange $q$ and $t$
+> $1+2t+2q+tq$ | the same polynomial
 = 1kytebgw | Let \widetilde H_\mu(x;1,t) be the value at q=1 .
 Set q to 1 | The second score is ignored. | Only the columns matter. | hook
++ At $q=1$ the second count becomes invisible, since $1^{\mathrm{inv}}=1$.
+~ split
 = 1dmyy4v22 | Then \widetilde H_\mu(x;1,t)=\prod_j\widetilde H_{(1^{\mu'_j})}(x;1,t)
 A product over the columns | For $\mu=(2,1)$: one column of height 2 and one of height 1. | The polynomial factorises. | hook
++ So the polynomial of a complicated shape is the product of the polynomials of its columns. $(1^h)$ is the shape with a single column of height $h$.
+~ split
 = 1qz63nz1c | In the same way \widetilde H_\mu(x;q,1)=\prod_i\widetilde H_{(\mu_i)}(
 A product over the rows | It is the same with the roles exchanged. | It uses the symmetry. | hook
++ Here the rows take over the role of the columns.
 = 1ci3xfl1b | For q=1 the weight of a filling is t^{\mathrm{maj}(\sigma)}x^\sigma .
 Only the first score is left | It is a sum over descents. | We look at where they are. | hook
++ Only descents count now.
+~ split@0
 = ebihp01e | The contribution of a descent depends only on its own column.
 Columns do not influence each other | A descent and its points belong to one column. | So the columns are independent. | hook
++ A descent compares a box with the one below it, and its points are the boxes above it. Everything lies in one column.
+~ split@1
 = 1t5uzsy2o | So maj is the sum of the values for the single columns, and a filling 
 Choose each column separately | Any combination is allowed. | It is the situation of a product. | hook
++ If the columns have $a$, $b$ and $c$ fillings, the whole shape has $a\cdot b\cdot c$. Each combination occurs exactly once.
+~ split@2
 = ziiba7p | The sum is therefore a product.
 A product | A sum over independent choices is a product of sums. | The first claim is proved. | hook
++ The rule is $(A_1+A_2)(B_1+B_2)=A_1B_1+A_1B_2+A_2B_1+A_2B_2$: multiplying sums means choosing one term from each.
+~ split@3
 = nu6nfz1j | The second statement follows from the first one by Proposition 15.
 The other claim | Reflect the shape. | It follows from the first. | hook
++ Exchange $q$ and $t$ and reflect the shape. Then the statement about columns becomes the one about rows.
 = 1dsn50q2b | For a single column of height n the fillings are words of length n , a
 A single column | Its filling is a word, read from top to bottom. | The first score is a classical count for words. | hook
++ For words this count was introduced by MacMahon more than 100 years ago. So the paper generalises a classical notion from one column to all shapes.
 = si1g0e1d | By the correspondence of Robinson and Schensted the sum is
 A famous correspondence | It turns words into pairs of tableaux. | It sorts the sum by Schur polynomials. | hook
++ This correspondence turns each word into a pair of fillings of the same shape: one with ordinary numbers, one with $1,2,\dots,n$. The descents of the word can be read off from the second one.
 = 78cnmc1j | \widetilde H_{(1^n)}(x;q,t)=\sum_\lambda\Bigl(\sum_Tt^{\mathrm{maj}(T)
 The result | Each Schur polynomial appears with a sum over standard tableaux. | No minus signs occur. | hook
++ The inner sum runs over the standard fillings $T$ of the shape $\lambda$, in which each number from 1 to $n$ occurs once and rows and columns rise.
+~ tabmaj
 = tu9m5tz | so \widetilde K_{\lambda,(1^n)}=\sum_Tt^{\mathrm{maj}(T)} .
 Macdonald’s numbers for a column | They are sums of powers of $t$. | So they count something. | hook
++ In the picture you can choose a shape and see all its standard fillings with their scores.
+~ tabmaj
 = 15ixcf415 | This is a formula with non-negative coefficients.
 It is positive | One sees it directly. | It is the simplest case of the conjecture. | hook
++ Every standard filling contributes a power of $t$ with the coefficient 1.
 = 9hfxk5l | For n=3 it gives 1 , t+t^2 and t^3 .
 An example | Three boxes: the shapes $(3)$, $(2,1)$ and $(1,1,1)$. | The middle one has two tableaux. | hook
++ We check the middle one.
+> shape $(2,1)$: two standard fillings | first rows $1\,2$ and $1\,3$
+> first row $1\,2$, below $3$ | 3 stands lower than 2: score 2
+> first row $1\,3$, below $2$ | 2 stands lower than 1: score 1
+> $t+t^2$ | the number for $\lambda=(2,1)$
+~ tabmaj@2,1
+? How many standard fillings does the shape (3,1) have? | 3 | 4 | 6 | The number in the lower box can be 2, 3 or 4.
 = 1qvy35b2e | For general \mu and q=1 the product of such sums is again Schur-positi
 Other shapes | A product of positive sums is positive, by a classical rule. | So the case $q=1$ is settled. | hook
++ The rule says how a product of two Schur polynomials is written as a sum of Schur polynomials, and only non-negative numbers occur in it.
 = de3v6615 | So positivity is elementary on the lines q=1 and t=1 .
 Easy on two lines | If one of the variables is 1, no geometry is needed. | The general case is much harder. | hook
++ On these two lines everything can be done with counting. For general $q$ and $t$ one still needs Haiman’s geometry.
 = 1lypq3be | block Reference
 Where the original can be found | This page is our own explanation of the paper. | Read the original for the authors’ own wording. | fill
++ All explanations and pictures on this page are our own.
 = njit6n2k | [1] J. Haglund, M. Haiman and N. Loehr, “A combinatorial formula for M
 The paper itself | Written by Haglund, Haiman and Loehr and posted in September 2004. | It is the source of the theorem explained here. | fill
++ It was published in 2005 in the Journal of the American Mathematical Society and has only about 30 pages.
