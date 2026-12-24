@@ -21,4 +21,5 @@ for (const [a, b] of P.FOURS) { ok.ok(on(a, p0, p1)); ok.ok(on(b, q0, q1)); }
 const plu = (a, b) => { const A = [...a, 1], B = [...b, 1], o = []; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) o.push(A[i] * B[j] - A[j] * B[i]); return o; }; ok.equal(rank(P.FOURS.map(([a, b]) => plu(a, b))), 4);
 // The rebuilt problem film: three bars make layer 2 of the 3 by 3 box; the growing boxes, small ones by rank and all by their totals.
 { const h = Array(10).fill(0); for (const b of J(P.BARS)) for (let i = 0; i < 3; i++) h[b + i]++; ok.deepEqual(h, J(P.D)[1][1]); const C = (a, b) => b ? C(a - 1, b - 1) * a / b : 1; for (const [k, l, size, L] of J(P.TOUR)) { ok.equal(size.length, k * l + 1); size.forEach((v, n) => ok.equal(v, (n ? 0 : 1) + sum(L.map(r => r[n])))); L.forEach((r, i) => ok.equal(sum(r), C(k, i + 1) * C(l, i + 1))); if (k < 4 && l < 4) ok.deepEqual([size, L], layers(k, l)); } }
+ok.deepEqual(J(S.STEP).slice(0, 6), [1, 1, 2, 2, 2, 1]); ok.deepEqual([0, 0, ...J(S.STEP)].slice(0, 10), J(P.D)[1][1]);
 };
