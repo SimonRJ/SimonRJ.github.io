@@ -83,9 +83,8 @@
     const start=el('section',{class:'paths'},[
       el('h2',{text:'Inside the library'}),
       el('div',{},[
-        ['/problems/?resource=explained','Read a paper','Select a formula or proof step for an explanation beside the original.'],
+        ['/read/','Read an explained paper','Select a formula or proof step for an explanation beside the original.'],
         ['/problems/?status=unresolved','Explore open questions','See what is known, what remains open and which sources support each assessment.'],
-        ['/publications/','Browse publications','Find papers, download citations and explore the results behind each problem.'],
         ['/#guide','Learn how Lean works','Follow a proof from its definitions to the final check.']
       ].map(([href,title,desc])=>el('a',{href},[el('h3',{text:title+' →'}),el('p',{text:desc})])))
     ]);

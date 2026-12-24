@@ -9,6 +9,8 @@ window.libraryProblemId = query => {
 
 // The first problem in the list, with the list open. check_library.py compares it with the list.
 window.firstProblem = '/problems/ss-01.html#list';
+// The first explained paper, beside the same list. paper_pages.py compares it with the list.
+window.firstPaper = '/read/opac-001.html#list';
 
 (() => {
   const bar = document.getElementById('library-header');
@@ -19,7 +21,7 @@ window.firstProblem = '/problems/ss-01.html#list';
       <a href="/" data-section="home">Overview</a>
       <a href="${window.firstProblem}" data-section="problems">Problems</a>
       <a href="/lean/" data-section="lean">Lean projects</a>
-      <a href="/publications/" data-section="publications">Publications</a>
+      <a href="${window.firstPaper}" data-section="papers">Explained Papers</a>
       <a href="/simons-six/" data-section="six">Simon’s Six</a>
       <a href="/#guide" data-section="guide">Guide</a>
     </nav>
@@ -36,7 +38,12 @@ window.firstProblem = '/problems/ss-01.html#list';
   const links = document.createElement('footer');
   links.style.cssText = rights.style.cssText;
   rights.style.cssText = privacy.style.cssText = 'color:inherit';
-  links.append(rights, ' · ', privacy);
+  const more = [['/updates/', 'Research updates'], ['/feed.xml', 'RSS feed']].map(([href, text]) => {
+    const a = document.createElement('a');
+    a.href = href; a.textContent = text; a.style.color = 'inherit';
+    return a;
+  });
+  links.append(more[0], ' · ', more[1], ' · ', rights, ' · ', privacy);
   document.body.append(links);
   const menu = bar.querySelector('nav'), btn = bar.querySelector('button');
   function open(state) {

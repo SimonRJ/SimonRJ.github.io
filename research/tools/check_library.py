@@ -227,9 +227,9 @@ def static_checks(problems, projects, six):
             check_guide(p, urls)
     check(len(urls) == len(set(urls)), "Duplicate sitemap entries")
     titles = set()
-    for path in ["/", "/problems/", "/lean/", *paths]:
-        # /problems/ only leads on to the first problem, so it stays out of the sitemap.
-        check((ORIGIN + path in urls) == (path != "/problems/"), f"{path}: missing or needless sitemap entry")
+    for path in ["/", "/problems/", "/lean/", "/read/", "/publications/", *paths]:
+        # These addresses only lead on to the first problem or paper, so they stay out of the sitemap.
+        check((ORIGIN + path in urls) == (path not in ("/problems/", "/read/", "/publications/")), f"{path}: missing or needless sitemap entry")
         html = ROOT / path.lstrip("/")
         if path.endswith("/"):
             html /= "index.html"
@@ -254,6 +254,27 @@ def static_checks(problems, projects, six):
             pid = paths[path]
             check(pid.lower() in doc.title.lower(), f"{path}: title lacks identifier")
             check(pid.lower() in doc.text.lower() and len(doc.text.strip()) > 100, f"{path}: missing static content")
+
+
+def check_papers(everything):
+    """Every explained paper stands beside the list, once, and the tab opens the first one."""
+    from paper_pages import first, papers, START
+    from library_pages import ref
+    tab = first(list(everything.values()))
+    check(f"window.firstPaper = '{tab}';" in (ROOT / "assets/library-nav.js").read_text(encoding="utf-8"),
+          f"library-nav.js: the Explained Papers tab should open {tab}")
+    for page in ("read/index.html", "publications/index.html"):
+        check(f'location.replace("{tab}")' in (ROOT / page).read_text(encoding="utf-8"), f"/{page} should lead to {tab}")
+    names = ("library-nav.css", "library-nav.js", "papers/page.css", "papers/frame.js", "papers/list.js", "papers/page.js", "workspace.js")
+    for pid, p in everything.items():
+        for href, _ in papers(p):
+            text = (ROOT / href).read_text(encoding="utf-8")
+            check(text.count(START) == 5 and text.count('id="library-header"') == 1 and '<header class="top">' not in text, f"{href}: run build_site.py to frame it")
+            check(f'data-problem="{pid.lower()}"' in text and text.count("<main ") == text.count("</main>") == 1, f"{href}: wrong frame")
+            for name in names:
+                check(f'"{ref(name)}"' in text, f"{href}: old version of {name}")
+            for other, _ in papers(p):
+                check(len(papers(p)) < 2 or f'<a href="/{other}"' in text, f"{href}: no way to {other}")
 
 
 def check_six(six):
@@ -362,6 +383,7 @@ def browser_checks(problems, everything, executable):
                         check(not page.locator(".katex-error").count(), f"{path}: KaTeX error")
                 test_list(page, everything, base)
                 test_lean(page, everything, base)
+                test_papers(page, everything, base)
                 page.close()
         finally:
             browser.close()
@@ -407,6 +429,29 @@ def test_lean(page, problems, base):
         check(extra <= 1, f"/lean/#{pid.lower()}: horizontal overflow of {extra}px")
 
 
+def test_papers(page, problems, base):
+    """The tab opens the first paper beside the list, and a problem without a paper says so."""
+    from paper_pages import first, papers
+    tab = first(list(problems.values()))
+    for address in ("/read/", "/publications/", tab):
+        page.goto("about:blank")
+        page.goto(base + address)
+        page.locator("#nav").wait_for(state="visible")
+        check(page.url == base + tab.split("#")[0], f"{address}: opened {page.url}")
+        check(page.locator("#tree .items .navlink").count() == len(problems), f"{address}: not every problem is listed")
+    for pid, p in problems.items():
+        for href, _ in papers(p):
+            page.goto(f"{base}/{href}")
+            page.locator("#start:enabled").wait_for()
+            check(page.locator("#index-toggle").count() == 1 and page.locator("#library-header").count() == 1, f"/{href}: wrong frame")
+            extra = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+            check(extra <= 1, f"/{href}: horizontal overflow of {extra}px")
+        if not papers(p):
+            page.goto(f"{base}/read/#{pid.lower()}")
+            page.locator(f'.crumbs .mono:text-is("{pid}")').wait_for()
+            check(page.locator("#waiting").count() == 1, f"/read/#{pid.lower()}: note missing")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", action="store_true")
@@ -424,6 +469,7 @@ if __name__ == "__main__":
     check(list(everything)[:6] == list(six), "Simon's Six should come first")
     static_checks(problems, projects, six)
     check_six(six)
+    check_papers(everything)
     if args.math:
         summaries = json.loads((ROOT/'assets/lean/summaries.js').read_text(encoding='utf-8').split('=', 1)[1].strip().rstrip(';'))
         math = ('setup', 'maths', 'proved', 'assumed', 'outside')

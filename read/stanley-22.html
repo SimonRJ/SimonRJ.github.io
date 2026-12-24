@@ -7,6 +7,9 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- library frame -->
+<link rel="stylesheet" href="/assets/library-nav.css?v=5976c33dd284">
+<!-- /library frame -->
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/reader.css?v=2380cb4a27">
 <link rel="stylesheet" href="../assets/formula.css?v=3">
@@ -23,7 +26,7 @@
 <script src="../assets/papers/stanley-22.js?v=20261220m" defer></script>
 <script src="../assets/papers/stanley-22-data.js?v=20261219s22" defer></script>
 <script src="../assets/papers/stanley-22-viz.js?v=20261221visual" defer></script>
-<script src="../assets/reader.js?v=50198fde2b" defer></script>
+<script src="../assets/reader.js?v=fc4d4a276f" defer></script>
 <style>
 /* page-local additions for the Stanley-22 reader (shared reader.css is unchanged) */
 .sheet h4{font:italic 700 17px var(--serif);margin:22px 0 10px}
@@ -65,14 +68,32 @@
 .ytab td{width:26px;height:26px;border:1.5px solid #2563eb;text-align:center;font:700 14px var(--sans)}
 .ytab td.c1{background:#dbeafe}.ytab td.c2{background:#ffedd5}.ytab td.c3{background:#ccfbf1}.ytab td.c4{background:#fae8ff}
 </style>
+<!-- library frame -->
+<link rel="stylesheet" href="/assets/papers/page.css?v=31004aea177f">
+<script src="/assets/papers/frame.js?v=61437b995f73"></script>
+<script src="/assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="/assets/papers/list.js?v=c852804a401d" defer></script>
+<script src="/assets/papers/page.js?v=ed5d58573ced" defer></script>
+<script src="/assets/workspace.js?v=454d54a96d96" defer></script>
+<!-- /library frame -->
 </head>
-<body>
+<body data-view="papers" data-problem="stanley-22">
 <a class="skip" href="#paper">Skip to the paper</a>
-<header class="top">
- <a class="brand" href="../#stanley-22"><img src="../assets/logo.svg" alt="Combinatorics Library" width="163" height="30"></a>
- <span class="crumb">Stanley-22 · Solution paper, explained</span>
-</header>
 
+<!-- library frame -->
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="/assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/read/">Explained Papers</a><a href="/simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<script>if(document.documentElement.classList.contains('list-beside'))document.getElementById('nav').hidden=false</script>
+<main id="main" tabindex="-1">
+<div class="paper-bar">
+<div class="crumbs"><span class="mono">Stanley-22</span><b>Are claw-free graphs Schur-positive?</b></div>
+<nav class="paper-links" aria-label="About this problem"><a href="/problems/stanley-22.html">Problem page</a><a href="/publications/stanley-22.html">Citation 1</a><a href="/publications/stanley-22-2.html">Citation 2</a></nav>
+</div>
+<!-- /library frame -->
 <section class="intro">
  <p class="kicker">Read a real paper</p>
  <h1>A counterexample to the claw-free Schur-positivity conjecture</h1>
@@ -229,8 +250,15 @@
  </aside>
 </div>
 
+<!-- library frame -->
+<nav class="paper-pager" aria-label="Next and previous papers"><a href="/read/stanley-21.html"><span>← Previous paper</span>Stanley-21</a><a href="/read/stanley-23.html"><span>Next paper →</span>Stanley-23</a></nav>
+<!-- /library frame -->
 <footer class="foot">
  <p>Paper: Jitendra Prajapati, <em>A counterexample to the claw-free Schur-positivity conjecture</em>, arXiv:2607.26364v2 (2026), <a href="https://arxiv.org/abs/2607.26364" rel="noopener">arxiv.org/abs/2607.26364</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. The explanations, drawings, animations and computer checks on this page are by this site, not by the author. The same counterexamples were found independently by Jacob P. Matherne and Alejandro H. Morales (arXiv:2607.21508).</p>
  <p><a href="../#stanley-22">Back to Stanley-22</a></p>
 </footer>
+<!-- library frame -->
+</main>
+</div>
+<!-- /library frame -->
 </body></html>

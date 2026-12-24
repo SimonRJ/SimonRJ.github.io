@@ -127,7 +127,7 @@ function select(el, scroll) {
 function within(el, id) {
  if (P.original) return idOf(el) === id || X[idOf(el)].parent === id;
  var t = byId[id]; return t && (t === el || t.contains(el)); }
-function narrow() { return innerWidth < 960; }
+function narrow() { return innerWidth < (window.paperNarrowBelow || 960); }
 
 /* ---------- the panel ---------- */
 /* A part without a picture of its own shows the nearest one in the paper. */

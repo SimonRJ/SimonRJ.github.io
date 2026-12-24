@@ -1,5 +1,5 @@
 """Publication records, topic links and RSS from the curated register."""
-import json,re
+import json,re,paper_pages
 from html import escape as e
 from urllib.parse import urljoin
 from datetime import datetime,timezone
@@ -21,6 +21,7 @@ def build(root,base,problems,write,paths):
     records={}
     links=defaultdict(list)
     extras={}
+    pages=defaultdict(list)
     for p in problems:
         for i,c in enumerate(p['cite']['solutions']):
             if not c.get('checked'):continue
@@ -57,6 +58,7 @@ def build(root,base,problems,write,paths):
         actions=[anchor(src,'DOI record' if 'doi.org' in src else 'Original source')]
         if pdf:actions.insert(0,anchor(pdf,'Paper PDF'))
         for a in group:
+            pages[a['id']].append(path)
             links[a['id']].append(anchor(path,'Publication'+(' '+str(sum('>Publication' in x for x in links[a['id']])+1) if len(a['cite']['solutions'])>1 else '')))
             if pdf:links[a['id']].append(anchor(pdf,'PDF' if len(a['cite']['solutions'])==1 else 'PDF '+str(len(links[a['id']])//2+1)))
             for s in a['slots']:
@@ -79,8 +81,11 @@ def build(root,base,problems,write,paths):
         if pdf.startswith('/'):meta.append(('pdf_url',base+pdf))
         tags=''.join(f'<meta name="citation_{k}" content="{e(v)}">\n' for k,v in meta if v and article)
         page(path,title+' · '+(', '.join(names) or ids),c['text'],body,schema,tags,p['id'].lower())
-    page('/publications/','Publications · Combinatorics Library','Browse research papers, preprints and sources by problem.','<small>Research library</small><h1>Publications</h1><p>Browse the papers and other sources cited for results in the catalogue. Each record links back to the questions it addresses.</p><div class="paper-actions">'+anchor('/updates/','Research updates')+anchor('/simon-watts/','Simon Watts')+anchor('/feed.xml','RSS feed')+'</div><ul>'+''.join(rows)+'</ul>')
-    page('/simon-watts/','Simon Watts · Combinatorics and Lean 4','Simon Watts, author of the OPAC-038 preprint and curator of the Combinatorics Library.','<small>Researcher profile</small><h1>Simon Watts</h1><p>Simon Watts curates the Combinatorics Library. His research covers symmetric group character tables and the geometry of Miura-ori flip graphs. He uses AI-assisted methods and Lean 4 to develop and check mathematical arguments.</p><div class="paper-actions">'+anchor('https://github.com/SimonRJ','GitHub')+anchor('/lean/','Lean projects')+anchor('/publications/','All publications')+'</div><h2>Selected preprints</h2><ul>'+''.join(profile)+'</ul>',{'@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Simon Watts','sameAs':['https://github.com/SimonRJ','https://orcid.org/0009-0008-1527-2953']}})
+    # This address was the Publications tab. It leads on to the Explained Papers, which link each record. The plain
+    # list is for readers without JavaScript, so the address is not in the sitemap.
+    go='<script>location.replace("'+paper_pages.first(problems)+'")</script>\n'
+    write('/publications/','publications','Papers and sources · Combinatorics Library','The papers and other sources cited for results, by problem.','<small>Research library</small><h1>Papers and sources</h1><p>The papers and other sources cited for results in the catalogue. Each record links back to the questions it addresses.</p><ul>'+''.join(rows)+'</ul>',None,go)
+    page('/simon-watts/','Simon Watts · Combinatorics and Lean 4','Simon Watts, author of the OPAC-038 preprint and curator of the Combinatorics Library.','<small>Researcher profile</small><h1>Simon Watts</h1><p>Simon Watts curates the Combinatorics Library. His research covers symmetric group character tables and the geometry of Miura-ori flip graphs. He uses AI-assisted methods and Lean 4 to develop and check mathematical arguments.</p><div class="paper-actions">'+anchor('https://github.com/SimonRJ','GitHub')+anchor('/lean/','Lean projects')+anchor('/read/','Explained Papers')+'</div><h2>Selected preprints</h2><ul>'+''.join(profile)+'</ul>',{'@type':'ProfilePage','mainEntity':{'@type':'Person','name':'Simon Watts','sameAs':['https://github.com/SimonRJ','https://orcid.org/0009-0008-1527-2953']}})
     items=[]
     updates=[]
     for p in sorted(problems,key=lambda a:a['reviewed'],reverse=True):
@@ -108,4 +113,4 @@ def build(root,base,problems,write,paths):
         extras[p['page']]=(extra,more)
     page('/updates/','Research updates · Combinatorics Library','Latest catalogue reviews, results and open questions.','<small>Combinatorics Library</small><h1>Research updates</h1><p>Dates show when the library reviewed each problem. '+anchor('/feed.xml','Subscribe via RSS')+'</p><ul>'+''.join(updates)+'</ul>')
     (root/'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Combinatorics Library · Research updates</title><link>{base}/updates/</link><description>Latest catalogue reviews</description>'+''.join(items)+'</channel></rss>')
-    return extras
+    return extras,pages

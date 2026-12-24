@@ -7,6 +7,9 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- library frame -->
+<link rel="stylesheet" href="/assets/library-nav.css?v=5976c33dd284">
+<!-- /library frame -->
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/reader.css?v=2380cb4a27">
 <link rel="stylesheet" href="../assets/formula.css?v=3">
@@ -23,7 +26,7 @@
 <script src="../assets/papers/opac-038.js?v=20261220m" defer></script>
 <script src="../assets/papers/opac-038-data.js?v=20261219o" defer></script>
 <script src="../assets/papers/opac-038-viz.js?v=20261219o" defer></script>
-<script src="../assets/reader.js?v=50198fde2b" defer></script>
+<script src="../assets/reader.js?v=fc4d4a276f" defer></script>
 <style>
 /* Keep verification commands and long inline formulae within the paper on phones. */
 @media(max-width:959px){
@@ -32,14 +35,32 @@
  .sheet span:not([class]):has(>.katex){display:inline-block;overflow-x:auto;overflow-y:hidden;max-width:100%;vertical-align:middle;scrollbar-width:thin}
 }
 </style>
+<!-- library frame -->
+<link rel="stylesheet" href="/assets/papers/page.css?v=31004aea177f">
+<script src="/assets/papers/frame.js?v=61437b995f73"></script>
+<script src="/assets/library-nav.js?v=f61e65647097" defer></script>
+<script src="/assets/papers/list.js?v=c852804a401d" defer></script>
+<script src="/assets/papers/page.js?v=ed5d58573ced" defer></script>
+<script src="/assets/workspace.js?v=454d54a96d96" defer></script>
+<!-- /library frame -->
 </head>
-<body class="long">
+<body class="long" data-view="papers" data-problem="opac-038">
 <a class="skip" href="#paper">Skip to the paper</a>
-<header class="top">
- <a class="brand" href="../#opac-038"><img src="../assets/logo.svg" alt="Combinatorics Library" width="163" height="30"></a>
- <span class="crumb">OPAC-038 · Solution paper, explained</span>
-</header>
 
+<!-- library frame -->
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="/assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/read/">Explained Papers</a><a href="/simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<script>if(document.documentElement.classList.contains('list-beside'))document.getElementById('nav').hidden=false</script>
+<main id="main" tabindex="-1">
+<div class="paper-bar">
+<div class="crumbs"><span class="mono">OPAC-038</span><b>Which row of the character table is most negative?</b></div>
+<nav class="paper-links" aria-label="About this problem"><a href="/problems/opac-038.html">Problem page</a><a href="/publications/opac-038.html">Citation</a></nav>
+</div>
+<!-- /library frame -->
 <section class="intro">
  <p class="kicker">Read a real paper</p>
  <h1>A disproof of OPAC-038 by blocks of equal parts</h1>
@@ -265,8 +286,15 @@ lake env lean --run CheckReplay.lean modules.txt</code></pre><p class="r" data-r
  </aside>
 </div>
 
+<!-- library frame -->
+<nav class="paper-pager" aria-label="Next and previous papers"><a href="/read/opac-035.html"><span>← Previous paper</span>OPAC-035</a><a href="/read/stanley-01.html"><span>Next paper →</span>Stanley-01</a></nav>
+<!-- /library frame -->
 <footer class="foot">
  <p>Paper: Simon Watts, <em>A disproof of OPAC-038 by blocks of equal parts</em>, 15 December 2026, version 1.0.0, Zenodo, <a href="https://doi.org/10.5281/zenodo.25224583" rel="noopener">doi:10.5281/zenodo.25224583</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. The film is by the same author under the same licence. Explanations, drawings, animations and the computer checks on this page are by this site, not by the author.</p>
  <p><a href="../#opac-038">Back to OPAC-038</a> · <a href="stanley-20.html">Another explained paper: Stanley-20</a></p>
 </footer>
+<!-- library frame -->
+</main>
+</div>
+<!-- /library frame -->
 </body></html>

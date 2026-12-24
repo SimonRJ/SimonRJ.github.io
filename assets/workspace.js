@@ -79,7 +79,8 @@
   const LISTED = SETS.flatMap(c => P.filter(p => p.set === c[0]));
 
   // ----- sidebar -----
-  // The Lean page uses this list too (assets/lean/page.js). Its view says where a row leads and draws the problem.
+  // The Lean page and the explained papers use this list too (assets/lean/page.js, assets/papers/page.js).
+  // Their view says where a row leads and draws the problem. With view.page the page is already there.
   const view = window.libraryView;
   var tree = document.getElementById('tree');
   var searchBox = document.getElementById('q');
@@ -144,7 +145,7 @@
     nav.querySelector('.nav-inner').scrollTop = 0;
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key==='Escape' && currentProblem() && !nav.hidden) {setSidebar(false);document.getElementById('index-toggle').focus();return}
+    if (e.key==='Escape' && currentProblem() && !nav.hidden && (!view?.page || narrow.matches || nav.contains(e.target))) {setSidebar(false);document.getElementById('index-toggle').focus();return}
     if (e.key!=='/' || e.ctrlKey || e.altKey || e.metaKey || /input|textarea|select/i.test(e.target.tagName))return;
     e.preventDefault();
     if(currentProblem()){setSidebar(true);searchBox.focus()}
@@ -474,6 +475,7 @@
     toggle.setAttribute('aria-expanded',String(open));
     toggle.textContent=open?'Hide index':'Show index';
     document.body.classList.toggle('index-open',open);
+    view?.sidebar?.(open);
   }
   function sidebar() {
     const toggle=el('button',{type:'button',id:'index-toggle','aria-controls':'nav'});
@@ -504,12 +506,12 @@
   function routeView() {
     const p=currentProblem(), index=nav.querySelector('.nav-inner'), top=index.scrollTop;
     // Without a problem in the address, this is the tab in the top bar: it shows the list, also on a phone.
-    if(!location.hash && !history.state)history.replaceState({list:true},'');
+    if(!view.page && !location.hash && !history.state)history.replaceState({list:true},'');
     const moved=main.childElementCount && !main.querySelector('.static-record');
     if(!view.render(main,p,siteFooter()))return;
     renderTree(p);sidebar();
     window.setLibrarySection?.(view.section);
-    if(!moved)return;
+    if(!moved||view.page)return;
     // Keep the list where the reader left it, as long as the chosen problem is in sight.
     const row=tree.querySelector('[aria-current="page"]');
     if(row&&!nav.hidden){
@@ -554,7 +556,7 @@
     }
     window.setLibrarySection?.(section);
   }
-  document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};
+  if(!view?.page)document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};
   window.addEventListener('hashchange',route);
   if(asked.get('q') && currentProblem())searchBox.value=query=asked.get('q');
   route();

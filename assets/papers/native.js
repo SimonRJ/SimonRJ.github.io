@@ -4,7 +4,7 @@
 const edition=document.getElementById('edition');
 const P=window.PAPER=edition?window.PAPER:JSON.parse(document.getElementById('paper-data').textContent);
 function startReader(){
- const reader=document.createElement('script');reader.src='../assets/reader.js?v=50198fde2b';document.head.append(reader);
+ const reader=document.createElement('script');reader.src='../assets/reader.js?v=fc4d4a276f';document.head.append(reader);
 }
 if(edition && new URLSearchParams(location.search).get('edition')==='guide'){
  edition.textContent='Original paper';edition.href=location.pathname;

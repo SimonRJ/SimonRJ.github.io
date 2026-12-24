@@ -22,11 +22,11 @@ for try in 1 2 3 4 5; do
   git -c rebase.autoStash=true rebase -q origin/main || { git rebase --abort; echo "REAL CLASH with the other session: look at it by hand"; exit 1; }
   python3 research/tools/build_site.py; python3 research/tools/stamp_films.py; clean
   python3 research/tools/check_library.py --math | tail -1
-  git add assets/problems.js assets/films/list.js index.html problems sitemap.xml
+  git add assets/problems.js assets/films/list.js index.html lean/index.html read problems sitemap.xml
   git diff --cached --quiet || git commit -qm "Long films: pages for $(echo "$*" | tr a-z A-Z)"
   git push -q origin main && { echo "Published:$FILMS"; git log --oneline -1; exit 0; }
   # Someone else pushed first. Drop the generated commit and go again.
-  git log -1 --format=%s | grep -q '^Long films: pages for' && { git reset -q --soft HEAD~1; git restore -q --staged .; git checkout -q -- assets/problems.js assets/films/list.js index.html problems sitemap.xml; }
+  git log -1 --format=%s | grep -q '^Long films: pages for' && { git reset -q --soft HEAD~1; git restore -q --staged .; git checkout -q -- assets/problems.js assets/films/list.js index.html lean/index.html read problems sitemap.xml; }
   sleep $((try * 5))
 done
 echo "Could not push after five tries"; exit 1

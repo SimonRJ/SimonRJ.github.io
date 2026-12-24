@@ -3,13 +3,18 @@ from html import escape as esc
 from pathlib import Path
 from urllib.parse import urljoin
 from hashlib import sha256
-import json, discovery
+import json, discovery, paper_pages
 from share_cards import cards
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = 'https://simonrj.github.io'
 NAME = 'Combinatorics Library'
 LEAN = {'full':'Complete', 'conditional':'Conditional', 'progress':'In progress', 'external':'External', 'none':'No project listed'}
+
+
+def ref(name):
+    digest = sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12]
+    return '/assets/'+name+'?v='+digest
 
 
 def link(path, text):
@@ -83,12 +88,17 @@ def films_for(view, stem):
 def build(problems):
     assets = ['workspace.css','welcome.css','library-nav.css','library.css','discovery.css','discovery.js','library-nav.js','lean/catalog.js',
               'problems.js','welcome.js','workspace.js']
-    def ref(name):
-        digest = sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12]
-        return '/assets/'+name+'?v='+digest
     # The Lean page has the same frame and list. Its own scripts come before workspace.js, which asks them what to show.
     lean = ['workspace.css','library-nav.css','library.css','discovery.css','lean/viewer.css','lean/evidence.css','lean/page.css',
             'library-nav.js','lean/catalog.js','problems.js','lean/summaries.js','lean/guide.js','lean/viewer.js','lean/evidence.js','lean/page.js','workspace.js']
+    # A problem without an explained paper has a note at /read/#<id>. The papers themselves get their frame from paper_pages.py.
+    papers = ['workspace.css','library-nav.css','library.css','discovery.css','papers/page.css',
+              'library-nav.js','problems.js','papers/page.js','workspace.js']
+    header = f'''<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="/assets/logo.svg" alt="{NAME}" width="217" height="40"></a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/read/">Explained Papers</a><a href="/simons-six/">Simon’s Six</a></div></header>'''
+    nav = '''<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>'''
     styles = '\n'.join(f'<link rel="stylesheet" href="{ref(n)}">' for n in assets if n.endswith('.css'))
     scripts = '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in assets if n.endswith('.js'))
     paths = ['/', '/lean/', '/rights/', '/privacy/']
@@ -102,8 +112,8 @@ def build(problems):
             body=body.replace('</h1>','</h1>'+quick,1)+more
         image=BASE+'/assets/share/'+card+'.png'
         if view=='publications':
-            body='<div class="publication">'+body+'<div class="paper-actions"><a href="/publications/">Publications</a><a href="/updates/">Updates</a><a href="/feed.xml">RSS</a></div></div>'
-        else:body+='<a href="/publications/">Publications</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>'
+            body='<div class="publication">'+body+'<div class="paper-actions"><a href="/read/">Explained Papers</a><a href="/updates/">Updates</a><a href="/feed.xml">RSS</a></div></div>'
+        else:body+='<a href="/read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>'
         
         url = BASE+path
         meta = json.dumps({'@context':'https://schema.org','@type':'WebPage' if view=='detail' else 'CollectionPage',
@@ -114,15 +124,17 @@ def build(problems):
         moving=films_for(view, Path(path).stem)
         css=styles+('\n<link rel="stylesheet" href="'+ref('play.css')+'">' if moving else '')
         js=scripts if view!='publications' else '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in ['library-nav.js','discovery.js'])
-        if view=='lean':
-            css='\n'.join(f'<link rel="stylesheet" href="{ref(n)}">' for n in lean if n.endswith('.css'))
-            js='\n'.join(f'<script src="{ref(n)}" defer></script>' for n in lean if n.endswith('.js'))
+        own={'lean':lean,'papers':papers}.get(view)
+        if own:
+            css='\n'.join(f'<link rel="stylesheet" href="{ref(n)}">' for n in own if n.endswith('.css'))
+            js='\n'.join(f'<script src="{ref(n)}" defer></script>' for n in own if n.endswith('.js'))
+        section='papers' if path.startswith('/publications/') else view  # the tab that the top bar marks
         if moving:  # they come first, because welcome.js and workspace.js place them
             js=''.join(f'<script src="{ref(n)}" defer></script>\n' for n in moving)+js
         target = ROOT / path.lstrip('/')
         if path.endswith('/'):
             target /= 'index.html'
-        math = '' if view not in ('detail','lean') else '''<link rel="stylesheet" href="/assets/katex/katex.min.css">
+        math = '' if view not in ('detail','lean','papers') else '''<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>'''
         target.write_text(f'''<!doctype html>
@@ -146,14 +158,11 @@ def build(problems):
 {css}
 {js}
 </head>
-<body data-view="{view}">
+<body data-view="{section}">
 <a class="skip" href="#main">Skip to content</a>
-<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="/assets/logo.svg" alt="{NAME}" width="217" height="40"></a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/publications/">Publications</a><a href="/simons-six/">Simon’s Six</a></div></header>
+{header}
 <div class="shell">
-<nav class="nav" id="nav" hidden aria-label="Problem index">
-<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
-<div id="tree"></div></div>
-</nav>
+{nav}
 <main id="main" tabindex="-1"><article class="static-record">
 {body}
 </article></main>
@@ -163,7 +172,7 @@ def build(problems):
     by_page={p['page']:p for p in problems}
     for folder in ['publications','updates','simon-watts']:
         (ROOT/folder).mkdir(exist_ok=True)
-    extras=discovery.build(ROOT,BASE,problems,write,paths)
+    extras,records=discovery.build(ROOT,BASE,problems,write,paths)
     cards(ROOT,problems)
     paths.append(discovery.PDF)
     desc = 'Explore open problems, solutions and Lean 4 formalisations in combinatorics, with original sources, short films and interactive papers.'
@@ -180,6 +189,16 @@ def build(problems):
     write('/problems/','problems','All problems · '+NAME,
           'Simon’s Six, OPAC, Stanley and other combinatorics problems, with the status of each one.',
           '<h1>All problems</h1><ul>'+listing+'</ul>',tags=go)
+    paper_pages.build(problems,records,ref,header,nav)
+    # /read/ opens the first explained paper beside the list. With #<id> it shows the note for a problem without one.
+    go = ('<script>if(location.hash.length<2)location.replace("'+paper_pages.first(problems)+'");'
+          'else{document.documentElement.style.visibility="hidden";'
+          'setTimeout(function(){document.documentElement.style.visibility=""},4000)}</script>\n')
+    explained = [p for p in problems if paper_pages.reader(p)]
+    write('/read/','papers','Explained Papers · '+NAME,
+          'Read the papers behind the problems. Every passage and formula opens a plain explanation, with pictures and activities.',
+          f'<h1>Explained Papers</h1><p>{len(explained)} of the {total} problems have a paper to read here with a plain explanation of every step.</p><ul>'+
+          ''.join('<li>'+esc(p['id'])+' · '+esc(p['title'])+' — '+' · '.join(link(href,title) for href,title in paper_pages.papers(p))+'</li>\n' for p in explained)+'</ul>',tags=go)
     (ROOT/'lean').mkdir(exist_ok=True)
     proofs = [p for p in problems if p['leanStatus']!='none']
     write('/lean/','lean','Lean projects · '+NAME,
