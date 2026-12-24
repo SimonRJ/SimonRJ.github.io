@@ -296,6 +296,11 @@ function expression(el){
   row.append(block);sources.push({part,block,m});
  }
  for(const e of row.querySelectorAll('annotation,annotation-xml,mphantom'))e.remove();
+ // Upright letters that stand side by side, such as per or maj, are one word.
+ for(const e of [...row.querySelectorAll('mi[mathvariant="normal"]')]){
+  if(!e.parentNode||!/^[A-Za-z]$/.test(clean(e.textContent)))continue;
+  for(let n=e.nextElementSibling;n&&n.matches('mi[mathvariant="normal"]')&&/^[A-Za-z]$/.test(clean(n.textContent));n=e.nextElementSibling){e.textContent+=clean(n.textContent);n.remove()}
+ }
  for(const e of row.querySelectorAll('[id],[data-r],[tabindex],[href]')){
   for(const attr of ['id','data-r','tabindex','href'])e.removeAttribute(attr);
  }
