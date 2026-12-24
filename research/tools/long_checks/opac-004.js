@@ -13,4 +13,7 @@ ok.deepEqual(tidy(J(S.F9)), moved(9, 5)); ok.deepEqual(J(S.SQ), [0, 1, 4, 2, 2, 
 for (let i = 0; i < 20; i++) for (let j = 0; j < 20; j++) { const n = i * (i + 1) / 2 + j * (j + 1) / 2; ok.equal(8 * n + 2, (2 * i + 1) ** 2 + (2 * j + 1) ** 2); if (n % 7 === 5) ok.ok((2 * i + 1) % 7 === 0 && (2 * j + 1) % 7 === 0); }
 ok.deepEqual(J(S.END), [1, 0, 1, 1, 2, 2, 4, 4, 7, 8, 12, 14, 21]); { const t = {}; const M44 = J(S.BIG); ok.equal(sum(Object.values(M44)), p[44]); for (let k = 2; k <= 12; k++) ok.equal(M44[44 - k], p[k] - p[k - 1]); for (let m = 0; m <= 42; m++) ok.ok(M44[m] >= M44[m + 1]); }
 ok.deepEqual(J(S.LEFT), [0, 0, 1, 1, 2, 3, 4, 4, 7, 8, 12, 14]); const L = J(S.LEFT), b = []; L.forEach((v, i) => { b[i] = v - sum([1, 2, 3, 4].map(q => b[i - q] || 0)); }); ok.deepEqual(J(S.B), b); ok.deepEqual([b[6], J(S.STEP)[11], b[11]], [1, 2, 3]);
+// The rebuilt problem film: the seesaw shapes, the rolling wheels, the roller, and the jump of 4 that spoils the colours.
+for (const [l, c] of P.SCALE) { ok.equal(sum(l), 9); ok.equal(c, crank(l)); } for (const [m, n, q] of P.ROLL) { ok.equal(parts(n).length, q); ok.equal(q % m, 0); }
+{ const h = {}; for (const [v, a] of P.WALK) for (let i = 0; i < 5; i++) h[a + i] = (h[a + i] || 0) + v; ok.deepEqual(tidy(h), M(4)); const c = Array(5).fill(0), t = M(9); for (const k in t) c[mod(+k === 9 ? 5 : +k, 5)] += t[k]; ok.deepEqual(c, [7, 6, 6, 6, 5]); }
 };
