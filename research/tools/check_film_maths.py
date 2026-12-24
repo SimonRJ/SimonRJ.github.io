@@ -643,6 +643,199 @@ def _(f):
     for (a, b), (c, d) in zip(zip(f['inner'], f['outer']), zip(f['inner'][1:], f['outer'][1:])): assert all(x <= y for x, y in zip(pad(a), pad(b))) and (sum(c)-sum(a), sum(b)-sum(d)) in ((1, 0), (0, 1)) and all(x <= y for x, y in zip(pad(a), pad(c))) and all(x >= y for x, y in zip(pad(b), pad(d)))
     assert f['inner'][-1] == f['outer'][-1]
 
+def stair_paths(n):
+    """Labelled staircase paths: walk step by step, then label the steps up so that labels grow up each column."""
+    for ups in combinations(range(2*n), n):
+        h = c = 0; rows = []; ok = True
+        for t in range(2*n):
+            if t in ups: rows.append((h, c)); h += 1
+            else: c += 1
+            ok &= h >= c
+        if ok:
+            for l in permutations(range(1, n+1)):
+                if all(l[i] < l[i+1] for i in range(n-1) if rows[i][1] == rows[i+1][1]): yield [[r-c for r, c in rows], list(l)]
+def stair_scores(p):
+    a, l = p; k = range(len(a)); near = [(i, j) for i, j in combinations(k, 2) if (a[i], 1) == (a[j], 1) and l[i] < l[j] or a[i]-a[j] == 1 and l[i] > l[j]]
+    return [sum(a), len(near)], [list(x) for x in near]
+
+@check('opac-029')
+def _(f):
+    T = Counter(tuple(stair_scores(p)[0]) for p in stair_paths(3)); assert f['three'] == sum(T.values()) == 16 and f['table'] == [[T[i, j] for j in range(4)] for i in range(4)]
+    assert sorted(f['two']) == sorted([p, stair_scores(p)[0]] for p in stair_paths(2)) and [s for _, s in f['two']] == [[1, 0], [0, 1], [0, 0]]
+    for p, s, near in (f['ones'], f['twos']): assert p in list(stair_paths(3)) and (s, near) == stair_scores(p)
+    assert f['ones'][1] == [1, 2] and f['twos'][1] == [2, 1]
+    for n in (2, 3, 4): U = Counter(tuple(stair_scores(p)[0]) for p in stair_paths(n)); assert sum(U.values()) == (n+1)**(n-1) and all(U[a, b] == v for (b, a), v in U.items())
+
+def fill_scores(T):
+    """Rows from the top down. Statistics of Haglund, Haiman and Loehr, straight from the definition in the problem."""
+    h = len(T); val = {(h-1-i, j): v for i, r in enumerate(T) for j, v in enumerate(r)}       # (height, column)
+    arm = lambda u: sum(w[0] == u[0] and w[1] > u[1] for w in val); leg = lambda u: sum(w[1] == u[1] and w[0] > u[0] for w in val)
+    drop = [u for u in val if u[0] and val[u] > val[u[0]-1, u[1]]]; order = sorted(val, key=lambda u: (-u[0], u[1])); inv = 0
+    for u, v in combinations(order, 2): inv += (u[0] == v[0] or u[0] == v[0]+1 and v[1] < u[1]) and val[u] > val[v]
+    return [inv-sum(map(arm, drop)), sum(leg(u)+1 for u in drop)]
+
+@check('opac-030')
+def _(f):
+    def fills(shape):                                        # rows from the top down
+        for p in permutations(range(1, sum(shape)+1)): it = iter(p); yield [[next(it) for _ in range(v)] for v in shape]
+    w, a, b = f['ex']; assert a == fill_scores([w]) == [2, 0] and b == fill_scores([[v] for v in w]) == [0, 1]
+    assert sorted(w for w, _ in f['rows']) == sorted(w for w, _ in f['cols']) == [list(p) for p in permutations((1, 2, 3))]
+    assert all(s == fill_scores([w]) for w, s in f['rows']) and all(s == fill_scores([[v] for v in w]) for w, s in f['cols']) and [s[::-1] for _, s in f['rows']] == [s for _, s in f['cols']]
+    for shape, T in (([1, 3], f['long']), ([1, 1, 2], f['tall'])): C = Counter(tuple(fill_scores(x)) for x in fills(shape)); assert sum(map(sum, T)) == 24 and all(C[i, m] == v for m, r in enumerate(T) for i, v in enumerate(r))
+    assert [list(r) for r in zip(*f['long'])] == f['tall'] and all(s == fill_scores(a) and t == fill_scores(b) and s == t[::-1] and sorted(sum(a, [])) == sorted(sum(b, [])) for a, s, b, t in f['two'])
+
+@check('opac-031')
+def _(f):
+    P = 32003
+    def left(n):                                             # pieces left over, by number of θ and of x, by linear algebra
+        def mul(m, k):
+            if m[1] & k[1]: return 0, None
+            s = sum(1 for i in range(n) for j in range(i) if m[1] >> i & 1 and k[1] >> j & 1); return (-1)**s, (tuple(a+b for a, b in zip(m[0], k[0])), m[1] | k[1])
+        def xs(d, k=n):
+            if k == 1: yield (d,); return
+            for a in range(d+1):
+                for r in xs(d-a, k-1): yield (a,)+r
+        mons = lambda d, t: [(e, m) for e in xs(d) for m in range(2**n) if bin(m).count('1') == t]
+        def average(m):
+            out = Counter()
+            for p in permutations(range(n)):
+                q = [p[i] for i in range(n) if m[1] >> i & 1]; s = (-1)**sum(a > b for a, b in combinations(q, 2)); e = [0]*n
+                for i in range(n): e[p[i]] = m[0][i]
+                out[tuple(e), sum(1 << i for i in q)] += s
+            return {k: v for k, v in out.items() if v}
+        table = {}
+        for t in range(n+1):
+            for d in range(n*(n-1)//2+2):
+                M = mons(d, t); at = {m: i for i, m in enumerate(M)}; piv = {}
+                for a in range(d+1):
+                    for b in range(t+1):
+                        if a+b == 0: continue
+                        for I in {tuple(sorted(average(m).items())) for m in mons(a, b)}:
+                            if not I: continue
+                            for k in mons(d-a, t-b):
+                                row = {}
+                                for m, v in I:
+                                    s, r = mul(m, k)
+                                    if s: row[at[r]] = (row.get(at[r], 0)+s*v) % P
+                                while row:
+                                    row = {i: v for i, v in row.items() if v}
+                                    if not row: break
+                                    i = min(row)
+                                    if i not in piv: inv = pow(row[i], -1, P); piv[i] = {j: v*inv % P for j, v in row.items()}; break
+                                    c = row[i]
+                                    for j, v in piv[i].items(): row[j] = (row.get(j, 0)-c*v) % P
+                if len(M) > len(piv): table[t, d] = len(M)-len(piv)
+        return table
+    two, three = left(2), left(3); assert two == {(0, 0): 1, (0, 1): 1, (1, 0): 1} and three == {(k, d): v for k, r in enumerate(f['three']) for d, v in enumerate(r)} and sum(three.values()) == 13
+    a = [1]                                                  # ways to finish a race with ties
+    for n in range(1, 6): a.append(sum(math.comb(n, k)*a[n-k] for k in range(1, n+1)))
+    assert a[1:] == f['races'] == [1, 3, 13, 75, 541] and f['byTies'] == [sum(r) for r in f['three']] == [6, 6, 1]
+
+@check('opac-032')
+def _(f):
+    from sympy import symbols, groebner, Poly, expand
+    out = lambda E, I: sum((a in I) != (b in I) for a, b in E)
+    assert all(out(f['tri'], I) == d for I, d in f['out']) and all(out(f['leaf'], I) == d for I, d in f['leafOut']) and f['out'] == [[[1], 2], [[2], 2], [[1, 2], 2]] and f['leafOut'][0] == [[3], 1]
+    def size(E, n):                                          # number of pieces: monomials outside the leading terms
+        x = symbols('x1:%d' % n); G = groebner([expand(sum(x[i-1] for i in I)**out(E, I)) for r in range(1, n) for I in combinations(range(1, n), r)], *x, order='grevlex')
+        lead = [Poly(p, *x).monoms(order='grevlex')[0] for p in G.exprs]; return sorted(m for m in product(range(4), repeat=n-1) if not any(all(a <= b for a, b in zip(l, m)) for l in lead)), G, x
+    a, _, _ = size(f['tri'], 3); b, G, x = size(f['leaf'], 4); assert len(a) == len(b) == 3 == f['trees'][0] == f['trees'][1] and G.contains(x[2]) and G.contains(x[0]*x[1])
+    def loops_of(E):                                         # sets of links that make one loop: every dot has 0 or 2 of them, and they are joined
+        L = []
+        for r in range(1, len(E)+1):
+            for S in combinations(E, r):
+                if set(Counter(v for e in S for v in e).values()) == {2}: L.append(r)
+        return L
+    def trees(E, n): return sum(1 for S in combinations(E, n-1) if len(tidy_parts(n, S)) == 1)
+    def tidy_parts(n, S):
+        c = list(range(n))
+        for a, b in S: c = [c[a] if v == c[b] else v for v in c]
+        return set(c)
+    assert [trees(f['tri'], 3), trees(f['leaf'], 4)] == f['trees'] and all(loops_of(E) == [3] and len(E) == 5 and trees(E, 5) == 3 for E in f['pair'])
+    degrees = [sorted(Counter(v for e in E for v in e).values()) for E in f['pair']]; assert degrees[0] != degrees[1]
+
+def rewired(arrows, k):
+    """Quiver mutation with a matrix: b[i,j] = arrows from i to j minus arrows from j to i."""
+    V = sorted(set(''.join(arrows))); b = Counter()
+    for i, j in arrows: b[i, j] += 1; b[j, i] -= 1
+    new = {(i, j): -b[i, j] if k in (i, j) else b[i, j]+(abs(b[i, k])*b[k, j]+b[i, k]*abs(b[k, j]))//2 for i in V for j in V}
+    return sorted(i+j for (i, j), v in new.items() for _ in range(max(v, 0)))
+def runs_round(arrows):
+    left = set(''.join(arrows))
+    while True:
+        out = {v for v in left if not any(e[0] in left and e[1] == v for e in arrows)}
+        if not out: return bool(left)
+        left -= out
+def ends(arrows, e):
+    """True if every trip with this arrow has a start or an end."""
+    def far(v, step):
+        seen, now = set(), {v}
+        while now: seen |= now; now = {w for x in now for w in step(x)}-seen
+        return seen
+    fwd = lambda x: [f[1] for f in arrows if f[0] == x]; bwd = lambda x: [f[0] for f in arrows if f[1] == x]
+    loops_from = lambda S: any(v in far(w, fwd) for v in S for w in fwd(v)); return not (loops_from(far(e[1], fwd)) and loops_from(far(e[0], bwd)))
+
+@check('opac-033')
+def _(f):
+    assert f['add'] == ['CB'] and sorted(f['done']) == rewired(f['tri'], 'A') == ['AC', 'BA'] and not runs_round(f['done']) and runs_round(f['tri'])
+    assert ends(f['kite'], 'DA') and not any(ends(f['kite'], e) for e in f['tri']) and dict((d, a) for d, a in f['cut']) == {'D': ['AB', 'BC', 'CA'], 'A': ['BC'], 'DA': ['BC']} and not runs_round(['BC'])
+
+@check('opac-034')
+def _(f):
+    assert sorted(f['flip']) == rewired(f['line'], 'A') == ['BA', 'BC', 'CD'] and all(ends(f['line'], e) for e in f['line']) and ends(f['loop'], 'CD') and not any(ends(f['loop'], e) for e in ('AB', 'BC', 'CA'))
+    for d, a, b in f['cut']: assert a == [e for e in f['line'] if d not in e] and sorted(b) == sorted(e for e in f['flip'] if d not in e) and (rewired(a, 'A') if any('A' in e for e in a) else sorted(a)) == sorted(b)
+    assert rewired(['CA', 'AB'], 'A') == ['AC', 'BA', 'CB'] and not any(e[1] == 'B' for e in f['flip'])
+
+@check('opac-035')
+def _(f):
+    assert f['add'] == ['AC'] and sorted(f['tri']) == rewired(f['line'], 'B') == ['AC', 'BA', 'CB'] and runs_round(f['tri']) and ends(['AB', 'BC', 'CD', 'DB'], 'AB') and not runs_round(f['net'])
+    left = set('ABCD')
+    for d in f['peel']: assert not any(e[1] == d and e[0] in left for e in f['net']); left.remove(d)
+
+def corner_counts(A): n = len(A); return tuple(tuple(sum(A[a][b] for a in range(i+1) for b in range(j, n)) for j in range(n)) for i in range(n))
+def under(p, q): return all(x <= y for r, s in zip(p, q) for x, y in zip(r, s))
+def filled(items):
+    """How many points there are when all gaps are filled: every way to cut out 'all items below these'."""
+    down = [sum(1 << i for i, p in enumerate(items) if under(p, q)) for q in items]; full = (1 << len(items))-1; cuts = {full}; new = {full}
+    while new: new = {c & d for c in new for d in down}-cuts; cuts |= new
+    return cuts
+def signed(n):
+    at = lambda v: v+n if v < 0 else v+n-1
+    for p in permutations(range(1, n+1)):
+        for s in product((1, -1), repeat=n):
+            w = {i+1: s[i]*p[i] for i in range(n)}; w.update({-i: -v for i, v in w.items()}); M = [[0]*(2*n) for _ in range(2*n)]
+            for i, v in w.items(): M[at(i)][at(v)] = 1
+            yield [s[i]*p[i] for i in range(n)], M
+def sign_grids(n):
+    rows = [r for r in product((0, 1, -1), repeat=n) if [v for v in r if v] == [(-1)**i for i in range(sum(map(abs, r)))] and sum(r) == 1]
+    def grow(M, col):
+        if len(M) == n: yield M; return
+        for r in rows:
+            c = [a+b for a, b in zip(col, r)]
+            if set(c) <= {0, 1} and (len(M) < n-1 or set(c) == {1}): yield from grow(M+[list(r)], c)
+    yield from grow([], [0]*n)
+half = lambda A: [r[::-1] for r in A][::-1]
+
+@check('opac-036')
+def _(f):
+    M = lambda w: [[int(v == j) for j in range(3)] for v in w]; R = {tuple(w): corner_counts(M(w)) for w in f['three']}
+    assert len(R) == 6 and [[list(r) for r in R[tuple(w)]] for w in f['three']] == f['corners'] and list(f['three'][0]) == [0, 1, 2]
+    below = {(a, b) for a in R for b in R if a != b and under(R[a], R[b])}; cover = {(a, b) for a, b in below if not any((a, c) in below and (c, b) in below for c in R)}
+    assert cover == {(tuple(a), tuple(b)) for a, b in f['links']} and len(filled(list(R.values()))) == 7
+    J = [[max(x, y) for x, y in zip(r, s)] for r, s in zip(R[1, 0, 2], R[0, 2, 1])]; assert J == f['joinCounts'] == [list(r) for r in corner_counts(f['join'])] and f['join'] == [[0, 1, 0], [1, -1, 1], [0, 1, 0]]
+    assert sorted(f['seven']) == sorted(sign_grids(3)) and len(f['seven']) == 7 and f['signed'] in [m for _, m in signed(2)] and half(f['signed']) == f['signed'] and [w for w, m in signed(2) if m == f['signed']] == [[-2, 1]]
+    items = [corner_counts(m) for _, m in signed(3)]; cuts = filled(items); all_ = [A for A in sign_grids(6) if half(A) == A]
+    used = {tuple(tuple(max(items[i][a][b] for i in range(48) if c >> i & 1) for b in range(6)) for a in range(6)) for c in cuts}
+    assert [len(items), len(cuts), len(all_), len(all_)-len(used)] == f['counts'] and used <= {corner_counts(A) for A in all_} and f['extra'] in all_ and corner_counts(f['extra']) not in used
+
+@check('opac-037')
+def _(f):
+    S = {tuple(w): corner_counts(m) for w, m in signed(2)}; rows = [[tuple(w) for w in r] for r in f['rows']]
+    assert sorted(tuple(w) for w in f['ways']) == sorted(S) == sorted(sum(rows, [])) and all(under(S[a], S[b]) == (a == b or i < j) for i, r in enumerate(rows) for j, s in enumerate(rows) for a in r for b in s)
+    assert [len(filled([corner_counts(m) for _, m in signed(n)])) for n in (1, 2, 3, 4)] == f['filled'] and f['signed'] == [2**n*math.factorial(n) for n in (1, 2, 3, 4)]
+    F = math.factorial; assert f['plain'] == [math.prod(F(3*k+1) for k in range(n))//math.prod(F(n+k) for k in range(n)) for n in range(1, 7)] and F(4)*F(7)*F(10) == 42*F(4)*F(5)*F(6)*F(7)
+    assert all(math.prod(p) == n and all(q % d for q in p for d in range(2, q)) for n, p in f['primes']) and dict((n, p) for n, p in f['primes'])[4824] == [2, 2, 2, 3, 3, 67]
+
 if __name__ == '__main__':
     js = r'''const fs=require('fs'),vm=require('vm'),d=process.argv[1],window={},page=vm.createContext({window});vm.runInContext(fs.readFileSync(d+'kit.js','utf8'),page);page.films=window.films;
     for(const n of fs.readdirSync(d))if(!['kit.js','list.js'].includes(n))vm.runInContext(fs.readFileSync(d+n,'utf8'),page,{filename:n});

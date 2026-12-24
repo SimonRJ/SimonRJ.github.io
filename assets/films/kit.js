@@ -153,7 +153,20 @@ function unsolved(g, s, lines, foot = 'No solution yet') {
   lines.forEach((t, i) => g.fade(go(s, .6 + i * .5, 1.1 + i * .5), () => g.text(290, 206 + i * 36, t, 25)));
   g.fade(go(s, 1.4 + lines.length * .5, 2 + lines.length * .5), () => { g.box(170, 330, 240, 48, C.sand, C.rust, 24, 2.5); g.text(290, 354, foot, 23, C.brown, 'center', 700); });
 }
-const K = {character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, tally, partitionCounts, cutRuns, piles, HUES, wheel};
+// One-way arrows between dots. 'AB' is an arrow from A to B. Rewiring at a dot: add a shortcut for each trip through it, turn its arrows round, let opposite arrows cancel.
+const shortcuts = (arrows, d) => arrows.filter(e => e[1] === d).flatMap(e => arrows.filter(f => f[0] === d).map(f => e[0] + f[1]));
+function rewire(arrows, d) {
+  const all = [...arrows.map(e => e.includes(d) ? e[1] + e[0] : e), ...shortcuts(arrows, d)], out = [];
+  for (const e of all) { const i = out.indexOf(e[1] + e[0]); if (i < 0) out.push(e); else out.splice(i, 1); }
+  return out;
+}
+// at: {A: [x, y], …}. o: {r, dot(name): [fill, edge], arrow(e): [colour, width, how strong, how far turned round (0 to 1)] or null}
+function quiver(g, at, arrows, o = {}) {
+  const r = o.r ?? 26;
+  for (const e of arrows) { const l = o.arrow ? o.arrow(e) : [C.teal, 6, 1]; if (!l) continue; const p = at[e[0]], q = at[e[1]], m = between(p, q, .5), d = Math.hypot(q[0] - p[0], q[1] - p[1]), h = d / 2 - r - 7, twin = arrows.includes(e[1] + e[0]) ? 11 : 0, a = Math.atan2(q[1] - p[1], q[0] - p[0]) + Math.PI * (l[3] ?? 0), v = [h * Math.cos(a), h * Math.sin(a)]; m[0] -= (q[1] - p[1]) / d * twin; m[1] += (q[0] - p[0]) / d * twin; g.fade(l[2] ?? 1, () => g.arrow([m[0] - v[0], m[1] - v[1]], [m[0] + v[0], m[1] + v[1]], l[0], l[1] ?? 6)); }
+  for (const d in at) { const l = o.dot ? o.dot(d) : [C.mint, C.teal]; if (l) chip(g, ...at[d], r, d, l[0], l[1]); }
+}
+const K = {shortcuts, rewire, quiver, character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, tally, partitionCounts, cutRuns, piles, HUES, wheel};
 
 /* ---------- the player ---------- */
 const PARTS = {p: 'Problem', s: 'Solution', k: 'What’s known', o: 'Still open', l: 'Left to do', d: 'Proposed proof', a: 'Announced'};
