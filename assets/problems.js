@@ -420,7 +420,19 @@ window.PROBLEMS = [
 "caveat": "A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification."
 }
 },
-"videos": {},
+"videos": {
+"problem": {
+"long": {
+"id": "ss-03-problem",
+"src": "/assets/long/ss-03-problem.js?v=3b1dc3d90ccf",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
+}
+},
 "cite": {
 "original": {
 "text": "S. Watts, “Disjoint balanced pairs,” Problem SS-03 in Simon’s Six: Six conjectures in combinatorics, Combinatorics Library, 21 December 2026. https://simonrj.github.io/simons-six/balanced-pairs/",
@@ -576,7 +588,19 @@ window.PROBLEMS = [
 "caveat": "A proposed conjecture from an AI-assisted collection. The review found no earlier proof or counterexample, but cannot establish priority. The experiments have no formal verification."
 }
 },
-"videos": {},
+"videos": {
+"problem": {
+"long": {
+"id": "ss-04-problem",
+"src": "/assets/long/ss-04-problem.js?v=be33d54f87bb",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
+}
+},
 "cite": {
 "original": {
 "text": "S. Watts, “The Price of Repetition,” Problem SS-04 in Simon’s Six: Six conjectures in combinatorics, Combinatorics Library, 21 December 2026. https://simonrj.github.io/simons-six/hat/",
