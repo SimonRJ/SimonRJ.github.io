@@ -1064,11 +1064,29 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/opac-008-problem.mp4",
-"poster": "problems/videos/opac-008-problem.jpg"
+"poster": "problems/videos/opac-008-problem.jpg",
+"long": {
+"id": "opac-008-problem",
+"src": "/assets/long/opac-008-problem.js?v=dbf10a831634",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 },
 "solution": {
 "src": "problems/videos/opac-008-solution.mp4",
-"poster": "problems/videos/opac-008-solution.jpg"
+"poster": "problems/videos/opac-008-solution.jpg",
+"long": {
+"id": "opac-008-solution",
+"src": "/assets/long/opac-008-solution.js?v=bc8a93de9980",
+"kit": [
+"/assets/long/kit.css?v=f3441d47f456",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=902e6dfab2e7"
+]
+}
 }
 },
 "cite": {
