@@ -7,11 +7,12 @@ const LOOK = v => { const f = F.film; f.seek(v); const box = document.querySelec
  const c = f.pen.canvas, z = c.width / box.width, x = c.getContext('2d');
  for (const n of ns) { const w = Math.floor((n.r - n.l - 4) * z), h = Math.floor((n.b - n.a - 4) * z); if (w < 2 || h < 2) continue; const d = x.getImageData(Math.floor((n.l + 2) * z), Math.floor((n.a + 2) * z), w, h).data; let k = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 90) k++; if (k > d.length / 16 * .012) out.push('covers a drawing: ' + n.t); }
  if (document.querySelector('.katex-error')) out.push('bad mathematics: ' + document.querySelector('.katex-error').textContent); return out; };
-const q = new URLSearchParams(location.search), film = q.get('film'), errors = [];
+const q = new URLSearchParams(location.search), films = q.get('film').split(','), errors = [];
 addEventListener('error', e => errors.push(e.message || 'load error ' + (e.target.src || e.target.href)), true); const ce = console.error; console.error = (...a) => { errors.push(a.join(' ')); ce(...a); };
 const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 (async () => {
-  await add('assets/long/' + film + '.js');
+  const all = []; for (const film of films) {
+  errors.length = 0; await add('assets/long/' + film + '.js');
   const f = longFilms.LONG[film], out = document.createElement('pre'); out.id = 'report';
   const make = w => { const d = document.createElement('div'); d.style.cssText = 'width:' + w + 'px'; d.setAttribute('aria-hidden', 'true'); document.body.append(d); return d; };
   if (q.has('sheet')) {
@@ -32,6 +33,7 @@ const add = src => new Promise((ok, no) => { const s = document.createElement('s
   if (!(270 <= total && total <= 345)) { seen.set('length', 0); lines.push(film + ' lasts ' + total + ' seconds, not about five minutes'); }
   const text = await (await fetch('assets/long/' + film + '.js')).arrayBuffer(), sha = [...new Uint8Array(await crypto.subtle.digest('SHA-256', text))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
   lines.push(film + ' ' + Math.floor(total / 60) + ':' + String(Math.floor(total % 60)).padStart(2, '0') + ' ' + starts.length + ' scenes ' + (seen.size || errors.length ? 'PROBLEMS' : 'ok') + ' sha ' + sha);
-  d.remove(); out.textContent = lines.join('\n'); document.body.append(out); document.title = 'check done';
+  d.remove(); out.textContent = lines.join('\n'); all.push(...lines); }
+  const out = document.createElement('pre'); out.id = 'report'; out.textContent = all.join('\n'); document.body.append(out); document.title = 'check done';
 })().catch(e => { const p = document.createElement('pre'); p.textContent = 'FAILED ' + (e.stack || e); document.body.append(p); });
 </script></body></html>
