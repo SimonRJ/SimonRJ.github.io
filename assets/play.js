@@ -10,10 +10,10 @@ window.playground = function () {
   const root = node('section', {class: 'play', 'aria-label': 'Problems and solutions in motion'});
   const head = node('div', {class: 'play-head'}, root);
   const back = node('button', {type: 'button', class: 'play-turn', 'aria-label': 'Previous animation'}, head, '←');
-  const title = node('h2', {'aria-live': 'polite'}, head);
+  const middle = node('div', {}, head), title = node('h2', {'aria-live': 'polite'}, middle);
   const next = node('button', {type: 'button', class: 'play-turn', 'aria-label': 'Next animation'}, head, '→');
   // The list of all films, sorted by where the problem stands today.
-  const menu = node('label', {class: 'play-menu'}, root), pick = node('select', {'aria-label': 'Choose an animation'}, menu);
+  const menu = node('label', {class: 'play-menu'}, middle, 'Choose from ' + LIST.length + ' animations ▾'), pick = node('select', {'aria-label': 'Choose an animation'}, menu);
   for (const kind of ['Solved or disproved', 'Partly solved', 'Still open', 'Proof not yet confirmed']) {
     const some = LIST.filter(f => f.kind === kind); if (!some.length) continue;
     const group = node('optgroup', {label: kind + ' (' + some.length + ')'}, pick); some.forEach(f => node('option', {value: f.id}, group, f.source + ' · ' + f.name));

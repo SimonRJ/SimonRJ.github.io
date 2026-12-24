@@ -1,11 +1,13 @@
 /* The moving pictures on the overview page (assets/play.js) and on the problem pages (assets/films). */
 .play{min-width:0}
-.play-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;min-height:56px;text-align:center}
+.play-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;min-height:66px;text-align:center}
 .overview-page .play-head h2{font:400 23px/1.2 var(--serif);letter-spacing:-.035em;margin:0}
 .play-turn,.play-row button{cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--accent);touch-action:manipulation}
 .play-turn{flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-size:19px}
-.play-menu{display:block;margin-bottom:12px}
-.play-menu select{display:block;width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--panel,#fff);color:var(--ink);font:600 16px var(--sans);text-overflow:ellipsis;cursor:pointer}
+/* The words are the button. The real list lies over them, unseen, so that phones show their own large picker. */
+.play-menu{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:18px;font:600 14px var(--sans);color:var(--accent)}
+.play-menu select{position:absolute;inset:-4px 0;width:100%;opacity:0;font-size:16px;cursor:pointer}
+.play-menu:hover,.play-menu:focus-within{background:var(--soft);outline:1px solid var(--line2)}
 .play .graph canvas{display:block;width:100%}
 .play-words{font-size:15px;line-height:1.5;color:var(--ink2);margin-top:12px;min-height:4.5em}
 .play-words b{color:var(--accent);margin-right:2px}
