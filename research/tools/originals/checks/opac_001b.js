@@ -1,0 +1,8 @@
+const fs=require('fs');eval(fs.readFileSync(''+__dirname+'/llz_core.js','utf8')+';globalThis.Z=LLZ');
+const Z=globalThis.Z,{key,mod}=Z,as=(c,t)=>{if(!c){console.log('FAIL',t);process.exit(1)}};
+for(const[m,N]of[[5,4],[5,9],[5,14],[5,19],[7,5],[7,12],[7,19]]){const{rows,S}=Z.rankCycles(m,N);const n=Z.parts(N).length;as(rows.flat().length===n&&new Set(rows.flat().map(key)).size===n,'cover');rows.forEach(r=>r.forEach((l,i)=>as(mod(Z.rank(l),m)===i,'rank')));for(const l of Z.parts(N)){as(S[key(Z.conj(S[key(Z.conj(l))].split(',').map(Number)))]===key(l),'mirror')}console.log('rank',m,N,n,'ok');if(N===9||N===5||N===4)rows.forEach(r=>console.log(r.map(key).join('  ')))}
+let g=[];Z.U(7,5,3,[5],1,g);g.forEach(r=>console.log(key(r.l),r.x,r.w,r.d,r.z,'s',r.s,'->',key(r.to),r.d2,r.k));
+g=[];console.log(Z.walk([2,2,1],7,g).slice(0,2),g.map(r=>r[1]).join(' '));
+g=[];const q=Z.walk([2,2,1,1],11,g);console.log(q);[1,2,3,4,13,14,15,16,17].forEach(j=>{const X=g[j][0];console.log(j,g[j][1],X.e,X.f[0],X.b[0],'D',key(X.D),'P',key(X.P),'M',key(X.M),X.A.map((a,i)=>a.length?i+':'+key(a):'').filter(Boolean).join(' '))});
+g=[];console.log(Z.walk([5,2,2,1,1,1],7,g));const c={};g.forEach(r=>c[r[1]]=(c[r[1]]||0)+1);console.log(c);
+for(const[m,N]of[[5,4],[5,9],[5,14],[7,5],[7,12],[11,6]]){const r=Z.crankCycles(m,N),n=Z.parts(N).length;as(new Set(r.rows.flat().map(key)).size===n,'c cover');r.rows.forEach(a=>a.forEach((l,i)=>as(mod(Z.crank(l)-2*i,m)===0,'crank')));Z.parts(N).forEach(l=>{const[b,,e]=Z.walk(l,m);as(e===1,'sign');const[a,,e0]=Z.walk(b,m,null,1);as(e0===0&&key(a)===key(l),'reverse')});console.log('crank',m,N,n,'steps',r.steps,'ok');if(N<10)r.rows.forEach(a=>console.log(a.map(key).join('  ')))}
