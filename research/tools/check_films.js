@@ -47,8 +47,9 @@ for (const id of spread ? [] : names) {
   const long = f.scenes.reduce((a, x) => a + x[0], 0), root = window.films.section(id); queue = []; root.all('button')[0].onclick(); play(root, root.all('input')[0], id, long); seconds += long;
   console.log('ok  ', id.padEnd(11), status[id].padEnd(15), parts.padEnd(14), long, 's');
 }
-async function overview() {     // the section on the overview page: every film in the list can be chosen, and the next one follows by itself
+async function overview() {     // the section on the overview page: it opens on OPAC-001, every film in the list can be chosen, and the next one follows by itself
   const {LIST} = window.films, root = window.playground(), left = Object.keys(status).filter(id => !names.includes(id)), dots = root.all('button').filter(b => b.at.class?.startsWith('dot ')); await root.ready;
+  if (root.all('h2')[0].textContent !== FILMS['opac-001'].name) throw Error('the overview page does not open on OPAC-001');
   if (LIST.map(f => f.id).sort().join() !== names.slice().sort().join()) throw Error('assets/films/list.js is out of date: run stamp_films.py');
   for (const f of LIST) { const look = {S: 'done', D: 'done', O: status[f.id] === 'Open' ? 'open' : 'part', P: 'claim', A: 'claim'}[status[f.id][0]], dot = dots.find(b => b.at['aria-label'].startsWith(f.source + ',')); if (dot?.at.class !== 'dot ' + look) throw Error('circle of ' + f.id); if (FILMS[f.id].name !== f.name) throw Error('name of ' + f.id); await dot.onclick(); if (dots.filter(b => b.at['aria-pressed'] === true).length !== 1) throw Error('chosen circle'); if (root.all('h2')[0].textContent !== f.name) throw Error('title of ' + f.id); play(root, root.all('input')[0], 'overview ' + f.id, root.all('input')[0].at.max); }
   if (dots.length !== LIST.length) throw Error('the circles do not show every film');

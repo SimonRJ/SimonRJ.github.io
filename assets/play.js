@@ -27,9 +27,10 @@ window.playground = function () {
     LIST.forEach((f, i) => { const [a, n] = f.source.split('-'); if (a === set) (dots[f.id] = node('button', {type: 'button', class: 'dot ' + LOOK[f.kind], title: f.source + ' · ' + f.name, 'aria-label': f.source + ', ' + f.name + ', ' + f.kind}, row, String(+n))).onclick = () => { if (panel.getBoundingClientRect().top < 0) root.scrollIntoView({behavior: still ? 'auto' : 'smooth'}); return choose(i); }; });
   }
   const key = node('p', {class: 'play-key'}, map); for (const kind of Object.keys(LOOK)) if (here.includes(kind)) { const k = node('span', {}, key); node('i', {class: 'dot ' + LOOK[kind]}, k); node('span', {}, k, kind); }
-  const ask = new URLSearchParams(location.search), wanted = LIST.findIndex(f => f.id === (OLD[ask.get('play')] || ask.get('play'))), now = new Date();
+  // OPAC-001 opens first, unless the address asks for another film.
+  const ask = new URLSearchParams(location.search), place = id => LIST.findIndex(f => f.id === id), wanted = place(OLD[ask.get('play')] || ask.get('play'));
   // Films play in turn by themselves only until a visitor uses any control, and never with reduced motion.
-  let index = wanted >= 0 ? wanted : Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5) % LIST.length, free = !still && !ask.get('t'), seen = false, wait = 0, film = null, call = 0;
+  let index = wanted >= 0 ? wanted : place('opac-001'), free = !still && !ask.get('t'), seen = false, wait = 0, film = null, call = 0;
   root.addEventListener('touched', () => { free = false; clearTimeout(wait); });
   function turn(i, start, at = 0) {
     film?.run(false); clearTimeout(wait); index = mod(i, LIST.length); const f = LIST[index], mine = ++call;
@@ -44,8 +45,8 @@ window.playground = function () {
   const choose = i => { free = false; return turn(i, !still); };
   back.onclick = () => choose(index - 1); next.onclick = () => choose(index + 1);
   root.ready = turn(index, false, +ask.get('t') || 0);
-  // Play only while the film is on the screen.
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (free) film?.run(seen); else if (!seen) film?.run(false); }, {threshold: .35}).observe(panel);
+  // Play only while a tenth of the film box or more is on the screen. On a small phone no more than that may show when the page opens.
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].intersectionRatio >= .1; if (free) film?.run(seen); else if (!seen) film?.run(false); }, {threshold: .1}).observe(panel);
   return root;
 };
 })();
