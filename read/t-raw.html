@@ -13,6 +13,6 @@ if(d.querySelector('.katex-error'))hit.add('KATEXERR '+d.querySelector('.katex-e
 stage('buttons',id);const nb=d.querySelectorAll('.picnav button').length;for(const b of d.querySelectorAll('.picnav button')){stage('click '+b.textContent,id);b.click();await wait(25);const p=d.querySelector('#panelIn');scan(p,'panel');p.querySelectorAll('option').forEach(o=>T('panelmenu',o.textContent))}
 const o=[...d.querySelectorAll('#figures option,.vg option')].map(o=>o.textContent).filter(s=>/[^\x20-\x7e’‘“”–—‹›éöüäà…·×]/.test(s));if(o.length)menus.push(id+': '+[...new Set(o)].join(' | '));
 if(!d.querySelectorAll('.vg option').length)hit.add('no vg');}catch(e){hit.add('HARNESS '+e.message)}
-if(d.querySelectorAll('#roadmap .katex,.picnav .katex,.lede var').length)menus.push(id+' TYPESET '+[...d.querySelectorAll('#roadmap .katex-html,.picnav .katex-html,.lede var')].map(e=>e.textContent).join(' ; '));if(hit.size)log.push(id+' :: '+[...hit].slice(0,9).join(' ¦ '));done++;delete S[id];out.textContent=done+'/'+total+'\n'+log.sort().join('\n')+'\nMENUS\n'+menus.sort().join('\n')}f.remove()}
-Promise.all([run(),run()]).then(()=>out.textContent+='\nFINISHED');
+const d=f.contentDocument;if(d.querySelectorAll('#roadmap .katex,.picnav .katex,.lede var').length)menus.push(id+' TYPESET '+[...d.querySelectorAll('#roadmap .katex-html,.picnav .katex-html,.lede var')].map(e=>e.textContent).join(' ; '));if(hit.size)log.push(id+' :: '+[...hit].slice(0,9).join(' ¦ '));done++;delete S[id];out.textContent=done+'/'+total+'\n'+log.sort().join('\n')+'\nMENUS\n'+menus.sort().join('\n')}f.remove()}
+Promise.all([run(),run(),run()]).then(()=>out.textContent+='\nFINISHED');
 </script>
