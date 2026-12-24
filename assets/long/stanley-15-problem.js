@@ -66,7 +66,7 @@ return {name: 'Never a minus, in any world of mirrors: the problem', poster: 172
   }],
   /* 13 */ [23, 'The question', (g, s) => {
     years(g, on(s, .2), YEARS, 2); g.say(on(s, .3), 320, 42, 'Kazhdan and Lusztig’s guess became Problem 15 on **Richard Stanley’s** list in 1999.', {tone: 'bare', size: 20, w: 600}); g.say(on(s, 3), 320, 134, 'Let $W$ be **any** Coxeter group and $x\\le y$ in $W$. Are all numbers in $P_{x,y}(q)$ at least 0?', {w: 590, size: 21, tone: 'gold'});
-    g.say(on(s, 10), 162, 262, '**No space to measure**\nThe 1980 reason does not work.', {w: 290, size: 19, tone: 'red'}); g.say(on(s, 14), 478, 262, '**Endlessly many worlds**\nSome never end.', {w: 290, size: 19, tone: 'blue'}); g.say(on(s, 18), 320, 344, 'Computers can check examples, but never all of them.', {w: 580, size: 19});
+    g.say(on(s, 10), 162, 262, '**No space to measure**\nThe 1980 reason fails.', {w: 290, size: 19, tone: 'red'}); g.say(on(s, 14), 478, 262, '**Endlessly many worlds**\nSome never end.', {w: 290, size: 19, tone: 'blue'}); g.say(on(s, 18), 320, 344, 'Computers can check examples, but never all of them.', {w: 580, size: 19});
   }],
   /* 14 */ [19, 'The question', (g, s) => {
     g.say(on(s, .2), 320, 32, 'The problem in one picture', {tone: 'big', size: 23, w: 500}); g.fade(on(s, .8), () => ball(g, 116, 158, 84, s * .4)); g.fade(on(s, 2), () => g.arrow([222, 158], [288, 158], C.rust, 5)); g.fade(on(s, 2.6), () => { g.text(376, 158, '1 + 2q + 3q² + q³', 20, C.brown); }); g.fade(on(s, 4.6), () => { g.arrow([474, 158], [524, 158], C.rust, 5); g.text(572, 158, '≥ 0 ?', 27, C.rust); });
