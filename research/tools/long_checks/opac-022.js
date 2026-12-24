@@ -1,0 +1,25 @@
+// OPAC-022: chains, antichains, walks along links and untangled groups, all by brute force; and Lu's theorem on every link list of small posets.
+module.exports = ({film, ok, J, sum}) => {
+const P = film('opac-022-problem'), S = film('opac-022-solution'), span = n => Array.from({length: n}, (_, i) => i);
+const gains = a => a.map((v, i) => v - (a[i - 1] || 0)), conj = a => span(a[0]).map(j => a.filter(x => x > j).length);
+const grow = (n, f) => { const out = []; while (!out.length || out.at(-1) < n) out.push(f(out.length + 1)); return out; };
+// Walks: k disjoint ones along links, 1 for a start and 1 for each step up.
+const walks = (n, up, link) => grow(n, k => { let best = 0; (function f(i, e, v) { if (i === n) { best = Math.max(best, v); return; } f(i + 1, e, v); const tried = new Set(); e.forEach((x, q) => { if (tried.has(x)) return; tried.add(x); if (x >= 0 && !link(x, i)) return; const y = e.slice(); y[q] = i; f(i + 1, y, v + (x < 0 || up(x, i) ? 1 : 0)); }); })(0, Array(k).fill(-1), 0); return best; });
+// Blocks: k groups, each a fall, no two tangled.
+const groups = (n, up, link) => grow(n, k => { let best = 0; const G = span(k).map(() => []); (function f(i, c) { if (c + n - i <= best) return; if (i === n) { const T = (a, b) => a.some(x => b.some(y => link(x, y))); for (let p = 0; p < k; p++) for (let q = 0; q < p; q++) if (T(G[p], G[q]) && T(G[q], G[p])) return; best = c; return; } let empty = false; for (const g of G) { if (!g.length) { if (empty) continue; empty = true; } if (g.some(x => up(x, i))) continue; g.push(i); f(i + 1, c + 1); g.pop(); } f(i + 1, c); })(0, 0); return best; });
+const both = (n, up, link) => { const a = walks(n, up, link), d = groups(n, up, link); ok.deepEqual(conj(gains(a)), gains(d)); return [a, d]; }, ofList = w => (i, j) => i < j && w[i] < w[j];
+// The first film: getting dressed, and two lists with one poset.
+const names = 'abcde', cover = J(P.COVER), below = new Set(cover); for (let q = 0; q < 5; q++) for (const x of [...below]) for (const y of [...below]) if (x[1] === y[0]) below.add(x[0] + y[1]); const lt = (i, j) => below.has(names[i] + names[j]); ok.equal(below.size, 8);
+ok.deepEqual(both(5, lt, lt), [J(P.dress.A), J(P.dress.D)]);
+for (const [k, w] of [['W', J(P.W)], ['V', J(P.V)]]) { ok.deepEqual(both(4, ofList(w), (i, j) => i < j), J(P.score[k])); ok.deepEqual(both(4, ofList(w), ofList(w))[0], [2, 4]); } 
+const shape = u => span(4).map(i => [u.filter(e => e[0] === i).length, u.filter(e => e[1] === i).length].join()).sort().join(' '); ok.equal(shape(J(P.ups[0])), shape(J(P.ups[1]))); ok.equal(P.ups[0].length, 3);
+// The second film: the line a e b d c, with everything linked.
+const line = S.LINE, less = new Set(J(S.LESS)); ok.deepEqual(new Set(below), less); const up = (i, j) => less.has(line[i] + line[j]), all = (i, j) => i < j; ok.deepEqual(both(5, up, all), [J(S.five.A), J(S.five.D)]);
+{ const L = span(5).map(i => span(5).map(j => i < j && up(i, j))); ok.equal(sum(L.flat().map(Number)), 4); L[1][2] = L[3][4] = true; for (const k of span(5)) for (const i of span(5)) for (const j of span(5)) if (L[i][k] && L[k][j]) L[i][j] = true; ok.equal(sum(L.flat().map(Number)), 10); }
+const A = [0, ...J(S.five.A), 5, 5], D = [0, ...J(S.five.D), 5, 5, 5]; for (const x of J(S.LOG)) { const a = sum(x.walks.map(r => 1 + r.slice(1).filter((j, q) => up(r[q], j)).length)), d = sum(x.blocks.map(b => b.length)); ok.equal(a + d, 5 + x.v * x.p); ok.equal(a, A[x.v]); ok.equal(d, D[x.p]); for (const b of x.blocks) for (const i of b) for (const j of b) ok.ok(!(i < j && up(i, j))); }
+const one = J(S.LOG).find(x => x.v === 1 && x.p === 3), word = r => r.map(i => line[i]).join(''); ok.deepEqual([one.walks.map(word), one.blocks.map(word)], [['abd'], ['a', 'eb', 'dc']]);
+const six = J(S.SIX), u6 = ofList(six), seen = []; for (const L of J(S.LISTS)) { const has = new Set(L.links.map(String)), link = (i, j) => has.has(i + ',' + j); for (const i of span(6)) for (const j of span(6)) { if (u6(i, j)) ok.ok(link(i, j)); for (const k of span(6)) if (link(i, j) && link(j, k)) ok.ok(link(i, k)); } ok.deepEqual(gains(both(6, u6, link)[0]), L.rows); seen.push(L.links.length + ':' + L.rows); } ok.deepEqual(seen, ['9:3,3', '12:4,2', '15:5,1']);
+// Every line, poset and allowed link list on up to 4 things.
+let count = 0; for (const n of [2, 3, 4]) { const pairs = span(n).flatMap(i => span(n).filter(j => j !== i).map(j => [i, j])), right = pairs.filter(([i, j]) => i < j), closed = R => { for (const [i, j] of pairs) for (const k of span(n)) if (R[i][j] && R[j][k] && !R[i][k]) return false; return true; }, make = (list, m) => { const R = span(n).map(() => Array(n).fill(false)); list.forEach(([i, j], q) => { if (m >> q & 1) R[i][j] = true; }); return R; };
+  const posets = span(2 ** pairs.length).map(m => make(pairs, m)).filter(R => pairs.every(([i, j]) => !(R[i][j] && R[j][i])) && closed(R)), links = span(2 ** right.length).map(m => make(right, m)).filter(closed); for (const R of posets) for (const L of links) if (right.every(([i, j]) => !R[i][j] || L[i][j])) { both(n, (i, j) => R[i][j], (i, j) => L[i][j]); count++; } } ok.ok(count > 1000, String(count));
+};
