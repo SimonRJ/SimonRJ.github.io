@@ -176,6 +176,38 @@
 @l O | one circle (orbit); in estimates: growth up to a constant factor
 @l H | the polynomial of p neighbours with middle 0; in Section 5 a step of the walk
 @l C | in Section 11 the quotient by starting weights; elsewhere a count or a tag
+@s M(x) | modified rank of x
+@s [p]_z | the polynomial 1 + z + … + z^(p−1)
+@s c_{-h} | number of runs with middle 0; they start at −h
+@s g(t) | second difference of the partition numbers
+@s P(n) | number of partitions of n
+@s h_i | number of squares of the i-th diagonal hook
+@s B_m(n) | number of partitions of n with rank at least m
+@s w_j | a size in the counting formula
+@s W(F) | largest spread of a circle of F
+@s \Delta(F) | longest step of F
+@s \mathcal O | one circle of the map
+@s E_j | the set with a gap that starts at j
+@s E_L | the forced set with a gap at the left end
+@s B_*(z) | the share of the one wide circle in the quotient
+@s A_{\mathcal O} | number of extra turns of the circle
+@s V_{\mathcal O} | half of the total way of the circle
+@s (\beta,1^e) | the parts of β together with e ones
+@s M(m,N) | number of partitions of N with crank m
+@s K(\lambda) | the ordinary crank of λ
+@s j(\lambda) | the BG-rank: plus squares minus minus squares of a chessboard colouring
+@s r_i | number of squares whose column minus row leaves the remainder i modulo 5
+@s n_i | r_i minus r_(i+1), going round
+@s \alpha_i | coordinates of the five-core
+@s \kappa | the five-core crank
+@s \kappa(\lambda) | the five-core crank of λ
+@s \Psi | the series that counts by size, BG-rank and five-core crank
+@s E_2(q) | the product of all factors 1 − q^(2d)
+@s C_X | the quotient for the box X alone
+@s c_t(X) | the coefficient of this quotient at t
+@s \binom | number of ways to choose
+@l Y | another box of objects; earlier the objects of a family
+@l G | an energy form, Q or D
 = 1sprmi72v | For partitions of 5k+4 and 7k+5 we construct permu
 A map that turns the clock | A <b>permutation</b> is a map that sends every partition to exactly one partition and misses none. The paper builds one that raises Dyson’s rank by one hour, on a clock with $5$ or $7$ hours. The sizes $5k+4$ are $4,9,14,\dots$ and the sizes $7k+5$ are $5,12,19,\dots$ | | laws
 + This answers problem 1 on a list of open problems in algebraic combinatorics (OPAC).
@@ -3407,3 +3439,960 @@ The other five words | They form a perfect circle. | | fourwords@2
 With two ones | There every circle is its own mirror image. | | | -
 = 19r34rp1f | Appendix G gives the comparison and the obstructio
 Appendix G | It treats this case. | | | -
+= 1t2c6nj12 | block Part IVSharp results for rank and crank
+Part IV: back to rank and crank | The general theorem is now used for partitions. | | ranklab
+= 1agvhny2t | The arguments use the abstract criterion of Part I
+Two inputs | Which numbers may be negative, and how many partitions are their own mirror image. | | mirrordecks@1
+= 1ng9qff11 | They do not require a particular signed walk.
+No walks needed | Part IV works also without Part II. | | roadmap@2
+= svqkwqv | block 13 Consecutive modified ranks
+Section 13: perfect circles | With a small change of the rank all circles can be perfect. | | rankbars
+= bwug3p1d | Let p=2h+1 be 5 or 7 , and let N be 5k+4 or 7k+5 ,
+The sizes | $4,9,14,\dots$ for five hours, $5,12,19,\dots$ for seven. | | clock
+= 1whfd5j1z | Write J for partition conjugation and R for the la
+Flip and rank | As before. | | flip
+= 1i1jsj1u | Stanton’s modified rank M changes the ranks of (N)
+Modified rank | Only two partitions get another value. | | rankbars@1
+> N=9:\ (9):\ 8\to7,\qquad(1^9):\ -8\to-7 | the two changes
+= 65q5131d | Write a_j for the number of partitions of N of mod
+Count by modified rank | $a_j$ is the height of the bar at $j$. | | rankbars@1
+= h2lslfn | Put C(z)=\sum_j c_jz^j=(\sum_j a_jz^j)/[p]_z .
+Theorem 13.1: the quotient | Divide the histogram into runs of $p$ neighbours. | | rankbars@2
+= 9sqbpa1c | At every admissible size c_{-h}\ge s(N) , with equ
+Enough room in the middle | There are at least as many middle runs as self-mirrored partitions. | | dropsclip@1
+= 1jjafyvh | (p,N)=(5,4),(5,9),(5,14),(7,5),(7,12),(7,19).
+Just enough | Only for these six sizes. | | dropsclip@1
++ We calculated the numbers again for all sizes up to $2500$: equality holds exactly at these six.
+= 1ob0wz112 | At every other size the surplus is at least two.
+Otherwise at least two more | The difference is always even. | | | -
+= 1kf0284u | The partitions of N can be arranged in cycles of l
+So all circles are perfect | Each one has $p$ neighbouring values, and the mirror law holds. | | ninecircles@1
+= jxd13cq | Transfer of the residue cycles.
+First: is each hour equally full? | This is carried over from the ordinary rank. | | thirty@1
+= 14ma64v15 | Let S interchange (N) and (1^N) and fix everything
+Exchange two partitions | $S$ changes places of one row and one column. | | | -
+= jf3koo14 | Since 2N-3\equiv0\bmod p , we have M(x)\equiv R(Sx
+Then rank becomes modified rank | On the clock both agree. | | | -
+> N=9:\ M(9)=7\equiv2,\quad R(1^9)=-8\equiv2 | the example of five hours
+= 1esma55e | Also S^2=1 and SJ=JS .
+S is harmless | Twice is nothing, and it fits with the flip. | | | -
+= 1y1yg2f3a | If f is the ordinary-rank action of Theorem 1.1, S
+Carry over the map | First $S$, then $f$, then $S$. | | laws
+= ndfmmm20 | The declarations modified5 and modified7 in Direct
+Proved in Lean | For all sizes. | | | -
+= 1hyl76j2l | In particular the polynomial \sum a_jz^j is divisi
+So the division works | Every circle has one member at each hour. | | packing@1
+= 1tzlur311 | The transfer gives the residue law directly.
+That was the hour law | Now the values themselves. | | | -
+= a0l2sn2v | To obtain consecutive integer values we shall use 
+Neighbours instead of remainders | For this one needs inequalities about ranks. | | dropsclip
+= 1o567x614 | block 13.1 A common estimate for ranks and cranks
+Section 13.1: an estimate | It will also be used for the crank. | | repeatclip
+= 19i5u3dh | Let P(n)=0 for n<0 and P(0)=1 .
+Convention | No partitions of negative numbers. | | | -
+= 1itjxyez | For integers N\ge16000 and t\ge N/2-12 we have
+Lemma 13.2 | For large sizes a certain number beats $s(N)$. | | repeatclip@1
+= mrcewad | g(t):=P(t)-2P(t-1)+P(t-2)>s(N).
+The estimate | The second difference of $P$ is larger than the number of self-mirrored partitions. | | repeatclip@1
++ Our own calculation shows it for all sizes from $163$ to $2500$ as well. The paper needs and proves it from $16000$ on.
+= xa8suq19 | There are P(t)-P(t-1) partitions of t into parts a
+No ones | If there is a one, take it away: this gives a partition of $t-1$. | | repeatclip
+> t=8:\ 22-15=7 | seven partitions without a one
+= 5xhapw2t | Increasing the largest part by one maps the analog
+Largest part occurs once | Make it smaller by one and you get all of $t-1$. | | repeatclip@1
+= 1pamw3614 | Thus g(t) counts those with repeated largest part.
+So g(t) counts repeated largest parts | The rest after both subtractions. | | repeatclip@1
+= 1i9n3if1c | We inject the self-conjugate shapes of size N into
+The plan | Send each self-mirrored diagram to a different partition of this kind. | | hooksclip
+= ugep3v2d | The diagonal hook lengths h_1>\cdots>h_\ell of a s
+Hooks along the diagonal | Different odd numbers. | | hooksclip
+= 1i1iquv21 | To reconstruct the diagram, give the i th diagonal
+And back | From the numbers to the diagram. | | hooksclip@1
+> 9:\ \tfrac{9-1}2=4\ \text{to the right and }4\text{ below} | the first hook
+= 1bxqclg1t | Subtract (2\ell-1,2\ell-3,\ldots,1) from the hook 
+Make the numbers small | Subtract the smallest possible hooks and halve. | | | -
+> (9,5,1)-(5,3,1)=(4,2,0)\to(2,1,0) | the example of the film
+= ayytng19 | The multiplicities d_i of the resulting parts sati
+Multiplicities | Flip the small partition and count equal parts. | | | -
+= 1lvmvxbi | \sum_{i=1}^{\ell}i d_i=u=(N-\ell^2)/2.
+Their weighted sum | It is known from $N$ and the number of hooks. | | | -
+> N=15,\ \ell=3:\ u=(15-9)/2=3 | the example: $2+1=3$
+= 1uqzjrk1u | In either construction below the filler for a rema
+Fill up | The free squares are put into parts of medium size. | | | -
+= 17iyp1318 | Write r=qa+b with 0\le b<a and take q-1 copies of 
+How to fill | Many parts $a$ and one larger one. | | | -
+> r=23,\ a=7:\ 7+7+9 | $q=3$, $b=2$
+= d587oqs | At least thirteen diagonal cells.
+Case 1: many hooks | At least thirteen. | | | -
+= 1mybydtq | Use d_i copies of i for 2\le i\le\ell .
+Store the numbers d | As numbers of small parts. | | | -
+= 1d28oh618 | Add two parts 2\ell+2 and fill the remainder with 
+Two equal largest parts | They make the partition one of the right kind. | | repeatclip@1
+= q5md921c | The remainder is at least \ell^2/2-4\ell-16\ge \el
+Is there enough room? | Yes, from thirteen hooks on. | | | -
+= 2ga7oqy | The largest part is even and recovers \ell .
+Read ℓ | From the largest part. | | | -
+= 1llogum1s | Discard the filler and the two largest parts, then
+Read the rest | The missing number follows from the sum. | | | -
+= ukt41ap | At most twelve diagonal cells.
+Case 2: few hooks | Then some $d_j$ is very large. | | | -
+= woswies | Choose the least j maximising j d_j .
+Choose it | The one that takes the most squares. | | | -
+= 1xkrnc31f | Add two parts L=51+2(\ell(\ell-1)/2+j-1) , an odd 
+Again two largest parts | An odd number tells $\ell$ and $j$. | | | -
+= 1bnnd4ct | For i\ne j write d_i=2q_i+b_i with b_i=0 or 1 .
+Halve the other numbers | Quotient and remainder. | | | -
+= 1s8k1c9s | Insert q_i parts 2i and b_i parts 2i+1 .
+Store both | As even and odd parts. | | | -
+= 9ekhr617 | Their total excess over u-jd_j is at most \sum_{i=
+A small loss | At most $90$ squares. | | | -
+= 1m9nvt319 | Since jd_j\ge u/\ell , the stored parts weigh at m
+Much is saved | The largest one is not stored. | | | -
+= 5g7rqf16 | Including the two parts L , the remainder is at le
+The room that remains | At least the following. | | | -
+= 15h235p16 | t-(u-jd_j+90)-2L \ge -12+\frac{16000-144}{24}-90-4
+Enough | More than $26$ squares, so filling is possible. | | | -
+= xrx9n0y | Here t-u\ge-12 , jd_j\ge (16000-144)/24 and L\le20
+The numbers used | Each one is a simple estimate. | | | -
+= 1u30d8u1i | The largest part decodes (\ell,j) by the disjoint 
+Read ℓ and j | Each pair has its own number. | | | -
+= 7ks5li19 | Parts below 26 recover all d_i except d_j , determ
+Read the rest | The missing number follows from $u$. | | | -
+= 1bj043t1a | Thus the map is injective and its two cases are di
+So no two are equal | Even and odd largest parts separate the cases. | | | -
+= 1m8kkg1f | A filler part may equal L=51 , which does not affe
+A harmless case | A filling part may be as large as $L$. | | | -
+= 1dolv6gx | Every image has largest part at least 28.
+At least 28 | So small largest parts are never used. | | | -
+= gg4q0m2v | For even t the all-twos partition is missed, and f
+One more partition remains | Therefore the number is really <b>larger</b>. | | | -
+= 17zwkskp | block 13.2 Proof of Theorem 13.1
+Section 13.2: the proof | Now everything is put together. | | dropsclip
+= 15iumda13 | By [17, Theorem 1.6], c_j\ge0 at every admissible 
+No negative numbers | This is a known theorem. | | packing@1
+= nvdq6a1n | For N\ge39 the ordinary count at m is at least the
+The bars go down | From the middle to the right, for sizes from $39$ on. | | rankbars@1
+= vn3j2n1j | There is one ordinary partition at rank N-3 , name
+The end | One partition with rank $N-3$, none with $N-2$. | | rankbars
+= 1wn57b215 | Thus the modification gives a_m\ge a_{m+1} for all
+After the change | The bars go down all the way. | | rankbars@1
+= nr19ji1z | Comparing coefficients in (1-z^p)C(z)=(1-z)\sum a_
+Add the drops | This gives the number of middle runs. | | dropsclip@1
+= 2xrw6eo | c_{-h}=\sum_{i\ge0}(a_{h+ip}-a_{h+1+ip}). \tag{13.
+Formula (13.1) | The drops behind $h$, $h+p$, $h+2p$ and so on. | | dropsclip@1
+> N=9:\ (a_2-a_3)+(a_7-a_8)=(3-2)+(1-0)=2 | the example of the film
+= xn24fz | For N\ge16000 each summand is nonnegative.
+No drop is negative | For large sizes. | | | -
+= b40w06u | We exhibit one that alone exceeds s(N) .
+One of them is enough | It alone beats $s(N)$. | | | -
+= z1j0831a | Take the least m\ge\lfloor N/2\rfloor congruent to
+Choose it | A little to the right of the half. | | | -
+= 1aggrsrn | Neither m nor m+1 is modified.
+Away from the ends | So nothing was changed there. | | | -
+= 1p96cj91y | Delete the largest part of a rank- m partition and
+Remove the first row | And make all other rows longer by one. | | dysonstep@1
+= 124kspi2b | With b remaining parts the deleted part is m+b+1 ,
+No ones remain | Each part is at least two. | | repeatclip
+= ge30ut1e | This is reversible since the restored first part e
+Reversible | The first row is known from the size. | | | -
+= fmdyi610 | For rank m+1 the same operation gives size t-1 .
+The next rank | One square less. | | | -
+= n6uqgo2y | Increasing the largest part of the latter partitio
+Compare both | Only partitions with a repeated largest part make the difference. | | repeatclip@1
+= eoof8429 | Consequently a_m-a_{m+1} counts partitions of t in
+So the drop is counted | By $g(t)$. | | repeatclip@1
+= anse58n | This gives g(t)>s(N) by Lemma 13.2.
+Use the lemma | For sizes from $16000$ on it is done. | | | -
+= daz9gv1b | For N<16000 we check the inequality using exact in
+The smaller sizes | They are checked by exact calculation. | | | -
+= zo8t1g1j | Let P(n) denote the ordinary partition number, wit
+Partition numbers | Exact whole numbers. | | | -
+= a8xmvav | Euler’s pentagonal recurrence gives
+Euler’s rule | A fast way to calculate them. | | | -
+= 1p1ruf31l | P(n)=\sum_{i\ge1}(-1)^{i-1} \left(P\bigl(n-i(3i-1)
+The rule | Add and subtract earlier partition numbers. | | | -
+> P(5)=P(4)+P(3)-P(0)=5+3-1=7 | an example
+= 12bxg6h26 | Independently, s(N) is the coefficient of q^N in \
+Self-mirrored partitions | Count the lists of different odd numbers. | | hooksclip@1
+= bwzsfz2a | In the program each odd factor is applied in desce
+In the program | Each odd number may be used only once. | | | -
+= 1ve4ylvj | Computing exact ranks.
+Ranks without lists | There is a direct formula. | | dysonstep
+= 1thjria1a | Let B_m(n) count partitions of n of ordinary rank 
+At least m | Count all partitions with rank $m$ or more. | | dysonstep
+= 1l9wdhjs | For m\ge0 and n>0 Dyson’s map [27] gives
+Dyson’s step | It leads to a smaller size. | | dysonstep@2
+= 7v1wgod | B_m(n)= P(n-m-1)-B_{m+3}(n-m-1).
+The recurrence | All partitions of a smaller size, minus those with too large rank. | | dysonstep@2
+> B_1(10)=P(8)-B_4(8) | an example
+= 1acr3uw2r | Indeed, delete the largest part w of a partition o
+The step | Remove the first row and use its length for a new column. | | dysonstep@1
+= 124h6jx1f | The rank hypothesis guarantees that the padding is
+It is possible | The rank is large enough. | | | -
+= 1v8lsxwy | The result has size n-m-1 and rank at most m+2 .
+The result | Smaller size and bounded rank. | | dysonstep@1
+= woo7mo29 | Conversely delete the first column of such a parti
+Backwards | Remove the first column and build a new first row. | | dysonstep@1
+= 1qtopf012 | The upper rank bound makes that a largest part.
+It fits on top | Because the rank is bounded. | | | -
+= 1yagckb15 | This includes the empty input on the smaller side.
+Also for the empty partition | It counts as well. | | | -
+= 1bub6y515 | At negative sizes both counts on the right vanish.
+Too small sizes | Nothing is counted. | | | -
+= vhbqjs1t | Iterate the recurrence and subtract the expression
+Repeat it | And subtract neighbours. | | dysonstep@2
+= 11cgqppn | With w_j=N-jm-j(3j-1)/2 , this gives
+The sizes in the formula | They fall fast. | | dysonstep@2
+= 1ll18oz1k | a_m=\sum_{j\ge1}(-1)^{j-1} \bigl(P(w_j)-P(w_j-j)\b
+The formula | It gives each bar of the histogram. The two last terms are the change of the two ends. | | rankbars@1
++ We compared it with complete lists for all sizes from $3$ to $26$: it is right for every rank.
+= tvu9qx26 | The recursion ends at nonpositive size because the
+It ends | When no size is left. | | dysonstep@2
+= 1ertov61g | For 39\le N<16000 the first term a_h-a_{h+1} in (1
+The check | One single drop is already large enough. | | dropsclip
+= 1ev1bk21k | The check covers 3,193 progression terms for five 
+How many cases | The number of sizes that were checked. | | | -
+> \frac{15999-39}5+1=3193 | the sizes $39,44,\dots,15999$
+= 196h9vvz | For the twelve smaller cases use all of (13.1).
+Twelve small sizes | Here all drops are added. | | dropsclip@1
+= cmf0oqk | The table records (N,s(N),c_{-h}) .
+The table | Size, needed places, places that are there. For example $(9,2,2)$ and $(24,11,21)$. We calculated all twelve again and got the same. | | dropsclip@1
+= 5a71bn19 | The program Finite.py implements these calculation
+The program | It belongs to the files of the paper. | | | -
+= 1e7o2cj27 | In fact TailFirstDrop.lean proves a_h-a_{h+1}\ge s
+Lean proves more | For all sizes, without any limit. | | | -
+= 2dj1sg1k | The parity in Theorem 11.1 makes every positive su
+Always an even surplus | So one more means two more. | | | -
+= 12go4xus | That theorem now gives the cycles.
+The circles | They exist by Theorem 11.1. | | ninecircles@1
+= aonwx116 | block 13.3 A sharp support obstruction at size nin
+Section 13.3: size nine | Why the old wires alone are not enough. | | ninecircles@2
+= edmplf1m | To see what prevents a direct proof by the origina
+An example | It shows the difficulty. | | ninecircles@2
+= qh9wxo29 | Transport the labelled maps by applying S before a
+Carry the wires over | Exchange the two partitions before and after. | | | -
+= 1s8u90x1k | From x=(3,1^6) of rank -4 , the five output modifi
+One partition | Look at its five wires. | | ninecircles@2
+= 1piow54l | 2,\quad 7,\quad 7,\quad 2,\quad 7 .
+Five results | Only $2$ and $7$ occur. Our own program finds the same five numbers. | | ninecircles@2
+= gos4d31f | In a cycle on five consecutive ranks the next rank
+What is needed | One more, or four less. | | ninecircles@2
+= 188mkfi11 | Thus no choice among these edges can succeed.
+No wire is good | None of the five leads to $-3$ or $-8$. | | ninecircles@2
+= 12u5mto15 | This rules out selection on the original support.
+A real obstacle | Choosing among the wires is not enough. | | | -
+= 1lrzmstp | It does not rule out rerouting.
+But paths might help | As in Section 6, a longer way could reach another partner. | | rounds6@5
+= 1lzrvf72l | In the original construction two maps, 0\to1 and 1
+Two steps decide all | The rest follows by the mirror. | | closing@1
+= 3dqa871i | By (11.3) any admissible forward choice must respe
+A condition | At most one drop on the way out and its mirror image. | | dropcheck
+= 1r1l5sl1e | Exactly one additional pair in these two maps suff
+One new connection | More is not needed. | | ninecircles@3
+= zk5eahh | (3,1^6)\ \longmapsto\ (3,2,1^4).
+The new pair | From $(3,1^6)$ to $(3,2,1^4)$. | | ninecircles@3
+= 1iqtd2f1a | It merges two ones and raises the integer rank fro
+What it does | Two ones become a two. | | ninecircles@3
+= 3haxy2g | Here are six cycles.
+All six circles | They follow in a table. | | ninecircles@1
+= rtccge1c | Read each row from left to right and back to the f
+Reading the table | Left to right and back. | | ninecircles
+= 1v227qf1c | The right column gives the set of integer ranks in
+The last column | The smallest and the largest value. | | ninecircles@1
+= 1m4fi9t18 | The two centred rows are fixed as sets by conjugat
+Two rows alone | They are their own mirror images. | | ninecircles@1
+= 151q9zsx | The other rows form two reflected pairs.
+Two pairs | Flip one row and you get the other backwards. | | ninecircles@1
+= 1fo9tmz18 | Summing the starting monomials gives C(z)=z^{-7}+z
+The starts | Add one term for each circle. | | rankbars@2
+= 183vl0ks | Verification and open direction.
+What was checked | And what is still open. | | | -
+= 1xs2w3v1q | Nine.lean checks coverage, disjointness, the integ
+In Lean | The table is complete and right. | | | -
++ We checked it as well: thirty different partitions, neighbouring values in each row, and the mirror law.
+= 1yc2c8537 | ExampleObstruction.lean proves that eleven of the 
+Eleven old wires | Only one of the twelve steps is new. | | ninecircles@3
+= 16bb9y7q | Support.py checks the same data.
+A second program | It gives the same result. | | | -
+= sxvzu42e | The example suggests looking for a direct rule to 
+An open question | Is there a direct rule that finds such changes? | | | -
+= nidzpd1c | It gives no general bound on the number of new pai
+No general statement | For large sizes we do not know how many new connections are needed. | | | -
+= rf0qsx1a | block 14 Sharp spread and jump bounds for ordinary
+Section 14: the ordinary rank | Without the change of the ends gaps cannot be avoided. | | lonelyends
+= 1usaf7s1y | We now minimise the largest rank displacement, all
+The new aim | As few long steps and gaps as possible. | | defects@1
+= 1bajugep | Write N=pk+h+2 , where p=2h+1 is 5 or 7 .
+The sizes again | $k$ counts them: $k=0,1,2,\dots$ | | | -
+= 1m8z8dx2c | For a permutation F of the partitions of N with p 
+All maps with period p | One hour on each time. | | laws
+= 173ixc830 | W(F)=\max_{\mathcal O}\bigl(\max_{\lambda\in\mathc
+Two costs | Spread of a circle and length of a step. | | defects@1
+= 28szd3u | where \mathcal O runs over the orbits.
+Over all circles | The worst one counts. | | | -
+= 1idc91s19 | Call an orbit with nonconsecutive ranks exceptiona
+Exceptional | A circle with a gap. | | ringcost@2
+= 1k2m2y91a | Both minima are p+1 , attained simultaneously with
+Theorem 14.1 | Both costs can be $p+1$, and not less. | | lonelyends@1
+= gvxxcj2d | Among actions with this symmetry and W(F)=p+1 , th
+How many gaps | One circle for the smallest size, three for four sizes. | | lonelyends@2
+= z8qc7cd | (p,N)=(5,9),(5,14),(7,12),(7,19),
+The four sizes | $9,14$ for five hours and $12,19$ for seven. | | lonelyends@2
+= xfyu09l | and two in all other cases.
+Otherwise two | One at each end. | | lonelyends@1
++ We compared these numbers with the general theorem of Section 10, by complete lists up to size $33$ and by the counting formula up to size $100$. All agree.
+= 1qs6ffuw | Rank L occurs once and rank L+1 is absent.
+The end is lonely | $L=1-N$ occurs once, and its neighbour never. | | lonelyends
+= mmscsp1y | The orbit containing L must represent the residue 
+The circle must jump | The missing remainder is found only further away. | | lonelyends
+> N=9:\ L=-8,\ L+1=-7,\ \text{next: }-2=L+6 | the example
+= 1uqo84wv | Also, if \Delta(F)\le p , every jump is 1 or 1-p .
+Short steps only? | Then only $1$ and $1-p$ are possible. | | ringcost@1
+= g3y0t51x | Their sum around each orbit forces exactly one jum
+Then no gap | Exactly one step back. | | ringcost@1
+= 504n4dt | This contradicts the spread bound.
+Contradiction | The end needs a gap. | | lonelyends
+= 1jrvex118 | Besides ordinary intervals of p ranks we use the s
+Name for the set with a gap | Here it is named by its start $j$. | | ringcost@2
+= 1qzi2jc1c | E_j=\{j,j+p+1\}\cup\{j+2,\ldots,j+p-1\},\qquad \su
+Formula (14.1) | Both ends are pushed out by one place. | | negative@1
+> p=5,\ j=-8:\ \{-8,-2\}\cup\{-6,-5,-4\} | the forced circle of the example
+= s7ql3rt | Each represents all residues once.
+All hours once | As for a run. | | ringcost@2
+= 1nyv0hb1x | The cyclic order is determined by residue advancem
+The order | First the two ends, then the middle part. | | ringcost@3
+= voxy191u | For k=0 direct enumeration at N=4,5 gives just E_L
+The smallest sizes | Each has only one circle. | | ranklab
+= qfs73q11 | The extreme orbits are distinct since 2N-2>p+1 .
+Two different circles | For $k\ge1$ the ends are too far apart for one circle of small spread. | | lonelyends@1
+= 1tb71ka1c | For spread at most p+1 their rank sets must be E_L
+Both are forced | At each end the set with a gap. | | lonelyends@1
+= 7n7q641o | Indeed the missing L+1 forces L+p+1 , while L+p wo
+Why | The missing neighbour decides. | | lonelyends
+= 1o3ddow17 | Let B(z) be the ordinary rank polynomial divided b
+The quotient again | Now for the ordinary rank. | | negative
+= 1ji1pear | Undoing the modification gives
+Undo the change | Move the two ends back. | | rankbars@1
+= 6spktni | B(z)=C(z)+(1-z)^2\sum_{t=0}^{2k}z^{L+pt},
+The difference | A sum of small corrections at every $p$-th place. | | | -
+= 14e18wh1f | After removing the two forced sets the remaining q
+Take away the forced circles | What remains is called $U$. | | lonelyends@2
+= ht3qzts | U(z)=C(z)-z^{L+1}-z^{L+2kp+1} +(1-z)^2\sum_{t=1}^{
+The formula for U | From $C$, the two forced sets, and the corrections. | | | -
+= wq7s9fp | We claim that U is nonnegative.
+The claim | Nothing is negative. | | | -
+= mllx0w20 | The subtractions at the two ends remove the extrem
+At the ends | The one circle there is used up. | | | -
+= 1v5qo8g1b | The interior decreases are by two at x=L+1+pt for 
+In between | At most two are taken away. | | | -
+= cfpvr12 | By reflection of starts x\mapsto1-p-x take x\ge-h 
+Use the symmetry | Half is enough. | | | -
+= w3fvpti | c_x=\sum_{b\ge1}(a_{x+pb-1}-a_{x+pb})
+Add the drops | As in (13.1). | | dropsclip@1
+= ob7j4x1c | has nonnegative summands by modified-rank monotoni
+No negative drops | The bars go down. | | dropsclip
+= syunqu1k | The indices x+pb include N-1 and N-1-p , since x\l
+Two special drops | At the very end and one round before. | | | -
+= zhxf4c2i | The first contributes one and the second contribut
+Their size | $1$ and at least $2$. | | | -
+> p=5:\ P(6)-2P(5)+P(4)=11-14+5=2 | the smaller case
+= 1qjd7q530 | Indeed at ranks m=N-2-p,N-1-p deleting the first r
+Why | Remove the first row, as before. | | dysonstep
+= t410avp | The inverse works since m\ge N/2 .
+Reversible | The first row is long. | | | -
+= ae0jks19 | This second contribution is two for p=5 and three 
+So at least three | Enough to take two away. | | | -
+= 1ljbwjv2n | For k\ge1 and N<39 , direct enumeration gives the 
+Small sizes | Directly calculated. | | | -
+= 1s4uyus24 | \begin{array}{c|c|c} p& N & \min_{1\le t\le2k-1} c
+The table | The smallest values. All are at least $2$. We calculated them again: the same. | | | -
+= e53cyp27 | The accompanying Width.py computes these values us
+How it is calculated | A recurrence from the left. | | | -
+= 1qbfis21k | It remains to make the construction reversible und
+Now the mirror | It must be respected. | | mirrordecks
+= 16f34iqr | Pair the forced sets by negation.
+The forced circles | They are mirror images. | | lonelyends@1
+= 4uqdfh10 | The coefficient of z^{-h} in U is c_{-h}-2 , since
+The middle | Two places fewer than before. | | | -
+= 8h2cbm1s | If c_{-h}\ge s(N)+2 , the remaining intervals admi
+Enough places | Then perfect circles can be used for the rest. | | mirrordecks@1
+= 10ajdbk1i | The two forced sets have no zero and are filled in
+No zeros in the forced circles | So no fixed partition is needed there. | | lonelyends@1
+= 1033x7215 | This gives the minimum of two exceptional orbits.
+Two gaps are enough | In almost all cases. | | lonelyends@1
+= s98s9u2c | By Theorem 13.1 and the finite checks, the remaini
+The four other sizes | There the middle was just full. | | dropsclip@1
+= 142b66n2u | Two exceptional orbits cannot suffice, since then 
+Two places are missing | So a third circle with a gap is needed. | | lonelyends@2
+= 1odhvi51c | Use the additional set E_{-h-1} , which is stable 
+A circle in the middle | Its own mirror image. | | lonelyends@2
+= nnxhrc1b | Removing it subtracts one at -h-1 and -h+1 and add
+What it changes | One place more in the middle, one less on each side. | | zeroprice@1
+= oceyp11a | Both subtractions are available from the t=k term 
+The sides can give one | There was enough. | | | -
+= 1tux0t71j | We now have s(N)-1 centred intervals and the centr
+Now there is room | For all fixed partitions. | | mirrordecks@1
+= 1dgutua2u | Assign one fixed shape to the zero of each, pair t
+Fill the places | As before. | | mirrordecks@1
+= 1fmrqvd1p | This gives JFJ=F^{-1} because negating residues re
+The mirror law | It holds. | | laws@3
+= xpt3kzm | In all cases \Delta(F)\le W(F)=p+1 .
+The longest step | Not longer than the spread. | | | -
+= 19qazm62n | If the restriction on spread is dropped, exactly o
+Corollary 14.2 | If a circle may be very wide, one gap is enough. | | widecircle
+= pz0imsp | Its spread is necessarily 2N-2 .
+But very wide | From one end to the other. | | widecircle
+= 8ube4j1y | Both extremes must belong to exceptional orbits be
+At least one | Both ends need a gap. | | lonelyends
+= d04mwsw | For a single such orbit use the rank set
+Put both into one circle | With the following ranks. | | widecircle
+= doii4ng | \{1-N,N-1\}\cup\{1-h,\ldots,h-1\}.
+The ranks | Two ends and a short middle part. | | widecircle
+> N=9,\ p=5:\ \{-8,8\}\cup\{-1,0,1\} | the example
+= t0vx6r1g | The extremes have residues h,-h , completing the l
+All hours | The ends give the two missing ones. | | widecircle
+= 7n06h3y | Reserve one self-conjugate shape at zero.
+A fixed partition in the middle | One is needed for the zero. | | hooksclip
+= plewrf1k | Such a shape exists by the diagonal hooks (N) for 
+There is one | One hook, or two. | | hooksclip
+= 10py2hk1b | Order by residue and pair opposite ranks by conjug
+Order | By the clock, and the mirror for pairs. | | widecircle
+= 2sw59r2g | To check that all positions can be filled, replace
+Can the rest be filled? | Compare with the modified ranks. | | rankbars@2
+= c54jnq1d | Write B_*(z) for the sum of its modified monomials
+The share of this circle | A polynomial $B_*$. | | | -
+= m5snsux | For j\le-h , multiplication by (1-z)/(1-z^p) gives
+Its coefficients | Ones and minus ones. | | | -
+= 13u25q718 | [z^j]B_*=\mathbf1_{j\ge2-N,\ j\equiv-h\ (p)} -\mat
+The formula | Two periodic patterns. | | | -
+= tnsvcz13 | All positive entries here are at j=2-N+pt , 0\le t
+Where it takes something | At $k+1$ places. | | | -
+= s61khq2a | There c_j\ge1 by the extreme and interior estimate
+There is enough | At least one at each place. | | | -
+= gwavo61z | By symmetry C-B_* is nonnegative everywhere, so th
+On the other side too | By symmetry. | | | -
+= 1mtc6m5v | Its central coefficient is c_{-h}-1\ge s(N)-1 .
+The middle | Exactly the zero of the wide circle is missing. | | | -
+= h5sv531r | Theorem 11.1 fills the remainder, on which ordinar
+Fill the rest | With perfect circles. | | mirrordecks@1
+= bo9bg51d | Let e be the minimum exceptional-orbit count of Th
+Corollary 14.3 | Now the total way of the whole map. | | halfway
+= 1dobvgt29 | Among all ordinary rank actions as above satisfyin
+Among all maps | With the mirror law. | | | -
+= 1cdg7ai1i | \min_F\sum_{\lambda\vdash N}|R(F\lambda)-R(\lambda
+The smallest total way | Each circle costs $2(p-1)$, each needed gap the same once more. | | halfway@1
+> N=9,\ p=5:\ 8\,(6+3)=72 | six circles and three gaps
+= 14j6kga19 | The construction of Theorem 14.1 attains this mini
+Reached | By the same map as before. | | | -
+= 1jshgas2e | On an orbit \mathcal O , write the jumps as 1+pj_i
+The proof: extra turns | As in Section 10. | | halfway@1
+= 1g1s5cz1l | Since \sum_i j_i=-1 , the negative j_i have total 
+Turns add up to −1 | So there are enough steps back. | | | -
+= 1rr92wnj | Hence p-q\le A_{\mathcal O}+1 .
+Count them | At most one more than the extra turns. | | | -
+= 1000wt51h | Half the variation on this orbit is the sum of the
+Half the way | Only the steps to the right. | | halfway
+= q2e5jry | V_{\mathcal O}=q+pA_{\mathcal O} \ge(p-1)(1+A_{\ma
+The bound | Each extra turn costs $p-1$. | | halfway@1
+= mlcfbl2u | Equality holds on ordinary intervals with A_{\math
+Who reaches it | Runs, and sets with one gap. | | ringcost@3
+= 158x5ge12 | Also A_{\mathcal O}=0 forces an ordinary interval.
+No extra turn | Then it is a run. | | ringcost@1
+= 1uksxmo18 | Thus it suffices to prove \sum_{\mathcal O} A_{\ma
+So count the turns | There must be at least $e$. | | | -
+= 12fgaim28 | The spread of an orbit is at most V_{\mathcal O} b
+Spread and way | You cannot go further than half the way. | | halfway
+= 1mdje8x16 | Since q\le p-1 , an orbit containing both extremes
+A circle with both ends | It must be long. | | widecircle
+= 1cnzzjkx | (2k+1)p+1=2N-2\le V_{\mathcal O}\le p-1+pA_{\mathc
+The estimate | From one end to the other. | | | -
+= lksqsxg | so A_{\mathcal O}\ge2k+1 .
+So many turns | At least $2k+1$. | | | -
+= 48ovyrr | This suffices, including when k=0 .
+Enough | This is at least $e$. | | | -
+= vbsbq12q | Otherwise the two extreme orbits are both exceptio
+Two separate circles | Then two gaps, one at each end. | | lonelyends@1
+= d144qe21 | This proves the bound unless e=3 and the two extre
+One case remains | Three are claimed, but only two circles have gaps. | | lonelyends@2
+= xp8hp11a | In this last case J interchanges the two extreme o
+The mirror | It exchanges the two circles. | | | -
+= 9kguvb1q | All s(N) fixed shapes therefore lie on distinct ce
+The fixed partitions | They need places in the middle. | | mirrordecks@1
+= 1wvxaqb1k | For any orbit let u,v be its unique ranks in resid
+Two special ranks | At the hours $h$ and $-h$. | | tailclip
+= 1leh2rey | The contribution of this orbit to [z^{-h}]B(z) is
+The share in the middle | By the formula of Section 10. | | tailclip@1
+= 173yt8dn | \mathbf{1}_{u\ge h}-\mathbf{1}_{v\ge h+1}.
+Two conditions | One gives $+1$, the other $-1$. | | tailclip@1
+= y9hbkq45 | Indeed the orbit polynomial is divisible by [p]_z 
+Why | The shares are read from above. | | tailclip
+= 1fviwb41l | An ordinary interval contributes one if centred an
+Runs | Only middle runs count. | | | -
+= sfhmkrt | But [z^{-h}]B(z)=c_{-h}-2=s(N)-2 by the formula fo
+But the middle is two short | So something must give $-1$. | | | -
+= 11964ck19 | Both exceptional orbits must therefore contribute 
+Both circles must do it | One each. | | tailclip@2
+= 1o3fi5p1s | On the orbit containing L we have u=L and v\ge h+1
+Then they are long | From the end over the middle. | | | -
+= 12vkxfl1p | The upper bound V_{\mathcal O}\le p-1+pA_{\mathcal
+So more turns | At least two. | | | -
+= 1jv8qis1v | Together with the other exceptional orbit this pro
+Together three | As claimed. | | | -
+= rxfo211c | block 15 Crank intervals reversed by pseudo-conjug
+Section 15: the crank | The same questions for another value, with another mirror. | | crankclip
+= 1cete7y3m | The interval criterion also distinguishes the four
+Four quotients | Stanton asked about them. The mirror makes a difference. | | oneshort
+= 15o0kef1w | Here that reflection is Berkovich and Garvan’s pse
+The mirror of the crank | It is called <b>pseudo-conjugation</b>. | | pseudoclip
+= 1845ef714 | For a partition of N\ge2 , let u be the number of 
+Count the ones | $u$ is their number. | | crankclip
+= ye7dd81a | The Andrews–Garvan crank [5] equals the largest pa
+No ones | The crank is the largest part. | | pseudoclip
+= xe1ayd17 | If u>0 , it equals v-u , where v counts parts grea
+With ones | Count the parts that are larger than $u$, and subtract $u$. | | pseudoclip@1
+= 46xz5ts | Use the ordinary crank for step b=2 .
+Steps of two | For this case the ordinary crank is used. | | stepb
+= 14189sk28 | For step b=1 use Stanton’s modified crank, replaci
+Steps of one | Here two values are changed, as for the rank. | | rankbars@1
+= b2ul2y1v | We recall the reflection in coordinates to specify
+How the mirror works | It must be known for every partition. | | pseudolab
+= 1kygp331g | In a partition without ones replace one largest pa
+No ones | The largest part becomes ones. | | pseudoclip
+= j80ji8s | The inverse applies when u>0 and v=0 .
+Backwards | If there are ones but no larger parts. | | pseudoclip
+= lf5u7s12 | If both u,v>0 , let \alpha consist of the parts in
+Both present | Cut the partition into pieces. | | pseudoclip@1
+= 12pmoni22 | Subtract u+1 from each of the v large parts and co
+The large parts | Take away what they surely have, and flip the rest. | | | -
+= 1fnkaua17 | Write the result as (\beta,1^e) , where \beta has 
+Write it as a list | Its ones are kept separately. | | | -
+= dovg1yn | The data are reversible and
+Nothing is lost | The size can be read from the pieces. | | | -
+= xonukcf | N=uv+u+v+|\alpha|+|\beta|+e.
+The size | $u$ ones, $v$ large parts and the rest. | | | -
+> (5,2,1,1):\ u=2,\ v=1:\ 2+2+1+2+0+2=9 | here $\alpha=(2)$, $\beta$ is empty and $e=2$
+= 1mlcipb19 | The map I interchanges (u,\alpha) with (v,\beta) a
+The mirror | Exchange the two sides, keep $e$. | | pseudoclip@2
+= 1b17mz722 | It negates both crank statistics, since it also in
+The crank changes its sign | $v-u$ becomes $u-v$. | | pseudolab
++ We tested it for all partitions of the sizes from $2$ to $26$.
+= 2vjlift | Its fixed points have u=v,\ \alpha=\beta .
+Fixed partitions | Both sides are equal. | | pseudolab
+= xsuflj1h | Thus their number is s(N) , by the Berkovich–Garva
+As many as before | The same number as for flipping. | | | -
+= 110wzhc1d | 1+q+\sum_{u\ge1} \frac{q^{u(u+2)}}{(1-q)\prod_{j=2
+Formula (15.1) | Two series are equal. The right one counts lists of different odd numbers. | | hooksclip@1
+= 1wqcep114 | The initial 1+q concerns sizes outside our range.
+The first terms | They belong to the sizes $0$ and $1$. | | | -
+= 1dwsxcm12 | For each row of the table let N=pk+r , k\ge0 , and
+Theorem 15.1 | For each row of the table take these sizes. | | ranklab
+= 5i5i8c3j | A decomposition into p -cycles on arithmetic progr
+Always, except once | Perfect circles with mirror exist for all sizes but the second one. | | oneshort@1
+= a1qpeuz | Here F denotes the successor permutation.
+Notation | $F$ is the step to the next partition. | | | -
+= oi4f9b2t | Writing c_{-bh} for the central coefficient of the
+Needed and present | The two last columns name the sizes that are too small or just right. | | oneshort
+= 6cgeojk | At all other sizes c_{-bh}>s(N) .
+Elsewhere there is more | Enough room. | | oneshort
+= 2n1a3n2j | \begin{array}{ccc|c|c} p&r&b&N\text{ with }c_{-bh}
+The table | Four rows: $p=5,7,11$ with step $1$, and $p=5$ with step $2$. The sizes $9,12,17,9$ fail. | | oneshort@1
++ We calculated both numbers again for all sizes up to $1500$: the same sizes appear, and no others.
+= 189vm1l1u | Write M(m,N) for the ordinary crank counts and a_m
+Names for the counts | $M(m,N)$ is the number of partitions with crank $m$. | | | -
+= xc3a2w2i | The required quotient is a nonnegative Laurent pol
+No negative numbers | A theorem of other authors. | | packing@1
+= 9g0dp610 | By Theorem 11.1 it remains to compare s(N) with
+So only the middle matters | Compare it with $s(N)$. | | mirrordecks@1
+= wrbp9311 | c_{-bh}=\sum_{j\ge0} \bigl(a_{bh+jbp}-a_{bh+jbp+b}
+Formula (15.2) | Again a sum of drops. | | dropsclip@1
+= xhr3u422 | Indeed, multiplying back by 1-z^b and telescoping 
+Why | A telescoping sum. | | dropsclip
+= 161dqsq1x | We need only the range 2\le m\le N-2 of M(m,N)\ge 
+The bars go down | A theorem of Ji and Zang. | | | -
+= fe4ak3h | For N/2\le m\le N we have
+Large cranks | Beyond the half there is a simple formula. | | | -
+= ci8ykvg | M(m,N)=P(N-m)-P(N-m-1), \tag{15.3}
+Formula (15.3) | Partitions of a smaller size without ones. | | repeatclip
+= 41flxbx | where P vanishes on negative arguments.
+Convention | No partitions of negative numbers. | | | -
+= 1q2y8dt1l | Indeed a partition with u\ge1 ones and crank m has
+No ones there | With ones the size would be too large. | | | -
+= 993ctw25 | With no ones, deleting a largest part m leaves a p
+Remove the largest part | Then parts of size at least two remain. | | repeatclip
+= fszysy1b | For b=1 the modification removes the increase from
+Step one | The change of the two values removes a rise. | | | -
+= 11hya2f22 | Adding one to the count at N-p preserves monotonic
+Still going down | The drop before is large enough. | | | -
+= bhsvu818 | P(p+1)-2P(p)+P(p-1)=2,3,7 \quad\text{for }p=5,7,11
+The drops | $2$, $3$ and $7$. | | | -
+> p=7:\ P(8)-2P(7)+P(6)=22-30+11=3 | the second value
+= n767va20 | For b=2 the only possible adverse comparison is fr
+Step two | Only one place could be bad, and it is level. | | | -
+= 188156316 | Thus all terms in (15.2) are nonnegative in both c
+No negative term | In both cases. | | dropsclip@1
+= 1alwssu12 | Choose the first m=bh+jbp with m\ge N/2 and put t=
+Choose one drop | As for the rank. | | | -
+= 1pu5oflk | Then N/2-11<t\le N/2 , and m+b<N-p .
+Its place | A little beyond the half. | | | -
+= 18uy49zx | This single summand is bounded below by
+It is large | At least the following. | | | -
+= 74k41vg | M(m,N)-M(m+1,N)=P(t)-2P(t-1)+P(t-2).
+The second difference | We know it already. | | repeatclip@1
+= 3znveyy | For N\ge16000 this exceeds s(N) by Lemma 13.2.
+Large sizes are done | By the lemma. | | | -
+= 1ltuxi51d | For reproducibility we give the remaining integer 
+The smaller ones | They are calculated exactly. | | | -
+= 1gb973f1u | For 130\le N<16000 the same strict inequality hold
+From 130 to 16000 | One drop is enough. | | | -
+= 1qldjn5z | For N<130 evaluate (15.2) directly using [28, (3.1
+Below 130 | All drops are added. | | | -
+= epts9z1o | M(m,N)=\sum_{j\ge1}(-1)^{j-1} \left(P(N-mj-\tbinom
+Formula for the crank | Like the one for the rank. Compared with complete lists up to size $26$: right. | | | -
+= 1ix8ozcx | and adjust the two extreme terms when b=1 .
+Two changed values | For step one. | | | -
+= ztu6yo1r | The only nonpositive differences c_{-bh}-s(N) are 
+The result | Only the sizes of the table are special. | | oneshort
+= 9meuj424 | The two ranges contain respectively 3174,2267,1442
+How many cases | One number for each row. | | | -
+= he56ut28 | The accompanying Crank.py computes P by adjoining 
+The program | It counts with simple additions. | | | -
+= 2zb14n1u | Each added factor (1-q^i)^{-1} uses the update d_j
+One more allowed part | Add the numbers from left to right. | | | -
+= 1nzd62y2x | In each deficient case of Theorem 15.1, exactly on
+Corollary 15.2 | One circle with a gap repairs each bad case. | | oneshort@1
+= 1vmxt5m3u | If each orbit must remain in one class modulo b (c
+The costs | Spread and step $b(p+1)$. | | ringcost@3
+= 1vw4llek | One action attains both.
+One map for both | As always. | | | -
+= 5qrj4s4n | In the four deficient cases the two neighbouring c
+The neighbours of the middle | Both are $1$. So one exchange is possible. | | zeroprice@1
+= 1yd18ci1k | Using the formula (14.1), valid also for p=11 , ta
+The circle with a gap | In the middle. | | lonelyends@2
+= 1tji4s9t | bE_{-h-1}=b\bigl(\{-(h+1),h+1\}\cup\{1-h,\ldots,h-
+Its values | Multiplied by $b$. | | stepb
+= 1t85r0e21 | Its elements represent all residues once, and its 
+Its share | One less in the middle, one more on each side. | | negative@1
+= 18mfyiv1p | Removing it leaves a nonnegative quotient with cen
+Take it out | Then one place fewer is needed. | | | -
+= 1rpup0vz | Thus the indicated weights are available.
+It can be filled | All values are present. | | | -
+= t7ty091w | Use one fixed point at zero and one I -pair for ea
+With the mirror | One fixed partition and pairs. | | mirrordecks@1
+= 14v2xce1h | Order the orbit by advancement by b modulo p , so 
+Order | By the clock. | | | -
+= 1oe9u9sy | Theorem 11.1 applies to the remaining set.
+The rest is perfect | By Theorem 11.1. | | | -
+= w46pbu1w | For the lower bounds, divide differences from the 
+Lower bound | Divide by $b$. | | | -
+= 11e6nx01j | These integers cover all residues once and advance
+Then as before | All hours once, one hour on each time. | | | -
+= 1jtwdj12h | If their spread is at most p , then it is at most 
+Small spread | Then only $p-1$ is possible. | | ringcost
+= 1o6astc2h | If their absolute jumps are at most p , the jumps 
+Short steps | Then exactly one step back. | | ringcost@1
+= gxsbev1y | Either restriction on all orbits would give only i
+Contradiction | Perfect circles alone are impossible here. | | oneshort@1
+= 1qf81zv12 | block 15.1 Sharp bounds for the ordinary crank
+Section 15.1: the ordinary crank | Without any change of values. | | ranklab
+= 1pb5eii14 | Keep the three progressions N=pk+r of Theorem 15.1
+The same sizes | Three progressions. | | | -
+= 1kjsz7iu | Use the ordinary crank K throughout.
+Name | $K$ is the ordinary crank. | | crankclip
+= 1zd36a1o | Define W,\Delta and exceptional orbits as in Secti
+The same costs | With crank instead of rank. | | defects@1
+= 10sinop1a | Here a cycle advances by one modulo p , and we imp
+Step one | And the mirror law. | | laws@3
+= 45ikrd12 | The minimum values of W and \Delta both equal p+1 
+Theorem 15.3 | The best costs are again $p+1$. | | ranklab
+= 1ab6xby25 | Among the actions of minimum spread, the fewest ex
+Number of gaps | Two, and three for the second size. | | ranklab
+= 16psn7iu | Even without the spread constraint,
+Total way | Also without a limit for the spread. | | halfway@1
+= w1mnk21i | \min_F\sum_{\lambda\vdash N}|K(F\lambda)-K(\lambda
+The formula | The same as for the rank. | | | -
+= k5m7bg18 | One action attains all these bounds simultaneously
+One map | Best in all respects. | | | -
++ The general theorem of Section 10 gives the same numbers for all sizes up to $33$.
+= kp8o5u16 | The weights \pm N occur once each and \pm(N-1) are
+Lonely ends | $\pm N$ occur, $\pm(N-1)$ do not. | | lonelyends
+= 1mos1yo2o | As in Theorem 14.1, this forces W,\Delta\ge p+1 , 
+So two gaps are forced | One at each end. | | lonelyends@1
+= 1eakyef1d | Let C be the quotient by [p]_z of the modified cra
+Compare with the modified crank | Its quotient is known. | | | -
+= 285p8m15 | Restoring the ordinary crank gives the quotient
+Undo the change | Four terms. | | | -
+= 6a9suwe | B=C+z^{-N}-z^{1-N}+z^{N-p+1}-z^{N-p}.
+The difference | Two terms with plus, two with minus. | | | -
+= 1x1ite17 | Thus removing the two forced sets leaves U=C-z^{2-
+Take the forced circles away | Only two terms remain. | | | -
+= 1vp6zz81q | These are precisely the two extreme terms of C , w
+They are present | Each with the number one. | | | -
+= 1auqdon1q | The quotient U is nonnegative, and its central coe
+The middle is the same | Nothing was changed there. | | | -
+= 1bhh91u1t | For k\ge2 the interval criterion fills the rest, s
+Large sizes | Enough room. | | oneshort
+= 1u51gao1n | For k=1 the same coefficient is s(N)-2 , ruling ou
+The second size | Two places are missing. | | oneshort@1
+= 15de8352u | The two neighbours of the centre are unaffected by
+Repair | One more circle with a gap. | | lonelyends@2
+= etklgnt | Neither extreme set contains zero.
+No zeros at the ends | So the mirror pairs them. | | | -
+= 1gpclbx3e | Fill them by opposite I -pairs and use the interva
+Fill everything | As before. | | mirrordecks@1
+= 1qakxx91s | This construction has \Delta\le W=p+1 and the asse
+The costs are right | As claimed. | | | -
+= dyf3tq1i | For total variation use A_{\mathcal O},V_{\mathcal
+The total way | The same method. | | halfway@1
+= 138piwz13 | It suffices to show \sum_{\mathcal O}A_{\mathcal O
+Count the extra turns | At least $e$. | | | -
+= 9smp6t24 | An orbit containing both extremes has p-1+pA_{\mat
+Both ends in one circle | At least three turns. | | widecircle
+= 1mzk80516 | Otherwise the two extreme orbits are exceptional.
+Otherwise two circles | Each with a gap. | | | -
+= gftctu1e | Only k=1 with no further exceptional orbits needs 
+One case remains | The second size. | | oneshort@1
+= wg6v2t21 | The involution exchanges the two extreme orbits, f
+Fixed partitions | They need places. | | mirrordecks@1
+= 1gpsrd62r | Since [z^{-h}]B=s(N)-2 , both extreme orbits contr
+The middle is short | So both must give $-1$. | | tailclip@2
+= aapow2c | In particular the orbit through -N reaches a weigh
+Long circles | They reach over the middle. | | | -
+= 12p0cpqw | This forces A_{\mathcal O}\ge2 , as required.
+Two turns | As needed. | | | -
+= v49li41i | For k=0 there are p partitions, with one crank in 
+The smallest size | Exactly $p$ partitions. | | smallest
+= 1l9vttr16 | The residue law therefore determines every image.
+No choice | Each hour has one. | | smallest
+= 1xz5ie21g | There is just one admissible action, and it forms 
+One circle | One map. | | smallest
+= 1jgf1mb1v | Listing its successive ordinary cranks from zero g
+Read off the costs | From the list of cranks. | | smallest
+= hy8euk32 | \begin{array}{cc|l|rrr} p&N&\text{cranks}&W&\Delta
+The three circles | For the sizes $4$, $5$ and $6$. We calculated all entries again. | | smallest
+= 10zzds83s | For ordinary rank at all sizes in Theorem 14.1 and
+Corollary 15.4 | What if each step goes $a$ hours on? | | fasthands
+= pc3m871n | \min W=p+1,\qquad \min \Delta=\max\{a,p-a\},\qquad
+The best costs | Now gaps do not matter for step and way. | | fasthands@1
+> p=5,\ a=2:\ \min\Delta=3,\quad\text{way per circle }2\cdot2\cdot3=12 | the example of the film
+= us2u2x2d | For each statistic the powers of one action realis
+Use the same map | Repeat it $a$ times. | | fasthands
+= 1q7b8bj14 | The spread bound uses only the residues present.
+The spread | The members of a circle stay the same. | | | -
+= xw9z6z1s | Every jump d\equiv a\pmod p is either at least a o
+Two kinds of steps | At least $a$ forward or $p-a$ back. | | steplab
+= 1ujglvr13 | Moreover p\max(d,0)\ge a(d+p-a) , with equality fo
+An estimate | For each step. | | | -
+= 1ddbqyh1e | Summing on each cycle gives positive variation at 
+Add up | It gives the bound for the way. | | | -
+= 1s548mt1a | Now take the a -th power of the actions constructe
+Now repeat | $F$ done $a$ times. | | fasthands
+= 929lb22h | Every jump has absolute value at most p+1 , hence 
+Only two steps occur | All others would be too long. | | steplab
+= 31qonaw | This proves simultaneous attainment.
+So all is best | At once. | | fasthands@1
+= tozj351d | For step p-1 inversion gives exactly the bounds fo
+Backwards | $p-1$ steps on is one step back. | | | -
+= o1wn0i1c | block 16 Rank-to-crank bijections respecting refle
+Section 16: from rank to crank | Maps that turn one value into the other. | | rankcrank
+= 8kj7y2z | In Question 1 of [17] the authors ask about the me
+Two questions of others | What do the numbers in the quotient mean, and are there maps between rank and crank? | | | -
+= 5uwg491i | Theorem 11.1 interprets each coefficient as a forc
+Answer to the first | They count circles. | | packing@2
+= 1qels4j1j | One can also count the bijections respecting the t
+Now the second | Count the maps that respect both mirrors. | | rankcrank@1
+= cpe8vp12 | Let p=5,7 on the rank progressions of Theorem 1.1.
+Theorem 16.1 | Five and seven hours. | | rankcrank
+= ggmps11y | Take ordinary rank or modified rank, and ordinary 
+Four combinations | Changed or unchanged values. | | | -
+= w3ysekx | With w=P(N)/p , s=s(N) and u=(w-s)/2 , there are e
+Three numbers | Class size, fixed partitions, and pairs in the hour $0$. | | | -
+= 100zqyh6 | s!\,2^u u!\,(w!)^h
+How many maps | Three kinds of free choices, multiplied. | | rankcrank@1
+> N=4,\ p=5:\ w=1,\ s=1,\ u=0:\ 1 | only one map
+> N=9,\ p=5:\ w=6,\ s=2,\ u=2:\ 2\cdot8\cdot720^2=8294400 | already more than eight million
+= gaafzs2c | bijections T from the partitions of N to themselve
+What they do | Rank hour becomes crank hour, and flip becomes pseudo-conjugation. | | rankcrank
+= 1km6myn13 | Both statistics have w objects in each residue.
+Equal classes | On both sides. | | rankcrank
+= 1gkuy5n3r | For rank use Theorem 1.1 and its transfer, and for
+Reasons | Known theorems and the results above. | | | -
+= fqjt4417 | Choose the h bijections at residues 1,\ldots,h fre
+Free choices | For the hours $1$ to $h$. | | rankcrank@1
+= 1nlfh6m18 | Reflection then determines them at their negatives
+Forced | For the mirrored hours. | | rankcrank@1
+= 1777ebyv | At zero, match the s fixed points by (15.1).
+In the hour 0 | Fixed to fixed. | | rankcrank@1
+= 1swppqw1t | Match the u remaining pairs freely, including a ch
+Pairs to pairs | In two directions each. | | rankcrank@1
+= srymwr14 | These choices are independent and recoverable.
+Independent | So multiply. | | | -
+= 1vjacb12g | Thus TfT^{-1} transports the ordinary rank action 
+Carry the circles over | A map for the crank from the map for the rank. | | crankclip
+= 1ovb0be1n | The file DirectCrank.lean proves this transport fo
+Proved in Lean | For the direct circles. | | | -
+= 1n5a3k3s | This count allows global choices.
+Many choices | They look at whole classes. | | | -
+= 1khrc7p1a | It gives no distinguished rule on individual diagr
+No natural rule yet | The theorem does not single out one map. | | | -
+= qieh691e | block Part VFive-core cranks and further OPAC appl
+Part V: a third statistic | The five-core crank. | | chess
+= 111luwt2m | The fibre constraints use core coordinates and a s
+New conditions | The maps should keep some more data. | | leavefibre
+= tt8ck91g | The unrestricted optima alone do not imply these c
+More than before | The general theorem alone does not give this. | | | -
+= 10kf6911d | block 17 The five-core crank and fixed quotient co
+Section 17 | Cores and quotients. | | rimten
+= w12zr214 | We now turn to the integer statistic of OPAC-005 [
+The question | From Stanton’s list, OPAC-005. | | chess@1
+= m49bz214 | Write j(\lambda)=\sum_{(a,b)\in\lambda}(-1)^{a+b} 
+BG-rank | Chessboard colours: plus and minus. | | chess
+> (4,3,2):\ 4-5=-1 | the example
+= 17o03o02j | Let r_i count the cells with column minus row cong
+Count by diagonals | Column minus row, modulo $5$. Then differences of neighbours. | | chess@1
+= hv1tyv1w | For |\lambda|=5n+4 the five-core coordinates of Be
+Coordinates of the five-core | Five whole numbers with sum $1$. | | chess@1
+= 1stz2aj3y | \begin{aligned} &\textstyle\sum_{i=0}^4\alpha_i=1,
+The equations | They determine the numbers $\alpha_i$. | | | -
+= 1pi860jz | Use the full integer \kappa=\sum_{i=0}^4 i\alpha_i
+The five-core crank | A weighted sum of these numbers. | | chess@1
+> (4,3,2):\ \alpha=(0,1,0,0,0),\ \kappa=1 | the example of the film
+= gjzby22k | We seek cycles of five on consecutive \kappa -valu
+The aim | Perfect circles for $\kappa$ that keep the size and the BG-rank. | | packing@1
+= azf8rr13 | Recall the core and quotient decomposition [31].
+A known tool | Every partition splits into a core and a quotient. | | rimten@1
+= ax0jk529 | The 10-core and the ten component partitions of th
+Ten parts and a core | They determine the partition. | | | -
+= 1xyetyd1x | Use the abacus with a multiple of ten beads, so th
+The abacus | Beads on ten rods. | | | -
+= niv7ji10 | Each box of the quotient adds ten to the size.
+One square of the quotient | Means ten squares of the partition. | | rimten
+= shjdl31p | Removing a rim hook of ten preserves j , since its
+The BG-rank stays | A strip of ten has five plus and five minus. | | rimten
+= krmfq72c | It preserves \kappa as well, since the contents ar
+κ stays | Each remainder occurs twice in the strip. | | rimten@1
++ We tested both statements for all partitions of $24$.
+= n5aoal13 | Thus both statistics depend only on the 10-core.
+So only the core matters | For both values. | | corelab
+= 123f8wdm | Fix any m of the ten runners.
+Theorem 17.1 | Choose $m$ of the ten rods. | | | -
+= ldu2673m | At all sizes 5n+4 the cycles can be chosen to leav
+Up to nine | One can keep nine of the ten components fixed, but not all ten. | | corethirtyfour
+= 1kva4fr1y | \Psi=\sum_{n\ge0}q^{n+1}\sum_{\lambda\vdash 5n+4} 
+The series | It counts partitions by size, BG-rank and $\kappa$. | | | -
+= g6jixh2x | The generating function for the specified componen
+Empty components | Multiply by the product for each of them. | | | -
+= a2v3pi1e | Xiong [32] proves nonnegativity of E_2(q)^m\Psi/[5
+Xiong’s theorem | It says when no number is negative. | | | -
+= 5oonx826 | The Lean proof establishes this threshold by expli
+Proved in Lean | With explicit one-to-one maps. | | | -
+= z4cjr43d | By the unrestricted part of Theorem 11.1, applied 
+So circles exist | By Theorem 11.1, for each size and each BG-rank. | | packing@1
+= 1o5ka8c1i | Extend the permutation by the identity on the chos
+Keep the others | Nothing is done to the chosen components. | | | -
+= 12mv5vy1k | Conversely any action as stated restricts to the e
+And backwards | A good map also works for empty components. | | | -
+= nl0qovm | This proves the assertion.
+Done | Both directions. | | | -
+= nph2te10 | block 17.1 How many cycles must leave a fibre?
+Section 17.1: leaving home | How many circles must change the quotient? | | leavefibre
+= 1kydzsl21 | The negative coefficient for the empty 10-quotient
+A negative number | It has a meaning: some circles must leave. | | corethirtyfour
+= 1mkr1rc1p | We give the general argument since it applies to a
+In general | For any division into boxes. | | leavefibre
+= 8nd64p1k | Let a finite set of objects of integer weight be d
+Theorem 17.2: boxes | They are called <b>fibres</b>. | | leavefibre
+= bbq5332e | Suppose the weight polynomial of each fibre X is d
+Each box alone | Its histogram can be divided, but numbers may be negative. | | leavefibre
+= 19zzezt1w | Consider a decomposition of all objects into step-
+All objects together | Suppose they can be put into perfect circles. | | leavefibre@1
+= 1te1rik24 | If c_t(X)=-d<0 , at least 2d cycles meet both X an
+The bound | $d$ missing runs force $2d$ circles and $4d$ steps to cross. | | leavefibre@2
+= 1kkeab92g | Suppose this is the only negative entry among all 
+When it is exact | If nothing else is negative and there is enough around. | | | -
+= 1yew2qdm | Then both bounds are exact.
+Then | No more than that is needed. | | leavefibre@2
+= xhiwug1e | In each cycle consider the arrow from residue t-1 
+One step in each circle | From one fixed hour to the next. | | | -
+= dofosp1n | Let u,v be its weights and x,y the indicators of m
+Its two ends | Weights and boxes. | | | -
+= 1t3nljub | We have v\le u+1 .
+Perfect circles | So the step is $1$ or goes back. | | ringcost@1
+= b21351t | The recurrence c_i(X)-c_{i-p}(X)=a_i(X)-a_{i-1}(X)
+The recurrence | As in Section 11. | | | -
+= pbgqt718 | d=\sum_{\text{cycles}}\bigl(x\mathbf1_{u<t}-y\math
+Formula for d | Add over all circles. | | | -
+= 6s9txu11 | A summand is at most x(1-y) , since u<t implies v\
+Each term is at most one | And only if the step leaves $X$. | | | -
+= bfs5v417 | There are therefore at least d such arrows leaving
+So d steps leave | At least. | | leavefibre@2
+= 8sdv2b29 | Divisibility gives equally many objects of the two
+And d enter | Both hours are equally full in $X$. | | | -
+= fgk7g91a | Each cycle has only one arrow of the specified res
+Different circles | One such step in each. | | | -
+= 1de7kor1g | Each of these 2d or more cycles must cross the cut
+Twice across | Who leaves must come back. | | leavefibre@2
+= 5j9pc31t | In Lean, SpecificCut.lean replaces each label by i
+In Lean | Only one box and its outside are looked at. | | | -
+= 1q23tv51u | This preserves C_X and counts precisely the cycles
+Nothing is changed by this | The count is the same. | | | -
+= 6ixof5x | For equality reserve d copies of E_{t-1} in X .
+Now build it | $d$ sets with a gap. | | leavefibre
+= 10ivdydw | By (14.1) each subtracts z^{t-1}-z^t+z^{t+1} from 
+Their share | By (14.1). | | negative@1
+= prz0fp24 | The remainder is nonnegative, which also guarantee
+The rest is fine | No negative number remains. | | | -
+= pqbq8q1y | Pair each copy with an interval starting at t in a
+Pair with runs | From another box. | | leavefibre@1
+= 1cd3ew41g | Subtracting t from all weights for display, form t
+Two new circles | Written with $t=0$. | | leavefibre@1
+= 3osuzl10 | ((-1)_X,0_Y,1_Y,\ldots,(p-2)_Y),\qquad (1_X,2_X,\l
+The two circles | The index tells the box. | | leavefibre@1
+= 1htcg3211 | Each interval crosses the cut exactly twice.
+Two crossings each | Four for the pair. | | leavefibre@2
+= h4gkdu1p | Fill the remaining intervals within individual fib
+All others stay | In their own box. | | | -
+= wkxgeb1x | At size 34 , the minimum number of cycles on which
+Theorem 17.3 | At size $34$ eight circles must change the quotient. | | corethirtyfour@1
+= 98y2va1r | The minimum number of individual arrows changing t
+Sixteen steps | At least. | | corethirtyfour@1
+= raena51v | Both minima can be attained while keeping any nine
+It is possible | Even if nine components are kept. | | | -
+= 1p06w6n15 | For smaller admissible sizes the minima are zero.
+Smaller sizes | No circle needs to leave. | | corethirtyfour@1
+= xk2cce1j | Here we give a finite proof independent of the pos
+A finite proof | By listing. | | | -
+= eylcmm1g | For 10-cores of size N and BG-rank j , let a_i cou
+The cores | Sort them by size, BG-rank and $\kappa$. | | corelab
+= su1frkx | Form c_i=c_{i-5}+a_i-a_{i-1} from below the suppor
+The quotient | By a recurrence. | | packing@2
+= ag2xyp1g | At sizes 4,9,14,19,24,29,34 the quotients are Laur
+Seven sizes | For all of them the division works. | | | -
+= n0ossw18 | All coefficients are nonnegative except at (N,j,i)
+Only one negative number | At size $34$, BG-rank $0$, middle $0$. | | corethirtyfour
++ Our own program listed the 10-cores of all seven sizes and found exactly this one.
+= 1mnct7us | For N=34,j=0 the full row from -6 to 6 is
+The row | From $-6$ to $6$. | | corethirtyfour
+= 1bzpnelh | 4,\ 4,\ 1,\ 20,\ 7,\ 18,\ -4,\ 18,\ 7,\ 20,\ 1,\ 4
+The numbers | $-4$ in the middle, $18$ on both sides. We got the same row. | | corethirtyfour
+= v3b5y5g | At N=24,j=0 we have c_0=8 .
+At size 24 | Eight runs in the middle. | | | -
+= 7rqh5k4e | These checks can be reproduced by listing partitio
+The test for a core | No bead can move down by ten. | | corelab
+= uk8aqi1r | This is the abacus test for a 10-core, independent
+Empty rows do not matter | The test is always the same. | | | -
+= qksycz1l | The file Core.py gives the enumeration and checks 
+The program | It belongs to the files of the paper. | | | -
+= 1xf2j6c1x | At size 34 apply Theorem 17.2 at BG-rank zero, tak
+Use the theorem | The boxes are the quotients. | | leavefibre
+= 19ugmt02g | Each fibre has the polynomial for the core size ob
+Each box | It belongs to a smaller core size. | | | -
+= 1c0omx41k | For the empty quotient we have t=0,d=4 , with both
+The empty quotient | $d=4$, and enough on both sides. | | corethirtyfour
+= 1hppcln1x | Choose a single other fibre having one box on the 
+Another box | One extra square on one rod. | | | -
+= 1hsy1mh1h | Its core size is 24, so the eight available starts
+Its cores have size 24 | Eight runs are there, four are needed. | | | -
+= kuozw222 | This attains eight mixed cycles and sixteen change
+So the bound is reached | Eight circles, sixteen steps. | | corethirtyfour@1
+= 1b8fqd22u | At all other BG-ranks and all smaller admissible s
+Everywhere else | Circles inside the boxes. | | | -
