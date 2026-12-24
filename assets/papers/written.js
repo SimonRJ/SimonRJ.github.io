@@ -30,7 +30,7 @@ function painter(svg){
  };
  return g;
 }
-const scenes=window.paperScenes={};window.visualLessons={};
+const scenes=window.paperScenes=window.paperScenes||{};window.visualLessons=window.visualLessons||{};
 const widgets=[];
 // draw(i,g) paints frame i and returns its caption.
 function scene(name,title,last,draw,height){scenes[name]={title,last,height,draw:(i,g)=>draw(i,painter(g.svg))}}
@@ -44,7 +44,7 @@ function lesson(o){
  window.visualLessons[id]={title:o.title||s.title,steps:o.steps||said,question:o.question,options:o.options,correct:o.correct,link:' '+(o.link||''),
   next:o.next,labels:o.next.map(k=>scenes[k]?.title||(widgets.find(w=>w[0]===k)||[])[1]),art};
 }
-window.READER_VIZ=[(viz,H)=>{
+window.READER_VIZ=[...(window.READER_VIZ||[]),(viz,H)=>{
  for(const [name,title,build] of widgets)viz[name]=(box,arg)=>{
   box.classList.add('demo');box.innerHTML='';
   const el=(t,text,cls)=>{const n=document.createElement(t);if(text!=null)n.textContent=text;if(cls)n.className=cls;box.append(n);return n};
