@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 /* Do the folding pictures show patterns that really fold flat?
-   Runs the site's own drawing code, visits every pattern a visitor can reach on it, and reads the drawn
-   creases back. Around every inside corner it tests, from the drawn lines alone:
+   Runs the site's own drawing code, visits every pattern that it can show, and reads the drawn creases back. Around every inside corner it tests, from the drawn lines alone:
    Kawasaki: opposite angles add up to 180 degrees.
    Maekawa: three creases of one kind and one of the other.
    Miura-ori rule: the three creases around the two equal sharp angles are not all of one kind.
@@ -67,14 +66,18 @@ let good = true;
   const box = new El('div'); VIZ.miura(box); const svg = box.all('svg')[0];
   good = explore('Other-01 reader, 3 x 4', () => svg.all('polygon').slice(0, 12), () => svg.all('line').map(line(l => l.a.stroke === '#ea580c')), 6, 374) && good;
 }
-{ // the activity on the overview page: solid is a mountain, dashed a valley
-  const window = {youngLattice: () => new El('figure')};
-  const document = {createElement: t => new El(t), createElementNS: (_, t) => new El(t), activeElement: null};
-  vm.runInNewContext(read('assets/play.js'), {window, document, location: {search: '?play=folds'}, URLSearchParams});
-  const page = window.playground(), panel = page.all('div').find(d => d.a['aria-label'] === 'Inside-out folding'), svg = panel.all('svg')[0];
-  for (const [label, inside, want] of [['2 × 3', 2, 18], ['3 × 3', 4, 82], ['3 × 4 tiles', 6, 374]]) {
-    panel.all('button').find(b => b.textContent === label).click();
-    good = explore('Overview page, ' + label, () => svg.all('polygon').filter(t => t.a.class.startsWith('tile')), () => svg.all('line').map(line(l => !l.a.class.includes('valley'))), inside, want) && good;
+{ // the film on the overview page: solid is a mountain, dashed a valley. Every moment of it is tested.
+  const window = {}; vm.runInNewContext(read('assets/play.js'), {window});
+  const {FILMS} = window.playground.logic, wrong = {}, patterns = new Set(); let tested = 0, frames = 0;
+  for (const [seconds, , , paint] of FILMS.find(f => f.id === 'folds').scenes) for (let s = 0; s <= seconds; s += .05) {
+    const drawn = [], off = () => {};
+    paint({text: off, box: off, disc: off, area: off, fade(a, f) { if (a > 0) f(); }, line(q, colour, width, dash) { if (q.length === 2 && ['#a9691a', '#0a645a'].includes(colour)) drawn.push({p: q[0], q: q[1], mountain: !dash}); }}, s);
+    if (!drawn.length || drawn.length % 12) continue;            // creases that are just being swapped have no width
+    frames++; const c = corners(drawn); if (c.length !== drawn.length / 3) throw Error('film: ' + c.length + ' corners for ' + drawn.length + ' creases');
+    for (const v of c) { tested++; const b = bad(v); if (b) wrong[b] = (wrong[b] || 0) + 1; }
+    patterns.add(drawn.slice(0, 12).map(l => +l.mountain).join(''));
   }
+  const ok = !Object.keys(wrong).length && patterns.size === 10 && frames > 500; good = ok && good;
+  console.log((ok ? 'ok   ' : 'WRONG ') + 'Overview page film: ' + frames + ' moments, ' + patterns.size + ' patterns, ' + tested + ' corners' + (ok ? ', every one folds flat' : ' ' + JSON.stringify(wrong)));
 }
 process.exit(good ? 0 : 1);

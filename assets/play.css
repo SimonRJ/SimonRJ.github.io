@@ -1,4 +1,4 @@
-/* The section with things to play with on the overview page (assets/play.js). */
+/* The moving pictures on the overview page (assets/play.js). */
 .play{min-width:0}
 .play-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;text-align:center}
 .overview-page .play-head h2{font:400 23px/1.2 var(--serif);letter-spacing:-.035em;margin:0}
@@ -8,15 +8,14 @@
 .play-dots button{width:26px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
 .play-dots button:before{content:'';width:9px;height:9px;border-radius:9px;border:1.5px solid var(--accent)}
 .play-dots button[aria-current]:before{width:18px;background:var(--accent)}
-/* All panels share one place, so the page never jumps when the activity changes. */
+/* All panels share one place, so the page never jumps when the picture changes. */
 .play-deck{display:grid}
 .play-panel{grid-area:1/1;min-width:0;visibility:hidden}
 .play-panel.on{visibility:visible}
-.play .graph svg{display:block;width:100%;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.play-tip{font-size:14px;line-height:1.5;color:var(--ink2);margin-top:12px}
-.play-say{font-size:14px;line-height:1.5;font-weight:600;min-height:3em;margin-top:6px;color:var(--ink)}
-.play-say.won{color:var(--accent)}
-.play-say .lambda{margin:0;padding:0;border:0;color:inherit}
+.play .graph canvas{display:block;width:100%}
+.play-words{font-size:15px;line-height:1.5;color:var(--ink2);margin-top:12px;min-height:4.5em}
+.play-words b{color:var(--accent);margin-right:2px}
+.play-words .lambda{margin:0;padding:0;border:0;color:inherit;white-space:nowrap}
 .play-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 .play-row button{min-height:40px;min-width:40px;padding:0 13px;border-radius:20px;font:600 13px var(--sans)}
 .play-row>a{font-size:14px;font-weight:600;margin-left:auto;padding:9px 0;text-decoration:none}
@@ -26,37 +25,14 @@
 .play-pick button:first-child{border-radius:20px 0 0 20px;margin:0}.play-pick button:last-child{border-radius:0 20px 20px 0}
 .play-turn:hover,.play-row button:hover,.play-pick button[aria-pressed=true]{background:var(--accent);color:#fff}
 .play-row .diagram-buttons button{width:40px;height:40px;padding:0;font-size:17px}
-.play svg text{font:600 22px var(--sans);text-anchor:middle;fill:var(--ink);pointer-events:none}
-.play svg text.light{fill:#fff}.play svg text.strong{font-weight:700}.play svg text.small{font-size:20px;font-weight:500;fill:var(--muted)}
-.play .mint,.play .pos{fill:#dcece6;stroke:#36776e;stroke-width:1.4}
-.play .deep{fill:#0a645a;stroke:#06463e;stroke-width:1.4}
-.play .gold,.play .neg{fill:#eab45f;stroke:#89561a;stroke-width:1.6}
-.play .plain{fill:#fcfcf8;stroke:#94b5ae;stroke-width:1.4}
-.play .ghost{fill:#fcfcf8;stroke:#b9cdc7;stroke-width:1.4}
-.play .spot{fill:#fff6e3;stroke:#89561a;stroke-width:2.4;stroke-dasharray:6 5}
-.play .want{fill:#fff6e3;stroke:#c17f25;stroke-width:4}
-.play .dial{fill:#fcfcf8;stroke:#94b5ae;stroke-width:2}
-.play .hand{stroke:#c17f25;stroke-width:6;stroke-linecap:round}
-.play .mark{stroke:var(--ink);stroke-width:2.5}
-.play .tap{cursor:pointer;outline:none;touch-action:manipulation}
-.play .tap:focus-visible{stroke:#17283c;stroke-width:5}
-.play .tile{stroke:none}.play .pale{fill:#f4f8f5}.play .dim{fill:#e9f1ed}.play .can{fill:#f6d89f}.play .can:hover{fill:#eab45f}
-.play .crease{stroke:#a9691a;stroke-width:6;stroke-linecap:round;pointer-events:none}
-.play .crease.valley{stroke-dasharray:3 13}
-.play .crease.done{stroke:#0a645a}
-.play .rim{fill:none;stroke:#36776e;stroke-width:2;pointer-events:none}
-.play .card rect{fill:#fcfcf8;stroke:#94b5ae;stroke-width:1.6}
-.play .card .on{fill:#36776e}.play .card .off{fill:#b9cdc7}
-.play .card.mine rect{fill:#0a645a;stroke:#06463e}.play .card.mine .on{fill:#ffd98f}.play .card.mine .off{fill:#6fa79e}
-.play .card.bad rect{stroke:#c0501f;stroke-width:6}
-.play .card:not(.mine).bad rect{fill:#fde8dc}
-.play .card:focus-visible rect{stroke:#17283c;stroke-width:5}
+.play-go{min-width:76px!important}
+.play-row input{flex:1 1 90px;min-width:80px;height:40px;margin:0;accent-color:var(--accent);cursor:pointer}
 @media(prefers-reduced-motion:no-preference){
  .play-panel.on{animation:play-in .25s ease-out}
- .play .tile,.play .card rect{transition:fill .2s}
  @keyframes play-in{from{opacity:0}}
 }
 @media(max-width:760px){
  .play{width:100%;max-width:460px;margin:auto}
 }
+@media(max-width:520px){.play-words{min-height:6em}}
 @media print{.play-turn,.play-dots,.play-row,.play-panel:not(.on){display:none}}
