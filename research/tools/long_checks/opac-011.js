@@ -14,4 +14,5 @@ const one = w => { const n = w.length, Z = zeros(w), sup = span(n).map(i => span
 T('a minus', S(one(P.BAD)) === S(P.BADP) && P.BADP[1] === -4 && S(one([2, 1, 4, 3])) === S(P.ONE));
 const perms = n => n ? perms(n - 1).flatMap(p => span(n).map(i => [...p.slice(0, i), n, ...p.slice(i)])) : [[]], down = w => w.some((a, i) => w.some((b, j) => j > i && b < a && w.some((c, k) => k > j && c < b)));
 T('small orders, rank 1', [3, 4, 5, 6].every(n => perms(n).filter(w => !down(w)).every(w => one(w).every(v => v >= 0))) && down(P.BAD) && down([4, 2, 3, 1]) && !down([2, 1, 4, 3]) && !down([3, 1, 2, 5, 4]));
+T('orders without three going down', P.CATALAN.length === 14 && [1, 2, 3, 4, 5, 6, 7, 8].every(n => perms(n).filter(w => !down(w)).length === P.CATALAN[n - 1]) && P.CATALAN[13] === 2674440 && P.FINALE.every(w => !down(w)));
 };
