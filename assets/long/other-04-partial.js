@@ -15,7 +15,7 @@ return {name: 'Do Watts’ block rows reach 63.2% minus signs? What is known', p
   /* 1 */ [21, 'What is known', (g, s) => {
     g.say(on(s, .3), 320, 36, 'Can block rows come close to $63.2\\%$ minus signs?', {w: 610, size: 20.5, tone: 'bare'});
     list(g, s, [[['Close cousins of these rows', 'reach about 56%'], true], [['If the sign rule holds,', '63.2% follows'], true], [['The sign rule itself'], false]], {x: 46, y: 112, gap: 100, from: 1.8, each: 4, size: 18.5});
-    g.say(on(s, 2.2), 512, 112, 'Proved in a preprint by **Simon Watts**, and checked in Lean 4.', {w: 236, tone: 'green'}); g.say(on(s, 6.2), 512, 212, 'Checked too. Lean 4 is a program that tests every step of a proof.', {w: 236, tone: 'green'}); g.say(on(s, 10.2), 512, 312, 'A written argument exists, but it isn’t confirmed. This is **open**.', {w: 236, tone: 'red'});
+    g.say(on(s, 2.2), 512, 112, 'Proved in a preprint by **Simon Watts**, and checked in Lean 4.', {w: 236, tone: 'green'}); g.say(on(s, 6.2), 512, 212, 'Checked too. Lean 4 is a program that tests every step of a proof.', {w: 236, tone: 'green'}); g.say(on(s, 10.2), 512, 312, 'So far there is only an unconfirmed argument: **open**.', {w: 236, tone: 'red'});
     g.say(on(s, 15.5), 200, 392, 'Let’s look at the idea behind it.', {w: 320, tone: 'gold'});
   }],
   /* 2 */ [24, 'Step 1: an average', (g, s) => {
@@ -78,7 +78,7 @@ return {name: 'Do Watts’ block rows reach 63.2% minus signs? What is known', p
   /* 12 */ [23, 'What is still open', (g, s) => {
     g.say(on(s, .3), 320, 36, 'For **every** dial setting below 1, some pieces are ready.', {w: 610, size: 20, tone: 'bare'});
     list(g, s, [[['The rows exist,', 'and the recipe is unique'], true], [['Almost all columns', 'behave as they should'], true], [['The centre and the outside'], false]], {x: 46, y: 112, gap: 92, from: 1.6, each: 4, size: 18.5});
-    g.say(on(s, 2), 512, 112, 'Checked in Lean 4.', {w: 236, tone: 'green'}); g.say(on(s, 6), 512, 204, 'Checked in Lean 4: it is Lemma 3 of the paper.', {w: 236, tone: 'green'}); g.say(on(s, 10), 512, 300, 'Only a written argument. Neither Lean nor a referee has checked it.', {w: 236, tone: 'red'});
+    g.say(on(s, 2), 512, 112, 'Checked in Lean 4.', {w: 236, tone: 'green'}); g.say(on(s, 6), 512, 204, 'Checked in Lean 4: it is Lemma 3 of the paper.', {w: 236, tone: 'green'}); g.say(on(s, 10), 512, 300, 'Only a written argument, not checked by Lean or a referee.', {w: 236, tone: 'red'});
     g.say(on(s, 15.5), 320, 388, 'The paper itself says that this part remains open.', {w: 580, tone: 'gold'});
   }],
   /* 13 */ [21, 'What is still open', (g, s) => {
