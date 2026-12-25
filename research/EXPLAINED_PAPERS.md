@@ -13,7 +13,8 @@ Text is in this repository, can start at once:
 - [x] opac-017b
 - [x] opac-031
 - [x] stanley-01
-- [ ] stanley-11b, stanley-05, stanley-18, stanley-17
+- [x] stanley-11b
+- [ ] stanley-05, stanley-18, stanley-17
 - [ ] other-07, other-17, other-13, other-05 (about 2,600 sentences: publish it in parts)
 - [ ] stanley-22, other-01, other-02 (these three have their own page scripts; read those first)
 
