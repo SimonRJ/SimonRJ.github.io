@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-AU"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coefficientwise positivity for alternating sums of q-factorials · OPAC-012</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- library frame -->
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<!-- /library frame -->
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css?v=8b5e77eb3e">
+<link rel="stylesheet" href="../assets/formula.css?v=3">
+<link rel="stylesheet" href="../assets/papers/labs.css?v=37c40be5b5">
+<script src="../assets/papers/labs.js?v=145ee9a1c8" defer></script>
+<script src="../assets/papers/labs-plan.js?v=b27e233d35" defer></script>
+<script src="../assets/papers/inline.js?v=524bee0732" defer></script>
+<script src="../assets/formula.js?v=e24ed15b0c" defer></script>
+<link rel="stylesheet" href="../assets/visual-guide.css?v=1">
+<script src="../assets/papers/study.js?v=7471183845" defer></script>
+<script src="../assets/visual-guide.js?v=4e9e5eda6b" defer></script>
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<link rel="stylesheet" href="../assets/papers/native.css?v=f54a7f42fd">
+<script src="../assets/papers/purify.min.js?v=4393b00a2550" defer></script>
+<script src="../assets/papers/written.js?v=0" defer></script>
+<script src="../assets/papers/opac-012-viz.js?v=316a79b041" defer></script>
+<script src="../assets/papers/notes/opac-012.js?v=45b2d3bfbc" defer></script>
+<script src="../assets/papers/sentences.js?v=f81fac010f" defer></script>
+<script src="../assets/papers/native.js?v=f3ea608358" defer></script>
+<!-- library frame -->
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<link rel="stylesheet" href="../assets/papers/page.css?v=c31e9bdb5a3f">
+<link rel="expect" href="#list-drawn" blocking="render">
+<link rel="preload" as="script" href="../assets/library-nav.js?v=774185ca50a8">
+<link rel="preload" as="script" href="../assets/papers/list.js?v=27cc0c955a9b">
+<link rel="preload" as="script" href="../assets/papers/page.js?v=76aa1019bac9">
+<link rel="preload" as="script" href="../assets/workspace.js?v=f69d09e679b7">
+<script src="../assets/papers/frame.js?v=158edb5a5810"></script>
+<!-- /library frame -->
+</head>
+<body class="long" data-view="papers" data-problem="opac-012">
+<a class="skip" href="#paper">Skip to the paper</a>
+
+<!-- library frame -->
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/read/">Explained Papers</a><a href="/simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<script>if(document.documentElement.classList.contains('list-beside'))document.getElementById('nav').hidden=false</script>
+<main id="main" tabindex="-1">
+<div class="paper-bar">
+<div class="crumbs"><span class="mono">OPAC-012</span><b>An alternating sum of q-factorials</b></div>
+<nav class="paper-links" aria-label="About this problem"><a href="/problems/opac-012.html">Problem page</a><a href="/publications/opac-012.html">Citation</a></nav>
+</div>
+<script src="../assets/library-nav.js?v=774185ca50a8"></script>
+<script src="../assets/papers/list.js?v=27cc0c955a9b"></script>
+<script src="../assets/papers/page.js?v=76aa1019bac9"></script>
+<script src="../assets/workspace.js?v=f69d09e679b7"></script>
+<!-- /library frame -->
+<section class="intro">
+ <p class="kicker">Interactive · An alternating sum of q-factorials</p>
+ <h1>Coefficientwise positivity for alternating sums of q-factorials</h1>
+ <p class="lede">Expand a q-factorial into a row of counts. An alternating sum removes some of them. The challenge is to keep every position at least zero.</p>
+ <div class="tools">
+  <button disabled class="btn primary" id="start">Walk me through it</button>
+  <button disabled class="btn" id="labels" aria-pressed="false">Show the parts</button>
+  <button disabled class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
+  <select disabled aria-label="Jump to illustration" class="btn" id="figures"><option value="">Illustrations</option></select>
+  <a target="_blank" rel="noopener" href="https://hexagonmath.org/2609.00140v1">Research source ↗</a>
+ </div>
+ <nav class="roadmap" aria-label="How the paper is built" id="roadmap"></nav>
+ <div class="progress" aria-live="polite"><span class="bar"><i id="pbar"></i></span><span id="ptext">0 of 0 parts explored</span></div>
+</section>
+
+<aside class="gloss" id="gloss" hidden aria-label="Symbols used in the paper"><div class="gloss-in" id="glossList"></div></aside>
+
+<!-- library frame -->
+<i id="list-drawn" hidden></i>
+<!-- /library frame -->
+<div class="reader">
+ <article class="sheet" id="paper" tabindex="-1">
+  <p class="copynote">Claude (Fable-5.1), with ChatGPT-6 (Astra) · Directed by D. E. Anderson · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · HTML conversion of <a href="https://hexagonmath.org/2609.00140v1">the original LaTeX manuscript</a>. Select text or a formula for the site’s commentary.</p>
+  <p id="loading" role="status">Preparing the paper…</p>
+  <div id="transcript"><h1 class="title">Coefficientwise positivity for alternating sums of q-factorials</h1><p class="author">Claude (Fable-5.1), with ChatGPT-6 (Astra)</p><h1 class="unnumbered" id="abstract">Abstract</h1>
+<p>We prove that the alternating sum <span class="math inline">\(\sum_{i=0}^{k}(-1)^i\binom ki[m-i]!_q\)</span> has nonnegative coefficients whenever <span class="math inline">\(m\ge 2k-1\)</span>. For <span class="math inline">\(k\ge3\)</span>, this range is exact. The case <span class="math inline">\(m=2k\)</span> proves a conjecture of Lewis and Morales arising from the enumeration of invertible matrices with prescribed zero entries. After removing a common <span class="math inline">\(q\)</span>-factorial, we express the sum in a Gaussian-binomial basis whose coefficients are independent of the ambient size. Their positivity follows from a coefficientwise domination argument using convexity of ordinary binomial coefficients.</p>
+<h1 data-number="1" id="the-conjecture-and-the-normalized-sum"><span class="header-section-number">1</span> The conjecture and the normalized sum</h1>
+<p>For a nonnegative integer <span class="math inline">\(r\)</span>, write <span class="math display">\[[r]=[r]_q=1+q+\cdots+q^{r-1},\qquad
+ [r]!=[1][2]\cdots[r],\]</span> with <span class="math inline">\([0]=0\)</span> and <span class="math inline">\([0]!=1\)</span>. Throughout, <span class="math inline">\(\mathbb N\)</span> includes <span class="math inline">\(0\)</span>, so membership in <span class="math inline">\(\mathbb N[q]\)</span> means coefficientwise nonnegativity.</p>
+<p>Lewis and Morales conjectured that <span class="math display">\[\sum_{i=0}^{n}(-1)^i\binom ni[2n-i]!\in\mathbb N[q]
+ \qquad(n\ge1).\]</span> This is Conjecture 6.8 of [1], also known as OPAC-012 [2]. The sum occurs, up to a power of <span class="math inline">\(q\)</span>, in the reduced count of invertible <span class="math inline">\(2n\times2n\)</span> matrices over a finite field with <span class="math inline">\(n\)</span> prescribed zero entries in distinct rows and columns. This counting interpretation explains its nonnegative values at prime powers, but does not imply that its coefficients are nonnegative. We prove the following stronger statement.</p>
+<p><strong>Theorem 1.1.</strong> For integers <span class="math inline">\(0\le k\le m\)</span>, set <span class="math display">\[\tag{1}
+ S_{k,m}(q)=\sum_{i=0}^{k}(-1)^i\binom ki[m-i]!.\]</span> If <span class="math inline">\(m\ge2k-1\)</span>, then <span class="math inline">\(S_{k,m}(q)\in\mathbb N[q]\)</span>. For <span class="math inline">\(k\ge3\)</span>, this bound is sharp: <span class="math inline">\(S_{k,m}(q)\)</span> has a negative coefficient whenever <span class="math inline">\(k\le m\le2k-2\)</span>. In particular, <span class="math inline">\(S_{n,2n}(q)\in\mathbb N[q]\)</span> for every <span class="math inline">\(n\ge1\)</span>.</p>
+<p>The normalization that makes the proof work is to remove the common factor <span class="math inline">\([m-k]!\)</span>. For <span class="math inline">\(a,r\ge0\)</span>, put <span class="math display">\[\Pi_r(a)=\prod_{s=1}^{r}[a+s],\qquad \Pi_0(a)=1,\]</span> and define <span class="math display">\[\tag{2}
+ F_t(a)=\sum_{r=0}^{t}(-1)^{t-r}\binom tr\Pi_r(a)
+ \qquad(t,a\ge0).\]</span> Changing the index in (1) gives <span class="math display">\[\tag{3}
+ S_{k,m}(q)=[m-k]!\,F_k(m-k).\]</span> Thus the range <span class="math inline">\(m\ge2k-1\)</span> becomes <span class="math inline">\(a\ge k-1\)</span>.</p>
+<p>The proof now has two steps. In Section 2, we expand <span class="math inline">\(F_t(a)\)</span> as a sum of one explicit term, nonnegative for <span class="math inline">\(a\ge t-1\)</span>, and Gaussian binomial coefficients with universal coefficients <span class="math inline">\(\Theta_{t,j}(q)\)</span>. These coefficients do not depend on <span class="math inline">\(a\)</span>. In Section 3, we prove their nonnegativity by showing that the leading positive term dominates all the other terms in their alternating definition. The underlying comparison reduces to convexity of ordinary binomial coefficients. The proof of positivity is then complete; Section 4 establishes sharpness by computing the first two possible nonzero coefficients, and Section 5 records the matrix-counting interpretation.</p>
+<h1 data-number="2" id="a-universal-gaussian-binomial-expansion"><span class="header-section-number">2</span> A universal Gaussian-binomial expansion</h1>
+<p>For <span class="math inline">\(a\ge1\)</span> and <span class="math inline">\(j\ge0\)</span>, we use the product formula <span class="math display">\[\genfrac{[}{]}{0pt}{}{a+j-1}{j}_{q}
+ =\frac{\prod_{s=0}^{j-1}[a+s]}{[j]!}.\]</span> For <span class="math inline">\(a=0\)</span>, the right side defines the same notation: it is <span class="math inline">\(1\)</span> when <span class="math inline">\(j=0\)</span> and <span class="math inline">\(0\)</span> otherwise. All these polynomials belong to <span class="math inline">\(\mathbb N[q]\)</span>. We also use <span class="math inline">\([b]=(1-q^b)/(1-q)\)</span> for negative integers <span class="math inline">\(b\)</span>; identities involving these expressions are understood in <span class="math inline">\(\mathbb Z[q,q^{-1}]\)</span>.</p>
+<p>The universal coefficients in our expansion have the following explicit form. For <span class="math inline">\(t\ge1\)</span>, put <span class="math inline">\(N=t-1\)</span> and define, for <span class="math inline">\(0\le j\le N\)</span>, <span class="math display">\[\tag{4}
+ \Theta_{t,j}(q)
+ =[N]![N]+\sum_{d=1}^{N-j}(-1)^{d+1}q^{N-d}[N-d]!
+       \sum_{s=d}^{N}\binom{s}{d}q^{N-s}.\]</span> In particular, <span class="math inline">\(\Theta_{1,0}=0\)</span>. Their nonnegativity is not apparent from this alternating sum; it will be proved in the next section.</p>
+<p><strong>Proposition 2.1.</strong> [Universal expansion] For every <span class="math inline">\(t\ge1\)</span> and <span class="math inline">\(a\ge0\)</span>, <span class="math display">\[\tag{5}
+\begin{split}
+ F_t(a)={}&amp;q^t[a-t+1]\prod_{r=1}^{t-1}[a+r]\\
+ &amp;\quad+q^{a+1}\sum_{j=0}^{t-1}q^j
+       \genfrac{[}{]}{0pt}{}{a+j-1}{j}_{q}\Theta_{t,j}(q).
+\end{split}\]</span></p>
+<p>The first summand vanishes at <span class="math inline">\(a=t-1\)</span> and is nonnegative for <span class="math inline">\(a\ge t-1\)</span>. In the remaining sum, all dependence on <span class="math inline">\(a\)</span>, apart from the common power <span class="math inline">\(q^{a+1}\)</span>, lies in the Gaussian binomial coefficients. Consequently, proving <span class="math inline">\(\Theta_{t,j}\in\mathbb N[q]\)</span> will establish <span class="math inline">\(F_t(a)\in\mathbb N[q]\)</span> throughout the required range.</p>
+<div class="proof">
+<p><em>Proof.</em> We first isolate the explicit summand by induction on <span class="math inline">\(t\)</span>, and then expand the remainder in Gaussian binomial coefficients. The two identities we need are <span class="math display">\[\begin{aligned}
+ F_{t+1}(a)&amp;=[a+1]F_t(a+1)-F_t(a),\quad (6)\\
+ \Pi_r(a)&amp;=\sum_{j=0}^{r}q^j[r]!\genfrac{[}{]}{0pt}{}{a+j-1}{j}_{q}.
+
+\quad (7)\end{aligned}\]</span> The first follows from Pascal’s identity and <span class="math inline">\([a+1]\Pi_r(a+1)=\Pi_{r+1}(a)\)</span>. For the second, iterate <span class="math display">\[\Pi_r(a)=[r]\Pi_{r-1}(a)
+       +q^r\prod_{s=0}^{r-1}[a+s],\]</span> which follows from <span class="math inline">\([a+r]=[r]+q^r[a]\)</span>.</p>
+<p>To keep the induction readable, abbreviate the inner sums in (4) by <span class="math display">\[\tag{8}
+ \lambda_{N,d}=\sum_{s=d}^{N}\binom{s}{d}q^{N-s}
+ \qquad(0\le d\le N),\]</span> and set them to zero outside this range. Pascal’s identity gives <span class="math display">\[\tag{9}
+ \lambda_{N+1,d}=\lambda_{N,d}+\lambda_{N,d-1}
+ \quad(d\ge1),\qquad \lambda_{N,0}=[N+1].\]</span> Write the proposed explicit summand as <span class="math display">\[\mu_t(a)=q^t[a-t+1]\Pi_{t-1}(a).\]</span> For the induction, define a remainder <span class="math inline">\(T_t(a)=\sum_r g^{(t)}_r\Pi_r(a)\)</span>, where <span class="math display">\[g^{(t)}_{t-1}=[t-1],\qquad
+ g^{(t)}_r=(-1)^{t-r}q^r\lambda_{t-1,t-1-r}
+ \quad(0\le r\le t-2),\]</span> and <span class="math inline">\(g^{(t)}_r=0\)</span> otherwise. We claim that <span class="math display">\[\tag{10}
+ F_t(a)=\mu_t(a)+q^{a+1}T_t(a).\]</span></p>
+<p>The base case is <span class="math inline">\(F_1(a)=q[a]=\mu_1(a)\)</span>, with <span class="math inline">\(T_1=0\)</span>. To pass from <span class="math inline">\(t\)</span> to <span class="math inline">\(t+1\)</span>, the explicit term satisfies <span class="math display">\[\tag{11}
+\begin{split}
+ [a+1]\mu_t(a+1)-\mu_t(a)
+ ={}&amp;\mu_{t+1}(a)\\
+ &amp;+q^{a+1}\bigl([2t-1]\Pi_{t-1}(a)+\Pi_t(a)\bigr).
+\end{split}\]</span> For completeness, substitution reduces this identity to <span class="math display">\[[a-t+2][a+t]-[a-t+1]-q[a-t][a+t]
+ =q^{a-t+1}\bigl([2t-1]+[a+t]\bigr),\]</span> which follows from <span class="math inline">\([x]-[y]=q^y[x-y]\)</span>. Meanwhile, the remainder transforms according to <span class="math display">\[q[a+1]\Pi_r(a+1)-\Pi_r(a)=q\Pi_{r+1}(a)-\Pi_r(a).\]</span> Applying (6) to (10), we therefore obtain the desired formula at <span class="math inline">\(t+1\)</span> precisely when <span class="math display">\[\tag{12}
+ g^{(t+1)}_r=[2t-1]\delta_{r,t-1}+\delta_{r,t}
+       +qg^{(t)}_{r-1}-g^{(t)}_r,\]</span> where <span class="math inline">\(\delta\)</span> is the Kronecker delta. For <span class="math inline">\(0\le r\le t-2\)</span>, this is (9). At <span class="math inline">\(r=t-1\)</span>, it follows from <span class="math display">\[[2t-1]-[t-1]=q^{t-1}[t],\qquad
+ \lambda_{t,1}=[t]+\lambda_{t-1,1},\]</span> and at <span class="math inline">\(r=t\)</span>, it is <span class="math inline">\([t]=1+q[t-1]\)</span>. This proves (10).</p>
+<p>Finally, insert (7) into <span class="math inline">\(T_t(a)\)</span>. With <span class="math inline">\(N=t-1\)</span>, the coefficient multiplying <span class="math inline">\(q^j\genfrac{[}{]}{0pt}{}{a+j-1}{j}_{q}\)</span> is <span class="math display">\[\sum_{r=j}^{t-1}[r]!\,g^{(t)}_r
+ =[N]![N]+\sum_{d=1}^{N-j}(-1)^{d+1}q^{N-d}[N-d]!\lambda_{N,d}
+ =\Theta_{t,j},\]</span> where <span class="math inline">\(d=N-r\)</span>. Thus (10) is exactly (5). ◻</p>
+</div>
+<h1 data-number="3" id="positivity-of-the-universal-coefficients"><span class="header-section-number">3</span> Positivity of the universal coefficients</h1>
+<p>We now prove that the alternating sum (4) is nonnegative. The useful comparison is stronger than a pairing of consecutive terms: its leading term dominates the sum of all the other terms with their signs removed. To carry out this comparison, fix <span class="math inline">\(N\ge1\)</span> and package the summands as <span class="math display">\[\tag{13}
+ E_0=[N]![N],\qquad
+ E_d=q^{N-d}[N-d]!\lambda_{N,d}\quad(1\le d\le N),\]</span> where <span class="math inline">\(\lambda_{N,d}\)</span> is the positive polynomial in (8).</p>
+<p><strong>Lemma 3.1.</strong> [Coefficientwise domination] For <span class="math inline">\(N\ge1\)</span> and <span class="math inline">\(0\le D\le N\)</span>, <span class="math display">\[E_0-\sum_{d=1}^{D}E_d\in\mathbb N[q].\]</span></p>
+<div class="proof">
+<p><em>Proof.</em> We remove the common factorial before comparing coefficients. Define <span class="math display">\[\tag{14}
+ \Lambda_0=[N],\qquad
+ \Lambda_D=[N-D+1]\Lambda_{D-1}-q^{N-D}\lambda_{N,D}.\]</span> Then induction gives <span class="math display">\[\tag{15}
+ [N-D]!\Lambda_D=E_0-\sum_{d=1}^{D}E_d.\]</span> The point of this normalization is that the low-degree coefficients of <span class="math inline">\(\Lambda_D\)</span> have a simple form. More precisely, we prove by induction that <span class="math display">\[\tag{16}
+ \Lambda_D=P_D+q^{N-D+1}Q_D,\qquad
+ P_D=\sum_{r=0}^{N-D-1}\binom{r+D}{D}q^r,\qquad Q_D\in\mathbb N[q].\]</span> Empty sums are zero. The base case is <span class="math inline">\(\Lambda_0=[N]=P_0\)</span>, with <span class="math inline">\(Q_0=0\)</span>.</p>
+<p>Suppose (16) holds for <span class="math inline">\(D-1\)</span>, and put <span class="math inline">\(L=N-D\)</span>. In the recurrence (14), the part involving <span class="math inline">\(Q_{D-1}\)</span> is already nonnegative. The part to be examined is <span class="math display">\[[L+1]P_{D-1}-q^L\lambda_{N,D}.\]</span> For <span class="math inline">\(0\le r&lt;L\)</span>, its coefficient of <span class="math inline">\(q^r\)</span> is <span class="math display">\[\sum_{v=0}^{r}\binom{v+D-1}{D-1}=\binom{r+D}{D},\]</span> as required by <span class="math inline">\(P_D\)</span>. At degree <span class="math inline">\(L+u\)</span>, for <span class="math inline">\(0\le u\le L\)</span>, the coefficient of the product is <span class="math display">\[\sum_{v=u}^{L}\binom{v+D-1}{D-1}
+ =\binom ND-\binom{u+D-1}{D},\]</span> whereas the coefficient of <span class="math inline">\(q^L\lambda_{N,D}\)</span> is <span class="math inline">\(\binom{N-u}{D}\)</span>. Their difference is therefore <span class="math display">\[\tag{17}
+ c_u=\binom ND-\binom{u+D-1}{D}-\binom{N-u}{D}.\]</span> There are no terms above degree <span class="math inline">\(2L\)</span> in this part of the recurrence.</p>
+<p>Here <span class="math inline">\(c_0=0\)</span>, and convexity gives <span class="math inline">\(c_u\ge0\)</span> for the remaining values of <span class="math inline">\(u\)</span>. Indeed, the sequence <span class="math inline">\(x\mapsto\binom{x}{D}\)</span> is discretely convex for <span class="math inline">\(x\ge D-1\)</span>: for <span class="math inline">\(D\ge2\)</span> its second forward difference is <span class="math inline">\(\binom{x}{D-2}\ge0\)</span>, and for <span class="math inline">\(D=1\)</span> it is linear. Hence <span class="math display">\[u\longmapsto\binom{u+D-1}{D}+\binom{N-u}{D}\]</span> is convex on the integer interval <span class="math inline">\(0\le u\le L\)</span> and attains a maximum at an endpoint. Its endpoint values are <span class="math display">\[\binom ND\qquad\text{and}\qquad
+ \binom{N-1}{D}+1\le\binom ND,\]</span> the inequality following from Pascal’s identity. This also covers <span class="math inline">\(L=0\)</span>, when both endpoints coincide.</p>
+<p>Since <span class="math inline">\(c_0=0\)</span>, the terms remaining after <span class="math inline">\(P_D\)</span> are divisible by <span class="math inline">\(q^{L+1}\)</span>. Explicitly, <span class="math display">\[Q_D=\sum_{u=1}^{L}c_uq^{u-1}+q[L+1]Q_{D-1}\in\mathbb N[q].\]</span> This proves (16), and (15) proves the lemma. ◻</p>
+</div>
+<p><strong>Corollary 3.2.</strong> For every <span class="math inline">\(t\ge1\)</span> and <span class="math inline">\(0\le j\le t-1\)</span>, <span class="math inline">\(\Theta_{t,j}(q)\in\mathbb N[q]\)</span>.</p>
+<div class="proof">
+<p><em>Proof.</em> The case <span class="math inline">\(t=1\)</span> is <span class="math inline">\(\Theta_{1,0}=0\)</span>. For <span class="math inline">\(t\ge2\)</span>, put <span class="math inline">\(N=t-1\)</span> and <span class="math inline">\(D=N-j\)</span>. Rewriting (4) gives <span class="math display">\[\Theta_{t,j}
+ =\left(E_0-\sum_{d=1}^{D}E_d\right)
+   +2\sum_{\substack{1\le d\le D\\d\text{ odd}}}E_d.\]</span> The first summand is nonnegative by Lemma 3.1, and the second is a sum of nonnegative polynomials. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of the positivity assertion in Theorem 1.1.</em> For <span class="math inline">\(k=0\)</span>, <span class="math inline">\(S_{0,m}=[m]!\)</span>. For <span class="math inline">\(k\ge1\)</span>, put <span class="math inline">\(a=m-k\)</span>. The hypothesis <span class="math inline">\(m\ge2k-1\)</span> gives <span class="math inline">\(a\ge k-1\)</span>, so Proposition 2.1 and Corollary 3.2 imply <span class="math inline">\(F_k(a)\in\mathbb N[q]\)</span>. Equation (3) gives <span class="math inline">\(S_{k,m}\in\mathbb N[q]\)</span>. ◻</p>
+</div>
+<h1 data-number="4" id="sharpness-of-the-range"><span class="header-section-number">4</span> Sharpness of the range</h1>
+<p>Below the threshold, the obstruction occurs in one of the first two possible nonzero coefficients. We use <span class="math inline">\([q^d]G\)</span> to denote the coefficient of <span class="math inline">\(q^d\)</span> in a polynomial or formal power series <span class="math inline">\(G\)</span>.</p>
+<p><strong>Lemma 4.1.</strong> Let <span class="math inline">\(t\ge3\)</span> and <span class="math inline">\(0\le a\le t-2\)</span>. Then <span class="math inline">\([q^d]F_t(a)=0\)</span> for <span class="math inline">\(0\le d\le a\)</span>, and <span class="math display">\[\begin{aligned}
+ [q^{a+1}]F_t(a)&amp;=(-1)^t,\\
+ [q^{a+2}]F_t(a)&amp;=\binom{a+1}{t-1}-(-1)^t(t-1).
+\end{aligned}\]</span></p>
+<div class="proof">
+<p><em>Proof.</em> Work in <span class="math inline">\(\mathbb Z[[q]]\)</span>. A product of two distinct factors from <span class="math inline">\(q^{a+1},q^{a+2},\ldots\)</span> has degree at least <span class="math inline">\(2a+3\)</span>, so <span class="math display">\[\Pi_r(a)=\frac{\prod_{s=1}^{r}(1-q^{a+s})}{(1-q)^r}
+ \equiv\frac{1-q^{a+1}[r]}{(1-q)^r}\pmod{q^{2a+3}}.\]</span> Substituting in (2) and applying the ordinary binomial theorem gives <span class="math display">\[\tag{18}
+ F_t(a)\equiv
+ \frac{q^t}{(1-q)^t}
+ -q^{a+1}\frac{q^t-(2q-1)^t}{(1-q)^{t+1}}
+ \pmod{q^{2a+3}}.\]</span> Both terms on the right have degree greater than <span class="math inline">\(a\)</span>. At the next two degrees, the contribution of the first term is respectively <span class="math inline">\(0\)</span> and <span class="math inline">\(\binom{a+1}{t-1}\)</span>, while <span class="math display">\[\frac{(2q-1)^t}{(1-q)^{t+1}}
+ =(-1)^t\bigl(1-(t-1)q+O(q^2)\bigr).\]</span> The remaining numerator term <span class="math inline">\(q^t\)</span> contributes only in degree at least <span class="math inline">\(a+t+1\)</span>. This gives the asserted coefficients. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of the sharpness assertion in Theorem 1.1.</em> Suppose <span class="math inline">\(k\ge3\)</span> and <span class="math inline">\(k\le m\le2k-2\)</span>, and put <span class="math inline">\(a=m-k\)</span>. If <span class="math inline">\(k\)</span> is odd, Lemma 4.1 and (3) give <span class="math display">\[[q^{a+1}]S_{k,m}=-1.\]</span> If <span class="math inline">\(k\ge4\)</span> is even, the coefficient of <span class="math inline">\(q\)</span> in <span class="math inline">\([a]!\)</span> is <span class="math inline">\(\max(a-1,0)\)</span>. Since <span class="math inline">\(\binom{a+1}{k-1}\in\{0,1\}\)</span>, the same lemma gives <span class="math display">\[[q^{a+2}]S_{k,m}
+ =\binom{a+1}{k-1}-(k-1)+\max(a-1,0)&lt;0.\]</span> Thus there is a negative coefficient in either case. ◻</p>
+</div>
+<h1 data-number="5" id="matrices-with-prescribed-zero-entries"><span class="header-section-number">5</span> Matrices with prescribed zero entries</h1>
+<p>We conclude by explaining the counting problem behind the conjecture. For a board <span class="math inline">\(B\subseteq\{1,\ldots,m\}^2\)</span>, let <span class="math inline">\(\mathfrak m_r(B,q)\)</span> be the number of <span class="math inline">\(m\times m\)</span> matrices over <span class="math inline">\(\mathbb F_q\)</span> of rank <span class="math inline">\(r\)</span> whose support is contained in <span class="math inline">\(B\)</span>, and write <span class="math display">\[M_r(B,q)=\frac{\mathfrak m_r(B,q)}{(q-1)^r}\]</span> for the reduced count. A bar denotes the complement in the square. Suppose <span class="math inline">\(B\)</span> consists of <span class="math inline">\(k\)</span> cells in distinct rows and columns. Choosing a rank-<span class="math inline">\(r\)</span> matrix supported on <span class="math inline">\(B\)</span> amounts to choosing <span class="math inline">\(r\)</span> cells and assigning a nonzero entry to each, so <span class="math inline">\(M_r(B,q)=\binom kr\)</span>. The complement identity of Lewis and Morales [1, Corollary 2.2] then gives <span class="math display">\[\tag{19}
+ M_m(\overline B,q)=q^{\binom m2-k}S_{k,m}(q).\]</span> For <span class="math inline">\(m\ge3\)</span>, the power of <span class="math inline">\(q\)</span> is nonnegative because <span class="math inline">\(k\le m\)</span>. Thus Theorem 1.1 proves coefficientwise positivity of this reduced count when <span class="math inline">\(m\ge2k-1\)</span>. The cases <span class="math inline">\(m\le2\)</span> in this range follow directly; in particular, the count for <span class="math inline">\(m=k=1\)</span> is zero.</p>
+<p>For a permutation <span class="math inline">\(w=w_1\cdots w_m\in\mathfrak S_m\)</span>, the diagram convention in [1] is the coinversion diagram <span class="math display">\[I_w=\{(i,w_j):i&lt;j,\ w_i&lt;w_j\}.\]</span> The permutation <span class="math display">\[v_n=(2n-1)(2n)(2n-3)(2n-2)\cdots3\,4\,1\,2\]</span> has <span class="math inline">\(n\)</span> diagram cells in distinct rows and columns. Hence <span class="math display">\[\tag{20}
+ M_{2n}(\overline{I_{v_n}},q)=q^{2n(n-1)}S_{n,2n}(q),\]</span> which is the family in Conjecture 6.8 of [1].</p>
+<p>The same argument applies to <span class="math inline">\(w=w_0s_{i_1}\cdots s_{i_k}\in\mathfrak S_m\)</span>, where <span class="math inline">\(w_0=m\cdots2\,1\)</span>, <span class="math inline">\(s_i\)</span> swaps adjacent positions, and the distinct indices <span class="math inline">\(i_r\)</span> are pairwise nonadjacent. Such a permutation is a sequence of decreasingly ordered blocks, each of size one or two, with every size-two block increasing. It therefore avoids <span class="math inline">\(123\)</span>, and its coinversion diagram consists of <span class="math inline">\(k\)</span> cells in distinct rows and columns. Since <span class="math inline">\(m\ge2k\)</span>, (19) yields <span class="math inline">\(M_m(\overline{I_w},q)\in\mathbb N[q]\)</span>. This establishes this family of cases of the broader <span class="math inline">\(123\)</span>-avoiding positivity conjecture [1, Conjecture 6.9].</p>
+<p>At <span class="math inline">\(q=1\)</span>, the normalized sum <span class="math inline">\(F_t(a)\)</span> counts injections <span class="math inline">\(\{1,\ldots,t\}\to\{1,\ldots,t+a\}\)</span> having no fixed points, by inclusion–exclusion. The expansion (5) provides a positive <span class="math inline">\(q\)</span>-analogue in the range <span class="math inline">\(a\ge t-1\)</span>. A statistic on these injections, or a direct interpretation of the universal coefficients <span class="math inline">\(\Theta_{t,j}\)</span>, would explain combinatorially the positivity proved here by coefficient comparison.</p>
+<h1 class="unnumbered" id="references">References</h1>
+<p><strong>[1]</strong> J. B. Lewis and A. H. Morales, <em>Rook theory of the finite general linear group</em>, Experiment. Math. <strong>29</strong> (2020), no. 3, 328–346; <a href="https://arxiv.org/abs/1707.08192">arXiv:1707.08192</a>.</p>
+<p><strong>[2]</strong> J. B. Lewis, <span><em>Open Problems in Algebraic Combinatorics</em></span>, blog maintained by S. Hopkins, <a href="https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/">realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/</a> (2019).</p>
+</div>
+ </article>
+ <aside class="panel" id="panel" aria-label="Explanation" aria-live="polite"><div class="panel-in" id="panelIn"></div></aside>
+</div>
+<!-- library frame -->
+<nav class="paper-pager" aria-label="Next and previous papers"><a href="/read/opac-009.html"><span>← Previous paper</span>OPAC-009</a><a href="/read/opac-017.html"><span>Next paper →</span>OPAC-017</a></nav>
+<!-- /library frame -->
+<footer class="foot"><a href="../problems/opac-012.html#research">Back to OPAC-012</a> · <a target="_blank" rel="noopener" href="https://hexagonmath.org/2609.00140v1">Original paper ↗</a></footer>
+<!-- library frame -->
+</main>
+</div>
+<!-- /library frame -->
+<script id="paper-data" type="application/json">{"id":"opac-012","study":true,"source":"","redirect":{},"roadmap":[["front","Front page","Title and authors"]],"glossary":[],"x":{},"figures":{},"keys":["factor","bars","perm"],"heading":"When subtraction leaves a count","lead":"Expand a q-factorial into a row of counts. An alternating sum removes some of them. The challenge is to keep every position at least zero.","outcome":"Every coefficient is a nonnegative integer for every n. David Anderson’s project proves the Lewis–Morales conjecture for this sum and gives a sharp bound for a larger family. The polynomial proof is available in Lean 4.","terms":[["factorial","Replace an integer j by the sum of powers from 1 up to q to the power j minus one. Multiply these sums up to the desired size."],["Gaussian","The Gaussian binomial is a polynomial version of choosing a subset. Its coefficients count shapes inside a rectangle."],["domination","Compare terms of the same degree. A surplus in one degree cannot pay for a deficit in another."]],"guide":{"§1":{"kind":"Section","head":"The question and the normalisation","say":"A sum with alternating signs is claimed to have only non-negative coefficients. The section states the exact range where this holds, and rescales the sum so that the claim becomes one about a polynomial $F_t(a)$.","why":"The rescaling removes the factor $[m-k]!$, which is harmless because it has positive coefficients.","viz":"factor"},"~For a nonnegative integer $r$":{"kind":"Definition","head":"q-integers and q-factorials","say":"$[r]_q$ is the generating function of $0,1,\\dots,r-1$, and $[r]!_q=\\sum_{w\\in S_r}q^{\\mathrm{inv}(w)}$ by MacMahon. The notation $\\mathbb N[q]$ expresses coefficientwise non-negativity, which is much stronger than positivity of values at real $q>0$."},"~Lewis and Morales conjectured":{"kind":"Conjecture","head":"Where the sum comes from","say":"The number of invertible matrices over $\\mathbb F_q$ with zeros in $n$ prescribed non-attacking cells is a $q$-rook number. Inclusion–exclusion produces the alternating sum. A count is non-negative at each prime power $q$, but a polynomial such as $q^2-3q+3$ shows that this does not control coefficients."},"Theorem 1.1":{"kind":"Theorem","head":"A sharp range","say":"$S_{k,m}$ is an iterated finite difference: with the backward difference $\\nabla f(m)=f(m)-f(m-1)$ one has $S_{k,m}=\\nabla^k[m]!$. The theorem says that the $k$-th difference of the sequence of $q$-factorials is coefficientwise non-negative exactly from $m=2k-1$ on, if $k\\ge3$.","why":"The conjecture is the case $m=2k$, one step inside the range.","viz":"bars"},"~The normalization that makes the proof work":{"kind":"Definition","head":"Factor out the common factorial","say":"Since $[m-i]!=[m-k]!\\,\\Pi_{k-i}(m-k)$, all terms share $[m-k]!$. The variable $a=m-k$ now measures the distance from the diagonal, and $t=k$ counts the differences. The range becomes $a\\ge t-1$."},"~The proof now has two steps":{"kind":"Text","head":"Plan of the proof","say":"First a change of basis: expand $F_t(a)$ in Gaussian binomials, so that $a$ enters only through manifestly positive polynomials. Then an estimate: the coefficients $\\Theta_{t,j}$ in that basis are non-negative because one term dominates."},"§2":{"kind":"Section","head":"Expansion in a good basis","say":"The aim is a formula in which all dependence on $a$ sits in positive building blocks."},"~use the product formula":{"kind":"Definition","head":"Gaussian binomial coefficients","say":"$\\binom{a+j-1}{j}_q$ is the generating function of partitions inside a $j\\times(a-1)$ box, so it has non-negative coefficients. The formula is also used as an identity in $a$, including negative $q$-integers, and this is why identities are read in $\\mathbb Z[q,q^{-1}]$."},"~The universal coefficients in our expansion":{"kind":"Definition","head":"Coefficients that do not know a","say":"$\\Theta_{t,j}$ depends on $t$ and $j$ only. Its leading term is $[N]!\\,[N]$ with $N=t-1$; the remaining terms alternate in sign, so non-negativity is a real claim at this point."},"Proposition 2.1":{"kind":"Proposition","head":"The universal expansion","say":"The first summand contains the factor $[a-t+1]$. It vanishes at $a=t-1$ and is negative for smaller $a$, which already predicts the threshold in the theorem. In the second summand every $\\binom{a+j-1}{j}_q$ is positive. So the theorem follows once each $\\Theta_{t,j}\\in\\mathbb N[q]$."},"pf Proposition 2.1":{"kind":"Proof","head":"Two recursions","say":"Relation (6) is Pascal’s rule for finite differences, and (7) expands a rising $q$-product by iterating $[a+r]=[r]+q^r[a]$."},"~We first isolate the explicit summand":{"kind":"Proof","head":"Two identities","say":"The induction runs over $t$. Identity (6) lowers the problem from $t+1$ to $t$ at the cost of evaluating at $a$ and $a+1$. Identity (7) is what changes the basis at the end."},"~To keep the induction readable":{"kind":"Proof","head":"The correction polynomials","say":"$\\lambda_{N,d}$ is a weighted sum of binomial coefficients that itself satisfies Pascal’s rule (9). The induction claim (10) says $F_t(a)=\\mu_t(a)+q^{a+1}T_t(a)$ with explicit coefficients $g_r^{(t)}$ of $T_t$."},"~The base case is":{"kind":"Proof","head":"The inductive step","say":"Substituting (10) into (6) and comparing coefficients of $\\Pi_r(a)$ reduces everything to the scalar recursion (12). For $r\\le t-2$ it is Pascal’s rule; the two top indices are checked by hand."},"~Finally, insert (7) into":{"kind":"Proof","head":"Change of basis","say":"Collecting the coefficient of $q^j\\binom{a+j-1}{j}_q$ over all $r\\ge j$ and putting $d=N-r$ gives precisely the definition of $\\Theta_{t,j}$."},"§3":{"kind":"Section","head":"Positivity of the coefficients","say":"An alternating sum is non-negative if its first term dominates the sum of all others. That is a stronger statement than needed, but it is easier to prove by induction."},"Lemma 3.1":{"kind":"Lemma","head":"The first term dominates","say":"The inequality is between polynomials, coefficient by coefficient, and holds for every truncation $D$. In particular the case $D=N$ says that $E_0\\ge E_1+\\dots+E_N$."},"~We remove the common factorial before comparing":{"kind":"Proof","head":"Divide out and iterate","say":"$E_0-\\sum_{d\\le D}E_d$ is divisible by $[N-D]!$. The quotients $\\Lambda_D$ satisfy the recursion (14). Its low-degree part $P_D$ is computed exactly, and only the high-degree part $Q_D$ needs an estimate."},"~holds for $D-1$":{"kind":"Proof","head":"Compare coefficients","say":"Below degree $L=N-D$ the hockey-stick identity gives $\\binom{r+D}{D}$. From degree $L$ on, the coefficient is $c_u=\\binom ND-\\binom{u+D-1}{D}-\\binom{N-u}{D}$."},"~Here $c_0=0$":{"kind":"Proof","head":"Convexity closes the gap","say":"$x\\mapsto\\binom xD$ is discretely convex, and so is the sum of two such terms with reflected arguments. A convex function on an interval is at most the larger of its end values, both at most $\\binom ND$. So $c_u\\ge0$.","why":"This is the only inequality in the whole proof."},"~the terms remaining after $P_D$":{"kind":"Proof","head":"The remainder","say":"All coefficients of $Q_D$ are sums and products of non-negative numbers, which completes the induction."},"Corollary 3.2":{"kind":"Corollary","head":"The coefficients are non-negative","say":"This is what the expansion in Section 2 was waiting for. All $\\Theta_{t,j}$ lie in $\\mathbb N[q]$, with no condition on $t$ or $j$."},"~The case $t=1$ is":{"kind":"Proof","head":"Remove the signs","say":"In $\\Theta_{t,j}$ the odd terms enter with a plus sign, the even ones with a minus sign. Replace every plus by minus and add twice the odd terms back: the first part is non-negative by Lemma 3.1, the second trivially."},"~For $k=0$":{"kind":"Proof","head":"Assemble the theorem","say":"With $a=m-k\\ge k-1$ the factor $[a-k+1]$ is non-negative and every other factor in Proposition 2.1 is in $\\mathbb N[q]$. Multiplication by $[m-k]!$ keeps this."},"§4":{"kind":"Section","head":"The range cannot be enlarged","say":"For $a\\le t-2$ the two lowest non-zero coefficients can be found exactly, and one of them is negative."},"Lemma 4.1":{"kind":"Lemma","head":"The first two coefficients","say":"The lowest term is $(-1)^tq^{a+1}$. For odd $t$ it is negative at once. For even $t$ the next coefficient is $\\binom{a+1}{t-1}-(t-1)$, and since $a+1\\le t-1$ the binomial coefficient is 0 or 1."},"~A product of two distinct factors from":{"kind":"Proof","head":"Work modulo a high power","say":"Expanding $\\prod(1-q^{a+s})$ to first order is exact modulo $q^{2a+3}$. The binomial theorem then sums the series in closed form, and one reads off two coefficients."},"~put $a=m-k$. If $k$ is odd":{"kind":"Proof","head":"A negative coefficient in both parities","say":"Multiplication by $[a]!=1+\\max(a-1,0)\\,q+\\cdots$ changes the coefficient of $q^{a+2}$ by at most $a-1\\le k-3$. That is too small to repair $-(k-1)$ plus at most 1."},"§5":{"kind":"Section","head":"The matrix count behind the sum","say":"Rook theory over finite fields: $M_r(B,q)$ is the $q$-analogue of the number of placements of $r$ non-attacking rooks on the board $B$, in the sense of Haglund and of Lewis, Liu, Morales, Panova, Sam and Zhang."},"~We conclude by explaining the counting problem":{"kind":"Text","head":"From matrices to the sum","say":"If the $k$ cells of $B$ lie in distinct rows and columns, every choice of $r$ cells gives rank $r$, so $M_r(B,q)=\\binom kr$. The complement formula expresses the count for zeros on $B$ through these numbers and yields $q^{\\binom m2-k}S_{k,m}(q)$."},"~For a permutation $w=w_1":{"kind":"Text","head":"The boards of the conjecture","say":"The permutation $v_n$ has $n$ isolated coinversions. This recovers the exact family in the conjecture of Lewis and Morales.","viz":"perm"},"~The same argument applies to":{"kind":"Text","head":"More permutations","say":"For products of pairwise commuting simple reflections times $w_0$ the diagram has $k$ non-attacking cells and $m\\ge2k$. So this part of the more general 123-avoiding conjecture follows as well."},"~At $q=1$, the normalized sum":{"kind":"Text","head":"An open combinatorial question","say":"At $q=1$ inclusion–exclusion counts injections with no fixed point, a generalisation of derangements. A statistic on these injections with generating function $F_t(a)$ is not known.","why":"A bijective proof would explain the positivity rather than verify it."}}}</script>
+</body></html>
