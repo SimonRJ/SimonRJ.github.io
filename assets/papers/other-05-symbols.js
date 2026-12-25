@@ -3,7 +3,7 @@
    only a piece of a longer name such as B_r. */
 (()=>{
 'use strict';
-const math='[data-tex]',strip=s=>s.replace(/\s+/g,''),simple=/^(?:[a-zA-Z]|\\[a-zA-Z]+)$/;
+const math='[data-tex]',strip=s=>s.replace(/\\q?quad(?![a-zA-Z])|\\[,;:! ]/g,';').replace(/\s+/g,''),simple=/^(?:[a-zA-Z]|\\[a-zA-Z]+)$/;
 const valid=(rows,at)=>{const best=new Map();for(const r of rows){const a=r[2]||0,o=best.get(r[0]);if(a<=at&&(!o||a>=(o[2]||0)))best.set(r[0],r)}return[...best.values()].filter(r=>r[1]!=='-')};
 const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const pick=(rows,tex,at)=>{

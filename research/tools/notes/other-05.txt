@@ -718,6 +718,7 @@ The test | The program uses equation (2). For $W$ it takes the smaller of two bo
 = 1gsvlhn15 | For the bound on \mu use c\mu\le K+(1-\nu)/c\le m+2.8-1+1/6<m+1.967 .
 The bound for μ | From $c\mu\le K+\frac{1-\nu}c$ with $X\ge1$ and $\nu\ge\frac89$ one gets $c\mu<m+1.967$. | $\frac{1/9}{2/3}=\frac16$, and $2.8-1+\frac16\approx1.9667$. | mark@18
 + Example $m=12$: $\mu\le\frac{13.967}{0.6667}\approx20.95$.
++ $K$ is at most $m+2.8-X$, because label $m+1$ has a mean rank of at most $m+2.8$.
 = k0dxrc12 | When k>0 , replace \mu in R_k by its lower bound 2(L-X_0) .
 With points in between | If there are $k$ points between $x$ and $u$, the gain $R_k$ needs a lower bound for $\mu$. Take $2(L-X_0)$. | This is the bound $H\le\mu/2$ from before. | flat@33:6:1
 = 1eldxp52d | After adding X to the upper bound on H , replacing X by X_0 only incre
@@ -1179,3 +1180,1747 @@ The second checker | The C++ program calculates all sums again with whole number
 @s s | the number of points before the block | @450
 @s B_0 | - | @391
 @s r | - | @459
+= uiow671w | The following improvement to the estimate for mean ranks has no width 
+What Section 3 proves | It improves the bound for how far a label can be from its mean rank. The result holds for each width. | Before it was 1.79301. Now it becomes 1.68775. | twocut
++ A smaller distance means that the mean ranks are known better. All later tests become stronger.
+= ckirg629 | We use the pair and ideal estimates in Sections A.6–A.8 and the four-l
+What it takes from the appendices | Three things: estimates for a pair of points, a count for closed sets, and a bound for four neighbours in the row of labels. | The first two come from Appendix A, the third from Appendix B. | cuts2@0
++ This section only combines them in a new way: it looks at two closed sets at the same time.
+@s D_* | the largest distance between a label and its mean rank | @472
+= 18w78nu1q | If \delta(P)\le 1/3 , then, in increasing order of mean rank, D_*=\max
+The claim | If no question is better than $\frac13$, then each label is at most $1.6878$ away from its mean rank. | Example: label 10 has a mean rank between $8.31$ and $11.69$. | twocut
+> $10-1.6878=8.3122$ | the smallest possible mean rank
+> $10+1.6878=11.6878$ | the largest possible mean rank
+= 1qrr5znj | D_*=\max_i¦h_i-i¦\le 1.68775440.
+The claim as a formula | $D_*$ is the largest of all distances $|h_i-i|$. | In our example with five points it is only $0.36$. | means@0,0,1,1,7:0
++ The number has eight decimals because the computer adds up rounded numbers with eight decimals.
+@s w_i | the mean waiting time: from the last predecessor of i to i | @475
+= k5loq71r | Theorem A.5.1 and Proposition A.7.1 give D_*\le 1.79301 and w_i\le(1.7
+What is already known | From Appendix A: $D_*\le1.79301$. From this follows that each mean waiting time is below 26. | $\frac{1.79301+0.56}{0.0938}\approx25.09$. | gap3@25:3
++ So all waiting times lie in the interval from 1 to 26. This interval will be cut into small pieces.
+@s d | the distance of two mean ranks | @476
+@s u | the waiting time of one point | @476
+@s v | the waiting time of another point | @476
+= 1blma0328 | For u,v the waiting times of any two points, write d for the absolute 
+Three letters | $u$ and $v$ are the mean waiting times of two points. $d$ is the distance of their mean ranks. | Here $u$ and $v$ are numbers, not points. In Section 2 they were points. | heat@3:6
++ The aim is a good lower bound for $d$ if $u$ and $v$ are known.
+@s g_0(u,v) | the first lower bound for d | @477
+= d391f91j | We retain the bound g_0(u,v)=\max\{0.6666,\ 0.387+0.0735(u+v),\ 0.44+0
+The old bound stays | The three old bounds are still used: a fixed number, one with the sum of the waiting times, and one with the larger waiting time. | For $u=3$ and $v=6$ they are $0.6666$, $1.0485$ and $1.0028$. The largest counts. | heat@3:6
+> $0.387+0.0735\cdot9=1.0485$ | with the sum
+> $0.44+0.0938\cdot6=1.0028$ | with the larger one
+= 11lmshk24 | Here we refine the lower bound on d using additional choices of the pa
+More choices, better bound | The proof of the old bound had free parameters. Other choices give other true bounds. One takes the best of all. | This is like taking many photos and keeping the sharpest one. | fan@25
++ Each choice is right. So the largest of all these lower bounds is right, too.
+= 5fkqr513 | g_0(u,v)=\max\{0.6666,\ 0.387+0.0735(u+v),\ 0.44+0.0938\max(u,v)\}\le 
+The old bound as a formula | "max" means: take the largest of the three numbers. | It is never smaller than $0.6666$. | heat@1:1
++ Two points with short waiting times can have close mean ranks. But not closer than $0.6666$.
+@s \ell | a number that says how flat the distribution of the difference is | @481
+@s r | 1 + 1/ℓ: the largest growth factor from one distance to the next | @481
+@s q | one third: the bound for the less likely order | @481
+= 1gr32uf1g | For an incomparable pair use \ell\ge1 as there and put r=1+1/\ell , q=
+The number ℓ | Take two free points $x$ and $y$. $p$ is the chance that $y$ comes first. $\ell$ is $p$ divided by the chance that $y$ comes directly after $x$. | Example: $p=0.3$ and a chance of $0.1$ give $\ell=3$ and $r=\frac43$. | diff@0,0,1,1,7:3:4
++ A large $\ell$ means a flat distribution: the two points can be far apart.
+= 1rc953c39 | The arguments giving the following estimates use only that the inversi
+One third in place of 0.333334 | Appendix A uses a slightly larger number than $\frac13$. Here exactly $\frac13$ may be used. | The proofs need only that the less likely order has a chance of at most $q$. | best@0,0,1,1
++ The appendix covers also orders with a balance of up to 0.333334. This small reserve is not needed here.
+@s L_k | the lower bound number k for d | @483
+= 1hdmezk1i | In particular, d\ge L_0=2.5-q(\ell+2.5+2/\ell),\qquad d\ge L_k=k-q\ell
+A family of bounds | For each whole number $k$ there is a bound $L_k$ that depends on $\ell$. All are true at the same time. | For $\ell=2$: $L_3=3-\frac23\cdot1.5^3=0.75$. This is the best one there. | fan@20
+> $L_3(2)=3-\tfrac13\cdot2\cdot\Bigl(\tfrac32\Bigr)^3$ | put in k = 3 and ℓ = 2
+> $=3-2.25=0.75$ | calculate
+@s \theta | a number from 1/2 to 1 that we may choose | @484
+@s s | 1 − θ | @484
+@s c | a small number that belongs to θ | @484
+= 1ckchjn1d | For 1/2\le\theta<1 , let s=1-\theta and 0<c\le s(1-\tfrac23\sqrt{2s})\
+Free parameters θ and c | $\theta$ can be chosen between $\frac12$ and 1. Then $c$ must not be larger than a certain number. | For $\theta=0.68$ we have $s=0.32$ and $c\le0.32\cdot\bigl(1-\frac23\cdot0.8\bigr)\approx0.1493$. | ends@40:12
+> $\sqrt{2\cdot0.32}=\sqrt{0.64}=0.8$ | this is why 0.68 is a nice choice
+> $0.32\cdot(1-0.5333)=0.14933$ | the largest c
+@s h | a free offset: the distance at which we look | @485
+@s j | the whole part of h | @485
+@s b | the rest of h after the whole part | @485
+= 1bgcb6cy | Write h=j+b\ge1.95 with j integral and 0\le b<1 .
+The offset h | $h$ is a distance that can be chosen, too. $j$ is its whole part and $b$ the rest. | For $h=2.675$: $j=2$ and $b=0.675$. | diff@0,0,1,1,7:1:4
++ One compares the true distance of two points with this offset.
+@s G | a number that bounds the loss below the offset h | @486
+@s H | G with a small correction | @486
+= lwt37e16 | Set G=(\ell+b)r^j+\frac{r^{j-1}}{6\ell}((1-b)^3+rb^3), \qquad H=G-c(r^
+Two helper numbers | $G$ bounds how much of the distribution lies below $h$. $H$ is $G$ minus a small correction. | For $\ell=1$, $h=1.95$: $G\approx4.186$, and $H$ is the same, because here the correction is 0. | tail@8:10
++ The cubes come from a smoothing: a jump at a whole number is spread over a short interval.
+@s \kappa | the slope: how much the bound grows with the waiting time z | @487
+@s z | the sum or the maximum of the two waiting times | @487
+@s I | the constant part of the bound | @487
+@s \eta | the slope of the old bound: 0.0735 or 0.0938 | @487
+= 14h4my62u | The two insertion estimates give d\ge I+\kappa z for either row of the
+A straight-line bound | Each choice of $\theta$ and $h$ gives a line: $d\ge I+\kappa z$. | A line with a large slope is good for long waiting times. A line with a large constant is good for short ones. | gap3@4:6
++ The line is true for each pair of points. Only its usefulness depends on the choice.
+= gtb3873t | \begin{array}{c¦c¦c¦l} z & \eta & \kappa & I\\ \hline u+v & 0.0735 & c
+The table of the two lines | First row: $z$ is the sum of the waiting times. Second row: $z$ is the larger one. | For $\ell=1$, $\theta=0.68$, $h=1.95$ the first row gives the slope $\kappa\approx0.2196$ and $I\approx-0.1515$. | gap3@6:2
++ So $d\ge0.2196\,(u+v)-0.1515$ for a pair with $\ell=1$. For $u+v=6$ this is $1.166$.
+= 170y6oc34 | The coefficients of the inversion probability in the subtracted expres
+How the bound depends on p | In the proof the chance $p$ of the less likely order appears. Its factor is a certain difference. | If this factor is positive, a larger $p$ makes the bound worse. | diff@0,0,1,1,7:3:4
++ So one has to look at the sign of two numbers.
+= 1oz8fxs1h | Both are positive, since H\ge(\ell-c)r^j+c\ge\ell+5j/6 and s(2+(h-1)/\
+Both factors are positive | $H$ is at least $\ell+\frac{5j}6$. The part that is subtracted is at most $1+\frac j2$. | Since $\ell\ge1$, the difference is positive. | chord@22:38
+> $\ell+\frac{5j}6-1-\frac j2\ge\frac j3>0$ | because ℓ is at least 1
+= 1lw4xfol | This justifies using q=1/3 .
+So take the worst case | The bound is smallest for the largest $p$. The largest possible value is $\frac13$. | So $q=\frac13$ gives a bound that is always true. | rival@0,0,1,1
++ This is a common step: replace an unknown number by its worst possible value.
+= 1thlkt816 | d\ge L_0=2.5-q(\ell+2.5+2/\ell),\qquad d\ge L_k=k-q\ell r^k\quad(k\ge1
+The family written out | $L_0$ has its own form, because it was proved in another way. | At $\ell=1$: $L_0=2.5-\frac13\cdot5.5=\frac23$. | fan@10
++ For $\ell$ near 1 the bound $L_0$ is the best, or $L_2$ which also starts at $\frac23$.
+> $L_2(1)=2-\tfrac13\cdot2^2=\tfrac23$ | the same value at ℓ = 1
+= 1wv7pl413 | G=(\ell+b)r^j+\frac{r^{j-1}}{6\ell}((1-b)^3+rb^3), \qquad H=G-c(r^j-1-
+How to read G and H | $r^j$ is the growth over $j$ steps. The part with the cubes is small, because it is divided by $6\ell$. | For $\ell=1$, $j=1$, $b=0.95$: the small part is $\frac16\,(0.05^3+2\cdot0.95^3)\approx0.286$. | fan@10
++ And $(\ell+b)\,r^j=1.95\cdot2=3.9$. Together $4.186$.
+= smfpky2o | \begin{array}{c¦c¦c¦l} z & \eta & \kappa & I\\ \hline u+v & 0.0735 & c
+How to read the two rows | The columns are: the argument $z$, the old slope $\eta$, the new slope $\kappa$ and the constant $I$. | The new slope is larger than the old one, but the new constant is smaller. | heat@8:8
++ Later the program mixes a new line with the bound $L_k$. The mixture has again the slope $\eta$ but a better constant.
+= 1j2x08br | In either case I is concave in \ell .
+The constant bends downwards | As a function of $\ell$ the constant $I$ is concave. | Then its smallest value on an interval is at one of the two ends. | chord@22:38
++ So a test at two points replaces a test at infinitely many.
+= cvv6ti22 | To cover large j explicitly, the coefficient of 1/\ell in H is at leas
+The term with 1/ℓ | Write $H$ as a sum of powers of $\frac1\ell$. The coefficient of $\frac1\ell$ is large enough to pay for a negative term. | $\binom j2+jb\ge h-1$, and $s$ and $c$ are small. | signs@3,-1,2
+> $h=2.5:\ \binom22+2\cdot0.5=2\ \ge\ 1.5$ | an example with j = 2, b = 0.5
+= 1ghzs4p2z | For 2\le k\le j the coefficient of \ell^{-k} in H , divided by \binom 
+The other terms | Also the coefficients of $\frac1{\ell^2},\frac1{\ell^3},\ldots$ are not negative. | One uses $(1-b)^3\ge1-3b$. For $b=0.5$: $0.125\ge-0.5$. | signs@2,1,3
++ A sum of terms $\frac{a_k}{\ell^k}$ with $a_k\ge0$ bends upwards. With a minus sign in front it bends downwards.
+= 17vw66318 | The remaining higher coefficients are nonnegative.
+The last coefficients | The remaining ones are not negative for a simple reason: they are sums of positive numbers. | So no case is left. | signs@4,2,2
++ After this, all coefficients have the right sign.
+= 1t7qf9p3i | This proves the first concavity assertion, and the one for G in the se
+Both constants are concave | In the first row this follows from the signs. In the second row $G$ has only positive coefficients, and it is subtracted. | "Minus a curve that bends upwards" is a curve that bends downwards. | chord@20:45
++ So for both rows one may test only the ends of an interval.
+= 17kgkwel | Each L_k is concave as well.
+The family is concave, too | Each curve $L_k$ bends downwards. | One can see it in the picture: all curves are hills. | fan@30
++ Reason: $\ell\,\bigl(1+\frac1\ell\bigr)^k$ is a sum of $\ell$, a constant and positive multiples of $\frac1\ell,\frac1{\ell^2},\ldots$.
+= 8776oen | \frac{j-k}{k+1}+b-c+\frac{k}{6j}(1-b)^3\ge0,
+The inequality for the coefficients | $\frac{j-k}{k+1}$ is not negative for $k\le j$. The terms with $b$ and $c$ are small. | For $j=k=2$, $b=0$, $c=\frac16$: $0+0-\frac16+\frac16=0$. This is the tightest case. | signs@1,0,1
++ So the inequality is just true there. For larger $b$ there is room.
+= 83wgaf2a | Truncate the argument z at 25 , which preserves the lower bounds becau
+Large waiting times | If $z$ is larger than 25, the program uses 25. | A bound that grows with $z$ becomes only smaller if one puts in a smaller $z$. So it stays true. | gap3@25:25
++ In this way the table has an end.
+@s \rho | the share of the new line in the mixture | @505
+= 1e1lto72k | On each subinterval [a,b'] of [1,40] in the file gates.dat, take its s
+Many short intervals | The range of $\ell$ from 1 to 40 is cut into intervals. For each interval a file gives good choices of $k$, $\theta$ and $h$. | The choices need no proof. Any choice gives a true bound. | chord@22:26
++ Somebody searched for good choices before. The proof only uses them.
+= kexc2226 | The file gives 1000a,1000b',k followed for each row by its list size a
+The format of the file | All numbers are written as whole numbers. For example $1000a$ stands for the left end $a$. | So 1560 means 1.56, and 6800 means $\theta=0.68$. | round@3
++ Whole numbers can be stored exactly. Decimal fractions often cannot.
+@s N | a whole number just above √(2s) · 10⁹ | @507
+= 43b7ww24 | Take N=1+\left\lfloor\sqrt{\left\lfloor 2s\,10^{18}\right\rfloor}\righ
+A safe square root | The number $c$ contains a square root. The program uses a whole number $N$ that is a little too large. Then $c$ is a little too small. | A smaller $c$ is always allowed. So the rounding is safe. | round@6
++ For $s=0.32$: $\sqrt{0.64}=0.8$, so $N=800000001$.
+= 3ch8xgx | The checker verifies 0<\rho=\eta/\kappa\le1 .
+A condition for mixing | $\rho$ is the quotient of the old and the new slope. It must lie between 0 and 1. | In the example: $\frac{0.0735}{0.2196}\approx0.335$. | twomean@10:20:33
++ Then $\rho$ parts of the new line and $1-\rho$ parts of $L_k$ give a line with exactly the old slope.
+@s A | the constant for the mixture with the old slope | @509
+@s B | the constant of the steep line | @509
+@s C | the bound without a waiting time | @509
+= xtwfzm2c | For a choice let A=\min\{\rho I+(1-\rho)L_k\},\qquad B=\min I,\qquad C
+Three constants for each choice | $A$ belongs to the mixture, $B$ to the steep line, $C$ to the bound without $z$. Each is the smaller value at the two ends. | On the interval from 1 to 1.56 the mixture gives $A\approx0.38745$. | chord@22:38
++ We computed it at both ends: $0.39282$ at $\ell=1$ and $0.38745$ at $\ell=1.56$. The old constant was $0.387$.
+= 1aqiczk14 | Thus d-\eta z\ge A , d\ge B+\kappa z , and d\ge C by concavity.
+Three true bounds | The distance $d$ is at least $A+\eta z$, at least $B+\kappa z$, and at least $C$. | The word "concavity" in the text means: the ends decide. | gap3@3:4
++ The three bounds hold for all $\ell$ in the interval.
+= 1mlgk072p | At threshold x=t/20\le z , 0\le t\le500 , take the best bounds over ch
+A table in small steps | For $z$ the program uses the steps $0,\frac1{20},\frac2{20},\ldots,25$. At each step it stores the best bound. | These are 501 numbers for each row. | cover@10
++ If $z$ lies between two steps, one uses the step below. This is safe, because the bounds grow with $z$.
+> $25\cdot20+1=501$ | from t = 0 to t = 500
+= 1wdppik2q | Take the minimum over subintervals, also including the tail \ell\ge40 
+All intervals, and the rest | The true $\ell$ is not known. So one takes the smallest value of all intervals. For $\ell\ge40$ there is a simple bound: $d\ge4.434$. | $0.49+0.0986\cdot40=4.434$. | fan@60
++ Such a large distance is much better than needed. So the end of the range makes no trouble.
+= 5921o117 | In check_g.py these two tables are called mix and flat.
+Two tables with names | One table is for the mixture ("mix"), one for the bound itself ("flat"). | The names appear in the program. There are two rows for each, so four tables in all. | round@4
++ "mix" gives a bound for $d-\eta z$, "flat" gives one for $d$.
+= aqerzw11 | They are nondecreasing, as checked directly.
+The tables never go down | From step to step the numbers stay equal or get larger. The program checks this. | It is needed when a waiting time is replaced by a smaller one. | heat@5:5
++ If $z$ is replaced by a smaller number, the bound can only get smaller.
+= ki3l2v3c | All lower bounds on the coefficients A,B,C,\kappa and subsequent lower
+Rounding down | All lower bounds are rounded down to six decimals. | A lower bound that is rounded down is still a lower bound. | round@6
++ The slope $\eta$ is exact with these decimals: $0.0735=\frac{73500}{1000000}$.
+= cd7zyo1p | The file slopes.dat contains the two mix rows followed by the two flat
+The order in the file | First come the two rows of the first table, then the two rows of the second one. | One needs this to read the file. | rows4@1
++ Such small facts matter if somebody wants to write a second program for the same check.
+= 12p7co320 | N=1+\left\lfloor\sqrt{\left\lfloor 2s\,10^{18}\right\rfloor}\right\rfl
+The safe root as a formula | The brackets $\lfloor\ \rfloor$ mean: round down to a whole number. Then 1 is added. | So $N$ is for sure larger than the true root. | round@5
++ $10^{18}$ is under the root. So $N$ has the factor $10^9$, and the formula divides by $10^9$ again.
+= eespj2z | A=\min\{\rho I+(1-\rho)L_k\},\qquad B=\min I,\qquad C=\min L_k
+The three minima as a formula | Each minimum is taken over the two ends of the interval. | $\rho I+(1-\rho)L_k$ is a mixture of two bounds. | twomean@15:25:33
++ With $\rho=0.335$: a third of the new line and two thirds of $L_k$.
+= 1bwqadp14 | d-\eta z\ge\max\{A,B+(\kappa-\eta)x\},\qquad d\ge\max\{C,B+\kappa x\}.
+The two tables as formulas | Both use that $z\ge x$. In the first one the slope $\kappa-\eta$ is left over. | If $\kappa=0.22$ and $\eta=0.0735$, the difference is $0.1465$. | gap3@5:8
++ So the steep line helps more and more when the waiting times grow.
+= zhaa6h2r | For each row set t=\lfloor20z\rfloor and use both the corresponding mi
+How the bound is read | Compute $z$, take the step below it, and read the table. This gives two bounds for each row. | With two rows there are four bounds. | heat@7:3
++ Example: $z=6.38$ gives $t=\lfloor127.6\rfloor=127$, so the step $6.35$.
+= cfurbh2c | Cap the maximum of these four bounds at \max(u,v) to include comparabl
+Comparable points | If one of the points must come before the other, the distance is at least the larger waiting time. So the bound is cut off there. | The old bound $g_0$ is always allowed. So one takes the larger one again. | gap3@1:1
++ With this step one need not know if the two points are free or not.
+@s g(u,v) | the new lower bound for d | @523
+= dy9c6b1j | The resulting lower bound g(u,v) is nondecreasing in both variables.
+The new function g | $g(u,v)$ is the final bound for the distance. It never falls if $u$ or $v$ grows. | So one may replace the waiting times by smaller numbers. | heat@4:9
++ The picture shows the old bound $g_0$. The new one is a little larger in many cells.
+= g6spiod | Taking two cuts.
+The second idea | Now two closed sets are used at the same time. | One set may be bad for the bound. Both together cannot be bad. | twocut
++ "Cut" means: cut the row of labels after a certain label.
+@s m | the label with the largest distance from its mean rank | @526
+= 1alfgisx | Dualize if necessary to take m with m-h_m=D_* .
+Choose the worst label | $m$ is the label with the largest distance. If its mean rank is larger than $m$, turn the whole order upside down. | Then the label is larger than the mean rank: $m-h_m=D_*$. | flip@0,0,1,1:0
++ Turning over reverses all lists. No chance of a question gets better or worse.
+= 318ltn28 | Prepend a chain of length 50 below the whole poset and shift all origi
+Fifty points below | Put a chain of 50 new points before all others. All labels grow by 50. | Then there are always enough labels before $m$. | under@4
++ This is like the 20 points on top in Section 2, but now below.
+= vv6mg52k | This preserves every original displacement and waiting time and gives 
+Nothing important changes | The distances between label and mean rank and all waiting times stay as they are. The new points have the distance 0. | A new point stands always in its own place. | under@6
++ Example: a label 3 with mean rank 3.4 becomes the label 53 with mean rank 53.4.
+= 1wh05eu1q | Thus we may use at least 45 preceding labels without a boundary conven
+No special cases | The calculation needs up to 45 labels before $m$. Now they always exist. | Without this step one would need extra rules at the beginning of the row. | under@8
++ $50\ge45$, so there is even a small reserve.
+@s t_j | the distance of the mean ranks of m and of m − j | @530
+@s u_j | the waiting time of the label m − j | @530
+= 1feb1u2v | Write t_j=h_m-h_{m-j},\qquad u_j=w_{m-j}\quad (0\le j<m).
+Count backwards from m | $t_j$ is the distance from $m$ back to the label $m-j$. $u_j$ is the waiting time of this label. | Example: $h_m=20.4$ and $h_{m-3}=18.1$ give $t_3=2.3$. | cuts2@1
++ So $t_0=0$, and the numbers $t_1,t_2,\ldots$ grow.
+= 1di7jx02o | We have t_j-t_{j-1}\ge g(u_{j-1},u_j) and \max\{0.7j-0.072,j-3.587\}\l
+What is known about these distances | Each step is at least $g$. The whole distance over $j$ steps is at least $0.7j-0.072$, at least $j-3.587$, and at most $j$. | For $j=10$: between $6.928$ and $10$. | spans2@2
+> $0.7\cdot10-0.072=6.928$ | the first lower bound
+> $10-3.587=6.413$ | the second one is weaker here
+= 10xnpcnq | t_j=h_m-h_{m-j},\qquad u_j=w_{m-j}\quad (0\le j<m).
+The two rows as formulas | Both rows have one entry for each $j$ from 0 to $m-1$. | $t_j$ is a distance, $u_j$ a waiting time. | cuts2@2
++ The unknown order is now described by two rows of numbers. That is all the computer sees.
+= fx1vkmm | \max\{0.7j-0.072,j-3.587\}\le t_j\le j
+Bounds for the distance | On the right: $t_j\le j$, because $m$ has the largest distance of all labels. | $h_{m-j}\ge(m-j)-D_*$ and $h_m=m-D_*$, so $t_j\le j$. | spans2@4
+> $h_m-h_{m-j}\le(m-D_*)-(m-j-D_*)=j$ | the two D's cancel
+> $2\cdot1.7935=3.587$ | the other bound uses the old D twice
+@s l | the number of labels that are cut off: 0 or 4 | @535
+= 6fantz12 | At each cut l\in\{0,4\} use the ideal [m-l] in Section A.8.
+The two closed sets | The first set contains the labels up to $m$, the second one the labels up to $m-4$. | The first labels always form a closed set, because predecessors have smaller mean ranks. | cuts2@5
++ $l=0$ stands for the first cut and $l=4$ for the second.
+@s \lambda_{lj} | the chance that m − j is the last point of the closed set | @536
+@s \Gamma_{lj} | a sum that counts how long m − j can still be last | @536
+= jl6dmj2z | Write \lambda_{lj},\Gamma_{lj} for the last-place probability and corr
+Two numbers for each label | $\lambda_{lj}$ is the chance that the label $m-j$ is the last one in a list of the closed set. $\Gamma_{lj}$ is a sum that belongs to it. | A point that is never last in this set gets 0 for both. | start@0,0,1,1:7:4
++ For the set $\{1,2,3\}$ with 1 before 3 the lists are 1 2 3, 1 3 2, 2 1 3. So 3 is last with chance $\frac23$, 2 with $\frac13$, and 1 never.
+@s \tau | a free number, here 0.65 | @537
+@s F_{lj} | what the label m − j adds to the bound | @537
+= 11jtxmk2v | With \tau=0.65 the weighted ideal inequality at the two cuts gives D_*
+The bound for one cut | $D_*+1$ is at most a constant plus the sum of the terms $F_{lj}$. | If all terms are small, $D_*$ is small. So the terms must be bounded. | cuts2@3
++ $\tau$ can be chosen freely. The authors use $0.65$ here. In Appendix A it is $0.7$.
+= tjfp9wv | Indeed, the displacement at m-l is D_*-l+t_l .
+Where l and tₗ come from | The label $m-l$ has the distance $D_*-l+t_l$ from its mean rank. | $(m-l)-h_{m-l}=(m-l)-(h_m-t_l)$, and $m-h_m=D_*$. | under@4
+> $(m-l)-h_m+t_l=D_*-l+t_l$ | put in m − hₘ = D
+= 4i4cor1f | We take the weighted average with weights 0.9,0.1 respectively.
+The weighted average | Take 0.9 of the first bound and 0.1 of the second one. | A number that is at most both bounds is at most their average. | twomean@17:21:90
++ The second cut has a small weight. But it helps exactly where the first cut is weak.
+= x6ex4ki | At j=l use F_{ll}\le1-\tau/u_l .
+The last label of each cut | For $j=l$ one uses the simple bound $1-\frac\tau{u_l}$. | For a waiting time of 6 this is $1-\frac{0.65}6\approx0.892$. | three@1:0:60
++ A short waiting time gives a small term: for $u=1$ it is only $0.35$.
+= 1com2sj12 | At j>l only a positive F_{lj} needs consideration.
+Only positive terms matter | A negative term makes the sum smaller. For an upper bound one may replace it by 0. | So only labels with a positive term are looked at. | bars2@1
++ This is again the safe side.
+= r320x81l | In this case m-j is incomparable to m-j+1 since it is maximal in the i
+Neighbours are free | If the term is positive, $m-j$ can be the last point of the closed set. So $m-j+1$ does not follow it. | Then $m-j$ and $m-j+1$ are free, and the estimates for free pairs may be used. | best@0,0,1,1
++ A point that can be last has no successor in this set.
+@s x | a lower bound for the distance back to the label m − j | @543
+@s y | a lower bound for the distance one step before | @543
+@s R | y + τ | @543
+= qoxw601q | For any x\le t_j-t_l,\qquad y\le t_{j-1}-t_l,\qquad v\ge u_j with x,y\
+Replace true numbers by bounds | The true distances are not known. The program knows only lower bounds $x$ and $y$ and an upper bound $v$ for the waiting time. | From them it computes $A=v-x-\tau$ and $R=y+\tau$. | three@10:3:60
++ Example: $x=1$, $y=0.3$, $v=6$ give $A=4.35$ and $R=0.95$.
+@s A | v − x − τ | @543
+@s \lambda | the chance that the label is the last point | @544
+= 1iv8oqaj | Write \lambda=\lambda_{lj} .
+One letter for the last-place chance | $\lambda$ is short for $\lambda_{lj}$. | It is a number between 0 and 1 that nobody knows exactly. | three@10:3:60
++ So the bound must hold for every possible $\lambda$.
+= df1qy34 | Appendix A gives F_{lj}\le\min\{\lambda A,\ 1-\lambda(x+\tau),\ 0.62-\
+Several lines for one term | The term lies below three lines and below nine more lines. As functions of $\lambda$ they are straight. | The lowest line decides. | three@15:8:70
++ $C_0$, $C_1$, $C_2$ are fixed numbers from a table with nine rows in the appendix.
+= 1fzk8n12m | These formulas hold at our substituted x,y,v because each right side i
+Why bounds may be put in | If $x$ or $y$ gets smaller or $v$ gets larger, each line goes up or stays. | So the bound with $x,y,v$ is at least the bound with the true numbers. | three@8:2:80
++ Move the sliders: a larger $v$ lifts the first line.
+= 143vxjrd | If A\le0 use zero.
+If A is not positive | Then the first line does not rise. The term is at most 0. | One uses 0. | three@30:20:30
++ This happens if the distance back is larger than the waiting time. Then the label is too far away to matter.
+= 136yi0s1a | Otherwise the first three lines give \min\{A/v,0.62A/(A+R+0.236)\} .
+The highest point of three lines | The first line rises, the other two fall. The highest allowed value is where they cross. | In the example: $\min\{0.725,\ 0.487\}=0.487$. | three@10:3:60
+> $\lambda A=1-\lambda(x+\tau)\ \Rightarrow\ \lambda=\frac1v$ | crossing of the first two lines, value A/v
+> $\frac{4.35}{6}=0.725$ | first crossing
+> $\frac{0.62\cdot4.35}{4.35+0.95+0.236}\approx0.487$ | second crossing
+= z4pqd61u | Also start at the line with intercept 0.62 and read the nine rows in r
+Read the nine rows from the end | The nine lines come after the line with 0.62. They are read in reverse order. | Their slopes grow in this direction. | three@12:5:60
++ One looks for the place where the slope changes from "not positive" to "positive".
+= 1cdsx4y2j | At the first strictly positive slope B , use the two lines with this s
+The two lines at the change | At this place one line still falls or is flat, and the next one rises. Take exactly these two. | Their crossing gives the best bound of the nine lines. | three@20:10:60
++ This is like finding the lowest roof over a point: only two neighbouring boards matter.
+= 1ieefa81x | If their intercepts are c',c'' , respectively, the bound is (c's'+c''B
+The value at the crossing | $\frac{c's'+c''B}{s'+B}$ is a weighted average of the two starting values. | The weights are the slopes. Example: slopes $2$ and $-1$ with starts $0.4$ and $0.7$ give $\frac{0.4\cdot1+0.7\cdot2}{3}=0.6$. | twomean@14:26:60
+> $0.4+2\lambda=0.7-\lambda\ \Rightarrow\ \lambda=0.1$ | the crossing
+> $0.4+0.2=0.6$ | the same value
+= 1zgez517 | If there is no positive slope, use the last intercept.
+If no line rises | Then the highest value is at $\lambda=0$. So one takes the starting value of the last line. | This is the smallest of the starting values. | three@25:20:35
++ This case occurs for short waiting times.
+= 1nnld70x | Take the minimum of all bounds obtained.
+The best of all bounds | All bounds are true. So the smallest one may be used. | An upper bound is better if it is smaller. | three@10:3:60
++ For lower bounds it is the other way round: there one takes the largest.
+= 1tqskjan | This is charge in replay.cpp.
+The name in the program | The function that computes this bound is called "charge". | One can compare it line by line with the text. | three@18:9:75
++ "Charge" means here: what the label costs us in the sum.
+= n8mrb1f | There is no positive term for j>44 since then t_j-t_l\ge0.6666(j-l)>26
+Labels far away | For $j>44$ the distance back is more than 26. But waiting times are at most 26. So $A$ is negative and the term is 0. | $0.6666\cdot41\approx27.3>26$. | cover@510
++ So a sum with 45 terms is enough, however large the order is. This is why no width is needed.
+= i9yxok1e | D_*+1\le\tau+l-t_l+\sum_{j=l}^{m-1}F_{lj},\qquad F_{lj}=\Gamma_{lj}-\l
+The bound as a formula | The sum runs over all labels before the cut. | For $l=0$ the constant is just $\tau=0.65$. | cuts2@4
++ For $l=4$ it is $0.65+4-t_4$. Since $t_4\le4$, this is at least $0.65$.
+= ln985iu | x\le t_j-t_l,\qquad y\le t_{j-1}-t_l,\qquad v\ge u_j
+The three conditions | $x$ and $y$ are at most the true distances, $v$ is at least the true waiting time. | So $x$ and $y$ are lower bounds, $v$ is an upper bound. | round@2
++ The direction of each inequality must fit. Otherwise the whole bound would be worthless.
+= 5b1wjc14 | F_{lj}\le\min\{\lambda A,\ 1-\lambda(x+\tau),\ 0.62-\lambda(R+0.236)\}
+The first three lines | Line 1 rises with the slope $A$. Lines 2 and 3 start at $1$ and at $0.62$ and fall. | Line 3 starts lower but falls more slowly if $R+0.236<x+\tau$. | three@14:2:60
++ In the example line 3 has the slope $-1.186$ and line 2 the slope $-1.65$.
+= 1erw8lvj | F_{lj}\le C_0+\lambda(C_1v-C_2-R).
+The nine further lines | $C_0$ is the start of the line. The slope $C_1v-C_2-R$ depends on $v$ and $y$. | A long waiting time makes the slope positive. | three@22:14:90
++ Each of the nine rows has its own three numbers.
+@s Z | an upper bound for the sum so far | @561
+= mm8elb3u | The state after step j consists of lower bounds on u_j,t_j and an uppe
+What the program remembers | After $j$ steps only three numbers are stored: the last waiting time, the distance and the sum so far. | Everything else about the order has no influence on the next steps. | states@2
++ This is called dynamic programming. A huge search becomes a table with three columns.
+@s w | the lower end of an interval of waiting times | @562
+= 11se70o3d | Cover [1,26] by consecutive intervals, starting at 1 and, at lower end
+Intervals for the waiting time | The numbers from 1 to 26 are cut into short intervals. Up to 5 the length is 0.03. Later the intervals are a little longer. | We counted: there are 511 intervals. | cover@60
+> $w=16:\ 0.03+\frac{11}{333}\approx0.063$ | the length of an interval that starts at 16
+= 1511mne1a | Initialize from each interval [w,v] with state (w,0,0.9(1-\tau/v)) .
+The starting states | For $j=0$ there is one state for each interval. Its distance is 0 and its sum is $0.9\,(1-\frac\tau v)$. | For the first interval: $0.9\cdot\bigl(1-\frac{0.65}{1.03}\bigr)\approx0.332$. | states@4
++ The factor 0.9 is the weight of the first cut.
+= 4vmi211v | For j=1,\ldots,44 , from state (a,y,Z) and interval [w,v] put G'=g(a,w
+One step of the calculation | From an old state one goes to each new interval. The step $G'$ is at least $g(a,w)$. Then the new distance is the largest of three bounds. | $a$ is the old waiting time, $w$ the new one. | spans2@1
++ This is done 44 times. After each step many states are thrown away.
+= 19nfae5j | Discard if x>j or x+g(w,1)>j+1 .
+Impossible states | If $x>j$, the distance is too large. If even the next step would be too large, the state is impossible, too. | Reason: $t_j\le j$ and $t_{j+1}\le j+1$. | spans2@3
++ So long waiting times cannot follow each other too often: they need too much room.
+= 1vnowly11 | Otherwise add to Z the following quantities.
+Then the sum grows | If the state is possible, three amounts are added to the sum $Z$. | The next sentences list them. | bars2@3
++ They come from the two cuts and from the constant of the second cut.
+= 1ux6jjor | G'=g(a,w),\qquad x=\max\{y+G',0.7j-0.072,j-3.587\}.
+One step as a formula | $G'$ is the smallest possible gap. $x$ uses the old distance $y$ plus this gap. | The other two numbers are the general bounds for $j$ steps. | spans2@5
++ Example $j=3$: $0.7\cdot3-0.072=2.028$ and $3-3.587<0$. So $x\ge2.028$.
+= bv8s2dq | Add 0.9 times the charge with x,y,v .
+First amount | Add $0.9$ times the bound for the label $m-j$ in the first cut. | This is the term $F_{0j}$ with its weight. | three@30:20:80
++ In the picture the bound for one term is the red point.
+= 9huxee10 | If j\le4 , add 0.1(1-G') , an upper bound for 0.1(1-t_j+t_{j-1}) .
+Second amount | For $j\le4$ the constant of the second cut is built up in four small steps. | $4-t_4=(1-t_1)+(1-t_2+t_1)+(1-t_3+t_2)+(1-t_4+t_3)$. | area@4:4
++ Since $t_j-t_{j-1}\ge G'$, each part is at most $1-G'$.
+= 15hch1te | At j=4 add 0.1(1-\tau/v) .
+At step four | The label $m-4$ is the last one of the second cut. So its simple bound is added with the weight 0.1. | For $v=6$ this is $0.1\cdot0.892=0.0892$. | cuts2@5
++ Before step 4 the second cut has no terms, because these labels are cut off.
+= 1wanlw4m | At j>4 add 0.1 times the charge with x_4,y_4,v , where \begin{split} y
+The second cut after step four | Now each label has a term in both cuts. In the second cut distances are measured from $m-4$. | $t_j-t_4\ge t_j-4$, because $t_4\le4$. | cuts2@5
++ So $x_4$ and $y_4$ are lower bounds for these shorter distances.
+= bho8st1m | \begin{split} y_4&=\max\{y-4,0.7(j-5)-0.072,0.6666(j-5)\},\\ x_4&=\max
+The shorter distances | $y_4$ is a bound for the label one step before, $x_4$ for the label itself. | For $j=10$: $0.7\cdot5-0.072=3.428$ is one of the bounds for $y_4$. | spans2@6
++ And for $x_4$ it is $0.7\cdot6-0.072=4.128$.
+= k6reti22 | The resulting state uses w for its wait and x rounded down to a multip
+The new state | The state stores the lower end $w$ and the distance $x$. The distance is rounded down to three decimals. | $2.0287$ becomes $2.028$. | round@3
++ Without rounding there would be more and more different states.
+= 1ci5b2h | A state can be removed whenever another has both lower bounds no large
+Throw states away | State I can go if state II has a waiting time and a distance that are not larger, and a sum that is not smaller. | Everything that is possible after I is also possible after II, with at least the same sum. | states@2
++ So the largest sum at the end stays the same or gets larger. This is the safe side.
+= 1v386xf2b | Indeed, inductively, for each actual sequence at least one retained st
+Nothing real is lost | For each true order there is always a stored state that is a bound for it. | This is proved step by step: it holds at the start, and each step keeps it. | states@5
++ This way of proving is called induction.
+= 1eezc6x3h | Its transition using the next actual wait interval passes the two feas
+Why the next step works | Take the interval that contains the next true waiting time. The new state passes both tests and is again a bound. | This holds even if a state was replaced by another one. | cover@200
++ A true order passes the tests, because the bounds in the state are weaker than the truth.
+= 1w9po654o | The computation uses millionths for waits and spans, rounding lower bo
+Whole numbers in the program | Waiting times are stored in millionths, sums in units of $10^{-8}$. Lower bounds are rounded down, the sum is rounded up. | So each rounding is on the safe side. | round@5
++ The program then works only with whole numbers. They have no hidden rounding errors.
+= 1145vtnz | The correction is exact for the computed G' .
+No rounding here | The amount $0.1\,(1-G')$ is computed exactly. | $G'$ has six decimals. A tenth of it has seven, and the sum has eight. | round@6
++ So there is nothing to round.
+= 5nhbdz27 | An initial additive constant 8 is removed at the end so that a zero to
+A trick with the number 8 | The program adds 8 to each sum and subtracts it at the end. Then an empty entry can be marked by 0. | A real sum could be negative or 0. With 8 added it never is. | states@6
++ This is only for the computer. It does not change the result.
+= 1ryjohy22 | Indeed G'\le j in the first four accepted transitions, so the total co
+How negative a sum can be | The amounts in the first four steps are at least $-0.6$ together. | $G'\le j$ gives $0.1\,\bigl(4-(1+2+3+4)\bigr)=-0.6$. | bars2@4
++ So with 8 added all sums are clearly positive.
+= 1lbb2os1c | The largest final total after subtracting 8 is 2.03775440 .
+The result of the computer | The largest sum at the end is $2.03775440$. | We did not repeat this large calculation. The files of the authors contain it. | states@3
++ All 45 steps and all states are behind this one number.
+= 1sfe81rz | This proves D_*\le0.65-1+2.03775440=1.68775440.
+The end of the proof | Put the number into the bound: $D_*\le0.65-1+2.0377544=1.6877544$. | This is the claim of the section. | twocut
+> $D_*+1\le\tau+2.0377544$ | the averaged bound
+> $D_*\le0.65+2.0377544-1$ | subtract 1
+= 1d3vhgf1h | To reproduce both computations, run bash verify.sh in universal/.
+How to run this part | One command starts both programs of this section. | They are in the folder universal. | method
++ The folder has its name because the result holds for all widths.
+= mp8jrap | D_*\le0.65-1+2.03775440=1.68775440.
+The final number | $1.6877544$ is smaller than $1.79301$. The gain is about $0.105$. | It is used in Section 5 for one stubborn case. | twomean@17:18:90
++ A tenth looks small. But some tests succeed only with it.
+= mh39nf2m | Suppose the balance constant is strictly below one third, the only min
+The case of this section | The first five codes are 0, 0, 1, 1, 7. So the labels 3 and 4 follow only 1, and the label 5 follows 1, 2 and 3. | Question: can a later label also follow only 1? | opening@3
++ The claim is: no. In a counterexample there are exactly two such points.
+= qom9q9t | Then only 3,4 have predecessor set \{1\} .
+The claim of this section | Only the labels 3 and 4 are children of 1. No later point has the code 1. | This closes one large branch of the search. | mask2@1
++ A third child would be a point with much freedom. It could stand almost everywhere, and this freedom leads to a contradiction.
+= 1mgnotbw | This assertion is valid at every width.
+For all widths | The claim needs no limit for the width of the order. | The number of outside points and their freedom do not matter. | means@0,0,0:0
++ In an earlier plan such a step needed a bound for the width.
+= pwtxc7o | Use the notation of Section 2.
+The names stay | The letters $x$, $y$, $u$, $v$, $z$, $\mu$ mean the same as in Section 2. | $x=1$ and $y=2$ are the two starting points. | early@2:4
++ So the results of Section 2 can be used directly.
+@s x | point 1, the first of the two starting points | @597
+@s y | point 2, the second of the two starting points | @597
+@s m | the label of the third child of x | @597
+@s v | the third child of x, with the label m | @597
+@s u | the label just before v | @597
+@s X | the mean place of x | @597
+@s Y | the mean place of y | @597
+@s c | two thirds | @597
+@s t | one third | @597
+= qnieiv1e | Suppose m is the first label after 4 with sole predecessor x=1 .
+The third child | Suppose there is a third child of $x$. Let $m$ be the smallest label of such a point. | This is the assumption that must lead to a contradiction. | cross@12
++ $m$ is at least 6, because 5 has the code 7.
+= yh11xa16 | Uniform insertion gives 2Y\le h_5\le6.8 and 2h_3-X\le h_5 .
+Two facts from label 5 | Label 5 follows $y$ and 3. So its mean place, at most 6.8, bounds both $2Y$ and $2h_3-X$. | Twice a mean place is the last predecessor plus the first successor. | putback@0,0,1,1,7:2:0
+> $h_3\le\frac{X+h_5}2\le\frac{1.5+6.8}2=4.15$ | the point 3 lies in the middle at most
+> $Y\le\frac{6.8}2=3.4$ | the same for y, first bound
+= epsn8w1i | The gap before 3 yields 1.0735Y\le 0.9265 h_3+0.0735X-0.387,\qquad Y<3
+A better bound for y | Use the gap between the labels 2 and 3. This gives $Y<3.325$ in place of $3.4$. | $\frac{0.9265\cdot4.15+0.0735\cdot1.5-0.387}{1.0735}\approx3.3239$. | gap3@3:3
+> $h_3-Y\ge0.387+0.0735\,(Y+h_3-X)$ | the gap bound with the waiting times of 2 and 3
+> $1.0735\,Y\le0.9265\,h_3+0.0735\,X-0.387$ | collect the terms
+= 1a2rxulz | 1.0735Y\le 0.9265 h_3+0.0735X-0.387,\qquad Y<3.325.
+The gap bound for y written out | On the left stands $Y$, on the right only $h_3$ and $X$. | Larger values of $h_3$ and $X$ give a larger bound. So one puts in the largest ones. | gap3@4:3
++ In Section 2 the same line gave $2.9$, because there $h_3\le3.65$ was known.
+= 1j7t6bj47 | For m\ge9 we use the table \begin{array}{c¦ccc} \text{upper bound on }
+A new table of bounds | If the third child has a label $m>n$ and $m\ge9$, then label $n$ has a smaller mean rank than usual. And the special start has a chance above $0.021$. | For $n=8$ the usual bound is $9.8$. The table gives $9.14$ or $8.69$. | reserve@8:0:0
++ The method is the same as in Section 2, but the numbers are a little different.
+@s f^{-1}(2) | the label that stands in the second place of the list | @603
+= wobziw10 | Here f^{-1}(2) is the label in the second position.
+The point in the second place | $f$ gives the place of a label. $f^{-1}$ goes back: it gives the label of a place. | In the list 1, 4, 2, 3 we have $f^{-1}(2)=4$. | marked@0
++ So "$f^{-1}(2)>n$" means: the second point is not one of the first $n$ labels.
+= 1960dd72y | \begin{array}{c¦ccc} \text{upper bound on }h_n\quad(n<m)&7&8&9\\\hline
+How to read this table | The first row holds always. The second row holds if all labels from 3 to $n$ follow $x$. | The second row has more information. So its bounds are smaller. | reserve@7:1:0
++ In the picture one can change each bound a little and see when the test fails.
+= u7xzukd | \Pr(f(x)=1,\ f^{-1}(2)>n)>0.021 .
+The chance of the special start | The list begins with $x$, and then comes a point outside the first $n$ labels. This has a chance of more than $0.021$. | The third child $v$ can stand directly after $x$. | marked@0
++ It is the same argument as for equation (4).
+= 127w0xys | block 4.1. The modified comparison
+What Section 4.1 does | It repeats the test of Section 2 with changed numbers. | The changes are small but they need care. | reserve@8:0:0
++ We repeated all these tests with our own small program.
+= psf8cy12 | We detail the numerical tests in third/caps.py.
+The file with the tests | The text now explains what the program caps.py calculates. | So one can check the program against the text. | method
++ "caps" is short for upper bounds: a cap is something that one cannot go above.
+@s \mu | the number of lists with v, divided by the number without v | @609
+@s z | the label just after v | @609
+@s e | the number of allowed lists | @609
+= 1jq2lbvt | Let v=m , u=m-1 , z=m+1 and \mu=e(P)/e(P\setminus\{v\}) .
+The same four names | $v$ is the third child, $u$ and $z$ are its neighbours in the numbering, and $\mu$ is the average number of places for $v$. | If 100 lists without $v$ give 1200 lists with $v$, then $\mu=12$. | putback@0,0,1,1:4:0
++ These are exactly the names from Section 2.1.
+= 4u2bbow | Equations (2) and (3) apply without change.
+Both main inequalities hold | Equations (2) and (3) from Section 2 are still true. | (2) bounds $u$ by $v$, and (3) bounds $v$ by $z$. | ends@60:12
++ Nothing in their proofs has to be changed.
+= ks9gui1u | Their proofs use only D_v=\{x\} , the two minima, the comparison and r
+What their proofs need | They need only: $v$ has the single predecessor $x$, there are two starting points, the general bounds hold, and $m\ge9$. | All this is true here. | late@60:120
++ It is good style to say exactly what a proof uses. Then one can use it again.
+= w4lbto1z | Neither the number of earlier children nor Y\le2.9 is required for the
+What they do not need | The number of earlier children does not matter. And the bound $Y\le2.9$ was not used there. | Here $Y$ can be up to $3.325$. | early@3:3
++ So the missing bound is no problem for (2) and (3). It matters only in the tests.
+@s k | the number of points between x and u in equation (2); here 0 | @613
+= 1s52c05i | Use k=0 in (2) throughout.
+No points in between | In (2) one may use a gain from points between $x$ and $u$. Here this gain is not used. | $k=0$ is always allowed. It gives the weaker but simpler bound. | flat@33:6:0
++ The tests succeed without the gain.
+= 8trkl9s | The two gaps at m again imply m\le29 .
+The label is at most 29 | The two gaps around $m$ are together at most 5.6. This bounds the waiting time and so the label. | $m\le25.2+1.5+1.8=28.5$. | gap3@25:2
++ It is the same calculation as in Section 2.5.
+@s L | a lower bound for the mean place of u that is tested | @616
+@s X_0 | 1.5, the largest mean place of x | @616
+@s Y_0 | 3.4, the largest mean place of y used here | @616
+= yxm0yx1v | For a proposed lower bound h_u\ge L , use the rational test of Section
+Test a possible place of u | Assume $h_u\ge L$. Put this into the test of Section 2, now with $Y_0=3.4$. | If the test succeeds, $u$ cannot lie at $L$ or later. | reserve@8:0:10
++ The larger $Y_0$ makes the test a little harder.
+@s S(v') | the bound for the chance of u before x without v | @617
+@s b | a bound for the chance of u before x | @617
+= 1fsk3pvf | If x\prec u use b=S(v')=0 .
+First case | If $u$ follows $x$, it never comes before $x$. Then both chances are 0. | This is the simplest case. | early@0:0
++ Then $\lambda=1$, and the test has the simple form from Section 2.4.
+@s r | the least number of places before x that must be filled first | @618
+= qpmwtav | Otherwise set r=2 if D_u=\{y\} and r=3 if ¦D_u¦\ge2 .
+Second and third case | If $u$ does not follow $x$, look at its predecessors. Only $y$: $r=2$. At least two: $r=3$. | $r$ counts $u$ and its predecessors, as far as they are needed. | without@60:3:9
++ Example: $u$ follows $y$ and a point 6 that follows $y$. Then $y$, 6 and $u$ need three places.
+@s G_0 | L − 3.4 | @619
+@s a | the smallest chance of x to be first | @619
+= abuoz41e | With G_0=L-Y_0 and a=c-1/v' , set b=\min\{t^r,t/(1+cG_0)\},\qquad S(v'
+Better bounds with powers | The chance of "$u$ before $x$" is at most $t^r$ in the full order and at most $(1-a)^r$ without $v$. | For $r=3$: $t^3=\frac1{27}\approx0.037$ in place of $\frac19\approx0.111$. | without@61:3:9
++ The second bound with $G_0$ is the same as before. One takes the smaller number.
+= 8hhxfv1l | Indeed, for u to precede x , at least r positions must be filled witho
+Why the power appears | For $u$ to stand before $x$, at least $r$ places must be filled without $x$. | At each step $x$ is chosen with a chance of at least $a$. So it is missed with a chance of at most $1-a$. | without@60:2:9
+> $(1-a)\cdot(1-a)\cdot(1-a)=(1-a)^3$ | three steps without x
+> $0.4^3=0.064$ | for a = 0.6
+= o2f05611 | All predecessors of u remain in Q=P\setminus\{v\} .
+The same without v | Taking $v$ away does not remove a predecessor of $u$. | $v$ has a larger label than $u$, so it is no predecessor. | rival@0,0,1,1
++ So also without $v$ at least $r$ places are needed.
+= 1p3rkzp2g | First-place monotonicity therefore gives the two powers, and the other
+First-place chances | If some points are already placed, the chance of $x$ to be next is at least as large as its chance at the start. | This is the rule about rivals from Section 2.1. | rival@0,0,1,1,7
++ So the bound $1-a$ holds at each of the $r$ steps.
+= dmbh671i | The parameter called k in this script encodes r or zero for x\prec u .
+A name in the program | In the program the variable k has another meaning: it is $r$, or 0 if $u$ follows $x$. | One must know this to compare text and program. | rows4@0
++ In (2) the letter $k$ was the number of points in between.
+@s v_0 | the first lower bound for μ | @624
+@s v_1 | the better lower bound for μ | @624
+@s s | the bound for the chance of u before x without v | @624
+= 1b46g071f | As before take v_0=L-X_0+0.6666,\qquad v_1=\max\{v_0,2(L-X_0)(1-S(v_0)
+Lower bounds for μ | First $\mu\ge v_0$, because $v$ lies after $u$. Then $\mu\ge v_1$ from the bound for $u$. | Example $L=12$: $v_0=11.1666$. | early@5:5
++ The program now takes $\lambda=d(b)/t^2$. This is the largest allowed value. In Section 2 it was fixed at 0.4.
+> $v_0=12-1.5+0.6666=11.1666$ | put in the numbers
+= 1cnrgc42l | The interval for \mu may now be restricted to [v_1,(m+1.967)/c] , with
+A shorter interval for μ | $\mu$ lies between $v_1$ and $\frac{m+1.967}c$. If this interval is empty, there is already a contradiction. | Example: $v_1=30$ and an upper end of $28.5$ cannot both be true. | reserve@8:1:0
++ In the picture a tick stands for an empty interval.
+= 5uidwz1m | Test both endpoints and the change of slope if it lies in this interva
+Three points are enough | The tested expression consists of two straight pieces in $\mu$. Its largest value is at an end or at the corner. | So one tests at most three values of $\mu$. | ends@40:18
++ If the corner lies outside of the interval, two values are enough.
+= 1pqycn4v | b=\min\{t^r,t/(1+cG_0)\},\qquad S(v')=\min\{(1-a)^r,(1-a)/(1+aG_0/2)\}
+The bounds b and S written out | In both braces the smaller number counts. | For large distances the second one is better, for small ones the first. | without@61:2:12
++ $c=\frac23$ is the smallest chance of $x$ to be first in the full order. Without $v$ it is $a=c-\frac1{v'}$.
+= 1yc2k8v13 | v_0=L-X_0+0.6666,\qquad v_1=\max\{v_0,2(L-X_0)(1-S(v_0))\},\qquad s=S(
+The chain of definitions | $v_0$ is known. It gives $S(v_0)$, this gives $v_1$, and this gives $s$. | Each step makes the bound a little better. | early@6:3
++ One could go on in this way. But two rounds are enough for the tests.
+@s A | the bound from the table that is tested | @630
+@s n | the label whose mean place is bounded | @630
+= 1l99i5fy | For each entry A in the table assume h_n\ge A .
+Test each entry of the table | To prove $h_n\le A$, assume $h_n\ge A$ and look for a contradiction. | Three labels and two rows give six numbers to test. | reserve@7:0:0
++ For each number all labels $m$ from 9 to 18 must be tested.
+@s F | the smallest space for j gaps: 0.6666 · j | @631
+@s L_0 | the lower bound for u that always holds | @631
+@s I | the smallest next mean place after h | @631
+@s g | the smallest gap after a label at h | @631
+@s h | a lower bound for the mean place of a label | @631
+= 1y2jue30 | Put F(j)=0.6666j and define \begin{aligned} L_0&=\max\{m-2.8,A+F(m-1-n
+The first lower bound for u | $u$ has the label $m-1$. From $h_n\ge A$ and the smallest gaps follows $h_u\ge L_0$. | Example $n=8$, $A=9.14$, $m=12$: $9.14+3\cdot0.6666\approx11.14$. | gap3@2:2
+> $9.14+0.6666\cdot3=11.1398$ | three gaps from label 8 to label 11
+> $m-2.8=9.2$ | the general bound is weaker here
+= en1sr82t | When x\nprec u , in the first row test L=L_0 except that if u>n and r=
+The first row of the table | If $u$ does not follow $x$, test $L_0$. If $u$ follows only $y$, its gap is larger, and $L$ can be raised. | A long waiting time forces a large gap before $u$. | reserve@8:0:0
++ $I(h)$ is the next mean place after $h$, if the last predecessor is $y$.
+= 12d2aa21g | In the second row there is a first label j\in(n,u] not above x , and D
+The second row of the table | Here all labels up to $n$ follow $x$. So there is a first label $j$ that does not, and it follows only $y$. | The reason is the same as in Section 2: another predecessor would follow $x$. | mask2@2
++ If there is no such $j$, then $u$ follows $x$, and $L_0$ is tested.
+= 1lw1ekz2t | Use L=\begin{cases} \max\{L_0,J\}, & j=u \quad (r=2),\\ \max\{L_0,J+g(
+The lower bound for u | $j$ has a long waiting time. So the gaps before and after it are large. | $J$ is the smallest place of $j$ itself. Then $g(J)$ is the gap after it. | gap3@8:4
++ Example $A=8.69$, $j=9$: $J=\frac{8.69+0.44-0.3189}{0.9062}\approx9.723$.
+> $0.0938\cdot3.4\approx0.3189$ | the part with y
+= 1xdpiyy1z | \begin{aligned} L_0&=\max\{m-2.8,A+F(m-1-n)\},\\ I(h)&=(h+0.44-0.0938Y
+The three helper functions | $I$ comes from the gap before a label, $g$ from the gap after it. | They are the functions of Section 2.5, with $Y_0$ as the place of the last predecessor. | gap3@7:5
++ Example: $g(9.723)=0.44+0.0938\cdot6.323\approx1.033$.
+= 2rlj5s1i | L=\begin{cases} \max\{L_0,J\}, & j=u \quad (r=2),\\ \max\{L_0,J+g(J)+F
+The two cases for j | If $j=u$, the bound is $J$ itself. If $j$ comes earlier, the gap after $j$ and the smallest gaps up to $u$ are added. | In each case also $L_0$ may be used. | reserve@9:1:0
++ For $j<u$ both $r=2$ and $r=3$ must be tested, because one does not know what $u$ follows.
+= v0egeux | The 1450 rational tests prove the table.
+The table is proved | All tests succeed. The paper counts 1450 tests. | We repeated them with our own small program, divided into 361 cases. All of them succeed, too. | reserve@8:0:0
++ If one makes the bound 9.14 smaller by 0.3, several tests fail. So the table is close to the limit of the method.
+= 1syt7133 | For 19\le m\le29 apply the same comparison with L=m-2.8 and each of th
+Exclude the labels from 19 on | For $m$ from 19 to 29 the general bound $m-2.8$ is enough. For $u$ there are three cases. | $11$ labels times $3$ cases are 33 tests. | cross@19
++ The three cases: $u$ follows $x$; $u$ follows only $y$; $u$ does not follow $x$ but has at least two predecessors.
+= 1dol4h5y | These 33 tests contradict displacement.
+These labels are impossible | All 33 tests show a contradiction. So $m\le18$. | In our repetition 10 of the 33 cases have no possible $\mu$ at all. | reserve@9:0:0
++ The smallest reserve of the others is about $0.256$.
+= 1q2upgu2c | The combined 1483 comparisons in caps.py have slack greater than 0.022
+The smallest reserve | In all tests something is left over: more than $0.0221$. | Our own calculation gives $0.02212$, for label 7 with $m=17$. This agrees with the paper. | reserve@7:0:0
++ The reserve is important. It shows that small rounding errors cannot change the answer.
+@s p | one divided by μ | @642
+= 1t70s3ky | As m\le18 , \frac{c}{18+1.967}\le p=\mu^{-1}\le(m-1.8-1.5)^{-1}<c/2.
+Bounds for 1/μ | $p=\frac1\mu$ lies between two numbers, and the larger one is smaller than $\frac c2=\frac13$. | For $m=9$: $\frac1{5.7}\approx0.175$. | mark@18
++ $\mu$ is at least the waiting time of $v$, and this is at least $(m-1.8)-1.5$.
+= 1y8klqt26 | The probability of starting with x,m is at least p(c-p)>0.021 by the i
+The special start has a chance | The start "$x$, then $v$" has a chance of at least $p(c-p)$. This is more than $0.021$. | $p(c-p)$ grows for $p<\frac c2$. So the smallest $p$ decides. | mark@18
+> $p=\frac{0.6667}{19.967}\approx0.03339$ | for m = 18
+> $0.03339\cdot0.63328\approx0.02114$ | the chance
+= otflxpr | \frac{c}{18+1.967}\le p=\mu^{-1}\le(m-1.8-1.5)^{-1}<c/2.
+The chain for p | From left to right: the smallest value, $p$, the largest value, and one third. | $\mu\le\frac{m+1.967}c$ turns into $p\ge\frac c{m+1.967}$. | mark@12
++ When one takes one over a number, the inequality turns around.
+= 16ny82i1u | The file third/cert.txt lists the certificates for the exhaustive calc
+The list of certificates | A file contains all certificates of this section. | Each certificate excludes one beginning. | rows4@0
++ A certificate is a list of weights, as in Section 2.7.
+= aawku91q | Start with 0,0,1,1,7 and adjoin every nonempty predecessor ideal at ea
+How the beginnings are made | Start with 0, 0, 1, 1, 7 and add one label after the other. Each closed set that is not empty is allowed. | So no possible beginning is left out. | next@0,0,1,1,7
++ After 0, 0, 1, 1, 7 there are 11 closed sets that are not empty.
+= wy4o2xq | There is no test of prefix width.
+No test of the width | The search does not ask how many points are free among each other. | Earlier work had to stop at a certain width. | means@0,0,0:0
++ This makes the search simpler and the result more general.
+= tcaynb2p | A row contains the length n , the n codes, a parameter \eta\in\{0,21\}
+One line of the file | It holds the number of labels, their codes, a parameter $\eta$ and the weights. | $\eta=21$ stands for the special start with $0.021$, and $\eta=0$ means that it is not used. | rows4@3
++ All weights are whole numbers and not negative.
+= 1klrissz | The nonzero parameter imposes m\ge9 and m>n .
+When the special start may be used | $\eta=21$ needs $m\ge9$, and $m$ must be larger than the number of named labels. | Then the third child is one of the outside points. | marked@0
++ If the third child were named, it would not be an outsider.
+= 1fyb4cn1q | The verifier checks that no further child occurs in the prefix in such
+A check of the assumption | The program looks if there is a third child among the named labels. If yes, $\eta=21$ is not allowed. | So a certificate cannot be used in the wrong case. | mask2@1
++ Such small checks protect against mistakes in the data.
+= 1po230m1d | For n=7 it also visits the additional branch d_8=1 separately.
+An extra branch | For seven labels the next label could be the third child. This case is visited separately. | Then $m=8$, and the condition $m\ge9$ would not hold. | next@0,0,1,1,7
++ So one must not use the special start there.
+= 1fhzfy71c | For n\ge8 the condition on the prefix already ensures m\ge9 .
+For eight or more labels | If none of the first eight labels is a third child, then $m\ge9$ holds automatically. | So no extra branch is needed. | rows4@3
++ $m>8$ is the same as $m\ge9$ for whole numbers.
+= 10irkti15 | The extra score for \eta=21 is 0.021-\mathbf1_{\{f(x)=1,\ f^{-1}(2)>n\
+The extra score | It is $0.021$ in most lists. In a list with the special start it is $0.021-1=-0.979$. | Its mean is not positive, because the special start has a chance of more than $0.021$. | groups@2:0
++ So it fits to the other scores: all have a mean of at most 0.
+@s C_i | the upper bound for the mean place of i that is used | @656
+= aeyps51g | The initial mean-rank caps are 1.5,3.325,4.15,5.8 and i+1.8 thereafter
+The starting bounds | The first four labels have the bounds $1.5$, $3.325$, $4.15$, $5.8$. After that it is $i+1.8$. | These numbers were found at the beginning of the section. | capdown@0
++ For label 5 this gives $6.8$, for label 6 it gives $7.8$.
+= 7and3i2k | If \eta=21 , use the table at all applicable indices, testing absence 
+Use the table if possible | If the third child is late, the bounds of the table are used for the labels 7, 8 and 9. | The second row needs that no label up to there has the code 2. | capdown@0
++ A point with the code 2 follows only $y$, so it does not follow $x$.
+= ez6c021r | Apply the following updates for j=n,\ldots,2 , rounding upwards to tho
+Make the bounds better | Go from the last label back to the second one. A small bound of a later label makes earlier bounds smaller. | All numbers are rounded up to three decimals. | capdown@2
++ An upper bound must be rounded up. Then it stays true.
+= 1x7vagf1f | Use C_{j-1}\gets\min(C_{j-1},C_j-0.666) and for i\prec j use C_i\gets\
+Two simple rules | The label before $j$ is at least $0.666$ smaller. A predecessor of $j$ is at least 1 smaller. | If $C_7=8.05$, then $C_6\le7.384$. | capdown@1
+> $8.05-0.666=7.384$ | the gap rule
+> $h_i\le h_j-1$ | if i must come before j, there is at least one place between them
+@s R_i | 0, or the bound for the only predecessor of i | @660
+= uk64eh2l | When D_i is empty or a singleton, also use C_i\gets\min(C_i,(C_j+R_i)/
+The rule of the middle | If $i$ has at most one predecessor, its mean place is at most the middle between this predecessor and any successor $j$. | Example: point 2 has no predecessor. If $C_5=6.65$, then $C_2\le3.325$. | capdown@5
+> $2h_i=h_{\text{pred}}+\mathbb E(\text{first successor})\le R_i+C_j$ | the insertion rule
+= 14pvbnlt | This follows by uniform insertion.
+Where the rule comes from | It is the insertion rule: twice the mean place is the last predecessor plus the first successor. | The first successor stands at $j$ or before it. | putback@0,0,1,1,7:3:0
++ So its mean place is at most the bound for $j$.
+= 1el97fl1h | The same insertion polynomial identities as in Section 2 apply.
+The same polynomials | For a fixed order of the outside points the sum of the scores is again a polynomial in the block lengths. | Section 2.7 explained how to test that it is positive. | certificate2@3
++ So nothing new is needed for this step.
+= 163k15m2p | The integer checker third/check.cpp runs with the flag set to zero, so
+A switch in the program | The checking program can also use extra conditions for the outside points. Here they are switched off. | So all outside orders are tested, even some that cannot occur. | due@1,2,3,5
++ To test too much is allowed. To test too little would be a mistake.
+= 1wwz1s414 | Section 6 proves the optional two-neighbor test.
+Proved later | The extra conditions are explained and proved in Section 6. | They are not used here, but in later sections. | gate@3:1,3
++ So there is no circle in the argument.
+@s \eta | 21 if the special start is used, otherwise 0 | @666
+= g45hum4n | The counts are \begin{array}{c¦rr} n\backslash\eta&0&21\\\hline 7&31&1
+All certificates succeed | There are 972 certificates. For each of them the sum of the scores is positive for all outside orders. | But the mean cannot be positive. So a third child is impossible. | rows4@3
+> $31+114+139+452+10+226=972$ | all entries of the table
+= 154w91y1p | \begin{array}{c¦rr} n\backslash\eta&0&21\\\hline 7&31&114\\ 8&139&452\
+How to read the numbers | Rows: 7, 8 or 9 named labels. Columns: without and with the special start. | Most certificates use eight labels and the special start: 452 of 972. | rows4@3
++ That is almost half: $\frac{452}{972}\approx0.465$.
+= vatklc26 | Once the third child is excluded, we adjoin every predecessor ideal wi
+What comes next | Now a third child is excluded. So all further labels have a code larger than 1. | The search goes on with this information. | next@0,0,1,1,7
++ One choice less at each step makes the search much smaller.
+= slpsrr27 | The scores in insert/out7 and insert/out8 leave 205 words of length ei
+205 words are left | More certificates exclude most beginnings. 205 words with eight labels are left. | They are stored in a file. | funnel@first:3
++ "Left" means only: not excluded yet. It does not mean that they are counterexamples.
+= trp1j61a | Section 13 continues the calculation from these words.
+They come back later | Section 13 continues with these 205 words. | Before that, other cases are finished. | opening@3
++ In a long proof it helps to keep a list of open cases, so that none is forgotten.
+@s P | the partially ordered set: points with some fixed comparisons | @673
+@s f | a random allowed list; f(i) is the place of point i | @673
+= 1q1s8du2e | Let f be a uniform random linear extension of a finite poset P , and w
+The basic words again | $f$ is a random allowed list. $i\mathrel{\triangleleft}j$ means that $i$ stands before $j$ in this list. | Section 5 can be read alone. So it repeats the definitions. | lists@0,0,1,1:3:4
++ "Uniform" means: all allowed lists are equally likely.
+@s h_i | the mean place of point i over all lists | @674
+= g9pp9s1d | Label by increasing mean rank h_i=\mathbb Ef(i) , starting at one.
+The labels again | The labels follow the mean ranks. Label 1 has the smallest one. | In our example with four points 1, 2, 3, 4 the mean ranks of 3 and 4 are equal. In a counterexample this cannot happen. | means@0,0,1,1:0
++ Equal mean ranks would belong to a question with a share of about one half.
+@s D_i | the set of all points that must come before i | @675
+@s d_i | the code of the set Dᵢ: a sum of powers of 2 | @675
+@s F_k | the points outside 1, …, k that have no predecessor outside | @675
+@s d | the number of children of point 1 | @675
+= 16aooe325 | Let D_i be the set of strict predecessors of i , d_i=\sum_{j\in D_i}2^
+Four names again | $D_i$ is the set of predecessors, $d_i$ its code, $F_k$ the next possible points, and $d$ the number of points with the code 1. | In the word 0, 0, 1, 1, 7 we have $d=2$. | mask2@4
++ The word "strict" means: a point is not its own predecessor.
+= 19kor8qo | A child means a point of code 1 .
+The word child | A child is a point whose only predecessor is the point 1. | So it can come directly after 1. | mask2@1
++ In this section several children are possible.
+@s e(A) | the number of allowed lists of the points in A | @677
+= jdnwe1o | For any subset A , e(A) counts the linear extensions of the induced po
+Count lists of a part | $e(A)$ is the number of allowed lists if only the points of $A$ are kept. | For the points 1, 2, 3 with 1 before 3 it is 3. | lists@0,0,1:1:3
++ "Induced" means: all rules between points of $A$ are kept.
+= qnkp4l1e | Suppose F_0=\{1,2\} , d_3=d_4=1 , d_5\ne1 , and neither code 2 nor cod
+The case b = 0 | There are two starting points, 3 and 4 are children of 1, 5 is not a child, and no point has the code 2 or 3. | So no point follows only 2, and none follows exactly 1 and 2. | chainfilm
++ Then every later point follows 3 or 4 or another child.
+= fcfkof1c | Then some pair has both comparison probabilities in [1/3,2/3] .
+What is claimed here | In this case there is a good question: both answers have a chance of at least one third. | So a counterexample cannot look like this. | best@0,0,1,1
++ The proof takes two stages: general estimates first, then a finite search.
+= 14uueenz | This conclusion has no width restriction.
+For every width again | Also this claim has no condition on the width. | The set of possible next points can be as large as it likes. | means@0,0,0:0
++ How this is possible is said in the next sentences.
+= arvy0w2g | We work with an initial segment of the labels and bound the probabilit
+The main idea | Look only at the first labels. Bound the chance that the next point of the list is not one of them. | This one number replaces all knowledge about the outside points. | record2@2
++ It does not matter how many outside points there are.
+= 1cj9np1v | This avoids any bound on the size of F_4 .
+Why no width is needed | $F_4$ is the set of points that can come next after the first four. Its size is not used anywhere. | Other proofs need a bound for this size. | next@0,0,1,1
++ Here only the total chance of all these points is important.
+= 14o2yohk | block 5.1. Initial bounds
+What Section 5.1 does | It collects simple bounds: for the first ranks and for the chance of a child to come early. | They are the base for the whole section. | second@3
++ Some of them are better versions of bounds that we know already.
+= r1huxlr | Assume a strict counterexample.
+Assume the opposite | From here on we assume that there is a counterexample of this kind. | Then each question has a smaller share below one third. | starts2@0
++ At the end there will be a contradiction.
+= 1m65i5j2q | The rank estimates in Appendix A give \mathbb P(j\mathrel{\trianglelef
+Three facts from the appendix | A later label comes before an earlier one with a chance below $\frac13$. Each label is at most 1.794 away from its mean rank. Neighbours differ by at least 0.6666. | $1.794$ is $1.79301$, rounded up. | gap3@1:1
++ These facts hold for each counterexample.
+@s a_i | the chance that i comes directly after its last predecessor | @689
+= 1ondto2t | Let a_i denote the probability that i appears immediately after its la
+The chance to come at once | $a_i$ is the chance that $i$ stands directly after its last predecessor. For a starting point it is the chance to be first. | In the example 0, 0, 1, 1, 7: point 1 is first in 8 of 11 lists, so $a_1=\frac8{11}$. | rival@0,0,1,1,7
++ $a_i$ is also the number of lists without $i$ divided by the number of all lists.
+= 1dim5mx20 | Two general facts used below follow from uniform insertion and positiv
+Two general facts | Two facts are used again and again. One comes from inserting a point, the other from positive association. | The next sentences state and prove them. | putback@0,0,1,1:3:0
++ Both appeared in Section 2 already.
+= 1dfzuxy48 | The expected rank of the first successor of i is 2h_i-\mathbb E\max_{j
+First fact: the first successor | The mean place of the first successor of $i$ is $2h_i$ minus the mean place of the last predecessor. | Example: $h_i=5$ and a last predecessor at 2 on average give 8. | putback@0,0,1,1,7:3:0
++ If there is no successor, one takes the place after the end.
+= r6u88u1z | Indeed, condition on the order without i and average over its consecut
+Why the first fact holds | Take $i$ out. It can be put back in several neighbouring places, all equally likely. The mean of these places is the middle. | So the two borders have the sum $2h_i$. | putback@0,0,1,1,7:3:1
++ This is true for each shorter list. So it is true for the mean.
+= 11yng4q31 | Deleting an ideal decreases all remaining mean ranks weakly and increa
+Second fact: remove a beginning | Take away a closed set at the beginning. Then all other points come earlier on average, and each possible first point becomes more likely to be first. | Fewer rivals are left. | rival@0,0,1,1,7
++ "Weakly" means: it could also stay equal.
+@s R | the ceiling: a time after all points | @694
+= ikv22b22 | For example, use the exponential order cone with ceiling R and density
+Use random times | Each point gets a random time, and there is a last time $R$. The weight is $e^{-R}$. | This picture was explained in Section 2.1. | times@3
++ With times one can use the FKG inequality.
+= lrqamh2p | Its regions for distinct linear extensions have equal mass and all spa
+All lists have the same weight | In this model each allowed list has the same chance. The distances between neighbours are independent with mean 1. | So the mean time of a point is its mean place. | times@4
++ We can pass from places to times and back.
+= 1ihrfuy1o | Reinserting an ideal weights the remaining law by an increasing volume
+Put the beginning back | The removed points have a certain space before the others. This space is larger if the others come later. | So with the beginning the other points come later on average. | rival@0,0,1,1
++ That is the first half of the second fact.
+= 18w8nxz4b | For two minima the factor of increase in the first probability upon de
+The case of two starting points | $A$ and $B$ are the spaces for two starting points. They grow together. So the mean of $A\cdot B$ is at least the product of the means. | The factor $\frac{\mathbb E(AB)}{\mathbb EA\,\mathbb EB}$ is at least 1. | rival@0,0,1,1,7
++ In the example: $\frac{11\cdot3}{8\cdot3}=1.375$.
+= 1rpap4v2t | These facts follow by FKG since the cone is closed under coordinatewis
+Why FKG may be used | If one takes the later of two times for each point, all rules still hold. The same is true for the earlier one. | This is exactly the condition for the FKG inequality. | times@5
++ "Log-modular" means here: the product of the weights stays the same.
+= 19xee411v | \mathbb P(j\mathrel{\triangleleft}i)<1/3\quad(i<j),\qquad ¦h_i-i¦\le1.
+The three facts as formulas | They are written in one line. | The first is about questions, the second about labels, the third about gaps. | gap3@2:2
++ For example $h_7$ lies between $5.206$ and $8.794$.
+= 1pow8xw1f | We may append an arbitrarily long chain above the whole order.
+Points on top | A long chain may be added after all other points. | It gives enough labels for all definitions. | tidy@2
++ "Arbitrarily long" means: as long as we like.
+= 1mht7t417 | The original ranks and probabilities do not change.
+Nothing below changes | All old places and chances stay the same. | The new points always stand at the end. | tidy@2
++ So a counterexample stays a counterexample.
+= c2r0ou1h | This allows a next label or an exterior point whenever required.
+What it is good for | Then there is always a next label and always an outside point. | Without it one would have to treat short orders separately. | tidy@2
++ This saves many small extra cases.
+= 3f78pv1m | Every point except 1,2 lies above 1 and is either a child or above a c
+Every later point follows 1 | A point other than 1 and 2 follows a child of 1, or it is a child itself. | It cannot follow only 2, because the code 2 does not occur. | mask2@1
++ Take a predecessor of the point as early as possible, but not 1 or 2. This is a child.
+= k1n7c51u | Thus F_2 consists precisely of the children and h_1\le 4/3 since only 
+The first mean rank | After 1 and 2 only the children can come. And only 2 can stand before 1. So $h_1\le\frac43$. | $h_1=1+$ the chance of "2 before 1", and this is less than $\frac13$. | wait@25
+> $h_1=1\cdot(1-p)+2\cdot p=1+p$ | p is the chance that 2 comes first
+> $1+\frac13=\frac43$ | the largest value
+= 1r5ofdky | Take a uniform list of Q=P\smallsetminus[2] .
+A list without 1 and 2 | Take the points 1 and 2 away. Then choose a random list of the rest. | The two points will be put back afterwards. | second@3
++ $Q$ is the name of the rest.
+@s T | the place of the first successor of 2 in the list without 1 and 2 | @708
+@s N | one more than the mean of T: the average number of places for 2 | @708
+@s Q | the order without the points 1 and 2 | @707
+= kf7llf1x | Let T be the first rank in this list of a successor of 2 , or the ceil
+The first successor of 2 | $T$ is the place of the first point that must come after 2. $N$ is one more than the mean of $T$. | If $T=3$, the point 2 has 4 possible places. | second@3
++ If 2 has no successor, $T$ is the place after the end.
+= 1d4fv02w | Prepend 1 and insert 2 in any of T+1 slots.
+Put 1 and 2 back | 1 must be in front of all other points of the rest. Then 2 has $T+1$ places. | It can stand before 1, directly after 1, and so on, up to the place before its first successor. | second@4
++ So a list with a large $T$ gives many lists of the full order.
+= p49jn5n | Thus 2h_2-1=\mathbb E_Q[(T+1)^2]/N\ge N .
+The mean rank of 2 | Longer lists count more often. This gives $2h_2-1\ge N$. | The mean of a square is at least the square of the mean. | second@5
+> $h_2=\frac{\mathbb E\bigl(1+2+\cdots+(T+1)\bigr)}N=\frac{\mathbb E\,(T+1)(T+2)}{2N}$ | sum over all places of 2
+> $2h_2-1=\frac{\mathbb E(T+1)^2}N\ge N$ | because the mean of T + 1 is N
+@s x | the chance that the child c is first in the list without 1 and 2 | @711
+@s c | a child of the point 1 | @711
+= 4h5cgh12 | For a child c let x be its first probability in Q .
+A child at the beginning | $x$ is the chance that the child $c$ is the first point of the rest. | If there are three children with equal chances, $x=\frac13$. | second@3
++ Only children can be first in the rest.
+= 1dxqnzv23 | Conditional on starting with c , the number of insertions putting c im
+How often is c directly after 1? | If the rest starts with $c$, then $c$ stands directly after 1, unless 2 stands between them. | So $T$ of the $T+1$ places are good. | second@3:1
++ The place "directly after 1" is the only bad one for this.
+= d55voyh | Otherwise it is zero.
+Otherwise never | If the rest starts with another point, this point stands between 1 and $c$. | So $c$ is not directly after 1. | second@3:3
++ Then the number of good places is 0.
+= 11nofw22w | Moreover, if the list starts with c the other original minima of Q are
+The second point of the rest | If the rest starts with $c$, the other children can still come next. Together they have a chance of at least $1-x$. | This is the rule about rivals again: without $c$ their chances do not fall. | rival@0,0,1,1
++ Before, the other children had the chance $1-x$ to be first.
+= 1u9ditf24 | Every child is incomparable to 2 , so T\ge2 always and T\ge3 if the fi
+T is not small | No child must come after 2. So the first point of the rest is no successor of 2, and $T\ge2$. If the second point is a child, too, then $T\ge3$. | A successor of 2 cannot be a child, because a child follows only 1. | second@2
++ So on average $T$ is at least $2+(1-x)=3-x$ if the rest starts with $c$.
+@s a_c | the chance that c comes directly after the point 1 | @716
+= wxm44f1i | Hence (6) \label{bz:li} N a_c \ge x(3-x), \qquad \mathbb P(\text{start
+Equation (6) | $a_c$ is the chance that $c$ comes directly after 1. Then $N\,a_c\ge x(3-x)$. For the start 1, $c$ one place less is good. | For $x=0.4$: $N\,a_c\ge1.04$. | second@4:2
+> $N\,a_c=\mathbb E\bigl(T\cdot\mathbf1_{\text{start }c}\bigr)\ge x\,(3-x)$ | T good places if the rest starts with c
+> $\mathbb P(\text{start }1,c)=\frac{\mathbb E\,(T-1)\mathbf 1}{N}=a_c-\frac xN$ | now 2 must not stand before 1 either
+= pf2rdk1c | \label{bz:li} N a_c \ge x(3-x), \qquad \mathbb P(\text{start with }1,c
+Equation (6) as a formula | It connects the two chances of the child $c$: first in the rest, and directly after 1. | If one is not too small, the other is not too small. | second@5:3
++ Later it shows that a late child gives the special start a chance of more than $0.023$.
+= p5crouy | block 5.2. A rank estimate for a later child
+What Section 5.2 does | It bounds the mean rank of the label before a child. | The result will be: every child has a label of at most 16. | cross@16
++ The idea is the same as in Section 2: compare three neighbours in the numbering.
+= 1d6i8fm2o | We first bound the mean rank of an earlier point in terms of the mean 
+Three points in a row | A point $x$ comes before the child $y$ in the numbering, and $v$ comes after it. The place of $x$ is bounded by the places of $y$ and $v$. | If the child is late, the point before it cannot be late as well. | early@0:0
++ All distances are measured from the common predecessor.
+@s z | the greatest predecessor of y: all other predecessors come before it | @722
+@s y | the point that is examined, for example a child | @722
+@s x | a point with a smaller label than y | @722
+@s v | a point with a larger label than y | @722
+= i8wskct | Let y have a greatest predecessor z .
+A greatest predecessor | $z$ is a predecessor of $y$, and all other predecessors of $y$ come before $z$. | For a child of 1 we have $z=1$. | putback@0,0,1,1:4:0
++ Example: if 1 is before 3 and 3 is before 5, and 5 has no other predecessors, then $z=3$ for $y=5$.
+= b4c2q25 | Take x<y incomparable to y with z\prec x , and a label v>y with z\prec
+Who follows z | $x$ and $v$ must also follow $z$. $x$ has a smaller label than $y$, and $v$ a larger one. | If there is no larger label, $v$ is the ceiling. | early@0:0
++ Here $x$ and $y$ are free, so there is a question between them.
+@s H | the mean place of x minus that of z | @724
+@s W | the mean place of y minus that of z | @724
+@s C | the mean place of v minus that of z | @724
+@s \mu | the average number of places for y | @724
+@s e | the number of allowed lists | @724
+= 12gpo9y2b | Write H=h_x-h_z,\quad W=h_y-h_z,\quad C=h_v-h_z,\quad \mu=e(P)/e(P\sma
+Four numbers | $H$, $W$ and $C$ are the distances of $x$, $y$ and $v$ from $z$. $\mu$ is the average number of places for $y$. | Example: $z$ at 1.3, $x$ at 6, $y$ at 7.5, $v$ at 9 give $H=4.7$, $W=6.2$, $C=7.7$. | putback@0,0,1,1:4:0
++ $\mu$ is one over the chance $a_y$ that $y$ comes directly after $z$.
+= 41xrjb1y | We claim (7) \label{bz:neigh} 5H+4/3\le4W,\qquad 2H\le W-1/3+\mu/3,\qq
+Equation (7) | Four inequalities between these numbers. The last one says: $x$ is at most at about 69 percent of the way from $z$ to $v$. | For $C=10$: $H\le6.9-0.167=6.733$. | early@0:0
++ They hold in each counterexample, for each such group of four points.
+= 1ju566w2e | Use the exponential cone of P\smallsetminus\{y\} , translate z to zero
+Use times, with z at 0 | Take $y$ away. Give all points random times and move everything so that $z$ has the time 0. | Then the first and the last time can move, too. | times@6
++ This is the same method as in Section 2.
+@s \mathbb E_0 | the mean over all lists without y | @727
+@s \mathbb P_0 | the chance if y is taken away | @727
+= 1me79rv1j | Write \mathbb P_0 and \mathbb E_0 for its probability and expectation.
+Chance and mean without y | $\mathbb P_0$ and $\mathbb E_0$ belong to the order without $y$. | Without the small 0 they belong to the full order. | putback@0,0,1,1:4:1
++ In the end everything must be translated back to the full order.
+@s D | the time of x after z, in the order without y | @728
+@s A | the time from z to the first successor of y | @728
+= 5r7pwz1i | Put D=Z_x-Z_z and let A be the time from z to the earliest successor o
+Two times | $D$ is the time of $x$. $A$ is the time of the first successor of $y$. | $y$ can stand anywhere between 0 and $A$. | slots2@2
++ So $A$ is the length of the window for $y$.
+= f14vw01b | Reinsertion weights this law by A/\mu and \mathbb E_0 A^2=2\mu W .
+Weights when y comes back | A list with a long window gives many places for $y$. So it counts more. | The mean of $A^2$ is $2\mu W$, because $y$ lies on average in the middle of the window. | slots2@3
+> $W=\frac{\mathbb E_0(A\cdot A/2)}\mu$ | weight A, mean place A/2
+@s p | the chance that y comes before x, at most 1/3 | @730
+@s b | the mean of D in the order without y | @730
+@s \alpha | the chance that x lies inside the window of y | @730
+= 1ob0ec81l | Set p=\mathbb P(y\mathrel{\triangleleft}x) , b=\mathbb E_0D , \alpha=\
+Three more numbers | $p$ is the chance of "$y$ before $x$". $b$ is the mean of $D$. $\alpha$ is the chance that $x$ lies inside the window. | $x$ has the smaller label, so $p\le\frac13$. | diff@0,0,1,1,7:3:4
++ $\alpha$ is unknown. It will disappear in the end.
+= szj9wg1c | We have \mathbb E_0\min(D,A)=p\mu and H\le p(\mu+b),\qquad b\le p\mu/\
+Two bounds with p | $y$ stands before $x$ in a part of $\min(D,A)$ of the window. From this one gets a bound for $H$ and a bound for $b$. | Example: $p=\frac13$, $\mu=9$, $b=5$: $H\le\frac{14}3\approx4.67$. | early@0:0
++ This is the case $B=\sigma=0$ of Section 2.2, because $x$ always comes after $z$.
+= 1irp5fw1z | Indeed, given A,D>t , the law of (A-t,D-t) is stochastically dominated
+Waiting does not make it longer | If both times are longer than $t$, the rest is not longer than a fresh pair of times. | This was the main step in Section 2.2, too. | tail@10:10
++ "Stochastically dominated" means: each large value is at most as likely.
+= 5cxneq1j | The new cone has z pinned at -t , with x and all successors of y posit
+The picture for this step | Move all times by $-t$. Then $z$ stands at $-t$, and $x$ and the successors of $y$ must be positive. | So only the place of $z$ is different. | times@7
++ The text says here in one short sentence: translate by $-t$.
+= 13ff5h53m | Raising the pin to zero increases every increasing observable of the o
+Lift the point z | If $z$ is moved up from $-t$ to 0, all other times get larger in the mean. | FKG is used with two possible places for $z$. | rival@0,0,1,1,7
++ "Pin" means a point whose time is fixed.
+= cerslb1l | Integrating (A+D-2t)\mathbf 1_{\{A,D>t\}} in t gives AD and proves the
+The trick with the area | Add up $A+D-2t$ over all $t$ below both times. The sum is $A\cdot D$. | This gives the first bound for $H$. | area@7:4
++ In the picture: strips of the lengths $A+D-2t$ fill the area $A\cdot D$.
+= vgrmvc2v | Under the same conditioning the additional restriction A\le t+s is dec
+The window ends soon | Now suppose that the window ends just after $t$. This prefers small times. So the rest of $D$ is still at most $b$ on average. | A condition that prefers small times cannot make a growing quantity larger. | tail@5:10
++ $s$ is the length of a very short interval.
+= v36m6125 | Multiply by the probability of the joint event, integrate in t , divid
+Make the interval very short | Multiply by the chance, add up over $t$, divide by $s$, and let $s$ go to 0. | So one gets a statement about the exact end of the window. | area@6:5
++ This is how a derivative is computed, too.
+= 3cy9201g | Dominated convergence gives \mathbb E_0(D-A)_+\le b(1-\alpha) , as nee
+The part of x behind the window | The mean of how far $x$ lies behind the window is at most $b\,(1-\alpha)$. | $1-\alpha$ is the chance that $x$ lies behind it. | tail@8:12
+> $b=\mathbb E_0\min(D,A)+\mathbb E_0(D-A)_+\le p\mu+b(1-\alpha)$ | inside and behind
+> $\alpha b\le p\mu$ | this is the second bound
+= 1xptktq1e | H=h_x-h_z,\quad W=h_y-h_z,\quad C=h_v-h_z,\quad \mu=e(P)/e(P\smallsetm
+The four numbers as formulas | All three distances are differences of mean places. | $\mu$ is a quotient of two numbers of lists, and also $\frac1{a_y}$. | putback@0,0,1,1:3:0
++ $P\smallsetminus\{y\}$ means: $P$ without $y$.
+= 1atfxy1q | \label{bz:neigh} 5H+4/3\le4W,\qquad 2H\le W-1/3+\mu/3,\qquad \mu\le3C/
+How to read equation (7) | The first two compare $x$ with $y$. The third compares the window with $v$. The last one compares $x$ with $v$. | From the first: $H\le\frac{4W-\frac43}5$. | early@0:0
++ Example $W=6.2$: $H\le\frac{24.8-1.33}5\approx4.69$.
+= oe6iy7n | H\le p(\mu+b),\qquad b\le p\mu/\alpha .
+The two bounds as a formula | In the first one $\mu+b$ is the sum of two mean lengths. | In the second one a small $\alpha$ makes the bound weak. | early@1:0
++ Both contain the factor $p\le\frac13$.
+= 128lqzh2t | For the integer difference f(y)-f(x) each positive mass is at most \al
+Count places | Now look at the whole-number distance from $x$ to $y$. Each positive distance has a chance of at most $\frac\alpha\mu$. | $\frac\alpha\mu$ is the chance that $y$ stands directly after $x$. | diff@0,0,1,1,7:3:4
++ If the distance is known, there is only one place for $y$.
+= ii5p0k33 | The contribution to the mean from positive distances is therefore at l
+Fill the nearest distances | The total chance of positive distances is $1-p$. The mean is smallest if the nearest distances are filled first. | This gives a lower bound for the positive part. | fill@67:12:1
+> $\frac{M}2+\frac{M^2}{2a}$ | M = 1 − p is the total, a = α/μ the limit
+= vvufbm1f | The negative distances have mass \alpha/\mu at -1 by interchange.
+The first negative distance | "$y$ directly before $x$" is as likely as "$x$ directly before $y$". | Exchange the two neighbours. | diff@0,0,1,1,7:3:4
++ So the row of negative distances starts with $\frac\alpha\mu$, too.
+= b9c9um2q | Their magnitudes conditional on the negative side have nondecreasing h
+A row that falls fast | The negative distances form a log-concave row. So the chance to stop at each step never falls. | This is the theorem of Kahn and Saks. | diff@0,0,1,5,7:3:4
++ "Hazard" is the word for the chance to stop at this step, if one has come so far.
+= l8jm6u1h | Thus their contribution in absolute value is at most p^2\mu/\alpha .
+The negative distances add little | Its size is at most $\frac{p^2\mu}\alpha$. | The total chance is $p$, and the mean distance is at most $\frac{p\mu}\alpha$. | wait@40
++ It is subtracted from the positive part.
+= dcsb2m1l | It follows that W-H\ge 1/3+\mu/(9\alpha),\qquad H\le\mu/3+\mu/(9\alpha
+Two inequalities | Together: $W-H$ is at least $\frac13+\frac\mu{9\alpha}$. And $H$ is at most $\frac{4\mu}{9\alpha}$. | Put in $p=\frac13$, the worst case. | early@0:0
+> $\frac{(2/3)^2}{2}-\frac19=\frac29-\frac19=\frac19$ | the factor of μ/α
+> $\frac\mu3=\frac{3\mu}9\le\frac{3\mu}{9\alpha}$ | because α is at most 1
+= pzc1z5z | These give the first two inequalities in (7).
+The first two parts of (7) | From $\frac\mu{9\alpha}\ge\frac H4$ follows $W-H\ge\frac13+\frac H4$. This is the first inequality of (7). | Multiply by 4: $4W-4H\ge\frac43+H$. | early@0:0
+> $H\le\frac\mu3+\frac\mu{9\alpha}\le\frac\mu3+W-H-\frac13$ | the second one
+= m217g018 | W-H\ge 1/3+\mu/(9\alpha),\qquad H\le\mu/3+\mu/(9\alpha)\le 4\mu/(9\alp
+These two bounds as formulas | $\frac\mu{9\alpha}$ appears on both sides. So one can remove it. | In this way the unknown $\alpha$ disappears. | csq@4:2:60
++ This is easier than in Section 2, where Cauchy and Schwarz were needed.
+@s p' | the chance that v comes before y, at most 1/3 | @752
+@s B | the time of v after z | @752
+@s R | how far the window of y reaches beyond v | @752
+= hqnvvh1d | Write p'=\mathbb E_0 R/\mu=\mathbb P(v\mathrel{\triangleleft}y)\le1/3 
+The point v and the window | $B$ is the time of $v$. $R$ is how far the window reaches beyond $v$. $p'$ is the mean of $R$ divided by $\mu$. | It is also the chance that $v$ comes before $y$. So it is at most $\frac13$. | tail@8:10
++ $v$ has the larger label, so it is usually the later one.
+= 1vcstoq12 | FKG gives C=\mathbb E_0(AB)/\mu\ge\mathbb E_0B\ge(1-p')\mu .
+A bound for C | $C$ is at least the mean of $B$, and this is at least $(1-p')\mu$. | The part of the window before $v$ has the mean $(1-p')\mu$, and it is not longer than $B$. | rival@0,0,1,1
+> $C\ge(1-\tfrac13)\,\mu\ \Rightarrow\ \mu\le\tfrac32C$ | the third part of (7)
+= 1g9jwaw | If p'=0 , then 2W\le C and \mu\le C , which imply (7).
+The simple case | If $p'=0$, the window always ends before $v$. Then $2W\le C$ and $\mu\le C$. | Then (7) follows at once: $2H\le\frac C2-\frac13+\frac C3$. | slots2@3
++ $\frac12\cdot\frac56\approx0.417$ is much less than $0.690$.
+@s r | one over the chance that the window ends after v | @755
+= s6766uo | Otherwise put r=1/\mathbb P_0(A>B) .
+A new number r | If $p'>0$, put $r=1$ divided by the chance that the window ends after $v$. | If this chance is $\frac12$, then $r=2$. | tail@10:3
++ In Section 2.3 the same number had the name $a$.
+= 3qoqxl18 | The survival of A-B is log-concave by Prékopa’s theorem.
+The tail of A − B | The logarithm of the chance that $A-B$ is large bends downwards. | The conditions are linear inequalities. So the theorem of Prékopa can be used. | tail@6:6
++ This was used for $T-D$ in Section 2.3.
+= 1np1d2p1n | Its tangent exponential bound at zero gives \mathbb E_0(B-A)_+\ge p'\m
+Use a tangent | A curve that bends downwards lies below its tangent. This gives a lower bound for how far $v$ lies behind the window. | For $r=2$: $1-2+2\log2\approx0.386$. | tail@4:9
++ The mean of $(B-A)_+$ is then at least $0.386\,p'\mu$.
+= 1a6y3yl1u | In detail, for r>1 the survival is bounded by \min(1,e^{-\lambda t}/r)
+The bound in detail | For positive lengths the chance falls at least like $\frac1r\,e^{-\lambda t}$. For negative ones it is at most this and at most 1. | $\lambda$ is the slope of the tangent. | tail@2:12
++ $e$ is here the number $2.718\ldots$, and not a number of lists.
+= 1y8i9bm2l | Integrating on the two sides of zero bounds \mathbb E_0 R above by 1/(
+Add up both sides | On the right side the area is $\frac1{r\lambda}$. On the left side it is $\frac{\frac1r-1+\log r}\lambda$. | Both contain $\lambda$. Dividing them removes it. | tail@12:4
+> $\int_0^\infty\frac{e^{-\lambda t}}r\,dt=\frac1{r\lambda}$ | the right side
+= 1ajvd0ak | The case r=1 is immediate.
+The case r = 1 | Then the bound says only that something is at least 0. | $1-1+1\cdot\log1=0$. | tail@1:1
++ So nothing has to be shown.
++ The chance that the window ends after $v$ is then 1. So $v$ is always inside the window.
+@s u | the number 1.6, where the tangent touches | @761
+= oi4x9319 | Consequently for u=1.6 , C\ge\mu(1-p'r+p'r\log r)\ge\mu(1-p'u+p'r\log 
+A straight line in r | The curve $r\log r$ lies above its tangent at $1.6$. So $C$ has a bound that is linear in $r$. | In Section 2.3 the number was $1.602$. Here $1.6$ is good enough. | inv@2,3,4
++ The tangent is $r\log1.6+r-1.6$.
+= vp595117 | The conditional mean of R given B=s is decreasing in s .
+A later v leaves less | If $v$ comes later, the part of the window behind it is smaller on average. | This is proved as in Section 2.3. | tail@15:5
++ So $B$ and $R$ go in opposite directions.
+= 1tx9vz41y | Indeed, pin v at zero and z at -s and apply FKG to the two choices of 
+Why this is true | Put $v$ at the time 0 and $z$ at $-s$. Compare two values of $s$ with FKG. | If $z$ stands lower, the other times are smaller on average, and so is $R$. | times@8
++ It is the third time that this trick appears.
+= pa8s9kk | Thus \mathbb E_0(BR)\le Cp'\mu .
+The mean of B times R | $B$ and $R$ go in opposite directions. So the mean of $BR$ is at most the product of the means. | The result is $C\,p'\mu$. | csq@6:2:40
++ Example: the pairs (1, 5) and (3, 1): the mean product is 4, the product of the means is $2\cdot3=6$.
+= 1wc7sjj12 | Conditional on R>0 its survival is log-concave.
+The tail of R | If $R$ is positive, its tail has a logarithm that bends downwards. | So very long parts are rare. | tail@10:10
++ This is what one needs to bound the square of $R$.
+= 1mt7ee722 | Integrating the submultiplicative bound for this survival gives \mathb
+The mean of the square of R | The mean square is at most twice the square of the mean. With the chance $\frac1r$ this gives $2r\,(p'\mu)^2$. | $\frac1r\cdot2\cdot(r\,p'\mu)^2=2r\,(p'\mu)^2$. | tail@10:15
++ "Submultiplicative" means: the chance for $a+b$ is at most the product of the chances.
+= iam4b31c | Hence 2\mu W=\mathbb E_0 A^2 \le\mathbb E_0(AB+BR+R^2) \le (1+p')C\mu+
+The square of the time A | $A$ is at most $B+R$. So $A^2\le AB+BR+R^2$. Take means on both sides. | The left side is $2\mu W$. | area@6:6
++ The three terms on the right have been bounded one after the other.
+= 1p06sjm18 | Eliminating p'r\mu gives W\le (1+p')C/2+p'\big(C-\mu(1-p'u)\big)/\log 
+Remove r | Take the bound for $C$ and solve it for $p'r\mu$. Put this into the last line. Then $r$ is gone. | The result is a bound for $W$ with $C$, $\mu$ and $p'$. | late@80:120
+> $p'r\mu\le\frac{C-\mu(1-p'u)}{\log u}$ | from the bound for C
+= 1r3ceg41l | The right side is increasing as p' is raised to 1/3 , since C\ge(1-p')
+Take the largest p′ | The bound grows with $p'$. So one may put in $p'=\frac13$. | For this one needs $C\ge(1-p')\mu$, which is known. | late@100:120
++ Then the unknown number $p'$ is gone, too.
+= 3r68tbv | This gives W\le (2/3+1/(3\log u))C-(1-u/3)\mu/(3\log u).
+The bound for W with numbers put in | $W\le1.3759\,C-0.3309\,\mu$, with rounded numbers. | It is almost the same as equation (3) in Section 2. | late@100:130
+> $\frac23+\frac1{3\cdot0.47}\approx1.3759$ | the factor of C
+> $\frac{1-1.6/3}{3\cdot0.47}\approx0.331$ | the factor of μ
+= p2smv11g | Combine with 2H\le W-1/3+\mu/3 and \mu\le3C/2 to get H\le(7/12+0.05/\l
+The last step | Put this into $2H\le W-\frac13+\frac\mu3$. Then $\mu$ almost disappears, and $H\le0.690\,C-\frac16$. | $-0.331+0.3333$ is only about $0.0024$. | early@0:0
+> $\frac7{12}+\frac{0.05}{0.47}\approx0.5833+0.1064=0.6897$ | smaller than 0.690
+= 14d8teh26 | The bound \log(1.6)>0.4700 follows by taking four terms in the positiv
+A safe value of the logarithm | $\log1.6$ is computed with a series that has only positive terms. Four terms already give more than $0.4700$. | $2\cdot\bigl(\frac3{13}+\frac{(3/13)^3}3+\ldots\bigr)\approx0.470003$. | round@4
++ A sum of positive terms that is cut off is a safe lower bound.
+> $\frac{1+3/13}{1-3/13}=\frac{16}{10}=1.6$ | why 3/13 appears
+= 1dqhbxqm | \mathbb E_0(B-A)_+\ge p'\mu(1-r+r\log r).
+The tangent bound as a formula | The factor $1-r+r\log r$ is 0 for $r=1$ and grows after that. | For $r=3$ it is about $1.296$. | tail@3:9
++ $(B-A)_+$ means: $B-A$ if it is positive, otherwise 0.
+= 106pud8r | C\ge\mu(1-p'r+p'r\log r)\ge\mu(1-p'u+p'r\log u).
+The bound for C as a formula | The first form is exact in $r$. The second one is a straight line in $r$. | At $r=1.6$ both are equal. | inv@2,2,3
++ There the line touches the curve.
+= g4y3gs17 | 2\mu W=\mathbb E_0 A^2 \le\mathbb E_0(AB+BR+R^2) \le (1+p')C\mu+2r(p'\
+The square as a chain | Read from left to right: definition of the window, $A\le B+R$, then the three bounds. | $AB$ and $BR$ together give $(1+p')C\mu$. | area@5:7
++ The mean of $AB$ is exactly $C\mu$, because lists with a long window count more.
+= aesmx9o | W\le (1+p')C/2+p'\big(C-\mu(1-p'u)\big)/\log u .
+The bound with p′ | $\frac{p'}{\log u}$ is the weight of the second part. | For $p'=0$ one gets $W\le\frac C2$. | late@30:100
++ So this formula contains the simple case.
+= 1yorb23m | W\le (2/3+1/(3\log u))C-(1-u/3)\mu/(3\log u).
+The bound with numbers | Here $p'=\frac13$ was put in. | $\frac{1+1/3}2=\frac23$. | late@100:100
++ The factor of $\mu$ is negative: a longer window means an earlier $y$.
+= dw9yvax | For a child with label m\ge4 , use z=1,x=m-1,v=m+1 .
+Use it for a child | Take a child $y$ with the label $m$. Then $z=1$, $x$ is the label before and $v$ the label after it. | All three conditions of the lemma are true. | cross@10
++ Every later point follows 1, so $z=1$ is a predecessor of $x$ and $v$.
+= 11nn60t16 | Then m-2.794\le h_{m-1}\le0.690(m+2.794)+0.310(4/3)-1/6 <0.691m+2.180 
+Two bounds for the same number | The mean rank of the label $m-1$ is at least $m-2.794$ and at most $0.691m+2.180$. | For large $m$ these two do not fit together. | cross@14
+> $h_{m-1}\le0.690\,h_{m+1}+0.310\,h_1-\frac16$ | from H ≤ 0.690 C − 1/6
+> $0.690\cdot2.794+0.310\cdot\frac43-\frac16\approx2.1745$ | smaller than 2.180
+= zwx5ut1r | In particular m\le16 and, for every i<m , h_i\le3.250+0.667i by subtra
+Every child is early | It follows that $m\le16$. And all labels before a child have smaller bounds than usual. | Example $i=8$: $3.250+5.336=8.586$, and the usual bound is $9.794$. | cross@16
+> $m-2.794<0.691m+2.180\ \Rightarrow\ m<\frac{4.974}{0.309}\approx16.1$ | solve for m
+= 1hmolr5l | Also \mu\le1.5(16+1.794)=26.691 .
+A bound for μ | $\mu\le\frac32\,C$, and $C$ is at most $h_{17}\le18.794$ minus $h_1\ge1$. | $1.5\cdot17.794=26.691$. | cross@16
++ So a child comes directly after 1 with a chance of at least $\frac1{26.691}\approx0.037$.
+@s s | the number of named labels | @783
+= 8znyh72h | If s\ge4 and a prefix [s] misses a child c , the probability of starti
+A child that is not named | Suppose the first $s$ labels do not contain the child $c$. Then the start "1, then an outside point" has a chance of at least $0.023$. | In Section 2 the number was $0.021$. | marked@0
++ This will be an extra score in the certificates.
+= rpy6ed1d | Indeed the probability of starting 1,c is a_c-x/N by insertion.
+How the bound starts | The start "1, then $c$" has the chance $a_c-\frac xN$. | This is the second part of equation (6). | second@4:2
++ $c$ is an outside point, so this start is counted.
+= y4pv1qm | Equation (6) gives N a_c\ge x(3-x) .
+Use the first part of (6) | $N\,a_c\ge x(3-x)$. So $\frac xN\le\frac{a_c}{3-x}$. | Then the chance is at least $a_c\cdot\frac{2-x}{3-x}$. | second@5:2
++ Now two cases are treated: small $x$ and large $x$.
+= m2kqg6z | If x\le0.4 , this gives at least (8/13)/26.691>0.023 .
+The first case: x is small | For $x\le0.4$ the factor $\frac{2-x}{3-x}$ is at least $\frac{1.6}{2.6}=\frac8{13}$. | $\frac{8/13}{26.691}\approx0.02306$. | second@3:2
+> $\frac8{13}\approx0.6154,\quad\frac{0.6154}{26.691}\approx0.02306$ | more than 0.023
++ Here $a_c\ge\frac1\mu\ge\frac1{26.691}$ was used, because $\mu\le26.691$.
+= 1unarhr1v | Otherwise T\ge2 gives a_c\ge2x/N , so a_c-x/N\ge x/N>0.4/(2h_2-1) , wh
+The second case: x is large | For $x>0.4$ the chance is at least $\frac xN$, and $N\le2h_2-1$. | $\frac{0.4}{2\cdot3.794-1}\approx0.0607$. This is much more than $0.023$. | second@2:2
++ $T\ge2$ gives $N\,a_c\ge2x$, so $a_c-\frac xN\ge\frac xN$.
+= 1ggiazm12 | m-2.794\le h_{m-1}\le0.690(m+2.794)+0.310(4/3)-1/6 <0.691m+2.180 .
+The chain for the label before | On the left the smallest value, on the right the largest one. | $0.690(m+2.794)$ uses that label $m+1$ is at most $1.794$ too late. | cross@15
++ $\frac43$ is the largest mean rank of point 1.
+= 6l7y9m1f | block 5.3. Two children and the first probabilities after them
+What Section 5.3 does | Now there are exactly two children: 3 and 4. The chances of the first few starts are compared. | The result is equation (8): two inequalities between three starts. | runs@34,3,34,42
++ These inequalities are extra knowledge for the computer.
+@s J | a closed set of points that stands at the beginning | @791
+@s W_J | the chance that a list starts with J in one fixed order | @791
+@s P | the partially ordered set: points with some fixed comparisons | @791
+@s e | the number of allowed lists | @791
+= 136ficn2j | For an ideal J , let W_J=e(P\smallsetminus J)/e(P) denote the probabil
+The chance of a start | $W_J$ is the chance that the list starts with the points of $J$ in one fixed order. All allowed orders of $J$ have the same chance. | After $J$ come the lists of the rest. Their number does not depend on the order of $J$. | start@0,0,1,1,7:3:3
++ Example 0, 0, 1, 1, 7 and $J=\{1,2\}$: 3 of the 11 lists start with 1, 2, and 3 start with 2, 1.
+= 1mvgp1vk | Use masks as subscripts.
+Write sets as codes | The index of $W$ is the code of the set. | $W_{13}$ belongs to $13=8+4+1$, so to the points 1, 3, 4. | mask2@9
++ And $W_7$ belongs to 1, 2, 3, and $W_{11}$ to 1, 2, 4.
+= pfxdwr15 | We prove (8) \label{bz:run} 3W_{13}\le W_7,\qquad 4W_{13}\le3W_{11} .
+Equation (8) | The start 1, 3, 4 is rare. Its chance is at most a third of that of 1, 2, 3, and at most three quarters of that of 1, 2, 4. | If $W_7=0.09$, then $W_{13}\le0.03$. | chainfilm
++ So usually 2 stands among the first three points.
+= 1i72z8px | \label{bz:run} 3W_{13}\le W_7,\qquad 4W_{13}\le3W_{11} .
+The two inequalities | Both compare the set $\{1,3,4\}$ with a set that contains 2. | $W_{13}\le\frac13W_7$ and $W_{13}\le\frac34W_{11}$. | start@0,0,1,1:5:4
++ They hold only in a counterexample with exactly two children.
+@s S | the order without the points 1, 2, 3, 4 | @796
+= oxi4a0y | Take a uniform list of S=P\smallsetminus[4] .
+The rest without four points | $S$ is the order without 1, 2, 3, 4. Take a random list of $S$. | The four points will be inserted later. | runs@34,4,3,42
++ This is the usual method: take points out, look at the rest, put them back.
+@s U | how many points at the start are not above 4 | @797
+@s V | how many points at the start are not above 3 | @797
+@s L | how many points at the start are not above 2 | @797
+@s u | the mean of U | @797
+@s v | the mean of V | @797
+@s l | the mean of L | @797
+= gkx9wt2b | Let U,V,L count the initial strings of points not above 4,3,2 respecti
+Three runs | $U$ counts how many points at the start do not follow 4. $V$ does the same for 3, and $L$ for 2. $u$, $v$, $l$ are the means. | The run ends at the first point that follows. This is the free space for the named point. | runs@3,3,34,42
++ In the picture the gold cells form the runs.
+= fldq6813 | Every point of S is above at least one of 3,4 , so UV=0 .
+Two runs cannot both start | Each point of $S$ follows 3 or 4. So the first point ends at least one of the two runs. | Therefore $U=0$ or $V=0$, and $U\cdot V=0$. | runs@4,34,3,42
++ Example: if the first point follows only 3, then $V=0$ and $U\ge1$.
+@s \alpha | the chance that U is positive | @799
+@s \beta | the chance that V is positive | @799
+= gt81tdx | Set \alpha=\mathbb P(U>0) and \beta=\mathbb P(V>0) .
+Two chances | $\alpha$ is the chance that the first point of $S$ does not follow 4. $\beta$ is the same for 3. | These two events exclude each other. So $\alpha+\beta\le1$. | runs@3,4,34,2
++ The rest, $1-\alpha-\beta$, is the chance that the first point follows both.
+= 1yuiw623f | The continuation probability of either run is bounded above by its ini
+Runs do not get longer easily | The chance that a run goes on is at most the chance that it starts. | The points that end the run are still there, and their chances do not fall. | wait@30
++ This is again the rule about rivals: when other points are gone, the rest has better chances.
+= 3fdiqt1h | Hence u\le\alpha/(1-\alpha),\qquad v\le\beta/(1-\beta), \qquad \alpha+
+Bounds for the mean lengths | A run that starts and goes on with a chance of at most $\alpha$ has a mean length of at most $\frac\alpha{1-\alpha}$. | For $\alpha=0.6$: at most $1.5$. | wait@40
+> $\alpha+\alpha^2+\alpha^3+\cdots=\frac\alpha{1-\alpha}$ | the chances for a length of at least 1, 2, 3, …
+= b6g4ya1l | Initially interpret any infinite upper bound in the extended sense.
+If a chance is 1 | For $\alpha=1$ the bound is infinite. This is allowed for the moment. | Then $\beta=0$, so $v=0$. Later this case is excluded. | wait@60
++ "Extended sense" means: infinity counts as a value.
+= 1lq1luwh | In particular uv\le1 .
+The product of the two means | $u\,v\le1$. | $\frac\alpha{1-\alpha}\cdot\frac\beta{1-\beta}\le1$ because $\beta\le1-\alpha$ and $\alpha\le1-\beta$. | uvl@3
+> $\frac{\alpha}{1-\beta}\cdot\frac{\beta}{1-\alpha}\le1\cdot1$ | exchange the two denominators
++ So if one run is long on average, the other one is short.
+= 1hay4ds1c | u\le\alpha/(1-\alpha),\qquad v\le\beta/(1-\beta), \qquad \alpha+\beta\
+u, v and their product | The last one connects the two chances. | Example $\alpha=0.7$, $\beta=0.3$: $u\le2.33$, $v\le0.43$, and $2.33\cdot0.43\approx1$. | uvl@2
++ So $u$ and $v$ cannot both be large.
+@s F | the number of ways to insert 1, 2, 3, 4 | @806
+@s G | the number of these ways with 3 before 2 | @806
+@s H' | the number of these ways with 4 before 3 | @806
+= 1x6hibq2s | Let F count all completions of the list to P , G those with 3\mathrel{
+Three counts | For a fixed list of $S$: $F$ counts all ways to insert 1, 2, 3, 4. $G$ counts those with 3 before 2, $H'$ those with 4 before 3. | All three depend only on $U$, $V$, $L$. | runs@34,3,34,42
++ In a counterexample $G$ and $H'$ are on average less than a third of $F$.
+@s A | the smaller one of U and L | @807
+@s B | the smaller one of V and L | @807
+= 1v66a6if | Put A=\min(U,L), B=\min(V,L) .
+Two short names | $A$ is the smaller one of $U$ and $L$. $B$ is the smaller one of $V$ and $L$. | They appear when two points share the same free space. | places@2:3
++ Since $U=0$ or $V=0$, at least one of $A$ and $B$ is 0.
+= 1jautn25n | Counting the possible insertions gives \begin{aligned} F&=8+3(U+V)+2L+
+The three formulas | Example $U=V=L=0$: then 1, 2, 3, 4 stand in front of everything, and there are 8 orders. | We tested all three formulas by complete counting in 4000 random examples. They were always right. | runs@342,342
++ The proof puts first 3, 4 and then 1, 2 into the list.
+> $F=8,\ G=3,\ H'=4$ | for U = V = L = 0
+@s T | the place of the first successor of 2 in the list without 1 and 2 | @809
+= t8lpgi25 | Then T=L+2+\mathbf 1_{\{j\le L\}} and there are T+1 completions, with 
+How to count | First 3 and 4 are inserted. Then $T$ is known, and 2 has $T+1$ places. The point 1 stands in front of the rest. | If 3 stands first, 3 comes before 2 in $T-1$ of these cases. | second@4:2
++ If 4 comes first and 3 after $j$ further points, 3 comes before 2 in $T-j-2$ cases, or in none.
+> $T\in\{L+2,\ L+3\}$ | one or both of 3 and 4 stand before the first successor of 2
+= 9g2nd51q | \begin{aligned} F&=8+3(U+V)+2L+(U+V)L+A+B,\\ G&=3+U+2L+UL+A+BL-\tfrac1
+How to read the formulas | Products like $UL$ mean: two points move freely in two runs. | For $U=1$, $V=0$, $L=2$: $F=8+3+4+2+1+0=18$. | runs@3,34,342
++ Then $G=3+1+4+2+1=11$ and $H'=4+0+2+0+0=6$.
+= imluj227 | Both 3\mathbb EH'-\mathbb EF and 3\mathbb EG-\mathbb EF are negative b
+Use the assumption | In a counterexample "3 before 2" and "4 before 3" have chances below $\frac13$. So $3G-F$ and $3H'-F$ have negative means. | The chance is the mean of $G$ divided by the mean of $F$. | runs@34,34,42
++ For all runs of length 0 we get $3\cdot4-8=4>0$. So in a counterexample the runs cannot be short.
+= lp3k6424 | Since 3H'-F+(3G-F)/2 = 9/2+9V/2+3L-3U+ \tfrac32\big(VL+B+BL-B(B-1)/2\b
+A first combination | Add $3H'-F$ and half of $3G-F$. The mean is still negative. This gives $u>\frac32+\frac{3v}2+l$. | The bracket in the formula is never negative, so it can be dropped. | runs@3,3,3,42
+> $\frac92+\frac{9v}2+3l-3u<0$ | the mean without the bracket
+> $u>\frac32+\frac{3v}2+l$ | divide by 3
+@s J | in this part: the small remaining term in 3G − F | @814
+= 1svv3eq20 | Next 3G-F=1-3V+4L+2UL+2A+J,\qquad J=-VL+3BL-\tfrac32 B(B-1)-B. Here J\
+The second formula | $3G-F$ is written with a rest $J$. If $V<L$, the rest is not negative. | For $V\ge L$ one has $J=\frac{L(L+1)}2-L(V-L)$. | runs@4,4,34,42
++ Here the letter $J$ is a number and not a set.
+> $V=1,\ L=3:\ J=-3+9-0-1=5\ge0$ | an example with V < L
+= 1x5vz5kr | If V>L , expose the first L+1 entries.
+Look at the first entries | If $V$ is longer than $L$, look at the first $L+1$ points of the list. Then $L$ is known, and the run $V$ still goes on. | How much longer will it go on? | tail@10:12
++ "Expose" means: we uncover these points and leave the others unknown.
+= n3bjnl1k | The expected remaining length of the V run is at most \beta/(1-\beta)\
+The rest of the run is short | On average it goes on for at most $\frac\beta{1-\beta}\le\frac1u$ more points. | The rule from above holds at each later time, too. | wait@20
++ Since $\frac\beta{1-\beta}\le\frac{1-\alpha}\alpha\le\frac1u$.
+= sy5vv1o | Thus the conditional expected value of J there is at least L(L+1)/2-L(
+So J is not very negative | On average $J$ is at least $-\frac Lu$. | $\frac{L(L+1)}2\ge L$ for $L\ge1$. So $L$ is cancelled and only $-\frac Lu$ remains. | bars2@1
+> $\frac{L(L+1)}2-L\Bigl(1+\frac1u\Bigr)\ge L-L-\frac Lu$ | for L at least 1
+= 1o554kq1l | It follows that \mathbb EJ\ge-l/u , so 3v>1+(4-1/u)l>1+(10/3)l when l>
+A lower bound for v | From the mean of $3G-F$ follows $3v>1+\bigl(4-\frac1u\bigr)l$. Since $u>\frac32$, the bracket is more than $\frac{10}3$. | $4-\frac23=\frac{10}3$. | uvl@8
++ In any case $v>\frac13$. So $\beta$ is not 0, and the case with infinity is excluded.
+= 1oc34ygx | These inequalities and uv\le1 give l<0.11 .
+l is small | $v$ and $u$ grow with $l$. But $u\,v\le1$. So $l<0.11$. | On average hardly any point at the start does not follow 2. | uvl@11
++ This means: the successors of 2 come almost at once.
+= 2bhzqc1m | Indeed at l=0.11 the lower bounds already have product greater than on
+The test at l = 0.11 | $v>\frac{1+0.3667}3\approx0.4556$ and $u>\frac32+0.6833+0.11\approx2.2933$. | The product is about $1.0447$, more than 1. This is impossible. | uvl@10
+> $0.4556\cdot2.2933\approx1.0447$ | larger than the allowed 1
+= s59swf12 | 3H'-F+(3G-F)/2 = 9/2+9V/2+3L-3U+ \tfrac32\big(VL+B+BL-B(B-1)/2\big)
+The combination as a formula | All terms with $U$ and $V$ are collected. The bracket holds the products. | $VL+B+BL\ge\frac{B(B-1)}2$, because $B\le L$. | signs@4,1,1
++ So the bracket is at least 0, as was claimed.
+= 1rsil7s10 | 3G-F=1-3V+4L+2UL+2A+J,\qquad J=-VL+3BL-\tfrac32 B(B-1)-B.
+The remaining term as a formula | $J$ contains only $V$, $L$ and $B$. | Test with $V=2$, $L=1$, so $B=1$: $J=-2+3-0-1=0$. The other form gives $\frac{1\cdot2}2-1\cdot1=0$. | runs@4,42,34
++ Both forms agree.
+= g17outn | We can now show \mathbb EJ\ge0 .
+A better statement | The rest $J$ is not negative on average. Until now we knew only $-\frac lu$. | This will give clean numbers in the end. | uvl@8
++ To prove it, the length of the run $V$ is bounded again, now with more care.
+= 9xqdr82k | On V\ge L , condition on the first L entries in both runs and on the n
+Look at the first L points | Suppose $V\ge L$. The first $L$ points do not follow 2 and do not follow 3. The next point follows 2. | Now one asks how much longer than $L$ the run $V$ is. | runs@4,4,42,3
++ The case that the list is already finished is easy.
+= iaf7ni1m | The original minima contributing to \alpha that are above 2 all remain
+Which points are still there | Some first points of $S$ do not follow 4 but follow 2. None of them has been used. | The points used so far do not follow 2. | rival@0,0,1,1,7
++ They all follow 3, so each of them would end the run $V$.
+= 44da711m | They have combined probability at least \alpha-l>2/3-0.11 and each sto
+Their total chance | Together these points have a chance of at least $\alpha-l$. This is more than $\frac23-0.11\approx0.557$. | $\alpha\ge\frac u{1+u}>\frac23$, because $u>2$. | wait@44
++ The points that do not follow 2 have a chance of at most $l$ to be first.
+= 9jpw1w1r | Conditioning on a successor of 2 can only increase their total probabi
+A condition that helps | We know that the next point follows 2. This makes the chance of these points only larger. | All of them follow 2. So they are a larger part of the points that are left. | rival@0,0,1,1
++ Example: 3 of 5 children play the piano. Among those who play an instrument the share is at least as large.
+= bdn0ir1r | Thus the conditional expected value of V-L is at most (1-2/3+0.11)(1+1
+The mean of V − L | The run goes on with a chance of at most $1-\frac23+0.11\approx0.443$. Then its length is at most $1+\frac1u<1.5$ on average. | $0.4433\cdot1.5\approx0.665<1$. | wait@44
++ So $V-L$ is below 1 on average, and $\frac{L(L+1)}2\ge L\cdot1$. Hence $J$ is not negative on average.
+= kftfqbz | Consequently 3v>1+4l,\qquad u>2+3l,\qquad l<1/12 .
+Three clean inequalities | $3v>1+4l$, then $u>2+3l$, and then $l<\frac1{12}$. | Put the first into the bound for $u$, and then both into $u\,v\le1$. | uvl@8
+> $u>\frac32+\frac{1+4l}2+l=2+3l$ | put in v > (1 + 4l)/3
+> $\frac{1+4l}3\,(2+3l)<1$ | because u·v is at most 1
+> $l=\tfrac1{12}:\ \frac49\cdot\frac94=1$ | here equality is reached
+= vy9rk2b | Since W_7=(1+u)W_{15} , W_{11}=(1+v)W_{15} and W_{13}=(1+l)W_{15} by i
+From the means to the starts | $W_7=(1+u)W_{15}$: if 1, 2, 3 come first, the point 4 can be inserted in $1+U$ places. The other two are similar. | $W_{15}$ is the chance of the start 1, 2, 3, 4 in one fixed order. | start@0,0,1,1:7:4
+> $W_7=(1+u)W_{15}>(3+3l)W_{15}=3W_{13}$ | the first part of (8)
+> $3W_{11}=(3+3v)W_{15}>(4+4l)W_{15}=4W_{13}$ | the second part of (8)
+= 1vpcovzn | 3v>1+4l,\qquad u>2+3l,\qquad l<1/12 .
+The three inequalities together | $u$ is larger than 2, $v$ is larger than $\frac13$, and $l$ is smaller than $\frac1{12}$. | The point 4 can move back far, 3 only a little, and 2 almost not at all. | uvl@5
++ This fits to the numbering: 4 has a larger mean rank than 3, and 3 a larger one than 2.
+@s \lambda_J | the chance of the start J in one order, and then an outside point | @834
+@s s | the number of named labels | @834
+= 131dqz92x | For an ideal J of the first s labels let \lambda_J denote the probabil
+A start and then an outsider | $\lambda_J$ is the chance that the list starts with $J$ in one fixed order and then an outside point follows. | "Outside" means: not one of the first $s$ labels. | start@0,0,1,1,7:3:3
++ This number is not known directly. But it can be computed from the numbers $W$.
+@s J+i | the set J together with the point i | @835
+@s D_i | the set of all points that must come before i | @835
+= 1d8n5u228 | Writing J+i=J\cup\{i\} , we have (9) \label{bz:exterior} \lambda_J=W_J
+Equation (9) | After $J$ comes either a named point or an outside point. So $\lambda_J$ is $W_J$ minus the chances with a named next point. | Only points whose predecessors all lie in $J$ can come next. | start@0,0,1,1,7:1:3
+> $8-3-3=2$ | the example: starts with 1, then not with 2 or 3
+= pvqlf816 | The original minima of S not above 3 have code 9 or 11 .
+Points that do not follow 3 | A first point of $S$ that does not follow 3 must follow 4. Its code is $9=\{1,4\}$ or $11=\{1,2,4\}$. | The codes 1, 2 and 3 are excluded here. | next@0,0,1,1
++ $9=8+1$ and $11=8+2+1$.
+= 1s15ck11j | Their total first probability is \beta\ge\frac{v}{1+v}>\frac{1+4l}{4+4
+The chance of the codes 9 and 11 together | These points are first in $S$ with the chance $\beta$. And $\beta$ is more than $\frac14$. | $v\le\frac\beta{1-\beta}$ gives $\beta\ge\frac v{1+v}$. | uvl@0
+> $v>\frac{1+4l}3\ \Rightarrow\ \frac v{1+v}>\frac{1+4l}{4+4l}$ | the fraction grows with v
+= 1t8vm1g1p | Those of code 9 are not above 2 , so their total first probability is 
+The code 9 is rare | A point with the code 9 does not follow 2. So if it is first, the run $L$ is at least 1. | The chance for this is at most the mean $l$. | wait@8
++ For a length that is a whole number, the chance to be at least 1 is at most the mean.
+= 1xhve3t24 | Thus the group of code 11 alone has total first probability at least (
+The code 11 alone | The points with the code 11 have a total chance of at least $\frac{1+4l}{4+4l}-l$. This is more than $0.223$. | For $l=0$ it is $0.25$, for $l=\frac1{12}$ it is about $0.2244$. | uvl@8
+> $\frac{1+1/3}{4+1/3}-\frac1{12}=\frac4{13}-\frac1{12}\approx0.2244$ | the value at the end
+= 1c2c6cp23 | For either group let A be the labels in that group among [s] , and let
+Two groups of points | Either both codes 9 and 11 with the number $\frac14$, or only 11 with $0.223$. The named points of the group form the set $A$. | The number is called $q$. | mask2@7
++ Here $A$ is a set of labels, and not the smaller one of two runs.
+@s A | the named labels of the group | @840
+@s q | 1/4 or 0.223, a lower bound for the chance of the group | @840
+= 10os6ss32 | By first-probability monotonicity, for every named ideal J containing 
+Equation (10) | After $J$ a point of the group comes next with a chance of at least $q$. This point is named or not. | So $q\,W_J$ is at most $\lambda_J$ plus the named cases. | start@0,0,1,1:15:4
++ $J$ must contain 1, 2, 3, 4, because then all points of the group can come next.
+= 1t8a6ms1u | Indeed every original minimum in the group is still available after de
+Why the chance does not fall | All points of the group are still there after $J$. Other points are gone. | By the rule about rivals the chance of the group does not get smaller. | rival@0,0,1,1,7
++ "Original" means: a first point of $S$, before anything was taken away.
+= 14tx1gbx | Unnamed members contribute to \lambda_J .
+Points of the group without a label | If a point of the group is not among the named labels, it is an outside point. | Then its chance is contained in $\lambda_J$. | marked@0
++ So no member of the group is forgotten.
+= 1qznij51n | \label{bz:exterior} \lambda_J=W_J-\sum_{i\in [s]\smallsetminus J,\ D_i
+How to read equation (9) | The sum runs over all named points that can come next. | The condition $D_i\subseteq J$ says: all predecessors of $i$ are already there. | start@0,0,1,1,7:7:5
++ $J+i$ is short for: put $i$ into the set.
+= 1xf4vp0r | \beta\ge\frac{v}{1+v}>\frac{1+4l}{4+4l}\ge1/4.
+The bound for β as a formula | The last step: $\frac{1+4l}{4+4l}\ge\frac14$, because the numerator is at least a quarter of the denominator. | $4\,(1+4l)=4+16l\ge4+4l$. | uvl@4
++ So already for $l=0$ the group has a quarter.
+= x1j0ky10 | \label{bz:retain} q W_J - \lambda_J -\sum_{i\in A} W_{J+i} \le 0 .
+Equation (10) as a formula | Everything is on one side, and the sum is at most 0. | So it can be used as a score in a certificate. | groups@4:1
++ All scores in this paper have this form: a mean of at most 0.
+= 18t1u32k | block 5.4. Initial scores
+What Section 5.4 does | It describes the first part of the computer search. | From four labels one goes up to nine labels. | funnel@first:0
++ The general inequalities from above are now used many times.
+@s d | the number of children of point 1 | @849
+= 12xgout15 | Start with the codes 0,0,1,1 and counts d\in\{2,\ldots,10\} .
+The start of the search | The codes are 0, 0, 1, 1. The number $d$ of children is not known. All values from 2 on are treated. | For each beginning one keeps a list of the values of $d$ that are still possible. | mask2@1
++ At the start the list is 2, 3, …, 10.
+= ikz5c61m | Here 10 represents all d\ge10 since this first stage ends at label nin
+Ten stands for many | The first stage names at most nine labels. So at most seven children can be named. For $d\ge10$ there is always an unnamed child. | All these cases look the same for the search. | rows4@5
++ So a search with infinitely many values of $d$ becomes finite.
+= 5dl3n62q | At each step append any nonempty ideal of the preceding prefix except 
+How a beginning grows | Add any closed set that is not empty, but not the codes 2 and 3. For the fifth label also the code 1 is excluded. | The codes 2 and 3 do not occur in this section. | next@0,0,1,1
++ For the fifth label 6 codes are left: 5, 7, 9, 11, 13, 15.
+= 1bztz0u1p | Delete total counts smaller than the number of children already presen
+Remove impossible counts | If three children are already named, $d=2$ is impossible. | So the list of possible values gets shorter. | mask2@1
++ This is only a small rule, but the program must not forget it.
+= 1eyft5k1i | Set aside the single case (11) \label{bz:exception} (0,0,1,1,7,7,23),\
+One stubborn case | The beginning 0, 0, 1, 1, 7, 7, 23 with exactly two children is put aside. | It is treated later with more labels. | funnel@second:0
++ $23=16+4+2+1$. So the label 7 follows 1, 2, 3 and 5.
+@s j | the number of named children | @854
+= x9oqnr2f | For a prefix of length s with j children the three tests 0,1,2 apply r
+Three kinds of tests | Test 0 is for all values of $d$. Test 1 is for the case that all children are named. Test 2 is for the case that there are more. | In test 1 and test 2 one has extra information. | marked@0
++ So a harder case can be split into two easier ones.
+= 6bm7ej15 | A successful test removes all counts in its scope.
+When a test succeeds | Then all values of $d$ that belong to this test are removed from the list. | If the list is empty, the beginning is excluded. | states@3
++ Example: test 1 with $j=2$ removes only the value $d=2$.
+= 2u5sj42s | The verification gives the following numbers of distinct prefixes with
+The table of the search | It says how many beginnings are tested and how many survive. | "Distinct" means: each beginning is counted once, even if several values of $d$ are left. | funnel@first:2
++ The stubborn case is not counted here.
+= evedui2h | \begin{array}{rrr} \toprule s&\text{Tested}&\text{Survive}\\ \midrule 
+Read the table | With five labels 6 beginnings are tested, and 2 survive. In the last row nothing survives. | $6\to2$, $20\to7$, $86\to11$, $175\to9$, $188\to0$. | funnel@first:4
++ So the first stage is finished with nine labels.
+= 14dm6xv | \label{bz:exception} (0,0,1,1,7,7,23),\qquad d=2 .
+The stubborn beginning | Codes: 0, 0, 1, 1, 7, 7, 23. | The labels 5 and 6 follow 1, 2, 3. The label 7 follows also 5. | mask2@5
++ And $d=2$: no further child will come.
+= evedui2h.2 | \begin{array}{rrr} \toprule s&\text{Tested}&\text{Survive}\\ \midrule 
+The search table written out | The first column is the number of labels, then the tested and the surviving beginnings. | The numbers first grow, because each survivor has many continuations. | funnel@first:3
++ $2$ survivors have 20 continuations, $7$ have 86.
+@s C_i | the upper bound for the mean place of i that is used | @861
+= mmefb33e | For each test take a nonnegative integer combination of f(i)-C_i and \
+What a test consists of | Take scores of two kinds: place minus its bound, and "later before earlier" minus $\frac13$. Add them with whole-number weights. | In a counterexample each of them has a mean of at most 0. | score2@1
++ This is the same kind of certificate as in Section 2.7.
+= riqnax11 | Initially use C_1=1.334 and C_i=i+1.794 otherwise.
+Starting bounds of the first stage | $C_1=1.334$ and $C_i=i+1.794$ for the others. | $1.334$ is $\frac43$, rounded up. | capdown@0
++ For label 5 this gives $6.794$.
++ These bounds are better than the ones in Section 2 only a little: $1.794$ in place of $1.8$.
+= zpyh7y1r | For test 2 also use 3.250+0.667i at labels i\ge3 , by the existence of
+More bounds if a child is late | In test 2 there is a child with a larger label. Then $h_i\le3.250+0.667i$. | This was shown at the end of Section 5.2. | cross@16
+> $i=8:\ 3.250+5.336=8.586$ | smaller than 9.794
+= ks9yqeu | Visit j=s,\ldots,3 in decreasing order.
+From the last label back | Go through the labels from the last one to the third. | A bound for a later label gives bounds for earlier ones. | capdown@1
++ If one went forwards, one would need several rounds.
+= 1h9328p1g | Decrease C_{j-1} using C_j-0.666 , and also 0.691j+2.180 if j\ge4 is a
+Two rules for the label before | It is at least $0.666$ smaller. And if $j$ is a child, the special bound from Section 5.2 holds for $j-1$. | Example $j=8$: $0.691\cdot8+2.180=7.708$ for label 7. | cross@8
++ The general bound for label 7 is $8.794$. So this helps a lot.
+= 19otjq3a | For each predecessor i of j that is 2 or a child use respectively C_j/
+Half of the way to the successor | A predecessor $i$ lies at most in the middle between its own predecessor and $j$. | For $i=2$ it is $\frac{C_j}2$, and for a child it is $\frac{C_j+1.334}2$. | capdown@4
++ The point 2 has no predecessor, and a child has the predecessor 1 with a mean rank of at most $1.334$.
+= 1pxq7ra13 | In test 2 also allow 0.023-\mathbf 1_{\{f(1)=1,\ f^{-1}(2)\notin[s]\}}
+The special start in test 2 | A child is not named. So the start "1, then an outside point" has a chance of at least $0.023$. | The score is $0.023$ minus 1 or 0. | marked@0
++ This was proved in Section 5.2, too.
+= 7yhqhf4l | In the two tests of type 1 with prefix 0,0,1,1,7,7,11,23 and ninth cod
+Two extra scores | For two beginnings the inequalities (8) are used as well. | They compare the starts 1 3 4, 1 2 3 and 1 2 4. | chainfilm
++ $\mathbf1_{134}$ is 1 if the list starts exactly with 1, 3, 4, and 0 otherwise.
+= 1nzamt2r | They have nonpositive means by (8).
+Why they are allowed | The mean of $\mathbf1_{134}$ is $W_{13}$. So (8) says that both scores have a mean of at most 0. | $3W_{13}-W_7\le0$ and $4W_{13}-3W_{11}\le0$. | groups@3:0
++ Any true inequality can be used as a score in this way.
+= swz7fjx | For ninth code 23 , also allow 5f(8)-4f(9)-f(5)+4/3 .
+One more score | For the ninth code 23 there is one more term with the points 5, 8 and 9. | It comes from the first inequality of (7). | early@0:0
++ $5H+\frac43\le4W$ with $H=h_8-h_5$ and $W=h_9-h_5$.
+> $5(h_8-h_5)+\frac43-4(h_9-h_5)=5h_8-4h_9-h_5+\frac43$ | this is the term in the text
+= 1r1q1ob2e | Its mean is nonpositive by the first inequality of (7) with z=5,x=8,y=
+Why it is allowed | Use (7) with $z=5$, $x=8$ and $y=9$. The first inequality does not need the point $v$. | Label 9 has the code $23=\{1,2,3,5\}$, so 5 is its greatest predecessor. | mask2@8
++ Label 8 has the code 23 as well. So 8 and 9 are free.
+= 1tw0ptk13 | Thus every score has nonpositive expectation.
+All scores fit | So each score in each test has a mean of at most 0. | Then also each sum with positive weights. | score2@2
++ If the computer shows that the sum is positive for each outside order, there is a contradiction.
+= hevbzb3z | Each line in initial.txt lists s , the test, the codes, the rank weigh
+What a line of initial.txt holds | It contains the number of labels, the kind of test, the codes and all weights in a fixed order. | With this description one can write a second checking program. | rows4@2
++ The order must be the same for writing and reading. Otherwise the weights would be mixed up.
+= 19rb3t117 | A final extra weight of zero is used for ninth code 75 .
+A zero at the end | For the ninth code 75 the last extra weight is not needed, so it is 0. | $75=64+8+2+1$. So label 9 follows 1, 2, 4 and 7. | mask2@9
++ With the zero both lines have the same length.
+= 1rfet0gp | block 5.5. Continuation scores
+What Section 5.5 does | It treats the one stubborn beginning with more labels and more inequalities. | The search goes up to eleven labels. | funnel@second:0
++ Now all chances of starts from Section 5.3 are used.
+= d9bkxw1v | For (11) continue by appending any ideal of the prefix with mask great
+How the stubborn case grows | Add any closed set with a code larger than 3. | So the codes 0, 1, 2 and 3 do not appear any more. | next@0,0,1,1,7
++ For the eighth label there are 16 such sets.
+= p0e3cj22 | This is exhaustive because all children are already named and the code
+No case is forgotten | There are no further starting points and no further children, and the codes 2 and 3 are excluded. | So exactly the codes above 3 are left. | next@0,0,1,1
++ "Exhaustive" means: all possibilities are covered.
+= 4tqj302d | At a tested prefix we use nonnegative integer combinations of rank, in
+The scores of this stage | Now there are three kinds: places, "later before earlier", and chances of starts. | The third kind is new. It comes from (8), (9) and (10). | score2@1
++ More true inequalities make it easier to find a contradiction.
+= 6hy6t814 | An unclosed prefix is extended by one more label.
+If a test fails | Then one more label is added, and the longer beginnings are tested. | A longer beginning has more information. | funnel@second:1
++ So the search looks like a tree that is cut at many places.
+= 1466s8a30 | \begin{array}{rrrr} \toprule s&\text{Tested}&\text{Closed}&\text{Survi
+The table of the second stage | The columns: tested, excluded ("closed"), and left over. | $16=7+9$, $190=169+21$, $558=555+3$, $89=89+0$. | funnel@second:3
++ In the last row nothing is left. So the stubborn case is excluded.
+= 1466s8a30.2 | \begin{array}{rrrr} \toprule s&\text{Tested}&\text{Closed}&\text{Survi
+How to read these numbers | The 9 survivors with eight labels have 190 continuations. The 21 survivors with nine labels have 558. | Then only 3 are left, and they have 89 continuations. | funnel@second:2
++ In all $16+190+558+89=853$ beginnings are tested.
+= 1lcmz3w1e | For the rank bounds start with C_1=1.334 and C_i=i+1.794 otherwise.
+Bounds for the places again | The start is the same as in the first stage: $1.334$ and $i+1.794$. | Then the bounds are made smaller with the same rules. | capdown@0
++ The stubborn case uses no late child, because there is none.
+= 18z127f2u | On the single prefix (0,0,1,1,7,7,23,11,119,119) use the improved disp
+Here Section 3 is needed | For one single beginning the better number $1.688$ from Section 3 is used at the labels 8, 9 and 10. | $9+1.688=10.688$ in place of $10.794$. | twocut
++ So the whole Section 3 helps to close this one case.
+= 1xridbbr | Process labels j=s,\ldots,3 in turn.
+The order of the steps | Go through the labels from the last to the third. | In each step the bound $C_j$ is final before it is used. | capdown@2
++ The label before $j$ gets the bound $C_j-0.6666$, if this is smaller.
+= 19ylxf71p | For each i\prec j use C_j-1 at i , and also C_j/2 for minima or (C_j+1
+Bounds for predecessors | A predecessor is at least 1 smaller. For the points 1 and 2 also half of $C_j$ is allowed, and for the children the middle with $1.334$. | "minima" are the points without predecessors. | capdown@3
++ Example $C_j=8$: at most $7$, at most $4$, at most $4.667$.
+= 1cws94g21 | All these reductions follow from the gap inequalities or the first-suc
+Why all this is true | The rules come from the gaps between neighbours and from the insertion rule. | Both were proved before. | putback@0,0,1,1,7:2:0
++ No new idea is needed here.
+= 1xdrw0e26 | In post.txt each line is a JSON pair consisting of the prefix and the 
+The format of the second file | Each line has two parts: the beginning, and a list of all weights that are not 0. | JSON is a simple text format that many programs can read. | rows4@1
++ Writing only the weights that are not 0 keeps the file short.
+= lcqxy72h | Within the list a term has the name in the first position, the weight 
+One term of the list | The name comes first, the weight last, and in between stand the labels or the set. | Example: a term "inv, 7, 5, 12" would mean: weight 12 for "7 before 5". | score2@0
++ With names one can see at once what kind of inequality is used.
+= 1lnge608u | \begin{array}{ll} \toprule \text{Name and parameters}&\text{Term in ex
+The names of the terms | "rank" and "inv" are the known scores. "u", "v", "l" come from the three clean inequalities. "V" and "11" come from equation (10). | The three terms with $W$ are $W_{15}$ times a number that is at most 0. | uvl@6
++ For example $4W_{13}-3W_{11}=W_{15}\,(4+4l-3-3v)=W_{15}\,(1+4l-3v)$.
+> $\frac32W_{11}+W_{13}-W_7=W_{15}\bigl(\tfrac32+\tfrac{3v}2+l-u\bigr)$ | the term "u"
+> $12W_{13}-13W_{15}=W_{15}(12l-1)$ | the term "l"
+= 1ar9p3a1m | By the preceding estimates every score has nonpositive expectation.
+All means are at most 0 | $u>\frac32+\frac{3v}2+l$, $3v>1+4l$ and $l<\frac1{12}$ make the three terms negative. | So all scores of this stage are allowed. | groups@5:2
++ A certificate may combine as many of them as it needs.
+= c9xgi778 | \begin{array}{ll} \toprule \text{Name and parameters}&\text{Term in ex
+The table of names | Left the name in the file, right the term. | $W_{11}$ and the name "11" are different things: one is a chance, the other the name of a kind of term. | uvl@7
++ $J$ is written in the file as a code.
+= nhdx5ew | block 5.6. Checking each exterior order
+What Section 5.6 does | It explains how one certificate is tested for all outside orders. | The method is the one from Section 2.7, with some extra details. | certificate2@2
++ The reader who trusts Section 2.7 will find nothing surprising here.
+= yb6t5x1b | Fix a linear extension of the exterior P\smallsetminus[s] .
+Fix the outside points | Choose one allowed order of all points that are not named. | For each such order the sum of the scores must be positive. | method
++ Then the mean over all lists is positive, too.
+= 11wxmj02y | A named point’s deadline is the number of exterior points before its f
+The deadline, counted from 0 | Count the outside points before its first outside successor. | If this successor is the third outside point, the deadline is 2. | due@1,1,3,4
++ In Section 2.7 one counted from 1. Here one counts from 0.
+= ol7ykf19 | Its slot is the number of exterior points preceding it.
+The slot of a named point | It is the number of outside points that stand before it. | Slot 0 means: before all outside points. | due@1,2,2,4
++ So a point with the deadline 2 may stand in the slots 0, 1 or 2.
+= 13os0r82k | A merged list is legal exactly when its named sublist is a linear exte
+When is a list allowed? | Two conditions: the named points are in an allowed order among themselves, and each one keeps its deadline. | Then all rules hold, also those between named and outside points. | due@1,1,2,3
++ Rules like "outside before named" do not occur, because the named labels are closed.
+= 1akztte1a | In this section alone, slots and deadlines start at zero.
+A different way to count | Only in this section the first slot has the number 0. | In a program counting from 0 is common. | places@1:4
++ One must be careful: the picture shows the numbers from Section 2.7, which start at 1.
+= 17jw12p19 | Adding one recovers the convention of Sections 2 and 6.
+How to translate | Add 1 to each number. Then one has the numbers of Sections 2 and 6. | Slot 0 here is slot 1 there. | due@1,3,3,4
++ The mathematics is the same.
+= 15dhb331i | The points with deadline zero form an ideal containing the mask 1 .
+Points with deadline zero | They must stand before all outside points. They form a closed set, and it contains the point 1. | Every outside point follows 1. | due@1,2,3,4
++ If a point has the deadline 0, its predecessors have it, too.
+= 6j8ykl1w | In initial test 1 all children are named, so the zero ideal contains 1
+In test 1 | All children are named. So the first outside point follows a named child. This child has the deadline 0. | An outside point is no child, so it has a child of 1 below it. | gate@3:1,3
++ So the first set contains 1 and at least one child.
+= 6oqd291c | In the continuation this means it contains mask 5 or mask 9 .
+In the second stage | The children are 3 and 4. So the set contains $\{1,3\}$ or $\{1,4\}$. | The codes are $5=4+1$ and $9=8+1$. | mask2@4
++ The first outside point follows 3 or 4, because each point does.
+= kpugrh1k | In all cases call these required alternatives the starting ideals.
+A name for these sets | They are called starting ideals. One of them must stand before all outside points. | Ideal is the word for a closed set. | gate@2:1,3
++ This is a true condition for the outside orders. So the test needs to look only at orders with this property.
+@s \sigma | the named points, sorted by their deadlines | @909
+= uyql9d34 | Sort the deadlines in a linear extension \sigma of the prefix, putting
+Sort by deadlines | Sort the named points by their deadlines. Put one starting ideal first, with its points in increasing order. | Example: first 1, 3, then the others. | due@1,1,2,4
++ Points with equal deadlines may be sorted as we like, if the rules are kept.
+= xmb3ct1d | This is possible by breaking ties among the zero deadlines.
+Why this is possible | All points of the starting ideal have the deadline 0. No deadline is smaller. | So they can stand at the beginning. | due@1,1,1,3
++ "Breaking ties" means: choosing an order among equal numbers.
+= v89tcr2o | Test every such \sigma with its first b deadlines constrained to zero,
+What is tested | All such sorted orders are tested. For the first $b$ of them the deadline is set to 0. | $b$ is the number of points in the starting ideal: here usually 2. | gate@2:1,3
++ So fewer variables remain, and the test becomes easier.
+@s z_j | the length of block j: how many slots it has | @913
+= pv8ihl1o | Write z_1,\ldots,z_{s-1} for successive differences in the ordered dea
+The differences of the deadlines | Between two neighbours in the sorted order the deadline grows by $z_j$. | The deadlines 0, 0, 2, 3 have the differences 0, 2, 1. | due@1,1,3,4
++ These differences are the variables of the polynomial.
+= f1js1c16 | Block zero consists of the single slot at the start.
+Block zero, counted from 0 | It is only the first slot. | All points with deadline 0 stand there. | due@1,1,1,2
++ Other named points may stand there, too.
+= 1vfjg62v | Block j>0 consists of the next z_j slots.
+The blocks after it | Block $j$ has the next $z_j$ slots. | If $z_j=0$, the block is empty. | due@1,2,2,5
++ Together the blocks contain all slots up to the last deadline.
+@s \pi | an order of the named points | @916
+@s r_j | how many named points stand in block j | @916
+@s t_j | how many named points stand in the blocks 0 to j | @916
+= 19acxvq2h | For each linear extension \pi of the named points let r_j be the numbe
+Cut the order π into pieces | $\pi$ is an allowed order of the named points. Its first $r_0$ points go to block 0, the next $r_1$ to block 1, and so on. | $t_j$ is the number of points up to block $j$. | places@3:3
++ Example $r=(2,0,3)$ gives $t=(2,2,5)$.
+= d227pa28 | An assignment is allowed exactly when t_j\ge\max_{1\le i\le j+1}\opera
+The condition for the deadlines | All points that are due up to block $j$ must be among the first $t_j$ points of $\pi$. | It is enough that the last one of them is. | partial@2:2
++ $\operatorname{pos}_\pi(\sigma(i))$ is the place of the point $\sigma(i)$ in $\pi$.
+= 1c2a599t | In particular r_0\ge b , and r_j=0 for 0<j<b .
+What follows for the first blocks | The first $b$ points of $\sigma$ are due at once. So at least $b$ points stand in block 0. | The blocks 1 to $b-1$ have the length 0. So nothing can stand there. | places@2:0
++ This makes the number of cases smaller.
+@s B_r(z) | the number of ways to put r ordered points into z slots | @919
+= 1kfq1741h | Each block j>0 contributes B_{r_j}(z_j)=\binom{z_j+r_j-1}{r_j} choices
+Count the ways in a block | $r$ points in a fixed order and $z$ slots: $\binom{z+r-1}r$ ways. | For $r=2$ and $z=4$ there are $\binom52=10$. | places@2:4
++ $B_0=1$: if no point is there, there is one way.
+= 1sibylmv | This counts weakly increasing slots.
+What the number counts | It counts rows of slots that never go down. | Two points may share a slot. Then their order is given by $\pi$. | places@2:3
++ Example $z=3$: (1,1), (1,2), (1,3), (2,2), (2,3), (3,3).
+= 17ths5q2p | The a th assigned point in a nonempty block j acquires beyond its rank
+The mean place of a point | Add to the place in $\pi$ all outside points that stand before it on average. | One for the first outside point, all from the earlier blocks, and a part of its own block. | inblock@2:4:1
++ The part of its own block is $\frac{a(z_j-1)}{r_j+1}$ for the $a$-th point.
+= nzedt021 | Indeed the r_j+1 gaps surrounding the chosen slots form a uniform weak
+Why the parts are equal | The chosen slots cut the $z_j-1$ outside points of the block into $r_j+1$ groups. All ways are equally likely, so all groups have the same mean size. | "Weak composition" means: a sum of numbers that may be 0. | inblock@3:5:2
++ Example: 4 outside points and 3 groups: the mean is $\frac43$ for each.
+= 1mc7rn717 | Empty blocks with assigned points have zero weight.
+Points in an empty block | If a block has the length 0 but should hold points, there is no way. | $B_r(0)=0$ for $r>0$. | places@3:0
++ The formula does this by itself.
+= 1rccab62b | The extra events depend only on \pi and r_0 , since precisely r_0 poin
+When the extra events happen | They depend only on $\pi$ and on $r_0$. | Exactly $r_0$ named points stand before the first outside point. | gate@3:1,2
++ Example: the start "1 3 4, exactly" can be seen in $\pi$ and $r_0$ alone.
+= udtx991z | For each W_J use the indicator of the increasing numerical order of J 
+The chance of a start as a score | For $W_J$ take the score 1 if the list starts with the points of $J$ in increasing order, and 0 otherwise. | Its mean is $W_J$. | start@0,0,1,1:7:4
++ For $J=\{1,3,4\}$ the start must be 1, 3, 4.
+= 1ithf5j2u | This representative has the required expectation, even though other or
+Any order would do | One could also choose another allowed order of $J$. The mean is the same. | But in a single group of lists the numbers would be different. | groups@6:0
++ This does not matter. The certificate was made for this choice.
+= iuxycu1c | Replace \lambda_J using (9) before making this substitution.
+First replace λ | $\lambda_J$ is written with equation (9) as a difference of numbers $W$. | Then only starts with named points are left. | start@0,0,1,1,7:5:5
++ So one kind of score is enough for the program.
+= gl6wuo1c | t_j\ge\max_{1\le i\le j+1}\operatorname{pos}_{\pi}(\sigma(i)), \qquad 
+The condition written out | For each block $j$ there is one inequality. | On the right stands a maximum over the first $j+1$ points of $\sigma$. | partial@3:1
++ In Section 2.7 this maximum was called $L_j$.
+= g2dnp4k | 1+\sum_{0<i<j}z_i+\frac{a(z_j-1)}{r_j+1}.
+The extra place as a formula | Three parts: 1, the sum of the earlier blocks, and the part of the own block. | For $z=(2,4)$ and the first of 2 points in block 2: $1+2+\frac33=4$. | inblock@2:4:1
++ To this one adds the place in $\pi$.
+@s U | the sum of the weights in the block | @932
+@s V | the sum of the weights in the block, each times its number | @932
+@s R | the sum of the weights of all later points | @932
+= 3it10b2u | Sum the scores over all allowed assignments and \pi , multiplying by 3
+Add up everything | All scores are multiplied by 3000 or 30000, so that they become whole numbers. | $1.334\cdot3000=4002$, and $\frac13\cdot3000=1000$. | round@3
++ Then the sum over all $\pi$ and all distributions is taken.
+= ffvooj73 | For clarity, if U,V are the sum of the scaled rank weights in block j 
+The contribution of one block | $U$, $V$ and $R$ are sums of weights: in the block, in the block with numbers, and after the block. | The formula has only the two counts $B_r$ and $B_{r+1}$. | places@3:4
++ It is the same formula as in Section 2.7.
+= 1tlr563q | This follows from zB_r=(r+1)B_{r+1}-rB_r .
+The rule behind it | $zB_r=(r+1)B_{r+1}-rB_r$. | Example $r=1$, $z=4$: $4\cdot4=16$ and $2\cdot10-4=16$. | places@1:4
++ It turns a product with $z$ into a sum of counts.
++ One can check it with $B_r=\binom{z+r-1}r$: $(r+1)B_{r+1}=(z+r)B_r$.
+= 18dlwcw2d | The implementation groups orders by the running maxima on the right si
+Group the orders | Many orders $\pi$ have the same maxima. They are put into one group. | Then the condition has to be tested only once for each group. | partial@1:2
++ This saves a lot of time.
+= d3qwmz31 | To sum all groups with maxima at most t_j , increase the cumulative co
+Add up in one direction after the other | The sums over all groups with small enough maxima are made step by step, from right to left. | These are partial sums, as in a table where one adds along the rows and then along the columns. | partial@2:3
++ One pass for each block is enough.
+= cz09mj23 | There is exactly one such sequence from each allowed running maximum v
+Each group is counted once | From each allowed vector there is exactly one way to the target. | So nothing is counted twice and nothing is left out. | partial@3:3
++ Example: from (1,2) to (2,3): first the right number grows, then the left one.
+= 1lp99j6l | (U-V-r_jR)B_{r_j}(z_j)+(V+(r_j+1)R)B_{r_j+1}(z_j)
+The two terms as a formula | It is a product of the numbers of one block. The other blocks are multiplied to it. | If $r_j=0$, then $U=V=0$ and one gets $R\,B_1(z_j)=R\,z_j$. | places@1:5
+> $r=0:\ (0)\cdot1+(0+1\cdot R)\,B_1(z)=R\,z$ | only later points are moved
+@s c_k | the weight of the place k | @939
+@s G_t | the sum of the later weights, each times its distance from t | @939
+= 1l0q9q2f | To identify the tail sums used in complete.cpp, let c_k be the rank we
+The numbers in the program | $c_k$ is the weight of the place $k$. $G_t$ adds the later weights: once, twice, three times, and so on. | Example: weights 3, 1, 2 and $t=1$: $1\cdot1+2\cdot2=5$. | tails@1
++ With these numbers the program can compute all blocks quickly.
+= 8ftxypy | Summing U-V-r_jR over the blocks gives -G_{r_0+1} .
+The first factor | Add up $U-V-r_jR$ over all blocks. The result is $-G_{r_0+1}$. | Each later weight is counted by its distance from the first block. | tails@2
++ So one number replaces a long sum.
+@s p | how many named points stand before the block | @941
+= eabeib26 | For a block starting after p points and ending at t_j , the other coef
+The second factor | For one block the other factor is a difference of two such numbers. | $p$ points stand before the block, $t_j$ up to its end. | tails@3
++ Example with the weights 3, 1, 2, 4, 1, 2 of the picture: $G_1-G_3=31-12=19$.
+= 1hozryv2p | Expand the resulting integer polynomial in the product basis of \binom
+Write it with binomials | $B_r(z)$ is a sum of the simple binomials $\binom z1,\binom z2,\ldots$ with positive factors. | $B_3(z)=z+2\binom z2+\binom z3$. For $z=3$: $3+6+1=10$. | places@3:3
++ Then one can see from the coefficients if the polynomial is positive.
+= 19nl3lt46 | The program either splits an active variable into zero and one plus a 
+Split or verify | If the signs are good, the case is finished. Otherwise one variable is split: $z=0$ or $z=1+z'$. | Each part is then treated in the same way. | split2@2
++ This makes a tree of cases. Its ends are called terminal nodes.
+= 16svmep2m | A terminal test requires a positive constant and nonnegative remaining
+When a case is finished | The constant must be positive, and no other coefficient may be negative. | Before that, some negative terms may be paid by their neighbours. | signs@2,1,3
++ Then the polynomial is positive for all block lengths.
+= ks8xbl39 | A cancellation pays for a negative term with neighboring positive term
+Pay for a negative term | A binomial $\binom zr$ is at most a mixture of its two neighbours. | So a negative term in the middle can be balanced by positive terms on both sides. | pay@2:3:4
++ $k$ can be chosen. It decides how much each neighbour pays.
+> $r=2,\ k=3:\ \binom z2\le\frac12\binom z3+z$ | the inequality for these numbers
+= x2x7be1r | For z\ge r this follows from (z-r-k)(z-r-k+1)\ge0 , and otherwise the 
+Why the payment is enough | The difference of both sides has the factor $(z-r-k)(z-r-k+1)$. This is a product of two neighbouring whole numbers. | Such a product is never negative: one of them is 0, or both have the same sign. | pay@2:3:5
++ For $z<r$ the left side is 0.
+= l22fe116 | The cost of each payment is rounded up to an integer.
+Round the price up | The price must be a whole number. It is rounded up. | So one pays a little too much, never too little. | round@1
++ Example: a price of $4.2$ becomes 5.
+= ov1p4q1s | The program reserves at least one unit of the constant at every cancel
+Keep a small reserve | At each payment at least 1 of the constant is kept. | Then the constant stays positive, as the final test needs. | signs@1,2,3
++ Without this rule the sum could become exactly 0.
+= 1ot94i51f | \binom{z}{r}\le \frac{r+1}{2k}\binom{z}{r+1} +\frac{k+1}{2r}\binom{z}{
+How to read the payment | The numbers $\frac{r+1}{2k}$ and $\frac{k+1}{2r}$ are the prices. | For large $k$ the right neighbour pays less and the left one more. | pay@2:6:7
++ Equality holds for $z=r+k$ and $z=r+k-1$.
+= v4mqaa45 | The integer implementation bounds the absolute sum in each row by the 
+Can a number become too large? | A computer number has a limited size. So the program first computes a bound for all sums. | The bound is: number of orders times the sum of all weights without signs. | bits@0
++ If a number were too large, the computer would give a wrong result without a warning.
+= 15ymc3n1f | It checks that twice this bound fits in a signed 64-bit integer.
+A test for 64 bits | Twice the bound must fit into a whole number with 64 binary digits. | Such numbers go up to about $9.2\cdot10^{18}$. | bits@0
++ $2^{63}=9223372036854775808$.
+= bd8mf121 | This covers the two tail sums as well as the base scores including the
+What the test covers | It covers the numbers $G_t$ and all scores, also those for the starts. | So one test protects all the later steps. | bits@1
++ The factor 2 leaves room for differences of two such numbers.
+= 1744zrl2x | For s\le11 there are fewer than 2^{22} occupancies by counting all wea
+How many ways to fill the blocks | For at most eleven labels there are fewer than $2^{22}$ ways to choose the numbers $r_j$. | $\binom{21}{10}=352716$, and $2^{22}=4194304$. | bits@2
+> $r_0+r_1+\cdots+r_{10}=11$ | eleven numbers with the sum 11
+> $\binom{21}{10}=352716<2^{22}$ | the number of solutions
+= ldbdrt1w | The binomial expansion increases the sum of absolute coefficients by a
+The new form costs little | When the $B_r$ are written with binomials, the sum of all coefficients grows by at most the factor $2^{12}$. | $B_r$ has the factors $\binom{r-1}{k-1}$, and their sum is $2^{r-1}$. | bits@3
++ $2^{12}=4096$.
+= 15dd30t1d | The resulting integers fit into signed 128-bit arithmetic.
+So 128 bits are enough | All factors together need about 100 binary digits. The program has 127. | $62+3.6+22+12\approx99.6$. | bits@3
++ So the numbers of the program are exact.
+= 1uz4k431e | Shifts are checked for overflow and undone in reverse order.
+Changes and back again | When $z$ is replaced by $1+z'$, the coefficients are changed. The program tests that they stay small enough. Later it takes the changes back. | It goes back in reverse order, like taking off shoes and socks. | split2@3
++ So one table can be used for the whole tree of cases.
+= nw900y2b | The cancellation test limits the magnitudes used in payments to 2^{109
+Limits for the payments | In a payment only numbers up to $2^{109}$ and $k$ up to $2^{14}$ are allowed. | $109+14=123$, and this is below 127. | bits@3
++ So also the products in a payment fit.
+= 1dcv7lzj | Run bash run.sh in bzero/.
+How to run these tests | One command starts the tests of this section. They are in the folder bzero. | "bzero" stands for $b=0$: there is no point with the code 2 or 3. | method
++ In Section 1 the number $b$ was introduced for this.
+= 1345k7r27 | The initial tests check 60\,529 deadline orders and 112\,601 terminal 
+The size of the first stage | 60,529 sorted deadline orders and 112,601 final cases are checked. | The deepest branch has 54 splits. | split2@3
++ On average there are fewer than two final cases for each deadline order.
+= 1bhu2vl29 | The continuation checks 329\,304 deadline orders and 716\,171 terminal
+The size of the second stage | 329,304 deadline orders and 716,171 final cases are checked. | The deepest branch has 69 splits. | split2@3
++ That is a little more than two final cases for each deadline order.
+= 15kgeag38 | The positive conditional sums for all fixed exterior orders force a po
+The contradiction | For each outside order the sum of the scores is positive. So its mean is positive. But it can be at most 0. | So each closed beginning is impossible. | groups@7:0
++ This is the same end as in Section 2.7.
+= 2wxhs31k | The two tables exhaust the possibilities, proving the proposition.
+Both searches are finished | Both tables end with 0 survivors. So the case without the codes 2 and 3 cannot occur. | This holds if the program and its data are right. | funnel@second:3
++ We checked the general formulas and the numbers in the text, but we did not run these programs.
+= 1hk17l41z | As in Section 2 all inequalities are written as random variables of no
+What Section 6 does | It collects general remarks that are used in the later sections. | Again each inequality is written as a score with a mean of at most 0. | groups@1:0
++ So all later certificates speak the same language.
+= ky8bufy | Score weights are nonnegative integers.
+Whole-number weights | All weights are whole numbers and not negative. | Then a program can calculate without rounding. | score2@1
++ A negative weight would turn an inequality around. So it is not allowed.
+= 7t95r71n | For example, h_i\le A+\lambda\mathbb P(E) gives the score f(i)-A-\lamb
+An example of a score | The inequality $h_i\le A+\lambda\,\mathbb P(E)$ becomes the score $f(i)-A-\lambda\cdot\mathbf1_E$. | A mean place becomes a place, and a chance becomes 1 or 0. | groups@2:2
++ Equation (5) had this form with $A=8.63$ and $\lambda=14$.
+= 1e2ym0u2o | The individual rank coefficients may be signed, since the conditional 
+Weights of places can be negative | A true inequality can contain a place with a minus sign. This is allowed. | The formulas of Section 2 hold for all numbers $v_i$. | tails@4
++ Example: $5h_8-4h_9-h_5+\frac43\le0$ from Section 5.4.
+= 16zh8cb1a | Return to the one-based slots and deadlines of Section 2.
+Count from 1 again | From now on the first slot has the number 1 again, as in Section 2. | Only Section 5.6 counted from 0. | due@1,2,3,4
++ The reader must switch back.
+@s n | the number of named labels | @973
+= srn23t12 | Fix any extension of the exterior P\setminus[n] .
+One order of the outside points | As before, one order of the outside points is fixed. | Then only the named points move. | places@2:4
++ $[n]$ is the set of the first $n$ labels.
+= w86m4f1j | All legal insertions are equally likely under this conditioning.
+All ways are equally likely | Each allowed way to insert the named points has the same chance. | All allowed lists have the same chance, and we look at a part of them. | places@3:2
++ So means are simple averages over all ways.
+= 5c4f2725 | The predecessors of the first exterior point are exactly the named poi
+Who comes before the first outsider? | The predecessors of the first outside point are exactly the named points with deadline 1. | They must stand before it, and all others may stand after it. | gate@3:1,3
++ So the deadlines tell us everything about this point.
+= l6uixi2b | A gate is an ideal required to be contained in this tied block, with a
+What a gate is | A gate is a closed set that must lie completely before the first outside point. Sometimes one of several gates is enough. | Such a condition comes from the structure of the order. | gate@2:1,3
++ Example from Section 5: $\{1,3\}$ or $\{1,4\}$.
+= metomt1v | Its points can be placed first in increasing label order when sorting 
+The gate comes first | In the sorted deadlines the points of the gate can stand at the beginning, in increasing order. | They all have the deadline 1, the smallest possible one. | due@1,1,2,3
++ So the first block lengths are 0.
+= diaxfa2r | Thus we may test all deadline permutations starting with an increasing
+What must be tested | Only sorted orders that start with a gate have to be tested, and inside the gate all differences are 0. | This is a smaller number of cases. | due@1,1,1,4
++ Fewer cases also mean: the sum has to be positive in fewer situations. So more certificates succeed.
+= xru0032y | If several initial segments of one permutation are gates, a tie on the
+If two gates fit | If one order starts with a short gate and also with a longer one, the short one is enough. | The condition for the longer gate is a special case of it. | gate@4:1,2,3
++ In the special case some more lengths are 0. The test for all lengths contains this.
+@s E_n(A) | the event: the first outsider comes before the last point of A | @981
+= ilodts25 | For a nonempty named set A write E_n(A)=\{\text{the first exterior poi
+A new event | $E_n(A)$ happens if the first outside point stands before the last point of the set $A$. | So not all points of $A$ stand in front of the outsiders. | gate@2:1,3
++ It is a "no" to the question: do all points of $A$ come first?
+= 1lt266l2e | For named order \pi and initial block of size r_0 , the indicator is \
+How to see the event | $r_0$ named points stand before the first outsider. The event happens if the last point of $A$ in $\pi$ has a larger place than $r_0$. | Example: $r_0=2$ and the places of $A$ are 1 and 3: $2<3$, so it happens. | gate@1:1,3
++ So $\pi$ and $r_0$ are enough, as for the other events.
+= 1ca37l81u | These counts for each r_0 can be grouped by the same partial sums as t
+It fits into the fast sum | For each value of $r_0$ these events can be added up together with the other scores. | One uses the same partial sums. | partial@2:0
++ So the new event costs almost no extra time.
+= 1ikean11f | E_n(A)=\{\text{the first exterior point precedes the last point of }A\
+The event as a formula | The curly brackets describe the lists that belong to the event. | If $A$ has only one point $a$, the event says: an outsider stands before $a$. | gate@0:2
++ This will be used in the next sections.
+@s z | - | @484
+@s x | - | @484
+@s z | the sum or the maximum of the two waiting times | @487
+@s w_i | - | @561
+@s G | - | @496
+@s x | the step at which the table is read | @511
+@s h | - | @512
+@s b | - | @512
+@s \theta | - | @512
+@s c | - | @508
+@s s | - | @512
+@s I | - | @519
+@s A | - | @525
+@s B | - | @525
+@s C | - | @525
+@s \rho | - | @519
+@s \eta | - | @524
+@s \kappa | - | @525
+@s d | - | @525
+@s z | - | @525
+@s N | - | @525
+@s u | - | @525
+@s v | an upper bound for the waiting time | @543
+@s \ell | - | @525
+@s x | the distance back, as a lower bound | @565
+@s a | the last waiting time, as a lower bound | @565
+@s y | the last distance, as a lower bound | @565
+@s B | - | @561
+@s A | - | @561
+@s R | - | @561
+@s \lambda | - | @561
+@s a | - | @590
+@s q | - | @500
+@s r | - | @500
+@s j | - | @496
+@s j | how many labels one goes back from m | @530
+@s A | the bound from the table that is tested | @630
+@s A | - | @645
+@s L | - | @645
+@s F | - | @645
+@s I | - | @645
+@s J | a lower bound for the mean place of the label j | @634
+@s J | - | @645
+@s h | - | @645
+@s g | - | @645
+@s a | - | @630
+@s b | - | @630
+@s s | - | @630
+@s G_0 | - | @630
+@s r | - | @646
+@s k | - | @645
+@s n | the number of named labels | @649
+@s p | - | @646
+@s x | - | @672
+@s y | - | @672
+@s u | - | @672
+@s v | - | @672
+@s c | - | @672
+@s t | - | @672
+@s m | - | @672
+@s \eta | - | @672
+@s A | - | @694
+@s A | the space for the first starting point | @697
+@s B | the space for the second starting point | @697
+@s A | - | @699
+@s B | - | @699
+@s x | - | @718
+@s c | - | @718
+@s Q | - | @718
+@s T | - | @718
+@s N | - | @718
+@s t | a time after z | @732
+@s s | the length of a very short interval | @736
+@s s | - | @739
+@s t | - | @742
+@s s | a possible time of v after z | @762
+@s s | - | @764
+@s D | - | @752
+@s b | - | @752
+@s p | - | @752
+@s \alpha | - | @752
+@s e | Euler's number 2.718… | @758
+@s e | - | @760
+@s \lambda | the slope of the tangent | @758
+@s \lambda | - | @760
+@s t | a length | @758
+@s t | - | @760
+@s A | - | @778
+@s B | - | @778
+@s R | - | @778
+@s r | - | @778
+@s u | - | @778
+@s p' | - | @778
+@s m | the label of the child y | @779
+@s x | the chance that the child c is first in the list without 1 and 2 | @783
+@s T | the place of the first successor of 2 in the list without 1 and 2 | @783
+@s N | one more than the mean of T: the average number of places for 2 | @783
+@s Q | the order without the points 1 and 2 | @783
+@s c | a child of the point 1 | @783
+@s H | - | @783
+@s W | - | @783
+@s C | - | @783
+@s z | - | @783
+@s y | - | @783
+@s v | - | @783
+@s x | - | @789
+@s c | - | @789
+@s m | - | @789
+@s N | - | @789
+@s Q | - | @789
+@s \mu | - | @789
+@s s | - | @789
+@s J | a closed set of points that stands at the beginning | @834
+@s F | - | @834
+@s G | - | @834
+@s H' | - | @834
+@s T | - | @834
+@s B | - | @824
+@s A | - | @834
+@s U | - | @832
+@s V | - | @832
+@s L | - | @834
+@s u | - | @847
+@s v | - | @847
+@s l | - | @847
+@s u | the mean of U | @893
+@s v | the mean of V | @893
+@s l | the mean of L | @893
+@s u | - | @896
+@s v | - | @896
+@s l | - | @896
+@s \alpha | - | @847
+@s \beta | - | @847
+@s A | - | @847
+@s q | - | @847
+@s S | - | @847
+@s j | the label whose bound is used | @864
+@s j | - | @890
+@s d | - | @896
+@s b | the number of points in the starting ideal | @911
+@s b | - | @921
+@s z_j | - | @946
+@s z | any whole number that is not negative | @943
+@s z | - | @951
+@s r | the lower number of the binomial | @943
+@s r | - | @951
+@s k | a whole number that we may choose | @946
+@s k | - | @951
+@s U | - | @941
+@s V | - | @941
+@s R | - | @941
+@s p | - | @942
+@s G_t | - | @960
+@s s | - | @966
+@s A | a fixed number | @969
+@s E | any event | @969
+@s \lambda | a fixed positive number | @969
+@s \lambda | - | @971
+@s E | - | @971
+@s A | a set of named points | @981
+@s J | - | @966
+@s k | the number of the bound in the family | @483
+@s k | an exponent from 2 to j | @498
+@s k | the number of the bound that is used | @505
+@s k | - | @513
+@s t | the number of the step in the table | @511
+@s t | - | @525
+@s a | the left end of an interval for ℓ | @505
+@s a | - | @511
+@s j | - | @590
+@s n | the label whose mean place is bounded: 7, 8 or 9 | @602
