@@ -1,0 +1,1286 @@
+@s \Gamma^\theta_{\mu/\nu} | The immanant character: a number for every shuffle, made from the shape $\mu/\nu$ and the partition $\theta$.
+@s \Gamma^{(N)}_{\mu/\nu} | The Stanley–Stembridge character: the case in which $\theta$ is a single row.
+@s \Gamma_h | The character of a staircase $h$: count the shuffles of each kind that fit under it.
+@s \mu/\nu | A skew shape: the boxes of $\mu$ without those of $\nu$.
+@s K_{\theta,\widehat{w}} | The number of fillings of $\theta$ whose content is the list $\widehat w$.
+@s K_{\lambda,c} | The Kostka number: how many semi-standard fillings of $\lambda$ use the number $i$ exactly $c_i$ times.
+@s K_{\theta,c} | The number of semi-standard fillings of $\theta$ with content $c$.
+@s \widehat{w} | The list $\mu+\delta-w(\nu+\delta)$. Its entries are the indices of the $h$ that the shuffle picks in the matrix.
+@s \widehat{h} | It is 1 if a shuffle fits under the staircase $h$, and 0 if not.
+@s h^J | The staircase $h$, lowered by one box in those columns of $J$ where the last entry is a 1.
+@s H_{\mu/\nu} | The Jacobi–Trudi matrix of the skew shape.
+@s h_{\mu/\nu} | A product of homogeneous symmetric functions.
+@s \delta | The list $n-1,\dots,1,0$.
+@s S_n | The symmetric group: all shuffles of $n$ objects.
+@s \mathbb{Z} | The whole numbers, negative ones and 0 included.
+@s \Lambda | The ring of all symmetric functions.
+@s C(w) | All shuffles with the same loop lengths as $w$.
+@s C_n(w) | The shuffles of $n$ objects with the same loop lengths as $w$.
+@s C_{n-1}(w) | The shuffles of $n-1$ objects with the same loop lengths as $w$.
+@s Z_n(w) | The shuffles that commute with $w$. Their number is $n!$ divided by the size of the class.
+@s Z(w) | The shuffles that commute with $w$.
+@s Z_w | The columns in which the shuffle $w$ picks a 1.
+@s z_w | The number of columns in which $w$ picks a 1.
+@s \operatorname{sgn} | The sign: $+1$ for an even number of exchanges, $-1$ for an odd one.
+@s \ell(w) | The number of pairs that the shuffle puts in the wrong order.
+@s \chi^\lambda | The irreducible character of the partition $\lambda$: it cannot be split any further.
+@s \eta^\lambda | It counts the words with content $\lambda$ that a shuffle leaves unchanged.
+@s \phi^\lambda | The monomial virtual character. It reads off the coefficient of $\eta^\lambda$.
+@s \mathrm{Frob} | The dictionary that turns characters into symmetric functions.
+@s \uparrow | Induction: spread a character of a smaller group over a bigger one.
+@s \circ | The induction product: put two groups of objects side by side and spread over all shuffles.
+@s c^\theta_{\lambda\sigma} | A Littlewood–Richardson coefficient, a whole number that is never negative.
+@s c^{\theta}_{\lambda\sigma} | A Littlewood–Richardson coefficient, a whole number that is never negative.
+@s \binom{r-1}{k} | The number of ways to choose $k$ things from $r-1$ things.
+@s S_{\{1,\ldots,i\}} | The shuffles that move only the first $i$ objects.
+@s c_i | The cycle that moves the row $i$ to the last place and shifts the later rows up.
+@s \phi_\sigma | Translate a shuffle by renaming all objects with $\sigma$.
+= 1bq0yx15m | We consider the Schur-positivity of monomial immanants of Jacobi–Trudi
+The question of the paper | A Jacobi–Trudi matrix is a square of polynomials. A monomial immanant is a weighted sum of products from it, a cousin of the determinant. Is every number in the result at least 0, if one special number is? | The special number belongs to the simplest shape, a single row. | imm@phi:0
+= wmpttp2s | We prove that this true for hook-shape Schur functions using combinato
+Yes for hooks | A hook is a shape with one row and one column. For the numbers that belong to hooks the answer is yes. | The proof counts fillings and shuffles. The language comes from representation theory. | hook@4:2:23
++ In the sentence the word "is" is missing after "this". It changes nothing.
+= 8djwil4v | Our main theorem proves that hook-shape immanant characters can be wri
+The main theorem | The complicated character of a hook is a sum of simpler ones. No minus sign appears, and the paper says exactly which simpler ones. | For $\mu/\nu=(3,3,3,1)/(1,1)$ and the hook $(6,1,1)$ the sum has three terms. | total@3331/11:2
+= 13uywzf3b | This resolves a special case of a longstanding conjecture of Stanley a
+Part of an old conjecture | Stanley and Stembridge expected such a sum for every shape $\theta$, not only for hooks. | Here one family of $\theta$ is settled. The other shapes stay open in this paper. | story@1
+= 6f2xp664 | We also provide several simplifications for computing immanant charact
+Also in the paper | Some shortcuts for computing, and cases in which the special number is already known to be fine. | In these cases the result for hooks is complete. | map@p
+= rrb8kti | block 1. Introduction
+Section 1 | The objects, the conjectures and the results, still without details. | All words are explained again, with examples, in Section 2. | story@0
+= a2toss2l | A fundamental class of objects in the theory and construction of symme
+Jacobi–Trudi matrices | They are square tables whose entries are the symmetric functions $h_0=1,h_1,h_2,\dots$ | From them one can build many other symmetric functions. | jt@222/1
+= uldndi38 | They are indexed by skew shapes, which are ordered pairs of partitions
+Skew shapes | One partition is drawn as rows of boxes. A smaller one is cut out at the top left corner. | Skew means that the left edge is no longer straight. | skew@3331/11
+= 6xexvl2a | Jacobi–Trudi matrices are of particular interest as their determinants
+Why these matrices matter | Their determinant is a famous polynomial, the skew Schur function of the shape. | So the determinant hides a counting problem: it counts fillings of the shape. | imm@sgn:0
+= 1bq3lys2q | In the case where the skew shape is simply a partition, the determinan
+Nothing cut out | If the smaller partition is empty, the determinant is an ordinary Schur function. | For $(3,2,2,1,1)$ the matrix has size 5. | jt@32211/0
+= ds447v2c | Schur functions are essential in combinatorics and the representation 
+Schur functions | They are the basic building blocks for symmetric polynomials, and also for the ways in which shuffles can act. | That is why one always asks for the coefficients in Schur functions. | fill@221:221
+= 1oyh4cdx | Less studied is the theory of immanants.
+Immanants | They are less known than determinants. | The definition follows in a moment: one replaces the signs by other weights. | imm@chi:0
++ With the weight "always 1" the immanant is called the permanent. No minus sign is left in its definition.
+= rx8seo35 | A virtual character of the symmetric group is a function from the symm
+Virtual character | Give every shuffle a whole number. Shuffles with the same loop lengths must get the same number. | Conjugacy classes are exactly the sets of shuffles with the same loop lengths. | cyc@2143
+= 1hbtmv1n | In particular, characters of representations are virtual characters.
+Real characters | If shuffles act on a space, the traces of the matrices form such a list of numbers. | So every character is a virtual character. The other direction is wrong. | words@21:213
+= j71fn842 | The sign character of S_n is w \mapsto \operatorname{sgn}(w) , and app
+The determinant | Go through all shuffles $w$. For each one multiply the $n$ entries $m_{i,w(i)}$ and add the product with the sign of $w$. | The printed formula has commas between the entries. They should be read as a product. | imm@sgn:1
+> $m_{11}m_{22}-m_{12}m_{21}$ | $n=2$: two shuffles, one with plus and one with minus
+= z1d72530 | Immanants are analogues of determinants in which the sign character is
+Other weights | Keep the products, but use the values of a virtual character in place of the signs. | The sign itself is a character, so the determinant is one of the immanants. | imm@triv:0
+= 138lvxx34 | When the chosen virtual character is the character of an irreducible r
+Ordinary immanants | The weights are an irreducible character, one that cannot be split. | For three objects there are three of them: always 1, the sign, and one with the values 2, 0, $-1$. | imm@chi:3
+= 1jxybff4j | This paper is motivated by the study of immanants that use virtual cha
+Monomial immanants | The weights are the partners of the monomial symmetric functions. | They are only virtual characters: some values are negative or zero even for the identity. | imm@phi:3
+= nn7nb15 | \det(M) = \sum_{w \in S_n} \operatorname{sgn}(w)m_{1,w(1)},\ldots,m_{n
+The formula for the determinant | $\operatorname{sgn}(w)$ is $+1$ or $-1$. The entry in row $i$ is taken from column $w(i)$. | Every row and every column is used exactly once. | cyc@231
+= cgph125g | Combinatorialists have studied immanants of Jacobi–Trudi matrices, in 
+When are there no minus signs? | One writes the result in monomial or in Schur functions and looks at the coefficients. | For the determinant it is known that all of them are at least 0. | imm@chi:1
+= 1otmvs22p | For any symmetric function this property is referred to as being monom
+Two kinds of positivity | Monomial-positive: no negative coefficient when written in monomials. Schur-positive: the same for Schur functions. | Schur-positive is stronger, since every Schur function is monomial-positive. | fill@32:221
+= 1xsxpha3h | It was originally conjectured by Goulden and Jackson [5] and proven by
+The first result, 1992 | For irreducible weights the immanant has no negative monomial coefficient. | Goulden and Jackson guessed it, Greene proved it. | story@0
++ This is already a strong statement: the weights themselves contain negative numbers, but they never win.
+= 1ll6gpb2y | It was conjectured by Stembridge [16] and proven by Haiman [8] that or
+The second result, 1993 | For irreducible weights there is no negative Schur coefficient either. | Stembridge guessed it, Haiman proved it with deep tools. | story@1
++ For the example of the paper the five coefficients are 1, 3, 4, 2 and 2.
+= 1ex1zts1r | We are here concerned with the following related conjecture of Stembri
+The next question | Now the weights are monomial characters. | This is harder, because these weights are not real characters. | imm@phi:1
++ In the example the weight of a rotation is $-3$. Still the result has only positive coefficients.
+= t33sne1i | Monomial immanants of Jacobi–Trudi matrices are Schur-positive.
+Conjecture 1.1 | For every skew shape, every monomial immanant has Schur coefficients that are at least 0. | In the example with $\phi$ of $(2,1)$ they are 1, 3, 4 and 2. | imm@phi:2
+= 1v2jgn53i | In [16, §4], Stembridge defined a virtual character \Gamma^\theta_{\mu
+A character with two shapes | Stembridge packed all coefficients of $s_\theta$ into one object: a virtual character $\Gamma$ that depends on $\theta$ and on $\mu/\nu$. | Both have the same number $N$ of boxes. (The printed sentence has a stray "with".) | spread@222/1:311
+= 2fncvv1m | The character \Gamma^\theta_{\mu/\nu} is defined in detail in Section 
+Where to find it | The definition comes in Section 2. | You can already think of it as a list with one number for each kind of loops. | count@3344
+= 15nqrqi2m | We call \Gamma_{\mu/\nu}^\theta the immanant character, so named as it
+The name | Because of $\Gamma$ the conjecture can be said without immanants. | One question about polynomials becomes a question about shuffles. | total@222/1:1
++ In the activity you see such a character as a row of numbers, one for each kind of loops.
+= 9cfo163x | \Gamma^\theta_{\mu/\nu} is the character of a permutation representati
+Conjecture 1.2 | $\Gamma$ comes from shuffling words. That is: there are sets of words, and $\Gamma(w)$ counts the words that $w$ leaves unchanged. | Words with a fixed content are the same as cosets of a Young subgroup. A transitive component is a set in which every word can be reached from every other. | words@21:213
+= s9pys81z | Conjectures 1.1 and 1.3 are also stated in [15] using the language of 
+Another language | Stanley and Stembridge stated the same conjectures with symmetric functions. | The dictionary in Section 2 translates between the two. | dual@3
++ On their side one speaks of functions in two sets of variables. The paper prefers characters, because shuffles can be counted.
+= 1fjybjx6i | Perhaps better known (and more often studied, as in [1, 2, 4, 7, 9, 11
+The famous case | If $\theta$ is a single row, Conjecture 1.2 is the Stanley–Stembridge conjecture. | Many papers are about it. It was first stated more generally, and Guay-Paquet showed that this form is enough. | count@2344
++ After this paper Hikita proved this case. The page of this problem in our library says what follows from it.
+= 1i4ck5a1m | Because of this, we call \Gamma^{(N)}_{\mu/\nu} the Stanley–Stembridge
+The simplest characters get a name | For $\theta=(N)$ the character is called Stanley–Stembridge character. | They are the simple pieces into which the others will be split. | count@3444
+= 156zrsh2n | The following conjecture of Stanley and Stembridge reduces Conjecture 
+From all shapes to one row | The next conjecture says: the famous case is enough for everything. | So a proof for single rows would give all $\theta$. | map@l
+= 7ynbbv2i | Every immanant character \Gamma^\theta_{\mu/\nu} is a non-negative int
+Conjecture 1.3 | Every $\Gamma^\theta$ is a sum of Stanley–Stembridge characters. Each may appear several times, but none with a minus sign. | Integral means: with whole numbers. | total@4321/0:2
+= p8s8ra2j | Conjectures 1.1 and 1.3 are proven assuming the skew shape \mu/\nu con
+Known for thin bands | Both conjectures were known if the skew shape contains no $2\times2$ box. | Such a shape is a thin band. Its matrix has very many zeros. | skew@2211/11:2
+= 452g22l | This paper proves the case of Conjecture 1.3 when \theta is a hook-sha
+What is new | Conjecture 1.3 is proved here for every hook $\theta$ and every skew shape. | A hook is $(N-k,1,\dots,1)$: a row of $N-k$ boxes and $k$ boxes below the corner. | hook@5:2:24
+= 96xwnqs | Our main theorem is the following.
+Announcing the main theorem | It follows in the next lines. | The proof fills Section 4. | map@c
++ It is called Theorem 1.4 here and appears again as Corollary 4.3, with all details.
+= xqmcqs1a | Let \theta be a hook-shape partition and \mu/\nu a skew shape.
+Theorem 1.4: the setting | A hook $\theta$ and any skew shape with the same number of boxes. | For instance $(6,1,1)$ and $(3,3,3,1)/(1,1)$, both with 8 boxes. | skew@3331/11
+= 1iyq3r02j | Then the immanant character {\Gamma_{\mu/\nu}^\theta} is a non-negativ
+Theorem 1.4: the claim | The hook character is a sum of Stanley–Stembridge characters, without minus signs. | For the example it is $\Gamma_{2344}+\Gamma_{2334}+\Gamma_{3334}$. | total@3331/11:2
++ The small numbers are staircases: 2344 is short for the heights 2, 3, 4, 4.
+= 7tj2xb33 | Theorem 1.4 is Corollary 4.3 below, which gives an explicit combinator
+Corollary 4.3 says more | Corollary 4.3 says more: it lists the terms of the sum. | Each term belongs to a choice $J$ of $k$ columns. | cut@3331/11:12
+= 1u93qpg18 | We apply Theorem A to prove new cases of Conjecture 1.2.
+An application | If all terms are known to come from shuffling words, so does their sum. | "Theorem A" in this sentence means Theorem 1.4. | map@c
+= 1261f7z1n | Let \theta be a hook partition and \mu/\nu a skew shape such that \mu/
+Corollary 1.5: the setting | A hook and a skew shape of one of two kinds. | The two kinds are listed next. | map@p
++ Both kinds are chosen so that all terms in the sum belong to cases that were proved before.
+= 18htns9e | is pre-abelian, or
+First kind | Pre-abelian is a condition on the staircase of the matrix. | It will be defined in Section 4. The shape $(4,4,4,4)/(1)$ is an example. | pre@4444/1:1
+= de6xzwk | contains no 3\times 3 box.
+Second kind | No square of nine boxes fits into the shape. | Then the staircase of the matrix stays close to the diagonal. | skew@222/1:3
+= 137mke412 | Then Conjecture 1.2 holds for \Gamma^\theta_{\mu/\nu} .
+Corollary 1.5: the claim | For these shapes and every hook, $\Gamma$ comes from shuffling words. | So Conjecture 1.2 holds there. | words@31:2134
++ The words belong to several sets at once: for one $\Gamma$ one may need words with different contents.
+= 9xf1qz1h | Corollary 1.5 is a combination of Corollary 4.8 and Corollary 4.10.
+Two proofs for two kinds | The two kinds are treated one after the other. | Corollary 4.8 is for pre-abelian shapes, Corollary 4.10 for thin ones. | map@d
+= 9krpfv1b | We now give a brief overview of the contents of this paper.
+The plan of the paper | What comes in which section. | The proofs of the shortcuts are at the very end, so that the main idea is not hidden. | map@t
+= 1w69w7u1p | Section 2 gives necessary constructions and definitions for our proofs
+Section 2 | Definitions and small lemmas. | It begins with partitions and ends with staircases. | map@a
++ You will also find the connection between the two forms of the question there, in Lemma 2.9.
+= 3sh1gf3t | Subsection 2.3 in particular contains background material on the conne
+The important part | Staircases, called Hessenberg functions, are needed to understand the proof. | If you read only one part of Section 2, read this one. | stairs@3344:1234
+= 1wlubcz3l | Section 3 contains computational reductions whose proofs are relegated
+Section 3 | Shortcuts: one may drop empty rows and take separate pieces apart. | So it is enough to study shapes in one piece. | empty@1
+= j2g2x43v | Section 4 contains the proof of Theorem 1.4, including an explicit dec
+Section 4 | The proof of the main theorem with an explicit list of terms. | Explicit means: one can write the terms down for any given shape. | cut@3331/11:13
+= yjb2082b | This section also contains several corollaries of interest, including 
+Consequences | Known cases for single rows give new cases for hooks. | This is Corollary 1.5. | map@p
++ No new work on single rows is needed for this. The main theorem does the translation.
+= dx7r7i1b | block 2. Characters, immanants, and Hessenberg functions
+Section 2: the tools | Partitions, tableaux, characters, immanants, staircases. | Each is explained with an example from the paper. | map@h
++ Many of these words appear in other papers of this library as well.
+= 1ivqd4h41 | A partition \lambda of length \ell=:\ell(\lambda) of a positive intege
+Partitions | Write a whole number as a sum of positive numbers, from big to small. The length counts the parts. | $8=6+1+1$ gives the partition $(6,1,1)$ of length 3. | hook@4:2:34
+= xylxdt16 | If \lambda is a partition of n we write \lambda \vdash n .
+The sign ⊢ | $\lambda\vdash n$ is read: $\lambda$ is a partition of $n$. | $(2,1)\vdash3$. | dual@3
+> $4+3+1=8,\quad\text{so }(4,3,1)\vdash8$ | reading the sign with numbers
+= srock92h | The Young diagram of \lambda is a collection of upper-left justified b
+The picture of a partition | One row of boxes for each part, all starting at the left. | Biggest row at the top. | skew@4321/0
++ For $(4,3,2,1)$ this gives a regular staircase of boxes.
+= cnjnvn2z | A standard Young tableau is a filling of a Young diagram with distinct
+Standard fillings | Use each of the numbers $1,\dots,n$ once. They must grow to the right and downwards. | For the shape $(2,1)$ there are two: 1 2 over 3, and 1 3 over 2. | fill@221:221
+= ddfir3g | A semi-standard Young tableau is a filling of those boxes with positiv
+Semi-standard fillings | Numbers may be repeated. Along a row they may stay equal, down a column they must grow. | So the same number never stands twice in one column. | fill@611:2231
+= 17oxjab2x | The content of a semi-standard Young tableau is the list c = (c_1,\ldo
+Content | Count how often each number is used. | The first row 1 1 2 3 3 4 over 2 and 3 has content $(2,2,3,1)$. | fill@611:2231:0
+= 1fxp6rh4g | Given a partition \lambda \vdash n and any sequence of non-negative in
+Kostka number | The number of semi-standard fillings with given shape and given content. | It is 0 if the content cannot be placed, for example if a negative number is asked for. | fill@311:221
+= 1qvqx6z1w | The value K_{\lambda,c} is unaffected by re-ordering the entries of c 
+Order does not matter | One may exchange the entries of the content or drop zeros. The number of fillings stays the same. | This is not obvious, but well known. It will be used many times. | fill@611:1322
+= gu5nzr1s | For example, if c = (4,2,3,1) and c' = (1,2,3,4) then K_{\lambda,c} = 
+An example | $(4,2,3,1)$ and $(1,2,3,4)$ are the same numbers in another order. | So both contents give the same number of fillings, for every shape with 10 boxes. | fill@4321:4231
+= 183i0h0j | Let \theta = (6,1,1) and c = (2,2,3,1) .
+Example 2.1: the data | A hook with 6 boxes in the row and 2 below the corner. Content: two 1s, two 2s, three 3s, one 4. | $2+2+3+1=8$ boxes. | fill@611:2231:1
+= 14z7ncx2t | Then K_{\theta,c} = 3 and the semistandard Young tableaux of shape \th
+Three fillings | The corner is 1. Below it stand two of the numbers 2, 3, 4. | Choosing 2 of 3 can be done in $\binom32=3$ ways, and the row is then determined. | hook@4:2:34
+= svy9y52c | The following lemma shows that Kostka numbers associated to hook parti
+Hooks are special | For general shapes Kostka numbers are complicated. For hooks there is a simple formula. | This is the reason why the paper can treat hooks completely. | hook@5:3:235
+= tgpstx1r | Let \theta = (N-k,1,\ldots,1) be a partition of N and c a content with
+Lemma 2.2: the setting | $r$ counts how many different numbers are really used. | For the content $(2,2,3,1)$ it is 4. | fill@611:2231:2
++ So $r$ is smaller than the biggest number in the content if some numbers have the entry 0.
+= oxxtvrj | Then K_{\theta,c} = \binom{r-1}{k} .
+Lemma 2.2: the formula | Choose $k$ of the $r-1$ numbers other than the smallest. | It depends only on $r$ and $k$, not on how often each number occurs. | hook@4:1:3
+> $\binom{4-1}{2}=3$ | the example with four numbers and two boxes below the corner
+= 12wzzou1b | We may assume that c_1,\ldots,c_r are the nonzero entries of c .
+Proof: ignore zeros | Numbers that are not used can be left out, and the rest can be renamed $1,\dots,r$. | This was the remark about order and zeros. | fill@42:2211
+= 1g3ml8w14 | Consider the \binom{r-1}{k} size- k subsets of \{2,\ldots,r\} .
+The sets to count | All sets of $k$ numbers from $2,\dots,r$. | There are $\binom{r-1}k$ of them. | hook@5:2:35
+> $\binom{4}{2}=6$ | five numbers in use, two boxes below the corner
+= pfnq9i24 | Note that the top-left box in any semi-standard tableaux of shape \the
+The corner is 1 | The smallest number must stand in the corner, since everything grows from there. | So 1 can never be below the corner: it would stand under another 1. | hook@3:1:2
+= 1awtkpe37 | Given a semistandard tableau of shape \theta and content c , the set o
+From a filling to a set | Look at the $k$ numbers in the column below the corner. They are different and none of them is 1. | So they form one of the sets. | hook@4:2:24
+= q8o0knz | This correspondence defines a bijection.
+And back | Given such a set, write it into the column in rising order, and all other numbers into the row. | So fillings and sets correspond one to one. | hook@5:3:234
+= 15v2yoh3l | Given two partitions \mu and \nu such that \ell(\mu) \geq \ell(\nu) an
+Skew shape | $\nu$ must fit inside $\mu$: it has not more rows, and no row is longer. | Then one can cut $\nu$ out of $\mu$. | skew@6544/21
+= 10tq2y01o | The Young diagram of \mu/\nu is the diagram of \mu with the boxes of \
+Its picture | Draw $\mu$ and erase the boxes of $\nu$. | The erased boxes are white in the picture. | skew@5421/32
++ In $(5,4,2,1)/(3,2)$ three boxes are erased in the first row and two in the second one.
+= 1o383n81y | If \mu/\nu is a skew shape, its length \ell(\mu/\nu) is the largest in
+The length of a skew shape | The last row in which a box is left. | Empty rows after it are not counted, empty rows before it are. | skew@54221/322
+= 6vejyr1z | If \mu \vdash N_\mu and \nu \vdash N_\nu then the size of \mu/\nu is \
+The size | The boxes of $\mu$ minus those of $\nu$. | $10-2=8$ for $(3,3,3,1)/(1,1)$. | skew@3331/11
++ The size is what counts for $\theta$: both shapes must have equally many boxes.
+= 27ljs32x | Standard and semistandard tableaux of skew shapes are defined with the
+Fillings of skew shapes | The same rules: rows do not fall, columns grow. | They will be needed in the appendix. | stage@43:2212:2:0
++ In a skew shape the first box of a row may be free on its left side. So more fillings are possible.
+= h89lgs12 | block 2.1. Characters and symmetric functions
+Section 2.1 | Two worlds and the bridge between them: characters of shuffles, and symmetric functions. | One can compute in the world that is more convenient. | table@chi,chi
+= 1c9uq2q2a | Let S_n be the symmetric group on n letters, and C(w) the conjugacy cl
+Three signs | $S_n$: all shuffles. $C(w)$: the shuffles with the same loops as $w$. $Z(w)$: the shuffles that commute with $w$. | The sizes of $C(w)$ and $Z(w)$ multiply to $n!$. | cyc@4231
+> $6\cdot4=24$ | for $4231$: six shuffles with this pattern, four that commute with it
+= 1qi4j4n3a | When the particular symmetric group is not clear from context, we will
+An index for clarity | Later two groups are used at the same time. Then $n$ is written as an index. | $C_3(w)$ and $C_4(w)$ are different sets. | spread@32/1:4
+= epk0tw27 | A virtual character of S_n is a function from S_n to \mathbb{Z} that i
+Virtual character again | A whole number for each shuffle, equal for shuffles with the same loops. | Constant on classes means that only the loop lengths count. | table@fix,sgn
+= 1jh2hpq3h | As conjugacy classes are in bijection with partitions, virtual charact
+Classes are partitions | The loop lengths of a shuffle, written from big to small, form a partition of $n$. | So a virtual character is a short list: one number for each partition. For $n=4$ there are five. | cyc@3142
+= e6p1u31u | We will denote the conjugacy class of S_n associated to \lambda\vdash 
+A name for the class | $C(\lambda)$: all shuffles whose loops have the lengths $\lambda$. | $C((2,1,1))$ in $S_4$ has six elements, the exchanges of two objects. | pairs@211
+= ht68q422 | A virtual character is a character if it arises as the character of a 
+Character | It is a character if the numbers really come from an action of the shuffles on a space. | Then each value is the trace of a matrix. | words@111:213
+= ih37ka1m | The length \ell(w) of a permutation w \in S_n is the number of inversi
+The length of a shuffle | Count the pairs that stand in the wrong order. | In 4231 there are 5: 42, 43, 41, 21, 31. | cyc@4231
++ For the identity it is 0, for the complete reversal $n\dots21$ it is $\frac{n(n-1)}2$.
+= aqk3y51g | The sign character of S_n is defined by \operatorname{sgn}(w) = (-1)^{
+The sign | $+1$ if the length is even, $-1$ if it is odd. | Each exchange of two neighbours changes the length by 1, so it flips the sign. | cyc@2314
+= 1hx6mvw3c | A slightly more complicated example is the character that counts the n
+Count what stays | The number of objects that a shuffle leaves in place. | For $S_3$: the identity has 3, an exchange 1, a full rotation 0. | table@fix,triv
+= e6oy572t | Both are virtual characters, and also happen to be characters of the s
+Both are real characters | The sign comes from an action on a line, the other one from moving $n$ objects around. | So they are called the characters of the sign and of the natural representation. | words@21:132
+= aefw183d | Symmetric functions (with coefficients in \mathbb{Z} ) are formal powe
+Symmetric functions | Polynomials with infinitely many variables that do not change when the variables are exchanged. | For example $x_1+x_2+x_3+\dots$ Formal means that one does not ask for numerical values. | fill@21:21
+= zc5p1d2f | The symmetric functions form a graded ring over \mathbb{Z} denoted by 
+A ring with degrees | They can be added and multiplied. Each has parts of degree 0, 1, 2, and so on. | A basis is a set of building blocks. There are several useful ones. | dual@2
+= bats2s1j | Each of these bases is indexed by partitions of positive integers.
+Partitions as names | In degree $n$ each basis has one element for each partition of $n$. | So in degree 4 there are five building blocks, in every basis. | dual@4
+= 1c2rjdj36 | The bases used herein are the monomial, homogeneous, and Schur symmetr
+Three bases | $m_\lambda$: monomials with the exponents $\lambda$. $h_\lambda$: products of sums of all monomials. $s_\lambda$: Schur functions, which count fillings. | The same function has different coefficients in different bases. | imm@phi:0
+= pns1cs2f | We also make use of the power-sum symmetric functions \{p_\lambda\} , 
+A fourth basis | $p_\lambda$: products of sums of powers, $p_k=x_1^k+x_2^k+\dots$ | One needs fractions with them, for example $h_2=\frac12(p_1^2+p_2)$. That is why $\mathbb Q$ appears. | table@triv,eta21
+= 13e4v6j26 | For more information on the enumerative combinatorics of symmetric fun
+Where to read more | Two books by Richard Stanley. | All facts used here are proved there. | -
++ The first volume is about counting in general, the second one contains the chapter on symmetric functions.
+= zpys0g1k | There is a natural inner product on the space of virtual characters.
+Measure how close two characters are | An inner product gives a number for two characters, like the dot product of two arrows. | It tells how much of one is contained in the other. | table@chi,eta21
+= ysq9hm33 | If \chi and \psi are virtual characters of S_n , the character inner p
+The definition | For two virtual characters of the same $S_n$. | Bilinear: sums and factors can be taken out on both sides. | table@fix,chi
++ For $S_3$ one needs only three values of each character, one for each kind of loops.
+= 1omx6cm1q | \begin{aligned} \langle \chi, \psi \rangle &= \frac{1}{n!} \sum_{w \in
+Multiply and average | Multiply the two values for each shuffle, add over all shuffles, divide by their number. | For the sign with itself: $6/6=1$. | table@sgn,sgn
+= 1omx6cm1q.2 | \begin{aligned} \langle \chi, \psi \rangle &= \frac{1}{n!} \sum_{w \in
+The formula in detail | $\langle\chi,\psi\rangle$ is the average of the products $\chi(w)\psi(w)$. | Because values depend only on the class, one may add class by class. | table@chi,triv
+> $\frac16(1\cdot2\cdot1+3\cdot0\cdot1+2\cdot(-1)\cdot1)=0$ | $\chi^{(2,1)}$ with the character that is always 1
+= 55t7wc2n | Much like \Lambda , the space of all virtual characters of symmetric g
+A ring of characters | Characters of all $S_n$ together can be added and also multiplied. | The multiplication joins characters of $S_k$ and $S_\ell$ to one of $S_{k+\ell}$. | glue@32/1,21/0
+= ck8lbr4h | The induction product of virtual characters \phi of S_k and \psi of S_
+The induction product | Let $\phi$ act on the first $k$ objects and $\psi$ on the other $\ell$. Then spread the result over all shuffles of $k+\ell$ objects. | The arrow up is the sign for this spreading, called induction. | glue@21/0,21/0
+= 14yaayp1y | \phi \circ \psi \coloneqq \left.\left( \phi \times \psi \right)\right\
+How to read the formula | $\phi\times\psi$ lives on the small group $S_k\times S_\ell$. The arrow leads to the big group $S_{k+\ell}$. | Below the arrow stands where one starts, above it where one arrives. | glue@222/1,2/0
+= u3sel11i | There is also an inner product on the ring of symmetric functions.
+The same for symmetric functions | They get an inner product as well. | It is chosen so that the bridge between the two worlds keeps all inner products. | table@eta21,chi
+= 1id29h82u | Let \langle \cdot,\cdot \rangle \colon \Lambda \to \mathbb{Q} be defin
+Schur functions as unit arrows | Declare that the Schur functions have length 1 and are perpendicular to each other. | This fixes the inner product completely. | table@chi,chi
+= 1fynuch3u | With this inner product the monomial and homogeneous functions form du
+Partners | With this choice, $m_\lambda$ and $h_\lambda$ are partners: their inner product is 1, and every $m_\lambda$ is perpendicular to every other $h_\mu$. | Dual bases are like two sets of keys and locks: each key opens one lock. | dual@3
+= 6yv1121x | \langle m_\lambda,h_\mu \rangle = \begin{cases} 1 & \text{if }\lambda 
+The rule in one line | 1 if the two partitions are equal, 0 if not. | So to find the coefficient of $h_\mu$ in a function, take the inner product with $m_\mu$. | dual@2
+= 1s5ubai87 | There is an isometric isomorphism between the ring of symmetric functi
+The bridge | The map Frob turns a character into a symmetric function. For each partition $\mu$ take $p_\mu$, multiply by the value of $\chi$ and divide by $z_\mu$. | Isometric means that inner products do not change. Isomorphism means that nothing gets lost. | dual@4
+= 9czo1m6n | The Frobenius characteristic map sends the characters of irreducible r
+What goes where | Irreducible characters become Schur functions. Counting unchanged words becomes $h_\lambda$. | So $h_\lambda$ stands for shuffling words, and this is what Conjecture 1.2 asks for. | words@22:2143
+= 1dlxfs2i | The monomial symmetric functions are mapped to by virtual characters c
+The monomial ones | The virtual characters that go to $m_\lambda$ are called monomial. | They are the weights of the monomial immanants. | imm@phi3:3
++ For $m_{(3)}$ the values are 0, 0, 3: only the full rotations have a weight.
+= 13vwyvv34 | We fix the notation \mathrm{Frob}^{-1}(s_\lambda) =: \chi^\lambda,\;\;
+Three names | $\chi^\lambda$, $\eta^\lambda$, $\phi^\lambda$ are the partners of $s_\lambda$, $h_\lambda$, $m_\lambda$. | $\mathrm{Frob}^{-1}$ goes back over the bridge. | table@eta21,phi21
+> $\eta^{(2,1)}=(3,1,0),\quad\phi^{(2,1)}=(0,2,-3)$ | values for the identity, an exchange, a rotation
+= 6qodr02l | Since the \{\chi^\lambda\} are characters of irreducible representatio
+Irreducible | $\chi^\lambda$ belongs to an action that cannot be split into smaller ones. | Test: the inner product with itself is 1. | table@sgn,chi
+= 8pdrxz3d | Since the \{\eta^\lambda\} correspond to induced characters of the tri
+Induced trivial | $\eta^\lambda$ counts words that stay unchanged. | It starts from the character that is always 1 on a Young subgroup, that is, shuffles which move only equal letters. | words@211:2134
+= mfixbi1n | As such, if \chi is a virtual character of S_n , the following are equ
+Three ways to say one thing | The next three statements mean the same for a virtual character. | One can use the form that fits best. | words@31:2134
++ Two of them speak about shuffles, one about symmetric functions.
+= 1kuwuwd21 | \mathrm{Frob}(\chi) \coloneqq \sum_{\mu \vdash n} z_\mu^{-1} \chi(\mu)
+The bridge as a formula | $z_\mu$ is the number of shuffles that commute with one of type $\mu$. | $\lvert C(\mu)\rvert$ is the size of the class, so $z_\mu=n!/\lvert C(\mu)\rvert$. | cyc@2143
+> $z_{(2,2)}=\frac{24}{3}=8$ | three shuffles of four objects have two loops of length 2
+= 14pbz2b2o | \mathrm{Frob}^{-1}(s_\lambda) =: \chi^\lambda,\;\; \mathrm{Frob}^{-1}(
+The three partners | From left to right: Schur, homogeneous, monomial. | The sign $=:$ says that the name on the right is new. | dual@3
++ For partitions of 3 there are three of each, so nine characters. You can compare them in the tables.
+= 1ngw74a3m | \chi is the character of a permutation representation of S_n whose tra
+First form | $\chi$ counts unchanged words, for some collection of word sets. | A Young subgroup consists of the shuffles that move letters only among equal ones. | words@21:213
+= rq03vp31 | { \mathrm{Frob}(\chi) = \sum_{\lambda \vdash n} c_\lambda h_\lambda} w
+Second form | Over the bridge: a sum of $h_\lambda$ with whole coefficients that are at least 0. | This is called $h$-positive. | count@3344
++ For $h=(3,3,4,4)$ the function is $8h_4+4h_{31}$.
+= 197jem720 | { \chi = \sum_{\lambda \vdash n} c_\lambda \eta^\lambda} where every c
+Third form | The same without the bridge: a sum of $\eta^\lambda$. | For $h=(3,3,4,4)$ it is $8\eta^{(4)}+4\eta^{(3,1)}$. | count@3344
++ So the character counts the unchanged ones among 8 sets with one word and 4 sets with four words.
+= u9o4u3j | Recall that \{h_\lambda\} and \{m_\lambda\} are dual bases in symmetri
+Partners again | Because $h$ and $m$ are partners, so are $\eta$ and $\phi$. | So the inner product with $\phi^\lambda$ gives the coefficient of $\eta^\lambda$. | dual@4
+= g597144 | For more information on the correspondence between symmetric functions
+Books | Sagan for characters of shuffles, Stanley for symmetric functions. | The paper uses them as a reference for all standard facts. | -
+= 16u1owg13 | block 2.2. Immanants and the immanant character
+Section 2.2 | Now the two central objects are defined exactly: immanants and the immanant character. | They are connected by Lemma 2.9. | imm@phi:0
++ After this section the conjectures of the introduction are precise statements.
+= 1coa3st2p | An immanant is a generalization of the determinant where the sign char
+The idea in one sentence | Take the determinant and exchange the sign for another weight. | Everything else in the formula stays. | imm@phi1:0
++ In the activity choose another weight and watch how only the coloured numbers change.
+= lepx5f30 | Let M = [m_{ij}]_{1\leq i,j \leq n} be an n\times n matrix with entrie
+Definition 2.4: the data | A square table $M$ and a virtual character $\chi$. | The entries may be numbers or polynomials: one only needs to add and multiply them. | jt@222/1
+= 8eghn31x | The immanant of M with respect to \chi is \chi[M] \coloneqq \sum_{w \i
+Definition 2.4: the immanant | For each shuffle multiply the entries $m_{i,w(i)}$, weight the product by $\chi(w)$, and add. | For $n=3$ there are 6 products, for $n=4$ already 24. | imm@chi:3
+= qdaglz52 | When \chi = \chi^\lambda is the character of an irreducible representa
+Two kinds | Ordinary: the weight is irreducible. Monomial: the weight is a $\phi^\lambda$. | The first kind is understood since 1993, the second is the subject here. | imm@phi:3
+= 1213vri11 | \chi[M] \coloneqq \sum_{w \in S_n} \chi(w) m_{1,w(1)}\cdots m_{n,w(n)}
+Reading the formula | The square brackets $\chi[M]$ say: apply $\chi$ to the table, not to a shuffle. | In each product every row and every column occurs once. | imm@sgn:3
+= 1x0khzx1x | We consider matrices of symmetric functions, particularly Jacobi–Trudi
+Which tables | The entries will be symmetric functions, in the pattern of Jacobi and Trudi. | Then the immanant is a symmetric function, and one can ask for its Schur coefficients. | jt@3331/11
+= 1vw1y9zs | Let \mu/\nu be a skew shape of length n .
+Definition 2.5: the shape | A skew shape with $n$ rows gives a table of size $n$. | One row of the table for each row of $\mu$, one column for each row of $\nu$. | skew@222/1
+= 794pv343 | The Jacobi–Trudi matrix H_{\mu/\nu} associated to \mu/\nu is the n \ti
+Definition 2.5: the entries | In row $i$ and column $j$ stands $h$ with an index made from $\mu_i$, $\nu_j$ and the position. | We think the printed index has a sign turned round: it should be $\mu_i-\nu_j+j-i$. | jt@222/1
++ The paper itself uses $j-i$ later, in the definition of the staircase, and its examples fit only to $j-i$. In row 1 and column 2 of the next example: $2-0+2-1=3$, and $h_3$ is printed.
+= 4j08z715 | We set h_0 = 1 , and if \mu_i-\nu_j+i-j < 0 then we set h_{\mu_i-\nu_j
+Two conventions | Index 0 gives 1, a negative index gives 0. | So the table contains ones and zeros in its lower left part. | jt@32211/0
+= 1c7y3a5w | H_{\mu/\nu} \coloneqq [h_{\mu_i-\nu_j+i-j}]_{1\leq i,j\leq n}.
+The table in one line | The index grows by one or more with each step to the right, and falls with each step down. | With $j-i$ in place of the printed $i-j$, see the sentence before. | jt@4321/0
+= 1qmgcn12g | The following are some (virtual) characters of S_3 and the Jacobi–Trud
+Example 2.6 | Some characters of $S_3$ and the table for $(2,2,2)/(1)$. | The picture shows all six products at once. | imm@sgn:0
++ Six shuffles, but two of them meet the 0 in the lower left corner. So only four products are left.
+= 1g1gyq41h | Note that \phi^{(2,1)} is the monomial character corresponding to m_{(
+The weight $\phi^{(2,1)}$ | It has the values 0, 2, $-3$ for the identity, the exchanges and the rotations. | It is the partner of the monomial function $m_{(2,1)}$. | table@phi21,triv
+= 1weqsz71c | { \qquad H_{(2,2,2)/(1)} = \begin{bmatrix} h_1 & h_3 & h_4 \\ 1 & h_2 
+The table | Row 1: $h_1,h_3,h_4$. Row 2: $1,h_2,h_3$. Row 3: $0,h_1,h_2$. | The 1 in row 2 is $h_0$, the 0 in row 3 has the index $-1$. | jt@222/1
+= 160brvv13 | Computing the associated immanants, we obtain
+Three results | The same table with three different weights. | You can switch between them in the activity. | imm@sgn:0
++ The first result is a single Schur function, because the first weight gives the determinant.
+= 13xswkr49 | \begin{aligned} \operatorname{sgn}\left[H_{222/1}\right] &= s_{(2,2,2)
+The three immanants | Sign: only one Schur function. $\chi^{(2,1)}$: five terms. $\phi^{(2,1)}$: four terms. No coefficient is negative. | We recomputed all three and got the same. | imm@chi:0
+= 13xswkr49.2 | \begin{aligned} \operatorname{sgn}\left[H_{222/1}\right] &= s_{(2,2,2)
+From $h$ to $s$ | In the family $h$ there are minus signs, in the family $s$ they disappear. | Each $h_\lambda$ is a sum of Schur functions with Kostka numbers as coefficients. | imm@phi:0
+> $2(h_{32}+h_{311})-3h_{41}=2s_{311}+4s_{32}+3s_{41}+s_5$ | the coefficient of $s_5$: $2+2-3=1$
+= krl45c2n | The determinants of H_{\mu/\nu} are well studied, as by the Jacobi–Tru
+The determinant has a name | $\det H_{\mu/\nu}$ is the skew Schur function. This is the Jacobi–Trudi identity. | So the determinant counts fillings of the skew shape. | imm@sgn:0
+= 1win7jq1j | In particular if \nu = \emptyset then \det (H_{\mu/\nu}) = s_\mu is a 
+Without a cut | For $\nu=\varnothing$ one gets the Schur function of $\mu$. | This is a formula for Schur functions by determinants. | jt@4321/0
++ For $(4,3,2,1)$ one needs a determinant with four rows, that is, 24 products.
+= 4bzj5p2k | Skew-Schur functions are known to be Schur positive, a fact that follo
+A positive result | Skew Schur functions are sums of Schur functions with coefficients that are at least 0. | The coefficients are counted by the Littlewood–Richardson rule. | stage@43:2212:2:0
+= 110vzgpm | Recall that Haiman proved
+A quotation | Next comes Haiman's theorem of 1993. | It is quoted without proof. | story@1
++ The proof uses a deep result about polynomials attached to pairs of shuffles, the Kazhdan–Lusztig polynomials.
+= 1dok8nw1i | Ordinary immanants of Jacobi–Trudi matrices are Schur-positive.
+Theorem 2.7 | With an irreducible weight all Schur coefficients are at least 0. | In the example: 1, 3, 4, 2 and 2. | imm@chi:0
+= j70kyr3s | Conjecture 1.1 considers whether monomial immanants of Jacobi–Trudi ma
+The question again | Conjecture 1.1 asks the same for the weights $\phi^\lambda$. | These weights are not sums of irreducible ones, so the theorem does not help directly. | table@phi21,chi
+= 1wqfp0p1z | To study Conjecture 1.1, we introduce a character originally defined b
+A helper | All coefficients of one $s_\theta$ are collected in a single character. | It was introduced by Stembridge. | spread@222/1:32
++ Usually one would compute one immanant and look at all its coefficients. Here one fixes a coefficient and looks at all immanants.
+= 1vveblw1d | Let \theta \vdash N , and \mu/\nu a skew shape with \left¦\mu/\nu\righ
+Definition 2.8: the shapes | $\theta$ and $\mu/\nu$ have the same number of boxes, $N$. | $\theta$ says which Schur coefficient we look at. | fill@311:221
++ Otherwise $s_\theta$ and the immanant would have different degrees, and the coefficient would be 0.
+= ywqwyy10 | Let n be at least the length of \mu/\nu , and w \in S_n .
+How many objects | $n$ is at least the number of rows. Often it is exactly that. | More objects are allowed and add empty rows. | spread@222/1:5
+= apcc2l2p | Let \delta \coloneqq (n-1,\ldots,1,0) , and let w \in S_n act on integ
+A staircase of numbers and a rule | $\delta$ is $n-1,\dots,1,0$. A shuffle moves the entries of a list to new places. | The entry at place $j$ goes to place $w(j)$. So at place $i$ one finds the entry number $w^{-1}(i)$. | cyc@2314
+= 10a6jrt1b | The immanant character \Gamma^\theta_{\mu/\nu} is the function
+Definition 2.8: the character | The next formula defines the value of $\Gamma$ for every shuffle. | It depends only on the loops of $w$. | total@222/1:1
++ For $S_4$ it is a list of five numbers, for $S_5$ a list of seven.
+= 1u862q11o | \Gamma^{\theta}_{\mu/\nu}(w) = \frac{n!}{\left¦C(w)\right¦} \sum_{w' \
+Formula (1) | Go through all shuffles $w'$ with the same loops as $w$. Each gives a list of indices and so a Kostka number. Add them and multiply by $n!/\lvert C(w)\rvert$. | The list $\mu+\delta-w'(\nu+\delta)$ contains exactly the indices that $w'$ picks in the matrix. | jt@222/1:213
+= 10nzdrs1p | We will denote \mu + \delta-w'(\nu+\delta) as \widehat{w'} when \mu , 
+A hat for the list of indices | $\widehat{w'}$ is the list of indices. | For $w'=213$ in the example: $3,0,2$. | jt@222/1:213
++ The three numbers add up to 5, the number of boxes of $(2,2,2)/(1)$.
+= t7ym3j20 | The following is stated in [16] and we include the proof here for the 
+A known lemma | Stembridge stated it. The proof is short and is repeated here. | It connects $\Gamma$ with the immanants. | imm@phi:0
++ The paper calls this step the connection between two of the conjectures.
+= 70ftjcr | Let \phi be any virtual character.
+Lemma 2.9: the weight | Any virtual character $\phi$. | It need not be monomial. | table@phi3,eta21
++ For example it can be the sign. Then the lemma speaks about the determinant.
+= crpgsa34 | Then the inner product \langle\Gamma^\theta_{\mu/\nu},\phi\rangle is t
+Lemma 2.9: the claim | The inner product of $\Gamma^\theta$ with $\phi$ is the number in front of $s_\theta$ in the immanant with weight $\phi$. | So one character $\Gamma^\theta$ knows this number for all possible weights. | imm@phi:0
+= 1rg3g6y2c | First, the coefficient of s_\theta in the Schur expansion of h_\lambda
+Proof: $h$ in terms of $s$ | $h_\lambda$ contains $s_\theta$ exactly $K_{\theta,\lambda}$ times. | This is a standard fact: the coefficient counts fillings. | fill@32:221
+> $h_2h_1=s_3+s_{21}$ | $K_{(3),(2,1)}=1$ and $K_{(2,1),(2,1)}=1$
+= r00j8dp | Let \phi be a virtual character.
+A weight | Let $\phi$ be given. | Now both sides are computed. | table@phi21,fix
++ It takes the role of the weight in the immanant.
+= yskwso1d | The character inner product of \Gamma^\theta_{\mu/\nu} with \phi is
+The left side first | Insert the definition of $\Gamma$ into the inner product. | The next line does it. | table@phi21,eta21
++ There will be a sum over $w$ and inside it a second sum over the class of $w$.
+= 96fbc754 | \begin{aligned} \left\langle \Gamma^\theta_{\mu/\nu}, \phi \right\rang
+Three lines | First the inner product, then formula (1) inserted, then the double sum is simplified. | In the double sum every shuffle occurs once for each member of its class. This cancels the division by $\lvert C(w)\rvert$. | table@phi3,triv
+= 96fbc754.2 | \begin{aligned} \left\langle \Gamma^\theta_{\mu/\nu}, \phi \right\rang
+Why the last step works | For a fixed $w'$ the outer sum runs over all $w$ in the same class, and $\phi(w)=\phi(w')$. There are $\lvert C(w)\rvert$ of them. | So the factor $n!/\lvert C(w)\rvert$ and the factor $1/n!$ disappear, and a simple sum is left. | cyc@2143
+= 1s9j1rs1e | On the other hand, the immanant of H_{\mu/\nu} with respect to \phi is
+Now the right side | Compute the immanant and look for $s_\theta$. | Both sides should give the same sum over shuffles. | imm@phi:1
++ The shape $\theta$ is fixed during the whole computation. Only the shuffles run.
+= 1ejq8952 | \begin{aligned} \phi[H_{\mu/\nu}] &= \sum_{w\in S_n} \phi(w) \prod_{i=
+The immanant in four lines | The product of the entries is $h_{\widehat w}$. Replace it by Schur functions, then exchange the two sums. | In the first line the index is written with $w(i)-i$, as it should be. | jt@222/1:231
+= 1ejq8952.2 | \begin{aligned} \phi[H_{\mu/\nu}] &= \sum_{w\in S_n} \phi(w) \prod_{i=
+What stands in the brackets | The number in front of $s_\theta$ is $\sum\phi(w)K_{\theta,\widehat w}$. This is the result of the left side. | So both computations agree. | imm@phi:3
+> $2\cdot1+2\cdot1-3\cdot1=1$ | $\theta=(5)$, $\phi^{(2,1)}$: only the shuffles 132, 213, 231 have no zero entry and a weight other than 0
+= uh5fvul | This concludes the proof.
+The lemma is proved: same sums | The lemma is proved. | It is only a comparison of two sums. | imm@phi:0
++ The box at the end of the line is the usual sign for it.
+= n10aig3f | Recall that \eta^\lambda and \phi^\lambda are dual bases, so \langle \
+Read off a coefficient | Take $\phi=\phi^\lambda$. As a partner of $\eta^\lambda$ it reads off the coefficient of $\eta^\lambda$ in $\Gamma$. | So the Schur coefficients of monomial immanants are the coefficients of $\Gamma$ in the family $\eta$. | dual@3
+= dalyo11k | Thus Lemma 2.9 is the connection between Conjectures 1.1 and 1.2 above
+Two conjectures are one | Conjecture 1.1 says that these numbers are at least 0. Conjecture 1.2 says that $\Gamma$ is a sum of $\eta^\lambda$. | By the lemma this is the same. | total@3331/11:2
+= 206bjc49 | Theorem 2.7 states that ordinary immanants of Jacobi–Trudi matrices ar
+What Haiman's theorem gives | With irreducible weights the inner products are at least 0. | So $\Gamma$ contains each irreducible character a whole number of times, never a negative number of times. | imm@chi:0
+= 7fv87s4s | The irreducible characters form an orthonormal basis of the space of c
+$\Gamma$ is a real character | A sum of irreducible characters with such numbers comes from a real action. | To be a sum of $\eta^\lambda$ is more. That is the open part. | table@eta21,chi
+= ydsvy6q | block 2.3. Hessenberg functions
+Section 2.3 | The pattern of zeros in the matrix as a staircase. | Hessenberg is the name of such patterns in the theory of matrices. | stairs@2344:2134
+= j5aum338 | If \theta = (N) , then all of the Kostka numbers in equation (1) are e
+A single row | A row can be filled in exactly one way, if the content makes sense. If an index is negative, there is no way. | So all Kostka numbers are 1 or 0. | fill@8:2231
+= 1q64tdm2b | Thus the character \Gamma^{(N)}_{\mu/\nu} depends only on the pattern 
+Only zeros matter | For one row, $\Gamma$ asks only: does the shuffle meet a zero in the matrix? | The sizes of the other indices play no role. | jt@3331/11:3124
+= 1td6ge42w | The pattern of nonzero entries in a Jacobi–Trudi matrix corresponds to
+A name for the pattern | The entries that are not 0 fill a region with a staircase as its lower edge. | Such an edge is described by a Hessenberg function. | jt@2211/11
+= 18sl4ec28 | A Hessenberg function is a weakly increasing function h \colon [n] \to
+Definition 2.10 | A list $h(1)\leqslant h(2)\leqslant\dots$ of numbers up to $n$ with $h(i)\geqslant i$. | $h(j)$ is the height of column $j$. The condition says that the diagonal lies inside. | stairs@2344:1234
+= 1g0p62o19 | Each such function is denoted by a vector, (h(1),h(2),\ldots,h(n)) .
+How it is written | Just the list of its values. | $(3,3,4,4)$ means $h(1)=h(2)=3$ and $h(3)=h(4)=4$. | stairs@3344:2143
++ So a staircase with four columns is a list of four numbers. There are 14 such lists.
+= 1pdtcdf2j | The Hessenberg function h determined by the pattern of zeros in H_{\mu
+From the matrix to $h$ | $h(j)$ is the last row in which column $j$ has an index of at least 0. | Below it all indices are negative, so all entries are 0. | jt@32211/0
+= 1xebxod1d | Recall that the i -th row and j -th column of H_{\mu/\nu} is h_{\mu_i-
+The entry again | Here the index has $j-i$, which is the right form. | Compare with the definition of the matrix, where the printed formula has $i-j$. (Here $H$ is meant to be the entry, not the whole matrix.) | jt@3331/11
+= e6n6pw2e | Thus in regards to the matrix H_{\mu/\nu} , h(j) is the row index of t
+Counting down a column | Go down column $j$ until the zeros begin. The row just before is $h(j)$. | An entry 1 still counts as nonzero. | jt@6544/21
+= p39lifo | h(j) = \max\{i \in [n] \mid \mu_i-\nu_j + j-i \geq 0\}.
+$h(j)$ as a maximum | The largest $i$ with an index that is not negative. | max means the biggest element of the set. | pre@32211/0:0
++ For column 1 of $(3,3,3,1)/(1,1)$ the indices are $2,1,0,-3$. The last good one is in row 3.
+= 1tqd8sj2p | If n = 5 , \mu = (3,2,2,1,1) and \nu = \emptyset , then H_{\mu/\nu} = 
+Example 2.11 | The partition $(3,2,2,1,1)$, nothing cut out. | Three entries of the printed matrix seem to be misprints. By the rule, the first row is $h_3,h_4,h_5,h_6,h_7$, and the last entry of row 4 is $h_2$. | jt@32211/0
++ Printed are $h_7,h_8$ and $h_3$. The zeros and ones are right, so the staircase does not change.
+= fq71ou2s | There are three nonzero entries in the first two columns, four in the 
+Read the columns | Columns 1 and 2 have three entries that are not 0, column 3 has four, columns 4 and 5 have five. | A 1 counts as well. | jt@32211/0
+= 1s7526015 | So the associated Hessenberg function is h = (3,3,4,5,5) .
+The staircase | $h=(3,3,4,5,5)$. | It is just the list of these heights. | stairs@33455:23145
++ All five numbers are at least as big as their position: $3\geqslant1$, $3\geqslant2$, $4\geqslant3$, and so on.
+= 12qukhk1x | H_{\mu/\nu} = \begin{bmatrix} h_3 & h_4&h_5&h_7&h_8\\ h_1 & h_2&h_3&h_
+The matrix | The ones stand in the places (3,1), (4,3) and (5,4). | They are at the lower edge of the staircase. This will be important in Section 4. | pre@32211/0:0
+= b6mwbuj | Let \mu/\nu be a skew shape.
+Lemma 2.12: the setting | Any skew shape. | The lemma tells which shuffles avoid the zeros. | jt@4321/0
++ A shuffle avoids the zeros if all entries that it picks are different from 0.
+= qa9x3g1p | Then \widehat{w^{-1}} has no negative entries if and only if w(i) \leq
+Lemma 2.12: the claim | A shuffle meets no zero exactly if in every column its dot lies on or above the edge: $w(i)\leqslant h(i)$. | The $w^{-1}$ comes from the convention about places. | stairs@3344:3142
+= 13d9hyp1g | Then \left(\widehat{w^{-1}}\right)_{w(i)} = (\mu + \delta - w^{-1}(\nu
+Proof: the index in question | In column $i$ the shuffle takes row $w(i)$. The index there is $\mu_{w(i)}-\nu_i+i-w(i)$. | $\delta_{w(i)}-\delta_i=i-w(i)$, since $\delta_k=n-k$. | jt@3331/11:2314
++ The word "index" always means the small number at $h$.
+= 17dq0pj10 | By definition h(i) = \max\{j \in [n] \mid \mu_j-\nu_i + i-j \geq 0\} .
+The definition of $h$ | $h(i)$ is the last row of column $i$ with an index of at least 0. | The same formula as before, with other letters. | jt@3331/11
+= 1tdtm9zv | So if w(i) > h(i) then (\mu + \delta - w^{-1}(\nu + \delta))_{w(i)} < 
+Below the edge | If $w(i)$ is bigger than $h(i)$, the index is negative. | Because $h(i)$ was the last good row. | stairs@3344:4231
++ In the picture the dot turns red.
+= w0rf2g18 | Similarly, if w(i) \leq h(i) then (\mu + \delta - w^{-1}(\nu + \delta)
+On or above the edge | If $w(i)$ is at most $h(i)$, the index is at least 0. | Going up in a column the index only grows. | stairs@3344:3124
+= g7jh4u1c | \left(\widehat{w^{-1}}\right)_{w(i)} = (\mu + \delta - w^{-1}(\nu + \d
+The index computed | The left side is the entry of the list at place $w(i)$. On the right stand the parts of $\mu$ and $\nu$ and the difference of the positions. | It is exactly the index of the matrix entry in row $w(i)$ and column $i$. | jt@222/1:231
+= wwc1ik10 | Since \{w(i) \mid i \in [n]\} = [n] , this concludes the proof.
+All places are checked | As $i$ runs through all columns, $w(i)$ runs through all rows. | So every entry of the list has been looked at. | cyc@3142
+= 1fs6pwl2u | In the case of Example 2.11, the set of w \in S_n such that \widehat{w
+The staircase 33455 again | Columns 1 and 2 must have their dots in the first three rows, column 3 in the first four. The others are free. | $3\cdot2\cdot2\cdot2\cdot1=24$ of the 120 shuffles fit. | stairs@33455:32415
+= eit43j3c | Given a Hessenberg function h , the indicator function \widehat{h} \co
+Yes or no as 1 or 0 | $\widehat h(w)$ is 1 if the shuffle fits and 0 if not. | An indicator function answers a question with 1 or 0. (To be exact, 1 means that there is no negative entry.) | stairs@3344:2314
+= upptui2f | By Lemma 2.12, \widehat{h}(w) \coloneqq \begin{cases} 1 & \text{if }w(
+The rule | By the lemma one only has to compare $w(i)$ with $h(i)$ in every column. | No matrix is needed any more. | stairs@2334:2143
+= aly6si25 | \widehat{h}(w) \coloneqq \begin{cases} 1 & \text{if }w(i) \leq h(i) \t
+In one line | 1 if every dot is inside, 0 otherwise. | One dot outside is enough for 0. | stairs@2344:3214
++ So $\widehat h$ sorts all $n!$ shuffles into two groups.
+= 10abzyk2o | The following diagrams depict each permutation matrix imposed over a d
+Example 2.13 | A shaded box $(i,j)$ is one with $i\leqslant h(j)$. The shuffle is drawn with a mark in each column. | Here $h=(3,3,4,4)$. | stairs@3344:1234
+= 1m5a5wl1x | According to the pictures, we get \widehat{h}(1234) = 1 , \widehat{h}(
+Three shuffles | 1234 and 3142 fit. 3412 does not: in column 2 it needs row 4, but $h(2)=3$. | You can go through all 24 with the button. Twelve of them fit. | stairs@3344:3412
+= n0sazr2q | Lemma 2.14 below allows us to compute \Gamma^{(N)}_{\mu/\nu} using onl
+What the next lemma does | It computes the characters for a single row from the staircase alone. | So different shapes with the same staircase have the same character. | count@3344
+= 1yijmcz1j | Let \mu/\nu be a skew shape with corresponding Hessenberg function h .
+Lemma 2.14: the setting | A skew shape and its staircase $h$. | $\theta$ is a single row with $N$ boxes. | count@2344
++ The number $N$ does not matter for the result, only $h$ does.
+= 5heyp21c | Then \Gamma^{(N)}_{\mu/\nu}(w) = \frac{n!}{\left¦C(w)\right¦} \sum_{w'
+Lemma 2.14: the claim | Count the shuffles with the same loops as $w$ that fit under the staircase. Multiply by $n!/\lvert C(w)\rvert$. | For $h=(3,3,4,4)$ and one exchange: 4 shuffles fit, the factor is 4, so the value is 16. | count@3344
+= 1cm9fsl18 | \Gamma^{(N)}_{\mu/\nu}(w) = \frac{n!}{\left¦C(w)\right¦} \sum_{w' \in 
+$\Gamma$ from the staircase | It is formula (1) with $\widehat h$ in place of the Kostka numbers. | For the identity the value is always $n!$, since the identity always fits. | count@1234
+= 1m9kl0n2a | The Kostka number K_{(N),\widehat{w}} is 1 whenever \widehat{w} has on
+Proof with a single row | A single row has one filling if all numbers of the content are at least 0, otherwise none. | That is the same question that $\widehat h$ answers. | fill@8:2231
+= 12zaf1u1f | By Lemma 2.12 this occurs precisely when w^{-1}(i) \leq h(i) for all i
+Use the lemma | The list has no negative entry exactly if $w^{-1}$ fits. | Here the inverse shuffle appears because of the convention. | stairs@3344:3124
++ Example: 3124 fits under $(3,3,4,4)$, and its inverse 2314 fits too.
+= 17v6xxt2f | Since C(w) is closed under inverses, we may ignore the nuance of disti
+The inverse does no harm | A shuffle and its inverse have the same loop lengths. So in a sum over a class one may exchange them. | Running through a loop backwards does not change its length. | cyc@2341
+= 30fazn3t | By Lemma 2.14, if \mu/\nu is a skew shape with corresponding Hessenber
+The name $\Gamma_h$ | The character depends only on $h$, so it is called $\Gamma_h$. | In the formula the argument is missing on the left: $\Gamma_h(w)$ is meant. | count@2334
+= 3pbefv1o | The following example demonstrates how to compute a particular \Gamma_
+An example follows | It computes all values for one staircase. | It is the staircase $(3,3,4,4)$. | count@3344
++ It has 14 brothers with four columns, and you can look at all of them in the activity.
+= va9htf1b | \Gamma_h \coloneqq \frac{n!}{\left¦C(w)\right¦} \sum_{w' \in C(w)} \wi
+The definition of $\Gamma_h$ | Factor times number of fitting shuffles in the class of $w$. | Read the left side as $\Gamma_h(w)$. | count@3444
++ For the identity the class has one element, so the value is $n!$.
+= ydjczh4q | The following table lists each conjugacy class by the associated parti
+The table of fitting shuffles | Five kinds of loops, the fitting shuffles of each kind, and the value. Together there are 12 fitting shuffles. | The picture shows our own count. It differs from the printed table in one place. | count@3344
++ We think the shuffle 3241 stands in the wrong row. It sends 1 to 3, 3 to 4, 4 to 1 and leaves 2 in place. So its loops have the lengths 3 and 1, not 4.
++ Then the last two values are $3\cdot4=12$ and $4\cdot2=8$, in place of the printed $3\cdot3=9$ and $4\cdot3=12$. The other rows are right, and nothing later in the paper uses these two numbers.
+> $8\eta^{(4)}+4\eta^{(3,1)}\text{ has the values }24,16,8,12,8$ | with our values the character is a sum without minus signs, as it must be
+~ cyc@3241
+= 1udt65f20 | For example, the cycle type of the permutation 4231 is (2,1,1) , so \G
+One value | 4231 has one loop of length 2 and two of length 1. There are 6 such shuffles, and 4 of them fit. | Note that 4231 itself does not fit. The value of $\Gamma_h$ depends only on its class. | cyc@4231
+> $\frac{24}{6}\cdot4=16$ | factor times number of fitting shuffles
+= 1f5760fy | block 3. Computational simplifications
+Section 3: shortcuts | How to make a skew shape simpler before one computes. | Every shortcut leaves the character unchanged or takes it apart in a controlled way. | empty@0
+= gb8ytt1v | In this section, we give several simplifications for computing \Gamma^
+What is coming | Four statements about empty rows, more objects, order of pieces, and separate pieces. | They are used at the end of the section to reduce both conjectures. | skew@54221/322
+= ppdo282x | The methods of proof are technical representation-theoretic computatio
+You may skip the proofs | They are long calculations, but the main theorem does not need them. | The ideas behind them are simple, and the pictures show them. | empty@1
+= 1lvcg2h10 | As such, the proofs are delayed to Appendix A.
+Where the proofs are | In Appendix A at the end. | This keeps the way to the main theorem short. | map@l
++ You can read Section 4 first and come back later.
+= 1f777xf1c | Let \mu = (5,4,2,2,1) and \nu = (3,2,2) , and \widehat{\mu} = (5,4,2,1
+An example with an empty row | $\mu=(5,4,2,2,1)$ and $\nu=(3,2,2)$: the third rows are both 2, so nothing is left there. | Removing this row gives $(5,4,2,1)$ and $(3,2)$. | skew@54221/322
+= wpsssx | The associated diagrams are as follows.
+Two diagrams | Left with the gap, right without. | Compare the coloured boxes: they are the same. | empty@0
++ The left one has the row lengths 2, 2, 0, 2, 1, the right one 2, 2, 2, 1.
+= 1xhtzvm2q | Note that the skew shape skew shape \widehat{\mu}/\widehat{\nu} is sim
+Only the gap is gone | All other rows have the same boxes as before. | (The words "skew shape" are printed twice.) | empty@2
++ So 7 boxes are there before and after.
+= 19307552v | Proposition 3.1 below asserts that the immanant characters \Gamma^\the
+What Proposition 3.1 will say | The character does not notice empty rows. | A character counts how shuffles pick entries. The empty row forces its own entry, so it adds nothing. | empty@1
+= 7cogwm2z | In particular, it tells us that to compute \Gamma_{\mu/\nu}^\theta it 
+A practical gain | One can assume that every row has a box. | The main theorem needs exactly this assumption. | skew@3331/11
++ An empty row would put a 1 on the diagonal of the matrix, and the cutting of Section 4 would go wrong.
+= 19vsrz91s | Suppose \mu/\nu is a skew shape such that \mu_i = \nu_i for some i \in
+Proposition 3.1: the setting | Row $i$ is empty: $\mu_i=\nu_i$. | $n$ may be bigger than the number of rows. | skew@54221/322
++ In the example $i=3$ and $n=5$.
+= 6g9cq52j | Let \widehat{\mu} and \widehat{\nu} denote, respectively, the partitio
+Proposition 3.1: the new shape | Cross out row $i$ in both partitions. | The later rows move up by one. | empty@0
++ $(5,4,2,2,1)$ becomes $(5,4,2,1)$, and $(3,2,2,0,0)$ becomes $(3,2,0,0)$.
+= 11vluem21 | Then \Gamma^\theta_{\mu/\nu}(w) = \Gamma^\theta_{\widehat{\mu}/\wideha
+Proposition 3.1: the claim | Both shapes have the same character, for every $\theta$. | Both are looked at as characters of the same $S_n$. So the shorter shape gets an empty row at the end. | empty@3
+= 1d2x0fq3n | Appending empty rows to a skew shape \mu/\nu allows one to consider \G
+Adding empty rows | At the bottom one may add as many empty rows as one likes. Then the character lives on more objects. | The question is whether this changes something important. | spread@222/1:311
+= 6ceugf25 | Proposition 3.2 below confirms that this process does not meaningfully
+It does not | The next proposition says so. | The character of more objects is made from the old one by a fixed rule. | spread@222/1:5
+= csh3iwz | Let \mu/\nu be a skew shape of length at most n-1 .
+Proposition 3.2: the setting | The shape has at most $n-1$ rows. | So one object is not really needed. | spread@32/1:4
++ For example $(2,2,2)/(1)$ has three rows, but one looks at shuffles of four objects.
+= lpxp8i2f | If \Gamma_{\mu/\nu}^\theta = \sum_i \Gamma_{\mu_i/\nu_i}^{(N)} as char
+Proposition 3.2: the claim | If the character is a sum of simple ones for $n-1$ objects, the same sum is right for $n$ objects. | The same shapes appear in both sums. | spread@32/1:31
+= 1gy990i2i | In particular, if Conjecture 1.3 is true for characters \Gamma^{\theta
+The consequence | It is enough to prove Conjecture 1.3 with as many objects as there are rows. | More objects follow one step at a time. | spread@432/21:51
+= l3bsi35 | By Proposition 3.2, we may always assume that \Gamma_{\mu/\nu}^\theta 
+From now on | $n$ is the number of rows that have boxes. | Both propositions together allow this. | jt@3331/11
++ For the shape $(3,3,3,1)/(1,1)$ one therefore works with shuffles of four objects.
+= c7b9uu1d | Consider the skew shapes \mu^0/\nu^0 = (5,4,2,1)/(3,2) and \mu^1/\nu^1
+Two shapes with the same pieces | $(5,4,2,1)/(3,2)$ and $(5,4,3,2)/(3,3,1)$. | Both have 7 boxes in 4 rows. | skew@5432/331
++ Compare the row lengths: 2, 2, 2, 1 and 2, 1, 2, 2.
+= gvc74qx | The respective diagrams are as follows.
+The two diagrams | One piece with rows of 2 and 2 boxes, one piece with rows of 2 and 1 boxes. | In the first shape the bigger piece is on top, in the second one it is at the bottom. | swap@0
+= rnjrou2k | From these diagrams, we see that we may swapped the order of the conne
+The order is exchanged | The two pieces have changed places. | (Read "we may swap" for "we may swapped".) | swap@1
++ Inside each piece nothing has moved, it was only shifted to the left or to the right.
+= 93ays52l | Proposition 3.3 below asserts that the immanant characters \Gamma^\the
+What Proposition 3.3 will say | Both shapes have the same character. | The order of separate pieces plays no role. | swap@2
++ For a single row both have the values 24, 8, 8, 0, 0.
+= cfoud52c | Suppose \mu^0/\nu^0 and \mu^1/\nu^1 are skew shapes whose skew diagram
+Proposition 3.3: the setting | Two shapes made of the same connected pieces. | Connected means: rows that follow each other overlap in at least one column. | swap@0
+= 1hgalpw10 | Then \Gamma^\theta_{\mu^0/\nu^0} = \Gamma^\theta_{\mu^1/\nu^1} .
+Proposition 3.3: the claim | For every $\theta$ they have the same character. | So the character depends only on the pieces, not on their positions. | swap@3
+= 1xn7wie16 | Consider \mu/\nu = (5,4,2,1)/(3,2) , whose diagram appears above.
+The example falls apart | $(5,4,2,1)/(3,2)$ falls into two pieces. | Between row 2 and row 3 there is no common column. | skew@5421/32
++ The second row begins in column 3, and the third row ends in column 2.
+= nggwft13 | The connected components of \mu/\nu are (3,2)/(1) and (2,1) .
+The two pieces | $(3,2)/(1)$ with 4 boxes and $(2,1)$ with 3 boxes. | Each has two rows. | glue@32/1,21/0
++ Both have the staircase $(2,2)$, so both characters are 2, 2.
+= 11puufz4e | The following proposition allows one to compute the \mu/\nu Stanley–St
+Multiply the small characters | From two characters of $S_2$ one gets the character of $S_4$ for a single row. | This is a result of Stanley and Stembridge. | glue@32/1,21/0
+= 18r5i6s1o | Let \mu/\nu be a disconnected skew shape with components \mu^0/\nu^0 a
+Proposition 3.4: the setting | A shape made of two separate pieces. | Three or more pieces are treated one after the other. | block@5421/32
++ In the matrix the pieces lead to a block of zeros at the lower left.
+= zxq1t5k | Let N_i=\left¦\mu^i/\nu^i\right¦ .
+Proposition 3.4: the sizes | $N_0$ and $N_1$ count the boxes of the pieces. | In the example 4 and 3. | skew@5421/32
++ They are needed because the small characters belong to rows of these lengths.
+= 140km7c18 | Then \Gamma^{(N)}_{\mu/\nu} = \Gamma^{(N_0)}_{\mu^0/\nu^0} \circ \Gamm
+Proposition 3.4: the claim | For a single row, the character of the shape is the induction product of the characters of its pieces. | The reason: a shuffle that fits cannot mix the two pieces. | block@5421/32:2143
+= re50wj14 | \Gamma^{(N)}_{\mu/\nu} = \Gamma^{(N_0)}_{\mu^0/\nu^0} \circ \Gamma^{(N
+The product formula | The circle is the induction product from Section 2.1. | In the example both small characters are 2, 2, and the product has the values 24, 8, 8, 0, 0. | glue@32/1,21/0
+= 17jc0gi1g | Proposition 3.4 can be generalized to all immanant characters.
+More general | The same can be done for every $\theta$. | Then one product is not enough, a sum is needed. | stage@43:2212:2:0
++ A filling of $\theta$ may use the numbers of both pieces in one row. This makes it more complicated.
+= 1pm0aid3m | For example Proposition 3.5 below allows one to compute the immanant c
+The example once more | The character of $S_4$ is computed from characters of $S_2$. | That is much less work: 2 shuffles in place of 24. | glue@32/1,21/0
+= 9asr8a2q | In general, it allows one to compute \Gamma_{\mu/\nu}^{\theta} from th
+In general | One needs the characters of the pieces for several smaller partitions. | They are combined in the next formula. | stage@321:2211:2:0
++ These smaller partitions $\lambda$ and $\sigma$ describe how the boxes of $\theta$ are shared between the pieces.
+= 18r5i6s1o.2 | Let \mu/\nu be a disconnected skew shape with components \mu^0/\nu^0 a
+Proposition 3.5: the setting | The same situation as before. | Two separate pieces. | block@5432/331
++ Only $\theta$ has changed: it may be any partition with $N$ boxes.
+= zxq1t5k.2 | Let N_i=\left¦\mu^i/\nu^i\right¦ .
+Proposition 3.5: the sizes | $N_0+N_1=N$. | Each box belongs to one of the pieces. | skew@5432/331
++ For $(5,4,3,2)/(3,3,1)$ it is $3+4=7$.
+= dn8ewy50 | Then \Gamma^{\theta}_{\mu/\nu} =\sum_{\substack{ \lambda \vdash N_0\\\
+Proposition 3.5: the claim | Go through all $\lambda$ with $N_0$ boxes inside $\theta$ and all $\sigma$ with $N_1$ boxes. Multiply the small characters, weight them with $c^\theta_{\lambda\sigma}$, and add. | $\lambda<\theta$ means that $\lambda$ lies inside $\theta$. | stage@43:2212:2:1
+= cmoynj3a | \Gamma^{\theta}_{\mu/\nu} =\sum_{\substack{ \lambda \vdash N_0\\\lambd
+What the weights do | $c^\theta_{\lambda\sigma}$ says how often $\sigma$ is needed to fill the rest $\theta/\lambda$. | It is a whole number and at least 0. So no minus signs can come in. | stage@321:2211:2:2
+> $c^{(2,1)}_{(1),(2)}=1,\quad c^{(2,1)}_{(1),(1,1)}=1$ | after one box is placed, the other two boxes of $(2,1)$ can count as a row or as a column
+= 1a7aq752p | We summarize the consequences of the above computational reductions to
+What the shortcuts give | A corollary for both conjectures. | It says which shapes one really has to study. | skew@4444/1
++ Without it one would have to treat gaps and separate pieces again and again.
+= 1rqlbro39 | If Conjectures 1.1 and 1.3 hold for skew shapes \mu/\nu and n such tha
+Corollary 3.6 | It is enough to prove the conjectures for shapes in one piece, with as many objects as rows. | All other shapes are built from these. | skew@6544/21
+= 1e2gsyc10 | Assume the conjectures hold as in the claim.
+Proof: what we assume | The conjectures are true for connected shapes. | Now they must follow for all shapes. | skew@3331/11
++ An unconnected shape can be taken apart into connected ones, step by step.
+= t7nkf61d | Proposition 3.2 ensures we may take n to be the length of \mu/\nu .
+The number of objects | One may take $n$ to be the number of rows. | This is Proposition 3.2. | spread@432/21:6
++ If there are more objects, one goes back to fewer objects with the same sum of characters.
+= zqe3ca3x | The immanant character for a disconnected skew shape can be written as
+Separate pieces | The character of the whole is a sum of products of characters of the pieces. | All weights are at least 0. | stage@511:2212:2:0
+= 1uhdgfc38 | The induction product of induced trivial characters is itself an induc
+First conjecture | A product of characters that count words counts words again: put a word for the first piece next to a word for the second one. | So the property is kept. | words@211:2134
+= fjvrl92w | The induction product distributes over sums of characters, so Conjectu
+Second conjecture | Multiply two sums term by term. Each product of two simple characters is again a simple one. | The last step is Proposition 3.4. | glue@32/1,32/1
+= 1g5igioq | block 4. The hook partition case
+Section 4: hooks | The main part of the paper. | From here on $\theta$ is a hook. | hook@5:3:234
++ Everything before was preparation, everything after it is an application or a proof of a shortcut.
+= 14e88a23r | We aim to prove Conjecture 1.3 when \theta is a hook partition, which 
+The goal | Write the hook character as a sum of simple characters. | $I$ is just a list of names for the terms. It must be finite. | total@3331/11:1
+= 1q5nxob22 | Considering the value at w = \mathrm{id} , if the conjecture holds the
+How many terms? | Look at the identity. Each simple character has the value $n!$ there. So the number of terms is the Kostka number for the identity. | It uses the content $\mu-\nu$, the row lengths. | avoid@3331/11:1234:2
+> $72/24=3$ | the example: value of the sum at the identity divided by $4!$
+= qxk1o025 | Lemma 4.1 below yields an avenue for a combinatorial proof for special
+A way to the proof | The next lemma turns the problem into a puzzle with staircases. | One must find the right staircases. | stairs@2344:2314
++ The pieces of the puzzle are staircases with $n$ columns, and the rule is a count for every shuffle.
+= 52vcqvt | Fix \theta and \mu/\nu and set n = \ell(\mu/\nu) .
+Lemma 4.1: the setting | $\theta$ and the shape are fixed, $n$ is the number of rows. | Here $\theta$ need not be a hook. | jt@3331/11
++ The lemma is general. Only finding the staircases needs a hook.
+= 1ddhie94n | If there exists a finite set of Hessenberg functions \{h^i \mid i \in 
+Lemma 4.1: the claim | Suppose there is a list of staircases such that each shuffle $w$ fits under exactly $K_{\theta,\widehat w}$ of them. Then the conjecture holds for this character. | So one can forget characters and only compare two counts for every shuffle. | avoid@3331/11:3124:2
+= 175mdop1k | Say that K_{\theta, \mu + \delta-w'(\nu+\delta)} = \sum_{i \in I} \wid
+Proof: the assumption as an equation | The Kostka number is the sum of the numbers $\widehat{h^i}(w')$, which are 1 or 0. | Each staircase under which $w'$ fits adds 1. | avoid@3331/11:2314:2
+= zi47tdf | Let \lambda \vdash n .
+A class | Take any partition $\lambda$ of $n$, that is, any kind of loops. | The equation will be added over all shuffles of this kind. | pairs@31
+= 1m8d8z012 | K_{\theta, \mu + \delta-w'(\nu+\delta)} = \sum_{i \in I} \widehat{h^i}
+The equation | Left: fillings. Right: staircases that fit. | It holds for every single shuffle $w'$. | avoid@3331/11:1243:2
++ For $w'=1243$ in the example the number is 1 on both sides.
+= 1lakofz5q | \begin{aligned} \frac{n!}{\left¦C(\lambda)\right¦}\sum_{w' \in C(\lamb
+Add over the class | Put the equation into the definition of $\Gamma$ and exchange the order of the two sums. | A finite sum may be added in any order. | total@3331/11:2
+= 1lakofz5q.2 | \begin{aligned} \frac{n!}{\left¦C(\lambda)\right¦}\sum_{w' \in C(\lamb
+Inside the brackets | In the last line each bracket is the definition of $\Gamma_{h^i}$. | So the sum of brackets is a sum of simple characters. | count@2334
+= cujwb11f | Since \lambda was arbitrary, { \Gamma^{\theta}_{\mu/\nu}= \sum_{i \in 
+$\Gamma$ is a sum | $\Gamma^\theta=\sum\Gamma_{h^i}$, since the class was arbitrary. | Two virtual characters are equal if they agree on every class. | total@4321/0:2
++ For $(4,3,2,1)$ and $k=2$ you can compare both sides in the activity.
+= 1co9qmsp | By Lemma 2.14 the claim follows.
+Lemma 4.1 is proved | Each $\Gamma_{h^i}$ is a Stanley–Stembridge character by Lemma 2.14. | One also needs that every staircase comes from some skew shape, which is true. | count@3334
+= y2pr2m4n | Recall from Lemma 2.2 that the Kostka numbers for hook partitions are 
+Remember the hook formula | With $\ell(c)$ numbers in use and $k$ boxes below the corner: $\binom{\ell(c)-1}k$. | So for hooks only the number of zeros in $\widehat w$ matters. (The printed sentence calls $\theta$ a hook of length $k+1$.) | hook@4:2:23
+= 1v0th3a1o | The following allows us to apply Lemma 4.1 in the case where \theta is
+What comes now | The staircases that Lemma 4.1 asks for. | They exist for hooks, and one can write them down. | cut@3331/11:12
++ There is one for each choice of $k$ columns, so the list is short.
+= 1f1hdjg18 | This is the key combinatorial result of this section.
+The key of the section | The proof is a counting argument with sets. | It needs no representation theory at all. | avoid@4321/0:3124:2
++ A set $J$ is good or bad for a shuffle. One counts the good ones.
+= 41b4kk32 | Let { \theta = (N-k,1,\ldots,1)} be a hook partition and \mu/\nu a ske
+Theorem 4.2: the setting | A hook with $k$ boxes below the corner, and a shape without empty rows. | $h$ is the staircase of its matrix. | cut@3331/11:
+= 1opmvg1v | Let \theta \vdash N and \left¦\mu/\nu\right¦ = N .
+Theorem 4.2: sizes | Both have $N$ boxes. | Otherwise all Kostka numbers would be 0. | skew@4321/0
++ For $(4,3,2,1)$ this is $N=10$.
+= i22and53 | Then K_{\theta,\widehat{w}} = \sum_{\substack{J \subset [n-1]\\ \left¦
+Theorem 4.2: the claim | For each set $J$ of $k$ columns, not using the last column, build a staircase $h^J$. Each shuffle fits under exactly $K_{\theta,\widehat w}$ of these staircases. | $h^J$ is $h$ with one box less in those columns of $J$ where the lowest entry is a 1. | idea
++ We tested this for 13,430 combinations of small shapes, hooks and shuffles. It was right every time.
+= 10cg8ki1j | K_{\theta,\widehat{w}} = \sum_{\substack{J \subset [n-1]\\ \left¦J\rig
+The count | Left: fillings of the hook. Right: for each $J$ a 1 or a 0. | The sum over all $J$ with $k$ elements counts the staircases that fit. | avoid@4321/0:1234:2
+= 1xul7351v | h^J(i) = \begin{cases} h(i) - 1 & \text{if }i \in J \text{ and } \mu_{
+The cut staircase | $\mu_{h(i)}-\nu_i+i-h(i)$ is the index of the lowest nonzero entry of column $i$. If it is 0, the entry is a 1 and may be cut off. | If the index is bigger than 0, the column stays as it is, even if it belongs to $J$. | cut@3331/11:23
+= 1y3gh111a | First we verify that h^J is in fact a Hessenberg function.
+Proof, part 1 | Is $h^J$ really a staircase? Two things must be checked. | It must not go below the diagonal, and it must not fall. | cut@2211/11:123
+= tirru412 | If h^J(i) < i , then since h(i)-1 \leq h^J(i) either h(i) < i or h(i) 
+Too low? | Suppose column $i$ ends above the diagonal after the cut. Since only one box was removed, $h(i)$ was at most $i$. | $h(i)-1\leqslant h^J(i)<i$. | cut@2211/11:2
+= 19m6bfk1h | If h(i) < i then we reach contradiction as h is a Hessenberg function.
+Below $i$ is impossible | $h$ itself is a staircase, so $h(i)\geqslant i$. | One of the two cases is excluded. | stairs@2244:2143
++ So only the case $h(i)=i$ has to be studied further.
+= l03b8316 | If h(i) = i and h^J(i) < i then i \in J and \mu_{h(i)}-\nu_i+i-h(i) = 
+Exactly $i$ | Then the last entry of column $i$ is on the diagonal, and it was cut because its index is 0. The index on the diagonal is $\mu_i-\nu_i$. | So row $i$ would have no box. | jt@4321/0
+= ed6oqq1g | This contradicts our assumption that \mu/\nu had no nonzero rows.
+A contradiction | We assumed that no row is empty. | The printed words "no nonzero rows" should be "no zero rows". | skew@54221/322
++ With an empty row the cut could go below the diagonal, and $h^J$ would be no staircase.
+= ooi4ant | So we have that h^J(i) \geq i for all i \in [n] .
+First check done | The diagonal always stays inside. | So every $h^J(i)$ is at least $i$. | cut@2211/11:13
++ In the picture the last box of a column on the diagonal is never a 1.
+= jvj0eyv | Now we check that h^J is non-decreasing.
+Second check | The heights must not fall from left to right. | Only neighbours $i$ and $i+1$ must be compared. | cut@3331/11:3
++ If each step goes up or stays level, the whole list does.
+= mdbvtp1e | Since h is non-decreasing, if h^J(i) > h^J(i+1) then h(i) = h(i+1) and
+When could it fall? | Only if both columns had the same height and only the right one was cut. | Otherwise cutting one box cannot turn the order round. | cut@3331/11:2
+= n7jaleh | We have however that
+Compare the two last entries | Both are in the same row. | The next line shows that the right one is bigger. | jt@3331/11
++ In the example it is row 3: there stand $1,h_1,h_3,h_4$.
+= 85uax01u | \begin{aligned} 0 &\leq \mu_{h(i)}-\nu_{i}+i-h(i) \\&\lneq \mu_{h(i)} 
+The index grows to the right | The left index is at least 0. One step to the right adds at least 1. | $\nu_{i+1}\leqslant\nu_i$, and the position adds 1. So the right index is at least 1. | jt@6544/21
+= 85uax01u.2 | \begin{aligned} 0 &\leq \mu_{h(i)}-\nu_{i}+i-h(i) \\&\lneq \mu_{h(i)} 
+Three lines about the index | First line: the left entry is not below the staircase. Second line: one step to the right makes it bigger. Third line: $h(i)=h(i+1)$ is used. | The sign $\lneq$ means smaller and not equal. | jt@4444/1
+> $1,\ h_1\ \text{in row 3, columns 1 and 2}$ | shape $(3,3,3,1)/(1,1)$: indices 0 and 1
+= wypyr519 | so \mu_{h(i+1)} - \nu_{i+1}+(i+1)-h(i+1) \neq 0 , and thus h^J(i+1) = 
+So the right column is not cut | Its last entry is not a 1. So its height stays. | Therefore the order of the heights is kept. | cut@3331/11:123
++ In the example column 1 can be cut, column 2 cannot.
+= 1kwi82lw | Thus every h^J is a Hessenberg function.
+Part 1 is finished | All $h^J$ are staircases. | Now one can ask which shuffles fit under them. | cut@4321/0:123
++ In the example $h^{\{1,2,3\}}=(2,3,3,4)$ is the lowest one.
+= 19youe727 | Since h^J(i) \leq h(i) for all subsets J and for all i \in [n] , \wide
+Proof, part 2: easy shuffles | The new staircase is never higher than the old one. So a shuffle that does not fit under $h$ fits under no $h^J$. | Then both sides of the claim are 0. | cut@3331/11:12:3412
+= l3nv541q | Thus it suffices to restrict our attention to those w such that \wideh
+The others | From now on $w$ fits under $h$. | So all indices in $\widehat w$ are at least 0. | stairs@3344:2143
++ In the example these are 12 of the 24 shuffles.
+= bww9tn1m | Recall \widehat{w} denotes the sequence \mu + \delta - w(\nu+\delta) o
+The list again | $\widehat w$ has $n$ entries, one for each row. | Their sum is always $N$. | jt@3331/11:2314
++ For $w=2314$: $5,1,1,1$, and the sum is 8.
+= 447e0t16 | Let Z_w = \{i \in [n] \mid \widehat{w}_{w(i)} = 0\} , and let z_w = \l
+Where the shuffle picks a 1 | $Z_w$ is the set of columns in which $w$ picks an entry with index 0. $z_w$ counts them. | For $w=3124$ in the example it is column 1. | avoid@3331/11:3124:2
+= 17c4tqe28 | The content \widehat{w} has n-z_w many nonzero terms, and thus K_{\the
+The Kostka number | The content has $n-z_w$ numbers that are not 0. So the hook formula gives $\binom{n-z_w-1}k$. | This is the left side of the claim. | avoid@3331/11:3124:1
+> $\binom{4-1-1}{2}=1$ | $w=3124$, $k=2$
+= 1krckdh19 | Consider w \in S_n such that \widehat{h}(w) = 1 and \widehat{h^J}(w) =
+Proof, part 3: what can go wrong | $w$ fits under $h$, but not under $h^J$. | Which columns are to blame? (The set in the next line is described for every $w$ that fits under $h$.) | cut@3331/11:12:3124
+= 1qkpm0pz | We will show that J \cap Z_w = \{i \in [n-1] \mid h^J(i) < w(i) = h(i)
+The guilty columns | They are the columns of $J$ in which $w$ picks a 1. | There the dot sits exactly on the box that was cut off. | cut@3331/11:13:3142
+= 1y6bqtyg | Say that i \in J\cap Z_w .
+First direction | Take a column that is in $J$ and in $Z_w$. | We show that its dot is on a cut box. | avoid@3331/11:3142:2
+= 4rovylu | Since i \in Z_w , \mu_{w(i)}-\nu_{i}+i-w(i)= 0 , and so w(i) = h(i) .
+It is on the edge | The index is 0. Below a 1 there are only zeros, so the 1 is the last entry of the column. | So $w(i)=h(i)$. | jt@3331/11:3142
+= 1y46n2e1f | Since i \in J and \mu_{h(i)}-\nu_{i}+i-h(i)=\mu_{w(i)}- \nu_{i}+i-w(i)
+It was cut | $i$ is in $J$ and the last entry is a 1. So the column lost one box, exactly the one with the dot. | $h^J(i)=h(i)-1=w(i)-1$. | cut@3331/11:1:3124
+= 1ojzlrz15 | So h^J(i) < w(i) , and so J \cap Z_w \subseteq \{i \in [n-1] \mid h^J(
+First direction done | The dot is one step below the new edge. | So every column of $J\cap Z_w$ is guilty. | cut@4321/0:1:3124
++ The other direction comes next. Both together give the equality of two sets.
+= 1xtqh27l | Let i \in \{i \in [n-1] \mid h^J(i) < w(i) = h(i)\} .
+Second direction | Take a guilty column: the dot is at the old edge and below the new one. | We show that it lies in $J$ and in $Z_w$. | cut@4321/0:3:1243
+= cns36v13 | By the construction of h^J , i \in J and \mu_{h(i)}-\nu_{i}+i-h(i)=0 .
+It lost a box | A column is lowered only if it is in $J$ and its last entry is a 1. | That is how $h^J$ was made. | cut@3331/11:3:1243
+= ba89eju | Since w(i) = h(i) , \mu_{w(i)}-\nu_{i}+i-w(i) = 0 and so i \in Z_w .
+The dot is on this 1 | The dot is at the old edge, so its entry is the 1. | So $i\in Z_w$. | jt@3331/11:1243
++ So the shuffle picks an entry with index 0 in this column.
+= hxg6bt1s | Thus we have the other direction of containment and J \cap Z_w = \{i \
+Both directions | The two descriptions give the same set. | Containment means that one set lies inside the other. | avoid@3331/11:1243:2
++ Example: $J=\{1,3\}$ and $w=1243$. Only column 3 is guilty.
+= 1y7noio1f | We next claim that \widehat{h^J}(w) = 1 if and only if J \cap Z_w = \e
+The test | $w$ fits under $h^J$ exactly if $J$ and $Z_w$ have no common column. | This makes a question about dots into a question about sets. | avoid@4321/0:3142:2
+= 13fc8a715 | We use the presentation J \cap Z_w = \{i \in [n-1] \mid h^J(i) < w(i) 
+The description just found | It is used in both directions. | It names the columns where a dot was lost. | cut@3331/11:12:2143
++ This change of view is the trick of the proof: from sets to dots and back.
+= 1y18z2r1t | If \widehat{h^J}(w) = 1 then there exist no i \in [n] such that h^J(i)
+If it fits | No dot is below the new edge, so there is no guilty column. | $J\cap Z_w$ is empty. | cut@3331/11:23:2314
++ For example $w=2314$ picks no 1 at all. It fits under every $h^J$.
+= ovbhdm1q | On the other hand, if \widehat{h^J}(w) = 0 then there exists an i \in 
+If it does not fit | Some dot is below the new edge. | The last column is never cut, so $i\leqslant n-1$. | cut@3331/11:3:2143
++ In the example $w=2143$ and $J=\{3\}$: the dot of column 3 is in row 4, and this box was cut.
+= z1dwops | Since w(i) \leq h(i) , it must be that w(i) = h(i) .
+At the old edge | The dot was inside before and is outside now. Only one box was removed, so the dot is on it. | $w(i)=h(i)$. | cut@4321/0:13:3142
+= 1rm3347v | So i \in J\cap Z_w and J \cap Z_w \neq \emptyset .
+So there is a guilty column | $J$ and $Z_w$ have a common element. | The test is proved. | avoid@4321/0:3142:1
++ In logic: "fits" and "no common column" are always both true or both false.
+= 3kr6cs1k | Now J \cap Z_w = \emptyset exactly when J \subset \left([n-1] \setminu
+Proof, part 4: count the good sets | $J$ must be chosen from the first $n-1$ columns, without those of $Z_w$. | Then no dot is lost. | avoid@3331/11:1243:1
++ For $w=1243$ column 3 is forbidden, so $J$ must be chosen from the columns 1 and 2.
+= 1gv7ykb2l | There are precisely \binom{\left¦[n-1]\setminus Z_w\right¦}{\left¦J\ri
+The two counts agree | There are $n-1-z_w$ allowed columns. Choose $k$ of them. This is the same number as the Kostka number. | One small point is not mentioned: $Z_w$ never contains the last column. There the index is at least $\mu_n-\nu_n\geqslant1$, because no row is empty. | avoid@3331/11:3124:2
+= uh5fvul.2 | This concludes the proof.
+The theorem is proved | Each shuffle fits under the right number of staircases. | The heart of the paper is this comparison of two choices. | avoid@6544/21:1234:2
+= jc4itw1o | \binom{\left¦[n-1]\setminus Z_w\right¦}{\left¦J\right¦} = \binom{n-z_w
+One line | Left: choices of columns that avoid the ones. Right: fillings of the hook. | Both are the choice of $k$ things from $n-z_w-1$ things. | hook@4:2:34
+= 1g527fz2x | We apply Theorem 4.2 to obtain an expansion for hook partition immanan
+From shuffles to characters | Theorem 4.2 gives the staircases, Lemma 4.1 turns them into characters. | The result is the main formula. | total@3331/11:2
++ The lemma was made for exactly this purpose.
+= 1kvbcio2y | Let { \theta = (N-k,1,\ldots,1)} be a hook partition and \mu/\nu a ske
+Corollary 4.3: the setting | The same as in Theorem 4.2. | Hook, shape without empty rows, staircase $h$. | cut@6544/21:
++ For the picture the shape $(6,5,4,4)/(2,1)$ is used. Its matrix has only one 1 in the first three columns.
+= 1ush0l6r | Let \theta \vdash N = \left¦\mu/\nu\right¦ .
+Corollary 4.3: sizes | $\theta$ and $\mu/\nu$ have the same number $N$ of boxes. | As always. | skew@6544/21
++ In the picture it is $19-3=16$ boxes.
+= 1njc06i1g | \Gamma^{\theta}_{\mu/\nu} = \sum_{\substack{J \subset [n-1]\\ \left¦J\
+Formula (2) | The character of the hook is the sum of the characters of all staircases $h^J$, where $J$ runs through the sets of $k$ columns. | There are $\binom{n-1}k$ terms. Some may be equal. | total@3331/11:1
+= dcg3un7l | where h^J(i) = \begin{cases} h(i) - 1 & \text{if }i \in J \text{ and }
+Collect equal terms | Different sets $J$ can give the same staircase. $c_J$ counts how many sets give the staircase $h^J$. | $a$ is the number of columns that never change. $b$ is how many of them must be put into $J$ to fill it up. | total@6544/21:2
+= 1xul7351v.2 | h^J(i) = \begin{cases} h(i) - 1 & \text{if }i \in J \text{ and } \mu_{
+The staircase once more | The same rule as in Theorem 4.2: cut a box if the column is in $J$ and its lowest entry is a 1. | It is repeated so that the corollary can be read alone. | cut@4444/1:12
+= 1nxnwber | \Gamma^{\theta}_{\mu/\nu} = \sum_{J} c_J \Gamma_{h^J}
+With multiplicities | Each staircase appears once, with its number $c_J$ in front. | For the shape $(6,5,4,4)/(2,1)$ and $k=2$ only two staircases are left. | total@6544/21:2
+= m0vmgz2o | c_J = \binom{a}{b}, \text{ where } \begin{array}{l}a = \left¦\{i \in [
+How to compute $c_J$ | $a$: columns among the first $n-1$ whose lowest entry is not a 1. $b$: $k$ minus the number of columns that were really cut. | One must complete $J$ with columns that change nothing. | cut@6544/21:12
+> $c_J=\binom{1}{1}=1$ | example 4.4, $J=\{1,2\}$: only column 2 never changes, and one column was cut
+= 1olalph1b | Equation (2) follows directly from Lemma 4.1 and Theorem 4.2.
+Proof of (2) | Put the theorem into the lemma. | Nothing more is needed. | map@c
++ The theorem says how many staircases fit, and the lemma says what follows for characters.
+= jrbub41r | By construction c_J is the number of J' \subset [n] such that \left¦J'
+What $c_J$ counts | All sets $J'$ with $k$ elements and the same staircase. | They are sets of columns among the first $n-1$. | total@4444/1:2
++ For $(4,4,4,4)/(1)$ and $k=2$ there are three sets, but only two different staircases.
+= 1mknsy118 | Those J' must contain the i \in [n] such that i \in J and h^J(i) < h(i
+What they have in common | Columns that were really cut must be in $J'$. | Otherwise the staircase would be higher there. | cut@6544/21:1
++ So the cut columns can be seen in the staircase itself.
+= 102rxpg35 | The remaining k - \left¦\{ i \in [n-1] \mid h(i) \neq h^J(i)\}\right¦ 
+What is free | The remaining places are filled with columns that do not change. | So one chooses $b$ columns out of $a$. That is the binomial number. | cut@4444/1:123
+= 1pgyyyb7a | Given Lemma 2.9, Corollary 4.3 states that in the Schur expansion of t
+In the language of polynomials | The Schur coefficient of a hook in an immanant is a sum of coefficients of a single row in other immanants. | These others belong to the shapes with the staircases $h^J$. This holds for every weight $\psi$. | imm@phi:0
++ So if all coefficients for single rows are at least 0, the same is true for hooks.
+= 1nm6t28v | Let \theta = (6,1,1) and \mu/\nu = (3,3,3,1)/(1,1) so h = (3,3,4,4) .
+Example 4.4: the data | The hook $(6,1,1)$ and the shape $(3,3,3,1)/(1,1)$. The staircase is $(3,3,4,4)$. | $k=2$ and $n=4$, so there are $\binom32=3$ sets $J$. | cut@3331/11:
+= h8euqm1m | The subsets J \subset [3] and Hessenberg functions h^J from Theorem 4.
+The table of the three sets | For each $J$: the indices at the lower edge and the new staircase. | Columns 1 and 3 end with a 1, column 2 ends with $h_1$. So column 2 never changes. | cut@3331/11:13
+= zw6kkj2o | and so K_{(6,1,1),\widehat{w}} = h^{\{1,2\}}(w) + h^{\{1,3\}}(w) + h^{
+The result of the example | Three staircases, three simple characters. | In the first formula the hats are missing: $\widehat{h^{\{1,2\}}}(w)$ is meant, and so on. | total@3331/11:2
+> $72=24+24+24$ | the values at the identity
+= juztpq1s | We may also visualize the Hessenberg function h^J for each subset J as
+A picture for it | One can see the staircases in the matrix. | Try it: tap the column numbers. | cut@3331/11:12
++ The column numbers in $J$ become gold, and the boxes that are cut off turn yellow.
+= x0fekp3q | Look at the corners of the Hessenberg function cut out in the Jacobi–T
+The rule in words | Look at the lowest entry of each column of $J$. If it is a 1, take it away. | A corner is a box at the edge with nothing below it and nothing to its left at this height. | cut@3331/11:23
+= 1yq4ugqo | K_{(6,1,1),\widehat{w}} = h^{\{1,2\}}(w) + h^{\{1,3\}}(w) + h^{\{2,3\}
+The Kostka number as a sum | For each shuffle: how many of the three staircases does it fit? | With hats on the three $h$. For $w=3124$ only $\{2,3\}$ fits. | avoid@3331/11:3124:2
+= 1dp3lv315 | \Gamma^{(6,1,1)}_{(3,3,3,1)/(1,1)} = \Gamma_{(2,3,4,4)}+\Gamma_{(2,3,3
+The character as a sum | The index of each $\Gamma$ is the staircase. | We checked it for all five kinds of loops: $72,32,8,15,4$. | total@3331/11:2
++ In the family $\eta$ it is $4\eta^{(4)}+11\eta^{(3,1)}+2\eta^{(2,2)}+\eta^{(2,1,1)}$.
+= 1tatzqp2b | The Hessenberg functions h^{\{1,2\}} = (2,3,4,4) , h^{\{1,3\}} = (2,3,
+Read them off | $J=\{1,2\}$: only column 1 is lowered. $J=\{1,3\}$: columns 1 and 3. $J=\{2,3\}$: only column 3. | Three pictures, three staircases. | cut@3331/11:13
++ Column 2 is in two of the sets but never loses a box.
+= 1udo8rd4a | As an application of our result, we apply Theorem 4.2 where the Stanle
+Now apply it | If all staircases in the sum belong to known cases, the hook case is done as well. | So old results give new ones for free. | map@p
+= 14y63j416 | A Hessenberg function is abelian if h(h(1)+1)) = n or if h(1)=n .
+Abelian staircases | Look at the height $h(1)$ of the first column. If column $h(1)+1$ has full height, $h$ is abelian. Also if the first column has full height itself. | The printed formula has one bracket too many. | test@2444
+= 1bjjtkl1h | In the abelian case, the Stanley–Stembridge conjecture is known.
+Known for abelian staircases | For abelian staircases Conjecture 1.2 with a single row was proved. | The next theorem is the quotation. | story@3
++ Hikita's later proof covers all staircases. When this paper was written, one had to go family by family.
+= 1fn1pmh45 | If h is abelian, then \Gamma_h is the character of a permutation repre
+Theorem 4.5 | If $h$ is abelian, $\Gamma_h$ counts unchanged words. | Harada and Precup proved it in 2019 with geometry. | count@2444
++ The staircases describe certain spaces, and the shuffles act on their cohomology.
+= xsjoaw1l | Let \mu/\nu be a skew shape and H_{\mu/\nu} the associated Jacobi–Trud
+Definition 4.6: the matrix | Take a shape and its matrix. | Now the ones become important. | pre@4444/1:0
++ The shape in the picture has a single 1, in the lower left corner.
+= 18fr5f1m | Let H_{\mu/\nu}' be the matrix obtained from H_{\mu/\nu} by replacing 
+Definition 4.6: remove the ones | Every 1 becomes a 0. | The ones are all at the lower edge of the staircase. | pre@4444/1:1
++ A 1 with a zero below it is a possible corner for the cut. Now all of them are cut at once.
+= 18urm751r | The pattern of nonzero entries in H_{\mu/\nu}' determines a Hessenberg
+Definition 4.6: a new staircase | What is left has a staircase $h'$. | It is the staircase $h^J$ in which every possible column is cut. | pre@2222/0:1
++ So $h'$ is the lowest staircase that can appear in the sum for any hook.
+= 15uigcs1t | We say the skew shape \mu/\nu is pre-abelian if h' is an abelian Hesse
+Pre-abelian | The shape is called pre-abelian if $h'$ is abelian. | So the name speaks about the staircase after the ones are gone. | pre@6544/21:1
+= oh080k1m | The skew shapes (3,3,3,1)/(1,1) , (4,3,2,1) , and (2,2,1,1)/(1,1) for 
+Shapes that are not | $(3,3,3,1)/(1,1)$, $(4,3,2,1)$ and $(2,2,1,1)/(1,1)$. | The next sentence gives the reason. | pre@3331/11:1
++ Without the change they may well be abelian: $(3,3,4,4)$ is.
+= 1wfd39b43 | If we were to replace “ 1 ”-s with “ 0 ”-s in the Jacobi–Trudi matrice
+Their staircases without ones | $(2,3,3,4)$, $(2,3,3,4)$ and $(1,2,3,4)$. | We recomputed all three. | pre@2211/11:1
++ For $(2,2,1,1)/(1,1)$ only the diagonal is left.
+= 1rc3wva14 | None of these are abelian Hessenberg functions.
+Why they fail | For $(2,3,3,4)$: $h(1)=2$, and column 3 has height 3, not 4. | For $(1,2,3,4)$: $h(1)=1$, and column 2 has height 2. | test@2334
+= 1fjimcp2p | On the other hand, the following skew shapes are pre-abelian, and appe
+Shapes that are | $(4,4,4,4)/(1)$, $(6,5,4,4)/(2,1)$ and $(2,2,2,2)$. | Look at the pictures: without the ones the third or fourth column still has full height. | pre@6544/21:1
+= 1pof4j82f | In essence, a skew shape is pre-abelian if the sum (2) in Theorem 4.2 
+The idea behind the name | All staircases in the sum (2) are then abelian. | "In essence" is said because the exact definition speaks only of $h'$. | cut@4444/1:1
+= 1f2ps8l57 | If \theta is a hook partition and \mu/\nu is pre-abelian, then \Gamma^
+Corollary 4.8: the claim | For a hook and a pre-abelian shape, $\Gamma$ counts unchanged words. | It is a new case of Conjecture 1.2. | total@4444/1:2
++ For $(4,4,4,4)/(1)$ and $k=2$ the picture shows the sum and its form in the family $\eta$.
+= 1rmysjn1e | In other words, under these assumptions Conjecture 1.2 holds.
+So Conjecture 1.2 is true here | Conjecture 1.2 holds here. | And by Lemma 2.9 the numbers of hooks in monomial immanants are at least 0. | words@31:2134
++ This is the first half of Corollary 1.5.
+= 1gm2z2r19 | If h is pre-abelian then h^J is abelian for all J \subset[n-1] .
+Proof: higher staircases stay abelian | $h'$ is the lowest of all $h^J$. If $h'$ is abelian, so is every higher staircase. | If the edge is higher, the test for abelian is passed even more easily. | test@3444
+= 5xm07b1y | So the Hessenberg functions in the decomposition from Corollary 4.3 ar
+All terms are good | Each staircase in the sum is abelian. | Then Theorem 4.5 can be used for every term, and sums of such characters are such characters. | total@6544/21:1
+= 16kvr1wx | The following result is due to Dahlberg.
+Another quotation | Dahlberg proved the conjecture for thin staircases. | They come from graphs called triangular ladders. | test@3455
++ A ladder here is a row of triangles, each sharing an edge with the next one.
+= 15df9ar4d | If h is such that h(i) - i \leq 2 , then \Gamma_h is the character of 
+Theorem 4.9 | If the staircase is nowhere more than two steps above the diagonal, $\Gamma_h$ counts unchanged words. | $h(i)-i\leqslant2$ says that column $i$ has at most two boxes below the diagonal. | test@34555
+= 1kefytd31 | Note the Dahlberg result is actually stronger, as the paper proves the
+It is stronger | The original theorem covers more staircases. | Here only a simple part is used. | test@23455
++ For the purpose of this paper the simple form is enough.
+= 1y7rjxx1k | The larger collection is not as conducive to applying Corollary 4.3.
+Why not all of it | The bigger family is harder to combine with the cutting. | After a cut the staircase must still belong to the family. | cut@4321/0:1
+= 3weisss | Suppose \theta is a hook partition.
+Corollary 4.10: the hook | $\theta$ is a hook. | The shape is described in the next sentence. | hook@3:1:3
++ So $\theta=(N-k,1,\dots,1)$ for some $k$, which may also be 0.
+= 9zup2c63 | If \mu/\nu is a skew shape associated to Hessenberg function h such th
+Corollary 4.10: the claim | If the staircase of the shape is thin, the hook character counts unchanged words. | If no $3\times3$ box fits into the shape, the staircase is thin. This is how Corollary 1.5 follows. | skew@222/1:3
+= 1rmysjn1e.2 | In other words, under these assumptions Conjecture 1.2 holds.
+Conjecture 1.2 for thin shapes | Conjecture 1.2 holds for these shapes and all hooks. | This is the second half of Corollary 1.5. | total@222/1:1
++ An example: $(2,2,2)/(1)$ has only two columns, so no $3\times3$ box fits.
+= v6kd541t | Each h^J from the decomposition in Corollary 4.3 has the property that
+Proof: thin stays thin | Cutting makes staircases lower, never higher. So thin staircases stay thin. | Then Dahlberg's theorem covers every term. | cut@32211/0:14
+> $h^J(i)-i\leqslant h(i)-i\leqslant2$ | the whole proof in one line
+= 1jllteh2l | There are several other classes of Hessenberg functions for which the 
+More known cases | There are other families of staircases for which the conjecture is known. | This was the state when the paper was written. | test@2344
+= wcdexn34 | Any time the summands from Corollary 4.3 are known to fall exclusively
+A general recipe | If all staircases $h^J$ belong to known families, the hook case follows. | It is a partial proof: for some shapes and for hooks. | cut@3331/11:1
+= 10dfdis42 | In particular, whenever the Jacobi–Trudi matrix does not contain any 1
+A matrix without ones | Then nothing is ever cut. All $h^J$ are equal to $h$. | The sum consists of many copies of one character. | cut@6544/21:3
+= 39aiz02c | This occurs for skew shape \mu/\nu with associated Hessenberg function
+When this happens | All indices at the lower edge are bigger than 0. | The formula says it for every column $i$. | jt@222/1
++ Then no entry at the edge is $h_0$. In the first three columns of $(6,5,4,4)/(2,1)$ this holds for two of them.
+= r6w4pp3w | For any Hessenberg function h , it is possible to construct a Jacobi–T
+Every staircase can appear without ones | One can make the rows of the shape longer, so that all indices at the edge grow, while the zeros stay. | So this case is not empty. | pre@4444/1:0
+= tkgzpa4q | As such, for any particular Hessenberg function h where the Stanley–St
+Many equal terms | There are $\binom{n-1}k$ sets $J$, and each gives $\Gamma_h$. | So for each $h$ with a known result there are shapes and hooks for which Conjecture 1.2 holds. | hook@5:2:23
+= 1nei6pbx | block Appendix A. Computational proofs
+Appendix A | The proofs of the shortcuts from Section 3. | Each proof shows that two sums over shuffles have the same terms. | empty@0
+= mkwwpt1o | A reference for the representation-theoretic calculations below is [10
+Reference 1 | The book of Sagan for characters. | Induced characters are explained there. | -
++ It treats the symmetric group with many tables and drawings.
+= goza3u1u | A reference for the combinatorial calculations for skew-Kostka numbers
+Reference 2 | The book of Stanley for counting fillings. | Skew Kostka numbers and Littlewood–Richardson coefficients are in chapter 7. | -
++ Skew Kostka numbers will appear in the last proof of the appendix.
+= 1c3me3zi | Let H be a subgroup of G .
+Definition A.1: the groups | $H$ is a smaller group inside $G$. | For example the shuffles that leave the last object in place, inside all shuffles. | spread@222/1:32
+= wgiisx59 | If \chi is a character of H , then the induced character of \chi on G 
+Definition A.1: induction | To find the value at $w$, look at all conjugates $xwx^{-1}$ in $G$. Add $\chi$ for those that lie in $H$, count 0 for the others, and divide by the size of $H$. | A conjugate is the same shuffle after renaming the objects. | spread@222/1:311
+= lp943a3i | \left.\chi\right\uparrow_{H}^{G}(w) \coloneqq \frac{1}{\left¦H\right¦}
+The small circle | $\chi^\circ$ is $\chi$ on $H$ and 0 outside. | It lets one write a sum over all of $G$ without conditions. | pairs@22
+> $\frac{1}{3!}\cdot24\cdot\chi(\mathrm{id})=4\,\chi(\mathrm{id})$ | value at the identity when going from $S_3$ to $S_4$
+= mhfkbz39 | The following lemma allows us to restrict the w \in S_n we must consid
+What Lemma A.2 is for | If a shape has separate pieces, most shuffles meet a zero. | So one has to look only at few shuffles. | block@5421/32:2143
+= hwedh918 | Let \mu/\nu be a skew shape and i \in [n] such that \mu_{i+1} \leq \nu
+Lemma A.2: the setting | $\mu_{i+1}\leqslant\nu_i$: row $i+1$ ends before row $i$ begins. | So the shape breaks between these rows. | block@5421/32
++ In $(5,4,2,1)/(3,2)$ it happens for $i=2$: $\mu_3=2$ and $\nu_2=2$.
+= 134d71v | If \mu+\delta-w(\nu+\delta) has non-negative entries, then w \in S_{\{
+Lemma A.2: the claim | If a shuffle meets no zero, it keeps the first $i$ objects among themselves and the others too. | The product of the two groups consists of exactly these shuffles. | block@5421/32:1243
+= qwb03mp | We proceed by contrapositive.
+Proof by the opposite | One shows: if a shuffle mixes the two groups, it meets a zero. | Contrapositive: "if A then B" is the same as "if not B then not A". | block@5421/32:3124
+= 183ss5k1r | A permutation w \in S_{\{1,\ldots,i\}} \times S_{\{i+1,\ldots,n\}} if 
+The group in other words | A shuffle belongs to it exactly if it sends the first $i$ places to the first $i$ places. | Then the others go to the others automatically. | pairs@22
+= 5redhg26 | As such, w \notin S_{\{1,\ldots,i\}} \times S_{\{i+1,\ldots,n\}} if an
+A mixing shuffle | Some $j$ among the first $i$ is sent to a place after $i$. | This one column will be enough. | block@5421/32:3214
++ Example with $i=2$: the shuffle 3214 sends 1 to 3.
+= 24cecl2f | \begin{aligned} (\mu+\delta-w(\nu+\delta))_{w(j)} &= \mu_{w(j)}+\delta
+The index is negative | $\mu_{w(j)}$ is at most $\mu_{i+1}$, and $\nu_j$ is at least $\nu_i$. So the first bracket is at most 0. And $j-w(j)$ is negative. | Together the index is below 0, and the entry is 0. | block@432/21:213
+= 24cecl2f.2 | \begin{aligned} (\mu+\delta-w(\nu+\delta))_{w(j)} &= \mu_{w(j)}+\delta
+Four lines | The definition, then the terms sorted, then the two estimates, then the result. | $\delta_{w(j)}-\delta_j=j-w(j)$, since $\delta_k=n-k$. | block@21/1:21
++ For the shape $(2,1)/(1)$ and the shuffle 21, column 1: $1-1+1-2=-1$.
+= uh5fvul.3 | This concludes the proof.
+The lemma is proved | Every mixing shuffle meets a zero. | In the picture: the block at the lower left contains only zeros. | block@432/21
++ It will be used in all four proofs that follow.
+= 15u0bc518 | Say \mu/\nu is a skew shape such that \mu_i = \nu_i for some i \in [n]
+Proposition 3.1 again | Row $i$ is empty. | Now comes the proof. | empty@0
++ In the picture it is the third of five rows.
+= 6g9cq52j.2 | Let \widehat{\mu} and \widehat{\nu} denote, respectively, the partitio
+The shape without the row | Cross out the entries number $i$. | A hat on $\mu$ and $\nu$ marks the shorter partitions. | empty@2
++ Both are again partitions, since crossing out an entry keeps the order.
+= 17zrays1l | Then { \Gamma^\theta_{\mu/\nu} = \Gamma^\theta_{\widehat{\mu}/\widehat
+Claim: same character without the row | Removing the row changes nothing. | It is enough to compare the sums in formula (1), since the factor in front is the same. | empty@3
+= 100t36he | We will show that
+The equation to prove | An equation between two sums, for each class. | It is called equation (3) below. | empty@1
++ A class is fixed, and one adds Kostka numbers over all its members.
+= 1rfpji720 | \sum_{w' \in C(w)} K_{\theta,\mu + \delta - w'(\nu + \delta)} = \sum_{
+Equation (3) | Left the shape with the empty row, right the shape without it. | Both sums run over the same shuffles. We need not find the same term at the same shuffle, a renaming is allowed. | empty@3
+= 130cttr1f | Let w' \in S_n such that \mu+\delta-w'(\nu+\delta) has no negative ent
+Which shuffles matter on the left | Take a shuffle without a negative entry. | All others give 0. | block@5432/331:2143
++ Kostka numbers with a negative entry in the content are 0 by definition.
+= umyc631b | Since \mu_i = \nu_i , it follows that \mu_i \leq \nu_{i-1} and \mu_{i+
+Two breaks | Because row $i$ is empty, the shape breaks before row $i$ and after it. | $\mu_i=\nu_i\leqslant\nu_{i-1}$ and $\mu_{i+1}\leqslant\mu_i=\nu_i$. | skew@54221/322
++ So an empty row separates everything above it from everything below it.
+= 1tsgxgv25 | By Lemma A.2, w' \in \left(S_{\{1,\ldots,i-1\}} \times S_{\{i,\ldots,n
+Use the lemma twice | The shuffle respects both breaks. | The intersection means that both conditions hold. | empty@1
++ First the lemma is used with $i-1$, then with $i$.
+= 1fprooq12 | In particular, w' \in S_{\{1,\ldots,i-1\}} \times S_{\{i+1,\ldots,n\}}
+Row $i$ stays | So the object $i$ is sent to itself, and the two sides are not mixed. | For $n=5$ and $i=3$ only four shuffles are left. | empty@2
+= fpm6x11p | It follows K_{\mu+\delta-w'(\nu+\delta)} \neq 0 only if w' \in S_{\{1,
+Only few terms on the left | Only these shuffles count on the left side. | At $K$ the index $\theta$ is missing in the printed formula. | empty@3
++ In the example these are $2\cdot2=4$ of 120 shuffles.
+= jnwiud1o | Now let w' \in S_n such that \hat{\mu}+\delta-w'(\hat{\nu}+\delta) has
+The right side of (3) | The same question for the shape without the empty row. | It has an empty row at the end instead. | empty@0
++ Both shapes are seen as shapes with $n$ rows, so that the same shuffles can be used.
+= uilcy02o | Since \hat{\mu}_i \leq \hat{\nu}_{i-1} and 0=\hat{\mu}_{n} \leq \hat{\
+Two breaks again | One at the place where the row was removed, one before the last row. | $\widehat\mu_n=0$, because the shape has at most $n-1$ rows now. | skew@5421/32
+= xndvx612 | In particular, w' \in S_{\{1,\ldots,i-1\}} \times S_{\{i,\ldots,n-1\}}
+The last object stays | The shuffle respects the groups $1,\dots,i-1$ and $i,\dots,n-1$. | So the object $n$ is sent to itself. | empty@2
++ Again only four shuffles are left in the example.
+= 18ekhw51v | It follows K_{\hat{\mu}+\delta-w'(\hat{\nu}+\delta)} \neq 0 only if w'
+Only few terms on the right | Only these shuffles count on the right side. | Again $\theta$ is missing at $K$. | empty@1
++ So both sums have equally many terms that may be different from 0.
+= 11jgdxb2g | Consider the automorphism S_n \to S_n given by v \mapsto c_ivc_i^{-1} 
+A renaming | $c_i$ sends $i$ to the last place and moves $i+1,\dots,n$ down by one. Then $v$ becomes $c_ivc_i^{-1}$. | An automorphism is a renaming that respects the composition of shuffles. | cyc@12534
+= r72f1s64 | If v \in S_{\{1,\ldots,i-1\}}\times S_{\{i+1,\ldots,n\}} and k \in [n]
+It matches the two groups | A shuffle that fixes $i$ becomes one that fixes $n$. Loops keep their lengths, so classes are kept. | The formula with three cases says what the new shuffle does: the old numbers after $i$ are lowered by one. | empty@3
+= 1nezxba34 | We prove equation (3) (and thus the claim) by showing for all w' \in S
+A stronger claim | For each shuffle on the left, the renamed shuffle on the right gives the same Kostka number. | Then the sums are equal term by term. | empty@1
+= ww460i47 | In particular, we will prove that whenever w' \in S_{\{1,\ldots,i-1\}}
+Even simpler | The two lists have the same entries, only in another order. | Kostka numbers do not depend on the order. | empty@3
++ Like two bags with the same numbers in them: a filling only asks how often each value is needed.
+= 1vxyqpt2o | Since it suffices to show this for sequences with non-negative entries
+Only good shuffles | Lists with a negative entry give 0 on both sides, so they need no check. | Therefore one may assume that $w'$ respects the groups. | empty@2
+= jew8tn22 | c_ivc_i^{-1}(k) = \begin{cases} v(k) &\text{if } k \in \{1,\ldots,i-1\
+The renamed shuffle | For $k<i$ nothing changes. For $k$ from $i$ to $n-1$: look at $k+1$ and subtract 1. The last object stays. | Example with $i=3$, $n=5$: 21354 becomes 21435. | cyc@21435
+= nn3i8u1p | K_{\theta,\mu + \delta - w'(\nu + \delta)} = K_{\theta,\widehat{\mu} +
+The term by term claim | Equal Kostka numbers for $w'$ and its renamed version. | Equation (3) is the sum of these over a class. | empty@3
++ For $w'=21354$ both lists contain $4,0,0,3,0$ in some order.
+= 1w9aoqv19 | Now \mu_j = \widehat{\mu}_j and \nu_j=\widehat{\nu}_j when j=1,\ldots,
+Before the empty row | The first $i-1$ rows are the same in both shapes. | Nothing was removed there. | empty@0
++ In the example these are the first two rows, with 2 boxes each.
+= 1tu9be3l | Thus for all j \in \{1,\ldots,i-1\} ,
+So the first entries agree | Take a place $j$ before $i$. | The next lines compute the index there. | empty@1
++ In the example $j$ is 1 or 2.
+= 1xs9e2d31 | \begin{aligned} (\mu + \delta)_j - (\nu + \delta)_{(w')^{-1}(j)} &= (\
+First $i-1$ entries | Left the old shape, right the new one. They agree step by step. | $w'$ and its renamed version do the same with these objects. | empty@1
+= 1xs9e2d31.2 | \begin{aligned} (\mu + \delta)_j - (\nu + \delta)_{(w')^{-1}(j)} &= (\
+Why the last step is allowed | For $j<i$ the preimage under $w'$ is also smaller than $i$. There the renaming changes nothing. | So $(w')^{-1}(j)=(c_iw'c_i^{-1})^{-1}(j)$. | cyc@21354
++ The cycle $c_i$ does not touch the numbers before $i$.
+= x7byl22n | In other words, the first i-1 entries of \mu + \delta - w'(\nu + \delt
+The first entries agree | The two lists begin with the same $i-1$ entries. | Green boxes in the picture. | empty@3
++ In the picture their lines run straight down.
+= fep79l28 | Now w'(i) = i , so (\mu + \delta - w'(\nu + \delta))_i = 0 and c_iw'c_
+The empty row gives 0 | On the left the entry number $i$ is $\mu_i-\nu_i=0$. On the right the last entry is 0. | So the 0 has moved from place $i$ to the end. | empty@2
+= 1cjit7ee | Fix k \in \{i,\ldots,n-1\} .
+The other entries | Take a place $k$ from $i$ to $n-1$. | It corresponds to the old place $k+1$. | empty@3
++ In the example $k$ is 3 or 4.
+= u3e3gqz | Note \widehat{\mu}_k = \mu_{k+1} and \widehat{\nu}_k = \nu_{k+1} .
+Rows have moved up | Row $k$ of the new shape is row $k+1$ of the old one. | One row before it has been removed. | empty@0
+= qg5t2p2r | We show that the k -th element in \widehat{\mu} + \delta - (c_iw'c_i^{
+The claim for these places | Entry $k$ of the new list equals entry $k+1$ of the old one. | Purple boxes in the picture. | empty@3
++ In the picture their lines go one step to the left.
+= 13b0nlo5i | \begin{aligned} \left(\widehat{\mu} + \delta - (c_iw'c_i^{-1})(\wideha
+Shifted rows, shifted places | Insert the renamed shuffle, then use that rows and positions are shifted by one. | The shift appears twice, once with plus and once with minus, so it cancels. | empty@3
+= 13b0nlo5i.2 | \begin{aligned} \left(\widehat{\mu} + \delta - (c_iw'c_i^{-1})(\wideha
+Where the ones cancel | $\delta_k=\delta_{k+1}+1$, and for the preimage the same. So $+1$ and $-1$ remain, and their sum is 0. | $\delta$ falls by 1 with each step. | empty@1
+= j05ad84a | Thus we have a bijection between the entries of \mu + \delta - w'(\nu 
+Proposition 3.1 is proved | The lists have the same entries, so the Kostka numbers are equal. | This gives equation (3) and the proposition. | empty@2
++ Only the 0 of the empty row has jumped to the end, and a 0 in the content has no effect.
+= csh3iwz.2 | Let \mu/\nu be a skew shape of length at most n-1 .
+Proposition 3.2 again | There are fewer rows than objects: at most $n-1$. | Now comes the proof. | spread@32/1:4
++ So at least one object more than rows is used.
+= 1needo02r | If \Gamma_{\mu/\nu}^\theta = \sum_i \Gamma_{\mu_i/\nu_i}^{(N)} as char
+Claim: the same sum with one more object | A sum that is right for $n-1$ objects is right for $n$ objects. | The same shapes on both sides. | spread@32/1:31
++ In the table the big values come from the small ones by one rule. So sums go to sums.
+= 8dfib93u | In particular, if Conjecture 1.3 is true for characters \Gamma^\theta_
+More objects than rows | If Conjecture 1.3 holds with as many objects as rows, it holds with more objects. | One adds one object at a time. | spread@222/1:311
+= 1q092kq2l | When viewed as a character of S_n , denote \Gamma^\theta_{\mu/\nu} as 
+Names | $\Gamma_n$ and $\Gamma_{n-1}$: the same shape, seen with $n$ or with $n-1$ objects. | Do not confuse them with $\Gamma_h$. | spread@222/1:5
++ In the picture the row "small" is $\Gamma_{n-1}$ and the row "big" is $\Gamma_n$.
+= ciciik2l | For k\in\{n-1,n\} , let C_k(w) be the conjugacy classes of w in S_k , 
+More names | Class, centralizer and $\delta$ get an index for the number of objects. | $\delta^4=(3,2,1,0)$ and $\delta^3=(2,1,0)$. | spread@32/1:31
++ In the text $k$ is $n$ or $n-1$.
+= lsejhw1c | We will show that \Gamma_n=\left.\Gamma_{n-1}\right\uparrow_{S_{n-1}}^
+The plan: use induction | $\Gamma_n$ is what one gets from $\Gamma_{n-1}$ by induction. | Induction respects sums, and this will give the claim. | spread@222/1:32
++ In the picture induction means: multiply by the number of objects in place.
+= sf8iqr1t | If C_n(w) \cap S_{n-1} = \emptyset , then \left.\Gamma_{n-1}\right\upa
+Case 1: nothing stays in place | If no shuffle of the class keeps an object in place, none of them lies in $S_{n-1}$. | Then the induced character is 0 there. | spread@222/1:311
+= ypd6yh14 | Since \ell(\mu/\nu) \leq n-1 , we know that \mu_n=\nu_n \leq \nu_{n-1}
+The last row is empty | So $\mu_n=\nu_n=0$. | The shape breaks before the last row. | skew@222/1
++ In the picture you must add an empty fourth row in your mind.
+= 9fz29p1y | So, if w' \in S_n is such that \mu+\delta^n-w'(\nu+\delta^n) has no ne
+The last object must stay | By Lemma A.2 a shuffle without a zero sends $n$ to $n$. | The empty row forces this. | block@21/1:12
++ In the matrix the last row is $0,\dots,0,1$. So the dot of the last row must sit on the 1.
+= dnn36j21 | As C_n(w) consists of derangements, if w' \in C_n(w) then \mu+\delta^n
+Derangements | A derangement leaves no object in place. So each shuffle of the class meets a zero. | All terms of the sum are 0. | cyc@2143
+= qv1l79g | So \Gamma_n(w) = 0 as well.
+Both are 0 | $\Gamma_n(w)=0$ as well. | Case 1 is finished. | spread@222/1:5
++ So for loops like $(2,2)$ and $(4)$ both sides agree.
+= 1rqb5u52a | If C_n(w) \cap S_{n-1} \neq \emptyset , there exists a v \in S_{n-1} s
+Case 2: something stays in place | Then the class contains a shuffle of $S_{n-1}$. | One can use this one, since characters are equal on a class. | cyc@2314
+= 12bfv0w1y | Thus it suffices to prove that \Gamma_n(w) = \left.(\Gamma_{n-1})\righ
+So take $w$ from $S_{n-1}$ | It is enough to compare the values there. | The last object stays in place. | cyc@2134
++ For the other shuffles of the class the value is the same anyway.
+= m1d49z2s | Conjugacy classes in symmetric groups are characterized by cycle types
+Classes in the smaller group | Two shuffles of $S_{n-1}$ have the same loops in $S_{n-1}$ exactly if they have the same loops in $S_n$. | One more object in place adds one loop of length 1 to both. | pairs@211
+= uirni11 | In particular, if w \in S_{n-1} then S_{n-1} \cap C_n(w) = C_{n-1}(w) 
+As sets | The members of the big class that lie in $S_{n-1}$ form the small class. | This is used in the next computation. | spread@32/1:4
+= 40femd12 | Finally \left¦Z_n(w)\right¦ = \frac{n!}{\left¦C_n(w)\right¦} , so
+Counting conjugates | The number of $x$ with $xwx^{-1}$ equal to a given shuffle is the size of the centralizer. | It is $n!/\lvert C_n(w)\rvert$. | cyc@4231
+= 1mekxur8z | \begin{aligned} \left.(\Gamma_{n-1})\right\uparrow_{S_{n-1}}^{S_n}(w) 
+The induced character, five lines | Begin with the definition. Group the $x$ by the result. All values in a class are equal. Insert the definition of $\Gamma_{n-1}$. Cancel. | At the end a sum over the small class is left. | spread@222/1:311
+= 1mekxur8z.2 | \begin{aligned} \left.(\Gamma_{n-1})\right\uparrow_{S_{n-1}}^{S_n}(w) 
+What cancels | $(n-1)!$ appears above and below, and so does $\lvert C_{n-1}(w)\rvert$. | The factor $n!/\lvert C_n(w)\rvert$ remains. | spread@32/1:31
+> $\frac{n!}{(n-1)!}=n$ | what is left of the first factor
+= 7gtpb29 | On the other hand, the first n-1 elements of \delta^n are exactly one 
+Compare the two $\delta$ | The entries of $\delta^n$ are one bigger than those of $\delta^{n-1}$, except for the last one. | $(3,2,1,0)$ and $(2,1,0)$. | jt@222/1
++ $\delta^{n-1}$ gets a 0 at the end to have the same length.
+= ot5aaf3w | More specifically, under point-wise addition of integer sequences (and
+The two lists of $\delta$ as a formula | Add 1 to each entry. | To be exact, the last entry needs $+0$: $(3,2,1,0)=(2,1,0,0)+(1,1,1,0)$. The printed formula adds 1 there too. This does no harm. | jt@4321/0
+= sjth6s26 | In particular, noting w'((1,1,\ldots,1)) = (1,1,\ldots,1) , up to appe
+The ones do not matter | A constant list does not change under a shuffle. So it cancels in $\delta-w'(\delta)$. | The last object stays in place, so the last entry is 0 on both sides. | spread@222/1:32
+= 1ot2uoi3m | \begin{aligned} \Gamma_n(w) &= \frac{n!}{\left¦C_n(w)\right¦} \sum_{w'
+The other side | $\Gamma_n(w)$ is a sum over the big class. Only members that fix $n$ count. These are the small class. | So the same sum appears. | spread@222/1:5
+= 1ot2uoi3m.2 | \begin{aligned} \Gamma_n(w) &= \frac{n!}{\left¦C_n(w)\right¦} \sum_{w'
+The same expression | Compare the last line with the last line of the computation before. | They are equal. | spread@432/21:51
++ So $\Gamma_n(w)$ equals the induced character at $w$, which was the claim.
+= 1t6yuao1g | Thus { \left.\Gamma_n(w) = (\Gamma_{n-1})\right\uparrow_{S_{n-1}}^{S_n
+Case 2 is finished | $\Gamma_n$ is the induced character of $\Gamma_{n-1}$. | In the table: value for $n-1$ objects times the number of objects in place. | spread@432/21:6
+= 9404z91i | The proposition now follows by linearity of induced characters.
+The proposition follows | Inducing a sum gives the sum of the induced characters. | Linearity is this property. | spread@32/1:4
++ In the table: if the small row is a sum of two rows, so is the big one.
+= 1ltl81s1c | The “particular" part of our claim follows by induction on n .
+Step by step to more objects | Repeat the step from $n-1$ to $n$ as often as needed. | This is an induction on the number of objects. The word has another meaning here than in "induced". | spread@32/1:31
+= 1o2yb6i2b | Let \mu^0/\nu^0 and \mu^1/\nu^1 be two skew shapes whose Young diagram
+Proposition 3.3 again | Two shapes with the same pieces. | Now comes the proof. | swap@0
++ In the example they are $(5,4,2,1)/(3,2)$ and $(5,4,3,2)/(3,3,1)$.
+= farxcg18 | Let \theta \vdash N = \left¦\mu^0/\nu^0\right¦ = \left¦\mu^1/\nu^1\rig
+Boxes of both shapes | Both have $N$ boxes, like $\theta$. | The pieces are the same, so the numbers of boxes are too. | skew@5432/331
++ In the example both have 7 boxes.
+= 1hgalpw10.2 | Then { \Gamma^\theta_{\mu^0/\nu^0} = \Gamma^\theta_{\mu^1/\nu^1}} .
+Claim: the order of pieces is free | The two characters agree everywhere. | The idea is to rename the rows. | swap@1
++ Renaming changes the order of the indices, but not the indices themselves.
+= r2jhap1q | This will proceed similarly to the proof of Proposition 3.1 (Propositi
+A similar proof | As in the first proof, terms are matched by a renaming. | There one row moved to the end, here whole pieces move. | empty@3
+= r2nbyj29 | First, let n=\ell(\mu^0/\nu^0) = \ell(\mu^1/\nu^1) , so \Gamma^\theta_
+The same number of rows | $n$ is the length of both shapes. | So both characters belong to the same $S_n$. | swap@2
++ In the example $n=4$.
+= 197rjgv56 | A disconnected skew shape \mu/\nu is naturally associated to a Young s
+A group for a shape | $S$ contains the exchange of $i$ and $i+1$ if rows $i$ and $i+1$ belong to the same piece. | So $S$ consists of the shuffles that do not mix the pieces. | block@5421/32
+= zu39v81a | By Lemma A.2, K_{\theta,\mu +\delta-w'(\nu+\delta)} = 0 whenever w'\no
+Others give 0 | A shuffle that mixes pieces meets a zero, by Lemma A.2. | So only shuffles in $S$ count. | block@5421/32:1324
++ In the example 4 of 24 shuffles are left.
+= kh3mlg1z | Let S^0 and S^1 be the Young subgroups corresponding to \mu^0/\nu^0 an
+Two groups | $S^0$ for the first shape, $S^1$ for the second one. | In the example $S^0$ and $S^1$ are both $S_2\times S_2$. | swap@1
+= wb59i11l | Let \mathcal{I}^0,\mathcal{I}^1 be, respectively, sets orbits of S^0 a
+The pieces as sets of rows | An orbit is a set of rows that $S$ can mix: the rows of one piece. | $\{1,2\}$ and $\{3,4\}$ in the example. | block@5432/331
+= eeh26o2k | Finally let \sigma\in S_n so that permuting the rows of \mu^0/\nu^0 vi
+The renaming $\sigma$ | It sends each row of the first shape to the corresponding row of the second one. | In the example 1, 2, 3, 4 go to 3, 4, 1, 2. | swap@0
+= xsqwd52e | We require that \sigma be order preserving within the row indices of e
+Order is kept inside a piece | The first row of a piece goes to the first row of the same piece, and so on. | So a piece moves as a whole. | swap@3
+= 155tg8b | We prove that
+The second equation to prove | Again an equation between two sums. | It is equation (4). | swap@1
++ Left the shape before the exchange, right after it.
+= 1rc8kbn1q | \sum_{w' \in C(w)} K_{\theta,\mu^0 + \delta - w'(\nu^0 + \delta)} = \s
+Equation (4) | Left the first shape, right the second one, both over the same class. | The terms will be matched with $\sigma$. | swap@2
+= o78mkh1o | Let \phi_\sigma \colon S_n \to S_n be the automorphism \phi_\sigma(w) 
+Rename the shuffles | $\phi_\sigma(w)=\sigma w\sigma^{-1}$: first translate back, then shuffle, then translate again. | It is the same shuffle with other names for the objects. | cyc@2143
+= 686kazg | Note \phi_\sigma(C(w)) = C(w) .
+Classes are kept | New names do not change the lengths of loops. | So $\phi_\sigma$ only permutes the terms of the sum. | cyc@1243
++ 1243 becomes 2134 in the example: an exchange stays an exchange.
+= 1jvhkoi2y | Equation (4) will follow directly once we show that K_{\theta,\mu^0 + 
+It is enough to compare terms | If the Kostka numbers agree for $w'$ and $\phi_\sigma(w')$, equation (4) follows. | (At the end "for all $w'$" is meant.) | swap@3
+= 1f7tsn1i | K_{\theta,\mu^0 + \delta - w'(\nu^0 + \delta)} = K_{\theta,\mu^1 + \de
+The claim for one shuffle | The two lists should have the same entries in another order. | That is what the picture shows with lines. | swap@1
++ In the picture 2, 2, 2, 1 becomes 2, 1, 2, 2 for the identity.
+= 1iu3g9f3u | We observe that \phi_\sigma(S^0) = S^1 , and that \sigma is order pres
+Two facts about $\sigma$ | It turns $S^0$ into $S^1$. And inside a piece it moves every row by the same amount. | A whole piece slides up or down. | swap@2
+= 1mbbo3j1h | \sigma(t)-\sigma(s) = t-s, \quad \text{and} \quad t-w'(s) = \sigma(t)-
+Differences are kept | Inside a piece, the distance of two rows does not change. | So $t-w'(s)$ stays the same after the renaming, if $w'$ does not mix pieces. | swap@0
+= 1mbbo3j1h.2 | \sigma(t)-\sigma(s) = t-s, \quad \text{and} \quad t-w'(s) = \sigma(t)-
+Two equations | First: distances. Second: the same for a row and its image under the shuffle. | For $\sigma=3412$: $4-3=2-1$. | cyc@3412
++ In the example rows 3 and 4 become rows 1 and 2.
+= 1p1hmfvr | Let k \in I^0\in \mathcal{I}^0 and w' \in S^0 .
+Look at one row | $k$ belongs to a piece $I^0$, and $w'$ does not mix pieces. | Now the index in this row is computed. | swap@3
+= vhvakue | Then w'^{-1}(k) \in I^0 and
+It stays in the piece | $w'^{-1}(k)$ is a row of the same piece. | So $\mu$ and $\nu$ of the same piece meet. | block@5421/32:2143
++ In the example the piece $\{1,2\}$ is mixed only in itself.
+= 1okanfm38 | \begin{aligned} \mu^0_{k} - w'(\nu^{0})_k &=\mu^0_{k} - \nu^0_{{w'}^{-
+The part with $\mu$ and $\nu$ | The difference of a row length of $\mu$ and one of $\nu$ in the same piece is the same in both shapes. | A piece can move to the right or left as a whole. Then both numbers change by the same amount. | swap@1
+= 1okanfm38.2 | \begin{aligned} \mu^0_{k} - w'(\nu^{0})_k &=\mu^0_{k} - \nu^0_{{w'}^{-
+Four lines about $\mu$ and $\nu$ | Definition, then the same difference in the other shape, then the renamed shuffle, then the definition again. | $\sigma w'^{-1}=\phi_\sigma(w'^{-1})\sigma$ is used in the middle. | swap@2
+= 7dc4vd2s | \begin{aligned} \delta_k-w'(\delta)_k &= (n-k-1) - (n-{w'}^{-1}(k)-1) 
+The part with $\delta$ | The difference of positions is kept as well. | This is the fact about distances from above. | swap@0
++ In the example $\delta=(3,2,1,0)$. The difference between rows 1 and 2 is 1, and between rows 3 and 4 as well.
+= 7dc4vd2s.2 | \begin{aligned} \delta_k-w'(\delta)_k &= (n-k-1) - (n-{w'}^{-1}(k)-1) 
+A small remark | With $\delta=(n-1,\dots,0)$ the entry number $k$ is $n-k$. The paper writes $n-k-1$. | The extra $-1$ occurs twice and cancels, so the result is right. | jt@222/1
+= vxp4et1c | Combining the previous two calculations, it follows that
+Put both parts together | The index is the sum of the two parts. | Both parts agree, so the indices agree. | swap@1
++ Index $=\mu$-part minus $\nu$-part plus $\delta$-part.
+= 1y9jqiw47 | \begin{aligned} (\mu^0+\delta-w'(\nu^0-\delta))_k &= \mu^0_{k} - w'(\n
+The indices agree | Entry $k$ of the first list is entry $\sigma(k)$ of the second one. | In the brackets the paper writes $\nu-\delta$. It should be $\nu+\delta$, as everywhere else. | swap@3
+= 1y9jqiw47.2 | \begin{aligned} (\mu^0+\delta-w'(\nu^0-\delta))_k &= \mu^0_{k} - w'(\n
+Three lines about the whole index | Split the entry, use the two computations, put it together again. | With $\nu+\delta$ in place of the printed $\nu-\delta$ the second line is exactly right. | swap@2
+= gdo4mv1w | We conclude that K_{\theta,\mu^0+\delta-w'(\nu^0+\delta)} = K_{\theta,
+Proposition 3.3 is proved | The same numbers in another order give the same Kostka number. | So equation (4) holds. (One bracket at the end is too many.) | swap@1
+= scjukn20 | Let \mu/\nu be a disconnected skew shape with two component skew shape
+Proposition 3.5 again | A shape with two separate pieces. | They now have the names $k$ and $r$. | block@5421/32
++ In the example the first piece has the rows 1 and 2, the second one the rows 3 and 4.
+= 1vqxzym14 | Let N_k=\left¦\mu^k/\nu^k\right¦ and N_r = \left¦\mu^r/\nu^r\right¦ .
+Boxes of the two pieces | $N_k$ and $N_r$ count the boxes. | $N_k+N_r=N$. | skew@5421/32
++ In the example $4+3=7$.
+= ctna364y | Then \Gamma^{\theta}_{\mu/\nu} =\sum_{\substack{ \lambda \vdash N_k\\\
+Claim: a sum of products | The sum formula with Littlewood–Richardson coefficients. | It is the same as in Section 3 with other names. | stage@43:2212:2:2
++ The proof goes from the right side to the left side.
+= 1fyyt5z3a | \Gamma^{\theta}_{\mu/\nu} =\sum_{\substack{ \lambda \vdash N_k\\\lambd
+The sum over two partitions | $\lambda$ for the first piece, $\sigma$ for the second one. | Here $\sigma$ is a partition, not the renaming from the proof before. | stage@321:2211:2:1
+= 13ansar1c | We will abuse notation and let k = \ell(\mu^k/\nu^k) and r = \ell(\mu^
+Double use of letters | $k$ and $r$ are names of the pieces and also their numbers of rows. | Abuse of notation: not quite clean, but short. | block@432/21
+= 1cw0ll314 | First, we require two facts about Kostka numbers.
+Two facts first | About fillings in two stages. | They are the core of this proof. | stage@43:2212:2:0
++ They are called equations (5) and (6).
+= ai54443y | The skew-Kostka number K_{\theta/\lambda,c} for skew shape \theta/\lam
+Skew Kostka number | The number of semi-standard fillings of a skew shape with given content. | The rules are the same as before. | stage@43:2212:2:3
++ In the picture the purple boxes form such a filling.
+= 1nfvb3h2b | Let \theta \vdash N and c = (c_1,\ldots,c_k,\ldots,c_{k+r}) be a finit
+Fill in two stages: the setting | Split the content: the first $k$ numbers and the last $r$ numbers. | The entries may be 0. | stage@42:2211:2:0
++ In the example $(2,2,1,1)$ is split into $(2,2)$ and $(1,1)$.
+= vq2j152d | K_{\theta,c} = \sum_{\substack{ \lambda\vdash M_k \\\lambda < \theta}}
+Equation (5) | First place the small numbers. They fill a smaller shape $\lambda$. Then place the big numbers in the rest. | Multiply the numbers of ways, and add over all $\lambda$. $M_k=c_1+\dots+c_k$ is meant. | stage@43:2212:2:1
+> $4=1+2+1$ | shape $(4,3)$, content $(2,2,1,2)$: sorted by the shape of the first two numbers
+= 1brplc827 | Secondly, skew Kostka numbers are sums of Kostka numbers via the Littl
+The rest as a sum of ordinary shapes | A skew count is a sum of ordinary counts. | The weights are the Littlewood–Richardson coefficients. | stage@321:2211:2:0
++ The shape that is left over is not a partition any more. So its count is broken down into partitions.
+= 1x6d8bc19 | K_{\theta/\lambda,c} = \sum_{\sigma} c^{\theta}_{\lambda \sigma} K_{\s
+Equation (6) | For each partition $\sigma$ take its Kostka number, multiplied by $c^\theta_{\lambda\sigma}$. | This is the Littlewood–Richardson rule in the language of fillings. | stage@321:2211:2:3
+> $K_{(2,1)/(1),(1,1)}=2=1+1$ | two separate boxes can be filled in two ways, and both $(2)$ and $(1,1)$ give one
+= 90msu21o | As in the proof of Proposition 3.2 (Proposition A.3), we let \delta^r 
+Another $\delta$ | $\delta^r$ is the short list for $r$ rows. | As in the proof before. | jt@21/1
++ For $r=2$ it is $(1,0)$.
+= 1ac8jz93i | For any element x = x_kx_r of S_{k} \times S_{r} , \mu+\delta^n - x(\n
+The list splits | If a shuffle keeps the pieces apart, the list of indices is the list of the first piece followed by the list of the second one. | Concatenation means writing one behind the other. | block@5421/32:2143
+= 1qchuct1q | \mu+\delta^n - x(\nu+\delta^n) = (\mu^k + \delta^{n_k} - x_k(\nu^k + \
+Two short lists make a long one | $x=x_kx_r$: a shuffle of the first rows and one of the last rows. | ($\delta^{n_k}$ should be $\delta^k$.) | swap@3
++ Example with $(5,4,2,1)/(3,2)$: the shuffle 2143 gives the list $4,0,3,0$. It is $4,0$ from the first piece followed by $3,0$ from the second one.
+= 1w5292j | Let w \in S_n be arbitrary.
+Any shuffle | $w$ is arbitrary. | Both sides will be computed at $w$. | cyc@2134
++ If two characters agree at every $w$, they are equal.
+= 8jqizo42 | We proceed by evaluating and simplifying the expression \sum_{\substac
+The right side | One starts with the big sum of products. | It will be simplified until $\Gamma^\theta(w)$ appears. | stage@511:2212:2:1
++ The sum has one term for each pair of partitions $\lambda$, $\sigma$ with weight different from 0.
+= 15g9u6u2q | \sum_{\substack{\lambda <\theta \\ \lambda\vdash N_k}} \sum_{\sigma} c
+The sum to simplify | For each pair $\lambda,\sigma$ there is a product of two characters, evaluated at $w$. | First one such product is computed. | glue@32/1,21/0
+= yk43rs8r | \begin{aligned} \Gamma^{\lambda}_{\mu^k/\nu^k} \circ \Gamma^{\sigma}_{
+One product | Use the definition of induction. Then group the conjugates, as in the proof before. | The size of the small group is $k!\,r!$. | glue@21/0,32/1
+= yk43rs8r.2 | \begin{aligned} \Gamma^{\lambda}_{\mu^k/\nu^k} \circ \Gamma^{\sigma}_{
+Three lines about the product | Definition of the circle, definition of induction, then a sum over the class with the centralizer as factor. | $\lvert Z_n(w)\rvert$ says how often each member of the class occurs. | pairs@211
+= 1525l272p | Now {\displaystyle \Gamma^{\lambda}_{\mu^k/\nu^k} \times \Gamma^{\sigm
+Zero outside | Shuffles that mix the pieces do not count. | That is the small circle in the definition. | pairs@4
++ For loops of length 4 no shuffle respects the two halves. So the product is 0 there.
+= 1m4wtd61y | To shorten notation moving forward, let C_n^{kr}(w) \coloneqq C_n(w) \
+A name for the good shuffles | $C_n^{kr}(w)$: the members of the class that do not mix. | For one exchange in $S_4$ with $2+2$ there are two of them. | pairs@211
+= 1fg4a8b7d | \begin{aligned} \Gamma^{\lambda}_{\mu^k/\nu^k} \circ \Gamma^{\sigma}_{
+Now only good shuffles | Such a shuffle is a pair $x_kx_r$, and the value is the product of two values. | That is the definition of the product of two characters. | pairs@22
+= 1fg4a8b7d.2 | \begin{aligned} \Gamma^{\lambda}_{\mu^k/\nu^k} \circ \Gamma^{\sigma}_{
+Two lines | First the sum is restricted, then the product character is split. | Nothing is lost, because the other terms were 0. | glue@22/0,21/0
+= b0yhed5f | \begin{aligned} \Gamma^{\lambda}_{\mu^k/\nu^k} \left(x_k\right) &= \fr
+Insert the definition | Both small characters are replaced by formula (1). | In the printed lists the signs at $\delta$ are turned round. As in Definition 2.8 it should be $\mu+\delta-x(\nu+\delta)$. | count@233
+= b0yhed5f.2 | \begin{aligned} \Gamma^{\lambda}_{\mu^k/\nu^k} \left(x_k\right) &= \fr
+Two sums | One over the class of $x_k$ in $S_k$, one over the class of $x_r$ in $S_r$. | With the signs corrected as in the note before. | count@22
+= 16o1xhm3d | To further shorten notation, let {\displaystyle K_{\lambda,\widehat{x_
+Shorter names | A hat stands for the list of indices, as before. | Otherwise the next formulas would be too long. | jt@222/1:132
++ $\widehat{x_k'}$ belongs to the first piece, $\widehat{x_r'}$ to the second one.
+= 1dcwibd1q | Now {\displaystyle \Gamma^{\lambda}_{\mu^k/\nu^k} \circ \Gamma^{\sigma
+Put it in | The product of the two characters becomes a long expression. | It is simplified in the next lines. | pairs@31
++ It looks frightening, but it contains only factors, sums and Kostka numbers.
+= dg5l7r8c | \begin{aligned} &\frac{\left¦\operatorname{Z}_n(w)\right¦}{k!r!} \sum_
+First simplification | $k!$ and $r!$ cancel. The two inner sums become one sum over pairs. | A product of two sums is the sum of all products. | pairs@22
+= dg5l7r8c.2 | \begin{aligned} &\frac{\left¦\operatorname{Z}_n(w)\right¦}{k!r!} \sum_
+What is left | The centralizer, a sum over good shuffles, and for each the average over its small classes. | The next step uses that this average does not depend on the member of the class. | pairs@211
+= na61gxq | Now we decompose C_n^{kr}(w) further.
+Sort the good shuffles | They are grouped by the loops of the two parts. | For two exchanges in $S_4$ there is only one way: one exchange in each part. | pairs@22
+= 10puu0s3v | If \lambda_k,\lambda_r are partitions, we write \lambda_k\cdot \lambda
+Join two partitions | Write the parts of both together and sort them. | $(2)\cdot(1,1)=(2,1,1)$. | pairs@211
++ It is how loop lengths behave when two shuffles are put side by side.
+= 43lzkc1k | Let \rho_n(w) be the cycle type of w in S_n so that C_n(w) = \{w' \in 
+Cycle type | $\rho_n(w)$ is the list of loop lengths. | Two shuffles are in the same class exactly if these lists agree. | cyc@21354
++ For 21354 it is $(2,2,1)$.
+= v82keiq | Define \rho_k and \rho_r similarly.
+For the small groups | $\rho_k$ and $\rho_r$ are the same for $S_k$ and $S_r$. | The list of a pair is the two lists joined. | pairs@31
+= 1z0b4a31j | Let C_n(\lambda) denote the conjugacy class of cycle type \lambda in S
+A class by its type | $C_n(\lambda)$: all shuffles with loop lengths $\lambda$. | The same as $C(\lambda)$ earlier, with an index. | cyc@23154
++ $C_5((3,2))$ contains 20 shuffles, 23154 is one of them.
+= 1tbnpro7u | \begin{aligned} C_n(w)\cap \left(S_k\times S_r\right) &= \{x_kx_r \in 
+The good shuffles, sorted | They fall into groups: one group for each way to split the loop lengths into two parts. Each group is a class of $S_k$ times a class of $S_r$. | The square sign says that the groups do not overlap. | pairs@211
+= 1tbnpro7u.2 | \begin{aligned} C_n(w)\cap \left(S_k\times S_r\right) &= \{x_kx_r \in 
+Three steps | Loops of the pair, then sorted by the two types, then written as products of classes. | For $(2,1,1)$ and $2+2$: one group with the exchange on the left, one with it on the right. | pairs@1111
+= 61teuh1h | Now { \Gamma^\lambda_{\mu^k/\nu^k} \circ \Gamma^{\sigma}_{\mu^r/\nu^r}
+Back to the expression | Now use this sorting. | The averages disappear. | glue@32/1,32/1
++ The next formula shows it in three steps.
+= 18ik5h2d5 | \begin{aligned} &\left¦\operatorname{Z}_n(w)\right¦\sum_{\substack{\la
+Second simplification | Inside a group all terms are equal. So the sum over $x_k,x_r$ cancels the division by the sizes of the classes. | In the first line $C_w(\lambda_k)$ should be $C_k(\lambda_k)$. | pairs@22
+= 18ik5h2d5.2 | \begin{aligned} &\left¦\operatorname{Z}_n(w)\right¦\sum_{\substack{\la
+The product, simplified | The centralizer times the sum over all good shuffles of a product of two Kostka numbers. | Three lines: sorted sum, average removed, groups joined again. | pairs@211
+= 1d56p61m | Concatenating \widehat{x_k} and \widehat{x_r} gives \widehat{x_kx_r} =
+Join the lists | The lists of the two parts, one behind the other, give the list of the whole shuffle. | This was noted in the beginning. | swap@0
+= 9v0q6t | From equations A.2 and A.3, we see that
+The two facts are used now | Equation (6) and then equation (5). | In the text they are cited as "A.2 and A.3", but the two numbered facts about Kostka numbers are meant. | stage@43:2212:2:0
+= 1llls0ghc | \begin{aligned} \sum_{\substack{ \lambda \vdash N_k\\\lambda <\theta}}
+The big computation | Insert the simplified product. Move the sums. Use (6) for the sum over $\sigma$, then (5) for the sum over $\lambda$. | At the end the Kostka number of $\theta$ is left. | stage@43:2212:2:2
+= 1llls0ghc.2 | \begin{aligned} \sum_{\substack{ \lambda \vdash N_k\\\lambda <\theta}}
+Five lines | Line 1: insert. Line 2: change the order. Line 3: $\sum c\,K_\sigma=K_{\theta/\lambda}$. Line 4: $\sum K_\lambda K_{\theta/\lambda}=K_\theta$. Line 5: join the lists. | Everything else was preparation. | stage@321:2211:2:2
+= 18iwos63y | By Lemma A.2, K_{\theta,\widehat{x}} = 0 whenever x \notin S_k\times S
+The missing shuffles | The sum runs only over good shuffles. The others give 0 by Lemma A.2, so they may be added. | Then it is the definition of $\Gamma^\theta(w)$. | block@5421/32:4231
+= 1k9j9zl16 | Since w was arbitrary, this proves the proposition.
+The proof is complete | $w$ was arbitrary, so the characters are equal. | This was the last open proof of Section 3. | map@c
++ With it, all four shortcuts of Section 3 are proved.
+= l8wqgrl | block Acknowledgements
+Acknowledgements | Thanks for money and advice. | A usual end of a paper. | story@4
++ Such lines show that research needs time, money and people to talk to.
+= 1nuhlxc3n | The author was partially supported by NSF grant DMS-1954001, and would
+Support | A grant of the American science foundation, and advice from Martha Precup and John Shareshian. | Both work on staircases and symmetric functions. Precup is one of the authors of the theorem on abelian staircases. | story@3
