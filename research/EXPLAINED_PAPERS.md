@@ -18,7 +18,8 @@ Text is in this repository, can start at once:
 - [x] stanley-18
 - [x] stanley-17
 - [x] other-07
-- [ ] other-17, other-13, other-05 (about 2,600 sentences: publish it in parts)
+- [x] other-17
+- [ ] other-13, other-05 (about 2,600 sentences: publish it in parts)
 - [ ] stanley-22, other-01, other-02 (these three have their own page scripts; read those first)
 
 The page fetches the text from arXiv, so the workspace must be able to reach `arxiv.org`:
