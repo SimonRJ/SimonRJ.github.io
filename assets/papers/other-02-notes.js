@@ -135,6 +135,8 @@ ref3:{v:'years@2',d:R`Most steps of the proof build on this paper. It is referen
 appA:{v:'expand@7:7',d:R`An appendix holds material that supports the paper but would interrupt the text.`},
 'appA-p':{v:'expand@12:13',s:[...AA,...MNS],w:[[R`$15\cdot215820=3237300$`,'the left side at m = n = 7'],['$3932838+9820090-10639860-4297300+5274192-852660=3237300$','the right side, sorted by degree']],d:R`Why the factor 15? It clears all fractions, so the formula has only whole numbers.`}
 };
+// a word in the list of symbols is set as text, not as a formula
+for(const k in N)if(N[k].s)N[k].s=N[k].s.map(([a,b])=>[/^[A-Za-z0-9-]*[A-Za-z]{3}[A-Za-z0-9 ,-]*$/.test(a)?'\\text{'+a+'}':a,b]);
 for(const k in N){const x=X[k],n=N[k];if(!x){console.error('no part '+k);continue}if(n.v){const [v,at]=n.v.split('@');x.viz=v;if(at!=null)x.at=at;else delete x.at}if(n.h)x.head=n.h;if(n.e)x.say+=n.e;if(n.s)x.sym=[...(x.sym||[]),...n.s.filter(q=>!(x.sym||[]).some(o=>o[0]===q[0]))];if(n.w)x.work=n.w;if(n.d)x.deep=n.d}
 window.O2_NOTES=N;
 })();
