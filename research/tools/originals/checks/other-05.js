@@ -86,4 +86,23 @@ for(const [q,[a,b]] of [['12',[4,3]],['13',[3,2]]])for(const s of ['0,0,1,1','0,
 const cond=(f,g)=>{const A=L.filter(g);return A.length?A.filter(f).length/A.length:0},r=pr(l=>l[0]===1),A1=l=>l[0]===1,A12=l=>l[0]===1&&l[1]===2,u=cond(l=>l[1]===2,A1),v=cond(l=>l[1]===3,A1),W=cond(l=>l[1]===4,A1),v2=cond(l=>l[2]===3,A12),w2=cond(l=>l[2]===4,A12),e=1-v2-w2,p43=pr(l=>pos(l,4)<pos(l,3)),p32=pr(l=>pos(l,3)<pos(l,2)),S4=cond(l=>l[2]===4,l=>l[0]===1&&l[1]===3),k4=1-u*w2/W-cond(l=>l[2]===3,l=>l[0]===1&&l[1]===4);
 T(p43>=r*W+(1-r+r*u+2*r*u*e)*w2-1e-9,'(12) '+s);T(p32>=r*v*(1+S4*(1+k4))-1e-9&&r*v*(1+S4*(1+k4))>=r*v*(1+W*(1+u+W)-u*w2)-1e-9,'(13) '+s);T(near(pr(l=>l[0]===2),1-r)&&near(r*u,pr(l=>l[0]===2&&l[1]===1)),'swap');T(rk(w)[0]<=1+(1-r)**2/(r*u)+1e-9&&rk(w)[1]<=1+r*(1+(v*v/v2+W*W/w2)/u)+1e-9,'h1 h2 '+s)}
 T(24+11===35&&2+22===24&&22+224+5===251,'rows');}
+/* Sections 10 to 13 */
+{const {IDL,MINI,EXC,NUMS,LEV,PEN,THIRD,OCC,W13,C13,V13,CAPS,TIGHT,CV}=O,W=s=>s.split(',').map(Number),G=(s,x)=>MINI(IDL(W(s)).filter(v=>![...x].some(e=>EXC[e][1](v)))).join();
+T(Math.abs(Math.min(...[7,8].flatMap(n=>[0,1].flatMap(r=>THIRD(n,r).map(x=>x[1]))))-.0005111443)<1e-9,'10.1 smallest');[7,8].forEach(n=>[0,1].forEach(r=>THIRD(n,r).forEach(x=>T(x[1]>0,'10.1'))));
+T(G('0,0,1,1,3,7,15,31','1')==='2,5,9'&&G('0,0,1,1,5,15,31,31','123')==='5,9'&&G('0,0,1,1,7,31,23,63,63','12')==='3,5,9'&&G('0,0,1,1,3,7,15,31,39','15').split(',').filter(v=>v!=='7').join().startsWith('2,'),'gates');
+const nx=s=>IDL(W(s)).filter(v=>v!==1);T(nx('0,0,1,1,7').join()==='2,3,5,7,9,11,13,15,23,31','ten sixth codes');
+let all=0,ins=0;for(const a of [23,31])for(const [r,t] of [[95,127],[127,95]]){const A=nx('0,0,1,1,7,3,31,'+a+','+r+','+t);all+=A.length;ins+=A.filter(v=>!(v&~31)).length}T(all===124&&ins===40,'eleventh codes');
+T(nx('0,0,1,1,7,3,31,31,95,55').filter(v=>v&~7).length===29&&nx('0,0,1,1,7,3,31,31,95,63').filter(v=>v&~7).length===28,'57');
+LEV.forEach(([n,v,a,b,l])=>T(v===a+b+l,'levels'));T(35+5+3+9+36===88&&1330+13+7===1350&&1674+12===1686&&5+1300+14===1319&&9+139===148,'counts');
+T(sum(NUMS.rows[1].map(r=>r[1]))===18453&&sum(NUMS.orders[1].map(r=>r[1]))===6367455&&sum(NUMS.leaves[1].map(r=>r[1]))===19052542&&sum(NUMS.sevrows[1].map(r=>r[1]))===3641,'tables');
+T([1,2,3,4,5,12].map(OCC).join()==='1,2,5,14,42,208012','fillings');
+/* the bounds of 10.3, 11, 12.1, 13.1, 13.3 reach the bound that always holds at the end of their interval */
+[['r2',.10,9],['e',.10,9],['t2',.11,9],['t3',.11],['a7',.10,9],['an',.12,9],['q3',.15],['s',.15,10]].forEach(([k,b,m])=>{for(let j=8;j<=(m||10);j++)T(PEN[k][1](j,b)>=PEN[k][2](j)-1e-9,'penalty '+k+j)});for(let j=8;j<=11;j++){T(.7*j+2.325+1.2+17*.15>=j+1.688&&.7*j+2.625+1.2+15*.15>=j+1.688,'q large')}
+T(near(CV.c[2](0),.0014913333,1e-6)&&near(CV.c[2](.11),.0293776973,1e-6)&&near(CV.d[2](0),.000512,1e-6)&&near(CV.d[2](.15),.31172684,1e-9),'ends 12, 13');
+const A=1.0938;T(near(.8*(13.248/A-1/3)-1/6,9.2561894,1e-6)&&9.2561894<9.257&&1-.8/A<.269&&near(9.26-.269,8.991),'type d line');
+T(near((1.5+6.794)/2,4.147)&&near(6.3+3.732,10.032)&&Math.abs(2.625-.3*((2.625+.228+1.688)/.3)+1.688+.228)<1e-12,'constants');
+/* the worked certificate of 13.4 by a separate recursion */
+const F=z=>{const M=new Map(),go=(S,e)=>{if(S===1023)return[1n,0n];const k=S+1024*e;if(M.has(k))return M.get(k);let n=0n,s=0n,r=e+1;for(let i=0;i<10;i++)if(S>>i&1)r++;for(let i=0;i<10;i++)if(!(S>>i&1)&&(W13[i]&S)===W13[i]&&e<(i===1?1:1+z)){const [a,b]=go(S|1<<i,e);let q=162*3*(1000*r-C13[i]);if(i>=4)q+=V13[i-4]*(S>>(i-1)&1?-1000:2000);if(i===9)q+=12750*3*(1000*r-8991);if(i===6)q-=12750*807*r;n+=a;s+=b+a*BigInt(q)}if((S&2)&&e<z){const [a,b]=go(S,e+1);n+=a;s+=b}M.set(k,[n,s]);return[n,s]};return go(0,0)};
+T(F(0)[0]===520n&&F(0)[1]===4886964160n&&F(1)[0]===4574n&&F(1)[1]===201314062892n,'13.4 values');let D=span(11).map(z=>F(z)[1]);const co=[];while(D.length){co.push(D[0]);D=D.slice(1).map((v,i)=>v-D[i])}
+T(co.join()==='4886964160,196427098732,1352159672152,4442201604780,8686086921320,11032929996140,9422777244192,5413992320692,2020534685800,444964830280,44070363000','13.4 coefficients');}
 console.log(ok+' passed, '+bad+' failed');process.exit(bad?1:0);

@@ -3999,3 +3999,1238 @@ The count | 24 words are excluded with nine labels. The other 11 get a tenth lab
 The rows with nine labels | 2 rows of type 1 and 22 of type 3 make the 24. | So the new bound (21) does most of the work here. | nums@types
 = 1kwcua31l | At length ten there are 22 , 224 and 5 rows of types 0 , 1 and 2 , res
 The rows with ten labels | 22, 224 and 5 rows of the types 0, 1 and 2. | $22+224+5=251$, and $24+251=275$ is the number of rows in the table at the end of Section 13. | nums@types
+= imcqxd14 | We continue the enumeration at (0,0,1,1,s) for s\in\{2,3,5\} .
+Three more fifth codes | The first four codes are 0, 0, 1, 1. Now the fifth code is 2, 3 or 5. The case 7 was started before. | A counterexample must have one of these four fifth codes. | mapq@0
+@s s | the fifth code | @1344
+= 7l2mw5o | No width restriction is used.
+No limit for the width | Nothing is assumed about how many points are pairwise incomparable. | So the result holds for every counterexample with these codes. | mapq@1
++ Earlier estimates sometimes needed a large width.
+= qb0c5o2c | Count full predecessor masks, so a later code refers to a full mask at
+What a later code means | A code always means the whole set of predecessors. A "later code 5" is a label behind the named ones that needs exactly 1 and 3. | One must not mix it with "needs at least 1 and 3". | code@0,0,1,1,3,7,15,31,5:9
+= 1rwdqflu | Let d count all occurrences of code 1 .
+Count the children | $d$ counts the labels with the code 1, that is the points that need only the point 1. | 3 and 4 are two of them. There could be more later on. | code@0,0,1,1,3,1:6
+@s d | how many labels have the code 1 | @1347
+= 1pb37vb2o | For each s , frontier.py uses the ordinary insertion test of Section 2
+The same search as before | The program frontier.py adds label after label and tests each word with the insertion test. | It is the test of Section 2. Only the starting words are new. | treefilm
+= btg45g2a | The files front2.txt, front3.txt and front5.txt contain respectively 6
+Many certificates | There are 658 certificates for the fifth code 2, 931 for 3 and 1239 for 5. | Each one excludes one beginning. | nums@frontier
+> $658+931+1239=2828$ | all together
+= glnf9n2b | The exact sets left over, in the corresponding live files, consist of 
+What is left | 19, 62 and 57 words with eight labels are left. | For them the simple test finds no certificate. So one needs more information. | nums@frontier
+> $19+62+57=138$ | all words that are left
+= raenwk16 | Each has precisely two occurrences of code 1 so far.
+Two children so far | In each of these words exactly the labels 3 and 4 have the code 1. | A third label with the code 1 can only come later than label 8. | code@0,0,1,1,3,7,15,31:4
+= 18wyn78j | block 10.1. A third child
+Can there be a third child? | The next step excludes a third label with the code 1. | Without it, many cases of the later search disappear. | third@8:0:9
+= 9tcpevr | We exclude d\ge3 for all 138 words.
+The goal of this part | For all 138 words: $d\ge3$ is impossible. | Then we may assume $d=2$ from here on. | third@7:0:12
++ $d\ge3$ would mean that at least three points need only the point 1.
+@s X | the mean place of the point 1 | @1356
+@s Y | the mean place of the point 2 | @1356
+= pwtxc7o.2 | Use the notation of Section 2.
+Names from Section 2 | $X=h_1$ and $Y=h_2$ are the mean places of 1 and 2. | The comparison of Section 2 is used again. | means@0,0,1,1:0
++ Example: for the order with the codes 0, 0, 1, 1 one has $X=1.25$, and this is below 1.5.
+= 1nwh1uwd | We have Y=h_2\le3.4 .
+A bound for the point 2 | On average, 2 stands in place 3.4 or earlier. | This bound has to be checked for each of the three fifth codes. | first2@0,0,1,1,5:2:1
+= 2s1uaov | For s=2,3 this follows from 2Y\le h_5\le6.8 .
+The easy cases | If the fifth code is 2 or 3, then 2 comes before 5. So 2 is in the middle between the start and at most $h_5$. | $h_5\le6.8$, and half of it is 3.4. | inblock@1:6:1
+= ht13cf22 | For s=5 , 2h_3-X\le h_5 gives h_3\le4.15 , and the gap preceding 3 giv
+The case with fifth code 5 | Now 3 comes before 5. This first gives a bound for $h_3$. Then the gap rule between 2 and 3 gives one for $Y$. | The last inequality is the gap rule $0.387+0.0735\cdot(\ldots)$ of Section 3, sorted. | gap3@3:4
+> $h_3\le\frac{1.5+6.8}2=4.15$ | 3 stands between 1 and 5
+> $1.0735\,Y\le0.9265\cdot4.15+0.0735\cdot1.5-0.387$ | put the bounds in
+> $Y\le3.324$ | and this is below 3.4
+= bda7dp10 | Let m\ge9 be the next label with code 1 and u=m-1 .
+The possible third child | $m$ is the next label with the code 1, and $u$ is the label before it. | We assume that $m$ exists, and want a contradiction. | third@8:0:13
+@s m | the third label with the code 1 | @1360
+@s u | the label before m | @1360
+= 1e8m0s34s | We use \begin{array}{c¦cc} \text{upper bounds for }h_n&n=7&n=8\\\hline
+Better bounds for 7 and 8 | If $m$ exists, the labels 7 and 8 have better bounds than usual. In addition, a certain start of the list is not too rare. | The table gives four numbers and one chance. | third@7:0:15
+@s E_8 | the event: 1 is first, and then a label above 8 follows | @1361
+@s E_n | - | @1361
+= 2myqid34 | \begin{array}{c¦cc} \text{upper bounds for }h_n&n=7&n=8\\\hline \text{
+The table | First row: always true if $m$ exists. Second row: true if in addition no label up to $n$ has the code 2. | Without $m$ the bounds would be 8.794 and 9.794. | third@7:1:12
++ I repeated the test for all four numbers. All of them hold.
+= ky1kirw | Here are details of the check in late.py.
+How the program tests the table | The file late.py contains this check. | The next sentences give the details, so that one can repeat it. | third@8:1:11
++ "late" is about a child of 1 that comes late, after the label 8.
+= qj8ur113 | In the comparison of Section 2 take Y_0=3.4 and R_k=0 .
+The settings | The bound for $Y$ is 3.4. The gain $R_k$ is not used. | A smaller gain only makes the test harder. | without@66:3:10
+@s Y_0 | 3.4, the largest mean place of the point 2 | @1365
+= 19ydra02d | The comparison uses the sole predecessor of m , with no condition on t
+Only one predecessor matters | $m$ comes after 1 and after nothing else. How many other children 1 has does not matter. | The old comparison did not use this number either. | code@0,0,1,1,5,15,31,31,1:9
+= 1ai87771j | Here t=1/3 , c=2/3 , X_0=1.5 , G_0=L-Y_0 and v_1 is the lower bound on
+The constants | $\frac13$ and $\frac23$ are the limits for wrong and right orders. $G_0$ is a lower bound for the distance from 2 to $u$. | $L$ is a lower bound for the mean place of $u$. | without@66:2:9
+@s L | a lower bound for the mean place of u | @1367
+@s G_0 | L minus 3.4 | @1367
+@s v_1 | the better lower bound for μ | @1367
+@s X_0 | 1.5, the largest mean place of the point 1 | @1367
+= 1eyprv2g | For 1\prec u use b=S(v')=0 .
+The easy situation | If $u$ comes after 1, then $u$ can never stand before 1. So the two helper numbers are 0. | They bound the chance of "u before 1". | code@0,0,1,1,5,15,31,31,63:9
+= 3kory616 | Otherwise use r=2 if D_u=\{2\} and r=3 in the remaining case.
+The other situation | If $u$ does not come after 1, then it comes after 2, and perhaps after more points. $r$ says how many points must stand before 1 in this case. | For $D_u=\{2\}$ these are 2 and $u$. Otherwise there is one more. | code@0,0,1,1,5,15,31,31,2:9
+@s r | how many points come before 1 if u does | @1369
+@s b | an upper bound for the chance that u comes before 1 | @1368
+@s S(v') | the same bound in the order without m | @1368
+= 1a1w8iu16 | Set b=\min\{t^r,t/(1+cG_0)\},\qquad S(v')=\min\{(1-a)^r,(1-a)/(1+aG_0/
+Bounds for a rare order | $b$ and $S$ bound the chance that $u$ comes before 1. Each is the smaller one of two bounds. | One is a power for the first places, the other one uses the large distance between $u$ and 2. | without@50:2:8
+> $t^2=\frac19,\quad t^3=\frac1{27}$ | the powers for $r=2$ and $r=3$
+= 1ap9tfc1j | In either poset, if u precedes 1 then at least r points occur before 1
+Count the points in front | If $u$ stands before 1, then 2 and $u$ do, too, and possibly one more. So at least $r$ points stand before 1. | Everything that must come before $u$ comes before 1 as well. | first2@0,0,1,1,2:2:5
+= 8kl14z13 | First-place monotonicity gives the two powers.
+Why powers appear | In each of the first places 1 is chosen with a chance of at least $1-t$. So the chance to miss it $r$ times is at most $t^r$. | Chances for steps one after the other are multiplied. | wait@33
+= p2dxut1b | Use \lambda=d(b)/t^2 , where d(\cdot) denotes the quadratic from (2).
+The mixing number | $\lambda$ is chosen so that the unknown gap drops out. $d(\cdot)$ is the quadratic of Section 2. | For $b=0$ this gives $\lambda=1$. | ends@100:10
+> $d(0)=\frac12\cdot\frac49-\frac19=\frac19=t^2$ | so $\lambda=1$
+= 8ghjz216 | Test the endpoints and change of slope on [v_1,(m+1.967)/c] .
+Test only a few points | The bound consists of straight pieces. So one tests the ends of the interval for $\mu$ and the place where the slope changes. | Between these points nothing worse can happen. | chord@18:45
+= 11j3pi1t | These choices agree with Section 4.
+The same as in Section 4 | The choices were explained there. | So the program needed only small changes. | third@7:0:9
++ The main change: here the bound for $Y$ is 3.4 in place of the smaller one that was used there.
+= 1qbign413 | b=\min\{t^r,t/(1+cG_0)\},\qquad S(v')=\min\{(1-a)^r,(1-a)/(1+aG_0/2)\}
+The bounds as formulas | $a=c-\frac1{v'}$ is a lower bound for a chance in the order without $m$. | The first formula is for the order with $m$, the second one for the order without it. | without@50:3:12
+> $v'=6:\ a=\frac23-\frac16=\frac12,\quad(1-a)^2=\frac14$ | an example with $r=2$
+= 1l1tab3y | As there, the two gaps around m imply m\le29 .
+m is not larger than 29 | The gaps before and after $m$ are large if $m$ is late. But both together have an upper limit. | This was calculated in Section 4 in the same way. | cross@16
+= m7bdyn1j | The checker excludes 19\le m\le29 by testing L=m-2.8 in all three case
+The late values of m | For $m$ from 19 to 29 the simple bound $L=m-2.8$ is enough for a contradiction. | So only $m$ from 9 to 18 needs the table. | cross@19
+> $m=19:\ L=16.2$ | the bound for the label before
+= 1pp0xx422 | Consequently c/(18+1.967)\le1/\mu\le1/(m-1.8-1.5)<c/2 , so the argumen
+The rare start | $m$ comes directly after 1 with a chance $\frac1\mu$. This number lies between 0.0334 and $\frac13$. Then the argument of Section 2 gives the bound 0.021. | The product $x(\frac23-x)$ is smallest at the left end. | mark@18
+> $\frac{2/3}{19.967}=0.0334$ | the smallest value
+> $0.0334\cdot(0.6667-0.0334)=0.0211$ | larger than 0.021
+= 41odnd1s | To verify each table entry A , take F(i)=\max\{0.6666 i,0.70i-0.072\},
+How to test one entry | Suppose the bound $A$ is wrong: $h_n>A$. Then $u$ has at least the mean place $L_0$. | $m-1-n$ labels lie between $n$ and $u$, and each adds at least about 0.7. | steps@6
+@s A | the bound from the table that is tested | @1381
+@s F(i) | the smallest growth of the mean place over i labels | @1381
+@s L_0 | the lower bound for the mean place of u that always holds | @1381
+= fzk6od1o | Here the second term in F is the four-label spacing estimate in Sectio
+The better growth rule | 0.70 per label minus 0.072: this is proved in Appendix B. | It is used here before its proof, but the proof does not depend on this section. | steps@7
+= iwgb5l | For 1\prec u always test L_0 .
+If u comes after 1 | Then only $L_0$ is used. | There is no early label without the predecessor 1 that would push $u$ back. | third@7:0:10
++ It is the first number in each test, for every $m$ from 9 to 18.
+= 1l8oqlq1p | In the first row when 1\nprec u use L_0 , raised if r=2 and u>n to at 
+First row, u not after 1 | If $D_u=\{2\}$, the gap before $u$ is large. This raises the lower bound. | The last predecessor of $u$ is 2, and it comes before place 3.4 on average. | third@7:0:17
+@s I(h,R) | a lower bound for the next label, if its last predecessor has a mean place of at most R | @1384
+= 1c61xsp1r | In the second row when 1\nprec u take the first j>n not above 1 and se
+Second row, u not after 1 | $j$ is the first label behind $n$ that does not come after 1. Up to $n$ there is none. | Its only possible predecessor is 2, so it has the code 2. | third@7:1:14
+@s j | the first label above n that does not come after 1 | @1385
+@s J | a lower bound for the mean place of j | @1385
+= 18wc0mkm | If j=u then r=2 and use \max\{L_0,J\} .
+j is u itself | Then $u$ has the code 2, and at least 2 points come before 1 if $u$ does. | Both lower bounds are true, so the larger one is used. | third@8:1:9
+= epkqdw10 | Otherwise use \max\{L_0,J+g(J,Y_0)+F(m-j-2)\} for both r=2,3 .
+j is earlier | Then one more gap after $j$ is counted, and the rest of the way to $u$. | $g$ is the size of the gap after $j$. | third@8:1:16
+@s g | the lower bound for the next gap | @1387
+= 1ifef3a1k | The bounds follow from the incoming and outgoing gaps at j , since D_j
+Why the gaps are large | $j$ has only the predecessor 2, and 2 stands early. So the distance from 2 to $j$ is large, and with it both gaps. | The gap rule grows with this distance. | gap3@9:10
+= 4rlbezl | Here I,g are as in Section 2.
+Known helper functions | $I$ gives the next label from the gap before it, $g$ is the gap after a label. | They were defined in Section 2. | steps@2
+= clcm2t2d | All 1042 comparisons succeed, with slack greater than 0.000511 wheneve
+The result | All 1042 comparisons succeed. The smallest reserve is above 0.000511. | The bounds are chosen as small as possible, so little is left over. | third@8:0:9
++ My own version of the test gives the same smallest reserve: 0.0005111, for the label 8 and $m=9$.
+= 1h7utj211 | F(i)=\max\{0.6666 i,0.70i-0.072\},\qquad L_0=\max\{m-2.8,A+F(m-1-n)\}.
+F and L₀ as formulas | $L_0$ is the larger one of two lower bounds. | For small $m$ the second one is better. | steps@5
+> $n=8,\ A=8.990,\ m=12:\ \max\{9.2,\ 8.99+2.028\}=11.018$ | an example
+@s G_0 | - | @1392
+@s v_1 | - | @1392
+@s X_0 | - | @1392
+@s Y_0 | - | @1392
+@s r | - | @1392
+@s b | - | @1392
+@s S(v') | - | @1392
+@s A | - | @1392
+@s F(i) | - | @1392
+@s L_0 | - | @1392
+@s I(h,R) | - | @1392
+@s j | - | @1392
+@s J | - | @1392
+@s g | - | @1392
+@s L | - | @1392
+@s u | - | @1392
+@s m | - | @1392
+@s X | - | @1392
+@s Y | - | @1392
+= 1u136oux | block 10.2. Insertion with the extra caps
+Use the new bounds in certificates | The bounds are put into the insertion test. | Smaller bounds make the sums larger, and a positive sum is what we need. | lower@five:0
+= 1cw4qty1u | Use ordinary rank and inversion scores with caps initially C_1=1.5 , C
+The first bounds in Section 10 | 1.5 for the first label, and $i+1.794$ for the others. | 1.794 is the largest distance between a label and its mean place. | lower@five:1
+@s C_i | the upper bound for the mean place of i that is used | @1394
+@s C_j | the upper bound for the mean place of j that is used | @1394
+= p5s8ym22 | For d=2 lower C_2 initially to 2.956 , using h_2<2.95 from Section 7, 
+With exactly two children | Then Section 7 applies, and 2 has a mean place below 2.95. | The program uses 2.956, a slightly larger number, at first. | boxes@67:none
+= 1w51jko1r | For j=n,\ldots,2 lower C_{j-1} to at most C_j-0.666 and C_i to at most
+Go down through the labels | From the last label to the second: the neighbour gets a bound 0.666 smaller, each predecessor one that is 1 smaller. | Comparable points have different places in every list, so their means differ by at least 1. | lower@five:3
+= 1x66enz2u | In the latter case if D_i is empty, \{1\} or \{2\} , also lower C_i to
+The middle rule | If $i$ has no predecessor or only 1 or only 2, it stands in the middle between this point and $j$ at most. | $R$ is 0, 1.5 or the bound of the label 2. | lower@five:5
+@s R | 0, or the bound for the only predecessor of i | @1397
+> $C_j=6.794,\ R=1.5:\ C_i\le4.147$ | an example
+= 13hbow338 | Indeed conditional uniform insertion gives 2h_i equal to the sum of th
+Why it is the middle | Between its last predecessor and its first successor, $i$ can take each place with the same chance. | This is the uniform insertion of Section 1. | inblock@1:5:1
+= 1af452f16 | For d\ge3 lower the caps at 2,7,8 using 3.4 and the table.
+With three or more children | The bounds for the labels 2, 7 and 8 come from 3.4 and from the table. | They hold only if a third child exists. | lower@five:7
+= r1tv012d | Test absence of code 2 through the label being bounded, so the two tab
+Test the right condition | For the label 7 one asks if there is a code 2 up to label 7, for the label 8 up to label 8. | So the two bounds may come from different rows of the table. | code@0,0,1,1,3,7,15,2:8
+= 190ter3y | Use the additional score 0.021-\mathbf1_{E_8} .
+One more inequality | The start "1, then a label above 8" has a chance of more than 0.021. This gives one more term for the sum. | $0.021$ minus the event is negative on average. | marked@0
+= zqsdbb16 | The 138 certificates in third.txt now exclude d\ge3 .
+No third child | One certificate for each of the 138 words is enough. | So $d\ge3$ is impossible in all these cases. | nums@frontier
++ These certificates may use the new bounds for the labels 2, 7 and 8 and the rare start.
+= f2chc514 | For d=2 lower C_2 to at most 2.950 after propagation.
+Now d = 2 | After the round through the labels, the bound for 2 is set to 2.950, if it is still larger. | Section 7 proves the bound 2.95 for exactly two children. | boxes@68:none
+= 1dhfuqw10 | The 57 words with s=5 are treated separately.
+The fifth code 5 waits | Its 57 words are treated in Section 11. | They need a split into cases. | nums@eleven
++ In that section the word gets a ninth label and, in seven cases, a split.
+= 1gcbmy1i | For s=2,3 the ordinary scores in eight.txt exclude 20 of the 81 words.
+The 81 words with 2 or 3 | 20 of them are excluded with eight labels. | $19+62=81$. | nums@nine
++ So 61 words get a ninth label.
+= 8mn8bn1u | For each remaining word append every nonempty predecessor ideal except
+One more label | Each remaining word gets a ninth label with every possible code, except 0 and 1. | A third code 1 is already impossible. | nextc@0,0,1,1,7:0
+= 19i500j1w | This gives 1686 words, of which 1674 are excluded by the ordinary scor
+Nearly all are excluded | Of the 1686 words with nine labels, 1674 are excluded by the ordinary inequalities. | 12 are left. | nums@nine
+> $1686-1674=12$ | the rest
+= 1ejxpsm23 | The four words (0,0,1,1,3,7,15,31,r),\qquad r=39,47,55,63, go to the s
+Four words go to Section 12 | Their first eight codes are 0, 0, 1, 1, 3, 7, 15, 31. The ninth is 39, 47, 55 or 63. | Together with eight words from another search they make the twelve words of Section 12. | code@0,0,1,1,3,7,15,31,39:9
+@s r | the code of the ninth label | @1410
+= 1e484gsp | We detail the other eight here.
+The other eight | $12-4=8$ words are solved in the next part. | They need a split: does a later label with a certain code exist? | cases@seven:0
+= 15xukl9p | (0,0,1,1,3,7,15,31,r),\qquad r=39,47,55,63,
+The four words in one formula | All four agree in the first eight codes. | $39=32+4+2+1$ means: after 1, 2, 3 and 6. $63$ means: after 1 to 6. | code@0,0,1,1,3,7,15,31,55:9
+@s r | - | @1413
+@s s | - | @1413
+@s R | - | @1413
+= 1dc7enkv | block 10.3. Eight splits at nine labels
+Eight words, each in cases | A split makes two cases out of one. In each case one knows more. | Knowing more gives better inequalities. | cases@w:0
++ Example: the question "is there a later code 5?" splits all lists of the family into two groups.
+= ue9jmc2f | For a set A of named labels let U(A) denote the event that some label 
+An outsider before a set of points | $U(A)$: some label above 9 comes before at least one point of $A$. | It is the same as the event $E_9(A)$ of Section 6. | gate@2:2,3
+@s A | a set of named points | @1415
+@s U(A) | the event: a label above 9 comes before at least one point of A | @1415
+= h35p241i | In the eight words in present.txt both 2 and 3 are predecessors of 9 .
+What the eight words share | In all of them the label 9 comes after 2 and after 3. | This makes the event easy to use for $x=9$. | code@0,0,1,1,3,7,13,31,63:9
+= 1b3gnwj24 | We use the following three bounds for j=8,9 , subject to the indicated
+Three bounds | Depending on which code occurs later, one of three bounds for $h_8$ and $h_9$ is used. | A later label with few predecessors gives information about the labels before it. | penalty@r5:9:4
+@s j | the label 8 or 9 | @1417
+= cukimk53 | \begin{array}{c¦l} \text{later code}&\multicolumn{1}{c}{\text{upper bo
+The table of three bounds | Each row: a code that occurs later, and the bound that follows. The last two rows are needed for only one word. | Each bound is a constant plus a penalty for an outsider that comes too early. | penalty@r2:8:4
+@s w | the word 0,0,1,1,3,7,13,31,63 | @1418
+= 4xu33t3r | \begin{array}{c¦l} \text{later code}&\multicolumn{1}{c}{\text{upper bo
+The three rows as formulas | Row one uses the point 3, row two the point 2, row three both. | The set in $U$ contains the last predecessors of the later label. | penalty@r7:9:4
+> $j=9,\ h_3=4.294:\ 6.3+2.724+1.288=10.312$ | row one without a penalty
+= 1kj3oe5v | Let y>9 have the specified code and x=y-1 .
+The later label y | $y$ is a label above 9 with this code, and $x$ is the label before it. | The bounds come from the gap before $y$. | squeeze@4:336:15
+@s y | a label above 9 with the code in question | @1421
+@s x | the label before y | @1421
+= bf1ykb1m | For the second row choose the first occurrence of either code beyond 9
+Take the first one | In row two $y$ is the first label with the code 2 or 3 above 9. | Then no label before $y$ has the code 2. This was needed in Section 8.2. | code@0,0,1,1,3,7,13,31,63,3:10
+= xh8fwa2m | Let M be the expected rank of the last predecessor of y and B the prob
+M and B for this case | $M$ is the mean place of the last predecessor of $y$. $B$ is the chance that $x$ comes before it. | These are the two quantities in the inequality (18). | gapB@6:14:0
+@s M | the mean place of the last predecessor of y | @1423
+@s B | the chance that x comes before the last predecessor of y | @1423
+= 1smkssb | In row one M=h_3 .
+Row one | Code 5 means after 1 and 3. Since 1 comes before 3, the last predecessor is always 3. | So $M=h_3$ exactly. | code@0,0,1,1,3,7,13,31,63,5:10
+= 13xor2m2b | In row two M\le3.36 by Section 7, and every label from 3 through x is 
+Row two | The last predecessor is 2, or the later one of 1 and 2. Its mean is at most 3.36 by Section 7. | The argument with the first code 2 shows that all labels up to $x$ come after 1. | bisect@none:100
+= v1xaj71z | In row three take M_0=h_2+h_3-5/3 as an upper bound for M since \mathb
+Row three | Code 7 means after 1, 2, 3. The last one is the later one of 2 and 3. | The sum of both places equals the earlier plus the later place. The earlier one is at least $\frac53$ on average. | minmax@0,0,1,1,3:2:3
+> $\mathbb E\min\ge1\cdot\frac13+2\cdot\frac23=\frac53$ | 2 is first in at most a third of the lists, otherwise the earlier one has at least the place 2
+@s M_0 | an upper bound for M | @1426
+= 13fi7p42p | In each case B is bounded by the indicated event probability, because 
+B is at most the event | If $x$ comes before the last predecessor of $y$, then $x$ is an outsider. | The label 9 comes after 2 and 3, so $x=9$ is impossible here. | gate@3:3
+= 1h5p15q1j | In the last row the last predecessor is the later of 2,3 , since 1\pre
+Only 2 and 3 matter | In row three the set is $\{1,2,3\}$. The last one is never 1. | 1 always comes before 3. | code@0,0,1,1,3,7,13,31,63,7:10
++ So it is enough to watch the points 2 and 3 in the event $U(\{2,3\})$.
+= 1xmthjt33 | For B\le1/3 , the sharp bound (18) in Section 8 applies to each of the
+(18) may be used | The inequality (18) needs only $B\le\frac13$. $x$ may come before several points of the set. | In its proof only the last predecessor played a role. | delay@0,0,1,1,3,3:2:3
+= 1bho7de40 | By the numerical argument of that section, for M\le M_0 we have h_j\le
+The numbers of Section 8.2 | The same calculation gives a bound with $M_0$ and a penalty. | The factor is 8.5 if $B\le0.10$ is enough, and 9.5 if one goes up to 0.12. | capj@9:6:336
+= unrv3s1o | The second is used in the other rows with M_0=h_3 and M_0=h_2+h_3-5/3 
+Which version is used | Row two uses 8.5 with $M_0=3.36$. The other rows use 9.5 with their own $M_0$. | $M_0$ in row one is $h_3$, in row three $h_2+h_3-\frac53$. | penalty@r5:8:6
+> $2.724+0.30\cdot3.36=3.732$ | the constant in row two
+> $2.724-0.30\cdot\frac53=2.224$ | the constant in row three
+= 1ryd16v1d | Both of these bounds on M are at least 2.3 by the first two gaps.
+The bounds are not too small | $M_0$ is at least 2.3 in both cases. | This matters for the last step: for large $B$ the bound must be above $j+1.794$. | gap3@1:2
+> $j=9:\ 6.3+2.724+0.69+9.5\cdot0.12=10.854>10.794$ | with $M_0=2.3$
+= v078gv1v | Above the respective thresholds on B the table follows directly from h
+Large B is no problem | If $B$ is above its limit, the bound in the table is larger than the one that always holds. | So it is true in any case. | penalty@r2:9:12
+= ikx8wv1h | h_j\le0.70j+2.724+0.30 M_0+ \begin{cases} 8.5 B,&B\le0.10,\\ 9.5 B,&B\
+The two versions as one formula | The big bracket means: take the upper line if $B\le0.10$ is enough, or the lower line up to 0.12. | A steeper line holds for a longer interval. | arch@b:80
+@s M_0 | - | @1437
+@s M | - | @1437
+@s B | - | @1437
+= 117y54i1p | For each of the eight words test separately the existence of a later c
+First question: a later code 5? | For each of the eight words the two answers are treated separately. | One of them is always true. | cases@seven:0
++ For seven words this one question is enough.
+= 68qy9v1h | If it exists, include the first row of the table using present.txt.
+If yes | The first row of the table is added to the inequalities. The certificates are in present.txt. | "Present" means: the code 5 is present. | cases@seven:0
+= 2c2vta1s | For seven of the words, its absence suffices with ordinary caps and ab
+If no: seven words are finished | Without a later code 5 the ordinary bounds are enough for seven words. | The absence also removes possible sets for the first outsider. | cases@seven:1
+= o4tysh1n | For w without a later 5 , use the second row if a later 2 or 3 exists 
+The word w needs more | Without a later code 5 one asks for a later code 2 or 3. If there is one, the second row is used. | Each question gives information in both cases. | cases@w:1
+= zpjad21a | Otherwise use the third row if a later 7 exists (late7.txt).
+Then the code 7 | If there is also no later code 2 or 3, one asks for a later code 7. | The third row is used then. | cases@w:2
+= cbjgniz | If none exists, use ordinary caps (other.txt).
+None of them | If no later label has one of the codes 2, 3, 5, 7, the ordinary bounds are enough. | The first outsider then needs a larger set. So more points stand in front of it. | gates@0,0,1,1,3,7,13,31,63:12357
+@s w | - | @1443
+= 13mn35418 | block 10.4. Coverage and the conditional polynomials
+Are all cases covered? | This part checks that no beginning and no deadline was forgotten. | A proof by cases is only as good as its list of cases. | cases@w:3
+= 1kfaexk24 | For each test the first exterior point has a nonempty predecessor idea
+The first outsider again | Its predecessors form a closed set of named points that is not empty. | It cannot be one of 1 and 2, because these are the only points without predecessors. | gates@0,0,1,1,3,7,15,31:1
+= 1xn3u8c2h | Exclude from its possible masks those codes ruled out in the case bein
+Forbidden codes | In each case some codes are excluded: always code 1, and in some cases more. | For instance "no later code 5" forbids the code 5 for every outsider. | gates@0,0,1,1,3,7,13,31,63:15
+= 1j2ml4239 | The checker takes the inclusion-minimal remaining masks as gates, at l
+The smallest sets are the gates | From the allowed sets one keeps only the smallest ones, those that contain no other allowed set. | Each allowed set contains one of them. | gates@0,0,1,1,3,7,13,31,63:1
+= 9gd6wi1q | A chosen gate can be ordered first in increasing label order, being an
+Put the gate in front | A gate is a closed set. So its labels can be placed first, in increasing order. | All its points have the same deadline, the smallest one. | due@1,1,2,4
+= 1x1gj3227 | For an order admitting multiple gates as initial segments one can impo
+A short gate and a long gate | Then the smaller condition is enough: the shorter gate. | The test for the shorter gate contains the other case. | due@1,2,2,3
++ Example: with the gates $\{2\}$ and $\{1,2\}$ one tests only $\{2\}$.
+= 11t287oy | Thus all possible deadlines are covered.
+Nothing is missing | So every possible order of the deadlines belongs to one of the tests. | This is what "covered" means. | partial@3:3
++ If one order were missing, a counterexample could hide there.
+= o5d4zg3b | Each certificate begins with the named codes followed by nonnegative i
+How a certificate is written | First the codes, then whole numbers for the two kinds of inequalities. | None of the weights is negative. | fileline@2
++ The two kinds are: a mean place is too large, and a wrong order is too frequent.
+= 34m8qx1k | For third.txt there is also the weight on the extra start event score.
+One more weight | The file third.txt has a further number: the weight of the rare start. | It is used with $0.021-\mathbf 1_{E_8}$. | marked@2
++ In the picture the marked start is 1, then an outsider.
+= rt91jc3p | For present.txt and late7.txt two weights follow, for j=8,9 , on f(j) 
+Two more weights | For the first and the third row, the labels 8 and 9 get an extra inequality each. In it the means are replaced by places and the chance by yes or no. | Then the inequality can be evaluated for each single list. | onelist@2
+= 1dsc091g | In late2.txt the table entries replace the ordinary caps for 8,9 .
+Row two is simpler | Its bound contains no other mean place. So it can replace the ordinary bounds for 8 and 9. | $3.732$ is a fixed number. | penalty@r2:8:2
+= 1y411o718 | Every resulting score has nonpositive expectation.
+Every score has a mean of at most 0 | Each score has a mean that is not positive, if a counterexample exists. | So a positive sum in every group is a contradiction. | groups@1:0
+= 7rizb62y | The program continue_prefix.py checks these subdivisions, reconstructs
+The checking program | continue_prefix.py checks the cases and builds the scores. insert.cpp computes the sums. | All scores are multiplied by 3000 to get whole numbers. | fileline@3
+= 1rkw6051n | The conditional sum is evaluated by the polynomial method of Section 2
+The sum as a polynomial | For a fixed order of the outside points the sum over all insertions is a polynomial in the block lengths. | This is the method of Section 2. | certificate2@3
+= 1s2gejh31 | When the named order is fixed, U(A) is counted exactly when the first 
+See the event in one insertion | $U(A)$ happens if the first slot has fewer points than the place of the last point of $A$. | Then an outsider stands before this point. | gate@2:2,3
+= 1fxa0ci3k | To identify the rank computation in this implementation, let v_i be th
+The same suffix sums | $v_i$ is the total weight of the place $i$, and $T(p)$ adds the later weights with their distances. | Section 6 used the same trick. | tele@0:2:1
+@s T(p) | the sum of all weights behind p, each times its distance from p | @1462
+@s p | a number of named points | @1462
+@s v_i | the sum of all weights for the place i | @1462
+@s i | the number of a place | @1462
+= 2mj3ig12 | These are the double suffix sums in insert.cpp.
+Two passes | In the program they are called double suffix sums: sums from the end, taken twice. | "Suffix" means the last part of a list. | tails@1
+= s4x2yg2o | For a later block of r entries following p named entries, the coeffici
+One later block | The factor of $B_{r+1}$ is $T(p)-T(p+r+1)$. | $p$ points stand before the block, and $r$ points are in it. | tele@1:2:1
++ $V$ and $R$ are the sums of the weights inside and behind the block.
+@s r | how many named points stand in the block | @1464
+@s V | the sum of the weights in the block, each times its number | @1464
+@s R | the sum of the weights of all later points | @1464
+@s U | the sum of the weights in the block | @1464
+= 1iybwvf2t | The corresponding adjustment U-V-rR=T(p+r+1)-T(p+1) telescopes over th
+The corrections fold up | Added over all blocks, only $-T(r_0+1)$ is left. | Each middle number appears with plus and with minus. | tele@0:1:2
++ It is the same cancellation as in Section 6.
+@s r_0 | how many named points stand in the first slot | @1465
+@s T(p) | - | @1467
+@s p | - | @1467
+@s V | - | @1467
+@s R | - | @1467
+@s U | - | @1467
+@s r_0 | - | @1467
+@s r | the lower number of the binomial | @1467
+@s k | a whole number that we may choose | @1467
+@s z | any whole number that is not negative | @1467
+= 13bxmio50 | As in Section 6, before subdivision the program may cover a negative c
+The payment by neighbours again | A negative term may be paid by the two neighbouring binomials. | This saves many splits. | pay@3:2:5
++ It is the inequality of Section 6.
+= 1e0ekf41b | Costs are rounded up, and a positive constant is reserved.
+Always on the safe side | Prices are rounded up, and a part of the constant stays untouched. | So rounding cannot turn a wrong case into a right one. | round@1
+= k8969822 | The 138 third-child rows and 1712 two-child rows have strictly positiv
+All sums are positive | 138 rows for a third child and 1712 rows for two children were checked. | $138$ is one row for each word that was left. | nums@frontier
++ I did not run the authors’ programs. So these two totals are as reported in the paper.
+= 18brqxay | This proves all the asserted exclusions.
+The end of Section 10 | So all claims "this word is excluded" in this section are proved, if the programs are right. | What remains is the fifth code 5 and the four words for Section 12. | mapq@1
+= k1w6oj1j | \binom zr\le\frac{r+1}{2k}\binom z{r+1} +\frac{k+1}{2r}\binom z{r-1} \
+The payment as a formula | It holds for all whole numbers $z\ge0$ and $r,k\ge1$. | The program may choose the best $k$. | pay@3:4:7
++ Example: $r=3$, $k=4$, $z=7$ gives equality, because $z=r+k$.
+@s r | - | @1473
+@s k | - | @1473
+@s z | - | @1473
+@s A | - | @1473
+@s U(A) | - | @1473
+@s i | a label | @1473
+@s x | - | @1473
+@s y | - | @1473
+= 1hglmx2a | Suppose the only minima are 1,2 , the opening is 0,0,1,1,5 , and the o
+The case of Section 11 | The codes start with 0, 0, 1, 1, 5. The fifth point comes after 1 and 3. Only 3 and 4 have the code 1. | This is the branch that Section 10 left open. | code@0,0,1,1,5:5
+= o5eff9t | We exclude this case at every width.
+Without a condition on the width | The case is excluded for every size of the order. | The bounds that are used hold for all widths. | mapq@2
++ The width is the largest number of points that are pairwise not comparable.
+= 14b62um1e | No assumption about the presence of codes 2 and 3 is required.
+Codes 2 and 3 may or may not occur | In the case 7 one could use that a code 2 or 3 exists. Here this is not needed. | So the search has more freedom and fewer facts. | code@0,0,1,1,5,15,31,31:5
+= 11t9h321t | Use Sections 2, 6, 7 and 8, all with the width-independent displacemen
+The tools | Insertion sums, gates, the bounds for 1 and 2 and the gap for delayed points. All with the distance 1.794. | 1.794 holds for all widths, 1.694 only for the special case before. | lower@five:0
+= 4zirnox | Section 7 gives h_2\le2.950 and M(\{1,2\})\le3.360 .
+The bounds for 1 and 2 | $h_2\le2.950$ and $M(\{1,2\})\le3.360$. | This is the first row of the table in Section 7. | bisect@none:70
++ The second number is the mean place of the later one of 1 and 2.
+= wdzu2l1b | Since 3\prec5 , uniform insertion gives h_3\le (h_1+h_5)/2\le4.147 .
+A bound for 3 | 3 comes before 5 and after 1. So it stands in the middle at most. | Uniform insertion again. | inblock@1:5:1
+> $\frac{1.5+6.794}2=4.147$ | the bound for the label 3
+= z2dxac1s | Start the insertion calculation with caps 1.5,2.950,4.147 and i+1.794 
+The bounds before the first step | 1.5, 2.950, 4.147, and then $i+1.794$. | These are upper bounds for the mean places. | lower@five:0
++ The number 4.147 is smaller than $3+1.794=4.794$, because 5 comes after 3.
+= 1951so321 | For j=n,\ldots,2 decrease C_{j-1} to at most C_j-0.666 , and for each 
+Lower the bounds step by step | Go down from the last label. Neighbours differ by 0.666, comparable points by 1. | The picture shows one step after the other. | lower@five:2
+= 1ew4xp22d | In that same loop, also impose C_i\le(C_j+R_i)/2 , rounded upwards to 
+The middle rule with more cases | It is also used for points whose predecessors are 1 and 2. | For $\{1,2\}$ the bound 3.360 is known. | lower@five:4
++ Then $C_i$ is at most the middle between 3.360 and $C_j$.
+@s R_i | 0, or the bound for the last predecessor of i | @1482
+= 7k3qfz20 | In these cases R_i is zero, the current cap for the sole predecessor, 
+The three values | $R_i$ is 0 without a predecessor, the bound of the single predecessor, or 3.360. | It bounds the mean of the last predecessor of $i$. | lower@five:6
+= wkrk29i | This uses 2h_i\le h_j+M(D_i) .
+Why twice the mean is at most the sum | $i$ stands in the middle between its last predecessor and its first successor, and $j$ is a successor. | So twice its mean is at most the sum. | places@1:5
+= s87uf41l | A gate is an ideal one may require in the first block of tied deadline
+What a gate is, once more | A gate is a closed set that must be complete before the first outsider. | In the test it stands at the beginning of the deadlines. | gate@2:1,3
+= 1f3kyrht | By default use a choice of gates 2,5,9 .
+The gates 2, 5 and 9 here | Usually 2, 5 and 9: the sets $\{2\}$, $\{1,3\}$ and $\{1,4\}$. | At least one of them must be complete. | gates@0,0,1,1,5,15,31,31:1
++ The picture finds them by itself from the list of all closed sets.
+= 1eywfn31n | The first exterior point has a nonempty predecessor ideal other than \
+Why code 1 is not a gate | The first outsider needs some named points. It cannot need only the point 1. | Only 3 and 4 have the code 1. | code@0,0,1,1,5,1:6
+= 1b1msrw1b | If that ideal omits 2 , it contains one of 3,4 and hence also 1 .
+If 2 is not needed | Then the set contains 3 or 4, and with them also 1. | So it contains $\{1,3\}$ or $\{1,4\}$. | gates@0,0,1,1,5,15,31,31:12
++ The picture forbids the codes 1, 2 and 3. Then 5 and 9 remain as the smallest sets.
+= hyhl4z68 | For some nine-label rows with no code 2 , split according to whether t
+A split in some cases | For some words with nine labels and no code 2 one asks: is there a later label with a code from $L$? If no, the point 2 has no direct children outside. | Then every label after 2 comes also after 1. So some gates get larger. | cases@five:0
+@s L | the set of codes that one asks for | @1491
+= 1gzrktgs | Thus one may replace the gate 2 by 3 .
+A larger gate | Then the gate $\{2\}$ can be replaced by $\{1,2\}$. | An outsider that needs 2 also needs 1. | gates@0,0,1,1,5,15,31,31:12
++ A larger gate means that more points must stand in front. So fewer lists have to be added.
+= 10p9ph71s | If there is no code 3 either, any point after 4 is above 3 or 4 , and 
+Even fewer gates | If there is no code 3 either, each label after 4 must come after 3 or 4. | A set without 3 and 4 would be $\{1\}$, $\{2\}$ or $\{1,2\}$. So 5 and 9 are enough as gates. | gates@0,0,1,1,5,15,31,31:123
+= hehjwm28 | d_y\in L,\qquad L=\begin{cases} \{2\} & \text{if code $3$ is among the
+The set L | If code 3 occurs among the first nine codes, one asks only for a later code 2. Otherwise one asks for 2 or 3. | So one asks for what is new. | cases@five:1
+= 1drws3c1e | If such a y exists, take the least and retain the default gates.
+If there is such a label | Take the first one, and use the usual gates. | The new information is then used in the bounds for 8 and 9. | cases@five:0
+= rd883lg | Put x=y-1 and B=\Pr(f(x)<f(2)) .
+x and B again | $x$ is the label before $y$, and $B$ is the chance that $x$ comes before 2. | These are the names from Section 8.2. | event@9:2:5
+@s y | the first later label with a code from L | @1496
+@s x | the label before y | @1497
+@s B | the chance that x comes before the point 2 | @1497
+= 1twk51bl | There is no earlier code 2 .
+No earlier code 2 | $y$ is the first label with this code, and no code 2 is among the named ones. | This is the condition of Section 8.2. | code@0,0,1,1,5,15,31,31,63,2:10
+= 1jlaao21a | The numerical estimates of Section 8 apply with M_0=3.360 .
+The numbers of Section 8 | They are used with $M_0=3.360$. | This is the bound without conditions for the labels 5 and 6. | squeeze@6:336:16
++ The better bounds 3.20 and 3.15 need the code 7 for the label 5, and here it is 5.
+@s M_0 | 3.360, the bound for the later one of 1 and 2 | @1499
+= 2ew11v1u | Write E_9 for the event that some label greater than 9 precedes 2 and 
+The event and U | $E_9$: some label above 9 comes before 2. $U$ adds the chance that 9 comes before 2. | Both are visible in the insertion sum. | event@9:5:4
+@s E_9 | the event: some label above 9 comes before the point 2 | @1500
+@s U | the chance of E₉ plus the chance that 9 comes before 2 | @1500
+= zj2oocg | As x\ge9 , we have B\le U .
+B is not larger than U | $x$ is 9 or a larger label. | Each case is one of the two parts of $U$. | event@9:7:8
++ If $x=9$, it is the second part. If $x$ is larger, it is the first part.
+= x653iw2j | Indeed for B\le0.10 the estimate of Section 8 gives the intercept 2.72
+Where the numbers come from | The constant is 3.732 and the penalty factor is 8.5. | $0.30\cdot\frac{85}3=8.5$. | penalty@e:8:3
++ The number 3.732 is $2.724+0.30\cdot3.360$.
+= 1ij76ph18 | For B>0.10 the displayed bound follows from h_j\le j+1.794 .
+For large B | The bound is then larger than $j+1.794$. So it holds anyway. | At $B=0.10$ it is already higher for both labels. | penalty@e:9:12
+> $j=9:\ 6.3+3.732+0.85=10.882>10.794$ | the comparison at $B=0.10$
+= u8cr6uf | h_j\le 0.70 j+3.732+8.5 U .
+The new bound | For $U=0$ it gives 9.332 for the label 8 and 10.032 for the label 9. | The usual bounds are 9.794 and 10.794. | penalty@e:9:0
+= 1g5kdk311 | Start at the 57 eight-label words in live5.txt.
+The 57 words | They are the ones that were left over in Section 10. | The file is called live5.txt. | nums@eleven
++ "live" means: still alive, that is not excluded yet.
+= oc0lwt2a | Whenever the eight-label test is absent, append every predecessor idea
+Add a ninth label | If there is no certificate with eight labels, each possible ninth label is tried. | Only codes above 1 are possible. | nextc@0,0,1,1,5,15,31,31:0
+= 1tcp8w238 | Each row in cert.txt gives the length, the full codes, the type, and t
+The certificate file | Each line has the length, the codes, the type and the weights. | The order of the weights is fixed. | fileline@1
++ In the picture the second part, the codes, is marked.
+= 17xlem913 | Type 0 uses the default gates and ordinary caps.
+Type 0 | Usual gates and usual bounds. | Most of the rows have this type. | nums@eleven
++ In numbers: 1300 rows with nine labels and 5 with eight labels.
+= u8tyeg1d | Types 1,2 together handle the two cases of the split, in order.
+Types 1 and 2 | They belong together: one for each answer to the question about $L$. | Both must be present. | cases@five:1
++ If one of the two were missing, a case would be open.
+= pk74xf24 | Type 2 appends two weights on the new bounds for j=8,9 , replacing pro
+Two more weights in type 2 | They belong to the new bounds for the labels 8 and 9. | The chances are replaced by yes or no in each list. | fileline@4
+= 11sob7z | The scores have nonpositive expectation.
+The means are not positive | Every score has a mean of at most 0 in a counterexample. | It is a sum of true inequalities with weights that are not negative. | groups@2:1
+= 19lsq382v | The integer checker check.cpp implements the gated insertion calculati
+The program for the sums | check.cpp uses whole numbers only, with the gates of Section 6 and the event $E_9$. | Whole numbers are exact. | bits@1
++ The event is needed only for the rows of type 2.
+= 14mzppx1c | Five eight-label rows eliminate their prefixes directly.
+Five words at once | Five of the 57 words have a certificate with eight labels. | They are finished. | nums@eleven
++ For them no ninth label is necessary.
+= 17ct6wc1b | The other 52 prefixes admit 1307 continuations in total.
+The other 52 | They have 1307 continuations with nine labels. | That is about 25 for each word. | nums@eleven
+> $\frac{1307}{52}=25.1$ | the average number of possible codes
+= w9rizqy | Of these, 1300 use type 0 and 7 use the split.
+Only seven need a split | 1300 continuations have one certificate each, and 7 have two. | So the split is rarely needed. | cases@five:0
++ $7:1307$ is about half a percent.
+= xhlxaq1y | Altogether 1319 rows certify strictly positive conditional sums, a con
+The end of Section 11 | All 1319 rows have positive sums. This contradicts the means of at most 0. | So the fifth code 5 is impossible. | nums@eleven
+> $5+1300+2\cdot7=1319$ | the count agrees
+@s L | - | @1520
+@s E_9 | - | @1520
+@s U | - | @1520
+@s M_0 | - | @1520
+@s R_i | - | @1520
+@s B | - | @1520
+= v1yx62j | We handle the following twelve words, listed by their last five codes 
+Twelve words are left | These words with nine labels could not be excluded in the other searches. They are collected here. | One section with sharper bounds treats them all. | nums@twelve
+= 7frgjby | For those with fifth code 7 assume also b>0 .
+One more assumption | If the fifth code is 7, some label has the code 2 or 3. That is the meaning of $b>0$. | Section 5 has excluded the other case. | code@0,0,1,1,7,23,13,63,63:9
+@s b | how many labels have the code 2 or 3 | @1521
+= 1gb6cdy3z | \begin{array}{c¦l} (d_5,d_6)&(d_7,d_8,d_9)\\\hline (3,7)&(15,31,r),\qu
+The table of the twelve words | Four words have the fifth code 3, and eight have the fifth code 7. For all of them the distance $D=1.688$ may be used. | $4+5+3=12$. | code@0,0,1,1,7,31,63,63,127:9
+@s D | the largest distance between a label and its mean place, here 1.688 | @1522
+@s r | the ninth code in the first row | @1522
+= hikay25 | By Section 7 we have (h_2,M(\{1,2\}))\le(2.95,3.36) componentwise for 
+Bounds for 1 and 2 | Section 7 gives 2.95 and 3.36 for the fifth code 3, and 2.80 and 3.20 for the fifth code 7. | The code 7 for the label 5 helps, because then 5 comes late and 1, 2, 3 early. | bisect@five:100
+= 3dznzy1j | Start with C_1=1.5 , the corresponding bound on h_2 , and C_i=i+D ther
+The first bounds in Section 12 | 1.5, the bound for 2, and then $i+1.688$. | 1.688 is the better distance from Section 3. | lower@twelve:0
++ For a word with the fifth code 7 the second number is 2.80.
+= 8sfggz20 | In descending order j=n,\ldots,2 lower C_{j-1} to at most C_j-0.666 , 
+Go down again | From the last label to the second, each bound is made as small as the rules allow. | The rules are the same as in Section 11. | lower@twelve:1
+= 1oc4mnv2l | In the latter case also lower C_i to at most (C_j+R_i)/2 , rounded upw
+Three kinds of points in the middle rule | It is used for points without a predecessor, with one, or with the two predecessors 1 and 2. | Then the mean of the last predecessor is known. | lower@twelve:4
+= 65oojn1k | Use zero, the current predecessor cap, or the given bound on M(\{1,2\}
+The value R | $R_i$ is 0, the bound of the one predecessor, or the bound for the later one of 1 and 2. | It bounds where the last predecessor of $i$ stands on average. | lower@twelve:7
+@s R_i | 0, or the bound for the last predecessor of i | @1526
+= e4sddwv | This follows from uniform insertion.
+Why this is allowed | Between the last predecessor and the first successor each place has the same chance. | The mean is then in the middle. | inblock@1:6:1
+= wrea5o35 | \begin{array}{c¦l} (d_5,d_6)&(d_7,d_8,d_9)\\\hline (3,7)&(15,31,r),\qu
+How to read the table | Put 0, 0, 1, 1 in front. Then take the two codes on the left and the three on the right. | Example: 0, 0, 1, 1, 7, 23, 13, 63, 63. | code@0,0,1,1,7,23,15,63,55:9
+= 1l5e73d1b | block 12.1. The numerical bound with the new displacement
+The bound with the new distance | Section 8.2 used 1.794. Now the same is done with 1.688. | A smaller distance gives smaller bounds. | penalty@t3:9:3
++ The gain is about 0.1 for each label.
+= 1ckuquv | Take a delayed label y>n , n=9 or 10 , and x=y-1 .
+A delayed label | $y$ is a label behind the $n$ named ones, and $x$ is the label before it. | It will have a code that needs only few points. | code@0,0,1,1,7,23,15,63,63,127,3:11
+@s y | a label behind the named ones with few predecessors | @1532
+@s x | the label before y | @1532
+= gh05euo | We use the following choices.
+Two choices | The last predecessor of $y$ will be called $a$. It is 2 or 3. | The bounds depend on this choice. | cases@twelve7:0
+@s a | the last predecessor of y: the point 2 or the point 3 | @1533
+= 1c3vfibw | Take a=2 if d_y=2 or 3 , with no earlier code 2 .
+The choice a = 2 | This is for a label $y$ with the code 2 or 3, if no earlier label has the code 2. | Then the last predecessor is 2, or the later one of 1 and 2. | cases@twelve7:1
+= 9y5i6wq | This choice is used only for d_5=7 .
+Only for the fifth code 7 | For these words $b>0$ is known. So a label with the code 2 or 3 exists. | Without this knowledge the split would not help. | code@0,0,1,1,7,31,23,63,63,2:10
+= 19c726c12 | We have M(D_y)\le M_0 with M_0=3.20 , or M_0=2.80 if also d_y=2 .
+The bound for the last predecessor | It is at most 3.20. If the code is 2, the last predecessor is just 2, and 2.80 is enough. | These are the bounds from Section 7 for the fifth code 7. | boxes@67:five
+@s M_0 | an upper bound for the mean place of the last predecessor of y | @1537
+= eat0q4l | Here M(D_y)=h_3 and we set M_0=C_3 .
+The choice a = 3 | It is for a later label with the code 5. Its last predecessor is always 3. | So one can use the current bound $C_3$ for the label 3. | cases@twelve3:0
+@s C_3 | the upper bound for the mean place of the label 3 | @1539
+= 1kcua3i23 | Put B=\Pr(f(x)<f(a)) , A=1.0938 , c=(1-3B)/(4-3B) , and U_n(a)=\Pr(\te
+Names for the calculation | $B$ is the chance that $x$ comes before $a$. $U_n(a)$ contains the event that an outsider comes before $a$. | As before, $B\le U_n(a)$. | event@10:6:4
+@s B | the chance that x comes before a | @1541
+@s A | 1.0938, which is 1 plus the factor in the gap rule | @1541
+@s c | the factor (1 − 3B)/(4 − 3B) from the inequality (18) | @1541
+@s U_n(a) | the chance that a label above n comes before a, plus the chance that n does | @1541
+= xdsjft1g | For a=2 we have 1\prec x , so the sharp estimate of Section 8 applies.
+The case a = 2 | $x$ comes after 1. So only the point 2 can stand behind $x$. | Then the event in (18) is "x before 2". | code@0,0,1,1,7,23,15,63,63:9
+= 1a7hnle1x | For a=3 the greatest predecessor of y is 3 , so the event defining B i
+The case a = 3 | The code 5 means after 1 and 3, and 1 comes before 3. | So the last predecessor is 3 in every list. | code@0,0,1,1,3,7,15,31,39,5:10
+= c9axuo10 | In both cases x,y are incomparable and B\le1/3 .
+The conditions of (18) | $x$ and $y$ are neither before nor after each other, and $B$ is at most $\frac13$. | $a$ comes before $x$ in at least two thirds of the lists, because $a$ has a much smaller label. | gapB@12:12:0
+= 1gbc7gh1d | U_n(a)=\Pr(\text{some label greater than }n\text{ precedes }a) +\Pr(f(
+The number U for a | It is the sum of two chances that one can see in each insertion. | The first one is for outsiders, the second one for the label $n$. | event@9:3:9
+= 2okjvo1s | The calculation of Section 8 now gives y-1-D\le h_x\le F(y) =M_0+\frac
+Squeeze x again | The lower bound is $y-1-D$. The upper bound $F(y)$ comes from two gaps. | It is the inequality (19) with $D$ in place of 1.794. | squeeze@4:320:17
+@s F(y) | an upper bound for the mean place of x | @1547
+= 7sh41bv | For 0\le B\le0.11 put Z=(2.625+0.228+D)/0.30+28B .
+A helper number Z | $Z$ is the claimed largest value of $y-M_0$. It grows with $B$. | For $B=0$ it is about 15.14. | arch@c:0
+> $\frac{2.625+0.228+1.688}{0.30}=\frac{4.541}{0.30}=15.137$ | the value for $B=0$
+@s Z | the claimed largest value of y minus M₀ | @1548
+= 12cj8awr | We have (A(1+c)-1)Z\ge (A(1+c)+1)(1+D)-0.44-A/3-AcB.
+The inequality to test | If it holds, then $y$ cannot be larger than $M_0+Z$. | At this point the lower bound has reached the upper one. | arch@c:50
+= 1u4h7qu2k | Indeed after multiplication by 4-3B the difference is a concave quadra
+Two ends are enough | After multiplying, the difference is a curve that bends down. At $B=0$ it is 0.00149, at $B=0.11$ it is 0.0294. | Both values are positive, so all values between them are positive. | arch@c:100
++ I computed both values myself.
+= 1hsst1do | Thus F(M_0+Z)\le M_0+Z-1-D and y\le M_0+Z .
+So y is limited | $F(y)$ grows more slowly than $y$. At $M_0+Z$ it is below the lower bound for $h_x$. | A larger $y$ is impossible. | squeeze@8:320:21
+= 4izvvl34 | Since F(y)-0.70y increases with y , subtracting the span 0.70(y-1-j)-0
+The bound for 8, 9 and 10 | Subtract at least 0.70 for each label between $j$ and $x$. The result is a constant plus a penalty. | $0.30\cdot28=8.4$ is the penalty factor. | penalty@t3:9:5
+@s K_j | the penalty factor for the label j | @1552
+> $-1+0.70+0.072=-0.228$ | this explains the number 0.228 in $Z$
+= c9fe2m27 | For B>0.11 this follows directly from displacement, since the rows use
+The penalty for large B | For $B$ above 0.11 the bound is above $j+1.688$. For the label 10 the factor 10.2 is needed for this. | So it holds for all $B$. | penalty@t3:10:12
+> $j=10:\ 7+2.625+0.96+10.2\cdot0.11=11.707>11.688$ | the comparison for the label 10
+= 2rkflmw | y-1-D\le h_x\le F(y) =M_0+\frac{(y+1+D-M_0-0.44)/A-1/3-cB}{1+c}.
+The two bounds for x | Left the lower bound, right the upper bound. | It has the same form as (19) in Section 8. | squeeze@2:320:12
++ $D=1.688$, so the left side is $y-2.688$.
+= 18kkz3ql | (A(1+c)-1)Z\ge (A(1+c)+1)(1+D)-0.44-A/3-AcB.
+The test for Z | One multiplies by $4-3B$, and all fractions disappear. | A polynomial of degree 2 is easy to examine. | arch@c:25
++ $4-3B$ is the denominator of $c$, and it is positive.
+= 1714emq17 | h_j\le0.70j+2.625+0.30M_0+K_j U_n(a), \qquad K_8=K_9=8.4,\quad K_{10}=
+The new family of bounds | It has one constant for each $M_0$ and a penalty $K_jU_n(a)$. | $K_8=K_9=8.4$ and $K_{10}=10.2$. | penalty@t2:8:3
+> $j=9,\ M_0=2.80:\ 6.3+2.625+0.84=9.765$ | without a penalty, instead of 10.688
+@s F(y) | - | @1557
+@s Z | - | @1557
+@s A | - | @1557
+@s c | - | @1557
+= 14eld39o | block 12.2. Two tighter bounds
+Two even better bounds | Two words with ten labels need more. For them the label 10 gets a sharper bound. | It is the method of Section 9.2 with new numbers. | tight@a:14:0
+= y5dtdk1o | Consider the following two ten-label words, given by their last six co
+Which two words | The table gives their last six codes. Here $a=2$. | The first four codes are again 0, 0, 1, 1. | code@0,0,1,1,7,31,23,63,63,255:10
++ In the first word the label 7 has the code 23, in the second word it has 15.
+= srd6vp1m | For each row the table specifies the choice of y , and we claim h_{10}
+What is claimed | $h_{10}\le H+10B$, with the number $H$ from the table. | $H$ is about 1.4 to 1.5 smaller than the usual bound 11.688. | tight@b:14:0
+@s H | the bound for the mean place of 10 if B is 0 | @1560
+= 10f7n0t6d | \begin{array}{c¦c¦rrrrr} (d_5,\ldots,d_{10})& y &M_0&H&r&s&t\\\hline (
+The table with three rows | $r$, $s$, $t$ are bounds for the last place of some closed sets. The second row is for the case that no code 2 exists. | The first word appears twice, once for a later code 2 and once for a later code 3. | tight@c:14:0
+@s r | a bound for the last place of 1, 3, 4 | @1561
+@s s | a bound for the last place of 1, 2, 3, 4 | @1561
+@s t | a bound for the last predecessor of x if it has one early point | @1561
+= 11tli2e1q | We verify the hypotheses needed for the numerical comparison of Sectio
+Check the conditions | The comparison of Section 9 needs some facts about the codes. They are now verified. | Only then may one use the same program with new numbers. | tight@a:12:0
+= yjvkx01n | Use D=1.688 , 11\le y\le30 , and B\le0.16 under the contrary assumptio
+The ranges | $y$ runs from 11 to 30 and $B$ from 0 to 0.16. | Suppose the claim is false. Then $B$ is small, because $h_{10}\le11.688$. | tight@a:20:20
+> $\frac{11.688-10.175}{10}=0.1513$ | the largest $B$ in the first row
+= 9ks4x31r | The upper bound on y follows by bounding both gaps at y below by 0.44+
+Why y is at most 30 | Both gaps at $y$ grow with $h_y$, and their sum is at most $2+2D$. | The same calculation as in Section 9 gives the limit. | squeeze@0:320:28
+= 1s9om765c | \begin{array}{c¦c¦rrrrr} (d_5,\ldots,d_{10})& y &M_0&H&r&s&t\\\hline (
+The numbers in the table | The three columns on the right come from bounds for the labels 3, 4, 5, 6 and 7. | They are explained in the next sentences. | lower@twelve:9
+> $4.594+\frac{3.928}3=5.903$ | rounded up to $r=5.904$
+> $6.688+\frac{4.594}3=8.219$ | rounded up to $t=8.220$
+= 1ne6i7t13 | All labels from 5 through 10 are above 2 , and D_{10}=[8] .
+Facts from the codes | All labels from 5 to 10 come after 2. The label 10 comes after 1 to 8. | $255=1+2+4+\cdots+128$. | code@0,0,1,1,7,23,15,63,63,255:10
++ So no label from 5 to 10 can come before 2.
+= 1ch1gfa16 | In the first word D_6 contains [4] and in the second D_7=[4] .
+Where all of 1 to 4 are complete | In the first word 6 comes after 1 to 4, in the second word 7 does. | 31 contains 15, and 15 means exactly 1 to 4. | code@0,0,1,1,7,31,23,63,63,255:6
+= 1nktboqr | Consequently M([4])\le s in each case.
+The bound s | The last one of 1, 2, 3, 4 comes at least one place before 6 or 7. | So its mean is at most $h_6-1$ or $h_7-1$. | lower@twelve:5
+> $7.688-1=6.688$ | the first word
+> $8.688-1=7.688\le7.694$ | the second word
+= 1ukxje52x | For j=11 with D_j\subseteq[4] , applying the nested estimate to 10,j c
+The label 6 or 7 lies in between | For the label 11 with few predecessors, the inequality (16) is used with the labels 10 and 11. The point 6 or 7 lies in between. | It comes after all predecessors of 11 and before 10. | delay@0,1,3,7,15,31,1:3:7
+@s m | how many predecessors of x need all predecessors of y | @1573
+= u0r9eq1x | This justifies the strengthened incoming gap used by the function step
+The larger gap is allowed | So the better starting bound for the label 11 may be used. | It is part of the function "step" in the program tight.py. | tight@a:13:0
+= yp4mxl3d | If all labels from 5 through x lie above 2 , then B=0 , and the number
+First: 2 comes before all of them | Then $x$ never comes before 2, so $B=0$. $m$ counts the predecessors of $x$ above 4. | All of them come after 1 and 2. | tight@a:15:0
+= 44jy2um | This uses 1\prec j for 3\le j<y .
+Why 1 matters | $m$ counts points that come after all predecessors of $y$. These are 1 and 2. | All labels from 3 to $x$ come after 1. | code@0,0,1,1,7,23,15,63,63,255:9
+= h5y6dof | At x=10 we have m\ge2 .
+For x = 10 | 10 comes after 5, 6, 7 and 8. So $m$ is at least 2. | Then the bonus is at least $\frac13$. | code@0,0,1,1,7,31,23,63,63,255:8
+= lr9nys12 | For m=0 the predecessor maximum is bounded by s .
+m = 0 | Then $x$ needs only points of 1 to 4, and their last place is at most $s$. | So the gap before $x$ is large. | tight@b:16:0
+= 1yx7nj61e | For m=1 the unique predecessor j in question has D_j\subseteq[4] .
+m = 1 | Exactly one predecessor $j$ of $x$ is above 4. It needs only points of 1 to 4 itself. | Otherwise there would be a second one. | tight@b:18:0
+= 8mvd9z1k | If j\ge11 propagate the incoming and outgoing gap at j as in Section 9
+A late j | If $j\ge11$, one uses the two gaps around $j$. | This is the calculation of Section 9. | tight@c:18:0
++ The bounds $I$ and $J$ of Section 9 push $h_x$ up.
+= iormuw18 | Otherwise j=5 in the first word, and j=5 or 7 in the second.
+An early j | In the first word only 5 is possible, in the second word 5 or 7. | The others come after 5. | code@0,0,1,1,7,23,15,63,63,255:7
+= vljmsp2g | For j=5 the expected last predecessor rank of x is at most h_5+h_4/3\l
+The bound t for j = 5 | The last predecessor of $x$ is 5, or 4 if 4 comes later. | The extra wait is at most $\frac{h_4}3$, as in Section 9. | both@0,0,1,1,3,15:5:4
+= 1k0eohj13 | In the second word, j=7 gives at most h_7\le8.688\le t .
+The bound t for j = 7 | In the second word 7 comes after 1 to 4. So it is always the last one. | $h_7\le8.688$, and this is below 9.694. | code@0,0,1,1,7,23,15,63,63,255,79:11
+= 8wfc8w18 | If some label in [11,x] is not above 2 , take the first such j .
+Second: some label does not need 2 | $j$ is the first label from 11 to $x$ that does not come after 2. | The labels 5 to 10 all come after 2. | tight@a:16:10
+= mdd95w | Then D_j\subseteq\{1,3,4\} , so M(D_j)\le h_4+h_3/3\le r .
+What this label can need | They are among 1, 3 and 4. So their last place is at most $r$. | The bound is $h_4+\frac{h_3}3$. | both@0,0,1,1,7:4:3
++ A point that comes after 2 would bring 2 into the set.
+= 18ogejk20 | Indeed the cap pair (C_3,C_4) is at most (3.928,4.594) in the first wo
+The numbers for r | The pairs of bounds for the labels 3 and 4 are 3.928 and 4.594 in the first word, 4.097 and 5.097 in the second. | They come from the way down through the labels. | lower@twelve:8
+> $5.097+\frac{4.097}3=6.463$ | the bound $r$ in the third row
+= 122l6ec2w | These cases justify exactly the tests of Section 9, replacing its cons
+The same tests with new numbers | Now 32 intervals of length $\frac1{200}$ are used. | $32\cdot\frac1{200}=0.16$. | tight@b:12:27
++ The range for $B$ is a little longer than before, so there are more intervals.
+= hcjlcc1n | For each row tight.py compares lower and upper bounds on h_x in 6309 c
+6309 comparisons for each row | For each $y$ and each interval the lower bound is compared with the upper one. | There are a few more than in Section 9, because there are more intervals. | tight@c:20:10
++ My own program also counts 6309 for each row.
+= 10pdid91f | Every comparison contradicts the assumed lower bound on h_{10} .
+All are contradictions | In every case the lower bound is larger. | The smallest differences are 0.0820, 0.0706 and 0.0181 for the three rows, by my own calculation. | tight@c:14:0
+= 1taqk0qf | The table follows.
+So the table is proved | The assumption $h_{10}>H+10B$ is impossible in each row. | A statement is proved if its opposite leads to a contradiction. | tight@a:17:0
++ In the first row the smallest reserve is 0.0820.
+= 2o7m2e1g | For j=8,9,10 we may thus use H-0.666(10-j)+10U_{10}(2) as an upper bou
+Bounds for 8 and 9, too | Each step back subtracts 0.666. | Neighbouring labels differ by at least 0.666. | lower@twelve:1
+> $10.175-0.666=9.509,\quad10.175-1.332=8.843$ | the first row, for the labels 9 and 8
+@s r | - | @1592
+@s s | - | @1592
+@s t | - | @1592
+@s H | - | @1592
+@s m | - | @1592
+= 1gwhgzjr | block 12.3. Certificate coverage
+Which certificates belong together? | This part lists all types of certificates and shows that no case is missing. | Some words have one certificate, others have two. | nums@twelve
+= 1l3tl83w | Use the gated calculation of Section 6.
+The test with gates | It is the calculation of Section 6. | The gate stands at the beginning of the deadlines. | due@1,1,3,4
++ In the picture the gate has the two points with deadline 1.
+= 111bvitl | The default gates are 2,5,9 .
+The usual gates | Again 2, 5 and 9. | $\{2\}$, $\{1,3\}$, $\{1,4\}$. | gates@0,0,1,1,7,23,15,63,63:1
++ They are the smallest closed sets that are not empty and not $\{1\}$.
+= c6vt6n33 | A first exterior point has a nonempty predecessor ideal different from
+Why these gates | The first outsider needs 2, or it needs 1 together with 3 or 4. | It cannot need only 1. | code@0,0,1,1,7,23,15,63,63,9:10
++ In the example the tenth label needs 1 and 4, that is the code 9.
+= 1cu7ur31y | Whenever there is no code 2 , every label from 3 on is above 1 , so ga
+Without a code 2 | Then every label comes after 1, and the gate 2 becomes 3. | An outsider that needs 2 also needs 1. | gates@0,0,1,1,7,31,23,63,63:12
+= 1qpentkz | If there is no code 5 , gates 2,9 alone suffice.
+Without a code 5 | Then the gates 2 and 9 are enough. | The next sentence gives the reason. | gates@0,0,1,1,3,7,15,31,39:15
++ This is used for the words with the fifth code 3.
+= 11x4f1y3c | Indeed, a first exterior point with neither 2 nor 4 below it would hav
+The reason for this | Suppose the first outsider needs neither 2 nor 4. Then it comes after 3. The first point of this kind has exactly the predecessors 1 and 3, that is the code 5. | But there is no code 5. | code@0,0,1,1,3,7,15,31,39,5:10
+= 1rvso8u2j | A row in cert.txt gives n , the n codes, a type, and nonnegative weigh
+A row of the file | It has $n$, the codes, a type and the weights. | The weights are whole numbers that are not negative. | fileline@2
++ In the picture the type is marked. It tells which bounds may be used.
+= f91yvh20 | When the type invokes a delayed bound, additional weights follow for j
+Extra weights | If a delayed bound is used, there is one more weight for each label from 8 to $n$. | They come at the end of the line, in this order. | fileline@3
+= yo2o2k26 | Round the constant part upwards to thousandths and use the two indicat
+Exact numbers | The constant is rounded up to three decimals. The two chances in $U_n(a)$ become yes or no in each list. | So the score is a whole number after multiplying. | round@3
+= 151kp91k | The cases are as follows.
+Now the list of cases | The next paragraphs describe nine types. | Each type fits a certain situation. | cases@twelve7:0
++ Types 1 and 2, types 4 and 5, and types 7 and 8 are pairs. The number 3 is not used.
+= 1v8ehllo | Type 0 uses the ordinary caps.
+Type 0 for all | It uses the ordinary bounds. | No split is needed. | lower@twelve:0
++ The bounds are those from the way down through the labels.
+= 14bphyn2j | If d_5=7 and no code 2 or 3 is present in the prefix, it also uses the
+Type 0 can do more | If the fifth code is 7 and no code 2 or 3 is named, a delayed label exists for sure. So the delayed bound may be added. | It is used with $M_0=3.20$, because the code may be 2 or 3. | penalty@t3:8:2
+= 13pwgzz1i | Types 1,2 occur together when d_5=7 and no code 2 or 3 has yet occurre
+Types 1 and 2 are a pair | They are a pair for the fifth code 7: is there a later code 2, or only a code 3? | One of them must be true, because $b>0$. | cases@twelve7:0
+= wi7auhy | For type 1 take the first code 2 , with M_0=2.80 .
+If there is a later code 2 | Take the first one. Its only predecessor is 2, so $M_0=2.80$. | This is a better bound than 3.20. | penalty@t2:9:4
++ The bound for the point 2 alone is smaller than the bound for the later one of 1 and 2.
+= 11hyge1p | If no such code exists, type 2 takes the first code 3 , with M_0=3.20 
+If there is no code 2 | Then there is a code 3. Take the first one, with $M_0=3.20$. The gates are 3, 5 and 9. | Without a code 2 the gate 2 becomes larger. | cases@twelve7:1
+= vuezp41f | Types 4,5 occur together when d_5=3 and no code 5 has yet occurred.
+Types 4 and 5 | They are a pair for the fifth code 3: is there a later code 5? | None of the named labels has the code 5. | cases@twelve3:0
+= s1q0oz1h | In the absence of code 5 use type 4 with ordinary caps and gates 2,9 .
+No later code 5 | Then the ordinary bounds and the gates 2 and 9 are used. | Fewer gates mean fewer orders to test. | cases@twelve3:1
++ Then every outsider that needs 3 but not 2 also needs 4.
+= nzjenm1n | Otherwise use type 5 with the delayed bound for the first code 5 and M
+A later code 5 | Then the bound for a delayed label is used with $a=3$. | $M_0$ is the current bound for the label 3. | penalty@t3:9:6
+= 1twmxch10 | Type 6 uses the last row of the tighter table.
+Type 6 | It belongs to the word in the last row of the tighter table. | $H=10.300$ holds for the code 2 and for the code 3. | tight@c:16:0
+= 1es8ij82b | Types 7,8 together use the first and second rows, respectively, accord
+Types 7 and 8 | They are a pair for the other word with ten labels: with a later code 2 and without. | The values of $H$ are 10.175 and 10.280. | tight@a:14:5
+= 1wzk21sh | Type 8 uses gates 3,5,9 .
+The gates in type 8 | There is no code 2. So the gates are 3, 5 and 9. | It is the same reason as for type 2. | gates@0,0,1,1,7,31,23,63,63,255:12
+= cq12pu2k | For every root without a certificate at length nine, adjoin every pred
+Go on to ten labels | A word without a certificate for nine labels gets a tenth label in all possible ways. | Only codes above 1 are possible. | nextc@0,0,1,1,7,31,23,63,63:0
+= o4hn0d2d | The checker requires each resulting word to have the appropriate singl
+Both halves are required | The program tests if each word has one row, or both rows of a pair. | One half alone would leave a case open. | cases@twelve3:1
+= y38g173k | The program check.cpp uses the insertion polynomial and positivity tes
+The program check.cpp | It uses the insertion polynomials and looks at the place of 2 or 3 to see the event. | $a$ depends on the type. | gate@3:3
+= k8k3ol14 | Six roots are covered at length nine by nine rows.
+Six words with nine labels | Six of the twelve words are finished with nine rows. | $9=6+3$: three of them need a pair. | nums@twelve
++ The other three have one row each.
+= 1dxm0md1k | The remaining six roots give 136 continuations, covered by 139 rows.
+Six words with ten labels | The other six get 136 continuations, and 139 rows cover them. | Again three need a pair. | nums@twelve
++ $139-136=3$ continuations need two rows.
+= 1wa840u2g | The 148 positive conditional sums contradict the nonpositive expectati
+The end of Section 12 | All 148 sums are positive. But the means cannot be positive. | So the twelve words are impossible. | groups@3:2
+> $9+139=148$ | the number of rows
+@s n | the number of named labels | @1629
+@s a | - | @1629
+@s b | - | @1629
+@s C_3 | - | @1629
+@s K_j | - | @1629
+@s U_n(a) | - | @1629
+@s B | - | @1629
+@s M_0 | - | @1629
+@s x | - | @1629
+@s y | - | @1629
+= cndidik | It remains to handle d_5=7 .
+The last branch | Only the fifth code 7 is left. | The codes 2, 3 and 5 are finished. | mapq@3
++ It is the largest of the four branches: its tree has 3641 new rows.
+= dgu6dzq | Here d=2 and b>0 by Sections 4 and 5.
+What is known here | There are exactly two children of 1, by Section 4. Some label has the code 2 or 3, by Section 5. | Both facts are used in the search. | code@0,0,1,1,7:5
+@s d | how many labels have the code 1 | @1630
+@s b | how many labels have the code 2 or 3 | @1630
+= gh4wmg11 | The files in insert/ and seven/ check this part.
+The two folders | The folders are called insert and seven. | The first group of certificates is older, the second one was added. | levels@0
++ The folder "insert" has 3579 rows and "seven" has 3641.
+= 1kwimx23e | We specify the full tree to make clear why the positive- b hypothesis 
+The full tree | The whole tree of cases is described. The label with the code 2 or 3 may come as late as it likes. | A tree with finitely many words is enough, because each certificate covers all continuations. | treefilm
+= nowv07n | block 13.1. First reductions
+The first steps of the tree | This part gives the rules and the numbers up to nine labels. | After that only 88 words are left. | levels@3
++ The picture shows the numbers for nine labels.
+= u112fk1e | At every step adjoin every nonempty ideal except the ideal \{1\} .
+How a word grows | Each step adds a label with every closed set, except the empty set and $\{1\}$. | $\{1\}$ is excluded because 1 has only two children. | nextc@0,0,1,1,7:0
+= mwvbxf1r | The first exterior point has all of its predecessors among the named l
+The predecessors of the first outsider | They are all named. | Otherwise a point outside would come before it. | gate@4:1,3
++ So their number and their codes are known.
+= hp47hqv | If these include 2 they contain gate 2 .
+With the point 2 | Then the gate $\{2\}$ is complete before it. | 2 is one of its predecessors. | gates@0,0,1,1,7,3,31,31,95:1
++ Then the sum is computed under the condition that 2 stands before the first outsider.
+= reyizc1t | Otherwise, since the exterior code cannot be 0 or 1 , they include 3 o
+Without the point 2 | Then it needs 1 and also 3 or 4. | Its code is not 0 and not 1. | code@0,0,1,1,7,3,31,31,95,13:10
++ In the example it needs 1, 3 and 4. Its code is 13.
+= gt7r5413 | Thus the default gates are 2,5,9 in mask notation.
+So the gates are 2, 5, 9 | The numbers are the codes of the sets. | $2=\{2\}$, $5=\{1,3\}$, $9=\{1,4\}$. | gates@0,0,1,1,7,3,31,31,95:1
++ They are the same gates as in the Sections 9, 11 and 12.
+= 1cuho7t38 | For the files out7, out8 and rough9 it suffices to observe that when p
+A weaker fact for the old files | For three files it is enough to know: if 1 has the first deadline, the second deadline is the same. | A gate that contains 1 has at least two points. | due@1,1,2,3
+= 3um33ix | When 1,2 tie at the start we may put 2 first.
+A free choice | If 1 and 2 have the same deadline, one may write 2 first. | Points with equal deadlines can be sorted as one likes. | due@1,1,3,3
+= 102x5e218 | For these three files use caps C_1=1.5 and C_i=i+1.794 for i>1 .
+Bounds for the old files | 1.5 for the label 1 and $i+1.794$ for the others. | The better bounds for the label 2 are not used here. | lower@five:0
+= qehamr1s | In descending order j=n,\ldots,3 , replace C_{j-1} by the minimum of i
+Down with 0.666 | Each label gets a bound that is at least 0.666 below the next one. | The smaller one of the two bounds is kept. | lower@seven:1
+= okjq531d | For every i\prec j replace C_i by the minimum of itself and C_j-1 .
+Down with 1 | Each predecessor of $j$ gets a bound that is at least 1 below. | Comparable points have places that differ by at least 1. | lower@seven:2
+= 1lrefry2p | Also use C_i\gets\min(C_i,(C_j+R_i)/2) for D_i=\varnothing,\{1\},\{2\}
+The middle rule once more | The rule is used for points without a predecessor, or with only 1 or only 2. | The arrow means: replace the old bound by the new one. | lower@seven:4
+@s R_i | 0, 1.5 or the bound of the label 2 | @1646
+= e4sddwv.2 | This follows from uniform insertion.
+Its reason | $i$ is inserted evenly between its last predecessor and its first successor. | So its mean is in the middle. | inblock@1:5:1
++ If there are $k$ places, each one has the chance $\frac1k$.
+= 1qtk95q3f | Each line gives n , the codes, the rank weights in label order, then t
+The lines of the old files | First $n$ and the codes, then the weights for the places, then those for the pairs. | The pairs are sorted by the larger label first. | fileline@4
+= c0n18p10 | These are checked by weights.py and safe.cpp.
+Two programs | weights.py checks the lines, safe.cpp computes the sums. | They were written separately, so an error in one would not hide in the other. | method
++ I did not run these programs.
+= 1vutlq92b | The new rows in seven/rows.txt start with a letter, the length, two ma
+The lines of the new file | They start with a letter for the type, the length and two sets $U$ and $q$. Then the codes follow. | $U$ and $q$ are explained in Section 13.3. They are 0 if they are not needed. | fileline@0
+@s U | the code of a set: no later label has its predecessors inside it | @1651
+@s q | the code of a set: some later label has its predecessors inside it | @1651
+= 1x4pfc232 | All weights are nonnegative integers, in the same order as before, wit
+The weights | They are whole numbers that are not negative. | Only then a sum of true inequalities is again true. | certificate2@1
++ A true inequality $a\le b$ stays true if it is multiplied by a number that is not negative.
+= 13usxhk1c | The basic caps are now 1.5 , 2.75 if d_6=7 or 2.80 otherwise, then i+D
+The new bounds at the start | 1.5, then 2.75 or 2.80 for the label 2, and then $i+D$. | 2.75 holds if the sixth code is also 7. | boxes@67:six
+@s D | 1.794 for the type a, 1.688 for the other types | @1653
+= 1wk1o4nx | Use D=1.794 for type a and D=1.688 otherwise.
+Two distances | Type a uses 1.794, all other types the better 1.688. | Both are proved. The smaller number is not always needed. | twocut
+= 1iue1343f | Apply the same decreasing-index updates through j=2 , now allowing R_i
+The same way down | The middle rule is now also used for points with the predecessors 1 and 2. | Then the bound 3.20 is used for the last predecessor. | lower@seven:5
+= en19vmx | These caps follow from Sections 1, 3 and 7.
+Where the bounds come from | Section 1 has the middle rule, Section 3 the distances, and Section 7 the bounds for 1 and 2. | Nothing new has to be proved here. | mapq@3
+= ddi5b7t | Type b uses only these basic scores.
+Type b | It is the simple type with the ordinary bounds. | It is used where they are enough. | lower@seven:9
++ There are 13 such rows with nine labels, 13 with ten and 80 with eleven.
+= soah9j1n | Type a has additional scores exactly when n=9 and no code 2,3 has appe
+Type a | It is for nine labels without a code 2 or 3. It has additional bounds. | Then a delayed label must exist outside. | penalty@a7:9:3
+= 1o3q06lv | Since b>0 there is a first such label y>9 .
+The delayed label y | Since $b>0$, there is a first label with the code 2 or 3, and it is above 9. | All named labels have other codes. | code@0,0,1,1,7,23,31,63,127,3:10
+@s y | the first label with the code 2 or 3 | @1660
+@s x | the label before y | @1661
+= 5nwoo4v | Use x=y-1 and V=\mathbb P(E_9(\{2\}))+\mathbb P(f(9)<f(2)).
+x and V | $x$ is the label before $y$. $V$ is the sum of two chances that can be seen in the insertion. | It is the number $U_9$ of Section 9.1. | event@9:4:6
+@s V | the chance that a label above 9 comes before 2, plus the chance that 9 does | @1661
+@s E_9(\{2\}) | the event: a label above 9 comes before the point 2 | @1661
+= 8ci4wbj | Then B=\mathbb P(f(x)<f(2))\le V .
+B is at most V | If $x$ comes before 2, one of the two events happens. | $x$ is 9 or an outsider. | event@9:5:9
++ So a bound with $B$ is also true with $V$.
+@s B | the chance that x comes before the point 2 | @1662
+= 1xwdlrs1b | Section 8 gives the following additional bounds for j=8,9 .
+New bounds for 8 and 9 | They come from Section 8.2. | There are two versions, for the sixth code 7 and for all other sixth codes. | penalty@a7:8:5
+= hjxp1l3a | h_j\le\begin{cases} 9.27+0.70(j-8)+8.5V,&d_6=7,\\ 0.70j+3.685+11.2 V,&
+The two versions | For the sixth code 7 the bounds of Section 8.2 with $M_0=3.15$ are used. Otherwise $M_0=3.20$ is used, with a larger penalty. | $2.724+0.96=3.684$, rounded up to 3.685. | penalty@an:9:3
+> $j=8,\ V=0:\ 9.27\ \text{or}\ 5.6+3.685=9.285$ | nearly the same constants
+@s M_0 | an upper bound for the last place of 1 and 2 | @1664
+= 2518bs21 | The corresponding random scores use both indicators, with the second o
+Yes or no in the score | The two chances are replaced by two marks. If 9 comes after 2, the second one is always 0. | Then it need not be counted. | event@9:1:7
+= 1o76llmm | V=\mathbb P(E_9(\{2\}))+\mathbb P(f(9)<f(2)).
+The number V | $E_9(\{2\})$ is the event of Section 6 for the set $\{2\}$. | The second part is about the label 9 itself. | gate@1:2
+= xgmcc01h | h_j\le\begin{cases} 9.27+0.70(j-8)+8.5V,&d_6=7,\\ 0.70j+3.685+11.2 V,&
+The two bounds as one formula | The big bracket has one line for each case. | The slope 11.2 is larger than 8.5. So this bound is weaker if $V$ is not small. | penalty@an:8:6
+= dnijpxp | Here is the count at each level.
+Count the words | For each number of labels one counts visited, excluded and remaining words. | The next two sentences explain the columns. | levels@1
++ The second line of the table has 139 visited words: 72 are excluded and 67 are left.
+= 12dac2ys | The first group is given priority.
+Who comes first? | If a word is excluded by the first group, the new scores are not counted for it. | So no word is counted twice. | levels@2
+= 1nmyhi427 | There are 2398 verified rows in rough9, of which 2088 are reached afte
+More rows than needed | The file rough9 has 2398 rows. Only 2088 of them are needed now. | The new tests with eight labels already exclude some words. | levels@3
+> $2398-2088=310$ | rows that are no longer needed
+= 1jc0nwf5m | \begin{array}{c¦rrrr} n&\text{visited}&\text{first group}&\text{new sc
+The table of the levels | $10\to139\to1314\to4295$ words are visited, and 10, 67, 184 and 88 are left. After the table the 88 words are divided. | In each row the last three numbers add up to the number of visited words. | levels@3
+> $2088+2119+88=4295$ | the last row
+= 1p8zkfh2n | The five with d_6=23 and three with d_6=31 are the eight fifth-code-se
+35 words for Section 9 | The 35 words with the sixth code 7 were treated there. Now the eight words for Section 12 are named. | Five have the sixth code 23, three have 31. | nums@left88
+= qoyanh12 | This leaves nine words with d_6=2 and 36 with d_6=3 .
+45 words remain | Nine words have the sixth code 2, and 36 have the sixth code 3. | They are solved in the next two parts. | nums@left88
+> $88-35-8=45=9+36$ | the count
+= 1g4axiz3c | \begin{array}{c¦rrrr} n&\text{visited}&\text{first group}&\text{new sc
+The numbers by columns | Each row belongs to a number of labels $n$. | From row to row the words that are left get one more label. | levels@0
+@s V | - | @1676
+@s B | - | @1676
+@s y | - | @1676
+@s x | - | @1676
+@s M_0 | - | @1676
+@s E_9(\{2\}) | - | @1676
+= dxserot | block 13.2. From ten labels to eleven
+From ten labels to eleven | The last 45 words get a tenth and, if necessary, an eleventh label. | Then nothing is left. | nums@ten45
++ They have the sixth code 2 or 3.
+= 256pmo17 | The last 45 words have 1350 ten-label continuations.
+1350 words with ten labels | Each of the 45 words has 30 possible tenth codes on average. | $1350:45=30$. | nums@ten45
++ How many codes a word allows depends on how many closed sets it has.
+= dh7lo519 | Types a and b exclude 1330 and 13 of these, respectively.
+Two types do nearly everything | Type a excludes 1330 words, type b another 13. | Seven words are left. | nums@ten45
++ That is 1343 of 1350 words.
+= 1f9zs4419 | Of the remaining seven, three use the type s split below.
+Three of the seven | They are solved by a split, the type s. | The split asks for a later set inside $\{1,2,3\}$. | cases@s:0
++ These are the words with the tenth codes 31, 55 and 63.
+= 16cgpo81k | The other four are (0,0,1,1,7,3,31,s,r,t),\qquad s\in\{23,31\},\quad (
+The other four | They differ in the label 8 (23 or 31) and in the order of the last two codes. The next sentence looks at the case that 11 needs only points of 1 to 5. | $2\cdot2=4$ words. | code@0,0,1,1,7,3,31,23,95,127:10
+@s s | the code of the label 8: 23 or 31 | @1681
+@s r | the code of the label 9 | @1681
+@s t | the code of the label 10 | @1681
+= lbcjxgs | Suppose first that D_{11}\subseteq[5] .
+The label 11 as a delayed point | Now $y=11$ and $x=10$. The mean $M$ of the last predecessor of 11 is at most $h_7-1$. | 7 comes after 1 to 5, so it stands behind all possible predecessors of 11. | delay@0,1,3,7,15,31,1:3:7
+@s M | the mean place of the last predecessor of 11 | @1682
+@s m | how many predecessors of 10 need all predecessors of 11 | @1683
+= 1o9ssqr1a | Then D_y\subseteq D_7\subseteq D_{10} , 7\prec10 , and hence m\ge1 .
+The label 7 lies in between | 7 comes after all predecessors of 11 and before 10. So $m$ is at least 1. | This gives the bonus $\frac16$. | code@0,0,1,1,7,3,31,31,95,127:7
+= dfnb8i2s | Using the gap after 11 and h_{12}\le13.688 gives h_{10}\le M+\tfrac45\
+A bound for the label 10 | The gap after 11 and the bound $h_{12}\le13.688$ give a bound for $h_{11}$. Then the gap before 11 gives one for $h_{10}$. | It depends on how early the label 7 comes. | affine@80
+> $13.688-0.44=13.248$ | the gap after 11 is at least 0.44 plus a part
+> $\frac45=\frac1{1+1/4}$ | from the factor $\frac14$ in (16)
+= x344nr1n | Here the affine function has intercept below 9.257 and slope below 0.2
+The numbers of the line | The line is $9.2562+0.2687\,(h_7-1)$. The paper rounds both numbers up. | A larger bound is still true. | affine@75
+> $\frac45\Bigl(\frac{13.248}{1.0938}-\frac13\Bigr)-\frac16=9.2562$ | the constant
+> $1-\frac{0.8}{1.0938}=0.2686$ | the slope
+= 1vk02032r | For each of the four ten-label words, a type d score uses the three ad
+Type d | It uses this bound for the labels 8, 9 and 10. For each step back 0.666 is subtracted. | $9.260-0.269=8.991$. | affine@87
++ For the label 9 the constant is $8.991-0.666=8.325$.
+= 5geqy738 | The four certificates therefore cover all 40 such eleventh-label choic
+40 cases at once | Each of the four words has 10 codes for the label 11 inside $\{1,\ldots,5\}$. The four certificates cover them all. | They do not use which of the ten codes it is. | nextc@0,0,1,1,7,3,31,23,95,127:31
+= 18xe83f15 | (0,0,1,1,7,3,31,s,r,t),\qquad s\in\{23,31\},\quad (r,t)\in\{(95,127),(
+How the four words differ | $s$ is the eighth code, $r$ and $t$ are the ninth and the tenth. | The first seven codes are the same for all. | code@0,0,1,1,7,3,31,31,127,95:9
+= 1dvke1e1s | h_{10}\le M+\tfrac45\left(\frac{13.248-M}{1.0938}-\tfrac13\right) -\tf
+The bound for 10 as a formula | Left with the mean $M$, right with $h_7$. | $M\le h_7-1$ is used in the second step. | affine@70
+> $h_7=8:\ 9.260+0.269\cdot7=11.143$ | an example, instead of 11.688
+= 1ue6161v | h_i\le 8.991+0.269h_7-0.666(10-i),\qquad i=8,9,10 .
+The bounds of type d | They contain $h_7$. So the weight of the place of 7 can become negative. | This is allowed, as Section 6 explained. | affine@83
+@s M | - | @1692
+@s m | - | @1692
+= 1hxogys1n | Of the other 84 continuations, 80 are excluded by type b at length ele
+The other 84 continuations | All codes for the label 11 that are not inside $\{1,\ldots,5\}$. 80 of them are excluded by type b. | I counted the codes: 124 in total, 40 inside and 84 others. | nextc@0,0,1,1,7,3,31,31,127,95:31
+= 16x6j511w | The remaining four have (s,r,t,d_{11})\in\{(23,127,95,511),\ (31,127,9
+The last four | Four words with eleven labels are left. | They get the type p in the next part. | code@0,0,1,1,7,3,31,31,95,127,159:11
++ $84-80=4$.
+= 1ptef4y10 | In each one, D_{11} contains the ideal of mask 23 .
+What they share | The label 11 comes after 1, 2, 3 and 5. This is the set with the code 23. | $511$, $159$ and $191$ all contain $23=1+2+4+16$. | code@0,0,1,1,7,3,31,23,127,95,511:11
+= yvjwuu1c | (s,r,t,d_{11})\in\{(23,127,95,511),\ (31,127,95,511),\ (31,95,127,159)
+The four words with eleven labels | Each bracket has the codes of the labels 8, 9, 10 and 11. | $159=128+31$ means after 1 to 5 and 8. | code@0,0,1,1,7,3,31,31,95,127,191:11
+@s s | - | @1696
+@s r | - | @1696
+@s t | - | @1696
+= 1l4r06j1d | block 13.3. Splitting on later codes at ten and eleven labels
+Ask for later codes | The last words are split by the question: does a later label need only points of a small set? | Both answers help. "Yes" gives better bounds, "no" gives larger gates. | cases@p:0
+= fu7sro1d | Let A_q be the ideal of mask q , where q\in\{3,7,23\} and A_q\subseteq
+A small set A | $A_q$ is the set with the code $q$. $q$ is 3, 7 or 23, and the last named label comes after all of $A_q$. | The sets are $\{1,2\}$, $\{1,2,3\}$ and $\{1,2,3,5\}$. | nested@7:2
+@s A_q | the closed set with the code q | @1698
+= 1nsgjzlr | Assume some y>n has D_y\subseteq A_q .
+If the answer is yes | Some later label $y$ has all its predecessors in $A_q$. Take the smallest one, and let $x$ be the label before it. | $x$ is the last named label or an outsider. | code@0,0,1,1,7,3,31,31,95,127,159,7:12
+@s y | the first later label with its predecessors inside A | @1699
+@s x | the label before y | @1699
+= r951ef10 | We have x\parallel y , as x does not belong to A_q .
+x and y are free | $x$ does not belong to $A_q$, so $y$ does not come after $x$. | The sign $\parallel$ means: neither one must come before the other. | delay@0,0,1,3,7,3:3:6
+= 1ucolty1h | Write M=M(A_q),\quad \beta=\mathbb P(E_n(A_q)),\qquad B=\mathbb P(f(x)
+Names for this part | $M$ is the mean of the last place of $A_q$. $\beta$ is the chance that an outsider comes before it. $B$ is the chance that $x$ comes before the last predecessor of $y$. | $\beta$ can be seen in the insertion sum. | nested@23:3
+@s M | the mean place of the last point of the small set | @1701
+@s \beta | the chance that an outsider comes before the last point of the small set | @1701
+@s B | the chance that x comes before the last predecessor of y | @1701
+= 1vp5bdk1b | Then B\le\beta , since x is exterior or x=n with A_q\subseteq D_x .
+B is at most β | If $x$ is an outsider, "x too early" is part of the event. If $x=n$, it comes after all of $A_q$, and $B=0$. | So $\beta$ is a safe replacement. | nested@7:5
+= euzca3m | We have M(D_y)\le M\le h_n-1\le h_x-1 .
+Where M lies | The last place of $A_q$ is before the label $n$. | $n$ comes after all points of $A_q$. So $M\le h_n-1$. | means@0,0,1,1,7:0
+= 4z78zrp | Let A=1.0938 and c=(1-3\beta)/(4-3\beta) .
+A and c | $A=1.0938$ is again 1 plus the factor of the gap rule. $c$ is the factor of (18) for $\beta$. | A larger $\beta$ gives a smaller $c$. | gapB@15:10:0
+@s A | 1.0938, which is 1 plus the factor in the gap rule | @1704
+@s c | the factor (1 − 3β)/(4 − 3β) | @1704
+= 1xmlpwg2f | If \beta\le0.15 , use (18), omitting its nonnegative term involving B 
+(18) without one term | For $\beta$ up to 0.15 one uses (18). The part with $B$ inside the bracket is left out. | It is positive, so without it the bound is weaker but still true. | gapB@15:4:0
+= 1qqeh3l1m | With displacement 1.688 these give y-2.688\le h_x\le V(y)=M+ \frac{(y+
+Squeeze x once more | The lower bound is $y-2.688$, the upper bound $V(y)$. | Here the distance 1.688 is used: $y-1-1.688$. | squeeze@5:320:14
+@s V(y) | an upper bound for the mean place of x | @1706
+> $1+1.688-0.44=2.248$ | the number in $V(y)$
+= fbb05er | Consequently y-M\le15.136+35\beta .
+A limit for y | $y-M$ is at most $15.136+35\beta$. | Behind this value the two bounds contradict each other. | arch@d:0
++ Without outsiders in front, $\beta=0$, this is 15.136.
+= 1b0yg991q | Indeed, rearrangement bounds y-M-2.688 by \frac{(4-3\beta)(4.936-A/3)}
+Solve for y | Put both bounds together and collect $y-M$ on one side. | The denominator is positive in the region. | arch@d:40
+> $\beta=0:\ \frac{4\cdot(4.936-0.3646)}{5\cdot1.0938-4}=\frac{18.2856}{1.469}=12.448$ | the value for $\beta=0$
+> $12.448+2.688=15.136$ | the limit for $y-M$
+= 1cuxdnz1i | Subtract its numerator from its denominator times 12.448+35\beta .
+Compare without fractions | Instead of the fraction one looks at denominator times limit minus numerator. | If this is positive, the limit is larger than the fraction. | arch@d:70
+= 1vnd2i41s | The resulting concave quadratic has endpoint values 0.000512 and 0.311
+The values at the ends | At $\beta=0$ it is 0.000512, at $\beta=0.15$ it is 0.31172684. The curve bends down. | So it is positive everywhere in between. | arch@d:100
++ I got exactly the same two numbers.
+= 1hmr60f4s | The function V(y)-0.70y is increasing, so evaluating at the exact inte
+The bound for each label up to n | At the limit one goes back from $x$ to $i$ with 0.70 per label. | The result has a constant, a part of $M$ and a penalty. | penalty@q23:9:3
+> $0.30\cdot15.136-1.916=2.6248$ | the constant
+> $0.30\cdot35=10.5$ | the penalty factor
+= 5qfbui19 | For masks 3,7,23 use M\le3.20 , M\le h_5-1 and M=h_5 , respectively.
+Three bounds for M | For the code 3 it is 3.20. For the code 7 the set comes before 5, so $M\le h_5-1$. For the code 23 the last point is 5 itself. | 5 comes after 1, 2 and 3. | code@0,0,1,1,7:5
+= u3x2yh21 | For \beta\ge0.15 , each of the score bounds below follows directly fro
+For large β | Then the bounds below are larger than $i+1.688$, which always holds. | So they are true in every case. | penalty@q7:11:16
+> $i=11:\ 7.7+2.325+1.2+17\cdot0.15=13.775>12.688$ | an example for the code 7, with $h_5\ge4$
+= hjle9r1c | M=M(A_q),\quad \beta=\mathbb P(E_n(A_q)),\qquad B=\mathbb P(f(x)<\max_
+The three definitions | $E_n(A_q)$ is the event from Section 6. | $M$ is a mean place, $\beta$ and $B$ are chances. | nested@3:4
++ In the picture the set has the code 3.
+= 42cnfxt | y-2.688\le h_x\le V(y)=M+ \frac{(y+2.248-M)/A-1/3}{1+c}.
+The lower and the upper bound for x | It has the same form as (19), with $\beta$ in place of $B$. | $M$ stands on both sides of the fraction. | squeeze@9:320:20
+= 11a61u1t | \frac{(4-3\beta)(4.936-A/3)}{A(5-6\beta)-(4-3\beta)} .
+The limit as a fraction | It is a quotient of two linear expressions in $\beta$. | This is why the test leads to a polynomial of degree 2. | arch@d:20
+= 1k987ke1q | h_i\le 0.70i+0.30M+0.30(15.136+35\beta)-1.916 =0.70i+0.30M+2.6248+10.5
+The general bound | It holds for all labels from 8 to $n$. | The next formulas put in the values for $M$. | penalty@q3:9:4
++ The penalty factor is $0.30\cdot35=10.5$.
+@s A | - | @1719
+@s c | - | @1719
+@s V(y) | - | @1719
+@s B | - | @1719
+@s \beta | - | @1719
+@s M | - | @1719
+@s x | - | @1719
+= 1i1ha9fs | Type p. Set n=11 and e_q=\mathbb P(E_{11}(A_q)) .
+Type p | It is for the words with eleven labels. $e_q$ is the chance of the event for the set $A_q$. | "p" is just the letter in the file. | cases@p:1
+@s e_q | the chance that an outsider comes before the last point of A with the code q | @1719
+= 1sm397m20 | We split on the assertions L(q):\quad \text{some } y>11 \text{ satisfi
+Three questions | $L(q)$ says: some label above 11 has all its predecessors in $A_q$. This is asked for $q=3$, 7 and 23. | Each question can be true or false. | cases@p159:1
+@s L(q) | the statement: some label above 11 has its predecessors inside the set with the code q | @1720
+= 1vcha291p | These assertions are nested since the masks correspond to nested ideal
+One inside the other | If $L(3)$ is true, then $L(7)$ and $L(23)$ are true as well. | $\{1,2\}\subset\{1,2,3\}\subset\{1,2,3,5\}$. | nested@23:6
++ A set inside the smallest circle also lies inside the larger ones.
+= 15px3rl1i | Type p with parameters U,q assumes \neg L(U) when U\ne0 and L(q) when 
+What the parameters say | $U$ is a set for which the answer is no, and $q$ is a set for which the answer is yes. | 0 means: nothing is assumed. | cases@p159:2
+= 13140yr39 | The former assumption allows all nonempty ideals except code 1 and ide
+What "no" gives | The first outsider cannot need only points of $A_U$. So its set is larger. | More points must stand in front of it. | gates@0,0,1,1,7,3,31,31,95:1237
+= dgamz31f | Only inclusion-minimal eligible ideals need be used as gates.
+Only the smallest sets | Among the allowed sets, only the smallest ones are used as gates. | Each larger set contains one of them. | gates@0,0,1,1,7,3,31,31,95:123
++ In the picture the codes 1, 2 and 3 are forbidden.
+= 1kaqdr027 | The latter assumption supplies the following extra caps, for 8\le i\le
+What "yes" gives | Better bounds for the labels 8 to 11, with the penalty $e_q$. | The table lists them. | penalty@q7:9:2
++ The penalty is small if the points of $A_q$ come early.
+= xmzvoq3j | \begin{array}{c¦l} q&\text{upper bound on }h_i\\\hline 3&0.70i+3.685+1
+The table for q | Row by row: the set with the code 3, 7 or 23. After it, two pairs $(U,q)$ are named for all four words. | The constants come from the general bound with the value for $M$. | penalty@q3:10:3
+> $0.30\cdot3.20+2.6248=3.5848\le3.685$ | the first row is a little weaker than possible
+> $2.6248-0.30=2.3248\to2.325$ | the second row
+= 1croi6eq | For d_{11}=159 use (0,3),(3,7) in addition.
+The word with 159 | It needs four cases. | The questions are asked for 3, 7 and 23. | cases@p159:0
++ $4+3+3+3=13$ rows of type p.
+= 1uqcpav16 | For each of the other three words use (0,7) in addition.
+The other three words | They need three cases each. | The question for the code 3 is not needed. | cases@p:0
+> $4+3\cdot3=13$ | the number of rows of type p
+= ww8rbg14 | These alternatives exhaust the possibilities.
+Together they are complete | For each word one goes from the smallest set to the largest one. At some point the answer changes from no to yes, or it stays no. | Each possibility is one of the cases. | cases@p159:3
+= sqkkw82w | In particular absence of a small predecessor set is needed only when i
+Small sets are not excluded for free | One may exclude a small predecessor set only in the case in which the answer was "no". | This is a warning for everybody who checks the proof. | gates@0,0,1,1,7,3,31,31,95:1
+= j4d7og16 | L(q):\quad \text{some } y>11 \text{ satisfies } D_y\subseteq A_q
+The statement L(q) | It is about labels that are not named yet. | So it can only be answered by "yes or no", not by looking. | cases@p:2
+= 313sgp2n | \begin{array}{c¦l} q&\text{upper bound on }h_i\\\hline 3&0.70i+3.685+1
+The bounds for q = 3, 7, 23 | The penalty factors are 12, 17 and 15. | They are chosen so large that the bound also holds for $\beta\ge0.15$. | penalty@q23:11:2
+@s U | - | @1734
+@s L(q) | - | @1734
+@s e_q | - | @1734
+@s y | - | @1734
+= 1b5wole1o | The remaining three ten-label words are (0,0,1,1,7,3,31,31,95,r),\qqua
+Three words with ten labels | They agree in nine codes. The tenth is 31, 55 or 63. | These are the three words from the last part. | code@0,0,1,1,7,3,31,31,95,55:10
+@s r | the tenth code: 31, 55 or 63 | @1734
+= x9gkxpk | Each has A_7\subseteq D_{10} .
+The label 10 comes after 1, 2, 3 | $A_7=\{1,2,3\}$ is part of all three codes. | So the bound of this part can be used with $n=10$. | code@0,0,1,1,7,3,31,31,95,63:10
++ $31=7+24$, $55=7+48$ and $63=7+56$.
+@s A_7 | the set {1, 2, 3} | @1735
+= qev9u833 | If some y>10 has D_y\subseteq A_7 , use the additional bounds at ten l
+If some later set is inside | Then the labels 8, 9 and 10 have better bounds, with the penalty factor 11. | It is the row $q=7$ with a smaller factor, because $n=10$. | penalty@s:10:3
+= 11oshvbr | The parameters in the file are (0,7) .
+The parameters | In the file this case has the pair $(0,7)$. | 0: nothing excluded, 7: some set lies inside $\{1,2,3\}$. | cases@s:0
++ The first number is $U$, the second one is $q$.
+= unlj8p1z | In the complementary case, every later predecessor ideal contains a po
+If not | Then each later label needs a point outside $\{1,2,3\}$. | So the sets with the codes 2, 3, 5 and 7 are not possible. | gates@0,0,1,1,7,3,31,31,95:12357
+= f8wcy91k | Use (7,0) , with the ordinary scores and the resulting restricted gate
+Fewer gates | The pair is $(7,0)$, with the ordinary bounds. | The gates that remain contain more points. | cases@s:1
++ In the case "no" the sets inside $\{1,2,3\}$ are not possible any more.
+= v0f9f1t | For r=31 this suffices at ten labels.
+r = 31 is finished | For this word the test with ten labels is enough. | One row for each of the two cases. | cases@s:1
++ So the type s has $3+1=4$ rows with ten labels, and this agrees with the table in Section 13.5.
+= e4lbc02f | For r=55,63 adjoin every eligible eleventh code and apply the same res
+The other two get one more label | For 55 and 63 all allowed codes for the label 11 are tried. | The same condition holds for the later labels. | nextc@0,0,1,1,7,3,31,31,95,55:7
+= 1eazeomt | There are 57 such extensions in all.
+57 continuations | There are 29 for 55 and 28 for 63. | I counted the closed sets that are not inside $\{1,2,3\}$ and got the same sum. | nextc@0,0,1,1,7,3,31,31,95,63:7
+> $29+28=57$ | the number in the paper
+= 13l268ek | These are the last cases.
+The end of the tree | No other case is left. | All branches of the search end with a contradiction. | treefilm
++ The largest words in the tree have eleven labels.
+= 4g4oyfr | (0,0,1,1,7,3,31,31,95,r),\qquad r\in\{31,55,63\}.
+The three words as a formula | $31$, $55=32+16+7$ and $63$. | 55 means after 1, 2, 3, 5 and 6. | nextc@0,0,1,1,7,3,31,31,95,31:7
++ The yellow codes lie inside $\{1,2,3\}$.
+= zrcika17 | h_i\le 0.70i+2.325+0.30h_5+11\mathbb P(E_{10}(A_7)),\quad 8\le i\le10 
+The bound for ten labels | For $h_5=6.688$ and no penalty the label 10 has the bound 11.331. | The usual bound is 11.688. | penalty@s:9:1
+> $7+2.325+0.30\cdot6.688=11.331$ | the calculation
+@s A_q | - | @1746
+@s A_7 | - | @1746
+@s q | - | @1746
+@s r | - | @1746
+= 2xtjhpz | block 13.4. A worked insertion certificate
+One certificate in full | Here one row of the file is worked out completely. Everybody can repeat it. | So one sees how the abstract rules look with real numbers. | certificate2@0
+= 1vb3xjho | Consider the first type d row.
+The first row of type d | It belongs to the word 0, 0, 1, 1, 7, 3, 31, 23, 95, 127. | It is one of the four words of Section 13.2. | code@0,0,1,1,7,3,31,23,95,127:9
+= 109had51w | We have (d_1,\dots,d_{10})=(0,0,1,1,7,3,31,23,95,127) and are testing 
+The assumption | The eleventh label needs only points of 1 to 5. | Then the bound for the label 10 with $h_7$ holds. | nextc@0,0,1,1,7,3,31,23,95,127:31
+= 1bs070f7s | With I_j=\mathbf 1_{\{f(j)<f(j-1)\}} its score, before the integer sca
+The score | It has three parts: all places with the weight 162, six pairs of neighbours with the weights $v_j$, and the new bound with the weight 12750. | $I_j$ is 1 if $j$ comes before $j-1$, and 0 otherwise. | onelist@1
+@s I_j | 1 if the label j comes before j − 1, otherwise 0 | @1750
+@s v_j | the weight of the pair j − 1 and j | @1750
+@s C | the upper bounds for the mean places | @1750
+= 14zgn3i1t | In particular, the negative coefficient on f(7) after expansion is int
+A negative weight is correct | The place of 7 gets $162-12750\cdot0.269$. This is negative. | The new bound contains $h_7$ with a minus sign. It is no mistake. | affine@78
+> $162-3429.75=-3267.75$ | the total weight of $f(7)$
+= 1skzyjuv | The expectation must be nonpositive.
+The mean of the score | In a counterexample it is at most 0. | Each part is a true inequality with a positive weight. | onelist@3
++ So a positive sum in every group would be a contradiction.
+= 1p40ix2o | (d_1,\dots,d_{10})=(0,0,1,1,7,3,31,23,95,127)
+The word again | Each number is the code of a label. | $95=64+31$: after 1 to 5 and 7. | code@0,0,1,1,7,3,31,23,95,127:8
++ 23 means after 1, 2, 3 and 5, but not after 4.
+= 4w2wki1f | 162\sum_{i=1}^{10}(f(i)-C_i) +\sum_{j=5}^{10}v_j(I_j-1/3) +12750\big(f
+The score as a formula | The first sum compares places with their bounds. The second one compares wrong orders with $\frac13$. The third one is the bound of type d. | All parts have a mean of at most 0. | onelist@5
+= 1oyuudq34 | \begin{aligned} 1000C&=(1500,2800,4094,5094,6688,7444,8688,9688,10688,
+The bounds and the weights | $C$ comes from the way down through the labels. The six weights were found by a computer search. | I computed the ten bounds with the rules of this section and got the same numbers. | lower@seven:9
+> $C_4=5.094,\quad C_6=7.444$ | two of the bounds that became smaller
+= 16zxqxq2o | As a small example of the conditional calculation fix deadline one for
+A small family of deadlines | 2 must be in the first slot. All others have the deadline $1+z$. | So one can compute the sum for $z=0,1,2,\ldots$ by hand or by computer. | due@1,3,3,3
+@s z | how many outsiders may come before the other points are due | @1757
+@s F(z) | the sum of the scores over all insertions, for this z | @1758
+= 1u4j4rd1l | Let F(z) denote the sum of the scores scaled by 3000 over all insertio
+Whole numbers | $F(z)$ adds the scores of all allowed insertions, multiplied by 3000. | The factor removes all decimals and thirds. | certificate2@2
++ $F(0)=4886964160$ is the sum for the smallest case.
+= 17wtw681i | Direct enumeration at z=0 gives 520 insertions and F(0)=4\,886\,964\,1
+The case z = 0 | No outsider may stand between the named points. There are 520 lists, and the sum is positive. | My own program finds the same two numbers. | certificate2@0
+> $\frac{4886964160}{3000\cdot520}=3132.7$ | the mean score of one list
+= ezmgmt18 | For z=1 there are 4574 insertions and F(1)=201\,314\,062\,892 .
+The case z = 1 | One outsider may come in between. Now there are 4574 lists. | My own program finds the same two numbers again. | certificate2@1
+= 1fkhinb28 | The polynomial has degree at most ten, so eleven evaluations recover i
+Eleven values are enough | A polynomial of degree at most 10 is fixed by eleven values. | Differences of neighbouring values, taken again and again, give its coefficients. | certificate2@5
+= 6q6n0l70 | The coefficients of \binom zk in order k=0,\ldots,10 are \begin{aligne
+All coefficients are positive | These are the numbers in front of $\binom z0,\binom z1,\ldots,\binom z{10}$. Since all are positive, $F(z)$ is positive for every $z\ge0$. | A binomial number is never negative. | certificate2@10
+> $F(1)-F(0)=201314062892-4886964160$ | the second coefficient is the first difference
+> $=196427098732$ | as in the paper
+= 101x7972i | The verifier checks all other families, including unequal later deadli
+The rest is done by the program | There are many other orders of deadlines, also with different deadlines and with the other gates. | This example covers only one family. | due@1,2,3,5
+= p3mlps4f | \begin{aligned} &4886964160,\ 196427098732,\ 1352159672152,\ 444220160
+The eleven coefficients | I computed $F(0),\ldots,F(10)$ and took differences. All eleven numbers agree with the paper. | So this one family is checked completely, by a second program. | certificate2@7
+@s I_j | - | @1766
+@s v_j | - | @1766
+@s C | - | @1766
+@s z | - | @1766
+@s F(z) | - | @1766
+= r01rko2j | The optional check in seven/spot.py counts insertions by an independen
+A second way to count | The program spot.py counts the insertions step by step instead of using the formula. | Two different ways with the same result make an error unlikely. | recur@1:0
+= 17m0sma2a | A state consists of the set of named points already placed and the num
+What a state is | One remembers which named points are placed and how many outsiders have been passed. | The order in which they were placed does not matter for the rest. | recur@2:0
+= kvlkl93y | One may append an available named point, charging its actual rank and 
+The possible steps | Place an available named point and add its costs. Or pass the next outsider, if no deadline forbids it. | Each list is a path of such steps. | recur@3:0
+= rpiei321 | On the first such pass charge the event indicator if any member of the
+When the event is counted | When the first outsider is passed, one looks if a point of the marked set is still missing. | Then the event has happened. | gate@2:1,3
+= 16v7ro721 | Keeping both the number of paths and their score sum at each state giv
+Two numbers for each state | One keeps the number of paths and the sum of their scores. | From these one gets the numbers for the state before. | recur@5:0
+= 8z3nig19 | This check illustrates and tests the implementation.
+What this check is for | It shows for some examples that the program computes the right thing. | An example is not a proof for all cases. | recur@0:0
+= 1uxlxhd11 | The proof uses positivity for all deadlines.
+The proof needs all deadlines | The polynomials are positive for all block lengths, not only for the ones that were tested. | This is why one works with coefficients. | signs@1,2,3
+= 11xfte0x | block 13.5. Verification and conclusion
+The end of the main proof | This part tells what the programs check, and then draws the conclusion. | The large tables count the work. | nums@rows
++ The picture shows the number of certificates in the eight folders.
+= 1ok54v62i | For this last tree seven/check.py visits all continuations and validat
+The last tree is checked | The program seven/check.py visits all continuations and compares them with the lists for the Sections 9 and 12. | So no word gets lost between two sections. | levels@3
+= 1dg8b3730 | It expands each row into signed coefficients on the ranks, the inversi
+Take each row apart | Each row becomes a list of numbers: for the places, the wrong orders, the event and the constant. | These are the numbers that the sums need. | fileline@3
+= r06e0f22 | The C++ checker seven/pivot.cpp recomputes the conditional polynomials
+The sums are computed again | The program pivot.cpp computes the polynomials from these numbers. | It uses the formulas of Sections 2 and 6. | certificate2@4
++ It is a different program from the one that found the weights.
+= uzf7ko1h | It includes all deadline orders starting with an eligible gate.
+All orders with a gate | For each allowed gate all orders of deadlines that begin with it are tested. | This is a finite list. | due@1,1,1,5
++ Points with the same deadline are not sorted again.
+= ne4xsa28 | Each row must have strictly positive conditional sum on the whole nonn
+What every row must show | The sum must be positive for all block lengths, that is for all whole numbers from 0 on. | "Orthant" is the region in which all numbers are at least 0. | signs@3,1,2
+= 16eajxo1o | The same argument applies to each earlier use of conditional insertion
+The same for the other sections | Each earlier search with insertions works in this way. | Only the lists and the extra bounds are different. | mapq@0
++ The sections for the fifth codes 2, 3 and 5 used other lists.
+= 1g7n9t7u | In total seven/rows.txt has 3641 rows.
+The number of rows | The file for the last tree has 3641 rows. | The next table divides them by type and length. | nums@sevrows
++ $21+2119+1351+150$ is the split by the number of labels.
+= tp0k2m24 | For clarity, the finite computation distinguishes counting a prefix fr
+Words and scores | One word may need two scores, one for each case. So the number of rows is not the number of words. | Counting both separately avoids confusion. | cases@s:0
+= 1isqvi720 | A prefix with two complementary cases may use two different scores at 
+Two rows for one word | The two cases exclude each other, and one of them is true. | Both rows have the same length. | cases@s:1
++ That is why the table counts rows and not words.
+= 16vh0tp55 | The counts of rows are \begin{array}{c¦rrrrr¦r} n & \texttt{a} & \text
+The table of rows | The columns are the types a, b, d, p and s. | The sum over all rows is 3641. | nums@sevrows
+> $21+2119+1351+150=3641$ | the last column
+= wpes9h1k | It is independent of the linear programming search that found them.
+How the weights were found | A search with linear programming found the weights. The check does not depend on it. | It is hard to find good weights, but easy to test them. | certificate2@6
+= uh9ys93i | \begin{array}{c¦rrrrr¦r} n & \texttt{a} & \texttt{b} & \texttt{d} & \t
+Read the table by rows | With nine labels nearly all rows have the type a. With eleven labels most have the type b. | $80+13+57=150$. | nums@sevrows
++ The type s has 57 rows with eleven labels, one for each continuation.
+= 1n1v5vr1e | From the root of the GitHub repository, run python3 replay.py.
+How to repeat everything | The authors give a command that starts all checks: python3 replay.py. | I have not run it. So the page can only say what the paper reports. | method
+= 1moerfw1f | The script restores the working files and runs bash verify.sh.
+What replay.py does | It unpacks the files and starts a script with all checks. | One command makes it easier for others to test the work. | method
+= ljmwyu28 | This checks the rank estimates, the stopped-prefix calculation and the
+Three kinds of checks | The bounds for places, the searches for short beginnings, and the insertion certificates. | All three are needed for the theorem. | mapq@3
+= 1ivfxpz2k | For example, an uncovered child of even one of the four ten-label word
+A missing case would be noticed | If one continuation had no certificate, the program would stop with an error. | So a gap in the list cannot stay hidden. | nextc@0,0,1,1,7,3,31,23,127,95:31
+= jte0i52d | The replay also checks the consistency of the lists transferred betwee
+The lists must fit together | A list that one section leaves over must be the list that another section starts with. | The programs compare them. | nums@left88
+= itam071c | All successful terminal tests use integers or rationals.
+Exact numbers only | All decisive tests use whole numbers or fractions. | Rounded decimals could hide a tiny error. | round@4
++ In Python a fraction like $\frac{1}{3}$ can be stored exactly as two whole numbers.
+= nzd3ev1g | The table counts the insertion certificates in the main proof.
+A table of the whole work | It counts the certificates of the main proof by folder. | Each folder belongs to a section. | nums@rows
++ Example: the folder five has the 1319 rows of Section 11.
+= 139glxc23 | Rows include certificates checked in the first group even when a short
+Some rows are not needed | The table also counts rows for words that were already excluded earlier. | They do no harm. | levels@2
++ In Section 13.1 there were 310 such rows in one file.
+= a51w9n1u | Orders count the admissible deadline permutations summed over certific
+What "orders" means | For each certificate one counts the possible orders of the deadlines, and adds these numbers. | In each order the sum must be positive. | nums@orders
+= c4iqpry | Leaves count terminal polynomial tests.
+What "leaves" means | These are the final tests of polynomials after all splits. | A leaf is an end of the tree of cases. | nums@leaves
+= 1mg52sg2g | The totals exclude the calculations in Appendices A and B, including t
+What is not counted | The calculations of the appendices are extra. | Appendix B has 831 more rows with insertions. | nums@rows
++ So the total work is larger than the table shows.
+= 1af12ppas | \begin{array}{l¦r¦r¦r} \text{directory}&\text{rows}&\text{orders}&\tex
+The big table | 18,453 certificates, 6,367,455 orders and 19,052,542 final tests. After it the size of the computer numbers is discussed. | I added the three columns, and the sums are right. | nums@leaves
+= 1ula4uq3b | For example, in seven/pivot.cpp let H be n times the sum of the absolu
+A test before the calculation | $H$ is a bound for the size of one score. Twice $H$ times the number of orders must fit into 64 binary digits. | Then no sum can become too large. | bits@0
+@s H | a bound for the size of a single score | @1801
+= omufg626 | The initial check requires 2H times the number of named orders to fit 
+Do the sums fit into 64 digits? | A number with 64 binary digits and a sign goes up to about $9.2\cdot10^{18}$. | If the test fails, the program stops. | bits@0
+= 1ne6ho215 | Each partial sum uses any named order at most once.
+Each order counts once | In a partial sum each order of the named points appears at most once. | So the number of orders is a correct factor. | bits@1
+= z2fe7i1t | The double suffix sums and their differences are bounded by the same e
+The suffix sums fit, too | Also the lists $T$ and their differences are bounded by the same number. | They are sums of the same weights. | tails@0
+= ypcz263j | Prior to subdivision there are at most 208012 occupancy vectors for n\
+How many fillings are there? | For up to twelve labels there are at most 208,012 ways to fill the slots. | After the slot $i$ at least $i$ points must be placed. | fillings@12:2
++ These are the Catalan numbers: 1, 2, 5, 14, 42, … I counted them for $n=12$ and got the same number.
+= 8prx341f | Each contributes at most 13 terms of absolute value below 2^{63} .
+The size of one contribution | Each filling gives at most 13 terms, and each is below $2^{63}$. | $208012\cdot13<2^{22}$. | bits@2
++ The factor 13 is one more than the largest number of labels.
+> $208012\cdot13=2704156,\quad2^{22}=4194304$ | the comparison
+= 5b8tec30 | Conversion to the binomial basis multiplies the sum of absolute values
+Change the form | To write a polynomial with binomials, one multiplies by numbers whose sum is at most $2^{12}$. | $63+22+12=97$, so 128 digits are enough. | bits@3
+= p4kjcpv | Each translation tests for overflow.
+Shifts are tested | When $z$ is replaced by $1+z'$, the program checks if the numbers still fit. | A shift adds coefficients. So they can grow. | split2@3
+= 1puw5661u | The neighbor payments bound the magnitudes used in products by 2^{109}
+Limits for payments | In a payment by neighbours the factors are below $2^{109}$ and $2^{14}$. | $109+14=123<127$. | pay@2:8:9
++ So a product still has fewer than 127 binary digits.
+= 35rqdo15 | A verifier failure cannot be used as an exclusion.
+A failed test proves nothing | If a program cannot verify a row, the word is not excluded. | Only a successful test counts. | signs@-1,2,1
++ A program that stops too early can make the proof incomplete, but not wrong.
+= 1kt21im8z | \begin{array}{l¦r¦r¦r} \text{directory}&\text{rows}&\text{orders}&\tex
+The numbers of the big table | The folder opening is the largest one. It belongs to the long search of Section 2. | More than half of the final tests are there. | nums@orders
+> $\frac{10235439}{19052542}=0.537$ | the share of the folder opening
+@s H | - | @1813
+= bohpgl14 | Suppose now that a finite nonchain has \delta(P)<1/3 .
+Suppose there is a counterexample | $\delta(P)<\frac13$ means: no question has a share of at least one third on both sides. | A chain has no free question. So it is left out. | rival@0,0,1
+= tkyrni2a | The reduction in Section 1 and the opening lemma require the first fiv
+It must begin in one of four ways | The first sections show that a smallest counterexample has the codes 0, 0, 1, 1 and then 2, 3, 5 or 7. | Section 5 also shows that a code 2 or 3 exists if the fifth code is 7. | mapq@3
+= 1a5gc4c2g | For fifth codes 2,3,5 the calculation of Sections 10–12 covers both al
+The codes 2, 3 and 5 | Sections 10, 11 and 12 exclude them, with two children and with more. | So three of four branches are closed. | mapq@1
+= 1p7mbnd19 | For fifth code 7 , Section 4 forces exactly two children.
+The code 7: exactly two children | Section 4 shows this. | So a third child need not be considered here. | mapq@3
++ A child of 1 is a point that needs only the point 1.
+= ocrfd2e | The tree just verified, including its transfers to Sections 9 and 12, 
+The tree of Section 13 | Together with Sections 9 and 12 it excludes the last branch. | So no counterexample is left. | treefilm
++ This needs all 88 words that were left after nine labels.
+= 5vaiu9i | This proves Theorem 1.
+The end of the proof of Theorem 1 | If all steps and all calculations are right, the 1/3–2/3 conjecture is true for every finite order. | The paper is a proposed proof. It has not been checked by referees yet. | lists@0,0,1:1:2
++ I checked many single steps and numbers. I did not check the whole proof and did not run the authors’ programs.
+@s j | a label | @1473
+@s j | the label 8 or 9 | @1501
+@s j | a label | @1520
+@s j | a label from 8 to n | @1552
+@s j | the only predecessor of x above 4, or the first label that does not come after 2 | @1577
+@s j | the label 8, 9 or 10 | @1591
+@s j | a label | @1602
+@s j | the label 8 or 9 | @1663
+@s j | a label from 5 to 10 | @1750
+@s j | - | @1766
+@s d | the quadratic function from Section 2 | @1373
+@s d | how many labels have the code 1 | @1377
+@s d | - | @1776
+@s b | - | @1776
+@s b | how many labels have the code 2 or 3 | @1813

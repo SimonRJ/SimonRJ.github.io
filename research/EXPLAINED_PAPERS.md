@@ -20,7 +20,7 @@ Text is in this repository, can start at once:
 - [x] other-07
 - [x] other-17
 - [x] other-13
-- [ ] other-05 (about 2,600 sentences: publish it in parts; parts 1 to 3 of 6, up to the end of Section 9, are live)
+- [ ] other-05 (about 2,600 sentences: publish it in parts; parts 1 to 4 of 6, up to the end of Section 13, are live)
 - [ ] stanley-22, other-01, other-02 (these three have their own page scripts; read those first)
 
 The page fetches the text from arXiv, so the workspace must be able to reach `arxiv.org`:
