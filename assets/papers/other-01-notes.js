@@ -149,7 +149,7 @@ s6:{d:R`The section keeps two things apart: what is proved, and what a computer 
 's6-3':{v:'paths@4,3:14',w:[[R`$\binom{4+3}{3}=35$`,'corner shapes in a 4 × 3 grid'],[R`$1+2+\cdots+59=1770$`,'pairs n ≤ m between 2 and 60']]},
 's6-4':{v:'sure@2',e:R` A program can still show that a claim is false: one bad grid would be enough.`},
 ack:{v:'plan@use:0'},
-'ack-p':{v:'years@2'},
+'ack-p':{v:'years@2',h:'Who and what helped'},
 ack1:{v:'years@2',d:R`Posing a problem well is a contribution of its own. Because the open part was one clear statement, someone else could work on it.`},
 ack2:{v:'sure@4',d:R`Whether a proof is right does not depend on who or what found it. It depends on the steps. Each step stands in the paper, so each one can be checked.`},
 refs:{v:'years@0'},
