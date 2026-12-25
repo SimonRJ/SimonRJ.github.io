@@ -59,7 +59,8 @@ An old subject | Leonhard Euler counted permutations by their number of descents
 = 1f041712n | A cyclic extension of this classical concept was introduced in the stu
 Two places where the cyclic version appeared | Klyachko met it in work on Lie algebras, and Cellini in work on the descent algebra. Both are parts of algebra that seem far away from counting. | The numbers in brackets are the references at the end of the paper. | dial@5:2,4
 = ydlnwy2g | Surprising connections of the cyclic descent notion to a variety of ma
-It turned up elsewhere too | After that, the same cyclic marks were found in other areas, such as geometry and symmetric functions. A later sentence lists them. | It tells you why people wanted a general definition. | -
+It turned up elsewhere too | After that, the same cyclic marks were found in other areas, such as geometry and symmetric functions. A later sentence lists them. | It tells you why people wanted a general definition. | dial@6:1,2,4
++ Three of these places appear later in the paper itself: the topology of circles of permutations, promotion of tableaux, and counting with symmetric functions.
 = 1q1v57f3p | The descent set of a permutation \pi = [\pi_1, \ldots, \pi_n] in the s
 Definition: descent set | Go through the list and compare each number with its right-hand neighbour. Write down the place $i$ whenever $\pi_i$ is the larger one. There are only $n-1$ neighbours to compare, so the marks lie in $\{1,\dots,n-1\}$. | The set tells you the ups and downs of the list, and nothing about the sizes. | marks@2413
 > $\operatorname{Des}([2,4,1,3])=\{2\}$ | only the step from 4 to 1 goes down, and it stands at place 2
@@ -78,7 +79,8 @@ Rhoades found a rule for rectangles | For shapes with equal rows Rhoades defined
 = 1qaestm3n | The properties common to Cellini’s definition (for permutations) and R
 Two rules with the same features | Cellini’s rule for permutations and Rhoades’ rule for tableaux look different. But both can be turned round a circle, and both give back the ordinary descents when $n$ is ignored. | What they share can be made into a definition. | six@1
 = 1q93hqv12 | This led to an abstract definition, as follows.
-From examples to axioms | Instead of one formula, the next definition lists the properties that any good rule must have. | This is a usual step in mathematics: keep the features, drop the special formula. | -
+From examples to axioms | Instead of one formula, the next definition lists the properties that any good rule must have. | This is a usual step in mathematics: keep the features, drop the special formula. | six@0
++ Cellini’s formula works for some families and fails for others, as the 4-cycles show. With axioms one can ask a cleaner question: does this family have any good rule at all?
 = 1smh7wk2w | Let \mathcal T be a finite set, equipped with a set valued map (called
 The setting | Take any finite collection of objects. For each object somebody has told us a set of places from $1$ to $n-1$, its descent set. The objects may be permutations, tableaux or something else. | The definition works for all of them at once. | marks@2413
 = yrvnnl2v | Let {\rm shift}: 2^{[n]} \longrightarrow 2^{[n]} be the mapping on sub
@@ -98,11 +100,14 @@ The setting of Theorem 1.2 | $\lambda/\mu$ is the skew shape: take the boxes of 
 Theorem 1.2: the answer for tableaux | Take all standard tableaux of one skew shape. A cyclic extension exists in every case but one: when the shape is a ribbon in one piece. A ribbon in several pieces is fine. | The paper does not prove this. It takes it from earlier work and uses it as its engine. | ribbon@0
 + The simplest bad case is a single row. It has one tableau, with descent set $\varnothing$. The cyclic set would be $\varnothing$ or $\{n\}$. The first is forbidden, and one object cannot carry the shifts of $\{n\}$.
 = phim7p1h | The original proof used Postnikov’s toric symmetric functions.
-How it was first proved | The first proof used Postnikov’s toric symmetric functions, a circular version of Schur functions. It shows that an extension exists but does not build it. | The new proof in this paper has the same weakness, as the authors say themselves. | -
+How it was first proved | The first proof used Postnikov’s toric symmetric functions, a circular version of Schur functions. It shows that an extension exists but does not build it. | The new proof in this paper has the same weakness, as the authors say themselves. | ribbon@1
++ An example of what it promises: the two tableaux of shape $(2,2)$ have the descent sets $\{2\}$ and $\{1,3\}$. A cyclic extension exists for them, $\{2,4\}$ and $\{1,3\}$, because the shape is not a connected ribbon.
 = 1qb0zez17 | A constructive proof was recently given by Huang [17].
-A proof with a recipe | Huang later gave a rule that really tells you, tableau by tableau, whether $n$ is marked. | For conjugacy classes such a rule is still missing. That is Problem 8.3 at the end. | -
+A proof with a recipe | Huang later gave a rule that really tells you, tableau by tableau, whether $n$ is marked. | For conjugacy classes such a rule is still missing. That is Problem 8.3 at the end. | dial@4:1,3
++ “Tableau by tableau” matters. An existence proof only says that the marks at place $n$ can be handed out so that everything fits. A recipe lets you look at one single tableau and say at once whether it gets the mark.
 = 1autm4k6u | For connections of cyclic descents to Kazhdan–Lusztig theory see [27];
-Where else cyclic descents appear | The sentence lists references: Kazhdan–Lusztig theory, the topology of the torus, promotion of tableaux, and circular versions of symmetric functions. None of this is needed for the proof. | It is a reading list for those who want more. | -
+Where else cyclic descents appear | The sentence lists references: Kazhdan–Lusztig theory, the topology of the torus, promotion of tableaux, and circular versions of symmetric functions. None of this is needed for the proof. | It is a reading list for those who want more. | dial@5:2,4
++ One idea runs through all of them: a line of $n$ places is closed to a circle, and the objects on it can then be turned.
 = 1kyxhtk2r | The goal of this paper is to determine which conjugacy classes of the 
 The aim of this paper | For tableaux of one shape the answer was known. Now take permutations with fixed cycle lengths instead. Which of these families have a cyclic extension? | The problem on this site, OPAC-017, asks for more: an explicit rule. | loops@4.2
 = 115hlmv3a | Let \operatorname{Des} and \operatorname{CDes} denote the classical de
@@ -167,15 +172,18 @@ Definition 1.6: the higher Lie character | <b>Inducing</b> turns a character of 
 > $\dim\psi^\lambda=\frac{n!}{|Z_\lambda|}=|\mathcal C_\lambda|$ | its dimension is the number of permutations in the family
 > $\frac{4!}{4}=6$ | six 4-cycles
 = 1c3odf1h | The study of higher Lie characters can be traced back to Schur [30].
-A long history | The reference is a paper by Issai Schur from 1927 on representations of matrix groups. The name “higher Lie characters” came later. | It tells you that the objects are classical, even if the question of this paper is new. | -
+A long history | The reference is a paper by Issai Schur from 1927 on representations of matrix groups. The name “higher Lie characters” came later. | It tells you that the objects are classical, even if the question of this paper is new. | loops@4.4
++ A higher Lie character turns the whole conjugacy class into one representation. For the class of 4-cycles it has dimension $4!/4=6$, the number of 4-cycles.
 = 1vu941d4f | An old problem of Thrall [39] is to provide an explicit combinatorial 
 Thrall’s problem from 1942 | Split $\psi^\lambda$ into irreducible pieces. How often does each piece occur? Thrall asked for a rule that <b>counts</b> something. In general nobody knows such a rule. | The paper needs only a small part of this: the hook pieces. | tally@2.1.1
 = 1a8uniq5a | Only partial results are known: the case \lambda = (n) was solved by K
 What is known | For one single cycle the answer is known: count tableaux whose major index leaves remainder 1. For all permutations without fixed points together, a coarser answer is known. | The first result comes back in Section 7.1. | sums@6,3
 = 1nph12h2p | The best result so far is Schocker’s expansion [29, Theorem 3.1], whic
-A formula with minus signs | Schocker found a formula for the general case. But it has negative terms and fractions, so it does not count anything directly. | That is why Thrall’s problem still counts as open. | -
+A formula with minus signs | Schocker found a formula for the general case. But it has negative terms and fractions, so it does not count anything directly. | That is why Thrall’s problem still counts as open. | tally@4
++ A real answer to Thrall’s question would say: “this multiplicity is the number of tableaux with this property”. A number of things can never be negative, so a formula with minus signs cannot be read that way.
 = pwzw3iu | For recent discussions see, e.g., [5, 25, 36].
-Recent work | Three references for readers who want to know the state of the problem. | Thrall’s problem is still worked on, more than 80 years after it was posed. | -
+Recent work | Three references for readers who want to know the state of the problem. | Thrall’s problem is still worked on, more than 80 years after it was posed. | hooktab@6:2,5
++ This paper answers one part of it: it computes the multiplicity for every hook shape. For the 4-cycles the four hook shapes occur $0,1,1,0$ times.
 = 16vwnhw3r | A remarkable theorem of Gessel and Reutenauer [15, Theorem 2.1] applie
 The bridge: Gessel and Reutenauer | Count how many permutations in a family have a given descent set. This number can be computed from the character $\psi^\lambda$ alone. “Fiber” of a set $J$ means: all permutations with descent set $J$. | It turns a question about lists into a question about characters. | tally@4
 = 189a6gc30 | Their proof applies an interpretation of higher Lie character \psi^\la
@@ -239,18 +247,21 @@ Theorem 1.10: the hard case | If a square divides $r$, then the whole series div
 Proof of Theorem 1.5 | Put the four together. Lemma 1.7 gives the test. Proposition 1.8 settles divisibility. Lemma 1.9 and Theorem 1.10 show that no coefficient is negative, for different lengths and for equal ones. | So the main theorem is proved as soon as these four are. | plan@4
 = 1afeef4e | block 1.3. Outline
 Outline | Which section does what. | It helps to see which parts you can skip. | plan@3
++ Sections 2 and 3 give the tools and the test. Sections 4, 5 and 6 are the three cases of the proof. Sections 7 and 8 are extras and open questions.
 = 1q0nw8f11 | The rest of the paper is organized as follows.
 How the paper is organised | The next sentences go through the sections in order. | The proof itself needs only Sections 3 to 6. | plan@0
 = 9gdoe92g | Necessary background, including a cyclic analogue of the Gessel–Reuten
 Section 2 | It collects the tools: functions that store descent sets, and a cyclic version of the Gessel–Reutenauer theorem. | If you know symmetric functions, you may start with Section 3. | fund@1
 = ahrp5r1y | The role of hooks in the study of cyclic descent extensions is explain
 Section 3 | It explains why hooks decide everything. | This is the section that turns the question into arithmetic. | hook@7,3,1
++ A hook is a shape with one row and one column. Whether a family can be turned round depends only on how often the hooks occur in it. That is a list of $n$ numbers, instead of thousands of permutations.
 = 1nxxmnf3f | In particular, a necessary and sufficient criterion for Schur-positive
 Section 3.2 | It proves the polynomial test. | From there on nobody has to think about marks any more, only about numbers. | divide@1
 = 1wobfq72r | Using this criterion, the proof of Theorem 1.5 is reduced to Propositi
 What the test achieves | With the test, the theorem needs only two more things: divisibility and no negative coefficients. | The first is settled quickly. The second takes most of the paper. | plan@2
 = 1h833wcz | Proposition 1.8 is proved in Subsection 3.3.
 Section 3.3 | It proves divisibility. | It uses one value of a character and the Möbius function. | minus@4.2
++ The claim: if some two cycle lengths differ, or the common length has a square divisor, then the list of hook numbers can be divided by $1+x$. This is half of what is needed. The other half is that the quotient has no negative coefficient.
 = hwwvha7j | The proof of Theorem 1.10, stating the non-negativity of the coefficie
 Sections 4, 5 and 6 | They show that the quotient has no negative coefficient, in three cases: different cycle lengths, one cycle, and several cycles of the same length. | The three cases cover every good family. | plan@3
 = 1q7b2kl35 | In the case of more than one cycle length, non-negativity is proved us
@@ -266,15 +277,18 @@ Section 6.1 | An exact formula for the numbers $e_{i}=m_i+m_{i-1}$. | Working wi
 = kalgve3g | This expression is used to obtain a product formula for the bivariate 
 Sections 6.2 and 6.3 | The formula becomes a product of simple factors. Each factor is 1 plus something without negative numbers. | That finishes the proof. | factor@1
 = buxjdh13 | Additional results are presented in Section 7.
-Section 7 | Extra results that the main proof does not need. | They show where else the same numbers turn up. | -
+Section 7 | Extra results that the main proof does not need. | They show where else the same numbers turn up. | sums@6,3,1
++ One of them is a direct count: how many sets of $k$ numbers from $1$ to $n$ have a sum that leaves remainder 1? The answer is the same as the near-hook number of the $n$-cycles.
 = 1n35uek2b | In Subsection 7.1 it is shown that Lemma 3.5 and Theorem 6.3 imply wel
 Section 7.1 | Two known identities come out as by-products. | It is a good sign when a new formula contains older ones. | garsia@2.2
 = a9yvtd2x | In Subsection 7.2 it is shown that the natural approach does not provi
 Section 7.2 | It shows that Cellini’s own marks fail for conjugacy classes. | So the effort with a new rule is really necessary. | cellini@4
 = 11lqcu128 | Palindromicity of the hook-multiplicity generating function M_{(r^s)}(
 Section 7.3 | When do the hook numbers read the same forwards and backwards? | Such a list is called palindromic. | mirror@8,1
++ For 8-cycles the list is $0,1,3,4,4,3,1,0$, the same in both directions. For 6-cycles it is $0,1,2,1,1,0$, which is not.
 = 34959l1k | Section 8 concludes the paper with final remarks and open problems.
 Section 8 | Open questions. | One of them is the open part of OPAC-017. | logc@6,1
++ The two conjectures say that certain lists rise once and then fall, in a strong sense. The problem asks for an explicit rule for the marks, not only a proof that one exists.
 = sjttlsj | block 2. Preliminaries
 Section 2: tools | Quasisymmetric functions are a way to store descent sets inside polynomials. | The word “quasisymmetric” means: almost symmetric, with the order of the variables still remembered. | fund@1
 @s \lambda/\mu | A skew shape: the boxes of $\lambda$ without those of $\mu$.
@@ -314,7 +328,8 @@ Where it is used | Section 3 will use these results to turn the existence questi
 = m671971o | In Subsection 2.2 we present cyclic analogues of a few classical resul
 What Section 2.2 is for | Some classical counting theorems have a circular partner. They are listed there. | “Analogue” means: a similar statement in another setting, here with circles in place of lines. | cutsum@6:2,3,5:1
 = 30d1g42c | These analogues are used for certain enumerative applications; the rea
-You may skip it | The main proof does not depend on Section 2.2, only one later corollary does. | The authors say so themselves. | -
+You may skip it | The main proof does not depend on Section 2.2, only one later corollary does. | The authors say so themselves. | inside@4,2
++ What it adds: it counts permutations with a given cycle type whose descents all lie at allowed places. The picture does that by listing. For type $(4)$ and the one allowed place 2 it finds a single list, $2413$.
 = 1x2jhem15 | block 2.1. Quasisymmetric functions and descents
 Section 2.1: storing descents | From lists to polynomials and back. | The aim is one equation: descents of permutations equal descents of tableaux. | fund@1
 = hbpp3i35 | A symmetric function is called Schur-positive if all the coefficients 
@@ -367,7 +382,8 @@ What it is good for | Suppose the descent sets of a family match those of some t
 = 7ap7o52q | Let \lambda \vdash n be a partition of n and let \psi^\lambda be the h
 Back to conjugacy classes | $\psi^\lambda$ is the character that belongs to the cycle type $\lambda$. | From here on the general set $\mathcal A$ is a conjugacy class. | wheels@4,2
 = sqgruy1c | The following result was proved by Gessel and Reutenauer.
-Who proved it | Ira Gessel and Christophe Reutenauer, in a paper from 1993. | The paper has the title “Counting permutations with given cycle structure and descent set”. | -
+Who proved it | Ira Gessel and Christophe Reutenauer, in a paper from 1993. | The paper has the title “Counting permutations with given cycle structure and descent set”. | tally@4
++ The bridge they built has two ends. On one end are permutations sorted by their cycles. On the other end are permutations sorted by where they go down. The theorem lets you walk from one to the other.
 = c0xpc03g | For every partition \lambda of n\ge 1 , \mathcal Q(\mathcal C_\lambda)
 Theorem 2.5 | Add the labels of all permutations with cycle lengths $\lambda$. You get the symmetric function of the character $\psi^\lambda$. | It is the bridge between cycle lengths and descents. | tally@4
 = y7qsta28 | Equivalently, \mathcal Q(\mathcal C_\lambda)= \sum\limits_{\mu \vdash 
@@ -375,6 +391,7 @@ The same, written out | The number in front of $s_\mu$ says how often the irredu
 > $\mathcal Q(\mathcal C_{(3,1)})=s_{(3,1)}+s_{(2,2)}+s_{(2,1,1)}$ | $3+2+3=8$ tableaux for the 8 permutations
 = h1j9nu1d | In particular, \mathcal Q(\mathcal C_\lambda) is Schur-positive.
 Why it is Schur-positive | “How often” is never negative. | So all tools for Schur-positive sets apply to conjugacy classes. | tally@2.2
++ The 4-cycles as an example: six permutations, and the sum of their labels is $s_{(3,1)}+s_{(2,1,1)}$. Every coefficient is 0 or 1. The two shapes have 3 tableaux each, and $3+3=6$.
 = tcjy6om | block 2.2. Cyclic analogues
 Section 2.2: the circular versions | Counting with a line, then counting with a circle. | The theorem at the end tells how often each cyclic descent set occurs, for every extension. | cutsum@6:2,3,5:1
 = 4lgur32c | Recall the complete homogeneous symmetric functions h_n := \sum_{i_1\l
@@ -382,6 +399,7 @@ The functions $h_n$ | $h_n$ is the sum of all products of $n$ variables, where a
 > $h_2(x_1,x_2)=x_1^2+x_1x_2+x_2^2$ | with two variables
 = 1hz4s6123 | For a composition \alpha =(\alpha_1,\ldots,\alpha_t) , define h_\alpha
 Products of them | For a list of lengths take the product of the corresponding functions. | $h_{(2,3)}=h_2h_3$. | cutsum@5:2:0
++ On the side of characters a product stands for this: divide the $n$ things into groups of sizes $\alpha_1,\alpha_2,\dots$ and forget the order inside each group. For $(2,3)$ there are $\binom52=10$ ways.
 = 198g6jl1w | For any subset J=\{j_1 < \ldots < j_t\} \subseteq [n-1] , define \alph
 Cutting the line | Cut the row $1,2,\dots,n$ after each place of $J$. The lengths of the pieces form the list $\alpha(J,n)$. | A set of places and a list of lengths hold the same information. | cutsum@6:2,3:0
 > $n=6,\ J=\{2,3\}:\ (2,1,3)$ | pieces $1\,2$, then $3$, then $4\,5\,6$
@@ -392,6 +410,7 @@ Its Schur function | Take the products $h$ for all parts $I$ of $J$, with altern
 > $s_{\alpha(\{2\},4)}=h_2h_2-h_4$ | descent at 2 allowed, minus no descent at all
 = tu60f22e | Let \mathcal A be a finite set, equipped with a descent map \operatorn
 The setting of Theorem 2.6 | Any finite collection with descent sets. | The members can be permutations or tableaux: only the sets count. | marks@2413
++ Only two things are asked: a list of objects, and for each object a set of places between $1$ and $n-1$. It does not matter where the sets come from.
 = 15bhxmh47 | If \mathcal Q(\mathcal A) := \sum_{a\in \mathcal A} \mathcal F_{n,\ope
 Theorem 2.6: counting one descent set | If the sum of labels is symmetric, the number of objects with descent set exactly $J$ is an inner product with the ribbon function of $J$. | One formula answers the question for every $J$. | cutsum@6:2,3:0
 = 6v65nt5x | For a subset \varnothing \ne J = \{ j_1 < j_2 < \ldots < j_t \} \subse
@@ -451,7 +470,8 @@ Two lists of numbers | Take any character of $S_n$. We count how often it contai
 = 5v6ojo2e | m_{k,\phi} := \langle \phi,\chi^{(n-k,1^k)} \rangle \quad (0 \le k \le
 Equation (8): the names | $m_k$ belongs to the hook with $k$ boxes below the corner. $e_k$ belongs to the near-hook with a column of $k$ boxes. | The $m$ are what we want, and the $e$ are easier to compute. | hook@7,3,1
 = 3js3im26 | When \phi is understood from the context, we use the abbreviated notat
-Shorter names | If it is clear which character is meant, the second index is dropped. | In the proofs below $\phi$ stays the same all the time. | -
+Shorter names | If it is clear which character is meant, the second index is dropped. | In the proofs below $\phi$ stays the same all the time. | hook@7,3,1
++ So $m_k$ is short for $m_{k,\phi}$: how often the hook with $k$ boxes below the corner occurs in $\phi$. And $e_k$ is the same for the near-hook. The link $e_k=m_k+m_{k-1}$ stays true for every $\phi$.
 = ul2kf421 | By Pieri’s rule [33, Theorem 7.5.17] combined with the (inverse) Frobe
 Pieri’s rule | It says what happens when a Schur function is multiplied by that of a single row: add the boxes of the row to the shape, never two in one column. | Here the shape is a column, and only two results are possible. | glue@1
 = hoz9ws38 | \begin{aligned} \chi^{(1^k)\oplus (n-k)} = \chi^{(1^k)} \chi^{(n-k)} &
@@ -482,7 +502,8 @@ Hooks get a shorter name | For the hook with $k$ boxes below the corner we write
 The polynomial | The number of the hook with $k$ boxes below becomes the coefficient of $x^k$. | Now the whole list of hook numbers is one object, and one can divide it. | test@4.1
 > $\lambda=(4,1):\ M(x)=x+2x^2+x^3$ | five hooks, with multiplicities $0,1,2,1,0$
 = 11upb53u | The function M_{\mathcal A}(x) , where \mathcal A is a conjugacy class
-An earlier use | Thibon used the same polynomial to count unimodal permutations, lists that go up and then down, with given cycle lengths. | The name “hook-multiplicity generating function” is new, the polynomial is not. | -
+An earlier use | Thibon used the same polynomial to count unimodal permutations, lists that go up and then down, with given cycle lengths. | The name “hook-multiplicity generating function” is new, the polynomial is not. | marks@13542
++ Unimodal permutations fit hooks well. If a list goes up to its highest value and then down, its descents stand at the last places without a gap. Read the list backwards and replace each number $v$ by $n+1-v$. The cycle lengths stay the same, and the descents now stand at the first places $1,\dots,k$. That is exactly the kind of set that a hook counts.
 = 1barpim1g | For every 0\le k <n m_k = \left¦\{a\in \mathcal A:\ \operatorname{Des}
 Observation 3.1: what $m_k$ counts | The hook number $m_k$ is also the number of members of $\mathcal A$ that go down exactly at the places $1,2,\dots,k$ and nowhere else. | Now the abstract multiplicity can be found by counting lists. | test@4
 > $k=1:\ 4123,\qquad k=2:\ 4312$ | in the family of 4-cycles, one list each
@@ -578,7 +599,8 @@ The value of $\omega^\lambda$ | The product of the entries is the total turn, an
 = 1yfzc7o25 | For u, v \in Z_\lambda \cap \mathcal C_{(n)} , write u \sim v if v = u
 Group the big cycles | Two big cycles belong together if one is a power of the other. | A power of a big cycle is again a big cycle only if the exponent has no common factor with $n$. | inside@5,1
 = 1p1bwox1o | This clearly defines an equivalence relation on Z_\lambda \cap \mathca
-It is a proper grouping | Every big cycle belongs to exactly one group. | “Equivalence relation” means: the groups do not overlap. | -
+It is a proper grouping | Every big cycle belongs to exactly one group. | “Equivalence relation” means: the groups do not overlap. | roots@12
++ Check the three rules. Every $x$ is linked to itself. If $x$ is linked to $y$, then $y$ to $x$. And if $x$ is linked to $y$ and $y$ to $z$, then $x$ to $z$. All three hold here because “has the same power” is a kind of equality.
 = 146bs052o | On each equivalence class, all primitive r -th roots of unity appear w
 All roots appear equally often | Going to the $i$-th power also raises the value to the $i$-th power. Within one group the values run evenly through all primitive roots. | Multiplying the exponents of primitive roots by a number without common factor only exchanges them. | roots@5
 = jmka6s21 | This property thus holds for all of Z_\lambda \cap \mathcal C_{(n)} , 
@@ -646,6 +668,7 @@ What comes next | The quotient has to be shown free of negative numbers. Section
 @l y | A second variable. Its power counts the cycles. | @680
 = p8mt411e | block 4. Non-negativity: the case of more than one cycle length
 Section 4: more than one cycle length | The first of the three cases, and the easiest one. | The whole section fits on one page. | multiply@4/2.1
++ If $\lambda$ has two different lengths, for example $4$ and $2$, the family splits into independent parts. The hook polynomial then has a factor $1+x$ for every part after the first. For $(4,2)$ it is $x^2+2x^3+x^4=x^2(1+x)^2$.
 = 18zldcy1r | Consider, first, the case of a conjugacy class with more than one cycl
 The situation | At least two different numbers occur among the cycle lengths, for example $(4,2)$ or $(3,3,1)$. | The number of cycles does not matter, only that not all lengths are equal. | loops@3.3.1
 = 19xam95s | This is the easiest case to handle.
@@ -654,6 +677,7 @@ Easy, because the family splits | The two kinds of cycles never mix. | For equal
 The centralizer splits | Moves that commute with $g$ send cycles to cycles of the same length. So they act on the cycles in $\mu$ and on those in $\nu$ separately. The group is a product. | It has size $|Z_\mu|\cdot|Z_\nu|$. | wheels@4,2
 = 1gqg7gp1c | By Definition 1.6, \omega^\lambda := \omega^{\mu} \otimes \omega^\nu a
 The small character splits too | $\omega^\lambda$ measures the turns, and turns of different wheels multiply. | This is just the definition. | wheels@3,2
++ In the picture: turn a wheel of length 3 by one step and a wheel of length 2 by one step. The arrow for the 3-wheel is a third of a full turn, the one for the 2-wheel is a half. Multiply arrows means add angles: five sixths of a full turn.
 = 7z4x6f33 | \psi^\lambda = \omega^\lambda\uparrow_{Z_\lambda}^{S_n} = \left(\omega
 Equation (11): inducing in two steps | One may carry a character up to $S_n$ in two steps. First go to $S_{|\mu|}\times S_{|\nu|}$. There it becomes $\psi^\mu\otimes\psi^\nu$. Then go on to the whole $S_n$. | So $\psi^\lambda$ is the so-called outer product of the two smaller characters. | multiply@4/2.1
 = 1uuiv3iad | By the Littlewood-Richardson rule [33, Theorem A1.3.3], the outer prod
@@ -721,14 +745,18 @@ Remark 5.6: the proof comes later | It is the case $s=1$ of Theorem 6.3. | There
 = refobe1x | It also follows from a well known result of Kraśkiewicz and Weyman [21
 Another way | It also follows from the theorem of Kraśkiewicz and Weyman about tableaux. | The paper calls it Lemma 7.5 here. In Section 7 it is a corollary with that number. | sums@6,3,1
 = 8x5c0z23 | A symmetric functions proof which applies [35, Lemma 2.7] was presente
-A third proof | Sheila Sundaram told the authors about a proof with symmetric functions. | Sundaram is thanked at the end of the paper. | -
+A third proof | Sheila Sundaram told the authors about a proof with symmetric functions. | Sundaram is thanked at the end of the paper. | witt@6,3
++ Symmetric functions replace permutations by polynomials in many variables. A statement about multiplicities becomes an equation between two such polynomials, and one can calculate with it.
 = 1u8n6o5y | Another proof follows from [12, Theorem 3.1].
-A fourth proof | It follows from a paper of Elizalde and Troyka about cyclic permutations with given descent set. | Their paper counts cyclic permutations exactly and in the long run. | -
+A fourth proof | It follows from a paper of Elizalde and Troyka about cyclic permutations with given descent set. | Their paper counts cyclic permutations exactly and in the long run. | hook@7,3,1
++ In that language: count the big cycles whose list goes down exactly at the first $j$ places. For $n=5$ these counts are $0,1,1,1,0$, the hook numbers of the 5-cycles.
 = q2ediwy | See Subsection 7.1 below for a discussion.
 More on this later | Section 7.1 explains these links. | Three of the four ways meet there. | sums@6,3,1
++ There the same numbers appear as a count of sets of numbers by their sum. For $r=6$ and $j=3$ the sets are $\{1,2,4\}$, $\{2,5,6\}$ and $\{3,4,6\}$: their sums 7, 13 and 13 leave remainder 1. So $f_3(6)=3$.
 = 11k3y8w2k | For a fixed positive integer r , collect the multiplicities f_j(r) int
 Definition 5.7: the polynomial $F_r$ | Use the numbers $f_0(r),\dots,f_r(r)$ as coefficients. | One polynomial holds them all. | layers@8,0
 > $F_4(x)=x+2x^2+x^3$ | $f_0,\dots,f_4=0,1,2,1,0$
++ For $r=6$: $F_6(x)=x+3x^2+3x^3+2x^4+x^5$. Dividing by $1+x$ should give the hook polynomial $x+2x^2+x^3+x^4$. Multiply back to check: $x+3x^2+3x^3+2x^4+x^5$. It fits.
 = t4znja16 | Equation (9) and Proposition 5.5 imply the following.
 Corollary 5.8 | Each $f_j$ is the sum of two neighbouring hook numbers. | It is the exchange rate between hooks and near-hooks, applied to one cycle. | layers@8,1
 = 1wkqrbz8 | F_r(x) = (1+x) M_{(r)}(x).
@@ -747,7 +775,8 @@ Remark 5.10: the Witt transform | This operation takes a polynomial $p$, puts $x
 = clzcugz | In our case, put p(x)=1-x to get F_r(x) = \mathcal{W}_p^{(r)}(-x) .
 Our case | For $p(x)=1-x$, and with $-x$ in place of $x$, the transform is $F_r(x)$. | Here $p$ is a polynomial, not the bijection of Section 1. | layers@8,0
 = obu8ql2t | The proof of Theorem 4 and Lemma 1 in [22] could have been used to pro
-Known results | Moree’s paper on this transform already shows that such coefficients are whole numbers and never negative. | But that is not enough here, as the next sentences say. | -
+Known results | Moree’s paper on this transform already shows that such coefficients are whole numbers and never negative. | But that is not enough here, as the next sentences say. | layers@9,1
++ The gap: “never negative” for $F_r$ does not say that $F_r$ can be divided twice by $1+x$ without a minus sign. For $r=6$ the second division fails, and that is why square-free lengths have no cyclic extension.
 = ftmp6r3g | This non-obvious property of the numbers f_j(r) also follows, of cours
 Two reasons for the same fact | The meaning as an inner product explains it as well. | Two independent reasons for the same fact are a good check. | layers@12,0
 = 156alth22 | What we really need, in Proposition 5.1, is the nonnegativity of the c
@@ -762,6 +791,7 @@ Lemma 5.11: the formula for the hook numbers | Again a sum over all divisors of 
 > $9\,m_4=\tbinom84-(-\tbinom21)=70+2=72,\quad m_4=8$ | $r=9$: the divisor 3 has $\mu=-1$ and the sign is $-$, and $\mu(9)=0$
 = h6gpr0u | By Corollary 5.8, (1+x) \sum_{j=0}^{r-1} m_{j,(r)}x^j=F_r(x).
 Proof: start | $M$ is $F_r$ divided by $1+x$. | From $F_r=(1+x)M$ we get $M=F_r/(1+x)$. | layers@9,1
++ Example $r=9$: $F_9$ has the coefficients $0,1,4,9,14,14,9,4,1,0$. The quotient has $0,1,3,6,8,6,3,1,0$. Each coefficient of $F_9$ is the sum of two neighbours in the quotient, as $4=1+3$ and $14=6+8$.
 = qtllrf24 | Using Definition 5.3 and Observation 5.9, we can write \sum_{j=0}^{r-1
 Put in the short formula | Use Observation 5.9 for $F_r$ and divide by $1+x$. | Each term of the sum can be divided by itself. | layers@9,1
 = 1898ph74m | Using \frac{(1-(-x)^d)^{r/d}}{1+x} = (1-(-x)^d)^{r/d-1} (1 - x + x^2 -
@@ -815,6 +845,7 @@ Proof: the main term as a product | A binomial number is a product of fractions 
 > $\tbinom{11}4=\tfrac{11}1\cdot\tfrac{10}2\cdot\tfrac93\cdot\tfrac84=330$ | for $r=12$, $j=4$
 = xw21rdk | Let \ell := \lfloor j/d \rfloor .
 A name | $\ell$ counts the multiples of $d$ up to $j$. | $\ell d\le j<(\ell+1)d$. | ratio@20,8,4
++ With $j=8$ and $d=3$: the multiples of 3 up to 8 are 3 and 6, so $\ell=2$. In the formula the binomial for the divisor $d$ has $\ell$ on the bottom.
 = 14pgp3h55 | Then \ell d is the largest multiple of d not exceeding j , hence \bino
 The other term as a product | Shrink everything by $d$: the fractions $(r-d)/d,(r-2d)/2d,\dots$ These are the same fractions as before, but only those with $i$ a multiple of $d$. | So the smaller product is a part of the larger one. | ratio@12,4,3
 > $\tbinom31=\tfrac{9}{3}=3$ | only $i=3$ is a multiple of 3
@@ -838,6 +869,7 @@ What remains: just before the middle | $r$ is odd, and $j=(r-1)/2$. Then $r-2j=1
 The extra condition | For this case the lemma asks for $r>11$, so $j$ is at least 6. | One more factor in $A$ makes it small enough. | ratio@13,6,13
 = 1l8esqwh | Assume first that d > 2 .
 First $d>2$ | Two sub-cases follow, $d>2$ and $d=2$. | The two values of $d$ have different bounds on the right. | ratio@15,7,3
++ For $d>2$ the small binomial is far below the big one, and a rough bound is enough. For $d=2$ it is closer, so the authors must calculate more carefully.
 = 24ebv17i | Then A_{r,j,d} \le A_{r,6,d} \le A_{r,4,d} = \prod_{1 \le i \le 4,\, d
 Only four factors are needed | $A$ gets smaller with $j$, so compare with $j=4$. The largest value occurs for $d=3$: then $i=3$ is left out and $\frac{1\cdot2\cdot4}{(r-1)(r-2)(r-4)}$ remains. The comparison becomes $4j^2-16j\ge5$, which is true from $j=5$ on. | The numbers $a_d$ say what is lost when a multiple of $d$ is left out. | ratio@15,7,3
 > $j=5:\ 4\cdot25-16\cdot5=20\ge5$ | and it only gets larger
@@ -868,8 +900,10 @@ What has to be shown | Binomial numbers go up and then down. If the disturbance 
 A difference | Binomial numbers read the same in both directions. Our numbers do not always do so. | The rule for this is Proposition 7.13. | mirror@6,1
 = 1czn62ix | We first show that m_{j-1,(r)} \le m_{j,(r)} for 1 \le j < r/2 .
 The left half: the goal | We compare each number with the one before it. | The middle itself belongs to this half. | mid@12
++ If all steps on the left go up, the list rises to the middle. The right half is then shown to go down in a separate argument. Example $r=12$: $0,1,5,13,27,39$, and then back down.
 = 5gsfywk | Recall that we assume r > 7 .
-Still $r$ larger than 7 | $r$ is larger than 7. | The smaller cases were checked by hand above. | -
+Still $r$ larger than 7 | $r$ is larger than 7. | The smaller cases were checked by hand above. | mid@7
++ Why exclude them? The bounds that follow compare a big binomial with small ones. For very small $r$ the numbers are too close together for that. For $r\le7$ one can just look at the lists, such as $0,1,2,1,1,0$ for $r=6$.
 = 1f0wndhz | For j=1 , Lemma 5.11 shows that, for r > 1 , m_{0,(r)} = 0 < 1 = m_{1,
 The first step | $m_0=0$ and $m_1=1$, so the list starts with a step up. | For $j=0$ the formula is the sum of $\mu(d)$ over the divisors, which is 0. | mid@9
 = 1vy776jh | Assume now that 1 < j < r/2 .
@@ -900,16 +934,19 @@ Few divisors | A number larger than 7 has at most half as many divisors as its s
 Two cases are left | $r=9$ and $r=11$ at the last step before the middle were not covered by the lemma. | Two numbers in each case are enough. | mid@9
 = 1a6i4gvz | For r=9 and j=4 the divisors are d=1,3,9 , but \mu(9) = 0 .
 $r=9$: the divisors | Only 1 and 3 count, because $\mu(9)=0$. | 9 is a square. | witt@9,9
++ So the formula for $f_4(9)$ has only the term for $d=1$, since 3 does not divide 4: $\binom94/9=126/9=14$. That is the largest coefficient of $F_9$.
 = 3jvojt1r | Thus 9m_{4,(9)}-9m_{3,(9)} = \left[ \binom{8}{4} + \binom{2}{1} \right
 $r=9$: the step | The step from $m_3$ to $m_4$ is $72-54$, divided by 9, so 2. | The number is positive, so the list goes up here. | mid@9
 > $9m_4=70+2=72,\quad 9m_3=56-2=54$ | so $m_4=8$ and $m_3=6$
 = k4jdrbt | For r=11 and j=5 the divisors are d=1,11 .
 $r=11$: the divisors | 11 is prime, so only 1 and 11 count. | $\mu(11)=-1$. | mid@11
++ The divisor 11 does not divide 5, so $f_5(11)=\binom{11}5/11=462/11=42$. For hook numbers both divisors take part, and the result is $m_5=23$, the peak of the list.
 = 59j7z61z | Thus 11m_{5,(11)}-11m_{4,(11)} = \left[ \binom{10}{5} + \binom{0}{0} \
 $r=11$: the step | The step from $m_4$ to $m_5$ is $253-209$, divided by 11, so 4. | The step up is clear. | mid@11
 > $m_5=253/11=23,\quad m_4=209/11=19$ | whole numbers, as they must be
 = imq92h1o | So far we have proven that m_{0,(r)} \le m_{1,(r)} \le \ldots \le m_{\
 The left half is done | The numbers rise up to the middle. | One direction of “up, then down” is proved. | mid@16
++ What is left: the same for the right half, going down. For $r=16$ the picture shows both halves. The left half is the part that is now proved.
 = duruva2m | The remaining inequalities, m_{r-1,(r)} \le m_{r-2,(r)} \le \ldots \le
 The right half | Now walk from the right end towards the middle. The $j$-th place from the right is $r-1-j$. | The substitution turns the second half into a copy of the first. | mid@16
 = 95ic822e | By Lemma 5.11, m_{r-1-j,(r)} = \frac{1}{r} \sum_{d¦r} \mu(d) \binom{r/
@@ -939,8 +976,10 @@ Corollary 5.15: one single cycle | All permutations that are one cycle of length
 Proof for one cycle | The test, the divisibility for one cycle, and Proposition 5.1. | Bad lengths fail the first half of the test, good lengths pass both. | divide@2
 = 1vttwrh16 | block 6. Non-negativity: the case of one cycle length
 Section 6: several cycles of one length | The third and hardest case. | With this case the theorem will be complete. | loops@4.4
++ Here the cycles can be swapped with each other, because they have the same length. This makes the character harder: besides turning every wheel, one can also exchange wheels.
 = 1chvqyt12 | In this section we consider the case \lambda = (r^s) .
 The family of $s$ equal cycles | All $s$ cycles have the same length $r$. | The good cases are $r=4,8,9,12,\dots$ with any $s$. | loops@2.2.2
++ Two examples: $(2,2)$ has 3 permutations and the hook numbers $0,0,0,1$. There is no cyclic extension, because 2 is square-free. $(4,4)$ has $8!/(4^2\cdot2)=1260$ permutations and the hook numbers $0,0,0,2,2,0,0,0$.
 = 1hq13j1r | We fix r , while s and hence n=rs vary.
 What moves and what stays | $r$ is fixed. The number $s$ of cycles may grow, and then $n=rs$ grows too. | That is why a series in two variables is useful: it holds all $s$ at once. | grid@4,0
 = hzpj7318 | The arguments below also work for the trivial case r=1 .
@@ -949,8 +988,10 @@ A trivial case is included | For $r=1$ the family has one member, the permutatio
 Work with sums of neighbours | As before, $e_i=m_i+m_{i-1}$ is easier to handle than $m_i$. | They belong to near-hooks, and these come from very simple characters. | grid@4,0
 = exh7b111 | Here is the structure of the current section.
 The plan of the section | Three steps. | First compute, then package, then conclude. | plan@3
++ The three steps are three subsections. First a formula for each number $e_i$, as a sum over partitions. Then all these sums at once in one infinite product. Then a look at that product, factor by factor.
 = 126dxf51m | In Subsection 6.1 we obtain an explicit description of e_{i,(r^s)} (Th
 Step 1: compute the $e_i$ | An exact formula for the $e_i$. | It has the same form for every $s$. | partbox@4,3,7
++ “Explicit” means: you can put in $r$, $s$ and $i$ and calculate, with nothing but binomials and the numbers $f_j(r)$. The picture does it for $r=4$, $s=3$, $i=7$.
 = bv71bq29 | The proof involves a detailed computation of character values and inne
 How it is done | By computing values of characters and inner products, step by step. | This is the most technical part of the paper. | phi@12
 = 12xdw3i4c | In Subsection 6.2 we transform this description into a product formula
@@ -966,11 +1007,13 @@ What is computed | $e_k$ is the inner product of $\psi^{(r^s)}$ with the near-ho
 = 143l1rm3t | Recall that, by Equation (9), the sequences \{m_k\}_{k=0}^{n-1} and \{
 The exchange rate again | $e_k$ is the sum of two neighbouring $m$. And $m_k$ is an alternating sum of the $e$. | Both directions were proved in Section 3. | grid@4,1
 = itrrvw2a | Nota bene, these multiplicities depend on r and s but this dependence 
-A warning | All these numbers depend on $r$ and $s$, although the short symbols do not show it. | “Nota bene” is Latin for “note well”. | -
+A warning | All these numbers depend on $r$ and $s$, although the short symbols do not show it. | “Nota bene” is Latin for “note well”. | partbox@4,2,4
++ An example of what is hidden: $e_3$ is 2 for $r=4$, $s=2$, but it is 3 for $r=6$, $s=1$.
 = lbvdux56 | For given non-negative integers i , r and s , let P_{r,s}(i) := \left\
 Definition 6.1: partitions in a box | Take a box with $s$ rows and $r$ columns. $P_{r,s}(i)$ is the set of all ways to put $i$ squares into it, with rows that do not get longer from top to bottom. | Empty rows are allowed and are written as 0. | partbox@6,5,13
 = 1af0usm1x | Denote the multiplicity of j in \gamma \in P_{r,s}(i) by k_j(\gamma) :
 Multiplicities | $k_j(\gamma)$ says how many rows have length $j$. | All $k_j$ together add up to $s$. | partbox@6,5,13
++ Example with $s=5$ rows: $\gamma=(5,3,3,2,0)$ has $k_3=2$ and $k_0=k_2=k_5=1$. The sum is 5, one for each row. Empty rows count too.
 = 1qqp5qt | The partition \gamma = (5,3,3,2,0) \in P_{6,5}(13)
 Figure 1 | The picture shows the partition $(5,3,3,2,0)$ inside its box. | The shaded squares are the 13 squares of the partition. | partbox@6,5,13
 = jmquva28 | Then \gamma=(5,3,3,2,0)\in P_{6,5}(13) is a partition of 13 with at mo
@@ -979,8 +1022,10 @@ Example 6.2 | Five rows, none longer than 6, and $5+3+3+2+0=13$ squares. | The z
 Its multiplicities | One empty row, one row of 2, two rows of 3, one row of 5. All other lengths do not occur. | Check: $1+0+1+2+0+1+0=5$ rows. | partbox@6,5,13
 = 18gqdgrp | Recall f_j(r) from Definition 5.3.
 Reminder: the numbers $f_j(r)$ | $f_j(r)$ is the number from Section 5.1. | For $r=6$ they are $0,1,3,3,2,1,0$. | witt@6,3
++ They are the near-hook numbers of a single cycle. For several equal cycles they become building blocks: each cycle “chooses” one of the $f_j(r)$ kinds.
 = 1tufvds1e | The main result of this subsection is the following formula.
 The next theorem | It is the heart of Section 6. | All later results of the section follow from it. | partbox@4,3,7
++ It turns a question about characters of a huge group into a small sum. For $r=6$, $s=5$ the group has $30!$ elements, a number with 33 digits. The sum goes over partitions that fit into a small box.
 = 1pgw3g1r | For every s\geq 1 and i\geq 0 we have
 Theorem 6.3: for all $s$ and $i$ | The formula works for every number of cycles. | For $i>rs$ there is no partition in the box, and both sides are 0. | partbox@4,2,4
 = ltadb44o | \begin{aligned} e_{i,(r^s)} = \langle \psi^{(r^s)}, \chi^{(1^i) \oplus
@@ -992,7 +1037,8 @@ One cycle | For $s=1$ there is only one row, and the formula says $e_i=f_i(r)$. 
 = dsirs81g | The special case s=1 was stated (but not proved) in Proposition 5.5.
 Remark 6.4: the missing proof | Proposition 5.5 was used before it was proved. Here is its proof. | The proof of the theorem does not use the proposition, so nothing is circular. | partbox@6,1,3
 = zalibm18 | The result in that case is not new, as noted in Remark 5.6.
-Not new | Others had found the case of one cycle before. | Remark 5.6 gave the references. | -
+Not new | Others had found the case of one cycle before. | Remark 5.6 gave the references. | partbox@6,1,3
++ The new part is $s>1$. There the formula must also say what happens when two cycles choose the same $j$. That is where the binomials come from.
 = 1lduhjz2l | This case shows that f_i(r) = e_{i,(r)} is an inner product of two cha
 Whole and not negative | $f_i(r)$ says how often a character occurs. So it is a whole number and at least 0. | The definition with minus signs and a division by $r$ does not show it. | witt@30,6
 = a9kzks58 | The factor (-1)^{(j+1)k_j} \binom{(-1)^{j+1} f_j}{k_j} = \begin{cases}
@@ -1023,17 +1069,20 @@ Two simplest characters | The trivial character is always 1. The sign character 
 = 6r8cm1q | Define \nu_{r,j,s} := (\varepsilon_{S_{js}} \times 1_{S_{(r-j)s}}) \do
 The character $\nu$ | It gives the sign of what happens on the first parts of the blocks, and ignores the other places. | Restricted to a smaller group, a sign is still a sign. | blocks@4,3,6
 = 7jcioyv | This is a linear character on R_{r,j} \wr S_s .
-One-dimensional | Its values are single numbers, $+1$ or $-1$. | That makes the inner product a simple average. | -
+One-dimensional | Its values are single numbers, $+1$ or $-1$. | That makes the inner product a simple average. | blocks@6,3,5
++ Example: $\nu$ of a product is the product of the values, so $(-1)\cdot(-1)=+1$. A character with this property is called linear. The sign of a permutation is the best known example.
 = a3e7a74q | For every 0\le j\le r , f_j(r) is a non-negative integer and \langle \
 Lemma 6.6: the inner product | How often does $\nu$ occur in $\phi$? For odd $j$ the answer is $\binom{f_j}s$, for even $j$ it is $\binom{f_j+s-1}s$. | These are the factors in Theorem 6.3, with $s$ in place of $k_j$. | cycsum@2,3,1
 = 50xf3n1n | As a byproduct, Lemma 6.6 provides a new proof of the non-negativity o
 Remark 6.7: a gain on the side | The lemma shows again that $f_j(r)$ is not negative. | No calculation with divisors is needed for it. | witt@30,6
++ The reason is simple: $f_j(r)$ is shown to say how often one character occurs in another. For $r=30$ and $j=6$ the formula adds and subtracts four terms, for the divisors 1, 2, 3 and 6, yet the answer has to be 0 or more.
 = n61l3k2a | Indeed, if s=1 then \langle \phi_{r,1} \downarrow_{R_{r,j}}^{K_{r,1}},
 Why | For $s=1$ the inner product is $f_j(r)$ itself. An inner product of two characters is a whole number and at least 0. | For $s=1$ there is only one block and nothing to exchange. | witt@12,4
 = w2c62c1r | The rest of this subsection consists of the proofs of Lemma 6.6 and Th
 The rest of Section 6.1 | Two proofs follow: first the lemma, then the theorem. | The first proof is long but uses only simple counting. | telescope@0
 = 1snb3lu1f | In these proofs r , s and j are fixed, unless specified otherwise.
-Fixed letters | During these proofs $r$, $s$ and $j$ do not change. | That allows shorter symbols. | -
+Fixed letters | During these proofs $r$, $s$ and $j$ do not change. | That allows shorter symbols. | wheels@4,3
++ So $Z$, $K$, $R$, $\omega$, $\phi$ and $\nu$ below always belong to the same three numbers. The next sentence gives the list of short names.
 = 2t6fx12g | For convenience, we omit the indices and write Z := Z_{(r^s)} , \omega
 Shorter names: $Z$, $K$, $R$ | The indices are dropped. $Z$ is the wheel group, $K$ the larger group of blocks, $R$ the permutations that respect the two parts of a block. | $Z\subseteq K\subseteq S_n$. | blocks@4,3,6
 @s Z | Short for the centralizer $Z_{(r^s)}$: turning and swapping $s$ wheels of size $r$. | @762
@@ -1092,6 +1141,7 @@ A rule for induced characters | Let $\chi$ be a character of a small group $H$ i
 Equation (15): the induced value | Average over all elements $x$ of $G$: rename $y$ with $x$, and add the value if the result lies in $H$. Or do the same with one $x$ from each coset, without dividing. | Both sums are the same, because elements of one coset give the same value. | inside@4,2
 = 1icexs61d | where T is a full set of right coset representatives of H in G .
 What $T$ is | $G$ is divided into pieces of the size of $H$, called cosets. $T$ takes one element from each piece. | Choosing one element from each piece avoids adding the same value many times. | -
++ Example: $G$ is all 6 permutations of three things and $H$ is the 2 permutations that leave the third in place. There are $6/2=3$ cosets, so $T$ has 3 elements. One for each thing that can stand in the last place.
 = u4g2vk5n | An element of K=S_r\wr S_s can be represented by an s -tuple of elemen
 How to write an element of $K$ | Give for each block a permutation $x_i$ of its places, and one permutation $\sigma$ that says how the blocks move. When two such elements are multiplied, the second list has to be moved along with the blocks first. | That is why the index $\sigma^{-1}(i)$ appears. | telescope@0
 = f58a4d23 | A full set of right coset representatives of {\mathbb Z}_r in S_r is S
@@ -1147,6 +1197,7 @@ Equation (16): the values of $\phi$ | One factor for each cycle of blocks: $\mu(
 > $r=4,\ s=1:\ d=1:\ \tfrac{4!}4=6,\quad d=2:\ -\tfrac{2^2\cdot2!}4=-2,\quad d=4:\ 0$ | the character of degree 6 belonging to the 4-cycles
 = coikd2n | To determine the inner product \langle \phi\downarrow_{R\wr S_{s}}^K,\
 Part 2: the values of $\nu$ | Now the second character. | This character has only the values $+1$ and $-1$. | blocks@6,3,5
++ $\nu$ has two parts. One is the sign of what happens in the first $j$ places of the blocks. The other depends on how the blocks are exchanged. Both give only $+1$ or $-1$.
 = 1vgzljf1u | Let y = (v_1z_1,\ldots, v_sz_s; \sigma)\in R\wr S_s , where v_i\in S_j
 An element that keeps the parts apart | In block $i$ the entry is $v_iz_i$: $v_i$ shuffles the first $j$ places, $z_i$ the other $r-j$. The permutation $\sigma$ moves whole blocks. | Only on such elements both characters are defined. | blocks@6,3,5
 = s2migf3s | Then, by the definition of \nu , \nu(y) = \nu(v_1z_1,\ldots, v_sz_s; \
@@ -1166,7 +1217,8 @@ Choices along a cycle of blocks | Choose all entries but one freely. The last on
 = 1ti2of920 | The choices of d_k for different cycles C_k are independent; the only 
 Independent choices | Each cycle of blocks can have its own $d_k$. The only rule is that $d_k$ divides $r$ and $j$. | Independent choices lead to a product. | cycsum@3,2,0
 = nswieo1j | Using again the equality \sum_{k=1}^{t} (\ell_k - 1) = s-t and Equatio
-Put the two together | Now use the values of $\phi$ and count powers as before. | The powers of $j!(r-j)!$ combine in the same way as the powers of $r$ did. | -
+Put the two together | Now use the values of $\phi$ and count powers as before. | The powers of $j!(r-j)!$ combine in the same way as the powers of $r$ did. | cycsum@3,2,1
++ $\sigma$ has $t$ loops with lengths $\ell_1,\dots,\ell_t$ and $\ell_1+\cdots+\ell_t=s$. Taking 1 off each loop leaves $s-t$. So the power of $j!(r-j)!$ depends only on the number of loops.
 = 1r9ima7db | \begin{aligned} \langle \phi\downarrow_{R\wr S_{s}}^K,\nu \rangle &= \
 The long calculation | Lines 1 to 3: put in the values and the number of choices. The factors $(j!(r-j)!)$ cancel except one for each cycle. Last line: a sum of products over independent choices is a product of sums. All cycles give the same sum, so it stands to the power $t$. | A sum over many choices has become a single number raised to a power. | cycsum@3,2,1
 + The step in the last line is the ordinary rule $(a+b)(a+b)=aa+ab+ba+bb$: all choices of one term from each bracket.
@@ -1190,7 +1242,8 @@ End of the proof of Lemma 6.6 | Take $x=f_j(r)$. For even $j$ the signs disappea
 = izf6pb37 | To prove Theorem 6.3 we need a final ingredient, a combinatorial param
 The last ingredient for Theorem 6.3 | The proof of the theorem also needs a list of <b>double cosets</b>: the essentially different positions of $i$ chosen places relative to the blocks. | Such positions can be described by partitions in a box. | blocks@6,5,13
 = 1moonn854 | The idea and definition of P_{r,s}(i) actually appear already in the w
-Seen before | Giannelli used the same idea in a related question, without the name double cosets. | Mathematicians often meet the same structure in different questions. | -
+Seen before | Giannelli used the same idea in a related question, without the name double cosets. | Mathematicians often meet the same structure in different questions. | partbox@4,3,7
++ The paper takes care to give credit here. The box of partitions is not new, but the reason why it appears, as a list of double cosets, is said more clearly.
 = 1vlhidb2h | An example of a partition of 13 representing a certain (S_6\wr S_5,S_{
 The picture again | Figure 1 with $(5,3,3,2,0)$ stands for 13 chosen places in 5 blocks of 6. | Rows are blocks, and shaded squares are chosen places. | blocks@6,5,13
 = 1k1ral3o | Let n = rs , K = K_{r,s} \cong S_r \wr S_s \le S_n .
@@ -1212,6 +1265,7 @@ The map to a partition | Count how many chosen places lie in each block. Then so
 What kind of list this is | There are $s$ numbers, none larger than $r$, and together they give $i$. | The three facts are the three conditions in Definition 6.1. | partbox@6,5,13
 = 5pogqvf | Thus \gamma \in P_{r,s}(i) .
 So it lies in the box | That is the definition of $P_{r,s}(i)$. | So the map really ends in the set where it should. | partbox@6,5,13
++ The rows of $\gamma$ are the numbers of chosen places in the $s$ blocks. Each is at most $r$, and together they give $i$. In the picture: 13 chosen places in blocks of 6.
 = 6f0etnx | We will show that this map is a bijection.
 Still to show | Same position means same partition, every partition occurs, and different positions have different partitions. | “Bijection” means all three. | blocks@6,5,13
 = e52nin3f | For arbitrary x\in K and y\in S_i\times S_{n-i} we have, for each 1 \l
@@ -1230,6 +1284,7 @@ Different positions differ: step 2 | Exchange the blocks and shuffle inside them
 Step 3 | Now both permutations give the same set of places, so they differ only by an element $y$ that shuffles inside the two groups. | They lie in the same double coset. The lemma is proved. | blocks@6,5,13
 = 120xroit | We are now ready to prove Theorem 6.3.
 Proof of Theorem 6.3 | All parts are ready. | Now they only have to be put together. | split@0
++ Which parts? Mackey’s formula splits $e_i$ into one piece for each $\gamma$. Observation 6.5 splits each piece into factors, one for each $j$. Lemma 6.6 gives the value of each factor. Multiply and add.
 = c8rr2e2b | The proof applies Lemma 6.8 and the explicit bijection described in it
 What is used | The list of positions from Lemma 6.8 and the inner products from Lemma 6.6. | One gives the list of terms, the other the value of each. | split@1
 = flsocd1f | Recall that n=rs , K=K_{r,s}\cong S_r\wr S_s\leq S_n and \psi = \phi\u
@@ -1254,12 +1309,14 @@ The overlap of the two groups | A permutation that keeps blocks <b>and</b> chose
 The sign character splits | On each factor the sign of the chosen places is exactly the character $\nu_{r,j,k_j}$ from Lemma 6.6. | The sign of a permutation that acts on separate parts is the product of the signs. | split@2
 = 1nwwu5m18 | Note that, by Observation 6.5, \phi_{r,s} factors similarly.
 The other character splits too | That was Observation 6.5. | Therefore the whole inner product can be split. | split@2
++ So both characters in the inner product are products over the same groups of blocks. An average over a product of groups is then the product of the averages.
 = 3akscj12 | Therefore the corresponding summand in (17) is
 So the term is a product | The two characters both split into parts, one for each group of blocks with the same count $j$. So the term of (17) for this position splits too. | One inner product for each row length $j$. | split@2
 = oa1ugu48 | \langle \phi^g\downarrow^{K^g}_{K^g \cap (S_i \times S_{n-i})}, (\vare
 Equation (18) | The big inner product is a product of small ones, one for each $j$. | An inner product on a product of groups is the product of the inner products. | split@2
 = 1wdgsk1c | We have already computed these inner products in Lemma 6.6.
 They are known | Lemma 6.6 gives each of them. | In it, $s$ is now $k_j$. | cycsum@2,3,1
++ Example with $r=4$ and $\gamma=(2,2)$: here $k_2=2$ and $f_2(4)=2$. For even $j$ kinds may repeat, so the factor is $\binom{2+2-1}2=3$.
 = 1qa9gcl4j | By (17), (18), Lemma 6.6 and Definition 5.3 we obtain e_{i,(r^s)} = \l
 The formula of Theorem 6.3 | Put the results of Lemma 6.6 into the product, then add over all partitions $\gamma$. | The theorem is proved. | partbox@4,3,7
 = y8dclo2q | If s=1 then P_{r,1}(i) contains (for 0 \le i \le r ) a unique partitio
@@ -1268,6 +1325,7 @@ One cycle: only one partition | For $s=1$ the box has one row. Only one partitio
 So $e_i=f_i(r)$ | The binomial number with 1 below is the upper number itself, and the two signs cancel. | That is Proposition 5.5. | partbox@6,1,3
 = g6xabem | block 6.2. A product formula
 Section 6.2: a product formula | The sum over partitions becomes a product. | Products are much easier to divide than sums. | grid@4,0
++ The trick: put a power of $x$ on the size $i$ and a power of $y$ on the number of cycles $s$. Then choosing a partition is the same as choosing one term from each factor of a product, one factor for each $j$.
 = 1yhjrkn1z | Now we derive a restatement of Theorem 6.3 as a product formula for fo
 The idea of the product | Choices for different row lengths are independent. So the series is a product, one factor for each length $j$. | The same idea turns the number of partitions into Euler’s product. | grid@4,0,2
 = 1a5fqsg1u | For a positive integer r , define the formal power series E_r(x,y) := 
@@ -1295,17 +1353,22 @@ The hook numbers | So there is a single hook number: 1 at the place $2s-1$. | At
 > $(2,2):\ x^3,\qquad(3,3):\ x^3$ | the same polynomial for both, but for $n=4$ and $n=6$
 = z0ety8k | block 6.3. Non-negativity
 Section 6.3: no negative numbers | The last step of the main proof. | Everything before was preparation for this page. | grid@4,2
++ The product has to be divided by $1+x$ twice in effect: once to get from the $e_i$ to the hook numbers, and once more for the test of Lemma 1.7. The page shows how a factor can be split so that no minus sign is left.
 = 1rqv0wdu | Now we are ready to prove Theorem 1.10.
 Theorem 1.10 comes now | Everything is ready. | The proof takes less than a page. | factor@1
++ The key: for each $s$ the coefficient of $y^s$ in the product, divided by $(1+x)^2$, is a polynomial without negative coefficients. For $r=4$, $s=2$ the hook polynomial $2x^3+2x^4$ becomes $2x^3$ after the division by $1+x$.
 = 1vyb9kcq | Assume that r is not square-free.
 The assumption | A square divides $r$. | Only then Section 5 gives a second factor $1+x$. | square@12
++ The first such lengths are 4, 8, 9, 12, 16, 18, 20. In Section 5 the polynomial $F_r$ could be divided by $(1+x)^2$ exactly for them. This is used again now, for all $s$ at once.
 = 1uo9yad1b | Recall, from Definition 5.7, the notation F_r(x) := \sum_{j=0}^{r} f_j
 Reminder: the polynomial $F_r$ | $F_r$ is the polynomial with the coefficients $f_j(r)$. | Its coefficients are the exponents in the product formula. | layers@8,0
++ For $r=8$: $F_8=x+4x^2+7x^3+8x^4+7x^5+4x^6+x^7$. It can be divided by $(1+x)^2$. The quotient is $G_8=x+2x^2+2x^3+2x^4+x^5$.
 = c1ycke37 | By Proposition 5.1 and Corollary 5.8 we may write F_r(x) = (1+x)^2 G_r
 Use the case of one cycle | Section 5 showed that $F_r$ can be divided by $1+x$ twice, and that the result $G_r$ has no negative coefficient. | One factor comes from Corollary 5.8, the other from Proposition 5.1. | layers@8,2
 > $F_4(x)=x+2x^2+x^3=(1+x)^2\cdot x$ | so $G_4(x)=x$
 = 18yhddbh | Let g_j(r) := 0 for j < 0 or j > r-2 .
-Outside the range | Coefficients that do not exist are set to 0. | So the next formula can be written for all $j$ without exceptions. | -
+Outside the range | Coefficients that do not exist are set to 0. | So the next formula can be written for all $j$ without exceptions. | layers@8,2
++ $G_r$ has degree at most $r-2$, two less than $F_r$, because $(1+x)^2$ has degree 2. The formula $f_j=g_j+2g_{j-1}+g_{j-2}$ reaches beyond both ends of the list, and there it finds zeros.
 = uzjkeyv | Then f_j(r) = g_j(r) + 2g_{j-1}(r) + g_{j-2}(r) \qquad (\forall j).
 Multiply back | $(1+x)^2=1+2x+x^2$. So each $f_j$ is $g_j$ plus twice its neighbour plus the one after that. | This is the pattern $1,2,1$ of Pascal’s triangle. | layers@8,2
 = 1adjzbem | Therefore, by Corollary 6.9,
@@ -1333,14 +1396,17 @@ What is shown | The value on the big cycle (Lemma 3.5) and the formula for $e_i$
 The major index | Add up the places of all descents. | It is named after Percy MacMahon, who was a major in the army. | hooktab@6:2,5
 > $\operatorname{maj}([2,4,1,3])=2,\qquad \operatorname{maj}([4,3,2,1])=1+2+3=6$ | places, not values, are added
 = z22gv9z | The following identity is due to Garsia [13].
-Whose identity | It is from a paper of Adriano Garsia from 1990. | In that paper the identity comes from the study of free Lie algebras. | -
+Whose identity | It is from a paper of Adriano Garsia from 1990. | In that paper the identity comes from the study of free Lie algebras. | garsia@3.1
++ The identity adds up $\zeta^{\operatorname{maj}(\pi)}$ over all permutations of one cycle type. $\operatorname{maj}$ is the sum of the places where the list goes down. Nearly all types give 0.
 = b6b0ak16 | A purely combinatorial proof was given by Wachs [40].
-Another proof | Michelle Wachs proved it by pure counting. | “Purely combinatorial” means: no characters, only counting. | -
+Another proof | Michelle Wachs proved it by pure counting. | “Purely combinatorial” means: no characters, only counting. | roots@6
++ How can one see by counting that a sum of arrows is 0? By sorting the permutations into groups whose arrows point evenly in all directions. Such a group always cancels.
 = p6l5w54z | For every partition \lambda\vdash n , \sum_{\pi \in \mathcal C_\lambda
 Proposition 7.1: Garsia’s identity | Give each permutation of the family an arrow: the root of unity $\zeta$ to the power of its major index. Add all arrows. If all cycles have length $r$, the sum is $\mu(r)$. Otherwise it is 0. | It is the same rule as in Lemma 3.5. | garsia@2.2
 > $(2,2):\ \operatorname{maj}=2,4,6,\quad i^2+i^4+i^6=-1+1-1=-1=\mu(2)$ | three permutations, with $n=4$ and $\zeta=i$
 = 1dbabtb1d | The following lemma follows from the work of Stembridge [34].
-Where the next lemma comes from | From work of Stembridge on roots of unity. | The paper is from 1989, before the Gessel–Reutenauer theorem was published. | -
+Where the next lemma comes from | From work of Stembridge on roots of unity. | The paper is from 1989, before the Gessel–Reutenauer theorem was published. | garsia@2.2
++ Stembridge looked at what happens when $q$ is replaced by a root of unity in formulas that count tableaux by their major index. Often the result is a value of a character. The next lemma is of this kind.
 = jody8p5q | For every Schur-positive set \mathcal A\subseteq S_n with associated S
 Lemma 7.2: value on a big cycle | For every Schur-positive set, the value of its character on one big cycle is the sum of these arrows. | So the major index knows the character value. | garsia@3.1
 = 1lmw8q926 | First, recall the definition of the descent set of standard Young tabl
@@ -1360,12 +1426,15 @@ Two statements become one | Two known statements turn out to be the same. | Neit
 Corollary 7.3 | Lemma 3.5 and Garsia’s identity say the same thing in two languages. | If you have proved one, you have the other. | garsia@2.2.2
 = dfbbp94d | By the Gessel–Reutenauer Theorem (Theorem 2.10), for every \lambda \vd
 Proof: conjugacy classes are Schur-positive | Their character is $\psi^\lambda$. | This is the condition in Lemma 7.2. | tally@4
++ So the lemma may be used with $\mathcal A=\mathcal C_\lambda$ and $\phi=\psi^\lambda$. It then gives the value of $\psi^\lambda$ at the big cycle as a sum of arrows.
 = 1lurxj125 | Letting \mathcal A = \mathcal C_\lambda in Lemma 7.2, Proposition 7.1 
 Proof: use Lemma 7.2 | For $\mathcal A=\mathcal C_\lambda$ the sum of arrows is the value of $\psi^\lambda$ on the big cycle. | One side is Garsia’s sum, the other is the value from Lemma 3.5. | inside@4,3
 = 25ty3p3e | There is a combinatorial description, due to Schocker, of the multipli
-What about all shapes? | Schocker has a formula for the multiplicity of every irreducible character in $\psi^\lambda$. | It holds for every cycle type and every shape. | -
+What about all shapes? | Schocker has a formula for the multiplicity of every irreducible character in $\psi^\lambda$. | It holds for every cycle type and every shape. | tally@4
++ For the 4-cycles the answer is short: $\chi^{(3,1)}$ and $\chi^{(2,1,1)}$ occur once each, and the other three shapes do not occur.
 = 1b8wybb20 | In its full generality it is too complicated to be presented here, see
-It is long | The authors do not print it, because it is too complicated for this place. | It also has negative terms, so it is no solution of Thrall’s problem. | -
+It is long | The authors do not print it, because it is too complicated for this place. | It also has negative terms, so it is no solution of Thrall’s problem. | hook@7,3,1
++ The present paper is happy with less: only hooks, but for them a formula without surprises. It turned out that hooks are all one needs for cyclic descents.
 = yw6kyq36 | The special case of a full cycle, \lambda=(n) (for which \psi^{(n)} = 
 One case is simple | For one single cycle Kraśkiewicz and Weyman found a beautiful rule. | This case is where the name “Lie character” comes from. | sums@6,3,1
 = 1x3esle3p | For every partition \nu\vdash n , the multiplicity m_{\nu,(n)} := \lan
@@ -1400,32 +1469,41 @@ Pick out one class | “Fourier inversion” is a filter: average over all roots
 The calculation | Line 1: the filter for the class 1. Line 2: sort the $j$ by the order $d$ of $\omega^j$ and use the formula from before. Line 3: the sum of all roots of order $d$ is $\mu(d)$. Line 4: the binomial theorem. | Compare the coefficients of $x^k$, and the proposition is proved. | filter@6,1
 = b1tpnh14 | Proposition 5.5 is equivalent to Proposition 7.6.
 Observation 7.7 | Two propositions say the same. | So there is a proof by counting for the formula with characters. | sums@6,3,1
++ Proposition 5.5 speaks of characters: how often does a near-hook occur? Proposition 7.6 speaks of sums: how many sets of $k$ numbers leave remainder 1? For $n=6$, $k=3$ both answers are 3.
 = tx1kb33b | By considering separately the cases a_k < n and a_k = n , Corollary 7.
 Is $n$ in the set or not? | Sets without $n$ are counted by $m_k$. If $n$ is in the set, take it out: the remainder does not change, and $k-1$ numbers are left, counted by $m_{k-1}$. | Together $m_k+m_{k-1}=e_k$. | sums@6,3,1
 = 11wvv5o2c | By Proposition 5.5 and Definition 5.3, e_{k,(n)} = f_k(n) = \sum_{d¦(n
 Now use $e_k=f_k(n)$ | That is Proposition 5.5, and it gives the formula of Proposition 7.6. | The two sides are $e_k$, computed in two ways. | witt@6,3
 = 1r47mhjt | The opposite direction is similar.
-And back | The steps can be read in the other direction as well. | Start with Proposition 7.6 and subtract neighbours. | -
+And back | The steps can be read in the other direction as well. | Start with Proposition 7.6 and subtract neighbours. | layers@6,1
++ If all near-hook numbers $e_k$ are known, the hook numbers follow one after another: $m_0=e_0$, $m_1=e_1-m_0$, $m_2=e_2-m_1$. For $n=6$: $0,1,3-1=2,3-2=1,2-1=1,1-1=0$.
 = 1j7mgi72y | Noting that Proposition 5.5 is the special case s=1 of Theorem 6.3, on
 Remark 7.8: a consequence | Proposition 5.5 is the case $s=1$ of Theorem 6.3. So Proposition 7.6 follows from that theorem. | This is a proof with characters of a statement about sums of numbers. | partbox@6,1,3
++ So Theorem 6.3 is the most general of these statements. Take $s=1$ and get the formula for one cycle. Translate it with the Gessel–Reutenauer theorem and get the statement about sums.
 = a0vcdp37 | It remains a challenge to find such a direct link between Schocker’s g
-An open link | For more than one cycle, Schocker’s formula and Theorem 6.3 describe the same numbers. Nobody has yet found a direct way from one to the other. | A link of this kind could explain the signs in Schocker’s formula. | -
+An open link | For more than one cycle, Schocker’s formula and Theorem 6.3 describe the same numbers. Nobody has yet found a direct way from one to the other. | A link of this kind could explain the signs in Schocker’s formula. | partbox@4,2,4
++ The authors’ formula for $(4,4)$ and $e_4$, for example, adds $1+3=4$. Schocker’s formula must also give 4, but with plus and minus signs. Why the signs cancel is what one would like to see.
 = pau7i4l | Proposition 5.5 is not new.
 Remark 7.9: credit | The formula for one cycle was known before. | The authors list who had it before them. | witt@6,3
++ Proposition 5.5 says: for one cycle of length $r$, the near-hook number $e_j$ equals $f_j(r)$. In the picture $r=6$ and $j=3$: the divisors 1 and 3 give $(20-2)/6=3$. The remark names two earlier sources, a 2019 result on descents of cyclic permutations and an older argument with symmetric functions.
 = xukpnx7d | For example, by the Gessel–Reutenauer Theorem (Theorem 2.10) together 
 An equivalent formula | The number of $n$-cycles with descents exactly at $1,\dots,j$ is the hook number $m_j$. So the formula for it should be the one of Lemma 5.11. | Here the printed formula seems to contain a slip. Instead of $\binom{n-1}{j-1}$ it should have $\binom{n/d-1}{\lfloor j/d\rfloor}$. | mid@4
 > $n=4,\ j=1:\ \tfrac14(1+1)=\tfrac12\ \text{as printed},\qquad \tfrac14(3+1)=1\ \text{as in Lemma 5.11}$ | only $4123$ has descent set $\{1\}$, so 1 is right
 + We compared both versions with a direct count for $n$ from 2 to 8. The version of Lemma 5.11 always agrees. The printed one does not.
 = 1krw7zq28 | An older proof was presented to us by Sheila Sundaram [37], deducing P
-An older proof | Sheila Sundaram deduced it from a lemma in an earlier paper, on the homology of partially ordered sets of partitions. | The remark is based on a personal message, as reference [37] says. | -
+An older proof | Sheila Sundaram deduced it from a lemma in an earlier paper, on the homology of partially ordered sets of partitions. | The remark is based on a personal message, as reference [37] says. | loops@6
++ A partition of a set can be refined by cutting blocks. All partitions of $n$ things form a landscape of this kind, and its “holes” carry the Lie character of the $n$-cycles, up to a sign. This is how the older lemma comes into play.
 = 1hnhmkw2c | The reader is referred to [12] for further discussion and relations to
-Where to read more | The paper of Elizalde and Troyka also explains the link with <b>Lyndon words</b>, words that come first among all their rotations. | Lyndon words and single cycles are both counted with the Möbius function. | -
+Where to read more | The paper of Elizalde and Troyka also explains the link with <b>Lyndon words</b>, words that come first among all their rotations. | Lyndon words and single cycles are both counted with the Möbius function. | witt@4,2
++ Example with two letters and length 4: $aaab$, $aabb$ and $abbb$ are Lyndon words. That makes 3, and the formula gives $(2^4-2^2)/4=3$.
 = q06ndkt | block 7.2. Cellini’s cyclic descents
 Section 7.2: Cellini’s marks | Why is a new rule needed at all? | The first example already showed the trouble. | cellini@4
++ Cellini compares the last number with the first. On all permutations together this can be turned round. On a single conjugacy class it often cannot, and this section shows for which classes it fails.
 = ux5dmz3d | In this subsection it is shown that the apparently natural approach do
 What Section 7.2 shows | Cellini’s rule is natural, but it does not give a cyclic extension on many conjugacy classes. | “Natural” here means: it works for the full symmetric group. | cellini@3.1.1
 = 181g73i3p | Recall the original notion of cyclic descent set defined by Cellini [8
 Reminder: Cellini’s rule | Compare each number with the next one, and the last with the first. | The set depends only on the list and not on the family. | marks@2413
++ Example $[2,4,1,3]$: 4 to 1 goes down at place 2, and the step back from 3 to 2 goes down at place 4. So Cellini’s set is $\{2,4\}$.
 = 19sg1tg4h | Elizalde and Roichman [6] presented several subsets of S_n on which th
 Where it does work | For some other sets of permutations the family of Cellini’s sets is closed under turning. | The text names Elizalde and Roichman. The paper with number [6] is by Bloom, Elizalde and Roichman. | cellini@2.1
 = 1wbr57l1o | However, as we shall see, many conjugacy classes do not have this prop
@@ -1434,10 +1512,12 @@ But not here | For many conjugacy classes a turned set is missing. | One missing
 A guess | Only two conjugacy classes seem to work. This is a conjecture, not a theorem. | The guess is stated as Conjecture 7.12. | cellini@3.1
 = 15oqhq2p | Here are some partial results.
 What can be proved | Two propositions follow. | They cover equal cycles, and one cycle with fixed points. | cellini@3.1.1
++ Each proof uses the same method. Find one permutation in the family whose set of marks, shifted by one, belongs to no permutation in the family.
 = 1gyrf112v | For n = rs > 1 , the image of Cellini’s cyclic descent map on any conj
 Proposition 7.10: equal cycles fail | If all cycles have the same length, Cellini’s sets cannot be turned inside the family. | This holds for good and bad families alike. | cellini@2.2
 = 1iq10hq17 | Recall the notation \mathcal C_\lambda from Section 2.
 Notation for Proposition 7.10 | $\mathcal C_\lambda$ is the family with the cycle lengths $\lambda$. | $n=rs$ is larger than 1, so the family is not trivial. | -
++ It holds all permutations with $s$ cycles of length $r$. For $r=3$, $s=1$ there are two: $231$ and $312$.
 = v5thso1l | For r=1 and n = s > 1 , \mathcal C_{(1^n)} consists of the identity pe
 The simplest case | If all cycles have length 1, the family has only one member: $[1,2,\dots,n]$. | This is the identity permutation. | marks@12345
 = 1hi44yj2e | Cellini’s \operatorname{CDes}(id) is the singleton \{n\} and, for n > 
@@ -1455,10 +1535,12 @@ Turn the set | Turn $\{n-s\}$ often enough, and it becomes $\{n\}$. If the famil
 Who has the set $\{n\}$? | A list that goes down only at the very end must rise all the way: it is $[1,2,\dots,n]$. Its cycles have length 1, not $r$. | The last number must be larger than the first, and all other steps go up. | marks@123456
 = fk1ya1k | This is a contradiction.
 Contradiction | So the family is not closed under turning. | The assumption “closed under turning” was wrong. | cellini@3.3
++ One missing set is enough. If a family is closed under turning, then with every set of marks all its shifts must be there, and equally often.
 = 15ygbnd3o | For n > 1 , the image of Cellini’s cyclic descent map on any conjugacy
 Proposition 7.11: one $k$-cycle fails too | Take the permutations with one cycle of length $k$ and all other numbers fixed. Except in two small cases, Cellini’s sets cannot be turned. | The exceptions are $(2,1)$ and $(3,1)$. | cellini@3.1.1
 = zy02fi1c | Letting r=n in Proposition 7.10, statement holds on n -cycles.
 The case $k=n$ | It is Proposition 7.10 with one cycle. | $k=n$ means $s=1$ and $r=n$. | cellini@4
++ Then there are no fixed points at all, and the claim is about the big cycles alone. For $n=4$ the first picture of the paper showed it: three of the shifted sets are missing.
 = 77yc9p1p | For k<n let \sigma\in \mathcal C_{(k,1^{n-k})} be the permutation [k,1
 A special $k$-cycle | The number $k$ moves to the front, and $1,\dots,k-1$ each move one place on. All larger numbers stay. | In cycle form it is $1\to k\to k-1\to\cdots\to2\to1$. | marks@31245
 = 1svt3j6r | Then \operatorname{CDes}(\sigma)=\{1,n\} .
@@ -1495,11 +1577,13 @@ Section 7.3: the same backwards | For which families is the list of hook numbers
 What palindromic means | The first number equals the last, the second equals the last but one, and so on. | Words like “level” have the same property. | mirror@4,1
 > $0,1,3,4,4,3,1,0$ | the list for one cycle of length 8
 = 1nfo692g | For a partition \lambda\vdash n recall the notation m_{k,\lambda} := \
-Reminder: hook numbers of a family | $m_{k,\lambda}$ is the hook number of the family. | The list has $n$ entries, for $k=0,\dots,n-1$. | -
+Reminder: hook numbers of a family | $m_{k,\lambda}$ is the hook number of the family. | The list has $n$ entries, for $k=0,\dots,n-1$. | hooktab@6:2,5
++ For $\lambda=(4,2)$ the list is $0,0,1,2,1,0$. It adds up to 4: so many permutations of this type go down exactly at the places $1,\dots,k$ for some $k$.
 = oh0v59z | In this subsection we prove the following.
 The aim | A full answer for families with equal cycles. | The answer depends only on the remainder of $r$ after division by 4, and on whether $s$ is 1. | mirror@9,1
 = 232a041g | Consider the partition \lambda = (r^s) for positive integers r and s .
 Proposition 7.13: the setting | $s$ cycles of the same length $r$. | All families with different cycle lengths are left aside. | mirror@4,2
++ The question: is the list of hook numbers the same from both ends? For $r=4$ and $s=2$ it is $0,0,0,2,2,0,0,0$, and the answer is yes.
 = 16uv9nc2s | If s=1 then the hook-multiplicity sequence m_{0,(r)},\,m_{1, (r)},\ldo
 Part 1: one cycle | The list is a palindrome if $r$ is odd or a multiple of 4. For $r=2,6,10,14,\dots$ it is not. | The sign in the definition of $f_j$ makes the difference. | mirror@6,1
 > $r=6:\ 0,1,2,1,1,0$ | backwards it reads $0,1,1,2,1,0$
@@ -1508,8 +1592,10 @@ Part 2: several cycles | Now only the multiples of 4 work. Odd lengths fail too.
 > $(5,5):\ 0,0,0,2,3,2,1,1,0,0$ | not the same backwards, although 5 is odd
 = mkvkqmh | Assume first that s=1 .
 Proof of part 1 | Start with one cycle. | There are three cases: $r$ odd, $r$ a multiple of 4, and $r=2,6,10,\dots$ | mirror@8,1
++ Results for one cycle: $r=8$ gives $0,1,3,4,4,3,1,0$ and $r=9$ gives $0,1,3,6,8,6,3,1,0$. Both are palindromes. $r=6$ gives $0,1,2,1,1,0$, which is none.
 = lj4myk1e | Recall the notations M_{(r)}(x) := \sum_{j=0}^{r-1} m_{j,(r)}x^j and F
 Two polynomials | $M$ holds the hook numbers, $F_r$ holds the $f_j$. | They are linked by the factor $1+x$. | layers@8,1
++ If $F_r$ is a palindrome, so is $F_r/(1+x)$, because $1+x$ itself reads the same from both ends. So it is enough to look at the numbers $f_j(r)$.
 = 1rdyjck1c | Hence M_{(r)}(x) is palindromic if and only if F_r(x) is palindromic.
 It is enough to look at $F_r$ | $F_r=(1+x)M$, and $1+x$ reads the same backwards. So $M$ is a palindrome exactly if $F_r$ is. | The product of two palindromic polynomials is palindromic again. | layers@8,1
 = 1md67km1k | If r is odd then, for every j , every divisor d¦(r,j) is odd, hence (d
@@ -1522,8 +1608,10 @@ Now multiples of 4 | Here even divisors occur, and with them signs. | The signs 
 Divisors that do not count | If 4 divides $d$, then $\mu(d)=0$. | So only divisors that contain the prime 2 at most once are left. | square@8
 = 1kkagah41 | \begin{aligned} f_j(r) &= \sum_{d¦(r,j)} \frac{\mu(d)(-1)^{(d+1)j/d}}{
 Two kinds of divisors are left | The odd ones, and those that are twice an odd number. | Each kind is looked at separately. | witt@12,6
++ Example $r=12$, $j=6$: the common divisors are 1, 2, 3 and 6. A divisor like 4 would drop out anyway, because $\mu(4)=0$. Odd: 1 and 3. Twice odd: 2 and 6.
 = 1ttinwft | Again, if d¦(r,j) is odd then (d+1)j/d is even.
 Odd divisors | As before, they have no sign. | The mirror argument for odd $r$ can be used again. | witt@12,3
++ If $d$ is odd, $d+1$ is even, so $(-1)^{(d+1)j/d}=1$. And $\binom{r/d}{j/d}=\binom{r/d}{(r-j)/d}$. So these terms are the same for $j$ and $r-j$.
 = lqrkd81c | If d \equiv 2 \pmod 4 then (-1)^{(d+1)j/d} (-1)^{(d+1)(r-j)/d} = (-1)^
 Divisors that are twice an odd number | Multiply the signs for $j$ and for $r-j$. The exponents add up to $(d+1)r/d$. Since 4 divides $r$ and $d$ contains only one 2, $r/d$ is even, and the product is $+1$. | $(d+1)$ is odd here, so the sign depends only on $j/d$. | witt@12,6
 = 60jg20y | It follows that (-1)^{(d+1)j/d} = (-1)^{(d+1)(r-j)/d} in this case.
@@ -1539,6 +1627,7 @@ Why $r=6,10,14,\dots$ fail | One pair of numbers is enough. For $j=2$ the diviso
 > $r=6:\ f_2=\tfrac{15+3}6=3,\quad f_4=\tfrac{15-3}6=2$ | the sign makes the difference
 = t9zfa0f | Assume now that s > 1 .
 Proof of part 2 | Now at least two cycles. | The hook numbers now come from the sum over partitions. | mirror@4,2
++ The claim changes for $s>1$: now only multiples of 4 give palindromes. For $r=6$, $s=2$ the list is $0,0,0,3,6,5,5,4,2,0,0,0$. From the other end it starts $0,0,0,2,4,5$.
 = 1dl3j5x14 | By Equation (9), \sum_{j=0}^{rs} e_{j,(r^s)}x^j = (1+x) \sum_{j=0}^{rs
 Again go to the sums | The polynomial of the $e_i$ is $1+x$ times that of the $m_i$. | This is again the exchange rate between hooks and near-hooks. | grid@4,0
 = 2uwin329 | Thus the sequence m_{0,(r^s)}, \ldots m_{rs-1,(r^s)} is palindromic if
@@ -1547,11 +1636,13 @@ It is enough to look at the $e_i$ | One list is a palindrome exactly if the othe
 The claim for several cycles | Only the multiples of 4 work. | So for $s>1$ the odd numbers are out, although they were fine for $s=1$. | mirror@4,2
 = i46wdmr | Assume first that r \equiv 0 \pmod 4 .
 First direction | Let 4 divide $r$. | In this case part 1 can be used for the numbers $f_j$. | mirror@4,3
++ Every partition $\gamma$ in the box has a partner: replace each row $j$ by $r-j$. The number of boxes $i$ becomes $rs-i$. The plan is to show that partners contribute the same.
 = t2ucoc62 | Following Definition 6.1, for each partition \gamma = (\gamma_1, \ldot
 The complement | Turn the box round and look at the empty squares. They form a partition again: rows of length $j$ become rows of length $r-j$. It has $rs-i$ squares. | This gives a pairing between $P_{r,s}(i)$ and $P_{r,s}(rs-i)$. | partbox@4,3,7
 > $r=6:\ (5,3,3,2,0)\to(6,4,3,3,1)$ | $13$ squares and $30-13=17$ squares
 = 5r487l1j | Since r \equiv 0 \pmod 4 , f_j(r) = f_{r-j}(r) (0 \le j \le r) , by Pa
 Equal numbers | By part 1, $f_j=f_{r-j}$. | This is where the multiple of 4 is needed. | layers@8,0
++ Example $r=8$: $f=0,1,4,7,8,7,4,1,0$. For $r=6$ it would fail: $f=0,1,3,3,2,1,0$, and $f_2=3$ but $f_4=2$.
 = u2s8181p | In addition, j+1 and r-j+1 have the same parity when r is even and j i
 Equal parity | If $r$ is even, $j$ and $r-j$ are both odd or both even. So the same kind of choice (with or without repeats) applies. | For odd $r$ this fails, and that is why odd $r$ will not work. | partbox@4,3,7
 = 1vo6h961o | Using Proposition 6.3, it follows that for r\equiv 0 \pmod 4 and any 0
@@ -1560,6 +1651,7 @@ Use Theorem 6.3 | Every partition and its complement give the same product. | Th
 The mirror for several cycles, written out | Exchange each partition for its complement in the formula. The sum for $i$ becomes the sum for $rs-i$. | $k_j$ of the complement is $k_{r-j}$ of the original. | mirror@4,3
 = vvcnftv | proving palindromicity in this case.
 First direction done | For multiples of 4 the list is a palindrome. | It is true for every number of cycles. | mirror@8,2
++ Check with $r=8$, $s=2$: $0,0,0,4,13,23,37,51,51,37,23,13,4,0,0,0$. The two halves mirror each other.
 = 1elkumx29 | For the converse, consider again the explicit formula for e_{i,(r^s)} 
 Only multiples of 4 work: the other direction | Now show that all other $r$ fail. We use the formula once more. | To show that a list is no palindrome, one pair of different numbers is enough. | mirror@5,2
 = 8rzicn19 | Each summand corresponds to a partition \gamma \in P_{r,s}(i) .
@@ -1568,6 +1660,7 @@ One term for each partition | In the formula for $e_i$ each partition $\gamma$ i
 When a term is 0 | A length $j$ that occurs too often, or an even $j$ with $f_j=0$, makes the product 0. | So most partitions in the box do not count at all. | partbox@6,2,3
 = ard9rc1p | We have f_0(r) = 0 for r>1 , f_r(r) = 0 for r>2 , and f_1(r) = f_{r-1}
 The ends of the list $f$ | $f_0=0$, $f_r=0$, and $f_1=f_{r-1}=1$, for $r$ larger than 2. | These values were found in Observation 5.4. | layers@9,0
++ $f_1(r)=1$ is quick to see: only $d=1$ divides 1, and $\binom r1/r=1$. In the same way $\binom r{r-1}/r=1$ for $f_{r-1}$.
 = 148kjf83s | It follows that for \gamma \in P_{r,s}(i) to contribute a nonzero summ
 Which partitions can count | No empty row, no full row, and at most one row of length 1. If $r-1$ is odd, also at most one row of length $r-1$. | With so few possibilities the ends of the list can be computed by hand. | partbox@6,2,3
 = w9p73cm | Assume first that r>1 is odd.
@@ -1592,6 +1685,7 @@ Left end for $r=6,10,\dots$ | No empty row and at most one row of length 1. So t
 Right end for these $r$ | The same with the lengths $r-1$ and $r-2$. Now $f_{r-2}$ counts. | $r-1$ is odd here, so again only one such row is allowed. | partbox@6,2,9
 = z2w4qh1z | Recall, from Part 1 of the current proof, that for r \equiv 2 \pmod 4 
 The two numbers differ | From part 1: $f_2$ is larger than $f_{r-2}$ by 1. | $\frac r2$ against $\frac{r-2}2$. | witt@6,2
++ For $r=6$: $f_2=3$ and $f_4=2$. The difference comes from the divisor $d=2$, which has a sign for $j=2$ and the opposite one for $j=4$.
 = 5bif1a26 | Therefore e_{2s-1,(r^s)} = \binom{f_2(r)+s-2}{s-1} > \binom{f_{r-2}(r)
 So the ends differ | The left number is larger than the right one. | A binomial number with 1 more on top is larger, since $s-1$ is at least 1. | mirror@6,2
 > $r=6,\ s=2:\ e_3=3>2=e_9$ | not a palindrome
@@ -1599,10 +1693,13 @@ So the ends differ | The left number is larger than the right one. | A binomial 
 $r=2$ | By Remark 6.10 only the last two numbers are not 0. | The first two numbers are 0 and the last two are 1. | grid@2,0
 = 8r6ad8l.2 | This completes the proof.
 The proof is complete | All lengths have been treated. | For $s>1$ only the multiples of 4 passed. | mirror@4,2
++ The final answer: one cycle gives a palindrome if $r$ is odd or a multiple of 4. Two or more cycles give one only if $r$ is a multiple of 4.
 = 2f7wwwx | block 8. Final remarks and open problems
 Section 8: what is open | Two conjectures and one problem. | Everything before this section is proved. What follows is not. | logc@6,1
++ The evidence is a computer check, not a proof. A conjecture may hold for thousands of cases and still be false. So nothing in this section may be used as a fact.
 = 1no390w1h | Recall the notation m_{k,\lambda}:= \langle \psi^{\lambda},\chi^{(n-k,
 Reminder: the numbers in question | The hook numbers of a family. | They are what the conjectures are about. | hook@7,3,0
++ For 7 letters and the hook with 3 boxes below the corner: count the permutations in the family that go down at the places 1, 2, 3 and nowhere else.
 = 14gpgpy3f | By Proposition 5.2, the hook-multiplicity sequence m_{0,(n)},\,m_{1,(n
 From one cycle to all types | For one cycle the numbers go up and then down. The authors believe that this holds for every cycle type. | The proof for one cycle used an exact formula with one large term. For other types there is no such formula. | mid@12
 = 1y82fzn28 | For every partition \lambda \vdash n , the sequence m_{0,\lambda},m_{1
@@ -1623,6 +1720,7 @@ Conjecture 8.2 | For equal cycles of even length, except length 6, the hook numb
 > $r=6:\ 1,2,1,1:\quad 1^2<2\cdot1$ | the third number is too small
 = 10zlex517 | Conjecture 8.2 was verified for all r\leq 40 and s\leq 5 .
 How well Conjecture 8.2 is tested | For all even $r$ up to 40 and $s$ up to 5. | We repeated this check too. | logc@10,2
++ That makes 20 even lengths with 5 values of $s$ each, 100 lists. The longest has $40\cdot5=200$ entries. In all of them the strong form of “rise once, fall once” holds.
 = i2ria31h | Finally, recall that our proof of Theorem 1.5 is not constructive.
 No recipe yet | The proof shows by counting that good marks exist. It does not say which. | Matching permutations with tableaux can be done in many ways, and none is singled out. | six@1
 = 1yqde5k1g | We conclude the paper with the following challenging problem.
@@ -1635,12 +1733,16 @@ One part is solved | For permutations made of 2-cycles and fixed points, called 
 The tableaux version is solved | Huang gave a rule for tableaux of every shape that is not a ribbon. | So there is hope for permutations too. | ribbon@2
 = l8wqgrl | block Acknowledgements
 Acknowledgements | Thanks to people and institutions. |  | -
++ This part is not about mathematics, but it shows how such a paper comes about: conversations, visits and hints from colleagues.
 = 3a4hzv2d | The second author is grateful for the hospitality of Bar-Ilan Universi
 Thanks for hospitality | One author spent a research year at Bar-Ilan University in Israel. |  | -
++ A sabbatical is a year without teaching, for research only. Two of the authors, Ron Adin and Yuval Roichman, work at Bar-Ilan University.
 = hsaeqq4h | Special thanks are due to Jan Saxl, whose personality influenced the d
 In memory of a teacher | The paper is dedicated in spirit to Jan Saxl. A paper that Saxl wrote with two colleagues uses a higher Lie character in a clever way, and it inspired this one. |  | -
++ Reference [18] is a paper on models for representations of the symmetric group, in which the character of the class with cycles of length 2 plays the main role.
 = 9s9a7j3i | Thanks also to Eli Bagno, Jonathan Bloom, Sergi Elizalde, Darij Grinbe
 Thanks for comments | A list of colleagues who read the work or gave hints. |  | -
++ Two of them appear in the paper with their own results: Sergi Elizalde and Sheila Sundaram, both in Section 7.1.
 = ip2g2i3q | PH was partially supported by Hungarian National Research, Development
 Who paid for the work | Hungarian research funds and a grant from Bar-Ilan University. |  | -
 = dfkj4j4q | The project leading to this application has received funding from the 
