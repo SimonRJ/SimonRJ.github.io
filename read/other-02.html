@@ -23,10 +23,45 @@
 <script src="../assets/visual-guide.js?v=4e9e5eda6b" defer></script>
 <script src="../assets/katex/katex.min.js" defer></script>
 <script src="../assets/katex/contrib/auto-render.min.js" defer></script>
-<script src="../assets/papers/other-02.js?v=2bd01060b8" defer></script>
+<script src="../assets/papers/other-02.js?v=97e66538b3" defer></script>
 <script src="../assets/papers/miura-data.js?v=1403f35796" defer></script>
 <script src="../assets/papers/miura-viz.js?v=aed42eec2b" defer></script>
+<script id="paper-data" type="application/json">{"id":"other-02"}</script>
+<script src="../assets/papers/written.js?v=0" defer></script>
+<script src="../assets/films/kit.js?v=0" defer></script>
+<script src="../assets/papers/clips.js?v=33e24328dc" defer></script>
+<script src="../assets/papers/other-02-more.js?v=8826bc8339" defer></script>
+<script src="../assets/papers/other-02-more2.js?v=82df7f4091" defer></script>
+<script src="../assets/papers/other-02-notes.js?v=a8cfe5b7c7" defer></script>
 <script src="../assets/reader.js?v=6e7cddd60a" defer></script>
+<style>
+/* the drawing kit of the other explained papers (written.js, clips.js) */
+.demo{color:var(--ink);background:#f9fbfa;padding:12px;line-height:1.45;font-size:14px}
+.demo-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.demo label{font-size:14px;font-weight:500}
+.demo label:not([hidden]){display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.demo input,.demo select,.demo button{max-width:100%;accent-color:var(--accent);font:500 14px/1.3 var(--sans)}
+.demo button,.demo select{border:1px solid #c4ceca;border-radius:7px;padding:7px 11px;min-height:40px;background:#fff;color:var(--accent-ink);cursor:pointer}
+.demo input[type=range]{width:100%;min-height:30px}
+.demo button[aria-pressed=true]{background:var(--accent);color:white}
+.demo button:hover{border-color:var(--accent)}
+.demo button:disabled{opacity:.5;cursor:default}
+.demo output{display:block;font-size:14px;font-weight:500;line-height:1.55;overflow-wrap:anywhere}
+.demo-note{color:var(--ink2);font-size:14px;line-height:1.5}
+.demo svg{max-width:100%;display:block}
+.demo{display:block}
+.demo svg{margin:9px auto}
+.demo label,.demo .demo-row{margin:6px 0}
+.demo .frames button:disabled{opacity:.55}
+.demo.clip canvas{display:block;width:100%;height:auto;cursor:pointer;margin:4px 0 0;background:#fff;border-radius:10px}
+.demo.clip .clip-words{font-size:15px;line-height:1.55;margin:8px 0 4px;padding:6px 10px;border-left:3px solid #00816f;background:#eaf6f3;min-height:4.6em}
+.demo.clip .clip-row{flex-wrap:nowrap}
+.demo.clip .clip-row input{width:0;flex:1}
+.demo.clip .clip-row span{font-size:12px;white-space:nowrap}
+.demo.clip .clip-row button{padding:6px 10px}
+.clip-words .nb{white-space:nowrap}
+.demo .katex svg{max-width:none;margin:0}
+</style>
 <!-- library frame -->
 <link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
 <link rel="stylesheet" href="../assets/papers/page.css?v=c31e9bdb5a3f">
