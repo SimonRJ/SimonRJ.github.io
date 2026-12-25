@@ -21,7 +21,8 @@ Text is in this repository, can start at once:
 - [x] other-17
 - [x] other-13
 - [x] other-05
-- [ ] stanley-22, other-01, other-02 (these three have their own page scripts; read those first)
+- [x] stanley-22
+- [ ] other-01, other-02 (these two have their own page scripts; read those first)
 
 The page fetches the text from arXiv, so the workspace must be able to reach `arxiv.org`:
 
