@@ -66,4 +66,24 @@ T(TREE.first[1].map(x=>x[1]).join()==='6,20,86,175,188'&&sum(TREE.second[1].map(
 for(let z=0;z<16;z++)for(let r=1;r<7;r++)for(let k=1;k<9;k++)T(CH(z,r)<=(r+1)/(2*k)*CH(z,r+1)+(k+1)/(2*r)*CH(z,r-1)+1e-9,'payment');
 T(CH(21,10)===352716&&352716<2**22&&62+Math.log2(12)+22+12<127,'sizes');
 {const C=[3,1,2,4,1,2],g=q=>sum(C.map((v,i)=>i+1>q?(i+1-q)*v:0));T(g(1)===31&&g(3)===12&&g(2)===21,'tail sums');for(let i=0;i<500;i++){const c=span(7).map(()=>rnd(9)-3),g=q=>sum(c.map((v,i)=>i+1>q?(i+1-q)*v:0)),p=rnd(5),r=rnd(7-p),U=sum(c.slice(p,p+r)),V=sum(c.slice(p,p+r).map((v,i)=>v*(i+1))),R=sum(c.slice(p+r));T(V+(r+1)*R===g(p)-g(p+r+1),'second factor')}}
+/* Sections 6 to 9 */
+{const {STAT,BIS,TIGHT,NCMP,NINE,CAPS,CV,STARTS}=O;
+for(let i=0;i<300;i++){const v=span(7).map(()=>rnd(9)-4),n=7,t=s=>sum(v.map((x,i)=>i+1>s?(i+1-s)*x:0));let p=rnd(4),a=0;const r0=p;while(p<n){const r=1+rnd(n-p);a+=t(p+r+1)-t(p+1);p+=r}T(a===-t(r0+1),'telescope')}
+const rw=n=>{const w=[0];while(w.length<n){const C=span(1<<w.length).filter(v=>ideal(w,v));w.push(C[rnd(C.length)])}return w};
+let cnt=0;for(let i=0;i<160;i++){const w=rw(4+rnd(3)),n=w.length;if(ex(w).length>300)continue;for(const [a,b] of free(w).flatMap(([a,b])=>[[a,b],[b,a]])){const s=STAT(w,a,b);if(s.p>1/3+1e-12)continue;cnt++;const G=s.W-s.H,e=1e-9;
+if(s.inn){T(s.H<=1/(3*s.a)+s.mu/9-s.m/6+e&&s.H<=4/(9*s.a)-s.m/6+e,'(14)');T(G>=1/(9*s.a)+1/3+s.m/6-e,'(15)');T(G>=Math.max(2/3+s.m/2,s.H/4+1/3+5*s.m/24)-e,'(16)');T((s.m+1)*s.a<=s.p+e,'(m+1)a')}
+if(s.B<(2-Math.SQRT2)/3)T(G>=1/3+s.B+((2/3-s.B)**2/2-1/9)/(4/9-s.B/3)*(s.H+s.B)-e,'(17)');
+if(s.D.length&&s.B<=1/3)T(G>=1/3+(1-3*s.B)/(4-3*s.B)*(s.H+s.B)-e,'(18)');
+s.dist.forEach((v,j)=>{const d=j-n+1;if(d>0){T(v-s.early[j]<=s.a+e,'cap a');if(d===1)T(s.early[j]===0,'distance two')}})}}T(cnt>100,'pairs '+cnt);
+for(const [k,N] of [['none',339],['five',1537],['six',1421]]){const r=BIS(k,20000);T(r.left===0&&r.done.length===N,'boxes '+k+' '+r.done.length)}
+T(near(1/(2*6.794-5),.11644,1e-4)&&near(1/(2*7.794-5),.09445,1e-4),'g');
+T(near(CV.a[2](0),.001594,1e-3)&&near(CV.a[2](.1),936877/37500000)&&near(CV.b[2](.12),12256319/62500000),'end values');
+T(near(.7*10+2.724+.96,10.684)&&near(.3*15.82-2.794+.7+.072,2.724,1e-6),'constants');
+for(const [k,m] of [['six',.02713],['a',.08201],['b',.07057],['c',.01809]]){let c=0,lo=9;const N={six:28}[k]||32;for(let y=11;y<=30;y++)for(let i=0;i<N;i++)TIGHT(k,y,i).forEach(o=>lo=Math.min(lo,o[1]-o[2]));T(Math.abs(lo-m)<1e-5,'smallest '+k+' '+lo);T(NCMP(k)===(k==='six'?5549:6309),'number '+k)}
+{let lo=9;for(let y=10;y<=30;y++)for(let i=0;i<85;i++)NINE(y,i).forEach(o=>lo=Math.min(lo,o[1]-o[2]));T(lo>.01&&Math.abs(lo-.01068)<1e-5,'nine '+lo);let c=0;for(let y=10;y<=30;y++)c+=(y===10?1:1)+1+85*(y-1-9);T(c===17892,'nine count '+c)}
+T(CAPS([0,0,1,1,7,3,31,23,95,127],1688,2800,3200).C.join()==='1500,2800,4094,5094,6688,7444,8688,9688,10688,11688','caps of 13.4');
+for(const [q,[a,b]] of [['12',[4,3]],['13',[3,2]]])for(const s of ['0,0,1,1','0,0,1,1,3','0,0,1,1,2','0,0,1,1,5','0,0,1,1,9','0,0,1,1,7','0,0,1,1,3,15','0,0,1,1,7,7']){const w=s.split(',').map(Number),L=ex(w),pr=f=>L.filter(f).length/L.length,S=STARTS[q];L.forEach(l=>{const h=S.filter(x=>x[1](l,w)).length;T(h<=1&&(!h||pos(l,a)<pos(l,b)),'starts')});
+const cond=(f,g)=>{const A=L.filter(g);return A.length?A.filter(f).length/A.length:0},r=pr(l=>l[0]===1),A1=l=>l[0]===1,A12=l=>l[0]===1&&l[1]===2,u=cond(l=>l[1]===2,A1),v=cond(l=>l[1]===3,A1),W=cond(l=>l[1]===4,A1),v2=cond(l=>l[2]===3,A12),w2=cond(l=>l[2]===4,A12),e=1-v2-w2,p43=pr(l=>pos(l,4)<pos(l,3)),p32=pr(l=>pos(l,3)<pos(l,2)),S4=cond(l=>l[2]===4,l=>l[0]===1&&l[1]===3),k4=1-u*w2/W-cond(l=>l[2]===3,l=>l[0]===1&&l[1]===4);
+T(p43>=r*W+(1-r+r*u+2*r*u*e)*w2-1e-9,'(12) '+s);T(p32>=r*v*(1+S4*(1+k4))-1e-9&&r*v*(1+S4*(1+k4))>=r*v*(1+W*(1+u+W)-u*w2)-1e-9,'(13) '+s);T(near(pr(l=>l[0]===2),1-r)&&near(r*u,pr(l=>l[0]===2&&l[1]===1)),'swap');T(rk(w)[0]<=1+(1-r)**2/(r*u)+1e-9&&rk(w)[1]<=1+r*(1+(v*v/v2+W*W/w2)/u)+1e-9,'h1 h2 '+s)}
+T(24+11===35&&2+22===24&&22+224+5===251,'rows');}
 console.log(ok+' passed, '+bad+' failed');process.exit(bad?1:0);
