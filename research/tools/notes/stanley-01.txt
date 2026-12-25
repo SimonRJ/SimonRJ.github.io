@@ -1,0 +1,818 @@
+@s \Delta | A shape glued from corners, edges, triangles and so on. From Section 6 on it is a part of the sphere $\Sigma$.
+@s \Sigma | A triangulated sphere of dimension $d-1$.
+@s f_i | The number of faces of dimension $i$. Corners have dimension 0, edges 1, triangles 2.
+@s f_{-1} | The empty face. It is counted once, so $f_{-1}=1$.
+@s h_k | The sorted face numbers. For a sphere they read the same from both ends.
+@s g_k | The step $h_k-h_{k-1}$, up to the middle.
+@s x_v | The variable that belongs to the corner $v$.
+@s p_v | The point where the corner $v$ is placed.
+@s \theta_t | The sum of all corner variables, each multiplied by coordinate number $t$ of its corner.
+@s A^k(\Sigma) | The elements of degree $k$ in the ring of the sphere. It has dimension $h_k$.
+@s A^k(\Delta) | The elements of degree $k$ in the ring of $\Delta$.
+@s \ell | A mix of all corner variables with coefficients chosen at random.
+@s \deg | The map that turns an element of the highest degree into a number.
+@s K^k | The elements of degree $k$ in $A(\Sigma)$ that become 0 in $A(\Delta)$.
+@s \omega_{uv} | The strength of the push or pull in the rod between $u$ and $v$.
+@s \ker | The kernel: everything that a map sends to 0.
+@s \operatorname{lk}w | The link of $w$: the faces opposite to $w$ in all faces that contain $w$.
+@s [a,b] | The determinant of the two points $p_a$ and $p_b$: a signed area.
+@l d | The number of corners of the largest faces. The sphere has dimension $d-1$.
+@l n | The number of corners. | @9
+@l n | The pole on top of the suspension. | @94
+@l n | The number of joints. | @118
+@l n | The number of corners. | @185
+@l n | The pole on top of the suspension. | @230
+@l n | The number of corners. | @402
+@l S | The suspension of $\Sigma$: two poles, each joined to all of $\Sigma$. | @95
+@l S | A sphere of dimension $2m-1$. | @367
+@l S | The suspension of $\Sigma$. | @371
+@l B | The ring $A(\Sigma)$ after $\ell$ is set to 0. | @102
+@l B | A ball in the sphere. | @304
+@l J | What is left of $\ker\alpha$ in the ring of the link of $w$. | @282
+@l C | A subspace of $X$ with exactly one element for each value of $\alpha$. | @268
+@l U | The wall: the thickened tracks. | @328
+@l M | A closed space of dimension $2k$. | @185
+@l m | The number of joints in a group. | @141
+@l m | Half of $d$: the sphere has dimension $2m-1$. | @367
+= 1t2yhuwd | block Abstract
+Abstract | Four sentences: the question, the key tool, the way of the proof, and the uses. | You can read it again at the end. Then every word in it should be clear. | plan@mid
+= 1ea2t231k | The g -conjecture describes the face numbers of simplicial spheres.
+What the conjecture is about | A simplicial sphere is a sphere glued from triangles or their relatives in other dimensions. Its face numbers say how many corners, edges, triangles and so on it has. | Peter McMullen guessed in 1971 which lists of numbers are possible. The letter $g$ stands for the steps between the numbers of a sorted list. | lists@Octahedron
++ Example: an octahedron has 6 corners, 12 edges and 8 triangles. The sorted list is $1,3,3,1$, and the steps are $1,2$.
+= 83xxns23 | It follows from the hard Lefschetz property of generic Artinian reduct
+Where it comes from | “Hard Lefschetz” says that a certain multiplication in a ring loses nothing. The ring is made from the sphere, and “generic” means that random numbers were put in. | A statement about losing nothing gives an inequality between dimensions. The dimensions are the face numbers in sorted form. | row@1,3,3,1:mid
+= 1mfs3kf4e | We explain how this property is reduced to a statement about biased pa
+The way of this page | First the property is changed into a question about partners in an ideal. This question can be handled by induction, from small dimension to large. | The second approach is newer. It calculates with $1+1=0$ and uses variables as coordinates. | plan@pair
+= 16osprr19 | Applications to rigidity and to embeddings are given.
+Two uses | Rigidity is about frames of rods. Embeddings are about shapes that fit into space without crossings. | Both are special cases or direct results of the same algebra. | dome@icosahedron
+= rrb8kti | block 1. Introduction
+1. Introduction | The question is explained with pictures: which numbers of faces can a sphere have? | It starts with an ordinary ball and then goes up in dimension. | ball@6
+= tod4c11e | Take a ball and cover it with triangles that meet edge to edge.
+Cover a ball | Two triangles may share a whole edge, or one corner, or nothing. A corner of one triangle in the middle of an edge of another is not allowed. | This is what “meet edge to edge” means. A football made of triangles is a good picture. | ball@4
+= apieae1j | If there are n corners, there are always 3n-6 edges and 2n-4 triangles
+The rule for a ball | With $n$ corners there are $3n-6$ edges and $2n-4$ triangles, no matter how they are arranged. | Euler's formula says corners − edges + triangles $=2$. Each triangle has 3 edges and each edge lies in 2 triangles, so $3f_2=2f_1$. The two equations give the rule. | ball@7
+> $n=6:\quad 3\cdot6-6=12,\quad 2\cdot6-4=8$ | the octahedron
+> $n=12:\quad 3\cdot12-6=30,\quad 2\cdot12-4=20$ | the icosahedron
+= x6sbg518 | So for an ordinary sphere one number decides the rest.
+One number is enough | If you know the number of corners, you know the two other numbers. | So for an ordinary sphere there is nothing left to ask. The question becomes interesting only in higher dimensions. | ball@9
+= zwyvsn10 | In higher dimensions there is more freedom.
+More freedom above | In dimension 3 two spheres can have the same number of corners and different numbers of edges. | Euler's formula and counting give fewer equations than there are unknown numbers. | bounds@4,8
++ For example, with 8 corners a 3-dimensional sphere can have any number of edges between 22 and 28.
+= 1rcei9p2h | A 3-dimensional sphere is glued from tetrahedra, a 4-dimensional one f
+The building blocks | A tetrahedron is the smallest solid with flat sides. Its relative in the next dimension has five corners, and every two of them are joined. | In general a sphere of dimension $d-1$ is glued from pieces with $d$ corners each. | trick@16-cell:0
+= 1o0p8h1d | Now several numbers are free, but not every list is possible.
+Free, but not completely | Several numbers can be chosen, but there are forbidden lists. | A 3-dimensional sphere with 8 corners and only 20 edges does not exist: the lower bound is 22. | bounds@4,8
+= h8cdwaz | The question is: exactly which lists occur?
+The question | Find a rule that decides for each list of numbers whether some sphere has it. | “Exactly” asks for two things: every sphere obeys the rule, and every list that obeys the rule occurs. | lists@600-cell
+= wzc2x3v | To see the pattern we sort the numbers.
+A better way to write the numbers | The face numbers are put into another list. The information is the same, but the pattern becomes visible. | One often understands numbers only after sorting them well. | trick@Octahedron:9
+= 1rjagjx1l | Let f_i be the number of faces of dimension i , with f_{-1}=1 for the 
+Names for the face numbers | $f_0$ is the number of corners, $f_1$ of edges, $f_2$ of triangles. The empty face has no corner at all, and it gets the dimension $-1$. | Counting the empty face as one face makes the formulas shorter. | trick@Octahedron:0
+= 1wx17fg13 | For a sphere of dimension d-1 define h_0,\dots,h_d by
+The $h$-numbers | For a sphere of dimension $d-1$ there are $d+1$ of them. The next formula defines them all at once. | For an ordinary ball surface $d=3$, so there are four numbers $h_0,\dots,h_3$. | trick@Octahedron:3
+= op80j9o | \sum_{i=0}^{d}f_{i-1}(x-1)^{d-i}=\sum_{k=0}^{d}h_k\,x^{d-k}.
+The definition as a polynomial | On the left stand the face numbers with powers of $x-1$. Multiply out and sort by powers of $x$. The numbers in front are the $h_k$. | Two polynomials are equal exactly if all their coefficients agree. So one equation defines all $h_k$. | trick@Octahedron:9
+> $(x-1)^3+6(x-1)^2+12(x-1)+8$ | the octahedron with $f=1,6,12,8$
+> $=x^3+3x^2+3x+1$ | so $h=1,3,3,1$
++ The table in the picture is a quick way to do this by hand. It uses only subtractions.
+= 2a5wub10 | The mirror rule h_k=h_{d-k} holds for all spheres.
+The mirror | The list reads the same from left and from right: $h_0=h_d$, $h_1=h_{d-1}$, and so on. | It is proved in Section 14 with Euler's formula. | lists@600-cell
+> $1,\ 116,\ 366,\ 116,\ 1$ | the 600-cell, a sphere of dimension 3 made of 600 tetrahedra
+= 1x9njhj1n | It has been known for a long time and is named after Dehn and Sommervi
+Two names | Max Dehn found such rules in 1905 for low dimensions, Duncan Sommerville in 1927 for all dimensions. | So this part of the rule was known long before the $g$-conjecture. | years@1905
+= 1wd8fgm19 | So only the first half of the list carries information.
+Half of the list is enough | If you know $h_0,\dots,h_{\lfloor d/2\rfloor}$, the mirror gives the rest. | For a sphere of dimension 3 this means $h_0,h_1,h_2$. Since $h_0=1$, two numbers are free. | row@1,4,6,4,1:left
+= 12n8s3ux | Its steps are g_0=1 and g_k=h_k-h_{k-1} for k\leq d/2 .
+The steps | $g_k$ says how much the list grows from place $k-1$ to place $k$. Only the way up to the middle is used. | For the 16-cell $h=1,4,6,4,1$. The steps are $1,3,2$. | row@1,4,6,4,1:quot
+= 13gd5roh | block 2. The g-theorem
+2. The g-theorem | The complete answer is stated here. It has two parts: the steps are not negative, and they do not grow too fast. | McMullen wrote it down in 1971 as a guess for solids. | plan@hill
+= 1qed7xh1v | The first part says that the steps are never negative: the list rises 
+First part: a hill | The list $h_0,h_1,\dots$ never falls before the middle. | Together with the mirror this gives the shape of a hill: up to the middle and down again. | lists@Cyclic, 8 corners
+> $h=1,3,6,6,3,1:\quad g=1,2,3$ | no step is negative
+= 1dbz2ta15 | The second part limits how fast the steps can grow.
+Second part: a speed limit | If $g_1$ is small, then $g_2$ cannot be huge, and so on. | A list of steps like $1,2,9$ is impossible, even if every number in it is positive. After 2 at most 3 can follow. | pile@2,1
+= 1lr7hbap | To state it, think of monomials.
+Why monomials? | A monomial is a product of letters, such as $x^2y$. The limit for the steps is exactly the limit for the growth of sets of monomials. | Later it becomes clear why: the steps are dimensions of a ring that is generated by letters. | boxes@2,2,1
+= 1aklfw22 | Take a set of monomials such as 1,x,y,x^2,xy that contains, with each 
+Closed under divisors | If $x^2y$ is in the set, then its divisors $1,x,y,x^2,xy$ must be there too. | Think of boxes: a box cannot hang in the air. The set in the text is allowed, since every divisor of $xy$ and $x^2$ is in it. | boxes@2,2,1
+= 11otpzkn | Count its members by degree.
+Count by degree | The degree of a monomial is the number of letters in it. | In the set $1,x,y,x^2,xy$ there is one of degree 0, two of degree 1 and two of degree 2. The list is $1,2,2$. | boxes@2,2,1
+= 13gogxn16 | A list that arises like this is called an M-sequence.
+M-sequence | The letter M stands for Macaulay. | The list $1,2,2$ is one. The list $1,2,4$ is not: two letters have only three products of degree 2, namely $x^2,xy,y^2$. | boxes@3,2,1
+= 148d01xq | Macaulay found the exact limit.
+Macaulay's limit | Francis Macaulay found in 1927 how large the next number in such a list can be. | Only the number before matters, not the whole history. | pile@4,2
+= 1xgbfjz2l | Write the number g_k as \tbinom{a_k}{k}+\tbinom{a_{k-1}}{k-1}+\cdots w
+Write a number with binomials | Each number $g_k$ has exactly one such form. Take the largest $\binom{a_k}k$ that fits, subtract it, and go on with $k-1$. | It is like writing a number in decimal form: always take the largest possible part first. | pile@4,2
+> $k=2,\ g_2=4:\quad 4=\binom32+\binom11$ | $\binom32=3$ fits, $\binom42=6$ would be too much; 1 is left
++ The sign $\binom nk$ is the number of ways to choose $k$ things out of $n$. For example $\binom42=6$.
+= 1g617tl1n | Then g_{k+1} is at most the sum with every a and every lower number ra
+Raise everything by one | Add 1 to every upper and every lower number. The sum is the largest possible $g_{k+1}$. | The limit is reached: there is always a set of monomials with exactly this many. | pile@4,2
+> $\binom43+\binom22=4+1=5$ | after 4 monomials of degree 2 at most 5 of degree 3 can follow
+> $g_1=3=\binom31\ \Rightarrow\ g_2\le\binom42=6$ | three letters have 6 products of degree 2
+= 15q8xrht | Theorem 1 (The g-theorem for spheres).
+Theorem 1 | This is the main result: the rule holds for all triangulated spheres. | For solids it was known since 1980. The case of all spheres was open until Karim Adiprasito's preprint of 2018. | years@2018
+= ye5zgw16 | Let \Sigma be a triangulated sphere of dimension d-1 .
+What $\Sigma$ may be | $\Sigma$ can be any sphere glued from pieces with $d$ corners. It need not be the surface of a solid. | That is the difference from the theorem of 1980. | lists@16-cell
+= d6qj4o1g | Then the numbers g_0,g_1,\dots,g_{\lfloor d/2\rfloor} form an M-sequen
+The full statement | The steps form an M-sequence. So they are not negative, and each one obeys Macaulay's limit. | $\lfloor d/2\rfloor$ means: half of $d$, rounded down. For $d=5$ it is 2. | pile@3,1
+= 1b380d618 | In particular h_0\leq h_1\leq\dots\leq h_{\lfloor d/2\rfloor} .
+The hill as a chain | Not negative steps mean that each $h$ is at least as big as the one before. | This part has no short proof by counting. For $k\ge3$ it was unknown for general spheres. | row@1,5,10,10,5,1:left
+= 1jne70j1v | Billera and Lee showed in 1980 that every such list does occur, alread
+The rule leaves nothing out | Louis Billera and Carl Lee built a solid for each allowed list. | So the rule cannot be made stronger. Their solids are made from carefully chosen facets of cyclic polytopes. | years@1980
+= 13u19ei19 | In the same year Stanley proved the theorem for solids.
+The proof for solids | Richard Stanley proved in the same year that each solid obeys the rule. | A solid is here the higher-dimensional version of a body with flat sides, a simplicial polytope. | years@1980
+= ff3jx52a | His proof needs the flat sides: they build a curved space, and the geo
+Why flat sides matter | The flat sides give directions in space. From them one builds a curved space, a toric variety. Hard Lefschetz is a classical theorem for such spaces. | So the inequality came from geometry, not from counting. | row@1,3,3,1:mid
+= 12xhm02g | But solids are rare.
+Solids are rare | Most triangulated spheres cannot be made with flat sides, however one tries. | The next sentence says how early this begins. | rare@9
+= 3xgha71w | Already in dimension 3 most triangulated spheres are not the surface o
+Already in dimension 3 | Up to 7 corners every triangulated 3-dimensional sphere comes from a solid. With 8 corners 2 of 39 do not, with 9 corners 154 of 1,296. | For many corners the share of solids goes to 0. The counts are quoted from published lists. | rare@10
+= 19s306bx | For them the curved space does not exist.
+The old proof stops here | Without a solid there are no flat sides, hence no toric variety. | One has to prove the Lefschetz property without geometry. This is why the paper's title says “beyond positivity”. | plan@mid
+= 1opjii10 | block 3. Face rings and Artinian reductions
+3. Face rings and Artinian reductions | From the sphere a ring is built. The sizes of its parts are the numbers $h_k$. | “Artinian” means here: only finitely many dimensions remain. | ring2@0
+= jhgteuy | Give every corner v of \Delta a variable x_v .
+One letter for each corner | A sphere with 6 corners has the letters $x_1,\dots,x_6$. | With letters one can multiply. That gives more than counting alone. | product@octahedron:1
+= 48fv3y1z | Multiply variables freely, with one rule: a product is 0 if its corner
+The one rule | A product of letters is set to 0 if the corners do not form a face. Powers of one letter are not 0. | In a square the corners 1 and 3 are not joined. So $x_1x_3=0$, but $x_1^2\ne0$ for now. | product@square:1,3
+= 10xgurkt | The result is the face ring of \Delta .
+The face ring | It is also called the Stanley–Reisner ring. The gluing plan of $\Delta$ is stored in the question which products are 0. | For an octahedron the products of opposite corners are 0, and all products along edges and triangles are not. | product@octahedron:1,2,3
+= jp56hun | This ring is still too large.
+Too large | There are infinitely many powers $x_1,x_1^2,x_1^3,\dots$ So the ring has infinitely many dimensions. | To get the numbers $h_k$, one must cut it down. | ring2@0
+= 1s4s9091h | Place each corner v at a point (p_{v,1},\dots,p_{v,d}) of d -dimension
+Give every corner a place | The coordinates $p_{v,1},\dots,p_{v,d}$ are $d$ numbers for each corner. For a square $d=2$, so each corner gets a point in the plane. | The points need not look like the sphere. They may be chosen at random. | theta@moved:0
+= ttwrcry | This gives d sums, one for each coordinate:
+As many sums as coordinates | For $d=2$ there are two sums, for an ordinary ball surface three. | Each sum is an element of degree 1 in the ring. | theta@moved:1
+= 116y3zbr | \theta_t=\sum_vp_{v,t}\,x_v\qquad(t=1,\dots,d).
+The sums $\theta_t$ | Multiply every letter by coordinate number $t$ of its corner, and add. | The table of coordinates is read column by column. | theta@moved:2
+> $p_1=(2,1),\ p_2=(-1,1),\ p_3=(-1,-1),\ p_4=(1,-2)$ | four points for a square
+> $\theta_1=2x_1-x_2-x_3+x_4$ | the first coordinates
+> $\theta_2=x_1+x_2-x_3-2x_4$ | the second coordinates
+= 6iavs3r | Set \theta_1,\dots,\theta_d equal to 0.
+Set the sums to 0 | Every element that contains one of these sums as a factor becomes 0. | Each sum removes one letter: one can be expressed by the others. | theta@moved:3
+> $\theta_1=\theta_2=0:\quad x_3=\tfrac53x_1-\tfrac13x_2,\quad x_4=-\tfrac13x_1+\tfrac23x_2$ | of four letters two are left
+= n9h2sfz | What remains in degree k is a space A^k(\Delta) .
+What is left | The elements with $k$ letters form a vector space, $A^k(\Delta)$. | For a square with the points $(\pm1,0),(0,\pm1)$ the bases are $1$, then $x_1,x_2$, then $x_1x_2$. The sizes are $1,2,1$. | ring2@3
+= 1eqge791p | We always ask that the corners of each face have independent coordinat
+A condition on the points | The corners of one face must not lie in one plane through the origin. For an edge in the plane: not on one line through the origin. | In numbers: the determinant of the corners of each facet is not 0. | biased@150
+= 1nf85owr | Then all these spaces are finite.
+Then all is finite | Every letter has some power that is 0. | In the square: $x_1^2=x_1x_3=0$. So no list $x_1,x_1^2,x_1^3,\dots$ goes on for ever. | ring2@3
+= mg9vzlq | Theorem 2 (quoted without proof).
+Theorem 2, quoted | Three facts are used without proof. They are due to Hochster, Reisner and Stanley. | A page that proves everything from the beginning would be a book. The facts are standard and can be found in textbooks. | row@1,3,3,1:size
+= ye5zgw16.2 | Let \Sigma be a triangulated sphere of dimension d-1 .
+For every sphere | The theorem asks only for a triangulated sphere, not for a solid. | This is important: the base of the method works for all spheres. | row@1,4,6,4,1:size
+= 1d4cb10t | The space A^k(\Sigma) has dimension h_k .
+Size | The space of degree $k$ has exactly $h_k$ dimensions. | So a question about face numbers becomes a question about dimensions of spaces. For the octahedron the sizes are $1,3,3,1$. | row@1,3,3,1:size
+= 1bylka924 | The space A^d(\Sigma) is one-dimensional, and the product of the corne
+The top | In the highest degree $d$ only one dimension is left. For the corners $a,b,c$ of any triangle the product $x_ax_bx_c$ is not 0 there. | So all these products are multiples of one another. | row@1,3,3,1:top
+= 1rvbo6t10 | So there is a map \deg from A^d(\Sigma) to numbers.
+A number for each top element | Choose one top element and give it the number 1. Then every other one is a multiple of it, and $\deg$ names the factor. | It works like a volume. | row@1,2,1:top
+= 2qx45q1e | If u\in A^k(\Sigma) is not 0, there is a w\in A^{d-k}(\Sigma) with \de
+The mirror pairing | For each $u$ that is not 0 there is a partner $w$ in the opposite degree, so that the product has a number different from 0. | It is called Poincaré duality. It also explains $h_k=h_{d-k}$: the two spaces must have the same size. | row@1,4,6,4,1:pair1
+= 1ju51fuw | block 4. The generic Lefschetz theorem
+4. The generic Lefschetz theorem | One multiplication map is studied. From it the whole $g$-theorem follows. | It is named after Solomon Lefschetz, who found such maps for curved spaces. | row@1,4,6,4,1:one
+= 2zaqvi1i | Mix all corner variables with random coefficients: \ell=\sum_vc_vx_v .
+A random mix | Give each corner a random number $c_v$ and add up $c_vx_v$. | It looks like one more $\theta$. The difference: it is not set to 0. | theta@moved:1
+= r8z7hn12 | Multiplying by \ell moves A^k(\Sigma) to A^{k+1}(\Sigma) .
+What multiplication does | An element with $k$ letters times $\ell$ has $k+1$ letters. | So $\ell$ is a ladder that leads one step up. | row@1,3,4,4,3,1:steps
+= 1keoww9v | Theorem 3 (Generic Lefschetz theorem).
+Theorem 3, the key fact | The mix $\ell$ loses nothing between mirror degrees. | It is the hard part of the whole story. On this page it is not proved completely: the proof is sketched in Sections 9 and 10. | plan@mid
+= 1au16ce1z | Let the coordinates of the corners and the coefficients of \ell be cho
+“Generic” | All choices work, except for a thin set of unlucky ones. A random choice is therefore good. | The unlucky ones are the zeros of some polynomials. Section 7 shows such a case. | part@4
+= yy11e41x | Then for every k\leq d/2 the map \ell^{d-2k}\colon A^k(\Sigma)\to A^{d
+The statement | Go from degree $k$ to its mirror $d-k$ by multiplying $d-2k$ times by $\ell$. This map is one-to-one and onto. | Both spaces have the same dimension $h_k=h_{d-k}$. So the map is a square matrix, and the theorem says that it can be inverted. | row@1,4,6,4,1:power1
+> $d=4,\ k=1:\quad \ell^{2}\colon A^1\to A^3$ | for $h=1,4,6,4,1$ this is a $4\times4$ matrix
+= 1lt2vmm11 | A special case is enough for the face numbers.
+Less is enough | Not all powers of $\ell$ are needed for the face numbers. | One map in the middle is enough, but for all spheres. | row@1,3,4,4,3,1:mid
+= 1eqs9lk1n | Call it the middle case: d=2k+1 , and the map is \ell\colon A^k(\Sigma
+The middle case | If $d=2k+1$, the two middle degrees are neighbours, $k$ and $k+1$. Then one multiplication by $\ell$ connects them. | The dimension of the sphere is $d-1=2k$, so it is even. | row@1,3,4,4,3,1:mid
+> $d=5,\ k=2:\quad \ell\colon A^2\to A^3$ | for $h=1,3,4,4,3,1$ a $4\times4$ matrix
+= 17ve9iw1e | If the middle case holds for all spheres, then Theorem 1 holds.
+Theorem 4 | If the middle map is always good, the $g$-theorem follows. | This step is proved completely on this page, in three parts. | plan@hill
+= rb3wvor | The map \ell\colon A^k\to A^{k+1} is onto.
+Part 1: $d$ is odd | Then $d=2k+1$ for some $k$, and the middle case applies directly. So $\ell$ is onto from $k$ to $k+1$. | “Onto” means: every element of $A^{k+1}$ is $\ell$ times something. | row@1,3,4,4,3,1:mid
+= s6hge823 | Every element of A^{j+1} with j\geq k is a sum of products of corner v
+Everything is made of letters | An element of degree $j+1$ is a sum of products (letter) times (element of degree $j$). | The ring is generated by the letters. No new elements appear in higher degrees. | product@octahedron:1,2
+= 1wl0cwf16 | So the maps \ell\colon A^j\to A^{j+1} are onto for all j\geq k .
+“Onto” moves up | If $A^{k+1}=\ell A^k$, multiply by letters: $A^{k+2}=\ell A^{k+1}$. And so on. | Letters may be exchanged with $\ell$, since the order of the factors does not matter. | row@1,3,4,4,3,1:right
+> $A^{k+2}=A^1\cdot A^{k+1}=A^1\cdot\ell A^k=\ell\cdot A^1A^k=\ell A^{k+1}$ | the same step again gives the next degree
+= 13zpx592n | By the mirror pairing, onto on the right side means one-to-one on the 
+The mirror turns the arrow round | If $\ell$ is onto on the right side, it is one-to-one on the left side. | Suppose $\ell u=0$ with $u\ne0$. The pairing gives $w$ with $\deg(uw)\ne0$. Since $\ell$ is onto there, $w=\ell w'$. Then $\deg(uw)=\deg(\ell u\,w')=0$. That is a contradiction. | row@1,3,4,4,3,1:one
+= 1ye5fwp1a | Add two poles n and s to \Sigma and join both to everything.
+Part 2: $d$ is even | Then there is no middle map. The way out: make the sphere one dimension larger. | Put one new corner above and one below and join each of them to all of $\Sigma$. | poles2@1
+= boztun10 | This is the suspension S , a sphere with d+1=2k+1 .
+The suspension | A circle with two poles gives an ordinary sphere. In general the dimension goes up by one. | Now $d+1$ is odd, so the middle case can be used for $S$. | susp@1,4,6,4,1
+> $h=1,4,6,4,1\ \to\ 1,5,10,10,5,1$ | the list plus itself moved by one place
+= l9s862q | For it the map A^k(S)\to A^{k+1}(S) is onto.
+Use the middle case | For $S$ the middle map is onto. | This is allowed, because the middle case is assumed for all spheres. | row@1,5,10,10,5,1:mid
++ For $\Sigma$ with $h=1,4,6,4,1$ the suspension has $1,5,10,10,5,1$, and its middle map goes from 10 to 10 dimensions.
+= 17ra0yz1f | Setting x_s=0 turns A(S) into the ring of the cone from n over \Sigma 
+Remove the lower pole | Set $x_s=0$. All faces with $s$ disappear. What is left is the cone from $n$ over $\Sigma$. | A cone is a tent: $\Sigma$ is the ground and $n$ is the top. | poles2@1
+= zdxfy61b | One of the sums \theta removes x_n , and what is left is A(\Sigma) .
+Remove the upper pole too | One of the sums $\theta$ contains $x_n$. Setting it to 0 expresses $x_n$ by the letters of $\Sigma$. | So the ring of the cone is the ring of $\Sigma$. The points of $\Sigma$ are then seen from $n$, with one coordinate less. | poles2@3
+= 1diae5zq | A quotient of an onto map is onto.
+A simple fact about onto maps | If every element of a ring is reached, then also every class after setting something to 0. | Setting more to 0 can destroy “one-to-one”, but never “onto”. That is why the proof works with onto maps. | row@1,4,6,4,1:right
+= 1nt37ih1s | So A^k(\Sigma)\to A^{k+1}(\Sigma) is onto, and again the maps on the l
+Back to $\Sigma$ | So the map from degree $k$ to $k+1$ is onto for $\Sigma$. With the argument from Part 1 the maps on the left side are one-to-one. | Here $d=2k$. The maps up to degree $k$ lose nothing. | row@1,4,6,4,1:one
+= 1tcti24w | Let B be the ring A(\Sigma) with \ell set to 0.
+Part 3: divide by $\ell$ | Set $\ell$ to 0 as well. The new ring is called $B$. | It measures what is not reached by $\ell$. | row@1,4,6,4,1:quot
+= 1ourhyh1i | For j\leq d/2 the map into A^j is one-to-one, so B^j has dimension h_j
+The sizes are the steps | $A^{j-1}$ goes into $A^j$ without loss. So it covers $h_{j-1}$ dimensions, and $h_j-h_{j-1}=g_j$ are left. | A dimension is never negative. This alone gives $g_j\ge0$, the hill. | row@1,4,6,4,1:quot
+> $h=1,4,6,4,1:\quad 1,\ 4-1=3,\ 6-4=2$ | the sizes of $B^0,B^1,B^2$
+= michn1s | The ring B is generated in degree 1.
+Generated by letters | $B$ is still made of the corner letters. | This is the condition in Macaulay's theorem. | boxes@3,2,1
++ In the example with sizes $1,3,2$ there are three letters, but only two independent products of degree 2 are left. The other four are sums of these two or 0.
+= 1wiriqg1r | Macaulay’s theorem says that the dimensions of such a ring form an M-s
+The speed limit | Macaulay: if a ring is generated in degree 1 and its product is commutative, its sizes are an M-sequence. | One can choose monomials as a basis so that all divisors belong to the basis as well. So the ring behaves like a pile of boxes. | pile@3,1
+= 17riwsuw | So everything rests on the middle case.
+What is left to do | Everything except the middle case is now proved or quoted. | The rest of the page is about this one map. | plan@mid
+= 4j2okc1d | For spheres that come from solids it follows from geometry.
+For solids it is known | Then the ring is the cohomology ring of a toric variety, and the geometry gives the key fact. | In 1993 Peter McMullen found a second proof for solids that needs no toric variety. | rare@7
+= owh5mpv | The task is to prove it for all spheres.
+The task | Prove it without any solid. | First we look at what the map means in the smallest case, then at what can go wrong. | plan@pair
+= e4quxgq | block 5. Rigidity of frameworks
+5. Rigidity of frameworks | For ordinary ball surfaces the middle map is a statement about frames of rods. | So the key fact can be tested with straws and glue in this case. | wobble
+= 1cmazd816 | Build a frame from rods with free joints at the ends.
+A frame | Rods have a fixed length. At the joints they can turn freely, in every direction. | The question is always the same: can the frame change its shape although no rod changes its length? | wobble
+= vcmg3io | A square of four rods wobbles.
+The square wobbles | Push the upper corner to the side. The square becomes a slanted figure, and all four rods keep their length. | Four joints in the plane would need $2\cdot4-3=5$ rods. One is missing. | wobble
+= ojl6hug | A triangle does not.
+The triangle is stiff | Three given lengths fit together in only one way, apart from moving and turning the whole triangle. | That is why bridges and roofs are full of triangles. | wobble
+= 153k3ndh | When is a frame stiff?
+The question for frames | One would like a rule that looks only at the joints and rods. | It leads to counting in the plane and to algebra in space. | laman@1
+= 6nmvij1d | In the plane a stiff frame on n joints needs at least 2n-3 rods.
+How many rods in the plane? | Each joint can move in 2 directions, so there are $2n$ possible movements. Three of them move the frame as a whole: two shifts and one turn. The rest, $2n-3$, must be stopped by rods. | One rod stops at most one movement. So fewer rods can never be enough. | laman@1
+> $n=4:\quad 2\cdot4-3=5$ | a square with one diagonal
+= 1ixhfkbh | In space it needs 3n-6 .
+How many in space? | Now each joint has 3 directions. The whole frame has 6 movements: three shifts and three turns. | So $3n-6$ rods are needed. | dome@tetrahedron
+> $n=4:\quad 3\cdot4-6=6$ | a tetrahedron has 6 edges
+= 3grb3p1j | That is exactly the number of edges of a triangulated ball surface.
+The same number again | A triangulated ball surface with $n$ corners has $3n-6$ edges. That is exactly what a stiff frame needs, no rod more. | This is no accident, as the key fact will show. | dome@icosahedron
+= 1wp2gvr15 | Let \Sigma be a triangulated sphere of dimension 2.
+A ball surface | Now $\Sigma$ is an ordinary triangulated sphere, so $d=3$ and $k=1$. | This is the smallest interesting case of the middle map. | row@1,3,3,1:mid
+= 1cz6jen2b | Use three coordinates and \ell as a fourth, scaled so that the frame h
+Four numbers for each corner | The three sums $\theta$ use three coordinates, and $\ell$ uses a fourth. Multiply the letters by suitable factors. Then the fourth number is 1 for all corners, and the first three are a point in space. | So the coordinates of the ring and of $\ell$ together describe a frame in space. | dome@octahedron
+= 16ohapp3h | The map \ell\colon A^1(\Sigma)\to A^2(\Sigma) is onto exactly when no 
+Proposition 5 | The map is onto exactly if the rods cannot push and pull against each other without any load. | A balance of forces without a load is called a self-stress. A frame with $3n-6$ rods that has no self-stress is stiff. | forces@4
+= 1tch8kq2j | If the map is not onto, some linear function w\neq0 on products of two
+Proof: something is not reached | If $\ell$ is not onto, one can choose a linear function $w$ on degree 2 that is 0 on everything that is reached, but not 0 everywhere. | $w$ gives a number to each product $x_ux_v$ and to each square $x_v^2$. | row@1,3,3,1:mid
+= lrlub2r | Put \omega_{uv}=w(x_ux_v) for each rod uv .
+Give the rods these numbers | The number of $x_ux_v$ becomes the strength of the rod $uv$. | Only joined corners matter, because the other products are 0. | forces@4
+= dj5s3m29 | Changing coordinates we may take the four sums to be the three coordin
+Choose good coordinates | The four sums are $\sum_vp_{v,1}x_v$, $\sum_vp_{v,2}x_v$, $\sum_vp_{v,3}x_v$ and $\sum_vx_v$. | Changing coordinates changes neither the ring nor the question whether $\ell$ is onto. | theta@moved:2
+= zuxo9g15 | \sum_{u}\omega_{uv}\,p_u+w(x_v^2)\,p_v=0,\qquad\sum_u\omega_{uv}+w(x_v
+Two equations at each joint | $w$ is 0 on (sum) $\cdot\,x_v$. For the first three sums this gives the left equation, for the fourth the right one. | In the sum $u$ runs over the neighbours of $v$. The square $x_v^2$ gives the extra term with $p_v$. | forces@2
++ The left equation is really three equations, one for each coordinate.
+= 1l93s5n1c | and together these say \sum_u\omega_{uv}(p_u-p_v)=0 at every joint v .
+Subtract | Multiply the right equation by $p_v$ and take it away from the left one. The unknown number $w(x_v^2)$ disappears. | What remains contains only the rods. | forces@3
+> $\sum_u\omega_{uv}p_u-\sum_u\omega_{uv}p_v=\sum_u\omega_{uv}(p_u-p_v)=0$ | at every joint $v$
+= 3057sey | That is a balance of forces along the rods.
+It is a balance of forces | $p_u-p_v$ is the direction of the rod, seen from $v$. $\omega_{uv}(p_u-p_v)$ is a force along it. | At every joint all forces add up to 0. In the picture the arrows close up. | forces@4:20
+= 1ari4tbl | Each step can be reversed.
+Also backwards | From a balance of forces one gets the function $w$: put $w(x_ux_v)=\omega_{uv}$ and $w(x_v^2)=-\sum_u\omega_{uv}$. | So “not onto” and “there is a hidden balance” are the same thing. | forces@1
+= ynqfcq1r | So for ordinary spheres the key fact says: a closed dome of triangles 
+The key fact for domes | Take a closed dome of triangles with joints in general position. It is stiff. | The dome need not be convex. It may have dents. | dome@icosahedron
+= 1ihhinr24 | For convex domes this goes back to Cauchy and Dehn, and for domes in g
+Three names | Augustin-Louis Cauchy treated convex bodies in 1813 and Max Dehn in 1916. Herman Gluck proved the general case in 1975. | Gluck's theorem is the key fact for $k=1$. | dome@octahedron
+= 1ica5uq1g | We tested 40 random domes with up to 14 joints, and all were stiff.
+A test | Random triangulated spheres, random joints, and a computer that calculates the rank of the matrix. | We ran the test again for these notes: 40 of 40 were stiff. | dome@icosahedron
+= o2et7mz | Laman’s theorem from 1970 treats the plane.
+Back to the plane | Gerard Laman found a rule for the plane that needs no coordinates. | The same rule had been found by Hilda Pollaczek-Geiringer in 1927. | laman@1
+= 1gspn4c2r | A frame with 2n-3 rods in general position is stiff exactly when no gr
+The rule | No group of $m$ joints may have more than $2m-3$ rods among its members. | If a group has too many rods, some of them do the same work. Then they are missing somewhere else. | laman@2
+> $m=4:\quad 6>2\cdot4-3=5$ | the red group in the picture is crowded
+= 1qnjywyh | A pure count decides!
+Only counting | One needs no lengths, no angles and no matrix. | A computer test of all 5,132 frames with 3 to 6 joints and $2n-3$ rods confirmed it: the count and the true stiffness always agree. | laman@3
+= yuj72c19 | Could a pure count also decide the key fact for larger k ?
+A tempting idea | Perhaps the key fact could also be proved by counting, for all $k$. | Then one would not need any algebra. The next sentences explain why this does not work. | plan@bound
+= 1w6voa1g | One would compare the sizes of ideals in neighbouring degrees.
+What one would count | In a ring “no crowded group” becomes: no ideal gets smaller from degree $k$ to $k+1$. | If $\ell$ is one-to-one, this must be true. The question is whether it is also enough. | part@1
+= euf6m22g | The paper explains, with an example of David Kazhdan, that for general
+It is not enough | The paper mentions an example of David Kazhdan. In some rings all ideals grow, and still no $\ell$ is one-to-one. | So counting is necessary, but it does not prove the key fact. | part@1
+= 186gerg11 | Something stronger than counting is needed.
+Something stronger | The new tool is a pairing inside each ideal. It appears in Section 8. | It uses more than sizes: it looks at the products themselves. | team@2
+= mt09nfx | block 6. Consequences for subcomplexes
+6. Consequences for subcomplexes | Here the key fact is assumed. The question is what it says about a part of a sphere. | The result is a simple bound for all shapes that fit into a sphere. | fit@0,8
+= fp5zm | Let \Delta be a part of \Sigma .
+A part of the sphere | $\Delta$ consists of some faces of $\Sigma$, together with all their edges and corners. | It can be any shape: a few corners, a graph, a band of triangles. | part@2
+= m9htn422 | Setting the variables of all faces outside \Delta to 0 gives an onto m
+From the big ring to the small one | Set all products to 0 that belong to faces outside $\Delta$. | The map is onto because nothing new is added: every element of the small ring comes from the big one. | part@2
+= 52yc7iw | Let K^k be the set of elements that go to 0.
+What is lost | $K^k$ is the ideal of everything that $\Delta$ does not see. | Its size is the difference of the two sizes: $\dim K^k=\dim A^k(\Sigma)-\dim A^k(\Delta)$. | part@1
+= 1t17agn1j | Let d=2k+1 and let \ell\colon A^k(\Sigma)\to A^{k+1}(\Sigma) be one-to
+Lemma 6: the setting | The middle case is assumed: $\ell$ loses nothing from $k$ to $k+1$. | Now $\Delta$ may be any part of the sphere. | part@1
+= 88bbq119 | Then \dim K^k\leq\dim K^{k+1} and \dim A^{k+1}(\Delta)\leq\dim A^{k}(\
+Two inequalities | The ideal gets larger or stays the same. What $\Delta$ sees gets smaller or stays the same. | Both say the same, since $A^k(\Sigma)$ and $A^{k+1}(\Sigma)$ have equal size. | part@1
+> $\dim K^1=2\le3=\dim K^2,\qquad \dim A^2(\Delta)=0\le1=\dim A^1(\Delta)$ | a ring of 4 edges in the octahedron
+= 1wcxgf419 | Multiplying by \ell sends K^k into K^{k+1} , and it is one-to-one.
+Proof of the first part | If $u$ is not seen by $\Delta$, neither is $\ell u$. So $\ell$ maps $K^k$ into $K^{k+1}$. | On the whole space $\ell$ is one-to-one, hence also on this part. | part@0
+= 6bt5yim | This gives the first claim.
+Why this is enough | A one-to-one map cannot press a large space into a smaller one. | So $\dim K^k\le\dim K^{k+1}$. | part@0
++ In the example two far corners of the octahedron see nothing in degree 1. So $K^1$ is the whole space, and $3\le3$.
+= f69zlz1j | The map A^k(\Delta)\to A^{k+1}(\Delta) is a quotient of an onto map, s
+The second part | $\ell$ is onto for $\Sigma$. After setting more to 0 it is still onto. | It is the same simple fact as in the proof of Theorem 4. | part@2
+= nocss4i | This gives the second.
+Why this is enough too | An onto map cannot fill a space that is larger than the one it starts from. | So $\dim A^{k+1}(\Delta)\le\dim A^k(\Delta)$. | part@2
+= nl4h7vg | Assume the key fact.
+Theorem 7 depends on the key fact | “Assume” is meant seriously: the theorem is as safe as the key fact. | The question behind it goes back to Branko Grünbaum, Gil Kalai and Karanbir Sarkaria. | plan@bound
+= yc2s620 | If \Delta is a part of a triangulated sphere of dimension 2k , then f_
+The bound | A shape inside a sphere of dimension $2k$ has at most $k+2$ faces of dimension $k$ for each face of dimension $k-1$. | It says that such a shape cannot be too crowded. | fit@0,20
+> $k=1:\quad f_1\le3f_0$ | graphs on an ordinary ball have at most 3 edges per corner
+> $k=2:\quad f_2\le4f_1$ | triangles in a 4-dimensional sphere, at most 4 per edge
+= txbjoly | We may drop all faces of dimension above k .
+A small simplification | Faces of dimension above $k$ do not appear in the inequality. So they may be left out. | $f_k$ and $f_{k-1}$ stay the same. | part@1
+= 15yubsp1c | The coordinates of the k corners of a face are independent.
+Independent corners | A face with $k$ corners has $k$ points that are independent in $d$-dimensional space. | This was the condition on the points in Section 3. | theta@moved:0
+= 1xh8rol33 | So in every element of A^k(\Delta) we can remove repeated variables, a
+Remove repeated letters | With the sums $\theta$ one can replace $x_v^2$ by products with different letters. In the end only products of $k$ different corners of a face are left. | For the square: $\theta_1x_1=0$ expresses $x_1^2$ by $x_1x_2$ and $x_1x_4$. | theta@moved:3
+= uhqquwl | Hence \dim A^k(\Delta)\leq f_{k-1} .
+At most so many | $A^k(\Delta)$ is generated by one product for each face with $k$ corners. There are $f_{k-1}$ of these faces. | A space is never larger than the number of its generators. | part@1
+= 13sqvzrt | Turn the ring around as in Section 5.
+Now the other degree | For $A^{k+1}$ one needs a bound from below. Instead of the space look at the linear functions on it. | There are as many independent linear functions as dimensions. | forces@1
+= 16oubqu2h | A linear function on degree k+1 that kills the relations is fixed by i
+Unknown numbers | Such a function is fixed by one number for each face with $k+1$ corners. | So there are $f_k$ unknown numbers. In Section 5 they were the forces in the rods. | forces@1
+= skt6ns1o | For every face F with k corners these values must satisfy d-k=k+1 equa
+Conditions | At every face $F$ with $k$ corners the numbers of the neighbouring faces must be in balance. These are $k+1$ equations. | There are $d=2k+1$ directions, and the $k$ corners of $F$ use up $k$ of them. | forces@4
+> $k=1:\quad 2k+1-1=2$ | in the ring with three sums there are 2 equations at each corner
+= dqedv226 | The converse is true as well: values that satisfy all these equations 
+And back | Numbers that satisfy all equations really come from a linear function. | Without this direction one would only have a bound from above. | forces@2
+= 1ver6q1y | We quote this from the theory of balanced forces (Carl Lee; Propositio
+Quoted | This is proved in the theory of balanced forces, also called stresses. Carl Lee worked it out. | This page does not repeat the proof. | forces@3
+= 1bur1pun | So \dim A^{k+1}(\Delta)\geq f_k-(k+1)f_{k-1} .
+At least so many | Each equation removes at most one dimension from the $f_k$ unknown numbers. | There are $(k+1)f_{k-1}$ equations. So at least $f_k-(k+1)f_{k-1}$ dimensions are left. | part@4
+= 1kar1po19 | With Lemma 6 we get f_k-(k+1)f_{k-1}\leq f_{k-1} , and this is the cla
+Put the two together | By Lemma 6 the space in degree $k+1$ is not larger than the one in degree $k$. | The lower bound for the first is at most the upper bound for the second. | fit@1,12
+> $f_k-(k+1)f_{k-1}\ \le\ \dim A^{k+1}(\Delta)\ \le\ \dim A^k(\Delta)\ \le\ f_{k-1}$ | bring $(k+1)f_{k-1}$ to the other side
+> $f_k\le(k+2)f_{k-1}$ | this is the theorem
+= bwfperx | The paper uses the bound in two more ways.
+Two more uses | The same bound also says something about shapes that do not fit. | The paper develops both uses further. | crossings@6
++ The first use is about drawings with crossings, the second about spaces with holes. Both turn the bound round: too many faces need something extra.
+= 1mwy30w2u | First, for shapes that do not fit: if f_k is too large, any drawing mu
+Forced crossings | If there are more faces than the bound allows, a drawing without crossings is impossible. | Each face above the limit costs at least one crossing. For graphs this is easy to see. | crossings@6
+> $n=6:\quad 15-(3\cdot6-6)=3$ | six corners, all joined, have at least 3 crossings
+= 2ntdwy1x | Secondly, for curved spaces with holes, where a term with the number o
+Spaces with holes | On a doughnut more edges fit than on a ball. | The holes give extra room. How much room is measured by the number of holes. | seven@0,3
+= abn9eu2c | If all \tbinom{n}{k+1} possible k -faces on n corners fit into a close
+Everything joined | Suppose that every set of $k+1$ corners is a face, and that all these faces fit into $M$. For $k=1$ this means: all $n$ corners are joined in pairs. | Then $M$ needs enough holes. $b_k(M)$ counts its independent holes of dimension $k$. | holes@7,1
+= acxed2q | \binom{n-k-2}{k+1}\leq\binom{2k+1}{k+1}\,b_k(M).
+Kühnel's bound | More corners on the left need more holes on the right. | The left side is the difference $\binom{n-k-1}{k+1}-\binom{n-k-2}k$ of two dimensions. | holes@7,1
+> $n=7,\ k=1:\quad \binom{4}{2}=6\le\binom32\cdot2=6$ | the doughnut has $b_1=2$
+> $n=9,\ k=2:\quad \binom{5}{3}=10\le\binom53\cdot1=10$ | a space with 9 corners and one hole, the complex projective plane
+= 1c0vjqs14 | In Section 4.6 the paper prints n-k-1 in place of n-k-2 .
+A misprint in the paper | The preprint has $n-k-1$ where $n-k-2$ is needed. | The error does not touch the main results. It is an index that is off by one. | holes@7,1
+= krqj8u24 | A test shows which one is right: seven corners can be joined in all wa
+The test case | There is a doughnut with 7 corners, 21 edges and 14 triangles. All $\binom72=21$ pairs are joined. | It is the smallest triangulated doughnut. Its map needs seven colours. | seven@0,3
+= 9hseu7p | The formula above gives 6\leq6 .
+The right formula fits | With $n=7$ and $k=1$ both sides are 6. | So the doughnut is an extreme case: with one corner more it would no longer work. | holes@7,1
+= q2pvrvs | The printed one would give 10\leq6 .
+The printed one does not | It would say that this doughnut does not exist. But it does. | One example is enough to show that a formula is wrong. | holes@7,1
+= qnga0sv | block 7. The need for general position
+7. The need for general position | An example shows that the key fact is false for some coordinates. | So the word “generic” in Theorem 3 is really needed. | part@4
+= yjrei31e | Take a tetrahedron and put a low roof on each of its four sides.
+Build the example | Start with a tetrahedron with 4 corners. Put a flat pyramid on each side, with one new corner. | Each new corner replaces one triangle by three. | ball@8
+> $4+4=8,\quad 6+4\cdot3=18,\quad 4\cdot3=12$ | corners, edges, triangles; and $3\cdot8-6=18$ is right
+= 1vi12o213 | The result \Sigma has 8 corners and the list 1,5,5,1 .
+Its sizes | $h_1=n-d=8-3=5$, and the mirror gives the rest. | So the middle map goes from 5 to 5 dimensions. | row@1,5,5,1:mid
++ By the way, $1,5,5,1$ is also the list of every other ball surface with 8 corners.
+= d9rlnx2f | Give the four old corners points in one plane through the origin, and 
+Unlucky points | The old corners $1,2,3,4$ all get third coordinate 0. The new ones get arbitrary points. | It is still allowed: every triangle contains a new corner, so its three points are independent. | part@4
+= 1vuakdgt | Let \Delta consist of the 6 old edges.
+The six old edges | $\Delta$ is the frame of the old tetrahedron: 4 corners and 6 edges. | None of its triangles belongs to $\Sigma$ any more. | part@4
+= 1pbu0mn19 | For \Delta the third sum is 0, so we divide by only two sums.
+One sum is missing | $\theta_3$ contains only the new corners. In the ring of $\Delta$ these are 0, so $\theta_3=0$ from the beginning. | Setting it to 0 changes nothing. So only two sums cut the ring down. | theta@cross:2
+= 2g14ma14 | The dimensions of A^1(\Delta) and A^2(\Delta) are 2 and 3.
+The sizes for $\Delta$ | In degree 1: 4 letters minus 2 sums make 2. In degree 2 there are 3 dimensions. | With points in general position both numbers would be 1. | part@4
+= b9e5bso | Hence \dim K^1=5-2=3 and \dim K^2=5-3=2 .
+The sizes of the ideal | Subtract from the sizes 5 and 5 of $\Sigma$. | The ideal shrinks from 3 to 2. | part@4
++ $K^1$ has $5-2=3$ dimensions, $K^2$ has $5-3=2$. The picture shows the lilac part getting smaller.
+= 1uvj6bfl | This contradicts Lemma 6.
+A contradiction | Lemma 6 says: if $\ell$ is good, then $\dim K^1\le\dim K^2$. Here $3\le2$ would have to hold. | So the assumption of the lemma must be wrong. | part@4
+= 1hmh6m0j | So no \ell at all can work.
+No $\ell$ works | It does not matter how the coefficients $c_v$ are chosen. | A computer found rank 4 instead of 5 for a random $\ell$. With random points for the corners it found 5. | part@3
+= d1q0cr1h | So a proof must use that the coordinates are in general position.
+The conclusion | A proof must use something that is true for random points and false for these ones. | A proof that never mentions the choice of the points cannot be right. | part@3
+= rxdk5ij | This is a new situation.
+New | In the older proofs one had no choice, and no choice was needed. | Here the freedom to choose is the main tool. | plan@pair
+= 1gjm9mo24 | In the older proofs the geometry of a solid gave the coordinates, and 
+How it was before | For a solid the points are the directions of its sides. They are given, and some numbers are always positive. | A sum of positive numbers is not 0. This simple argument is missing for general spheres. | rare@8
+= 1ik3e87k | block 8. Biased pairings
+8. Biased pairings | A new property is introduced. It is stronger than counting, and it can be passed on from sphere to sphere. | It is the central idea of the paper. | team@2
+= 1d2o3t01m | The mirror pairing says that each u\neq0 has a partner w with \deg(uw)
+The usual pairing | Each $u\ne0$ is seen by some $w$ in the opposite degree. | Nothing is said about where this $w$ is found. | team@1
+= 1hdgk671l | But suppose u lies in the ideal K of the faces that are missing in \De
+A restriction | Now $u$ is taken from the ideal $K$ of a part $\Delta$. | $K$ holds everything that $\Delta$ does not see. | team@0
+= 1n82q5n12 | Can the partner be found inside the same ideal?
+A partner in the same ideal? | Is there also a partner in the same ideal? | For special points the answer can be no. For random points one hopes for yes. | team@2
+= yq4rx62d | The sphere \Sigma has the biased pairing at \Delta if for each u\neq0 
+The definition | Every $u\ne0$ in $K$ has a partner $w$ that lies in $K$ too. | “Biased” means: only partners from the own team are allowed. If $d=2k$, both have degree $k$, and the condition says that a square matrix can be inverted. | team@2
+= cmfxad1o | Let \Sigma be the square with corners 1,2,3,4 at points p_1,\dots,p_4 
+The smallest example | A square, so $d=2$ and $k=1$. | Everything can be calculated by hand here. | degs@150:0
++ The ring has the sizes $1,2,1$. The table in the activity shows all ten products of degree 2 as numbers.
+= 14h1x7410 | Let \Delta be the two opposite corners 1 and 3.
+Two opposite corners | $\Delta$ consists of two opposite corners without an edge. | They are not joined in the square either. | degs@150:1
++ So $\Delta$ consists of the corners 1 and 3 and of the empty face, and nothing else.
+= 6yykllq | Then K^1 is generated by x_2 and x_4 .
+Its ideal | What $\Delta$ does not see are the letters of the two other corners. | So $K^1$ contains $x_2$, $x_4$ and their mixtures. | degs@150:1
+= 1c6r3y9x | Write [a,b] for the determinant of p_a and p_b .
+Areas as numbers | $[a,b]=p_{a,1}p_{b,2}-p_{a,2}p_{b,1}$ is the signed area of the parallelogram of the two points. | It is 0 exactly if both points lie on one line through the origin. | biased@150
+> $p_a=(2,1),\ p_b=(-1,1):\quad [a,b]=2\cdot1-1\cdot(-1)=3$ | a parallelogram of area 3
+= 1cnj31hj | Up to one common factor
+“Up to a common factor” | The top space has one dimension. The unit for measuring can be chosen freely. | Another choice multiplies all numbers by the same factor. | degs@150:0
+= 1wfhjqqz | \deg(x_ax_{b})=\frac1{[a,b]},\qquad\deg(x_b^2)=-\frac{[a,c]}{[a,b]\,[b
+The two formulas | Neighbours $a,b$ give 1 divided by their area. A square $x_b^2$ gives a fraction with three areas, where $a$ and $c$ are the neighbours of $b$. | The second follows from the first: multiply the relation $\sum_v[a,v]x_v=0$ by $x_b$. Only $v=b$ and $v=c$ survive, since $[a,a]=0$ and other corners are not joined to $b$. | degs@150:0
+> $[a,b]\,x_b^2+[a,c]\,x_bx_c=0$ | the relation times $x_b$
+> $\deg(x_b^2)=-\frac{[a,c]}{[a,b]}\cdot\frac1{[b,c]}$ | divide by $[a,b]$
+= t6tyot1z | So \deg(x_2^2) is 0 exactly when [1,3]=0 : when the points 1 and 3 lie
+When it is 0 | For the corner 2 the neighbours are 1 and 3. So $\deg(x_2^2)$ is 0 exactly if $[1,3]=0$. | Move point 3 with the slider until it stands opposite to point 1. | biased@180
+= 1xrsf2a1n | In that case x_2 is in the ideal and has no partner there, because x_2
+The unlucky case | $x_2$ has only two possible partners in $K$: $x_2$ and $x_4$. Both products are 0. | $x_2x_4=0$ holds always, because the corners 2 and 4 are not joined. | degs@180:1
+= 1i0e0qn15 | If the points are moved a little, the pairing works.
+A small move helps | As soon as 1 and 3 are not on one line, $\deg(x_2^2)\ne0$, and $x_2$ is its own partner. | The regular square is an unlucky case. Its symmetry is a disadvantage here. | biased@170
+= 1hgld53t | Why does this help with the key fact?
+Why is this useful? | At first sight the property has nothing to do with the map $\ell$. | The answer uses the two poles from Section 4. | poles2@1
+= v2515r1r | Here is the surprise: the biased pairing one dimension higher is the k
+The surprise | The pairing question in one dimension more is the same as the key fact. | So one can forget the map and study the pairing. | poles2@4
+= 17iyj6s31 | Let d=2k+1 , let S be the suspension of \Sigma with poles n and s , an
+Theorem 12: the setting | $\Sigma$ has dimension $2k$. $S$ is its suspension. The coordinates are chosen so that the pole $n$ points in the last direction. | Every corner of $\Sigma$ then has a height, its last coordinate $p_{v,d+1}$. | poles2@3
+= cj8khj1b | Let \ell=\sum_vp_{v,d+1}x_v , where v runs over the corners of \Sigma 
+The heights become $\ell$ | The coefficients of $\ell$ are the heights of the corners. | Random heights give a random $\ell$. | poles2@3
++ In the picture the red lines are the heights. A corner below the ground has a negative height.
+= 1lmth0lm | Then these are equivalent:
+Two statements | One is about the map in $\Sigma$, the other about partners in $S$. They are true together or false together. | “Equivalent” means exactly that. | plan@pair
+= 1vw24p81c | The map \ell\colon A^k(\Sigma)\to A^{k+1}(\Sigma) is one-to-one and on
+Statement 1 | The key fact for $\Sigma$ in the middle case. | It is what we want to know. | row@1,3,4,4,3,1:mid
++ For $h=1,3,4,4,3,1$ it says that a $4\times4$ matrix can be inverted.
+= jbdtza29 | In S every u\neq0 of degree k+1 in the ideal generated by x_n has a pa
+Statement 2 | The biased pairing in $S$ for the ideal of $x_n$. | This is the ideal of the part that has no face with $n$: the cone from $s$ over $\Sigma$. | team@2
++ $S$ has dimension $2k+1$, so its middle degree is $k+1$.
+= 1bmc4y01d | Multiplying by x_n kills x_s , because the poles are not joined.
+Proof: the poles do not meet | No face contains both poles, so $x_nx_s=0$. | This small fact is used twice. | poles2@2
++ It is a rule of the face ring: a product is 0 if the corners do not form a face.
+= 17wmma1x | So x_n\cdot A(S) is a copy of A(\Sigma) : each element is x_nu with u\
+A copy of the smaller ring | Every element of the ideal of $x_n$ is $x_n$ times something. For the something only letters of $\Sigma$ matter. | So $u\mapsto x_nu$ is a perfect translation between $A(\Sigma)$ and the ideal. | star@3
+= iarw0p2f | For if \deg(uw)\neq0 in \Sigma , then x_nuw is not 0 in the top degree
+Nothing is lost by it | If $u\ne0$, choose a partner $w$ in $\Sigma$. Then $x_nuw$ is not 0, so $x_nu\ne0$. | A triangle of $\Sigma$ together with $n$ is a top face of $S$. | star@3
+= x38tg3r | The last sum is \theta_{d+1}=x_n+c\,x_s+\ell .
+The last sum | The pole $n$ has height 1, the pole $s$ has some height $c$, and the corners of $\Sigma$ have the heights in $\ell$. | The other coordinates of $n$ are 0, so $x_n$ occurs only in this sum. | poles2@3
+= 1991jab9 | It is 0 in A(S) .
+It is one of the sums | All sums $\theta_t$ are set to 0 in $A(S)$. | So $x_n$ can be replaced by $-c\,x_s-\ell$. | poles2@3
++ That is how $S$ and $\Sigma$ come together: one letter of the larger ring is expressed by letters of the smaller one.
+= 6o57wvn | Multiply by x_n and use x_nx_s=0 .
+One small step | Multiply the sum by $x_n$. The term with $x_s$ disappears. | This is the only calculation in the whole proof. | poles2@4
++ $x_n\cdot x_n+c\,x_n\cdot x_s+x_n\cdot\ell=0$, and the middle term is 0.
+= hilib114 | x_n^2=-\ell\,x_n,\qquad\deg_S(x_nu\cdot x_nw)=-\deg_\Sigma(\ell\,u\,w)
+The formula of the page | Left: the square of the pole. Right: the map $\ell$. The second equation puts it into the pairing. | A question about partners on the left becomes a question about $\ell$ on the right. | poles2@4
+> $x_n(x_n+c\,x_s+\ell)=0\ \Rightarrow\ x_n^2=-\ell\,x_n$ | because $x_nx_s=0$
+> $\deg_S(x_nu\cdot x_nw)=\deg_S(x_n^2uw)=-\deg_S(x_n\,\ell uw)=-\deg_\Sigma(\ell uw)$ | the two degree maps are scaled to fit
+= 1hbe3drj | Now u and w have degree k .
+The degrees | $x_nu$ has degree $k+1$ in $S$, so $u$ has degree $k$ in $\Sigma$. | $\ell uw$ has degree $1+k+k=2k+1=d$. That is the top degree of $\Sigma$. | susp@1,3,4,4,3,1
+= vnaaaf11 | The left side is the pairing inside the ideal.
+Read the left side | Two elements of the ideal are multiplied. | This is the biased pairing in $S$. | team@2
++ $x_nu$ and $x_nw$ both contain the factor $x_n$. So both belong to the ideal of $x_n$.
+= ywswtn1c | The right side is the mirror pairing in \Sigma of \ell u with w .
+Read the right side | $\ell u$ has degree $k+1$, $w$ has degree $k$. This is the usual pairing in $\Sigma$. | The usual pairing is always good, by Theorem 2. | row@1,3,4,4,3,1:pair2
+= plmxrlx | So x_nu has no partner exactly when \ell u=0 .
+When there is no partner | $x_nu$ has no partner exactly if $\deg(\ell uw)=0$ for all $w$. By the usual pairing this means $\ell u=0$. | So the elements without partner are the ones that $\ell$ loses. | poles2@4
+= az2tcg14 | The pairing is fine exactly when \ell is one-to-one.
+Both or neither | Everybody has a partner exactly if $\ell$ loses nothing. | This proves both directions at once. | poles2@4
++ If one of the two properties fails, the failing element of one is the failing element of the other.
+= 1q8uxoz1c | Both spaces have the same dimension, so then it is also onto.
+Onto comes for free | A one-to-one map between spaces of the same size is onto. | $h_k=h_{k+1}$, since $d=2k+1$. | row@1,3,4,4,3,1:mid
++ For matrices: a square matrix without kernel can be inverted.
+= xvh4dj27 | So we may forget the map and prove the biased pairing for all shapes \
+A new goal | Prove the biased pairing for all parts of all spheres with $d=2k$. | The paper jokes that this is a “bait and switch”: one starts with one problem and solves another. | plan@pair
+= z69q2k1q | The gain is that this statement can be proved by induction on the dime
+What is gained | The new statement can be passed from small spheres to large ones. The old one could not. | The links of the corners are smaller spheres. There the statement is assumed. | star@4
+= datsaju | block 9. Perturbation of linear maps
+9. Perturbation of linear maps | This section is about mixing two maps so that nothing unnecessary is lost. | It is pure linear algebra, and it can be used for all kinds of maps. | mix
+= d4zxixw | The mix \ell is built one corner at a time.
+Corner by corner | $\ell=c_1x_1+c_2x_2+\cdots$ is not chosen at once. One adds one term after the other. | At each step one checks what is still lost. | peel2@1
+= 4bs7b71b | Suppose we understand the mix \alpha of the first corners.
+What we have so far | $\alpha$ is the mix of the corners that are already treated. | It may still lose a lot. That is not bad yet. | blocks@1
+= 1vs4fa912 | Now we add a little of the next variable \beta=x_w .
+A small addition | The next corner $w$ gets a tiny coefficient $\varepsilon$. | Tiny means: it should not destroy what works already. | eps@good:0.1
++ In the activity $\varepsilon=0.1$ already raises the rank from 1 to 2.
+= 121rueie | What is lost then?
+What does the mix lose? | Which elements are lost by the new mix? | The best that one can hope for: only the elements that both maps lose. | eps@both:0.5
+= 1lc49qr1r | Let \alpha,\beta\colon X\to Y be linear maps between finite-dimensiona
+Lemma 13: the setting | Two maps from the same space $X$ to the same space $Y$. | For us $X=A^k(\Sigma)$ and $Y=A^{k+1}(\Sigma)$. | blocks@0
++ They stand for two multiplications: $\alpha$ by the old mix, $\beta$ by a new letter.
+= 1oac5b1c | Assume that \beta(\ker\alpha) and \alpha(X) have only 0 in common.
+The condition | Take what $\alpha$ loses, and look where $\beta$ sends it. This place must have nothing in common with what $\alpha$ reaches. | “Only 0 in common” is the usual way to say that two spaces do not overlap. | blocks@3
+= 1y17aoe2d | Then for all numbers \varepsilon except finitely many, \ker(\alpha+\va
+The statement | For almost every $\varepsilon$ the mix loses only what both maps lose. | Finitely many values of $\varepsilon$ may be bad, for example $\varepsilon=0$. | eps@good:0.5
+> $\alpha=\begin{pmatrix}1&0\\0&0\end{pmatrix},\ \beta=\begin{pmatrix}0&1\\1&2\end{pmatrix}:\quad \det(\alpha+\varepsilon\beta)=2\varepsilon-\varepsilon^2$ | zero only for $\varepsilon=0$ and $\varepsilon=2$
+= 15u1x1y2g | Choose a subspace C of X that contains exactly one element for each va
+Split the space | $C$ contains one element for each value of $\alpha$. Together with the kernel it fills $X$. | $X=C\oplus\ker\alpha$ means: each $x$ is $c+z$ in exactly one way. | blocks@1
+= 16rh182h | For x=c+z with c\in C and z\in\ker\alpha we have (\alpha+\varepsilon\b
+Calculate | $\alpha(z)=0$, because $z$ is in the kernel. So for $z$ only $\varepsilon\beta(z)$ is left. | The two parts of $x$ can now be treated separately. | blocks@4
+> $(\alpha+\varepsilon\beta)(c+z)=(\alpha+\varepsilon\beta)(c)+\alpha(z)+\varepsilon\beta(z)$ | and $\alpha(z)=0$
+= 15344nn2i | Take a basis c_1,\dots,c_r of C and elements z_1,\dots,z_s of \ker\alp
+Choose bases | $r$ is the dimension of the image of $\alpha$, $s$ the dimension of $\beta(\ker\alpha)$. | So there are $r+s$ vectors to watch. | blocks@3
+= lx6bys2d | For \varepsilon=0 the r+s vectors (\alpha+\varepsilon\beta)(c_i) and \
+At $\varepsilon=0$ | The vectors are $\alpha(c_i)$ and $\beta(z_j)$. The first are a basis of $\alpha(X)$, the second of $\beta(\ker\alpha)$. | These two spaces have only 0 in common. So all $r+s$ vectors are independent. | blocks@4
+= uamx3216 | Independence means that some determinant is not 0.
+Independence in numbers | Write the $r+s$ vectors as rows. If they are independent, some square part of the table has a determinant that is not 0. | So independence can be checked with one number. | eps@good:0.5
+= bqfz4n21 | This determinant is a polynomial in \varepsilon with a value that is n
+A polynomial | The entries contain $\varepsilon$, so the determinant is a polynomial in $\varepsilon$. At $\varepsilon=0$ it is not 0. | So it is not the zero polynomial. | eps@good:0
+= 1r1bk7es | So it has only finitely many zeros.
+Few zeros | A polynomial that is not zero everywhere has only finitely many zeros. | A polynomial of degree 3 has at most 3 zeros. | eps@good:2
+= nr55pa1b | For all other \varepsilon\neq0 the mix has rank at least r+s .
+The rank | For all other $\varepsilon$ the $r+s$ vectors are independent. For $\varepsilon\ne0$ they lie in the image of the mix. | The factor $\varepsilon$ in front of $\beta(z_j)$ does no harm as long as it is not 0. | blocks@5
+= 18ieelo1t | Hence its kernel has dimension at most \dim\ker\alpha-s=\dim(\ker\alph
+What is lost at most | Kernel = whole space minus rank. | $\dim X-(r+s)=\dim\ker\alpha-s$, since $\dim X=r+\dim\ker\alpha$. And $\ker\alpha$ without the $s$ dimensions that $\beta$ saves is what both maps lose. | blocks@5
+= 1a321e01d | The kernel contains \ker\alpha\cap\ker\beta , so they are equal.
+Equal | What both maps lose is certainly lost by the mix. The dimensions agree. So the two spaces are equal. | We tested the lemma with 300 random pairs of matrices. It never failed. | eps@both:1
+= 1qwn7hc2j | Let d=2k+1 , let \alpha\colon A^k(\Sigma)\to A^{k+1}(\Sigma) be multip
+Proposition 14: the setting | Now $\alpha$ is multiplication by the treated corners, and $\beta$ is multiplication by the new letter $x_w$. | The question: when does the condition of Lemma 13 hold? | peel2@2
+= aea5bk17 | Let J be the image of \ker\alpha in A^k(\operatorname{lk}w) .
+Look at the link | Take an element that $\alpha$ loses, and keep only what is near $w$. | The link of $w$ is the ring of faces around $w$. It is a sphere of dimension $2k-1$. | star@4
+= 13koqas2o | Then the condition of Lemma 13 for \alpha and \beta=x_w holds exactly 
+The condition becomes a pairing | The condition holds exactly if every element of $J$ has a partner inside $J$. | This is a biased pairing on a smaller sphere. There it is known by induction. | star@4
+= 13vo195y | We have \deg(\alpha u\cdot w')=\deg(u\cdot\alpha w') .
+Proof: move $\alpha$ to the other side | Multiplication does not depend on the order. So $\alpha$ may stand at $u$ or at $w'$. | $w'$ is any element of the right degree. | row@1,3,4,4,3,1:pair2
+> $\deg((\alpha u)\,w')=\deg(\alpha\cdot u\cdot w')=\deg(u\,(\alpha w'))$ | three factors in any order
+= 8984es1w | So the image of \alpha consists of all elements y with \deg(ya)=0 for 
+What $\alpha$ reaches | $y$ is reached by $\alpha$ exactly if the kernel does not see $y$. | One direction is clear: if $y=\alpha u$ and $\alpha a=0$, then $\deg(ya)=\deg(u\,\alpha a)=0$. The other follows because the dimensions agree. | blocks@2
+= 1qhog5d3q | As in the proof of Theorem 12, the ideal of x_w is a copy of A(\operat
+The ideal of $x_w$ | It is a copy of the ring of the link. The bar means: forget everything that is not near $w$. | It is the same idea as for the pole $n$ in Theorem 12. | star@3
+= m8fx0of | Take a\in\ker\alpha .
+Take a lost element | $\alpha a=0$. | We ask what happens to it under $\beta$, that is, under multiplication by $x_w$. | blocks@3
++ The new letter has a chance to save $a$: it does so if $x_wa$ is new and not something that $\alpha$ reaches anyway.
+= 1v2hgs41y | The element x_wa lies in the image of \alpha exactly when \deg(x_wab)=
+When is $x_wa$ reached by $\alpha$? | Exactly if the kernel does not see it: $\deg(x_wab)=0$ for all lost elements $b$. | This is the rule from two sentences before, with $y=x_wa$. | blocks@3
+= lgjvblv | That means: \bar a\in J has no partner in J .
+Translate to the link | $\deg(x_wab)=\deg(\bar a\bar b)$ in the link. If it is 0 for all $\bar b$ in $J$, then $\bar a$ has no partner in $J$. | The big question has become a small one. | star@4
+= ye7oloh | And x_wa=0 means \bar a=0 .
+The other half | $x_wa$ depends only on $\bar a$. So one is 0 exactly if the other is. | Therefore “only 0” on one side means “only 0” on the other. | star@3
+= 1g3f5s123 | So “ \beta(\ker\alpha) meets the image of \alpha only in 0” is the sam
+The two sentences agree | Left: the condition of Lemma 13. Right: the pairing inside $J$. | This is the engine of the paper: each step of the mix is checked by a pairing on a smaller sphere. | star@4
+= 18pzmb42x | If the corners come in a good order, J is easy to describe: it consist
+If the order is good | Then the treated part of the link is a ball, and $J$ is the ideal of the rest. | So $J$ is of the type for which the pairing is known in smaller dimension. | order@7,8,9
+= 72s3wws | Then the induction runs by itself.
+It runs by itself | Each corner is one step. Each step uses the statement in a smaller dimension. | In the end all corners are treated, and nothing is lost. | peel2@4
+= 1quz0p4m | Theorem 15 (proof sketched).
+Theorem 15 | It proves the key fact for a large class of spheres. Here only the main steps are shown. | “Sketched” means: some details are left out. | order@
+= 1tv5ws133 | Suppose the corners of \Sigma can be removed one after another so that
+A good order | Take the corners away one after another. After each step the rest must be a ball. | In the activity you can try it: one wrong corner and the rest gets a hole. | order@7,8,9,10
+= dpqu3ur | Then the key fact holds for \Sigma .
+The result | For all spheres with such an order the key fact is true. | Many of them do not come from solids. So this is already more than was known before. | rare@9
+= gd1b9md | Sketch of proof.
+Sketch | The next sentences name the steps in order. | There are two inductions: over the dimension and over the number of corners. | peel2@1
+= fq71462w | One proves more: for a ball B in the sphere, \ell is one-to-one and on
+A stronger statement | One proves it for balls, too. For a ball there are two spaces: the elements that are 0 on the rim, and all elements. | An induction often becomes easier if one proves more. Then more may be assumed. | order@
+= 1nlx3nrl | Remove the first corner v .
+One corner less | $B-v$ is the ball without $v$ and without the faces at $v$. | By the good order it is again a ball. | order@7
+= pbq9al21 | By induction on the dimension, multiplication by x_v is as good as pos
+Near the corner | Around $v$ the question belongs to its link. It has a smaller dimension. | “As good as possible” means: $x_v$ loses only what it must lose. | star@4
+= dgwk7b17 | What it loses is exactly the space that belongs to B-v .
+What $x_v$ loses | Exactly the elements that live away from $v$. | $x_v$ takes care of the faces at $v$, and of nothing else. | star@2
+= 1gsg3u01y | By induction on the number of corners there is a mix \ell' that is one
+The rest | The smaller ball $B-v$ has fewer corners. There the statement is assumed. | So some mix $\ell'$ of the other corners is good on this space. | order@7
+= 8p3an223 | So the condition of Lemma 13 holds for x_v and \ell' , and the mix x_v
+Mix them | $x_v$ loses only what $\ell'$ keeps. So Lemma 13 can be used, and the mix loses nothing. | It is the picture with the two arrows: what one map loses is saved by the other. | mix
+= 1y5g23910 | We leave out the case of higher powers of \ell .
+What is left out | For the higher powers $\ell^{d-2k}$ more care is needed. | The middle case is all that we need for the face numbers. | row@1,4,6,4,1:power1
+= xsrbqcr | block 10. Railway constructions
+10. Railway constructions | For some spheres no order of the corners is good. Then the paper lays “tracks” through the sphere. | It is the longest and most difficult part of the paper. Here you only find the plan. | rail2@0
+= 1qursr733 | From dimension 3 on there are triangulations where every order of the 
+Trouble from dimension 3 on | In such a sphere a path with only a few edges can be knotted. | If a knotted path is made of very few edges, every order of the corners gets stuck somewhere. In dimension 2 there are no knots, so this cannot happen. | knot@2
+= ptmoyjo | The proof then takes a detour.
+A detour | The sphere itself is not changed much, but the part $\Delta$ is made larger in a clever way. | A bad order of $\Delta$ becomes a good order of something larger. | rail2@1
+= 150jp4cn | This section tells the plan.
+What this section is | A plan, not a proof. | The proof in the paper fills about 25 pages. | rail2@0
++ So you can follow the idea, but you cannot check the theorem with this page alone.
+= 1rhbp5r1e | It is an outline, and it follows Sections 5.7, 7 and 8 of the paper.
+Where to find it | Sections 5.7, 7 and 8 of the preprint contain the details. | The preprint has not been refereed as far as we know. The later proof in Section 12 does not need the railways. | plan@sq
+= b7wq5h25 | We want the biased pairing for a shape \Delta of dimension k-1 in a sp
+The aim | The biased pairing for a thin shape $\Delta$: its dimension is $k-1$ and the sphere has dimension $2k-1$. | Less than half as thick as the sphere. So $\Delta$ can be moved out of its own way, like a rope in a room. | team@2
+> $k=2:\quad \dim\Delta=1,\ \dim\Sigma=3$ | a graph in a sphere of dimension 3: two ropes in space need not cross
+= 1nju2gv1d | The induction assumes everything for smaller dimensions.
+What may be used | Everything is assumed for smaller dimensions. | So whenever the question goes down to a link, it is already answered. | star@4
++ The induction begins with $k=1$, where the sphere is a circle. That is the calculation with the square in Section 8.
+= bycx5rb | The steps are:
+Five steps | Each step replaces the question by an easier one. | The film shows the steps in pictures. | rail2@0
++ The steps are: free the rest, lay tracks, build a wall, double it, run along the tracks.
+= a8hf0fg | Only \Delta matters.
+Step 1: only $\Delta$ counts | The rest of the sphere may be changed freely. | This gives room for the construction. | rail2@0
++ It is like planning a road: only the towns are fixed, the land between them may be shaped.
+= 14tohac22 | If the rest of \Sigma is cut into smaller pieces, the biased pairing a
+Cutting does no harm | If a face outside $\Delta$ is cut into smaller pieces, new elements appear in the ring. They have partners among themselves. | So the pairing at $\Delta$ is good before the cut exactly if it is good after it. | ball@9
+= 1qui6suh | (Lemma 5.6 of the paper)
+The source | The number belongs to version 4 of the preprint. | In another version the lemma may have another number. | rail2@0
+= 11c9f62b | Extra pieces are added to \Delta , over bridges and through tunnels, u
+Step 2: lay tracks | New edges and faces are added until the corners of $\Delta$ and the new ones have a good order. | A bridge leads over an old track, a tunnel under it. There is always room, since the tracks are thin. That is why the paper speaks of railways. | rail2@1
+= 1j864fj1i | The tracks are thickened to a wall U of dimension 2k-2 inside \Sigma .
+Step 3: build a wall | The tracks are made thicker until they form a wall. Its dimension is one less than that of the sphere. | A wall is easier to treat than a thin net, because it has two sides and a rim. | rail2@2
+= 11tlfpc2w | If the new parts are cut finely enough, the wall carries no new balanc
+The wall brings nothing new | A wall could carry extra balances of forces. If it is cut finely enough, it has none in degree $k$. | So the ring of the wall agrees with the ring of $\Delta$ in this degree, and one may work with the wall. | rail2@2
+= 1w7ng1e18 | Take two copies of the wall and join them along the rim.
+Step 4: double the wall | Two copies are glued together at the rim. | The result has no rim any more. Think of two equal plates glued at the edge: they form a flat closed bag. | rail2@3
+= qyo0l3w | This closed wall surrounds the tracks.
+The closed wall | It is a closed surface around the tracks. | A closed surface divides the sphere into an inside and an outside. | rail2@3
+= 13kp0ud3o | A test with exact sequences says when the biased pairing holds: certai
+The test | The pairing is good exactly if certain elements on the double wall reach all loops of the outside. | An exact sequence is a chain of maps in which each kernel is the image of the map before. With it one compares inside, wall and outside. | rail2@3
+= 1ehz0uh | Run along the tracks.
+Step 5: along the tracks | Now the good order from step 2 is used. | It is the reason why the tracks were built. | rail2@3
++ In the first steps the order was only prepared. Now each corner is visited once.
+= yzpwrmx | Go through the corners in the good order.
+One corner at a time | At each corner a small amount of the next letter is mixed in. | It is the same method as in Section 9. | peel2@2
+= uemrod2h | At each corner Lemma 13 and Proposition 14 reduce the test to the bias
+Down by two dimensions | At a corner the test becomes a pairing on a link. The link has dimension $2k-3$. | The wall has one dimension less than the sphere, and the link in the wall one less again. | star@4
+> $(2k-1)-1-1=2k-3$ | sphere, wall, link in the wall
+= 8w0gy1m | That is known by induction.
+Known | By induction the pairing is good there. | So the chain is closed. | star@4
++ The induction goes from spheres of dimension $2k-3$ to spheres of dimension $2k-1$.
+= 15ndx5bm | Theorem 16 (proof sketched).
+Theorem 16 | The result of the railway construction. | Again only the plan was shown on this page. | plan@pair
++ On this page Theorem 16 has the weakest support: a plan, and tests for small spheres. The second way in Section 12 does not need it.
+= 1lpoisu2m | Let \Sigma be a triangulated sphere of dimension d-1 in which every sm
+PL spheres | “PL” stands for piecewise linear. Around each corner the sphere can be flattened without tearing. | All triangulated spheres of dimension 3 or less are PL. In higher dimensions there are others. | rare@10
+= 3u70ft1r | For generic coordinates and k\leq d/2 the biased pairing holds at ever
+The statement | For random points every element of an ideal has a partner in the same ideal, for every part $\Delta$. | It is the statement that was called the new goal at the end of Section 8. | team@2
+= djffuh1s | With Theorem 12 this gives the middle case, and with Theorem 4 the fac
+The circle closes | Theorem 12 turns the pairing into the middle case. Theorem 4 turns the middle case into the $g$-theorem. | So all parts of the page fit together here. | plan@mid
+= 1ddgmle1i | For the higher powers of \ell one adds several poles in place of two.
+Higher powers | For $\ell^{d-2k}$ two poles are not enough. One takes more new corners, and again not all of them together form a face. | The sphere grows in dimension until the question is about a middle degree again. | poles2@1
+= bl4jzcy | block 11. Homology spheres and manifolds
+11. Homology spheres and manifolds | The theorem is extended to shapes that are not quite spheres. | Stanley's original question asked for the first extension. | plan@hill
++ Shapes with the holes of a sphere come first, then closed spaces such as the doughnut.
+= 10i335z28 | A shape that only has the holes of a sphere, seen with rational number
+Homology spheres | They have the same holes as a sphere, if one counts holes with rational numbers. | A hole is a loop, or a closed surface, that does not bound anything. There are homology spheres of dimension 3 in which some loops cannot be pulled together. | links@16-cell:0
+= wy6g701w | It need not be built from flat pieces, so the railway cannot always be
+The difficulty | Such a shape need not be flat around a corner. Then the railway has no solid ground. | The construction of Section 10 needs PL spheres. | rail2@2
+= o8pkpa35 | The way out uses deep theorems of Kervaire and Freedman: such a shape 
+The way out | The shape is used as a wall in a larger sphere that is made of flat pieces. | Michel Kervaire and Michael Freedman proved that this is possible. These are deep theorems of topology and they are only quoted. | poles2@1
+= 1a56d6e19 | There the biased pairing at the wall gives the key fact.
+Use the pairing there | The wall is a part of the larger sphere. The biased pairing holds for every part. | By the argument with the poles this gives the key fact for the wall. | poles2@4
+= go5cc4w | So Theorem 1 holds for these shapes too.
+The theorem in full | The $g$-theorem also holds for all rational homology spheres. | This is the version on Stanley's list of problems. | plan@hill
++ “Rational” means: holes that disappear after multiplying by a whole number are not counted.
+= 1jnz5fhf | Spaces with holes.
+Closed spaces with holes | For example the doughnut. | Here even the mirror rule has to be changed. | trick@Doughnut:9
++ With 7 corners, 21 edges and 14 triangles the sorted list is $1,4,10,-1$. The last number is even negative.
+= 1inmkmv1m | For a closed space such as a doughnut the mirror pairing fails at firs
+The pairing fails | Some elements have no partner at all, not only no partner in an ideal. | In the doughnut with 7 corners the sizes are $1,4,10,1$. This is no mirror. | row@1,4,10,1:size
+= 150a8hj12 | The holes produce elements without partners.
+The holes are the reason | Each hole produces such lonely elements. | In the doughnut there are 2 independent holes, and they give 6 elements in degree 2. | seven@0,1
+> $\binom32\cdot2=6$ | the same number as in Kühnel's bound
+= 11ptg6d1f | Novik and Swartz showed that these form an ideal of known size.
+Their size is known | Isabella Novik and Ed Swartz described them completely. | They form an ideal: a lonely element times a letter is again lonely or 0. | row@1,4,10,1:size
+= 1wmmj821q | After setting it to 0, the pairing is perfect again, and the same meth
+Set them to 0 | Then the pairing is perfect again. | For the doughnut $10-6=4$, so the sizes become $1,4,4,1$. This is a mirror, and the method of the page can be used. | row@1,4,4,1:mid
+= 6ku9h513 | The result contains Kühnel’s bound of Section 6.
+Kühnel's bound again | It says that a space with few holes cannot have too many corners that are all joined. | It follows from the middle map for the repaired ring. | holes@7,1
+= bx16wd1a | block 12. The approach through differential operators
+12. The approach through differential operators | A second way to the key fact. It is not in the paper that this page follows. | It was found by Stavros Papadakis and Vasiliki Petrotou in 2020. | years@2020
+= 1w4357v11 | The idea is to choose numbers of another kind.
+Other numbers | The coordinates need not be ordinary numbers. | The method of the ring works with every kind of number in which one can add, multiply and divide. | odd@4,-6,3,2
+= 1jga43u1e | Let the coordinates be variables a_{v,t} , and calculate with 1+1=0 .
+Two changes | First: each coordinate is its own variable $a_{v,t}$, so nothing special can happen by accident. Second: $1+1=0$. | In this arithmetic only “even” and “odd” count, as in a computer. Every sign disappears: $-1=1$. | sq@2
+= 1mf8sepj | Then a miracle happens.
+A miracle | “Miracle” is meant for the next theorem. Its proof is short, but it looks quite different from the first way. | It uses derivatives, which one does not expect here. | twice@0
+= k2zatdr | Theorem 17 (quoted without proof).
+Theorem 17 is quoted | Its proof is not given here. Only the first case is calculated at the end of the section. | The words “quoted without proof” mark what this page takes from others. | plan@sq
+= jcx8lr13 | Let S be a triangulated sphere of dimension 2m-1 .
+The setting | $d=2m$, so the middle degree is $m$. | An element of degree $m$ can be multiplied by itself, and the result is in the top degree. | row@1,4,6,4,1:pair2
+= 1rc6q4f18 | Use variables as coordinates and calculate with 1+1=0 .
+The numbers | Variables as coordinates, and $1+1=0$. | Both conditions are needed for the proof. | sq@3
++ With $1+1=0$ the formula $(a+b)^2=a^2+b^2$ is true.
+= vocku9o | If u\neq0 is in A^m(S) , then u^2\neq0 .
+No square is 0 | If $u$ is not 0, then $u\cdot u$ is not 0 either. | So each element is its own partner. In particular the partner lies in every ideal that contains $u$. That is the biased pairing for all parts at once. | team@2
+= 1123xpz1u | Theorem 17 implies the middle case of the key fact for all triangulate
+From squares to the map | The key fact in the middle case follows in four lines. | Together with Theorem 4 one gets the whole $g$-theorem from the statement about squares. | plan@sq
+= fyorbg12 | Let d=2k+1 and let u\neq0 be in A^k(\Sigma) with \ell u=0 .
+Proof: assume a loss | Suppose that some $u\ne0$ is lost by $\ell$. | The proof looks for a contradiction. | row@1,3,4,4,3,1:mid
++ Such a $u$ would be an element that $\ell$ sends to 0. The next step makes it visible in the suspension.
+= 1bdkifm1e | In the suspension S the element x_nu is not 0, but (x_nu)^2=-\ell x_nu
+Go to the suspension | There $x_nu$ is not 0, but its square is 0. | The formula from Section 8 does the work. | poles2@4
+> $(x_nu)^2=x_n^2u^2=-\ell x_nu^2=-x_nu\cdot(\ell u)=0$ | because $\ell u=0$
+= 836bkno | This contradicts Theorem 17.
+The squares forbid it | Theorem 17 says that no such square is 0. | $S$ has dimension $2k+1=2m-1$ with $m=k+1$, and $x_nu$ has degree $k+1=m$. So the theorem applies. | susp@1,3,4,4,3,1
+= 1kkcam61b | So \ell is one-to-one for variables as coordinates, with 1+1=0 .
+So nothing is lost | But this is shown only for variables and for $1+1=0$. | One still has to get back to ordinary numbers. | row@1,3,4,4,3,1:mid
++ The step back to ordinary numbers takes the next three sentences.
+= a7rh0f12 | “One-to-one” means that some determinant is not 0.
+Back to ordinary numbers | “Loses nothing” can be read from one number, a determinant. | It has to be shown that this determinant is not 0 for ordinary coordinates. | eps@good:0.5
+= g1tdwx28 | It is a polynomial in the coordinates with whole coefficients, and one
+Whole coefficients | The determinant can be written as a polynomial in the coordinates with whole numbers in front. With $1+1=0$ all even coefficients disappear. | Since something is left, at least one coefficient is odd. | odd@4,-6,3,2
+= 1grmqii27 | So it is not the zero polynomial for ordinary numbers either, and gene
+Odd is not 0 | An odd whole number is never 0. So the polynomial is not 0 for ordinary numbers either. | A polynomial that is not zero everywhere is different from 0 at almost all points. These are the generic coordinates. | odd@2,4,1,6
+= 1ptg2851o | By Example 11, with signs ignored, \deg(x_b^2)=\dfrac{[a,c]}{[a,b][b,c
+The smallest case | $m=1$: the sphere is a circle with corners, and $u$ has degree 1. | The formula for $x_b^2$ from Section 8 holds for each circle, where $a$ and $c$ are the neighbours of $b$. Signs do not matter now. | twice@0
+= i6r1at1j | Let the point p_a be (s,t) , and take the derivative first by s and th
+Two derivatives | The coordinates are variables, so one can differentiate by them. $s$ and $t$ are the two coordinates of $p_a$. | Differentiating by $s$ means: treat all other letters as fixed numbers. | twice@1
+= i5s8nq1b | With 1+1=0 the result is 1/[a,b]^2 , which is the square of \deg(x_ax_
+A square appears | The result is exactly the square of the number for the product $x_ax_b$. | This is the small miracle of the section. | twice@5
+> $[a,c]=s\,c_2+t\,c_1,\quad [a,b]=s\,b_2+t\,b_1$ | signs ignored
+> $\partial_s\frac{[a,c]}{[a,b]}=\frac{c_2[a,b]+b_2[a,c]}{[a,b]^2}=\frac{t\,[b,c]}{[a,b]^2}$ | quotient rule; the terms with $s$ appear twice and disappear
+> $\partial_t\frac{t}{[a,b]^2}=\frac1{[a,b]^2}$ | the derivative of a square is 0 if $1+1=0$
+= 160g3ght | The same works for c and for b itself.
+The other corners | For $c$ it is the same by symmetry. For $b$ itself one differentiates by the two coordinates of $p_b$ and gets $\deg(x_b^2)^2$. | We checked both by computer with polynomials whose coefficients are only 0 and 1. | twice@5
+= 1dupg0du | Now let u=\sum_bc_bx_b with constants c_b .
+A general element | $u$ is a mixture of the letters. The $c_b$ are fixed numbers, they do not contain the coordinates. | This is the simple case. The last sentence says something about the general one. | sq@3
+= 1yvfyfwq | Since 1+1=0 , we have u^2=\sum_bc_b^2x_b^2 .
+Its square is short | All mixed products appear twice: once as $x_ax_b$ and once as $x_bx_a$. Twice is 0. | So only the squares $c_b^2x_b^2$ are left. | sq@4
+> $(c_1x_1+c_2x_2)^2=c_1^2x_1^2+2c_1c_2x_1x_2+c_2^2x_2^2$ | and $2=0$
+= 8spe8g19 | Taking both derivatives at the corner a gives \deg(ux_a)^2 .
+Differentiate the sum | Each term gives a square. A sum of squares is the square of the sum, because $1+1=0$. | So the two derivatives at corner $a$ turn $\deg(u^2)$ into $\deg(ux_a)^2$. | twice@5
+> $\sum_bc_b^2\deg(x_bx_a)^2=\bigl(\sum_bc_b\deg(x_bx_a)\bigr)^2=\deg(ux_a)^2$ | the mixed terms disappear again
+= llhzcy1d | If u\neq0 , the mirror pairing says that \deg(ux_a)\neq0 for some a .
+Somebody sees $u$ | The usual pairing gives a partner in degree 1. It is a mixture of letters, so at least one letter $x_a$ sees $u$. | So $\deg(ux_a)\ne0$ for this corner. | team@1
+= ptmmisg | So \deg(u^2) cannot be 0.
+The end | If $\deg(u^2)$ were 0, its derivatives would be 0 as well. But one of them is $\deg(ux_a)^2\ne0$. | So $u^2\ne0$, as claimed. | twice@5
+= 1u22cpd1k | A little more care covers coefficients that contain the variables.
+What is still missing | In general the coefficients $c_b$ may contain the variables too. Then the product rule gives extra terms. | These terms can be controlled, but the page leaves the details out. | sq@5
+= gb73p9m | block 13. Numerical checks
+13. Numerical checks | This section lists what a computer has tested. | A test is no proof. But a false statement would probably have shown itself. | rare@8
+= 92krlvg | Where things stand.
+Where things stand | A short and honest report. | You see what has been proved, by whom, and what is still in question. | plan@pair
++ It matters because the proof is long and has been published in several versions.
+= ic2n5st | The version we follow is a preprint.
+A preprint | It is version 4 from July 2019. | A preprint is published by its author before other experts have checked it for a journal. | years@2018
+= 15whp7b1p | The later proofs mentioned in Section 12 are independent of the railwa
+Independent proofs | The way through squares does not use the railways of Section 10. | If there were a mistake in one proof, the other would still stand. | plan@sq
+= 3t27qm2c | Both roads lead to the same theorem, and for ordinary real coordinates
+One theorem, two proofs | Both show that random real coordinates work. | For a hard theorem two different proofs are the best insurance. | plan@mid
++ “Generic” is the important word: neither proof shows that a special choice works.
+= 83jco3j | Questions that remain.
+Open questions | Not everything is known. | The next two sentences name two directions. | plan@hill
++ Both are about improving a theorem that is already true.
+= 1tw0y501f | For spheres with extra symmetry one looks for stronger rules.
+Symmetry | If a sphere looks the same after a turn, its face numbers obey more rules. | For a sphere in which each point has an opposite one, for example, one expects larger steps $g_k$. | row@1,3,3,1:quot
+= 50pbz11d | And one may ask for which special coordinates the map works.
+Special points | Random points work. For a given choice, such as points on a nice curve, one often does not know. | It would be useful: a computer could then give a proof for one sphere without luck. | biased@180
+= wrgf9b21 | The hill is safe, but how to choose good coordinates without luck is s
+The open problem | It is proved that good coordinates exist and that almost all are good. A general recipe that names a good choice is not known. | We offer no solution here. The question is open. | part@4
+= a2h8m5y | block 14. The Dehn–Sommerville relations
+14. The Dehn–Sommerville relations | Now the mirror rule $h_k=h_{d-k}$ is proved. | It was used from Section 1 on. The proof needs only Euler's formula. | years@1927
+= a5ts4ny | Write ¦F¦ for the number of corners of a face.
+The size of a face | A triangle has $|F|=3$, an edge 2, a corner 1, and the empty face 0. | The number of corners is always one more than the dimension. | links@Octahedron:3
+= 1pcvym11w | The definition of the h -numbers can be written as a polynomial identi
+Two ways | The $h$-numbers can be packed into one polynomial. It can be written with the faces in two ways. | If two different sums have the same value, one learns something. | trick@Octahedron:9
+= t8393ck | With h(x)=\sum_kh_kx^k it says
+The polynomial $h(x)$ | The $h$-numbers are the numbers in front of the powers of $x$. | For the octahedron $h(x)=1+3x+3x^2+x^3$. | lists@Octahedron
++ So the list has become one object. One can multiply it, reverse it and compare it.
+= qsqncgu | h(x)=\sum_{F}x^{¦F¦}(1-x)^{d-¦F¦},\qquad x^dh(1/x)=\sum_F(x-1)^{d-¦F¦}
+One sum for each direction | Left: each face $F$ contributes $x^{|F|}(1-x)^{d-|F|}$. Right: the same after replacing $x$ by $1/x$ and multiplying by $x^d$. | $x^dh(1/x)$ is the polynomial with the numbers in reverse order. | trick@Octahedron:9
+> $(1-x)^3+6x(1-x)^2+12x^2(1-x)+8x^3$ | octahedron: 1 empty face, 6 corners, 12 edges, 8 triangles
+> $=1+3x+3x^2+x^3$ | as it should be
+= 14vplnyv | Proposition 20 (Dehn and Sommerville).
+Proposition 20 | Named after Dehn and Sommerville. | Its content is the mirror. | years@1927
++ The number 20 is only the number on this page.
+= 1pd0in11f | For a triangulated sphere of dimension d-1 both sums are equal.
+The claim | The two polynomials are the same, although the sums look different. | So reversing the order of the numbers changes nothing. | row@1,3,3,1:pair0
+= 1xprqkee | So h_k=h_{d-k} for all k .
+The mirror rule | Compare the numbers in front of $x^k$ in $h(x)$ and in $x^dh(1/x)$. | The first is $h_k$, the second is $h_{d-k}$. | row@1,4,6,4,1:pair1
+= ur6cxy16 | The binomial formula gives x^{¦G¦}=\sum_{F\subseteq G}(x-1)^{¦G¦-¦F¦} 
+Proof: a binomial formula | Write $x=(x-1)+1$ and multiply out $|G|$ factors. For each factor one chooses $x-1$ or 1. | The corners for which 1 is chosen form the set $F$. All subsets of $G$ occur, and they are all faces. | boxes@2,2
+> $x^2=(x-1)^2+2(x-1)+1$ | for an edge $G$: the empty set, two corners, the edge itself
+= 65xci2z | Insert this into the first sum and sort by F :
+Insert it | Put this into the first sum, with $G$ in place of $F$. | Then there are two faces, $F$ inside $G$. One may sum over $F$ first or over $G$ first. | links@Octahedron:1
+= fygqu01f | h(x)=\sum_F\sum_{G\supseteq F}(x-1)^{¦G¦-¦F¦}(1-x)^{d-¦G¦}=\sum_F(x-1)
+After sorting | Collect everything that belongs to the same small face $F$. The powers of $x-1$ combine to $d-|F|$. | What is left inside is a sum of signs over all $G$ that contain $F$. | links@Octahedron:1
+> $(1-x)^{d-|G|}=(-1)^{d-|G|}(x-1)^{d-|G|}$ | turn the bracket round
+> $(|G|-|F|)+(d-|G|)=d-|F|$ | the exponents
+= 1jp4v8o2k | The faces G\supseteq F correspond to the faces of the link of F , whic
+Faces around $F$ | The faces that contain $F$ correspond to the faces of its link. The link is a smaller sphere. | For a corner of the octahedron the link is a square with 4 corners and 4 edges. | links@Octahedron:1
+= nts32ft | By Euler’s formula the inner sum is 1.
+Euler's formula | For a sphere the sum with alternating signs is always 1 here. | The factor in front of $(x-1)^{d-|F|}$ is therefore 1, and the first sum becomes the second. This proves the proposition. | links@Icosahedron:1
+> $4-4+1=1$ | $F$ is a corner of the octahedron: triangles, edges, the corner itself
+> $8-12+6-1=1$ | $F$ is the empty face
+= 1wb38dix | block 15. Consequences for face numbers
+15. Consequences for face numbers | From the $g$-theorem one gets the largest and the smallest possible numbers of faces. | Both results are older than the theorem, but now they follow in a few lines. | bounds@4,8
+= 1ho91fk1i | Let \Sigma be a triangulated sphere of dimension d-1 with n corners.
+The setting | Only two numbers are given: the dimension and the number of corners. | How large and how small can the other numbers be? | bounds@4,8
+= 1fshy25s | Then h_k\leq\binom{n-d+k-1}k for k\leq d/2 .
+The upper bound | Each $h_k$ is at most a binomial coefficient. | Cyclic polytopes reach it for every $k$. Stanley proved the bound for all spheres in 1975. | bounds@4,8
+> $d=4,\ n=8,\ k=2:\quad h_2\le\binom{8-4+1}2=\binom52=10$ | in the picture the yellow column
+= pwss4aq | If d\geq4 , then f_1\geq dn-\binom{d+1}2 .
+The lower bound | A sphere with $n$ corners has at least this many edges. | David Barnette proved it for solids, Gil Kalai for spheres through stiff frames. | bounds@4,8
+> $d=4,\ n=8:\quad f_1\ge4\cdot8-\binom52=22$ | at most there are $\binom82=28$
+= ck0dzki | We have h_1=n-d and g_1=n-d-1 .
+The first numbers | $h_1$ is the number of corners minus $d$. | It follows from the definition: compare the numbers in front of $x^{d-1}$. They are $h_1=f_0-d$. | trick@16-cell:9
+> $n=8,\ d=4:\quad h_1=4,\ g_1=3$ | the 16-cell
+= vevr461y | A set of monomials in g_1 variables contains at most \binom{g_1+k-1}k 
+Count the monomials | How many products of $k$ letters are there, if there are $g_1$ letters and repetition is allowed? | $\binom{g_1+k-1}k$. For 3 letters and $k=2$ these are 6. | boxes@3,2,1
+= vhu93s1u | So g_k\leq\binom{n-d+k-2}k , and adding these numbers from 0 to k give
+Add the steps | $h_k=g_0+g_1+\cdots+g_k$. Each step has its bound, and the sum of the bounds is again a binomial coefficient. | It is a sum along a diagonal of Pascal's triangle. | bounds@6,10
+> $d=4,\ n=8:\quad 1+3+6=10$ | the bounds for $g_0,g_1,g_2$
+> $\binom{m}{0}+\binom{m+1}1+\cdots+\binom{m+k}k=\binom{m+k+1}k$ | with $m=n-d-2$
+= 14vxnod13 | For the second claim use g_2\geq0 , that is h_2\geq h_1 .
+The second claim | Now the other half of the theorem is used: the steps are not negative. | $g_2\ge0$ says $h_2\ge h_1$. It needs $d\ge4$, since then place 2 is not above the middle. | row@1,4,4,4,1:quot
+= 18n03a4w | The definition gives h_2=f_1-(d-1)n+\binom d2 .
+Write $h_2$ with edges | The definition gives $h_2$ from the numbers of corners and edges. | So a bound for $h_2$ becomes a bound for the number of edges. | trick@16-cell:9
+> $d=4,\ n=8,\ f_1=24:\quad 24-3\cdot8+6=6$ | the 16-cell has $h_2=6$
+= 5iobajt | So f_1\geq(d-1)n-\binom d2+n-d=dn-\binom{d+1}2 .
+Put it in | Solve $h_2\ge h_1$ for $f_1$. | The two terms without $n$ combine: $\binom d2+d=\binom{d+1}2$. | bounds@4,8
++ $f_1\ge(d-1)n-\binom d2+(n-d)$. The terms with $n$ add up to $dn$.
+= ug4tfi2k | The second inequality is the simplest case of the g -theorem that is n
+Not only Euler | The relations of Dehn and Sommerville are equations. From them alone this inequality does not follow. | For this one needs the Lefschetz property or stiff frames. | bounds@5,9
+= 1xs3qis2d | Its proof through rigidity, due to Kalai, was one of the motivations f
+Kalai's proof | $dn-\binom{d+1}2$ is the number of rods that a stiff frame in $d$-dimensional space needs. The edges of the sphere form a stiff frame, so there are at least this many. | For $d=3$ this is $3n-6$ from the first page. | dome@icosahedron
+= 55pxxs20 | The higher inequalities g_k\geq0 for k\geq3 had no proof for general s
+What was new in 2018 | $g_1$ and $g_2$ had been understood for all spheres. For $g_3$ and higher nothing was known in general. | $g_3$ appears for the first time for $d=6$, that is for spheres of dimension 5. | bounds@6,10
+= 1lypq3be | block Reference
+Reference | The paper that this page explains. | All results belong to its author. The words and pictures here are ours. | -
+= 1r3ohry2f | [1] Karim Adiprasito, “Combinatorial Lefschetz theorems beyond positiv
+The paper | Karim Adiprasito, version 4 of the preprint on arXiv. | The page was not reviewed by the author. If you want to be sure of a detail, compare it with the original. | years@2018

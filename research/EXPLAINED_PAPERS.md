@@ -12,7 +12,8 @@ Text is in this repository, can start at once:
 
 - [x] opac-017b
 - [x] opac-031
-- [ ] stanley-01, stanley-11b, stanley-05, stanley-18, stanley-17
+- [x] stanley-01
+- [ ] stanley-11b, stanley-05, stanley-18, stanley-17
 - [ ] other-07, other-17, other-13, other-05 (about 2,600 sentences: publish it in parts)
 - [ ] stanley-22, other-01, other-02 (these three have their own page scripts; read those first)
 
@@ -55,7 +56,7 @@ Tools are in `research/tools/sentence_kit/` (they need Python with Playwright an
        12 | Short heading | The explanation with $maths$. | Why it is here | picture
 
    Use `-` if there is no picture, and leave no stray `|`. Then `imp.py <slug>`. It must report 0 missing.
-6. Second pass in `/tmp/explained/m/<slug>.txt`: `12+ more text`, `12> 3+4=7 | reason`, `12~ another-picture`. Then `more.py <slug>`. Run it once only; it adds the lines each time.
+6. Second pass in `/tmp/explained/m/<slug>.txt`: `12+ more text`, `12> $3+4=7$ | reason` (the step must stand in dollar signs, or the page shows raw code), `12~ another-picture`. Then `more.py <slug>`. Run it once only; it adds the lines each time.
 7. `python3 research/tools/sentence_notes.py <slug>`, then `scan.py <slug>`. It must show: nothing missing, no stray bars, no errors, `withoutPicture` close to 0. The median should be about 20 words or more. Its numbers are a floor, not the aim.
 8. `shot.py <slug> 10 80 150 …` clicks parts on a phone and on a wide screen. Look at both pictures.
 9. `research/tools/sentence_kit/publish.sh "<slug>: every part explained"`. Wait two minutes, open the live page, tap five parts in different sections, then tick the paper above.
