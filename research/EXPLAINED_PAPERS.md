@@ -23,7 +23,7 @@ Text is in this repository, can start at once:
 - [x] other-05
 - [x] stanley-22
 - [x] other-01
-- [ ] other-02 (it has its own page scripts; read those first)
+- [x] other-02
 
 The page fetches the text from arXiv, so the workspace must be able to reach `arxiv.org`:
 
