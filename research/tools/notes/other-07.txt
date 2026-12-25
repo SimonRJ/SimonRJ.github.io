@@ -1,0 +1,889 @@
+@l n | The number of rows. There are as many columns and symbols.
+@l c | A colour, that is a symbol of the square.
+@l d | Another colour. In Section 8 it is the label of a box.
+@l w | The size of the rest that the random step leaves.
+@l i | The number of base links in the stock.
+@l b | The number of boxes.
+@l m | The number of colours in the absorber.
+@s c_0 | The base colour. It plays the part of zero.
+@s G | The coloured network: a dot for each row and column, a link for each cell.
+@s \log n | The natural logarithm of $n$. It grows very slowly.
+@s \lceil\frac1\alpha\rceil | The number $1/\alpha$, rounded up to a whole number.
+@s \alpha | The growth: each set gains at least this share of new neighbours.
+@s |U| | How many dots the set $U$ has.
+@s g_j | The partner link of the base link $e_j$.
+@s e_j | One of the base links that may be chosen.
+@s |T| | How many cells the transversal $T$ has.
+@s C_k | The columns that can be reached after $k$ steps.
+@s |C_k| | How many columns can be reached after $k$ steps.
+@s \delta | The number of rows that are left out.
+@s \varepsilon | The size of one random portion, a small number.
+@s \gamma | The share of dots that is still free at the end.
+= 1t2yhuwd | block Abstract
+The short version | Four sentences: the object, the conjecture, the result and the two ideas of the proof. | Everything is explained again, step by step, further down. | idea
+= 1c5hjs61m | A Latin square of order n has n symbols, each once in every row and co
+A Latin square | A table with $n$ rows and $n$ columns. Each of the $n$ symbols stands once in every row and once in every column. | For $n=5$ there are 25 cells and 5 symbols. | sq@c5:row:1
+= n87b8w1o | The Ryser–Brualdi–Stein conjecture asserts a transversal with n-1 cell
+The conjecture | One can choose $n-1$ cells so that no two share a row, a column or a symbol. Such a choice is called a transversal. | For all $n$ this is still open. | sq@m6:best
+= 1vu21eq1f | We present the structure of Montgomery’s proof for all large n .
+What this page shows | Richard Montgomery proved it for all large $n$. The page explains how the proof is built. | The proof is in a preprint from 2023. Large is not given as a number. | miss@3:12
+= 1fx0ho3l | A random matching covers almost everything, and two reserved structure
+The two ideas | Random choice covers almost everything. Two structures, prepared before, take care of the rest. | One of them uses a hidden kind of addition, the other one absorbs what is left. | assembly@3
+= rrb8kti | block 1. Introduction
+Section 1 | What the question is, and how close one had come before. | No earlier knowledge is needed. | sq@c4:sym:0
++ The question is easy to state and still open in part. The section also has a table with the progress since 1978.
+= yrph92w | Fill a square grid with n rows and n columns with n symbols, so that e
+Fill the grid | Write a symbol in each cell. In each row and each column every symbol must appear exactly once. | With 3 symbols: ABC, BCA, CAB. | sq@c3:row:0
+= 10eo7p5n | Such a grid is a Latin square.
+The name | Leonhard Euler wrote Latin letters in the cells. That is where the name comes from. | The symbols can be letters, numbers or colours. | sq@t4:col:1
+= iu0gl8q | A finished sudoku is one, with n=9 .
+A sudoku is an example | A solved sudoku has 9 rows, 9 columns and 9 digits. | It has one more rule, about its nine blocks. That rule is not needed here. | sq@c7:sym:3
+= 10b22lp1o | Now choose some cells so that no two of them share a row, a column or 
+Choose cells | Mark some cells. No two may be in the same row or the same column, and no two may show the same symbol. | Try it: a cell that breaks a rule turns red. | grid
+= hvc8d4o | This is called a transversal.
+Transversal | A set of cells that obeys these three rules. | It cuts across all rows and columns, as the word says. | sq@m5:best
+= 1g1n77xn | At most n cells are possible.
+At most $n$ | Every chosen cell needs a row of its own. There are only $n$ rows. | So $n$ is the natural limit. | rain@c5:5
+= dwyp7t1z | A transversal with n cells is full: it uses every row, every column an
+Full | With $n$ cells every row, every column and every symbol is used exactly once. | This is the perfect case. It does not always exist. | sq@c5:best
+= 11ozoe81f | Ronald Fisher used such squares to plan experiments on farms.
+Where such squares are useful | Ronald Fisher planned field trials with them. | One wants to compare several kinds of wheat on one field. | farm@0
++ Fisher worked at an experimental station for farming in England. The plan with Latin squares is still used in statistics.
+= soploj16 | Rows and columns of a field may have different soil.
+The problem in the field | One side of the field may be wetter, another one sunnier. So a kind of wheat could win only because of its place. | In the picture the soil gets better to the right and downwards. | farm@2
+= 1ivtytq1x | In a Latin square every kind of wheat meets every soil once, so the co
+Why the comparison is fair | Each kind stands once in each row and column. So all kinds meet the good and the bad places equally often. | In the picture every kind gets a total of 35. | farm@0
+= 1d7lcr8z | Conjecture 1 (Ryser, Brualdi and Stein; open).
+Conjecture 1 | The next two sentences are the famous conjecture. It is open. | Ryser, Brualdi and Stein stated versions of it. | sq@m6:best
++ Open means that nobody has a proof or a counterexample. The next theorem settles only large sizes, and only the first half.
+= oxs1nf1d | Every Latin square has a transversal with at least n-1 cells.
+One cell may be missing | Every Latin square has a transversal with at least $n-1$ cells. | For up to 6 symbols this was checked for all squares. | small@4
+= 1wpw4cyp | If n is odd, it even has a full one.
+Odd sizes should be perfect | If $n$ is odd, a full transversal should always exist. | For $n=3$ and $n=5$ this is true for every square. In general nobody knows. | small@3
+= 1l3wbuql | Theorem 2 (proof sketched).
+Theorem 2 | This is the main theorem of the page. | Proof sketched means: the plan is complete here, but two tools are quoted and one long part is only outlined. | idea
+= 1wgu5t822 | There is a size from which on every Latin square with n rows has a tra
+The statement | From some size on, each Latin square has a transversal with $n-1$ cells. | It holds for even and odd $n$. The size from which on it holds is not named. | large@7
+= cz3r8e1h | The table shows how slowly the number of missing cells went down.
+The table of results | $\sqrt n$ in 1978, about $(\log n)^2$ in 1982, about $\log n/\log\log n$ in 2020, and 1 in 2023. | For $n=10^{12}$ this means a million, about 763, about 8 and then 1. | miss@0:12
+= 1yeyfi510 | block 2. Obstructions to full transversals
+Section 2 | Why a perfect choice is sometimes impossible. | The reason is a sum that comes out wrong. | clock@6
++ One single number, the sum of all chosen symbols, is enough to exclude a perfect choice.
+= 6a9uukk | Take a clock with n hours.
+A clock with $n$ hours | The numbers are $0,1,\dots,n-1$. After $n-1$ comes 0 again. | On a clock with 6 hours, $4+5=3$. | clock@6
++ Mathematicians write this as calculating modulo $n$.
+= ewwzab1f | Write in row x and column y the hour x+y , counted around the clock.
+The rule for the table | The cell in row $x$ and column $y$ gets the hour $x+y$. | Row 2, column 5 on a clock with 6 hours gives $7$, which is 1. | sq@c6:row:2
+= v3c26yv | This is a Latin square, the clock table.
+It is a Latin square | In one row the hours move on by one from cell to cell. So each hour appears once. The same holds in the columns. | So there is a Latin square of every size. | sq@c7:row:3
+= 12pmiev1g | If n is even, the clock table with n hours has no full transversal.
+Theorem 3 | For even $n$ no choice of $n$ cells works in this table. | So the number $n-1$ in the conjecture cannot be replaced by $n$. | sq@c4:best
+= uiox2uk | Let s=0+1+\dots+(n-1)=\frac{n(n-1)}2 .
+A short name for a sum | $s$ is the sum of all hours. | For $n=6$: $0+1+2+3+4+5=15=\frac{6\cdot5}2$. | clock@6
++ The formula comes from pairing: first plus last, second plus last but one, and so on.
+= cen3zi1e | In a full transversal every row and every column is used once.
+What full means here | Each row number and each column number appears once among the chosen cells. | So one knows the sum of the row numbers without knowing the cells. | rain@c5:5
+= h8k3f018 | So its symbols add up to s+s=2s=n(n-1) , which is 0 on the clock.
+Add the symbols in one way | A symbol is row plus column. So all chosen symbols together give $s$ for the rows plus $s$ for the columns. That is $n(n-1)$, a multiple of $n$. | On the clock every multiple of $n$ is 0. | clock@8
+> $s+s=2\cdot\frac{n(n-1)}2=n(n-1)$ | Rows and columns each add up to $s$.
+= 1prkrlh16 | But every symbol is used once too, so the sum is also s .
+Add them in another way | Every symbol is used once. So the sum is $0+1+\dots+(n-1)=s$. | Both ways must agree on the clock. | clock@5
++ For $n=5$ both sums are 0: $20$ and $10$ are multiples of 5.
+= bdftvjy | For even n , s=\frac n2(n-1) is not a multiple of n .
+Even $n$ makes trouble | For even $n$ one has $s=\frac n2(n-1)$. This is an odd number of halves of $n$, so it is not a multiple of $n$. | For $n=6$: $15=2\cdot6+3$. | clock@6
+= 14xiavdj | So s is not 0 on the clock.
+The contradiction | One sum is 0 on the clock, the other is not. So there is no full transversal. | For $n=6$ the second sum is 3. For odd $n$ both are 0. | clock@10
+= 1br28zrk | There are more examples.
+More squares without a full choice | The clocks are not the only ones. | The next sentences build many others. | blow@2:0
++ So there is no simple list of the bad squares.
+= 8kpgjv2h | Replace each cell of an even clock table by a small square of odd size
+Blow up each cell | Take an even clock. Replace each cell by a small Latin square of odd size. Cells with the same hour use the same set of symbols. | From a clock with 2 hours and squares of size 3 one gets 6 rows. | blow@2:0
+= uaetlh17 | The same sum shows that there is no full transversal.
+The sum still works | Count only the hours, not the exact symbols. The two sums disagree again. | For 2 hours and size 3: rows and columns give 6, the symbols give 3. On this clock 6 is 0 and 3 is 1. | blow@2:1
+= lw6bxw1s | The small squares can be filled in any way, so the big square may look
+There are many of them | Inside the blocks one may use any Latin squares. So the large square need not look regular at all. | One cannot see at first sight that a perfect choice is impossible. | blow@2:0
+= 1in0biu2d | Among the 9408 squares with 6 symbols, first row and first column in o
+Count all squares with 6 symbols | There are 9408 squares whose first row and first column stand in order. 2100 of them have no full transversal. | We counted this again by computer, and got the same numbers. | small@4
+= 12zxconq | All of them have one with 5 cells.
+One cell less always works | Each of the 9408 squares has a transversal with 5 cells. | This is what the conjecture says for $n=6$. | sq@m6:best
++ So for $n=6$ the conjecture is true.
+= 1oe58a9m | block 3. Rainbow matchings
+Section 3 | The square is drawn as a network. Then colours can be followed from dot to dot. | This is the language of the whole proof. | rain@c5:3
+= lwz7mk14 | Draw a dot for every row and a dot for every column.
+The dots | One dot for each row and one for each column. | So there are $2n$ dots in two groups. | network@0
++ In the pictures the row dots stand on the left and the column dots on the right.
+= ynfjv22c | Every cell becomes a link between its row and its column, and the symb
+The links | Each cell joins its row to its column. The symbol is the colour of the link. | So there are $n^2$ links in $n$ colours. | network@1
+= 1kyb0ujq | We call this coloured network G .
+The name $G$ | $G$ is this network with its colours. | Nothing is lost: from $G$ one can write down the square again. | network@3
++ $G$ is the usual letter for a graph. Graph is the technical word for a network.
+= n4qisc12 | At every dot each colour appears exactly once.
+Every colour at every dot | At a row dot the links are the cells of this row. There every symbol stands once. The same is true for columns. | So from each dot one can follow each colour in exactly one way. | network@4
+= 1c8is1b1z | A transversal is now a set of links without common dots and with all c
+Translate the transversal | Different rows and columns: the links have no common dot. Different symbols: they have different colours. | So the question is now about links. | rain@m5:4
+= 1g046ilq | We call this a rainbow matching.
+Rainbow matching | Links without common dots are called a matching. If all colours differ, it is a rainbow matching. | A full transversal is a rainbow matching that touches every dot. | rain@c5:5
+= 3b942zn | We look for one with n-1 links.
+The goal | Find a rainbow matching with $n-1$ links. | One row, one column and one colour stay free. | rain@c4:3
++ In the example with 4 symbols three links are possible, but not four.
+= 1u1dqhtw | The clock table has a special property.
+A property of the clock table | In a clock table one can calculate with the colours. | The next two sentences show how. | close@1,4,2,0
++ It is a kind of law: if one knows three colours of a loop with four links, one knows the fourth.
+= x1lsgxx | Walk along three links with colours c , d , e .
+Walk three steps | Start at a row dot. Follow colour $c$, then $d$, then $e$. | One arrives at a column dot. | close@1,4,2,0
++ In the picture you can change the start and all three colours.
+= 5fc2kv2h | Then the link from the last dot back to the first always has the same 
+The closing rule | The link back to the start has the colour $c-d+e$. The start does not matter. | Example on 7 hours: $1-4+2=-1$, which is 6. | close@1,4,2,3
+> $c=x+y_1,\quad d=x_2+y_1,\quad e=x_2+y_2$ | Each colour is row plus column.
+> $c-d+e=(x+y_1)-(x_2+y_1)+(x_2+y_2)=x+y_2$ | This is the colour of the closing link.
+= 18niq5kt | Suppose the closing rule holds in G .
+Theorem 4: the assumption | Suppose that in our network the closing colour never depends on the start. | We do not suppose that the square is a clock. | fourth@clock
+= 1h2wdni33 | Then the colours can be added like numbers, and one can give every dot
+Theorem 4: the conclusion | Then there is a hidden addition of colours. And the dots can be named by colours, so that each link is the sum of its two ends. | So the square is an addition table in disguise. | names@0,0
+= k3txeq19 | Let c+d be the closing colour of a walk with colours c , c_0 , d .
+Define the sum | Walk along $c$, then the base colour $c_0$, then $d$. The colour that closes the loop is called $c+d$. | By the closing rule this is well defined: it does not depend on the start. | names@1,2
+= 1jxljw1t | Going backwards gives d , c_0 , c , so c+d=d+c .
+The order does not matter | Walk the same way back. Then the colours come as $d,c_0,c$, and the closing link is the same. | So $c+d=d+c$. | names@2,1
+= 1gqaxbmz | A walk with c , c_0 , c_0 goes back on its last step.
+Add $c_0$ | Now take $d=c_0$. The second and the third step both have the colour $c_0$. So the third step goes back along the second one. | At each dot there is only one link of colour $c_0$. | close@3,0,0,2
+= 5y5cj212 | The closing link is then the first link, so c+c_0=c .
+$c_0$ is the zero | The walk ends where the first step ended. So the closing link is the first link, of colour $c$. | Hence $c+c_0=c$. | names@3,3
+= 1yp74j7v | For three colours walk along c , c_0 , d , c_0 , e .
+Three colours | To compare $(c+d)+e$ with $c+(d+e)$, walk five steps: $c,c_0,d,c_0,e$. | Then the loop is closed in two different ways. | names@4,0
++ Written with five steps, the base colour $c_0$ stands between the colours, like a plus sign.
+= 1291lzf1i | Close the first three steps first: the total closing colour is (c+d)+e
+Close the front first | The first three steps can be replaced by one link of colour $c+d$. Then $c_0$ and $e$ follow. This gives $(c+d)+e$. | It is a shortcut through the network. | names@0,3
+= 1tr2fkuy | Close the last three steps first: it is c+(d+e) .
+Close the back first | The last three steps can be replaced by one link of colour $d+e$. This gives $c+(d+e)$. | The first two steps stay. | names@2,4
+= 1eqs6jai | But it is the same link.
+The same link | Both times one ends with the link between the first and the last dot. | One link has only one colour. | names@1,4
+= 1jntlg9l | So brackets do not matter.
+No brackets needed | So $(c+d)+e=c+(d+e)$. | This is the law that makes long sums possible. | names@3,1
++ Together with the zero and the opposite, the colours now form a group. This is the technical word.
+= 1diqg9726 | To find the opposite of c , walk along c and c_0 , and then go to the 
+The opposite of a colour | Follow $c$ and then $c_0$. Now go directly to the dot that $c_0$ joins to the start. | This last step has some colour $d$. | close@2,0,5,1
+= 12pnncc11 | The colour d of this last step satisfies c+d=c_0 .
+Why it is the opposite | The closing link of this walk has the colour $c_0$. So $c+d=c_0$, the zero. | On a clock with 7 hours the opposite of 2 is 5. | close@2,0,5,3
+= n3qm6p | Now fix a link x_0y_0 of colour c_0 .
+Choose a base link | Fix one link of colour $c_0$, between the row dot $x_0$ and the column dot $y_0$. | In the picture you can choose it yourself. | names@0,1
+= 1k2loka1s | Name each row dot x by the colour of xy_0 and each column dot y by the
+Give names | A row dot gets the colour of its link to $y_0$. A column dot gets the colour of its link to $x_0$. | So $x_0$ and $y_0$ both get the name $c_0$, zero. | names@1,0
+= qlj8qr12 | The walk x , y_0 , x_0 , y shows that xy has the colour x+y .
+The names add up | Walk from $x$ to $y_0$, then to $x_0$, then to $y$. The colours are the name of $x$, then $c_0$, then the name of $y$. So the closing link $xy$ is their sum. | This proves the theorem. | names@2,2
+= 6h321a1j | So a square either has hidden order, or the closing rule fails often.
+Two cases | Either the rule holds and the square has hidden order. Or the rule is broken at many places. | Real squares can also lie in between. | fourth@mixed
+= 1peuqn2n | The proof wins in both cases.
+Both cases help | The proof has a tool for each case. | This is the main idea behind the whole construction. | idea
++ That is unusual. Often order is an obstacle and disorder helps, or the other way round.
+= 1i811e710 | When the rule fails, we can exchange colours.
+If the rule fails | Two walks with the same colours have different closing colours. This allows an exchange. | Section 5 builds switches from it. | sw@0:1
+= g2c80cp | When it holds, we can calculate.
+If the rule holds | Then one can calculate which links are needed. | Section 8 builds the addition machine from it. | close@3,1,4,2
++ For example, if a certain colour is missing, one can compute between which dots it lies.
+= 1gk1sxen | block 4. Outline of the proof
+Section 4 | The plan: random step, addition machine, absorber. | The details follow in Sections 5 to 9. | assembly@0
++ In the picture the three parts are drawn with their sizes.
+= gpdqxdd | The random step.
+First tool | The random step does most of the work. | It covers all but a tiny part. | nib@2:3
++ What it leaves over is tiny compared with $n$, but it is not nothing.
+= a5a9zs1q | Choose links at random in small portions, and throw away those that co
+One round | Draw a few links at random. If two of them share a dot or a colour, throw both away. | If the portions are small, few of them collide. | nib@2:1
+= tgzj2119 | After many rounds almost all dots and colours are used.
+Many rounds | Repeat this with what is left. After many rounds almost everything is used. | In our small test with 150 rows, 25 rows are left after 14 rounds. | nib@2:14
+= klpurww | This is Vojtěch Rödl's nibble from 1985.
+The nibble | The method nibbles away the network in small bites. Vojtěch Rödl introduced it in 1985. | It is used in many parts of combinatorics. | nib@1:10
+= 12c4jzgn | Fact 5 (quoted without proof).
+Fact 5 | This statement is not proved on this page. | It comes from the literature about the nibble. Section 13 gives the idea. | nib@2:0
+= 15au7nj18 | Mark three quarters of all dots and colours at random.
+Mark most of it | Each dot and each colour is marked with the chance $\frac34$. | About a quarter stays unmarked. | mark@3
++ In the picture 40 rows, columns and colours are marked by chance.
+= 17sliic4o | Then with high probability: every choice of equally many rows, columns
+What the fact says | Take any equal numbers of rows, columns and colours that contain all marked ones. Then a rainbow matching covers all of them except at most $w$ of each kind. | The important word is any: one may decide later which unmarked ones are added. | mark@4
+= 10sqfsy1h | The quarter that is not marked is free for clever constructions.
+Room for building | The unmarked quarter is not needed by the random step. | There the two machines are built. | mark@5
++ The machines are small. So a quarter of all dots is much more than enough.
+= oxth8a16 | Before the random step we build two machines there.
+Build first | The machines are built before the random step is made. | So they are ready for every possible rest. | assembly@1
++ This order is the trick. Afterwards it would be too late, because the free places would not fit together.
+= 1wlgi3m1s | At the end they must swallow any small rest that the random step leave
+Their task | At the end they have to cover whatever is left. | The rest is small, but nobody knows it in advance. | assembly@2
+= vhqwmn1n | The absorber can swallow the ends of any chosen set of links of colour
+The absorber | It can cover the ends of a set of base links, whichever ones are chosen from a list. | It does this with its own colours. | hub@2
+= 1k33h0z27 | The addition machine takes any rest and turns it into such food, excep
+The addition machine | It takes any rest and gives back base links. One row and one column stay free. | Base links are the food of the absorber. | machine@3
+= 929tsiq | This idea is called absorption.
+Absorption | Prepare a flexible structure first, and let it swallow the rest at the end. | The structure works with the rest and also without it. | hub@4
+= 1antk5b1n | It was made into a general method by Rödl, Ruciński and Szemerédi in 2
+Where it comes from | Vojtěch Rödl, Andrzej Ruciński and Endre Szemerédi made it a general method. | Since then it has solved many problems of this kind. | idea
+= 1rvalpnf | block 5. Switchers
+Section 5 | Small structures with two positions. | Everything later is built from them. | swapcolour@0
++ A switch always covers the same dots, or uses the same colours, in two different ways.
+= 41sg8i1l | Take two separate walks with three steps and the same colours c_1 , c_
+Two walks | Take two walks with the same three colours that do not touch each other. | They start at different dots. | swapcolour@0
++ The first walk has four dots, the second one has four others.
+= bohoux1b | Suppose the closing links have different colours c and d .
+Different ends | Their closing links have the colours $c$ and $d$, and these are different. | In the mixed square with 8 symbols there are many such pairs. | sw@0:0
+= 15jc6uup | So the closing rule fails here.
+The rule is broken here | The closing rule would say that both colours are equal. | So this tool exists only where the rule fails. | fourth@mixed
++ In a square that is an addition table no such pair exists.
+= 4a0q6z1i | The two walks with their closing links are two loops of four links.
+Two loops | Each walk with its closing link is a loop of four links. | Together they have eight dots. | swapcolour@0
++ Together the two loops have $4+4=8$ links. A position uses four of them.
+= wfngul1d | In each loop there are two ways to choose two opposite links.
+Opposite links | In a loop of four one can take the first and the third link, or the second and the fourth. | Both choices cover all four dots. | swapcolour@1
+= ih6zvj1n | Position 1 takes the closing link in the first loop, but not in the se
+Position 1 | In the first loop take the closing link and the one opposite. In the second loop take the other two. | The colours are $c$ and $c_2$, then $c_1$ and $c_3$. | sw@0:1
+= ms8r4ho | Position 2 does the opposite.
+Position 2 | Exactly the other links. | The colours are $c_1$ and $c_3$, then $c_2$ and $d$. | sw@0:2
++ In both positions the colours $c_1,c_2,c_3$ are used once.
+= v3vj51y | Both positions cover the same eight dots.
+What has changed | The eight dots are the same. Only $c$ has been replaced by $d$. | So the structure can give one of two colours free. | swapcolour@2
+= agifuk11 | Now take two links e and f with the same colour.
+A switch for links | Now take two links $e$ and $f$ of the same colour. | One wants to cover the ends of $e$ or the ends of $f$. | swaplink@0
+= 2gw7xf18 | From the ends of each of them follow the colours d and d' .
+Leave from both | Follow the colour $d$ from one end and $d'$ from the other end. Do this for $e$ and for $f$. | This gives four new dots. | swaplink@0
+= 115ga4d1x | Suppose the new dots are joined by links of the same colour c' , as th
+Close the loops | In both loops the closing link has the same colour $c'$. | This is where the closing rule is used. | fourth@clock
++ Going from the $d$-dot over $e$ to the $d'$-dot one uses the colours $d$, base, $d'$. The same colours occur at $f$. So the closing colours agree.
+= 1evcwvv1y | The four new dots together with the ends of e have a rainbow matching 
+Lemma 6, first part | The new dots and the ends of $e$ are six dots. Three links with the colours $d,d',c'$ cover them. | Each colour is used once. | swaplink@1
+= 25d72e11 | The same is true with the ends of f in place of e .
+Lemma 6, second part | The same three colours also cover the new dots with the ends of $f$. | So one can switch between $e$ and $f$. | swaplink@2
+= 125lj3k1g | To cover the ends of e , take the d -link and the d' -link at the ends
+Cover the ends of $e$ | Use the $d$-link and the $d'$-link that start at $e$. | They cover both ends of $e$. | swaplink@1
++ $d$ covers one end, $d'$ covers the other end.
+= o1zd06o | They cover two of the new dots.
+They cover more | Each of them also covers one of the new dots. | These are the two new dots near $e$. | swaplink@1
++ So after this step four of the six dots are covered.
+= erlan816 | The other two new dots are joined by the c' -link near f .
+The other two new dots | They lie near $f$ and are joined by the link of colour $c'$. | So everything is covered except the ends of $f$. | swaplink@1
+= 1kxzpvhr | For f do the same on the other side.
+The other position | Exchange the roles of $e$ and $f$. | This proves the lemma. | swaplink@2
++ Now $d$ and $d'$ start at $f$, and the link of colour $c'$ near $e$ covers the other two new dots.
+= jngo9n1f | What if the two links near e and f have different colours c' and c'' ?
+If the colours differ | The links near $e$ and $f$ may have the colours $c'$ and $c''$. Then the lemma does not work directly. | One position would need $c'$, the other one $c''$. | sw@1:0
+= x2l4kz17 | Then we need a colour switch between c' and c'' and add it.
+Add a colour switch | A switch between $c'$ and $c''$ repairs this. It uses up the colour that is not needed. | So the total set of colours is the same in both positions. | sw@1:1
+= 3swwecx | The combined tool is a link switch again.
+Together | The larger structure again covers $e$ or $f$ with fixed colours. | So link switches exist in both cases. | sw@1:2
++ It has more dots than before, but the number is still small.
+= z82vm4j | block 6. Colour classes
+Section 6 | Which colours can be exchanged? | This is the longest part of the original paper. Here it is only outlined. | links@0,1
++ In the picture the colours are dots. A thick line means that two colours can be exchanged in many ways.
+= i880vv17 | How do we know that the needed colour switches exist?
+Do the switches exist? | A colour switch needs two walks with the right closing colours. Do they exist for the colours at hand? | Without this the last trick would fail. | links@2,5
+= s5zs68z | The paper groups the colours into classes.
+Classes of colours | The colours are sorted into groups. | One group contains colours that can replace each other. | links@0,2
++ Compare it with money: inside one class a coin can be replaced by another one.
+= pxv0th2b | Two colours in the same class can be exchanged by a switch, even if ma
+What a class can do | Any two colours of one class can be exchanged. This works even if many dots and colours may not be used. | There are so many switches that some always avoid the forbidden places. | links@3,4
+= 1y3ns2zl | Theorem 7 (proof sketched).
+Theorem 7 | The exact statement is in the paper. Here it is told in words. | Only the idea of the proof is given. | links@1,6
+= 1pk6224t | Remove a few links and a few colours.
+Leave out a few | A few links and colours behave badly. They are removed first. | The rest must behave well without exception. | links@5,6
++ In the end these few colours and links are treated by the random step like all others.
+= l2l46630 | Then there are classes of colours such that any two remaining links wi
+Exchange links | Take two remaining links whose colours lie in the same class. Then there is a link switch for them. | This is what the absorber will need. | swaplink@1
+= skmnci1v | Its size is at most a power of \log n , and it can avoid any small set
+It is small | A switch uses at most a power of $\log n$ dots. And it can avoid any small set. | For $n=10^{12}$ the logarithm is about 28. | large@6
+= 1n9lp6y29 | For almost all pairs of walks with the same three colours, the closing
+Almost all walks agree | Take two walks with the same three colours. Then the closing colours usually lie in the same class. | So the closing rule is almost true, if one counts colours of one class as equal. | fourth@mixed
+= 1p68nlan | Sketch of proof of Theorem 7.
+How the proof goes | The next sentences give only the main steps. | They are the hardest part of the original. | links@0,3
++ In the original this part takes many pages. We did not check every detail of it.
+= 1c4jzj116 | Draw a new network in which the dots are the colours.
+A network of colours | Now each colour is a dot. | So the new network has $n$ dots. | links@0,4
++ It should not be mixed up with the first network, in which the colours belong to the links.
+= 1pb6vfk1e | Write on each link cd how many small switches exchange c and d .
+Numbers on the links | On the link between $c$ and $d$ stands the number of small switches that exchange them. | In the mixed square with 8 symbols, A and B have 86 of them. | links@0,1
+= 1rpx7mf2d | In total there are at most about n^5 small switches, since three colou
+How many in total | A small switch is fixed by three colours and two starting dots. Each has at most $n$ choices. So there are at most about $n^5$. | On average this gives about $n^3$ for each pair of colours, because there are about $n^2$ pairs. | links@2,7
+> $n\cdot n\cdot n\cdot n\cdot n=n^5,\qquad n^5/n^2=n^3$ | Three colours and two starts, then the average over the pairs.
+= nlpc2mj | Many switches on a link.
+First case | Many switches exchange $c$ and $d$. | This is the easy case. | links@0,2
++ Then there is no need for a detour over other colours.
+= pifcml1t | A forbidden dot or colour destroys only about n^3 of the switches that
+How many can be destroyed | Forbid one dot or one colour. This hits only about $n^3$ of the switches with $c$. | One of the five free choices is then fixed, and another one is tied to $c$. | links@0,6
+= oksvln16 | So with clearly more switches, some always survive.
+Some survive | If there are clearly more switches than can be destroyed, some are left. | So the exchange works in spite of the forbidden places. | links@2,0
+= 1f2xfwip | Such a pair is a class by itself.
+A class with two members | Two such colours form a class. | Nothing else is needed for them. | links@1,2
++ A class can be as small as this. Others contain many colours.
+= st1wozi | Few switches on a link.
+Second case | A pair has only few switches. | Then a single pair is not safe against forbidden places. | links@6,5
++ An enemy who may forbid some dots could destroy all of these switches.
+= wi8awi1d | If there are many such links, they contain many loops of four.
+Many weak links | If there are many such links in the network of colours, they form many loops of four. | This is a general fact about networks with many links. | links@4,6
+= 15seaq812 | So many pairs c , d are joined by many chains c , c' , c'' , d .
+Go round | So from $c$ to $d$ there are many ways over two other colours $c'$ and $c''$. | One link may be weak, but there are many detours. | links@5,7
+= 9v44o71h | The three small switches along a chain together exchange c and d .
+Three switches in a row | Exchange $c$ with $c'$, then $c'$ with $c''$, then $c''$ with $d$. Together this exchanges $c$ and $d$. | The colours in between are used in both positions. | sw@2:1
+= stljqo18 | Sort the links into groups with nearly equal numbers.
+Sort by strength | Put links with about equally many switches into one group. | Then inside a group all links count alike. | links@3,7
++ The groups are chosen so that the numbers in one group differ by a factor of at most 2, for example.
+= 34blqh25 | In each group cut out well-connected parts, using a method of János Ko
+Cut out good parts | In each group one looks for parts that are well connected. A method of Komlós and Szemerédi does this. | Such parts are called expanders. | grow@8:5
+= g194lr21 | In such a part any two colours are joined by a short chain, even if so
+Short chains | In a good part any two colours are joined by a short chain, even after some links are forbidden. | Lemma 8 explains why chains are short. | grow@12:5
+= 1shxutlt | All colours of the part form a class.
+This is a class | All colours of the good part can be exchanged with each other. | One walks along the chain and uses one switch per step. | links@6,7
+= 1x39k0zq | Finally one counts what is left.
+Look at the rest | Count the switches that do not belong to any class. | There should be few of them. | links@4,5
++ Such switches would connect colours of different classes.
+= 1fl0varz | Only few switches lie outside all classes.
+Few are left | So almost all pairs of walks have closing colours in one class. | This is the last statement of Theorem 7. | fourth@mixed
+= ndkc1p1o | With them the colour switches of Section 5 are turned into link switch
+Back to links | With these colour switches one can build link switches, as in Section 5. | There the colours $c'$ and $c''$ had to be exchanged. | swaplink@2
+= gb2h2t1j | By chaining, one can avoid even forbidden colours inside the class.
+Also around forbidden colours | If a colour of the class is forbidden, one goes around it with several switches. | That is why the switches have more than constant size. | grow@14:3
+= 15707mb2y | Suppose a network has N dots, and every set U with at most \frac23N do
+Lemma 8: the assumption | Every set with at most two thirds of the dots has many neighbours outside: at least $\alpha$ times its own size. | For $\alpha=\frac12$ a set of 100 dots has at least 50 new neighbours. | grow@10:5
+= 1upxnm51p | Then any two dots are joined by a chain with at most \frac4\alpha\log_
+Lemma 8: the conclusion | Any two dots are joined by a chain with at most $\frac4\alpha\log_2N$ links. | For $N=1024$ and $\alpha=\frac12$ this is $8\cdot10=80$. | grow@10:5
+= xf02t217 | Start at one dot and add all neighbours in each round.
+Grow a set | Begin with one dot. In each round add all neighbours. | After $k$ rounds one has all dots that can be reached in $k$ steps. | grow@6:5
+= 1aja9um1o | As long as there are at most \frac N2 dots, the set grows by the facto
+How fast it grows | As long as the set is not larger than half of all dots, the assumption applies. So it becomes at least $1+\alpha$ times as large. | $\frac N2$ is less than $\frac23N$, so there is room. | grow@10:3
+= vm8f662q | Since (1+\alpha)^{1/\alpha}\geq2 for \alpha\leq1 , it at least doubles
+Doubling | After $\lceil\frac1\alpha\rceil$ rounds the size has at least doubled. This number is at most $\frac2\alpha$. | For $\alpha=\frac12$: $1.5\cdot1.5=2.25\ge2$. | grow@10:10
+> $(1+\alpha)^{1/\alpha}\ge1+\frac1\alpha\cdot\alpha=2$ | Bernoulli’s inequality, valid because $\frac1\alpha\ge1$.
+= 1tj2uv71l | So after at most \frac2\alpha\log_2N rounds it has more than \frac N2 
+More than half | At most $\log_2N$ doublings are needed. Each takes at most $\frac2\alpha$ rounds. | So after $\frac2\alpha\log_2N$ rounds more than half of the dots are reached. | grow@16:5
+= kh8a8xo | Do the same from the other dot.
+The other end | Start in the same way at the second dot. | This also reaches more than half of all dots. | grow@16:8
++ The network has no direction. So a way from the second dot can also be walked backwards.
+= t6310i18 | The two sets overlap, and together they give the chain.
+They meet | Two sets with more than half of all dots have a common dot. There the two ways are joined. | So the chain has at most $2\cdot\frac2\alpha\log_2N$ links. | grow@20:5
+= 14v7utks | block 7. The absorption structure
+Section 7 | Now the absorber is built. | It is made from link switches and one clever network. | hub@1
++ It has three stages: a wheel for one link, a template, and one wheel for each box of the template.
+= g3pu0er | Fix the base colour c_0 from now on.
+Fix the base colour | From now on $c_0$ is one fixed colour. | It is chosen so that it behaves well. | names@0,0
++ Any other choice would serve as well, as long as the colour is not one of the few bad ones.
+= hos282u | A link with this colour is a base link.
+Base links | A link of colour $c_0$ is called a base link. | There are $n$ of them, one at each row. | network@0
++ At each row dot and at each column dot there is exactly one base link.
+= 17dd8yy1x | We first build a small absorber for a few base links, one of which wil
+Start small | First an absorber for a few base links. Exactly one of them will be chosen later. | The choice is not known when it is built. | hub@3
+= eh7r5dm | Let e_1,\dots,e_k be base links.
+Lemma 9: the links | There are $k$ base links $e_1$ to $e_k$. | In the picture $k=5$. | hub@1
++ $k$ will be at most 100 later.
+= 1wfop5b25 | Suppose colours d , d' lead from their ends to partner links g_1,\dots
+Partner links | From the ends of each $e_j$ go links with the colours $d$ and $d'$. They end at a partner link $g_j$. There is also one extra link $h$ in the middle. | $h$ is the hub. | hub@1
+= 14ce8vf1j | Suppose there are link switches between h and each g_j , all separate.
+The switches | For each $j$ there is a switch between $h$ and $g_j$. No two of these switches share a dot or a colour. | A switch covers either the ends of $h$ or the ends of $g_j$. | swaplink@0
+= 1k6fqql2g | Then there is one set of dots and colours that has a rainbow matching 
+Lemma 9: the claim | One fixed set of dots and colours works for each of the links. Whichever $e_j$ is chosen, its ends are covered as well. | So the set can swallow any one of the $k$ links. | hub@5
+= 1nb8d8x2k | The set contains the ends of h and of all g_j , the dots of all switch
+What the set contains | The ends of $h$ and of all partners, all dots of the switches, the colours $d$ and $d'$, and the colours of the switches. | The ends of the $e_j$ do not belong to it. | hub@2
+= 1v4a4bbh | Suppose e_j is chosen.
+Now choose | Someone chooses the link $e_j$. | The set must react to this. | hub@3
++ It does not matter which one is chosen, because the wheel looks the same from every link.
+= 1nld6zg1b | Cover the ends of e_j and g_j by the links with colours d and d' .
+Use $d$ and $d'$ | These two links cover the ends of $e_j$ and of its partner $g_j$. | So $g_j$ no longer needs its switch. | hub@3
+= 14h0rjve | Turn switch j to h .
+Turn one switch | Switch $j$ now covers the ends of $h$. | It was free, because its partner is already covered. | hub@4
++ This is the only switch that points to the middle.
+= 14nxbsg13 | Turn every other switch to its own partner link.
+All others | Every other switch covers its own partner link. | So each partner is covered once. | hub@5
++ For $k=5$ four switches point outwards and one points inwards.
+= ziqikh1e | Now everything is covered once, and every colour is used once.
+Check | Each dot is covered once and each colour is used once. | $h$ by switch $j$, $g_j$ by $d$ and $d'$, the other $g$ by their switches. | hub@1
+= 1wcyfig1g | Now we want to choose not 1 of 100 links, but any i out of a long list
+From one to many | Next, $i$ links are to be chosen from a long list, and all of them must be swallowed. | One wheel can swallow only one link. | template@5, 6
+= 1oqim3119 | Building a wheel for all possible choices is hopeless.
+Too many wheels | A wheel for every possible choice would need far too many dots. | Already the choice of 10 links out of 100 can be made in more than $10^{13}$ ways. | template@5, 8
+= 1lgmlet1l | Montgomery found a cheap trick in an earlier paper: a clever template.
+A template | Montgomery uses a fixed network that tells which wheel is connected with which links. | It comes from an earlier paper by the same author. | template@6, 7
+= fmcl3wo | Fact 10 (quoted without proof).
+Fact 10 | This is quoted without proof. | One can show with a random network that such a template exists. | template@5, 7
++ The number 100 is not important. Any fixed number would do.
+= 1nnhjnu36 | For every large h that is a multiple of 3 there is a network with h bo
+The template | There are $h$ boxes. On the other side there are $\frac23h$ fixed balls and $\frac23h$ optional balls. | In the small example: 6 boxes, 4 fixed and 4 optional balls. | template@7, 8
+= jj8gljp | Every dot has at most 100 links.
+Few links | No dot has more than 100 links. | So each wheel must handle at most 100 base links. | template@6, 8
++ Without this condition the wheels could become too large for the free places.
+= 1oxmvaj2n | Whatever \frac13h optional balls you choose, the boxes can be matched 
+Every choice works | Choose any $\frac13h$ of the optional balls. Then each box can take its own ball. | In the example any 2 of 4 will do. All six choices have been tested. | template@6, 8
+= 50haw015 | For almost every base colour the following holds.
+Theorem 11 | Now the large absorber. | It works for almost every base colour. | assembly@3
++ Almost every means: the share of bad base colours goes to 0 when $n$ grows.
+= 1iri0igo | Leave out a few bad base links.
+Bad links | A few base links have too few switches. They are not used. | There are so few that this does no harm. | links@0,7
+= 1oxwgm4w | Let E be a list of at most 2i of the others.
+The list $E$ | $E$ contains at most $2i$ good base links. | From this list the food will come. | ledger
++ The dots of the list do not belong to the absorber.
+= 1q2sku64e | Then there are m colours and m-i rows and m-i columns away from E such
+What the absorber can do | It has $m$ colours, $m-i$ rows and $m-i$ columns. If any $i$ links of $E$ are chosen, all these dots and the ends of the chosen links are covered with exactly these $m$ colours. | Count: $m-i$ rows of its own and $i$ rows of the chosen links give $m$ rows. | ledger@1000,10,40,150,2
+= 17jjlp1m | Take the template with h=3i .
+Which template | Take $h=3i$ boxes. | Then there are $2i$ fixed and $2i$ optional balls, and $i$ of the optional ones will be chosen. | template@5, 6
+= finqrnu | The fixed balls are 2i new base links.
+Fixed balls | These are $2i$ additional base links. They are always swallowed. | They only fill up the template. | template@5, 7
++ They must not lie in the list $E$.
+= 1vf0mf0u | The optional balls are the links of E .
+Optional balls | These are the links of $E$. | $i$ of them will be chosen later. | template@7, 8
++ $\frac23h=2i$, so there is room for a list of $2i$ links.
+= tq6yp325 | For each box build a wheel as in Lemma 9 for the base links that are j
+One wheel per box | Each box becomes a wheel for the base links it is joined to. | These are at most 100, so the wheels stay small. | hub@2
+= 18u72ntw | Use new dots and colours for each wheel.
+Keep them apart | Each wheel gets its own dots and colours. | Then they do not disturb each other. | hub@4
++ There are $3i$ wheels, and each is small. So all of them together are still small.
+= 145288e1q | This is possible, since switches can avoid everything that was used be
+Why there is room | Switches can avoid all dots and colours that were used before. | This is the strength of Theorem 7. | links@1,3
++ One builds the first wheel, forbids its places, builds the second one, and so on.
+= 1evisrdk | Now choose i links from E .
+The choice arrives | Now $i$ links of $E$ are chosen. | Everything else was fixed before. | template@6, 7
++ For example, the addition machine makes this choice.
+= 1sf2wu51o | The template matches the 3i boxes with the 2i fixed and the i chosen l
+Match | The template gives each of the $3i$ boxes one ball: $2i$ fixed ones and $i$ chosen ones. | So the numbers fit: $2i+i=3i$. | template@6, 7
+= 12gjgrro | Each wheel swallows its link.
+Swallow | Each wheel swallows the link that it was given. | Lemma 9 says that it can do this. | hub@5
++ The other links joined to this box are not touched by this wheel.
+= 13ci2fz1a | Together all dots and all colours are used exactly once.
+Done | All dots and all colours are used exactly once. | The absorber leaves nothing over. | assembly@3
++ This proves the theorem.
+= 1u1gxne19 | The numbers fit: each wheel with m_x colours has m_x-1 rows.
+Count one wheel | A wheel with $m_x$ colours covers $m_x$ rows. One of them belongs to the swallowed link. So the wheel itself has $m_x-1$ rows. | A rainbow matching has as many links as rows. | hub@3
+= yk253k16 | So all wheels and the fixed links have m-3i+2i=m-i rows.
+Count all | Adding over $3i$ wheels gives $m-3i$ rows. The fixed links add $2i$. Together $m-i$. | This is the number in the theorem. | ledger@1000,8,40,120,2
+> $\sum_x(m_x-1)+2i=m-3i+2i=m-i$ | All wheels and the fixed links.
+= ne0m6yq | block 8. The addition structure
+Section 8 | The second machine. It uses the hidden addition. | It is the new idea of the paper. | machine@0
++ Absorbing alone would not be enough, because the rest does not consist of base links.
+= 1crtkg217 | The random step leaves w rows, w columns and w colours.
+The rest | After the random step $w$ rows, $w$ columns and $w$ colours are left. | They are chosen by chance and do not fit together. | nib@2:16
+= 6hnefn1n | The absorber does not like them, since it only eats the ends of base l
+Wrong food | The absorber accepts only the ends of base links. | The rest is of another kind. | hub@1
++ A free row and a free column are usually not joined by a base link.
+= x7f99qs | The addition machine translates.
+A translator | The addition machine turns the rest into base links. | Only one row, one column and one colour cannot be translated. | machine@3
+= 1ulzmo1c | It consists of
+Its parts | The machine has two parts, a stock and boxes. | The next lines describe them. | machine@0
++ Think of a workshop: the stock is the material, the boxes are the tools.
+= livru1u | a stock: i base links, chosen at random,
+The stock | $i$ base links, chosen at random. | They are used and replaced again and again. | run@5:0
++ In the picture they are drawn as short purple links.
+= ib1s8vp | b boxes: each box has eight dots.
+The boxes | There are $b$ boxes. Each one has eight dots: four rows and four columns. | In our test there are 70 boxes. | box@0
+= 1a1c31t1q | They can be covered by four base links, or by four links with four new
+Two positions | Four base links cover the eight dots. So do four links with four new colours. | One can turn a box from one position to the other. | box@1
+= 6p0rsj12 | At the start all boxes are in rainbow position.
+The start | All boxes show their coloured links. | So $4b$ colours are in use at the beginning. | box@0
++ This is important for the final count: at the start $4b$ coloured links are there.
+= 1ypxdukb | Let n be large.
+Lemma 12 | It promises enough patterns: bridges, boxes and chains. | Large means at least 112 in the first part. | bridge@0,3,2,5
++ The numbers in the lemma are not the best possible. They only have to be large enough.
+= 1jdfimm1v | A row x and a column y are joined by at least \frac n{14} separate wal
+Bridges | A walk with five links from a row $x$ to a column $y$. There are at least $\frac n{14}$ of them that do not touch each other. | In the picture you can build one. | bridge@0,3,2,5
+= 179h7t227 | The second and fourth links are base links, and the other three have t
+What a bridge looks like | Colour, base, colour, base, colour. The three colours are different and none is the base colour. | So a bridge uses two base links and three colours. | bridge@0,5,1,3
+= mujwrh17 | For each colour d\neq c_0 there is a box with the label d .
+Boxes for every colour | For each colour $d$ there is a box that contains it. This colour is its label. | The label is how the machine finds the box. | box@0
+= 5p4hvi1d | This stays true if \frac n{100} dots and colours are forbidden.
+Even with forbidden places | This is still true if one hundredth of all dots and colours may not be used. | So the boxes can be built one after another. | box@1
+= zdp7yr3a | For any set D of k colours without c_0 there are 2k+2 dots that can be
+Chains | Take $k$ colours. There are $2k+2$ dots that can be covered by $k+1$ base links. And $2k$ of them can be covered by $k$ links with exactly these colours. | So a chain can use up any $k$ colours. Two dots are left over. | chain@4
+= 1p3bdrn1x | There are at least \frac n{4(k+1)^2} separate groups like this, if n i
+Many chains | There are at least $\frac n{4(k+1)^2}$ of them without common dots. | For $k=10$ this is $n/484$. | chain@10
++ $k+1$ base links and $k$ colours take turns, so a chain has $2k+1$ links in a row.
+= 1kkq6lxv | Choose two base links in order: n^2 ways.
+Count bridges | A bridge is fixed by its two base links, one after the other. There are $n$ choices for each. | So there are $n^2$ candidates. | bridge@0,3,7,2
+= vx2zybj | They decide the bridge.
+Nothing else to choose | The colours of the other three links are then given by the square. | In the picture they are computed for you. | bridge@2,3,7,1
+= 1usnou92v | It is bad if the two links are equal ( n ways), if one of them touches
+Bad candidates | Equal base links: $n$. A base link that touches $x$ or $y$: at most $4n$. Two equal colours: at most $3n$. | Together at most $8n$. | bridge@0,3,4,4
+= yc486kk | So at least n^2-8n are good.
+Good candidates | At least $n^2-8n$ are good. | On a clock with 12 hours the picture finds 68 good ones among 144. | bridge@0,3,2,5
++ The formula promises $144-96=48$ for $n=12$. So the true number is larger.
+= 18e1mlz1e | A base link lies in at most 2n bridges and a colour in at most 3n .
+How bridges overlap | One base link lies in at most $2n$ bridges, because it can be the first or the second. One colour lies in at most $3n$, because it can be at three places. | The other base link is then free or fixed. | bridge@0,3,2,8
+= zq51cw1b | So one bridge touches at most 2\cdot2n+3\cdot3n=13n others.
+One bridge blocks few | A bridge has two base links and three colours. So it touches at most $2\cdot2n+3\cdot3n=13n$ bridges. | Itself is included. | bridge@0,3,5,2
++ This includes the overlaps at dots, because each dot of the inner part lies on a base link.
+= 146jjac1l | Therefore we find \frac{n^2-8n}{13n}\geq\frac n{14} separate ones, if 
+Choose them one by one | Take a bridge, remove all that it touches, and take the next one. This gives at least $\frac{n^2-8n}{13n}$ separate bridges. | For $n\ge112$ this is at least $\frac n{14}$. | bridge@0,3,2,5
+> $\frac{n^2-8n}{13n}=\frac{n-8}{13}\ge\frac n{14}\iff14n-112\ge13n\iff n\ge112$ | Multiply by $13\cdot14$.
+= 7g4h11m | Choose a link xy with colour d whose dots and base partners are allowe
+Build a box | Take a link $xy$ of colour $d$. Its dots must be allowed, and so must the dots that base links join to them. | There are $n$ links of colour $d$, so a good one exists. | box@0
+= 11pc33d2f | Join the base partner of y to the base partner of x by a bridge that a
+Add a bridge | Go from $x$ and from $y$ along the base links. Join the two ends by a bridge that uses only allowed things and not the colour $d$. | So the walk returns to its start. | bridge@4,7,1,9
+= 1f5h73u1k | At most \frac{n^2}{50}+\frac{3n^2}{100}+3n bridges are excluded, so on
+Why a bridge is left | Forbidden dots kill at most $\frac{n^2}{50}$ bridges, forbidden colours $\frac{3n^2}{100}$, and the colour $d$ at most $3n$. | Together about $\frac{n^2}{20}$. But there are at least $n^2-8n$. | bridge@0,3,2,5
+> $\frac n{100}\cdot2n=\frac{n^2}{50},\qquad\frac n{100}\cdot3n=\frac{3n^2}{100}$ | Forbidden dots times $2n$, forbidden colours times $3n$.
+= 1lzzgty1r | The two base links at x and y , the bridge and xy form a loop with eig
+The loop with eight links | Two base links at $x$ and $y$, five links of the bridge, and $xy$ itself. | Base links and coloured links take turns, four of each. So it is a box. | box@1
+= 9f0w0a1f | Start at any row dot and follow the colours c_0,d_1,c_0,d_2,\dots,d_k,
+Build a chain | From a row dot follow $c_0$, then the first colour of $D$, then $c_0$ again, and so on. | The walk uses each colour of $D$ once. | alt@a:0
+= ebhv8f1k | For different starts the dots at each fixed position are different.
+Different starts stay apart | If two walks start at different dots, they are at different dots after each step. | Each step can be undone, so two walks can never come together at the same moment. | alt@a:3
+= y29ph3z | So a forbidden dot spoils at most k+1 starts.
+One forbidden dot does little harm | It can lie at one of the $k+1$ row positions, or at one of the $k+1$ column positions. For each position it spoils one start. | So it spoils at most $k+1$ starts. | alt@a:5
+= 8r8zqa15 | Take a start whose walk avoids all forbidden dots.
+Choose a good start | There are many starts, and only few are spoiled. | So a clean walk exists. | alt@a:7
++ If there are $n$ starts and $f$ forbidden dots, at most $f(k+1)$ starts are spoiled.
+= 15bwuqmn | If no dot repeats, we are done.
+The simple case | If the walk never meets itself, it is the chain that we want. | In the picture the colours 1, 3, 2, 5 give such a walk. | alt@a:0
+= 41bb5h23 | If the walk returns to an old dot, a loop is closed in which base link
+The walk meets itself | The walk comes back to one of its own dots. Then a loop has closed. In it base links and colours of $D$ alternate. | In the picture the colours 3, 4, 5 close a loop, because $3+4+5=12$. | alt@b:0
+= 1s9fkvx1i | Keep the loop, remove its colours from D , and start again elsewhere.
+Keep the loop | A loop can be covered by its base links or by its coloured links, like a box. So these colours are done. Continue with the other colours at a new start. | The final set consists of loops and one chain. | alt@c:0
+= 7ek4gz19 | After at most k loops a walk without repetition is left.
+It ends | Each loop uses at least one colour of $D$. So there are at most $k$ loops. | At last a walk without repetition is left. It may be a single base link. | alt@b:4
+= 12f1xwwj | Each group has 2k+2 dots.
+Count the dots | Each group has $k+1$ base links, so $2k+2$ dots. | The loops have as many base links as colours, the last walk has one more. | chain@6
+= 119w1d81m | So we can repeat this until about \frac n{4(k+1)^2} separate groups ar
+Many groups | Each new group must avoid the old ones. This works as long as the old groups have not used too many dots. | So one reaches about $\frac n{4(k+1)^2}$ groups. | chain@2
+= 1sda3se22 | Choose the stock and the labels of the boxes at random, each with a ti
+Theorem 13: random choice | Each base link and each label is chosen with a tiny chance, one divided by a power of $\log n$. | So the machine is much smaller than the square. | run@17:0
+= bhvyib30 | Then with high probability the machine can do this: give it any w rows
+Theorem 13: what it can do | With high probability the machine can take any rest of size $w$. | The machine is built first, the rest comes later. | bal@3:0
+= 1e5hgn31y | All dots of the machine and all new dots, except one row and one colum
+What is covered | All dots of the machine and of the rest, except one row and one column. | The next two lines say with which links. | run@5:12
+= vx0fbe17 | i base links, whose ends all belong to the machine, and
+First part of the output | $i$ base links whose ends belong to the machine. | They are food for the absorber. | bal@2:99
++ These are exactly as many as were in the stock at the start.
+= 1wu8ogu2g | a rainbow matching with 4b+w-1 links, whose colours are all colours of
+Second part of the output | A rainbow matching with $4b+w-1$ links. It uses all colours of the machine and of the rest except one. | For 70 boxes and one new colour this is 280 links. | run@5:12
+= 17j88ybf | Move A: two new dots.
+Move A | It covers one new row and one new column. | This is the first of two moves. | machine@1
++ In the pictures the new dots are gold.
+= 1dkwe9hr | Let x be a new row and y a new column.
+The two dots | $x$ is a new row, $y$ is a new column. | They come from the rest. | machine@0
++ $x$ and $y$ need not be joined by any special link.
+= 15x0r492b | Take a bridge whose two base links are in the stock and whose three co
+Find a bridge | Join $x$ and $y$ by a bridge. Its base links must be in the stock. Its three colours must be labels of closed boxes. | There are many bridges, so one of them fits. | run@5:1
+= 1vmjitoo | Use its three coloured links.
+Use the three links | The three coloured links of the bridge cover all its six dots, also $x$ and $y$. | The two base links leave the stock. | machine@1
+= 1poc72iu | The three colours are now used twice.
+Used twice | The three colours are now in the bridge and also in their boxes. | This is not allowed and must be repaired. | machine@1
+= 1dadgfb12 | So turn the three boxes to their base position.
+Open three boxes | Turn these boxes. Then they show base links and no longer use their colours. | So each label is used only once, in the bridge. | box@1
+= 1y2aegy1r | Each box gives four base links to the stock and sets three other colou
+What opening gives | Each box gives four base links to the stock. Its other three colours become free. | Three boxes give 12 base links and 9 free colours. | machine@2
+= qe2wn11h | The balance: the stock changes by -2+12=+10 , the rainbow links by +3-
+The books after move A | The stock grows by 10. The number of coloured links falls by 9. | Two base links are used and twelve are gained. | bal@1:1
+> $-2+3\cdot4=+10$ | Base links: two are used by the bridge, twelve come from the boxes.
+> $+3-3\cdot4=-9$ | Coloured links: three new ones, twelve are lost.
+= 58zv0iq | So nine colours are missing now.
+Nine colours are missing | They must be used again somewhere. | This is the task of move B. | run@5:1
++ They are the colours $e_1,e_2,e_3$ of the three opened boxes.
+= 1n02upcm | Move B: ten missing colours.
+Move B | It takes ten missing colours at once. | It repairs the loss step by step. | bal@2:3
++ It is made of a chain and one move A.
+= 1vqrx5h1s | Take a chain with ten missing colours whose eleven base links are in t
+Find a chain | Ten colours need a chain with eleven base links. All eleven must be in the stock. | Lemma 12 gives many such chains. | chain@10
+= 10fsah9m | Use its ten coloured links.
+Use the colours | Take the ten coloured links of the chain. | All ten colours are now used. | chain@10
++ They cover 20 dots, namely 10 rows and 10 columns.
+= e8khkmh | Two dots become free.
+Two dots are left | One row and one column at the ends are not covered. | Ten links cover only 20 of the 22 dots. | chain@10
+= lcrq6c25 | Cover them at once with move A. The balance: the stock changes by -11+
+Cover them | Use move A for these two dots. Together the stock falls by 1, and there is one more coloured link. | Move A sets nine colours free again. | run@5:4
+> $-11+10=-1$ | Base links: the chain uses 11, move A gives 10.
+> $+10-9=+1$ | Coloured links: the chain gives 10, move A costs 9.
+= 1awqh6az | So one more colour is used and no dot is lost.
+The gain | Each move B uses up one missing colour and loses nothing else. | It is slow, but it always works. | run@5:5
++ In the picture each green bar is one move B.
+= m9b6mkk | Use move A for all w pairs.
+The whole programme | First use move A for each of the $w$ pairs. | Then all new rows and columns are covered. | bal@3:3
++ The order does not matter. Each move A needs its own bridge.
+= 17hgaeqr | Then w+9w=10w colours are missing.
+Count the missing colours | $w$ new colours, and 9 for each move A. Together $w+9w=10w$. | For $w=2$ this is 20. | bal@2:2
++ With the given numbers: $w=2$ and only one new colour give $1+18=19$.
+= m1icu2t | Use move B until only 10 are missing.
+Repeat move B | Each time one missing colour less, until 10 are left. | With fewer than ten colours move B is no longer possible. | run@5:9
+= 1vkhyz3p | Then take a chain with 9 of them.
+The last chain | Take a chain with nine of the ten colours. | Now move A is not used afterwards. | chain@9
++ It has ten base links in the stock.
+= 1t9n7c61e | It leaves one row and one column free, and one colour is unused.
+What stays free | One row, one column and one colour. | These are the leftovers of the theorem. | run@5:12
++ In our run these were row 102, column 741 and one colour.
+= 1kybovip | In total 4b+w-1 colours are used.
+Count the colours | There were $4b+w$ colours in all. One is left. So $4b+w-1$ are used. | Every coloured link has its own colour. | bal@2:99
+= 18cnviw1e | The number of rows gives the number of base links: i+4b+w-1-(4b+w-1)=i
+Count the rows | The machine and the rest have $i+4b+w$ rows. One stays free. $4b+w-1$ are covered by coloured links. So $i$ are covered by base links. | The size of the stock is the same as at the start. | ledger
+= 1cihorjv | Why there are always enough patterns.
+Why it never gets stuck | At each step one needs a bridge or a chain. | The next sentences show that there are always enough. | run@99:6
++ The danger is that no bridge in the random stock fits, or no chain does.
+= 1t4gcq25 | Bridges and chains must lie inside the random stock, and the colours o
+What is needed | Base links must be in the random stock, and the colours of a bridge must be labels. | Most bridges do not fulfil this. | bridge@0,3,2,5
+= 1mp80r916 | A given bridge survives with probability 1/(\log n)^{5C} .
+The chance for one bridge | Two base links and three labels: five random choices. Each has the chance $1/(\log n)^C$. | So all five together have the chance $1/(\log n)^{5C}$. | bridge@0,3,5,2
+= 1pp632210 | By Lemma 12 there are \frac n{14} separate ones.
+Many tries | There are $\frac n{14}$ separate bridges for each pair. | Separate ones do not influence each other. | bridge@0,3,2,5
++ Independent tries are important for the next estimate.
+= 1o56bmiz | So on average many more than \sqrt n survive.
+Enough on average | $\frac n{14}$ divided by a power of $\log n$ is still much larger than $\sqrt n$, if $n$ is large. | A power of $n$ always beats a power of $\log n$. | large@8
+= djx8bg1o | The chance to have less than half of the average is smaller than e^{-\
+Too few is unlikely | The chance to have less than half of the average is smaller than $e^{-\sqrt n/12}$. | This is a standard bound for many independent tries. | large@7
+= 16ksvz82r | There are only n^2 pairs x , y and at most n^{10} sets of colours, so 
+All cases at once | There are at most $n^2$ pairs and $n^{10}$ sets of colours. Even all their small chances together are tiny. | $n^{12}\cdot e^{-\sqrt n/12}$ goes to 0. For $n=10^7$ it is far below 1, for $n=10^5$ it is not. | large@5
+= 1qly4le1f | All moves together use up only a tiny part, because w is so small.
+The machine is hardly used | All moves together need only a small part of the stock and the boxes. | $w$ is much smaller than the machine. In our test 33 of 70 boxes were opened. | run@5:12
+= zuavf917 | The boxes are built one after the other with Lemma 12.
+Build the boxes | Lemma 12 gives a box even if many places are forbidden. So one can build one after another. | The places of the earlier boxes are forbidden. | box@0
+= 117trzs1x | We ran this machine in two squares with 1000 rows: a shuffled clock an
+A test | The machine was run on a computer, on two squares with 1000 rows. | We ran it again for this page on a clock with 1000 hours. You can follow each move. | run@5:0
+= 14bwgw512 | The stock had 500 links, and there were 70 boxes.
+The sizes | 500 base links in stock and 70 boxes. | The boxes have $70\cdot4=280$ colours. | run@5:0
++ This is much larger, compared with $n$, than the theory needs for huge $n$.
+= 6p9ixxv | We gave it 2 rows, 2 columns and 1 colour.
+The task | 2 rows, 2 columns and 1 colour were given to it. | So $1+2\cdot9=19$ colours are missing after two moves A. | run@5:2
+= 152944s22 | The number of missing colours went 19,18,17,\dots,10 , and then one la
+How it went | The number of missing colours fell by one with each move B. At 10 the last chain finished the job. | Our run gives the same numbers: 19, 18, and so on down to 10. | run@5:11
+= 72u2xqi | Why two leftover dots?
+A question | The machine leaves one row and one column free. Could one do better? | The next sentences explain why not in general. | sq@c4:best
+= fvqlbm14 | In the clock table the sum of all colours is fixed.
+The sum is fixed | In the clock table the colours of a matching are the sums of rows and columns. So the total is fixed by the dots. | This was the reason in Theorem 3. | clock@4
+= kk81iq1d | So the names of the two leftover dots must have the right sum.
+What follows for the leftovers | The names of the two free dots must have exactly the right sum. | The machine cannot choose this sum freely. | close@2,5,6,1
+= ia1rt313 | One leftover dot alone would give less freedom.
+Two are better than one | With a row and a column left over, there is some freedom in how the sum is split. | One free dot alone would have to have one exact name. | names@0,0
+= 1q59bsel | block 9. Proof of Theorem 2
+Section 9 | All parts are put together. | Only counting is left. | assembly@0
++ The proof is now half a page long, because the work was done before.
+= 1wrqagqf | Proof of Theorem 2.
+The proof begins | Theorem 2: for large $n$ there is always a rainbow matching with $n-1$ links. | The order of the steps is important. | assembly@0
+= zl5wyy19 | Mark three quarters of everything for the random step.
+First mark | Choose three quarters of everything at random for the random step. | These must stay free for Fact 5. | mark@6
++ The other quarter is the building ground.
+= 1ramv5a23 | In the rest choose a good base colour c_0 and build the addition machi
+Then the addition machine | Choose a good base colour. Build the machine from base links that are not bad. | It uses only the unmarked quarter. | run@17:0
+= 1w3nsbf18 | It has i+4b rows and columns and 4b colours, with 4b\leq i .
+Its size | It has $i$ rows for the stock and $4b$ for the boxes. It has $4b$ colours. | $4b\le i$: there is more stock than box material. | ledger
+= 1i5kau71i | Let E be the list of all good base links between dots of the machine.
+The list for the absorber | $E$ contains all good base links between dots of the machine. | The output of the machine will come from this list. | ledger
+= 11z74f0s | There are at most i+4b\leq2i of them.
+It is short enough | A base link is fixed by its row. So $E$ has at most $i+4b$ links, and this is at most $2i$. | This is the size that Theorem 11 allows. | ledger@1000,10,40,120,1
+= 45ztizy | Now build the absorber for any i links of E .
+Then the absorber | Build it for this list. | It can swallow any $i$ of these links. | hub@2
++ Its dots and colours are chosen away from the addition machine.
+= 1um7d3kw | It has m-i rows and columns and m colours.
+The size of the absorber | $m-i$ rows, $m-i$ columns and $m$ colours. | See Theorem 11. | ledger@1000,10,40,200,2
++ So one row in $m$ colours is missing for each link that it will swallow.
+= x1w07x1m | There are n-(i+4b)-(m-i)=n-4b-m rows, the same number of columns, and 
+What is left for the random step | Take away the rows of the two machines: $n-4b-m$ rows are left. The number of colours is the same. | Rows: $n-(i+4b)-(m-i)$. Colours: $n-4b-m$. | ledger
+= gwkdqmf | The numbers agree.
+Equal numbers | Fact 5 needs equally many rows, columns and colours. | That is why the sizes were chosen in this way. | mark@3
++ Rows: $n-4b-m$. Columns: the same. Colours: $n-4b-m$.
+= 1t4fng71j | The random step gives a rainbow matching here that misses w of each.
+The random step | It covers all of this except $w$ rows, $w$ columns and $w$ colours. | So it gives $n-4b-m-w$ links. | nib@2:12
++ $w$ is tiny, but it is not 0.
+= 14t5sk2t | Give these to the addition machine.
+Pass on the rest | The rest goes to the addition machine. | It was built for any such rest. | machine@0
++ Until this moment nobody knew which rows, columns and colours would remain.
+= 1xt14kn17 | It returns 4b+w-1 rainbow links and i base links from E .
+Its answer | $4b+w-1$ coloured links and $i$ base links from the list $E$. | One row, one column and one colour stay free. | bal@2:99
+= wumjfz1n | The absorber swallows the ends of these base links with m rainbow link
+The absorber finishes | It covers the ends of the $i$ base links together with its own dots. This takes $m$ coloured links. | The base links themselves are not used in the end. | hub@3
+= r3kck8g | Altogether we have
+Add the three parts | Random step, addition machine and absorber. | The next line has the sum. | ledger
++ All three parts are rainbow matchings.
+= 1jsob69c | (n-4b-m-w)+(4b+w-1)+m=n-1
+The sum | $4b$, $m$ and $w$ cancel. What remains is $n-1$. | With $n=1000$: $838+41+120=999$. | ledger
+> $(n-4b-m-w)+(4b+w-1)+m$ | Random step, addition machine, absorber.
+> $=n+(-4b+4b)+(-m+m)+(-w+w)-1=n-1$ | Sort the terms.
+= 1yywokm13 | links with different colours and no common dot.
+It is a rainbow matching | The three parts use different dots and different colours. | So together they are the transversal with $n-1$ cells. | rain@m5:4
++ Going back to the square, each link is a cell again.
+= tyvtvx1h | Each part must be much larger than the rest that it has to swallow.
+Sizes must fit | Each machine must be much larger than what it has to swallow. | Otherwise it would run out of material. | run@99:12
++ Example: the machine opens three boxes for each move A. So there must be more than $3w$ boxes, and also enough for the moves B.
+= s7s06z2b | So the sizes form a ladder: w is tiny against 4b and i , and these are
+A ladder of sizes | $w$ is the smallest. Then come $4b$ and $i$, then $m$, then $n$. | Each is tiny compared with the next one. | ledger@1000,10,40,300,1
+= kcyarnm | Each step is a power of \log n .
+The steps of the ladder | From one step to the next there is a factor like $(\log n)^{10}$. | Such a factor is small compared with $n$ only if $n$ is huge. | miss@1:12
+= 6dxls011 | This is why the theorem only holds for large n .
+Why $n$ must be large | For small $n$ the ladder has no room between $w$ and $n$. | So the theorem says nothing about squares of ordinary size. | large@4
+= 1fbvcgkl | block 10. Related results
+Section 10 | Two more theorems that come from the same machines. | Both are in the original paper. | rare@0
++ They show that the method is not limited to Latin squares.
+= aaw37hm | Theorem 14 (proof sketched).
+Theorem 14 | It is about tables with more than $n$ symbols. No symbol appears twice in a row or in a column. | Then the symbols need not appear everywhere. | rare@0
+= 1ojkowj1g | For all large n : every such array has a transversal with n-1 cells.
+First part | Such a table also has a transversal with $n-1$ cells, if $n$ is large. | More symbols should make it easier, but the proof must still handle them. | rare@0
+= vd38p51b | If it has at least 250n different symbols, it has a full one.
+Second part | With at least $250n$ different symbols there is even a full one. | $n^2$ cells can hold that many symbols only if $n\ge250$. | rare@1
+= 1o2rpwgo | Sketch of proof of Theorem 14.
+The idea of the proof | It is only sketched here. | One separates common and rare symbols. | rare@0
++ The full proof is in the original paper.
+= ttmpgw25 | If fewer than almost n symbols are common, an earlier theorem gives a 
+Few common symbols | If fewer than almost $n$ symbols are common, an older theorem already gives a full transversal. | So this case is done. | rare@1
+= 1k8j7fh18 | Otherwise choose a few cells with rare symbols first.
+Otherwise | First choose a few cells with rare symbols. | They are easy to choose, because rare symbols seldom disturb each other. | rare@1
+= oysyow1c | This removes the rare symbols and the bad rows and columns.
+Clean up | Remove the rows and columns of these cells and all rare symbols. Also bad rows and columns are covered in this way. | Bad means: too many rare symbols in them. | rare@0
+= 105ek8n1c | What is left is almost a Latin square, and the machines work.
+Then as before | What is left looks almost like a Latin square. | The machines can handle small faults. | assembly@3
++ Only few cells are missing, compared with $n^2$.
+= 1bpa4sl1h | With 250n symbols one can choose 100 more rare cells than needed.
+Many symbols help | With $250n$ symbols one can choose 100 rare cells more than necessary. | So there are 100 colours in reserve. | rare@1
+= k7vm2x19 | These 100 spare colours replace the two leftover dots.
+No leftovers | These spare colours give the freedom that the two free dots gave before. | So a full transversal is reached. | rare@1
++ If a colour does not fit, one of the spare colours can take its place.
+= 1undel812 | The second relative concerns groups of three.
+Groups of three | The second theorem is about points and triples. | It looks different, but it leads to the same network. | nine@0
++ In the picture with 9 points each triple is drawn as a triangle or a line.
+= 1m8oa6h1u | In a Steiner triple system any two of n points lie together in exactly
+Steiner triple system | A set of triples of points. Any two points lie together in exactly one triple. | With 7 points there are 7 triples, with 9 points there are 12. | fano@1:2
+= 10tpixj15 | How many triples without common points are there?
+The question | Choose triples without common points. How many can one find? | With 9 points one can find three, and they use all points. | nine@1
+= 1quz0p4m | Theorem 15 (proof sketched).
+Theorem 15 | It is again only sketched. | It proves a conjecture of Brouwer for large systems. | nine@2
++ The number cannot be improved in general: the system with 7 points reaches exactly 1.
+= bmyhlf1p | Every large Steiner triple system has at least \frac{n-4}3 separate tr
+The number | At least $\frac{n-4}3$ separate triples. So at most four points are not used. | For $n=7$ this is 1, and indeed any two triples meet. | fano@1:4
+= 1ocrblfo | Sketch of proof of Theorem 15.
+From triples to links | Turn the system into a coloured network. | Then the old method applies. | nine@3
++ The points themselves become rows, columns and colours.
+= 84nf66i | Let n be a multiple of 3.
+A simple case | Let $n$ be divisible by 3. | Then the points can be split into three equal parts. | nine@0
++ Then the best possible result would be $\frac n3$ triples.
+= 1jwewd71m | Divide the points at random into rows, columns and colours, a third ea
+Split the points | One third become rows, one third columns, one third colours. The choice is random. | With 9 points: three of each. | nine@1
+= sjncwt19 | Every triple with one point of each kind becomes a link.
+Triples become links | Take a triple with one point of each kind. It joins its row to its column and has its colour. | Triples with two points of one kind are not used. | nine@2
+= b3y6ib15 | Separate triples are exactly a rainbow matching.
+The same question | Triples without common points are links without common dots and with different colours. | So one looks for a rainbow matching again. | rain@c5:5
+= 1nk2h651a | The network has only about a third of all possible links.
+A thinner network | For a row and a column the third point is a colour only with the chance $\frac13$. | So only a third of all links is there. | nib@2:0
+= fp34oa13 | The paper shows that it is still regular enough.
+Still regular | Each dot and each colour has about the same number of links. | The random step needs only this. | nib@2:2
++ Regular means: no dot is much poorer than the others.
+= 1cbguzm10 | Here the second addition machine is needed.
+Another machine | The first addition machine needs links that may be missing now. So the paper has a second version. | We do not describe it here. | machine@3
+= oyoedg19 | If n is one more than a multiple of 3, remove a point first.
+The other case | A Steiner system has $n=6k+1$ or $n=6k+3$ points. If $n$ is one more than a multiple of 3, remove one point first. | Example: 7 points, remove one, and 6 are left. | fano@3:4
+= 9kzh8qt | block 11. Remarks and open problems
+Section 11 | Small corrections, open questions and tests. | The corrections concern the original paper. | slip@0
++ They are misprints and small slips. None of them changes a theorem.
+= dopubs1y | In the proof of Proposition 3.14 the last number in formula (7) should
+A wrong number | In one formula 0.92 is printed. It should be 1.92. | The correct number is larger by exactly 1. | slip@0
++ The formula is number (7) in Section 3 of the original.
+= rmf6ww10 | The proof needs that it is larger than 1.88\,nd .
+Why it matters | The proof needs a number above 1.88. With 0.92 the step would fail. | With 1.92 it is correct, so the theorem is not affected. | slip@0
+= 1q05zep20 | In the proof of Proposition 3.15 the number of rare symbols is at leas
+A second number | There are at least $248n$ rare symbols, not only $148n$. | A symbol is rare if it appears in few cells. | slip@1
++ So the printed number is too small by $100n$.
+= 1yhznuhr | The next lines need at least 225n .
+Why 225 is needed | The next lines need $225n$. | $148<225<248$. | slip@1
++ With the printed number the reader would think that there is a gap.
+= zqfcoq1e | The proof of Theorem 1.4 also starts with 150n in place of 250n .
+A third number | The proof of Theorem 1.4 begins with $150n$. The theorem says $250n$. | It is a misprint. | slip@2
++ The numbers of the original refer to its own list of theorems, not to the list here.
+= 35ypxt1u | In the overview the extra random set of dots has about 2\eta n members
+Two Greek letters | In the overview $\gamma$ stands where $\eta$ is meant. | The random set has about $2\eta n$ members. | mark@3
++ $\gamma$ and $\eta$ are two small numbers that play different parts there.
+= 11oip532h | In the snapshot the colour set of the addition structure is the set of
+Dots or colours | In one place the paper speaks of the colours of the dots. It means the colours of the matching. | Dots have no colours here. | rain@c5:4
+= buwliu2l | In the proof of Lemma 6.7, in the case of equal colours, the colour of
+A colour too many | In one case of a proof the two links $e$ and $f$ have the same colour. This colour must not be in the list of the switch. | It does not belong to the links that the switch uses. | swaplink@0
+= r8m98i12 | Then the switch has 3 colours, as in Lemma 6 here.
+Then it fits | Without it there are three colours. | This agrees with $d,d',c'$ in Lemma 6. | swaplink@1
++ So the structure of the original and the one on this page are the same.
+= d5mr9ba | What is open.
+What is not known | The next sentences describe the open part. | Nobody has solved it so far, as far as this page knows. | sq@m5:best
++ The theorem of this page does not say how large $n$ must be. It also does not give a full transversal for odd $n$.
+= 161lfe11c | For large odd n the conjecture asks for a full transversal.
+The odd case | For odd $n$ there should be a full transversal, with $n$ cells and not only $n-1$. | For large odd $n$ this is open. | small@3
+= ltcrq52g | The author expects this to be very hard: the hidden order must then be
+Why it is hard | The last cell depends on the exact sum. So one must understand the hidden order exactly. | The machines of this page only need it approximately. | names@2,3
+= 199tqb0m | For most squares it is true.
+Most squares are fine | For almost all squares the odd case and the even case are both true. | The difficult ones are special squares, like the clock tables. | small@4
+= 11b0j71q | Matthew Kwan proved that almost all Latin squares have full transversa
+A theorem of Kwan | Matthew Kwan showed: almost every Latin square has a full transversal. | Almost every means: the share of exceptions goes to 0 when $n$ grows. | sq@m8:best
+= 18qfl9sd | What we checked.
+What was tested | The table lists the computer tests of this page: small squares, blown-up clocks, the closing rule, the machine and the absorber. | We repeated the count of all small squares and the run of the machine. | small@4
+= nln8aov | All tests together take a few seconds.
+They are quick | All tests take a few seconds. | So everybody can repeat them. | run@17:12
++ The largest one is the count of the 9408 squares with 6 symbols.
+= fkulxer | block 12. A classical lower bound
+Section 12 | A proof from 1978 with a weaker result, but complete and short. | It shows the idea of exchanging cells. | stair@30:5
++ You can read this section alone, without the others.
+= 1yeo4de1h | The first entry of the table in Section 1 has an elementary proof.
+The first line of the table | $\sqrt n$ missing cells. The proof uses no probability. | Elementary means: only counting. | miss@0:6
++ It needs only the idea of the largest possible choice.
+= esapvk26 | We include it, since it contains a chain of exchanges, the ancestor of
+Why it is shown | It moves cells along a chain. The switches of Section 5 are a further development of this. | So one sees where the idea began. | swap2@0
+= 1gkprlp18 | Theorem 17 (Brouwer, de Vries and Wieringa; Woolbright).
+The authors | Two groups found this theorem independently. | Brouwer, de Vries and Wieringa, and also Woolbright. | miss@0:9
++ Their papers appeared in the same year, 1978.
+= 11o9wgf1q | Every Latin square of order n has a transversal with more than n-\sqrt
+Theorem 17 | Each Latin square has a transversal with more than $n-\sqrt n$ cells. | For $n=100$ this means at least 91 cells. | stair@25:4
+= 1j0i96w1k | Let T be a transversal with as many cells as possible, and let \delta=
+Take the best one | $T$ is a transversal with as many cells as possible. $\delta$ counts how many are missing. | We want to show that $\delta$ is small. | swap2@0
+= ljfxke1z | So \delta rows x_1,\dots,x_\delta , a set C_0 of \delta columns and \d
+What is free | $\delta$ rows, $\delta$ columns and $\delta$ symbols are not used by $T$. The free columns form the set $C_0$. | In the picture $\delta=2$. | swap2@0
+= jtiwr4x | We define sets of columns C_1,\dots,C_\delta .
+Reachable columns | Step by step one builds larger sets of columns $C_1,C_2,\dots$ | A column is reachable if one could make it free by exchanging cells. | stair@30:4
+= bygwf01d | Given C_{k-1} , look at the symbols in row x_k and the columns of C_{k
+One step | Look at the free row $x_k$. Read its symbols in the columns of $C_{k-1}$. | Each step uses a new free row. | swap2@1
+= 1osuw86p | All these symbols are used by T .
+The claim | None of these symbols is free. All are already used by $T$. | Otherwise $T$ could be made larger. | swap2@1
++ Read means: look at the symbols in row $x_k$ that stand in the columns of $C_{k-1}$.
+= 1xvdutz1k | Suppose that the cell in row x_k and column c_{k-1}\in C_{k-1} has a f
+Suppose not | Assume that such a symbol is free, in row $x_k$ and column $c_{k-1}$. | It will be shown that $T$ was not the best one. | swap2@2
+= 1ti4a3h31 | If c_{k-1}\notin C_0 , then T has a cell in this column, and by the co
+Follow the chain back | If the column is not free itself, then $T$ has a cell there. By the construction its symbol also stands in row $x_{k-1}$, in a column of the set before. | So one can replace that cell by the other one with the same symbol. | swap2@2
+= 1ng6y501i | Remove the cell from T and add the cell (x_{k-1},c_{k-2}) with the sam
+Exchange | Take the old cell out and put the new one in. Both have the same symbol. | The column $c_{k-1}$ becomes free, and $c_{k-2}$ is needed now. | swap2@2
+= 16nofg418 | Continue in this way until a column c_j\in C_0 is reached.
+Continue | Repeat this until a column is reached that was free from the start. | Each step goes one set back, so it ends. | stair@30:3
+= 1axlu1x1x | If a column occurs twice in the chain, leave out the part between the 
+Avoid repetitions | If the same column comes twice, cut out the loop between the two places. | Then no column is used twice. | alt@b:0
+= frwmrc2y | In the end the number of removed cells is one less than the number of 
+Count | One more cell was put in than taken out. All rows, columns and symbols are still different. | In the picture: one out, two in. | swap2@3
+= rs6h26r | This contradicts the choice of T .
+Contradiction | So there is a larger transversal. But $T$ was the largest. | So the claim is true. | swap2@3
++ In the picture five cells become six by such an exchange.
+= ozdanf2d | Now let C_k consist of C_0 and the columns of those cells of T whose s
+The next set | $C_k$ contains $C_0$ and the columns of those cells of $T$ whose symbols were read in this step. | Each symbol that was read belongs to one cell of $T$. | stair@30:2
+= 66cqaf1j | By the claim there are ¦C_{k-1}¦ such cells, and their columns are not
+Count them | Different columns in one row give different symbols. So there are $\lvert C_{k-1}\rvert$ cells of $T$. Their columns are used by $T$, so they are not in $C_0$. | No column is counted twice. | stair@30:5
+= 8km4qs15 | So ¦C_k¦=¦C_{k-1}¦+\delta , and therefore ¦C_\delta¦=\delta+\delta^2 .
+The growth | Each set has $\delta$ more columns than the one before. After $\delta$ steps there are $\delta+\delta^2$ columns. | For $\delta=5$: 5, 10, 15, 20, 25, 30. | stair@30:5
+> $\lvert C_0\rvert=\delta,\quad\lvert C_k\rvert=\lvert C_{k-1}\rvert+\delta$ | The start and one step.
+> $\lvert C_\delta\rvert=\delta+\delta\cdot\delta$ | There are $\delta$ free rows, so $\delta$ steps are possible.
+= 1cvfvxik | There are only n columns.
+The limit | The square has only $n$ columns. | A set of columns cannot be larger. | stair@25:5
++ So the staircase in the picture must fit into the square.
+= 1adno3b11 | Hence \delta^2+\delta\leq n , and so \delta\lt\sqrt n .
+The result | $\delta^2+\delta\le n$ gives $\delta^2<n$. So $\delta<\sqrt n$. | For $n=25$: $\delta=5$ would need 30 columns. So $\delta\le4$. | stair@25:4
++ In numbers: at most 2 missing cells for $n=6$, and at most 9 for $n=100$.
+= 1qwwh293b | The improvements of Shor and of Keevash, Pokrovskiy, Sudakov and Yepre
+Later improvements | The results of 1982 and 2020 begin with the same exchange. But they follow many chains at once. | See the table in Section 1. | miss@1:9
+= 1be7rsn2w | The sets of reachable columns then grow much faster than by a fixed am
+Faster growth | Then the sets of columns do not grow by a fixed amount but by a factor. | Growth by a factor needs only about $\log n$ steps. | grow@12:5
+= y9i89r47 | Montgomery’s proof needs a further idea, because chains alone cannot s
+Where chains stop | For the clock with even $n$ a full transversal does not exist. Chains alone do not see the reason, which is a sum. | So a method that reaches $n-1$ needs a new idea: the hidden addition. | clock@12
+= ujmt0lo | block 13. The random matching
+Section 13 | More about the random step of Section 4. | It explains Fact 5, but does not prove it. | nib@2:0
++ The numbers here are only approximate. The paper that proves Fact 5 controls the errors.
+= 182mnc9l | Fact 5 rests on the nibble.
+The fact again | It is based on taking small random portions. | This is the nibble. | nib@1:5
++ If one drew all links at once, too many would collide.
+= 107megl1t | Suppose that each row, column and colour that remains has about D allo
+The situation in one round | Every remaining row, column and colour has about $D$ allowed links. | In the picture the purple dots show this number for the rows. | nib@2:4
+= 1yt46zy2d | Choose each link with probability \varepsilon/D and keep those that co
+Draw and check | Choose each link with the chance $\frac\varepsilon D$. Keep it only if it collides with no other chosen link. | So at each dot about $\varepsilon$ links are chosen on average. | nib@3:2
+= ud28nq35 | A given vertex or colour is then used with probability about \varepsil
+The chance to be used | A link competes with about $3D$ others: $D$ at its row, $D$ at its column and $D$ of its colour. None of them may be chosen. | This has the chance $(1-\frac\varepsilon D)^{3D}\approx e^{-3\varepsilon}$. | nib@5:1
+> $D\cdot\frac\varepsilon D\cdot e^{-3\varepsilon}=\varepsilon e^{-3\varepsilon}$ | $D$ links at the dot, each is chosen and survives with these chances.
+= 1gyrf3w1i | After the round a link survives if its other two elements survive.
+Which links survive | A link at a free dot stays allowed if its other dot and its colour are still free. | Both are free with a chance of about $1-\varepsilon$. | nib@2:5
+= 1vbpw9o2u | So the degrees shrink by the factor (1-\varepsilon)^2 , up to smaller 
+How the numbers fall | The number of links per dot is multiplied by $(1-\varepsilon)^2$, the number of dots by $1-\varepsilon$. | That is why the purple dots in the picture fall faster than the bars. | nib@2:8
+= 52leod1g | The ratio between them stays under control as long as D is large.
+It stays under control | $D$ is always about the square of the share of free dots, times $n$. | As long as $D$ is large, chance changes it only a little. | nib@2:10
+= 1rj3miz2b | After about \frac1\varepsilon\log\frac1\gamma rounds only the fraction
+How many rounds | After $k$ rounds the share $(1-\varepsilon)^k\approx e^{-\varepsilon k}$ is left. This equals $\gamma$ for $k=\frac1\varepsilon\log\frac1\gamma$. | For $\varepsilon=0.1$ and $\gamma=0.01$ this is about 46 rounds. | nib@1:30
+= bqrqjk2e | Concentration inequalities show that all degrees stay close to their e
+All dots at once | Strong bounds show that no single dot strays far from the average. | Concentration means: many small random effects cancel. | large@8
++ Such bounds are named after Chernoff, Azuma or McDiarmid.
+= 1cef1ia2k | The method cannot reach the end: when D is only a power of \log n , th
+Where it must stop | If $D$ is small, chance alone can leave a dot without any allowed link. | In the picture this happens when about 4 links per row are left. | nib@2:14
+= 1uuw5jn1x | The last w rows, columns and colours need the reserved structures of S
+Why the machines are needed | The last rows, columns and colours cannot be reached by chance. | This closes the circle: Sections 7 and 8 take care of them. | assembly@3
+= 1lypq3be | block Reference
+The source | The one paper that this page explains. | The page is written in our own words. | miss@3:12
++ Preprint means that it was placed on the internet before a journal had checked it.
