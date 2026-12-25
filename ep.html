@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Test view</title>
+<style>body{margin:0;font:12px system-ui}#row{display:flex;gap:6px}iframe{border:0;outline:1px solid #999;flex:none}pre{margin:2px;white-space:pre-wrap;font-size:11px}</style>
+<pre id="o">Working</pre><div id="row" aria-hidden="true"></div>
+<script>
+(async()=>{const q=new URLSearchParams(location.search),o=document.getElementById('o'),row=document.getElementById('row'),wait=ms=>new Promise(r=>setTimeout(r,ms)),said=[];
+const w=+(q.get('w')||400),h=+(q.get('h')||900);
+async function open(){const f=document.createElement('iframe');f.width=w;f.height=h;f.src='read/'+q.get('r')+'.html';row.append(f);await new Promise(r=>f.onload=r);const d=f.contentDocument,W=f.contentWindow;W.addEventListener('error',e=>said.push('ERR '+e.message));for(let i=0;i<300&&!/\d+ of [1-9]/.test(d.querySelector('#ptext')?.textContent||'');i++)await wait(100);await d.fonts.ready;await wait(300);return{f,d,W}}
+if(q.get('all')){ // open every part, report faults
+ const {d,W}=await open(),els=[...d.querySelectorAll('#paper [data-n]')];let k=0;const bad=new Set();
+ for(const e of els){e.click();const p=d.querySelector('#panelIn');if(!p||!p.textContent.trim())bad.add('empty '+e.dataset.n);if(p?.querySelector('.katex-error'))bad.add('formula '+e.dataset.n);const v=p?.querySelector('.viz');if(v&&!v.children.length)bad.add('no picture '+e.dataset.n);if(v&&v.scrollWidth>v.clientWidth+2)bad.add('wide '+e.dataset.n+' '+v.scrollWidth+'>'+v.clientWidth);if(p&&p.scrollWidth>p.clientWidth+2)bad.add('panel wide '+e.dataset.n);for(const t of p?.querySelectorAll('.viz svg text')||[]){const b=t.getBBox(),s=t.ownerSVGElement.viewBox.baseVal;if(b.x<-1||b.x+b.width>s.width+1)bad.add('cut text '+e.dataset.n+' '+t.textContent.slice(0,30))}if(/NaN|undefined/.test(v?.textContent||''))bad.add('NaN '+e.dataset.n);if(++k%20===0){o.textContent='Working '+k;await wait(0)}}
+ if(d.documentElement.scrollWidth>w+1)bad.add('page scrolls sideways '+d.documentElement.scrollWidth);
+ said.push('opened '+k+' parts at '+w+' px',...[...bad].slice(0,60));
+}else for(const n of (q.get('n')||'').split(',')){const {d,W}=await open();const e=d.querySelector('#paper [data-n="'+n+'"]');if(!e){said.push('no '+n);continue}e.scrollIntoView({block:w<700?'start':'center',behavior:'instant'});W.scrollBy(0,w<700?-90:0);e.click();await wait(+(q.get('t')||900));if(q.get('s')){const p=d.querySelector('#panel')||d.querySelector('#panelIn');for(const x of [p,p?.parentElement,d.querySelector('#panelIn')])if(x)x.scrollTop=+q.get('s')}}
+o.textContent=said.join('\n')+'\nREADY'})();
+</script></html>

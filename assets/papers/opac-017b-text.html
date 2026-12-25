@@ -1,0 +1,2365 @@
+<h1 class="ltx_title ltx_title_document">Higher Lie characters and cyclic descent extension on conjugacy classes</h1>
+<div class="ltx_authors">Ron M. Adin, Pál Hegedüs &amp; Yuval Roichman<br>Algebraic Combinatorics, Volume 6, issue 6 (2023), p. 1557–1591</div>
+<div class="ltx_abstract"><h6 class="ltx_title ltx_title_abstract">Abstract</h6><p>A now-classical cyclic extension of the descent set of a permutation has been
+introduced by Klyachko and Cellini.
+    Following a recent axiomatic approach to this notion, it is natural to ask
+which sets of permutations admit such a (not necessarily classical) extension.</p><p>The main result of this paper is
+    a complete answer in the case of conjugacy classes of permutations.
+    It is shown that the conjugacy class of cycle type <span class="math inline">\(\lambda\)</span> has such an
+extension if and only if
+    <span class="math inline">\(\lambda\)</span> is not of the form <span class="math inline">\((r^s)\)</span> for some square-free <span class="math inline">\(r\)</span>.
+    The proof involves a detailed study of hook constituents in higher Lie
+characters.</p></div>
+<section id="S1"><h2>1. Introduction</h2>
+<section id="S1.SS1"><h3>1.1. Background and main result</h3>
+<p>The study of descent sets for permutations may be traced back to Euler.
+A cyclic extension of this classical concept was introduced in the study of
+Lie algebras&nbsp;[<a href="#bib.20">20</a>] and descent algebras&nbsp;[<a href="#bib.8">8</a>]. Surprising
+connections of the cyclic descent
+notion to a variety of mathematical areas were found later.</p>
+<p>The <em>descent set</em> of a permutation <span class="math inline">\(\pi = [\pi_1, \ldots, \pi_n]\)</span> in the
+symmetric group <span class="math inline">\(S_n\)</span> on <span class="math inline">\(n\)</span> letters is
+<span class="math display">\[\operatorname{Des}(\pi) := \{1 \le i \le n-1 \,:\, \pi_i &gt; \pi_{i+1} \}
+    \quad \subseteq [n-1],\]</span>
+where <span class="math inline">\([m]:=\{1,2,\ldots,m\}\)</span>.
+Cellini&nbsp;[<a href="#bib.8">8</a>] introduced a natural notion of <em>cyclic descent set</em>:
+<span class="math display">\[\operatorname{CDes}(\pi) := \{1 \leq i \leq n \,:\, \pi_i &gt; \pi_{i+1} \}
+    \quad \subseteq [n],\]</span>
+with the convention <span class="math inline">\(\pi_{n+1}:=\pi_1\)</span>.
+The more restricted notion of cyclic descent number had been used previously by
+Klyachko&nbsp;[<a href="#bib.20">20</a>].
+This cyclic descent set was further studied by Dilks, Petersen and
+Stembridge&nbsp;[<a href="#bib.10">10</a>] and others.</p>
+<p>There exists a well-established notion of descent set for standard Young tableaux
+(SYT), but it has no obvious cyclic analogue.
+In a breakthrough work, Rhoades&nbsp;[<a href="#bib.27">27</a>] defined a notion of cyclic descent
+set for standard Young tableaux of rectangular shape.
+The properties common to Cellini’s definition (for permutations) and Rhoades’
+construction (for SYT) appeared in other combinatorial settings as
+well&nbsp;[<a href="#bib.1">1</a>, <a href="#bib.11">11</a>, <a href="#bib.23">23</a>, <a href="#bib.24">24</a>].
+This led to an abstract definition, as follows.</p>
+<div class="ltx_theorem" id="S1.Thm1"><h6 class="ltx_title ltx_title_theorem">Definition 1.1 ([<a href="#bib.3">3</a>]).</h6>
+<p>Let <span class="math inline">\(\mathcal T\)</span> be a finite set, equipped with a set valued map (called <em>descent
+map</em>)
+<span class="math inline">\(\operatorname{Des}: \mathcal T \longrightarrow 2^{[n-1]}\)</span>.
+Let <span class="math inline">\({\rm shift}: 2^{[n]} \longrightarrow 2^{[n]}\)</span> be the mapping on subsets
+of&nbsp;<span class="math inline">\([n]\)</span> induced by the cyclic shift <span class="math inline">\(i \mapsto i + 1 \pmod n\)</span> of elements <span class="math inline">\(i \in
+[n]\)</span>.
+A <em>cyclic extension</em> of <span class="math inline">\(\operatorname{Des}\)</span> is
+a pair <span class="math inline">\((\operatorname{cDes},p)\)</span>, where
+<span class="math inline">\(\operatorname{cDes}: \mathcal T \longrightarrow 2^{[n]}\)</span> is a map
+and <span class="math inline">\(p: \mathcal T \longrightarrow \mathcal T\)</span> is a bijection,
+satisfying the following axioms: for all <span class="math inline">\(T\)</span> in <span class="math inline">\(\mathcal T\)</span>,
+<span class="math display">\[\begin{array}{rl}
+\text{(extension)}   &amp; \operatorname{cDes}(T) \cap [n-1] = \operatorname{Des}(T),\\
+\text{(equivariance)}&amp; \operatorname{cDes}(p(T)) = {\rm shift}(\operatorname{cDes}(T)),\\
+\text{(non-Escher)} &amp; \varnothing \subsetneq \operatorname{cDes}(T) \subsetneq [n].\\
+\end{array}\]</span></p>
+</div>
+<p>The term “non-Escher” refers to M. C. Escher’s drawing “Ascending and
+Descending”, which illustrates the impossibility
+of the cases <span class="math inline">\(\operatorname{cDes}(\pi) = \varnothing\)</span> and <span class="math inline">\(\operatorname{cDes}(\pi) = [n]\)</span> for permutations
+<span class="math inline">\(\pi \in S_n\)</span>.</p>
+<p>A <em>ribbon</em> is a skew shape which contains no <span class="math inline">\(2 \times 2\)</span> square.</p>
+<div class="ltx_theorem ltx_plain" id="S1.Thm2"><h6 class="ltx_title ltx_title_theorem">Theorem 1.2 ([<a href="#bib.3">3</a>, Theorem 1.1]).</h6>
+<p>Let <span class="math inline">\(\lambda/\mu\)</span> be a skew shape with <span class="math inline">\(n\)</span> cells.
+    The descent map <span class="math inline">\(\operatorname{Des}\)</span> on <span class="math inline">\({\rm SYT}(\lambda/\mu)\)</span> has a cyclic extension
+<span class="math inline">\((\operatorname{cDes},p)\)</span> if and only if&nbsp;<span class="math inline">\(\lambda/\mu\)</span> is not a connected ribbon.</p>
+</div>
+<p>The original proof used Postnikov’s toric symmetric functions.
+A constructive proof was recently given by Huang&nbsp;[<a href="#bib.17">17</a>].</p>
+<p>For connections of cyclic descents to
+Kazhdan–Lusztig theory see&nbsp;[<a href="#bib.27">27</a>]; for topological aspects and
+connections to the
+Steinberg torus see&nbsp;[<a href="#bib.10">10</a>]; for twisted Schützenberger promotion
+see&nbsp;[<a href="#bib.17">17</a>, <a href="#bib.27">27</a>]; for cyclic quasisymmetric functions and Schur-positivity see&nbsp;[<a href="#bib.2">2</a>];     for Postnikov’s toric Schur functions
+see&nbsp;[<a href="#bib.3">3</a>].
+The goal of this paper is to determine which conjugacy classes of the symmetric
+group carry a cyclic descent extension.</p>
+<div class="ltx_theorem" id="S1.Thm3"><h6 class="ltx_title ltx_title_theorem">Observation 1.3.</h6>
+<p>Let <span class="math inline">\(\operatorname{Des}\)</span> and <span class="math inline">\(\operatorname{CDes}\)</span> denote the classical descent set and Cellini’s cyclic
+descent set on permutations, respectively.
+    Let <span class="math inline">\(p: S_n \rightarrow S_n\)</span> be the rotation
+    <span class="math display">\[\begin{array}{rcl}
+            [\pi_1,\pi_2,\ldots,\pi_{n-1},\pi_n]&amp;\overset{p}{\longmapsto}&amp;
+            [\pi_n,\pi_1,\pi_2,\ldots,\pi_{n-1}].
+        \end{array}\]</span>
+    Then the pair <span class="math inline">\((\operatorname{CDes},p)\)</span> is a cyclic descent extension of <span class="math inline">\(\operatorname{Des}\)</span> on <span class="math inline">\(S_n\)</span> in
+the sense of Definition&nbsp;<a href="#S1.Thm1">1.1</a>.</p>
+</div>
+<p>Cellini’s definition provides a cyclic extension of <span class="math inline">\(\operatorname{Des}\)</span> on the full symmetric
+group, but not on some of its subsets – for example, on many conjugacy classes;
+see Section&nbsp;<a href="#S7.SS2">7.2</a> below.</p>
+<div class="ltx_theorem" id="S1.Thm4"><h6 class="ltx_title ltx_title_theorem">Example 1.4.</h6>
+<p>Consider the conjugacy class of 4-cycles in <span class="math inline">\(S_4\)</span>,
+    <span class="math display">\[\mathcal C_{(4)}=\{2341, 2413, 3142, 3421, 4123, 4312\}.\]</span>
+    Cellini’s cyclic descent sets are
+    <span class="math display">\[\{3\}, \{2,4\}, \{1,3\}, \{2,3\}, \{1\}, \{1,2\},\]</span>
+    respectively; this family is not closed under cyclic rotation.
+    On the other hand, redefining the cyclic descent sets to be
+    <span class="math display">\[\operatorname{cDes}(2341)=\{3,4\},\ \operatorname{cDes}(2413)=\{2,4\}, \ \operatorname{cDes}(3142)=\{1,3\},\]</span>
+    <span class="math display">\[\operatorname{cDes}(3421)=\{2,3\},\ \operatorname{cDes}(4123)=\{1,4\},\ \operatorname{cDes}(4312)=\{1,2\}\]</span>
+    and defining the map <span class="math inline">\(p\)</span> by
+    <span class="math display">\[2341 \rightarrow 4123 \rightarrow 4312 \rightarrow 3421 \rightarrow 2341\]</span>
+    and
+    <span class="math display">\[3142 \rightarrow 2413 \rightarrow 3142,\]</span>
+    the pair <span class="math inline">\((\operatorname{cDes},p)\)</span> does determine a cyclic extension of <span class="math inline">\(\operatorname{Des}\)</span> for this
+conjugacy class.</p>
+</div>
+<p>The goal of this paper is to show that most conjugacy classes in <span class="math inline">\(S_n\)</span> carry a
+cyclic descent extension.
+In fact, we obtain a full characterization.</p>
+<p>Recall that an integer is <em>square-free</em> if no prime square divides it; in
+particular, <span class="math inline">\(1\)</span> is square-free. Our main result is the following.</p>
+<div class="ltx_theorem ltx_plain" id="S1.Thm5"><h6 class="ltx_title ltx_title_theorem">Theorem 1.5.</h6>
+<p>Let <span class="math inline">\(\lambda\)</span> be a partition of <span class="math inline">\(n\)</span>, and let
+    <span class="math inline">\(\mathcal C_\lambda \subseteq S_n\)</span> be the corresponding conjugacy class.
+    The descent map <span class="math inline">\(\operatorname{Des}\)</span> on <span class="math inline">\(\mathcal C_\lambda\)</span> has a cyclic extension <span class="math inline">\((\operatorname{cDes},p)\)</span> if
+and only if&nbsp;<span class="math inline">\(\lambda\)</span> is not of the form <span class="math inline">\((r^s)\)</span> for some square-free <span class="math inline">\(r\)</span>.</p>
+</div>
+</section>
+<section id="S1.SS2"><h3>1.2. Proof method</h3>
+<p>The proof of Theorem&nbsp;<a href="#S1.Thm5">1.5</a> is non-constructive and
+involves a detailed study of the hook constituents in higher Lie characters.
+Here is an overview of the main ingredients.</p>
+<section id="S1.SS2.SSS1"><h4>1.2.1. Higher Lie characters</h4>
+<div class="ltx_theorem" id="S1.Thm6"><h6 class="ltx_title ltx_title_theorem">Definition 1.6.</h6>
+<p>For a partition <span class="math inline">\(\lambda\)</span> of <span class="math inline">\(n\)</span>, let <span class="math inline">\(\mathcal C_\lambda\)</span> be the conjugacy class
+consisting of all the permutations in <span class="math inline">\(S_n\)</span> of cycle type <span class="math inline">\(\lambda\)</span>,
+and let <span class="math inline">\(\chi^\lambda\)</span> denote the irreducible <span class="math inline">\(S_n\)</span>-character corresponding to
+<span class="math inline">\(\lambda\)</span>.
+Let <span class="math inline">\(Z_\lambda\)</span> be the centralizer of a permutation in <span class="math inline">\(\mathcal C_\lambda\)</span> (defined up
+to conjugacy).
+If <span class="math inline">\(k_i\)</span> denotes the number of parts of <span class="math inline">\(\lambda\)</span> equal to <span class="math inline">\(i\)</span>, then <span class="math inline">\(Z_\lambda\)</span>
+is isomorphic to the direct     product <span class="math inline">\(\times_{i=1}^n {\mathbb Z}_i\wr S_{k_i}\)</span>.
+Here and in the rest of the paper <span class="math inline">\({\mathbb Z}_i\)</span> denotes the cyclic group of order <span class="math inline">\(i\)</span>,
+using additive notation (integers modulo <span class="math inline">\(i\)</span>).</p>
+<p>For each <span class="math inline">\(i\)</span>, let <span class="math inline">\(\omega_i\)</span> be the linear character on <span class="math inline">\({\mathbb Z}_i\wr S_{k_i}\)</span>
+indexed by the
+<span class="math inline">\(i\)</span>-tuple of partitions <span class="math inline">\((\emptyset, (k_i), \emptyset,
+\dots,\emptyset)\)</span>.
+In other words, let <span class="math inline">\(\zeta_i\)</span> be a primitive linear character on the cyclic group
+<span class="math inline">\({\mathbb Z}_i\)</span>, and extend it to the wreath product <span class="math inline">\({\mathbb Z}_i\wr S_{k_i}\)</span> so that it is
+<span class="math inline">\(\zeta_i^{k_i}\)</span>
+on the base subgroup <span class="math inline">\({\mathbb Z}_i^{k_i}\)</span> and trivial on the wreathing subgroup
+<span class="math inline">\(S_{k_i}\)</span>. Denote this extension by&nbsp;<span class="math inline">\(\omega_i\)</span>.
+Now let
+<span class="math display">\[\omega^\lambda := \bigotimes_{i=1}^n \omega_i,\]</span>
+a linear character on <span class="math inline">\(Z_\lambda\)</span>.
+Define the corresponding <em>higher Lie character</em> to be the induced character
+<span class="math display">\[\psi^\lambda := \omega^\lambda\uparrow_{Z_\lambda}^{S_n}.\]</span></p>
+</div>
+<p>The study of higher Lie characters can be traced back
+to Schur&nbsp;[<a href="#bib.30">30</a>].
+An old problem of Thrall&nbsp;[<a href="#bib.39">39</a>]
+is to provide an explicit combinatorial interpretation of the
+multiplicities of the irreducible characters in the higher Lie character,
+see also&nbsp;[<a href="#bib.33">33</a>, Exercise&nbsp;7.89(i)].
+Only partial results are known: the case <span class="math inline">\(\lambda = (n)\)</span> was solved by
+Kraśkiewicz and Weyman&nbsp;[<a href="#bib.21">21</a>];
+Désarménien and Wachs&nbsp;[<a href="#bib.9">9</a>] resolved a coarser version of
+Thrall’s problem
+for the sum of higher Lie characters over all
+derangements, see also&nbsp;[<a href="#bib.26">26</a>].
+The best result so far is
+Schocker’s expansion&nbsp;[<a href="#bib.29">29</a>, Theorem&nbsp;3.1], which however involves signs
+and rational coefficients.
+For recent discussions see, e.g., [<a href="#bib.5">5</a>, <a href="#bib.25">25</a>, <a href="#bib.36">36</a>].</p>
+<p>A remarkable theorem of Gessel and Reutenauer&nbsp;[<a href="#bib.15">15</a>, Theorem 2.1]
+applies higher Lie characters to describe the fiber sizes of the descent set map
+on conjugacy classes.
+Their proof applies an interpretation of higher Lie character <span class="math inline">\(\psi^\lambda\)</span> in
+terms of quasisymmetric functions
+(Theorem&nbsp;<a href="#S2.Thm5">2.5</a> below).
+It follows that
+higher Lie characters can be used to prove the existence of cyclic descent
+extensions
+as explained below.</p>
+</section>
+<section id="S1.SS2.SSS2"><h4>1.2.2. Hook multiplicities and cyclic descent extensions</h4>
+<p>Recall the standard notation&nbsp;<span class="math inline">\(s_\lambda\)</span> for the Schur function indexed by a
+partition <span class="math inline">\(\lambda\)</span>,
+as well as <span class="math inline">\(\mathcal F_{n,D}\)</span> for the fundamental quasisymmetric function indexed by a
+subset <span class="math inline">\(D\subseteq [n-1]\)</span>;
+see Definition&nbsp;<a href="#S2.Thm1">2.1</a>.
+A subset <span class="math inline">\(\mathcal A\subseteq S_n\)</span> is <em>Schur-positive</em>
+if the
+associated quasisymmetric function
+<span class="math display">\[\mathcal Q(\mathcal A):=\sum\limits_{a\in \mathcal A}\mathcal F_{n,\operatorname{Des}(a)}\]</span>
+is symmetric and Schur-positive.</p>
+<p>For an integer <span class="math inline">\(0 \le k&lt;n\)</span> and a Schur-positive subset <span class="math inline">\(\mathcal A \subseteq S_n\)</span> denote
+<span class="math display">\[m_{k,\mathcal A} := \langle \mathcal Q(\mathcal A), s_{(n-k,1^k)} \rangle,\]</span>
+where <span class="math inline">\(s_{(n-k,1^k)}\)</span> is the Schur function indexed by the hook partition <span class="math inline">\((n-k,1^k)\)</span>.</p>
+<p>First we prove the following key lemma, which provides an algebraic criterion for
+the existence of a cyclic descent extension.</p>
+<div class="ltx_theorem ltx_plain" id="S1.Thm7"><h6 class="ltx_title ltx_title_theorem">Lemma 1.7.</h6>
+<p>A Schur-positive set <span class="math inline">\(\mathcal A\subseteq S_n\)</span> has a cyclic descent extension if and only
+if
+the following two conditions hold:
+<span class="math display">\[\begin{array}{rl}
+        \text{\rm (divisibility)}   &amp;
+        \text{the polynomial }
+        \sum_{k=0}^{n-1} m_{k,\mathcal A} x^k
+        \text{ is divisible by } 1+x; \\
+        \text{\rm (non-negativity)} &amp;
+        \text{the quotient has nonnegative coefficients.}
+\end{array}\]</span></p>
+</div>
+<p>See Lemma&nbsp;<a href="#S3.Thm2">3.2</a>   below.</p>
+</section>
+<section id="S1.SS2.SSS3"><h4>1.2.3. Divisibility</h4>
+<p>By the
+Gessel–Reutenauer theorem,
+for every conjugacy class <span class="math inline">\(\mathcal C_\lambda\)</span>
+the quasisymmetric function
+<span class="math inline">\(\mathcal Q(\mathcal C_\lambda)\)</span> is the Frobenius image of the higher Lie
+character&nbsp;<span class="math inline">\(\psi^\lambda\)</span>, thus <span class="math inline">\(\mathcal C_\lambda\)</span> is Schur-positive;
+see Theorem&nbsp;<a href="#S2.Thm5">2.5</a> below.</p>
+<p>For a partition <span class="math inline">\(\lambda \vdash n\)</span> denote</p>
+<table class="ltx_eqn_table numbered" id="E1"><tbody><tr><td class="ltx_align_center"><span class="math display">\[m_{k,\lambda} := m_{k,\mathcal C_\lambda}
+= \langle \mathcal Q(\mathcal C_\lambda), s_{(n-k,1^k)} \rangle
+= \langle \psi^\lambda, \chi^{(n-k,1^k)} \rangle.\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(1)</span></td></tr></tbody></table>
+<div class="ltx_theorem ltx_plain" id="S1.Thm8"><h6 class="ltx_title ltx_title_theorem">Proposition 1.8.</h6>
+<p>The hook-multiplicity generating function of the higher Lie character
+<span class="math inline">\(\psi^\lambda\)</span>
+     <span class="math display">\[M_\lambda(x):=\sum\limits_{k=0}^{n-1}m_{k,\lambda}x^k\]</span>
+     is divisible by <span class="math inline">\(1+x\)</span>
+     if and only if <span class="math inline">\(\lambda\)</span> is not of the form <span class="math inline">\((r^s)\)</span> for a square-free integer
+<span class="math inline">\(r\)</span>.</p>
+</div>
+<p>This divisibility condition is proved using an explicit evaluation of the higher
+Lie character on <span class="math inline">\(n\)</span>-cycles; see Section&nbsp;<a href="#S3.SS3">3.3</a> below.</p>
+</section>
+<section id="S1.SS2.SSS4"><h4>1.2.4. Non-negativity</h4>
+<p>In order to prove Theorem&nbsp;<a href="#S1.Thm5">1.5</a>, it remains to show that the
+coefficients of the quotient <span class="math inline">\(M_\lambda(x)/(1+x)\)</span> are nonnegative, whenever
+<span class="math inline">\(\lambda\)</span> is not of the form <span class="math inline">\((r^s)\)</span> for a square-free <span class="math inline">\(r\)</span>.
+It turns out that partitions <span class="math inline">\(\lambda\)</span> which have at least two different parts,
+namely not of the form <span class="math inline">\((r^s)\)</span> for any <span class="math inline">\(r\)</span>, are the easiest to handle.
+In that case, a factorization of the associated higher Lie character
+<span class="math inline">\(\psi^\lambda\)</span> is applied to prove the following.</p>
+<div class="ltx_theorem ltx_plain" id="S1.Thm9"><h6 class="ltx_title ltx_title_theorem">Lemma 1.9.</h6>
+<p>Let <span class="math inline">\(\lambda = \mu \sqcup \nu\)</span> be a disjoint union of nonempty partitions
+with no common part.
+    Then</p>
+<table class="ltx_eqn_table numbered" id="E2"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\frac{M_\lambda(x)}{1+x} = M_\mu(x) M_\nu(x),\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(2)</span></td></tr></tbody></table>
+<p>and its coefficients are thus non-negative.</p>
+</div>
+<p>The core of the proof of Theorem&nbsp;<a href="#S1.Thm5">1.5</a> is
+the case of <span class="math inline">\(\lambda = (r^s)\)</span>.
+For a fixed positive integer <span class="math inline">\(r\)</span>, consider the formal power series
+<span class="math display">\[M_r(x,y) := \sum_{\substack{i \ge 0 \\ s \ge 1}} m_{i,(r^s)} x^i y^s,\]</span>
+where <span class="math inline">\(m_{i,(r^s)}\)</span> is the multiplicity of the hook character <span class="math inline">\(\chi^{(rs-i,1^i)}\)</span>
+in the higher Lie character <span class="math inline">\(\psi^{(r^s)}\)</span>.
+The following theorem completes the proof of Theorem&nbsp;<a href="#S1.Thm5">1.5</a>.</p>
+<div class="ltx_theorem ltx_plain" id="S1.Thm10"><h6 class="ltx_title ltx_title_theorem">Theorem 1.10.</h6>
+<p>If <span class="math inline">\(r\)</span> is not square-free then the formal power series
+    <span class="math display">\[\frac{M_r(x,y)}{1+x}\]</span>
+        has non-negative integer coefficients.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof of Theorem&nbsp;<a href="#S1.Thm5">1.5</a>.</h6>
+<p>Combine Lemma&nbsp;<a href="#S1.Thm7">1.7</a>, Proposition&nbsp;<a href="#S1.Thm8">1.8</a>,
+Lemma&nbsp;<a href="#S1.Thm9">1.9</a> and Theorem&nbsp;<a href="#S1.Thm10">1.10</a>.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+</section>
+</section>
+<section id="S1.SS3"><h3>1.3. Outline</h3>
+<p>The rest of the paper is organized as follows.</p>
+<p>Necessary background, including a cyclic analogue of the Gessel–Reutenauer
+Theorem, is given in Section&nbsp;<a href="#S2">2</a>.</p>
+<p>The role of hooks in the study of cyclic descent extensions is explained in
+Section&nbsp;<a href="#S3">3</a>.
+In particular, a necessary and sufficient criterion
+for Schur-positive sets to carry a cyclic descent extension (Lemma&nbsp;<a href="#S1.Thm7">1.7</a>)
+is proved in Subsection&nbsp;<a href="#S3.SS2">3.2</a>.
+Using this criterion, the proof of Theorem&nbsp;<a href="#S1.Thm5">1.5</a> is reduced
+to Proposition&nbsp;<a href="#S1.Thm8">1.8</a> (divisibility) and
+Theorem&nbsp;<a href="#S1.Thm10">1.10</a> (non-negativity).
+Proposition&nbsp;<a href="#S1.Thm8">1.8</a> is proved in
+Subsection&nbsp;<a href="#S3.SS3">3.3</a>.</p>
+<p>The proof of Theorem&nbsp;<a href="#S1.Thm10">1.10</a>, stating the non-negativity
+of the coefficients of&nbsp;<span class="math inline">\(M_\lambda(x)/(1+x)\)</span> whenever this quotient is a
+polynomial, spans
+Sections&nbsp;<a href="#S4">4</a>, <a href="#S5">5</a> and&nbsp;<a href="#S6">6</a>:
+the case of more than one cycle length is considered in
+Section&nbsp;<a href="#S4">4</a>;
+the case of a single cycle
+is considered in Section&nbsp;<a href="#S5">5</a>;
+and the case of cycle type <span class="math inline">\((r^s)\)</span> with <span class="math inline">\(s&gt;1\)</span> is considered in
+Section&nbsp;<a href="#S6">6</a>.
+In the case of more than one cycle length,
+non-negativity is proved using a factorization of the associated higher Lie
+character (Lemma&nbsp;<a href="#S1.Thm9">1.9</a>).
+In the case of a single cycle,
+combining a combinatorial formula for inner products with a variant of the Witt
+transform
+proves unimodality of the sequence of hook-multiplicities
+(Proposition&nbsp;<a href="#S5.Thm2">5.2</a>). This, in turn, implies the desired non-negativity of the quotient.</p>
+<p>In Section&nbsp;<a href="#S6">6</a> we lift the single-cycle result to the case of cycle
+type <span class="math inline">\((r^s)\)</span> with <span class="math inline">\(s&gt;1\)</span>.
+In Subsection&nbsp;<a href="#S6.SS1">6.1</a> we provide an explicit expression for the coefficients
+of <span class="math inline">\((1+x)M_r(x,y)\)</span>, see Theorem&nbsp;<a href="#S6.Thm3">6.3</a>.
+This expression is used to obtain a product formula
+for the bivariate polynomial <span class="math inline">\(1+(1+x)M_r(x,y)\)</span>
+in Subsection&nbsp;<a href="#S6.SS2">6.2</a>,
+and to deduce Theorem&nbsp;<a href="#S1.Thm10">1.10</a> in Subsection&nbsp;<a href="#S6.SS3">6.3</a>.</p>
+<p>Additional results are presented in Section&nbsp;<a href="#S7">7</a>.
+In Subsection&nbsp;<a href="#S7.SS1">7.1</a> it is shown that
+Lemma&nbsp;<a href="#S3.Thm5">3.5</a> and Theorem&nbsp;<a href="#S6.Thm3">6.3</a>
+imply well-known combinatorial identities.
+In Subsection&nbsp;<a href="#S7.SS2">7.2</a> it is shown that the natural approach does not
+provide a cyclic descent extension for conjugacy classes in <span class="math inline">\(S_n\)</span>.
+Palindromicity of the hook-multiplicity generating function <span class="math inline">\(M_{(r^s)}(x)\)</span> is
+studied in Subsection&nbsp;<a href="#S7.SS3">7.3</a>.</p>
+<p>Section&nbsp;<a href="#S8">8</a> concludes the paper with final remarks and open problems.</p>
+</section>
+</section>
+<section id="S2"><h2>2. Preliminaries</h2>
+<p>The role of quasisymmetric functions in the study of the distribution of descent
+sets is discussed in Subsection&nbsp;<a href="#S2.SS1">2.1</a>.
+The results presented here are used in Section&nbsp;<a href="#S3">3</a>
+to establish
+the reduction of existence of cyclic descent extension on conjugacy classes to
+the study of hook-multiplicities in higher Lie characters.
+In Subsection&nbsp;<a href="#S2.SS2">2.2</a> we
+present cyclic analogues of a few classical results. These analogues are used for
+certain enumerative applications; the reader may skip this subsection.</p>
+<section id="S2.SS1"><h3>2.1. Quasisymmetric functions and descents</h3>
+<p>A symmetric function is called <em>Schur-positive</em> if all the
+coefficients in its expansion in the basis of Schur functions are non-negative.
+Recall the notation
+<span class="math inline">\(s_{\lambda/\mu}\)</span> for the Schur function indexed by a skew shape <span class="math inline">\(\lambda/\mu\)</span>.</p>
+<div class="ltx_theorem" id="S2.Thm1"><h6 class="ltx_title ltx_title_theorem">Definition 2.1.</h6>
+<p>For each subset <span class="math inline">\(D \subseteq [n-1]\)</span> define the <em>fundamental quasisymmetric function</em>
+        <span class="math display">\[\mathcal F_{n,D}({\bf x}) := \sum_{\substack{i_1\le i_2 \le \ldots \le i_n \\
+{i_j &lt; i_{j+1} \text{ if } j \in D}}}
+           x_{i_1} x_{i_2} \cdots x_{i_n}.\]</span></p>
+</div>
+<p>Denote the set of standard Young tableaux of skew shape <span class="math inline">\(\lambda/\mu\)</span> by
+<span class="math inline">\({\rm SYT}(\lambda/\mu)\)</span>.
+There is an established notion of descent set for <span class="math inline">\({\rm SYT}(\lambda/\mu)\)</span></p>
+<table class="ltx_eqn_table numbered" id="E3"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\operatorname{Des}(T) :=
+    \{1 \le i \le n-1 \,:\, i+1 \text{ appears in a lower row of }T\text{ than
+}i\}.\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(3)</span></td></tr></tbody></table>
+<div class="ltx_theorem ltx_plain" id="S2.Thm2"><h6 class="ltx_title ltx_title_theorem">Theorem 2.2 ( (Gessel, see&nbsp;[<a href="#bib.33">33</a>, Theorem 7.19.7])).</h6>
+<p>For every skew shape <span class="math inline">\(\lambda/\mu\)</span>,
+    <span class="math display">\[\sum\limits_{T\in {\rm SYT}(\lambda/\mu)}\mathcal F_{n,\operatorname{Des}(T)}=s_{\lambda/\mu}.\]</span></p>
+</div>
+<p>Given any subset <span class="math inline">\(\mathcal A\subseteq S_n\)</span>, define the quasisymmetric function
+<span class="math display">\[\mathcal Q(\mathcal A) := \sum_{a \in \mathcal A} \mathcal F_{n,\operatorname{Des}(a)}.\]</span></p>
+<p>Finding subsets of permutations <span class="math inline">\(\mathcal A\subseteq S_n\)</span>, for which <span class="math inline">\(\mathcal Q(\mathcal A)\)</span> is
+symmetric (Schur-positive), is a long-standing problem, see&nbsp;[<a href="#bib.15">15</a>].</p>
+<p>We write <span class="math inline">\(\lambda\vdash n\)</span> to denote that <span class="math inline">\(\lambda\)</span> is a partition of a positive
+integer <span class="math inline">\(n\)</span>.
+For <span class="math inline">\(D\subseteq [n-1]\)</span> let <span class="math inline">\({\bf x}^D:=\prod\limits_{i\in D}x_i\)</span>.</p>
+<div class="ltx_theorem ltx_plain" id="S2.Thm3"><h6 class="ltx_title ltx_title_theorem">Lemma 2.3.</h6>
+<p>For every subset <span class="math inline">\(\mathcal A\subseteq S_n\)</span> and a family <span class="math inline">\(\{c_\lambda\}_{\lambda
+\vdash n}\)</span>
+    of coefficients, the equality</p>
+<table class="ltx_eqn_table numbered" id="E4"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\mathcal Q(\mathcal A) =\sum_{\lambda\vdash n} c_{\lambda} s_{\lambda}\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(4)</span></td></tr></tbody></table>
+<p>is equivalent to the equality</p>
+<table class="ltx_eqn_table numbered" id="E5"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\sum\limits_{a\in \mathcal A} {\bf x}^{\operatorname{Des}(a)} = \sum_{\lambda\vdash n}
+c_{\lambda}
+        \sum_{T\in {\rm SYT}(\lambda)}{\bf x}^{\operatorname{Des}(T)}.\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(5)</span></td></tr></tbody></table>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>By Theorem&nbsp;<a href="#S2.Thm2">2.2</a>,
+    Equation&nbsp;(<a href="#E4">4</a>) is equivalent to
+    <span class="math display">\[\sum\limits_{a\in \mathcal A} \mathcal F_{n,\operatorname{Des}(a)}= \sum\limits_{\lambda\vdash n}
+c_{\lambda} \sum\limits_{T\in {\rm SYT}(\lambda)}\mathcal F_{n,\operatorname{Des}(T)}.\]</span>
+    Next recall from&nbsp;[<a href="#bib.33">33</a>, Ch.&nbsp;7] that the fundamental quasisymmetric
+functions in <span class="math inline">\(x_1,\dots,x_n\)</span>
+    form a basis of the vector space <span class="math inline">\({\rm{QSym}}_n\)</span> of quasisymmetric functions
+in <span class="math inline">\(n\)</span> variables.
+    Finally, apply the vector space isomorphism from <span class="math inline">\({\rm{QSym}}_n\)</span>
+    to the space of
+    square-free polynomials in <span class="math inline">\(x_1,\ldots,x_n\)</span>, which maps
+    <span class="math inline">\(\mathcal F_{n,D}\)</span> to <span class="math inline">\({\bf x}^D\)</span>.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_theorem ltx_plain" id="S2.Thm4"><h6 class="ltx_title ltx_title_theorem">Corollary 2.4.</h6>
+<p>For every finite family <span class="math inline">\(S\)</span> of skew shapes of size <span class="math inline">\(n\)</span> and every subset
+<span class="math inline">\(\mathcal A\subseteq S_n\)</span>
+    <span class="math inline">\(\mathcal Q(\mathcal A)= \sum\limits_{\lambda/\mu\in S} c_{\lambda/\mu} s_{\lambda/\mu}\)</span>
+    if and only if
+    <span class="math display">\[\sum\limits_{a\in \mathcal A} {\bf x}^{\operatorname{Des}(a)}=\sum\limits_{\lambda/\mu\in S}
+c_{\lambda/\mu}
+        \sum\limits_{T\in {\rm SYT}(\lambda/\mu)}{\bf x}^{\operatorname{Des}(T)}.\]</span></p>
+</div>
+<p>Corollary&nbsp;<a href="#S2.Thm4">2.4</a> will be combined with Theorem&nbsp;<a href="#S1.Thm2">1.2</a> to provide
+criteria for the existence of cyclic descent extensions for Schur-positive sets;
+see the proof of Lemma&nbsp;<a href="#S3.Thm2">3.2</a> and Remark&nbsp;<a href="#S4.Thm2">4.2</a> below.</p>
+<p>Let <span class="math inline">\(\lambda \vdash n\)</span> be a partition of <span class="math inline">\(n\)</span> and let <span class="math inline">\(\psi^\lambda\)</span> be <em>the
+higher Lie character</em> indexed by <span class="math inline">\(\lambda\)</span> (see Definition&nbsp;<a href="#S1.Thm6">1.6</a>).
+The following result was proved by Gessel and Reutenauer.</p>
+<div class="ltx_theorem ltx_plain" id="S2.Thm5"><h6 class="ltx_title ltx_title_theorem">Theorem 2.5 ([<a href="#bib.15">15</a>, Proof of Theorem 2.1]).</h6>
+<p>For every partition <span class="math inline">\(\lambda\)</span> of <span class="math inline">\(n\ge 1\)</span>,
+        <span class="math display">\[\mathcal Q(\mathcal C_\lambda) = {\operatorname{ch}}(\psi^\lambda),\]</span>
+        where <span class="math inline">\({\operatorname{ch}}\)</span> is the Frobenius characteristic map.
+    Equivalently,
+        <span class="math display">\[\mathcal Q(\mathcal C_\lambda)=
+                \sum\limits_{\mu \vdash n}
+                \langle \psi^\lambda, \chi^\mu \rangle s_\mu.\]</span>
+        In particular, <span class="math inline">\(\mathcal Q(\mathcal C_\lambda)\)</span> is Schur-positive.</p>
+</div>
+</section>
+<section id="S2.SS2"><h3>2.2. Cyclic analogues</h3>
+<p>Recall the complete homogeneous symmetric functions
+<span class="math display">\[h_n :=
+    \sum_{i_1\le \cdots\le i_n} x_{i_1} \cdots x_{i_n}
+    \qquad (n \ge 1).\]</span>
+For a composition <span class="math inline">\(\alpha =(\alpha_1,\ldots,\alpha_t)\)</span>, define
+<span class="math display">\[h_\alpha :=
+    h_{\alpha_1}h_{\alpha_2} \cdots h_{\alpha_t}.\]</span>
+For any subset <span class="math inline">\(J=\{j_1 &lt; \ldots &lt; j_t\} \subseteq [n-1]\)</span>, define
+<span class="math display">\[\alpha{(J,n)} :=
+    (j_1,j_2-j_1,j_3-j_2,\ldots,j_t-j_{t-1},n-j_t).\]</span>
+This is a composition of <span class="math inline">\(n\)</span>, with a corresponding <em>connected ribbon</em> having
+the entries of <span class="math inline">\(\alpha(J,n)\)</span> as row lengths, from bottom to top.
+The associated <em>ribbon Schur function</em> is
+<span class="math display">\[s_{\alpha(J,n)} :=
+    \sum_{I \subseteq J} (-1)^{\#(J \setminus I)} h_{\alpha{(I,n)}}.\]</span></p>
+<div class="ltx_theorem ltx_plain" id="S2.Thm6"><h6 class="ltx_title ltx_title_theorem">Theorem 2.6 (Gessel, an immediate consequence of&nbsp;[<a href="#bib.14">14</a>, Theorem 3]).</h6>
+<p>Let <span class="math inline">\(\mathcal A\)</span> be a finite set, equipped with a descent map
+    <span class="math inline">\(\operatorname{Des}: \mathcal A \longrightarrow 2^{[n-1]}\)</span>.
+    If
+    <span class="math display">\[\mathcal Q(\mathcal A) :=
+        \sum_{a\in \mathcal A} \mathcal F_{n,\operatorname{Des}(a)}\]</span>
+    is symmetric then
+    <span class="math display">\[|\{a \in \mathcal A \,:\, \operatorname{Des}(a)=J\}| = \langle \mathcal Q(A), s_{\alpha(J,n)} \rangle
+        \qquad (\forall J\subseteq [n-1]).\]</span></p>
+</div>
+<p>For a subset <span class="math inline">\(\varnothing \ne J = \{ j_1 &lt; j_2 &lt; \ldots &lt; j_t \}
+\subseteq [n]\)</span>
+define the corresponding <em>cyclic composition</em> of <span class="math inline">\(n\)</span> as
+<span class="math display">\[\alpha^{\operatorname{cyc}{(J,n)}} :=
+    (j_2-j_1, \ldots, j_t - j_{t-1}, j_1 + n - j_t),\]</span>
+with <span class="math inline">\(\alpha^{\operatorname{cyc}{(J,n)}} := (n)\)</span> when <span class="math inline">\(J = \{j_1\}\)</span>;
+note that <span class="math inline">\(\alpha^{\operatorname{cyc}{(\varnothing,n)}}\)</span> is not defined.
+The corresponding <em>affine (cyclic) ribbon Schur function</em> was defined
+in&nbsp;[<a href="#bib.3">3</a>] as
+<span class="math display">\[\tilde s_{\alpha^{\operatorname{cyc}{(J,n)}}} :=
+    \sum_{\varnothing \neq I \subseteq J}
+    (-1)^{\#(J \setminus I)} h_{\alpha^{\operatorname{cyc}{(I,n)}}}.\]</span></p>
+<div class="ltx_theorem ltx_plain" id="S2.Thm7"><h6 class="ltx_title ltx_title_theorem">Theorem 2.7 ([<a href="#bib.2">2</a>, Cor. 4.13]).</h6>
+<p>Let <span class="math inline">\(\mathcal A\)</span> be a finite set, equipped with a descent map
+    <span class="math inline">\(\operatorname{Des}: \mathcal A \longrightarrow 2^{[n-1]}\)</span>
+    which has a cyclic extension. If
+    <span class="math display">\[\mathcal Q(\mathcal A):=\sum\limits_{a\in \mathcal A} \mathcal F_{n,\operatorname{Des}(T)}\]</span>
+    is symmetric then the fiber sizes of (any) cyclic descent map satisfy
+    <span class="math display">\[|\{a \in \mathcal A \,:\, \operatorname{cDes}(a) =J\}|
+        = \langle \mathcal Q(\mathcal A), \tilde s_{\alpha^{\operatorname{cyc}{(J,n)}}} \rangle
+        \qquad \left( \forall \varnothing \subsetneq J \subsetneq [n] \right).\]</span></p>
+</div>
+<div class="ltx_theorem ltx_plain" id="S2.Thm8"><h6 class="ltx_title ltx_title_theorem">Proposition 2.8 ([<a href="#bib.3">3</a>, Lemma 2.2]).</h6>
+<p>If <span class="math inline">\(A\subseteq S_n\)</span> carries a cyclic
+descent extension, then
+the cyclic descent set generating function is uniquely determined.</p>
+</div>
+<div class="ltx_theorem ltx_plain" id="S2.Thm9"><h6 class="ltx_title ltx_title_theorem">Corollary 2.9.</h6>
+<p>Let <span class="math inline">\(\mathcal A\subseteq S_n\)</span> be a symmetric set which carries a cyclic descent
+extension
+    and <span class="math inline">\(S\)</span> be a finite set of skew shapes of size <span class="math inline">\(n\)</span> which are not connected
+ribbons. Then
+    for every cyclic descent extension
+    the following equations are equivalent:</p>
+<table class="ltx_eqn_table numbered" id="E6"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\mathcal Q(\mathcal A) = \sum\limits_{\lambda/\mu\in S} c_{\lambda/\mu} s_{\lambda/\mu},\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(6)</span></td></tr></tbody></table>
+<p>and</p>
+<table class="ltx_eqn_table numbered" id="E7"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\sum\limits_{a\in \mathcal A} {\bf x}^{\operatorname{cDes}(a)} = \sum\limits_{\lambda/\mu\in S}
+c_{\lambda/\mu}
+        \sum\limits_{T\in {\rm SYT}(\lambda/\mu)} {\bf x}^{\operatorname{cDes}(T)}.\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(7)</span></td></tr></tbody></table>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>By Theorem&nbsp;<a href="#S2.Thm7">2.7</a> and Theorem&nbsp;<a href="#S2.Thm2">2.2</a>,
+    if Equation&nbsp;(<a href="#E6">6</a>) holds then,
+    for every <span class="math inline">\(\varnothing \subsetneq J \subsetneq [n]\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        |\{a \in \mathcal A \,:\, \operatorname{cDes}(a) = J\}|
+        &amp;= \langle \mathcal Q(\mathcal A), \tilde s_{\alpha^{\operatorname{cyc}{(J,n)}}} \rangle
+        = \langle \sum\limits_{\lambda/\mu\vdash n} c_{\lambda/\mu}
+s_{\lambda/\mu}, \tilde s_{\alpha^{\operatorname{cyc}{(J,n)}}} \rangle \\
+        &amp;= \sum\limits_{\lambda/\mu\vdash n} c_{\lambda/\mu} \langle
+\mathcal Q({\rm SYT}(\lambda/\mu)), \tilde s_{\alpha^{\operatorname{cyc}{(J,n)}}} \rangle \\
+        &amp;= \sum\limits_{\lambda/\mu\vdash n} c_{\lambda/\mu} |\{T \in
+{\rm SYT}(\lambda/\mu) \,:\, \operatorname{cDes}(T) =J\}|.
+    \end{aligned}\]</span></p>
+<p>Thus Equation&nbsp;(<a href="#E7">7</a>) holds.</p>
+<p>For the opposite direction, let <span class="math inline">\(x_n=1\)</span> in Equation&nbsp;(<a href="#E7">7</a>) and
+apply Corollary&nbsp;<a href="#S2.Thm4">2.4</a> to deduce Equation&nbsp;(<a href="#E6">6</a>).</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<p>Theorem&nbsp;<a href="#S2.Thm5">2.5</a> and Theorem&nbsp;<a href="#S2.Thm6">2.6</a> imply the following.</p>
+<div class="ltx_theorem ltx_plain" id="S2.Thm10"><h6 class="ltx_title ltx_title_theorem">Theorem 2.10 ([<a href="#bib.15">15</a>, Theorem 2.1]).</h6>
+<p>For every
+    conjugacy class <span class="math inline">\(\mathcal C_\lambda\)</span> of cycle type <span class="math inline">\(\lambda \vdash n\)</span> the
+    descent set map <span class="math inline">\(\operatorname{Des}\)</span>
+    has fiber sizes given by
+    <span class="math display">\[|\{\pi \in \mathcal C_\lambda :\        \operatorname{Des}(\pi)=J\}| = \langle \mathcal Q(\mathcal C_\lambda), s_{\alpha(J,n)}\rangle
+        \qquad (\forall J\subseteq [n-1]).\]</span></p>
+</div>
+<p>The following cyclic analogue of Theorem&nbsp;<a href="#S2.Thm10">2.10</a> results from
+Theorem&nbsp;<a href="#S2.Thm5">2.5</a> and Theorem&nbsp;<a href="#S2.Thm7">2.7</a>.</p>
+<div class="ltx_theorem ltx_plain" id="S2.Thm11"><h6 class="ltx_title ltx_title_theorem">Theorem 2.11.</h6>
+<p>For every conjugacy class <span class="math inline">\(\mathcal C_\lambda\)</span>, which carries a cyclic descent
+set extension,
+        all cyclic extensions of the descent set map <span class="math inline">\(\operatorname{Des}\)</span>
+        have fiber sizes given by
+        <span class="math display">\[|\{\pi\in \mathcal C_\lambda :\ \operatorname{cDes}(\pi)=J\}|=\langle \mathcal Q(\mathcal C_\lambda),
+\tilde s_{\alpha^{\operatorname{cyc}{(J,n)}}} \rangle \qquad (\forall \varnothing \subsetneq J\subsetneq
+[n]).\]</span></p>
+</div>
+</section>
+</section>
+<section id="S3"><h2>3. The role of hooks</h2>
+<section id="S3.SS1"><h3>3.1. Hooks and near-hooks</h3>
+<p>It turns out that hooks and near-hooks play a crucial role in the study of cyclic
+descent extensions.</p>
+<p>A <em>hook</em> is a partition with at most one part larger than <span class="math inline">\(1\)</span>. Explicitly, it
+has the form <span class="math inline">\((n-k,1^k)\)</span> for some <span class="math inline">\(0 \le k \le n-1\)</span>.
+A <em>near-hook</em> of size <span class="math inline">\(n\)</span> is a hook of size <span class="math inline">\(n+1\)</span> with its (northwestern)
+corner cell removed; see&nbsp;[<a href="#bib.1">1</a>] for a somewhat more inclusive definition of
+this notion.
+Equivalently, recall the <em>direct sum</em> operation on shapes (partitions),
+denoted <span class="math inline">\(\lambda \oplus \mu\)</span>,
+yielding a skew shape having the diagram of <span class="math inline">\(\lambda\)</span> strictly southwest of the
+diagram of <span class="math inline">\(\mu\)</span>, with no rows or columns in common.
+A near-hook of size <span class="math inline">\(n\)</span> is the direct sum of a one-column partition <span class="math inline">\((1^k)\)</span> and a
+one-row partition <span class="math inline">\((n-k)\)</span>, for some <span class="math inline">\(0 \le k \le n\)</span>.
+For example,
+<span class="figure-line"><img src="../assets/papers/opac-017b-fig1.svg" alt="A column of two boxes, plus a row of five boxes, equals a skew shape with the column strictly below and to the left of the row." width="393" height="55" loading="lazy"></span></p>
+<p>Given an <span class="math inline">\(S_n\)</span>-character <span class="math inline">\(\phi\)</span>, let</p>
+<table class="ltx_eqn_table numbered" id="E8"><tbody><tr><td class="ltx_align_center"><span class="math display">\[m_{k,\phi}
+    := \langle \phi,\chi^{(n-k,1^k)} \rangle
+    \quad (0 \le k \le n-1)
+    , \quad
+    e_{k,\phi}
+    :=\langle \phi,\chi^{(1^k)\oplus(n-k)} \rangle
+    \quad (0 \le k \le n).\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(8)</span></td></tr></tbody></table>
+<p>When <span class="math inline">\(\phi\)</span> is understood from the context, we use the abbreviated notations
+<span class="math inline">\(m_k:=m_{k,\phi}\)</span> and <span class="math inline">\(e_k:=e_{k,\phi}\)</span>.</p>
+<p>By Pieri’s rule&nbsp;[<a href="#bib.33">33</a>, Theorem 7.5.17]
+combined with the (inverse) Frobenius characteristic map,</p>
+<p><span class="math display">\[\begin{aligned}
+    \chi^{(1^k)\oplus (n-k)}
+    = \chi^{(1^k)} \chi^{(n-k)}
+    &amp;= {\operatorname{ch}}^{-1}(s_{(1^k)}s_{(n-k)})
+    = {\operatorname{ch}}^{-1}(s_{(n-k+1,1^{k-1})} + s_{(n-k,1^k)})\\
+    &amp;= \chi^{(n-k+1,1^{k-1})} + \chi^{(n-k,1^k)}
+    \qquad (0&lt;k&lt;n).
+\end{aligned}\]</span></p>
+<p>Equivalently,
+<span class="math display">\[\chi^{(n-k,1^k)}=
+    \sum_{i=0}^{k} (-1)^{k-i}\chi^{(1^i)\oplus (n-i)} \qquad (0\le k \le n-1).\]</span>
+Thus the sequences <span class="math inline">\(\{m_k\}_{k=0}^{n-1}\)</span> and <span class="math inline">\(\{e_k\}_{k=0}^{n}\)</span>
+determine each other via the relations</p>
+<table class="ltx_eqn_table numbered" id="E9"><tbody><tr><td class="ltx_align_center"><span class="math display">\[e_k = m_k + m_{k-1}
+    \quad \text{and} \quad
+    m_k = \sum_{i=0}^k (-1)^{k-i} e_i
+    \qquad (0 \le k \le n),\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(9)</span></td></tr></tbody></table>
+<p>where <span class="math inline">\(m_k := 0\)</span> for <span class="math inline">\(k = -1\)</span> and <span class="math inline">\(k = n\)</span>.
+Note that, in particular,
+<span class="math display">\[\sum_{i=0}^{n} (-1)^{n-i} e_i = 0.\]</span></p>
+</section>
+<section id="S3.SS2"><h3>3.2. Cyclic descent extension and hook-
+multiplicities</h3>
+<p>Let <span class="math inline">\(\mathcal A\subseteq S_n\)</span> be Schur-positive with <span class="math inline">\(\mathcal Q(\mathcal A) = {\operatorname{ch}}(\phi)\)</span>.
+Denote
+<span class="math display">\[m_\lambda
+    := \langle \phi, \chi^\lambda \rangle
+    = \langle \mathcal Q(\mathcal A), s_\lambda \rangle
+\qquad (\forall \lambda \vdash n).\]</span>
+For <span class="math inline">\(\lambda = (n-k,1^k)\)</span> we use the abbreviation
+<span class="math display">\[m_k := m_{(n-k,1^k)}
+\qquad (0 \le k &lt; n).\]</span></p>
+<p>The <em>hook-multiplicity generating function</em> is defined as
+<span class="math display">\[M_{\mathcal A}(x):=\sum_{k=0}^{n-1} m_k x^k.\]</span></p>
+<p>The function <span class="math inline">\(M_{\mathcal A}(x)\)</span>, where <span class="math inline">\(\mathcal A\)</span>
+is a conjugacy class,
+was studied and applied to the enumeration of unimodal permutations with a given
+cycle type by Thibon&nbsp;[<a href="#bib.38">38</a>].</p>
+<div class="ltx_theorem" id="S3.Thm1"><h6 class="ltx_title ltx_title_theorem">Observation 3.1.</h6>
+<p>For every <span class="math inline">\(0\le k &lt;n\)</span>
+    <span class="math display">\[m_k = \left|\{a\in \mathcal A:\ \operatorname{Des}(a)=[k]\}\right|.\]</span></p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>For every <span class="math inline">\(0 \le k &lt; n\)</span> there exists
+    a unique standard Young tableau <span class="math inline">\(T\)</span> of size&nbsp;<span class="math inline">\(n\)</span> with
+    <span class="math inline">\(\operatorname{Des}(T) = [k]\)</span> (where <span class="math inline">\([0] := \varnothing\)</span>).
+    The shape of <span class="math inline">\(T\)</span> is <span class="math inline">\((n-k,1^k)\)</span>.
+    Comparing the coefficients of <span class="math inline">\({\bf x}^{[k]}\)</span> on both sides of
+Equation&nbsp;(<a href="#E5">5</a>) completes the proof.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<p>We now restate and prove Lemma&nbsp;<a href="#S1.Thm7">1.7</a>.</p>
+<div class="ltx_theorem ltx_plain" id="S3.Thm2"><h6 class="ltx_title ltx_title_theorem">Lemma 3.2.</h6>
+<p>A Schur-positive set <span class="math inline">\(\mathcal A \subseteq S_n\)</span> carries a cyclic descent extension if
+and only if
+    the hook-multiplicity generating function <span class="math inline">\(M_\mathcal A(x)\)</span>
+    is divisible by <span class="math inline">\(1+x\)</span>
+    and the quotient <span class="math inline">\(M_\mathcal A(x)/(1+x)\)</span> has non-negative coefficients;
+    equivalently, if and only if
+    there exist non-negative integers <span class="math inline">\(d_k\)</span> <span class="math inline">\((0 \le k \le n-2)\)</span> such that
+    <span class="math display">\[m_k = d_k + d_{k-1} \qquad (0 \le k \le n-1),\]</span>
+    where <span class="math inline">\(d_k := 0\)</span> for <span class="math inline">\(k = -1\)</span> and <span class="math inline">\(k = n-1\)</span>.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>If <span class="math inline">\(\mathcal A\)</span> carries a cyclic descent extension then, by Observation&nbsp;<a href="#S3.Thm1">3.1</a>
+and the equivariance of <span class="math inline">\(\operatorname{cDes}\)</span>, for every <span class="math inline">\(0 \le k \le n-1\)</span>:</p>
+<p><span class="math display">\[\begin{aligned}
+        m_k
+        &amp;= \left|\{a\in \mathcal A:\ \operatorname{Des}(a)=[k]\}\right| \\
+        &amp;= \left|\{a\in \mathcal A:\ \operatorname{cDes}(a)=[k]\}\right|+\left|\{a\in \mathcal A:\ \operatorname{cDes}(a)=
+[k]\sqcup\{n\}\}\right| \\
+        &amp;= \left|\{a\in \mathcal A:\ \operatorname{cDes}(a)=[k]\}\right|+\left|\{a\in \mathcal A:\ \operatorname{cDes}(a)=[k+1]\}\right|.
+    \end{aligned}\]</span></p>
+<p>The numbers
+    <span class="math display">\[d_k := \left|\{a\in \mathcal A:\ \operatorname{cDes}(a)=[k+1]\}\right|
+        \qquad (-1 \le k \le n-1)\]</span>
+    satisfy the required conditions,
+    which imply the corresponding properties of <span class="math inline">\(M_\mathcal A(x)\)</span>.</p>
+<p>For the opposite direction, assume that
+    there exist non-negative integers <span class="math inline">\(d_k\)</span> (with <span class="math inline">\(d_{-1} = d_{n-1} = 0\)</span>)
+    such that <span class="math inline">\(m_k=d_{k-1}+d_k\)</span> for all <span class="math inline">\(0\le k\le n-1\)</span>.
+    By Pieri’s rule&nbsp;[<a href="#bib.33">33</a>, Theorem 7.15.7],
+    <span class="math display">\[s_{(1^k) \oplus (n-k)}=s_{(1^k)} s_{(n-k)}=s_{(n-k+1,1^{k-1})}+s_{(n-k,1^k)}
+        \qquad (1 \le k \le n-1).\]</span>
+    Hence
+    <span class="math display">\[\sum_{k=1}^{n-1} d_{k-1} s_{(1^k)\oplus (n-k)}
+        = \sum_{k=1}^{n-1} d_{k-1} (s_{(n-k+1,1^{k-1})}+s_{(n-k,1^k)})
+        =\sum_{k=0}^{n-1} m_k s_{(n-k,1^k)}.\]</span>
+    Since
+    <span class="math display">\[\mathcal Q(\mathcal A)
+        = \sum_{\lambda \vdash n} \langle \mathcal Q(\mathcal A), s_\lambda \rangle s_\lambda
+        = \sum_{\substack{\lambda\vdash n \\ \lambda \ \text{non-hook}}}
+m_\lambda s_\lambda +
+        \sum_{k=0}^{n-1} m_k s_{(n-k,1^k)}\]</span>
+    we obtain</p>
+<table class="ltx_eqn_table numbered" id="E10"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\mathcal Q(\mathcal A)
+        = \sum_{\substack{\lambda\vdash n \\ \lambda \ \text{non-hook}}}
+m_\lambda s_\lambda +
+        \sum_{k=1}^{n-1} d_{k-1} s_{(1^k)\oplus (n-k)}.\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(10)</span></td></tr></tbody></table>
+<p>By Corollary&nbsp;<a href="#S2.Thm4">2.4</a>, this is equivalent to
+    <span class="math display">\[\sum_{a\in \mathcal A} {\bf x}^{\operatorname{Des}(a)} = \sum_{\substack{\lambda\vdash n \\
+\lambda\ \text{non-hook}}} m_\lambda
+        \sum_{T\in {\rm SYT}(\lambda)} {\bf x}^{\operatorname{Des}(T)} +   \sum_{k=1}^{n-1} d_{k-1}
+        \sum_{T \in {\rm SYT}((1^k)\oplus (n-k))} {\bf x}^{\operatorname{Des}(T)}.\]</span>
+    By Theorem&nbsp;<a href="#S1.Thm2">1.2</a>,
+    the set <span class="math inline">\({\rm SYT}(\lambda)\)</span> carries a cyclic descent extension if and only if
+<span class="math inline">\(\lambda \vdash n\)</span> is not a hook;
+    and each of the sets <span class="math inline">\({\rm SYT}((1^k)\oplus (n-k))\)</span> <span class="math inline">\((1 \le k \le n-1)\)</span> carries a
+cyclic descent extension.
+    Hence <span class="math inline">\(\mathcal A\)</span> also carries a cyclic descent extension, completing the proof.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_theorem ltx_plain" id="S3.Thm3"><h6 class="ltx_title ltx_title_theorem">Corollary 3.3.</h6>
+<p>If a Schur-positive set <span class="math inline">\(\mathcal A\)</span> carries a cyclic descent extension then
+    <span class="math display">\[\sum_{a\in \mathcal A} {\bf x}^{\operatorname{cDes}(a)} = \sum_{\substack{\lambda\vdash n \\
+\lambda\ \text{non-hook}}} m_\lambda
+        \sum_{T\in {\rm SYT}(\lambda)} {\bf x}^{\operatorname{cDes}(T)} + \sum_{k=1}^{n-1} d_{k-1}
+        \sum_{T\in {\rm SYT}((1^k)\oplus (n-k))}{\bf x}^{\operatorname{cDes}(T)},\]</span>
+    where <span class="math inline">\(m_\lambda\)</span> and <span class="math inline">\(d_k\)</span> are the non-negative integers defined above.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>By Corollary&nbsp;<a href="#S2.Thm9">2.9</a>
+        together with Equation&nbsp;(<a href="#E10">10</a>),
+        the generating function for the corresponding cyclic descent set is
+uniquely determined     and satisfies
+    the claimed equality.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+</section>
+<section id="S3.SS3"><h3>3.3. Divisibility of the hook-multiplicity generating   function</h3>
+<p>Recall the notation
+<span class="math display">\[m_{k,\phi} :=
+    \langle \phi,\chi^{(n-k,1^k)} \rangle
+    \qquad (0 \le k &lt; n)\]</span>
+for an <span class="math inline">\(S_n\)</span>-character <span class="math inline">\(\phi\)</span>.</p>
+<div class="ltx_theorem ltx_plain" id="S3.Thm4"><h6 class="ltx_title ltx_title_theorem">Lemma 3.4.</h6>
+<p>For every <span class="math inline">\(S_n\)</span>-character <span class="math inline">\(\phi\)</span>, the hook-multiplicity generating function
+    <span class="math display">\[M_\phi(x)
+    := \sum\limits_{k=0}^{n-1} m_{k,\phi} x^k\]</span>
+    is divisible by <span class="math inline">\(1+x\)</span> if and only if
+    the value of <span class="math inline">\(\phi\)</span> on an <span class="math inline">\(n\)</span>-cycle is zero, i.e., <span class="math inline">\(\phi_{(n)}=0\)</span>.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>By&nbsp;[<a href="#bib.28">28</a>, Lemma 4.10.3],
+     for every partition <span class="math inline">\(\lambda\vdash n\)</span>
+     <span class="math display">\[\chi^\lambda_{(n)} =
+          \begin{cases}
+              (-1)^k,&amp;\text{if } \lambda = (n-k,1^k) \text{ for some } 0 \le k &lt;
+n;\\
+                    0,&amp;\text{otherwise.}
+                  \end{cases}\]</span>
+     Thus
+     <span class="math display">\[\phi_{(n)}
+          = \sum\limits_{\lambda\vdash n} \langle \phi,\chi^\lambda \rangle
+\chi^\lambda_{(n)}
+          = \sum\limits_{k=0}^{n-1} \langle \phi,\chi^{(n-k,1^k)} \rangle \chi^{(n-k,1^k)}_{(n)}
+          = \sum\limits_{k=0}^{n-1} m_{k,\phi} \cdot (-1)^k
+          = M_\phi(-1),\]</span>
+     which equals zero if and only if <span class="math inline">\(1+x\)</span> divides <span class="math inline">\(M_\phi(x)\)</span>,
+     completing the proof.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<p>Letting <span class="math inline">\(\phi = \psi^\lambda\)</span>, the higher Lie character indexed by a partition
+<span class="math inline">\(\lambda\)</span>, reduces Proposition&nbsp;<a href="#S1.Thm8">1.8</a> to the following character
+evaluation.</p>
+<p>Recall the Möbius function <span class="math inline">\(\mu(n)\)</span>, the sum of all primitive (complex) <span class="math inline">\(n\)</span>-th
+roots of <span class="math inline">\(1\)</span>. If <span class="math inline">\(n\)</span> has a prime square divisor then <span class="math inline">\(\mu(n)=0\)</span>; otherwise, <span class="math inline">\(n\)</span>
+is a product of <span class="math inline">\(k\)</span> distinct primes and <span class="math inline">\(\mu(n)=(-1)^k\)</span>.
+The following lemma is equivalent to a combinatorial identity due to Garsia, as
+shown in Proposition&nbsp;<a href="#S7.Thm2">7.2</a> below. We give here an independent
+direct algebraic proof.</p>
+<div class="ltx_theorem ltx_plain" id="S3.Thm5"><h6 class="ltx_title ltx_title_theorem">Lemma 3.5.</h6>
+<p>For <span class="math inline">\(\lambda \vdash n\)</span>
+    <span class="math display">\[\psi^\lambda_{(n)} =
+        \begin{cases}
+            \mu(r), &amp;\text{if } \lambda = (r^s);\\
+               0, &amp;\text{otherwise,}\\
+        \end{cases}\]</span>
+    where <span class="math inline">\(\mu\)</span> is the Möbius function.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>Let <span class="math inline">\(c\)</span> be an <span class="math inline">\(n\)</span>-cycle in <span class="math inline">\(S_n\)</span>, and let <span class="math inline">\(Z_\lambda = Z_{S_n}(g)\)</span> be the
+centralizer in <span class="math inline">\(S_n\)</span> of a specific element <span class="math inline">\(g\in \mathcal C_\lambda\)</span>.
+    An explicit formula for the induced character&nbsp;[<a href="#bib.19">19</a>, (5.1)] is
+    <span class="math display">\[\psi^\lambda(c)=\omega^\lambda\uparrow_{Z_\lambda}^{S_n}(c)=\frac{1}
+{|Z_\lambda|}\sum_{\substack{x\in S_n\\x^{-1}cx\in
+Z_\lambda}}\omega^\lambda(x^{-1}cx).\]</span>
+    An <span class="math inline">\(n\)</span>-cycle commutes only with its own powers. Thus, if <span class="math inline">\(\lambda\)</span> is <em>not</em> of the form <span class="math inline">\((r^s)\)</span> for some <span class="math inline">\(r\)</span> and <span class="math inline">\(s\)</span>,
+    then there is no <span class="math inline">\(n\)</span>-cycle in <span class="math inline">\(Z_\lambda\)</span>;
+    equivalently, <span class="math inline">\(x^{-1}cx \not\in Z_\lambda\)</span> for every&nbsp;<span class="math inline">\(x\in S_n\)</span>.
+    It follows that, for such partitions <span class="math inline">\(\lambda \vdash n\)</span>,
+<span class="math inline">\(\psi^\lambda_{(n)}=0\)</span>.</p>
+<p>Assume now that <span class="math inline">\(\lambda= (r^s)\)</span>, and let let <span class="math inline">\(g = g_1 g_2 \cdots g_s \in
+\mathcal C_\lambda\)</span> be a fixed product of&nbsp;<span class="math inline">\(s\)</span> disjoint <span class="math inline">\(r\)</span>-cycles.
+    The order of the centralizer
+    <span class="math inline">\(Z_\lambda = Z_{S_n}(g)\)</span> is <span class="math inline">\(s!r^s\)</span>.
+    If <span class="math inline">\(u \in Z_\lambda\)</span> is an <span class="math inline">\(n\)</span>-cycle (<span class="math inline">\(n = rs\)</span>) then
+    <span class="math inline">\(g = u^k\)</span> for some integer <span class="math inline">\(k\)</span> with <span class="math inline">\(\gcd(k,n) = s\)</span>;
+    equivalently, <span class="math inline">\(u^s = g^j\)</span> for some <span class="math inline">\(0 &lt; j &lt; r\)</span> with <span class="math inline">\(\gcd(j,r) = 1\)</span>.
+    Conversely, if <span class="math inline">\(u \in S_n\)</span> is an <span class="math inline">\(n\)</span>-cycle satisfying
+    <span class="math inline">\(u^s = g^j\)</span> for some <span class="math inline">\(0 &lt; j &lt; r\)</span> with <span class="math inline">\(\gcd(j,r) = 1\)</span>, then <span class="math inline">\(g\)</span> is a power of
+<span class="math inline">\(u\)</span> and therefore <span class="math inline">\(u \in Z_\lambda\)</span>.
+    Thus the number of <span class="math inline">\(n\)</span>-cycles in <span class="math inline">\(Z_\lambda\)</span>, namely the number of elements
+of <span class="math inline">\(Z_\lambda \cap \mathcal C_{(n)}\)</span>, is <span class="math inline">\(\varphi(r) (s-1)! r^{s-1}\)</span>, where <span class="math inline">\(\varphi\)</span> is
+Euler’s totient function.</p>
+<p>Viewing <span class="math inline">\(Z_\lambda\)</span> as the group of <span class="math inline">\(s \times s\)</span> monomial (“generalized
+permutation”) matrices whose nonzero entries are complex <span class="math inline">\(r\)</span>-th roots of unity,
+an element <span class="math inline">\(u \in Z_\lambda \cap \mathcal C_{(n)}\)</span> corresponds to a matrix whose
+underlying permutation is a full <span class="math inline">\(s\)</span>-cycle and the product of its nonzero entries
+is a primitive <span class="math inline">\(r\)</span>-th root of unity.
+    This product is equal to <span class="math inline">\(\omega^\lambda(u)\)</span>, so it is a primitive <span class="math inline">\(r\)</span>-th
+root of unity.
+    For <span class="math inline">\(u, v \in Z_\lambda \cap \mathcal C_{(n)}\)</span>, write <span class="math inline">\(u \sim v\)</span> if <span class="math inline">\(v = u^i\)</span> for
+some integer <span class="math inline">\(i\)</span> (necessarily coprime to <span class="math inline">\(n\)</span>). This clearly defines an
+equivalence relation on <span class="math inline">\(Z_\lambda \cap \mathcal C_{(n)}\)</span>. On each equivalence class, all
+primitive <span class="math inline">\(r\)</span>-th roots of unity appear with the same frequency as values of
+<span class="math inline">\(\omega^\lambda\)</span>. This property thus holds for all of <span class="math inline">\(Z_\lambda \cap \mathcal C_{(n)}\)</span>,
+where this frequency is <span class="math inline">\((s-1)!r^{s-1}\)</span>. Denoting by <span class="math inline">\(\xi\)</span> any specific primitive
+<span class="math inline">\(r\)</span>-th root of unity, the sum of all values of <span class="math inline">\(\omega^\lambda\)</span> on <span class="math inline">\(Z_\lambda
+\cap \mathcal C_{(n)}\)</span> is therefore
+    <span class="math display">\[\sum_{u\in Z_\lambda\cap\mathcal C_{(n)}} \omega^\lambda(u)
+         = (s-1)! r^{s-1} \sum_{j:(j,r)=1} \xi^j
+         = (s-1)! r^{s-1} \mu(r).\]</span>
+    Given any <span class="math inline">\(c,u \in \mathcal C_{(n)}\)</span>, there are exactly <span class="math inline">\(n=rs\)</span> permutations <span class="math inline">\(x \in
+S_n\)</span> which satisfy <span class="math inline">\(u=x^{-1}cx\)</span>.
+    Thus</p>
+<p><span class="math display">\[\begin{aligned}
+         \psi^\lambda(c)
+         &amp;= \omega^\lambda\uparrow_{Z_\lambda}^{S_n}(c)
+         = \frac{1}{|Z_\lambda|}\sum_{\substack{x \in S_n \\ x^{-1}cx \in
+Z_\lambda}} \omega^\lambda(x^{-1}cx)
+         = \frac{n}{|Z_\lambda|}\sum_{u \in Z_\lambda\cap\mathcal C_{(n)}}
+\omega^\lambda(u) \\
+         &amp;= \frac{n}{s!r^s} (s-1)! r^{s-1} \mu(r)
+         = \mu(r),
+    \end{aligned}\]</span></p>
+<p>as claimed.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof of Proposition&nbsp;<a href="#S1.Thm8">1.8</a>.</h6>
+<p>By Lemma&nbsp;<a href="#S3.Thm4">3.4</a>,
+        <span class="math inline">\(1+x\)</span> divides the hook-multiplicity generating function of the higher Lie
+character <span class="math inline">\(\psi^\lambda\)</span>
+    if and only if <span class="math inline">\(\psi^\lambda_{(n)}=0\)</span>.
+    Lemma&nbsp;<a href="#S3.Thm5">3.5</a> completes the proof.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_theorem ltx_plain" id="S3.Thm6"><h6 class="ltx_title ltx_title_theorem">Corollary 3.6.</h6>
+<p>Let <span class="math inline">\(\lambda \vdash n\)</span>.</p>
+<ol><li><p>If <span class="math inline">\(\lambda = (r^s)\)</span> for some square-free integer <span class="math inline">\(r\)</span> and positive
+integer <span class="math inline">\(s\)</span>, then <span class="math inline">\(1+x\)</span> does not divide the hook-multiplicity generating function
+<span class="math inline">\(M_\lambda(x)\)</span>, and the descent set map on the conjugacy class <span class="math inline">\(\mathcal C_\lambda\)</span> does
+not have a cyclic extension.</p>
+</li><li><p>If <span class="math inline">\(\lambda\)</span> is not equal to <span class="math inline">\((r^s)\)</span> for any square-free <span class="math inline">\(r\)</span>, then <span class="math inline">\(1+x\)</span>
+divides <span class="math inline">\(M_\lambda(x)\)</span>.
+        In this case, the descent set map on
+        <span class="math inline">\(\mathcal C_\lambda\)</span> has a cyclic extension if and only if
+        the quotient <span class="math inline">\(M_\lambda(x)/(1+x)\)</span> has non-negative coefficients.</p>
+</li></ol>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>By the Gessel–Reutenauer theorem (Theorem&nbsp;<a href="#S2.Thm5">2.5</a>), for every
+<span class="math inline">\(\lambda\vdash n\)</span> the conjugacy class <span class="math inline">\(\mathcal C_\lambda\)</span>
+    is Schur-positive, with <span class="math inline">\(\mathcal Q(\mathcal C_\lambda) = {\operatorname{ch}}(\psi^\lambda)\)</span>.
+    Combining this with Lemma&nbsp;<a href="#S3.Thm2">3.2</a> and
+Proposition&nbsp;<a href="#S1.Thm8">1.8</a> completes the proof of both parts.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<p>In the following sections we will prove the non-negativity of the coefficients of
+the quotient <span class="math inline">\(M_\lambda(x)/(1+x)\)</span> for partitions (cycle types) which are not
+equal to <span class="math inline">\((r^s)\)</span> for a square-free <span class="math inline">\(r\)</span>:
+cycle types with more than one cycle length will be considered in
+Section&nbsp;<a href="#S4">4</a>,
+single cycles will be considered in Section&nbsp;<a href="#S5">5</a>,
+and cycle types <span class="math inline">\(\lambda = (r^s)\)</span> with non square-free <span class="math inline">\(r\)</span> and <span class="math inline">\(s&gt;1\)</span> will be
+considered in Section&nbsp;<a href="#S6">6</a> (this is the most difficult case).</p>
+</section>
+</section>
+<section id="S4"><h2>4. Non-negativity: the case of more than one cycle length</h2>
+<p>Consider, first, the case of a conjugacy class with more than one cycle length.
+This is the easiest case to handle.</p>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof of Lemma&nbsp;<a href="#S1.Thm9">1.9</a>.</h6>
+<p>The centralizer <span class="math inline">\(Z_\lambda\)</span> of a permutation in <span class="math inline">\(\mathcal C_\lambda\)</span> is isomorphic,
+in this case, to the direct product <span class="math inline">\(Z_\mu \times Z_\nu\)</span>.
+    By Definition&nbsp;<a href="#S1.Thm6">1.6</a>,
+    <span class="math inline">\(\omega^\lambda := \omega^{\mu} \otimes \omega^\nu\)</span> and</p>
+<table class="ltx_eqn_table numbered" id="E11"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\psi^\lambda
+        = \omega^\lambda\uparrow_{Z_\lambda}^{S_n}
+        = \left(\omega^{\mu}\uparrow_{Z_{\mu}}^{S_{|\mu|}} \otimes \,
+                \omega^{\nu}\uparrow_{Z_{\nu}}^{S_{|\nu|}}\right)
+                \uparrow_{S_{|\mu|}\times S_{|\nu|}}^{S_n}.\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(11)</span></td></tr></tbody></table>
+<p>By the Littlewood-Richardson rule&nbsp;[<a href="#bib.33">33</a>, Theorem A1.3.3], the outer
+product of two irreducible characters
+    <span class="math inline">\(\left( \chi^\alpha\otimes\chi^\beta\right)\uparrow_{S_m\times S_{n-m}}^{S_n}\)</span>
+    contains irreducible representations indexed by hooks if and only if both
+<span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> are hooks; in the latter case,
+    <span class="math display">\[\langle \left( \chi^{(m-i,1^i)} \otimes \chi^{(n-m-j,1^j)}\right)\uparrow_{S_m \times S_{n-m}}^{S_n}, \chi^{(n-k,1^k)}\rangle =
+        \begin{cases}
+            1, &amp; \ k\in \{i+j, i+j+1\};\\
+            0, &amp; \ \rm{otherwise.}
+        \end{cases}\]</span>
+    Therefore
+    <span class="math display">\[M_\lambda(x) = (1+x) M_\mu(x) M_\nu(x),\]</span>
+    as claimed.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_theorem ltx_plain" id="S4.Thm1"><h6 class="ltx_title ltx_title_theorem">Corollary 4.1.</h6>
+<p>If <span class="math inline">\(\lambda\)</span> is a partition with at least two different parts, namely not of
+the form <span class="math inline">\((r^s)\)</span> for any <span class="math inline">\(r\)</span>,
+    then <span class="math inline">\(M_\lambda(x)\)</span> is divisible by <span class="math inline">\(1+x\)</span> and the quotient has non-negative
+coefficients.</p>
+</div>
+<div class="ltx_theorem" id="S4.Thm2"><h6 class="ltx_title ltx_title_theorem">Remark 4.2.</h6>
+<p>In this case, the existence of a cyclic descent extension
+    may be proved directly as follows.
+    By Equation&nbsp;(<a href="#E11">11</a>), <span class="math inline">\(\psi^\lambda\)</span> is a sum of characters
+indexed by disconnected shapes.
+    Thus, by
+    Corollary&nbsp;<a href="#S2.Thm4">2.4</a>, the distribution of the descent set over
+<span class="math inline">\(\mathcal C_\lambda\)</span> is equal to a sum of distributions over the sets of SYT of various
+disconnected shapes.
+    By Theorem&nbsp;<a href="#S1.Thm2">1.2</a>, each of these sets carries a cyclic descent
+extension, hence so does&nbsp;<span class="math inline">\(\mathcal C_\lambda\)</span>.</p>
+</div>
+</section>
+<section id="S5"><h2>5. Non-negativity: the single cycle case</h2>
+<p>Consider now the case of a conjugacy class with a single cycle.
+By Corollary&nbsp;<a href="#S3.Thm6">3.6</a>, if <span class="math inline">\(r\)</span> is not square-free then <span class="math inline">\(1+x\)</span> divides
+<span class="math inline">\(M_{(r)}(x)\)</span>.
+The main result of this section is the following.</p>
+<div class="ltx_theorem ltx_plain" id="S5.Thm1"><h6 class="ltx_title ltx_title_theorem">Proposition 5.1.</h6>
+<p>If <span class="math inline">\(r\)</span> is not square-free then the coefficients of <span class="math inline">\(M_{(r)}(x)/(1+x)\)</span> are
+non-negative</p>
+</div>
+<p>It follows from Lemma&nbsp;<a href="#S5.Thm12">5.12</a> below that, in order to prove
+Proposition&nbsp;<a href="#S5.Thm1">5.1</a>, it suffices to show the unimodality
+(to be defined) of <span class="math inline">\(M_{(r)}(x)\)</span>. This is the content of the following statement.</p>
+<div class="ltx_theorem ltx_plain" id="S5.Thm2"><h6 class="ltx_title ltx_title_theorem">Proposition 5.2.</h6>
+<p>For any positive integer <span class="math inline">\(r\)</span>, the sequence <span class="math inline">\(m_{0,(r)}, m_{1,(r)},\ldots,
+m_{r-1,(r)}\)</span> is unimodal.
+    The largest element is one of the middle ones, namely <span class="math inline">\(m_{i,(r)}\)</span> for <span class="math inline">\(i =
+(r-1)/2\)</span> if <span class="math inline">\(r\)</span> is odd, and either <span class="math inline">\(i = (r-2)/2\)</span> or <span class="math inline">\(i = r/2\)</span>, or both, if <span class="math inline">\(r\)</span> is
+even.</p>
+</div>
+<p>In Subsection&nbsp;<a href="#S5.SS1">5.1</a> we use a variant of the Witt transform to
+produce explicit formulas for the coefficients <span class="math inline">\(m_{j,(r)}\)</span>
+(Lemma&nbsp;<a href="#S5.Thm11">5.11</a>).
+Then, in Subsection&nbsp;<a href="#S5.SS2">5.2</a>, we prove their unimodality.</p>
+<section id="S5.SS1"><h3>5.1. A variant of the Witt transform</h3>
+<p>In this subsection we present a variant of the Witt transform, which will be used
+to prove non-negativity in Sections &nbsp;<a href="#S5.SS2">5.2</a> and&nbsp;<a href="#S6">6</a>.</p>
+<p>Denote by <span class="math inline">\((i,j)\)</span> the greatest common divisor of two integers <span class="math inline">\(i,j\)</span>. Recall the
+arithmetical Möbius function <span class="math inline">\(\mu\)</span>.</p>
+<div class="ltx_theorem" id="S5.Thm3"><h6 class="ltx_title ltx_title_theorem">Definition 5.3.</h6>
+<p>For a positive integer <span class="math inline">\(r\)</span> define
+    <span class="math display">\[f_j(r)
+        := \frac{1}{r} \sum_{d|(r,j)} \mu(d)(-1)^{(d+1)j/d} \binom{r/d}{j/d}
+           \qquad (0\le j\le r).\]</span></p>
+</div>
+<div class="ltx_theorem" id="S5.Thm4"><h6 class="ltx_title ltx_title_theorem">Observation 5.4.</h6>
+<p>By definition,
+    <span class="math display">\[f_1(r) = f_{r-1}(r) = 1
+        \qquad (r \ge 1).\]</span>
+    Also, the fundamental property
+    <span class="math display">\[\sum_{d|r} \mu(d) =
+        \begin{cases}
+            1, &amp;\text{if } r=1; \\
+            0, &amp;\text{if } r&gt;1,
+        \end{cases}\]</span>
+    and some case analysis (<span class="math inline">\(r\)</span> odd, or <span class="math inline">\(r \equiv 0 \pmod 4\)</span>, or <span class="math inline">\(r \equiv 2
+\pmod 4\)</span>) imply that
+    <span class="math display">\[f_0(r) =
+        \begin{cases}
+            1,&amp;\text{ if } r=1;\\
+            0,&amp;\text{ if } r&gt;1\\
+        \end{cases}
+        \qquad \text{and} \qquad
+        f_r(r) =
+        \begin{cases}
+            1,&amp;\text{ if } r=1,2;\\
+            0,&amp;\text{ if } r&gt;2.
+        \end{cases}\]</span></p>
+</div>
+<p>For the higher Lie character <span class="math inline">\(\psi^{(r)}\)</span>,
+simplify slightly the notations in Equation&nbsp;(<a href="#E8">8</a>):
+<span class="math display">\[m_{j,(r)}
+    := \langle \psi^{(r)},\chi^{(r-j,1^j)} \rangle
+    \quad (0 \le j \le r-1), \quad
+    e_{j,(r)}
+    :=\langle \psi^{(r)},\chi^{(1^j)\oplus(r-j)} \rangle
+    \quad (0 \le j \le r).\]</span></p>
+<div class="ltx_theorem ltx_plain" id="S5.Thm5"><h6 class="ltx_title ltx_title_theorem">Proposition 5.5.</h6>
+<p>For every <span class="math inline">\(0\le j\le r\)</span>
+    <span class="math display">\[e_{j,(r)} = f_j(r).\]</span>
+    In particular, <span class="math inline">\(f_j(r)\)</span> is a non-negative integer.</p>
+</div>
+<div class="ltx_theorem" id="S5.Thm6"><h6 class="ltx_title ltx_title_theorem">Remark 5.6.</h6>
+<p>Proposition&nbsp;<a href="#S5.Thm5">5.5</a> will not be proved here, since it is the
+special case <span class="math inline">\(s=1\)</span> of Theorem&nbsp;<a href="#S6.Thm3">6.3</a> below.
+    It also follows from a well known result of Kraśkiewicz and
+Weyman&nbsp;[<a href="#bib.21">21</a>] (Lemma&nbsp;<a href="#S7.Thm5">7.5</a> below).
+    A symmetric functions proof which applies&nbsp;[<a href="#bib.35">35</a>, Lemma 2.7] was
+presented by Sheila Sundaram&nbsp;[<a href="#bib.37">37</a>].
+    Another proof follows from&nbsp;[<a href="#bib.12">12</a>, Theorem 3.1].
+    See Subsection&nbsp;<a href="#S7.SS1">7.1</a> below for a discussion.</p>
+</div>
+<div class="ltx_theorem" id="S5.Thm7"><h6 class="ltx_title ltx_title_theorem">Definition 5.7.</h6>
+<p>For a fixed positive integer <span class="math inline">\(r\)</span>, collect the multiplicities <span class="math inline">\(f_j(r)\)</span> into a
+polynomial
+    <span class="math display">\[F_r(x) := f_0(r) + f_1(r)x + f_2(r)x^2+ \ldots + f_r(r)x^r.\]</span></p>
+</div>
+<p>Equation&nbsp;(<a href="#E9">9</a>) and Proposition&nbsp;<a href="#S5.Thm5">5.5</a> imply the
+following.</p>
+<div class="ltx_theorem ltx_plain" id="S5.Thm8"><h6 class="ltx_title ltx_title_theorem">Corollary 5.8.</h6>
+<p><span class="math display">\[F_r(x) = (1+x) M_{(r)}(x).\]</span></p>
+</div>
+<div class="ltx_theorem" id="S5.Thm9"><h6 class="ltx_title ltx_title_theorem">Observation 5.9.</h6>
+<p><span class="math display">\[F_r(x) = \frac{1}{r} \sum_{d|r} \mu(d) (1-(-x)^d)^{r/d}.\]</span></p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>Use Definition&nbsp;<a href="#S5.Thm3">5.3</a>, and write <span class="math inline">\(j = kd\)</span> if <span class="math inline">\(d | (r,j)\)</span>. Then</p>
+<p><span class="math display">\[\begin{aligned}
+        F_r(x)
+        &amp;= \sum_{j=0}^{r} x^j \sum_{d|(r,j)} \frac{\mu(d) (-1)^{(d+1)j/d}}{r}
+\binom{r/d}{j/d}
+        = \sum_{d|r} \frac{\mu(d)}{r} \sum_{k=0}^{r/d} (-1)^{(d+1)k} \binom{r/d}
+{k}x^{k d} \\
+        &amp;= \sum_{d|r} \frac{\mu(d)}{r} (1-(-x)^d)^{r/d}.
+    \end{aligned}\]</span></p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_theorem" id="S5.Thm10"><h6 class="ltx_title ltx_title_theorem">Remark 5.10.</h6>
+<p>Recall from [<a href="#bib.22">22</a>] that the <span class="math inline">\(r\)</span>-th Witt transform of a polynomial
+<span class="math inline">\(p(x)\)</span> is defined by
+    <span class="math display">\[\mathcal{W}_p^{(r)}(x)=\frac{1}{r}\sum_{d|r}\mu(d)p(x^d)^{r/d}.\]</span>
+    In our case, put <span class="math inline">\(p(x)=1-x\)</span> to get <span class="math inline">\(F_r(x) = \mathcal{W}_p^{(r)}(-x)\)</span>.
+    The proof of Theorem&nbsp;4 and Lemma&nbsp;1 in&nbsp;[<a href="#bib.22">22</a>] could have been used to
+prove that the coefficients of <span class="math inline">\(F_r(x)\)</span> are non-negative integers. This non-obvious property of the numbers <span class="math inline">\(f_j(r)\)</span> also follows, of course, from their
+interpretation in Proposition&nbsp;<a href="#S5.Thm5">5.5</a> as inner products of two
+characters.
+    What we really need, in Proposition&nbsp;<a href="#S5.Thm1">5.1</a>, is the
+nonnegativity of the coefficients of&nbsp;<span class="math inline">\(F_r(x)/(1+x)^2\)</span>.</p>
+</div>
+<p>We now produce an explicit formula for each coefficient <span class="math inline">\(m_{j,(r)}\)</span>. For a
+combinatorial interpretation of these numbers, see Lemma&nbsp;<a href="#S7.Thm5">7.5</a> below.</p>
+<div class="ltx_theorem ltx_plain" id="S5.Thm11"><h6 class="ltx_title ltx_title_theorem">Lemma 5.11.</h6>
+<p>For a positive integer <span class="math inline">\(r\)</span>,
+    <span class="math display">\[m_{j,(r)}
+                = \frac{1}{r} \sum_{d|r} \mu(d) \binom{r/d - 1}{\lfloor j/d
+\rfloor} (-1)^{j+\lfloor j/d \rfloor}
+                \qquad (0 \le j \le r-1).\]</span></p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>By Corollary&nbsp;<a href="#S5.Thm8">5.8</a>,
+        <span class="math display">\[(1+x) \sum_{j=0}^{r-1} m_{j,(r)}x^j=F_r(x).\]</span></p>
+<p>Using Definition&nbsp;<a href="#S5.Thm3">5.3</a> and Observation&nbsp;<a href="#S5.Thm9">5.9</a>,
+         we can write
+         <span class="math display">\[\sum_{j=0}^{r-1} m_{j,(r)} x^j
+             = \frac{1}{r(1+x)} \sum_{d|r} \mu(d) (1-(-x)^d)^{r/d}.\]</span>
+         Using
+         <span class="math display">\[\frac{(1-(-x)^d)^{r/d}}{1+x}
+                 = (1-(-x)^d)^{r/d-1} (1 - x + x^2 - \ldots +(-x)^{d-1})\]</span>
+        and comparing coefficients of <span class="math inline">\(x^j\)</span>, where <span class="math inline">\(j = dk + \ell\)</span> with <span class="math inline">\(0 \le
+\ell \le d-1\)</span>, we get
+        <span class="math display">\[r m_{j,(r)}
+                = \sum_{d|r} \mu(d) \binom{r/d - 1}{k} (-1)^{(d+1)k + \ell}
+                = \sum_{d|r} \mu(d) \binom{r/d - 1}{\lfloor j/d \rfloor}
+(-1)^{j+\lfloor j/d \rfloor}.\]</span></p>
+<p class="qed" aria-label="End of proof">□</p></div>
+</section>
+<section id="S5.SS2"><h3>5.2. Unimodality</h3>
+<p>A sequence <span class="math inline">\((a_0,\ldots,a_n)\)</span> of real numbers is called <em>unimodal</em> if there
+exists an index <span class="math inline">\(0 \le i_0 \le n\)</span> such that the sequence is weakly increasing up
+to position <span class="math inline">\(i_0\)</span> and weakly decreasing afterwards:
+<span class="math inline">\(a_0 \le a_1 \le \ldots \le a_{i_0} \ge \ldots a_{n-1} \ge a_n\)</span>.</p>
+<div class="ltx_theorem ltx_plain" id="S5.Thm12"><h6 class="ltx_title ltx_title_theorem">Lemma 5.12.</h6>
+<p>Let <span class="math inline">\(a(x) = a_0 + a_1 x + \ldots + a_n x^n\)</span> be a polynomial with real,
+nonnegative and unimodal coefficients.
+    Assume that <span class="math inline">\(1+x\)</span> divides <span class="math inline">\(a(x)\)</span>, and let <span class="math inline">\(b(x) := a(x)/(1+x)\)</span>.
+    Then the coefficients of <span class="math inline">\(b(x)\)</span> are nonnegative.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>Let <span class="math inline">\(b(x) = b_0 + \ldots + b_{n-1} x^{n-1}\)</span>.
+    Then <span class="math inline">\(a_0 = b_0\)</span>, <span class="math inline">\(a_n = b_{n-1}\)</span>, and</p>
+<table class="ltx_eqn_table numbered" id="E12"><tbody><tr><td class="ltx_align_center"><span class="math display">\[a_i = b_{i-1} + b_i
+        \qquad (1 \le i \le n-1)\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(12)</span></td></tr></tbody></table>
+<p>Of course, divisibility of <span class="math inline">\(a(x)\)</span> by <span class="math inline">\(1+x\)</span> implies that
+    <span class="math display">\[\sum_{i=0}^{n} (-1)^i a_i = a(-1) = 0.\]</span>
+    Inverting&nbsp;(<a href="#E12">12</a>) we get</p>
+<table class="ltx_eqn_table numbered" id="E13"><tbody><tr><td class="ltx_align_center"><span class="math display">\[b_i = \sum_{j=0}^i (-1)^{i-j} a_j
+        \qquad (0 \le i \le n-1)\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(13)</span></td></tr></tbody></table>
+<p>and, similarly,</p>
+<table class="ltx_eqn_table numbered" id="E14"><tbody><tr><td class="ltx_align_center"><span class="math display">\[b_i = \sum_{j=i+1}^n (-1)^{j-i-1} a_j
+        \qquad (0 \le i \le n-1).\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(14)</span></td></tr></tbody></table>
+<p>By assumption, the sequence <span class="math inline">\((a_0, \ldots, a_n)\)</span> is nonnegative and unimodal,
+namely:
+    there exists an index <span class="math inline">\(0 \le i_0 \le n\)</span> such that
+    <span class="math display">\[0 \le a_0 \le \ldots \le a_{i_0} \ge \ldots \ge a_n \ge 0.\]</span>
+    It follows from&nbsp;(<a href="#E13">13</a>) that, for odd indices <span class="math inline">\(0 \le 2i+1 \le
+i_0\)</span>,
+    <span class="math display">\[b_{2i+1} = (a_{2i+1} - a_{2i}) + \ldots + (a_1 - a_0) \ge 0\]</span>
+    and, for even indices <span class="math inline">\(0 \le 2i \le i_0\)</span>,
+    <span class="math display">\[b_{2i} = (a_{2i} - a_{2i-1}) + \ldots + (a_2 - a_1) + a_0 \ge 0.\]</span>
+    By&nbsp;(<a href="#E14">14</a>), a similar argument holds for
+    indices greater or equal to <span class="math inline">\(i_0\)</span>, and the proof is complete.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<p>Lemma&nbsp;<a href="#S5.Thm12">5.12</a> shows that non-negativity of a sequence can be proved by
+showing unimodality of a related sequence. In particular,
+Proposition&nbsp;<a href="#S5.Thm1">5.1</a> would follow once we show the
+unimodality of the polynomial <span class="math inline">\(M_{(n)}(x)\)</span>.
+In order to do that, we need the following technical lemma.</p>
+<div class="ltx_theorem ltx_plain" id="S5.Thm13"><h6 class="ltx_title ltx_title_theorem">Lemma 5.13.</h6>
+<p>Assume that <span class="math inline">\(r &gt; 7\)</span> and <span class="math inline">\(1 &lt; j &lt; r/2\)</span>;
+    if <span class="math inline">\(j = (r-1)/2\)</span> assume also that <span class="math inline">\(r &gt; 11\)</span>.
+    Let <span class="math inline">\(d &gt; 1\)</span> be a divisor of <span class="math inline">\(r\)</span>, and denote
+        <span class="math display">\[A_{r,j,d}
+           := \frac{\displaystyle\binom{r/d - 1} {\lfloor j/d \rfloor}}
+{\displaystyle\binom{r-1}{j}}.\]</span>
+        Then
+        <span class="math display">\[\frac{(r-1)(r-j)}{r-2j} A_{r,j,d} \le
+        \begin{cases}
+                1, &amp;\text{if } d&gt;2; \\
+                3/2, &amp;\text{if } d=2.
+        \end{cases}\]</span></p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>Write
+        <span class="math display">\[\binom{r-1}{j}
+              = \frac{(r-1)(r-2) \cdots (r-j)}{j!}
+              = \prod_{1 \le i \le j} \frac{r-i}{i}.\]</span>
+        Let <span class="math inline">\(\ell := \lfloor j/d \rfloor\)</span>. Then <span class="math inline">\(\ell d\)</span> is the largest multiple
+of <span class="math inline">\(d\)</span> not exceeding <span class="math inline">\(j\)</span>, hence
+        <span class="math display">\[\binom{r/d - 1}{\lfloor j/d \rfloor}
+           = \binom{r/d - 1}{\ell}
+           = \frac{(r-d)(r-2d)\cdots (r-\ell d)}{d \cdot 2d \cdots \ell d}
+           = \prod_{1 \le i \le j,\, d \mid i} \frac{r-i}{i},\]</span>
+        The quotient <span class="math inline">\(A_{r,j,d}\)</span> can therefore be written in the form</p>
+<p><span class="math display">\[A_{r,j,d}
+                = \prod_{1 \le i \le j,\, d \nmid i} \frac{i}{r-i}.\]</span></p>
+<p>By assumption <span class="math inline">\(j &lt; r/2\)</span>, thus <span class="math inline">\(i/(r-i) &lt; 1\)</span> for all <span class="math inline">\(1 \le i \le j\)</span>. It
+follows that <span class="math inline">\(A_{r,j,d}\)</span> is a decreasing function of <span class="math inline">\(j\)</span>, with <span class="math inline">\(A_{r,1,d} = 1/(r-1)\)</span>.</p>
+<p>For <span class="math inline">\(d &gt; 2\)</span> and <span class="math inline">\(2 \le j \le (r-2)/2\)</span>,
+    <span class="math display">\[A_{r,j,d} \le A_{r,2,d} = \frac{2}{(r-1)(r-2)}
+        \le \frac{r-2j}{(r-1)(r-j)},\]</span>
+    where the last inequality, equivalent to <span class="math inline">\(2(r-j) \le (r-2j)(r-2)\)</span>, follows
+from <span class="math inline">\(2 \le r-2j\)</span> and <span class="math inline">\(r-j \le r-2\)</span>.</p>
+<p>Similarly, for <span class="math inline">\(d=2\)</span> and <span class="math inline">\(3 \le j \le (r-2)/2\)</span>,
+        <span class="math display">\[A_{r,j,2} \le A_{r,3,2} = \frac{3}{(r-1)(r-3)}
+           \le \frac{3(r-2j)}{2(r-1)(r-j)},\]</span>
+        where the last inequality, equivalent to <span class="math inline">\(2(r-j) \le (r-2j)(r-3)\)</span>,
+follows from <span class="math inline">\(2 \le r-2j\)</span> and <span class="math inline">\(r-j \le r-3\)</span>.</p>
+<p>For <span class="math inline">\(d = 2\)</span> and <span class="math inline">\(j = 2\)</span>,
+      <span class="math display">\[A_{r,2,2} = \frac{1}{r-1} \le \frac{3(r-4)}{2(r-1)(r-2)},\]</span>
+      where the inequality, equivalent to <span class="math inline">\(2(r-2) \le 3(r-4)\)</span>, follows from <span class="math inline">\(r \ge
+8\)</span>.</p>
+<p>It remains to consider the case <span class="math inline">\(j = (r-1)/2\)</span>, namely <span class="math inline">\(r = 2j+1\)</span>, for <span class="math inline">\(d
+\ge 2\)</span>.
+           Note that in this case we assumed that <span class="math inline">\(r &gt; 11\)</span>, namely <span class="math inline">\(j &gt; 5\)</span>.</p>
+<p>Assume first that <span class="math inline">\(d &gt; 2\)</span>. Then
+           <span class="math display">\[A_{r,j,d} \le A_{r,6,d} \le A_{r,4,d}
+           = \prod_{1 \le i \le 4,\, d \nmid i} \frac{i}{r-i}
+           = \frac{a_d}{\displaystyle\binom{r-1}{4}},\]</span>
+    where
+    <span class="math display">\[a_d =
+        \begin{cases}
+            1, &amp;\text{if } d &gt; 4; \\
+            (r-d)/d, &amp;\text{if } d = 3,4.
+        \end{cases}\]</span>
+    Clearly
+        <span class="math display">\[1 &lt; \frac{r-4}{4} &lt; \frac{r-3}{3}\]</span>
+        and therefore
+        <span class="math display">\[A_{r,j,d} \le A_{r,4,d} \le A_{r,4,3}
+           = \frac{8}{(r-1)(r-2)(r-4)}
+           \le \frac{r-2j}{(r-1)(r-j)},\]</span>
+        where the last inequality, equivalent (since <span class="math inline">\(r = 2j+1\)</span>) to <span class="math inline">\(8(j+1) \le
+(2j-1)(2j-3)\)</span> and to <span class="math inline">\(4j^2 - 16j \ge 5\)</span>, holds for <span class="math inline">\(j \ge 5\)</span>.</p>
+<p>Finally, assume that <span class="math inline">\(r = 2j+1\)</span> and <span class="math inline">\(d = 2\)</span>.
+        Then
+        <span class="math display">\[A_{r,j,2} \le A_{r,6,2} = A_{r,5,2}
+           = \frac{15}{(r-1)(r-3)(r-5)}
+           \le \frac{3(r-2j)}{2(r-1)(r-j)},\]</span>
+        where the last inequality, equivalent (since <span class="math inline">\(r = 2j+1\)</span>) to <span class="math inline">\(5(j+1) \le
+2(j-1)(j-2)\)</span> and to <span class="math inline">\(2j^2 - 11j \ge 1\)</span>, holds for <span class="math inline">\(j \ge 6\)</span>.
+        This completes the proof.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof of Proposition&nbsp;<a href="#S5.Thm2">5.2</a>.</h6>
+<p>We need to show that <span class="math inline">\(m_{0,(r)} \le m_{1,(r)} \le \ldots \le m_{\lfloor (r-1)/2 \rfloor}\)</span> and     <span class="math inline">\(m_{r-1,(r)} \le m_{r-2,(r)} \le \ldots \le m_{\lceil (r-1)/2 \rceil}\)</span> for any positive integer <span class="math inline">\(r\)</span>.</p>
+<p>For <span class="math inline">\(1 \le r \le 7\)</span>, computing the polynomial <span class="math inline">\(M_r(x) := F_r(x)/(1+x)\)</span>
+explicitly, using Observation&nbsp;<a href="#S5.Thm9">5.9</a>, gives</p>
+<p><span class="math display">\[\begin{aligned}
+                M_1(x) &amp;= 1; \qquad
+                M_2(x) = M_3(x) = x; \qquad
+                M_4(x) = x+x^2; \\
+                M_5(x) &amp;= x+x^2+x^3; \qquad
+                M_6(x) = x+2x^2+x^3+x^4; \\
+                M_7(x) &amp;= x+2x^2+3x^3+2x^4+x^5.
+        \end{aligned}\]</span></p>
+<p>The claim clearly holds in these cases.
+        Assume from now on that <span class="math inline">\(r &gt; 7\)</span>.</p>
+<p>Informally, the explicit formula for <span class="math inline">\(m_{j,(r)}\)</span> in Lemma&nbsp;<a href="#S5.Thm11">5.11</a>
+has a dominant term corresponding to <span class="math inline">\(d=1\)</span>, i.e.,
+    <span class="math inline">\(rm_{j,(r)}\)</span> is approximately equal to <span class="math inline">\(\binom{r - 1}{j}\)</span>.
+    We will show that this approximation is good enough to make the sequence
+<span class="math inline">\(m_{0,(r)}, \ldots, m_{r-1,(r)}\)</span> unimodal, like the sequence of binomial
+coefficients.
+    Note that, unlike the binomial coefficients, this sequence is not always
+palindromic; see Proposition&nbsp;<a href="#S7.Thm13">7.13</a> below.</p>
+<p>We first show that <span class="math inline">\(m_{j-1,(r)} \le m_{j,(r)}\)</span> for <span class="math inline">\(1 \le j &lt; r/2\)</span>.
+Recall that we assume <span class="math inline">\(r &gt; 7\)</span>.
+        For <span class="math inline">\(j=1\)</span>, Lemma&nbsp;<a href="#S5.Thm11">5.11</a> shows that,
+        for <span class="math inline">\(r &gt; 1\)</span>, <span class="math inline">\(m_{0,(r)} = 0 &lt; 1 = m_{1,(r)}\)</span>.</p>
+<p>Assume now that <span class="math inline">\(1 &lt; j &lt; r/2\)</span>.
+    Clearly, for these values of <span class="math inline">\(j\)</span> and any divisor <span class="math inline">\(d\)</span> of <span class="math inline">\(r\)</span>,
+        <span class="math display">\[\binom{r/d - 1}{\lfloor j/d \rfloor}
+           \ge \binom{r/d - 1}{\lfloor (j-1)/d \rfloor}.\]</span>
+        We conclude, by Lemma&nbsp;<a href="#S5.Thm11">5.11</a>, that
+        <span class="math display">\[rm_{j,(r)} - rm_{j-1,(r)}
+            \ge \left[ \binom{r-1}{j} - \binom{r-1}{j-1} \right] -
+2\sum_{d|r,\,d&gt;1} \binom{r/d - 1}{\lfloor j/d \rfloor}.\]</span>
+        Since
+        <span class="math display">\[\binom{r-1}{j} - \binom{r-1}{j-1}
+            = \binom{r-1}{j} \left(1 - \frac{j}{r-j}\right)
+            = \binom{r-1}{j} \frac{r-2j}{r-j},\]</span>
+    using the notation of Lemma&nbsp;<a href="#S5.Thm13">5.13</a> we get
+        <span class="math display">\[\frac{rm_{j,(r)} - rm_{j-1,(r)}} {\binom{r-1}{j}\frac{r-2j}{r-j}}
+           \ge 1 - 2\frac{r-j}{r-2j} \sum_{d|r,\,d&gt;1} A_{r,j,d}.\]</span>
+        Let <span class="math inline">\(d(r)\)</span> denote the number of divisors of <span class="math inline">\(r\)</span>.
+        For odd <span class="math inline">\(r&gt;7\)</span> (unless <span class="math inline">\(j = (r-1)/2\)</span> and <span class="math inline">\(r \in \{9,11\}\)</span>),
+Lemma&nbsp;<a href="#S5.Thm13">5.13</a> implies that</p>
+<p><span class="math display">\[\begin{aligned}
+                \frac{rm_{j,(r)} - rm_{j-1,(r)}} {\binom{r-1}{j}\frac{r-2j}{r-j}}
+                \ge 1 - \sum_{d|r,\,d&gt;2} \frac{2}{r-1}
+                = 1 - \frac{2d(r)-2}{r-1}.
+        \end{aligned}\]</span></p>
+<p>For even <span class="math inline">\(r&gt;7\)</span>, Lemma&nbsp;<a href="#S5.Thm13">5.13</a> implies that</p>
+<p><span class="math display">\[\begin{aligned}
+                \frac{rm_{j,(r)} - rm_{j-1,(r)}} {\binom{r-1}{j}\frac{r-2j}{r-j}}
+                \ge 1 - \frac{3}{r-1} - \sum_{d|r,\,d&gt;2} \frac{2}{r-1}
+                = 1 - \frac{2d(r)-1}{r-1}.
+        \end{aligned}\]</span></p>
+<p>We clearly have <span class="math inline">\(2d(r) \le r\)</span> for <span class="math inline">\(r&gt;7\)</span>, and therefore <span class="math inline">\(m_{j-1,(r)} \le m_{j,
+(r)}\)</span> in both cases.</p>
+<p>In the remaining cases, namely <span class="math inline">\(j = (r-1)/2\)</span> and <span class="math inline">\(r \in \{9,11\}\)</span>, we can
+compute directly using Lemma&nbsp;<a href="#S5.Thm11">5.11</a>.
+        For <span class="math inline">\(r=9\)</span> and <span class="math inline">\(j=4\)</span> the divisors are <span class="math inline">\(d=1,3,9\)</span>, but <span class="math inline">\(\mu(9) = 0\)</span>. Thus
+        <span class="math display">\[9m_{4,(9)}-9m_{3,(9)}
+                = \left[ \binom{8}{4} + \binom{2}{1} \right]
+                - \left[ \binom{8}{3} - \binom{2}{1} \right]
+                = 72 - 54 &gt; 0.\]</span>
+        For <span class="math inline">\(r=11\)</span> and <span class="math inline">\(j=5\)</span> the divisors are <span class="math inline">\(d=1,11\)</span>. Thus
+        <span class="math display">\[11m_{5,(11)}-11m_{4,(11)}
+                = \left[ \binom{10}{5} + \binom{0}{0} \right]
+                - \left[ \binom{10}{4} - \binom{0}{0} \right]
+                = 253 - 209 &gt; 0.\]</span></p>
+<p>So far we have proven that <span class="math inline">\(m_{0,(r)} \le m_{1,(r)} \le \ldots \le
+m_{\lfloor (r-1)/2 \rfloor, (r)}\)</span> for <span class="math inline">\(r &gt; 7\)</span>.</p>
+<p>The remaining inequalities, <span class="math inline">\(m_{r-1,(r)} \le m_{r-2,(r)} \le \ldots \le
+m_{\lceil (r-1)/2 \rceil, (r)}\)</span>, can be written as <span class="math inline">\(m_{r - 1 - (j-1),(r)} \le
+m_{r - 1 - j,(r)}\)</span> for <span class="math inline">\(1 \le j &lt; r/2\)</span>.
+        By Lemma&nbsp;<a href="#S5.Thm11">5.11</a>,
+        <span class="math display">\[m_{r-1-j,(r)}
+                = \frac{1}{r} \sum_{d|r} \mu(d) \binom{r/d - 1}{\lfloor (r-1-j)/d
+\rfloor} (-1)^{r-1-j+\lfloor (r-1-j)/d \rfloor}
+                \qquad (0 \le j \le r-1).\]</span>
+    For a divisor <span class="math inline">\(d\)</span> of <span class="math inline">\(r\)</span>, if <span class="math inline">\(j = kd + \ell\)</span> with <span class="math inline">\(0 \le \ell \le d-1\)</span>
+    then <span class="math inline">\(r-1-j = (r/d-k-1)d + (d-1-\ell)\)</span> with <span class="math inline">\(0 \le d-1-\ell \le d-1\)</span>,
+    so that
+    <span class="math display">\[\lfloor j/d \rfloor + \lfloor (r-1-j)/d \rfloor
+        = k + (r/d-k-1)) = r/d-1.\]</span>
+    It follows that</p>
+<p><span class="math display">\[\begin{aligned}
+                m_{r-1-j,(r)}
+                &amp;= \frac{1}{r} \sum_{d|r} \mu(d) \binom{r/d - 1}{\lfloor j/d
+\rfloor} (-1)^{r-1-j+r/d-1-\lfloor j/d \rfloor} \\
+                &amp;= \frac{1}{r} \sum_{d|r} \mu(d) \binom{r/d - 1}{\lfloor j/d
+\rfloor} (-1)^{r+r/d-j-\lfloor j/d \rfloor}
+                \qquad (0 \le j \le r-1).
+    \end{aligned}\]</span></p>
+<p>This is exactly the formula for <span class="math inline">\(m_{j,(r)}\)</span> except for the signs of the
+summands, which differ (for each <span class="math inline">\(d|r\)</span>) by the factor <span class="math inline">\((-1)^{r+r/d}\)</span>.
+    These signs do not play any role in the proof above that <span class="math inline">\(m_{j-1,(r)} \le
+m_{j,(r)}\)</span> for <span class="math inline">\(1 \le j &lt; r/2\)</span>, which therefore also shows, mutatis mutandis,
+that <span class="math inline">\(m_{r-1-(j-1),(r)} \le m_{r-1-j,(r)}\)</span> for <span class="math inline">\(1 \le j &lt; r/2\)</span> — except
+possibly the explicit confirmation when <span class="math inline">\(j = (r-1)/2\)</span> and <span class="math inline">\(r \in \{9,11\}\)</span>.
+    In these cases <span class="math inline">\(r\)</span> is odd, and therefore <span class="math inline">\((-1)^{r+r/d} = 1\)</span> for any divisor
+<span class="math inline">\(d\)</span> of <span class="math inline">\(r\)</span>.
+    This implies that indeed
+        <span class="math display">\[m_{4,(9)}-m_{5,(9)}
+                = m_{4,(9)}-m_{3,(9)}
+                &gt; 0\]</span>
+        and
+        <span class="math display">\[m_{5,(11)}-m_{6,(11)}
+                = m_{5,(11)}-m_{4,(11)}
+                &gt; 0,\]</span>
+    completing the proof.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_theorem" id="S5.Thm14"><h6 class="ltx_title ltx_title_theorem">Remark 5.14.</h6>
+<p>We conjecture that Proposition&nbsp;<a href="#S5.Thm2">5.2</a> remains true for
+an arbitrary partition <span class="math inline">\(\mu \vdash n\)</span>, in particular for every partition <span class="math inline">\((r^s)
+\vdash n\)</span> with any      <span class="math inline">\(s\ge 1\)</span>; see Conjecture&nbsp;<a href="#S8.Thm1">8.1</a>.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof of Proposition&nbsp;<a href="#S5.Thm1">5.1</a>.</h6>
+<p>Combine Proposition&nbsp;<a href="#S5.Thm2">5.2</a> with   Lemma&nbsp;<a href="#S5.Thm12">5.12</a>.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<p>We conclude</p>
+<div class="ltx_theorem ltx_plain" id="S5.Thm15"><h6 class="ltx_title ltx_title_theorem">Corollary 5.15.</h6>
+<p>The conjugacy class of <span class="math inline">\(n\)</span>-cycles <span class="math inline">\(\mathcal C_{(n)}\)</span> carries a cyclic descent
+extension if and only if <span class="math inline">\(n\)</span> is not square-free.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>Combine Lemma&nbsp;<a href="#S3.Thm2">3.2</a> with Corollary&nbsp;<a href="#S3.Thm6">3.6</a>(2) and
+Proposition&nbsp;<a href="#S5.Thm1">5.1</a>.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+</section>
+</section>
+<section id="S6"><h2>6. Non-negativity: the case of one cycle length</h2>
+<p>In this section we consider the case <span class="math inline">\(\lambda = (r^s)\)</span>.
+We fix <span class="math inline">\(r\)</span>, while <span class="math inline">\(s\)</span> and hence <span class="math inline">\(n=rs\)</span> vary.
+The arguments below also work for the trivial case <span class="math inline">\(r=1\)</span>.</p>
+<p>As in the previous section, instead of the hook multiplicities
+<span class="math display">\[m_{i,(r^s)}
+    = \langle \psi^{(r^s)}, \chi^{(n-i,1^i)} \rangle\]</span>
+we prefer to work with their consecutive sums,
+<span class="math display">\[e_{i,(r^s)} := m_{i,(r^s)} + m_{i-1,(r^s)}.\]</span></p>
+<p>Here is the structure of the current section.
+In Subsection&nbsp;<a href="#S6.SS1">6.1</a>
+we obtain an explicit description of <span class="math inline">\(e_{i,(r^s)}\)</span>
+(Theorem&nbsp;<a href="#S6.Thm3">6.3</a>). The proof involves a detailed computation of
+character values and inner products of characters.
+In Subsection&nbsp;<a href="#S6.SS2">6.2</a> we
+transform this description into
+a product formula (Corollary&nbsp;<a href="#S6.Thm9">6.9</a>)
+for the formal power series
+<span class="math display">\[E_r(x,y)
+:= \sum_{i,s \ge 0} e_{i,(r^s)} x^i y^s
+= 1 + (1 + x) M_r(x,y),\]</span>
+where
+<span class="math display">\[M_r(x,y)
+:= \sum_{\substack{i \ge 0 \\ s \ge 1}} m_{i,(r^s)} x^i y^s.\]</span>
+The product formula is a substantial merit of working with <span class="math inline">\(e_{i,(r^s)}\)</span>, and it
+facilitates the extension of the case <span class="math inline">\(s=1\)</span> to <span class="math inline">\(s&gt;1\)</span>.
+This is done in Subsection&nbsp;<a href="#S6.SS3">6.3</a>, where the result for <span class="math inline">\(s=1\)</span> is used to
+obtain the general case.</p>
+<section id="S6.SS1"><h3>6.1. Formulas for inner products</h3>
+<p>In this subsection we obtain explicit formulas for the inner products
+<span class="math display">\[e_{k,(r^s)} := \langle \psi^{(r^s)}, \chi^{(1^k) \oplus (n-k)} \rangle
+    \quad (0 \le k \le n).\]</span>
+Recall that, by Equation&nbsp;(<a href="#E9">9</a>),
+the sequences <span class="math inline">\(\{m_k\}_{k=0}^{n-1}\)</span> and <span class="math inline">\(\{e_k\}_{k=0}^{n}\)</span>
+determine each other, via the relations
+<span class="math display">\[e_k = m_k+m_{k-1}
+    \text{ and }
+    m_k = \sum_{i=0}^k (-1)^{k-i} e_i
+    \qquad (0 \le k \le n),\]</span>
+where <span class="math inline">\(m_k := 0\)</span> for <span class="math inline">\(k = -1\)</span> and <span class="math inline">\(k = n\)</span>.
+Nota bene, these multiplicities depend on <span class="math inline">\(r\)</span> and <span class="math inline">\(s\)</span>
+but this dependence is suppressed in the notation.</p>
+<div class="ltx_theorem" id="S6.Thm1"><h6 class="ltx_title ltx_title_theorem">Definition 6.1.</h6>
+<p>For given non-negative integers <span class="math inline">\(i\)</span>, <span class="math inline">\(r\)</span> and <span class="math inline">\(s\)</span>, let
+    <span class="math display">\[P_{r,s}(i)
+        := \left\{ \gamma=(\gamma_1,\ldots,\gamma_s) :
+        \sum_{\ell = 1}^{s} \gamma_\ell = i,\, r \ge \gamma_1 \ge \gamma_2 \ge
+\ldots \ge \gamma_s \ge 0 \right\}\]</span>
+    denote the set of all partitions of <span class="math inline">\(i\)</span> into at most <span class="math inline">\(s\)</span> parts, each of size
+at most <span class="math inline">\(r\)</span>.
+    Denote the multiplicity of <span class="math inline">\(j\)</span> in <span class="math inline">\(\gamma \in P_{r,s}(i)\)</span> by
+    <span class="math inline">\(k_j(\gamma) := |\{1 \leq \ell \leq s \mid \gamma_\ell=j\}|\)</span>.</p>
+</div>
+<figure id="F1"><img src="../assets/papers/opac-017b-fig2.svg" alt="The Young diagram of the partition (5,3,3,2,0), shaded grey inside a rectangle of five rows and six columns." width="127" height="103" loading="lazy"><figcaption>Figure 1. The partition <span class="math inline">\(\gamma = (5,3,3,2,0) \in P_{6,5}(13)\)</span></figcaption></figure>
+<div class="ltx_theorem" id="S6.Thm2"><h6 class="ltx_title ltx_title_theorem">Example 6.2.</h6>
+<p>Let <span class="math inline">\(r=6\)</span>, <span class="math inline">\(s=5\)</span> and <span class="math inline">\(i=13\)</span>.
+    Then <span class="math inline">\(\gamma=(5,3,3,2,0)\in P_{6,5}(13)\)</span> is a partition of <span class="math inline">\(13\)</span> with at most
+<span class="math inline">\(5\)</span> parts, each of size at most <span class="math inline">\(6\)</span>;
+    see Figure&nbsp;<a href="#F1">1</a>.
+    The multiplicities of the parts are
+    <span class="math inline">\(k_0(\gamma) = 1\)</span>,
+    <span class="math inline">\(k_1(\gamma) = 0\)</span>,
+    <span class="math inline">\(k_2(\gamma) = 1\)</span>,
+    <span class="math inline">\(k_3(\gamma) = 2\)</span>,
+    <span class="math inline">\(k_4(\gamma) = 0\)</span>,
+    <span class="math inline">\(k_5(\gamma) = 1\)</span>,
+    and <span class="math inline">\(k_6(\gamma) = 0\)</span>.</p>
+</div>
+<p>Recall <span class="math inline">\(f_j(r)\)</span> from Definition&nbsp;<a href="#S5.Thm3">5.3</a>.
+The main result of this subsection is the following formula.</p>
+<div class="ltx_theorem ltx_plain" id="S6.Thm3"><h6 class="ltx_title ltx_title_theorem">Theorem 6.3.</h6>
+<p>For every <span class="math inline">\(s\geq 1\)</span> and <span class="math inline">\(i\geq 0\)</span> we have</p>
+<p><span class="math display">\[\begin{aligned}
+        e_{i,(r^s)}
+        = \langle \psi^{(r^s)}, \chi^{(1^i) \oplus (rs-i)} \rangle
+        &amp;= \sum_{\gamma\in P_{r,s}(i)} \prod_{j \ge 0}
+        (-1)^{(j+1)k_j(\gamma)} \binom{(-1)^{j+1} f_j(r)}{k_j(\gamma)} \\
+        &amp;= \sum_{\substack{k_0, \dots, k_r \ge 0 \\ \sum_j k_j = s \\ \sum_j jk_j
+= i}} \prod_{j = 0}^{r}
+        (-1)^{(j+1)k_j} \binom{(-1)^{j+1} f_j(r)}{k_j}.
+    \end{aligned}\]</span></p>
+<p>In particular, for <span class="math inline">\(s=1\)</span> we have <span class="math inline">\(e_{i,(r)} = f_i(r)\)</span>.</p>
+</div>
+<div class="ltx_theorem" id="S6.Thm4"><h6 class="ltx_title ltx_title_theorem">Remark 6.4.</h6>
+<p>The special case <span class="math inline">\(s=1\)</span> was stated (but not proved) in
+Proposition&nbsp;<a href="#S5.Thm5">5.5</a>.
+    The result in that case is not new, as noted in Remark&nbsp;<a href="#S5.Thm6">5.6</a>.
+    This case
+    shows that <span class="math inline">\(f_i(r) = e_{i,(r)}\)</span> is an inner product of two characters, and is
+therefore always a non-negative integer. The factor
+    <span class="math display">\[(-1)^{(j+1)k_j} \binom{(-1)^{j+1} f_j}{k_j}
+        = \begin{cases}
+             \binom{f_j}{k_j}, &amp;\text{ if } j \text{ is odd;}\\
+             \binom{f_j+k_j-1}{k_j}, &amp;\text{ if } j \text{ is even}\\
+        \end{cases}\]</span>
+    is therefore also a non-negative integer,
+    and is zero if and only if
+    either <span class="math inline">\(j\)</span> is odd and <span class="math inline">\(k_j &gt; f_j\)</span>,
+    or <span class="math inline">\(j\)</span> is even and <span class="math inline">\(k_j &gt; 0 = f_j\)</span>.
+    If <span class="math inline">\(k_j = 0\)</span>, this factor is equal to <span class="math inline">\(1\)</span> and may be ignored.</p>
+</div>
+<p>In order to prove Theorem&nbsp;<a href="#S6.Thm3">6.3</a> we need a formula for a certain
+inner product of characters (Lemma&nbsp;<a href="#S6.Thm6">6.6</a>).</p>
+<p>First recall some notations from Definition&nbsp;<a href="#S1.Thm6">1.6</a>:
+the centralizer <span class="math inline">\(Z_{(r^s)} \cong {\mathbb Z}_r \wr S_s\)</span> of an element of cycle type
+<span class="math inline">\((r^s)\)</span>,
+the linear character <span class="math inline">\(\omega^{(r^s)}\)</span> on <span class="math inline">\(Z_{(r^s)}\)</span>,
+and the higher Lie character
+<span class="math inline">\(\psi^{(r^s)} := \omega^{(r^s)}\uparrow_{Z_{(r^s)}}^{S_n}\)</span>.</p>
+<p>Embed <span class="math inline">\(Z_{(r^s)} \cong {\mathbb Z}_r \wr S_s\)</span> into
+<span class="math inline">\(K_{r,s} \cong S_r \wr S_s \le S_n\)</span>,
+where <span class="math inline">\({\mathbb Z}_r \le S_r\)</span> is generated by a full cycle.
+Denote
+<span class="math display">\[\phi_{r,s} := \omega^{(r^s)}\uparrow_{Z_{(r^s)}}^{K_{r,s}},\]</span>
+so that <span class="math inline">\(\psi^{(r^s)} = \phi_{r,s}\uparrow_{K_{r,s}}^{S_n}\)</span>.</p>
+<div class="ltx_theorem" id="S6.Thm5"><h6 class="ltx_title ltx_title_theorem">Observation 6.5.</h6>
+<p>If <span class="math inline">\(s=s_1+s_2\)</span> then <span class="math inline">\(Z_{(r^{s_1})}\times Z_{(r^{s_2})}\leq Z_{(r^s)}\)</span>,
+<span class="math inline">\(K_{r,s_1}\times K_{r,s_2}\leq K_{r,s}\)</span> and also for the characters
+    <span class="math display">\[\omega^{(r^s)}
+        = \omega^{(r^{s_1})}\otimes\omega^{(r^{s_2})}\text{ and }
+\phi_{r,s}\downarrow^{K_{r,s}}_{K_{r,s_1}\times
+K_{r,s_2}}=\phi_{r,s_1}\otimes\phi_{r,s_2}.\]</span></p>
+</div>
+<p>In the lemma below we express the multiplicity of a certain linear character in a
+restriction of <span class="math inline">\(\phi_{r,s}\)</span>.
+This expression will be used, in the proof of Theorem&nbsp;<a href="#S6.Thm3">6.3</a>, to
+compute <span class="math inline">\(e_{i,(r^s)}\)</span>.</p>
+<p>For every <span class="math inline">\(0\leq j\leq r\)</span>, let
+<span class="math inline">\(R_{r,j} := S_j \times S_{r-j} \le S_r\)</span>, in the natural embedding. Then
+<span class="math display">\[R_{r,j} \wr S_s
+    = K_{r,s} \cap \left( S_{js} \times S_{(r-j)s} \right).\]</span>
+Denote by <span class="math inline">\(1_{S_n}\)</span> the trivial character and by <span class="math inline">\(\varepsilon_{S_n}\)</span> the sign
+character of <span class="math inline">\(S_n\)</span>, so that
+<span class="math display">\[\chi^{(1^k)\oplus(n-k)}=(\varepsilon_{S_{k}}\times 1_{S_{n-k}})\uparrow_{S_k
+\times S_{n-k}}^{S_n}.\]</span>
+Define
+<span class="math display">\[\nu_{r,j,s} := (\varepsilon_{S_{js}} \times 1_{S_{(r-j)s}})
+\downarrow_{R_{r,j}\wr S_s}^{S_{js} \times S_{(r-j)s}}.\]</span>
+This is a linear character on <span class="math inline">\(R_{r,j} \wr S_s\)</span>.</p>
+<div class="ltx_theorem ltx_plain" id="S6.Thm6"><h6 class="ltx_title ltx_title_theorem">Lemma 6.6.</h6>
+<p>For every <span class="math inline">\(0\le j\le r\)</span>,
+    <span class="math inline">\(f_j(r)\)</span> is a non-negative integer and
+    <span class="math display">\[\langle \phi_{r,s}\downarrow_{R_{r,j}\wr S_{s}}^{K_{r,s}},\nu_{r,j,s}
+\rangle
+        = (-1)^{(j+1)s} \binom{(-1)^{j+1} f_j(r)}{s}
+        = \begin{cases}
+            \binom{f_j(r)}{s}, &amp;\text{if } j \text{ is odd;}\\
+            \binom{f_j(r)+s-1}{s}, &amp;\text{if } j \text{ is even.}\\
+        \end{cases}\]</span></p>
+</div>
+<div class="ltx_theorem" id="S6.Thm7"><h6 class="ltx_title ltx_title_theorem">Remark 6.7.</h6>
+<p>As a byproduct, Lemma&nbsp;<a href="#S6.Thm6">6.6</a>
+    provides a new proof of the non-negativity of <span class="math inline">\(f_j(r)\)</span>.
+    Indeed, if <span class="math inline">\(s=1\)</span> then
+    <span class="math inline">\(\langle \phi_{r,1} \downarrow_{R_{r,j}}^{K_{r,1}},\nu_{r,j,1} \rangle =
+f_j(r)\)</span>
+    is clearly a non-negative integer.</p>
+</div>
+<p>The rest of this subsection consists of the proofs of
+Lemma&nbsp;<a href="#S6.Thm6">6.6</a>
+and Theorem&nbsp;<a href="#S6.Thm3">6.3</a>.
+In these proofs
+<span class="math inline">\(r\)</span>, <span class="math inline">\(s\)</span> and <span class="math inline">\(j\)</span> are fixed, unless specified otherwise.
+For convenience, we omit the indices and write
+<span class="math inline">\(Z := Z_{(r^s)}\)</span>,
+<span class="math inline">\(\omega := \omega^{(r^s)}\)</span>,
+<span class="math inline">\(\psi := \psi^{(r^s)}\)</span>,
+<span class="math inline">\(K := K_{r,s}\)</span>,
+<span class="math inline">\(\phi := \phi_{r,s}\)</span>,
+<span class="math inline">\(R := R_{r,j}\)</span>, and
+<span class="math inline">\(\nu := \nu_{r,j,s}\)</span>,</p>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof of Lemma&nbsp;<a href="#S6.Thm6">6.6</a>.</h6>
+<p>The proof consists of two parts.
+    First we determine the character values of the induced character <span class="math inline">\(\phi =
+\omega\uparrow_Z^K\)</span> on the wreath product <span class="math inline">\(K=S_r\wr S_{s}\)</span>; the resulting formula
+is Equation&nbsp;(<a href="#E16">16</a>). In the second part we
+    apply this formula to compute the inner product.</p>
+<p>Let <span class="math inline">\(\zeta: {\mathbb Z}_r \to \mathbb{C}\)</span> be the primitive linear character used to
+define <span class="math inline">\(\omega\)</span>; see Definition&nbsp;<a href="#S1.Thm6">1.6</a>.
+    Recall the explicit formula for an induced character [<a href="#bib.19">19</a>, (5.1)]:
+    For a subgroup <span class="math inline">\(H\leq G\)</span> and a character <span class="math inline">\(\chi\)</span> of <span class="math inline">\(H\)</span>, define <span class="math inline">\(\chi^0 : G
+\to \mathbb{C}\)</span> by <span class="math inline">\(\chi^0(g) = \chi(g)\)</span> if <span class="math inline">\(g\in H\)</span> and <span class="math inline">\(\chi^0(g) = 0\)</span>
+otherwise. Then</p>
+<table class="ltx_eqn_table numbered" id="E15"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\chi\uparrow_H^G(y)
+        = \frac{1}{|H|} \sum_{x\in G} \chi^0(x^{-1}yx)
+        = \sum_{t\in T} \chi^0(t^{-1}yt),\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(15)</span></td></tr></tbody></table>
+<p>where <span class="math inline">\(T\)</span> is a full set of right coset representatives of <span class="math inline">\(H\)</span> in <span class="math inline">\(G\)</span>.</p>
+<p>An element of <span class="math inline">\(K=S_r\wr S_s\)</span> can be represented by an <span class="math inline">\(s\)</span>-tuple of elements
+of <span class="math inline">\(S_r\)</span> and a wreathing permutation from <span class="math inline">\(S_s\)</span>, so
+    <span class="math inline">\(K=\{(x_1,\ldots,x_s;\sigma) \mid x_1,\ldots,x_s \in S_{r},\,\sigma\in S_s\}\)</span>
+    with the product
+    <span class="math inline">\((x_1,\ldots,x_s;\sigma)(y_1,\ldots,y_s;\tau) = (x_1y_{\sigma^{-1}
+(1)},\ldots,x_sy_{\sigma^{-1}(s)};\sigma\tau)\)</span>.
+    A full set of right coset representatives of <span class="math inline">\({\mathbb Z}_r\)</span> in <span class="math inline">\(S_r\)</span> is <span class="math inline">\(S_{r-1}\)</span>
+(in the natural embedding).
+    Hence, a full set of right coset representatives of
+    <span class="math inline">\(Z = {\mathbb Z}_r \wr S_s\)</span> in <span class="math inline">\(K= S_r \wr S_s\)</span> is
+    <span class="math inline">\(T = \{(x_1,\ldots,x_s;1)\mid (\forall i)\, x_i \in S_{r-1}\}\)</span>. For any
+<span class="math inline">\(z_1,\ldots,z_s\in {\mathbb Z}_r\)</span>, the shifted set <span class="math inline">\((z_1,\ldots,z_s;1)T\)</span> is also a full
+set of right coset representatives.
+    Instead of taking the sum over <span class="math inline">\(T\)</span> in (<a href="#E15">15</a>), we will take it
+over the union of all the shifted sets, namely <span class="math inline">\(\{(x_1,\ldots,x_s;1) \vert\,
+(\forall i)\, x_i \in S_r\}\)</span>, and divide by <span class="math inline">\(r^s\)</span>.
+    Since
+    <span class="math display">\[(x_1,\ldots,x_s;1)^{-1} (y_1,\ldots,y_s;\sigma) (x_1,\ldots,x_s;1)
+        = (x_1^{-1}y_1x_{\sigma^{-1}(1)},\ldots,x_s^{-1}y_sx_{\sigma^{-1}
+(s)};\sigma),\]</span>
+    we conclude that,
+    for any <span class="math inline">\(y = (y_1,\ldots,y_s;\sigma) \in K\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        \phi(y)
+        &amp;= \omega\uparrow_Z^K(y_1,\ldots,y_s;\sigma)
+        = \frac{1}{r^s} \sum_{x_1,\ldots,x_s \in S_r}
+\omega^0(x_1^{-1}y_1x_{\sigma^{-1}(1)},\ldots,x_s^{-1}y_sx_{\sigma^{-1}
+(s)};\sigma) \\
+        &amp;= \frac{1}{r^s} \sum_{\substack{x_1,\ldots,x_s \in S_r \\ (\forall i)\,
+x_i^{-1}y_ix_{\sigma^{-1}(i)} \in {\mathbb Z}_r}} \omega(x_1^{-1}y_1x_{\sigma^{-1}
+(1)},\ldots,x_s^{-1}y_sx_{\sigma^{-1}(s)};\sigma) \\
+        &amp;= \frac{1}{r^s} \sum_{\substack{x_1,\ldots,x_s \in S_r \\ (\forall i)\,
+x_i^{-1}y_ix_{\sigma^{-1}(i)} \in {\mathbb Z}_r}} \prod_{i=1}^{s}
+\zeta(x_i^{-1}y_ix_{\sigma^{-1}(i)}).
+    \end{aligned}\]</span></p>
+<p>The factors in the product over <span class="math inline">\(i\)</span> are complex numbers, thus commute. We can
+therefore rearrange them in an order fitting the decomposition of <span class="math inline">\(\sigma^{-1}
+\in S_s\)</span> into disjoint cycles: if
+    <span class="math display">\[\sigma^{-1} = C_1 \cdots C_t\]</span>
+    is a product of <span class="math inline">\(t\)</span> disjoint cycles, choose an element <span class="math inline">\(a_k\)</span> in each cycle
+<span class="math inline">\(C_k\)</span>. Then
+    <span class="math display">\[C_k = (a_k, \sigma^{-1}(a_k), \sigma^{-2}(a_k), \ldots)
+        \qquad (1 \le k \le t).\]</span>
+    Since <span class="math inline">\(\zeta\)</span> is a linear character, cancellation gives</p>
+<p><span class="math display">\[\begin{aligned}
+        \prod_{i \in C_k} \zeta(x_i^{-1}y_ix_{\sigma^{-1}(i)})
+        &amp;= \zeta(x_{a_k}^{-1}y_{a_k}x_{\sigma^{-1}({a_k})})
+        \zeta(x_{\sigma^{-1}({a_k})}^{-1}y_{\sigma^{-1}({a_k})}x_{\sigma^{-2}
+(a_k)})
+        \cdots \\
+        &amp;= \zeta(x_{a_k}^{-1}c_kx_{a_k}),
+    \end{aligned}\]</span></p>
+<p>where
+    <span class="math display">\[c_k := y_{a_k} y_{\sigma^{-1}({a_k})} \cdots \in S_r
+        \qquad (1 \le k \le t).\]</span></p>
+<p>The condition <span class="math inline">\(x_i^{-1}y_ix_{\sigma^{-1}(i)} \in {\mathbb Z}_r\, (\forall i)\)</span> implies
+that the products <span class="math inline">\(x_{a_k}^{-1}c_kx_{a_k}\in {\mathbb Z}_r\, (\forall k)\)</span>.
+    Hence if <span class="math inline">\(\phi(y) \ne 0\)</span> then, necessarily, each cycle-product <span class="math inline">\(c_k \in S_r\)</span>
+must be conjugate to an element of <span class="math inline">\({\mathbb Z}_r\)</span>.
+    Since <span class="math inline">\({\mathbb Z}_r \le S_r\)</span> is generated by a full cycle,
+    a necessary and sufficient condition for <span class="math inline">\(c_k\)</span> to have a conjugate in <span class="math inline">\({\mathbb Z}_r\)</span>
+is that it is a product of disjoint cycles of the same length.</p>
+<p>For any divisor <span class="math inline">\(d\)</span> of <span class="math inline">\(r\)</span>,
+    if <span class="math inline">\(c_k \in S_r\)</span> is a product of disjoint <span class="math inline">\(d\)</span>-cycles
+    and <span class="math inline">\(x_{a_k} \in S_r\)</span> is such that <span class="math inline">\(x_{a_k}^{-1}c_kx_{a_k} \in {\mathbb Z}_r\)</span>,
+    then the value of <span class="math inline">\(\zeta(x_{a_k}^{-1}c_kx_{a_k})\)</span> is a primitive <span class="math inline">\(d\)</span>-th root
+of unity. By varying the conjugating element <span class="math inline">\(x_{a_k}\)</span>, each element of <span class="math inline">\({\mathbb Z}_r\)</span>
+of order <span class="math inline">\(d\)</span> is obtained with the same multiplicity <span class="math inline">\(|Z_{(d^{r/d})}| = (r/d)!
+d^{r/d}\)</span>.
+    The other <span class="math inline">\(x_i\)</span>’s, for <span class="math inline">\(i \in C_k \setminus \{a_k\}\)</span>, are arbitrary, as long
+as <span class="math inline">\(x_i^{-1}y_ix_{\sigma^{-1}(i)}\in {\mathbb Z}_r\,(\forall i)\)</span>. There are <span class="math inline">\(r^{\ell_k -
+1}\)</span> such choices, where <span class="math inline">\(\ell_k\)</span> is the length of the cycle <span class="math inline">\(C_k\)</span>.
+    We conclude that, for any <span class="math inline">\(y \in K\)</span> for which <span class="math inline">\(c_k \in S_r\)</span> is a product of
+disjoint <span class="math inline">\(d_k\)</span>-cycles <span class="math inline">\((1 \le k \le t)\)</span>,
+    <span class="math display">\[\phi(y) = \frac{1}{r^s} \prod_{k=1}^{t}
+        (r/d_k)! d_k^{r/d_k} r^{\ell_k - 1}
+        \sum_{z \in {\mathbb Z}_r \,:\, o(z) = d_k} \zeta(z).\]</span>
+    If <span class="math inline">\(g\)</span> is a generator of <span class="math inline">\({\mathbb Z}_r\)</span>, then <span class="math inline">\(o(g^m) = d\)</span> if and only if <span class="math inline">\(m = jr/d\)</span>
+for some integer <span class="math inline">\(j\)</span> coprime to <span class="math inline">\(d\)</span>.
+    It follows that
+    <span class="math display">\[\sum_{z \in {\mathbb Z}_r \,:\, o(z) = d} \zeta(z)
+        = \sum_{0 \le j &lt; d \,:\, (j,d) = 1} \zeta(g^{jr/d})
+        = \mu(d).\]</span>
+    Since <span class="math inline">\(\sum_{k=1}^{t} (\ell_k - 1) = s-t\)</span>,
+    we now have an explicit formula for the values of <span class="math inline">\(\phi\)</span>:</p>
+<table class="ltx_eqn_table numbered" id="E16"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\phi(y) =
+           \begin{cases}\displaystyle
+               \prod_{k=1}^{t} \frac{\mu(d_k) d_k^{r/d_k} (r/d_k)!}{r},
+               &amp;\text{if } c_k \text{ is a product of disjoint } d_k \text{-
+cycles } (\forall k); \\
+               0, &amp;\text{otherwise.}
+           \end{cases}\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(16)</span></td></tr></tbody></table>
+<p>To determine the inner product <span class="math inline">\(\langle \phi\downarrow_{R\wr
+S_{s}}^K,\nu\rangle\)</span> we evaluate the linear character&nbsp;<span class="math inline">\(\nu\)</span> on&nbsp;<span class="math inline">\(R\wr S_{s}\)</span>.
+     Let <span class="math inline">\(y = (v_1z_1,\ldots, v_sz_s; \sigma)\in R\wr S_s\)</span>,
+     where <span class="math inline">\(v_i\in S_j, z_i\in S_{r-j}\)</span> <span class="math inline">\((1 \le i \le s)\)</span> and <span class="math inline">\(\sigma\in S_s\)</span>.
+Then, by the definition of <span class="math inline">\(\nu\)</span>,
+     <span class="math display">\[\nu(y)
+         = \nu(v_1z_1,\ldots, v_sz_s; \sigma)
+         = \operatorname{sgn}(\sigma)^j
+         \prod_{i=1}^s \varepsilon(v_i)\]</span>
+     where <span class="math inline">\(\operatorname{sgn}(\sigma)\)</span> denotes the sign of <span class="math inline">\(\sigma \in S_s\)</span>.
+     We obtain</p>
+<p><span class="math display">\[\begin{aligned}
+         \langle \phi\downarrow_{R\wr S_{s}}^K,\nu\rangle
+         &amp;= \frac{1}{|R\wr S_{s}|}
+         \sum_{(v_1 z_1,\ldots,v_s z_s;\sigma) \in R\wr S_{s}}
+         \phi(v_1 z_1,\ldots,v_s z_s;\sigma)
+         \nu(v_1 z_1,\ldots,v_s z_s;\sigma) \\
+         &amp;= \frac{1}{s!} \sum_{\sigma\in S_s}
+         \frac{\operatorname{sgn}(\sigma)^j}{(j!(r-j)!)^s}
+         \sum_{\substack{v_1,\ldots ,v_s \in S_j \\ z_1,\ldots, z_s \in S_{r-j}}}
+         \phi(v_1z_1,\ldots,v_sz_s;\sigma)
+         \prod_{i=1}^s \varepsilon(v_i).
+     \end{aligned}\]</span></p>
+<p>By Equation&nbsp;(<a href="#E16">16</a>),
+     for each nonzero summand and each cycle <span class="math inline">\(C_k\)</span> of <span class="math inline">\(\sigma^{-1}\)</span> <span class="math inline">\((1 \le k \le
+t)\)</span>,
+     the cycle-product <span class="math inline">\(c_k \in R \le S_r\)</span> of <span class="math inline">\(y\)</span> has cycle type <span class="math inline">\(d_k^{r/d_k}\)</span>,
+and its restrictions to <span class="math inline">\(S_j\)</span> and <span class="math inline">\(S_{r-j}\)</span> have cycle types <span class="math inline">\(d_k^{j/{d_k}}\)</span> and
+<span class="math inline">\(d_k^{(r-j)/{d_k}}\)</span>, respectively.
+    In particular, <span class="math inline">\(d_k | (r,j)\)</span>.
+    It follows that the sign
+    <span class="math display">\[\prod_{i=1}^s \varepsilon(v_i)
+        = \prod_{k=1}^{t} (-1)^{(d_k+1)j/d_k}.\]</span>
+    For any <span class="math inline">\(d | (r,j)\)</span>,
+    let <span class="math inline">\(n_d\)</span> denote the number of elements of <span class="math inline">\(R\)</span> which are products of disjoint
+<span class="math inline">\(d\)</span>-cycles.
+    If <span class="math inline">\(C_k\)</span> has length <span class="math inline">\(\ell_k\)</span>, then
+    the cycle-product <span class="math inline">\(c_k\)</span> can be a product of disjoint <span class="math inline">\(d_k\)</span>-cycles in exactly
+<span class="math inline">\((j!(r-j)!)^{\ell_k-1}n_{d_k}\)</span> ways.
+    The choices of <span class="math inline">\(d_k\)</span> for different cycles <span class="math inline">\(C_k\)</span> are independent; the only
+restriction is <span class="math inline">\(d_k|(r,j)\)</span>.
+    Using again the equality <span class="math inline">\(\sum_{k=1}^{t} (\ell_k - 1) = s-t\)</span> and
+Equation&nbsp;(<a href="#E16">16</a>),
+    we obtain</p>
+<p><span class="math display">\[\begin{aligned}
+        \langle \phi\downarrow_{R\wr S_{s}}^K,\nu \rangle
+        &amp;= \frac{1}{s!} \sum_{\sigma\in S_s}
+        \frac{\operatorname{sgn}(\sigma)^j}{(j!(r-j)!)^s}
+        \sum_{\substack{v_1,\ldots ,v_s \in S_j \\ z_1,\ldots, z_s \in S_{r-j}}}
+        \phi(v_1z_1,\ldots,v_sz_s;\sigma)
+        \prod_{i=1}^s \varepsilon(v_i) \\
+        &amp;= \frac{1}{s!} \sum_{\sigma\in S_s}
+        \frac{\operatorname{sgn}(\sigma)^j}{(j!(r-j)!)^s}
+        \sum_{d_1,\ldots, d_t | (r,j)}\\
+        &amp;\, \qquad\qquad\qquad\quad
+        \prod_{k=1}^{t}
+        \frac{(j!(r-j)!)^{\ell_k-1} n_{d_k} \mu(d_k) d_k^{r/d_k} (r/d_k)!
+(-1)^{(d_k+1)j/d_k}}{r} \\
+        &amp;= \frac{1}{s!} \sum_{\sigma\in S_s}
+        \frac{\operatorname{sgn}(\sigma)^j}{(j!(r-j)!)^t}
+        \sum_{d_1,\ldots, d_t | (r,j)}
+        \prod_{k=1}^{t}
+        \frac{n_{d_k} \mu(d_k) d_k^{r/d_k} (r/d_k)! (-1)^{(d_k+1)j/d_k}}{r} \\
+        &amp;= \frac{1}{s!} \sum_{\sigma \in S_s}
+        \frac{\operatorname{sgn}(\sigma)^j}{(j!(r-j)!)^t}
+        \left( \sum_{d|(r,j)} \frac{n_d \mu(d)d^{r/d}(r/d)! (-1)^{(d+1)j/d}}{r}
+\right)^t.
+    \end{aligned}\]</span></p>
+<p>Of course, the number of elements of <span class="math inline">\(R = S_j \times S_{r-j}\)</span> which are
+products of disjoint <span class="math inline">\(d\)</span>-cycles is
+    <span class="math display">\[n_d
+        = \frac{j!}{d^{j/d} (j/d)!} \cdot \frac{(r-j)!}{d^{(r-j)/d} ((r-j)/d)!}
+        = \frac{j!(r-j)!}{d^{r/d}(j/d)!((r-j)/d)!}.\]</span>
+    Putting everything together
+    and recalling that <span class="math inline">\(t = \operatorname{cyc}(\sigma)\)</span> is the number of cycles of <span class="math inline">\(\sigma\)</span>,
+    we obtain by Definition&nbsp;<a href="#S5.Thm3">5.3</a></p>
+<p><span class="math display">\[\begin{aligned}
+        \langle \phi\downarrow_{R \wr S_{s}}^K,\nu \rangle
+        &amp;= \frac{1}{s!} \sum_{\sigma \in S_s} \operatorname{sgn}(\sigma)^j
+        \left( \sum_{d|(r,j)} \frac{\mu(d)(-1)^{(d+1)j/d}}{r} \binom{r/d}{j/d}
+\right)^{\operatorname{cyc}(\sigma)} \\
+        &amp;= \frac{1}{s!} \sum_{\sigma \in S_s} \operatorname{sgn}(\sigma)^j
+f_j(r)^{\operatorname{cyc}(\sigma)}.
+    \end{aligned}\]</span></p>
+<p>In particular, if <span class="math inline">\(s=1\)</span> then <span class="math inline">\(f = \langle \phi\downarrow_R^K,\nu \rangle\)</span>
+    is a non-negative integer.</p>
+<p>Finally, by&nbsp;[<a href="#bib.32">32</a>, Proposition 1.3.4], for any <span class="math inline">\(s \ge 0\)</span> and
+indeterminate <span class="math inline">\(x\)</span>,
+    <span class="math display">\[\frac{1}{s!} \sum_{\sigma \in S_s} x^{\operatorname{cyc}(\sigma)}
+        = \binom{x+s-1}{s}.\]</span>
+    Substituting <span class="math inline">\(-x\)</span> for <span class="math inline">\(x\)</span> and noting that
+    <span class="math inline">\(\operatorname{sgn}(\sigma) = (-1)^{s-\operatorname{cyc}(\sigma)}\)</span>, we get
+    <span class="math display">\[\frac{1}{s!} \sum_{\sigma \in S_s} \operatorname{sgn}(\sigma) x^{\operatorname{cyc}(\sigma)}
+        = \binom{x}{s}.\]</span>
+    This yields the desired formula,
+    depending on the parity of <span class="math inline">\(j\)</span>,
+    for <span class="math inline">\(\langle \phi\downarrow_{R \wr S_{s}}^K,\nu \rangle\)</span>.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<p>To prove Theorem&nbsp;<a href="#S6.Thm3">6.3</a> we need a final ingredient, a
+combinatorial parametrization of
+<span class="math inline">\((S_r\wr S_s,S_i\times S_{rs-i})\)</span> double cosets of <span class="math inline">\(S_{rs}\)</span> by partitions.</p>
+<p>Recall Definition&nbsp;<a href="#S6.Thm1">6.1</a>.
+The idea and definition of <span class="math inline">\(P_{r,s}(i)\)</span> actually appear
+already in the work of Giannelli&nbsp;[<a href="#bib.16">16</a>],
+in a similar context but without explicit reference to double cosets or Mackey’s
+formula;
+see Definitions&nbsp;2.8–2.10 and Proposition&nbsp;2.11 there.</p>
+<p>An example of a partition of <span class="math inline">\(13\)</span> representing a certain <span class="math inline">\((S_6\wr
+S_5,S_{13}\times S_{17})\)</span> double coset appears in Figure&nbsp;<a href="#F1">1</a>.</p>
+<div class="ltx_theorem ltx_plain" id="S6.Thm8"><h6 class="ltx_title ltx_title_theorem">Lemma 6.8.</h6>
+<p>Let <span class="math inline">\(n = rs\)</span>, <span class="math inline">\(K = K_{r,s} \cong S_r \wr S_s \le S_n\)</span>.
+    There is a bijection between the <span class="math inline">\((K,S_i\times S_{n-i})\)</span> double cosets of
+<span class="math inline">\(S_n\)</span> and <span class="math inline">\(P_{r,s}(i)\)</span>, the set of partitions of <span class="math inline">\(i\)</span> into at most <span class="math inline">\(s\)</span> parts, all
+of size at most <span class="math inline">\(r\)</span>.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>To describe the bijection from <span class="math inline">\(K\backslash S_n/(S_i \times S_{n-i})\)</span> to
+<span class="math inline">\(P_{r,s}(i)\)</span> explicitly,
+    first fix the underlying decomposition <span class="math inline">\(\{1, \ldots, n\} = \{1,\ldots,i\}
+\cup \{i+1,\ldots, n\}\)</span> for the action of <span class="math inline">\(S_i\times S_{n-i}\)</span>.
+    The left cosets in <span class="math inline">\(S_n/(S_i \times S_{n-i})\)</span> are clearly in bijection with
+the subsets of size <span class="math inline">\(i\)</span> in <span class="math inline">\(\{1, \ldots, n\}\)</span>:
+    <span class="math display">\[g(S_i \times S_{n-i}) \longleftrightarrow g(\{1, \ldots, i\}).\]</span>
+    Now fix a decomposition for the action of <span class="math inline">\(K \cong S_r \wr S_s\)</span>:
+    <span class="math inline">\(\{1, \ldots, n\} = B_1 \cup \ldots \cup B_s\)</span>,
+    where <span class="math inline">\(B_j := \{(j-1)r+1,(j-1)r+2,\ldots,(j-1)r+r\}\)</span> <span class="math inline">\((j = 1,\ldots,s)\)</span>.
+    The elements of <span class="math inline">\(S_s\)</span> permute these blocks,
+    and each of the <span class="math inline">\(s\)</span> copies of <span class="math inline">\(S_r\)</span> acts on one of the blocks.
+    Given <span class="math inline">\(g \in S_n\)</span>, we map the double coset <span class="math inline">\(K g (S_i \times S_{n-i})\)</span> to the
+partition <span class="math inline">\(\gamma\)</span> which is the non-increasing rearrangement of the sequence
+    <span class="math display">\[(\left|B_1 \cap g(\{1,\ldots,i\})\right|, \ldots, \left|B_s \cap g(\{1,\ldots,i\})\right|).\]</span>
+    This sequence consists of <span class="math inline">\(s\)</span> non-negative integers, each at most <span class="math inline">\(r\)</span>, which
+sum up to <span class="math inline">\(i\)</span>. Thus <span class="math inline">\(\gamma \in P_{r,s}(i)\)</span>.
+    We will show that this map is a bijection.</p>
+<p>For arbitrary <span class="math inline">\(x\in K\)</span> and <span class="math inline">\(y\in S_i\times S_{n-i}\)</span> we have,
+    for each <span class="math inline">\(1 \le j \le s\)</span>,
+    <span class="math display">\[\left|B_j \cap xgy(\{1,\ldots,i\})\right|
+        = \left|B_j \cap xg(\{1,\ldots,i\})\right|
+        = \left|x^{-1}(B_j) \cap g(\{1,\ldots,i\})\right|.\]</span>
+    The element <span class="math inline">\(x^{-1} \in K = S_r \wr S_s\)</span> permutes the blocks and permutes the
+elements of each block. This shows that the mapping <span class="math inline">\(Kg(S_i \times S_{n-i})
+\mapsto \gamma\)</span> is well defined.</p>
+<p>The mapping from <span class="math inline">\(K\backslash S_n/(S_i \times S_{n-i})\)</span> to <span class="math inline">\(P_{r,s}(i)\)</span> is
+clearly onto, since
+    for each partition <span class="math inline">\(\gamma = (a_1,\ldots,a_s) \in P_{r,s}(i)\)</span> there exists a
+permutation <span class="math inline">\(g \in S_n\)</span> such that <span class="math inline">\(\left|B_j \cap g(\{1,\ldots,i\})\right| = a_j\)</span> <span class="math inline">\((1
+\le j \le s)\)</span>.</p>
+<p>Finally, if <span class="math inline">\(K g_1 (S_i \times S_{n-i})\)</span> and <span class="math inline">\(K g_2 (S_i \times S_{n-i})\)</span> are
+mapped to the same partition&nbsp;<span class="math inline">\(\gamma\)</span>, then there exists a permutation <span class="math inline">\(\pi \in
+S_s\)</span> satisfying
+    <span class="math display">\[\left|B_j \cap g_1(\{1,\ldots,i\})\right|
+        = \left|B_{\pi(j)} \cap g_2(\{1,\ldots,i\})\right|
+        \qquad (1 \le j \le s).\]</span>
+    Therefore there exist an element <span class="math inline">\(x \in K = S_r \wr S_s\)</span> such that
+    <span class="math display">\[B_j \cap g_1(\{1,\ldots,i\})
+        = B_j \cap xg_2(\{1,\ldots,i\})
+        \qquad (1 \le j \le s).\]</span>
+    It follows that
+    <span class="math display">\[g_1(\{1,\ldots,i\}) = xg_2(\{1,\ldots,i\}),\]</span>
+    and therefore <span class="math inline">\(g_1 = xg_2y\)</span> for a suitable permutation <span class="math inline">\(y \in S_i \times
+S_{n-i}\)</span>.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<p>We are now ready to prove Theorem&nbsp;<a href="#S6.Thm3">6.3</a>.
+The proof applies Lemma&nbsp;<a href="#S6.Thm8">6.8</a> and the explicit bijection
+described in its proof, combined with
+Lemma&nbsp;<a href="#S6.Thm6">6.6</a>.</p>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof of Theorem&nbsp;<a href="#S6.Thm3">6.3</a>.</h6>
+<p>Recall that <span class="math inline">\(n=rs\)</span>,
+    <span class="math inline">\(K=K_{r,s}\cong S_r\wr S_s\leq S_n\)</span> and
+    <span class="math inline">\(\psi = \phi\uparrow_K^{S_n}\)</span>.
+    By Frobenius reciprocity (twice) and
+    Mackey’s formula&nbsp;[<a href="#bib.19">19</a>, (5.2), Problem (5.6)],</p>
+<table class="ltx_eqn_table numbered" id="E17"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\begin{split}
+        e_i
+        &amp;= \langle \psi, \chi^{(1^i) \oplus (n-i)} \rangle
+        = \langle \phi\uparrow_K^{S_n}, (\varepsilon_{S_i} \times 1_{S_{n-i}})\uparrow_{S_i \times S_{n-i}}^{S_n} \rangle \\
+        &amp;= \langle {\phi\uparrow_K^{S_n}}\downarrow_{S_i \times S_{n-i}}^{S_n},
+\varepsilon_{S_i}\times 1_{S_{n-i}} \rangle \\
+        &amp;=
+        \sum_{[g] \in K \backslash S_n / (S_i \times S_{n-i})}
+        \langle \phi^g\downarrow^{K^g}_{K^g \cap (S_i \times S_{n-i})}\uparrow_{K^g \cap (S_i \times S_{n-i})}^{S_i \times S_{n-i}},
+\varepsilon_{S_i} \times 1_{S_{n-i}} \rangle \\
+        &amp;=
+        \sum_{[g] \in K \backslash S_n / (S_i \times S_{n-i})}
+        \langle \phi^g\downarrow^{K^g}_{K^g \cap (S_i \times S_{n-i})},
+(\varepsilon_{S_i} \times 1_{S_{n-i}})\downarrow^{S_i \times S_{n-i}}_{K^g \cap
+(S_i \times S_{n-i})} \rangle.
+    \end{split}\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(17)</span></td></tr></tbody></table>
+<p>The above sums are indexed by the <span class="math inline">\((K,S_i\times S_{n-i})\)</span> double cosets in
+<span class="math inline">\(S_n\)</span>.
+    For each representative <span class="math inline">\(g\)</span> of a double coset,
+    <span class="math inline">\(K^g := g^{-1}Kg\)</span> is the corresponding conjugate of <span class="math inline">\(K\)</span>
+    and <span class="math inline">\(\phi^g\)</span> is the character on <span class="math inline">\(K^g\)</span> defined by
+    <span class="math inline">\(\phi^g(g^{-1}kg) := \phi(k)\)</span> for all <span class="math inline">\(k \in K\)</span>.</p>
+<p>By Lemma&nbsp;<a href="#S6.Thm8">6.8</a>,
+    these double cosets are parametrized by the partitions in <span class="math inline">\(P_{r,s}(i)\)</span>. Let
+us determine the summand of (<a href="#E17">17</a>)
+    corresponding to a partition <span class="math inline">\(\gamma\in P_{r,s}(i)\)</span> in which part <span class="math inline">\(j\)</span> occurs
+with multiplicity <span class="math inline">\(k_j = k_j(\gamma)\)</span> <span class="math inline">\((0 \le j \le r)\)</span>.
+    By the bijection described in the proof of Lemma&nbsp;<a href="#S6.Thm8">6.8</a>,
+    <span class="math display">\[k_j = \left|\{t \,:\, \left|B_t \cap g(\{1, \ldots, i\})\right| = j\}\right|
+        \qquad (0 \le j \le r),\]</span>
+    where <span class="math inline">\(B_t := \{(t-1)r+1,\ldots,(t-1)r+r\}\)</span> <span class="math inline">\((1 \le t \le s)\)</span>. Thus
+    <span class="math display">\[K^g \cap (S_i \times S_{n-i})
+        \cong (R_{r,0} \wr S_{k_0}) \times (R_{r,1} \wr S_{k_1}) \times \cdots
+\times (R_{r,r}\wr S_{k_r}),\]</span>
+    where <span class="math inline">\(R_{r,j} = S_j \times S_{r-j}\)</span>, as above. In particular,</p>
+<p><span class="math display">\[\begin{aligned}
+        (\varepsilon_{S_i} \times 1_{S_{n-i}})\downarrow^{S_i \times S_{n-i}}_{K^g \cap (S_i \times S_{n-i})}
+        &amp;= \bigotimes_j (\varepsilon_{S_{jk_j}} \times 1_{S_{(r-j)k_j}})\downarrow^{S_{jk_j} \times S_{(r-j)k_j}}_{R_{r,j}\wr S_{k_j}}
+        = \bigotimes_j \nu_{r,j,k_j}.
+    \end{aligned}\]</span></p>
+<p>Note that, by Observation&nbsp;<a href="#S6.Thm5">6.5</a>, <span class="math inline">\(\phi_{r,s}\)</span> factors
+similarly.
+    Therefore the corresponding summand in&nbsp;(<a href="#E17">17</a>) is</p>
+<table class="ltx_eqn_table numbered" id="E18"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\langle \phi^g\downarrow^{K^g}_{K^g \cap (S_i \times S_{n-i})},
+        (\varepsilon_{S_i} \times 1_{S_{n-i}})\downarrow^{S_i \times S_{n-i}}_{K^g \cap (S_i \times S_{n-i})} \rangle
+        = \prod_{j=0}^{r} \langle \phi_{r,k_j}\downarrow^{S_r\wr
+S_{k_j}}_{R_{r,j}\wr S_{k_j}}, \nu_{r,j,k_j} \rangle.\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(18)</span></td></tr></tbody></table>
+<p>We have already computed these inner products in
+Lemma&nbsp;<a href="#S6.Thm6">6.6</a>.
+    By (<a href="#E17">17</a>), (<a href="#E18">18</a>),
+Lemma&nbsp;<a href="#S6.Thm6">6.6</a>
+    and Definition&nbsp;<a href="#S5.Thm3">5.3</a> we obtain
+    <span class="math display">\[e_{i,(r^s)}
+        = \langle \phi\uparrow_K^{S_n}, (\varepsilon_{S_i} \times 1_{S_{n-i}})\uparrow_{S_i \times S_{n-i}}^{S_n} \rangle
+        = \sum_{\gamma\in P_{r,s}(i)} \prod_{j=0}^{r}
+        (-1)^{(j+1)k_j(\gamma)} \binom{(-1)^{j+1} f_j(r)}{k_j(\gamma)},\]</span>
+    as claimed.
+    If <span class="math inline">\(s=1\)</span> then <span class="math inline">\(P_{r,1}(i)\)</span> contains (for <span class="math inline">\(0 \le i \le r\)</span>)
+    a unique partition <span class="math inline">\(\gamma = (i)\)</span>, for which <span class="math inline">\(k_i(\gamma) = 1\)</span> is the unique
+nonzero multiplicity. Thus, in this case,
+    <span class="math display">\[e_{i,(r)}
+        = (-1)^{i+1} \binom{(-1)^{i+1}f_i(r)}{1}
+        = f_i(r).\]</span></p>
+<p class="qed" aria-label="End of proof">□</p></div>
+</section>
+<section id="S6.SS2"><h3>6.2. A product formula</h3>
+<p>Now we derive a restatement of Theorem&nbsp;<a href="#S6.Thm3">6.3</a> as a product
+formula for formal power series.</p>
+<div class="ltx_theorem ltx_plain" id="S6.Thm9"><h6 class="ltx_title ltx_title_theorem">Corollary 6.9.</h6>
+<p>For a positive integer <span class="math inline">\(r\)</span>, define the formal power series
+    <span class="math display">\[E_r(x,y) := \sum_{i,s \ge 0} e_{i,(r^s)} x^i y^s.\]</span>
+    Then
+    <span class="math display">\[E_r(x,y)
+         = \prod_{j=0}^{r} (1 - (-x)^j y)^{(-1)^{j+1}f_j(r)}.\]</span></p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>Recall the following formal power series expansion, valid for any integer
+<span class="math inline">\(f\)</span>:
+     <span class="math display">\[(1+t)^{f} = \sum_{n=0}^\infty \binom{f}{n} t^n.\]</span>
+     By Theorem&nbsp;<a href="#S6.Thm3">6.3</a>,
+     with the obvious extension for <span class="math inline">\(s=0\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+         E_r(x,y)
+         &amp;= \sum_{i,s \ge 0} \left(
+         \sum_{\substack{k_0,\ldots,k_r \ge 0 \\ \sum_j k_j=s \\ \sum_j jk_j = i}}
+         \prod_{j = 0}^{r}
+         (-1)^{(j+1)k_j} \binom{(-1)^{j+1} f_j(r)}{k_j}
+         \right) x^i y^s \\
+         &amp;= \prod_{j=0}^{r} \sum_{k_j=0}^\infty
+         (-1)^{(j+1)k_j} \binom{(-1)^{j+1} f_j(r)}{k_j}
+         x^{jk_j} y^{k_j} \\
+         &amp;= \prod_{j=0}^{r} (1 + (-1)^{j+1} x^j y)^{(-1)^{j+1}f_j(r)},
+     \end{aligned}\]</span></p>
+<p>as required.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_theorem" id="S6.Thm10"><h6 class="ltx_title ltx_title_theorem">Remark 6.10.</h6>
+<p>For small <span class="math inline">\(r\)</span> and arbitrary <span class="math inline">\(s\)</span>, Corollary&nbsp;<a href="#S6.Thm9">6.9</a> enables
+us to determine explicitly the hook-multiplicities <span class="math inline">\(m_{i,(r^s)}\)</span>.
+    This is done by recalling Equation&nbsp;(<a href="#E9">9</a>) and the fact that,
+by definition, <span class="math inline">\(e_{i,(r^s)}\)</span> is the coefficient of <span class="math inline">\(x^i y^s\)</span> in <span class="math inline">\(E_r(x,y)\)</span>.
+    For example, by Corollary&nbsp;<a href="#S6.Thm9">6.9</a> and
+Observation&nbsp;<a href="#S5.Thm4">5.4</a>,
+    <span class="math inline">\(E_2(x,y) = E_3(x,y) = (1+xy)(1-x^2y)^{-1}\)</span>.
+    Thus, for <span class="math inline">\(r \in \{2,3\}\)</span> and any <span class="math inline">\(s \ge 1\)</span>, the value of <span class="math inline">\(e_{i,(r^s)}\)</span> is
+<span class="math inline">\(1\)</span> for <span class="math inline">\(i \in \{2s-1,2s\}\)</span> and zero otherwise.
+    Combining this with Equation&nbsp;(<a href="#E9">9</a>),
+    it follows that, for <span class="math inline">\(r \in \{2,3\}\)</span> and <span class="math inline">\(s \ge 1\)</span>, the hook multiplicity
+<span class="math inline">\(m_{i,(r^s)}\)</span>
+    is 1 for <span class="math inline">\(i = 2s-1\)</span> and zero otherwise.</p>
+</div>
+</section>
+<section id="S6.SS3"><h3>6.3. Non-negativity</h3>
+<p>Now we are ready to prove Theorem&nbsp;<a href="#S1.Thm10">1.10</a>.</p>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof of Theorem&nbsp;<a href="#S1.Thm10">1.10</a>.</h6>
+<p>Assume that <span class="math inline">\(r\)</span> is not square-free.
+        Recall, from Definition&nbsp;<a href="#S5.Thm7">5.7</a>, the notation <span class="math inline">\(F_r(x) :=
+\sum_{j=0}^{r} f_j(r) x^j\)</span>.
+        By      Proposition&nbsp;<a href="#S5.Thm1">5.1</a> and
+Corollary&nbsp;<a href="#S5.Thm8">5.8</a>
+    we may write <span class="math inline">\(F_r(x) = (1+x)^2 G_r(x)\)</span>, where <span class="math inline">\(G_r(x) = \sum_{j=0}^{r-2}
+g_j(r) x^j\)</span> is a polynomial with non-negative integer coefficients.
+        Let <span class="math inline">\(g_j(r) := 0\)</span> for <span class="math inline">\(j &lt; 0\)</span> or <span class="math inline">\(j &gt; r-2\)</span>. Then
+        <span class="math display">\[f_j(r) = g_j(r) + 2g_{j-1}(r) + g_{j-2}(r)
+           \qquad (\forall j).\]</span>
+    Therefore, by Corollary&nbsp;<a href="#S6.Thm9">6.9</a>,</p>
+<p><span class="math display">\[\begin{split}
+        E_r(x,y)
+        &amp;= \prod_{j \ge 0} (1-(-x)^j y)^{(-1)^{j+1}f_j(r)} \\
+        &amp;= \prod_{j \ge 0} (1-(-x)^j y)^{(-1)^{j+1}(g_j(r) + 2g_{j-1}(r) + g_{j-2}(r))} \\
+        &amp;= \prod_{j \ge 0} \left(
+        \frac{(1 - (-x)^{j} y)(1 - (-x)^{j+2} y)}{(1 - (-x)^{j+1} y)^2}
+\right)^{(-1)^{j+1} g_j(r)}.
+    \end{split}\]</span></p>
+<p>We claim that each factor in
+    this product has the form <span class="math inline">\(1 + (1+x)^2 p_j(x,y)\)</span>, with <span class="math inline">\(p_j(x,y)\)</span> a formal
+power series with non-negative integer coefficients.
+    This implies that <span class="math inline">\((E_r(x,y)-1)/(1+x)^2\)</span> is itself a formal power series with
+non-negative integer coefficients, completing the proof of
+Theorem&nbsp;<a href="#S1.Thm10">1.10</a>.</p>
+<p>Indeed, if <span class="math inline">\(j\)</span> is odd then the corresponding factor is
+    <span class="math display">\[\left( \frac{(1 + x^{j} y)(1 + x^{j+2} y)}{(1 - x^{j+1} y)^2}
+\right)^{g_j(r)}
+        = \left( 1 + \frac{(x+1)^2 x^j y}{(1 - x^{j+1} y)^2} \right)^{g_j(r)},\]</span>
+    where
+    <span class="math display">\[\frac{x^j y}{(1 - x^{j+1} y)^2}
+        = x^j y \cdot \sum_{i \ge 0} (i+1) (x^{j+1} y)^i\]</span>
+    is a formal power series with non-negative integer coefficients.</p>
+<p>Finally, if <span class="math inline">\(j\)</span> is even then the corresponding factor is
+     <span class="math display">\[\left( \frac{(1 + x^{j+1} y)^2}{(1 - x^{j} y)(1 - x^{j+2} y)}
+\right)^{g_j(r)}
+         = \left( 1 + \frac{(x+1)^2 x^j y}{(1 - x^{j} y)(1 - x^{j+2} y)}
+\right)^{g_j(r)},\]</span>
+     where
+     <span class="math display">\[\frac{x^j y}{(1 - x^{j} y)(1 - x^{j+2} y)}
+         = x^j y \cdot \sum_{i \ge 0} (x^{j} y)^i \cdot \sum_{k \ge 0} (x^{j+2}
+y)^k\]</span>
+     is a formal power series with non-negative integer coefficients.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+</section>
+</section>
+<section id="S7"><h2>7. Additional results</h2>
+<section id="S7.SS1"><h3>7.1. Combinatorial identities</h3>
+<p>In this subsection it will be shown that Lemma&nbsp;<a href="#S3.Thm5">3.5</a> and
+Theorem&nbsp;<a href="#S6.Thm3">6.3</a> imply well-known combinatorial identities.</p>
+<p>Recall the <em>major index</em> of a permutation <span class="math inline">\(\pi \in S_n\)</span>,
+<span class="math display">\[\operatorname{maj}(\pi):=\sum\limits_{i\in \operatorname{Des}(\pi)}i.\]</span>
+The following identity is due to
+Garsia&nbsp;[<a href="#bib.13">13</a>]. A purely combinatorial proof was given by
+Wachs&nbsp;[<a href="#bib.40">40</a>].</p>
+<div class="ltx_theorem ltx_plain" id="S7.Thm1"><h6 class="ltx_title ltx_title_theorem">Proposition 7.1 ([<a href="#bib.13">13</a>, Equation 5.8]).</h6>
+<p>For every partition <span class="math inline">\(\lambda\vdash n\)</span>,
+    <span class="math display">\[\sum_{\pi \in \mathcal C_\lambda} \zeta^{\operatorname{maj}(\pi)}
+        = \begin{cases}
+            \mu(r), &amp;\text{if } \lambda = (r^s); \\
+                0, &amp;\text{otherwise },
+                \end{cases}\]</span>
+    where <span class="math inline">\(\zeta\)</span> is a primitive <span class="math inline">\(n\)</span>-th root of unity and <span class="math inline">\(\mu\)</span> is the Möbius
+function.</p>
+</div>
+<p>The following lemma follows from the work of Stembridge&nbsp;[<a href="#bib.34">34</a>].</p>
+<div class="ltx_theorem ltx_plain" id="S7.Thm2"><h6 class="ltx_title ltx_title_theorem">Lemma 7.2.</h6>
+<p>For every Schur-positive set <span class="math inline">\(\mathcal A\subseteq S_n\)</span> with associated <span class="math inline">\(S_n\)</span>-character <span class="math inline">\(\phi := {\operatorname{ch}}^{-1}(\mathcal Q(\mathcal A))\)</span>, the value of <span class="math inline">\(\phi\)</span> at an <span class="math inline">\(n\)</span>-cycle <span class="math inline">\(c\in
+S_n\)</span> is
+    <span class="math display">\[\phi(c) = \sum_{\pi \in \mathcal A} \zeta^{\operatorname{maj}(\pi)},\]</span>
+    where <span class="math inline">\(\zeta\)</span> is a primitive <span class="math inline">\(n\)</span>-th root of unity.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>First, recall
+    the definition of the descent set of standard Young tableaux (SYT)
+    from Equation&nbsp;(<a href="#E3">3</a>). By&nbsp;[<a href="#bib.34">34</a>, Lemma 3.4], for every
+partition <span class="math inline">\(\nu\vdash n\)</span> the value of the irreducible <span class="math inline">\(S_n\)</span>-character <span class="math inline">\(\chi^\nu\)</span>
+at an <span class="math inline">\(n\)</span>-cycle <span class="math inline">\(c\in S_n\)</span> is</p>
+<table class="ltx_eqn_table numbered" id="E19"><tbody><tr><td class="ltx_align_center"><span class="math display">\[\chi^\nu(c)=\sum\limits_{T\in {\rm SYT}(\nu)}\zeta^{\operatorname{maj}(T)}.\]</span></td><td class="ltx_align_right"><span class="ltx_tag ltx_tag_equation">(19)</span></td></tr></tbody></table>
+<p>Let <span class="math inline">\(\mathcal A\subseteq S_n\)</span> be Schur-positive with associated <span class="math inline">\(S_n\)</span>-character
+<span class="math inline">\(\phi\)</span>, i.e.,
+    <span class="math inline">\(\mathcal Q(A)={\operatorname{ch}} (\phi)\)</span>.
+    By Lemma&nbsp;<a href="#S2.Thm3">2.3</a>
+    together with Equation&nbsp;(<a href="#E19">19</a>),
+    <span class="math display">\[\sum_{\pi \in \mathcal A} \zeta^{\operatorname{maj}(\pi)}
+        = \sum_{\nu \vdash n} \langle \mathcal Q(\mathcal A), s_\nu \rangle \sum_{T \in
+{\rm SYT}(\nu)} \zeta^{\operatorname{maj}(T)}
+        = \sum_{\nu \vdash n} \langle \phi, \chi^\nu \rangle \chi^\nu(c)
+        = \phi(c),\]</span>
+    completing the proof.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<p>In light of Lemma&nbsp;<a href="#S7.Thm2">7.2</a> we deduce the following.</p>
+<div class="ltx_theorem ltx_plain" id="S7.Thm3"><h6 class="ltx_title ltx_title_theorem">Corollary 7.3.</h6>
+<p>Lemma&nbsp;<a href="#S3.Thm5">3.5</a> is equivalent to Garsia’s identity
+(Proposition&nbsp;<a href="#S7.Thm1">7.1</a>).</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>By the Gessel–Reutenauer Theorem (Theorem&nbsp;<a href="#S2.Thm10">2.10</a>), for every <span class="math inline">\(\lambda
+\vdash n\)</span>,
+    the conjugacy class of cycle type <span class="math inline">\(\lambda\)</span> is Schur-positive with <span class="math inline">\({\operatorname{ch}}^{-1}
+(\mathcal Q(\mathcal C_\lambda))=\psi^\lambda\)</span>.
+    Letting <span class="math inline">\(\mathcal A = \mathcal C_\lambda\)</span> in Lemma&nbsp;<a href="#S7.Thm2">7.2</a>,
+    Proposition&nbsp;<a href="#S7.Thm1">7.1</a> implies Lemma&nbsp;<a href="#S3.Thm5">3.5</a> and
+vice versa.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<p>There is a combinatorial description, due to Schocker,
+of the multiplicity of an arbitrary irreducible character of <span class="math inline">\(S_n\)</span> in the higher
+Lie character.
+In its full generality it is too complicated to be presented here,
+see&nbsp;[<a href="#bib.29">29</a>] for the details.
+The special case of a full cycle, <span class="math inline">\(\lambda=(n)\)</span> (for which
+<span class="math inline">\(\psi^{(n)} = \omega^{(n)}\uparrow_{{\mathbb Z}_n}^{S_n}\)</span> is the Lie character), is due
+to Kraśkiewicz and Weyman&nbsp;[<a href="#bib.21">21</a>].</p>
+<div class="ltx_theorem ltx_plain" id="S7.Thm4"><h6 class="ltx_title ltx_title_theorem">Theorem 7.4 (Kraśkiewicz–Weyman, see&nbsp;[<a href="#bib.13">13</a>, Theorem 8.4]).</h6>
+<p>For every partition <span class="math inline">\(\nu\vdash n\)</span>, the multiplicity <span class="math inline">\(m_{\nu,(n)} :=
+\langle \psi^{(n)},\chi^{\nu} \rangle\)</span> is equal to the cardinality of the set
+    <span class="math display">\[\{T \in {\rm SYT}(\nu):\ \operatorname{maj}(T) \equiv 1 \pmod n\}.\]</span></p>
+</div>
+<div class="ltx_theorem ltx_plain" id="S7.Thm5"><h6 class="ltx_title ltx_title_theorem">Corollary 7.5.</h6>
+<p>For every <span class="math inline">\(0\leq k\leq n\)</span>, the multiplicity
+    <span class="math inline">\(m_{k,(n)} := \langle \psi^{(n)},\chi^{(n-k,1^k)} \rangle\)</span>
+    is equal to the cardinality of the set
+    <span class="math display">\[\left\{ 1 \le a_1 &lt; \cdots &lt; a_k \le n-1 : \sum_{i=1}^k a_i \equiv 1
+\!\!\!\!\pmod{n} \right\}.\]</span></p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>The map <span class="math inline">\(\operatorname{Des}: {\rm SYT}(n-k,1^k) \rightarrow \binom{[n-1]}{k}\)</span> is a bijection,
+where <span class="math inline">\(\binom{[n-1]}{k}\)</span> denotes the set of all <span class="math inline">\(k\)</span>-subsets of <span class="math inline">\([n-1]\)</span>.
+    The major index of a tableau is the sum of the elements of its descent set.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<p>Consider the following combinatorial identity.</p>
+<div class="ltx_theorem ltx_plain" id="S7.Thm6"><h6 class="ltx_title ltx_title_theorem">Proposition 7.6.</h6>
+<p>For every <span class="math inline">\(0 \le k \le n\)</span>,
+    <span class="math display">\[\left| \left\{ 1 \le a_1 &lt; \cdots &lt; a_k \le n : \sum_{i=1}^k a_i\equiv 1
+\!\!\!\!\pmod{n} \right\} \right|
+        = \sum_{d|(n,k)} \frac{\mu(d)(-1)^{(d+1)k/d}}{n} \binom{n/d}{k/d}.\]</span></p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>Let
+     <span class="math inline">\(H(x,q):=\prod_{i=1}^n(1+xq^i)\)</span>.
+     Writing
+     <span class="math display">\[H(x,q) \equiv \sum_{k=0}^{n} \sum_{t=0}^{n-1} c_{k,t} x^kq^t \mod (q^n-1),\]</span>
+     the cardinality we are interested in is the coefficient <span class="math inline">\(c_{k,1}\)</span> of <span class="math inline">\(x^kq\)</span>.
+     For any <span class="math inline">\(d|n\)</span> and <span class="math inline">\(\eta\)</span> a primitive <span class="math inline">\(d\)</span>-th root of unity (we write <span class="math inline">\(o(\eta)=
+d\)</span>),
+     <span class="math display">\[H(x,\eta)
+         = \prod_{i=1}^n (1+x\eta^i)
+        = \left( \prod_{i=1}^d (1+x\eta^i) \right)^{n/d}
+        = (1-(-x)^d)^{n/d},\]</span>
+    where the last equality holds since both sides are polynomials of the same
+degree, with exactly the same roots and the same constant term.</p>
+<p>Let <span class="math inline">\(\omega\)</span> be a primitive <span class="math inline">\(n\)</span>-th root of unity. Then
+    <span class="math display">\[H(x,\omega^j) = \sum_{t=0}^{n-1} h_t(x)\omega^{jt}
+        \qquad (0 \le j \le n-1),\]</span>
+    where <span class="math inline">\(h_t(x) = \sum_{k=0}^n c_{k,t} x^k\)</span>.
+    Fourier inversion gives</p>
+<p><span class="math display">\[\begin{aligned}
+        \sum_{k=0}^{n} c_{k,1}x^k
+        &amp;= h_1(x)
+        = \frac{1}{n} \sum_{j=0}^{n-1} H(x,\omega^j) \omega^{-j} \\
+        &amp;= \frac{1}{n} \sum_{d|n} (1-(-x)^d)^{n/d}
+        \sum_{j \,:\, o(\omega^j)=d} \omega^{-j} \\
+        &amp;= \frac{1}{n} \sum_{d|n} (1-(-x)^d)^{n/d}
+        \mu(d) \\
+        &amp;= \frac{1}{n} \sum_{k=0}^{n} \sum_{d|(n,k)} \binom{n/d}{k/d}
+(-1)^{(d+1)k/d} x^k \mu(d),
+    \end{aligned}\]</span></p>
+<p>as required.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_theorem" id="S7.Thm7"><h6 class="ltx_title ltx_title_theorem">Observation 7.7.</h6>
+<p>Proposition&nbsp;<a href="#S5.Thm5">5.5</a> is equivalent to
+Proposition&nbsp;<a href="#S7.Thm6">7.6</a>.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>By considering separately the cases <span class="math inline">\(a_k &lt; n\)</span> and <span class="math inline">\(a_k = n\)</span>,
+Corollary&nbsp;<a href="#S7.Thm5">7.5</a> yields
+    <span class="math display">\[\left| \left\{ 1 \le a_1 &lt; \cdots &lt; a_k \le n : \sum_{i=1}^k a_i \equiv 1
+\!\!\!\!\pmod{n} \right\} \right|
+        = m_{k,(n)} + m_{k-1,(n)}
+        = e_{k,(n)}.\]</span>
+    By Proposition&nbsp;<a href="#S5.Thm5">5.5</a> and Definition&nbsp;<a href="#S5.Thm3">5.3</a>,
+    <span class="math display">\[e_{k,(n)}
+        = f_k(n)
+        = \sum_{d|(n,k)} \frac{\mu(d)(-1)^{(d+1)k/d}}{n} \binom{n/d}{k/d},\]</span>
+    proving Proposition&nbsp;<a href="#S7.Thm6">7.6</a>.
+    The opposite direction is similar.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_theorem" id="S7.Thm8"><h6 class="ltx_title ltx_title_theorem">Remark 7.8.</h6>
+<p>Noting that Proposition&nbsp;<a href="#S5.Thm5">5.5</a> is the special case <span class="math inline">\(s=1\)</span> of
+Theorem&nbsp;<a href="#S6.Thm3">6.3</a>, one concludes that
+Proposition&nbsp;<a href="#S7.Thm6">7.6</a> is a consequence of the latter.</p>
+</div>
+<p>It remains a challenge to find such a direct link between Schocker’s general
+description of the multiplicity and our version in
+Theorem&nbsp;<a href="#S6.Thm3">6.3</a>.</p>
+<div class="ltx_theorem" id="S7.Thm9"><h6 class="ltx_title ltx_title_theorem">Remark 7.9.</h6>
+<p>Proposition&nbsp;<a href="#S5.Thm5">5.5</a>
+    is not new.
+    For example, by the Gessel–Reutenauer Theorem (Theorem&nbsp;<a href="#S2.Thm10">2.10</a>)
+together with Observation&nbsp;<a href="#S3.Thm1">3.1</a>,
+    Theorem&nbsp;<a href="#S6.Thm3">6.3</a> at <span class="math inline">\(s=1\)</span> is equivalent to the equation
+    <span class="math display">\[|\{\pi\in \mathcal C_{(n)}: \ \operatorname{Des}(\pi)=[j]\}|
+        = \frac{1}{n} \sum_{d|n} \mu(d) (-1)^{j - \lfloor j/d \rfloor} \binom{n-1}{j-1}
+        \qquad (0 \le j &lt;n),\]</span>
+    which is an immediate consequence of a recent result of Elizalde and
+Troyka&nbsp;[<a href="#bib.12">12</a>,  Theorem 3.1].
+    An older proof was presented to us by Sheila
+Sundaram&nbsp;[<a href="#bib.37">37</a>], deducing
+    Proposition&nbsp;<a href="#S5.Thm5">5.5</a>
+    from&nbsp;[<a href="#bib.35">35</a>, Lemma 2.7].
+    The reader is referred to&nbsp;[<a href="#bib.12">12</a>] for further discussion and relations to
+the enumeration of Lyndon words.</p>
+</div>
+</section>
+<section id="S7.SS2"><h3>7.2. Cellini’s cyclic descents</h3>
+<p>In this subsection it is shown that the apparently natural approach does not
+provide a cyclic descent extension for many conjugacy classes in <span class="math inline">\(S_n\)</span>.</p>
+<p>Recall the original notion of cyclic descent set defined by
+Cellini&nbsp;[<a href="#bib.8">8</a>],
+<span class="math display">\[\operatorname{CDes}(\pi)
+        := \{1 \leq i \leq n \,:\, \pi_i &gt; \pi_{i+1} \}
+    \qquad (\forall \pi \in S_n),\]</span>
+with the convention <span class="math inline">\(\pi_{n+1}:=\pi_1\)</span>.</p>
+<p>Elizalde and Roichman&nbsp;[<a href="#bib.6">6</a>] presented several subsets of <span class="math inline">\(S_n\)</span> on which the
+image of Cellini’s cyclic descent map is closed under cyclic rotation, thus
+leading to a cyclic extension of <span class="math inline">\(\operatorname{Des}\)</span>.
+However, as we shall see, many conjugacy classes do not have this property. In
+fact, we conjecture that only two conjugacy classes have this property.
+Here are some partial results.</p>
+<div class="ltx_theorem ltx_plain" id="S7.Thm10"><h6 class="ltx_title ltx_title_theorem">Proposition 7.10.</h6>
+<p>For <span class="math inline">\(n = rs &gt; 1\)</span>, the image of Cellini’s cyclic descent map on any
+conjugacy class of cycle type <span class="math inline">\((r^s)\)</span> is not closed under cyclic rotation.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>Recall the notation <span class="math inline">\(\mathcal C_\lambda\)</span> from Section&nbsp;<a href="#S2">2</a>.
+        For <span class="math inline">\(r=1\)</span> and <span class="math inline">\(n = s &gt; 1\)</span>, <span class="math inline">\(\mathcal C_{(1^n)}\)</span> consists of the identity
+permutation only. Cellini’s <span class="math inline">\(\operatorname{CDes}(id)\)</span> is the singleton <span class="math inline">\(\{n\}\)</span> and, for&nbsp;<span class="math inline">\(n &gt;
+1\)</span>, the set <span class="math inline">\(\{\{n\}\}\)</span> is not closed under cyclic rotation.
+        For <span class="math inline">\(r&gt;1\)</span> (and <span class="math inline">\(s \ge 1\)</span>),
+    let&nbsp;<span class="math inline">\(\sigma = [s+1,s+2,\dots,n,1,2,\dots,s]\)</span>.
+    In other words, <span class="math inline">\(\sigma\)</span> is the permutation in <span class="math inline">\(S_n\)</span> defined by
+        <span class="math display">\[\sigma(i) = i+s \pmod{n} \qquad (\forall i\in [n]).\]</span>
+        Then <span class="math inline">\(\sigma \in \mathcal C_{(r^s)}\)</span>,
+    and Cellini’s <span class="math inline">\(\operatorname{CDes}(\sigma)\)</span> is the singleton <span class="math inline">\(\{n-s\}\)</span>.
+    If the image of <span class="math inline">\(\operatorname{CDes}\)</span> on <span class="math inline">\(\mathcal C_{(r^s)}\)</span> is invariant under cyclic rotation
+then there is a permutation <span class="math inline">\(\pi \in \mathcal C_{(r^s)}\)</span> with <span class="math inline">\(\operatorname{CDes}(\pi) = \{n\}\)</span>. The
+only permutation in <span class="math inline">\(S_n\)</span> with this property is the identity permutation, which
+is not in <span class="math inline">\(\mathcal C_{(r^s)}\)</span>. This is a contradiction.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_theorem ltx_plain" id="S7.Thm11"><h6 class="ltx_title ltx_title_theorem">Proposition 7.11.</h6>
+<p>For <span class="math inline">\(n &gt; 1\)</span>, the image of Cellini’s cyclic descent map on any conjugacy
+class of <span class="math inline">\(k\)</span>-cycles in <span class="math inline">\(S_n\)</span>, except <span class="math inline">\(2\)</span>-cycles in <span class="math inline">\(S_3\)</span> and <span class="math inline">\(3\)</span>-cycles in <span class="math inline">\(S_4\)</span>,
+is not closed under cyclic rotation.</p>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p>Letting <span class="math inline">\(r=n\)</span> in Proposition&nbsp;<a href="#S7.Thm10">7.10</a>, statement holds on <span class="math inline">\(n\)</span>-cycles.
+        For <span class="math inline">\(k&lt;n\)</span> let <span class="math inline">\(\sigma\in \mathcal C_{(k,1^{n-k})}\)</span> be the permutation
+<span class="math inline">\([k,1,2,\dots,k-1,k+1,k+2,\dots,n]\)</span>. Then <span class="math inline">\(\operatorname{CDes}(\sigma)=\{1,n\}\)</span>.
+        By the equivariance property, there must be a <span class="math inline">\(k\)</span>-cycle <span class="math inline">\(\pi\)</span> with
+cyclic descent set <span class="math inline">\(\{1,2\}\)</span>. Then <span class="math inline">\(\pi(3)\)</span> is the minimal value thus it is equal
+to 1, and <span class="math inline">\(\pi(1)\)</span>
+        is the maximal value thus it is equal to <span class="math inline">\(n\)</span>. Let <span class="math inline">\(\pi(2)=x\)</span>, thus
+        <span class="math display">\[\pi=[n,x,1,2,\dots,x-1,x+1,\dots,n-1],\]</span>
+        namely, for every <span class="math inline">\(3&lt;i\le x+1\)</span>, <span class="math inline">\(\pi(i)=i-2\)</span> and for every <span class="math inline">\(x+1&lt;i\le n\)</span>,
+<span class="math inline">\(\pi(i)=i-1\)</span>. Thus <span class="math inline">\(\pi\)</span> has no fixed points unless <span class="math inline">\(x=2\)</span>, in this case <span class="math inline">\(\pi\)</span>
+        has cycle type <span class="math inline">\((n-1,1)\)</span>. One deduces that statement holds for <span class="math inline">\(k&lt;n-1\)</span>.</p>
+<p>For the <span class="math inline">\((n-1)\)</span>-cycles an argument similar to the above works. For <span class="math inline">\(n&gt;4\)</span>
+the permutation <span class="math inline">\(\sigma=(1,n-1,n-2,\ldots,5,4,2,3)(n)\)</span>, i.e., <span class="math inline">\([n-1,3,1,2,4,5,\ldots,n-2,n]\in \mathcal C_{(n-1,1)}\)</span> has cyclic descent set
+<span class="math inline">\(\operatorname{CDes}(\sigma)=\{1,2,n\}\)</span>.
+        By the equivariance property, there is a permutation <span class="math inline">\(\pi\in \mathcal C_{(n-1,1)}\)</span> with cyclic descent set <span class="math inline">\(\{1,n-1,n\}\)</span>. Then <span class="math inline">\(\pi(2)\)</span> is the minimal value
+thus it is equal to <span class="math inline">\(1\)</span>, and <span class="math inline">\(\pi(n-1)\)</span> is the maximal value thus it is equal to
+<span class="math inline">\(n\)</span>. If <span class="math inline">\(\pi(n)=l\)</span> and <span class="math inline">\(\pi(1)=k\)</span> then <span class="math inline">\(1&lt;k&lt;l&lt;n\)</span> and <span class="math inline">\(\pi=[k,1,\dots,k-1,k+1,...,l-1,l+1,\dots,n,l]\)</span>,
+        so the cycle <span class="math inline">\((1,k,k-1,\ldots,2)\)</span> of <span class="math inline">\(\pi\)</span> has length <span class="math inline">\(2\le k&lt;n-1\)</span>,
+        contradicting the equivariance property.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+<div class="ltx_theorem ltx_plain" id="S7.Thm12"><h6 class="ltx_title ltx_title_theorem">Conjecture 7.12.</h6>
+<p>For <span class="math inline">\(n &gt; 1\)</span>, the image of Cellini’s cyclic descent map on a conjugacy class
+<span class="math inline">\(\mathcal C\)</span> is invariant under cyclic rotation if and only if <span class="math inline">\(n \in \{3,4\}\)</span> and <span class="math inline">\(\mathcal C\)</span>
+is the conjugacy class of <span class="math inline">\((n-1)\)</span>-cycles.</p>
+</div>
+</section>
+<section id="S7.SS3"><h3>7.3. Palindromicity of hook multiplicities</h3>
+<p>A sequence <span class="math inline">\(a_0,\ldots,a_n\)</span> (equivalently, the polynomial
+<span class="math inline">\(a_0+a_1x+\cdots+a_nx^n\)</span>) is
+<em>palindromic</em> (or <em>symmetric</em>)
+if <span class="math inline">\(a_i=a_{n-i}\)</span> for all <span class="math inline">\(0 \le i \le n\)</span>.</p>
+<p>For a partition <span class="math inline">\(\lambda\vdash n\)</span> recall the notation
+<span class="math display">\[m_{k,\lambda}
+    := \langle \psi^{\lambda},\chi^{(n-k,1^k)} \rangle
+    \qquad (0\le k&lt;n).\]</span></p>
+<p>In this subsection we prove the following.</p>
+<div class="ltx_theorem ltx_plain" id="S7.Thm13"><h6 class="ltx_title ltx_title_theorem">Proposition 7.13.</h6>
+<p>Consider the partition <span class="math inline">\(\lambda = (r^s)\)</span> for positive integers <span class="math inline">\(r\)</span> and <span class="math inline">\(s\)</span>.</p>
+<ol><li><p>If <span class="math inline">\(s=1\)</span> then the hook-multiplicity sequence <span class="math inline">\(m_{0,(r)},\,m_{1,
+(r)},\ldots, m_{r-1,(r)}\)</span> is palindromic if and only if either <span class="math inline">\(r\)</span> is odd or
+<span class="math inline">\(r\equiv 0 \pmod 4\)</span>.</p>
+</li><li><p>If <span class="math inline">\(s&gt;1\)</span> then the hook-multiplicity sequence <span class="math inline">\(m_{0,(r^s)},\,m_{1,
+(r^s)},\ldots, m_{rs-1,(r^s)}\)</span> is palindromic if and only if <span class="math inline">\(r\equiv 0 \pmod 4\)</span>.</p>
+</li></ol>
+</div>
+<div class="ltx_proof"><h6 class="ltx_title ltx_title_proof">Proof.</h6>
+<p><strong>1.</strong>
+Assume first that <span class="math inline">\(s=1\)</span>.
+Recall the notations <span class="math inline">\(M_{(r)}(x) := \sum_{j=0}^{r-1} m_{j,(r)}x^j\)</span> and
+<span class="math inline">\(F_r(x) := \sum_{j=0}^{r} f_{j}(r)x^j\)</span>.
+By Corollary&nbsp;<a href="#S5.Thm8">5.8</a>,
+<span class="math inline">\(F_r(x) = (1+x)M_{(r)}(x)\)</span>.
+Hence <span class="math inline">\(M_{(r)}(x)\)</span> is palindromic if and only if <span class="math inline">\(F_r(x)\)</span> is palindromic.</p>
+<p>If <span class="math inline">\(r\)</span> is odd then, for every <span class="math inline">\(j\)</span>, every divisor <span class="math inline">\(d|(r,j)\)</span> is odd, hence
+<span class="math inline">\((d+1)j/d\)</span>
+is even.
+Thus, by Definition&nbsp;<a href="#S5.Thm3">5.3</a>,
+<span class="math display">\[f_j(r)
+    = \sum_{d|(r,j)} \frac{\mu(d)}{r} \binom{r/d}{j/d}
+    = \sum_{d|(r,r-j)} \frac{\mu(d)}{r} \binom{r/d}{(r-j)/d}
+    = f_{r-j}(r)
+    \qquad (0 \le j \le r),\]</span>
+and <span class="math inline">\(F_r(x)\)</span> is palindromic.</p>
+<p>Next consider the case <span class="math inline">\(r\equiv 0 \pmod 4\)</span>.
+Since <span class="math inline">\(\mu(d)=0\)</span> for <span class="math inline">\(d\equiv 0 \pmod 4\)</span>, Definition&nbsp;<a href="#S5.Thm3">5.3</a> implies that</p>
+<p><span class="math display">\[\begin{aligned}
+    f_j(r)
+    &amp;= \sum_{d|(r,j)}
+    \frac{\mu(d)(-1)^{(d+1)j/d}}{r} \binom{r/d}{j/d} \\
+    &amp;= \sum_{\substack{d|(r,j) \\ d \text{ odd}}}
+    \frac{\mu(d)(-1)^{(d+1)j/d}}{r} \binom{r/d}{j/d}
+    + \sum_{\substack{d|(r,j) \\ d \equiv 2\!\!\!\! \pmod 4}}
+    \frac{\mu(d)(-1)^{(d+1)j/d}}{r} \binom{r/d}{j/d}.
+\end{aligned}\]</span></p>
+<p>Again, if <span class="math inline">\(d|(r,j)\)</span> is odd then <span class="math inline">\((d+1)j/d\)</span> is even.
+If <span class="math inline">\(d \equiv 2 \pmod 4\)</span> then
+<span class="math display">\[(-1)^{(d+1)j/d} (-1)^{(d+1)(r-j)/d}
+    = (-1)^{(d+1)r/d} = 1,\]</span>
+since <span class="math inline">\(r/d\)</span> is even.
+It follows that
+<span class="math display">\[(-1)^{(d+1)j/d} = (-1)^{(d+1)(r-j)/d}\]</span>
+in this case.
+We deduce that if <span class="math inline">\(r\equiv 0\pmod 4\)</span> then, for every <span class="math inline">\(0 \le j \le r\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+    f_j(r)
+    &amp;= \sum_{\substack{d|(r,j) \\ d \text{ odd}}}
+    \frac{\mu(d)}{r} \binom{r/d}{j/d}
+    + \sum_{\substack{d|(r,j) \\ d \equiv 2\!\!\!\! \pmod 4}}
+    \frac{\mu(d)(-1)^{(d+1)j/d}}{r} \binom{r/d}{j/d} \\
+    &amp;= \sum_{\substack{d|(r,r-j) \\ d \text{ odd}}}
+    \frac{\mu(d)}{r} \binom{r/d}{(r-j)/d}
+    + \sum_{\substack{d|(r,r-j) \\ d \equiv 2\!\!\!\! \pmod 4}}
+    \frac{\mu(d)(-1)^{(d+1)(r-j)/d}}{r} \binom{r/d}{(r-j)/d} \\
+    &amp;= f_{r-j}(r),
+\end{aligned}\]</span></p>
+<p>hence <span class="math inline">\(F_r(x)\)</span> is palindromic.</p>
+<p>On the other hand, if
+<span class="math inline">\(r\equiv 2 \pmod 4\)</span> then,
+letting <span class="math inline">\(j = 2\)</span>,
+<span class="math display">\[f_2(r)
+    = \frac{1}{r} \left[ \binom{r}{2} + \binom{r/2}{1} \right]
+    = \frac{r}{2}
+    \ne \frac{r-2}{2}
+    = \frac{1}{r} \left[ \binom{r}{r-2} - \binom{r/2}{(r-2)/2} \right]
+    = f_{r-2}(r),\]</span>
+thus <span class="math inline">\(F_r(x)\)</span> is not palindromic in this case.</p>
+<p><strong>2.</strong>
+Assume now that <span class="math inline">\(s &gt; 1\)</span>.
+By Equation&nbsp;(<a href="#E9">9</a>),
+<span class="math display">\[\sum_{j=0}^{rs} e_{j,(r^s)}x^j
+    = (1+x) \sum_{j=0}^{rs-1} m_{j,(r^s)}x^j.\]</span>
+Thus the sequence <span class="math inline">\(m_{0,(r^s)}, \ldots m_{rs-1,(r^s)}\)</span> is palindromic if and only
+if the sequence <span class="math inline">\(e_{0,(r^s)}, \ldots, e_{rs,(r^s)}\)</span> is.
+We will show that this happens if and only if <span class="math inline">\(r \equiv 0 \pmod 4\)</span>.</p>
+<p>Assume first that <span class="math inline">\(r \equiv 0 \pmod 4\)</span>.
+Following Definition&nbsp;<a href="#S6.Thm1">6.1</a>,
+for each partition
+<span class="math inline">\(\gamma = (\gamma_1, \ldots, \gamma_s) \in P_{r,s}(i)\)</span>
+consider the complementary partition
+<span class="math inline">\(\bar\gamma = (\bar\gamma_1, \ldots, \bar\gamma_s) \in P_{r,s}(rs-i)\)</span>, defined by
+<span class="math inline">\(\bar\gamma_\ell := r-\gamma_{s+1-\ell}\)</span> <span class="math inline">\((1 \le \ell \le s)\)</span>,
+or equivalently by
+<span class="math inline">\(k_j(\bar\gamma) = k_{r-j}(\gamma)\)</span> <span class="math inline">\((0 \le j \le r)\)</span>.
+Since <span class="math inline">\(r \equiv 0 \pmod 4\)</span>,
+<span class="math inline">\(f_j(r) = f_{r-j}(r)\)</span> <span class="math inline">\((0 \le j \le r)\)</span>,
+by Part 1 of the current proof.
+In addition, <span class="math inline">\(j+1\)</span> and <span class="math inline">\(r-j+1\)</span> have the same parity when <span class="math inline">\(r\)</span> is even and <span class="math inline">\(j\)</span> is
+arbitrary.
+Using Proposition&nbsp;<a href="#S6.Thm3">6.3</a>,
+it follows that for <span class="math inline">\(r\equiv 0 \pmod 4\)</span> and any <span class="math inline">\(0 \le i \le rs\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+    e_{i,(r^s)}
+    &amp;= \sum_{\gamma \in P_{r,s}(i)} \prod_{j=0}^{r}
+    (-1)^{(j+1)k_j(\gamma)} \binom{(-1)^{j+1} f_j(r)}{k_j(\gamma)} \\
+    &amp;= \sum_{\gamma \in P_{r,s}(rs-i)} \prod_{j=0}^{r}
+    (-1)^{(r-j+1)k_{r-j}(\gamma)} \binom{(-1)^{r-j+1} f_{r-j}(r)}{k_{r-j}
+(\gamma)}= e_{rs-i,(r^s)},
+\end{aligned}\]</span></p>
+<p>proving palindromicity in this case.
+For the converse,
+    consider again the explicit formula for <span class="math inline">\(e_{i,(r^s)}\)</span> (from
+Proposition&nbsp;<a href="#S6.Thm3">6.3</a>) written above.
+    Each summand corresponds to a partition <span class="math inline">\(\gamma \in P_{r,s}(i)\)</span>.
+    According to Remark&nbsp;<a href="#S6.Thm4">6.4</a>, the summand is zero if and
+only if either
+    <span class="math inline">\(k_j(\gamma) &gt; f_j(r)\)</span> for some odd <span class="math inline">\(j\)</span>, or
+    <span class="math inline">\(k_j(\gamma) &gt; 0 = f_j(r)\)</span> for some even <span class="math inline">\(j\)</span>.</p>
+<p>We have
+        <span class="math inline">\(f_0(r) = 0\)</span> for <span class="math inline">\(r&gt;1\)</span>,
+        <span class="math inline">\(f_r(r) = 0\)</span> for <span class="math inline">\(r&gt;2\)</span>, and
+        <span class="math inline">\(f_1(r) = f_{r-1}(r) = 1\)</span> for <span class="math inline">\(r&gt;0\)</span> thanks to
+Observation&nbsp;<a href="#S5.Thm4">5.4</a>.
+        It follows that for <span class="math inline">\(\gamma \in P_{r,s}(i)\)</span> to contribute a nonzero
+summand, it is necessary that
+        <span class="math inline">\(k_0(\gamma) = 0\)</span> (for <span class="math inline">\(r&gt;1\)</span>),
+        <span class="math inline">\(k_r(\gamma) = 0\)</span> (for <span class="math inline">\(r&gt;2\)</span>),
+        <span class="math inline">\(k_1(\gamma) \in \{0,1\}\)</span> (for <span class="math inline">\(r&gt;0\)</span>) and
+        <span class="math inline">\(k_{r-1}(\gamma) \in \{0,1\}\)</span> (for <span class="math inline">\(r-1\)</span> odd).</p>
+<p>Assume first that <span class="math inline">\(r&gt;1\)</span> is odd.
+        The restrictions on <span class="math inline">\(k_0(\gamma)\)</span> and <span class="math inline">\(k_1(\gamma)\)</span> imply that for&nbsp;<span class="math inline">\(i=s\)</span>
+there is no relevant <span class="math inline">\(\gamma \in P_{r,s}(s)\)</span>
+        (since <span class="math inline">\(s &gt; 1\)</span>).
+        The restriction on <span class="math inline">\(k_r(\gamma)\)</span> implies that for <span class="math inline">\(i=rs-s\)</span> there is only
+one relevant <span class="math inline">\(\gamma \in P_{r,s}(rs-s)\)</span>, with <span class="math inline">\(k_{r-1}(\gamma) = s\)</span> (and
+<span class="math inline">\(k_j(\gamma) = 0\)</span> for all other values of <span class="math inline">\(j\)</span>).
+        Thus
+        <span class="math display">\[e_{rs-s,(r^s)}
+             = \binom{s}{s}
+             = 1 &gt; 0
+             = e_{s,(r^s)},\]</span>
+        and there is no palindromicity.</p>
+<p>If <span class="math inline">\(r=1\)</span> then <span class="math inline">\(f_0(1) = f_1(1) = 1\)</span> and the unique partition <span class="math inline">\(\gamma \in
+P_{1,s}(i)\)</span> has <span class="math inline">\(k_1(\gamma) = i\)</span> and <span class="math inline">\(k_0(\gamma) = s-i\)</span> <span class="math inline">\((0 \le i \le s)\)</span>. It
+follows that
+        <span class="math display">\[e_{i,(1^s)}
+             = \binom{s-i}{s-i} \binom{1}{i}
+             = \begin{cases}
+                 1, &amp;\text{if } i \in \{0,1\}; \\
+                 0, &amp;\text{otherwise.}
+             \end{cases}\]</span>
+        For <span class="math inline">\(s&gt;1\)</span> this sequence is not palindromic.</p>
+<p>Assume now that <span class="math inline">\(2 &lt; r \equiv 2 \pmod 4\)</span>.
+        The restrictions on <span class="math inline">\(k_0(\gamma)\)</span> and <span class="math inline">\(k_1(\gamma)\)</span> imply (actually, for
+any <span class="math inline">\(r&gt;1\)</span>) that
+        <span class="math inline">\(e_{i,(r^s)}=0\)</span> for <span class="math inline">\(0 \le i &lt; 2s-1\)</span> and
+        <span class="math inline">\(e_{2s-1,(r^s)} = \binom{f_2(r)+s-2}{s-1}\)</span>.
+        Similarly, the restrictions on <span class="math inline">\(k_r(\gamma)\)</span> and <span class="math inline">\(k_{r-1}(\gamma)\)</span> imply
+(for even <span class="math inline">\(r&gt;2\)</span>) that
+        <span class="math inline">\(e_{rs-i,(r^s)}=0\)</span> for <span class="math inline">\(0 \le i &lt; 2s-1\)</span> and
+        <span class="math inline">\(e_{rs-2s+1,(r^s)} = \binom{f_{r-2}(r)+s-2}{s-1}\)</span>.
+Recall, from Part 1 of the current proof, that for <span class="math inline">\(r \equiv 2 \pmod 4\)</span>
+<span class="math display">\[f_2(r)
+    = \frac{r}{2}
+    &gt; \frac{r-2}{2}
+    = f_{r-2}(r).\]</span>
+Therefore
+<span class="math display">\[e_{2s-1,(r^s)}
+    = \binom{f_2(r)+s-2}{s-1}
+    &gt; \binom{f_{r-2}(r)+s-2}{s-1}
+    = e_{rs-2s+1,(r^s)}\]</span>
+and the sequence is not palindromic.</p>
+<p>Finally, if <span class="math inline">\(r=2\)</span> then,
+by Remark&nbsp;<a href="#S6.Thm10">6.10</a>,
+<span class="math display">\[e_{i,(2^s)}
+    = \begin{cases}
+        1, &amp;\text{if } i \in \{2s-1,2s\}; \\
+        0, &amp;\text{otherwise}
+    \end{cases}\]</span>
+and this sequence is not palindromic.
+This completes the proof.</p>
+<p class="qed" aria-label="End of proof">□</p></div>
+</section>
+</section>
+<section id="S8"><h2>8. Final remarks and open problems</h2>
+<p>Recall the notation <span class="math inline">\(m_{k,\lambda}:= \langle
+\psi^{\lambda},\chi^{(n-k,1^k)} \rangle\)</span>.
+By Proposition&nbsp;<a href="#S5.Thm2">5.2</a>, the <em>hook-multiplicity sequence</em>
+<span class="math inline">\(m_{0,(n)},\,m_{1,(n)},\ldots, m_{n-1,(n)}\)</span> is unimodal;
+We conjecture that it is unimodal for all partitions <span class="math inline">\(\lambda\vdash n\)</span>.</p>
+<div class="ltx_theorem ltx_plain" id="S8.Thm1"><h6 class="ltx_title ltx_title_theorem">Conjecture 8.1.</h6>
+<p>For every partition <span class="math inline">\(\lambda \vdash n\)</span>, the sequence
+    <span class="math display">\[m_{0,\lambda},m_{1,\lambda},\ldots,m_{n-1,\lambda}\]</span>
+    is unimodal.</p>
+</div>
+<p>The conjecture has been verified for all partitions of size <span class="math inline">\(n \le 15\)</span> and for
+all partitions of rectangular shape <span class="math inline">\((r^s)\)</span> with <span class="math inline">\(r \le 40\)</span> and <span class="math inline">\(s \le 5\)</span>.</p>
+<p>Note that, by Lemma&nbsp;<a href="#S5.Thm12">5.12</a>, Conjecture&nbsp;<a href="#S8.Thm1">8.1</a> would
+provide an alternative proof of Theorem&nbsp;<a href="#S1.Thm10">1.10</a>.</p>
+<p>A sequence <span class="math inline">\(a_0,\ldots,a_n\)</span> of real numbers is
+<em>log-concave</em> if <span class="math inline">\(a_{i-1}a_{i+1}\le a_i^2\)</span> for all <span class="math inline">\(0&lt;i&lt;n\)</span>.
+It is not hard to show that a log-concave sequence with no internal zeros is
+unimodal, see e.g.&nbsp;[<a href="#bib.7">7</a>, <a href="#bib.31">31</a>].
+Since log-concavity implies unimodality, it is tempting to ask whether the hook-multiplicity sequence is log-concave.</p>
+<div class="ltx_theorem ltx_plain" id="S8.Thm2"><h6 class="ltx_title ltx_title_theorem">Conjecture 8.2.</h6>
+<p>For every partition <span class="math inline">\(\lambda=(r^s)\)</span> with even <span class="math inline">\(r\ne 6\)</span>,
+the hook-multiplicity sequence <span class="math inline">\(m_{0,\lambda},\,m_{1,\lambda},\ldots, m_{n-1,\lambda}\)</span> is log-concave.</p>
+</div>
+<p>Conjecture&nbsp;<a href="#S8.Thm2">8.2</a>
+was verified for all <span class="math inline">\(r\leq 40\)</span> and <span class="math inline">\(s\leq 5\)</span>.</p>
+<p>Finally, recall that our proof of Theorem&nbsp;<a href="#S1.Thm5">1.5</a> is not constructive.
+We conclude the paper with the following challenging
+problem.</p>
+<div class="ltx_theorem ltx_plain" id="S8.Thm3"><h6 class="ltx_title ltx_title_theorem">Problem 8.3.</h6>
+<p>Find
+    an explicit combinatorial description of a cyclic descent extension on the
+conjugacy class of each cycle type not equal to <span class="math inline">\((r^s)\)</span> for a square-free <span class="math inline">\(r\)</span>.</p>
+</div>
+<p>A solution of this problem for the conjugacy classes of involutions
+is presented in&nbsp;[<a href="#bib.4">4</a>]. The analogous problem for standard Young
+tableaux of fixed non-ribbon shape was solved by Huang&nbsp;[<a href="#bib.17">17</a>].</p>
+</section>
+<section id="ack"><h2>Acknowledgements</h2><p>The second author is grateful for the hospitality of Bar-Ilan
+University during his Sabbatical leave.
+Special thanks are due to Jan Saxl, whose personality influenced the development
+of this paper in many ways; in particular, the paper is inspired by the
+ingenious use of a higher Lie character in&nbsp;[<a href="#bib.18">18</a>].
+Thanks also
+to Eli Bagno, Jonathan Bloom, Sergi Elizalde, Darij Grinberg,
+Vic Reiner, Richard Stanley, Sheila Sundaram and Josh Swanson for their comments.</p><p>PH was partially supported by Hungarian National Research, Development and Innovation Office (NKFIH) Grant No.&nbsp;K138596 and by Bar-Ilan University visiting grant. The project leading to this application has received funding from the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme, Grant agreement No. 741420. RMA and YR were partially supported by the Israel Science Foundation, grant no. 1970/18 and by an MIT-Israel MISTI grant.</p></section>
+<section class="ltx_bibliography" id="bib"><h2 class="ltx_title_bibliography">References</h2><ul class="ltx_biblist"><li class="ltx_bibitem" id="bib.1"><p>[1] Ron M. Adin, Sergi Elizalde, and Yuval Roichman, <em>Cyclic descents for near-hook and two-row shapes</em>, European J. Combin. <strong>79</strong> (2019), 152–178.</p></li>
+<li class="ltx_bibitem" id="bib.2"><p>[2] Ron M. Adin, Ira M. Gessel, Victor Reiner, and Yuval Roichman, <em>Cyclic quasi-symmetric functions</em>, Israel J. Math. <strong>243</strong> (2021), no. 1, 437–500.</p></li>
+<li class="ltx_bibitem" id="bib.3"><p>[3] Ron M. Adin, Victor Reiner, and Yuval Roichman, <em>On cyclic descents for tableaux</em>, Int. Math. Res. Not. IMRN (2020), no. 24, 10231–10276.</p></li>
+<li class="ltx_bibitem" id="bib.4"><p>[4] Ron M. Adin and Yuval Roichman, <em>Cyclic descents, matchings and Schur-positivity</em>, Electron. J. Combin. <strong>30</strong> (2023), no. 2, article no. 2.41 (26 pages).</p></li>
+<li class="ltx_bibitem" id="bib.5"><p>[5] Connor Ahlbach and Joshua P. Swanson, <em>Cyclic sieving, necklaces, and branching rules related to Thrall’s problem</em>, Electron. J. Combin. <strong>25</strong> (2018), no. 4, article no. 4.42 (38 pages).</p></li>
+<li class="ltx_bibitem" id="bib.6"><p>[6] Jonathan Bloom, Sergi Elizalde, and Yuval Roichman, <em>On cyclic Schur-positive sets of permutations</em>, Electron. J. Combin. <strong>27</strong> (2020), no. 2, article no. 2.6 (28 pages).</p></li>
+<li class="ltx_bibitem" id="bib.7"><p>[7] Francesco Brenti, <em>Unimodal, log-concave and Pólya frequency sequences in combinatorics</em>, Mem. Amer. Math. Soc. <strong>81</strong> (1989), no. 413, viii+106.</p></li>
+<li class="ltx_bibitem" id="bib.8"><p>[8] Paola Cellini, <em>Cyclic Eulerian elements</em>, European J. Combin. <strong>19</strong> (1998), no. 5, 545–552.</p></li>
+<li class="ltx_bibitem" id="bib.9"><p>[9] Jacques Désarménien and Michelle L. Wachs, <em>Descent classes of permutations with a given number of fixed points</em>, J. Combin. Theory Ser. A <strong>64</strong> (1993), no. 2, 311–328.</p></li>
+<li class="ltx_bibitem" id="bib.10"><p>[10] Kevin Dilks, T. Kyle Petersen, and John R. Stembridge, <em>Affine descents and the Steinberg torus</em>, Adv. in Appl. Math. <strong>42</strong> (2009), no. 4, 423–444.</p></li>
+<li class="ltx_bibitem" id="bib.11"><p>[11] Sergi Elizalde and Yuval Roichman, <em>On rotated Schur-positive sets</em>, J. Combin. Theory Ser. A <strong>152</strong> (2017), 121–137.</p></li>
+<li class="ltx_bibitem" id="bib.12"><p>[12] Sergi Elizalde and Justin M. Troyka, <em>Exact and asymptotic enumeration of cyclic permutations according to descent set</em>, J. Combin. Theory Ser. A <strong>165</strong> (2019), 360–391.</p></li>
+<li class="ltx_bibitem" id="bib.13"><p>[13] Adriano M. Garsia, <em>Combinatorics of the free Lie algebra and the symmetric group</em>, in Analysis, et cetera, Academic Press, Boston, MA, 1990, pp. 309–382.</p></li>
+<li class="ltx_bibitem" id="bib.14"><p>[14] Ira M. Gessel, <em>Multipartite <span class="math inline">\(P\)</span>-partitions and inner products of skew Schur functions</em>, in Combinatorics and algebra (Boulder, Colo., 1983), Contemp. Math., vol. 34, Amer. Math. Soc., Providence, RI, 1984, pp. 289–317.</p></li>
+<li class="ltx_bibitem" id="bib.15"><p>[15] Ira M. Gessel and Christophe Reutenauer, <em>Counting permutations with given cycle structure and descent set</em>, J. Combin. Theory Ser. A <strong>64</strong> (1993), no. 2, 189–215.</p></li>
+<li class="ltx_bibitem" id="bib.16"><p>[16] Eugenio Giannelli, <em>On the decomposition of the Foulkes module</em>, Arch. Math. (Basel) <strong>100</strong> (2013), no. 3, 201–214.</p></li>
+<li class="ltx_bibitem" id="bib.17"><p>[17] Brice Huang, <em>Cyclic descents for general skew tableaux</em>, J. Combin. Theory Ser. A <strong>169</strong> (2020), article no. 105120 (45 pages).</p></li>
+<li class="ltx_bibitem" id="bib.18"><p>[18] Nicolas F. J. Inglis, Roger W. Richardson, and Jan Saxl, <em>An explicit model for the complex representations of <span class="math inline">\(S_n\)</span></em>, Arch. Math. (Basel) <strong>54</strong> (1990), no. 3, 258–259.</p></li>
+<li class="ltx_bibitem" id="bib.19"><p>[19] I. Martin Isaacs, <em>Character theory of finite groups</em>, Academic Press [Harcourt Brace Jovanovich, Publishers], New York-London, 1976.</p></li>
+<li class="ltx_bibitem" id="bib.20"><p>[20] Aleksandr A. Klyachko, <em>Lie elements in a tensor algebra.</em>, Sibirsk. Mat. Ž. (1974), 1296–1304, 1430.</p></li>
+<li class="ltx_bibitem" id="bib.21"><p>[21] Witold Kraśkiewicz and Jerzy Weyman, <em>Algebra of coinvariants and the action of a Coxeter element</em>, Bayreuth. Math. Schr. (2001), no. 63, 265–284.</p></li>
+<li class="ltx_bibitem" id="bib.22"><p>[22] Pieter Moree, <em>The formal series Witt transform</em>, Discrete Math. <strong>295</strong> (2005), no. 1-3, 143–160.</p></li>
+<li class="ltx_bibitem" id="bib.23"><p>[23] Oliver Pechenik, <em>Cyclic sieving of increasing tableaux and small Schröder paths</em>, J. Combin. Theory Ser. A <strong>125</strong> (2014), 357–378.</p></li>
+<li class="ltx_bibitem" id="bib.24"><p>[24] T. Kyle Petersen, Pavlo Pylyavskyy, and Brendon Rhoades, <em>Promotion and cyclic sieving via webs</em>, J. Algebraic Combin. <strong>30</strong> (2009), no. 1, 19–41.</p></li>
+<li class="ltx_bibitem" id="bib.25"><p>[25] Victor Reiner, <em>Thrall’s problem and coarsenings</em>, Banff workshop on positivity in algebraic combinatorics, lecture slides, 2015, <a href="https://www-users.cse.umn.edu/~reiner/Talks/ThrallsProblem.pdf">https://www-users.cse.umn.edu/~reiner/Talks/ThrallsProblem.pdf</a>.</p></li>
+<li class="ltx_bibitem" id="bib.26"><p>[26] Victor Reiner and Peter Webb, <em>The combinatorics of the bar resolution in group cohomology</em>, J. Pure Appl. Algebra <strong>190</strong> (2004), no. 1-3, 291–327.</p></li>
+<li class="ltx_bibitem" id="bib.27"><p>[27] Brendon Rhoades, <em>Cyclic sieving, promotion, and representation theory</em>, J. Combin. Theory Ser. A <strong>117</strong> (2010), no. 1, 38–76.</p></li>
+<li class="ltx_bibitem" id="bib.28"><p>[28] Bruce E. Sagan, <em>The symmetric group: Representations, combinatorial algorithms, and symmetric functions</em>, second ed., Graduate Texts in Mathematics, vol. 203, Springer-Verlag, New York, 2001.</p></li>
+<li class="ltx_bibitem" id="bib.29"><p>[29] Manfred Schocker, <em>Multiplicities of higher Lie characters</em>, J. Aust. Math. Soc. <strong>75</strong> (2003), no. 1, 9–21.</p></li>
+<li class="ltx_bibitem" id="bib.30"><p>[30] Issai Schur, <em>Über die rationalen Darstellungen der allgemeinen linearen Gruppe</em>, Sitzungsber. Pr. Akad. Wiss. (1927), 58–75.</p></li>
+<li class="ltx_bibitem" id="bib.31"><p>[31] Richard P. Stanley, <em>Log-concave and unimodal sequences in algebra, combinatorics, and geometry</em>, in Graph theory and its applications: East and West (Jinan, 1986), Ann. New York Acad. Sci., vol. 576, New York Acad. Sci., New York, 1989, pp. 500–535.</p></li>
+<li class="ltx_bibitem" id="bib.32"><p>[32] Richard P. Stanley, <em>Enumerative combinatorics. Vol. 1</em>, Cambridge Studies in Advanced Mathematics, vol. 49, Cambridge University Press, Cambridge, 1997.</p></li>
+<li class="ltx_bibitem" id="bib.33"><p>[33] Richard P. Stanley, <em>Enumerative combinatorics. Vol. 2</em>, Cambridge Studies in Advanced Mathematics, vol. 62, Cambridge University Press, Cambridge, 1999.</p></li>
+<li class="ltx_bibitem" id="bib.34"><p>[34] John R. Stembridge, <em>On the eigenvalues of representations of reflection groups and wreath products</em>, Pacific J. Math. <strong>140</strong> (1989), no. 2, 353–396.</p></li>
+<li class="ltx_bibitem" id="bib.35"><p>[35] Sheila Sundaram, <em>The homology representations of the symmetric group on Cohen-Macaulay subposets of the partition lattice</em>, Adv. Math. <strong>104</strong> (1994), no. 2, 225–296.</p></li>
+<li class="ltx_bibitem" id="bib.36"><p>[36] Sheila Sundaram, <em>On a variant of <span class="math inline">\(Lie_n\)</span></em>, Sém. Lothar. Combin. <strong>80B</strong> (2018), article no. 19 (12 pages).</p></li>
+<li class="ltx_bibitem" id="bib.37"><p>[37] Sheila Sundaram, personal communication, 2020.</p></li>
+<li class="ltx_bibitem" id="bib.38"><p>[38] Jean-Yves Thibon, <em>The cycle enumerator of unimodal permutations</em>, Ann. Comb. <strong>5</strong> (2001), no. 3-4, 493–500.</p></li>
+<li class="ltx_bibitem" id="bib.39"><p>[39] Robert M. Thrall, <em>On symmetrized Kronecker powers and the structure of the free Lie ring</em>, Amer. J. Math. <strong>64</strong> (1942), 371–388.</p></li>
+<li class="ltx_bibitem" id="bib.40"><p>[40] Michelle L. Wachs, <em>The major index polynomial for conjugacy classes of permutations</em>, Discrete Math. <strong>91</strong> (1991), no. 3, 283–293.</p></li>
+</ul></section>
