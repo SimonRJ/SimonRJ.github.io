@@ -27,7 +27,8 @@ Text is in this repository, can start at once:
 
 The page fetches the text from arXiv, so the workspace must be able to reach `arxiv.org`:
 
-- [ ] opac-002, opac-005, opac-008, opac-017, opac-020, opac-030
+- [x] opac-002
+- [ ] opac-005, opac-008, opac-017, opac-020, opac-030
 - [ ] opac-021 and opac-022 (the same paper, two pages)
 - [ ] stanley-01b, stanley-04
 - [ ] other-06, other-08, other-09, other-11, other-12, other-15, other-16
