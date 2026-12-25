@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en-AU"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read a real paper: The slowest-chain conjecture and the exact diameter of rectangular Miura-ori flip graphs</title>
+<meta name="description" content="Click along through Simon Watts’s nine-page paper that found the exact diameter of every rectangular Miura-ori flip graph, with every sentence, formula and proof step explained in plain words, plus interactive pictures and animations.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- library frame -->
+<link rel="stylesheet" href="../assets/library-nav.css?v=8992c4258c9c">
+<!-- /library frame -->
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css?v=8b5e77eb3e">
+<link rel="stylesheet" href="../assets/formula.css?v=3">
+<link rel="stylesheet" href="../assets/papers/labs.css?v=37c40be5b5">
+<script src="../assets/papers/labs.js?v=145ee9a1c8" defer></script>
+<script src="../assets/papers/labs-plan.js?v=b27e233d35" defer></script>
+<script src="../assets/papers/inline.js?v=524bee0732" defer></script>
+<script src="../assets/formula.js?v=e24ed15b0c" defer></script>
+<link rel="stylesheet" href="../assets/papers/miura.css?v=20261221m">
+<link rel="stylesheet" href="../assets/visual-guide.css?v=1">
+<script src="../assets/visual-lessons.js?v=1" defer></script>
+<script src="../assets/visual-guide.js?v=4e9e5eda6b" defer></script>
+<script src="../assets/katex/katex.min.js" defer></script>
+<script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+<script src="../assets/papers/other-01.js?v=7b0f773ebe" defer></script>
+<script src="../assets/papers/miura-data.js?v=1403f35796" defer></script>
+<script src="../assets/papers/miura-viz.js?v=aed42eec2b" defer></script>
+<script id="paper-data" type="application/json">{"id":"other-01"}</script>
+<script src="../assets/papers/written.js?v=0" defer></script>
+<script src="../assets/films/kit.js?v=0" defer></script>
+<script src="../assets/papers/clips.js?v=33e24328dc" defer></script>
+<script src="../assets/papers/other-01-more.js?v=df915c576e" defer></script>
+<script src="../assets/papers/other-01-more2.js?v=d771a80da2" defer></script>
+<script src="../assets/papers/other-01-notes.js?v=8fec36ed6c" defer></script>
+<script src="../assets/reader.js?v=6e7cddd60a" defer></script>
+<style>
+/* the drawing kit of the other explained papers (written.js, clips.js) */
+.demo{color:var(--ink);background:#f9fbfa;padding:12px;line-height:1.45;font-size:14px}
+.demo-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.demo label{font-size:14px;font-weight:500}
+.demo label:not([hidden]){display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.demo input,.demo select,.demo button{max-width:100%;accent-color:var(--accent);font:500 14px/1.3 var(--sans)}
+.demo button,.demo select{border:1px solid #c4ceca;border-radius:7px;padding:7px 11px;min-height:40px;background:#fff;color:var(--accent-ink);cursor:pointer}
+.demo input[type=range]{width:100%;min-height:30px}
+.demo button[aria-pressed=true]{background:var(--accent);color:white}
+.demo button:hover{border-color:var(--accent)}
+.demo button:disabled{opacity:.5;cursor:default}
+.demo output{display:block;font-size:14px;font-weight:500;line-height:1.55;overflow-wrap:anywhere}
+.demo-note{color:var(--ink2);font-size:14px;line-height:1.5}
+.demo svg{max-width:100%;display:block}
+.demo{display:block}
+.demo svg{margin:9px auto}
+.demo label,.demo .demo-row{margin:6px 0}
+.demo .frames button:disabled{opacity:.55}
+.demo.clip canvas{display:block;width:100%;height:auto;cursor:pointer;margin:4px 0 0;background:#fff;border-radius:10px}
+.demo.clip .clip-words{font-size:15px;line-height:1.55;margin:8px 0 4px;padding:6px 10px;border-left:3px solid #00816f;background:#eaf6f3;min-height:4.6em}
+.demo.clip .clip-row{flex-wrap:nowrap}
+.demo.clip .clip-row input{width:0;flex:1}
+.demo.clip .clip-row span{font-size:12px;white-space:nowrap}
+.demo.clip .clip-row button{padding:6px 10px}
+.clip-words .nb{white-space:nowrap}
+.demo .katex svg{max-width:none;margin:0}
+</style>
+<!-- library frame -->
+<link rel="stylesheet" href="../assets/list.css?v=35a77f6bc5c9">
+<link rel="stylesheet" href="../assets/papers/page.css?v=c31e9bdb5a3f">
+<link rel="expect" href="#list-drawn" blocking="render">
+<link rel="preload" as="script" href="../assets/library-nav.js?v=774185ca50a8">
+<link rel="preload" as="script" href="../assets/papers/list.js?v=27cc0c955a9b">
+<link rel="preload" as="script" href="../assets/papers/page.js?v=76aa1019bac9">
+<link rel="preload" as="script" href="../assets/workspace.js?v=f69d09e679b7">
+<script src="../assets/papers/frame.js?v=158edb5a5810"></script>
+<!-- /library frame -->
+</head>
+<body data-view="papers" data-problem="other-01">
+<a class="skip" href="#paper">Skip to the paper</a>
+
+<!-- library frame -->
+<header id="library-header"><div class="library-inner"><a class="wordmark" href="/"><img src="../assets/logo.svg" alt="Combinatorics Library" width="217" height="40"></a><a href="/problems/">Problems</a><a href="/lean/">Lean projects</a><a href="/read/">Explained Papers</a><a href="/simons-six/">Simon’s Six</a></div></header>
+<div class="shell">
+<nav class="nav" id="nav" hidden aria-label="Problem index">
+<div class="nav-inner"><label class="search"><span class="sr">Search index</span><input id="q" type="search" placeholder="Search the index" autocomplete="off"><kbd>/</kbd></label>
+<div id="tree"></div></div>
+</nav>
+<script>if(document.documentElement.classList.contains('list-beside'))document.getElementById('nav').hidden=false</script>
+<main id="main" tabindex="-1">
+<div class="paper-bar">
+<div class="crumbs"><span class="mono">Other-01</span><b>How far apart can two Miura-ori folds be?</b></div>
+<nav class="paper-links" aria-label="About this problem"><a href="/problems/other-01.html">Problem page</a><a href="/publications/other-01.html">Citation</a></nav>
+</div>
+<script src="../assets/library-nav.js?v=774185ca50a8"></script>
+<script src="../assets/papers/list.js?v=27cc0c955a9b"></script>
+<script src="../assets/papers/page.js?v=76aa1019bac9"></script>
+<script src="../assets/workspace.js?v=f69d09e679b7"></script>
+<!-- /library frame -->
+<section class="intro">
+ <p class="kicker">Read a real paper</p>
+ <h1>The exact diameter of rectangular Miura-ori flip graphs</h1>
+ <p class="lede">Simon Watts’s nine-page paper from 2026 that proved Chakshu Gupta’s slowest-chain conjecture, and with it a formula for the largest number of flips between two Miura-ori folds on any rectangle. Tap or hover any sentence, formula or proof and the panel explains it in everyday words, with pictures to play with. Tap again to zoom out to the paragraph or section around it.</p>
+ <div class="tools">
+  <button type="button" class="btn primary" id="start">Walk me through it</button>
+  <button type="button" class="btn" id="labels" aria-pressed="false">Show the parts</button>
+  <button type="button" class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
+  <a class="btn ghost" href="https://doi.org/10.5281/zenodo.22019186" rel="noopener">Original on Zenodo</a>
+ </div>
+ <nav class="roadmap" aria-label="How the paper is built" id="roadmap"></nav>
+ <div class="progress" aria-live="polite"><span class="bar"><i id="pbar"></i></span><span id="ptext">0 of 0 parts explored</span></div>
+</section>
+
+<aside class="gloss" id="gloss" hidden aria-label="Symbols used in the paper"><div class="gloss-in" id="glossList"></div></aside>
+
+<!-- library frame -->
+<i id="list-drawn" hidden></i>
+<!-- /library frame -->
+<div class="reader">
+ <article class="sheet" id="paper" tabindex="-1">
+  <p class="copynote">The paper’s own text, formulas, numbering and references, reproduced under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> from the Zenodo record, version v1 (20 August 2026). Changes: the paper is set as a web page, so line breaks and page breaks differ, and the file name of the verification script is shown as plain text. The citable original is on <a href="https://doi.org/10.5281/zenodo.22019186" rel="noopener">Zenodo</a>, and a Lean 4 proof of its main theorems is on <a href="https://github.com/SimonRJ/lean-proofs/tree/main/other-01" rel="noopener">GitHub</a>. This is a preprint and has not been peer reviewed.</p>
+
+  <header class="r front" data-r="front">
+   <p class="r journal" data-r="kind">Zenodo preprint · doi:10.5281/zenodo.22019186 · Version v1 · 20 August 2026 · License: CC BY 4.0</p>
+   <h2 class="r ptitle" data-r="title">The slowest-chain conjecture and the exact diameter<br>of rectangular Miura-ori flip graphs</h2>
+   <p class="r pauthor" data-r="author">Simon Watts</p>
+   <div class="r abstract" data-r="abstract"><p class="abs-h">Abstract.</p><p><span class="r" data-r="abs1">Gupta reduced the missing upper bound for the diameter of the $m\times n$ Miura-ori flip graph to a one-dimensional <em>slowest-chain conjecture</em> for sublevel-set sizes of integer $1$-Lipschitz functions on the grid.</span> <span class="r" data-r="abs2">We prove that conjecture for every rectangle.</span> <span class="r" data-r="abs3">The proof has two ingredients. First, among coordinatewise order ideals of a fixed cardinality in an $m\times n$ grid, with $m\ge n$, the simplicial initial segment minimises the closed-neighbourhood size; a short direct proof is given.</span> <span class="r" data-r="abs4">Second, a nonnegative weight is assigned to each grid cell so that the cells newly forced by every step of a slow chain have weight at least the contribution of that step to median dispersion.</span> <span class="r" data-r="abs5">Those forced sets are disjoint along a chain, while the total grid weight is exactly the dispersion of the antidiagonal function.</span> <span class="r" data-r="abs6">Consequently Gupta’s lower bound is sharp for all rectangles.</span> <span class="r" data-r="abs7">In closed form, for $m,n\ge2$, with $r=\min(m,n)$, $s=\max(m,n)$ and $\varepsilon=1$ when $m+n$ is odd and $0$ otherwise,
+    <span class="r eq" data-r="abs-eq">$$\operatorname{diam}\mathrm{OFG}(M_{m,n})=\frac{r}{12}\left(3s^2+r^2-4+3\varepsilon\right).$$</span></span> <span class="r" data-r="abs8">The proof is exact and does not use computational enumeration as a premise.</span></p></div>
+   <p class="r msc" data-r="msc"><small>Date: 19 August 2026. 2020 <em>Mathematics Subject Classification.</em> Primary 05C12; Secondary 05C35, 05C30, 52C20. <em>Key words and phrases.</em> Miura-ori, origami flip graph, graph diameter, vertex isoperimetry, Lipschitz functions, reconfiguration graph.</small></p>
+  </header>
+
+  <section class="r sec" data-r="s1">
+   <h3>1. Introduction</h3>
+   <p class="r" data-r="s1-p1"><span class="r" data-r="heights">For the $m\times n$ Miura-ori $M_{m,n}$, Gupta [3] identifies the origami flip graph with a quotient of a $3$-colouring reconfiguration graph and passes to integer height functions on the grid.</span> <span class="r" data-r="dist">If $h,h'$ are two flip-graph vertices, then
+    <span class="r eq" data-r="eq-phi">$$\phi=\frac{h'-h}{2}$$</span>
+    is an integer $1$-Lipschitz function on the $m\times n$ grid and their flip distance is the median dispersion
+    <span class="r eq" data-r="eq-disp">$$\operatorname{disp}(\phi):=\min_{K\in\mathbb Z}\sum_v|\phi(v)-K|.$$</span></span>
+    <span class="r" data-r="upper">Thus the diameter is bounded above by the largest dispersion of an arbitrary integer $1$-Lipschitz function; see [3, Proposition 4.2].</span></p>
+   <p class="r" data-r="s1-p2"><span class="r" data-r="mono">Gupta further proves that every such function has the same value multiset as one nondecreasing in both coordinates [3, Proposition 4.4]. Its sublevel sets are then order ideals.</span> <span class="r" data-r="cdef">Writing
+    <span class="r eq" data-r="eq-c">$$c_\ell=\bigl|\{v:\phi(v)\le\ell\}\bigr|,\qquad w_N(s):=\min(s,N-s),\qquad N=mn,$$</span>
+    the level-crossing identity is
+    <span class="r eq tagged" data-r="eq1"><span class="tag">(1)</span>$$\operatorname{disp}(\phi)=\sum_\ell w_N(c_\ell).$$</span></span>
+    <span class="r" data-r="nudef">If $N[A]$ denotes the closed graph neighbourhood of an order ideal $A$, define
+    <span class="r eq" data-r="eq-nu">$$\nu(s):=\min\{|N[A]|:A\text{ an order ideal},\ |A|=s\}.$$</span></span></p>
+   <p class="r" data-r="lip">The $1$-Lipschitz condition forces
+    $$N[\{\phi\le\ell\}]\subseteq\{\phi\le\ell+1\},$$
+    and hence
+    <span class="r eq tagged" data-r="eq2"><span class="tag">(2)</span>$$c_{\ell+1}\ge\nu(c_\ell).$$</span></p>
+   <p class="r" data-r="s1-p3"><span class="r" data-r="conj">Gupta’s Conjecture 4.6 asserts that, when $m\ge n$, the antidiagonal sublevel sequence maximises (1) among all sequences satisfying (2).</span> <span class="r" data-r="reduce">Gupta shows that proving this single statement gives the matching upper bound for every rectangle [3, Section 4].</span></p>
+   <p class="r" data-r="purpose">The purpose of this note is to prove that conjecture.</p>
+
+   <div class="r thm" data-r="thm11"><span class="r" data-r="thm11-chain"><b>Theorem 1.1</b> (slowest-chain conjecture)<b>.</b> <em>Let $m\ge n\ge2$ and $N=mn$. Every $\nu$-chain</em>
+    $$1\le c_1\lt c_2\lt \cdots\lt c_t\le N-1,\qquad c_{j+1}\ge\nu(c_j),$$</span>
+    <span class="r" data-r="thm11-bound"><em>satisfies</em>
+    $$\sum_{j=1}^t w_N(c_j)\le D(m,n),$$</span>
+    <span class="r" data-r="thm11-D"><em>where</em>
+    $$D(m,n)=\min_{K\in\mathbb Z}\sum_{i=1}^m\sum_{j=1}^n|(i+j)-K|.$$</span>
+    <span class="r" data-r="thm11-eq"><em>Equality is attained by the antidiagonal chain.</em></span></div>
+
+   <p class="r" data-r="combine">Combining Theorem 1.1 with Gupta’s reduction and diameter lower bound gives the main result.</p>
+
+   <div class="r thm" data-r="thm12"><b>Theorem 1.2</b> (exact rectangular diameter)<b>.</b> <em>For all $m,n\ge2$,</em>
+    <span class="r eq tagged" data-r="eq3"><span class="tag">(3)</span>$$\operatorname{diam}\mathrm{OFG}(M_{m,n})=\frac{r}{12}\left(3s^2+r^2-4+3\varepsilon\right),$$</span>
+    <span class="r" data-r="thm12-rs"><em>where</em>
+    $$r=\min(m,n),\qquad s=\max(m,n),\qquad \varepsilon=\begin{cases}1,&m+n\text{ odd},\\0,&m+n\text{ even}.\end{cases}$$</span></div>
+
+   <p class="r" data-r="selfc"><span class="r" data-r="selfc1">The argument is deliberately self-contained at the new steps. The vertex-isoperimetric problem on grids has a classical compression literature, beginning in particular with Bollobás and Leader [1].</span> <span class="r" data-r="selfc2">Here only order ideals in a two-dimensional rectangle are needed, and Section 3 gives a short proof tailored to that setting.</span> <span class="r" data-r="selfc3">The principal new ingredient is Section 4: a cell-weight certificate that solves the slowest-chain optimisation without termwise comparison with the antidiagonal chain.</span></p>
+  </section>
+
+  <section class="r sec" data-r="s2">
+   <h3>2. Simplicial initial segments</h3>
+   <p class="r" data-r="assume">Throughout the proof assume
+    $$m\ge n\ge2$$
+    and use zero-based coordinates
+    $$G_{m,n}=\{0,\dots,m-1\}\times\{0,\dots,n-1\}.$$</p>
+   <p class="r" data-r="ranks">Put
+    $$R=m+n-2,\qquad R_d:=\{(i,j):i+j=d\},\qquad L_d:=|R_d|,$$
+    and
+    $$B_d:=\sum_{r=0}^dL_r,\qquad B_{-1}:=0.$$
+    Thus $B_R=N=mn$.</p>
+   <p class="r" data-r="eq4">The rank sizes are
+    <span class="eq tagged"><span class="tag">(4)</span>$$L_d=\begin{cases}d+1,&0\le d\le n-1,\\ n,&n-1\le d\le m-1,\\ m+n-1-d,&m\le d\le R.\end{cases}$$</span>
+    They satisfy $L_d=L_{R-d}$.</p>
+   <p class="r" data-r="order">Order the cells first by increasing $i+j$, and within one rank by increasing $i$. This is Gupta’s simplicial order. Let $I(s)$ be its initial segment of size $s$, and put
+    $$F(s):=|N[I(s)]|.$$</p>
+   <p class="r" data-r="l45">Gupta’s Lemma 4.5 shows that $N[I(s)]$ is again an initial segment. We record the precise boundary geometry that will be used below.</p>
+   <p class="r" data-r="rows">For $d\ge0$ set
+    $$\ell_d:=\max(0,d-n+1),\qquad u_d:=\min(m-1,d);$$
+    the rows occurring in $R_d$ are $\ell_d,\ell_d+1,\dots,u_d$.</p>
+
+   <div class="r thm" data-r="lem21"><span class="r" data-r="lem21-a"><b>Lemma 2.1</b> (initial-segment boundary)<b>.</b> <em>Let $1\le s&lt;N$. There is a unique $d\in\{1,\dots,R\}$ and $k\in\{0,\dots,L_d-1\}$ such that</em>
+    $$s=B_{d-1}+k.$$
+    <em>Then $I(s)$ consists of all ranks below $d$ together with the first $k$ cells of $R_d$.</em></span> <span class="r" data-r="lem21-b"><em>Writing</em>
+    $$J(s):=N[I(s)]\setminus I(s),$$
+    <em>the set $J(s)$ consists of the tail</em>
+    $$\{(i,d-i):\ell_d+k\le i\le u_d\}$$
+    <em>of $R_d$, and, if $k&gt;0$, an initial block of $R_{d+1}$ as follows:</em>
+    $$\begin{cases}\{(i,d+1-i):0\le i\le k\},&d&lt;n-1,\\ \{(i,d+1-i):\ell_d+1\le i\le\ell_d+k\},&d\ge n-1.\end{cases}$$</span>
+    <span class="r" data-r="lem21-c"><em>In particular,</em>
+    <span class="eq tagged"><span class="tag">(5)</span>$$|J(s)|=\begin{cases}L_d+1,&k&gt;0\text{ and }d&lt;n-1,\\ L_d,&\text{otherwise},\end{cases}$$</span>
+    <em>so $|J(s)|\le n$ for every $s$.</em></span></div>
+
+   <div class="r proof" data-r="lem21-pf"><p><span class="r" data-r="lem21-pf1"><em>Proof.</em> The description of $I(s)$ is immediate from the order. All cells of $R_d$ lie in the closed neighbourhood of the full ranks below $d$, which accounts for the displayed tail.</span></p>
+    <p><span class="r" data-r="lem21-pf2">Suppose $k&gt;0$. If $d&lt;n-1$, the first $k$ cells of $R_d$ have rows $0,\dots,k-1$. Their two upward covers on $R_{d+1}$ together give exactly the rows $0,\dots,k$.</span> <span class="r" data-r="lem21-pf3">If $d\ge n-1$, the first $k$ cells have rows $\ell_d,\dots,\ell_d+k-1$, and the right wall has already been reached; the new cells on $R_{d+1}$ are exactly the rows $\ell_d+1,\dots,\ell_d+k$.</span> <span class="r" data-r="lem21-pf4">When $k=0$ no cell of $R_d$ belongs to $I(s)$, so there is no contribution from $R_{d+1}$.</span></p>
+    <p><span class="r" data-r="lem21-pf5">The cardinality formula follows by adding the tail and next-rank block. Equation (4) then gives $|J(s)|\le n$. $\square$</span></p></div>
+
+   <p class="r" data-r="cons6">Two consequences of Lemma 2.1 will be useful. For $1\le q&lt;n$,
+    <span class="eq tagged"><span class="tag">(6)</span>$$s\le\binom q2\ \Longrightarrow\ |J(s)|\le q,\qquad N-s\le\binom{q+1}2\ \Longrightarrow\ |J(s)|\le q.$$</span></p>
+   <p class="r" data-r="cons6-why">Indeed, the first $\binom q2$ cells occupy the ranks through $q-2$; at the endpoint the first excluded rank is $q-1$ and has length $q$. Dually, the last $q$ ranks have lengths $q,q-1,\dots,1$ and contain $\binom{q+1}2$ cells.</p>
+  </section>
+
+  <section class="r sec" data-r="s3">
+   <h3>3. Order-ideal isoperimetry</h3>
+   <p class="r" data-r="colh">Every order ideal $A$ is uniquely represented by its column heights
+    $$m\ge a_0\ge a_1\ge\cdots\ge a_{n-1}\ge0,\qquad |A|=\sum_{j=0}^{n-1}a_j.$$</p>
+   <p class="r" data-r="shadow">Let $\nabla A=N[A]\setminus A$ be its upper shadow. Because $A$ is a down-set, every graph neighbour outside $A$ covers a cell of $A$, so this is exactly the external part of the closed neighbourhood.</p>
+   <p class="r" data-r="psi">For $x\ge y$ define
+    $$\psi(x,y):=\begin{cases}x-y,&x&gt;y,\\ 1,&x=y\text{ and }0&lt;x&lt;m,\\ 0,&x=y\in\{0,m\}.\end{cases}$$</p>
+
+   <div class="r thm" data-r="lem31"><b>Lemma 3.1</b> (shadow formula)<b>.</b> <em>If $A$ has heights $(a_0,\dots,a_{n-1})$, then</em>
+    <span class="eq tagged"><span class="tag">(7)</span>$$|\nabla A|=\mathbf 1_{\{0&lt;a_0&lt;m\}}+\sum_{j=1}^{n-1}\psi(a_{j-1},a_j).$$</span></div>
+   <div class="r proof" data-r="lem31-pf"><p><span class="r" data-r="lem31-pf1"><em>Proof.</em> In column $0$, the only possible shadow cell is immediately above the column, and it exists precisely when $0&lt;a_0&lt;m$.</span></p>
+    <p><span class="r" data-r="lem31-pf2">For $j\ge1$, if $a_{j-1}&gt;a_j$, then the shadow cells in column $j$ are exactly the rows
+    $$a_j,a_j+1,\dots,a_{j-1}-1,$$
+    the right-neighbours of cells in column $j-1$ that lie outside column $j$. Their number is $a_{j-1}-a_j$; the vertical top cell of column $j$, when present, is already the first cell in this list.</span> <span class="r" data-r="lem31-pf3">If $a_{j-1}=a_j\in\{1,\dots,m-1\}$, the only shadow cell in column $j$ is that vertical top cell. If the common height is $0$ or $m$, there is none. Summing over columns gives (7). $\square$</span></p></div>
+
+   <p class="r" data-r="key32">The next elementary estimate is the key to the isoperimetric step.</p>
+   <div class="r thm" data-r="lem32"><b>Lemma 3.2</b> (area versus small shadow)<b>.</b> <em>Let $A$ be an order ideal and put $q=|\nabla A|&lt;n$.</em>
+    <span class="r" data-r="lem32-1">(1) <em>If $a_0&lt;m$, then</em> $$|A|\le\binom q2.$$</span>
+    <span class="r" data-r="lem32-2">(2) <em>If $a_0=m$, then</em> $$N-|A|\le\binom{q+1}2.$$</span></div>
+   <div class="r proof" data-r="lem32-pf"><p><span class="r" data-r="lem32-pf1"><em>Proof.</em> Assume first that $a_0&lt;m$. If every column were positive, then the first term in (7) would be $1$ and each of the $n-1$ transition terms would be at least $1$, giving $q\ge n$. Hence some column is zero.</span> <span class="r" data-r="lem32-pf2">Let $r$ be the first index with $a_r=0$. For every $0\le j&lt;r$, the initial term together with the first $j$ transitions contributes at least $j+1$, since all those heights are strictly between $0$ and $m$. From column $j$ to the first zero column, the transition terms contribute at least the total drop $a_j$: whenever a height drops, $\psi$ equals the drop, while a flat step only adds a nonnegative extra contribution. Thus
+    $$q\ge j+1+a_j,\qquad\text{so}\qquad a_j\le q-j-1.$$
+    In particular $a_j=0$ for $j\ge q-1$, and therefore
+    $$|A|\le(q-1)+(q-2)+\cdots+1=\binom q2.$$</span></p>
+    <p><span class="r" data-r="lem32-pf3">Now assume $a_0=m$. If $a_{n-1}=0$, the total drop from $m$ to $0$ in (7) already gives $q\ge m\ge n$, a contradiction. Hence every column is positive. Put
+    $$d_j:=m-a_j,$$
+    so $0=d_0\le d_1\le\cdots\le d_{n-1}&lt;m$.</span> <span class="r" data-r="lem32-pf4">Fix $k$ with $d_k&gt;0$. The transition terms up to column $k$ contribute at least the total drop $d_k$. From column $k$ onward all heights lie strictly between $0$ and $m$, so each of the remaining $n-1-k$ transitions contributes at least $1$. Hence
+    $$q\ge d_k+n-1-k.$$</span> <span class="r" data-r="lem32-pf5">Reverse the deficits by writing
+    $$b_j=d_{n-1-j}.$$
+    Then every positive $b_j$ satisfies $b_j\le q-j$. Consequently
+    $$N-|A|=\sum_{j=0}^{n-1}d_j=\sum_{j=0}^{n-1}b_j\le q+(q-1)+\cdots+1=\binom{q+1}2.$$
+    The full ideal is included as the trivial case $q=0$. $\square$</span></p></div>
+
+   <div class="r thm" data-r="prop33"><b>Proposition 3.3</b> (ideal isoperimetry)<b>.</b> <em>For every $0\le s\le N$, the simplicial initial segment minimises the closed-neighbourhood size among order ideals of size $s$:</em>
+    <span class="eq tagged"><span class="tag">(8)</span>$$\nu(s)=|N[I(s)]|=F(s).$$</span></div>
+   <div class="r proof" data-r="prop33-pf"><p><span class="r" data-r="prop33-pf1"><em>Proof.</em> The cases $s=0,N$ are immediate. Let $A$ be a proper nonempty ideal of size $s$, and put $q=|\nabla A|$.</span></p>
+    <p><span class="r" data-r="prop33-pf2">If $q\ge n$, Lemma 2.1 gives $|\nabla I(s)|\le n\le q$.</span></p>
+    <p><span class="r" data-r="prop33-pf3">Suppose $q&lt;n$. If $a_0&lt;m$, Lemma 3.2 gives $s\le\binom q2$, so the first implication in (6) gives $|\nabla I(s)|\le q$. If $a_0=m$, the second part of Lemma 3.2 gives $N-s\le\binom{q+1}2$, and the second implication in (6) again gives $|\nabla I(s)|\le q$.</span></p>
+    <p><span class="r" data-r="prop33-pf4">Thus $|N[I(s)]|\le|N[A]|$ for every ideal $A$ of size $s$. $\square$</span></p></div>
+  </section>
+
+  <section class="r sec" data-r="s4">
+   <h3>4. A dual cell-weight certificate</h3>
+   <p class="r" data-r="s4-intro">By Proposition 3.3, the slowest-chain constraint is
+    $$c_{j+1}\ge F(c_j).$$
+    The remaining task is therefore purely one-dimensional. The following grid weights provide a certificate for it.</p>
+   <p class="r" data-r="dstar">Put
+    $$d_*:=\left\lfloor\frac{m+n-1}2\right\rfloor.$$
+    Since $m\ge n$,
+    $$n-1\le d_*\le m-1.$$</p>
+   <p class="r" data-r="eq9">Define a nonnegative weight $\lambda$ on grid cells by
+    <span class="eq tagged"><span class="tag">(9)</span>$$\lambda(i,j):=\begin{cases}i,&i+j\le d_*,\\ m-i,&i+j&gt;d_*.\end{cases}$$</span>
+    Thus $\lambda(0,0)=0$.</p>
+
+   <div class="r thm" data-r="lem41"><span class="r" data-r="lem41-a"><b>Lemma 4.1</b> (rank price)<b>.</b> <em>For every rank $R_d$ with $d\ge1$,</em>
+    <span class="eq tagged"><span class="tag">(10)</span>$$\sum_{v\in R_d}\lambda(v)=w_N(B_{d-1}).$$</span></span>
+    <span class="r" data-r="lem41-b"><em>Consequently</em>
+    <span class="eq tagged"><span class="tag">(11)</span>$$\sum_{v\in G_{m,n}}\lambda(v)=D(m,n).$$</span></span></div>
+   <div class="r proof" data-r="lem41-pf"><p><span class="r" data-r="lem41-pf1"><em>Proof.</em> If $d\le d_*$, then $d\le m-1$ and $\lambda(i,j)=i$ on $R_d$. For each cell $(i,j)\in R_d$, the number $i$ is exactly the number of cells below it in column $j$. As $d\le m-1$, every cell of rank less than $d$ lies below the unique rank-$d$ cell in its column. Therefore $\sum_{(i,j)\in R_d}i=B_{d-1}$. Rank symmetry gives $B_{d-1}\le N/2$ in this range, so this equals $w_N(B_{d-1})$.</span></p>
+    <p><span class="r" data-r="lem41-pf2">If $d&gt;d_*$, then $\lambda(i,j)=m-i$. For a rank-$d$ cell $(i,j)$, the number $m-i$ counts the cells in column $j$ at or below that row, i.e. the cells of that column having rank at least $d$. Every cell of rank at least $d$ is counted exactly once, so
+    $$\sum_{(i,j)\in R_d}(m-i)=N-B_{d-1}.$$
+    Here $B_{d-1}&gt;N/2$, giving (10).</span></p>
+    <p><span class="r" data-r="lem41-pf3">Summing (10) over $d=1,\dots,R$ gives
+    $$\sum_v\lambda(v)=\sum_{r=0}^{R-1}w_N(B_r).$$
+    For the antidiagonal function $a(i,j)=i+j$, the values $B_r$ are its nontrivial sublevel sizes, so the level-crossing identity gives
+    $$\sum_{r=0}^{R-1}w_N(B_r)=\operatorname{disp}(a)=D(m,n),$$
+    where the last equality differs from Gupta’s definition only by an irrelevant additive shift of the antidiagonal values. $\square$</span></p></div>
+
+   <p class="r" data-r="localc">The local certificate is the following.</p>
+   <div class="r thm" data-r="prop42"><span class="r" data-r="prop42-a"><b>Proposition 4.2</b> (step price)<b>.</b> <em>For every $1\le s&lt;N$,</em>
+    <span class="eq tagged"><span class="tag">(12)</span>$$\sum_{v\in J(s)}\lambda(v)\ge w_N(s).$$</span></span>
+    <span class="r" data-r="prop42-b"><em>Equality holds unless the first excluded rank in Lemma 2.1 is the central rank $d_*$.</em></span></div>
+   <div class="r proof" data-r="prop42-pf"><p><span class="r" data-r="prop42-pf1"><em>Proof.</em> Write
+    $$s=B_{d-1}+k,\qquad 0\le k&lt;L_d,$$
+    as in Lemma 2.1.</span></p>
+    <p><span class="r" data-r="prop42-pf2">First suppose $d&lt;d_*$. Both $R_d$ and $R_{d+1}$ carry the lower price $\lambda(i,j)=i$. Starting with the full rank $R_d$, the description of $J(s)$ removes its first $k$ cells. If $d&lt;n-1$, the next-rank block restores rows $0,\dots,k$, so relative to the removed rows $0,\dots,k-1$ its net price is $k$. If $d\ge n-1$, the removed rows are $\ell_d,\dots,\ell_d+k-1$ and the added rows are $\ell_d+1,\dots,\ell_d+k$, again a net increase of $k$. (The statement also holds for $k=0$.) Lemma 4.1 therefore gives
+    $$\lambda(J(s))=\sum_{R_d}i+k=B_{d-1}+k=s=w_N(s),$$
+    the last equality following from $d&lt;d_*$.</span></p>
+    <p><span class="r" data-r="prop42-pf3">Now suppose $d&gt;d_*$. Then necessarily $d\ge n-1$, and both involved ranks carry the upper price $m-i$. Passing from each removed rank-$d$ row to the corresponding added rank-$(d+1)$ row increases $i$ by one and therefore decreases its price by one. Hence
+    $$\lambda(J(s))=\sum_{R_d}(m-i)-k=(N-B_{d-1})-k=N-s=w_N(s).$$</span></p>
+    <p><span class="r" data-r="prop42-pf4">It remains to treat $d=d_*$. This rank has length $n$. Put
+    $$\ell=d_*-n+1,\qquad C=B_{d_*-1}.$$
+    The rank-$d_*$ tail is priced by $i$, while the next-rank block is priced by $m-i$. From Lemma 2.1,
+    <span class="eq tagged"><span class="tag">(13)</span>$$\lambda(J(s))=\sum_{i=\ell+k}^{d_*}i+\sum_{i=\ell+1}^{\ell+k}(m-i)=C+k(m-2\ell-k).$$</span>
+    The empty second sum is understood when $k=0$.</span></p>
+    <p><span class="r" data-r="prop42-pf5">If $m+n$ is even, then
+    $$d_*=\frac{m+n-2}2,\qquad m-2\ell=n,\qquad C=\frac{N-n}2.$$
+    Thus
+    $$\lambda(J(s))=C+k(n-k),$$
+    while, because $s=C+k$,
+    $$w_N(s)=C+\min(k,n-k).$$
+    For $1\le k\le n-1$,
+    $$k(n-k)\ge\min(k,n-k),$$
+    and $k=0$ is equality.</span></p>
+    <p><span class="r" data-r="prop42-pf6">If $m+n$ is odd, then
+    $$d_*=\frac{m+n-1}2,\qquad m-2\ell=n-1,\qquad C=\frac N2.$$
+    Hence
+    $$\lambda(J(s))=C+k(n-1-k),\qquad w_N(s)=C-k,$$
+    and their difference is
+    $$k(n-k)\ge0.$$
+    This proves (12). $\square$</span></p></div>
+  </section>
+
+  <section class="r sec" data-r="s5">
+   <h3>5. The slowest chain and the diameter</h3>
+   <div class="r proof" data-r="pf11"><p><span class="r" data-r="pf11-1"><em>Proof of Theorem 1.1.</em> Let
+    $$C=(c_1,\dots,c_t)$$
+    be a $\nu$-chain. By Proposition 3.3,
+    $$c_{j+1}\ge\nu(c_j)=F(c_j).$$</span> <span class="r" data-r="pf11-2">In simplicial-order positions, $J(c_j)$ occupies
+    $$\{c_j+1,\dots,F(c_j)\}.$$
+    Hence the sets $J(c_1),\dots,J(c_t)$ are pairwise disjoint.</span></p>
+    <p><span class="r" data-r="pf11-3">Proposition 4.2, nonnegativity of $\lambda$, and Lemma 4.1 now give
+    $$\sum_{j=1}^tw_N(c_j)\le\sum_{j=1}^t\lambda(J(c_j))\le\sum_{v\in G_{m,n}}\lambda(v)=D(m,n).$$</span></p>
+    <p><span class="r" data-r="pf11-4">For the antidiagonal function $a(i,j)=i+j$, the nontrivial sublevel sizes are $B_0,B_1,\dots,B_{R-1}$. Its consecutive sublevel sets are full rank ideals and satisfy $N[I(B_d)]=I(B_{d+1})$, so this is a $\nu$-chain by Proposition 3.3. Its score is
+    $$\sum_{d=0}^{R-1}w_N(B_d)=D(m,n),$$
+    so the bound is sharp. $\square$</span></p></div>
+
+   <div class="r thm" data-r="cor51"><b>Corollary 5.1.</b> <em>Every integer $1$-Lipschitz function $\phi$ on $G_{m,n}$ satisfies</em>
+    $$\operatorname{disp}(\phi)\le D(m,n).$$</div>
+   <div class="r proof" data-r="cor51-pf"><p><em>Proof.</em> By Gupta’s monotone reduction [3, Proposition 4.4], $\phi$ has the same multiset of values, hence the same dispersion, as a coordinatewise nondecreasing integer $1$-Lipschitz function. Its nontrivial sublevel sizes form a $\nu$-chain by (2). Apply Theorem 1.1 and (1). $\square$</p></div>
+
+   <div class="r thm" data-r="thm52"><b>Theorem 5.2.</b> <em>For all $m,n\ge2$,</em>
+    $$\operatorname{diam}\mathrm{OFG}(M_{m,n})=D(m,n).$$</div>
+   <div class="r proof" data-r="thm52-pf"><p><span class="r" data-r="thm52-pf1"><em>Proof.</em> Both the grid and $D(m,n)$ are symmetric under interchanging $m$ and $n$, so assume $m\ge n$. Corollary 5.1 and Gupta’s reduction [3, Proposition 4.2] give
+    $$\operatorname{diam}\mathrm{OFG}(M_{m,n})\le D(m,n).$$</span> <span class="r" data-r="thm52-pf2">Gupta’s Theorem 4.1 exhibits the opposite corner gradients at distance $D(m,n)$, giving the reverse inequality. $\square$</span></p></div>
+
+   <p class="r" data-r="evalD">It remains only to evaluate $D(m,n)$.</p>
+   <div class="r thm" data-r="prop53"><b>Proposition 5.3</b> (closed form for $D$)<b>.</b> <em>Let $m\ge n\ge1$. Then</em>
+    $$D(m,n)=\begin{cases}\dfrac n{12}\left(3m^2+n^2-4\right),&m+n\text{ even},\\[2mm] \dfrac n{12}\left(3m^2+n^2-1\right),&m+n\text{ odd}.\end{cases}$$</div>
+   <div class="r proof" data-r="prop53-pf"><p><span class="r" data-r="prop53-pf1"><em>Proof.</em> Use zero-based antidiagonal values $i+j$; adding $2$ to all values does not change median dispersion.</span> <span class="r" data-r="prop53-pf2">If $m+n$ is even, write $m=n+2a$. By symmetry of the rank distribution, a median is $t=n+a-1$. For fixed $j\in\{0,\dots,n-1\}$ put $q=t-j$; as $j$ varies, $q$ runs through $a,a+1,\dots,a+n-1$. Since $0\le q\le m-1$,
+    $$\sum_{i=0}^{m-1}|i-q|=\frac{q(q+1)}2+\frac{(m-1-q)(m-q)}2.$$</span> <span class="r" data-r="prop53-pf3">Summing this expression for $q=a,\dots,a+n-1$, using
+    $$\sum_{r=0}^{n-1}(a+r)=na+\frac{n(n-1)}2$$
+    and
+    $$\sum_{r=0}^{n-1}(a+r)^2=na^2+an(n-1)+\frac{n(n-1)(2n-1)}6,$$
+    and then substituting $m=n+2a$ gives
+    $$D(m,n)=\frac n{12}(3m^2+n^2-4).$$</span></p>
+    <p><span class="r" data-r="prop53-pf4">If $m+n$ is odd, write $m=n+2a+1$. The same integer $t=n+a-1$ is a median (one of the two central choices). The same two finite sums displayed above, now with $m=n+2a+1$, give
+    $$D(m,n)=\frac n{12}(3m^2+n^2-1).\qquad\square$$</span></p></div>
+
+   <div class="r proof" data-r="pf12"><p><em>Proof of Theorem 1.2.</em> By Theorem 5.2 the diameter is $D(m,n)$. Apply Proposition 5.3 after setting $r=\min(m,n)$ and $s=\max(m,n)$. The odd-parity case replaces $-4$ by $-1$, which is exactly the additional term $3\varepsilon$ in (3). $\square$</p></div>
+
+   <p class="r" data-r="rem54"><span class="r" data-r="rem54-a"><b>Remark 5.4.</b> Theorem 1.2 simultaneously recovers
+    $$D(2,n)=\left\lceil\frac{n^2}2\right\rceil,\quad D(3,n)=\left\lfloor\frac{3n^2}4\right\rfloor+2,\quad D(4,n)=n^2+4+[n\text{ odd}],\quad D(n,n)=\frac{n^3-n}3,$$
+    the specialisations listed by Gupta.</span> <span class="r" data-r="rem54-b">The first of these was already known as the two-row diameter [2]; the present argument proves the matching upper bound in every width.</span></p>
+  </section>
+
+  <section class="r sec" data-r="s6">
+   <h3>6. Reproducibility and scope</h3>
+   <p class="r" data-r="s6-p"><span class="r" data-r="s6-1">The proof is self-contained beyond the height-function, monotone, and distance reductions cited from Gupta. No finite enumeration or numerical fitting is used to establish any theorem.</span> <span class="r" data-r="s6-2">As an independent diagnostic, the accompanying script <code>miura_general_diameter_verify.py</code> uses only the Python standard library. It (i) exhaustively enumerates order ideals and checks Proposition 3.3 on a configurable finite range, (ii) checks Proposition 4.2 at every initial-segment size, (iii) solves the resulting abstract slowest-chain dynamic program, and (iv) compares Proposition 5.3 with direct median dispersion.</span> <span class="r" data-r="s6-3">With Python 3.13.5, the default run used while preparing this manuscript checked $2{,}268{,}801$ order ideals over $2\le n\le10$ and $n\le m\le12$, and checked the price inequality, chain optimum, and closed form on all $1{,}770$ rectangles $2\le n\le m\le60$. It returned <code>ALL CHECKS PASSED</code>. The SHA-256 digest of the script is <span class="url">a2f4544e44680392a707ce197a832955faf33d6e5bef3dae7c382cc3c7472e98</span>.</span> <span class="r" data-r="s6-4">These calculations are checks only and are logically independent of the proof.</span></p>
+  </section>
+
+  <section class="r sec" data-r="ack">
+   <h3>Acknowledgements and computational disclosure</h3>
+   <p class="r" data-r="ack-p"><span class="r" data-r="ack1">The author thanks Chakshu Gupta for making the underlying Miura-ori height-function framework and its open slowest-chain problem available in a form that isolates the combinatorial obstruction.</span> <span class="r" data-r="ack2">Generative-AI systems were used substantially in exploratory proof search, adversarial checking, algebraic verification, code drafting, and exposition. The final proof is stated explicitly and does not depend on trusting an AI system or on computational enumeration. The author assumes responsibility for the mathematical claims, attribution, and verification.</span></p>
+  </section>
+
+  <section class="r refs" data-r="refs">
+   <h3>References</h3>
+   <ol>
+    <li class="r" data-r="ref1">B. Bollobás and I. Leader, <em>Compressions and isoperimetric inequalities</em>, J. Combin. Theory Ser. A 56 (1991), no. 1, 47–62.</li>
+    <li class="r" data-r="ref2">L. Christensen, T. C. Hull, E. O’Neil, V. Pappano, N. Ter-Saakov, and K. Yang, <em>The origami flip graph of the $2\times n$ Miura-ori</em>, arXiv:2506.19700, 2025.</li>
+    <li class="r" data-r="ref3">C. Gupta, <em>Height functions on the $m\times n$ Miura-ori flip graph: degree sequence and diameter</em>, arXiv:2606.22614v2, 2026.</li>
+   </ol>
+  </section>
+ </article>
+
+ <aside class="panel" id="panel" aria-label="Explanation" aria-live="polite">
+  <div class="panel-in" id="panelIn"></div>
+ </aside>
+</div>
+
+<!-- library frame -->
+<nav class="paper-pager" aria-label="Next and previous papers"><a href="/read/stanley-25.html"><span>← Previous paper</span>Stanley-25</a><a href="/read/other-02.html"><span>Next paper →</span>Other-02</a></nav>
+<!-- /library frame -->
+<footer class="foot">
+ <p>Paper: Simon Watts, <em>The slowest-chain conjecture and the exact diameter of rectangular Miura-ori flip graphs</em>, Zenodo preprint (2026), <a href="https://doi.org/10.5281/zenodo.22019186" rel="noopener">doi:10.5281/zenodo.22019186</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Explanations, pictures and checks on this page are by this site; every number in them was computed by computer.</p>
+ <p><a href="../#other-01">Back to Other-01</a></p>
+</footer>
+<!-- library frame -->
+</main>
+</div>
+<!-- /library frame -->
+</body></html>
