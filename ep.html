@@ -2,7 +2,7 @@
 <style>body{margin:0;font:12px system-ui}#row{display:flex;gap:6px}iframe{border:0;outline:1px solid #999;flex:none}pre{margin:2px;white-space:pre-wrap;font-size:11px}</style>
 <pre id="o">Working</pre><div id="row" aria-hidden="true"></div>
 <script>
-(async()=>{const q=new URLSearchParams(location.search),o=document.getElementById('o'),row=document.getElementById('row'),wait=ms=>new Promise(r=>setTimeout(r,ms)),said=[];
+(async()=>{const q=new URLSearchParams(location.search),o=document.getElementById('o'),row=document.getElementById('row'),wait=ms=>new Promise(r=>setTimeout(r,ms)),said=[];await wait(3500);
 const w=+(q.get('w')||400),h=+(q.get('h')||900);
 if(q.get('live')){const s=q.get('live');for(const f of ['read/'+s+'.html','assets/papers/'+s+'-viz.js','assets/papers/notes/'+s+'.js']){try{const g=u=>fetch(u+'?x='+Math.random()).then(r=>r.text()),[a,b]=await Promise.all([g('https://simonrj.github.io/'+f),g('https://raw.githubusercontent.com/SimonRJ/simonrj.github.io/main/'+f)]);said.push((a===b?'live same ':'DIFFERENT ')+f+' '+a.length)}catch(e){said.push('ERR '+f+e)}}
 const i=document.createElement('iframe');i.width=w;i.height=h;i.src='https://simonrj.github.io/read/'+s+'.html';row.append(i);o.textContent=said.join('\n')+'\nREADY';return}
