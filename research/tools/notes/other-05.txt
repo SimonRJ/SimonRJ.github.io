@@ -5234,3 +5234,1585 @@ The end of the proof of Theorem 1 | If all steps and all calculations are right,
 @s d | - | @1776
 @s b | - | @1776
 @s b | how many labels have the code 2 or 3 | @1813
+= x1vly2s | We give a computer-assisted proof that every finite poset of width at 
+Appendix A: wide orders are never close to 1/3 | If an order has 32 points that are pairwise not comparable, then some question is clearly better than one third. | $0.333334$ is a little more than $\frac13$. The proof needs a computer for one long but finite calculation. | cutoff@32
++ This appendix also gives the gap rules that the main proof uses again and again.
+= 16nbps12c | For each point, consider the probability that it occurs as soon as all
+A chance for each point | For a point $x$ we ask: how often does $x$ come directly after its last predecessor? | A point that can wait for a long time does this rarely. So a small chance is a sign of a long wait. | erase@0,0,1,1:2
++ In the order 0,0,1,1 the point 2 has no predecessor. It comes at the very first place in 2 of 8 lists.
+= 1jnk4nu19 | These probabilities sum to at most one on an antichain.
+The sum on an antichain | Take points that are pairwise not comparable. Their chances add up to at most 1. | Lemma A.2.2 proves this with a flow through the order. | antisum@0,0,1,1:2,3,4
++ In the picture $\frac28+\frac38+\frac38=1$. Here the limit is reached.
+= 2jdpld1a | At small balance constant we show that each exceeds 1/32 .
+Each chance is above 1/32 | If $\delta$ is at most 0.333334, every single chance is larger than $\frac1{32}$. | So 32 such points would have a sum above 1. This is impossible. | wide32
+= 1n7blb52s | The proof uses a uniform bound on the displacement of mean ranks, deri
+A bound for all mean places | The proof needs to know how far a mean place can be from its label. A computer finds this bound with whole numbers. | Whole numbers have no rounding errors. The calculation works for orders of every size. | recfilm
+= 1cteaaig | block A.1. The result
+The result of this appendix | First the theorem is stated exactly. Then comes a consequence for limits. | The proof itself begins in A.2. | cutoff@32
++ For limits means: what happens when the orders get larger and larger?
+= qt8cu92d | Let f be a uniformly random linear extension of a finite poset P of or
+A random list again | $f$ is one of all allowed lists, and each list has the same chance. $f(x)$ is the place of $x$, and the first place has the number 1. | All chances and means in this appendix belong to this random list. | lists@0,0,1,1:1:2
+= jkh5sm2i | Write x\prec y for strict order in P , x\parallel y for incomparabilit
+Three signs | $x\prec y$: $x$ must come before $y$. $x\parallel y$: both orders are possible. $w(P)$ is the size of the largest set of pairwise not comparable points. | This size is called the width. A chain has width 1. | antisum@0,0,0,0:1,2,3,4
++ Four free points have width 4.
+= 1f36zrl20 | Put \delta(P)=\max_{x\ne y}\min\{\mathbb P(f(x)<f(y)),\mathbb P(f(y)<f
+Balance constant and cutoff | $\delta(P)$ is the best share that one question can guarantee. $q_*$ is the number 0.333334. | $q_*$ lies above $\frac13$ by exactly $\frac1{1500000}$. | best@0,0,1,1
+> $0.333334-\frac13=\frac{1000002-1000000}{3000000}=\frac1{1500000}$ | the distance from one third
+= 1obp8y41q | All terminating decimals in this appendix denote exact rational number
+Decimals are exact here | A number like 0.333334 means exactly $\frac{333334}{1000000}$. Nothing is rounded. | So the computer can work with fractions, and a proof stays a proof. | round@6
+= rgix081x | \delta(P)=\max_{x\ne y}\min\{\mathbb P(f(x)<f(y)),\mathbb P(f(y)<f(x))
+δ(P) as a formula | For each pair take the smaller one of the two chances. $\delta(P)$ is the largest of these numbers. | The smaller chance is the share that is removed even if the answer is unlucky. | best@0,0,1
++ For $1\prec3$ and a free point 2 each of the two free questions gives $\frac13$.
+= 12uqw4x25 | For every finite poset P , \boxed{\,w(P)\ge32\quad\Longrightarrow\quad
+Theorem A.1.1 | If the width is at least 32, then $\delta(P)$ is larger than $\frac13+\frac1{1500000}$. | So a wide order always has a question that is a little better than one third. | cutoff@32
++ The theorem says nothing about orders with a smaller width.
+= 1o2cexl1l | \boxed{\,w(P)\ge32\quad\Longrightarrow\quad \delta(P)>\frac13+\frac1{1
+The theorem as a formula | On the left is the condition: width at least 32. On the right is the result: more than 0.333334. | The arrow is read "then". | cutoff@32
+= r13whow | There is no connectedness hypothesis.
+No hidden condition | The order may fall into separate parts. The theorem holds also then. | Some earlier results need that the graph of the free pairs hangs together. This one does not. | antisum@0,0,0,0:1,2,3,4
+= 1i8wu2b3k | For the application to limiting distances, let \mathcal P_N consist of
+A family of large orders | $\mathcal P_N$ contains all orders with at least $N$ points and width at least 32. In addition the graph of the not comparable pairs must be connected. | Connected means: one can walk from each point to each other point along free pairs. Otherwise the order is just a stack of smaller ones. | stack@1
+= 1dsvdke4c | Define \begin{aligned} \alpha_\infty^{(\ge32)} &=\lim_{N\to\infty}\inf
+How close can one come to 1/3? | $\alpha_\infty^{(\ge32)}$ is the smallest distance from $\frac13$ that very large orders of width at least 32 can reach. $\alpha_{\infty,+}^{(\ge32)}$ counts only those above $\frac13$. | "inf" is the largest lower bound of all distances. "lim" lets the size $N$ grow without end. | cutoff@40
+= toq9nl46 | \begin{aligned} \alpha_\infty^{(\ge32)} &=\lim_{N\to\infty}\inf_{P\in\
+Two limits | Both lines have the same form. The second one looks only at orders with $\delta(P)>\frac13$. | In general the two numbers could be different, because orders below $\frac13$ might exist. | cutoff@40
+= 2vfxd72s | The absolute and one-sided limiting distances on this class satisfy \a
+The distance stays positive | For width at least 32 both limits are equal, and they are at least $\frac1{1500000}$. | No order of this kind lies between $\frac13$ and 0.333334, and none lies below. | cutoff@32
+= bw2ape17 | \alpha_\infty^{(\ge32)} =\alpha_{\infty,+}^{(\ge32)}\ge\frac1{1\,500\,
+One number for both limits | The formula says: the two distances agree, and they do not become 0. | The distance is tiny. But it is the same for all sizes. | cutoff@32
+= 1fjkcz42d | The theorem puts every member of \mathcal P_N strictly above the cutof
+Why the two limits agree | By the theorem each order in the family lies above the cutoff. So both lines look at the same orders. | A minimum over the same set gives the same number. | cutoff@32
+= 1igbvou17 | The classes contain arbitrarily large antichains.
+The family is never empty | An antichain with $N\ge32$ points belongs to the family. | It has width $N$, and all its pairs are free. So the infimum is taken over a set that has members. | cutoff@40
++ Its balance constant is $\frac12$, because each question is fair.
+= yyx77m1w | The infima are nondecreasing, and taking the limit preserves the weak 
+The limit keeps the bound | When $N$ grows, fewer orders are allowed. So the infimum can only grow or stay. | Each number of the sequence is at least $\frac1{1500000}$. Then the limit is also at least this. | cutoff@40
+= n52d0a10 | We prove the contrapositive of Theorem A.1.1.
+Prove it the other way round | Suppose $\delta(P)\le0.333334$. Then one shows that the width is at most 31. | "If A then B" says the same as "if not B then not A". | wide32
+= s1p1xm26 | An antichain of size 32 forces one point to have a small probability o
+A point with a small chance | With 32 pairwise not comparable points, one of them has a chance of at most $\frac1{32}$. | All 32 chances add up to at most 1. If each one were above $\frac1{32}$, the sum would be above 1. | wide32
+= 1kaa8es1j | That point would have to be far, in mean rank, from both its neighbors
+Far from both neighbours | Such a point has a long wait. So its mean place is far from the next smaller and from the next larger mean place. | Section A.4 makes this exact. Each of the two gaps must be more than 2.8. | twoway@32:13
+= 15e1bbz10 | A bound on mean ranks makes this impossible.
+But there is no room | The mean places lie close to 1, 2, 3, … So two neighbouring gaps cannot both be large. | Together they are at most 5.6. Two gaps above 2.8 do not fit. | neigh@28:28
+= 13m9nrj13 | block A.2. Immediate appearance and antichains
+How soon does a point appear? | This section defines the chance $a_x$ and proves two facts about it. | The second fact is the sum rule for antichains. | unitflow@0,0,1,1
++ In 8 lists of the order 0,0,1,1 the point 3 comes directly after 1 three times. So its chance is $\frac38$.
+= bgvetgx | For x\in P write D_x=\{z:z\prec x\} and U_x=\{z:x\prec z\} .
+Before and after x | $D_x$ is the set of all points that must come before $x$. $U_x$ is the set of all points that must come after $x$. | These two sets decide where $x$ can stand. | putback
+= e3ms512o | Use the ranks 0,n+1 for the maximum of an empty predecessor set and th
+If one of the sets is empty | A point without predecessors may start at the place 1. So its "last predecessor" gets the place 0. In the same way a missing successor gets the place $n+1$. | Then all formulas hold for every point, without special cases. | slots2@0
+= a51v4m1i | Define T_x=\max_{z\in D_x}f(z),\qquad S_x=\min_{z\in U_x}f(z),\qquad a
+Last predecessor, first successor, chance | $T_x$ is the place of the last predecessor of $x$. $S_x$ is the place of the first successor. $a_x$ is the chance that $x$ comes directly after $T_x$. | $x$ must stand between $T_x$ and $S_x$. | erase@0,0,1,3,5:3
+= 4xbtvz18 | For a minimal point, a_x is its first-place probability.
+A minimal point | If $x$ has no predecessor, then $T_x=0$. So $a_x$ is the chance that $x$ stands at the place 1. | In the order 0,0,1,1 this gives $a_1=\frac68$ and $a_2=\frac28$. | means@0,0,1,1:0
+= 4459we1d | We also use h_x=\mathbb Ef(x),\qquad w_x=\mathbb E(f(x)-T_x),\qquad \m
+Mean place, wait and inverse | $h_x$ is the mean place of $x$. $w_x$ is the mean distance from the last predecessor. $\mu_x$ is 1 divided by $a_x$. | If $a_x=\frac1{32}$, then $\mu_x=32$. A large $\mu_x$ means a small chance. | erase@0,0,1,1:2
+= 1mrrcdv1h | Here w_x denotes an expected waiting time, while w(P) denotes width.
+Two meanings of w | $w_x$ with a point below is a waiting time. $w(P)$ with an order in brackets is a width. | They have nothing to do with each other. Look at what stands beside the letter. | wait@25
+= 1up5b951c | T_x=\max_{z\in D_x}f(z),\qquad S_x=\min_{z\in U_x}f(z),\qquad a_x=\mat
+T, S and a as formulas | "max" picks the latest predecessor, "min" picks the earliest successor. $a_x$ counts the lists where $x$ follows $T_x$ at once. | The $+1$ says: exactly one place later. | erase@0,0,1,3,5:3
+= fnvoz614 | h_x=\mathbb Ef(x),\qquad w_x=\mathbb E(f(x)-T_x),\qquad \mu_x=1/a_x .
+h, w and μ as formulas | $\mathbb E$ is the mean over all lists. | For the point 2 in the order 0,0,1,1: $h_2=2.5$, $w_2=2.5$ and $\mu_2=4$. | erase@0,0,1,1:2
++ Here the wait equals the mean place, because the point 2 has no predecessor.
+= 4qmjeao | Lemma A.2.1 (Uniform insertion).
+Lemma A.2.1: equal slots | The lemma says what happens when a point is taken out and put back. | All allowed slots have the same chance. | erase@0,0,1,1:2
++ "Uniform" means: with equal chances. So one only has to count slots, not whole lists.
+= v89w5087 | Erase x from the random extension. Let J_x be the number of slots in t
+Three facts from the slots | $J_x$ is the number of slots for $x$ in the shorter list. The first line says: coming first and coming last have the same chance. The second one gives the mean wait. The third one bounds the chance of each fixed distance. | All three follow from "each slot is equally likely". | erase@0,0,1,3,5:3
+> $\frac{1+J}2$ | the mean of 1, 2, …, J
+= 13nlxmr3m | \begin{aligned} a_x&=\mathbb E(1/J_x)=\mathbb P(f(x)=S_x-1),\label{ran
+(A.2.1) and (A.2.2) | The chance of the first slot is $\frac1{J_x}$, on average. The mean wait is $\frac{1+J_x}2$, on average. | By symmetry the distance to the first successor has the same mean as the distance to the last predecessor. | erase@0,0,1,3,5:3
++ In the picture the point 3 has 3, 2, 1, 2 or 1 slots. Together 9. So $a_3=\frac59$ and $w_3=\frac{14}9$.
+= uq05thz | \label{rank:eq:cap} \mathbb P(f(y)-f(x)=k)\le\min(a_x,a_y).
+(A.2.3): a cap for each distance | The chance that $y$ stands exactly $k$ places behind $x$ is at most $a_x$ and at most $a_y$. | For a fixed place of $y$, only one slot of $x$ gives this distance. | growth@0,0,1,1,7:2:4
+= 1ra22eu2w | Conditional on the erased list, the original extension is uniform over
+Each slot is equally likely | Take $x$ out and look at the shorter list. $x$ can go back into $J_x$ neighbouring slots. Each one gives one full list. | All full lists have the same weight. So the slots have the same chance. | erase@0,0,1,1:2
+= c7edmcw | Each extreme slot has probability 1/J_x .
+The first and the last slot | The first slot lies directly behind the last predecessor. The last one lies directly before the first successor. Each has the chance $\frac1{J_x}$. | This proves the first line of the lemma. | erase@0,0,0:2
+= 1ffjzvs1r | The distances from the two constraints have the same conditional mean 
+The mean distance | From the left the distances are 1, 2, …, $J_x$. From the right they are the same numbers. | Their mean is $\frac{1+J_x}2$ in both cases. | erase@0,0,1,1:2
+> $\frac{1+2+3+4}4=\frac{1+4}2=2.5$ | for four slots
+= nwuil1u | Average and use Jensen’s inequality.
+Average, then Jensen | One takes the mean over all shorter lists. The function $\frac1J$ bends upwards. So the mean of $J_x$ is at least 1 divided by the mean of $\frac1{J_x}$. | This number is $\mu_x$. So $w_x\ge\frac{1+\mu_x}2$. | jens@2:4:30
++ For the slots 3, 2, 1, 2, 1, weighted by the number of lists, $w=1.556$ and $\frac{1+1.8}2=1.4$.
+= xkcubz1w | Each specified nonzero distance to y can occur in at most one slot, gi
+One distance, one slot | If the other points stand still, $x$ has a given distance to $y$ in at most one slot. | This slot has the chance $\frac1{J_x}$. On average this is $a_x$. | erase@0,0,1,1:2
+= ecw8t6v | Erasing y instead gives the other cap.
+The same with y | One can also take $y$ out. Then the cap is $a_y$. | Both caps are true. So the smaller one is true. | growth@0,0,1,1,7:2:4
++ In the picture $a_2=\frac3{11}$ and $a_4=\frac3{11}$. The tallest green bar is also $\frac3{11}$. So the cap can be reached.
+= 15hvcl72g | All expectations here use the distribution of the erased list induced 
+How the shorter list is chosen | One takes a random full list and erases the point. A shorter list with more slots is then more likely. | So "mean of $J_x$" is not the simple mean over the shorter lists. | erase@0,0,1,3,5:3
++ In the picture the first shorter list belongs to 3 of the 9 full lists, the third one only to 1.
+= h700vgr | Lemma A.2.2 (Antichain inequality).
+Lemma A.2.2 | This lemma is about points that are pairwise not comparable. | It needs only the first fact of the last lemma: coming directly behind and directly before have the same chance. | antisum@0,0,0,3,5:1,2,3
+= jaeph119 | For every antichain A\subseteq P we have \sum_{x\in A}a_x\le1 .
+At most 1 | The chances $a_x$ of the points of an antichain add up to at most 1. | Try it: tap points that are not joined by a chain of lines. | antisum@0,0,1,1,7:2,3
++ In the picture $\frac3{11}+\frac5{11}=\frac8{11}$. This is below 1.
+= hovm901c | Adjoin a bottom \widehat0 and a top \widehat1 , with ranks 0,n+1 .
+A lowest and a highest point | $\widehat0$ is put below all points and $\widehat1$ above all. They have the places 0 and $n+1$. | Then each point has something directly before it and directly after it. | unitflow@0,0,1,1
+= pwmvxn1l | On each upward cover edge u\lessdot v put the weight c(u,v)=\mathbb P(
+A weight for each line | A line goes from $u$ up to $v$ if $u\prec v$ and nothing lies between them. Its weight is the chance that $v$ stands directly behind $u$. | In the picture the weights are counted in lists: 3 means 3 of 8. | unitflow@0,0,1,1
+= 1ez84y71t | A predecessor immediately before x is its last predecessor and is cove
+The point just before x | If a predecessor stands directly before $x$, no other predecessor can be later. So it is the last predecessor. | There is also no point between the two in the order. So a line joins them. | unitflow@0,0,1,1,7
+= 4wsl1x13 | The analogous assertion holds for successors.
+The point just after x | If a successor stands directly behind $x$, it is the first successor, and a line joins the two. | It is the same argument upside down. | flip@0,0,1,1:0
+= 13d6s319 | Hence (A.2.1) gives \sum_{u\lessdot x}c(u,x)=a_x=\sum_{x\lessdot v}c(x
+In equals out | The weights of the lines into $x$ add up to $a_x$. The weights of the lines out of $x$ add up to the same number. | The first sum is the chance that $x$ comes directly behind its last predecessor. The second one is the chance to be directly before the first successor. By (A.2.1) both are equal. | unitflow@0,0,1,1
++ In the picture 6 lists flow into the point 1, and $3+3=6$ flow out.
+= 1kswz4ey | The total weight leaving \widehat0 is one.
+The whole flow is 1 | Some point stands at the place 1. It is a point without predecessors. So the lines out of $\widehat0$ have the sum 1. | In the picture $6+2=8$ of 8 lists. | unitflow@0,0,1,1
+= 46tpuw3e | Decompose this unit flow into weighted paths from \widehat0 to \wideha
+Cut the flow into paths | Follow lines with positive weight from the bottom to the top. Take the smallest weight on this path away from all its lines. Then repeat. | After each step at least one line is empty. So this ends. | unitflow@0,0,1,1,7:2
++ Move the slider to see the paths one after the other.
+= 1mfwi78z | Each path is a chain and meets A at most once.
+A path meets an antichain once | A path always goes upwards. So any two of its points are comparable. | An antichain has no comparable points. So a path contains at most one of them. | flow2@3
+= 1lude7po | Sum its weight over the paths. ◻
+Add over the paths | Each $a_x$ is the sum of the weights of the paths through $x$. No path is counted twice for the antichain. | All paths together have the weight 1. So the sum of the $a_x$ is at most 1. | flow2@3
+= hycirf | c(u,v)=\mathbb P(f(v)=f(u)+1).
+The weight of a line | $c(u,v)$ is the chance that $v$ comes exactly one place after $u$. | One counts the lists where the two stand side by side in this order. | unitflow@0,0,0,3,5
+= kery3uw | \sum_{u\lessdot x}c(u,x)=a_x=\sum_{x\lessdot v}c(x,v).
+The flow rule | On the left stand the lines from below, on the right the lines to above. In the middle is $a_x$. | Nothing is lost at a point. Water in a net of pipes behaves in the same way. | unitflow@0,0,0,3,5:3
+= 1sehh6s1d | It remains to show that \delta(P)\le q_* implies a_x>1/32 for every x 
+What is still missing | One must show: if $\delta(P)\le q_*$, then each $a_x$ is larger than $\frac1{32}$. | Together with the sum rule this gives a width below 32. | wide32
+= nf21q426 | By (A.2.3), a small value of a_x bounds the probability of each possib
+A small chance caps all distances | If $a_x$ is small, then by (A.2.3) each single distance from $x$ to another point is rare. | So the distances must be spread out, and some of them are large. | packing2@2
+= 1lei0ku1q | Proposition A.4.1 turns this bound into a lower bound on the gap in me
+Spread out means far away | Proposition A.4.1 turns this into a number: the mean places of the two points are far apart. | A list of small chances for 1, 2, 3, … reaches far to the right before it adds up to $\frac23$. | trapez@12:33
+= 1m707b413 | block A.3. The distribution of a rank difference
+How the distance of two points is spread | This section studies the distance $f(y)-f(x)$ for two not comparable points. | It shows that its chances cannot grow faster than a geometric sequence. | growth@0,0,1,1,7:2:4
+= zmv91q20 | For incomparable points x,y put D=f(y)-f(x),\qquad d=h_y-h_x,\qquad p=
+Four numbers for a pair | $D$ is the place of $y$ minus the place of $x$. $d$ is its mean. $p$ is the chance that $y$ comes first. $b_j$ is the chance that the distance is exactly $j$. | $D$ is never 0, because two points have different places. | growth@0,0,1,1:1:2
++ For the points 1 and 2 in the order 0,0,1,1: $p=b_1=b_2=b_3=\frac14$ and $d=1.25$.
+= m0n9a22o | A list with x immediately before y exists by first listing the ideal D
+They can stand side by side | List all points that must come before $x$ or $y$. Then put $x$, then $y$, then the rest. | This is allowed, since $x$ and $y$ are not comparable. So $b_1$ is not 0. | swaps3@0,0,1,1:1:2
+= t2lp4vn | Write \ell=p/b_1\ge1 and r=1+1/\ell .
+The numbers ℓ and r | $\ell$ is $p$ divided by $b_1$. It is at least 1. $r$ is $1+\frac1\ell$. | From a list with $D=1$ one gets a list with $D=-1$ by a swap, and back. So $p$ is at least $b_1$. | growth@0,0,1,1,7:2:4
++ In the picture $p=\frac3{11}$ and $b_1=\frac2{11}$. So $\ell=1.5$ and $r=\frac53$.
+= 199rdzn1a | D=f(y)-f(x),\qquad d=h_y-h_x,\qquad p=\mathbb P(D<0),\qquad b_j=\mathb
+The formulas for D, d, p and b | These four definitions are used in the whole appendix. | $D$ depends on the list. The other three are fixed numbers. | growth@0,0,1,1,7:2:4
++ The order of the letters matters: $D$ is positive if $y$ comes after $x$.
+= stdzx33d | For j\ge1 one has b_j\le b_1r^{j-1} . For every integer j\ge0 , (A.3.1
+Lemma A.3.1: the growth rule | $b_j$ is at most $b_1$ times $r^{j-1}$. The chance that $D$ is at most $j$ is at most $p\,r^j$. The last bound is about how far $D$ stays below $j$ on average. | All three say: the chances on the right side start small and can only grow by the factor $r$ per step. | growth@0,0,1,1,7:2:4
++ If $p<\frac1e=0.3679$, the mean place of $y$ is larger than that of $x$.
+> $\frac2{11}\cdot\frac53=\frac{10}{33}=0.303,\quad b_2=\frac3{11}=0.273$ | the example in the picture
+= xqk9hh1l | \label{rank:geom:growth} \mathbb P(D\le j)\le pr^j,\qquad \mathbb E(j-
+(A.3.1) as a formula | $(j-D)_+$ means: how far $D$ lies below $j$, and 0 if it does not. | Both bounds have the factor $r^j$. The second one has an extra factor $\ell$. | growth@0,0,1,1:1:2
++ I tested both bounds on many small orders. They always held.
+= n9wm6d3n | Place independent exponential spacings of mean one along the random ex
+From places to times | Now the places become times. Between two neighbours in the list lies a random waiting time with mean 1. There is one more at the start and one at the end. | A smooth picture has better tools. The mean distances stay the same. | waits@6
++ $R$ is the end of the time line. It is random, too.
+= 137d2gsk | Write Z_v for the time of v .
+The time of a point | $Z_v$ is the time at which the point $v$ comes. | A point at the place 3 comes after three waiting times. So its mean time is 3. | waits@7
+= 1x3x0wv2l | The joint density of the times and the ceiling is proportional to e^{-
+One density for all times | The times and the end $R$ have a density. It is $e^{-R}$ on all allowed positions and 0 elsewhere. | Allowed means: all times lie between 0 and $R$, and the order is respected. | waits@8
+= 17p1ls327 | Indeed the change from spacings to ordered coordinates has determinant
+Why it is so simple | A list of waiting times has the density $e^{-\text{sum}}$, and the sum is $R$. To go from waits to times one only adds. | Adding does not change volumes: the factor is 1. Each allowed list gives the same formula. | waits@9
+= 176ba1614 | The density is log-concave on its convex support.
+The density is log-concave | The logarithm of $e^{-R}$ is $-R$, a straight line. The allowed region has no dents. | A function is log-concave if its logarithm never bends upwards. A straight line does not. | tail@6:12
+= 1x9ipav3a | By Prékopa’s theorem [24], the distribution function F(t) of Z_y-Z_x i
+Prékopa's theorem | If one integrates a log-concave density over some variables, the result is again log-concave. | Here one integrates over all times with $Z_y-Z_x\le t$. The result is $F(t)$, the chance that the time difference is at most $t$. | expf@33:20
+= 1tw2mrt13 | e^{-R}\mathbf1\{0\le Z_v\le R\ (v\in P),\ Z_u\le Z_v\ \text{if }u\prec
+The formula for the density | $\mathbf1\{\ldots\}$ is 1 if all conditions in the brackets hold, otherwise 0. | So the density is $e^{-R}$ on the allowed part and 0 on the rest. | waits@3
+= 14g6al81l | Conditional on D=j>0 , the difference is a sum of j exponential spacin
+A distance is a sum of waits | If $y$ stands $j$ places behind $x$, exactly $j$ waiting times lie between them. | So the time difference is a sum of $j$ independent waits with mean 1. | waits@5
+= vwjy0x | Thus F(0)=p , and for t>0 , F'(t)=e^{-t}\sum_{j\ge1} b_j\,t^{j-1}/(j-1
+The curve F near 0 | $F(0)=p$, because the time difference is negative exactly if $y$ comes first. For $t>0$ the slope is a mixture of the densities for $j=1,2,\ldots$ | The sum of $j$ waits has the density $e^{-t}\frac{t^{j-1}}{(j-1)!}$. It is weighted with $b_j$. | expf@33:20
+= lnmq9i1f | At zero the left derivative b_{-1} equals the right derivative b_1 .
+No corner at 0 | The slope at 0 is $b_1$ from the right and $b_{-1}$ from the left. These two are equal. | A swap turns each list with $D=1$ into one with $D=-1$. So both are equally frequent. | swaps3@0,0,1,1:1:2
+= 1ftcyai2b | The tangent inequality for \log F and its right second derivative give
+Tangent and bend | $\log F$ lies below its tangent at 0. The slope of the tangent is $\frac{b_1}p=\frac1\ell$. This gives $F(t)\le pe^{t/\ell}$. | The second part says that the bend at 0 is not upwards. | expf@27:15
+> $F(0)F''(0)\le F'(0)^2$ | log-concave at 0
+> $p\,(b_2-b_1)\le b_1^2$ | with $F'(0)=b_1$ and $F''(0)=b_2-b_1$
+= 1bigw5pk | It follows that b_2\le b_1r .
+The first step of the growth | From the last line follows $b_2\le b_1+\frac{b_1^2}p$. This is $b_1\left(1+\frac1\ell\right)=b_1r$. | $\frac{b_1}p$ is $\frac1\ell$. | growth@0,0,1,1,7:2:4
++ In the picture this says $\frac3{11}\le\frac{10}{33}$. The next steps use the rule again and again.
+= 1lh128i18 | The Kahn–Saks inequality [15] makes (b_j)_{j\ge1} log-concave.
+The Kahn–Saks inequality | The numbers $b_1,b_2,b_3,\ldots$ are log-concave: $b_j^2\ge b_{j-1}b_{j+1}$. | So the factor from one to the next can only fall. Kahn and Saks proved this in their work on the same conjecture. | growth@0,0,1,1:1:2
+= 11w0azu | Its positive support is an interval.
+No hole in between | If two distances are possible, each distance between them is possible, too. | Without this the inequality alone would allow a hole, and then new growth. | walk@0,0,1,1,7:1:2:0
+= u9omaj3j | Indeed, impose x\prec y and connect any two extensions by adjacent swa
+Walk with swaps | Look at lists with $x$ before $y$. One can go from each list to each other one by swaps of two neighbours. | One moves the point that should be first to the front, step by step. Then the second one, and so on. | walk@0,0,1,3,5:1:2:0
+= yrv6n1r | Each swap changes D by at most one.
+A swap changes little | One swap changes the distance $D$ by at most 1. | So on the way from distance 2 to distance 5 one must pass 3 and 4. | walk@0,0,1,1:1:2:1
+= q06f5cv | Thus b_j\le b_1r^{j-1} by successive ratios.
+The growth rule is proved | The first factor $\frac{b_2}{b_1}$ is at most $r$, and the later factors are not larger. | So $b_j$ is at most $b_1$ times $r$, taken $j-1$ times. | growth@0,0,1,1,7:2:4
+= jpukcwi | F'(t)=e^{-t}\sum_{j\ge1} b_j\,t^{j-1}/(j-1)! .
+The slope of F | For each distance $j$ there is one term. $b_j$ is its weight, the rest is the density of a sum of $j$ waits. | At $t=0$ only the term with $j=1$ is left. So the slope there is $b_1$. | expf@33:20
+= 1vbbxu3p | F(t)\le pe^{t/\ell},\qquad p(b_2-b_1)\le b_1^2 .
+Two facts from log F | On the left: $F$ lies below an exponential curve. On the right: a limit for the growth from $b_1$ to $b_2$. | For $p=\frac3{11}$ and $b_1=\frac2{11}$ the right side gives $b_2\le\frac{10}{33}$. The true value is $\frac9{33}$. | expf@27:15
+= wg0w9cu | Summing gives the first bound in (A.3.1).
+Add up the chances | $\mathbb P(D\le j)$ is $p$ plus $b_1+\ldots+b_j$. With the growth rule this is at most $p\,r^j$. | The terms $b_1r^{k-1}$ form a geometric series. | growth@0,0,1,1:1:2
+> $p+b_1\,\frac{r^j-1}{r-1}=p+b_1\ell\,(r^j-1)=p\,r^j$ | since $b_1\ell=p$
+= 12sqokb1h | Conditional on D , the time difference has mean D and the same sign.
+Same mean, same sign | If the distance is $D$, the time difference has the mean $D$. It is positive exactly if $D$ is positive. | So one may replace $D$ by the time difference when one looks at means. | waits@1
+= pjnkpuw | Hence \mathbb E(-D)_+=\int_{-\infty}^0 F(t)\,dt\le p\ell .
+The area on the left side | The mean of $(-D)_+$ is the area under $F$ to the left of 0. Under the exponential curve this area is $p\,\ell$. | So $y$ stands before $x$ by at most $p\,\ell$ on average, where all other lists count as 0. | expf@33:20
+= bca1js17 | Adding \sum_{k=0}^{j-1}\mathbb P(D\le k) gives the second bound.
+From 0 to j | When the limit moves from $k$ to $k+1$, the mean of $(k-D)_+$ grows by $\mathbb P(D\le k)$. One adds these steps. | With the first bound the sum is again geometric. | growth@0,0,1,1:1:2
+> $p\ell+p\,\frac{r^j-1}{r-1}=p\ell+p\ell\,(r^j-1)=p\,\ell\,r^j$ | the sum of the steps
+= r10p8z2l | Finally F(t)\le\min(1,pe^{t/\ell}) says that Z_y-Z_x stochastically do
+Compare with one random wait | $F(t)$ is at most 1 and at most $pe^{t/\ell}$. So the time difference tends to be at least as large as $\ell\left(\log\frac1p-E\right)$, where $E$ is a wait with mean 1. | "Stochastically dominates" means: for each limit it is at least as likely to lie above it. | expf@20:20
+= 1fvtj5cg | Thus d\ge\ell(\log(1/p)-1) . ◻
+A first bound for d | Take the means: $d\ge\ell\left(\log\frac1p-1\right)$. | If $p<\frac1e$, then $\log\frac1p>1$. So $d$ is positive. This ends the proof of the lemma. | expf@20:20
+> $\log3-1=0.0986$ | for p = 1/3
+= 1r4q9y9r | \mathbb E(-D)_+=\int_{-\infty}^0 F(t)\,dt\le p\ell .
+The left area as a formula | The integral adds up the chances $F(t)$ for all negative $t$. | The area under $pe^{t/\ell}$ from $-\infty$ to 0 is $p\,\ell$. | expf@33:20
++ Integration by parts turns "mean of a negative part" into "area under the chances".
+= 2mog7y1d | When \delta(P)\le0.333334<1/e , label the points by increasing h_i .
+Sort by mean place | If $\delta(P)\le0.333334$, the points get the labels $1,\ldots,n$ in the order of their mean places. | 0.333334 is below $\frac1e=0.36788$. So the lemma can be used for each free pair. | means@0,0,1,1:0
+= 1j4hqx31p | The lemma makes the means distinct and gives \mathbb P(f(j)<f(i))\le \
+No ties, and the right direction | Two different points never have the same mean place. For $i<j$ the wrong order has a chance of at most $\delta(P)$. | One of the two orders of a free pair has a chance of at most $\delta(P)$. By the lemma it is the one where the larger mean comes first. | growth@0,0,1,1:1:2
+= 1oqp8mv13 | Comparable pairs have this property directly.
+Comparable pairs | If $i\prec j$, then $i$ is always first, and its mean place is smaller. So the wrong order has the chance 0. | So the rule holds for all pairs. | means@0,0,1,1:0
+@s P | the order (a finite set with a rule "must come before") | @1820
+@s f | a random allowed list; f(x) is the place of x | @1827
+@s \delta(P) | the best share that one question can guarantee | @1827
+@s q_* | the number 0.333334, a little above 1/3 | @1829
+@s w(P) | the width: the size of the largest set of pairwise not comparable points | @1828
+@s \mathcal P_N | the orders with at least N points and width at least 32 | @1837
+@s \mathcal P_N | - | @1848
+@s \alpha_\infty^{(\ge32)} | the smallest distance from 1/3 for very large orders of width at least 32 | @1838
+@s \alpha_\infty^{(\ge32)} | - | @1848
+@s \alpha_{\infty,+}^{(\ge32)} | the same, only for orders above 1/3 | @1838
+@s \alpha_{\infty,+}^{(\ge32)} | - | @1848
+@s D_x | all points that must come before x | @1854
+@s U_x | all points that must come after x | @1854
+@s T_x | the place of the last predecessor of x (0 if there is none) | @1856
+@s S_x | the place of the first successor of x (n + 1 if there is none) | @1856
+@s a_x | the chance that x comes directly after its last predecessor | @1856
+@s h_x | the mean place of x | @1858
+@s w_x | the mean distance from the last predecessor to x | @1858
+@s \mu_x | 1 divided by the chance a of x | @1858
+@s J_x | the number of slots into which x can go back | @1864
+@s J_x | - | @1896
+@s A | a set of pairwise not comparable points | @1877
+@s c(u,v) | the chance that v comes directly after u | @1880
+@s A | - | @1894
+@s c(u,v) | - | @1894
+@s D | the place of y minus the place of x | @1896
+@s d | the mean of D: the gap between the two mean places | @1896
+@s p | the chance that y comes before x | @1896
+@s b_j | the chance that y stands exactly j places after x | @1896
+@s \ell | p divided by the chance of distance 1; at least 1 | @1898
+@s r | 1 + 1/ℓ | @1898
+@s Z_v | the random time of the point v | @1905
+@s R | the random end of the time line | @1904
+@s F(t) | the chance that the time difference of y and x is at most t | @1909
+@s E | a random waiting time with mean 1 | @1929
+@s E | - | @1933
+@s Z_v | - | @1933
+@s R | - | @1933
+@s F(t) | - | @1933
+= ki5da01b | block A.4. Small immediate probability forces a large gap
+Rare immediate arrival, wide gap | If $a_x$ is small, the two mean places are far apart. This section gives exact numbers for it. | It is the key to the width bound: it connects one chance with one gap. | twoway@32:13
+= 4stzx14v | Suppose \mathbb P(f(y)<f(x))\le q_* , set s=1-q_* , and let \mu be eit
+Proposition A.4.1 | Let $y$ be the later point of the pair. $\mu$ is $\frac1{a_x}$ or $\frac1{a_y}$. Then the gap $d$ is large if $\mu$ is large. | For a comparable pair the bound is $\frac{1+\mu}2$. For a free pair there are two bounds, and the larger one counts. | twoway@32:13
++ The first bound falls when $\ell$ grows, the second one rises. So together they work for every $\ell$.
+= 4ne5bz23 | \label{rank:eq:inverse} d\ge\max\left\{\frac{s^2\mu}{2}+\frac{s}{2}-q_
+(A.4.1): two bounds in one | The first bound is good for small $\ell$, the second one for large $\ell$. | "max" means: take the larger one. | twoway@32:14
+> $0.6667^2\cdot16+0.3333-0.3333\cdot14=2.778$ | first bound for μ = 32, ℓ = 14
+> $0.07254\cdot32+0.5-\frac1{56}=2.803$ | second bound for the same values
+= 1yrclsi1o | For x\prec y , the difference f(y)-f(x) dominates both S_x-f(x) and f(
+The easy case: x before y | If $x\prec y$, the distance is at least the way from $x$ to its first successor. It is also at least the way from the last predecessor of $y$ to $y$. | Both have a mean of at least $\frac{1+\mu}2$ by Lemma A.2.1. | erase@0,0,1,3,5:3
+= 17rd2u6w | Otherwise put u_j=q_*r^j for integers j\ge0 .
+The numbers u | For a free pair put $u_j=q_*r^j$. They start with $u_0=0.333334$ and grow by the factor $r$. | They will be limits for the chance that $D$ is at most $j$. | bracket@30
+= brrr3ck | By (A.3.1), \mathbb P(D\le j)\le u_j .
+The chance to stay below j | The chance $\mathbb P(D\le j)$ is at most $p\,r^j$ by (A.3.1), and $p\le q_*$. | So it is at most $u_j$. | growth@0,0,1,1:1:2
++ For the points 1 and 2 of the order 0,0,1,1 the chance of $D\le1$ is $\frac24$, and $p\,r=\frac14\cdot2=\frac24$. Here the bound is exact.
+= hwafp133 | Each larger distance has probability at most 1/\mu by (A.2.3), so \mat
+A staircase that falls slowly | Beyond $j$ each single distance has a chance of at most $\frac1\mu$. So the chance to be above $j+k$ falls by at most $\frac1\mu$ per step. | It starts with at least $1-u_j$. Adding all these chances gives the mean of $(D-j)_+$. | trapez@12:33
++ Move $\mu$ in the picture: a larger $\mu$ makes the staircase longer.
+= 588g1a2i | The last inequality is the trapezoid bound for a convex function, inte
+Bars above a triangle | The sum of the bars is at least the triangle below the line plus half of the first bar. | A convex curve lies below the straight line between two points of it. So each strip of the area is at most the mean of its two bars. | trapez@6:33
+> $\frac{f(0)}2+\int f\le\sum f(k)$ | the trapezoid rule for a convex f
+= 1ai4e652g | Subtract \mathbb E(j-D)_+\le\ell u_j and add j to obtain (A.4.2) \labe
+Put both sides together | $D-j$ is the part above $j$ minus the part below $j$. So $d=j+\mathbb E(D-j)_+-\mathbb E(j-D)_+$. | The first mean is large by the staircase. The second one is at most $\ell u_j$. | trapez@12:45
+= ikcdqst | The first bound in (A.4.1) is the case j=0 .
+The first bound is the case j = 0 | Put $j=0$ and $u_0=q_*$. With $s=1-q_*$ one gets $\frac{s^2\mu}2+\frac s2-q_*\ell$. | This is exactly the first number in (A.4.1). | twoway@32:5
++ For $\mu=32$ and $\ell=5$ it is $7.111+0.333-1.667=5.778$.
+> $\frac{0.666666^2\cdot32}2=7.111,\quad\frac{0.666666}2=0.333,\quad0.333334\cdot5=1.667$ | the three parts
+= 7kw0hv1r | \mathbb E(D-j)_+=\sum_{k\ge0}\mathbb P(D>j+k) \ \ge\sum_{k\ge0}(1-u_j-
+From the staircase to the triangle | The first sign is an equality: a mean is the sum of the chances to be above 0, 1, 2, … | The second step uses the cap $\frac1\mu$. The third one uses the triangle. | trapez@8:33
++ With $\mu=6$ and $u=0.33$ the bars have the sum 1.683, and the bound is 1.682.
+= 1l9e2zi1a | \label{rank:eq:packed} d\ge j-\ell u_j+\frac{\mu}{2}(1-u_j)_+^{\,2}+\f
+(A.4.2): one bound for each j | For every $j$ this is a correct lower bound for $d$. | A larger $j$ helps, but $u_j$ grows, too. The best $j$ depends on $\ell$. | bracket@30
+= oijni7m | For the second take t=0.6191 .
+A fixed target | One would like to have $u_j=0.6191$. This number is chosen because $\log\frac{0.6191}{q_*}$ is just a bit larger than 0.6191. | Then the large terms with $\ell$ cancel later. | bracket@40
+> $\log\frac{0.6191}{0.333334}=0.619121\ldots$ | a little more than 0.6191
+= e5w9oj2f | Choose a random index J on the two consecutive integers for which the 
+A random step | The numbers $u_j$ jump over the target. So one takes the last one below it and the first one above it, each with a suitable chance. | The chances are chosen so that the mean height is exactly $t=0.6191$. | bracket@30
+= rqdcdw25 | Averaging (A.4.2) and using convexity gives (A.4.3) \label{rank:eq:int
+(A.4.3): the average | Each $j$ gives a correct bound. So the average is also correct. One replaces $u_J$ by its mean $t$. | The functions $(1-u)_+^2$ and $(1-u)_+$ are convex. So their mean is at least the value at the mean. | bracket@30
++ The term $\ell u_J$ is linear. There the mean may be put in directly.
+= 1w3guwn24 | If v is the lower of the two values, their difference is v/\ell , so \
+The jump and its variance | The lower value is $v$, the upper one is $v\,r$. So they differ by $\frac v\ell$. | A number with only two values, at a distance $c$, has a variance of at most $\frac{c^2}4$. | mix2@50
+> $vr-v=v\left(1+\frac1\ell\right)-v=\frac v\ell$ | the distance of the two values
+= 14s8wox2z | Taylor’s inequality about t , with (\log u)''\ge-1/v^2 on the interval
+How large is the mean step? | From $u_J=q_*r^J$ one gets $J=\frac{\log u_J-\log q_*}{\log r}$. So one needs the mean of $\log u_J$. | It is a little less than $\log t$. Taylor's formula bounds the loss by half the variance divided by $v^2$. This is at most $\frac1{8\ell^2}$. | mix2@30
+= 11d2x6r26 | We use the elementary bounds \log(t/q_*)>t,\qquad \ell+\tfrac12-\frac1
+Two simple estimates | The first one is about the target. The second one puts $\frac1{\log r}$ between two simple numbers. | Then no logarithm is left in the final formula. | logr@10
++ For $\ell=1$: $1.41667\le1.44270\le1.5$.
+= 1r9i9wx1v | For the first, take the first five terms of the series 2\sum_{k\ge0}z^
+A series for the logarithm | $\log\frac tq=2\left(z+\frac{z^3}3+\frac{z^5}5+\ldots\right)$ with $z=\frac{t-q}{t+q}$. Here $z=0.30004$. | All terms are positive. So five terms already give a safe lower bound. | round@6
+> $2\left(z+\frac{z^3}3+\frac{z^5}5+\frac{z^7}7+\frac{z^9}9\right)=0.6191215$ | still above 0.6191
+= ye5bfa17 | For the other two use z=1/(2\ell+1) in this series for \log r .
+The same series for log r | With $z=\frac1{2\ell+1}$ the fraction $\frac{1+z}{1-z}$ is exactly $1+\frac1\ell=r$. | So the same series gives $\log r$. | logr@20
++ For $\ell=2$ one gets $z=\frac15$, and $\frac{1.2}{0.8}=1.5=1+\frac12$.
+> $\frac{1+z}{1-z}=\frac{2\ell+2}{2\ell}=1+\frac1\ell$ | check
+= 1s00k2d1k | Bound it between 2z and 2z(1+z^2/(3(1-z^2))) and invert, using 1/(1+b)
+Bound the rest of the series | The first term is $2z$. The other terms together are at most $2z\cdot\frac{z^2}{3(1-z^2)}$. | Replace the numbers 5, 7, 9, … by 3. Then the rest is a geometric series. | logr@20
++ Then one takes 1 divided by both sides. The rule $\frac1{1+b}\ge1-b$ keeps it simple.
+= 1yx287k1p | The error in the resulting lower bound is z/(6(1-z^2))=(2\ell+1)/(24\e
+The size of the error | The error is $\frac{2\ell+1}{24\ell(\ell+1)}$. This is at most $\frac1{12\ell}$. | $2\ell+1$ is smaller than $2(\ell+1)$. | logr@30
++ For $\ell=3$ the error is $\frac7{288}=0.0243$, and the simple bound is $\frac1{36}=0.0278$.
+> $\frac{2\ell+1}{24\ell(\ell+1)}\le\frac{2(\ell+1)}{24\ell(\ell+1)}=\frac1{12\ell}$ | the comparison
+= ulrekq1u | Consequently \mathbb EJ\ge t(\ell+\tfrac12)-\frac{t/12+3/16}{\ell} >t(
+The mean step is at least this | $\mathbb EJ$ is at least $t\left(\ell+\frac12\right)-\frac1{4\ell}$. | The two small errors add up to $\frac{t}{12}+\frac3{16}=0.2391$. This is below $\frac14$. | bracket@30
+> $\frac18\left(\ell+\frac12\right)\frac1{\ell^2}\le\frac18\cdot\frac{3}{2\ell}=\frac3{16\ell}$ | because ℓ is at least 1
+= sxin7g1b | Now (1-t)^2/2=0.072542405>0.07254 , so (A.4.3) gives the second bound.
+The second bound is proved | Put this into (A.4.3). The terms with $\ell t$ cancel. The halves add up to $\frac12$, and $\frac{(1-t)^2}2$ is 0.0725424. | What remains is $0.07254\mu+\frac12-\frac1{4\ell}$. | twoway@32:20
+> $\frac t2+\frac{1-t}2=\frac12$ | the two halves
+= 1jskqzd14 | \label{rank:eq:inter} d\ge \mathbb EJ-\ell t+\mu(1-t)^2/2+(1-t)/2.
+(A.4.3) as a formula | $\mathbb EJ$ is the mean of the random step. The other terms are fixed numbers. | The larger $\mu$ is, the larger is the gap. The factor is $\frac{(1-t)^2}2=0.0725$. | bracket@30
+= 1r6a6ja1h | \mathbb EJ=\frac{\mathbb E\log u_J-\log q_*}{\log r} \ge\frac{\log(t/q
+From heights to steps | On the left the step is written with logarithms. On the right stands a lower bound. | $\frac1{8\ell^2}$ pays for the difference between the logarithm of the mean and the mean of the logarithm. | mix2@30
+= 1bwrmni1i | \log(t/q_*)>t,\qquad \ell+\tfrac12-\frac1{12\ell}\le\frac1{\log r}\le\
+Both simple estimates | On the left $\log\frac t{q_*}$ is compared with $t$. On the right $\frac1{\log r}$ lies between two numbers that differ by $\frac1{12\ell}$. | For large $\ell$ the two numbers are almost equal. | logr@40
+= 1hzkijy1i | \mathbb EJ\ge t(\ell+\tfrac12)-\frac{t/12+3/16}{\ell} >t(\ell+\tfrac12
+The final bound for the step | One multiplies the two estimates and collects the small terms. | They are together smaller than $\frac1{4\ell}$. | bracket@60
++ For $\ell=6$ the bound is $0.6191\cdot6.5-\frac1{24}=3.982$. In the picture the true mean step is 4.015.
+= ojus0h3h | block A.5. Why the cutoff is 32 The only global estimate we need conce
+Why exactly 32? | Now one needs one more fact: no point has a mean place far from its label. | The two gap bounds and this fact fit together exactly from 32 on. | neigh@20:36
+= 1s1186ou | Theorem A.5.1 (Mean-rank displacement).
+Theorem A.5.1 | This theorem bounds how far the mean place of a point can be from its label. | "Displacement" is the distance between the label $i$ and the mean place $h_i$. | means@0,0,1,1:0
+= 1895u3215 | If \delta(P)\le0.333334 , then ¦h_i-i¦\le1.79301 for every i .
+At most 1.79301 | If $\delta(P)\le0.333334$, each mean place $h_i$ lies between $i-1.79301$ and $i+1.79301$. | The bound is the same for 5 points and for 5000 points. | runsab@2
++ In the order 0,0,1,1 the largest distance is only 0.875.
+= 1ttb76ts | We give the proof in Sections A.6–A.9.
+Where the proof is | The proof is long. It fills the next four sections: A.6, A.7, A.8 and A.9. | Here the result is used first. So one sees what it is good for. | recfilm
+= 1kore6u10 | The slightly weaker bound 1.8 suffices here.
+A rounder number is enough | In this section one uses 1.8 in place of 1.79301. | $1.8$ is a little larger. So it is a correct bound, too. | neigh@28:28
++ With 1.8 the sum of the two gaps is at most 5.6. This is easy to compute with.
+= 1us4b3th | Proof of Theorem A.1.1.
+The proof of the width theorem | Now all parts come together. | One assumes that $\delta$ is small and shows that the width is at most 31. | wide32
++ It uses the sum rule from A.2, the gap bound from A.4 and the theorem about mean places.
+= 1f7q07ig | Suppose \delta(P)\le q_* .
+Assume a small balance constant | Let $\delta(P)$ be at most $0.333334$. | Then the points can be sorted by their mean places, and all bounds of the last sections hold. | cutoff@32
+= 1qo7zo610 | Set h_0=0 , h_{n+1}=n+1 by adjoining a bottom and a top.
+A floor and a ceiling | One adds a point below all others with the mean place 0, and a point above all others with the mean place $n+1$. | Then each point has a left and a right neighbour. | unitflow@0,0,1,1
+= p2h9xk18 | They do not affect the old ranks under this numbering.
+Nothing changes | The new points stand at the fixed places 0 and $n+1$. | So the old places stay as they were. | unitflow@0,0,0,3,5
++ The chances for the other pairs do not change either. So the balance constant is the same.
+= ia0z111e | For each i\in[n] , Theorem A.5.1 gives (h_i-h_{i-1})+(h_{i+1}-h_i) =h_
+Two neighbouring gaps | $h_{i+1}$ is at most $i+1+1.8$, and $h_{i-1}$ is at least $i-1-1.8$. | The difference is at most $2+3.6=5.6$. | neigh@28:28
++ The labels $i-1$ and $i+1$ are 2 apart. Each mean place may be wrong by 1.8 in the bad direction.
+= prglue11 | Thus one of the two adjacent gaps is at most 2.8 .
+One gap is at most 2.8 | If both gaps were larger than 2.8, their sum would be larger than 5.6. | So at least one of them is at most 2.8. | neigh@20:36
+= w3xwij1g | Choose that pair and call its points x,y in increasing mean rank.
+Choose this pair | Call the two points of the small gap $x$ and $y$. $x$ has the smaller mean place. | The label $i$ is one of them. | neigh@36:20
+= tcbqp21f | By Section A.3 the probability of the reverse order is at most q_* .
+The wrong order is rare | The chance that $y$ comes before $x$ is at most $q_*$. | This was shown for all pairs $i<j$ after Lemma A.3.1. So Proposition A.4.1 can be used. | growth@0,0,1,1,7:2:4
+= s1szlko | (h_i-h_{i-1})+(h_{i+1}-h_i) =h_{i+1}-h_{i-1}\le2+2(1.8)=5.6 .
+The sum of the two gaps | The two gaps are added. The middle mean place $h_i$ cancels. | What is left is the distance from $i-1$ to $i+1$. | neigh@28:28
++ For example $h_4-h_3$ plus $h_5-h_4$ is $h_5-h_3$.
+= 1p8ktnbn | Suppose a_i\le1/32 , so \mu_i\ge32 .
+Suppose one chance is small | Assume $a_i\le\frac1{32}$. Then $\mu_i=\frac1{a_i}$ is at least 32. | One wants to show that this is impossible. | twoway@32:13
++ A chance of $\frac1{32}$ means: the point follows its last predecessor in only one of 32 lists.
+= 12z1i8o14 | A comparable pair has gap at least (1+32)/2=16.5 by (A.2.2).
+A comparable pair is too far apart | If the two points are comparable, their gap is at least $\frac{1+32}2=16.5$. | But it should be at most 2.8. | neigh@28:28
++ The wait of such a point is at least 16.5 places on average. The neighbour lies behind its whole wait.
+= 2mz56617 | This also covers an endpoint at the floor or ceiling.
+Also at the ends | If the neighbour is the floor or the ceiling, the pair is comparable. | So the same bound 16.5 holds. | unitflow@0,0,1,1
++ The floor is a predecessor of every point, and the ceiling is a successor of every point.
+= g7utmf1d | For an incomparable pair, apply Proposition A.4.1 with \mu=\mu_i .
+A free pair | If the two points are not comparable, one uses the two bounds of Proposition A.4.1 with $\mu\ge32$. | One must look at small and at large $\ell$ separately. | width2@8
+= 1v2mirl1t | If \ell\le13 , the first bound gives d\ge\frac{32(1-q_*)^2}{2}+\frac{1
+Small ℓ | For $\ell\le13$ the first bound is at least 3.111. | It is smallest at $\ell=13$, because $-q_*\ell$ falls. | twoway@32:13
+> $16\cdot0.666666^2+0.333333-4.333342=3.1110879$ | the value at ℓ = 13, rounded
+= 1otc8u712 | d\ge\frac{32(1-q_*)^2}{2}+\frac{1-q_*}{2}-13q_* =3.111087888896>2.8.
+The number 3.111… | All numbers are exact decimals. So 3.111087888896 has no rounding error. | It is larger than 2.8. This contradicts the small gap. | twoway@32:8
++ At $\ell=8$ the first bound is already $7.111+0.333-2.667=4.778$. So $\ell=13$ is the worst case.
+= tx0tyi1l | If \ell\ge13 , the second gives d\ge 0.07254\cdot32+\frac12-\frac1{52}
+Large ℓ | For $\ell\ge13$ the second bound is above 2.802. | $\frac1{4\ell}$ is largest at $\ell=13$. There it is $\frac1{52}$. | width2@13
+> $2.32128+0.5-0.01923=2.80205$ | the value at ℓ = 13
+= 1n4xealy | d\ge 0.07254\cdot32+\frac12-\frac1{52}>2.802>2.8 .
+Just above 2.8 | 2.80205 is only 0.00205 above 2.8. | For $\mu=31$ the same bound would be 2.7295. This is below 2.8. So the proof works from 32 on. | twoway@31:20
+= 12yyxpy11 | Each case contradicts the choice of the pair.
+No case is left | Each case gives a gap above 2.8. But the pair was chosen with a gap of at most 2.8. | So the assumption $a_i\le\frac1{32}$ is wrong. | wide32
+= 1j7hu27r | Therefore a_i>1/32 for every point.
+All chances are above 1/32 | So $a_i>\frac1{32}$ for every point of the order. | This was the missing step from Section A.2. | antisum@0,0,1,1
++ In the small order of the picture the smallest chance is $\frac14$. This is far above $\frac1{32}$.
+= kmc1dj1i | For a maximum antichain A , Lemma A.2.2 gives 1\ge\sum_{i\in A}a_i>\fr
+Count on the largest antichain | $A$ has $w(P)$ points, and each has a chance above $\frac1{32}$. Their sum is at most 1. | So $w(P)$ divided by 32 is smaller than 1. | antisum@0,0,0,0:1,2,3,4
+= 1x4aym3y | This proves w(P)\le31 and hence the theorem. ◻
+The width is at most 31 | $w(P)<32$, and a width is a whole number. So $w(P)\le31$. | This is the statement that was needed. The theorem is proved, if Theorem A.5.1 holds. | wide32
+= ftjmfok | 1\ge\sum_{i\in A}a_i>\frac{w(P)}{32}.
+The sum as a formula | On the left is the largest possible sum, 1. On the right is what $w(P)$ points must have at least. | If $w(P)=32$, the right side would be 1. Then 1 would be larger than 1. | antisum@0,0,0,0:1,2,3,4
+= 1skyp4e2l | In any sequence with \delta(P)\to1/3 , the widths are eventually at mo
+What it says about sequences | Take orders whose $\delta(P)$ comes closer and closer to $\frac13$. From some point on, all have a width of at most 31. | Wide orders keep a distance of $\frac1{1500000}$ from $\frac13$. | cutoff@32
+= 3ikinyt | This argument leaves width 31 open.
+Width 31 is not covered | For $\mu=31$ the second bound falls below 2.8. So this proof does not work for width 31. | The paper does not say that width 31 behaves differently. It only says that this argument stops here. | twoway@31:20
+= fvplwdn | The displacement estimate.
+Now the displacement | The rest of this appendix proves Theorem A.5.1. | It is the part that needs the computer. | recfilm
++ Up to now the bound 1.79301 was only used, not proved.
+= 70unbl1f | We use the cutoff 0.333334 throughout the proof of Theorem A.5.1.
+The same cutoff | Also here one assumes $\delta(P)\le0.333334$. | So the theorem covers all counterexamples and even a little more. | cutoff@32
++ A counterexample would have $\delta(P)<\frac13$. This is a stronger condition than $\delta(P)\le0.333334$.
+= 1f763lr1v | In particular, Section A.7 proves h_{i+1}-h_i\ge \max\{0.387+0.0735(w_
+Gaps grow with waiting times | If one of two neighbours waits for a long time, the gap between their mean places is large. | One rule uses the sum of the two waits, the other one only the larger wait. | heat@4:3
+> $0.44+0.0938\cdot10=1.378$ | the gap if one wait is 10
+= t3c2s93f | Combining this inequality with the weighted count in Section A.8 and t
+The plan | Three parts: the gap rule, a weighted count, and a step by step calculation. | Together they give 1.79301 for every size of the order. | recfilm
+= fibt5j1w | Instructions for reproducing the computation appear at the end of this
+How to repeat it | The commands for the programs stand at the end of this appendix. | I wrote my own program for the last part. It gives the same three numbers. | runsab@2
+= z66pgh14 | h_{i+1}-h_i\ge \max\{0.387+0.0735(w_i+w_{i+1}),\ 0.44+0.0938\max(w_i,w
+The gap rule as a formula | $h_{i+1}-h_i$ is the gap of two neighbours. It is at least the larger one of the two numbers. | The main proof uses the same rule in almost every section. | heat@2:9
+= 1cp8ces11 | block A.6. Two elementary estimates for a pair
+Two estimates for a free pair | First: each gap is more than 0.6666. Second: a large $\ell$ forces a large gap. | Both come from the growth rule of A.3. | fan@20
+= d2kh3d19 | Throughout Sections A.6–A.9 assume \delta(P)\le q=q_*=0.333334 .
+The assumption for the next sections | From here to A.9 the balance constant is at most $q=0.333334$. The star at $q$ is left out. | So $q$ and $q_*$ are the same number here. | cutoff@32
+= 1gex70fj | Our goal is Theorem A.5.1.
+The goal | One wants to prove that $|h_i-i|\le1.79301$. | All of the next steps serve this goal. | means@0,0,1,1:0
++ For the order 0,0,1,1 the four displacements are 0.25, 0.5, 0.125 and 0.875.
+= 1ml4hvr2g | We first show that neighboring mean ranks are separated, then relate t
+Two steps first | First one shows that neighbouring mean places keep a distance. Then this distance is connected with the waiting times. | A long wait of one point must push its neighbours away. | heat@4:3
+= w0ictb1q | The final step bounds the displacement at a label of maximum displacem
+What the last section will do | At the end one looks at the label with the largest displacement and goes back from there. | If this label is fine, all others are, too. | worst@0
+= 1u1u5wk1e | For incomparable x,y with h_x<h_y , use D,d,p,b_j,\ell,r from Section 
+The pair for this section | $x$ and $y$ are not comparable, and $x$ has the smaller mean place. | $D,d,p,b_j,\ell,r$ keep their meaning from Section A.3. | growth@0,0,1,1,7:2:4
++ The wrong order, $y$ before $x$, has a chance $p$ of at most $q$. This was shown after Lemma A.3.1.
+= 87rg4i1d | Put L_j(\ell)=j-q\ell(1+1/\ell)^j\quad(j\ge1),\qquad L_0(\ell)=2.5-q(\
+A family of curves | $L_j(\ell)$ is a lower bound for the gap, one for each $j$. $L_0$ is a special one. | For each $\ell$ one may use the best curve. | fan@20
+> $L_2(1)=2-0.333334\cdot4=0.666664$ | the curve with j = 2 at ℓ = 1
+= 1e05br8x | The index zero denotes a separate bound.
+The number 0 is only a name | $L_0$ does not come from putting $j=0$ into the first formula. It is a separate bound. | It has its own proof with swaps. | swaps3@0,0,1,1:1:2
+= nguvtd1a | L_j(\ell)=j-q\ell(1+1/\ell)^j\quad(j\ge1),\qquad L_0(\ell)=2.5-q(\ell+
+The formulas for the curves | In $L_j$ the number $j$ is the gain, and $q\ell r^j$ is the loss. $L_0$ has the starting value 2.5. | A larger $j$ gains more, but the loss grows by the factor $r$. | fan@30
+= 1d1n3bo22 | We have d\ge L_j(\ell) for every j\ge0 . Also (A.6.1) \label{rank:eq:i
+Lemma A.6.1 | The gap $d$ is at least each $L_j(\ell)$. So it is at least $0.49+0.0986\ell$ and more than 0.6666. | The straight line lies below the best curve everywhere. | fan@12
+= 19vtxo415 | \label{rank:eq:input} d\ge0.49+0.0986\ell,\qquad d>0.6666 .
+(A.6.1): a line and a number | The first bound grows with $\ell$. The second one holds for every pair. | For $\ell=1$ the line gives only 0.5886. So the second bound is better there. | fan@10
+> $\frac{0.6666-0.49}{0.0986}=1.791$ | from this ℓ on the line is better
+= pzziqk1e | For j\ge1 , the inequality follows from d\ge j-\mathbb E(j-D)_+ and (A
+The curves with j ≥ 1 | $D$ is at least $j-(j-D)_+$. So $d$ is at least $j$ minus the mean of $(j-D)_+$. | By (A.3.1) this mean is at most $p\,\ell\,r^j$, and $p\le q$. | growth@0,0,1,1:1:2
+= 13z790lk | For j=0 we prove b_2\le b_1+b_3 .
+The special bound needs a swap argument | One shows: the distance 2 is at most as frequent as the distances 1 and 3 together. | $b_2\le b_1+b_3$. It is proved by counting moves between lists. | swaps3@0,0,1,1:1:2
+= 1iajpxu2e | From each list with D=1 , count legal ways to move x one place earlier
+Two kinds of moves | Take a list where $y$ stands directly behind $x$. Move $x$ one place to the left, or move $y$ one place to the right. | Each allowed move gives a list with the distance 2. | swaps3@0,0,1,1,7:2:4
+= 18cxcob2b | Every list with D=2 is reached, since the point between x and y is inc
+Each list with distance 2 is found | Between $x$ and $y$ stands one point $z$. It is free with $x$ or with $y$. | Otherwise $x\prec z\prec y$, and then $x\prec y$. But $x$ and $y$ are not comparable. | swaps3@0,0,1,1,7:2:4
+= 666v8z2z | If both moves are possible, performing both gives a list with D=3 from
+If both moves are possible | Then one can do both. The result is a list with the distance 3. | From this list one can go back in only one way. So each such pair of moves belongs to one list with $D=3$. | swaps3@0,0,1,1:1:2
+= 1rfddgz22 | Thus the number of legal moves is at most the number of lists with D=1
+Count the moves | Each list with $D=1$ gives one move, or two if both are possible. So there are at most as many moves as lists with $D=1$ plus lists with $D=3$. | Each list with $D=2$ needs at least one move. So $b_2\le b_1+b_3$. | swaps3@0,0,1,1:1:2
+= 1dcpg2sr | Thus b_2\le b_1+b_3\le 1-p-b_2 , so b_2\le(1-p)/2 .
+At most half | $b_1+b_3$ is at most everything on the right side without $b_2$. So $b_2\le1-p-b_2$. | This gives $b_2\le\frac{1-p}2$. | growth@0,0,1,1:1:2
++ In the picture $p=\frac14$ and $b_2=\frac14$. The bound is $\frac38$.
+= 183aebl14 | Hence \mathbb ED_+\ge2(1-p)-b_1+\mathbb P(D\ge3) \ge2.5(1-p)-2b_1 .
+The mean of the positive part | If $D$ is positive, count at least 2 places, but take away $b_1$ for the distance 1 and add one for each distance from 3 on. | $\mathbb P(D\ge3)$ is $1-p-b_1-b_2$, and $b_2$ is at most $\frac{1-p}2$. | growth@0,0,1,1:1:2
+> $2(1-p)-b_1+\frac{1-p}2-b_1=2.5(1-p)-2b_1$ | put together
+= 1p1ysfc1b | Subtract \mathbb E(-D)_+\le p\ell and use b_1=p/\ell to get d\ge L_0(\
+The bound L₀ | Take away the mean of the negative part, at most $p\ell$, and use $b_1=\frac p\ell$. | The result $2.5-p\left(\ell+2.5+\frac2\ell\right)$ falls when $p$ grows. So one may put $q$ for $p$. | fan@14
+= 1e6zawuz | \mathbb ED_+\ge2(1-p)-b_1+\mathbb P(D\ge3) \ge2.5(1-p)-2b_1 .
+The positive part as a formula | This is a lower bound for the mean of $D$, where negative values count as 0. | In the order 0,0,1,1 with the points 1 and 2: the left side is $\frac{1+2+3}4=1.5$, the right side is $2.5\cdot\frac34-\frac24=1.375$. | growth@0,0,1,1:1:2
+= rstgdv1g | For the linear bound consider the upper envelope of L_j for j\ge1 .
+The best of all curves | For each $\ell$ one takes the highest one of the curves $L_1,L_2,\ldots$ This is called the upper envelope. | It is the best bound that the whole family can give. | fan@25
+= ukux1xw | Each L_j is concave in \ell , and L_{j+1}-L_j=1-qr^j .
+Compare two neighbours | Each curve bends downwards. $L_{j+1}$ is better than $L_j$ as long as $q\,r^j<1$. | $L_{j+1}-L_j=1-q\ell r^j(r-1)=1-q\,r^j$, because $\ell(r-1)=1$. | fan@25
++ At $\ell=2.5$ one has $r=1.4$. Then $q\,r^3=0.915$ and $q\,r^4=1.281$. So the curve with $j=4$ is the best one.
+= rotdfl1x | Thus the envelope consists of concave arcs with endpoints 1 and \ell_j
+Where the best curve changes | From $L_j$ to $L_{j+1}$ one changes at $\ell_j$. There $q\,r^j=1$. | The first values are $\ell_2=1.366$, $\ell_3=2.261$, $\ell_4=3.164$. | fan@23
+> $q\left(1+\frac1\ell\right)^j=1\ \Rightarrow\ \ell=\frac1{q^{-1/j}-1}$ | solve for ℓ
+= 1f9djja1c | The envelope takes the value 0.666664 at 1 and j-\ell_j at \ell_j .
+The values at the corners | At $\ell_j$ the bound is $j-\ell_j$. For example $2-1.366=0.634$. At $\ell=1$ it is 0.666664. | $q\,\ell\,r^j$ is $\ell$ if $q\,r^j=1$. | fan@14
++ Between two corners the curve may be higher. But it is never lower than the straight line between them.
+= 1mqrpq7l | For real j\ge2 put v=\log(1/q)/j .
+A trick with real numbers | For a moment $j$ may be any number from 2 on. One puts $v=\frac{\log(1/q)}j$. | Then one can use a derivative to see how fast $\ell_j$ grows. | fan@32
+= kmtnng1x | Then \frac{d\ell_j}{dj}= \frac{1}{\log(1/q)}\left(\frac{v}{2\sinh(v/2)
+The corners grow slowly | The derivative of $\ell_j$ is at most $\frac1{\log(1/q)}=0.91024$. | $2\sinh\frac v2$ is larger than $v$. So the square is at most 1. | fan@32
+> $1.0986\cdot0.91024=0.99999$ | just below 1
+= 1l044mk1j | Consequently j-1.0986\ell_j increases and its value at 2 exceeds 0.49 
+The corners lie above the line | $j-1.0986\,\ell_j$ grows with $j$. At $j=2$ it is 0.4993. | So $j-\ell_j\ge0.49+0.0986\,\ell_j$ at each corner. | fan@23
++ The next values are 0.5159, 0.5242 and 0.5292.
+= 1mlvggv14 | Concavity now gives the linear bound on each arc.
+Between the corners | Between two corners the best curve bends downwards. So it lies above the straight line through its end points. | The end points lie above the line $0.49+0.0986\ell$. So the whole curve does. | chord@22:32
+= 11rcpf51t | \frac{d\ell_j}{dj}= \frac{1}{\log(1/q)}\left(\frac{v}{2\sinh(v/2)}\rig
+The derivative as a formula | $\sinh\frac v2$ is half the difference of $e^{v/2}$ and $e^{-v/2}$. | $\frac v{2\sinh(v/2)}$ is 1 for $v=0$ and smaller for all other $v$. | fan@32
++ For $j=2$ one has $v=0.549$. Then the square is 0.975.
+= 1ppy9st14 | Finally if d\le0.6666 , the linear bound gives \ell<2 .
+The second bound: above 0.6666 | If the gap were at most 0.6666, the line would give $\ell<1.8$. So only $\ell$ from 1 to 2 must be checked. | Beyond 2 the line alone is already above 0.6666. | fan@15
+= xuotgw13 | On [1,1.005] , [1.005,1.62] , [1.62,2] use L_2,L_0,L_3 respectively.
+Three pieces | From 1 to 1.005 one uses $L_2$, then up to 1.62 $L_0$, then up to 2 $L_3$. | On each piece one curve is enough. | fan@16
+= 1mbq9i717 | Each is concave and exceeds 0.6666 at both endpoints. ◻
+Check only the ends | The values at the ends are 0.666664 and 0.666656, then 0.668313 and 0.715140, then 0.715698 and 0.749995. | Each curve bends downwards. So between the ends it is not lower. All values are above 0.6666. | chord@17:20
+= 1b0fmwk10 | For a comparable pair the gap is at least one.
+If one point must come first | If $x\prec y$, then $y$ is at least one place later in each list. | So the gap is at least 1. This is more than 0.6666. | means@0,0,1:0
+= 1xz1b4a1m | Thus h_{i+1}-h_i \ge0.6666 holds throughout, including the two boundar
+Every gap is at least 0.6666 | The rule holds for all neighbours, also for the floor and the ceiling. | The floor and the ceiling are comparable with all points. So these gaps are at least 1. | means@0,0,1,1:0
+@s s | 1 − q, here 0.666666 | @1938
+@s \mu | 1 divided by the chance a of x or of y | @1938
+@s u_j | the upper bound q · r^j for the chance that D is at most j | @1942
+@s t | the fixed target 0.6191 | @1951
+@s J | a random step: one of two neighbouring whole numbers | @1952
+@s v | the lower one of the two values u | @1954
+@s z | a small helper number for the series of the logarithm | @1957
+@s z | - | @1967
+@s v | - | @1967
+@s t | - | @1967
+@s u_j | - | @1967
+@s J | - | @1967
+@s \mu | - | @2005
+@s s | - | @2005
+@s h_i | the mean place of the point with the label i | @1933
+@s n | the number of points | @1827
+@s A | an antichain of the largest size | @1998
+@s A | - | @2002
+@s q | the number 0.333334 | @2013
+@s L_j(\ell) | a lower bound for the gap, one for each j | @2019
+@s L_0(\ell) | a special lower bound for the gap | @2019
+@s \ell_j | the place where the best curve changes from L_j to the next one | @2040
+@s v | log(1/q) divided by j | @2042
+@s v | - | @2048
+@s \ell_j | - | @2048
+= mp0tvi10 | block A.7. How waiting times control the gaps
+Long waits make wide gaps | This section proves the gap rule. It is used in the whole paper. | It connects two things: how long the points wait, and how far their mean places are apart. | heat@6:3
+= 1308xwq1b | If h_x<h_y , then h_y-h_x\ge\max\{0.387+0.0735(w_x+w_y),\ 0.44+0.0938\
+Proposition A.7.1 | Take two points with $h_x<h_y$. Their gap is at least $0.387+0.0735$ times the sum of the waits, and at least $0.44+0.0938$ times the longer wait. | If a point waits long, its place varies a lot. Then the other point can only be behind it most of the time if it is far away. | heat@7:7
++ I tested the rule on more than 48,000 pairs in small orders. The smallest reserve was 0.0347.
+= h5xgfr11 | h_y-h_x\ge\max\{0.387+0.0735(w_x+w_y),\ 0.44+0.0938\max(w_x,w_y)\}.
+The gap rule for any pair | Both numbers are correct bounds. One takes the larger one. | If both points wait equally long, the sum is better. If only one waits long, the second bound is better. | heat@1:10
+> $0.387+0.0735\cdot11=1.1955,\quad0.44+0.0938\cdot10=1.378$ | waits 1 and 10
+= 1do2x3q1c | When x\prec y , the gap is at least \max(w_x,w_y)\ge1 , which suffices
+If x must come before y | Then the gap is at least the longer one of the two waits. | From $x$ to its first successor takes $w_x$ on average, and $y$ is not earlier. A wait is at least 1. So the gap is larger than both bounds. | erase@0,0,1,3,5:3
+= 1i2n2t811 | Assume henceforth that x,y are incomparable.
+Now only free pairs | From here on, $x$ and $y$ are not comparable. | This is the hard case. Both orders are possible. | swaps3@0,0,1,1:1:2
++ For a comparable pair one of the two orders never occurs, and the simple bound was enough.
+= aj4vte15 | We use W=w_x+w_y and a=b_1=p/\ell locally in this appendix.
+W and a | $W$ is the sum of the two waiting times. $a$ is the chance that $y$ stands directly behind $x$. | $a=b_1=\frac p\ell$, as in Section A.3. | growth@0,0,1,1,7:2:4
+= wwx2h01c | The symbol a here is a pair probability and differs from a_x .
+Be careful with the letter a | $a$ alone belongs to a pair of points. $a_x$ belongs to one point. | $a_x$ is the chance to follow the last predecessor at once. $a$ is the chance that $y$ follows $x$ at once. | growth@0,0,1,1:1:2
+= 2zpnfj2m | By Lemmas A.3.1 and A.6.1, for j\ge1 , (A.7.1) \label{rank:imp:growth}
+Three known bounds | The three bounds of the last sections are repeated here. | They limit the growth of the $b_j$, the part of $D$ below $j$, and the gap itself. | fan@20
+= 17zbgpzm | A.7.1. Two random insertions.
+The idea: put two points in at random | One takes $x$ and $y$ out of the list. Then one looks at all ways to put both back. | The places of both points are then two random numbers. Their difference can be studied exactly. | grid2@3:4:1
+= 1m90ymt1w | For 1/2\le\theta<1 and s=1-\theta put \Phi(t)=\theta(t)_++s(-t)_+,\qqu
+A loss with two slopes | $\Phi(t)$ is a penalty. For positive $t$ it grows with the slope $\theta$, for negative $t$ with the smaller slope $s$. | If a number varies a lot, its mean penalty is large, no matter where one puts the zero. $C$ measures this. | tilted@80:3:5
+> $C=0.2\left(1-\frac23\sqrt{0.4}\right)=0.1157$ | for θ = 0.8 and s = 0.2
+= 14us5igu | Take h=j+u with integer j\ge1 and 0\le u<1 .
+Split h | $h$ is the place of the zero of the penalty. $j$ is its whole part, $u$ the rest. | For $h=2.375$ one gets $j=2$ and $u=0.375$. | tilted@80:4:5
+= f3862810 | Define G= r^j(\ell+u)+\frac{r^{j-1}}{6\ell} \big((1-u)^3+ru^3\big).
+The number G | $G$ collects all terms with powers of $r$. | It comes from adding up the bounds for $b_1,b_2,\ldots$ up to the distance $h$. | large@25
++ The small second part of $G$ pays for a smoothing step later.
+= 1xx6sw1v | \label{rank:imp:growth} b_j\le ar^{j-1},\quad \mathbb E(j-D)_+\le p\el
+(A.7.1) as formulas | The growth rule, the bound for the part below $j$, and the best curve for the gap. | All three were proved in A.3 and A.6. | growth@0,0,1,1,7:2:4
+= rtueyd16 | \Phi(t)=\theta(t)_++s(-t)_+,\qquad C=s\left(1-\tfrac23\sqrt{2s}\right)
+Penalty and constant | $(t)_+$ is $t$ if $t$ is positive, otherwise 0. So only one of the two terms counts at a time. | $C$ is the smallest possible mean penalty for a spread of size 1. | tilted@76:0:4
+= m7g51zu | G= r^j(\ell+u)+\frac{r^{j-1}}{6\ell} \big((1-u)^3+ru^3\big).
+The formula for G | The first term is the main one. The second one has the small factor $\frac1{6\ell}$. | For $\ell=4$, $j=5$, $u=0$ one gets $12.207+0.102=12.309$. | large@25
++ $j=5$ and $u=0$ belong to $h=5$, that is $h=\ell+1$ for $\ell=4$. This choice is used for all $\ell\ge4$.
+= j2r6akx | Let G_*=G-c(r^j-1-j/\ell) for c as in the next lemma.
+A smaller version of G | $G_*$ is $G$ minus a small positive term. | The term $r^j-1-\frac j\ell$ is not negative. It is the gain from a sharper count later. | large@20
+> $r^j=\left(1+\frac1\ell\right)^j\ge1+\frac j\ell$ | so the term is not negative
+= rshonl1z | For every 0<c\le C , (A.7.2) \label{rank:imp:slotineq} c\big(W-2-2p+a\
+Lemma A.7.2: the sum of the waits | On the left is the sum $W$ of the waits. On the right is the gap $d$. So a large $W$ forces a large $d$. | The other terms are fixed or small. $c$ may be any number up to $C$. | tilted@68:3:4
++ I tested the inequality more than 870,000 times with random values. It always held.
+= 1e24scu1j | \label{rank:imp:slotineq} c\big(W-2-2p+a\big)\le pG_*+\theta(d-h)-s\bi
+(A.7.2) as a formula | One reads it like this: $c$ times $W$ is at most $\theta$ times $d$ plus known numbers. | So $d$ grows at least like $\frac c\theta W$. | ten@0:0
+= 1c8p0fm1y | Erase x,y from a uniformly random full extension and condition on the 
+Take both points out | Remove $x$ and $y$ from a random full list. Now keep the shorter list fixed. | Only the ways to put the two points back are random then. | grid2@3:4:1
+= mgh6zb1f | Its law weights each list by the number of legal reinsertions.
+More ways, more weight | A shorter list with many ways back comes up more often. | Each full list has the same chance. So the weight of a shorter list is the number of its full lists. | erase@0,0,1,3,5:3
+= 1xruotf1e | The insertion intervals contain m\le L slots, with o in common.
+Two windows | One of the two points has $m$ neighbouring slots, the other one $L$ slots, with $m\le L$. $o$ slots belong to both. | Each point must stay between its own last predecessor and first successor. | grid2@3:5:1
+= 182u1hms | Write K=(m+L)/2,\qquad \varepsilon=o/(mL+o).
+Mean window and overlap share | $K$ is the mean size of the two windows. $\varepsilon$ measures how much they overlap. | For $m=3$, $L=4$, $o=2$: $K=3.5$ and $\varepsilon=\frac2{14}=\frac17$. | grid2@3:4:1
++ $K$ measures how freely the points can move. A large $K$ means long waits.
+= 8z9pfr18 | Since x,y are incomparable, all mL slot pairs are legal.
+Every pair of slots is allowed | $x$ and $y$ are not comparable. So the choice for one point does not limit the other one. | This gives $m\cdot L$ pairs of slots. | grid2@4:4:0
+= 1av3jjq1q | Each common slot allows both orders, giving mL+o equally likely placem
+A common slot counts twice | If both points go into the same slot, $xy$ and $yx$ are two different lists. | So there are $mL+o$ ways, all equally likely. | overlap2@2
++ Example: $3\cdot3+2=11$ ways.
+= 1n3d4vj24 | Let V be the slot for y minus that for x when the slots are chosen ind
+The difference of two random slots | Choose both slots independently. $V$ is the slot of $y$ minus the slot of $x$. | $V$ can be 0. The true distance $D$ cannot. This difference must be repaired. | grid2@3:4:1
+= 1l47dly24 | To sample D , with probability 1-\varepsilon use V+\operatorname{sgn}(
+From V to D: the usual case | With the chance $1-\varepsilon$ take $V$ and move it one step away from 0. If $V=0$, toss a coin. | If $x$ and $y$ stand in different slots, the points between them and one more step give the distance. | grid2@3:4:0
+= uyvyj31y | With probability \varepsilon choose a uniform common slot and order x,
+From V to D: the extra case | With the chance $\varepsilon$ take a common slot and toss a coin for the order. | Then the two points stand side by side, and $D$ is 1 or $-1$. | overlap2@3
+= blybev1h | Thus each order in a common slot gets half its mass from each part.
+Why this mixture is right | A common slot has two orders. One half comes from the first case, the other half from the second case. | So each of the $mL+o$ ways gets the same chance $\frac1{mL+o}$. | grid2@2:3:0
+> $(1-\varepsilon)\frac{1}{mL}=\frac1{mL+o}$ | the chance of one pair of slots in the first case
+> $\frac12\cdot\frac1{mL+o}+\frac{\varepsilon}{2o}=\frac1{mL+o}$ | one order in a common slot
+= 1bmbhrd3s | In particular \mathbb E\varepsilon=a,\qquad \mathbb E\big[(1-\varepsil
+Two means | The mean of $\varepsilon$ is $a$. And $b_j$ is the mean chance of $V=j-1$, times $1-\varepsilon$. | $\mathbb P_0$ and $\mathbb E_0$ mean: the shorter list is fixed, only the two slots are random. | grid2@3:4:1
+= rmpofe1j | For j=1 , both sides in the second identity equal \mathbb E\varepsilon
+Check the case j = 1 | For $j=1$ the difference $V$ is 0. This has the chance $\frac o{mL}$. Times $1-\varepsilon$ this is $\varepsilon$. | So both sides are the mean of $\varepsilon$, and this is $a$. | grid2@4:5:1
+= hc6jexn | K=(m+L)/2,\qquad \varepsilon=o/(mL+o).
+K and ε | $K$ is the mean of two sizes. $\varepsilon$ is the share of the extra ways. | If the windows do not overlap, $o=0$ and $\varepsilon=0$. | grid2@2:3:3
+= 1p60snk1w | \mathbb E\varepsilon=a,\qquad \mathbb E\big[(1-\varepsilon)\mathbb P_0
+The two identities | On the left: the overlap share gives the chance to stand side by side. On the right: the chance of each distance. | They connect the picture with the two windows and the numbers $b_j$ of A.3. | grid2@3:4:1
+= s2vzj813 | By (A.2.2), W is the expectation of \big((S_x-T_x)+(S_y-T_y)\big)/2 .
+W is half of two windows | For each point the wait is half the distance from $T$ to $S$, on average. So $W$ is the mean of both distances, divided by 2. | This is (A.2.2): the distances to the left and to the right have the same mean. | putback
+= flfmdb1r | Conditional on the shorter list, this last variable has mean (K+1)(1+\
+The mean window in the full list | With the shorter list fixed, this mean is $(K+1)(1+\varepsilon)$. | For $K=3.5$ and $\varepsilon=\frac17$ this is $4.5\cdot\frac87=5.143$. | grid2@3:4:1
++ The factor $1+\varepsilon$ appears because the second point sometimes stands inside the window of the first one.
+= 10yaq7z38 | Indeed the rank distance across the interval of m slots is m+1 plus on
+Where the formula comes from | A window with $m$ slots spans $m+1$ places when its own point is inside. If the other point falls between the same limits, the span grows by 1. | This happens in $o(m+1)$ of the $mL+o$ ways. | grid2@3:4:1
+> $m+1+\frac{o(m+1)}{mL+o}=(m+1)(1+\varepsilon)$ | the mean span of the first window
+= 10ly192s | The same computation applies to L .
+The other window | For the second window put $L$ in place of $m$. | The sum of both, divided by 2, is $(K+1)(1+\varepsilon)$. | grid2@3:4:1
++ For $L=4$: $5\cdot\frac87=5.714$. For $m=3$: $4\cdot\frac87=4.571$. Their mean is 5.143.
+= 31p7yvp | Thus W=\mathbb E[(K+1)(1+\varepsilon)] .
+The formula for W | $W$ is the mean of $(K+1)(1+\varepsilon)$ over all shorter lists. | So a large $W$ means: the windows are wide. | grid2@4:6:1
++ For $m=4$, $L=6$, $o=3$ one has $K=5$ and $\varepsilon=\frac3{27}=\frac19$. This shorter list alone would give $W=6\cdot\frac{10}9=6.667$.
+= 3n020626 | The o^2 pairs of common slots contribute zero in total to the conditio
+Common slots balance out | Look at the pairs where both slots lie in the common part. For each pair with $y$ behind $x$ there is a mirror pair with $x$ behind $y$. | So these $o^2$ pairs add 0 to the mean sign. | grid2@3:3:0
+= 1l3n5pg3a | Consequently 2\big[1-(K+1)\varepsilon\big]-\mathbb E_0\operatorname{sg
+An exact fraction | The left side is at least $\frac{(m-o)(L-o)}{mL+o}$. | Outside the common pairs the sign is at most 1. So the mean sign is at most $(1-\varepsilon)\left(1-\frac{o^2}{mL}\right)$. | grid2@3:4:1
++ For $m=3,L=4,o=2$ the left side is $\frac57-\frac47=\frac17$, and the fraction is $\frac{1\cdot2}{14}=\frac17$.
+= 15p0icd1f | This last fraction is at least \sum_{k=2}^j(\mathbb P_0(D=k)-\varepsil
+Compare with the growth | The same fraction is at least the sum of the amounts by which $D=2,3,\ldots$ are more frequent than $\varepsilon$. | This is the sharper count that later gives the term $r^j-1-\frac j\ell$. | grid2@3:4:1
+= mu0ovt1h | Indeed let C_t count the ordered pairs of slots with difference t .
+Count the differences | $C_t$ is the number of pairs of slots with the difference $t$. | One sees these numbers as bars under the table. | grid2@3:4:1
++ For $m=3$, $L=4$ and the shift 1 the numbers are $C_{-1}=1$, $C_0=2$, $C_1=C_2=3$, $C_3=2$, $C_4=1$.
+= wzhg45x | Then C_0=o and \mathbb P_0(D=k)=C_{k-1}/(mL+o) for k\ge2 .
+The bar at 0 | There are $o$ pairs with the difference 0. And a distance $D=k$ belongs to the difference $k-1$. | $D$ is one step further from 0 than $V$. | grid2@3:4:0
+= 1hn0q2m2n | As t varies, the sequence C_t rises by unit steps from zero to m , sta
+The shape of the bars | From left to right the bars grow by 1 up to $m$. Then they stay equal. Then they fall by 1. | One slides one window along the other. The number of matching slots changes by at most 1 per step. | grid2@3:6:0
+= 3z4a5jp | Hence \sum_{t\in\mathbb Z}(C_t-o)_+=(m-o)(L-o) .
+The part above o | Cut off all bars at the height $o$. What is left on top has the area $(m-o)(L-o)$. | The top part is again such a hill, for the windows $m-o$ and $L-o$. | grid2@3:4:1
+> $(3-2)+(3-2)=2=(3-2)(4-2)$ | the example with bars 1, 2, 3, 3, 2, 1
+= eqxsuk2z | Since the mean sign is 1-2p , we obtain (A.7.3) \label{rank:imp:sign} 
+(A.7.3): the windows are wide | The mean sign of $D$ is $1-2p$: plus 1 if $y$ is behind, minus 1 otherwise. One puts this into the last inequality. | So the mean of $(1-\varepsilon)K$ is at least $W-2+a-2p$ plus the extra sum. | growth@0,0,1,1,7:2:4
+= 103akw82y | 2\big[1-(K+1)\varepsilon\big]-\mathbb E_0\operatorname{sgn}(D) \ge 2\b
+The exact fraction as a formula | The first step replaces the mean sign by its largest possible value. The equality is algebra. | It uses only $K=\frac{m+L}2$ and $\varepsilon=\frac o{mL+o}$. I checked it for 756 windows. | grid2@4:6:2
+= 2p0hjs23 | \label{rank:imp:sign} \mathbb E[(1-\varepsilon)K] =W-3+a+2\mathbb E[1-
+(A.7.3) as a formula | On the left is the mean size of the windows. On the right is $W$ with small corrections. | The sum at the end counts how much the $b_k$ exceed $a$. | grid2@3:4:1
+= 1ckaovw2i | To estimate the loss \Phi , add to V the sum N of two independent unif
+Smooth the staircase | $V$ takes only whole numbers. One adds a small random number $N$ between $-1$ and 1. It is most often near 0. | The sum then has a density without jumps. This is easier for a minimum. | tilted@80:3:5
+= 1k1iykt2k | By symmetry V+N has the law of the difference of two independent conti
+A continuous difference | A random slot plus a random number from $-\frac12$ to $\frac12$ is a random point in an interval of length $m$ or $L$. | So $V+N$ is the difference of two random points in two intervals. | tilted@80:0:4
+= xlcx62t | For any real z , \mathbb E_0\Phi(V+N-z)\ge CK .
+The mean penalty is at least C·K | No matter where the zero $z$ lies, the mean penalty is at least $C$ times the mean window $K$. | Wide windows spread the difference. A wide spread costs a lot. | tilted@80:4:6
+= h8dah23j | Indeed, absorbing the difference of the centers into a new offset t , 
+Put the centre at 0 | The two intervals may have different centres. This only shifts the zero. | So one may use two random numbers around 0. | tilted@80:-3:5
++ Move the red point in the picture to the left side. The mean penalty grows, because this is a bad place for the zero.
+= pcro8624 | At fixed t the expectation is convex and symmetric in m,L , so at fixe
+Equal windows are the cheapest | For a fixed sum $m+L$ the mean penalty is smallest if both windows have the same size. | The mean penalty is a convex function, and $m$ and $L$ can be exchanged. Such a function has its minimum in the middle. | tilted@80:4:5
++ Example with $K=3$ and $\theta=0.8$: the windows 1 and 5 give 0.408, the windows 3 and 3 give 0.347.
+= 1ggikukv | The difference then has density (K-¦v¦)_+/K^2 .
+A triangle | For equal windows the difference has the density of a triangle from $-K$ to $K$. | The difference 0 is the most frequent one. Large differences are rare. | tilted@80:0:6
+= deq0gr19 | For 0\le t\le K the loss has mean st+(K-t)^3/(6K^2) by integration.
+The mean penalty as a formula | If the zero is at $t$, the mean penalty is $st+\frac{(K-t)^3}{6K^2}$. | The first part is the penalty if all numbers cost $s$ per step. The second one is the extra cost to the right of $t$. | tilted@80:2:5
+= mxpx661a | It has derivative zero at t=K(1-\sqrt{2s}) , where the mean is CK .
+The best place for the zero | The derivative is $s-\frac{(K-t)^2}{2K^2}$. It is 0 at $t=K(1-\sqrt{2s})$. | There the mean penalty is exactly $CK$. | tilted@80:4:5
+> $sK(1-\sqrt{2s})+\frac{K(2s)^{3/2}}6=sK\left(1-\frac23\sqrt{2s}\right)$ | the value at the best place
+= 16jimauy | This is a global minimum by convexity in t .
+Really the smallest | The penalty is convex in $t$. So a place with the derivative 0 is the minimum. | It cannot be a maximum, and there is no second minimum. | tilted@80:8:5
+= 6kho2zi | \mathbb E_0\Phi(V+N-z)\ge CK .
+The penalty bound | This is the statement of the last steps in one line. | It holds for every shorter list and for every $z$. | tilted@90:5:6
++ For $\theta=0.9$ and $K=6$ it says: the mean penalty is at least $0.0702\cdot6=0.421$.
+= f9hz1328 | At fixed V , the increase in expected loss from adding N equals (1-¦V-
+What did the smoothing cost? | Adding $N$ makes the mean penalty larger only near the corner of $\Phi$. There the increase is $\frac{(1-|V-z|)_+^3}6$. | On a straight part an added number with mean 0 changes nothing. | tilted@70:2:3
+= 70hbe0p | Only V=j-1 and V=j can contribute.
+Only two values matter | The corner is at $z=h-1$. Only the whole numbers $j-1$ and $j$ are closer to it than 1. | Their distances are $u$ and $1-u$. So the costs are $\frac{(1-u)^3}6$ and $\frac{u^3}6$. | cubes@30
+= 10r4v1t39 | Also passing from V-z to D-h in the first part of the mixture leaves t
+From V back to D | For positive sign, $D$ is $V+1$, and $z$ is $h-1$. So nothing changes. For negative sign, $D$ is $V-1$. This costs $2s$ more. | On the left side the penalty has the slope $s$, and the number moves by 2. | grid2@3:4:1
+= gb9lo61c | In the second part, the loss is s(h-1) plus 2s for negative sign.
+The extra case | If $D=1$, the penalty is $s(h-1)$. If $D=-1$, it is $s(h+1)$. This is $2s$ more. | So in both cases a negative sign costs $2s$ extra. | tilted@80:3:5
+= 1en782f1y | Therefore \mathbb E\Phi(D-h)\ge c\,\mathbb E[(1-\varepsilon)K] -\frac{
+Collect the terms | The mean penalty is at least $c$ times the mean window, minus the smoothing cost, plus the terms for negative signs. | $2ps$ comes from the negative signs, and $a\,s(h-1)$ from the extra case. | tilted@68:3:4
+= 1840nu820 | On the other hand \mathbb E\Phi(D-h)=\theta(d-h)+\mathbb E(h-D)_+ , an
+The penalty from the other side | One can also write the penalty with the gap: $\theta(d-h)$ plus the mean of $(h-D)_+$. | For each number $t$ one has $\Phi(t)=\theta t+(-t)_+$, because $\theta+s=1$. | trapez@6:33
+> $\theta t+(-t)=-(1-\theta)t=s(-t)$ | for negative t
+= 13zg05r2d | Substitute (A.7.3) above and move the sum involving b_k to the right i
+Bring the b's to one side | Put (A.7.3) in and move all terms with $b_k$ to the right. | Then one has an upper bound for $c(W-2+a-2p)$. | growth@0,0,1,1,7:2:4
++ This is an upper bound for something with $W$. Later one solves it for the gap $d$.
+= hjt9xry | The coefficients of b_k for 2\le k<j are h-k-c>0 .
+The first factors are positive | For $k<j$ the factor of $b_k$ is $h-k-c$. | $h-k$ is at least 1 and $c$ at most $\frac16$. So the factor is positive. | trapez@6:33
+= 1pyj2x8m | At k=j\ge2 , use u+(1-u)^3/6\ge1/6\ge c .
+The factor at k = j | It is $u-c+\frac{(1-u)^3}6$. This is not negative. | $u+\frac{(1-u)^3}6$ is smallest at $u=0$, where it is $\frac16$. | cubes@10
++ For $u=0.1$ it is $0.1+0.1215=0.2215$. This is more than $\frac16$.
+= 11v58j3o | The coefficient of b_{j+1} is u^3/6 .
+The last factor | The factor of $b_{j+1}$ is $\frac{u^3}6$. | It comes only from the smoothing. | cubes@80
++ It is small: for $u=0.8$ it is $0.0853$.
+= 14fakh2x | We may therefore replace each b_k by ar^{k-1} .
+Use the growth rule | All factors are at least 0. So one may replace each $b_k$ by its upper bound $a\,r^{k-1}$. | The right side can only become larger by this. | growth@0,0,1,1:1:2
+= 1v2bega2d | Summing the geometric series turns the bound for \mathbb E(h-D)_+ into
+Two geometric sums | The mean of $(h-D)_+$ becomes $p\,r^j(\ell+u)$. The other sum becomes $p\left(r^j-1-\frac j\ell\right)$. | Together with the smoothing cost this is exactly $p\,G_*$. | large@25
+> $a\sum_{k=2}^{j}(r^{k-1}-1)=a\ell(r^j-1)-aj=p\left(r^j-1-\frac j\ell\right)$ | because aℓ = p
+= 3iq2zl1p | \mathbb E\Phi(D-h)\ge c\,\mathbb E[(1-\varepsilon)K] -\frac{(1-u)^3 b_
+The penalty from below | This formula is the result of the smoothing part. | It holds for each $c$ up to $C$, because $(1-\varepsilon)K$ is not negative. | tilted@68:3:4
++ $c$ may be smaller than $C$. In most rows of the table below it is just a rounded value of $C$.
+= 690xs613 | For w=\max(w_x,w_y) we have \theta s(w-1/2)\le pG+\theta(d-h)-sp .
+Lemma A.7.3: only one point | Now one takes out only the point with the longer wait $w$. | The result has the same form: a large $w$ forces a large gap $d$. | ten@4:1
+= u4abw3m | \theta s(w-1/2)\le pG+\theta(d-h)-sp .
+The bound for the longer wait | On the left is $w$ with the factor $\theta s$. On the right is $d$ with the factor $\theta$. | So $d$ grows at least like $s\,w$. | heat@1:10
+= 1kjh6lo1r | Erase the endpoint with waiting time w and condition on the remaining 
+Take out one point | Remove the point with the longer wait. The rest of the list is fixed. | Then only one window is left. | erase@0,0,1,1:2
++ In the last lemma two windows were needed. One window gives a simpler proof and a better factor for a single long wait.
+= 16dgixu3i | There are k equally likely slots for this endpoint, with \mathbb Ek=2w
+The number of slots | The point has $k$ equally likely slots. The mean of $k$ is $2w-1$. | The distance from the last predecessor to the first successor is $k+1$, and its mean is $2w$. | erase@0,0,1,1:2
++ In the picture $k=4$ and $w=2.5$.
+= 5wkxo91l | The map V=D-\mathbf 1_{D>0} closes the gap at zero in the possible dis
+Close the hole at 0 | $D$ is never 0. One moves all positive values one step to the left. | Then the possible values are neighbours without a hole. | swaps3@0,0,1,1:1:2
+> $-2,-1,1,2,3\ \to\ -2,-1,0,1,2$ | an example with five slots
+= 1x1o61q1o | Thus V is uniform on k consecutive integers and \Phi(D-h)=\Phi(V-(h-1)
+V is uniform | $V$ takes $k$ neighbouring whole numbers, each with the same chance. | For negative $D$ the penalty differs by exactly $s$, because the zero moved by 1. | erase@0,0,0:2
+= 13y2hr13o | On averaging over the shorter lists, adding an independent uniform on 
+Smooth again | One adds a random number between $-\frac12$ and $\frac12$. The cost is not larger than before. | So the same term $\frac{(1-u)^3b_j+u^3b_{j+1}}6$ pays for it. | cubes@30
+= 162p2341y | Indeed at V=j-1 the increase is (1/2-u)_+^2/2\le(1-u)^3/6 , and at V=j
+The cost near the corner | At $V=j-1$ the cost is $\frac{(1/2-u)_+^2}2$. This is at most $\frac{(1-u)^3}6$. | At $V=j$ the roles of $u$ and $1-u$ are exchanged. | cubes@20
++ For $u=0.2$: the cost is $0.045$, and the bound is $0.0853$.
+= mfdugk1b | To see the inequality for 0\le u\le1/2 , use (1-u)^3-3(1/2-u)^2=1/4-u^
+A small inequality | For $u$ from 0 to $\frac12$ the difference $(1-u)^3-3\left(\frac12-u\right)^2$ is $\frac14-u^3$. This is positive. | $u^3$ is at most $\frac18$. | cubes@50
++ At $u=0$ both sides differ by $\frac14$, at $u=\frac12$ by $\frac18$.
+= 1udv6ys1d | The smoothed variable is uniform on an interval of length k .
+A smooth uniform number | After smoothing, the number is spread evenly over an interval of length $k$. | A random whole number plus a random part between $-\frac12$ and $\frac12$ fills the interval without holes. | erase@0,0,0:2
+= txlzic22 | At its \theta -quantile the expected loss is \theta sk/2 , which is th
+The cheapest zero | If the share $\theta$ of the numbers lies to the left of the zero, the mean penalty is $\frac{\theta sk}2$. No other place is cheaper. | On the right lie the numbers with the share $s$, on average $\frac{sk}2$ away, with the slope $\theta$. | tilted@80:4:5
+> $s\theta\cdot\frac{sk}2+\theta s\cdot\frac{\theta k}2=\frac{\theta sk}2(s+\theta)$ | both sides, and s + θ = 1
+= 1gil0xas | Average and use (A.7.1) as in Lemma A.7.2. ◻
+The second lemma is proved | Take the mean over all shorter lists and use the growth rule as before. | The mean of $\frac{\theta sk}2$ is $\theta s\left(w-\frac12\right)$. | heat@1:10
++ $k$ has the mean $2w-1$. Half of it is $w-\frac12$.
+= 1qyi0w2l | \Phi(D-h)=\Phi(V-(h-1))+\mathbf1_{D<0}s.
+Penalty of D and of V | This formula connects the two penalties. The last term counts $s$ if $y$ comes first. | On average this term is $p\,s$. | tilted@80:3:5
++ If $y$ comes first, $D$ is negative. Then $D-h$ is one step further to the left than $V-(h-1)$, and a step costs $s$.
+= o32jcdk | A.7.2. Choosing the offset.
+Which zero is best? | Both lemmas have free numbers: $h$, $\theta$ and $c$. One may choose them for each $\ell$. | A good choice gives a good bound. The table below lists the choices. | ten@0:0
+= cpaoon3m | Rearranging (A.7.2) gives (A.7.4) \label{rank:imp:bound} d\ge \frac c\
+(A.7.4): solve for d | One divides Lemma A.7.2 by $\theta$ and puts $d$ on the left. | $I(\ell)$ collects everything that does not contain $W$. | ten@0:0
++ The slope of $W$ is $\frac c\theta$. In the first row of the table it is 0.2196, about three times what is needed.
+= je8w7qi | Here we have used p\le q .
+The larger chance is the worse case | The true chance $p$ is at most $q$. One puts $q$ in its place. | One must check that the bound becomes smaller by this, not larger. | round@6
+= dtk8fp22 | This replacement is valid since G_*\ge(\ell-c)r^j+c\ge \ell+5j/6 , whe
+Why q may replace p | $p$ is multiplied by a number that is positive. So a larger $p$ gives a smaller bound. | $G_*$ is at least $\ell+\frac56j$. The number that is taken away is at most $1+\frac j2$. | large@25
+> $(\ell-c)\left(1+\frac j\ell\right)+c=\ell+j\left(1-\frac c\ell\right)\ge\ell+\frac56j$ | because c is at most 1/6 and ℓ at least 1
+= 10ij5nf1z | Similarly Lemma A.7.3 gives (A.7.5) \label{rank:imp:one} d\ge s w+I_1(
+(A.7.5): the same for one wait | Lemma A.7.3 gives a bound with the longer wait $w$. | $I_1(\ell)$ is the part without $w$. | ten@4:1
++ The two bounds are used side by side. One is good for the sum of the waits, the other one for a single long wait.
+= 1o8n2cf30 | \label{rank:imp:bound} d\ge \frac c\theta W+I(\ell),\qquad I(\ell)=h-\
+The first solved bound | $\frac c\theta$ is the slope for $W$. | One needs the slope 0.0735. In the first rows $\frac c\theta$ is larger than that. So something can be given away. | ten@2:0
+= d7b3b1a | \label{rank:imp:one} d\ge s w+I_1(\ell),\qquad I_1(\ell)=h-s/2-q(G-s)/
+The second solved bound | $s$ is the slope for $w$. One needs 0.0938. | For $\theta=0.68$ the slope is 0.32, much more than needed. | ten@0:1
++ What is too much is given away in the mixture with $L_k$, and this makes the constant term better.
+= 1bij097h | The range 1\le\ell\le4 .
+First the range up to 4 | For $\ell$ from 1 to 4 the paper uses ten small pieces. For larger $\ell$ one formula is enough. | On each piece other values of $h$, $\theta$ and $c$ are good. | ten@0:0
+= 1x3ams11o | For each row of the table below take \rho=0.0735\theta/c<1 and \rho_1=
+Mix two bounds | $\rho$ and $\rho_1$ are shares between 0 and 1. | One takes the share $\rho$ of the new bound and the share $1-\rho$ of the bound $L_k$. Then the slope for $W$ is exactly 0.0735. | ten@0:0
+> $\rho\cdot\frac c\theta=0.0735$ | so ρ = 0.0735 θ / c
+= 95nq2h3v | Combining (A.7.4) and (A.7.5) with d\ge L_k(\ell) gives \begin{aligned
+Two mixed bounds | Both lines are true for each $\ell$ in the piece. Both right sides bend downwards. | A mean of two correct bounds is again correct. | ten@3:0
+= zs88pc2a | Indeed G is an affine function plus nonnegative multiples of inverse p
+Why the second one bends downwards | $G$ is a straight line plus positive multiples of $\frac1\ell,\frac1{\ell^2},\ldots$ These bend upwards. | $I_1$ contains $-G$. So it bends downwards. | ten@4:1
++ "Bends downwards" is what one needs: then the smallest value on a piece is at an end.
+= 1flphg520 | In G_* the coefficient of 1/\ell is at least \binom j2+ju\ge h-1\ge s(
+The first one needs more care | $I$ also contains terms with $\frac1\ell$ of the other sign. One shows that they are smaller. | The factor of $\frac1\ell$ in $G_*$ is at least $h-1$. This needs $h\ge1.95$. | ten@0:0
+= kwy61z26 | For 2\le k\le j , the coefficient of \ell^{-k} divided by \binom jk is
+The other powers | For the powers from $\frac1{\ell^2}$ to $\frac1{\ell^j}$ the factors are not negative. | The formula shows the factor divided by $\binom jk$. | ten@6:0
++ $\binom jk$ is the number of ways to choose $k$ of $j$ things. It comes from multiplying out $\left(1+\frac1\ell\right)^j$.
+= 9t52vqp | Here (1-u)^3\ge1-3u and (j-k)/(k+1)\ge(j-k)/(6j) .
+Two estimates without logarithms | $(1-u)^3$ is at least $1-3u$. And $\frac{j-k}{k+1}$ is at least $\frac{j-k}{6j}$. | Put both in. Then only $\frac16-c$ and positive terms are left. | cubes@20
+> $\frac{j-k}{6j}+\frac k{6j}=\frac16$ | the two fractions add up to one sixth
+= 3xmub2o | The coefficient at k=j+1 is u^3/6 .
+The last power | For $\frac1{\ell^{j+1}}$ the factor is $\frac{u^3}6$. | It is not negative. | cubes@60
++ It comes from the last part of $G$, the one with the factor $\frac1{6\ell}$.
+= feyrwr1s | Thus the coefficients of all inverse powers in G_*-s(h-1)/\ell-c/\ell 
+All factors together | So after the two small terms are taken away, all powers of $\frac1\ell$ in $G_*$ still have factors that are at least 0. | This is what one needs for the bend. | ten@8:0
+= t1obik1e | This proves concavity of I for every choice of j,u with h\ge1.95 .
+I bends downwards | So the bound $I$ is concave for every $h$ from 1.95 on. | Then a value between two ends is never below the smaller end value. | chord@20:35
+= cn0kyk2k | The last two columns bound the displayed combinations from below at bo
+What the last columns say | The last two columns are lower bounds for the two mixed bounds at both ends of the piece. | They were computed with fractions, not with rounded numbers. | ten@0:0
+= 1hm1gt3t | Squaring verifies c\le C in each row.
+No square roots | $c\le C$ contains a square root. One squares both sides and compares whole numbers. | So this test is exact, too. | ten@9:0
++ In the last row $C=0.0667151$, and the chosen $c$ is 0.066715. So there is almost no room.
+= 1ejg6bsc2 | \begin{array}{ccccccc} \toprule \text{interval}&h&\theta&c&k&d-0.0735W
+The ten pieces | Each row belongs to one piece from 1 to 4. The last columns must be above 0.387 and above 0.44. | I computed all 20 numbers again. They agree with the table. | ten@7:0
++ The closest one is in the fifth row: 0.387026.
+= 1j40a2x23 | \begin{aligned} d-0.0735W&\ge \rho I(\ell)+(1-\rho)L_k(\ell),\\ d-0.09
+The mixed bounds as formulas | On the left is what one wants: the gap minus 0.0735 times $W$, or minus 0.0938 times $w$. | On the right are functions of $\ell$ alone. | ten@5:1
+= 1phehbqn | \frac{j-k}{k+1}+u-c+\frac{k}{6j}(1-u)^3\ge0.
+The factor is not negative | This is the factor of $\frac1{\ell^k}$ in $G_*$, divided by a binomial number. | I tested it for many random $j,k,u$ and all $c$ up to $\frac16$. It was never negative. | cubes@35
+= 1ejg6bsc2.2 | \begin{array}{ccccccc} \toprule \text{interval}&h&\theta&c&k&d-0.0735W
+How the ten rows are read | Column 1 is the piece, columns 2 to 4 are the chosen numbers. $k$ says which curve $L_k$ is mixed in. | Tap a piece in the picture and see its curve. | ten@4:0
+= 1lawgah2o | For example, in the first row the two combinations use L_0 from Sectio
+The first row as an example | In the first piece $k=0$. So the special curve $L_0$ is used. $\rho$ is 0.3347 and $\rho_1$ is 0.2931. | At $\ell=1$ the first bound is 0.392819, at $\ell=1.56$ it is 0.387450. | ten@0:0
+> $\frac{0.0735\cdot0.68}{0.149333}=0.33469,\quad\frac{0.0938}{0.32}=0.293125$ | the two shares
+= yrie5h1k | The checker uses exact fractions throughout these substitutions.
+Fractions, not decimals | The program works with fractions of whole numbers. | So the result does not depend on how a computer rounds. | round@4
++ For example $0.0986$ is stored as $\frac{986}{10000}$.
+= 10annvs1k | Concavity ensures the same lower bounds throughout each interval.
+The ends are enough | The curve bends downwards. So inside the piece it is above the smaller end value. | Then ten pieces need only two tests each. | ten@8:1
+= 1i39uyy10 | This proves the proposition for 1\le\ell\le4 .
+The range up to 4 is done | For $1\le\ell\le4$ both parts of the gap rule are proved. | The ten pieces cover the whole range without a hole. | ten@9:1
++ The smallest reserve is in the fifth piece: 0.387026 against 0.387.
+= dy9gqoe | The range \ell\ge4 .
+Now everything above 4 | For $\ell\ge4$ there are infinitely many values. Here one formula must be enough. | One uses $x=\frac1\ell$. Then $x$ runs only from 0 to $\frac14$. | large@25
+= 1hc713tz | Set h=\ell+1 , \theta=0.9062 and c=0.0735\theta\le C .
+One choice for all | $h$ is $\ell+1$, $\theta$ is 0.9062 and $c$ is 0.0666057. | $C$ is 0.0667151 for this $\theta$. So $c$ is allowed. | tilted@91:5:5
+> $0.0735\cdot0.9062=0.0666057$ | then c/θ is exactly 0.0735
+= 140nae419 | We show that (A.7.6) \label{rank:imp:round} G\le \ell\exp(1+1/(2\ell))
+(A.7.6): a smooth upper bound for G | $G$ has a corner at each whole number. The right side is smooth. | $r^\ell=\left(1+\frac1\ell\right)^\ell$ is close to $e$. So $G$ is close to $e\,\ell$. | large@10
+> $\ell=4:\ 12.3087\le4e^{1.125}=12.3209$ | a test
+= d1kv2ld | Put x=1/\ell , so r=1+x .
+Use the inverse | $x=\frac1\ell$ is small when $\ell$ is large. | Then the formulas can be compared with simple functions of $x$. | large@5
++ $\ell=4$ becomes $x=0.25$, and $\ell=100$ becomes $x=0.01$.
+= gekkaz27 | From the formula for G , \log(G/\ell)=\frac{1+x}{x}\log(1+x) +\log(1+u
+Three logarithms | The logarithm turns the product $\frac G\ell$ into a sum of three parts. | Each part is estimated by itself. | cubes@30
++ At $x=\frac14$ and $u=0$ the three parts are 1.1157, 0 and 0.0083. Their sum is 1.1240, below $1+\frac x2=1.125$.
+= go5jng2t | The first term equals 1+\frac x2-x^2\int_0^1\frac{v(1-v)}{1+vx}\,dv \l
+The first logarithm | $\frac{1+x}x\log(1+x)$ is $1+\frac x2$ minus a small term. The small term is at least $\frac{x^2}{6(1+x/2)}$. | The function $6v(1-v)$ is a density with mean $\frac12$. By Jensen the mean of $\frac1{1+vx}$ is at least $\frac1{1+x/2}$. | jens@2:3:5
+= yi0qsfu | For the next difference hold u fixed.
+The second logarithm | One keeps $u$ fixed and looks at how the term changes with $x$. | At $x=0$ the term is 0. | large@15
++ $\log(1+ux)$ and $u\log(1+x)$ are almost equal for small $x$. Their difference is what one must bound.
+= 1mh4xxpz | The derivative in x is u(1-u)x/((1+ux)(1+x))\le u(1-u)x/(1+x) .
+Its slope | The slope in $x$ is $\frac{u(1-u)x}{(1+ux)(1+x)}$. This is at most $\frac{u(1-u)x}{1+x}$. | $1+ux$ is at least 1. | cubes@50
++ For $u=\frac12$ and $x=\frac14$ the slope is 0.0444, and the bound is 0.05.
+= 1nzu8rb2g | Integration from zero gives \log(1+ux)-u\log(1+x) \le u(1-u)\big(x-\lo
+Add up the slope | The integral of $\frac x{1+x}$ is $x-\log(1+x)$. With $\log(1+x)\ge\frac{2x}{2+x}$ this is at most $\frac{x^2}{2+x}$. | This gives the second part: $\frac{u(1-u)x^2}{2+x}$. | logr@40
+> $x-\frac{2x}{2+x}=\frac{x^2}{2+x}$ | the last step
+= nrnc4oz | Finally \frac{(1-u)^3+ru^3}{r(1+ux)} \le\frac{(1-u)^3+u^3}{1+x/2}.
+The third logarithm | The fraction inside is compared with $\frac{(1-u)^3+u^3}{1+x/2}$. | Then all three parts have the same denominator $1+\frac x2$. | cubes@70
++ The denominators had $r$ and $1+ux$ before. A common denominator makes the last step possible.
+= 8d43aq26 | After clearing denominators this follows from (1-u)^3(u+1/(2r))+u^3(u-
+Why the comparison holds | Multiply both sides by the denominators. What is left is a sum that is not negative. | For $u\le\frac12$ one uses that $u(1-u)^3$ is at least $u^3\left(\frac12-u\right)$. I also tested it 200,000 times. | cubes@40
+= 1k2ks49u | Use \log(1+v)\le v for the last logarithm.
+One more simple rule | $\log(1+v)$ is at most $v$. | The logarithm lies below its tangent at 0. | mix2@50
++ For $v=0.01$ the logarithm is 0.00995. So almost nothing is lost.
+= 1aq7k4xu | The errors cancel since (1-u)^3+u^3+3u(1-u)=1 .
+Everything cancels | The three error terms have the factors $-1$, $3u(1-u)$ and $(1-u)^3+u^3$. Their sum is 0. | $\left((1-u)+u\right)^3=1$. Multiply it out and you get this identity. | cubes@30
+= 19jlt20w | \label{rank:imp:round} G\le \ell\exp(1+1/(2\ell)).
+The bound for G | So $G$ is at most $\ell$ times $e$ times $e^{1/(2\ell)}$. | It holds for every real $\ell\ge4$ and does not depend on $u$ any more. | large@25
+= 1glroly1p | \log(G/\ell)=\frac{1+x}{x}\log(1+x) +\log(1+ux)-u\log(1+x) +\log\left(
+The logarithm of G/ℓ | The first term comes from $r^{\ell+1}$, the second one from the step at whole numbers, the third one from the smoothing. | $j$ is $\ell+1-u$. So $r^j$ is $r^{\ell+1}$ divided by $r^u$. | large@25
+= 150np4319 | 1+\frac x2-x^2\int_0^1\frac{v(1-v)}{1+vx}\,dv \le 1+\frac x2-\frac{x^2
+The first term as an integral | The integral is an exact form of the small term. | After Jensen it becomes a simple fraction. | jens@2:3:5
++ The integral of $v(1-v)$ from 0 to 1 is $\frac16$. This explains the 6 in the denominator.
+= fj0cb816 | \log(1+ux)-u\log(1+x) \le u(1-u)\big(x-\log(1+x)\big) \le\frac{u(1-u)x
+The second term in one line | Two steps: first the slope, then the estimate of the logarithm. | At the end stands $u(1-u)$ times $\frac{x^2}{2+x}$. | logr@40
++ At $x=\frac14$ and $u=\frac12$ the left side is 0.00621, the end value is 0.00694.
+= dk1uets | \frac{(1-u)^3+ru^3}{r(1+ux)} \le\frac{(1-u)^3+u^3}{1+x/2}.
+The third fraction | On the right $r$ and $u$ appear in a simpler way. | For $u=0$ the left side is $\frac1{1+x}$ and the right side is $\frac1{1+x/2}$. This is larger. | cubes@65
+= y6o1l21n | Since j=\lfloor\ell+1\rfloor\ge\ell\ge4 , we have r^j-1-j/\ell\ge r^\e
+A gain from the sharper count | The term $r^j-1-\frac j\ell$ is more than 0.44. | $j$ is at least $\ell$, and at $\ell=4$ one has $\left(\frac54\right)^4-2=0.4414$. | large@25
++ This small gain is needed: without it the bound at $\ell=4$ would be about 0.011 lower and miss 0.387.
+= no66ww1f | For the first step use convexity of r^z-1-z/\ell and its zeros at 0,1 
+Why it does not fall | $r^z-1-\frac z\ell$ is 0 for $z=0$ and $z=1$ and bends upwards. So behind 1 it grows. | $j$ lies behind $\ell$. So the value at $j$ is at least the value at $\ell$. | growth@0,0,1,1:1:2
+= 5ugu2f11 | For the second use monotonicity of (1+1/\ell)^\ell .
+And in ℓ it grows, too | $\left(1+\frac1\ell\right)^\ell$ grows with $\ell$. So the smallest value is at $\ell=4$. | For very large $\ell$ it comes close to $e=2.718$. | large@5
++ At $\ell=4$ it is 2.4414, at $\ell=10$ it is 2.5937, at $\ell=100$ it is 2.7048.
+= 3s6v141u | Now qe<\theta , and (A.7.4) gives d-0.0735W\ge 1-\frac{e^{x/2}-1}{x}+\
+The end bound for the sum W | Put everything into (A.7.4). $q\,e=0.906096$ is just below $\theta=0.9062$. So the main terms cancel. | $\ell+1-\ell e^{x/2}$ is $1-\frac{e^{x/2}-1}x$. | large@25
++ So the large number $\ell$ disappears, and only small terms with $x$ are left.
+= 12qbb2k1y | This decreases in x because the derivative of (e^{x/2}-1)/x is at leas
+The worst x is 1/4 | $\frac{e^{x/2}-1}x$ grows with $x$ with a slope of at least $\frac18$. This is more than the small positive terms with $x$. | So the bound falls, and one must only test the largest $x$. | large@12
+> $\frac{e^{x/2}-1}x=\frac12+\frac x8+\frac{x^2}{48}+\ldots$ | the power series
+= 18m1nw01d | At x=1/4 the displayed quantity exceeds 0.391 , using e^{1/8}<1.1332 .
+The value at 1/4 | There the bound is 0.3918. Needed is 0.387. | $e^{1/8}=1.13315$. With 1.1332 the result is still above 0.391. | large@25
++ $1-4\cdot0.13315=0.4674$ is the first part. The other terms take 0.0756 away.
+= 1pgjnn21h | Similarly (A.7.5) gives d-0.0938 w\ge 1-\frac{e^{x/2}-1}{x}+\frac{sq}{
+The end bound for one wait | In the same way the second bound is at least 0.4550. Needed is 0.44. | Also this one is smallest at $x=\frac14$. | large@25
++ Here nothing is taken away for the sum of the waits. So this bound has more reserve.
+= d9nzdf10 | This finishes the proof of Proposition A.7.1.
+The gap rule is proved | Both parts hold for each $\ell$ from 1 on. | This ends the proof of Proposition A.7.1. | heat@6:6
++ The pieces up to 4 used a table, the rest used one formula.
+= 1tuj7l119 | d-0.0735W\ge 1-\frac{e^{x/2}-1}{x}+\frac{3sq}{\theta} -0.0735(2+2q-qx-
+The formula for the sum of the waits | On the right only $x$ is left. All other letters are fixed numbers. | At $x=0.25$ it is 0.39182. | large@25
++ $\frac{e^{x/2}-1}x$ is the only part that really changes. At $x=0$ it is $\frac12$.
+= 1f99wl510 | d-0.0938 w\ge 1-\frac{e^{x/2}-1}{x}+\frac{sq}{\theta}-s/2>0.454.
+The formula for the longer wait | It has the same first part. The other terms are $\frac{sq}\theta-\frac s2$. | At $x=0.25$ it is 0.45501. | large@25
++ $\frac{sq}\theta=0.0345$ and $\frac s2=0.0469$. So the two extra terms almost cancel.
+= vo4qv91g | At the bottom and top the boundary gaps are w_1 and w_n by Lemma A.2.1
+The first and the last gap | The gap from the floor to the first point is $w_1$. The gap from the last point to the ceiling is $w_n$. | The first point has no predecessor, because a predecessor would have a smaller mean place. | unitflow@0,0,1,1
+= 1n745v42u | Since each waiting time is at least one, the same two bounds remain va
+Give the floor the wait 1 | The floor and the ceiling have no wait. One gives them the value 1. | A wait $w$ is at least 1. So $w$ is larger than $0.387+0.0735(w+1)$ and than $0.44+0.0938w$. | heat@1:1
+@s W | the sum of the two waiting times | @2061
+@s a | the chance that y stands directly behind x | @2061
+@s \theta | the steep slope of the penalty, between 1/2 and 1 | @2065
+@s s | 1 − θ, the flat slope of the penalty | @2065
+@s \Phi(t) | the penalty: θ·t to the right of 0, s·|t| to the left | @2065
+@s C | the smallest mean penalty for a spread of size 1 | @2065
+@s h | the place where the penalty is 0 | @2066
+@s j | the whole part of h | @2066
+@s u | the rest of h, from 0 to below 1 | @2066
+@s G | the sum of all terms with powers of r | @2067
+@s G_* | G minus a small gain | @2072
+@s c | a positive number, at most C | @2072
+@s m | the number of slots of one point | @2079
+@s L | the number of slots of the other point | @2079
+@s o | the number of common slots | @2079
+@s K | the mean size of the two windows | @2080
+@s \varepsilon | the share of the extra ways in common slots | @2080
+@s V | the slot of y minus the slot of x | @2083
+@s C_t | the number of pairs of slots with the difference t | @2101
+@s N | a small random number between −1 and 1 | @2109
+@s z | any place for the zero of the penalty | @2111
+@s w | the longer one of the two waits | @2134
+@s k | the number of slots of the point | @2138
+@s V | the distance D, with the hole at 0 closed | @2139
+@s I(\ell) | the part of the bound without the waits | @2150
+@s I_1(\ell) | the part of the second bound without the wait | @2153
+@s \rho | the share of the first bound in the mixture | @2158
+@s \rho_1 | the share of the second bound in the mixture | @2158
+@s k | the number of the curve L that is mixed in | @2158
+@s V | - | @2149
+@s m | - | @2149
+@s L | - | @2149
+@s o | - | @2149
+@s K | - | @2149
+@s N | - | @2149
+@s C_t | - | @2149
+@s \varepsilon | - | @2149
+@s x | 1 divided by ℓ, from 0 to 1/4 | @2182
+@s x | the first point of the pair | @2208
+= 1ir0jipu | block A.8. A weighted count on an ideal
+Count who can still be last | Now one counts in a closed set. The points are weighted by how often they are last. | This count gives an upper bound for the displacement of one label. | lastp@0,0,1,1:7:0
+= x9j5qx1v | We apply the weighted ideal method of Haqi [14] to the maximal element
+A method of Haqi | The idea comes from another paper, reference 14. Here it is used for the last points of a closed set. | A closed set (ideal) contains with each point all its predecessors. | lastp@0,0,1,1:7:1
+= 5c9n21t | We count each such element only while it can still be last in the obse
+Only while it can be last | A last point $a$ is counted only as long as no successor of $a$ has appeared. | Later $a$ cannot be the last one any more. | lastp@0,0,1,1,7:7:3
+= 1trrvuyu | Let I be a nonempty ideal of P of size m .
+A closed set I | $I$ is a closed set with $m$ points. | In the picture it is the set of the green and yellow points. | lastp@0,0,1,1:7:2
++ Closed means: if a point belongs to $I$, all points that must come before it belong to $I$, too.
+= 7512zo13 | Put A=\mathop{\mathrm{Max}}I and U=P\smallsetminus I .
+Its last points and the rest | $A$ is the set of the points of $I$ that have no successor inside $I$. $U$ is everything outside $I$. | Only a point of $A$ can be the last one in a list of $I$. | lastp@0,0,1,1:7:0
++ In the picture $I=\{1,2,3\}$, $A=\{2,3\}$ and $U=\{4\}$.
+= 1tzci291r | For a\in A let \lambda_a=e(I\smallsetminus\{a\})/e(I) , where e counts
+The weights λ | $\lambda_a$ is the chance that $a$ is the last one in a random list of $I$. | One takes $a$ away and counts the lists of the rest. Each gives one list of $I$ that ends with $a$. | lastp@0,0,1,1:7:0
++ For $I=\{1,2,3\}$ there are 3 lists: 123, 132, 213. So $\lambda_2=\frac13$ and $\lambda_3=\frac23$.
+= taliuwi | The \lambda_a sum to one.
+The weights add up to 1 | Each list of $I$ ends with exactly one point of $A$. | So nothing is missing, and nothing is counted twice. | lastp@0,0,1,1:7:0
++ This is why the $\lambda_a$ can be used as weights for a mean.
+= 1eh6pi02n | For an ideal J , write p_J(S) for the probability that a uniform exten
+The chance to end in a set | $p_J(S)$ is the chance that a random list of the closed set $J$ ends with a point of $S$. | For the empty set there is no last point. So one says 0. | growlast@0,0,1,1:3
+= 13710qt1h | Let J_k be the ideal of the first k elements in a uniform extension.
+The first k points | $J_k$ contains the first $k$ points of a random list. | It is always a closed set, because predecessors come first. | lastp@0,0,1,1:7:3
++ In the picture the list is read from left to right. After $k$ cells the set $J_k$ is known.
+= flqedi13 | Define \Gamma_a=\sum_{k=1}^n\mathbb E\min\{\lambda_a,p_{J_k}(\{a\})\}.
+The number Γ | For each step $k$ take the chance that $a$ is last in $J_k$, but count at most $\lambda_a$. $\Gamma_a$ is the mean of the sum over all steps. | The dark bars in the picture show these terms for one list. | lastp@0,0,1,1:7:0
++ For the order 0,0,1,1 and $I=\{1,2,3\}$ I get $\Gamma_2=\frac34$ and $\Gamma_3=\frac{11}{12}$.
+= 1lo3denx | \Gamma_a=\sum_{k=1}^n\mathbb E\min\{\lambda_a,p_{J_k}(\{a\})\}.
+Γ as a formula | "min" cuts each term at the height $\lambda_a$. | Without the cut, the sum would be exactly 1: $a$ stands at some place once. | lastp@0,0,1,1,7:7:0
+= u8w89z1t | We have m+1-\sum_{a\in A}\lambda_a h_a \le\sum_{a\in A}\Gamma_a,\qquad
+Lemma A.8.1 | The number of points plus 1, minus the weighted mean place of the last points, is at most the sum of the $\Gamma_a$. Each $\Gamma_a$ is at most 1 and at most $\lambda_aw_a$. | If the mean places in $A$ are small compared with $m$, the $\Gamma_a$ must be large. | lastp@0,0,1,1:7:0
+> $4-\left(\frac13\cdot2.5+\frac23\cdot3.125\right)=1.0833\le\frac34+\frac{11}{12}=1.6667$ | the example I = {1, 2, 3}
+= mktes91n | m+1-\sum_{a\in A}\lambda_a h_a \le\sum_{a\in A}\Gamma_a,\qquad \Gamma_
+A sum bound and a single bound | The first one is a sum over all last points of $I$. The second one bounds each single term. | Together they connect mean places with waiting times. | tent@50:20
++ In the example $\lambda_2w_2=\frac{2.5}3=0.833$. This is larger than $\Gamma_2=0.75$, as it must be.
+= cxzq1323 | Removing a maximal point c cannot lower the last-place probability of 
+Taking away a last point helps the others | Remove a last point $c$. Then each other point is last at least as often as before. | There is one rival less at the end. | growlast@0,0,1,1:3
+= 1h852ta2y | Indeed, for a different maximal point b , the needed inequality is e(J
+The inequality behind it | One must compare four numbers of lists: with $b$ and $c$, without $b$, without $c$, and without both. | The inequality is a form of positive correlation. | growlast@0,0,1,1,7:3
+> $\frac{e(J\smallsetminus\{b,c\})}{e(J\smallsetminus\{c\})}\ge\frac{e(J\smallsetminus\{b\})}{e(J)}$ | the same inequality as two chances to be last
+= ncvv3i3p | For completeness, on the unit order polytope of J\smallsetminus\{b,c\}
+Use numbers instead of places | Give each other point a random number between 0 and 1 that respects the order. $b$ and $c$ can be put between their largest predecessor and 1. | If the other numbers grow, both intervals become shorter. | bothpos
+= 1kn120z3l | The polytope is closed under coordinatewise minimum and maximum, so it
+The FKG inequality | It says: two quantities that both fall when the numbers grow are positively correlated. | One needs that the smaller and the larger one of two allowed choices are allowed, too. This is true here. | bothpos
+= 1xa42w10 | The two lengths are positively correlated.
+Both intervals are long together | If the interval for $b$ is long, the interval for $c$ also tends to be long. | So the mean of the product is at least the product of the means. | bothpos
+= 1l7qm6o46 | Integrating them separately and together, and using the volume formula
+From volumes to lists | The volume of all allowed numbers is $\frac{e(S)}{|S|!}$. One puts this into the inequality of the means. | It even gives the extra factor $\frac{|J|}{|J|-1}$. This is a little more than needed. | growlast@0,0,1,1:3
+> $\frac{e(J)}{n!}\cdot\frac{e(J-b-c)}{(n-2)!}\ge\frac{e(J-b)\,e(J-c)}{(n-1)!^2}$ | with n points in J; now multiply by n!(n−2)!
+= 1avjftt1b | Other remaining points had last-place probability zero.
+Points that were not last points | Some points could not be last before, because $c$ was their successor. Their chance was 0. | It cannot become smaller than 0. | growlast@0,0,1,1:1
++ So for these points the rule holds without any calculation.
+= 1j5pfar44 | Conversely, adjoining a maximal point to a distinguished set cannot lo
+Adding a point to the set | If one adds a last point and also counts it as "good", the chance to end in the good set does not fall. | The points outside the good set lose a little or stay equal. | growlast@0,0,1,1:3
+= 1hzi0oi1h | e(J\smallsetminus\{b,c\})e(J)\ge e(J\smallsetminus\{b\})e(J\smallsetmi
+Four counts in one line | On the left stand "without both" and "with both". On the right stand the two single removals. | For the order 0,0,1,1 with $b=3$, $c=4$: $2\cdot8=16$ and $3\cdot3=9$. | growlast@0,0,1,1:3
+= hgefzq25 | For every B\subseteq A we claim that (A.8.1) \label{rank:geom:point} \
+(A.8.1): compare with any closed set | Take some of the last points of $I$, the set $B$. Their weights, as far as they lie in $J$, are at most the chance that $J$ ends in $B$ or outside $I$. | One changes $I$ into $J$ step by step and watches the chance. | growlast@0,0,1,1,7:3
+= 4vy1pe2x | First delete I\smallsetminus J from I in reverse linear extension orde
+First take points away | Remove from $I$ all points that are not in $J$, the last ones first. | By the removal rule the chance to end in $B\cap J$ does not fall. | growlast@0,0,1,1:3
+= ijtku52l | Then add J\smallsetminus I in linear extension order, which cannot low
+Then add points | Add the points of $J$ that are not in $I$. They belong to $U$, so they count as good. | By the rule for adding, the chance does not fall. | growlast@0,0,1,1:4
+= tvxs6m11 | If I\cap J is empty the assertion is immediate.
+If nothing is common | If $I$ and $J$ have no common point, the left side is 0. | 0 is at most every chance. | lastp@0,0,1,1:1:0
++ This happens if the random list begins only with points outside $I$.
+= k6n8892e | Taking B to consist of the indices with positive summands gives \sum_{
+Choose the best B | Take exactly those points for which the weight is larger than the chance. | Then the sum of all positive differences is at most the chance to end outside $I$. | lastp@0,0,1,1:7:0
+= 1yg9x5f2k | Apply this to the ideal J_k of the first k points of the random extens
+Use all steps of a random list | Put $J=J_k$ for $k=1,\ldots,n$ and take the mean over all lists. | So one gets an inequality for the whole order. | lastp@0,0,1,1:7:4
++ At $k=n$ the set is the whole order. At $k=1$ it is a single point.
+= 1hbriuf1j | Conditional on J_k the first k entries are a uniform extension of J_k 
+The first k places | If the set $J_k$ is known, each of its lists has the same chance. | The rest of the list can be completed in the same number of ways for each of them. | lastp@0,0,1,1:7:5
+= gbfwph1c | Thus the sum of the right sides is n-m , and \sum_k\mathbb Ep_{J_k}(\{
+Two simple sums | The chance to end outside $I$, summed over all $k$, counts the points outside $I$. There are $n-m$. And each point $a$ stands at exactly one place. | So the second sum is 1 for each $a$. | lastp@0,0,1,1:7:0
+= ql5mqdx | The sum of \mathbb E\mathbf 1_{a\in J_k} is n+1-h_a .
+How long is a in the set? | $a$ belongs to $J_k$ from its own place on. These are $n+1-f(a)$ steps. | The mean is $n+1-h_a$. | lastp@0,0,1,1:7:1
++ If $a$ stands at the last place, it belongs only to $J_n$. This is one step: $n+1-n=1$.
+= 11uv3111n | Finally \sum_k\mathbb E\min\{\lambda_a\mathbf 1_{a\in J_k},p_{J_k}(\{a
+A bound for Γ | The sum of the cut terms is at most 1 and at most $\lambda_aw_a$. | Without the cut the sum is 1. With the cut each term is at most $\lambda_a$. | tent@25:7
+= 1fgqpq11i | Indeed a nonzero contribution requires a\in\mathop{\mathrm{Max}}J_k .
+When is a term not 0? | Only if $a$ can be the last one of $J_k$. So $a$ is there, but none of its successors. | As soon as a successor comes, $a$ is blocked. | lastp@0,0,1,1,7:7:3
+= 44ri4i2a | The number of such ranks is exactly the distance from a to its first s
+Count these steps | From the place of $a$ to the place before its first successor there are $S_a-f(a)$ steps. | The mean of this number is $w_a$ by Lemma A.2.1. | putback
+= cndnyh1y | Now expand each positive part as the first argument minus the minimum 
+The lemma is proved | A positive part is the first number minus the smaller one of both. One puts all sums in and sorts the terms. | The numbers $n$ cancel, because the weights add up to 1. | lastp@0,0,1,1:7:0
+> $(n+1)-\sum\lambda_ah_a-\sum\Gamma_a\le n-m$ | all sums together
+= ciqm5219 | \label{rank:geom:point} \sum_{a\in B\cap J}\lambda_a\le p_J(B\cup U).
+(A.8.1) as a formula | On the left are the weights from $I$. On the right is a chance in $J$. | For $B=\{2\}$, $I=\{1,2,3\}$ and $J=\{1,2\}$: $\frac13\le\frac12$. | growlast@0,0,1,1:2
++ $J$ has the lists 12 and 21. The point 2 is the last one in one of them.
+= 1yr5mslx | \sum_{a\in A}(\lambda_a\mathbf 1_{a\in J}-p_J(\{a\}))_+ \le p_J(U).
+The positive differences | $\mathbf1_{a\in J}$ is 1 if $a$ belongs to $J$, otherwise 0. The sign $+$ keeps only positive differences. | All together they are at most $p_J(U)$. | lastp@0,0,1,1:7:0
+= a65ew81g | \sum_k\mathbb E\min\{\lambda_a\mathbf 1_{a\in J_k},p_{J_k}(\{a\})\} \l
+The bound for Γ as a formula | The first bound comes from "exactly one place". The second one comes from "at most $\lambda_a$ per step". | The smaller one is used. | tent@50:20
+= 1xqqdukw | A.8.1. A bound from an incomparable point.
+A sharper bound for one point | Now one uses a second point $b$ that is not comparable with $a$. | If $b$ stands not far behind $a$ on average, the bound for $\Gamma_a$ becomes better. | offs@9:30
+= 110agwp1h | If a\in A , a\parallel b and h_a<h_b , then \Gamma_a\le 0.62+\lambda_a
+Lemma A.8.2 | $\Gamma_a$ is at most $0.62$ plus $\lambda_a$ times the gap, where the gap is made smaller by 0.236. | For small $\lambda_a$ this is about 0.62. The simple bound was 1. | tent@80:30
++ It needs the assumption $\delta(P)\le q$. In the order 0,0,1,1 with $a=2$, $b=4$ this fails: there $p=\frac38$, $\Gamma_2=0.75$, and the bound would be 0.7497.
+= 1crq8y2q | \Gamma_a\le 0.62+\lambda_a (h_b-h_a-0.236).
+The formula of the lemma | $h_b-h_a$ is the gap between the two mean places. | The numbers 0.62 and 0.236 were chosen so that the proof works for every $\ell$. | offs@9:20
+> $0.333334\cdot(1+0.62+0.236)=0.6187$ | just below 0.62
+= ur656o11 | Write D=f(b)-f(a) and use the notation of Lemma A.3.1.
+The distance again | $D$ is the place of $b$ minus the place of $a$. | So the growth rule of A.3 can be used. | growth@0,0,1,1,7:2:4
++ In Section A.3 the two points were called $x$ and $y$. Here they are $a$ and $b$.
+= 1sa8vyk1t | For every integer j\ge0 , \mathbb P(D>j)=\sum_{k=1}^n\mathbb E\left[\m
+Write a chance as a sum | $D>j$ means: $a$ stands at some place $k$, and $b$ comes later than $k+j$. One adds over all places $k$. | $p_{J_k}(\{a\})$ is the chance that $a$ stands at the place $k$, if the first $k$ points are known. | lastp@0,0,1,1:7:0
+= ac7nvd27 | Indeed, conditional on J_k the initial and remaining lists are indepen
+The two halves do not disturb each other | If the set of the first $k$ points is known, the order of the first half and the order of the second half are independent. | Each first half fits to each second half. | lastp@0,0,1,1:7:2
+= 1rqm50x1r | When b\notin J_k , the event in the indicator depends only on the rema
+b in the second half | If $b$ is not among the first $k$ points, its place depends only on the second half. | So the chance for $a$ and the event for $b$ can be multiplied. | lastp@0,0,1,1:7:1
+= gmphk9n | Otherwise it is impossible.
+b in the first half | Then $f(b)\le k$. So $f(b)>k+j$ is impossible. | The term is 0. | lastp@0,0,1,1:7:3
++ $b$ stands at one of the first $k$ places, so it cannot come later than $k$.
+= 1s7eaa932 | Replacing p_{J_k}(\{a\}) by \lambda_a\mathbf1_{a\in J_k} gives \lambda
+Replace the chance by λ | If one writes $\lambda_a$ in each step where $a$ is there, one gets $\lambda_a$ times the mean of $(D-j)_+$. | In a fixed list the steps from $f(a)$ to $f(b)-j-1$ count. There are $D-j$ of them. | lastp@0,0,1,1:7:0
+= 161wxo91z | The first sum exceeds this by at most \sum_k\mathbb E(p_{J_k}(\{a\})-\
+What the change costs | The true sum is larger by at most $1-\Gamma_a$. | The chances add up to 1. The parts below the cut add up to $\Gamma_a$. So the parts above the cut are $1-\Gamma_a$. | lastp@0,0,1,1:7:0
+= 14izxpf23 | Hence (A.3.1) gives \Gamma_a\le \mathbb P(D\le j)+\lambda_a\mathbb E(D
+A bound for each j | So $\Gamma_a$ is at most the chance that $D\le j$, plus $\lambda_a$ times the mean of $(D-j)_+$. | Both terms are bounded by (A.3.1). | growth@0,0,1,1,7:2:4
+> $\mathbb E(D-j)_+=\mathbb ED-j+\mathbb E(j-D)_+$ | then the second bound of (A.3.1)
+= 2i906o1a | \mathbb P(D>j)=\sum_{k=1}^n\mathbb E\left[\mathbf1_{f(b)>k+j}p_{J_k}(\
+The chance as a sum | The indicator is 1 if $b$ comes later than the place $k+j$. | One adds over all places where $a$ can stand. | lastp@0,0,1,1:7:0
++ If $a$ stands at the place $k$ and $b$ behind $k+j$, the distance is larger than $j$.
+= rph1tl15 | \sum_k\mathbb E(p_{J_k}(\{a\})-\lambda_a\mathbf 1_{a\in J_k})_+ =1-\Ga
+The parts above the cut | The sum over all chances of $a$ is 1. Below the cut lies $\Gamma_a$. | So above the cut remains $1-\Gamma_a$. The light parts of the bars show this. | lastp@0,0,1,1:7:0
+= 1n97ge11q | \Gamma_a\le \mathbb P(D\le j)+\lambda_a\mathbb E(D-j)_+ \le p r^j+\lam
+The bound with j | The first term is a chance. The second one contains the gap $\mathbb ED=h_b-h_a$. | For each whole number $j\ge0$ this is a correct bound. | offs@9:20
+= 1gg6jcr22 | Choose a random integer j supported on the two integers bracketing c\e
+A random j | One takes $j$ at random from two neighbouring whole numbers. The mean is $c\,\ell+a_0$ with $c=0.62$ and $a_0=0.236$. | An average of correct bounds is a correct bound. | offs@9:30
+= 9jmgua1e | We show p\mathbb Er^j\le c , which proves the result on averaging.
+What must be shown | One needs $p$ times the mean of $r^j$ to be at most $c$. | Then the terms with $\ell$ cancel: $\lambda c\ell-\lambda c\ell=0$. | offs@9:30
+> $c+\lambda\left(\mathbb ED-c\ell-a_0+c\ell\right)=c+\lambda(\mathbb ED-a_0)$ | the average
+= 4cgpv7u | Set k=\lfloor c\ell+a_0\rfloor , x=1/\ell\le1 .
+The lower one of the two numbers | $k$ is the whole part of $c\ell+a_0$. $x$ is $\frac1\ell$. | For $\ell=3$ the target is 2.096. So $k=2$. | offs@9:30
++ The mean lies between $k$ and $k+1$. For $\ell=1$ it is 0.856, so $k=0$.
+= 1hhbbfho | Then p\mathbb Er^j =p(1+x)^k(1+c-(k-a_0)x).
+The mean of the power | Between $r^k$ and $r^{k+1}$ one mixes linearly. | The factor $r$ is $1+x$. The share of the larger number is $c\ell+a_0-k$. | offs@9:25
+> $(1+x)^k\left(1+x\,(c\ell+a_0-k)\right)=(1+x)^k\left(1+c-(k-a_0)x\right)$ | since xℓ = 1
+= 19qkpiun | For k=0 this is at most q(1+c+a_0)<c .
+The case k = 0 | Here the value is at most $q\cdot1.856=0.618668$. | $x$ is at most 1. So $1+c+a_0x$ is at most 1.856. | offs@9:10
++ $\ell\ge1$ was shown in A.3. So $x=\frac1\ell$ is never above 1.
+= 1b2diq511 | For k=1 the quadratic is at most q[1+c+(c+a_0)^2/(4(1-a_0))]<c .
+The case k = 1 | The product is a quadratic function of $x$. Its largest value is known. | $q\left(1.62+\frac{0.856^2}{4\cdot0.764}\right)=0.619924$. This is just below 0.62. | offs@9:16
++ A quadratic $1+c+\beta x-\gamma x^2$ has the largest value $1+c+\frac{\beta^2}{4\gamma}$. Here $\beta=0.856$ and $\gamma=0.764$.
+= o0jwmzt | For k\ge2 put z=\log(1+x)\le\log(1+c/(2-a_0))<0.31 .
+The case k ≥ 2 | Then $\ell$ is larger, and $z=\log(1+x)$ is at most 0.3012. | $c\ell+a_0\ge2$ gives $x\le\frac{0.62}{1.764}$. | offs@9:40
++ $\log\left(1+\frac{0.62}{1.764}\right)=\log1.35147=0.3012$. The paper uses the round number 0.31.
+= 26p4b23y | With the law of j fixed, the second derivative of \log\mathbb Ee^{tj} 
+Two neighbouring numbers vary little | $j$ has only two neighbouring values. Its variance is at most $\frac14$, whatever the chances are. | So the logarithm of the mean bends by at most $\frac14$. | mix2@50
+= 1wcy79s1s | It follows that \log\mathbb Er^j\le c\frac z{e^z-1}+a_0z+\frac{z^2}8 \
+The logarithm is at most c | One uses $\ell=\frac1{e^z-1}$ and simple bounds. The result is $c+z\,(\ldots)$ with a negative bracket. | At $z=0.31$ the bracket is $-0.074+0.0548=-0.0192$. | offs@9:60
++ Since $z$ is positive and the bracket negative, the whole expression is below $c$.
+= 81swiv1t | Here z/(e^z-1)\le1-z/2+z^2/12 follows on multiplying by e^z-1 and comp
+A bound for a fraction | $\frac z{e^z-1}$ is at most $1-\frac z2+\frac{z^2}{12}$. | One multiplies by $e^z-1$ and compares the power series term by term. | logr@30
+> $z=0.3:\ 0.857491\le0.8575$ | a test
+= 4jtc72k | p\mathbb Er^j =p(1+x)^k(1+c-(k-a_0)x).
+The mean power as a formula | $p$ is at most $q$. The rest is a polynomial in $x$. | The three cases $k=0$, $k=1$ and $k\ge2$ are tested separately. | offs@9:16
++ The largest value of all three cases is 0.6199. The constant 0.62 leaves very little room.
+= i0x28a1f | \log\mathbb Er^j\le c\frac z{e^z-1}+a_0z+\frac{z^2}8 \le c+(a_0-c/2)z+
+The chain of estimates | First the mean and the variance, then the fraction, then the sign of the bracket. | At the end $p\,\mathbb Er^j\le q\,e^c=0.6197$. This is below 0.62. | offs@9:80
+> $0.333334\cdot e^{0.62}=0.61964$ | the last value
+= 1l7v9lwl | A.8.2. Nine further offsets.
+Nine more pairs of numbers | The numbers 0.62 and 0.236 are only one possible choice. The paper uses nine others, too. | For each situation another choice is best. | offs@0:30
+= iu56y1s | Keep the assumptions of Lemma A.8.2.
+The same pair of points | $a$ and $b$ are not comparable, and $h_a<h_b$. | All assumptions of the last lemma stay. | growth@0,0,1,1,7:2:4
++ So the wrong order, $b$ before $a$, has a chance $p$ of at most $q$.
+= 12uf2tgw | For the pair a,b , use \ell,r,p as in Lemma A.3.1.
+The same letters | $\ell,r,p$ belong to the pair $a,b$. | They are defined in Lemma A.3.1. | growth@0,0,1,1,7:2:4
++ $\ell$ is not known. That is why the bounds must hold for every $\ell\ge1$.
+= 1wo29b12e | For a row of Table A.1, choose an integer k supported on the two integ
+A random number for each row | For a row with $a_0,b_0$ take $k$ at random from two neighbouring whole numbers with the mean $a_0\ell+b_0$. | It is the same trick as before. | offs@4:30
+= ccyxzci | Then p\mathbb Er^k\le c_0 .
+The mean power stays small | $p$ times the mean of $r^k$ is at most $c_0$. | $c_0$ is in the third column. For $a_0=0.35$ it is 0.47303. | offs@4:30
++ At $\ell=3$ the mean of $k$ for this row is $0.35\cdot3+0.069=1.119$.
+= n3vzexl | To see this, put z=\log(1+1/\ell) .
+Use the logarithm of r | $z$ is $\log\left(1+\frac1\ell\right)$. | Then $r^k$ is $e^{kz}$. | offs@2:20
++ Now the mean of $e^{kz}$ can be bounded by the mean and the variance of $k$.
+= eht78x1d | If the lower integer is zero, then \mathbb Er^k=1+a_0+b_0/\ell\le e^{a
+If the lower number is 0 | Then the mean of $r^k$ is $1+a_0+\frac{b_0}\ell$. This is at most $e^{a_0}$. | $\ell$ is at least 1. The table is chosen so that $1+a_0+b_0\le e^{a_0}$. | offs@0:12
+> $1+0.15+0.011=1.161\le e^{0.15}=1.16183$ | the first row
+= 2kqrhdn | Otherwise z\le z_0:=\log(1+a_0/(1-b_0)) .
+Otherwise z is small | If the lower number is at least 1, then $a_0\ell+b_0\ge1$. So $\frac1\ell\le\frac{a_0}{1-b_0}$. | This gives the limit $z_0$. | offs@8:40
++ For the last row $z_0=\log\left(1+\frac{0.55}{0.817}\right)=0.515$.
+= r071e929 | The same two-point variance calculation as before gives \log\mathbb Er
+The same calculation | Mean times $z$, plus $\frac{z^2}8$ for the variance, plus the bound for the fraction. | The sum is at most $a_0$. | offs@8:40
++ It is the same proof as for 0.62 and 0.236, only with other letters.
+= 49d6z41d | The entries satisfy 1+a_0+b_0\le e^{a_0}\le c_0/q and b_0-a_0/2+(a_0/1
+Two tests for each row | The first one is $1+a_0+b_0\le e^{a_0}\le\frac{c_0}q$. The second one says that a bracket is negative. | I tested all nine rows. All tests are fulfilled. | offs@5:20
+= 19ij11hy | \log\mathbb Er^k\le a_0+(b_0-a_0/2)z+(a_0/12+1/8)z^2\le a_0.
+The logarithm is at most a₀ | The bracket with $z$ and $z^2$ is negative for $z\le z_0$. | So the mean of $r^k$ is at most $e^{a_0}$, and $q\,e^{a_0}\le c_0$. | offs@6:30
+= 1d4e0cl2v | Consequently, for each of the nine choices of a_0,b_0,c_0 we have (A.8
+(A.8.2): nine new bounds | Each row gives a line in $\lambda_a$: a constant $c_0$, and a slope with the gap and with $\ell$. | $c_0$ is smaller than 0.62. So for small $\lambda_a$ these bounds are better. | offs@0:30
+= 1lux99v2p | Indeed, average the inequality for \Gamma_a in the preceding proof wit
+How they arise | Put $j=k$ into the bound with $j$ and take the mean. | $c_0$ bounds the first term. In the second one $c_0\ell-a_0\ell$ remains. | offs@3:30
++ $p\,\ell\,\mathbb Er^k$ is at most $c_0\ell$, and the mean of $k$ takes away $a_0\ell$.
+= za29ba24 | These estimates allow a smaller constant term at the cost of a positiv
+A price for the smaller constant | Now the slope contains $\ell$ with the positive factor $c_0-a_0$. | For the row $a_0=0.15$ this factor is 0.23728. | offs@0:50
++ If $\ell$ is large, this price is high. So the best row depends on $\ell$.
+= 54qb021n | The linear bound in (A.6.1) will let us eliminate this remaining param
+Remove ℓ | From $G\ge0.49+0.0986\ell$ one gets an upper bound for $\ell$ by the gap. | Then only the gap and the waiting time are left. | fan@30
++ For a gap of 1 one gets $\ell\le\frac{0.51}{0.0986}=5.17$.
+= 1bu0nwb1f | \label{rank:eq:nine} \Gamma_a\le c_0+\lambda_a\big(h_b-h_a-b_0+(c_0-a_
+(A.8.2) as a formula | For each of the nine rows one puts in $a_0,b_0,c_0$. | For $c_0=a_0=0.62$ the term with $\ell$ would vanish. This is Lemma A.8.2. | offs@8:30
++ $h_b-h_a$ is the gap. $b_0$ is a small discount.
+= 6bejv11 | A.8.3. Using a label with largest displacement.
+Go to the label with the largest displacement | One looks at the label whose mean place is farthest away from it. | If this one is at most 1.79301 away, all are. | worst@0
+= uxcjjak | We now prove Theorem A.5.1.
+Now the main proof | Here the proof of Theorem A.5.1 begins. | All tools are ready: the gap rule and the weighted count. | recfilm
++ It ends with the table of the three runs in Section A.9.
+= 1apnydkn | Set D_* = \max_i ¦i-h_i¦,\qquad W_* = \max_i w_i.
+Two largest values | $D_*$ is the largest displacement. $W_*$ is the longest mean waiting time. | At the start one knows a bound for neither of them. | boot@60
+= 761ynz1z | Reversing the partial order sends label i to label n+1-i and changes i
+Turn the order upside down | If one reverses the order, the label $i$ becomes $n+1-i$, and $i-h_i$ changes its sign. | So a displacement to the left becomes one to the right. | flip@0,0,1,1:1
+= 119ezow15 | It preserves w_i at the corresponding point by (A.2.2).
+The waits stay | The wait $w_i$ is the same from both sides. | By (A.2.2) the distance to the last predecessor and to the first successor have the same mean. | flip@0,0,1,1:1
+= 1ywcf9o1f | Thus we may pass to the dual if necessary and choose m with m-h_m=D_* 
+Choose m | One may assume that the largest displacement is $m-h_m$. So the mean place is smaller than the label. | If it is the other way round, turn the order over. | flip@0,0,1,1:0
+= les5wi1b | Put I=[m] , an ideal since mean rank increases along the order.
+The first m labels | $I$ contains the labels $1,\ldots,m$. | It is a closed set, because a predecessor always has a smaller mean place. | lastp@0,0,1,1:7:0
++ If $j\prec i$ and $i\le m$, then $h_j<h_i$. So $j<i\le m$, and $j$ belongs to $I$.
+= 1sb814ak | D_* = \max_i ¦i-h_i¦,\qquad W_* = \max_i w_i.
+D and W as formulas | "max" is taken over all labels. | In the order 0,0,1,1: $D_*=0.875$ and $W_*=2.5$. | flip@0,0,1,1:0
++ The point 2 waits longest there: it has no predecessor, and its mean place is 2.5.
+= uzxmub1b | The choice of m gives an upper bound on every partial span.
+A limit for each span | A span is the distance between two mean places. Because of the choice of $m$ no span that ends at $m$ can be too long. | Otherwise an earlier label would have a larger displacement. | worst@4
+= 1b7a99w13 | For 0\le j\le m , (A.8.3) \label{rank:rank:max} t_j:=h_m-h_{m-j}\le j 
+(A.8.3): the span is at most j | $t_j$ is the distance from the mean place of $m-j$ to that of $m$. It is at most $j$. | $(m-j)-h_{m-j}$ is at most $m-h_m$. Sort the terms. | worst@4
+= up3ut7g | The case j=m uses h_0=0 .
+At the floor | For $j=m$ one takes the floor with the mean place 0. | Then $t_m=h_m\le m$. This is also true, since $m-h_m=D_*\ge0$. | worst@23
++ So the rule holds for all $j$ from 0 to $m$.
+= 1m63y8i | For 0\le j<m write u_j=w_{m-j} .
+A name for the waits | $u_j$ is the wait of the label $m-j$. | So one counts backwards from $m$. | worst@1
++ $u_0$ is the wait of $m$, $u_1$ the wait of $m-1$, and so on.
+= 1p1iiwd26 | Reindex the weights in Lemma A.8.1 by distance from m , so that \lambd
+Count the weights backwards, too | $\lambda_j$ and $\Gamma_j$ now belong to the label $m-j$. | $j=0$ is the label $m$ itself. | worst@0
++ The new names fit to the spans $t_j$, which are also counted from $m$.
+= 1gyippj19 | Set both to zero for labels outside \mathop{\mathrm{Max}}I .
+Labels that cannot be last | If a label has a successor inside $I$, both numbers are 0. | It never stands at the end of a list of $I$. | lastp@0,0,1,1,7:23:0
+= m1f5fm1o | Since \sum_j\lambda_j=1 , we have m+1-\sum_{j=0}^{m-1}\lambda_j h_{m-j
+The displacement appears | The left side of Lemma A.8.1 becomes $D_*+1$ plus a weighted sum of the spans. | $h_{m-j}=h_m-t_j$ and $m-h_m=D_*$. | worst@0
+> $m+1-\sum\lambda_j(h_m-t_j)=m-h_m+1+\sum\lambda_jt_j$ | because the weights add up to 1
+= 12rlm3e32 | For any \tau\ge0 , that lemma gives (A.8.4) \label{rank:rank:main} D_*
+(A.8.4): add up the labels | $D_*+1$ is at most $\tau$ plus the sum of all $F_j$. Each label adds at most $1-\frac{t_j+\tau}{u_j}$, or 0. | $\tau$ is a free number. It is added and taken away again. | tent@50:20
++ So only labels with a wait longer than $t_j+\tau$ can add something.
+= yuuri91p | The last inequality follows by maximizing \min(1,\lambda_j u_j)-\lambd
+The best λ | The function first rises and then falls. It is largest at $\lambda_j=\frac1{u_j}$. | There $\min(1,\lambda u)$ is just 1. | tent@60:25
++ Behind this place $\min(1,\lambda u)$ stays 1, but $\lambda(t+\tau)$ still grows. So the value falls.
+= ecac3mq | \label{rank:rank:max} t_j:=h_m-h_{m-j}\le j .
+(A.8.3) as a formula | $t_j$ is defined by the mean places. The bound $j$ comes from the choice of $m$. | It will later throw out many states of the calculation. | worst@5
+= q7hjkb11 | m+1-\sum_{j=0}^{m-1}\lambda_j h_{m-j} =D_*+1+\sum_{j=0}^{m-1}\lambda_j
+The left side rewritten | On the left is Lemma A.8.1. On the right stands the displacement $D_*$. | So a bound for the right side is a bound for the displacement. | worst@0
+= 6v1o9329 | \label{rank:rank:main} D_*+1\le\tau+\sum_{j=0}^{m-1}F_j,\qquad F_j:=\G
+(A.8.4) as a formula | The sign $:=$ defines $F_j$. The bracket with $+$ is 0 if it would be negative. | For $u_j=5$ and $t_j+\tau=2$ the label adds at most 0.6. | tent@50:20
+= 1i1d0i6y | A.8.4. An initial bound on all waiting times.
+A first, rough limit | Before the computer can start, the waits must be bounded at all. | One shows that no wait is longer than 200. | boot@120
++ 200 is a very generous limit. The final result is that no wait is longer than about 25.
+= p2eg8sd | First take \tau=0 .
+Start with τ = 0 | Here the simplest choice is enough. | Later $\tau=0.7$ will be better. | tent@50:10
++ With $\tau=0$ the first label adds at most 1, and the formulas are shorter.
+= 17ge12cg | If m\le2 we have D_*\le1 .
+Very small m | If $m$ is 1 or 2, then $D_*\le1$. | $h_m$ is at least 1. So $m-h_m\le1$. | boot@10
++ So in this case there is nothing to prove.
+= 4zzeg42p | For m\ge3 and j\ge2 , the bound t_j-t_{j-1}\ge0.0938 u_j gives F_j\le\
+Compare with an area | Each term is replaced by a strip under the curve $\frac1v$. | The gap $t_j-t_{j-1}$ is at least $0.0938u_j$. So $\frac1{u_j}$ can be traded for a width. | strips@6
+> $4\cdot0.0938=0.3752$ | the number in the denominator
+= 1nw5ijz12 | Here (1-t_j/u_j)_+/u_j\le1/(4t_j) by completing the square.
+Complete the square | $\frac1u\left(1-\frac tu\right)$ is at most $\frac1{4t}$. | With $v=\frac tu$ it is $\frac{v(1-v)}t$, and $v(1-v)$ is at most $\frac14$. | tent@40:20
++ For $u=4$ and $t=2$ both sides are $\frac18$. This is the best case for the label.
+= 1ae895fu | Only t_j<W_* can contribute positively.
+Where the sum ends | If $t_j$ is larger than $W_*$, the label adds nothing. | $u_j$ is at most $W_*$. So the bracket is negative. | strips@10
++ So the strips end before $W_*$, and the area is at most the logarithm.
+= gp6v6x1b | Since t_1>0.66 , using F_0,F_1\le1 gives D_*\le 1+\frac{\log(W_*/0.66)
+The rough bound for D | The strips from 0.66 to $W_*$ give a logarithm. The labels $m$ and $m-1$ add at most 1 each. | So $D_*+1$ is at most 2 plus the logarithm, divided by 0.3752. | strips@8
+= a8u9x4u | This also holds when m\le2 , since W_*\ge1 .
+Also for small m | For $m\le2$ the bound is true as well. | $W_*$ is at least 1. So the logarithm is positive, and the right side is at least 1. | boot@10
+= 1luq6c51k | F_j\le\frac{t_j-t_{j-1}}{0.0938}\, \frac{(1-t_j/u_j)_+}{u_j} \le\frac{
+One strip | The first step uses the gap rule, the second one the square, the third one the area. | $\frac1{t_j}$ is the smallest value of $\frac1v$ on the strip. | strips@5
+= 16j984lk | D_*\le 1+\frac{\log(W_*/0.66)}{0.3752}.
+The rough bound as a formula | A logarithm grows very slowly. | For $W_*=200$ the right side is 16.23. | boot@200
++ From $W_*=20$ to $W_*=200$ the right side grows only by $\frac{\log10}{0.3752}=6.1$.
+= 1k8pbjk | Choose a label i with w_i=W_* .
+Take the longest wait | $i$ is the label with $w_i=W_*$. | A long wait makes both gaps beside it wide. | heat@10:1
++ For a wait of 10 each of the two gaps is at least 1.378.
+= yq0u542k | Add the two gap estimates on either side of this point from Propositio
+Add two gaps | The gap to the left and the gap to the right are both at least $0.44+0.0938W_*$. | If $i$ is the first or the last label, the floor or the ceiling is the neighbour. | neigh@28:28
+= 1dtfhotv | We obtain 2(0.44+0.0938W_*)\le h_{i+1}-h_{i-1}\le2+2D_*.
+But the two gaps are limited | $h_{i+1}-h_{i-1}$ is at most $2+2D_*$. | Each of the two mean places is at most $D_*$ away from its label. | neigh@20:36
++ $i+1$ and $i-1$ differ by 2. Each displacement adds at most $D_*$.
+= luez61m | Thus (A.8.5) \label{rank:eq:bootstrap} 0.0938W_*-0.56\le D_*\le1+\frac
+(A.8.5): W from two sides | On the left $D_*$ is at least a line in $W_*$. On the right it is at most a logarithm. | For large $W_*$ a line is larger than a logarithm. So $W_*$ cannot be large. | boot@120
+= 1telsau1p | At W_*=200 the left side is 18.20 , whereas the right side is less tha
+Test the value 200 | At 200 the line is at 18.20. The logarithm side is below 17. | $\log\frac{200}{0.66}=5.714$. The paper uses 6. | boot@200
+> $1+\frac6{0.3752}=16.99,\quad0.0938\cdot200-0.56=18.20$ | the two sides
+= 3eumf814 | The left side has larger derivative thereafter.
+And beyond 200 | The line rises faster than the logarithm. So the distance only grows. | At $W=200$ the logarithm side has the slope $\frac1{0.3752\cdot200}=0.0133$. The line has 0.0938. | boot@220
++ So $W_*<200$.
+= z09626n | 2(0.44+0.0938W_*)\le h_{i+1}-h_{i-1}\le2+2D_*.
+The two gaps in one line | On the left twice the lower bound, on the right the upper bound. | Solve for $D_*$: $0.0938W_*-0.56\le D_*$. | neigh@28:28
+> $0.44-1=-0.56$ | the constant
+= 1qmavrg1f | \label{rank:eq:bootstrap} 0.0938W_*-0.56\le D_*\le1+\frac{\log(W_*/0.6
+(A.8.5) as a formula | $D_*$ stands in the middle. | The same left half is used again after each run of the computer. | boot@170
++ The two curves cross near $W_*=175$. The paper needs only the round number 200.
+= 1azozzis | A.8.5. A bound for a positive summand.
+A better bound for one label | The simple bound $1-\frac{t+\tau}u$ is too weak for the final result. | Now the lemmas with the incomparable point are used. | lines9@183:300:600:0
++ With it alone the first label after $m$ could add up to 0.497 in the worst case. The better bound gives 0.387.
+= fbkw2vj | Take \tau=0.7 henceforth.
+Now τ = 0.7 | From here to the end $\tau$ is 0.7. | It was chosen because it gives a good final number. | tent@50:27
++ A larger $\tau$ makes each label add less, but $\tau$ itself is added once at the front.
+= 1prfozr1o | For j>0 with F_j>0 , let x=t_j,\quad y=t_{j-1},\quad v=u_j,\quad R=y+\
+Six short names | $x$ and $y$ are two neighbouring spans, $v$ is the wait. $R$, $G$ and $A$ are made from them. | If $F_j$ is positive, then $A$ is positive, too. | lines9@183:300:600:0
++ $G=x-y$ is the gap between the labels $m-j$ and $m-j+1$.
+= 1nc5ey61g | The point a=m-j is maximal in I , and therefore incomparable to b=a+1 
+The next label is not comparable | $a=m-j$ is a last point of $I$. The next label $b=a+1$ also lies in $I$. So $a\prec b$ is impossible. | And $b\prec a$ is impossible, because $b$ has the larger mean place. | lastp@0,0,1,1:7:0
+= z3g1b51x | Writing \lambda=\lambda_j , apply Lemma A.8.2 to obtain F_j\le\min\{\l
+Two lines in λ | The first line rises with $\lambda$, the second one falls. $F_j$ is below both. | The first one comes from $\Gamma\le\lambda v$, the second one from Lemma A.8.2. | lines9@88:183:462:0
+> $0.62+\lambda(G-0.236)-\lambda(G+R)=0.62-\lambda(R+0.236)$ | since x + τ = G + R
+= 1iov0z82i | Eliminating \lambda and using (A.8.4) gives (A.8.6) \label{rank:rank:u
+(A.8.6): where the lines cross | The highest possible value is at the crossing point: $\frac{0.62A}{A+R+0.236}$. | $\lambda$ is not known. So one takes the worst case. | lines9@183:300:600:0
++ At the crossing point $\lambda=\frac{0.62}{A+R+0.236}$. Put this into $\lambda A$.
+= 11uqo2x19 | x=t_j,\quad y=t_{j-1},\quad v=u_j,\quad R=y+\tau,\quad G=x-y,\quad A=v
+R, G and A as formulas | All of them can be computed from two spans and one wait. | Example: $y=0$, $x=0.878$, $v=3.136$ give $R=0.7$, $G=0.878$ and $A=1.558$. | lines9@0:88:314:0
++ $\tau=0.7$ is contained in $R$ and in $A$.
+= 1lbyhugs | F_j\le\min\{\lambda A,\ 0.62-\lambda(R+0.236)\}.
+The two lines | $F_j$ is at most the smaller one of the two. | At $\lambda=0$ the first line is 0. At large $\lambda$ the second one is negative. | lines9@183:300:900:0
+= otuck51i | \label{rank:rank:upper} F_j\le\min\left\{\frac A v,\frac{0.62 A}{A+R+0
+(A.8.6) as a formula | $\frac Av$ is the simple bound from before. The second number is new. | In the example: $\frac Av=0.497$, but $\frac{0.62\cdot1.558}{2.494}=0.3873$. | lines9@0:88:314:0
++ So the second number is better here. For very short waits the first one can be better.
+= 4dcqvl23 | We can improve this estimate by applying the nine offsets from Section
+Use also the nine rows | Each row of the table gives one more bound for the same label. | The smallest one of all bounds is used. | lines9@183:300:600:5
++ In the picture row 5 gives 0.2736. The two lines alone give 0.2815.
+= 1a67pqo1u | The following table also records the rounded constants used in the rec
+The table with the constants | The first three columns define a row. The last three are rounded numbers for the computer. | They are rounded so that the bound stays true. | round@5
+= 7e0y4032 | Inequality (A.8.2) and G\ge0.49+0.0986\ell from (A.6.1) now give \Gamm
+Replace ℓ by the gap | From (A.6.1): $\ell\le\frac{G-0.49}{0.0986}$. One puts this into (A.8.2). | $z_1$ is the factor that appears. In the first row it is 2.406. | fan@30
+> $z_1=\frac{0.38728-0.15}{0.0986}=2.40649$ | the first row
+= hnznnc1r | Add z_1 times the bound \Gamma_j\le\lambda v , divide by 1+z_1 and sub
+Mix with the simple bound | One adds $z_1$ times $\Gamma_j\le\lambda v$. Then the gap $G$ gets the same factor as $\Gamma_j$. | After dividing, $G$ cancels against the term $-\lambda(G+R)$. | lines9@88:183:462:3
+= 26ho7127 | This yields F_j\le C_0+\lambda(C_1v-C_2-R), where C_0,C_1 round c_0/(1
+A line without the gap | What is left is $C_0+\lambda(C_1v-C_2-R)$. | $C_0$ and $C_1$ are rounded up, $C_2$ is rounded down. So the bound can only become larger. | round@5
+> $\frac{0.38728}{3.40649}=0.113689,\quad\frac{2.40649}{3.40649}=0.70644$ | the first row, rounded up to 0.11369 and 0.707
+= 1r0ri0o1h | If the new line is increasing, intersect it with 0.62-\lambda(R+0.236)
+If the new line rises | Then it crosses the falling line $0.62-\lambda(R+0.236)$. The crossing point gives the bound. | Below the crossing the new line is smaller, above it the falling line. | lines9@183:300:600:7
+= lswtg4o | Otherwise use its intercept.
+If it does not rise | Then the largest value is at $\lambda=0$. It is $C_0$. | A falling line is highest at its start. | lines9@183:300:420:9
++ In the picture this value is 0.45084, larger than the bound from the two lines. So this row does not help here.
+= adopyy1v | Thus (A.8.7) \label{rank:rank:cut} F_j\le\max\left\{C_0,\ 0.62-\frac{(
+(A.8.7): one bound for each row | Both cases are written in one formula with "max". | The crossing point is written as 0.62 minus a fraction. | lines9@183:300:600:8
++ In the picture the line of row 8 falls. So "max" picks its height 0.3657.
+= 25m7lcx | All denominators are positive for v\ge1 .
+No division by 0 | $C_1v-C_2+0.236$ is positive for every $v\ge1$. | It grows with $v$. In the last row at $v=1$ it is $0.22-0.25+0.236=0.206$. | lines9@0:67:150:9
++ A denominator of 0 would make the formula useless. So this must be checked.
+= 1l0mpa81n | The bounds in (A.8.6) and (A.8.7) are nondecreasing in v and nonincrea
+Which way do the bounds move? | A longer wait $v$ makes the bounds larger. Longer spans $x,y$ make them smaller. | A label that is far away and waits only a short time adds little. | tent@80:30
+= 471jgwr | For A\le0 use the upper bound zero.
+Nothing to add | If $A\le0$, the label adds nothing. | Then the wait is shorter than the span plus $\tau$. | tent@20:27
++ For example a wait of 2 and a span of 2: then $A=2-2-0.7=-0.7$.
+= kqlzoz2t | This monotonicity lets us substitute lower bounds for spans and upper 
+Why this is useful | One may put in a lower bound for the spans and an upper bound for the wait. The result is still an upper bound for $F_j$. | So one need not know the exact values. An interval is enough. | cover@40
+= 5cpttq1u | \Gamma_j\le c_0+\lambda(G-b_0+(c_0-a_0)\ell) \le c_0+\lambda((1+z_1)G-
+The bound with the gap | The first line is (A.8.2), the second one has no $\ell$ any more. | $c_0-a_0$ is positive. So a larger $\ell$ makes the bound larger. | fan@30
+= ookcnli | F_j\le C_0+\lambda(C_1v-C_2-R),
+The line of one row | $C_0$ is the height at $\lambda=0$. The bracket is the slope. | For the first row, $v=3.136$ and $R=0.7$ the slope is $2.217-0.349-0.7=1.168$. | lines9@0:88:314:1
++ The number $C_0=0.11369$ is small. So for small $\lambda$ this line is a very good bound.
+= ru57dq1o | \label{rank:rank:cut} F_j\le\max\left\{C_0,\ 0.62-\frac{(0.62-C_0)(R+0
+(A.8.7) as a formula | If the slope is negative, the second number is smaller than $C_0$. So "max" picks the right case. | At slope 0 both numbers are equal. | lines9@300:400:1485:8
+= rj4tg016 | block A.9. A finite calculation of the displacement
+A calculation that ends | Now the bound for the sum of all $F_j$ is computed. | It works for all orders at once, although there are infinitely many. | recfilm
+= 1u11c8418 | The only quantity still to be bounded is the sum in (A.8.4).
+Only one sum is left | In (A.8.4) the sum of the $F_j$ must be bounded. | Each $F_j$ depends on one wait and two spans. | worst@3
++ $\tau=0.7$ and the 1 on the left side are fixed. So a bound for the sum gives a bound for $D_*$.
+= 21eqt62t | We maximize an upper bound over all sequences of waiting times and par
+Look for the worst case | One looks at all sequences of waits and spans that obey the rules. The largest sum is the bound. | Not every such sequence belongs to a real order. But every real order gives such a sequence. | worst@10
+= sx7rca1l | Keeping rounded states makes the calculation finite, uniformly in m .
+Rounded states | One does not store exact numbers but intervals and rounded heights. | Then there are only finitely many states, however large $m$ is. | states@1
++ The number of steps is limited as well, because long spans end the calculation.
+= 65ucilv | All three implementations use \tau=0.7 .
+Three programs | The authors wrote three programs. All use $\tau=0.7$. | Different programs make an error in one of them easier to find. My own fourth one agrees with them. | runsab@0
+= y2qm2j1i | In a run with W_*\le W , cover [1,W] by consecutive intervals starting
+Cover all waits | All waits lie between 1 and $W$. This range is cut into neighbouring intervals. | Each real wait then lies in one of them. | cover@3
+= 7kazj32b | If u is one endpoint, the next is \min\left\{W,\ u+b+ \left\lfloor\fra
+How long is the next interval? | Up to 5 each interval has the length $b$. After that the length grows slowly. | For long waits a small error matters less. | nextint@0:80
+> $b=0.1,\ u=8:\quad8+0.1+\frac3{100}=8.13$ | one step in the first run
+= r1gj8y1b | Here \lfloor\cdot\rfloor_6 rounds down to a multiple of 10^{-6} .
+Round to six decimals | $\lfloor\cdot\rfloor_6$ cuts a number after six decimals. | So all numbers are multiples of one millionth and can be stored as whole numbers. | round@6
++ For example $0.387+0.0735\cdot3.1111=0.61566\ldots$ is cut after six digits.
+= 2w7a672r | A state stores a lower endpoint bounding u_j from below, a lower bound
+What a state remembers | Three numbers: a lower bound for the last wait, a lower bound for the span, and an upper bound for the sum so far. | This is all one needs for the next step. | states@2
+= 1i7t9wr1x | Round each height down to the mesh e and each new contribution up to a
+Always round to the safe side | Spans are rounded down to a multiple of $e$. New terms are rounded up to a multiple of 0.00001. | So the final number can only become too large, never too small. | round@5
+= qngy4m1m | \min\left\{W,\ u+b+ \left\lfloor\frac{(u-5)_+}{\lfloor 10/b\rfloor}\ri
+The rule for the next end point | The minimum with $W$ stops at the end of the range. | With $b=0.012$ the number in the denominator is 833. | nextint@2:120
++ At $u=12$ the length is $0.012+\frac7{833}=0.020403$.
+= 16ij8kc29 | For j=0 start with each interval, height zero and contribution 1-\tau/
+The start | For $j=0$ the span is 0. Each interval up to $v$ gives a state with the value $1-\frac{0.7}v$. | This is the bound in (A.8.4) with $t_0=0$. | worst@0
+> $1-\frac{0.7}{3.568}=0.80381\ldots\to0.80382$ | the start of the worst case, rounded up
+= 1ilsp141q | At step j\ge1 take an old state with lower endpoint u and lower height
+One step | Take an old state with the wait $u$ and the span $y$. | Then try each interval for the next wait. | worst@1
++ In the worst case the first step goes from the wait 3.556 to the wait 3.124.
+= 5s9w0r42 | For each new interval [w,v] let \begin{aligned} g(u,w)&=\max\{0.6666,\
+The new span | $g(u,w)$ is the gap rule with rounded numbers. The new span $x$ is at least $y+g$, and at least $0.6666j$. | Both are lower bounds for the true span $t_j$. | heat@4:3
+> $0.387+0.0735(3.556+3.124)=0.87798$ | the first step of the worst case
+= jx6vzjy | Reject a transition if x>j or x+g(w,1)>j+1 , by (A.8.3).
+Throw out impossible steps | If $x$ is larger than $j$, the state contradicts (A.8.3). The same holds if even the shortest next gap is too much. | The next span would be larger than $j+1$. | worst@2
+= 3frb041y | The second test is valid even for the last label, since the gap to the
+Also at the last label | After the last label comes the floor. The gap to the floor is at least $w$. | $w$ is at least $g(w,1)$. So the test does not throw out a real case. | unitflow@0,0,1,1
+= 1x58tgw25 | Take the minimum of the two bounds in (A.8.6) and all nine bounds in (
+The new term | Compute the eleven bounds: two from (A.8.6) and nine from (A.8.7). Take the smallest. | If the wait is too short, the term is 0. | lines9@0:88:314:0
+= xbj04315 | Round this contribution up and add it to the total.
+Add it up | The new term is rounded up and added. | So the stored sum stays an upper bound. | worst@2
++ In the worst case the sums are 0.80382, then 1.19114, then 1.51069.
+= 1tn9cgg16 | Store w and round x down to the mesh for the next step.
+What is stored after a step | Store the lower end $w$ of the interval, the rounded span and the new sum. | Then the same step is done with $j+1$. | states@3
+= 5lo8bb2p | \begin{aligned} g(u,w)&=\max\{0.6666,\ \lfloor0.387+0.0735(u+w)\rfloor
+The gap rule and the new span | $g$ is the largest of three lower bounds. $x$ is the larger one of two. | For $j=1$ the span is at least 0.6666. | heat@2:2
+= 1wxc91ck | A.9.2. Why pruning is valid.
+Why states can be thrown away | Without this there would be far too many states. | One keeps only states that can still lead to the largest sum. | states@4
++ In each step a state could go to 1277 intervals. After a few steps there would be more states than any computer can store.
+= 13y6x7u1c | Both gap constraints are monotone in the lower endpoints.
+Smaller waits allow more | If a wait or a span is smaller, the next gap can be smaller. | So a state with small numbers has all the possibilities of the other one, and more. | heat@3:3
+= saqfoi1d | The upper bound on the contribution is nonincreasing in x,y .
+Smaller spans give larger terms | The bound for the next term falls when the spans grow. | So small spans are also better for the sum. | tent@50:15
++ The span grows by at least 0.6666 per step. So the later labels add less and less.
+= 1lfoq0x3d | Thus a state with weakly smaller interval index and height and a weakl
+One state beats another one | If a state has a smaller or equal wait, a smaller or equal span, and a larger or equal sum, the other state is not needed. | Whatever the other state can reach, this one reaches at least the same. | states@1
+= 26dec21s | In particular, the replacement need only retain a lower bound on the l
+The bounds stay true | The state that is kept has a wait that is not larger. So it is still a lower bound for the real wait. | Nothing false is said about the real order. | states@5
+= 12zqlf61k | In the next step choose an interval containing the next actual wait.
+Follow a real order | In each step the next real wait lies in one of the intervals. Choose this one. | So the calculation always contains a path for the real order. | cover@25
+= 20x0n522 | Inductively the stored height remains a lower bound and the total rema
+By induction | In each step the stored span stays below the real one, and the stored sum above the real one. | So at the end the largest stored sum is a bound for every real order. | worst@23
+= xuxfr43r | The C++ implementation scans intervals in increasing order, retaining 
+How the program does it | It goes through the intervals from small to large. It keeps a state only if its sum is larger than all sums at smaller or equal spans. | So one needs only one list of the best sums so far. | states@6
++ In my own program 559,343 states are kept in the last run.
+= 1nnx79p15 | Two optional shortcuts are used in Width32Gap.cs.
+Two shortcuts | The second program saves some work. | One must show that the shortcuts do not make the result too small. | runsab@1
++ A shortcut in a proof needs its own proof. The next lines give it.
+= jeh2zq2t | First, stop checking offsets when C_0 reaches the current bound, since
+Stop early in the table | The constants $C_0$ grow from row to row. If $C_0$ is as large as the best bound so far, later rows cannot help. | (A.8.7) is at least $C_0$. | offs@8:30
+= 16s9yfa16 | Second, if v\le x+\tau , the contribution is at most zero.
+If the wait is too short | If $v\le x+\tau$, the term is 0 or negative. | Then no table is needed. | tent@15:20
++ For $x=0.8$ and $\tau=0.7$ only waits above 1.5 can add something.
+= czqdwl2r | Using the first interval instead cannot increase the lower wait or hei
+Use the first interval instead | In this case the program takes the interval that begins at 1. | A smaller wait keeps more possibilities open. So the bound can only become larger. | nextint@1:10
+= 1qaerfh2a | The other programs keep these zero contributions and check all nine of
+The other programs | They do not use these shortcuts and compute all nine rows. | The results are the same. So the shortcuts did no harm. | runsab@2
++ My own program computes all nine rows, too.
+= 1dj234q1t | If x\ge W-\tau , no positive contribution remains since the actual spa
+When can one stop? | If the span $x$ is at least $W-\tau$, no later label can add anything. | A wait is at most $W$. It would have to be larger than the span plus $\tau$. | worst@23
+= 171ttiv2d | Take the best total over all stopping points, including j=0 , to cover
+Take the best over all steps | The order may end at any label. So one compares the sums at all steps, also at $j=0$. | In this way every length $m$ is covered. | worst@15
+= mual4y15 | The process ends by the first j with 0.6666j\ge W-\tau .
+It ends after a few steps | The span is at least $0.6666j$. So after a known number of steps it is at least $W-\tau$. | For the three runs these are at most 299, 47 and 38 steps. | runsab@0
+> $\frac{25.3}{0.6666}=37.95$ | W = 26: at most 38 steps
+= 1jeiv0p4x | After adding \tau-1 to the maximum, the three runs give \begin{array}{
+The three results | The bound for $D_*$ is the largest sum plus $\tau-1=-0.3$. | $2.48267-0.3=2.18267$, $2.12604-0.3=1.82604$, $2.09301-0.3=1.79301$. | runsab@2
++ My own program, written only from the text of the paper, gives exactly these numbers.
+= 4f6ts41o | The inequality 0.0938W_*\le D_*+0.56 then gives W_*<32 , and, after th
+Each run helps the next one | A better bound for $D_*$ gives a better bound for $W_*$. Then the next run can start with a smaller range. | $\frac{2.18267+0.56}{0.0938}=29.24$ and $\frac{1.82604+0.56}{0.0938}=25.44$. | runsab@0
+= 5qr3peq | The last row proves Theorem A.5.1.
+The last row is the theorem | With $W=26$ the result is 1.79301. | This finishes the proof of Theorem A.5.1. The width theorem follows from it. | runsab@2
++ $1.79301$ is $2.09301-0.3$, the sum of the last run minus 0.3.
+= h4lavn37 | \begin{array}{rrrr} \toprule W&b&e&\text{upper bound on }D_*\\ \midrul
+The table of the runs | $W$ is the limit for the waits, $b$ the length of the first intervals, $e$ the step for the spans. | Finer steps give a better bound but need more work. | nextint@1:60
++ With $W=26$ but the coarse steps 0.1 and 0.01, I get only 1.84290.
+= flp568y | block Reproducing the numerical checks
+Repeat the calculation yourself | The last part explains how the programs are used. | A computer proof should be repeatable by others. | recfilm
++ It names the folder, the programs and the numbers that should come out.
+= 5gwhvp1p | In the working directory obtained from the GitHub repository, go to ra
+Where the programs are | They are in the folder ranks of the authors' files. | I did not run them. I wrote my own program for the main calculation. | fileline@0
+= g50r802j | Use Python 3.10 or later with assertions enabled and a C++17 compiler 
+What is needed | Python for the constants and a C++ compiler for the long calculation. | The compiler setting reports if a whole number becomes too large. | bits@0
+= o77wt71u | This checks the constants and runs the integer recurrence in displacem
+What the first command does | It tests all constants and then runs the calculation with whole numbers. | So all numbers of this appendix are covered by one command. | runsab@2
+= 1u08p7u1h | The two C# versions below provide alternative implementations.
+Two more versions | The same calculation also exists twice in the language C#. | Three versions that agree are stronger evidence than one. | runsab@1
++ Whoever has only one of the two languages can still repeat the calculation.
+= ssh39pp | All checks are deterministic.
+No random numbers | Each run gives exactly the same result. | "Deterministic" means: nothing is left to chance. | round@6
++ So one can compare the output number by number.
+= cfhcy8s | Rounding in the C++ implementation.
+How the C++ program rounds | This paragraph lists the units of the stored numbers. | One must know them to compare the results. | round@6
++ It is written for readers who want to look into the program.
+= 8s15vm27 | The program uses millionths for waiting times and heights, and hundred
+Two units | Waits and spans are counted in millionths. Sums are counted in hundred-thousandths. | So 1.79301 is stored as 179301. | round@5
++ With whole numbers the computer adds and compares without any rounding error.
+= 1ctw4ycz | For a row of Table A.1 put d=R+0.236 and B=(C_1v-C_2-R)_+ .
+d and B in the program | $d$ is $R+0.236$. $B$ is the slope of the line of one row, or 0 if it is negative. | They make the formula shorter. | lines9@88:183:462:6
+= 1udlodm1f | The implementation rounds (C_0d+0.62B)/(d+B) upwards in score units.
+The crossing point, written differently | $\frac{C_0d+0.62B}{d+B}$ is a mean of $C_0$ and 0.62 with the weights $d$ and $B$. | It is rounded up. So the bound stays true. | lines9@183:300:600:7
+= 1cfijrq1p | This gives exactly the bound in (A.8.7) before rounding, including the
+It is the same bound | Multiply it out: this is exactly (A.8.7). For $B=0$ it gives $C_0$. | $B=C_1v-C_2-R$ and $d+B=C_1v-C_2+0.236$. | lines9@916:1099:1485:4
++ So the program may use the simple mean and still prove the same bound.
+> $\frac{C_0d+0.62B}{d+B}=0.62-\frac{(0.62-C_0)\,d}{d+B}$ | the two forms agree
+= buld9e3z | The script check_constants.py verifies the cutoff arithmetic, the endp
+The program for the constants | It tests the numbers of A.5, A.6 and A.7, the nine rows, and the first bound for $W_*$. | These are the steps where single numbers decide. | ten@4:0
+= b2tmm73d | It uses fractions, bounding exponentials by a Taylor sum with a geomet
+Safe exponentials and logarithms | $e^x$ and $\log x$ are not fractions. One adds some terms of a series and bounds the rest. | So one gets a lower and an upper fraction, and the true value lies between them. | round@6
+= sua3o0p | Displacement recurrence in C#.
+The version in C# | It repeats the calculation in another language. | It uses the two shortcuts from above. | runsab@1
++ It also tests the constants, so it covers the whole numerical part by itself.
+= gwmjan1c | From the same directory, run the following in PowerShell 7.
+How it is started | The authors give the command for one kind of command window. | The command itself is in the paper. | fileline@1
++ One starts it in the same folder as the first program.
+= fww0hz26 | Alternatively, compile Width32Gap.cs as a C# console program with chec
+Another way to start it | One can also compile the file as a program. | "Checked" means: the program stops if a number becomes too large. | bits@1
++ This setting is important: a number that is too large would otherwise give a wrong result without a warning.
+= oyj7zb17 | The code uses the standard System.Numerics library.
+One library is needed | The library works with whole numbers of any size. | It belongs to the language. So nothing else must be installed. | bits@2
++ With whole numbers of any size a fraction can always be stored exactly.
+= c5tt5g1k | It scales heights and waiting times by 10^6 and contributions by 10^5 
+The scale | Spans and waits are multiplied by $10^6$, the sums by $10^5$. | Then all numbers are whole numbers. | round@5
++ A span of 0.877 is stored as 877000.
+= 7p73hq1y | The three expected scaled values for the displacement are 218267 , 182
+The expected numbers | The program should print 218267, 182604 and 179301. | Divide by $10^5$ and compare with the table. | runsab@0
++ $218267$ becomes $2.18267$, the bound of the first run.
+= 1uxo20s24 | The code separately checks the logarithm and the strict inequalities o
+More tests | The program also checks the logarithm and the strict inequalities of the proof. | For example $2.802>2.8$. | twoway@32:13
++ This number is from the proof for width 32. The reserve is only about 0.002.
+= 15dg5tsz | Its final line is Numerical checks passed.
+The last line | If the program ends with this line, all of its tests were fulfilled. | If one test fails, it stops before. | recfilm
++ So one line at the end tells the reader if everything worked.
+= 1unkiob14 | Independent implementation of the recurrence.
+A second version from scratch | This program was written in another way. | If two different programs agree, a common mistake is less likely. | runsab@2
++ "Independent" here means: a different program for the same formulas.
+= 1pglc4ut | In a fresh PowerShell 7 session run
+Its start command | It is run in a fresh window. | So nothing from the first program is left. | fileline@2
++ The command itself stands in the paper.
+= 1b9lpk2o | This version retains zero contributions, evaluates all nine rows and u
+What is different | It keeps the terms with value 0 and computes all nine rows. It stores the best sums in a table. | So it does not depend on the shortcuts. | states@3
+= yi4u1y27 | It recomputes the bounds in a different order with a direct formula fo
+Another order of the steps | It computes the bounds in another order and uses the formula of the crossing point directly. | A mistake in the rounding would show up here. | lines9@88:183:462:8
+= 1qjj8dn1j | The three maximum sums in units of 10^{-5} are 248267 , 212604 and 209
+The three sums | 248267, 212604 and 209301 are the sums before 0.3 is taken away. | I get the same three numbers. | worst@23
+> $2.09301-0.3=1.79301$ | the last run
+= uyl0gnx | The programs check the numerical steps.
+What programs can do | The programs check numbers. | They cannot check if the formulas are the right ones. | recfilm
++ For example, a program cannot see if the bound for a chance is true for every order. This is proved in the text.
+= 149bedd3c | The reductions to finite inequalities, in particular the state dominat
+What must be proved by hand | That states may be thrown away and that the inequalities with chances are true is shown in the text. | So one must read both: the text and the numbers. | states@1
+= 50ry532n | Using the mean-rank estimates in Appendix A, we give a computer-assist
+Appendix B in one sentence | It shows how a counterexample must begin, for every width. | It uses the bounds for the mean places from Appendix A. | means@0,0,1,1:0
++ It is the reason why the main proof may begin with the codes 0, 0, 1.
+= tm2zzy49 | If the balance constant is at most one third and there are at least tw
+Two starters and one child | If there are at least two points without predecessors, there are exactly two. They have the labels 1 and 2. The label 3 needs only the point 1. | So the first three codes are 0, 0, 1. | mask2
+= 59sqil19 | These conclusions persist for balance at most 1/3+10^{-30} .
+Even a little above 1/3 | The same is true if the balance constant is at most $\frac13+10^{-30}$. | $10^{-30}$ is a decimal point, 29 zeros and a 1. So there is a tiny reserve. | cutoff@2
+= 11mqpcr3k | Under the same assumption on the minima, balance strictly below one th
+At least two children of 1 | If the balance constant is below $\frac13$, at least two points have the label 1 as their only predecessor. | The paper starts Section 2 with this fact. | mapq@3
+= q6dosu1u | The argument uses three finite checks with integer and rational certif
+Three finite checks | Also this proof needs a computer, with whole numbers and fractions. | A certificate is a list of numbers that makes the check easy. | certificate2@3
+@s I | a closed set with m points | @2216
+@s m | the number of points in I | @2216
+@s A | the points of I without a successor inside I | @2217
+@s U | all points outside I | @2217
+@s \lambda_a | the chance that a is last in a random list of I | @2218
+@s J | a closed set | @2221
+@s p_J(S) | the chance that a random list of J ends with a point of S | @2221
+@s J_k | the set of the first k points of a random list | @2222
+@s \Gamma_a | the mean sum of the chances to be last, cut at λ | @2223
+@s a | a point of A | @2218
+@s b | another point | @2230
+@s c | a last point that is taken away | @2229
+@s B | some of the points of A | @2239
+@s B | - | @2256
+@s b | a point that is not comparable with a | @2258
+@s D | the place of b minus the place of a | @2261
+@s c | the number 0.62 | @2273
+@s a_0 | the number 0.236 | @2273
+@s k | the whole part of cℓ + a₀ | @2275
+@s x | 1 divided by ℓ | @2275
+@s z | the logarithm of 1 + 1/ℓ | @2279
+@s a_0 | the first number of a row of the table | @2289
+@s b_0 | the second number of a row | @2289
+@s c_0 | the third number of a row | @2290
+@s k | a random whole number with the mean a₀ℓ + b₀ | @2289
+@s z_0 | the largest possible z in this case | @2293
+@s c | - | @2289
+@s D_* | the largest distance between a label and its mean place | @2306
+@s W_* | the longest mean waiting time | @2306
+@s m | the label with the largest displacement | @2309
+@s D | - | @2304
+@s t_j | the span: mean place of m minus mean place of m − j | @2314
+@s u_j | the wait of the label m − j | @2316
+@s \lambda_j | the weight of the label m − j | @2317
+@s \Gamma_j | the number Γ of the label m − j | @2317
+@s \tau | a free number; 0.7 in the final calculation | @2320
+@s F_j | what the label m − j adds to the bound | @2320
+@s \lambda_a | - | @2326
+@s \Gamma_a | - | @2326
+@s J_k | - | @2304
+@s J | - | @2304
+@s k | - | @2304
+@s z | - | @2304
+@s z_0 | - | @2304
+@s U | - | @2304
+@s A | - | @2304
+@s v | the variable under the curve 1/v | @2329
+@s x | the span of the label m − j | @2348
+@s y | the span of the label before, m − j + 1 | @2348
+@s v | the wait of the label m − j, or an upper bound for it | @2348
+@s R | y + τ | @2348
+@s G | the gap x − y | @2348
+@s A | the wait minus x minus τ | @2348
+@s \lambda | the weight of the label m − j | @2350
+@s z_1 | the factor (c₀ − a₀)/0.0986 | @2359
+@s C_0 | the rounded height of the line of a row | @2361
+@s C_1 | the rounded factor of the wait | @2361
+@s C_2 | the rounded constant that is taken away | @2361
+@s a | the label m − j | @2349
+@s b | the next label | @2349
+@s a | - | @2372
+@s b | the length of the first intervals | @2380
+@s W | the limit for all waits in one run | @2379
+@s u | the left end of an interval | @2380
+@s e | the step for the spans | @2383
+@s w | the left end of the new interval | @2388
+@s g(u,w) | the gap rule with rounded numbers | @2388
+@s d | R + 0.236 | @2430
+@s B | the slope of the line of a row, or 0 | @2430
+@s L_j | the curve with the number j: a lower bound for the gap | @2019
+@s L_j | - | @2054
+@s b | - | @1820
+@s c | - | @1820
+@s u | - | @1820
+@s v | - | @1820
+@s m | - | @1820
+@s \mu | - | @1820
+@s x | a point; in a pair: the point with the smaller mean place | @1820
+@s y | another point; in a pair: the point with the larger mean place | @1820
+@s u | the lower point of a line | @1880
+@s v | the upper point of a line | @1880
+@s u | - | @1894
+@s v | - | @1894
+@s j | a whole number, usually a distance | @1896
+@s i | a label | @1933
+@s \mathbb E_0 | the mean if the shorter list is fixed | @2087
+@s \mathbb P_0 | the chance if the shorter list is fixed | @2087
+@s t | the place where the penalty is 0 | @2112
+@s t | - | @2119
+@s z | any number from 0 to j | @2198
+@s z | - | @2205
+@s h | - | @2211
+@s s | - | @2211
+@s u | - | @2211
+@s v | - | @2211
+@s \theta | - | @2211
+@s j | a whole number | @2211
+@s k | the number of a step: how many points of the list are already there | @2211
+@s j | how many labels one has gone back from m | @2304
+@s x | a positive number | @2435
+@s y | - | @2435
+@s x | a point | @2456
