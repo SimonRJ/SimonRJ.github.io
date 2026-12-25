@@ -1,13 +1,14 @@
-# more.py slug : add the second-pass lines of /tmp/m/<slug>.txt ("N+ text", "N> step | why", "N~ viz@state", "N= new row", "@s ...") to the notes source
+# more.py slug : add the second-pass lines of WORK/m/<slug>.txt ("N+ text", "N> step | why", "N~ viz@state", "N= new row", "@s ...") to the notes source
+import os; from pathlib import Path; ROOT=str(Path(__file__).resolve().parents[3]); WORK=os.environ.get('EP_WORK','/tmp/explained'); [os.makedirs(f'{WORK}/{d}',exist_ok=True) for d in ('list','n','m')]
 import sys,json,re
-s=sys.argv[1]; L=json.load(open(f'/tmp/list/{s}.json'))['list']; f=f'/home/claude/simonrj.github.io/research/tools/notes/{s}.txt'
+s=sys.argv[1]; L=json.load(open(f'{WORK}/list/{s}.json'))['list']; f=f'{ROOT}/research/tools/notes/{s}.txt'
 src=open(f).read().split('\n'); blocks={}; order=[]; head=[]; k=None
 for l in src:
     if l.startswith('= '): k=l[2:].split(' | ')[0].strip(); order.append(k); blocks[k]=[l]
     elif k is None: head.append(l)
     elif l: (blocks[k] if l[0]!='@' else head).append(l)
 new={}
-for l in open(f'/tmp/m/{s}.txt'):
+for l in open(f'{WORK}/m/{s}.txt'):
     l=l.rstrip('\n')
     if not l: continue
     if l[0]=='@': head.append(l); continue

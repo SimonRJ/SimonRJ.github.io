@@ -1,8 +1,9 @@
 # pics.py slug key[@state] ... : contact sheet of pictures, opened in their panel box; scenes show all frames
+import os; from pathlib import Path; ROOT=str(Path(__file__).resolve().parents[3]); WORK=os.environ.get('EP_WORK','/tmp/explained'); [os.makedirs(f'{WORK}/{d}',exist_ok=True) for d in ('list','n','m')]
 import sys,threading,http.server,functools,io
 from playwright.sync_api import sync_playwright
 from PIL import Image
-root='/home/claude/simonrj.github.io'
+root=ROOT
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=root)); threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -26,4 +27,4 @@ o=Image.new('RGB',(w*cols,sum(max(i.height for i in r) for r in rows)),'white');
 for r in rows:
     for j,i in enumerate(r): o.paste(i,(j*w,y))
     y+=max(i.height for i in r)
-o.save('/tmp/w/pics.png'); print(o.size)
+o.save(f'{WORK}/pics.png'); print(o.size)

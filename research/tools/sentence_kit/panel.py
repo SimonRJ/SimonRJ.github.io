@@ -1,8 +1,9 @@
 # panel.py slug headtext ... : phone-size panels, worked steps opened
+import os; from pathlib import Path; ROOT=str(Path(__file__).resolve().parents[3]); WORK=os.environ.get('EP_WORK','/tmp/explained'); [os.makedirs(f'{WORK}/{d}',exist_ok=True) for d in ('list','n','m')]
 import sys,threading,http.server,functools,io
 from playwright.sync_api import sync_playwright
 from PIL import Image
-root='/home/claude/simonrj.github.io'
+root=ROOT
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=root)); threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -18,4 +19,4 @@ with sync_playwright() as p:
     b.close(); print(errs)
 o=Image.new('RGB',(sum(i.width for i in ims),max(i.height for i in ims)),'white'); x=0
 for i in ims: o.paste(i,(x,0)); x+=i.width
-o.save('/tmp/w/panel.png'); print(o.size)
+o.save(f'{WORK}/panel.png'); print(o.size)

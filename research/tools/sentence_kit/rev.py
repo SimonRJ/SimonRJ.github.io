@@ -1,7 +1,8 @@
 # rev.py slug [n...] : quality numbers after the new notes, plus screenshots of clicked parts
+import os; from pathlib import Path; ROOT=str(Path(__file__).resolve().parents[3]); WORK=os.environ.get('EP_WORK','/tmp/explained'); [os.makedirs(f'{WORK}/{d}',exist_ok=True) for d in ('list','n','m')]
 import sys,json,threading,http.server,functools
 from playwright.sync_api import sync_playwright
-root='/home/claude/simonrj.github.io'
+root=ROOT
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=root)); threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -25,5 +26,5 @@ with sync_playwright() as p:
     print(json.dumps(r)[:1500]); print('errors',errs[:3])
     for i in picks:
         k=pg.evaluate(f'''()=>{{const e=document.querySelector('[data-r="note{i}"]');e.scrollIntoView({{block:'center'}});return !!e}}''')
-        pg.wait_for_timeout(300); pg.evaluate(f'document.querySelector("[data-r=note{i}]").click()'); pg.wait_for_timeout(1300); pg.screenshot(path=f'/tmp/w/r{i}.png')
+        pg.wait_for_timeout(300); pg.evaluate(f'document.querySelector("[data-r=note{i}]").click()'); pg.wait_for_timeout(1300); pg.screenshot(path=f'{WORK}/r{i}.png')
     b.close()
