@@ -86,3 +86,17 @@ ok(JSON.stringify(f4.map(sum))==='[1152,2304,1396,244,1]','F4 sums '+f4.map(sum)
 // Lemma 5.6 and equation (5.31)
 for(let n=1;n<=3;n++)for(let r=1;r<=4;r++)for(let p=1;p<=n+1;p++){const g=all(n).map(i=>der(h(n,i<p?r:r+1,all(n)),i));let L=new Map();all(n).forEach(i=>L=add(L,i<p?mul(X(n,i),g[i-1]):g[i-1]));ok(eq(L,add(new Map(),h(n,r,all(n)),r+n-p+1)),'5.31');if(r===1&&p>1)continue;const H=all(n).map(i=>qn(i<p?r-1:r)).reduce(conv,[1]);ok(same(hilb(n,g,H.length),H),'5.34');for(let d=0;d<H.length;d++){const R=ideal(n,g,d);for(const m of mons(n,d).filter(m=>m.every((e,i)=>e<(i+1<p?r-1:r))))ok(R.put(new Map([[m.join(','),1]])),'5.6')}}
 console.log('all checks passed:',done);
+// The last step in the proof of Lemma 3.5. With x_j = 0 for j in J the paper uses the p_{J,i} with i not in J. For n=7, J={3,5,6} one of
+// them becomes 0. The place just before each free letter works instead.
+{const n=7,J=[3,5,6],p=seq(J,n),z=g=>new Map([...g].filter(([k])=>J.every(j=>k.split(',')[j-1]==='0')));console.log('p_{J,i} with x3=x5=x6=0:',p.map((g,i)=>(i+1)+': '+(show(z(g))||'0')).join(' | '));ok(!z(p[6]).size,'p7 becomes 0')}
+for(let n=2;n<=6;n++)for(const J of subs(n)){if(!J.length||J.includes(1))continue;const p=seq(J,n),z=g=>new Map([...g].filter(([k])=>J.every(j=>k.split(',')[j-1]==='0')));for(const c of comp(J,n)){const i=c<J[0]?c:c-1,g=z(p[i-1]),later=comp(J,n).filter(q=>q>c),only=[...g].filter(([k])=>later.every(q=>k.split(',')[q-1]==='0'));ok(only.length===1&&+only[0][0].split(',')[c-1]>0,'triangular '+J+' '+c)}}
+console.log('with the last step:',done);
+// The 5 by 5 example after Lemma 4.8 (J={1,3}): the second column of the last 2 by 2 determinant must be (x_a-x_4)(x_a-x_5).
+{const x=[7,3,11,5,2],a=0,b=2,hh=(d,S)=>d<0?0:S.length?span(d+1).reduce((t,e)=>t+x[S[0]-1]**e*hh(d-e,S.slice(1)),0):d?0:1,D=A=>A.length?A[0].reduce((t,v,j)=>t+(j%2?-1:1)*v*D(A.slice(1).map(r=>r.filter((_,k)=>k!==j))),0):1;
+ const M=[[5,4,3,2,1].map(e=>x[a]**e),[5,4,3,2,1].map(e=>x[b]**e),...[2,4,5].map(i=>[1,2,3,4,5].map(j=>hh(i-j,all(5).slice(i-1))))],p=(u,S)=>S.reduce((t,i)=>t*(x[u]-x[i-1]),1),small=S=>x[a]*x[b]*(p(a,[2,3,4,5])*p(b,S)-p(b,[2,3,4,5])*p(a,S));
+ console.log('determinant',D(M),'with (x4,x5)',small([4,5]),'as printed with x5 only',small([5]));ok(Math.abs(D(M))===Math.abs(small([4,5])),'small determinant');ok(Math.abs(D(M))!==Math.abs(small([5])),'printed one differs')}
+console.log('all:',done);
+// Lemma 5.6, the step from p to p+1: which ideal contains which?
+{let a=0,b=0,all1=0;for(let n=1;n<=3;n++)for(let r=2;r<=4;r++)for(let p=1;p<=n;p++){const G=q=>all(n).map(i=>der(h(n,i<q?r:r+1,all(n)),i)),inside=(A,B)=>A.every(g=>!g.size||!ideal(n,B,deg(g)).put(g));all1++;if(inside(G(p+1),G(p)))a++;if(inside(G(p),G(p+1)))b++;
+  const xp=G(p+1).map(g=>mul(X(n,p),g));ok(inside(xp,G(p)),'x_p J_{p+1} in J_p')}console.log('J_{p+1} in J_p:',a,'of',all1,'| J_p in J_{p+1}:',b,'of',all1);ok(b===all1&&a===0,'direction')}
+console.log('all:',done);

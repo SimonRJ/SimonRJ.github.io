@@ -72,9 +72,9 @@ The rank | A flat on a line has rank 1, on a plane rank 2. The empty flat has ra
 = 16rm1swu | Let W_i be the number of flats of rank i .
 Count each level | In the example $W_0=1$ and $W_1=4$. $W_2$ counts the planes: the one with three vectors and three more with two vectors each, so $W_2=4$. $W_3=1$. | These numbers are the subject of the conjecture. | theta
 + The planes: one contains the first three vectors. Three more each contain the fourth vector and one of the others. Without the special position there would be six planes.
-> W_0=1,\ W_1=4 | the empty flat and the four lines
-> W_2=1+3=4 | one plane with three vectors, three with two
-> W_3=1 | the whole space
+> $W_0=1,\ W_1=4$ | the empty flat and the four lines
+> $W_2=1+3=4$ | one plane with three vectors, three with two
+> $W_3=1$ | the whole space
 ~ levels
 = ffupg2k | Networks have flats too.
 The same for networks | A network can be translated into vectors. So the words make sense there as well. | Networks are easier to draw. | theta
@@ -90,9 +90,9 @@ Rank in a network | With 4 points and all lines missing there are 4 pieces, so t
 = 1mh8vwk1g | For the complete network with four points we get W_0=1 , W_1=6 , W_2=7
 A small example | Four points with all six lines: one empty flat, six single lines, seven flats of rank 2 (four triangles and three pairs of separate lines), and the whole network. | You can find all of them by hand. | theta
 + In the activity you see all of them, sorted by rank. There are 15 altogether.
-> 4\text{ triangles} | choose three of the four points
-> 3\text{ pairs} | each pair of lines without a common point
-> W_2=4+3=7 | rank 2
+> $4\text{ triangles}$ | choose three of the four points
+> $3\text{ pairs}$ | each pair of lines without a common point
+> $W_2=4+3=7$ | rank 2
 ~ fourpts
 = jmf0cc17 | In all small examples the numbers rise and then fall.
 One hill in small cases | $1,6,7,1$ goes up and then down. | It is what led to the conjecture. | try-1
@@ -110,9 +110,9 @@ It was broken | Matt Larson used networks with a simple shape. | They are descri
 = 1tffmdzz | But his sequences still have only one peak.
 But not yet a valley | A small dent in a falling sequence does not create a second peak. For example $100,40,20$ falls although $40^2<100\cdot20$. | One more idea is needed. | dent
 + In the activity set the factor to 1: with 100, 40, 20 the bars just fall. But the square 1600 is smaller than the product 2000. That is a dent without a valley.
-> 40^2=1600 | the square of the middle
-> 100\cdot20=2000 | the product of the neighbours
-> 100\gt40\gt20 | still falling: only one peak
+> $40^2=1600$ | the square of the middle
+> $100\cdot20=2000$ | the product of the neighbours
+> $100\gt40\gt20$ | still falling: only one peak
 ~ seesaw
 = zvc8ck1e | The new paper turns a violated inequality into a real valley.
 The new idea | Take a sequence with a dent and tilt it until the dent becomes a valley. | It is the contribution of the new paper. | tilt
@@ -130,9 +130,9 @@ Four ways from A to B | Three long ways with $t$ lines and one short way with a 
 = 1j8034r1d | This network has 3t+1 lines and 3t-1 points, so its rank is r=3t-2 .
 Lines, points and rank | $3t$ lines on the long ways and one more. Each long way has $t-1$ inner points, and with $A$ and $B$ that makes $3(t-1)+2=3t-1$. The rank is one less. | For $t=28$ there are 85 lines and the rank is 82. | theta
 + Count for the picture with $t=3$: 10 lines, 8 points and rank 7.
-> 3t+1 | the lines: three long ways and the short one
-> 3(t-1)+2=3t-1 | the points: inner stations and $A$, $B$
-> r=(3t-1)-1=3t-2 | connected: points minus one piece
+> $3t+1$ | the lines: three long ways and the short one
+> $3(t-1)+2=3t-1$ | the points: inner stations and $A$, $B$
+> $r=(3t-1)-1=3t-2$ | connected: points minus one piece
 = c7gm551h | Let a_1,a_2,a_3 be the numbers of missing lines on the three long ways
 Describe a set by what is missing | Instead of the chosen lines we count the missing ones on each way. | For flats of high rank only few lines are missing. | theta
 + It is easier to say what is missing than what is there, because we look at flats close to the top, and there only few lines are missing.
@@ -146,8 +146,8 @@ Case I | The single line is missing and each long way is interrupted. | Then $A$
 = 9qtew6l | Then the rank is r+2-(a_1+a_2+a_3) .
 Its rank | If just one line is missing on each long way, the rank is $r+2-3=r-1$. | Each further missing line lowers the rank by 1. | theta
 + Every further missing line cuts off one more piece and lowers the rank by one.
-> a_1=a_2=a_3=1:\ r+2-3=r-1 | one gap on each way
-> 2,1,1:\ r+2-4=r-2 | one more gap
+> $a_1=a_2=a_3=1:\ r+2-3=r-1$ | one gap on each way
+> $2,1,1:\ r+2-4=r-2$ | one more gap
 = 1e1kwem1l | (II) The single line is there, and none of the numbers a_1,a_2,a_3 is 
 Case II | The single line is there. On each long way either nothing is missing or at least two lines. | Exactly one missing line is forbidden. | theta
 + The number 1 is forbidden, because a single gap would be closed again by the way around. Try it in the activity.
@@ -155,8 +155,8 @@ Case II | The single line is there. On each long way either nothing is missing o
 = 1i2ogfo1b | Then the rank is r minus the sum of a_j-1 over all broken ways.
 Its rank | If one way misses two lines and the others none, the rank is $r-1$. | The first missing line on a way costs nothing. | theta
 + A way with $a_j$ gaps costs $a_j-1$ ranks. The first gap costs nothing, because the ends stay connected through $A$ and $B$.
-> a=(2,0,0):\ r-1 | loss 1
-> a=(3,2,0):\ r-(2+1)=r-3 | losses are added
+> $a=(2,0,0):\ r-1$ | loss 1
+> $a=(3,2,0):\ r-(2+1)=r-3$ | losses are added
 ~ gaps
 = bayewhw | Suppose all four ways are interrupted.
 Proof of case I | None of the four ways is complete. | We check the closing rule. | theta
@@ -170,9 +170,9 @@ It is a flat | The definition is satisfied. | Now the rank. | theta
 = 8e8cl1s | Without loops the rank is the number of lines, 3t+1-(a_1+a_2+a_3+1) , 
 Count the rank | A set of lines without a loop has rank equal to its number of lines. Subtract the missing ones: three numbers and the single line. | Since $r=3t-2$ this gives the stated formula. | theta
 + Each line without a loop connects two pieces that were separate before. So the rank counts the lines.
-> 3t+1-(a_1+a_2+a_3+1) | all lines minus the missing ones
-> =3t-(a_1+a_2+a_3) | simplify
-> =r+2-(a_1+a_2+a_3) | because $3t=r+2$
+> $3t+1-(a_1+a_2+a_3+1)$ | all lines minus the missing ones
+> $=3t-(a_1+a_2+a_3)$ | simplify
+> $=r+2-(a_1+a_2+a_3)$ | because $3t=r+2$
 = cyxmv8u | Now suppose at least one way is whole.
 Proof of case II | At least one way is complete. | It connects the end points. | theta
 + It can be the short way or one of the long ones.
@@ -190,8 +190,8 @@ The short way | It has only one line. If that is missing, exactly one line is mi
 = xnw4pk2p | If a way misses a_j\geq2 lines, it falls into two end pieces, which be
 Several missing lines | A way with $a_j$ gaps falls into $a_j+1$ pieces. The two outer ones hang on $A$ and $B$. | The $a_j-1$ inner ones are separate. | theta
 + In the activity: with three gaps there are two green end pieces and two purple pieces in the middle.
-> a_j\text{ gaps}\to a_j+1\text{ parts} | like cutting a string
-> a_j+1-2=a_j-1 | the two end parts are not new
+> $a_j\text{ gaps}\to a_j+1\text{ parts}$ | like cutting a string
+> $a_j+1-2=a_j-1$ | the two end parts are not new
 ~ gaps@3
 = m7n9d18 | The ends of each missing line lie in different pieces.
 Each gap is a real gap | On both sides of a gap there are different pieces. | So no line has to be added. | theta
@@ -206,42 +206,42 @@ The rank | One piece more means one rank less. | The lemma is proved. | theta
 = 1fojev51c | Write \tbinom tk for the number of ways to choose k of t lines.
 A notation | $\binom42=6$: there are six ways to choose two of four lines. | It is needed for the counting. | dent
 + It is read “$t$ choose $k$”. The formula is $\binom t2=\frac{t(t-1)}2$: choose the first line, then the second, and divide by 2, because the order does not matter.
-> \binom{28}2=\tfrac{28\cdot27}2=378 | needed later
-> \binom{28}3=\tfrac{28\cdot27\cdot26}6=3276 | three lines
+> $\binom{28}2=\tfrac{28\cdot27}2=378$ | needed later
+> $\binom{28}3=\tfrac{28\cdot27\cdot26}6=3276$ | three lines
 = suc0zi36 | Then W_{r-1}=t^3+3\tbinom t2 , \;W_{r-2}=3t^2\tbinom t2+3\tbinom t3+3\
 Three formulas | They count the flats with one, two and three ranks less than the top. For $t=2$: $W_{r-1}=8+3=11$. | These three numbers are all we need. | dent
 + Do not try to remember these formulas. Each term is one kind of distribution of the gaps, and the next lines go through them one by one.
 = 9efhn31v | For rank r-1 in case (I) we need a_1+a_2+a_3=3 , so one missing line o
 One rank below the top, case I | One of $t$ lines is missing on each of the three ways: $t\cdot t\cdot t$. | The first term of $W_{r-1}$. | dent
 + The three choices are independent of each other, so the numbers are multiplied.
-> t=3:\ 3^3=27 | case I
+> $t=3:\ 3^3=27$ | case I
 = ui9obs18 | In case (II) one way misses two lines: 3\tbinom t2 choices.
 One rank below the top, case II | Choose the way (3 possibilities) and two of its lines. | The second term of $W_{r-1}$. | dent
 + On the other two ways nothing is missing.
-> t=3:\ 3\cdot\binom32=9 | case II
-> W_6=27+9=36 | compare with the list for $t=3$ in the lift activity
+> $t=3:\ 3\cdot\binom32=9$ | case II
+> $W_6=27+9=36$ | compare with the list for $t=3$ in the lift activity
 = ykgqae17 | For rank r-2 in case (I) the numbers are 2,1,1 in some order.
 Two ranks below, case I | One of the ways misses two lines, the others one: $3\cdot\binom t2\cdot t\cdot t$. | The first term of $W_{r-2}$. | dent
 + There are three possibilities for the way with two gaps. On this way there are $\binom t2$ choices, on the others $t$ each.
-> t=3:\ 3\cdot3\cdot3\cdot3=81 | $3\,t^2\binom t2$
+> $t=3:\ 3\cdot3\cdot3\cdot3=81$ | $3\,t^2\binom t2$
 = 1vkaxnp1j | In case (II) one way misses three lines, or two ways miss two lines ea
 Two ranks below, case II | The loss $\sum(a_j-1)$ must be 2: either $3-1$ or $(2-1)+(2-1)$. | The other two terms of $W_{r-2}$. | dent
 + Both distributions have the same loss 2. Here you see where the products of binomial numbers come from.
-> t=3:\ 3\binom33+3\binom32^2=3+27=30 | case II
-> W_5=81+30=111 | both cases together
+> $t=3:\ 3\binom33+3\binom32^2=3+27=30$ | case II
+> $W_5=81+30=111$ | both cases together
 = 1exazji1c | For rank r-3 in case (I) the numbers are 3,1,1 or 2,2,1 in some order.
 Three ranks below, case I | $3+1+1=5$ and $2+2+1=5$ are the only ways to write 5 with three positive numbers. | The first two terms of $W_{r-3}$. | dent
 + The total number of gaps must be 5, since the rank is $r+2-5$. Each way has at least one gap.
 = 1u41p8x19 | In case (II) they are 4 , or 3,2 , or 2,2,2 , with 0 for the other way
 Three ranks below, case II | The loss is 3: $4-1$, or $(3-1)+(2-1)$, or $1+1+1$. | The other three terms. The corollary is proved. | dent
 + The pattern $2,2,2$ gives the term $\binom t2^3$. For large $t$ it is the largest of all, and it is responsible for the dent.
-> \binom t2^3\approx\tfrac{t^6}8 | grows with the sixth power
+> $\binom t2^3\approx\tfrac{t^6}8$ | grows with the sixth power
 = x03il41w | For large t the middle number is too small: W_{r-3}W_{r-1} grows like 
 Why there is a dent | $W_{r-1}$ grows like $t^3$ and $W_{r-3}$ like $t^6$ (from $\binom t2^3$), together $t^9$. $W_{r-2}$ grows only like $t^4$, squared $t^8$. | For large $t$ the product of the neighbours wins. | dent
 + Look at the curve in the activity: it rises steadily and crosses the line 1. So for large $t$ the inequality is broken more and more strongly.
-> W_{r-1}\approx t^3,\ W_{r-3}\approx\tfrac{t^6}8 | the largest terms
-> W_{r-2}\approx\tfrac{3t^4}2+\tfrac{3t^4}4=\tfrac{9t^4}4 | the middle number
-> \tfrac{t^9/8}{81t^8/16}=\tfrac{2t}{81} | the quotient grows with $t$
+> $W_{r-1}\approx t^3,\ W_{r-3}\approx\tfrac{t^6}8$ | the largest terms
+> $W_{r-2}\approx\tfrac{3t^4}2+\tfrac{3t^4}4=\tfrac{9t^4}4$ | the middle number
+> $\tfrac{t^9/8}{81t^8/16}=\tfrac{2t}{81}$ | the quotient grows with $t$
 ~ ratio
 = l77w68b | For t=26 we get
 A concrete value | With 26 lines on each long way the inequality fails for the first time. | The next line has the numbers. | dent
@@ -250,9 +250,9 @@ A concrete value | With 26 lines on each long way the inequality fails for the f
 = 1bg1l12 | W_{75}\cdot W_{73}=18{,}551\cdot52{,}954{,}525\;>\;983{,}775^2=W_{74}^
 The dent in numbers | Left: about $982.4$ billion. Right: about $967.8$ billion. So the product of the neighbours is larger than the square. | It violates Mason’s inequality. | dent
 + Notice how close it is: the product is only about 1.5 percent larger than the square.
-> 18{,}551\cdot52{,}954{,}525\approx9.824\cdot10^{11} | the product
-> 983{,}775^2\approx9.678\cdot10^{11} | the square
-> \text{quotient}\approx1.015 | slightly above 1
+> $18{,}551\cdot52{,}954{,}525\approx9.824\cdot10^{11}$ | the product
+> $983{,}775^2\approx9.678\cdot10^{11}$ | the square
+> $\text{quotient}\approx1.015$ | slightly above 1
 ~ ratio
 = q2lu2g17 | But this sequence still has only one peak: W_{73}>W_{74}>W_{75} .
 Still no valley | $52{,}954{,}525>983{,}775>18{,}551$. The numbers simply fall. | Rota’s conjecture is not yet in danger. | dent
@@ -275,15 +275,15 @@ What it looks like | On a scale where multiplying means moving up, this adds a s
 = 16lu2vi10 | If W_i^2\lt W_{i-1}W_{i+1} , then there is a number c with
 A dent becomes a valley | Suppose the middle number is too small. Then there is a factor for which both neighbours are larger than the middle. With $100,40,20$ and $c=2.2$ we get $100,88,96.8$. | It works for every dent. | tilt
 + The interval for $c$ is not empty exactly if the inequality is violated. So dent and valley are two views of the same thing.
-> \tfrac{W_i}{W_{i+1}}\lt c\lt\tfrac{W_{i-1}}{W_i} | wanted
-> \tfrac{W_i}{W_{i+1}}\lt\tfrac{W_{i-1}}{W_i}\iff W_i^2\lt W_{i-1}W_{i+1} | multiply both sides
+> $\tfrac{W_i}{W_{i+1}}\lt c\lt\tfrac{W_{i-1}}{W_i}$ | wanted
+> $\tfrac{W_i}{W_{i+1}}\lt\tfrac{W_{i-1}}{W_i}\iff W_i^2\lt W_{i-1}W_{i+1}$ | multiply both sides
 ~ seesaw
 = 14jr951i | c^{\,i-1}W_{i-1}>c^{\,i}W_i\lt c^{\,i+1}W_{i+1}.
 The valley in symbols | The middle term is smaller than both neighbours after tilting. The factor must lie between $\frac{W_i}{W_{i+1}}$ and $\frac{W_{i-1}}{W_i}$. | A dent means exactly that there is room between these two. | tilt
 + Divide by $c^i$ and you get the three bars of the activity: $\frac{W_{i-1}}c$, $W_i$ and $c\,W_{i+1}$.
-> \tfrac{100}{2.2}\approx45.5 | the left bar for $c=2.2$
-> 40 | the middle bar
-> 2.2\cdot20=44 | the right bar: a valley
+> $\tfrac{100}{2.2}\approx45.5$ | the left bar for $c=2.2$
+> $40$ | the middle bar
+> $2.2\cdot20=44$ | the right bar: a valley
 ~ seesaw
 = uv830526 | So we need a construction that turns a matroid into another one whose 
 What is needed | Tilting numbers is easy. But the new numbers must again be numbers of flats of some matroid. | So we need a construction. | lift
@@ -305,8 +305,8 @@ Remainders | Modulo 3 we have $2+2=1$ and $2\cdot2=1$. | There are only $p$ numb
 = 1r4guin2n | This is a number system in which one can add, subtract, multiply and d
 It behaves like ordinary numbers | Division works because $p$ is prime. So lines, planes and dimensions make sense. | We can use vectors with such coordinates. | lift
 + For $p=4$ this would fail: $2\cdot2=0$, although 2 is not 0. For a prime no such accident happens.
-> p=5:\ 3\cdot2=6\to1 | so $\frac13=2$
-> \tfrac43=4\cdot2=8\to3 | dividing works
+> $p=5:\ 3\cdot2=6\to1$ | so $\frac13=2$
+> $\tfrac43=4\cdot2=8\to3$ | dividing works
 ~ clock
 = mdtwor2c | Give each line of a network from point a to point b the vector with 1 
 From lines to vectors | For a line from point 1 to point 3 in a network with four points take $(1,0,-1,0)$. | It translates networks into vectors. | theta
@@ -326,8 +326,8 @@ What a connected piece spans | All vectors on its points whose entries add up to
 = uz78vjn | This space has dimension m-1 .
 Its dimension | One condition on $m$ numbers leaves $m-1$ free ones. | It matches the rank in networks. | theta
 + If you know $m-1$ entries, the last one is determined, since all of them add up to 0.
-> (a,b,c)\ \text{with}\ a+b+c=0 | three points
-> c=-a-b | so two numbers are free: dimension 2
+> $(a,b,c)\ \text{with}\ a+b+c=0$ | three points
+> $c=-a-b$ | so two numbers are free: dimension 2
 = 1mt3wxs39 | The vector of a line between two different pieces is not in the span o
 Lines between pieces are new | Such a vector has $1$ in one piece and $-1$ in the other. In each piece the sum would not be 0. | So it cannot be combined from the others. | theta
 + The sum 0 must hold in each piece separately. But the new vector has the sum 1 in one piece. So it is really new.
@@ -351,9 +351,9 @@ Size and rank | For 85 vectors and $p=59$ we get $59\cdot85+1=5016$ vectors. | T
 = ibm9g6r | For 1\leq i\leq r we have W'_i=p^{\,i}\,W_i+W_{i-1} .
 How the counts change | The number of flats of rank $i$ is multiplied by $p^i$, and a small extra term is added. | It is almost exactly the tilting from Section 3. | lift
 + The factor $p^i$ is exactly the tilting that we wanted. The extra term $W_{i-1}$ is small and will do no harm.
-> p=2,\ W=1,6,7,1 | the network with four points
-> W'_1=2\cdot6+1=13 | the 13 vectors themselves
-> W'_2=4\cdot7+6=34,\ W'_3=8\cdot1+7=15 | the next counts
+> $p=2,\ W=1,6,7,1$ | the network with four points
+> $W'_1=2\cdot6+1=13$ | the 13 vectors themselves
+> $W'_2=4\cdot7+6=34,\ W'_3=8\cdot1+7=15$ | the next counts
 ~ sum
 = 10picccb | With the apex.
 First kind of flats | We look at those that contain the apex. | They give the small term. | lift
@@ -362,7 +362,7 @@ First kind of flats | We look at those that contain the apex. | They give the sm
 = 1w6t7da1b | If a flat contains the apex, then with (s,v) it contains all (s',v) .
 Whole towers | From the apex and one member of a tower all others can be combined. | So such a flat contains towers only as a whole. | lift
 + If a wall is vertical, it contains with one point also everything above and below it.
-> (s',v)=(s,v)+(s'-s)\cdot(1,0,\dots,0) | add a multiple of the apex
+> $(s',v)=(s,v)+(s'-s)\cdot(1,0,\dots,0)$ | add a multiple of the apex
 ~ lift@2
 = 1gggi191w | So it consists of the apex and the full towers over a set G , and G is
 They come from flats below | If you look from above, you see a flat $G$ of the original set. | Its rank is one less, because the apex adds a dimension. | lift
@@ -387,7 +387,7 @@ It does not contain the apex | Otherwise the apex would be a member of the flat.
 = uei84v2j | So for each vector v there is at most one s with (s,v) in U : the diff
 At most one from each tower | If two were in $U$, so would be their difference, and with it the apex. | The flat looks like a sheet above the ground. | lift
 + Two floors of the same tower differ only in height. Their difference points straight up, and that is the direction of the apex.
-> (s,v)-(s',v)=(s-s')\cdot(1,0,\dots,0) | the difference
+> $(s,v)-(s',v)=(s-s')\cdot(1,0,\dots,0)$ | the difference
 ~ lift@3
 = qlc6za2m | So the first coordinate is a function s=g(v) on the projection of U , 
 The height is a linear function | Above each $v$ there is one height $g(v)$. A flat sheet through the origin has heights that add up correctly. | So the sheet is described by a linear function. | lift
@@ -404,8 +404,8 @@ And the reverse | Each flat below together with each choice of a linear function
 = afo0bj26 | A linear function on a space of dimension i can be chosen freely on a 
 Count the functions | On $i$ basis vectors the heights can be chosen freely, $p$ possibilities for each. | It gives the factor $p^i$. | lift
 + In the activity choose the heights above $u$ and $v$. Everything else follows. With $p=3$ there are $3\cdot3=9$ possibilities.
-> i\text{ basis vectors, }p\text{ heights each} | independent choices
-> p\cdot p\cdots p=p^i | $i$ factors
+> $i\text{ basis vectors, }p\text{ heights each}$ | independent choices
+> $p\cdot p\cdots p=p^i$ | $i$ factors
 ~ sheet
 = des86ki | That makes p^iW_i flats.
 The large term | $p^i$ sheets above each of the $W_i$ flats. | The theorem is proved. | lift
@@ -430,15 +430,15 @@ Size of the network | $3\cdot28+1=85$ and $3\cdot28-2=82$. | It is not large at 
 = 1tm3h0gi | By Corollary 3 we have
 Use the formulas | We insert $t=28$ into the corollary. | Three numbers come out. | dent
 + Everything can be checked with the three formulas. Here is the first one completely.
-> 28^3=21{,}952 | case I
-> 3\binom{28}2=3\cdot378=1{,}134 | case II
-> W_{81}=23{,}086 | the sum
+> $28^3=21{,}952$ | case I
+> $3\binom{28}2=3\cdot378=1{,}134$ | case II
+> $W_{81}=23{,}086$ | the sum
 = 14jurvv13 | W_{81}=23{,}086,\qquad W_{80}=1{,}327{,}536,\qquad W_{79}=81{,}208{,}9
 Three counts | For example $W_{81}=28^3+3\binom{28}2=21{,}952+1{,}134=23{,}086$. | You can check the others in the same way. | dent
 + The quotients of neighbours are about $61.17$ and $57.50$. The prime 59 lies between them. This is the whole secret.
-> \tfrac{81{,}208{,}953}{1{,}327{,}536}\approx61.17 | the upper bound for $p$
-> \tfrac{1{,}327{,}536}{23{,}086}\approx57.50 | the lower bound
-> 57.50\lt59\lt61.17 | the prime fits
+> $\tfrac{81{,}208{,}953}{1{,}327{,}536}\approx61.17$ | the upper bound for $p$
+> $\tfrac{1{,}327{,}536}{23{,}086}\approx57.50$ | the lower bound
+> $57.50\lt59\lt61.17$ | the prime fits
 ~ gate
 = 196oq51u | Theorem 5 gives the two differences:
 Compare neighbours after the lift | We compute the difference on each side of rank 80. | If both are positive, there is a valley. | sum
@@ -446,13 +446,13 @@ Compare neighbours after the lift | We compute the difference on each side of ra
 = 1jcptdb1h | W'_{79}-W'_{80}=59^{79}\bigl(W_{79}-59\,W_{80}\bigr)+W_{78}-W_{79}=59^
 The left side of the valley | $81{,}208{,}953-59\cdot1{,}327{,}536=2{,}884{,}329$. It is multiplied by the gigantic number $59^{79}$. | So $W'_{79}$ is larger than $W'_{80}$. | sum
 + The bracket contains only numbers with eight digits. This is the calculation that decides everything.
-> 59\cdot1{,}327{,}536=78{,}324{,}624 | the middle number, tilted
-> 81{,}208{,}953-78{,}324{,}624=2{,}884{,}329 | positive
+> $59\cdot1{,}327{,}536=78{,}324{,}624$ | the middle number, tilted
+> $81{,}208{,}953-78{,}324{,}624=2{,}884{,}329$ | positive
 = 16gnazi1f | W'_{81}-W'_{80}=59^{80}\bigl(59\,W_{81}-W_{80}\bigr)+W_{80}-W_{79}=59^
 The right side of the valley | $59\cdot23{,}086-1{,}327{,}536=34{,}538$, times $59^{80}$. | So $W'_{81}$ is larger than $W'_{80}$ too. | sum
 + On the other side the same happens with the factor on the right number.
-> 59\cdot23{,}086=1{,}362{,}074 | the right number, tilted
-> 1{,}362{,}074-1{,}327{,}536=34{,}538 | positive
+> $59\cdot23{,}086=1{,}362{,}074$ | the right number, tilted
+> $1{,}362{,}074-1{,}327{,}536=34{,}538$ | positive
 = 90ohvv2u | Both are positive: the only negative term is -W_{79} , which is about 
 The small terms do not matter | A number with more than a hundred digits is not affected by one with eight digits. | So there is a valley at rank 80, and the conjecture is false. | sum
 + In the picture you see the digits as small boxes. The red ones are the disturbing term.
@@ -478,8 +478,8 @@ Four long ways | With one more way the dent is deeper, and smaller numbers are e
 = tdjgdpp | That example has 3,132 vectors.
 Its size | $4\cdot25+1=101$ lines, and $31\cdot101+1=3132$ vectors. | It is still too large for a search by hand. | tilt
 + That is smaller than the first example with 5016 vectors, but still much too large to be found by accident.
-> 4\cdot25+1=101 | lines of the network
-> 31\cdot101+1=3132 | vectors after the lift
+> $4\cdot25+1=101$ | lines of the network
+> $31\cdot101+1=3132$ | vectors after the lift
 = jxa1zxr | block 6. The asymptotic argument
 A proof without numbers | One can see without calculating that examples must exist. | It also gives infinitely many. | tilt
 + The calculation for one example leaves the question whether it was luck. The argument of this section shows that it was not.
@@ -490,8 +490,8 @@ The idea | We look at very large $t$. | The dent gets deeper and deeper. | dent
 = tevfgt1t | By Corollary 3 the quotient W_{k-1}W_{k+1}/W_k^2 with k=r-2 grows with
 The dent has no limit | The quotient grows like $t^9/t^8=t$. | It can be made as large as we like. | dent
 + On the curve in the activity you see an almost straight line that rises for ever.
-> \text{quotient}\approx\tfrac{2t}{81} | from the largest terms
-> t=200:\ \approx4.9 | already larger than 4
+> $\text{quotient}\approx\tfrac{2t}{81}$ | from the largest terms
+> $t=200:\ \approx4.9$ | already larger than 4
 ~ ratio
 = 17rwwfrw | So choose t such that it is larger than 4.
 Choose it larger than 4 | The number 4 will leave enough room for a prime. | The next sentences explain why. | dent
@@ -499,7 +499,7 @@ Choose it larger than 4 | The number 4 will leave enough room for a prime. | The
 = zcmkzh1e | Then \frac{W_{k-1}}{W_k} is more than four times as large as \frac{W_k
 Room for the factor | The tilting factor must lie between the two quotients, and these differ by a factor of more than 4. | Now we need a prime in between. | tilt
 + Both quotients are the ends of the gap for the factor. Their ratio is exactly the quotient from the sentence before.
-> \tfrac{W_{k-1}}{W_k}\Big/\tfrac{W_k}{W_{k+1}}=\tfrac{W_{k-1}W_{k+1}}{W_k^2}\gt4 | the width of the gap
+> $\tfrac{W_{k-1}}{W_k}\Big/\tfrac{W_k}{W_{k+1}}=\tfrac{W_{k-1}W_{k+1}}{W_k^2}\gt4$ | the width of the gap
 = 360y741q | By a theorem of Chebyshev there is a prime number between x and 2x for
 Chebyshev’s theorem | Between 10 and 20 there are 11, 13, 17 and 19. | There is always a prime between a number and its double. | tilt
 + Pafnuty Chebyshev proved this in 1852. In the activity move $x$: there is always at least one golden point.
@@ -511,8 +511,8 @@ Choose the prime | Apply the theorem to half of the larger quotient. | It gives 
 = 1eu9pnlm | Then pW_k\lt W_{k-1} and pW_{k+1}>2W_k .
 Both inequalities hold | The second even holds with a factor of 2 to spare. | The factor takes care of the small extra terms. | tilt
 + The first inequality is clear, because $p$ is smaller than the larger quotient. For the second use that $p$ is larger than half of it.
-> p\gt\tfrac12\cdot\tfrac{W_{k-1}}{W_k}\gt\tfrac12\cdot4\cdot\tfrac{W_k}{W_{k+1}} | half of more than four times
-> p\,W_{k+1}\gt2W_k | multiply by $W_{k+1}$
+> $p\gt\tfrac12\cdot\tfrac{W_{k-1}}{W_k}\gt\tfrac12\cdot4\cdot\tfrac{W_k}{W_{k+1}}$ | half of more than four times
+> $p\,W_{k+1}\gt2W_k$ | multiply by $W_{k+1}$
 = czxo0g1e | With the lift for this p one gets a valley at k , as in our example.
 The valley | Lifting with this prime gives a counterexample. | No calculation with large numbers is needed. | tilt
 + So the calculation with $t=28$ was only an illustration. The existence of counterexamples follows without any large number.
@@ -536,9 +536,9 @@ The first case of Mason’s question | It asks for the inequality at rank 2 only
 = 99vm9i2a | In words: is the square of the number of lines at least the number of 
 In simple words | For points in space: lines squared against points times planes. For the four corners of a tetrahedron: $6^2\ge4\cdot4$. | You can test it with your own examples. | try-2
 + In a tetrahedron every three corners give a plane: 4 points, 6 lines, 4 planes.
-> 6^2=36 | lines squared
-> 4\cdot4=16 | points times planes
-> 36\ge16 | the inequality holds here
+> $6^2=36$ | lines squared
+> $4\cdot4=16$ | points times planes
+> $36\ge16$ | the inequality holds here
 = uubzav1w | A conjecture can be true for all examples that one can write down, and
 A lesson | All small examples supported the conjecture. | Only a very large one breaks it. | sum
 + In physics or medicine, too, a rule that has held in all observations may have an exception. Only a proof gives certainty.
@@ -584,18 +584,18 @@ Suppose there were fewer lines | We want to reach a contradiction. | $m$ is the 
 = q16mp71b | Then p\,d_i\gt m\,s_L , and hence p\,(m-d_i)\lt m\,(p-s_L) whenever i 
 Multiply the inequalities | From $p>m$ and $d_i\ge s_L$ we get $p\,d_i>m\,s_L$. Subtract both from $pm$. | The result is used in the sum below. | try-2
 + The inequality compares, for each pair of a point and a line that do not meet, two fractions. In the next formula these fractions are added.
-> p\gt m,\ d_i\ge s_L\Rightarrow p\,d_i\gt m\,s_L | multiply
-> pm-p\,d_i\lt pm-m\,s_L | subtract from $pm$
-> p(m-d_i)\lt m(p-s_L) | take out the factors
+> $p\gt m,\ d_i\ge s_L\Rightarrow p\,d_i\gt m\,s_L$ | multiply
+> $pm-p\,d_i\lt pm-m\,s_L$ | subtract from $pm$
+> $p(m-d_i)\lt m(p-s_L)$ | take out the factors
 = 1vpw4841p | Each point misses at least one line and each line misses at least one 
 No division by zero | $m-d_i$ and $p-s_L$ are both at least 1. | The fractions in the next line make sense. | try-2
 + If a point lay on all lines, two other points not on a common line with it would give a contradiction. If a line contained all points, that was excluded at the start.
 = eh7tt91e | 1=\sum_i\sum_{L\not\ni i}\frac1{p\,(m-d_i)}\gt\sum_L\sum_{i\notin L}\f
 Two ways to add up 1 | On the left each point $i$ contributes $\frac1p$, since it misses $m-d_i$ lines. On the right each line contributes $\frac1m$. Both sums are 1, but each fraction on the left is larger. | It cannot be true. | try-2
 + In the activity you see the table of points and lines. Add the rows, then the columns. Both times the total is 1.
-> \text{point }i:\ (m-d_i)\cdot\tfrac1{p(m-d_i)}=\tfrac1p | it misses $m-d_i$ lines
-> p\cdot\tfrac1p=1 | all points together
-> \text{line }L:\ (p-s_L)\cdot\tfrac1{m(p-s_L)}=\tfrac1m | it misses $p-s_L$ points
+> $\text{point }i:\ (m-d_i)\cdot\tfrac1{p(m-d_i)}=\tfrac1p$ | it misses $m-d_i$ lines
+> $p\cdot\tfrac1p=1$ | all points together
+> $\text{line }L:\ (p-s_L)\cdot\tfrac1{m(p-s_L)}=\tfrac1m$ | it misses $p-s_L$ points
 ~ ones
 = nkj8okg | This is impossible.
 Contradiction | $1>1$ is false. | So there are at least as many lines as points. | try-2
@@ -622,9 +622,9 @@ Approximate values | The small terms can be ignored. | The powers of 59 cancel. 
 = yolwmd2w | \frac{W'_{79}}{W'_{80}}\approx\frac{81{,}208{,}953}{59\cdot1{,}327{,}5
 The two quotients | The left neighbour is about 3.7 percent higher, the right one about 2.6 percent. | A shallow valley is enough to disprove the conjecture. | sum
 + In the activity you can see the same numbers: for $t=28$ and the factor 59 the outer bars are only a little higher than the middle one.
-> 59\cdot1{,}327{,}536=78{,}324{,}624 | the middle
-> \tfrac{81{,}208{,}953}{78{,}324{,}624}\approx1.037 | the left neighbour
-> \tfrac{1{,}362{,}074}{1{,}327{,}536}\approx1.026 | the right neighbour
+> $59\cdot1{,}327{,}536=78{,}324{,}624$ | the middle
+> $\tfrac{81{,}208{,}953}{78{,}324{,}624}\approx1.037$ | the left neighbour
+> $\tfrac{1{,}362{,}074}{1{,}327{,}536}\approx1.026$ | the right neighbour
 ~ tilt
 = 1lypq3be | block Reference
 Where the original can be found | This page is our own explanation of the paper. | Read the original for the authors’ own wording. | sum

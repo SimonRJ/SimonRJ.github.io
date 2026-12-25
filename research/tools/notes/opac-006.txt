@@ -33,7 +33,7 @@ The rule in one sentence | Picture numbered counters piled up on a long street. 
 + Example: from $\{2,5,9\}$ chip 2 goes left, chip 9 goes right, chip 5 stays.
 = pdgb3d1o | We prove that 4m-1 chips starting at the origin always end in sorted o
 A game that sorts by itself | Start with 3, 7, 11, 15, … chips on one spot. You may choose freely which site fires and which three chips take part. Whatever you choose, the chips finish in the right order from left to right. | This is the answer to OPAC-006. | film
-> 4\cdot1-1=3,\quad4\cdot2-1=7,\quad4\cdot3-1=11 | the sizes that always sort
+> $4\cdot1-1=3,\quad4\cdot2-1=7,\quad4\cdot3-1=11$ | the sizes that always sort
 ~ endings
 = 9lfmen3d | The proof compares the labeled process with an unlabeled one, bounds t
 The plan of the proof | First forget the numbers and study blank chips. Next show that small chips cannot stray too far to the right. Then look at the last moves of a game, which always have the same pattern. Drawn on squared paper, the pattern is a diamond. | Sections 2, 3 and 4 carry out these steps, and Section 5 joins them. | late
@@ -54,7 +54,7 @@ Chips have names | With 7 chips the numbers are $1,2,3,4,5,6,7$. The numbers nev
 + Chip 1 is the smallest. The numbers decide the direction of each chip in a move.
 = wpfcti1t | A move, or firing, picks a site with at least three chips, and any thr
 What a player may choose | There can be several sites with three or more chips. You choose one of them. If it holds more than three chips, you also choose which three. | With so much freedom it is surprising that the ending is always the same. | play
-> \binom73=\frac{7\cdot6\cdot5}{6}=35 | possible first moves with 7 chips
+> $\binom73=\frac{7\cdot6\cdot5}{6}=35$ | possible first moves with 7 chips
 + So even a small game can be played in a very large number of ways.
 = bxmdiq2a | The smallest of the three goes one step left, the largest goes one ste
 What happens in a move | Compare the three numbers. From $\{3,4,8\}$ chip 3 goes one step left, chip 8 one step right, and chip 4 stays where it is. So each move puts three chips in order locally. | It is a small sorting step. The question is whether many small steps sort everything. | play
@@ -73,16 +73,16 @@ It depends on how many chips | For some sizes every game ends in the same way. F
 ~ endings
 = dmdgiz25 | We let a computer play every possible game for small sizes and counted
 Trying everything | For few chips a computer can follow every possible choice. The table shows how many different final pictures were found for each number of chips. | Look for the entries equal to 1: they are the sizes 3, 7, 11. | try-0
-> 1,\ 3,\ 3,\ 13,\ 1,\ 29 | the numbers of endings for $3,4,5,6,7,8$ chips
+> $1,\ 3,\ 3,\ 13,\ 1,\ 29$ | the numbers of endings for $3,4,5,6,7,8$ chips
 + The value drops back to 1 at 3 and 7. That pattern is the theorem.
 ~ endings
 = 10cc6too | Start with 4m-1 chips at site 0.
 The assumption | $m$ can be $1,2,3,\dots$, so the pile has $3,7,11,\dots$ chips. | It is the only condition in the theorem. | film
-> n=4m-1\ \Rightarrow\ n+1=4m | so one more chip would make a multiple of 4
+> $n=4m-1\ \Rightarrow\ n+1=4m$ | so one more chip would make a multiple of 4
 ~ home
 = 1vmsjxw2i | Every game stops with one chip at each of the sites -m , 0 and m , and
 How the piles end up | For $m=2$ the seven chips end as $1,2,1,2,1$ on the sites $-2,-1,0,1,2$. In total we have $3$ single chips and $2(m-1)$ pairs, and $3+4(m-1)=4m-1$. | The first half of the theorem is about pile sizes only. | sweeps
-> 1+2(m-1)+1+2(m-1)+1=4m-1 | all chips are counted
+> $1+2(m-1)+1+2(m-1)+1=4m-1$ | all chips are counted
 ~ home
 = 1u7qclz25 | Read from left to right, the chips are in order: no chip has a smaller
 And they are sorted | Chips on the same site do not have an order between them. For $m=2$ the picture is $1\,|\,2\,3\,|\,4\,|\,5\,6\,|\,7$. | The second half is the difficult one. | film
@@ -121,37 +121,37 @@ The picture to remember | One extra chip starts a wave of moves that behaves lik
 + Follow the group of three in the picture: it walks to the left, again and again.
 = vzgcm31n | Let there be 3 chips at site 0 and 2 chips at each other site between 
 Before the broom starts | For $d=3$ the piles are $2,2,3,2,2$ on the sites $-2,\dots,2$. Beyond that the sites may hold anything smaller. | It is what we see just after a new chip has arrived. | sweeps
-> 3+2\cdot2(d-1)=4d-1 | chips between $-d$ and $d$
+> $3+2\cdot2(d-1)=4d-1$ | chips between $-d$ and $d$
 = 1rhdp3o | Play sweeps number 0,1,\dots,d-1 .
 How many sweeps | There are $d$ sweeps, numbered from 0. For $d=3$ they are sweeps 0, 1 and 2. | Each sweep starts one site further to the right. | sweeps
 + Sweep number $s$ always starts at site $s$. So each sweep starts one step further right.
 = 1jn4lga14 | Sweep s fires the sites s,s-1,\dots,s-d+1 , in this order.
 What one sweep does | Every sweep has $d$ moves and walks from right to left. For $d=3$ sweep 0 fires the sites $0,-1,-2$, sweep 1 fires $1,0,-1$ and sweep 2 fires $2,1,0$. | In total there are $d\cdot d$ moves. | sweeps
-> \text{sweep }0:\ 0,-1,-2;\quad\text{sweep }1:\ 1,0,-1;\quad\text{sweep }2:\ 2,1,0 | the nine moves for $d=3$
+> $\text{sweep }0:\ 0,-1,-2;\quad\text{sweep }1:\ 1,0,-1;\quad\text{sweep }2:\ 2,1,0$ | the nine moves for $d=3$
 = 8bqo0lp | Then all these moves are legal.
 Every move is allowed | Whenever it is the turn of a site, it holds three chips. | This has to be checked, because a site with two chips may not fire. | sweeps
 + A move is legal if its site holds at least three chips.
 = sq689g2z | At the end site 0 has 1 chip, the sites strictly between -d and d have
 After the last sweep | For $d=3$ the piles $2,2,3,2,2$ become $1,2,2,1,2,2,1$ on the sites $-3,\dots,3$. The three in the middle has turned into a one, and one chip has arrived at each end. | It tells us exactly what one new chip changes. | sweeps
-> 2,2,3,2,2\ \longrightarrow\ 1,2,2,1,2,2,1 | eleven chips before and after
+> $2,2,3,2,2\ \longrightarrow\ 1,2,2,1,2,2,1$ | eleven chips before and after
 = 1nql68c15 | When the first site of a sweep fires, it keeps 1 chip.
 A sweep begins | The first site has 3 chips. It sends one left and one right, so 1 stays behind. | We follow the piles site by site. | sweeps
-> 3-2=1 | one chip stays
+> $3-2=1$ | one chip stays
 = 1n66z1k1p | The next site to the left gets a third chip and fires, which sends 1 c
 The three travels to the left | The neighbour had 2 and receives 1, so it now has 3 and can fire. When it does, it sends a chip back to the right. | Like a row of dominoes, each firing makes the next one possible. | sweeps
-> 2+1=3,\quad3-2=1 | the neighbour receives one, then fires
+> $2+1=3,\quad3-2=1$ | the neighbour receives one, then fires
 = 9kbw4w11 | So every site that has been passed has 2 again.
 The street is repaired behind it | The first site had 1 and gets 1 back, which makes 2. The same happens at all other sites passed by the sweep. | After a sweep almost everything looks as before. | sweeps
-> 1+1=2 | the chip sent back repairs the pile
+> $1+1=2$ | the chip sent back repairs the pile
 = 18dk39u2c | The last site of the sweep keeps just 1, because nothing comes back fr
 The end of a sweep | The last site that fires keeps 1 chip. The site to its left, $s-d$, does not fire. It just receives a chip. | Two places have changed: here and on the far right. | sweeps
 + So after each sweep there is one weak place with a single chip. The next sweep will repair it.
 = zapne71n | On the right, site s+1 gains 1 and now has 3, so the next sweep can st
 The next start is ready | The first firing of the sweep sent a chip to the right. That site had 2 and now has 3. | So the next sweep can start one site further to the right. | sweeps
-> 2+1=3 | site $s+1$ is ready
+> $2+1=3$ | site $s+1$ is ready
 = 1svmt8f1k | The next sweep drops its chip on the site that had only 1, which makes
 The next sweep repairs the gap | The new sweep ends one site further right than the last one. Its left-going chip lands on the pile of 1 that the last sweep left. | So the single pile is not left behind but moves along. | sweeps
-> 1+1=2 | the weak place is repaired
+> $1+1=2$ | the weak place is repaired
 = 60qbq61u | The final sweep ends at site 0, which is left with 1 chip, and it give
 The last sweep | It ends at site 0, where the single pile stays. Its first move also sent a chip to site $d$ on the right. | Now all piles are as the lemma says. | sweeps
 + In between, all sites are back at two. This finishes the proof of the lemma.
@@ -165,19 +165,19 @@ Twos nearly everywhere | Between the ends every site holds two chips. Only the e
 ~ drop
 = 1b1czols | with 4b-1 chips: 1 chip at each of -b,0,b ;
 Remainder 3: three singles | For 7 chips, $b=2$: the picture is $1,2,1,2,1$. | It is the case of the main theorem. | sweeps
-> 3+2\cdot2(b-1)=4b-1 | three singles and $2(b-1)$ pairs
+> $3+2\cdot2(b-1)=4b-1$ | three singles and $2(b-1)$ pairs
 ~ drop
 = 1prl9klt | with 4b chips: 1 chip at each of -b and b ;
 Remainder 0: single ends | For 4 chips, $b=1$: the picture is $1,2,1$. For 8 chips it is $1,2,2,2,1$. | Here the middle holds two chips. | sweeps
-> 2+2(2b-1)=4b | two singles and $2b-1$ pairs
+> $2+2(2b-1)=4b$ | two singles and $2b-1$ pairs
 ~ drop
 = s5cihu12 | with 4b+1 chips: 1 chip at 0, and the ends \pm b have 2;
 Remainder 1: a single in the middle | For 5 chips, $b=1$: the picture is $2,1,2$. | The ends are full now. | sweeps
-> 1+2\cdot2b=4b+1 | one single and $2b$ pairs
+> $1+2\cdot2b=4b+1$ | one single and $2b$ pairs
 ~ drop
 = 1n1gt8x13 | with 4b+2 chips: no exception, and the ends are \pm b .
 Remainder 2: all twos | For 6 chips, $b=1$: the picture is $2,2,2$. | It is the fullest picture of this width. | sweeps
-> 2(2b+1)=4b+2 | $2b+1$ pairs
+> $2(2b+1)=4b+2$ | $2b+1$ pairs
 ~ drop
 = egc7bnw | One chip at site 0 is the case 4b+1 with b=0 .
 The start | A single chip at 0 does nothing. It fits the third pattern with $b=0$. | The proof goes from each number of chips to the next. | sweeps
@@ -185,7 +185,7 @@ The start | A single chip at 0 does nothing. It fits the third pattern with $b=0
 ~ drop
 = wpykt61a | If site 0 has 1 chip, a new chip makes it 2 and nothing fires.
 Step 1: the easy steps | A pile of 2 is quiet. So nothing else happens. | Every second step is of this kind. | sweeps
-> 1+1=2\lt3 | no move is possible
+> $1+1=2\lt3$ | no move is possible
 ~ drop
 = 1qz209cz | That leads from 4b-1 to 4b and from 4b+1 to 4b+2 .
 Which patterns are linked by easy steps | From $1,2,1,2,1$ (7 chips) we get $1,2,2,2,1$ (8 chips). From $2,1,2$ (5) we get $2,2,2$ (6). | Two of the four steps are done. | sweeps
@@ -196,18 +196,18 @@ Step 2: the broom | Now the middle has 3 and all sites next to it have 2. That i
 + The two patterns with two chips in the middle are $4b$ and $4b+2$.
 = vbe1ra15 | From 4b chips we take d=b , and the ends grow from 1 to 2.
 The ends fill up | From $1,2,1$ (4 chips) one more chip gives $1,3,1$ and then $2,1,2$ (5 chips). The sweep has $d=1$. | The width does not change here. | sweeps
-> 4b+1=4b+1 | the pattern “a single in the middle” appears
+> $4b+1=4b+1$ | the pattern “a single in the middle” appears
 = x2fbsj1a | From 4b+2 chips we take d=b+1 , and new ends with 1 chip appear.
 The picture grows wider | From $2,2,2$ (6 chips) one more gives $2,3,2$ and then $1,2,1,2,1$ (7 chips). Here $d=2$. | New sites are reached only in this step. | sweeps
-> 4b+2+1=4(b+1)-1 | the pattern “three singles” with the next $b$
+> $4b+2+1=4(b+1)-1$ | the pattern “three singles” with the next $b$
 = lhfo5bv | In both cases site 0 is left with 1 chip.
 The middle is reset | Both times the middle drops from 3 to 1. So the next chip will again be an easy step, and the cycle of four repeats. | Lemma 5 is proved. | sweeps
 + So every second chip starts the broom.
 ~ drop
 = xkjvd31d | With 4m-1 chips, site k fires exactly (m-¦k¦)^2 times, for -m\leq k\le
 Exactly how many moves | For $m=2$: site 0 fires $4$ times, sites $\pm1$ once each, and sites $\pm2$ never. That makes 6 moves in every game. | The square numbers will reappear in the diamond. | try-0
-> (2-0)^2=4,\quad(2-1)^2=1 | for $m=2$
-> 1+4+1=6 | moves in total
+> $(2-0)^2=4,\quad(2-1)^2=1$ | for $m=2$
+> $1+4+1=6$ | moves in total
 ~ odd
 = euy5f618 | Let f(k) be the number of moves at site k , and let 0\leq k\lt m .
 Count at the border between two sites | $f(k)$ is the unknown number of moves at $k$. By symmetry we only look at $k\ge0$. | We compare neighbouring sites. | sweeps
@@ -215,16 +215,16 @@ Count at the border between two sites | $f(k)$ is the unknown number of moves at
 ~ odd
 = 5cn5o220 | Each move at k sends one chip across the road from k to k+1 , and each
 Traffic across a border | Watch the line between $k$ and $k+1$. Every move at $k$ sends one chip across to the right. Every move at $k+1$ sends one back to the left. So $f(k)-f(k+1)$ chips are on the right side in the end. | A count of moves becomes a count of chips. | sweeps
-> f(k)-f(k+1) | chips that end up beyond $k$
+> $f(k)-f(k+1)$ | chips that end up beyond $k$
 + So the difference of two neighbouring numbers of moves can be read from the final piles.
 ~ odd
 = 5uwbhyw | In the end there are 2(m-k)-1 chips beyond k .
 How many chips are beyond k | The sites $k+1,\dots,m-1$ hold two chips each and site $m$ holds one. Together that is $2(m-k-1)+1=2(m-k)-1$, an odd number. | So $f(k)-f(k+1)$ is an odd number: $1,3,5,\dots$ | sweeps
-> 2(m-k-1)+1=2(m-k)-1 | an odd number
+> $2(m-k-1)+1=2(m-k)-1$ | an odd number
 ~ home
 = 141dl1r17 | Adding the odd numbers 1+3+5+\dots gives the square (m-k)^2 .
 Odd numbers build squares | Start from $f(m)=0$. Then $f(m-1)=1$, $f(m-2)=1+3=4$, $f(m-3)=1+3+5=9$. | It gives $(m-k)^2$ and proves Lemma 6. | sweeps
-> 1+3+5+7=16=4^2 | four odd numbers
+> $1+3+5+7=16=4^2$ | four odd numbers
 ~ odd
 = q25sgyl | block 3. The final diamond
 The last moves of every game | The beginning of a game can be chaotic, but the end is not. The last moves always fit into one fixed pattern. | It lets us study the final moves without knowing the beginning. | late
@@ -232,15 +232,15 @@ The last moves of every game | The beginning of a game can be chaotic, but the e
 ~ address
 = 1ejdujwy | Single out the last m-¦k¦ moves at each site k .
 Mark the late moves | At site 0 mark the last $m$ moves, at sites $\pm1$ the last $m-1$, and so on, down to the last one at $\pm(m-1)$. For $m=3$ that is $3+2+2+1+1=9$ moves. | These marked moves are the only ones we look at closely. | late
-> 4+2(3+2+1)=16=4^2 | late moves for $m=4$
+> $4+2(3+2+1)=16=4^2$ | late moves for $m=4$
 ~ address
 = 5ftq5i35 | Give them coordinates: (x,y) is a move at site x-y , the move (0,0) is
 Give each one an address | $(0,0)$ is the very last move at site 0. $(1,0)$ is the last at site 1, and $(0,1)$ the last at site $-1$. $(1,1)$ is the second last at site 0. | Smaller coordinates mean closer to the end. | late
-> (2,1):\ \text{site }2-1=1,\quad\min(2,1)=1 | the last but one move at site 1
+> $(2,1):\ \text{site }2-1=1,\quad\min(2,1)=1$ | the last but one move at site 1
 ~ address
 = 102fdbpt | The chosen moves have 0\leq x,y\leq m-1 .
 The range of addresses | Both coordinates run through $0,1,\dots,m-1$. So there are $m^2$ late moves. | For $m=3$ this gives the 9 moves counted above. | late
-> m\cdot m=m^2 | the number of late moves
+> $m\cdot m=m^2$ | the number of late moves
 ~ address
 = 1l9ta5kg | They form a diamond.
 Why it is called a diamond | Draw the $m\times m$ grid standing on a corner, with $(0,0)$ at the bottom and $x-y$ measured from left to right. The site is then the horizontal position. | The picture on the right shows it. | late
@@ -259,11 +259,11 @@ Never more than three | At this moment there is no choice of chips either: the s
 + With three chips present, all three are taken. So the player has no choice.
 = 4e89tqz | Let c_k be the final number of chips at site k .
 The bookkeeping | By Lemma 5, $c_0=1$, $c_k=2$ in between and $c_{\pm m}=1$. We count backwards from these final numbers. | It is like running a film in reverse. | late
-> c_0=1,\quad c_{\pm1}=2,\quad c_{\pm2}=1 | for $m=2$
+> $c_0=1,\quad c_{\pm1}=2,\quad c_{\pm2}=1$ | for $m=2$
 ~ home
 = 19jm7un1s | A move takes 2 chips away from its site, since the middle one stays, a
 What a move costs | Two chips leave and one stays. The site must have at least three before it can fire. | These two numbers, 2 and 3, drive the proof. | late
-> \text{before}=\text{after}+2 | for one move with no arrivals in between
+> $\text{before}=\text{after}+2$ | for one move with no arrivals in between
 ~ back
 = g1g8z2f | The bottom corner.
 Start with the very last move at 0 | We prove the lemma for $(0,0)$ first and then climb. | Every induction needs a starting point. | late
@@ -271,11 +271,11 @@ Start with the very last move at 0 | We prove the lemma for $(0,0)$ first and th
 ~ address
 = 10yxt6p2g | Just before its last move, site 0 has at most c_0+2=3 chips, because i
 Count backwards | At the end there is 1 chip. Before the last move there were 2 more, that is 3, unless some chips arrived after it. | So the site has at most 3 at this moment. | late
-> 1+2=3 | the most that can be there
+> $1+2=3$ | the most that can be there
 ~ back
 = h1doqx1o | More precisely it has 3 minus the number of neighbour moves still to c
 Later arrivals lower the count | Each neighbour move still to come will bring one more chip. So these chips were not yet there. | It gives an exact formula: 3 minus the number of such moves. | late
-> 3-1=2\lt3 | if one neighbour move were still to come
+> $3-1=2\lt3$ | if one neighbour move were still to come
 ~ back
 = 18nidex1q | It needs 3, so no neighbour move is still to come, and exactly 3 chips
 The site needs all three | To fire it must have 3. So the subtraction must be 0. That means the last move at site 0 comes after all moves of its two neighbours. | The claim holds at the bottom corner. | late
@@ -287,7 +287,7 @@ Climb along the edge | Next come the last moves at the sites $1,2,3,\dots$, one 
 ~ address
 = ph1etfi | Let 0\lt k\lt m , where c_k=2 .
 One of these sites | Site $k$ ends with two chips, so the count is slightly different from site 0. | We repeat the backwards count. | late
-> 2+2=4 | before the last move, if nothing arrives later
+> $2+2=4$ | before the last move, if nothing arrives later
 ~ back
 = 141d2vm1k | Suppose we know that the last move at k-1 comes after the last move at
 What we know already | From the previous step: the neighbour nearer to 0 makes its last move later than site $k$. | It is the induction assumption. | late
@@ -295,7 +295,7 @@ What we know already | From the previous step: the neighbour nearer to 0 makes i
 ~ address
 = 9qr2ne33 | Then just before that last move at k , the site has 2+2 chips minus th
 Count backwards again | At the end 2 chips, before the last move 2 more, so 4 minus the arrivals still to come. | One such arrival is certain, by the assumption. | late
-> 4-\text{(neighbour moves still to come)} | chips before the last move at $k$
+> $4-\text{(neighbour moves still to come)}$ | chips before the last move at $k$
 ~ back
 = j5hldpe | So it has at most 3.
 At most three | $4-1=3$. | Again the largest possible number is just enough. | late
@@ -303,7 +303,7 @@ At most three | $4-1=3$. | Again the largest possible number is just enough. | l
 ~ back
 = 1chbzlq1y | It needs 3, so exactly one neighbour move is still to come, and exactl
 So there is exactly one arrival | If there were two, the site would have only 2 chips and could not fire. So the only later neighbour move is the last one at $k-1$. | Every move at $k+1$ is therefore already over. | late
-> 4-2=2\lt3 | with two later arrivals the site could not fire
+> $4-2=2\lt3$ | with two later arrivals the site could not fire
 ~ back
 = 146qpa414 | This gives the claims for (k,0) and lets us go on to k+1 .
 Pass it on | We have learned that the last move at $k$ comes after the last move at $k+1$. This is the assumption needed for the next site. | The argument climbs the whole edge like a ladder. | late
@@ -319,7 +319,7 @@ Now the inside of the diamond | We take a move that has two moves below it in th
 ~ address
 = btokl01h | The next move at the site of (x,y) is (x-1,y-1) , and it finds exactly
 The next move at the same site | After $(x,y)$ the same site fires again at $(x-1,y-1)$. We know that it then has exactly 3 chips. | We work backwards from this number. | late
-> x-y=(x-1)-(y-1) | both moves are at the same site
+> $x-y=(x-1)-(y-1)$ | both moves are at the same site
 ~ address
 = 1vk50351d | In between, the neighbour moves (x-1,y) and (x,y-1) each bring a chip.
 Two chips arrive in between | The moves $(x-1,y)$ and $(x,y-1)$ happen on the two neighbouring sites after $(x,y)$ and before $(x-1,y-1)$. Each sends one chip to our site. | It follows from the claims for lower moves. | late
@@ -327,11 +327,11 @@ Two chips arrive in between | The moves $(x-1,y)$ and $(x,y-1)$ happen on the tw
 ~ address
 = yhvqkmr | If (x,y) finds c chips, then 3\geq c-2+2=c .
 A small calculation | Before the move: $c$ chips. After it: $c-2$. Then at least 2 arrive, which gives at least $c$. We know the result is 3, so $c\le3$. | The number is squeezed from above. | late
-> c-2+2=c\le3 | after the move, plus two arrivals
+> $c-2+2=c\le3$ | after the move, plus two arrivals
 ~ back
 = v3e5fn17 | So c=3 , and no other neighbour move happens in between.
 And from below | The move needs at least 3 chips, so $c$ is exactly 3. If a third chip had arrived in between, the total would be too large. | So we know precisely which neighbour moves lie in between. | late
-> c\ge3\text{ and }c\le3\ \Rightarrow\ c=3 | squeezed from both sides
+> $c\ge3\text{ and }c\le3\ \Rightarrow\ c=3$ | squeezed from both sides
 ~ back
 = 1yxbypm25 | In particular (x+1,y) , which comes just before (x,y-1) at its site, m
 The move above is already over | At the neighbouring site $(x+1,y)$ comes directly before $(x,y-1)$. As it is not in between, it must have happened before $(x,y)$. | It is the first claim of the lemma, and the proof is complete. | late
@@ -351,13 +351,13 @@ A tidy version of every game | First play all the ordinary moves, then all the d
 ~ address
 = fs6rx52r | After the rearranging, the picture just before the diamond has 3 chips
 The waiting picture | After the ordinary moves and before the diamond, the piles are $2,\dots,2,3,2,\dots,2$. This is exactly where the broom starts. | All games pass through the same pile sizes at this moment. | sweeps
-> 3+2\cdot2(m-1)=4m-1 | all chips are there
+> $3+2\cdot2(m-1)=4m-1$ | all chips are there
 = i31tig1g | The diamond itself is then played by the broom of Lemma 4 with d=m .
 The broom plays the diamond | The $m$ sweeps with $m$ moves each are exactly the $m^2$ late moves. | So the end of the game consists of sweeps, and we know them well. | sweeps
-> (s,k)\text{ with }0\le s\le m-1,\ s-m+1\le k\le s | sweep number and site
+> $(s,k)\text{ with }0\le s\le m-1,\ s-m+1\le k\le s$ | sweep number and site
 = n354qzm | Site k has m-¦k¦ diamond moves.
 Count the late moves at one site | It is the number we marked at the beginning: $m$ at site 0, $m-1$ at its neighbours, and so on. | We use it to calculate backwards. | late
-> m=4:\quad4,\ 3,\ 2,\ 1 | late moves at the sites $0,1,2,3$
+> $m=4:\quad4,\ 3,\ 2,\ 1$ | late moves at the sites $0,1,2,3$
 ~ address
 = d9svs013 | So before the diamond it had c_k+2(m-¦k¦)-(m-¦k-1¦)-(m-¦k+1¦) chips.
 Chips before the diamond | Start with the final number. Add 2 for each diamond move at the site and subtract 1 for each diamond move of a neighbour. | It is the general rule “before = after + sent − received”. | late
@@ -365,10 +365,10 @@ Chips before the diamond | Start with the final number. Add 2 for each diamond m
 ~ back
 = 1uu9y7317 | This is 1+2 for k=0 , it is 2 for 0\lt¦k¦\lt m , and it is 1-1=0 for ¦
 Put in the numbers | For site 0: $1+2m-2(m-1)=3$. For a site in between the last three terms cancel, and 2 remains. For the ends: $1-1=0$. | It gives the waiting picture $2,\dots,2,3,2,\dots,2$. | sweeps
-> 2+2(m-k)-(m-k+1)-(m-k-1)=2 | for a site with $0<k<m$
+> $2+2(m-k)-(m-k+1)-(m-k-1)=2$ | for a site with $0<k<m$
 = 18big21v | The broom of Lemma 4 is a legal way to play m sweeps of m moves, with 
 Compare with the broom | In $m$ sweeps of $m$ moves, site $k$ fires $m-|k|$ times. | The numbers agree with the diamond. | sweeps
-> m=4:\ \text{site }0\text{ is in all }4\text{ sweeps, site }1\text{ in }3 | count in the picture
+> $m=4:\ \text{site }0\text{ is in all }4\text{ sweeps, site }1\text{ in }3$ | count in the picture
 = zyq0ymq | These are all the diamond moves.
 Nothing is left over | Since the numbers agree at each site, the sweeps use up all diamond moves. | Lemma 8 is proved. | sweeps
 + So the end of every game can be studied by watching one fixed machine, the broom.
@@ -381,11 +381,11 @@ Choose a dividing line | We will do the argument for each $a$ separately. For $m
 ~ cut
 = 14du3zr19 | Call the 2a-1 smallest chips small and all others large.
 Two teams | For $a=2$ the small chips are $1,2,3$, and all others are large. Inside a team we no longer look at the numbers. | It makes the problem much simpler. | score
-> a=1:\ \{1\};\quad a=2:\ \{1,2,3\};\quad a=3:\ \{1,2,3,4,5\} | the small team grows by two
+> $a=1:\ \{1\};\quad a=2:\ \{1,2,3\};\quad a=3:\ \{1,2,3,4,5\}$ | the small team grows by two
 ~ home
 = 1miduow1t | The small chips belong on the sites -m,\dots,-m+a-1 , which have room 
 Where small chips belong | At the end site $-m$ has one place and each following site has two. The first $a$ sites have exactly as many places as there are small chips. For $m=3$, $a=2$: site $-3$ and site $-2$ hold $1+2=3$ chips. | If all small chips are there, the cut is in the right place. | score
-> 1+2(a-1)=2a-1 | places equal small chips
+> $1+2(a-1)=2a-1$ | places equal small chips
 ~ home
 = 15nqvazi | Call these sites home.
 Home | “At home” will always mean: on one of the first $a$ sites from the left. | It is a short word for a long condition. | score
@@ -401,7 +401,7 @@ When a small chip steps right | The chip that moves right is the largest of thre
 ~ shadow
 = 1et66k11m | If a large chip is among the three, the large one is thrown right inst
 A large chip protects the small ones | If one of the three is large, a large chip is the one that goes right. | So small chips drift to the left more easily. | crowd
-> \{1,2,9\}:\ 1\text{ left},\ 9\text{ right} | 9 is large, so no small chip goes right
+> $\{1,2,9\}:\ 1\text{ left},\ 9\text{ right}$ | 9 is large, so no small chip goes right
 ~ shadow
 = 51993cn | So large chips can only help.
 Large chips only help | In a game without large chips the small ones would spread more to the right. | This idea is used as a comparison. | crowd
@@ -437,11 +437,11 @@ The dangerous move | Three small chips on one site fire, so a small chip does go
 ~ shadow
 = dsnmz5w | In our list the places u to v have value i .
 Where they stand in the list | All small chips on site $i$ occupy a block of neighbouring places, from the $u$-th to the $v$-th. | There are at least three of them. | crowd
-> 2,\,0,\,0,\,0,\,-1 | here $i=0$, $u=2$ and $v=4$
+> $2,\,0,\,0,\,0,\,-1$ | here $i=0$, $u=2$ and $v=4$
 ~ shadow
 = 12bt73715 | After the move, place u holds i+1 and place v holds i-1 .
 How our list changes | The chip going right stands first in the block, and the one going left stands last. So the list is still in order. | Only two places have changed. | crowd
-> 2,\,0,\,0,\,0,\,-1\ \longrightarrow\ 2,\,1,\,0,\,-1,\,-1 | the example after the move
+> $2,\,0,\,0,\,0,\,-1\ \longrightarrow\ 2,\,1,\,0,\,-1,\,-1$ | the example after the move
 ~ shadow
 = os0mfv1f | If the shadow has more than i in place u , nothing needs to be done.
 First possibility | If the shadow already has a larger number in this place, it is still ahead after our move. | Then the shadow may rest. | crowd
@@ -453,7 +453,7 @@ Second possibility | The shadow has the same number there as we had. | Then it m
 ~ shadow
 = 1fjp2jr25 | Then it has i in all places from u to v , since its list goes down and
 The shadow has a block too | The shadow’s list goes down, and it is never below ours. Ours equals $i$ in these places, so the shadow is $i$ as well. | It has as many chips on this site as we do, or more. | crowd
-> i\le\text{shadow}\le i | squeezed between two equal numbers
+> $i\le\text{shadow}\le i$ | squeezed between two equal numbers
 ~ shadow
 = u04n3d1a | So it has at least three chips at site i and can fire there.
 So the shadow can fire | It has at least three chips there. | The shadow copies our move. | crowd
@@ -465,7 +465,7 @@ The first in its block | Places before $u$ hold numbers above $i$ in our list, s
 ~ shadow
 = 1o40mbcg | That one becomes i+1 .
 It moves up with us | In place $u$ both lists now hold $i+1$. | The shadow is still at least as large there. | crowd
-> i+1\le i+1 | the shadow is still not behind
+> $i+1\le i+1$ | the shadow is still not behind
 ~ shadow
 = 1kdkl5vw | Its last i , in place v or later, becomes i-1 .
 And one goes down | The last chip in the shadow’s block moves left. Its place is $v$ or later. | We check that this does no harm. | crowd
@@ -473,7 +473,7 @@ And one goes down | The last chip in the shadow’s block moves left. Its place 
 ~ shadow
 = 10hn6401n | In place v and later our list is at most i-1 now, so the shadow is sti
 No harm done | From place $v$ on our list is at most $i-1$. The shadow has at least $i-1$ in the place that went down. | The comparison survives every move, and Lemma 9 is proved. | crowd
-> i-1\le i-1 | equal at worst
+> $i-1\le i-1$ | equal at worst
 + All places are checked, so the induction step is complete.
 ~ shadow
 = 1ucxw0p1b | Lemma 5 tells us how far a blank game with c chips can reach.
@@ -486,62 +486,62 @@ The ends only fill up | A site that never fires never loses a chip. So the numbe
 ~ drop
 = 1jknfdf23 | Hence with 4b-1 or 4b chips there is never a chip beyond site b , and 
 The limit for these sizes | With 7 chips ($b=2$) no chip is ever beyond site 2, and at most one chip is ever on site 2. | These are the cases with single ends. | crowd
-> c=7=4\cdot2-1\ \Rightarrow\ b=2 | limit: site 2, at most one chip
+> $c=7=4\cdot2-1\ \Rightarrow\ b=2$ | limit: site 2, at most one chip
 ~ drop
 = 6569l51b | With 4b+1 or 4b+2 chips there is never a chip beyond b either.
 The limit for the other sizes | With 5 chips ($b=1$) no chip ever goes beyond site 1. | Now we know the range for every number of small chips. | crowd
-> c=5=4\cdot1+1\ \Rightarrow\ b=1 | limit: site 1
+> $c=5=4\cdot1+1\ \Rightarrow\ b=1$ | limit: site 1
 ~ drop
 = 15mxumv24 | In the waiting picture, for 0\leq l\leq a-1 , there are at most a-l-1 
 How many small chips lie far right | “Waiting picture” means the moment just before the diamond. For $a=3$ there are at most 2 small chips right of site 0, at most 1 right of site 1 and none right of site 2. | It says that small chips are already mostly on the left. | crowd
-> a=3:\ 2,\ 1,\ 0 | largest numbers right of the sites $0,1,2$
+> $a=3:\ 2,\ 1,\ 0$ | largest numbers right of the sites $0,1,2$
 = z7ld6k17 | Moreover, at least a-1 small chips are already at home.
 Many are already home | Of the $2a-1$ small chips at least $a-1$ have arrived. | It is the starting score for the final argument. | score
 + These are the chips already in place before the last sweeps begin.
 = 1sd236ll | There are 2a-1 small chips.
 Count the small chips | We apply the shadow lemma with $c=2a-1$. | Its result depends on whether $a$ is even or odd. | crowd
-> c=2a-1 | the size of the shadow game
+> $c=2a-1$ | the size of the shadow game
 ~ shadow
 = w1ox6f1r | By Lemma 9 none of them is beyond site a/2 , and if a is even, at most
 The furthest they can be | $2a-1$ is $4b-1$ if $a=2b$, and $4b+1$ if $a=2b+1$. In the first case the limit is site $b=a/2$ with at most one chip. In the second it is $b=(a-1)/2$. | It is the previous paragraph in terms of $a$. | crowd
-> a=4:\ c=7,\ b=2;\qquad a=3:\ c=5,\ b=1 | the limits $a/2$ and $(a-1)/2$
+> $a=4:\ c=7,\ b=2;\qquad a=3:\ c=5,\ b=1$ | the limits $a/2$ and $(a-1)/2$
 ~ drop
 = xo4naz15 | Suppose that at least a-l small chips are right of l .
 Suppose there were too many | We assume one chip more than the lemma allows and look for a contradiction. | A typical proof by contradiction. | crowd
 + $a-l$ is one more than the allowed $a-l-1$.
 = 16eonos22 | Each site there holds two chips, so one of them is at site l+\frac{a-l
 They need space | Every site right of 0 holds two chips in the waiting picture. So $a-l$ chips need at least $\frac{a-l}2$ sites, and one of them must be that far away. | It is the pigeonhole principle. | crowd
-> l+\frac{a-l}2=\frac{a+l}2 | start at $l$ and go half as many sites as there are chips
+> $l+\frac{a-l}2=\frac{a+l}2$ | start at $l$ and go half as many sites as there are chips
 = 17t4h0812 | If l\geq1 this is beyond a/2 , which is impossible.
 Too far away | $\frac{a+l}2$ is larger than $\frac a2$ if $l\ge1$. No small chip can be there. | The assumption was wrong in this case. | crowd
-> \frac{a+l}2\gt\frac a2\quad(l\ge1) | past the limit
+> $\frac{a+l}2\gt\frac a2\quad(l\ge1)$ | past the limit
 = qwq4ul2m | If l=0 , then the a chips would have to fill the sites 1,\dots,a/2 com
 The borderline case | For $l=0$ the $a$ chips would need all places up to site $\frac a2$, including two on the last one. Only one is allowed there. | Now the first claim holds for all $l$. | crowd
-> 2\cdot\frac a2=a | all these places would be needed, but the last site allows one chip only
+> $2\cdot\frac a2=a$ | all these places would be needed, but the last site allows one chip only
 = eggj6n1g | In the waiting picture the home sites -m+1,\dots,-m+a-1 hold 2(a-1) ch
 Count the places at home | In the waiting picture site $-m$ is still empty. The other home sites hold two chips each. | Some of these chips may be large. | score
 + Home has $a$ sites, but the first one, $-m$, is still empty.
-> 2(a-1) | chips on the other $a-1$ sites
+> $2(a-1)$ | chips on the other $a-1$ sites
 = 1ak3lxnn | How many of them can be large?
 How many strangers? | We want to show that at least half of the chips there are small. | So we need an upper limit for the large ones. | score
 + Every place not taken by a large chip is taken by a small one.
 = 13k7x6lm | There are 4m-2a large chips.
 The other team | $4m-1-(2a-1)=4m-2a$. | We apply the shadow lemma to them, with left and right exchanged. | crowd
-> m=4,\ a=3:\quad15-5=10 | large chips
+> $m=4,\ a=3:\quad15-5=10$ | large chips
 ~ home
 = 18xfc582i | By the mirror image of Lemma 9, they never pass site -m+\frac a2 to th
 Large chips cannot go too far left | Seen in a mirror, the large chips are the small ones. The lemma then gives a limit on the left side. | It is the same argument used twice. | crowd
-> c=4m-2a=4\left(m-\frac a2\right) | for even $a$ this is the case $4b$ with $b=m-\frac a2$
+> $c=4m-2a=4\left(m-\frac a2\right)$ | for even $a$ this is the case $4b$ with $b=m-\frac a2$
 ~ drop
 = 1ho5af1k | So the large chips at home fit on the last \lfloor a/2\rfloor home sit
 They fit on a few sites | Only the home sites nearest to the border can hold large chips, about half of them. | We multiply by two chips per site. | score
 + These are the home sites furthest to the right.
 = 1jfevm814 | That gives at most a-1 of them, for even and for odd a .
 At most a − 1 large chips | For odd $a$: $\frac{a-1}2$ sites with two chips each. For even $a$: $\frac a2$ sites, but one of them holds only one, so $a-1$. | Both cases give the same number. | score
-> a=3:\ 1\cdot2=2;\qquad a=4:\ 2+1=3 | both equal $a-1$
+> $a=3:\ 1\cdot2=2;\qquad a=4:\ 2+1=3$ | both equal $a-1$
 = 639r52t | The other a-1 chips or more are small.
 So the rest are small | $2(a-1)$ places minus at most $a-1$ large chips leaves at least $a-1$ small ones. | Lemma 10 is proved. | score
-> 2(a-1)-(a-1)=a-1 | small chips at home
+> $2(a-1)-(a-1)=a-1$ | small chips at home
 = tcfvl6l | block 5. Proof of Theorem 2
 The final sweeps bring everyone home | We follow the diamond moves with numbered chips and count how many small chips are home after each sweep. | It is the last step of the proof. | score
 + Press “Next sweep” and watch the score rise.
@@ -550,22 +550,22 @@ Play the broom with numbers | The pile sizes follow the pattern of Section 2. No
 + In the waiting picture no choices are left, so we can follow one fixed plan.
 = yxcx1e34 | At each stop the broom carries the smallest chip it has met so far to 
 What the broom does with the chips | At every site three chips are compared. The smallest travels on to the left, the middle one stays, and the largest goes one step back to the right. It is like one pass of bubble sort. | It explains why small chips are carried home. | sweeps
-> \{2,6,9\}:\ 2\text{ goes on},\ 6\text{ stays},\ 9\text{ goes back} | one stop of the broom
+> $\{2,6,9\}:\ 2\text{ goes on},\ 6\text{ stays},\ 9\text{ goes back}$ | one stop of the broom
 = dwwkljz | We follow the number of small chips at home.
 Keep a score | The score is the number of small chips on home sites. At the end it should be $2a-1$. | One number now measures progress. | score
-> a=3:\ \text{goal }5 | the score that means “all home”
+> $a=3:\ \text{goal }5$ | the score that means “all home”
 = p7a98jp | Let 1\leq a\leq m and 0\leq s\leq a-1 .
 The range | We fix a cut $a$ and look at the first $a$ sweeps. | After sweep $a-1$ all small chips should be home. | score
 + After $a$ sweeps the work for this cut is done.
 = cyla4g1b | After sweep s , at least a+s of the 2a-1 small chips are at home.
 The guaranteed score | Before any sweep it is at least $a-1$. After sweep 0 at least $a$, after sweep 1 at least $a+1$, and so on, up to $2a-1$. | Each sweep improves the guarantee by one. | score
-> a=3:\quad3,\ 4,\ 5 | the promised scores after sweeps 0, 1 and 2
+> $a=3:\quad3,\ 4,\ 5$ | the promised scores after sweeps 0, 1 and 2
 = 1ni6s7dx | Let k=a-m be the first site that is not home.
 The gate | Home ends at site $k-1$, and $k$ is the first site outside. Think of a gate between these two. | Only traffic through this gate changes the score. | score
-> m=4,\ a=3:\ k=-1 | home is the sites $-4,-3,-2$
+> $m=4,\ a=3:\ k=-1$ | home is the sites $-4,-3,-2$
 = 14a8zfzh | Sweep s passes site k .
 Every sweep comes past | Sweep $s$ runs from site $s$ to $s-m+1$, and $k=a-m$ lies in this range because $s\le a-1$. | So there is a chance to improve each time. | sweeps
-> s-m+1\le a-m\le s | because $s\le a-1$ and $a\le m$
+> $s-m+1\le a-m\le s$ | because $s\le a-1$ and $a\le m$
 = 1luf6dws | The score changes in only two ways.
 Only two events matter | Moves elsewhere do not carry chips through the gate. | We look at the gain and the loss. | score
 + This is like counting people in a room by watching its only door.
@@ -577,16 +577,16 @@ A loss | Site $k-1$ fires and its largest chip is small. This chip leaves home. 
 + It is the only way for the score to fall.
 = 18t7ae929 | That happens only if all three chips at k-1 are small, and one of them
 When a loss can happen | The largest of the three can be small only if all three are. One of these has just arrived from site $k$. | So the loss follows directly after a gain. | score
-> 3\text{ chips at }k-1=2\text{ old}+1\text{ new} | the new one came through the gate
+> $3\text{ chips at }k-1=2\text{ old}+1\text{ new}$ | the new one came through the gate
 = 1qtjm8qt | So a loss never comes without a gain.
 No loss without a gain | In every sweep the gain comes first. | At worst the score stays the same. | score
 + If the chip from $k$ had been large, the chip thrown back would be large too.
 = ebn07ms | So the score never falls in a sweep.
 The score never falls | Plus one and perhaps minus one: the total change is 0 or 1. | We still have to show that the guarantee goes up. | score
-> +1-1=0,\quad+1-0=1,\quad0 | the only possible changes
+> $+1-1=0,\quad+1-0=1,\quad0$ | the only possible changes
 = 3hafgy1a | By the sweep before, or by Lemma 10 if s=0 , it was at least a+s-1 .
 What we know before the sweep | The induction assumption gives $a+s-1$, one less than we need. | One more chip must come home, or the score was higher already. | score
-> a+s-1=a+(s-1) | the promise after sweep $s-1$; for $s=0$ it is $a-1$
+> $a+s-1=a+(s-1)$ | the promise after sweep $s-1$; for $s=0$ it is $a-1$
 = ubznwbv | If it was already more, we are finished.
 The easy case | If the score was at least $a+s$, it stays there. | Nothing more to prove here. | score
 + Because the score cannot fall in this sweep.
@@ -598,16 +598,16 @@ First show that there is a gain | We look for a small chip that the broom will m
 + A gain needs a small chip somewhere on the path of the broom before the gate.
 = p5rjebz | There are 2a-1-(a+s-1)=a-s small chips not at home.
 How many are still outside | $2a-1$ minus $a+s-1$ is $a-s$. As $s\le a-1$, this is at least 1. | At least one small chip has to be somewhere on the right of the gate. | score
-> 2a-1-a-s+1=a-s | the small chips outside
+> $2a-1-a-s+1=a-s$ | the small chips outside
 = 5yx2uo1c | Earlier sweeps have not touched the sites to the right of s .
 The far right is untouched | Sweep $s-1$ sent a chip to site $s$, but nothing has crossed beyond it. | So the count for the waiting picture is still valid there. | sweeps
 + So right of site $s$ the chips are still those of the waiting picture.
 = 4bj6tm12 | So by Lemma 10 at most a-s-1 small chips are there.
 Few are on the far right | Lemma 10 with $l=s$ says at most $a-s-1$ small chips lie right of site $s$. | It is one less than the number outside. | crowd
-> l=s:\quad a-s-1 | the limit from Lemma 10
+> $l=s:\quad a-s-1$ | the limit from Lemma 10
 = ns4q9116 | Hence at least one small chip is on the sites k,\dots,s .
 So one is within reach | $a-s$ are outside, and at most $a-s-1$ are out of reach. At least one lies between the gate and the start of the sweep. | The broom will come past this chip. | score
-> (a-s)-(a-s-1)=1 | at least one is within reach
+> $(a-s)-(a-s-1)=1$ | at least one is within reach
 = f220911m | The broom meets it and carries it, or another small chip, across the g
 The broom brings one home | The broom always carries the smallest chip it has met. Once it has met a small one, it carries a small one until the gate. | So the gain is certain. | sweeps
 + The chip carried at the gate is the smallest so far. So it is at most as large as the small chip that was met.
@@ -616,7 +616,7 @@ Then deal with a loss | We must show that even with a loss the target is reached
 + A gain followed by a loss would leave the score at $a+s-1$, one too few. We show that this cannot happen.
 = 17xlaqf16 | Then site k-1 fired in this sweep, which means s\leq a-2 .
 When site k − 1 takes part | The sweep has to be long enough to pass site $k-1$ as well. This gives the condition on $s$. | It allows us to use the lemma for a smaller number. | sweeps
-> s-m+1\le k-1=a-m-1\ \Rightarrow\ s\le a-2 | the sweep must reach site $k-1$
+> $s-m+1\le k-1=a-m-1\ \Rightarrow\ s\le a-2$ | the sweep must reach site $k-1$
 = 1qnw1aa1j | The three chips there were all small, and the middle one stayed on k-1
 What was there | A loss means that three small chips were at $k-1$. One went on to the left, one back, and one stayed. | The one that stayed will be counted. | score
 + The middle one is important: it is a small chip that is certainly at home.
@@ -625,10 +625,10 @@ The same lemma with a smaller team | Move the cut one step to the left: $a-1$ in
 + This is an induction on $a$. For $a=1$ no loss is possible, so there is nothing to check.
 = 1l22z5p1w | It says that after sweep s , at least (a-1)+s of the 2a-3 smallest chi
 What it tells us | At least $a+s-1$ of the $2a-3$ smallest chips are on the sites up to $k-2$. | These are all small chips for the original cut too. | score
-> (a-1)+s=a+s-1 | the promise for the smaller team
+> $(a-1)+s=a+s-1$ | the promise for the smaller team
 = 1okrc21e | Add the small chip on k-1 , and at least a+s small chips are at home.
 One more makes the target | Those $a+s-1$ chips and the one that stayed on $k-1$ are $a+s$ small chips at home. | The lemma holds in every case. | score
-> (a+s-1)+1=a+s | the target
+> $(a+s-1)+1=a+s$ | the target
 + The chip on $k-1$ is not among those counted before, because they lie further left.
 = 1wrqagqf | Proof of Theorem 2.
 Put everything together | We have the pile sizes, the diamond and the score. | Now the theorem follows. | film
@@ -640,13 +640,13 @@ The pile sizes | They are $1,2,\dots,2,1,2,\dots,2,1$, the first claim of the th
 ~ home
 = 10mwxot2b | For each a from 1 to m , Lemma 11 with s=a-1 says that all 2a-1 smalle
 All small chips are home, for each cut | With $s=a-1$ the guarantee is $a+(a-1)=2a-1$, and that is the whole team. | It holds for $a=1,2,\dots,m$. | score
-> a+(a-1)=2a-1 | the whole team
+> $a+(a-1)=2a-1$ | the whole team
 = hj84qzr | Later sweeps do not go back there.
 They stay there | Sweep $s$ ends at site $s-m+1$ and drops a chip at $s-m$. So sweeps after number $a-1$ do not touch the home sites. | What has been sorted stays sorted. | sweeps
-> s\ge a\ \Rightarrow\ s-m\ge-m+a | the leftmost site touched by sweep $s$
+> $s\ge a\ \Rightarrow\ s-m\ge-m+a$ | the leftmost site touched by sweep $s$
 = 1bapu6f1o | So the smallest chip is on -m , the next two are on -m+1 , and so on u
 Read off the left half | $a=1$: chip 1 is on site $-m$. $a=2$: chips $1,2,3$ are on the first two sites, so 2 and 3 are on $-m+1$. And so on. | Each cut fixes two more chips. | score
-> \{1,2,3\}\setminus\{1\}=\{2,3\} | what is new when the cut moves from $a=1$ to $a=2$
+> $\{1,2,3\}\setminus\{1\}=\{2,3\}$ | what is new when the cut moves from $a=1$ to $a=2$
 ~ home
 = ujcl9u18 | The mirror image of the argument sorts the right half.
 The right half | Exchange left and right and small and large. The rules stay the same. | So the largest chips are in order too. | film
@@ -654,7 +654,7 @@ The right half | Exchange left and right and small and large. The rules stay the
 ~ home
 = 6srnlo1d | The one chip that is left is the middle chip, and it is on site 0.
 The chip in the middle | Chip number $2m$ is the only one left, and site 0 is the only place left. | The theorem is proved. | film
-> 4m-1-2(2m-1)=1 | chips that are left
+> $4m-1-2(2m-1)=1$ | chips that are left
 ~ home
 = 1nftgb6z | block 6. Other numbers of chips and remarks
 What about other sizes? | The section explains why the argument breaks down for other numbers of chips and reports two small remarks about the published paper. | It shows where the special number $4m-1$ was used. | try-0
@@ -678,15 +678,15 @@ The place is taken | The site furthest to the left never fires. So a wrong chip 
 ~ drop
 = 1g61p3y13 | Now the last move of the game may find four chips.
 Too many chips at the end | If the last firing site has four chips, you may choose which three take part. | In the sorted sizes there was never such a choice. | play
-> \binom43=4 | four different choices for the last move
+> $\binom43=4$ | four different choices for the last move
 ~ endings
 = gvvny1q | You choose three of them, and a bad choice leaves two chips in the wro
 One bad choice is enough | A chip that stays behind can end up on the wrong side of another. | So confluence fails. | play
-> \{1,2,3,4\}:\ \text{fire }1,2,3\ \Rightarrow\ 4\text{ stays left of }3 | an example
+> $\{1,2,3,4\}:\ \text{fire }1,2,3\ \Rightarrow\ 4\text{ stays left of }3$ | an example
 ~ endings
 = 1m8tu362j | If each move takes 3r chips, moves r left and r right and leaves r beh
 A more general game | Instead of three chips, $3r$ chips fire together: the $r$ smallest go left and the $r$ largest go right. For $r=2$ six chips take part. | The theorem holds for the starting numbers $r(4m-1)$. | film
-> r=2:\quad6,\ 14,\ 22,\ \dots | sizes that sort when six chips fire together
+> $r=2:\quad6,\ 14,\ 22,\ \dots$ | sizes that sort when six chips fire together
 ~ bundle
 = j9cd6m1r | The paper notes that the proof is the same with chips replaced by bund
 Why it is the same | Treat $r$ chips as one bundle. All counts in the proof are multiplied by $r$. | No new idea is needed. | film
@@ -694,7 +694,7 @@ Why it is the same | Treat $r$ chips as one bundle. All counts in the proof are 
 ~ bundle
 = 831x3o1n | The paper gives numbers to the chips so that most numbers are used twi
 Another way of numbering | In the published version the chips are numbered from $-m$ to $m$ according to their final site, so chips that end together share a number. | It matters for the next remarks. | film
-> -2,\ -1,-1,\ 0,\ 1,1,\ 2 | the names of the 7 chips for $m=2$
+> $-2,\ -1,-1,\ 0,\ 1,1,\ 2$ | the names of the 7 chips for $m=2$
 ~ home
 = qr4j662n | Its Lemma 3.10 adds that, on certain extreme sites, at most one of two
 An extra statement in the paper | It speaks about two equal chips on the sites furthest out during the game. | We tested it with a computer. | play
@@ -710,7 +710,7 @@ All at one site | Only the pile at 0 is used. | It keeps the example simple. | p
 ~ eleven
 = 1c30dcqw | They use the chips -3,-2,0 , then 1,2,3 , then 1,2,2 .
 The three moves | First $-2$ (one of the pair) and $-3$ with $0$: $-3$ goes left and $0$ goes right. Then $1,2,3$: $1$ goes left and $3$ goes right. Then $1,2,2$: the other $1$ goes left. | You can follow it with eleven pieces of paper. | play
-> \{-3,-2,0\},\ \{1,2,3\},\ \{1,2,2\} | the chips that fire
+> $\{-3,-2,0\},\ \{1,2,3\},\ \{1,2,2\}$ | the chips that fire
 ~ eleven
 = r95aam11 | After that both chips numbered 1 are on site -1 .
 The result | The two chips with the number 1 have both gone to site $-1$. | It contradicts the extra statement. | play
@@ -737,7 +737,7 @@ A general argument | It works on any network of sites and not only on a street. 
 ~ twogames
 = 104f1hh1r | Let one game from a given start stop after firing each site i exactly 
 A finished game as a reference | We take one game that has stopped and write down how often each site fired: the numbers $t_i$. | All other games will be compared with it. | sweeps
-> m=2:\ t_{-1}=1,\ t_0=4,\ t_1=1 | the numbers for 7 chips
+> $m=2:\ t_{-1}=1,\ t_0=4,\ t_1=1$ | the numbers for 7 chips
 ~ twogames
 = 1iqawl01p | Then no legal game from the same start ever fires a site i more than t
 No game does more | In any other game no site can fire more often than in the finished one. | It is known as the least action principle. | sweeps
@@ -753,11 +753,11 @@ The situation just before | Site $i$ has used up its limit exactly. Its neighbou
 ~ twogames
 = 1r80mxu2t | So site i holds at most as many chips as at the end of the finished ga
 It cannot have more chips than at the end | It has sent away as many chips as in the finished game. It has received at most as many, as its neighbours have fired at most as often. | So its pile is not larger than the final pile. | sweeps
-> \text{chips}=\text{start}-2t_i+\text{arrivals} | arrivals are at most those of the finished game
+> $\text{chips}=\text{start}-2t_i+\text{arrivals}$ | arrivals are at most those of the finished game
 ~ twogames
 = uwwhn214 | But there it holds at most 2 chips and cannot fire.
 Two chips are not enough | In a finished game each pile has at most 2 chips. | A site with 2 chips cannot fire. | sweeps
-> 2\lt3 | too few to fire
+> $2\lt3$ | too few to fire
 ~ drop
 = fk1ya1k | This is a contradiction.
 Contradiction | The forbidden move is impossible. | Lemma 12 is proved. | sweeps
@@ -765,11 +765,11 @@ Contradiction | The forbidden move is impossible. | Lemma 12 is proved. | sweeps
 ~ twogames
 = 1yy4e0q23 | If two games stop, the lemma applied both ways shows that they fire ev
 Two finished games | The first cannot do more than the second, and the second cannot do more than the first. | So both fire each site the same number of times. | sweeps
-> t_i\le t_i'\text{ and }t_i'\le t_i\ \Rightarrow\ t_i=t_i' | for every site
+> $t_i\le t_i'\text{ and }t_i'\le t_i\ \Rightarrow\ t_i=t_i'$ | for every site
 ~ twogames
 = apcmxt14 | The final picture depends only on these numbers.
 The same moves give the same piles | The final pile at a site is: start, minus 2 for each own move, plus 1 for each neighbour move. The order does not matter. | All finished games have the same final picture. | sweeps
-> m=2,\ \text{site }0:\ 7-2\cdot4+1+1=1 | start, own moves, moves of both neighbours
+> $m=2,\ \text{site }0:\ 7-2\cdot4+1+1=1$ | start, own moves, moves of both neighbours
 ~ twogames
 = i2ylsft | So it remains to see that games stop.
 One thing is left | We must exclude games that go on for ever. | The next lemma does this. | sweeps
@@ -777,7 +777,7 @@ One thing is left | We must exclude games that go on for ever. | The next lemma 
 ~ energy
 = 61az6617 | From n chips at site 0 every game has at most 2n^3 moves.
 A limit for the length | For 3 chips the limit is 54, although the game takes just one move. The bound is generous, but it is finite. | So every game stops. | sweeps
-> n=3:\ 2\cdot27=54;\qquad n=7:\ 2\cdot343=686 | the limits; the real numbers are 1 and 6
+> $n=3:\ 2\cdot27=54;\qquad n=7:\ 2\cdot343=686$ | the limits; the real numbers are 1 and 6
 ~ energy
 = 98vl9n1g | Consider two neighbouring sites i and i+1 , one of which has fired.
 Follow two neighbours | We ask whether both sites can be empty later in the game. | It will show that the chips cannot spread too thinly. | sweeps
@@ -793,30 +793,30 @@ Never both empty | Once a site has fired, it and its neighbour are never empty a
 + Later moves do not change this, because the same argument can be made at every moment.
 = bqnbrm2x | Hence there are never two empty neighbouring sites between occupied on
 The chips stay close together | Between the leftmost and the rightmost chip at most every second site is empty. So $n$ chips cover at most $2n-1$ sites. | No chip can wander far away. | sweeps
-> n\text{ occupied}+(n-1)\text{ gaps}=2n-1 | the widest possible spread
+> $n\text{ occupied}+(n-1)\text{ gaps}=2n-1$ | the widest possible spread
 = mg4c6jp | Let x_1,\dots,x_n be the positions.
 Watch the positions | $x_1$ is the position of the first chip, and so on. All are 0 at the start. | We look for a quantity that grows with each move. | play
 + Now each position is treated as a number that we can add and square.
 ~ energy
 = gjoydz17 | A move replaces two of them, both equal to x , by x-1 and x+1 .
 A move in numbers | Two chips at $x$ go to $x-1$ and $x+1$. The third does not move. | The sum $x+x$ equals $(x-1)+(x+1)$. | play
-> x,\ x\ \longrightarrow\ x-1,\ x+1 | the two chips that travel
+> $x,\ x\ \longrightarrow\ x-1,\ x+1$ | the two chips that travel
 ~ energy
 = 1yd95ne1m | The sum of all positions stays 0, so the span contains 0 and all ¦x_i¦
 The balance point stays at 0 | The sum of all positions never changes. So the chips can never all be on one side of 0, and none is further away than $2n-2$. | It gives a limit for each position. | play
-> (x-1)+(x+1)=2x | the sum does not change
+> $(x-1)+(x+1)=2x$ | the sum does not change
 ~ energy
 = gx2itw16 | The sum of the squares grows by exactly (x-1)^2+(x+1)^2-2x^2=2 .
 A quantity that always grows | Add the squares of all positions. For $x=3$: $2^2+4^2-2\cdot3^2=4+16-18=2$. Each move adds exactly 2. | Something that grows by 2 each time and has a limit must stop. | play
-> x^2-2x+1+x^2+2x+1-2x^2=2 | the terms with $x$ cancel
+> $x^2-2x+1+x^2+2x+1-2x^2=2$ | the terms with $x$ cancel
 ~ energy
 = 1qmso26o | It never exceeds n(2n-2)^2\lt4n^3 .
 Its limit | There are $n$ chips, each at a distance of at most $2n-2$ from 0. | So the sum of squares is less than $4n^3$. | play
-> n(2n-2)^2=4n(n-1)^2\lt4n^3 | an upper limit for the sum of squares
+> $n(2n-2)^2=4n(n-1)^2\lt4n^3$ | an upper limit for the sum of squares
 ~ energy
 = 1r8maaqr | So there are fewer than 2n^3 moves.
 Divide by two | Each move uses up 2 of the available amount. | The lemma is proved, and so is Fact 3. | sweeps
-> \frac{4n^3}2=2n^3 | each move uses 2
+> $\frac{4n^3}2=2n^3$ | each move uses 2
 + The proof is complete: every game stops.
 ~ energy
 = pyypjz10 | The same function counts the moves exactly.
@@ -825,11 +825,11 @@ A bonus | The sum of squares is not only a limit. It tells us the exact number o
 ~ energy
 = dtytth1m | In the final picture for 4m-1 chips the sum of squares is 2m^2+4\sum_{
 Compute it for the final picture | The two single chips at $\pm m$ give $2m^2$. The four chips at $\pm k$ give $4k^2$. For $m=2$: $8+4=12$. | Half of this is the number of moves. | sweeps
-> m=3:\ 2\cdot9+4(1+4)=38 | for 11 chips
+> $m=3:\ 2\cdot9+4(1+4)=38$ | for 11 chips
 ~ energy
 = 1ydz9492c | Half of it is m^2+\frac{(m-1)m(2m-1)}3=\frac{m(2m^2+1)}3 , in agreemen
 Both counts agree | For $m=2$: $\frac{2\cdot9}3=6$, and Lemma 6 gives $1+4+1=6$. For $m=3$: $\frac{3\cdot19}3=19$, and $1+4+9+4+1=19$. | Two independent calculations with the same answer are a good sign. | sweeps
-> \frac{38}2=19 | the number of moves with 11 chips
+> $\frac{38}2=19$ | the number of moves with 11 chips
 ~ odd
 = 1sfjh3yg | block 8. Small cases
 See it fail | Two small sizes are worked out completely. | You can play them yourself. | try-0
@@ -837,7 +837,7 @@ See it fail | Two small sizes are worked out completely. | You can play them you
 ~ endings
 = 1whvkrfy | Site 0 fires once and then holds two chips.
 Four chips: one single move | From 4 chips one move leaves 2 at the middle, and the game is over. | So we only have to choose three out of four chips. | try-0
-> 4-2=2 | chips left at site 0
+> $4-2=2$ | chips left at site 0
 ~ endings
 = bnz2q220 | The three possible endings are 1\,¦\,23\,¦\,4 , \ 1\,¦\,24\,¦\,3 and 2
 The three endings | Only the first, $1\,|\,2\,3\,|\,4$, is sorted. In the second, 4 stays in the middle although 3 is on the right. | It shows the failure in the smallest possible case. | try-0
@@ -845,27 +845,27 @@ The three endings | Only the first, $1\,|\,2\,3\,|\,4$, is sorted. In the second
 ~ endings
 = 13ha2tg2o | The first move may use 1, 2, 3 (then 3 goes right and 4 stays), 2, 3, 
 Which choice gives which ending | Firing $1,2,3$ sends 3 to the right, so 4 is left behind. Firing $2,3,4$ sends 2 to the left, so 1 is left behind. The other two choices give the sorted picture. | All four choices are covered. | try-0
-> \{1,2,4\},\ \{1,3,4\} | the two choices that lead to the sorted ending
+> $\{1,2,4\},\ \{1,3,4\}$ | the two choices that lead to the sorted ending
 ~ endings
 = vmjvo16 | Now site 0 fires twice, and at the end one chip is left.
 Five chips: two moves | After the second move one chip remains at 0. | There are more choices, but still few. | try-0
-> 5-2-2=1 | chips left at site 0
+> $5-2-2=1$ | chips left at site 0
 ~ endings
 = 1b2028sv | The endings are 12\,¦\,3\,¦\,45 , \ 12\,¦\,4\,¦\,35 and 13\,¦\,2\,¦\,4
 Again three endings | The first is sorted. The other two have a wrong chip in the middle. | The bars separate the sites $-1$, $0$ and $1$. | try-0
-> 12\,|\,3\,|\,45 | the sorted one: chips 1 and 2, then 3, then 4 and 5
+> $12\,|\,3\,|\,45$ | the sorted one: chips 1 and 2, then 3, then 4 and 5
 ~ endings
 = ztnj3c17 | For the second one, fire 1, 2, 3 first: 3 goes right, 2 stays.
 How to reach the second ending | From $1,2,3,4,5$ fire $1,2,3$: chip 1 goes left, chip 3 goes right. | Now chip 3 is on the right side for good. | try-0
-> 0:\{2,4,5\},\quad-1:\{1\},\quad1:\{3\} | after the first move
+> $0:\{2,4,5\},\quad-1:\{1\},\quad1:\{3\}$ | after the first move
 ~ endings
 = 1olu80e13 | Then 2, 4, 5 are left at 0, and 2 goes left, 5 goes right.
 The second move | The three chips at 0 are $2,4,5$, and all of them take part. Chip 4 is the middle one and stays. | The game is over. | try-0
-> -1:\{1,2\},\quad0:\{4\},\quad1:\{3,5\} | after the second move
+> $-1:\{1,2\},\quad0:\{4\},\quad1:\{3,5\}$ | after the second move
 ~ endings
 = 110wczop | Chip 4 ends to the left of chip 3.
 The mistake | 4 is at 0 and 3 is at 1. So a larger chip is to the left of a smaller one. | The picture is not sorted. | try-0
-> 4\gt3\text{ but }0\lt1 | the larger number is further left
+> $4\gt3\text{ but }0\lt1$ | the larger number is further left
 ~ cut
 = 1rg2xdr1b | In both cases only neighbours in the order are exchanged.
 Only small errors here | In these examples two chips with neighbouring numbers have changed places. | For larger sizes worse errors are possible. | try-0
@@ -873,7 +873,7 @@ Only small errors here | In these examples two chips with neighbouring numbers h
 ~ endings
 = 1yovlvd2s | For larger sizes that are not of the form 4m-1 the numbers of differen
 It gets wild | The number of possible endings grows fast with the number of chips, except for the sizes in the theorem. | It makes the theorem look even more special. | try-0
-> 13\text{ endings for }6\text{ chips},\ 29\text{ for }8 | found by trying all moves
+> $13\text{ endings for }6\text{ chips},\ 29\text{ for }8$ | found by trying all moves
 ~ endings
 = 1k9b2uqt | A formula for them is not known to us.
 An open question | We could not find a known formula for the number of endings. | It might be a nice problem to explore. | try-0
@@ -897,7 +897,7 @@ What a move really does | It compares three chips and puts them in the order lef
 ~ cut
 = 83wwds2p | If we replace each number x by 0 or 1, according to whether x\leq c , 
 Numbers become zeros and ones | Choose a cut $c$. Replace each number up to $c$ by one symbol and each larger number by the other. A move on the numbers is then also a correct move on the symbols. | So the simple game follows the real one step by step. | score
-> c=2:\ \{1,2,4\}\to\{0,0,1\} | the largest is still the largest
+> $c=2:\ \{1,2,4\}\to\{0,0,1\}$ | the largest is still the largest
 ~ cut
 = gw9luk1y | A final picture is sorted exactly if for each c its picture of zeros a
 Sorted for every cut means sorted | If a larger chip were to the left of a smaller one, a cut between their numbers would reveal it. | So it is enough to look at all the cuts. | score

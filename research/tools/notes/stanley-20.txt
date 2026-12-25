@@ -79,8 +79,8 @@ The usual name | Poset is short for “partially ordered set”: some pairs are 
 = 60l70f1f | An allowed order is a list of all tasks that respects the rules.
 Allowed orders | With the rules “1 before 2” and “3 before 4” there are 6 of them: 1234, 1324, 1342, 3124, 3142, 3412. | They are the objects that we count. | merge
 + Switch the rules on and off in the picture. More rules leave fewer orders.
-> 4\cdot3\cdot2\cdot1=24 | all orders of four tasks without rules
-> 24:2:2=6 | each of the two rules keeps one half
+> $4\cdot3\cdot2\cdot1=24$ | all orders of four tasks without rules
+> $24:2:2=6$ | each of the two rules keeps one half
 ~ rules
 = 1edmh481j | A drop in a list is a place where a number is followed by a smaller on
 A drop | Read the list from left to right and compare neighbours. Each time the number gets smaller you have found a drop. | It is our score, often called a descent. | merge
@@ -97,13 +97,13 @@ Collect the scores | We do not only want the number of allowed orders, but also 
 = 17l1xz814 | W(t)=\sum_{\text{allowed orders}}t^{\text{number of drops}}.
 The W-polynomial | Each allowed order contributes $t$ to the power of its number of drops. For the six orders above: 1234 has 0 drops, 3142 has 2, and the other four have 1. So the sum is $1+4t+t^2$. | It is the polynomial in the conjecture. | corners
 + The letter $t$ is only a tag. $4t$ means: four lists with one drop.
-> W(t)=1+4t+t^2 | the two rules “1 before 2” and “3 before 4”
-> W(1)=1+4+1=6 | setting $t=1$ counts all lists
+> $W(t)=1+4t+t^2$ | the two rules “1 before 2” and “3 before 4”
+> $W(1)=1+4+1=6$ | setting $t=1$ counts all lists
 ~ rules
 = pyi3ka1d | For each poset with numbers all zeros of W(t) are real numbers.
 The conjecture | Whatever tasks, rules and numbering you choose, solving $W(t)=0$ gives only real numbers and no complex ones. For $1+4t+t^2$ the solutions are $-2\pm\sqrt3$, both real. | It was believed for more than 25 years. | compare
-> 1+4t+t^2=0 | the example
-> t=-2\pm\sqrt3\approx-0.27,\ -3.73 | two real numbers
+> $1+4t+t^2=0$ | the example
+> $t=-2\pm\sqrt3\approx-0.27,\ -3.73$ | two real numbers
 ~ rules
 = n0ndx8k | Real zeros are valuable.
 Why anyone cares | Knowing that all zeros are real tells you a lot about the coefficients. | The next sentence says what. | try-0
@@ -135,7 +135,7 @@ Start without the extra rule | For two separate queues everything can be compute
 ~ hill
 = ye92dm28 | Our first poset consists of two queues: 1 before 2 before … before m ,
 Two queues | For $m=2$, $n=3$ the queues are $1,2$ and $3,4,5$. Inside each queue the order is fixed. | It is the simplest poset with some freedom. | merge
-> 1<2<\dots<m,\qquad m+1<m+2<\dots<m+n | the two queues
+> $1<2<\dots<m,\qquad m+1<m+2<\dots<m+n$ | the two queues
 + $m$ and $n$ are the two lengths. Together there are $m+n$ tasks.
 ~ merge
 = c86zto13 | An allowed order is a way to merge the two queues.
@@ -144,12 +144,12 @@ Merging | Imagine two lines of people who go through one door. Each line keeps i
 ~ merge
 = 1jhc7hd1g | There are \tbinom{m+n}m ways: choose the places for the first queue.
 How many ways | Of $m+n$ places choose $m$ for the first queue. The rest is then determined. For $m=n=2$: $\binom42=6$. | It agrees with the list of six orders. | corners
-> \binom42=\frac{4\cdot3}{2\cdot1}=6 | choose 2 of 4 places
-> \binom84=70 | two queues of length 4
+> $\binom42=\frac{4\cdot3}{2\cdot1}=6$ | choose 2 of 4 places
+> $\binom84=70$ | two queues of length 4
 ~ choose
 = vknwy21x | The number of ways to merge the two queues with exactly k drops is \tb
 A formula for the drops | For $m=n=2$: $k=0$ gives 1, $k=1$ gives $2\cdot2=4$, $k=2$ gives $1$. Together $1+4t+t^2$, as before. | It is Lemma 2, and the proof follows. | corners
-> 1+16+36+16+1=70=\binom84 | the five numbers for $m=n=4$ add up to all merges
+> $1+16+36+16+1=70=\binom84$ | the five numbers for $m=n=4$ add up to all merges
 ~ choose
 = 13mufy92h | In each queue the numbers increase, and all numbers of the second queu
 Where numbers can go down | Inside a queue there is never a drop. And everyone in the second queue has a larger number than everyone in the first. | It limits drops to one kind. | merge
@@ -170,7 +170,7 @@ They come in order | Both queues keep their order, so later drops have larger nu
 = 1ilk0qs1v | Conversely choose any k numbers from the first queue and any k from th
 Choose freely | $\binom mk$ choices for the lower numbers and $\binom nk$ for the upper ones. | We have to show that each choice is possible. | corners
 + Both choices are independent, so the numbers are multiplied.
-> \binom42\cdot\binom42=6\cdot6=36 | two drops with $m=n=4$
+> $\binom42\cdot\binom42=6\cdot6=36$ | two drops with $m=n=4$
 ~ choose
 = pnus644t | There is exactly one way to merge with these drops: first all of the f
 Only one way to merge | The chosen numbers tell us exactly when to switch from one queue to the other. With $a_1=2$ and $b_1=3$ for the queues $1,2$ and $3,4$ we get $1,3,2,4$. | So choices and orders match perfectly. | corners
@@ -186,8 +186,8 @@ The polynomial for two queues | We just collect the numbers from the lemma. | It
 ~ hill
 = nrh9fps | G(t)=\sum_{k\geq0}\tbinom mk\tbinom nk\,t^k.
 Formula for G | The coefficients are products of two binomial numbers. For $m=n=3$: $1,9,9,1$. | All later sections use this formula. | corners
-> G(t)=1+9t+9t^2+t^3 | for $m=n=3$
-> G(1)=20=\binom63 | all merges
+> $G(t)=1+9t+9t^2+t^3$ | for $m=n=3$
+> $G(1)=20=\binom63$ | all merges
 ~ hill
 = 1fqobzx13 | Then G(t) has n different real zeros, all negative.
 All zeros are real here | “Different” means that the graph really crosses the axis $n$ times. (We take $m\ge n$.) | So two queues alone are no counterexample. | rolle
@@ -203,7 +203,7 @@ What one derivative does | Between two zeros of a smooth curve there is a highes
 ~ rolle@1
 = 172vxkx25 | Differentiate again: again the two ends lose one zero, and now there a
 Again | Now there are three neighbouring places with zeros, so two new ones appear between them. | Each step gives one more zero in the middle. | rolle
-> 1\to2\to3 | the number of zeros in the middle grows by one each time
+> $1\to2\to3$ | the number of zeros in the middle grows by one each time
 ~ rolle@2
 = 100yy51p | After n steps there are n different zeros between -1 and 0, none at 0,
 After n steps | The zero at 0 is used up completely, and $n$ zeros are in the middle. | We count to be sure that none is missing. | rolle
@@ -211,23 +211,23 @@ After n steps | The zero at 0 is used up completely, and $n$ zeros are in the mi
 ~ rolle@3
 = 241m4uq | Together these are m , the degree.
 No zero is missing | $n+(m-n)=m$, and a polynomial of degree $m$ has at most $m$ zeros. | So all of them are real. | rolle
-> n+(m-n)=m | in the picture $3+2=5$
+> $n+(m-n)=m$ | in the picture $3+2=5$
 ~ rolle@3
 = dhhiuvu | On the other hand, by the product rule
 Compute the same derivative | There is a rule for the $n$-th derivative of a product. | It will bring $G$ into play. | rolle
 + Computing one thing in two ways is a favourite method in mathematics. It gives an equation for free.
 = 1fst5vj1i | \frac{p^{(n)}(x)}{n!}=\sum_k\tbinom nk\tbinom mk\,x^k(1+x)^{m-k}=(1+x)
 The link with G | Left: the derivative we understand. Right: a power of $1+x$ times $G$ at the place $\frac x{1+x}$. | So zeros of the derivative give zeros of $G$. | rolle
-> (fg)''=f''g+2f'g'+fg'' | the rule for the second derivative
+> $(fg)''=f''g+2f'g'+fg''$ | the rule for the second derivative
 + The numbers $1,2,1$ are binomials again. For the $n$-th derivative they are $\binom nk$.
 = 1tnukll1c | So G has the zero t=x/(1+x) for each of the n zeros x between -1 and 0
 Translate the zeros | For $x=-\frac12$ we get $t=\frac{-1/2}{1/2}=-1$. Each $x$ between $-1$ and 0 gives a negative $t$. | So $G$ has $n$ zeros. | rolle
 + Move the slider and watch the two points.
-> x=-\tfrac34:\quad t=\frac{-3/4}{1/4}=-3 | one more example
+> $x=-\tfrac34:\quad t=\frac{-3/4}{1/4}=-3$ | one more example
 ~ translate
 = u1be43t | These t are different and negative.
 All different | The function $\frac x{1+x}$ only goes up, so different $x$ give different $t$. | The lemma is proved. | rolle
-> \frac{x}{1+x}=1-\frac1{1+x} | as $x$ grows, $\frac1{1+x}$ falls, so $t$ grows
+> $\frac{x}{1+x}=1-\frac1{1+x}$ | as $x$ grows, $\frac1{1+x}$ falls, so $t$ grows
 ~ translate
 = 8kk2w8n | block 3. The counterexample
 One more rule | We add a single rule and see what changes. | The change is tiny but has a large effect. | try-1
@@ -235,7 +235,7 @@ One more rule | We add a single rule and see what changes. | The change is tiny 
 ~ lost
 = 19lsz2x18 | Now add one rule to the two queues: m+1 must come before m .
 The extra rule | The first person of queue two must be served before the last person of queue one. For $m=n=2$ it is “3 before 2”. | A larger number comes before a smaller one, so the rule does not fit the numbers. | try-1
-> m+1\text{ before }m | larger number before smaller number
+> $m+1\text{ before }m$ | larger number before smaller number
 ~ lost@1
 = puaz1z1n | So the first of the second queue comes before the last of the first qu
 In other words | The queues must overlap a little. | It is a very weak condition. | try-1
@@ -255,15 +255,15 @@ Queue one goes first | All of queue one is finished before queue two starts. | T
 ~ lost@2
 = wp563t17 | This is the single order 1,2,3,\dots,m+n , and it has no drop.
 Only one order is lost | The numbers are in their natural order, so there is no drop. It was counted by the term $1=t^0$ in $G$. | So we just subtract 1. | try-1
-> 1\,2\,3\,4 | the lost order for $m=n=2$
+> $1\,2\,3\,4$ | the lost order for $m=n=2$
 ~ lost@3
 = sba75gv | W(t)=G(t)-1=\sum_{k\geq1}\tbinom mk\tbinom nk\,t^k.
 The new polynomial | The constant term has disappeared and all others stay. On the graph this means: everything moves down by 1. | The whole counterexample is contained in this line. | compare
-> W(t)=9t+9t^2+t^3 | for $m=n=3$: the 1 has gone
+> $W(t)=9t+9t^2+t^3$ | for $m=n=3$: the 1 has gone
 ~ hill
 = j2dat611 | For m=n=2 this is 4t+t^2 , with the real zeros 0 and -4 .
 The smallest case | $4t+t^2=t(4+t)$. Both zeros are real, so nothing is wrong yet. | One needs longer queues. | zeros
-> 1+4t+t^2-1=4t+t^2 | subtract the lost order
+> $1+4t+t^2-1=4t+t^2$ | subtract the lost order
 + There is always the zero $t=0$, since every remaining order has at least one drop.
 ~ map
 = 1kd5ncov | For small queues nothing bad happens.
@@ -284,8 +284,8 @@ Look at very long queues | The section finds the shape that the graph approaches
 ~ close
 = tadntnr | The coefficients grow very fast.
 A problem of scale | For $m=n=100$ the coefficient of $t$ is 10,000 and that of $t^2$ is more than 24 million. | We must zoom in to see the shape. | wave
-> \binom{100}1^2=10\,000 | coefficient of $t$
-> \binom{100}2^2=4950^2=24\,502\,500 | coefficient of $t^2$
+> $\binom{100}1^2=10\,000$ | coefficient of $t$
+> $\binom{100}2^2=4950^2=24\,502\,500$ | coefficient of $t^2$
 ~ hill
 = hs3ujf | So replace t by z/(mn) .
 Zoom in | One unit of $z$ is a tiny step $\frac1{mn}$ for $t$. | In the new scale the coefficients stay moderate. | wave
@@ -294,11 +294,11 @@ Zoom in | One unit of $z$ is a tiny step $\frac1{mn}$ for $t$. | In the new scal
 = 9jfpdnw | Since \tbinom nk=\frac{n^k}{k!}\,\gamma_{n,k} , we get
 Rewrite the binomials | $\binom n2=\frac{n(n-1)}2=\frac{n^2}{2}(1-\frac1n)$. The factor in the bracket is $\gamma_{n,2}$. | It separates the main part from a small correction. | wave
 + $\gamma$ is the Greek letter gamma. It collects what is missing between $n(n-1)\cdots$ and $n^k$.
-> \gamma_{n,3}=\left(1-\tfrac1n\right)\left(1-\tfrac2n\right) | the next one
+> $\gamma_{n,3}=\left(1-\tfrac1n\right)\left(1-\tfrac2n\right)$ | the next one
 ~ gammas
 = 8dzjgv23 | G\!\left(\frac z{mn}\right)=\sum_k\gamma_{m,k}\,\gamma_{n,k}\,\frac{z^
 The limit | The powers of $m$ and $n$ cancel. What remains is $\frac{z^k}{(k!)^2}$ with corrections that tend to 1. The first terms of $F$ are $1+z+\frac{z^2}4+\frac{z^3}{36}+\cdots$ | For long queues $G$ looks like $F$. | wave
-> F(z)=1+z+\frac{z^2}4+\frac{z^3}{36}+\cdots | because $(2!)^2=4$ and $(3!)^2=36$
+> $F(z)=1+z+\frac{z^2}4+\frac{z^3}{36}+\cdots$ | because $(2!)^2=4$ and $(3!)^2=36$
 ~ close
 = 1tv4i6r3e | For each a>0 and each \varepsilon>0 there is an N such that for m,n>N 
 How close? | On any fixed stretch from $-a$ to 0 the two graphs can be made as close as you like, everywhere at once. | It is a precise form of “looks like”. | wave
@@ -317,14 +317,14 @@ Cut the sum | The far terms together are smaller than half of the permitted erro
 + The error is divided into two parts, and each part is made small by its own argument.
 = kqyycy18 | This is possible because (k!)^2 grows much faster than a^k .
 Why this works | For $a=100$: at $k=50$ the numerator is $10^{100}$, but $(50!)^2$ is about $10^{129}$. | Factorials win against powers. | wave
-> \frac{a^k/(k!)^2}{a^{k-1}/((k-1)!)^2}=\frac a{k^2} | each term from the one before; for $k^2>2a$ it is less than half
+> $\frac{a^k/(k!)^2}{a^{k-1}/((k-1)!)^2}=\frac a{k^2}$ | each term from the one before; for $k^2>2a$ it is less than half
 = luenpy17 | For the remaining finitely many k all \gamma tend to 1.
 The first terms | There are only finitely many, and each correction gets close to 1 as the queues grow. | So their differences become small as well. | wave
 + For finitely many terms we can wait until the slowest one is close enough.
 ~ gammas
 = 178khij1f | So for large m and n this part is also smaller than \varepsilon/2 .
 Add the two halves | Two errors of at most $\frac\varepsilon2$ make at most $\varepsilon$. | The lemma is proved. | wave
-> \frac\varepsilon2+\frac\varepsilon2=\varepsilon | the permitted error is kept
+> $\frac\varepsilon2+\frac\varepsilon2=\varepsilon$ | the permitted error is kept
 ~ close
 = 1nnjmizs | The function F is known in physics.
 An old friend | The limit function was known long before this problem. | We can use what is known about it. | wave
@@ -332,7 +332,7 @@ An old friend | The limit function was known long before this problem. | We can 
 ~ drum
 = 1ttymjc1c | With z=-x^2/4 it becomes J(x)=F(-x^2/4) , the Bessel function of order
 The Bessel function | Replacing $z$ by $-\frac{x^2}4$ turns negative $z$ into real $x$. $J$ looks like a cosine whose hills get lower. | It explains the picture. | wave
-> J(x)=1-\frac{x^2}4+\frac{x^4}{64}-\cdots | insert $z=-\frac{x^2}4$
+> $J(x)=1-\frac{x^2}4+\frac{x^4}{64}-\cdots$ | insert $z=-\frac{x^2}4$
 ~ sea
 = mjg69pz | It describes the vibration of a round drum.
 A drum | When a round drum vibrates, its cross-section has this shape. | The same function appears in physics and in this counting problem. | wave
@@ -352,18 +352,18 @@ The series of the cosine | $\cos y=1-\frac{y^2}2+\frac{y^4}{24}-\cdots$ with $y=
 ~ mean
 = ywq4kyz | The average of (\cos\theta)^{2k} is \tbinom{2k}k/4^k .
 Average of a power of the cosine | For $k=1$: $\frac{\binom21}4=\frac12$. Indeed $\cos^2\theta$ is $\frac12$ on average. | It is the only calculation needed. | wave
-> \text{average of }\cos^4\theta=\frac{\binom42}{16}=\frac38 | the next example
+> $\text{average of }\cos^4\theta=\frac{\binom42}{16}=\frac38$ | the next example
 ~ mean
 = 12hltbg2g | (Write \cos\theta as half the sum of e^{i\theta} and e^{-i\theta} and 
 How to see it | Multiply out $\bigl(\frac{e^{i\theta}+e^{-i\theta}}2\bigr)^{2k}$. All terms that rotate average to 0. The middle term does not rotate. | It explains the binomial number. | wave
-> \left(\tfrac{e^{i\theta}+e^{-i\theta}}2\right)^2=\tfrac14\left(e^{2i\theta}+2+e^{-2i\theta}\right) | for $k=1$
-> \tfrac24=\tfrac12 | the outer terms average to 0
+> $\left(\tfrac{e^{i\theta}+e^{-i\theta}}2\right)^2=\tfrac14\left(e^{2i\theta}+2+e^{-2i\theta}\right)$ | for $k=1$
+> $\tfrac24=\tfrac12$ | the outer terms average to 0
 = 1ye9pte | So the average is
 Put it together | We insert the averages into the series. | The next line simplifies. | wave
 + We may average term by term, because the terms become small so quickly.
 = 2ccfvf1e | \sum_k\frac{(-1)^kx^{2k}}{(2k)!}\cdot\frac{\tbinom{2k}k}{4^k}=\sum_k\f
 It is J | $\frac{1}{(2k)!}\binom{2k}k=\frac1{(k!)^2}$, and $\frac{x^{2k}}{4^k}=\bigl(\frac{x^2}4\bigr)^k$. | So the average equals the Bessel function. | wave
-> \frac1{(2k)!}\cdot\frac{(2k)!}{k!\,k!}=\frac1{(k!)^2} | the factorials cancel
+> $\frac1{(2k)!}\cdot\frac{(2k)!}{k!\,k!}=\frac1{(k!)^2}$ | the factorials cancel
 ~ mean
 = 6cdtcm1z | For x\neq0 the values \cos(x\cos\theta) are at most 1 and at least -1 
 An average of cosines | Every cosine is between $-1$ and $1$. The values change with $\theta$, so they are not all $1$. | An average is never larger than the largest value. | wave
@@ -379,12 +379,12 @@ The wave never stops | However far you go, there is always another crossing. | S
 ~ sea
 = 18japp114 | So F(z) changes its sign infinitely often for z\lt0 .
 The same for F | $z=-\frac{x^2}4$ goes to the left as $x$ grows. | It is what the main proof will use. | wave
-> x\approx2.40,\ 5.52,\ 8.65\ \Rightarrow\ z\approx-1.45,\ -7.62,\ -18.7 | the first three zeros in both scales
+> $x\approx2.40,\ 5.52,\ 8.65\ \Rightarrow\ z\approx-1.45,\ -7.62,\ -18.7$ | the first three zeros in both scales
 ~ sea
 = 104h2uuq | From the series one checks z\,F''+F'=F .
 A differential equation | It relates $F$ to its derivatives. You can check it with the coefficients: $\frac{k(k-1)+k}{(k!)^2}=\frac1{((k-1)!)^2}$. | It lets us compare $J$ with a sine. | compare
-> z\cdot\frac{k(k-1)z^{k-2}}{(k!)^2}+\frac{k\,z^{k-1}}{(k!)^2}=\frac{k^2z^{k-1}}{(k!)^2} | one term of $zF''+F'$
-> \frac{k^2}{(k!)^2}=\frac1{((k-1)!)^2} | this is the coefficient of $z^{k-1}$ in $F$
+> $z\cdot\frac{k(k-1)z^{k-2}}{(k!)^2}+\frac{k\,z^{k-1}}{(k!)^2}=\frac{k^2z^{k-1}}{(k!)^2}$ | one term of $zF''+F'$
+> $\frac{k^2}{(k!)^2}=\frac1{((k-1)!)^2}$ | this is the coefficient of $z^{k-1}$ in $F$
 = 1pvpn27n | For u(x)=\sqrt x\,J(x) this becomes
 Make the hills equal | Multiplying by $\sqrt x$ balances the shrinking of the hills. The zeros stay at the same places. | The equation becomes simpler. | compare
 + $\sqrt x$ is positive for $x>0$. So $u$ and $J$ have the same sign everywhere.
@@ -406,15 +406,15 @@ A clever expression | It measures how the two curves move against each other. | 
 + This expression is called a Wronskian. It is 0 when the curves are multiples of each other.
 = 1ejk7vcw | Its derivative is u''v-uv''=-\frac1{4x^2}uv\lt0 .
 It only goes down | The terms $u'v'$ cancel. Inserting $u''$ and $v''=-v$ leaves a negative number. | So $D$ is smaller at the right end than at the left end. | compare
-> D'=u''v+u'v'-u'v'-uv'' | the product rule, twice
-> =-\left(1+\tfrac1{4x^2}\right)uv+uv=-\tfrac1{4x^2}uv | insert both equations
+> $D'=u''v+u'v'-u'v'-uv''$ | the product rule, twice
+> $=-\left(1+\tfrac1{4x^2}\right)uv+uv=-\tfrac1{4x^2}uv$ | insert both equations
 = 3v1gyy1b | But at the left end D=-u(c)\leq0 , and at the right end D=u(c+\pi)\geq
 But the ends say otherwise | At both ends $v=0$. At the left end $v'=1$, and at the right end $v'=-1$. | So $D$ would have to go up. | compare
-> D(c)=u'(c)\cdot0-u(c)\cdot1=-u(c) | at the left end
-> D(c+\pi)=0-u(c+\pi)\cdot(-1)=u(c+\pi) | at the right end
+> $D(c)=u'(c)\cdot0-u(c)\cdot1=-u(c)$ | at the left end
+> $D(c+\pi)=0-u(c+\pi)\cdot(-1)=u(c+\pi)$ | at the right end
 = fk1ya1k | This is a contradiction.
 Contradiction | Something cannot go down and end higher. | So $u$ cannot stay positive. | compare
-> D(c)\leq0\leq D(c+\pi)\quad\text{but }D\text{ falls} | impossible
+> $D(c)\leq0\leq D(c+\pi)\quad\text{but }D\text{ falls}$ | impossible
 ~ compare
 = rd6ah5p | The case u\lt0 is the same with -u .
 The other sign | If $u$ were negative all the time, look at $-u$. | It cannot stay negative either. | compare
@@ -463,7 +463,7 @@ A second property | In the window all hills of $g$ are lower than 1. | It is the
 ~ sea
 = 4bdxsg1z | Away from 0 this follows from Lemmas 5 and 6, since there F stays belo
 Away from 0 | $F$ stays below 1 with some distance, and $g$ is very close to $F$. | So $g$ is below 1 too. | wave
-> F(z)\leq1-\delta,\quad |g-F|<\delta\ \Rightarrow\ g<1 | with a fixed distance $\delta$
+> $F(z)\leq1-\delta,\quad |g-F|<\delta\ \Rightarrow\ g<1$ | with a fixed distance $\delta$
 ~ close
 = f3fsuv1r | Near 0 it is true because g(z)=1+\gamma z+\cdots increases there from 
 Near 0 | There $g$ rises towards its value 1 at $z=0$. So just before it is below 1. | The property holds in the whole window. | wave
@@ -483,7 +483,7 @@ Those in the window | $r$ of them, at least $M+3$. | They belong to low hills. |
 ~ balance
 = 1vixh8pv | The others are n-r zeros to the left of -a .
 The others | They lie further to the left. | We do not know the hills there. | zeros
-> r+(n-r)=n | all zeros of $g$
+> $r+(n-r)=n$ | all zeros of $g$
 ~ balance
 = 1nu9asqr | Now we count the solutions of g(z)=1 .
 Ask a new question | Where does $g$ reach the height 1? | It is the same as asking for the zeros of $W$. | compare
@@ -491,7 +491,7 @@ Ask a new question | Where does $g$ reach the height 1? | It is the same as aski
 ~ sea
 = 1bsefjxr | These are the zeros of W , rescaled.
 Why it is the same | $W=G-1$, so $W=0$ exactly when $G=1$. | We now count the real solutions. | compare
-> W(t)=0\iff G(t)=1 | and the change of scale does not alter how many there are
+> $W(t)=0\iff G(t)=1$ | and the change of scale does not alter how many there are
 = 138rtxd10 | How many solutions are there to the left of -a ?
 To the left of the window | In the window there are no solutions except $z=0$. So we look at the rest. | We need an upper bound. | zeros
 + In the window all hills are below 1. So real solutions can only be outside or at the edge $z=0$.
@@ -502,11 +502,11 @@ Between two solutions | The graph leaves the height 1 and comes back, so it must
 ~ rolle@1
 = 4vbhl91v | And g' has degree n-1 , with exactly one zero between each two neighbo
 Count the turning points | $g$ has $n$ different real zeros. So between neighbours there is exactly one turning point, $n-1$ in all. | There are no hidden ones. | rolle
-> \deg g'=n-1 | the $n-1$ gaps use up all zeros of $g'$
+> $\deg g'=n-1$ | the $n-1$ gaps use up all zeros of $g'$
 ~ rolle@3
 = 3s4s3t12 | So to the left of -a there are at most n-r zeros of g' .
 Turning points on the left | One between each two of the $n-r$ zeros and possibly one more. | So there are at most $n-r$. | rolle
-> (n-r-1)+1=n-r | the gaps on the left, and the gap at the edge of the window
+> $(n-r-1)+1=n-r$ | the gaps on the left, and the gap at the edge of the window
 ~ balance
 = 1cfv29h23 | Hence there are at most n-r+1 solutions, also if one counts multiple s
 Solutions on the left | There can be at most one more solution than turning points. | It is the upper bound we wanted. | rolle
@@ -514,14 +514,14 @@ Solutions on the left | There can be at most one more solution than turning poin
 ~ balance
 = rjj0pq14 | Together with z=0 we get at most n-r+2 real zeros of W .
 Add everything | At most $n-r+1$ on the left, none inside the window and one at $z=0$. | It is the largest possible number of real zeros. | zeros
-> (n-r+1)+0+1=n-r+2 | left, window, zero
+> $(n-r+1)+0+1=n-r+2$ | left, window, zero
 ~ balance
 = 10lww2id | But W has n zeros.
 But there must be n zeros | A polynomial of degree $n$ has $n$ zeros if complex ones are included. | So some are missing among the real numbers. | zeros
 + This is the fundamental theorem of algebra. Zeros of higher order are counted several times.
 = 719rxcv | So at least r-2\geq M+1 zeros are not real.
 Count the missing ones | $n-(n-r+2)=r-2$. Since $r\ge M+3$, this is at least $M+1$. | The theorem is proved, and the conjecture is disproved. | zeros
-> n-(n-r+2)=r-2\geq(M+3)-2=M+1 | the zeros that are not real
+> $n-(n-r+2)=r-2\geq(M+3)-2=M+1$ | the zeros that are not real
 ~ balance
 = 1azj7imz | The argument also explains why it is false.
 What we learn from the proof | It gives more than a number: it shows the reason. | The next sentences say it in simple words. | compare
@@ -545,7 +545,7 @@ Exact counting of real zeros | No rounding is needed when all coefficients are w
 = bx4jc82v | The method is due to Jacques Charles François Sturm (1829): a chain of
 Sturm’s method | Divide the polynomial by its derivative with remainder, then go on with the remainders. The signs at the end tell how many real zeros there are. | It is almost 200 years old and still in use. | zeros
 + Sturm’s method answers “how many?” without finding the zeros.
-> f_0=W,\quad f_1=W',\quad f_{k+1}=-\text{remainder of }f_{k-1}:f_k | the chain
+> $f_0=W,\quad f_1=W',\quad f_{k+1}=-\text{remainder of }f_{k-1}:f_k$ | the chain
 = ht8rx5o | The paper gives two examples.
 Two examples from the paper | One with equal queues and one with very different lengths. | They follow now. | zeros
 + Both are on the map.
@@ -553,12 +553,12 @@ Two examples from the paper | One with equal queues and one with very different 
 = ln3qb81h | For m=n=11 two zeros are not real, approximately -0.10902\pm0.01308\,i
 Two queues of 11 | $W$ has degree 11, with nine real zeros and two complex ones. The number $i$ is the square root of $-1$. | It was the first example with small numbers. | zeros
 + They always come in pairs $a\pm bi$, because the coefficients are real. In the picture they lie above and below the line.
-> 11-2=9 | real zeros
+> $11-2=9$ | real zeros
 ~ zeros
 = np4f4q28 | For m=36 , n=6 we have W=216t+9450t^2+142800t^3+883575t^4+2261952t^5+1
 Queues of 36 and 6 | The first coefficient is $36\cdot6=216$, the second $\binom{36}2\binom62=630\cdot15=9450$. | The degree is only 6, so you can check it by hand with patience. | zeros
-> \binom{36}3\binom63=7140\cdot20=142\,800 | the coefficient of $t^3$
-> \binom{36}6=1\,947\,792 | the coefficient of $t^6$
+> $\binom{36}3\binom63=7140\cdot20=142\,800$ | the coefficient of $t^3$
+> $\binom{36}6=1\,947\,792$ | the coefficient of $t^6$
 ~ map
 = 1cvio80y | We searched further with our own program.
 Our own search | We counted real zeros for many pairs of lengths. | The result is a table. | zeros
@@ -570,7 +570,7 @@ How to read the table | Choose the length $n$ of the shorter queue. The table te
 ~ map
 = 1imrep1h | So the smallest examples of this kind have 9+12=21 or 10+11=21 tasks.
 The smallest ones of this kind | 21 tasks are enough. | With other rules one can do better. | zeros
-> 9+12=21,\quad10+11=21 | smaller sums do not appear in the table
+> $9+12=21,\quad10+11=21$ | smaller sums do not appear in the table
 ~ map
 = 13tzfzw1v | John Stembridge later found counterexamples with only 10 tasks and oth
 Even smaller | Stembridge searched through many posets. | It shows that the failure is not rare. | zeros
@@ -586,10 +586,10 @@ A misprint | One number in a formula is different in the paper. | We found it by
 + Such slips happen in nearly every paper. What counts is whether the argument stands.
 = 12g1t2ve | It should be (-z^2/4)^k .
 The correct number | 4 instead of 2. | It is needed for the right picture of the wave. | wave
-> z\to-\frac{x^2}4 | the correct replacement, as in Section 4
+> $z\to-\frac{x^2}4$ | the correct replacement, as in Section 4
 = 1icqsu71z | One sees this from the average in Lemma 6: the term for k=1 is -\frac{
 How to check | $\cos y=1-\frac{y^2}2+\cdots$, and the average of $\cos^2\theta$ is $\frac12$. So the second term is $-\frac{x^2}4$. | You can do it yourself. | wave
-> -\frac{x^2}2\cdot\frac12=-\frac{x^2}4 | the term for $k=1$
+> $-\frac{x^2}2\cdot\frac12=-\frac{x^2}4$ | the term for $k=1$
 ~ mean
 = 1f5pzra1o | This does not matter for the proof, since only the properties of F are
 No harm done | The proof works with $F$ and not with this formula. | The theorem is correct. | wave
@@ -600,7 +600,7 @@ Another misprint | The letters $n$ and $m$ are exchanged in two places. | It cou
 + From the context it is clear what is meant.
 = xzc25on | The extra rule is “ m+1 before m ”.
 The rule in full | The first of the second queue before the last of the first. | It is the rule used on this page. | try-1
-> 3\text{ before }2 | the rule for $m=n=2$
+> $3\text{ before }2$ | the rule for $m=n=2$
 ~ lost@1
 = 1he98sl10 | It is this rule that does not fit the numbers.
 The decisive rule | A larger number before a smaller one. | It is why the example does not disprove the original question of Neggers. | try-1
@@ -612,11 +612,11 @@ A short argument in the paper | The author trusts the reader to fill in the deta
 ~ balance
 = 1p45jx2z | We added the count of zeros to the left of it.
 What we added | New solutions could appear on the left when others are lost in the window. We showed that there are at most one too many. | It closes a small gap. | zeros
-> n-r+1 | solutions on the left, against $n-r$ zeros before: only one more
+> $n-r+1$ | solutions on the left, against $n-r$ zeros before: only one more
 ~ balance
 = 18e2ntu18 | This is why we asked for M+3 sign changes and not only M+1 .
 Why M + 3 | Two real zeros can be gained elsewhere: one on the left and the one at 0. | So we start with a few more crossings. | zeros
-> M+3-2=M+1>M | what remains is still enough
+> $M+3-2=M+1>M$ | what remains is still enough
 ~ balance
 = wqd4hmu | And what survived of the conjecture?
 Is everything lost? | The conjecture is false, but its consequence might still be true. | The next sentences tell what is known. | try-0
@@ -659,14 +659,14 @@ Natural numberings | We assume that numbers and rules agree. | The formula below
 = 1jpwx9x28 | Let \Omega(k) be the number of maps f from the tasks to \{0,1,\dots,k\
 Give the tasks values | Think of start times from 0 to $k$. A task that must come first may not have a later time. $\Omega(k)$ counts the ways. | It is called the order polynomial. | merge
 + $\Omega$ is the Greek letter omega. Move the four sliders to give start times.
-> \Omega(k)=k+1 | one single task: the values $0,1,\dots,k$
+> $\Omega(k)=k+1$ | one single task: the values $0,1,\dots,k$
 ~ times
 = 10h8fbl16 | For a poset with p tasks whose rules fit the numbers,
 The connection | We assume a natural numbering. | The next line gives the formula. | merge
 + The statement translates between times and drops.
 = 1gqei2gq | \sum_{k\geq0}\Omega(k)\,t^k=\frac{W(t)}{(1-t)^{p+1}}.
 Drops and values | Left: all values of $\Omega$ in one series. Right: our polynomial $W$ divided by a power of $1-t$. For one single task: $\Omega(k)=k+1$ and $W=1$, so $\sum(k+1)t^k=\frac1{(1-t)^2}$. | So $W$ contains the same information as $\Omega$. | merge
-> \frac1{(1-t)^2}=1+2t+3t^2+\cdots | one task: $W=1$, and $\Omega(k)=k+1$
+> $\frac1{(1-t)^2}=1+2t+3t^2+\cdots$ | one task: $W=1$, and $\Omega(k)=k+1$
 ~ times
 = 6w7yjx23 | Given f , list the tasks by increasing value, and tasks with equal val
 From values to a list | Sort the tasks by their values. If two have the same value, the smaller number comes first. | Every assignment gives exactly one list. | merge
@@ -690,17 +690,17 @@ Sequences that go up | The values must not decrease, and they must really increa
 ~ times
 = 13jr1nq1l | Subtracting 1 after each drop shows that there are \binom{p+k-d}p of t
 A small trick | After each drop reduce all later values by 1. Then the increases need not be strict any more, and the largest value is $k-d$. | The number is a binomial coefficient. | merge
-> 0\leq f_1\leq\dots\leq f_p\leq k-d | after the subtraction
-> \binom{p+(k-d)}p | the number of such sequences
+> $0\leq f_1\leq\dots\leq f_p\leq k-d$ | after the subtraction
+> $\binom{p+(k-d)}p$ | the number of such sequences
 = 1ubz0kqs | Now \sum_k\binom{p+k-d}p\,t^k=\frac{t^d}{(1-t)^{p+1}} .
 A known series | It is the binomial series, shifted by $d$ places. | It gives one term of $W$. | merge
-> \sum_k\binom{p+k}p\,t^k=\frac1{(1-t)^{p+1}} | the case $d=0$; for $p=0$ it is the geometric series
+> $\sum_k\binom{p+k}p\,t^k=\frac1{(1-t)^{p+1}}$ | the case $d=0$; for $p=0$ it is the geometric series
 = 4ockl913 | Adding over all allowed orders gives the claim.
 Add up | Each allowed order contributes $t^d$, and together they give $W(t)$. | The proposition is proved. | merge
-> \sum t^{\text{drops}}=W(t) | by the definition in Section 1
+> $\sum t^{\text{drops}}=W(t)$ | by the definition in Section 1
 = 19sxi3b2f | For two queues of lengths m and n the maps for the two queues are inde
 Our two queues | The values of one queue do not influence the other. Each queue of length $m$ has $\binom{m+k}m$ assignments. | So the proposition can be tested. | merge
-> \Omega(1)=\binom31\binom31=9 | two queues of length 2 and times 0 or 1
+> $\Omega(1)=\binom31\binom31=9$ | two queues of length 2 and times 0 or 1
 ~ times
 = mo3nqdx | So Lemma 2 is equivalent to the identity
 Another view of the lemma | Both statements say the same. | A second proof of Lemma 2 is possible in this way. | corners
@@ -708,14 +708,14 @@ Another view of the lemma | Both statements say the same. | A second proof of Le
 ~ choose
 = 63a1a41j | \sum_{k\geq0}\binom{m+k}m\binom{n+k}n\,t^k=\frac{\sum_j\binom mj\binom
 The identity | For $m=n=1$: $\sum(k+1)^2t^k=\frac{1+t}{(1-t)^3}$. The first terms $1+4t+9t^2$ agree. | You can check it with small numbers. | corners
-> \frac{1+t}{(1-t)^3}=(1+t)(1+3t+6t^2+\cdots)=1+4t+9t^2+\cdots | the case $m=n=1$
+> $\frac{1+t}{(1-t)^3}=(1+t)(1+3t+6t^2+\cdots)=1+4t+9t^2+\cdots$ | the case $m=n=1$
 = 181t5dg15 | block 9. What the counterexample does not destroy
 The hill survives | The polynomials that disprove the conjecture still have coefficients with one peak. | It shows how the two properties differ. | try-0
 + So the practical hope survives where the elegant explanation fails.
 ~ hill
 = kaq0n81q | Real zeros imply that the coefficients are log-concave, but not conver
 Only one direction | <b>Log-concave</b> means that each coefficient squared is at least the product of its neighbours. It follows from real zeros. The reverse is false. | So the consequence can be true although the reason is gone. | try-0
-> a_k^2\geq a_{k-1}\,a_{k+1} | log-concave in symbols
+> $a_k^2\geq a_{k-1}\,a_{k+1}$ | log-concave in symbols
 + From this follows one hill: once the numbers fall, they keep falling.
 ~ hill
 = 1wqvj0l15 | The polynomials of Section 3 show the difference.
@@ -724,15 +724,15 @@ An example at hand | They have non-real zeros and log-concave coefficients. | Th
 ~ hill
 = 1a8cr5b1o | The coefficients \binom mk\binom nk , k\geq1 , of W form a log-concave
 The claim | For $m=n=3$: $9,9,1$, and $9^2\ge9\cdot1$. | It holds for all lengths. | try-0
-> 9^2=81\geq9\cdot1 | the middle number for $m=n=3$
+> $9^2=81\geq9\cdot1$ | the middle number for $m=n=3$
 ~ hill
 = 1d9uiz32v | For binomial coefficients \binom mk^2\geq\binom m{k-1}\binom m{k+1} , 
 Binomials are log-concave | The factor from one number to the next gets smaller: for $m=4$ it is $4,\frac32,\frac23,\frac14$. | It is the usual test. | try-0
-> \binom42^2=36\geq\binom41\binom43=16 | an example
+> $\binom42^2=36\geq\binom41\binom43=16$ | an example
 ~ hill
 = 1j4ctlu1r | The product of two log-concave sequences of positive numbers is log-co
 Products keep the property | Multiply the inequalities for the two sequences. | So $\binom mk\binom nk$ is fine as well. | try-0
-> a_k^2\geq a_{k-1}a_{k+1},\ b_k^2\geq b_{k-1}b_{k+1}\ \Rightarrow\ (a_kb_k)^2\geq(a_{k-1}b_{k-1})(a_{k+1}b_{k+1}) | multiply both
+> $a_k^2\geq a_{k-1}a_{k+1},\ b_k^2\geq b_{k-1}b_{k+1}\ \Rightarrow\ (a_kb_k)^2\geq(a_{k-1}b_{k-1})(a_{k+1}b_{k+1})$ | multiply both
 = 1o79xlr1j | Leaving out the first term does not affect the other inequalities.
 Without the first term | There is just one inequality less to check. | The proposition is proved. | try-0
 + Remove the red bar in your mind. The hill stays a hill.

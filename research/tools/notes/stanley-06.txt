@@ -62,8 +62,8 @@ Building blocks | Think of triangles glued along edges, or of tetrahedra (pyrami
 = 15yf5pe1u | List all of its faces: the empty face, the corners, the edges, the tri
 All the parts | For a single triangle the list has 8 members: the triangle, 3 edges, 3 corners and the empty face. The <b>empty face</b> has no corner at all. It is counted because this makes the formulas simple. | We are going to distribute this complete list. | strip
 + Each corner may be used or not, so a triangle has two choices for each of three corners.
-> 2\cdot2\cdot2=8 | a yes-or-no choice for each corner
-> 1+3+3+1=8 | the same count, sorted by number of corners
+> $2\cdot2\cdot2=8$ | a yes-or-no choice for each corner
+> $1+3+3+1=8$ | the same count, sorted by number of corners
 ~ block@0
 = 1xi916j2a | We want to share the whole list out among the largest pieces, so that 
 One owner for each part | Two triangles that share an edge compete for this edge and its corners. Each shared part must be given to exactly one of them. | It is like dividing a cake without leaving crumbs. | try
@@ -74,7 +74,7 @@ Not every division is allowed | Without a further rule the task would be trivial
 = kqhm942z | The faces given to a top piece F must form a block: choose a starting 
 The rule: blocks | A top piece may not choose its parts at random. It chooses one small face $R$ and then owns everything between $R$ and itself. If a triangle $abc$ starts at the corner $a$, it owns $a$, $ab$, $ac$ and $abc$, four faces. | A block with $j$ free corners always has $2^j$ members, and this regularity makes the counting work. | try
 + Written with symbols, the block is $[R,F]=\{G: R\subseteq G\subseteq F\}$. Choose different starting faces in the picture and watch the block grow and shrink.
-> |[R,F]|=2^{\,|F|-|R|} | each corner of $F$ outside $R$ may be used or not
+> $|[R,F]|=2^{\,|F|-|R|}$ | each corner of $F$ outside $R$ may be used or not
 ~ block
 = td1hzx1i | A shape that can be shared out in this way is called partitionable.
 The name of the property | A shape is <b>partitionable</b> if there is at least one way to share it out by this rule. | It is the property in Stanley’s guess. | strip
@@ -98,10 +98,10 @@ A rough description | Neither the whole shape nor the surroundings of any corner
 = 1omvgg62o | There is a Cohen–Macaulay complex with 16 corners, 71 edges, 98 triang
 The main result | The shape is not huge: 42 tetrahedra. It satisfies Stanley’s condition, and yet it cannot be shared out into blocks. | It disproves the guess. The rest of the page builds this shape and proves both claims. | glue
 + Check the numbers with the gluing recipe: seven shared corners and three private ones for each copy.
-> 7+3\cdot3=16 | corners
-> 11+3\cdot20=71 | edges
-> 5+3\cdot31=98 | triangles
-> 3\cdot14=42 | tetrahedra
+> $7+3\cdot3=16$ | corners
+> $11+3\cdot20=71$ | edges
+> $5+3\cdot31=98$ | triangles
+> $3\cdot14=42$ | tetrahedra
 ~ many
 = 1p9a1fpx | block 2. Partitionability and h-vectors
 Counting blocks | If a shape can be shared out, the number of blocks of each kind is already determined by the number of faces. | It explains why people wanted the guess to be true. | strip
@@ -118,9 +118,9 @@ New numbers from old | The $h$ numbers contain the same information in another f
 = 1b4d7pgp | \sum_{k=0}^{d} f_{k-1}\,x^k=\sum_{k=0}^{d} h_k\,x^k(1+x)^{d-k}.
 The definition | Left: a polynomial whose coefficients are the face counts. Right: the same polynomial, written with the building blocks $x^k(1+x)^{d-k}$. For a single triangle: $1+3x+3x^2+x^3=(1+x)^3$, so $h=(1,0,0,0)$. | It is a change of basis for polynomials, nothing more. | strip
 + For triangles, $d=3$, the building blocks are $(1+x)^3$, $x(1+x)^2$, $x^2(1+x)$ and $x^3$.
-> h_0=f_{-1}=1 | compare the constant terms
-> h_1=f_0-d | compare the terms with $x$
-> h_0+h_1+\dots+h_d=f_{d-1} | compare the highest power of $x$
+> $h_0=f_{-1}=1$ | compare the constant terms
+> $h_1=f_0-d$ | compare the terms with $x$
+> $h_0+h_1+\dots+h_d=f_{d-1}$ | compare the highest power of $x$
 ~ counts
 = 1kdg6ek2y | If \Delta is split into blocks [R,F] , one for each top piece F , then
 What the h numbers count | Suppose the shape can be shared out. Then $h_0$ blocks start at the empty face, $h_1$ start at a corner, $h_2$ at an edge, and so on. | So these numbers cannot be negative for such a shape. | strip
@@ -133,13 +133,13 @@ Look at one block | We ask how much a block that starts at a face with $k$ corne
 = 1a6u1dp25 | A face between R and F contains all of R , and is free to use or skip 
 Free corners | The $k$ corners of $R$ must be there. Each of the other $d-k$ corners may be in or out, like switches. | So the members of the block are easy to list. | strip
 + Set the start to one corner in the picture and count the green faces: eight, because three switches are left.
-> 2^{d-k} | faces in the block
+> $2^{d-k}$ | faces in the block
 ~ block
 = 16aljnd1p | So one block contributes x^k(1+x)^{d-k} to the left-hand side of the f
 The contribution of a block | Each fixed corner gives a factor $x$, and each switch gives a factor $1+x$. For $d=3$, $k=1$: $x(1+x)^2=x+2x^2+x^3$, one corner, two edges and a triangle. | It is precisely one of the building blocks in the definition. | strip
 + Multiplying out the brackets lists all positions of the switches: choosing 1 means the corner is left out, choosing $x$ means it is used.
-> x(1+x)^2=x(1+2x+x^2) | square the bracket
-> =x+2x^2+x^3 | one corner, two edges, one triangle
+> $x(1+x)^2=x(1+2x+x^2)$ | square the bracket
+> $=x+2x^2+x^3$ | one corner, two edges, one triangle
 ~ block
 = 19vd8e92m | Every face lies in exactly one block, so adding these contributions ov
 Add all blocks | No face is counted twice and none is forgotten. So the sum over the blocks is the sum over all faces. | It gives the left side of the definition. | strip
@@ -152,15 +152,15 @@ Compare | A polynomial can be written with these building blocks in only one way
 = uro6l822 | For two triangles sharing an edge, the face counts are 1,4,5,2 and the
 A small example | Two triangles with a common edge have 4 corners, 5 edges and 2 triangles. Test: $(1+x)^3+x(1+x)^2=1+4x+5x^2+2x^3$. | The definition can be checked by multiplying out. | strip
 + We can also compute the numbers one at a time.
-> h_0=1 | the empty face
-> h_1=4-3=1 | corners minus $d$
-> h_2=5-2\cdot4+3=0 | from the terms with $x^2$
-> h_3=2-5+4-1=0 | from the terms with $x^3$
+> $h_0=1$ | the empty face
+> $h_1=4-3=1$ | corners minus $d$
+> $h_2=5-2\cdot4+3=0$ | from the terms with $x^2$
+> $h_3=2-5+4-1=0$ | from the terms with $x^3$
 ~ counts
 = nj7k6b16 | The blocks start at the empty face and at one corner.
 The blocks in the example | The first triangle takes the empty face and with it all its 8 parts. The second one starts at its new corner and takes 4 parts. Together $8+4=12=1+4+5+2$. | Every part has exactly one owner. | strip
 + The two block sizes are $8$ and $4$, and together they make all 12 faces.
-> 8+4=12=1+4+5+2 | no face is left and none is counted twice
+> $8+4=12=1+4+5+2$ | no face is left and none is counted twice
 ~ strip@3
 = 106n6kd18 | That is one start of size 0 and one of size 1, as promised.
 It fits | One block starts with 0 corners and one with 1 corner, as $h=(1,1,0,0)$ says. | It is the proposition in the smallest case. | strip
@@ -169,7 +169,7 @@ It fits | One block starts with 0 corners and one with 1 corner, as $h=(1,1,0,0)
 = lgwbvez | Cohen–Macaulay shapes always have h_k\geq 0 .
 No negative numbers | For all Cohen–Macaulay shapes the $h$ numbers are 0 or more, although the definition contains subtractions. | It is a famous theorem. | strip
 + This is a real restriction. Two triangles that meet only in a corner have $h_2=-1$. Choose this shape in the picture.
-> h_2=6-2\cdot5+3=-1 | the face counts are 1, 5, 6, 2
+> $h_2=6-2\cdot5+3=-1$ | the face counts are 1, 5, 6, 2
 ~ counts
 = go7dvi1r | That fact is proved with algebra, and it cries out for a counting expl
 A proof that leaves a wish | The proof shows that $h_k$ is the dimension of some algebraic space. It does not show objects in the shape itself. | One would like to see what is being counted. | strip
@@ -241,7 +241,7 @@ Only one idea | The next lemma has two lines of proof. | It is remarkable that i
 = kall0v27 | If F owns both \sigma and \rho , then F owns \sigma\cap\rho and every 
 Two faces, one owner | If a tetrahedron owns two of its faces, it must also own their common part, and everything between this part and itself. | A block cannot have gaps. | who
 + The sign $\cap$ means the common part: the corners that both faces have. Pick two faces in the picture and see what the tetrahedron is forced to own.
-> \{4,8,9\}\cap\{1,4,8\}=\{4,8\} | example: the triangles 489 and 148 share the edge 48
+> $\{4,8,9\}\cap\{1,4,8\}=\{4,8\}$ | example: the triangles 489 and 148 share the edge 48
 ~ forced
 = dwnscqi | Let the block of F be [R,F] .
 Name the block | It starts at some face $R$. | We compare both faces with $R$. | who
@@ -282,7 +282,7 @@ Short names | $148$ is the triangle with the corners 1, 4 and 8, and $57$ is an 
 = 1i3jg8c15 | Let X be the solid with these fourteen tetrahedra:
 The solid X | It is a solid lump without holes. | We need only the list, not a picture. | link
 + Its $h$ numbers are $1,6,7,0,0$, and it can be built up in a good order.
-> 1+6+7=14 | one for each tetrahedron
+> $1+6+7=14$ | one for each tetrahedron
 ~ counts
 = 1buni5o28 | \begin{gathered}1249,\ 1269,\ 1569,\ 1589,\ 1489,\ 1458,\ 1457,\\ 4578
 The fourteen tetrahedra | Each group of four digits is one tetrahedron. Neighbours share three digits, for example $1249$ and $1269$ share the triangle $129$. | All later claims can be checked with this list. | link
@@ -295,13 +295,13 @@ Choose some corners | We leave out 1, 5 and 9 and keep all faces that use only t
 = 1x4wq4a1r | It is a strip of five triangles, 026, 023, 234, 347 and 478, lying on 
 The seam | The five triangles form a bent strip, each sharing an edge with the next: $026,023,234,347,478$. | Copies of the solid will be glued along this strip. | glue
 + Its own $h$ numbers are $1,4,0,0$: the first triangle and four more, each adding one new corner.
-> 1+4=5 | one block for each triangle
+> $1+4=5$ | one block for each triangle
 ~ mirror@0
 = o0lj8x1a | Let Q be what remains when the 24 faces of A are taken away.
 Take the seam away | The seam has 24 faces: 5 triangles, 11 edges, 7 corners and the empty face. What is left is not a complete shape. | It is the piece that cannot be shared out. | link
 + The tetrahedra all stay, because none of them lies completely in the seam.
-> 5+11+7+1=24 | faces of the seam
-> (1+10+31+36+14)-24=68 | faces that are left to share out
+> $5+11+7+1=24$ | faces of the seam
+> $(1+10+31+36+14)-24=68$ | faces that are left to share out
 ~ mirror
 = 1kyo02924 | There is a mirror symmetry \tau that swaps 0 with 7, 2 with 4, and 6 w
 A mirror | Exchange 0 and 7, 2 and 4, 6 and 8 everywhere. | It will save us half of the proof. | chain
@@ -313,8 +313,8 @@ It fits the list | Each tetrahedron becomes another one of the list. For example
 ~ mirror@2
 = 14gt7z81g | For instance, 1489 goes to 1269, and the edge 48 goes to the edge 26.
 Two examples | $1489$: 4 becomes 2 and 8 becomes 6, so we get $1269$. | You can check the others in the same way. | chain
-> 1489\to1\,2\,6\,9=1269 | 4 becomes 2, 8 becomes 6; 1 and 9 stay
-> 48\to26 | the two important edges are mirror images
+> $1489\to1\,2\,6\,9=1269$ | 4 becomes 2, 8 becomes 6; 1 and 9 stay
+> $48\to26$ | the two important edges are mirror images
 ~ mirror@3
 = g6h2e126 | The faces of Q cannot be divided into blocks with one block for each o
 The claim | No division into blocks exists for the piece $Q$. | It is Theorem 6. | who
@@ -333,7 +333,7 @@ A question | Can the same tetrahedron own another of its triangles? | We test it
 ~ forced
 = 1n2uky81o | The two triangles overlap in the edge 48, which is in the seam and so 
 The common part is missing | The triangles $148$ and $489$ have the edge $48$ in common, and this edge has been erased. | The trap is ready. | who
-> \{1,4,8\}\cap\{4,8,9\}=\{4,8\} | two common corners, so a common edge
+> $\{1,4,8\}\cap\{4,8,9\}=\{4,8\}$ | two common corners, so a common edge
 ~ forced
 = 1kb3khnl | By Lemma 5 the answer is no.
 So no | One tetrahedron cannot own both. | $148$ needs a different owner. | who
@@ -345,7 +345,7 @@ Only one is left | The triangle $148$ is in exactly two tetrahedra, $1489$ and $
 ~ chain@1
 = 1tqdlv10 | The triangles 148 and 458 also overlap in 48.
 The trap again | $148$ and $458$ also meet in the erased edge $48$. | The same argument works once more. | who
-> \{1,4,8\}\cap\{4,5,8\}=\{4,8\} | the same missing edge
+> $\{1,4,8\}\cap\{4,5,8\}=\{4,8\}$ | the same missing edge
 ~ forced
 = bl7tfhi | So 1458 cannot own 458.
 Another exclusion | $1458$ already owns $148$, so it cannot own $458$. | We have learned something about the edge $45$. | who
@@ -354,7 +354,7 @@ Another exclusion | $1458$ already owns $148$, so it cannot own $458$. | We have
 = 16pdvlj2v | It cannot own the edge 45 either, because an owner of 45 also owns eve
 It cannot own the edge 45 | Whoever owns a face owns everything between this face and itself. Between $45$ and $1458$ lies $458$. | So the edge needs another owner. | who
 + This is the no-gap rule in reverse: if the face in between is forbidden, the smaller face is forbidden too.
-> 45\subset458\subset1458 | the triangle lies between the edge and the tetrahedron
+> $45\subset458\subset1458$ | the triangle lies between the edge and the tetrahedron
 ~ chain@2
 = 1acwyxo19 | The edge 45 lies in three tetrahedra: 1458, 1457 and 4578.
 Candidates for the edge 45 | Look for tetrahedra in the list that contain 4 and 5. | There are three. | chain
@@ -370,12 +370,12 @@ Candidates for the edge 57 | Only two tetrahedra contain 5 and 7. | They are the
 ~ who
 = 1fe1xa51f | Whichever of these owns 45 also owns the triangle 457 above it.
 The triangle 457 | It lies between the edge $45$ and each of the two candidates. So the owner of $45$ owns $457$. | Now look at the other edge. | chain
-> 45\subset457\subset1457 | the triangle lies in between
-> 45\subset457\subset4578 | also for the second candidate
+> $45\subset457\subset1457$ | the triangle lies in between
+> $45\subset457\subset4578$ | also for the second candidate
 ~ chain@3
 = ue742is | Whichever owns 57 owns 457 as well.
 The same for the edge 57 | Its owner owns $457$ too. | Both edges lead to the same triangle. | chain
-> 57\subset457\subset1457,\ 4578 | the same triangle again
+> $57\subset457\subset1457,\ 4578$ | the same triangle again
 ~ chain@3
 = 16xwbdh1u | A face has one owner, so the owner of 45 and the owner of 57 are the s
 One owner for both edges | The triangle has just one owner. So the owner of $45$ and the owner of $57$ are the same tetrahedron. | We can use the lemma for the two edges. | chain
@@ -383,7 +383,7 @@ One owner for both edges | The triangle has just one owner. So the owner of $45$
 ~ chain@4
 = 14qeyvc1e | By Lemma 5 it owns the overlap of 45 and 57, which is the corner 5.
 The corner 5 | The two edges meet in the corner 5. So their common owner, $1457$ or $4578$, owns this corner. | It is the first half of the contradiction. | chain
-> \{4,5\}\cap\{5,7\}=\{5\} | the common part of the two edges
+> $\{4,5\}\cap\{5,7\}=\{5\}$ | the common part of the two edges
 + So a missing edge on one side of the solid has decided something about a corner far away from it.
 ~ chain@4
 = yugotzj | Apply \tau to every step.
@@ -392,8 +392,8 @@ Now look in the mirror | Every step remains true if all numbers are exchanged by
 ~ mirror@1
 = 1ryy9022w | The seam and the list of tetrahedra do not change, so the same reasoni
 The mirrored result | The corner 5 is not moved by the mirror. So its owner must also be one of the two mirrored tetrahedra. | It is the second half. | chain
-> 1457\to1\,2\,5\,0=0125 | 4 becomes 2, 7 becomes 0
-> 4578\to2\,5\,0\,6=0256 | 4, 7, 8 become 2, 0, 6
+> $1457\to1\,2\,5\,0=0125$ | 4 becomes 2, 7 becomes 0
+> $4578\to2\,5\,0\,6=0256$ | 4, 7, 8 become 2, 0, 6
 ~ chain@5
 = fx3w9m1y | The corner 5 would need an owner in the list 1457, 4578 and an owner i
 Two lists of owners | From the first half: $1457$ or $4578$. From the mirror: $0125$ or $0256$. | Compare them. | who
@@ -441,7 +441,7 @@ Three assumptions | The seam must be full (it contains all faces on its corners)
 = unw07n2i | If A has m faces and more than m copies of X are glued along A , the r
 The conclusion | More copies than seam faces are enough. | It is Theorem 7. | pigeon
 + In the picture this happens from 25 copies on, since the seam has 24 faces.
-> m+1 | copies are enough, where $m$ is the number of seam faces
+> $m+1$ | copies are enough, where $m$ is the number of seam faces
 ~ many
 = xm8jil19 | Section 7 shows that the glued shape is Cohen–Macaulay.
 One part comes later | That the glued shape has no hidden holes is proved in Section 7. | Here we show the other part. | glue
@@ -459,7 +459,7 @@ Few copies are involved | At most $m$ copies contain such an owner. | The others
 ~ pigeon
 = zn897l1p | With more than m copies, some copy X' has no tetrahedron that owns a s
 A copy without a share | If there are more than $m$ copies, one of them owns nothing of the seam. | It is just counting: more pigeons than holes. | pigeon
-> \text{copies}-m\geq1 | at least one copy without an owner of a seam face
+> $\text{copies}-m\geq1$ | at least one copy without an owner of a seam face
 ~ many
 = 1y1p4xvw | Look at the blocks of the top pieces of X' .
 Look only at this copy | Its tetrahedra have blocks, as all others do. | We ask what these blocks contain. | pigeon
@@ -478,13 +478,13 @@ Contradiction | We would have shared out the solid without its seam. This was as
 ~ many
 = 19ojcc41e | For our piece, m=24 , so twenty-five copies are certainly enough.
 How many copies? | With 24 seam faces the theorem asks for 25 copies. | It is certainly enough, but wasteful. | glue
-> 5+11+7+1=24 | triangles, edges, corners and the empty face
+> $5+11+7+1=24$ | triangles, edges, corners and the empty face
 ~ many
 = nejxai1h | That gives a counterexample with 82 corners and 350 tetrahedra.
 A first counterexample | $7+25\cdot3=82$ corners and $25\cdot14=350$ tetrahedra. | It already disproves the guess. | glue
 + Move the slider to 25 to see these numbers.
-> 7+25\cdot3=82 | corners
-> 25\cdot14=350 | tetrahedra
+> $7+25\cdot3=82$ | corners
+> $25\cdot14=350$ | tetrahedra
 ~ many
 = 1itrpjrh | We can do much better.
 It can be smaller | We used only two of the seam faces in the proof. | So a much smaller number will do. | glue
@@ -500,8 +500,8 @@ The claim | Three copies are enough for both properties. | It is Theorem 8. | gl
 ~ glue
 = weenj5p | Its face counts are 1,16,71,98,42 .
 Its size | $7+3\cdot3=16$ corners and $3\cdot14=42$ tetrahedra. | These are the numbers announced in Section 1. | glue
-> 7+3\cdot3=16,\quad 11+3\cdot20=71 | corners and edges
-> 5+3\cdot31=98,\quad 3\cdot14=42 | triangles and tetrahedra
+> $7+3\cdot3=16,\quad 11+3\cdot20=71$ | corners and edges
+> $5+3\cdot31=98,\quad 3\cdot14=42$ | triangles and tetrahedra
 ~ counts
 = 1bnhmxvz | Go back to the proof that Q has no splitting.
 Read the old proof again | We ask which seam faces were really needed. | It is a good habit: a proof often shows more than its theorem. | chain
@@ -523,7 +523,7 @@ Two edges, two owners | Each of the two edges has exactly one owner. | So at mos
 ~ pigeon
 = 1fnki4u18 | Those two owners lie in at most two of the three copies.
 Two of three copies | The two owners lie in at most two copies. | One copy is left. | pigeon
-> 3-2=1 | at least one copy holds neither owner
+> $3-2=1$ | at least one copy holds neither owner
 ~ pigeon
 = nped3r27 | In the remaining copy no tetrahedron owns 48 or 26, so the proof of Th
 The third copy | None of its tetrahedra owns $48$ or $26$. | The proof of Theorem 6 can be repeated there. | pigeon
@@ -540,9 +540,9 @@ Two copies are not enough | One might hope for an even smaller example. | It doe
 = o5ghz321 | A computer search finds 28 blocks that work, with starts of sizes 0, 1
 A division for two copies | A computer found one with $1+9+18=28$ blocks, one for each of the 28 tetrahedra. | So two copies satisfy the guess. | glue
 + The numbers fit the face counts $1,13,51,67,28$ of the double solid.
-> h_1=13-4=9 | corners minus 4
-> h_2=51-3\cdot13+6=18 | from the terms with $x^2$
-> 1+9+18=28 | one block for each tetrahedron
+> $h_1=13-4=9$ | corners minus 4
+> $h_2=51-3\cdot13+6=18$ | from the terms with $x^2$
+> $1+9+18=28$ | one block for each tetrahedron
 = ozxkmq1j | So three is the smallest number of copies that works for this piece.
 Three is the minimum | With this solid the counterexample cannot be made smaller. | With other solids it might. | glue
 + “For this piece” is important. Another solid might need fewer tetrahedra in the end.
@@ -590,8 +590,8 @@ Links are glued too | What you see from $\sigma$ is the union of both views. The
 ~ overlap@1
 = hkiplw1k | The dimension of L_1 and L_2 is d-s , and the dimension of L_A is at l
 Their dimensions | A face with $s$ corners uses up $s$ dimensions. | We need these numbers for the next step. | link
-> (d+1)-s-1=d-s | a top piece has $d+1$ corners; $s$ are used; the dimension is one less than the rest
-> (d-1)-s=d-s-1 | the same for a seam that is one dimension thinner
+> $(d+1)-s-1=d-s$ | a top piece has $d+1$ corners; $s$ are used; the dimension is one less than the rest
+> $(d-1)-s=d-s-1$ | the same for a seam that is one dimension thinner
 ~ views
 = 1fiw9o41r | There is a standard tool for the holes of a union, the Mayer–Vietoris 
 A tool from topology | It relates the holes of a union to the holes of the two parts and of their overlap. | It is named after two Austrian mathematicians. | link
@@ -611,12 +611,12 @@ The left side vanishes | Both parts are good shapes. | One neighbour is 0. | lin
 ~ views
 = 1bh8jlt1l | The right term is zero because i-1\lt d-s-1\leq\dim L_A and A passes t
 The right side vanishes | The seam is a good shape too, and it is not too thin. So the dimension $i-1$ is still below the dimension of its link. | It explains the condition on the dimension of the seam. | link
-> i<d-s | the degrees that must be tested
-> i-1<d-s-1\leq\dim L_A | subtract 1 on both sides
+> $i<d-s$ | the degrees that must be tested
+> $i-1<d-s-1\leq\dim L_A$ | subtract 1 on both sides
 ~ overlap@1
 = u53kni1a | When both neighbours are zero, the middle is zero as well.
 So the middle vanishes | There is no room for a hole. | It is the point of the whole argument. | link
-> 0\to\tilde H_i(L_1\cup L_2)\to0 | what comes out must have gone in, and nothing went in
+> $0\to\tilde H_i(L_1\cup L_2)\to0$ | what comes out must have gone in, and nothing went in
 ~ overlap@1
 = 1iqac9tu | So the union passes the test at \sigma .
 The test is passed | This holds for every face on the seam. | The lemma is proved. | link
@@ -649,7 +649,7 @@ A consequence | We quote it without proof. | The link between the two was proved
 + A corollary is a statement that follows quickly from what is already known.
 = skpj2c1g | The ring attached to C_3 has depth 4 and Stanley depth less than 4.
 The second guess is false too | The ordinary depth is 4, and the Stanley depth is smaller. | One shape has disproved two guesses. | strip
-> \text{Stanley depth}<4=\text{depth} | the guess had claimed “at least” instead of “less than”
+> $\text{Stanley depth}<4=\text{depth}$ | the guess had claimed “at least” instead of “less than”
 = cdla0w3h | The shape C_3 is also constructible: it is built up by gluing construc
 A stronger property | <b>Constructible</b> shapes are built by gluing smaller constructible ones along good seams. Our shape was made in just this way. | It lies between shellable and Cohen–Macaulay. | glue
 + Here a third copy is glued onto the union of two, along a strip of dimension 2.
@@ -676,7 +676,7 @@ An open question about balls | A ball cut into tetrahedra is a very well-behaved
 ~ shell
 = hmgl6e1i | C_3 is not a ball, because each seam triangle is in three tetrahedra.
 Why our example is no ball | In a ball each inner triangle belongs to exactly two tetrahedra. A seam triangle belongs to three. | So the example says nothing about balls. | glue
-> 3>2 | three tetrahedra meet at each seam triangle, but a ball allows at most two
+> $3>2$ | three tetrahedra meet at each seam triangle, but a ball allows at most two
 ~ many
 = 1yue5wn37 | Does partitioning work for balanced Cohen–Macaulay complexes, whose co
 An open question about colourings | Balanced means: four colours are enough so that each tetrahedron has all four at its corners. | Garsia’s original question is of this kind. | strip
@@ -772,13 +772,13 @@ The numbers of our shapes | We compute the $h$ numbers for the solid, the seam a
 = 1ka4c1r1c | From the face counts one computes the following h -vectors.
 From faces to h numbers | For three copies the face counts are $1,16,71,98,42$. | The table shows what comes out of the definition. | strip
 + Choose the shapes in the picture and compare with the table.
-> h_1=16-4=12 | three copies
-> h_2=71-3\cdot16+6=29 | three copies
-> h_3=98-2\cdot71+3\cdot16-4=0 | three copies
+> $h_1=16-4=12$ | three copies
+> $h_2=71-3\cdot16+6=29$ | three copies
+> $h_3=98-2\cdot71+3\cdot16-4=0$ | three copies
 ~ counts
 = egd8p324 | If C_3 were partitionable, its h -vector would say how many blocks sta
 What a division would look like | It would have $h_k$ blocks of each kind. | We know that no such division exists. | strip
-> 1+12+29=42 | one block for each tetrahedron
+> $1+12+29=42$ | one block for each tetrahedron
 ~ counts
 = 1les6m11e | The numbers themselves give no hint that this is impossible.
 No warning sign | All numbers are positive and look plausible. | One cannot see the failure from the numbers. | strip

@@ -46,7 +46,7 @@ The page in three sentences | The abstract says which circles are built, for whi
 = 1nf4x713n | The partitions of certain sizes fall into equally many classes of equa
 Two scores, equal classes | A <b>partition</b> writes a number as a sum, such as $4=3+1$. A <b>score</b> gives it a whole number. Divide the score by 5 and look at the remainder: for the right sizes each remainder occurs equally often. | Equal classes explain why the number of partitions is a multiple of 5. | score
 + The rank comes from Freeman Dyson (1944). The crank was predicted by him and found by George Andrews and Frank Garvan in 1988.
-> 30=6+6+6+6+6 | the 30 partitions of 9, sorted by the remainder of the rank
+> $30=6+6+6+6+6$ | the 30 partitions of 9, sorted by the remainder of the rank
 = 1d7kyax2i | Li, Lin and Zang build rules that carry every partition to the next cl
 A rule, not only a count | Knowing that two rooms hold equally many people is less than knowing who sits opposite whom. The paper gives such a seating plan for every size. | This is what problem OPAC-001 asks for, and the paper does it for the crank too. | rings@size 5, seven hours
 + One full round means 5, 7 or 11 steps, depending on the case.
@@ -56,12 +56,12 @@ From circles to sums | Once every circle visits each remainder exactly once, man
 What is asked, and what is proved | We meet the clock, the question from 2019 and the three theorems of the paper. | Everything can be tried on the partitions of 4, 5 and 9. | rings
 = 312mfi1y | Take the largest part of a partition and subtract the number of parts:
 The rank | For $7+2$ the largest part is 7 and there are 2 parts. In a picture with rows of boxes, it is the width minus the height. | It is the simplest score that sorts the partitions evenly. | score
-> 7-2=5 | the rank of $(7,2)$
-> 2-7=-5 | the rank of its mirror image $(2^2,1^5)$
+> $7-2=5$ | the rank of $(7,2)$
+> $2-7=-5$ | the rank of its mirror image $(2^2,1^5)$
 = 198ftqy1w | We put the possible remainders $0,1,\dots,m-1$ around a clock with $m$
 A clock with 5 or 7 hours | Only the remainder of the rank matters. After hour 4 comes hour 0 again, as midnight follows 11 pm. | On a clock “one more” makes sense for every hour, also for the last one. | rings@size 9, five hours
-> 5\equiv0\pmod5 | rank 5 stands at hour 0
-> -5\equiv0\pmod5 | rank $-5$ too
+> $5\equiv0\pmod5$ | rank 5 stands at hour 0
+> $-5\equiv0\pmod5$ | rank $-5$ too
 = iktwv03r | The question OPAC-001, asked by Dennis Stanton in 2019, wants an expli
 The question | The sizes are $4,9,14,\dots$ For the clock with 7 hours they are $7n+5$, so $5,12,19,\dots$ The rule must work for all of them. | That the hours are equally full had been known since 1954. Nobody knew such a rule. | rings@size 14, five hours
 + “Explicit” means that you can follow the instructions for one partition without first writing down all the others in a list.
@@ -71,22 +71,22 @@ Now the first answer | The next box is the solution of OPAC-001. | The paper cal
 The sizes | $N$ is the number that is split up. $m$ is the number of hours. | For other sizes the hours are not equally full, so there can’t be such circles. | rings
 = zabf9e2w | There is an explicit rule $S$ on the partitions of $N$ that raises the
 Every circle has the full length | From each partition the rule leads through all $m$ hours and back home. No circle is shorter or longer. | A rule that only raises the hour might need 10 or 15 steps to come home. This one never does. | rings
-> S^m=\mathrm{id} | $m$ moves bring each partition home
+> $S^m=\mathrm{id}$ | $m$ moves bring each partition home
 = 10olquh16 | If $C$ flips a partition over its diagonal, then $CSC=S^{-1}$.
 The mirror runs the clock backwards | <b>Flip</b> means: rows become columns. The rank changes its sign. So flip, step and flip again is one step back. | The two rules together behave like the turns and reflections of a regular pentagon or heptagon. | assemble@3
-> \operatorname{rank}(C\lambda)=-\operatorname{rank}(\lambda) | width and height change places
+> $\operatorname{rank}(C\lambda)=-\operatorname{rank}(\lambda)$ | width and height change places
 = tf9wpy20 | The second theorem does the same for the crank, and it also covers the
 The second answer | The rank fails for 11 hours, so Dyson predicted that a better score exists. The crank is that score. | The problem asked only for the rank. These circles are an extra gift. | crankrings
 + Try size 6 in the picture: eleven partitions, eleven hours, each exactly once.
 = 14refan33 | For $m=5,7,11$ and sizes $5n+4$, $7n+5$, $11n+6$ there is an explicit 
 Two hours at a time | On a clock with an odd number of hours, steps of two also visit every hour. | If you want steps of one, repeat the rule: for 5 hours, three steps of two are six hours, which is one hour on. | crankrings@size 9, five hours
-> 0\to2\to4\to1\to3\to0 | steps of two on a clock with 5 hours
-> 3\cdot2=6\equiv1\pmod5 | three steps move on by one hour
+> $0\to2\to4\to1\to3\to0$ | steps of two on a clock with 5 hours
+> $3\cdot2=6\equiv1\pmod5$ | three steps move on by one hour
 = yixhah2x | The third theorem joins both: for 5 and 7 hours there is a computable 
 From one score to the other | Take a partition with rank hour 3. The rule gives a partition with crank hour 3, and it respects both kinds of circles. | It shows that the two scores tell the same story in two languages. | dance
 = 2j0qyi21 | At no point does the paper use that the classes are equally large: thi
 Nothing is assumed | It would be easy to pair two lists if you already knew that they are equally long. Here the rule comes first, and equality is the reward. | The first construction of Watts has this property too. | paths
-> |A_0|=|A_1|=\dots=|A_{m-1}| | follows from the circles, because each circle visits every class once
+> $|A_0|=|A_1|=\dots=|A_{m-1}|$ | follows from the circles, because each circle visits every class once
 = 1jsybnvw | 2. The one idea behind everything
 A walk between plus and minus | Both halves of the paper rest on this principle, found by Adriano Garsia and Stephen Milne in 1981. | Once you have understood this picture, the rest is about finding the right dots and lines. | paths
 = gir3w81e | Imagine finitely many objects, each with a sign plus or minus.
@@ -110,46 +110,46 @@ The move Θ | The paper’s rank machine uses one move on diagrams. It goes back
 The threshold | It is a whole number that is carried along. It decides which way the move goes and how long the new piece is. | Without it, the move could not be undone. | theta
 = 1xfyvtj1p | If the rank is at least $s$, remove the first row and put a new column
 Row out, column in | The gold boxes go, the purple ones come. The new column has $\lambda_1-s-1$ boxes. | The condition on the rank makes sure that the new column is long enough to fit. | theta
-> \lambda_1=5,\ s=0:\quad5-0-1=4 | the new column in the first example
+> $\lambda_1=5,\ s=0:\quad5-0-1=4$ | the new column in the first example
 = 3q3ucu1m | If the rank is less than $s$, remove the first column and put a new ro
 Column out, row in | It is the same move backwards. The new row has $\ell+s-2$ boxes, where $\ell$ is the number of rows. | So one rule with two cases undoes itself. | theta
-> 4+3-2=5 | back from the example: 4 rows and threshold 3 give a row of 5
+> $4+3-2=5$ | back from the example: 4 rows and threshold 3 give a row of 5
 = 196aq9r1y | The threshold goes up or down by 3 with each move, and the size of the
 The number of boxes is not constant | In the first example the row has 5 boxes and the column has 4. So a box is lost. The threshold remembers this. | The partitions in the middle of a walk have other sizes. Only at the ends the size is $N$ again. | theta
-> 12\to11 | boxes before and after the move of $(5,3^2,1)$ with $s=0$
+> $12\to11$ | boxes before and after the move of $(5,3^2,1)$ with $s=0$
 = 5143yc10 | \Theta:\ (\lambda,s)\longleftrightarrow(\mu,s\pm3)
 The move in one line | $\Theta$ is the Greek letter theta. The arrow has two heads because the move undoes itself. | $\lambda$ and $\mu$ (lambda and mu) are the partitions before and after. | theta
 = sqfx0t1k | Only two pairs have no move: the empty partition with threshold 0 or 1
 Two dead ends | Choose the partition $(1)$ in the picture and play with the threshold. You can reach the empty partition, but with $s=0$ or $s=1$ there is no way on. | The machine must never arrive there. Section 5 shows why it never does. | theta
-> 6|\lambda|+s(s-1)=0 | this expression is 0 for exactly these two pairs
+> $6|\lambda|+s(s-1)=0$ | this expression is 0 for exactly these two pairs
 = p7mp3sk | 4. The rank machine
 A small computer | The objects with signs are now defined, together with the two maps. | Run it in the picture. You can follow every number. | machine
 = 1girwub2f | A state of the machine is a partition together with three whole number
 Five dials | Think of a diagram, three counters and a shelf. The threshold $s$ is computed from the counters. | The counters keep a balance: one equation connects them with the size of the partition. | machine
-> s=\frac{w+1-x}2+3d | the threshold belonging to a state
+> $s=\frac{w+1-x}2+3d$ | the threshold belonging to a state
 = vpru3l1s | They must satisfy a balance of energy, which allows only finitely many
 Finitely many states | The balance says that a sum of squares and boxes has a fixed value. Large numbers would make the sum too large. | The walk principle needs finiteness, because otherwise a walk might never end. | machine
 + In the simplest case, $d=0$ with an empty shelf, it reads $4\Lambda|\lambda|+x^2=4\Lambda N+\beta^2$, where $\Lambda$ is 4 for five hours and 5 for seven hours, and $\beta$ is a fixed small number.
-> 4\cdot5\cdot5+2^2=104 | seven hours, size 5, $\beta=2$: the balance at the start of the example
+> $4\cdot5\cdot5+2^2=104$ | seven hours, size 5, $\beta=2$: the balance at the start of the example
 = kxvume19 | The first map $J$ makes the move $\Theta$ and changes $d$ by one.
 The first map moves boxes | Row out and column in raises $d$. The other way lowers it. | As $d$ changes between even and odd, the sign changes. | machine
 = tyzw6c1o | The second map $K$ leaves the partition alone and changes only the num
 The second map moves numbers | It has five rules. The first one that applies is used. | So boxes and numbers move in turn. | machine
 = 1fdo6xp1r | If $d$ is not zero, it reflects $x$; if $d$ is zero, it tries to excha
 Rules 1 and 2 | Reflect means that $x$ becomes $2\Lambda d-x$. Partner means that $w$ goes up or down by $2v$. | Both undo themselves, as a pairing must. | machine
-> 2\cdot5\cdot1-2=8 | the first reflection in the example: $\Lambda=5$, $d=1$, $x=2$
+> $2\cdot5\cdot1-2=8$ | the first reflection in the example: $\Lambda=5$, $d=1$, $x=2$
 = 1fvllsg23 | The partner may be outside the allowed window, and this happens for ex
 The lonely number | Allowed numbers lie between 0 and a boundary $g$ that depends on the rank. Near the boundary one number may lose its partner. | Whether it happens depends only on the hour of the rank. So the lonely numbers single out certain hours. | window
-> g=2\operatorname{rank}(\lambda)+x-1 | the boundary
+> $g=2\operatorname{rank}(\lambda)+x-1$ | the boundary
 = o6k6pb1w | Then the last rules change $x$ itself, and a number that is too large 
 Rules 3, 4 and 5 | Rule 3 changes the sign of $x$. Rule 4 stores the size of $x$ and keeps a small remainder. Rule 5 takes the stored number back. | Rules 4 and 5 undo each other. | machine
 + The authors also give a picture of this: storing a number is like cutting a rectangle out of the balance and putting it aside.
 = rhconm1l | When no rule is left, the walk is over, and the partition has size $N$
 The goal | At the end $d=0$, the shelf is empty and $x$ is $\beta$ or $-\beta$. | The balance then says that the partition has exactly $N$ boxes. | machine
-> 4\Lambda|\lambda|+\beta^2=4\Lambda N+\beta^2\ \Rightarrow\ |\lambda|=N | why the size is right at the end
+> $4\Lambda|\lambda|+\beta^2=4\Lambda N+\beta^2\ \Rightarrow\ |\lambda|=N$ | why the size is right at the end
 = 19lv4ga1p | For the partition $(5)$ and seven hours the walk has eight moves and e
 One complete run | Press “Next” in the picture and you see each state. The empty partition occurs on the way, with a harmless threshold. | It is the example worked out in the paper. Our own program gives the same eight lines. | machine
-> 5-1=4,\qquad2-4=-2\equiv5\pmod7 | from hour 4 to hour 5
+> $5-1=4,\qquad2-4=-2\equiv5\pmod7$ | from hour 4 to hour 5
 = 1m18lqkx | 5. Why the machine never gets stuck
 A question of squares | The move $\Theta$ fails at two places. A little number theory shows that the machine never reaches them. | It is the only place where the numbers 5 and 7 play their special role. | squares
 = 118ctgd1b | Suppose the machine did arrive at one of the two dead ends.
@@ -158,23 +158,23 @@ Assume the worst | We look for a contradiction. | At a dead end the expression $
 An impossible square | Work with remainders modulo $m$. Most terms drop out, and a square on the left must be equal to 12 or 13 times a square on the right. | The square on the right is not zero, so 12 or 13 itself would have to be a square. | squares
 = 9479r119 | (3x+w)^2+12\,\Pi\equiv12\beta^2+4w^2\pmod m,\qquad\Pi=6|\lambda|+s(s-1
 The balance in new clothes | $\Pi$ (pi) is zero exactly at the dead ends. Then the left side is a square. The right side is 12 or 13 times the square of $4v$. | Everything has been arranged so that this one line decides the matter. | squares
-> \beta\equiv-4v,\quad w\equiv0\text{ or }2v | the two possible cases
-> 12\cdot16v^2+4\cdot4v^2=13\cdot16v^2 | the case $w\equiv2v$
+> $\beta\equiv-4v,\quad w\equiv0\text{ or }2v$ | the two possible cases
+> $12\cdot16v^2+4\cdot4v^2=13\cdot16v^2$ | the case $w\equiv2v$
 = 1gkvk9c13 | But neither 12 nor 13 is a square on these clocks.
 No square ever gets there | Squares modulo 5 are 0, 1, 4. Squares modulo 7 are 0, 1, 2, 4. Try all numbers in the picture. | So the assumption was wrong, and the machine always has a move. | squares@7
-> 12\equiv2,\ 13\equiv3\pmod5 | not among 0, 1, 4
-> 12\equiv5,\ 13\equiv6\pmod7 | not among 0, 1, 2, 4
+> $12\equiv2,\ 13\equiv3\pmod5$ | not among 0, 1, 4
+> $12\equiv5,\ 13\equiv6\pmod7$ | not among 0, 1, 2, 4
 = 1psgr2n28 | For eleven hours the machine does not work, and it can’t, because the 
 Why not eleven? | Among the eleven partitions of 6 some rank hours occur twice and others not at all. | A good proof must fail where the statement is false. That is a healthy sign. | crankrings
-> \operatorname{rank}(3,3)=1=\operatorname{rank}(4,1,1) | two partitions of 6 at the same hour
+> $\operatorname{rank}(3,3)=1=\operatorname{rank}(4,1,1)$ | two partitions of 6 at the same hour
 = 1eognoo | 6. From walks to circles
 Building the rule S | The machine joins groups of hours. We need a rule for single hours, and then complete circles. | Three small steps: cancel, match on rings, reflect. | hours
 = 15dbtq41y | For each $v$ the machine matches $v$ neighbouring hours with $v$ other
 Groups of hours | For five hours $v$ is 1 or 2. For seven hours it is 1, 2 or 3. | With larger groups the machine reaches hours that single ones do not reach. | hours
-> \{3,4,5\}\to\{5,6,0\} | seven hours, $v=3$
+> $\{3,4,5\}\to\{5,6,0\}$ | seven hours, $v=3$
 = dzt1uu11 | Hours that stand on both sides are cancelled.
 Cancel the common hours | Hour 5 is on both sides, so it goes. Hours 3 and 4 remain, matched with 6 and 0. | This is the cancelling trick from Section 2. | hours@7 hours, v = 3
-> \{3,4\}\to\{6,0\} | what remains
+> $\{3,4\}\to\{6,0\}$ | what remains
 = 16oykz22c | That is not enough: we need hour 0 matched with hour 3 alone, but the 
 Two hours at once | We know who belongs to the pair of hours 3 and 4, but not how to split this between the two. | The mirror helps, because it exchanges hours 3 and 4. | hours
 = is6yig2g | So the authors draw a graph: one dot for each partition at hour 0, one
@@ -190,17 +190,17 @@ The missing link | With it we have a rule from hour 0 to every hour on one side 
 The mirror does the rest | The flip exchanges hour 1 with hour $m-1$, hour 2 with hour $m-2$, and leaves hour 0 where it is. | Half of the work is saved, and the law $CSC=S^{-1}$ holds by construction. | assemble@3
 = 1dh3vuk2a | Write down the partition at hour 0 and its images at hours $1,2,\dots,
 One row, one circle | The rule $S$ moves each entry to the next one and the last to the first. | Each partition stands in exactly one row. So all circles have length $m$. | assemble@4
-> (7,2)\to(3,1^6)\to(2^4,1)\to(9)\to(2,1^7)\to(7,2) | the first circle for size 9
-> 5,\ -4,\ -3,\ 8,\ -6 | the ranks: hours 0, 1, 2, 3, 4
+> $(7,2)\to(3,1^6)\to(2^4,1)\to(9)\to(2,1^7)\to(7,2)$ | the first circle for size 9
+> $5,\ -4,\ -3,\ 8,\ -6$ | the ranks: hours 0, 1, 2, 3, 4
 = 1blhk951r | For size 9 there are six circles, and together they contain all 30 par
 Look at all of them | The picture shows each circle. Our program builds them from the rules of the paper and gives the same table as the paper. | We have also checked all sizes up to 34 for five hours and up to 33 for seven hours. | rings@size 9, five hours
-> 6\cdot5=30 | nobody is missing
+> $6\cdot5=30$ | nobody is missing
 = 11aij3vw | 7. The crank as a game with colours
 A second machine | For the crank the authors build another machine. Its states are heaps of coloured numbers. | It works for 5, 7 and 11 hours alike. | encode
 = 7v17bt2p | The crank has two cases: without ones it is the largest part, and with
 The crank | Gold parts are ones. Purple parts are larger than the number of ones. | It looks odd, but it sorts evenly where the rank fails. | score
-> \operatorname{crank}(3,1)=1-1=0 | one part above 1, and one 1
-> \operatorname{crank}(2,2)=2 | no ones
+> $\operatorname{crank}(3,1)=1-1=0$ | one part above 1, and one 1
+> $\operatorname{crank}(2,2)=2$ | no ones
 = 1ew0kxk1b | First the crank is written as a difference of two lengths.
 P minus M | Put the parts above $k$ into a list $P$. Pack the rest into a list $M$ with exactly $k$ entries. Then the crank is the length of $P$ minus the length of $M$. | Moving numbers between lists changes lengths in a simple way. So the crank becomes easy to follow. | encode
 + Without ones, $P$ holds the columns of the diagram and $M$ is empty. The number of columns is the largest part.
@@ -208,8 +208,8 @@ P minus M | Put the parts above $k$ into a list $P$. Pack the rest into a list $
 Many drawers | The numbers in $D$ and in each $A_j$ must be different from each other. In $P$, $M$ and $H$ repeats are allowed. | Only the first and last state are real partitions. In between, the numbers lie in many drawers. | crankwalk
 = 1sfx7661t | A number in colour $j$ counts $j$ hours, and the total must stay the s
 The hour is carried along | Members of $P$ count $+1$, members of $M$ count $-1$, and members of $A_j$ count $j$. There is also a mark $e$, which counts $-2$. | The mark explains the steps of two: it is 0 at the start and 1 at the end. | crankwalk
-> \text{colour}=\operatorname{crank}(\lambda)-2e | at both ends of the walk
-> \operatorname{crank}(\text{end})\equiv\operatorname{crank}(\text{start})+2 | so the crank rises by two
+> $\text{colour}=\operatorname{crank}(\lambda)-2e$ | at both ends of the walk
+> $\operatorname{crank}(\text{end})\equiv\operatorname{crank}(\text{start})+2$ | so the crank rises by two
 = 1qcpzciw | All numbers together always add up to $N$.
 The size never changes | In contrast to the rank machine, nothing is lost and nothing is added. Numbers only change their drawers. | This makes it clear that there are only finitely many states. | crankwalk
 = 3fn212m | 8. The first crank map
@@ -218,24 +218,24 @@ The map R | It pairs all states without exception. | It is a list of rules, and 
 Carry the smallest across | If the smallest number is in the upper list, it goes down. If it is only in the lower list, one copy goes up. | It remains the smallest, so the next move carries it back. A perfect pairing. | transfer
 = 1og77qq1e | First this is done with colour 1 and $P$, then with colour $m-1$ and $
 Rules 1 and 2 | A member of $P$ counts $+1$, just like a number in colour 1. A member of $M$ counts $-1$, just like one in colour $m-1$. So the hour does not change. | Most steps of a walk use these two rules. | crankwalk
-> m-1\equiv-1\pmod m | why the last colour fits to $M$
+> $m-1\equiv-1\pmod m$ | why the last colour fits to $M$
 = 148uudh25 | If these four lists are empty, two opposite colours are written as one
 Two lists become a diagram | Think of beads on a wire. The numbers of one colour are beads on the right, those of the opposite colour are gaps on the left. The pattern can be read as a diagram $\tau$ and a shift $h$. | It is a classical trick behind Jacobi’s triple product. | beads
-> \text{size}=|\tau|+\frac{h(h+1)}2 | the diagram and a triangular number
+> $\text{size}=|\tau|+\frac{h(h+1)}2$ | the diagram and a triangular number
 = 2e2w822j | The diagram gives new partners for the basic move, and for five colour
 Hidden diagrams | Numbers can now move between $D$ or $A_0$ and the hidden diagrams $\tau$. Franklin’s move takes the last row and lays it on the slope, or the other way round. | Fabian Franklin used it to explain Euler’s pentagonal number theorem. | franklin
 = 1wsyp6u1f | What remains are a few states made only of triangular numbers.
 The hard core | All lists that could take part in a move are empty. Only the shifts $h$ are left. | Up to here the size $N$ was not important. Now it is. | twosquares
 = p9l9go2e | At this point the special sizes are needed: for seven colours the sum 
 Here the size matters | Because $N=7n+5$, the shifts satisfy an equation with two squares. | For another size the machine would stop with a remainder, and rightly so. | twosquares@7
-> (2h_0+1)^2+(2h_1+1)^2=56(n-|H|)+42 | the equation for seven colours
+> $(2h_0+1)^2+(2h_1+1)^2=56(n-|H|)+42$ | the equation for seven colours
 = qwele11k | A sum of two squares is divisible by 7 or by 11 only if both squares a
 Only zero and zero | Look at the gold squares in the picture: for 7 and 11 there is just one. | For 5 this is false, so the paper uses the remainders of triangular numbers there. | twosquares@7
-> 1^2+2^2=5 | for 5 there are other ways
+> $1^2+2^2=5$ | for 5 there are other ways
 = do5jyt1q | So $2h+1$ is a multiple of $m$, and $h$ can be replaced by $-1-h$ with
 The last reflection | A triangular number has the same value for $h$ and for $-1-h$. The hour changes by a multiple of $2h+1$, that is, not at all. | With this, every state has its partner, and $R$ is complete. | beads
-> \frac{h(h+1)}2=\frac{(-1-h)(-h)}2 | the size does not change
-> h=3:\quad-4,\quad\text{difference }7 | a multiple of 7
+> $\frac{h(h+1)}2=\frac{(-1-h)(-h)}2$ | the size does not change
+> $h=3:\quad-4,\quad\text{difference }7$ | a multiple of 7
 = xmrrfc30 | For eleven colours there are four shifts, and the authors turn their c
 Four shifts at once | In the new coordinates one can change a single number at a time. Two of them are settled by small walks of their own, and the last two by squares modulo 11. | It is the most technical part of the paper. For five and seven colours it is not needed. | crankwalk@(2, 2, 1, 1), eleven colours
 = wt5sz3n | 9. The second crank map
@@ -244,11 +244,11 @@ The map L | It pairs all states except those that are real partitions. | Again i
 One number, several colours | The same number may lie in several colours, but at most once in each. | The set of these colours is what will be moved. | colours
 = w9enly2a | If it lies in some but not all colours, shift all these colours by the
 Turn the set of colours | Let it lie in $a$ colours. We look for a shift $t$ such that $a\cdot t$ is 2 or $-2$ on the clock. As $m$ is a prime number, there is exactly one. | The change of the mark is balanced by the shift, so the hour stays the same. | colours
-> a\,t\equiv2(1-2e)\pmod m | the condition for the shift
-> 2\cdot1\equiv2\pmod7 | two colours: shift by 1
+> $a\,t\equiv2(1-2e)\pmod m$ | the condition for the shift
+> $2\cdot1\equiv2\pmod7$ | two colours: shift by 1
 = 39vf631j | If it lies in all colours or in none, it is exchanged with one copy in
 All or nothing | A number in all $m$ colours counts $m$ times. That is exactly what one number in $H$ counts. | This is the reason why $H$ was introduced. | colours
-> 0+1+\dots+(m-1)=\frac{m(m-1)}2\equiv0\pmod m | the hour does not change either, since $m$ is odd
+> $0+1+\dots+(m-1)=\frac{m(m-1)}2\equiv0\pmod m$ | the hour does not change either, since $m$ is odd
 = dw2yf1m | When all colours are empty, two more rules move numbers between $D$, $
 The last rules | They rewrite $D$ and $M$ as a list of positions and a diagram, and then carry the smallest number across. | They remove all states that are not partitions in disguise. | transfer
 = 1fbqxyi29 | The states where nothing applies are exactly the encoded partitions, o
@@ -257,8 +257,8 @@ Only real partitions are left | These are the framed dots of Section 2. | So eac
 Put the two maps together | $R$ and $L$ take turns, and the walk principle does the rest. | Run the walk in the picture. Colours blink, but the sum and the hour stay fixed. | crankwalk
 = kgn0lo1d | For $(2,2,1)$ and seven colours the walk has 19 steps and ends at $(3,
 A complete walk | The number 2 wanders through the colours 1, 3, 2, 0 and so on, until it is back in $P$. | The paper prints this walk as a table. Our program gives the same 19 rules in the same order. | crankwalk
-> \operatorname{crank}(2,2,1)=2-1=1 | two parts above 1, one 1
-> \operatorname{crank}(3,2)=3=1+2 | two hours further
+> $\operatorname{crank}(2,2,1)=2-1=1$ | two parts above 1, one 1
+> $\operatorname{crank}(3,2)=3=1+2$ | two hours further
 = c3jt0c21 | The walks can be very long: one example in the paper, for a partition 
 Patience needed | The principle promises that the walk ends, but not that it ends soon. | We ran this walk with our own program: 12,693 steps, with the same number of uses of each rule as in the paper. | lengths
 = 1gre4id2o | Repeating the rule leads through all hours, but perhaps not back to th
@@ -275,16 +275,16 @@ The harvest | If circles visit each hour once, sums over all partitions become e
 Every circle gives the same sum | Each circle contains each hour once. So the sum is $f(0)+f(1)+\dots+f(m-1)$, whatever the circle. | It makes no difference whether the hour comes from the rank or from the crank. | rings
 = 18kffeh22 | So the sums of the $j$-th powers of the ranks and of the cranks have t
 Power sums agree | Add up the squares of all ranks, and the squares of all cranks. The two numbers are different, but they stand at the same hour. | Such sums are called <b>moments</b>. Atkin and Garvan introduced them in 2003. | moments
-> 540-380=160=5\cdot32 | the squares for size 9
+> $540-380=160=5\cdot32$ | the squares for size 9
 = 1gpqn3f1r | \sum\operatorname{rank}(\lambda)^j\equiv\sum\operatorname{crank}(\lamb
 The statement as a formula | $\sum$ means: add up over all partitions $\lambda$ of $N$. $j$ is any whole number from 1 on. | The paper also says what the remainder is: it is 0 unless $m-1$ divides $j$. | moments
 = 1vcnn4k21 | The spt-function counts how often the smallest part occurs, added up o
 Smallest parts | In $2+1+1$ the smallest part 1 occurs twice. For size 4 the total is 10. George Andrews introduced this count in 2008. | It is an example of a natural count with hidden rules by 5, 7 and 13. | smallest
-> 1+1+2+2+4=10 | the partitions $4$, $3+1$, $2+2$, $2+1+1$, $1+1+1+1$
+> $1+1+2+2+4=10$ | the partitions $4$, $3+1$, $2+2$, $2+1+1$, $1+1+1+1$
 = pkt7ct2d | Twice this number is the difference of the two sums of squares, so it 
 Two old theorems again | The formula was known. The new part is that the divisibility now follows from the circles. | Andrews had proved both divisibilities. Garvan’s higher spt-functions are treated in the same way. | smallest
-> 2\operatorname{spt}(9)=540-380=160 | so $\operatorname{spt}(9)=80=5\cdot16$
-> 2\operatorname{spt}(5)=70-42=28 | so $\operatorname{spt}(5)=14=7\cdot2$
+> $2\operatorname{spt}(9)=540-380=160$ | so $\operatorname{spt}(9)=80=5\cdot16$
+> $2\operatorname{spt}(5)=70-42=28$ | so $\operatorname{spt}(5)=14=7\cdot2$
 = rwsznvu | 12. The two solutions compared
 Side by side | Simon Watts solved the same problem at the same time. We put the two papers next to each other. | This library is run by Simon Watts, so we say clearly which statement can be checked where. | versus
 = 1nqi92m1i | Both papers prove the same first theorem, with the same three laws.
@@ -297,7 +297,7 @@ Tickets or counters | Watts gives every partition 5 tickets, or 14 for seven hou
 Offers or rings | Watts settles the tickets in rounds: the lowest ticket wins and the refused ones walk on. Li, Lin and Zang draw rings and choose by direction or height. | Both choices are explicit and need no luck. | ringmatch
 = 10g4f9428 | So the circles are different: for size 9 the paper by Watts sends $(7,
 Not the same circles | Both answers are right, because the problem does not ask for one particular rule. | For sizes 4 and 5 each hour has only one partition. So there the circles must be the same. | versus
-> 8-2=6\equiv1,\quad3-7=-4\equiv1\pmod5 | both arrive at hour 1
+> $8-2=6\equiv1,\quad3-7=-4\equiv1\pmod5$ | both arrive at hour 1
 = 57c3i21b | Of the 30 moves for size 9, only 3 are the same in both papers.
 Three out of thirty | They are $(6,3)\to(5,1^4)$, $(5,1^4)\to(2^3,1^3)$ and $(3,2,1^4)\to(6,2,1)$. | We counted this with our own programs for both rules. | versus
 = gr840y2w | Only this paper has crank circles for 5, 7 and 11 hours that do not us
@@ -308,7 +308,7 @@ Further there | His second rule counts how a diagram can still be completed. The
 Checked by machine | Lean accepts a proof only if each step follows. For this paper there are computer tests on many sizes, but no such proof yet. | A test can find errors in the sizes that were tried. A formal proof covers all sizes. | rings
 = bhmjr431 | Both papers are dated 23 December 2026: the finished paper by Watts we
 The same day | The first time is that of the commit in the public repository, the second is arXiv’s submission time. They are 41 minutes apart. | The problem had been open since 2019. | timeline
-> 15{:}06-14{:}26=0{:}40 | about forty minutes
+> $15{:}06-14{:}26=0{:}40$ | about forty minutes
 = etwi6430 | Neither first version mentions the other, and both are the result of m
 Independent | A paper of 29 pages, or of 87, isn’t written in forty minutes. Similar coincidences are common when the tools for a problem are ripe: four proofs of the 38 percent bound for union-closed sets appeared within about a week in 2022. | Version 2 of the paper by Watts, of 24 December, cites this one. | timeline
 = qjgmxvl | 13. How certain is it?

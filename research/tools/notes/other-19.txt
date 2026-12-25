@@ -65,9 +65,9 @@ The name | The walk avoids its own track. | It can get stuck in a dead end. Then
 = szs03f12 | Let c_n be the number of these walks with n steps.
 The numbers we want | $c_1=4$, $c_2=4\cdot3=12$, $c_3=36$. At $n=4$ something new happens: $4\cdot27=108$, but 8 of these return to the start, so $c_4=100$. | There is no simple formula for these numbers. | walk
 + Two walks are different if they differ in at least one step. Walks that are mirror images of each other count separately.
-> c_2=4\cdot3=12 | every direction except straight back
-> c_3=4\cdot3^2=36 | still no way to meet yourself
-> c_4=4\cdot3^3-8=100 | the 8 closed squares are not allowed
+> $c_2=4\cdot3=12$ | every direction except straight back
+> $c_3=4\cdot3^2=36$ | still no way to meet yourself
+> $c_4=4\cdot3^3-8=100$ | the 8 closed squares are not allowed
 ~ gallery
 = 198qo6sx | Chemists met this question in the 1940s.
 From chemistry | The question was asked by people who studied plastics. | It shows that the puzzle has a practical background. | walk
@@ -91,9 +91,9 @@ The answer exists | It was computed in 2013. | The next line shows it. | boxes
 = 1y80q9n12 | c_{79}=10{,}194{,}710{,}293{,}557{,}466{,}193{,}787{,}900{,}071{,}923{
 A number with 35 digits | If a computer could list a billion walks every second, it would need about $3\cdot10^{17}$ years. The universe is about $1.4\cdot10^{10}$ years old. | So the number was found by a clever method and not by listing. | boxes
 + For comparison: the number of grains of sand on Earth is estimated at about $10^{19}$. So counting here cannot mean looking at every single walk.
-> c_{79}\approx1.02\cdot10^{34} | the size of the number
-> \div\,10^{9}\text{ per second}\approx10^{25}\text{ seconds} | time for listing
-> \div\,3.15\cdot10^{7}\approx3\cdot10^{17}\text{ years} | seconds in a year
+> $c_{79}\approx1.02\cdot10^{34}$ | the size of the number
+> $\div\,10^{9}\text{ per second}\approx10^{25}\text{ seconds}$ | time for listing
+> $\div\,3.15\cdot10^{7}\approx3\cdot10^{17}\text{ years}$ | seconds in a year
 ~ effort
 = 18leimnr | block 2. The connective constant
 How fast do the numbers grow? | We compare the counts with powers of a fixed number. | It explains why listing is hopeless. | growth
@@ -116,27 +116,27 @@ Nothing is lost | From the pair you can put the walk together again. | So there 
 = 1kwxg9wa | c_{m+n}\leq c_m\,c_n.
 The inequality | Example: $c_4=100\le c_2\cdot c_2=144$. Some pairs do not give a good walk, as the second part may run into the first. | It is the only property of the numbers that is needed. | growth
 + The inequality is strict as a rule. Turn the second part in the activity until the parts collide: this pair of short walks gives no long one.
-> c_2\cdot c_2=12\cdot12=144 | all pairs of two-step walks
-> c_4=100 | only these give a good walk with four steps
+> $c_2\cdot c_2=12\cdot12=144$ | all pairs of two-step walks
+> $c_4=100$ | only these give a good walk with four steps
 ~ cutjoin
 = 4s88p42n | By a lemma of Michael Fekete, a list with this property has a limit \m
 A useful lemma | If numbers satisfy such an inequality, their $n$-th roots have a limit, and no single root is below it. | So each computed value gives an upper bound for $\mu$. | growth
 + Think of prices with a discount: if buying more is never more expensive per piece, the price per piece settles down. Fekete proved this in 1923 for all such sequences.
-> \log c_{m+n}\le\log c_m+\log c_n | take logarithms: products become sums
-> \tfrac1n\log c_n\to\log\mu | the price per step settles down
+> $\log c_{m+n}\le\log c_m+\log c_n$ | take logarithms: products become sums
+> $\tfrac1n\log c_n\to\log\mu$ | the price per step settles down
 = 1cc9cnup | With n=79 we get the upper bound.
 The best upper bound of this kind | The 79th root of the big number is just below $2.695$. | The more steps we can count, the better the bound. | growth
 + Every further exact value would push this bound down a little. But it approaches the true value 2.638 only slowly.
-> c_{79}^{1/79}\approx2.6945 | the 79th root of the big number
-> 2.6945-2.638\approx0.056 | still this far above the true value
+> $c_{79}^{1/79}\approx2.6945$ | the 79th root of the big number
+> $2.6945-2.638\approx0.056$ | still this far above the true value
 = pxbak21a | Walks that only go north and east never meet themselves.
 Walks that are always good | If you only go up or right, you can never return. | They give a lower bound. | walk
 + Each step brings you further to the north-east. So you cannot come back, not even after a thousand steps.
 = 1hxlvyxo | There are 2^n of them, so \mu\geq2 .
 The lower bound | Two choices in each step make $2^n$ walks. So $c_n\ge2^n$ and $\mu\ge2$. | The proposition is proved. | growth
 + This bound is simple but not sharp. Section 10 shows a better way with “bridges”.
-> 2^n\le c_n\ \Rightarrow\ 2\le c_n^{1/n} | take the $n$-th root
-> 2\le\mu\lt2.695 | both bounds together
+> $2^n\le c_n\ \Rightarrow\ 2\le c_n^{1/n}$ | take the $n$-th root
+> $2\le\mu\lt2.695$ | both bounds together
 = aeettl1n | So listing all walks takes 2.638 times longer for every additional ste
 Listing is slow | Ten more steps mean a factor of about $2.638^{10}\approx16{,}000$. | A method that lists walks cannot get far. | growth
 + In the activity choose 10 additional steps and compare the two bars.
@@ -148,8 +148,8 @@ The new method is faster | Ten more steps mean a factor of about $1.42^{10}\appr
 = 25m5eb1a | This makes the difference between 40 steps and 79 steps.
 What this means in practice | With the same effort one reaches about twice as many steps. | It explains the title of the original paper. | growth
 + The new method needs a smaller number of rounds for 79 steps than listing does for 40.
-> 2.638^{40}\approx7\cdot10^{16} | listing up to 40 steps
-> 1.42^{79}\approx10^{12} | the new method up to 79 steps
+> $2.638^{40}\approx7\cdot10^{16}$ | listing up to 40 steps
+> $1.42^{79}\approx10^{12}$ | the new method up to 79 steps
 ~ effort
 = 1e7e173o | block 3. Spanning rectangles
 Sort the walks by size | We put each walk into a box that fits exactly. | Then we can treat one box after another. | boxes
@@ -169,14 +169,14 @@ The place does not matter | We only count shapes. A walk that starts elsewhere i
 = xu6yrs1r | So c_n is the sum over all rectangles of the walks with n steps that f
 Add the boxes | Each walk is counted in exactly one box. | We can count each box separately and add up. | boxes
 + In the picture each field is one box size. The numbers in the fields add up to $c_n$.
-> n=4:\ 4+40+32+24=100 | the boxes $0\times4$, $1\times2$, $1\times3$ and $2\times2$
+> $n=4:\ 4+40+32+24=100$ | the boxes $0\times4$, $1\times2$, $1\times3$ and $2\times2$
 = 11jm40x2a | To count all walks with up to N=2w+1 steps it is enough to study recta
 Only a few boxes are needed | For $N=79$ we have $w=39$. So boxes with a short side of at most 39 are enough. | It limits the work, since wide boxes are very expensive. | boxes
 + $W$ stands for the width, the shorter side, and $L$ for the length. For $N=79$ there are only a few hundred boxes to treat.
 = 1utl6y2f | A walk that touches all four sides makes at least L steps along one di
 A walk needs enough steps | To get from the left side to the right side it takes at least $L$ steps, and from bottom to top at least $W$. | So $W+L$ is at most the number of steps. | boxes
 + A walk from the left side to the right side must cross all columns in between, and each step passes only one.
-> L=6,\ W=4:\ \text{at least }6+4=10\text{ steps} | the least that can touch all sides
+> $L=6,\ W=4:\ \text{at least }6+4=10\text{ steps}$ | the least that can touch all sides
 ~ fitbox
 = wrmn3c1p | By turning the picture we may take W\leq L and count each box with W\l
 Turn the picture | A box that is higher than wide becomes one that is wider than high. Both contain the same number of walks. | We only treat one of the two and double the result. | boxes
@@ -184,8 +184,8 @@ Turn the picture | A box that is higher than wide becomes one that is wider than
 = 12j1sohr | From 2W\leq W+L\leq2w+1 we get W\leq w .
 The short side is short | If $W\le L$, then $2W\le W+L\le N$. | The lemma is proved. | boxes
 + Boxes that need more than $N$ steps are not needed, because no walk with $N$ steps can fill them.
-> N=79=2\cdot39+1\ \Rightarrow\ w=39 | the largest short side
-> 2W\le79\ \Rightarrow\ W\le39 | whole numbers only
+> $N=79=2\cdot39+1\ \Rightarrow\ w=39$ | the largest short side
+> $2W\le79\ \Rightarrow\ W\le39$ | whole numbers only
 = 1acy03at | block 4. The transfer-matrix method
 A moving line | Now we count the walks in one box without listing them. | It is the heart of the method. | sweep
 + The method is like reading a page: line by line, always keeping in mind only what is needed to understand the rest.
@@ -235,8 +235,8 @@ Labels 1 and 2 | They always come in pairs, like an opening and a closing bracke
 = umppe1q | 1 is the lower end, 2 the upper end.
 Which is which | The lower street of the pair gets 1, the upper one 2. | So the pairs can be read off from the order of the labels. | sweep
 + So from the labels alone one can see which streets belong together, without any further notes.
-> 1,1,2,2 | inner pair at places 2 and 3, outer pair at 1 and 4
-> 1,2,1,2 | two pairs side by side
+> $1,1,2,2$ | inner pair at places 2 and 3, outer pair at 1 and 4
+> $1,2,1,2$ | two pairs side by side
 = 3c94c3z | 3: this street will lead to an end of the walk.
 Label 3 | On the right this street leads to a place where the walk stops. | There can be at most two such streets. | sweep
 + There can be at most two labels 3, since a walk has two ends.
@@ -247,8 +247,8 @@ A state | For example $0,1,0,2,3$: a pair at streets 2 and 4, and a free street 
 = 19pjwqy2h | For each state the program keeps only a short table: how many left par
 A table for each state | Many different left parts lead to the same state. We only keep their number, sorted by the number of steps. | It replaces millions of walks by a few numbers. | sweep
 + This is where the time is saved: a thousand left parts with the same state are continued in one single step.
-> 7\text{ steps}:1\text{ way},\quad9\text{ steps}:1\text{ way} | the table in the picture
-> \text{two more steps}\to9:1,\ 11:1 | the whole table moves on together
+> $7\text{ steps}:1\text{ way},\quad9\text{ steps}:1\text{ way}$ | the table in the picture
+> $\text{two more steps}\to9:1,\ 11:1$ | the whole table moves on together
 ~ merge@3
 = 1wtgtamj | block 5. Updating rules
 The rules | When the line passes a crossing, the state changes. We list all possibilities. | It is a complete description of the program. | insert
@@ -325,8 +325,8 @@ It belongs to some connection | The final walk is one piece. So the bend must li
 = 10cm0ra21 | So we choose an old pair or a free street and lead its connection thro
 Choose and redirect | If a pair $1,2$ is chosen, its lower street is now joined with one new street, and its upper street with the other. | Only choices without crossing are allowed. | insert
 + Look at the frames: the same bend can be put on a pair in different positions. Each position gives other labels.
-> 1,2\ \to\ 1,2,1,2 | the bend lies between the two streets of the pair
-> 1,2\ \to\ 1,1,2,2 | the bend lies below the pair
+> $1,2\ \to\ 1,2,1,2$ | the bend lies between the two streets of the pair
+> $1,2\ \to\ 1,1,2,2$ | the bend lies below the pair
 = 9f76051g | If the new crossing is an end of the walk, only one street goes out.
 A new end | Only one new street is used. | The walk begins or ends at this crossing. | insert
 + So the crossing is one of the two places where the walk begins or stops.
@@ -359,8 +359,8 @@ The true labels | For each position of the line look at what the walk really doe
 = nngeqj1r | Since the walk does not cross itself, the connections on the right are
 Pairs are nested | Two connections on the right that do not cross lie side by side or one inside the other. | So the labels form correct brackets. | insert
 + Two arcs on the same side of a line that do not cross are either separate or nested. This is why brackets are enough.
-> 1\ (\ 1\ 2\ )\ 2 | nested
-> (1\ 2)\ (1\ 2) | separate
+> $1\ (\ 1\ 2\ )\ 2$ | nested
+> $(1\ 2)\ (1\ 2)$ | separate
 = 1c7vii033 | Moving over one crossing changes the labels as in one of the rules, be
 Each change follows a rule | The rules contain all possible cases for a crossing. | The sequence can be produced by the program. | insert
 + There is no fourth case, because a crossing cannot have three used streets.
@@ -415,8 +415,8 @@ How many steps are still needed? | Even in the best case some steps are necessar
 = 1i0vd3tt | If n+r\gt N , we can throw the state away.
 Too long | If the steps already made and those still needed exceed the limit, the state is useless. | It can be deleted. | prune
 + Example: with the limit 79, a state reached after 70 steps that needs 12 more is useless.
-> n+r=70+12=82 | the least possible total
-> 82\gt79 | so the state is thrown away
+> $n+r=70+12=82$ | the least possible total
+> $82\gt79$ | so the state is thrown away
 = 1ckq15l1f | This is called pruning, like cutting dead branches from a tree.
 The name | Removing dead branches early saves work later. | The more is removed, the faster the program. | prune
 + The earlier a branch is cut, the more work is saved, because everything that would grow from it disappears as well.
@@ -435,8 +435,8 @@ The estimate for one pair | For rows 2 and 7 with one pair nested inside: at lea
 = l5vne018 | Then their connection needs at least j-i+2l more steps.
 The formula | $j-i$ steps up and $2l$ steps to the side. | A simple number for each pair. | prune
 + This is the shortest possible connection. The real one may be longer, but never shorter.
-> i=1,\ j=6,\ l=2 | rows 1 and 6, two pairs inside
-> 6-1+2\cdot2=9 | at least nine steps
+> $i=1,\ j=6,\ l=2$ | rows 1 and 6, two pairs inside
+> $6-1+2\cdot2=9$ | at least nine steps
 = sjvyjtt | The path must go up from row i to row j .
 Going up | The two streets are in different rows. | The path must cover the difference. | prune
 + No step can change the row by more than one, so there is no short cut.
@@ -455,7 +455,7 @@ Like onion skins | Each pair around another needs one more column. | The outermo
 = l3vith1v | With l levels inside, the path goes l columns further right and comes 
 There and back | $l$ columns to the right and $l$ back. | The lemma is proved. | prune
 + The way out and the way back are both needed, hence the factor 2.
-> l=1:\ 2,\quad l=2:\ 4,\quad l=3:\ 6 | additional steps to the side
+> $l=1:\ 2,\quad l=2:\ 4,\quad l=3:\ 6$ | additional steps to the side
 = oldob73v | The rest of the estimate is about the edges of the box: steps to reach
 The box must be filled | A walk counts only if it touches all sides. If the top has not been reached, more steps are needed. | These steps are added to the estimate. | prune
 + These are different reasons for further steps. The question is whether one may simply add them.
@@ -475,8 +475,8 @@ We fell into it | It happened in our own first version. | We report it because o
 = 1pzi8r820 | It was right up to 14 steps and then found 6{,}416{,}384 walks with 15
 How we noticed | Up to 14 steps everything was right. For 15 steps 212 walks were missing. | Small tests are not always enough. | prune
 + The difference is only 212 in more than six million. Only the comparison with known numbers showed it.
-> 6{,}416{,}596-6{,}416{,}384=212 | the missing walks
-> \tfrac{212}{6{,}416{,}596}\approx0.003\,\% | almost invisible
+> $6{,}416{,}596-6{,}416{,}384=212$ | the missing walks
+> $\tfrac{212}{6{,}416{,}596}\approx0.003\,\%$ | almost invisible
 = 1umplp9x | After the correction all numbers agree.
 Repaired | We count shared steps only once. | Now everything agrees. | prune
 + The correct estimate takes the larger of the two numbers where steps can be shared, not their sum.
@@ -493,8 +493,8 @@ Huge numbers and many computers | Two practical tricks make the calculation poss
 = 10m91ol10 | The counts are too large for one memory cell.
 Too large for one cell | A memory cell of 64 bits holds numbers up to about $1.8\cdot10^{19}$. | The final number is far larger. | clock
 + $c_{79}$ has 35 digits, a memory cell holds about 19. One could use several cells for each number, but that makes every addition slower.
-> 2^{64}\approx1.8\cdot10^{19} | the largest number in one cell
-> c_{79}\approx1.0\cdot10^{34} | far too large
+> $2^{64}\approx1.8\cdot10^{19}$ | the largest number in one cell
+> $c_{79}\approx1.0\cdot10^{34}$ | far too large
 = 1mkjeca20 | The program calculates only with remainders: once modulo m_0=2^{62} an
 Calculate with remainders | Like hours on a clock: after the largest value one starts again at 0. Two clocks of different sizes run at the same time. | Each remainder fits into one cell. | clock
 + Remainders may be added and multiplied without knowing the full numbers. So all tables contain only remainders.
@@ -506,9 +506,9 @@ No common factor | One is a power of 2, and the other is odd. | It is the condit
 = kozuou2g | By the Chinese remainder theorem the two remainders determine every nu
 Two remainders are enough | Example with small clocks: a number below 15 with remainder 2 on division by 3 and 3 on division by 5 must be 8. | Our number is below the product of the two clocks. | clock
 + In the activity each field of the table holds one number. Two remainders lead to exactly one field. Choose 4 and then 5 as the second number and compare.
-> 8=2\cdot3+2 | remainder 2 on division by 3
-> 8=1\cdot5+3 | remainder 3 on division by 5
-> 3\cdot5=15\text{ fields for the numbers }0\text{ to }14 | one number in each
+> $8=2\cdot3+2$ | remainder 2 on division by 3
+> $8=1\cdot5+3$ | remainder 3 on division by 5
+> $3\cdot5=15\text{ fields for the numbers }0\text{ to }14$ | one number in each
 ~ remgrid
 = d8n5e93e | We tested this with the printed c_{79} : its two remainders are 415518
 A check | We computed the two remainders and put them together again. | It confirms that the printed number is free of misprints. | clock
@@ -540,14 +540,14 @@ The expected law | Physicists have good reasons for it, but no proof. | The next
 = 9qbh2411 | c_n\approx A\,\mu^n\,n^{\gamma-1},\qquad\gamma=\frac{43}{32}.
 The formula | Three parts: a constant $A$, the growth $\mu^n$ and a slow correction $n^{11/32}$. For $n=79$ the correction is about 4.5. | It is believed to be exact in the limit. | growth
 + $A$ depends on the grid, $\mu$ depends on the grid, but $\gamma$ should be the same for all flat grids. The value $\frac{43}{32}$ was derived by Bernard Nienhuis in 1982 with methods of physics.
-> \gamma-1=\tfrac{43}{32}-1=\tfrac{11}{32} | the exponent of the correction
-> 79^{11/32}\approx4.5 | only a small factor
+> $\gamma-1=\tfrac{43}{32}-1=\tfrac{11}{32}$ | the exponent of the correction
+> $79^{11/32}\approx4.5$ | only a small factor
 ~ law
 = 1i1raaex | Such a formula is only right in the limit.
 Only in the limit | For real $n$ there are small deviations. | They must be taken into account. | growth
 + In the activity compare the green and the gold bar: for 12 steps the formula is about 3 percent too small.
-> 1.177\cdot2.638^{12}\cdot12^{11/32}\approx314{,}320 | the formula
-> c_{12}=324{,}932 | the true number
+> $1.177\cdot2.638^{12}\cdot12^{11/32}\approx314{,}320$ | the formula
+> $c_{12}=324{,}932$ | the true number
 ~ law
 = 1js9mpr1x | For real data one has to add smaller terms, some of which change sign 
 Smaller terms | Some of them are positive for even $n$ and negative for odd $n$. | They come from the structure of the square grid. | growth
@@ -560,8 +560,8 @@ The fit | The uncertainty is in the sixth decimal. | It is a very precise test. 
 = uj2idsp | The prediction is 43/32=1.34375 .
 Compare | $1.343745$ and $1.34375$ agree within the uncertainty. | It supports the prediction. | growth
 + The difference is $0.000005$, exactly as large as the uncertainty. This is a strong hint that the prediction is right, but it is not a proof.
-> \tfrac{43}{32}=1.34375 | the prediction
-> 1.34375-1.343745=0.000005 | the difference
+> $\tfrac{43}{32}=1.34375$ | the prediction
+> $1.34375-1.343745=0.000005$ | the difference
 ~ law
 = n596sm1p | The constant is A=1.17704242 , also with an uncertainty of 5 in the la
 The constant | Unlike $\gamma$ there is no prediction for it. | It has to be measured. | growth
@@ -590,14 +590,14 @@ The size of a walk | Measure the straight line from start to end, square it and 
 = kd7s9nk | It should grow like C\,n^{3/2} .
 How it grows | For 100 times more steps the squared distance grows by a factor of 1000. | The power $\frac32$ is a famous prediction. | growth
 + In the activity compare 100 steps with 300 steps. The typical distance grows with the power $\frac34$ of the number of steps.
-> \sqrt{C\,n^{3/2}}=\sqrt C\;n^{3/4} | the typical distance
-> n=100:\ \sqrt{0.771\cdot1000}\approx27.8 | for a self-avoiding walk
+> $\sqrt{C\,n^{3/2}}=\sqrt C\;n^{3/4}$ | the typical distance
+> $n=100:\ \sqrt{0.771\cdot1000}\approx27.8$ | for a self-avoiding walk
 ~ spread
 = fn90bdy | For a walk without the rule it grows like n .
 Compare with a drunkard’s walk | If crossings may be visited again, the squared distance grows only like the number of steps. | The walk often comes back. | growth
 + For such a walk one can prove this easily: the mixed terms cancel on average.
-> n=100:\ \sqrt{100}=10 | a walk that may return
-> 27.8\text{ against }10 | almost three times as far
+> $n=100:\ \sqrt{100}=10$ | a walk that may return
+> $27.8\text{ against }10$ | almost three times as far
 ~ spread
 = ut36uk1m | So a self-avoiding walk spreads out more: it has to keep out of its ow
 Why it spreads | It is pushed away from the places it has visited. | So real molecules are larger than a random tangle. | walk
@@ -613,9 +613,9 @@ A prediction | A theory from physics connects the three constants. | It can be t
 = 1g5yy4c1x | With the measured values C=0.771182 , D=0.1081975 and E=0.339043 the l
 The test | The result should be 0 and is 0.000007 below it. | An excellent agreement. | growth
 + Check it with the printed values.
-> \tfrac{246}{91}\cdot\tfrac{0.1081975}{0.771182}\approx0.379273 | the first term
-> 2\cdot\tfrac{0.339043}{0.771182}\approx0.879281 | the second term
-> 0.379273-0.879281+0.5\approx-0.000008 | nearly 0; the small rest is rounding
+> $\tfrac{246}{91}\cdot\tfrac{0.1081975}{0.771182}\approx0.379273$ | the first term
+> $2\cdot\tfrac{0.339043}{0.771182}\approx0.879281$ | the second term
+> $0.379273-0.879281+0.5\approx-0.000008$ | nearly 0; the small rest is rounding
 = 1p8biifs | block 9. Remarks and open problems
 Remarks | Some small slips in the paper and open questions. | They help careful readers. | walk
 + We read the paper closely and calculated many of its numbers again. That is how such slips are found.
@@ -650,8 +650,8 @@ No formula and no proof | We have very precise numbers, but no reason. | It is t
 = 4uuz0g2d | For the honeycomb pattern Hugo Duminil-Copin and Stanislav Smirnov pro
 A success on another grid | For streets that form hexagons the growth factor is known exactly: about 1.848. Smirnov received a Fields medal in 2010. | It shows that exact answers are possible. | growth
 + Compare the two street plans in the picture. With fewer directions there are fewer walks, so the factor is smaller.
-> 2+\sqrt2\approx3.414 | inside the root
-> \sqrt{3.414}\approx1.848 | the growth factor of the honeycomb
+> $2+\sqrt2\approx3.414$ | inside the root
+> $\sqrt{3.414}\approx1.848$ | the growth factor of the honeycomb
 ~ honey@2
 = 1e9lnqc12 | For the square pattern no exact value is known.
 Not for squares | The number 2.638 has no known formula. | It may be that there is none. | growth
@@ -675,8 +675,8 @@ Bridges | A bridge starts at its leftmost point and ends at a rightmost point. F
 = gzozvaz | Then b_mb_n\leq b_{m+n} , and b_n^{1/n}\leq\mu for every n .
 The claim | Bridges satisfy the opposite inequality to walks. So each of their roots is a lower bound for $\mu$. | Together with the upper bound we can enclose $\mu$. | growth
 + Walks give upper bounds, bridges give lower bounds. So the true value is caught between the two.
-> b_1=1,\ b_2=3 | one or two steps, the first one to the east
-> b_1\cdot b_1=1\le3=b_2 | the inequality in the smallest case
+> $b_1=1,\ b_2=3$ | one or two steps, the first one to the east
+> $b_1\cdot b_1=1\le3=b_2$ | the inequality in the smallest case
 ~ bridge
 = 1p01cwr1b | Attach the second bridge to the end point of the first one.
 Join two bridges | The second begins where the first ends. | We must check that they do not meet. | walk
@@ -705,13 +705,13 @@ Repeat it | $k$ bridges of $n$ steps give one of $nk$ steps, and a bridge is a s
 = wgfnckt | Take the nk -th root and let k\to\infty .
 Take the root | The left side becomes $b_n^{1/n}$, and the right side tends to $\mu$. | The proposition is proved. | growth
 + So every single number $b_n$, however small $n$ is, gives a proved lower bound for $\mu$.
-> b_n^k\le c_{nk} | from the sentence before
-> b_n^{1/n}\le c_{nk}^{1/(nk)}\to\mu | take the root and let $k$ grow
+> $b_n^k\le c_{nk}$ | from the sentence before
+> $b_n^{1/n}\le c_{nk}^{1/(nk)}\to\mu$ | take the root and let $k$ grow
 = evlxki15 | In a box of width w there are at most 4\,(w+3)^2\,3^{\,w+2} states.
 How many states? | For a box of width 10 the bound is about $4\cdot169\cdot3^{12}\approx3.6\cdot10^8$. | It shows that wide boxes are expensive. | sweep
 + The bound is generous. It shows that the number of states grows with the width at most like a power of 3, not like the number of walks.
-> w=10:\ 4\cdot13^2\cdot3^{12} | insert the width
-> =4\cdot169\cdot531{,}441\approx3.6\cdot10^8 | an upper bound
+> $w=10:\ 4\cdot13^2\cdot3^{12}$ | insert the width
+> $=4\cdot169\cdot531{,}441\approx3.6\cdot10^8$ | an upper bound
 = gwe6f0q | The line cuts at most w+2 streets.
 Cut streets | One for each row, and one more at the crossing where the line bends. | Each has a label. | sweep
 + A box of width $w$ has $w+1$ rows of crossings.
@@ -724,8 +724,8 @@ Brackets | Promised connections do not cross, so 1 and 2 are like opening and cl
 = 1afrgcx17 | Such words are among the 3^{w+2} words in the letters 0, 1, 2.
 A simple upper bound | Three letters at $w+2$ places. | We ignore the bracket rule, so the bound is generous. | sweep
 + The new method needs a smaller number of rounds for 79 steps than listing does for 40.
-> w+2=3:\ 3^3=27\text{ words} | all words of length 3
-> 000,\ 120,\ 102,\ 012 | only four of them are correct
+> $w+2=3:\ 3^3=27\text{ words}$ | all words of length 3
+> $000,\ 120,\ 102,\ 012$ | only four of them are correct
 = 17k0q6m2i | A walk has only two ends, so at most two labels 3 have to be put back,
 Put the ends back | At most two of them, each at one of at most $w+3$ places (or not at all). | It gives a small factor. | sweep
 + For each of the two ends one chooses a place or decides that it is not there.

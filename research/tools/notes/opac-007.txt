@@ -34,7 +34,7 @@ The rule in one sentence | Counters with different numbers lie on a long street 
 + With $r=2$: from $\{1,4,6,9\}$ chips 1 and 4 go left, chips 6 and 9 go right.
 = 1ebs57o2k | We prove that the process sorts whenever the number of chips is a mult
 The result | Start with all chips on site 0, and let their number be $2r,4r,6r,\dots$ Then the game always ends with the chips in order, whichever moves you choose. For $r=2$ the sizes are $4,8,12,\dots$ | It answers OPAC-007 and more, since $r$ can be any number. | film
-> r=2:\ 4,\ 8,\ 12,\ 16,\dots;\qquad r=3:\ 6,\ 12,\ 18,\dots | the sizes that always sort
+> $r=2:\ 4,\ 8,\ 12,\ 16,\dots;\qquad r=3:\ 6,\ 12,\ 18,\dots$ | the sizes that always sort
 ~ endings
 = bc6m6e36 | The argument uses the abelian property of the unlabeled process and th
 The two ideas | <b>Abelian property</b>: with blank chips the order of moves does not matter. <b>Diamond</b>: the last moves of every game form a fixed pattern in which every chip at the site has to take part. | Sections 2 and 3 explain them one after the other. | diamond
@@ -54,23 +54,23 @@ Chips have names | The numbers are fixed. The chips can be compared with each ot
 + We always name them $1,2,3,\dots$ by size.
 = 1qod5rg1f | A move picks a site with at least 2r chips, and any 2r chips there.
 What a player may choose | First the site, and then which $2r$ chips from it. If the site has 8 chips and $r=2$, there are $\binom84=70$ choices for the first move. | It is surprising that so many choices all lead to the same end. | play
-> \binom84=\frac{8\cdot7\cdot6\cdot5}{24}=70 | first moves for 8 chips
+> $\binom84=\frac{8\cdot7\cdot6\cdot5}{24}=70$ | first moves for 8 chips
 = 19lzl9hv | The r smallest of them go one step left.
 The small ones go left | Of the chosen chips, not of all chips at the site. From $\{4,5,6,8\}$ the chips 4 and 5 go left. | Each move is a small sorting step. | play
-> \{4,5,6,8\}:\ \text{left }\{4,5\} | $r=2$
+> $\{4,5,6,8\}:\ \text{left }\{4,5\}$ | $r=2$
 = 10mi8n0p | The r largest go one step right.
 The large ones go right | From $\{4,5,6,8\}$ the chips 6 and 8 go right. In this game no chosen chip stays. | In OPAC-006 the middle chip stays, and that game is harder. | play
-> \{4,5,6,8\}:\ \text{right }\{6,8\} | $r=2$
+> $\{4,5,6,8\}:\ \text{right }\{6,8\}$ | $r=2$
 + This is the difference from OPAC-006, where one chip of each move stays.
 = fcflc8w | The game stops when no site has 2r chips.
 When it is over | A site with fewer than $2r$ chips cannot fire. For $r=2$ that means at most 3 chips. | Section 8 shows that this point is always reached. | play
-> 3\lt4 | three chips cannot fire when $r=2$
+> $3\lt4$ | three chips cannot fire when $r=2$
 = 18s68h5o | Start with 2rm chips at site 0.
 The assumption | $m$ can be $1,2,3,\dots$ For $r=2$ the start has $4m$ chips. | It is the only condition of the theorem. | film
-> 2rm=2\cdot2\cdot3=12 | the start for $r=2$, $m=3$
+> $2rm=2\cdot2\cdot3=12$ | the start for $r=2$, $m=3$
 = yxcebu1n | Then every game stops with r chips at each of the sites -m,\dots,-1 an
 The final piles | The middle is empty, and next to it there are $m$ piles of $r$ chips on each side. For $r=2$ and 8 chips: two chips at each of $-2,-1,1,2$. | The first half of the theorem is about pile sizes. | count
-> m\cdot r+m\cdot r=2rm | left side plus right side gives all chips
+> $m\cdot r+m\cdot r=2rm$ | left side plus right side gives all chips
 ~ wave
 = vsle3s1x | If chip a is smaller than chip b , then a finishes at the same site as
 The chips are in order | Smaller chips are never to the right of larger ones. For 8 chips: $1\,2\,|\,3\,4\,|\;\;|\,5\,6\,|\,7\,8$. | The second half is the real sorting statement. | film
@@ -82,7 +82,7 @@ It does not work for every size | A pile of the wrong size can end up unsorted. 
 ~ endings
 = tsje461y | With r=2 and 6 chips there are 15 different final pictures, and with 7
 Many endings for 6 and 7 chips | A bad choice of chips cannot be repaired there. Section 9 explains the numbers 15 and 35. | It shows that sorting is a special property of the size. | try-0
-> \binom62=15,\qquad\binom73=35 | the numbers of endings
+> $\binom62=15,\qquad\binom73=35$ | the numbers of endings
 ~ endings
 = 3wpr30k | With 8 chips there is one.
 One ending for 8 chips | All the many possible games lead to the same sorted picture. | It is the theorem for $r=2$, $m=2$. | try-0
@@ -102,11 +102,11 @@ The simpler game | Paint over all the numbers. The moves are the same, but you c
 ~ wave
 = 9u1mly1e | A move takes 2r chips from a site and gives r to each neighbour.
 What a move does to the piles | One pile loses $2r$ chips, and each of its two neighbours gains $r$. | It is the whole rule for blank chips. | count
-> 8\ \to\ 4;\qquad0\ \to\ 2\text{ on each side} | the first move for $r=2$ with 8 chips
+> $8\ \to\ 4;\qquad0\ \to\ 2\text{ on each side}$ | the first move for $r=2$ with 8 chips
 ~ wave
 = 17w8ky2n | All pile sizes stay multiples of r , so we can think in bundles of r c
 Count in bundles | Tie $r$ chips together. A move then takes 2 bundles and sends one to each side. So the number $r$ disappears from the calculation. | For blank chips every $r$ behaves like $r=1$. | count
-> 2r\text{ chips}=2\text{ bundles} | what a move needs
+> $2r\text{ chips}=2\text{ bundles}$ | what a move needs
 ~ wave
 = d3g78pq | Fact 3 (proved in a later section).
 A fact proved later | The proof is in Section 8. | The page uses it first because it is easy to believe. | count
@@ -121,12 +121,12 @@ Always the same end | Not only the final piles agree. Even the number of moves a
 ~ stairs
 = 1uox7bc1m | From 2m bundles at site 0, the end has one bundle at each of -m,\dots,
 What the end looks like | With $2m$ bundles at 0 at the start, there is one bundle on each of the $m$ nearest sites on both sides, and none at 0. | These are the final numbers $c_k$ used later. | count
-> 1+\dots+1=2m | $m$ sites on each side with one bundle each
+> $1+\dots+1=2m$ | $m$ sites on each side with one bundle each
 ~ wave
 = h41lft1i | In a full game site k fires exactly \binom{m-¦k¦+1}{2} times, for -m\l
 Exactly how many moves | For $m=2$: site 0 fires $\binom32=3$ times and the sites $\pm1$ once each. That is 5 moves in every game with 8 chips. | We will need the number when we count backwards from the end. | count
-> \binom{2-0+1}2=\binom32=3,\qquad\binom{2-1+1}2=\binom22=1 | for $m=2$
-> 1+3+1=5 | moves in total
+> $\binom{2-0+1}2=\binom32=3,\qquad\binom{2-1+1}2=\binom22=1$ | for $m=2$
+> $1+3+1=5$ | moves in total
 ~ stairs
 = anjuty19 | Let f(k) be the number of moves at site k , and take 0\leq k\lt m .
 Count at the border between two sites | $f(k)$ is the unknown number. By symmetry we look only at the right side. | We compare one site with its neighbour. | count
@@ -134,17 +134,17 @@ Count at the border between two sites | $f(k)$ is the unknown number. By symmetr
 ~ stairs
 = 176owvt19 | Each move at k sends one bundle over the road from k to k+1 .
 Traffic to the right | Each firing at $k$ sends one bundle across the line between $k$ and $k+1$. | It is one half of the traffic. | count
-> f(k) | bundles that cross to the right
+> $f(k)$ | bundles that cross to the right
 = 1jx9xgqu | Each move at k+1 sends one bundle back.
 Traffic to the left | Each firing at $k+1$ sends one bundle back over the same line. | It is the other half. | count
-> f(k+1) | bundles that cross to the left
+> $f(k+1)$ | bundles that cross to the left
 = vzcq7ft | In the end m-k bundles are beyond k , so
 The balance | The number of bundles that are beyond $k$ at the end is known: one on each of the sites $k+1,\dots,m$. | So we know the difference of the two kinds of traffic. | count
-> m-k | sites beyond $k$ with one bundle each
+> $m-k$ | sites beyond $k$ with one bundle each
 ~ wave
 = ylayys7 | f(k)-f(k+1)=m-k.
 Difference of two neighbours | Bundles sent right minus bundles sent left equals the bundles that stay there. For $m=2$: $f(0)-f(1)=2$ and $f(1)-f(2)=1$. | It lets us find all $f(k)$ from the outside in. | count
-> m=4:\ f(0)-f(1)=4,\ f(1)-f(2)=3,\ f(2)-f(3)=2,\ f(3)-f(4)=1 | the steps of the staircase
+> $m=4:\ f(0)-f(1)=4,\ f(1)-f(2)=3,\ f(2)-f(3)=2,\ f(3)-f(4)=1$ | the steps of the staircase
 ~ stairs
 = lvcu151f | Site m never fires, because one bundle arrives there and stays.
 Start at the end | Site $m$ would need two bundles to fire. It only ever gets one. So $f(m)=0$. | The addition can begin here. | count
@@ -152,11 +152,11 @@ Start at the end | Site $m$ would need two bundles to fire. It only ever gets on
 ~ stairs
 = qmt8j413 | Adding up gives f(k)=1+2+\dots+(m-k) , which is \binom{m-k+1}{2} .
 Add the differences | $f(m-1)=1$, $f(m-2)=1+2$, $f(m-3)=1+2+3$. These are triangular numbers, and the binomial coefficient is their formula. | Lemma 4 is proved for the right side. | count
-> f(0)=1+2+3+4=10=\binom52 | for $m=4$
+> $f(0)=1+2+3+4=10=\binom52$ | for $m=4$
 ~ stairs
 = r7r26cu | The left side is the same by symmetry.
 Mirror image | Exchanging left and right does not change the game with blank chips. | So the formula holds with $|k|$. | count
-> f(-k)=f(k) | the same number on both sides
+> $f(-k)=f(k)$ | the same number on both sides
 ~ stairs
 = q25sgyl | block 3. The final diamond
 The last moves of every game | The beginning of a game can be chaotic. The end always follows one fixed pattern. | It is the main idea of the proof. | diamond
@@ -168,15 +168,15 @@ Look at the film in reverse | We start with the final picture, which we know, an
 ~ back
 = 1fxw60210 | At each site k we single out the last m-¦k¦ moves.
 Mark the late moves | For $m=3$: the last 3 moves at site 0, the last 2 at $\pm1$ and the last one at $\pm2$. That makes $3+4+2=9$. | Only these moves will be studied closely. | diamond
-> 3+2\cdot2+2\cdot1=9=3^2 | late moves for $m=3$
+> $3+2\cdot2+2\cdot1=9=3^2$ | late moves for $m=3$
 ~ address
 = 9kcmu924 | Name them with coordinates: the move (x,y) happens at site x-y , and (
 Give each one an address | $(0,0)$ is the very last move at site 0. $(1,0)$ is the last at site 1, and $(0,1)$ the last at site $-1$. | The coordinates turn time into a picture. | diamond
-> (3,1):\ \text{site }3-1=2 | an example
+> $(3,1):\ \text{site }3-1=2$ | an example
 ~ address
 = ggqff01h | Adding 1 to both x and y goes one move further back at the same site.
 One step back in time | $(1,1)$ is the second last move at site 0, $(2,2)$ the third last, and $(2,1)$ the second last at site 1. | Larger coordinates mean earlier moves. | diamond
-> (x+1)-(y+1)=x-y | the site does not change
+> $(x+1)-(y+1)=x-y$ | the site does not change
 ~ address
 = 1gmj4pm11 | The chosen moves are those with 0\leq x,y\leq m-1 .
 The range of addresses | There are $m$ values for $x$ and $m$ for $y$, so $m^2$ late moves. | For $m=3$ these are the 9 moves from before. | diamond
@@ -196,15 +196,15 @@ Claim 1: the order | The two moves directly above a move in the diamond are alre
 ~ address
 = 1bauom18 | when (x,y) happens there are exactly 2r chips at its site.
 Claim 2: no choice | The site holds exactly as many chips as a move needs. So all of them take part. For $r=2$ that means exactly four chips. | A player has no freedom in the late moves. | diamond
-> r=2:\ \text{exactly }4;\qquad r=3:\ \text{exactly }6 | chips at the site
+> $r=2:\ \text{exactly }4;\qquad r=3:\ \text{exactly }6$ | chips at the site
 + This is where the game loses its freedom.
 = 91dwfaz | We count in bundles, so a move needs 2 of them.
 Bundles again | $2r$ chips are 2 bundles. | It keeps the numbers small. | diamond
-> 2r/r=2 | bundles needed
+> $2r/r=2$ | bundles needed
 ~ back
 = jd41gx13 | The final picture has c_0=0 and c_k=1 for 1\leq¦k¦\leq m .
 The final numbers | None at 0, and one at each of the other sites up to $\pm m$. | We count backwards from here. | diamond
-> c_0=0,\quad c_{\pm1}=c_{\pm2}=1 | for $m=2$
+> $c_0=0,\quad c_{\pm1}=c_{\pm2}=1$ | for $m=2$
 ~ wave
 = g1g8z2f | The bottom corner.
 Start with the last move at 0 | Every induction needs a starting point, and this is ours. | From here we climb the diamond. | diamond
@@ -212,15 +212,15 @@ Start with the last move at 0 | Every induction needs a starting point, and this
 ~ address
 = 1sdu42w15 | Just before its last move, site 0 has made f(0)-1 moves.
 How often it has fired | All its moves except the last one are over. | We compute how many bundles can be there. | diamond
-> m=2:\ f(0)-1=2 | moves made before the last one
+> $m=2:\ f(0)-1=2$ | moves made before the last one
 ~ stairs
 = kfcpimr | It received at most f(1)+f(-1) bundles.
 What it can have received | Each neighbour move brings one bundle. There are $f(1)+f(-1)$ of them in the whole game. | At this moment some may still be missing. | diamond
-> m=2:\ 1+1=2 | bundles received at most
+> $m=2:\ 1+1=2$ | bundles received at most
 ~ stairs
 = 15qf27m1t | So it holds at most 2m+f(1)+f(-1)-2f(0)+2=2 bundles, since the first f
 Add up | Start $2m$, plus everything received, minus two for each of the $f(0)-1$ moves. The first four terms give the final number 0, and the $+2$ remains. | So there are at most two bundles. | diamond
-> 4+1+1-2\cdot3+2=2 | for $m=2$
+> $4+1+1-2\cdot3+2=2$ | for $m=2$
 ~ back
 = 102vzgm1j | So it holds exactly 2, and all moves at the sites \pm1 are already ove
 It needs both | A move needs two bundles, so there are exactly two. Then nothing can be missing: all neighbour moves are already over. | Both claims hold at the bottom corner. | diamond
@@ -236,7 +236,7 @@ What the last step tells us | Site $k$ is finished before site $k-1$. | It is th
 ~ address
 = 1ltxcrp2o | Then just before its last move, site k holds at most c_k+2-1=2 bundles
 Count backwards again | At the end one bundle, before the last move two more, minus the one that has not yet come from $k-1$. That is $1+2-1=2$. | Again two is the most that can be there. | diamond
-> 1+2-1=2 | end, plus the move, minus the bundle still to come
+> $1+2-1=2$ | end, plus the move, minus the bundle still to come
 ~ back
 = 1nptj4421 | Again it needs 2, so it holds exactly 2, and every other move at k-1 a
 And two is what it needs | So nothing else can be missing. All moves at $k+1$ are over. | The late move had no choice of chips. | diamond
@@ -256,7 +256,7 @@ Now the inside | We assume that both claims are known for all moves further down
 ~ address
 = tyrhmo1p | The next move at the same site is (x-1,y-1) , and it happens with exac
 The next move at the same site | It is directly below in the diamond, and we know its number of bundles. | We work backwards from it. | diamond
-> (x-1)-(y-1)=x-y | the same site
+> $(x-1)-(y-1)=x-y$ | the same site
 ~ address
 = 15pkd2921 | Between the two, the moves (x-1,y) and (x,y-1) at the neighbours happe
 Two bundles arrive in between | One comes from the left and one from the right. These are the two moves next to it in the diamond. | We will see that no more can arrive. | diamond
@@ -267,14 +267,14 @@ Call the unknown number c | $c$ is how many bundles are at the site when $(x,y)$
 + We want to show $c=2$.
 = zhh6ra8 | 2\geq c-2+2=c.
 The calculation | $c$ bundles, minus 2 for the move, plus at least 2 arrivals gives at least $c$. We know that the result is 2, so $c\le2$. | The number is squeezed from above. | diamond
-> c-2+2=c | after the move, then two arrivals
+> $c-2+2=c$ | after the move, then two arrivals
 = ieq4ov1c | So c=2 , and those two are the only neighbour moves in between.
 And from below | A move needs two bundles, so $c=2$. A third arrival would give 3 instead of 2. | So we know exactly which moves are in between. | diamond
-> 2\le c\le2\ \Rightarrow\ c=2 | squeezed from both sides
+> $2\le c\le2\ \Rightarrow\ c=2$ | squeezed from both sides
 ~ back
 = u4bg914 | The move (x+1,y) is the one just before (x,y-1) at its site.
 The order at the neighbour | At site $x-y+1$ the move $(x+1,y)$ comes directly before $(x,y-1)$. | We ask whether it is in between as well. | diamond
-> (x+1)-1=x,\quad y-1 | both coordinates go down by one
+> $(x+1)-1=x,\quad y-1$ | both coordinates go down by one
 ~ address
 = 1tmkkh816 | So it is not in between, and it must be earlier than (x,y) .
 It must be earlier | Only two neighbour moves are in between, and this is not one of them. So it happened before $(x,y)$. | It is claim 1 for one of the two moves. | diamond
@@ -290,7 +290,7 @@ Tidy up the beginning | We show that every game can be rearranged so that the di
 ~ tidy
 = 3d8ocw2a | Moves at sites that are not neighbours do not affect each other, nor d
 Far apart means independent | Two moves at sites that are not next to each other share no site. For example a move at 0 only touches $-1,0,1$, and a move at 3 only $2,3,4$. (At sites two apart, both only add chips to the site in between.) | It allows us to exchange moves. | play
-> |i-k|\ge2 | the condition for two moves at $i$ and $k$ to be independent
+> $|i-k|\ge2$ | the condition for two moves at $i$ and $k$ to be independent
 ~ tidy
 = 1jgtjhd1z | So two such moves that follow one another can swap places without chan
 Swapping | If one comes directly after the other, we may play them in the other order. All chips end in the same places. | It is the tool for tidying up. | play
@@ -302,7 +302,7 @@ A tidy version of every game | First all the moves outside the diamond, then the
 ~ tidy
 = 1xkf7is24 | When they are over, there are 2r chips at site 0 and r chips at each o
 The waiting picture | For $r=2$ and $m=3$ the piles are $2,2,4,2,2$ on the sites $-2,\dots,2$. | Every tidy game passes through these pile sizes. | sweep
-> 4+2\cdot2\cdot2=12=2rm | the chips for $r=2$, $m=3$
+> $4+2\cdot2\cdot2=12=2rm$ | the chips for $r=2$, $m=3$
 ~ whole
 = oigcltn | Take a diamond move at site k .
 Pick a late move | We show that no ordinary move near it can come later. | It is what we need for swapping. | diamond
@@ -330,14 +330,14 @@ Now the pile sizes | We go back from the final picture by undoing the diamond mo
 ~ whole
 = n354qzm | Site k has m-¦k¦ diamond moves.
 How many moves to undo | It is the number we marked at the beginning. | Each undone move changes three piles. | diamond
-> m=3:\ 3,\ 2,\ 1 | diamond moves at the sites $0,1,2$
+> $m=3:\ 3,\ 2,\ 1$ | diamond moves at the sites $0,1,2$
 ~ address
 = vtit6r10 | So before them it held c_k+2(m-¦k¦)-(m-¦k-1¦)-(m-¦k+1¦) bundles.
 Before = after + sent − received | Each move at $k$ sent two bundles. Each diamond move at a neighbour brought one. | It is the usual balance. | diamond
 + Going back in time, we add what was sent and subtract what was received.
 = 1wx8ckz18 | This is 0+2=2 for k=0 , it is 1 for 0\lt¦k¦\lt m , and it is 1-1=0 for
 Put in the numbers | For site 0: $0+2m-2(m-1)=2$. In between: $1+0=1$. At the ends: 0. | That is the waiting picture $1,\dots,1,2,1,\dots,1$ in bundles. | sweep
-> 1+2(m-k)-(m-k+1)-(m-k-1)=1 | for $0<k<m$
+> $1+2(m-k)-(m-k+1)-(m-k-1)=1$ | for $0<k<m$
 = 1stu6ab12 | block 5. Bounds on the positions of small chips
 Small chips stay on the left | Now the numbers on the chips matter. We show that small chips can hardly move to the right. | It is where this game is easier than OPAC-006. | fence
 + The larger chips are treated at the end with a mirror.
@@ -348,7 +348,7 @@ Sort the chips into groups | We put $r$ chips together according to their number
 ~ smaller
 = fx6we22f | Group 1 holds the r smallest chips, group 2 the next r , and so on up 
 The groups | For $r=2$ and 8 chips: group 1 is $\{1,2\}$ and group 2 is $\{3,4\}$. The chips 5 to 8 form the larger half. | Each group will end on a site of its own. | fence
-> rm=\tfrac12\cdot2rm | chips in $m$ groups: the smaller half
+> $rm=\tfrac12\cdot2rm$ | chips in $m$ groups: the smaller half
 ~ smaller
 = hc5w2l1r | At every moment of every game, each chip of group g is at site g-1 or 
 A fence for each group | Group 1 never gets right of site 0, group 2 never right of site 1, group 3 never right of site 2. This holds at every moment and not only at the end. | It is the key lemma about numbered chips. | fence
@@ -356,11 +356,11 @@ A fence for each group | Group 1 never gets right of site 0, group 2 never right
 ~ smaller
 = 1tircpd1i | To move right, a chip needs at least r smaller chips in the same move.
 What it takes to step right | A chip that goes right is among the $r$ largest of $2r$. So $r$ others in the move are smaller. | Small chips rarely have so many smaller companions. | fence
-> 2r-r=r | chips of the move that stay out of the right-going half
+> $2r-r=r$ | chips of the move that stay out of the right-going half
 ~ smaller
 = 1nbvgmd1r | A chip of group 1 has at most r-1 smaller chips anywhere, so it never 
 Group 1 never moves right | For $r=2$ chip 2 has only one smaller chip, but it would need two. | The fence at site 0 holds. | fence
-> r-1\lt r | one companion too few
+> $r-1\lt r$ | one companion too few
 ~ smaller
 = oph5l916 | Now suppose that groups 1,\dots,g-1 never pass site g-2 .
 Assume it for the earlier groups | We want to show it for group $g$ and may use it for all groups before. | Another proof by induction. | fence
@@ -368,7 +368,7 @@ Assume it for the earlier groups | We want to show it for group $g$ and may use 
 ~ smaller
 = 1tcmk1d26 | Then at site g-1 the only chips smaller than a chip of group g are at 
 Who is smaller at the fence | At site $g-1$ none of the earlier groups can be present. Only chips of the same group are left as smaller companions, and there are at most $r-1$ of them. | It is one too few. | fence
-> r-1 | smaller companions at most
+> $r-1$ | smaller companions at most
 ~ smaller
 = 10z0g5g14 | So no chip of group g ever moves right from site g-1 .
 So the fence holds | A chip of group $g$ that stands at its fence cannot make the step across it. | Lemma 7 is proved. | fence
@@ -392,19 +392,19 @@ Sweeps | Each sweep walks from right to left, like a broom. | The next lemma des
 ~ whole
 = mfntyg10 | Play the diamond in sweeps number 0,1,\dots,m-1 .
 m sweeps | Each has $m$ moves, which gives $m^2$ altogether, the size of the diamond. | Nothing is left over and nothing is missing. | sweep
-> m\cdot m=m^2 | sweeps times moves per sweep
+> $m\cdot m=m^2$ | sweeps times moves per sweep
 ~ whole
 = m9gyv114 | Sweep s fires the sites s,s-1,\dots,s-m+1 in this order.
 The path of one sweep | For $m=3$: sweep 0 fires $0,-1,-2$, sweep 1 fires $1,0,-1$ and sweep 2 fires $2,1,0$. | Each starts one site further to the right. | sweep
-> m=3:\ (0,-1,-2),\ (1,0,-1),\ (2,1,0) | the three sweeps
+> $m=3:\ (0,-1,-2),\ (1,0,-1),\ (2,1,0)$ | the three sweeps
 ~ whole
 = 1psnwbg2a | It is legal, and it drops the r smallest chips that were at sites s-m+
 What it achieves | The broom collects the smallest $r$ chips from all the sites it passes and leaves them on the next site. | It is like one pass of bubble sort. | sweep
-> r\text{ smallest of all that it meets} | what each sweep carries
+> $r\text{ smallest of all that it meets}$ | what each sweep carries
 ~ whole
 = 11thchs1s | The moves (x,y) with y=m-1-s , taken from x=m-1 down to 0, run through
 In the language of the diamond | A sweep is one row of the grid: $y$ is fixed and $x$ goes down to 0. The site $x-y$ then moves to the left. | It connects the broom with the diamond. | diamond
-> y=m-1-s:\ x-y\text{ runs from }s\text{ to }s-m+1 | the sites of the sweep
+> $y=m-1-s:\ x-y\text{ runs from }s\text{ to }s-m+1$ | the sites of the sweep
 ~ address
 = 125z7rz1r | Each one has its two upper neighbours already behind it, so the order 
 Why it is allowed | The move $(x+1,y)$ comes earlier in the same sweep, and $(x,y+1)$ was in the previous sweep. | The order respects Lemma 5. | diamond
@@ -416,7 +416,7 @@ The first move of the sweep | By Lemma 5 each diamond move finds exactly $2r$ ch
 ~ whole
 = 8mebrr1i | The r smallest go left and join the r chips already at the next site.
 The smallest travel on | They leave to the left and meet the $r$ chips waiting there. | The next comparison takes place. | sweep
-> r+r=2r | the visitors and the residents
+> $r+r=2r$ | the visitors and the residents
 = dcblla1c | So there are 2r chips there, and again the r smallest go left.
 The same again | From these $2r$ chips the smallest $r$ go on, and the others go back one step to the right. | The broom always holds the best candidates so far. | sweep
 + The larger half goes back to the site it came from.
@@ -427,7 +427,7 @@ The broom holds the smallest | It is like looking for the smallest card in a row
 ~ whole
 = 4tn43w11 | The last move, at site s-m+1 , drops them on site s-m .
 Put them down | The chips land on site $s-m$, just beyond the last site fired. | A new sorted group has been placed. | sweep
-> s-m+1-1=s-m | one step beyond the last fired site
+> $s-m+1-1=s-m$ | one step beyond the last fired site
 ~ whole
 = lqo1na25 | After this sweep, no diamond move is left at site s-m+1 or further lef
 They stay there | No later sweep fires a site so far to the left. | What is sorted stays sorted. | sweep
@@ -439,7 +439,7 @@ Put everything together | We follow the sweeps one after another. | The theorem 
 ~ whole
 = 1bm416vc | Look at sweep 0.
 The first sweep | It fires the sites $0,-1,\dots,-m+1$. | We ask which chips it meets. | sweep
-> m\text{ sites}:\ 0,-1,\dots,-m+1 | the path of sweep 0
+> $m\text{ sites}:\ 0,-1,\dots,-m+1$ | the path of sweep 0
 ~ whole
 = 1w75hai23 | By Lemma 7 all chips of group 1 are at sites up to 0, so they are amon
 It meets all of group 1 | The fence for group 1 is site 0. So all its chips lie where the broom passes. | No chip of the group can be missed. | fence
@@ -451,7 +451,7 @@ Group 1 is placed | The $r$ smallest chips of all are the smallest that the broo
 ~ whole
 = 11m5czmf | Now look at sweep 1.
 The second sweep | It starts at site 1 and drops its chips on $-m+1$. | The same argument with the next group. | sweep
-> 1,\,0,\dots,-m+2 | the path of sweep 1
+> $1,\,0,\dots,-m+2$ | the path of sweep 1
 ~ whole
 = av3b81x | The chips of group 1 are already put away.
 Group 1 is out of the way | It lies on site $-m$ and does not take part any more. | So group 2 now contains the smallest chips in play. | sweep
@@ -467,11 +467,11 @@ Group 2 is placed | For $r=2$ chips 3 and 4 land on site $-m+1$. | The second pi
 ~ whole
 = 1sghc4oz | In general sweep s drops group s+1 on site s-m .
 And so on | Sweep $s$ meets all of group $s+1$, whose fence is site $s$. | One sweep for each group. | sweep
-> \text{group }s+1\ \longrightarrow\ \text{site }s-m | for $s=0,1,\dots,m-1$
+> $\text{group }s+1\ \longrightarrow\ \text{site }s-m$ | for $s=0,1,\dots,m-1$
 ~ whole
 = geg5m91p | After m sweeps the smaller half of the chips is in order on the sites 
 The left half is sorted | Group 1 on $-m$, group 2 on $-m+1$, and so on, up to group $m$ on $-1$. | Half of the work is done. | film
-> m=3:\ 12\,|\,34\,|\,56\,|\ \ |\,\cdots | the left half for $r=2$
+> $m=3:\ 12\,|\,34\,|\,56\,|\ \ |\,\cdots$ | the left half for $r=2$
 ~ whole
 = gxez4p1n | For the larger half, play the same diamond with sweeps from left to ri
 The right half | The diamond can also be played with sweeps from left to right. The broom then carries the largest chips. | The final picture is the same, since the order does not matter. | sweep
@@ -503,7 +503,7 @@ First variant | Some chips are always kept at the starting site. | The next sent
 ~ waiting
 = 1n4ezd1v | Site 0 keeps s extra chips and fires with s+2 chips, smallest left and
 The rule | Site 0 needs $s+2$ chips to fire. The smallest goes left, the largest right, and $s$ stay behind. All other sites use the ordinary rule with two chips. | For $s=1$ only site 0 behaves as in OPAC-006. | play
-> s=2:\ 2+2=4 | chips needed at site 0
+> $s=2:\ 2+2=4$ | chips needed at site 0
 ~ waiting
 = 1422gov1q | If the number of chips is at least s and has the same parity as s , th
 The result | “Same parity” means both even or both odd. With $s=1$ any odd number of chips works. | Without the condition a choice remains at the end. | film
@@ -524,11 +524,11 @@ Third variant | Neighbouring sites can be joined by several roads, and a firing 
 ~ roads
 = d31loa1n | Between sites k and k+1 there are 2^{t-k} roads, so moves near 0 are m
 The widths | For $t=3$ the numbers of roads are $8,4,2,1$ as you go away from 0. | Near the middle many chips move at once. | film
-> t=2:\ 4,\ 2,\ 1 | roads from 0 to 1, from 1 to 2, from 2 to 3
+> $t=2:\ 4,\ 2,\ 1$ | roads from 0 to 1, from 1 to 2, from 2 to 3
 ~ roads
 = opikasw | Starting from 2^{t+2} chips, the chips sort.
 The result | For $t=1$ the start has 8 chips, for $t=2$ it has 16. | Another family of sizes for which sorting is certain. | film
-> 2^{1+2}=8,\quad2^{2+2}=16,\quad2^{3+2}=32 | chips at the start for $t=1,2,3$
+> $2^{1+2}=8,\quad2^{2+2}=16,\quad2^{3+2}=32$ | chips at the start for $t=1,2,3$
 ~ roads
 = talss216 | Here the grid covers the whole game, not only its end.
 The whole game is a diamond | There is no chaotic beginning in this game. | So the last part of the argument alone is enough. | diamond
@@ -542,10 +542,10 @@ Five chips, two at a time | With $r=1$ a move takes only two chips. Five is odd,
 + We found the number 12 by playing all games.
 = 197g1pa2o | The last move at site 0 can now happen with three chips there, so ther
 The reason | In the diamond every site must hold exactly the number needed. With three chips and a rule for two, you can choose. | It shows what the diamond lemma is good for. | try-1
-> \binom32=3 | choices when three chips lie there and two fire
+> $\binom32=3$ | choices when three chips lie there and two fire
 = 9ar11n2u | For one more starting position, with chips -n,\dots,-1 at site -1 and 
 A statement in the paper | The start has two piles next to each other. The paper gives a final place for each chip. | We tested it. | film
-> n=2:\ -2,-1\text{ at site }-1,\quad1,2,3\text{ at site }0 | the start
+> $n=2:\ -2,-1\text{ at site }-1,\quad1,2,3\text{ at site }0$ | the start
 ~ balance
 = hjkd9018 | In our tests with n up to 5, chip k always ended at site k-1 .
 What we found | All chips ended one place further to the left than printed. | It is only a small slip in the paper. | film
@@ -557,15 +557,15 @@ How to see it without a computer | There is a quantity that never changes during
 ~ balance
 = 1nb32qu1k | A move never changes the sum of all positions, and this sum starts at 
 A quantity that never changes | One chip goes left and one goes right, so the sum of the positions stays the same. At the start $n$ chips are at $-1$ and the rest at 0, which gives $-n$. | The end must have the same sum. | play
-> n\cdot(-1)+(n+1)\cdot0=-n | the sum at the start
+> $n\cdot(-1)+(n+1)\cdot0=-n$ | the sum at the start
 ~ balance
 = 1gkkrd4r | The printed ending has the sum n+1 .
 The printed version | The sum of $-n,\dots,-1$ and $1,\dots,n+1$ is $n+1$. | It is not equal to $-n$, so it cannot be right. | play
-> n=2:\ -2-1+1+2+3=3 | but the sum must be $-2$
+> $n=2:\ -2-1+1+2+3=3$ | but the sum must be $-2$
 ~ balance
 = dz4mm9x | The shifted one has the sum -n , as it should.
 The corrected version | There are $2n+1$ chips. Moving each one place to the left lowers the sum by $2n+1$, and $n+1-(2n+1)=-n$. | So the statement holds with $k-1$ in place of $k$. | play
-> n=2:\ -3-2+0+1+2=-2 | this one fits
+> $n=2:\ -3-2+0+1+2=-2$ | this one fits
 ~ balance
 = 1aoec4ko | block 8. The abelian property
 Why blank games agree | It is the proof of Fact 3, which was used from the beginning. | After this section nothing is borrowed. | count
@@ -589,11 +589,11 @@ The neighbours are within their limits | None of them has fired more often than 
 ~ stairs
 = 132uc5q1s | Site i has lost 2t_i bundles, as in the finished game, and received at
 Balance at site i | It has sent as much as in the finished game and has received the same or less. | So its pile is not larger than the final one. | count
-> \text{bundles}=\text{start}-2t_i+\text{arrivals} | only the arrivals can differ
+> $\text{bundles}=\text{start}-2t_i+\text{arrivals}$ | only the arrivals can differ
 ~ stairs
 = 56p7pa1t | So it holds at most what it holds at the end of the finished game, whi
 At most one bundle | In a finished game no site has two bundles. | So the site is not able to fire. | count
-> 1\lt2 | too few to fire
+> $1\lt2$ | too few to fire
 ~ wave
 = 1ggn3bfc | It cannot fire.
 Contradiction | The forbidden move cannot take place. | Lemma 10 is proved. | count
@@ -609,27 +609,27 @@ Two neighbours are never both empty | The site that fired last sent a bundle to 
 ~ wave
 = 1wcs9pd1f | So the occupied sites cannot spread over more than 2n-1 places.
 They stay close together | At most every second site between the outermost bundles can be empty. So $n$ bundles need at most $2n-1$ sites. | No bundle can wander far away. | count
-> n+(n-1)=2n-1 | $n$ bundles and at most $n-1$ gaps
+> $n+(n-1)=2n-1$ | $n$ bundles and at most $n-1$ gaps
 = 17o2o2lq | The sum of all positions stays 0.
 The balance point stays | One step left and one step right cancel. | So the occupied stretch always contains 0. | count
-> (x-1)+(x+1)=2x | the two moves cancel in the sum
+> $(x-1)+(x+1)=2x$ | the two moves cancel in the sum
 ~ balance
 = 1rtcywgy | Hence the sum of their squares is bounded.
 The squares have a limit | Each position is limited, so its square is too, and there are only $n$ bundles. | We now show that this sum keeps growing. | count
 + So the squares cannot grow for ever.
 = 56qy0c1l | A move replaces two positions x by x-1 and x+1 and increases this sum 
 Each move adds 2 | $(x-1)^2+(x+1)^2=2x^2+2$. For $x=3$: $4+16=20$ instead of $18$. | Something that grows by 2 each time and has a limit must stop. | count
-> x^2-2x+1+x^2+2x+1=2x^2+2 | the terms with $x$ cancel
+> $x^2-2x+1+x^2+2x+1=2x^2+2$ | the terms with $x$ cancel
 = 64410zq | So the number of moves is finite.
 So every game stops | There can be at most half as many moves as the limit allows. | The first claim is proved. | count
 + A number that rises by 2 at each step and stays below a limit can rise only finitely often.
 = w55nqgo | By Lemma 10 all endings agree.
 All ends agree | Apply Lemma 10 to two finished games in both directions. Each site fires equally often in both. | The same moves give the same piles. | count
-> t_i\le t_i'\text{ and }t_i'\le t_i\ \Rightarrow\ t_i=t_i' | for every site $i$
+> $t_i\le t_i'\text{ and }t_i'\le t_i\ \Rightarrow\ t_i=t_i'$ | for every site $i$
 ~ stairs
 = 1xko4k42k | To identify the ending for n=2m , note that the pictures P_m with one 
 Which picture is it? | We still have to find the final picture. We guess it and check that each picture leads to the next. | $P_2$ has one bundle at each of $-2,-1,1,2$. | count
-> P_1:\ 1,0,1;\qquad P_2:\ 1,1,0,1,1 | the first two pictures
+> $P_1:\ 1,0,1;\qquad P_2:\ 1,1,0,1,1$ | the first two pictures
 ~ wave
 = 1okoftgk | Add two bundles at 0 to P_m .
 Add two more | We go from $2m$ to $2m+2$ bundles. | Site 0 can now fire. | count
@@ -637,7 +637,7 @@ Add two more | We go from $2m$ to $2m+2$ bundles. | Site 0 can now fire. | count
 ~ wave
 = 12zq6cb15 | Site 0 fires and becomes empty, and sites \pm1 hold 2.
 The first move | Site 0 sends one to each side, where one bundle is already waiting. | So the neighbours can fire next. | count
-> 2-2=0,\quad1+1=2 | site 0 and its two neighbours
+> $2-2=0,\quad1+1=2$ | site 0 and its two neighbours
 ~ wave
 = zftiq3z | They fire, which returns 2 to site 0, and so on.
 A wave runs outwards | Each of the two sends one bundle back to 0 and one further out. | It goes on until the ends are reached. | count
@@ -645,7 +645,7 @@ A wave runs outwards | Each of the two sends one bundle back to 0 and one furthe
 ~ wave
 = dij9i41y | When everything has settled, new bundles have appeared at \pm(m+1) and
 One site wider | The picture has grown by one site on each side and is otherwise the same. | It is $P_{m+1}$. | count
-> P_2+2\text{ at }0\ \longrightarrow\ P_3 | from 4 to 6 bundles
+> $P_2+2\text{ at }0\ \longrightarrow\ P_3$ | from 4 to 6 bundles
 ~ wave
 = 3g2rgn1g | By the agreement of all games this is the ending for 2m+2 bundles.
 So the guess is right | We found one game with this ending, and all games agree. | The final picture is known for every $m$. | count
@@ -657,15 +657,15 @@ A bonus | The sum of squares tells us the exact number of moves. | It gives a ch
 ~ stairs
 = 1q5fxoj19 | The sum of squares of the final positions is 2\sum_{k=1}^mk^2 .
 Squares at the end | One bundle at each of $\pm1,\dots,\pm m$ gives $2(1^2+2^2+\dots+m^2)$. For $m=2$ it is $2\cdot5=10$. | At the start the sum was 0. | count
-> m=3:\ 2(1+4+9)=28 | for six bundles
+> $m=3:\ 2(1+4+9)=28$ | for six bundles
 ~ stairs
 = tx87ne15 | So there are \sum_{k=1}^mk^2=\frac{m(m+1)(2m+1)}6 moves in total.
 Divide by 2 | Each move added 2. For $m=2$ there are $1+4=5$ moves, and the formula gives $\frac{2\cdot3\cdot5}6=5$. | It is the length of every game. | count
-> m=3:\ \frac{3\cdot4\cdot7}6=14=\frac{28}2 | moves
+> $m=3:\ \frac{3\cdot4\cdot7}6=14=\frac{28}2$ | moves
 ~ stairs
 = 1yvxcef1n | This agrees with Lemma 4, because \sum_{¦k¦\leq m}\binom{m-¦k¦+1}2 is 
 Both counts agree | For $m=2$ Lemma 4 gives $1+3+1=5$. | Two independent calculations with the same answer are a good sign. | count
-> m=3:\ 1+3+6+3+1=14 | the sum over the sites
+> $m=3:\ 1+3+6+3+1=14$ | the sum over the sites
 ~ stairs
 = 6iltrvp | block 9. Other numbers of chips
 See it fail | We look at all numbers of chips up to 8 for $r=2$. | It explains the numbers in the table. | try-0
@@ -673,11 +673,11 @@ See it fail | We look at all numbers of chips up to 8 for $r=2$. | It explains t
 ~ endings
 = tyd6rtf | Take r=2 and 5 chips.
 Five chips | One chip more than a move needs. | The smallest case that can go wrong. | try-0
-> 5-4=1 | chip left over
+> $5-4=1$ | chip left over
 ~ endings
 = nqnszu1c | Only one move is possible, and it uses four of the five chips.
 Just one move | After it one chip is left at 0 and two on each side. No site has four chips. | So the first choice decides everything. | try-0
-> 2,\ 1,\ 2 | the pile sizes after the move
+> $2,\ 1,\ 2$ | the pile sizes after the move
 ~ endings
 = nowfe7s | The chip that is left out stays at 0.
 One is left behind | It never moves in this game. | It is in the middle, whether it belongs there or not. | try-0
@@ -685,11 +685,11 @@ One is left behind | It never moves in this game. | It is in the middle, whether
 ~ endings
 = 1bl7l8l2d | So there are five endings, one for each choice, and only the choice of
 Five possible endings | Any of the five chips can be left out. Only leaving out chip 3 gives a sorted picture. | Four out of five choices are wrong. | try-0
-> \{1,2,4,5\}:\ 12\text{ left},\ 45\text{ right},\ 3\text{ stays} | the good choice
+> $\{1,2,4,5\}:\ 12\text{ left},\ 45\text{ right},\ 3\text{ stays}$ | the good choice
 ~ endings
 = 50e7fr2s | With 6 chips there are again choices without repair: a move uses four 
 Six chips | After one move two chips are left at 0 and two on each side. Again no site has four chips. | The two that stay decide the picture. | try-0
-> 6-4=2 | chips left over
+> $6-4=2$ | chips left over
 ~ endings
 = v55j2ko | There are \binom62=15 endings.
 Choosing two out of six | $\binom62=\frac{6\cdot5}2=15$. | It is the number found by the computer. | try-0
@@ -697,15 +697,15 @@ Choosing two out of six | $\binom62=\frac{6\cdot5}2=15$. | It is the number foun
 ~ endings
 = 1lw15gcr | With 7 chips there are \binom73=35 .
 Choosing three out of seven | $\binom73=\frac{7\cdot6\cdot5}{6}=35$. | It agrees with the computer as well. | try-0
-> 7-4=3 | chips left over
+> $7-4=3$ | chips left over
 ~ endings
 = a6495v1p | With 8 chips the first move leaves four chips at 0, and these must fir
 Eight chips are different | $8-4=4$ chips stay at 0, and that is enough for another move. | Wrong choices can now be repaired later. | try-0
-> 8-4=4 | enough for a second move at 0
+> $8-4=4$ | enough for a second move at 0
 ~ endings
 = 181vxde1k | That is the first case in which the diamond covers the end of the game
 The diamond appears | For 8 chips the last four of the five moves form the $2\times2$ diamond. | It is the first interesting case of the theorem. | diamond
-> 5=1+4 | one ordinary move and four diamond moves
+> $5=1+4$ | one ordinary move and four diamond moves
 ~ address
 = 1s0vqbj3e | So the condition has a simple meaning: at the end every site between t
 What the condition means | No site may keep spare chips at the end, because spare chips mean choices. | It explains the condition “multiple of $2r$”. | diamond
@@ -725,11 +725,11 @@ Positions as one vector | Three chips at $0,0,1$ become the point $(0,0,1)$ in s
 ~ strip
 = 9hfuhm1e | For r=1 a move picks i\lt j with x_i=x_j and replaces (x_i,x_j) by (x_
 A move in coordinates | If two chips have the same position, the one with the smaller label steps left and the other steps right. | It is our rule for $r=1$. | try-1
-> (3,3)\ \longrightarrow\ (2,4) | two chips at site 3 fire
+> $(3,3)\ \longrightarrow\ (2,4)$ | two chips at site 3 fire
 ~ strip
 = 1woh6vq2d | In other words, it adds the positive root e_j-e_i to the vector x , pr
 A step along a root | From $(0,0)$ the move goes to $(-1,1)$, so we have added $(-1,1)$. It is allowed only when the two coordinates are equal, that is, when the point lies on a certain mirror plane. | The rule now makes sense for other sets of vectors. | try-1
-> e_2-e_1=(-1,1) | the step in the picture
+> $e_2-e_1=(-1,1)$ | the step in the picture
 ~ strip
 = tipvdz2n | Galashin, Hopkins, McConville and Postnikov studied this rule for ever
 The general theory | A <b>root system</b> is a very symmetric set of vectors. The authors play the same game with any of them. | It leads to many new questions about sorting. | film
@@ -737,7 +737,7 @@ The general theory | A <b>root system</b> is a very symmetric set of vectors. Th
 ~ strip
 = 17xxqd42e | Variants that fire when x_j-x_i lies in an interval, for example -k\le
 A friendlier rule | If moves are allowed not only on the mirror planes but in a strip around them, the ending is always the same. | It is a theorem from their work. | film
-> k=2:\ -2\le x_j-x_i\lt2 | the allowed differences are $-2,-1,0,1$
+> $k=2:\ -2\le x_j-x_i\lt2$ | the allowed differences are $-2,-1,0,1$
 ~ strip
 = 1mlmk7e1c | The proof uses a permutohedron that the walk cannot leave.
 How it is proved | A <b>permutohedron</b> is a solid whose corners are all the rearrangements of one vector. The walk stays inside it. | The argument is geometric and very different from ours. | film
@@ -745,7 +745,7 @@ How it is proved | A <b>permutohedron</b> is a solid whose corners are all the r
 ~ strip
 = bknw7y1o | The game with r=2 does not fit into this frame, since four chips move 
 Our game does not fit | In the general theory each step changes two coordinates. For $r=2$ four chips move at once. | So those results cannot be used here. | film
-> (0,0,0,0)\ \longrightarrow\ (-1,-1,1,1) | one move for $r=2$
+> $(0,0,0,0)\ \longrightarrow\ (-1,-1,1,1)$ | one move for $r=2$
 = 1f4atudv | This made OPAC-007 a separate problem.
 Why the problem was asked | The case of four chips was open until this paper. | It is why it is on the OPAC list. | film
 + OPAC means “Open Problems in Algebraic Combinatorics”. The number 7 is its place in that list.

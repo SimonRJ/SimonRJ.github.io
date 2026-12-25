@@ -74,7 +74,7 @@ The paper in two sentences | The abstract states the theorem and says honestly t
 = z26rwd52 | We verify an explicit inequality conjectured in [8], thus proving that
 The main result | Take a family of sets in which the union of any two members is again a member. Then there is an element that lies in at least about 38 percent of the sets. The proof needs one inequality that Gilmer had guessed but not proved; this paper proves it. The famous conjecture says 50 percent, and that is still open. | It raised the known share from 1 percent to 38 percent. | family
 + An everyday picture: a collection of shopping lists. If you join any two lists, the joined list must be in the collection too. Then some item is on at least 38 percent of the lists.
-> \frac{3-\sqrt5}2=\frac{3-2.236}2=0.382 | the constant
+> $\frac{3-\sqrt5}2=\frac{3-2.236}2=0.382$ | the constant
 ~ gilmer
 = 1nj55422y | One case, an explicit one-variable inequality, is checked by computer 
 What the computer does | Everything is reduced to one curve on the interval from 0.618 to 1, which must not go below zero. The computer only evaluates this curve at finitely many points; estimates by hand cover the gaps in between. | You can repeat the check with a few lines of code. | stairs
@@ -89,17 +89,17 @@ Introduction | We meet the function $F$, the two theorems and the constant 0.38.
 = yteh7m23 | Let \mathcal M_\phi be the set of probability measures \mu\in\mathcal 
 All rules with a given average | Imagine a machine that produces random numbers between 0 and 1. $\mu$ describes the machine. We collect all machines whose average output is $\phi$. For example, always giving $0.6$, or giving $0$ or $1$ with chances 40 and 60 percent: both have the average $0.6$. | We will look for the worst machine in this collection. | coin
 + $\phi$ is the Greek letter phi. It stands for the average that we have fixed. Move the sliders and look at the average in the text below the picture.
-> 0.25\cdot0+0.75\cdot0.8=0.6 | the average of the rule in the picture
+> $0.25\cdot0+0.75\cdot0.8=0.6$ | the average of the rule in the picture
 ~ rule
 = 1pa25w51u | F(\mu)=\mathop{\mathbb E}\limits_{(x,y)\sim\mu\times\mu}H(xy)-\mathop{
 The function that decides everything | Let the machine give two independent numbers $x$ and $y$. The first part is the average surprise of a coin with chance $xy$, the second the average surprise of a coin with chance $x$. Meaning: $x$ is the chance that an element is <b>missing</b> from a random set, so $xy$ is the chance that it is missing from the union of two sets. $F$ tells whether joining makes the element more or less surprising. | If $F\ge0$, unions are at least as surprising as single sets. That will lead to a contradiction. | coin
 + $\mathbb E$ means expected value, the average over many tries.
-> 0.3675-0.3753=-0.0078 | the rule in the picture: joining makes the surprise smaller
+> $0.3675-0.3753=-0.0078$ | the rule in the picture: joining makes the surprise smaller
 ~ rule
 = 1tlnv9o1z | where H(x)=-x\log x-(1-x)\log(1-x) is the entropy function and \log de
 Entropy: a measure of surprise | $H(x)$ is the average surprise of a coin that shows heads with chance $x$. A coin that always shows heads has $H=0$. A fair coin has $H(\tfrac12)=\log2\approx0.69$, the largest value. A 90-percent coin has only about $0.33$. | It turns a question about sets into a question about curves. | coin
-> H(0.5)=\log2\approx0.693 | the fair coin
-> H(0.9)\approx0.325 | a coin that nearly always shows heads
+> $H(0.5)=\log2\approx0.693$ | the fair coin
+> $H(0.9)\approx0.325$ | a coin that nearly always shows heads
 + Surprise here means: how much news you get, on average, when you see the result.
 ~ mirrorH
 = 1ldp1l32k | Note that F is continuous in the weak topology and \mathcal M_\phi is 
@@ -115,12 +115,12 @@ Theorem 1: the worst rule is very simple | Among all possible rules, even very c
 ~ rule
 = 1tk6xob1h | The case of \mu supported on \{0,x\} leads to the following definition
 Put the simple rule into F | If the rule gives $x$ with chance $\phi/x$ and otherwise 0, its average is $\phi$. Then $F$ becomes a simple expression in $x$, and we can ask when it is not negative. | The definition in the next line is exactly this question. | threshold
-> p\cdot x=\phi\ \Rightarrow\ p=\frac{\phi}x | the chance of $x$ that gives the average $\phi$
+> $p\cdot x=\phi\ \Rightarrow\ p=\frac{\phi}x$ | the chance of $x$ that gives the average $\phi$
 ~ rule
 = r27vw61m | S=\left\{\phi\in[0,1]:\phi H(x^2)\geqslant xH(x)\ \forall x\in[\phi,1]
 The good averages | An average $\phi$ is good if $\phi H(x^2)\ge xH(x)$ for every $x$ from $\phi$ to 1. $S$ collects the good averages and $\phi^*$ is the smallest of them. The symbol $\forall$ means “for all”. | The final constant of the theorem will be $1-\phi^*$. | threshold
 + $\forall$ means “for all”. The condition is a comparison of two curves.
-> 0.6\cdot H(0.64)\approx0.392<0.400\approx0.8\cdot H(0.8) | so $0.6$ is not good
+> $0.6\cdot H(0.64)\approx0.392<0.400\approx0.8\cdot H(0.8)$ | so $0.6$ is not good
 ~ threshold
 = my3zwk2a | Note that the condition defining S is monotone in \phi and S is clearl
 The smallest one exists | If $\phi$ passes, every larger $\phi$ passes too: the left side grows and fewer $x$ have to be tested. So $S$ is an interval that ends at 1. “Closed” means that its left end belongs to it. | So “the smallest good average” makes sense. | threshold
@@ -141,12 +141,12 @@ Third address | The third author worked in statistics at Harvard. | It belongs t
 = 111og4t4b | The union-closed conjecture holds with constant 1-\phi^* , i.e. for an
 Theorem 2: some element is in many sets | In every such family (other than the trivial one that contains only the empty set) there is an element that lies in at least the share $1-\phi^*$ of all members. For the family $\{a\},\{b\},\{a,b\}$ both elements lie in $2/3$ of the sets, much more than required. | It is the result that made the paper known. | family
 + The family with only the empty set has no element at all, so it must be left out.
-> 1-\phi^*=1-0.618=0.382 | once Claim 4 is known
+> $1-\phi^*=1-0.618=0.382$ | once Claim 4 is known
 ~ record
 = ps70nq15 | Throughout this paper we set \varphi=\frac{\sqrt5-1}{2} .
 The golden number | $\varphi\approx0.618$ is the number with $\varphi^2=1-\varphi$: squaring gives $0.382$, exactly what is missing to 1. | This property is the reason why it appears: the entropy of $\varphi^2$ and of $\varphi$ is the same. | golden
-> \varphi^2+\varphi=1 | the equation of the golden number
-> \varphi=\frac{-1+\sqrt5}2\approx0.618 | its positive solution
+> $\varphi^2+\varphi=1$ | the equation of the golden number
+> $\varphi=\frac{-1+\sqrt5}2\approx0.618$ | its positive solution
 + Do not mix up $\phi$ (any average) and $\varphi$ (the golden number).
 ~ mirrorH
 = vchsd61o | In the Appendix, we give a numerical verification of the following cla
@@ -159,14 +159,14 @@ How exact must the computer be? | An error of up to $0.001$ would do no harm. In
 ~ cones
 = 1lmmbm11x | If x\in[\varphi,1] , then \varphi H(x^2)\geqslant xH(x) , with equalit
 Claim 3: the key inequality | Between $0.618$ and 1 the curve $\varphi H(x^2)$ is never below $xH(x)$. They touch only at the two ends. At $x=0.8$ the difference is about $0.0035$, so it is a close race. | Everything else in the paper is waiting for this fact. | golden
-> \varphi H(0.64)\approx0.4038,\quad0.8\cdot H(0.8)\approx0.4003 | the two sides at $x=0.8$
+> $\varphi H(0.64)\approx0.4038,\quad0.8\cdot H(0.8)\approx0.4003$ | the two sides at $x=0.8$
 ~ golden
 = 1yjo9fv1i | Assuming Claim 3, the following claim identifies the value of \phi^* .
 What the claim gives | It tells us that the golden number is a good average. | Together with an easy argument it is the smallest one. | golden
 + The whole appendix is devoted to this one claim.
 = ay5ez52a | Then, Theorem 2 implies that the union-closed conjecture holds with co
 The number 0.38 | Put $\phi^*=\varphi$ into Theorem 2: $1-0.618=0.382$. | So the golden section appears in a question about sets, where nobody had expected it. | golden
-> 1-\frac{\sqrt5-1}2=\frac{3-\sqrt5}2 | the constant of the abstract
+> $1-\frac{\sqrt5-1}2=\frac{3-\sqrt5}2$ | the constant of the abstract
 ~ mirrorH
 = 2d3fo91i | This is a natural barrier for the method of [8] as explained therein.
 The method can do no more | There are ways of choosing random sets in which each element occurs with chance about 38 percent and joining does not raise the entropy. For them this argument gives nothing. So a better constant needs a new idea. | It is why 38 percent and not 50 percent comes out. | golden
@@ -193,7 +193,7 @@ Four proofs in one week | Other people had the same idea at the same time and re
 ~ record
 = cbn66o3h | [12] also outlined an argument to improve this bound by an additional 
 A little more is possible | Sawin showed how to gain a tiny amount beyond the barrier. Others calculated it: about $0.38234$ instead of $0.38197$. | So 38 percent is not the end, but progress is now very slow. | sizes
-> 0.38234-0.38197=0.00037 | the gain
+> $0.38234-0.38197=0.00037$ | the gain
 + Tiny, but important in principle: 0.38197 is not the end.
 ~ record
 = 1fctr6z3c | Moreover, [12] and Ellis [7] found counterexamples to [8, Conjecture 1
@@ -222,7 +222,7 @@ Lemma 5: F is concave | Concave means curved like a hill: the straight line betw
 ~ mixing
 = hoh9fy1r | pF(\mu_1)+(1-p)F(\mu_2)\leqslant F(p\mu_1+(1-p)\mu_2)\quad\forall\ \mu
 The same as a formula | Mix two rules: use $\mu_1$ with chance $p$ and $\mu_2$ otherwise. The formula says that $F$ of the mixture is at least the mixture of the two values. With $p=\tfrac12$: at least the average of both. | So mixing never makes $F$ smaller than both parts. | squeeze
-> F(0.5\mu_1+0.5\mu_2)=0.0288\geq-0.0098 | “always 0.6” mixed half and half with “0 or 1”
+> $F(0.5\mu_1+0.5\mu_2)=0.0288\geq-0.0098$ | “always 0.6” mixed half and half with “0 or 1”
 ~ mixing
 = yocstr1g | Let \gamma(x)=\mu([0,x]) be the cumulative distribution function of \m
 The running total | $\gamma(x)$ is the chance that the random number is at most $x$. For the rule “0 or 1 with chance one half each” it is $\tfrac12$ for all $x$ below 1, and then jumps to 1. | With $\gamma$ all averages become ordinary integrals. | coin
@@ -234,8 +234,8 @@ At the right end | Every number is at most 1, so the running total reaches 1. | 
 ~ total
 = nwrf8g13 | \phi=\int_0^1x\mu(\mathrm dx)=1-\int_0^1\gamma(x)\ \mathrm dx\,,
 The average from the running total | Integration by parts turns the average into 1 minus the area under $\gamma$. Test: for “0 or 1 with one half each” the area is $\tfrac12$ and the average is $1-\tfrac12=\tfrac12$. | So a fixed average means a fixed area. | coin
-> 0.4\cdot0.3+0.6\cdot0.9=0.66 | the average in the picture
-> 1-0.66=0.34 | the green area
+> $0.4\cdot0.3+0.6\cdot0.9=0.66$ | the average in the picture
+> $1-0.66=0.34$ | the green area
 ~ total
 = 17o3p07n | \int_0^1\gamma(x)\ \mathrm dx=1-\phi\,.
 The area is fixed | It is the same statement solved for the area. All rules in $\mathcal M_\phi$ have the same area $1-\phi$ under the running total. | It is equation (3), used below to remove two terms. | coin
@@ -266,7 +266,7 @@ The straight parts | An integral that contains $\gamma$ once is linear: doubling
 + Linear terms neither help nor hurt: they are straight lines in the picture.
 = em85d81u | \iint_{[0,1]^2}(\log x)\gamma(x)\gamma(y)\ \mathrm dx\ \mathrm dy=(1-\
 Why they are linear | The inner integral over $y$ is just the area under $\gamma$, and this has the fixed value $1-\phi$. So one factor $\gamma$ disappears. | It is here that the fixed average is needed. | coin
-> \int_0^1\gamma(y)\,dy=1-\phi | the fixed area, taken out of the integral
+> $\int_0^1\gamma(y)\,dy=1-\phi$ | the fixed area, taken out of the integral
 ~ total
 = 1qjc57o1j | After removing these terms, we are reduced to showing convexity of
 What is left | One double integral with a minus sign in front. If it is convex (curved like a bowl), then with the minus sign it is concave. | Only one term remains to be studied. | squeeze
@@ -278,7 +278,7 @@ The remaining term | It has two factors $\gamma$ and the weight $\frac1{1-xy}+\l
 ~ series
 = 3mzr5z2g | Note that both \frac{1}{1-xy} and \log\frac{1}{1-xy} are of the form \
 Write it as a power series | $\frac1{1-u}=1+u+u^2+\cdots$ and $\log\frac1{1-u}=u+\frac{u^2}2+\frac{u^3}3+\cdots$ with $u=xy$. All numbers in front are 0 or positive. | So the difficult weight is a sum of simple ones. | squeeze
-> \frac1{1-0.7}=3.333=1+0.7+0.49+0.343+\cdots | the example in the picture
+> $\frac1{1-0.7}=3.333=1+0.7+0.49+0.343+\cdots$ | the example in the picture
 ~ series
 = gclf2ex | Hence it suffices to prove convexity of
 One power is enough | A sum of bowls is a bowl. | So we look at $x^ky^k$ alone. | squeeze
@@ -286,15 +286,15 @@ One power is enough | A sum of bowls is a bowl. | So we look at $x^ky^k$ alone. 
 ~ series
 = 1jyk1kf1y | \iint_{[0,1]^2}x^ky^k\gamma(x)\gamma(y)\mathrm dx\mathrm dy=\left(\int
 It is a square | $x^k\gamma(x)$ and $y^k\gamma(y)$ are two separate factors, and both give the same integral. A double integral of a product is the product of the integrals. | This is the heart of the lemma. | squeeze
-> \iint a(x)a(y)\,dx\,dy=\int a(x)\,dx\cdot\int a(y)\,dy | the rule that is used
+> $\iint a(x)a(y)\,dx\,dy=\int a(x)\,dx\cdot\int a(y)\,dy$ | the rule that is used
 = 1a4ygvyg | for any k\geqslant0 .
 For every power | The argument is the same for $k=0,1,2,\dots$ | So nothing is left out. | squeeze
 + So one short calculation settles infinitely many cases.
 ~ series
 = llfy9x1j | This is the square of a linear function of \gamma , and hence is conve
 Squares are bowls | The graph of $u^2$ is a parabola, which opens upwards. Here $u$ is a linear expression in $\gamma$. | So the remaining term is convex and $F$ is concave. Lemma 5 is proved. | squeeze
-> \left(\frac{u+v}2\right)^2\leq\frac{u^2+v^2}2 | the bowl property of the square
-> 2^2=4\leq\frac{1+9}2=5 | example with $u=1$, $v=3$
+> $\left(\frac{u+v}2\right)^2\leq\frac{u^2+v^2}2$ | the bowl property of the square
+> $2^2=4\leq\frac{1+9}2=5$ | example with $u=1$, $v=3$
 = 10c3lpr1o | (Note that all integrands are in L^1 and so there are no convergence i
 A technical remark | The weights become infinite at the corner $x=y=1$, but so slowly that all integrals stay finite. $L^1$ is the name for functions with a finite integral of the absolute value. | It excludes a possible gap. | squeeze
 + Such a remark shows that the authors have checked whether infinite values could spoil the argument.
@@ -320,8 +320,8 @@ Close enough | We choose the finite rule so that $F$ is worse by at most $\varep
 + $\varepsilon$ is any small positive number. At the end it goes to 0.
 = 1x9t5ftz | \hat\mu(a_i)=b_i-b_{i-1},\quad 1\leqslant i\leqslant k
 How the finite rule is described | The number $a_i$ is given with chance $b_i-b_{i-1}$: the $b$’s are the running totals. For chances 20, 50, 30 percent the $b$’s are $0.2,\ 0.7,\ 1$. | It is only a convenient way of writing. | squeeze
-> b_1=0.2,\ b_2=0.7,\ b_3=1 | running totals for the chances 0.2, 0.5, 0.3
-> b_2-b_1=0.5 | back to the chance of the second number
+> $b_1=0.2,\ b_2=0.7,\ b_3=1$ | running totals for the chances 0.2, 0.5, 0.3
+> $b_2-b_1=0.5$ | back to the chance of the second number
 ~ total
 = 1jt88bw1j | for constants 0\leqslant a_1<\cdots<a_k\leqslant1 and 0=b_0<b_1<\cdots
 The order | The possible values are listed from small to large, and the running totals go from 0 to 1. | So all chances are positive. | squeeze
@@ -337,8 +337,8 @@ Shift weight between three values | If there are three or more values, we change
 ~ squeeze
 = 1jv3z3m3j | \begin{aligned}\hat\mu_\eta(a_1)&=b_1-b_0+\eta(a_3-a_2),\\\hat\mu_\eta
 A shift that keeps the average | Weight goes from the middle value to the two outer ones (for positive $\eta$) in such a ratio that the total and the average stay the same. Check the total: $(a_3-a_2)-(a_3-a_1)+(a_2-a_1)=0$. For the values $0,1,3$ the changes are $2\eta,-3\eta,\eta$, and the average changes by $0-3\eta+3\eta=0$. | So the new rule is still allowed. | squeeze
-> (a_3-a_2)-(a_3-a_1)+(a_2-a_1)=0 | the total chance stays 1
-> a_1(a_3-a_2)-a_2(a_3-a_1)+a_3(a_2-a_1)=0 | the average stays the same
+> $(a_3-a_2)-(a_3-a_1)+(a_2-a_1)=0$ | the total chance stays 1
+> $a_1(a_3-a_2)-a_2(a_3-a_1)+a_3(a_2-a_1)=0$ | the average stays the same
 ~ squeeze
 = 1vj984w3n | Then there exist c_1,c_2>0 such that \hat\mu_\eta\in\mathcal M_\phi if
 How far can we shift? | Until one of the three chances becomes 0. That happens once in each direction. Along this way $F$ is a hill-shaped function of $\eta$. | We walk along a straight path in the collection of rules. | squeeze
@@ -350,7 +350,7 @@ One value disappears | At both ends of the path one value has the chance 0. A hi
 ~ mixing
 = 1dg89ud3c | Iterating this argument, we find a \tilde\mu\in\mathcal M_\phi with su
 Repeat | From 10 values to 9, to 8, and so on, until two are left. $F$ has never become larger. | So the simple rule is as good as the complicated one, up to $\varepsilon$. | squeeze
-> 6\to5\to4\to3\to2 | in the picture
+> $6\to5\to4\to3\to2$ | in the picture
 ~ reduce
 = 13kqj9m2a | Taking a subsequential weak limit of the resulting \tilde\mu as \varep
 Let the error go to zero | For $\varepsilon=0.1,\,0.01,\,0.001,\dots$ we get rules with two values. Some of them come closer and closer to a limit, which is a true minimiser with at most two values. | Lemma 6 is proved. | squeeze
@@ -365,17 +365,17 @@ Lemma 7: one of the values is 0 | A rule with two different positive values is n
 ~ helper
 = 1vi7bdv24 | Suppose \mu=p\delta_x+(1-p)\delta_y is a minimizer for F over \mathcal
 Suppose the opposite | Let the worst rule give $x$ with chance $p$ and the smaller number $y$ with chance $1-p$, both strictly between 0 and 1. We will find a contradiction. The case $x=1$ comes later. | It is a proof by contradiction. | touch
-> \mu=p\,\delta_x+(1-p)\,\delta_y | $\delta_x$ is the rule “always $x$”
+> $\mu=p\,\delta_x+(1-p)\,\delta_y$ | $\delta_x$ is the rule “always $x$”
 ~ helper
 = eqrbc71v | Then any z\in[0,1] can be written as z=qx+(1-q)y for some q\in\mathbb 
 Any point from two points | Every number is a mixture of $x$ and $y$: with $x=0.8$, $y=0.4$ the number $0.6$ is half of each, and $0.2$ is $-\tfrac12\cdot0.8+\tfrac32\cdot0.4$. | So we can add weight at $z$ and balance it at $x$ and $y$. | touch
-> 0.6=0.5\cdot0.8+0.5\cdot0.4 | $q=0.5$
-> 0.2=-0.5\cdot0.8+1.5\cdot0.4 | $q=-0.5$
+> $0.6=0.5\cdot0.8+0.5\cdot0.4$ | $q=0.5$
+> $0.2=-0.5\cdot0.8+1.5\cdot0.4$ | $q=-0.5$
 ~ between
 = 1glsguo13 | \mu+t\delta_z-tq\delta_x-t(1-q)\delta_y\in\mathcal M_\phi
 A tiny disturbance | We put the small chance $t$ on the new value $z$ and take it away from $x$ and $y$ in the ratio $q:(1-q)$. Total and average do not change. | The new rule competes with the old one. | touch
-> t-tq-t(1-q)=0 | the total chance does not change
-> tz-tqx-t(1-q)y=0 | nor does the average, because $z=qx+(1-q)y$
+> $t-tq-t(1-q)=0$ | the total chance does not change
+> $tz-tqx-t(1-q)y=0$ | nor does the average, because $z=qx+(1-q)y$
 ~ between
 = 1989rwoz | for sufficiently small t\geqslant0 and so
 Small enough | As long as $t$ is tiny, all chances stay positive. | So the new rule is allowed. | touch
@@ -390,7 +390,7 @@ Work out the derivative | We insert the disturbed rule into $F$ and keep only th
 + For tiny $t$ the square $t^2$ is much smaller still: for $t=0.001$ it is $0.000001$.
 = k6zbxsi | f(z)-qf(x)-(1-q)f(y)\geqslant0\,,
 The condition | $f(z)$ is the effect of weight at $z$. The two other terms are the straight line through the points at $x$ and $y$, evaluated at $z$. | So a statement about rules becomes a picture with a curve and a line. | touch
-> qf(x)+(1-q)f(y) | the height of the straight line at $z$
+> $qf(x)+(1-q)f(y)$ | the height of the straight line at $z$
 ~ helper
 = 1bd1ogle | f(w):=2[pH(xw)+(1-p)H(yw)]-H(w).
 The helper function | $f(w)$ measures how $F$ reacts to a bit of weight at $w$. The factor 2 is there because in the product $xy$ either of the two numbers can be the new one. | We study this single curve. | touch
@@ -410,19 +410,19 @@ It must bend down somewhere | The curve bends upwards at both points and has the
 ~ touch@2
 = sgeklp11 | However we compute using H'(w)=\log\frac{1-w}{w} that:
 The derivative of the entropy | $H'(w)=\log\frac{1-w}w$: positive below $\tfrac12$, zero at $\tfrac12$, negative above. | With it we compute the slope and the bend of $f$. | coin
-> H'(x)=-\log x-1+\log(1-x)+1=\log\frac{1-x}x | differentiate both terms of $H$
+> $H'(x)=-\log x-1+\log(1-x)+1=\log\frac{1-x}x$ | differentiate both terms of $H$
 ~ mirrorH
 = 1dx877n36 | \begin{aligned}f'(z)&=2\left[px\log\frac{1-xz}{xz}+(1-p)y\log\frac{1-y
 Slope and bend of f | The first line uses the chain rule: $H(xz)$ has the derivative $xH'(xz)$. In the second line the logarithms have disappeared; only fractions are left. | Fractions can be handled with ordinary algebra. | touch
 + The bend contains only fractions. That makes the next step possible.
 = 1x1kkbj2f | Note that g(z):=z(1-z)(1-xz)(1-yz)f''(z) has the same sign as f''(z) a
 Clear the fractions | We multiply by all denominators. They are positive between 0 and 1, so the sign does not change. What remains is a quadratic function. | Quadratic functions have a very simple shape. | touch
-> z(1-z)(1-xz)(1-yz)>0 | for $0<z<1$: all four factors are positive
+> $z(1-z)(1-xz)(1-yz)>0$ | for $0<z<1$: all four factors are positive
 ~ touch@3
 = nd8v6ge | -2pxy-2(1-p)xy+xy=-xy<0\,.
 The number in front of z² | Add the three contributions: $-2pxy-2(1-p)xy=-2xy$, and $+xy$ gives $-xy$. It is negative, so the parabola opens downwards like an arch. | The shape of the arch gives the contradiction. | touch
-> (2px)(-y)+2(1-p)y(-x)=-2xy | the first two contributions to $z^2$, with their signs
-> -2xy+xy=-xy | together with the last fraction
+> $(2px)(-y)+2(1-p)y(-x)=-2xy$ | the first two contributions to $z^2$, with their signs
+> $-2xy+xy=-xy$ | together with the last fraction
 ~ touch@3
 = 13qi3rv2r | Hence the inequalities g(x),g(y)\geqslant0 and g(z)\leqslant0 can hold
 An arch cannot do this | We would need $g\ge0$ at both ends and $g\le0$ at a point between. An arch that is not below zero at both ends is above zero in between. The only way out is that $g$ is zero everywhere. | But that is not possible either. | touch
@@ -441,7 +441,7 @@ What fails | At the end of the interval the curve can meet the line with a diffe
 + At the end of a road one cannot say what comes behind it.
 = gye65nam | However in this case g(z) is a multiple of 1-z , and so g(1)=0\geqslan
 The repair | For $x=1$ the function $g$ contains the factor $1-z$, so $g(1)=0$. The arch is $\ge0$ at $y$ and 0 at 1, so it is positive between them. That would mean that $f$ bends upwards all the way. But a curve that touches the line at $y$ and meets it again at 1 must bend down somewhere. | Again a contradiction. | touch
-> g(1)=0,\quad g(y)\geq0,\quad\text{arch} | so $g>0$ in between, and $f''\leq0$ is impossible there
+> $g(1)=0,\quad g(y)\geq0,\quad\text{arch}$ | so $g>0$ in between, and $f''\leq0$ is impossible there
 ~ touch@3
 = jwiu8o1o | (Note that f''(1) does not actually exist if x=1 and is not used in th
 A remark for careful readers | At $z=1$ the bend of $f$ is infinite. The proof never uses its value. | The lemma is completely proved. | touch
@@ -463,11 +463,11 @@ Lemma 8: the constant cannot be better | No average below the golden number is g
 ~ threshold
 = ffrcien | Note that H(\varphi^2)=H(\varphi) .
 The symmetry of the entropy | $H(x)=H(1-x)$: a coin with 38 percent heads is as surprising as one with 62 percent. And $\varphi^2=1-\varphi$. | It is the special property of the golden number. | golden
-> H(0.382)=H(0.618)\approx0.665 | both sides
+> $H(0.382)=H(0.618)\approx0.665$ | both sides
 ~ mirrorH
 = 1rdkqh41h | If \phi<\varphi , then \phi H(\varphi^2)<\varphi H(\varphi) , and so \
 Test at the golden number | Put $x=\varphi$ into the condition: it says $\phi H(\varphi^2)\ge\varphi H(\varphi)$, and since both entropies are equal this means $\phi\ge\varphi$. For a smaller $\phi$ it fails. | One bad $x$ is enough to exclude an average. | threshold
-> 0.6\cdot0.665<0.618\cdot0.665 | the condition fails for $\phi=0.6$ at $x=\varphi$
+> $0.6\cdot0.665<0.618\cdot0.665$ | the condition fails for $\phi=0.6$ at $x=\varphi$
 ~ threshold
 = nxi9s41h | If \phi\geqslant\phi^* , then F(\mu)\geqslant0 for all \mu\in\mathcal 
 Corollary 9: joining does not reduce the surprise | If the average is at least $\phi^*$, then $F\ge0$ for every rule, however complicated. For example, for the rule “always $0.75$” $F\approx0.12$. | It is the full strength of the reduction. | coin
@@ -475,7 +475,7 @@ Corollary 9: joining does not reduce the surprise | If the average is at least $
 ~ rule
 = 1qzk1n73i | By Theorem 1, it suffices to check F(\mu)\geqslant0 for \mu=p\delta_x+
 Only one family of rules to test | By Theorem 1 the worst rule gives $x$ or 0. For the average to be $\phi$, the chance of $x$ must be $p=\phi/x$. If $x=\phi$, the chance is 1 and there is only one value. | So we need to check only one number $x$. | squeeze
-> p=\frac\phi x\leq1\iff x\geq\phi | that is why $x$ runs from $\phi$ to 1
+> $p=\frac\phi x\leq1\iff x\geq\phi$ | that is why $x$ runs from $\phi$ to 1
 ~ reduce
 = 38qwc717 | By monotonicity of the condition defining S , \phi\in S .
 The average is good | $\phi$ is at least the smallest good average, and larger averages are good too. | So we may use the inequality in the definition of $S$. | threshold
@@ -483,7 +483,7 @@ The average is good | $\phi$ is at least the smallest good average, and larger a
 ~ threshold
 = rs22q61h | F(\mu)=\frac{\phi^2}{x^2}H(x^2)-\frac{\phi}{x}H(x)=\frac{\phi}{x^2}(\p
 The calculation | Two numbers are both $x$ with chance $\phi^2/x^2$; otherwise the product is 0 and has no surprise. Taking out the common factor leaves $\phi H(x^2)-xH(x)$, which is $\ge0$ because $\phi$ is good. | The definition of $S$ was made for this line. | coin
-> \left(\frac\phi x\right)^2H(x^2)-\frac\phi xH(x)=\frac\phi{x^2}\left(\phi H(x^2)-xH(x)\right) | take out the common factor
+> $\left(\frac\phi x\right)^2H(x^2)-\frac\phi xH(x)=\frac\phi{x^2}\left(\phi H(x^2)-xH(x)\right)$ | take out the common factor
 ~ rule
 = tecdx91o | From Theorem 1, we deduce the following tight version of Gilmer’s [8, 
 In Gilmer’s language | The next statement is the improved version of his key lemma. “Tight” means that the constant cannot be improved. | It speaks about chances of being present, not missing. | union
@@ -496,7 +496,7 @@ From the inequality to the sets | The step is Gilmer’s and is recalled in the 
 = ose0825m | We recall Gilmer’s ingenious insight was that given a union-closed fam
 Gilmer’s idea | Choose two members $A,A'$ of the family at random, all equally likely. Their union is again a member. The surprise of a random member is largest when all are equally likely, and it is then $\log$ of their number. The union is not equally distributed, so its surprise is strictly smaller. | It is one side of the contradiction. | union
 + In the picture compare the green bars, all equally high, with the purple ones.
-> 1.099=\log3>0.684 | the family a, bc, abc
+> $1.099=\log3>0.684$ | the family a, bc, abc
 ~ gilmer
 = 1dmcft02r | On the other hand, Corollary 10 can be applied element-by-element to s
 The other side | Suppose each element lies in fewer than $1-\phi^*$ of the sets. Decide one element after the other whether it is in the set. For each element Corollary 10 says that the union is at least as surprising. Adding up gives: the union is at least as surprising in total. | Both statements cannot be true. So some element lies in many sets, and Theorem 2 is proved. | union
@@ -508,18 +508,18 @@ Corollary 10: the situation | $c$ stands for what is already known about the ear
 ~ crossover
 = 16edvt41p | \mathop{\mathbb E}\limits_{c,c'}[H(p_c+p_{c'}-p_cp_{c'})]\geqslant\mat
 The inequality for one element | The element is in the union with chance $p+p'-pp'$: add both chances and subtract the chance that it is in both. For $p=p'=0.25$ this is $0.4375$, with the surprise $0.685$ instead of $0.562$. | On average the surprise does not go down. | union
-> p+p'-pp'=0.2+0.2-0.04=0.36 | the chance of being in the union for $p=p'=0.2$
+> $p+p'-pp'=0.2+0.2-0.04=0.36$ | the chance of being in the union for $p=p'=0.2$
 ~ crossover
 = 1nmmxwhs | Let \mu be the distribution of x=1-p_c .
 Look at the missing chance | Instead of “present” we use “missing”: $x=1-p_c$. | Then union becomes multiplication: missing in both. | union
-> p=0.2\ \Rightarrow\ x=0.8 | present with 20 percent, missing with 80 percent
+> $p=0.2\ \Rightarrow\ x=0.8$ | present with 20 percent, missing with 80 percent
 = 1xh5t2ps | Let \phi=\mathbb E_{x\sim\mu}[x] , so \phi>\phi^* .
 Its average | If the average of $p_c$ is at most $1-\phi^*$, the average of $x$ is at least $\phi^*$. (The paper prints “$>$”; “$\ge$” is what follows and is all that is needed.) | So Corollary 9 applies. | threshold
-> \mathbb E[p_c]\leq0.382\ \Rightarrow\ \mathbb E[x]\geq0.618 | from present to missing
+> $\mathbb E[p_c]\leq0.382\ \Rightarrow\ \mathbb E[x]\geq0.618$ | from present to missing
 ~ threshold
 = 1ft464i3k | \mathop{\mathbb E}\limits_{c,c'}[H(p_c+p_{c'}-p_cp_{c'})]-\mathop{\mat
 The two languages agree | $1-(p+p'-pp')=(1-p)(1-p')=xy$, and $H$ does not change when a chance is replaced by its opposite. So the difference is exactly $F(\mu)$. | Corollary 10 is proved. | union
-> (1-0.2)(1-0.2)=0.64=1-0.36 | missing in both, the same example
+> $(1-0.2)(1-0.2)=0.64=1-0.36$ | missing in both, the same example
 ~ crossover
 = 1rleqtdz | Finally, we verify Claim 4 assuming Claim 3.
 The last open point | We still have to show that $\phi^*$ is the golden number. | It needs Claim 3. | golden
@@ -617,7 +617,7 @@ Only two tables | The computer supplies nothing but the numbers in Tables 1 and 
 ~ cones
 = 1aj1xxse | G(x)=\varphi H(x^2)-xH(x),
 The gap | $G$ is the left side of Claim 3 minus the right side. We want $G\ge0$. Its largest value is only about $0.009$, near $x=0.95$. | One curve instead of two is easier to discuss. | golden
-> G(0.8)=0.4038-0.4003=0.0035 | the gap at one place
+> $G(0.8)=0.4038-0.4003=0.0035$ | the gap at one place
 ~ golden
 = 1tee2s8z | from which Claim 3 can be checked visually.
 You can see it | The picture shows that the curve lies above the axis. But a picture is no proof: a tiny dip could be hidden. | So a careful check follows. | golden
@@ -634,7 +634,7 @@ The aim as a formula | The curve is not negative from the golden number to 1. | 
 = 2d0qgl1p | We verify this separately on the intervals I_1=[\varphi,0.77],I_2=[0.7
 Three parts | Near $\varphi$ the curve touches zero, so numbers alone are not enough: we use the bend. In the middle there is room, so numbers suffice. Near 1 the curve goes to zero again, and we use a formula. The first two parts overlap a little. | Each part has its own difficulty. | stairs
 + The parts overlap a little, so no point is missed.
-> 0.76<0.77 | the first two parts overlap
+> $0.76<0.77$ | the first two parts overlap
 ~ golden
 = 1okppdco | Figure 1: Plot of G(x) for x\in[0.6,1] .
 The picture | It shows the curve from $0.6$ to 1. | Look for the two places where it touches zero. | golden
@@ -654,14 +654,14 @@ The slope | We differentiate the gap $G$. | We need its value at the golden numb
 ~ golden
 = 1kknsx73q | \begin{aligned}G'(x)=&2x\varphi\log\frac{1-x^2}{x^2}-H(x)-x\log\frac{1
 Compute the slope | The first line uses the product rule and the chain rule. In the second line $H$ is written out. In the third equal terms are collected. | The result contains only logarithms and simple factors. | golden
-> \frac{d}{dx}\varphi H(x^2)=2x\varphi\log\frac{1-x^2}{x^2} | the chain rule for the first part
+> $\frac{d}{dx}\varphi H(x^2)=2x\varphi\log\frac{1-x^2}{x^2}$ | the chain rule for the first part
 = 10aqx9511 | Note that G(\varphi)=G'(\varphi)=0 , the latter since
 Value and slope are both zero | The value is zero because $H(\varphi^2)=H(\varphi)$. For the slope the paper calculates in the next line. | So the curve touches the axis there and does not cross it, if it bends upwards. | golden
 + So the curve starts perfectly level at the golden number.
 ~ golden
 = 1p0httc3v | \begin{aligned}G'(\varphi)&=2\varphi^2\log(1/\varphi)+2\varphi\log(\va
 Why the slope is zero | Use $1-\varphi^2=\varphi$ and $1-\varphi=\varphi^2$. Then every logarithm is a multiple of $\log\varphi$, and the numbers in front add up to $2(1-\varphi-\varphi^2)=0$. | It is once more the special property of the golden number. | golden
-> \log(1-\varphi)=\log(\varphi^2)=2\log\varphi | the trick that makes all logarithms equal
+> $\log(1-\varphi)=\log(\varphi^2)=2\log\varphi$ | the trick that makes all logarithms equal
 = 1tkaq9do | Claim 3 holds on I_1=[\varphi,0.77] .
 Claim 11: the first part | The inequality holds from $0.618$ to $0.77$. | It is proved with the bend and Table 1. | tableone
 + We now need only one property: the curve bends upwards.
@@ -675,7 +675,7 @@ The bend without its denominator | $1-x^2$ is positive, so $G''$ and $L$ have th
 ~ tableone
 = io8gwy1c | L(x):=2\varphi(1-x^2)\log(x^{-2}-1)-4\varphi-2x^2\log x+2(x^2-1)\log(1
 The formula for L | It is a sum of simple terms, each a product of a power and a logarithm. | We show that it is always at least about $0.09$ here. | tableone
-> L(0.7)\approx0.117 | one value; move the slider in the picture
+> $L(0.7)\approx0.117$ | one value; move the slider in the picture
 ~ tableone
 = 14emhz41s | We now estimate the Lipschitz constant of each non-constant term of L 
 How fast can L change? | The Lipschitz constant is the greatest possible steepness. If it is 15.5, then in a step of $1/400$ the value changes by at most $15.5/400\approx0.039$. | It lets us control the gaps between the computed points. | tableone
@@ -686,28 +686,28 @@ The first term | We estimate its derivative. | We need only rough bounds. | tabl
 + $\sup$ means the largest possible value on the interval.
 = tffmc04d | \begin{aligned}\left¦\frac{d}{dx}\big(2\varphi(1-x^2)\log(x^{-2}-1)\bi
 Rough but safe | The largest value of each part is replaced by a slightly larger simple number. The result: at most 3. | Rough bounds are easy to check by hand. | tableone
-> 2\cdot0.77^3\approx0.91\leq1.1 | the first part of the bracket
-> 2\cdot\tfrac58\cdot2.3=2.875\leq3 | the end of the estimate
+> $2\cdot0.77^3\approx0.91\leq1.1$ | the first part of the bracket
+> $2\cdot\tfrac58\cdot2.3=2.875\leq3$ | the end of the estimate
 = 1yy06x113 | since \log(2)\leqslant0.75 and \varphi\leqslant5/8 .
 Two simple facts | $\log2\approx0.693$ and $\varphi\approx0.618$. | They are used in the estimate. | tableone
 + Simple fractions make the calculation easy to check by hand.
 = t4k5vb31 | \begin{aligned}\left¦\frac{d}{dx}\big(2x^2\log(x)\big)\right¦&\leqslan
 The second term | The derivative of $2x^2\log x$ is $4x\log x+2x$. It is at most $1.6$ in size. | The same method again. | tableone
-> |4x\log x+2x|=2x\,|2\log x+1| | take out the common factor
-> 2\cdot0.77=1.54\leq1.6 | the factor in front
+> $|4x\log x+2x|=2x\,|2\log x+1|$ | take out the common factor
+> $2\cdot0.77=1.54\leq1.6$ | the factor in front
 = er4az8o | since \log(x)\in[-1,0] for all x\in I_1 .
 Why | Between $0.6$ and $0.77$ the logarithm lies between $-0.52$ and $-0.26$. So $2\log x+1$ is between $-1$ and 1. | It justifies the last step. | tableone
-> 2\log(0.6)+1\approx-0.02,\quad2\log(0.77)+1\approx0.48 | the bracket is even much smaller than 1
+> $2\log(0.6)+1\approx-0.02,\quad2\log(0.77)+1\approx0.48$ | the bracket is even much smaller than 1
 = 17yp7b4s | Continuing, using \log(5)\leqslant2 ,
 One more simple fact | $\log5\approx1.61$. | It is used in the next estimate. | tableone
 + $e^2\approx7.39$ is larger than 5, and that is the whole proof.
 = 1neyqqb4e | \begin{aligned}\left¦\frac{d}{dx}\big(2(x^2-1)\log(1-x)\big)\right¦&\l
 The third term | It is the largest contribution: at most $6.4$. The fraction was simplified with $x^2-1=-(1-x)(1+x)$. | It is again a rough and safe bound. | tableone
-> \frac{x^2-1}{1-x}=-(x+1) | simplify the fraction
-> \log\frac1{1-0.77}=\log4.35<\log5 | the largest logarithm on the interval
+> $\frac{x^2-1}{1-x}=-(x+1)$ | simplify the fraction
+> $\log\frac1{1-0.77}=\log4.35<\log5$ | the largest logarithm on the interval
 = opsfbk17 | Finally \frac{d}{dx}(x)=1 and \frac{d}{dx}(2\log x)=2/x\leqslant3.5 .
 The simple terms | The derivative of $x$ is 1, and $2/x$ is at most $2/0.618\approx3.24$. | All terms are now estimated. | tableone
-> \frac2{0.618}\approx3.24\leq3.5 | at the left end, where it is largest
+> $\frac2{0.618}\approx3.24\leq3.5$ | at the left end, where it is largest
 = 1vob0j91p | Combining, we find that L(x) restricted to I_1 has Lipschitz constant 
 Add up | The steepness of a sum is at most the sum of the steepnesses. | It gives one number for $L$. | tableone
 + If four people each walk at most so fast, their distances add up to at most the sum.
@@ -718,12 +718,12 @@ The total steepness | $1.6+6.4+1+3+3.5=15.5$. | $L$ cannot change faster than th
 ~ cones
 = 1tsipfq3y | Therefore to show G is convex and hence non-negative on I_1=[\varphi,0
 How dense must the points be? | If every number of the interval is at most $1/400$ away from a computed point, $L$ differs there by at most $0.039$. So $0.04$ at the points is enough for $L>0$ everywhere. | It turns infinitely many tests into finitely many. | tableone
-> \frac{15.5}{400}=0.03875<0.04 | the greatest possible fall between a point and its neighbour
+> $\frac{15.5}{400}=0.03875<0.04$ | the greatest possible fall between a point and its neighbour
 + In the picture reduce the number of steps to one or two: then the worst case goes below zero.
 ~ cones
 = h8pbhy4i | In Table 1 below we compute the values of L on each multiple of \frac{
 The computer’s answer | At the 35 points $0.600,\ 0.605,\dots,0.770$ the value is always at least $0.09$, more than twice what is needed. | The first part is done. | tableone
-> (0.77-0.6):0.005+1=35 | the number of points
+> $(0.77-0.6):0.005+1=35$ | the number of points
 ~ tableone
 = 1o8rbrmy | Table 1: Evaluations of L to precision 10^{-4} .
 Table 1 | The values of $L$ with four decimal places. | You can compute any of them yourself. | tableone
@@ -731,7 +731,7 @@ Table 1 | The values of $L$ with four decimal places. | You can compute any of t
 ~ tableone
 = 1a8az241w | All values appear to be at least 0.09 , and it suffices for all values
 Enough reserve | Needed is $0.04$, found is $0.09$. | So small rounding errors do no harm. | tableone
-> 0.09-0.04=0.05 | the reserve, fifty times the permitted error of 0.001
+> $0.09-0.04=0.05$ | the reserve, fifty times the permitted error of 0.001
 ~ tableone
 = psg73fx | block A.2Verification on \boldsymbol{I_2}
 The middle part | From $0.76$ to $0.98$. Here the curve is clearly above zero. | We can work with values directly, without the bend. | stairs
@@ -741,10 +741,10 @@ Use the values | No derivatives of high order are needed. | It is simpler than t
 + Values are easier to compute and to check than derivatives.
 = kp5mhzi | We write G(x)=g_1(x)-g_2(x) for
 Two curves instead of one | We separate the gap into its two parts. | The next step uses that both fall. | stairs
-> G=g_1-g_2\geq0\iff g_1\geq g_2 | the same statement
+> $G=g_1-g_2\geq0\iff g_1\geq g_2$ | the same statement
 = 17b91yy14 | \begin{aligned}g_1(x)&=\varphi H(x^2),\\g_2(x)&=xH(x).\end{aligned}
 The two parts | $g_1$ is the upper curve and $g_2$ the lower one. | We must show $g_1\ge g_2$. | stairs
-> g_1(0.8)\approx0.4038,\quad g_2(0.8)\approx0.4003 | the two parts at one place
+> $g_1(0.8)\approx0.4038,\quad g_2(0.8)\approx0.4003$ | the two parts at one place
 = 9xgsmvx | Note that g_1 is clearly decreasing on I_2 .
 The first curve falls | For $x>0.76$ we have $x^2>0.57$, to the right of the top of the entropy curve at $\tfrac12$. There $H$ falls. | Falling curves are easy to control between two points. | stairs
 + The square grows and moves away from the middle of the entropy curve, down the right-hand slope.
@@ -755,7 +755,7 @@ The second curve falls too | It is a product of a rising and a falling factor, s
 ~ falling
 = namg2f10 | Lemma 12. g_2 is decreasing on [5/7,1]\supseteq I_2 .
 Lemma 12 | The lower curve falls from $5/7\approx0.714$ on. | This includes the whole middle part. | stairs
-> \tfrac57\approx0.714<0.76 | so the whole middle part is covered
+> $\tfrac57\approx0.714<0.76$ | so the whole middle part is covered
 ~ falling
 = kjfmyw19 | First we claim that it suffices to show g_2'(5/7)\leqslant0 .
 One point is enough | If the slope is not positive at $5/7$, it stays so. | The reason comes in the next lines. | stairs
@@ -766,7 +766,7 @@ The reason | We write down the slope and look at its sign. | It is a short calcu
 + A curve falls where its slope is negative.
 = u8q2dr14 | g_2'(x)=H(x)+x\log\frac{1-x}{x}=2x\log\frac1x-(2x-1)\log\frac{1}{1-x}
 The slope of the lower curve | The product rule gives $H(x)+xH'(x)$. After collecting the logarithms only two terms are left. | Both logarithms are positive. | stairs
-> H(x)+xH'(x)=-2x\log x-(1-2x)\log(1-x) | after collecting the terms
+> $H(x)+xH'(x)=-2x\log x-(1-2x)\log(1-x)$ | after collecting the terms
 = 1sphlo1p | so g_2'(x)\leqslant0 if and only if
 When is it negative? | We bring one term to the other side and divide by $2x$. | It gives a condition with simple functions. | stairs
 + Dividing by the positive number $2x$ keeps the direction of the inequality.
@@ -780,17 +780,17 @@ It stays true | If $x$ grows, the left side grows and the right side shrinks. | 
 ~ falling
 = 1ijqfow1w | It remains to show that g_2'(5/7)\leqslant0 which in light of (6) is e
 The check at 5/7 | Put in $x=5/7$: $1-\frac{7}{10}=\frac3{10}$ and $\frac1{1-x}=\frac72$. | Only a comparison of two numbers is left. | stairs
-> 1-\frac1{2\cdot5/7}=1-\frac7{10}=\frac3{10} | the first factor
-> \frac1{1-5/7}=\frac72 | the number in the logarithm
+> $1-\frac1{2\cdot5/7}=1-\frac7{10}=\frac3{10}$ | the first factor
+> $\frac1{1-5/7}=\frac72$ | the number in the logarithm
 ~ falling
 = 11kwcvbp | \frac{3}{10}\log(7/2)\geqslant\log(7/5),
 Two numbers | $0.376\ge0.336$. | The authors prove it without a calculator. | stairs
-> 0.3\cdot1.2528\approx0.376,\quad\log1.4\approx0.336 | with a calculator
+> $0.3\cdot1.2528\approx0.376,\quad\log1.4\approx0.336$ | with a calculator
 ~ falling
 = 39ejoh27 | This holds since (7/5)^3\leqslant2(7/5)=14/5 and 7/5\leqslant\left(\fr
 Without a calculator | $1.4^3=2.744\le2.8$ and $1.4\le1.25^3\approx1.953$. Taking logarithms and combining both gives the claim. | It keeps the lemma free of computers. | stairs
-> \left(\tfrac75\right)^{10}\leq\left(\tfrac{14}5\right)^3\cdot\left(\tfrac54\right)^3=\left(\tfrac72\right)^3 | $9+1$ factors $\tfrac75$ on the left
-> \tfrac3{10}\log\tfrac72\geq\log\tfrac75 | take logarithms and divide by 10
+> $\left(\tfrac75\right)^{10}\leq\left(\tfrac{14}5\right)^3\cdot\left(\tfrac54\right)^3=\left(\tfrac72\right)^3$ | $9+1$ factors $\tfrac75$ on the left
+> $\tfrac3{10}\log\tfrac72\geq\log\tfrac75$ | take logarithms and divide by 10
 = xlsz93j | Claim 3 holds for x\in I_2 .
 Claim 13: the middle part | The inequality holds from $0.76$ to $0.98$. | It is proved with Table 2. | stairs
 + This is the longest of the three parts.
@@ -821,17 +821,17 @@ Proposition 14: the last part | The inequality holds from $0.98$ to 1. | It is p
 ~ nearone
 = 10qjvhu1o | Taylor expansion of \log(1-\varepsilon) gives that for all \varepsilon
 A formula for small numbers | $\log(1-\varepsilon)=-\varepsilon-\frac{\varepsilon^2}2-\cdots$ | It replaces a logarithm by simple powers. | coin
-> \log(1-0.01)=-0.0100503\ldots | compare $-0.01-0.00005$
+> $\log(1-0.01)=-0.0100503\ldots$ | compare $-0.01-0.00005$
 = 1vcto0p35 | \varepsilon\left(\log\frac1\varepsilon+1-\varepsilon\right)\leqslant H
 The entropy near zero | For small $\varepsilon$ the surprise is about $\varepsilon(\log\frac1\varepsilon+1)$. For $\varepsilon=0.01$ the bounds are $0.0560$ and $0.0561$: very close together. | It is accurate enough for the comparison. | coin
-> 0.01\cdot(4.605+0.99)=0.05595\leq0.0560\leq0.01\cdot5.605=0.05605 | the bounds for $\varepsilon=0.01$
+> $0.01\cdot(4.605+0.99)=0.05595\leq0.0560\leq0.01\cdot5.605=0.05605$ | the bounds for $\varepsilon=0.01$
 = bajcqry | Let x=1-\varepsilon for \varepsilon\in[0,0.02] .
 Distance from 1 | We write $x=1-\varepsilon$ with $\varepsilon$ at most $0.02$. | Small numbers are easier to handle than numbers near 1. | golden
-> 1-0.98=0.02 | so $\varepsilon$ runs from 0 to 0.02
+> $1-0.98=0.02$ | so $\varepsilon$ runs from 0 to 0.02
 ~ nearone
 = 204rlt62 | \begin{aligned}g_1(x)&=\varphi H(2\varepsilon-\varepsilon^2)\geqslant\
 Both curves near 1 | $x^2=1-(2\varepsilon-\varepsilon^2)$, and $H$ is symmetric. For the upper curve we take the lower bound and for the lower curve the upper bound. | If the inequality holds even for these, it holds for the curves. | golden
-> (1-\varepsilon)^2=1-2\varepsilon+\varepsilon^2 | so $1-x^2=2\varepsilon-\varepsilon^2=\varepsilon(2-\varepsilon)$
+> $(1-\varepsilon)^2=1-2\varepsilon+\varepsilon^2$ | so $1-x^2=2\varepsilon-\varepsilon^2=\varepsilon(2-\varepsilon)$
 + An upper curve that is made a little lower, and a lower curve that is made a little higher: if they are still in the right order, the claim is safe.
 = 12hpb1j14 | Table 2: Evaluations of g_1 and g_2 to precision 10^{-4} .
 Table 2 | The values of both curves at the 97 points. | It belongs to the middle part. | stairs
@@ -854,19 +854,19 @@ What remains | On the left there is $\log\frac1\varepsilon$, which grows without
 ~ nearone
 = m5y6oa20 | Noting \varphi(1-\varepsilon)(2-\varepsilon)\geqslant1 in the first li
 A bound for the right side | For $\varepsilon\le0.02$: $0.618\cdot0.98\cdot1.98\approx1.199$, which is more than 1. So the first term on the right is negative and may be left out. | It simplifies the comparison. | golden
-> 1-1.199<0 | so the first term may simply be dropped
+> $1-1.199<0$ | so the first term may simply be dropped
 ~ nearone
 = fngiyd6k | \begin{aligned}(1-\varepsilon)\left(1-\varphi(1-\varepsilon)(2-\vareps
 Two numbers again | The right side is at most $(\sqrt5-1)\log2\approx0.857$. The left side is at least $(\sqrt5-2)\log50\approx0.924$, since $\frac1\varepsilon\ge50$. | The inequality is reduced to $0.924\ge0.857$. | golden
-> 0.236\cdot3.912\approx0.924 | the left side at its smallest
-> 1.236\cdot0.693\approx0.857 | the right side at its largest
+> $0.236\cdot3.912\approx0.924$ | the left side at its smallest
+> $1.236\cdot0.693\approx0.857$ | the right side at its largest
 ~ nearone
 = rvof2n17 | Finally (\sqrt5-2)\log50\geqslant(\sqrt5-1)\log2 because
 The last comparison | The authors prove this one too without a calculator. | We divide both sides by $(\sqrt5-2)\log2$. | golden
 + A calculator would settle it in a second. A proof by hand is more beautiful.
 = 1t501w72c | \begin{aligned}\log_2(50)&\geqslant\log_2(2^5\cdot1.5)\geqslant5.5\\&\
 By hand | $2^5\cdot1.5=48\le50$ and $\log_2 1.5>0.5$, so $\log_250\ge5.5$. On the other side $3+\sqrt5\approx5.24$. | The last part is done. | golden
-> \frac{\sqrt5-1}{\sqrt5-2}=(\sqrt5-1)(\sqrt5+2)=3+\sqrt5 | because $(\sqrt5-2)(\sqrt5+2)=1$
+> $\frac{\sqrt5-1}{\sqrt5-2}=(\sqrt5-1)(\sqrt5+2)=3+\sqrt5$ | because $(\sqrt5-2)(\sqrt5+2)=1$
 = cihxx4n | Hence the proof is complete.
 All parts are complete | The three intervals cover everything from $\varphi$ to 1. | Only equality remains. | golden
 ~ golden

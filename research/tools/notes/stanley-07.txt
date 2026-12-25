@@ -95,12 +95,12 @@ Count by levels | $S$ tells which floors you stop at. $f_{\{1,3\}}$ counts stair
 ~ stops
 = vjjqa611 | A cube has f_{\{1\}}=8 corners, f_{\{2\}}=12 edges, f_{\{3\}}=6 square
 The cube, simple counts | With one level only we count the parts themselves. | These are the usual numbers of corners, edges and faces. | try-0
-> 8-12+6=2 | Euler’s formula for the cube
+> $8-12+6=2$ | Euler’s formula for the cube
 ~ stops
 = 1yi1asjt | Every square has 4 corners, so f_{\{1,3\}}=24 .
 The cube, a combined count | Six squares with 4 corners each give 24 pairs. Also each of the 8 corners lies on 3 squares: $8\cdot3=24$. | A combined count can often be found in two ways. | stairs
-> 6\cdot4=24 | squares times corners of a square
-> 8\cdot3=24 | corners times squares at a corner
+> $6\cdot4=24$ | squares times corners of a square
+> $8\cdot3=24$ | corners times squares at a corner
 ~ stops
 = 1ecd56qv | For S=\varnothing we set f_\varnothing=1 .
 No stop at all | There is exactly one way to visit no level. | It makes the formulas complete. | stairs
@@ -109,7 +109,7 @@ No stop at all | There is exactly one way to visit no level. | It makes the form
 = mufrchx | These numbers are far from independent.
 They are connected | For example Euler’s formula $v-e+w=2$ relates three of them. So not all numbers can be chosen freely. | We want to remove what is superfluous. | try-0
 + Another connection: every edge has exactly two ends, so $f_{\{1,2\}}=2f_{\{2\}}$, for every solid.
-> f_{\{1,2\}}=2\cdot12=24 | for the cube
+> $f_{\{1,2\}}=2\cdot12=24$ | for the cube
 ~ stops
 = 1gku4rer | How much do we really have to know?
 The question | How many numbers are enough to find all the others? For a three-dimensional solid it turns out that 2 of the 8 are enough. | The cd-index is the answer to this question. | table
@@ -126,19 +126,19 @@ A clever subtraction | We form combinations with alternating signs. | The new nu
 = m8acckk | h_T=\sum_{S\subseteq T}(-1)^{¦T¦-¦S¦}f_S.
 The new numbers | For $T=\{1\}$: $h=f_{\{1\}}-1$. For $T=\{1,3\}$: $h=f_{\{1,3\}}-f_{\{1\}}-f_{\{3\}}+1$. For the cube these are $7$ and $24-8-6+1=11$. | $|T|$ is the number of levels in $T$. The sign depends on how many levels are left out. | table
 + $|T|$ is the number of members of $T$, and $S\subseteq T$ means that $S$ is a part of $T$.
-> h_{\{1\}}=8-1=7 | the cube
-> h_{\{3\}}=6-1=5 | the cube
-> h_{\{1,3\}}=24-8-6+1=11 | the cube
+> $h_{\{1\}}=8-1=7$ | the cube
+> $h_{\{3\}}=6-1=5$ | the cube
+> $h_{\{1,3\}}=24-8-6+1=11$ | the cube
 ~ hmirror
 = 16uysx1f | The list has a mirror: T and its complement have the same number.
 A mirror | If you exchange “visited” and “not visited”, the number stays the same. For the cube $h_{\{1,3\}}=h_{\{2\}}=11$. | Half of the numbers are superfluous. It is proved in Section 4. | table
 + The complement contains the levels that are not in $T$. Try the other solids: the bars are always equally long.
-> h_{\{2\}}=12-1=11=h_{\{1,3\}} | two very different counts agree
+> $h_{\{2\}}=12-1=11=h_{\{1,3\}}$ | two very different counts agree
 ~ hmirror
 = m99ss63h | Write a variable t_i for level i and collect the numbers in one polyno
 One polynomial for all | Each level gets a variable. The number $h_T$ stands in front of the product of the variables in $T$. For the cube $P$ begins $1+7t_1+11t_2+5t_3+\cdots$ | Now we can try to factorise. | trip
 + The variables are only labels. They keep the numbers apart, so that one line can carry all eight.
-> P=1+7t_1+11t_2+5t_3+5t_1t_2+11t_1t_3+7t_2t_3+t_1t_2t_3 | the cube
+> $P=1+7t_1+11t_2+5t_3+5t_1t_2+11t_1t_3+7t_2t_3+t_1t_2t_3$ | the cube
 ~ hmirror
 = 1lsk9sjy | Now try to build P from two kinds of blocks.
 Building blocks | We look for a simpler way to write the polynomial. | Two letters will be enough. | trip
@@ -151,11 +151,11 @@ The letter c | It uses up one variable. $ccc$ means $(1+t_1)(1+t_2)(1+t_3)$. | I
 = zz90i616 | The letter d takes the next two and stands for t_i+t_{i+1} .
 The letter d | It uses up two variables. $dc$ means $(t_1+t_2)(1+t_3)$. | It is symmetric too: exchanging visited and not visited gives the same. | trip
 + The factor $t_i+t_{i+1}$ says: exactly one of two neighbouring levels is visited. This is symmetric as well.
-> dc=t_1+t_2+t_1t_3+t_2t_3 | multiply out
+> $dc=t_1+t_2+t_1t_3+t_2t_3$ | multiply out
 ~ build
 = 1ja86sxr | The order of the letters matters.
 Order matters | $dc=(t_1+t_2)(1+t_3)$ and $cd=(1+t_1)(t_2+t_3)$ are different. | So the letters behave like words and not like numbers. | trip
-> cd=t_2+t_3+t_1t_2+t_1t_3 | compare with $dc$: other terms
+> $cd=t_2+t_3+t_1t_2+t_1t_3$ | compare with $dc$: other terms
 + The first letter always takes the first variables, the next letter the following ones.
 ~ build
 = 1tq92cmi | For the cube one finds
@@ -164,8 +164,8 @@ The example of the cube | The next line can be checked by multiplying out. | It 
 ~ build
 = 1opr9eoa | P=ccc+6\,dc+4\,cd.
 The cube in cd-form | Test: the coefficient of $t_1$ is $1+6=7$, that of $t_3$ is $1+4=5$, and that of $t_2$ is $1+6+4=11$. All agree with the numbers above. | Eight numbers have become two: 6 and 4. | table
-> 1+6+4=11 | the coefficient of $t_2$
-> 1+6=7,\quad1+4=5 | the coefficients of $t_1$ and $t_3$
+> $1+6+4=11$ | the coefficient of $t_2$
+> $1+6=7,\quad1+4=5$ | the coefficients of $t_1$ and $t_3$
 ~ build
 = 1n72ijx2r | For every convex polytope the staircase polynomial can be written in e
 The first theorem | It works for each convex solid, and there is only one way to do it. | So the coefficients are well defined. The proof is in Section 5. | table
@@ -185,14 +185,14 @@ Look at small dimensions | Before the general proof we compute the coefficients 
 ~ ngon
 = 1ha29l717 | In dimension 2, a polygon with k corners has \Psi=cc+(k-2)\,d .
 Polygons | For a square: $cc+2d$. The coefficient $k-2$ is 0 for a figure with two corners and grows with the number of corners. | It is the simplest case of the theorem. | trip
-> P=1+(k-1)t_1+(k-1)t_2+t_1t_2 | $k$ corners and $k$ sides
-> cc=1+t_1+t_2+t_1t_2 | the first word
-> P-cc=(k-2)(t_1+t_2)=(k-2)\,d | what is left is a multiple of $d$
+> $P=1+(k-1)t_1+(k-1)t_2+t_1t_2$ | $k$ corners and $k$ sides
+> $cc=1+t_1+t_2+t_1t_2$ | the first word
+> $P-cc=(k-2)(t_1+t_2)=(k-2)\,d$ | what is left is a multiple of $d$
 ~ ngon
 = 1uvc7sx1j | In dimension 3 let v , e and w be the numbers of corners, edges and fa
 Names for three counts | For a cube $v=8$, $e=12$, $w=6$. | We want a formula with these numbers. | try-0
 + For the tetrahedron $v=4$, $e=6$, $w=4$.
-> v-e+w=2 | Euler’s formula holds for each of them
+> $v-e+w=2$ | Euler’s formula holds for each of them
 ~ euler
 = yuecale | \Psi=ccc+(v-2)\,dc+(w-2)\,cd .
 The formula for solids | For the cube: $8-2=6$ and $6-2=4$. For the tetrahedron: $2$ and $2$. | It proves the main theorem in dimension 3, as $v$ and $w$ are at least 4. | table
@@ -204,12 +204,12 @@ Three unknowns | In degree 3 there are just three words: $ccc$, $dc$ and $cd$. |
 ~ build
 = 1yncjinq | The constant term gives \alpha=1 .
 The constant term | Set all variables to 0. Only $ccc$ contributes, and $P$ starts with 1. | The first unknown is found. | table
-> ccc=1+\dots,\quad dc=0+\dots,\quad cd=0+\dots | only the first word contains the 1
+> $ccc=1+\dots,\quad dc=0+\dots,\quad cd=0+\dots$ | only the first word contains the 1
 ~ build
 = 5oo2kv1o | The coefficient of t_1 is \alpha+\beta=h_1=v-1 , and that of t_3 is \a
 Two more coefficients | $t_1$ occurs in $ccc$ and $dc$, $t_3$ in $ccc$ and $cd$. Compare with $h_1=v-1$ and $h_3=w-1$. | So $\beta=v-2$ and $\gamma=w-2$. | table
-> \beta=(v-1)-1=v-2 | from $\alpha+\beta=v-1$
-> \gamma=(w-1)-1=w-2 | from $\alpha+\gamma=w-1$
+> $\beta=(v-1)-1=v-2$ | from $\alpha+\beta=v-1$
+> $\gamma=(w-1)-1=w-2$ | from $\alpha+\gamma=w-1$
 ~ build
 = 1ifwwzrw | There is a nice way to see these numbers.
 What do they count? | One would like to see the numbers in the solid. | Here is a picture for dimension 3. | trip
@@ -221,7 +221,7 @@ A round trip | Start at a corner, walk along edges, visit every corner once and 
 ~ trip@1
 = 2r24x818 | On a cube such a trip uses 8 edges and leaves 4 edges out.
 On the cube | Eight corners need eight edges. The cube has twelve, so four are not used. | Remember the number 4: it is the coefficient of $cd$. | trip
-> 12-8=4 | edges that are left out
+> $12-8=4$ | edges that are left out
 ~ trip@2
 = 1z0hxow1d | The trip is a polygon with v corners, with its own index cc+(v-2)d .
 The trip is a polygon | It has as many corners as the solid. Its own index has the coefficient $v-2$. | So the term with $dc$ comes from the trip. | trip
@@ -233,7 +233,7 @@ Each unused edge counts one | It divides a face of the resulting picture and add
 ~ trip@2
 = 1a4r69lp | Indeed e-v=w-2 by Euler’s formula.
 It fits | $12-8=4$ and $6-2=4$. | In dimension 3 the coefficients count something real. | trip
-> v-e+w=2\ \Rightarrow\ e-v=w-2 | rearrange Euler’s formula
+> $v-e+w=2\ \Rightarrow\ e-v=w-2$ | rearrange Euler’s formula
 ~ euler
 = dcuooun | block 4. Functions on the fan
 Numbers on the faces | We generalise: each face may carry its own number. | It gives more freedom for the proofs. | machine
@@ -242,7 +242,7 @@ Numbers on the faces | We generalise: each face may carry its own number. | It g
 = sd6kb62h | Let \Delta be the set of all faces of level 0 to n (without the solid 
 A name for the set of faces | For the cube $\Delta$ has $1+8+12+6=27$ members, the empty face included. | $\Delta^{\le m}$ is the part up to level $m$. | stairs
 + $\Delta$ is the Greek letter delta. The small mark $\leq m$ means “only up to floor $m$”.
-> 1+8+12+6=27 | the cube
+> $1+8+12+6=27$ | the cube
 ~ run
 = bvagn8q | We use one fact about polytopes:
 The only geometric fact | Everything in the first half of the proof follows from one classical relation. | It is stated next. | try-0
@@ -255,13 +255,13 @@ A borrowed result | Euler found it for solids, and it was later extended to all 
 = l5oyyj2d | For each face \sigma in \Delta , the sum of (-1)^{n-\text{level}(\tau)
 Euler’s relation, general form | Take a face $\sigma$ and all faces above it, with signs that alternate from level to level. The sum is always 1. For the empty face of a cube: $6-12+8-1=1$. | It is $v-e+w=2$ in a new form. | square
 + Choose a solid and a starting face in the picture. The result is always 1.
-> 6-12+8-1=1 | the cube, starting at the empty face
-> 3-3+1=1 | the cube, starting at a corner
+> $6-12+8-1=1$ | the cube, starting at the empty face
+> $3-3+1=1$ | the cube, starting at a corner
 ~ euler
 = 8iejy510 | The same holds for the boundary of each face.
 Also for faces | A face is itself a solid of lower dimension. | It allows a proof by induction. | square
 + For a square: four sides, four corners, one empty face.
-> 4-4+1=1 | the boundary of a square
+> $4-4+1=1$ | the boundary of a square
 ~ euler
 = 1b51o4b1m | Let f be a table that gives a number f(\sigma) to each face of level a
 Tables | Think of writing a number on each face. The simplest table has the number 1 everywhere. | Tables will be changed by operations. | machine
@@ -293,7 +293,7 @@ The sorted form | Each face contributes its number, the polynomial of its bounda
 = z06by72u | Define a new table Ef by adding with signs over everything above a fac
 The operation E | At each face add up the numbers on all faces that contain it, with alternating signs. For the table 1, Euler’s relation says that the result is 1 again. | It is the counterpart of the mirror. | machine
 + $E$ stands for Euler. For the table 1 it gives 1 everywhere, by Fact 4.
-> 12-8+1=5 | the empty face of the cube, when the squares are forgotten
+> $12-8+1=5$ | the empty face of the cube, when the squares are forgotten
 ~ euler
 = fkqrs526 | P_m(Ef) arises from P_m(f) by replacing each monomial t^T by t^{T'} , 
 E is the mirror | Applying $E$ to the table exchanges “visited” and “not visited” in the polynomial. | It is Lemma 5. | square
@@ -315,8 +315,8 @@ Compute the mirror image | We look at the contribution of one face. | The next l
 + Later we compare it with the contribution of the same face to the other side.
 = pz35xc1l | f(\sigma)\,\Psi_\sigma\,t_k\prod_{i\gt k}(1-t_i)=(-1)^{m-k}f(\sigma)\,
 The mirrored term | In the mirror image $t_i-1$ becomes $1-t_i$, and level $k$ gets the variable $t_k$. Each change of sign is collected in front. | It has to be compared with the other side. | square
-> 1-t_i=-(t_i-1) | for each of the $m-k$ higher levels
-> (-1)^{m-k} | all the signs together
+> $1-t_i=-(t_i-1)$ | for each of the $m-k$ higher levels
+> $(-1)^{m-k}$ | all the signs together
 = 1tq4yct3s | On the other side, sort P_m(Ef) by f : the number (-1)^{m-k}f(\sigma) 
 The other side | In $P_m(Ef)$ each number $f(\sigma)$ appears at all faces below $\sigma$. So we add over these faces. | The sum can be simplified. | square
 + We only change the order of adding: first over $\sigma$, then over the faces below it.
@@ -329,7 +329,7 @@ All the others | They give the staircase polynomial of the boundary, with the ex
 + Each of these staircases ends strictly below $\sigma$. So level $k$ is not visited, and that costs one factor $t_k-1$.
 = 1uksp4uz | Together this is t_k\Psi_\sigma , as on the left.
 Both sides agree | $\Psi_\sigma+(t_k-1)\Psi_\sigma=t_k\Psi_\sigma$. | The lemma is proved. | square
-> \Psi_\sigma+(t_k-1)\Psi_\sigma=t_k\Psi_\sigma | the two contributions together
+> $\Psi_\sigma+(t_k-1)\Psi_\sigma=t_k\Psi_\sigma$ | the two contributions together
 + Both sides are equal for each face, so they are equal in total. The lemma is proved.
 = 1vtrgymr | block 5. Existence of the cd-index
 The two letters are enough | We prove the first theorem with a neat trick. | It is surprisingly short. | table
@@ -352,9 +352,9 @@ The contribution | The polynomial of the face, times a bracket for level $k$, ti
 + The first bracket collects both cases of level $k$: as it is and mirrored.
 = 1xclj1j1j | Two neighbouring factors combine to (t_i-1)(t_{i+1}-1)=(1+t_i)(1+t_{i+
 Two factors at once | Multiply out: $(t_i-1)(t_{i+1}-1)=1-t_i-t_{i+1}+t_it_{i+1}$. The same comes from $(1+t_i)(1+t_{i+1})$ minus twice $t_i+t_{i+1}$. | It is the key identity: a pair becomes $cc-2d$. | trip
-> (1+t_i)(1+t_{i+1})=1+t_i+t_{i+1}+t_it_{i+1} | this is $cc$
-> cc-2d=1-t_i-t_{i+1}+t_it_{i+1} | subtract $2(t_i+t_{i+1})$
-> =(t_i-1)(t_{i+1}-1) | which is the product we started from
+> $(1+t_i)(1+t_{i+1})=1+t_i+t_{i+1}+t_it_{i+1}$ | this is $cc$
+> $cc-2d=1-t_i-t_{i+1}+t_it_{i+1}$ | subtract $2(t_i+t_{i+1})$
+> $=(t_i-1)(t_{i+1}-1)$ | which is the product we started from
 = 1nhl56517 | If n-k is even, the contribution is \Psi_\sigma\,c\,(cc-2d)^{(n-k)/2} 
 Even number of higher levels | The bracket is $1+t_k=c$, and all other factors form pairs. | So the contribution is a cd-expression. | trip
 + Pairs are possible because the number of higher levels is even. Each pair is a $cc-2d$.
@@ -364,7 +364,7 @@ Odd number of higher levels | Now the bracket is $1-t_k=-(t_k-1)$ and forms a pa
 = 1tz8v4s19 | The empty face gives 2(cc-2d)^{n/2} if n is even and 0 if n is odd.
 The empty face | It contributes only factors $t_i-1$ and their mirror images. For odd $n$ they cancel. | All contributions are covered. | trip
 + The empty face has level 0, so there is no bracket for its own level.
-> (-1)^n+1=0 | for odd $n$ the two parts cancel
+> $(-1)^n+1=0$ | for odd $n$ the two parts cancel
 = 328zhk10 | So 2P , and hence P , is a combination of cd-words.
 It works for 2P | A sum of cd-expressions is one. Divide by 2. | The existence is proved. | table
 + Dividing by 2 might give halves. That the coefficients are whole numbers follows from the operators in Section 6.
@@ -375,9 +375,9 @@ Only one way | If two expressions were equal, their difference would be 0. One c
 ~ build
 = kfolyq2h | An expression xc+yd , with x and y free of t_n , has x+y as its coeffi
 Read off the last letter | In $xc+yd$ the variable $t_n$ occurs with the coefficient $x+y$, and the rest gives another equation. From the two one finds $x$ and $y$. | Repeating it determines the whole expression. Theorem 1 is proved. | table
-> xc+yd=x+xt_n+yt_{n-1}+yt_n | sort by $t_n$
-> \text{with }t_n:\ x+y\qquad\text{without}:\ x+yt_{n-1} | two pieces of information
-> (x+yt_{n-1})-(x+y)=y(t_{n-1}-1) | the difference gives $y$, and then $x$
+> $xc+yd=x+xt_n+yt_{n-1}+yt_n$ | sort by $t_n$
+> $\text{with }t_n:\ x+y\qquad\text{without}:\ x+yt_{n-1}$ | two pieces of information
+> $(x+yt_{n-1})-(x+y)=y(t_{n-1}-1)$ | the difference gives $y$, and then $x$
 = jmi3q5x | block 6. Operators for the coefficients
 Peel off the letters | We find a machine that computes each coefficient separately. | It is the bridge to vector spaces. | machine
 + Instead of solving many equations we let a small machine run, one letter at a time.
@@ -405,12 +405,12 @@ Step 3 | On the highest remaining level the difference is 0, since nothing is ab
 = qg6g4eq | Df=(E-1)\,Cf\quad\text{on }\Delta^{\leq m-2}.
 D in one line | $(E-1)$ means “apply $E$ and subtract the old table”. | It is the operation that belongs to $d$. | machine
 + $D$ takes away two levels in total, as the letter $d$ takes two variables.
-> \text{level }m\to m-1\to m-2 | first forgotten, then 0
+> $\text{level }m\to m-1\to m-2$ | first forgotten, then 0
 ~ run
 = 1i3cmulr | Let W be a word in c and d of degree n .
 Choose a word | For example $W=dc$ for a solid of dimension 3. | We want its coefficient. | machine
 + The degree counts $c$ as 1 and $d$ as 2.
-> dc:\ 2+1=3 | the degree must be equal to the dimension
+> $dc:\ 2+1=3$ | the degree must be equal to the dimension
 ~ fib
 = 1vdcej82p | Start with the table 1 on \Delta and apply the operations C and D give
 Run the machine | Start with 1 on each face. For $dc$ first apply $C$ (the last letter), then $D$. | After the whole word only the empty face is left. | machine
@@ -418,8 +418,8 @@ Run the machine | Start with 1 on each face. For $dc$ first apply $C$ (the last 
 ~ run
 = 9tx94e1t | The number that remains on the empty face is the coefficient of W in t
 The result is the coefficient | The cube and $dc$: the last letter $c$ erases the squares. Then $D$ erases the edges, and on the empty face $E$ gives (8 corners) minus 1, that is 7. Subtract the old number 1 and you get 6, the coefficient found before. | It is Theorem 6. | machine
-> 12-8+1=5 | for $cd$: forget the squares, then $E$ on the empty face of the cube
-> 5-1=4 | subtract the old number: the coefficient of $cd$
+> $12-8+1=5$ | for $cd$: forget the squares, then $E$ on the empty face of the cube
+> $5-1=4$ | subtract the old number: the coefficient of $cd$
 ~ run
 = 10qpkr737 | The letter C. P_{m-1}(Cf) is the coefficient of t_m in P_m(f) : the va
 Why C works | Erasing the top level means looking only at staircases that do not visit it. | In the polynomial this is the coefficient of $t_m$. | machine
@@ -437,7 +437,7 @@ Use the mirror | $x$ stays the same, and $y$ gets the additional variable $t_m$.
 ~ hmirror
 = dwuxe91z | The table Ef-f is 0 on level m , so its polynomial also has the factor
 Take the difference | $Ef-f$ belongs to $yt_m-y=y(t_m-1)$. | So the operation $E-1$ isolates the shorter part $y$. | machine
-> (x+yt_m)-(x+y)=y(t_m-1) | subtract the two polynomials
+> $(x+yt_m)-(x+y)=y(t_m-1)$ | subtract the two polynomials
 + The main part $x$ disappears. That is exactly what the subtraction in $D$ is for.
 ~ run
 = 1r5n1dlv | Let P_m(f)=x+y as before, and write x=x_1c+x_2d .
@@ -446,8 +446,8 @@ Look at the last letter | $x_1$ collects the words that end in $c$, and $x_2$ th
 ~ fib
 = n4smw81b | The coefficient of t_m in x is x_1+x_2 , and y does not contain t_m .
 The coefficient of the last variable | $c=1+t_m$ and $d=t_{m-1}+t_m$ both contain $t_m$ once. | So $C$ gives $x_1+x_2$. | machine
-> x_1c=x_1+x_1t_m | one term with $t_m$
-> x_2d=x_2t_{m-1}+x_2t_m | also one term with $t_m$
+> $x_1c=x_1+x_1t_m$ | one term with $t_m$
+> $x_2d=x_2t_{m-1}+x_2t_m$ | also one term with $t_m$
 = 130461qu | Here x_1 has degree m-1 and x_2 degree m-2 .
 Different lengths | $x_2$ is shorter by one than $x_1$. | It is the situation of the last step, with $y=x_2$. | machine
 + This difference in length is what makes it possible to separate them.
@@ -483,7 +483,7 @@ C is harmless | Erasing numbers cannot create negative ones. | We only have to w
 = 2hi68er | The danger is the subtraction E-1 .
 D is dangerous | It subtracts one table from another. | We need a reason why the result is never negative. | machine
 + For tables in general it can go wrong. We must use that our tables are special.
-> E(f)-f\geq0\ ? | this is the question for the rest of the paper
+> $E(f)-f\geq0\ ?$ | this is the question for the rest of the paper
 ~ run
 = 18u030hl | block 7. Sheaves on the fan
 From numbers to spaces | Each number becomes the dimension of a vector space. | Dimensions cannot be negative. | square
@@ -510,7 +510,7 @@ A row for each face | Collect the spaces on all faces above $\sigma$, sorted by 
 ~ row@1
 = 7dend91o | \bigoplus_{\text{level }m}F_\pi\ \to\bigoplus_{\text{level }m-1}F_\pi\
 The row in symbols | $\bigoplus$ means that all spaces of one level are placed side by side. The arrows go down one level at a time. | It is the refined version of the sum with signs in $E$. | square
-> \mathbb R^3\to\mathbb R^3\to\mathbb R | a corner of the cube with one line on each face
+> $\mathbb R^3\to\mathbb R^3\to\mathbb R$ | a corner of the cube with one line on each face
 ~ row@1
 = 3drgm33g | The system is balanced if this row has no gaps for any \sigma : at eve
 No gaps | A vector that goes to 0 must have come from the place before. Mathematicians say the row is <b>exact</b> there. Only at the first place an exception is allowed. | It is the key property of the systems we use. | square
@@ -523,11 +523,11 @@ The exception | $N_\sigma$ contains the vectors at the first place that go to 0.
 = qg6rxfy | Counting dimensions along the row gives
 Count dimensions | In a row without gaps the alternating sum of the dimensions is determined by what is left at the start. | It is a standard fact of linear algebra. | square
 + For each map: dimension of the start = dimension of what goes to 0 + dimension of what is reached.
-> 2=1+1 | a map from a plane onto a line
+> $2=1+1$ | a map from a plane onto a line
 ~ kernel
 = 1em4x4x1k | \dim N_\sigma=\sum_{\tau\supseteq\sigma}(-1)^{m-\text{level}(\tau)}\di
 The signed sum is a dimension | The middle is exactly the operation $E$. So $(Ef)(\sigma)$ is the dimension of a space and cannot be negative. | The first half of the problem is solved. | square
-> 3-3+1=1 | the corner of the cube
+> $3-3+1=1$ | the corner of the cube
 + This is the key moment of the paper: a sum with minus signs is recognised as a dimension.
 ~ row@4
 = 1wg6etun | Fact 7 (quoted without proof).
@@ -567,7 +567,7 @@ The maps of the new system | If $\tau$ lies in $\sigma$, there are more faces ab
 + A vector for $\tau$, looked at only on the faces above $\sigma$, is a vector for $\sigma$. Linear functions turn the arrow round, so the new map goes from $\sigma$ to $\tau$.
 = e0wszdz | So F^\vee is again a system, and its table is Ef .
 Its table | The dimensions are those of $N_\sigma$. | So the operation $E$ on tables comes from duality of systems. | square
-> \dim F^\vee_\sigma=\dim N_\sigma=(Ef)(\sigma) | so $E$ has become a construction with spaces
+> $\dim F^\vee_\sigma=\dim N_\sigma=(Ef)(\sigma)$ | so $E$ has become a construction with spaces
 ~ row@4
 = 1t2x77xj | Lemma 9 (proof sketched).
 A lemma with a sketched proof | Only the main steps are given here. | The details are in the original paper. | square
@@ -597,7 +597,7 @@ Put the parts together | If two of three connected rows have no gaps, neither ha
 + Imagine three rows, one above the other. A gap in one of them would have to show in another.
 = ah95zlh | Now the key question.
 Back to the subtraction | $E$ gives the dimension of one space, and we subtract the dimension of another. | When is a difference of dimensions not negative? | square
-> (Df)(\sigma)=\dim F^\vee_\sigma-\dim F_\sigma | the danger in one line
+> $(Df)(\sigma)=\dim F^\vee_\sigma-\dim F_\sigma$ | the danger in one line
 ~ run
 = 1u7x41u15 | We want \dim F^\vee_\sigma-\dim F_\sigma to be a dimension.
 The difference as a dimension | We want a space whose dimension is exactly this difference. | Then it cannot be negative. | square
@@ -609,7 +609,7 @@ Look for a map | If the larger space can be mapped onto the smaller one, we are 
 ~ kernel
 = 1diwvvb1q | Then its kernel, the space of vectors that go to 0, has exactly this d
 The kernel | The vectors that go to 0 form a space, and its dimension is the difference. For a map from a space of dimension 5 onto one of dimension 3 it is 2. | It will be the new system for the letter $d$. | square
-> \dim(\text{kernel})=\dim(\text{start})-\dim(\text{target}) | for a map that is onto
+> $\dim(\text{kernel})=\dim(\text{start})-\dim(\text{target})$ | for a map that is onto
 + Move the sliders in the picture. The gold line is the kernel. With $a=b=0$ the map is not onto, and the rule fails.
 ~ kernel
 = jthade1j | On the top level F^\vee_\sigma=F_\sigma^* has the same dimension as F_
@@ -667,7 +667,7 @@ The diamond | Between a face and one two levels below there are exactly two face
 ~ square@2
 = 1a90s13b | So the sum is 0.
 Everything cancels | The two ways give the same with opposite signs. | So the maps fit together. | square
-> (+1)+(-1)=0 | for each pair of $\pi$ and $\tau$
+> $(+1)+(-1)=0$ | for each pair of $\pi$ and $\tau$
 ~ square@2
 = 1f3sn7p2h | On lower levels the spaces are determined by the first places of the r
 Lower levels | There the maps are already determined. | Nothing else has to be checked. | square
@@ -681,7 +681,7 @@ First for one face | We forget all the others for a moment. | Then the choice is
 = smb9v82o | Up to signs of the \varphi_\pi , choose each \varphi_\pi to be a posit
 A positive choice | <b>Positive definite</b> means that the number belonging to a vector and itself is always positive, like its squared length. | Such forms have no hidden zeros. | square
 + Try the forms in the picture. Green in all directions means positive definite.
-> x^2+y^2>0 | for every vector except 0
+> $x^2+y^2>0$ | for every vector except 0
 ~ positive
 = 1c3ttu022 | Since \bigoplus F_\pi\to F_\sigma is onto, the first arrow F_\sigma^*\
 Going up loses nothing | If the way down reaches everything, the dual way up is one-to-one. | So a vector does not disappear on the way. | square
@@ -693,7 +693,7 @@ Restriction keeps it positive | A squared length is still positive on a smaller 
 ~ positive
 = ld3bba12 | So \varphi_\sigma is invertible for this choice.
 So it is invertible | A positive form sends only the vector 0 to 0. | For this one face we have a good choice. | square
-> \varphi(v)=0\ \Rightarrow\ v\cdot\varphi(v)=0\ \Rightarrow\ v=0 | positive for all others, so only $v=0$ remains
+> $\varphi(v)=0\ \Rightarrow\ v\cdot\varphi(v)=0\ \Rightarrow\ v=0$ | positive for all others, so only $v=0$ remains
 ~ positive
 = wbcifn15 | This choice depends on \sigma , because of the signs.
 The difficulty | For another face other signs would be needed. | One choice must work for all faces. | square
@@ -733,7 +733,7 @@ Its properties | It is 0 on the top level, has no gaps below, and its table is w
 = 1izt236z | On level m the map is one-to-one, so G is 0 there.
 On the top level | There the map is one-to-one, so only 0 goes to 0. | One level can be erased. | square
 + A map between spaces of the same dimension that is onto is also one-to-one.
-> \dim G_\sigma=0 | on level $m$
+> $\dim G_\sigma=0$ | on level $m$
 = 6aib411z | Elsewhere \dim G_\sigma=\dim F^\vee_\sigma-\dim F_\sigma=(Ef)(\sigma)-
 Its dimensions | The difference of the two dimensions, as planned. | It is exactly the table $Ef-f$. | square
 + A difference that looked dangerous is a dimension after all.
@@ -830,21 +830,21 @@ A consequence of Theorem 1 | The cd-index contains all the information in the sh
 ~ build
 = 1u5eywe2k | All numbers f_S are linear combinations of the coefficients of the cd-
 All staircase numbers follow | Each one is a sum of coefficients with fixed multipliers. | So it is enough to know the coefficients. | table
-> f_{\{1\}}=1+h_{\{1\}}=2+\beta | the number of corners from the coefficient of $dc$
-> 8=2+6 | the cube
+> $f_{\{1\}}=1+h_{\{1\}}=2+\beta$ | the number of corners from the coefficient of $dc$
+> $8=2+6$ | the cube
 ~ build
 = 1h36alc1h | There are F_{n+1} words of degree n in c and d , where F_1=F_2=1 and F
 Count the words | In degree 3: $ccc,cd,dc$, which is 3. In degree 4: $cccc,ccd,cdc,dcc,dd$, which is 5. | They are the Fibonacci numbers $1,1,2,3,5,8,\dots$ | table
-> F_1,F_2,\dots=1,1,2,3,5,8,13,\dots | the Fibonacci numbers
+> $F_1,F_2,\dots=1,1,2,3,5,8,13,\dots$ | the Fibonacci numbers
 + Move the slider in the picture and count the rows.
 ~ fib
 = z21zrt28 | So the 2^n flag numbers of an n -dimensional polytope are determined b
 The answer | One coefficient is always 1. For $n=3$: 2 numbers instead of 8. For $n=10$: 88 instead of 1024. | It answers the question from Section 1. | table
-> F_{11}-1=89-1=88 | for $n=10$
+> $F_{11}-1=89-1=88$ | for $n=10$
 ~ fib
 = 1c9mmgu26 | A word of degree n ends in c and leaves a word of degree n-1 , or it e
 Why Fibonacci | Remove the last letter: $c$ has length 1 and $d$ has length 2. | So the count is the sum of the two before. | table
-> \text{words}(n)=\text{words}(n-1)+\text{words}(n-2) | sort by the last letter
+> $\text{words}(n)=\text{words}(n-1)+\text{words}(n-2)$ | sort by the last letter
 ~ fib
 = 7swp2ts | For n=0 and n=1 there is one word each.
 The start | The empty word, and the word $c$. | It gives the first two numbers. | table
@@ -852,7 +852,7 @@ The start | The empty word, and the word $c$. | It gives the first two numbers. 
 ~ fib
 = ye1prm13 | This is the recursion of the Fibonacci numbers.
 The rule | $F_{k+1}=F_k+F_{k-1}$. | The proposition is nearly proved. | table
-> 1,\,1,\,2,\,3,\,5,\,8 | words for $n=0,1,2,3,4,5$
+> $1,\,1,\,2,\,3,\,5,\,8$ | words for $n=0,1,2,3,4,5$
 ~ fib
 = t99r551l | The coefficient of c^n is the constant term of P , which is f_\varnoth
 The coefficient that is always 1 | $c^n$ is the only word with a constant term. | It explains the “minus 1”. | table
@@ -868,7 +868,7 @@ How they were found | We counted staircases and solved the equations. | By Theor
 ~ build
 = mj5aor1j | The sums of the coefficients for the simplex are 5, 16 and 61 for n=3,
 An interesting sum | For the tetrahedron: $1+2+2=5$. | The numbers $1,2,5,16,61$ are well known. | table
-> 1+2+2=5 | the tetrahedron
+> $1+2+2=5$ | the tetrahedron
 + For the triangle $cc+d$ the sum is 2.
 ~ zigzag
 = 1rtzv7p1h | These are Euler numbers, which count alternating permutations.
@@ -889,7 +889,7 @@ An example in dimension 4 | Here the word $dd$ is used. | The formula comes from
 ~ four
 = jqtppb1g | So every four-dimensional polytope satisfies f_{\{1,3\}}\geq2f_{\{1\}}
 The inequality | The coefficient is not negative. So the number of pairs is at least twice the corners plus twice the polygons, minus 4. | It holds for all four-dimensional solids. | table
-> f_{\{1,3\}}-2f_{\{1\}}-2f_{\{3\}}+4\geq0 | the coefficient of $dd$ is not negative
+> $f_{\{1,3\}}-2f_{\{1\}}-2f_{\{3\}}+4\geq0$ | the coefficient of $dd$ is not negative
 ~ four
 = 1cddjaz1d | Here f_{\{1,3\}} counts the pairs of a polygon and one of its corners.
 What the pairs are | Each polygon contributes as many pairs as it has corners. | It is easy to count in examples. | stairs
@@ -897,8 +897,8 @@ What the pairs are | Each polygon contributes as many pairs as it has corners. |
 ~ stops
 = znosk319 | For the simplex both sides differ by 4, for the cube by 20.
 Two tests | Simplex: $30$ against $2\cdot5+2\cdot10-4=26$. Four-dimensional cube: $96$ against $2\cdot16+2\cdot24-4=76$. | Both agree with the theorem. | table
-> 30-10-20+4=4 | the simplex
-> 96-32-48+4=20 | the four-dimensional cube
+> $30-10-20+4=4$ | the simplex
+> $96-32-48+4=20$ | the four-dimensional cube
 ~ four
 = 1lypq3be | block Reference
 Where the original can be found | This page is our own explanation of the paper. | Read the original for the author’s own wording. | stairs

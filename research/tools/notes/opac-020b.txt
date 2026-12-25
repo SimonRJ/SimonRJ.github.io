@@ -59,7 +59,7 @@ The answer for hooks | A <b>hook</b> is a shape with one row and one column that
 ~ rowrule
 = 108z8oo1p | The proof uses a generating function and two sign-reversing involution
 How the minus signs disappear | The first formula in the proof has plus and minus terms. A <b>sign-reversing involution</b> matches each minus term with a plus term, so both cancel. What is left over has only plus signs and can be counted. | Two such matchings are needed, one for the shape and one for the hook. | tails
-> +a-a=0 | a matched pair adds nothing
+> $+a-a=0$ | a matched pair adds nothing
 ~ partner
 = rrb8kti | block 1. Introduction
 Splitting a family into pieces | A small example with six products shows what the restriction problem is about. | Everything later is the same question for larger families. | letters
@@ -67,14 +67,14 @@ Splitting a family into pieces | A small example with six products shows what th
 ~ mix
 = 16ch3xku | Take the six products x^2,\ y^2,\ z^2,\ xy,\ xz,\ yz .
 Six products | They are all the products of two letters from $x,y,z$, where a letter may be used twice. Together they span a space of dimension 6. | It is the smallest example that shows something interesting. | letters
-> 3+3=6=\binom42 | squares plus mixed products
+> $3+3=6=\binom42$ | squares plus mixed products
 = aubs5e1u | Any 3\times3 matrix can act on the letters, and it mixes all six produ
 Matrices mix everything | A matrix replaces each letter by a combination of all three. For example, if $x$ becomes $x+y$, then $x^2$ becomes $x^2+2xy+y^2$. So a square can turn into something that contains $xy$, and the family cannot be separated. | For matrices the family is one single piece. | letters
-> (x+y)^2=x^2+2xy+y^2 | a square turns into squares and a mixed product
+> $(x+y)^2=x^2+2xy+y^2$ | a square turns into squares and a mixed product
 ~ mix
 = 10q4cksp | Now allow only shuffles of x,y,z .
 Allow only shuffles | A shuffle just renames the letters. For instance, it may send $x$ to $y$, $y$ to $z$ and $z$ to $x$. There are only six shuffles of three letters. | With fewer moves allowed, more parts can stay separate. | letters
-> 3\cdot2\cdot1=6 | shuffles of three letters
+> $3\cdot2\cdot1=6$ | shuffles of three letters
 ~ mix
 = pvusf9s | A shuffle can never turn x^2 into xy .
 Squares stay squares | Under a shuffle $x^2$ can become $y^2$ or $z^2$, but never a product of two different letters. | So the squares and the mixed products never meet. | letters
@@ -86,15 +86,15 @@ The family falls apart | One part is $x^2,y^2,z^2$, the other $xy,xz,yz$. A shuf
 ~ mix
 = z5gsnxt | Each ring of three breaks once more.
 Each part splits again | There is a finer splitting that you do not see by looking at single products. You have to combine them. | The next two sentences show the two pieces. | letters
-> 3=1+2 | dimension of one part
+> $3=1+2$ | dimension of one part
 ~ differ
 = 10qa2ugu | The sum x^2+y^2+z^2 does not change at all.
 A piece that never changes | Whatever way you shuffle $x,y,z$, the sum of the three squares is the same. The same is true for $xy+xz+yz$. | It is one copy of the pattern “nothing changes”. | letters
-> x^2+y^2+z^2\ \longrightarrow\ y^2+z^2+x^2 | the same sum in another order
+> $x^2+y^2+z^2\ \longrightarrow\ y^2+z^2+x^2$ | the same sum in another order
 ~ differ
 = 1q1jycz1l | What is left of the ring is a two-dimensional pattern, the differences
 What is left: the differences | Combinations whose coefficients add up to 0, such as $x^2-y^2$ and $y^2-z^2$, are turned into each other. All of them together form a space of dimension $3-1=2$. | This piece cannot be split any further. | letters
-> (4,1,-2)=(1,1,1)+(3,0,-3) | constant part plus differences
+> $(4,1,-2)=(1,1,1)+(3,0,-3)$ | constant part plus differences
 ~ differ
 = 1lb21882y | So the six-dimensional family contains the “nothing changes” pattern 2
 Count the pieces | Two parts, each with one constant pattern (dimension 1) and one difference pattern (dimension 2). So $2\cdot1+2\cdot2=6$, and nothing has been lost. | These numbers 2 and 2 are restriction coefficients. The paper looks for a way to find them without so much thinking. | count
@@ -105,10 +105,10 @@ A name for the shuffles | $S_3$ has $3\cdot2\cdot1=6$ elements and $S_4$ has 24.
 + In group theory $S_n$ is called the symmetric group.
 = r8lqdm1i | Its atoms are labelled by partitions \mu of n , drawn as rows of boxes
 Atoms and their labels | An <b>atom</b>, or irreducible representation, is a piece that cannot be split. For $S_n$ there is exactly one for each way to write $n$ as a sum, and we draw this sum as rows of boxes. For $n=3$ the labels are $(3)$, $(2,1)$ and $(1,1,1)$. | So every piece has a picture as its name. | try-1
-> S_3:\ (3),\ (2,1),\ (1,1,1) | three labels, three atoms
+> $S_3:\ (3),\ (2,1),\ (1,1,1)$ | three labels, three atoms
 = l93x9213 | Here (3) is “nothing changes” and (2,1) is “differences”.
 Our two pieces by name | One row of three boxes is the constant pattern. Two boxes with one below is the difference pattern. The third label $(1,1,1)$ did not occur in the example. | It connects the example with the general notation. | try-1
-> 1\text{ and }2 | their dimensions
+> $1\text{ and }2$ | their dimensions
 ~ differ
 = 1rcd1nb1f | The atoms for matrices are labelled by partitions \lambda too.
 Matrices have atoms too | Their labels are also partitions, but here the number of boxes is the degree of the products and not the number of letters. | Two different sets of labels will be compared. | try-1
@@ -118,11 +118,11 @@ The label of our family | All products of two letters form the matrix atom with 
 + The empty product and other degrees belong to other shapes.
 = 1562e1k37 | The restriction coefficient r_{\mu\lambda} counts how often the atom \
 The restriction coefficient | In the example with $\lambda=(2)$: $r=2$ for $\mu=(3)$, $r=2$ for $\mu=(2,1)$ and $r=0$ for $\mu=(1,1,1)$. | This number is the subject of the whole paper. | count
-> r_{(3)(2)}=2,\quad r_{(2,1)(2)}=2,\quad r_{(1,1,1)(2)}=0 | the three values
+> $r_{(3)(2)}=2,\quad r_{(2,1)(2)}=2,\quad r_{(1,1,1)(2)}=0$ | the three values
 ~ average
 = 1auttar1l | These numbers can be computed by a long calculation with minus signs.
 We can compute them, but not see them | A formula with averages over all shuffles gives each number. It adds and subtracts many terms, and at the end a whole number that is 0 or more appears as if by magic. | It does not tell us what the number counts. | count
-> \frac{2\cdot6\cdot1+0\cdot2\cdot3+(-1)\cdot0\cdot2}6=2 | the average for the differences
+> $\frac{2\cdot6\cdot1+0\cdot2\cdot3+(-1)\cdot0\cdot2}6=2$ | the average for the differences
 ~ average
 = b1nme42p | The restriction problem asks for something better: a collection of obj
 What a good answer looks like | You should be able to write down the objects one after another. If the list has 7 members, the coefficient is 7. Then it is clear that it cannot be negative. | Such an answer is called a combinatorial interpretation. | toggle
@@ -136,7 +136,7 @@ The case that is solved | A hook looks like a capital L turned upside down. For 
 ~ altsum
 = q437k515 | The row has k more boxes and the column has \ell more.
 How to read the symbol | $(2|1)$ has a corner, two more boxes to the right and one more below, which makes four boxes. As rows it is $(3,1)$. | The two numbers $k$ and $\ell$ will play very different roles. | toggle
-> (k|\ell)=(k+1,1^\ell) | the same hook written with its rows
+> $(k|\ell)=(k+1,1^\ell)$ | the same hook written with its rows
 ~ altsum
 = depuj010 | block 2. Supertableaux and the main theorem
 The rules of the fillings | We learn the numbers in two colours, the rules for rows and columns, the marked cell and then the theorem. | After this section you can compute restriction coefficients yourself. | toggle
@@ -156,7 +156,7 @@ One order for all | To say that a row “goes up” we must know whether $2$ or 
 ~ rowrule
 = 10mfd9vw | 0\lt\bar0\lt1\lt\bar1\lt2\lt\bar2\lt\cdots
 The order | Each barred number comes directly after the plain number of the same size. So $\bar1$ is larger than $1$ and smaller than $2$. | Remember that $\overline{r}$ and $r+1$ are neighbours. The proof will exchange them. | toggle
-> 1\lt\bar1\lt2 | $\bar1$ lies between 1 and 2
+> $1\lt\bar1\lt2$ | $\bar1$ lies between 1 and 2
 ~ rowrule
 = lkmwog2e | A supertableau of shape \mu puts one of these numbers in each box, so 
 The basic rule | Going to the right or going down, the entry never gets smaller. For one row, $0,\bar0,1,1,\bar1$ is allowed, and $1,\bar0$ is not. | It is the usual rule for tableaux, now with two colours. | toggle
@@ -172,7 +172,7 @@ Barred numbers | They do the opposite: $\bar1$ below $\bar1$ is fine, but $\bar1
 ~ rowrule
 = 1ucxe411c | Its weight is the sum of all numbers, whatever their colour.
 The weight | For the entries $0,\bar1,2,\bar2$ the weight is $0+1+2+2=5$. The colour makes no difference. | Weight and number of bars are the two things that the theorem fixes. | toggle
-> 0+1+2+2=5 | the weight of $0,\bar1,2,\bar2$
+> $0+1+2+2=5$ | the weight of $0,\bar1,2,\bar2$
 ~ rowrule
 = 1s28o18j | Now look at the last row.
 One more condition | Not every filling will count. The decision is made in the last row. | The next sentences describe one special box. | toggle
@@ -184,23 +184,23 @@ How to find the marked cell | There are three cases, and exactly one of them app
 ~ partner
 = y922ur10 | If the last entry of the row is barred, mark it.
 Case 1: the row ends in red | Example: $1,2,\bar2$. The last box $\bar2$ is marked. | The simplest case. | toggle
-> 1,\,2,\,\underline{\bar2} | the marked cell is underlined
+> $1,\,2,\,\underline{\bar2}$ | the marked cell is underlined
 = tca5zo15 | If it is a plain number r , find the first r in this row.
 Case 2: the row ends in blue | Example: $0,\bar1,2,2$. The last entry is 2, and the first 2 is in the third box. | We go back to where the last number starts. | toggle
-> 0,\,\bar1,\,\underline{2},\,2 | the first 2, for the moment
+> $0,\,\bar1,\,\underline{2},\,2$ | the first 2, for the moment
 = 1tb4iv61a | If the box just before it holds \overline{r-1} , mark that box.
 Look one box further left | In $0,\bar1,2,2$ the box before the first 2 holds $\bar1$, which is $\overline{2-1}$. So this box is marked, and it is barred. | A barred number that is a direct neighbour in the order takes precedence. | toggle
-> 0,\,\underline{\bar1},\,2,\,2 | the mark moves one box to the left
+> $0,\,\underline{\bar1},\,2,\,2$ | the mark moves one box to the left
 ~ wording
 = 1tv3rz8s | Otherwise mark the first r itself.
 Otherwise | In $0,1,2,2$ the box before the first 2 holds a plain 1. So the first 2 itself is marked, and it is plain. | Now the marked cell is defined for every filling. | toggle
-> 0,\,1,\,\underline{2},\,2 | here the mark stays
+> $0,\,1,\,\underline{2},\,2$ | here the mark stays
 = 1c2og0pv | Let \mu be a partition of n and k,\ell\geq0 .
 The assumptions | $\mu$ is the shape of a shuffle atom, and $(k|\ell)$ is any hook. | The theorem covers infinitely many cases at once. | toggle
 + The size of $\mu$ is the number $n$ of letters.
 = 1g7ltg42z | Then r_{\mu(k¦\ell)} is the number of supertableaux of shape \mu with 
 The main theorem | Fill the shape $\mu$ using exactly $\ell+1$ red numbers and weight $k$. Keep the fillings whose marked cell is red, and count them. For $\mu=(2,1)$ and the hook $(1|0)$ there are two: $0,0$ over $\bar1$, and $0,1$ over $\bar0$. | There is no subtraction any more. The number is simply the length of a list. | toggle
-> \mu=(2),\ (k|\ell)=(1|0):\quad0\bar1\ \text{and}\ \bar01 | two fillings, so $r=2$
+> $\mu=(2),\ (k|\ell)=(1|0):\quad0\bar1\ \text{and}\ \bar01$ | two fillings, so $r=2$
 ~ wording
 = dyhxp116 | block 3. Characters as polynomials in cycle counts
 Counting what stays fixed | To find out how a family splits, one counts for each shuffle how many things it leaves in place. This section turns that count into polynomials. | It is the bridge from patterns to formulas. | cycles
@@ -208,14 +208,14 @@ Counting what stays fixed | To find out how a family splits, one counts for each
 ~ fixed
 = uj7ii61y | Follow one thing through a shuffle: it moves, moves again, and at some
 Follow one thing | Take the shuffle that sends $1\to3\to2\to1$ and leaves 4 alone. Starting from 1 you visit 3, then 2, and then you are back. | Every shuffle breaks up into such round trips. | cycles
-> 1\to3\to2\to1,\qquad4\to4 | two round trips
+> $1\to3\to2\to1,\qquad4\to4$ | two round trips
 = 1paft2mc | This is a cycle.
 A cycle | The example has one cycle of length 3 and one of length 1. | Only the lengths of the cycles will matter. | cycles
 + Every shuffle splits completely into cycles. No letter is left over.
 ~ boxes
 = 1r0ciywx | Let x_i be the number of cycles of length i .
 Count the cycles | In the example $x_1=1$, $x_2=0$ and $x_3=1$. Always $x_1+2x_2+3x_3+\cdots=n$. | These numbers will be the variables of our polynomials. | cycles
-> 1\cdot1+2\cdot0+3\cdot1=4=n | all four letters are counted
+> $1\cdot1+2\cdot0+3\cdot1=4=n$ | all four letters are counted
 = eupx7r1x | For each family of patterns there is a number, called the character, f
 The character | The <b>character</b> of a family gives one number for each shuffle. It is the trace of the matrix that describes how the shuffle acts. When the shuffle just permutes a list, it is the number of members that stay in place. | Characters determine how a family splits. | cycles
 + When a family is just moved around like cards, the trace counts the cards that stay in place.
@@ -226,7 +226,7 @@ Only the cycle type counts | Two shuffles with the same cycle lengths do the sam
 ~ fixed
 = 1bo9bey1f | Let H_k be the character of the products of degree k in n letters.
 A family for each degree | $H_1$ counts fixed letters. $H_2$ counts fixed products of two letters, as in our example. | These families are the matrix atoms with one row. | cycles
-> H_1=x_1,\qquad H_2=\binom{x_1+1}2+x_2 | the first two
+> $H_1=x_1,\qquad H_2=\binom{x_1+1}2+x_2$ | the first two
 ~ fixed
 = uej88v1s | A product is fixed exactly if letters in the same cycle have the same 
 When a product is fixed | Suppose a shuffle exchanges $x$ and $y$. Then $x^2y^2z$ stays the same, and $x^2yz$ does not. | It gives a simple rule for counting. | cycles
@@ -234,7 +234,7 @@ When a product is fixed | Suppose a shuffle exchanges $x$ and $y$. Then $x^2y^2z
 ~ fixed
 = c6yjaq1e | So each cycle of length i contributes 0,i,2i,\dots to the degree.
 One choice for each cycle | For a cycle of length 3 all three letters get the same exponent $0$, $1$, $2$ and so on. This adds $0$, $3$, $6$ and so on to the degree. | So the cycles make their choices independently. | cycles
-> x\leftrightarrow y:\ (xy)^a\text{ has degree }2a | the pair adds an even number
+> $x\leftrightarrow y:\ (xy)^a\text{ has degree }2a$ | the pair adds an even number
 ~ series
 = oets910 | Collecting all degrees in one series gives
 Pack all degrees together | We use a letter $u$ and write $u^k$ for degree $k$. Independent choices then become products. | The next line gives the result. | cycles
@@ -242,15 +242,15 @@ Pack all degrees together | We use a letter $u$ and write $u^k$ for degree $k$. 
 ~ series
 = 125m1gz1o | \sum_kH_ku^k=\prod_i\frac1{(1-u^i)^{x_i}},\qquad\sum_\ell E_\ell v^\el
 Two generating functions | On the left, $\frac1{1-u^i}=1+u^i+u^{2i}+\cdots$ lists the choices of one cycle of length $i$. There is one such factor for each of the $x_i$ cycles. The second formula treats products of different letters, and signs appear because exchanging two letters changes the sign. | All characters we need come from these two formulas. | cycles
-> \frac1{1-u}\cdot\frac1{1-u^2}=1+u+2u^2+2u^3+3u^4+\cdots | one fixed letter and one pair
+> $\frac1{1-u}\cdot\frac1{1-u^2}=1+u+2u^2+2u^3+3u^4+\cdots$ | one fixed letter and one pair
 ~ series
 = 1iutm1q15 | Expanding the powers gives polynomials in the x_i .
 Read off the coefficients | Multiply out and collect the terms with $u^k$. The result is a polynomial in $x_1,\dots,x_k$. | So one formula describes all shuffles. | cycles
-> \frac1{(1-u)^{x_1}}=1+x_1u+\binom{x_1+1}2u^2+\cdots | expanded for a general $x_1$
+> $\frac1{(1-u)^{x_1}}=1+x_1u+\binom{x_1+1}2u^2+\cdots$ | expanded for a general $x_1$
 ~ series
 = kzht3512 | For example H_2=\binom{x_1+1}2+x_2 and E_2=\binom{x_1}2-x_2 .
 Two examples | Test $H_2$ with the identity of three letters: $x_1=3$, $x_2=0$ gives $\binom42=6$, all six products. For one exchange, $x_1=1$ and $x_2=1$ gives $\binom22+1=2$, as we found before. $E_2$ works in the same way for $xy,xz,yz$ with signs. | It shows that the formulas really count fixed products. | cycles
-> H_2=\binom{1+1}2+1=2 | one exchange: $x_1=1$ and $x_2=1$
+> $H_2=\binom{1+1}2+1=2$ | one exchange: $x_1=1$ and $x_2=1$
 ~ fixed
 = 6h9576n | They work for every n at once.
 The same formula for all n | The number of letters does not appear in the polynomial. It is hidden in the $x_i$. | This is why the paper can treat all $n$ together. | cycles
@@ -270,7 +270,7 @@ A fact proved later | The page uses it now and proves it near the end. | You can
 ~ join
 = uc75lq1q | For a,b\geq1 the product H_aE_b is the character of the hook (a-1¦b) p
 Two ways to join a row and a column | Take a row of $a$ boxes and a column of $b$ boxes. The corner can come from the row or from the column. That gives two hooks. For $a=2$, $b=1$: $H_2E_1$ is $(1|1)$ plus $(2|0)$. | So each product consists of just two hooks. | tails
-> H_3E_2=S_{(2|2)}+S_{(3|1)} | an example with $a=3$ and $b=2$
+> $H_3E_2=S_{(2|2)}+S_{(3|1)}$ | an example with $a=3$ and $b=2$
 ~ join
 = elc2nn1c | Solving this step by step, the character of the hook (k¦\ell) is
 Solve for one hook | If a sum of two is known, one of them is the sum minus the other. Repeating this produces a sum with alternating signs. | It gives the character of a single hook. | tails
@@ -278,7 +278,7 @@ Solve for one hook | If a sum of two is known, one of them is the sum minus the 
 ~ altsum
 = 136q4zdo | S_{(k¦\ell)}=\sum_{j=0}^{\ell}(-1)^jH_{k+1+j}E_{\ell-j}.
 The hook as an alternating sum | For $\ell=0$ it says that the hook is a row, $S=H_{k+1}$. For $\ell=1$: $S_{(k|1)}=H_{k+1}E_1-H_{k+2}$. | These minus signs are the ones that the second involution will remove. | toggle
-> S_{(1|2)}=H_2E_2-H_3E_1+H_4 | the example in the picture
+> $S_{(1|2)}=H_2E_2-H_3E_1+H_4$ | the example in the picture
 ~ altsum
 = ofz64sn | block 4. Specht polynomials
 One polynomial for every n | The atoms of $S_n$ for different $n$ fit together. This section describes them with a single formula. | It is needed to compare atoms with the families $H$ and $E$. | try-0
@@ -286,7 +286,7 @@ One polynomial for every n | The atoms of $S_n$ for different $n$ fit together. 
 ~ longrow
 = 15jd1ry1e | Take a shape \mu and add a long first row until there are n boxes.
 Make the shape longer | To $\mu=(2,1)$ and $n=10$ belongs the shape $(7,2,1)$. The first row is as long as needed. | So one small shape gives an atom for each large $n$. | try-1
-> n=10,\ \mu=(2,1):\ 10-3=7 | the length of the new first row
+> $n=10,\ \mu=(2,1):\ 10-3=7$ | the length of the new first row
 ~ longrow
 = lktiqze | The result is \mu[n] .
 The notation | The square bracket tells us the total number of boxes. $\mu[n]$ exists only if the new first row is at least as long as the next one. | It is used throughout the rest of the paper. | try-1
@@ -294,7 +294,7 @@ The notation | The square bracket tells us the total number of boxes. $\mu[n]$ e
 ~ longrow
 = 195bub11q | Its character is given by one polynomial q_\mu in x_1,x_2,\dots for al
 One formula works for all n | The condition $n\ge|\mu|+\mu_1$ makes sure that the first row is long enough. Then the character value depends only on the cycle numbers $x_1,x_2,\dots$ | It is a remarkable fact, sometimes called representation stability. | cycles
-> \mu=(2):\ n\ge2+2=4 | from here on the formula works
+> $\mu=(2):\ n\ge2+2=4$ | from here on the formula works
 ~ longrow
 = 534tbtt | It is called the Specht polynomial.
 Its name | The polynomial is named after the mathematician Wilhelm Specht. | It will be described by a generating function in Theorem 5. | cycles
@@ -306,7 +306,7 @@ Start with small shapes | The shapes with one box and with two boxes are shown. 
 ~ longrow
 = 1yj5m9m1b | q_{(1)}=x_1-1,\qquad q_{(2)}=\tbinom{x_1}2+x_2-x_1,\qquad q_{(1,1)}=\t
 Three examples | $q_{(1)}=x_1-1$: for the identity with $n=3$ it gives 2, the dimension of the difference pattern. For an exchange it gives $1-1=0$. For $n=4$ and the identity, $q_{(2)}=6+0-4=2$, the dimension of the atom $(2,2)$. | You can check such values against published tables. | cycles
-> n=4,\ x_1=4:\quad3,\qquad6-4=2,\qquad6-4+1=3 | three dimensions of atoms of $S_4$
+> $n=4,\ x_1=4:\quad3,\qquad6-4=2,\qquad6-4+1=3$ | three dimensions of atoms of $S_4$
 ~ longrow
 = 12mjawo17 | Fact 4 (Frobenius’s formula; proved in a later section).
 A classical formula | Frobenius found it around 1900. | It is proved in Section 12, so the page does not depend on outside sources. | budget
@@ -314,40 +314,40 @@ A classical formula | Frobenius found it around 1900. | It is proved in Section 
 ~ boxes
 = 176wzxox | Let \nu=(\nu_0,\nu_1,\dots,\nu_d) be a partition of n .
 The shape is given by its rows | $\nu_0$ is the length of the first row, $\nu_1$ of the second, and so on. We count from 0 because the first row will play a special role. | It prepares the use of $\mu[n]$. | try-1
-> \nu_0\ge\nu_1\ge\dots\ge\nu_d,\quad\nu_0+\dots+\nu_d=n | the rows add up to $n$
+> $\nu_0\ge\nu_1\ge\dots\ge\nu_d,\quad\nu_0+\dots+\nu_d=n$ | the rows add up to $n$
 = 15csyra26 | Its character at a shuffle with x_i cycles of length i is the coeffici
 The character is a coefficient | Multiply out the product in the next line and look for one particular combination of the $t$’s. The number in front of it is the character value. | A hard question becomes a question about multiplying out. | budget
 + Finding one coefficient in a product is easy for a computer.
 = 1x5xdkg1t | \prod_{0\leq i\lt j\leq d}\Bigl(1-\frac{t_j}{t_i}\Bigr)\ \prod_{i\geq1
 Frobenius’s product | The second product describes ways to put whole cycles into rows: a cycle of length $i$ in row $j$ gives $t_j^i$. The first product corrects this count with signs, so that only the wanted atom remains. | All character values of $S_n$ are contained in this one formula. | budget
-> n=3,\ x_1=3,\ d=1:\ \Bigl(1-\frac{t_1}{t_0}\Bigr)(t_0+t_1)^3 | the product for the shuffle that moves nothing
-> [t_0^2t_1]:\ 3-1=2 | the dimension of the atom $(2,1)$
+> $n=3,\ x_1=3,\ d=1:\ \Bigl(1-\frac{t_1}{t_0}\Bigr)(t_0+t_1)^3$ | the product for the shuffle that moves nothing
+> $[t_0^2t_1]:\ 3-1=2$ | the dimension of the atom $(2,1)$
 = 12bzkoy1f | Let \mu have at most d rows, and write w_1,\dots,w_d for new variables
 New variables | $d$ is a number of rows that is large enough for $\mu$. The $w$’s will replace the $t$’s. | The change of variables removes $n$ from the formula. | budget
 + Extra rows of length 0 do no harm.
 ~ rename
 = trivkr1p | Then q_\mu is the coefficient of w_1^{\mu_1+\dots+\mu_d}w_2^{\mu_2+\do
 Which coefficient to take | The exponent of $w_1$ is the number of all boxes of $\mu$. The exponent of $w_2$ counts the boxes from the second row on, and so on. For $\mu=(2,1)$ they are $3$ and $1$. | It tells us where to find $q_\mu$. | budget
-> \mu=(3,1,1):\ w_1^{5}w_2^{2}w_3^{1} | the example in the picture
+> $\mu=(3,1,1):\ w_1^{5}w_2^{2}w_3^{1}$ | the example in the picture
 ~ rename
 = 12yw1he22 | \prod_{1\leq a\leq b\leq d}(1-w_aw_{a+1}\cdots w_b)\ \prod_{i\geq1}\Bi
 The product for the Specht polynomials | On the left are correction factors with products of neighbouring $w$’s. On the right each cycle contributes a nested bracket. For $d=1$ it is $(1-w_1)\prod_i(1+w_1^i)^{x_i}$, and the coefficient of $w_1$ is $x_1-1=q_{(1)}$. | The letter $n$ does not occur, so the same polynomial works for all $n$. | cycles
-> d=1:\ (1-w_1)\prod_i(1+w_1^i)^{x_i} | the simplest case
-> [w_1]:\ x_1-1=q_{(1)} | the polynomial from before
+> $d=1:\ (1-w_1)\prod_i(1+w_1^i)^{x_i}$ | the simplest case
+> $[w_1]:\ x_1-1=q_{(1)}$ | the polynomial from before
 = 990eth | Apply Fact 4 to \nu=\mu[n] .
 Use Frobenius’s formula | We take the shape with the long first row. | Its first row is the only part that depends on $n$. | budget
-> \nu=(n-|\mu|,\mu_1,\dots,\mu_d) | the shape with the long first row
+> $\nu=(n-|\mu|,\mu_1,\dots,\mu_d)$ | the shape with the long first row
 ~ longrow
 = 1k3wm723 | All terms have total degree n , so the exponent of t_0 follows from th
 One variable is not needed | In each term all exponents add up to $n$. If you know the exponents of $t_1,\dots,t_d$, you know that of $t_0$. | So we may replace $t_0$ by 1 without losing information. | budget
-> e_0=n-e_1-\dots-e_d | the exponent of $t_0$ follows from the others
+> $e_0=n-e_1-\dots-e_d$ | the exponent of $t_0$ follows from the others
 = x9lq6e14 | Now write t_1=w_1 , t_2=w_1w_2 , and so on up to t_d=w_1\cdots w_d .
 Change the names | Each $t$ becomes a product of $w$’s. For $d=2$: $t_1=w_1$ and $t_2=w_1w_2$. | The fractions will disappear. | budget
-> t_1=w_1,\ t_2=w_1w_2,\ t_3=w_1w_2w_3 | the new names for $d=3$
+> $t_1=w_1,\ t_2=w_1w_2,\ t_3=w_1w_2w_3$ | the new names for $d=3$
 ~ rename
 = 2tiik01l | The quotient t_j/t_i becomes w_{i+1}\cdots w_j , which gives the first
 No more fractions | For example $t_2/t_1=w_2$ and $t_2/t_0=w_1w_2$. | This is the first product in the theorem. | budget
-> \frac{t_3}{t_1}=\frac{w_1w_2w_3}{w_1}=w_2w_3 | another example
+> $\frac{t_3}{t_1}=\frac{w_1w_2w_3}{w_1}=w_2w_3$ | another example
 ~ rename
 = 1cegwkz14 | The sum 1+t_1^i+\dots+t_d^i becomes the nested bracket.
 The bracket | For $d=2$: $1+t_1^i+t_2^i=1+w_1^i+w_1^iw_2^i=1+w_1^i(1+w_2^i)$. | This is the second product in the theorem. | budget
@@ -367,7 +367,7 @@ A small warning | If you compare this page with the original paper, you will not
 ~ rename
 = 1wmyk1w1n | The product also has terms whose exponents do not come from a partitio
 Extra terms | For instance, a term may have a second row that is longer than the first. Such exponents do not describe a shape. | They cannot be left out if the two sides are to be equal. | budget
-> w_1^2w_2^2=t_2^2:\ \text{rows }0,2 | the second row would be longer than the first
+> $w_1^2w_2^2=t_2^2:\ \text{rows }0,2$ | the second row would be longer than the first
 ~ rename
 = 1w0sp3v22 | The two sides agree in the coefficients that belong to partitions, and
 No harm is done | We only look at the coefficients that belong to real shapes. For these both versions agree. | So all results in the paper remain correct. | budget
@@ -379,7 +379,7 @@ A formula for the number of copies | We combine the characters with averages ove
 ~ average
 = 1d15bg34 | The third classical fact: the number of copies of the atom \mu in a fa
 How to count copies | Multiply the two characters for each shuffle, add up, and divide by the number of shuffles. In the first example with $\mu=(3)$ we get $\frac{6+3\cdot2+2\cdot0}6=2$. | Averages of characters are the standard tool for splitting families. | count
-> \frac16\sum_{\text{shuffles}}\chi_\mu f | the average for $n=3$
+> $\frac16\sum_{\text{shuffles}}\chi_\mu f$ | the average for $n=3$
 ~ average
 = fto8v5k | Let \mu have at most d rows.
 The assumption | The number $d$ must be at least the number of rows of the shape. | Taking $d$ larger does not change the answer. | tails
@@ -390,27 +390,27 @@ What the theorem gives | For fixed $k$ and $\ell$ it finds how often each atom o
 ~ altsum
 = hfegzo1k | \prod_{i\lt j}\Bigl(1-\frac{t_j}{t_i}\Bigr)\ \prod_{i=1}^d\prod_{r\geq
 The master formula | Read a factor $\frac1{1-t_iu^r}$ as: the plain number $r$ may be used any number of times in row $i$, each time adding $r$ to the weight. Read $1+t_iu^rv$ as: the barred number $\bar r$ may be used at most once in row $i$. | The rules for supertableaux appear by themselves. Only the factor in front has minus signs. | tails
-> \frac1{1-tu^r}=1+tu^r+t^2u^{2r}+\cdots | the number $r$ is used 0, 1, 2, … times
-> 1+tu^rv | the number $\bar r$ is used at most once
+> $\frac1{1-tu^r}=1+tu^r+t^2u^{2r}+\cdots$ | the number $r$ is used 0, 1, 2, … times
+> $1+tu^rv$ | the number $\bar r$ is used at most once
 ~ rowrule
 = 1k8z9dn1b | There are n!/\prod i^{x_i}x_i! shuffles with x_i cycles of length i .
 How many shuffles of each type | For $n=3$ with one cycle of length 2 and one of length 1: $\frac{3!}{2\cdot1}=3$, the three exchanges. | An average over shuffles becomes a sum over cycle types. | count
-> n=3:\ 1+3+2=6 | the numbers of shuffles of the three types
+> $n=3:\ 1+3+2=6$ | the numbers of shuffles of the three types
 ~ average
 = 38ltqr32 | So if each cycle of length i contributes a factor y_i , then the avera
 All sizes at once | We add the averages for $n=0,1,2,\dots$ The sum over $x_i$ is the exponential series $1+z+\frac{z^2}2+\cdots$ with $z=y_i/i$. | Many averages turn into one simple expression. | count
-> \sum_x\frac{z^x}{x!}=e^z,\qquad z=\frac{y_i}i | the series used for each $i$
+> $\sum_x\frac{z^x}{x!}=e^z,\qquad z=\frac{y_i}i$ | the series used for each $i$
 = 11dopqz | By Fact 4 and the formulas of Section 3, here
 Which factor belongs to a cycle | We collect what a cycle of length $i$ contributes in the formulas for the atom, for $H$ and for $E$. | The next line writes it down. | tails
 + The atom gives the $t$’s, $H$ gives the $u$’s and $E$ gives the $v$’s.
 = 1jgv3yd1j | y_i=(t_1^i+\dots+t_d^i)\,\frac{1-(-v)^i}{1-u^i}=\sum_{j=1}^d\sum_{r\ge
 The factor of one cycle | It is a product of a sum of $t$’s and a fraction. Expanding the fraction as a geometric series gives a sum of $i$-th powers. | Sums of $i$-th powers fit the logarithm series in the next sentence. | tails
-> \frac1{1-u^i}=1+u^i+u^{2i}+\cdots=\sum_{r\ge0}(u^r)^i | the geometric series
+> $\frac1{1-u^i}=1+u^i+u^{2i}+\cdots=\sum_{r\ge0}(u^r)^i$ | the geometric series
 ~ series
 = 1ea0ksd29 | Since \sum_iy^i/i=-\ln(1-y) , the exponential of the sum is the produc
 From a sum to a product | The series $y+\frac{y^2}2+\frac{y^3}3+\cdots$ equals $-\ln(1-y)$. The exponential undoes the logarithm. So each $y$ gives one factor $\frac1{1-y}$, and each term with a minus sign gives a factor on top. | It produces exactly the product in the theorem. | tails
-> \exp\Bigl(\sum_i\frac{y^i}i\Bigr)=\frac1{1-y} | one factor for each $y$
-> \exp\Bigl(-\sum_i\frac{(-z)^i}i\Bigr)=1+z | with the opposite sign
+> $\exp\Bigl(\sum_i\frac{y^i}i\Bigr)=\frac1{1-y}$ | one factor for each $y$
+> $\exp\Bigl(-\sum_i\frac{(-z)^i}i\Bigr)=1+z$ | with the opposite sign
 = 1huay2a13 | The factor \prod(1-t_j/t_i) from Fact 4 stays in front.
 The signs in front | They belong to Frobenius’s formula and were not touched. | Theorem 6 is proved. The next section removes these signs. | tails
 + They cause the first kind of minus signs, which the next section removes.
@@ -419,19 +419,19 @@ Cancel everything that is negative | Two clever matchings pair each minus with a
 + Watch the two pictures “Swap the tails” and “The switch” first.
 = y06my7q | First signs: the factor in front.
 The first source of signs | We start with $\prod(1-t_j/t_i)$. | The signs of the hook come later. | tails
-> 1-\frac{t_j}{t_i} | one plus and one minus for each pair of rows
+> $1-\frac{t_j}{t_i}$ | one plus and one minus for each pair of rows
 = qrf9npo | Multiply out \prod_{i\lt j}(1-t_j/t_i) .
 Multiply out | For $d=2$ there are just two terms: $1-\frac{t_2}{t_1}$. | For larger $d$ there are more, with a clear pattern. | tails
-> d=3:\ 3!=6\text{ terms} | with three rows
+> $d=3:\ 3!=6\text{ terms}$ | with three rows
 = 248rzkt | This is a Vandermonde determinant.
 A determinant | The Vandermonde determinant is one of the most famous determinants. It is a product of differences. | Determinants are signed sums over permutations. | tails
-> \prod_{i\lt j}(x_i-x_j) | the usual form
+> $\prod_{i\lt j}(x_i-x_j)$ | the usual form
 = 1kkbn0n1r | It equals the sum of \pm\prod t_i^{\,i-\sigma(i)} over all permutation
 One term for each permutation | For $d=2$: the identity gives $1$, and the exchange gives $-t_1^{1-2}t_2^{2-1}=-\frac{t_2}{t_1}$. | Now the signs belong to permutations $\sigma$. | tails
-> d=2:\quad1-\frac{t_2}{t_1} | both terms
+> $d=2:\quad1-\frac{t_2}{t_1}$ | both terms
 = i0kqhh1k | The other product in Theorem 6 stays the same when the t_i are renamed
 A symmetry | Renaming the $t$’s only changes the order of the factors in the big product. | It allows us to move the permutation from the variables to the row lengths. | tails
-> F(t_1,t_2)=F(t_2,t_1) | for two rows
+> $F(t_1,t_2)=F(t_2,t_1)$ | for two rows
 = g7jtla30 | So the coefficient in Theorem 6 is a signed count of fillings of diagr
 Strange row lengths | For $\mu=(2,1)$ and the exchange, row 1 has $1-2+1=0$ boxes and row 2 has $2-1+2=3$. So the lower row can be longer than the upper one. | The signed sum becomes a count of fillings of such odd shapes. | tails
 + These diagrams may look odd. All odd ones will cancel in the end.
@@ -444,10 +444,10 @@ The columns are not | In the formula different rows do not know about each other
 + The column rule must come out of the cancellation.
 = w9fk6040 | Call a box bad if there is no box above it, or if its number is too sm
 Bad boxes | A box is bad if there is nothing above it although it is not in the first row, or if its number breaks the column rule. For plain numbers: 2 below 2 is bad. For barred numbers: $\bar2$ below $\bar2$ is good. | We will find a partner for each filling that has a bad box. | tails
-> \begin{matrix}1\\1\end{matrix}\ \text{bad},\qquad\begin{matrix}\bar1\\\bar1\end{matrix}\ \text{good},\qquad\begin{matrix}2\\1\end{matrix}\ \text{bad} | three small columns
+> $\begin{matrix}1\\1\end{matrix}\ \text{bad},\qquad\begin{matrix}\bar1\\\bar1\end{matrix}\ \text{good},\qquad\begin{matrix}2\\1\end{matrix}\ \text{bad}$ | three small columns
 = 180c5kuw | Fillings with a bad box cancel in pairs.
 The claim | Each filling with a bad box has a partner with the opposite sign. Their contributions add up to 0. | Only fillings without bad boxes survive. | tails
-> (+1)+(-1)=0 | one pair
+> $(+1)+(-1)=0$ | one pair
 = 14xda9h2o | So the number of copies of \mu in H_kE_\ell is the number of supertabl
 What is left | No bad box means that all rules for supertableaux hold. So we get a plain count with only plus signs. | It is a nice result on its own: the number of copies in $H_kE_\ell$. | tails
 + This is the first result without minus signs. It already solves the problem for the product family $H_kE_\ell$.
@@ -462,13 +462,13 @@ Swap the tails, part 1 | Row $m$ keeps everything up to and including the bad bo
 + The bad box itself stays where it is.
 = 2jd8hm1n | Let row m-1 keep its first c-1 boxes and get the boxes of row m after 
 Swap the tails, part 2 | The row above keeps what is left of column $c$ and receives the rest of row $m$. | Both rows have changed their lengths, and this changes the sign. | tails
-> (m,\,m-1)\ \longrightarrow\ \text{lengths change by a swap in }\sigma | so the sign changes
+> $(m,\,m-1)\ \longrightarrow\ \text{lengths change by a swap in }\sigma$ | so the sign changes
 = 16nlinak | Both new rows still go up.
 The new rows are allowed | We must check that the numbers still go up at the two places where pieces are joined. | Two short checks follow. | tails
 + Look at the picture and compare the numbers at the cuts.
 = mifviq2h | In row m the tail starts with the number that stood above the bad box,
 Check for row m | The bad box is bad because the number above is too large for it. So that number can stand after it. | The first joint is fine. | tails
-> \text{bad box}\le\text{number above} | this order is what a row needs
+> $\text{bad box}\le\text{number above}$ | this order is what a row needs
 = 45hy3t39 | In row m-1 the last kept box is in a column without bad boxes, so it i
 Check for row m − 1 | We chose the leftmost column with a bad box. So the column before is in order, and this gives the needed comparison. | The second joint is fine. | tails
 + Everything further along the lower row is larger still. So the join is in order.
@@ -478,7 +478,7 @@ Equal barred numbers | Two equal barred numbers may not be neighbours in a row. 
 ~ rowrule
 = xm31301h | The numbers used have not changed, so weight and bars are the same.
 Nothing is lost | We only moved numbers around. So the weight and the number of bars are unchanged. | Partners belong to the same coefficient. | tails
-> u^kv^\ell | the same term before and after
+> $u^kv^\ell$ | the same term before and after
 = 450pbq2k | The box in row m , column c is still bad, because the box above it now
 The same box is bad again | After the swap the number above comes from further to the right in its old row, so it is again too large. | It will allow us to undo the swap. | tails
 + So the partner filling also has a bad box, and at the same place.
@@ -487,10 +487,10 @@ Everything to the left is untouched | No new bad box can appear in an earlier co
 + Therefore the search finds the same box as before.
 = 1orh6nz1l | So the same box is chosen again, and a second swap restores the fillin
 Swapping twice gets you back | Such an operation is called an <b>involution</b>, like turning a card over. | So the fillings really do come in pairs. | tails
-> \text{swap}(\text{swap}(T))=T | twice gives the start
+> $\text{swap}(\text{swap}(T))=T$ | twice gives the start
 = o7ttaa1r | If there is no bad box, then row lengths never increase from one row t
 What if nothing is bad? | Then each box has a box above it. So no row is longer than the one before it. | The shape is an ordinary one. | tails
-> \text{row }1\ge\text{row }2\ge\dots | a real shape
+> $\text{row }1\ge\text{row }2\ge\dots$ | a real shape
 = 1e39o9k1a | This happens only for \sigma = “no change”, and the shape is \mu .
 Only the identity is left | If $\sigma$ is not the identity, some row would be longer than the one above it. So the surviving fillings have the shape $\mu$ and a plus sign. | Theorem 7 is proved. | tails
 + And the identity has a plus sign. So everything that survives counts positively.
@@ -500,11 +500,11 @@ The second source of signs | The hook was an alternating sum of products $H_aE_b
 ~ telescope
 = 87ia392h | By Fact 3 and Theorem 7, with N(b,w) for the number of supertableaux o
 A short name for the counts | $N(b,w)$ is the number from Theorem 7 in general. | It keeps the next formula readable. | toggle
-> N(1,2) | fillings with one bar and weight 2
+> $N(1,2)$ | fillings with one bar and weight 2
 ~ partner
 = 95ohdpp | r_{\mu(k¦\ell)}=\sum_{j=0}^\ell(-1)^jN(\ell-j,\ k+1+j).
 The coefficient as an alternating sum | For $\ell=1$: $r=N(1,k+1)-N(0,k+2)$. Each step uses one bar less and one unit of weight more. | We look for a move that exchanges one bar for one unit of weight. | toggle
-> \ell=2:\ N(2,k+1)-N(1,k+2)+N(0,k+3) | the sum with three terms
+> $\ell=2:\ N(2,k+1)-N(1,k+2)+N(0,k+3)$ | the sum with three terms
 ~ telescope
 = 1p30mwhh | Take the marked cell.
 Use the marked cell | It was defined in Section 2 for exactly this purpose. | Only one box will change. | toggle
@@ -512,15 +512,15 @@ Use the marked cell | It was defined in Section 2 for exactly this purpose. | On
 ~ partner
 = 8xwihjp | If it holds \bar r , change it to r+1 .
 Switch off the bar | $\bar2$ becomes $3$. The bar disappears and the weight goes up by one. | It is one direction of the switch. | toggle
-> \bar r\to r+1:\quad r\to r+1 | the weight grows by one
+> $\bar r\to r+1:\quad r\to r+1$ | the weight grows by one
 ~ partner
 = v4drojp | If it holds r+1 , change it to \bar r .
 Switch it on | $3$ becomes $\bar2$. The bar comes back and the weight goes down by one. | It is the other direction. | toggle
-> r+1\to\bar r | the way back
+> $r+1\to\bar r$ | the way back
 ~ partner
 = cnup1o35 | This matches the supertableaux with b bars, weight w and a barred mark
 A perfect match | Fillings with a red marked cell are paired with fillings with a blue one, with one bar less and one more weight. | It is exactly what the alternating sum needs. | toggle
-> b+w=(b-1)+(w+1) | bars plus weight stays the same
+> $b+w=(b-1)+(w+1)$ | bars plus weight stays the same
 ~ partner
 = rfzyvpo | Let the marked cell hold \bar r .
 Check the first direction | We start with a red number in the marked cell. | We must see that the result is a valid filling. | toggle
@@ -528,10 +528,10 @@ Check the first direction | We start with a red number in the marked cell. | We 
 ~ partner
 = g5y41x20 | Everything to its right is r+1 , since it stands just before the first
 What stands to its right | By the definition of the marked cell, only plain numbers $r+1$ can follow, or nothing. | So the row stays in order after the change. | toggle
-> \underline{\bar1},\,2,\,2 | an example with $r=1$
+> $\underline{\bar1},\,2,\,2$ | an example with $r=1$
 = uynzqfi | So it may become r+1 too.
 The row is fine | $r+1$ next to $r+1$ is allowed, because plain numbers may repeat in a row. | One rule is checked. | toggle
-> \underline{2},\,2,\,2 | the example after the change
+> $\underline{2},\,2,\,2$ | the example after the change
 = 1sq0waa1r | The box above holds at most \bar r , which is less than r+1 , so the c
 The column is fine | The cell is in the last row, so there is nothing below. The number above is smaller than $r+1$. | The other rule is checked. | toggle
 + In the order $\bar r$ comes directly before $r+1$.
@@ -545,10 +545,10 @@ The same cell | It is marked again, and it is blue now. | The switch can be reve
 ~ partner
 = 13oqcrr21 | Let the marked cell hold the plain number r+1 , the first one in its r
 Check the other direction | We start with a blue number in the marked cell. By definition it is the first of its kind, without $\bar r$ before it. | We want to turn it red. | toggle
-> 0,\,1,\,\underline{2},\,2 | an example with $r+1=2$
+> $0,\,1,\,\underline{2},\,2$ | an example with $r+1=2$
 = otaird37 | Then it may become \bar r : the box on the left is smaller than \bar r
 Row and column are fine | Everything to the left is smaller than $\bar r$. The number above may be $\bar r$ itself, and that is allowed since barred numbers may repeat down a column. | The new filling is valid. | toggle
-> 0,\,1,\,\underline{\bar1},\,2 | the example after the change
+> $0,\,1,\,\underline{\bar1},\,2$ | the example after the change
 ~ rowrule
 = 12b43xf1k | The marked cell can hold a plain 0 only if the last row contains only 
 One case to exclude | A plain 0 cannot be switched, because there is no number $\overline{-1}$. | We look at when this happens. | toggle
@@ -566,23 +566,23 @@ The final proof | We put the match into the alternating sum. | Almost everything
 ~ telescope
 = e44ebj20 | Let a_j be the number of supertableaux with \ell+1-j bars, weight k+j 
 A short name | $a_0$ is the number in the theorem. $a_1$ has one bar less and one more weight, and so on. | We express every term of the sum by these numbers. | toggle
-> a_j:\ (\ell+1-j)+(k+j)=k+\ell+1 | bars plus weight is always the same
+> $a_j:\ (\ell+1-j)+(k+j)=k+\ell+1$ | bars plus weight is always the same
 ~ telescope
 = foq52z2e | The supertableaux counted by N(\ell-j,k+1+j) have a barred marked cell
 Split each count in two | A filling has either a red or a blue marked cell. The red ones are counted by $a_{j+1}$. | One half is done. | toggle
-> N(\ell-j,k+1+j)=a_{j+1}+\text{(blue ones)} | red plus blue
+> $N(\ell-j,k+1+j)=a_{j+1}+\text{(blue ones)}$ | red plus blue
 ~ telescope
 = 1dn9ckev | By Lemma 8 there are a_j with a plain one.
 The blue ones | By the match there are as many as red ones with one more bar and one less weight. | So each count is a sum of two neighbours. | toggle
-> \text{blue ones}=a_j | from the match
+> $\text{blue ones}=a_j$ | from the match
 ~ partner
 = 1i7i9aa18 | r_{\mu(k¦\ell)}=(a_0+a_1)-(a_1+a_2)+(a_2+a_3)-\cdots\pm(a_\ell+a_{\ell
 A telescope | $a_1$ appears once with plus and once with minus, and so does $a_2$, and so on. Only the first and the last remain, like a telescope that slides together. | No subtraction is left in the final answer. | toggle
-> \ell=1:\ (a_0+a_1)-(a_1+a_2)=a_0-a_2 | the short case
+> $\ell=1:\ (a_0+a_1)-(a_1+a_2)=a_0-a_2$ | the short case
 ~ telescope
 = 13bsu7h1p | Now a_{\ell+1} counts fillings with no bars at all but with a barred m
 Look at the last term | $j=\ell+1$ means $\ell+1-(\ell+1)=0$ bars, but the marked cell should be barred. | These two demands contradict each other. | toggle
-> \ell+1-(\ell+1)=0 | bars in this last group
+> $\ell+1-(\ell+1)=0$ | bars in this last group
 ~ telescope
 = wp0l1nc | There are none.
 It is 0 | No filling can satisfy both. | The last term vanishes. | toggle
@@ -605,15 +605,15 @@ Our condition | It is the one that the proof actually uses. | The example will s
 ~ wording
 = 35rkfw21 | The two differ when the last row ends in plain numbers r with \overlin
 When they differ | Example: a last row $0,\bar0,1,1$. The last entry is blue, but the marked cell is $\bar0$ and red. | Such rows are counted by us and not by the printed version. | toggle
-> 0,\,\underline{\bar0},\,1,\,1 | the mark is red, the last entry is blue
+> $0,\,\underline{\bar0},\,1,\,1$ | the mark is red, the last entry is blue
 ~ wording
 = 1sq0h9b1z | For \mu=(2) and the hook (1¦0) the true number is 2, since x^2+y^2 and
 A test case | With two letters $x,y$ the only shuffle that does anything exchanges them. The products of degree 2 are $x^2,y^2,xy$, and two independent combinations do not change. | So we know the true answer: 2. | letters
-> x^2+y^2,\quad xy | two sums that do not change
+> $x^2+y^2,\quad xy$ | two sums that do not change
 ~ mix
 = h7egrcm | We need one bar and weight 1.
 What to list | $\ell+1=1$ and $k=1$. | The shape is a single row of two boxes. | toggle
-> b=1,\ w=1 | the search in the picture
+> $b=1,\ w=1$ | the search in the picture
 ~ wording
 = 90ayunr | The fillings are 0,\bar1 and \bar0,1 .
 Two fillings | $0,\bar1$ has one bar and weight $0+1$. $\bar0,1$ has one bar and weight $0+1$. | There are no others. | toggle
@@ -621,11 +621,11 @@ Two fillings | $0,\bar1$ has one bar and weight $0+1$. $\bar0,1$ has one bar and
 ~ wording
 = 12qvwpzp | Both have a barred marked cell.
 Our rule | In $0,\bar1$ the last entry is red. In $\bar0,1$ the box before the first 1 holds $\bar0$. Both count, and the answer is 2. | It agrees with the true number. | toggle
-> \underline{\bar0},\,1:\ \bar0=\overline{1-1} | why the first box is marked
+> $\underline{\bar0},\,1:\ \bar0=\overline{1-1}$ | why the first box is marked
 ~ wording
 = hrg3y61q | But only the first one has a barred last entry, so the printed wording
 The printed rule | It rejects $\bar0,1$ because the last entry is blue. So it gives 1 instead of 2. | One small example is enough to show the slip. | toggle
-> 1\ne2 | the printed rule misses one
+> $1\ne2$ | the printed rule misses one
 ~ wording
 = 5dxo1a2g | We compared the two wordings with the true numbers, computed from char
 A large test | The true numbers were computed with characters, independently of the theorem. | Such a test finds errors in the wording that are easy to overlook. | count
@@ -637,7 +637,7 @@ Our wording passes | All 580 cases agree. | It supports the version given on thi
 ~ wording
 = 99vsbe1b | The printed wording gave a different number in 66 of them.
 The printed wording does not | It is wrong in more than one case out of ten. | So the difference matters in practice. | count
-> 66/580\approx11\% | the share of cases with a difference
+> $66/580\approx11\%$ | the share of cases with a difference
 ~ wording
 = c1opuq2f | The paper’s own steps lead to the marked cell, so we read this as a sl
 The method is right | If you follow the steps of the paper you arrive at the marked cell. Only the last sentence says something else. | The credit for the theorem belongs to the author. | toggle
@@ -648,23 +648,23 @@ When the number must be 0 | The theorem gives a quick way to see that many atoms
 + The proof is a nice game with coins.
 = w2q3mcw | Let \mu[n] be \mu with a long first row on top.
 The setting | We look at the atoms with a long first row. | The small shape $\mu$ is what matters. | try-1
-> \mu[n]=(n-|\mu|,\mu) | the notation from Section 4
+> $\mu[n]=(n-|\mu|,\mu)$ | the notation from Section 4
 ~ longrow
 = 1jeqe0t1n | If r_{\mu[n](k¦\ell)}\gt0 , then ¦\mu¦\leq k+\ell+1 , which is the num
 A size limit | If the atom occurs, $\mu$ is not larger than the hook. For the hook $(1|0)$ with two boxes, only $\mu$ with at most two boxes can occur. | It excludes most atoms at once. | budget
-> (k|\ell)=(1|0):\ |\mu|\le2 | the limit in an example
+> $(k|\ell)=(1|0):\ |\mu|\le2$ | the limit in an example
 = 4c7ct51h | If ¦\mu¦=k+\ell+1 , then the number is 1 for \mu=(k¦\ell) and 0 for ev
 The extreme case | If $\mu$ has exactly as many boxes as the hook, the only possibility is the hook itself, and it occurs once. | It shows that the limit cannot be improved. | budget
 + So the hook appears in its own restriction exactly once, with a long first row on top.
 = h6qyjr2k | A box below the first row cannot hold a plain 0: the box above would h
 Zeros stay in the first row | The box above would need a number below 0, or an equal plain 0, which is not allowed in a column. | So the other boxes hold something that costs. | budget
-> \begin{matrix}0\\0\end{matrix}\ \text{is not allowed} | plain numbers do not repeat in a column
+> $\begin{matrix}0\\0\end{matrix}\ \text{is not allowed}$ | plain numbers do not repeat in a column
 = 1rvm13f22 | So it holds a barred number, which uses a bar, or a plain number of at
 Every other box has a price | A red number uses up one of the $\ell+1$ bars. A blue number of 1 or more uses up weight. Think of one coin for each box. | We have only a limited number of coins. | budget
-> \bar0:\ 1\text{ bar};\qquad1:\ 1\text{ weight};\qquad\bar1:\ 1\text{ bar}+1\text{ weight} | prices of a few entries
+> $\bar0:\ 1\text{ bar};\qquad1:\ 1\text{ weight};\qquad\bar1:\ 1\text{ bar}+1\text{ weight}$ | prices of a few entries
 = 17y64xg1v | Hence the number of these boxes is at most the number of bars plus the
 Count the coins | There are $\ell+1$ bars and $k$ units of weight, together $k+\ell+1$. | The first claim is proved. | budget
-> |\mu|\le(\ell+1)+k | boxes below the first row, at most the number of coins
+> $|\mu|\le(\ell+1)+k$ | boxes below the first row, at most the number of coins
 = 1xkvlcg1t | If all coins are needed, then each box below the first row costs exact
 When every coin is used | With as many boxes as coins, no box may cost more than one coin. | It leaves very little choice. | budget
 + This is the extreme case of the theorem.
@@ -673,14 +673,14 @@ Only two kinds of boxes | $\bar0$ costs one bar and no weight. A plain 1 costs o
 + For example, $\bar1$ would cost two coins and is too expensive.
 = 1o1q06c1k | In a row \bar0 appears at most once, and it is the smallest number the
 At most one red zero per row | Barred numbers do not repeat in a row, and $\bar0$ comes before 1. | So its place in the row is fixed. | budget
-> \bar0,\,1,\,1 | such a row is allowed
+> $\bar0,\,1,\,1$ | such a row is allowed
 ~ rowrule
 = h2fp87s | So all \bar0 are in the first column.
 They stand in the first column | Each $\bar0$ is the first entry of its row. | The first column is partly known. | budget
 + Nothing smaller can stand to the left of it below the first row.
 = r1xyiyx | In a column a plain 1 appears at most once.
 At most one 1 per column | Plain numbers do not repeat in a column. | It limits the other columns. | budget
-> \begin{matrix}1\\1\end{matrix}\ \text{is not allowed} | the same blue number twice
+> $\begin{matrix}1\\1\end{matrix}\ \text{is not allowed}$ | the same blue number twice
 = 16u4lk51h | So outside the first column there is only one row below the first.
 Only one long row | A column further right has a 0 in the first row and at most one 1 below. | So below the first row only one row can be longer than one box. | budget
 + So below the first row only the second row can be longer than one box.
@@ -692,14 +692,14 @@ The last box of the column | Everything above it is $\bar0$. | We use the condit
 + Only these two entries are possible, since each box costs one coin.
 = 1ogb8pf21 | If it is a 1, that 1 is the marked cell and it is plain, or, when \mu 
 If it is blue | Then the marked cell of the last row is blue. | The theorem does not count such a filling. | toggle
-> \underline{1} | alone in its row and blue
+> $\underline{1}$ | alone in its row and blue
 ~ partner
 = 1rysldve | This is excluded.
 Not allowed | So this possibility is ruled out. | Only one is left. | toggle
 + The theorem counts only fillings with a red marked cell.
 = 1u75g6a1l | So the first column of \mu has \ell+1 boxes \bar0 , and the other k bo
 The filling is fixed | $\ell+1$ red zeros down the first column and $k$ ones to the right. | The numbers of bars and of weight are used up exactly. | budget
-> \ell+1\text{ times }\bar0,\quad k\text{ times }1 | all coins are spent
+> $\ell+1\text{ times }\bar0,\quad k\text{ times }1$ | all coins are spent
 = z68nlyp | That is one filling, and \mu=(k¦\ell) .
 Exactly one | One filling means the coefficient is 1, and the shape is the hook we started from. | The proposition is proved. | budget
 + The picture builds this filling step by step.
@@ -711,14 +711,14 @@ The missing condition | The statement is true for shapes of the same size as the
 + With this condition the corollary follows from the theorem.
 = 1cv4b3623 | Smaller shapes do appear: in Section 1 the shape (2,1) , which is (1) 
 Why it is needed | For the hook $(1|0)$ the shape $\mu=(1)$ is smaller and occurs twice. So the coefficient is not 0 although $\mu$ is not the hook. | Our first example already shows it. | letters
-> r_{(2,1)(1|0)}=2\ne0 | the example from Section 1, with $n=3$
+> $r_{(2,1)(1|0)}=2\ne0$ | the example from Section 1, with $n=3$
 ~ average
 = 2s0e1hi | block 9. Open problems
 What is still open | Hooks are special. The section says why and what happens for other shapes. | It connects this paper with the general problem. | letters
 + A simple question with a hard general answer is typical for this subject.
 = r3k3r71n | Hooks work because a hook is a row times a column, up to an alternatin
 The reason for the success | A row and a column multiply to just two hooks. That gives a short alternating sum. | Other shapes have much longer sums. | toggle
-> H_aE_b=\text{hook}+\text{hook} | only two terms
+> $H_aE_b=\text{hook}+\text{hook}$ | only two terms
 ~ join
 = 7660ao26 | The row gives plain numbers, the column gives barred ones, and the two
 Two colours, two matchings | Each ingredient of the hook has its own colour, and each kind of minus sign has its own matching. | It is a good summary of the proof. | toggle
@@ -740,20 +740,20 @@ What is listed | For each hook the table shows which atoms of $S_6$ occur and ho
 ~ average
 = 1ia8vfs12 | The atoms are written as shapes with six boxes.
 How to read the labels | $(5,1)$ stands for the difference pattern of six things. | The shapes are the $\mu[6]$ of Section 4. | try-1
-> (5,1):\ \text{dimension }5=6-1 | one less than the number of things
+> $(5,1):\ \text{dimension }5=6-1$ | one less than the number of things
 ~ longrow
 = 1b0m4o3g | Take the first line.
 Work through one line | We take the hook $(1|0)$, that is, the products of two letters. | It is our first example with six letters. | toggle
 + The same steps work for all other lines.
 = z1c72yv | We need one barred number and weight 1.
 What to use | $\ell+1=1$ bar and weight $k=1$. | It is the same as in the test case above. | toggle
-> \ell=0,\ k=1 | the hook $(1|0)$ is a row of two boxes
+> $\ell=0,\ k=1$ | the hook $(1|0)$ is a row of two boxes
 = 1d7d4if17 | For the shape (6) the row can be 0,0,0,0,\bar0,1 or 0,0,0,0,0,\bar1 .
 The two fillings | Both have five or four zeros and one red number. The weights are $0+1$ and $1$. | You can check that there are no others. | toggle
-> 4+1+1=6,\qquad5+1=6 | boxes in the two rows
+> $4+1+1=6,\qquad5+1=6$ | boxes in the two rows
 = qri2kc2k | In the first case the last entry is the plain number 1 and the box bef
 The first filling counts | The row ends with a blue 1, but the box before it is red and a direct neighbour in the order. | So the marked cell is red. | toggle
-> \overline{1-1}=\bar0 | the number that must stand before the 1
+> $\overline{1-1}=\bar0$ | the number that must stand before the 1
 ~ wording
 = 195m674z | In the second case the last entry is barred.
 The second counts too | The red $\bar1$ is itself the marked cell. | It is case 1 of the definition. | toggle
@@ -772,54 +772,54 @@ A pattern | The hooks $(0|\ell)$ are single columns. | For them the answer can b
 ~ join
 = ryx8el17 | For k=0 all entries are 0 or \bar0 , with \ell+1 barred ones.
 Weight 0 | With weight 0 only $0$ and $\bar0$ can be used. | There are very few fillings. | toggle
-> k=0 | no weight at all is available
+> $k=0$ | no weight at all is available
 = ngi7eo26 | A barred zero can only stand at the end of a row, and the rows below t
 Where a red zero can stand | $\bar0$ is larger than 0, so it comes at the end, and it cannot repeat in a row. Below the first row a plain 0 is not allowed. | So each lower row is a single box $\bar0$. | toggle
-> 0,\,0,\,\bar0 | a possible first row
+> $0,\,0,\,\bar0$ | a possible first row
 ~ rowrule
 = 1wvfvwkw | So the shape is (n-\ell,1^\ell) or (n-\ell-1,1^{\ell+1}) .
 Two shapes | Either one of the red zeros ends the first row, or all of them stand below it. | Each shape has one filling. | toggle
-> n=6,\ \ell=1:\ (5,1)\text{ and }(4,1,1) | an example
+> $n=6,\ \ell=1:\ (5,1)\text{ and }(4,1,1)$ | an example
 = 1pkl3a61h | In the first case the last entry of the first row is barred as well.
 Tell them apart | In the first shape $\ell$ red zeros are below and one is at the end of the first row. | Together they are $\ell+1$, as required. | toggle
-> \ell+1=\ell\text{ below}+1\text{ in the first row} | all bars are used
+> $\ell+1=\ell\text{ below}+1\text{ in the first row}$ | all bars are used
 = 1ofcsxvq | block 11. Proof of the Pieri rule
 How a row and a column make two hooks | It is the proof of Fact 3, promised in Section 3. | It uses nothing but fillings. | try-3
 + The proof is short and uses only a comparison of two numbers.
 ~ join
 = fy3teo2m | The character of the shape \lambda at a matrix with eigenvalues z_1,\d
 Characters of matrices | A matrix is described by its eigenvalues. The character is a sum of products of eigenvalues, one for each filling. | It is another link between algebra and fillings. | try-3
-> n=2,\ \lambda=(2):\ z_1^2+z_1z_2+z_2^2 | the example with a row of two
+> $n=2,\ \lambda=(2):\ z_1^2+z_1z_2+z_2^2$ | the example with a row of two
 = i77u6q2x | Here T runs over the fillings of \lambda with numbers from 1 to n whos
 The usual fillings | They are the ordinary tableaux with one colour: numbers may repeat in rows but not in columns. | So the Schur polynomial is a sum over tableaux. | try-3
-> 1\,1,\quad1\,2,\quad2\,2 | the three fillings of a row of two boxes
+> $1\,1,\quad1\,2,\quad2\,2$ | the three fillings of a row of two boxes
 ~ join
 = 13rnms22b | For a shuffle the eigenvalues are roots of unity: each cycle of length
 Eigenvalues of a shuffle | A cycle of length 2 has the eigenvalues $1$ and $-1$. A cycle of length 3 has the three cube roots of 1. | It explains where the formulas with $u^i$ come from. | cycles
-> 1+(-1)=0 | the trace of an exchange of two letters
+> $1+(-1)=0$ | the trace of an exchange of two letters
 = pxizwbc | Proof of Fact 3.
 The idea | We match pairs (row, column) with fillings of hooks. | A perfect match proves the formula. | try-3
 + Press the button in the picture to join and to separate.
 ~ join
 = a3gnnw1m | A term of H_aE_b is a pair: a row r_1\leq\dots\leq r_a and a column c_
 What a term looks like | Choose numbers for the row, where repeats are allowed, and for the column, where they are not. | These are the two ingredients. | try-3
-> r=(1,1,3),\ c=(2,4) | the first example in the picture
+> $r=(1,1,3),\ c=(2,4)$ | the first example in the picture
 ~ join
 = 1r45ht21z | If c_1\leq r_1 , make c_1 the corner of a hook, with the row to its ri
 First case: the column has the smaller number | The smallest number must be the corner of the hook. Here it comes from the column. | The row is attached to the right of it. | try-3
-> c_1\le r_1 | the corner may equal the number on its right
+> $c_1\le r_1$ | the corner may equal the number on its right
 ~ join
 = zzlz98q | This is a filling of the hook (a¦b-1) .
 The first hook | It has $a$ boxes to the right and $b-1$ below. | One of the two hooks in the formula. | try-3
-> 1+a+(b-1)=a+b | no number is lost
+> $1+a+(b-1)=a+b$ | no number is lost
 ~ join
 = 1wivmu924 | If r_1\lt c_1 , make r_1 the corner, with the rest of the row to its r
 Second case: the row has the smaller number | Now the corner comes from the row, and the whole column goes below it. | The columns must go up strictly, and $r_1<c_1$ makes sure of it. | try-3
-> r_1\lt c_1 | the numbers in a column must go up strictly
+> $r_1\lt c_1$ | the numbers in a column must go up strictly
 ~ join
 = rlflgaq | This is a filling of the hook (a-1¦b) .
 The second hook | It has $a-1$ boxes to the right and $b$ below. | The other hook in the formula. | try-3
-> 1+(a-1)+b=a+b | again all numbers are used
+> $1+(a-1)+b=a+b$ | again all numbers are used
 ~ join
 = cs18xq1u | Both steps can be undone, because the shape of the hook tells which ca
 It can be reversed | The shape tells you whether the corner has to be given back to the column or to the row. | So the match is perfect, and the formula follows. | try-3
@@ -827,7 +827,7 @@ It can be reversed | The shape tells you whether the corner has to be given back
 ~ join
 = 174ea6316 | With a=k+1 and b=\ell this reads S_{(k¦\ell)}=H_{k+1}E_\ell-S_{(k+1¦\e
 Solve for one hook | It is the formula with one hook moved to the other side. | A step that can be repeated. | toggle
-> H_{k+1}E_\ell=S_{(k|\ell)}+S_{(k+1|\ell-1)} | Fact 3 with these numbers
+> $H_{k+1}E_\ell=S_{(k|\ell)}+S_{(k+1|\ell-1)}$ | Fact 3 with these numbers
 ~ altsum
 = 13ki0yh1q | Repeating it \ell times ends at S_{(k+\ell¦0)}=H_{k+\ell+1} and gives 
 Repeat until the column is gone | In each step the column gets one box shorter. After $\ell$ steps only a row is left. | It gives the alternating sum of Section 3. | toggle
@@ -839,7 +839,7 @@ The formula for characters | It is the proof of Fact 4, promised in Section 4. |
 ~ boxes
 = 1czhhpl1o | Let \alpha=(\alpha_0,\dots,\alpha_d) be a list of non-negative integer
 Sizes of boxes | For example $\alpha=(3,2)$: one box for three things and one for two. | We study how shuffles act on such distributions. | try-2
-> 3+2=5=n | all things have a place
+> $3+2=5=n$ | all things have a place
 ~ boxes
 = svd8bv2n | Let M_\alpha be the character of the shuffles acting on the ways to pu
 A family we understand | $M_{(1,1,1)}$ belongs to all arrangements of three things, and $M_{(3)}$ to a single one. | These characters are easy to compute. | try-2
@@ -851,7 +851,7 @@ When a distribution is fixed | If things in the same cycle lie in different boxe
 ~ boxes
 = 1wr3ojt1f | So M_\alpha is the coefficient of t^\alpha in \prod_i(t_0^i+\dots+t_d^
 It is a coefficient | A cycle of length $i$ in box $j$ gives $t_j^i$. Multiply the choices of all cycles. | This is the second product in Frobenius’s formula. | budget
-> \alpha=(2,2),\ x_2=2:\ (t_0^2+t_1^2)^2\ni2\,t_0^2t_1^2 | two ways, as in the picture
+> $\alpha=(2,2),\ x_2=2:\ (t_0^2+t_1^2)^2\ni2\,t_0^2t_1^2$ | two ways, as in the picture
 ~ boxes
 = f4qzkaw | If some \alpha_i is negative, put M_\alpha=0 .
 A convention | Boxes of negative size do not exist. | It keeps the next formula short. | budget
@@ -861,11 +861,11 @@ The atom as a signed sum | We multiply the easy characters by the expanded deter
 + Each term shifts the box sizes a little.
 = 1q2dfxx1m | \chi_\nu=\sum_\sigma\operatorname{sgn}(\sigma)\,M_{(\nu_0-0+\sigma(0),
 A signed sum over permutations | For two rows: $\chi_{(\nu_0,\nu_1)}=M_{(\nu_0,\nu_1)}-M_{(\nu_0+1,\nu_1-1)}$. For $(2,1)$: $M_{(2,1)}-M_{(3)}$, that is $x_1-1$. | It agrees with $q_{(1)}=x_1-1$. | budget
-> (2,1):\ M_{(2,1)}-M_{(3)}:\quad3-1=2 | the dimension of the differences
+> $(2,1):\ M_{(2,1)}-M_{(3)}:\quad3-1=2$ | the dimension of the differences
 ~ boxes
 = 10upjbc1w | The average of \chi_\nu\chi_\lambda over all n! shuffles is 1 if \nu=\
 The test for atoms | An average of 1 with itself and 0 with the others is the signature of different atoms. | This proposition will identify $\chi_\nu$. | count
-> \chi_{(2,1)}^2:\ \frac{1\cdot4+3\cdot0+2\cdot1}6=1 | a test with $n=3$
+> $\chi_{(2,1)}^2:\ \frac{1\cdot4+3\cdot0+2\cdot1}6=1$ | a test with $n=3$
 ~ average
 = 4yzrze3e | As in the proof of Theorem 6, adding the averages of \prod_i\bigl((\su
 Averages again | The same calculation as before turns the averages into a product of simple fractions. | A second set of variables $s$ is used for the second character. | count
@@ -878,22 +878,22 @@ The product to study | Two correction factors, one for each character, and the p
 + It looks complicated, but a classical identity turns it into one determinant.
 = my2347n | Multiply by \prod_at_a^{d-a}s_a^{d-a} .
 Make it a determinant | Multiplying by these powers turns the fractions $1-\frac{t_b}{t_a}$ into differences $t_a-t_b$. | It has a famous shape now. | count
-> t_a\Bigl(1-\frac{t_b}{t_a}\Bigr)=t_a-t_b | one of the factors
+> $t_a\Bigl(1-\frac{t_b}{t_a}\Bigr)=t_a-t_b$ | one of the factors
 = 1ge08lp22 | By Cauchy’s identity the result is the determinant of the matrix with 
 Cauchy’s identity | It says that the determinant of the numbers $\frac1{1-t_as_b}$ is a product of differences divided by a product of the bottoms. For one variable it is trivial. | It turns our product into a determinant. | count
-> \det\Bigl(\frac1{1-t_as_b}\Bigr)=\frac{\prod_{a\lt b}(t_a-t_b)(s_a-s_b)}{\prod_{a,b}(1-t_as_b)} | the identity
+> $\det\Bigl(\frac1{1-t_as_b}\Bigr)=\frac{\prod_{a\lt b}(t_a-t_b)(s_a-s_b)}{\prod_{a,b}(1-t_as_b)}$ | the identity
 = asydt414 | We need its coefficient at t_a^{\nu_a+d-a}s_a^{\lambda_a+d-a} .
 The shifted coefficient | Because we multiplied by powers, the exponents have moved. | They are now all different, which helps. | count
-> \nu_a\ \longrightarrow\ \nu_a+d-a | the shift
+> $\nu_a\ \longrightarrow\ \nu_a+d-a$ | the shift
 = 1ppb5gx18 | A term of the determinant is \pm\prod_a\sum_m(t_as_{\sigma(a)})^m .
 One term of the determinant | Each $t_a$ is joined with one $s_{\sigma(a)}$, and both have the same exponent $m$. | So exponents of $t$ and $s$ are paired. | count
-> \frac1{1-t_as_b}=\sum_m(t_as_b)^m | the geometric series again
+> $\frac1{1-t_as_b}=\sum_m(t_as_b)^m$ | the geometric series again
 = 1ruy5zx1u | The exponents of t_0,\dots,t_d are strictly decreasing, and so are tho
 Both lists go down strictly | Rows of a partition do not increase, and the shift makes them strictly decreasing. | So their order is fixed. | count
-> \nu=(3,1,1),\ d=2:\ 5,\,2,\,1 | the shifted rows go down strictly
+> $\nu=(3,1,1),\ d=2:\ 5,\,2,\,1$ | the shifted rows go down strictly
 = 1lwp8zn1o | So only \sigma=\mathrm{id} can contribute, and it does so exactly if \
 Only one pairing fits | If the exponents are paired and both lists go down, the first must go with the first and so on. Then the two shapes are equal. | The proposition is proved. | count
-> 5,2,1\ \leftrightarrow\ 5,2,1 | equal lists, joined in order
+> $5,2,1\ \leftrightarrow\ 5,2,1$ | equal lists, joined in order
 = rbh0d6c | Proof of Fact 4.
 Now the formula itself | We show that $\chi_\nu$ is the character of an atom, and not of its negative. | It completes Fact 4. | budget
 + Until now $\chi_\nu$ was only a formula. Now we show that it belongs to a real atom.
@@ -902,25 +902,25 @@ Whole-number combinations | The signed sum uses only characters of real families
 + So it could still be a difference of two families.
 = 11c99kvz | By Proposition 11 its square has average 1.
 Its square has average 1 | For a combination of atoms, the average of the square is the sum of the squares of the numbers in front. | It must be $1=(\pm1)^2+0+0+\cdots$ | count
-> a^2+b^2+\dots=1 | the squares of the whole numbers in front
+> $a^2+b^2+\dots=1$ | the squares of the whole numbers in front
 = 1g36qckm | So \chi_\nu or -\chi_\nu is an atom.
 Plus or minus one atom | So exactly one atom occurs, with the number $+1$ or $-1$. | We must exclude the minus sign. | count
-> (\pm1)^2=1,\quad0^2=0 | the only possibility
+> $(\pm1)^2=1,\quad0^2=0$ | the only possibility
 = 191nol83b | The system \chi_\nu=M_\nu\pm\cdots is triangular for dominance order, 
 Turn the formula around | Each $\chi_\nu$ is $M_\nu$ plus terms further up in the order. Such a system can be solved step by step. | So $M_\nu$ contains $\chi_\nu$ once. | budget
-> M_{(2,1)}=\chi_{(2,1)}+\chi_{(3)} | the example with $n=3$
+> $M_{(2,1)}=\chi_{(2,1)}+\chi_{(3)}$ | the example with $n=3$
 = 1nc606xs | Hence the average of M_\nu\chi_\nu is 1.
 An average of 1 | All other terms in $M_\nu$ have average 0 with $\chi_\nu$. | So $\chi_\nu$ occurs in $M_\nu$ with the number 1. | count
-> \langle M_\nu,\chi_\nu\rangle=1+0+0+\dots | only one term is left
+> $\langle M_\nu,\chi_\nu\rangle=1+0+0+\dots$ | only one term is left
 = f715do1v | For a true character M_\nu this average could not be positive if -\chi
 The sign is plus | $M_\nu$ is a real family, so atoms occur in it 0 or more times. With a minus sign we would get a negative number of copies. | So $\chi_\nu$ itself is an atom. | count
-> \text{number of copies}\ge0 | for a real family
+> $\text{number of copies}\ge0$ | for a real family
 = gmo7djt | Different \nu give different atoms.
 Different labels, different atoms | It follows from the averages 0 in the proposition. | No atom is named twice. | try-1
-> \langle\chi_\nu,\chi_\lambda\rangle=0 | for different shapes
+> $\langle\chi_\nu,\chi_\lambda\rangle=0$ | for different shapes
 = wyk8s31q | There are as many partitions of n as types of shuffles, so all atoms a
 All of them are found | It is a general theorem that there are as many atoms as types of elements. Here both are counted by partitions of $n$. | So the list of atoms is complete. | try-1
-> n=4:\ 5\text{ partitions},\ 5\text{ cycle types} | an example
+> $n=4:\ 5\text{ partitions},\ 5\text{ cycle types}$ | an example
 = o6pydp28 | The label \nu defined in this way is the usual one, since \chi_{(n)}=M
 The usual names | One row stands for “nothing changes”, as in Section 1. | Our labels agree with those in books. | try-1
 + So our labels agree with the ones in books.

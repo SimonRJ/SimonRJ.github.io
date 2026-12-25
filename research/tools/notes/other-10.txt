@@ -50,12 +50,12 @@ Turn the pile into a list | Look at the finished pile from above and note the nu
 ~ fold
 = 1417bbkv | For 3 stamps all 6 orders are possible.
 Three stamps cause no trouble | The six orders are $123,132,213,231,312,321$. With a strip of three stamps you can produce each of them. The two folds lie on different sides, so they never get in each other’s way. | The first restriction appears only with the fourth stamp. | try-0
-> 3\cdot2\cdot1=6 | all orders of three stamps, and each one works
-> \text{folds: }1\text{–}2\text{ right},\ 2\text{–}3\text{ left} | one fold on each side, so nothing can cross
+> $3\cdot2\cdot1=6$ | all orders of three stamps, and each one works
+> $\text{folds: }1\text{–}2\text{ right},\ 2\text{–}3\text{ left}$ | one fold on each side, so nothing can cross
 ~ test
 = 8httpaw | For 4 stamps only 16 of the 24 orders are.
 Four stamps: some orders are impossible | There are $4\cdot3\cdot2\cdot1=24$ orders, but 8 of them can never come from a strip. The strip would have to go through itself. | So counting foldings is harder than counting orders. | cross
-> 4\cdot3\cdot2\cdot1-8=16 | orders that work
+> $4\cdot3\cdot2\cdot1-8=16$ | orders that work
 + With four stamps there are two folds on the right side for the first time. Only these two can get in each other’s way.
 ~ losses
 = ej2fnr10 | For example, no folding gives the order 1, 3, 2, 4.
@@ -72,7 +72,7 @@ Still unsolved | We can compute many values, but nobody knows a rule that gives 
 = 1tnefzqi | The first numbers are:
 A table of numbers | The table lists $t(n)$ and its relatives for small $n$. For example $t(4)=16$ and $t(5)=50$. | We will discover patterns in it, such as $16=4\cdot4$ and $50=5\cdot10$, and then prove them. | speed
 + The numbers grow by a factor that slowly gets larger.
-> t(5)=5\cdot r(5)=5\cdot10=50 | from the table
+> $t(5)=5\cdot r(5)=5\cdot10=50$ | from the table
 ~ speed
 = 394qvin | block 2. Koehler’s criterion
 A test for foldable orders | How can you tell from a list of numbers whether it comes from a folded strip? This section gives a simple test with arcs. | Every later proof uses this test instead of real paper. | cross
@@ -92,8 +92,8 @@ The second bend | Stamp 2 runs back to the left, so the next turn is at the left
 ~ test
 = 1hn9v16y | It goes on like this: right, left, right, left.
 Sides alternate | The fold between $j$ and $j+1$ is on the right if $j$ is odd and on the left if $j$ is even. So $1\text{–}2$, $3\text{–}4$, $5\text{–}6$ are on the right, and $2\text{–}3$, $4\text{–}5$ are on the left. | It tells us at once which folds could disturb each other: only those on the same side. | fold
-> 1\text{–}2,\ 3\text{–}4,\ 5\text{–}6 | right side: first number odd
-> 2\text{–}3,\ 4\text{–}5 | left side: first number even
+> $1\text{–}2,\ 3\text{–}4,\ 5\text{–}6$ | right side: first number odd
+> $2\text{–}3,\ 4\text{–}5$ | left side: first number even
 ~ ring
 = 1brbbx523 | An order of the numbers comes from a folding exactly when no two folds
 Koehler’s test | Draw an arc for each fold on its side of the pile. If no two arcs cross on the right and none cross on the left, the order can be folded. If some do cross, it cannot. | It turns a question about paper into a question about a drawing. | cross
@@ -124,7 +124,7 @@ The drawing is a folding | The stamps are the straight pieces and the half circl
 ~ test
 = 7icwuo | block 3. Rotation of foldings
 Moving the top stamp to the bottom | A surprising symmetry: the pile can be treated like a ring. It explains why $t(n)$ is always a multiple of $n$. | It gives the relation $t(n)=n\cdot r(n)$, the most useful one on the page. | rotate
-> t(4)=16=4\cdot4,\quad t(5)=50=5\cdot10,\quad t(6)=144=6\cdot24 | always a multiple of $n$
+> $t(4)=16=4\cdot4,\quad t(5)=50=5\cdot10,\quad t(6)=144=6\cdot24$ | always a multiple of $n$
 ~ ring
 = 47ez4a1t | If the top stamp of a folding is moved to the bottom, the result is ag
 The ring theorem | Take a foldable order such as $2,1,3,4$ and move the first number to the end: $1,3,4,2$. The result is always foldable too. With real paper you would have to refold the strip, but it is always possible. | It is not obvious at all, since the paper seems to be in the way. | rotate
@@ -152,8 +152,8 @@ Walk once around the ring | For $n=4$ the order $1,2,3,4$ gives $1234$, $2341$, 
 ~ ring
 = 1p8xz6425 | So the foldings fall into groups of n , and each group has exactly one
 Groups of equal size | All foldings are divided into rings of $n$, with exactly one member that has stamp 1 on top. Therefore $t(n)=n\cdot r(n)$. For $n=5$: $50=5\cdot10$. | It is enough to count the foldings with stamp 1 on top. | rotate
-> t(n)=n\cdot r(n) | $n$ members in each ring
-> 144=6\cdot24 | six stamps
+> $t(n)=n\cdot r(n)$ | $n$ members in each ring
+> $144=6\cdot24$ | six stamps
 ~ ring
 = 1xhvt8819 | All foldings with stamp 1 on top can be grown like a tree.
 A tree of foldings | We can produce the foldings with stamp 1 on top step by step, adding one stamp at a time. Each folding branches into several longer ones. | It is a practical way to list them all. | grow
@@ -161,23 +161,23 @@ A tree of foldings | We can produce the foldings with stamp 1 on top step by ste
 ~ grow
 = js5xj8h | Start with one stamp.
 The root | One stamp, nothing to fold. | Every folding in the tree starts here. | grow
-> r(1)=1 | one pile
+> $r(1)=1$ | one pile
 ~ grow
 = q7opt4e | Add stamp 2 below.
 The first branch | Stamp 2 has to go below, since stamp 1 must stay on top. There is only one possibility. | So $r(2)=1$. | grow
-> r(2)=1 | stamp 2 has just one place
+> $r(2)=1$ | stamp 2 has just one place
 ~ grow
 = fwznnz1o | Then put each new stamp at any place that can be reached without cross
 The rule for growing | The new stamp hangs on the last one. Follow the edge of the last stamp and see which gaps in the pile can be reached without crossing an arc. Each of these gaps gives one longer folding. | It explains why the numbers grow, but not regularly: the number of open gaps differs from pile to pile. | grow
-> 1\to1\to2\to4\to10\to24 | the tree gets wider at each step
+> $1\to1\to2\to4\to10\to24$ | the tree gets wider at each step
 ~ grow
 = 1dc4a4gp | For n\geq3 the number r(n) is even.
 An even number | $r(3)=2$, $r(4)=4$, $r(5)=10$, $r(6)=24$, $r(7)=66$. All of them are even. | A small observation from the table that has a neat proof. | rotate
 + For $n=1$ and $n=2$ there is just one folding, so nothing can be paired.
-> 24=2\cdot12,\qquad66=2\cdot33 | two examples
+> $24=2\cdot12,\qquad66=2\cdot33$ | two examples
 = zpw3d71k | Keep stamp 1 in place and read all other stamps in the opposite order.
 Read the rest backwards | In a list with stamp 1 on top keep the 1 and reverse what follows. For example $1,2,3,4$ becomes $1,4,3,2$. | We want to pair up the foldings. | rotate
-> 1\,2\,4\,3\to1\,3\,4\,2 | another example
+> $1\,2\,4\,3\to1\,3\,4\,2$ | another example
 ~ ring
 = 1nh05n1r | By Lemma 1 this is again a folding.
 It is a folding again | On the circle, this is the mirror image of the picture with stamp 1 held fixed. A mirror image has the same crossings. | So the pairing stays inside the set we are counting. | rotate
@@ -201,15 +201,15 @@ A free edge | All other edges are used up by folds, except those of stamp 1 and 
 = xge8wf15 | Otherwise it is locked behind some fold; call it in.
 “In” | An arc on the same side covers the edge like a lid. Whatever is glued on stays inside. In the pile $1,3,2$ the free edge of stamp 3 is on the right, where the fold from 1 to 2 covers it. | Such a stamp is locked in. | cross
 + Press “Next that is in” to see the first lid.
-> t^i(3)=2:\quad1\,3\,2\ \text{and}\ 2\,3\,1 | the two piles of three stamps where the end is covered
+> $t^i(3)=2:\quad1\,3\,2\ \text{and}\ 2\,3\,1$ | the two piles of three stamps where the end is covered
 ~ lid
 = 1mmg0kv1g | Let t^o(n) and t^i(n) count the foldings with the last stamp out and i
 Two counts | Each folding is of one kind, so $t(n)=t^o(n)+t^i(n)$. For $n=3$: $4$ out and $2$ in, together $6$. | We now find a formula for the first number. | grow
-> t^o(4)+t^i(4)=10+6=16 | four stamps
+> $t^o(4)+t^i(4)=10+6=16$ | four stamps
 ~ lid
 = 181f4jtp | We have t(n+1)=(n+1)\,t^o(n) , and so t^o(n)=r(n+1) .
 A simple connection | The number of foldings with a free end is the number of foldings with one more stamp and stamp 1 on top. For $n=3$: $t^o(3)=r(4)=4$, and $t(4)=4\cdot4=16$. | It lets us go from one row of the table to the next. | grow
-> t(5)=5\cdot t^o(4)=5\cdot10=50 | five stamps from four
+> $t(5)=5\cdot t^o(4)=5\cdot10=50$ | five stamps from four
 ~ lid
 = 1v1bkbp3a | A folding of n+1 stamps with stamp n+1 at the bottom arises from a fol
 Glue one more stamp on | If the last stamp is out, put stamp $n+1$ at the very bottom. This gives a folding of $n+1$ stamps with the new one at the bottom. | It turns “free end” into “longer folding”. | grow
@@ -225,11 +225,11 @@ Use the ring | In each ring of $n+1$ foldings, exactly one has stamp $n+1$ at th
 ~ ring
 = agi0pzo | So there are t(n+1)/(n+1)=r(n+1) of them.
 The result | One out of $n+1$ foldings means $t(n+1)/(n+1)$, and this is $r(n+1)$ by the ring theorem. | Theorem 3 is proved. | grow
-> 50:5=10=r(5) | five stamps
+> $50:5=10=r(5)$ | five stamps
 ~ ring
 = 1kt75i013 | Since t^o(n)=t(n)-t^i(n) , dividing by (n+1)! gives a step rule.
 A step rule | From $t(n+1)=(n+1)\bigl(t(n)-t^i(n)\bigr)$ divide by $(n+1)!$: $\frac{t(n+1)}{(n+1)!}=\frac{t(n)}{n!}-\frac{t^i(n)}{n!}$. | In each step the share of foldable orders loses something. | grow
-> \frac{t(4)}{4!}=\frac{t(3)}{3!}-\frac{t^i(3)}{3!}=1-\frac26=\frac23 | from three to four stamps
+> $\frac{t(4)}{4!}=\frac{t(3)}{3!}-\frac{t^i(3)}{3!}=1-\frac26=\frac23$ | from three to four stamps
 ~ losses
 = 1mag1ftm | Adding all the steps gives
 Add all the steps | Start with the share 1 for three stamps and subtract all the losses up to $n$. | The next line shows the result. | grow
@@ -237,7 +237,7 @@ Add all the steps | Start with the share 1 for three stamps and subtract all the
 ~ losses
 = wei5ibn | \frac{t(n)}{n!}=1-\sum_{k=3}^{n-1}\frac{t^i(k)}{k!}.
 The share of foldable orders | Left: foldings divided by all orders. Right: 1 minus the sum of all losses. For $n=4$: $1-\frac{2}{6}=\frac23$, and indeed $\frac{16}{24}=\frac23$. | It connects the total number of foldings with the locked ends. | grow
-> 1-\frac26-\frac6{24}=\frac5{12}=\frac{50}{120} | five stamps
+> $1-\frac26-\frac6{24}=\frac5{12}=\frac{50}{120}$ | five stamps
 ~ losses
 = 117hz5218 | The left side is the share of orders that can be folded.
 What the left side means | Shuffle numbered stamps at random. The left side is the probability that the order could come from a strip. | So the formula speaks about chance. | try-0
@@ -249,11 +249,11 @@ It falls quickly | $\frac{16}{24}=0.67$, $\frac{50}{120}=0.42$, $\frac{144}{720}
 ~ losses
 = 10hmhi9m | We will see that it goes to 0.
 In the end nothing is left | The number of all orders grows much faster than $4^n$, the largest possible growth of foldings. | Section 8 proves that bound. | speed
-> \frac{4^{20}}{20!}\approx4.5\cdot10^{-7} | already at 20 the powers of 4 are far behind
+> $\frac{4^{20}}{20!}\approx4.5\cdot10^{-7}$ | already at 20 the powers of 4 are far behind
 ~ losses
 = 1gapmew1c | So the locked ends satisfy the pretty rule \sum_{k\geq3}t^i(k)/k!=1 .
 A pretty consequence | If the share goes to 0, all the losses together must add up to 1: $\frac{t^i(3)}{3!}+\frac{t^i(4)}{4!}+\cdots=1$. It starts with $\frac26+\frac6{24}+\cdots$ | An endless sum with the exact value 1, although no formula for the terms is known. | grow
-> \frac26+\frac6{24}+\frac{26}{120}+\cdots=1 | the first three losses: 0.33, 0.25, 0.22
+> $\frac26+\frac6{24}+\frac{26}{120}+\cdots=1$ | the first three losses: 0.33, 0.25, 0.22
 ~ losses
 = 1q7fjhxm | block 5. Unlabelled stamps
 When nothing is printed | Now two piles count as the same if they have the same shape. We need to know how often a shape was counted before. | It leads to the numbers $1,1,2,5,14,38,120$. | turn
@@ -268,15 +268,15 @@ Two freedoms | You may flip the whole pile like a pancake. And you may call eith
 ~ turn
 = rpvk3d16 | In numbers: turning over reads the order backwards.
 Flipping the pile | $2,1,3,4$ becomes $4,3,1,2$. | It is the first change in terms of numbers. | turn
-> 2\,1\,3\,4\to4\,3\,1\,2 | read from right to left
+> $2\,1\,3\,4\to4\,3\,1\,2$ | read from right to left
 ~ turn@1
 = 481ihh19 | Starting at the other end replaces each number j by n+1-j .
 Starting at the other end | With four stamps 1 and 4 are exchanged, and 2 and 3. So $2,1,3,4$ becomes $3,4,2,1$. | It is the second change. | turn
-> j\to5-j:\quad2\,1\,3\,4\to3\,4\,2\,1 | four stamps
+> $j\to5-j:\quad2\,1\,3\,4\to3\,4\,2\,1$ | four stamps
 ~ turn@2
 = bu4sgzq | Doing both gives a third change.
 Both together | $2,1,3,4$ becomes $1,2,4,3$. | With doing nothing there are four possibilities. | turn
-> 2\,1\,3\,4\to4\,3\,1\,2\to1\,2\,4\,3 | first flip, then renumber
+> $2\,1\,3\,4\to4\,3\,1\,2\to1\,2\,4\,3$ | first flip, then renumber
 ~ turn@3
 = m2ukgl1s | Two orders have the same shape if one of these changes turns one into 
 Same shape | So at most four lists belong to one shape. | We could divide by 4 if all shapes had four different lists. Some have fewer. | turn
@@ -288,15 +288,15 @@ Symmetric foldings | They do not change if you flip the pile and also renumber t
 ~ mirrored
 = 1m8o029q | For n\geq2 we have b(n)=\dfrac{t(n)+z(n)}4 .
 The number of shapes | For $n=4$: $t=16$, $z=4$, so $b=\frac{20}4=5$. | It is the first half of Theorem 4. | turn
-> b(5)=\frac{50+6}4=14 | five stamps, with $z(5)=6$
+> $b(5)=\frac{50+6}4=14$ | five stamps, with $z(5)=6$
 ~ turn
 = 1rbntumu | For an even number of stamps z(2p)=2\,r(p+1) .
 Counting the symmetric ones | For an even number $2p$ of stamps they are given by a number that we already know. For $p=2$: $z(4)=2r(3)=4$. | It is the second half, and it makes the formula usable. | turn
-> z(6)=2\,r(4)=2\cdot4=8 | six stamps
+> $z(6)=2\,r(4)=2\cdot4=8$ | six stamps
 ~ mirrored
 = om5n963c | Turning over never gives the same order, and neither does renumbering 
 Which changes can do nothing? | Flipping alone always changes a list with at least two numbers. Renumbering alone would need $j=n+1-j$ for each $j$, and that is impossible for more than one stamp. | So only the combination can leave a folding unchanged. | turn
-> j=n+1-j\iff j=\frac{n+1}2 | true for at most one stamp, not for all
+> $j=n+1-j\iff j=\frac{n+1}2$ | true for at most one stamp, not for all
 ~ turn
 = k2nbpg10 | So a shape has 4 orders, or 2 if it is symmetric.
 Four or two | A usual shape has four lists. A symmetric one has only two, because flipping and renumbering now have the same effect. | We can count shapes by dividing the two kinds separately. | turn
@@ -307,11 +307,11 @@ Add up | Now the arithmetic is easy. | The next line contains it. | turn
 + We must only take care that no shape is counted twice.
 = iiheplr | b(n)=\frac{t(n)-z(n)}4+\frac{z(n)}2=\frac{t(n)+z(n)}4.
 The calculation | $t(n)-z(n)$ lists form groups of four, $z(n)$ lists form groups of two. Together: $\frac{t-z}4+\frac{2z}4=\frac{t+z}4$. | The first formula of the theorem is proved. | turn
-> b(4)=\frac{16-4}4+\frac42=3+2=5 | four stamps: three usual shapes and two symmetric ones
+> $b(4)=\frac{16-4}4+\frac42=3+2=5$ | four stamps: three usual shapes and two symmetric ones
 ~ turn
 = 1r6zwx01v | Renumbering keeps each fold on its side, because j and 2p-j are both e
 Sides are kept | With $2p$ stamps the fold between $j$ and $j+1$ becomes the one between $2p-j$ and $2p+1-j$. Both have the same parity, so they are on the same side. | So a right-hand fold stays on the right. | turn
-> 1\text{–}2\to6\text{–}5 | six stamps: both folds are on the right
+> $1\text{–}2\to6\text{–}5$ | six stamps: both folds are on the right
 ~ mirrored
 = ikc0qp28 | So a symmetric pile is a mirror image of itself, with the mirror lying
 A mirror in the middle | A symmetric pile has an upper and a lower half that are mirror images, like a landscape and its reflection in a lake. | We only need to know the upper half. | turn
@@ -323,7 +323,7 @@ Folds through the mirror | A fold that connects both halves must look the same a
 ~ mirrored
 = 1ke06tn13 | So it joins j to 2p+1-j , and this is a fold only for j=p .
 There is exactly one | $j$ and $2p+1-j$ are neighbours on the strip only if $j=p$. So the strip passes the mirror just once, at its middle. | The strip is cut into two halves by the mirror. | turn
-> (2p+1-j)-j=1\iff j=p | neighbours differ by 1
+> $(2p+1-j)-j=1\iff j=p$ | neighbours differ by 1
 ~ mirrored
 = um941z2k | So the upper half is a folding of the stamps 1,\dots,p (or of 2p,\dots
 The upper half | It is a folding of $p$ stamps, and its last stamp has to reach the mirror at the bottom. That is just what “out” means. | So we can use the count from Section 4. | grow
@@ -331,7 +331,7 @@ The upper half | It is a folding of $p$ stamps, and its last stamp has to reach 
 ~ lid
 = 1mlq1ag10 | By Theorem 3 there are t^o(p)=r(p+1) such foldings.
 Count the upper halves | By Theorem 3 there are $r(p+1)$ of them. | A number we already know. | grow
-> t^o(3)=r(4)=4 | upper halves for six stamps
+> $t^o(3)=r(4)=4$ | upper halves for six stamps
 ~ mirrored
 = 7vjmj618 | Each one, with its mirror image, gives a symmetric pile.
 Complete the picture | Reflect the upper half and join the two at the mirror. | Each half gives exactly one symmetric pile. | turn
@@ -339,7 +339,7 @@ Complete the picture | Reflect the upper half and join the two at the mirror. | 
 ~ mirrored
 = 11w42qtt | With the two choices we get z(2p)=2r(p+1) .
 Two choices | The upper half can contain the stamps $1,\dots,p$ or the stamps $p+1,\dots,2p$. | It gives the factor 2 and completes the proof. | turn
-> z(6)=2\cdot4=8 | press “Other end first” to see the second choice
+> $z(6)=2\cdot4=8$ | press “Other end first” to see the second choice
 ~ mirrored
 = r6x0m02f | For an odd number of stamps the middle stamp stays in the middle, and 
 An odd number of stamps | Now a stamp lies in the middle. A flip together with renumbering turns the picture by 180 degrees around it. | The mirror argument no longer works. | turn
@@ -349,7 +349,7 @@ No formula | Nothing as simple as $2r(p+1)$ has been found. | These numbers must
 + The middle stamp has two free sides where the two halves can wind around each other. That makes the counting hard.
 = n91zzq2q | The paper counts these piles up to 51 stamps: with 2p+1 stamps there a
 Computed values | For 3 stamps there is 1 symmetric shape, for 5 stamps 3, for 7 stamps 9. | With them the table of shapes can be filled for odd $n$ too. | turn
-> z(3)=2\cdot1=2,\quad z(5)=2\cdot3=6,\quad z(7)=2\cdot9=18 | two orders for each symmetric shape
+> $z(3)=2\cdot1=2,\quad z(5)=2\cdot3=6,\quad z(7)=2\cdot9=18$ | two orders for each symmetric shape
 = 1yvwsuxe | block 6. Meanders
 Rivers and roads | The same counting problem in a new costume: a winding river that crosses a straight road. | It links stamps with loops, mazes and even physics. | river
 + Mathematicians love such translations: two questions, one answer.
@@ -380,7 +380,7 @@ Two free ends | For a river both ends must lead to the outside. So we count fold
 ~ lid
 = l79zvu18 | Then m(n)=t^{oo}(n) for odd n and m(n)=\frac12t^{oo}(n) for even n\geq
 The connection | For odd $n$ rivers and such foldings match exactly. For even $n$ there are twice as many foldings as rivers. | It is the statement of the theorem. | river
-> m(3)=2,\quad m(4)=3,\quad m(5)=8 | the first values
+> $m(3)=2,\quad m(4)=3,\quad m(5)=8$ | the first values
 ~ river
 = 1099i001a | Turn the pile by a quarter, so that the stamps cross a road.
 Turn the pile by 90° | The stamps become short pieces that cross a line, and the folds become bends of the river. | The two pictures are the same drawing. | river
@@ -406,7 +406,7 @@ Which one is the start? | The river comes from the southwest, so it begins at th
 + That is part of the agreement in the question.
 = 16mhcnc1o | Of a folding and the same folding turned over exactly one satisfies th
 Exactly half | Turning the folding over exchanges west and east. So of each pair one is right and one is wrong. | It explains the factor $\frac12$. | river
-> t^{oo}(4)=2\cdot3=6 | four stamps with both ends free
+> $t^{oo}(4)=2\cdot3=6$ | four stamps with both ends free
 ~ shapes
 = rqa1tr36 | If only the start is out, one gets half of the way: such “semi-meander
 Semi-meanders | If only one end must be free, one gets more pictures. They match the foldings with stamp 1 on top. | So $r(n+1)$ counts something natural too. | river
@@ -414,7 +414,7 @@ Semi-meanders | If only one end must be free, one gets more pictures. They match
 ~ lid
 = 12aa0a21 | If you join the two ends of a river with 2p-1 bridges, you get a close
 Closed loops | With an odd number of bridges the ends are on different sides of the road. Join them by an extra crossing far away. | A river becomes a closed curve. | river
-> 2p-1+1=2p | one more crossing far away
+> $2p-1+1=2p$ | one more crossing far away
 ~ arches
 = nbamno15 | So closed loops are counted by m(2p-1)=1,2,8,42,262,\dots
 Counting closed loops | A closed loop that crosses a line 2 times: 1 way. 4 times: 2 ways. 6 times: 8 ways. 8 times: 42 ways. | These are the famous meander numbers. | river
@@ -441,7 +441,7 @@ The same rule | On the left and on the right of the entrance the turns must not 
 ~ maze
 = 18zc3yk1x | So they are rivers too: mazes that end at place n correspond to rivers
 Mazes are rivers | Cut the maze open at the entrance line and straighten the rings. The path becomes a river. | So they can be counted with $m$. | maze
-> 8-1=7 | the maze of Knossos is a river with 7 bridges
+> $8-1=7$ | the maze of Knossos is a river with 7 bridges
 ~ river
 = ifx0w620 | The introduction says that these mazes are counted by the same numbers
 A claim in the original paper | It says that mazes and blank stamps have the same numbers. | We tested this claim. | maze
@@ -452,7 +452,7 @@ What we found | We listed all mazes of this type for small sizes. | The next sen
 ~ maze
 = 1lvi66h1z | These are the river numbers m(1),\dots,m(7) , and not the numbers 1,1,
 A correction | The numbers are those of rivers with one bridge less. For blank stamps the third and later numbers are different. | It is a small slip in the introduction and does not affect the theorems. | maze
-> 1,1,2,3,8,14,42\quad\text{against}\quad1,1,2,5,14,38,120 | the fourth number is already different
+> $1,1,2,3,8,14,42\quad\text{against}\quad1,1,2,5,14,38,120$ | the fourth number is already different
 ~ river
 = 1i1xkhiq | block 7. Reflection of meanders
 Rivers and their mirror images | We count river shapes, where mirror images are the same. | It is the counterpart of Section 5. | turn
@@ -464,7 +464,7 @@ Two new counts | $a(n)$ counts shapes of rivers, and $k^o(p)$ the symmetric ones
 ~ shapes
 = 1px0qd0z | a(2p)=\frac{m(2p)+m(p)}2,\qquad a(2p+1)=\frac{m(2p+1)+2k^o(p)}4.
 Two formulas | For an even number of bridges: $a(4)=\frac{m(4)+m(2)}2=\frac{3+1}2=2$. For an odd number the denominator is 4, because more changes are allowed. | They have the same structure as the formula for $b(n)$. | turn
-> a(5)=\frac{8+2\cdot2}4=3 | five bridges, with $k^o(2)=2$
+> $a(5)=\frac{8+2\cdot2}4=3$ | five bridges, with $k^o(2)=2$
 ~ shapes
 = 1j588ii2v | For a river with 2p bridges only one change gives a river again: the m
 Even number of bridges | If you turn the map over, the source is on the wrong side. Only a reflection together with a change of direction gives a proper river. | So there is just one possible change. | river
@@ -472,7 +472,7 @@ Even number of bridges | If you turn the map over, the source is on the wrong si
 ~ shapes
 = 13zzgz310 | So a shape has 2 rivers, or 1 if it is symmetric.
 Two or one | A usual shape stands for two rivers, a symmetric one for a single river. | We count both kinds separately. | turn
-> 2+1=3=m(4) | four bridges: one shape with two rivers and one with a single river
+> $2+1=3=m(4)$ | four bridges: one shape with two rivers and one with a single river
 ~ shapes
 = 4w43631i | A symmetric river crosses the mirror exactly once, as in Theorem 4.
 The mirror stands upright | The river meets the mirror at exactly one place, by the same argument as for stamps. | So it consists of two mirror-image halves. | turn
@@ -484,7 +484,7 @@ The western half | It is a river with half as many bridges that ends at the mirr
 ~ river
 = 1chxgyz19 | So there are m(p) symmetric rivers, and a(2p)=\frac{m(2p)-m(p)}2+m(p) 
 Add up | Shapes with two rivers: $\frac{m(2p)-m(p)}2$. Symmetric shapes: $m(p)$. The sum is $\frac{m(2p)+m(p)}2$. | The first formula is proved. | turn
-> a(6)=\frac{m(6)+m(3)}2=\frac{14+2}2=8 | six bridges
+> $a(6)=\frac{m(6)+m(3)}2=\frac{14+2}2=8$ | six bridges
 ~ shapes
 = 4z48yg1l | Now all changes give rivers again: turning over, renumbering and both.
 Odd number of bridges | Now the ends are on different sides, and all three changes produce a proper river. | It is the same situation as for blank stamps. | river
@@ -492,7 +492,7 @@ Odd number of bridges | Now the ends are on different sides, and all three chang
 ~ shapes
 = 6p4idgy | A shape has 4 rivers, or 2 if it is symmetric.
 Four or two | As in Section 5. | The same division by 4 appears. | turn
-> 4+2+2=8=m(5) | the three shapes with five bridges
+> $4+2+2=8=m(5)$ | the three shapes with five bridges
 ~ shapes
 = 1hd6spi1f | The symmetric ones are the symmetric piles with both ends out.
 The symmetric ones | They correspond to symmetric piles whose ends are both free. | So $k^o(p)$ appears. | turn
@@ -507,11 +507,11 @@ How fast do the numbers grow? | There is no formula, but we can say how quickly 
 ~ bounds
 = bqquxd1f | The numbers r(n)^{1/n} approach a limit \lambda , and 2.9\lt\lambda\le
 A growth factor exists | The $n$-th root of $r(n)$ is the average factor per stamp. The theorem says that this average settles down to one number $\lambda$, and that it lies between 2.9 and 4. | It makes “exponential growth” precise. | speed
-> \sqrt[45]{r(45)}\approx2.9166 | the best lower bound from the table
+> $\sqrt[45]{r(45)}\approx2.9166$ | the best lower bound from the table
 ~ bounds
 = wpcj3g14 | The numbers t(n) and b(n) have the same growth factor.
 The same for the relatives | $t(n)=n\,r(n)$ and $b(n)$ is about a quarter of $t(n)$. Factors like $n$ or $\frac14$ disappear when you take the $n$-th root. | One growth factor is enough for all of them. | speed
-> \sqrt[n]{n}\to1 | for $n=100$ it is 1.047, for $n=1000$ only 1.007
+> $\sqrt[n]{n}\to1$ | for $n=100$ it is 1.047, for $n=1000$ only 1.007
 ~ speed
 = 139pvtt1j | Take a folding of p stamps and one of q stamps, both with stamp 1 on t
 Glue two foldings together | We start with a short pile and another one. | The aim is to make one long folding from two short ones. | grow
@@ -527,7 +527,7 @@ Join them | The second strip begins with its top stamp, which lies right below t
 ~ hang
 = l2vb9x12 | We get a folding of p+q stamps with stamp 1 on top.
 A longer folding | It has $p+q$ stamps and stamp 1 is still on top. | We have built a member of the next count. | grow
-> 4+3=7 | stamps in the picture
+> $4+3=7$ | stamps in the picture
 ~ hang
 = 1x6v1cws | The two parts can be read off again.
 Nothing is lost | Cut the long strip after $p$ stamps and you get the two parts back. | So different pairs give different results. | grow
@@ -535,7 +535,7 @@ Nothing is lost | Cut the long strip after $p$ stamps and you get the two parts 
 ~ hang
 = 1kcnmb9a | r(p)\,r(q)\leq r(p+q).
 The growth inequality | There are at least as many long foldings as pairs of short ones. Example: $r(4)\,r(3)=4\cdot2=8\le r(7)=66$. | It is the kind of inequality that forces a growth factor to exist. | speed
-> r(4)\,r(3)=4\cdot2=8\leq66=r(7) | the example in the picture
+> $r(4)\,r(3)=4\cdot2=8\leq66=r(7)$ | the example in the picture
 ~ hang
 = aihwdj14 | On each side the folds form arcs that do not cross.
 An upper bound | Now we want to show that there are not too many foldings. We look at the arcs on one side only. | The idea: describe a folding by few symbols. | cross
@@ -547,7 +547,7 @@ A code for the arcs | Going down the pile, note “arc begins” or “arc ends�
 ~ brackets
 = 22xldn19 | On each side there are at most 2^n\cdot n^2 possibilities.
 Count the codes | Two symbols at $n$ places give $2^n$. At most two places have no arc, which gives at most $n^2$ more choices. | One side has few possibilities. | speed
-> 2\cdot2\cdots2=2^n | two symbols at each of $n$ places
+> $2\cdot2\cdots2=2^n$ | two symbols at each of $n$ places
 ~ brackets
 = 1djdz4r1d | The two sides determine the strip, except for its direction.
 Two sides are enough | If you know the arcs on both sides you can follow the strip from one end to the other. | So a folding has at most as many possibilities as pairs of codes. | fold
@@ -555,12 +555,12 @@ Two sides are enough | If you know the arcs on both sides you can follow the str
 ~ brackets
 = 1u0zxynt | So t(n)\leq2n^4\cdot4^n , and \lambda\leq4 .
 The upper bound | $2^n\cdot2^n=4^n$, and the factor $2n^4$ disappears in the $n$-th root. | So $\lambda$ is at most 4. | speed
-> \sqrt[n]{2n^4\cdot4^n}=4\cdot\sqrt[n]{2n^4}\to4 | the factor in front does not matter in the long run
+> $\sqrt[n]{2n^4\cdot4^n}=4\cdot\sqrt[n]{2n^4}\to4$ | the factor in front does not matter in the long run
 ~ bounds
 = txmdeyt | By Fekete’s lemma \lambda\geq r(45)^{1/45} .
 The lower bound | A general lemma says: from the inequality above, each single value $r(n)^{1/n}$ is already a lower bound for the limit. | So one large computed value gives a bound. | speed
 + The reason: hang the same block of 45 stamps into itself again and again. Each block multiplies the number by $r(45)$.
-> r(45)^k\leq r(45k) | from the inequality, used $k-1$ times
+> $r(45)^k\leq r(45k)$ | from the inequality, used $k-1$ times
 ~ hang
 = 1r9p4xpz | The table has r(45)=830776205506531894760 .
 A computed value | It has 21 digits and was found by a computer with the method of Section 11. | The larger the $n$, the better the bound. | speed
@@ -568,7 +568,7 @@ A computed value | It has 21 digits and was found by a computer with the method 
 ~ speed
 = qitzwo2f | Its 45th root is 2.916\ldots The numbers t(n)=n\,r(n) and b(n) , which
 Take the root | $2.916^{45}$ is about this number. So $\lambda$ is at least 2.916. The other two sequences have the same factor, as they differ only by small factors. | The theorem is proved. | speed
-> \frac{t(n)}4\leq b(n)\leq t(n) | a fixed factor disappears in the root
+> $\frac{t(n)}4\leq b(n)\leq t(n)$ | a fixed factor disappears in the root
 ~ bounds
 = y2bo1gc | What is \lambda ?
 The exact value | We know that it lies between 2.916 and 4. | It is natural to ask for more digits. | speed
@@ -580,11 +580,11 @@ An old guess | Lunnon looked at the first values and thought of a simple fractio
 ~ speed
 = 1655ak034 | The paper by Jensen and Guttmann on which it relies gives a sharper va
 A better estimate | Jensen and Guttmann used much longer tables and a careful analysis. The uncertainty concerns only the sixth decimal. | It is not a proof, but very convincing. | speed
-> 3.501837\pm0.000003 | the estimate with its uncertainty
+> $3.501837\pm0.000003$ | the estimate with its uncertainty
 ~ speed
 = 5b10bkl | So exactly 3.5 does not fit.
 The guess is wrong | 3.501837 differs from 3.5 by far more than the uncertainty. | So the paper repeats a guess that the data contradict. | speed
-> 3.501837-3.5=0.001837 | about 600 times the uncertainty
+> $3.501837-3.5=0.001837$ | about 600 times the uncertainty
 + This is strong numerical evidence, not a proof.
 ~ speed
 = 8s6oke2d | Physicists expect the more precise forms r(n)\approx K\lambda^n/n^{\ba
@@ -604,7 +604,7 @@ More precise numbers | They come from the same careful analysis. | We can compar
 ~ twins
 = 16n9s1jo | The difference is about 1.367 .
 They do not agree | $3.4208-2.0537=1.3671$, and not 1. | So the suggestion is probably wrong. | speed
-> 3.4208-2.0537=1.3671 | the power of $n$ in the quotient $r(n)/m(n)$
+> $3.4208-2.0537=1.3671$ | the power of $n$ in the quotient $r(n)/m(n)$
 ~ twins
 = aas6m31g | In the range of the table the two curves can hardly be told apart.
 Why it was not noticed | $n\ln n$ and $n^{1.367}$ look almost the same for small $n$. | A warning: a good fit is not a proof. | speed
@@ -623,12 +623,12 @@ Likely but not proved | The numbers behave smoothly in all tables. | An honest p
 + For example the sequence $1,1,2,2,4,4,8,8,\dots$ has roots with a limit, but its quotients jump between 1 and 2.
 = lrl9q62y | What follows without it: there are infinitely many n for which the sha
 What is certain | At least for infinitely many $n$ the share of free ends is as small as we like. Otherwise the growth factor could not exist. | It is a weaker but proved statement. | speed
-> \frac{t^o(n)}{t(n)}=\frac{r(n+1)}{n\,r(n)} | the share of free ends, by Theorem 3
+> $\frac{t^o(n)}{t(n)}=\frac{r(n+1)}{n\,r(n)}$ | the share of free ends, by Theorem 3
 + If it stayed above a fixed number, $r(n+1)/r(n)$ would grow like $n$, and that contradicts the bound 4.
 ~ locked
 = 1pweha033 | In numbers: for 10 stamps 30 percent of the foldings have the last sta
 Some numbers | The share falls slowly: 30, 16, 8 percent. | It agrees with the expectation. | grow
-> \frac{r(11)}{10\,r(10)}=\frac{4210}{14060}\approx0.30 | ten stamps
+> $\frac{r(11)}{10\,r(10)}=\frac{4210}{14060}\approx0.30$ | ten stamps
 ~ locked
 = ykkpkt10 | block 9. Numerical checks and open problems
 Checks and questions | What was tested and what nobody knows. | It shows the limits of our knowledge. | speed
@@ -659,8 +659,8 @@ Above and below | Cut the loop along the road. The upper part consists of $p$ ar
 ~ arches
 = 1wp7lff1l | The number of such systems is the Catalan number C_p=\frac1{p+1}\binom
 Counting arch systems | For $p=2$ there are $C_2=2$: two arches side by side or one inside the other. For $p=3$ there are 5. | Catalan numbers count many things in mathematics. | river
-> C_3=\frac14\binom63=\frac{20}4=5 | three arches
-> C_4=\frac15\binom84=\frac{70}5=14 | four arches
+> $C_3=\frac14\binom63=\frac{20}4=5$ | three arches
+> $C_4=\frac15\binom84=\frac{70}5=14$ | four arches
 ~ arches
 = zhev6t20 | Conversely, a pair of arch systems gives a river exactly if the arches
 Not every pair works | Put an upper and a lower system together: you may get one loop or several separate ones. | Only pairs with a single loop are rivers. | river
@@ -668,11 +668,11 @@ Not every pair works | Put an upper and a lower system together: you may get one
 ~ arches
 = nw9r5xw | For all p\geq1 we have C_p\leq m(2p-1)\leq C_p^2 .
 Two bounds | For $p=3$: $5\le8\le25$. | The proposition says it for all $p$. | river
-> 14\leq42\leq196 | $p=4$
+> $14\leq42\leq196$ | $p=4$
 ~ arches
 = 1a2eavb13 | There are C_p^2 pairs, which gives the upper bound.
 The upper bound | There are $C_p$ choices above and $C_p$ below. | It is immediate. | river
-> 5\cdot5=25 | all squares in the picture for $p=3$
+> $5\cdot5=25$ | all squares in the picture for $p=3$
 ~ arches
 = fkuimh2t | For the lower bound we show by induction that for each system above th
 The lower bound | We show that each upper system can be completed to a single loop by a suitable lower system. | Then there are at least $C_p$ loops. | river
@@ -680,7 +680,7 @@ The lower bound | We show that each upper system can be completed to a single lo
 ~ arches
 = 14p35lcg | For p=1 this is clear.
 The first case | One arch above and one below form a circle. | The induction can start. | river
-> C_1=1\leq m(1)=1\leq1 | one arch
+> $C_1=1\leq m(1)=1\leq1$ | one arch
 = 1y3nom71s | The upper system contains an arch that joins two neighbouring points i
 Find a small arch | An innermost arch has no points under it, so it joins two neighbours. | Such an arch always exists. | river
 + Look for the narrowest arch. If something were under it, that would be narrower still.
@@ -719,7 +719,7 @@ Rivers per bridge | The growth factor for rivers is not known exactly either. | 
 ~ bounds
 = h6pv5q1s | Numerical studies give about 12.2629 for two bridges, that is about 3.
 A numerical value | $\sqrt{12.2629}\approx3.502$. It agrees with the estimate for stamps. | Both problems have the same growth factor. | speed
-> 3.501837^2\approx12.2629 | the two estimates agree
+> $3.501837^2\approx12.2629$ | the two estimates agree
 ~ bounds
 = 19e01xp2m | Di Francesco, Golinelli and Guitter conjectured an exact power law wit
 A prediction from physics | Three physicists used a theory of random surfaces to predict the exact power of $n$. | It is a remarkable link between a puzzle and physics. | speed
@@ -734,7 +734,7 @@ A clever way to count | How can one know $r(45)$, a number with 21 digits? | Cer
 ~ sweep
 = 7ml7yf14 | Listing all foldings of 30 stamps is impossible.
 Too many to list | For 30 stamps there are more than $10^{12}$ foldings with stamp 1 on top. | We need a method that counts without listing. | speed
-> r(30)\approx1.28\cdot10^{13} | even a million per second would take about 150 days
+> $r(30)\approx1.28\cdot10^{13}$ | even a million per second would take about 150 days
 ~ speed
 = e6bil53z | The effective method cuts the picture of the river by a vertical line 
 Cut the picture | Move a vertical line across the river from left to right. At each moment remember only which open ends belong together. | Many different pictures share the same memory state. | river

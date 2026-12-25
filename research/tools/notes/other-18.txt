@@ -79,8 +79,8 @@ You always lose | Whatever you do, somewhere three equally spaced numbers have t
 = 11cqjgh1b | With 8 numbers you can still escape: red 1, 2, 5, 6 and blue 3, 4, 7, 
 With 8 you can win | Check the red ones: 1, 2, 5, 6. No three of them have equal gaps. The same is true for 3, 4, 7, 8. | So $w(3)=9$ exactly. | try-0
 + In the activity set the slider to 8: the given colouring has no red mark. Then add the number 9: red and blue both lead to a triple.
-> 1,5,9 | if 9 is red
-> 7,8,9 | if 9 is blue
+> $1,5,9$ | if 9 is red
+> $7,8,9$ | if 9 is blue
 ~ game
 = h5x7tx1u | A list a,a+d,a+2d,\dots with k terms and step d\neq0 is called a progr
 Progressions | For $a=4$, $d=3$, $k=4$ we get $4,7,10,13$. | It is the pattern that has to be avoided. | try-0
@@ -107,13 +107,13 @@ From below | To show that $w(k)$ is large one has to present a long colouring wi
 = x5b4ar1k | For every number c\lt1 and all large enough k we have w(k)\geq c\cdot 
 The theorem | You may choose any constant below 1, for example 0.99. For all large $k$ the bound holds. | It is as good as Berlekamp’s result, but without a condition on $k$. | split
 + $k\,2^{k-1}$ is the same as $\frac12k\,2^k$. So the theorem says that the constant $\frac12$ is almost reached, without any condition on $k$.
-> k=10:\ 10\cdot2^9=5120 | the size that is aimed at
-> k=20:\ 20\cdot2^{19}\approx10{,}500{,}000 | ten steps later: 2000 times as much
+> $k=10:\ 10\cdot2^9=5120$ | the size that is aimed at
+> $k=20:\ 20\cdot2^{19}\approx10{,}500{,}000$ | ten steps later: 2000 times as much
 = 4i8hdz1e | In 1968 Elwyn Berlekamp proved this when k-1 is a prime number.
 The old result | For $k-1=5$, that is $k=6$, his bound is $5\cdot2^5=160$ (more exactly 155). | It worked only for special $k$. | register
 + Primes become rare among large numbers. So for most $k$ Berlekamp’s theorem said nothing directly. This gap is now closed.
-> p=5,\ k=6:\ p(2^p-1)=5\cdot31=155 | the exact form of his bound
-> w(6)=1132 | the true value is larger
+> $p=5,\ k=6:\ p(2^p-1)=5\cdot31=155$ | the exact form of his bound
+> $w(6)=1132$ | the true value is larger
 = 12k6lq61g | Paul Erdős conjectured that w(k)/2^k grows without limit for all k .
 A conjecture of Erdős | He expected that $w(k)$ is larger than any fixed multiple of $2^k$. | Berlekamp’s result shows it only along primes. | split
 + To divide by $2^k$ means: compare with pure doubling. If the quotient grows without limit, $w(k)$ grows faster than doubling.
@@ -121,8 +121,8 @@ A conjecture of Erdős | He expected that $w(k)$ is larger than any fixed multip
 = ldu10qq | The new colouring settles this.
 Settled | The new bound has the factor $k$, which grows without limit. | The conjecture is proved. | split
 + A bound of the form $c\cdot2^k$ would not have been enough. The additional factor $k$ makes the difference.
-> \frac{w(k)}{2^k}\ge\tfrac1{10}k | the version for all $k$
-> k=1000:\ \ge100 | and it goes on growing
+> $\frac{w(k)}{2^k}\ge\tfrac1{10}k$ | the version for all $k$
+> $k=1000:\ \ge100$ | and it goes on growing
 = 1ma96dv17 | It joins several of Berlekamp’s colourings into one.
 One pattern from several | Each prime contributes a small pattern, and together they give a long one. | It is explained in Section 5. | mix
 + For each prime there is one circle. The combined colouring lives on a much larger circle, on which all small ones turn at the same time.
@@ -146,17 +146,17 @@ A stronger condition | Every step must be safe, even if the run passes the start
 = 1t2jupk23 | If a circle with n numbers has a colouring without one-coloured runs o
 Unrolling | Repeat the pattern of the circle $k-1$ times along a line. The line has $(k-1)n$ numbers and no forbidden run. | A circle with 7 places and $k=4$ gives a line with 21 numbers. | wrap
 + In the picture the circle has 7 places and $k=4$. Three laps give 21 numbers. So the line is $k-1$ times as long as the circle.
-> n=7,\ k=4 | the circle from Section 4
-> (k-1)\,n=3\cdot7=21 | unrolled three times
-> w(4)\gt21 | because 21 numbers can still be coloured
+> $n=7,\ k=4$ | the circle from Section 4
+> $(k-1)\,n=3\cdot7=21$ | unrolled three times
+> $w(4)\gt21$ | because 21 numbers can still be coloured
 = 1xiuzaus | Take k terms on the line with step d .
 Take a run on the line | We want to show that it is not in one colour. | We compare it with a run on the circle. | wrap
 + We must show: whichever run you find on the line, it has two colours.
 = bl7z1819 | All of them fit into (k-1)n numbers, so (k-1)d\leq(k-1)n-1 , and d\lt 
 The step is small | The run has to fit on the line. So its step is smaller than the size of the circle. | It is why $k-1$ copies are allowed and not more. | wrap
 + From the first to the last term there are $k-1$ steps. If the step were $n$ or more, these steps alone would be longer than the line.
-> (k-1)d\le(k-1)n-1 | first and last term lie on the line
-> d\lt n | divide by $k-1$
+> $(k-1)d\le(k-1)n-1$ | first and last term lie on the line
+> $d\lt n$ | divide by $k-1$
 = gfrltr19 | So on the circle this is a run with a step between 1 and n-1 .
 Look at it on the circle | The same colours appear when we walk around the circle with this step. | The step is allowed. | wrap
 + Two numbers on the line have the same colour as their places on the circle. So we may think of the run as a walk around the circle.
@@ -185,8 +185,8 @@ The elements | For $p=3$ there are eight: $000,001,010,\dots,111$. | They are th
 = 12tx9zrq | Add them place by place with 1+1=0 .
 Adding | $011+110=101$: compare place by place, and equal digits give 0. | Adding something to itself always gives 0. | register
 + Consequently every element is its own opposite: $x+x=0$. Adding and subtracting are the same thing. This will be very practical.
-> 011+110=101 | place by place
-> 101+110=011 | adding the same list again brings back the first
+> $011+110=101$ | place by place
+> $101+110=011$ | adding the same list again brings back the first
 = 1ebu2ub1v | Multiplying by a special element \alpha means: shift the list one plac
 Multiplying by α | $001$ becomes $010$, and this becomes $100$. | It is what a shift register in a computer does. | register
 + In a computer this is the fastest operation of all. The picture shows it with three switches.
@@ -196,9 +196,9 @@ When a 1 falls out | The digit that leaves on the left is not lost. It is replac
 = khwkyr16 | For p=3 the pattern is 011 , which means \alpha^3=\alpha+1 .
 The pattern for p = 3 | $100$ shifted gives $000$ with a 1 falling out, so the result is $011$. In formulas: $\alpha^3=\alpha+1$. | It fixes the multiplication completely. | register
 + So $\alpha$ is like a new number about which we know only one thing: its third power is itself plus one. Everything else can be calculated from this.
-> \alpha^4=\alpha\cdot\alpha^3=\alpha^2+\alpha | the list $110$
-> \alpha^5=\alpha^3+\alpha^2=\alpha^2+\alpha+1 | the list $111$
-> \alpha^7=1 | after seven steps the circle closes
+> $\alpha^4=\alpha\cdot\alpha^3=\alpha^2+\alpha$ | the list $110$
+> $\alpha^5=\alpha^3+\alpha^2=\alpha^2+\alpha+1$ | the list $111$
+> $\alpha^7=1$ | after seven steps the circle closes
 ~ times
 = 12cn6vi10 | 001,\;010,\;100,\;011,\;110,\;111,\;101,\;\text{and again }001.
 The powers of α | Starting with $001$ we reach all seven lists except $000$ and then start again. | The seven places of the circle correspond to these lists. | register
@@ -229,8 +229,8 @@ We are ready | Everything needed has been prepared. | The rule fits in one line.
 = 16r4kyx1l | Give the place n on the circle the colour c_p(n) : the first digit of 
 The rule for the colours | Take the $n$-th power of $\alpha$ and look at its first digit: 0 or 1. For $p=3$ the colours are $0,0,1,0,1,1,1$. | It is the colouring of the circle. | register
 + Read the gold square in the picture: it always shows the first digit. The row of colours below is exactly the sequence $c_3$.
-> 001,010,100,011,110,111,101 | the powers $\alpha^0,\dots,\alpha^6$
-> 0,\ 0,\ 1,\ 0,\ 1,\ 1,\ 1 | their first digits
+> $001,010,100,011,110,111,101$ | the powers $\alpha^0,\dots,\alpha^6$
+> $0,\ 0,\ 1,\ 0,\ 1,\ 1,\ 1$ | their first digits
 = 1epfohvs | block 4. Berlekamp’s construction
 Why it works | We show that runs of $p+1$ equal colours are impossible. | It is a short argument with dimensions. | wall
 + The proof has a single idea: in a one-coloured run the differences of neighbours would all lie on one side, but they point in too many directions.
@@ -254,8 +254,8 @@ Take a run | It has $p+1$ terms. | We look at the elements that belong to it. | 
 = tmsf9q2a | The elements at these places are \beta,\beta\gamma,\dots,\beta\gamma^p
 Geometric sequence | Adding $d$ to the place means multiplying the element by $\gamma=\alpha^d$. | An arithmetic run becomes a geometric one. | wall
 + An equal step in the places becomes an equal factor in the elements. So an arithmetic sequence turns into a geometric one.
-> \alpha^{a+d}=\alpha^a\cdot\alpha^d=\beta\gamma | one step
-> \alpha^{a+2d}=\beta\gamma^2 | two steps
+> $\alpha^{a+d}=\alpha^a\cdot\alpha^d=\beta\gamma$ | one step
+> $\alpha^{a+2d}=\beta\gamma^2$ | two steps
 ~ times
 = 1fg7y9h14 | Since d is not a multiple of 2^p-1 , we have \gamma\neq1 .
 The factor is not 1 | $\gamma=1$ would mean that the step goes around the circle exactly. | It was excluded. | wall
@@ -266,8 +266,8 @@ Suppose it is one-coloured | We look for a contradiction. | Both colours are tre
 = 1vpyj5j21 | Take neighbours and subtract: \beta\gamma^{j+1}-\beta\gamma^j=\beta(\g
 Subtract neighbours | The common factor $\beta(\gamma-1)$ can be taken out. | We get $p$ new elements. | wall
 + Subtracting neighbours removes the influence of the colour. In the activity the differences stand on the right.
-> \beta\gamma^{j+1}-\beta\gamma^j | two neighbours of the run
-> =\beta\gamma^j(\gamma-1) | take out the common factor
+> $\beta\gamma^{j+1}-\beta\gamma^j$ | two neighbours of the run
+> $=\beta\gamma^j(\gamma-1)$ | take out the common factor
 ~ subtract
 = gmn6cf18 | If all were in the wall, the differences are in the wall.
 All in the wall | The wall is closed under subtracting. | So the differences are in the wall. | wall
@@ -287,8 +287,8 @@ How many | From $p+1$ terms we get $p$ differences. | It is exactly the dimensio
 = 1cl5dt12m | If some sum of them were 0, we could divide by \beta(\gamma-1) and get
 Are they independent? | A sum that is 0 would give an equation of degree at most $p-1$ for $\gamma$. | It would be a short equation. | wall
 + Example with $p=3$: if the first and the third difference were equal, we would have $1+\gamma^2=0$, an equation of degree 2.
-> \beta(\gamma-1)\bigl(e_0+e_1\gamma+\dots+e_{p-1}\gamma^{p-1}\bigr)=0 | a sum of some differences
-> f(\gamma)=0 | the factor in front is not 0
+> $\beta(\gamma-1)\bigl(e_0+e_1\gamma+\dots+e_{p-1}\gamma^{p-1}\bigr)=0$ | a sum of some differences
+> $f(\gamma)=0$ | the factor in front is not 0
 = vx5kfmn | By fact 3 this is impossible.
 No | Such an equation does not exist. | So the differences are independent. | wall
 + Since $\gamma$ is not 0 or 1, the shortest equation for it has degree $p$, not $p-1$.
@@ -303,7 +303,7 @@ Contradiction | The list $100$ is not in the wall. | The theorem is proved. | wa
 = u49njj11 | For k=p+1 the unrolling lemma gives w(p+1)\gt p\,(2^p-1) .
 Back to the line | We unroll the circle $p$ times. | It gives Berlekamp’s bound. | wrap
 + The factor $p$ is $k-1$: that many laps are possible.
-> k=p+1:\ (k-1)(2^p-1)=p(2^p-1) | insert into the lemma
+> $k=p+1:\ (k-1)(2^p-1)=p(2^p-1)$ | insert into the lemma
 = 160cl86x | For example w(4)\gt21 , w(6)\gt155 and w(8)\gt889 .
 Numbers | $3\cdot7=21$, $5\cdot31=155$, $7\cdot127=889$. The true value of $w(4)$ is 35. | The bound is good but not exact. | wrap
 + For $k=4$ the bound 21 is not far from the truth 35. For larger $k$ the distance grows.
@@ -326,8 +326,8 @@ One circle for all | Each place has a position on each of the small circles. | W
 = mqe6uty | c(n)=c_{p_1}(n)+c_{p_2}(n)+\dots+c_{p_t}(n)\qquad\text{with }1+1=0.
 Add the colours | Two switches that control one lamp: pressing either of them changes the light. | It is the rule for the combined colour. | mix
 + With two primes: equal colours give 0, different colours give 1. In the picture compare the two upper rows with the row “mix”.
-> 0+0=0,\ 1+1=0 | equal: colour 0
-> 0+1=1,\ 1+0=1 | different: colour 1
+> $0+0=0,\ 1+1=0$ | equal: colour 0
+> $0+1=1,\ 1+0=1$ | different: colour 1
 = 12pohkm1r | The circle with Q places and the colours c(n) has no one-coloured run 
 The theorem | For 3 and 5: 217 places and no run of 9 equal colours. | With one prime it is Berlekamp’s theorem. | mix
 + One would fear that mixing creates new long runs. It does not: the allowed length is just the sum of the single ones.
@@ -368,8 +368,8 @@ The smallest polynomial | Among all polynomials that vanish at $\gamma_p$ take t
 = k0ger61j | Its degree is p by facts 2 and 3, it cannot be factored, and it divide
 Its properties | Its degree is exactly $p$. | $f$ is a multiple of it. | mix
 + If it could be factored, one of the factors would vanish at $\gamma_p$ and be shorter. And if you divide $f$ by it with a remainder, the remainder must be 0.
-> f=q\cdot m_p+r | division with remainder, $r$ shorter than $m_p$
-> r(\gamma_p)=0\Rightarrow r=0 | nothing shorter vanishes there
+> $f=q\cdot m_p+r$ | division with remainder, $r$ shorter than $m_p$
+> $r(\gamma_p)=0\Rightarrow r=0$ | nothing shorter vanishes there
 ~ toolong@1
 = 54co9517 | For different primes the m_p have different degrees.
 All different | Different primes mean different degrees. | It is why the primes must be different. | mix
@@ -382,8 +382,8 @@ Their product divides f | They have no common factors, like different prime numb
 = 1ow268c10 | The product has degree \sigma , more than f has.
 Too long | The degrees add up to $\sigma$, but $f$ has degree at most $\sigma-1$. | It is not possible. | mix
 + In the picture the three pieces of length 2, 3 and 5 are longer than the bar above them.
-> 2+3+5=10 | the degree of the product
-> 10\gt9 | longer than $f$
+> $2+3+5=10$ | the degree of the product
+> $10\gt9$ | longer than $f$
 ~ toolong@3
 = fk1ya1k | This is a contradiction.
 Contradiction | The assumption was wrong. | The lemma is proved. | mix
@@ -412,8 +412,8 @@ If all stood still | Then $d$ could be divided by each $2^p-1$. | We compare wit
 = bz6lyw26 | These numbers have no common factors, because \gcd(2^a-1,2^b-1)=2^{\gc
 No common factors | For example $\gcd(7,31)=1$. | It follows from a nice formula for such numbers. | mix
 + The rule for the common divisor says: divide the exponents instead of the numbers.
-> \gcd(2^3-1,2^5-1)=2^{\gcd(3,5)}-1 | the rule for 7 and 31
-> =2^1-1=1 | different primes have the common divisor 1
+> $\gcd(2^3-1,2^5-1)=2^{\gcd(3,5)}-1$ | the rule for 7 and 31
+> $=2^1-1=1$ | different primes have the common divisor 1
 = e4zlpt11 | So d would be a multiple of Q , which we excluded.
 So d would be a multiple of Q | It was excluded at the beginning. | At least one circle moves. | mix
 + If a number is divisible by 3, by 7 and by 31, it is divisible by $3\cdot7\cdot31=651$, because these numbers have no common factors.
@@ -466,8 +466,8 @@ Which primes should we take? | The size of the circle depends on the choice. | W
 = 54umbg1i | For primes with sum s=k-1 the circle has Q=2^{k-1}(1-2^{-p_1})\cdots(1
 How large the circle is | $2^{p_1}\cdot2^{p_2}\cdots=2^{k-1}$, and each factor $1-2^{-p}$ is a small loss. For the prime 2 it is $\frac34$, for 7 it is $\frac{127}{128}$. | Compare with the ideal $2^{k-1}$. | split
 + In the activity you can switch primes on and off and see how much of $2^{k-1}$ is left.
-> (2^3-1)(2^5-1)=7\cdot31=217 | the primes 3 and 5
-> 2^8\cdot\tfrac78\cdot\tfrac{31}{32}=217 | the same with loss factors
+> $(2^3-1)(2^5-1)=7\cdot31=217$ | the primes 3 and 5
+> $2^8\cdot\tfrac78\cdot\tfrac{31}{32}=217$ | the same with loss factors
 ~ loss
 = 1uhp654z | The loss is small when all primes are large.
 Large primes are better | The loss for a large prime is tiny. | It suggests a strategy. | split
@@ -480,7 +480,7 @@ Few and large | Few factors and each close to 1. | The next result uses a simple
 = 1lgpdb7x | For every k\geq3 we have w(k)\gt\frac1{10}\,k\,2^k .
 A bound for every k | For $k=10$: more than $1024$. | The constant is not the best, but there is no exception. | split
 + A result for “every $k$” is worth more than one for “large $k$”, because one can use it for a concrete number.
-> k=20:\ \tfrac1{10}\cdot20\cdot2^{20}\approx2{,}100{,}000 | a concrete value
+> $k=20:\ \tfrac1{10}\cdot20\cdot2^{20}\approx2{,}100{,}000$ | a concrete value
 = 19kb2ut1i | As long as n\geq2 , choose a prime p with n/2\lt p\leq n and replace n
 Be greedy | For $n=20$ take a prime between 10 and 20, say 19. One is left. For $n=16$: take 13, then 3 is left, take 3. | Always take a prime larger than half. | split
 + The method is called <b>greedy</b>: always take the largest piece. It is not the best one, but it is easy to control.
@@ -491,8 +491,8 @@ Such a prime exists | It is a famous theorem from 1852. | So we never get stuck.
 = 12ld6mh13 | The rest is smaller than n/2 and so smaller than p .
 The rest is small | At least half of $n$ has been used. | The process is fast. | split
 + If you eat more than half of a cake each time, the rest is always smaller than the last piece.
-> p\gt\tfrac n2 | choice of the prime
-> n-p\lt\tfrac n2\lt p | so the rest is smaller than $p$
+> $p\gt\tfrac n2$ | choice of the prime
+> $n-p\lt\tfrac n2\lt p$ | so the rest is smaller than $p$
 = 1gzduwc1e | Hence the next prime is smaller, and all primes are different.
 No prime twice | The next one is at most the rest, which is smaller than the last prime. | It is needed for the theorem. | split
 + This is important, because the theorem needs different primes.
@@ -512,9 +512,9 @@ The total loss | $\frac34\cdot\frac78\cdot\frac{31}{32}\cdot\frac{127}{128}\cdot
 = dbu7n21d | w(k)\gt(k-1)\cdot0.63\cdot2^{k-2}=0.1575\,\frac{k-1}k\cdot k\,2^k\geq0
 The final calculation | Unrolling gives the factor $k-1$. The fraction $\frac{k-1}k$ is at least $\frac23$. | $0.1575\cdot\frac23=0.105$, a little more than $\frac1{10}$. | split
 + In every step the estimate becomes a little smaller but simpler. That is the usual price of a clean formula.
-> 0.63\cdot2^{k-2}=\tfrac{0.63}4\,2^k=0.1575\cdot2^k | rewrite the power
-> \tfrac{k-1}k\ge\tfrac23\ \text{for }k\ge3 | the smallest value is at $k=3$
-> 0.1575\cdot\tfrac23=0.105\gt\tfrac1{10} | the constant
+> $0.63\cdot2^{k-2}=\tfrac{0.63}4\,2^k=0.1575\cdot2^k$ | rewrite the power
+> $\tfrac{k-1}k\ge\tfrac23\ \text{for }k\ge3$ | the smallest value is at $k=3$
+> $0.1575\cdot\tfrac23=0.105\gt\tfrac1{10}$ | the constant
 = wye6io22 | To reach the best constant \frac12 we need primes that add up to exact
 For the best constant | We must hit $k-1$ exactly and avoid small primes. | It needs a deep theorem. | split
 + Compared with the greedy method we lose neither the factor 2 nor the factor 0.63.
@@ -541,7 +541,7 @@ Combine two results | The circle comes from Theorem 5, the line from Lemma 2. | 
 = 1qq9a0h1u | Divided by k\,2^{k-1} this is at least \frac{k-1}k(1-2^{-k/5})^4 , whi
 Close to 1 | For $k=100$ each factor is $1-2^{-20}$, about $0.999999$. | So each constant below 1 is reached for large $k$. | split
 + Two factors approach 1: the fraction $\frac{k-1}k$ slowly, the power extremely fast.
-> k=100:\ \tfrac{99}{100}\cdot(1-2^{-20})^4\approx0.99 | already close to 1
+> $k=100:\ \tfrac{99}{100}\cdot(1-2^{-20})^4\approx0.99$ | already close to 1
 = 11z3oz0r | block 7. Extending the colouring
 A few more numbers | The line can be made a little longer. | It is a small extra. | wrap
 + This is a small additional observation, not a new main result.
@@ -609,13 +609,13 @@ A larger system | There is a field in which the polynomial $x^{2^p}-x$ has all i
 = 7jqt8a13 | Its derivative is -1 , so it has 2^p different zeros.
 All zeros are different | A double zero would also be a zero of the derivative. But the derivative is $-1$ and never 0. | So there are $2^p$ zeros. | register
 + The derivative of $x^{2^p}$ is $2^p\,x^{2^p-1}$, and $2^p$ is 0 in a system with $1+1=0$. Only the derivative of $-x$ is left.
-> (x^{2^p}-x)'=2^p\,x^{2^p-1}-1 | the usual rule
-> =0-1=-1 | since $2=0$
+> $(x^{2^p}-x)'=2^p\,x^{2^p-1}-1$ | the usual rule
+> $=0-1=-1$ | since $2=0$
 = 1f91ehv2q | Since (x+y)^2=x^2+y^2 in characteristic two, the zeros are closed unde
 The zeros form a system | Squaring respects addition when $1+1=0$: $(x+y)^2=x^2+2xy+y^2=x^2+y^2$. | So sums and products of zeros are zeros. | register
 + The picture shows why the mixed term disappears: two equal rectangles cancel. Repeat this $p$ times and you get $(x+y)^{2^p}=x^{2^p}+y^{2^p}$.
-> x^{2^p}=x,\ y^{2^p}=y | two zeros
-> (x+y)^{2^p}=x^{2^p}+y^{2^p}=x+y | so $x+y$ is a zero too
+> $x^{2^p}=x,\ y^{2^p}=y$ | two zeros
+> $(x+y)^{2^p}=x^{2^p}+y^{2^p}=x+y$ | so $x+y$ is a zero too
 ~ square
 = 11q2n7ip | They form the field \mathbb F_{2^p} .
 Property 1 | We have found a field with $2^p$ elements. | The first claim is proved. | register
@@ -636,8 +636,8 @@ Step 3 | So the $m$-th power of every element is 1. | They are all zeros of one 
 = 18t3ah14 | This equation has at most m solutions, hence m=2^p-1 .
 Step 4 | A polynomial of degree $m$ has at most $m$ zeros. So $m$ cannot be smaller than $2^p-1$. | There is an element whose powers give everything. | register
 + And $m$ cannot be larger, since there are only $2^p-1$ elements. So one element runs through all of them, and we call it $\alpha$.
-> 2^p-1\le m | the number of zeros
-> m\le2^p-1 | an order is at most the size of the group
+> $2^p-1\le m$ | the number of zeros
+> $m\le2^p-1$ | an order is at most the size of the group
 = 1c7fh7q23 | Let \gamma\neq0,1 , and let g be the polynomial of smallest degree e o
 Property 4, step 1 | $e$ is the degree of the shortest equation for $\gamma$. | We want to show $e=p$. | register
 + We want to show $e=p$. Then every shorter equation is impossible, and this is fact 3.
@@ -667,8 +667,8 @@ Seven places | Red and blue around a circle with 7 places. | You can draw it. | 
 = l77esox | For step 1 the longest runs are 0,0 and 1,1,1 .
 Step 1 | Going around in steps of 1 the longest runs are two 0s and three 1s. | So there are no four equal neighbours. | wrap
 + The runs may pass the starting point: after place 6 comes place 0.
-> 0,0,1,0,1,1,1 | places 0 to 6
-> \text{places }4,5,6:\ 1,1,1 | the longest run, 3 terms
+> $0,0,1,0,1,1,1$ | places 0 to 6
+> $\text{places }4,5,6:\ 1,1,1$ | the longest run, 3 terms
 = 1miezcy2v | The other steps give nothing new: multiplying the places by 2 only shi
 Other steps | Doubling the places gives the same pattern, only turned. Going backwards reverses it. | So all six steps are covered. | wrap
 + The reason is the squaring rule: $\alpha^{2n}=(\alpha^n)^2$, and squaring is compatible with adding. So one has to test only a few steps.
@@ -690,9 +690,9 @@ Toss a coin | Each number gets its colour by chance. | We ask whether a good col
 = 124l3z72c | There are at most \frac{N^2}{2(k-1)} progressions of length k , and ea
 Count the dangers | Each run of $k$ numbers is in one colour with probability $2\cdot2^{-k}$. | Multiply by the number of runs. | try-1
 + There are about $\frac{N}{k-1}$ possible steps and at most $N$ starts, and on average half of them fit.
-> \tfrac{N^2}{2(k-1)}\cdot2\cdot2^{-k} | number of runs times probability
-> =\tfrac{N^2}{(k-1)2^k}\lt1 | the condition
-> N\lt\sqrt{(k-1)2^k} | solve for $N$
+> $\tfrac{N^2}{2(k-1)}\cdot2\cdot2^{-k}$ | number of runs times probability
+> $=\tfrac{N^2}{(k-1)2^k}\lt1$ | the condition
+> $N\lt\sqrt{(k-1)2^k}$ | solve for $N$
 = 8vitfk1t | If the product is less than 1, some colouring has no monochromatic pro
 When success is possible | If the expected number of bad runs is below 1, some colouring has none. | It is the probabilistic method of Erdős. | try-1
 + If on average fewer than one run is bad, there must be a colouring with none at all. Otherwise the average would be at least 1.
@@ -721,8 +721,8 @@ The other side | For upper bounds very little is known. | The next lines show ho
 = 1u0g3n8o | Gowers proved w(k)\leq2^{2^{2^{2^{2^{k+9}}}}} .
 Gowers’s bound | Even for $k=3$ the number is far too large to write down, although $w(3)=9$. | It was a great success all the same. | explore
 + Timothy Gowers received the Fields Medal in 1998, among other things for the methods behind this result.
-> k=3:\ 2^{12}=4096 | the highest exponent
-> 2^{4096} | already a number with 1234 digits, and three more powers follow
+> $k=3:\ 2^{12}=4096$ | the highest exponent
+> $2^{4096}$ | already a number with 1234 digits, and three more powers follow
 = 1yo64o3p | Graham asked whether w(k)\lt2^{k^2} .
 A hope | Graham offered a prize for a proof of this much smaller bound. | It is open. | explore
 + For $k=6$ this would be $2^{36}$, about 69 billion, compared with the true value 1132.

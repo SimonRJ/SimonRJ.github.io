@@ -93,7 +93,7 @@ The shape | For $\mu=(3,2)$ draw three boxes in the bottom row and two boxes abo
 ~ build
 = 1jg1um5l | Write a number in each box.
 A filling | The numbers can be any of $1,2,3,\dots$, and repeats are allowed. There is no rule about their order. | All fillings count, but with different scores. | try-1
-> 4^5=1024 | fillings of five boxes with the numbers 1 to 4
+> $4^5=1024$ | fillings of five boxes with the numbers 1 to 4
 ~ build
 = hdfhz1i | We read the boxes row by row from the top, each row from left to right
 Reading order | Start in the top row on the left, go right, and continue with the row below, as when reading a book. | It decides which of two boxes comes first. | scores
@@ -105,7 +105,7 @@ Two scores | One looks at columns, the other mainly at rows. | They will be exch
 ~ build
 = 5c2r4i1n | maj: look at each box whose number is larger than the number just belo
 The score maj, step 1 | Compare each box with the one directly below. If the upper number is larger, we have found something. Boxes in the bottom row have nothing below and are ignored. | It is the score that belongs to the columns. | scores
-> 2\text{ above }1:\ 2\gt1 | a descent in the picture
+> $2\text{ above }1:\ 2\gt1$ | a descent in the picture
 ~ build
 = 131tcrhi | Such a box is a descent.
 Descents | Going down from such a box, the number gets smaller. So 5 above 3 is a descent, and 3 above 3 is not. | The word is used in the rest of the paper. | scores
@@ -113,7 +113,7 @@ Descents | Going down from such a box, the number gets smaller. So 5 above 3 is 
 ~ build
 = 1km9amp1b | It scores 1 point, plus 1 for each box above it in its column.
 The score maj, step 2 | A descent with two boxes above it scores $1+2=3$ points. A descent in the top box of its column scores 1. | Adding the points of all descents gives maj. | scores
-> 1+0=1,\quad1+1=2,\quad1+2=3 | scores with 0, 1 or 2 boxes above
+> $1+0=1,\quad1+1=2,\quad1+2=3$ | scores with 0, 1 or 2 boxes above
 ~ build
 = fsi9zn2n | inv: a box attacks the boxes to its right in its own row, and the boxe
 The score inv, step 1 | A box can attack in two directions: along its own row to the right, and in the next row down, but only further left. All attacked boxes come later in reading order. | It is the score that belongs mostly to the rows. | scores
@@ -121,33 +121,33 @@ The score inv, step 1 | A box can attack in two directions: along its own row to
 ~ attack
 = e2dgp51f | Count the attacks in which the attacker has the larger number.
 The score inv, step 2 | An attack counts if the attacker is larger. For a row $3,1,2$ the counting attacks are $3$ on $1$ and $3$ on $2$. | Such a pair is called an inversion. | scores
-> 3,1,2:\ 3\gt1,\ 3\gt2,\ 1\lt2 | two attacks count
+> $3,1,2:\ 3\gt1,\ 3\gt2,\ 1\lt2$ | two attacks count
 ~ build
 = 15qaurb1g | Then subtract, for each descent, the number of boxes to its right.
 The score inv, step 3 | A descent with two boxes to its right lowers the score by 2. The result is never negative, though this is not obvious. | With this correction the symmetry becomes true. | scores
-> \mathrm{inv}=\text{counting attacks}-\text{boxes to the right of descents} | the whole rule
+> $\mathrm{inv}=\text{counting attacks}-\text{boxes to the right of descents}$ | the whole rule
 ~ build
 = 1ag7mf02i | Collect all fillings in one expression, where x_T is the product of a 
 Record everything | $x_T$ keeps track of which numbers were used. If a filling contains $1,1,3$, then $x_T=x_1^2x_3$. | One expression then contains the scores of all fillings. | try-1
-> 1,1,3,2,2\ \longrightarrow\ x_1^2x_2^2x_3 | an example
+> $1,1,3,2,2\ \longrightarrow\ x_1^2x_2^2x_3$ | an example
 ~ mirror
 = 1x5e2p0y | C_\mu(x;q,t)=\sum_Tq^{\mathrm{inv}(T)}t^{\mathrm{maj}(T)}x_T.
 The big sum | For each filling write $q$ to the power inv, $t$ to the power maj, and the letters. Then add. For the shape with a single row of two boxes, $1,2$ gives $x_1x_2$ and $2,1$ gives $q\,x_1x_2$. | This is the modified Macdonald polynomial, in a form found by Haglund, Haiman and Loehr. | scores
-> C_{(2)}=\sum_ix_i^2+(1+q)\sum_{i\lt j}x_ix_j | the shape with one row of two boxes
+> $C_{(2)}=\sum_ix_i^2+(1+q)\sum_{i\lt j}x_ix_j$ | the shape with one row of two boxes
 = 11vqzkp1f | For every shape \mu with flipped shape \mu' we have C_\mu(x;q,t)=C_{\m
 The symmetry in terms of fillings | Flip the shape and exchange the two scores, and the total is the same. For one row of two boxes the filling $2,1$ has inv 1. For one column the filling with 2 above 1 has maj 1. | It is Theorem 1, the subject of the page. | swap
-> 2,1\text{ in a row}:\ (1,0);\qquad\begin{matrix}2\\1\end{matrix}:\ (0,1) | inv and maj change places
+> $2,1\text{ in a row}:\ (1,0);\qquad\begin{matrix}2\\1\end{matrix}:\ (0,1)$ | inv and maj change places
 ~ mirror
 = dmobn4o | The algebraic proof is short.
 A short proof exists | Section 3 gives it. It uses equations that have only one solution. | So the truth of the theorem is not in question. | divide
 + The equations are like tests. Only one expression passes all of them.
 = 1cc61ln3b | The open problem asks for more: a bijection, a rule that gives each fi
 What OPAC-030 asks for | Give a rule: put in a filling of $\mu$, get out a filling of $\mu'$ with the same numbers. If the first has inv 3 and maj 5, the second must have inv 5 and maj 3. Every filling must be reached exactly once. | It would explain why the symmetry holds. | swap
-> (\mathrm{inv},\mathrm{maj})=(3,1)\ \longrightarrow\ (1,3) | what must happen to the scores
+> $(\mathrm{inv},\mathrm{maj})=(3,1)\ \longrightarrow\ (1,3)$ | what must happen to the scores
 ~ mirror
 = s2ge3z20 | If you stand before two halls with equally many chairs, a count tells 
 Counting | Two halls with 500 chairs each have the same number of chairs. You learn nothing else. | It is like the algebraic proof. | swap
-> 500=500 | equal totals, but no pairs yet
+> $500=500$ | equal totals, but no pairs yet
 ~ lists
 = 18z5kth15 | A bijection tells you which chair goes with which.
 Matching | If each chair is tied to one in the other hall with a string, you see that the numbers agree, and you know much more. | It is what a bijection gives. | swap
@@ -163,7 +163,7 @@ A trick that should not count | We describe a rule that is technically a matchin
 ~ lists
 = dplwi62z | List the fillings of \mu with scores (i,j) in dictionary order, do the
 Sort both lists | Take all fillings with the same scores and put them in alphabetical order, on both sides. Then match them in this order. | It takes one line to write down. | swap
-> \text{first}\to\text{first},\ \text{second}\to\text{second},\dots | the rule
+> $\text{first}\to\text{first},\ \text{second}\to\text{second},\dots$ | the rule
 ~ lists
 = bnc4rfg | This is a clear rule.
 Nothing is wrong with the rule | Everyone would get the same partner for a given filling. | The problem lies elsewhere. | swap
@@ -171,7 +171,7 @@ Nothing is wrong with the rule | Everyone would get the same partner for a given
 ~ lists
 = 16ea6ia18 | But how do we know that both lists have the same length?
 The weak point | If one list were longer, some fillings would stay without a partner. | We need a reason why this does not happen. | swap
-> 5\text{ on the left},\ 4\text{ on the right} | then one filling would be alone
+> $5\text{ on the left},\ 4\text{ on the right}$ | then one filling would be alone
 ~ lists
 = gbyy2sg | Only from Theorem 1.
 Only the theorem tells us | We must already know that the totals agree. | So the rule depends on the thing we want to explain. | swap
@@ -197,7 +197,7 @@ Equations | If two collections have equal totals, we want an explicit matching b
 ~ mirror
 = 4oboqco | A minus sign becomes a colour.
 Minus signs | Objects come in two colours, say blue for plus and red for minus. A blue and a red one of the same weight cancel. | The second part of the dictionary. | machine
-> 1-1=0 | one blue and one red object
+> $1-1=0$ | one blue and one red object
 ~ collections
 = 1bldk6116 | The difficult parts are subtracting and dividing.
 Two operations are hard | Adding means putting together and multiplying means forming pairs. For subtraction and division there is no obvious counterpart. | Sections 4 and 5 deal with them. | divide
@@ -212,29 +212,29 @@ An operation on symmetric expressions | It will be used to test an expression. |
 ~ bricks
 = uy5gup2e | For a symmetric expression f , let f[z] be the result of replacing eac
 Replace the power sums | $p_1$ becomes $(z-1)p_1$, $p_2$ becomes $(z^2-1)p_2$, and so on. Any symmetric expression can be written with power sums, so the rule makes sense for all of them. | Later $z$ will be $q$ or $t$. | zeros
-> p_3\ \to\ (z^3-1)p_3 | the next one
+> $p_3\ \to\ (z^3-1)p_3$ | the next one
 ~ bricks
 = nnqmr4u | For instance, since m_{(1,1)}=\frac12(p_1^2-p_2) ,
 An example | $p_1^2$ contains each square once and each product of two letters twice. Taking away $p_2$ and dividing by 2 leaves the products. | We use it to compute the next line. | zeros
-> p_1^2=m_{(2)}+2m_{(1,1)},\quad p_2=m_{(2)} | so half the difference is $m_{(1,1)}$
+> $p_1^2=m_{(2)}+2m_{(1,1)},\quad p_2=m_{(2)}$ | so half the difference is $m_{(1,1)}$
 = lw2ssfr | m_{(2)}[z]=(z^2-1)\,m_{(2)},\qquad m_{(1,1)}[z]=(1-z)\,m_{(2)}+(z-1)^2
 Two results | First: $m_{(2)}=p_2$ is just multiplied by $z^2-1$. Second: $\frac12\bigl((z-1)^2p_1^2-(z^2-1)p_2\bigr)$, written again with $m_{(2)}$ and $m_{(1,1)}$. | These four coefficients form the table for size 2. | zeros
-> \tfrac12\bigl((z-1)^2-(z^2-1)\bigr)=\tfrac12(2-2z)=1-z | the coefficient of $m_{(2)}$ in the second one
+> $\tfrac12\bigl((z-1)^2-(z^2-1)\bigr)=\tfrac12(2-2z)=1-z$ | the coefficient of $m_{(2)}$ in the second one
 ~ bricks
 = 42vb5pn | Fact 2 (quoted without proof).
 A borrowed result | Section 7 explains later where the zeros come from. | The page says openly what it takes from other work. | zeros
 + “Quoted” means: we use the result and name where it comes from.
 = bcv55q1d | Each C_\mu is symmetric in the letters x_1,x_2,\dots , and moreover
 Symmetric in the letters | If you exchange $x_1$ and $x_2$, nothing changes. So there are as many fillings with two 1s and one 2 as with one 1 and two 2s, for each pair of scores. | It allows us to use the expressions $m_\lambda$. | chase
-> \#\{1,1,2\}=\#\{1,2,2\} | equally many fillings for each pair of scores
+> $\#\{1,1,2\}=\#\{1,2,2\}$ | equally many fillings for each pair of scores
 ~ swap
 = sd5rv6q | the coefficient of m_{(n)} in C_\mu is 1;
 Fact 1 | $m_{(n)}$ belongs to fillings with only one number. There is one such filling for each number, and both scores are 0. | It fixes the scale. | zeros
-> 1,1,\dots,1:\ \mathrm{inv}=0,\ \mathrm{maj}=0 | equal numbers never give an attack or a descent
+> $1,1,\dots,1:\ \mathrm{inv}=0,\ \mathrm{maj}=0$ | equal numbers never give an attack or a descent
 ~ build
 = 9k7zv61d | C_\mu[q] contains only m_\lambda with \lambda\trianglelefteq\mu' ;
 Fact 2 | After the operation with $z=q$ many coefficients are 0. Only those $\lambda$ remain that are dominated by the flipped shape. | It is one triangle of zeros. | zeros
-> \lambda\trianglelefteq\nu:\ \lambda_1+\dots+\lambda_i\le\nu_1+\dots+\nu_i | the meaning of the sign
+> $\lambda\trianglelefteq\nu:\ \lambda_1+\dots+\lambda_i\le\nu_1+\dots+\nu_i$ | the meaning of the sign
 ~ room
 = 13rc4h71d | C_\mu[t] contains only m_\lambda with \lambda\trianglelefteq\mu .
 Fact 3 | After the operation with $z=t$ other coefficients are 0. Here $\lambda$ must be dominated by the shape itself. | It is the other triangle of zeros. | zeros
@@ -246,7 +246,7 @@ Look for the symmetry | We ask what happens to the three facts when the shape is
 ~ mirror
 = cmxv3f1i | If we flip the shape and exchange q with t , facts 2 and 3 trade place
 Two facts change places | Fact 2 for $\mu'$ with $q$ and $t$ exchanged is fact 3 for $\mu$, since flipping twice gives back $\mu$. Fact 1 stays as it is. | The set of facts is symmetric, although the scores do not look so. | try-0
-> (\mu')'=\mu | flipping twice
+> $(\mu')'=\mu$ | flipping twice
 = 1gpzs6w16 | So C'_\mu:=C_{\mu'}(x;t,q) satisfies the same three facts as C_\mu .
 Two suspects | $C'_\mu$ is the right side of the theorem. It satisfies the same facts as the left side. | We want to show that they are the same. | zeros
 + It is the same polynomial seen in a mirror.
@@ -259,14 +259,14 @@ What must be proved | No other symmetric expression satisfies all three facts. |
 + Three facts look like little. But facts 2 and 3 each say something about many coefficients.
 = kb1h8fi | In particular C_\mu=C'_\mu .
 And the theorem follows | Both suspects satisfy the facts, so they are equal. | Theorem 1 then has its algebraic proof. | zeros
-> C_\mu(x;q,t)=C_{\mu'}(x;t,q) | the theorem, written out
+> $C_\mu(x;q,t)=C_{\mu'}(x;t,q)$ | the theorem, written out
 ~ mirror
 = 1j0bhco1x | List the partitions of n from the most top-heavy, (n) , down to (1,\do
 Put the partitions in order | For $n=4$: $(4),(3,1),(2,2),(2,1,1),(1,1,1,1)$. | We will make tables with one row for each partition. | zeros
 + There are 5 partitions of 4 and 7 partitions of 5. The picture uses 5.
 = 1p7wkqy1r | If \lambda\trianglelefteq\nu then \lambda does not come before \nu in 
 Order and dominance fit together | A partition that is dominated by another comes later in the list, or is the same. | It turns the facts into statements about places in a table. | zeros
-> (2,2)\trianglelefteq(3,1):\ 2\le3,\ 4\le4 | and $(2,2)$ comes later in the list
+> $(2,2)\trianglelefteq(3,1):\ 2\le3,\ 4\le4$ | and $(2,2)$ comes later in the list
 ~ room
 = fmz9431m | Now fix \mu and make a square table of tests A with one row for each \
 A table of tests | Every row is a question that we can ask about an expression $f$. The answers are coefficients. | Together the rows give as many equations as there are unknowns. | zeros
@@ -279,16 +279,16 @@ The test in the middle row | It reads the scale. By fact 1 the answer is 1. | It
 + Without this test one could multiply an expression by 5 and the zeros would remain zeros.
 = 28tut318 | \lambda after \mu : read the coefficient of m_{\lambda'} in f[q] .
 Tests in the lower rows | Apply the operation with $q$ and read a coefficient for the flipped partition. By fact 2 the answer is 0. | They use the second fact. | zeros
-> \lambda\text{ after }\mu\ \Rightarrow\ \lambda'\text{ is not dominated by }\mu' | flipping turns the order round
+> $\lambda\text{ after }\mu\ \Rightarrow\ \lambda'\text{ is not dominated by }\mu'$ | flipping turns the order round
 = 1dprhn4l | Both suspects give 0, …, 0, 1, 0, …, 0.
 The same answers | Both suspects pass every test in the same way. | So the tests cannot tell them apart. | zeros
-> (0,\dots,0,1,0,\dots,0) | the list of answers
+> $(0,\dots,0,1,0,\dots,0)$ | the list of answers
 = 1ml1d8215 | So their difference Z=C_\mu-C'_\mu gives only zeros: AZ=0 .
 Look at the difference | $0-0=0$ and $1-1=0$. So the difference gives 0 in every test. | We have a system of linear equations for $Z$. | zeros
-> A\,C_\mu-A\,C'_\mu=0 | the tests respect differences
+> $A\,C_\mu-A\,C'_\mu=0$ | the tests respect differences
 = 1jed1gpk | We must show that then Z=0 .
 What is missing | A system can have other solutions than 0. We must exclude this. | It is a question about the determinant of $A$. | zeros
-> x+y=0:\ x=1,\ y=-1 | a system with other solutions than 0
+> $x+y=0:\ x=1,\ y=-1$ | a system with other solutions than 0
 = a2hcx82c | For this, apply the tests to all the sums C_\nu and write the results 
 Test all the sums | We know how the sums $C_\nu$ behave in the tests, and can collect the results in a table. | From $L$ we will learn something about $A$. | zeros
 + If the table $L$ is good enough, no such surprise can happen.
@@ -297,27 +297,27 @@ Many zeros | Fact 3 gives the zeros in the upper rows and fact 2 those in the lo
 + Move $\mu$ in the picture. The two white triangles change their size.
 = v1ivx7p | The middle row contains only 1.
 The middle row | By fact 1 each $C_\nu$ has the scale 1. | It does not disturb the calculation. | zeros
-> 1,1,1,\dots,1 | the row for $\mu$
+> $1,1,1,\dots,1$ | the row for $\mu$
 = gg43gxp | Hence \det L=\prod_{\nu\neq\mu}L(\nu,\nu) .
 The determinant is a product | Because of the zeros only the diagonal contributes. The middle entry is 1 and can be left out. | We only have to look at the diagonal. | zeros
-> \det\begin{pmatrix}a&0&0\\1&1&1\\0&0&b\end{pmatrix}=a\cdot1\cdot b | a small example with $\mu$ in the middle
+> $\det\begin{pmatrix}a&0&0\\1&1&1\\0&0&b\end{pmatrix}=a\cdot1\cdot b$ | a small example with $\mu$ in the middle
 ~ detobj
 = kxi75ks | By Section 7 no diagonal entry is 0.
 No factor is 0 | The entries are products like $\prod(t^{\dots}-q^{\dots})$, which are not 0. | It is explained in Section 7. | signs
-> (t-q)(t-1)\ne0 | as polynomials, an example
+> $(t-q)(t-1)\ne0$ | as polynomials, an example
 ~ corner
 = 187t9iw1v | If C is the table of coefficients of all the C_\nu , then L=AC , so \d
 So A is invertible | The determinant of a product is the product of the determinants. If it is not 0, neither factor is 0. | It is what we wanted to know about $A$. | zeros
-> \det A\cdot\det C\ne0\ \Rightarrow\ \det A\ne0 | a product is 0 if one factor is 0
+> $\det A\cdot\det C\ne0\ \Rightarrow\ \det A\ne0$ | a product is 0 if one factor is 0
 = jbbm9it | So A can be inverted, and AZ=0 gives Z=0 .
 The end of the algebraic proof | Multiply $AZ=0$ by the inverse of $A$. Then $Z=0$, so both suspects are equal. | It uses division, and this is what has to be translated. | zeros
-> A^{-1}(AZ)=Z=0 | one line is enough
+> $A^{-1}(AZ)=Z=0$ | one line is enough
 = 4w7pjaj | Let \mu=(2) and Z=z_1m_{(2)}+z_2m_{(1,1)} .
 The smallest example | The difference has two unknown coefficients. | We can watch the argument with small numbers. | zeros
 + The other partition of 2 is $(1,1)$, so there are just two coefficients.
 = ux2tozu | So (1-q)z_2=0 , and dividing by 1-q gives z_2=0 .
 The equations | The middle test gives $z_1=0$. The other gives $(1-q)z_2=0$. Since $1-q$ is not 0, we get $z_2=0$. | This one division is the model for Section 5. | divide
-> (1-q)z_2=0\ \Rightarrow\ z_2=0 | the only division in this example
+> $(1-q)z_2=0\ \Rightarrow\ z_2=0$ | the only division in this example
 ~ geometric
 = 1c9jjynn | block 4. Signed collections
 Objects instead of numbers | We learn to add, multiply and subtract with collections of blue and red objects. | It is the language of the new proof. | chase
@@ -325,34 +325,34 @@ Objects instead of numbers | We learn to add, multiply and subtract with collect
 ~ collections
 = xieciw1y | Replace a polynomial by a finite collection S of objects, each with a 
 What replaces a polynomial | $2q-t$ becomes two blue objects of weight $q$ and one red object of weight $t$. | Every polynomial can be written in this way. | chase
-> 2q-t:\ \{+q,\ +q,\ -t\} | three objects
+> $2q-t:\ \{+q,\ +q,\ -t\}$ | three objects
 ~ collections
 = 1xy1oviy | Its total is the signed sum of the weights.
 The total | Blue objects count plus, red ones count minus. | So a collection has a value, but it contains more information than the value. | chase
-> q+q-t=2q-t | the total of the example
+> $q+q-t=2q-t$ | the total of the example
 ~ collections
 = 1o8s33y14 | Adding means putting two collections together.
 Adding | Two boxes of objects are emptied into one. | The totals are added automatically. | chase
-> \{+q\}\cup\{-t\}:\ q-t | an example
+> $\{+q\}\cup\{-t\}:\ q-t$ | an example
 ~ collections
 = 1od4i761n | Multiplying means forming all pairs, where signs and weights multiply.
 Multiplying | Take one object from each collection and call it a pair. Blue with blue and red with red gives blue. Blue with red gives red. | The totals are multiplied. | chase
-> (1+q)(1-q)=1-q+q-q^2=1-q^2 | the first example in the picture
+> $(1+q)(1-q)=1-q+q-q^2=1-q^2$ | the first example in the picture
 ~ collections
 = 1wvnbhdw | Changing all signs means subtraction.
 Subtracting | Paint all objects in the other colour and then add. | We never remove anything. | chase
-> S-T=S+(-T) | the same trick as with numbers
+> $S-T=S+(-T)$ | the same trick as with numbers
 ~ collections
 = ox2xcv4o | Write S\mapsto T if we have an explicit rule that pairs some objects o
 The arrow | Part of $S$ cancels: each blue object there has a red partner of equal weight. The rest of $S$ looks exactly like $T$, and we know which object belongs to which. | It is the replacement for the equals sign. | chase
-> \{+1,+q,-q\}\mapsto\{+1\} | the two objects of weight $q$ cancel
+> $\{+1,+q,-q\}\mapsto\{+1\}$ | the two objects of weight $q$ cancel
 ~ collections
 = 1milcvn1s | In particular S\mapsto\varnothing says that everything in S cancels in
 Everything cancels | It is the replacement for “equals 0”. | Our goal will be a statement of this kind. | chase
 + $\varnothing$ is the sign for the empty collection.
 = 1uxxzus2g | Suppose two people cancel the same collection by different rules and a
 Two people, two rules | Both start with the same collection, but they pair the objects differently. So the leftovers can be different too. | In algebra we would say at once that both leftovers have the same total. | chase
-> \{+_1,\ +_2,\ -\}:\ \text{left over is }+_2\text{ or }+_1 | two possible pairings
+> $\{+_1,\ +_2,\ -\}:\ \text{left over is }+_2\text{ or }+_1$ | two possible pairings
 = 1spzqrnq | How are the remainders related?
 The question | We want a direct matching between the leftovers, not only the equality of totals. | It is the counterpart of “if $S=T$ and $S=U$, then $T=U$”. | chase
 + Their totals are equal, but we want more: a direct rule.
@@ -380,7 +380,7 @@ Draw a picture | Each object is a dot. Join partners under $f$ with one kind of 
 ~ parity
 = wdlmsl18 | An object outside T and U has two lines, one of each kind.
 Two lines at most dots | Such a dot is paired by both rules. | You arrive along one line and leave along the other. | chase
-> 1+1=2 | one $f$ line and one $g$ line
+> $1+1=2$ | one $f$ line and one $g$ line
 = 158dt81x | An object in only one of them has one line.
 One line | A dot that is left over by just one rule has only one line. | It is the end of a path. | chase
 + Such a dot is the end of a path.
@@ -394,21 +394,21 @@ Loops and paths | If each dot has at most two lines, the picture consists of clo
 + A dot with two lines is in the middle. So nothing can branch.
 = cpq6no1f | All objects on a path have the same weight, because partners do.
 The weight does not change | Partners always have the same weight, so it is the same along a whole path. | It is needed for a correct matching. | chase
-> q^2t\to q^2t\to q^2t | only the sign changes along the way
+> $q^2t\to q^2t\to q^2t$ | only the sign changes along the way
 = 17edrht17 | There are finitely many of them, so each path does end.
 No endless paths | For each weight there are only finitely many objects. So a path cannot go on for ever. | Following the lines always gives an answer. | chase
 + It also cannot run into itself, since that would give a dot with three lines.
 = 1uh4iyy2j | If the path ends in U , it has an even number of lines, because the ki
 From T to U | We start at an object of $T$, which $f$ leaves alone. So the first line is a $g$ line. The path ends at an object that $g$ leaves alone, so the last line is an $f$ line. | The number of lines is even. | chase
-> g,f,g,f:\ 4\text{ lines} | an example
+> $g,f,g,f:\ 4\text{ lines}$ | an example
 ~ parity
 = 1ee8tr11k | Each line changes the sign, so both ends have the same sign: match the
 Match the ends | Each line changes the colour. After an even number of changes the colour is the same as at the start. | So these two may be matched. | chase
-> (-1)^4=+1 | the sign after four changes
+> $(-1)^4=+1$ | the sign after four changes
 ~ parity
 = wh1v4p23 | If the path ends in T , it has an odd number of lines, so the ends hav
 From T to T | Then the path starts and ends with a $g$ line, so there is an odd number of lines. | The two ends have different colours and cancel. | chase
-> (-1)^5=-1 | the sign after five changes
+> $(-1)^5=-1$ | the sign after five changes
 ~ parity
 = s053ep1t | A path from U to U would also have opposite signs at its ends, and thi
 From U to U is impossible | The ends would have the same weight and different colours, and the condition forbids it. | So this case never happens. | chase
@@ -419,7 +419,7 @@ Nobody in U is forgotten | Each path that ends in $U$ must come from $T$. | The 
 ~ parity
 = 1gtooe04a | Tables of collections can be multiplied like tables of numbers, and de
 Tables of collections | In a table of numbers we multiply and add entries. With collections we form pairs and put them together. For the determinant we choose one object from each row so that all columns are different. | So the algebra of Section 3 can be copied. | machine
-> \det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc | one blue pair and one red pair
+> $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$ | one blue pair and one red pair
 ~ detobj
 = 9wxwqo1e | We quote the following from earlier work of Loehr and Mendes.
 Earlier work | The basic rules for determinants had already been translated. | The author could build on them. | machine
@@ -429,30 +429,30 @@ A result proved later | The proof is in Section 10. | You can go on reading with
 + You can go on without it. We only use the three rules.
 = qlg6gw50 | For square tables of collections: if A\mapsto B then \det A\mapsto\det
 Three rules for determinants | First: if entries can be simplified, so can the determinant. Second: the determinant of a product. Third: the table $\mathrm{adj}(A)$ that works like an inverse without division. | They replace the calculation with $A$, $C$ and $L$. | machine
-> \mathrm{adj}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix} | the adjugate of a small table
+> $\mathrm{adj}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ | the adjugate of a small table
 = s04uhmt | block 5. Division by an exposed unit
 How to divide without numbers | The most difficult translation is the step from $(1-q)z=0$ to $z=0$. | It is the main new idea. | divide
 + The answer is surprising: we divide by multiplying with something endless.
 ~ geometric
 = 10k2k5kv | Numbers allow the step from (1-q)z=0 to z=0 .
 What numbers can do | If a product is 0 and one factor is not, the other factor is 0. | With objects this is not clear at all. | divide
-> 3x=0\ \Rightarrow\ x=0 | the same with plain numbers
+> $3x=0\ \Rightarrow\ x=0$ | the same with plain numbers
 = l9ne2f1q | For collections one needs an idea: the geometric series \frac1{1-H}=1+
 The idea | $\frac1{1-q}=1+q+q^2+q^3+\cdots$ replaces a division by an endless sum. | An endless sum can be made of objects. | divide
-> (1-q)(1+q+q^2+\cdots)=1 | all other terms cancel
+> $(1-q)(1+q+q^2+\cdots)=1$ | all other terms cancel
 ~ geometric
 = ruhf5w1g | It becomes the collection of all finite lists of objects from H .
 Lists | $H^3$ stands for lists of three objects. So the sum stands for all lists of any length, including the empty one. | It is the replacement for “one divided by”. | divide
-> H=\{q\}:\ (),\ (q),\ (q,q),\ (q,q,q),\dots | the lists
+> $H=\{q\}:\ (),\ (q),\ (q,q),\ (q,q,q),\dots$ | the lists
 = 16118up1d | Let all objects of H have weights q^it^{-j} with i,j\geq0 , not both 0
 The assumption about weights | For example $H$ can have weights $q$, $qt^{-1}$ or $t^{-2}$, but not 1. | It makes sure that everything is finite in the end. | divide
 + The condition makes sure that a longer list always has a “larger” weight.
 = qceprg1w | Let S be a positive object 1 together with all objects of H with their
 The collection S | It is the counterpart of $1-H$. | We want to show that it can be “divided away”. | divide
-> S=\{+1\}\cup\{-h:h\in H\} | written as a collection
+> $S=\{+1\}\cup\{-h:h\in H\}$ | written as a collection
 = tya3b7q | Then (lists from H ) \cdot\,S\mapsto\{1\} .
 The claim | Lists times $S$ cancel to a single object 1. | It says that $\frac1{1-H}\cdot(1-H)=1$, but with an explicit pairing. | divide
-> \frac1{1-H}\cdot(1-H)=1 | the same with numbers
+> $\frac1{1-H}\cdot(1-H)=1$ | the same with numbers
 ~ geometric
 = qar9721f | An object of the product is a list together with an element of S .
 What the objects look like | A pair such as (list $a,b$; element $c$). | We look for a partner for each of them. | divide
@@ -468,13 +468,13 @@ They are inverse | Doing one after the other brings you back. | So the pairs rea
 + So the objects form pairs, one with a longer and one with a shorter list.
 = 1mwg5no20 | They keep the weight and change the sign, because an object of H has t
 Opposite colours | In the list $c$ is blue, and in $S$ it is red. Moving it changes the colour of the whole pair but not the weight. | So partners cancel. | divide
-> (+c)\cdot(+1)\ \longleftrightarrow\ (+1)\cdot(-c) | same weight, opposite sign
+> $(+c)\cdot(+1)\ \longleftrightarrow\ (+1)\cdot(-c)$ | same weight, opposite sign
 = wadghv | Only the empty list with 1 is left over.
 One object is left | The empty list with the object 1 has no last item to take off. | It is the single 1 in the claim. | divide
-> ()\cdot1=1 | the one object that stays
+> $()\cdot1=1$ | the one object that stays
 = 12zsswn27 | A list of total weight q^at^{-b} has at most a+b items, so for each we
 Only finitely many lists | Each object in a list uses at least one $q$ or one $t^{-1}$. A list with a given weight cannot be longer than the number of these. | It is needed for chasing. | divide
-> q^2t^{-1}:\ \text{at most }3\text{ items} | an example
+> $q^2t^{-1}:\ \text{at most }3\text{ items}$ | an example
 = kvwzrp35 | Suppose S contains one object u of weight q^at^b , no other object of 
 One object stands alone | Among all weights in $S$ there is one extreme corner, with the smallest power of $q$ and the largest power of $t$, and exactly one object has this weight. | It plays the role of the 1 in $1-H$. | divide
 + In the picture the corner is the gold box.
@@ -485,7 +485,7 @@ The division theorem | If $S\cdot T$ can be cancelled completely, then $T$ alone
 ~ corner
 = lzvmph1b | Shift all weights and signs so that u becomes the object 1.
 Make the corner equal to 1 | Divide all weights by that of $u$, and change the colours if $u$ is red. | Now the lemma can be used. | divide
-> t^2-t-qt+q=t^2\,(1-t^{-1}-qt^{-1}+qt^{-2}) | an example with $u=t^2$
+> $t^2-t-qt+q=t^2\,(1-t^{-1}-qt^{-1}+qt^{-2})$ | an example with $u=t^2$
 ~ corner
 = n84zsht | Then S has the form needed in Lemma 7.
 It fits the lemma | $S$ is now one blue 1 with other objects of the required kind of weights. | We can multiply by lists. | divide
@@ -493,7 +493,7 @@ It fits the lemma | $S$ is now one blue 1 with other objects of the required kin
 ~ corner
 = v0pmynl | Look at (lists) \cdot\,S\cdot T .
 Three factors | We consider triples: a list, an object of $S$ and an object of $T$. | We will cancel them in two different ways. | divide
-> (\text{list},\,s,\,t) | one object
+> $(\text{list},\,s,\,t)$ | one object
 = 137tf4w1d | On the one hand S\cdot T cancels, so the whole product cancels.
 First way | We know how to cancel $S\cdot T$. The list does not matter. | Nothing is left. | divide
 + Two of the three factors take part, the list only watches.
@@ -510,7 +510,7 @@ An important detail | The theorem speaks of one object and not of a total. | The
 ~ corner
 = lqssm12b | A corner weight whose total is \pm1 is not enough, if it comes from tw
 A total of 1 is not enough | Two blue objects and one red one have the total 1. But nobody stands alone, and the trick with lists fails. | A collection contains more than its total. | divide
-> +1+1-1=1 | the total is 1, but there are three objects
+> $+1+1-1=1$ | the total is 1, but there are three objects
 ~ collections
 = 1u20aab32 | This causes trouble for \det A : for \mu=(2,1,1) its total starts with
 It really happens | For the shape $(2,1,1)$ the determinant of $A$ has two objects that cancel in the total but are both still there. | So we cannot divide by $\det A$ directly. | divide
@@ -524,20 +524,20 @@ Exchanging two numbers | We need a rule that turns fillings with many 1s and few
 + Try the rule in the picture before you read how it works.
 = 3u5wdcr | Fact 2 says that C_\mu is symmetric.
 What symmetry means | The sum does not change when letters are exchanged. | It is a statement about totals, and we want a matching. | chase
-> x_1\leftrightarrow x_2:\ C_\mu\text{ stays the same} | the statement in letters
+> $x_1\leftrightarrow x_2:\ C_\mu\text{ stays the same}$ | the statement in letters
 = fui8xl2o | In terms of fillings: there are as many fillings with three 1s and one
 In terms of fillings | For the row of four boxes and given scores, the numbers of such fillings are equal. | We want to see why, one filling at a time. | swap
-> x_1^3x_2\text{ and }x_1x_2^3 | these must have equal coefficients
+> $x_1^3x_2\text{ and }x_1x_2^3$ | these must have equal coefficients
 = 15hdpbk1v | The paper gives an explicit matching, also based on an idea from the A
 Where the rule comes from | Part of the idea comes from a manuscript written with an AI system. | The page names its sources. | machine
 + The paper states openly which ideas came from such a system.
 = 1y2w9z13y | For each a there is an explicit rule on the fillings of \nu which undo
 What the rule does | It exchanges the supplies of two neighbouring numbers, for instance five 2s and three 3s become three 2s and five 3s. Both scores stay the same, and doing it twice gives back the start. | It is Theorem 9. | swap
-> 2^5\,3^3\ \longrightarrow\ 2^3\,3^5 | the supplies in the example, written with exponents
+> $2^5\,3^3\ \longrightarrow\ 2^3\,3^5$ | the supplies in the example, written with exponents
 ~ swap
 = iw6cjks | Only the boxes with a and a+1 matter.
 Ignore the rest | Comparisons with other numbers do not change if an $a$ becomes $a+1$, as no other number lies between them. | We only look at two letters. | swap
-> 7\text{ compared with }2\text{ or }3:\ \text{always larger} | an example with $a=2$
+> $7\text{ compared with }2\text{ or }3:\ \text{always larger}$ | an example with $a=2$
 = hqcforl | Call these letters 0 and 1.
 Simpler names | $a$ becomes 0 and $a+1$ becomes 1. | From now on fillings contain only 0s and 1s. | swap
 + Now only two letters are left, which makes the rule much simpler.
@@ -547,7 +547,7 @@ Two steps | First we forget about descents, then we take care of them. | The rul
 + In short: rule $E$ first, then rule $F$.
 = 1dfsb0wr | A pair “1 attacks 0” is an inversion.
 What counts | A 1 that attacks a 0 is an inversion. All other combinations do not count. | We must keep the number of these pairs. | scores
-> 1\gt0 | the only combination that counts
+> $1\gt0$ | the only combination that counts
 ~ between
 = 38bd3e2n | We use one property of attacks: if c attacks e , and d comes between t
 The window property | Everything between attacker and attacked box in reading order is connected with both. It holds because attacks reach along rows and into the next row. | It is used in the case of locked fillings. | scores
@@ -558,7 +558,7 @@ A general setting | We may leave out some boxes or some attacks, as long as the 
 + This freedom is needed, because the proof removes boxes and attacks step by step.
 = 17yhhu12z | There is a rule E on the 0-1 fillings of D that undoes itself, exchang
 The first rule | It exchanges the numbers of 0s and 1s and keeps the number of inversions. | Descents may still change, and that is repaired in the second step. | chase
-> 0,0,1\ \longrightarrow\ \text{one }0\text{ and two }1\text{s} | an example of the exchange
+> $0,0,1\ \longrightarrow\ \text{one }0\text{ and two }1\text{s}$ | an example of the exchange
 = 1gumcbav | If there are as many 0s as 1s, do nothing.
 The trivial case | With equally many 0s and 1s there is nothing to exchange. | The other cases need work. | chase
 + Then the filling is its own partner.
@@ -568,14 +568,14 @@ Start at the end | We look at the last box in reading order. | It can only be at
 ~ attack
 = ab0fi322 | If nobody in D attacks z , its letter does not matter: change it and u
 An easy case | If no box attacks $z$, no inversion depends on it. We may change it freely and use the rule for a smaller set. | The induction goes on. | chase
-> 0\leftrightarrow1\text{ at }z | the only change at this place
+> $0\leftrightarrow1\text{ at }z$ | the only change at this place
 = 2degnc12 | Otherwise let y be the first box that attacks z .
 The harder case | Some boxes attack $z$. We look at the first of them. | We take away one attack at a time. | chase
 + “First” again means first in reading order.
 ~ attack
 = 1yiqzkiu | Let I_1 be I without the attack of y on z .
 Leave out one attack | We already have the rule for the shorter list $I_1$. | It is a second induction, over the number of attacks. | chase
-> I_1=I\setminus\{(y,z)\} | one attack less
+> $I_1=I\setminus\{(y,z)\}$ | one attack less
 = 6osnngr | It still has the window property.
 The property survives | Removing the earliest attacker of the last box does not create a gap. | So the induction assumption applies. | chase
 + The boxes after $y$ that attack $z$ are still next to each other in reading order.
@@ -594,10 +594,10 @@ Boxes between them | Such a box is attacked by a 1 and attacks a 0. If it holds 
 ~ between
 = 10fbcuz1h | Boxes before y do not attack z , and form no inversion with the 1 in y
 Boxes before y | They do not attack $z$ because $y$ is the first to do so. And a box holding any letter forms no inversion with a 1 after it. | So nothing else can change. | chase
-> 1\gt1\text{ is false},\quad0\gt1\text{ is false} | so no inversion with $y$
+> $1\gt1\text{ is false},\quad0\gt1\text{ is false}$ | so no inversion with $y$
 = ef4smh1i | If the filling is not locked, the attack of y on z gives no inversion.
 Not locked | Then the attack that we left out does not count. | The rule for $I_1$ can be used directly. | chase
-> (y,z)=(0,0),\ (0,1),\ (1,1) | the three cases
+> $(y,z)=(0,0),\ (0,1),\ (1,1)$ | the three cases
 ~ between
 = 1r87al6f | Use the rule for I_1 .
 Use the smaller rule | It keeps all other inversions. | But the result could be locked. | chase
@@ -616,15 +616,15 @@ The path ends | There are only finitely many fillings, and you cannot come back 
 ~ parity
 = 155jws815 | The supplies are exchanged an odd number of times.
 The numbers are exchanged | Each step exchanges the numbers of 0s and 1s, and there is an odd number of steps. | In total they are exchanged once. | chase
-> \text{odd number of exchanges}=\text{one exchange} | two exchanges undo each other
+> $\text{odd number of exchanges}=\text{one exchange}$ | two exchanges undo each other
 ~ parity
 = wn5xe1t | The inversions in I_1 never change, and at both ends the attack of y o
 The inversions are kept | Every step keeps those in $I_1$. The left-out attack does not count at the start or at the end. | Lemma 10 is proved. | chase
-> 0+\text{(inversions in }I_1) | the count at the start and at the end
+> $0+\text{(inversions in }I_1)$ | the count at the start and at the end
 ~ between
 = rqodix15 | Take D as before with all attacks inside the shape.
 Now with descents | We take fillings in which no 1 stands directly above a 0. | The new rule must not create any. | chase
-> \begin{matrix}1\\0\end{matrix}\text{ is forbidden} | the only descent with two letters
+> $\begin{matrix}1\\0\end{matrix}\text{ is forbidden}$ | the only descent with two letters
 = kwda3z33 | There is a rule F on the 0-1 fillings of D without descents that undoe
 The second rule | It does the same as $E$ and also avoids descents. | It is built from $E$ by another chase. | chase
 + $F$ will be built from $E$ and a second small rule.
@@ -665,17 +665,17 @@ It ends | There are finitely many pairs $(T,R)$. | The rule always gives an answ
 ~ parity
 = trij7x1o | The switch changes the size of R by one each time, and R is empty at b
 Count the switches | Each one makes $R$ larger or smaller by one, and at both ends $R$ is empty. | So their number is even. | chase
-> 0\to1\to0\to1\to2\to1\to0 | an example for the size of $R$
+> $0\to1\to0\to1\to2\to1\to0$ | an example for the size of $R$
 = 19ixq131k | So there is an even number of switches and an odd number of exchanges.
 Count the exchanges | The path starts and ends with an exchange, so there is one more exchange than switches. | Their number is odd. | chase
-> \text{switches}=4\ \Rightarrow\ \text{exchanges}=5 | an example
+> $\text{switches}=4\ \Rightarrow\ \text{exchanges}=5$ | an example
 ~ parity
 = ucjl461p | Each exchange swaps the supplies, since a frozen descent has one 0 and
 Frozen pairs are neutral | They contain one 0 and one 1, so they do not affect the exchange of numbers. | Every exchange swaps the totals. | chase
-> 1+1 | one 1 and one 0 in each frozen pair
+> $1+1$ | one 1 and one 0 in each frozen pair
 = r9g6z6s | In total the supplies are swapped.
 Swapped in total | An odd number of swaps is one swap. | It is what the lemma claims. | chase
-> (-1)^5=-1 | an odd number of swaps changes sides
+> $(-1)^5=-1$ | an odd number of swaps changes sides
 = qvvht93a | The inversions are kept: a frozen descent has a 1 above a 0, and the b
 The inversions are kept | The boxes read between the two boxes of a descent are connected with both. | It is the same situation as with locked fillings. | chase
 + The boxes between them behave like the middle boxes in the picture.
@@ -692,19 +692,19 @@ Pick out two numbers | All other boxes stay as they are. | We work on part of th
 + In the picture the pairs of numbers are 1 and 2.
 = 1mi8pv612 | Remove each pair where a+1 stands directly on a .
 Put old descents aside | A pair with $a+1$ directly above $a$ is not touched. | So these descents are safe. | swap
-> \begin{matrix}a+1\\a\end{matrix} | the pair that is put aside
+> $\begin{matrix}a+1\\a\end{matrix}$ | the pair that is put aside
 = 17ir315n | On the remaining boxes use F .
 Exchange the rest | The remaining boxes have no such descent, so Lemma 11 can be used. | It changes the numbers but creates no descent. | swap
 + This is the only place where something is changed.
 = g59nde1z | The removed pairs contain equally many of both numbers, so the supplie
 The supplies are exchanged | The pairs put aside contain one of each. | So the totals of $a$ and $a+1$ are swapped. | swap
-> \#a=5,\ \#(a+1)=3\ \longrightarrow\ 3,\ 5 | an example
+> $\#a=5,\ \#(a+1)=3\ \longrightarrow\ 3,\ 5$ | an example
 = awtr1a2q | A descent between a+1 and a was there before exactly if it is there af
 The same descents as before | The old ones are untouched and no new ones appear. | It is what we need for both scores. | scores
 + Press the button in the picture and watch maj. It stays the same.
 = 1giuy2l12 | Comparisons with other numbers do not change.
 Other numbers do not notice | A number larger than $a+1$ or smaller than $a$ compares in the same way with both. | No other descent or inversion changes. | swap
-> b\gt a+1\ \Rightarrow\ b\gt a | the same answer for both
+> $b\gt a+1\ \Rightarrow\ b\gt a$ | the same answer for both
 = 16kklsd1a | So the descents are in the same places and maj is the same.
 maj is unchanged | It depends only on the places of the descents. | One score is safe. | scores
 + And the boxes above a descent are the same as well.
@@ -714,7 +714,7 @@ The attacks are kept as well | Lemma 11 handles the boxes that were exchanged, a
 + Press the button in the picture and watch inv. It stays the same too.
 = 1vqkrhc1w | As inv is this count minus a number that depends only on the descents,
 inv is unchanged | The correction depends only on the descents, and these are the same. | Theorem 9 is proved. | scores
-> \mathrm{inv}=\text{attacks}-\text{correction} | both parts are unchanged
+> $\mathrm{inv}=\text{attacks}-\text{correction}$ | both parts are unchanged
 ~ build
 = 1xfgfoz10 | block 7. Signed fillings and triangularity
 Where the zeros come from | Facts 2 and 3 are explained with fillings that contain negative numbers. | It gives the triangles of zeros in Section 3. | signs
@@ -722,7 +722,7 @@ Where the zeros come from | Facts 2 and 3 are explained with fillings that conta
 ~ orders
 = 1xn94cn1n | The operation f[z] splits each letter into a positive and a negative c
 Two copies of each letter | Replacing $p_k$ by $(z^k-1)p_k$ means: a letter can now appear as $z$ times itself with a plus, or as itself with a minus. | It suggests using signed numbers. | signs
-> p_k=\sum_ix_i^k\ \to\ \sum_i(zx_i)^k-\sum_ix_i^k | a plus copy and a minus copy
+> $p_k=\sum_ix_i^k\ \to\ \sum_i(zx_i)^k-\sum_ix_i^k$ | a plus copy and a minus copy
 = xda8b11y | For fillings this means: every number i may also appear as a negative 
 Negative numbers in the boxes | A box can hold $3$ or $\bar3$. | Every filling now has a sign too. | signs
 + $\bar3$ is read “three bar”. It counts like a 3 with a minus sign.
@@ -737,7 +737,7 @@ The two orders written out | In the first, $\bar1$ comes directly after $1$. In 
 ~ orders
 = 3fehvgx | Each negative number gives a minus sign.
 The sign of a filling | Three negative numbers give $(-1)^3=-1$. | Now fillings can cancel. | signs
-> (-1)^2=+1 | two negative numbers
+> $(-1)^2=+1$ | two negative numbers
 = 1x9mqd822 | Equal positive numbers count as growing in reading order, equal negati
 Equal numbers | Two equal positive numbers do not form an inversion. Two equal negative ones do. | It completes the definition of the scores. | signs
 + Try this in the picture by choosing the same number twice.
@@ -772,7 +772,7 @@ The zeros follow | If no filling survives, the coefficient is 0. | The lemma mak
 + An empty collection has the total 0.
 = 1crhemq1b | Let \lambda be the supply, so there are \lambda_i entries \pm i .
 The supply | $\lambda_1$ boxes hold $1$ or $\bar1$, $\lambda_2$ boxes hold $2$ or $\bar2$, and so on. | We ask which supplies are possible for a survivor. | signs
-> \lambda=(2,2,1):\ \pm1,\pm1,\pm2,\pm2,\pm3 | an example
+> $\lambda=(2,2,1):\ \pm1,\pm1,\pm2,\pm2,\pm3$ | an example
 ~ room
 = 19opacp1w | If a signed filling of \nu survives the pairing for t , then \lambda\t
 The condition for t | If a survivor exists, the supply is dominated by the shape. | Outside this range all coefficients are 0. It is fact 3. | zeros
@@ -784,11 +784,11 @@ The condition for q | The same with the flipped shape. | It is fact 2. | zeros
 ~ mirror
 = l9allm1i | In a survivor for t the numbers \pm1,\dots,\pm i are all in the rows 1
 Small numbers stay low | A survivor has no number standing too high. So $\pm1$ are in row 1, $\pm2$ in rows 1 and 2, and so on. | It limits the supply. | signs
-> \pm1:\text{ row }1;\quad\pm2:\text{ rows }1,2;\quad\pm3:\text{ rows }1,2,3 | the allowed rows
+> $\pm1:\text{ row }1;\quad\pm2:\text{ rows }1,2;\quad\pm3:\text{ rows }1,2,3$ | the allowed rows
 ~ room
 = 1lcwbumu | There is room for \nu_1+\dots+\nu_i of them.
 How much room is there? | The first $i$ rows have $\nu_1+\dots+\nu_i$ boxes. | There cannot be more numbers than boxes. | signs
-> \nu=(3,2,1):\ 3,\ 5,\ 6 | the room in the lowest rows
+> $\nu=(3,2,1):\ 3,\ 5,\ 6$ | the room in the lowest rows
 ~ room
 = g0kmq3x | So \lambda_1+\dots+\lambda_i\leq\nu_1+\dots+\nu_i .
 So the supply is dominated | It is just the definition of dominance. | The claim for $t$ is proved. | zeros
@@ -800,24 +800,24 @@ No repeats in a row | Two boxes in the same row always attack each other. So a s
 ~ attack
 = 5r4q4r1a | So row j holds at most \min(\nu_j,i) of the numbers \pm1,\dots,\pm i .
 Count one row | Row $j$ has $\nu_j$ boxes, and only $i$ different numbers are available. | So the smaller of the two is the limit. | signs
-> \min(4,2)=2 | a row of four boxes and the numbers $\pm1,\pm2$
+> $\min(4,2)=2$ | a row of four boxes and the numbers $\pm1,\pm2$
 = 1mvxyx921 | Adding over all rows gives the number of boxes in the first i columns,
 Add all rows | Taking at most $i$ boxes from each row gives the first $i$ columns. These are the first $i$ rows of the flipped shape. | The claim for $q$ is proved. | zeros
-> \nu=(3,2,1),\ i=2:\ 2+2+1=5=\nu'_1+\nu'_2 | an example, with $\nu'=(3,2,1)$
+> $\nu=(3,2,1),\ i=2:\ 2+2+1=5=\nu'_1+\nu'_2$ | an example, with $\nu'=(3,2,1)$
 = v8ozld1r | The diagonal entries of L belong to the extreme cases \lambda=\nu and 
 The diagonal | The diagonal entries belong to supplies that fit the shape exactly. | We need them to be different from 0. | zeros
-> \lambda=\nu\text{ for }t,\qquad\lambda=\nu'\text{ for }q | the extreme supplies
+> $\lambda=\nu\text{ for }t,\qquad\lambda=\nu'\text{ for }q$ | the extreme supplies
 = 1dno1x2t | There the survivors are very rigid.
 Hardly any freedom | When the supply uses all available room, almost everything is determined. | We can describe all survivors. | signs
 + That is why the diagonal entries can be calculated.
 ~ corner
 = e0blagv | For t , row i contains only i or \bar\imath .
 Survivors for t | The ones fill row 1, the twos fill row 2, and so on. Only the signs are free. | There are $2^n$ of them. | signs
-> \nu=(2,1):\ \pm1,\pm1\text{ below},\ \pm2\text{ above} | an example with 8 sign choices
+> $\nu=(2,1):\ \pm1,\pm1\text{ below},\ \pm2\text{ above}$ | an example with 8 sign choices
 ~ corner
 = abvntx17 | For q , row j contains each of 1,\dots,\nu_j once, with signs.
 Survivors for q | Each row contains every number up to its length once. The order and the signs are free. | There are more of these. | signs
-> \nu_j=3:\ 3!\cdot2^3=48 | possibilities for one row of three
+> $\nu_j=3:\ 3!\cdot2^3=48$ | possibilities for one row of three
 = xp13lxq | Proposition 14 (proof sketched).
 One survivor stands alone | The proposition finds the lone corner object that the division theorem needs. | Only the main steps are given. | divide
 + “Sketched” means that we show the idea and leave out some checks.
@@ -828,7 +828,7 @@ The lone object for t | All signs positive and row $i$ full of $i$. No other sur
 ~ corner
 = o5gu3310 | Its weight is t^{\nu_1+2\nu_2+3\nu_3+\cdots} , without q .
 Its weight | A box in row $i$ contributes $t^i$. For the shape $(2,1)$: $t^{2+2}=t^4$. | There is no $q$ at all, the smallest possible power. | divide
-> \nu=(2,1):\ 1+1+2=4 | the exponent of $t$
+> $\nu=(2,1):\ 1+1+2=4$ | the exponent of $t$
 ~ corner
 = 1rl90942e | For q the filling with \bar1,\bar2,\dots,\bar\nu_j in each row j , fro
 The lone object for q | Negative numbers in the order $\bar1,\bar2,\bar3,\dots$ | It is the only one without $q$. | divide
@@ -836,18 +836,18 @@ The lone object for q | Negative numbers in the order $\bar1,\bar2,\bar3,\dots$ 
 ~ orders
 = 17mydpn1k | Its weight is t^{\nu_2+2\nu_3+\cdots} , the highest power of t , and i
 Its weight and sign | A box in row $i$ contributes $t^{i-1}$, and there are $n$ minus signs. | It is the corner in the second case. | divide
-> \nu=(2,1):\ t^{0+0+1}=t,\quad(-1)^3=-1 | an example
+> $\nu=(2,1):\ t^{0+0+1}=t,\quad(-1)^3=-1$ | an example
 = zeylpb1g | In fact the diagonal entries have beautiful product formulas.
 A beautiful formula | The diagonal entries can be written as products with one factor per box. | It shows at once that they are not 0. | zeros
 + Such product formulas are rare and very welcome.
 ~ corner
 = 17wkxfk27 | With arm the number of boxes to the right of c and leg the number of b
 Arm and leg | For the corner box of the shape $(3,2)$ the arm is 2 and the leg is 1. | Both numbers appear in many formulas about shapes. | try-0
-> (3,2),\ \text{corner box}:\ t^{1+1}-q^2 | the factor for this box
+> $(3,2),\ \text{corner box}:\ t^{1+1}-q^2$ | the factor for this box
 ~ corner
 = 1n2fid714 | \prod_{c\in\nu}\bigl(t^{\mathrm{leg}(c)+1}-q^{\mathrm{arm}(c)}\bigr).
 One factor for each box | For the shape $(2)$ the two boxes have leg 0 and arms 1 and 0. So the product is $(t-q)(t-1)$. | It agrees with the example in Section 10. | zeros
-> (2,1):\ (t^2-q)(t-1)(t-1) | all three boxes
+> $(2,1):\ (t^2-q)(t-1)(t-1)$ | all three boxes
 ~ corner
 = 1pmakczr | block 8. Proof of the main theorem
 The machine is put together | All parts are ready. We follow the algebraic proof and replace every step. | At the end there is an explicit matching. | machine
@@ -857,7 +857,7 @@ The table of fillings | Each entry is now a collection of fillings instead of a 
 + The table has one row and one column for each partition of $n$.
 = 1c2a8yz2r | Let Z be the fillings of \mu , taken as positive, together with the fi
 The difference as a collection | Fillings of $\mu$ are blue, fillings of $\mu'$ are red. For the red ones the two scores are exchanged. | Partners will have the same weight. | machine
-> Z=\{\text{fillings of }\mu\}-\{\text{fillings of }\mu'\} | a signed collection
+> $Z=\{\text{fillings of }\mu\}-\{\text{fillings of }\mu'\}$ | a signed collection
 ~ mirror
 = g8bg302d | We want Z\mapsto\varnothing : then each filling of \mu has cancelled w
 The goal | If everything cancels, each blue filling has a red partner with the same weight. That is the matching we are looking for. | The whole problem is now one arrow. | swap
@@ -868,7 +868,7 @@ The tests as objects | The proposition says that the tests of Section 3 can be t
 + The full details are in the paper. We describe the building blocks.
 = t30t9k2v | There is a table of collections A for the tests of Section 3, with exp
 What we need from it | There are explicit rules that turn $A\cdot C$ into $L$ and that cancel $A\cdot Z$ completely. | They replace the equations $AC=L$ and $AZ=0$. | machine
-> A\cdot C\mapsto L,\qquad A\cdot Z\mapsto\varnothing | the two rules to remember
+> $A\cdot C\mapsto L,\qquad A\cdot Z\mapsto\varnothing$ | the two rules to remember
 = gd1b9md | Sketch of proof.
 How the tests are built | The next lines describe the objects in the table $A$. | It is the most technical part. | machine
 + It is a pleasant surprise that the tests can be drawn.
@@ -883,7 +883,7 @@ The rules for bricks | Each row must be covered exactly. The colour of a brick i
 ~ bricks
 = 1cevw59y | A positive brick of length k has weight z^k .
 The weight of a brick | Positive bricks carry a power of $z$, negative ones do not. | So the coefficients are polynomials in $z$. | machine
-> +z^3\text{ or }-1 | the two versions of a first brick of length 3
+> $+z^3\text{ or }-1$ | the two versions of a first brick of length 3
 ~ bricks
 = 1mqxq2j2d | For n=2 this gives z^2-1 for one brick of length 2, and z(-1)+(-1)(-1)
 Check with size 2 | One brick of length 2 can be positive, $z^2$, or negative, $-1$. Two bricks of length 1 in a row give $z\cdot(-1)$ and $(-1)(-1)$. | It agrees with the formulas in Section 3. | machine
@@ -898,7 +898,7 @@ Step 1 | The numbers of the filling must match the order of the bricks. The swap
 + After this step number 1 belongs to the first brick, number 2 to the second, and so on.
 = 1yqaqvb2j | (2) The filling is replaced by a standard filling, with 1,\dots,n once
 Step 2 | Standard means that each number $1,\dots,n$ occurs once. The word tells us which old number belonged to each place. | It separates the scores from the letters. | try-1
-> 2,1,1,3\ \longrightarrow\ 3,1,2,4\ \text{ and the word }1,1,2,3 | an example
+> $2,1,1,3\ \longrightarrow\ 3,1,2,4\ \text{ and the word }1,1,2,3$ | an example
 = 1fekyoh1m | (3) An explicit cancellation turns bricks and word into one signed wor
 Step 3 | Most combinations of bricks and words cancel. A signed word is left. | The bricks have disappeared. | signs
 + A signed word is a word with some negative letters.
@@ -920,10 +920,10 @@ The same for the difference | For the collection $Z$ the survivors would have to
 ~ room
 = i7qmo41p | In row \mu one object from each side survives: the filling with all en
 Only two objects are left | In the middle row each side has one filling with only the number 1. | Both have the scores 0 and 0. | swap
-> +1\ \text{ and }\ -1 | their weights, because both scores are 0
+> $+1\ \text{ and }\ -1$ | their weights, because both scores are 0
 = 1uvy98pn | These two cancel each other.
 And they cancel | One is blue and one is red, and their weights are the same. | So $A\cdot Z$ cancels completely. | swap
-> 1-1=0 | the last two objects
+> $1-1=0$ | the last two objects
 ~ collections
 = 1f6zzyb1x | It is remarkable that this is the only place where the shapes \mu and 
 One small meeting point | Only here is a filling of $\mu$ paired directly with a filling of $\mu'$. All other pairs come from chasing. | It is surprising that this is enough. | swap
@@ -933,14 +933,14 @@ The main result | It is the bijection that OPAC-030 asks for. | The page gives t
 + The proof is a sketch here, because it uses the two sketched propositions.
 = xlywvq3i | There is an explicit rule, built from the maps above, which matches th
 What the rule achieves | Same numbers, scores exchanged. The rule consists only of maps that can be checked one by one. | It meets the conditions of Section 2. | swap
-> (\mathrm{inv},\mathrm{maj})\ \longrightarrow\ (\mathrm{maj},\mathrm{inv}) | what happens to the scores
+> $(\mathrm{inv},\mathrm{maj})\ \longrightarrow\ (\mathrm{maj},\mathrm{inv})$ | what happens to the scores
 ~ mirror
 = 1cvjwoy1v | From A\cdot Z\mapsto\varnothing we get \mathrm{adj}(A)\cdot A\cdot Z\m
 Multiply by the adjugate | We know that $A\cdot Z$ cancels. Then a product with anything else cancels too. | It is the first step of “solving for $Z$”. | machine
 + The other factor only watches while $A\cdot Z$ cancels.
 = o1gumd16 | By Fact 6 the same collection reduces to \det A\cdot Z .
 Another way to simplify | By the third rule for determinants the product $\mathrm{adj}(A)\cdot A$ becomes $\det A$ on the diagonal. | So the same collection can be reduced in two ways. | machine
-> \mathrm{adj}(A)\cdot A\cdot Z\mapsto\det A\cdot Z | part (c) of Section 10
+> $\mathrm{adj}(A)\cdot A\cdot Z\mapsto\det A\cdot Z$ | part (c) of Section 10
 ~ detobj
 = 1gcpvhe11 | Chasing gives \det A\cdot Z\mapsto\varnothing .
 Chase | Two ways to reduce the same collection, and one leaves nothing. So the leftovers of the other cancel too. | We have reached $\det A\cdot Z\mapsto\varnothing$. | chase
@@ -952,25 +952,25 @@ Do not divide yet | We cannot divide by $\det A$, as explained in Section 5. | I
 ~ corner
 = ug8tr223 | Fact 6 says that \det(A\cdot C) reduces to \det A\cdot\det C , so \det
 The product rule | $\det A\cdot\det C$ is replaced by $\det(A\cdot C)$. | It again uses a chase. | machine
-> \det(A\cdot C)\mapsto\det A\cdot\det C | part (b) of Section 10
+> $\det(A\cdot C)\mapsto\det A\cdot\det C$ | part (b) of Section 10
 ~ repeat
 = 1k26qns1q | By Proposition 15 and Fact 6 the same collection also reduces to \det 
 Use what we know about A·C | $A\cdot C$ reduces to $L$, so its determinant reduces to $\det L$. | The bad determinant has been replaced by a good one. | machine
-> \det(A\cdot C)\mapsto\det L | part (a) of Section 10
+> $\det(A\cdot C)\mapsto\det L$ | part (a) of Section 10
 = h4tq2b16 | Chasing again gives \det L\cdot Z\mapsto\varnothing .
 Chase again | Two ways to reduce one collection. | We have reached $\det L\cdot Z\mapsto\varnothing$. | chase
 + This is the second use of the chasing lemma.
 ~ parity
 = pwpsrn21 | Because of the zeros, \det L is just the product of the diagonal entri
 The determinant of L | Many entries of $L$ are empty. So only the diagonal contributes. | We can divide by one factor after another. | zeros
-> n=5:\ 7-1=6\text{ factors} | because there are 7 partitions of 5
+> $n=5:\ 7-1=6\text{ factors}$ | because there are 7 partitions of 5
 = 1kv0d3h1b | Each of them has a lonely corner object, by Proposition 14.
 Each factor can be divided away | It has an object that stands alone in a corner. | It is the condition of the division theorem. | divide
 + This is why the lone corner was so important.
 ~ corner
 = 9d8cplt | Theorem 8 removes them one at a time.
 One after the other | After each division one factor disappears. | The number of factors is finite. | divide
-> \det L\cdot Z=L_1\cdot(L_2\cdots L_6\cdot Z) | take away $L_1$ first
+> $\det L\cdot Z=L_1\cdot(L_2\cdots L_6\cdot Z)$ | take away $L_1$ first
 ~ corner
 = 1j49c6up | At the end Z\mapsto\varnothing .
 The goal is reached | All fillings have cancelled in pairs, and this is the matching. | Theorem 16 is proved. | swap
@@ -1012,7 +1012,7 @@ An object of the determinant | Choose one column for each row, all different, an
 ~ detobj
 = qkwf3t27 | Its sign is the sign of \sigma times the signs of all a_i , and its we
 Sign and weight | The sign of the permutation is multiplied by the signs of the objects. | The total is the usual determinant. | machine
-> \operatorname{sgn}(\sigma)\cdot\prod_i\operatorname{sgn}(a_i) | the sign as a formula
+> $\operatorname{sgn}(\sigma)\cdot\prod_i\operatorname{sgn}(a_i)$ | the sign as a formula
 ~ detobj
 = ghowu31 | Proposition 17. (a) If A\mapsto B entry by entry, then \det A\mapsto\d
 The three claims | They are the three rules that were used before, now with labels (a), (b) and (c). | Each gets its own short proof. | machine
@@ -1026,7 +1026,7 @@ Use the pairing inside one entry | If one of the chosen objects can be cancelled
 + All other chosen objects stay as they are.
 = 8a9lp8v | The weight stays and the sign changes.
 It cancels | Only one object was replaced, by one of the same weight and opposite sign. | So the two terms cancel. | machine
-> a_1\cdots a_i\cdots a_n\ \to\ a_1\cdots\tilde a_i\cdots a_n | only one factor is new
+> $a_1\cdots a_i\cdots a_n\ \to\ a_1\cdots\tilde a_i\cdots a_n$ | only one factor is new
 = 1eve2fh12 | Applying the rule twice gives back the object.
 It can be undone | The same row is chosen again, and the partner of the partner is the original. | The pairing is correct. | machine
 + The smallest row is still the same, since nothing else has changed.
@@ -1052,21 +1052,21 @@ It can be undone | The middle indices are the same as before, so the same two ro
 ~ repeat
 = 1kxqusl | The sign of \sigma changes.
 The sign changes | Exchanging two columns changes the sign of a permutation. | So these objects cancel in pairs. | machine
-> (1\,2)\text{ exchanged}:\ \operatorname{sgn}\to-\operatorname{sgn} | one exchange changes the sign
+> $(1\,2)\text{ exchanged}:\ \operatorname{sgn}\to-\operatorname{sgn}$ | one exchange changes the sign
 ~ repeat
 = 1e6kwpl27 | If all k_i are different, then i\mapsto k_i is a permutation \pi , and
 Case 2: all indices different | Then the middle indices form a permutation of their own. | The big permutation is made of two smaller ones. | machine
-> \sigma(i)=\rho(\pi(i)) | first to the middle, then to the column
+> $\sigma(i)=\rho(\pi(i))$ | first to the middle, then to the column
 ~ repeat
 = 1c8l4ra20 | The object splits into one of \det A with \pi and one of \det B with \
 It splits | One part belongs to $\det A$ and one to $\det B$. The sign of a product of permutations is the product of the signs. | Part (b) is proved. | machine
-> \operatorname{sgn}(\sigma)=\operatorname{sgn}(\pi)\operatorname{sgn}(\rho) | a known rule for permutations
+> $\operatorname{sgn}(\sigma)=\operatorname{sgn}(\pi)\operatorname{sgn}(\rho)$ | a known rule for permutations
 = gsl7fd3d | (c) The entry of \mathrm{adj}(A)\cdot A at (i,j) consists of a permuta
 Part (c) | An entry of the adjugate leaves out one row and one column. The product with $A$ adds one more object. | We look at the diagonal and at the rest separately. | machine
 + With numbers this is the rule that gives the inverse of a table.
 = 1qwp8l6p | For i=j this is an object of \det A .
 On the diagonal | The additional object fills the gap, and we have a full object of the determinant. | It gives $\det A$ on the diagonal. | machine
-> \sum_k\mathrm{adj}(A)_{ik}A_{ki}=\det A | the same with numbers
+> $\sum_k\mathrm{adj}(A)_{ik}A_{ki}=\det A$ | the same with numbers
 ~ detobj
 = 1xpk6njv | For i\neq j let l be the row with \sigma(l)=j .
 Off the diagonal | Then column $j$ is used twice: by row $l$ and by the additional object. | These objects must cancel. | machine
@@ -1083,7 +1083,7 @@ It can be undone | Doing it twice brings back the start. | Proposition 17 is pro
 + So everything off the diagonal cancels, and the diagonal gives $\det A$.
 = 13shjy915 | For \nu=(2) the fillings with letters give C_{(2)}=m_{(2)}+(1+q)\,m_{(
 A complete small example | For two boxes in a row the fillings $i,i$ give $m_{(2)}$. Two different numbers can be in the right order, 1, or in the wrong order, $q$. | We use it to test the theory. | scores
-> 1,2:\ q^0;\qquad2,1:\ q^1 | the two orders of different numbers
+> $1,2:\ q^0;\qquad2,1:\ q^1$ | the two orders of different numbers
 ~ build
 = olfqmv1c | By the formulas of Section 3 the coefficient of m_{(2)} in C_{(2)}[t] 
 One diagonal entry | We take the coefficient of $m_{(2)}$ after the operation with $z=t$. | It is an entry of the table $L$. | zeros
@@ -1091,11 +1091,11 @@ One diagonal entry | We take the coefficient of $m_{(2)}$ after the operation wi
 ~ bricks
 = m3ahqxb | (t^2-1)+(1+q)(1-t)=(t-1)(t-q).
 The calculation | From $m_{(2)}$ comes $t^2-1$, and from $m_{(1,1)}$ comes $(1+q)(1-t)$. Take out $(t-1)$: $(t-1)(t+1-1-q)=(t-1)(t-q)$. | It is the product formula with arms and legs. | zeros
-> t^2-1=(t-1)(t+1) | used to take out the common factor
+> $t^2-1=(t-1)(t+1)$ | used to take out the common factor
 ~ corner
 = 17m9zuu12 | The highest power of t is t^2 with coefficient 1.
 The highest power | Multiplying out gives $t^2-t-qt+q$. The term $t^2$ appears once. | There is one object of this weight. | divide
-> t^2-t-qt+q | four objects, two of them blue
+> $t^2-t-qt+q$ | four objects, two of them blue
 ~ corner
 = q3v26vz | It is the exposed unit that Theorem 8 needs.
 It stands alone | $t^2$ has the highest power of $t$ and no $q$. | So the division theorem can be used, as promised. | divide

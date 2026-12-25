@@ -92,9 +92,9 @@ A new list | The rule is given in Section 2. It is a clever combination with plu
 = 1hzad2bo | For the octahedron it is 1,3,3,1 .
 The octahedron’s list | Computed from $1,6,12,8$. | It is a small hill with a flat top. | hill
 + We do the calculation in Section 2. Notice what the list tells you: 1 and 1 at the ends always, and in the middle the number of corners minus 3.
-> (x-1)^3+6(x-1)^2+12(x-1)+8 | the numbers of faces are the coefficients
-> =x^3+(-3+6)x^2+(3-12+12)x+(-1+6-12+8) | sort by powers of $x$
-> =x^3+3x^2+3x+1 | the list is $1,3,3,1$
+> $(x-1)^3+6(x-1)^2+12(x-1)+8$ | the numbers of faces are the coefficients
+> $=x^3+(-3+6)x^2+(3-12+12)x+(-1+6-12+8)$ | sort by powers of $x$
+> $=x^3+3x^2+3x+1$ | the list is $1,3,3,1$
 = jeutr7i | For the cube it is 1,5,5,1 .
 The cube’s list | It is also symmetric, though the cube is made of squares and not of triangles. | For the cube a more general rule is needed. | hill
 + To get this list one must treat squares with care. A naive calculation gives $1,-1,5,1$, which is not symmetric. In the activity you can switch the correction off and on.
@@ -136,16 +136,16 @@ The easy case | All sides are triangles, or their relatives in higher dimensions
 = zojrscm | \sum_kh_kx^k=\sum_{j=-1}^{n-1}f_j\,(x-1)^{n-1-j}.
 The rule for the easy case | Test with the octahedron: $(x-1)^3+6(x-1)^2+12(x-1)+8$. Multiply out: $x^3+3x^2+3x+1$. So the list is $1,3,3,1$. | It is a short way to write several formulas at once. | hill
 + In words: $f_j$ counts the faces of dimension $j$, and the empty face counts once as $f_{-1}=1$. Each kind of face gets a power of $(x-1)$. Then multiply out and read off the coefficients.
-> n=3,\quad f_{-1}=1,\ f_0=6,\ f_1=12,\ f_2=8 | the octahedron
-> (x-1)^3+6(x-1)^2+12(x-1)+8 | one term for each dimension
-> =x^3+3x^2+3x+1 | multiplied out: $1,3,3,1$
+> $n=3,\quad f_{-1}=1,\ f_0=6,\ f_1=12,\ f_2=8$ | the octahedron
+> $(x-1)^3+6(x-1)^2+12(x-1)+8$ | one term for each dimension
+> $=x^3+3x^2+3x+1$ | multiplied out: $1,3,3,1$
 ~ recipe
 = ganu8o20 | For the cube this recipe would give the odd list 1,-1,5,1 , because sq
 It fails for the cube | $(x-1)^3+8(x-1)^2+12(x-1)+6=x^3+5x^2-x+1$. A negative number appears, and there is no symmetry. | The rule has to be corrected for faces that are not triangles. | hill
 + A negative number cannot be the size of a space, so the recipe itself must be changed for squares. The reason will become clear in Section 3: a square has one corner too many for a linear function.
-> (x-1)^3+8(x-1)^2+12(x-1)+6 | the easy recipe for the cube
-> =x^3+(-3+8)x^2+(3-16+12)x+(-1+8-12+6) | sort by powers
-> =x^3+5x^2-x+1 | the $-x$ spoils the symmetry
+> $(x-1)^3+8(x-1)^2+12(x-1)+6$ | the easy recipe for the cube
+> $=x^3+(-3+8)x^2+(3-16+12)x+(-1+8-12+6)$ | sort by powers
+> $=x^3+5x^2-x+1$ | the $-x$ spoils the symmetry
 ~ recipe@naive
 = a8j0sj1e | Stanley’s correction gives each face F its own polynomial g_F .
 A correction for each face | The number 1 in front of each face is replaced by a small polynomial. | For triangles it is still 1. | square
@@ -154,16 +154,16 @@ A correction for each face | The number 1 in front of each face is replaced by a
 = ikcwwl3d | In general take the list h of the boundary of F and write down the ste
 How to find it | For a square: its boundary has the list $1,2,1$. The step from 1 to 2 is 1. So $g=1+x$. For a polygon with $k$ corners it is $1+(k-3)x$. | The polynomial of a face comes from the lists of smaller solids. | square
 + The definition is <b>recursive</b>: to find the correction for a face you need the list of its boundary, which has one dimension less. So one starts with small dimensions and climbs up.
-> \text{pentagon: boundary list }1,3,1 | $h_1=r-2$ with $r=5$
-> h_0=1,\quad h_1-h_0=3-1=2 | the steps up to the middle
-> g=1+2x | in general $1+(k-3)x$ for $k$ corners
+> $\text{pentagon: boundary list }1,3,1$ | $h_1=r-2$ with $r=5$
+> $h_0=1,\quad h_1-h_0=3-1=2$ | the steps up to the middle
+> $g=1+2x$ | in general $1+(k-3)x$ for $k$ corners
 ~ recipe
 = 1yfl3fnn | \sum_kh_kx^k=\sum_{F}g_F(x)\,(x-1)^{n-1-\dim F}.
 The general rule | For the cube the six squares now contribute $6(1+x)$. The sum becomes $x^3+5x^2+5x+1$. | It is called the toric $h$-vector. | hill
 + The sum runs over all faces, also the empty face and the corners. Those of dimension at most 1 have $g=1$. Only from squares upwards does the correction matter.
-> (x-1)^3+8(x-1)^2+12(x-1)+6(1+x) | now each square gives $1+x$
-> =(x^3+5x^2-x+1)+6x | the old result plus the correction
-> =x^3+5x^2+5x+1 | the list $1,5,5,1$ is symmetric
+> $(x-1)^3+8(x-1)^2+12(x-1)+6(1+x)$ | now each square gives $1+x$
+> $=(x^3+5x^2-x+1)+6x$ | the old result plus the correction
+> $=x^3+5x^2+5x+1$ | the list $1,5,5,1$ is symmetric
 ~ recipe
 = 10j1jw41u | In three dimensions the result is always 1,v-3,v-3,1 , where v is the 
 Ordinary solids | In three dimensions only the number of corners matters: $v-3$. | For the cube $8-3=5$ and for the octahedron $6-3=3$. | hill
@@ -224,9 +224,9 @@ Subtract the global ones | They have the form $ax+by$ with two numbers. | They a
 = 1nppc3pp | Hence h_1=r-2 , and the list is 1,r-2,1 .
 The result | $r-2$ in the middle. For a hexagon: $1,4,1$. | It agrees with the rule of Section 2. | hill
 + So the middle number counts the ways to fold the plane along $r$ given rays. With three rays there is only one way, up to a factor; with four rays there are two.
-> \dim=r | one value for each ray
-> r-2 | subtract the two-dimensional space of $ax+by$
-> r=6:\ 1,4,1 | the hexagon; symmetric, with a hill
+> $\dim=r$ | one value for each ray
+> $r-2$ | subtract the two-dimensional space of $ax+by$
+> $r=6:\ 1,4,1$ | the hexagon; symmetric, with a hill
 = xu6jvju | In dimension 3 a new problem appears.
 A difficulty in space | It concerns faces with more than three corners. | The cube is the simplest example. | square
 + In the plane every slice has two edges, and two values are what a linear function needs. In space a cone can have four or more edges, and this is too many.
@@ -236,9 +236,9 @@ Triangles are fine | Three values at three corners determine a linear function, 
 = it3l8z20 | But over a square there are four corners, and a linear function knows 
 Squares are not | If three corners have the values 0, 0 and 0, the fourth must be 0 too. We cannot choose it freely. | There are too few functions. | square
 + Look at a square with corners $A,B,C,D$ in this order. The middle is half of $A+C$ and also half of $B+D$. So a linear function must satisfy $f(A)+f(C)=f(B)+f(D)$. This is the condition that takes away the freedom.
-> A+C=B+D | both are twice the middle point
-> f(A)+f(C)=f(B)+f(D) | because $f$ is linear
-> 1+1\neq-1-1 | so $1,-1,1,-1$ is impossible
+> $A+C=B+D$ | both are twice the middle point
+> $f(A)+f(C)=f(B)+f(D)$ | because $f$ is linear
+> $1+1\neq-1-1$ | so $1,-1,1,-1$ is impossible
 ~ square@2
 = 755zhe1a | The repair is to allow a few more functions on such cones.
 The repair | We add functions of a slightly more general kind. | It must be done carefully to get the right numbers. | square
@@ -287,9 +287,9 @@ Multiplying | A function of degree 1 times one of degree $k$ has degree $k+1$. |
 = gujsfx1q | For k\lt n/2 the map H_k(\Sigma)\to H_{n-k}(\Sigma) , f\mapsto\ell^{\,
 The Lefschetz theorem | Multiplying $n-2k$ times by $\ell$ leads from degree $k$ to degree $n-k$ without losing anything. So the first steps do not lose anything either, and the numbers cannot go down before the middle. | It is Theorem 4 and implies the hill. | hill
 + “One-to-one” means: different functions go to different functions. If a space fits into the next one without loss, the next one is at least as large. This gives $h_0\le h_1\le\dots$ up to the middle.
-> k=1,\ n=3:\ H_1\xrightarrow{\ \ell\ }H_2 | for the cube both spaces have dimension 5
-> H_0\xrightarrow{\ \ell\ }H_1\xrightarrow{\ \ell\ }H_2\xrightarrow{\ \ell\ }H_3 | together these three steps lose nothing
-> \Rightarrow\ \ell:H_0\to H_1\text{ loses nothing, so }h_0\le h_1 | $1\le5$
+> $k=1,\ n=3:\ H_1\xrightarrow{\ \ell\ }H_2$ | for the cube both spaces have dimension 5
+> $H_0\xrightarrow{\ \ell\ }H_1\xrightarrow{\ \ell\ }H_2\xrightarrow{\ \ell\ }H_3$ | together these three steps lose nothing
+> $\Rightarrow\ \ell:H_0\to H_1\text{ loses nothing, so }h_0\le h_1$ | $1\le5$
 ~ columns@1
 = 1hz21ibm | block 4. The evaluation map
 One number for a function | We define the total of a function. It works like an integral. | It is the tool for the sign rule. | polygon
@@ -301,13 +301,13 @@ A simplex cone | It has as many rays as the dimension: two in the plane, three i
 = ptrv91z | A point in it is x=c_1u_1+\dots+c_nu_n with c_i\geq0 .
 Coordinates in the cone | Each point is a mixture of the rays with positive weights. | It is a natural system of coordinates. | polygon
 + The numbers $c_i$ are coordinates that fit the cone. On the ray $u_1$ we have $c_1>0$ and all others 0. On the wall opposite $u_1$ we have $c_1=0$.
-> u_1=(1,0),\ u_2=(1,2),\ x=(3,2) | an example in the plane
-> (3,2)=2\cdot(1,0)+1\cdot(1,2) | so $c_1=2$ and $c_2=1$
+> $u_1=(1,0),\ u_2=(1,2),\ x=(3,2)$ | an example in the plane
+> $(3,2)=2\cdot(1,0)+1\cdot(1,2)$ | so $c_1=2$ and $c_2=1$
 = 3pn8ezy | Put \Phi_\sigma(x)=¦\det(u_1,\dots,u_n)¦\,c_1c_2\cdots c_n .
 The denominator | Multiply all coordinates and the volume spanned by the rays. | In the plane with $u_1=(1,0)$, $u_2=(0,1)$ it is $xy$. | polygon
 + The determinant is the area or volume of the box spanned by the rays. It makes sure that the result does not depend on the lengths that we chose for the rays.
-> \det\begin{pmatrix}1&1\\0&2\end{pmatrix}=2 | for $u_1=(1,0)$, $u_2=(1,2)$
-> \Phi=2\cdot c_1c_2=2\cdot2\cdot1=4 | at the point $x=(3,2)$
+> $\det\begin{pmatrix}1&1\\0&2\end{pmatrix}=2$ | for $u_1=(1,0)$, $u_2=(1,2)$
+> $\Phi=2\cdot c_1c_2=2\cdot2\cdot1=4$ | at the point $x=(3,2)$
 = glo600y | This polynomial is 0 on all walls of \sigma .
 Zero on the walls | On a wall one of the coordinates is 0. | So the denominator vanishes there. | polygon
 + This means that a fraction with $\Phi_\sigma$ below becomes infinite when $x$ comes near a wall. The surprise is that these infinities cancel when we add all cones.
@@ -330,8 +330,8 @@ Global functions come out | A factor that is the same everywhere can be taken in
 = 1v5b6md14 | In particular \langle Lf\rangle=0 if f has degree 1.
 They count as 0 | $\langle f\rangle$ would have degree $-1$ and must be 0. | So the total respects the rule that global linear functions are 0. | polygon
 + This makes the definition fit together with Section 3: there we set global linear functions and their products to 0. Now we see that their totals are 0 anyway. So nothing goes wrong.
-> \deg f=1\ \Rightarrow\ \deg\langle f\rangle=1-2=-1 | a polynomial cannot have degree $-1$
-> \langle f\rangle=0\ \Rightarrow\ \langle Lf\rangle=L\cdot0=0 | so $L$ times anything counts as 0
+> $\deg f=1\ \Rightarrow\ \deg\langle f\rangle=1-2=-1$ | a polynomial cannot have degree $-1$
+> $\langle f\rangle=0\ \Rightarrow\ \langle Lf\rangle=L\cdot0=0$ | so $L$ times anything counts as 0
 = xl7gjw14 | The slices \sigma=(u_{i-1},u_i) and \sigma'=(u_i,u_{i+1}) meet at u_i 
 Two neighbouring slices | They share the ray $u_i$. | Only there a problem could occur. | polygon
 + Only these two slices have a denominator that is 0 on the ray $u_i$. So it is enough to examine their two fractions.
@@ -368,8 +368,8 @@ The solid P | Each ray gives one side. The value of $\ell$ tells how far this si
 = 1kmh2gbz | Then \langle\ell^n\rangle=n!\cdot\mathrm{vol}(P) .
 The total is a volume | In the plane $\langle\ell^2\rangle$ is twice the area. | So the total of this function is positive. | polygon
 + Check with this square: its area is 4, and the formula at the end of the page gives $\langle\ell^2\rangle=2(1+1)(1+1)=8$. That is twice 4.
-> \langle\ell^2\rangle=2\cdot\text{area} | dimension $n=2$, and $2!=2$
-> \langle\ell^3\rangle=6\cdot\text{volume} | dimension $n=3$, and $3!=6$
+> $\langle\ell^2\rangle=2\cdot\text{area}$ | dimension $n=2$, and $2!=2$
+> $\langle\ell^3\rangle=6\cdot\text{volume}$ | dimension $n=3$, and $3!=6$
 ~ polygon
 = 1kj12efz | block 5. Hodge–Riemann bilinear relations
 A rule about signs | It is the stronger statement that will be proved. | It is the heart of the whole proof. | signs
@@ -397,18 +397,18 @@ What we gain | The rule is stronger than the theorem we want. | The next sentenc
 = 1injmf418 | Then f is primitive and \langle\ell^{\,n-2k}f^2\rangle=0 , so f=0 .
 No function is lost | Suppose $\ell^{n-2k}f=0$. Then $f$ is primitive and its square is 0. The rule says that $f$ itself is 0. | It means one-to-one. | signs
 + The argument uses the word “strict”: the square of a function that is not 0 is never 0. A function that was lost would have the square 0, so it must be 0 itself.
-> \ell^{\,n-2k}f=0 | suppose $f$ gets lost
-> \ell^{\,n-2k+1}f=0 | multiply once more: $f$ is primitive
-> \langle\ell^{\,n-2k}f\cdot f\rangle=0 | the first factor is already 0
-> f=0 | by the strict sign rule
+> $\ell^{\,n-2k}f=0$ | suppose $f$ gets lost
+> $\ell^{\,n-2k+1}f=0$ | multiply once more: $f$ is primitive
+> $\langle\ell^{\,n-2k}f\cdot f\rangle=0$ | the first factor is already 0
+> $f=0$ | by the strict sign rule
 = 1sou4rz22 | By the pairing of Fact 3 the spaces H_k and H_{n-k} have the same dime
 And everything is reached | Two spaces of the same size: a one-to-one map reaches everything. | Theorem 4 follows. | signs
 + Compare with chairs and people: 5 people sit on different chairs and there are 5 chairs. Then no chair is empty.
 = 1su24xa43 | The sign rule holds exactly if, for each k\leq n/2 , the form \langle\
 Count the signs | One can choose a basis in which the form has only plus and minus signs. The lemma says how many of each there are. | It turns the rule into a statement about numbers. | signs
 + For a symmetric form one can always find directions that do not disturb each other. In each direction the square is plus, minus or 0. The numbers of plus and minus signs do not depend on the choice; this is called <b>Sylvester’s law of inertia</b>.
-> \text{cube, }k=1:\ h_0=1\text{ plus} | from the function $\ell$
-> h_1-h_0=5-1=4\text{ minus} | the four new functions
+> $\text{cube, }k=1:\ h_0=1\text{ plus}$ | from the function $\ell$
+> $h_1-h_0=5-1=4\text{ minus}$ | the four new functions
 ~ columns@3
 = gc0d3w1h | In both cases multiplying by \ell loses nothing below the middle.
 Both versions imply the same | In both cases no function is lost below the middle. | So we can use this in the proof. | signs
@@ -417,8 +417,8 @@ Both versions imply the same | In both cases no function is lost below the middl
 = 1kas22p2b | If f=\ell g with g\in H_{k-1} , then \langle\ell^{\,n-2k}f^2\rangle=\l
 Old elements | For them the form is the one from the degree before. | So their signs are known. | signs
 + Count the powers: $f^2=\ell^2g^2$, so two more factors $\ell$ appear. The new power $n-2k+2$ is exactly the one that belongs to degree $k-1$.
-> \ell^{\,n-2k}(\ell g)^2=\ell^{\,n-2k+2}g^2 | two extra factors
-> =\ell^{\,n-2(k-1)}g^2 | the form in degree $k-1$
+> $\ell^{\,n-2k}(\ell g)^2=\ell^{\,n-2k+2}g^2$ | two extra factors
+> $=\ell^{\,n-2(k-1)}g^2$ | the form in degree $k-1$
 = ujkfe81a | If f is primitive, then \langle\ell^{\,n-2k}f\cdot\ell g\rangle=0 .
 No interaction | The product of an old and a new element is 0. | So the two parts can be treated separately. | signs
 + The reason is short: the product contains $\ell^{n-2k+1}f$, and this is 0 because $f$ is primitive. In geometry one would say that the old and the new part are at right angles.
@@ -468,9 +468,9 @@ After subtracting | On one side there is nothing left. | The calculation becomes
 = w664u015 | So only one fraction is left, c_ic_{i+1}s/\Phi=s/¦\det(u_i,u_{i+1})¦ .
 One fraction | $\Phi$ is the product of the two coordinates and the determinant. The coordinates cancel. | The lemma is proved. | polygon
 + The tent $\lambda_i$ equals $c_i$ on this slice. All other slices give 0, because there one of the two factors is 0.
-> \lambda_if=c_i\cdot s\,c_{i+1} | on the only slice that counts
-> \Phi=|\det(u_i,u_{i+1})|\,c_ic_{i+1} | the denominator
-> \frac{c_ic_{i+1}s}{|\det|\,c_ic_{i+1}}=\frac{s}{|\det|} | a number, as it should be
+> $\lambda_if=c_i\cdot s\,c_{i+1}$ | on the only slice that counts
+> $\Phi=|\det(u_i,u_{i+1})|\,c_ic_{i+1}$ | the denominator
+> $\frac{c_ic_{i+1}s}{|\det|\,c_ic_{i+1}}=\frac{s}{|\det|}$ | a number, as it should be
 = 113zvfu2h | On H_1 of a plane fan with r rays the form \langle fg\rangle has no ze
 The theorem for the plane | For a pentagon ($r=5$): one plus and two minus signs. | It is Theorem 10. | slide
 + The space has dimension $r-2$, and $1+(r-3)=r-2$. So the signs fill the whole space. In the activity you can move the rays and count.
@@ -545,9 +545,9 @@ Compute its square | We use the ray rule for the tent itself. | We need its bend
 = zlgdm21b | It is 1/\beta at u_2 , so what is left has the value s=-1/\beta there.
 The bend is negative | A tent goes down on both sides of its pole. | So the number $s$ is negative. | polygon
 + The number is negative because $\beta$ is positive. In the activity the bend at the pole of the tent is red.
-> L(u)=\alpha L(u_1)+\beta L(u_2) | $L$ is linear
-> 1=0+\beta L(u_2)\ \Rightarrow\ L(u_2)=\tfrac1\beta | $L(u_1)=0$ and $L(u)=1$
-> s=\lambda(u_2)-L(u_2)=0-\tfrac1\beta=-\tfrac1\beta | what is left at $u_2$
+> $L(u)=\alpha L(u_1)+\beta L(u_2)$ | $L$ is linear
+> $1=0+\beta L(u_2)\ \Rightarrow\ L(u_2)=\tfrac1\beta$ | $L(u_1)=0$ and $L(u)=1$
+> $s=\lambda(u_2)-L(u_2)=0-\tfrac1\beta=-\tfrac1\beta$ | what is left at $u_2$
 ~ folds@tent
 = 107h38ps | So each new ray adds one minus sign.
 One more minus | Each new ray gives one. After $r-3$ of them the count is as claimed. | The theorem is proved. | slide
@@ -564,10 +564,10 @@ The assumptions | One function must be convex, the other can be anything. | It i
 = 1avx8vt1i | Then \langle\ell f\rangle^2\geq\langle\ell^2\rangle\langle f^2\rangle 
 The inequality | For usual scalar products the sign would be the other way round. | The reason is the single plus sign. | slide
 + For ordinary vectors we have $(a\cdot b)^2\le(a\cdot a)(b\cdot b)$. Here there is only one plus direction, and therefore the sign turns round.
-> \ell:\ 3\times1,\quad f:\ 1\times2 | two rectangles
-> \langle\ell f\rangle=3\cdot2+1\cdot1=7 | width times height, crosswise
-> \langle\ell^2\rangle\langle f^2\rangle=6\cdot4=24 | twice the areas
-> 49\ge24 | the inequality holds
+> $\ell:\ 3\times1,\quad f:\ 1\times2$ | two rectangles
+> $\langle\ell f\rangle=3\cdot2+1\cdot1=7$ | width times height, crosswise
+> $\langle\ell^2\rangle\langle f^2\rangle=6\cdot4=24$ | twice the areas
+> $49\ge24$ | the inequality holds
 ~ mink
 = 1xyxahb10 | Put c=\langle\ell f\rangle/\langle\ell^2\rangle .
 Subtract the right multiple | As in geometry: remove the part in the direction of $\ell$. | What is left is at right angles to $\ell$. | slide
@@ -579,9 +579,9 @@ It is primitive | Its product with $\ell$ is 0. | So its square is 0 or negative
 = 1dobcro1z | So 0\geq\langle(f-c\ell)^2\rangle=\langle f^2\rangle-\langle\ell f\ran
 Multiply out | It gives the inequality directly. | The corollary is proved. | slide
 + The minus sign from the sign rule is all we need. Multiply by the positive number $\langle\ell^2\rangle$ and the inequality stands there.
-> (f-c\ell)^2=f^2-2c\,\ell f+c^2\ell^2 | multiply out
-> \langle f^2\rangle-2\frac{\langle\ell f\rangle^2}{\langle\ell^2\rangle}+\frac{\langle\ell f\rangle^2}{\langle\ell^2\rangle} | put in $c$
-> \langle f^2\rangle-\frac{\langle\ell f\rangle^2}{\langle\ell^2\rangle}\le0 | this is the claim
+> $(f-c\ell)^2=f^2-2c\,\ell f+c^2\ell^2$ | multiply out
+> $\langle f^2\rangle-2\frac{\langle\ell f\rangle^2}{\langle\ell^2\rangle}+\frac{\langle\ell f\rangle^2}{\langle\ell^2\rangle}$ | put in $c$
+> $\langle f^2\rangle-\frac{\langle\ell f\rangle^2}{\langle\ell^2\rangle}\le0$ | this is the claim
 ~ mink
 = 1bvjgefn | block 7. Restriction to a ray
 One dimension less | We learn how to reduce a question about a fan to smaller fans. | It is needed for the induction. | star
@@ -623,8 +623,8 @@ Simplify the function | It may be changed by global linear functions. | Now it i
 = 1ll46xa1x | On a cone \sigma with rays u,u_2,\dots,u_n we have \lambda_u=c_1 and \
 On one cone | The tent is the first coordinate. | It cancels with a factor of the denominator. | star
 + Below stands the product of all coordinates, above the first coordinate. So the first coordinate cancels.
-> \frac{\lambda_uf}{\Phi_\sigma}=\frac{c_1f}{|\det|\,c_1c_2\cdots c_n} | on a cone of the star
-> =\frac{f}{|\det|\,c_2\cdots c_n} | one coordinate less: one dimension less
+> $\frac{\lambda_uf}{\Phi_\sigma}=\frac{c_1f}{|\det|\,c_1c_2\cdots c_n}$ | on a cone of the star
+> $=\frac{f}{|\det|\,c_2\cdots c_n}$ | one coordinate less: one dimension less
 = 1bzm6dn3m | What remains is f divided by ¦\det¦\,c_2\cdots c_n , and this is \Phi 
 What remains | It is the fraction for the smaller fan. | The lemma is proved. | star
 + A factor that is the same for all cones and positive does not change any sign. As we only want to know signs, we need not calculate it.
@@ -651,8 +651,8 @@ Restrict | If $\ell^{n-2k}f=0$, the same is true for the restrictions. | It is t
 = rcl36629 | So f¦_u is primitive there, and the sign rule in dimension n-1 gives (
 Use the rule there | Each restriction has a square with the right sign. | It holds for each ray. | star
 + Compare the numbers: the small fan has dimension $n-1$. Being primitive there needs the power $(n-1)-2k+1=n-2k$, and this is exactly the power that gives 0.
-> (n-1)-2k+1=n-2k | the power for “primitive” in dimension $n-1$
-> \ell^{\,n-2k}f=0\ \Rightarrow\ (\ell|_u)^{\,n-2k}f|_u=0 | restrict to the ray
+> $(n-1)-2k+1=n-2k$ | the power for “primitive” in dimension $n-1$
+> $\ell^{\,n-2k}f=0\ \Rightarrow\ (\ell|_u)^{\,n-2k}f|_u=0$ | restrict to the ray
 = 1ee1th61t | 0=(-1)^k\langle\ell^{\,n-2k}f^2\rangle=\sum_u\ell(u)\cdot(-1)^k\langle
 Add over all rays | Left: 0 by assumption. Right: a sum of terms, one for each ray. | It is the key equation. | star
 + One factor $\ell$ has been written as a sum of tents. This is the trick: one number that is 0 becomes a sum of many numbers whose signs we know.
@@ -748,8 +748,8 @@ It fits | The new function is allowed and works well with multiplication. | The 
 = 17pvofx2k | \langle\ell^{\,n-2k}s^2\rangle_\Sigma=\langle\hat\ell^{\,n-2k}b^2\rang
 The cutting formula | The total for the whole is the sum of the totals for the two pieces. For volumes this is obvious: whole = rest + corner. | It is Lemma 14. | cut
 + With $k=0$ and $s=t=b=1$ this is the statement about volumes, apart from the factor $n!$. The lemma says that the same addition works with other functions in place of 1.
-> \langle\ell^{\,n}\rangle_\Sigma=\langle\hat\ell^{\,n}\rangle_{\hat\Sigma}+\langle\bar\ell^{\,n}\rangle_{\overline\Delta} | the case $k=0$
-> n!\operatorname{vol}(P)=n!\operatorname{vol}(\hat P)+n!\operatorname{vol}(\text{piece}) | by Fact 6
+> $\langle\ell^{\,n}\rangle_\Sigma=\langle\hat\ell^{\,n}\rangle_{\hat\Sigma}+\langle\bar\ell^{\,n}\rangle_{\overline\Delta}$ | the case $k=0$
+> $n!\operatorname{vol}(P)=n!\operatorname{vol}(\hat P)+n!\operatorname{vol}(\text{piece})$ | by Fact 6
 = muq7wr1t | Take \langle\ell^{\,n-2k}s^2\rangle_\Sigma-\langle\bar\ell^{\,n-2k}t^2
 Compute the difference | We subtract the small total from the large one. | Many terms cancel. | cut
 + Each total is a sum of fractions, one for each cone. So we only need to compare which cones appear with which sign.
@@ -766,8 +766,8 @@ Change the side | Replacing $-v$ by $v$ changes the sign of one coordinate. | Th
 = 16nozx01x | So minus the fraction of \tau-v is the fraction of \tau+v with the sam
 Minus becomes plus | So the subtracted terms become terms of the split fan. | It is a neat trick. | cut
 + Two minus signs cancel: one from the subtraction, one from the turned direction.
-> -\frac{F}{\Phi_{\tau-v}}=-\frac{F}{-\Phi_{\tau+v}} | $\Phi$ changes its sign
-> =\frac{F}{\Phi_{\tau+v}} | a term of the split fan
+> $-\frac{F}{\Phi_{\tau-v}}=-\frac{F}{-\Phi_{\tau+v}}$ | $\Phi$ changes its sign
+> $=\frac{F}{\Phi_{\tau+v}}$ | a term of the split fan
 ~ opposite@3
 = 10qjykn1l | Together these are exactly the cones of \hat\Sigma with the function b
 All cones of the split fan | Nothing is missing and nothing is left over. | The formula is proved. | cut
@@ -805,9 +805,9 @@ Everything is reached | So the error is a multiple of the power of $\ell$. | We 
 = 16iqk441m | So the error can be written as \bar\ell^{\,n-2k+1}t_0 , and t minus t_
 Correct it | The corrected function is primitive. | The sketch is complete. | cut
 + Subtracting $t_0$ takes the error away. On the star nothing changes, so the new function still agrees with $s$ there.
-> \bar\ell^{\,n-2k+1}t=\text{error} | after the simplest continuation
-> \text{error}=\bar\ell^{\,n-2k+1}t_0 | because the map is onto
-> \bar\ell^{\,n-2k+1}(t-t_0)=0 | so $t-t_0$ is primitive
+> $\bar\ell^{\,n-2k+1}t=\text{error}$ | after the simplest continuation
+> $\text{error}=\bar\ell^{\,n-2k+1}t_0$ | because the map is onto
+> $\bar\ell^{\,n-2k+1}(t-t_0)=0$ | so $t-t_0$ is primitive
 = ij2d8f1v | If the sign rule holds for \hat\Sigma and for \overline\Delta , then i
 The induction step | If the rule holds for the two pieces, it holds for the whole. | It is Proposition 16. | cut
 + Look at the shape of the formula: whole equals rest plus piece. If the rest and the piece have the right sign, the whole has it as well.
@@ -824,9 +824,9 @@ All are primitive | The property is inherited. | So the sign rule applies to bot
 = 13igxd31r | In the cutting formula, multiplied by (-1)^k , both terms on the right
 Two terms with the right sign | Both are 0 or positive after multiplying by $(-1)^k$. | We add them. | cut
 + Here the assumptions are used: the sign rule for the split fan and for the piece.
-> (-1)^k\langle\hat\ell^{\,n-2k}b^2\rangle\ge0 | the rest
-> (-1)^k\langle\bar\ell^{\,n-2k}t^2\rangle\ge0 | the piece
-> (-1)^k\langle\ell^{\,n-2k}s^2\rangle\ge0 | add both: the whole
+> $(-1)^k\langle\hat\ell^{\,n-2k}b^2\rangle\ge0$ | the rest
+> $(-1)^k\langle\bar\ell^{\,n-2k}t^2\rangle\ge0$ | the piece
+> $(-1)^k\langle\ell^{\,n-2k}s^2\rangle\ge0$ | add both: the whole
 = 1v0iaa6n | So the left side is at least 0.
 So the whole has the right sign | A sum of such numbers is one too. | It is the first half of the rule. | cut
 + This is only the weak form of the rule, with “at least”. The strict form needs one more look.
@@ -891,13 +891,13 @@ The extra functions are of low degree | They were chosen as sparingly as possibl
 = cb1b516 | Together: nothing is left in degrees (n+p)/2 and higher.
 Add the limits | The two degrees together give the bound. | We now choose the power. | star
 + Degrees add when functions are multiplied. So the limits add as well.
-> \tfrac{m+p}2+\tfrac{\dim\sigma}2 | the two limits
-> =\tfrac{m+\dim\sigma+p}2=\tfrac{n+p}2 | since $m+\dim\sigma=n$
+> $\tfrac{m+p}2+\tfrac{\dim\sigma}2$ | the two limits
+> $=\tfrac{m+\dim\sigma+p}2=\tfrac{n+p}2$ | since $m+\dim\sigma=n$
 = 18ht4fy1i | With p=n-2k this says that \bar\ell^{\,n-2k} is onto in degree n-k on 
 Everything is reached | It is the statement “onto” in the right degree. | We need “one-to-one”. | star
 + Put in the number: $\frac{n+p}2=\frac{n+(n-2k)}2=n-k$. So the limit is exactly the degree that we need.
-> p=n-2k | the power that we multiply with
-> \tfrac{n+p}2=\tfrac{2n-2k}2=n-k | the target degree
+> $p=n-2k$ | the power that we multiply with
+> $\tfrac{n+p}2=\tfrac{2n-2k}2=n-k$ | the target degree
 = 1ylfvim1v | By the pairing it loses nothing on the functions that vanish on the bo
 Use partners | “Onto” on one side means “one-to-one” on the other. | So $f=0$, and the sketch is complete. | star
 + If $f$ had a partner, this partner could be written as a product with the power of $\bar\ell$. But this power makes $f$ to 0. So $f$ has no partner and is 0.
@@ -1000,8 +1000,8 @@ We arrive | The rule holds for the original solid. | Theorem 7 is proved. | chai
 = 1hs6tc61i | With the sign rule comes Theorem 4, and with it the hill of Theorem 1.
 The hill | The rule implies the Lefschetz theorem, and that implies the hill. | Theorem 1 is proved for all convex solids. | hill
 + Theorem 4 says that the multiplications lose nothing. So each space up to the middle fits into the next one, and its size cannot go down.
-> \text{sign rule}\Rightarrow\text{Theorem 4} | shown in Section 5
-> \text{Theorem 4}\Rightarrow h_0\le h_1\le\dots | each space fits into the next
+> $\text{sign rule}\Rightarrow\text{Theorem 4}$ | shown in Section 5
+> $\text{Theorem 4}\Rightarrow h_0\le h_1\le\dots$ | each space fits into the next
 = 14j1rsd12 | No coordinates had to be rational at any point.
 No fractions needed | Everything was done with real numbers. | It is the progress compared with the old proof. | chain
 + This is the difference to the older proof. The solid may have corners with $\sqrt5$ in their coordinates, and every step still works.
@@ -1038,8 +1038,8 @@ A formula with a sketched proof | It goes back to Michel Brion. | It is a surpri
 = geqglg18 | \int_Pe^{\,y\cdot x}\,dy=\sum_\sigma\frac{e^{\,\ell_\sigma(x)}}{\Phi_\
 Brion’s formula | Left: an integral over the whole solid. Right: a sum over the corners only. In dimension 1, for the interval from $a$ to $b$: $\int_a^be^{yx}dy=\frac{e^{bx}-e^{ax}}x$. | It shows that the corners know everything. | polygon
 + Each fraction on the right becomes infinite if $x$ comes near 0, but the sum on the left does not. The activity shows it for an interval.
-> \int_a^be^{yx}\,dy=\Bigl[\tfrac{e^{yx}}x\Bigr]_a^b | the integral in dimension 1
-> =\frac{e^{bx}}{x}+\frac{e^{ax}}{-x} | one fraction for each end point
+> $\int_a^be^{yx}\,dy=\Bigl[\tfrac{e^{yx}}x\Bigr]_a^b$ | the integral in dimension 1
+> $=\frac{e^{bx}}{x}+\frac{e^{ax}}{-x}$ | one fraction for each end point
 ~ brion
 = gd1b9md.4 | Sketch of proof.
 The steps | We look at one corner after the other. | The integrals are easy there. | polygon
@@ -1058,9 +1058,9 @@ The integral over a cone | It splits into $n$ simple integrals. | The next line 
 = 14lv9hk20 | \frac{e^{\,v_\sigma\cdot x}}{¦\det(u_1,\dots,u_n)¦}\prod_i\int_0^\inft
 The result | Each factor is $\int_0^\infty e^{-sc}ds=\frac1c$. | It is exactly one fraction of our total. | polygon
 + The determinant below comes from the volume of the box spanned by the edges. Together with the coordinates it gives exactly the $\Phi$ of Section 4.
-> \int_0^\infty e^{-sc}\,ds=\frac1c | for $c>0$
-> \frac{e^{v_\sigma\cdot x}}{|\det|}\cdot\frac1{c_1}\cdots\frac1{c_n} | one factor for each edge
-> =\frac{e^{\ell_\sigma(x)}}{\Phi_\sigma(x)} | the term of this corner
+> $\int_0^\infty e^{-sc}\,ds=\frac1c$ | for $c>0$
+> $\frac{e^{v_\sigma\cdot x}}{|\det|}\cdot\frac1{c_1}\cdots\frac1{c_n}$ | one factor for each edge
+> $=\frac{e^{\ell_\sigma(x)}}{\Phi_\sigma(x)}$ | the term of this corner
 = sf72g339 | Brion’s theorem says that the integrals over the cones at all corners 
 Add the corners | Although the cones overlap and are infinite, the sum gives the solid. | It is Brion’s theorem. | polygon
 + For a fixed $x$ not all of these integrals are finite. “Extended to a rational expression” means: we use the formula also where the integral itself would be infinite.
@@ -1083,8 +1083,8 @@ The constant term on the right | $\Phi$ has degree $n$, so we need the term of d
 = y4wn0i1g | So \operatorname{vol}(P)=\frac1{n!}\langle\ell^n\rangle , which is Fac
 They are equal | $n!\operatorname{vol}(P)=\langle\ell^n\rangle$. | Fact 6 is proved. | polygon
 + Multiply by $n!$ and the fact is explained.
-> \operatorname{vol}(P)=\sum_\sigma\frac{\ell_\sigma^{\,n}}{n!\,\Phi_\sigma} | compare the constant terms
-> =\frac1{n!}\langle\ell^n\rangle | the definition of the total
+> $\operatorname{vol}(P)=\sum_\sigma\frac{\ell_\sigma^{\,n}}{n!\,\Phi_\sigma}$ | compare the constant terms
+> $=\frac1{n!}\langle\ell^n\rangle$ | the definition of the total
 ~ polygon
 = e58c921d | The terms of lower degree give \langle\ell^k\rangle=0 for k\lt n .
 A by-product | The left side has no negative powers. So the totals of lower powers must be 0. | It agrees with Lemma 5. | polygon
@@ -1097,8 +1097,8 @@ A complete example | Four rays in the directions right, up, left and down. | It 
 = lm786b2d | Then \langle\lambda_i^2\rangle=0 , \langle\lambda_i\lambda_{i+1}\rangl
 All products | Neighbouring tents have the product 1. Opposite tents do not meet. | It is easy to check with the ray rule. | polygon
 + On a slice such as “right, up” we have $\lambda_1=x$, $\lambda_2=y$ and $\Phi=xy$. So $\langle\lambda_1\lambda_2\rangle=\frac{xy}{xy}=1$.
-> \langle\lambda_1^2\rangle=\frac{x^2}{xy}+\frac{x^2}{x(-y)} | the two slices that touch the ray “right”
-> =\frac xy-\frac xy=0 | they cancel
+> $\langle\lambda_1^2\rangle=\frac{x^2}{xy}+\frac{x^2}{x(-y)}$ | the two slices that touch the ray “right”
+> $=\frac xy-\frac xy=0$ | they cancel
 = bskvsf1a | For \ell=a\lambda_1+b\lambda_2+c\lambda_3+d\lambda_4 one finds
 A general function | $a,b,c,d$ are the distances of the four sides from the origin. | We compute its square. | polygon
 + The rectangle reaches $a$ to the right, $b$ upwards, $c$ to the left and $d$ downwards.
@@ -1106,9 +1106,9 @@ A general function | $a,b,c,d$ are the distances of the four sides from the orig
 = a183uiu | \langle\ell^2\rangle=2(ab+bc+cd+da)=2(a+c)(b+d).
 Twice an area | The rectangle has the sides $a+c$ and $b+d$. | It confirms Fact 6. | polygon
 + Multiply $\ell$ by itself. Only products of neighbouring tents count, and each appears twice.
-> a=2,\ b=1,\ c=1,\ d=1 | an example
-> 2(2+1)(1+1)=12 | the formula
-> \text{width }3,\ \text{height }2,\ \text{area }6 | twice the area is 12
+> $a=2,\ b=1,\ c=1,\ d=1$ | an example
+> $2(2+1)(1+1)=12$ | the formula
+> $\text{width }3,\ \text{height }2,\ \text{area }6$ | twice the area is 12
 ~ mink
 = svwba2s | In H_1 we have \lambda_1=\lambda_3 and \lambda_2=\lambda_4 , since the
 Two tents are equal | Their difference is a coordinate, a global linear function. | So the space becomes smaller. | polygon
@@ -1124,8 +1124,8 @@ One plus, one minus | The values are $1$ and $-1$ for the directions $(1,1)$ and
 = 1k5aux1x | A primitive element for \ell is f=(a+c)\lambda_1-(b+d)\lambda_2 , and 
 The sign rule in numbers | The primitive element has a negative square. | You can see the whole theorem in this small case. | signs
 + Check that it is primitive: $\ell=(a+c)\lambda_1+(b+d)\lambda_2$ in $H_1$. Multiply by $f$ and the two mixed terms cancel.
-> \langle\ell f\rangle=-(a+c)(b+d)+(b+d)(a+c)=0 | so $f$ is primitive
-> \langle f^2\rangle=2\cdot(a+c)\cdot\bigl(-(b+d)\bigr)\lt0 | the sign that the rule asks for
+> $\langle\ell f\rangle=-(a+c)(b+d)+(b+d)(a+c)=0$ | so $f$ is primitive
+> $\langle f^2\rangle=2\cdot(a+c)\cdot\bigl(-(b+d)\bigr)\lt0$ | the sign that the rule asks for
 ~ mink
 = 1lypq3be | block Reference
 Where the original can be found | This page is our own explanation of the paper. | Read the original for the author’s own wording. | hill

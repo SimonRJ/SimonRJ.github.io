@@ -106,8 +106,8 @@ Two ingredients | A <b>character</b> assigns numbers to rearrangements. For each
 = scom0pg | K_w=\sum_{x\leq w}P_{x,w}(q)\,T_x
 The Kazhdan–Lusztig element | It is a sum over all rearrangements $x$ below $w$, each with a polynomial in front. For many small cases all these polynomials are 1. | It is a very important object in modern algebra. | try-2
 + “Below” means: you can reach $x$ from $w$ by undoing exchanges that shorten it. For $w=321$ all six rearrangements are below. The polynomials $P_{x,w}$ were found by Kazhdan and Lusztig in 1979; their coefficients are never negative.
-> w=s:\ K_s=T_s+1 | the shortest case: one exchange
-> K_{321}=\sum_{x\in S_3}T_x | for three things all six terms have the factor 1
+> $w=s:\ K_s=T_s+1$ | the shortest case: one exchange
+> $K_{321}=\sum_{x\in S_3}T_x$ | for three things all six terms have the factor 1
 = 3nwb8lh | in the Hecke algebra.
 Where it lives | The <b>Hecke algebra</b> is a version of the rearrangements with an extra variable $q$. For $q=1$ it is the usual algebra of rearrangements. | It is the setting for everything that follows. | try-2
 + An algebra is a system in which you can add and multiply. Here the basic elements are $T_x$, one for each rearrangement. If you put $q=1$, multiplying them simply means doing one rearrangement after the other.
@@ -115,9 +115,9 @@ Where it lives | The <b>Hecke algebra</b> is a version of the rearrangements wit
 = ek5c901j | Its rules are T_xT_s=T_{xs} if the exchange s makes x longer, and T_s^
 The rules for calculating | Exchanges are multiplied as usual if the result gets longer. Doing the same exchange twice does not give 1 but $(q-1)T_s+q$. For $q=1$ this is 1 again. | With these two rules one can compute everything. | try-2
 + Check with $q=1$: the second rule becomes $T_s^2=1$. That is what you expect, since exchanging two things twice changes nothing. For other $q$ a small extra term appears.
-> T_s^2=(q-1)T_s+q | the rule
-> T_s\cdot\bigl(T_s-(q-1)\bigr)=q | bring one term to the left
-> T_s^{-1}=q^{-1}\bigl(T_s-(q-1)\bigr) | so $T_s$ can be undone
+> $T_s^2=(q-1)T_s+q$ | the rule
+> $T_s\cdot\bigl(T_s-(q-1)\bigr)=q$ | bring one term to the left
+> $T_s^{-1}=q^{-1}\bigl(T_s-(q-1)\bigr)$ | so $T_s$ can be undone
 ~ seqact
 = 15x9l0a25 | Let \varphi be the monomial character of a hook (a,1^b) and let w be a
 The assumptions | Any hook and any rearrangement are allowed. | There is no further condition. | shares
@@ -152,9 +152,9 @@ One function for each point | Now comes the idea of the shares. | The next line 
 = 1n0gb3736 | f_v(\sigma)=\begin{cases}(-1)^{a-1}\,\mathrm{sgn}(\sigma)&\text{if the
 The share of a point | Follow the point $v$ around its cycle. If the cycle is long enough, the share is the sign of the rearrangement (up to a fixed sign). If it is short, the share is 0. | It is a very simple rule. | cycle
 + The sign of a cycle with $k$ points is $(-1)^{k-1}$. So a rearrangement that is one single cycle of length $a$ gets the share $+1$ at each of its $a$ points.
-> n=3,\ a=3,\ \sigma=(1\,2\,3) | one cycle through all points
-> f_1=f_2=f_3=(-1)^{2}\cdot(+1)=1 | each cycle is long enough
-> f_1+f_2+f_3=3 | the value of the character
+> $n=3,\ a=3,\ \sigma=(1\,2\,3)$ | one cycle through all points
+> $f_1=f_2=f_3=(-1)^{2}\cdot(+1)=1$ | each cycle is long enough
+> $f_1+f_2+f_3=3$ | the value of the character
 = silrf0y | For a\geq2 we have f_1+f_2+\cdots+f_n=\varphi^{(a,1^b)} .
 The shares add up | The sum over all points is exactly the character of the hook. | It is Theorem 2, proved now by computing averages. | shares
 + Points in short cycles contribute nothing. All points in long cycles contribute the same number. So the sum is: number of points in long cycles, times the sign.
@@ -169,9 +169,9 @@ Fix the length of the cycle | We only look at rearrangements in which the cycle 
 = 1qif9py2m | There are (m-1)(m-2)\cdots(m-k+1) ways to choose this cycle, its sign 
 Count the possibilities | Choose the points of the cycle one after the other. The sign of a cycle with $k$ points is $(-1)^{k-1}$. The remaining points can be rearranged as they like. | So the sum is a product of three factors. | cycle
 + For the first step there are $m-1$ possible targets, since $v$ itself is excluded. For the next step there are $m-2$, and so on, until the cycle closes.
-> m=5,\ k=3:\ 4\cdot3=12 | ways to choose the cycle through $v$
-> (-1)^{k-1}=+1 | the sign of a cycle with 3 points
-> 12\cdot2!=24 | the two other points may be exchanged or not
+> $m=5,\ k=3:\ 4\cdot3=12$ | ways to choose the cycle through $v$
+> $(-1)^{k-1}=+1$ | the sign of a cycle with 3 points
+> $12\cdot2!=24$ | the two other points may be exchanged or not
 ~ average
 = 1jivcaz | The signs of these cancel, unless m-k is 0 or 1.
 The rest cancels | Among all rearrangements of at least two things half are positive and half negative. | So the sum is 0 unless at most one point is left. | cycle
@@ -180,9 +180,9 @@ The rest cancels | Among all rearrangements of at least two things half are posi
 = blmtyp1g | So for k=m we get (-1)^{m-1}(m-1)! and for k=m-1\geq1 we get (-1)^m(m-
 Only two lengths survive | The longest cycle and the one that leaves out a single point. Their sums are equal up to the sign. | The calculation has become very short. | cycle
 + In numbers for $m=5$: the full cycle gives $+24$, the cycles with four points give $-24$. This balance is the reason for everything that follows.
-> k=m:\ (m-1)!\cdot(-1)^{m-1} | all points are in the cycle
-> k=m-1:\ (m-1)!\cdot(-1)^{m-2} | one point stays alone
-> \text{sum}=0 | same size, opposite signs
+> $k=m:\ (m-1)!\cdot(-1)^{m-1}$ | all points are in the cycle
+> $k=m-1:\ (m-1)!\cdot(-1)^{m-2}$ | one point stays alone
+> $\text{sum}=0$ | same size, opposite signs
 ~ average
 = 7wnpoq1c | Now add over all k\geq a and over the m points v , and divide by m! .
 Put it together | We add over all allowed lengths and all points and divide by the number of rearrangements. | We compare the block size with $a$. | shares
@@ -198,9 +198,9 @@ Small blocks give 0 | No cycle can be long enough. | Again correct. | shares
 = 1l8f4a719 | For m=a only k=m is allowed, and with the factor (-1)^{a-1} we get 1.
 The right size gives 1 | Just one length counts, and the sign in the definition of the share makes the result positive. | It explains the factor $(-1)^{a-1}$. | shares
 + In the activity: choose $m=a$. Only the last bar is coloured.
-> m\cdot(-1)^{m-1}(m-1)! | the sum over all $m$ points $v$
-> (-1)^{a-1}(-1)^{m-1}\,m!=m! | with the factor from the definition, $m=a$
-> m!/m!=1 | divide by the number of rearrangements
+> $m\cdot(-1)^{m-1}(m-1)!$ | the sum over all $m$ points $v$
+> $(-1)^{a-1}(-1)^{m-1}\,m!=m!$ | with the factor from the definition, $m=a$
+> $m!/m!=1$ | divide by the number of rearrangements
 ~ average
 = 1nuvo2414 | For several blocks the point v lies in one of them.
 Several blocks | The point lies in just one of them. | The others contribute only signs. | shares
@@ -240,9 +240,9 @@ How an exchange acts | If the sequence is $(3,1)$ and $n=4$, write $3,1\,|\,2,4$
 = ae3l8934 | T_s\,x=\begin{cases}-x&\text{if neither }i\text{ nor }i+1\text{ is in 
 Three cases | If neither number is in the sequence, only the sign changes. If they stand in the right order, they are exchanged. In the wrong order an extra term appears. For $q=1$ this is the usual exchange with a sign. | It is the $q$-version of rearranging. | ladder
 + The first two cases only change the sign or exchange. The third is the interesting one: it produces two terms. Start with $(3,1)$ and press $T_1$ and then $T_2$.
-> T_2\,(3,1):\ 3\,1\,|\,2\,4 | the numbers 2 and 3: here 3 stands first
-> =(q-1)\,(3,1)-q\,(2,1) | the third case
-> q=1:\ -(2,1) | the first term disappears: an exchange with a sign
+> $T_2\,(3,1):\ 3\,1\,|\,2\,4$ | the numbers 2 and 3: here 3 stands first
+> $=(q-1)\,(3,1)-q\,(2,1)$ | the third case
+> $q=1:\ -(2,1)$ | the first term disappears: an exchange with a sign
 ~ seqact
 = o75h8s35 | For h in the Hecke algebra let \Phi^{(a)}_v(h) be (-1)^k times the sum
 The share with q | Start with $v$ in front, apply $h$, and look whether the result is the sequence moved by one step. Adding over all sequences gives the share. | For $q=1$ it is the old definition. | shares
@@ -280,9 +280,9 @@ On sequences of length k | We compare the operations. | The next line has the re
 = 1qrts1vh | E\,\pi=R_k+C,\qquad\pi\,E=R_{k-1}.
 Two relations | First: forget and then put in front. The new point can be the forgotten one, which gives the rotation, or another one. Second: put in front and then forget, which is the same operation one length shorter. | They connect lengths $k$ and $k-1$. | ladder
 + First equation: after forgetting, the forgotten point is free again and may be put in front. That case is the rotation. Second equation: if you first put in and then forget, the forgotten point cannot be the new one.
-> n=4,\ x=(3,1):\ \pi x=(3) | forget 1
-> E(3)=(1,3)+(2,3)+(4,3) | put any free point in front
-> (1,3)=C(3,1),\quad(2,3)+(4,3)=R_2(3,1) | the rotation and the rest
+> $n=4,\ x=(3,1):\ \pi x=(3)$ | forget 1
+> $E(3)=(1,3)+(2,3)+(4,3)$ | put any free point in front
+> $(1,3)=C(3,1),\quad(2,3)+(4,3)=R_2(3,1)$ | the rotation and the rest
 ~ ladder@2
 = 1i6mvhvz | The map \pi commutes with the Hecke algebra.
 It fits the algebra | Forgetting the last point and acting can be done in either order. | So we may move the operation around. | ladder
@@ -291,8 +291,8 @@ It fits the algebra | Forgetting the last point and acting can be done in either
 = 19n5fbv15 | For traces one always has \mathrm{tr}(AB)=\mathrm{tr}(BA) .
 A rule for traces | The trace of a product does not change when the factors are exchanged. | It is a standard fact about matrices. | ladder
 + The <b>trace</b> is the sum of the numbers on the diagonal of a table. The rule is even true if $A$ and $B$ are not square, as long as both products exist. Here one of them lives on sequences of length $k$ and the other on length $k-1$.
-> \mathrm{tr}(AB)=\sum_{i,j}A_{ij}B_{ji} | write out the diagonal of $AB$
-> =\sum_{i,j}B_{ji}A_{ij}=\mathrm{tr}(BA) | exchange the two factors
+> $\mathrm{tr}(AB)=\sum_{i,j}A_{ij}B_{ji}$ | write out the diagonal of $AB$
+> $=\sum_{i,j}B_{ji}A_{ij}=\mathrm{tr}(BA)$ | exchange the two factors
 = 2hth3v1a | So \mathrm{tr}(hE\pi)=\mathrm{tr}(\pi hE)=\mathrm{tr}(h\pi E) , and we
 Use the rule | The operation moves from one side to the other. | We get an equation between two lengths. | ladder
 + The product $hE\pi$ starts and ends with length $k$. The product $h\pi E$ starts and ends with length $k-1$. So the trace has gone down one rung.
@@ -300,9 +300,9 @@ Use the rule | The operation moves from one side to the other. | We get an equat
 = 1rjp3l91p | \mathrm{tr}(h\,R_k)=\mathrm{tr}(h\,R_{k-1})-\mathrm{tr}(h\,C)\quad\tex
 One step of the ladder | The trace for length $k$ is the one for length $k-1$ minus the trace of a rotation. | Repeating it leads down the ladder. | ladder
 + In the picture each arrow of the ladder is one use of this formula. We pay for each step with one rotation.
-> \mathrm{tr}(hE\pi)=\mathrm{tr}(hR_k)+\mathrm{tr}(hC) | by the first relation
-> \mathrm{tr}(h\pi E)=\mathrm{tr}(hR_{k-1}) | by the second relation
-> \mathrm{tr}(hR_k)=\mathrm{tr}(hR_{k-1})-\mathrm{tr}(hC) | both left sides are equal
+> $\mathrm{tr}(hE\pi)=\mathrm{tr}(hR_k)+\mathrm{tr}(hC)$ | by the first relation
+> $\mathrm{tr}(h\pi E)=\mathrm{tr}(hR_{k-1})$ | by the second relation
+> $\mathrm{tr}(hR_k)=\mathrm{tr}(hR_{k-1})-\mathrm{tr}(hC)$ | both left sides are equal
 ~ telescope@1
 = 1laj1oj1a | At the end of the ladder, for k=n , there is no new point, so R_n=0 .
 The end of the ladder | If all points are in the sequence, no new one can be added. | So the last trace is 0. | ladder
@@ -318,9 +318,9 @@ They are traces of the algebra | They do not depend on the order of factors. | S
 = 1g7mrof2q | This is shown by induction on k with Newton’s identities, which connec
 Find out which | It uses old identities between two kinds of symmetric functions. | It is an induction over the length. | ladder
 + <b>Power sums</b> are $p_k=x_1^k+x_2^k+\dots$ <b>Elementary</b> functions $e_k$ add all products of $k$ different variables. Newton found how to calculate one kind from the other.
-> e_1=p_1 | the first identity
-> 2e_2=e_1p_1-p_2 | the second: $(x+y)^2-(x^2+y^2)=2xy$
-> 3e_3=e_2p_1-e_1p_2+p_3 | and so on, with alternating signs
+> $e_1=p_1$ | the first identity
+> $2e_2=e_1p_1-p_2$ | the second: $(x+y)^2-(x^2+y^2)=2xy$
+> $3e_3=e_2p_1-e_1p_2+p_3$ | and so on, with alternating signs
 = gee1v83u | In the language of symmetric functions, the rotation of length k corre
 The result | The rotation corresponds to a product of a power sum and an elementary function. The alternating sum leaves exactly the hook. | The sketch is complete. | ladder
 + Each character corresponds to a symmetric function. So an equation between characters becomes an equation between polynomials, and this can be checked by calculation.
@@ -386,8 +386,8 @@ The start | For $a=1$ every cycle is long enough. | So the share is just the sig
 = 1tntb2pr | It is 1 for K_e and 0 for all other K_w .
 Its values | On all special elements except the first it is 0. | Nothing is negative. The induction can begin. | shares
 + The sign character sends every $T_s$ to $-1$. So it sends $K_s=T_s+1$ to 0. The other special elements $K_w$ with $w\neq e$ are sent to 0 for the same reason.
-> \varphi(T_s)=-1 | the sign of an exchange
-> \varphi(K_s)=\varphi(T_s)+1=0 | so one exchange already gives 0
+> $\varphi(T_s)=-1$ | the sign of an exchange
+> $\varphi(K_s)=\varphi(T_s)+1=0$ | so one exchange already gives 0
 = xff4p9j | Now let a\geq2 and w\neq e .
 The step | We assume the claim for $a-1$ and for smaller sizes. | $w=e$ is treated separately. | border
 + We assume that the claim holds for $a-1$, for all smaller sizes and for all points. From this we must deduce it for $a$.
@@ -409,9 +409,9 @@ Look at the values | We compute the function at the identity. | The next line sh
 = swfty31i | \eta_c=\begin{cases}(-1)^{a+¦c-l¦+1}&\text{if }¦c-l¦\geq a-1,\\0&\text
 The dangerous values | They are $+1$, $-1$ or 0, depending on the distance between $c$ and a fixed place $l$. | Now we must know how often they occur. | border
 + In the activity the purple number is the place $l$. Near it all values are 0; farther away they alternate $+1,-1,+1,\dots$
-> a=4,\ l=5,\ c=8:\ |c-l|=3 | exactly $a-1$, so not 0
-> (-1)^{4+3+1}=+1 | the first value outside is always plus
-> c=9:\ (-1)^{4+4+1}=-1 | the next one is minus
+> $a=4,\ l=5,\ c=8:\ |c-l|=3$ | exactly $a-1$, so not 0
+> $(-1)^{4+3+1}=+1$ | the first value outside is always plus
+> $c=9:\ (-1)^{4+4+1}=-1$ | the next one is minus
 = bmb6wjx | How often does K_e occur in the entry K_w[c,v] ?
 How often? | We count the identity in the entries of the table. | It is a question about the first column of a matrix. | border
 + We know the dangerous values. Now we must know with which weights they appear in the sum.
@@ -440,8 +440,8 @@ Opposite signs | The distances differ by 1, so the signs are different. | They c
 = x2eran1k | If exactly one is at least a-1 , then it is equal to a-1 , and the sig
 Exactly at the border | One value is 0. The other has distance exactly $a-1$, and then its sign is plus. | The only value that is not cancelled is positive. | border
 + The pair lies across the border. The value just outside the border is always $+1$, whatever $a$ is.
-> |c-l|=a-1 | the first distance that counts
-> (-1)^{a+(a-1)+1}=(-1)^{2a}=1 | an even number of minus signs
+> $|c-l|=a-1$ | the first distance that counts
+> $(-1)^{a+(a-1)+1}=(-1)^{2a}=1$ | an even number of minus signs
 = 1mola3ff | So the sum is 0 or q^d .
 The sum | It is 0 or a single power of $q$. | The danger has disappeared. | border
 + Only the pairs across the border give something, and there are at most two such places, one on each side of $l$.
@@ -467,8 +467,8 @@ An example | $4231$ exchanges the first and the last of four things. | We look a
 = 1h268a3p | They are q+q^2 , q^2+q^3 , q^2+q^3 and q^3+q^4 .
 The four shares | The powers move up by one from the first to the last. | Each has two equal coefficients. | hills
 + Compare with the picture of the shares. The rows look like steps of a staircase.
-> (q+q^2)+2(q^2+q^3)+(q^3+q^4) | add the four shares
-> =q+3q^2+3q^3+q^4 | coefficients $1,3,3,1$, centre $\tfrac52$
+> $(q+q^2)+2(q^2+q^3)+(q^3+q^4)$ | add the four shares
+> $=q+3q^2+3q^3+q^4$ | coefficients $1,3,3,1$, centre $\tfrac52$
 ~ shares
 = 1bmcxvm1b | Each is a small hill, but their centres are at 1.5 , 2.5 , 2.5 and 3.5
 Different centres | Each is a hill, but they stand at different places. Their sum is $q+3q^2+3q^3+q^4$, which happens to be a hill. | In general a sum of shifted hills need not be a hill. | hills
@@ -485,8 +485,8 @@ Sums | With the same centre the rising parts are added, and so are the falling p
 = 1evo3u81q | Their product is always of this kind, and its centre is the sum of the
 Products | For example $(1+q)(1+q+q^2)=1+2q+2q^2+q^3$. | Products always work, and the centres are added. | hills
 + The product is safer than the sum: no condition is needed. Try different layers in the activity.
-> (1+q)(1+q+q^2) | centres $\tfrac12$ and $1$
-> =1+2q+2q^2+q^3 | centre $\tfrac32=\tfrac12+1$
+> $(1+q)(1+q+q^2)$ | centres $\tfrac12$ and $1$
+> $=1+2q+2q^2+q^3$ | centre $\tfrac32=\tfrac12+1$
 ~ product
 = 1uzxod8d | The sum is clear.
 Proof for sums | It is seen at once. | Products need a little more. | hills
@@ -494,9 +494,9 @@ Proof for sums | It is seen at once. | Products need a little more. | hills
 = jp10y725 | A symmetric polynomial with one hill is a sum of layers q^j[r]_q=q^j+\
 Layers | Cut the hill into horizontal layers. For $1,2,2,1$: the layers are $1,1,1,1$ and $0,1,1,0$. | So we only have to multiply layers. | hills
 + Think of a stepped pyramid: each horizontal layer is a flat block, and all blocks have the same middle.
-> 1+2q+2q^2+q^3 | the hill
-> =(1+q+q^2+q^3)+(q+q^2) | a layer of length 4 and one of length 2
-> =[4]_q+q\,[2]_q | both centred at $\tfrac32$
+> $1+2q+2q^2+q^3$ | the hill
+> $=(1+q+q^2+q^3)+(q+q^2)$ | a layer of length 4 and one of length 2
+> $=[4]_q+q\,[2]_q$ | both centred at $\tfrac32$
 ~ product
 = dqdt91v | So it is enough to multiply two layers.
 Two layers | The product of two hills is a sum of products of layers with the same centre. | The first part of the lemma does the rest. | hills
@@ -526,9 +526,9 @@ Add the shares | The powers of $q$ form a geometric sum. | The next line shows i
 = 49x7d913 | \varphi^{(n)}(K_w)=(1+q+\cdots+q^{n-1})\,\lambda_n(K_w)=[n]_q\,\lambda
 The character of one row | It is $[n]_q$ times the first share. For $n=3$: $(1+q+q^2)\lambda_3$. | If the first share is a hill, so is the product. | string
 + The symbol $[n]_q$ is called a $q$-number, because for $q=1$ it becomes $1+1+\dots+1=n$.
-> \lambda_3=1+q,\ n=3 | the example $w=321$
-> (1+q)+q(1+q)+q^2(1+q) | the three shares
-> =1+2q+2q^2+q^3 | the character
+> $\lambda_3=1+q,\ n=3$ | the example $w=321$
+> $(1+q)+q(1+q)+q^2(1+q)$ | the three shares
+> $=1+2q+2q^2+q^3$ | the character
 ~ onerow
 = gcqwe6m | Now remove the last point n .
 Go to a smaller size | We remove the last point. | Again an induction. | string
@@ -545,9 +545,9 @@ Two maps | One keeps the first part, the other the second part. | They are defin
 = 1tq5qqz1m | \mathrm{pr}(a)=a,\quad\mathrm{pr}(aT_sb)=0,\qquad\partial(a)=0,\quad\p
 The definitions | $\mathrm{pr}$ forgets everything with $T_s$. $\partial$ keeps only this and removes $T_s$. | Both lead to the smaller algebra. | string
 + Example for $n=3$: the element $T_1T_2+5T_1$ has $\mathrm{pr}=5T_1$ and $\partial=T_1$.
-> h=T_1T_2+5T_1,\quad s=s_2 | the exchange $T_2$ touches the last point
-> \mathrm{pr}(h)=5T_1 | the part without $T_2$
-> \partial(h)=T_1 | the other part, with $T_2$ removed
+> $h=T_1T_2+5T_1,\quad s=s_2$ | the exchange $T_2$ touches the last point
+> $\mathrm{pr}(h)=5T_1$ | the part without $T_2$
+> $\partial(h)=T_1$ | the other part, with $T_2$ removed
 = 1cuj81bn | Fact 8 (quoted without proof).
 A borrowed fact | Its proof is not given here. | It connects the maps with the shares. | string
 + “Well defined” means: an element can be written in several ways as $aT_sb$, but the result is always the same. This has to be checked, and the paper does it.
@@ -566,20 +566,20 @@ From a term to a string | Each single term $q^j$ in the first becomes a whole st
 = aubimu | e\,\bigl(q^j+q^{j+1}+\cdots+q^{\ell(w)-\ell(u)-j-1}\bigr).
 The string | It begins at $q^j$ and ends symmetrically at the other side. With $j=0$ and length difference 4: $1+q+q^2+q^3$. | A string is itself a hill with a known centre. | string
 + In the activity choose the length difference and the start $j$. The gold point is the term you know, the green ones are those that follow from it.
-> \ell(w)-\ell(u)=7,\ j=1 | an example
-> q^1+q^2+q^3+q^4+q^5 | from $1$ to $7-1-1=5$
-> \text{centre }\tfrac{7-1}2=3 | the middle of the string
+> $\ell(w)-\ell(u)=7,\ j=1$ | an example
+> $q^1+q^2+q^3+q^4+q^5$ | from $1$ to $7-1-1=5$
+> $\text{centre }\tfrac{7-1}2=3$ | the middle of the string
 = 699uqmx | Bar replaces q by q^{-1} and T_s by T_s^{-1}=q^{-1}T_s+(q^{-1}-1) .
 The mirror | Bar turns $q$ around and replaces each exchange by its inverse. | It is the symmetry of the algebra. | string
 + Test the last formula: multiply it by $T_s$ and use $T_s^2=(q-1)T_s+q$.
-> T_s\bigl(q^{-1}T_s+q^{-1}-1\bigr) | is this 1?
-> =q^{-1}\bigl((q-1)T_s+q\bigr)+(q^{-1}-1)T_s | insert the rule
-> =(1-q^{-1})T_s+1+(q^{-1}-1)T_s=1 | yes
+> $T_s\bigl(q^{-1}T_s+q^{-1}-1\bigr)$ | is this 1?
+> $=q^{-1}\bigl((q-1)T_s+q\bigr)+(q^{-1}-1)T_s$ | insert the rule
+> $=(1-q^{-1})T_s+1+(q^{-1}-1)T_s=1$ | yes
 = gcezqj16 | For Kazhdan–Lusztig elements \overline{K_w}=q^{-\ell(w)}K_w .
 Special elements are symmetric | $K_w$ is reflected to itself, up to a power of $q$. | It is one of their defining properties. | string
 + This property, together with small degrees, even defines the elements $K_w$. No other elements have both.
-> \overline{K_s}=T_s^{-1}+1=q^{-1}T_s+q^{-1} | for one exchange
-> =q^{-1}(T_s+1)=q^{-1}K_s | symmetric up to $q^{-1}$
+> $\overline{K_s}=T_s^{-1}+1=q^{-1}T_s+q^{-1}$ | for one exchange
+> $=q^{-1}(T_s+1)=q^{-1}K_s$ | symmetric up to $q^{-1}$
 = 1cghq8s1t | For h=aT_sb we get \overline h=q^{-1}\,\overline a\,T_s\,\overline b+(
 Bar and the two parts | An element with $T_s$ gets an additional term without it. | It mixes the two maps. | string
 + We apply the mirror to each factor. Only the middle factor $T_s$ changes its form.
@@ -601,9 +601,9 @@ Simplify | The mirror is applied once more. | The result is short. | string
 = dvyopip | (q-1)\,A_u=q^{\ell(w)-\ell(u)}\;\overline{e_u}-e_u.
 The equation | $(q-1)A_u$ is a difference of two terms. | We only have to divide. | string
 + Look at one term $q^j$ of $e_u$. It becomes $q^{\ell(w)-\ell(u)-j}-q^j$ on the right: a high power minus a low power.
-> e_u=q,\ \ell(w)-\ell(u)=6 | an example
-> (q-1)A_u=q^{6}q^{-1}-q=q^5-q | insert it
-> A_u=q+q^2+q^3+q^4 | divide by $q-1$
+> $e_u=q,\ \ell(w)-\ell(u)=6$ | an example
+> $(q-1)A_u=q^{6}q^{-1}-q=q^5-q$ | insert it
+> $A_u=q+q^2+q^3+q^4$ | divide by $q-1$
 ~ divide
 = 1sd4tms1l | Divide by q-1 : this is a geometric sum, exactly the string of the the
 Divide by q − 1 | $\frac{q^4-1}{q-1}=1+q+q^2+q^3$. In this way the string appears. | The formula is proved. | string
@@ -624,9 +624,9 @@ A bound for degrees | It is the other defining property of these polynomials. | 
 = 1j7r9sb25 | By induction from long to short elements u the products on the right h
 Induction | The products have small degree as well. | So $e_u$ has small degree. | string
 + One starts with the longest $u$ and goes down. For each $u$ only longer elements are needed, and for these the bound has been shown.
-> 2\deg e_t\le\ell(w)-\ell(t)-1 | known for longer $t$
-> 2\deg P_{u,t}\le\ell(t)-\ell(u)-1 | the bound for the polynomials
-> \text{sum}\le\ell(w)-\ell(u)-2 | add both: smaller than needed
+> $2\deg e_t\le\ell(w)-\ell(t)-1$ | known for longer $t$
+> $2\deg P_{u,t}\le\ell(t)-\ell(u)-1$ | the bound for the polynomials
+> $\text{sum}\le\ell(w)-\ell(u)-2$ | add both: smaller than needed
 = gxq9l0g | So 2j\leq\ell(w)-\ell(u)-1 .
 The bound | $2j$ is smaller than the length difference. | The theorem is proved. | string
 + So the start $j$ always lies before the middle, and the string goes forwards.
@@ -650,9 +650,9 @@ Each product is a hill | The centres of the factors are added. | We compute the 
 = 1pymhzl10 | \frac{\ell(w)-\ell(u)-1}2+\frac{\ell(u)-n+2}2=\frac{\ell(w)-n+1}2.
 The same centre for all | $\ell(u)$ cancels. So the centre does not depend on $u$. | It is why the sum is a hill again. | hills
 + This cancelling is the heart of the matter. In the sum $u$ changes from term to term, but the centre does not. So all hills stand at the same place, and the sum is one hill.
-> \tfrac{\ell(w)-\ell(u)-1}2 | the centre of the string
-> +\ \tfrac{\ell(u)-(n-1)+1}2 | the centre for size $n-1$
-> =\tfrac{\ell(w)-n+1}2 | $\ell(u)$ has disappeared
+> $\tfrac{\ell(w)-\ell(u)-1}2$ | the centre of the string
+> $+\ \tfrac{\ell(u)-(n-1)+1}2$ | the centre for size $n-1$
+> $=\tfrac{\ell(w)-n+1}2$ | $\ell(u)$ has disappeared
 = e2xf8gj | Finally multiply by [n]_q .
 The last factor | $[n]_q$ is a layer and so a hill. | The corollary is proved. | hills
 + By Lemma 7 the product of two hills is a hill. The centre moves to $\frac{\ell(w)-n+1}2+\frac{n-1}2=\frac{\ell(w)}2$, exactly as the theorem says.
@@ -666,9 +666,9 @@ An example | Only one element and one term occur. | It is easy to follow. | stri
 = u45gad17 | Since \ell(w)-\ell(u)=2 , the string is 1+q , and so \lambda_4(K_w)=1+
 The result | $q^0+q^1$. | It agrees with the direct calculation. | string
 + With $j=0$ the string goes from $q^0$ to $q^{2-0-1}=q^1$.
-> \ell(w)-\ell(u)=4-2=2 | the length difference
-> q^0+q^1=1+q | the string for $j=0$
-> \lambda_4=(1+q)\cdot\lambda_3(K_{231})=1+q | since $\lambda_3(K_{231})=1$
+> $\ell(w)-\ell(u)=4-2=2$ | the length difference
+> $q^0+q^1=1+q$ | the string for $j=0$
+> $\lambda_4=(1+q)\cdot\lambda_3(K_{231})=1+q$ | since $\lambda_3(K_{231})=1$
 = meyhenn | block 7. The geometric proof
 Hooks need geometry | For general hooks the author uses spaces and their holes. | It is the second half of the main theorem. | flag
 + We describe only the ideas of this part. It uses deep theorems about spaces, and we quote them without proof.
@@ -783,9 +783,9 @@ How a picture counts | It depends on the numbers of sources and ascents. | The n
 = 10vvapwb | \binom{r-1}{n-a}\,q^m.
 The weight | A binomial number times a power of $q$. For one row ($a=n$) the binomial number is 1. | Neither can be negative. | arrows
 + The binomial number $\binom{r-1}{n-a}$ says in how many ways $n-a$ things can be chosen from $r-1$. It is 0 if there are too few sources.
-> n=4,\ a=3,\ r=3\text{ sources} | an example
-> \binom{r-1}{n-a}=\binom21=2 | the picture counts twice
-> 2\,q^m | with $m$ ascents
+> $n=4,\ a=3,\ r=3\text{ sources}$ | an example
+> $\binom{r-1}{n-a}=\binom21=2$ | the picture counts twice
+> $2\,q^m$ | with $m$ ascents
 = gd1b9md.3 | Sketch of proof.
 The steps | They follow now. | You may skip them at first. | arrows
 + The sketch shows how a sum with plus and minus signs turns into a count of drawings.
@@ -804,9 +804,9 @@ They become sources | All their arrows point away from them. | So subsets of sou
 = fogx222m | This gives binomial coefficients with alternating signs, and \binom r0
 The signs disappear | $\binom r0-\binom r1+\binom r2=\binom{r-1}2$. It is a well-known identity. | The sketch is complete. | arrows
 + The minus signs disappear by a rule from Pascal’s triangle. Check it with $r=4$.
-> \binom40-\binom41+\binom42 | three terms, $m=2$
-> =1-4+6=3 | calculate
-> \binom32=3 | the same number, with a plus sign
+> $\binom40-\binom41+\binom42$ | three terms, $m=2$
+> $=1-4+6=3$ | calculate
+> $\binom32=3$ | the same number, with a plus sign
 = 1tiezc01j | For one row, a=n , every picture counts q^m , and the sum can be calcu
 One row | Then the sum over all pictures has a simple formula. | It is Proposition 14. | arrows
 + For $a=n$ we have $\binom{r-1}0=1$. So all pictures count equally, apart from the power of $q$.
@@ -817,9 +817,9 @@ Smaller neighbours | For the triangle: $d_2=1$ and $d_3=2$. | These numbers dete
 = yygvt71p | Then the sum of q^m over all pictures with the only sink 1 is [d_2]_q\
 A product formula | For the triangle: $[1]_q[2]_q=1+q$. The two pictures with the only sink 1 have 0 and 1 ascents. | It is much faster than drawing all pictures. | arrows
 + This is a remarkable shortcut. Instead of testing all arrows one multiplies a few short sums. Move the sticks to change the numbers $d_k$.
-> d_2=1,\ d_3=2,\ d_4=2 | the start position of the four sticks
-> [1]_q[2]_q[2]_q=(1+q)^2 | the product
-> =1+2q+q^2 | four pictures with the only sink 1
+> $d_2=1,\ d_3=2,\ d_4=2$ | the start position of the four sticks
+> $[1]_q[2]_q[2]_q=(1+q)^2$ | the product
+> $=1+2q+q^2$ | four pictures with the only sink 1
 ~ sticks
 = auh3lf11 | Take a picture on 1,\dots,n-1 with the only sink 1.
 Add the last point | We start with a picture on the smaller points. | We ask in how many ways it can be extended. | arrows
@@ -848,8 +848,8 @@ Count the ascents | Arrows that point to the largest number are ascents. | So $i
 = 1wccaes | This gives the factor 1+q+\cdots+q^{d-1} .
 The factor | We add over $i=0,\dots,d-1$. | It is $[d]_q$. | arrows
 + Every picture on the smaller points can be combined with each of these choices. So the sums are multiplied.
-> d=3:\ i=0,1,2 | three allowed choices
-> q^0+q^1+q^2=[3]_q | the factor for the last point
+> $d=3:\ i=0,1,2$ | three allowed choices
+> $q^0+q^1+q^2=[3]_q$ | the factor for the last point
 ~ threshold
 = 1j043ph19 | Conversely, remove n from a picture with the only sink 1.
 The other direction | We remove the last point again. | We must check that no new sink appears. | arrows
@@ -922,9 +922,9 @@ The easy half | It is the proof of the symmetry. | It was promised in the introd
 = 1ytx43f22 | For every partition \lambda and every w we have q^{\ell(w)}\,\varphi^\
 The claim | Turning $q$ around and multiplying by a power gives back the same polynomial. For $1+2q+2q^2+q^3$: $q^3(1+2q^{-1}+2q^{-2}+q^{-3})$ is the same. | It holds for all shapes and not only for hooks. | hills
 + To read a polynomial backwards, replace $q$ by $\frac1q$ and multiply by the highest power.
-> f=1+2q+2q^2+q^3 | the example, $\ell(w)=3$
-> q^3f(q^{-1})=q^3+2q^2+2q+1 | the coefficients in reverse order
-> =f(q) | the same polynomial: symmetric
+> $f=1+2q+2q^2+q^3$ | the example, $\ell(w)=3$
+> $q^3f(q^{-1})=q^3+2q^2+2q+1$ | the coefficients in reverse order
+> $=f(q)$ | the same polynomial: symmetric
 = 166hzseq | Bar replaces q by q^{-1} and T_s by T_s^{-1} .
 The mirror again | It was introduced in Section 6. | We apply it to characters. | string
 + In words: the variable is turned upside down, and every exchange is undone.
@@ -950,9 +950,9 @@ The rule for them | Mirror and character can be exchanged. | We insert the speci
 = e8i5qpx | Now take h=K_w and use \overline{K_w}=q^{-\ell(w)}K_w .
 The end | The special element is symmetric up to a power of $q$. | The proposition is proved. | hills
 + Put the two facts together and the symmetry is there.
-> \overline{\varphi(K_w)}=\varphi(\overline{K_w}) | the rule for characters
-> =\varphi\bigl(q^{-\ell(w)}K_w\bigr)=q^{-\ell(w)}\varphi(K_w) | the special element
-> q^{\ell(w)}\,\varphi(K_w)(q^{-1})=\varphi(K_w)(q) | multiply by $q^{\ell(w)}$
+> $\overline{\varphi(K_w)}=\varphi(\overline{K_w})$ | the rule for characters
+> $=\varphi\bigl(q^{-\ell(w)}K_w\bigr)=q^{-\ell(w)}\varphi(K_w)$ | the special element
+> $q^{\ell(w)}\,\varphi(K_w)(q^{-1})=\varphi(K_w)(q)$ | multiply by $q^{\ell(w)}$
 = 1946gm11v | All exchanges lie below w , so the graph is complete on three points, 
 A last example | $w=321$ reverses three things. | Everything can be computed by hand. | arrows
 + With three points that are all joined we can check every statement of the page by hand. In the activity move three sticks close together to get this triangle.
@@ -963,9 +963,9 @@ The first share | The product formula gives it at once. | We only need the facto
 = 1yv097kn | \varphi^{(3)}(K_{321})=[3]_q\,(1+q)=1+2q+2q^2+q^3.
 The result | $(1+q+q^2)(1+q)$. It is symmetric with one hill. | It illustrates all claims of the page. | hills
 + Add the three shares $1+q$, $q+q^2$ and $q^2+q^3$. The coefficients are $1,2,2,1$.
-> (1+q+q^2)(1+q) | two layers
-> =1+q+q+q^2+q^2+q^3 | multiply out
-> =1+2q+2q^2+q^3 | centre $\tfrac32=\tfrac{\ell(w)}2$
+> $(1+q+q^2)(1+q)$ | two layers
+> $=1+q+q+q^2+q^2+q^3$ | multiply out
+> $=1+2q+2q^2+q^3$ | centre $\tfrac32=\tfrac{\ell(w)}2$
 ~ onerow
 = mhzg061y | The Stanley-19 reader obtains the same polynomial from the traces of t
 Found in two ways | Another page of this library computes it differently. | The results agree. | string
@@ -973,8 +973,8 @@ Found in two ways | Another page of this library computes it differently. | The 
 = 1ifugnn10 | For w=w_\circ in S_n the same reasoning gives [n]_q! .
 The complete reversal | The product $[1]_q[2]_q\cdots[n]_q$ appears. | It is the $q$-version of $n!$. | string
 + The longest rearrangement $w_\circ$ reverses everything. Its graph contains all lines, so $d_k=k-1$, and the products $[1]_q[2]_q\cdots[n-1]_q$ times $[n]_q$ appear.
-> n=4:\ [1]_q[2]_q[3]_q\cdot[4]_q=[4]_q! | the general pattern
-> q=1:\ 1\cdot2\cdot3\cdot4=24 | the number of all rearrangements
+> $n=4:\ [1]_q[2]_q[3]_q\cdot[4]_q=[4]_q!$ | the general pattern
+> $q=1:\ 1\cdot2\cdot3\cdot4=24$ | the number of all rearrangements
 ~ onerow
 = 1lypq3be | block Reference
 Where the original can be found | This page is our own explanation of the paper. | Read the original for the author’s own wording. | shares
