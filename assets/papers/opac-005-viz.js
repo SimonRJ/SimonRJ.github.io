@@ -204,3 +204,5 @@ widget('axis','The pieces of the sum H',t=>{
  sel(t,'Series',X.map((x,k)=>[k,x[0]]),i,v=>{i=v;go()});out=t.say();go();
 });
 })();
+// Formulas in the headings of "The thread of the argument" keep their own layout: the page style meant for the small label also caught their inner spans.
+for(const s of document.styleSheets)try{for(const r of s.cssRules)if(r.selectorText==='.p-flow li span:first-child')r.selectorText='.p-flow li>span:first-child'}catch(e){}
